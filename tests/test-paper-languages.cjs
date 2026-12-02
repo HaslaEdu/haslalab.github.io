@@ -107,4 +107,76 @@ for(const [index,part]of ['T1','T2'].entries()){
   assert.match(keyButton,/>공식 정답표<\/a>/);
   assert.ok(!keyButton.includes('>해설<'));
 }
+
+// The English site never serves a Korean file as the default (generic) file, nor the Korean marking scheme or answer
+// sheet in place of the official English one (APhO 2019: the owner saw 채점기준 and 답안지 on lang=en).
+const KOREAN_FILE=/(?:^|[_/-])KO(?:[_.]|$)|_ko\.pdf$|korean/i;
+const chunkWindow={};
+for(const file of fs.readdirSync(path.join(root,'catalogue')).filter(name=>/^theory-[a-z]+\.js$/.test(name)))
+  vm.runInNewContext(fs.readFileSync(path.join(root,'catalogue',file),'utf8'),{window:chunkWindow});
+for(const [source,theory] of [['theory.js',catalogue],['catalogue/',chunkWindow.THEORY]]){
+  for(const [key,years] of Object.entries(theory)) for(const [year,entry] of Object.entries(years)) for(const [part,slot] of Object.entries(entry.f||{})){
+    const where=`${source} ${key} ${year} ${part}`;
+    // a Korean file in a generic field is allowed only where the original itself is Korean and says so
+    for(const field of ['paper','sol','mark','answer','key']){
+      const file=slot[field];
+      if(typeof file!=='string'||!KOREAN_FILE.test(file)) continue;
+      const declared=field==='sol'?slot.solLang==='ko'||slot.paperLang==='ko':slot.paperLang==='ko';
+      assert.ok(declared,`${where}: Korean file ${file} stored as the default ${field} without a Korean language tag`);
+    }
+    if(slot.papers?.en) assert.doesNotMatch(slot.papers.en,KOREAN_FILE,`${where}: Korean file listed as the English paper`);
+  }
+}
+const apho2019=catalogue.apho['2019'];
+for(const part of ['T1','T2','T3']){
+  const slot=apho2019.f[part];
+  assert.equal(slot.mark,`APhO_2019_${part}M.pdf`,`APhO 2019 ${part}: official English marking scheme`);
+  assert.equal(slot.answer,`APhO_2019_${part}A.pdf`,`APhO 2019 ${part}: official English answer sheet`);
+  assert.equal(slot.ko.mark,`APhO_2019_${part}_M_KO.pdf`);
+  assert.equal(slot.ko.answer,`APhO_2019_${part}_A_KO.pdf`);
+}
+// The rendered cards: English links the English files (or none), Korean the Korean ones.
+const hrefs=card=>[...(card.main||[]),...(card.docs||[])].join('\n');
+const anchors=card=>[...hrefs(card).matchAll(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)].map(match=>({href:match[1],text:match[2]}));
+const renderCards=(language,key,year)=>{
+  context.lang=language; renderedCards.length=0; context.theoryHtml(key,{y:year}); return renderedCards.slice();
+};
+Object.assign(context,{MARK_HIDDEN:new Set(['ispho']),TL:(competition,name)=>name==='thyCnt'?count=>count+' problems':'',kpheSolutionNote:()=>'',contestHref:()=>'#',ORIGINAL_LAYOUT_PDF_VERSIONS:{}});
+context.UI.en=Object.assign({thyMark:'Marking scheme',thyAns:'Answer sheet',thyKo:'Korean',thyOrig:'Original',thyKoChip:'Korean',thyRev:'Revision',thyData:'Data',omrKey:'Answer key',omrGo:'OMR'},context.UI.en);
+context.UI.ko=Object.assign({thyMark:'채점 기준',thyAns:'답안지',thyOrig:'원문',thyRev:'수정',thyData:'데이터',omrKey:'정답',omrGo:'OMR'},context.UI.ko);
+const englishCards=renderCards('en','apho',2019);
+assert.equal(englishCards.length,3);
+for(const [index,part] of ['T1','T2','T3'].entries()){
+  const links=anchors(englishCards[index]);
+  assert.ok(links.some(link=>link.href===`APhO_2019_${part}M.pdf`&&/Marking scheme/.test(link.text)),`APhO 2019 ${part}: English marking scheme on lang=en`);
+  assert.ok(links.some(link=>link.href===`APhO_2019_${part}A.pdf`&&/Answer sheet/.test(link.text)),`APhO 2019 ${part}: English answer sheet on lang=en`);
+  for(const link of links) assert.doesNotMatch(link.href,KOREAN_FILE,`APhO 2019 ${part}: Korean file ${link.href} on lang=en`);
+}
+const koreanCardsApho=renderCards('ko','apho',2019);
+for(const [index,part] of ['T1','T2','T3'].entries()){
+  const links=anchors(koreanCardsApho[index]).map(link=>link.href);
+  assert.ok(links.includes(`APhO_2019_${part}_M_KO.pdf`),`APhO 2019 ${part}: Korean marking scheme on lang=ko`);
+  assert.ok(links.includes(`APhO_2019_${part}_A_KO.pdf`),`APhO 2019 ${part}: Korean answer sheet on lang=ko`);
+  assert.ok(!links.includes(`APhO_2019_${part}M.pdf`)&&!links.includes(`APhO_2019_${part}A.pdf`));
+}
+// Every competition and year: on lang=en no card links a Korean translation's marking scheme or answer sheet, and a
+// Korean file that is offered at all (a solution only published in Korean, a Korean paper beside the original) is
+// labelled as Korean.
+let englishCardCount=0;
+for(const [key,years] of Object.entries(catalogue)) for(const year of Object.keys(years)){
+  const entry=years[year], translated=new Set();
+  for(const slot of Object.values(entry.f||{})) for(const field of ['mark','answer']) if(slot.ko?.[field]&&slot.ko[field]!==slot[field]) translated.add(slot.ko[field]);
+  let cards;
+  try{ cards=renderCards('en',key,year); }catch(error){ throw new Error(`${key} ${year}: ${error.message}`); }
+  for(const card of cards){
+    englishCardCount++;
+    for(const link of anchors(card)){
+      assert.ok(!translated.has(link.href),`${key} ${year} ${card.code}: Korean ${link.href} linked on lang=en`);
+      const native=Object.values(entry.f||{}).some(slot=>slot.paperLang==='ko');
+      if(KOREAN_FILE.test(link.href)&&!native) assert.match(link.text,/Korean|한국어/,`${key} ${year} ${card.code}: unlabelled Korean ${link.href} on lang=en`);
+    }
+  }
+}
+assert.ok(englishCardCount>1000,'every theory card rendered in English');
+context.lang='en';
 console.log('Paper language catalogue, practice links, official keys, exam URLs and input validation passed.');

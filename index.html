@@ -1218,7 +1218,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
 <script src="league-view.js?v=19c48c94248c"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=a41004e92574"></script>
+<script src="site-catalogue.js?v=5f04df302543"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=af0e919623fe"></script>
@@ -6396,7 +6396,11 @@ function theoryHtml(key,yr){
     const has=ko&&!!(k.paper||k.sol||k.key||k.answer);
     const koreanOnly=ko&&key==="oibf";
     const o=(kv,fv)=>koreanOnly?[kv,""]:ko?(kv?[kv,""]:[fv,fv&&has?d.thyOrig:""]):(fv?[fv,""]:[kv,kv?d.thyKo:""]);
-     const P=o(k.paper,f.paper), S=o(k.sol,f.sol), M=o(k.mark,f.mark);
+     /* the marking scheme and the answer sheet are working documents of the reader's own sitting: the English site
+        links the original (official) ones only, never the Korean translation (no English file: no marking-scheme
+        button, and the answer sheet falls back to the sheets page in English) */
+     const own=(kv,fv)=>ko?o(kv,fv):[fv||"",""];
+     const P=o(k.paper,f.paper), S=o(k.sol,f.sol), M=own(k.mark,f.mark);
      if(S[0]===f.sol&&f.solLang&&f.solLang!==lang) S[1]=PaperLanguages.label(f.solLang,lang);
      const solutionLabel=(ko?k.solutionNotice:f.solutionNotice)?(ko?"해설 제공 안내":"Solution availability notice"):d.thySol;
      const paperLanguages=PaperLanguages.archiveChoices(key,lang,PaperLanguages.files({...f,ko:k}));
@@ -6422,7 +6426,7 @@ function theoryHtml(key,yr){
      const besideHref=(orig,en)=>`sim/compare.html?l=${encodeURIComponent(thyUrl(orig))}&r=${encodeURIComponent(thyUrl(en))}&lt=${encodeURIComponent(ko?"러시아어 원문":"Russian original")}&rt=${encodeURIComponent(ko?"영어판":"English edition")}&t=${encodeURIComponent((compOf(key)?.abbr||key.toUpperCase())+" "+yr.y+" · "+code)}&lang=${lang}`;
      const besideDocs=enBeside?[[f.paper,enBeside.paper,ko?"문제 · 영어판과 러시아어 원문 나란히":"Problems · English beside the Russian original"],[f.sol,enBeside.sol,ko?"해설 · 영어판과 러시아어 원문 나란히":"Solutions · English beside the Russian original"]].filter(x=>x[0]&&x[1]).map(([o2,e2,l2])=>`<a class="btn${ko?" ghost":""}" href="${esc(besideHref(o2,e2))}" target="_blank" rel="noopener">${l2}</a>`):[];
      if(enBeside&&!ko&&enBeside.sol){ S[0]=enBeside.sol; S[1]=""; }
-     const K=o(k.key,f.key), A=o(k.answer,f.answer);
+     const K=o(k.key,f.key), A=own(k.answer,f.answer);
     const titles=probs.map(q=>ko&&kt[q[0]]||q[1]), alt=ko?probs.map(q=>kt[q[0]]?q[1]:"").filter(Boolean):[];   /* the English site names the problems in English only */
     /* a card for several problems (a paper published whole) names the paper and lists the problems in its text */
     const many=titles.length>1;
