@@ -24,7 +24,7 @@
 | 문항 검토 | 지문·보기·그림·정답·해설 연결, 앞 문항 참조, 단위·부호·번역, 공식 정정 사항을 검토하고 분야·난이도 지정 |
 | 일일 문제 적재 | 현재 사용 방식에 맞는 이용 근거가 있고, 서버가 답안 형식에 맞게 채점할 수 있는 정규 문항 |
 
-현재 매니페스트는 출처 링크의 인계 자료입니다. 이 실행 환경의 네트워크에서는 시험 주최 기관 PDF의 다운로드 영수증을 만들 수 없었습니다. 시험지 링크를 확인한 연도 또는 회차의 수는 다운로드한 PDF나 문제은행에 적재한 문항 수와 구분합니다.
+매니페스트의 연도·회차는 출처 링크 범위입니다. F=ma 파일은 기존 HaslaLab 릴리스에서 확보한 문제지·답안·해설 PDF 72개를 GitHub Actions로 비공개 문제은행 R2에 복사했습니다. 신규 저장 63개와 기존 9개 모두 서버에서 다시 읽어 SHA-256을 확인했습니다. D1 접근은 기존 GitHub 자격 증명으로 HTTP 403을 반환했고, 문항 초안은 아직 적재되지 않았습니다. JEE·PhysicsBowl 및 AP Physics C는 출처 목록 단계입니다. [F=ma 저장 실행 기록](https://github.com/HaslaEdu/haslalab.github.io/actions/runs/46827514314)
 
 - **AP Physics C**는 `link-only`로 기록합니다. College Board는 공식 사이트 링크를 허용하며, 저작물의 생성형 AI 활용에는 허가를 부여하지 않는다고 안내합니다. HaslaLab 창작 문제는 기존 출처와 자체 채점으로 이어갑니다. [College Board 저작권 안내](https://privacy.collegeboard.org/copyright-trademark/request-instructions) · [활용 허가 안내](https://privacy.collegeboard.org/copyright-trademark/request-form)
 - **JEE**는 NTA의 복제 허가·출처 표시 조건과 JEE Advanced의 권리 표시를 파일별 이용 검토의 시작점으로 사용합니다. 원본 링크와 HaslaLab 내 원문 제공·번역·자동 채점에 필요한 이용 근거를 따로 기록합니다. [JEE Main 저작권 정책](https://jeemain.nta.nic.in/copyright-policy/) · [JEE Advanced 아카이브](https://jeeadv.ac.in/archive.html)
