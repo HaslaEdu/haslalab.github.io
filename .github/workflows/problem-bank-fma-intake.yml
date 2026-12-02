@@ -1,0 +1,76 @@
+name: F=ma private problem-bank intake
+
+on:
+  push:
+    branches: [codex/daily-practice-handoff]
+    paths: [".github/workflows/problem-bank-fma-intake.yml", "tools/problem-bank/fma-intake/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: problem-bank-fma-intake
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'HaslaEdu/haslalab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check access to the existing problem-bank targets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.HASLALAB_PROBLEM_BANK_IMPORT_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from urllib.error import HTTPError, URLError
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          opener = build_opener(NoRedirect())
+
+          token = os.environ.get("CLOUDFLARE_API_TOKEN")
+          if not token:
+              sys.exit("GitHub Actions has no Cloudflare import credential.")
+
+          account = "https://api.cloudflare.com/client/v4/accounts/3bcdf2f586d9d8486b3e473f27515f26"
+          bucket = account + "/r2/buckets/haslalab-problem-library"
+          database = account + "/d1/database/c2aacdf3-d96a-42dc-8dab-7d4b150d743d"
+
+          def check(label, url, payload=None):
+              request = Request(
+                  url,
+                  data=json.dumps(payload).encode() if payload is not None else None,
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+              )
+              try:
+                  with opener.open(request, timeout=20) as response:
+                      data = json.load(response)
+              except HTTPError as error:
+                  print(f"{label}: HTTP {error.code}")
+                  return None
+              except (URLError, ValueError):
+                  print(f"{label}: request or response failed")
+                  return None
+              if data.get("success") is not True:
+                  print(f"{label}: API did not report success")
+                  return None
+              print(f"{label}: available")
+              return data.get("result")
+
+          d1 = check("Problem-bank D1 query", database + "/query", {"sql": "SELECT 1 AS ok"})
+          managed = check("R2 managed domain configuration", bucket + "/domains/managed")
+          custom = check("R2 custom domain configuration", bucket + "/domains/custom")
+          if d1 is None or managed is None or custom is None:
+              sys.exit("Cloudflare access checks failed. No storage was modified.")
+          if managed.get("enabled") is not False or not isinstance(custom.get("domains"), list) or any(
+              domain.get("enabled") is not False for domain in custom["domains"]
+          ):
+              sys.exit("The private R2 bucket settings could not be confirmed. No storage was modified.")
+          PY
