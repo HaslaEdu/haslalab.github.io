@@ -233,3 +233,21 @@ button.stat.goal[aria-expanded=true]{border-color:var(--accent)}button.stat.goal
 .phonepage .stats,.phonepage .tabs,.phonepage .note{display:none}
 .session.phone h2{margin-top:0}.phbtns{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .filebtn.big{min-height:84px;font-size:17px}
+/* ── daily problems: the problem's difficulty for this learner, the rating move after a marking, and the settings ── */
+.shead .lvl.dprob,.dprob{font-weight:600}.dprob.d-easy{color:var(--ok);background:var(--ok-bg)}.dprob.d-mid{color:var(--accent);background:var(--accent-soft)}.dprob.d-hard{color:var(--amber);background:var(--amber-bg)}
+.todaylist small.dprob{border-radius:10px;padding:1px 8px;margin-left:4px;font-size:11px}
+.wrate{margin:6px 0;padding:6px 10px;border-radius:8px;background:var(--accent-soft);color:var(--ink)}.wrate b{color:var(--accent)}.wrate small{color:var(--muted);margin-left:6px}
+.dnote{color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:4px 10px}
+#dSetBtn{margin-left:6px;vertical-align:middle}
+.dset{margin:6px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt)}
+.dset fieldset{border:0;margin:0 0 10px;padding:0;min-width:0}.dset legend{font-weight:700;font-size:13px;margin-bottom:4px;padding:0}
+.dchks{display:flex;flex-wrap:wrap;gap:6px}.dchk{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;cursor:pointer;max-width:100%}
+.dchk input{margin:0;accent-color:var(--accent)}.dchk:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.dseg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.dseg label{display:flex}.dseg input{position:absolute;opacity:0;pointer-events:none}.dseg span{padding:7px 14px;min-height:36px;display:flex;align-items:center;gap:6px;cursor:pointer;background:var(--surface);font-size:14px}
+.dseg label+label span{border-left:1px solid var(--line)}.dseg input:checked+span{background:var(--accent);color:var(--surface)}.dseg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}.dseg small{opacity:.75}
+.drow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin:4px 0 10px}.drow label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.drow input[type=number],.drow select{min-height:38px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;max-width:100%}
+.drow input[type=range]{width:100%;accent-color:var(--accent)}.drow output{font-weight:400;color:var(--muted)}
+.dunits fieldset{margin-top:8px}
+@media(max-width:600px){.dset{padding:10px}.dseg{width:100%}.dseg label{flex:1}.dseg span{justify-content:center;padding:7px 6px;width:100%}.drow{grid-template-columns:1fr 1fr}}

@@ -6,8 +6,10 @@
      model (vision-provider.js visionJSON, the same direct path the lab and the problem-bank reader use: no OCR service,
      no stored photo), which transcribes the handwriting (TRANSCRIPT_POLICY) and marks each rubric item under the
      theory regulation of grading-rules.js. The code adds the marks, so the model never sets the total.
-     Every grading is recorded (practice_graded, no images) and, when the page sends the item's unit and step, moves the
-     unit's rating like an attempt with the fraction as the result.
+     Every grading is recorded (practice_graded, no images) and, when the page sends the item's unit and step, is the one
+     rating move for that answer (practice-progress.js rateGraded, S = points / total, bound to the grading's id; with
+     ctx 'daily' it also moves the study level's rating and the problem's difficulty). An appeal that changes the score
+     replays that move (replayGraded). docs/daily-practice/rating-model.md has the numbers.
      Quota: GRADE_FREE a day, GRADE_PLAN with a plan (kind 'grade' in ai_usage_daily, given back on a failure on our side,
      and on an unreadable page only UNREADABLE_REFUNDS times a day).
    - POST /api/learn/report: a wrong answer, typo, broken figure or bad translation, signed in or not (20 a day per
@@ -16,7 +18,7 @@ import { generate } from './ai-assistant.js';
 import { visionJSON, visionCapabilities, TRANSCRIPT_POLICY } from './vision-provider.js';
 import { rulesFor } from './grading-rules.js';
 import { planOf, takeOne, giveBack, utcDay, parseJson, LANGS, GRADE_FREE, GRADE_PLAN, ensureLearnSchema } from './learn-services.js';
-import { ensurePracticeSchema, updateRatingBy, START, MODES as PRACTICE_MODES, UNIT_RE } from './practice-progress.js';
+import { ensurePracticeSchema, rateGraded, replayGraded, UNIT_RE } from './practice-progress.js';
 import { leagueFromGrading } from './league.js';
 
 export const GRADE_SCHEMA = [
@@ -432,12 +434,16 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
       const attemptId = ins.meta.last_row_id;
       await DB.prepare('INSERT OR REPLACE INTO practice_graded_detail(attempt_id,transcript,read_transcript,items,confidence) VALUES(?,?,?,?,?)')
         .bind(attemptId, transcript, read ? read.transcript : null, JSON.stringify(result.items), confidence).run();
-      if (item.unit) await feedSkill(env, me.id, item, result, t).catch(() => {});
-      /* weekly league XP from this server-graded answer (league.js), less for the hints recorded on the problem today */
+      /* hints recorded on the problem today: they shrink the rating's rise and the league XP */
       const hints = await hintsSeen(env, me.id, item.id, t);
+      /* the one rating move for this answer, bound to this grading (a failure here never fails the grading) */
+      const rating = item.unit ? await rateGraded(env, me.id, {item, level, daily: body.ctx === 'daily', gradedId: attemptId, s: result.fraction, hints, t})
+        .catch(e => { console.error('rating', String(e?.message || e).slice(0, 200)); return null; }) : null;
+      /* weekly league XP from this server-graded answer (league.js), less for the hints recorded on the problem today */
       const league = await leagueFromGrading(env, me.id, item, result.band, t, hints), leagueXp = league.xp;
       return {...result, feedback: words(clip(raw.feedback, 2000), 120), transcript, rubric_source: rubricSource,
-        confidence, low_confidence: confidence != null && confidence < LOW_CONFIDENCE, left, attempt_id: attemptId, league_xp: leagueXp, goal_bonus: league.bonus, ...(league.today ? {league_today: league.today} : {})};
+        confidence, low_confidence: confidence != null && confidence < LOW_CONFIDENCE, left, attempt_id: attemptId, league_xp: leagueXp, goal_bonus: league.bonus, ...(league.today ? {league_today: league.today} : {}),
+        ...(rating ? {rating} : {})};
     }
     /* ── the phone hand-off: on a computer the page shows a QR (and a short link) for one problem; the learner's phone
        opens it with no sign-in, photographs the working and sends it here; the pages are read for the owner (one of
@@ -537,9 +543,13 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
         const band = bandOf(a.max > 0 ? score / a.max : 0);
         await DB.prepare('UPDATE practice_graded SET score=?,band=? WHERE id=?').bind(score, band, a.attempt_id).run();
       }
-      return await DB.prepare(`UPDATE practice_appeals SET status=?,new_score=?,reply=?,resolved_by=?,updated_at=? WHERE id=?
+      /* a changed score replays the grading's rating move with the new S (an upheld one changes nothing) */
+      const replay = status === 'changed' ? await replayGraded(env, a.attempt_id, a.max > 0 ? score / a.max : 0, t)
+        .catch(e => { console.error('rating replay', String(e?.message || e).slice(0, 200)); return null; }) : null;
+      const out = await DB.prepare(`UPDATE practice_appeals SET status=?,new_score=?,reply=?,resolved_by=?,updated_at=? WHERE id=?
         RETURNING id,attempt_id,item_id,note,status,old_score,new_score,max,reply,created_at,updated_at`)
         .bind(status, score, String(body.reply || '').trim() || null, me.id, t, a.id).first();
+      return replay ? {...out, rating: replay} : out;
     }
     if (p === '/api/learn/graded' && m === 'GET') {
       needUser(me);
@@ -589,17 +599,4 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
     }
     throw new HttpError(404, 'not_found');
   };
-}
-
-/* the unit's rating moves like an attempt, with the graded fraction as the result (practice-progress.js scale) */
-async function feedSkill(env, userId, item, result, t) {
-  if (!PRACTICE_MODES.includes(item.source)) return;
-  await ensurePracticeSchema(env);
-  const s = await env.DB.prepare('SELECT rating,n,right_n FROM practice_skills WHERE user_id=? AND unit=?').bind(userId, item.unit).first();
-  const rating = updateRatingBy(s ? s.rating : START, item.step, result.fraction), pass = result.band === 'pass';
-  await env.DB.batch([
-    env.DB.prepare('INSERT INTO practice_attempts(user_id,item_id,mode,unit,step,result,created_at) VALUES(?,?,?,?,?,?,?)')
-      .bind(userId, item.id, item.source, item.unit, item.step, pass ? 'right' : 'wrong', t),
-    env.DB.prepare('INSERT INTO practice_skills(user_id,unit,rating,n,right_n,last_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,unit) DO UPDATE SET rating=excluded.rating,n=excluded.n,right_n=excluded.right_n,last_at=excluded.last_at')
-      .bind(userId, item.unit, rating, (s?.n || 0) + 1, (s?.right_n || 0) + (pass ? 1 : 0), t)]);
 }

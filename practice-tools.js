@@ -160,6 +160,8 @@
     if(o.sol)it.sol=cut(o.sol,8000);
     if(Array.isArray(o.choices)&&o.choices.length)it.choices=o.choices.slice(0,8).map(c=>String(c).slice(0,600));
     it.points=Number(o.points)>0?Math.round(o.points):10;
+    /* the unit and (prior) step: the grading is then the answer's one rating move on the server */
+    if(typeof o.unit==='string'&&/^(?:[a-z]+\/[a-z_]+|[a-z]+\/\*|contest\/[a-z]+)$/.test(o.unit)&&Number(o.step)>=1&&Number(o.step)<=10){it.unit=o.unit;it.step=Math.round(Number(o.step)*100)/100;}
     return it;
   }
 
@@ -204,10 +206,128 @@
      units asked for first (weak ones) */
   function dailyPick(pool,rating,ctx){
     const c=ctx||{},rand=c.rand||Math.random,seen=c.seen||new Set(),solved=c.solved||{},units=new Set(c.units||[]);
-    const target=(rating-1000)/100+(c.spread??0.6)*(rand()*2-1);
+    const target=(rating+(c.offset||0)-1000)/100+(c.spread??0.6)*(rand()*2-1);
     const open=(pool||[]).filter(i=>i&&!seen.has(i.id));
-    const score=i=>Math.abs(i.s-target)*10+(solved[i.id]?6:0)+(units.size&&!units.has(i.u)?2:0)+rand();
+    /* a problem's calibrated rating (r) when there is one, else its step */
+    const score=i=>Math.abs((num(i.r)?(i.r-1000)/100:i.s)-target)*10+(solved[i.id]?6:0)+(units.size&&!units.has(i.u)?2:0)+rand();
     return open.map(i=>({i,k:score(i)})).sort((a,b)=>a.k-b.k)[0]?.i||null;
+  }
+  /* ── the rating model (docs/daily-practice/rating-model.md; the server's community/src/practice-rating.js has the same
+     numbers and the tests check both). One Elo scale: learners and problems, E = 1/(1+10^((R_item−R_user)/400)). ── */
+  const expectedP=(rU,rI)=>1/(1+10**((rI-rU)/400));
+  const PRIOR_MIN=1100,PRIOR_MAX=2000;
+  const clampN=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+  const priorOf=step=>{const x=Number(step);return clampN(stepR(clampN(Number.isFinite(x)&&step!==null&&step!==''?x:3,1,10)),PRIOR_MIN,PRIOR_MAX);};
+  /* a problem's prior as a (fractional) step: its learn-path step; a competition problem's step moved half a step a place
+     (problem 1 −0.5, 2 ±0, 3 +0.5, 4 and later +1); the problem bank's stars sit at step stars + 3 */
+  function itemPriorStep(item){
+    if(!item)return 3;
+    if(item.kind==='bank'&&num(Number(item.stars)))return clampN(Number(item.stars),1,5)+3;
+    const s=clampN(Number(item.s)||3,1,10);
+    if(item.kind==='contest'){const m=/(\d+)/.exec(String(item.key||item.id||'').split('~').pop()||'');if(m)return clampN(s+0.5*clampN(Number(m[1])-2,-1,2),1,10);}
+    return s;
+  }
+  const itemPrior=item=>priorOf(itemPriorStep(item));
+  const unitAlpha=n=>Math.min(0.5,Math.max(0,Number(n)||0)/((Number(n)||0)+10));
+  const effRating=(rL,unit)=>unit&&num(unit.rating)?rL+unitAlpha(unit.n)*(unit.rating-rL):rL;
+  const SOURCES={graded:{kscale:1,w:1},mc:{kscale:1,w:0.75},self:{kscale:0.5,w:0.5},giveup:{kscale:1,w:0.75}};
+  function outcomeOf(result){
+    if(result==='right')return{source:'mc',s:1};if(result==='wrong')return{source:'mc',s:0};
+    if(result==='solved')return{source:'self',s:1};if(result==='missed')return{source:'self',s:0};
+    if(result==='giveup')return{source:'giveup',s:0};return null;
+  }
+  const hintShrink=(delta,hints)=>delta>0?delta*Math.max(0,1-Math.max(0,Math.min(5,Math.floor(Number(hints)||0)))/3):delta;
+  function levelMove(o){
+    const src=SOURCES[o.source]||SOURCES.mc,e=expectedP(o.rating,o.rItem),S=clampN(Number(o.s)||0,0,1);
+    let delta=hintShrink(o.k*src.kscale*(S-e),o.hints);
+    if(o.source==='giveup')delta=Math.min(delta,-o.k/2);
+    const after=Math.round((o.bounds?clampN(o.rating+delta,o.bounds[0],o.bounds[1]):o.rating+delta)*10)/10;
+    return{after,e,delta:Math.round((after-o.rating)*10)/10,kscale:src.kscale};
+  }
+  const UNIT_K=32;
+  const unitMove=o=>Math.round((o.rating+hintShrink(UNIT_K*(SOURCES[o.source]||SOURCES.mc).kscale*(clampN(Number(o.s)||0,0,1)-expectedP(o.rating,o.rItem)),o.hints))*10)/10;
+  /* the level's state kept per level ({r, n, dir, at}) moved by one outcome: S between 0 and 1 against the problem's rating */
+  function dailyApplyS(d,level,rItem,s,source,hints,at){
+    const cur=d&&num(d.r)?d:{r:dailyStart(level),n:0,dir:0,at:0};
+    const m=levelMove({rating:cur.r,k:dailyK(cur.n|0),rItem,s,source,hints,bounds:dailyBounds(level)});
+    return{r:m.after,n:(cur.n|0)+1,dir:m.after>cur.r?1:m.after<cur.r?-1:0,at:at??Math.floor(Date.now()/1000),delta:m.delta,p:m.e};
+  }
+  /* the difficulty preference and the problem rating that gives its chance of success */
+  const DIFF_P={easy:0.8,mid:0.7,hard:0.55};
+  const targetRating=(rEff,p)=>rEff+400*Math.log10(1/clampN(p,0.05,0.95)-1);
+  const diffBand=p=>p>=0.75?'easy':p>=0.5?'mid':'hard';
+  const DIFF_WORDS={ko:{easy:'쉬움',mid:'보통',hard:'어려움'},en:{easy:'easy',mid:'medium',hard:'hard'}};
+  /* a problem said relative to the learner: "보통 · 예상 68%" */
+  function probLabel(p,lang){const b=diffBand(p),w=(DIFF_WORDS[lang]||DIFF_WORDS.en)[b];return{band:b,word:w,pct:Math.round(100*p)};}
+
+  /* ── the learner's settings for the daily problems (the server's cleanDailyPrefs is the same) ── */
+  const PREF_LEVELS=['L1','L2','L3','L4'],PREF_FORMATS=['mc','short','written'],PREF_DIFFS=['easy','mid','hard'],PREF_LANGS=['any','mine'];
+  const SOURCE_KEY=/^(?:calc|track:[a-z0-9]{1,16}|contest:[a-z0-9]{1,16})$/,UNIT_KEY=/^[a-z]+\/[a-z_]+$/;
+  function cleanDailyPrefs(v){
+    if(!isObj(v))return null;
+    const list=(x,ok,max)=>Array.isArray(x)?[...new Set(x.filter(y=>typeof y==='string'&&ok(y)))].slice(0,max):[];
+    const levels=list(v.levels,x=>PREF_LEVELS.includes(x),4),formats=list(v.formats,x=>PREF_FORMATS.includes(x),3);
+    const units=list(v.units,x=>UNIT_KEY.test(x),60),unitsOff=list(v.unitsOff,x=>UNIT_KEY.test(x)&&!units.includes(x),60);
+    const review=Number.isFinite(Number(v.review))?clampN(Math.round(Number(v.review)/5)*5,0,50):20;
+    const time=Number.isFinite(Number(v.time))?clampN(Math.round(Number(v.time)),0,30):0;
+    return{levels,off:list(v.off,x=>SOURCE_KEY.test(x),30),units,unitsOff,formats:formats.length?formats:[...PREF_FORMATS],
+      diff:PREF_DIFFS.includes(v.diff)?v.diff:'mid',review,time,lang:PREF_LANGS.includes(v.lang)?v.lang:'any',at:Math.max(0,Math.floor(Number(v.at)||0))};
+  }
+  /* the newer of the account's and this browser's */
+  const newerPrefs=(a,b)=>{const A=cleanDailyPrefs(a),B=cleanDailyPrefs(b);if(!A)return B;if(!B)return A;return B.at>A.at?B:A;};
+  /* an item's source key (for "leave out") and its format */
+  const sourceKey=i=>i.from==='contest'||i.kind==='contest'?'contest:'+i.c:i.from||'';
+  const srcLang=i=>i.from==='calc'||i.kind==='contest'||i.kind==='exam'?'ko':'*';
+
+  /* ── today's daily problems, the same for a learner all day (seeded by learner and day): due reviews first, then
+     problems near the rating that gives the chosen chance of success, within the learner's filters, weak units first,
+     a mix of units and formats, recently seen ones last. Filters that leave too few are loosened one at a time
+     (formats, units, sources, then everything) and said on the screen.
+     ctx: {prefs, count, rLevel(lv), skills:{unit:{rating,n}}, due:[ids], once:Set, wrong:{id:at}, recent:{id:at},
+       solved:{id:…}, now, seed, lang, fmt(item), itemR(item)} ── */
+  function hash32(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}return h>>>0;}
+  const seedRand=(seed,id)=>hash32(seed+'|'+id)/4294967296;
+  function filterPool(pool,P,fmt,skip){
+    const units=new Set(P.units),off=new Set(P.unitsOff),src=new Set(P.off),formats=new Set(P.formats);
+    return pool.filter(i=>{
+      if(!skip.has('sources')&&src.has(sourceKey(i)))return false;
+      if(!skip.has('units')){if(units.size&&(i.kind==='contest'||!units.has(i.u)))return false;if(off.has(i.u))return false;}
+      if(!skip.has('formats')&&!formats.has(fmt(i)))return false;
+      return true;
+    });
+  }
+  function dailyPlan(pool,ctx){
+    const c=ctx||{},P=cleanDailyPrefs(c.prefs)||cleanDailyPrefs({}),count=Math.max(1,Math.min(50,Math.floor(Number(c.count)||10)));
+    const fmt=c.fmt||(i=>i.kind==='contest'?'written':'mc'),itemR=c.itemR||(i=>num(i.r)?i.r:itemPrior(i)),skills=c.skills||{},recent=c.recent||{},solved=c.solved||{},wrong=c.wrong||{};
+    const now=c.now??Math.floor(Date.now()/1000),seed=String(c.seed||''),pT=DIFF_P[P.diff];
+    const rL=lv=>num(c.rLevel?.(lv))?c.rLevel(lv):dailyStart(lv||'L1');
+    const byId=new Map();for(const i of pool||[])if(i&&!byId.has(i.id))byId.set(i.id,i);
+    const all=[...byId.values()];
+    /* the filters, loosened one at a time while too few problems are left */
+    const skip=new Set(),notes=[];let cand=filterPool(all,P,fmt,skip);
+    for(const step of ['formats','units','sources']){if(cand.length>=count)break;skip.add(step);notes.push(step);cand=filterPool(all,P,fmt,skip);}
+    if(cand.length<count&&cand.length<all.length){notes.push('all');cand=all;}
+    const view=i=>{const r=itemR(i),rE=effRating(rL(i.lv),skills[i.u]),p=expectedP(rE,r);return{...i,r,p,rEff:rE};};
+    const chosen=[],taken=new Set();
+    /* reviews: due today (a hint's "again tomorrow" among them), then earlier misses; a hint's promise is kept up to half */
+    const due=[...new Set([...(c.due||[]),...Object.entries(wrong).sort((a,b)=>a[1]-b[1]).map(([id])=>id)])].filter(id=>byId.has(id));
+    const once=due.filter(id=>c.once?.has?.(id)).length;
+    const nRev=Math.min(due.length,Math.max(Math.round(count*P.review/100),Math.min(once,Math.ceil(count/2))));
+    const dueSorted=[...due].sort((a,b)=>(c.once?.has?.(b)?1:0)-(c.once?.has?.(a)?1:0));
+    for(const id of dueSorted.slice(0,nRev)){taken.add(id);chosen.push({...view(byId.get(id)),why:'review'});}
+    /* weak units: well below the level, or not tried yet */
+    const weak=i=>{const k=skills[i.u];if(!k||!(k.n>0))return i.kind==='contest'?0:0.3;if(k.n<3)return 0;return clampN((rL(i.lv)-k.rating)/200,0,1);};
+    const base=cand.filter(i=>!taken.has(i.id)&&!wrong[i.id]).map(i=>{const v=view(i),t=targetRating(v.rEff,pT);
+      const seen=recent[i.id]&&now-recent[i.id]<14*86400?3:0,done=solved[i.id]?2:0,lang=P.lang==='mine'&&srcLang(i)!=='*'&&srcLang(i)!==c.lang?0.5:0;
+      return{v,cost:Math.abs(v.r-t)/100+seen+done-weak(i)+lang+0.6*seedRand(seed,i.id),w:weak(i)};});
+    const perUnit={},perFmt={};
+    while(chosen.length<count&&base.length){
+      let best=-1,bc=Infinity;
+      for(let k=0;k<base.length;k++){const b=base[k],x=b.cost+1*(perUnit[b.v.u]||0)+0.3*(perFmt[fmt(b.v)]||0);if(x<bc){bc=x;best=k;}}
+      const b=base.splice(best,1)[0];perUnit[b.v.u]=(perUnit[b.v.u]||0)+1;perFmt[fmt(b.v)]=(perFmt[fmt(b.v)]||0)+1;
+      chosen.push({...b.v,why:b.w>=0.3&&b.v.kind!=='contest'?'weak':Math.abs(b.v.p-pT)>0.12&&b.v.p<pT?'stretch':'new'});
+    }
+    return{items:chosen,pool:cand,notes,matches:cand.length,target:pT};
   }
   /* hints: each one shown takes 25 % off the problem's XP, never below 25 % (league.js hintMult, the same rule) */
   const HINT_STEP=0.25,HINT_FLOOR=0.25;
@@ -250,7 +370,7 @@
   /* ── progress backup: a JSON file with {app, version, exported, state}. Import checks every field and keeps only
      what has the right shape; merging keeps the newer entry for each item ── */
   const APP='haslalab-practice',VERSION=1;
-  const FIELDS=['profile','xp','days','level','solved','wrong','skills','bank','contest','review','later','recent','goalDay','diagAt','graded','gradedHist','studyLevel','streakCfg','intro','dailyR'];
+  const FIELDS=['profile','xp','days','level','solved','wrong','skills','bank','contest','review','later','recent','goalDay','diagAt','graded','gradedHist','studyLevel','streakCfg','intro','dailyR','dailyPrefs'];
   function exportOf(saved,when){
     const state={};for(const k of FIELDS)if(saved&&saved[k]!==undefined)state[k]=saved[k];
     return{app:APP,version:VERSION,exported:when||new Date().toISOString(),state};
@@ -282,6 +402,7 @@
     if(isObj(s.streakCfg)&&Array.isArray(s.streakCfg.pauses))out.streakCfg={pauses:s.streakCfg.pauses.filter(pauseOk).slice(-12)};
     const im=mapOf(s.intro,num);if(im)out.intro=im;
     const dm=mapOf(s.dailyR,d=>isObj(d)&&num(d.r)&&Number.isInteger(d.n)&&d.n>=0);if(dm){for(const k of Object.keys(dm))if(!LEVEL_STEPS[k])delete dm[k];else{const [lo,hi]=dailyBounds(k);dm[k]={...dm[k],r:Math.max(lo,Math.min(hi,dm[k].r))};}out.dailyR=dm;}
+    const dp=cleanDailyPrefs(s.dailyPrefs);if(dp)out.dailyPrefs=dp;
     if(!Object.keys(out).length)return{ok:false,error:'empty'};
     return{ok:true,state:out};
   }
@@ -311,6 +432,7 @@
     if(B.streakCfg){const seen=new Set(),list=[];for(const p of [...pausesOf(A.streakCfg),...pausesOf(B.streakCfg)]){const k=p.from+p.to;if(!seen.has(k)){seen.add(k);list.push(p);}}out.streakCfg={pauses:list.sort((x,y)=>x.from<y.from?-1:1).slice(-12)};}
     if(B.intro)out.intro=obj(A.intro,B.intro,mx);
     if(B.dailyR)out.dailyR=obj(A.dailyR,B.dailyR,(x,y)=>(Number(y?.n)||0)>(Number(x?.n)||0)?y:x);
+    if(B.dailyPrefs)out.dailyPrefs=newerPrefs(A.dailyPrefs,B.dailyPrefs);
     return out;
   }
   /* ── streak: a day missed does not end it once a week (the week's freeze, used by itself and back each Monday), and
@@ -450,7 +572,9 @@
     return out;
   }
 
-  return{LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,HANDOFF_RE,handoffLink,
+  return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,unitAlpha,effRating,SOURCES,outcomeOf,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
+    PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
+    LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,

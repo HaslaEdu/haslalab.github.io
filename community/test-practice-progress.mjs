@@ -162,3 +162,74 @@ test('an older practice_attempts table gets the new columns',async()=>{
   assert.deepEqual({...db.prepare("SELECT hints,ctx FROM practice_attempts WHERE item_id='ap1-u1-001'").get()},{hints:2,ctx:'daily'});
   assert.equal(db.prepare("SELECT hints FROM practice_attempts WHERE item_id='old-1'").get().hints,0);
 });
+
+/* ── the rating model (docs/daily-practice/rating-model.md): events, self-marks, problem calibration and its guards ── */
+test('every daily rating move is logged: server time, ratings before and after, problem rating, prediction, S, K, source, hints',async()=>{
+  const {env,route,db}=setup();
+  const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:4.5,result,ctx:'daily',level:'L1',at:999_000,...over});
+  let r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','hint'),a('ap1-u1-001','right',{hints:0})]},me,env);
+  const e=db.prepare('SELECT * FROM practice_rating_events').get();
+  assert.equal(e.created_at,1_000_000,'the server\'s clock, not the page\'s');
+  assert.deepEqual([e.item_id,e.level,e.unit,e.source,e.hints,e.verified,e.s,e.p,e.r_item,e.r_eff,e.r_level_before,e.k,e.kscale],['ap1-u1-001','L1','mechanics/energy','mc',1,0,1,0.5,1450,1450,1450,48,1]);
+  assert.equal(e.r_level_after,1450+16,'the hint recorded before the answer shrinks the rise');assert.equal(e.delta,16);
+  assert.deepEqual(r.events.map(x=>[x.item_id,x.delta,x.source]),[['ap1-u1-001',16,'mc']]);
+  assert.equal(db.prepare("SELECT level FROM practice_attempts WHERE result='right'").get().level,'L1','the attempt keeps its level');
+  /* "I solved it" without a marking: half the move */
+  r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-002','solved')]},me,env);
+  const self=r.events[0];assert.equal(self.source,'self');
+  const full=Math.round(48*(1-1/(1+10**((1450-1466)/400)))*10)/10;
+  assert.ok(Math.abs(self.delta-full/2)<=0.051,'a self-mark moves the level half as far');
+  /* the problem's prior is fixed the first time it is seen */
+  await route('/api/practice/attempts','POST',{attempts:[a('opho-2020-T~3','giveup',{mode:'contest',unit:'contest/opho',step:7.5})]},me,env);
+  assert.equal(db.prepare("SELECT prior FROM practice_item_stats WHERE item_id='opho-2020-T~3'").get().prior,1750);
+  const own=await route('/api/practice/rating-events','GET',{},me,env);
+  assert.deepEqual(own.events.map(x=>x.source),['giveup','self','mc']);assert.equal((await route('/api/practice/rating-events','GET',{},other,env)).events.length,0);
+});
+
+test('problem calibration: first answers only, learners with history, a daily cap, no made-up runs; shrunk to the prior',async()=>{
+  const {env,route,db,tick}=setup();
+  const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:5,result,ctx:'daily',level:'L1',...over});
+  const counted=()=>db.prepare('SELECT COALESCE(SUM(item_counted),0) AS n FROM practice_rating_events').get().n;
+  /* a new learner: their first five answers do not move any problem */
+  await route('/api/practice/attempts','POST',{attempts:[1,2,3,4,5].map(i=>a('warm-'+i,i%2?'right':'wrong'))},me,env);
+  assert.equal(counted(),0);
+  assert.deepEqual({...db.prepare("SELECT n,rating,prior FROM practice_item_stats WHERE item_id='warm-1'").get()},{n:0,rating:1500,prior:1500});
+  r0:{
+    const r=await route('/api/practice/attempts','POST',{attempts:[a('target','wrong')]},me,env);
+    const st=db.prepare("SELECT * FROM practice_item_stats WHERE item_id='target'").get(),ev=r.events[0];
+    assert.equal(ev.source,'mc');assert.equal(counted(),1);
+    const d=16*0.75*(ev.p-0);assert.equal(st.raw,Math.round((1500+d)*10)/10,'client-checked answers weigh 0.75');
+    assert.equal(st.n,0.75);assert.equal(st.rating,Math.round((1500+0.75/20.75*(st.raw-1500))*10)/10,'shown rating pulled to the prior');
+  }
+  /* the same learner on the same problem another day: not a first answer */
+  tick(86401);
+  await route('/api/practice/attempts','POST',{attempts:[a('target','right')]},me,env);
+  assert.equal(db.prepare("SELECT users FROM practice_item_stats WHERE item_id='target'").get().users,1);
+  /* a learner who answered it outside the daily problems first: not a first answer either */
+  await route('/api/practice/attempts','POST',{attempts:[{item_id:'seen-before',mode:'track',unit:'mechanics/energy',step:5,result:'right'}]},me,env);
+  await route('/api/practice/attempts','POST',{attempts:[a('seen-before','right')]},me,env);
+  assert.equal(db.prepare("SELECT n FROM practice_item_stats WHERE item_id='seen-before'").get().n,0);
+  /* at most 20 problem updates a day per learner */
+  tick(86401);
+  await route('/api/practice/attempts','POST',{attempts:Array.from({length:30},(_,i)=>a('cap-'+i,i%2?'right':'wrong'))},me,env);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM practice_item_stats WHERE item_id LIKE 'cap-%' AND n>0").get().n,20);
+  /* made-up runs: every answer right on problems far above the learner */
+  const cheat={id:9};
+  await route('/api/practice/attempts','POST',{attempts:Array.from({length:20},(_,i)=>a('hard-'+i,'right',{step:9}))},cheat,env);
+  tick(86401);
+  await route('/api/practice/attempts','POST',{attempts:[a('hard-x','right',{step:9})]},cheat,env);
+  assert.equal(db.prepare("SELECT n FROM practice_item_stats WHERE item_id='hard-x'").get().n,0,'an anomalous run teaches the problem nothing');
+  /* the calibrated ratings, for the page */
+  await fails(route('/api/practice/items','GET',{},null,env),'login_required');
+  const items=(await route('/api/practice/items','GET',{},me,env)).items;
+  assert.ok(items.target&&items.target[1]===0.75);assert.equal(items['warm-1'],undefined,'problems with no answers behind them are left to their prior');
+});
+
+test('an answer bound to a grading is recorded but moves nothing (the grading moved it once)',async()=>{
+  const {env,route,db}=setup();
+  const r=await route('/api/practice/attempts','POST',{attempts:[{item_id:'opho-2020-T~1',mode:'contest',unit:'contest/opho',step:6.5,result:'solved',ctx:'daily',level:'L3',graded:42}]},me,env);
+  assert.equal(r.daily.L3,undefined);assert.equal(r.events,undefined);assert.equal(r.league_xp,0);
+  assert.equal(db.prepare('SELECT graded_id FROM practice_attempts').get().graded_id,42);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_skills').get().n,0);
+  await fails(route('/api/practice/attempts','POST',{attempts:[{item_id:'opho-2020-T~1',mode:'contest',unit:'contest/opho',step:7,result:'solved',graded:'x'}]},me,env),'bad_attempt');
+});

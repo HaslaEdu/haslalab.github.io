@@ -254,3 +254,16 @@ test('hints: 25 % off the problem\'s XP per hint, never below 25 %; the server\'
   assert.equal((await route('/api/practice/attempts','POST',{attempts:[attempt('ap1-u1-004',{result:'giveup',ctx:'daily',level:'L1'})]},me)).league_xp,0);
   assert.equal(xpOf(db,9,week),30);
 });
+
+test('an attempt bound to a grading earns no league XP of its own, even a day later; the grading paid for it',async()=>{
+  const {route,db,tick}=setup(),me=user(7),week='2026-11-23';
+  const jpeg='data:image/jpeg;base64,'+Buffer.concat([Buffer.from([0xff,0xd8,0xff,0xe0]),Buffer.alloc(200)]).toString('base64');
+  const g=await route('/api/learn/grade','POST',{item:{id:'ap1-u1-002',source:'track',q:'A ball falls 5 m. Speed?',answer:'9.9 m/s',sol:'v=sqrt(2gh)',unit:'mechanics/energy',step:4},pages:[jpeg],level:'L1',lang:'en',ctx:'daily'},me);
+  assert.equal(g.league_xp,18);assert.equal(g.rating.source,'graded');
+  tick(86400);
+  const r=await route('/api/practice/attempts','POST',{attempts:[attempt('ap1-u1-002',{step:4,result:'solved',ctx:'daily',level:'L1',graded:g.attempt_id})]},me);
+  assert.equal(r.league_xp,0);assert.equal(xpOf(db,7,week),18);assert.equal(r.events,undefined,'and moves no rating');
+  /* hinted daily answers keep their XP rule: 25 % off per hint */
+  const h=await route('/api/practice/attempts','POST',{attempts:[attempt('ap1-u1-003',{result:'hint',ctx:'daily',level:'L1'}),attempt('ap1-u1-003',{ctx:'daily',level:'L1',hints:1})]},me);
+  assert.equal(h.league_xp,15);assert.equal(h.events[0].source,'mc');
+});

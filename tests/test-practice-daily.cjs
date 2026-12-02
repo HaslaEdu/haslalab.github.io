@@ -133,11 +133,36 @@ test('the daily flow: one problem a screen; skip moves on; "I solved it" is off 
   assert.match(js,/record\(item\.id,kindMode\(item\),item\.u,item\.s,'giveup'\);\s*delete saved\.wrong\[item\.id\];delete saved\.review\[item\.id\];/);
   assert.match(js,/flash\(tr\('dGiveUpNote'\)\);next\(\);/);
   /* the daily answer carries its context, level and hints; a daily hinted answer is right with hints, not "solved" */
-  assert.match(js,/if\(!extra&&isDaily\(s\)&&s\.current\?\.id===item_id\)extra=\{ctx:'daily',level:s\.lv,hints:s\.hints\|0\};/);
+  assert.match(js,/if\(!extra&&isDaily\(s\)&&s\.current\?\.id===item_id\)extra=\{ctx:'daily',level:s\.current\.lv\|\|s\.lv,hints:s\.hints\|0\};/);
   assert.match(js,/const result=ok\?\(s\.hints&&!isDaily\(s\)\?'solved':'right'\):'wrong';/);
   /* the picks follow the daily difficulty, reviews first */
-  assert.match(js,/const reviews=\[\.\.\.new Set\(\[\.\.\.dueNow\(\),/);assert.match(js,/if\(isDaily\(s\)\)return pickDaily\(s\);/);
+  assert.match(js,/H\.dailyPlan\(items,\{prefs:prefsNow\(\),count:todayCount\(\),[\s\S]{0,200}?due:dueNow\(\),once:onceDue\(\)/);assert.match(js,/if\(isDaily\(s\)\)return pickDaily\(s\);/);
   /* copy in both languages */
   for(const k of ['giveUp','dContinue','dLevel','dHintCost','dHintTomorrow','dGiveUpNote','dSkipNote','dWait','wPhone','wMore','hoTitle','hoWait','hoGot','phTitle','phSent','phBad'])
     assert.match(js,new RegExp(k+":'[^']+'[\\s\\S]*"+k+":'[^']+'"),k+' in both languages');
+});
+
+test('the rating model on the page: one move per answer, a grading binds it, the problem\'s difficulty shown, the settings panel',()=>{
+  const js=read('practice.js'),css=read('practice.css');
+  /* the move per answer: S from the result against the problem's rating; a self-mark counts half; a bound answer moves nothing */
+  assert.match(js,/const o=H\.outcomeOf\(result\),rItem=Number\.isFinite\(cur\?\.r\)\?cur\.r:H\.priorOf\(step\),nx=H\.dailyApplyS\(/);
+  assert.match(js,/if\(extra\?\.ctx==='daily'&&H\.DAILY_RESULTS\.includes\(result\)&&!extra\.graded\)/);
+  assert.match(js,/\.\.\.\(extra\?\.graded\?\{graded:extra\.graded\}:\{\}\)/,'the bound answer tells the server');
+  assert.match(js,/const bound=W\.gradedId\?\{[^\n]*graded:W\.gradedId\}:undefined;\s*record\(item\.id,ctx\.mode,ctx\.unit,ctx\.step,mv\.result,bound\);/);
+  assert.match(js,/if\(Number\.isInteger\(j\.attempt_id\)\)W\.gradedId=j\.attempt_id;/);
+  assert.match(js,/body=\{\.\.\.body,ctx:'daily',level:s\.current\.lv\|\|s\.lv\|\|body\.level\}/,'a daily grading says it is one');
+  assert.match(js,/ctx\.gradeItem=\(\)=>\(\{\.\.\.gi\(\),unit:ctx\.unit,step:gradeStepOf\(item,ctx\)\}\)/,'the grading carries the unit and prior step');
+  assert.match(js,/id="wRate">/,'the marked answer shows how the rating moved');
+  assert.match(js,/m\.source==='self'\?' \('\+tr\('dSelfHalf'\)\+'\)'/,'a self-mark says it counted half');
+  /* the problem's difficulty relative to the learner, from the calibrated ratings */
+  assert.match(js,/\$\{dailyChip\(item\)\}/);assert.match(js,/\$\{dailyChip\(s\.current\)\}/);
+  assert.match(js,/api\('\/api\/practice\/items'\)/);assert.match(js,/return items\.map\(i=>\(\{\.\.\.i,r:itemRating\(i\)\}\)\);/);
+  /* settings: saved to the account and on this device; saving picks again; loosened filters are said */
+  assert.match(js,/api\('\/api\/me\/learner\/daily','POST',\{prefs:v\}\)/);assert.match(js,/state\.learnerPrefs=r\?\.daily_prefs\|\|null/);
+  assert.match(js,/id="dNote">\$\{tr\('dLoosened'\)\}/);
+  assert.match(js,/state\.session=\{[^\n]*total:todayCount\(\)\}/,'as many problems as the daily goal');
+  assert.match(js,/const limitOf=\(\)=>/);assert.match(js,/flash\(tr\('dTimeUp'\)\)/);
+  for(const k of ['dSet','dSetNote','dSetLevels','dSetSources','dSetUnits','dSetFormats','dSetDiff','dSetReview','dSetCount','dSetTime','dSetLang','dFmt_mc','dFmt_short','dFmt_written','dDiff_easy','dDiff_mid','dDiff_hard','dDiffNote','dLoosened','dPred','dSelfHalf','dTimeUp','dSrc_calc'])
+    assert.match(js,new RegExp(k+":'[^']+'[\\s\\S]*"+k+":'[^']+'"),k+' in both languages');
+  assert.match(css,/\.dset\{/);assert.match(css,/\.dprob\.d-hard\{/);assert.match(css,/@media\(max-width:600px\)\{\.dset\{/);
 });

@@ -48,7 +48,11 @@
       avgTime:'평균 풀이 시간',vsSuggested:'권장',strike:'이 보기 지우기',unstrike:'이 보기 되살리기',
       settings:'진도 관리',exportP:'진도 내보내기',importP:'불러오기',resetP:'초기화',resetConfirm:'이 기기의 진도를 모두 지울까요? 되돌릴 수 없습니다. 계정에 저장된 기록은 남습니다.',importDone:'불러왔습니다. 문제마다 더 최근 기록을 남겼습니다.',resetDone:'이 기기의 진도를 지웠습니다.',imp_not_json:'JSON 파일이 아닙니다.',imp_not_backup:'하슬라랩 진도 파일이 아닙니다.',imp_version:'이 페이지에서 읽을 수 없는 버전입니다.',imp_empty:'파일에 불러올 기록이 없습니다.',settingsNote:'진도는 이 기기에 저장됩니다. 파일로 내보내 두면 다른 브라우저로 옮기거나 나중에 되살릴 수 있습니다. 복습 목록과 나중에 풀기는 계정에 저장되지 않으니 파일로 옮기세요.',
       giveUp:'못 풀겠어요',dContinue:'계속',dLevel:'난이도',dHintNone:'이 문제에는 힌트가 없습니다',dHintCost:'힌트 {n}개 · 이 문제 XP {p}%',dHintTomorrow:'내일 오늘의 문제에 한 번 더 나옵니다.',dSolStep:'풀이 첫 단계',dChoicesHint:'보기를 보여 줍니다',
-      dGiveUpNote:'괜찮습니다. 다음 문제는 조금 더 쉽게 고릅니다.',dSkipNote:'건너뛰었습니다',dWait:'답을 고르거나 풀이를 채점받으면 누를 수 있습니다',dSelfMark:'채점할 수 없어 스스로 표시합니다 (XP 절반)',dSolvedWithHints:'힌트를 써서 풀었습니다',
+      dGiveUpNote:'괜찮습니다. 다음 문제는 조금 더 쉽게 고릅니다.',
+      dSet:'오늘의 문제 설정',dSetNote:'고른 범위 안에서 날마다 같은 규칙으로 문제를 고릅니다. 계정에 저장되고, 로그인하지 않으면 이 기기에만 저장됩니다.',dSetLevels:'레벨 (여러 개 가능)',dSetSources:'출처',dSetUnits:'단원 (끄면 빼고 냅니다)',dSetFormats:'형식',dSetDiff:'난이도',dSetReview:'복습 비율',dSetCount:'하루 문제 수',dSetTime:'문제당 시간',dSetLang:'출처 언어',
+      dFmt_mc:'객관식',dFmt_short:'단답 (숫자·식)',dFmt_written:'서술형',dDiff_easy:'쉽게',dDiff_mid:'적당히',dDiff_hard:'도전',dDiffNote:'예상 정답률 {p}% 근처의 문제를 고릅니다.',dTimeOff:'제한 없음',dMin:'{n}분',dLang_any:'상관없음',dLang_mine:'내 언어 원문 우선',
+      dSetSave:'저장',dSetSaved:'저장했습니다. 오늘의 문제를 다시 골랐습니다.',dSetLocal:'이 기기에 저장했습니다.',dSetFail:'계정에 저장하지 못해 이 기기에 저장했습니다.',dSetClose:'닫기',dSetAll:'모두',dSetNone:'모두 끄기',
+      dLoosened:'조건에 맞는 문제가 모자라 조건을 풀었습니다',dL_formats:'형식',dL_units:'단원',dL_sources:'출처',dL_all:'모든 조건',dPred:'예상 정답률',dSelfHalf:'자가 채점: 절반만 반영',dTimeUp:'정한 시간이 지났어요. 계속 풀어도 됩니다.',dRateMove:'레이팅',dGot:'받은 점수',dSrc_calc:'한국 시험 계산 문제',dSkipNote:'건너뛰었습니다',dWait:'답을 고르거나 풀이를 채점받으면 누를 수 있습니다',dSelfMark:'채점할 수 없어 스스로 표시합니다 (XP 절반)',dSolvedWithHints:'힌트를 써서 풀었습니다',
       wPhone:'휴대폰으로',wMore:'다른 방법',hoTitle:'휴대폰으로 찍어 올리기',hoStep1:'휴대폰 카메라로 QR을 찍으세요.',hoStep2:'열린 화면에서 풀이를 찍어 보내세요. 로그인은 필요 없습니다.',hoStep3:'읽은 내용이 여기에 나오면 확인하고 채점하세요.',hoLink:'QR이 안 되면 휴대폰에서 이 주소를 여세요',hoWait:'휴대폰을 기다리는 중…',hoGot:'휴대폰에서 {n}쪽을 받았습니다. 아래에서 읽은 내용을 확인하세요.',hoExpired:'QR 시간이 지났습니다.',hoNew:'새 QR 받기',hoFail:'QR을 만들지 못했습니다. 잠시 뒤에 다시 시도하세요.',hoGraded:'이 QR로 보낸 풀이는 채점했습니다.',
       phTitle:'풀이 사진 보내기',phIntro:'컴퓨터에서 연 문제의 풀이를 찍어 보내세요. 보내면 컴퓨터 화면에 읽은 내용이 나옵니다.',phSend:'보내기',phSent:'보냈습니다. 컴퓨터 화면에서 읽은 내용을 확인하고 채점하세요.',phBad:'이 QR은 만료되었거나 잘못되었습니다. 컴퓨터에서 새 QR을 받으세요.',phUsed:'이 QR로는 더 보낼 수 없습니다. 컴퓨터에서 새 QR을 받으세요.',phAgain:'다른 사진으로 다시 보내기',phProblem:'문제',
       dHas:'이 문제에 쓰던 풀이가 있습니다',dHome:'쓰던 풀이가 있습니다',dPages:'페이지',dPad:'패드',dResume:'이어서 쓰기',dDrop:'지우기',dSaved:'이 기기에 자동 저장됩니다',
@@ -100,7 +104,11 @@
       avgTime:'Average time',vsSuggested:'suggested',strike:'Cross out this choice',unstrike:'Bring this choice back',
       settings:'Progress backup',exportP:'Export progress',importP:'Import',resetP:'Reset',resetConfirm:'Clear all progress on this device? This cannot be undone. Progress saved on your account stays.',importDone:'Imported. For each problem the newer record was kept.',resetDone:'Progress on this device is cleared.',imp_not_json:'That is not a JSON file.',imp_not_backup:'That is not a HaslaLab progress file.',imp_version:'This page cannot read that file’s version.',imp_empty:'The file has no progress to import.',settingsNote:'Progress is kept on this device. Export it to a file to move it to another browser or restore it later. The review queue and saved problems are not stored on your account, so move them with a file.',
       giveUp:'I can’t solve this',dContinue:'Continue',dLevel:'Difficulty',dHintNone:'This problem has no hints',dHintCost:'{n} hint(s) · {p}% of this problem’s XP',dHintTomorrow:'It comes back once in tomorrow’s problems.',dSolStep:'First step of the solution',dChoicesHint:'Showing the choices',
-      dGiveUpNote:'That’s fine. The next problems will be a little easier.',dSkipNote:'Skipped',dWait:'Pick an answer or get your working marked first',dSelfMark:'Marking is not available, so you mark it yourself (half XP)',dSolvedWithHints:'Solved with hints',
+      dGiveUpNote:'That’s fine. The next problems will be a little easier.',
+      dSet:'Daily problem settings',dSetNote:'Problems are picked by the same rule every day within what you choose. Saved to your account, or on this device when you are not signed in.',dSetLevels:'Levels (one or more)',dSetSources:'Sources',dSetUnits:'Units (off: left out)',dSetFormats:'Formats',dSetDiff:'Difficulty',dSetReview:'Review share',dSetCount:'Problems a day',dSetTime:'Time per problem',dSetLang:'Source language',
+      dFmt_mc:'Multiple choice',dFmt_short:'Short answer (number or formula)',dFmt_written:'Written',dDiff_easy:'Easier',dDiff_mid:'Just right',dDiff_hard:'Challenge',dDiffNote:'Problems you are expected to get right about {p}% of the time.',dTimeOff:'No limit',dMin:'{n} min',dLang_any:'Any',dLang_mine:'Prefer originals in my language',
+      dSetSave:'Save',dSetSaved:'Saved. Today’s problems were picked again.',dSetLocal:'Saved on this device.',dSetFail:'Could not save to your account; saved on this device.',dSetClose:'Close',dSetAll:'All',dSetNone:'None',
+      dLoosened:'Too few problems matched, so some settings were loosened',dL_formats:'formats',dL_units:'units',dL_sources:'sources',dL_all:'all settings',dPred:'expected',dSelfHalf:'self-marked: counts half',dTimeUp:'Your time is up. You can keep going.',dRateMove:'Rating',dGot:'scored',dSrc_calc:'Calculation problems from Korean exams',dSkipNote:'Skipped',dWait:'Pick an answer or get your working marked first',dSelfMark:'Marking is not available, so you mark it yourself (half XP)',dSolvedWithHints:'Solved with hints',
       wPhone:'With your phone',wMore:'Other ways',hoTitle:'Take the photo with your phone',hoStep1:'Scan the QR code with your phone’s camera.',hoStep2:'Photograph your working on the page that opens and send it. No sign-in needed.',hoStep3:'When the reading appears here, check it and get it marked.',hoLink:'If the QR does not work, open this address on your phone',hoWait:'Waiting for your phone…',hoGot:'{n} page(s) arrived from your phone. Check the reading below.',hoExpired:'The QR code has expired.',hoNew:'Get a new QR code',hoFail:'Could not make a QR code. Try again in a moment.',hoGraded:'The working sent with this QR has been marked.',
       phTitle:'Send a photo of your working',phIntro:'Photograph your working for the problem open on your computer and send it. The reading then shows on the computer.',phSend:'Send',phSent:'Sent. Check the reading on your computer and get it marked.',phBad:'This QR code has expired or is wrong. Get a new one on your computer.',phUsed:'No more sends with this QR code. Get a new one on your computer.',phAgain:'Send other photos instead',phProblem:'Problem',
       dHas:'You have unsent working for this problem',dHome:'You have unsent working',dPages:'pages',dPad:'pad',dResume:'Continue',dDrop:'Discard',dSaved:'Saved on this device as you go',
@@ -147,17 +155,29 @@
     const at=Math.floor(Date.now()/1000),s=state.session;
     /* a daily problem's answer carries its context, study level and hints, and moves the daily difficulty (once a day per
        problem, as the server does; the server's value replaces this one for members) */
-    if(!extra&&isDaily(s)&&s.current?.id===item_id)extra={ctx:'daily',level:s.lv,hints:s.hints|0};
-    if(extra?.ctx==='daily'&&H.DAILY_RESULTS.includes(result)){
+    if(!extra&&isDaily(s)&&s.current?.id===item_id)extra={ctx:'daily',level:s.current.lv||s.lv,hints:s.hints|0};
+    /* a daily problem's step is its prior on the rating scale (a competition problem's place moves it): the server fixes
+       the problem's starting difficulty from it */
+    const cur=isDaily(s)&&s.current?.id===item_id?s.current:null;
+    if(extra?.ctx==='daily'&&cur)step=Math.round(H.itemPriorStep(cur)*100)/100;
+    /* one rating move per daily answer (practice-tools.js levelMove, the server's practice-rating.js): S from the result,
+       against the problem's rating; a self-mark counts half. An answer bound to a grading moved nothing here: the
+       grading did, on the server (applyGrade shows it) */
+    let unitDone=false;
+    if(extra?.ctx==='daily'&&H.DAILY_RESULTS.includes(result)&&!extra.graded){
       const d=today();if(saved.dailyDay?.d!==d)saved.dailyDay={d,ids:[]};
-      if(!saved.dailyDay.ids.includes(item_id)){saved.dailyDay.ids.push(item_id);saved.dailyR[extra.level]=H.dailyApply(saved.dailyR[extra.level],extra.level,step,result,extra.hints,at);}
+      if(!saved.dailyDay.ids.includes(item_id)){saved.dailyDay.ids.push(item_id);
+        const o=H.outcomeOf(result),rItem=Number.isFinite(cur?.r)?cur.r:H.priorOf(step),nx=H.dailyApplyS(saved.dailyR[extra.level],extra.level,rItem,o.s,o.source,extra.hints,at);
+        saved.dailyR[extra.level]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};state.lastMove={id:item_id,delta:nx.delta,source:o.source};
+        const k=saved.skills[unit]||{unit,rating:START,n:0,right_n:0,last_at:at};k.rating=H.unitMove({rating:k.rating,rItem,s:o.s,source:o.source,hints:extra.hints});k.n++;if(o.s>=0.7)k.right_n++;k.last_at=at;saved.skills[unit]=k;unitDone=true;}
     }
-    if(result==='place'){const k=saved.skills[unit];if(!k||!k.n)saved.skills[unit]={unit,rating:stepRating(step),n:0,right_n:0,last_at:at};}
+    if(extra?.graded||unitDone){}
+    else if(result==='place'){const k=saved.skills[unit];if(!k||!k.n)saved.skills[unit]={unit,rating:stepRating(step),n:0,right_n:0,last_at:at};}
     else if(result!=='skip'&&result!=='hint'){const k=saved.skills[unit]||{unit,rating:START,n:0,right_n:0,last_at:at};k.rating=updateRating(k.rating,step,result);k.n++;if(result==='right'||result==='solved')k.right_n++;k.last_at=at;saved.skills[unit]=k;}
     /* the daily goal counts problems got right (or marked solved), each once a day, as the server's league does */
     if(result==='right'||result==='solved'){const d=today();if(saved.goalDay?.d!==d||!Array.isArray(saved.goalDay.ids))saved.goalDay={d,n:saved.goalDay?.d===d?saved.goalDay.n|0:0,ids:[]};
       if(!saved.goalDay.ids.includes(item_id)){const before=goalNow();saved.goalDay.ids.push(item_id);saved.goalDay.n++;goalCrossed(before);}}
-    saved.queue.push({item_id,mode,unit,step,result,at,...(extra?.hints?{hints:Math.min(5,extra.hints)}:{}),...(extra?.ctx?{ctx:extra.ctx,level:extra.level}:{})});if(saved.queue.length>500)saved.queue=saved.queue.slice(-500);
+    saved.queue.push({item_id,mode,unit,step,result,at,...(extra?.hints?{hints:Math.min(5,extra.hints)}:{}),...(extra?.ctx?{ctx:extra.ctx,level:extra.level}:{}),...(extra?.graded?{graded:extra.graded}:{})});if(saved.queue.length>500)saved.queue=saved.queue.slice(-500);
     save();if(result==='hint')sync();else scheduleSync();
   }
   /* the merge rule lives in practice-tools.js (accountMerge), where the tests check a first sign-in carries a guest's progress over */
@@ -181,6 +201,7 @@
         if(r.league_today){state.today={...(state.today||{}),...r.league_today};state.todayAt=today();}
         if(r.goal_bonus>0){state.today={...(state.today||{}),earned:true,earned_xp:r.goal_bonus};goalMoment(r.goal_bonus);}
         if(r.daily)dailyMerge(r.daily,true);
+        for(const e of r.events||[])if(state.lastMove?.id===e.item_id&&e.level)state.lastMove={...state.lastMove,delta:e.delta};
         const sent=new Set(batch);saved.queue=saved.queue.filter(a=>!sent.has(a));saved.skills=state.serverOld?H.skillsMerge(saved.skills,r.skills):{...saved.skills,...Object.fromEntries((r.skills||[]).map(k=>[k.unit,k]))};save();
       }
       const r=await api('/api/practice/state','POST',{state:stateOf()});Object.assign(saved,mergeState(stateOf(),r.state));save();state.sync='saved';
@@ -201,8 +222,23 @@
       saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};}
   }
   const isDaily=s=>!!s&&s.daily===true&&!s.diag;
-  const dailyNow=()=>saved.dailyR[studyLevel()]||{r:H.dailyStart(studyLevel()),n:0,dir:0,at:0};
-  const dailyText=()=>`${tr('dLevel')}: ${H.dailyLabel(saved.dailyR[studyLevel()],studyLevel(),state.lang==='ko'?'ko':'en').text}`;
+  /* the level of the problem on screen (today's set can draw from several levels), else the study level */
+  const curLv=()=>{const s=state.session;return isDaily(s)&&/^L[1-4]$/.test(s.current?.lv||'')?s.current.lv:isDaily(s)&&s.lv?s.lv:studyLevel();};
+  const dailyNow=()=>saved.dailyR[curLv()]||{r:H.dailyStart(curLv()),n:0,dir:0,at:0};
+  /* how the last answer moved the rating, shown after it: "+4.8", and a self-mark says it counted half */
+  const moveText=()=>{const m=state.lastMove,s=state.session;if(!m||!isDaily(s)||s.current?.id!==m.id||!Number.isFinite(m.delta))return '';
+    return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta).toFixed(1)+(m.source==='self'?' ('+tr('dSelfHalf')+')':'');};
+  const dailyText=()=>`${tr('dLevel')}: ${H.dailyLabel(saved.dailyR[curLv()],curLv(),state.lang==='ko'?'ko':'en').text}${moveText()}`;
+  /* the problem relative to the learner: its predicted chance from the level's rating (pulled towards the unit's) and the
+     problem's own rating */
+  function probOf(item){
+    if(!item)return null;const lv=/^L[1-4]$/.test(item.lv||'')?item.lv:curLv(),r=Number.isFinite(item.r)?item.r:H.itemPrior(item);
+    const rL=(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r;return H.expectedP(H.effRating(rL,saved.skills[item.u]),r);
+  }
+  function dailyChip(item){
+    const p=probOf(item);if(p==null)return '';const L=H.probLabel(p,state.lang==='ko'?'ko':'en');
+    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(tr('dPred'))} ${L.pct}%">${esc(L.word)} · ${esc(tr('dPred'))} ${L.pct}%</span>`;
+  }
   /* a new learner (or a new level) starts at medium */
   function dailyEnsure(level){if(!saved.dailyR[level]){saved.dailyR[level]={r:H.dailyStart(level),n:0,dir:0,at:Math.floor(Date.now()/1000)};}}
   /* a short line at the bottom of the screen as the page moves on (skip, "I can't solve this") */
@@ -395,11 +431,13 @@
   /* the daily set: reviews as listed; any other planned problem while it is within a step of the current difficulty, else
      one picked near it now (after "I can't solve this" the next problems come easier at once) */
   function pickDaily(s){
-    const plan=s.items.find(i=>!s.seen.has(i.id)),r=dailyNow().r,st=(r-1000)/100;
-    if(plan&&(plan.why==='review'||Math.abs(plan.s-st)<=1.25))return plan;
+    const plan=s.items.find(i=>!s.seen.has(i.id)),lv=plan?.lv||s.lv||studyLevel(),off=H.targetRating(0,H.DIFF_P[prefsNow().diff]);
+    const r=(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r;
+    if(plan&&(plan.why==='review'||Math.abs((Number.isFinite(plan.r)?plan.r:H.itemPrior(plan))-(H.effRating(r,saved.skills[plan.u])+off))<=125))return plan;
     if(plan)s.seen.add(plan.id);
     const units=s.items.filter(i=>i.why==='weak').map(i=>i.u);
-    return H.dailyPick(s.pool.filter(i=>!saved.wrong[i.id]||i.id===plan?.id),r,{seen:s.seen,solved:solvedMap(),units})||plan||null;
+    const open=s.pool.filter(i=>!saved.wrong[i.id]||i.id===plan?.id),same=open.filter(i=>!i.lv||i.lv===lv);
+    return H.dailyPick(same.length?same:open,r,{seen:s.seen,solved:solvedMap(),units,offset:off})||plan||null;
   }
   function next(){
     const s=state.session;
@@ -649,7 +687,7 @@
     const body=item?item.b.map(b=>b.f?`<figure><img src="practice/contest/fig/${encodeURIComponent(b.f)}" width="${b.w}" height="${b.h}" alt="" loading="lazy"></figure>`:textHtml(b.t)).join(''):'';
     const daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
-      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(nameOf(c.name))}</span>${daily?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>`:''}<span class="lvl">${esc(label)}</span>${title?`<span>${esc(title)}</span>`:''}${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/setTotal(s))}%"></i></span><span>${s.n}/${setTotal(s)}</span>`:''}${paceHtml(paceItem)}</div>
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(nameOf(c.name))}</span>${daily?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(s.current)}`:''}<span class="lvl">${esc(label)}</span>${title?`<span>${esc(title)}</span>`:''}${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/setTotal(s))}%"></i></span><span>${s.n}/${setTotal(s)}</span>`:''}${paceHtml(paceItem)}</div>
       ${item?`<div class="q" id="qtext">${body}</div>`:''}
       <div class="langrow">${tr('paper')}: ${langs.map(([l,u])=>`<button type="button" class="${!item&&l===pref[0]?'cur':''}" data-pdf="${esc(u)}">${L[l]||l} PDF</button>`).join('')} <a href="${esc(pref[1])}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
       <div id="pdf" class="pdf"${item?' hidden':''} role="document" aria-label="${esc(nameOf(c.name))} ${esc(label)}"><p class="src">${tr('loading')}</p></div>
@@ -709,24 +747,16 @@
       /* lower is more urgent: a weak rating, few attempts, or a long gap since the last one */
       return{u,k,r,step:ratingStep(r),urgency:r-Math.min(days,30)*4-(k?0:60)+(k&&k.n>=6&&k.right_n/k.n>0.8?80:0)};}).sort((a,b)=>a.urgency-b.urgency);
   }
-  /* the steps come from the daily difficulty (one rating for the level, H.dailyUpdate), with a little spread; the units
-     from the unit ratings (weak and long-untouched first). Due reviews come first: hinted problems from yesterday and
-     earlier misses */
+  /* today's problems (practice-tools.js dailyPlan, docs/daily-practice/rating-model.md §5): due reviews first (a hint's
+     "again tomorrow" among them), then problems near the rating that gives the chosen chance of success, within the
+     learner's settings, weak units first and a mix of units and formats. The same all day: seeded by learner and day */
+  const onceDue=()=>new Set(Object.entries(saved.review).filter(([,r])=>r.once&&r.due<=today()).map(([id])=>id));
+  const fmtOf=i=>i.kind==='contest'?'written':canType(i)?'short':'mc';
+  const todayCount=()=>Math.max(1,Math.min(50,dailyGoal()||10));
   function chooseToday(items){
-    const byUnit={};for(const it of items)(byUnit[it.u]||=[]).push(it);
-    const status=unitStatus(Object.keys(byUnit)),chosen=[],taken=new Set();
-    const base=(dailyNow().r-1000)/100,jit=()=>base+(Math.random()-.5)*1.2;
-    const add=it=>{if(it&&!taken.has(it.id)&&chosen.length<SESSION){taken.add(it.id);chosen.push({...it,why:it.why});}};
-    const near=(u,step,why)=>{const pool=(byUnit[u]||[]).filter(i=>!taken.has(i.id)&&!saved.solved[i.id]&&!saved.wrong[i.id]);
-      pool.sort((a,b)=>Math.abs(a.s-step)-Math.abs(b.s-step)+(Math.random()-.5)*.4);return pool[0]&&{...pool[0],why};};
-    const byId=new Map(items.map(i=>[i.id,i]));
-    const reviews=[...new Set([...dueNow(),...Object.entries(saved.wrong).sort((a,b)=>a[1]-b[1]).map(([id])=>id)])].filter(id=>byId.has(id)).slice(0,4);
-    for(const id of reviews)add({...byId.get(id),why:'review'});
-    for(const st of status.slice(0,3)){add(near(st.u,jit(),'weak'));add(near(st.u,jit(),'weak'));}
-    const strong=[...status].filter(x=>x.k&&x.k.n>=3).sort((a,b)=>b.r-a.r)[0];
-    if(strong)add(near(strong.u,base+1,'stretch'));
-    for(const st of status.slice(3)){if(chosen.length>=SESSION)break;add(near(st.u,jit(),'new'));}
-    return{chosen,status};
+    const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:lv=>(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r,skills:saved.skills,
+      due:dueNow(),once:onceDue(),wrong:saved.wrong,recent:saved.recent,solved:solvedMap(),seed:String(saved.profile?.at||'')+'|'+today(),lang:state.lang,fmt:fmtOf});
+    return{chosen:plan.items,status:unitStatus([...new Set(items.map(i=>i.u))]),notes:plan.notes,pool:plan.pool};
   }
   async function todayHome(){
     /* the first visit: the four level cards, then the first problem (the full questions stay in Settings) */
@@ -734,7 +764,7 @@
     state.mode='today';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(todayHome);return;}
-    const {chosen,status}=chooseToday(items);
+    const {chosen,status,notes,pool}=chooseToday(items);
     const why={review:tr('whyReview'),weak:tr('whyWeak'),stretch:tr('whyStretch'),new:tr('whyNew')};
     const counts=chosen.reduce((m,i)=>(m[i.why]=(m[i.why]||0)+1,m),{});
     const weakUnits=[...new Set(chosen.filter(i=>i.why==='weak').map(i=>i.u))];
@@ -752,10 +782,12 @@
     const dueCard=due?`<button type="button" class="area unit duecard" id="dueGo"><span class="name"><b>${tr('dueCard')}</b><small>${tr('dueToday')} ${due} · ${tr('startReview')}</small></span><span>→</span></button>`:'';
     const lv=studyLevel(),lvCard=`<button type="button" class="area unit levelbar" id="lvGo"><span class="name"><small>${tr('lvTitle')} ${lv.slice(1)} · ${tr('lvCurrent')}</small><b>${esc(levelName(lv))}</b></span><span class="btnlink">${tr('lvChange')}</span></button>`;
     $('app').innerHTML=`<div id="draftHome"></div>${lvCard}${placeCard}${dueCard}<section class="session today">
-        <h2>${tr('todayTitle')} <a href="#" class="src" id="editProfile">${tr('editProfile')}</a></h2>
-        <p class="dlvline"><span class="tag">${esc(dailyText())}</span></p>
+        <h2>${tr('todayTitle')} <a href="#" class="src" id="editProfile">${tr('editProfile')}</a> <button type="button" class="mini" id="dSetBtn" aria-expanded="${!!state.dSetOpen}" aria-controls="dSetBox">⚙ ${tr('dSet')}</button></h2>
+        <div id="dSetBox"></div>
+        <p class="dlvline"><span class="tag">${esc(dailyText())}</span> <span class="src">${esc(tr('dDiffNote').replace('{p}',Math.round(100*H.DIFF_P[prefsNow().diff])))}</span></p>
+        ${notes.length?`<p class="src dnote" id="dNote">${tr('dLoosened')}: ${notes.map(n=>tr('dL_'+n)).join(', ')}</p>`:''}
         <p class="src">${Object.entries(counts).map(([k,n])=>`${why[k]} ${n}`).join(' · ')}${weakUnits.length?` · ${tr('focus')}: ${weakUnits.map(u=>esc(unitPlace(u))).join(', ')}`:''}</p>
-        <ol class="todaylist">${chosen.map(i=>`<li><span class="tag ${i.why}">${why[i.why]}</span> ${esc(itemPlace(i))} <small>${tr('step')} ${i.s}</small></li>`).join('')}</ol>
+        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span> ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(L.word)} · ${L.pct}%</small></li>`;}).join('')}</ol>
         <div class="actions"><button type="button" class="primary" id="startToday"${chosen.length?'':' disabled'}>${tr('startToday')}</button></div>
       </section>
       <div class="areas suggest">
@@ -765,7 +797,8 @@
       ${top.length?`<section class="area skills"><h2>${tr('mySkills')}</h2><table><thead><tr><th>${tr('unit')}</th><th>${tr('step')}</th><th>${tr('accuracy')}</th></tr></thead><tbody>${top.slice(0,12).map(x=>`<tr><td>${esc(unitPlace(x.u))}</td><td>${x.step} <span class="lv lv${levelOf(x.step)}">${tr(LEVELS[levelOf(x.step)])}</span></td><td>${Math.round(100*x.k.right_n/Math.max(1,x.k.n))}% <small>(${x.k.n})</small></td></tr>`).join('')}</tbody></table></section>`:`<p class="src">${tr('noSkills')}</p>`}
       ${settingsHtml()}`;
     if($('dueGo'))$('dueGo').onclick=reviewHome;wireSettings(todayHome);$('lvGo').onclick=levelHome;
-    $('startToday').onclick=()=>startTodaySession(chosen,items);
+    $('startToday').onclick=()=>startTodaySession(chosen,pool);
+    $('dSetBtn').onclick=()=>{state.dSetOpen=!state.dSetOpen;paintDailySettings();};if(state.dSetOpen)paintDailySettings();
     $('sugBank').onclick=()=>{state.bankField=field[0];bankStart(field[0],fieldStars);};
     if($('diagGo'))$('diagGo').onclick=diagStart;
     $('editProfile').onclick=e=>{e.preventDefault();startHome(true);};
@@ -773,6 +806,59 @@
     reportHeight();
     draftHomeCard(todayHome);
   }
+  /* ── "오늘의 문제 설정": levels, sources, units, formats, difficulty, review share, problems a day, time per problem and
+     source language. Saved to the account (POST /api/me/learner/daily) and on this device; saving picks today's set
+     again. The problems a day are the daily goal (1–50, the goal's own rules) ── */
+  const chk=(name,value,on,label)=>`<label class="dchk"><input type="checkbox" name="${name}" value="${esc(value)}"${on?' checked':''}><span>${esc(label)}</span></label>`;
+  function readDailyForm(){
+    const f=$('dSetForm');if(!f)return prefsNow();
+    const vals=n=>[...f.querySelectorAll(`input[name="${n}"]`)],on=n=>vals(n).filter(x=>x.checked).map(x=>x.value),off=n=>vals(n).filter(x=>!x.checked).map(x=>x.value);
+    const prev=state.dSetDraft||prefsNow();
+    return H.cleanDailyPrefs({levels:on('dl'),off:[...prev.off.filter(k=>!vals('ds').some(x=>x.value===k)),...off('ds')],units:[],unitsOff:off('du'),formats:on('df'),
+      diff:f.querySelector('input[name="dd"]:checked')?.value,review:Number($('dRev').value),time:Number($('dTime').value),lang:$('dLang').value,at:prev.at});
+  }
+  async function paintDailySettings(){
+    const box=$('dSetBox');if(!box)return;$('dSetBtn')?.setAttribute('aria-expanded',String(!!state.dSetOpen));
+    if(!state.dSetOpen){box.innerHTML='';state.dSetDraft=null;reportHeight();return;}
+    await Promise.all([loadTracks().catch(()=>[]),loadContests().catch(()=>[])]);
+    const P=state.dSetDraft||prefsNow(),levels=P.levels.length?P.levels:[studyLevel()],count=Number($('dCount')?.value)||todayCount();
+    const srcs=new Map();
+    for(const L of H.STUDY_LEVELS.filter(L=>levels.includes(L.key))){
+      if(L.calc)srcs.set('calc',tr('dSrc_calc'));
+      for(const t of L.tracks)srcs.set('track:'+t,nameOf(state.tracks?.find(x=>x.key===t)?.name)||t);
+      for(const c of L.contests)srcs.set('contest:'+c,nameOf(state.contests?.find(x=>x.key===c)?.name)||c);
+    }
+    const times=[0,1,2,3,5,10,15,20,30];
+    box.innerHTML=`<form class="dset" id="dSetForm"><p class="src">${tr('dSetNote')}</p>
+      <fieldset><legend>${tr('dSetLevels')}</legend><div class="dchks">${H.STUDY_LEVELS.map(L=>chk('dl',L.key,levels.includes(L.key),L.key.slice(1)+' · '+nameOf(L.name))).join('')}</div></fieldset>
+      <fieldset><legend>${tr('dSetSources')}</legend><div class="dchks">${[...srcs].map(([k,n])=>chk('ds',k,!P.off.includes(k),n)).join('')}</div></fieldset>
+      <fieldset><legend>${tr('dSetFormats')}</legend><div class="dchks">${H.PREF_FORMATS.map(f=>chk('df',f,P.formats.includes(f),tr('dFmt_'+f))).join('')}</div></fieldset>
+      <fieldset><legend>${tr('dSetDiff')}</legend><div class="dseg" role="radiogroup">${H.PREF_DIFFS.map(d=>`<label><input type="radio" name="dd" value="${d}"${P.diff===d?' checked':''}><span>${tr('dDiff_'+d)} <small>${Math.round(100*H.DIFF_P[d])}%</small></span></label>`).join('')}</div>
+        <p class="src">${esc(tr('dDiffNote').replace('{p}',Math.round(100*H.DIFF_P[P.diff])))}</p></fieldset>
+      <div class="drow"><label>${tr('dSetCount')} <input type="number" id="dCount" min="1" max="50" step="1" value="${count}" inputmode="numeric"></label>
+        <label>${tr('dSetReview')} <input type="range" id="dRev" min="0" max="50" step="5" value="${P.review}"> <output id="dRevOut">${P.review}%</output></label>
+        <label>${tr('dSetTime')} <select id="dTime">${times.map(t=>`<option value="${t}"${P.time===t?' selected':''}>${t?esc(tr('dMin').replace('{n}',t)):tr('dTimeOff')}</option>`).join('')}</select></label>
+        <label>${tr('dSetLang')} <select id="dLang">${H.PREF_LANGS.map(l=>`<option value="${l}"${P.lang===l?' selected':''}>${tr('dLang_'+l)}</option>`).join('')}</select></label></div>
+      <details class="alt dunits"${P.unitsOff.length?' open':''}><summary>${tr('dSetUnits')}${P.unitsOff.length?` <small>(−${P.unitsOff.length})</small>`:''}</summary>
+        ${P_AREAS().map(a=>`<fieldset><legend>${esc(areaName(a))}</legend><div class="dchks">${a.subtopics.map(sub=>{const k=a.key+'/'+sub.key;return chk('du',k,!P.unitsOff.includes(k),unitName(k));}).join('')}</div></fieldset>`).join('')}</details>
+      <div class="actions start"><button type="submit" class="primary" id="dSetSave">${tr('dSetSave')}</button><button type="button" id="dSetClose">${tr('dSetClose')}</button><span class="src" id="dSetMsg" role="status"></span></div></form>`;
+    const f=$('dSetForm');
+    $('dRev').oninput=()=>{$('dRevOut').textContent=$('dRev').value+'%';};
+    f.querySelectorAll('input[name="dl"]').forEach(x=>x.onchange=()=>{state.dSetDraft=readDailyForm();paintDailySettings();});
+    f.querySelectorAll('input[name="dd"]').forEach(x=>x.onchange=()=>{f.querySelector('.dseg+.src').textContent=tr('dDiffNote').replace('{p}',Math.round(100*H.DIFF_P[x.value]));});
+    $('dSetClose').onclick=()=>{state.dSetOpen=false;paintDailySettings();};
+    f.onsubmit=async e=>{
+      e.preventDefault();const v=readDailyForm(),g=Math.floor(Number($('dCount').value));
+      v.at=Math.floor(Date.now()/1000);saved.dailyPrefs=v;state.dSetDraft=null;
+      let msg=tr('dSetLocal');$('dSetSave').disabled=true;
+      if(LF()?.isDailyGoal?.(g)??(g>=1&&g<=50)){if(token()&&state.learner?.country){try{const r=await api('/api/me/learner','PUT',{country:state.learner.country,daily_goal:g});if(r?.country)state.learner=r;}catch(err){}}
+        else{saved.dailyGoal=g;if(saved.profile)saved.profile.daily=g;}}
+      if(token()){try{const r=await api('/api/me/learner/daily','POST',{prefs:v});if(r?.daily_prefs){state.learnerPrefs=r.daily_prefs;saved.dailyPrefs=r.daily_prefs;}msg=tr('dSetSaved');}catch(err){msg=tr('dSetFail');}}
+      save();state.dSetOpen=false;todayHome();flash(msg);
+    };
+    reportHeight();
+  }
+  const P_AREAS=()=>P.AREAS||[];
   /* after a reload or a crash: the newest unsent working, one tap from where it was */
   async function draftHomeCard(back){
     const d=await Drafts.latest().catch(()=>null),box=$('draftHome');
@@ -861,7 +947,7 @@
   function sessionHead(s,item){
     const name=s.diag?tr('diagTitle'):s.assignment?s.label:s.fixed?(s.label||tr('tabToday'))+' · '+unitName(item.u):s.mode==='track'?s.label:unitName(s.unit);
     const total=setTotal(s);
-    return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span>${isDaily(s)?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>`:`<span class="lvl">${tr('step')} ${item.s}</span>`}<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>`;
+    return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span>${isDaily(s)?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(item)}`:`<span class="lvl">${tr('step')} ${item.s}</span>`}<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>`;
   }
 
   /* ── the member's plan: tutor questions left today (GET /api/learn/plan) ── */
@@ -870,10 +956,12 @@
   const SETTINGS_HREF='/#/community/account?section=learning';
   async function loadLearner(){
     if(!token()){state.learner=null;state.learnerDone=true;return null;}
-    try{const r=await api('/api/me/learner');state.learner=r&&r.country?r:null;state.learnerMissing=!state.learner;}catch(e){state.learner=null;state.learnerMissing=false;}
+    try{const r=await api('/api/me/learner');state.learner=r&&r.country?r:null;state.learnerPrefs=r?.daily_prefs||null;state.learnerMissing=!state.learner;}catch(e){state.learner=null;state.learnerMissing=false;}
     state.learnerDone=true;return state.learner;
   }
   const dailyGoal=()=>state.learner?.daily_goal||saved.profile?.daily||saved.dailyGoal||0;
+  /* the daily problems' settings: the newer of the account's (GET /api/me/learner) and this browser's */
+  const prefsNow=()=>H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({});
   const countryOf=()=>state.learner?.country||'';
   async function loadPlan(){if(!token()){state.plan={plan:'guest',tutorLeft:0};return;}try{state.plan=await api('/api/learn/plan');}catch(e){state.plan=null;if(/api 404/.test(e.message))state.serverOld=true;}}
 
@@ -1243,12 +1331,24 @@
   }
   /* the problems a learner starts on: their exams, as graded items */
   /* the problems a learner starts on: the chosen level's pool (practice-tools.js STUDY_LEVELS), as set items */
+  /* the daily settings' levels (or the study level), each problem tagged with its level and carrying its rating: the
+     calibrated one from the server (GET /api/practice/items) when it has answers behind it, else its prior */
   async function startPool(){
-    const items=await levelItems(studyLevel());
-    return items.length?items:allTrackItems();
+    const P=prefsNow(),levels=P.levels.length?P.levels:[studyLevel()],seen=new Set(),out=[];
+    await loadItemRatings();
+    const lists=await Promise.all(levels.map(lv=>levelItems(lv).then(a=>a.map(i=>({...i,lv}))).catch(()=>[])));
+    for(const i of lists.flat())if(!seen.has(i.id)){seen.add(i.id);out.push(i);}
+    const items=out.length?out:(await allTrackItems()).map(i=>({...i,lv:studyLevel()}));
+    return items.map(i=>({...i,r:itemRating(i)}));
+  }
+  const itemRating=i=>{const c=state.itemR?.[i.id];return Array.isArray(c)&&Number.isFinite(c[0])?c[0]:H.itemPrior(i);};
+  async function loadItemRatings(){
+    if(!token()||state.itemRAt>Date.now()-600000)return;
+    try{const r=await api('/api/practice/items');if(r&&typeof r.items==='object')state.itemR=r.items;state.itemRAt=Date.now();}catch(e){state.itemRAt=Date.now();}
   }
   /* the home page's own problem: today's set starts at once, one problem after another, no list in between */
-  function startTodaySession(chosen,pool){dailyEnsure(studyLevel());state.session={unit:'today',fixed:true,daily:true,lv:studyLevel(),pool:pool||chosen,items:chosen,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0};next();}
+  function startTodaySession(chosen,pool){dailyEnsure(studyLevel());for(const lv of new Set(chosen.map(i=>i.lv).filter(Boolean)))dailyEnsure(lv);state.lastMove=null;
+    state.session={unit:'today',fixed:true,daily:true,lv:studyLevel(),pool:pool||chosen,items:chosen,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0,total:todayCount()};next();}
   /* the home page's first visit: only the four level cards, then the first problem. The full questions (region, school
      year, goal, daily target) stay in the settings; until then every unit starts at the step startStep() gives the level. */
   const QUICK_PROFILE={L1:{},L2:{goal:'exam',region:'in'},L3:{goal:'olympiad',oly:1},L4:{level:'uni'}};
@@ -1270,20 +1370,24 @@
     state.mode='today';state.session=null;paintTabs();paintStats();
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(playHome);return;}
-    const {chosen}=chooseToday(items);
+    const {chosen,pool}=chooseToday(items);
     if(!chosen.length){todayHome();return;}
-    startTodaySession(chosen,items);
+    startTodaySession(chosen,pool);
   }
   /* ── pace: a suggested time from the problem's step and a running clock that turns amber past it; it never stops
      the learner from answering. The time taken goes into the session summary. ── */
   const setTotal=s=>s.diag?s.diag.areas.length*2:s.total||SESSION;
   let paceTick=0;
-  const paceHtml=item=>state.session?.timer===false?'':`<span class="pace" id="pace" title="${tr('time')} ${H.clock(H.paceFor(item))}"><span class="pt" id="pacet">0:00</span><small>/ ${H.clock(H.paceFor(item))}</small></span>`;
+  /* the suggested time; in today's problems the settings' time per problem when one is set */
+  const limitOf=()=>{const s=state.session;if(!isDaily(s))return 0;const t=prefsNow().time;return t>0?t*60:0;};
+  const paceOf=item=>limitOf()||H.paceFor(item);
+  const paceHtml=item=>state.session?.timer===false?'':`<span class="pace" id="pace" title="${tr('time')} ${H.clock(paceOf(item))}"><span class="pt" id="pacet">0:00</span><small>/ ${H.clock(paceOf(item))}</small></span>`;
   function paintPace(){
     const p=state.pace,el=$('pace');if(!p||!el){clearInterval(paceTick);return;}
     const t=((p.end||Date.now())-p.t0)/1000;$('pacet').textContent=H.clock(t);el.classList.toggle('over',t>p.sug);
+    if(p.limit&&!p.end&&!p.warned&&t>p.sug){p.warned=true;flash(tr('dTimeUp'));}
   }
-  function startPace(item){clearInterval(paceTick);state.pace={id:item.id,t0:Date.now(),sug:H.paceFor(item)};paintPace();if($('pace'))paceTick=setInterval(paintPace,1000);}
+  function startPace(item){clearInterval(paceTick);state.pace={id:item.id,t0:Date.now(),sug:paceOf(item),limit:!!limitOf()};paintPace();if($('pace'))paceTick=setInterval(paintPace,1000);}
   /* stops the clock for this item and adds the time to the running set */
   function stopPace(item){
     const p=state.pace;if(!p||p.id!==item.id||p.end)return;p.end=Date.now();clearInterval(paceTick);paintPace();
@@ -1388,7 +1492,9 @@
     const btn=$('writeBtn');if(!btn)return;
     if(state.session?.diag){btn.remove();return;}
     clearTimeout(W.hoTimer);
-    Object.assign(W,{item,ctx,pages:[],padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null});
+    /* the grading carries the problem's unit and step, so it can be the answer's one rating move */
+    const gi=ctx.gradeItem;if(gi&&!gi.withUnit){ctx.gradeItem=()=>({...gi(),unit:ctx.unit,step:gradeStepOf(item,ctx)});ctx.gradeItem.withUnit=true;}
+    Object.assign(W,{item,ctx,pages:[],padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null,gradedId:null});
     btn.onclick=()=>$('written').innerHTML?closeWritten():openWritten();
     if(ctx.open)openWritten();
     if(ctx.noText)return;
@@ -1654,6 +1760,8 @@
   const gradeError=(r,code)=>r.status===404&&code!=='read_not_found'?tr('wSoon'):code==='login_required'||r.status===401?tr('wLogin'):code==='grade_limit'||r.status===429?tr('wLimit'):
     code==='read_expired'||code==='read_not_found'?tr('wExpired'):code==='read_used'?tr('wUsed'):code==='transcript_changed'?tr('wChanged'):code==='unreadable'||r.status===422?tr('wUnreadable'):r.status===400?tr('wBad'):tr('wFail');
   async function gradePost(body){
+    /* a daily problem's grading is its one rating move on the server: it says so, with the problem's level */
+    const s=state.session;if(isDaily(s)&&s.current&&W.item?.id===s.current.id)body={...body,ctx:'daily',level:s.current.lv||s.lv||body.level};
     let r=null,j={};
     try{r=await fetch(API+'/api/learn/grade',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify(body)});j=await r.json().catch(()=>({}));}
     catch(e){r=null;}
@@ -1720,11 +1828,14 @@
     saved.level[unit]=nx;if(k)k.rating=Math.max(k.rating,stepRating(nx));
     const s=state.session;if(s&&s.unit===unit&&s.steps?.length){const up=s.steps.find(x=>x>s.level);if(up)s.level=up;}
   }
-  /* pass and partial settle the problem at once; a retry settles only when the learner moves on */
+  const gradeStepOf=(item,ctx)=>{const s=state.session;return isDaily(s)&&s.current?.id===item.id?Math.round(H.itemPriorStep(s.current)*100)/100:ctx.step;};
+  /* pass and partial settle the problem at once; a retry settles only when the learner moves on. A graded answer is
+     sent bound to its grading ({graded: id}): the grading already moved the ratings, once */
   function settle(item,ctx,mv){
     const s=state.session;stopPace(item);
     if(!ctx.noReview)noteOutcome(item,mv.review);
-    record(item.id,ctx.mode,ctx.unit,ctx.step,mv.result);
+    const bound=W.gradedId?{...(isDaily(s)&&s.current?.id===item.id?{ctx:'daily',level:s.current.lv||s.lv,hints:s.hints|0}:{}),graded:W.gradedId}:undefined;
+    record(item.id,ctx.mode,ctx.unit,ctx.step,mv.result,bound);
     if(mv.solved){ctx.solve();if(s)s.right++;}else if(mv.review==='wrong')ctx.miss();
     if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}
     ctx.lock(!!mv.solved);save();paintStats();
@@ -1734,6 +1845,13 @@
     const fraction=Math.max(0,Math.min(1,Number.isFinite(Number(j.fraction))?Number(j.fraction):j.max?j.score/j.max:0));
     const band=H.BANDS.includes(j.band)?j.band:H.bandOf(fraction),was=ctx.answered(),s=state.session;
     saved.graded[item.id]={fraction,band,at:Math.floor(Date.now()/1000)};
+    /* the grading's rating move, worked out on the server (S = points / total): shown here, never applied again */
+    if(Number.isInteger(j.attempt_id))W.gradedId=j.attempt_id;
+    const R=j.rating&&j.rating.rated!==false&&Number.isFinite(j.rating.after)?j.rating:null;
+    if(R){for(const [lv,d] of Object.entries(R.daily||{}))if(H.LEVEL_STEPS[lv]&&Number.isFinite(d?.rating))saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};
+      const k=saved.skills[ctx.unit];if(Number.isFinite(R.unit_after))saved.skills[ctx.unit]={unit:ctx.unit,n:0,right_n:0,...(k||{}),rating:R.unit_after,last_at:Math.floor(Date.now()/1000)};
+      if(isDaily(s)&&R.level)state.lastMove={id:s.current?.id,delta:R.delta,source:'graded'};}
+    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(H.dailyLabel(saved.dailyR[R.level],R.level,state.lang==='ko'?'ko':'en').text)} <b>${R.delta>0?'+':R.delta<0?'−':'±'}${Math.abs(R.delta).toFixed(1)}</b> <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
     let gain=0,note='';
     if(!was){
       gain=Math.round(H.gradedGain(H.baseXp(ctx.xpItem),band,W.bandSeen)*(isDaily(s)?H.hintMult(s.hints):1));
@@ -1746,7 +1864,7 @@
     const items=Array.isArray(j.items)?j.items:[],mv=H.moveOn(band);
     $('wResult').innerHTML=`<div class="wres band-${band}">
       <div class="wtop"><span class="wscore"><b>${pts(j.score)}</b> / ${pts(j.max)} <small>${Math.round(100*fraction)}%</small></span><span class="bandtag ${band}">${bandLabel(band)}</span>${gain?`<span class="wxp">+${gain} XP</span>`:''}${confHtml(j.confidence)}</div>
-      ${was?'':`<p class="wnote">${tr(band==='pass'?'wPassNote':band==='partial'?'wPartialNote':ctx.hint?'wRetryNote':'wRetryPlain')}${note?' · <b>'+note+'</b>':''}</p>`}
+      ${was?'':`<p class="wnote">${tr(band==='pass'?'wPassNote':band==='partial'?'wPartialNote':ctx.hint?'wRetryNote':'wRetryPlain')}${note?' · <b>'+note+'</b>':''}</p>`}${rateLine}
       ${items.length?`<table class="rubric"><caption>${tr('wRubric')}</caption><tbody>${items.map(x=>`<tr class="${Number(x.got)>=Number(x.max)?'full':Number(x.got)>0?'some':'none'}"><td><span class="rd">${esc(x.desc||'')}</span>${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="pts">${pts(x.got)}/${pts(x.max)}</td></tr>`).join('')}</tbody></table>`:''}
       ${j.feedback?`<div class="wfb">${textHtml(j.feedback)}</div>`:''}
       ${j.transcript?`<details class="alt"><summary>${tr('wTranscript')}</summary><div class="wtrans">${textHtml(j.transcript)}</div></details>`:''}

@@ -1,7 +1,9 @@
 /* The learner's country and daily goal: asked once at sign-up (or the first visit to Learn after it); the member can
    change them in Settings (index.html, #/community/account, "Learning") and the goal on the practice page. The page uses
    the goal as its daily target and the country for its default exams; the league ranking shows the country's flag.
-   One small table, made at runtime one statement at a time; the users table is not altered. */
+   One small table, made at runtime one statement at a time; the users table is not altered. It also keeps the member's
+   settings for the daily problems ("오늘의 문제 설정", practice-rating.js cleanDailyPrefs), added as a column at runtime. */
+import { cleanDailyPrefs } from './practice-rating.js';
 
 /* ISO 3166-1 alpha-2, every officially assigned code (the same list as learner-form.js in the site's root) */
 export const COUNTRIES = Object.freeze(('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ '
@@ -16,7 +18,7 @@ const COUNTRY_SET = new Set(COUNTRIES);
 export const GOAL_MIN = 1, GOAL_MAX = 50, DEFAULT_GOAL = 10;
 export const GOAL_PICKS = Object.freeze([1, 5, 10, 20, 30]);
 export const isDailyGoal = g => Number.isInteger(g) && g >= GOAL_MIN && g <= GOAL_MAX;
-export const LEARNER_SAVES_PER_DAY = 20;
+export const LEARNER_SAVES_PER_DAY = 20, DAILY_PREFS_SAVES_PER_DAY = 60;
 
 export const LEARNER_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS learner_profile (
@@ -29,8 +31,14 @@ const ready = new WeakSet();
 export async function ensureLearnerSchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of LEARNER_SCHEMA) await env.DB.prepare(sql).run();
+  const have = new Set(((await env.DB.prepare('PRAGMA table_info(learner_profile)').all()).results || []).map(c => c.name));
+  if (!have.has('daily_prefs')) {
+    try { await env.DB.prepare('ALTER TABLE learner_profile ADD COLUMN daily_prefs TEXT').run(); }
+    catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+  }
   ready.add(env.DB);
 }
+const prefsOf = text => { try { return text ? cleanDailyPrefs(JSON.parse(text)) : null; } catch { return null; } };
 
 export const isCountry = c => typeof c === 'string' && COUNTRY_SET.has(c);
 /* the two fields as the page sends them; anything else is refused with the field's own error code */
@@ -58,8 +66,9 @@ export async function listLearnerCountries(env, {query = '', before = 0} = {}) {
 
 export async function readLearner(env, userId) {
   await ensureLearnerSchema(env);
-  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at FROM learner_profile WHERE user_id=?').bind(userId).first();
-  return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at } : { country: null, daily_goal: null, updated_at: null };
+  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs FROM learner_profile WHERE user_id=?').bind(userId).first();
+  return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at, daily_prefs: prefsOf(row.daily_prefs) }
+    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null };
 }
 
 /* account deletion (index.js DELETE /api/me) adds this to its batch */
@@ -67,6 +76,21 @@ export const learnerDeletion = (env, userId) => env.DB.prepare('DELETE FROM lear
 
 export function createLearnerRouter({ HttpError, needUser, limit, now, bad }) {
   return async function learnerRoute(p, m, body, me, req, env) {
+    /* the daily problems' settings: their own call, so saving them never needs a country or a goal */
+    if (p === '/api/me/learner/daily') {
+      needUser(me);
+      if (m !== 'PUT' && m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      let data = body;
+      if (m === 'PUT' && (!data || !Object.keys(data).length) && req?.json) data = await req.json().catch(() => null);
+      const prefs = cleanDailyPrefs(data?.prefs);
+      if (!prefs || JSON.stringify(prefs).length > 4000) bad('bad_daily_prefs');
+      await limit(env, 'learner-daily:' + me.id, DAILY_PREFS_SAVES_PER_DAY, 86400);
+      await ensureLearnerSchema(env);
+      const t = now(), stored = { ...prefs, at: t };
+      await env.DB.prepare('INSERT INTO learner_profile(user_id,daily_prefs,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET daily_prefs=excluded.daily_prefs')
+        .bind(me.id, JSON.stringify(stored), t).run();
+      return { daily_prefs: stored };
+    }
     if (p !== '/api/me/learner') return undefined;
     needUser(me);
     if (m === 'GET') return readLearner(env, me.id);
