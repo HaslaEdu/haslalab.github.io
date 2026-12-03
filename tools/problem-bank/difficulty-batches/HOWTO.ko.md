@@ -2,31 +2,38 @@
 
 휴대폰이나 Codex 웹에서 할 수 있도록 정리한 순서입니다. API 키는 필요 없습니다.
 
+채점 방식이 바뀌었습니다: 서술형은 사진·그리기로 낸 풀이를 루브릭으로 채점해 **부분 점수(득점/만점)** 로 레이팅을
+움직이고, 객관식·숫자 답은 맞음/틀림입니다. 라벨의 step은 "보통 학생이 루브릭의 약 50 %를 받는 레벨",
+p_median은 "그 레벨 중앙 학생의 점수 비율"입니다 (`CODEX_PROMPT.md`, daily-difficulty-v2).
+
 ## 준비 (한 번)
 
-- Codex에 이 저장소(haslalab.github.io)를 연결하고, 이 브랜치를 엽니다.
+- Codex에 저장소 **HaslaEdu/haslalab.github.io** 를 연결하고 **`main` 브랜치**에서 작업하게 합니다
+  (이 라벨링 도구는 main에 합쳐져 있습니다).
 - 문제 묶음은 `tools/problem-bank/difficulty-batches/batch-01.jsonl` … `batch-14.jsonl` 입니다
   (모두 1322문제, 묶음당 약 95문제). 풀이·정답은 들어 있지 않습니다.
 
 ## 묶음 하나 라벨링하기 (묶음마다 반복)
 
-1. Codex에 새 작업을 열고 아래 한 줄을 붙여 넣습니다. `batch-01` 부분만 바꿉니다.
+1. Codex에 새 작업을 열고(저장소 HaslaEdu/haslalab.github.io, 브랜치 `main`) 아래를 붙여 넣습니다.
+   `batch-01` 부분만 바꿉니다.
 
    ```
-   tools/problem-bank/difficulty-batches/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-01 을 라벨링해 줘. 결과는 tools/problem-bank/difficulty-results/batch-01.jsonl 에 저장해.
+   main 브랜치에서 tools/problem-bank/difficulty-batches/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-01 을 라벨링해 줘. 결과는 tools/problem-bank/difficulty-results/batch-01.jsonl 에 저장하고, main에서 새 브랜치(예: difficulty/batch-01)를 만들어 그 파일만 커밋한 뒤 PR을 열어 줘. main에 직접 커밋하지 마.
    ```
 
-2. Codex가 끝나면 `tools/problem-bank/difficulty-results/batch-01.jsonl` 파일이 생겼는지 확인합니다.
+2. Codex가 끝나면 PR에 `tools/problem-bank/difficulty-results/batch-01.jsonl` 하나만 들어 있는지 확인합니다.
    한 줄이 한 문제입니다. 다른 파일은 바뀌지 않아야 합니다.
-3. Codex에서 그 결과 파일만 커밋(또는 PR)합니다.
+3. PR(또는 브랜치) 이름을 Claude에게 알려 주고 **"넣어줘"** 라고 하면 됩니다. Claude가 결과를 가져와 검사하고
+   (`import-difficulty.mjs`) 사이트에 반영합니다. PR을 직접 main에 합치지 않아도 됩니다.
 4. 같은 묶음을 한 번 더 돌리고 싶으면 결과 파일 이름을 `batch-01.run2.jsonl` 처럼 바꿔 저장하게 하세요.
    가져오기 스크립트가 같은 문제의 판정을 모두 모아 중앙값을 씁니다.
 
 한 번에 여러 묶음을 맡기지 마세요. 묶음 하나가 한 작업에 알맞은 크기입니다.
 
-## 결과 가져오기
+## 결과 가져오기 (보통은 Claude가 "넣어줘"로 합니다)
 
-결과 파일이 모이면 (일부만 있어도 됩니다) Codex 또는 컴퓨터에서:
+결과 파일이 모이면 (일부만 있어도 됩니다) 컴퓨터에서 직접 할 때는:
 
 ```
 node tools/problem-bank/import-difficulty.mjs --model "codex"

@@ -23,7 +23,9 @@ const require = createRequire(import.meta.url);
 const { root, dailyPool, priorR } = require('./daily-pool.cjs');
 const { shrinkOf, PRIOR_MIN, PRIOR_MAX } = await import(path.join(root, 'community/src/practice-rating.js'));
 
-export const RUBRIC_VERSION = 'daily-difficulty-v1';
+/* v2: step = the level scoring about 50 % (rubric fraction for written work handed in as a photo or drawing, correct
+   answers for mc/numeric); p_median = the median score fraction. Same fields as v1, so v1 result files still import */
+export const RUBRIC_VERSION = 'daily-difficulty-v2';
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const check = args.includes('--check'), model = String(opt('--model') || 'codex').slice(0, 60);
 const resDir = path.resolve(root, opt('--results') || 'tools/problem-bank/difficulty-results');

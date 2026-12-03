@@ -368,13 +368,14 @@
     if(!e.fine&&touch>0)return short<600?'phone':'tablet';
     return 'computer';
   }
-  /* the three ways as chips (type, photo, draw) in this device's order, and the rest under "⋯": a computer types
-     first, a phone takes a photo, a tablet draws with its pen */
-  const SUBMIT_OPTIONS={computer:{main:['type','photo','pad'],more:['phone','file']},tablet:{main:['pad','photo','type'],more:['file','phone']},phone:{main:['photo','type','pad'],more:['file']}};
+  /* the two ways as chips (photo, draw) in this device's order, and the rest under "⋯": a phone takes a photo, a
+     tablet draws with its pen, a computer draws too (or picks a photo or file, or hands off to the phone's camera).
+     There is no typing of the working: it is handed in as it is written */
+  const SUBMIT_OPTIONS={computer:{main:['pad','photo'],more:['file','phone']},tablet:{main:['pad','photo'],more:['file','phone']},phone:{main:['photo','pad'],more:['file']}};
   const submitOptions=kind=>SUBMIT_OPTIONS[kind]||SUBMIT_OPTIONS.computer;
 
-  /* ── the submit box as a state machine: empty → ready → (a picture: reading → check) → grading → graded.
-     A typed answer goes straight to grading; a picture is read first and the learner checks the reading.
+  /* ── the submit box as a state machine: empty → ready → reading → check → grading → graded.
+     The pages (photo, drawing or file) are read first and the learner checks the reading before it is marked.
      A failure goes back to where the learner was; editing after a grading starts a new answer. ── */
   const SUBMIT_STATES=['empty','ready','reading','check','grading','graded'];
   const submitStart=hasWork=>({name:hasWork?'ready':'empty',back:null});
@@ -383,7 +384,7 @@
     switch(e.type){
       case 'input':return busy?s:submitStart(!!e.hasWork);
       case 'submit':
-        if(s.name==='ready')return{name:e.mode==='type'?'grading':'reading',back:'ready'};
+        if(s.name==='ready')return{name:'reading',back:'ready'};
         if(s.name==='check')return{name:'grading',back:'check'};
         return s;
       case 'read':return s.name==='reading'||(e.handoff&&!busy)?{name:'check',back:null}:s;
@@ -423,7 +424,7 @@
     const max=criteria.length?sumMax:Math.max(0,n(o.max)),score=criteria.length?sum:Math.max(0,Math.min(max,n(o.score)));
     const fraction=max>0?Math.round(score/max*1000)/1000:Math.max(0,Math.min(1,n(o.fraction)));
     return{score,max,fraction,band:BANDS.includes(o.band)?o.band:bandOf(fraction),criteria,annotations:anns,transcript,
-      feedback:typeof o.feedback==='string'?o.feedback:'',typed:o.transcript_kind==='typed',official:o.rubric_source==='official'};
+      feedback:typeof o.feedback==='string'?o.feedback:'',/* a typed answer from before typing was removed */typed:o.transcript_kind==='typed',official:o.rubric_source==='official'};
   }
   /* the learner's text cut into plain runs and marked runs (one per annotation with a span, in order, never
      overlapping); a span that would cut a $…$ formula is widened to the whole formula so it still typesets */
@@ -555,7 +556,7 @@
   }
 
   /* ── drafts: the pad's strokes and the chosen pages for one problem, kept in this browser until it is graded ── */
-  const DRAFT_POINTS=40000,DRAFT_KEEP=6,DRAFT_DAYS=14,DRAFT_LOCAL_BYTES=300000,DRAFT_TEXT=20000;
+  const DRAFT_POINTS=40000,DRAFT_KEEP=6,DRAFT_DAYS=14,DRAFT_LOCAL_BYTES=300000;
   function compactStrokes(strokes){
     const out=[];let total=0;
     for(const st of Array.isArray(strokes)?strokes:[]){
@@ -570,14 +571,12 @@
   }
   function draftOf(id,o,at){
     const d={id:String(id||'').slice(0,120),at:num(at)?at:Math.floor(Date.now()/1000),pages:(o?.pages||[]).filter(pageOk).slice(0,MAX_PAGES),strokes:compactStrokes(o?.strokes)};
-    /* a typed answer rides along (up to 20000 characters, as the grading takes) */
-    if(typeof o?.text==='string'&&o.text.trim())d.text=o.text.slice(0,DRAFT_TEXT);
     if(isObj(o?.meta))d.meta=o.meta;if(typeof o?.t==='string')d.t=o.t.slice(0,120);
     return d;
   }
-  const draftEmpty=d=>!d||(!d.pages?.length&&!d.strokes?.length&&!(typeof d.text==='string'&&d.text.trim()));
+  const draftEmpty=d=>!d||(!d.pages?.length&&!d.strokes?.length);
   const draftOk=(d,now)=>isObj(d)&&typeof d.id==='string'&&d.id.length>0&&num(d.at)&&(now==null||now-d.at<=DRAFT_DAYS*86400)&&Array.isArray(d.pages)&&d.pages.every(pageOk)&&d.pages.length<=MAX_PAGES&&
-    Array.isArray(d.strokes)&&d.strokes.every(st=>isObj(st)&&Array.isArray(st.pts))&&(d.text==null||(typeof d.text==='string'&&d.text.length<=DRAFT_TEXT));
+    Array.isArray(d.strokes)&&d.strokes.every(st=>isObj(st)&&Array.isArray(st.pts));
   /* which drafts to drop: anything older than DRAFT_DAYS, and all but the newest DRAFT_KEEP */
   function pruneDrafts(list,now){
     const ok=(list||[]).filter(d=>draftOk(d,now)).sort((a,b)=>b.at-a.at),keep=new Set(ok.slice(0,DRAFT_KEEP).map(d=>d.id));
@@ -588,7 +587,6 @@
     const size=x=>JSON.stringify(x).length;
     if(size(d)<=DRAFT_LOCAL_BYTES)return d;
     const noPages={...d,pages:[]};if(size(noPages)<=DRAFT_LOCAL_BYTES)return noPages;
-    if(d.text){const textOnly={...noPages,strokes:[]};if(size(textOnly)<=DRAFT_LOCAL_BYTES)return textOnly;}
     return null;
   }
 
@@ -666,7 +664,7 @@
     PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
     LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
-    DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,DRAFT_TEXT,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
+    DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
     STUDY_LEVELS,levelInfo,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup};
 });

@@ -19,11 +19,11 @@ test('device: phone, tablet or computer from the pointer, the screen, touch poin
 });
 
 test('device options: each device\'s ways first, the rest under "other ways"',()=>{
-  assert.deepEqual(T.submitOptions('computer'),{main:['type','photo','pad'],more:['phone','file']},'computer: typing first');
-  assert.deepEqual(T.submitOptions('tablet'),{main:['pad','photo','type'],more:['file','phone']},'tablet: the pen first');
-  assert.deepEqual(T.submitOptions('phone'),{main:['photo','type','pad'],more:['file']},'phone: the camera first');
-  for(const k of ['computer','tablet','phone']){const o=T.submitOptions(k);assert.deepEqual([...o.main].sort(),['pad','photo','type'],k+': the three chips');
-    assert.deepEqual([...o.main,...o.more].sort(),['file','pad','phone','photo','type'].filter(x=>k!=='phone'||x!=='phone').sort());}
+  assert.deepEqual(T.submitOptions('computer'),{main:['pad','photo'],more:['file','phone']},'computer: drawing first, then a photo or file');
+  assert.deepEqual(T.submitOptions('tablet'),{main:['pad','photo'],more:['file','phone']},'tablet: the pen first');
+  assert.deepEqual(T.submitOptions('phone'),{main:['photo','pad'],more:['file']},'phone: the camera first');
+  for(const k of ['computer','tablet','phone']){const o=T.submitOptions(k);assert.deepEqual([...o.main].sort(),['pad','photo'],k+': the two chips, no typing');
+    assert.deepEqual([...o.main,...o.more].sort(),['file','pad','phone','photo'].filter(x=>k!=='phone'||x!=='phone').sort());}
   assert.deepEqual(T.submitOptions('toaster'),T.submitOptions('computer'));
   const js=read('practice.js');
   assert.match(js,/const opt=H\.submitOptions\(deviceNow\(\)\);if\(!W\.modeChosen\|\|!\[\.\.\.opt\.main,\.\.\.opt\.more\]\.includes\(W\.mode\)\)W\.mode=opt\.main\[0\];/,'the first of this device\'s ways is chosen');

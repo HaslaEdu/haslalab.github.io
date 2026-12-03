@@ -1,4 +1,4 @@
-# Difficulty labels for the daily problems (daily-difficulty-v1)
+# Difficulty labels for the daily problems (daily-difficulty-v2)
 
 You are labelling how hard physics problems are, on one fixed scale, for a practice app. Work only from the files named
 here. Do not search the web. Do not change any file other than the result files described in "Output".
@@ -8,7 +8,8 @@ here. Do not search the web. Do not change any file other than the result files 
 1. The owner tells you which batch to do (for example `batch-03`). Read
    `tools/problem-bank/difficulty-batches/<batch>.jsonl`. Each line is one problem: `id`, `source`/`track` (where it
    comes from), `levels` (L1 AP · Physics Bowl · F=ma, L2 JEE, L3 olympiad, L4 university), `answer_type` (`mc`
-   multiple choice, `numeric` a typed number, `written` a full written solution), `prior_step` (the bank's current
+   multiple choice, `numeric` a number entered as the answer, `written` a full solution handed in as a photo or a
+   drawing and marked against a rubric), `prior_step` (the bank's current
    guess), `text` (the statement; Korean or English; LaTeX in `$…$`), `choices`, `figures` (paths of figure images
    in this repository).
 2. For **every** problem in the batch, make **three independent judgments** (see "Three judgments").
@@ -16,13 +17,29 @@ here. Do not search the web. Do not change any file other than the result files 
 4. At the end, say how many problems you labelled and list any you could not (they will keep their current prior).
 
 Figures: if a problem has `figures` and the statement depends on the figure, open the image file(s) and look at them.
-If you cannot open or read a figure, judge from the text and add the flag `"fig_unseen"`.
+If you cannot open or read a figure, judge from the text and add the flag `"fig_unseen"` (see "Figures" below).
+
+## How an answer is scored in the app (what your label must predict)
+
+The rating moves from the **outcome** of one attempt, a number S from 0 to 1:
+
+- `written`: the learner photographs their working on paper, or draws it on the screen with a pen or finger, and
+  hands it in. There is **no typing** of the solution. The pages are read, the learner checks the reading, and the
+  working is marked against a rubric of 3-6 criteria (setup and principle, derivation, computation, final answer with
+  unit, presentation; or the official part-by-part scheme for competition problems). **S = points awarded / total
+  points**: partial credit counts. A correct setup with an algebra slip still earns a good share of the marks.
+- `mc`: one choice, checked at once. S = 1 or 0. A learner who guesses among k choices is right 1/k of the time.
+- `numeric`: a number (with its unit where asked) entered as the final answer, checked against the official value
+  with a small tolerance. S = 1 or 0. No partial credit and no guessing.
+
+Your label is about this outcome, not about whether a perfect solution is likely.
 
 ## The scale
 
-One Elo scale for problems and students: a problem at step *s* has rating **R = 1000 + 100·s**. One step is 100 Elo; a
-student whose rating equals the problem's has a 50 % chance of solving it. Steps may be decimals (one decimal place).
-Use 2.0–9.5 for almost everything; 1.0–1.9 and 9.6–10.0 only for truly extreme problems.
+One Elo scale for problems and students: a problem at step *s* has rating **R = 1000 + 100·s**. One step is 100 Elo.
+**The step of a problem is the level at which a typical learner scores about 50 % of the rubric** (for `written`), or
+answers correctly about half the time (for `mc` and `numeric`). Steps may be decimals (one decimal place). Use
+2.0–9.5 for almost everything; 1.0–1.9 and 9.6–10.0 only for truly extreme problems.
 
 | step | who solves it about half the time | typical problems |
 |---|---|---|
@@ -46,14 +63,43 @@ What makes a problem harder (score these as sub-scores, then decide the step as 
   choice). 1 none; 5 the obvious approach is wrong.
 - **minutes** (integer 1–90): the time a student at the problem's own step needs for a complete answer.
 
-Answer format matters: the same physics is easier as multiple choice (eliminating choices, checking units) than typed
-as a number, and a full written solution of a multi-part competition problem is judged as the whole problem (all parts).
-Long multi-part competition problems: rate the whole problem as a student would meet it, roughly the step of its harder
-middle parts, not the hardest final part alone.
+### Partial credit (`written`)
 
-**p_median**: the chance (0.05–0.95) that the median student of the problem's own level (from `levels`: L1 for AP /
-F=ma / Korean exams, L2 JEE, L3 olympiad, L4 university) solves it completely. If several levels are listed, use the
-lowest.
+Because S is the share of the rubric, a learner reaches 50 % before they can finish the problem. Ask: at which level
+does a typical learner get the setup and roughly half of the derivation and computation right? That is the step.
+Long multi-part competition problems are one attempt marked over all parts: their early parts are usually routine and
+earn marks at a lower level, so the step is roughly that of the harder middle parts, **not** the hardest final part.
+A short problem whose single idea is either seen or not (little to earn without it) gets little help from partial
+credit: rate it close to the level that finds the idea. Flag `"multi_part"` when the parts differ a lot.
+
+### Answer type
+
+- `mc`: the guessing floor (1/k) and elimination lift weak learners, so the 50 % point is reached a little earlier
+  than for the same physics asked as a number. Apply a **small** offset only: about 0.2–0.5 step below the same problem
+  as `numeric`; never more than 0.5, and less for hard problems where guessing is the only help. A tempting wrong
+  choice (a designed trap) can cancel the offset.
+- `numeric`: all or nothing; a sign, unit or factor-of-2 slip scores 0. Traps weigh more here than in `written`.
+- `written`: see partial credit. Clear handwriting is not your concern; a solution that needs a diagram (free-body
+  diagram, ray diagram, circuit, graph sketch) is fine on paper or on the drawing pad.
+
+### Figures
+
+Learners see every figure. If the figure carries data the text does not (a graph to read, a geometry, a circuit), the
+problem is as hard as with the figure: open it. If you could not see a figure that matters, judge from the text, add
+`"fig_unseen"`, and let your three judgments differ honestly rather than agree on a guess (the import treats a wide
+spread as an uncertain label). If the figure only illustrates the text, no flag.
+
+### Time
+
+The app shows a pace clock (about 1.5 minutes at step 2, 4 minutes at step 6, 8 minutes at step 10) but never stops
+the learner. Still, a problem whose clean solution takes much longer than a practice sitting (over 30–40 minutes) is
+harder in practice: learners stop early and hand in partial work, which lowers S. Give `sub.minutes` as the time a
+learner at the problem's own step needs for a complete answer, and let a very long problem's `p_median` fall.
+
+**p_median**: the **median score fraction** (0.05–0.95) for the median student of the problem's own level (from
+`levels`: L1 for AP / F=ma / Korean exams, L2 JEE, L3 olympiad, L4 university); if several levels are listed, use the
+lowest. For `written` it is the expected share of the rubric (partial credit counts); for `mc` and `numeric` it
+is the chance of a correct answer (for `mc` including lucky guesses).
 
 ## Anchors from this bank
 
@@ -146,7 +192,8 @@ For each problem, judge it three times, independently:
 
 1. **Judgment A, the solver**: sketch the solution path (in your head, not in the output) and count the steps; rate from that.
 2. **Judgment B, the examiner**: compare the problem with the anchors and the table; where would it sit in a real exam paper?
-3. **Judgment C, the student**: think about what a student at the candidate step would find hard (traps, setup, time).
+3. **Judgment C, the student**: think about what a student at the candidate step would find hard (traps, setup, time),
+   and how many of the rubric's marks they would still collect (for `written`) or how guessing helps (for `mc`).
 
 Do not copy one judgment into the next; if they differ, keep them different. The label is the median of the three
 (the import script computes it); the spread between them tells us how sure the label is.
@@ -161,9 +208,11 @@ one line per problem, same order as the batch, nothing else in the file (no Mark
 ```
 
 - `id`: exactly as in the batch. Every id of the batch once; no ids from elsewhere.
-- `judgments`: exactly three objects. `step` a number 1.0–10.0 with at most one decimal; `p_median` 0.05–0.95;
+- `judgments`: exactly three objects. `step` a number 1.0–10.0 with at most one decimal (the level scoring about
+  50 %); `p_median` 0.05–0.95 (the median score fraction at the problem's own level);
   `sub.concept`, `sub.computation`, `sub.traps` integers 1–5; `sub.steps` integer 1–15; `sub.minutes` integer 1–90.
-- `reason`: one or two sentences in English: what drives the difficulty. No solution, no final answer.
+- `reason`: one or two sentences in English: what drives the difficulty (and, for `written`, where the partial
+  marks come from). No solution, no final answer.
 - `flags`: any of `"fig_unseen"` (a figure mattered but you could not see it), `"unclear"` (the statement is
   incomplete or garbled), `"multi_part"` (several parts of quite different difficulty), `"answer_in_text"`
   (the statement gives the answer away). Empty list if none.

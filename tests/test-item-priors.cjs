@@ -31,7 +31,16 @@ test('the batches cover the pool exactly and carry no answers or solutions',()=>
   const prompt=read('tools/problem-bank/difficulty-batches/CODEX_PROMPT.md');
   for(let s=2;s<=9;s++){const sec=prompt.split('### Step '+s+' ')[1].split(/\n##/)[0];const n=(sec.match(/^- `/gm)||[]).length;assert.ok(n>=6&&n<=10,`step ${s}: ${n} anchors`);}
   for(const k of ['three independent judgments','difficulty-results/<batch>.jsonl','"judgments"','p_median','concept','computation','traps','minutes','fig_unseen'])assert.ok(prompt.includes(k),k);
-  assert.match(read('tools/problem-bank/difficulty-batches/HOWTO.ko.md'),/import-difficulty\.mjs/);
+  /* the scoring the labels must predict: rubric fraction (partial credit) for written work from a photo or drawing,
+     correct/incorrect for mc and numeric; the step is where a typical learner scores about half */
+  for(const k of ['daily-difficulty-v2','scores about 50 % of the rubric','points awarded / total','partial credit','no typing','photographs','draws it',
+    'guessing floor','never more than 0.5','median score fraction','pace clock','"multi_part"'])assert.ok(prompt.includes(k),k);
+  assert.doesNotMatch(prompt,/typed as a number|solves it completely|a typed number/,'nothing left from the solve-completely scale');
+  const how=read('tools/problem-bank/difficulty-batches/HOWTO.ko.md');
+  assert.match(how,/import-difficulty\.mjs/);assert.match(how,/HaslaEdu\/haslalab\.github\.io/);assert.match(how,/`main` 브랜치/);
+  assert.match(how,/새 브랜치/);assert.match(how,/PR/);assert.match(how,/넣어줘/);assert.match(how,/main에 직접 커밋하지 마/);
+  assert.equal(man.rubric_version,'daily-difficulty-v2');
+  assert.match(read('tools/problem-bank/import-difficulty.mjs'),/RUBRIC_VERSION = 'daily-difficulty-v2'/,'export and import agree');
 });
 
 test('the import refuses bad lines and merges good ones: median step, spread, pseudo-count',()=>{

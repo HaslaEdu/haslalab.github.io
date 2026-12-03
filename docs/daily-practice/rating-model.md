@@ -57,7 +57,10 @@ API를 부르지 않고, owner가 Codex에서 묶음별로 라벨을 받습니�
    - 한 줄: id, track, 답 형식, 현재 step prior, 문제 본문(정답·풀이·힌트 없음), 그림 경로.
    - `CODEX_PROMPT.md`(rubric, step 2–9마다 이 은행의 기준 문항 7개, 판정 3회, 출력 형식)도 함께 만듭니다.
 2. Codex가 묶음마다 `difficulty-results/<batch>.jsonl`을 씁니다. 문항마다 독립 판정 3회입니다.
-   - 판정 하나: step(1.0–10.0), p_median(그 레벨의 중앙 학생이 완전히 풀 확률)
+   - 판정 하나: step(1.0–10.0, 보통 학생이 루브릭의 약 50 %를 받는 레벨), p_median(그 레벨 중앙 학생의 점수 비율)
+   - 결과(S)의 기준은 채점 방식 그대로: 서술형은 사진·그리기 풀이의 루브릭 득점/만점(부분 점수),
+     객관식·숫자 답은 맞음/틀림. 객관식은 찍기 효과로 step을 조금(0.2–0.5) 낮추고, 그림을 못 본 문항은 `fig_unseen`
+     (`daily-difficulty-v2`)
    - 하위 점수: concept 1–5, computation 1–5, steps 1–15, traps 1–5, minutes 1–90
 3. `node tools/problem-bank/import-difficulty.mjs`
    - 검사: 모르는 id, 범위 밖 값, 한 파일 안 중복. 오류가 있으면 아무것도 쓰지 않습니다.

@@ -265,10 +265,6 @@ button.stat.goal[aria-expanded=true]{border-color:var(--accent)}button.stat.goal
 .wchip[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .wchip:focus-visible,.wsubmit:focus-visible,button.big:focus-visible,button.big2:focus-visible,mark.an:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wmorebtn{min-width:48px;padding:8px 12px;font-size:18px;line-height:1}
-.wtype textarea{display:block;width:100%;min-height:132px;font:16px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;resize:none;transition:border-color .15s,box-shadow .15s}
-.wtype textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.wtype textarea::placeholder{color:var(--muted)}
-.wtprev:not(:empty){margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--line);font-size:14.5px;color:var(--ink)}
 .composer .wpane{margin-bottom:0}.composer .wpages{margin-top:10px;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.wcount{margin-left:auto}
 .wsubmit{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:14px;border-radius:16px;font-size:17px;font-weight:750;letter-spacing:.01em;overflow:hidden;touch-action:manipulation;
   box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 62%,#000);transition:transform .08s ease,box-shadow .08s ease,opacity .2s ease,background-color .2s}
@@ -316,7 +312,10 @@ mark.an{color:inherit;background:none;border-radius:4px;padding:1px 1px;cursor:p
 mark.an-error{background:var(--bad-bg);text-decoration:underline wavy var(--bad) 1.5px}
 mark.an-good{background:var(--ok-bg);text-decoration:underline solid var(--ok) 2px}
 mark.an-note{background:var(--amber-bg);text-decoration:underline dotted var(--amber) 2px}
-mark.an sup{margin-left:2px;font-size:10.5px;font-weight:800;color:var(--bad)}mark.an-good sup{color:var(--ok)}mark.an-note sup{color:var(--amber)}
+/* the note's number: a round badge on the line, spaced off the text and filled in the pen's colour, so it never reads as an exponent */
+.anb{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;margin:0 2px 0 6px;border-radius:999px;vertical-align:1px;
+  font:800 11px/1 ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:var(--bad);box-shadow:0 0 0 2px var(--surface);text-decoration:none;text-indent:0;letter-spacing:0;user-select:none}
+.anb.an-b-good{background:var(--ok)}.anb.an-b-note{background:var(--amber)}:root[data-theme=dark] .anb{color:#15121c}
 mark.an.hot,.ann.hot{box-shadow:0 0 0 2px var(--accent)}
 .annlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
 .ann{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);font-size:13.5px;line-height:1.45}
@@ -334,7 +333,7 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
   .wwork.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.wwork.cmp .wworkhd{grid-column:1/-1}.wwork.cmp .wsheet{grid-template-columns:1fr}.wwork.cmp .wmodel{margin-top:0}}
 @media(max-width:600px){.written.composer{padding:12px 10px}.whero{gap:12px;padding:12px}.wring{width:84px;height:84px}.wnum{font-size:26px}.wchip{flex:1 1 0;padding:8px 10px;justify-content:center}.wmorebtn{flex:0 0 48px}}
 .wres.still .cbar i,.wres.still .wnum{transition:none;animation:none}
-@media (prefers-reduced-motion:reduce){.wchip,.wsubmit,button.big,button.big2,.cbar i,.wtype textarea{transition:none}.wsubmit.busy .wprog{opacity:0}.wsubmit.busy .wprog i{animation:none}.wnum.pop{animation:none}
+@media (prefers-reduced-motion:reduce){.wchip,.wsubmit,button.big,button.big2,.cbar i{transition:none}.wsubmit.busy .wprog{opacity:0}.wsubmit.busy .wprog i{animation:none}.wnum.pop{animation:none}
   .wsubmit:active:not(:disabled),button.big:active,button.big2:active,.wchip:active{transform:none}}
 .wchip{white-space:nowrap}
 .composer[data-state=graded] .wchips,.composer[data-state=graded] #wPane,.composer[data-state=graded] .wpages,.composer[data-state=graded] #wSend,.composer[data-state=graded] .whint{display:none}

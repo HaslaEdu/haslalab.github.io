@@ -56,8 +56,8 @@
       wPhone:'휴대폰으로',wMore:'다른 방법',hoTitle:'휴대폰으로 찍어 올리기',hoStep1:'휴대폰 카메라로 QR을 찍으세요.',hoStep2:'열린 화면에서 풀이를 찍어 보내세요. 로그인은 필요 없습니다.',hoStep3:'읽은 내용이 여기에 나오면 확인하고 채점하세요.',hoLink:'QR이 안 되면 휴대폰에서 이 주소를 여세요',hoWait:'휴대폰을 기다리는 중…',hoGot:'휴대폰에서 {n}쪽을 받았습니다. 아래에서 읽은 내용을 확인하세요.',hoExpired:'QR 시간이 지났습니다.',hoNew:'새 QR 받기',hoFail:'QR을 만들지 못했습니다. 잠시 뒤에 다시 시도하세요.',hoGraded:'이 QR로 보낸 풀이는 채점했습니다.',
       phTitle:'풀이 사진 보내기',phIntro:'컴퓨터에서 연 문제의 풀이를 찍어 보내세요. 보내면 컴퓨터 화면에 읽은 내용이 나옵니다.',phSend:'보내기',phSent:'보냈습니다. 컴퓨터 화면에서 읽은 내용을 확인하고 채점하세요.',phBad:'이 QR은 만료되었거나 잘못되었습니다. 컴퓨터에서 새 QR을 받으세요.',phUsed:'이 QR로는 더 보낼 수 없습니다. 컴퓨터에서 새 QR을 받으세요.',phAgain:'다른 사진으로 다시 보내기',phProblem:'문제',
       dHas:'이 문제에 쓰던 풀이가 있습니다',dHome:'쓰던 풀이가 있습니다',dPages:'페이지',dPad:'패드',dResume:'이어서 쓰기',dDrop:'지우기',dSaved:'이 기기에 자동 저장됩니다',
-      wType:'입력',wDraw:'그리기',wHow:'풀이를 내는 방법',wRuleBtn:'통과 기준 보기',wTypePh:'풀이를 적어 보세요. 식은 $F=ma$처럼 $ 사이에 씁니다.',wPreview:'수식 미리 보기',wNeed:'풀이를 적거나 찍으면 채점을 받을 수 있어요',wResend:'고쳐서 다시 내기',
-      wCriteria:'항목별 점수',wOfficial:'공식 채점 기준',wMarked:'첨삭',wMine:'내 풀이',wNotes:'첨삭 메모',wCompare:'모범 풀이와 비교',wModel:'모범 풀이',wOverall:'총평',wScoreSr:'{m}점 만점에 {s}점',wPageN:'{n}쪽',
+      wDraw:'그리기',wHow:'풀이를 내는 방법',wRuleBtn:'통과 기준 보기',wNeed:'풀이를 찍거나 그리면 채점을 받을 수 있어요',wResend:'고쳐서 다시 내기',
+      wCriteria:'항목별 점수',wAnnN:'첨삭 {n}',wOfficial:'공식 채점 기준',wMarked:'첨삭',wMine:'내 풀이',wNotes:'첨삭 메모',wCompare:'모범 풀이와 비교',wModel:'모범 풀이',wOverall:'총평',wScoreSr:'{m}점 만점에 {s}점',wPageN:'{n}쪽',
       an_error:'고칠 곳',an_good:'잘한 곳',an_note:'참고',c_full:'만점',c_some:'부분 점수',c_none:'0점',
       wSendRead:'풀이 보내기',wReadTitle:'이렇게 읽었습니다. 틀린 곳을 고친 뒤 채점하세요.',wReadNote:'읽을 때 오늘 채점 1회가 쓰이고, 채점할 때는 더 쓰이지 않습니다. 읽은 내용은 1시간 동안 채점할 수 있습니다.',wGradeBtn:'채점하기',wReread:'다시 읽기',
       wConf:'확신',wLowConf:'확신 낮음 · 직접 확인해 보세요',wExpired:'읽은 지 1시간이 지났습니다. 풀이를 다시 보내 주세요.',wChanged:'고친 내용이 너무 많습니다. 잘못 읽은 글자만 고칠 수 있고, 사진에 없는 풀이는 더할 수 없습니다.',wUsed:'이 읽기는 이미 채점했습니다. 풀이를 다시 보내 주세요.',wEmptyT:'읽은 내용이 비어 있습니다.',
@@ -115,8 +115,8 @@
       wPhone:'With your phone',wMore:'Other ways',hoTitle:'Take the photo with your phone',hoStep1:'Scan the QR code with your phone’s camera.',hoStep2:'Photograph your working on the page that opens and send it. No sign-in needed.',hoStep3:'When the reading appears here, check it and get it marked.',hoLink:'If the QR does not work, open this address on your phone',hoWait:'Waiting for your phone…',hoGot:'{n} page(s) arrived from your phone. Check the reading below.',hoExpired:'The QR code has expired.',hoNew:'Get a new QR code',hoFail:'Could not make a QR code. Try again in a moment.',hoGraded:'The working sent with this QR has been marked.',
       phTitle:'Send a photo of your working',phIntro:'Photograph your working for the problem open on your computer and send it. The reading then shows on the computer.',phSend:'Send',phSent:'Sent. Check the reading on your computer and get it marked.',phBad:'This QR code has expired or is wrong. Get a new one on your computer.',phUsed:'No more sends with this QR code. Get a new one on your computer.',phAgain:'Send other photos instead',phProblem:'Problem',
       dHas:'You have unsent working for this problem',dHome:'You have unsent working',dPages:'pages',dPad:'pad',dResume:'Continue',dDrop:'Discard',dSaved:'Saved on this device as you go',
-      wType:'Type',wDraw:'Draw',wHow:'How to hand in your working',wRuleBtn:'How marks pass',wTypePh:'Write your working. Put math between $ signs, like $F=ma$.',wPreview:'Math preview',wNeed:'Write or snap your working to get it marked',wResend:'Fix and resubmit',
-      wCriteria:'Score by criterion',wOfficial:'Official marking scheme',wMarked:'Marked work',wMine:'My working',wNotes:'Marker’s notes',wCompare:'Compare with the model solution',wModel:'Model solution',wOverall:'Overall',wScoreSr:'{s} out of {m} points',wPageN:'page {n}',
+      wDraw:'Draw',wHow:'How to hand in your working',wRuleBtn:'How marks pass',wNeed:'Snap or draw your working to get it marked',wResend:'Fix and resubmit',
+      wCriteria:'Score by criterion',wAnnN:'Note {n}',wOfficial:'Official marking scheme',wMarked:'Marked work',wMine:'My working',wNotes:'Marker’s notes',wCompare:'Compare with the model solution',wModel:'Model solution',wOverall:'Overall',wScoreSr:'{s} out of {m} points',wPageN:'page {n}',
       an_error:'Fix this',an_good:'Earned',an_note:'Note',c_full:'full marks',c_some:'part marks',c_none:'no marks',
       wSendRead:'Send my working',wReadTitle:'This is what we read. Fix anything misread, then mark it.',wReadNote:'Reading uses one of today’s markings; marking it uses no more. A reading can be marked for an hour.',wGradeBtn:'Mark it',wReread:'Read again',
       wConf:'Confidence',wLowConf:'Low confidence · check it yourself',wExpired:'This reading is over an hour old. Send your working again.',wChanged:'Too much was changed. You can fix misread symbols, but not add working that is not on the page.',wUsed:'This reading has already been marked. Send your working again.',wEmptyT:'The reading is empty.',
@@ -1513,7 +1513,7 @@
      rubric. The band decides what happens next (practice-tools.js moveOn); the last result per problem stays in
      saved.graded. ctx (from each mode): source, mode, unit, step, xpItem, open, noText, gradeItem(), answered(),
      solve(), miss(), lock(), hint() ── */
-  const W={pages:[],mode:'photo',text:'',sub:null};
+  const W={pages:[],mode:'photo',sub:null};
   const writtenDefault=noChoices=>H.levelInfo(studyLevel()).written||!!noChoices;
   const BAND_RANK={retry:0,partial:1,pass:2};
   function wireWritten(item,ctx){
@@ -1522,7 +1522,7 @@
     clearTimeout(W.hoTimer);
     /* the grading carries the problem's unit and step, so it can be the answer's one rating move */
     const gi=ctx.gradeItem;if(gi&&!gi.withUnit){ctx.gradeItem=()=>({...gi(),unit:ctx.unit,step:gradeStepOf(item,ctx)});ctx.gradeItem.withUnit=true;}
-    Object.assign(W,{item,ctx,pages:[],text:'',sub:null,padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null,gradedId:null});
+    Object.assign(W,{item,ctx,pages:[],sub:null,padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null,gradedId:null});
     btn.onclick=()=>$('written').innerHTML?closeWritten():openWritten();
     if(ctx.open)openWritten();
     if(ctx.noText)return;
@@ -1537,12 +1537,12 @@
       reportHeight();
     }).catch(()=>{});
   }
-  const draftSummary=d=>[d.text?`⌨ ${esc(d.text.replace(/\s+/g,' ').slice(0,40))}${d.text.length>40?'…':''}`:'',d.pages.length?`${tr('dPages')} ${d.pages.length}`:'',d.strokes.length?tr('dPad'):'',day(d.at)].filter(Boolean).join(' · ');
+  const draftSummary=d=>[d.pages.length?`${tr('dPages')} ${d.pages.length}`:'',d.strokes.length?tr('dPad'):'',day(d.at)].filter(Boolean).join(' · ');
   function resumeDraft(d){
     W.draftHeld=false;if($('draftBar'))$('draftBar').innerHTML='';
     W.pages=d.pages.slice(0,H.MAX_PAGES).map(url=>({url,from:'draft'}));
-    W.padState={tool:'pen',size:1,strokes:d.strokes.map(st=>({...st}))};W.text=typeof d.text==='string'?d.text:'';
-    if(W.text&&!d.pages.length&&!d.strokes.length){W.mode='type';W.modeChosen=true;}else if(d.strokes.length&&!d.pages.length){W.mode='pad';W.modeChosen=true;}
+    W.padState={tool:'pen',size:1,strokes:d.strokes.map(st=>({...st}))};
+    if(d.strokes.length&&!d.pages.length){W.mode='pad';W.modeChosen=true;}
     openWritten();
     reportHeight();
   }
@@ -1552,7 +1552,7 @@
     workChanged();
     clearTimeout(draftTimer);const item=W.item;if(!item||W.draftHeld||W.ctx?.noText)return;
     draftTimer=setTimeout(()=>{if(W.item!==item)return;
-      Drafts.put(H.draftOf(item.id,{pages:W.pages.map(p=>p.url),strokes:W.padState?.strokes,text:W.text,meta:metaOf(item),t:String(W.toolLabel||titleOf(item)||item.id)})).catch(()=>{});},600);
+      Drafts.put(H.draftOf(item.id,{pages:W.pages.map(p=>p.url),strokes:W.padState?.strokes,meta:metaOf(item),t:String(W.toolLabel||titleOf(item)||item.id)})).catch(()=>{});},600);
   }
   /* ── drafts (practice-tools.js draftOf): kept in IndexedDB; without it, a smaller copy in localStorage ── */
   const Drafts=(()=>{
@@ -1576,12 +1576,13 @@
   })();
   function closeWritten(){$('written').innerHTML='';$('writeBtn').setAttribute('aria-expanded','false');reportHeight();}
   const msgW=(t,cls)=>{const m=$('wMsg');if(m){m.innerHTML=t;m.className='src wmsg'+(cls?' '+cls:'');}reportHeight();};
-  /* ── the composer: one box, a chip per way of answering (type, photo, draw; the rest under ⋯), one big button.
-     Its state (practice-tools.js submitNext): empty → ready → (a picture: reading → check) → grading → graded ── */
+  /* ── the composer: one box, a chip per way of answering (photo, draw; file and the phone under ⋯), one big button.
+     Its state (practice-tools.js submitNext): empty → ready → reading → check → grading → graded. The working is
+     always handed in as written (a photo, a drawing or a file): there is no typing of the solution ── */
   const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
   /* a short tap on the phones that have it; never with reduced motion */
   const buzz=p=>{try{if(!reduceMotion()&&typeof navigator.vibrate==='function')navigator.vibrate(p);}catch(e){}};
-  const hasWork=()=>W.mode==='type'?String(W.text||'').trim().length>=2:W.mode==='phone'?false:W.pages.length>0||!!W.padState?.strokes?.length;
+  const hasWork=()=>W.mode==='phone'?false:W.pages.length>0||!!W.padState?.strokes?.length;
   const subEvent=ev=>{W.sub=H.submitNext(W.sub,ev);syncSubmit();};
   function syncSubmit(){
     const b=$('wSend'),box=$('wbox');if(!b||!box)return;
@@ -1629,7 +1630,7 @@
     const mm=q=>{try{return matchMedia(q).matches;}catch(e){return false;}};
     return H.deviceKind({coarse:mm('(pointer:coarse)'),fine:mm('(any-pointer:fine)'),w:screen?.width,h:screen?.height,touch:navigator.maxTouchPoints||0,ua:navigator.userAgent,platform:navigator.platform});
   }
-  const MODE_LABEL={type:['Aa','wType'],photo:['📷','wPhoto'],pad:['✎','wDraw'],file:['📄','wFile'],phone:['📱','wPhone']};
+  const MODE_LABEL={photo:['📷','wPhoto'],pad:['✎','wDraw'],file:['📄','wFile'],phone:['📱','wPhone']};
   /* compact chips (a radio group); the rarer ways open under ⋯ */
   function modeButtons(opt){
     const chip=k=>`<button type="button" class="wchip" role="radio" data-w="${k}" aria-checked="${W.mode===k}"><span aria-hidden="true">${MODE_LABEL[k][0]}</span> ${tr(MODE_LABEL[k][1])}</button>`;
@@ -1642,22 +1643,10 @@
     $('wbox')?.classList.toggle('phonemode',W.mode==='phone');$('wbox')?.setAttribute('data-mode',W.mode);
     if(W.mode==='pad'){paintPad();return;}
     if(W.mode==='phone'){paintHandoff();return;}
-    if(W.mode==='type'){paintType();return;}
     const photo=W.mode==='photo';
     pane.innerHTML=`<label class="filebtn big"><input type="file" id="wIn" accept="${photo?'image/*':'image/*,application/pdf,.pdf'}"${photo?' capture="environment"':''} multiple><span>${photo?'📷 '+tr('wTake'):'📄 '+tr('wFilePick')}</span></label>${photo?'':`<p class="src">${tr('wPdfNote')}</p>`}`;
     $('wIn').onchange=e=>{addFiles(e.target.files);e.target.value='';};
     reportHeight();
-  }
-  /* typing: a box that grows with the text, and a preview of the math as it is typed */
-  function paintType(){
-    $('wPane').innerHTML=`<div class="wtype"><textarea id="wTxt" rows="5" spellcheck="false" autocapitalize="off" maxlength="20000" aria-label="${tr('wType')}" placeholder="${esc(tr('wTypePh'))}">${esc(W.text||'')}</textarea>
-      <div class="wtprev wtrans" id="wTxtPrev" aria-label="${tr('wPreview')}"></div></div>`;
-    const ta=$('wTxt'),grow=()=>{ta.style.height='auto';ta.style.height=Math.min(640,Math.max(132,ta.scrollHeight+2))+'px';};
-    let pt=0;
-    const prev=()=>{const p=$('wTxtPrev');if(!p)return;const v=ta.value;p.innerHTML=/[$\\]/.test(v)?textHtml(v):'';if(p.innerHTML)typeset(p);reportHeight();};
-    ta.oninput=()=>{W.text=ta.value;grow();clearTimeout(pt);pt=setTimeout(prev,350);
-      if(W.sub?.name!=='reading'&&W.sub?.name!=='grading')subEvent({type:'input',hasWork:hasWork()});saveDraft();};
-    grow();prev();reportHeight();
   }
   /* ── the phone hand-off, the computer's side (practice-grade.js /api/learn/grade/handoff): a QR code and a short link for
      this problem; the phone opens practice.html#ph=<code> with no sign-in and sends its photos, which are read for this
@@ -1773,7 +1762,7 @@
     t.innerHTML=W.pages.map((p,i)=>`<figure class="thumb"><img src="${p.url}" alt="${tr('dPages')} ${i+1}"><figcaption>${i+1}</figcaption><button type="button" class="rm" data-rm="${i}" aria-label="${tr('wRemove')} ${i+1}" title="${tr('wRemove')}">✕</button></figure>`).join('')||`<p class="src">${tr('wNone')}</p>`;
     $('wCount').textContent=W.pages.length+'/'+H.MAX_PAGES;
     /* the composer shows the pages only where pages are sent, and only once there is one */
-    if($('wPagesBox'))$('wPagesBox').hidden=!W.pages.length||W.mode==='type'||W.mode==='phone';
+    if($('wPagesBox'))$('wPagesBox').hidden=!W.pages.length||W.mode==='phone';
     t.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{W.pages.splice(Number(b.dataset.rm),1);pagesChanged();paintThumbs();});
     reportHeight();
   }
@@ -1833,7 +1822,7 @@
   /* any change to the working: the button wakes up (or sleeps) at once */
   const workChanged=()=>{if(!W.busy&&W.sub&&W.sub.name!=='check')subEvent({type:'input',hasWork:hasWork()});};
   const gradeError=(r,code)=>r.status===404&&code!=='read_not_found'?tr('wSoon'):code==='login_required'||r.status===401?tr('wLogin'):code==='grade_limit'||r.status===429?tr('wLimit'):
-    code==='read_expired'||code==='read_not_found'?tr('wExpired'):code==='read_used'?tr('wUsed'):code==='transcript_changed'?tr('wChanged'):code==='bad_text'?tr('wNeed'):code==='unreadable'||r.status===422?tr('wUnreadable'):r.status===400?tr('wBad'):tr('wFail');
+    code==='read_expired'||code==='read_not_found'?tr('wExpired'):code==='read_used'?tr('wUsed'):code==='transcript_changed'?tr('wChanged'):code==='unreadable'||r.status===422?tr('wUnreadable'):r.status===400?tr('wBad'):tr('wFail');
   async function gradePost(body){
     /* a daily problem's grading is its one rating move on the server: it says so, with the problem's level */
     const s=state.session;if(isDaily(s)&&s.current&&W.item?.id===s.current.id)body={...body,ctx:'daily',level:s.current.lv||s.lv||body.level};
@@ -1844,30 +1833,29 @@
   }
   const confHtml=c=>Number.isFinite(c)?(c<0.6?`<span class="conf low">${tr('wLowConf')}</span>`:`<span class="conf">${tr('wConf')} ${Math.round(100*c)}%</span>`):'';
   const setLeft=j=>{if(state.plan&&Number.isFinite(j.left)){state.plan.gradeLeft=j.left;if($('wLeftTop'))$('wLeftTop').innerHTML=`${tr('wLeft')} <b>${j.left}</b>`;}};
-  /* the one button: send (a typed answer is marked at once; pages are read first), or mark the checked reading */
+  /* the one button: send the pages to be read, or mark the checked reading */
   function submitWritten(){
     const st=W.sub?.name;
-    if(st==='graded'){$('wResult').innerHTML='';W.sub=H.submitStart(hasWork());syncSubmit();($('wTxt')||$('wSend')).focus?.();reportHeight();return;}
+    if(st==='graded'){$('wResult').innerHTML='';W.sub=H.submitStart(hasWork());syncSubmit();$('wSend')?.focus?.();reportHeight();return;}
     if(st==='check'){gradeRead();return;}
     sendWritten();
   }
   /* step 1: the pages are read (one model call, one of today's markings); the learner fixes the reading, then step 2
-     marks it. Typed: one call marks the text */
+     marks it */
   async function sendWritten(){
-    if(W.busy)return;const item=W.item,ctx=W.ctx,typed=W.mode==='type';
+    if(W.busy)return;const item=W.item,ctx=W.ctx;
     if(!token()){msgW(tr('wLogin'));return;}
-    if(!typed&&W.padState?.strokes.length)padAddPage();
-    if(!hasWork()){msgW(`<span class="numerr">${tr(typed?'wNeed':'wNone')}</span>`);return;}
-    buzz(10);W.busy=true;W.sub=H.submitStart(true);subEvent({type:'submit',mode:W.mode});msgW(typed?'':wsteps('read'));$('wResult').innerHTML='';$('wRead').innerHTML='';W.read=null;
-    const {r,j}=typed?await gradePost({step:'text',text:String(W.text).trim(),item:H.gradeItem(ctx.gradeItem()),level:studyLevel(),lang:state.lang})
-      :await gradePost({step:'read',item:H.gradeItem(ctx.gradeItem()),pages:W.pages.map(p=>p.url),level:studyLevel(),lang:state.lang});
+    if(W.padState?.strokes.length)padAddPage();
+    if(!hasWork()){msgW(`<span class="numerr">${tr('wNone')}</span>`);return;}
+    buzz(10);W.busy=true;W.sub=H.submitStart(true);subEvent({type:'submit',mode:W.mode});msgW(wsteps('read'));$('wResult').innerHTML='';$('wRead').innerHTML='';W.read=null;
+    const {r,j}=await gradePost({step:'read',item:H.gradeItem(ctx.gradeItem()),pages:W.pages.map(p=>p.url),level:studyLevel(),lang:state.lang});
     W.busy=false;
     if(W.item!==item||!$('wSend'))return;
     if(!r){subEvent({type:'fail'});msgW(tr('wFail'),'bad');return;}
     if(!r.ok){subEvent({type:'fail'});if(j.error==='grade_limit'&&state.plan){state.plan.gradeLeft=0;const s=state.session;if(isDaily(s)&&s.current?.id===item.id&&item.kind==='contest')dailyUnrated(s,s.current);}msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
     msgW('');setLeft(j);
-    /* a typed answer, or a server from before the two steps, comes back marked */
-    if(typed||j.step!=='read'||!Number.isInteger(j.read_id)){subEvent({type:'graded'});gradeDone(item,ctx,j);return;}
+    /* a server from before the two steps comes back marked */
+    if(j.step!=='read'||!Number.isInteger(j.read_id)){subEvent({type:'graded'});gradeDone(item,ctx,j);return;}
     W.read={id:j.read_id,transcript:String(j.transcript||''),confidence:j.confidence};
     subEvent({type:'read'});paintRead();
   }
@@ -1954,7 +1942,7 @@
     if(Number.isInteger(j.attempt_id))wireAppeal(j.attempt_id,item);
     if(!was&&mv.next)settle(item,ctx,mv);
     if($('wAgain')){
-      $('wAgain').onclick=()=>{$('wResult').innerHTML='';unmirrorNext();W.sub=H.submitStart(hasWork());syncSubmit();ctx.hint?.();msgW(tr(ctx.hint?'wRetryNote':'wRetryPlain'));($('wTxt')||$('written')).scrollIntoView?.({block:'nearest'});reportHeight();};
+      $('wAgain').onclick=()=>{$('wResult').innerHTML='';unmirrorNext();W.sub=H.submitStart(hasWork());syncSubmit();ctx.hint?.();msgW(tr(ctx.hint?'wRetryNote':'wRetryPlain'));$('written').scrollIntoView?.({block:'nearest'});reportHeight();};
       if($('wOn'))$('wOn').onclick=()=>{settle(item,ctx,mv);$('next')?.click();};
     }
     /* a daily problem: the marks are back, so "continue" opens; moving on settles a retry as a miss */
@@ -1968,12 +1956,14 @@
   const CRIT_ICON={full:'✓',some:'◐',none:'✗'},ANN_ICON={error:'✗',good:'✓',note:'✎'};
   const annNumbers=v=>{const order=H.markSegments(v.transcript,v.annotations).filter(x=>x.ann!=null).map(x=>x.ann);
     v.annotations.forEach((a,i)=>{if(!order.includes(i))order.push(i);});const n={};order.forEach((i,k)=>{n[i]=k+1;});return{order,n};};
+  const annBadge=(a,n)=>`<span class="anb an-b-${a.kind}" role="img" aria-label="${esc(tr('wAnnN').replace('{n}',n))}">${n}</span>`;
   function markedHtml(v,nums){
     const label=a=>tr('an_'+a.kind);
     return H.markSegments(v.transcript,v.annotations).map(sg=>{
       if(sg.ann==null)return esc(sg.text);
       const a=v.annotations[sg.ann];
-      return `<mark class="an an-${a.kind}" data-an="${sg.ann}" tabindex="0" aria-describedby="ann-${sg.ann}"><span class="sr">${esc(label(a))} ${nums.n[sg.ann]}: </span>${esc(sg.text)}<sup aria-hidden="true">${nums.n[sg.ann]}</sup></mark>`;
+      /* the number is a round badge set apart from the text, never a superscript ("(L−a)²" then 2 must not read "²²") */
+      return `<mark class="an an-${a.kind}" data-an="${sg.ann}" tabindex="0" aria-describedby="ann-${sg.ann}"><span class="sr">${esc(label(a))}: </span>${esc(sg.text)}${annBadge(a,nums.n[sg.ann])}</mark>`;
     }).join('');
   }
   function resultHtml(v,o){
@@ -1983,7 +1973,7 @@
       return `<li class="crit c-${k}" style="--d:${i*90}ms"><div class="ctop"><span class="cico" aria-hidden="true">${CRIT_ICON[k]}</span><span class="clabel">${esc(c.label)}</span><span class="cpts"><b>${pts(c.awarded)}</b>/${pts(c.max)}<span class="sr"> · ${tr('c_'+k)}</span></span></div>
         <div class="cbar" aria-hidden="true"><i data-w="${c.max>0?Math.round(100*c.awarded/c.max):0}"></i></div>${c.comment?`<p class="ccom">${esc(c.comment)}</p>`:''}${c.desc?`<details class="cdesc"><summary>${tr('wRubric')}</summary><p>${esc(c.desc)}</p></details>`:''}</li>`;}).join('')}</ol></section>`:'';
     const notes=v.annotations.length?`<ol class="annlist" aria-label="${tr('wNotes')}">${nums.order.map(i=>{const a=v.annotations[i];
-      return `<li id="ann-${i}" class="ann an-${a.kind}" data-an="${i}"><span class="anum" aria-hidden="true">${nums.n[i]}</span><span class="atxt"><b><span aria-hidden="true">${ANN_ICON[a.kind]}</span> ${tr('an_'+a.kind)}</b>${a.item&&critName(a.item)?` <small>· ${esc(critName(a.item))}</small>`:''}${a.start==null&&a.page?` <small>· ${tr('wPageN').replace('{n}',a.page)}</small>`:''}<br>${esc(a.text)}</span></li>`;}).join('')}</ol>`:'';
+      return `<li id="ann-${i}" class="ann an-${a.kind}" data-an="${i}"><span class="anum" role="img" aria-label="${esc(tr('wAnnN').replace('{n}',nums.n[i]))}">${nums.n[i]}</span><span class="atxt"><b><span aria-hidden="true">${ANN_ICON[a.kind]}</span> ${tr('an_'+a.kind)}</b>${a.item&&critName(a.item)?` <small>· ${esc(critName(a.item))}</small>`:''}${a.start==null&&a.page?` <small>· ${tr('wPageN').replace('{n}',a.page)}</small>`:''}<br>${esc(a.text)}</span></li>`;}).join('')}</ol>`:'';
     const work=v.transcript?`<section class="wwork" id="wWork" aria-labelledby="wWorkH"><div class="wworkhd"><h4 id="wWorkH">${tr(v.annotations.length?'wMarked':v.typed?'wMine':'wTranscript')}</h4>${hasModel?`<button type="button" class="mini wcmpbtn" id="wCmp" aria-expanded="false" aria-controls="wModel">${tr('wCompare')}</button>`:''}</div>
       <div class="wsheet"><div class="wpaper"><p class="wworktxt">${markedHtml(v,nums)}</p></div>${notes}</div>
       ${hasModel?`<div class="wmodel" id="wModel" hidden><h4>${tr('wModel')}</h4>${o.model.answer?`<p class="wans"><b>${tr('answer')}</b> ${esc(o.model.answer)}</p>`:''}${o.model.sol?textHtml(o.model.sol):''}</div>`:''}</section>`:notes;
