@@ -56,6 +56,9 @@
       wPhone:'휴대폰으로',wMore:'다른 방법',hoTitle:'휴대폰으로 찍어 올리기',hoStep1:'휴대폰 카메라로 QR을 찍으세요.',hoStep2:'열린 화면에서 풀이를 찍어 보내세요. 로그인은 필요 없습니다.',hoStep3:'읽은 내용이 여기에 나오면 확인하고 채점하세요.',hoLink:'QR이 안 되면 휴대폰에서 이 주소를 여세요',hoWait:'휴대폰을 기다리는 중…',hoGot:'휴대폰에서 {n}쪽을 받았습니다. 아래에서 읽은 내용을 확인하세요.',hoExpired:'QR 시간이 지났습니다.',hoNew:'새 QR 받기',hoFail:'QR을 만들지 못했습니다. 잠시 뒤에 다시 시도하세요.',hoGraded:'이 QR로 보낸 풀이는 채점했습니다.',
       phTitle:'풀이 사진 보내기',phIntro:'컴퓨터에서 연 문제의 풀이를 찍어 보내세요. 보내면 컴퓨터 화면에 읽은 내용이 나옵니다.',phSend:'보내기',phSent:'보냈습니다. 컴퓨터 화면에서 읽은 내용을 확인하고 채점하세요.',phBad:'이 QR은 만료되었거나 잘못되었습니다. 컴퓨터에서 새 QR을 받으세요.',phUsed:'이 QR로는 더 보낼 수 없습니다. 컴퓨터에서 새 QR을 받으세요.',phAgain:'다른 사진으로 다시 보내기',phProblem:'문제',
       dHas:'이 문제에 쓰던 풀이가 있습니다',dHome:'쓰던 풀이가 있습니다',dPages:'페이지',dPad:'패드',dResume:'이어서 쓰기',dDrop:'지우기',dSaved:'이 기기에 자동 저장됩니다',
+      wType:'입력',wDraw:'그리기',wHow:'풀이를 내는 방법',wRuleBtn:'통과 기준 보기',wTypePh:'풀이를 적어 보세요. 식은 $F=ma$처럼 $ 사이에 씁니다.',wPreview:'수식 미리 보기',wNeed:'풀이를 적거나 찍으면 채점을 받을 수 있어요',wResend:'고쳐서 다시 내기',
+      wCriteria:'항목별 점수',wOfficial:'공식 채점 기준',wMarked:'첨삭',wMine:'내 풀이',wNotes:'첨삭 메모',wCompare:'모범 풀이와 비교',wModel:'모범 풀이',wOverall:'총평',wScoreSr:'{m}점 만점에 {s}점',wPageN:'{n}쪽',
+      an_error:'고칠 곳',an_good:'잘한 곳',an_note:'참고',c_full:'만점',c_some:'부분 점수',c_none:'0점',
       wSendRead:'풀이 보내기',wReadTitle:'이렇게 읽었습니다. 틀린 곳을 고친 뒤 채점하세요.',wReadNote:'읽을 때 오늘 채점 1회가 쓰이고, 채점할 때는 더 쓰이지 않습니다. 읽은 내용은 1시간 동안 채점할 수 있습니다.',wGradeBtn:'채점하기',wReread:'다시 읽기',
       wConf:'확신',wLowConf:'확신 낮음 · 직접 확인해 보세요',wExpired:'읽은 지 1시간이 지났습니다. 풀이를 다시 보내 주세요.',wChanged:'고친 내용이 너무 많습니다. 잘못 읽은 글자만 고칠 수 있고, 사진에 없는 풀이는 더할 수 없습니다.',wUsed:'이 읽기는 이미 채점했습니다. 풀이를 다시 보내 주세요.',wEmptyT:'읽은 내용이 비어 있습니다.',
       apBtn:'이의 제기',apNote:'무엇이 잘못됐는지 한 줄 (적지 않아도 됩니다)',apSend:'보내기',apCancel:'취소',apStatus_open:'이의 제기 · 검토 중',apStatus_upheld:'이의 제기 · 점수 유지',apStatus_changed:'이의 제기 · 점수 바뀜',apExists:'이미 이의 제기한 채점입니다.',apFail:'보내지 못했습니다. 잠시 뒤에 다시 시도하세요.',
@@ -112,6 +115,9 @@
       wPhone:'With your phone',wMore:'Other ways',hoTitle:'Take the photo with your phone',hoStep1:'Scan the QR code with your phone’s camera.',hoStep2:'Photograph your working on the page that opens and send it. No sign-in needed.',hoStep3:'When the reading appears here, check it and get it marked.',hoLink:'If the QR does not work, open this address on your phone',hoWait:'Waiting for your phone…',hoGot:'{n} page(s) arrived from your phone. Check the reading below.',hoExpired:'The QR code has expired.',hoNew:'Get a new QR code',hoFail:'Could not make a QR code. Try again in a moment.',hoGraded:'The working sent with this QR has been marked.',
       phTitle:'Send a photo of your working',phIntro:'Photograph your working for the problem open on your computer and send it. The reading then shows on the computer.',phSend:'Send',phSent:'Sent. Check the reading on your computer and get it marked.',phBad:'This QR code has expired or is wrong. Get a new one on your computer.',phUsed:'No more sends with this QR code. Get a new one on your computer.',phAgain:'Send other photos instead',phProblem:'Problem',
       dHas:'You have unsent working for this problem',dHome:'You have unsent working',dPages:'pages',dPad:'pad',dResume:'Continue',dDrop:'Discard',dSaved:'Saved on this device as you go',
+      wType:'Type',wDraw:'Draw',wHow:'How to hand in your working',wRuleBtn:'How marks pass',wTypePh:'Write your working. Put math between $ signs, like $F=ma$.',wPreview:'Math preview',wNeed:'Write or snap your working to get it marked',wResend:'Fix and resubmit',
+      wCriteria:'Score by criterion',wOfficial:'Official marking scheme',wMarked:'Marked work',wMine:'My working',wNotes:'Marker’s notes',wCompare:'Compare with the model solution',wModel:'Model solution',wOverall:'Overall',wScoreSr:'{s} out of {m} points',wPageN:'page {n}',
+      an_error:'Fix this',an_good:'Earned',an_note:'Note',c_full:'full marks',c_some:'part marks',c_none:'no marks',
       wSendRead:'Send my working',wReadTitle:'This is what we read. Fix anything misread, then mark it.',wReadNote:'Reading uses one of today’s markings; marking it uses no more. A reading can be marked for an hour.',wGradeBtn:'Mark it',wReread:'Read again',
       wConf:'Confidence',wLowConf:'Low confidence · check it yourself',wExpired:'This reading is over an hour old. Send your working again.',wChanged:'Too much was changed. You can fix misread symbols, but not add working that is not on the page.',wUsed:'This reading has already been marked. Send your working again.',wEmptyT:'The reading is empty.',
       apBtn:'Appeal',apNote:'What looks wrong, in one line (optional)',apSend:'Send',apCancel:'Cancel',apStatus_open:'Appeal · under review',apStatus_upheld:'Appeal · score kept',apStatus_changed:'Appeal · score changed',apExists:'You have already appealed this marking.',apFail:'Could not send. Try again in a moment.',
@@ -1507,7 +1513,7 @@
      rubric. The band decides what happens next (practice-tools.js moveOn); the last result per problem stays in
      saved.graded. ctx (from each mode): source, mode, unit, step, xpItem, open, noText, gradeItem(), answered(),
      solve(), miss(), lock(), hint() ── */
-  const W={pages:[],mode:'photo'};
+  const W={pages:[],mode:'photo',text:'',sub:null};
   const writtenDefault=noChoices=>H.levelInfo(studyLevel()).written||!!noChoices;
   const BAND_RANK={retry:0,partial:1,pass:2};
   function wireWritten(item,ctx){
@@ -1516,7 +1522,7 @@
     clearTimeout(W.hoTimer);
     /* the grading carries the problem's unit and step, so it can be the answer's one rating move */
     const gi=ctx.gradeItem;if(gi&&!gi.withUnit){ctx.gradeItem=()=>({...gi(),unit:ctx.unit,step:gradeStepOf(item,ctx)});ctx.gradeItem.withUnit=true;}
-    Object.assign(W,{item,ctx,pages:[],padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null,gradedId:null});
+    Object.assign(W,{item,ctx,pages:[],text:'',sub:null,padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null,gradedId:null});
     btn.onclick=()=>$('written').innerHTML?closeWritten():openWritten();
     if(ctx.open)openWritten();
     if(ctx.noText)return;
@@ -1531,21 +1537,22 @@
       reportHeight();
     }).catch(()=>{});
   }
-  const draftSummary=d=>[d.pages.length?`${tr('dPages')} ${d.pages.length}`:'',d.strokes.length?tr('dPad'):'',day(d.at)].filter(Boolean).join(' · ');
+  const draftSummary=d=>[d.text?`⌨ ${esc(d.text.replace(/\s+/g,' ').slice(0,40))}${d.text.length>40?'…':''}`:'',d.pages.length?`${tr('dPages')} ${d.pages.length}`:'',d.strokes.length?tr('dPad'):'',day(d.at)].filter(Boolean).join(' · ');
   function resumeDraft(d){
     W.draftHeld=false;if($('draftBar'))$('draftBar').innerHTML='';
     W.pages=d.pages.slice(0,H.MAX_PAGES).map(url=>({url,from:'draft'}));
-    W.padState={tool:'pen',size:1,strokes:d.strokes.map(st=>({...st}))};
-    if(d.strokes.length&&!d.pages.length)W.mode='pad';
-    if($('written').innerHTML){paintPane();paintThumbs();}else openWritten();
+    W.padState={tool:'pen',size:1,strokes:d.strokes.map(st=>({...st}))};W.text=typeof d.text==='string'?d.text:'';
+    if(W.text&&!d.pages.length&&!d.strokes.length){W.mode='type';W.modeChosen=true;}else if(d.strokes.length&&!d.pages.length){W.mode='pad';W.modeChosen=true;}
+    openWritten();
     reportHeight();
   }
   /* saved a moment after each change; held while the learner has not yet chosen between an old draft and a fresh start */
   let draftTimer=0;
   function saveDraft(){
+    workChanged();
     clearTimeout(draftTimer);const item=W.item;if(!item||W.draftHeld||W.ctx?.noText)return;
     draftTimer=setTimeout(()=>{if(W.item!==item)return;
-      Drafts.put(H.draftOf(item.id,{pages:W.pages.map(p=>p.url),strokes:W.padState?.strokes,meta:metaOf(item),t:String(W.toolLabel||titleOf(item)||item.id)})).catch(()=>{});},600);
+      Drafts.put(H.draftOf(item.id,{pages:W.pages.map(p=>p.url),strokes:W.padState?.strokes,text:W.text,meta:metaOf(item),t:String(W.toolLabel||titleOf(item)||item.id)})).catch(()=>{});},600);
   }
   /* ── drafts (practice-tools.js draftOf): kept in IndexedDB; without it, a smaller copy in localStorage ── */
   const Drafts=(()=>{
@@ -1569,23 +1576,51 @@
   })();
   function closeWritten(){$('written').innerHTML='';$('writeBtn').setAttribute('aria-expanded','false');reportHeight();}
   const msgW=(t,cls)=>{const m=$('wMsg');if(m){m.innerHTML=t;m.className='src wmsg'+(cls?' '+cls:'');}reportHeight();};
+  /* ── the composer: one box, a chip per way of answering (type, photo, draw; the rest under ⋯), one big button.
+     Its state (practice-tools.js submitNext): empty → ready → (a picture: reading → check) → grading → graded ── */
+  const reduceMotion=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+  /* a short tap on the phones that have it; never with reduced motion */
+  const buzz=p=>{try{if(!reduceMotion()&&typeof navigator.vibrate==='function')navigator.vibrate(p);}catch(e){}};
+  const hasWork=()=>W.mode==='type'?String(W.text||'').trim().length>=2:W.mode==='phone'?false:W.pages.length>0||!!W.padState?.strokes?.length;
+  const subEvent=ev=>{W.sub=H.submitNext(W.sub,ev);syncSubmit();};
+  function syncSubmit(){
+    const b=$('wSend'),box=$('wbox');if(!b||!box)return;
+    const st=W.sub||H.submitStart(hasWork()),busy=st.name==='reading'||st.name==='grading';
+    box.dataset.state=st.name;
+    b.querySelector('.wlbl').textContent=tr(H.submitLabel(st))+(busy?'…':'');
+    b.disabled=!token()||(!H.submitCan(st)&&st.name!=='graded');b.setAttribute('aria-busy',String(busy));
+    b.classList.toggle('busy',busy);b.classList.toggle('quiet',st.name==='graded');
+    if($('wHint'))$('wHint').hidden=st.name!=='empty'||!token()||W.mode==='phone';
+    if($('wReread'))$('wReread').hidden=st.name!=='check'||!!W.read?.phone;
+  }
   function openWritten(){
     const ctx=W.ctx;$('writeBtn').setAttribute('aria-expanded','true');
     /* the ways to hand in the working, this device's first (practice-tools.js deviceKind, submitOptions) */
     const opt=H.submitOptions(deviceNow());if(!W.modeChosen||![...opt.main,...opt.more].includes(W.mode))W.mode=opt.main[0];
     if(ctx.noText){$('written').innerHTML=`<section class="written"><p class="src">${tr('wNoText')}</p></section>`;reportHeight();return;}
-    const left=state.plan&&Number.isFinite(state.plan.gradeLeft)?`<span class="src" id="wLeftTop">${tr('wLeft')}: ${state.plan.gradeLeft}</span>`:'';
-    $('written').innerHTML=`<section class="written" id="wbox"><div class="whd"><h3>${tr('wTitle')}</h3>${left}</div><p class="src">${tr('wIntro')}</p>
-      <details class="alt wrule"><summary>${tr('bandPass')} · ${tr('bandPartial')} · ${tr('bandRetry')}</summary><p>${tr('wRule')}</p></details>
+    const left=state.plan&&Number.isFinite(state.plan.gradeLeft)?`<span class="wleft" id="wLeftTop">${tr('wLeft')} <b>${state.plan.gradeLeft}</b></span>`:'';
+    $('written').innerHTML=`<section class="written composer" id="wbox" data-state="empty" aria-label="${tr('wTitle')}">
+      <div class="whd"><h3>${tr('wTitle')}</h3>${left}<button type="button" class="winfo" id="wInfo" aria-expanded="false" aria-controls="wRuleTxt" aria-label="${tr('wRuleBtn')}">?</button></div>
+      <p class="wrule src" id="wRuleTxt" hidden>${tr('wRule')}</p>
       ${token()?'':`<p class="wlogin">${tr('wLogin')} <a class="btnlink primary" href="/#/login" target="_top">${tr('login')}</a></p>`}
       ${modeButtons(opt)}
       <div id="wPane" class="wpane"></div>
-      <div class="wpages"><p class="sublabel">${tr('wPages')} <span id="wCount"></span></p><div class="thumbs" id="wThumbs"></div></div>
-      <div class="ractions"><button type="button" class="primary" id="wSend"${token()?'':' disabled'}>${tr('wSendRead')}</button><span class="src wmsg" id="wMsg" role="status"></span></div>
-      <p class="src dsaved">${tr('dSaved')}</p>
-      <div id="wRead"></div><div id="wResult"></div></section>`;
-    $('wbox').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W.mode=b.dataset.w;W.modeChosen=true;$('wbox').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));paintPane();});
-    $('wSend').onclick=sendWritten;paintPane();paintThumbs();if(W.read){paintRead();setSendLabel();}reportHeight();
+      <div class="wpages" id="wPagesBox" hidden><div class="thumbs" id="wThumbs"></div><span class="src wcount" id="wCount"></span></div>
+      <div id="wRead"></div>
+      <button type="button" class="primary wsubmit" id="wSend" disabled><span class="wlbl">${tr('wSend')}</span><span class="wprog" aria-hidden="true"><i></i></span></button>
+      <p class="src whint" id="wHint">${tr('wNeed')}</p>
+      <p class="src wmsg" id="wMsg" role="status"></p>
+      <div id="wResult" aria-live="polite"></div></section>`;
+    $('wInfo').onclick=()=>{const p=$('wRuleTxt');p.hidden=!p.hidden;$('wInfo').setAttribute('aria-expanded',String(!p.hidden));reportHeight();};
+    $('wbox').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+      if(W.busy)return;W.mode=b.dataset.w;W.modeChosen=true;buzz(6);
+      $('wbox').querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+      if(!W.read&&W.sub?.name!=='graded')W.sub=H.submitStart(hasWork());paintPane();paintThumbs();syncSubmit();
+    });
+    if($('wMoreBtn'))$('wMoreBtn').onclick=()=>{const m=$('wMoreRow');m.hidden=!m.hidden;$('wMoreBtn').setAttribute('aria-expanded',String(!m.hidden));reportHeight();};
+    $('wSend').onclick=submitWritten;
+    W.sub=W.read?{name:'check',back:null}:W.sub?.name==='graded'?W.sub:H.submitStart(hasWork());
+    paintPane();paintThumbs();if(W.read)paintRead();syncSubmit();reportHeight();
   }
   /* phone, tablet or computer: the pointer (coarse or fine), the screen's short side, touch points, and an iPad that
      reports itself as a Mac. ?device= overrides it (for checking each layout) */
@@ -1594,20 +1629,35 @@
     const mm=q=>{try{return matchMedia(q).matches;}catch(e){return false;}};
     return H.deviceKind({coarse:mm('(pointer:coarse)'),fine:mm('(any-pointer:fine)'),w:screen?.width,h:screen?.height,touch:navigator.maxTouchPoints||0,ua:navigator.userAgent,platform:navigator.platform});
   }
-  const MODE_LABEL={photo:['📷','wPhoto'],pad:['✎','wPad'],file:['📄','wFile'],phone:['📱','wPhone']};
+  const MODE_LABEL={type:['Aa','wType'],photo:['📷','wPhoto'],pad:['✎','wDraw'],file:['📄','wFile'],phone:['📱','wPhone']};
+  /* compact chips (a radio group); the rarer ways open under ⋯ */
   function modeButtons(opt){
-    const seg=(list,id)=>`<div class="seg wmode" role="group"${id?` id="${id}"`:''}>${list.map(k=>`<button type="button" data-w="${k}" aria-pressed="${W.mode===k}">${MODE_LABEL[k][0]} ${tr(MODE_LABEL[k][1])}</button>`).join('')}</div>`;
-    return seg(opt.main,'wMode')+(opt.more.length?`<details class="alt wmore"${opt.more.includes(W.mode)?' open':''}><summary>${tr('wMore')}</summary>${seg(opt.more)}</details>`:'');
+    const chip=k=>`<button type="button" class="wchip" role="radio" data-w="${k}" aria-checked="${W.mode===k}"><span aria-hidden="true">${MODE_LABEL[k][0]}</span> ${tr(MODE_LABEL[k][1])}</button>`;
+    const moreOpen=opt.more.includes(W.mode);
+    return `<div class="wchips" role="radiogroup" aria-label="${tr('wHow')}" id="wMode">${opt.main.map(chip).join('')}${opt.more.length?`<button type="button" class="wchip wmorebtn" id="wMoreBtn" aria-expanded="${moreOpen}" aria-controls="wMoreRow" aria-label="${tr('wMore')}" title="${tr('wMore')}">⋯</button>`:''}</div>`
+      +(opt.more.length?`<div class="wchips wmorerow" role="radiogroup" aria-label="${tr('wMore')}" id="wMoreRow"${moreOpen?'':' hidden'}>${opt.more.map(chip).join('')}</div>`:'');
   }
   function paintPane(){
     const pane=$('wPane');if(!pane)return;
+    $('wbox')?.classList.toggle('phonemode',W.mode==='phone');$('wbox')?.setAttribute('data-mode',W.mode);
     if(W.mode==='pad'){paintPad();return;}
-    $('wbox')?.classList.toggle('phonemode',W.mode==='phone');
     if(W.mode==='phone'){paintHandoff();return;}
+    if(W.mode==='type'){paintType();return;}
     const photo=W.mode==='photo';
-    pane.innerHTML=`<label class="filebtn"><input type="file" id="wIn" accept="${photo?'image/*':'image/*,application/pdf,.pdf'}"${photo?' capture="environment"':''} multiple><span>${photo?'📷 '+tr('wTake'):'📄 '+tr('wFilePick')}</span></label>${photo?'':`<p class="src">${tr('wPdfNote')}</p>`}`;
+    pane.innerHTML=`<label class="filebtn big"><input type="file" id="wIn" accept="${photo?'image/*':'image/*,application/pdf,.pdf'}"${photo?' capture="environment"':''} multiple><span>${photo?'📷 '+tr('wTake'):'📄 '+tr('wFilePick')}</span></label>${photo?'':`<p class="src">${tr('wPdfNote')}</p>`}`;
     $('wIn').onchange=e=>{addFiles(e.target.files);e.target.value='';};
     reportHeight();
+  }
+  /* typing: a box that grows with the text, and a preview of the math as it is typed */
+  function paintType(){
+    $('wPane').innerHTML=`<div class="wtype"><textarea id="wTxt" rows="5" spellcheck="false" autocapitalize="off" maxlength="20000" aria-label="${tr('wType')}" placeholder="${esc(tr('wTypePh'))}">${esc(W.text||'')}</textarea>
+      <div class="wtprev wtrans" id="wTxtPrev" aria-label="${tr('wPreview')}"></div></div>`;
+    const ta=$('wTxt'),grow=()=>{ta.style.height='auto';ta.style.height=Math.min(640,Math.max(132,ta.scrollHeight+2))+'px';};
+    let pt=0;
+    const prev=()=>{const p=$('wTxtPrev');if(!p)return;const v=ta.value;p.innerHTML=/[$\\]/.test(v)?textHtml(v):'';if(p.innerHTML)typeset(p);reportHeight();};
+    ta.oninput=()=>{W.text=ta.value;grow();clearTimeout(pt);pt=setTimeout(prev,350);
+      if(W.sub?.name!=='reading'&&W.sub?.name!=='grading')subEvent({type:'input',hasWork:hasWork()});saveDraft();};
+    grow();prev();reportHeight();
   }
   /* ── the phone hand-off, the computer's side (practice-grade.js /api/learn/grade/handoff): a QR code and a short link for
      this problem; the phone opens practice.html#ph=<code> with no sign-in and sends its photos, which are read for this
@@ -1645,7 +1695,7 @@
       if(W.handoff!==h)return;
       if(r?.status==='read'&&r.read_id&&r.read_id!==h.readId){
         h.readId=r.read_id;W.read={id:r.read_id,transcript:String(r.transcript||''),confidence:r.confidence,phone:r.pages||1};
-        if($('hoState'))$('hoState').textContent=tr('hoGot').replace('{n}',r.pages||1);paintRead();setSendLabel();
+        if($('hoState'))$('hoState').textContent=tr('hoGot').replace('{n}',r.pages||1);paintRead();
       }
       if(r?.status==='graded'){if($('hoState'))$('hoState').textContent=tr('hoGraded');return;}
       W.hoTimer=setTimeout(tick,2500);
@@ -1720,8 +1770,10 @@
   }
   function paintThumbs(){
     const t=$('wThumbs');if(!t)return;
-    t.innerHTML=W.pages.map((p,i)=>`<figure class="thumb"><img src="${p.url}" alt="${i+1}"><figcaption>${i+1}</figcaption><button type="button" class="rm" data-rm="${i}" aria-label="${tr('wRemove')} ${i+1}" title="${tr('wRemove')}">✕</button></figure>`).join('')||`<p class="src">${tr('wNone')}</p>`;
+    t.innerHTML=W.pages.map((p,i)=>`<figure class="thumb"><img src="${p.url}" alt="${tr('dPages')} ${i+1}"><figcaption>${i+1}</figcaption><button type="button" class="rm" data-rm="${i}" aria-label="${tr('wRemove')} ${i+1}" title="${tr('wRemove')}">✕</button></figure>`).join('')||`<p class="src">${tr('wNone')}</p>`;
     $('wCount').textContent=W.pages.length+'/'+H.MAX_PAGES;
+    /* the composer shows the pages only where pages are sent, and only once there is one */
+    if($('wPagesBox'))$('wPagesBox').hidden=!W.pages.length||W.mode==='type'||W.mode==='phone';
     t.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{W.pages.splice(Number(b.dataset.rm),1);pagesChanged();paintThumbs();});
     reportHeight();
   }
@@ -1777,10 +1829,11 @@
   }
   const wsteps=stage=>`<span class="wsteps"><span class="${stage==='read'?'on':'done'}">${tr('wReading')}</span> → <span class="${stage==='grade'?'on':''}">${tr('wGrading')}</span><span class="dots" aria-hidden="true"></span></span>`;
   /* the pages changed: an earlier reading no longer matches them */
-  function pagesChanged(){if(W.read){W.read=null;if($('wRead'))$('wRead').innerHTML='';setSendLabel();}saveDraft();}
-  const setSendLabel=()=>{const b=$('wSend');if(b){b.textContent=tr(W.read?'wReread':'wSendRead');b.classList.toggle('primary',!W.read);}};
+  function pagesChanged(){if(W.read){W.read=null;if($('wRead'))$('wRead').innerHTML='';subEvent({type:'readLost',hasWork:hasWork()});}saveDraft();}
+  /* any change to the working: the button wakes up (or sleeps) at once */
+  const workChanged=()=>{if(!W.busy&&W.sub&&W.sub.name!=='check')subEvent({type:'input',hasWork:hasWork()});};
   const gradeError=(r,code)=>r.status===404&&code!=='read_not_found'?tr('wSoon'):code==='login_required'||r.status===401?tr('wLogin'):code==='grade_limit'||r.status===429?tr('wLimit'):
-    code==='read_expired'||code==='read_not_found'?tr('wExpired'):code==='read_used'?tr('wUsed'):code==='transcript_changed'?tr('wChanged'):code==='unreadable'||r.status===422?tr('wUnreadable'):r.status===400?tr('wBad'):tr('wFail');
+    code==='read_expired'||code==='read_not_found'?tr('wExpired'):code==='read_used'?tr('wUsed'):code==='transcript_changed'?tr('wChanged'):code==='bad_text'?tr('wNeed'):code==='unreadable'||r.status===422?tr('wUnreadable'):r.status===400?tr('wBad'):tr('wFail');
   async function gradePost(body){
     /* a daily problem's grading is its one rating move on the server: it says so, with the problem's level */
     const s=state.session;if(isDaily(s)&&s.current&&W.item?.id===s.current.id)body={...body,ctx:'daily',level:s.current.lv||s.lv||body.level};
@@ -1790,54 +1843,63 @@
     return{r,j};
   }
   const confHtml=c=>Number.isFinite(c)?(c<0.6?`<span class="conf low">${tr('wLowConf')}</span>`:`<span class="conf">${tr('wConf')} ${Math.round(100*c)}%</span>`):'';
-  /* step 1: the pages are read (one model call, one of today's markings); the learner fixes the reading, then step 2 marks it */
+  const setLeft=j=>{if(state.plan&&Number.isFinite(j.left)){state.plan.gradeLeft=j.left;if($('wLeftTop'))$('wLeftTop').innerHTML=`${tr('wLeft')} <b>${j.left}</b>`;}};
+  /* the one button: send (a typed answer is marked at once; pages are read first), or mark the checked reading */
+  function submitWritten(){
+    const st=W.sub?.name;
+    if(st==='graded'){$('wResult').innerHTML='';W.sub=H.submitStart(hasWork());syncSubmit();($('wTxt')||$('wSend')).focus?.();reportHeight();return;}
+    if(st==='check'){gradeRead();return;}
+    sendWritten();
+  }
+  /* step 1: the pages are read (one model call, one of today's markings); the learner fixes the reading, then step 2
+     marks it. Typed: one call marks the text */
   async function sendWritten(){
-    if(W.busy)return;const item=W.item,ctx=W.ctx;
+    if(W.busy)return;const item=W.item,ctx=W.ctx,typed=W.mode==='type';
     if(!token()){msgW(tr('wLogin'));return;}
-    if(W.padState?.strokes.length)padAddPage();
-    if(!W.pages.length){msgW(`<span class="numerr">${tr('wNone')}</span>`);return;}
-    W.busy=true;$('wSend').disabled=true;msgW(wsteps('read'));$('wResult').innerHTML='';$('wRead').innerHTML='';W.read=null;
-    const {r,j}=await gradePost({step:'read',item:H.gradeItem(ctx.gradeItem()),pages:W.pages.map(p=>p.url),level:studyLevel(),lang:state.lang});
+    if(!typed&&W.padState?.strokes.length)padAddPage();
+    if(!hasWork()){msgW(`<span class="numerr">${tr(typed?'wNeed':'wNone')}</span>`);return;}
+    buzz(10);W.busy=true;W.sub=H.submitStart(true);subEvent({type:'submit',mode:W.mode});msgW(typed?'':wsteps('read'));$('wResult').innerHTML='';$('wRead').innerHTML='';W.read=null;
+    const {r,j}=typed?await gradePost({step:'text',text:String(W.text).trim(),item:H.gradeItem(ctx.gradeItem()),level:studyLevel(),lang:state.lang})
+      :await gradePost({step:'read',item:H.gradeItem(ctx.gradeItem()),pages:W.pages.map(p=>p.url),level:studyLevel(),lang:state.lang});
     W.busy=false;
     if(W.item!==item||!$('wSend'))return;
-    $('wSend').disabled=false;
-    if(!r){msgW(tr('wFail'),'bad');return;}
-    if(!r.ok){if(j.error==='grade_limit'&&state.plan){state.plan.gradeLeft=0;const s=state.session;if(isDaily(s)&&s.current?.id===item.id&&item.kind==='contest')dailyUnrated(s,s.current);}msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
-    msgW('');if(state.plan&&Number.isFinite(j.left)){state.plan.gradeLeft=j.left;if($('wLeftTop'))$('wLeftTop').textContent=`${tr('wLeft')}: ${j.left}`;}
-    /* a server from before the two steps marks at once */
-    if(j.step!=='read'||!Number.isInteger(j.read_id)){gradeDone(item,ctx,j);return;}
+    if(!r){subEvent({type:'fail'});msgW(tr('wFail'),'bad');return;}
+    if(!r.ok){subEvent({type:'fail'});if(j.error==='grade_limit'&&state.plan){state.plan.gradeLeft=0;const s=state.session;if(isDaily(s)&&s.current?.id===item.id&&item.kind==='contest')dailyUnrated(s,s.current);}msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
+    msgW('');setLeft(j);
+    /* a typed answer, or a server from before the two steps, comes back marked */
+    if(typed||j.step!=='read'||!Number.isInteger(j.read_id)){subEvent({type:'graded'});gradeDone(item,ctx,j);return;}
     W.read={id:j.read_id,transcript:String(j.transcript||''),confidence:j.confidence};
-    paintRead();setSendLabel();
+    subEvent({type:'read'});paintRead();
   }
+  /* the reading to check: the learner fixes misread symbols, then the big button marks it */
   function paintRead(){
     const R=W.read,box=$('wRead');if(!R||!box)return;
+    if(W.sub?.name!=='check'&&W.sub?.name!=='grading')W.sub=H.submitNext(W.sub,{type:'read',handoff:true});
     box.innerHTML=`<section class="wread"><p class="wrhead"><b>${tr('wReadTitle')}</b> ${confHtml(R.confidence)}</p>
-      <div class="wrbody"><div class="thumbs mini">${R.phone?`<span class="src">📱 ${R.phone} ${tr('dPages')}</span>`:W.pages.map((p,i)=>`<a href="${p.url}" target="_blank" rel="noopener"><img src="${p.url}" alt="${i+1}"></a>`).join('')}</div>
+      <div class="wrbody"><div class="thumbs mini">${R.phone?`<span class="src">📱 ${R.phone} ${tr('dPages')}</span>`:W.pages.map((p,i)=>`<a href="${p.url}" target="_blank" rel="noopener"><img src="${p.url}" alt="${tr('dPages')} ${i+1}"></a>`).join('')}</div>
       <textarea id="wTx" rows="8" spellcheck="false" aria-label="${tr('wTranscript')}">${esc(R.transcript)}</textarea></div>
       <div id="wTxPrev" class="wtrans"></div>
-      <p class="src">${tr('wReadNote')}</p>
-      <div class="ractions"><button type="button" class="primary" id="wGrade">${tr('wGradeBtn')}</button></div></section>`;
+      <p class="src">${tr('wReadNote')} <button type="button" class="linkbtn" id="wReread">${tr('wReread')}</button></p></section>`;
     const prev=()=>{$('wTxPrev').innerHTML=textHtml($('wTx').value);typeset($('wTxPrev'));reportHeight();};
     let pt=0;$('wTx').oninput=()=>{clearTimeout(pt);pt=setTimeout(prev,400);};prev();
-    $('wGrade').onclick=gradeRead;
-    reportHeight();$('wRead').scrollIntoView?.({block:'nearest'});
+    $('wReread').onclick=()=>{if(W.busy)return;W.read=null;box.innerHTML='';W.sub=H.submitStart(hasWork());syncSubmit();sendWritten();};
+    syncSubmit();reportHeight();$('wRead').scrollIntoView?.({block:'nearest'});
   }
   async function gradeRead(){
     if(W.busy||!W.read)return;const item=W.item,ctx=W.ctx,R=W.read,text=$('wTx').value.trim();
     if(!text){msgW(`<span class="numerr">${tr('wEmptyT')}</span>`);return;}
-    W.busy=true;$('wGrade').disabled=true;$('wSend').disabled=true;msgW(wsteps('grade'));
+    buzz(10);W.busy=true;subEvent({type:'submit'});msgW(wsteps('grade'));
     const {r,j}=await gradePost({step:'grade',read_id:R.id,transcript:text,item:H.gradeItem(ctx.gradeItem()),level:studyLevel(),lang:state.lang});
     W.busy=false;
     if(W.item!==item||!$('wSend'))return;
-    $('wSend').disabled=false;if($('wGrade'))$('wGrade').disabled=false;
-    if(!r){msgW(tr('wFail'),'bad');return;}
+    if(!r){subEvent({type:'fail'});msgW(tr('wFail'),'bad');return;}
     if(!r.ok){
-      msgW(gradeError(r,j.error),'bad');
+      subEvent({type:'fail'});msgW(gradeError(r,j.error),'bad');
       /* the reading cannot be marked any more: back to sending the pages */
-      if(['read_expired','read_not_found','read_used'].includes(j.error)){W.read=null;$('wRead').innerHTML='';setSendLabel();}
+      if(['read_expired','read_not_found','read_used'].includes(j.error)){W.read=null;$('wRead').innerHTML='';subEvent({type:'readLost',hasWork:hasWork()});}
       return;
     }
-    msgW('');W.read=null;$('wRead').innerHTML='';setSendLabel();
+    msgW('');W.read=null;$('wRead').innerHTML='';subEvent({type:'graded'});
     gradeDone(item,ctx,j);
   }
   function gradeDone(item,ctx,j){
@@ -1883,27 +1945,95 @@
     }
     save();paintStats();
     const last=$('lastgr');if(last)last.outerHTML=lastGradedHtml(item.id);
-    const items=Array.isArray(j.items)?j.items:[],mv=H.moveOn(band);
-    $('wResult').innerHTML=`<div class="wres band-${band}">
-      <div class="wtop"><span class="wscore"><b>${pts(j.score)}</b> / ${pts(j.max)} <small>${Math.round(100*fraction)}%</small></span><span class="bandtag ${band}">${bandLabel(band)}</span>${gain?`<span class="wxp">+${gain} XP</span>`:''}${confHtml(j.confidence)}</div>
-      ${was?'':`<p class="wnote">${tr(band==='pass'?'wPassNote':band==='partial'?'wPartialNote':ctx.hint?'wRetryNote':'wRetryPlain')}${note?' · <b>'+note+'</b>':''}</p>`}${rateLine}
-      ${items.length?`<table class="rubric"><caption>${tr('wRubric')}</caption><tbody>${items.map(x=>`<tr class="${Number(x.got)>=Number(x.max)?'full':Number(x.got)>0?'some':'none'}"><td><span class="rd">${esc(x.desc||'')}</span>${x.note?`<small>${esc(x.note)}</small>`:''}</td><td class="pts">${pts(x.got)}/${pts(x.max)}</td></tr>`).join('')}</tbody></table>`:''}
-      ${j.feedback?`<div class="wfb">${textHtml(j.feedback)}</div>`:''}
-      ${j.transcript?`<details class="alt"><summary>${tr('wTranscript')}</summary><div class="wtrans">${textHtml(j.transcript)}</div></details>`:''}
-      <p class="src">${Number.isFinite(j.left)?`${tr('wLeft')}: <b>${j.left}</b> · `:''}${tr('wAiNote')}</p>
-      ${Number.isInteger(j.attempt_id)?`<div class="appeal" id="wAppeal">${appealHtml(j.attempt_id)}</div>`:''}
-      ${mv.retry&&!was?`<div class="actions start"><button type="button" class="primary" id="wAgain">${tr('wRetry')}</button>${isDaily(s)?'':`<button type="button" id="wOn">${tr('wMoveOn')}</button>`}</div>`:''}</div>`;
+    const v=H.gradeView(j),mv=H.moveOn(band),gi=ctx.gradeItem?.()||{};
+    $('wResult').innerHTML=resultHtml(v,{band,fraction,gain,note,rateLine,was,mv,daily:isDaily(s),hint:!!ctx.hint,left:j.left,conf:j.confidence,attempt:j.attempt_id,model:{sol:gi.sol||'',answer:gi.answer||''}});
     typeset($('wResult'));
+    wireResult(v);revealScore(v,band);
+    /* graded: the editor folds away; "fix and resubmit" opens it again with the same work */
+    $('wEdit').onclick=()=>{unmirrorNext();submitWritten();$('wbox')?.scrollIntoView?.({block:'start'});};
     if(Number.isInteger(j.attempt_id))wireAppeal(j.attempt_id,item);
     if(!was&&mv.next)settle(item,ctx,mv);
     if($('wAgain')){
-      $('wAgain').onclick=()=>{$('wResult').innerHTML='';ctx.hint?.();msgW(tr(ctx.hint?'wRetryNote':'wRetryPlain'));$('written').scrollIntoView?.({block:'nearest'});};
+      $('wAgain').onclick=()=>{$('wResult').innerHTML='';unmirrorNext();W.sub=H.submitStart(hasWork());syncSubmit();ctx.hint?.();msgW(tr(ctx.hint?'wRetryNote':'wRetryPlain'));($('wTxt')||$('written')).scrollIntoView?.({block:'nearest'});reportHeight();};
       if($('wOn'))$('wOn').onclick=()=>{settle(item,ctx,mv);$('next')?.click();};
     }
     /* a daily problem: the marks are back, so "continue" opens; moving on settles a retry as a miss */
     if(isDaily(s)&&mv.retry&&!was&&$('next')){ready(false);const nb=$('next'),go=nb.onclick;nb.onclick=()=>{if(!ctx.answered())settle(item,ctx,mv);go?.call(nb);};}
+    mirrorNext(mv.retry&&!was);
     reportHeight();
   }
+  /* the result: the score (counted up), each criterion's bar and comment, the working with the marker's notes beside
+     it (red pen), the model solution to compare, then the one way on */
+  const critClass=c=>c.awarded>=c.max-1e-9&&c.max>0?'full':c.awarded>0?'some':'none';
+  const CRIT_ICON={full:'✓',some:'◐',none:'✗'},ANN_ICON={error:'✗',good:'✓',note:'✎'};
+  const annNumbers=v=>{const order=H.markSegments(v.transcript,v.annotations).filter(x=>x.ann!=null).map(x=>x.ann);
+    v.annotations.forEach((a,i)=>{if(!order.includes(i))order.push(i);});const n={};order.forEach((i,k)=>{n[i]=k+1;});return{order,n};};
+  function markedHtml(v,nums){
+    const label=a=>tr('an_'+a.kind);
+    return H.markSegments(v.transcript,v.annotations).map(sg=>{
+      if(sg.ann==null)return esc(sg.text);
+      const a=v.annotations[sg.ann];
+      return `<mark class="an an-${a.kind}" data-an="${sg.ann}" tabindex="0" aria-describedby="ann-${sg.ann}"><span class="sr">${esc(label(a))} ${nums.n[sg.ann]}: </span>${esc(sg.text)}<sup aria-hidden="true">${nums.n[sg.ann]}</sup></mark>`;
+    }).join('');
+  }
+  function resultHtml(v,o){
+    const nums=annNumbers(v),critName=id=>v.criteria.find(c=>c.id===id)?.label||'';
+    const pct=Math.round(100*o.fraction),hasModel=!!(o.model.sol||o.model.answer);
+    const crits=v.criteria.length?`<section class="wcrit" aria-labelledby="wCritH"><h4 id="wCritH">${tr('wCriteria')}${v.official?` <span class="tag">${tr('wOfficial')}</span>`:''}</h4><ol class="crits">${v.criteria.map((c,i)=>{const k=critClass(c);
+      return `<li class="crit c-${k}" style="--d:${i*90}ms"><div class="ctop"><span class="cico" aria-hidden="true">${CRIT_ICON[k]}</span><span class="clabel">${esc(c.label)}</span><span class="cpts"><b>${pts(c.awarded)}</b>/${pts(c.max)}<span class="sr"> · ${tr('c_'+k)}</span></span></div>
+        <div class="cbar" aria-hidden="true"><i data-w="${c.max>0?Math.round(100*c.awarded/c.max):0}"></i></div>${c.comment?`<p class="ccom">${esc(c.comment)}</p>`:''}${c.desc?`<details class="cdesc"><summary>${tr('wRubric')}</summary><p>${esc(c.desc)}</p></details>`:''}</li>`;}).join('')}</ol></section>`:'';
+    const notes=v.annotations.length?`<ol class="annlist" aria-label="${tr('wNotes')}">${nums.order.map(i=>{const a=v.annotations[i];
+      return `<li id="ann-${i}" class="ann an-${a.kind}" data-an="${i}"><span class="anum" aria-hidden="true">${nums.n[i]}</span><span class="atxt"><b><span aria-hidden="true">${ANN_ICON[a.kind]}</span> ${tr('an_'+a.kind)}</b>${a.item&&critName(a.item)?` <small>· ${esc(critName(a.item))}</small>`:''}${a.start==null&&a.page?` <small>· ${tr('wPageN').replace('{n}',a.page)}</small>`:''}<br>${esc(a.text)}</span></li>`;}).join('')}</ol>`:'';
+    const work=v.transcript?`<section class="wwork" id="wWork" aria-labelledby="wWorkH"><div class="wworkhd"><h4 id="wWorkH">${tr(v.annotations.length?'wMarked':v.typed?'wMine':'wTranscript')}</h4>${hasModel?`<button type="button" class="mini wcmpbtn" id="wCmp" aria-expanded="false" aria-controls="wModel">${tr('wCompare')}</button>`:''}</div>
+      <div class="wsheet"><div class="wpaper"><p class="wworktxt">${markedHtml(v,nums)}</p></div>${notes}</div>
+      ${hasModel?`<div class="wmodel" id="wModel" hidden><h4>${tr('wModel')}</h4>${o.model.answer?`<p class="wans"><b>${tr('answer')}</b> ${esc(o.model.answer)}</p>`:''}${o.model.sol?textHtml(o.model.sol):''}</div>`:''}</section>`:notes;
+    const fb=v.feedback?`<div class="wfb"><span class="wfbh">${tr('wOverall')}</span>${textHtml(v.feedback)}</div>`:'';
+    const label=`${tr('wScoreSr').replace('{s}',pts(v.score)).replace('{m}',pts(v.max))} · ${pct}% · ${bandLabel(o.band)}`;
+    return `<div class="wres band-${o.band}">
+      <div class="whero" role="group" aria-label="${esc(label)}"><div class="wring" aria-hidden="true" style="--p:0"><span class="wnum" data-to="${v.score}">${pts(v.score)}</span><span class="wmax">/ ${pts(v.max)}</span></div>
+        <div class="wherotxt"><span class="bandtag ${o.band}">${CRIT_ICON[o.band==='pass'?'full':o.band==='partial'?'some':'none']} ${bandLabel(o.band)}</span><span class="wpct">${pct}%</span>${o.gain?`<span class="wxp">+${o.gain} XP</span>`:''}${confHtml(o.conf)}
+        ${o.was?'':`<p class="wnote">${tr(o.band==='pass'?'wPassNote':o.band==='partial'?'wPartialNote':o.hint?'wRetryNote':'wRetryPlain')}${o.note?' · <b>'+o.note+'</b>':''}</p>`}</div></div>
+      ${o.rateLine}${crits}${fb}${work}
+      <div class="wgo" id="wGo">${o.mv.retry&&!o.was?`<button type="button" class="primary big" id="wAgain">${tr('wRetry')}</button>${o.daily?'':`<button type="button" class="big2" id="wOn">${tr('wMoveOn')} →</button>`}`:''}</div>
+      <p class="wedit"><button type="button" class="linkbtn" id="wEdit">✎ ${tr('wResend')}</button></p>
+      <p class="src wfoot">${Number.isFinite(o.left)?`${tr('wLeft')} <b>${o.left}</b> · `:''}${tr('wAiNote')}</p>
+      ${Number.isInteger(o.attempt)?`<div class="appeal" id="wAppeal">${appealHtml(o.attempt)}</div>`:''}</div>`;
+  }
+  function wireResult(v){
+    const box=$('wResult');if(!box)return;
+    if($('wCmp'))$('wCmp').onclick=()=>{const m=$('wModel'),open=m.hidden;m.hidden=!open;$('wCmp').setAttribute('aria-expanded',String(open));$('wWork').classList.toggle('cmp',open);if(open)typeset(m);reportHeight();};
+    /* a mark and its note light up together */
+    const pair=(i,on)=>box.querySelectorAll(`[data-an="${i}"]`).forEach(x=>x.classList.toggle('hot',on));
+    box.querySelectorAll('[data-an]').forEach(el=>{const i=el.dataset.an;
+      el.addEventListener('pointerenter',()=>pair(i,true));el.addEventListener('pointerleave',()=>pair(i,false));
+      el.addEventListener('focus',()=>pair(i,true));el.addEventListener('blur',()=>pair(i,false));
+      if(el.tagName==='MARK')el.addEventListener('click',()=>{box.querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));pair(i,true);$('ann-'+i)?.scrollIntoView?.({block:'nearest'});});});
+  }
+  /* the score counts up, the ring fills, then each bar; at once with reduced motion. A short buzz: longer for a pass */
+  function revealScore(v,band){
+    const box=$('wResult'),num=box?.querySelector('.wnum'),ring=box?.querySelector('.wring');if(!num||!ring)return;
+    const bars=[...box.querySelectorAll('.cbar i')],to=v.score,f=v.max>0?v.score/v.max:0;
+    const done=()=>{num.textContent=pts(to);ring.style.setProperty('--p',String(f));bars.forEach(b=>{b.style.width=b.dataset.w+'%';});};
+    buzz(band==='pass'?[12,60,24]:band==='partial'?[12,60,12]:14);
+    if(reduceMotion()||!window.requestAnimationFrame){box.querySelector('.wres')?.classList.add('still');done();return;}
+    const t0=performance.now(),T=Math.min(1100,500+to*60),ease=x=>1-Math.pow(1-x,3);
+    num.textContent='0';
+    const step=t=>{const k=Math.min(1,(t-t0)/T),e=ease(k);if(!num.isConnected)return;
+      num.textContent=pts(Math.round(to*e*10)/10);ring.style.setProperty('--p',String(f*e));
+      if(k<1)requestAnimationFrame(step);else{done();num.classList.add('pop');}};
+    requestAnimationFrame(step);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(b=>{b.style.width=b.dataset.w+'%';})));
+  }
+  /* after a grading the way on is one big button in the result (it presses the page's own next button, which stays
+     where it was for the keyboard but out of sight) */
+  function mirrorNext(retry){
+    const nb=$('next'),go=$('wGo');if(!nb||!go||nb.hidden||retry&&!isDaily(state.session))return;
+    if(retry){go.insertAdjacentHTML('beforeend',`<button type="button" class="big2" id="wNext">${esc(nb.textContent)}</button>`);}
+    else go.insertAdjacentHTML('afterbegin',`<button type="button" class="primary big" id="wNext">${esc(nb.textContent)}</button>`);
+    nb.dataset.mirrored='1';nb.hidden=true;
+    $('wNext').onclick=()=>{buzz(8);nb.click();};
+  }
+  function unmirrorNext(){const nb=$('next');if(nb?.dataset.mirrored){nb.hidden=false;delete nb.dataset.mirrored;}}
 
   /* ── appeals: one tap and an optional line (POST /api/learn/grade/appeal); the status shows here and in the Review tab ── */
   const apLabel=st=>tr('apStatus_'+(['open','upheld','changed'].includes(st)?st:'open'));

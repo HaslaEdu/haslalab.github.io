@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {createGradeRouter, UNREADABLE_REFUNDS, READ_TTL, bandOf, cleanPages, cleanRubric, scoreOf, gradePolicy, gradeProvider, readPolicy, markPolicy, addedTokens, editAllowed} from './src/practice-grade.js';
+import {createGradeRouter, ensureGradeSchema, UNREADABLE_REFUNDS, READ_TTL, bandOf, cleanPages, cleanRubric, scoreOf, gradePolicy, gradeProvider, readPolicy, markPolicy, addedTokens, editAllowed, anchorQuote, cleanAnnotations, criteriaOf, MAX_ANNOTATIONS, rubricMessages, GRADE_RESPONSE, MARK_RESPONSE} from './src/practice-grade.js';
+import {officialRubric} from './src/practice-schemes.js';
 import {createLearnRouter, GRADE_FREE, GRADE_PLAN} from './src/learn-services.js';
 import {PRACTICE_SCHEMA} from './src/practice-progress.js';
 
 class H extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
 const bad=code=>{throw new H(400,code);};
 const RUBRIC='{"items":[{"id":"a","desc":"Energy conservation $mgh=\\\\frac12 mv^2$","pts":3},{"id":"b","desc":"Sets up with $h=5$ m","pts":3},{"id":"c","desc":"Final $v\\\\approx 9.9$ m/s","pts":4}]}';
-function setup({ai=()=>RUBRIC,vision}={}){
+function setup({ai=()=>RUBRIC,vision,schemes}={}){
   const db=new DatabaseSync(':memory:');
   const D1={async batch(s){const out=[];for(const x of s)out.push(await x.all());return out;},prepare(sql){let args=[];return{bind(...a){args=a;return this;},async first(){return db.prepare(sql).get(...args)||null;},async all(){return{results:db.prepare(sql).all(...args)};},async run(){const r=db.prepare(sql).run(...args);return{meta:{last_row_id:Number(r.lastInsertRowid)}};}};}};
   let t=1_800_000_000;const aiCalls=[],visionCalls=[],counts=new Map();
@@ -16,7 +17,7 @@ function setup({ai=()=>RUBRIC,vision}={}){
   const limit=async(env,key,max)=>{if(!key.startsWith('preport'))return;const n=(counts.get(key)||0)+1;counts.set(key,n);if(n>max)throw new H(429,'rate_limited');};
   const deps={HttpError:H,bad,now:()=>t,clientIp:req=>req?.ip||'1.2.3.4',needUser:u=>{if(!u)throw new H(401,'login_required');return u;},limit};
   const fakeVision=async(env,args)=>{visionCalls.push(args);return {raw:(vision||(()=>({transcript:'$v=\\sqrt{2gh}=9.9$',legible:true,items:[{id:'a',got:3,note:'ok'},{id:'b',got:3,note:'ok'},{id:'c',got:1,note:'unit missing'}],feedback:'Good.'})))(args)};};
-  const grade=createGradeRouter({...deps,vision:fakeVision}),learn=createLearnRouter(deps);
+  const grade=createGradeRouter({...deps,vision:fakeVision,...(schemes?{schemes}:{})}),learn=createLearnRouter(deps);
   const env={DB:D1,AI,GEMINI_API_KEY:'test-dummy'};
   const route=async(p,m,b,me,req)=>{const r=await grade(p,m,b,me,req,env);return r!==undefined?r:learn(p,m,b,me,req,env);};
   return {db,env,aiCalls,visionCalls,route,tick:s=>{t+=s;},now:()=>t};
@@ -373,4 +374,107 @@ test('a written answer outside the daily problems moves only its unit, once, bou
   assert.equal(g.rating.level,null);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_daily').get().n,0);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_item_stats').get().n,0,'only daily first answers calibrate problems');
   assert.equal(db.prepare('SELECT source FROM practice_rating_events').get().source,'graded');
+});
+
+/* ── the rubric result: criteria, the red pen's annotations, typed answers and official schemes ── */
+test('marks are validated: each criterion clamped to its points, the total is their sum, labels for old rubrics',()=>{
+  const rubric=[{id:'a',desc:'Energy conservation $mgh=\\frac12mv^2$',pts:3,label:'Setup',kind:'setup'},{id:'b',desc:'Final $v$ with unit',pts:2}];
+  const r=scoreOf(rubric,{items:[{id:'a',got:7,note:'all there'},{id:'b',got:'x'},{id:'b',got:-1,note:'no unit'},{id:'zz',got:5}]});
+  assert.equal(r.items[0].got,3,'awarded ≤ max');assert.equal(r.items[1].got,0,'never below 0; a bad number is 0');
+  assert.equal(r.score,3);assert.equal(r.max,5);
+  const c=criteriaOf(r.items);
+  assert.deepEqual(c[0],{id:'a',label:'Setup',kind:'setup',max:3,awarded:3,comment:'all there'});
+  assert.equal(c[1].label,'Final … with unit','a rubric kept from before labels is named by its description');
+  assert.equal(c.reduce((a,x)=>a+x.awarded,0),r.score);assert.ok(c.every(x=>x.awarded<=x.max&&x.awarded>=0));
+  /* labels and kinds survive the rubric clean-up; an unknown kind is dropped */
+  const k=cleanRubric({items:[{id:'s',label:'Setup',kind:'setup',desc:'a',pts:2},{id:'d',kind:'magic',desc:'b',pts:2},{id:'f',label:' Final answer ',kind:'final',desc:'c',pts:1}]},10);
+  assert.equal(k[0].label,'Setup');assert.equal(k[0].kind,'setup');assert.equal(k[1].kind,undefined);assert.equal(k[2].label,'Final answer');
+  /* the scheme writer asks for the general physics rubric, or the olympiad parts for a competition problem */
+  assert.match(rubricMessages({...item(),points:10,choices:[]})[0].content,/"setup"[\s\S]*"derivation"[\s\S]*"computation"[\s\S]*"final"[\s\S]*"presentation"/);
+  assert.match(rubricMessages({...item(),source:'contest',points:10,choices:[]})[0].content,/APhO and IPhO marking schemes/);
+  for(const sc of [GRADE_RESPONSE,MARK_RESPONSE]){assert.ok(sc.properties.annotations,'annotations in the schema');assert.ok(!sc.required.includes('annotations'),'an older answer without them still parses');}
+  assert.match(markPolicy('ko'),/annotations[\s\S]*character for character/);assert.match(gradePolicy('en'),/"page" is the page/);
+  assert.match(markPolicy('en',true),/typed their working/);assert.doesNotMatch(markPolicy('en',true),/read_transcript/);
+});
+
+test('annotations: kept only where the quote is in the learner\'s text, no overlaps, at most twelve',()=>{
+  const text='$F=ma$ so $a = F/m = 2$ m/s and then  v = a t = 10';
+  assert.deepEqual(anchorQuote(text,'v = a  t'),[text.indexOf('v = a t'),text.indexOf('v = a t')+7],'runs of spaces match');
+  assert.equal(anchorQuote(text,'E=mc^2'),null);assert.equal(anchorQuote('','x'),null);assert.equal(anchorQuote(text,'  '),null);
+  const rubric=[{id:'a'},{id:'b'}];
+  const out=cleanAnnotations([
+    {quote:'v = a t = 10',kind:'error',text:'units missing',item:'b',page:1},
+    {quote:'$F=ma$',kind:'good',text:'right law',item:'a'},
+    {quote:'not in the work',kind:'error',text:'invented place'},
+    {quote:'',kind:'note',text:'state the direction',item:'zz',page:9},
+    {quote:'F=ma',kind:'weird',text:'overlaps the first note'},
+    {quote:'x',kind:'note',text:''},null,'junk'],text,rubric,2);
+  assert.equal(out[0].quote,'$F=ma$');assert.equal(out[0].start,0);assert.equal(out[0].kind,'good');assert.equal(out[0].item,'a');
+  assert.equal(out[1].quote,'v = a t = 10');assert.equal(out[1].page,1);assert.equal(text.slice(out[1].start,out[1].end),out[1].quote);
+  const loose=out.slice(2);
+  assert.ok(loose.every(a=>a.start===undefined&&a.quote===undefined),'a quote not in the text keeps no place');
+  assert.equal(loose.find(a=>a.text==='state the direction').item,null,'an unknown rubric item is dropped');
+  assert.equal(loose.find(a=>a.text==='state the direction').page,undefined,'a page beyond those sent is dropped');
+  assert.equal(loose.find(a=>a.text==='overlaps the first note').kind,'note','an unknown kind is a note');
+  assert.equal(out.length,5,'an empty note is dropped');
+  /* the same quote twice takes the next place it occurs */
+  const two=cleanAnnotations([{quote:'x=1',kind:'error',text:'a'},{quote:'x=1',kind:'error',text:'b'}],'x=1, then x=1 again',[]);
+  assert.deepEqual(two.map(a=>a.start),[0,10]);
+  assert.equal(cleanAnnotations(Array.from({length:30},(_,i)=>({quote:'',kind:'note',text:'n'+i})),'t',[]).length,MAX_ANNOTATIONS);
+  assert.deepEqual(cleanAnnotations(undefined,'t',[]),[]);
+});
+
+test('a typed answer is marked in one text-only call, counted once, with criteria and annotations',async()=>{
+  const typedText='Energy: $mgh=\\frac12mv^2$\n$v=\\sqrt{2gh}=9.9$';
+  const {route,visionCalls,db}=setup({vision:args=>({items:[{id:'a',got:3,note:'law'},{id:'b',got:2,note:'h not stated'},{id:'c',got:4,note:'ok'}],
+    annotations:[{quote:'$v=\\sqrt{2gh}=9.9$',item:'c',kind:'error',text:'no unit'},{quote:'$mgh=\\frac12mv^2$',item:'a',kind:'good',text:'right'}],feedback:'Nice.',confidence:0.8})});
+  const g=await route('/api/learn/grade','POST',{step:'text',text:'  '+typedText+'  ',item:item(),level:'L1',lang:'ko'},me);
+  assert.equal(visionCalls.length,1);assert.equal(visionCalls[0].mode,'typed');assert.equal(visionCalls[0].pages,undefined,'no images');
+  assert.equal(visionCalls[0].transcript,typedText);
+  assert.equal(g.schema,2);assert.equal(g.transcript_kind,'typed');assert.equal(g.transcript,typedText);
+  assert.equal(g.score,9);assert.equal(g.criteria.length,3);assert.deepEqual(g.criteria.map(c=>c.awarded),[3,2,4]);
+  assert.equal(g.criteria.reduce((a,c)=>a+c.max,0),g.max);
+  assert.deepEqual(g.annotations.map(a=>a.kind),['good','error'],'in the order of the text');
+  for(const a of g.annotations)assert.equal(g.transcript.slice(a.start,a.end),a.quote);
+  assert.equal(g.left,GRADE_FREE-1);assert.equal((await route('/api/learn/plan','GET',null,me)).gradeLeft,GRADE_FREE-1);
+  const d=db.prepare('SELECT * FROM practice_graded_detail WHERE attempt_id=?').get(g.attempt_id);
+  assert.equal(d.read_transcript,null);assert.equal(JSON.parse(d.annotations).length,2);
+  /* the appeal view shows staff the same notes */
+  const ap=await route('/api/learn/grade/appeal','POST',{attempt_id:g.attempt_id},me);
+  const list=await route('/api/learn/grade/appeals','GET',null,staff,{url:'https://x/api/learn/grade/appeals'});
+  assert.equal(list.appeals.find(a=>a.id===ap.id).annotations.length,2);
+  await fails(route('/api/learn/grade','POST',{step:'text',text:' ',item:item()},me),'bad_text');
+  await fails(route('/api/learn/grade','POST',{step:'text',text:'x'.repeat(20001),item:item()},me),'bad_text');
+  await fails(route('/api/learn/grade','POST',{step:'nope',text:'abc',item:item()},me),'bad_step');
+  assert.equal(visionCalls.length,1,'bad requests reach no model');
+});
+
+test('a typed answer whose marking fails is given back',async()=>{
+  const {route}=setup({vision:()=>{throw Object.assign(new Error('x'),{code:'vision_provider_failed'});}});
+  await fails(route('/api/learn/grade','POST',{step:'text',text:'v = 9.9 m/s',item:item()},me),'grade_failed');
+  assert.equal((await route('/api/learn/plan','GET',null,me)).gradeLeft,GRADE_FREE);
+});
+
+test('an official marking scheme is used as it is: its own parts and points, no model-written rubric',async()=>{
+  const schemes={'opho-2020-T~1':{points:3,items:[{id:'A.1',label:'A.1 spring energy',desc:'$\\frac12k\\Delta x^2$',pts:1},{id:'A.2',desc:'launch speed',pts:0.5},{id:'B',label:'B range',desc:'$\\Delta d$ within 2 %',pts:1.5}]}};
+  assert.equal(officialRubric({id:'opho-2020-T~1'},schemes).length,3);assert.equal(officialRubric({id:'other'},schemes),null);
+  assert.equal(officialRubric({id:'x'},{x:{points:5,items:[{id:'a',desc:'d',pts:1}]}}),null,'points must add up to the total');
+  assert.equal(officialRubric({id:'x'},{x:{items:[{id:'a',desc:'d',pts:1},{id:'a',desc:'e',pts:1}]}}),null,'ids are unique');
+  assert.equal(officialRubric({id:'toString'},{}),null,'only the scheme\'s own keys');
+  const {route,aiCalls,visionCalls}=setup({schemes,vision:()=>({items:[{id:'A.1',got:1,note:''},{id:'A.2',got:0.5,note:''},{id:'B',got:9,note:''}],annotations:[],feedback:'ok'})});
+  const g=await route('/api/learn/grade','POST',{step:'text',text:'1/2 k dx^2 = ...',item:{id:'opho-2020-T~1',source:'contest',q:'Find the range.'}},me);
+  assert.equal(g.rubric_source,'official');assert.equal(aiCalls.length,0,'no rubric was written');
+  assert.equal(g.max,3,'the paper\'s own points');assert.equal(g.score,3,'B clamped to 1.5');
+  assert.deepEqual(g.criteria.map(c=>c.label),['A.1 spring energy','A.2','B range']);
+  assert.equal(visionCalls[0].rubric[0].id,'A.1');
+});
+
+test('the annotations column is added to a database from before it, once',async()=>{
+  const db=new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE practice_graded_detail (attempt_id INTEGER PRIMARY KEY, transcript TEXT NOT NULL, read_transcript TEXT, items TEXT NOT NULL, confidence REAL)');
+  db.prepare('INSERT INTO practice_graded_detail VALUES(1,?,NULL,?,NULL)').run('old','[{"id":"a","desc":"x","max":2,"got":1,"note":""}]');
+  const mk=()=>({prepare(sql){let args=[];return{bind(...a){args=a;return this;},async first(){return db.prepare(sql).get(...args)||null;},async run(){db.prepare(sql).run(...args);return{meta:{}};}};}});
+  await ensureGradeSchema({DB:mk()});await ensureGradeSchema({DB:mk()});
+  const row=db.prepare('SELECT * FROM practice_graded_detail WHERE attempt_id=1').get();
+  assert.equal(row.annotations,null,'an old grading has no notes and still reads');assert.equal(JSON.parse(row.items)[0].got,1);
 });

@@ -19,14 +19,15 @@ test('device: phone, tablet or computer from the pointer, the screen, touch poin
 });
 
 test('device options: each device\'s ways first, the rest under "other ways"',()=>{
-  assert.deepEqual(T.submitOptions('computer'),{main:['phone','file'],more:['pad','photo']},'computer: the phone (QR) or a file');
-  assert.deepEqual(T.submitOptions('tablet'),{main:['photo','pad','file'],more:['phone']},'tablet: a photo, the pad, or a file');
-  assert.deepEqual(T.submitOptions('phone'),{main:['photo','file'],more:['pad']},'phone: the camera or a file');
-  for(const k of ['computer','tablet','phone']){const o=T.submitOptions(k);assert.deepEqual([...o.main,...o.more].sort(),['file','pad','phone','photo'].filter(x=>k!=='phone'||x!=='phone').sort());}
+  assert.deepEqual(T.submitOptions('computer'),{main:['type','photo','pad'],more:['phone','file']},'computer: typing first');
+  assert.deepEqual(T.submitOptions('tablet'),{main:['pad','photo','type'],more:['file','phone']},'tablet: the pen first');
+  assert.deepEqual(T.submitOptions('phone'),{main:['photo','type','pad'],more:['file']},'phone: the camera first');
+  for(const k of ['computer','tablet','phone']){const o=T.submitOptions(k);assert.deepEqual([...o.main].sort(),['pad','photo','type'],k+': the three chips');
+    assert.deepEqual([...o.main,...o.more].sort(),['file','pad','phone','photo','type'].filter(x=>k!=='phone'||x!=='phone').sort());}
   assert.deepEqual(T.submitOptions('toaster'),T.submitOptions('computer'));
   const js=read('practice.js');
   assert.match(js,/const opt=H\.submitOptions\(deviceNow\(\)\);if\(!W\.modeChosen\|\|!\[\.\.\.opt\.main,\.\.\.opt\.more\]\.includes\(W\.mode\)\)W\.mode=opt\.main\[0\];/,'the first of this device\'s ways is chosen');
-  assert.match(js,/<details class="alt wmore"[^`]*<summary>\$\{tr\('wMore'\)\}/);
+  assert.match(js,/id="wMoreBtn" aria-expanded="\$\{moreOpen\}" aria-controls="wMoreRow"/,'the rarer ways open under ⋯');
   assert.match(js,/deviceKind\(\{coarse:mm\('\(pointer:coarse\)'\),fine:mm\('\(any-pointer:fine\)'\),w:screen\?\.width,h:screen\?\.height,touch:navigator\.maxTouchPoints\|\|0,ua:navigator\.userAgent,platform:navigator\.platform\}\)/);
 });
 

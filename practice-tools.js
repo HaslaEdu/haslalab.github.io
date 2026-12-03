@@ -368,9 +368,88 @@
     if(!e.fine&&touch>0)return short<600?'phone':'tablet';
     return 'computer';
   }
-  /* the ways shown first on each device, and the rest under "other ways" */
-  const SUBMIT_OPTIONS={computer:{main:['phone','file'],more:['pad','photo']},tablet:{main:['photo','pad','file'],more:['phone']},phone:{main:['photo','file'],more:['pad']}};
+  /* the three ways as chips (type, photo, draw) in this device's order, and the rest under "⋯": a computer types
+     first, a phone takes a photo, a tablet draws with its pen */
+  const SUBMIT_OPTIONS={computer:{main:['type','photo','pad'],more:['phone','file']},tablet:{main:['pad','photo','type'],more:['file','phone']},phone:{main:['photo','type','pad'],more:['file']}};
   const submitOptions=kind=>SUBMIT_OPTIONS[kind]||SUBMIT_OPTIONS.computer;
+
+  /* ── the submit box as a state machine: empty → ready → (a picture: reading → check) → grading → graded.
+     A typed answer goes straight to grading; a picture is read first and the learner checks the reading.
+     A failure goes back to where the learner was; editing after a grading starts a new answer. ── */
+  const SUBMIT_STATES=['empty','ready','reading','check','grading','graded'];
+  const submitStart=hasWork=>({name:hasWork?'ready':'empty',back:null});
+  function submitNext(st,ev){
+    const s=st&&SUBMIT_STATES.includes(st.name)?st:submitStart(false),e=ev||{},busy=s.name==='reading'||s.name==='grading';
+    switch(e.type){
+      case 'input':return busy?s:submitStart(!!e.hasWork);
+      case 'submit':
+        if(s.name==='ready')return{name:e.mode==='type'?'grading':'reading',back:'ready'};
+        if(s.name==='check')return{name:'grading',back:'check'};
+        return s;
+      case 'read':return s.name==='reading'||(e.handoff&&!busy)?{name:'check',back:null}:s;
+      case 'graded':return busy?{name:'graded',back:null}:s;
+      case 'fail':return busy?{name:s.back||'ready',back:null}:s;
+      case 'readLost':return s.name==='check'||(s.name==='grading'&&s.back==='check')?submitStart(!!e.hasWork):s;
+      case 'again':return s.name==='graded'?submitStart(!!e.hasWork):s;
+      default:return s;
+    }
+  }
+  const submitCan=st=>st?.name==='ready'||st?.name==='check';
+  /* the one button's words for each state (the page's string keys) */
+  const submitLabel=st=>({empty:'wSend',ready:'wSend',reading:'wReading',check:'wGradeBtn',grading:'wGrading',graded:'wResend'})[st?.name]||'wSend';
+
+  /* ── a grading as the page draws it, from any server: criteria ({id,label,max,awarded,comment,kind}) and annotations
+     ({kind,text,item,quote,start,end,page}); an older reply has only items ({id,desc,max,got,note}) and no notes.
+     Every number is clamped again (awarded within 0..max) and the total is the criteria's sum when they are given. ── */
+  const ANN_KINDS=['error','good','note'];
+  function gradeView(j){
+    const o=isObj(j)?j:{},r1=x=>Math.round(x*10)/10,n=v=>{const x=Number(v);return Number.isFinite(x)?x:0;};
+    const src=Array.isArray(o.criteria)&&o.criteria.length?o.criteria:Array.isArray(o.items)?o.items:[];
+    const criteria=src.filter(isObj).slice(0,40).map((c,i)=>{
+      const max=Math.max(0,n(c.max)),aw=r1(Math.max(0,Math.min(max,n(c.awarded??c.got))));
+      const desc=typeof c.desc==='string'?c.desc:'';
+      const label=String(typeof c.label==='string'&&c.label.trim()?c.label:desc||c.id||('#'+(i+1))).slice(0,120);
+      return{id:String(c.id??i),label,desc:desc&&desc!==label?desc:'',max,awarded:aw,comment:String(c.comment??c.note??'').slice(0,400),kind:typeof c.kind==='string'?c.kind:''};
+    });
+    const transcript=typeof o.transcript==='string'?o.transcript:'';
+    const anns=(Array.isArray(o.annotations)?o.annotations:[]).filter(a=>isObj(a)&&typeof a.text==='string'&&a.text.trim()).slice(0,12).map(a=>{
+      const x={kind:ANN_KINDS.includes(a.kind)?a.kind:'note',text:a.text.slice(0,300),item:typeof a.item==='string'?a.item:null};
+      if(Number.isInteger(a.page)&&a.page>=1)x.page=a.page;
+      /* a span only where it really is that quote in this text */
+      if(Number.isInteger(a.start)&&Number.isInteger(a.end)&&a.start>=0&&a.end>a.start&&a.end<=transcript.length&&(a.quote==null||transcript.slice(a.start,a.end)===a.quote)){x.start=a.start;x.end=a.end;}
+      return x;
+    });
+    const sumMax=r1(criteria.reduce((a,c)=>a+c.max,0)),sum=r1(criteria.reduce((a,c)=>a+c.awarded,0));
+    const max=criteria.length?sumMax:Math.max(0,n(o.max)),score=criteria.length?sum:Math.max(0,Math.min(max,n(o.score)));
+    const fraction=max>0?Math.round(score/max*1000)/1000:Math.max(0,Math.min(1,n(o.fraction)));
+    return{score,max,fraction,band:BANDS.includes(o.band)?o.band:bandOf(fraction),criteria,annotations:anns,transcript,
+      feedback:typeof o.feedback==='string'?o.feedback:'',typed:o.transcript_kind==='typed',official:o.rubric_source==='official'};
+  }
+  /* the learner's text cut into plain runs and marked runs (one per annotation with a span, in order, never
+     overlapping); a span that would cut a $…$ formula is widened to the whole formula so it still typesets */
+  function mathRanges(text){
+    const out=[],re=/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g;let m;
+    while((m=re.exec(text)))out.push([m.index,m.index+m[0].length]);
+    return out;
+  }
+  function markSegments(text,anns){
+    const t=String(text||''),math=mathRanges(t),spans=[];
+    (anns||[]).forEach((a,i)=>{
+      if(!Number.isInteger(a?.start)||!Number.isInteger(a?.end)||a.end<=a.start||a.end>t.length)return;
+      let s=a.start,e=a.end;
+      for(const [x,y] of math)if(s<y&&x<e){s=Math.min(s,x);e=Math.max(e,y);}
+      spans.push({s,e,i});
+    });
+    spans.sort((a,b)=>a.s-b.s||a.i-b.i);
+    const out=[];let at=0;
+    for(const sp of spans){
+      if(sp.s<at)continue;                  /* overlaps one already marked: shown in the list only */
+      if(sp.s>at)out.push({text:t.slice(at,sp.s)});
+      out.push({text:t.slice(sp.s,sp.e),ann:sp.i});at=sp.e;
+    }
+    if(at<t.length||!out.length)out.push({text:t.slice(at)});
+    return out;
+  }
   /* the phone hand-off's code: 8 letters and digits without 0, O, 1 or I */
   const HANDOFF_RE=/^[A-HJ-NP-Z2-9]{8}$/;
   const handoffLink=(base,code)=>String(base||'').replace(/[#?].*$/,'')+'#ph='+code;
@@ -476,7 +555,7 @@
   }
 
   /* ── drafts: the pad's strokes and the chosen pages for one problem, kept in this browser until it is graded ── */
-  const DRAFT_POINTS=40000,DRAFT_KEEP=6,DRAFT_DAYS=14,DRAFT_LOCAL_BYTES=300000;
+  const DRAFT_POINTS=40000,DRAFT_KEEP=6,DRAFT_DAYS=14,DRAFT_LOCAL_BYTES=300000,DRAFT_TEXT=20000;
   function compactStrokes(strokes){
     const out=[];let total=0;
     for(const st of Array.isArray(strokes)?strokes:[]){
@@ -491,12 +570,14 @@
   }
   function draftOf(id,o,at){
     const d={id:String(id||'').slice(0,120),at:num(at)?at:Math.floor(Date.now()/1000),pages:(o?.pages||[]).filter(pageOk).slice(0,MAX_PAGES),strokes:compactStrokes(o?.strokes)};
+    /* a typed answer rides along (up to 20000 characters, as the grading takes) */
+    if(typeof o?.text==='string'&&o.text.trim())d.text=o.text.slice(0,DRAFT_TEXT);
     if(isObj(o?.meta))d.meta=o.meta;if(typeof o?.t==='string')d.t=o.t.slice(0,120);
     return d;
   }
-  const draftEmpty=d=>!d||(!d.pages?.length&&!d.strokes?.length);
+  const draftEmpty=d=>!d||(!d.pages?.length&&!d.strokes?.length&&!(typeof d.text==='string'&&d.text.trim()));
   const draftOk=(d,now)=>isObj(d)&&typeof d.id==='string'&&d.id.length>0&&num(d.at)&&(now==null||now-d.at<=DRAFT_DAYS*86400)&&Array.isArray(d.pages)&&d.pages.every(pageOk)&&d.pages.length<=MAX_PAGES&&
-    Array.isArray(d.strokes)&&d.strokes.every(st=>isObj(st)&&Array.isArray(st.pts));
+    Array.isArray(d.strokes)&&d.strokes.every(st=>isObj(st)&&Array.isArray(st.pts))&&(d.text==null||(typeof d.text==='string'&&d.text.length<=DRAFT_TEXT));
   /* which drafts to drop: anything older than DRAFT_DAYS, and all but the newest DRAFT_KEEP */
   function pruneDrafts(list,now){
     const ok=(list||[]).filter(d=>draftOk(d,now)).sort((a,b)=>b.at-a.at),keep=new Set(ok.slice(0,DRAFT_KEEP).map(d=>d.id));
@@ -507,6 +588,7 @@
     const size=x=>JSON.stringify(x).length;
     if(size(d)<=DRAFT_LOCAL_BYTES)return d;
     const noPages={...d,pages:[]};if(size(noPages)<=DRAFT_LOCAL_BYTES)return noPages;
+    if(d.text){const textOnly={...noPages,strokes:[]};if(size(textOnly)<=DRAFT_LOCAL_BYTES)return textOnly;}
     return null;
   }
 
@@ -582,9 +664,9 @@
 
   return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,pickRating,unitAlpha,effRating,SOURCES,outcomeOf,selfMarked,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
     PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
-    LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,HANDOFF_RE,handoffLink,
+    LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
-    DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
+    DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,DRAFT_TEXT,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
     STUDY_LEVELS,levelInfo,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup};
 });
