@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {createPracticeRouter, updateRating, ratingStep, stepRating, mergeState, START, dailyUpdate, dailyStart, dailyBounds, dailyK, LEVEL_STEPS, DAILY_RATED_PER_DAY} from './src/practice-progress.js';
+import {itemPriorReport} from './src/practice-progress.js';
+import {usePriors} from './src/item-priors.js';
 
 class H extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
 const bad=code=>{throw new H(400,code);};
@@ -19,7 +21,7 @@ test('ratings rise with right answers above the learner, fall with wrong ones be
   assert.equal(stepRating(3),1300);assert.equal(ratingStep(1300),3);assert.equal(ratingStep(5000),10);assert.equal(ratingStep(0),1);
   assert.ok(updateRating(START,6,'right')-START>updateRating(START,2,'right')-START,'a harder problem gains more');
   assert.ok(updateRating(START,2,'wrong')<START);assert.equal(updateRating(START,4,'skip'),START);
-  assert.ok(Math.abs(updateRating(START,3,'solved')-START)<Math.abs(updateRating(START,3,'right')-START),'self-marking counts half');
+  assert.ok(Math.abs(updateRating(START,3,'solved')-START)<Math.abs(updateRating(START,3,'right')-START),'a track answer right after hints ("solved") counts half');
 });
 
 test('attempts need an account, are validated, and update one rating per unit',async()=>{
@@ -37,7 +39,7 @@ test('attempts need an account, are validated, and update one rating per unit',a
   const s=Object.fromEntries((await route('/api/practice/state','GET',{},me,env)).skills.map(x=>[x.unit,x]));
   assert.equal(s['mechanics/energy'].n,2);assert.ok(s['mechanics/energy'].rating>START);
   assert.equal(s['em/induction'],undefined,'a skip alone creates no rating');
-  assert.ok(s['mechanics/*'].rating<START);assert.ok(s['contest/eupho'].rating>START);
+  assert.equal(s['mechanics/*'],undefined,'a self-marked miss (book problem) moves no rating');assert.equal(s['contest/eupho'],undefined,'nor a self-marked solve');
   assert.equal(db.prepare('SELECT COUNT(*) n FROM practice_attempts WHERE user_id=7').get().n,5);
   assert.equal((await route('/api/practice/state','GET',{},other,env)).skills.length,0,'members see only their own');
 });
@@ -163,7 +165,7 @@ test('an older practice_attempts table gets the new columns',async()=>{
   assert.equal(db.prepare("SELECT hints FROM practice_attempts WHERE item_id='old-1'").get().hints,0);
 });
 
-/* ── the rating model (docs/daily-practice/rating-model.md): events, self-marks, problem calibration and its guards ── */
+/* ── the rating model (docs/daily-practice/rating-model.md): events, self-marks (not rated), problem calibration and its guards ── */
 test('every daily rating move is logged: server time, ratings before and after, problem rating, prediction, S, K, source, hints',async()=>{
   const {env,route,db}=setup();
   const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:4.5,result,ctx:'daily',level:'L1',at:999_000,...over});
@@ -174,16 +176,21 @@ test('every daily rating move is logged: server time, ratings before and after, 
   assert.equal(e.r_level_after,1450+16,'the hint recorded before the answer shrinks the rise');assert.equal(e.delta,16);
   assert.deepEqual(r.events.map(x=>[x.item_id,x.delta,x.source]),[['ap1-u1-001',16,'mc']]);
   assert.equal(db.prepare("SELECT level FROM practice_attempts WHERE result='right'").get().level,'L1','the attempt keeps its level');
-  /* "I solved it" without a marking: half the move */
-  r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-002','solved')]},me,env);
-  const self=r.events[0];assert.equal(self.source,'self');
-  const full=Math.round(48*(1-1/(1+10**((1450-1466)/400)))*10)/10;
-  assert.ok(Math.abs(self.delta-full/2)<=0.051,'a self-mark moves the level half as far');
+  /* "I solved it" or "I missed it" without a marking: recorded, no rating event, no level, unit or problem move, no XP */
+  const unitBefore=db.prepare("SELECT rating,n FROM practice_skills WHERE user_id=7 AND unit='mechanics/energy'").get();
+  r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-002','solved',{mode:'contest',unit:'mechanics/energy'}),a('ap1-u1-003','missed',{mode:'contest',unit:'mechanics/energy'})]},me,env);
+  assert.equal(r.events,undefined,'a self-mark is no rating event');assert.equal(r.recorded,2);assert.equal(r.league_xp,0,'and earns no league XP in the daily problems');
+  assert.equal(r.daily.L1.rating,1466);assert.equal(r.daily.L1.n,1,'the level does not move');
+  assert.deepEqual(db.prepare("SELECT rating,n FROM practice_skills WHERE user_id=7 AND unit='mechanics/energy'").get(),unitBefore,'nor the unit');
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM practice_item_stats WHERE item_id IN ('ap1-u1-002','ap1-u1-003')").get().n,0,'nor the problem');
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM practice_attempts WHERE result IN ('solved','missed')").get().n,2,'the attempts are kept');
+  /* and it does not use up the problem's one rated answer of the day: a checked answer later still counts */
+  r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-002','right')]},me,env);assert.equal(r.events.length,1);
   /* the problem's prior is fixed the first time it is seen */
   await route('/api/practice/attempts','POST',{attempts:[a('opho-2020-T~3','giveup',{mode:'contest',unit:'contest/opho',step:7.5})]},me,env);
   assert.equal(db.prepare("SELECT prior FROM practice_item_stats WHERE item_id='opho-2020-T~3'").get().prior,1750);
   const own=await route('/api/practice/rating-events','GET',{},me,env);
-  assert.deepEqual(own.events.map(x=>x.source),['giveup','self','mc']);assert.equal((await route('/api/practice/rating-events','GET',{},other,env)).events.length,0);
+  assert.deepEqual(own.events.map(x=>x.source),['giveup','mc','mc']);assert.equal((await route('/api/practice/rating-events','GET',{},other,env)).events.length,0);
 });
 
 test('problem calibration: first answers only, learners with history, a daily cap, no made-up runs; shrunk to the prior',async()=>{
@@ -232,4 +239,29 @@ test('an answer bound to a grading is recorded but moves nothing (the grading mo
   assert.equal(db.prepare('SELECT graded_id FROM practice_attempts').get().graded_id,42);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_skills').get().n,0);
   await fails(route('/api/practice/attempts','POST',{attempts:[{item_id:'opho-2020-T~1',mode:'contest',unit:'contest/opho',step:7,result:'solved',graded:'x'}]},me,env),'bad_attempt');
+});
+
+test('labelled priors are the server\'s: the page\'s step is ignored for a labelled problem, a late label re-bases, the report compares',async()=>{
+  const {env,route,db}=setup();
+  usePriors({v:'t',n:2,p:{'lab-1':[1720,40],'lab-2':[1300,10]}});
+  try{
+    const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:4,result,ctx:'daily',level:'L1',...over});
+    await route('/api/practice/attempts','POST',{attempts:[a('lab-1','right'),a('free-1','right')]},me,env);
+    const row=id=>({...db.prepare('SELECT prior,raw,rating,shrink,prior_src FROM practice_item_stats WHERE item_id=?').get(id)});
+    assert.deepEqual(row('lab-1'),{prior:1720,raw:1720,rating:1720,shrink:40,prior_src:'label'},'the label, not the page\'s step 4');
+    assert.deepEqual(row('free-1'),{prior:1400,raw:1400,rating:1400,shrink:20,prior_src:'step'},'no label: the step formula');
+    /* a problem first seen on the formula, labelled later: the prior moves to the label and the evidence moves with it */
+    db.prepare("INSERT INTO practice_item_stats(item_id,prior,raw,rating,n,users,sum_s,sum_p,last_at,shrink,prior_src) VALUES('lab-2',1500,1560,1530,20,20,10,10,1,20,'step')").run();
+    await route('/api/practice/attempts','POST',{attempts:[a('lab-2','wrong',{step:5})]},me,env);
+    const r2=row('lab-2');assert.equal(r2.prior,1300);assert.equal(r2.raw,1360);assert.equal(r2.shrink,10);assert.equal(r2.prior_src,'label');
+    assert.equal(r2.rating,Math.round((1300+20/30*60)*10)/10,'rating from the new prior with the label\'s pseudo-count');
+    /* the report: labelled problems with enough graded answers, bias and correlation */
+    db.prepare("UPDATE practice_item_stats SET n=25,users=25,rating=1760,raw=1800,sum_s=10,sum_p=12 WHERE item_id='lab-1'").run();
+    db.prepare("UPDATE practice_item_stats SET n=30,users=30,rating=1340,raw=1360 WHERE item_id='lab-2'").run();
+    db.prepare("INSERT INTO practice_item_stats(item_id,prior,raw,rating,n,users,sum_s,sum_p,last_at,shrink,prior_src) VALUES('lab-3',1500,1520,1510,22,22,11,11,1,30,'label')").run();
+    const rep=await itemPriorReport(env,{minN:20});
+    assert.equal(rep.items,3);assert.equal(rep.bias,Math.round((40+40+10)/3*10)/10);assert.ok(rep.corr>0.99,'priors and calibrated ratings line up');
+    assert.equal(rep.largest[0].id,'lab-1');assert.ok(rep.sources.some(x=>x.src==='step'&&x.items===1));
+    assert.equal((await itemPriorReport(env,{minN:100})).items,0);
+  }finally{usePriors(null);}
 });

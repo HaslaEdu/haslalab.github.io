@@ -52,7 +52,7 @@
       dSet:'오늘의 문제 설정',dSetNote:'고른 범위 안에서 날마다 같은 규칙으로 문제를 고릅니다. 계정에 저장되고, 로그인하지 않으면 이 기기에만 저장됩니다.',dSetLevels:'레벨 (여러 개 가능)',dSetSources:'출처',dSetUnits:'단원 (끄면 빼고 냅니다)',dSetFormats:'형식',dSetDiff:'난이도',dSetReview:'복습 비율',dSetCount:'하루 문제 수',dSetTime:'문제당 시간',dSetLang:'출처 언어',
       dFmt_mc:'객관식',dFmt_short:'단답 (숫자·식)',dFmt_written:'서술형',dDiff_easy:'쉽게',dDiff_mid:'적당히',dDiff_hard:'도전',dDiffNote:'예상 정답률 {p}% 근처의 문제를 고릅니다.',dTimeOff:'제한 없음',dMin:'{n}분',dLang_any:'상관없음',dLang_mine:'내 언어 원문 우선',
       dSetSave:'저장',dSetSaved:'저장했습니다. 오늘의 문제를 다시 골랐습니다.',dSetLocal:'이 기기에 저장했습니다.',dSetFail:'계정에 저장하지 못해 이 기기에 저장했습니다.',dSetClose:'닫기',dSetAll:'모두',dSetNone:'모두 끄기',
-      dLoosened:'조건에 맞는 문제가 모자라 조건을 풀었습니다',dL_formats:'형식',dL_units:'단원',dL_sources:'출처',dL_all:'모든 조건',dPred:'예상 정답률',dSelfHalf:'자가 채점: 절반만 반영',dTimeUp:'정한 시간이 지났어요. 계속 풀어도 됩니다.',dRateMove:'레이팅',dGot:'받은 점수',dSrc_calc:'한국 시험 계산 문제',dSkipNote:'건너뛰었습니다',dWait:'답을 고르거나 풀이를 채점받으면 누를 수 있습니다',dSelfMark:'채점할 수 없어 스스로 표시합니다 (XP 절반)',dSolvedWithHints:'힌트를 써서 풀었습니다',
+      dLoosened:'조건에 맞는 문제가 모자라 조건을 풀었습니다',dL_formats:'형식',dL_units:'단원',dL_sources:'출처',dL_all:'모든 조건',dPred:'예상 정답률',dMoveOn:'넘어가기',dTimeUp:'정한 시간이 지났어요. 계속 풀어도 됩니다.',dRateMove:'레이팅',dGot:'받은 점수',dSrc_calc:'한국 시험 계산 문제',dSkipNote:'건너뛰었습니다',dWait:'답을 고르거나 풀이를 채점받으면 누를 수 있습니다',dUnrated:'채점 받지 않은 문제는 레이팅에 반영되지 않습니다',dUnratedWhy:'풀이를 확인하고 넘어가세요. 로그인하고 채점 횟수가 남아 있으면 풀이를 채점받을 수 있습니다.',dSolvedWithHints:'힌트를 써서 풀었습니다',
       wPhone:'휴대폰으로',wMore:'다른 방법',hoTitle:'휴대폰으로 찍어 올리기',hoStep1:'휴대폰 카메라로 QR을 찍으세요.',hoStep2:'열린 화면에서 풀이를 찍어 보내세요. 로그인은 필요 없습니다.',hoStep3:'읽은 내용이 여기에 나오면 확인하고 채점하세요.',hoLink:'QR이 안 되면 휴대폰에서 이 주소를 여세요',hoWait:'휴대폰을 기다리는 중…',hoGot:'휴대폰에서 {n}쪽을 받았습니다. 아래에서 읽은 내용을 확인하세요.',hoExpired:'QR 시간이 지났습니다.',hoNew:'새 QR 받기',hoFail:'QR을 만들지 못했습니다. 잠시 뒤에 다시 시도하세요.',hoGraded:'이 QR로 보낸 풀이는 채점했습니다.',
       phTitle:'풀이 사진 보내기',phIntro:'컴퓨터에서 연 문제의 풀이를 찍어 보내세요. 보내면 컴퓨터 화면에 읽은 내용이 나옵니다.',phSend:'보내기',phSent:'보냈습니다. 컴퓨터 화면에서 읽은 내용을 확인하고 채점하세요.',phBad:'이 QR은 만료되었거나 잘못되었습니다. 컴퓨터에서 새 QR을 받으세요.',phUsed:'이 QR로는 더 보낼 수 없습니다. 컴퓨터에서 새 QR을 받으세요.',phAgain:'다른 사진으로 다시 보내기',phProblem:'문제',
       dHas:'이 문제에 쓰던 풀이가 있습니다',dHome:'쓰던 풀이가 있습니다',dPages:'페이지',dPad:'패드',dResume:'이어서 쓰기',dDrop:'지우기',dSaved:'이 기기에 자동 저장됩니다',
@@ -108,7 +108,7 @@
       dSet:'Daily problem settings',dSetNote:'Problems are picked by the same rule every day within what you choose. Saved to your account, or on this device when you are not signed in.',dSetLevels:'Levels (one or more)',dSetSources:'Sources',dSetUnits:'Units (off: left out)',dSetFormats:'Formats',dSetDiff:'Difficulty',dSetReview:'Review share',dSetCount:'Problems a day',dSetTime:'Time per problem',dSetLang:'Source language',
       dFmt_mc:'Multiple choice',dFmt_short:'Short answer (number or formula)',dFmt_written:'Written',dDiff_easy:'Easier',dDiff_mid:'Just right',dDiff_hard:'Challenge',dDiffNote:'Problems you are expected to get right about {p}% of the time.',dTimeOff:'No limit',dMin:'{n} min',dLang_any:'Any',dLang_mine:'Prefer originals in my language',
       dSetSave:'Save',dSetSaved:'Saved. Today’s problems were picked again.',dSetLocal:'Saved on this device.',dSetFail:'Could not save to your account; saved on this device.',dSetClose:'Close',dSetAll:'All',dSetNone:'None',
-      dLoosened:'Too few problems matched, so some settings were loosened',dL_formats:'formats',dL_units:'units',dL_sources:'sources',dL_all:'all settings',dPred:'expected',dSelfHalf:'self-marked: counts half',dTimeUp:'Your time is up. You can keep going.',dRateMove:'Rating',dGot:'scored',dSrc_calc:'Calculation problems from Korean exams',dSkipNote:'Skipped',dWait:'Pick an answer or get your working marked first',dSelfMark:'Marking is not available, so you mark it yourself (half XP)',dSolvedWithHints:'Solved with hints',
+      dLoosened:'Too few problems matched, so some settings were loosened',dL_formats:'formats',dL_units:'units',dL_sources:'sources',dL_all:'all settings',dPred:'expected',dMoveOn:'Next',dTimeUp:'Your time is up. You can keep going.',dRateMove:'Rating',dGot:'scored',dSrc_calc:'Calculation problems from Korean exams',dSkipNote:'Skipped',dWait:'Pick an answer or get your working marked first',dUnrated:'Problems that are not marked do not count towards your rating',dUnratedWhy:'Check the solution and move on. Signed in with markings left, you can have your working marked.',dSolvedWithHints:'Solved with hints',
       wPhone:'With your phone',wMore:'Other ways',hoTitle:'Take the photo with your phone',hoStep1:'Scan the QR code with your phone’s camera.',hoStep2:'Photograph your working on the page that opens and send it. No sign-in needed.',hoStep3:'When the reading appears here, check it and get it marked.',hoLink:'If the QR does not work, open this address on your phone',hoWait:'Waiting for your phone…',hoGot:'{n} page(s) arrived from your phone. Check the reading below.',hoExpired:'The QR code has expired.',hoNew:'Get a new QR code',hoFail:'Could not make a QR code. Try again in a moment.',hoGraded:'The working sent with this QR has been marked.',
       phTitle:'Send a photo of your working',phIntro:'Photograph your working for the problem open on your computer and send it. The reading then shows on the computer.',phSend:'Send',phSent:'Sent. Check the reading on your computer and get it marked.',phBad:'This QR code has expired or is wrong. Get a new one on your computer.',phUsed:'No more sends with this QR code. Get a new one on your computer.',phAgain:'Send other photos instead',phProblem:'Problem',
       dHas:'You have unsent working for this problem',dHome:'You have unsent working',dPages:'pages',dPad:'pad',dResume:'Continue',dDrop:'Discard',dSaved:'Saved on this device as you go',
@@ -160,18 +160,18 @@
        the problem's starting difficulty from it */
     const cur=isDaily(s)&&s.current?.id===item_id?s.current:null;
     if(extra?.ctx==='daily'&&cur)step=Math.round(H.itemPriorStep(cur)*100)/100;
-    /* one rating move per daily answer (practice-tools.js levelMove, the server's practice-rating.js): S from the result,
-       against the problem's rating; a self-mark counts half. An answer bound to a grading moved nothing here: the
-       grading did, on the server (applyGrade shows it) */
-    let unitDone=false;
-    if(extra?.ctx==='daily'&&H.DAILY_RESULTS.includes(result)&&!extra.graded){
+    /* one rating move per checked daily answer (practice-tools.js levelMove, the server's practice-rating.js): S from the
+       result, against the problem's rating. A self-mark moves nothing anywhere; an answer bound to a grading moved
+       nothing here: the grading did, on the server (applyGrade shows it) */
+    let unitDone=false;const selfMark=H.selfMarked({result,mode,ctx:extra?.ctx,graded:extra?.graded});
+    if(extra?.ctx==='daily'&&H.outcomeOf(result)&&!extra.graded){
       const d=today();if(saved.dailyDay?.d!==d)saved.dailyDay={d,ids:[]};
       if(!saved.dailyDay.ids.includes(item_id)){saved.dailyDay.ids.push(item_id);
         const o=H.outcomeOf(result),rItem=Number.isFinite(cur?.r)?cur.r:H.priorOf(step),nx=H.dailyApplyS(saved.dailyR[extra.level],extra.level,rItem,o.s,o.source,extra.hints,at);
         saved.dailyR[extra.level]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};state.lastMove={id:item_id,delta:nx.delta,source:o.source};
         const k=saved.skills[unit]||{unit,rating:START,n:0,right_n:0,last_at:at};k.rating=H.unitMove({rating:k.rating,rItem,s:o.s,source:o.source,hints:extra.hints});k.n++;if(o.s>=0.7)k.right_n++;k.last_at=at;saved.skills[unit]=k;unitDone=true;}
     }
-    if(extra?.graded||unitDone){}
+    if(extra?.graded||unitDone||selfMark){}
     else if(result==='place'){const k=saved.skills[unit];if(!k||!k.n)saved.skills[unit]={unit,rating:stepRating(step),n:0,right_n:0,last_at:at};}
     else if(result!=='skip'&&result!=='hint'){const k=saved.skills[unit]||{unit,rating:START,n:0,right_n:0,last_at:at};k.rating=updateRating(k.rating,step,result);k.n++;if(result==='right'||result==='solved')k.right_n++;k.last_at=at;saved.skills[unit]=k;}
     /* the daily goal counts problems got right (or marked solved), each once a day, as the server's league does */
@@ -225,14 +225,14 @@
   /* the level of the problem on screen (today's set can draw from several levels), else the study level */
   const curLv=()=>{const s=state.session;return isDaily(s)&&/^L[1-4]$/.test(s.current?.lv||'')?s.current.lv:isDaily(s)&&s.lv?s.lv:studyLevel();};
   const dailyNow=()=>saved.dailyR[curLv()]||{r:H.dailyStart(curLv()),n:0,dir:0,at:0};
-  /* how the last answer moved the rating, shown after it: "+4.8", and a self-mark says it counted half */
+  /* how the last answer moved the rating, shown after it: "+4.8" */
   const moveText=()=>{const m=state.lastMove,s=state.session;if(!m||!isDaily(s)||s.current?.id!==m.id||!Number.isFinite(m.delta))return '';
-    return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta).toFixed(1)+(m.source==='self'?' ('+tr('dSelfHalf')+')':'');};
+    return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta).toFixed(1);};
   const dailyText=()=>`${tr('dLevel')}: ${H.dailyLabel(saved.dailyR[curLv()],curLv(),state.lang==='ko'?'ko':'en').text}${moveText()}`;
   /* the problem relative to the learner: its predicted chance from the level's rating (pulled towards the unit's) and the
      problem's own rating */
   function probOf(item){
-    if(!item)return null;const lv=/^L[1-4]$/.test(item.lv||'')?item.lv:curLv(),r=Number.isFinite(item.r)?item.r:H.itemPrior(item);
+    if(!item)return null;const lv=/^L[1-4]$/.test(item.lv||'')?item.lv:curLv(),r=Number.isFinite(item.r)?item.r:itemRating(item);
     const rL=(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r;return H.expectedP(H.effRating(rL,saved.skills[item.u]),r);
   }
   function dailyChip(item){
@@ -727,9 +727,8 @@
       $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):tr('missedIt')}</p>`;reportHeight();};
     if($('good')){$('good').onclick=()=>mark(true);$('miss').onclick=()=>mark(false);}
     /* a daily competition problem is marked from the working; where it cannot be (no account, or no markings left
-       today) "I solved it" marks it yourself, as the competition tab does */
-    if(daily){wireDaily(s,item,()=>{});
-      if(!token()||state.plan?.gradeLeft===0){const nb=$('next');nb.disabled=false;nb.title=tr('dSelfMark');nb.onclick=()=>{if(!s.answered){mark(true);$('feedback').insertAdjacentHTML('beforeend',`<p class="src">${tr('dSelfMark')}</p>`);return;}next();};}}
+       today) the learner reads the solution and moves on: no rating, no XP (docs/daily-practice/rating-model.md §3) */
+    if(daily){wireDaily(s,item,()=>{});if(!token()||state.plan?.gradeLeft===0)dailyUnrated(s,item);}
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
 
@@ -1341,8 +1340,14 @@
     const items=out.length?out:(await allTrackItems()).map(i=>({...i,lv:studyLevel()}));
     return items.map(i=>({...i,r:itemRating(i)}));
   }
-  const itemRating=i=>{const c=state.itemR?.[i.id];return Array.isArray(c)&&Number.isFinite(c[0])?c[0]:H.itemPrior(i);};
+  /* calibrated on the server, else the labelled prior (practice/item-priors.json), else the step formula */
+  const itemRating=i=>H.pickRating(i,state.itemR,state.itemPriors);
+  async function loadItemPriors(){
+    if(state.itemPriors)return;
+    try{const r=await fetch('practice/item-priors.json',{cache:'no-cache'});const j=r.ok?await r.json():null;state.itemPriors=j&&typeof j.items==='object'&&j.items?j.items:{};}catch(e){state.itemPriors={};}
+  }
   async function loadItemRatings(){
+    await loadItemPriors();
     if(!token()||state.itemRAt>Date.now()-600000)return;
     try{const r=await api('/api/practice/items');if(r&&typeof r.items==='object')state.itemR=r.items;state.itemRAt=Date.now();}catch(e){state.itemRAt=Date.now();}
   }
@@ -1460,10 +1465,27 @@
     save();paintStats();paintTabs();clearTimeout(draftTimer);Drafts.del(item.id).catch(()=>{});
     flash(tr('dGiveUpNote'));next();
   }
-  /* the answer is checked: "next" (in a daily problem "I solved it", or "Continue" after a miss) opens */
+  /* a daily written problem that cannot be marked (a guest, or no markings left today): "Next" opens at once and only
+     moves on. Recorded as a skip in the daily context, so it moves no rating, teaches the problem nothing and earns no XP;
+     a short line says so */
+  function dailyUnrated(s,item){
+    const nb=$('next');if(!nb||state.session!==s||s.answered)return;
+    nb.disabled=false;nb.removeAttribute('title');nb.textContent=tr('dMoveOn')+' →';nb.classList.add('dunr');
+    if(!$('dUnrated'))$('feedback').insertAdjacentHTML('beforeend',`<p class="dunrated" id="dUnrated"><b>${esc(tr('dUnrated'))}</b><br><span class="src">${esc(tr('dUnratedWhy'))}</span></p>`);
+    nb.onclick=()=>{
+      if(state.session!==s)return;
+      if(!s.answered){s.answered=true;stopPace(item);record(item.id,kindMode(item),item.u,item.s,'skip');
+        saved.recent[item.id]=Math.floor(Date.now()/1000);if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}
+        save();paintStats();clearTimeout(draftTimer);}
+      next();
+    };
+    reportHeight();
+  }
+  /* the answer is checked: "next" (in a daily problem "I solved it", or "Continue" after a miss) opens; after a grading
+     it only moves on ("Next"): the grading already moved the rating, once */
   function ready(ok){
     const b=$('next');if(!b)return;b.hidden=false;b.disabled=false;
-    if(isDaily(state.session)){b.removeAttribute('title');b.textContent=(ok===false?tr('dContinue'):tr('solvedIt'))+' →';for(const id of ['hint','giveup'])if($(id))$(id).hidden=true;if($('dlv'))$('dlv').textContent=dailyText();}
+    if(isDaily(state.session)){const graded=!!W.gradedId&&W.item?.id===state.session.current?.id;b.removeAttribute('title');b.textContent=(graded?tr('dMoveOn'):ok===false?tr('dContinue'):tr('solvedIt'))+' →';for(const id of ['hint','giveup'])if($(id))$(id).hidden=true;if($('dlv'))$('dlv').textContent=dailyText();}
   }
   /* ── under each problem: show your working, save for later, and report a problem ── */
   const REASONS=['rWrongAnswer','rTypo','rFigure','rTranslation','rOther'];
@@ -1780,7 +1802,7 @@
     if(W.item!==item||!$('wSend'))return;
     $('wSend').disabled=false;
     if(!r){msgW(tr('wFail'),'bad');return;}
-    if(!r.ok){if(j.error==='grade_limit'&&state.plan)state.plan.gradeLeft=0;msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
+    if(!r.ok){if(j.error==='grade_limit'&&state.plan){state.plan.gradeLeft=0;const s=state.session;if(isDaily(s)&&s.current?.id===item.id&&item.kind==='contest')dailyUnrated(s,s.current);}msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
     msgW('');if(state.plan&&Number.isFinite(j.left)){state.plan.gradeLeft=j.left;if($('wLeftTop'))$('wLeftTop').textContent=`${tr('wLeft')}: ${j.left}`;}
     /* a server from before the two steps marks at once */
     if(j.step!=='read'||!Number.isInteger(j.read_id)){gradeDone(item,ctx,j);return;}

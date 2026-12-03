@@ -46,6 +46,7 @@ test('the week runs Monday 00:00 to Sunday 24:00 Korean time',()=>{
 test('the XP rule is the page\'s: 10 + 2 x step, competitions 20 + 5 x step, graded bands 1, 0.5, 0.15',()=>{
   assert.equal(baseXp('track',5),20);assert.equal(baseXp('contest',4),40);assert.equal(baseXp('exam',99),30,'steps are clamped');
   assert.equal(attemptXp(attempt('a')),20);assert.equal(attemptXp(attempt('a',{result:'solved'})),10,'a self-marked solve earns half');
+  assert.equal(attemptXp(attempt('a',{result:'solved',ctx:'daily'})),0,'a daily self-mark earns nothing (the daily problems pay only checked or graded answers)');
   for(const result of ['wrong','missed','skip','place'])assert.equal(attemptXp(attempt('a',{result})),0,result);
   assert.equal(gradedXp('track',5,'pass'),20);assert.equal(gradedXp('track',5,'partial'),10);assert.equal(gradedXp('track',5,'retry'),3);
   assert.equal(gradedXp('contest',2,'pass'),30);assert.equal(gradedXp('archive',5,'pass'),0);

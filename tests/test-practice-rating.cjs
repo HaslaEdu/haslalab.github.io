@@ -1,5 +1,5 @@
 /* The daily problems' rating model (docs/daily-practice/rating-model.md): one Elo scale, S per grading outcome (partial
-   credit, hints, give-up, self-mark), the problems' own calibration with shrinkage and its guards, appeal replays,
+   credit, hints, give-up; a self-mark is no outcome), the problems' own calibration with shrinkage and its guards, appeal replays,
    and today's selection by target chance of success. The page's numbers (practice-tools.js) are the server's
    (community/src/practice-rating.js). */
 const test=require('node:test'),assert=require('node:assert/strict');
@@ -23,7 +23,7 @@ test('one scale: step s is 1000 + 100 s; E is the 400-point logistic; priors fro
 
 test('the page and the server give the same numbers (level, unit, effective rating, targets, settings)',async()=>{
   const S=await R();
-  for(const source of ['graded','mc','self','giveup'])for(const s of [0,0.3,0.6,1])for(const h of [0,1,2,3,4])for(const k of [48,20])for(const r of [1150,1450,1800])for(const rItem of [1200,1450,1900]){
+  for(const source of ['graded','mc','giveup'])for(const s of [0,0.3,0.6,1])for(const h of [0,1,2,3,4])for(const k of [48,20])for(const r of [1150,1450,1800])for(const rItem of [1200,1450,1900]){
     const o={rating:r,k,rItem,s,source,hints:h,bounds:[1100,1800]};
     assert.deepEqual(T.levelMove(o),S.levelMove(o));
     assert.equal(T.unitMove({rating:r,rItem,s,source,hints:h}),S.unitMove({rating:r,rItem,s,source,hints:h}));
@@ -38,7 +38,7 @@ test('the page and the server give the same numbers (level, unit, effective rati
     assert.deepEqual(T.cleanDailyPrefs(v),S.cleanDailyPrefs(v),JSON.stringify(v));
 });
 
-test('outcomes: partial credit, hints shrink only a rise, a give-up falls at least K/2, a self-mark counts half',async()=>{
+test('outcomes: partial credit, hints shrink only a rise, a give-up falls at least K/2, a self-mark moves nothing',async()=>{
   const S=await R(),even={rating:1450,k:48,rItem:1450,bounds:[1100,1800]};
   assert.equal(S.levelMove({...even,s:0.6,source:'graded'}).delta,4.8,'6/10 on an even problem: +48·0.1');
   assert.equal(S.levelMove({...even,s:0.3,source:'graded'}).delta,-9.6);
@@ -46,14 +46,20 @@ test('outcomes: partial credit, hints shrink only a rise, a give-up falls at lea
   assert.equal(S.levelMove({...even,s:0.3,source:'graded',hints:2}).delta,-9.6,'a fall is never shrunk');
   assert.equal(S.levelMove({...even,s:1,source:'mc',hints:3}).delta,0,'three hints: no rise');
   assert.equal(S.levelMove({...even,s:1,source:'mc'}).delta,24);
-  assert.equal(S.levelMove({...even,s:1,source:'self'}).delta,12,'"I solved it" with no marking: half');
+  assert.equal(S.SOURCES.self,undefined,'no self-mark source');assert.equal(T.SOURCES.self,undefined);
+  assert.equal(S.outcomeOf('solved'),null,'"I solved it" with no marking: no outcome');assert.equal(S.outcomeOf('missed'),null);assert.equal(T.outcomeOf('solved'),null);
+  for(const [a,want] of [[{result:'solved',mode:'contest'},true],[{result:'missed',mode:'bank'},true],[{result:'solved',mode:'contest',graded:4},false],
+    [{result:'solved',mode:'track'},false],[{result:'solved',mode:'track',ctx:'daily'},true],[{result:'right',mode:'contest'},false]]){assert.equal(S.selfMarked(a),want,JSON.stringify(a));assert.equal(T.selfMarked(a),want);}
+  /* an event logged before self-marks were dropped replays with its own recorded scale */
+  assert.equal(S.levelMove({...even,s:1,source:'self',kscale:0.5}).delta,12);assert.deepEqual(T.levelMove({...even,s:1,source:'self',kscale:0.5}),S.levelMove({...even,s:1,source:'self',kscale:0.5}));
+  assert.equal(S.replayLevel([{id:1,r_item:1450,k:48,s:1,source:'self',kscale:0.5,hints:0}],1450,[1100,1800])[0].delta,12);
   assert.equal(S.levelMove({...even,rItem:1900,s:0,source:'giveup'}).delta,-24,'a give-up on a hard problem still falls K/2');
   assert.ok(S.levelMove({...even,rItem:1100,s:0,source:'giveup'}).delta<-24,'and on an easy one like a miss');
   /* the old step-and-result function is this with the problem at its step: the existing behaviour is kept */
   const P=await import(path.join(root,'community/src/practice-progress.js'));
   for(const [result,source] of [['right','mc'],['wrong','mc'],['giveup','giveup']])for(const h of [0,1,3])for(const step of [3,4.5,8])for(const n of [0,12])
     assert.equal(P.dailyUpdate(1450,n,step,result,h,'L1'),S.levelMove({rating:1450,k:P.dailyK(n),rItem:S.stepR(step),s:result==='right'?1:0,source,hints:h,bounds:P.dailyBounds('L1')}).after);
-  assert.deepEqual(S.outcomeOf('solved'),{source:'self',s:1});assert.deepEqual(S.outcomeOf('giveup'),{source:'giveup',s:0});assert.equal(S.outcomeOf('hint'),null);assert.equal(S.outcomeOf('skip'),null);
+  assert.deepEqual(S.outcomeOf('right'),{source:'mc',s:1});assert.deepEqual(S.outcomeOf('giveup'),{source:'giveup',s:0});assert.equal(S.outcomeOf('hint'),null);assert.equal(S.outcomeOf('skip'),null);
   /* the page's level state */
   const d=T.dailyApplyS(null,'L1',1450,0.6,'graded',0,9);assert.equal(d.r,1454.8);assert.equal(d.dir,1);assert.equal(d.n,1);assert.equal(d.delta,4.8);
 });
@@ -69,7 +75,7 @@ test('the problem\'s difficulty: small K, pulled to the prior until about 20 ans
   for(let i=0;i<200;i++)st=S.itemMove(st,{p:0.9,s:0,w:1});assert.equal(st.raw,2100,'kept within 600 of the prior');
   const a=S.itemMove({prior:1500,raw:1500,n:0},{p:0.5,s:1,w:1}),h=S.itemMove({prior:1500,raw:1500,n:0},{p:0.5,s:1,w:1,hints:1});
   assert.equal(a.raw,1492);assert.equal(h.raw,1494.7,'a hinted win makes it easier by two thirds as much');
-  assert.equal(S.itemMove({prior:1500,raw:1500,n:0},{p:0.5,s:0,w:0.5}).raw,1504,'a self-mark weighs half');
+  assert.equal(S.itemMove({prior:1500,raw:1500,n:0},{p:0.5,s:0,w:0.5}).raw,1504,'an outcome of weight 0.5 moves it half as far');
   /* made-up runs are not used */
   const run=(s,p,n)=>Array.from({length:n},()=>({s,p}));
   assert.equal(S.anomalous(run(1,0.3,14)),false,'too few to tell');assert.equal(S.anomalous(run(1,0.3,20)),true,'all right where misses were expected');

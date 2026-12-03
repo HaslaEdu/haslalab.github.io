@@ -228,24 +228,32 @@
     return s;
   }
   const itemPrior=item=>priorOf(itemPriorStep(item));
+  /* the rating the page picks with: the server's calibrated one (GET /api/practice/items, problems with graded answers
+     behind them), else the labelled prior (practice/item-priors.json), else the step formula */
+  function pickRating(item,calibrated,labelled){
+    const c=calibrated&&item?calibrated[item.id]:null;if(Array.isArray(c)&&num(c[0]))return c[0];
+    const l=labelled&&item?labelled[item.id]:null,r=num(l)?l:l&&num(l.r)?l.r:null;
+    return r!=null?clampN(r,PRIOR_MIN,PRIOR_MAX):itemPrior(item);
+  }
   const unitAlpha=n=>Math.min(0.5,Math.max(0,Number(n)||0)/((Number(n)||0)+10));
   const effRating=(rL,unit)=>unit&&num(unit.rating)?rL+unitAlpha(unit.n)*(unit.rating-rL):rL;
-  const SOURCES={graded:{kscale:1,w:1},mc:{kscale:1,w:0.75},self:{kscale:0.5,w:0.5},giveup:{kscale:1,w:0.75}};
+  /* a self-mark (an unmarked "solved"/"missed") is no outcome: it moves no rating and teaches the problem nothing */
+  const SOURCES={graded:{kscale:1,w:1},mc:{kscale:1,w:0.75},giveup:{kscale:1,w:0.75}};
   function outcomeOf(result){
     if(result==='right')return{source:'mc',s:1};if(result==='wrong')return{source:'mc',s:0};
-    if(result==='solved')return{source:'self',s:1};if(result==='missed')return{source:'self',s:0};
     if(result==='giveup')return{source:'giveup',s:0};return null;
   }
+  const selfMarked=a=>!!a&&!a.graded&&(a.result==='solved'||a.result==='missed')&&(a.mode!=='track'||a.ctx==='daily');
   const hintShrink=(delta,hints)=>delta>0?delta*Math.max(0,1-Math.max(0,Math.min(5,Math.floor(Number(hints)||0)))/3):delta;
   function levelMove(o){
-    const src=SOURCES[o.source]||SOURCES.mc,e=expectedP(o.rating,o.rItem),S=clampN(Number(o.s)||0,0,1);
-    let delta=hintShrink(o.k*src.kscale*(S-e),o.hints);
+    const src=SOURCES[o.source]||SOURCES.mc,ks=num(o.kscale)?o.kscale:src.kscale,e=expectedP(o.rating,o.rItem),S=clampN(Number(o.s)||0,0,1);
+    let delta=hintShrink(o.k*ks*(S-e),o.hints);
     if(o.source==='giveup')delta=Math.min(delta,-o.k/2);
     const after=Math.round((o.bounds?clampN(o.rating+delta,o.bounds[0],o.bounds[1]):o.rating+delta)*10)/10;
-    return{after,e,delta:Math.round((after-o.rating)*10)/10,kscale:src.kscale};
+    return{after,e,delta:Math.round((after-o.rating)*10)/10,kscale:ks};
   }
   const UNIT_K=32;
-  const unitMove=o=>Math.round((o.rating+hintShrink(UNIT_K*(SOURCES[o.source]||SOURCES.mc).kscale*(clampN(Number(o.s)||0,0,1)-expectedP(o.rating,o.rItem)),o.hints))*10)/10;
+  const unitMove=o=>Math.round((o.rating+hintShrink(UNIT_K*(num(o.kscale)?o.kscale:(SOURCES[o.source]||SOURCES.mc).kscale)*(clampN(Number(o.s)||0,0,1)-expectedP(o.rating,o.rItem)),o.hints))*10)/10;
   /* the level's state kept per level ({r, n, dir, at}) moved by one outcome: S between 0 and 1 against the problem's rating */
   function dailyApplyS(d,level,rItem,s,source,hints,at){
     const cur=d&&num(d.r)?d:{r:dailyStart(level),n:0,dir:0,at:0};
@@ -572,7 +580,7 @@
     return out;
   }
 
-  return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,unitAlpha,effRating,SOURCES,outcomeOf,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
+  return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,pickRating,unitAlpha,effRating,SOURCES,outcomeOf,selfMarked,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
     PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
     LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,

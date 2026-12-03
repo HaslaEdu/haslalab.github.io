@@ -3,7 +3,8 @@
    practice page keeps (levels per unit, XP, study days, solved and missed problems) so it follows the member
    across devices. Guests keep the same data in their browser only; nothing here is required to practise. */
 import { leagueFromAttempts } from './league.js';
-import { priorOf, outcomeOf, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
+import { outcomeOf, selfMarked, shrunk, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
+import { serverPrior } from './item-priors.js';
 export const PRACTICE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS practice_attempts (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,8 +38,9 @@ export const PRACTICE_SCHEMA = [
      dir INTEGER NOT NULL DEFAULT 0,
      updated_at INTEGER NOT NULL,
      PRIMARY KEY (user_id, level))`,
-  /* each problem's difficulty on the same scale, calibrated from learners' first daily answers (practice-rating.js):
-     prior from its step, raw Elo estimate, the shrunk rating that is used, the weighted answer count */
+  /* each problem's difficulty on the same scale, calibrated from learners' checked first daily answers (practice-rating.js):
+     the prior (labelled in practice/item-priors.json, else from its step), raw Elo estimate, the shrunk rating that is
+     used, the weighted answer count; shrink is the prior's pseudo-count and prior_src says where the prior came from */
   `CREATE TABLE IF NOT EXISTS practice_item_stats (
      item_id TEXT PRIMARY KEY,
      prior REAL NOT NULL,
@@ -48,7 +50,9 @@ export const PRACTICE_SCHEMA = [
      users INTEGER NOT NULL DEFAULT 0,
      sum_s REAL NOT NULL DEFAULT 0,
      sum_p REAL NOT NULL DEFAULT 0,
-     last_at INTEGER NOT NULL)`,
+     last_at INTEGER NOT NULL,
+     shrink REAL,
+     prior_src TEXT)`,
   /* one row per rating move (docs/daily-practice/rating-model.md §4): what was predicted, what happened, what moved.
      A written answer's move is bound to its grading (graded_id, once); an appeal replays it (replayed_at) */
   `CREATE TABLE IF NOT EXISTS practice_rating_events (
@@ -84,6 +88,8 @@ export const PRACTICE_SCHEMA = [
 /* columns added to practice_attempts after it first shipped: hints seen on the problem, where it was answered ('daily'),
    the study level of a daily answer, and the grading a written answer's attempt belongs to */
 const ATTEMPT_COLUMNS = [['hints', 'INTEGER NOT NULL DEFAULT 0'], ['ctx', 'TEXT'], ['level', 'TEXT'], ['graded_id', 'INTEGER']];
+/* columns added to practice_item_stats once its prior became server-owned: the prior's pseudo-count and its source */
+const ITEM_COLUMNS = [['shrink', 'REAL'], ['prior_src', 'TEXT']];
 export const MODES = ['exam', 'bank', 'contest', 'track', 'diag'];
 /* 'place': the placement test's verdict for a unit — the rating starts at that step if the unit has none yet;
    'hint': a hint was shown (recorded the moment it is shown, so the league knows of it whatever the answer says later);
@@ -102,7 +108,8 @@ export const stepRating = step => 1000 + 100 * step;
 export const ratingStep = rating => Math.max(1, Math.min(10, Math.round((rating - 1000) / 100)));
 export function updateRating(rating, step, result) {
   if (result === 'skip' || result === 'place' || result === 'hint') return rating;
-  /* graded answers count fully; marking yourself counts half */
+  /* checked answers count fully; a track problem got right with hints ("solved") counts half. A self-mark never reaches
+     here (the attempts route skips it) */
   return updateRatingBy(rating, step, result === 'right' || result === 'solved' ? 1 : 0, result === 'right' || result === 'wrong' ? 32 : 16);
 }
 /* the same move for a result between 0 and 1 (a photo-graded written answer: the fraction of its marks) */
@@ -140,10 +147,12 @@ export async function ensurePracticeSchema(env) {
   if (ready.has(env.DB)) return;
   /* one statement at a time: an index is prepared only after its table exists */
   for (const sql of PRACTICE_SCHEMA) await env.DB.prepare(sql).run();
-  const have = new Set(((await env.DB.prepare('PRAGMA table_info(practice_attempts)').all()).results || []).map(c => c.name));
-  for (const [name, type] of ATTEMPT_COLUMNS) if (!have.has(name)) {
-    try { await env.DB.prepare(`ALTER TABLE practice_attempts ADD COLUMN ${name} ${type}`).run(); }
-    catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+  for (const [table, columns] of [['practice_attempts', ATTEMPT_COLUMNS], ['practice_item_stats', ITEM_COLUMNS]]) {
+    const have = new Set(((await env.DB.prepare(`PRAGMA table_info(${table})`).all()).results || []).map(c => c.name));
+    for (const [name, type] of columns) if (!have.has(name)) {
+      try { await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`).run(); }
+      catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+    }
   }
   ready.add(env.DB);
 }
@@ -158,7 +167,7 @@ async function eventContext(env, userId, itemIds, t) {
   const DB = env.DB, ids = [...new Set(itemIds)];
   const answered = new Set(ids.length ? (await DB.prepare(`SELECT DISTINCT item_id FROM practice_attempts WHERE user_id=? AND result NOT IN ('hint','skip','place') AND item_id IN (${marks(ids.length)})`)
     .bind(userId, ...ids).all()).results.map(r => r.item_id) : []);
-  const stats = new Map(ids.length ? (await DB.prepare(`SELECT item_id,prior,raw,rating,n,users,sum_s,sum_p,last_at FROM practice_item_stats WHERE item_id IN (${marks(ids.length)})`)
+  const stats = new Map(ids.length ? (await DB.prepare(`SELECT item_id,prior,raw,rating,n,users,sum_s,sum_p,last_at,shrink,prior_src FROM practice_item_stats WHERE item_id IN (${marks(ids.length)})`)
     .bind(...ids).all()).results.map(r => [r.item_id, r]) : []);
   const recent = (await DB.prepare('SELECT s,p FROM practice_rating_events WHERE user_id=? ORDER BY id DESC LIMIT 20').bind(userId).all()).results || [];
   const counted = (await DB.prepare('SELECT COUNT(*) AS n FROM practice_rating_events WHERE user_id=? AND item_counted=1 AND created_at>=?').bind(userId, t - 86400).first())?.n || 0;
@@ -169,14 +178,22 @@ async function eventContext(env, userId, itemIds, t) {
 function rateOne(DB, cx, userId, ev, daily, skills, t) {
   const statements = [], src = SOURCES[ev.source] || SOURCES.mc, at = Number.isFinite(ev.at) ? ev.at : t;
   let st = cx.stats.get(ev.item_id);
+  /* the prior is the server's: the labelled one (practice/item-priors.json) when the problem has one, else the step
+     formula from the step the page sends */
+  const sp = serverPrior(ev.item_id, ev.step);
   if (!st && ev.level) {
-    /* the problem's first sight fixes its prior */
-    const prior = priorOf(ev.step);
-    st = { item_id: ev.item_id, prior, raw: prior, rating: prior, n: 0, users: 0, sum_s: 0, sum_p: 0, last_at: t };
+    st = { item_id: ev.item_id, prior: sp.prior, raw: sp.prior, rating: sp.prior, n: 0, users: 0, sum_s: 0, sum_p: 0, last_at: t, shrink: sp.shrink, prior_src: sp.src };
     cx.stats.set(ev.item_id, st);
-    statements.push(DB.prepare('INSERT OR IGNORE INTO practice_item_stats(item_id,prior,raw,rating,n,users,sum_s,sum_p,last_at) VALUES(?,?,?,?,0,0,0,0,?)').bind(ev.item_id, prior, prior, prior, t));
+    statements.push(DB.prepare('INSERT OR IGNORE INTO practice_item_stats(item_id,prior,raw,rating,n,users,sum_s,sum_p,last_at,shrink,prior_src) VALUES(?,?,?,?,0,0,0,0,?,?,?)').bind(ev.item_id, sp.prior, sp.prior, sp.prior, t, sp.shrink, sp.src));
+  } else if (st && sp.src === 'label' && (Math.abs(st.prior - sp.prior) > 0.05 || st.shrink !== sp.shrink || st.prior_src !== 'label')) {
+    /* a label arrived (or changed) for a problem already seen: the prior moves to it and the evidence gathered so far
+       moves with it (raw keeps its distance from the prior) */
+    const shift = sp.prior - st.prior, raw = Math.round((st.raw + shift) * 10) / 10;
+    st = { ...st, prior: sp.prior, raw, shrink: sp.shrink, prior_src: 'label', rating: shrunk(sp.prior, raw, st.n, sp.shrink) };
+    cx.stats.set(ev.item_id, st);
+    statements.push(DB.prepare('UPDATE practice_item_stats SET prior=?,raw=?,rating=?,shrink=?,prior_src=? WHERE item_id=?').bind(st.prior, st.raw, st.rating, st.shrink, 'label', ev.item_id));
   }
-  const rItem = st ? st.rating : priorOf(ev.step);
+  const rItem = st ? st.rating : sp.prior;
   const u = skills.get(ev.unit) || { unit: ev.unit, rating: START, n: 0, right_n: 0, last_at: at };
   const d = ev.level ? daily[ev.level] || { rating: dailyStart(ev.level), n: 0, dir: 0, updated_at: at } : null;
   const rEff = d ? effRating(d.rating, u) : u.rating, p = expected(rEff, rItem);
@@ -196,7 +213,7 @@ function rateOne(DB, cx, userId, ev, daily, skills, t) {
     const next = itemMove(st, { p, s: ev.s, w, hints: ev.hints });
     statements.push(DB.prepare('UPDATE practice_item_stats SET raw=MAX(prior-?,MIN(prior+?,raw+?)),n=n+?,users=users+1,sum_s=sum_s+?,sum_p=sum_p+?,last_at=? WHERE item_id=?')
       .bind(ITEM_SPAN, ITEM_SPAN, next.raw - st.raw, w, ev.s, p, t, ev.item_id),
-      DB.prepare('UPDATE practice_item_stats SET rating=ROUND((prior+n/(n+?)*(raw-prior))*10)/10 WHERE item_id=?').bind(ITEM_SHRINK, ev.item_id));
+      DB.prepare('UPDATE practice_item_stats SET rating=ROUND((prior+n/(n+COALESCE(shrink,?))*(raw-prior))*10)/10 WHERE item_id=?').bind(ITEM_SHRINK, ev.item_id));
     cx.stats.set(ev.item_id, next);
   }
   cx.answered.add(ev.item_id);
@@ -223,10 +240,13 @@ async function dailyRows(env, userId) {
   const rows = (await env.DB.prepare('SELECT level,rating,n,dir,updated_at FROM practice_daily WHERE user_id=?').bind(userId).all()).results || [];
   return Object.fromEntries(rows.map(r => [r.level, { rating: r.rating, n: r.n, dir: r.dir, updated_at: r.updated_at }]));
 }
-/* the daily problems already rated in the last day (a problem moves the rating once a day, at most DAILY_RATED_PER_DAY) */
+/* the daily problems already rated in the last day (a problem moves the rating once a day, at most DAILY_RATED_PER_DAY).
+   Only checked outcomes count: a grading is recorded as right or wrong; a self-mark ("solved"/"missed" with no grading)
+   and the page's follow-up of a grading ("solved"/"missed" bound to it) rate nothing */
+export const RATED_RESULTS = ['right', 'wrong', 'giveup'];
 async function ratedToday(env, userId, t) {
-  return (await env.DB.prepare(`SELECT item_id FROM practice_attempts WHERE user_id=? AND ctx='daily' AND created_at>=? AND result IN (${marks(DAILY_RESULTS.length)}) AND (graded_id IS NULL OR result IN ('right','wrong'))`)
-    .bind(userId, t - 86400, ...DAILY_RESULTS).all()).results.map(r => r.item_id);
+  return (await env.DB.prepare(`SELECT item_id FROM practice_attempts WHERE user_id=? AND ctx='daily' AND created_at>=? AND result IN (${marks(RATED_RESULTS.length)})`)
+    .bind(userId, t - 86400, ...RATED_RESULTS).all()).results.map(r => r.item_id);
 }
 
 /* a written answer graded on the server (practice-grade.js): the one rating move for it, bound to the grading's id.
@@ -266,7 +286,7 @@ export async function replayGraded(env, gradedId, newS, t) {
   const statements = [];
   let daily = null;
   if (ev.level) {
-    const list = (await DB.prepare('SELECT id,r_item,k,s,source,hints,r_level_before FROM practice_rating_events WHERE user_id=? AND level=? AND id>=? ORDER BY id').bind(ev.user_id, ev.level, ev.id).all()).results;
+    const list = (await DB.prepare('SELECT id,r_item,k,kscale,s,source,hints,r_level_before FROM practice_rating_events WHERE user_id=? AND level=? AND id>=? ORDER BY id').bind(ev.user_id, ev.level, ev.id).all()).results;
     list[0] = { ...list[0], s: S };
     const out = replayLevel(list, ev.r_level_before, dailyBounds(ev.level));
     for (const [i, o] of out.entries()) statements.push(DB.prepare('UPDATE practice_rating_events SET r_level_before=?,r_level_after=?,delta=? WHERE id=?').bind(o.before, o.after, o.delta, list[i].id));
@@ -274,16 +294,40 @@ export async function replayGraded(env, gradedId, newS, t) {
     daily = { rating: last.after, dir: last.delta > 0 ? 1 : last.delta < 0 ? -1 : 0 };
     statements.push(DB.prepare('UPDATE practice_daily SET rating=?,dir=?,updated_at=? WHERE user_id=? AND level=?').bind(daily.rating, daily.dir, t, ev.user_id, ev.level));
   }
-  const uNew = unitMove({ rating: ev.r_unit_before, rItem: ev.r_item, s: S, source: ev.source, hints: ev.hints });
+  const uNew = unitMove({ rating: ev.r_unit_before, rItem: ev.r_item, s: S, source: ev.source, hints: ev.hints, kscale: ev.kscale });
   statements.push(DB.prepare('UPDATE practice_skills SET rating=ROUND((rating+?)*10)/10 WHERE user_id=? AND unit=?').bind(uNew - ev.r_unit_after, ev.user_id, ev.unit));
   if (ev.item_counted) {
     const d = s => { let x = ITEM_K * ev.item_w * (ev.p - s); if (s > ev.p) x *= Math.max(0, 1 - Math.min(5, ev.hints) / 3); return x; };
     statements.push(DB.prepare('UPDATE practice_item_stats SET raw=MAX(prior-?,MIN(prior+?,raw+?)),sum_s=sum_s+? WHERE item_id=?').bind(ITEM_SPAN, ITEM_SPAN, d(S) - d(ev.s), S - ev.s, ev.item_id),
-      DB.prepare('UPDATE practice_item_stats SET rating=ROUND((prior+n/(n+?)*(raw-prior))*10)/10 WHERE item_id=?').bind(ITEM_SHRINK, ev.item_id));
+      DB.prepare('UPDATE practice_item_stats SET rating=ROUND((prior+n/(n+COALESCE(shrink,?))*(raw-prior))*10)/10 WHERE item_id=?').bind(ITEM_SHRINK, ev.item_id));
   }
   statements.push(DB.prepare('UPDATE practice_rating_events SET s=?,r_unit_after=?,replayed_at=? WHERE id=?').bind(S, uNew, t, ev.id));
   await DB.batch(statements);
   return { changed: true, level: ev.level, daily, unit: ev.unit, unit_delta: Math.round((uNew - ev.r_unit_after) * 10) / 10 };
+}
+
+/* how far the learners' graded answers have moved each labelled prior (GET /api/admin/practice/item-priors; the same
+   numbers as the SQL in docs/daily-practice/rating-model.md §2): problems with at least minN weighted answers, the
+   mean bias (calibrated − prior), its RMSE, the correlation of prior and calibrated rating, and the largest moves */
+export async function itemPriorReport(env, { minN = 20 } = {}) {
+  await ensurePracticeSchema(env);
+  const n0 = Math.max(1, Math.min(1000, Number(minN) || 20));
+  const counts = (await env.DB.prepare("SELECT COALESCE(prior_src,'step') AS src,COUNT(*) AS items,SUM(n>0) AS answered,SUM(n>=?) AS converged FROM practice_item_stats GROUP BY 1").bind(n0).all()).results || [];
+  const rows = (await env.DB.prepare("SELECT item_id,prior,raw,rating,n,users,sum_s,sum_p,shrink FROM practice_item_stats WHERE prior_src='label' AND n>=? ORDER BY ABS(rating-prior) DESC").bind(n0).all()).results || [];
+  const k = rows.length, mean = f => (k ? rows.reduce((a, r) => a + f(r), 0) / k : null), r1 = x => (x == null ? null : Math.round(x * 10) / 10);
+  const mp = mean(r => r.prior), mr = mean(r => r.rating);
+  let corr = null;
+  if (k >= 3) {
+    const sxy = rows.reduce((a, r) => a + (r.prior - mp) * (r.rating - mr), 0), sxx = rows.reduce((a, r) => a + (r.prior - mp) ** 2, 0), syy = rows.reduce((a, r) => a + (r.rating - mr) ** 2, 0);
+    corr = sxx > 0 && syy > 0 ? Math.round(1000 * sxy / Math.sqrt(sxx * syy)) / 1000 : null;
+  }
+  return {
+    min_n: n0, sources: counts, items: k,
+    bias: r1(mean(r => r.rating - r.prior)), raw_bias: r1(mean(r => r.raw - r.prior)), rmse: k ? r1(Math.sqrt(mean(r => (r.rating - r.prior) ** 2))) : null, corr,
+    /* observed minus predicted success on these problems: negative means learners did worse than the model expected */
+    surprise: k ? Math.round(1000 * rows.reduce((a, r) => a + (r.sum_s - r.sum_p), 0) / Math.max(1, rows.reduce((a, r) => a + r.users, 0))) / 1000 : null,
+    largest: rows.slice(0, 20).map(r => ({ id: r.item_id, prior: r.prior, rating: r.rating, raw: r.raw, n: Math.round(r.n * 100) / 100, shrink: r.shrink }))
+  };
 }
 
 /* the learner's answers to the first questions (learn-path.js): kept only in this shape, the newer one wins */
@@ -367,7 +411,9 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
       const ids = [...new Set(clean.map(a => a.item_id))];
       const seen = new Map((await DB.prepare(`SELECT item_id,COUNT(*) AS n FROM practice_attempts WHERE user_id=? AND result='hint' AND created_at>=? AND item_id IN (${marks(ids.length)}) GROUP BY item_id`)
         .bind(me.id, Math.min(dayAgo, ...clean.map(a => a.at)), ...ids).all()).results.map(r => [r.item_id, r.n]));
-      const rateable = a => a.ctx === 'daily' && DAILY_RESULTS.includes(a.result) && !a.graded;
+      /* a daily answer with a checked outcome (a choice, a typed answer, "I can't solve this"); a self-mark is recorded and
+         moves nothing (docs/daily-practice/rating-model.md §3) */
+      const rateable = a => a.ctx === 'daily' && !!outcomeOf(a.result) && !a.graded;
       const cx = clean.some(rateable) ? await eventContext(env, me.id, clean.filter(rateable).map(a => a.item_id), t) : null;
       const statements = [];
       for (const a of clean) {
@@ -385,7 +431,7 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
           statements.push(...r.statements); events.push(r.event); dailyMoved.add(a.level);
           continue;
         }
-        if (a.result === 'skip') continue;
+        if (a.result === 'skip' || selfMarked(a)) continue;
         if (a.result === 'place') {
           const had = current.get(a.unit);
           if (!had || !had.n) current.set(a.unit, { unit: a.unit, rating: stepRating(a.step), n: 0, right_n: 0, last_at: a.at, placed: true });
@@ -395,12 +441,12 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
         s.rating = updateRating(s.rating, a.step, a.result); s.n++; if (a.result === 'right' || a.result === 'solved') s.right_n++; s.last_at = Math.max(s.last_at, a.at);
         delete s.placed; current.set(a.unit, s);
       }
-      for (const s of current.values()) if (clean.some(a => a.unit === s.unit && !a.graded && !['skip', 'hint'].includes(a.result) && (a.result !== 'place' || s.placed)))
+      for (const s of current.values()) if (clean.some(a => a.unit === s.unit && !a.graded && !selfMarked(a) && !['skip', 'hint'].includes(a.result) && (a.result !== 'place' || s.placed)))
         statements.push(skillWrite(DB, me.id, s));
       for (const level of dailyMoved) statements.push(dailyWrite(DB, me.id, level, daily[level]));
       await DB.batch(statements);
-      /* weekly league XP from these recorded attempts (league.js): right or solved ones only, less for hints, capped per day;
-         an answer bound to a grading was paid by the grading */
+      /* weekly league XP from these recorded attempts (league.js attemptXp): right ones, and outside the daily problems
+         self-marked solved ones at half; less for hints, capped per day; an answer bound to a grading was paid by the grading */
       const league = await leagueFromAttempts(env, me.id, clean.filter(a => !a.graded), t);
       return { recorded: clean.length, league_xp: league.xp, goal_bonus: league.bonus, ...(league.today ? { league_today: league.today } : {}), skills: [...current.values()].map(({ placed, ...s }) => s), daily,
         ...(events.length ? { events: events.map(eventView) } : {}) };

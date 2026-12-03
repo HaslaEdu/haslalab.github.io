@@ -1,6 +1,6 @@
 /* The daily problems' rating model (docs/daily-practice/rating-model.md): one Elo scale for learners and problems,
-   one rating event per answered daily problem with its outcome S between 0 and 1, and the problems' own difficulty
-   calibrated from learners' first answers. Pure numbers only: practice-progress.js and practice-grade.js store them,
+   one rating event per checked daily answer with its outcome S between 0 and 1 (self-marks are not rated), and the
+   problems' own difficulty calibrated from learners' checked first answers. Pure numbers only: practice-progress.js and practice-grade.js store them,
    practice-tools.js has the same numbers for the page (tests/test-practice-rating.cjs checks both give the same). */
 
 /* ── the scale: a problem at step s sits at 1000 + 100·s; E is the chance a learner at R_user gets it right ── */
@@ -18,45 +18,57 @@ export const priorOf = step => { const x = Number(step); return clamp(stepR(clam
 export const unitAlpha = n => Math.min(0.5, Math.max(0, Number(n) || 0) / ((Number(n) || 0) + 10));
 export const effRating = (rLevel, unit) => (unit && Number.isFinite(unit.rating) ? rLevel + unitAlpha(unit.n) * (unit.rating - rLevel) : rLevel);
 
-/* ── where an outcome comes from: its weight on the learner's K and on the problem's calibration ── */
+/* ── where an outcome comes from: its weight on the learner's K and on the problem's calibration. A self-mark (an
+   unmarked "I solved it" or "I missed it") is no outcome: it moves no rating and teaches the problem nothing ── */
 export const SOURCES = Object.freeze({
   graded: { kscale: 1, w: 1 },       /* a written answer marked on the server against its rubric: S = points / total */
   mc: { kscale: 1, w: 0.75 },        /* a choice or a typed answer checked in the browser: S = 1 or 0 (client-reported) */
-  self: { kscale: 0.5, w: 0.5 },     /* "I solved it" with no marking (a guest, or no markings left): S = 1 at half K */
   giveup: { kscale: 1, w: 0.75 }     /* "I can't solve this": S = 0, the level falls at least K/2 */
 });
-/* the recorded result of a daily attempt → its source and S (hints and skips are no outcome) */
+/* the recorded result of a daily attempt → its source and S (hints, skips and self-marks are no outcome) */
 export function outcomeOf(result) {
   if (result === 'right') return { source: 'mc', s: 1 };
   if (result === 'wrong') return { source: 'mc', s: 0 };
-  if (result === 'solved') return { source: 'self', s: 1 };
-  if (result === 'missed') return { source: 'self', s: 0 };
   if (result === 'giveup') return { source: 'giveup', s: 0 };
   return null;
 }
+/* an attempt the learner marked themselves, with no checking: "solved" or "missed" not bound to a server grading. A track
+   problem's "solved" is a checked answer that needed hints (outside the daily problems), so it is not one */
+export const selfMarked = a => !!a && !a.graded && (a.result === 'solved' || a.result === 'missed') && (a.mode !== 'track' || a.ctx === 'daily');
 /* hints shrink a rise by a third each (three or more: none) and never touch a fall */
 export const hintShrink = (delta, hints) => (delta > 0 ? delta * Math.max(0, 1 - Math.max(0, Math.min(5, Math.floor(Number(hints) || 0))) / 3) : delta);
 
 /* ── the level rating's move (practice-progress.js dailyUpdate is this with the problem at its step and S from the
    result). k: the level's K (48 for the first ten, then 20); bounds: the level's [lo, hi] ── */
-export function levelMove({ rating, k, rItem, s, source, hints = 0, bounds }) {
-  const src = SOURCES[source] || SOURCES.mc, e = expected(rating, rItem), S = clamp(Number(s) || 0, 0, 1);
-  let delta = hintShrink(k * src.kscale * (S - e), hints);
+export function levelMove({ rating, k, rItem, s, source, hints = 0, bounds, kscale }) {
+  /* kscale: an event's recorded scale wins (events logged before self-marks were dropped replay as they were) */
+  const src = SOURCES[source] || SOURCES.mc, ks = Number.isFinite(kscale) ? kscale : src.kscale, e = expected(rating, rItem), S = clamp(Number(s) || 0, 0, 1);
+  let delta = hintShrink(k * ks * (S - e), hints);
   if (source === 'giveup') delta = Math.min(delta, -k / 2);
   const after = round1(bounds ? clamp(rating + delta, bounds[0], bounds[1]) : rating + delta);
-  return { after, e, delta: round1(after - rating), kscale: src.kscale };
+  return { after, e, delta: round1(after - rating), kscale: ks };
 }
-/* the unit rating's move on a daily answer: K 32 (half for a self-mark), the same hint rule, no floor and no bounds */
+/* the unit rating's move on a daily answer: K 32, the same hint rule, no floor and no bounds */
 export const UNIT_K = 32;
-export function unitMove({ rating, rItem, s, source, hints = 0 }) {
-  const src = SOURCES[source] || SOURCES.mc, S = clamp(Number(s) || 0, 0, 1);
-  return round1(rating + hintShrink(UNIT_K * src.kscale * (S - expected(rating, rItem)), hints));
+export function unitMove({ rating, rItem, s, source, hints = 0, kscale }) {
+  const src = SOURCES[source] || SOURCES.mc, ks = Number.isFinite(kscale) ? kscale : src.kscale, S = clamp(Number(s) || 0, 0, 1);
+  return round1(rating + hintShrink(UNIT_K * ks * (S - expected(rating, rItem)), hints));
 }
 
-/* ── the problem's difficulty: learners' first answers move a raw Elo estimate with a small K; what is shown and used
-   is pulled towards the prior until enough answers have come in (weight n / (n + 20)) ── */
+/* ── the problem's difficulty: learners' graded first answers move a raw Elo estimate with a small K; what is shown and
+   used is pulled towards the prior until enough answers have come in (weight n / (n + k)). k is the prior's pseudo-count:
+   20 for a prior from the step formula; for a labelled prior (practice/item-priors.json) it follows how much the three
+   independent judgments agreed: spread ≤ 50 Elo → 40, spread ≥ 300 → 10, straight in between ── */
 export const ITEM_K = 16, ITEM_SHRINK = 20, ITEM_SPAN = 600, ITEM_MIN_USER_N = 5, ITEM_USER_DAY_CAP = 20;
-export const shrunk = (prior, raw, n) => round1(prior + (n / (n + ITEM_SHRINK)) * (raw - prior));
+export const SHRINK_MIN = 10, SHRINK_MAX = 40, SPREAD_TIGHT = 50, SPREAD_WIDE = 300;
+export const shrinkOf = spread => {
+  const x = Number(spread);
+  if (!Number.isFinite(x) || spread === null || spread === '') return ITEM_SHRINK;
+  const f = clamp((x - SPREAD_TIGHT) / (SPREAD_WIDE - SPREAD_TIGHT), 0, 1);
+  return Math.round(SHRINK_MAX - f * (SHRINK_MAX - SHRINK_MIN));
+};
+const shrinkK = k => (Number.isFinite(Number(k)) && Number(k) > 0 && k !== null ? Number(k) : ITEM_SHRINK);
+export const shrunk = (prior, raw, n, k) => round1(prior + (n / (n + shrinkK(k))) * (raw - prior));
 export function itemMove(stats, { p, s, w, hints = 0 }) {
   const st = stats && Number.isFinite(stats.prior) ? stats : { prior: PRIOR_MIN, raw: PRIOR_MIN, n: 0, users: 0, sum_s: 0, sum_p: 0 };
   const S = clamp(Number(s) || 0, 0, 1);
@@ -64,7 +76,7 @@ export function itemMove(stats, { p, s, w, hints = 0 }) {
   let d = ITEM_K * w * (p - S);
   if (S > p) d *= Math.max(0, 1 - Math.max(0, Math.min(5, Math.floor(Number(hints) || 0))) / 3);
   const raw = clamp(st.raw + d, st.prior - ITEM_SPAN, st.prior + ITEM_SPAN), n = Math.round((st.n + w) * 1000) / 1000;
-  return { ...st, raw: round1(raw), n, users: (st.users | 0) + 1, sum_s: (st.sum_s || 0) + S, sum_p: (st.sum_p || 0) + p, rating: shrunk(st.prior, raw, n) };
+  return { ...st, raw: round1(raw), n, users: (st.users | 0) + 1, sum_s: (st.sum_s || 0) + S, sum_p: (st.sum_p || 0) + p, rating: shrunk(st.prior, raw, n, st.shrink) };
 }
 /* a learner whose last answers look made up: every one right on problems they were expected to miss, or every one wrong
    on problems they were expected to get (at least 15 of the last 20) */
@@ -88,7 +100,7 @@ export const diffBand = p => (p >= 0.75 ? 'easy' : p >= 0.5 ? 'mid' : 'hard');
 export function replayLevel(events, start, bounds) {
   let r = start;
   return events.map(ev => {
-    const m = levelMove({ rating: r, k: ev.k, rItem: ev.r_item, s: ev.s, source: ev.source, hints: ev.hints, bounds });
+    const m = levelMove({ rating: r, k: ev.k, rItem: ev.r_item, s: ev.s, source: ev.source, hints: ev.hints, bounds, kscale: ev.kscale });
     const out = { id: ev.id, before: r, after: m.after, delta: m.delta };
     r = m.after;
     return out;

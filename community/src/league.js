@@ -99,9 +99,11 @@ export const BAND_MULT = Object.freeze({ pass: 1, partial: 0.5, retry: 0.15 });
 /* hints: 1 → 75 %, 2 → 50 %, 3 or more → 25 % of the problem's XP */
 export const HINT_STEP = 0.25, HINT_FLOOR = 0.25;
 export const hintMult = hints => Math.max(HINT_FLOOR, 1 - HINT_STEP * Math.max(0, Math.floor(Number(hints) || 0)));
-/* a recorded attempt: a right answer earns league XP, a problem the member marked solved half of it */
-/* a self-marked "I solved it" (contest problems checked against the PDF) earns half: nothing checks it */
-export const attemptXp = a => !a ? 0 : a.result === 'right' ? Math.round(baseXp(a.mode, a.step) * hintMult(a.hints)) : a.result === 'solved' ? Math.round(baseXp(a.mode, a.step) / 2 * hintMult(a.hints)) : 0;
+/* a recorded attempt: a right answer earns league XP, a problem the member marked solved half of it.
+   A self-marked "I solved it" (contest and book problems checked against the PDF) earns half: nothing checks it. In the
+   daily problems a self-mark earns nothing (docs/daily-practice/rating-model.md §3): an unmarked written answer moves on
+   with no rating and no XP, and a marked one is paid by its grading */
+export const attemptXp = a => !a ? 0 : a.result === 'right' ? Math.round(baseXp(a.mode, a.step) * hintMult(a.hints)) : a.result === 'solved' && a.ctx !== 'daily' ? Math.round(baseXp(a.mode, a.step) / 2 * hintMult(a.hints)) : 0;
 /* a graded written answer (practice_graded): base XP by step times the band, less for hints */
 export const gradedXp = (source, step, band, hints = 0) => source === 'archive' || !(band in BAND_MULT) ? 0 : Math.max(1, Math.round(baseXp(source, step) * BAND_MULT[band] * hintMult(hints)));
 

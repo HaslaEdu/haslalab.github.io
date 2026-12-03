@@ -30,7 +30,7 @@ import { createD1Metrics, timedDB, d1Timing } from './d1-timing.js';
 import { BOOKMARK_HEADER, primaryCheckpointRequest } from './public-consistency.js';
 import { readPublicBoards, readPublicPosts, readPublicRanking, PublicDataError } from './public-data.js';
 import { createGalleryRouter, activeGallery } from './galleries.js';
-import { createPracticeRouter, ensurePracticeSchema } from './practice-progress.js';
+import { createPracticeRouter, ensurePracticeSchema, itemPriorReport } from './practice-progress.js';
 import { createLearnerRouter, ensureLearnerSchema, learnerDeletion, listLearnerCountries } from './learner-profile.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
@@ -1642,6 +1642,11 @@ async function arena(p, m, body, me, req, env, url) {
     if (p === "/api/admin/member-countries" && m === "GET") {
       await limit(env, "admin-member-countries:" + me.id, 90, 60);
       return listLearnerCountries(env,{query:url.searchParams.get("q") || "",before:Number(url.searchParams.get("before"))});
+    }
+    /* the daily problems' labelled priors against what learners' graded answers say (practice-progress.js) */
+    if (p === "/api/admin/practice/item-priors" && m === "GET") {
+      await limit(env, "admin-item-priors:" + me.id, 60, 3600);
+      return itemPriorReport(env, { minN: url.searchParams.get("min_n") });
     }
     if (p === "/api/admin/stats" && m === "GET") {
       await ensureSignupSources(env.DB);
