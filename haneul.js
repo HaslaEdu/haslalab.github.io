@@ -1,7 +1,8 @@
-/* 하늘이 (Haneul), HaslaLab's mascot: a small sky-blue cloud that sits where the Hasla AI button was and opens the AI
+/* 하늘이 (Haneul), HaslaLab's mascot: a small person with sky-blue cloud hair who sits where the Hasla AI button was and opens the AI
    when tapped. It is drawn here in SVG (an original character) and moved by a few damped springs every frame, the way
    motion libraries and desktop pets do it: squash and stretch that keep its volume, a hop under gravity with a soft
-   landing, eyes that follow the pointer, a curl on its head that lags behind (secondary motion), breathing and blinking
+   landing, eyes that follow the pointer, a head and a curl of hair that lag behind the body and arms that swing and
+   wave (secondary motion), breathing and blinking
    when idle, dozing off when nobody is around, and it can be picked up and thrown and springs back home.
 
    It reacts to the practice page (practice.js posts {type:'hl-haneul', mood} from its frame): a hop for a right answer,
@@ -43,24 +44,34 @@ html.hn-on .hlai-btn{display:none!important}
 @media(max-width:640px){.hn{width:60px;height:66px;right:8px}html.hlx-has-tabs .hn{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
 @media print{.hn,.hn-bub{display:none!important}}`;
 
-  /* the character, in a 100 × 110 box with its feet at (50, 96) */
+  /* the character, in a 100 × 110 box with its feet at (50, 96): a small person drawn flat with one outline colour,
+     a big head on a small body (about 3 : 2), sky-blue hair shaped like a cloud with one curl on top, a hoodie, short
+     arms that swing from the shoulders and short legs. The head sits on its own pivot at the neck so it can lag behind
+     the body. */
+  const INK='#24304a';
   const SVG=`<svg viewBox="0 0 100 110" aria-hidden="true">
-  <defs><radialGradient id="hnG" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#d9f1ff"/><stop offset=".55" stop-color="#8fd3ff"/><stop offset="1" stop-color="#5aa9f0"/></radialGradient></defs>
-  <ellipse class="hn-shadow" cx="50" cy="100" rx="26" ry="5" fill="#1b2a4a" opacity=".16"/>
-  <g class="hn-root">
-    <g class="hn-tuft"><path d="M50 26c-2-9 6-14 11-10 4 3 2 9-3 9" fill="none" stroke="#5aa9f0" stroke-width="5" stroke-linecap="round"/></g>
-    <path d="M50 24c10 0 17 6 19 13 9 0 16 8 15 17 7 4 9 13 5 20-3 7-10 11-18 11H29c-8 0-15-4-18-11-4-7-2-16 5-20-1-9 6-17 15-17 2-7 9-13 19-13z" fill="url(#hnG)" stroke="#4b97de" stroke-width="1.6"/>
-    <ellipse cx="38" cy="40" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-20 38 40)"/>
-    <g class="hn-cheeks" fill="#ff9fb6" opacity=".55"><ellipse cx="27" cy="68" rx="6" ry="3.6"/><ellipse cx="73" cy="68" rx="6" ry="3.6"/></g>
-    <g class="hn-eye" data-x="38" data-y="57"><ellipse cx="38" cy="57" rx="7.2" ry="8.4" fill="#fff"/><circle class="hn-pupil" cx="38" cy="57" r="4" fill="#1c2540"/><circle class="hn-glint" cx="39.6" cy="54.6" r="1.4" fill="#fff"/></g>
-    <g class="hn-eye" data-x="62" data-y="57"><ellipse cx="62" cy="57" rx="7.2" ry="8.4" fill="#fff"/><circle class="hn-pupil" cx="62" cy="57" r="4" fill="#1c2540"/><circle class="hn-glint" cx="63.6" cy="54.6" r="1.4" fill="#fff"/></g>
-    <path class="hn-mouth" d="M44 71q6 6 12 0" fill="none" stroke="#1c2540" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path class="hn-sweat" d="M80 44c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#bfe6ff" stroke="#5aa9f0" stroke-width="1" opacity="0"/>
+  <ellipse class="hn-shadow" cx="50" cy="100" rx="20" ry="4" fill="#1b2a4a" opacity=".16"/>
+  <g class="hn-root" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <g class="hn-legs" fill="#3a4a72"><rect x="41" y="84" width="8" height="12" rx="3.5"/><rect x="51" y="84" width="8" height="12" rx="3.5"/></g>
+    <g class="hn-arm" data-side="L"><rect x="30.5" y="75" width="8" height="15" rx="4" fill="#8ccdf7"/><circle cx="34.5" cy="90" r="3.4" fill="#ffe1cc"/></g>
+    <g class="hn-arm" data-side="R"><rect x="61.5" y="75" width="8" height="15" rx="4" fill="#8ccdf7"/><circle cx="65.5" cy="90" r="3.4" fill="#ffe1cc"/></g>
+    <path d="M35 89c0-11 6-17 15-17s15 6 15 17z" fill="#8ccdf7"/>
+    <path d="M45 73l5 6 5-6" fill="none" stroke-width="1.8"/>
+    <g class="hn-head">
+      <circle cx="50" cy="45" r="27" fill="#ffe1cc"/>
+      <path d="M23.5 47c-3-6-1-14 5-17 1-8 9-12 15-9 4-6 14-6 18 0 7-2 14 3 14 10 6 3 7 11 3 16-2-5-6-8-11-7-3-4-9-5-13-2-4-3-10-3-14 1-5-2-11 1-13 7-2 0-3 0-4 1z" fill="#8ccdf7"/>
+      <g class="hn-tuft"><path d="M50 21c-1-7 5-11 9-8 3 2 2 7-2 7" fill="none" stroke-width="2.6"/></g>
+      <g class="hn-cheeks" fill="#ff9fb6" stroke="none" opacity=".6"><ellipse cx="32" cy="57" rx="4.6" ry="2.8"/><ellipse cx="68" cy="57" rx="4.6" ry="2.8"/></g>
+      <g class="hn-eye" data-x="40" data-y="50"><g class="hn-pupil"><ellipse cx="40" cy="50" rx="4.2" ry="5.6" fill="${INK}" stroke="none"/><circle class="hn-glint" cx="41.4" cy="47.8" r="1.6" fill="#fff" stroke="none"/></g></g>
+      <g class="hn-eye" data-x="60" data-y="50"><g class="hn-pupil"><ellipse cx="60" cy="50" rx="4.2" ry="5.6" fill="${INK}" stroke="none"/><circle class="hn-glint" cx="61.4" cy="47.8" r="1.6" fill="#fff" stroke="none"/></g></g>
+      <path class="hn-mouth" d="M46 60q4 4 8 0" fill="none" stroke-width="2"/>
+      <path class="hn-sweat" d="M74 32c2.6 3.6 3.6 5.4 3.6 7a3.6 3.6 0 0 1-7.2 0c0-1.6 1-3.4 3.6-7z" fill="#bfe6ff" stroke-width="1.2" opacity="0"/>
+    </g>
   </g>
-  <g class="hn-fx" fill="#ffc94d" opacity="0"><path d="M14 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M88 22l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M90 60l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>
-  <text class="hn-z" x="74" y="26" font-size="13" font-weight="700" fill="#5aa9f0" opacity="0" font-family="system-ui,sans-serif">z</text>
+  <g class="hn-fx" fill="#ffc94d" stroke="${INK}" stroke-width="1" opacity="0"><path d="M12 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M88 18l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M90 58l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>
+  <text class="hn-z" x="76" y="20" font-size="13" font-weight="800" fill="#4b97de" opacity="0" font-family="system-ui,sans-serif">z</text>
 </svg>`;
-  const MOUTH={idle:'M44 71q6 6 12 0',happy:'M42 69q8 11 16 0z',sad:'M44 74q6 -5 12 0',cheer:'M41 68q9 13 18 0z',sleep:'M46 72q4 2 8 0',surprise:'M47 71a3 3 0 1 0 6 0a3 3 0 1 0 -6 0'};
+  const MOUTH={idle:'M46 60q4 4 8 0',happy:'M44.5 58.5q5.5 8 11 0z',sad:'M46 63q4 -4 8 0',cheer:'M43.5 58q6.5 10 13 0z',sleep:'M47 61q3 1.6 6 0',surprise:'M47.6 61a2.4 2.6 0 1 0 4.8 0a2.4 2.6 0 1 0 -4.8 0'};
 
   function start(aiBtn){
     if(document.querySelector('.hn'))return;
@@ -69,12 +80,12 @@ html.hn-on .hlai-btn{display:none!important}
     const bub=document.createElement('div');bub.className='hn-bub';bub.setAttribute('role','status');bub.setAttribute('aria-live','polite');
     document.body.append(el,bub);document.documentElement.classList.add('hn-on');
     const q=s=>el.querySelector(s),root=q('.hn-root'),tuft=q('.hn-tuft'),eyes=[...el.querySelectorAll('.hn-eye')],pupils=[...el.querySelectorAll('.hn-pupil')],
-      glints=[...el.querySelectorAll('.hn-glint')],mouth=q('.hn-mouth'),sweat=q('.hn-sweat'),fx=q('.hn-fx'),zz=q('.hn-z'),shadow=q('.hn-shadow'),cheeks=q('.hn-cheeks');
+      head=q('.hn-head'),arms=[...el.querySelectorAll('.hn-arm')],mouth=q('.hn-mouth'),sweat=q('.hn-sweat'),fx=q('.hn-fx'),zz=q('.hn-z'),shadow=q('.hn-shadow'),cheeks=q('.hn-cheeks');
     const label=()=>{el.setAttribute('aria-label',t().open);el.title=t().name;};label();
 
     /* the springs */
     const S={sx:new Spring(1,260,14),sy:new Spring(1,260,14),rot:new Spring(0,120,12),px:new Spring(0,140,16),py:new Spring(0,140,16),
-      lid:new Spring(1,900,48),tuft:new Spring(0,70,5),dx:new Spring(0,90,11),dy:new Spring(0,90,11)};
+      lid:new Spring(1,900,48),tuft:new Spring(0,70,5),head:new Spring(0,110,9),armL:new Spring(8,120,9),armR:new Spring(-8,120,9),dx:new Spring(0,90,11),dy:new Spring(0,90,11)};
     let y=0,vy=0,mood='idle',moodUntil=0,lastInput=performance.now(),nextBlink=performance.now()+2500,nextIdle=performance.now()+7000,running=false,still=reduce();
     let pointer=null,drag=null,last=performance.now(),t0=performance.now(),open=false;
 
@@ -100,12 +111,18 @@ html.hn-on .hlai-btn{display:none!important}
       if(now>nextBlink&&mood!=='sleep'){S.lid.target=0.08;setTimeout(()=>{S.lid.target=mood==='sleep'?0.08:1;},110);nextBlink=now+2200+Math.random()*4200;}
       if(mood==='sleep')S.lid.target=0.08;
       const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*0.5;
-      if(pointer&&mood!=='sleep'){const ax=pointer.x-cx,ay=pointer.y-cy,d=Math.hypot(ax,ay)||1,m=Math.min(1,d/220);S.px.target=ax/d*2.6*m;S.py.target=ay/d*2.6*m;S.rot.target=Math.max(-7,Math.min(7,ax/60));}
-      else{S.px.target=0;S.py.target=mood==='sad'?1.6:0;S.rot.target=mood==='sleep'?-6:0;}
+      if(pointer&&mood!=='sleep'){const ax=pointer.x-cx,ay=pointer.y-cy,d=Math.hypot(ax,ay)||1,m=Math.min(1,d/220);S.px.target=ax/d*1.8*m;S.py.target=ay/d*1.6*m;S.rot.target=Math.max(-7,Math.min(7,ax/60));}
+      else{S.px.target=0;S.py.target=mood==='sad'?1.2:0;S.rot.target=mood==='sleep'?-6:0;}
       if(drag){S.rot.target=Math.max(-28,Math.min(28,drag.vx*0.05));}
       if(mood==='sad')S.rot.target+=Math.sin(now/60)*(now<moodUntil-900?4:0);
       /* the curl lags behind the body (secondary motion) */
-      S.tuft.target=-S.rot.x*0.9+vy*0.03-(drag?drag.vx*0.06:0);
+      S.tuft.target=-S.rot.x*0.9-S.head.x*1.2+vy*0.03-(drag?drag.vx*0.06:0);
+      /* the head lags the body a little, and tilts with the mood */
+      S.head.target=-S.rot.x*0.35+(mood==='sad'?-6:mood==='sleep'?9:mood==='surprise'?0:Math.sin((now-t0)/1700)*2);
+      /* the arms: a slow swing when idle, a wave when happy, both up to cheer or while flying, hanging when sad */
+      const sway=Math.sin((now-t0)/600)*5;let up=8+sway;
+      if(mood==='happy')up=120+Math.sin(now/90)*25;else if(mood==='cheer'||drag)up=150+Math.sin(now/70)*18;else if(mood==='sad'||mood==='sleep')up=2;else if(mood==='surprise')up=60;
+      S.armL.target=mood==='happy'?8+sway:up;S.armR.target=-up;
       /* idle life: now and then a look around or a small hop */
       if(!drag&&mood==='idle'&&now>nextIdle){if(Math.random()<0.5)hop(90);else{pointer=null;S.px.target=(Math.random()-0.5)*5;}nextIdle=now+6000+Math.random()*9000;}
       for(const s of Object.values(S))s.step(dt);
@@ -117,11 +134,14 @@ html.hn-on .hlai-btn{display:none!important}
     function render(now){
       const sx=still?1:S.sx.x,sy=still?1:S.sy.x,rot=still?0:S.rot.x,yy=still?0:y;
       root.setAttribute('transform',`translate(50 96) translate(0 ${yy.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-50 -96)`);
-      tuft.setAttribute('transform',`rotate(${(still?0:S.tuft.x).toFixed(2)} 50 26)`);
+      tuft.setAttribute('transform',`rotate(${(still?0:S.tuft.x).toFixed(2)} 50 21)`);
+      head.setAttribute('transform',`rotate(${(still?0:S.head.x).toFixed(2)} 50 72)`);
+      const aL=still?(mood==='cheer'?150:8):S.armL.x,aR=still?(mood==='cheer'||mood==='happy'?-130:-8):S.armR.x;
+      arms[0].setAttribute('transform',`rotate(${aL.toFixed(1)} 34.5 77)`);arms[1].setAttribute('transform',`rotate(${aR.toFixed(1)} 65.5 77)`);
       const lid=Math.max(0.06,still?(mood==='sleep'?0.08:1):S.lid.x),px=still?0:S.px.x,py=still?0:S.py.x;
       eyes.forEach((e,i)=>{const ex=+e.dataset.x,ey=+e.dataset.y;e.setAttribute('transform',`translate(${ex} ${ey}) scale(1 ${lid.toFixed(3)}) translate(${-ex} ${-ey})`);
-        pupils[i].setAttribute('transform',`translate(${px.toFixed(2)} ${py.toFixed(2)})`);glints[i].setAttribute('transform',`translate(${(px*0.6).toFixed(2)} ${(py*0.6).toFixed(2)})`);});
-      const lift=Math.min(1,-yy/60);shadow.setAttribute('rx',(26*(1-lift*0.4)).toFixed(1));shadow.setAttribute('opacity',(0.16*(1-lift*0.6)).toFixed(3));
+        pupils[i].setAttribute('transform',`translate(${px.toFixed(2)} ${py.toFixed(2)})`);});
+      const lift=Math.min(1,-yy/60);shadow.setAttribute('rx',(20*(1-lift*0.4)).toFixed(1));shadow.setAttribute('opacity',(0.16*(1-lift*0.6)).toFixed(3));
       if(mood==='sleep'&&!still){zz.setAttribute('transform',`translate(${Math.sin(now/700)*3} ${-((now/40)%18)})`);zz.setAttribute('opacity',String(1-((now/40)%18)/18));}
       if((mood==='happy'||mood==='cheer')&&!still)fx.setAttribute('transform',`rotate(${Math.sin(now/200)*6} 50 50)`);
       el.style.transform=drag?`translate(${drag.x}px,${drag.y}px)`:(S.dx.x||S.dy.x)&&!still?`translate(${S.dx.x.toFixed(1)}px,${S.dy.x.toFixed(1)}px)`:'';
