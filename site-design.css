@@ -1747,3 +1747,10 @@ body.hl-site .pp-home-card a{display:inline-flex;align-items:center;min-height:3
 body.hl-site .pp-ask{margin:var(--s3) 0}
 body.hl-site .pp-settings .pp-chips{margin:var(--s2) 0}
 @media(max-width:640px){body.hl-site .pp-sheet{align-items:flex-end;padding:0}body.hl-site .pp-card{border-radius:16px 16px 0 0;padding:var(--s4)}body.hl-site .pp-chips{grid-template-columns:1fr 1fr}}
+
+/* the byline under the name, as in the first design: small capitals in the sans face, never wider than the name */
+body.hl-site .mark .mk-t{display:inline-flex;flex-direction:column;line-height:1}
+body.hl-site .mark .mk-t em{margin-top:3px;font:600 8.5px/1 var(--sans);font-style:normal;letter-spacing:.14em;color:var(--muted)}
+@media(max-width:640px){body.hl-site .mark .mk-t em{font-size:8px;letter-spacing:.12em}
+  html.hlx-has-tabs #hlxTabs a{font-size:10px}}
+body.hl-site .set-nav .set-about{margin-top:var(--s3);opacity:.92}body.hl-site .set-nav .set-about .ds-row span{font-size:var(--t-sm)}

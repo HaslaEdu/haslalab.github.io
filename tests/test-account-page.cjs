@@ -30,7 +30,8 @@ test('the settings list every group once, show the chosen one, and keep the dang
   const groups=['profile','learning','login','privacy','plan','danger'];
   for(const lang of ['ko','en']){
     const none=await settings('',{lang});
-    assert.deepEqual([...none.d.querySelectorAll('.set-nav a')].map(a=>a.getAttribute('href')),groups.map(g=>'#/me/settings?section='+g),'one link per group, in order');
+    assert.deepEqual([...none.d.querySelectorAll('.set-nav ul:not(.set-about) a')].map(a=>a.getAttribute('href')),groups.map(g=>'#/me/settings?section='+g),'one link per group, in order');
+    assert.deepEqual([...none.d.querySelectorAll('.set-nav .set-about a')].map(a=>a.getAttribute('href').replace('#en','')),['#/about','#/support','terms.html','privacy.html'],'About and the policies sit under the groups');
     assert.equal(none.d.querySelectorAll('.set-group').length,1);assert.equal(none.d.querySelector('.set-group').dataset.group,'profile','no section: the profile group');
     assert.ok(!none.d.querySelector('.me-settings').classList.contains('has-section'),'a phone shows the list first');
     assert.equal(none.d.querySelector('.me-tabs [aria-current="page"]').getAttribute('href'),'#/me/settings');none.close();
@@ -48,7 +49,7 @@ test('the settings list every group once, show the chosen one, and keep the dang
   }
   assert.deepEqual(Object.fromEntries(seen),{arAv:['profile'],arNick:['profile'],cmLearning:['learning'],arIds:['login'],arSecurity:['login'],cmLogoutOthers:['login'],arLogout:['login'],
     arTrain:['privacy'],cmAiTrain:['privacy'],arLabMe:['plan'],cmDelAcc:['danger']},'each setting in exactly one group; deletion only in the danger zone');
-  const bad=await settings('dev');assert.equal(bad.d.querySelector('.set-group').dataset.group,'profile','members have no developer group');assert.equal(bad.d.querySelectorAll('.set-nav a').length,6);bad.close();
+  const bad=await settings('dev');assert.equal(bad.d.querySelector('.set-group').dataset.group,'profile','members have no developer group');assert.equal(bad.d.querySelectorAll('.set-nav ul:not(.set-about) a').length,6);bad.close();
   const admin=await settings('dev',{role:'admin'});assert.equal(admin.d.querySelector('.set-group').dataset.group,'dev');assert.ok(admin.d.querySelector('.set-group a[href="#/lab/model-test"]'));admin.close();
 });
 

@@ -171,7 +171,7 @@
     const nav = document.getElementById("nav"); if (!nav) return;
     let bar = document.getElementById("hlxTabs");
     if (!bar) { bar = document.createElement("div"); bar.id = "hlxTabs"; bar.setAttribute("role", "navigation"); document.body.append(bar); }
-    /* five places: Home, Practice, Learn, Olympiad and Me (index.html's sitePhoneMenu); search stays in the header as an icon.
+    /* six places: Home, Practice, Learn, Olympiad, Workshop and Me (index.html's sitePhoneMenu); search stays in the header as an icon.
        Without that list (an older cached page) the bar copies the top menu. */
     const menu = window.HL_SITE_MENU, items = menu && Array.isArray(menu.items) ? menu.items
       : [...nav.querySelectorAll("a")].map(a => ({ href: a.getAttribute("href"), label: a.textContent.trim(), on: a.classList.contains("on") }));

@@ -1218,7 +1218,9 @@ async function arSettings(root, alive, overview) {
     ${meHead(null, true)}
     ${meTabs("settings")}
     <div class="set-layout">
-      <div role="navigation" class="set-nav" aria-label="${M.menu}"><ul class="ds-list">${groups.map((g) => `<li><a class="ds-row${g === "danger" ? " set-danger" : ""}" href="#/me/settings?section=${g}"${g === sec ? ' aria-current="page"' : ""}><span class="ds-row-main"><b>${M.groups[g]}</b><small>${M.lines[g]}</small></span>${ME_ICON.next}</a></li>`).join("")}</ul></div>
+      <div role="navigation" class="set-nav" aria-label="${M.menu}"><ul class="ds-list">${groups.map((g) => `<li><a class="ds-row${g === "danger" ? " set-danger" : ""}" href="#/me/settings?section=${g}"${g === sec ? ' aria-current="page"' : ""}><span class="ds-row-main"><b>${M.groups[g]}</b><small>${M.lines[g]}</small></span>${ME_ICON.next}</a></li>`).join("")}</ul>
+        <ul class="ds-list set-about" aria-label="${lang === "en" ? "About HaslaLab" : "하슬라랩 정보"}">${[["#/about", lang === "en" ? "About HaslaLab" : "하슬라랩 소개"], ["#/support", lang === "en" ? "Support" : "후원과 참여"],
+          ["terms.html" + (lang === "en" ? "#en" : ""), lang === "en" ? "Terms" : "이용약관"], ["privacy.html" + (lang === "en" ? "#en" : ""), lang === "en" ? "Privacy" : "개인정보 처리방침"]].map(([h, l]) => `<li><a class="ds-row" href="${h}"><span class="ds-row-main"><span>${l}</span></span>${ME_ICON.next}</a></li>`).join("")}</ul></div>
       <section class="ds-card set-group${sec === "danger" ? " set-danger" : ""}" id="set-${sec}" data-group="${sec}" aria-labelledby="setH">
         <a class="set-back" href="#/me/settings">${ME_ICON.back}${M.back}</a>
         <h2 id="setH">${M.groups[sec]}</h2>${body[sec]()}</section>
