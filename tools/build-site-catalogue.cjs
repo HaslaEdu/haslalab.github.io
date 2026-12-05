@@ -155,6 +155,9 @@ let expectedHtml=html.replace(/<script src="site-catalogue\.js(?:\?[^"\n]*)?"><\
   .replace(/<script src="learn-path\.js(?:\?[^"\n]*)?"><\/script>/,'<script src="learn-path.js?v='+digest(read('learn-path.js'))+'"></script>');
 for(const file of ['paper-languages.js','examdur.js','rupho-archive.js','logo/variants.js','sim/result-comparison.js','ai-chat.js','site-ux.js','hpho.js','guides.js','hpho-proctor.js','hpho-phone.js','hpho-exam.js','learner-form.js','league-view.js','weekly-set.js','workshop-connectors.js','share-publish.js','workshop-share.js','workshop-class-storage.js','workshop-publish-source.js'])expectedHtml=expectedHtml.replace(new RegExp('<script src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"></script>'),'<script src="'+file+'?v='+digest(read(file))+'"></script>');
 expectedHtml=expectedHtml.replace(/<script src="monthly-figures\.js(?:\?[^"\n]*)?"><\/script>/,'<script src="monthly-figures.js?v='+digest(read('monthly-figures.js'))+'"></script>');
+/* the admin sky beta (#/learn/sky) loads sky/*.js, sky.css and its data by one version stamp */
+{const skyFiles=['sky/sky-engine.js','sky/sky-catalog.js','sky/sky-exam.js','sky/sky-view.js','sky/sky-app.js','sky/sky.css','sky/data/stars.json','sky/data/dso.json','sky/data/constellations.json','sky/items/seed.json'];
+  expectedHtml=expectedHtml.replace(/const SKY_VERSION="[a-f0-9]{12}";/,'const SKY_VERSION="'+digest(skyFiles.map(read).join('\n'))+'";');}
 let examHtml=read('sim/exam.html');
 for(const file of ['result-comparison.js','exam-network.js','xlsx-lite.js'])examHtml=examHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read('sim/'+file))+'"');
 outputs.set('sim/exam.html',examHtml);

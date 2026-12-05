@@ -82,17 +82,75 @@ function candidates(cat,{maxStarMag=3.5,includeSunMoon=false,messier=true,dsoMax
   if(messier)for(const o of cat.dso)if(/^M\d/.test(o.id)&&(o.mag==null||o.mag<=dsoMaxMag))out.push({kind:'dso',id:o.id});
   return out;
 }
-/* nearest catalogue object to a horizon direction among candidates, within maxDeg */
-function nearest(cat,obs,enu,{maxDeg=3,pool}={}){
+/* Every object the editor or the free view may snap to: all catalogue stars with a HIP number to maxStarMag
+   (companions of a brighter named star left out), the Sun, Moon and planets, and every deep-sky object. */
+function snapPool(cat,{maxStarMag=6.5}={}){
+  const out=[];
+  for(let i=0;i<cat.n;i++)if(cat.hip[i]&&cat.mag[i]<=maxStarMag&&!cat.companion[i])out.push({kind:'star',id:'HIP'+cat.hip[i]});
+  for(const p of E.BODIES)out.push({kind:'planet',id:p});
+  for(const o of cat.dso)out.push({kind:'dso',id:o.id});
+  return out;
+}
+/* How well known an object is: 0 = Sun, Moon, planets, stars with a Korean name, Messier objects and deep-sky
+   objects with a common name; 1 = other stars with a proper name and other deep-sky objects; 2 = stars known only by a
+   Bayer/Flamsteed designation or HIP number. */
+function tier(cat,target){
+  const t=resolve(cat,target);if(!t)return 3;
+  if(t.kind==='planet')return 0;
+  if(t.kind==='dso'){const o=cat.dsoById.get(t.id);return(/^M\d/.test(o.id)||DSO_KO[o.id]||DSO_KO[o.ngc]||o.common)?0:1;}
+  const p=cat.name[t.index];
+  return p?(STAR_KO[p]?0:1):2;
+}
+/* Bayer/Flamsteed designation of a star (or its HIP number), '' for anything else */
+function designation(cat,target){
+  const t=resolve(cat,target);if(!t||t.kind!=='star')return'';
+  return bayerLabel(cat,t.index)||('HIP '+cat.hip[t.index]);
+}
+/* Nearest catalogue object to a horizon direction, within maxDeg. With prefer:'named' (the default) a well-known
+   object anywhere inside the radius beats a less-known one (see tier); within a tier a faint star loses to a bright
+   one at a similar distance. prefer:'closest' ranks by that distance score alone. */
+function nearest(cat,obs,enu,{maxDeg=3,pool,prefer='named'}={}){
   let best=null;
   for(const c of pool||candidates(cat,{maxStarMag:6.5,includeSunMoon:true})){
     const p=place(cat,obs,c);if(!p)continue;
-    const d=E.sepVec(enu,p.enu);
-    /* a faint star loses to a bright one at a similar distance */
-    const score=d+Math.max(0,(p.mag??0))*0.05;
-    if(d<=maxDeg&&(!best||score<best.score))best={target:{kind:c.kind,id:c.id},sep:d,score,place:p};
+    const d=E.sepVec(enu,p.enu);if(d>maxDeg)continue;
+    const score=d+Math.max(0,(p.mag??0))*0.05,rank=prefer==='named'?tier(cat,c):0;
+    if(!best||rank<best.tier||(rank===best.tier&&score<best.score))best={target:{kind:c.kind,id:c.id},sep:d,score,tier:rank,place:p};
   }
   return best;
 }
-return{GREEK,CON_KO,STAR_KO,BODY_NAMES,DSO_KO,load,starName,bayerLabel,dsoName,bodyName,typeName,conName,resolve,label,place,candidates,nearest};
+
+/* Korean particles chosen by whether the word ends in a final consonant (batchim): josa('베텔게우스','을/를') → '를'.
+   Pairs: 을/를, 이/가, 은/는, 과/와, 으로/로 (ㄹ counts as no batchim for 으로/로). A trailing "(...)" is ignored;
+   digits, Latin letters and Greek letters are read the Korean way (M42 → 사십이, M31 → 삼십일, Vega → 베가). */
+const DIGIT_BATCHIM=[1,8,0,1,0,0,1,8,8,0];       /* 영 일 이 삼 사 오 육 칠 팔 구: 0 = none, 8 = ㄹ, 1 = other */
+const LETTER_BATCHIM={L:8,M:1,N:1,R:8};         /* 엘 엠 엔 알; every other letter name ends in a vowel */
+const GREEK_BATCHIM={'ε':1,'ο':1,'υ':1};          /* 엡실론 오미크론 입실론 */
+function finalSound(word){
+  let w=String(word??'').replace(/<[^>]*>/g,'').trim();
+  for(let k=0;k<4;k++)w=w.replace(/\s*[\(\[（][^\)\]）]*[\)\]）]\s*$/,'').replace(/[\s.,!?'"’”·:;-]+$/,'');
+  const ch=w.slice(-1);if(!ch)return 0;
+  const code=ch.charCodeAt(0);
+  if(code>=0xAC00&&code<=0xD7A3){const j=(code-0xAC00)%28;return j===0?0:j===8?8:1;}
+  let sub=code>=0x2080&&code<=0x2089?code-0x2080:-1;
+  if(/[0-9]/.test(ch)||sub>=0){
+    const digits=(w.match(/[0-9]+$/)||[''])[0];
+    if(sub<0&&/^0+$/.test(digits)===false&&/0$/.test(digits))return 1;  /* 십 백 천 만 */
+    return DIGIT_BATCHIM[sub>=0?sub:+ch];
+  }
+  if(GREEK_BATCHIM[ch]!=null)return GREEK_BATCHIM[ch];
+  if(/[A-Za-z]/.test(ch)){
+    const token=(w.match(/[A-Za-z]+$/)||[''])[0];
+    if(token===token.toUpperCase())return LETTER_BATCHIM[ch]||0;   /* an abbreviation is read letter by letter */
+    if(/ng$/i.test(token))return 1;
+    return/[mn]$/i.test(token)?1:/l$/i.test(token)?8:0;
+  }
+  return 0;
+}
+function josa(word,pair){
+  const [a,b]=String(pair).split('/'),f=finalSound(word);
+  if(a==='으로')return f===1?'으로':'로';
+  return f?a:b;
+}
+return{GREEK,CON_KO,STAR_KO,BODY_NAMES,DSO_KO,load,starName,bayerLabel,designation,dsoName,bodyName,typeName,conName,resolve,label,place,candidates,snapPool,tier,nearest,josa};
 });
