@@ -23,7 +23,7 @@
       goSchool:'학교 공부 · 내신',goExam:'입시 시험',goOly:'물리 올림피아드',goCurious:'그냥 물리가 좋아서',oly0:'처음 준비합니다',oly1:'1차(예선) 시험을 쳐 봤습니다',oly2:'본선 이상 진출했습니다',
       perDay:'문제',tabLeague:'리그',goalTitle:'하루 목표',goalToday:'오늘',goalSave:'저장',goalSaved:'저장했습니다.',goalFailed:'저장하지 못했습니다. 다시 해 보세요.',goalMember:'계정에 저장됩니다. 오늘 목표는 오늘 첫 문제를 맞힐 때 정해지고, 바꾼 목표는 다음 날부터 셉니다.',goalGuest:'이 기기에만 저장됩니다. 로그인하면 목표를 채운 날 보너스 리그 XP를 받습니다.',goalMet:'목표 달성',goalMetGuest:'로그인하면 +{n} XP를 받습니다',goalTomorrow:'내일부터 {n}문제',goalNext:'다음',goalOpen:'하루 목표 바꾸기',goalLeft:'{n}문제 남음',lfAsk:'나라와 하루 목표를 정해 주세요',lfAskSub:'한 번만 묻습니다. 기본 시험과 하루 목표에 쓰이고, 설정에서 바꿀 수 있습니다.',lfSave:'저장',lfLater:'나중에',lfPick:'나라와 하루 목표를 골라 주세요.',lfFailed:'저장하지 못했습니다. 다시 시도해 주세요.',leagueFailed:'리그를 불러오지 못했습니다.',back:'이전',obDone:'시작 단계',obNext:'모든 단원이 이 단계에서 시작하고, 첫 문제는 위 시험에서 나옵니다. 12문제 수준 찾기로 더 정확하게 맞출 수 있습니다.',
       editProfile:'학습 설정',myExams:'내 시험',otherExams:'다른 시험 보기',dailyGoal:'오늘 목표',
-      tabClass:'학급',classIntro:'선생님이 알려 준 6자리 코드로 학급에 들어가면 과제가 여기에 나옵니다. 선생님은 학급을 만들어 AP · JEE 문제를 과제로 내고, 학생별 단원 실력과 과제 진행을 볼 수 있습니다.',myAssignments:'내 과제',noAssignments:'아직 과제가 없습니다.',classCode:'학급 코드',join:'참여',leave:'나가기',leaveConfirm:'이 학급에서 나갈까요?',teach:'가르치기',students:'명',className:'학급 이름',newClass:'학급 만들기',classFree:'무료: 학급 1개, 학생 30명까지. 학생은 이 학급의 학습 기록만 공유합니다.',due:'마감',shareCode:'학생에게 학급 코드를 알려 주세요. 학생이 문제 풀기의 "학급" 탭에서 코드를 입력하면 참여합니다.',student:'학생',answered:'푼 문제',lastActive:'최근 학습',remove:'내보내기',removeConfirm:'이 학생을 학급에서 내보낼까요?',noStudents:'아직 학생이 없습니다.',newAssignment:'과제 내기',allOf:'전체',assign:'과제 내기',closeClass:'학급 닫기',closeConfirm:'학급을 닫을까요? 학생들은 더 이상 과제를 볼 수 없습니다.',
+      tabClass:'학급',clLink:'참여 링크',clLinkHelp:'학생이 이 링크나 QR 코드를 열고 로그인하면 버튼 하나로 학급에 들어옵니다.',clCopy:'링크 복사',clCopied:'링크를 복사했습니다.',clQrShow:'QR 크게 보기',clQrHide:'QR 작게',clQrAlt:'학급 참여 QR 코드',clAssignLinks:'과제 링크',clCopyA:'링크 복사',clCopiedA:'과제 링크를 복사했습니다. 학생이 열면 바로 이 과제가 열립니다.',classIntro:'선생님이 알려 준 6자리 코드로 학급에 들어가면 과제가 여기에 나옵니다. 선생님은 학급을 만들어 AP · JEE 문제를 과제로 내고, 학생별 단원 실력과 과제 진행을 볼 수 있습니다.',myAssignments:'내 과제',noAssignments:'아직 과제가 없습니다.',classCode:'학급 코드',join:'참여',leave:'나가기',leaveConfirm:'이 학급에서 나갈까요?',teach:'가르치기',students:'명',className:'학급 이름',newClass:'학급 만들기',classFree:'무료: 학급 1개, 학생 30명까지. 학생은 이 학급의 학습 기록만 공유합니다.',due:'마감',shareCode:'학생에게 학급 코드를 알려 주세요. 학생이 문제 풀기의 "학급" 탭에서 코드를 입력하면 참여합니다.',student:'학생',answered:'푼 문제',lastActive:'최근 학습',remove:'내보내기',removeConfirm:'이 학생을 학급에서 내보낼까요?',noStudents:'아직 학생이 없습니다.',newAssignment:'과제 내기',allOf:'전체',assign:'과제 내기',closeClass:'학급 닫기',closeConfirm:'학급을 닫을까요? 학생들은 더 이상 과제를 볼 수 없습니다.',
       cl_bad_name:'학급 이름을 입력하세요.',cl_class_limit:'무료로는 학급을 1개까지 만들 수 있습니다.',cl_bad_code:'코드는 6자리입니다.',cl_class_not_found:'그 코드의 학급이 없습니다.',cl_own_class:'내가 만든 학급입니다.',cl_class_full:'학급 정원이 찼습니다.',cl_bad_items:'문제를 고르세요.',cl_bad_due:'마감일을 확인하세요.',cl_rate_limited:'잠시 뒤에 다시 시도하세요.',
       tabTracks:'시험별',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
@@ -82,7 +82,7 @@
       goSchool:'School physics',goExam:'An entrance or AP exam',goOly:'Physics olympiad',goCurious:'Just curious',oly0:'Starting out',oly1:'I have sat a first round',oly2:'I have reached a national final or beyond',
       perDay:'problems',tabLeague:'League',goalTitle:'Daily goal',goalToday:'Today',goalSave:'Save',goalSaved:'Saved.',goalFailed:'Could not save. Please try again.',goalMember:'Saved to your account. Today’s goal is fixed by your first right answer of the day; a new goal counts from the next day.',goalGuest:'Saved on this device only. Sign in to get bonus league XP on the days you reach it.',goalMet:'Goal reached',goalMetGuest:'Sign in to get +{n} XP',goalTomorrow:'{n} from tomorrow',goalNext:'Next',goalOpen:'Change your daily goal',goalLeft:'{n} to go',lfAsk:'Set your country and daily goal',lfAskSub:'Asked once. They set your default exams and daily goal, and you can change them in Settings.',lfSave:'Save',lfLater:'Later',lfPick:'Choose a country and a daily goal.',lfFailed:'Could not save. Please try again.',leagueFailed:'Could not load the league.',back:'Back',obDone:'Your starting step',obNext:'Every unit starts at this step and your first problems come from the exams above. A 12-problem level check can tune it further.',
       editProfile:'Settings',myExams:'Your exams',otherExams:'Other exams',dailyGoal:'today',
-      tabClass:'Class',classIntro:'Join your teacher’s class with its six-letter code and your assignments appear here. Teachers can make a class, set AP and JEE problems as assignments, and see each student’s units and progress.',myAssignments:'My assignments',noAssignments:'No assignments yet.',classCode:'Class code',join:'Join',leave:'Leave',leaveConfirm:'Leave this class?',teach:'Teach',students:'students',className:'Class name',newClass:'Make a class',classFree:'Free: one class of up to 30 students. Students share only their Learn practice with the class.',due:'due',shareCode:'Give your students the class code. They enter it in the Class tab of Practice to join.',student:'Student',answered:'Answered',lastActive:'Last active',remove:'Remove',removeConfirm:'Remove this student from the class?',noStudents:'No students yet.',newAssignment:'Set an assignment',allOf:'All',assign:'Assign',closeClass:'Close class',closeConfirm:'Close this class? Students will no longer see its assignments.',
+      tabClass:'Class',clLink:'Join link',clLinkHelp:'Students open this link or scan the QR code, sign in, and join with one button.',clCopy:'Copy link',clCopied:'Link copied.',clQrShow:'Show QR large',clQrHide:'Smaller QR',clQrAlt:'QR code to join the class',clAssignLinks:'Assignment links',clCopyA:'Copy link',clCopiedA:'Assignment link copied. It opens this assignment directly.',classIntro:'Join your teacher’s class with its six-letter code and your assignments appear here. Teachers can make a class, set AP and JEE problems as assignments, and see each student’s units and progress.',myAssignments:'My assignments',noAssignments:'No assignments yet.',classCode:'Class code',join:'Join',leave:'Leave',leaveConfirm:'Leave this class?',teach:'Teach',students:'students',className:'Class name',newClass:'Make a class',classFree:'Free: one class of up to 30 students. Students share only their Learn practice with the class.',due:'due',shareCode:'Give your students the class code. They enter it in the Class tab of Practice to join.',student:'Student',answered:'Answered',lastActive:'Last active',remove:'Remove',removeConfirm:'Remove this student from the class?',noStudents:'No students yet.',newAssignment:'Set an assignment',allOf:'All',assign:'Assign',closeClass:'Close class',closeConfirm:'Close this class? Students will no longer see its assignments.',
       cl_bad_name:'Enter a class name.',cl_class_limit:'A free account can have one class.',cl_bad_code:'A code has six letters.',cl_class_not_found:'No class has that code.',cl_own_class:'That is your own class.',cl_class_full:'This class is full.',cl_bad_items:'Pick problems.',cl_bad_due:'Check the due date.',cl_rate_limited:'Try again in a moment.',
       tabTracks:'By exam',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
@@ -523,6 +523,9 @@
     $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+'①②③④⑤'[item.a-1]}${note}</p>`;
     ready(ok);$('skip').hidden=true;$('next').focus();reportHeight();
   }
+  /* share cards (share-card.js): only the numbers of a result and a title; the nickname only if the learner ticks it.
+     Inside the site the dialog opens on the page around this frame */
+  const shareBtn=(kind,input)=>window.HL_SHARE?HL_SHARE.button(kind,input,state.lang,'mini'):'';
   function summary(){
     const s=state.session;
     if(s.diag){diagSummary(s);return;}
@@ -530,7 +533,7 @@
     const times=s.times||[],avg=k=>times.reduce((a,x)=>a+x[k],0)/Math.max(1,times.length);
     $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('done')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('result')} · +${s.xp} XP · ${s.mode==='bank'?'★'.repeat(s.stars):s.fixed?esc(s.label||tr('tabToday')):tr('step')+' '+s.level+' · '+tr(LEVELS[levelOf(s.level)])}${s.skipped?` · ${s.skipped} ${tr('skipped')}`:''} · 🔥 ${streak()}${tr('streak')}</p>
       ${times.length?`<p class="pacesum">${tr('avgTime')} <b class="${avg('t')>avg('sug')?'over':''}">${H.clock(avg('t'))}</b> · ${tr('vsSuggested')} ${H.clock(avg('sug'))}</p>`:''}
-      <div class="actions"><button type="button" class="primary" id="again">${tr('again')}</button><button type="button" id="units">${tr('units')}</button></div></div>`;
+      <div class="actions"><button type="button" class="primary" id="again">${tr('again')}</button><button type="button" id="units">${tr('units')}</button>${s.n>0?shareBtn('daily',{right:s.right,n:s.n,streak:streak(),xp:s.xp,title:s.label||(P.SUBTOPICS.has(s.unit)?unitName(s.unit):tr('tabToday')),route:'#/learn/practice'}):''}</div></div>`;
     if(s.unit==='today'&&document.documentElement.classList.contains('play')){$('again').onclick=playHome;$('units').onclick=todayHome;$('again').textContent=tr('moreProblems');reportHeight();return;}
     if(s.custom){$('again').onclick=s.again;$('units').onclick=s.back;$('units').textContent=s.backLabel||(s.back===customHome?tr('tabCustom'):tr('tabReview'));reportHeight();return;}
     if(s.assignment){$('again').onclick=classHome;$('units').onclick=classHome;$('again').textContent=tr('tabClass');reportHeight();return;}
@@ -793,7 +796,7 @@
         ${notes.length?`<p class="src dnote" id="dNote">${tr('dLoosened')}: ${notes.map(n=>tr('dL_'+n)).join(', ')}</p>`:''}
         <p class="src">${Object.entries(counts).map(([k,n])=>`${why[k]} ${n}`).join(' · ')}${weakUnits.length?` · ${tr('focus')}: ${weakUnits.map(u=>esc(unitPlace(u))).join(', ')}`:''}</p>
         <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span> ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(L.word)} · ${L.pct}%</small></li>`;}).join('')}</ol>
-        <div class="actions"><button type="button" class="primary" id="startToday"${chosen.length?'':' disabled'}>${tr('startToday')}</button></div>
+        <div class="actions"><button type="button" class="primary" id="startToday"${chosen.length?'':' disabled'}>${tr('startToday')}</button>${window.HL_SHARE?HL_SHARE.embedButton('daily',state.lang,'mini'):''}</div>
       </section>
       <div class="areas suggest">
         <button type="button" class="area unit" id="sugBank"><span class="name"><b>${tr('tabBank')}</b><small>${esc(state.lang==='ko'?field[1]:tx(field[2]))} · ${'★'.repeat(fieldStars)}</small></span><span>→</span></button>
@@ -1222,7 +1225,7 @@
     const byClass=new Map(d.joined.map(c=>[c.id,c]));
     $('app').innerHTML=`<p class="pick">${tr('classIntro')}</p><div class="areas">
       <section class="area"><h2>${tr('myAssignments')}</h2>
-        <p><a class="btnlink" href="/#/workshop/storage" target="_top">${lang==="ko"?"보관함에서 공유 받은 자료와 과제":"Shared materials and assignments in Storage"}</a></p>
+        <p><a class="btnlink" href="/#/workshop/storage" target="_top">${state.lang==="ko"?"보관함에서 공유 받은 자료와 과제":"Shared materials and assignments in Storage"}</a></p>
         ${d.assignments.length?d.assignments.map(a=>`<button type="button" class="unit" data-assign="${a.id}"><span class="name"><b>${esc(a.title)}</b><small>${esc(byClass.get(a.class_id)?.name||'')} · ${a.done}/${a.items.length}${a.due_at?' · '+tr('due')+' '+day(a.due_at):''}</small></span><span class="bar"><i style="width:${Math.round(100*a.done/Math.max(1,a.items.length))}%"></i></span></button>`).join(''):`<p class="src">${tr('noAssignments')}</p>`}
         <form id="joinf" class="numrow"><input id="joincode" maxlength="6" autocomplete="off" placeholder="${tr('classCode')}" aria-label="${tr('classCode')}"><button type="submit" class="primary">${tr('join')}</button><span class="numerr" id="joinerr"></span></form>
         ${d.joined.length?`<p class="src">${d.joined.map(c=>`${esc(c.name)}${c.teacher?' · '+esc(c.teacher):''} <a href="#" data-leave="${c.id}">${tr('leave')}</a>`).join('<br>')}</p>`:''}
@@ -1238,6 +1241,22 @@
     $('app').querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>classView(Number(b.dataset.class)));
     $('app').querySelectorAll('[data-assign]').forEach(b=>b.onclick=()=>{const a=d.assignments.find(x=>x.id===Number(b.dataset.assign));assignmentStart(a);});
     reportHeight();
+    /* an assignment's own link (#/join/CODE?a=ID): straight into it, once */
+    const wanted=Number(params.get('assignment'));
+    if(wanted&&!state.assignmentOpened){state.assignmentOpened=true;const a=d.assignments.find(x=>x.id===wanted);if(a)assignmentStart(a);}
+  }
+  /* the class's join link and QR code (growth.js opens it: sign in, then one button), and each assignment's link */
+  const joinLink=(code,a)=>'https://haslalab.org/go/join.html?c='+encodeURIComponent(code)+(a?'&a='+a:'');
+  async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+    try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok;}catch(e){return false;}}
+  function loadQr(){
+    if(typeof window.qrcode==='function')return Promise.resolve();
+    return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/qrcode/qrcode.js';sc.onload=()=>typeof window.qrcode==='function'?ok():no();sc.onerror=no;document.head.append(sc);});
+  }
+  async function paintJoinQr(box,url){
+    try{await loadQr();if(!box.isConnected)return;const q=window.qrcode(0,'M');q.addData(url);q.make();
+      box.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true}).replace('<svg ','<svg role="img" aria-label="'+esc(tr('clQrAlt'))+'" ');reportHeight();}
+    catch(e){box.remove();reportHeight();}
   }
   async function assignmentStart(a){
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
@@ -1253,15 +1272,24 @@
     let c,tracks;try{[c,tracks]=await Promise.all([classApi('/'+id),loadTracks()]);}catch(e){failed(()=>classView(id));return;}
     $('app').innerHTML=`<div class="session"><div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(c.name)}</span><span class="lvl">${tr('classCode')} ${esc(c.code)}</span></div>
       <p class="src">${tr('shareCode')}</p>
+      <div class="cljoin"><div class="cljoinqr" id="clQr" aria-hidden="false"></div><div class="cljoinbody"><b>${tr('clLink')}</b><p class="src">${tr('clLinkHelp')}</p>
+        <div class="numrow"><input id="clLinkIn" readonly value="${esc(joinLink(c.code))}" aria-label="${tr('clLink')}"><button type="button" id="clCopy">${tr('clCopy')}</button><button type="button" id="clQrBig">${tr('clQrShow')}</button></div><span class="src" id="clMsg" role="status"></span></div></div>
       <div class="skills"><table><thead><tr><th>${tr('student')}</th><th>${tr('answered')}</th><th>${tr('lastActive')}</th>${c.assignments.map(a=>`<th>${esc(a.title)}</th>`).join('')}<th></th></tr></thead><tbody>
       ${c.members.map(m=>`<tr><td>${esc(m.nickname||'#'+m.id)}<br><small>${m.units.sort((x,y)=>x.rating-y.rating).slice(0,2).map(u=>esc(unitName(u.unit))+' '+tr(LEVELS[levelOf(ratingStep(u.rating))])).join(' · ')}</small></td><td>${m.answered}</td><td>${day(m.lastAt)}</td>${c.assignments.map(a=>`<td>${m.assignments[a.id]||0}/${a.items.length}</td>`).join('')}<td><a href="#" data-remove="${m.id}">${tr('remove')}</a></td></tr>`).join('')||`<tr><td colspan="${4+c.assignments.length}">${tr('noStudents')}</td></tr>`}
       </tbody></table></div>
+      ${c.assignments.length?`<h3>${tr('clAssignLinks')}</h3><ul class="clalinks">${c.assignments.map(a=>`<li><span>${esc(a.title)}${a.due_at?' · '+tr('due')+' '+day(a.due_at):''}</span> <button type="button" class="mini" data-alink="${a.id}">${tr('clCopyA')}</button></li>`).join('')}</ul>`:''}
       <h3>${tr('newAssignment')}</h3>
       <form id="assignf" class="numrow"><select id="asTrack">${tracks.map(t=>`<optgroup label="${esc(nameOf(t.name))}">${t.syl.map(u=>`<option value="${t.key}|${u.key}">${esc(nameOf(t.name))} · ${esc(nameOf(u.name))}</option>`).join('')}</optgroup>`).join('')}</select>
         <select id="asN"><option value="5">5</option><option value="10" selected>10</option><option value="0">${tr('allOf')}</option></select>
         <input id="asDue" type="date" aria-label="${tr('due')}"><button type="submit" class="primary">${tr('assign')}</button><span class="numerr" id="aserr"></span></form>
       <div class="actions"><button type="button" id="closeClass">${tr('closeClass')}</button></div></div>`;
     $('quit').onclick=classHome;
+    const say=t=>{$('clMsg').textContent=t;};
+    $('clCopy').onclick=async()=>say((await copyText(joinLink(c.code)))?tr('clCopied'):joinLink(c.code));
+    $('clLinkIn').onfocus=e=>e.target.select();
+    $('clQrBig').onclick=()=>{const q=$('clQr');q.classList.toggle('big');$('clQrBig').textContent=tr(q.classList.contains('big')?'clQrHide':'clQrShow');reportHeight();};
+    $('app').querySelectorAll('[data-alink]').forEach(b=>b.onclick=async()=>{const u=joinLink(c.code,Number(b.dataset.alink));say((await copyText(u))?tr('clCopiedA'):u);});
+    paintJoinQr($('clQr'),joinLink(c.code));
     $('assignf').onsubmit=async e=>{
       e.preventDefault();const [tk,syl]=$('asTrack').value.split('|'),n=Number($('asN').value);
       try{const t=tracks.find(x=>x.key===tk),items=(await trackItems(tk)).filter(i=>i.syl===syl).sort((a,b)=>a.s-b.s);
@@ -1934,7 +1962,8 @@
     save();paintStats();
     const last=$('lastgr');if(last)last.outerHTML=lastGradedHtml(item.id);
     const v=H.gradeView(j),mv=H.moveOn(band),gi=ctx.gradeItem?.()||{};
-    $('wResult').innerHTML=resultHtml(v,{band,fraction,gain,note,rateLine,was,mv,daily:isDaily(s),hint:!!ctx.hint,left:j.left,conf:j.confidence,attempt:j.attempt_id,model:{sol:gi.sol||'',answer:gi.answer||''}});
+    const share={title:titleOf(item)||(ctx.unit&&P.SUBTOPICS.has(ctx.unit)?unitName(ctx.unit):''),...(/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(item.id||'')?{route:'#/learn/practice?item='+item.id}:{})};
+    $('wResult').innerHTML=resultHtml(v,{band,fraction,gain,note,rateLine,was,mv,daily:isDaily(s),hint:!!ctx.hint,left:j.left,conf:j.confidence,attempt:j.attempt_id,model:{sol:gi.sol||'',answer:gi.answer||''},share});
     typeset($('wResult'));
     wireResult(v);revealScore(v,band);
     /* graded: the editor folds away; "fix and resubmit" opens it again with the same work */
@@ -1985,7 +2014,7 @@
         ${o.was?'':`<p class="wnote">${tr(o.band==='pass'?'wPassNote':o.band==='partial'?'wPartialNote':o.hint?'wRetryNote':'wRetryPlain')}${o.note?' · <b>'+o.note+'</b>':''}</p>`}</div></div>
       ${o.rateLine}${crits}${fb}${work}
       <div class="wgo" id="wGo">${o.mv.retry&&!o.was?`<button type="button" class="primary big" id="wAgain">${tr('wRetry')}</button>${o.daily?'':`<button type="button" class="big2" id="wOn">${tr('wMoveOn')} →</button>`}`:''}</div>
-      <p class="wedit"><button type="button" class="linkbtn" id="wEdit">✎ ${tr('wResend')}</button></p>
+      <p class="wedit"><button type="button" class="linkbtn" id="wEdit">✎ ${tr('wResend')}</button>${o.share?' '+shareBtn('graded',{score:v.score,max:v.max,band:o.band,...o.share}):''}</p>
       <p class="src wfoot">${Number.isFinite(o.left)?`${tr('wLeft')} <b>${o.left}</b> · `:''}${tr('wAiNote')}</p>
       ${Number.isInteger(o.attempt)?`<div class="appeal" id="wAppeal">${appealHtml(o.attempt)}</div>`:''}</div>`;
   }
@@ -2316,6 +2345,7 @@
     if(state.mode!=='league'||state.session)return;
     if(data.today){state.today=data.today;state.todayAt=today();paintStats();}
     $('app').innerHTML=V.meHtml(data,state.lang,{rankingHref:'/#/ranking',settingsHref:SETTINGS_HREF,avatarSrc:k=>API+'/api/avatar/'+k});
+    if(data.joined&&window.HL_SHARE)$('app').querySelector('.lg-acts')?.insertAdjacentHTML('beforeend',shareBtn('league',{tier:V.tierName(data.tier,state.lang),rank:data.rank||0,xp:Number(data.xp)||0,rebirths:data.rebirths||0,title:state.lang==='ko'?'이번 주 리그':'This week’s league',route:'#/ranking'}));
     reportHeight();
   }
   /* a member from before the sign-up questions, on the practice page opened on its own (inside the site, the page

@@ -23,7 +23,8 @@
 import { generate } from './ai-assistant.js';
 import { visionJSON, visionCapabilities, TRANSCRIPT_POLICY } from './vision-provider.js';
 import { rulesFor } from './grading-rules.js';
-import { planOf, takeOne, giveBack, utcDay, parseJson, LANGS, GRADE_FREE, GRADE_PLAN, ensureLearnSchema } from './learn-services.js';
+import { planOf, takeOne, giveBack, takeQuota, giveQuotaBack, utcDay, parseJson, LANGS, GRADE_FREE, GRADE_PLAN, ensureLearnSchema } from './learn-services.js';
+import { settleReferral } from './growth.js';
 import { ensurePracticeSchema, rateGraded, replayGraded, UNIT_RE } from './practice-progress.js';
 import { leagueFromGrading } from './league.js';
 import { officialRubric, PRACTICE_SCHEMES } from './practice-schemes.js';
@@ -389,10 +390,12 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
     await limit(env, 'grade-flood:' + userId, 6, 60);
     const h = await rubricKey(item);
     const plan = await planOf(env, userId, t), day = utcDay(t), max = plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN;
-    const used = await takeOne(env, userId, 'grade', day, max);
-    if (used == null) throw new HttpError(429, 'grade_limit');
+    /* the day's gradings first, then any invite bonus (growth.js) */
+    const took = await takeQuota(env, userId, 'grade', day, max);
+    if (took == null) throw new HttpError(429, 'grade_limit');
+    const used = took.used;
     const fail = async (status, code) => {
-      if (code !== 'unreadable' || await takeOne(env, userId, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null) await giveBack(env, userId, 'grade', day);
+      if (code !== 'unreadable' || await takeOne(env, userId, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null) await giveQuotaBack(env, userId, 'grade', day, took);
       throw new HttpError(status, code);
     };
     const left = Math.max(0, max - used);
@@ -441,7 +444,7 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
       const h = await rubricKey(item);
       const plan = await planOf(env, me.id, t), day = utcDay(t), max = plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN;
       /* step 'grade' was paid for by its read: the read must be this learner's, for this problem, unused and under an hour old */
-      let read = null, used;
+      let read = null, used, took = null;
       if (step === 'grade') {
         read = await DB.prepare('SELECT id,user_id,rubric_h,transcript,created_at,graded_at FROM practice_reads WHERE id=?').bind(body.read_id).first();
         if (!read || read.user_id !== me.id || read.rubric_h !== h) throw new HttpError(404, 'read_not_found');
@@ -451,14 +454,15 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
         const u = await DB.prepare("SELECT n FROM ai_usage_daily WHERE user_id=? AND kind='grade' AND day=?").bind(me.id, day).first().catch(() => null);
         used = u?.n ?? 0;
       } else {
-        used = await takeOne(env, me.id, 'grade', day, max);
-        if (used == null) throw new HttpError(429, 'grade_limit');
+        took = await takeQuota(env, me.id, 'grade', day, max);
+        if (took == null) throw new HttpError(429, 'grade_limit');
+        used = took.used;
       }
       /* a failure on our side is always given back; an unreadable page (the learner's side, after a paid model call) only
          UNREADABLE_REFUNDS times a day, so blank pages cannot buy unlimited free model calls. Step 'grade' took nothing:
          its read stays good for another try within the hour */
       const fail = async (status, code) => {
-        if (step !== 'grade' && (code !== 'unreadable' || await takeOne(env, me.id, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null)) await giveBack(env, me.id, 'grade', day);
+        if (step !== 'grade' && (code !== 'unreadable' || await takeOne(env, me.id, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null)) await giveQuotaBack(env, me.id, 'grade', day, took);
         throw new HttpError(status, code);
       };
       const left = Math.max(0, max - used);
@@ -503,6 +507,8 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
       const ins = await DB.prepare('INSERT INTO practice_graded(user_id,item_id,source,level,score,max,band,rubric_h,created_at) VALUES(?,?,?,?,?,?,?,?,?)')
         .bind(me.id, item.id, item.source, level, result.score, result.max, result.band, h, t).run();
       const attemptId = ins.meta.last_row_id;
+      /* a first graded solution may complete an invite (growth.js); a failure there never fails the grading */
+      await settleReferral(env, me.id, t).catch(e => console.error('referral', String(e?.message || e).slice(0, 200)));
       await DB.prepare('INSERT OR REPLACE INTO practice_graded_detail(attempt_id,transcript,read_transcript,items,confidence,annotations) VALUES(?,?,?,?,?,?)')
         .bind(attemptId, transcript, read ? read.transcript : null, JSON.stringify(result.items), confidence, JSON.stringify(annotations)).run();
       /* hints recorded on the problem today: they shrink the rating's rise and the league XP */

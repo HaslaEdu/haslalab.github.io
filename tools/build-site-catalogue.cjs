@@ -153,7 +153,7 @@ let expectedHtml=html.replace(/<script src="site-catalogue\.js(?:\?[^"\n]*)?"><\
   .replace(/<script src="site-runtime\.js(?:\?[^"\n]*)?"><\/script>/,'<script src="site-runtime.js?v='+digest(read('site-runtime.js'))+'"></script>')
   .replace(/<script src="site-design\.js(?:\?[^"\n]*)?"><\/script>/,'<script src="site-design.js?v='+digest(read('site-design.js'))+'"></script>')
   .replace(/<script src="learn-path\.js(?:\?[^"\n]*)?"><\/script>/,'<script src="learn-path.js?v='+digest(read('learn-path.js'))+'"></script>');
-for(const file of ['paper-languages.js','examdur.js','rupho-archive.js','logo/variants.js','sim/result-comparison.js','ai-chat.js','site-ux.js','hpho.js','guides.js','hpho-proctor.js','hpho-phone.js','hpho-exam.js','learner-form.js','league-view.js','weekly-set.js','workshop-connectors.js','share-publish.js','workshop-share.js','workshop-class-storage.js','workshop-publish-source.js'])expectedHtml=expectedHtml.replace(new RegExp('<script src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"></script>'),'<script src="'+file+'?v='+digest(read(file))+'"></script>');
+for(const file of ['paper-languages.js','examdur.js','rupho-archive.js','logo/variants.js','sim/result-comparison.js','ai-chat.js','site-ux.js','hpho.js','guides.js','hpho-proctor.js','hpho-phone.js','hpho-exam.js','learner-form.js','league-view.js','weekly-set.js','workshop-connectors.js','share-publish.js','workshop-share.js','workshop-class-storage.js','workshop-publish-source.js','site-config.js','share-card.js','growth.js'])expectedHtml=expectedHtml.replace(new RegExp('<script src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"></script>'),'<script src="'+file+'?v='+digest(read(file))+'"></script>');
 expectedHtml=expectedHtml.replace(/<script src="monthly-figures\.js(?:\?[^"\n]*)?"><\/script>/,'<script src="monthly-figures.js?v='+digest(read('monthly-figures.js'))+'"></script>');
 let examHtml=read('sim/exam.html');
 for(const file of ['result-comparison.js','exam-network.js','xlsx-lite.js'])examHtml=examHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read('sim/'+file))+'"');
@@ -168,7 +168,7 @@ let computeHtml=read('compute.html').replace(/href="compute\.css(?:\?[^"\n]*)?"/
 for(const file of ['learn-path.js','compute-problems.js','compute.js'])computeHtml=computeHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
 outputs.set('compute.html',computeHtml);
 let practiceHtml=read('practice.html').replace(/href="practice\.css(?:\?[^"\n]*)?"/,'href="practice.css?v='+digest(read('practice.css'))+'"');
-for(const file of ['learn-path.js','learner-form.js','league-view.js','math-input.js','practice-tools.js','practice.js'])practiceHtml=practiceHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
+for(const file of ['learn-path.js','learner-form.js','league-view.js','math-input.js','practice-tools.js','share-card.js','practice.js'])practiceHtml=practiceHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
 outputs.set('practice.html',practiceHtml);
 /* the creations page (create.html): its own script and style, and the shared math and Python helpers it loads */
 /* Stamp the inline runtime for opaque frames where WebKit rejects external scripts with a self-only origin. */
@@ -204,6 +204,8 @@ outputs.set('teach.html',teachHtml);
   expectedHtml=expectedHtml.replace(/const DRAW_FRAME_VERSION="[a-f0-9]{12}";/,'const DRAW_FRAME_VERSION="'+digest(drawHtml)+'";');
 }
 outputs.set('index.html',expectedHtml);
+/* the embeddable widget (embed.html): its own script and style */
+outputs.set('embed.html',read('embed.html').replace(/href="embed\.css(?:\?[^"\n]*)?"/,'href="embed.css?v='+digest(read('embed.css'))+'"').replace(/src="embed\.js(?:\?[^"\n]*)?"/,'src="embed.js?v='+digest(read('embed.js'))+'"'));
 outputs.set('concepts.html',read('concepts.html').replace(/href="concepts\.css(?:\?[^"\n]*)?"/,'href="concepts.css?v='+digest(read('concepts.css'))+'"').replace(/src="concepts\.js(?:\?[^"\n]*)?"/,'src="concepts.js?v='+digest(read('concepts.js'))+'"'));
 const sheetModule=read('sim/monthly-answer-sheet.mjs').replace(/from '\.\.\/monthly-problems\.mjs(?:\?[^'\n]*)?'/,"from '../monthly-problems.mjs?v="+digest(read('monthly-problems.mjs'))+"'");
 outputs.set('sim/monthly-answer-sheet.mjs',sheetModule);

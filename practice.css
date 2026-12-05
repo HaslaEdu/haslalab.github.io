@@ -339,3 +339,8 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .composer[data-state=graded] .wchips,.composer[data-state=graded] #wPane,.composer[data-state=graded] .wpages,.composer[data-state=graded] #wSend,.composer[data-state=graded] .whint{display:none}
 .composer[data-state=graded] .wres{margin-top:10px}.wedit{margin:10px 0 0;text-align:center}.wedit .linkbtn{min-height:44px;font-size:14.5px;font-weight:650}
 @media(max-width:600px){.wchip{padding:8px 8px;font-size:14px}}
+/* a class's join link and QR code (classView); the code stays dark on white in both themes so phones can read it */
+.cljoin{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 16px}
+.cljoinqr{width:112px;flex:none;background:#fff;border-radius:8px;padding:4px}.cljoinqr.big{width:min(320px,100%)}.cljoinqr svg{display:block;width:100%;height:auto}
+.cljoinbody{flex:1 1 260px;min-width:0}.cljoinbody p{margin:4px 0}.cljoin .numrow{margin-top:6px}.cljoin .numrow input{width:min(420px,100%);font-size:13px}
+.clalinks{list-style:none;padding:0;margin:6px 0 16px}.clalinks li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}

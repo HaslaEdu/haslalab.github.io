@@ -74,6 +74,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=20261112-logo">
 <link id="siteFavicon" rel="icon" type="image/svg+xml" href="favicon-light.svg?v=20261112-logo">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2E3945">
 <script id="hlThemeBootstrap">
 (function(){
@@ -1206,6 +1207,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
   <span id="footL"></span>
   <span><a href="terms.html" id="footTerms">이용약관</a> &nbsp;·&nbsp; <a href="privacy.html" id="footPrivacy"><b>개인정보 처리방침</b></a>
         &nbsp;·&nbsp; <a href="mailto:mgsnew88@naver.com">mgsnew88@naver.com</a>
+        &nbsp;·&nbsp; <a href="#/teachers" id="footTeachers">선생님께</a> &nbsp;·&nbsp; <a href="#/support" id="footSupport">후원과 참여</a>
         &nbsp;·&nbsp; <a href="#/" id="footTop"></a></span>
 </div></footer>
 
@@ -1218,7 +1220,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
 <script src="league-view.js?v=19c48c94248c"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=5f04df302543"></script>
+<script src="site-catalogue.js?v=d401ce591438"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=af0e919623fe"></script>
@@ -1236,6 +1238,9 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-share.js?v=7e6b1855c059"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
+<script src="site-config.js?v=059f082b6558"></script>
+<script src="share-card.js?v=61f3fbcc2915"></script>
+<script src="growth.js?v=21e72309f5b5"></script>
 <style>
 .ws-group-panel{background:var(--paper,#fff);border:1px solid var(--rule,#d5dbe6);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
 .ws-group-panel summary{cursor:pointer;font-weight:600}
@@ -5633,7 +5638,8 @@ function viewLearnConcepts(){
   const query=new URLSearchParams({embed:"1",lang:uiLang,theme:document.documentElement.dataset.theme==="dark"?"dark":"light"});
   if(/^[a-z0-9-]{2,40}$/.test(sim))query.set("sim",sim);
   return `<div class="shell learn-studio learn-concepts"><div class="phead"><p class="eyebrow"><a href="#/learn">${UI[lang].navLearn}</a> / <a href="#/learn/lab">${learnPart("lab").name}</a> / ${label}</p><h1>${label}</h1>
-    <p class="learn-tool-copy">${ko?"값을 바꾸면 운동이 어떻게 달라지는지 봅니다. 시뮬레이션마다 끝에 확인 문제가 하나 있습니다.":LX("Change a value and see how the motion changes. Each simulation ends with one question.")}</p></div>
+    <p class="learn-tool-copy">${ko?"값을 바꾸면 운동이 어떻게 달라지는지 봅니다. 시뮬레이션마다 끝에 확인 문제가 하나 있습니다.":LX("Change a value and see how the motion changes. Each simulation ends with one question.")}</p>
+    ${window.HL_SHARE?`<p>${HL_SHARE.embedButton("concept:"+(/^[a-z0-9-]{2,40}$/.test(sim)?sim:"all"),lang,"cmbtn sm")}</p>`:""}</div>
     <iframe id="learnConceptsFrame" class="learn-studio-frame" src="concepts.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
 }
 addEventListener("message",event=>{
@@ -5660,6 +5666,8 @@ function viewLearnPractice(){
   if(hq.get("mode")==="set"){const ids=String(hq.get("ids")||"").split(",").filter(id=>/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(id)).slice(0,10);if(ids.length)query.set("ids",ids.join(","));}
   if(/^L[1-4]$/.test(hq.get("level")||""))query.set("level",hq.get("level"));
   if(/^[a-z0-9]{2,8}$/.test(hq.get("track")||""))query.set("track",hq.get("track"));
+  /* a class assignment's own link (#/join/CODE?a=ID ends here) */
+  if(hq.get("mode")==="class"&&/^\d{1,10}$/.test(hq.get("assignment")||""))query.set("assignment",hq.get("assignment"));
   return `<div class="shell learn-studio learn-practice"><div class="phead"><p class="eyebrow"><a href="#/learn">${UI[lang].navLearn}</a> / ${label}</p><h1>${label}</h1>
     <p class="learn-tool-copy">${learnPart("practice").line} ${ko?"위 탭에서 시험별 문제, 대회 기출, 세트 만들기, 복습도 고를 수 있습니다. 어려운 문제는 건너뛰어도 됩니다.":LX("The tabs above also hold practice by exam, competition problems, a set builder and review. Skip any problem you like.")}</p></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
@@ -6586,6 +6594,8 @@ function viewYear(key,year,mode=""){
         }
         if(c.open) docs.splice(1,1);                      /* IYPT: no solution exists, so no greyed solution button */
         if(live&&f.data) docs.push(doc(f.data,d.thyData,false));   /* the tables the paper hands out (ISPhO 2024–2025 E1: Excel files) */
+        /* the simulator on a blog or a school LMS (embed.html) */
+        { const simId=live&&typeof f.sim==="string"&&(f.sim.match(/^sim\/([a-z]+\d{4}(?:_[A-Za-z0-9]+){0,3})_web\.html$/)||[])[1]; if(simId&&window.HL_SHARE) docs.push(HL_SHARE.embedButton("sim:"+simId,lang,"btn ghost")); }
         /* an experiment: its answer and working sheets next to the problem and the solution */
         if(live&&!c.open&&/^E\d*$/.test(p.id)){ const h=expSheetsHref(key,yr,p), S=f.sheets||{};
           /* a problem that names its sheets (ISPhO) opens the PDF in the reader's language straight away */
@@ -10343,10 +10353,12 @@ async function cmProfile(root, encodedName, q, alive){
   }
   root.innerHTML=`<div class="cmpanel">
     <div class="cmprofile">${cmAv(profile.nickname,"l",profile.avatar)}<div><p>${T.publicProfile}</p><h2>${esc(profile.nickname)}${profile.role==="admin"?'<span class="cmtag notice">admin</span>':""}</h2><p>${T.profileNote}</p></div></div>
+    <div id="cmLearnRecord"></div>
     <nav class="cmactivitytabs" aria-label="${T.publicProfile}"><a href="${href("posts")}" ${tab==="posts"?'aria-current="page"':""}>${T.activityPosts} ${j.counts.posts}</a><a href="${href("comments")}" ${tab==="comments"?'aria-current="page"':""}>${T.activityComments} ${j.counts.comments}</a></nav>
     <section class="cmactivity" aria-label="${tab==="comments"?T.activityComments:T.activityPosts}">${body}</section>
     <div class="cmfoot">${pagination?`<nav class="cmpg" aria-label="${T.pageLabel}">${pagination}</nav>`:""}<a class="ws-btn" href="#/community">${T.toList}</a></div></div>`;
   document.title=`${profile.nickname} · ${T.publicProfile} | HaslaLab`;
+  if(typeof window!=="undefined")window.HL_GROWTH?.mountLearningProfile(root.querySelector("#cmLearnRecord"),profile.nickname);
 }
 
 async function cmPost(root, id, alive){
@@ -10925,6 +10937,7 @@ async function cmAccount(root, alive){
       <div class="cmpm" style="border:0;padding:4px 0 0">@${esc(cm.me.username)}${cm.me.username_kind==='generated'?` · ${lang==='ko'?'고유번호':'Unique identifier'}`:''} · ${T.joined} ${cmFull(cm.me.created_at).slice(0,10)}${cm.me.role==="admin"?' · <span class="cmtag notice">admin</span>':""}</div></div></div>
     ${cm.me.username_setup_available?`<div id="cmUsernameSetup"></div>`:""}
     <section class="cmform" id="cmLearning" data-learning style="border-bottom:8px solid var(--cm-soft)"></section>
+    <section class="cmform" id="cmGrowth" style="border-bottom:8px solid var(--cm-soft)"></section>
     <section class="cmform" data-sessions style="border-bottom:8px solid var(--cm-soft)">
       <h3 style="font-size:15px">${lang === "en" ? "Signed-in devices" : "로그인된 기기"}</h3>
       <p class="cmpm" style="border:0;padding:0 0 8px">${lang === "en" ? "Lost a device, or signed in somewhere you no longer use? End every other session; this device stays signed in." : "기기를 잃어버렸거나 다른 곳에 로그인한 채로 두었다면, 이 기기를 뺀 모든 기기에서 로그아웃하세요."}</p>
@@ -10936,6 +10949,7 @@ async function cmAccount(root, alive){
         <a class="cmbtn" href="#/lab/model-test">${lang === "en" ? "Model test" : "모델 테스트"}</a>
         <a class="cmbtn" href="#/lab/server-guide">${lang === "en" ? "Server & operations guide" : "서버 구조·운영 가이드"}</a>
         <a class="cmbtn" href="#/lab/admin-stats">${lang === "en" ? "Site statistics" : "사이트 통계"}</a>
+        <a class="cmbtn" href="#/admin/teachers">${lang === "en" ? "Teacher verification" : "선생님 확인"}</a>
       </nav></section>` : ""}
     <div class="cmform" id="cmAvatar"><h3 style="font-size:15px">${T.avatarH}</h3>
       <div class="row"><label class="cmbtn">${T.avatarPick}<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
@@ -10968,6 +10982,7 @@ async function cmAccount(root, alive){
     catch(er){ nOut.textContent=cmErr(er); }
   };
   cmLearningSettings(root.querySelector('#cmLearning'),alive);
+  if(typeof window!=="undefined")window.HL_GROWTH?.mountAccount(root.querySelector('#cmGrowth'),alive);
   cmAccountSecurity(root.querySelector('#cmSecurity'));
   cmTrainToggle(root.querySelector('#cmTrain'));
   cmAiTrainToggle(root.querySelector('#cmAiTrain'));
@@ -11172,6 +11187,9 @@ function paintPageChrome(active){
   const terms=document.getElementById("footTerms"),privacy=document.getElementById("footPrivacy");
   if(terms){terms.textContent=lang==="en"?"Terms":"이용약관";terms.href="terms.html"+(lang==="en"?"#en":"");}
   if(privacy){privacy.innerHTML=lang==="en"?"<b>Privacy</b>":"<b>개인정보 처리방침</b>";privacy.href="privacy.html"+(lang==="en"?"#en":"");}
+  const teachers=document.getElementById("footTeachers"),support=document.getElementById("footSupport");
+  if(teachers)teachers.textContent=lang==="en"?LX("For teachers"):"선생님께";
+  if(support)support.textContent=lang==="en"?LX("Support"):"후원과 참여";
 }
 
 function render(){
@@ -11249,9 +11267,12 @@ function render(){
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM){ html=HL_HPHO_EXAM.view(); active="weekly"; }
   else if(first==="hpho"&&window.HL_HPHO){ html=HL_HPHO.view(); active="hpho"; }
   else if(["monthly","weekly","rank","me","login","signup","oauth","lab"].includes(first)){ html=viewArena(first); active=first==="lab"?"comps":"weekly"; }
+  else if(window.HL_GROWTH&&HL_GROWTH.owns(first,second)){ html=HL_GROWTH.view(first,second); active=HL_GROWTH.active(first); }
   else if(first && DATA[first] && !compShown(first)){ const to="#/comps/"+subjOf(first); try{history.replaceState(null,"",to);}catch(e){location.hash=to;return;} return render(); }
   else if(first && DATA[first]){  html=second==="exam"||second==="review"?viewComp(first,studyMode):second?viewYear(first,second,studyMode):viewComp(first); active="comps"; }
   else {                          html=viewHome();   active="home";  }
+  /* sign-in, account and class-join pages inside another site's frame: only a link out (growth.js) */
+  if(window.HL_GROWTH&&HL_GROWTH.framedAway(first,second))html=HL_GROWTH.framedHtml();
   /* the HPhO exam page is the whole window: no site header, footer, ads or assistant */
   const examPage=first==="hpho"&&(second==="exam"||second==="phone");
   document.body.dataset.siteRoute=examPage?"hpho-exam":active==="comps"?"archive":active;
@@ -11287,6 +11308,7 @@ function render(){
   if(active==="comps" && studyMode) xmMount(first==="rupho"&&RUPHO_ARCHIVE?RUPHO_ARCHIVE.route(location.hash).key:first);
   if((active==="weekly"&&first!=="hpho")||first==="lab") arMount();
   if(typeof arChip==="function")arChip();else cmAccountChip();
+  if(window.HL_GROWTH&&!examPage)HL_GROWTH.afterRender(first,second,third);
   if(first==="comps"||first==="archive"){ const t=document.querySelector(".subjs a[aria-current]"); if(t){ const n=t.parentNode; n.scrollLeft+=t.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-t.offsetWidth)/2; } }
 }
 

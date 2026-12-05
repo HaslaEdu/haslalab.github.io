@@ -1,6 +1,8 @@
 (() => {
-  /* exam mode (exam.html loads the simulators with exam=1): the bench stays clear */
-  if (new URLSearchParams(location.search).get("exam") === "1") return;
+  /* exam mode (exam.html loads the simulators with exam=1) and embeds on other sites (embed.html loads them with
+     embed=1): the bench stays clear */
+  const mode = new URLSearchParams(location.search);
+  if (mode.get("exam") === "1" || mode.get("embed") === "1") return;
   let mounted = false;
   let requestedEnglish = new URLSearchParams(location.search).get("lang") === "en";
 

@@ -47,6 +47,12 @@ export const LEARN_SCHEMA = [
      due_at INTEGER,
      created_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS class_assignments_class ON class_assignments(class_id)`,
+  /* extra AI uses on top of the day's free ones (an invite reward, growth.js): spent only after the day's are used up */
+  `CREATE TABLE IF NOT EXISTS ai_bonus (
+     user_id INTEGER NOT NULL,
+     kind TEXT NOT NULL,
+     n INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (user_id, kind))`,
   `CREATE TABLE IF NOT EXISTS content_translations (
      h TEXT NOT NULL,
      lang TEXT NOT NULL,
@@ -103,6 +109,27 @@ export async function takeOne(env, userId, kind, day, max) {
 }
 export async function giveBack(env, userId, kind, day) {
   await env.DB.prepare('UPDATE ai_usage_daily SET n=MAX(0,n-1) WHERE user_id=? AND day=? AND kind=?').bind(userId, day, kind).run();
+}
+/* bonus uses (ai_bonus): added by an invite reward, taken one at a time in one statement, given back on a failure */
+export async function addBonus(env, userId, kind, n) {
+  await env.DB.prepare('INSERT INTO ai_bonus(user_id,kind,n) VALUES(?,?,?) ON CONFLICT(user_id,kind) DO UPDATE SET n=ai_bonus.n+excluded.n').bind(userId, kind, n).run();
+}
+export async function bonusLeft(env, userId, kind) {
+  return (await env.DB.prepare('SELECT n FROM ai_bonus WHERE user_id=? AND kind=?').bind(userId, kind).first())?.n || 0;
+}
+export async function takeBonus(env, userId, kind) {
+  const row = await env.DB.prepare('UPDATE ai_bonus SET n=n-1 WHERE user_id=? AND kind=? AND n>0 RETURNING n').bind(userId, kind).first();
+  return row ? row.n : null;
+}
+/* one use of the day's quota, or else one bonus use: {used, bonus} or null when both are spent */
+export async function takeQuota(env, userId, kind, day, max) {
+  const used = await takeOne(env, userId, kind, day, max);
+  if (used != null) return {used, bonus: false};
+  return (await takeBonus(env, userId, kind)) == null ? null : {used: max, bonus: true};
+}
+export async function giveQuotaBack(env, userId, kind, day, took) {
+  if (took?.bonus) await addBonus(env, userId, kind, 1);
+  else await giveBack(env, userId, kind, day);
 }
 
 const clip = (s, n) => String(s ?? '').slice(0, n);
@@ -193,7 +220,8 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       const vmax = plan.plan === 'free' ? VARIANT_FREE : VARIANT_PLAN;
       return {...plan, tutorLeft: Math.max(0, plan.tutorLimit - await usedToday(env, me.id, 'tutor', utcDay(t))),
         variantLeft: Math.max(0, vmax - await usedToday(env, me.id, 'variant', utcDay(t))),
-        gradeLeft: Math.max(0, (plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN) - await usedToday(env, me.id, 'grade', utcDay(t)))};
+        gradeLeft: Math.max(0, (plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN) - await usedToday(env, me.id, 'grade', utcDay(t))),
+        gradeBonus: await bonusLeft(env, me.id, 'grade')};
     }
     if (p === '/api/learn/tutor' && m === 'POST') {
       needUser(me);

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- The one page made to be framed by other sites (blogs, LMS, Notion): it is read-only, never reads the sign-in token
+     and calls no API. A <meta> policy cannot carry frame-ancestors (browsers ignore it there), and GitHub Pages sends no
+     framing header, so framing is allowed by default; every other page keeps the same headers it had (tests/test-embed-csp.cjs). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HaslaLab embed</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://haslalab.org/">
+<link rel="icon" href="logo/brand/haslalab-light.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/katex/katex.min.css?v=c7c428bc728d">
+<link rel="stylesheet" href="embed.css?v=6d532949a0c9">
+<script defer src="vendor/katex/katex.min.js?v=dc84b296ec3e"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js?v=9cb8dacfc086"></script>
+<script defer src="embed.js?v=5731b4d276be"></script>
+</head>
+<body>
+<main id="app" aria-live="polite"><p class="note">Loading…</p></main>
+<footer class="by"><a id="backlink" href="https://haslalab.org/" target="_blank" rel="noopener"><img src="logo/brand/haslalab-light.png" alt="" width="18" height="18"> HaslaLab</a><span id="byline"></span></footer>
+</body>
+</html>

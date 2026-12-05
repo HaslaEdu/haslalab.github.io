@@ -34,6 +34,7 @@ import { createPracticeRouter, ensurePracticeSchema, itemPriorReport } from './p
 import { createLearnerRouter, ensureLearnerSchema, learnerDeletion, listLearnerCountries } from './learner-profile.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
+import { createGrowthRouter, ensureGrowthSchema, growthDeletion } from './growth.js';
 import { createHandoutRouter } from './handouts.js';
 import { createWorkshopStorageRouter, workshopForgetUser } from './workshop-storage.js';
 import { createWorkshopConnectorsRouter, workshopConnectorsForgetUser } from './workshop-connectors.js';
@@ -282,6 +283,8 @@ const practiceRouter = createPracticeRouter({HttpError, needUser, limit, now, ba
 const learnerRouter = createLearnerRouter({HttpError, needUser, limit, now, bad});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
+/* class links, verified teachers, the opt-in public learner profile and invites (growth.js) */
+const growthRouter = createGrowthRouter({HttpError, needUser, limit, now, bad, clientIp, isAdmin: u => isAdmin(u), cleanNick});
 const handoutRouter = createHandoutRouter({HttpError, needUser, limit, now, bad, isAdmin: u => isAdmin(u)});
 const gradeRouter = createGradeRouter({HttpError, needUser, limit, now, bad, clientIp, isStaff: u => isAdmin(u)});
 const creationRouter = createCreationRouter({HttpError, needUser, limit, now, bad, clientIp});
@@ -537,8 +540,11 @@ async function handle(req, env, url, ctx) {
     // country and daily goal (learner-profile.js) and the weekly league (league.js)
     await ensureLearnerSchema(env);
     await ensureLeagueSchema(env);
+    // teacher requests, the public profile switch, invites and invite bonuses (growth.js)
+    await ensureGrowthSchema(env);
     await env.DB.batch([
       learnerDeletion(env, me.id),
+      ...growthDeletion(env, me.id),
       ...leagueDeletion(env, me.id),
       env.DB.prepare("DELETE FROM practice_attempts WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM practice_skills WHERE user_id=?").bind(me.id),
@@ -843,6 +849,8 @@ async function handle(req, env, url, ctx) {
   if (graded !== undefined) return graded;
   const handout = await handoutRouter(p, m, body, me, req, env);
   if (handout !== undefined) return handout;
+  const growth = await growthRouter(p, m, body, me, req, env, url);
+  if (growth !== undefined) return growth;
   const learn = await learnRouter(p, m, body, me, req, env);
   if (learn !== undefined) return learn;
   const creation = await creationRouter(p, m, body, me, req, env);

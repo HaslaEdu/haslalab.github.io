@@ -412,8 +412,8 @@ function arResult(s, prob) {
   if (prob?.answerSheet && (s.feedback_held || (releaseAt && Date.now() / 1000 < releaseAt))) {
     return `<div class="arres ${s.score >= prob.points ? "ok" : ""}"><b>${T.score}</b><span>${s.score} / ${prob.points}${T.pts}</span></div>${record}<p class="arnote">${S.release(releaseAt ? arDeadline(releaseAt + 1) : "")}</p>`;
   }
-  if (d.kind === "short") return `<div class="arres ${d.ok ? "ok" : "no"}"><b>${d.ok ? "✓ " + T.right : "✗ " + T.wrong}</b><span>${s.score} / ${prob.points}${T.pts}</span></div>`;
-  return `<div class="arres ${s.score >= prob.points ? "ok" : ""}"><b>${T.score}</b><span>${s.score} / ${prob.points}${T.pts}</span>${d.grader && cm.me?.role === "admin" ? `<small>${T.grader}: ${esc(d.grader)}</small>` : ""}</div>${record}
+  if (d.kind === "short") return `<div class="arres ${d.ok ? "ok" : "no"}"><b>${d.ok ? "✓ " + T.right : "✗ " + T.wrong}</b><span>${s.score} / ${prob.points}${T.pts}</span></div>${arShareResult(s, prob)}`;
+  return `<div class="arres ${s.score >= prob.points ? "ok" : ""}"><b>${T.score}</b><span>${s.score} / ${prob.points}${T.pts}</span>${d.grader && cm.me?.role === "admin" ? `<small>${T.grader}: ${esc(d.grader)}</small>` : ""}</div>${record}${arShareResult(s, prob)}
     ${d.evidenceIssue ? `<p class="arwarn">${T.evidenceIssue}</p>` : ""}
     ${(d.scores || []).length ? `<table class="cmtbl artbl"><thead><tr><th style="width:42%">${T.criteria}</th><th style="width:70px">${T.score}</th><th>${T.evidence}</th></tr></thead><tbody>
       ${d.scores.map((c) => `<tr><td class="t"><b>${esc(arMonthlyPartNumber(prob,c.id,c.display_id))}</b> ${esc(c.name)}<div class="arnote">${esc(c.note)}</div></td>
@@ -421,6 +421,13 @@ function arResult(s, prob) {
         <td class="t">${(c.evidence || []).map((e) => `<q>${esc(arPhotoEvidenceLabel(e))}</q>`).join(" ")}</td></tr>`).join("")}</tbody></table>` : ""}
     ${(d.feedback || []).length ? `<h4 class="arh4">${T.feedback}</h4><ul class="arfb">${d.feedback.map((f) => `<li class="${f.kind}"><em>${f.kind === "good" ? T.good : T.fix}</em><q>${esc(f.quote)}</q> ${esc(f.note)}</li>`).join("")}</ul>` : ""}
     ${d.note ? `<p class="arnote">${esc(d.note)}</p>` : ""}`;
+}
+/* a share card of a graded result (share-card.js): the score and the problem's title, the nickname only if chosen */
+function arShareResult(s, prob) {
+  if (!window.HL_SHARE || !prob?.title || !Number.isFinite(Number(s?.score)) || !Number.isFinite(Number(prob.points))) return "";
+  const weekly = location.hash.startsWith("#/weekly"), id = Number(prob.id);
+  return `<p class="arnote">${HL_SHARE.button(weekly ? "weekly" : "contest", {score: Number(s.score), max: Number(prob.points), title: prob.title,
+    ...(Number.isInteger(id) && id > 0 ? {route: (weekly ? "#/weekly/p/" : "#/monthly/p/") + id} : {})}, lang, "cmbtn sm")}</p>`;
 }
 function arMonthlyFeedbackRelease(submission, problem) {
   const dates = [submission?.feedback_available_at, problem?.closes_at].map(Number).filter(value => Number.isFinite(value) && value > 0);
