@@ -1149,26 +1149,32 @@ async function arMe(root, alive,overview) {
     ${fresh ? `<aside class="ds-banner"><p>${M.newAcc} <a href="#/me/settings?section=profile">${M.newAccGo}</a></p></aside>` : ""}
     ${cm.me.username_setup_available ? `<aside class="ds-banner"><p>${M.usernameOpen} <a href="#/me/settings?section=profile">${M.usernameGo}</a></p></aside>` : ""}
     <div class="me-grid"><div class="me-col">
-      <div id="meActivity"></div>
+      <div id="meToday" class="me-slot"></div><div id="meHeat" class="me-slot"></div>
       <section class="ds-card" aria-labelledby="meRatingH"><div class="ds-card-h"><h2 id="meRatingH">${M.ratingH}</h2><a href="#/rank">${lang === "en" ? "Ranking" : "랭킹"}</a></div>
         ${j.subs.length || j.rating ? `<div class="me-stats"><div class="ds-stat"><b>${j.rating}</b><span>${M.rating}</span></div><div class="ds-stat"><b>${j.rank || "–"}</b><span>${M.rank}</span></div>
-          <div class="ds-stat"><b>${j.solved}</b><span>${M.solved}</span></div><div class="ds-stat"><b>${j.total}</b><span>${M.total}</span></div></div>${prog}`
+          <div class="ds-stat"><b>${j.solved}</b><span>${M.solved}</span></div><div class="ds-stat"><b>${j.total}</b><span>${M.total}</span></div></div><div id="meRatingGraph"></div>${prog}`
         : `<p class="ds-empty">${M.noRating} <a href="#/monthly">${M.goMonthly}</a></p>`}</section>
-      <section class="ds-card" aria-labelledby="meRecentH"><div class="ds-card-h"><h2 id="meRecentH">${M.recentH}</h2></div>
-        ${j.subs.length ? `<ul class="ds-list">${j.subs.map((s) => `<li><a class="ds-row" href="#/monthly/p/${s.problem_id}"><span class="ds-row-main"><b>${s.no}. ${esc(lang === "en" ? s.title_en : s.title_ko)}</b><small>${esc(arPeriodLabel(s))} · ${cmShort(s.created_at)}</small></span>${status(s)}</a></li>`).join("")}</ul>`
-        : `<p class="ds-empty">${M.noRecent}</p>`}</section>
+      <div id="meSkills" class="me-slot"></div>
     </div><div class="me-col">
       ${lab ? `<section class="ds-card" id="arLabMe" aria-labelledby="mePlanH"><div class="ds-card-h"><h2 id="mePlanH">${M.planH}</h2><span class="ds-chip">${M.free}</span></div>
         <ul class="ds-list"><li class="ds-row"><span class="ds-row-main"><span>${M.tokens}</span><small>${M.tokenCost}</small></span><span class="me-num"><b>${overview.tokens}</b></span></li>
         ${overview.active ? `<li><a class="ds-row" href="#/lab"><span class="ds-row-main"><span>${M.active}</span><small>${esc(overview.active.comp.toUpperCase())} ${overview.active.year} · ${esc(LBT[lang === "en" ? "en" : "ko"].st[overview.active.status] || overview.active.status)}</small></span>${ME_ICON.next}</a></li>` : ""}</ul>
-        <p class="me-btns"><a class="ds-btn primary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></section>` : ""}
+        <p class="me-btns"><a class="ds-btn secondary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></section>` : ""}
+      <div id="meBadges" class="me-slot"></div>
+      <section class="ds-card" aria-labelledby="meRecentH"><div class="ds-card-h"><h2 id="meRecentH">${M.recentH}</h2></div>
+        ${j.subs.length ? `<ul class="ds-list">${j.subs.map((s) => `<li><a class="ds-row" href="#/monthly/p/${s.problem_id}"><span class="ds-row-main"><b>${s.no}. ${esc(lang === "en" ? s.title_en : s.title_ko)}</b><small>${esc(arPeriodLabel(s))} · ${cmShort(s.created_at)}</small></span>${status(s)}</a></li>`).join("")}</ul>`
+        : `<p class="ds-empty">${M.noRecent}</p>`}</section>
       <section class="ds-card"><ul class="ds-list">
         <li><a class="ds-row" href="#/community/user/${encodeURIComponent(cm.me.nickname)}"><span class="ds-row-main"><span>${M.posts}</span></span>${ME_ICON.next}</a></li>
         <li><a class="ds-row" href="#/me/settings?section=learning"><span class="ds-row-main"><span>${M.groups.learning}</span><small>${M.lines.learning}</small></span>${ME_ICON.next}</a></li>
         <li><a class="ds-row" href="#/me/settings?section=login"><span class="ds-row-main"><span>${M.groups.login}</span><small>${M.lines.login}</small></span>${ME_ICON.next}</a></li></ul></section>
     </div></div></div>`;
-  /* the activity, the streak and the badges (profile-view.js, when loaded) */
-  if (window.HL_PROFILE?.mountMe) try { window.HL_PROFILE.mountMe(root.querySelector("#meActivity"), {overview, alive}); } catch (e) {}
+  /* today, the activity, the rating graph, unit skills and badges (profile-view.js): read after the page is drawn */
+  if (window.HL_PROFILE?.mountMe) {
+    let storage = null; try { storage = window.localStorage; } catch (e) {}
+    window.HL_PROFILE.mountMe(root, {overview, alive, api: (m, p) => cmApi(m, p), storage, lang: lang === "en" ? "en" : "ko",
+      tierName: (lv, group) => group ? (arT().tiers[tierKey(lv)] || "") : tierName(lv), leagueView: window.HL_LEAGUE_VIEW, paths: window.HL_LEARN_PATH}).catch(() => {});
+  }
 }
 
 /* #/me/settings: a list of groups (the left column on wide screens, the whole page on a phone with no section chosen),

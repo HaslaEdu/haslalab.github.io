@@ -73,7 +73,8 @@ test('#/me is the profile: no forms, one way to the settings, honest empty state
     assert.ok(r.querySelector('a[href="#/community/user/'+encodeURIComponent('물리러버')+'"]'),'view the public profile');
     assert.match(r.textContent,lang==='ko'?/월별 문제를 1개 풀면 레이팅이 생깁니다/:/Solve one Monthly Problem to get a rating/,'no rating yet: say how to get one');
     assert.match(r.querySelector('#arLabMe').textContent,/2\.4/);
-    assert.equal(r.querySelectorAll('.ds-btn.primary').length,1,'one primary action');
+    assert.equal(r.querySelectorAll('.ds-btn.primary').length,0,'the one primary action is today\'s problems (profile-view.js), not tokens');
+    for(const id of ['meToday','meHeat','meSkills','meBadges'])assert.ok(r.querySelector('#'+id),id+': a place for the profile data');
     p.close();
   }
   const subs=[{problem_id:4,no:1,title_ko:'회전하는 고리',title_en:'Rotating ring',status:'graded',score:6,points:10,created_at:1764000000,month:'2026-11'},
@@ -83,7 +84,7 @@ test('#/me is the profile: no forms, one way to the settings, honest empty state
   const rows=[...p.root.querySelectorAll('section[aria-labelledby="meRecentH"] a.ds-row')];
   assert.deepEqual(rows.map(a=>a.getAttribute('href')),['#/monthly/p/4','#/monthly/p/5']);
   assert.match(rows[0].querySelector('.ds-chip.ok').textContent,/6 \/ 10/);assert.ok(rows[1].querySelector('.ds-chip.warn'),'waiting results are marked as such');
-  assert.ok(p.root.querySelector('.me-bar[role="progressbar"]'),'progress to the next tier');p.close();
+  assert.ok(p.root.querySelector('.me-bar[role="progressbar"]'),'progress to the next tier');assert.ok(p.root.querySelector('#meRatingGraph'),'a place for the rating graph once rated');p.close();
 });
 
 test('the old account links land on the settings, keeping their group',()=>{
