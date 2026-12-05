@@ -1757,5 +1757,5 @@ body.hl-site .set-nav .set-about{margin-top:var(--s3);opacity:.92}body.hl-site .
 body.hl-site .pp-step{margin:0 0 var(--s4);padding:0;border:0;min-width:0}
 body.hl-site .pp-step legend{margin-bottom:var(--s2);padding:0;font-weight:650;font-size:var(--t-sm)}
 body.hl-site .pp-step[hidden]{display:none}
-body.hl-site .pp-roles{grid-template-columns:repeat(3,1fr)}
-@media(max-width:640px){body.hl-site .pp-roles{grid-template-columns:1fr 1fr 1fr}body.hl-site .pp-roles small{display:none}}
+body.hl-site .pp-roles{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){body.hl-site .pp-roles small{font-size:11px}}

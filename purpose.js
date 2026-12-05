@@ -1,5 +1,6 @@
 /* Who a visitor is and what they study for, asked once on the first visit and changed any time in Settings.
-   Two steps: first a role (student, teacher or professor, one of them); a student then picks any of six goals:
+   Two steps: first a role (student, or teacher/professor); then any of six goals, what a student prepares for or
+   what a teacher teaches:
    the physics olympiad (international rounds and national selection), contest prep (F=ma, Physics Brawl, BPhO Round 1),
    AP, JEE, university physics and school physics (by the country's curriculum). Making and sharing problems, clubs and
    groups are open to everyone and do not change the home page, so they are not asked.
@@ -11,10 +12,9 @@
   const ROLES=[
     {k:'student',ko:'학생',en:'Student',subKo:'공부하고 대회를 준비해요',subEn:'Studying and preparing for exams',links:[
       ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/olympiad/schedule','대회 일정','Calendar']]},
-    {k:'teacher',ko:'선생님',en:'Teacher',subKo:'시험지·학급·과제',subEn:'Tests, classes and assignments',links:[
-      ['teach.html','시험지·변형 문제','Tests and variants'],['#/learn/practice?mode=class','학급과 과제','Classes and assignments'],['#/teachers','선생님 인증','Teacher verification'],['#/workshop/make','문제 만들기','Make problems']]},
-    {k:'prof',ko:'교수·연구자',en:'Professor',subKo:'문제 출제·공유, 대학 대회',subEn:'Writing and sharing problems, university contests',links:[
-      ['#/workshop/make','문제 만들기','Make problems'],['#/workshop/share','작품 공유','Shared work'],['#/plancks','대학생 대회 기출','University contests'],['#/teachers','교육자 인증','Educator verification']]},
+    {k:'teacher',ko:'교사·교수',en:'Teacher or professor',subKo:'가르치고 문제를 내요',subEn:'Teaching and setting problems',links:[
+      ['teach.html','시험지·변형 문제','Tests and variants'],['#/learn/practice?mode=class','학급과 과제','Classes and assignments'],['#/workshop/make','문제 만들기','Make problems'],
+      ['#/workshop/share','작품 공유','Shared work'],['#/teachers','교육자 인증','Educator verification']]},
   ];
   const GOALS=[
     {k:'olympiad',ko:'물리올림피아드',en:'Physics olympiad',subKo:'국제대회(IPhO·APhO·EuPhO)와 국가 선발전',subEn:'International rounds (IPhO, APhO, EuPhO) and national selection',links:[
@@ -35,12 +35,13 @@
       ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/learn/lab','시뮬레이션','Simulations']]},
   ];
   const P=[...ROLES,...GOALS],ROLE_SET=new Set(ROLES.map(r=>r.k)),GOAL_SET=new Set(GOALS.map(g=>g.k));
-  /* one role; goals only for a student. An older list with goals and no role (or 'club', 'create') reads as a student's. */
+  /* one role and any goals (what a student prepares for, or what a teacher teaches). An older list with goals and no
+     role (or 'club', 'create') reads as a student's; the older 'prof' is now part of 'teacher'. */
   const clean=list=>{
-    const v=Array.isArray(list)?list.filter(k=>typeof k==='string'):[];
+    const v=(Array.isArray(list)?list.filter(k=>typeof k==='string'):[]).map(k=>k==='prof'?'teacher':k);
     const goals=[...new Set(v.filter(k=>GOAL_SET.has(k)))];
     const role=v.find(k=>ROLE_SET.has(k))||(goals.length?'student':null);
-    return !role?[]:role==='student'?['student',...GOALS.map(g=>g.k).filter(k=>goals.includes(k))]:[role];
+    return role?[role,...GOALS.map(g=>g.k).filter(k=>goals.includes(k))]:[];
   };
   const KEYS=P.map(p=>p.k),STORE='hlPurposes',SEEN='hlPurposeAsked';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -51,19 +52,20 @@
   function markAsked(){try{localStorage.setItem(SEEN,'1');}catch(e){}}
 
   /* the form: the role as radio buttons, then (for a student) the goals as checkboxes, so a keyboard and a screen
-     reader work as with any form; the goals are hidden until "student" is picked */
+     reader work as with any form; the goals show once a role is picked, worded for that role */
   const chip=(type,name,p,on,lang)=>`
       <label class="pp-chip"><input type="${type}" name="${name}" value="${p.k}"${on?' checked':''}><span><b>${esc(tx(lang,p.ko,p.en))}</b><small>${esc(tx(lang,p.subKo,p.subEn))}</small></span></label>`;
   function chipsHtml(lang,chosen){
     const v=clean(chosen),role=v[0]||'',goals=new Set(v.slice(1));
     return `<fieldset class="pp-step"><legend>${esc(tx(lang,'1. 어떤 분이신가요?','1. Which describes you?'))}</legend>
       <div class="pp-chips pp-roles">${ROLES.map(p=>chip('radio','pprole',p,p.k===role,lang)).join('')}</div></fieldset>
-      <fieldset class="pp-step pp-goals"${role==='student'?'':' hidden'}><legend>${esc(tx(lang,'2. 무엇을 준비하나요? (여러 개 선택)','2. What are you preparing for? (choose any)'))}</legend>
+      <fieldset class="pp-step pp-goals"${role?'':' hidden'}><legend><span data-for="student"${role==='teacher'?' hidden':''}>${esc(tx(lang,'2. 무엇을 준비하나요? (여러 개 선택)','2. What are you preparing for? (choose any)'))}</span><span data-for="teacher"${role==='teacher'?'':' hidden'}>${esc(tx(lang,'2. 무엇을 가르치나요? (여러 개 선택)','2. What do you teach? (choose any)'))}</span></legend>
       <div class="pp-chips">${GOALS.map(p=>chip('checkbox','purpose',p,goals.has(p.k),lang)).join('')}</div></fieldset>`;
   }
   function wireChips(box){
     const goals=box.querySelector('.pp-goals');
-    box.querySelectorAll('input[name=pprole]').forEach(r=>r.addEventListener('change',()=>{if(goals)goals.hidden=r.value!=='student'||!r.checked;}));
+    box.querySelectorAll('input[name=pprole]').forEach(r=>r.addEventListener('change',()=>{if(!goals||!r.checked)return;goals.hidden=false;
+      goals.querySelectorAll('[data-for]').forEach(x=>{x.hidden=x.dataset.for!==r.value;});}));
   }
   const chosenIn=box=>{const r=box.querySelector('input[name=pprole]:checked');return clean(r?[r.value,...[...box.querySelectorAll('input[name=purpose]:checked')].map(i=>i.value)]:[]);};
 
@@ -90,7 +92,7 @@
   /* home: one card per chosen purpose, each with its places; nothing when none is chosen */
   function homeHtml(lang,chosen){
     const list=clean(chosen);if(!list.length)return '';
-    const shown=list.length>1?list.slice(1):list;
+    const shown=list[0]==='teacher'?list:list.length>1?list.slice(1):list;
     const cards=shown.map(k=>P.find(p=>p.k===k)).map(p=>`<section class="pp-home-card ds-card" data-purpose="${p.k}"><h3>${esc(tx(lang,p.ko,p.en))}</h3>
       <ul>${p.links.map(([href,ko,en])=>`<li><a href="${esc(href)}">${esc(tx(lang,ko,en))}</a></li>`).join('')}</ul></section>`).join('');
     return `<section class="pp-home" aria-labelledby="ppHomeH"><div class="pp-home-h"><h2 id="ppHomeH">${esc(tx(lang,'나에게 맞는 곳','Your places'))}</h2>
@@ -98,7 +100,7 @@
   }
   /* home when nothing is chosen yet: a quiet row that opens the sheet */
   function askRowHtml(lang){
-    return `<p class="pp-ask"><button type="button" data-pp-open>${esc(tx(lang,'학생·선생님·교수 중 고르면 홈을 맞춰 드려요','Tell us who you are and home adapts'))}</button></p>`;
+    return `<p class="pp-ask"><button type="button" data-pp-open>${esc(tx(lang,'학생인지 교사·교수인지 고르면 홈을 맞춰 드려요','Tell us who you are and home adapts'))}</button></p>`;
   }
 
   /* Settings: the same chips and a save button */

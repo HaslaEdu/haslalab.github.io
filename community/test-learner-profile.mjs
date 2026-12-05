@@ -103,7 +103,7 @@ test('purposes: several at once, only known ones, saved without a country or goa
   await fails(route('/api/me/learner/purposes','PUT',{purposes:'ap'},me),'bad_purposes');
   const saved=await route('/api/me/learner/purposes','PUT',{purposes:['jee','student','ap','jee','spaceship','club']},me);
   assert.deepEqual(saved.purposes,['student','ap','jee'],'one role, then the goals in a fixed order');
-  assert.deepEqual((await route('/api/me/learner/purposes','PUT',{purposes:['teacher','ap']},me)).purposes,['teacher'],'goals are a student\'s');
+  assert.deepEqual((await route('/api/me/learner/purposes','PUT',{purposes:['ap','prof','jee']},me)).purposes,['teacher','ap','jee'],'a teacher picks what they teach; professor is part of teacher');
   assert.deepEqual((await route('/api/me/learner/purposes','PUT',{purposes:['olympiad']},me)).purposes,['student','olympiad'],'an older list without a role is a student\'s');
   await route('/api/me/learner/purposes','PUT',{purposes:['student','ap','jee']},me);
   const back=await readLearner(env,21);assert.deepEqual(back.purposes,['student','ap','jee']);assert.equal(back.country,null);
