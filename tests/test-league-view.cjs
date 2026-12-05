@@ -32,7 +32,7 @@ test('the zones follow the server rule: 7 up, last 5 down, none down from Bronze
 test('the group table marks the zones, the member and the flags; the legend says what each zone does',()=>{
   const d=group(3,12,{up:7,reborn:0,down:5});
   d.standings.forEach((s,i)=>{s.zone=i<7?'up':i>=7?'down':'stay';});
-  const html=V.meHtml(d,'ko',{settingsHref:'/#/community/account?section=learning'});
+  const html=V.meHtml(d,'ko',{settingsHref:'/#/me/settings?section=learning'});
   assert.equal((html.match(/lg-z-up/g)||[]).length,7);assert.equal((html.match(/lg-z-down/g)||[]).length,5);
   assert.match(html,/class="lg-z-up lg-me" aria-current="true"/);
   assert.match(html,/flagcdn\.com\/w40\/kr\.png/);assert.match(html,/2환생/);

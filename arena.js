@@ -253,20 +253,20 @@ async function arMount() {
     if(!alive())return;cm.me=bootstrap.user;cm.meChecked=true;ar.health=bootstrap.health||ar.health;
   }else if(a==='me'){
     /* signed out: no account request (it could only answer 401); the sign-in form, then back here */
-    if(!cmTok()){try{sessionStorage.setItem('hlCmBack','#/me');}catch(_){}location.hash='#/login';return;}
+    if(!cmTok()){try{sessionStorage.setItem('hlCmBack',b==='settings'?'#/me/settings':'#/me');}catch(_){}location.hash='#/login';return;}
     bootstrap=await arMeOverview();if(!alive())return;ar.health=bootstrap.health||ar.health;
   }else if(primary){
     const health=Promise.resolve(ar.health||cmHealth());health.then(h=>{if(alive())ar.health=h;},()=>{});
     primary=await primary;version=primary.api_version||0;
     if(!version){const [,h]=await Promise.all([cmLoadMe(),health]);ar.health=h;}
   }else{const [,h]=await Promise.all([cmLoadMe(),ar.health||cmHealth()]);ar.health=h;}}
-  catch(e){if(routeAlive()&&e.code==='username_required'){await cmLoadMe();if(routeAlive()&&cm.me?.username_required)return arClaimUsername(root);}if(routeAlive()&&a==='me'&&e.status===401&&(!cmTok()||cmIdentityScope()===scope)){try{sessionStorage.setItem('hlCmBack','#/me');}catch(_){}location.hash='#/login';return;}if(alive())root.innerHTML=`<div class="cmnote">${esc(arErr(e))}</div>`;return;}
+  catch(e){if(routeAlive()&&e.code==='username_required'){await cmLoadMe();if(routeAlive()&&cm.me?.username_required)return arClaimUsername(root);}if(routeAlive()&&a==='me'&&e.status===401&&(!cmTok()||cmIdentityScope()===scope)){try{sessionStorage.setItem('hlCmBack',b==='settings'?'#/me/settings':'#/me');}catch(_){}location.hash='#/login';return;}if(alive())root.innerHTML=`<div class="cmnote">${esc(arErr(e))}</div>`;return;}
   if (!alive()) return;
   try {
     if (a === "login" || a === "signup") return arAuth(root, a);
     if (a === "oauth") return arOauthBack(root);
     if ((version || ar.health?.v || 0) < 4) { root.innerHTML = `<div class="cmnote">${arT().oldServer}</div>`; return; }
-    if (a === "me") await arMe(root, alive,bootstrap);
+    if (a === "me") await (b === "settings" ? arSettings : arMe)(root, alive,bootstrap);
     else if (a === "rank") await arRank(root, alive, b,primary);
     else if ((a === "monthly" || a === "weekly") && b === "p" && c) await arProblem(root, alive, +c,primary);
     else if ((a === "monthly" || a === "weekly") && b === "admin") await arAdmin(root, alive);
@@ -1079,56 +1079,196 @@ async function arRank(root, alive, which,preloaded) {
 }
 
 /* ── my record ── */
+/* ── the member's own pages: #/me is the profile (what you did, where you stand, what you have), #/me/settings holds
+   every setting once, in groups (?section=profile|learning|login|privacy|plan|danger). Both read one /me/overview. ── */
+const ME_T = {
+  ko: {profile: "프로필", settings: "설정", edit: "프로필 편집", publicView: "공개 프로필 보기", joined: "가입", unique: "고유번호",
+       ratingH: "월별 문제 레이팅", rating: "레이팅", rank: "전체 순위", solved: "만점 문제", total: "총점",
+       noRating: "월별 문제를 1개 풀면 레이팅이 생깁니다.", goMonthly: "이번 달 문제 보기",
+       recentH: "최근 결과", noRecent: "아직 제출한 월별 문제가 없습니다.", planH: "요금제·토큰", free: "무료",
+       tokens: "AI 채점 토큰", tokenCost: "채점 1회 0.3 · 이론·실험 세트 0.5", history: "응시·채점 기록", buy: "토큰 충전", active: "진행 중",
+       posts: "내가 쓴 글", newAcc: "가입했습니다. 닉네임은 로그인한 계정의 이름에서 가져왔습니다.", newAccGo: "설정에서 바꾸기",
+       usernameOpen: "아이디를 직접 정할 수 있습니다.", usernameGo: "설정에서 정하기",
+       menu: "설정 메뉴", back: "설정 목록", groups: {profile: "프로필", learning: "학습", login: "계정·로그인", privacy: "개인정보·AI", plan: "요금제·토큰", danger: "위험 구역", dev: "개발자"},
+       lines: {profile: "사진, 닉네임, 공개 프로필", learning: "하루 목표, 나라, 선생님 확인", login: "연결된 로그인, 비밀번호, 기기", privacy: "학습 데이터 동의, 약관",
+               plan: "AI 채점 토큰, 기록, 친구 초대", danger: "계정 삭제", dev: "모델 테스트, 운영 가이드, 통계"},
+       avatar: "프로필 사진", avatarHelp: "JPG · PNG · WebP. 정사각형으로 잘라 씁니다.", nickname: "닉네임", username: "아이디",
+       publicH: "공개 학습 프로필", learningH: "하루 목표와 나라", teacherH: "선생님 확인", linkedH: "연결된 로그인",
+       securityH: "비밀번호·복구 이메일", recover: "비밀번호를 잊었을 때", devicesH: "로그인된 기기",
+       devicesHelp: "기기를 잃어버렸거나 다른 곳에 로그인한 채로 두었다면, 이 기기를 뺀 모든 기기에서 로그아웃하세요.",
+       logoutOthers: "다른 기기에서 모두 로그아웃", signOut: "이 기기에서 로그아웃", tokensH: "AI 채점 토큰", inviteH: "친구 초대",
+       deleteH: "계정 삭제", noPw: "첫 비밀번호를 만들려면 아래 ‘비밀번호·복구 이메일’에서 복구 이메일을 확인해 주세요."},
+  en: {profile: "Profile", settings: "Settings", edit: "Edit profile", publicView: "View public profile", joined: "Joined", unique: "unique identifier",
+       ratingH: "Monthly Problems rating", rating: "Rating", rank: "Overall rank", solved: "Full marks", total: "Total",
+       noRating: "Solve one Monthly Problem to get a rating.", goMonthly: "See this month's problems",
+       recentH: "Recent results", noRecent: "No Monthly Problem submissions yet.", planH: "Plan and tokens", free: "Free",
+       tokens: "AI grading tokens", tokenCost: "0.3 per grading · 0.5 for a theory + experiment set", history: "Attempts & grading history", buy: "Get tokens", active: "In progress",
+       posts: "My posts", newAcc: "Welcome! Your nickname was taken from the account you signed in with.", newAccGo: "Change it in Settings",
+       usernameOpen: "You can choose your own username.", usernameGo: "Choose it in Settings",
+       menu: "Settings menu", back: "All settings", groups: {profile: "Profile", learning: "Learning", login: "Account & sign-in", privacy: "Privacy & AI", plan: "Plan & tokens", danger: "Danger zone", dev: "Developer"},
+       lines: {profile: "Picture, nickname, public profile", learning: "Daily goal, country, teacher verification", login: "Sign-in methods, password, devices", privacy: "Learning-data consent, terms",
+               plan: "AI grading tokens, history, invites", danger: "Delete the account", dev: "Model test, operations guide, statistics"},
+       avatar: "Profile picture", avatarHelp: "JPG, PNG or WebP, cropped to a square.", nickname: "Nickname", username: "Username",
+       publicH: "Public learning profile", learningH: "Daily goal and country", teacherH: "Teacher verification", linkedH: "Sign-in methods",
+       securityH: "Password and recovery email", recover: "Forgot your password", devicesH: "Signed-in devices",
+       devicesHelp: "Lost a device, or signed in somewhere you no longer use? End every other session; this device stays signed in.",
+       logoutOthers: "Sign out on other devices", signOut: "Sign out on this device", tokensH: "AI grading tokens", inviteH: "Invite friends",
+       deleteH: "Delete account", noPw: "To create your first password, verify a recovery email under ‘Password and recovery email’ below."}};
+const meT = () => ME_T[lang === "en" ? "en" : "ko"];
+const ME_GROUPS = ["profile", "learning", "login", "privacy", "plan", "danger"];
+const ME_ICON = {back: '<svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  next: '<svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>'};
+/* the tabs shared by the profile and the settings */
+function meTabs(current) {
+  const M = meT();
+  return `<div role="navigation" class="ds-tabs me-tabs" aria-label="${M.profile} · ${M.settings}"><a href="#/me"${current === "me" ? ' aria-current="page"' : ""}>${M.profile}</a><a href="#/me/settings"${current === "settings" ? ' aria-current="page"' : ""}>${M.settings}</a></div>`;
+}
+function meHead(j, compact) {
+  const M = meT(), me = cm.me, joined = me.created_at ? cmFull(me.created_at).slice(0, 10) : "";
+  return `<div class="me-head${compact ? " compact" : ""}"><span class="me-av" id="meAv">${cmAv(me.nickname, "l", me.avatar)}</span>
+    <div class="me-id"><h1 id="meName">${esc(me.nickname)}</h1><p class="me-sub">@${esc(me.username)}${me.username_kind === "generated" ? ` · ${M.unique}` : ""}${joined ? ` · ${M.joined} ${joined}` : ""}${me.role === "admin" ? ' · <span class="ds-chip">admin</span>' : ""}</p>
+      ${j ? `<p class="me-chips"><span class="ds-chip">${lang === "en" ? "Monthly" : "월별"} ${arTier(j.lv)}${j.rating ? ` · ${j.rating}` : ""}</span></p>` : ""}</div>
+    ${compact ? "" : `<div class="me-acts"><a class="ds-btn secondary sm" href="#/me/settings?section=profile">${M.edit}</a><a class="ds-btn ghost sm" href="#/community/user/${encodeURIComponent(me.nickname)}">${M.publicView}</a></div>`}</div>`;
+}
 async function arMe(root, alive,overview) {
-  const T = arT();
+  const T = arT(), M = meT();
   if (!cm.me) { try { sessionStorage.setItem("hlCmBack", "#/me"); } catch (e) {} location.hash = "#/login"; return; }
   overview=overview||await arMeOverview();if(!alive())return;
   const j = overview.stats;
   j.lv = j.lv || 0; j.rating = j.rating || 0;               // a server from before the rating sends neither
-  root.innerHTML = `
-    <div class="cmtop"><div><h1>${cmAv(cm.me.nickname, "", cm.me.avatar)} ${esc(cm.me.nickname)} ${arTier(j.lv)}</h1><p>@${esc(cm.me.username)}${cm.me.username_kind==='generated'?` · ${lang==='ko'?'고유번호':'Unique identifier'}`:''}</p></div>
-      <div style="display:flex;gap:6px"><a class="cmbtn sm" href="#/community/account">${T.settings}</a><button class="cmbtn sm" id="arLogout">${T.logout}</button></div></div>
-    ${arModelTestLink()}
-    ${cm.me.username_setup_available?`<div id="arUsernameSetup"></div>`:""}
-    <div class="arstats"><div><small>${T.rating}</small><b>${j.rating}</b></div><div><small>${T.myRank}</small><b>${j.rank || "–"}</b></div><div><small>${T.solvedN}</small><b>${j.solved}</b></div><div><small>${T.myTotal}</small><b>${j.total}</b></div></div>
-    ${(() => { const at = j.tierAt || [], lo = j.lv >= 1 ? at[j.lv - 1] : 0, hi = at[j.lv]; if (hi == null) return "";
-      const f = Math.max(0, Math.min(1, (j.rating - lo) / (hi - lo)));
-      return `<div class="arprog"><div class="arprogh">${arTier(j.lv)}<span>${lang === "en" ? `<b>${hi - j.rating}</b> to ${tierName(j.lv + 1)}` : `${tierName(j.lv + 1)}까지 <b>${hi - j.rating}</b>`}</span></div><div class="arbar"><i style="width:${(f * 100).toFixed(1)}%;background:${TIER_COL[tierKey(j.lv + 1)]}"></i></div></div>`; })()}
-    ${(() => { let n = false; try { n = sessionStorage.getItem("hlArNew") === "1"; sessionStorage.removeItem("hlArNew"); } catch (e) {} return n ? `<div class="cmnote" style="margin-bottom:14px">${T.oauthNew}</div>` : ""; })()}
-    <div class="arpanel armeset"><h3>${T.nickH}</h3><form id="arNick" class="arq"><input name="n" value="${esc(cm.me.nickname)}" maxlength="16"><button class="cmbtn sm pri">${T.change}</button><span class="arinfo"></span><span class="cmnick" style="flex-basis:100%"></span></form>
-      <h3 style="margin-top:14px">${CMT[lang].avatarH}</h3><div id="arAv"><div class="arq"><label class="cmbtn sm">${CMT[lang].avatarPick}<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
-        <button class="cmbtn sm" type="button" data-del ${cm.me.avatar ? "" : "hidden"}>${CMT[lang].avatarDel}</button><span class="arinfo cmerr"></span></div></div>
-      <h3 style="margin-top:14px">${T.linkH}</h3><div id="arIds" class="arids"></div></div>
-    <div class="arpanel" id="arSecurity"></div>
-    <div class="arpanel" id="arTrain"></div>
-    <div class="arpanel" id="arLabMe"></div>
-    <div class="arpanel"><h3>${T.recent}</h3>${j.subs.length ? `<table class="cmtbl artbl"><tbody>${j.subs.map((s) => `<tr><td style="width:96px">${esc(arPeriodLabel(s))}</td>
-      <td class="t"><a href="#/monthly/p/${s.problem_id}">${s.no}. ${esc(lang === "en" ? s.title_en : s.title_ko)}</a></td>
-      <td style="width:110px"><b>${s.status === "graded" ? s.score + " / " + s.points : T[s.status] || s.status}</b></td><td style="width:130px">${cmShort(s.created_at)}</td></tr>`).join("")}</tbody></table>` : `<p class="arempty">${T.empty}</p>`}</div>`;
-  if(cm.me.username_setup_available&&typeof cmAccountUsername==='function')cmAccountUsername(root.querySelector("#arUsernameSetup"),()=>{if(alive())arMount();});
-  cmAvatarForm(root.querySelector("#arAv"), () => { const h = root.querySelector(".cmtop h1"); if (h) h.innerHTML = `${cmAv(cm.me.nickname, "", cm.me.avatar)} ${esc(cm.me.nickname)} ${arTier(j.lv)}`; });
-  const nf = root.querySelector("#arNick");
-  const nickFree = cmNickCheck(nf.n, nf.querySelector(".cmnick"), cm.me.nickname);
-  nf.onsubmit = async (e) => { e.preventDefault(); const info = nf.querySelector(".arinfo"); info.textContent = "";
-    if (await nickFree() === false) { info.textContent = cmErr({code: "nickname_taken"}); return; }
-    try { const r = await cmApi("PATCH", "/me", {nickname: nf.n.value.trim()}); cm.me.nickname = r.nickname; nf.n.value = r.nickname; info.textContent = T.done; arChip();
-      const h = root.querySelector(".cmtop h1"); if (h) h.innerHTML = `${cmAv(cm.me.nickname, "", cm.me.avatar)} ${esc(cm.me.nickname)} ${arTier(j.lv)}`; } catch (er) { info.textContent = arErr(er); } };
-  try {
-    const idj = {identities:overview.identities||[],providers:overview.providers||ar.health?.oauth||[],has_pw:overview.has_password}, have = idj.identities.map((x) => x.provider), box = root.querySelector("#arIds");
-    box.innerHTML = `<div class="oauth">${[...new Set(arProvs().concat(have))].map((p) => have.includes(p) ? `<span class="${p}">${OAUTH_ICON[p]}${(T.oauthWith[p] || p).replace(/로 계속하기|Continue with /g, "")} · ${T.connected}</span>`
-      : idj.providers.includes(p) && arProvs().includes(p) ? `<a href="#" data-p="${p}" class="${p}">${OAUTH_ICON[p]}${(T.oauthWith[p] || p).replace(/로 계속하기|Continue with /g, "")} · ${T.link}</a>` : "").join("")}</div>
-      ${idj.has_pw ? "" : `<p class="arinfo">${lang==='en'?'Verify a recovery email below to create your first password.':'첫 비밀번호를 설정하려면 아래에서 복구 이메일을 확인해 주세요.'}</p>`}`;
-    for (const a of box.querySelectorAll("a[data-p]")) a.onclick = async (e) => { e.preventDefault(); try { const t = await cmApi("POST", "/oauth/ticket"); sessionStorage.setItem("hlCmBack", "#/me"); arOauthStart(a.dataset.p, t.ticket); } catch (er) { cmToast(arErr(er)); } };
-  } catch (e) {}
-  const security=root.querySelector('#arSecurity');
-  if(typeof cmAccountSecurity==='function')cmAccountSecurity(security,{lazy:true});
-  else if(security)security.innerHTML=`<p class="arinfo">${lang==='en'?'Open the recovery page or refresh to manage account security.':'계정 보안 설정은 새로고침한 뒤 이용하거나 복구 페이지를 열어 주세요.'}</p><a class="cmbtn" href="account.html?lang=${lang==='en'?'en':'ko'}#/forgot-password">${lang==='en'?'Reset password':'비밀번호 재설정'}</a>`;
-  /* the optional training consent (index.html); an older cached page without it just drops the panel */
-  const train=root.querySelector('#arTrain');if(typeof cmTrainToggle==='function')cmTrainToggle(train,overview.user||{});else if(train)train.remove();
-  if ((ar.health || {}).lab) {const x=overview; const el = root.querySelector("#arLabMe"); if (!el) return; const L = LBT[lang === "en" ? "en" : "ko"];
-    el.innerHTML = `<h3>⏱ ${L.h}</h3><p style="margin:0 0 8px">${L.tokens(x.tokens)}${x.active ? ` · <b>${L.st[x.active.status]}</b>: ${esc(x.active.comp.toUpperCase())} ${x.active.year}` : ""}</p><a class="cmbtn sm" href="#/lab">${L.all}</a>`; }
-  else { const el = root.querySelector("#arLabMe"); if (el) el.remove(); }
-  root.querySelector("#arLogout").onclick = async () => { try { await cmApi("POST", "/logout"); } catch (e) {} cmTok(null); cm.me = null; location.hash = "#/monthly"; arChip(); };
+  const fresh = (() => { let n = false; try { n = sessionStorage.getItem("hlArNew") === "1"; sessionStorage.removeItem("hlArNew"); } catch (e) {} return n; })();
+  const at = j.tierAt || [], lo = j.lv >= 1 ? at[j.lv - 1] : 0, hi = at[j.lv];
+  const prog = hi == null ? "" : (() => { const f = Math.max(0, Math.min(1, (j.rating - lo) / (hi - lo)));
+    return `<div class="me-prog"><div class="me-prog-h">${arTier(j.lv)}<span>${lang === "en" ? `<b>${hi - j.rating}</b> to ${tierName(j.lv + 1)}` : `${tierName(j.lv + 1)}까지 <b>${hi - j.rating}</b>`}</span></div>
+      <div class="me-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="${esc(tierName(j.lv + 1))}"><i style="width:${(f * 100).toFixed(1)}%"></i></div></div>`; })();
+  const status = (s) => s.status === "graded" ? `<span class="ds-chip ok">${s.score} / ${s.points}</span>` : `<span class="ds-chip warn">${T[s.status] || esc(s.status)}</span>`;
+  const lab = (ar.health || overview.health || {}).lab;
+  root.innerHTML = `<div class="me-page">
+    ${meHead(j)}
+    ${meTabs("me")}
+    ${fresh ? `<aside class="ds-banner"><p>${M.newAcc} <a href="#/me/settings?section=profile">${M.newAccGo}</a></p></aside>` : ""}
+    ${cm.me.username_setup_available ? `<aside class="ds-banner"><p>${M.usernameOpen} <a href="#/me/settings?section=profile">${M.usernameGo}</a></p></aside>` : ""}
+    <div class="me-grid"><div class="me-col">
+      <div id="meActivity"></div>
+      <section class="ds-card" aria-labelledby="meRatingH"><div class="ds-card-h"><h2 id="meRatingH">${M.ratingH}</h2><a href="#/rank">${lang === "en" ? "Ranking" : "랭킹"}</a></div>
+        ${j.subs.length || j.rating ? `<div class="me-stats"><div class="ds-stat"><b>${j.rating}</b><span>${M.rating}</span></div><div class="ds-stat"><b>${j.rank || "–"}</b><span>${M.rank}</span></div>
+          <div class="ds-stat"><b>${j.solved}</b><span>${M.solved}</span></div><div class="ds-stat"><b>${j.total}</b><span>${M.total}</span></div></div>${prog}`
+        : `<p class="ds-empty">${M.noRating} <a href="#/monthly">${M.goMonthly}</a></p>`}</section>
+      <section class="ds-card" aria-labelledby="meRecentH"><div class="ds-card-h"><h2 id="meRecentH">${M.recentH}</h2></div>
+        ${j.subs.length ? `<ul class="ds-list">${j.subs.map((s) => `<li><a class="ds-row" href="#/monthly/p/${s.problem_id}"><span class="ds-row-main"><b>${s.no}. ${esc(lang === "en" ? s.title_en : s.title_ko)}</b><small>${esc(arPeriodLabel(s))} · ${cmShort(s.created_at)}</small></span>${status(s)}</a></li>`).join("")}</ul>`
+        : `<p class="ds-empty">${M.noRecent}</p>`}</section>
+    </div><div class="me-col">
+      ${lab ? `<section class="ds-card" id="arLabMe" aria-labelledby="mePlanH"><div class="ds-card-h"><h2 id="mePlanH">${M.planH}</h2><span class="ds-chip">${M.free}</span></div>
+        <ul class="ds-list"><li class="ds-row"><span class="ds-row-main"><span>${M.tokens}</span><small>${M.tokenCost}</small></span><span class="me-num"><b>${overview.tokens}</b></span></li>
+        ${overview.active ? `<li><a class="ds-row" href="#/lab"><span class="ds-row-main"><span>${M.active}</span><small>${esc(overview.active.comp.toUpperCase())} ${overview.active.year} · ${esc(LBT[lang === "en" ? "en" : "ko"].st[overview.active.status] || overview.active.status)}</small></span>${ME_ICON.next}</a></li>` : ""}</ul>
+        <p class="me-btns"><a class="ds-btn primary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></section>` : ""}
+      <section class="ds-card"><ul class="ds-list">
+        <li><a class="ds-row" href="#/community/user/${encodeURIComponent(cm.me.nickname)}"><span class="ds-row-main"><span>${M.posts}</span></span>${ME_ICON.next}</a></li>
+        <li><a class="ds-row" href="#/me/settings?section=learning"><span class="ds-row-main"><span>${M.groups.learning}</span><small>${M.lines.learning}</small></span>${ME_ICON.next}</a></li>
+        <li><a class="ds-row" href="#/me/settings?section=login"><span class="ds-row-main"><span>${M.groups.login}</span><small>${M.lines.login}</small></span>${ME_ICON.next}</a></li></ul></section>
+    </div></div></div>`;
+  /* the activity, the streak and the badges (profile-view.js, when loaded) */
+  if (window.HL_PROFILE?.mountMe) try { window.HL_PROFILE.mountMe(root.querySelector("#meActivity"), {overview, alive}); } catch (e) {}
+}
+
+/* #/me/settings: a list of groups (the left column on wide screens, the whole page on a phone with no section chosen),
+   and the chosen group's card. Each group shows its rows only; nothing else on the page loads with it. */
+function meSection() {
+  const s = new URLSearchParams(location.hash.split("?")[1] || "").get("section") || "";
+  return ME_GROUPS.includes(s) || (s === "dev" && cm.me?.role === "admin") ? s : "";
+}
+async function arSettings(root, alive, overview) {
+  const T = arT(), M = meT(), C = CMT[lang];
+  if (!cm.me) { try { sessionStorage.setItem("hlCmBack", "#/me/settings"); } catch (e) {} location.hash = "#/login"; return; }
+  overview = overview || await arMeOverview(); if (!alive()) return;
+  const chosen = meSection(), sec = chosen || "profile", groups = ME_GROUPS.concat(cm.me.role === "admin" ? ["dev"] : []);
+  const row = (main, end, cls) => `<div class="ds-row${cls ? " " + cls : ""}"><span class="ds-row-main">${main}</span>${end || ""}</div>`;
+  const body = {
+    profile: () => `
+      <div class="set-item" id="arAv"><h3>${M.avatar}</h3>${row(`<span class="me-av-row"><span id="setAvBox">${cmAv(cm.me.nickname, "l", cm.me.avatar)}</span><small>${M.avatarHelp}</small></span>`,
+        `<span class="me-btns"><label class="ds-btn secondary sm">${C.avatarPick}<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button class="ds-btn ghost sm" type="button" data-del ${cm.me.avatar ? "" : "hidden"}>${C.avatarDel}</button></span>`)}<p class="cmerr" role="status"></p></div>
+      <form class="set-item" id="arNick"><h3><label for="arNickIn">${M.nickname}</label></h3>
+        <div class="set-inline"><input id="arNickIn" name="n" value="${esc(cm.me.nickname)}" required minlength="2" maxlength="16" autocomplete="nickname"><button class="ds-btn primary sm">${T.change}</button></div>
+        <small class="set-help">${C.nicknameHelp}</small><span class="cmnick"></span><span class="arinfo" role="status"></span></form>
+      ${cm.me.username_setup_available ? `<div class="set-item"><h3>${M.username}</h3><div id="arUsernameSetup"></div></div>` : ""}
+      <div class="set-item" id="hlgProfile"></div>`,
+    learning: () => `<div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div>`,
+    login: () => `
+      <div class="set-item"><h3>${M.linkedH}</h3><div id="arIds" class="arids"></div></div>
+      <div class="set-item" id="arSecurity"></div>
+      <div class="set-item" data-sessions><h3>${M.devicesH}</h3><p class="set-help">${M.devicesHelp}</p>
+        <p class="me-btns"><button type="button" class="ds-btn secondary sm" id="cmLogoutOthers">${M.logoutOthers}</button><button type="button" class="ds-btn ghost sm" id="arLogout">${M.signOut}</button></p><p class="set-help" id="cmLogoutOthersMsg" role="status"></p></div>`,
+    privacy: () => `<div class="set-item" id="arTrain"></div><div class="set-item" id="cmAiTrain"></div>`,
+    plan: () => `
+      <div class="set-item" id="arLabMe"><h3>${M.tokensH}</h3>${row(`<span>${M.tokens}</span><small>${M.tokenCost}</small>`, `<span class="me-num"><b>${overview.tokens ?? 0}</b></span>`)}
+        ${overview.active ? row(`<span>${M.active}</span><small>${esc(overview.active.comp.toUpperCase())} ${overview.active.year}</small>`, `<a class="ds-btn ghost sm" href="#/lab">${LBT[lang === "en" ? "en" : "ko"].resume}</a>`) : ""}
+        <p class="me-btns"><a class="ds-btn primary sm" href="#/lab">${M.buy}</a><a class="ds-btn ghost sm" href="#/lab">${M.history}</a></p></div>
+      <div class="set-item"><h3>${M.inviteH}</h3><div id="hlgRef"></div></div>`,
+    danger: () => `<div class="set-item"><h3>${M.deleteH}</h3><p class="set-help">${C.delAccHelp}</p><p class="me-btns"><button class="ds-btn danger sm" type="button" id="cmDelAcc">${C.delAcc}</button></p></div>`,
+    dev: () => `<div role="navigation" class="set-item" aria-label="${M.groups.dev}"><ul class="ds-list">${[["#/lab/model-test", lang === "en" ? "Model test" : "모델 테스트"], ["#/lab/server-guide", lang === "en" ? "Server & operations guide" : "서버 구조·운영 가이드"],
+      ["#/lab/admin-stats", lang === "en" ? "Site statistics" : "사이트 통계"], ["#/admin/teachers", lang === "en" ? "Teacher verification" : "선생님 확인"]].map(([h, l]) => `<li><a class="ds-row" href="${h}"><span class="ds-row-main"><span>${l}</span></span>${ME_ICON.next}</a></li>`).join("")}</ul></div>`
+  };
+  root.innerHTML = `<div class="me-page me-settings${chosen ? " has-section" : ""}">
+    ${meHead(null, true)}
+    ${meTabs("settings")}
+    <div class="set-layout">
+      <div role="navigation" class="set-nav" aria-label="${M.menu}"><ul class="ds-list">${groups.map((g) => `<li><a class="ds-row${g === "danger" ? " set-danger" : ""}" href="#/me/settings?section=${g}"${g === sec ? ' aria-current="page"' : ""}><span class="ds-row-main"><b>${M.groups[g]}</b><small>${M.lines[g]}</small></span>${ME_ICON.next}</a></li>`).join("")}</ul></div>
+      <section class="ds-card set-group${sec === "danger" ? " set-danger" : ""}" id="set-${sec}" data-group="${sec}" aria-labelledby="setH">
+        <a class="set-back" href="#/me/settings">${ME_ICON.back}${M.back}</a>
+        <h2 id="setH">${M.groups[sec]}</h2>${body[sec]()}</section>
+    </div></div>`;
+  const G = window.HL_GROWTH;
+  if (sec === "profile") {
+    cmAvatarForm(root.querySelector("#arAv"), () => { for (const s of ["#setAvBox", "#meAv"]) { const b = root.querySelector(s); if (b) b.innerHTML = cmAv(cm.me.nickname, "l", cm.me.avatar); } });
+    const nf = root.querySelector("#arNick"), nickFree = cmNickCheck(nf.n, nf.querySelector(".cmnick"), cm.me.nickname);
+    nf.onsubmit = async (e) => { e.preventDefault(); const info = nf.querySelector(".arinfo"); info.textContent = "";
+      if (await nickFree() === false) { info.textContent = cmErr({code: "nickname_taken"}); return; }
+      try { const r = await cmApi("PATCH", "/me", {nickname: nf.n.value.trim()}); cm.me.nickname = r.nickname; nf.n.value = r.nickname; info.textContent = T.done; arChip();
+        const h = root.querySelector("#meName"); if (h) h.textContent = r.nickname; } catch (er) { info.textContent = arErr(er); } };
+    if (cm.me.username_setup_available && typeof cmAccountUsername === "function") cmAccountUsername(root.querySelector("#arUsernameSetup"), () => { if (alive()) arMount(); });
+    const pub = root.querySelector("#hlgProfile"); if (G?.mountProfileToggle) G.mountProfileToggle(pub, alive); else pub?.remove?.();
+  }
+  if (sec === "learning") {
+    if (typeof cmLearningSettings === "function") cmLearningSettings(root.querySelector("#cmLearning"), alive);
+    const t = root.querySelector("#hlgTeacher"); if (G?.mountTeacher) G.mountTeacher(t, alive); else t?.remove?.();
+  }
+  if (sec === "login") {
+    try {
+      const idj = {identities: overview.identities || [], providers: overview.providers || ar.health?.oauth || [], has_pw: overview.has_password}, have = idj.identities.map((x) => x.provider), box = root.querySelector("#arIds");
+      const name = (p) => (T.oauthWith[p] || p).replace(/로 계속하기|Continue with /g, "");
+      box.innerHTML = `<div class="oauth">${[...new Set(arProvs().concat(have))].map((p) => have.includes(p) ? `<span class="${p}">${OAUTH_ICON[p]}${name(p)} · ${T.connected}</span>`
+        : idj.providers.includes(p) && arProvs().includes(p) ? `<a href="#" data-p="${p}" class="${p}">${OAUTH_ICON[p]}${name(p)} · ${T.link}</a>` : "").join("")}</div>
+        ${idj.has_pw ? "" : `<p class="set-help">${M.noPw}</p>`}`;
+      for (const a of box.querySelectorAll("a[data-p]")) a.onclick = async (e) => { e.preventDefault(); try { const t = await cmApi("POST", "/oauth/ticket"); sessionStorage.setItem("hlCmBack", "#/me/settings?section=login"); arOauthStart(a.dataset.p, t.ticket); } catch (er) { cmToast(arErr(er)); } };
+    } catch (e) {}
+    const security = root.querySelector("#arSecurity");
+    if (typeof cmAccountSecurity === "function") cmAccountSecurity(security, {lazy: true});
+    else if (security) security.innerHTML = `<h3>${M.securityH}</h3><p class="set-help">${lang === "en" ? "Open the recovery page or refresh to manage account security." : "계정 보안 설정은 새로고침한 뒤 이용하거나 복구 페이지를 열어 주세요."}</p><a class="ds-btn secondary sm" href="account.html?lang=${lang === "en" ? "en" : "ko"}#/forgot-password">${M.recover}</a>`;
+    root.querySelector("#cmLogoutOthers").onclick = async (e) => { const b = e.currentTarget, msg = root.querySelector("#cmLogoutOthersMsg"); b.disabled = true;
+      try { const r = await cmApi("POST", "/logout/others"); msg.textContent = lang === "en" ? `Done: ${r.ended} other session(s) ended.` : `완료: 다른 기기 ${r.ended}곳에서 로그아웃했습니다.`; }
+      catch (er) { msg.textContent = lang === "en" ? "Could not complete. Try again." : "처리하지 못했습니다. 다시 시도하세요."; } finally { b.disabled = false; } };
+    root.querySelector("#arLogout").onclick = async () => { try { await cmApi("POST", "/logout"); } catch (e) {} cmTok(null); cm.me = null; location.hash = "#/"; arChip(); };
+  }
+  if (sec === "privacy") {
+    /* the optional training consents (index.html); an older cached page without them just drops the rows */
+    const train = root.querySelector("#arTrain"); if (typeof cmTrainToggle === "function") cmTrainToggle(train, overview.user || {}); else train?.remove?.();
+    const ai = root.querySelector("#cmAiTrain"); if (typeof cmAiTrainToggle === "function") cmAiTrainToggle(ai); else ai?.remove?.();
+  }
+  if (sec === "plan") {
+    if (!(ar.health || overview.health || {}).lab) root.querySelector("#arLabMe")?.remove?.();
+    const ref = root.querySelector("#hlgRef"); if (G?.mountReferral) G.mountReferral(ref, alive); else ref?.closest?.(".set-item")?.remove?.();
+  }
+  if (sec === "danger") root.querySelector("#cmDelAcc").onclick = async () => {
+    if (!confirm(C.confirmDelAcc)) return;
+    try { await cmApi("DELETE", "/me"); cmTok(null); cm.me = null; location.hash = "#/"; arChip(); }
+    catch (e) {
+      /* deleting needs a sign-in from the last 15 minutes: sign out here, sign in again, and come back to this group */
+      if (e && e.code === "recent_login_required" && confirm(cmErr(e) + (lang === "ko" ? "\n지금 다시 로그인할까요?" : "\nSign in again now?"))) {
+        try { await cmApi("POST", "/logout"); } catch (x) {} cmTok(null); cm.me = null;
+        try { sessionStorage.setItem("hlCmBack", "#/me/settings?section=danger"); } catch (x) {} location.hash = "#/login"; return; }
+      cmToast(cmErr(e)); }
+  };
+  if (chosen) root.querySelector(".set-group")?.scrollIntoView?.({block: "nearest"});
 }
 
 /* ── exam mode: tokens, exams, marks ── */

@@ -1065,7 +1065,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=fca6da453ba0">
+<link rel="stylesheet" href="site-design.css?v=12b7a2cadc58">
 <link rel="stylesheet" href="guide.css?v=022546be75f1">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1220,7 +1220,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=f82ca796205a"></script>
+<script src="site-catalogue.js?v=ad838a9a1607"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=af0e919623fe"></script>
@@ -1240,7 +1240,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
-<script src="growth.js?v=21e72309f5b5"></script>
+<script src="growth.js?v=bacdf07ba758"></script>
 <style>
 .ws-group-panel{background:var(--paper,#fff);border:1px solid var(--rule,#d5dbe6);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
 .ws-group-panel summary{cursor:pointer;font-weight:600}
@@ -9748,7 +9748,7 @@ const CMT = {
     tags:{gen:"일반", q:"질문", info:"정보", review:"후기", bug:"버그", notice:"공지"}, tagAll:"전체",
     sorts:{new:"최신순", hot:"인기순", top:"추천순", cmt:"댓글순"}, vList:"목록", vCard:"카드",
     cols:{no:"번호", tag:"말머리", title:"제목", au:"글쓴이", dt:"작성일", v:"조회", r:"추천"},
-    login:"로그인", signup:"회원가입", logout:"로그아웃", account:"내 정보", write:"글쓰기",
+    login:"로그인", signup:"회원가입", logout:"로그아웃", account:"내 정보", settings:"설정", write:"글쓰기",
     search:"검색", fAll:"제목+내용", fTitle:"제목", fAuthor:"글쓴이", searchPh:"검색어", loading:"불러오는 중…",
     empty:"아직 글이 없습니다. 첫 글을 써 보세요!", noResult:"검색 결과가 없습니다.",
     off:"<b>커뮤니티 서버에 연결하지 못했습니다.</b> 잠시 뒤에 다시 와 주세요.",
@@ -9824,7 +9824,7 @@ const CMT = {
     tags:{gen:"General", q:"Question", info:"Info", review:"Review", bug:"Bug", notice:"Notice"}, tagAll:"All",
     sorts:{new:"New", hot:"Hot", top:"Top", cmt:"Most comments"}, vList:"List", vCard:"Cards",
     cols:{no:"No.", tag:"Tag", title:"Title", au:"Author", dt:"Date", v:"Views", r:"Votes"},
-    login:"Log in", signup:"Sign up", logout:"Log out", account:"Profile", write:"New post",
+    login:"Log in", signup:"Sign up", logout:"Log out", account:"Profile", settings:"Settings", write:"New post",
     search:"Search", fAll:"Title + text", fTitle:"Title", fAuthor:"Author", searchPh:"Search", loading:"Loading…",
     empty:"No posts yet. Be the first!", noResult:"Nothing matched.",
     off:"<b>Couldn't reach the community server.</b> Please come back in a little while.",
@@ -10171,7 +10171,7 @@ function cmRailHtml(active){
   const cnt=k=>{ const b=B[k]; if(!b) return ""; return b.today>0 ? `<span class="new">${b.today}</span>` : `<span class="cnt">${b.n}</span>`; };
   const me = cm.me
     ? `<div class="me">${cmAv(cm.me.nickname,"",cm.me.avatar)}<div style="min-width:0"><div class="nm">${cmName(cm.me)}</div><div class="sub">@${esc(cm.me.username)}${cm.me.username_kind==='generated'?` · ${lang==='ko'?'고유번호':'Unique identifier'}`:''}</div></div>
-         <div class="ops"><a href="#/community/account" title="${T.account}">⚙</a><button type="button" data-cm="logout" title="${T.logout}">⎋</button></div></div>`
+         <div class="ops"><a href="#/me/settings" title="${T.settings}" aria-label="${T.settings}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" data-cm="logout" title="${T.logout}" aria-label="${T.logout}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>`
     : `<div class="auth"><a class="pri" href="#/community/login">${T.login}</a><a class="sec2" href="#/community/signup">${T.signup}</a></div>`;
   return `<div class="srv"><img src="${logo}" alt=""><b>HaslaLab</b></div>
     <div class="servers">${[["ko","🇰🇷","한국어 서버"],["en","🇬🇧","English server"]].map(([l,f,n])=>`<button type="button" class="${lang===l?"on":""}" data-srv="${l}" title="${n}"><span>${f}</span>${n}</button>`).join("")}</div>
@@ -10346,7 +10346,7 @@ async function cmList(root, o, alive,preloaded){
   const writeTo = cmIsBoard(o.where) ? "/"+o.where : "";
   root.innerHTML=`<div class="cmpanel">
     <div class="cmbh"><div><h2><span>${icon}</span> ${name}</h2><p>${T.boardDesc[o.where]||""}</p></div><span class="sp"></span>
-      ${cm.me?`<a class="cmbtn cmm" href="#/community/account">${cmAv(cm.me.nickname,"s",cm.me.avatar)}</a>`:`<a class="cmbtn cmm" href="#/community/login">${T.login}</a>`}
+      ${cm.me?`<a class="cmbtn cmm" href="#/me" aria-label="${T.account}">${cmAv(cm.me.nickname,"s",cm.me.avatar)}</a>`:`<a class="cmbtn cmm" href="#/community/login">${T.login}</a>`}
       <a class="cmbtn pri" href="#/community/write${writeTo}">✎ ${T.write}</a></div>
     <div class="cmbar2">
       <div class="cmseg"><a href="${cmListHref({...o,where:cmIsBoard(o.where)?o.where:"all",page:1})}" class="${o.where!=="best"?"on":""}">${T.all}</a><a href="${cmListHref({...o,where:"best",page:1})}" class="${o.where==="best"?"on":""}">★ ${T.best}</a></div>
@@ -10649,10 +10649,9 @@ async function cmTrainToggle(box,known){
   const C=CMT[lang].consent,hide=()=>{if(box.style)box.style.display="none";else box.hidden=true;};let on=cm.me.train_ok===true;
   if(known){if(known.consent_required||typeof known.train_ok!=="boolean")return hide();on=known.train_ok;}
   else try{const st=await cmApi("GET","/me/consent");if(st.consent_required)return hide();on=st.train_ok===true;}catch(e){if(e.status===404)return hide();}
-  const draw=msg=>{box.innerHTML=`<h3 style="font-size:15px;margin:0 0 6px">${C.trainH}</h3><p style="font-size:13px;color:var(--graphite);margin:0 0 8px">${C.trainHelp}</p>
-    <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:13px">${on?C.trainOn:C.trainOff}</b><span style="flex:1"></span>
-    <button class="cmbtn" type="button" data-train>${on?C.trainWithdraw:C.trainGive}</button></div><span class="cmerr" style="color:${msg?"var(--graphite)":""}">${msg||""}</span>
-    <p style="font-size:12px;margin:8px 0 0"><a href="terms.html${lang==="en"?"#en":""}" target="_blank" rel="noopener">${C.policies.split(" · ")[0]}</a> · <a href="privacy.html${lang==="en"?"#en":""}" target="_blank" rel="noopener">${C.policies.split(" · ")[1]}</a></p>`;
+  const draw=msg=>{box.innerHTML=`<h3>${C.trainH}</h3><p class="set-help">${C.trainHelp}</p>
+    <div class="set-toggle"><b>${on?C.trainOn:C.trainOff}</b><button class="ds-btn secondary sm" type="button" data-train>${on?C.trainWithdraw:C.trainGive}</button></div><span class="cmerr${msg?" set-ok":""}" role="status">${msg||""}</span>
+    <p class="set-links"><a href="terms.html${lang==="en"?"#en":""}" target="_blank" rel="noopener">${C.policies.split(" · ")[0]}</a> · <a href="privacy.html${lang==="en"?"#en":""}" target="_blank" rel="noopener">${C.policies.split(" · ")[1]}</a></p>`;
     box.querySelector("[data-train]").onclick=async()=>{
       try{const r=await cmApi("POST","/me/consent/train",{train:!on});on=r.train_ok===true;if(cm.me)cm.me.train_ok=on;draw(on?C.trainGiven:C.trainWithdrawn);}
       catch(e){box.querySelector(".cmerr").textContent=cmErr(e);}
@@ -10664,9 +10663,8 @@ async function cmAiTrainToggle(box){
   if(!box||!cm.me)return;
   const C=CMT[lang].consent,hide=()=>{box.hidden=true;};let on=false;
   try{const st=await cmApi("GET","/me/consent");if(st.consent_required)return hide();on=st.ai_train_ok===true;}catch(e){return hide();}
-  const draw=msg=>{box.innerHTML=`<h3 style="font-size:15px;margin:0 0 6px">${C.aiTrainH}</h3><p style="font-size:13px;color:var(--graphite);margin:0 0 8px">${C.aiTrainHelp}</p>
-    <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:13px">${on?C.trainOn:C.trainOff}</b><span style="flex:1"></span>
-    <button class="cmbtn" type="button" data-ai-train>${on?C.trainWithdraw:C.trainGive}</button></div><span class="cmerr" style="color:${msg?"var(--graphite)":""}">${msg||""}</span>`;
+  const draw=msg=>{box.innerHTML=`<h3>${C.aiTrainH}</h3><p class="set-help">${C.aiTrainHelp}</p>
+    <div class="set-toggle"><b>${on?C.trainOn:C.trainOff}</b><button class="ds-btn secondary sm" type="button" data-ai-train>${on?C.trainWithdraw:C.trainGive}</button></div><span class="cmerr${msg?" set-ok":""}" role="status">${msg||""}</span>`;
     box.querySelector("[data-ai-train]").onclick=async()=>{
       try{const r=await cmApi("POST","/me/consent/ai-train",{on:!on});on=r.ai_train_ok===true;draw(on?C.aiTrainGiven:C.aiTrainWithdrawn);}
       catch(e){box.querySelector(".cmerr").textContent=cmErr(e);}
@@ -10909,18 +10907,17 @@ function cmLearnerStep(root,next){
 /* Settings: the "Learning" section of the account page */
 async function cmLearningSettings(box,alive){
   const lf=cmLF();if(!box)return;
-  const ko=lang==="ko",head=`<h3 style="font-size:15px" id="cmLearningH">${ko?"학습 설정":"Learning"}</h3>`;
+  const ko=lang==="ko",head=`<h3 id="cmLearningH">${ko?"하루 목표와 나라":"Daily goal and country"}</h3>`;
   if(!lf){box.innerHTML=head+`<p class="cmnote">${ko?"페이지를 새로고침해 주세요.":"Reload this page."}</p>`;return;}
   lf.addStyle(document);
-  box.innerHTML=head+`<p class="cmpm" style="border:0;padding:0">${CMT[lang].loading||"…"}</p>`;
+  box.innerHTML=head+`<p class="set-help">${CMT[lang].loading||"…"}</p>`;
   let value;try{value=await cmLearner(true);}catch(e){if(!alive||alive())box.innerHTML=head+`<p class="cmerr">${esc(cmErr(e))}</p>`;return;}
   if(alive&&!alive())return;
-  box.innerHTML=head+`<p style="font-size:13px;color:var(--graphite);margin:0 0 12px">${ko?"문제 풀기의 하루 목표와 기본 시험에 쓰입니다. 리그 순위에는 나라 국기가 나옵니다.":"Used for your daily goal and default exams in Practice. The league ranking shows your country's flag."}</p>
-    <form id="cmLearnForm">${lf.fieldsHtml(lang,value||{})}<div class="row" style="margin-top:12px"><span class="cmerr" role="status"></span><span class="sp"></span><button class="cmbtn pri" type="submit">${ko?"저장":"Save"}</button></div></form>`;
+  box.innerHTML=head+`<p class="set-help">${ko?"문제 풀기의 하루 목표와 기본 시험에 쓰입니다. 리그 순위에는 나라 국기가 나옵니다.":"Used for your daily goal and default exams in Practice. The league ranking shows your country's flag."}</p>
+    <form id="cmLearnForm">${lf.fieldsHtml(lang,value||{})}<div class="set-toggle"><span class="cmerr" role="status"></span><button class="ds-btn primary sm" type="submit">${ko?"저장":"Save"}</button></div></form>`;
   const f=box.querySelector("#cmLearnForm"),read=lf.wire(f,lang),out=f.querySelector(".cmerr");
-  f.onsubmit=async e=>{e.preventDefault();out.style.color="";const v=read();if(!v){out.textContent=cmLearnerMissing();return;}
-    try{await cmSaveLearner(v);out.style.color="var(--graphite)";out.textContent=ko?"저장했습니다.":"Saved.";}catch(er){out.textContent=cmErr(er);}};
-  if(/[?&]section=learning\b/.test(location.hash))box.scrollIntoView?.({block:"start"});
+  f.onsubmit=async e=>{e.preventDefault();out.classList.remove("set-ok");const v=read();if(!v){out.textContent=cmLearnerMissing();return;}
+    try{await cmSaveLearner(v);out.classList.add("set-ok");out.textContent=ko?"저장했습니다.":"Saved.";}catch(er){out.textContent=cmErr(er);}};
 }
 /* a member from before these questions: a small card on the Learn pages until it is saved ("Later" asks again next visit) */
 function mountLearnerPrompt(){
@@ -10981,80 +10978,12 @@ function cmAccountSecurity(root,{lazy=false}={}){
     const button=root.querySelector('[data-account-security]');if(button)button.onclick=()=>{button.disabled=true;mount();};
   }else mount();
 }
-async function cmAccount(root, alive){
-  const T=CMT[lang];
+/* the community's account page moved to the account settings (#/me/settings, arena.js): render() redirects old links
+   before they get here; this stays for a cached community view that still calls it */
+function cmAccount(root){
   if(!cm.me){ cmGoLogin(); return; }
-  root.innerHTML=`<div class="cmpanel">
-    <div class="cmpost" style="display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--cm-line)">
-      <span id="cmAvBox">${cmAv(cm.me.nickname,"l",cm.me.avatar)}</span><div><h2 style="margin:0">${esc(cm.me.nickname)}</h2>
-      <div class="cmpm" style="border:0;padding:4px 0 0">@${esc(cm.me.username)}${cm.me.username_kind==='generated'?` · ${lang==='ko'?'고유번호':'Unique identifier'}`:''} · ${T.joined} ${cmFull(cm.me.created_at).slice(0,10)}${cm.me.role==="admin"?' · <span class="cmtag notice">admin</span>':""}</div></div></div>
-    ${cm.me.username_setup_available?`<div id="cmUsernameSetup"></div>`:""}
-    <section class="cmform" id="cmLearning" data-learning style="border-bottom:8px solid var(--cm-soft)"></section>
-    <section class="cmform" id="cmGrowth" style="border-bottom:8px solid var(--cm-soft)"></section>
-    <section class="cmform" data-sessions style="border-bottom:8px solid var(--cm-soft)">
-      <h3 style="font-size:15px">${lang === "en" ? "Signed-in devices" : "로그인된 기기"}</h3>
-      <p class="cmpm" style="border:0;padding:0 0 8px">${lang === "en" ? "Lost a device, or signed in somewhere you no longer use? End every other session; this device stays signed in." : "기기를 잃어버렸거나 다른 곳에 로그인한 채로 두었다면, 이 기기를 뺀 모든 기기에서 로그아웃하세요."}</p>
-      <button type="button" class="cmbtn" id="cmLogoutOthers">${lang === "en" ? "Sign out on other devices" : "다른 기기에서 모두 로그아웃"}</button> <span class="cmpm" id="cmLogoutOthersMsg" role="status" style="border:0"></span>
-    </section>
-    ${cm.me.role === "admin" ? `<section class="cmform" data-developer-settings style="border-bottom:8px solid var(--cm-soft)">
-      <h3 style="font-size:15px">${lang === "en" ? "Developer environment" : "개발자 환경"}</h3>
-      <nav aria-label="${lang === "en" ? "Developer tools" : "개발자 도구"}" style="display:flex;flex-wrap:wrap;gap:8px">
-        <a class="cmbtn" href="#/lab/model-test">${lang === "en" ? "Model test" : "모델 테스트"}</a>
-        <a class="cmbtn" href="#/lab/server-guide">${lang === "en" ? "Server & operations guide" : "서버 구조·운영 가이드"}</a>
-        <a class="cmbtn" href="#/lab/admin-stats">${lang === "en" ? "Site statistics" : "사이트 통계"}</a>
-        <a class="cmbtn" href="#/admin/teachers">${lang === "en" ? "Teacher verification" : "선생님 확인"}</a>
-      </nav></section>` : ""}
-    <div class="cmform" id="cmAvatar"><h3 style="font-size:15px">${T.avatarH}</h3>
-      <div class="row"><label class="cmbtn">${T.avatarPick}<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
-      <button class="cmbtn" type="button" data-del ${cm.me.avatar?"":"hidden"}>${T.avatarDel}</button><span class="cmerr"></span><span class="sp"></span></div>
-      <small style="color:var(--graphite)">${T.avatarHelp}</small></div>
-    <form class="cmform" id="cmNick" style="border-top:8px solid var(--cm-soft)"><h3 style="font-size:15px">${T.nickH}</h3>
-      <label>${T.nickname}<input type="text" name="nickname" value="${esc(cm.me.nickname)}" required minlength="2" maxlength="16" autocomplete="nickname"><small>${T.nicknameHelp}</small><span class="cmnick"></span></label>
-      <div class="row"><span class="cmerr"></span><span class="sp"></span><button class="cmbtn pri" type="submit">${T.nickChange}</button></div></form>
-    <div class="cmbh"><h2 style="font-size:1rem">${T.myPosts}</h2></div><div id="cmMine"><p class="cmempty">${T.loading}</p></div>
-    <div id="cmSecurity" style="border-top:8px solid var(--cm-soft)"></div>
-    <div class="cmform" id="cmTrain" style="border-top:8px solid var(--cm-soft)"></div>
-    <div class="cmform" id="cmAiTrain" style="border-top:8px solid var(--cm-soft)"></div>
-    <div class="cmform" style="border-top:8px solid var(--cm-soft)">
-      <h3 style="font-size:15px">${T.delAcc}</h3>
-      <p style="font-size:13px;color:var(--graphite);margin:0">${T.delAccHelp}</p>
-      <div class="row"><span class="sp"></span><button class="cmbtn" type="button" id="cmDelAcc" style="color:#e03131;border-color:#ffc9c9">${T.delAcc}</button></div>
-    </div></div>`;
-  if(cm.me.username_setup_available)cmAccountUsername(root.querySelector("#cmUsernameSetup"),()=>{if(alive())cmAccount(root,alive);});
-  root.querySelector("#cmLogoutOthers")?.addEventListener("click",async e=>{const b=e.currentTarget,msg=root.querySelector("#cmLogoutOthersMsg");b.disabled=true;
-    try{const r=await cmApi("POST","/logout/others");msg.textContent=lang==="en"?`Done: ${r.ended} other session(s) ended.`:`완료: 다른 기기 ${r.ended}곳에서 로그아웃했습니다.`;}
-    catch(err){msg.textContent=lang==="en"?"Could not complete. Try again.":"처리하지 못했습니다. 다시 시도하세요.";}finally{b.disabled=false;}});
-  cmAvatarForm(root.querySelector("#cmAvatar"), ()=>{ const b=root.querySelector("#cmAvBox"); if(b) b.innerHTML=cmAv(cm.me.nickname,"l",cm.me.avatar); });
-  const nf=root.querySelector("#cmNick"), nOut=nf.querySelector(".cmerr"), nickFree=cmNickCheck(nf.nickname, nf.querySelector(".cmnick"), cm.me.nickname);
-  nf.onsubmit=async e=>{
-    e.preventDefault(); nOut.style.color="";
-    if(await nickFree()===false){ nOut.textContent=cmErr({code:"nickname_taken"}); return; }
-    try{ const r=await cmApi("PATCH","/me",{nickname:nf.nickname.value.trim()}); cm.me.nickname=r.nickname; nf.nickname.value=r.nickname;
-         nOut.style.color="var(--graphite)"; nOut.textContent=T.nickDone; if(typeof arChip==="function") arChip();
-         const h=root.querySelector(".cmpost h2"); if(h) h.textContent=r.nickname; const b=root.querySelector("#cmAvBox"); if(b) b.innerHTML=cmAv(cm.me.nickname,"l",cm.me.avatar); }
-    catch(er){ nOut.textContent=cmErr(er); }
-  };
-  cmLearningSettings(root.querySelector('#cmLearning'),alive);
-  if(typeof window!=="undefined")window.HL_GROWTH?.mountAccount(root.querySelector('#cmGrowth'),alive);
-  cmAccountSecurity(root.querySelector('#cmSecurity'));
-  cmTrainToggle(root.querySelector('#cmTrain'));
-  cmAiTrainToggle(root.querySelector('#cmAiTrain'));
-  root.querySelector("#cmDelAcc").onclick=async()=>{
-    if(!confirm(T.confirmDelAcc)) return;
-    try{ await cmApi("DELETE","/me"); cmTok(null); cm.me=null; location.hash="#/community"; }
-    catch(e){
-      /* Deleting needs a sign-in from the last 15 minutes: sign out here, sign in again, and come back to this page. */
-      if(e&&e.code==="recent_login_required"&&confirm(cmErr(e)+(lang==="ko"?"\n지금 다시 로그인할까요?":"\nSign in again now?"))){
-        try{ await cmApi("POST","/logout"); }catch(x){} cmTok(null); cm.me=null;
-        try{ sessionStorage.setItem("hlCmBack","#/me"); }catch(x){} location.hash="#/login"; return; }
-      cmToast(cmErr(e)); }
-  };
-  try{
-    const l=await cmApi("GET","/posts?field=author&lang="+lang+"&q="+encodeURIComponent(cm.me.nickname)); if(!alive()) return;
-    const box=document.getElementById("cmMine"); if(!box) return;
-    const mine=l.posts.filter(x=>x.nickname===cm.me.nickname);
-    box.innerHTML=mine.length?`<table class="cmtbl"><tbody>${mine.map(x=>`<tr><td class="c-tag">${cmTag(x.tag)}</td><td class="t"><a href="#/community/post/${x.id}">${esc(x.title)}</a>${x.n_comments?`<span class="cc">[${x.n_comments}]</span>`:""}</td><td class="c-dt">${cmShort(x.created_at)}</td><td class="c-r">${cmScore(x)}</td></tr>`).join("")}</tbody></table>`:`<p class="cmempty">${T.empty}</p>`;
-  }catch(e){}
+  const to="#/me/settings"+(location.hash.match(/\?.*$/)?.[0]||"");
+  if(root)root.innerHTML="";location.hash=to;
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -11074,7 +11003,7 @@ function setDocTitle(first, second){
   else if(first==="comps")       parts.push(d.hComps);
   else if(first==="community")   parts.push(d.navComm);
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
-  else if(first==="me")          parts.push(CMT[lang].account);
+  else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);
   else if(["monthly","weekly","rank"].includes(first)) parts.push(d.navWeekly);
   else if(first==="lab")         parts.push(lang==="ko"?"실전 모드":"Exam mode");
@@ -11253,6 +11182,12 @@ function render(){
     try{history.replaceState(null,"",archiveRedirect);}catch(e){location.hash=archiveRedirect;return;}
     return render();
   }
+  /* the community's account page became the account settings (#/me/settings); old links and ?section= keep working */
+  if(/^#\/community\/account(?:[/?]|$)/.test(location.hash)){
+    const to="#/me/settings"+(location.hash.match(/\?.*$/)?.[0]||"");
+    try{history.replaceState(null,"",to);}catch(e){location.hash=to;return;}
+    return render();
+  }
   const archiveRoute=window.HL_ARCHIVE?.parse(location.hash);
   if(archiveController&&archiveUsesNative(archiveRoute)&&archiveMountState?.key===archiveMountKey(archiveRoute)&&document.getElementById('archiveNative')===archiveMountState.container){
     archiveController.update({params:archiveRoute.params,lang,theme:document.documentElement.dataset.theme==='dark'?'dark':'light'});
@@ -11301,7 +11236,7 @@ function render(){
     const needs=window.HL_RUNTIME.routeNeeds(Object.hasOwn(CONTEST_STAGES,stageParent)?"#/"+[first,...parts.slice(1)].join("/"):location.hash,{known:Object.keys(window.HL_CATALOGUE.competitions),theory:window.HL_CATALOGUE.theoryKeys,versions:window.HL_CATALOGUE.versions});
     if(!siteDataLoader.ready(needs)){
       document.getElementById("view").innerHTML='<div class="shell"><div class="phead"><p role="status">'+(lang==="ko"?"자료를 불러오는 중…":"Loading archive…")+'</p></div></div>';
-      paintPageChrome(["monthly","weekly","rank","me","login","signup","oauth"].includes(first)?"weekly":first==="community"?"community":"comps");
+      paintPageChrome(first==="me"?"me":["monthly","weekly","rank","login","signup","oauth"].includes(first)?"weekly":first==="community"?"community":"comps");
       setDocTitle(first,second);paintSiteTheme();
       siteDataLoader.ensure(needs).then(()=>{if(generation===siteRenderSeq)render();},()=>{if(generation!==siteRenderSeq)return;const box=document.getElementById("view");box.innerHTML='<div class="shell"><div class="phead"><p role="alert">'+(lang==="ko"?"자료를 불러오지 못했습니다.":"Could not load the archive.")+'</p><button type="button" class="cmbtn" id="retryCatalogue">'+(lang==="ko"?"다시 불러오기":"Retry")+'</button></div></div>';document.getElementById("retryCatalogue").onclick=render;});
       return;
@@ -11321,7 +11256,7 @@ function render(){
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM){ html=HL_HPHO_EXAM.view(); active="weekly"; }
   else if(first==="hpho"&&window.HL_HPHO){ html=HL_HPHO.view(); active="hpho"; }
-  else if(["monthly","weekly","rank","me","login","signup","oauth","lab"].includes(first)){ html=viewArena(first); active=first==="lab"?"comps":"weekly"; }
+  else if(["monthly","weekly","rank","me","login","signup","oauth","lab"].includes(first)){ html=viewArena(first); active=first==="lab"?"comps":first==="me"?"me":"weekly"; }
   else if(window.HL_GROWTH&&HL_GROWTH.owns(first,second)){ html=HL_GROWTH.view(first,second); active=HL_GROWTH.active(first); }
   else if(first && DATA[first] && !compShown(first)){ const to="#/comps/"+subjOf(first); try{history.replaceState(null,"",to);}catch(e){location.hash=to;return;} return render(); }
   else if(first && DATA[first]){  html=second==="exam"||second==="review"?viewComp(first,studyMode):second?viewYear(first,second,studyMode):viewComp(first); active="comps"; }
@@ -11363,7 +11298,7 @@ function render(){
   if(first==="ranking") mountLeagueRanking(generation);
   if(active==="learn"&&first==="learn") mountLearnerPrompt();
   if(active==="comps" && studyMode) xmMount(first==="rupho"&&RUPHO_ARCHIVE?RUPHO_ARCHIVE.route(location.hash).key:first);
-  if((active==="weekly"&&first!=="hpho")||first==="lab") arMount();
+  if((active==="weekly"&&first!=="hpho")||first==="lab"||first==="me") arMount();
   if(typeof arChip==="function")arChip();else cmAccountChip();
   if(window.HL_GROWTH&&!examPage)HL_GROWTH.afterRender(first,second,third);
   if(first==="comps"||first==="archive"){ const t=document.querySelector(".subjs a[aria-current]"); if(t){ const n=t.parentNode; n.scrollLeft+=t.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-t.offsetWidth)/2; } }

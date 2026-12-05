@@ -961,7 +961,7 @@
   /* ── the member's plan: tutor questions left today (GET /api/learn/plan) ── */
   /* ── the member's country and daily goal (GET /api/me/learner, set at sign-up and in Settings): the goal is fixed
      for members who have one (the first questions skip it), the country picks the default exams; guests choose here ── */
-  const SETTINGS_HREF='/#/community/account?section=learning';
+  const SETTINGS_HREF='/#/me/settings?section=learning';
   async function loadLearner(){
     if(!token()){state.learner=null;state.learnerDone=true;return null;}
     try{const r=await api('/api/me/learner');state.learner=r&&r.country?r:null;state.learnerPrefs=r?.daily_prefs||null;state.learnerMissing=!state.learner;}catch(e){state.learner=null;state.learnerMissing=false;}

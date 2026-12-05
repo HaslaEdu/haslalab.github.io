@@ -97,7 +97,7 @@
       <section class="cmpanel"><h2>${tx('확인된 선생님','Verified teachers')}</h2>
         <p>${tx('무료 계정은 학급 1개(학생 30명)까지 만들 수 있습니다. 선생님임을 확인받으면 학급 30개(학급마다 학생 200명)까지, 문제 제작은 하루 40번까지 쓸 수 있습니다. 확인도 무료이며 운영자가 직접 봅니다.','A free account can run one class of 30 students. A verified teacher can run up to 30 classes of 200 students each and use the problem maker up to 40 times a day. Verification is free too, and a person checks each request.')}</p>
         <p class="muted">${tx('신청은 계정 설정에서 합니다: 학교 이름과 역할, 원하면 학교 이메일. 학생 정보는 받지 않습니다.','Ask from your account settings with your school and role, and a school email if you like. We never ask for student details.')}</p>
-        <p class="hlg-row"><a class="cmbtn pri" href="#/community/account">${tx('확인 신청하기','Ask for verification')}</a><a class="cmbtn" href="#/learn/practice?mode=class">${tx('학급 만들기','Make a class')}</a><a class="cmbtn" href="#/support">${tx('HaslaLab 돕기','Support HaslaLab')}</a></p></section>
+        <p class="hlg-row"><a class="cmbtn pri" href="#/me/settings?section=learning">${tx('확인 신청하기','Ask for verification')}</a><a class="cmbtn" href="#/learn/practice?mode=class">${tx('학급 만들기','Make a class')}</a><a class="cmbtn" href="#/support">${tx('HaslaLab 돕기','Support HaslaLab')}</a></p></section>
       <section class="cmpanel"><h2>${tx('블로그 · LMS에 넣기','On your blog or LMS')}</h2>
         <p>${tx('오늘의 문제 위젯이나 시뮬레이션을 임베드 코드로 학교 LMS, 블로그, 노션에 넣을 수 있습니다. 위젯은 로그인 없이 동작하고, 아래에 HaslaLab 링크가 작게 나옵니다. 시뮬레이션의 임베드 코드는 아카이브의 각 실험과 개념 시뮬레이션 페이지에 있습니다.','Put the problem-of-the-day widget or a simulation on your school LMS, a blog or Notion with an embed code. The widget works without signing in and shows a small HaslaLab link under it. Each experiment in the archive and the concept simulations page have their own embed code.')}</p>
         <p class="hlg-row">${window.HL_SHARE?HL_SHARE.embedButton('daily',lang,'cmbtn'):''}<a class="cmbtn" href="embed.html?w=daily&amp;lang=${ko()?'ko':'en'}" target="_blank" rel="noopener">${tx('위젯 미리 보기','Preview the widget')}</a></p></section>
@@ -125,7 +125,7 @@
       tx('연습 문제, 시뮬레이션, 기출 아카이브, 하루 한도 안의 AI 채점까지 모두 무료로 씁니다. 사이트를 돕고 싶다면 아래 방법이 있습니다.','Practice, simulations, the past-paper archive and AI grading within the daily limits are all free to use. If you would like to help the site, here is how.'),
       `<div class="hlg-cards">
         <section class="cmpanel"><h3>${tx('알리기','Tell others')}</h3><p>${tx('친구, 학생, 동아리에 HaslaLab을 알려 주세요. 계정 설정의 초대 링크로 가입한 친구가 첫 풀이를 채점받으면 두 사람 모두 AI 채점을 더 받습니다.','Tell friends, students or your club. When a friend joins with the invite link from your account settings and gets a first solution graded, you both get extra AI gradings.')}</p>
-          <p class="hlg-row"><button type="button" class="cmbtn" data-hlg-share-site>${tx('사이트 링크 공유','Share the site link')}</button><a class="cmbtn" href="#/community/account">${tx('내 초대 링크','My invite link')}</a></p><p class="hlg-msg" role="status"></p></section>
+          <p class="hlg-row"><button type="button" class="cmbtn" data-hlg-share-site>${tx('사이트 링크 공유','Share the site link')}</button><a class="cmbtn" href="#/me/settings?section=plan">${tx('내 초대 링크','My invite link')}</a></p><p class="hlg-msg" role="status"></p></section>
         <section class="cmpanel"><h3>${tx('오류 알려 주기','Report mistakes')}</h3><p>${tx('문제, 풀이, 번역에서 틀린 곳을 찾으면 문제 아래의 신고 버튼이나 질문 게시판으로 알려 주세요.','Found a mistake in a problem, a solution or a translation? Use the report button under the problem, or post on the Q&A board.')}</p><a class="more" href="#/community/qna">${tx('질문 게시판','Q&A board')} →</a></section>
         <section class="cmpanel"><h3>${tx('문제 · 번역 기여','Contribute problems or translations')}</h3><p>${tx('직접 만든 문제, 풀이, 번역을 보내 주시면 검토해서 싣습니다. 출처가 분명한 자료만 받습니다.','Send problems, solutions or translations you wrote, and we review them for the site. Only material with a clear source.')}</p><a class="more" href="${H(contribute)}"${contribute.startsWith('https:')?' target="_blank" rel="noopener"':''}>${tx('기여 방법','How to contribute')} →</a></section>
         <section class="cmpanel"><h3>${tx('기관 후원','Sponsorship')}</h3><p>${tx('대회나 HPhO를 후원하고 싶은 기관은 연락해 주세요. 후원 기관의 로고는 대회 페이지에만 작게 실리며, 광고나 제휴 링크는 넣지 않습니다.','Organisations that would like to support the contests or HPhO can get in touch. A sponsor’s logo appears small on the contest pages only; we do not run sponsored ads or affiliate links.')}</p>
@@ -215,20 +215,32 @@
     bad_nickname:['닉네임을 확인하세요.','Check the nickname.'],user_not_found:['그 닉네임의 회원이 없습니다.','No member has that nickname.'],bad_end:['종료일은 오늘 이후 5년 안이어야 합니다.','The end date must be after today and within five years.'],
     request_not_found:['이미 처리된 신청입니다.','That request has already been handled.'],admin_only:['관리자만 쓸 수 있습니다.','Admins only.'],forbidden:['관리자만 쓸 수 있습니다.','Admins only.']};
   const err=e=>{const m=ERR[e?.code];return m?tx(m[0],m[1]):tx('처리하지 못했습니다. 다시 시도하세요.','Something went wrong. Try again.');};
-  async function mountAccount(el,alive=()=>true){
+  /* the account settings (arena.js, #/me/settings): the public-profile switch in "Profile", teacher verification in
+     "Learning" and the invite link in "Plan & tokens"; mountAccount keeps all three together for older cached pages */
+  async function mountProfileToggle(el,alive=()=>true){
     if(!el||!signedIn())return;style();el.classList.add('hlg-account');
-    el.innerHTML=`<h3 style="font-size:15px">${tx('공개 학습 프로필','Public learning profile')}</h3>
-      <label class="chk"><input type="checkbox" id="hlgVisible" disabled> <span>${tx('내 공개 페이지에 학습 기록을 보여 줍니다: 레벨별 레이팅, 연속 학습, 푼 문제 수, 배지. 닉네임 말고 다른 정보는 나오지 않습니다. 기본은 꺼짐입니다.','Show my learning record on my public page: rating by level, streak, problems solved and badges. Nothing but my nickname is shown. Off by default.')}</span></label>
-      <p class="hlg-row"><a class="cmbtn sm" href="#/community/user/${encodeURIComponent(cm.me?.nickname||'')}">${tx('내 공개 페이지','My public page')}</a><span class="hlg-msg" id="hlgVisMsg" role="status"></span></p>
-      <h3 style="font-size:15px;margin-top:10px">${tx('친구 초대','Invite friends')}</h3><div id="hlgRef"><p class="hlg-muted">${tx('불러오는 중…','Loading…')}</p></div>
-      <h3 style="font-size:15px;margin-top:10px" id="teacher">${tx('선생님 확인','Teacher verification')}</h3><div id="hlgTeacher"><p class="hlg-muted">${tx('불러오는 중…','Loading…')}</p></div>
-      ${cm.me?.role==='admin'?`<p><a class="cmbtn sm" href="#/admin/teachers">${tx('선생님 확인 관리','Manage teacher verification')}</a></p>`:''}`;
+    el.innerHTML=`<h3>${tx('공개 학습 프로필','Public learning profile')}</h3>
+      <label class="chk hlg-switch"><input type="checkbox" id="hlgVisible" disabled> <span>${tx('내 공개 페이지에 학습 기록을 보여 줍니다: 레벨별 레이팅, 연속 학습, 푼 문제 수, 배지. 닉네임 말고 다른 정보는 나오지 않습니다. 기본은 꺼짐입니다.','Show my learning record on my public page: rating by level, streak, problems solved and badges. Nothing but the nickname is shown otherwise. Off by default.')}</span></label>
+      <p class="hlg-row"><a class="ds-btn ghost sm" href="#/community/user/${encodeURIComponent(cm.me?.nickname||'')}">${tx('내 공개 페이지','My public page')}</a><span class="hlg-msg" id="hlgVisMsg" role="status"></span></p>`;
     const vis=el.querySelector('#hlgVisible'),vmsg=el.querySelector('#hlgVisMsg');
     api('GET','/profile/me').then(r=>{if(!alive())return;vis.checked=!!r.visible;vis.disabled=false;},()=>{vmsg.textContent=tx('불러오지 못했습니다.','Could not load.');});
     vis.onchange=async()=>{vis.disabled=true;try{const r=await api('POST','/profile/me',{visible:vis.checked});vis.checked=r.visible;vmsg.textContent=r.visible?tx('공개했습니다.','Your learning profile is public.'):tx('비공개로 바꿨습니다.','Your learning profile is private.');}
       catch(e){vis.checked=!vis.checked;vmsg.textContent=err(e);}finally{vis.disabled=false;}};
-    paintReferral(el.querySelector('#hlgRef'),alive);
-    paintTeacher(el.querySelector('#hlgTeacher'),alive);
+  }
+  function mountTeacher(el,alive=()=>true){
+    if(!el||!signedIn())return;style();el.classList.add('hlg-account');
+    el.innerHTML=`<h3 id="teacher">${tx('선생님 확인','Teacher verification')}</h3><div id="hlgTeacherBody"><p class="hlg-muted">${tx('불러오는 중…','Loading…')}</p></div>`;
+    paintTeacher(el.querySelector('#hlgTeacherBody'),alive);
+  }
+  function mountReferral(el,alive=()=>true){
+    if(!el||!signedIn())return;style();el.classList.add('hlg-account');
+    el.innerHTML=`<p class="hlg-muted">${tx('불러오는 중…','Loading…')}</p>`;paintReferral(el,alive);
+  }
+  async function mountAccount(el,alive=()=>true){
+    if(!el||!signedIn())return;
+    el.innerHTML='<div data-hlg="profile"></div><div data-hlg="ref"><h3>'+tx('친구 초대','Invite friends')+'</h3><div></div></div><div data-hlg="teacher"></div>';
+    mountProfileToggle(el.querySelector('[data-hlg="profile"]'),alive);mountReferral(el.querySelector('[data-hlg="ref"] div'),alive);mountTeacher(el.querySelector('[data-hlg="teacher"]'),alive);
+    if(cm.me?.role==='admin')el.insertAdjacentHTML('beforeend',`<p><a class="cmbtn sm" href="#/admin/teachers">${tx('선생님 확인 관리','Manage teacher verification')}</a></p>`);
   }
   async function paintReferral(box,alive){
     let r;try{r=await api('GET','/referral?device='+encodeURIComponent(deviceId()));}catch(e){if(alive())box.innerHTML=`<p class="hlg-muted">${tx('초대 링크를 불러오지 못했습니다.','Could not load your invite link.')}</p>`;return;}
@@ -267,7 +279,7 @@
     if(!el||!nickname)return;style();
     let p;try{p=await api('GET','/profile?nickname='+encodeURIComponent(nickname));}
     catch(e){
-      if(el.isConnected&&cm.me?.nickname===nickname)el.innerHTML=`<p class="hlg-muted" style="padding:12px 0">${tx('내 학습 기록은 비공개입니다.','Your learning record is private.')} <a href="#/community/account">${tx('설정에서 공개하기','Make it public in settings')}</a></p>`;
+      if(el.isConnected&&cm.me?.nickname===nickname)el.innerHTML=`<p class="hlg-muted" style="padding:12px 0">${tx('내 학습 기록은 비공개입니다.','Your learning record is private.')} <a href="#/me/settings?section=profile">${tx('설정에서 공개하기','Make it public in settings')}</a></p>`;
       return;}
     if(!el.isConnected)return;
     const days=n=>tx(n+'일',n+(n===1?' day':' days'));
@@ -333,5 +345,5 @@
     <p><a class="cmbtn pri" href="${H(location.href)}" target="_blank" rel="noopener">${tx('HaslaLab에서 열기','Open on HaslaLab')}</a></p></div></div>`;
   /* a share card asks for the nickname only when its owner ticks "show my nickname" */
   window.HL_SHARE?.configure({nickname:async()=>(await me())?.nickname||''});
-  window.HL_GROWTH={owns,active,view,mount,afterRender,mountAccount,mountLearningProfile,sponsorStrip,deviceId,framedAway,framedHtml};
+  window.HL_GROWTH={owns,active,view,mount,afterRender,mountAccount,mountProfileToggle,mountTeacher,mountReferral,mountLearningProfile,sponsorStrip,deviceId,framedAway,framedHtml};
 })();

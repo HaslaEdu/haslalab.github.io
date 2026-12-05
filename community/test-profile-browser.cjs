@@ -1,4 +1,4 @@
-// the live nickname check (sign-up, community account, #/me) and cropping the profile picture, in a browser
+// the live nickname check (sign-up, the account settings at #/me/settings) and cropping the profile picture, in a browser
 // (Playwright).  Needs `npm run dev` and the site at http://localhost:8765, then:  node test-profile-browser.cjs
 const { chromium } = require("playwright");
 const SITE = "http://localhost:8765", API = "http://127.0.0.1:8787";
@@ -37,15 +37,16 @@ const call = async (m, p, body, tok) => { const r = await fetch(API + "/api" + p
   await pg.waitForFunction(() => !!localStorage.getItem("hlCmTok"), null, { timeout: 8000 });
   ok(true, "signed up with the free name");
 
-  /* community account: rename with the same check */
-  await pg.goto(SITE + "/#/community/account"); await pg.waitForSelector("#cmNick");
-  await pg.fill("#cmNick [name=nickname]", "TAKEN" + r); await sleep(700);
-  ok(await pg.$eval("#cmNick .cmnick", e => e.classList.contains("no")), "account: a taken name is flagged");
-  await pg.click("#cmNick button[type=submit]"); await sleep(600);
-  ok(/이미 쓰고 있는/.test(await pg.textContent("#cmNick .cmerr")), "…and refused");
-  await pg.fill("#cmNick [name=nickname]", "Renamed" + r); await sleep(700);
-  await pg.click("#cmNick button[type=submit]"); await sleep(900);
-  ok(/바꿨습니다/.test(await pg.textContent("#cmNick .cmerr")) && (await pg.textContent(".cmpost h2")) === "Renamed" + r, "account: renamed, the heading follows");
+  /* the old community account link lands on the account settings' profile group: rename with the same check */
+  await pg.goto(SITE + "/#/community/account"); await pg.waitForSelector("#arNick");
+  ok(await pg.evaluate(() => location.hash) === "#/me/settings", "the old account link opens the settings");
+  await pg.fill("#arNick [name=n]", "TAKEN" + r); await sleep(700);
+  ok(await pg.$eval("#arNick .cmnick", e => e.classList.contains("no")), "settings: a taken name is flagged");
+  await pg.click("#arNick button"); await sleep(600);
+  ok(/이미 쓰고 있는/.test(await pg.textContent("#arNick .arinfo")), "…and refused");
+  await pg.fill("#arNick [name=n]", "Renamed" + r); await sleep(700);
+  await pg.click("#arNick button"); await sleep(900);
+  ok(/바꿨습니다/.test(await pg.textContent("#arNick .arinfo")) && (await pg.textContent("#meName")) === "Renamed" + r, "settings: renamed, the heading follows");
 
   /* the uploaded picture's pixels, read on a page opened at its own address (the site may not read another origin's pixels) */
   const avatarPx = async (pts) => {
@@ -60,7 +61,7 @@ const call = async (m, p, body, tok) => { const r = await fetch(API + "/api" + p
   /* the profile picture: half red, half blue, 800×400 */
   const png = await pg.evaluate(() => { const c = document.createElement("canvas"); c.width = 800; c.height = 400; const g = c.getContext("2d");
     g.fillStyle = "#ff0000"; g.fillRect(0, 0, 400, 400); g.fillStyle = "#0000ff"; g.fillRect(400, 0, 400, 400); return c.toDataURL("image/png").split(",")[1]; });
-  const pick = () => pg.setInputFiles("#cmAvatar input[type=file]", { name: "p.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  const pick = () => pg.setInputFiles("#arAv input[type=file]", { name: "p.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
   /* cancel uploads nothing */
   await pick(); await pg.waitForSelector(".cmcrop canvas");
   ok(/원본 800×400px · 400×400px → 올라가는 크기 256×256px/.test(await pg.textContent(".cmcrop .meta")), "crop dialog shows the sizes: " + await pg.textContent(".cmcrop .meta"));
@@ -77,7 +78,7 @@ const call = async (m, p, body, tok) => { const r = await fetch(API + "/api" + p
   await pg.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await pg.mouse.down();
   await pg.mouse.move(b.x + b.width * 1.4, b.y + b.height / 2, { steps: 8 }); await pg.mouse.up();
   await pg.click(".cmcrop [data-ok]");
-  await pg.waitForFunction(() => !document.querySelector(".cmcrop") && document.querySelector("#cmAvBox img"), null, { timeout: 8000 });
+  await pg.waitForFunction(() => !document.querySelector(".cmcrop") && document.querySelector("#setAvBox img"), null, { timeout: 8000 });
   const px = await avatarPx([["l", 40, 128], ["r", 216, 128]]);
   ok(px.w === 256, "uploaded at 256×256");
   ok(px.l[0] > 200 && px.l[2] < 60 && px.r[0] > 200 && px.r[2] < 60, "dragged onto the red half: the whole picture is red " + JSON.stringify(px));
@@ -91,13 +92,9 @@ const call = async (m, p, body, tok) => { const r = await fetch(API + "/api" + p
   const px3 = await avatarPx([["top", 128, 40], ["bottom", 128, 216]]);
   ok(px3.top[0] > 200 && px3.bottom[2] > 200, "rotated 90°: red on top, blue below " + JSON.stringify(px3));
 
-  /* #/me: the same live check */
-  await pg.goto(SITE + "/#/me"); await pg.waitForSelector("#arNick");
-  await pg.fill("#arNick [name=n]", "taken" + r); await sleep(700);
-  ok(await pg.$eval("#arNick .cmnick", e => e.classList.contains("no")), "#/me: a taken name is flagged");
-  await pg.click("#arNick button"); await sleep(600);
-  ok(/이미 쓰고 있는/.test(await pg.textContent("#arNick .arinfo")), "#/me: …and refused");
-
+  /* the old learning-settings link keeps its group */
+  await pg.goto(SITE + "/#/community/account?section=learning"); await pg.waitForSelector("#set-learning");
+  ok(await pg.evaluate(() => location.hash) === "#/me/settings?section=learning", "?section=learning survives the move");
   ok(errs.length === 0, "no page errors " + JSON.stringify(errs.slice(0, 3)));
   await browser.close();
   console.log(fails ? fails + " FAILED" : "all passed");
