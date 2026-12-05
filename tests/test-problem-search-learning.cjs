@@ -53,6 +53,6 @@ test('problem search lives under Practice: the tab row of the practice frame end
   assert.match(read('practice.html'),/<div class="tabbar" id="tabbar"><div class="tabs" id="tabs" role="tablist"><\/div><a class="tabfind" id="tabFind" href="\/#\/learn\/physics\/search" target="_top">찾기<\/a><\/div>/);
   const js=read('practice.js');assert.match(js,/tabFind:'찾기'/);assert.match(js,/tabFind:'Search'/);
   /* the tabs, in the order of the plan: today, by exam, review, sets, class, league, then the books and past papers */
-  assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['custom',tr\('tabCustom'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\],\['bank',tr\('tabBank'\)\],\['contest',tr\('tabContest'\)\]\]/);
+  assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['custom',tr\('tabCustom'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\],\['mock',tr\('tabMock'\)\],\['bank',tr\('tabBank'\)\],\['contest',tr\('tabContest'\)\]\]/);
   const index=read('index.html');assert.match(index,/const PRACTICE_ROUTE=h=>\/\^#\\\/\(learn\\\/practice\|learn\\\/physics\\\/search\|ranking\)/);
 });

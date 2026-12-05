@@ -1198,7 +1198,7 @@ async function arSettings(root, alive, overview) {
         <small class="set-help">${C.nicknameHelp}</small><span class="cmnick"></span><span class="arinfo" role="status"></span></form>
       ${cm.me.username_setup_available ? `<div class="set-item"><h3>${M.username}</h3><div id="arUsernameSetup"></div></div>` : ""}
       <div class="set-item" id="hlgProfile"></div>`,
-    learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div>`,
+    learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
     login: () => `
       <div class="set-item"><h3>${M.linkedH}</h3><div id="arIds" class="arids"></div></div>
       <div class="set-item" id="arSecurity"></div>
@@ -1238,6 +1238,7 @@ async function arSettings(root, alive, overview) {
   }
   if (sec === "learning") {
     if (typeof cmPurposeSettings === "function") cmPurposeSettings(root.querySelector("#ppPurpose"), alive);
+    if (window.HL_HANEUL) HL_HANEUL.wireSettings(root.querySelector("#hnSetting")); else root.querySelector("#hnSetting")?.remove?.();
     if (typeof cmLearningSettings === "function") cmLearningSettings(root.querySelector("#cmLearning"), alive);
     const t = root.querySelector("#hlgTeacher"); if (G?.mountTeacher) G.mountTeacher(t, alive); else t?.remove?.();
   }
