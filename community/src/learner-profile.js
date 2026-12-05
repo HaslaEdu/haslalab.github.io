@@ -20,9 +20,16 @@ export const GOAL_PICKS = Object.freeze([1, 5, 10, 20, 30]);
 export const isDailyGoal = g => Number.isInteger(g) && g >= GOAL_MIN && g <= GOAL_MAX;
 export const LEARNER_SAVES_PER_DAY = 20, DAILY_PREFS_SAVES_PER_DAY = 60, PURPOSE_SAVES_PER_DAY = 30;
 /* what the member uses the site for (purpose.js on the page): several may be chosen; the home page leads with them */
-export const PURPOSES = Object.freeze(['olympiad', 'ap', 'jee', 'school', 'univ', 'teacher', 'prof', 'club', 'create']);
-export const cleanPurposes = v => Array.isArray(v) && v.length <= 20 && v.every(k => typeof k === 'string')
-  ? [...new Set(v.filter(k => PURPOSES.includes(k)))] : null;
+/* who the member is and what they study for (purpose.js on the site): one role, and for a student any of the goals */
+export const PURPOSE_ROLES = Object.freeze(['student', 'teacher', 'prof']);
+export const PURPOSE_GOALS = Object.freeze(['olympiad', 'contest', 'ap', 'jee', 'univ', 'school']);
+export const PURPOSES = Object.freeze([...PURPOSE_ROLES, ...PURPOSE_GOALS]);
+export const cleanPurposes = v => {
+  if (!Array.isArray(v) || v.length > 20 || !v.every(k => typeof k === 'string')) return null;
+  const goals = PURPOSE_GOALS.filter(k => v.includes(k));
+  const role = v.find(k => PURPOSE_ROLES.includes(k)) || (goals.length ? 'student' : null);
+  return !role ? [] : role === 'student' ? ['student', ...goals] : [role];
+};
 
 export const LEARNER_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS learner_profile (

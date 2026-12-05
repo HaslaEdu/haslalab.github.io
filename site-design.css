@@ -1754,3 +1754,8 @@ body.hl-site .mark .mk-t em{margin-top:3px;font:600 8.5px/1 var(--sans);font-sty
 @media(max-width:640px){body.hl-site .mark .mk-t em{font-size:8px;letter-spacing:.12em}
   html.hlx-has-tabs #hlxTabs a{font-size:10px}}
 body.hl-site .set-nav .set-about{margin-top:var(--s3);opacity:.92}body.hl-site .set-nav .set-about .ds-row span{font-size:var(--t-sm)}
+body.hl-site .pp-step{margin:0 0 var(--s4);padding:0;border:0;min-width:0}
+body.hl-site .pp-step legend{margin-bottom:var(--s2);padding:0;font-weight:650;font-size:var(--t-sm)}
+body.hl-site .pp-step[hidden]{display:none}
+body.hl-site .pp-roles{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){body.hl-site .pp-roles{grid-template-columns:1fr 1fr 1fr}body.hl-site .pp-roles small{display:none}}
