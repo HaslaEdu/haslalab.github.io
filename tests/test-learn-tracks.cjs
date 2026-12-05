@@ -43,11 +43,12 @@ test('each problem page has its own title, description, canonical link, the prob
   assert.match(page,/<link rel="canonical" href="https:\/\/haslalab\.org\/en\/problems\/ap1-u1-001\/">/);
   assert.match(page,/<meta name="description" content="[^"]{40,}">/);
   assert.match(page,/href="https:\/\/haslalab\.org\/\?lang=en#\/learn\/practice\?item=ap1-u1-001"/);
-  assert.doesNotMatch(page,/<script(?![^>]*vendor\/katex)/,'only KaTeX runs on the page');
+  assert.doesNotMatch(page,/<script(?![^>]*(vendor\/katex|application\/ld\+json))/,'only KaTeX runs on the page (plus the breadcrumb JSON-LD)');
   const map=read('sitemap-learn.xml');
   assert.match(map,/<loc>https:\/\/haslalab\.org\/en\/problems\/jeem-u20-003\/<\/loc>/);
   assert.match(map,/<loc>https:\/\/haslalab\.org\/ko\/problems\/[a-z0-9-]+\/<\/loc>/);
-  assert.match(read('robots.txt'),/Sitemap: https:\/\/haslalab\.org\/sitemap-learn\.xml/);
+  assert.match(read('robots.txt'),/Sitemap: https:\/\/haslalab\.org\/sitemap-index\.xml/);
+  assert.match(read('sitemap-index.xml'),/<loc>https:\/\/haslalab\.org\/sitemap-learn\.xml<\/loc>/);
 });
 
 test('each region starts on its own exams: Korea AP and calculation problems, India JEE, the US F=ma and USAPhO, elsewhere AP',()=>{

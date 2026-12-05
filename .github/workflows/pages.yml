@@ -47,11 +47,23 @@ jobs:
           sparse-checkout: |
             /*
             !/tools/
+            /tools/seo/
             !/node_modules/
             !/community/
             !/tests/
             !/pdfx/*.pdf
             !/pdfx/*/*.pdf
+      # The static SEO pages (/ko|en/problems/, /ko|en/olympiad/, /en/topics/, their sitemaps, sitemap-index.xml and
+      # robots.txt) are rebuilt from this commit's data, so a data change pushed without rebuilding them is not
+      # published stale. The build is deterministic: when the committed pages are current it changes nothing. If it
+      # fails, the committed pages are published as they are.
+      - uses: actions/setup-node@v4
+        if: steps.source.outputs.build_type == 'workflow'
+        with:
+          node-version: 22
+      - name: Static SEO pages
+        if: steps.source.outputs.build_type == 'workflow'
+        run: node tools/seo/build.mjs || echo "::warning::tools/seo/build.mjs failed; publishing the committed SEO pages"
       - name: Site without tools/
         if: steps.source.outputs.build_type == 'workflow'
         run: |

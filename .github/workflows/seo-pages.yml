@@ -1,0 +1,38 @@
+# The static SEO pages (tools/seo/build.mjs): rebuilt in memory and compared with the committed files, then checked for
+# canonical and hreflang pairs, breadcrumbs, sitemaps and robots.txt (tests/test-seo-pages.cjs). A failure here means a
+# data change was pushed without `node tools/seo/build.mjs`; pages.yml rebuilds them before publishing either way.
+name: SEO pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/seo/**", "build_seo.js", "practice/**", "learn-path.js", "theory.js", "paper-languages.js", "contest-exams.js", "iypt.js", "usaco.js", "rupho-selection.js", "rupho-archive.js", "index.html", "pdf-assets.json", "pdfx/**", "sim/**", "en/**", "ko/**", "sitemap*.xml", "robots.txt", "404.html", "tests/test-seo-pages.cjs", "tests/test-learn-tracks.cjs", ".github/workflows/seo-pages.yml", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["tools/seo/**", "build_seo.js", "practice/**", "learn-path.js", "theory.js", "paper-languages.js", "contest-exams.js", "iypt.js", "usaco.js", "rupho-selection.js", "rupho-archive.js", "index.html", "pdf-assets.json", "pdfx/**", "sim/**", "en/**", "ko/**", "sitemap*.xml", "robots.txt", "404.html", "tests/test-seo-pages.cjs", "tests/test-learn-tracks.cjs", ".github/workflows/seo-pages.yml", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # the PDFs are not needed: tools/seo/archive.mjs reads git's index for them, as in pages.yml
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/tools/
+            /tools/seo/
+            /tools/practice/
+            !/node_modules/
+            !/community/
+            !/pdfx/*.pdf
+            !/pdfx/*/*.pdf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/test-seo-pages.cjs tests/test-learn-tracks.cjs
