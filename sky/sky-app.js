@@ -35,6 +35,7 @@ function fmtTime(utc,tz,lang){
   try{return new Intl.DateTimeFormat(lang==='ko'?'ko-KR':'en-GB',{timeZone:tz||'UTC',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}).format(new Date(utc));}
   catch(e){return utc;}
 }
+const tkey=t=>t?t.kind+':'+t.id:'';
 const fmtDeg=d=>d>=10?d.toFixed(0)+'°':d>=1?d.toFixed(1)+'°':(d*60).toFixed(0)+'′';
 const dirName=(az,lang)=>{const k=Math.round(E.norm360(az)/45)%8;return(lang==='ko'?['북','북동','동','남동','남','남서','서','북서']:['N','NE','E','SE','S','SW','W','NW'])[k];};
 
@@ -181,7 +182,7 @@ function mount(host,opts={}){
     let res;
     if(cur.pending&&!giveUp){res=X.gradeFind(it,cat,cur.pending.enu,{degPerPx:cur.pending.degPerPx,obs:cur.obs});}
     else res={correct:false,sepDeg:null,toleranceDeg:X.effectiveTolerance(it.tolerance_deg,null)};
-    const marks=[{enu:p.enu,style:'target',radiusDeg:res.toleranceDeg,label:C.label(cat,it.target,lang)}];
+    const marks=[{enu:p.enu,style:'target',radiusDeg:res.toleranceDeg,label:C.label(cat,it.target,lang),key:tkey(it.target)}];
     if(cur.pending&&!giveUp)marks.push({enu:cur.pending.enu,style:'tap'},{line:[cur.pending.enu,p.enu]});
     view.setMarkers(marks);
     view.setInteraction('pan');
@@ -198,7 +199,7 @@ function mount(host,opts={}){
     const it=cur.it,res=X.gradeName(it,choice),p=C.place(cat,cur.obs,it.target);
     below().querySelectorAll('[data-choice]').forEach(b=>{const c=cur.choices[+b.dataset.choice];b.disabled=true;
       if(X.sameTarget(c,it.target))b.classList.add('right');else if(choice&&X.sameTarget(c,choice))b.classList.add('wrong');});
-    view.setMarkers([{enu:p.enu,style:'target',label:C.label(cat,it.target,lang)}]);
+    view.setMarkers([{enu:p.enu,style:'target',label:C.label(cat,it.target,lang),key:tkey(it.target)}]);
     const r=below().querySelector('[data-result]');r.className='sky-result '+(res.correct?'ok':'no');
     r.innerHTML=`<b>${res.correct?L('정답','Correct'):timeout?L('시간 초과','Time is up'):L('오답','Not quite')}</b> — ${esc(C.label(cat,it.target,lang))} · ${L('고도','alt')} ${p.alt.toFixed(1)}°, ${L('방위','az')} ${p.az.toFixed(1)}° (${dirName(p.az,lang)})`;
     record({id:it.id,type:'name',target:it.target,correct:res.correct,picked:choice,ms:Math.round(performance.now()-cur.t0),at:new Date().toISOString()});
@@ -338,7 +339,7 @@ function mount(host,opts={}){
       const box=q('[data-target]');
       if(!st.target){view.setMarkers([]);return;}
       const pl=C.place(cat,view.state.obs,st.target);
-      view.setMarkers([{enu:pl.enu,style:'target',radiusDeg:st.type==='find'?st.tol:null,label:C.label(cat,st.target,lang)}]);
+      view.setMarkers([{enu:pl.enu,style:'target',radiusDeg:st.type==='find'?st.tol:null,label:C.label(cat,st.target,lang),key:tkey(st.target)}]);
       box.innerHTML=`${L('목표','Target')}: <b>${esc(C.label(cat,st.target,lang))}</b> <span class="mono">(${esc(st.target.kind)} ${esc(st.target.id)})</span> · ${L('고도','alt')} ${pl.alt.toFixed(1)}° ${pl.alt<5?`<span class="sky-warn">${L('지평선 근처/아래','near or below the horizon')}</span>`:''}`;
       choicesUi();
     }
