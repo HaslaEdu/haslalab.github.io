@@ -101,7 +101,7 @@ test('the public learning record shows only the opted-in numbers, named in the p
   }
   const fs=require('node:fs'),index=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   const fn=index.slice(index.indexOf('async function cmProfile('),index.indexOf('async function cmPost('));
-  assert.deepEqual([...new Set(fn.match(/cm\.me\.[a-z_]+/g))],['cm.me.nickname'],'the page compares the nickname only: no private field of the viewer or the owner');
+  assert.deepEqual([...new Set(fn.match(/cm\.me\??\.[a-z_]+/g).map(x=>x.replace('?','')))],['cm.me.nickname'],'the page compares the nickname only: no private field of the viewer or the owner');
   assert.match(fn,/<h1>\$\{esc\(profile\.nickname\)\}<\/h1>/,'one heading: the nickname');
 });
 

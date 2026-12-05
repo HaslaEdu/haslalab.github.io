@@ -10498,7 +10498,7 @@ async function cmProfile(root, encodedName, q, alive){
   root.innerHTML=`<div class="cmpanel">
     <div class="me-head pv-public-head"><span class="me-av">${cmAv(profile.nickname,"l",profile.avatar)}</span><div class="me-id"><h1>${esc(profile.nickname)}</h1>
       <p class="me-sub">${T.publicProfile}${profile.created_at?` · ${lang==="ko"?"가입":"Joined"} ${cmFull(profile.created_at).slice(0,10)}`:""}${profile.role==="admin"?' · <span class="ds-chip">admin</span>':""}</p></div>
-      ${cm.me&&cm.me.nickname===profile.nickname?`<div class="me-acts"><a class="ds-btn secondary sm" href="#/me/settings?section=profile">${lang==="ko"?"프로필 편집":"Edit profile"}</a><a class="ds-btn ghost sm" href="#/me">${lang==="ko"?"내 프로필":"My profile"}</a></div>`:""}</div>
+      ${typeof cm!=="undefined"&&cm.me?.nickname===profile.nickname?`<div class="me-acts"><a class="ds-btn secondary sm" href="#/me/settings?section=profile">${lang==="ko"?"프로필 편집":"Edit profile"}</a><a class="ds-btn ghost sm" href="#/me">${lang==="ko"?"내 프로필":"My profile"}</a></div>`:""}</div>
     <p class="pv-note">${T.profileNote}</p>
     <div id="cmLearnRecord"></div>
     <nav class="cmactivitytabs" aria-label="${T.publicProfile}"><a href="${href("posts")}" ${tab==="posts"?'aria-current="page"':""}>${T.activityPosts} ${j.counts.posts}</a><a href="${href("comments")}" ${tab==="comments"?'aria-current="page"':""}>${T.activityComments} ${j.counts.comments}</a></nav>
