@@ -1658,3 +1658,32 @@ body.hl-site .hm-dos li:first-child .ds-row,body.hl-site .hm .ds-card-h+.ds-list
 body.hl-site .hm-strip[data-state="still"]{min-height:0;gap:var(--s2)}
 body.hl-site .hm-strip[data-state="still"] .hm-sample-h{margin:0}
 @media(max-width:760px){body.hl-site .hm section.ds-card{padding:var(--s4)}}
+
+/* ═══════ long pages on a phone (design phase 9): jump rows, folded lists, 44 px targets ═══════ */
+body.hl-site .rm-jump{position:sticky;top:var(--rm-top,64px);z-index:20;display:flex;align-items:center;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
+  margin:0 0 var(--s4);padding:var(--s2) 0;background:var(--bg);border-bottom:1px solid var(--line)}
+body.hl-site .rm-jump-t{flex:none;font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+body.hl-site .rm-jump button{flex:none;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font:500 var(--t-sm)/1 var(--sans);white-space:nowrap;cursor:pointer}
+body.hl-site .rm-jump button:hover{border-color:var(--accent);color:var(--accent)}
+body.hl-site .rm-stage{scroll-margin-top:calc(var(--rm-top,64px) + 72px)}
+body.hl-site .rm-stage h2:focus{outline:none}
+body.hl-site .rm-more{margin-top:var(--s2)}
+body.hl-site .rm-more summary{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--accent);font-weight:600;font-size:var(--t-sm);cursor:pointer}
+body.hl-site .rm-more[open] summary{margin-bottom:var(--s2)}
+body.hl-site .rm-res a,body.hl-site .rm-ours a{display:inline-flex;align-items:center;min-height:var(--tap)}
+@media(max-width:640px){body.hl-site .rm-jump-t{display:none}}
+/* the competitions on a phone: one compact row each, the first twelve, then "더 보기" */
+body.hl-site .comps-all{display:none}
+@media(max-width:640px){
+  body.hl-site .comps .comp{padding:var(--s3) var(--s4);gap:var(--s1)}
+  body.hl-site .comps .comp dl{display:none}
+  body.hl-site .comps .comp .go{display:none}
+  body.hl-site .comps .comp .full{margin:0;font-size:var(--t-sm)}
+  body.hl-site .comps:not(.show-all) .comp:nth-child(n+13){display:none}
+  body.hl-site .comps-all{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--tap);margin:var(--s3) 0 0;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--accent);font:600 var(--t-md) var(--sans);cursor:pointer}
+}
+body.hl-site .rm-math summary{display:flex;align-items:center;justify-content:space-between;min-height:var(--tap);cursor:pointer;list-style:none}
+body.hl-site .rm-math summary::-webkit-details-marker{display:none}
+body.hl-site .rm-math summary h2{margin:0}
+body.hl-site .rm-math summary::after{content:"";flex:none;width:8px;height:8px;margin-left:var(--s3);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+body.hl-site .rm-math[open] summary::after{transform:translateY(2px) rotate(225deg)}

@@ -37,16 +37,24 @@
     let d;try{d=await get('data/roadmap.json');}catch(e){box.innerHTML=`<p class="note">${K?'로드맵을 불러오지 못했습니다.':'Could not load the roadmap.'}</p>`;return;}
     if(!document.body.contains(box))return;
     const res=r=>{const u=safe(r.url);return `<li><span class="rk">${esc(pick(KIND[r.kind]||{ko:r.kind,en:r.kind},K?'ko':'en'))}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:`<b>${esc(r.title)}</b>`}${r.author?` <small>${esc(r.author)}</small>`:''}${r.free===false?` <small class="paid">${K?'유료':'paid'}</small>`:''}${pick(r,'note')?`<p>${esc(pick(r,'note'))}</p>`:''}</li>`;};
-    box.innerHTML=`<ol class="rm-stages">${d.stages.map((s,i)=>`<li class="rm-stage" id="rm-${esc(s.key)}"><div class="rm-num">${i+1}</div><div class="rm-body">
+    /* a long page on a phone: a sticky row to jump to a stage (buttons, so the route never changes), and each stage
+       shows its first four resources with the rest one tap away */
+    const SHOWN=4,more=list=>list.length>SHOWN?`<details class="rm-more"><summary>${K?`자료 ${list.length-SHOWN}개 더 보기`:`${list.length-SHOWN} more resource${list.length-SHOWN>1?'s':''}`}</summary><ul class="rm-res">${list.slice(SHOWN).map(res).join('')}</ul></details>`:'';
+    const jump=`<div class="rm-jump" role="navigation" aria-label="${K?'단계로 건너뛰기':'Jump to a stage'}"><span class="rm-jump-t">${K?'단계로 건너뛰기':'Jump to a stage'}</span>${d.stages.map((s,i)=>`<button type="button" data-rm-jump="${esc(s.key)}">${i+1}. ${esc(pick(s,'name')||stageName(s.key))}</button>`).join('')}</div>`;
+    box.innerHTML=`${jump}<ol class="rm-stages">${d.stages.map((s,i)=>`<li class="rm-stage" id="rm-${esc(s.key)}"><div class="rm-num">${i+1}</div><div class="rm-body">
         <h2>${esc(pick(s,'name')||stageName(s.key))}</h2><p class="rm-goal">${esc(pick(s,'goal'))}</p>
         ${(s.topics||[]).length?`<p class="rm-topics">${s.topics.map(t=>`<span>${esc(typeof t==='string'?t:pick(t,'name'))}</span>`).join('')}</p>`:''}
         ${OURS[s.key]?`<p class="rm-ours"><b>${K?'하슬라랩에서 연습':'Practise on HaslaLab'}</b> ${OURS[s.key].map(([h,n])=>`<a href="${h}">${esc(K?n.ko:n.en)}</a>`).join('')}</p>`:''}
-        <ul class="rm-res">${(s.resources||[]).map(res).join('')}</ul></div></li>`).join('')}</ol>
-      ${(d.math||[]).length?`<section class="rm-math"><h2>${K?'수학은 언제 무엇을':'Which math, and when'}</h2>${d.math.map(m=>`<div><h3>${esc(stageName(m.stage))}</h3><p>${esc(pick(m,'note'))}</p>${(m.learn||[]).length?`<p class="rm-topics">${m.learn.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}<ul class="rm-res">${(m.resources||[]).map(res).join('')}</ul></div>`).join('')}</section>`:''}
+        <ul class="rm-res">${(s.resources||[]).slice(0,SHOWN).map(res).join('')}</ul>${more(s.resources||[])}</div></li>`).join('')}</ol>
+      ${(d.math||[]).length?`<details class="rm-math"><summary><h2>${K?'수학은 언제 무엇을':'Which math, and when'}</h2></summary>${d.math.map(m=>`<div><h3>${esc(stageName(m.stage))}</h3><p>${esc(pick(m,'note'))}</p>${(m.learn||[]).length?`<p class="rm-topics">${m.learn.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}<ul class="rm-res">${(m.resources||[]).map(res).join('')}</ul></div>`).join('')}</details>`:''}
       <p class="note">${K?'기준일':'As of'} ${esc(d.as_of||'')}. ${K?'빠진 자료나 끊긴 링크는 커뮤니티 질문 게시판에 알려 주세요.':'Report a missing resource or a broken link on the community Q&A board.'}</p>`;
     /* a course's link to one stage (#/learn/roadmap?stage=exam) */
     const st=new URLSearchParams(location.hash.split('?')[1]||'').get('stage'),el=st&&/^[a-z0-9]+$/.test(st)&&document.getElementById('rm-'+st);
     if(el){el.classList.add('rm-focus');el.scrollIntoView({block:'start'});}
+    /* the jump row sits under the sticky header */
+    const head=document.querySelector('header');if(head&&box.style)box.style.setProperty('--rm-top',(head.offsetHeight||0)+'px');
+    box.querySelectorAll('[data-rm-jump]').forEach(b=>b.addEventListener('click',()=>{const to=document.getElementById('rm-'+b.dataset.rmJump);if(!to)return;
+      to.scrollIntoView({block:'start',behavior:matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'});const h=to.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}));
   }
 
   /* ── the courses: one per study level, its units in order, each with its problems and simulations; video lectures later ── */

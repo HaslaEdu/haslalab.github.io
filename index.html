@@ -1067,7 +1067,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=be5fdbcd711d">
+<link rel="stylesheet" href="site-design.css?v=965b24f57922">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1229,7 +1229,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
 <script src="hpho.js?v=ea67208eda3b"></script>
-<script src="guides.js?v=c614b70c6eb9"></script>
+<script src="guides.js?v=78de1f81ea80"></script>
 <script src="weekly-set.js?v=bf8319ae9261"></script>
 <script src="guide.js?v=a6d632171820"></script>
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
@@ -5236,6 +5236,7 @@ function viewComps(sub,limit=Infinity,scope=""){
           <span class="go">→</span>
         </a>`;}).join("")}
     </div>
+    ${list.length>12?`<button type="button" class="comps-all" onclick="this.previousElementSibling.classList.add('show-all');this.remove()">${lang==="ko"?`대회 ${list.length-12}개 더 보기`:`Show ${list.length-12} more competitions`}</button>`:""}
   </div>
   ${adFitBanner("primary")}`;
 }

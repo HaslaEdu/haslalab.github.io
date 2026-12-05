@@ -325,6 +325,26 @@ test('the courses: one per study level from the repository\'s own data, every li
   });
 });
 
+test('the roadmap on a phone: a jump row of buttons to each stage, four resources a stage with the rest folded, the math folded',async()=>{
+  const ctx={lang:'ko',location:{hash:'#/learn/roadmap'},history:{replaceState(){}},URLSearchParams,window:{HL_LEARN_PATH:P},matchMedia:()=>({matches:false}),
+    fetch:async f=>({ok:true,json:async()=>JSON.parse(read(f))})};
+  const box={innerHTML:'',style:{setProperty(){}},querySelectorAll:()=>[]};
+  ctx.document={getElementById:id=>id==='roadmap'?box:null,body:{contains:()=>true},querySelector:()=>null};
+  vm.createContext(ctx);vm.runInContext(read('guides.js'),ctx);
+  await vm.runInContext('window.HL_GUIDES.roadmapMount()',ctx);
+  const html=box.innerHTML,d=JSON.parse(read('data/roadmap.json'));
+  const jump=/<div class="rm-jump" role="navigation" aria-label="단계로 건너뛰기">([\s\S]*?)<\/div>/.exec(html)[1];
+  assert.deepEqual([...jump.matchAll(/data-rm-jump="([a-z0-9]+)"/g)].map(m=>m[1]),d.stages.map(s=>s.key),'one button a stage');
+  assert.doesNotMatch(jump,/href=/,'buttons, so the route never changes');
+  for(const s of d.stages){
+    const at=html.indexOf(`id="rm-${s.key}"`),next=html.indexOf('class="rm-stage"',at+1),stage=html.slice(at,next>0?next:html.indexOf('</ol>',at)),n=(s.resources||[]).length;
+    assert.equal((/<ul class="rm-res">([\s\S]*?)<\/ul>/.exec(stage)[1].match(/<li>/g)||[]).length,Math.min(4,n),s.key);
+    if(n>4)assert.match(stage,new RegExp(`<details class="rm-more"><summary>자료 ${n-4}개 더 보기</summary>`),s.key);
+    else assert.doesNotMatch(stage,/rm-more/,s.key);
+  }
+  if((d.math||[]).length)assert.match(html,/<details class="rm-math"><summary><h2>수학은 언제 무엇을<\/h2><\/summary>/);
+});
+
 test('the Olympiad home: the hero, then upcoming contests, this month and HPhO, recent papers and this week\'s set',()=>{
   const a=app('#/olympiad');
   a.context.document.createElement=()=>{const el={_h:'',set innerHTML(v){this._h=v;},get innerHTML(){return this._h;},querySelector(sel){

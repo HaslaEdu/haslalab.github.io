@@ -142,6 +142,16 @@ test('the olympiad archive loads practical papers and their alternate language o
   assert.match(junior2024,/연습용 풀이용지 \(하슬라랩\)/);
 });
 
+test('a long competition list on a phone: every card is in the page, and one button shows the ones past the twelfth',()=>{
+  const lean=app();
+  const phys=lean.run('viewComps("phys")'),n=(phys.match(/class="comp" href=/g)||[]).length;
+  assert.ok(n>12,'physics has more than twelve competitions');
+  assert.match(phys,new RegExp(`<button type="button" class="comps-all" onclick="this\\.previousElementSibling\\.classList\\.add\\('show-all'\\);this\\.remove\\(\\)">대회 ${n-12}개 더 보기</button>`));
+  assert.doesNotMatch(lean.run('viewComps("phys",4)'),/comps-all/,'a short list has no button');
+  const css=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','site-design.css'),'utf8');
+  assert.match(css,/\.comps:not\(\.show-all\) \.comp:nth-child\(n\+13\)\{display:none\}/,'only a phone hides them, until the button');
+});
+
 test('compact metadata preserves all competition names, subject counts and home totals before any paper loads',()=>{
   const lean=app(),full=app({preload:true});
   for(const subject of ['phys','chem','bio','earth','astro','sci','math','info'])assert.equal(lean.run(`viewComps('${subject}')`),full.run(`viewComps('${subject}')`),subject);
