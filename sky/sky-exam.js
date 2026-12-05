@@ -103,12 +103,17 @@ function makeChoices(cat,item,{count=4,seed}={}){
   let pool;
   if(t.kind==='planet')pool=E.PLANETS.map(id=>({kind:'planet',id}));
   else if(t.kind==='dso')pool=cat.dso.filter(d=>/^M\d/.test(d.id)).map(d=>({kind:'dso',id:d.id}));
-  else pool=cat.named.filter(i=>cat.hip[i]&&cat.mag[i]<=Math.max(3.5,t.mag+1.5)).map(i=>({kind:'star',id:'HIP'+cat.hip[i]}));
+  /* well-known names only (those with a Korean name too), and no close companions of the answer such as α Cen B */
+  else pool=cat.named.filter(i=>cat.hip[i]&&!cat.companion[i]&&C.STAR_KO[cat.name[i]]&&cat.mag[i]<=Math.max(2.6,t.mag+1.2)).map(i=>({kind:'star',id:'HIP'+cat.hip[i]}));
+  const tType=t.kind==='dso'?cat.dsoById.get(t.id)?.type:null;
   const scored=pool.filter(c=>!sameTarget(c,it.target)).map(c=>{
     const p=C.place(cat,o,c);const sep=E.sepVec(p.enu,t.enu),dm=Math.abs((p.mag??0)-(t.mag??0));
-    /* close on the sky or close in brightness; a little noise so the same distractors do not always win */
-    return{c,score:Math.min(sep/25,1)+Math.min(dm/2,1)+r()*0.35,label:C.label(cat,c,'en')};
-  }).sort((a,b)=>a.score-b.score);
+    if(sep<0.3)return null;
+    /* close on the sky or close in brightness, up in the same sky, of the same kind; a little noise so the same
+       distractors do not always win */
+    const below=p.alt<0?1.2:0,kind=tType&&cat.dsoById.get(c.id)?.type!==tType?0.4:0;
+    return{c,score:Math.min(sep/30,1)+Math.min(dm/2,1)+below+kind+r()*0.35,label:C.label(cat,c,'en')};
+  }).filter(Boolean).sort((a,b)=>a.score-b.score);
   const seen=new Set([C.label(cat,it.target,'en')]),picked=[];
   for(const s of scored){if(picked.length>=count-1)break;if(seen.has(s.label))continue;seen.add(s.label);picked.push(s.c);}
   return shuffle([it.target,...picked],r);
@@ -120,7 +125,7 @@ function generateTonight(cat,{lat,lon,utc,count=8,seed='tonight',minAlt=20,types
   const r=rng(seed+'|'+lat+'|'+lon+'|'+utc),o=E.observer({lat,lon,utc});
   const sun=o.body('sun');
   const pool=C.candidates(cat,{maxStarMag:2.6,messier:true,dsoMaxMag:sun.alt<-12?7.5:6}).map(c=>({c,p:C.place(cat,o,c)}))
-    .filter(x=>x.p&&x.p.alt>=minAlt&&(x.c.kind!=='planet'||x.p.mag<=(sun.alt<-6?6:-1)));
+    .filter(x=>x.p&&x.p.alt>=minAlt&&(x.c.kind==='planet'?x.p.mag<=(sun.alt<-6?6:-1):sun.alt<-6));/* in daylight or bright twilight only a brilliant planet */
   const groups={star:shuffle(pool.filter(x=>x.c.kind==='star'),r),planet:shuffle(pool.filter(x=>x.c.kind==='planet'),r),dso:shuffle(pool.filter(x=>x.c.kind==='dso'),r)};
   const out=[],order=['star','planet','star','dso','star','planet','dso','star'];
   for(let i=0;out.length<count&&i<count*4;i++){

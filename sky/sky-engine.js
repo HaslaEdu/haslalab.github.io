@@ -175,6 +175,12 @@ function planetMag(name,body,jdUT){
 }
 
 /* ---------- observer ---------- */
+/* equatorial (of date) → horizontal for a local sidereal time, all in degrees; azimuth from north through east */
+function equatorialToHorizontal(raDeg,decDeg,latDeg,lstDeg){
+  const H=(lstDeg-raDeg)*D2R,d=decDeg*D2R,p=latDeg*D2R;
+  const e=-Math.cos(d)*Math.sin(H),n=Math.sin(d)*Math.cos(p)-Math.cos(d)*Math.cos(H)*Math.sin(p),u=Math.sin(d)*Math.sin(p)+Math.cos(d)*Math.cos(H)*Math.cos(p);
+  return horOf([e,n,u]);
+}
 /* An observer at lat/lon (deg, east positive) at a UTC instant. hor() maps a J2000 unit vector to ENU. */
 function observer({lat,lon,utc}){
   const ms=typeof utc==='number'?utc:Date.parse(utc);
@@ -250,6 +256,6 @@ const angularSeparation=separation;
 
 return{D2R,R2D,J2000,BODIES,PLANETS,norm360,norm180,clamp,jdFromMs,msFromJd,deltaT,ttFromUt,gmst,gast,lst,meanObliquity,nutation,
   vec,radec,mul,mulT,mmul,transpose,dot,unit,sepVec,separation,angularSeparation,separationHor,horVec,horOf,
-  precessionMatrix,besselianJd,heliocentric,moonEcliptic,moonGeocentric,bodyJ2000,planetMag,observer,bodyHorizontal,
+  precessionMatrix,besselianJd,equatorialToHorizontal,heliocentric,moonEcliptic,moonGeocentric,bodyJ2000,planetMag,observer,bodyHorizontal,
   refraction,unrefract,starRadec,camera,bvColor,eclToEqJ2000,eqToEclJ2000};
 });

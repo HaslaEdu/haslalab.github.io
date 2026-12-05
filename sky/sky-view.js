@@ -27,6 +27,32 @@ const THEMES={
 const CARD={ko:['북','동','남','서'],en:['N','E','S','W']};
 const PLANET_COLOR={mercury:[220,210,200],venus:[255,250,225],mars:[255,140,90],jupiter:[255,235,200],saturn:[245,225,170],uranus:[190,235,240],neptune:[150,180,255]};
 
+const font=(px,weight='')=>`${weight} ${px}px system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif`;
+/* Greedy label placement. Items {text, x, y (the object), r (its drawn radius), px, prio, rank, key?, center?, force?,
+   marker?} are taken by priority (cardinals −1, the answer's marker 0, Sun/Moon/planets 1, bright stars 2,
+   constellations 3, deep-sky objects 4) and then rank (magnitude); each tries right, left, above and below its object
+   and is dropped if every spot overlaps a label already placed or leaves the canvas. A marker's key drops the ordinary
+   label of the same object, so the answer is named once. Forced items (cardinals, markers) are always drawn and
+   do not use the budget. obstacles ({x0,y0,x1,y1}: marker rings, buttons over the canvas) are kept clear like placed
+   labels. Returns the placed items with tx, ty (text baseline origin). */
+function layoutLabels(items,{w,h,budget=Infinity,measure,obstacles=[]}){
+  const markerKeys=new Set(items.filter(i=>i.marker&&i.key).map(i=>i.key));
+  const list=items.filter(i=>i.marker||!i.key||!markerKeys.has(i.key)).sort((a,b)=>a.prio-b.prio||a.rank-b.rank);
+  const boxes=obstacles.slice(),out=[];let used=0;
+  const free=b=>{for(const q of boxes)if(b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0)return false;return true;};
+  for(const L of list){
+    if(!L.force&&used>=budget)continue;
+    const tw=measure(L.text,L.px,L.weight||''),r=L.r||0,px=L.px;
+    const spots=L.center?[[-tw/2,px*0.35]]:[[r+3,-3],[-r-3-tw,-3],[-tw/2,-r-4],[-tw/2,r+px+1]];
+    for(const [dx,dy] of spots){
+      const tx=L.x+dx,ty=L.y+dy,b={x0:tx-2,y0:ty-px,x1:tx+tw+2,y1:ty+4};
+      const inside=b.x0>=0&&b.x1<=w&&b.y0>=0&&b.y1<=h;
+      if((!inside||!free(b))&&!(L.force&&dx===spots[spots.length-1][0]&&dy===spots[spots.length-1][1]))continue;
+      boxes.push(b);out.push({...L,tx,ty,box:b});if(!L.force)used++;break;
+    }
+  }
+  return out;
+}
 /* camera with an optional magnifier transform: same orientation, scale×zoom, about a screen point */
 function loupeCamera(main,px,py,zoom,L){
   const cam=E.camera({alt:main.alt,az:main.az,fov:main.fov},{w:main.w,h:main.h});
@@ -119,6 +145,13 @@ function create(host,opts={}){
   const meridianAz=(az,step)=>{const a=[];for(let alt=-90;alt<=90;alt+=step)a.push(E.horVec(alt,az));return a;};
   const eqCircle=(fn,step,o)=>{const a=[];for(let t=0;t<=360;t+=step)a.push(o.hor(fn(t)));return a;};
 
+  /* elements laid over the canvas (zoom buttons, the HUD line): labels keep out from under them */
+  function overlayBoxes(){
+    const out=[];if(!opts.overlays)return out;
+    const cr=canvas.getBoundingClientRect();
+    for(const el of opts.overlays()){const r=el.getBoundingClientRect();if(r.width&&r.height)out.push({x0:r.left-cr.left-4,y0:r.top-cr.top-4,x1:r.right-cr.left+4,y1:r.bottom-cr.top+4});}
+    return out;
+  }
   function renderSky(c,cam,{w,h,labels,boost=0}){
     const T=THEMES[st.theme]||THEMES.night,o=st.obs,cut=Math.cos(Math.min(175,Math.max(120,cam.fov/2+35))*D2R);
     const lim=limitFor(cam,boost),zoomBoost=clamp(1+0.18*Math.log2(120/cam.fov),0.85,1.8);
@@ -128,10 +161,9 @@ function create(host,opts={}){
     const [top,bottom]=skyColors(T);
     const g=c.createRadialGradient(cam.cx,cam.cy,0,cam.cx,cam.cy,Math.max(w,h));g.addColorStop(0,top);g.addColorStop(1,bottom);
     c.fillStyle=g;c.fillRect(0,0,w,h);
-    const occ=[];
-    const place=(x,y,tw,th)=>{const r={x0:x-2,y0:y-th,x1:x+tw+2,y1:y+3};for(const q of occ)if(r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0)return false;occ.push(r);return true;};
-    const font=(px,weight='')=>`${weight} ${px}px system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif`;
-    const text=(s,x,y,color,px=12,force=false)=>{c.font=font(px);const tw=c.measureText(s).width;if(!force&&!place(x,y,tw,px))return;c.fillStyle=color;c.fillText(s,x,y);};
+    /* labels are collected while drawing and placed at the end (layoutLabels): most important first, none overlapping */
+    const queue=[],obstacles=labels?overlayBoxes():[],below=v=>st.show.horizon&&v[2]<-0.003;
+    const label=(o,v)=>{if(labels&&!(v&&below(v)))queue.push(o);};
     const onScreen=(p,m=20)=>p&&p.x>-m&&p.x<w+m&&p.y>-m&&p.y<h+m;
 
     /* grids and great circles */
@@ -172,7 +204,7 @@ function create(host,opts={}){
     if(st.show.dso){
       c.strokeStyle=T.dso;c.lineWidth=1;
       for(const {d,v} of cache.dso){
-        const messier=/^M\d/.test(d.id);if(!messier&&(cam.fov>60||d.mag==null||d.mag>lim+1))continue;
+        const messier=/^M\d/.test(d.id);if(messier?(cam.fov>=100&&!(d.mag<=6)):(cam.fov>60||d.mag==null||d.mag>lim+1))continue;
         const p=cam.project(disp(v));if(!onScreen(p)||p.c<cut)continue;
         const r=Math.max(4,Math.min(30,(d.maj||6)/60/cam.degPerPx/2));
         c.beginPath();
@@ -182,12 +214,11 @@ function create(host,opts={}){
         else if(d.type==='planetary'){c.arc(p.x,p.y,r*0.6,0,7);c.moveTo(p.x-r,p.y);c.lineTo(p.x-r*0.6,p.y);c.moveTo(p.x+r*0.6,p.y);c.lineTo(p.x+r,p.y);}
         else c.rect(p.x-r,p.y-r,2*r,2*r);
         c.stroke();c.setLineDash([]);
-        if(labels&&st.show.names&&(messier||cam.fov<40))text(d.id,p.x+r+2,p.y-2,T.dso,11);
+        if(st.show.names&&(messier||cam.fov<40))label({text:d.id,x:p.x,y:p.y,r:r+1,px:11,color:T.dso,prio:4,rank:d.mag??20,key:'dso:'+d.id},v);
       }
     }
 
     /* stars: faint first so bright ones sit on top */
-    const starLabels=[];
     for(let i=cat.n-1;i>=0;i--){
       const m=cat.mag[i];if(m>lim)continue;
       const v=starEnu(i),p=cam.project(disp(v));if(!onScreen(p,8)||p.c<cut)continue;
@@ -198,7 +229,7 @@ function create(host,opts={}){
       c.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${alpha})`;
       c.beginPath();c.arc(p.x,p.y,r,0,7);c.fill();
       if(!T.paper&&m<1.5){const gl=c.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3);gl.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},.35)`);gl.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);c.fillStyle=gl;c.beginPath();c.arc(p.x,p.y,r*3,0,7);c.fill();}
-      if(labels&&st.show.names&&cat.name[i]&&m<=clamp(2.2+Math.log2(120/cam.fov)*1.2,1.5,6))starLabels.push([i,p,r]);
+      if(st.show.names&&cat.name[i]&&m<=clamp(2.2+Math.log2(120/cam.fov)*1.2,1.5,6))label({text:C.starName(cat,i,st.lang),x:p.x,y:p.y,r:r+1,px:11.5,color:T.textDim,prio:2,rank:m,key:'star:HIP'+cat.hip[i]},v);
     }
 
     /* Sun, Moon, planets */
@@ -211,24 +242,21 @@ function create(host,opts={}){
       else{const col=T.star||PLANET_COLOR[b.name];const r=clamp(1.6+(1-b.mag)*0.55,1.6,5.5)*zoomBoost;
         c.fillStyle=`rgb(${col[0]},${col[1]},${col[2]})`;c.beginPath();c.arc(p.x,p.y,r,0,7);c.fill();
         if(T.paper){c.strokeStyle=T.text;c.lineWidth=0.8;c.beginPath();c.arc(p.x,p.y,r+1.5,0,7);c.stroke();}}
-      if(labels&&st.show.names)text(C.bodyName(b.name,st.lang),p.x+7,p.y-6,T.card,12.5,true);
+      if(st.show.names)label({text:C.bodyName(b.name,st.lang),x:p.x,y:p.y,r:6,px:12.5,weight:'600',color:T.card,prio:1,rank:b.mag,key:'planet:'+b.name},b.enu);
     }
-    if(labels&&st.show.names)for(const [i,p,r] of starLabels.reverse())text(C.starName(cat,i,st.lang),p.x+r+3,p.y-3,T.textDim,11.5);
-    if(labels&&st.show.lines&&st.labelCons&&st.show.names){
-      c.textAlign='center';
-      for(const f of cat.figures){const p=cam.project(disp(o.hor(E.vec(f.ra,f.dec))));if(!onScreen(p)||p.c<cut)continue;text(st.lang==='ko'?f.ko:f.latin,p.x,p.y,T.line.replace(/[\d.]+\)$/,'.85)'),11.5);}
-      c.textAlign='start';
+    if(st.show.lines&&st.labelCons&&st.show.names){
+      const conColor=T.line.replace(/[\d.]+\)$/,'.85)');
+      for(const f of cat.figures){const v=o.hor(E.vec(f.ra,f.dec)),p=cam.project(disp(v));if(!onScreen(p)||p.c<cut)continue;
+        label({text:st.lang==='ko'?f.ko:f.latin,x:p.x,y:p.y,px:11.5,color:conColor,prio:3,rank:Math.hypot(p.x-cam.cx,p.y-cam.cy)/1000,center:true},v);}
     }
 
     /* ground below the horizon */
     if(st.show.horizon)drawGround(c,cam,T,w,h);
     if(st.show.cardinals){
-      c.font=font(15,'700');c.textAlign='center';c.textBaseline='middle';
-      CARD[st.lang==='ko'?'ko':'en'].forEach((s,k)=>{const p=cam.project(E.horVec(-1.2*cam.degPerPx*10/Math.max(1,cam.degPerPx*10),k*90));
-        const q=cam.project(E.horVec(0,k*90));if(!q||q.c<cut)return;
-        const x=clamp(q.x,14,w-14),y=clamp(q.y+(cam.alt>80?0:12),14,h-14);
-        c.fillStyle=T.card;c.fillText(s,x,y);void p;});
-      c.textAlign='start';c.textBaseline='alphabetic';
+      CARD[st.lang==='ko'?'ko':'en'].forEach((s,k)=>{
+        /* just below the horizon, so it does not cover stars */
+        const q=cam.project(E.horVec(-Math.min(4,14*cam.degPerPx),k*90));if(!labels||!q||q.c<cut||!onScreen(q,0))return;
+        queue.push({text:s,x:clamp(q.x,14,w-14),y:clamp(q.y,14,h-14),px:15,weight:'700',color:T.card,prio:-1,rank:k,center:true,force:true});});
     }
 
     /* markers: target ring, the answer point, highlights and the line between */
@@ -239,14 +267,24 @@ function create(host,opts={}){
       if(m.style==='target'||m.style==='highlight'){
         const r=m.radiusDeg?Math.max(10,m.radiusDeg/cam.degPerPx):16;
         c.strokeStyle=m.style==='target'?T.ok:T.mark;c.beginPath();c.arc(p.x,p.y,r,0,7);c.stroke();
+        if(r<=40)obstacles.push({x0:p.x-r-2,y0:p.y-r-2,x1:p.x+r+2,y1:p.y+r+2});
         if(m.style==='highlight'){c.beginPath();for(const a of [0,90,180,270]){const ca=Math.cos(a*D2R),sa=Math.sin(a*D2R);c.moveTo(p.x+ca*(r+4),p.y+sa*(r+4));c.lineTo(p.x+ca*(r+12),p.y+sa*(r+12));}c.stroke();}
       }else if(m.style==='tap'||m.style==='pending'){
         c.strokeStyle=m.style==='tap'?T.mark:T.tap;const r=9;
         c.beginPath();c.moveTo(p.x-r,p.y);c.lineTo(p.x-3,p.y);c.moveTo(p.x+3,p.y);c.lineTo(p.x+r,p.y);c.moveTo(p.x,p.y-r);c.lineTo(p.x,p.y-3);c.moveTo(p.x,p.y+3);c.lineTo(p.x,p.y+r);c.stroke();
         c.beginPath();c.arc(p.x,p.y,r+3,0,7);c.stroke();
+        obstacles.push({x0:p.x-r-5,y0:p.y-r-5,x1:p.x+r+5,y1:p.y+r+5});
       }else if(m.style==='snap'){c.strokeStyle=T.ok;c.setLineDash([3,3]);c.beginPath();c.arc(p.x,p.y,13,0,7);c.stroke();c.setLineDash([]);}
-      if(m.label)text(m.label,p.x+14,p.y+18,m.style==='tap'?T.mark:T.ok,13,true);
+      if(m.label&&labels)queue.push({text:m.label,x:p.x,y:p.y,r:m.style==='target'||m.style==='highlight'?(m.radiusDeg?Math.max(10,m.radiusDeg/cam.degPerPx):16)+2:13,px:13,weight:'700',color:m.style==='tap'?T.mark:T.ok,prio:0,rank:0,key:m.key,force:true,marker:true});
       c.lineWidth=1;
+    }
+    if(queue.length){
+      /* the budget follows the visible sky's area: a phone dome gets a couple of dozen labels, a zoomed tablet more */
+      const R=cam.scale*2*Math.tan(Math.min(cam.fov,180)*D2R/4),area=Math.min(w*h,Math.PI*R*R);
+      const budget=Math.round(clamp(area/(cam.fov>=150?6500:cam.fov>=60?5000:4000),8,150));
+      for(const L of layoutLabels(queue,{w,h,budget,obstacles,measure:(t,px,wt)=>{c.font=font(px,wt);return c.measureText(t).width;}})){
+        c.font=font(L.px,L.weight);c.fillStyle=L.color;c.fillText(L.text,L.tx,L.ty);
+      }
     }
     /* the dome's edge */
     if(st.view.mode==='dome'&&cam.fov>=170){c.strokeStyle=T.groundLine;c.lineWidth=1.5;c.beginPath();c.arc(cam.cx,cam.cy,cam.scale*2*Math.tan(90*D2R/2),0,7);c.stroke();c.lineWidth=1;}
@@ -273,7 +311,7 @@ function create(host,opts={}){
     const [a,b,d]=pts,den=2*(a.x*(b.y-d.y)+b.x*(d.y-a.y)+d.x*(a.y-b.y));
     const nad=cam.project([0,0,-1]);
     c.fillStyle=T.ground;c.strokeStyle=T.groundLine;c.lineWidth=1.5;
-    c.save();c.globalAlpha=st.theme==='paper'?0.9:0.94;
+    c.save();
     if(Math.abs(den)<1e-6){/* a straight horizon */
       const nx=-(b.y-a.y),ny=b.x-a.x,sideN=nad?Math.sign((nad.x-a.x)*nx+(nad.y-a.y)*ny):-1;
       c.beginPath();const L=Math.max(w,h)*4,ux=(b.x-a.x),uy=(b.y-a.y),ul=Math.hypot(ux,uy)||1;
@@ -286,7 +324,7 @@ function create(host,opts={}){
     const inside=nad&&nad.c>-0.999?Math.hypot(nad.x-ux,nad.y-uy)<R:false;
     c.beginPath();
     if(inside){c.arc(ux,uy,R,0,7);c.fill('nonzero');}
-    else{c.rect(-10,-10,w+20,h+20);c.arc(ux,uy,R,0,7,true);c.fill('evenodd');}
+    else{c.rect(-10,-10,w+20,h+20);c.moveTo(ux+R,uy);c.arc(ux,uy,R,0,2*Math.PI);c.fill('evenodd');}
     c.restore();c.beginPath();c.arc(ux,uy,R,0,7);c.stroke();c.lineWidth=1;
   }
 
@@ -326,7 +364,9 @@ function create(host,opts={}){
     let d=(a1-a0)/D2R;if(d>180)d-=360;if(d<-180)d+=360;
     st.view.az=E.norm360(st.view.az-d);viewChanged();
   }
-  function zoomBy(f){st.view.fov=clamp(st.view.fov*f,st.minFov,st.view.mode==='dome'?st.maxFov:150);viewChanged();}
+  /* zooming into the dome turns it into a local view about the zenith (same picture), which can then be panned */
+  function fovTo(v){st.view.fov=clamp(v,st.minFov,st.view.mode==='dome'?st.maxFov:150);if(st.view.mode==='dome'&&st.view.fov<110){st.view.mode='local';st.view.alt=90;}}
+  function zoomBy(f){fovTo(st.view.fov*f);viewChanged();}
   function onDown(ev){
     const type=ev.pointerType||'mouse',t=now();
     if(type==='touch'&&(penDown!=null||t-penUpAt<500||bigTouch(ev)))return;
@@ -355,7 +395,7 @@ function create(host,opts={}){
     if(aim&&aim.id===ev.pointerId){aim.x=p.x;aim.y=p.y;draw();ev.preventDefault();return;}
     if(gesture?.kind==='pinch'&&ptrs.size>=2){
       const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-      if(gesture.d0>10)st.view.fov=clamp(gesture.fov0*gesture.d0/Math.max(10,d),st.minFov,st.view.mode==='dome'?st.maxFov:150);
+      if(gesture.d0>10)fovTo(gesture.fov0*gesture.d0/Math.max(10,d));
       if(st.view.mode==='dome')turnDome({x:gesture.mx,y:gesture.my},{x:mx,y:my});else panBy(mx-gesture.mx,my-gesture.my);
       gesture.mx=mx;gesture.my=my;viewChanged();
     }else if(gesture?.kind==='one'&&q.moved&&!st.frozen){
@@ -400,7 +440,7 @@ function create(host,opts={}){
     getView:()=>({...st.view}),
     setShow(s){st.show={...st.show,...s};draw();},
     getShow:()=>({...st.show}),
-    setTheme(t){st.theme=THEMES[t]?t:'night';wrap.dataset.theme=st.theme;draw();},
+    setTheme(t){st.theme=THEMES[t]?t:'night';wrap.dataset.skyTheme=st.theme;draw();},
     setLang(l){st.lang=l;draw();},
     setLimitMag(m){st.limitMag=clamp(+m||5.5,1,6.5);draw();},
     setRefraction(on){st.refraction=!!on;draw();},
@@ -415,8 +455,8 @@ function create(host,opts={}){
     redraw:()=>draw(true),resize,
     destroy(){destroyed=true;cancelAnimationFrame(raf);ro?.disconnect();wrap.remove();}
   };
-  wrap.dataset.theme=st.theme;
+  wrap.dataset.skyTheme=st.theme;
   return api;
 }
-SKY.view={create,THEMES};
+SKY.view={create,THEMES,layoutLabels};
 })(typeof self!=='undefined'?self:this);

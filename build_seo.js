@@ -18,7 +18,10 @@ const vm = require("vm");
 
 const ROOT = __dirname;
 const ORIGIN = "https://haslalab.org";
-const TODAY = new Date().toISOString().slice(0, 10);
+/* <lastmod> comes from tools/seo/lastmod/site.json (a page keeps its date while its content is unchanged), so running
+   this twice writes the same sitemap; robots.txt and sitemap-index.xml are written by tools/seo/build.mjs */
+const { stamp } = require("./tools/seo/lastmod.cjs");
+const { execFileSync } = require("child_process");
 
 /* ── pull DATA and UI out of index.html by evaluating just that slice ── */
 function loadData() {
@@ -141,11 +144,16 @@ const urls = [
 ];
 
 const enc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const sitemap =
-`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.w3.org/1999/xhtml/sitemap" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-</urlset>`;
-// (built properly below — the placeholder above is replaced)
+let LASTMOD;
+function writeSitemap(pages, changed) {
+const content = u => u.loc === "/" ? fs.readFileSync(path.join(ROOT, "index.html"))
+  : pages[u.loc] ?? fs.readFileSync(path.join(ROOT, u.loc.slice(1)));
+/* a URL seen for the first time takes the date its file was last committed, when git can tell */
+const seed = loc => { if (changed.has(loc)) return null; try { return execFileSync("git", ["log", "-1", "--format=%cs", "--", loc === "/" ? "index.html" : loc.slice(1)], { cwd: ROOT, encoding: "utf8" }).trim() || null; } catch { return null; } };
+const st = stamp("site", urls.map(u => [u.loc, content(u)]), { seed });
+LASTMOD = st.dates;
+fs.mkdirSync(path.dirname(path.join(ROOT, st.file)), { recursive: true });
+fs.writeFileSync(path.join(ROOT, st.file), st.manifest);
 const body = urls.map(u => {
   const loc = ORIGIN + u.loc;
   let alt = "";
@@ -154,13 +162,11 @@ const body = urls.map(u => {
           `\n    <xhtml:link rel="alternate" hreflang="en" href="${enc(loc)}?lang=en"/>` +
           `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${enc(loc)}"/>`;
   }
-  if (u.loc === "/problems.html")
+  if (u.loc === "/problems.html" || u.loc === "/problems-en.html")
     alt = `\n    <xhtml:link rel="alternate" hreflang="ko" href="${ORIGIN}/problems.html"/>` +
-          `\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/problems-en.html"/>`;
-  if (u.loc === "/problems-en.html")
-    alt = `\n    <xhtml:link rel="alternate" hreflang="ko" href="${ORIGIN}/problems.html"/>` +
-          `\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/problems-en.html"/>`;
-  return `  <url>\n    <loc>${enc(loc)}</loc>\n    <lastmod>${TODAY}</lastmod>` +
+          `\n    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/problems-en.html"/>` +
+          `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/problems.html"/>`;
+  return `  <url>\n    <loc>${enc(loc)}</loc>\n    <lastmod>${LASTMOD.get(u.loc)}</lastmod>` +
          `\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.pri}</priority>${alt}\n  </url>`;
 }).join("\n");
 
@@ -171,22 +177,8 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
 ${body}
 </urlset>
 `);
+}
 
-/* ── robots.txt ── */
-fs.writeFileSync(path.join(ROOT, "robots.txt"),
-`User-agent: *
-Allow: /
-
-# Naver
-User-agent: Yeti
-Allow: /
-
-# Daum
-User-agent: Daumoa
-Allow: /
-
-Sitemap: ${ORIGIN}/sitemap.xml
-`);
 
 /* ── problems.html / problems-en.html ── */
 const ABBR = Object.values(DATA).map(c => c.abbr);
@@ -200,7 +192,7 @@ const T = {
     h1: "실험 문제 전체 목록",
     lede: `물리올림피아드 ${KO_NUM[ABBR.length] || ABBR.length} 개 대회의 실험 문제를 연도순으로 모았습니다. 「실행」이 붙은 문제는 브라우저에서 실제 계측기와 같은 방식으로 조작할 수 있고, 어떤 물리량도 대신 계산해 주지 않습니다.`,
     run: "실행", sheet: "문제지", sol: "해설", theory: "이론", soon: "준비 중",
-    home: "홈으로", counts: (y, p) => `${y}개 연도 · 실험 문제 ${p}개`,
+    home: "홈으로", olympiad: "연도별 기출 문제와 해설", counts: (y, p) => `${y}개 연도 · 실험 문제 ${p}개`,
   },
   en: {
     lang: "en", other: "problems.html", otherLabel: "한국어",
@@ -209,7 +201,7 @@ const T = {
     h1: "Every experimental problem",
     lede: `The experimental problems of ${EN_NUM[ABBR.length] || ABBR.length} physics olympiads, by year. Anything marked Run opens as working apparatus in the browser — it shows what the instruments show and computes nothing for you.`,
     run: "Run", sheet: "Sheet", sol: "Solution", theory: "Theory", soon: "In preparation",
-    home: "Home", counts: (y, p) => `${y} years · ${p} experimental problems`,
+    home: "Home", olympiad: "Past papers by year", counts: (y, p) => `${y} years · ${p} experimental problems`,
   },
 };
 
@@ -308,7 +300,7 @@ a{color:var(--ink)}
 <div class="wrap">
 <h1>${t.h1}</h1>
 <p class="lede">${t.lede}</p>
-<nav><a href="./">${t.home}</a><a href="${t.other}">${t.otherLabel}</a></nav>
+<nav><a href="./">${t.home}</a><a href="${t.other}">${t.otherLabel}</a><a href="/${t.lang}/olympiad/">${t.olympiad}</a></nav>
 
 ${sections}
 
@@ -319,9 +311,12 @@ ${sections}
 `;
 }
 
-fs.writeFileSync(path.join(ROOT, "problems.html"), page("ko"));
-fs.writeFileSync(path.join(ROOT, "problems-en.html"), page("en"));
+const pages = { "/problems.html": page("ko"), "/problems-en.html": page("en") };
+/* a regenerated page whose bytes changed is new today, whatever git says about the old file */
+const changed = new Set(Object.keys(pages).filter(loc => { try { return fs.readFileSync(path.join(ROOT, loc.slice(1)), "utf8") !== pages[loc]; } catch { return true; } }));
+fs.writeFileSync(path.join(ROOT, "problems.html"), pages["/problems.html"]);
+fs.writeFileSync(path.join(ROOT, "problems-en.html"), pages["/problems-en.html"]);
+writeSitemap(pages, changed);
 
 console.log(`sitemap.xml   ${urls.length} URLs (${simPages.size} simulators); ${docs.size} documents linked from the problem pages`);
-console.log(`robots.txt    written`);
 console.log(`problems.html / problems-en.html   ${rows.length} problems across ${new Set(rows.map(r => r.key + r.year)).size} years`);

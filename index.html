@@ -5561,8 +5561,57 @@ function viewLearnLab(){
       ${card("#/learn/compute",ko?"계산물리":LX("Computational physics"),ko?`${C.compute}문제`:`${C.compute}`,ko?"시뮬레이션을 Python으로 짜면 브라우저 안에서 채점합니다.":LX("Write a simulation in Python; it is graded in your browser."),ko?"풀어 보기":LX("Solve"))}
       ${card("#/workshop/share",ko?"작품 갤러리":LX("Creations gallery"),ko?"회원 작품":LX("by members"),ko?"회원이 만든 시뮬레이션, 그림, 문제 세트를 실행합니다. 직접 만들기는 워크샵에서 합니다.":LX("Run simulations, figures and problem sets made by members. Making your own is in the Workshop."),ko?"둘러보기":LX("Browse"))}
       ${card(ko?"problems.html":LX("problems-en.html"),ko?"실험 시뮬레이터":LX("Experiment simulators"),ko?`${nfmt(A.live)}개`:nfmt(A.live),ko?"올림피아드 실험 문제를 화면에서 측정합니다. HPhO 실험도 이 방식입니다.":LX("Take the readings of olympiad experiments on screen, the way HPhO's experiments work."),ko?"측정해 보기":LX("Measure"))}
+      ${cm.me?.role==="admin"?labSkyCard():""}
     </div>
   </div>${adFitBanner("primary")}`;
+}
+
+/* Sky observation (#/learn/sky, sky/): find-and-tap and naming questions on a computed sky. Admin-only beta: the
+   lab card appears only for admins, and everyone else who opens the route sees "coming soon"; the sky scripts and
+   catalogues load only after /me says the visitor is an admin. Results stay in the browser (no ratings yet). */
+const SKY_VERSION="0fdb3ad5f1f9";
+let skyApp=null,skyAssetsP=null;
+const skyLabel=()=>lang==="ko"?"천문 관측 (베타)":LX("Sky observation (beta)");
+function labSkyCard(){
+  const ko=lang==="ko";
+  return `<a class="lab-card" href="#/learn/sky" data-lab-sky><b>${skyLabel()}</b><span class="mono">${ko?"관리자":LX("admins")}</span><p>${ko?"하늘 지도에서 별·행성·메시에 천체를 찾아 누르고, 표시된 천체의 이름을 맞힙니다.":LX("Find stars, planets and Messier objects on a sky map, and name a marked object.")}</p><span class="lab-open">${ko?"관측하기":LX("Observe")} →</span></a>`;
+}
+function mountLearnLab(generation){
+  if(document.querySelector("[data-lab-sky]"))return;
+  cmLoadMe().then(me=>{
+    const host=document.querySelector(".shell.lab .lab-cards");
+    if(generation!==siteRenderSeq||!host||me?.role!=="admin"||host.querySelector("[data-lab-sky]"))return;
+    host.insertAdjacentHTML("beforeend",labSkyCard());
+  },()=>{});
+}
+const skySoonHtml=()=>`<section class="learn-pending" role="status" data-sky-soon><h2>${lang==="ko"?"준비 중":LX("Coming soon")}</h2><p class="learn-tool-copy">${lang==="ko"?"천문 관측 문제는 준비 중입니다.":LX("Sky observation questions are on the way.")}</p></section>`;
+function viewLearnSky(){
+  const ko=lang==="ko",admin=cm.me?.role==="admin",title=admin?skyLabel():(ko?"천문 관측":LX("Sky observation"));
+  const body=admin||cmTok()?`<p role="status" class="learn-tool-copy">${ko?"불러오는 중…":LX("Loading…")}</p>`:skySoonHtml();
+  return `<div class="shell learn-sky"><div class="phead"><p class="eyebrow"><a href="#/learn">${UI[lang].navLearn}</a> / <a href="#/learn/lab">${learnPart("lab").name}</a> / ${title}</p><h1>${title}</h1></div>
+    <div id="skyRoot">${body}</div></div>`;
+}
+function loadSkyAssets(){
+  if(skyAssetsP)return skyAssetsP;
+  const v="?v="+SKY_VERSION;
+  if(!document.querySelector("link[data-sky-css]")){const l=document.createElement("link");l.rel="stylesheet";l.href="sky/sky.css"+v;l.dataset.skyCss="1";document.head.append(l);}
+  const one=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src+v;s.onload=ok;s.onerror=()=>no(Error(src));document.head.append(s);});
+  skyAssetsP=["sky/sky-engine.js","sky/sky-catalog.js","sky/sky-exam.js","sky/sky-view.js","sky/sky-app.js"].reduce((p,src)=>p.then(()=>one(src)),Promise.resolve()).catch(e=>{skyAssetsP=null;throw e;});
+  return skyAssetsP;
+}
+function mountLearnSky(generation){
+  const box=document.getElementById("skyRoot");if(!box)return;
+  const here=()=>generation===siteRenderSeq&&box.isConnected;
+  cmLoadMe().then(me=>{
+    if(!here())return;
+    if(me?.role!=="admin"){box.innerHTML=skySoonHtml();const h=document.querySelector(".learn-sky h1");if(h)h.textContent=lang==="ko"?"천문 관측":LX("Sky observation");return;}
+    const h=document.querySelector(".learn-sky h1");if(h)h.textContent=skyLabel();
+    return loadSkyAssets().then(()=>{
+      if(!here())return;
+      skyApp?.destroy();
+      skyApp=window.HL_SKY.app.mount(box,{lang:lang==="ko"?"ko":"en",isAdmin:true,base:"sky/",version:SKY_VERSION,theme:document.documentElement.dataset.theme==="dark"?"dark":"night"});
+    });
+  }).catch(()=>{if(here())box.innerHTML=`<p role="alert">${lang==="ko"?"천문 관측을 불러오지 못했습니다. 새로 고쳐 주세요.":LX("Could not load sky observation. Please reload.")}</p>`;});
 }
 
 /* Roadmap (#/learn/roadmap): the stages (guides.js, data/roadmap.json) and, as a second tab, the unit map
@@ -11025,6 +11074,7 @@ function setDocTitle(first, second){
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);
   else if(["monthly","weekly","rank"].includes(first)) parts.push(d.navWeekly);
   else if(first==="lab")         parts.push(lang==="ko"?"실전 모드":"Exam mode");
+  else if(first==="learn"&&second==="sky") parts.push(cm.me?.role==="admin"?(lang==="ko"?"학습 — 천문 관측 (베타)":"Learn — Sky observation (beta)"):(lang==="ko"?"학습 — 천문 관측":"Learn — Sky observation"));
   else if(first==="learn"&&second==="concepts") parts.push(lang==="ko"?"학습 — 개념 시뮬레이션":"Learn — Concept simulations");
   else if(first==="learn"&&["practice","roadmap","guide","courses","lab"].includes(second)) parts.push(`${d.navLearn} \u2014 ${second==="roadmap"&&roadmapTab()==="units"?(lang==="ko"?"단원 지도":"Unit map"):learnPart(second).name}`);
   else if(first==="workshop")    parts.push(second&&WORKSHOP_TITLES[second]?`${d.navWork} \u2014 ${WORKSHOP_TITLES[second][lang]}`:d.navWork);
@@ -11255,9 +11305,10 @@ function render(){
   }
 
   let html, active;
+  if(skyApp&&!(first==="learn"&&second==="sky")){skyApp.destroy();skyApp=null;}
   if(first==="about"){            html=viewAbout();  active="about"; }
   else if(first==="olympiad"){    html=second==="schedule"&&window.HL_GUIDES?HL_GUIDES.scheduleView():viewOlympiad(); active="olympiad"; }
-  else if(first==="learn"){       html=!second?viewLearnHome():second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
+  else if(first==="learn"){       html=!second?viewLearnHome():second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
   else if(first==="workshop"){    html=second==="make"?viewWorkshopMake():second==="draw"?viewWorkshopDraw():second==="create"?viewWorkshopCreate():second==="share"?viewWorkshopShare():second==="storage"?viewWorkshopStorage():viewWorkshop(); active="workshop"; }
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }
@@ -11291,6 +11342,8 @@ function render(){
   else if(first==="learn"&&second==="courses"&&window.HL_GUIDES) HL_GUIDES.coursesMount();
   else if(first==="learn"&&second==="guide"&&window.HL_GUIDE) HL_GUIDE.mount();
   else if(first==="olympiad"&&second==="schedule"&&window.HL_GUIDES) HL_GUIDES.scheduleMount();
+  else if(first==="learn"&&second==="sky") mountLearnSky(generation);
+  else if(first==="learn"&&second==="lab") mountLearnLab(generation);
 
   buildRails();
   paintSiteTheme();
