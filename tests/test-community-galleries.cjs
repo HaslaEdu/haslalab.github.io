@@ -76,3 +76,16 @@ test('gallery names are escaped wherever a post shows its board',()=>{
   assert.ok(!/T\.boards\[(p|item)\.board\]\|\|/.test(html),'board labels go through cmBoardName');
   assert.match(html,/# \$\{esc\(bName\)\}/);
 });
+
+test('the community rail, its side boxes and the list heading use text marks, never emoji, as icons',()=>{
+  const a=app();a.run(`cm.galleries=${JSON.stringify(G)}`);
+  const EMOJI=/\p{Extended_Pictographic}/u;
+  for(const language of ['ko','en']){
+    a.run(`lang=${JSON.stringify(language)}`);
+    for(const where of ['hot','best','all','qna','g-kpho']){
+      const own=a.run(`cmRailHtml(${JSON.stringify(where)})`).replace(new RegExp(Object.values(G).map(g=>g.name).join('|'),'g'),'');
+      assert.doesNotMatch(own,EMOJI,language+' '+where);
+    }
+  }
+  assert.doesNotMatch(read('index.html').match(/function cmRailHtml[\s\S]*?\n\}/)[0],EMOJI);
+});

@@ -6200,9 +6200,9 @@ function modeSwitch(key,mode,year=""){
   const d=UI[lang], ko=lang==="ko";
   const local=contestEntries(key).length>0;
   return `<div class="modesw" role="navigation" aria-label="${ko?"학습 방법":"Study mode"}">
-    <a href="${compModeHref(key,"",year)}" class="${!mode?"on":""}"${!mode?' aria-current="page"':""}><b>📘 ${d.modePrac}</b><span>${local?(ko?"공식 문제지 · 정답 · 회차별 규정":"Official papers · answers · session rules"):trackOf(key)==="thy"||REVIEW_ONLY.has(key)?(ko?"문제지 열람 · 자유롭게 풀이":"Browse papers · work at your own pace"):d.modePracSub}</span></a>
-    ${hasExam(compOf(key),key)?`<a href="${compModeHref(key,"exam",year)}" class="ex ${mode==="exam"?"on":""}"${mode==="exam"?' aria-current="page"':""}><b>⏱ ${d.modeExam}</b><span>${ko?"제한 시간에 맞춰 응시 · 종료 후 채점":"Sit with a time limit · grade after finishing"}</span></a>`:""}
-    <a href="${compModeHref(key,"review",year)}" class="review ${mode==="review"?"on":""}"${mode==="review"?' aria-current="page"':""}><b>✎ ${ko?"채점·첨삭만":"Grading & feedback"}</b><span>${ko?"이미 푼 답안 제출 · 시간 제한 없음":"Submit work already solved · no time limit"}</span></a></div>`;
+    <a href="${compModeHref(key,"",year)}" class="${!mode?"on":""}"${!mode?' aria-current="page"':""}><b>${d.modePrac}</b><span>${local?(ko?"공식 문제지 · 정답 · 회차별 규정":"Official papers · answers · session rules"):trackOf(key)==="thy"||REVIEW_ONLY.has(key)?(ko?"문제지 열람 · 자유롭게 풀이":"Browse papers · work at your own pace"):d.modePracSub}</span></a>
+    ${hasExam(compOf(key),key)?`<a href="${compModeHref(key,"exam",year)}" class="ex ${mode==="exam"?"on":""}"${mode==="exam"?' aria-current="page"':""}><b>${d.modeExam}</b><span>${ko?"제한 시간에 맞춰 응시 · 종료 후 채점":"Sit with a time limit · grade after finishing"}</span></a>`:""}
+    <a href="${compModeHref(key,"review",year)}" class="review ${mode==="review"?"on":""}"${mode==="review"?' aria-current="page"':""}><b>${ko?"채점·첨삭만":"Grading & feedback"}</b><span>${ko?"이미 푼 답안 제출 · 시간 제한 없음":"Submit work already solved · no time limit"}</span></a></div>`;
 }
 const contestEntries=(key,year,part)=>(window.CONTEST_EXAMS?.entries||[]).filter(e=>e.comp===key&&(year===undefined||String(e.year)===String(year))&&(!part||e.part===part));
 const contestHref=(e,review=false)=>`sim/contest-exam.html?${new URLSearchParams({id:e.id,lang,...(review?{grading:"1"}:{})})}`;
@@ -6590,7 +6590,7 @@ function theoryHtml(key,yr){
          (K[0]?[a(K[0],key==="kphe"?(ko?"답안":"Answers"):t.keySources&&t.keySources[code]==="user_supplied_marked_paper"?(ko?"제공 표시 답안":"Supplied marked answers"):d.omrKey,false,K[1])]:[]).concat(S[0]?[a(S[0],solutionLabel,false,S[1])]:[]):(K[0]?[a(K[0],ko?"공식 정답표":"Official answer key",false,K[1])]:[]).concat([a(S[0],solutionLabel,false,S[1])])),
       /* a year's card (yearly): its invitational round; RMPh 2012: the revised problem 2; a multiple-choice paper with
          its answer key (KPhE): the on-screen exam, graded against the key, not by AI */
-       docs:besideDocs.concat(languageDocs).concat(contestEntries(key,yr.y,code).map(e=>`<a class="btn ghost" href="${contestHref(e)}">⏱ ${esc(typeof e.title==="object"?e.title[lang]||e.title.ko:e.title)} · ${e.minutes||"—"}${ko?"분":" min"}</a>`)).concat(archive?[`<a class="btn ghost" href="${esc(archive.url)}" target="_blank" rel="noopener">${ko?"재수록 출처":"Reprint source"}</a>`]:[]).concat(omr&&t.k&&t.k[code]?[`<a class="btn ghost" href="sim/omr.html?${new URLSearchParams({c:key,y:yr.y,e:code,lang})}">${d.omrGo}</a>`]:[]).concat(omr&&A[0]?[a(A[0],d.thyAns,false,A[1])]:[]).concat(sheetDocs(code,A,!omr&&!f.keyOnly)).concat(simDocs(code)).concat(docs||[]).concat(M[0]&&!MARK_HIDDEN.has(key)?[a(M[0],d.thyMark,false,M[1])]:[]).concat(f.data?[a(f.data,d.thyData)]:[]).concat(k.rev?[a(k.rev,ko?d.thyRev:d.thyRev+" ("+d.thyKo+")")]:[]), dn:docs&&docs.length>3?2:0, run:simRun(code)}); };
+       docs:besideDocs.concat(languageDocs).concat(contestEntries(key,yr.y,code).map(e=>`<a class="btn ghost" href="${contestHref(e)}">${esc(typeof e.title==="object"?e.title[lang]||e.title.ko:e.title)} · ${e.minutes||"—"}${ko?"분":" min"}</a>`)).concat(archive?[`<a class="btn ghost" href="${esc(archive.url)}" target="_blank" rel="noopener">${ko?"재수록 출처":"Reprint source"}</a>`]:[]).concat(omr&&t.k&&t.k[code]?[`<a class="btn ghost" href="sim/omr.html?${new URLSearchParams({c:key,y:yr.y,e:code,lang})}">${d.omrGo}</a>`]:[]).concat(omr&&A[0]?[a(A[0],d.thyAns,false,A[1])]:[]).concat(sheetDocs(code,A,!omr&&!f.keyOnly)).concat(simDocs(code)).concat(docs||[]).concat(M[0]&&!MARK_HIDDEN.has(key)?[a(M[0],d.thyMark,false,M[1])]:[]).concat(f.data?[a(f.data,d.thyData)]:[]).concat(k.rev?[a(k.rev,ko?d.thyRev:d.thyRev+" ("+d.thyKo+")")]:[]), dn:docs&&docs.length>3?2:0, run:simRun(code)}); };
   /* a paper published whole is not a card of its own once its problems have cards (they open it as the original) */
   const order=Object.keys(t.f).filter(x=>!(x==="T"&&t.f.T1)).sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
   /* the problems of a part: its own; for a whole paper T every problem but the invitational round's (Ti1, Ti2, …),
@@ -6632,7 +6632,7 @@ function theoryHtml(key,yr){
      ${t.sourceType==="recall"?`<p class="trknote"><b>${ko?"비공식 복기·재수록 자료":"Unofficial recollection / reprint"}</b><br>${esc(t.note||"")} ${t.sourcePage?`<a href="${esc(t.sourcePage)}" target="_blank" rel="noopener">${ko?"작성자 원문·출처":"Author and source"}</a>`:""}</p>`:""}
      ${['report_reprint','historical_reprint'].includes(t.sourceType)?`<p class="trknote"><b>${ko?"학술지·대회 보고서 재수록":"Journal / competition report"}</b><br>${esc(typeof t.note==="object"?t.note[lang]||t.note.en||t.note.ko:t.note||"")} ${t.sourcePage?`<a href="${esc(t.sourcePage)}" target="_blank" rel="noopener">${ko?"자료 출처":"Source archive"}</a>`:""}</p>`:""}
      ${t.note&&!['recall','report_reprint','historical_reprint'].includes(t.sourceType)&&key!=="kphe"?`<p class="trknote">${esc(typeof t.note==="object"?t.note[lang]||t.note.en||t.note.ko:t.note)}</p>`:""}
-     ${contestEntries(key,yr.y).length||reviewTheoryGroups(key,yr).length||examGroups(key,yr).some(g=>g.some(p=>p.thy))?`<p class="yrexam"><a href="${compModeHref(key,REVIEW_ONLY.has(key)?"review":"exam",yr.y)}">${REVIEW_ONLY.has(key)?(ko?"✎ 채점·첨삭만 받기":"✎ Grading & feedback"):"⏱ "+TL(compOf(key),"thyExam")}</a></p>`:""}
+     ${contestEntries(key,yr.y).length||reviewTheoryGroups(key,yr).length||examGroups(key,yr).some(g=>g.some(p=>p.thy))?`<p class="yrexam"><a href="${compModeHref(key,REVIEW_ONLY.has(key)?"review":"exam",yr.y)}">${REVIEW_ONLY.has(key)?(ko?"채점·첨삭만 받기":"Grading & feedback"):TL(compOf(key),"thyExam")}</a></p>`:""}
     <div class="probs thy">${cards}</div></div>`;
 }
 /* the general instructions of a year's experiments (or observation rounds): theory.js's GENERAL, in the original,
@@ -6690,7 +6690,7 @@ function viewYear(key,year,mode=""){
     ${c.groups?`<div class="grpsel" role="group" title="${d.grpHint}">${["all",...yrGroups].map(g=>
       `<button type="button" data-g="${g}" aria-pressed="${grpShow===g}" onclick="setGrp('${g}')">${g==="all"?d.grpAll:d.grp[g]}
        <i>${yr.problems.filter(p=>g==="all"||grpOf(c,p).includes(g)).length}</i></button>`).join("")}</div>`:""}
-    ${examGroups(key,yr).length?`<p class="yrexam"><a href="${compModeHref(key,REVIEW_ONLY.has(key)?"review":"exam",year)}">${REVIEW_ONLY.has(key)?(lang==="ko"?"✎ 채점·첨삭만 받기":"✎ Grading & feedback"):"⏱ "+d.xmToExam}</a></p>`:""}
+    ${examGroups(key,yr).length?`<p class="yrexam"><a href="${compModeHref(key,REVIEW_ONLY.has(key)?"review":"exam",year)}">${REVIEW_ONLY.has(key)?(lang==="ko"?"채점·첨삭만 받기":"Grading & feedback"):d.xmToExam}</a></p>`:""}
     <div class="probs"${c.groups?` data-show="${grpShow}"`:""}>
       ${yr.problems.map(p=>{
         const f=p.files||{};
@@ -10265,9 +10265,9 @@ function cmRailHtml(active){
          <div class="ops"><a href="#/me/settings" title="${T.settings}" aria-label="${T.settings}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" data-cm="logout" title="${T.logout}" aria-label="${T.logout}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>`
     : `<div class="auth"><a class="pri" href="#/community/login">${T.login}</a><a class="sec2" href="#/community/signup">${T.signup}</a></div>`;
   return `<div class="srv"><img src="${logo}" alt=""><b>HaslaLab</b></div>
-    <div class="servers">${[["ko","🇰🇷","한국어 서버"],["en","🇬🇧","English server"]].map(([l,f,n])=>`<button type="button" class="${lang===l?"on":""}" data-srv="${l}" title="${n}"><span>${f}</span>${n}</button>`).join("")}</div>
+    <div class="servers">${[["ko","KO","한국어 서버"],["en","EN","English server"]].map(([l,f,n])=>`<button type="button" class="${lang===l?"on":""}" data-srv="${l}" title="${n}"><span>${f}</span>${n}</button>`).join("")}</div>
     <div class="sec">${T.secMore}</div>
-    ${ch("all",T.all,"≡")}${ch("best",T.best,"★")}${ch("hot",T.hot,"🔥")}
+    ${ch("all",T.all,"≡")}${ch("best",T.best,"★")}${ch("hot",T.hot,"↑")}
     <div class="sec">${T.secBoards}</div>
     ${CM_BOARDS.map(b=>ch(b,T.boards[b],"#",cnt(b))).join("")}
     <div class="sec">${T.secMinor}</div>
@@ -10283,7 +10283,7 @@ async function cmRight(where,alive=()=>true){
   el.innerHTML=`
     <div class="cmside"><h3>${T.aboutH}</h3><div class="in">${cmIsGallery(where)?esc(cm.galleries?.[where]?.intro||cmBoardName(where))+(cm.galleries?.[where]?`<br><small>${T.galOwner} · ${esc(cm.galleries[where].owner)}</small>`:""):(T.boardDesc[where]||T.boardDesc.all)}
       <div class="stat"><div><b>${tot.n}</b><span>${T.stPosts}</span></div><div><b>${tot.today}</b><span>${T.stToday}</span></div></div></div></div>
-    <div class="cmside"><h3>🔥 ${T.hotH}</h3><div class="in hot" id="cmHot">…</div></div>`;
+    <div class="cmside"><h3>${T.hotH}</h3><div class="in hot" id="cmHot">…</div></div>`;
   /* the gallery's manager (or an administrator) edits its introduction or closes it */
   const g=cmIsGallery(where)&&cm.galleries?.[where];
   if(g&&cm.me&&(cm.me.nickname===g.owner||cm.me.role==="admin")){
@@ -10404,7 +10404,7 @@ async function cmList(root, o, alive,preloaded){
   const j=preloaded||await cmApi("GET","/posts?"+qs,null,{onRefresh:refresh});
   if(!alive()) return;
   const name = cmIsBoard(o.where) ? esc(cmBoardName(o.where)) : o.where==="best" ? T.best : o.where==="hot" ? T.hot : T.all;
-  const icon = cmIsGallery(o.where) ? "ㅁ" : cmIsBoard(o.where) ? "#" : o.where==="best" ? "★" : o.where==="hot" ? "🔥" : "≡";
+  const icon = cmIsGallery(o.where) ? "ㅁ" : cmIsBoard(o.where) ? "#" : o.where==="best" ? "★" : o.where==="hot" ? "↑" : "≡";
   const href = x => cmListHref({...o, page:1, ...x});
   const isNew = p => Date.now()/1000-p.created_at < 12*3600;
   const total=j.total, notices=j.notices||[];
@@ -10417,7 +10417,7 @@ async function cmList(root, o, alive,preloaded){
         <div class="bd"><div class="mt">${cmTag(p.tag)}${cmPinBadge(p)}<b>${esc(cmBoardName(p.board))}</b> · ${cmAv(p.gone?"?":p.nickname,"s",p.gone?null:p.av)} ${cmName(p)} · ${cmTime(p.created_at)}${isNew(p)?'<span class="nb">N</span>':""}</div>
           <h3><a href="#/community/post/${p.id}">${esc(p.title)}</a></h3>
           ${p.snip?`<div class="sn">${esc(p.snip)}</div>`:""}
-          <div class="ft"><span>💬 ${p.n_comments} ${T.comments}</span><span>👁 ${p.views}</span></div></div></div>`;
+          <div class="ft"><span>${T.comments} ${p.n_comments}</span><span>${T.cols.v} ${p.views}</span></div></div></div>`;
     body=`<div class="cmcards">${[...notices,...j.posts].map(card).join("")}</div>`;
   } else {
     const row=(p,i,nt)=>`<tr class="${nt?"nt":""}">
@@ -10539,11 +10539,11 @@ async function cmPost(root, id, alive){
       </div>
       <div class="cmacts">
         <a class="ws-btn" href="#/community/${p.board}">☰ ${T.toList}</a>
-        <button class="ws-btn" type="button" id="cmShare">🔗 ${T.share}</button>
+        <button class="ws-btn" type="button" id="cmShare">${T.share}</button>
         ${p.tag==="notice"&&cm.me?.role==="admin"?`<button class="ws-btn" type="button" id="cmPin" aria-pressed="${!!p.pinned}">${cmPinLabel(p.pinned)}</button>`:""}
         <span class="sp"></span>
         ${p.mine?`<a class="ws-btn" href="#/community/edit/${p.id}">${T.edit}</a><button class="ws-btn" type="button" id="cmDel">${T.del}</button>`
-                :(cm.me?`<button class="ws-btn" type="button" id="cmRep">🚩 ${T.report}</button>`:"")}
+                :(cm.me?`<button class="ws-btn" type="button" id="cmRep">${T.report}</button>`:"")}
       </div>
     </article>
     <section class="cmcmts">

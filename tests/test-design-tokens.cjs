@@ -60,3 +60,10 @@ test('the measured failures are fixed: tier names, the NAVER button, the byline 
   const practice=read('practice.css');
   for(const v of ['--muted:#566176','--accent:#5B42AE','--fire:#B93D0C'])assert.ok(practice.includes(v),v);
 });
+
+test('the shared pages use words or text marks, never emoji, as icons',()=>{
+  /* emoji render in each platform's own colours and sizes and are read out by screen readers as their names */
+  const index=read('index.html'),EMOJI=/\p{Emoji_Presentation}|⏱/gu;
+  const found=[...index.matchAll(EMOJI)].map(m=>index.slice(0,m.index).split('\n').length+': '+m[0]);
+  assert.deepEqual(found,[],'emoji in index.html');
+});
