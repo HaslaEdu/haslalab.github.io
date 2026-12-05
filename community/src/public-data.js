@@ -44,8 +44,10 @@ export function rateUser(levels) {
 }
 
 export async function readPublicBoards(db, url, time = currentTime()) {
-  const result = await db.prepare('SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts WHERE lang=? GROUP BY board')
-    .bind(time - 86400, pickLang(url.searchParams.get('lang'))).all();
+  /* lang=all: one community in every language (each reader sees it translated, community-translate.js) */
+  const all = url.searchParams.get('lang') === 'all';
+  const result = await (all ? db.prepare('SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts GROUP BY board').bind(time - 86400)
+    : db.prepare('SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts WHERE lang=? GROUP BY board').bind(time - 86400, pickLang(url.searchParams.get('lang')))).all();
   return { boards: result.results };
 }
 
@@ -55,7 +57,10 @@ export async function readPublicPosts(db, url, time = currentTime()) {
   const sort = sp.get('sort') || 'new', best = sp.get('best') === '1', noticesOnly = sp.get('notices') === '1';
   const page = Math.max(1, Math.min(500, parseInt(sp.get('page')) || 1));
   if (board && !PUBLIC_BOARDS.includes(board) && !/^g-[a-z0-9](?:[a-z0-9-]{1,22}[a-z0-9])$/.test(board)) throw new PublicDataError('bad_board');   /* minor galleries: galleries.js */
-  const lang = pickLang(sp.get('lang')), where = [noticesOnly ? "p.tag='notice'" : "p.tag<>'notice'", 'p.lang=?'], args = [lang];
+  /* lang=all lists every language's posts; notices still come in one language, the page's (nl) */
+  const all = sp.get('lang') === 'all', lang = all ? pickLang(sp.get('nl')) : pickLang(sp.get('lang'));
+  const where = [noticesOnly ? "p.tag='notice'" : "p.tag<>'notice'"], args = [];
+  if (!all || noticesOnly) { where.push('p.lang=?'); args.push(lang); }
   if (board) { where.push('p.board=?'); args.push(board); }
   if (!noticesOnly && tag && PUBLIC_TAGS.includes(tag)) { where.push('p.tag=?'); args.push(tag); }
   if (best) where.push(`(p.n_likes-p.n_dislikes)>=${PUBLIC_BEST}`);
@@ -70,7 +75,7 @@ export async function readPublicPosts(db, url, time = currentTime()) {
     : sort === 'cmt' ? 'p.n_comments DESC, p.id DESC'
     : sort === 'hot' ? `((p.n_likes-p.n_dislikes)*2+p.n_comments+p.views*0.05+1)*1.0/((${time}-p.created_at)/3600.0+2) DESC, p.id DESC`
     : 'p.id DESC';
-  const columns = 'p.id,p.board,p.tag,p.title,substr(p.body,1,160) AS snip,p.created_at,p.updated_at,p.views,p.n_comments,p.n_likes,p.n_dislikes,u.nickname,u.avatar AS av,u.deleted AS gone';
+  const columns = 'p.id,p.board,p.tag,p.lang,p.title,substr(p.body,1,160) AS snip,p.created_at,p.updated_at,p.views,p.n_comments,p.n_likes,p.n_dislikes,u.nickname,u.avatar AS av,u.deleted AS gone';
   const load = withPins => {
     const join = withPins ? ' LEFT JOIN notice_pins np ON np.post_id=p.id' : '';
     const pin = withPins ? 'CASE WHEN np.post_id IS NULL THEN 0 ELSE 1 END AS pinned' : '0 AS pinned';

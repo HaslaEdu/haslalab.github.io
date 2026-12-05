@@ -56,7 +56,7 @@
   else if(route==="rank")path="/rank?scope="+(section==="all"?"all":section==="week"?"week":"month")+periodQuery(section);
   else if(route==="me"&&token)path="/me/overview";
   else if(route==="community"&&(!section||["all","free","qna","sim","study","best","hot"].includes(section))){
-    const options=new URLSearchParams(hash.split("?")[1]||""),query=new URLSearchParams({page:Math.max(1,parseInt(item)||1),lang:language,sort:options.get("sort")||(section==="hot"?"hot":"new")});
+    const options=new URLSearchParams(hash.split("?")[1]||""),query=new URLSearchParams({page:Math.max(1,parseInt(item)||1),lang:"all",nl:language,sort:options.get("sort")||(section==="hot"?"hot":"new")});
     if(["free","qna","sim","study"].includes(section))query.set("board",section);
     if(section==="best")query.set("best","1");
     if(options.get("tag"))query.set("tag",options.get("tag"));
@@ -10234,6 +10234,38 @@ function cmBack(){
   let b=""; try{ b=sessionStorage.getItem("hlCmBack")||""; sessionStorage.removeItem("hlCmBack"); }catch(e){}
   location.hash = (b && !/\/(login|signup)\b/.test(b)) ? b : "#/community";
 }
+/* the community is one place in every language: each post is shown in the reader's language (machine translation,
+   community-translate.js on the server) with the original one tap away. The reading language follows the browser
+   (Vietnamese, Hindi, ...) unless the reader picks another or turns translation off. */
+const CM_READ_LANGS={ko:"한국어",en:"English",vi:"Tiếng Việt",hi:"हिन्दी",id:"Bahasa Indonesia",th:"ไทย",zh:"中文",ja:"日本語",es:"Español",pt:"Português",fr:"Français",de:"Deutsch",ru:"Русский",tr:"Türkçe",ar:"العربية",bn:"বাংলা",ta:"தமிழ்",te:"తెలుగు",mr:"मराठी",ur:"اردو",fa:"فارسی",ms:"Bahasa Melayu",fil:"Filipino",uk:"Українська",pl:"Polski",it:"Italiano",kk:"Қазақ",mn:"Монгол",uz:"Oʻzbek"};
+function cmReadLang(){
+  let v=""; try{ v=localStorage.getItem("hlReadLang")||""; }catch(e){}
+  if(v==="off"||CM_READ_LANGS[v]) return v;
+  const nav=typeof navigator==="object"&&navigator?navigator:{};
+  for(const l of (nav.languages||[nav.language||""])){ const k=String(l).toLowerCase(), b=k.split("-")[0]; if(k.startsWith("zh")) return "zh"; if(b==="tl") return "fil"; if(b==="in") return "id"; if(CM_READ_LANGS[b]&&b!=="ko"&&b!=="en") return b; if(b===lang) break; }
+  return lang;
+}
+function cmSetReadLang(v){ try{ localStorage.setItem("hlReadLang",v); }catch(e){} }
+const cmTrCache=new Map();   /* "to|kind|id" -> translated text, for this tab */
+async function cmTranslate(to,req){
+  const out={titles:{},posts:{},comments:{}}, need={titles:[],posts:[],comments:[]};
+  for(const k of ["titles","posts","comments"]) for(const id of req[k]||[]){ const c=cmTrCache.get(to+"|"+k+"|"+id); if(c!==undefined){ if(c) out[k][id]=c; } else need[k].push(id); }
+  if(need.titles.length||need.posts.length||need.comments.length){
+    try{
+      const parts=[]; for(let i=0;i<need.comments.length;i+=30) parts.push(need.comments.slice(i,i+30));
+      const calls=[cmApi("POST","/community/translate",{to,titles:need.titles.slice(0,40),posts:need.posts.slice(0,2),comments:parts[0]||[]}),...parts.slice(1).map(c=>cmApi("POST","/community/translate",{to,comments:c}))];
+      for(const r of await Promise.all(calls)) for(const k of ["titles","posts","comments"]) Object.assign(out[k],r[k]||{});
+      for(const k of ["titles","posts","comments"]) for(const id of need[k]) cmTrCache.set(to+"|"+k+"|"+id,out[k][id]||null);
+    }catch(e){}
+  }
+  return out;
+}
+function cmReadLangPicker(){
+  const T=CMT[lang], rl=cmReadLang();
+  return `<label class="cm-rl"><span>${lang==="ko"?"번역":"Translate"}</span><select class="cmsel" id="cmReadLang" aria-label="${lang==="ko"?"글을 읽을 언어":"Read posts in"}">
+    <option value="off" ${rl==="off"?"selected":""}>${lang==="ko"?"끄기 (원문)":"Off (original)"}</option>
+    ${Object.entries(CM_READ_LANGS).map(([k,v])=>`<option value="${k}" ${rl===k?"selected":""} lang="${k}">${v}</option>`).join("")}</select></label>`;
+}
 /* list URLs: #/community/<all|best|hot|board>/<page>?tag=&sort=&q=&field= */
 function cmListHref(o){
   const qs=new URLSearchParams();
@@ -10258,14 +10290,13 @@ function viewCommunity(){
 function cmRailHtml(active){
   const T=CMT[lang], B=cm.boards||{};
   const logo=(document.querySelector(".mark img")||{}).src||"og.png";
-  const ch=(k,label,icon,extra)=>`<a class="ch ${active===k?"on":""}" href="#/community/${k}"><span class="hash">${icon}</span>${label}${extra||""}</a>`;
+  const ch=(k,label,icon,extra)=>`<a class="ch ch-${k} ${active===k?"on":""}" href="#/community/${k}"><span class="hash">${icon}</span>${label}${extra||""}</a>`;
   const cnt=k=>{ const b=B[k]; if(!b) return ""; return b.today>0 ? `<span class="new">${b.today}</span>` : `<span class="cnt">${b.n}</span>`; };
   const me = cm.me
     ? `<div class="me">${cmAv(cm.me.nickname,"",cm.me.avatar)}<div style="min-width:0"><div class="nm">${cmName(cm.me)}</div><div class="sub">@${esc(cm.me.username)}${cm.me.username_kind==='generated'?` · ${lang==='ko'?'고유번호':'Unique identifier'}`:''}</div></div>
          <div class="ops"><a href="#/me/settings" title="${T.settings}" aria-label="${T.settings}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" data-cm="logout" title="${T.logout}" aria-label="${T.logout}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>`
     : `<div class="auth"><a class="pri" href="#/community/login">${T.login}</a><a class="sec2" href="#/community/signup">${T.signup}</a></div>`;
   return `<div class="srv"><img src="${logo}" alt=""><b>HaslaLab</b></div>
-    <p class="cm-otherlang">${lang==="ko"?`<button type="button" data-srv="en" lang="en">영어 글 보기 (English)</button>`:`<button type="button" data-srv="ko" lang="ko">Posts in Korean (한국어)</button>`}</p>
     <div class="sec">${T.secMore}</div>
     ${ch("all",T.all,"≡")}${ch("best",T.best,"★")}${ch("hot",T.hot,"↑")}
     <div class="sec">${T.secBoards}</div>
@@ -10294,7 +10325,7 @@ async function cmRight(where,alive=()=>true){
     box.querySelector('[data-g="close"]').onclick=async()=>{if(!confirm(T.galCloseQ))return;try{await cmApi("DELETE","/galleries/"+where);await cmLoadGalleries();location.hash="#/community/galleries";}catch(e){cmToast(cmErr(e));}};
   }
   try{
-    const j=await cmApi("GET","/posts?sort=hot&page=1&lang="+lang+(isB?"&board="+where:""));
+    const j=await cmApi("GET","/posts?sort=hot&page=1&lang=all&nl="+lang+(isB?"&board="+where:""));
     const h=document.getElementById("cmHot"); if(!h||!alive()) return;
     const top=j.posts.slice(0,6);
     h.innerHTML=top.length ? top.map(p=>`<a href="#/community/post/${p.id}"><em>${cmScore(p)}</em><span>${esc(p.title)}</span></a>`).join("") : `<span>${T.empty}</span>`;
@@ -10340,7 +10371,7 @@ async function cmMount(){
   const settings=cm.v?Promise.resolve():cmHealth().then(r=>{cm.v=r.v||1;});
   const boardLang=lang;
   if(cm.boardsLang!==boardLang){cm.boards=null;cm.boardsLang=boardLang;}
-  const boards=cm.boards&&Date.now()-(cm.boardsAt||0)<30000?Promise.resolve():cmApi("GET","/boards?lang="+boardLang).then(r=>{if(lang===boardLang){cm.boards={};cm.boardsAt=Date.now();for(const x of r.boards)cm.boards[x.board]={n:x.n,today:x.today||0};}},()=>{});
+  const boards=cm.boards&&Date.now()-(cm.boardsAt||0)<30000?Promise.resolve():cmApi("GET","/boards?lang=all").then(r=>{if(lang===boardLang){cm.boards={};cm.boardsAt=Date.now();for(const x of r.boards)cm.boards[x.board]={n:x.n,today:x.today||0};}},()=>{});
   /* the gallery list is read where it is shown: board lists and the directory (editors and posts use what is cached) */
   const galleries=!(where||a==="galleries")||cm.galleries&&Date.now()-(cm.galleriesAt||0)<60000?Promise.resolve():cmLoadGalleries();
   const paintRail=()=>{if(!alive())return;const rail=document.getElementById("cmRail");if(rail)rail.innerHTML=cmRailHtml(where||a);cmWire(document.querySelector(".cm"));};
@@ -10389,7 +10420,7 @@ async function cmVote(id, v){
 }
 
 async function cmList(root, o, alive,preloaded){
-  const T=CMT[lang], qs=new URLSearchParams({page:o.page, lang});
+  const T=CMT[lang], qs=new URLSearchParams({page:o.page, lang:"all", nl:lang});
   if(cmIsBoard(o.where)) qs.set("board",o.where);
   if(o.where==="best") qs.set("best","1");
   const sort=o.sort||(o.where==="hot"?"hot":"new"); qs.set("sort",sort);
@@ -10443,6 +10474,7 @@ async function cmList(root, o, alive,preloaded){
       <div class="cmseg"><a href="${cmListHref({...o,where:cmIsBoard(o.where)?o.where:"all",page:1})}" class="${o.where!=="best"?"on":""}">${T.all}</a><a href="${cmListHref({...o,where:"best",page:1})}" class="${o.where==="best"?"on":""}">★ ${T.best}</a></div>
       <div class="cmtags"><a href="${href({tag:""})}" class="${!o.tag?"on":""}">${T.tagAll}</a>${CM_TAGS.filter(t=>t!=="notice").map(t=>`<a href="${href({tag:t})}" class="${o.tag===t?"on":""}">${T.tags[t]}</a>`).join("")}</div>
       <span class="sp"></span>
+      ${cmReadLangPicker()}
       <select class="cmsel" id="cmSort" aria-label="sort">${Object.entries(T.sorts).map(([k,v])=>`<option value="${k}" ${sort===k?"selected":""}>${v}</option>`).join("")}</select>
       <div class="cmseg"><button type="button" data-view="list" class="${cm.view==="list"?"on":""}">☰ ${T.vList}</button><button type="button" data-view="card" class="${cm.view==="card"?"on":""}">▦ ${T.vCard}</button></div>
     </div>
@@ -10456,6 +10488,11 @@ async function cmList(root, o, alive,preloaded){
       </form>
     </div></div>`;
   root.querySelector("#cmSort").onchange=e=>{ location.hash=cmListHref({...o,page:1,sort:e.target.value}); };
+  root.querySelector("#cmReadLang").onchange=e=>{ cmSetReadLang(e.target.value); cmMount(); };
+  { const rl=cmReadLang(), list=[...notices,...j.posts].filter(x=>x.lang&&x.lang!==rl);
+    if(rl!=="off"&&list.length) cmTranslate(rl,{titles:list.map(x=>x.id)}).then(tr=>{ if(!alive()) return;
+      for(const x of list){ const t=tr.titles[x.id]; if(!t) continue;
+        root.querySelectorAll(`a[href="#/community/post/${x.id}"]`).forEach(a=>{ if(a.closest(".cmhot")) return; a.textContent=t; a.title=x.title; a.insertAdjacentHTML("afterend",`<span class="cm-trmark" title="${esc(lang==="ko"?"자동 번역 · 원문: ":"Translated · original: ")+esc(x.title)}">${lang==="ko"?"번역":"translated"}</span>`); }); } }); }
   root.querySelectorAll("[data-view]").forEach(bn=>bn.onclick=()=>{ cm.view=bn.dataset.view; try{localStorage.setItem("hlCmView",cm.view);}catch(e){} cmMount(); });
   root.querySelector("#cmSearch").onsubmit=e=>{ e.preventDefault(); const f=e.target; location.hash=cmListHref({...o,page:1,q:f.q.value.trim(),field:f.field.value}); };
   root.querySelectorAll(".cmcard").forEach(cd=>cd.querySelectorAll(".cmvote button").forEach(bn=>bn.onclick=async()=>{
@@ -10518,10 +10555,12 @@ async function cmPost(root, id, alive){
   if(!alive()) return;
   const p=j.post, my=j.my!==undefined ? j.my : (j.liked?1:0);
   let order=cm.cmtOrder||"old";
+  /* translation into the reader's language: the post, then its comments; "원문 보기" switches back */
+  const rl=cmReadLang(); let trOn=rl!=="off", trP=null, trC={};
   const kids=id=>j.comments.filter(c=>c.parent_id===id);
   const cmtHtml=(c,rp)=>`<div class="cmc ${rp?"rp":""}" id="cmComment${c.id}" data-id="${c.id}">${cmAv(c.gone?"?":c.nickname,"",c.gone?null:c.av)}
       <div class="cb"><div class="who"><b>${cmName(c)}</b>${!c.gone&&!p.gone&&c.nickname===p.nickname?`<span class="op">${T.op}</span>`:""}<time title="${cmFull(c.created_at)}">${cmTime(c.created_at)}${c.updated_at?" · "+T.edited:""}</time></div>
-        <div class="tx">${cmFmt(c.body)}</div>
+        <div class="tx">${cmFmt(trOn&&trC[c.id]||c.body)}</div>
         <div class="ops">${cm.me?`<button type="button" data-c="reply">↳ ${T.reply}</button>`:""}${c.mine?`<button type="button" data-c="edit">${T.edit}</button><button type="button" data-c="del">${T.del}</button>`:(cm.me?`<button type="button" data-c="report">${T.report}</button>`:"")}</div>
         <div class="rf"></div></div></div>`;
   const thread=()=>{ const tops=j.comments.filter(c=>!c.parent_id),list=order==="new"?[...tops].reverse():tops; return list.map(c=>cmtHtml(c,false)+kids(c.id).map(k=>cmtHtml(k,true)).join("")).join(""); };
@@ -10529,10 +10568,11 @@ async function cmPost(root, id, alive){
   root.innerHTML=`<div class="cmpanel">
     <article class="cmpost">
       <div class="cmcrumb"><a href="#/community/${esc(p.board)}"># ${esc(bName)}</a>${p.tag?" › "+cmTag(p.tag):""}<span id="cmPinBadge">${cmPinBadge(p)}</span></div>
-      <h2>${esc(p.title)}</h2>
+      <h2 id="cmPostTitle">${esc(p.title)}</h2>
       <div class="cmpm">${cmAv(p.gone?"?":p.nickname,"",p.gone?null:p.av)}<b>${cmName(p)}</b><span>${cmFull(p.created_at)}${p.updated_at?" · "+T.edited:""}</span>
         <span class="sp"></span><span>${T.views} ${p.views}</span><span>${T.cols.r} ${cmScore(p)}</span><span id="cmPostCount">${T.comments} ${j.comments.length}</span></div>
-      <div class="cmtext">${cmFmt(p.body)}</div>
+      <p class="cm-trbar" id="cmTrBar" hidden></p>
+      <div class="cmtext" id="cmPostText">${cmFmt(p.body)}</div>
       <div class="cmrec">
         <button class="up ${my===1?"on":""}" type="button" id="cmUp"><b>${p.n_likes||0}</b><span>▲ ${T.up}</span></button>
         ${cm.v>=2?`<button class="dn ${my===-1?"on":""}" type="button" id="cmDn"><b>${p.n_dislikes||0}</b><span>▼ ${T.down}</span></button>`:""}
@@ -10595,6 +10635,18 @@ async function cmPost(root, id, alive){
     catch(er){ f.querySelector(".cmerr").textContent=cmErr(er); }
     finally{btn.disabled=false;}
   };
+  const paintTr=()=>{ if(!alive()) return;
+    const bar=$("#cmTrBar"), any=trP&&(trP.title||trP.body)||Object.keys(trC).length; if(!bar) return;
+    $("#cmPostTitle").textContent=trOn&&trP?.title||p.title; $("#cmPostText").innerHTML=cmFmt(trOn&&trP?.body||p.body);
+    bar.hidden=!any;
+    if(any){ const src=CM_READ_LANGS[p.lang]||p.lang||"";
+      bar.innerHTML=trOn?`<span>${lang==="ko"?`${esc(src)}에서 자동 번역됨`:`Translated from ${esc(src)}`}</span><button type="button" data-tr="0">${lang==="ko"?"원문 보기":"Show original"}</button>`
+        :`<span>${lang==="ko"?"원문":"Original"}</span><button type="button" data-tr="1">${lang==="ko"?"번역 보기":"Show translation"}</button>`;
+      bar.querySelector("[data-tr]").onclick=()=>{ trOn=!trOn; paintTr(); paintComments(); }; } };
+  if(rl!=="off"){
+    const cids=j.comments.filter(c=>c.body&&!c.gone).map(c=>c.id);
+    if(p.lang!==rl||cids.length) cmTranslate(rl,{posts:p.lang!==rl?[p.id]:[],comments:cids}).then(tr=>{ trP=tr.posts[p.id]||null; trC=tr.comments||{}; paintTr(); if(Object.keys(trC).length) paintComments(); });
+  }
   const wireComments=()=>root.querySelectorAll(".cmc[data-id]").forEach(box=>{
     const cid=+box.dataset.id;
     box.querySelectorAll(":scope > .cb > .ops [data-c]").forEach(el=>el.onclick=async()=>{
@@ -10681,7 +10733,7 @@ function cmWrite(root, post, board, requestedTag, prefill){
   f.onsubmit=async e=>{
     e.preventDefault();
     const btn=f.querySelector("button[type=submit]"); btn.disabled=true;
-    const data={board:noticeMode?"free":f.board.value,tag:noticeMode?"notice":f.tag.value,title:f.title.value,body:f.body.value,lang};   /* a post belongs to the server it is written on */
+    const wl=cmReadLang(), data={board:noticeMode?"free":f.board.value,tag:noticeMode?"notice":f.tag.value,title:f.title.value,body:f.body.value,lang:noticeMode||wl==="off"?lang:wl};   /* notices stay in the page language; other posts are labelled by their letters on the server */
     try{
       if(post){ await cmApi("PATCH",`/posts/${post.id}`,data); delete cm.draft[key]; location.hash=`#/community/post/${post.id}`; }
       else{ const r=await cmApi("POST","/posts",data); delete cm.draft[key]; cm.boards=null; location.hash=`#/community/post/${r.id}`; }

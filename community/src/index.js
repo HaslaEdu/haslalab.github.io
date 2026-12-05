@@ -34,6 +34,7 @@ import { createPracticeRouter, ensurePracticeSchema, itemPriorReport } from './p
 import { createLearnerRouter, ensureLearnerSchema, learnerDeletion, listLearnerCountries } from './learner-profile.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
+import { createCommunityTranslate, postLang } from './community-translate.js';
 import { createGrowthRouter, ensureGrowthSchema, growthDeletion } from './growth.js';
 import { createHandoutRouter } from './handouts.js';
 import { createWorkshopStorageRouter, workshopForgetUser } from './workshop-storage.js';
@@ -283,6 +284,7 @@ const practiceRouter = createPracticeRouter({HttpError, needUser, limit, now, ba
 const learnerRouter = createLearnerRouter({HttpError, needUser, limit, now, bad});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
+const communityTranslate = createCommunityTranslate({HttpError, limit, now, bad, clientIp});
 /* class links, verified teachers, the opt-in public learner profile and invites (growth.js) */
 const growthRouter = createGrowthRouter({HttpError, needUser, limit, now, bad, clientIp, isAdmin: u => isAdmin(u), cleanNick});
 const handoutRouter = createHandoutRouter({HttpError, needUser, limit, now, bad, isAdmin: u => isAdmin(u)});
@@ -693,7 +695,7 @@ async function handle(req, env, url, ctx) {
     const title = text(body.title, LIMITS.title, "bad_title");
     const content = text(body.body, LIMITS.body, "bad_body");
     const res = await env.DB.prepare("INSERT INTO posts(board,tag,lang,user_id,title,body,created_at) VALUES(?,?,?,?,?,?,?)")
-      .bind(board, tag, pickLang(body.lang), me.id, title, content, now()).run();
+      .bind(board, tag, tag === 'notice' || body.lang == null ? pickLang(body.lang) : postLang(body.lang, title, content), me.id, title, content, now()).run();   /* notices keep their mailbox's language */
     return { id: res.meta.last_row_id };
   }
   if ((r = /^\/api\/posts\/(\d+)\/pin$/.exec(p)) && m === "PATCH") {
@@ -851,6 +853,8 @@ async function handle(req, env, url, ctx) {
   if (handout !== undefined) return handout;
   const growth = await growthRouter(p, m, body, me, req, env, url);
   if (growth !== undefined) return growth;
+  const translated = await communityTranslate(p, m, body, me, req, env);
+  if (translated !== undefined) return translated;
   const learn = await learnRouter(p, m, body, me, req, env);
   if (learn !== undefined) return learn;
   const creation = await creationRouter(p, m, body, me, req, env);

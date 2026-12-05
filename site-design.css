@@ -1687,7 +1687,30 @@ body.hl-site .rm-math summary::-webkit-details-marker{display:none}
 body.hl-site .rm-math summary h2{margin:0}
 body.hl-site .rm-math summary::after{content:"";flex:none;width:8px;height:8px;margin-left:var(--s3);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
 body.hl-site .rm-math[open] summary::after{transform:translateY(2px) rotate(225deg)}
-/* the community follows the site language; one quiet button opens the other language's posts */
-body.hl-site .cmrail .cm-otherlang{margin:0;padding:var(--s2) var(--s3);border-bottom:1px solid var(--cm-row,var(--line))}
-body.hl-site .cmrail .cm-otherlang button{display:inline-flex;align-items:center;min-height:var(--tap);padding:0;border:0;background:none;color:var(--accent);font:600 var(--t-sm) var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){body.hl-site .cmrail .cm-otherlang{flex:none;border:0;padding:0 var(--s2) 0 0;white-space:nowrap}}
+/* the community: one place in every language, read through machine translation (index.html cmTranslate) */
+body.hl-site .cm-rl{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--t-xs);color:var(--muted)}
+body.hl-site .cm-rl .cmsel{max-width:150px}
+body.hl-site .cm-trmark{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px;line-height:1.5;color:var(--muted);vertical-align:1px;cursor:help}
+body.hl-site .cm-trbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--surface-2,var(--surface));border:1px solid var(--line);font-size:var(--t-sm);color:var(--muted)}
+body.hl-site .cm-trbar[hidden]{display:none}
+body.hl-site .cm-trbar button{min-height:36px;padding:0 var(--s2);border:0;background:none;color:var(--accent);font:600 var(--t-sm) var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* phones: less empty space under the header, and the community's places as one row of chips */
+@media(max-width:640px){
+  body.hl-site .hrow{min-height:56px;padding-top:6px;padding-bottom:6px}
+  body.hl-site .phead{padding:12px 0 16px;margin-bottom:16px}
+  body.hl-site .crumbrow+.phead{margin-top:8px}
+  body.hl-site .hm[data-home]{padding-top:var(--s2)}
+  body.hl-site .me-page{padding-top:var(--s2)}
+  body.hl-site .cm .cmtop{display:none}
+  body.hl-site .cm .cmgrid{margin-top:var(--s2)}
+  body.hl-site .cmrail{background:none;border:0;padding:0 0 var(--s1);gap:var(--s1);border-radius:0}
+  body.hl-site .cmrail a.ch{min-height:36px;padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font-size:var(--t-sm)}
+  body.hl-site .cmrail a.ch.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  body.hl-site .cmrail a.ch .hash,body.hl-site .cmrail a.ch .cnt{display:none}
+  body.hl-site .cmrail :is(a.ch-best,a.ch-hot,a.ch-new-gallery){display:none}
+  html[data-theme="dark"] body.hl-site .cmrail{background:none}
+  html[data-theme="dark"] body.hl-site .cmrail a.ch{color:var(--text)}
+  html[data-theme="dark"] body.hl-site .cmrail a.ch.on{color:var(--on-accent)}
+  body.hl-site .cm-rl span{display:none}
+}

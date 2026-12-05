@@ -611,7 +611,7 @@ test('head prefetch starts the route read before lazy arena and hands it to the 
 test('early public lists omit authentication, normalize defaults and never prefetch view counters or writes',async()=>{
   const a=app(),calls=[];a.store.set('hlCmTok','account-A');a.context.location.hash='#/community/free/2?tag=q';
   a.context.fetch=async(url,options)=>{calls.push({url,options});return{ok:true,json:async()=>({posts:[],total:0})};};enableReadState(a);
-  await a.run('cmApi("GET","/posts?tag=q&board=free&page=2&lang=ko&sort=new")');assert.equal(calls.length,1);assert.equal(calls[0].options.headers.Authorization,undefined);
+  await a.run('cmApi("GET","/posts?tag=q&board=free&page=2&lang=all&nl=ko&sort=new")');assert.equal(calls.length,1);assert.equal(calls[0].options.headers.Authorization,undefined);
   assert.equal(Runtime.canonicalPath('/posts?board=free'),Runtime.canonicalPath('/posts?sort=new&lang=ko&page=1&board=free'));
   for(const route of ['#/community/post/12','#/community/write','#/weekly/admin','#/lab/12']){
     const b=app();b.context.location.hash=route;b.context.fetch=()=>{throw Error('must not issue a speculative write or view counter');};enableReadState(b);assert.equal(b.context.window.HL_EARLY_API,undefined);

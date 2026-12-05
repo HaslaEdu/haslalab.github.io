@@ -34,7 +34,7 @@ test('the rail shows the boards, the groups, the directory and the opener, in bo
     const html=a.run('cmRailHtml("g-kpho")'),hrefs=links(html);
     for(const h of ['#/community/free','#/community/g-kpho','#/community/galleries','#/community/new-gallery'])assert.ok(hrefs.includes(h),h);
     assert.match(html,language==='ko'?/게시판[\s\S]*모임/:/Boards[\s\S]*Groups/);const own=html.replace(/<[^>]*>/g,' ').replace(new RegExp(Object.values(G).map(g=>g.name).join('|'),'g'),'');assert.doesNotMatch(own,/갤러리|[Gg]aller/,'the rail\'s own words say groups, not galleries');
-    assert.match(html,/class="ch on" href="#\/community\/g-kpho"/);
+    assert.match(html,/class="ch ch-g-kpho on" href="#\/community\/g-kpho"/);
   }
 });
 
