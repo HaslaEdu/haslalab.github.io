@@ -40,6 +40,8 @@
 .hlai-btn{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:11px 16px;background:var(--rail,#2E3945);color:#fff;
   font:600 14px var(--sans,sans-serif);box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
 .hlai-btn:hover{background:var(--ink,#16212E)}
+.hlai-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px}.hlai-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;flex:none}
+@media(max-width:640px){.hlai-btn{width:44px;height:44px;padding:0;justify-content:center;right:12px}.hlai-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .hlai{position:fixed;right:18px;bottom:calc(18px + var(--hlai-kb,0px));z-index:61;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 36px));height:min(620px,calc(100dvh - 36px - var(--hlai-kb,0px)));display:none;flex-direction:column;
   background:var(--paper,#FBFCFD);color:var(--ink,#16212E);border:1px solid var(--grid-bold,#B4CADC);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.22);overflow:hidden;font:14px/1.55 var(--sans,sans-serif)}
 .hlai.on{display:flex}
@@ -310,7 +312,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
 
   const sheet = document.createElement('style'); sheet.textContent = css; document.head.appendChild(sheet);
   const btn = document.createElement('button');
-  btn.className = 'hlai-btn'; btn.type = 'button'; btn.textContent = t().open;
+  /* a chat icon and its label; on a phone only the icon shows, a 44 px circle above the tab bar (the label stays as its name) */
+  const btnLabel = T => { btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/></svg><span>${esc(T.open)}</span>`; btn.setAttribute('aria-label', T.open); };
+  btn.className = 'hlai-btn'; btn.type = 'button'; btnLabel(t());
   btn.addEventListener('click', () => toggle(true));
   box = document.createElement('div');
   box.className = 'hlai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', t().title);
@@ -332,7 +336,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   /* the site switches language without a reload (setLang sets <html lang>): every fixed label follows */
   function relabel() {
     const T = t();
-    btn.textContent = T.open;
+    btnLabel(T);
     box.setAttribute('aria-label', T.title);
     for (const el of box.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
     const sb = box.querySelector('[data-a=style]'); sb.textContent = T.style[style]; sb.title = T.styleHint;

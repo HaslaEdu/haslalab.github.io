@@ -1036,12 +1036,12 @@
       const it=(await contestItems(key)).find(i=>i.id===id);
       state.mode='contest';state.session=null;paintTabs();
       if(!it||!state.contests.find(c=>c.key===key).problems.some(x=>x.id===it.pdf)){contestShow(key);return;}
-      contestShow(key,null,it);return;
+      contestShow(key,null,it);return true;
     }
     try{items=await trackItems(key);}catch(e){todayHome();return;}
     const it=items.find(i=>i.id===id);if(!it){tracksHome();return;}
     await trackStart(key,it.syl,{noIntro:true});const s=state.session;if(!s)return;
-    s.seen.clear();s.n=0;s.first=it;next();
+    s.seen.clear();s.n=0;s.first=it;next();return true;
   }
   /* "3.2e4", "3,2", "3.2×10^4", "3.2 x 10^4", "-1/2" → a number, or NaN */
   function parseNum(raw){
@@ -2402,7 +2402,13 @@
     /* the phone opened from a hand-off QR: only the photo page */
     const ph=/^#ph=([A-HJ-NP-Z2-9]{8})$/.exec(location.hash);if(ph){phoneHome(ph[1]);return;}
     paintStats();pull();loadPlan();(state.learnerP=loadLearner()).then(()=>{paintStats();learnerPrompt();loadToday();});setTimeout(()=>flushReports().catch(()=>{}),4000);const unit=params.get('unit'),mode=params.get('mode'),item=params.get('item'),track=params.get('track');state.mode='exam';paintTabs();
-    if(item&&/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(item))openItem(item);
+    /* a problem's own link (the home cards, the search pages, 863 static problem pages): the problem comes first, with the
+       stats, the tabs and the note out of the way until the learner leaves it (its back button or any tab) */
+    if(item&&/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(item)){document.documentElement.classList.add('focus-item');
+      const unfocus=()=>{document.documentElement.classList.remove('focus-item');setTimeout(reportHeight,0);};
+      document.addEventListener('click',e=>{if(e.target.closest('#app .back,#tabs [data-mode]'))unfocus();});
+      /* an unknown or retired problem falls back to a home view, which needs its tabs */
+      openItem(item).then(ok=>{if(!ok)unfocus();},unfocus);}
     else if(mode==='bank')bankHome();else if(mode==='contest')contestHome();else if(mode==='tracks'||track)track&&/^[a-z0-9]{2,8}$/.test(track)?trackStart(track,params.get('syl')||''):tracksHome();
     else if(mode==='play'){document.documentElement.classList.add('play');playHome();}
     else if(mode==='diag')diagStart();else if(mode==='start')startHome(!!saved.profile);else if(mode==='class')classHome();else if(mode==='league')leagueHome();else if(mode==='review')reviewHome();else if(mode==='set')idSet(params.get('ids'));else if(mode==='custom'){presetCustom(params.get('level'),unit);customHome();}else if(unit&&P.SUBTOPICS.has(unit))start(unit);else if(mode==='exam')home();else todayHome();};

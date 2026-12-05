@@ -441,10 +441,11 @@ test('monthly badges distinguish Theory and Experiment while legacy answer-type 
   for(const language of ['ko','en']) {
     context.lang=language;
     await context.arWeekly(root,()=>true,'2026-11',{period:'2026-11',problems:[theory,experiment],months:[],top:[],now:deadline-60});
-    assert.match(root.innerHTML,/data-round="theory">Theory<\/span>/);
-    assert.match(root.innerHTML,/data-round="experiment">Experiment<\/span>/);
+    /* the round in the page's language */
+    assert.match(root.innerHTML,language==='ko'?/data-round="theory">이론<\/span>/:/data-round="theory">Theory<\/span>/);
+    assert.match(root.innerHTML,language==='ko'?/data-round="experiment">실험<\/span>/:/data-round="experiment">Experiment<\/span>/);
     assert.ok(!/<span class="arkind[^>]*>(?:서술|Written)<\/span>/.test(root.innerHTML));
-    assert.match(context.arProblemKindBadge({week:'2026-11',kind:'essay'}),/>Theory<\/span>/,'older monthly APIs default to theory');
+    assert.match(context.arProblemKindBadge({week:'2026-11',kind:'essay'}),language==='ko'?/>이론<\/span>/:/>Theory<\/span>/,'older monthly APIs default to theory');
     assert.match(context.arProblemKindBadge({week:'2026-W43',kind:'essay'}),language==='ko'?/>서술<\/span>/:/>Written<\/span>/);
     assert.match(context.arProblemKindBadge({week:'2026-W43',kind:'short'}),language==='ko'?/>단답<\/span>/:/>Short answer<\/span>/);
   }
@@ -474,7 +475,8 @@ test('problem headers and criterion summaries use monthly rounds and display let
     mine:[{status:'graded',score:73,created_at:1,answer_sheet:{parts:[{id:'16',answer:'T',working:'Derivation'}]}}]};
   context.cmApi=async()=>({problem:p,health:{ocr:false}});
   await context.arProblem(root,()=>true,7);
-  assert.match(root.innerHTML,/data-round="experiment">Experiment<\/span>/);assert.match(root.innerHTML,/<span>astronomy<\/span>/);
+  /* Korean page (the app's default language): the round and the subject in Korean */
+  assert.match(root.innerHTML,context.lang==='en'?/data-round="experiment">Experiment<\/span>/:/data-round="experiment">실험<\/span>/);assert.match(root.innerHTML,context.lang==='en'?/<span>Astronomy<\/span>/:/<span>천문<\/span>/);
   assert.match(root.innerHTML,/<div class="arcrit"><span><b>\(a\)<\/b>/);assert.match(root.innerHTML,/<h4>\(a\)<\/h4>/);
   assert.ok(!root.innerHTML.includes('<b>16</b>'));assert.ok(!root.innerHTML.includes('<h4>16</h4>'));
 });

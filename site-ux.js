@@ -206,46 +206,41 @@
     a.title = L() === "en" ? "Go to HaslaEdu" : "하슬라에듀로 이동";
   }
 
-  /* ── a one-off announcement on arrival: "다시 보지 않기" remembers it on this device; it ends by itself ── */
+  /* ── time-bound news: one line under the header on the home and Olympiad pages, never a dialog. Closing it is
+     remembered on this device for that notice; it ends by itself. ── */
   const NOTICE_TEXT = {
-    ko: { title: "월별문제 마감, 12월 31일까지 연장 ⏳",
-      body: ["11월 월별문제 5개의 마감을 12월 말까지 늘렸습니다.", "답안지 사진 제출도 잘 됩니다. 다시 도전해 보세요!", "상위 3명에게는 토큰 9·6·3개를 드립니다 (마감 2027년 1월 1일 00:00)."],
-      go: "월별문제 풀러 가기", close: "닫기", never: "다시 보지 않기" },
-    en: { title: "Monthly Problems extended to December 31 ⏳",
-      body: ["The five November Monthly Problems now close at the end of December.", "Photo answers work too: give them another try!", "The top 3 get 9, 6 and 3 tokens (deadline: Jan 1, 2027, 00:00 KST)."],
-      go: "Go to the Monthly Problems", close: "Close", never: "Don't show again" } };
+    ko: { text: "11월 월별문제 마감을 12월 31일까지 늘렸습니다. 상위 3명은 AI 채점 토큰 9·6·3개를 받습니다.", go: "월별문제 보기", close: "알림 닫기" },
+    en: { text: "The November Monthly Problems now close on December 31. The top 3 get 9, 6 and 3 AI-grading tokens.", go: "See the Monthly Problems", close: "Dismiss" } };
   const NOTICE = { key: "hl-notice-2026-12-monthly-extended", until: Date.parse("2027-01-01T00:00:00+09:00"), href: "#/monthly" };
-  let noticeShown = false;
-  function notice() {
-    if (noticeShown || Date.now() >= NOTICE.until) return;
-    const t = NOTICE_TEXT[L()] || NOTICE_TEXT.ko;
-    if (/^#\/lab\b|\/(exam|review)(\/|$)|^#\/monthly\b/.test(location.hash)) return;
-    try { if (localStorage.getItem(NOTICE.key) === "never" || sessionStorage.getItem(NOTICE.key) === "closed") return; } catch (e) {}
-    noticeShown = true;
-    const box = document.createElement("div"); box.className = "hlx-notice"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "hlxNoticeTitle");
-    box.innerHTML = `<div class="hlx-notice-card"><h2 id="hlxNoticeTitle">${esc(t.title)}</h2>${t.body.map(line => `<p>${esc(line)}</p>`).join("")}
-      <div class="hlx-notice-actions"><a class="hlx-notice-go" href="${NOTICE.href}">${esc(t.go)}</a><button type="button" data-notice-close>${esc(t.close)}</button></div>
-      <label class="hlx-notice-never"><input type="checkbox" data-notice-never> ${esc(t.never)}</label></div>`;
-    const done = () => { try { if (box.querySelector("[data-notice-never]").checked) localStorage.setItem(NOTICE.key, "never"); else sessionStorage.setItem(NOTICE.key, "closed"); } catch (e) {}
-      box.remove(); removeEventListener("keydown", key); };
-    const key = e => { if (e.key === "Escape") done(); };
-    box.querySelector("[data-notice-close]").addEventListener("click", done);
-    box.querySelector(".hlx-notice-go").addEventListener("click", done);
-    box.addEventListener("click", e => { if (e.target === box) done(); });
-    addEventListener("keydown", key);
-    document.body.append(box); box.querySelector(".hlx-notice-go").focus();
+  /* where the banner may appear: home and the Olympiad home, nowhere else (no exam, no account page) */
+  const noticeRoute = (first, second) => !first || (first === "olympiad" && !second);
+  function noticeHtml(lg, at) {
+    if ((at || Date.now()) >= NOTICE.until) return "";
+    const t = NOTICE_TEXT[lg] || NOTICE_TEXT.ko;
+    return `<aside class="ds-banner" data-notice="${NOTICE.key}" aria-label="${lg === "en" ? "Notice" : "알림"}"><p>${esc(t.text)} <a href="${NOTICE.href}">${esc(t.go)}</a></p>` +
+      `<button type="button" class="ds-icon-btn" data-notice-close aria-label="${esc(t.close)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></aside>`;
+  }
+  function notice(first, second) {
+    if (!noticeRoute(first, second)) return;
+    try { if (localStorage.getItem(NOTICE.key) === "never") return; } catch (e) {}
+    const view = document.getElementById("view"), shell = view && view.querySelector(".shell");
+    if (!shell || shell.querySelector(".ds-banner")) return;
+    const html = noticeHtml(L()); if (!html) return;
+    shell.insertAdjacentHTML("afterbegin", html);
+    const box = shell.querySelector(".ds-banner");
+    box.querySelector("[data-notice-close]").addEventListener("click", () => { try { localStorage.setItem(NOTICE.key, "never"); } catch (e) {} box.remove(); });
   }
 
   window.HL_UX = {
     afterRender(first, second) {
-      try { notice(); } catch (e) {}
+      try { notice(first, second); } catch (e) {}
       try { eduLink(); } catch (e) {}
       try { searchButton(); tabs();
         if (!first) home();
         else if (hasData() && DATA[first] && second && /^\d{4}$/.test(second)) year();
       } catch (e) { if (window.console) console.warn("site-ux", e); }
     },
-    open
+    open, noticeHtml, noticeRoute
   };
   addEventListener("hashchange", () => setTimeout(() => { try { tabs(); } catch (e) {} }, 0));
 })();

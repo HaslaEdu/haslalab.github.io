@@ -346,3 +346,6 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .cljoinqr{width:112px;flex:none;background:#fff;border-radius:8px;padding:4px}.cljoinqr.big{width:min(320px,100%)}.cljoinqr svg{display:block;width:100%;height:auto}
 .cljoinbody{flex:1 1 260px;min-width:0}.cljoinbody p{margin:4px 0}.cljoin .numrow{margin-top:6px}.cljoin .numrow input{width:min(420px,100%);font-size:13px}
 .clalinks{list-style:none;padding:0;margin:6px 0 16px}.clalinks li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+
+/* a problem's own link: the problem is the first thing on a phone; stats, tabs and the note return once the learner leaves it */
+.focus-item :is(#stats,#tabs,#note){display:none}.focus-item.embedded main{padding-top:0}

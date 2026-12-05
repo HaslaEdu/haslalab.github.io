@@ -359,8 +359,11 @@ function arProblemKindBadge(problem,period) {
   const monthly = /^\d{4}-\d{2}$/.test(arPeriodId(problem)||period||"") || !!problem.answerSheet;
   if (!monthly) return `<span class="arkind ${problem.kind}">${problem.kind === "short" ? arT().short : arT().essay}</span>`;
   const round = problem.round === "experiment" ? "experiment" : "theory";
-  return `<span class="arkind essay ${round}" data-round="${round}">${round === "experiment" ? "Experiment" : "Theory"}</span>`;
+  return `<span class="arkind essay ${round}" data-round="${round}">${round === "experiment" ? (lang === "ko" ? "실험" : "Experiment") : (lang === "ko" ? "이론" : "Theory")}</span>`;
 }
+/* the subject chip in the page's language; an unknown subject shows as the server sends it */
+const AR_SUBJECTS = {physics: ["물리", "Physics"], astronomy: ["천문", "Astronomy"], chemistry: ["화학", "Chemistry"], biology: ["생명과학", "Biology"], earth: ["지구과학", "Earth science"], math: ["수학", "Mathematics"]};
+function arSubject(s) { const k = AR_SUBJECTS[s]; return esc(k ? k[lang === "ko" ? 0 : 1] : s || ""); }
 function arMonthlyRewardNotice(reward,period) {
   if(reward?.eligible===false||!/^\d{4}-\d{2}$/.test(period||"")||(period||"")<"2026-11")return"";
   const ko=lang==="ko",status=reward?.status,when=reward?.announcement_at?arDeadline(reward.announcement_at+1):"";
@@ -386,7 +389,7 @@ async function arWeekly(root, alive, week,preloaded) {
         <a class="arcard" href="#/monthly/p/${p.id}">
           <div class="arno">${p.no}</div>
           <div class="arbody"><h3>${esc(p.title)}</h3>
-            <div class="armeta">${arProblemKindBadge(p,period)}<span>${esc(p.subject)}</span>
+            <div class="armeta">${arProblemKindBadge(p,period)}<span>${arSubject(p.subject)}</span>
               ${arLevel(p.level)}<span>${p.points}${T.pts}</span>
               <span>${p.users} ${T.users} · ${p.solvers} ${T.solvers}</span></div></div>
           <div class="army">${p.best != null ? `<b>${p.best}</b><small>${T.best}</small>` : p.pending ? `<small>${T.pending}</small>` : `<span class="cmbtn sm pri">${T.solve}</span>`}</div>
@@ -994,7 +997,7 @@ async function arProblem(root, alive, id,preloaded) {
     <div class="arcrumb"><a href="#/monthly/${esc(arPeriodId(p))}">← ${T.weekH} ${esc(arPeriodLabel(p))}</a></div>
     <div class="arprob">
       <div class="arph"><span class="arno">${p.no}</span><div><h1>${esc(p.title)}</h1>
-        <div class="armeta">${arProblemKindBadge(p)}<span>${esc(p.subject)}</span>${arLevel(p.level)}<span>${esc(tierName(p.level))}</span>
+        <div class="armeta">${arProblemKindBadge(p)}<span>${arSubject(p.subject)}</span>${arLevel(p.level)}<span>${esc(tierName(p.level))}</span>
           <span>${p.points}${T.pts}</span>${p.answerSheet&&Number.isFinite(p.best)?`<span>${T.best} ${p.best} / ${p.points}${T.pts}</span>`:""}<span>${T.deadline} ${arDeadline(p.closes_at)}</span><span>${p.open ? `${T.closesIn} ${arLeft(p.closes_at - now)}` : T.closed}</span>${p.source && !p.answerSheet ? `<span>${esc(p.source)}</span>` : ""}</div></div></div>
       ${arMonthlyExperimentHtml(p)}
       ${p.criteria && p.closed ? `<div class="arcrit">${p.criteria.map((c) => `<span><b>${esc(arMonthlyPartNumber(p,c.id,c.display_id))}</b> ${esc(c.name)} · ${c.max}${T.pts}</span>`).join("")}</div>` : ""}

@@ -694,16 +694,6 @@ body.hl-site .ar .armonthly-page-zoom{margin-top:8px}
 body.hl-site .ar .armonthly-page-photo [hidden]{display:none!important}
 
 /* the one-off arrival announcement (site-ux.js notice) */
-.hlx-notice{position:fixed;inset:0;z-index:1200;background:rgba(10,14,24,.5);display:flex;align-items:center;justify-content:center;padding:18px}
-.hlx-notice-card{background:var(--paper,#fbfcfd);color:var(--ink,#151a2d);border-radius:14px;max-width:420px;width:100%;padding:26px 24px 18px;box-shadow:0 18px 60px rgba(0,0,0,.3)}
-.hlx-notice-card h2{font-size:21px;margin:0 0 12px;line-height:1.35}
-.hlx-notice-card p{margin:0 0 6px;font-size:15px;line-height:1.6;color:var(--graphite,#3a4256)}
-.hlx-notice-actions{display:flex;gap:10px;margin-top:18px}
-.hlx-notice-go{flex:1;text-align:center;background:#6f4dcc;color:#fff!important;border-radius:10px;padding:11px 14px;font-weight:600;text-decoration:none}
-.hlx-notice-actions button{background:transparent;border:1px solid var(--grid-bold,#b4cadc);border-radius:10px;padding:11px 16px;color:inherit;cursor:pointer}
-.hlx-notice-never{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;color:var(--graphite,#5a6378);cursor:pointer}
-html[data-theme="dark"] .hlx-notice-card{background:#1c1825;color:#ede7f6}
-html[data-theme="dark"] .hlx-notice-card p{color:#c9c0d8}
 
 /* the HaslaEdu Windows app (site-ux.js: ?desktop=1): a PC window, so the pages use more of its width */
 html.hl-desktop body.hl-site .shell{max-width:1440px}
@@ -791,7 +781,6 @@ body.hl-site[data-site-route="hpho-exam"]>header,body.hl-site[data-site-route="h
 body.hl-site[data-site-route="hpho-exam"] .hlai-btn,body.hl-site[data-site-route="hpho-exam"] .hlai-panel,
 body.hl-site[data-site-route="hpho-exam"] .adfit-side,body.hl-site[data-site-route="hpho-exam"] .adfit-banner,
 body.hl-site[data-site-route="hpho-exam"] #haslalab-adfit-banner,body.hl-site[data-site-route="hpho-exam"] .rail,
-body.hl-site[data-site-route="hpho-exam"] .hlx-notice{display:none!important}
 /* the technical check: a larger preview, the step's instructions and a sound meter */
 body.hl-site .hpho-check-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 body.hl-site .hpho-check-grid{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:24px 56px;align-items:start;margin-top:12px}
@@ -1413,3 +1402,66 @@ html[data-theme="dark"] body.hl-site .rm-res .paid{color:var(--warning)}
 body.hl-site .co-tabs button .mono{color:var(--muted)}
 body.hl-site .ar .arkind.essay{color:var(--warning)}
 body.hl-site .cm.silver{color:var(--tier-silver)}
+
+
+/* ═══════ components (2026-12): one of each, built only from the tokens ═══════
+   ds-btn (primary · secondary · ghost · danger; md 44 px, sm 36 px), ds-card, ds-row (a list row of at least 48 px),
+   ds-tabs, ds-chip, ds-stat, ds-empty, ds-banner and ds-icon-btn. Icons are inline SVG in currentColor, never emoji. */
+body.hl-site .ds-ico,body.hl-site .ds-icon-btn svg,body.hl-site .ds-btn svg,body.hl-site .ds-row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.hl-site .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:600 var(--t-md)/1.2 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+body.hl-site .ds-btn.sm{min-height:36px;padding:0 var(--s4);font-size:var(--t-sm)}
+body.hl-site .ds-btn.primary{background:var(--accent);color:var(--on-accent)}
+body.hl-site .ds-btn.primary:hover{filter:brightness(1.08)}
+body.hl-site .ds-btn.secondary{background:var(--surface);color:var(--text);border-color:var(--line-strong)}
+body.hl-site .ds-btn.secondary:hover{background:var(--soft)}
+body.hl-site .ds-btn.ghost{background:none;color:var(--accent);padding:0 var(--s3)}
+body.hl-site .ds-btn.danger{background:var(--surface);color:var(--danger);border-color:var(--danger)}
+body.hl-site .ds-btn[disabled]{opacity:.55;cursor:default}
+body.hl-site .ds-icon-btn{display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);flex:none;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--text);cursor:pointer}
+body.hl-site .ds-icon-btn:hover{background:var(--soft)}
+body.hl-site .ds-card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5);min-width:0}
+body.hl-site .ds-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s4)}
+body.hl-site .ds-card-h h2{font-size:var(--t-lg);line-height:1.3;margin:0;letter-spacing:0}
+body.hl-site .ds-card-h :is(p,a){margin:0;font-size:var(--t-sm);color:var(--muted)}
+body.hl-site .ds-card-h a{color:var(--accent);font-weight:600}
+body.hl-site .ds-list{list-style:none;margin:0;padding:0}
+body.hl-site .ds-row{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:var(--s2) 0;border-top:1px solid var(--line);font-size:var(--t-md);color:var(--text)}
+body.hl-site .ds-list>li:first-child>.ds-row,body.hl-site .ds-list>.ds-row:first-child{border-top:0}
+body.hl-site .ds-row .ds-row-main{flex:1;min-width:0;display:flex;flex-direction:column}
+body.hl-site .ds-row .ds-row-main small,body.hl-site .ds-row .meta{font-size:var(--t-sm);color:var(--muted)}
+body.hl-site .ds-row .ds-row-end{margin-left:auto;font-size:var(--t-sm);color:var(--muted);text-align:right}
+body.hl-site a.ds-row{text-decoration:none}body.hl-site a.ds-row:hover .ds-row-main>b{color:var(--accent)}
+body.hl-site .ds-tabs{display:flex;gap:var(--s1);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin:0 0 var(--s5)}
+body.hl-site .ds-tabs a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s4);color:var(--muted);font-weight:600;font-size:var(--t-md);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none}
+body.hl-site .ds-tabs a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
+body.hl-site .ds-chip{display:inline-flex;align-items:center;gap:var(--s1);min-height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--soft);color:var(--text);font-size:var(--t-sm);font-weight:500;white-space:nowrap}
+body.hl-site .ds-chip.ok{color:var(--success)}body.hl-site .ds-chip.warn{color:var(--warning)}body.hl-site .ds-chip.bad{color:var(--danger)}
+body.hl-site .ds-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+body.hl-site .ds-stat b{font-size:var(--t-xl);line-height:1.2;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+body.hl-site .ds-stat span{font-size:var(--t-sm);color:var(--muted)}
+body.hl-site .ds-empty{margin:0;padding:var(--s4) 0;color:var(--muted);font-size:var(--t-md)}
+body.hl-site .ds-empty a{color:var(--accent);font-weight:600}
+body.hl-site .ds-banner{display:flex;align-items:center;gap:var(--s3);margin:var(--s4) 0 0;padding:var(--s2) var(--s2) var(--s2) var(--s4);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-md);background:var(--accent-soft);color:var(--text)}
+body.hl-site .ds-banner p{flex:1;margin:0;font-size:var(--t-sm);line-height:1.6;max-width:none}
+body.hl-site .ds-banner a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+body.hl-site .ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ═══════ quick wins (2026-12) ═══════ */
+/* no letter-spacing on Hangul: Korean labels read as words, not as spaced-out letters */
+html[lang="ko"] body.hl-site :is(.eyebrow,.person .role,.cred .cm,.tally dt,.ritem .rk,.comp dt,.crumb,.phead .meta dt,.orgbadge,.yr .cnt,.status,.tag,.thytag,.grptag,.cmrail .sec,.cmauth label,.ar .arprevh,.hl-studio-kicker,.cmtbl th,.cmside h3,.lh2-card h2,.adfit-banner-label){letter-spacing:0}
+/* 12 px is the smallest text: eyebrows, the phone tab bar and the section bar */
+body.hl-site .eyebrow{font-size:var(--t-xs)}
+/* 44 px targets in the header, the bars and the footer */
+body.hl-site :is(#hlxSearch,#siteTheme){min-width:var(--tap);min-height:var(--tap)}
+body.hl-site #lang-trigger{min-height:var(--tap);display:inline-flex;align-items:center}
+body.hl-site #acct a{min-height:var(--tap);display:inline-flex;align-items:center}
+body.hl-site .section-nav a{min-height:var(--tap);display:inline-flex;align-items:center;font-size:var(--t-sm)}
+body.hl-site footer a{display:inline-flex;align-items:center;min-height:var(--tap)}
+@media(max-width:640px){
+  #hlxTabs a,#hlxTabs button{min-height:56px;align-content:center;font-size:var(--t-xs)}
+  /* room under the last line of a page for the assistant's round button */
+  html.hlx-has-tabs body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+}
+/* a problem's own link: one line above the problem */
+body.hl-site .learn-practice-item .lp-item-head{padding:var(--s2) 0 0;margin:0;border:0}
+body.hl-site .lp-item-back{display:inline-flex;align-items:center;min-height:var(--tap);font-size:var(--t-sm);font-weight:600;color:var(--accent)}
