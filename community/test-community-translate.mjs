@@ -7,7 +7,7 @@ import { PRACTICE_SCHEMA } from './src/practice-progress.js';
 import { GRADE_SCHEMA } from './src/practice-grade.js';
 import { LEAGUE_SCHEMA } from './src/league.js';
 import { LEARN_SCHEMA, takeQuota, giveQuotaBack, addBonus, GRADE_FREE } from './src/learn-services.js';
-import { guessLang, postLang } from './src/community-translate.js';
+import { guessLang, postLang, translateWith, plausible } from './src/community-translate.js';
 
 globalThis.caches = { default: { async match() {}, async put() {} } };
 const sql = new DatabaseSync(':memory:');
@@ -113,4 +113,20 @@ test('comments are translated by id; unknown languages, ids and oversized reques
   assert.equal((await call('reader', 'GET', '/api/community/translate')).status, 405);
   const none = (await call('reader', 'POST', '/api/community/translate', { to: 'ko', texts: ['free text is never translated here'] })).data;
   assert.deepEqual(none, { to: 'ko', titles: {}, posts: {}, comments: {} });
+});
+
+test('Gemini translates when the server has its key, the Workers AI model when it fails, and a wild output is refused', async () => {
+  const seen = [], realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { seen.push({ url: String(url), body: JSON.parse(init.body), key: init.headers['x-goog-api-key'] });
+    return seen.length === 1 ? new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '코리올리 힘' }] } }] }), { status: 200 }) : new Response('{}', { status: 503 }); };
+  try {
+    const e = { AI, GEMINI_API_KEY: 'test-key', GEMINI_BASE: 'http://gemini.local' };
+    assert.equal(await translateWith(e, 'sys', 'Coriolis force', 100), '코리올리 힘');
+    assert.match(seen[0].url, /^http:\/\/gemini\.local\/gemini-3\.1-flash-lite:generateContent$/); assert.equal(seen[0].key, 'test-key');
+    assert.equal(seen[0].body.systemInstruction.parts[0].text, 'sys');
+    assert.equal(await translateWith(e, 'sys', 'Coriolis force', 100), '[ko] Coriolis force', 'a Gemini failure falls back to Workers AI');
+  } finally { globalThis.fetch = realFetch; }
+  assert.equal(plausible('Coriolis force', '코리올리 힘'), true);
+  assert.equal(plausible('A long question about rotating frames and the sign of the Coriolis term', '네'), false);
+  assert.equal(plausible('Hi', 'x'.repeat(200)), false);
 });

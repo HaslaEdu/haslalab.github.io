@@ -1067,7 +1067,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=bc0c65e42f6c">
+<link rel="stylesheet" href="site-design.css?v=c44cae566ea9">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1222,9 +1222,10 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=57047175e02a"></script>
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
+<script src="purpose.js?v=3f289a999575"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=f18f8cb6eed4"></script>
+<script src="site-catalogue.js?v=c02f11132c4d"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -5503,6 +5504,7 @@ function viewHomeFirst(){
       <p class="hm-sub">${ko?"답을 내면 바로 채점하고, 손으로 쓴 풀이는 사진으로 AI가 채점합니다. 가입하지 않아도 됩니다.":LX("Answers are graded at once, and handwritten solutions are graded by AI from a photo. No account needed.")}</p>
       <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-how-link" data-hm-how aria-controls="hmHow">${ko?"어떻게 작동하나요?":LX("How does it work?")}</button></p>
     </section>
+    <div id="ppHome">${ppHomeBlock()}</div>
     <section class="hm-strip" id="hmStrip" aria-label="${ko?"문제 미리보기":LX("Some of the problems")}" data-state="wait"></section>
     <section class="hm-how" id="hmHow" aria-labelledby="hmHowH"><h2 id="hmHowH" tabindex="-1">${ko?"어떻게 작동하나요":LX("How it works")}</h2>
       <ol class="hm-steps">${steps.map(([t,n],k)=>`<li><span class="hm-step" aria-hidden="true">${k+1}</span><b>${t}</b><span>${n}</span></li>`).join("")}</ol></section>
@@ -5541,6 +5543,7 @@ function viewHomeReturning(){
         <div id="hmLastAi"></div>
       </div>
       <div class="hm-col">
+        <div id="ppHome">${ppHomeBlock()}</div>
         ${recent.length?`<section class="ds-card" aria-labelledby="hmNewH"><div class="ds-card-h"><h2 id="hmNewH">${ko?"새로 추가된 기출":LX("New papers")}</h2><a href="#/archive/contests">${ko?"아카이브":LX("Archive")}</a></div>
           <ul class="ds-list">${recent.map(u=>`<li><a class="ds-row" href="${esc(u.href)}"><span class="ds-row-main"><b>${esc(u[lang]||u.en)}</b></span><span class="ds-row-end"><time datetime="${u.date}">${olyShortDate(u.date,ko)}</time></span></a></li>`).join("")}</ul></section>`:""}
         <p class="hm-more"><a href="#/learn">${UI[lang].navLearn}</a> <a href="#/olympiad">${UI[lang].navOly}</a> <a href="#/workshop">${UI[lang].navWork}</a> <a href="#/community">${UI[lang].navComm}</a></p>
@@ -5554,6 +5557,8 @@ function mountHome(){
   const box=document.querySelector('[data-home]');if(!box)return;
   const how=box.querySelector("[data-hm-how]");
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
+  ppWire(box);ppSync();
+  if(window.HL_PURPOSE&&!HL_PURPOSE.asked()&&!HL_PURPOSE.read().length)setTimeout(()=>{if(box.isConnected)ppOpen();},600);
   if(box.dataset.home==="first"){mountHomeStrip();return;}
   const current=lang,ko=current==="ko",alive=()=>box.isConnected&&lang===current;
   let token="";try{token=cmTok()||"";}catch(e){}
@@ -11021,6 +11026,32 @@ function cmAccountUsername(root,done){
     };
     root.after(box);
   }
+}
+/* ── purposes (purpose.js, community/src/learner-profile.js): asked on the first visit, several at once; home leads with
+   them; members keep them on the account, guests on this device. Changed from home ("바꾸기") or Settings → Learning. ── */
+function ppHomeBlock(){const P=window.HL_PURPOSE;if(!P)return "";const list=P.read();return list.length?P.homeHtml(lang,list):P.askRowHtml(lang);}
+function ppRepaint(){const el=document.getElementById("ppHome");if(el)el.innerHTML=ppHomeBlock();ppWire(el);}
+function ppWire(scope){scope?.querySelectorAll?.("[data-pp-open]").forEach(b=>b.onclick=()=>ppOpen());}
+async function ppSave(list){let token="";try{token=cmTok()||"";}catch(e){}if(token)await cmApi("PUT","/me/learner/purposes",{purposes:list});}
+function ppOpen(){
+  const P=window.HL_PURPOSE;if(!P)return;let token="";try{token=cmTok()||"";}catch(e){}
+  const lf=cmLF(),guest=!token&&lf;if(guest)lf.addStyle(document);
+  let stored="";try{stored=localStorage.getItem("hlCountry")||"";}catch(e){}
+  P.openWelcome(document,{lang,countryHtml:guest?lf.fieldsHtml(lang,stored?{country:stored}:{}):"",wireCountry:guest?f=>lf.wire(f,lang):null,
+    onSave:(list,country)=>{if(country?.country){try{localStorage.setItem("hlCountry",country.country);}catch(e){}}ppRepaint();ppSave(list).catch(()=>{});}});
+}
+/* the account's choice wins over this device's; a guest's choice made before signing in is saved to the account */
+function ppSync(){
+  const P=window.HL_PURPOSE;let token="";try{token=cmTok()||"";}catch(e){}if(!P||!token)return;
+  cmLearner().then(v=>{if(!v)return;const server=P.clean(v.purposes||[]),local=P.read();
+    if(Array.isArray(v.purposes)){if(server.join()!==local.join()){P.write(server);ppRepaint();}}
+    else if(local.length)ppSave(local).catch(()=>{});}).catch(()=>{});
+}
+async function cmPurposeSettings(box,alive){
+  const P=window.HL_PURPOSE;if(!box||!P)return;
+  let list=P.read();try{const v=await cmLearner(true);if(Array.isArray(v?.purposes)){list=P.clean(v.purposes);P.write(list);}}catch(e){}
+  if(alive&&!alive())return;
+  box.innerHTML=P.settingsHtml(lang,list);P.wireSettings(box.querySelector("#ppSettings"),lang,ppSave);
 }
 /* ── country and daily goal (learner-form.js, community/src/learner-profile.js): asked at sign-up, then fixed until
    the member changes them here in Settings ("Learning"). The practice page reads them for its daily goal and exams. ── */

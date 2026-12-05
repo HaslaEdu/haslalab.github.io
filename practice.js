@@ -243,7 +243,9 @@
   }
   function dailyChip(item){
     const p=probOf(item);if(p==null)return '';const L=H.probLabel(p,state.lang==='ko'?'ko':'en');
-    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(tr('dPred'))} ${L.pct}%">${esc(L.word)} · ${esc(tr('dPred'))} ${L.pct}%</span>`;
+    /* the problem's own rating, on the same scale as the learner's (as Elo sites show it), then the predicted chance */
+    const r=Math.round(Number.isFinite(item.r)?item.r:itemRating(item)),ko=state.lang==='ko';
+    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(ko?`문제 레이팅 ${r} · ${tr('dPred')} ${L.pct}%`:`Problem rating ${r} · ${tr('dPred')} ${L.pct}%`)}">${esc(L.word)} <b class="dprob-r">${r}</b> · ${esc(tr('dPred'))} ${L.pct}%</span>`;
   }
   /* a new learner (or a new level) starts at medium */
   function dailyEnsure(level){if(!saved.dailyR[level]){saved.dailyR[level]={r:H.dailyStart(level),n:0,dir:0,at:Math.floor(Date.now()/1000)};}}

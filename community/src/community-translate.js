@@ -52,6 +52,28 @@ async function hashOf(text) {
 }
 const ids = v => Array.isArray(v) ? [...new Set(v.filter(n => Number.isInteger(n) && n > 0))].slice(0, MAX_IDS) : [];
 
+/* the translator: Gemini Flash-Lite when the server has its key (better at Hindi, Vietnamese, Tamil, ... than the
+   small open model), else the site's own chat model on Workers AI. The model is a setting (COMMUNITY_TRANSLATE_MODEL). */
+export async function translateWith(env, system, text, maxTokens) {
+  if (env.GEMINI_API_KEY) {
+    try {
+      const model = env.COMMUNITY_TRANSLATE_MODEL || 'gemini-3.1-flash-lite';
+      const r = await fetch(`${env.GEMINI_BASE || 'https://generativelanguage.googleapis.com/v1beta/models'}/${model}:generateContent`, {
+        method: 'POST', signal: AbortSignal.timeout(25000), headers: {'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY},
+        body: JSON.stringify({systemInstruction: {parts: [{text: system}]}, contents: [{role: 'user', parts: [{text}]}],
+          generationConfig: {temperature: 0.1, maxOutputTokens: maxTokens}})});
+      if (r.ok) {
+        const j = await r.json(), out = (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim();
+        if (out) return out;
+      }
+    } catch (e) { /* the Workers AI model below */ }
+  }
+  if (!env.AI) return '';
+  return (await generate(env, 'CHAT', [{role: 'system', content: system}, {role: 'user', content: text}], maxTokens)).trim();
+}
+/* a sanity check on top of the math check: a translation is not wildly shorter or longer than its source */
+export const plausible = (src, out) => { const a = [...src].length, b = [...out].length; return b >= Math.min(4, a) && b <= a * 6 + 40 && b >= a * 0.15; };
+
 export function createCommunityTranslate({HttpError, limit, now, bad, clientIp}) {
   return async function communityTranslate(p, m, body, me, req, env) {
     if (p !== '/api/community/translate') return undefined;
@@ -92,24 +114,24 @@ export function createCommunityTranslate({HttpError, limit, now, bad, clientIp})
       catch (e) { if (e?.status === 429) return false; throw e; }
     };
     const missing = pieces.filter(x => !found.has(x.h));
-    if (missing.length && env.AI) {
+    if (missing.length && (env.AI || env.GEMINI_API_KEY)) {
       /* the list's titles go in one model call; bodies and comments one call each */
       const titles = [...new Map(missing.filter(x => x.slot === 'titles').map(x => [x.h, x])).values()];
       if (titles.length && await allowance(1)) {
         try {
-          const raw = await generate(env, 'CHAT', [{role: 'system', content: TITLES_SYSTEM(to)}, {role: 'user', content: JSON.stringify(titles.map(x => x.s))}], 1500);
+          const raw = await translateWith(env, TITLES_SYSTEM(to), JSON.stringify(titles.map(x => x.s)), 2000);
           const a = raw.indexOf('['), b = raw.lastIndexOf(']');
           const arr = a >= 0 && b > a ? JSON.parse(raw.slice(a, b + 1)) : null;
           if (Array.isArray(arr) && arr.length === titles.length)
-            for (const [i, x] of titles.entries()) { const out = typeof arr[i] === 'string' ? arr[i].trim().slice(0, 300) : ''; if (out && keepsMath(x.s, out)) await store(x.h, out); }
+            for (const [i, x] of titles.entries()) { const out = typeof arr[i] === 'string' ? arr[i].trim().slice(0, 300) : ''; if (out && keepsMath(x.s, out) && plausible(x.s, out)) await store(x.h, out); }
         } catch (e) { /* the originals are shown */ }
       }
       const rest = [...new Map(missing.filter(x => x.slot !== 'titles' && !found.has(x.h)).map(x => [x.h, x])).values()];
       for (const x of rest) {
         if (!await allowance(1)) break;
         let out = '';
-        try { out = (await generate(env, 'CHAT', [{role: 'system', content: SYSTEM(to)}, {role: 'user', content: x.s}], x.field === 'title' ? 300 : 3000)).trim(); } catch (e) { out = ''; }
-        if (out && keepsMath(x.s, out)) await store(x.h, out);
+        try { out = await translateWith(env, SYSTEM(to), x.s, x.field === 'title' ? 400 : 4000); } catch (e) { out = ''; }
+        if (out && keepsMath(x.s, out) && plausible(x.s, out)) await store(x.h, out);
       }
     }
     const result = {to, titles: {}, posts: {}, comments: {}};

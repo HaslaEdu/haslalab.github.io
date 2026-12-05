@@ -1714,3 +1714,36 @@ body.hl-site .cm-trbar button{min-height:36px;padding:0 var(--s2);border:0;backg
   html[data-theme="dark"] body.hl-site .cmrail a.ch.on{color:var(--on-accent)}
   body.hl-site .cm-rl span{display:none}
 }
+
+/* ═══════ purposes (purpose.js): the first-visit sheet, home's "Your places" and the Settings chips ═══════ */
+body.hl-site .pp-sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:var(--s4);background:rgba(15,18,30,.55)}
+body.hl-site .pp-card{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:var(--s5);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+body.hl-site .pp-card h2{margin:0 0 var(--s2);font-size:var(--t-xl,1.4rem)}
+body.hl-site .pp-lead{margin:0 0 var(--s4);color:var(--muted);font-size:var(--t-sm)}
+body.hl-site .pp-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s2)}
+body.hl-site .pp-chip{position:relative;display:block;cursor:pointer}
+body.hl-site .pp-chip input{position:absolute;opacity:0;width:1px;height:1px}
+body.hl-site .pp-chip span{display:flex;flex-direction:column;gap:2px;min-height:var(--tap);padding:var(--s2) var(--s3);border:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface)}
+body.hl-site .pp-chip b{font-size:var(--t-md)}
+body.hl-site .pp-chip small{font-size:var(--t-xs);color:var(--muted)}
+body.hl-site .pp-chip input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));box-shadow:inset 0 0 0 1px var(--accent)}
+body.hl-site .pp-chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+body.hl-site .pp-country{margin-top:var(--s4)}
+body.hl-site .pp-country .lf-goal{display:none}
+body.hl-site .pp-acts{display:flex;justify-content:flex-end;gap:var(--s2);margin-top:var(--s4)}
+body.hl-site .pp-acts button{min-height:var(--tap);padding:0 var(--s4);border-radius:999px;font:600 var(--t-md) var(--sans);cursor:pointer}
+body.hl-site .pp-skip{border:1px solid var(--line-strong);background:var(--surface);color:var(--text)}
+body.hl-site .pp-go{border:0;background:var(--accent);color:var(--on-accent)}
+body.hl-site .pp-home{margin:var(--s4) 0}
+body.hl-site .pp-home-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}
+body.hl-site .pp-home-h h2{margin:0;font-size:var(--t-lg,1.15rem)}
+body.hl-site .pp-change,body.hl-site .pp-ask button{min-height:var(--tap);padding:0;border:0;background:none;color:var(--accent);font:600 var(--t-sm) var(--sans);cursor:pointer}
+body.hl-site .pp-home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s3)}
+body.hl-site .hm-back .pp-home-grid{grid-template-columns:1fr}
+body.hl-site .pp-home-card{padding:var(--s4)}
+body.hl-site .pp-home-card h3{margin:0 0 var(--s2);font-size:var(--t-md)}
+body.hl-site .pp-home-card ul{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0;padding:0;list-style:none}
+body.hl-site .pp-home-card a{display:inline-flex;align-items:center;min-height:36px;color:var(--accent);font-weight:600;font-size:var(--t-sm)}
+body.hl-site .pp-ask{margin:var(--s3) 0}
+body.hl-site .pp-settings .pp-chips{margin:var(--s2) 0}
+@media(max-width:640px){body.hl-site .pp-sheet{align-items:flex-end;padding:0}body.hl-site .pp-card{border-radius:16px 16px 0 0;padding:var(--s4)}body.hl-site .pp-chips{grid-template-columns:1fr 1fr}}

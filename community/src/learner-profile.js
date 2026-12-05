@@ -18,7 +18,11 @@ const COUNTRY_SET = new Set(COUNTRIES);
 export const GOAL_MIN = 1, GOAL_MAX = 50, DEFAULT_GOAL = 10;
 export const GOAL_PICKS = Object.freeze([1, 5, 10, 20, 30]);
 export const isDailyGoal = g => Number.isInteger(g) && g >= GOAL_MIN && g <= GOAL_MAX;
-export const LEARNER_SAVES_PER_DAY = 20, DAILY_PREFS_SAVES_PER_DAY = 60;
+export const LEARNER_SAVES_PER_DAY = 20, DAILY_PREFS_SAVES_PER_DAY = 60, PURPOSE_SAVES_PER_DAY = 30;
+/* what the member uses the site for (purpose.js on the page): several may be chosen; the home page leads with them */
+export const PURPOSES = Object.freeze(['olympiad', 'ap', 'jee', 'school', 'univ', 'teacher', 'prof', 'club', 'create']);
+export const cleanPurposes = v => Array.isArray(v) && v.length <= 20 && v.every(k => typeof k === 'string')
+  ? [...new Set(v.filter(k => PURPOSES.includes(k)))] : null;
 
 export const LEARNER_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS learner_profile (
@@ -32,8 +36,8 @@ export async function ensureLearnerSchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of LEARNER_SCHEMA) await env.DB.prepare(sql).run();
   const have = new Set(((await env.DB.prepare('PRAGMA table_info(learner_profile)').all()).results || []).map(c => c.name));
-  if (!have.has('daily_prefs')) {
-    try { await env.DB.prepare('ALTER TABLE learner_profile ADD COLUMN daily_prefs TEXT').run(); }
+  for (const column of ['daily_prefs', 'purposes']) if (!have.has(column)) {
+    try { await env.DB.prepare(`ALTER TABLE learner_profile ADD COLUMN ${column} TEXT`).run(); }
     catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
   }
   ready.add(env.DB);
@@ -66,9 +70,10 @@ export async function listLearnerCountries(env, {query = '', before = 0} = {}) {
 
 export async function readLearner(env, userId) {
   await ensureLearnerSchema(env);
-  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs FROM learner_profile WHERE user_id=?').bind(userId).first();
-  return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at, daily_prefs: prefsOf(row.daily_prefs) }
-    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null };
+  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs,purposes FROM learner_profile WHERE user_id=?').bind(userId).first();
+  const purposes = row?.purposes ? (() => { try { return cleanPurposes(JSON.parse(row.purposes)); } catch { return null; } })() : null;
+  return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at, daily_prefs: prefsOf(row.daily_prefs), purposes }
+    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null, purposes: null };
 }
 
 /* account deletion (index.js DELETE /api/me) adds this to its batch */
@@ -90,6 +95,20 @@ export function createLearnerRouter({ HttpError, needUser, limit, now, bad }) {
       await env.DB.prepare('INSERT INTO learner_profile(user_id,daily_prefs,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET daily_prefs=excluded.daily_prefs')
         .bind(me.id, JSON.stringify(stored), t).run();
       return { daily_prefs: stored };
+    }
+    /* the purposes: their own call too, so a guest's choice can be saved after sign-up without a country or a goal */
+    if (p === '/api/me/learner/purposes') {
+      needUser(me);
+      if (m !== 'PUT' && m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      let data = body;
+      if (m === 'PUT' && (!data || !Object.keys(data).length) && req?.json) data = await req.json().catch(() => null);
+      const purposes = cleanPurposes(data?.purposes) || bad('bad_purposes');
+      await limit(env, 'learner-purpose:' + me.id, PURPOSE_SAVES_PER_DAY, 86400);
+      await ensureLearnerSchema(env);
+      const t = now();
+      await env.DB.prepare('INSERT INTO learner_profile(user_id,purposes,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET purposes=excluded.purposes')
+        .bind(me.id, JSON.stringify(purposes), t).run();
+      return { purposes };
     }
     if (p !== '/api/me/learner') return undefined;
     needUser(me);

@@ -1198,7 +1198,7 @@ async function arSettings(root, alive, overview) {
         <small class="set-help">${C.nicknameHelp}</small><span class="cmnick"></span><span class="arinfo" role="status"></span></form>
       ${cm.me.username_setup_available ? `<div class="set-item"><h3>${M.username}</h3><div id="arUsernameSetup"></div></div>` : ""}
       <div class="set-item" id="hlgProfile"></div>`,
-    learning: () => `<div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div>`,
+    learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div>`,
     login: () => `
       <div class="set-item"><h3>${M.linkedH}</h3><div id="arIds" class="arids"></div></div>
       <div class="set-item" id="arSecurity"></div>
@@ -1235,6 +1235,7 @@ async function arSettings(root, alive, overview) {
     const pub = root.querySelector("#hlgProfile"); if (G?.mountProfileToggle) G.mountProfileToggle(pub, alive); else pub?.remove?.();
   }
   if (sec === "learning") {
+    if (typeof cmPurposeSettings === "function") cmPurposeSettings(root.querySelector("#ppPurpose"), alive);
     if (typeof cmLearningSettings === "function") cmLearningSettings(root.querySelector("#cmLearning"), alive);
     const t = root.querySelector("#hlgTeacher"); if (G?.mountTeacher) G.mountTeacher(t, alive); else t?.remove?.();
   }
