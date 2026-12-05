@@ -1,5 +1,5 @@
 /* The learner's country and daily goal: asked once at sign-up (or the first visit to Learn after it); the member can
-   change them in Settings (index.html, #/community/account, "Learning") and the goal on the practice page. The page uses
+   change them in Settings (arena.js, #/me/settings?section=learning) and the goal on the practice page. The page uses
    the goal as its daily target and the country for its default exams; the league ranking shows the country's flag.
    One small table, made at runtime one statement at a time; the users table is not altered. It also keeps the member's
    settings for the daily problems ("오늘의 문제 설정", practice-rating.js cleanDailyPrefs), added as a column at runtime. */

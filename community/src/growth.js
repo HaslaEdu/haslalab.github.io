@@ -13,6 +13,7 @@
      device or network address (compared as hashes; the address itself is never stored).
    Tables are made at runtime, one statement at a time, like learn-services.js. */
 import { ensureLearnSchema, addBonus, bonusLeft } from './learn-services.js';
+import { activityOf, ratingHistory } from './profile-activity.js';
 
 export const GROWTH_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS teacher_requests (
@@ -284,6 +285,13 @@ export function createGrowthRouter({HttpError, needUser, limit, now, bad, client
       await DB.prepare('INSERT INTO public_profiles(user_id,visible,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET visible=excluded.visible,updated_at=excluded.updated_at')
         .bind(me.id, body.visible ? 1 : 0, t).run();
       return {visible: body.visible};
+    }
+    /* the member's own activity for the profile page: days and rating history, never another member's */
+    if (p === '/api/growth/activity' && m === 'GET') {
+      needUser(me);
+      await limit(env, 'activity:' + me.id, 120, 3600);
+      const [activity, rating_history] = await Promise.all([activityOf(env, me.id, t), ratingHistory(env, me.id)]);
+      return {...activity, rating_history};
     }
     if (p === '/api/growth/profile' && m === 'GET') {
       await limit(env, 'profile-read:' + clientIp(req), 300, 3600);
