@@ -111,7 +111,7 @@ test('the top menu has six items: Home, Learn, Olympiad, Workshop, Community, Ab
   const a=app('#/');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
-    for(const [active,hash,on] of [['home','#/','#/'],['learn','#/learn/physics','#/learn'],['learn','#/learn/lab','#/learn'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/learn'],['weekly','#/monthly','#/olympiad'],['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['community','#/community','#/community'],['about','#/about','#/about']]){
+    for(const [active,hash,on] of [['home','#/','#/'],['learn','#/learn/physics','#/learn'],['learn','#/learn/lab','#/learn'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['weekly','#/monthly','#/olympiad'],['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['community','#/community','#/community'],['about','#/about','#/about']]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
       assert.deepEqual(links(a.nav()),['#/','#/learn','#/olympiad','#/workshop','#/community','#/about'],hash);
       assert.equal((a.nav().match(/class="on"/g)||[]).length,1,hash);
@@ -145,9 +145,10 @@ test('the Learn bar: today\'s problems, roadmap, courses, search, lab, in that o
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }
   const oly=bar('olympiad','#/ipho/2019');
-  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/comps','#/olympiad/schedule','#/monthly','#/hpho']);
+  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/olympiad/schedule','#/monthly','#/hpho']);
   assert.deepEqual(Array.from(bar('olympiad','#/lab')).filter(([,on])=>on),[],'exam mode is off the bar; #/lab still routes');
-  assert.deepEqual(Array.from(oly).filter(([,on])=>on).map(([h])=>h),['#/comps']);
+  assert.deepEqual(Array.from(oly).filter(([,on])=>on).map(([h])=>h),['#/archive/contests']);
+  for(const hash of ['#/comps','#/archive/books/phys','#/archive/schools/astro'])assert.deepEqual(Array.from(bar('olympiad',hash)).filter(([,on])=>on).map(([h])=>h),['#/archive/contests'],hash);
   assert.equal(a.run('sectionLinks(null).length'),0);
   assert.equal(a.run('siteSection("home")'),null);assert.equal(a.run('siteSection("learn")'),'learn');
   assert.equal(a.run('siteSection("community")'),null);assert.equal(a.run('siteSection("workshop")'),'workshop');assert.equal(a.run('siteSection("about")'),null);
@@ -173,7 +174,9 @@ test('the home page: one line, one button to practice, a strip of problems loade
     assert.equal(hrefs.length,1+4+2,'nothing else to choose from');
     assert.doesNotMatch(html,/hm-sec|hm-go|hm-grid"|hm-top/,'the old sections are gone');
     assert.ok(html.includes(a.run(`nfmt(${A.comps})`)));
-    assert.equal(A.comps,language==='en'?55:56);
+    /* the catalogue grows as papers are added; English hides the Korean-only CPhO */
+    const listed=a.run('window.HL_CATALOGUE.totals.comps');assert.ok(listed>=56);
+    assert.equal(A.comps,language==='en'?listed-1:listed);
     assert.doesNotMatch(html,PLAIN);assert.doesNotMatch(html,/id="deflect"|homeLatest/);
     for(const view of ['viewLearnHome()','viewLearnLab()','viewWorkshop()','viewWorkshopStorage()'])assert.doesNotMatch(a.run(view),PLAIN,view);
   }

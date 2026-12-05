@@ -5293,7 +5293,7 @@ function mountArchiveNative(route,generation){
   const privateEntry=container.closest(".shell")?.querySelector("[data-archive-private-entry]");
   const archiveToken=cmTok();
   const privateList=privateEntry&&archiveToken?fetch("https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/private-textbooks/books",{
-    headers:{Authorization:"Bearer "+archiveToken},credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(5000)
+    headers:{Authorization:"Bearer "+archiveToken},credentials:"omit",cache:"no-store",signal:typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function"?AbortSignal.timeout(5000):undefined
   }).then(response=>response.ok?response.json():null).then(data=>archiveToken===cmTok()&&Array.isArray(data?.books)?data.books:[]).catch(()=>[]):Promise.resolve([]);
   privateList.then(books=>{if(privateEntry?.isConnected)privateEntry.hidden=!books.length;});
   const modulePromise=privateBooks?import("./archive-private-textbooks.js?v=469d156968ce"):loadArchiveModule();

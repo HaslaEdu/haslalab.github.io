@@ -1,7 +1,14 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-function config(file,name){const code=fs.readFileSync(path.join(root,file),'utf8').replace(/^export /gm,'');return vm.runInNewContext(code+'\n'+name);}
+// Inline relative static ES-module imports (e.g. archive-school-media.js imports
+// feynman-handouts.js) so the plain-script VM sees one self-contained config.
+function source(file){
+  return fs.readFileSync(path.join(root,file),'utf8')
+    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/([a-z0-9_.-]+\.js)(?:\?v=[a-f0-9]+)?['"];?\s*$/gim,(_m,dep)=>source(dep))
+    .replace(/^export /gm,'');
+}
+function config(file,name){return vm.runInNewContext(source(file)+'\n'+name);}
 function asset(url){
   assert.match(url,/^archive-media\/(books|schools)\/[a-z0-9_.-]+\.(webp|png|jpe?g|svg|gif)(?:\?v=[a-f0-9]+)?$/);
   const filename=path.resolve(root,url.split('?')[0]);assert(filename.startsWith(root+path.sep));
@@ -26,9 +33,10 @@ test('schools group all verified course papers once and add SNU/KAIST official p
   const {institutions}=config('archive-school-media.js','ARCHIVE_SCHOOL_MEDIA'),ids=new Set(),sources=new Set();
   for(const school of institutions){
     assert.match(school.id,/^[a-z][a-z0-9-]{0,63}$/);assert(!ids.has(school.id));ids.add(school.id);
-    assert(school.name.ko&&school.name.en);asset(school.logo_url);if(school.dark_logo_url)asset(school.dark_logo_url);
+    assert(school.name.ko&&school.name.en);if(school.logo_url)asset(school.logo_url);else assert(!school.dark_logo_url,'a dark logo needs a light logo');if(school.dark_logo_url)asset(school.dark_logo_url);
     for(const id of school.source_ids){assert.match(id,/^src_[a-f0-9]{64}$/);assert(!sources.has(id),'one paper cannot appear in two schools');sources.add(id);}
-    for(const links of Object.values(school.materials||{}))for(const link of links){const url=new URL(link.url);assert.equal(url.protocol,'https:');assert(link.label.ko&&link.label.en);}
+    for(const links of Object.values(school.materials||{}))for(const link of links){const url=new URL(link.url);assert.equal(url.protocol,'https:');assert(link.label.ko&&link.label.en);
+      for(const group of link.groups||[]){assert(group.label.ko&&group.label.en);for(const entry of group.entries){assert.equal(new URL(entry.url).protocol,'https:');assert(entry.label.ko&&entry.label.en);}}}
   }
   assert.equal(sources.size,115);
   for(const id of ['mit','princeton','yale','snu','kaist'])assert(ids.has(id));
