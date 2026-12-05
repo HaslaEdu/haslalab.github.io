@@ -1620,3 +1620,47 @@ body.hl-site footer .hl-edu:hover{background:none;text-decoration:underline}
 body.hl-site .foot-theme{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font:500 var(--t-sm)/1 var(--sans);cursor:pointer}
 body.hl-site .foot-theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 body.hl-site .foot-theme[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* ═══════ home (design phase 6): first visit and returning ═══════ */
+body.hl-site .hm[data-home]{max-width:1080px;padding-top:var(--s5);padding-bottom:var(--s6);color:var(--text)}
+body.hl-site [data-home="first"] .hm-hero{gap:var(--s3);margin:var(--s4) 0 var(--s6)}
+body.hl-site [data-home="first"] .hm-hero .hm-lede{font:700 var(--t-2xl)/1.3 var(--sans);letter-spacing:0;color:var(--text);max-width:22ch}
+body.hl-site .hm-sub{margin:0;max-width:56ch;font-size:var(--t-md);line-height:1.6;color:var(--muted)}
+body.hl-site .hm-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin:var(--s2) 0 0}
+body.hl-site .hm-start{background:var(--accent);color:var(--on-accent)!important;box-shadow:none;border-radius:12px}
+body.hl-site .hm-start:hover{background:var(--accent);filter:brightness(1.08)}
+body.hl-site .hm-how-link{min-height:var(--tap);padding:0 var(--s2);border:0;background:none;color:var(--accent);font:600 var(--t-md) var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.hl-site [data-home] h2{font:700 var(--t-lg)/1.3 var(--sans);margin:0 0 var(--s3);color:var(--text);letter-spacing:0}
+body.hl-site [data-home] .ds-card-h h2{margin:0}
+body.hl-site .hm-sample-h{font-size:var(--t-sm)!important;font-weight:600!important;color:var(--muted)!important}
+body.hl-site .hm-sample .hm-card{display:grid;gap:var(--s2);width:auto;max-width:640px;white-space:normal}
+body.hl-site [data-home="first"] .hm-strip{margin:0 0 var(--s6)}
+body.hl-site .hm-how{margin:0 0 var(--s6)}
+body.hl-site .hm-how h2:focus{outline:none}
+body.hl-site .hm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+body.hl-site .hm-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s3);row-gap:var(--s1);align-content:start;padding:var(--s4);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+body.hl-site .hm-steps b{font-size:var(--t-md)}
+body.hl-site .hm-steps li>span:last-child{grid-column:2;font-size:var(--t-sm);color:var(--muted);line-height:1.5}
+body.hl-site .hm-step{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+body.hl-site .hm-can{margin:0 0 var(--s5)}
+body.hl-site .hm-dos{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+body.hl-site .hm-do .ds-row-end b{font-size:var(--t-lg)}
+body.hl-site .hm-do .ds-row-end span{color:var(--muted);font-size:var(--t-sm)}
+body.hl-site .hm-teach,body.hl-site .hm-more{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s4);margin:var(--s4) 0;font-size:var(--t-sm);color:var(--muted)}
+body.hl-site :is(.hm-teach,.hm-more) a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--accent);font-weight:600}
+body.hl-site .hm-hello{font:700 var(--t-xl)/1.3 var(--sans);margin:var(--s2) 0 var(--s4);color:var(--text);letter-spacing:0}
+body.hl-site .hm-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s4);align-items:start}
+body.hl-site .hm-col{display:grid;gap:var(--s4);min-width:0}
+body.hl-site .hm-col>div:empty{display:none}
+@media(max-width:760px){
+  body.hl-site [data-home="first"] .hm-hero .hm-lede{font-size:var(--t-xl)}
+  body.hl-site .hm-steps{grid-template-columns:1fr}
+  body.hl-site .hm-grid{grid-template-columns:1fr}
+  body.hl-site .hm[data-home]{padding-top:var(--s3)}
+}
+body.hl-site .hm section.ds-card{padding:var(--s5)}
+body.hl-site .hm-dos .ds-row{padding:var(--s3) var(--s4)}
+body.hl-site .hm-dos li:first-child .ds-row,body.hl-site .hm .ds-card-h+.ds-list li:first-child .ds-row{border-top:0}
+body.hl-site .hm-strip[data-state="still"]{min-height:0;gap:var(--s2)}
+body.hl-site .hm-strip[data-state="still"] .hm-sample-h{margin:0}
+@media(max-width:760px){body.hl-site .hm section.ds-card{padding:var(--s4)}}

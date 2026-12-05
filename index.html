@@ -1067,7 +1067,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=41737c03c283">
+<link rel="stylesheet" href="site-design.css?v=f85cac028d27">
 <link rel="stylesheet" href="guide.css?v=022546be75f1">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -5478,28 +5478,111 @@ function learnParts(){
 }
 const learnPart=key=>learnParts().find(p=>p.key===key);
 
-/* Home (#/): one line, one button, a drifting strip of real problems (practice/home-strip.json, built by
-   tools/build-site-catalogue.cjs, loaded after the first paint) and the four doors. Nothing else. */
-function viewHome(){
-  const ko=lang==="ko",A=archiveTotals();
-  const door=(href,title,note)=>`<a class="hm-door" href="${href}"><b>${title}</b><span>${note}</span></a>`;
-  return `<div class="shell hm">
+/* Home (#/): two variants, picked on the device with nothing fetched first.
+   - first visit: one line, one button, one real problem (or, on a wide screen with motion allowed, the drifting strip
+     of practice/home-strip.json, loaded after the first paint), how it works in three steps, four things to do with
+     their real numbers, and a line for teachers;
+   - returning (signed in, or practice days on this device): today's streak and goal with one button, the things to
+     do that apply, and the newest papers. The signed-in parts are filled after the first paint (mountHome). */
+const homeToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+function homePractice(){try{const v=JSON.parse(localStorage.getItem("hlPractice")||"null");return v&&typeof v==="object"?v:null;}catch(e){return null;}}
+function homeReturning(){
+  let token="";try{token=typeof cmTok==="function"?cmTok()||"":"";}catch(e){}
+  const p=homePractice();return !!token||!!(p&&Array.isArray(p.days)&&p.days.length);
+}
+function viewHome(){return homeReturning()?viewHomeReturning():viewHomeFirst();}
+function viewHomeFirst(){
+  const ko=lang==="ko",A=archiveTotals(),C=PRACTICE_COUNTS;
+  const row=(href,title,note,num,unit)=>`<li><a class="ds-row hm-do" href="${href}"><span class="ds-row-main"><b>${title}</b><span>${note}</span></span><span class="ds-row-end"><b>${num}</b>${unit?` <span>${unit}</span>`:""}</span></a></li>`;
+  const steps=ko?[["레벨 고르기","시험이나 학년에 맞는 레벨을 하나 고릅니다."],["매일 10문제","답을 내면 바로 채점하고, 틀린 문제는 복습으로 다시 나옵니다."],["풀이 사진으로 AI 채점","손으로 쓴 풀이를 올리면 점수와 고칠 습관을 알려 줍니다."]]
+    :[[LX("Pick a level"),LX("Choose the level that fits your exam or year.")],[LX("Ten problems a day"),LX("Each answer is graded at once; the ones you miss come back for review.")],[LX("AI grading from a photo"),LX("Upload a handwritten solution for a score and the habits to fix.")]];
+  return `<div class="shell hm" data-home="first">
     <section class="hm-hero" aria-labelledby="hmTitle">
-      <h1 id="hmTitle" class="hm-lede">${ko?"레벨에 맞는 물리 문제를 바로 풉니다. 가입하지 않아도 됩니다.":LX("Physics problems at your level, right away. No account needed.")}</h1>
-      <a class="hm-start" href="#/learn/practice">${ko?"문제 풀러 가기":LX("Start solving")}</a>
+      <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제를 바로 풀어 보세요":LX("Solve physics problems at your level, right now")}</h1>
+      <p class="hm-sub">${ko?"답을 내면 바로 채점하고, 손으로 쓴 풀이는 사진으로 AI가 채점합니다. 가입하지 않아도 됩니다.":LX("Answers are graded at once, and handwritten solutions are graded by AI from a photo. No account needed.")}</p>
+      <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-how-link" data-hm-how aria-controls="hmHow">${ko?"어떻게 작동하나요?":LX("How does it work?")}</button></p>
     </section>
     <section class="hm-strip" id="hmStrip" aria-label="${ko?"문제 미리보기":LX("Some of the problems")}" data-state="wait"></section>
-    <nav class="hm-doors" aria-label="${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}">
-      ${door("#/learn",UI[lang].navLearn,ko?"오늘의 문제, 로드맵, 강좌":LX("Today's problems, roadmap, courses"))}
-      ${door("#/olympiad",UI[lang].navOly,ko?`${nfmt(A.comps)}개 대회 기출과 일정`:`${nfmt(A.comps)} ${LX("competitions: papers and dates")}`)}
-      ${door("#/learn/lab",learnPart("lab").name,ko?"시뮬레이션 실행하기":LX("Run simulations"))}
-      ${door("#/community",UI[lang].navComm,ko?"질문하고 답하기":LX("Ask and answer questions"))}
-    </nav>
-    <p class="hm-foot"><a href="#/workshop">${ko?"선생님께":LX("For teachers")}</a><a href="#/workshop?for=clubs">${ko?"동아리":LX("For school clubs")}</a></p>
+    <section class="hm-how" id="hmHow" aria-labelledby="hmHowH"><h2 id="hmHowH" tabindex="-1">${ko?"어떻게 작동하나요":LX("How it works")}</h2>
+      <ol class="hm-steps">${steps.map(([t,n],k)=>`<li><span class="hm-step" aria-hidden="true">${k+1}</span><b>${t}</b><span>${n}</span></li>`).join("")}</ol></section>
+    <section class="hm-can" aria-labelledby="hmCanH"><h2 id="hmCanH">${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}</h2>
+      <ul class="ds-list hm-dos">
+        ${row("#/learn/practice",learnPart("practice").name,ko?"매일 10문제, 바로 채점":LX("Ten a day, graded at once"),nfmt(C.total),ko?"문제":LX("problems"))}
+        ${row("#/lab",ko?"AI 채점·첨삭":LX("AI grading and review"),ko?"손으로 쓴 풀이를 사진으로":LX("Handwritten solutions from a photo"),ko?"1회 0.3토큰":LX("0.3 token each"),"")}
+        ${row("#/archive/contests",ko?"기출 아카이브":LX("Past papers"),ko?"대회·연도별 문제와 해설":LX("Problems and solutions by competition and year"),nfmt(A.comps),ko?"개 대회":LX("competitions"))}
+        ${row("#/learn/lab",ko?"가상 실험":LX("Virtual experiments"),ko?"올림피아드 실험을 화면에서":LX("Olympiad experiments on screen"),nfmt(A.live),ko?"개":LX("benches"))}
+      </ul></section>
+    <p class="hm-teach">${ko?"선생님: 시험지 만들기 · 학급 과제":LX("Teachers: make a paper · class assignments")} <a href="#/workshop">${ko?"워크샵으로 →":LX("Go to the Workshop →")}</a> <a href="#/workshop?for=clubs">${ko?"동아리":LX("For school clubs")}</a></p>
   </div>${adFitBanner("home")}`;
 }
+/* the today card from this device's practice record (profile-view.js); mountHome replaces it with the synced one */
+function homeTodayCard(practice,league){
+  const P=window.HL_PROFILE;if(!P)return "";
+  const p=practice||{},today=homeToday(),streak=P.streaks(Array.isArray(p.days)?p.days:[],p.streakCfg||null,today);
+  const local={counted:p.goalDay&&p.goalDay.d===today?p.goalDay.n|0:0,goal:p.profile?.daily||p.dailyGoal||10};
+  const goal=league?.today&&Number.isFinite(league.today.counted)?{counted:Math.max(league.today.counted,local.counted),goal:league.today.goal||local.goal}:local;
+  return P.todayHtml({streak,goal,league:league||null,leagueName:league&&window.HL_LEAGUE_VIEW?HL_LEAGUE_VIEW.tierName(league.tier,lang):"",lang});
+}
+/* the things to do that apply today: review due on this device (more rows come from mountHome) */
+function homeTodoRows(practice){
+  const ko=lang==="ko",today=homeToday(),due=Object.values(practice?.review||{}).filter(r=>r&&r.due<=today).length;
+  return due?[`<li><a class="ds-row" href="#/learn/practice?mode=review"><span class="ds-row-main"><b>${ko?"복습":LX("Review")}</b><span>${ko?"다시 풀 차례인 문제":LX("Problems due again")}</span></span><span class="ds-row-end"><b>${due}</b> ${ko?"문제":LX("problems")}</span></a></li>`]:[];
+}
+function viewHomeReturning(){
+  const ko=lang==="ko",practice=homePractice(),nick=cm.me?.nickname||"",todo=homeTodoRows(practice);
+  const recent=typeof olyRecent==="function"?olyRecent(3):[];
+  return `<div class="shell hm hm-back" data-home="returning">
+    <h1 id="hmTitle" class="hm-hello">${nick?(ko?`${esc(nick)}님, 이어서 풀어요`:`${LX("Welcome back")}, ${esc(nick)}`):(ko?"이어서 풀어요":LX("Pick up where you left off"))}</h1>
+    <div class="hm-grid">
+      <div class="hm-col">
+        <div id="hmToday">${homeTodayCard(practice,null)}</div>
+        <section class="ds-card" id="hmTodo" aria-labelledby="hmTodoH"${todo.length?"":" hidden"}><div class="ds-card-h"><h2 id="hmTodoH">${ko?"할 일":LX("To do")}</h2></div><ul class="ds-list" id="hmTodoList">${todo.join("")}</ul></section>
+        <div id="hmLastAi"></div>
+      </div>
+      <div class="hm-col">
+        ${recent.length?`<section class="ds-card" aria-labelledby="hmNewH"><div class="ds-card-h"><h2 id="hmNewH">${ko?"새로 추가된 기출":LX("New papers")}</h2><a href="#/archive/contests">${ko?"아카이브":LX("Archive")}</a></div>
+          <ul class="ds-list">${recent.map(u=>`<li><a class="ds-row" href="${esc(u.href)}"><span class="ds-row-main"><b>${esc(u[lang]||u.en)}</b></span><span class="ds-row-end"><time datetime="${u.date}">${olyShortDate(u.date,ko)}</time></span></a></li>`).join("")}</ul></section>`:""}
+        <p class="hm-more"><a href="#/learn">${UI[lang].navLearn}</a> <a href="#/olympiad">${UI[lang].navOly}</a> <a href="#/workshop">${UI[lang].navWork}</a> <a href="#/community">${UI[lang].navComm}</a></p>
+      </div>
+    </div>
+  </div>${adFitBanner("home")}`;
+}
+/* after the first paint: the strip (first visit), "how it works", and for a signed-in learner the synced today card,
+   this month's problems and the last AI grading */
+function mountHome(){
+  const box=document.querySelector('[data-home]');if(!box)return;
+  const how=box.querySelector("[data-hm-how]");
+  if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
+  if(box.dataset.home==="first"){mountHomeStrip();return;}
+  const current=lang,ko=current==="ko",alive=()=>box.isConnected&&lang===current;
+  let token="";try{token=cmTok()||"";}catch(e){}
+  const row=(href,title,note,end)=>`<li><a class="ds-row" href="${href}"><span class="ds-row-main"><b>${title}</b>${note?`<span>${note}</span>`:""}</span>${end?`<span class="ds-row-end">${end}</span>`:""}</a></li>`;
+  const addTodo=html=>{const list=document.getElementById("hmTodoList"),sec=document.getElementById("hmTodo");if(!list||!sec)return;list.insertAdjacentHTML("beforeend",html);sec.hidden=false;};
+  /* this month's problems: open ones, the deadline and, signed in, how many are submitted */
+  cmApi("GET","/monthly?lang="+current).then(m=>{
+    if(!alive()||!m||!Array.isArray(m.problems))return;
+    const open=m.problems.filter(p=>p.open);if(!open.length)return;
+    const closes=Math.min(...open.map(p=>p.closes_at)),when=new Date(closes*1000).toLocaleDateString(ko?"ko-KR":"en",{timeZone:"Asia/Seoul",month:ko?"long":"short",day:"numeric"});
+    const done=m.problems.filter(p=>p.best!=null||p.pending).length;
+    addTodo(row("#/monthly",ko?"이번 달 월별문제":LX("This month's problems"),`${ko?"마감":LX("Closes")} ${esc(when)}`,token?`<b>${done}/${m.problems.length}</b> ${ko?"제출":LX("submitted")}`:""));
+  }).catch(()=>{});
+  if(!token)return;
+  cmLoadMe().then(()=>{const h=document.getElementById("hmTitle");if(alive()&&h&&cm.me?.nickname)h.textContent=ko?`${cm.me.nickname}님, 이어서 풀어요`:`${LX("Welcome back")}, ${cm.me.nickname}`;}).catch(()=>{});
+  Promise.all([cmApi("GET","/practice/state").catch(()=>null),cmApi("GET","/league/me").catch(()=>null)]).then(([state,league])=>{
+    if(!alive()||!window.HL_PROFILE)return;
+    const local=homePractice()||{},merged={...local,...HL_PROFILE.mergePractice(local,state?.state)};
+    const el=document.getElementById("hmToday");if(el)el.innerHTML=homeTodayCard(merged,league);
+  });
+  /* the last AI-graded sitting: its score, one tap to the review */
+  cmApi("GET","/lab/sessions").then(r=>{
+    const s=alive()&&Array.isArray(r?.sessions)?r.sessions.find(x=>x.status==="graded"&&x.points):null;if(!s)return;
+    const el=document.getElementById("hmLastAi");if(!el)return;
+    el.innerHTML=`<section class="ds-card" aria-labelledby="hmAiH"><div class="ds-card-h"><h2 id="hmAiH">${ko?"최근 AI 채점":LX("Last AI grading")}</h2><a href="#/lab">${ko?"전체":LX("All")}</a></div>
+      <ul class="ds-list">${row("#/lab/"+encodeURIComponent(s.id),`${esc(String(s.comp||"").toUpperCase())} ${esc(String(s.year||""))}`,esc((s.tasks||[]).join(" + ")),`<b>${esc(String(s.score??0))}</b> / ${esc(String(s.points))}`)}</ul></section>`;
+  }).catch(()=>{});
+}
 /* the strip: cards in two rows that drift in opposite directions (CSS), paused on hover or focus and by its button;
-   with reduced motion a still grid of six. KaTeX loads only once the strip is in view. */
+   with reduced motion or on a narrow screen one still card. KaTeX loads only once the strip is in view. */
 const HOME_LEVEL={ko:{L1:"레벨 1",L2:"레벨 2",L3:"레벨 3",L4:"레벨 4"},en:{L1:"Level 1",L2:"Level 2",L3:"Level 3",L4:"Level 4"}};
 let homeStripData=null;
 function homeStripCards(items,lang){
@@ -5516,12 +5599,13 @@ function homeStripPick(items,lang,n=24){
 }
 function mountHomeStrip(){
   const box=document.getElementById("hmStrip");if(!box)return;
-  const current=lang,still=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* the drifting strip only on a wide screen with motion allowed; otherwise one real problem, still */
+  const current=lang,still=typeof matchMedia==="function"&&(matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(max-width: 900px)").matches);
   const paint=data=>{
     if(!box.isConnected||lang!==current)return;
     const items=homeStripPick(data.items||[],current);if(!items.length){box.remove();return;}
     const ko=current==="ko";
-    if(still){box.dataset.state="still";box.innerHTML=`<div class="hm-grid6">${homeStripCards(items.slice(0,6),current)}</div>`;}
+    if(still){box.dataset.state="still";box.innerHTML=`<h2 class="hm-sample-h">${ko?"이런 문제를 풉니다":LX("A problem you could solve")}</h2><div class="hm-sample">${homeStripCards(items.slice(0,1),current)}</div>`;}
     else{
       const half=Math.ceil(items.length/2),rows=[items.slice(0,half),items.slice(half)];
       box.dataset.state="moving";
@@ -11325,7 +11409,7 @@ function render(){
   const searchFrame=document.getElementById('learnSearchFrame');
   if(searchFrame)searchFrame.addEventListener('load',syncLearnSearch,{once:true});
   if(active==="olympiad"){ startHero(); mountOlympiadHome(); }
-  if(active==="home") mountHomeStrip();
+  if(active==="home") mountHome();
   if(active==="community") cmMount();
   if(active==="workshop") mountWorkshop(second,generation);
   if(first==="ranking") mountLeagueRanking(generation);

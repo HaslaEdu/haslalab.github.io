@@ -171,25 +171,31 @@ test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mar
 });
 
 const PLAIN=/—|unlock|seamless|elevate|comprehensive|empower|journey|잠금 해제|원활|한 단계 높/i;
-test('the home page: one line, one button to practice, a strip of problems loaded later, four doors and a footer line',()=>{
+test('the home page, first visit: one h1, one button to practice, a problem loaded later, three steps, four things with real numbers, a line for teachers',()=>{
   const a=app('#/'),counts=require('../tools/build-courses.cjs').build().counts;
   assert.deepEqual({...a.run('PRACTICE_COUNTS')},counts,'the practice counts are what practice/ holds');
+  assert.equal(a.run('homeReturning()'),false,'no account and no practice on this device: the first-visit page');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const html=a.run('viewHome()'),hrefs=links(html),A=a.run('archiveTotals()');
+    assert.match(html,/data-home="first"/);
     assert.doesNotMatch(html,/<iframe|practice\.html/,'today\'s problem is not embedded');
     assert.equal((html.match(/class="hm-start"/g)||[]).length,1,'one primary button');
+    assert.doesNotMatch(html,/ds-btn primary/,'and no other');
     assert.match(html,/<a class="hm-start" href="#\/learn\/practice">/);
-    assert.match(html,language==='ko'?/문제 풀러 가기/:/Start solving/);
+    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제를 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*첫 문제 풀기/:/Solve physics problems at your level[\s\S]*No account needed[\s\S]*Solve your first problem/);
+    assert.match(html,/<button type="button" class="hm-how-link" data-hm-how aria-controls="hmHow">/,'"how does it work" scrolls, never changes the route');
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
-    assert.match(html,/id="hmStrip"[^>]*data-state="wait"/,'the strip is empty until its data arrives');
-    const doors=[...html.matchAll(/class="hm-door" href="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual(doors,['#/learn','#/olympiad','#/learn/lab','#/community']);
-    const foot=/<p class="hm-foot">([\s\S]*?)<\/p>/.exec(html)[1];
-    assert.deepEqual(links(foot),['#/workshop','#/workshop?for=clubs'],'teachers and clubs go to the Workshop');
+    assert.match(html,/id="hmStrip"[^>]*data-state="wait"/,'the problem is empty until its data arrives');
+    assert.equal((html.match(/<li><span class="hm-step"/g)||[]).length,3,'three steps');
+    const dos=/<ul class="ds-list hm-dos">([\s\S]*?)<\/ul>/.exec(html)[1];
+    assert.deepEqual(links(dos),['#/learn/practice','#/lab','#/archive/contests','#/learn/lab']);
+    /* the numbers are the site's own */
+    for(const n of [counts.total,A.comps,a.run('window.HL_CATALOGUE.totals.live')])assert.ok(dos.includes(a.run(`nfmt(${n})`)),String(n));
+    const teach=/<p class="hm-teach">([\s\S]*?)<\/p>/.exec(html)[1];
+    assert.deepEqual(links(teach),['#/workshop','#/workshop?for=clubs'],'teachers and clubs go to the Workshop');
     assert.equal(hrefs.length,1+4+2,'nothing else to choose from');
-    assert.doesNotMatch(html,/hm-sec|hm-go|hm-grid"|hm-top/,'the old sections are gone');
-    assert.ok(html.includes(a.run(`nfmt(${A.comps})`)));
+    assert.doesNotMatch(html,/hm-sec|hm-go|hm-grid"|hm-top|hm-door"/,'the old sections are gone');
     /* the catalogue grows as papers are added; English hides the Korean-only CPhO */
     const listed=a.run('window.HL_CATALOGUE.totals.comps');assert.ok(listed>=56);
     assert.equal(A.comps,language==='en'?listed-1:listed);
@@ -197,6 +203,37 @@ test('the home page: one line, one button to practice, a strip of problems loade
     for(const view of ['viewLearnHome()','viewLearnLab()','viewWorkshop()','viewWorkshopStorage()'])assert.doesNotMatch(a.run(view),PLAIN,view);
   }
   assert.deepEqual(Runtime.routeNeeds('#/'),[]);
+});
+
+test('the home page, returning: today\'s streak and goal from this device with one button, the review due, the newest papers; nothing invented',()=>{
+  const a=app('#/');
+  a.context.HL_PROFILE=a.context.window.HL_PROFILE=require('../profile-view.js');
+  const today=a.run('homeToday()'),P=require('../profile-view.js');
+  const days=[P.addDays(today,-2),P.addDays(today,-1),today];
+  const practice={days,goalDay:{d:today,n:4},dailyGoal:10,review:{'ap1-q1':{due:today},'ap1-q2':{due:P.addDays(today,3)}}};
+  a.context.localStorage.getItem=k=>k==='hlPractice'?JSON.stringify(practice):null;
+  assert.equal(a.run('homeReturning()'),true,'practice days on this device: the returning page');
+  for(const language of ['ko','en']){
+    a.run(`lang=${JSON.stringify(language)}`);
+    const html=a.run('viewHome()');
+    assert.match(html,/data-home="returning"/);
+    assert.equal((html.match(/<h1\b/g)||[]).length,1);
+    assert.match(html,language==='ko'?/이어서 풀어요/:/Pick up where you left off/);
+    assert.equal((html.match(/ds-btn primary/g)||[]).length,1,'one primary button');
+    assert.doesNotMatch(html,/hm-start|id="hmStrip"/);
+    assert.match(html,language==='ko'?/오늘의 문제 이어 풀기 \(6문제 남음\)/:/Continue today's problems \(6 left\)/,'the goal left is the device\'s own count');
+    assert.match(html,language==='ko'?/<b class="pv-fire">3일<\/b>/:/<b class="pv-fire">3<\/b>/,'the streak is the device\'s own days');
+    assert.match(html,/href="#\/learn\/practice\?mode=review"[\s\S]*?<b>1<\/b>/,'one problem due for review, the other not yet');
+    assert.ok(links(html).some(h=>/^#\/[a-z]/.test(h)&&!/^#\/(learn|olympiad|workshop|community|archive)/.test(h)),'the newest papers are linked');
+    assert.doesNotMatch(html,PLAIN);
+  }
+  /* nothing due and no days: no to-do card, and the page is the first-visit one */
+  practice.review={};
+  a.run('lang="ko"');assert.match(a.run('viewHome()'),/id="hmTodo" aria-labelledby="hmTodoH" hidden/);
+  practice.days=[];assert.equal(a.run('homeReturning()'),false);
+  /* the signed-in parts wait for the first paint */
+  const js=read('index.html');
+  for(const route of ['"/monthly?lang="','"/practice/state"','"/league/me"','"/lab/sessions"'])assert.ok(js.slice(js.indexOf('function mountHome('),js.indexOf('/* the strip: cards')).includes(route),route);
 });
 
 test('the home strip: real problems from every level, short excerpts with whole math, links that open the problem',()=>{
@@ -224,9 +261,9 @@ test('the home strip: real problems from every level, short excerpts with whole 
     for(const href of links(html))assert.match(href,/^#\/learn\/practice\?item=[A-Za-z0-9~._%-]+$/);
     assert.doesNotMatch(html,/<script|onerror=/);
   }
-  /* the strip waits for the first paint and respects reduced motion with a still grid */
+  /* the strip waits for the first paint; with reduced motion or on a narrow screen it is one still problem */
   const js=read('index.html');
-  assert.match(js,/requestIdleCallback\(go/);assert.match(js,/prefers-reduced-motion: reduce/);assert.match(js,/hm-grid6/);
+  assert.match(js,/requestIdleCallback\(go/);assert.match(js,/prefers-reduced-motion: reduce/);assert.match(js,/matchMedia\("\(max-width: 900px\)"\)/);assert.match(js,/<div class="hm-sample">\$\{homeStripCards\(items\.slice\(0,1\),current\)\}/,'one still problem on a phone or with reduced motion');
   assert.match(read('site-design.css'),/prefers-reduced-motion:reduce\)\{\s*body\.hl-site \.hm-track\{animation:none\}/);
   assert.match(read('site-design.css'),/\.hm-strip:hover,\.hm-strip:focus-within,\.hm-strip\.hm-paused\) \.hm-track\{animation-play-state:paused\}/);
 });
