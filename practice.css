@@ -1,4 +1,6 @@
-:root{color-scheme:light;--paper:#fbfcfd;--surface:#fff;--surface-alt:#f5f3f8;--ink:#263247;--muted:#657187;--line:#d5dbe6;--accent:#7059a4;--accent-soft:#ebe5f4;--ok:#1f7a4d;--ok-bg:#eaf7ef;--bad:#a32f46;--bad-bg:#fff1f3;--fire:#d9622b;font:15px/1.65 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+/* the site's design tokens (site-design.css) where this frame shares them: the same accent, muted text and streak colour */
+:root{--t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:20px;--t-xl:24px;--t-2xl:32px;--tap:44px;--text:var(--ink);--streak:var(--fire)}
+:root{color-scheme:light;--paper:#fbfcfd;--surface:#fff;--surface-alt:#f5f3f8;--ink:#263247;--muted:#566176;--line:#d5dbe6;--accent:#5B42AE;--accent-soft:#ebe5f4;--ok:#1f7a4d;--ok-bg:#eaf7ef;--bad:#a32f46;--bad-bg:#fff1f3;--fire:#B93D0C;font:15px/1.65 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--paper:#111017;--surface:#1b1825;--surface-alt:#25202f;--ink:#ebe8f5;--muted:#aca6bd;--line:#3b344d;--accent:#bca0ed;--accent-soft:#30243f;--ok:#8fdcb0;--ok-bg:#16291f;--bad:#ffb0bd;--bad-bg:#33171e;--fire:#f0a860}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}.embedded body,.embedded{background:transparent}
 main{max-width:1000px;margin:auto;padding:26px 28px 40px}.embedded main{padding:4px 0 24px}

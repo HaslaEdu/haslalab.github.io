@@ -1,6 +1,37 @@
+/* ═══════ design tokens (2026-12) ═══════
+   One scale for the whole site, introduced page by page: the pages that use these names are the account and profile,
+   the home page, the header, the bars and the footer. tests/test-design-tokens.cjs checks every text colour here
+   against the backgrounds in both themes (WCAG AA: 4.5:1 for text, 3:1 for --line-strong) and that the type scale
+   has six sizes. The older names (--ink, --graphite, --laser, --cm-*) stay where they are and are pointed at these
+   tokens one page at a time. */
+:root{
+  /* type: six sizes; 12 px is the smallest text anywhere */
+  --t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:20px;--t-xl:24px;--t-2xl:32px;
+  /* spacing (4 px steps), shape and the touch target */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --r-sm:6px;--r-md:12px;--r-pill:999px;--tap:44px;
+  /* colour, light */
+  --bg:#F6F7FB;--surface:#FFFFFF;--soft:#F1EEF9;--line:#D5DBE6;--line-strong:#828B9C;
+  --text:#1E2638;--muted:#566176;--accent:#5B42AE;--on-accent:#FFFFFF;--accent-soft:#EEE9FA;
+  --success:#18794E;--warning:#8A5300;--danger:#B42318;--info:#1D5FBF;--streak:#B93D0C;
+  /* the monthly rating's tiers, as text */
+  --tier-unrated:#566176;--tier-bronze:#9A4A00;--tier-silver:#4A5E73;--tier-gold:#8A6100;--tier-platinum:#0F7A6C;
+  --tier-diamond:#0B6FA4;--tier-ruby:#B0124E;--tier-master:#8A1FB3;
+  /* the activity heatmap: none → most */
+  --h0:#EBEEF3;--h1:#D9CFF5;--h2:#B29EEA;--h3:#7E63CF;--h4:#4B3396;
+}
+html[data-theme="dark"]{
+  --bg:#111017;--surface:#1B1825;--soft:#251F31;--line:#3B344D;--line-strong:#7A7191;
+  --text:#EBE8F5;--muted:#ACA6BD;--accent:#BCA0ED;--on-accent:#1C1228;--accent-soft:#30243F;
+  --success:#6FD39B;--warning:#E8B65C;--danger:#FF8A80;--info:#8AB4F8;--streak:#FB923C;
+  --tier-unrated:#ACA6BD;--tier-bronze:#E0A06A;--tier-silver:#B5C2CF;--tier-gold:#F2C14E;--tier-platinum:#4FD8C1;
+  --tier-diamond:#5CC4F5;--tier-ruby:#FF7AA8;--tier-master:#D78BF5;
+  --h0:#26212F;--h1:#3D2F5A;--h2:#5E4791;--h3:#8C6FD1;--h4:#C7B1F5;
+}
+
 body.hl-site header{
   background:#ffffffed;border-color:#dce1ea;color:#263247;
-  --ink:#263247;--graphite:#657187;--rail:#34405b;--grid-bold:#d5dbe6;--laser:#7059a4;
+  --ink:#263247;--graphite:var(--muted);--rail:#34405b;--grid-bold:#d5dbe6;--laser:var(--accent);
 }
 body.hl-site .hrow{gap:20px;min-height:70px;height:auto;padding-top:12px;padding-bottom:12px}
 body.hl-site .mark{
@@ -897,7 +928,7 @@ html[data-theme="dark"] body.hl-site .section-nav a[aria-current="page"]{color:#
 
 /* ── community in HaslaLab's own look: the gallery layout (menu · list · side boxes) stays, drawn with the site's ink,
    violet accent, rounded white cards on the graph paper, mono labels and the dark slate buttons of the rest of the site ── */
-body.hl-site[data-site-route="community"] .cm{--cm-ink:#263247;--cm-muted:#657187;--cm-line:#d5dbe6;--cm-row:#edf1f6;--cm-soft:#f6f4fb;--cm-acc:#7059a4;--cm-acc2:#5c438f;--cm-accsoft:#ebe5f4;--cm-rail:#34405b;--cm-card:#fff;--cm-hot:#c2410c;font-size:13.5px}
+body.hl-site[data-site-route="community"] .cm{--cm-ink:var(--text);--cm-muted:var(--muted);--cm-line:var(--line);--cm-row:#edf1f6;--cm-soft:var(--soft);--cm-acc:var(--accent);--cm-acc2:var(--accent);--cm-accsoft:var(--accent-soft);--cm-rail:#34405b;--cm-card:var(--surface);--cm-hot:#c2410c;font-size:13.5px}
 /* three columns from 1280px only: below that the side boxes would squeeze the list's titles to a few characters, so they go under the list */
 @media(min-width:1280px){body.hl-site[data-site-route="community"] .cmgrid{grid-template-columns:220px minmax(0,1fr) 240px;gap:18px}}
 /* left menu: a card with mono section labels */
@@ -967,7 +998,7 @@ body.hl-site[data-site-route="community"] .cm :is(input[type=text],input[type=se
 body.hl-site[data-site-route="community"] .cm :is(input[type=text],input[type=search],select,textarea,.cmsel):focus{border-color:var(--cm-acc);outline:2px solid var(--cm-accsoft);outline-offset:0}
 body.hl-site[data-site-route="community"] .cm form button,body.hl-site[data-site-route="community"] .cm .cmsearch button{border-radius:9px}
 /* dark mode: the same shapes on the site's dark surfaces */
-html[data-theme="dark"] body.hl-site[data-site-route="community"] .cm{--cm-ink:#ebe8f5;--cm-muted:#aca6bd;--cm-line:#3b344d;--cm-row:#2c2738;--cm-soft:#25202f;--cm-acc:#bca0ed;--cm-acc2:#cfbdf2;--cm-accsoft:#30243f;--cm-rail:#4a5577;--cm-card:#1b1825}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cm{--cm-ink:var(--text);--cm-muted:var(--muted);--cm-line:var(--line);--cm-row:#2c2738;--cm-soft:var(--soft);--cm-acc:var(--accent);--cm-acc2:#cfbdf2;--cm-accsoft:var(--accent-soft);--cm-rail:#4a5577;--cm-card:var(--surface)}
 html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmtbl tr.nt td{background:#211c2c}
 html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmtbl td.t a:visited{color:#b9a9df}
 html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmseg a:hover,html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmseg button:hover{background:#25202f}
@@ -1348,3 +1379,37 @@ html[data-theme="dark"] body.hl-site .oly-wk.wrong .oly-tick{border-color:#f0a37
 html[data-theme="dark"] body.hl-site :is(.oly-dots,.oly-note a){color:#cfbdf2}
 html[data-theme="dark"] body.hl-site .oly-go{background:#7d63b8}html[data-theme="dark"] body.hl-site .oly-wk-n{color:inherit}
 @media(max-width:720px){body.hl-site .oly-cards{grid-template-columns:1fr;gap:12px}}
+
+/* ═══════ contrast fixes measured in the 2026-12 audit (WCAG AA), in both themes ═══════ */
+/* the header's byline */
+body.hl-site .mark em{color:var(--muted)}
+/* NAVER: the white button with the green logo (NAVER's own login-button guide), so the label is dark on white */
+body.hl-site .oauth .naver{background:#fff;border-color:#03C75A;color:#1f1f1f}
+body.hl-site .oauth .naver svg path{fill:#03C75A}
+html[data-theme="dark"] body.hl-site .oauth .naver{background:#fff;border-color:#03C75A;color:#1f1f1f}
+/* the monthly rating's tier as text: one ladder of tier colours that read on the page in each theme (arena.js arTier) */
+body.hl-site .ar .artier[data-tier]{color:var(--tier-c)}
+body.hl-site .artier[data-tier="unrated"]{--tier-c:var(--tier-unrated)}body.hl-site .artier[data-tier="bronze"]{--tier-c:var(--tier-bronze)}
+body.hl-site .artier[data-tier="silver"]{--tier-c:var(--tier-silver)}body.hl-site .artier[data-tier="gold"]{--tier-c:var(--tier-gold)}
+body.hl-site .artier[data-tier="platinum"]{--tier-c:var(--tier-platinum)}body.hl-site .artier[data-tier="diamond"]{--tier-c:var(--tier-diamond)}
+body.hl-site .artier[data-tier="ruby"]{--tier-c:var(--tier-ruby)}body.hl-site .artier[data-tier="master"]{--tier-c:var(--tier-master)}
+html[data-theme="dark"] body.hl-site .ar :is(.ar-rank-table,.ar-rank-top) .artier[data-tier]{color:var(--tier-c)}
+/* the league badge: the tier's colour on the gem and the border, the name in the text colour */
+body.hl-site .lg-badge{color:var(--text)}
+/* the community's left rail in the dark theme: the page's card colour, not the dark slate under light text */
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail{background:var(--cm-card);color:var(--cm-ink)}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail :is(a.ch,.me .nm){color:var(--text)}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail :is(.servers button,.sec,.hash,.cnt,.me .sub,.me .ops a,.me .ops button){color:var(--muted)}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail a.ch.on{background:var(--accent-soft);color:var(--text)}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail .servers button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail .auth .pri{background:var(--accent);color:var(--on-accent)}
+html[data-theme="dark"] body.hl-site[data-site-route="community"] .cmrail .auth .sec2{background:var(--soft);color:var(--text)}
+/* purple and grey labels that were too faint on the dark cards */
+html[data-theme="dark"] body.hl-site .lab-card .mono{color:var(--accent)}
+html[data-theme="dark"] body.hl-site .hpho-sample-code{color:var(--accent)}
+html[data-theme="dark"] body.hl-site :is(.hpho-muted,.hpho small,.hpho-samples small){color:var(--muted)}
+html[data-theme="dark"] body.hl-site .rm-res .paid{color:var(--warning)}
+/* light: the course level chip, the monthly kind chip and the silver medal word */
+body.hl-site .co-tabs button .mono{color:var(--muted)}
+body.hl-site .ar .arkind.essay{color:var(--warning)}
+body.hl-site .cm.silver{color:var(--tier-silver)}

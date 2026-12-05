@@ -124,7 +124,8 @@ const AR_VISION_ERRORS={
 };
 function arVisionError(code){return typeof code==="string"&&Object.hasOwn(AR_VISION_ERRORS,code)?AR_VISION_ERRORS[code][lang==="en"?1:0]:"";}
 const arErr = (e) => arVisionError(e?.code)||({provider_required:lang==="en"?"Choose a grading provider.":"채점 제공자를 선택하세요.",provider_unavailable:lang==="en"?"This provider is unavailable. Choose an available option before starting.":"선택한 제공자를 사용할 수 없습니다. 시작 전에 사용 가능한 항목을 선택하세요.",provider_locked:lang==="en"?"The provider is fixed after reading or grading starts.":"판독·채점을 시작한 뒤에는 제공자를 바꿀 수 없습니다."})[e?.code] || (arT().err[e && e.code]) || cmErr(e);
-function arTier(lv) { return `<span class="artier" style="--c:${TIER_COL[tierKey(lv)]}">${tierIcon(lv, 14)}${esc(tierName(lv))}</span>`; }
+/* the name in the tier's text colour (site-design.css: one ladder that reads in both themes); the shield keeps the tier's own colour */
+function arTier(lv) { return `<span class="artier" data-tier="${tierKey(lv)}" style="--c:${TIER_COL[tierKey(lv)]}">${tierIcon(lv, 14)}${esc(tierName(lv))}</span>`; }
 function arLevel(lv) { return `<span class="arlvl" title="${esc(tierName(lv))}">${tierIcon(lv, 15)}</span>`; }
 function arLeft(sec) { if (sec <= 0) return arT().closed; const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
   return lang === "ko" ? (d ? d + "일 " : "") + h + "시간 " + m + "분" : (d ? d + "d " : "") + h + "h " + m + "m"; }
@@ -1086,7 +1087,7 @@ async function arMe(root, alive,overview) {
       <div style="display:flex;gap:6px"><a class="cmbtn sm" href="#/community/account">${T.settings}</a><button class="cmbtn sm" id="arLogout">${T.logout}</button></div></div>
     ${arModelTestLink()}
     ${cm.me.username_setup_available?`<div id="arUsernameSetup"></div>`:""}
-    <div class="arstats"><div><small>${T.rating}</small><b style="color:${TIER_COL[tierKey(j.lv)]}">${j.rating}</b></div><div><small>${T.myRank}</small><b>${j.rank || "–"}</b></div><div><small>${T.solvedN}</small><b>${j.solved}</b></div><div><small>${T.myTotal}</small><b>${j.total}</b></div></div>
+    <div class="arstats"><div><small>${T.rating}</small><b>${j.rating}</b></div><div><small>${T.myRank}</small><b>${j.rank || "–"}</b></div><div><small>${T.solvedN}</small><b>${j.solved}</b></div><div><small>${T.myTotal}</small><b>${j.total}</b></div></div>
     ${(() => { const at = j.tierAt || [], lo = j.lv >= 1 ? at[j.lv - 1] : 0, hi = at[j.lv]; if (hi == null) return "";
       const f = Math.max(0, Math.min(1, (j.rating - lo) / (hi - lo)));
       return `<div class="arprog"><div class="arprogh">${arTier(j.lv)}<span>${lang === "en" ? `<b>${hi - j.rating}</b> to ${tierName(j.lv + 1)}` : `${tierName(j.lv + 1)}까지 <b>${hi - j.rating}</b>`}</span></div><div class="arbar"><i style="width:${(f * 100).toFixed(1)}%;background:${TIER_COL[tierKey(j.lv + 1)]}"></i></div></div>`; })()}

@@ -47,7 +47,9 @@ test('the gallery directory escapes what members wrote',()=>{
 
 test('the community keeps the gallery layout in HaslaLab\'s own colours, only on community pages, and keeps the phone layout',()=>{
   const css=read('site-design.css');
-  assert.match(css,/body\.hl-site\[data-site-route="community"\] \.cm\{--cm-ink:#263247;[^}]*--cm-acc:#7059a4/,'the site\'s ink and violet accent');
+  /* the community's colours are the site's design tokens: its text colour and its violet accent */
+  assert.match(css,/body\.hl-site\[data-site-route="community"\] \.cm\{--cm-ink:var\(--text\);[^}]*--cm-acc:var\(--accent\)/,'the site\'s ink and violet accent');
+  assert.match(css,/:root\{[^}]*--text:#1E2638;[^}]*--accent:#5B42AE;/,'the tokens are the site\'s ink and violet');
   assert.doesNotMatch(css,/--dc:#3b4890|DCInside-style/,'no copy of another site\'s colours');
   assert.match(css,/@media\(min-width:1280px\)\{body\.hl-site\[data-site-route="community"\] \.cmgrid/,'three columns only where the list keeps room');
   assert.match(css,/@media\(min-width:761px\) and \(max-width:1279px\)\{body\.hl-site\[data-site-route="community"\] \.cmgrid\{grid-template-columns:200px minmax\(0,1fr\)/);
