@@ -1065,7 +1065,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=557497246dc2">
+<link rel="stylesheet" href="site-design.css?v=3755da012480">
 <link rel="stylesheet" href="guide.css?v=022546be75f1">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1240,7 +1240,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
-<script src="growth.js?v=bacdf07ba758"></script>
+<script src="growth.js?v=0dd220385f51"></script>
 <script src="profile-view.js?v=2322e1bf8138"></script>
 <style>
 .ws-group-panel{background:var(--paper,#fff);border:1px solid var(--rule,#d5dbe6);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
@@ -9754,7 +9754,7 @@ const CMT = {
     empty:"아직 글이 없습니다. 첫 글을 써 보세요!", noResult:"검색 결과가 없습니다.",
     off:"<b>커뮤니티 서버에 연결하지 못했습니다.</b> 잠시 뒤에 다시 와 주세요.",
     views:"조회", up:"추천", down:"비추", comments:"댓글", edited:"수정됨", gone:"탈퇴한 사용자", op:"글쓴이",
-    publicProfile:"공개 프로필", profileNote:"닉네임과 공개된 커뮤니티 활동만 표시합니다.", activityPosts:"작성 글", activityComments:"작성 댓글", activityEmptyPosts:"아직 작성한 공개 글이 없습니다.", activityEmptyComments:"아직 작성한 공개 댓글이 없습니다.", profileMissing:"사용자를 찾을 수 없습니다. 탈퇴했거나 닉네임이 바뀌었을 수 있습니다.", parentPost:"원문과 댓글 보기", previous:"이전", next:"다음", pageLabel:"페이지", replyActivity:"답글",
+    publicProfile:"공개 프로필", profileNote:"닉네임, 본인이 공개한 학습 기록, 커뮤니티 활동만 보입니다.", activityPosts:"작성 글", activityComments:"작성 댓글", activityEmptyPosts:"아직 작성한 공개 글이 없습니다.", activityEmptyComments:"아직 작성한 공개 댓글이 없습니다.", profileMissing:"사용자를 찾을 수 없습니다. 탈퇴했거나 닉네임이 바뀌었을 수 있습니다.", parentPost:"원문과 댓글 보기", previous:"이전", next:"다음", pageLabel:"페이지", replyActivity:"답글",
     edit:"수정", del:"삭제", report:"신고", toList:"목록", share:"링크 복사", copied:"링크를 복사했습니다.",
     reply:"답글", cmtPh:"댓글을 남겨 보세요. 서로 존중하는 말로 써 주세요.", cmtSend:"등록", cmtLogin:"로그인하면 댓글을 쓸 수 있습니다.",
     oldest:"등록순", newest:"최신순", save:"저장", cancel:"취소", post:"등록", board:"게시판", tag:"말머리", title:"제목", body:"내용",
@@ -9830,7 +9830,7 @@ const CMT = {
     empty:"No posts yet. Be the first!", noResult:"Nothing matched.",
     off:"<b>Couldn't reach the community server.</b> Please come back in a little while.",
     views:"views", up:"Upvote", down:"Downvote", comments:"comments", edited:"edited", gone:"Deleted user", op:"OP",
-    publicProfile:"Public profile", profileNote:"Only the display name and public community activity are shown.", activityPosts:"Posts", activityComments:"Comments", activityEmptyPosts:"No public posts yet.", activityEmptyComments:"No public comments yet.", profileMissing:"User not found. The account may have been deleted or renamed.", parentPost:"View post and comment", previous:"Previous", next:"Next", pageLabel:"Page", replyActivity:"Reply",
+    publicProfile:"Public profile", profileNote:"Only the display name, a learning record its owner made public, and public community activity are shown.", activityPosts:"Posts", activityComments:"Comments", activityEmptyPosts:"No public posts yet.", activityEmptyComments:"No public comments yet.", profileMissing:"User not found. The account may have been deleted or renamed.", parentPost:"View post and comment", previous:"Previous", next:"Next", pageLabel:"Page", replyActivity:"Reply",
     edit:"Edit", del:"Delete", report:"Report", toList:"Back to list", share:"Copy link", copied:"Link copied.",
     reply:"Reply", cmtPh:"Add a comment. Keep it kind.", cmtSend:"Comment", cmtLogin:"Log in to comment.",
     oldest:"Oldest", newest:"Newest", save:"Save", cancel:"Cancel", post:"Post", board:"Board", tag:"Tag", title:"Title", body:"Text",
@@ -10406,7 +10406,10 @@ async function cmProfile(root, encodedName, q, alive){
     if(page<pages) pagination+=`<a href="${href(tab,page+1)}" aria-label="${T.next}">›</a>`;
   }
   root.innerHTML=`<div class="cmpanel">
-    <div class="cmprofile">${cmAv(profile.nickname,"l",profile.avatar)}<div><p>${T.publicProfile}</p><h2>${esc(profile.nickname)}${profile.role==="admin"?'<span class="cmtag notice">admin</span>':""}</h2><p>${T.profileNote}</p></div></div>
+    <div class="me-head pv-public-head"><span class="me-av">${cmAv(profile.nickname,"l",profile.avatar)}</span><div class="me-id"><h1>${esc(profile.nickname)}</h1>
+      <p class="me-sub">${T.publicProfile}${profile.created_at?` · ${lang==="ko"?"가입":"Joined"} ${cmFull(profile.created_at).slice(0,10)}`:""}${profile.role==="admin"?' · <span class="ds-chip">admin</span>':""}</p></div>
+      ${cm.me&&cm.me.nickname===profile.nickname?`<div class="me-acts"><a class="ds-btn secondary sm" href="#/me/settings?section=profile">${lang==="ko"?"프로필 편집":"Edit profile"}</a><a class="ds-btn ghost sm" href="#/me">${lang==="ko"?"내 프로필":"My profile"}</a></div>`:""}</div>
+    <p class="pv-note">${T.profileNote}</p>
     <div id="cmLearnRecord"></div>
     <nav class="cmactivitytabs" aria-label="${T.publicProfile}"><a href="${href("posts")}" ${tab==="posts"?'aria-current="page"':""}>${T.activityPosts} ${j.counts.posts}</a><a href="${href("comments")}" ${tab==="comments"?'aria-current="page"':""}>${T.activityComments} ${j.counts.comments}</a></nav>
     <section class="cmactivity" aria-label="${tab==="comments"?T.activityComments:T.activityPosts}">${body}</section>

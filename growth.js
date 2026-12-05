@@ -275,21 +275,31 @@
 
   /* ── the learning record on a member's public page ── */
   const LEVEL={L1:['AP · F=ma','AP · F=ma'],L2:['JEE','JEE'],L3:['올림피아드','Olympiad'],L4:['대학 물리','University']};
+  /* what the owner turned on, drawn with the profile's components: the numbers, the level ratings and the badges;
+     nothing else about the member is ever in this response (community/src/growth.js learningProfile) */
+  const BADGE_ICON={solved:'<path d="M5 12l4 4 10-10"/>',streak:'<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>'};
+  function learningProfileHtml(p,{own=false,share=''}={}){
+    const days=n=>tx(n+'일',n+(n===1?' day':' days'));
+    const leagueName=p.league&&window.HL_LEAGUE_VIEW?window.HL_LEAGUE_VIEW.tierName(p.league.tier,ko()?'ko':'en'):'';
+    const badge=b=>b.k==='solved'?[tx(`${b.n}문제`,`${b.n} problems`),tx('연습에서 맞힌 문제','Right in Practice')]:[tx(`${b.n}일 연속`,`${b.n}-day streak`),tx('연속 학습','Study streak')];
+    const stat=(v,l)=>`<div class="ds-stat"><b>${H(v)}</b><span>${H(l)}</span></div>`;
+    return `<section class="ds-card pv-public" aria-labelledby="hlgRecH"><div class="ds-card-h"><h2 id="hlgRecH">${tx('학습 기록','Learning record')}</h2>${own?`<a href="#/me">${tx('내 프로필','My profile')}</a>`:''}</div>
+      <div class="me-stats">${stat(p.solved||0,tx('푼 문제','Solved'))}${stat(days(p.streak?.current||0),tx('연속 학습','Streak'))}${stat(days(p.streak?.best||0),tx('최고 연속','Best streak'))}${leagueName?stat(leagueName,tx('리그','League')):''}</div>
+      ${(p.levels||[]).length?`<ul class="ds-list pv-levels">${p.levels.map(l=>`<li class="ds-row"><span class="ds-row-main"><span>${H(tx(...(LEVEL[l.level]||[l.level,l.level])))}</span><small>${H(tx(`${l.n}문제 답함`,`${l.n} answered`))}</small></span><span class="me-num"><b>${H(l.rating)}</b></span></li>`).join('')}</ul>`:''}
+      ${(p.badges||[]).length?`<ul class="pv-badges">${p.badges.filter(b=>BADGE_ICON[b.k]).map(b=>{const [t,d]=badge(b);return `<li><span class="pv-bi" aria-hidden="true"><svg viewBox="0 0 24 24">${BADGE_ICON[b.k]}</svg></span><b>${H(t)}</b><small>${H(d)}</small></li>`;}).join('')}</ul>`:''}
+      ${share?`<p class="me-btns">${share}</p>`:''}</section>`;
+  }
   async function mountLearningProfile(el,nickname){
     if(!el||!nickname)return;style();
     let p;try{p=await api('GET','/profile?nickname='+encodeURIComponent(nickname));}
     catch(e){
-      if(el.isConnected&&cm.me?.nickname===nickname)el.innerHTML=`<p class="hlg-muted" style="padding:12px 0">${tx('내 학습 기록은 비공개입니다.','Your learning record is private.')} <a href="#/me/settings?section=profile">${tx('설정에서 공개하기','Make it public in settings')}</a></p>`;
+      /* private or missing answer alike; only the owner is told how to show it */
+      if(el.isConnected&&cm.me?.nickname===nickname)el.innerHTML=`<aside class="ds-banner"><p>${tx('내 학습 기록은 비공개입니다.','Your learning record is private.')} <a href="#/me/settings?section=profile">${tx('설정에서 공개하기','Make it public in settings')}</a></p></aside>`;
       return;}
     if(!el.isConnected)return;
-    const days=n=>tx(n+'일',n+(n===1?' day':' days'));
-    const badge=b=>b.k==='solved'?tx(`문제 ${b.n}개 해결`,`${b.n} problems solved`):tx(`${b.n}일 연속`,`${b.n}-day streak`);
     const own=cm.me?.nickname===p.nickname;
-    el.innerHTML=`<section class="hlg" style="margin:0;padding:14px 0;border-bottom:1px solid var(--cm-line)" aria-label="${tx('학습 기록','Learning record')}"><h3>${tx('학습 기록','Learning record')}</h3>
-      <div class="hlg-stats"><div><small>${tx('푼 문제','Solved')}</small><b>${p.solved}</b></div><div><small>${tx('연속 학습','Streak')}</small><b>${days(p.streak?.current||0)}</b></div><div><small>${tx('최고 연속','Best streak')}</small><b>${days(p.streak?.best||0)}</b></div>${p.league?`<div><small>${tx('리그','League')}</small><b>${H(p.league.tier)}</b></div>`:''}</div>
-      ${(p.levels||[]).length?`<div class="hlg-scroll"><table><thead><tr><th>${tx('레벨','Level')}</th><th>${tx('레이팅','Rating')}</th><th>${tx('답한 문제','Answered')}</th></tr></thead><tbody>${p.levels.map(l=>`<tr><td>${H(tx(...(LEVEL[l.level]||[l.level,l.level])))}</td><td>${H(l.rating)}</td><td>${H(l.n)}</td></tr>`).join('')}</tbody></table></div>`:''}
-      ${(p.badges||[]).length?`<ul class="hlg-badges">${p.badges.map(b=>`<li>${H(badge(b))}</li>`).join('')}</ul>`:''}
-      ${own&&window.HL_SHARE?`<p class="hlg-row" style="margin-top:8px">${HL_SHARE.button('profile',{solved:p.solved,streak:p.streak?.current||0,best:p.streak?.best||0,tier:p.league?.tier||'',title:tx('나의 물리 학습 기록','My physics learning record'),route:'#/community/user/'+encodeURIComponent(p.nickname),nickname:p.nickname},lang,'cmbtn sm')}</p>`:''}</section>`;
+    const share=own&&window.HL_SHARE?HL_SHARE.button('profile',{solved:p.solved,streak:p.streak?.current||0,best:p.streak?.best||0,tier:p.league?.tier||'',title:tx('나의 물리 학습 기록','My physics learning record'),route:'#/community/user/'+encodeURIComponent(p.nickname),nickname:p.nickname},lang,'ds-btn secondary sm'):'';
+    el.innerHTML=learningProfileHtml(p,{own,share});
   }
 
   /* ── admin: teacher requests and grants ── */
@@ -345,5 +355,5 @@
     <p><a class="cmbtn pri" href="${H(location.href)}" target="_blank" rel="noopener">${tx('HaslaLab에서 열기','Open on HaslaLab')}</a></p></div></div>`;
   /* a share card asks for the nickname only when its owner ticks "show my nickname" */
   window.HL_SHARE?.configure({nickname:async()=>(await me())?.nickname||''});
-  window.HL_GROWTH={owns,active,view,mount,afterRender,mountAccount,mountProfileToggle,mountTeacher,mountReferral,mountLearningProfile,sponsorStrip,deviceId,framedAway,framedHtml};
+  window.HL_GROWTH={owns,active,view,mount,afterRender,mountAccount,mountProfileToggle,mountTeacher,mountReferral,mountLearningProfile,learningProfileHtml,sponsorStrip,deviceId,framedAway,framedHtml};
 })();

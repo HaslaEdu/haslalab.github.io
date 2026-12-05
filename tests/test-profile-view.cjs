@@ -81,3 +81,38 @@ test('#/me: one primary action, real numbers from the three reads, and the fallb
   assert.match(q.root.querySelector('#meBadges').textContent,/first badge/);assert.match(q.root.querySelector('.ds-btn.primary').textContent,/^Solve today's problems$/);
   q.dom.window.close();
 });
+
+/* the public profile (#/community/user/<nickname>) draws the owner's opted-in record with the same components */
+function growth(lang='ko'){
+  const fs=require('node:fs'),vm=require('node:vm');
+  const ctx={lang,window:{HL_LEAGUE_VIEW:require('../league-view.js')},LX:s=>s,cm:{me:null},addEventListener(){},document:{addEventListener(){}},localStorage:{getItem(){return null;},setItem(){}},sessionStorage:{getItem(){return null;},setItem(){}},navigator:{},location:{hash:''}};
+  ctx.document.getElementById=()=>({});ctx.window.window=ctx.window;vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'..','growth.js'),'utf8'),ctx);return {...ctx.window.HL_GROWTH,__ctx:ctx};
+}
+test('the public learning record shows only the opted-in numbers, named in the page language',()=>{
+  const payload={nickname:'물리러버',levels:[{level:'L2',rating:1480,n:120}],solved:312,streak:{current:12,best:21},league:{tier:2,rebirths:0},badges:[{k:'solved',n:250},{k:'streak',n:7}],
+    email:'secret@example.com',tokens:9,train_ok:true,devices:3,subs:[{title_ko:'숨은 결과'}]};
+  for(const lang of ['ko','en']){
+    const html=growth(lang).learningProfileHtml(payload,{});
+    assert.match(html,/<section class="ds-card pv-public"/);
+    assert.match(html,lang==='ko'?/312[\s\S]*12일[\s\S]*21일[\s\S]*골드/:/312[\s\S]*12 days[\s\S]*21 days[\s\S]*Gold/,'the league by name, not by number');
+    assert.match(html,/1480/);assert.match(html,lang==='ko'?/250문제/:/250 problems/);
+    for(const secret of ['secret@example.com','숨은 결과','>9<','train','devices'])assert.ok(!html.includes(secret),secret);
+    assert.doesNotMatch(html,/ds-btn primary/,'nothing to act on for a visitor');
+  }
+  const fs=require('node:fs'),index=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+  const fn=index.slice(index.indexOf('async function cmProfile('),index.indexOf('async function cmPost('));
+  assert.deepEqual([...new Set(fn.match(/cm\.me\.[a-z_]+/g))],['cm.me.nickname'],'the page compares the nickname only: no private field of the viewer or the owner');
+  assert.match(fn,/<h1>\$\{esc\(profile\.nickname\)\}<\/h1>/,'one heading: the nickname');
+});
+
+test('a private learning record says so to its owner only; visitors see nothing',async()=>{
+  for(const [me,expect] of [[{nickname:'kim'},true],[{nickname:'lee'},false],[null,false]]){
+    const g=growth('ko');
+    const ctx=g.__ctx;
+    ctx.cm.me=me;ctx.cmApi=async()=>{const e=new Error('private');e.code='not_found';throw e;};
+    const el={isConnected:true,innerHTML:''};
+    await g.mountLearningProfile(el,'kim');
+    if(expect){assert.match(el.innerHTML,/class="ds-banner"/);assert.match(el.innerHTML,/#\/me\/settings\?section=profile/);}
+    else assert.equal(el.innerHTML,'',JSON.stringify(me));
+  }
+});

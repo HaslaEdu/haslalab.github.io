@@ -1583,3 +1583,11 @@ body.hl-site .pv-badges small{font-size:var(--t-xs);color:var(--muted)}
   body.hl-site .pv-rating .pv-r-wide{display:none}body.hl-site .pv-rating .pv-r-narrow{display:block}
   body.hl-site .pv-today .ds-btn{width:100%}
 }
+/* the public profile (#/community/user/<nickname>): the profile's head and cards inside the community panel */
+body.hl-site .pv-public-head{padding:var(--s2) 0 0}
+body.hl-site .pv-note{margin:0 0 var(--s4);font-size:var(--t-sm);color:var(--muted)}
+body.hl-site #cmLearnRecord:not(:empty){margin:0 0 var(--s5)}
+body.hl-site #cmLearnRecord .ds-banner{margin:0}
+body.hl-site .pv-public .pv-levels{margin-top:var(--s4)}
+body.hl-site .pv-public .pv-badges{margin-top:var(--s4)}
+@media(max-width:760px){body.hl-site .pv-public .me-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
