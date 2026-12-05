@@ -1067,7 +1067,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=965b24f57922">
+<link rel="stylesheet" href="site-design.css?v=bc0c65e42f6c">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1231,11 +1231,11 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho.js?v=ea67208eda3b"></script>
 <script src="guides.js?v=78de1f81ea80"></script>
 <script src="weekly-set.js?v=bf8319ae9261"></script>
-<script src="guide.js?v=a6d632171820"></script>
+<script src="guide.js?v=1947e3e8f9d5"></script>
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=a2da69914452"></script>
+<script src="site-ux.js?v=330d5432fff2"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
@@ -5471,10 +5471,10 @@ function learnParts(){
   return [
     {key:"practice",href:"#/learn/practice",name:ko?"오늘의 문제":LX("Today's problems"),line:ko?"매일 10문제가 내 레벨에 맞춰 나옵니다. 답을 내면 바로 채점합니다.":LX("Ten problems a day at your level, graded as soon as you answer.")},
     {key:"roadmap",href:"#/learn/roadmap",name:ko?"로드맵":LX("Roadmap"),line:ko?"입문부터 대학까지 무엇을 어떤 순서로 공부할지, 단원 지도와 함께 봅니다.":LX("What to study and in what order, from a first course to university, with the unit map.")},
-    {key:"guide",href:"#/learn/guide",name:ko?"교재":LX("Guide"),line:ko?"단원마다 읽는 교재입니다. 유도와 예제, 직접 풀어 보는 문제, 핸드아웃이 있습니다.":LX("Unit-by-unit chapters with derivations, worked examples, exercises and handouts.")},
+    {key:"guide",href:"#/learn/guide",name:ko?"개념 노트":LX("Concept notes"),line:ko?"단원마다 읽는 개념 노트입니다. 유도와 예제, 직접 풀어 보는 문제, 핸드아웃이 있습니다.":LX("Unit-by-unit chapters with derivations, worked examples, exercises and handouts.")},
     {key:"courses",href:"#/learn/courses",name:ko?"강좌":LX("Courses"),line:ko?"레벨마다 단원을 순서대로 묶었습니다. 단원마다 문제와 시뮬레이션이 연결됩니다.":LX("The units of each level in order, each linked to its problems and simulations.")},
     {key:"search",href:"#/learn/physics/search",name:ko?"문제 검색":LX("Search problems"),line:ko?"낱말이나 수식, 주제, 난이도로 문제를 찾습니다.":LX("Find problems by words, equations, topic and difficulty.")},
-    {key:"lab",href:"#/learn/lab",name:ko?"실험실":LX("Lab"),line:ko?"시뮬레이션을 돌려 보고, 계산물리 문제를 풀고, 다른 사람이 만든 작품을 실행합니다.":LX("Run simulations, solve Python problems and play what others made.")}
+    {key:"lab",href:"#/learn/lab",name:ko?"시뮬레이션":LX("Simulations"),line:ko?"시뮬레이션을 돌려 보고, 계산물리 문제를 풀고, 다른 사람이 만든 작품을 실행합니다.":LX("Run simulations, solve Python problems and play what others made.")}
   ];
 }
 const learnPart=key=>learnParts().find(p=>p.key===key);
@@ -9831,14 +9831,14 @@ const CM_TAGS = ["gen","q","info","review","bug","notice"];
 const CMT = {
   ko:{
     h:"HaslaLab 커뮤니티", sub:"실험 문제, 시뮬레이터, 대회 준비 — 묻고 답하고 나누는 곳",
-    secBoards:"메인 갤러리", secMore:"모아보기", secMinor:"마이너 갤러리", allGal:"갤러리 전체 보기", newGal:"갤 만들기", galH:"마이너 갤러리", galNone:"아직 갤러리가 없습니다. 처음으로 만들어 보세요.", galAddress:"주소", galAddrHint:"영문 소문자·숫자·하이픈 3–24자 (예: kpho-2027)", galName:"이름", galIntro:"소개", galCreate:"만들기", galLead:"관심 있는 주제로 갤러리를 직접 만들 수 있습니다. 만든 사람이 갤주가 되어 이름과 소개를 관리합니다. 한 사람당 3개까지 만들 수 있습니다.", galOwner:"갤주", galPosts:"글", galClose:"갤러리 닫기", galCloseQ:"이 갤러리를 닫을까요? 새 글을 쓸 수 없고 목록에서 사라집니다(기존 글 주소는 유지).", galEdit:"소개 수정", all:"전체글", best:"개념글", hot:"실시간 인기",
+    secBoards:"게시판", secMore:"모아보기", secMinor:"모임", allGal:"모임 전체 보기", newGal:"모임 만들기", galH:"모임", galNone:"아직 모임이 없습니다. 처음으로 만들어 보세요.", galAddress:"주소", galAddrHint:"영문 소문자·숫자·하이픈 3–24자 (예: kpho-2027)", galName:"이름", galIntro:"소개", galCreate:"만들기", galLead:"관심 있는 주제로 모임을 직접 만들 수 있습니다. 만든 사람이 모임장이 되어 이름과 소개를 관리합니다. 한 사람당 3개까지 만들 수 있습니다.", galOwner:"모임장", galPosts:"글", galClose:"모임 닫기", galCloseQ:"이 모임을 닫을까요? 새 글을 쓸 수 없고 목록에서 사라집니다(기존 글 주소는 유지).", galEdit:"소개 수정", all:"전체글", best:"추천글", hot:"실시간 인기",
     boards:{free:"자유게시판", qna:"질문 · 답변", sim:"시뮬레이터 제보", study:"스터디 · 자료"},
     boardDesc:{all:"모든 게시판의 글을 한곳에서 봅니다.", best:"추천을 받은 글만 모았습니다.", hot:"최근에 반응이 많은 글입니다.",
                free:"무엇이든 이야기하세요.", qna:"실험 문제, 측정, 오차 분석에 대한 질문과 답변.",
                sim:"시뮬레이터의 오류나 실제 장비와 다른 점을 알려 주세요.", study:"스터디 모집, 공부 자료와 후기."},
     tags:{gen:"일반", q:"질문", info:"정보", review:"후기", bug:"버그", notice:"공지"}, tagAll:"전체",
     sorts:{new:"최신순", hot:"인기순", top:"추천순", cmt:"댓글순"}, vList:"목록", vCard:"카드",
-    cols:{no:"번호", tag:"말머리", title:"제목", au:"글쓴이", dt:"작성일", v:"조회", r:"추천"},
+    cols:{no:"번호", tag:"분류", title:"제목", au:"글쓴이", dt:"작성일", v:"조회", r:"추천"},
     login:"로그인", signup:"회원가입", logout:"로그아웃", account:"내 정보", settings:"설정", write:"글쓰기",
     search:"검색", fAll:"제목+내용", fTitle:"제목", fAuthor:"글쓴이", searchPh:"검색어", loading:"불러오는 중…",
     empty:"아직 글이 없습니다. 첫 글을 써 보세요!", noResult:"검색 결과가 없습니다.",
@@ -9847,7 +9847,7 @@ const CMT = {
     publicProfile:"공개 프로필", profileNote:"닉네임, 본인이 공개한 학습 기록, 커뮤니티 활동만 보입니다.", activityPosts:"작성 글", activityComments:"작성 댓글", activityEmptyPosts:"아직 작성한 공개 글이 없습니다.", activityEmptyComments:"아직 작성한 공개 댓글이 없습니다.", profileMissing:"사용자를 찾을 수 없습니다. 탈퇴했거나 닉네임이 바뀌었을 수 있습니다.", parentPost:"원문과 댓글 보기", previous:"이전", next:"다음", pageLabel:"페이지", replyActivity:"답글",
     edit:"수정", del:"삭제", report:"신고", toList:"목록", share:"링크 복사", copied:"링크를 복사했습니다.",
     reply:"답글", cmtPh:"댓글을 남겨 보세요. 서로 존중하는 말로 써 주세요.", cmtSend:"등록", cmtLogin:"로그인하면 댓글을 쓸 수 있습니다.",
-    oldest:"등록순", newest:"최신순", save:"저장", cancel:"취소", post:"등록", board:"게시판", tag:"말머리", title:"제목", body:"내용",
+    oldest:"등록순", newest:"최신순", save:"저장", cancel:"취소", post:"등록", board:"게시판", tag:"분류", title:"제목", body:"내용",
     preview:"미리보기", editTab:"쓰기", newPost:"글쓰기", editPost:"글 수정", titlePh:"제목을 입력하세요",
     bodyPh:"내용을 입력하세요.\n링크는 그대로 붙여 넣으면 됩니다.",
     username:"아이디", usernameHelp:"영문 · 숫자 · _ 3–20자. 로그인에만 쓰입니다.",
@@ -9883,7 +9883,7 @@ const CMT = {
       trainOn:"동의함", trainOff:"동의하지 않음", trainGive:"동의하기", trainWithdraw:"동의 철회", trainGiven:"동의했습니다. 이후 채점부터 적용됩니다.", trainWithdrawn:"철회했습니다. 모아 둔 학습용 사본도 지웠습니다.", policies:"이용약관 · 개인정보 처리방침"},
     justNow:"방금", minAgo:"분 전", hrAgo:"시간 전", dayAgo:"일 전",
     stPosts:"글", stToday:"오늘", hotH:"지금 뜨는 글", aboutH:"게시판 정보", boardList:"이 게시판의 다른 글",
-    err:{bad_gallery_address:"주소는 영문 소문자·숫자·하이픈 3–24자이고, 이미 쓰이는 이름(free, admin 등)은 쓸 수 없습니다.", bad_gallery_name:"이름은 2–24자입니다.", bad_gallery_intro:"소개는 200자까지입니다.", gallery_taken:"같은 주소나 이름의 갤러리가 이미 있습니다.", gallery_limit:"갤러리는 한 사람당 3개까지 만들 수 있습니다.",
+    err:{bad_gallery_address:"주소는 영문 소문자·숫자·하이픈 3–24자이고, 이미 쓰이는 이름(free, admin 등)은 쓸 수 없습니다.", bad_gallery_name:"이름은 2–24자입니다.", bad_gallery_intro:"소개는 200자까지입니다.", gallery_taken:"같은 주소나 이름의 모임이 이미 있습니다.", gallery_limit:"모임은 한 사람당 3개까지 만들 수 있습니다.",
          bad_image:"JPG · PNG · WebP 사진만 올릴 수 있습니다.", bad_username:"아이디는 영문 · 숫자 · _ 3–20자입니다.",
          bad_nickname:"닉네임은 2–16자이고, 글자 · 숫자 · _ . - 와 사이 공백만 쓸 수 있습니다.",
          nickname_reserved:"운영진으로 보일 수 있는 닉네임(admin, 관리자, 운영자 등)은 쓸 수 없습니다.", username_reserved:"운영진으로 보일 수 있는 아이디(admin 등)는 쓸 수 없습니다.",
@@ -9907,14 +9907,14 @@ const CMT = {
   },
   en:{
     h:"HaslaLab Community", sub:"Problems, simulators, getting ready for the olympiads — ask, answer, share",
-    secBoards:"Main gallery", secMore:"Browse", secMinor:"Minor galleries", allGal:"All galleries", newGal:"Open a gallery", galH:"Minor galleries", galNone:"No galleries yet. Open the first one.", galAddress:"Address", galAddrHint:"3–24 lower-case letters, digits or hyphens (e.g. kpho-2027)", galName:"Name", galIntro:"Introduction", galCreate:"Create", galLead:"Open a gallery on any topic. You become its manager and look after its name and introduction. Up to three per member.", galOwner:"Manager", galPosts:"posts", galClose:"Close gallery", galCloseQ:"Close this gallery? New posts stop and it leaves the list (existing posts keep their addresses).", galEdit:"Edit introduction", all:"All posts", best:"Best", hot:"Trending",
+    secBoards:"Boards", secMore:"Browse", secMinor:"Groups", allGal:"All groups", newGal:"Start a group", galH:"Groups", galNone:"No groups yet. Start the first one.", galAddress:"Address", galAddrHint:"3–24 lower-case letters, digits or hyphens (e.g. kpho-2027)", galName:"Name", galIntro:"Introduction", galCreate:"Create", galLead:"Start a group on any topic. You become its manager and look after its name and introduction. Up to three per member.", galOwner:"Manager", galPosts:"posts", galClose:"Close group", galCloseQ:"Close this group? New posts stop and it leaves the list (existing posts keep their addresses).", galEdit:"Edit introduction", all:"All posts", best:"Recommended", hot:"Trending",
     boards:{free:"General", qna:"Q&A", sim:"Simulator reports", study:"Study & resources"},
     boardDesc:{all:"Posts from every board in one place.", best:"Only posts the community voted up.", hot:"What people are reacting to right now.",
                free:"Talk about anything.", qna:"Questions and answers on problems, measurement and error analysis.",
                sim:"Bugs, or places where a simulator differs from the real apparatus.", study:"Study groups, material and write-ups."},
     tags:{gen:"General", q:"Question", info:"Info", review:"Review", bug:"Bug", notice:"Notice"}, tagAll:"All",
     sorts:{new:"New", hot:"Hot", top:"Top", cmt:"Most comments"}, vList:"List", vCard:"Cards",
-    cols:{no:"No.", tag:"Tag", title:"Title", au:"Author", dt:"Date", v:"Views", r:"Votes"},
+    cols:{no:"No.", tag:"Category", title:"Title", au:"Author", dt:"Date", v:"Views", r:"Votes"},
     login:"Log in", signup:"Sign up", logout:"Log out", account:"Profile", settings:"Settings", write:"New post",
     search:"Search", fAll:"Title + text", fTitle:"Title", fAuthor:"Author", searchPh:"Search", loading:"Loading…",
     empty:"No posts yet. Be the first!", noResult:"Nothing matched.",
@@ -9923,7 +9923,7 @@ const CMT = {
     publicProfile:"Public profile", profileNote:"Only the display name, a learning record its owner made public, and public community activity are shown.", activityPosts:"Posts", activityComments:"Comments", activityEmptyPosts:"No public posts yet.", activityEmptyComments:"No public comments yet.", profileMissing:"User not found. The account may have been deleted or renamed.", parentPost:"View post and comment", previous:"Previous", next:"Next", pageLabel:"Page", replyActivity:"Reply",
     edit:"Edit", del:"Delete", report:"Report", toList:"Back to list", share:"Copy link", copied:"Link copied.",
     reply:"Reply", cmtPh:"Add a comment. Keep it kind.", cmtSend:"Comment", cmtLogin:"Log in to comment.",
-    oldest:"Oldest", newest:"Newest", save:"Save", cancel:"Cancel", post:"Post", board:"Board", tag:"Tag", title:"Title", body:"Text",
+    oldest:"Oldest", newest:"Newest", save:"Save", cancel:"Cancel", post:"Post", board:"Board", tag:"Category", title:"Title", body:"Text",
     preview:"Preview", editTab:"Write", newPost:"New post", editPost:"Edit post", titlePh:"An interesting title",
     bodyPh:"Text.\nPaste links as they are.",
     username:"Username", usernameHelp:"3–20 letters, digits or _. Used only to log in.",
@@ -9959,7 +9959,7 @@ const CMT = {
       trainOn:"Agreed", trainOff:"Not agreed", trainGive:"Agree", trainWithdraw:"Withdraw", trainGiven:"Thanks. This applies from your next grading.", trainWithdrawn:"Withdrawn. The training copies kept so far were deleted.", policies:"Terms · Privacy"},
     justNow:"just now", minAgo:"m ago", hrAgo:"h ago", dayAgo:"d ago",
     stPosts:"posts", stToday:"today", hotH:"Trending now", aboutH:"About this board", boardList:"More from this board",
-    err:{bad_gallery_address:"Addresses are 3–24 lower-case letters, digits or hyphens, and reserved names (free, admin…) are taken.", bad_gallery_name:"Names are 2–24 characters.", bad_gallery_intro:"Introductions are up to 200 characters.", gallery_taken:"A gallery with that address or name already exists.", gallery_limit:"Each member can open up to three galleries.",
+    err:{bad_gallery_address:"Addresses are 3–24 lower-case letters, digits or hyphens, and reserved names (free, admin…) are taken.", bad_gallery_name:"Names are 2–24 characters.", bad_gallery_intro:"Introductions are up to 200 characters.", gallery_taken:"A group with that address or name already exists.", gallery_limit:"Each member can start up to three groups.",
          bad_image:"Only JPG, PNG or WebP pictures can be used.", bad_username:"Usernames are 3–20 letters, digits or _.",
          bad_nickname:"Display names are 2–16 characters: letters, digits, _ . - and inner spaces.",
          nickname_reserved:"Names that look like staff (admin, moderator and the like) are not allowed.", username_reserved:"Usernames that look like staff (admin and the like) are not allowed.",
@@ -10265,7 +10265,7 @@ function cmRailHtml(active){
          <div class="ops"><a href="#/me/settings" title="${T.settings}" aria-label="${T.settings}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button type="button" data-cm="logout" title="${T.logout}" aria-label="${T.logout}"><svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>`
     : `<div class="auth"><a class="pri" href="#/community/login">${T.login}</a><a class="sec2" href="#/community/signup">${T.signup}</a></div>`;
   return `<div class="srv"><img src="${logo}" alt=""><b>HaslaLab</b></div>
-    <div class="servers">${[["ko","KO","한국어 서버"],["en","EN","English server"]].map(([l,f,n])=>`<button type="button" class="${lang===l?"on":""}" data-srv="${l}" title="${n}"><span>${f}</span>${n}</button>`).join("")}</div>
+    <p class="cm-otherlang">${lang==="ko"?`<button type="button" data-srv="en" lang="en">영어 글 보기 (English)</button>`:`<button type="button" data-srv="ko" lang="ko">Posts in Korean (한국어)</button>`}</p>
     <div class="sec">${T.secMore}</div>
     ${ch("all",T.all,"≡")}${ch("best",T.best,"★")}${ch("hot",T.hot,"↑")}
     <div class="sec">${T.secBoards}</div>

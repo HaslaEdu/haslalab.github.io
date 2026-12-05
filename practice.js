@@ -65,7 +65,7 @@
       apMine:'내 이의 제기',apNone:'이의 제기한 채점이 없습니다. 채점 결과 아래 "이의 제기"를 누르면 여기에 나옵니다.',apLogin:'로그인하면 이의 제기와 그 결과를 볼 수 있습니다.',apReply:'답변',
       skTitle:'연속 기록',skFreezeLeft:'이번 주 쉬는 날 1번 남음',skFreezeUsed:'이번 주 쉬는 날 씀',skFreezeNote:'하루를 건너뛰어도 한 주에 한 번은 연속 기록이 이어집니다. 매주 월요일에 다시 생깁니다.',skPause:'시험 기간 · 쉬기',
       skPauseNote:'켜 두면 최대 14일 동안 연속 기록이 멈춥니다. 문제는 그대로 풀 수 있습니다.',skPausedUntil:'쉬는 중 · {d}까지',skPauseWait:'다음 쉬기는 {d}부터 켤 수 있습니다.',skNoHearts:'틀려도 잃는 것은 없습니다. 하트나 에너지 같은 제한이 없습니다.',skClose:'닫기',
-      icCovers:'이 단원에서 배우는 것',icFormula:'핵심 식',icGuide:'개념 정리 읽기',icSim:'개념 시뮬레이션 해 보기',icStart:'문제 풀기',icSkip:'건너뛰기',
+      icCovers:'이 단원에서 배우는 것',icFormula:'핵심 식',icGuide:'개념 노트 읽기',icSim:'개념 시뮬레이션 해 보기',icStart:'문제 풀기',icSkip:'건너뛰기',
       note:'문항 출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 (웹·앱 배포 허가 범위 안에서 제공). 단원 분류 일부는 자동 분류이며 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.'},
     en:{
       lvTitle:'Level',lvPick:'What do you want to practise?',lvIntro:'Your level decides where today’s problems and the set builder’s default source come from. You can change it at any time.',lvHas:'In the bank',lvChange:'Change',lvCurrent:'Your level',lvBankNote:'Textbook and university problems are in the Books & university tab.',ob_stage:'Which level do you want to start at?',quickIntro:'Pick one and the first problem opens. No account needed; you can change the level at any time.',
@@ -124,7 +124,7 @@
       apMine:'My appeals',apNone:'No appeals yet. Tap "Appeal" under a marking result and it shows here.',apLogin:'Log in to see your appeals and their results.',apReply:'Reply',
       skTitle:'Streak',skFreezeLeft:'1 free day left this week',skFreezeUsed:'This week’s free day is used',skFreezeNote:'Miss a day and the streak still holds, once a week. The free day comes back every Monday.',skPause:'Exam time · take a break',
       skPauseNote:'While on, the streak is held for up to 14 days. You can still practise.',skPausedUntil:'On a break until {d}',skPauseWait:'You can take the next break from {d}.',skNoHearts:'Mistakes cost nothing here. There are no hearts or energy limits.',skClose:'Close',
-      icCovers:'What this unit covers',icFormula:'Key formula',icGuide:'Read the guide chapter',icSim:'Try the concept simulation',icStart:'Start problems',icSkip:'Skip',
+      icCovers:'What this unit covers',icFormula:'Key formula',icGuide:'Read the concept note',icSim:'Try the concept simulation',icStart:'Start problems',icSkip:'Skip',
       note:'Problems: Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices (Korean only), shared within the permitted web and app use. Some unit labels are automatic and under review. Progress is kept on this device and, when you log in, on your account too.'}
   };
   /* Korean and English for now; tx() is where a further language would look up the English text */

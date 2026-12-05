@@ -1687,3 +1687,7 @@ body.hl-site .rm-math summary::-webkit-details-marker{display:none}
 body.hl-site .rm-math summary h2{margin:0}
 body.hl-site .rm-math summary::after{content:"";flex:none;width:8px;height:8px;margin-left:var(--s3);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
 body.hl-site .rm-math[open] summary::after{transform:translateY(2px) rotate(225deg)}
+/* the community follows the site language; one quiet button opens the other language's posts */
+body.hl-site .cmrail .cm-otherlang{margin:0;padding:var(--s2) var(--s3);border-bottom:1px solid var(--cm-row,var(--line))}
+body.hl-site .cmrail .cm-otherlang button{display:inline-flex;align-items:center;min-height:var(--tap);padding:0;border:0;background:none;color:var(--accent);font:600 var(--t-sm) var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){body.hl-site .cmrail .cm-otherlang{flex:none;border:0;padding:0 var(--s2) 0 0;white-space:nowrap}}

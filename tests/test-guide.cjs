@@ -85,13 +85,13 @@ function app(hash){
   return{run:code=>vm.runInContext(code,context),context};
 }
 
-test('the Learn bar has 교재 / Guide after the roadmap and the courses, with a short line, marked on every guide page',()=>{
+test('the Learn bar has 개념 노트 / Concept notes after the roadmap and the courses, with a short line, marked on every guide page',()=>{
   const a=app('#/learn/guide');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const links=Array.from(a.run('sectionLinks("learn")'));
     assert.deepEqual(links.map(x=>x[0]),['#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
-    assert.equal(links[2][1],language==='ko'?'교재':'Guide');assert.ok(links[2][3].length<90);assert.doesNotMatch(links[2][3],PLAIN);
+    assert.equal(links[2][1],language==='ko'?'개념 노트':'Concept notes');assert.ok(links[2][3].length<90);assert.doesNotMatch(links[2][3],PLAIN);
     for(const h of ['#/learn/guide','#/learn/guide/mechanics/kinematics','#/learn/guide/mechanics/kinematics/constant-acceleration'])
       assert.deepEqual(links.filter(x=>x[2](h)).map(x=>x[0]),['#/learn/guide'],h);
     assert.equal(links[2][2]('#/learn/guidebook'),false);
@@ -105,7 +105,7 @@ test('the guide views: one line and two tabs on the front page, the unit and cha
     a.run(`lang=${JSON.stringify(language)}`);
     a.context.location.hash='#/learn/guide';
     let html=a.run('HL_GUIDE.view()');
-    assert.match(html,language==='ko'?/단원마다 읽는 물리 교재입니다/:/A physics textbook, unit by unit/);
+    assert.match(html,language==='ko'?/단원마다 읽는 물리 개념 노트입니다/:/Physics concept notes, unit by unit/);assert.doesNotMatch(html,/교재|[Tt]extbook/);
     assert.match(html,/href="#\/learn\/guide" aria-current="page"/);assert.match(html,/href="#\/learn\/guide\?tab=handouts"/);
     assert.match(html,/data-gd="book"/);assert.doesNotMatch(html,PLAIN);
     a.context.location.hash='#/learn/guide?tab=handouts';

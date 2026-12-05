@@ -181,13 +181,13 @@
     const crumbs=[`<a href="#/learn">${T('학습','Learn')}</a>`].concat(trail).join(' / ');
     return `<div class="phead"><p class="eyebrow">${crumbs}</p><h1>${h1}</h1>${line?`<p class="learn-tool-copy">${line}</p>`:''}</div>`;
   }
-  const LINE=()=>T('단원마다 읽는 물리 교재입니다. 유도, 풀이 예제, 직접 풀어 보는 문제가 함께 있습니다.','A physics textbook, unit by unit, with derivations, worked examples and problems to try yourself.');
+  const LINE=()=>T('단원마다 읽는 물리 개념 노트입니다. 유도, 풀이 예제, 직접 풀어 보는 문제가 함께 있습니다.','Physics concept notes, unit by unit, with derivations, worked examples and problems to try yourself.');
   function tabs(on){
-    return `<div role="navigation" class="gd-tabs" aria-label="${T('교재 보기','Guide views')}"><a href="#/learn/guide"${on==='book'?' aria-current="page"':''}>${T('교재','Chapters')}</a><a href="#/learn/guide?tab=handouts"${on==='handouts'?' aria-current="page"':''}>${T('핸드아웃','Handouts')}</a></div>`;
+    return `<div role="navigation" class="gd-tabs" aria-label="${T('개념 노트 보기','Concept note views')}"><a href="#/learn/guide"${on==='book'?' aria-current="page"':''}>${T('노트','Notes')}</a><a href="#/learn/guide?tab=handouts"${on==='handouts'?' aria-current="page"':''}>${T('핸드아웃','Handouts')}</a></div>`;
   }
 
   function view(){
-    const r=route(),G=T('교재','Guide'),guideLink=`<a href="#/learn/guide">${G}</a>`;
+    const r=route(),G=T('개념 노트','Concept notes'),guideLink=`<a href="#/learn/guide">${G}</a>`;
     if(r.area&&r.sub){
       const u=unitInfo(r.area+'/'+r.sub);
       const name=u?esc(u.name):esc(r.sub);
@@ -202,7 +202,7 @@
     const box=document.getElementById('gdBody'),r=route(),mode=root.dataset.gd;
     if(mode==='handouts')return mountHandouts(box);
     let idx;
-    try{idx=await getIndex();}catch(e){if(box.isConnected)box.innerHTML=`<div class="gd-empty"><p>${T('교재 목록을 불러오지 못했습니다.','Could not load the guide.')}</p><button type="button" class="hm-go gd-btn" id="gdRetry">${T('다시 불러오기','Try again')}</button></div>`;const b=document.getElementById('gdRetry');if(b)b.onclick=()=>mount();return;}
+    try{idx=await getIndex();}catch(e){if(box.isConnected)box.innerHTML=`<div class="gd-empty"><p>${T('개념 노트 목록을 불러오지 못했습니다.','Could not load the concept notes.')}</p><button type="button" class="hm-go gd-btn" id="gdRetry">${T('다시 불러오기','Try again')}</button></div>`;const b=document.getElementById('gdRetry');if(b)b.onclick=()=>mount();return;}
     if(!box.isConnected)return;
     SIMS=idx.sims||{};
     const chapters=ordered(idx.chapters);
@@ -210,7 +210,7 @@
     const unit=r.area+'/'+r.sub;
     if(mode==='unit')return unitView(box,chapters,unit);
     const c=chapters.find(x=>x.unit===unit&&x.slug===r.chapter);
-    if(!c){box.innerHTML=`<div class="gd-empty"><p>${T('이 글을 찾지 못했습니다.','This chapter does not exist.')}</p><a class="hm-go gd-btn" href="#/learn/guide">${T('교재 목록으로','Back to the guide')}</a></div>`;return;}
+    if(!c){box.innerHTML=`<div class="gd-empty"><p>${T('이 글을 찾지 못했습니다.','This chapter does not exist.')}</p><a class="hm-go gd-btn" href="#/learn/guide">${T('개념 노트 목록으로','Back to the concept notes')}</a></div>`;return;}
     return chapterView(box,chapters,c,r);
   }
   /* the units in the learning path's order, then each unit's chapters by order */
@@ -237,8 +237,8 @@
     const started=chapters.some(c=>marks[chapterId(c)]);
     const q=r.q.get('q')||'';
     box.innerHTML=`<div class="gd-start">${next?`<a class="hm-go gd-btn" href="${chapterHref(next)}">${started?T('이어 읽기','Continue reading'):T('첫 글 읽기','Start reading')}: ${esc(title(next))}</a>`:''}
-        <form class="gd-search" role="search" id="gdSearch"><label for="gdQ" class="gd-sr">${T('교재 검색','Search the guide')}</label>
-          <input id="gdQ" type="search" value="${esc(q)}" placeholder="${T('교재에서 찾기: 예) 가속도, 에너지','Search the guide, e.g. acceleration, energy')}" autocomplete="off"></form></div>
+        <form class="gd-search" role="search" id="gdSearch"><label for="gdQ" class="gd-sr">${T('개념 노트 검색','Search the concept notes')}</label>
+          <input id="gdQ" type="search" value="${esc(q)}" placeholder="${T('개념 노트에서 찾기: 예) 가속도, 에너지','Search the notes, e.g. acceleration, energy')}" autocomplete="off"></form></div>
       <div id="gdResults"></div>
       <div id="gdUnits" class="gd-units">${(P()?.AREAS||[]).map(a=>{
         /* the units with chapters, then one folded line for the rest of the area (each still opens its problems) */
@@ -284,7 +284,7 @@
   }
   function unitView(box,chapters,unit){
     const u=unitInfo(unit);
-    if(!u){box.innerHTML=`<div class="gd-empty"><p>${T('이 단원을 찾지 못했습니다.','This unit does not exist.')}</p><a class="hm-go gd-btn" href="#/learn/guide">${T('교재 목록으로','Back to the guide')}</a></div>`;return;}
+    if(!u){box.innerHTML=`<div class="gd-empty"><p>${T('이 단원을 찾지 못했습니다.','This unit does not exist.')}</p><a class="hm-go gd-btn" href="#/learn/guide">${T('개념 노트 목록으로','Back to the concept notes')}</a></div>`;return;}
     const cs=chapters.filter(c=>c.unit===unit),marks=readMarks();
     const stage=stageText(u.sub.from);
     box.innerHTML=`<p class="gd-meta">${T('처음 다루는 단계','First met at')}: ${esc(stage)}</p>
@@ -302,10 +302,10 @@
     if(!box.isConnected)return;
     const doc=renderMarkdown(src,l),u=unitInfo(c.unit),i=chapters.indexOf(c),prev=chapters[i-1],next=chapters[i+1];
     const t=document.getElementById('gdTitle');if(t)t.textContent=title(c);
-    if(typeof document!=='undefined')document.title=title(c)+' · '+T('교재','Guide')+' · HaslaLab';
+    if(typeof document!=='undefined')document.title=title(c)+' · '+T('개념 노트','Concept notes')+' · HaslaLab';
     const id=chapterId(c),read=!!readMarks()[id];
     const toc=doc.toc.length?`<ol>${doc.toc.map(s=>`<li><a href="${chapterHref(c)}?s=${s.id}" data-gd-jump="${s.id}">${esc(s.title.replace(/\$[^$]*\$/g,m=>m.slice(1,-1)))}</a></li>`).join('')}</ol>`:'';
-    const discuss=`#/community/write/qna?`+new URLSearchParams({title:(ko()?'[교재] ':'[Guide] ')+title(c),body:(ko()?'글: ':'Chapter: ')+location.origin+location.pathname+chapterHref(c)+'\n\n'}).toString();
+    const discuss=`#/community/write/qna?`+new URLSearchParams({title:(ko()?'[개념 노트] ':'[Concept note] ')+title(c),body:(ko()?'글: ':'Chapter: ')+location.origin+location.pathname+chapterHref(c)+'\n\n'}).toString();
     box.innerHTML=`<p class="gd-meta">${u?`<a href="#/learn/guide/${c.unit}">${esc(u.name)}</a> · `:''}${esc(stageText(c.level))}${read?` · <span class="gd-read">✓ ${T('읽음','Read')}</span>`:''}</p>
       <div class="gd-bar"><button type="button" class="gd-drawer-btn" id="gdOpenSide" aria-controls="gdSide" aria-expanded="false">${T('단원 목록','All units')}</button>
         ${toc?`<details class="gd-toc-m"><summary>${T('이 글의 차례','In this chapter')}</summary>${toc}</details>`:''}</div>
@@ -387,7 +387,7 @@
       let res;try{res=await api('GET','/learn/handouts'+(q.toString()?'?'+q:''));}catch(e){list.innerHTML=`<div class="gd-empty"><p>${T('핸드아웃 목록을 불러오지 못했습니다.','Could not load the handouts.')} ${esc(errText(e))}</p><button type="button" class="hm-go gd-btn" id="hoRetry">${T('다시 불러오기','Try again')}</button></div>`;document.getElementById('hoRetry').onclick=load;return;}
       if(!list.isConnected)return;
       const hs=res.handouts||[];
-      if(!hs.length){list.innerHTML=`<div class="gd-empty"><p>${form.unit.value||form.level.value?T('이 단원이나 단계에는 아직 핸드아웃이 없습니다. 필터를 바꾸거나 교재의 글을 읽어 보세요.','No handouts for this unit or step yet. Change the filter, or read the guide’s chapters.'):T('아직 올라온 핸드아웃이 없습니다. 그동안 교재의 글을 읽어 보세요.','No handouts yet. Meanwhile, read the guide’s chapters.')}</p><a class="hm-go gd-btn" href="#/learn/guide">${T('교재 읽기','Read the guide')}</a></div>`;return;}
+      if(!hs.length){list.innerHTML=`<div class="gd-empty"><p>${form.unit.value||form.level.value?T('이 단원이나 단계에는 아직 핸드아웃이 없습니다. 필터를 바꾸거나 개념 노트를 읽어 보세요.','No handouts for this unit or step yet. Change the filter, or read the concept notes.'):T('아직 올라온 핸드아웃이 없습니다. 그동안 개념 노트를 읽어 보세요.','No handouts yet. Meanwhile, read the concept notes.')}</p><a class="hm-go gd-btn" href="#/learn/guide">${T('개념 노트 읽기','Read the concept notes')}</a></div>`;return;}
       list.innerHTML=`<ul class="ho-list">${hs.map(h=>{const name=ko()?(h.title_ko||h.title_en):(h.title_en||h.title_ko),sum=ko()?(h.summary_ko||h.summary_en):(h.summary_en||h.summary_ko),u=h.unit&&unitInfo(h.unit);
         return `<li class="ho-item" data-id="${h.id}"><div class="ho-main"><h3>${esc(name)}${h.status==='hidden'?` <span class="learn-state">${T('숨김','Hidden')}</span>`:''}</h3>
           <p class="ho-meta">${[u?esc(u.name):'',h.level?esc(stageText(h.level)):'','PDF · '+size(h.bytes)].filter(Boolean).join(' · ')}</p>${sum?`<p class="ho-sum">${esc(sum)}</p>`:''}</div>

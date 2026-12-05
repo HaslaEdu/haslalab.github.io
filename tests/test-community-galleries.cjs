@@ -27,13 +27,13 @@ test('gallery boards are recognised next to the main gallery boards, and anythin
   assert.equal(a.run('cmBoardName("g-kpho")'),'KPhO 갤러리');assert.equal(a.run('cmBoardName("g-unknown")'),'unknown');
 });
 
-test('the rail shows the main gallery, minor galleries, the directory and the opener, in both languages',()=>{
+test('the rail shows the boards, the groups, the directory and the opener, in both languages, in plain words',()=>{
   const a=app();a.run(`cm.galleries=${JSON.stringify(G)}`);
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const html=a.run('cmRailHtml("g-kpho")'),hrefs=links(html);
     for(const h of ['#/community/free','#/community/g-kpho','#/community/galleries','#/community/new-gallery'])assert.ok(hrefs.includes(h),h);
-    assert.match(html,language==='ko'?/메인 갤러리[\s\S]*마이너 갤러리/:/Main gallery[\s\S]*Minor galleries/);
+    assert.match(html,language==='ko'?/게시판[\s\S]*모임/:/Boards[\s\S]*Groups/);const own=html.replace(/<[^>]*>/g,' ').replace(new RegExp(Object.values(G).map(g=>g.name).join('|'),'g'),'');assert.doesNotMatch(own,/갤러리|[Gg]aller/,'the rail\'s own words say groups, not galleries');
     assert.match(html,/class="ch on" href="#\/community\/g-kpho"/);
   }
 });

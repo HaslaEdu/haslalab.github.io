@@ -146,7 +146,7 @@ test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mar
     a.run(`lang=${JSON.stringify(language)}`);
     const learn=bar('learn','#/learn/roadmap');
     assert.deepEqual(Array.from(learn,([href])=>href),['#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['로드맵','강좌','교재','실험실']:['Roadmap','Courses','Guide','Lab']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['로드맵','강좌','개념 노트','시뮬레이션']:['Roadmap','Courses','Concept notes','Simulations']);
     assert.ok(Array.from(a.run('sectionLinks("learn").map(x=>x[3])')).every(line=>line&&line.length<90),'each item has one short line');
     for(const [hash,on] of [['#/learn/physics','#/learn/roadmap'],['#/learn/roadmap','#/learn/roadmap'],['#/learn/courses','#/learn/courses'],['#/learn/guide/mechanics','#/learn/guide'],
       ['#/learn/lab','#/learn/lab'],['#/learn/concepts','#/learn/lab'],['#/learn/compute','#/learn/lab']])
