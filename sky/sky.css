@@ -62,4 +62,4 @@
 .sky-loading{padding:40px 8px;color:var(--sky-dim)}
 .sky-soon{padding:28px 4px}
 .sky-soon h2{margin:0 0 6px}
-@media(max-width:520px){.sky-app{padding:10px;border-radius:0;margin:8px -18px 16px}.sky-stage{margin:8px -10px;height:min(66vh,620px)}.sky-q{font-size:16px}.sky-tabs button{padding:6px 9px}}
+@media(max-width:520px){.sky-app{padding:10px;border-radius:0;margin:8px -18px 16px}.sky-stage{margin:8px -10px;height:min(66vh,620px,calc(100vw + 80px))}.sky-q{font-size:16px}.sky-tabs button{padding:6px 9px}}

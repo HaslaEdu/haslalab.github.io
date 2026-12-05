@@ -402,7 +402,7 @@ function create(host,opts={}){
     getView:()=>({...st.view}),
     setShow(s){st.show={...st.show,...s};draw();},
     getShow:()=>({...st.show}),
-    setTheme(t){st.theme=THEMES[t]?t:'night';wrap.dataset.theme=st.theme;draw();},
+    setTheme(t){st.theme=THEMES[t]?t:'night';wrap.dataset.skyTheme=st.theme;draw();},
     setLang(l){st.lang=l;draw();},
     setLimitMag(m){st.limitMag=clamp(+m||5.5,1,6.5);draw();},
     setRefraction(on){st.refraction=!!on;draw();},
@@ -417,7 +417,7 @@ function create(host,opts={}){
     redraw:()=>draw(true),resize,
     destroy(){destroyed=true;cancelAnimationFrame(raf);ro?.disconnect();wrap.remove();}
   };
-  wrap.dataset.theme=st.theme;
+  wrap.dataset.skyTheme=st.theme;
   return api;
 }
 SKY.view={create,THEMES};

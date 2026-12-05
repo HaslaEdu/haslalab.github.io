@@ -63,7 +63,7 @@ function mount(host,opts={}){
         <nav class="sky-tabs" role="tablist" aria-label="${L('천문 관측 메뉴','Sky observation')}">
           ${[['practice',L('문제 풀기','Practice set')],['tonight',L('오늘 밤 문제','Tonight')],['explore',L('자유 관측','Explore')],['editor',L('문제 편집기','Item editor')]].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===mode}">${t}</button>`).join('')}
         </nav>
-        <label class="sky-theme">${L('화면','Theme')} <select data-theme>
+        <label class="sky-theme">${L('화면','Theme')} <select data-sky-theme-select>
           ${[['night',L('야간(적색)','Night (red)')],['dark',L('어두운','Dark')],['paper',L('종이','Paper')]].map(([k,t])=>`<option value="${k}"${k===prefs.theme?' selected':''}>${t}</option>`).join('')}
         </select></label>
       </div>
@@ -78,7 +78,7 @@ function mount(host,opts={}){
     view=SKY.view.create(stage,{catalog:cat,lang,theme:prefs.theme,onTap,onViewChange:()=>{syncDome();if(mode==='editor')editor?.onView();}});
     stage.prepend(view.wrap);
     view.setLimitMag(prefs.limitMag||5.5);
-    host.querySelector('[data-theme]').onchange=e=>{prefs.theme=e.target.value;store.set(PREF_KEY,prefs);host.dataset.skyTheme=prefs.theme;view.setTheme(prefs.theme);};
+    host.querySelector('[data-sky-theme-select]').onchange=e=>{prefs.theme=e.target.value;store.set(PREF_KEY,prefs);host.dataset.skyTheme=prefs.theme;view.setTheme(prefs.theme);};
     host.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
     host.querySelector('[data-zoom="in"]').onclick=()=>view.zoomBy(0.75);
     host.querySelector('[data-zoom="out"]').onclick=()=>view.zoomBy(1.33);
@@ -304,7 +304,7 @@ function mount(host,opts={}){
     const st={obs:defaultObserver(),type:'find',id:'',target:null,tol:X.DEFAULT_TOLERANCE,time:0,show:{horizon:true,cardinals:true,ecliptic:false,equator:false,meridian:false},editing:-1,choices:null};
     view.setInteraction('pan');view.setObserver(st.obs);view.setView({mode:'dome',alt:90,az:180,fov:190});view.setShow({names:true,lines:true,dso:true,grid:false});syncDome();
     const p=panel();p.innerHTML='';
-    const form=observerForm(st.obs,s=>{view.setObserver(s);refreshTarget();});p.append(form,toggles());
+    let form=observerForm(st.obs,s=>{view.setObserver(s);refreshTarget();});p.append(form,toggles());
     const ed=document.createElement('div');ed.className='sky-editor';
     ed.innerHTML=`<div class="sky-form">
         <label>ID <input data-id placeholder="seoul-winter-01"></label>
@@ -371,13 +371,12 @@ function mount(host,opts={}){
       Object.assign(st.show,{horizon:it.show.horizon,cardinals:it.show.cardinals,ecliptic:it.show.ecliptic,equator:it.show.equator,meridian:it.show.meridian});
       const pl=PLACES.find(p=>Math.abs(p.lat-it.observer.lat)<1e-4&&Math.abs(p.lon-it.observer.lon)<1e-4);
       Object.assign(st.obs,{lat:it.observer.lat,lon:it.observer.lon,utc:it.observer.utc,tz:it.observer.tz||pl?.tz||'UTC',place:pl?.id||'custom'});
-      const nf=observerForm(st.obs,s=>{view.setObserver(s);refreshTarget();});form.replaceWith(nf);formRef=nf;
+      const nf=observerForm(st.obs,s=>{view.setObserver(s);refreshTarget();});form.replaceWith(nf);form=nf;
       q('[data-id]').value=it.id;q('[data-type]').value=it.type;q('[data-tol]').value=it.tolerance_deg;q('[data-time]').value=it.time_limit_s;
       ed.querySelectorAll('[data-ishow]').forEach(i=>i.checked=!!st.show[i.dataset.ishow]);
       view.setObserver(st.obs);const vw=X.viewOf(it,view.state.obs);view.setView(vw.mode==='dome'?{mode:'dome',az:vw.az,fov:vw.fov}:{mode:'local',alt:vw.alt,az:vw.az,fov:vw.fov});syncDome();
       q('[data-save]').textContent=L('문제 고치기','Update item');refreshTarget();
     }
-    let formRef=form;void formRef;
     q('[data-type]').onchange=e=>{st.type=e.target.value;refreshTarget();choicesUi();};
     q('[data-tol]').onchange=e=>{st.tol=Math.max(0.2,Math.min(30,+e.target.value||X.DEFAULT_TOLERANCE));refreshTarget();};
     q('[data-time]').onchange=e=>{st.time=Math.max(0,Math.min(600,+e.target.value||0));};

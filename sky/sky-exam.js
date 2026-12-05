@@ -125,7 +125,7 @@ function generateTonight(cat,{lat,lon,utc,count=8,seed='tonight',minAlt=20,types
   const r=rng(seed+'|'+lat+'|'+lon+'|'+utc),o=E.observer({lat,lon,utc});
   const sun=o.body('sun');
   const pool=C.candidates(cat,{maxStarMag:2.6,messier:true,dsoMaxMag:sun.alt<-12?7.5:6}).map(c=>({c,p:C.place(cat,o,c)}))
-    .filter(x=>x.p&&x.p.alt>=minAlt&&(x.c.kind!=='planet'||x.p.mag<=(sun.alt<-6?6:-1)));
+    .filter(x=>x.p&&x.p.alt>=minAlt&&(x.c.kind==='planet'?x.p.mag<=(sun.alt<-6?6:-1):sun.alt<-6));/* in daylight or bright twilight only a brilliant planet */
   const groups={star:shuffle(pool.filter(x=>x.c.kind==='star'),r),planet:shuffle(pool.filter(x=>x.c.kind==='planet'),r),dso:shuffle(pool.filter(x=>x.c.kind==='dso'),r)};
   const out=[],order=['star','planet','star','dso','star','planet','dso','star'];
   for(let i=0;out.length<count&&i<count*4;i++){
