@@ -76,10 +76,10 @@ test('monthly ranking and global navigation use the monthly vocabulary without c
   const index=fs.readFileSync(path.join(rootPath,'index.html'),'utf8');
   assert.match(index,/navWeekly:"월별문제"/);
   assert.match(index,/navWeekly:"Monthly"/);
-  /* monthly problems sit in the Olympiad section bar */
-  assert.match(index,/<a href="#\/olympiad"/);
+  /* monthly problems sit in the Olympiad section bar; the top menu keeps the Olympiad and the community routes */
+  assert.match(index,/\["#\/olympiad","olympiad",d\.navOly\]/);
   assert.match(index,/\["#\/monthly",UI\[lang\]\.navWeekly,/);
-  assert.match(index,/<a href="#\/community"/);
+  assert.match(index,/\["#\/community","community",d\.navComm\]/);
 });
 
 test('month-end rewards are explained on monthly lists and rankings without promising rewards for all-time or legacy weekly ranks',async()=>{

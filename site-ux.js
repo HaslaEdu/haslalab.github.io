@@ -3,7 +3,7 @@
    - search from anywhere (Ctrl+K, ⌘K or /): competitions, years, experiments, theory papers and the main pages, and
      the words handed on to the archive's full-text search of contest and textbook problems;
    - on a year's page, the experiments opened before on this device are marked "done", with a filter;
-   - on phones, the main menu moves to a bar at the bottom of the screen.
+   - on phones, a bar at the bottom of the screen holds Home, Practice, Learn, Olympiad and Me.
    index.html's render() calls HL_UX.afterRender(first, second) after every page it draws. */
 (() => {
   const L = () => (typeof lang === "string" && lang === "en") ? "en" : "ko";
@@ -150,7 +150,8 @@
   function searchButton() {
     const nav = document.getElementById("nav"); if (!nav) return;
     let b = document.getElementById("hlxSearch");
-    if (!b) { b = document.createElement("button"); b.id = "hlxSearch"; b.type = "button"; b.addEventListener("click", open); const th = document.getElementById("siteTheme"); if (th) th.before(b); else nav.after(b); }
+    /* first of the tools on the right of the header: search, language, account */
+    if (!b) { b = document.createElement("button"); b.id = "hlxSearch"; b.type = "button"; b.addEventListener("click", open); const tools = document.getElementById("hdTools"); if (tools) tools.prepend(b); else nav.after(b); }
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || "");
     b.setAttribute("aria-label", T().search);
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="t">${T().search}</span><span class="kb">${mac ? "⌘" : "Ctrl"} K</span>`;
@@ -162,7 +163,7 @@
   });
 
   /* ── phones: the main menu as a bar at the bottom ── */
-  const ICONS = { "#/": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/>', "#/olympiad": '<circle cx="12" cy="14.5" r="5"/><path d="M8.5 4l2.5 5.5M15.5 4L13 9.5M12 12.5v4"/>', "#/comps": '<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
+  const ICONS = { "#/learn/practice": '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "#/me": '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>', "#/": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/>', "#/olympiad": '<circle cx="12" cy="14.5" r="5"/><path d="M8.5 4l2.5 5.5M15.5 4L13 9.5M12 12.5v4"/>', "#/comps": '<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
     "#/learn": '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v4.5c3 2 7 2 10 0V10"/>', "#/monthly": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M9 3v4M15 3v4"/>',
     "#/workshop": '<path d="M14.5 5.5a3.5 3.5 0 0 0 4.4 4.4l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.6-8.6"/><path d="M6 6l3 3"/>',
     "#/community": '<path d="M4.5 5h15v10.5H10L5.5 19z"/>', "#/about": '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>' };
@@ -170,10 +171,13 @@
     const nav = document.getElementById("nav"); if (!nav) return;
     let bar = document.getElementById("hlxTabs");
     if (!bar) { bar = document.createElement("div"); bar.id = "hlxTabs"; bar.setAttribute("role", "navigation"); document.body.append(bar); }
-    bar.setAttribute("aria-label", nav.getAttribute("aria-label") || "menu");
-    bar.innerHTML = [...nav.querySelectorAll("a")].map(a => { const h = a.getAttribute("href");
-      return `<a href="${h}"${a.classList.contains("on") ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[h] || '<circle cx="12" cy="12" r="7"/>'}</svg><span>${esc(a.textContent.trim())}</span></a>`; }).join("");
-    /* the same six items as the top menu; search stays in the header as an icon */
+    /* five places: Home, Practice, Learn, Olympiad and Me (index.html's sitePhoneMenu); search stays in the header as an icon.
+       Without that list (an older cached page) the bar copies the top menu. */
+    const menu = window.HL_SITE_MENU, items = menu && Array.isArray(menu.items) ? menu.items
+      : [...nav.querySelectorAll("a")].map(a => ({ href: a.getAttribute("href"), label: a.textContent.trim(), on: a.classList.contains("on") }));
+    bar.setAttribute("aria-label", (menu && menu.label) || nav.getAttribute("aria-label") || "menu");
+    bar.innerHTML = items.map(({ href: h, label, on }) =>
+      `<a href="${esc(h)}"${on ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[h] || '<circle cx="12" cy="12" r="7"/>'}</svg><span>${esc(label)}</span></a>`).join("");
     const exam = /^#\/lab\b|\/(exam|review)(\/|$)/.test(location.hash);
     document.documentElement.classList.toggle("hlx-has-tabs", !exam);
   }

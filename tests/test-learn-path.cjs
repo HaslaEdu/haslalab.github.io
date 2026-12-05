@@ -107,46 +107,62 @@ test('the search page forwards only a valid topic and difficulty to the search f
   q=new URLSearchParams(src.split('?')[1]);assert.equal(q.get('subject'),null);assert.equal(q.get('stars'),null);
 });
 
-test('the top menu has six items: Home, Learn, Olympiad, Workshop, Community, About; the current one is marked',()=>{
+test('the top menu has five places (the logo is Home): Practice, Learn, Olympiad, Workshop, Community; the current one is marked',()=>{
   const a=app('#/');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
-    for(const [active,hash,on] of [['home','#/','#/'],['learn','#/learn/physics','#/learn'],['learn','#/learn/lab','#/learn'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['weekly','#/monthly','#/olympiad'],['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['community','#/community','#/community'],['about','#/about','#/about']]){
+    for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn'],['learn','#/learn/lab','#/learn'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
+      ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
+      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
-      assert.deepEqual(links(a.nav()),['#/','#/learn','#/olympiad','#/workshop','#/community','#/about'],hash);
-      assert.equal((a.nav().match(/class="on"/g)||[]).length,1,hash);
-      assert.match(a.nav(),new RegExp(`href="${on.replace(/\//g,'\\/')}" class="on"`),hash);
+      assert.deepEqual(links(a.nav()),['#/learn/practice','#/learn','#/olympiad','#/workshop','#/community'],hash);
+      assert.equal((a.nav().match(/class="on"/g)||[]).length,on?1:0,hash);
+      if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
+      /* the phone bar: Home, Practice, Learn, Olympiad, Me; one is current where the page belongs to one */
+      const phone=a.run('window.HL_SITE_MENU');
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/learn','#/olympiad','#/me'],hash);
+      const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
+      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:on&&on!=='#/workshop'&&on!=='#/community'?[on]:[],hash);
     }
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','연습','학습','대회','나']:['Home','Practice','Learn','Olympiad','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
-    assert.equal(a.run('UI[lang].navHome'),language==='ko'?'홈':'Home');
+    assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');
   }
-  /* the phone tab bar copies the top menu: the same six items, no extra button, an icon for each */
-  const ux=read('site-ux.js');assert.doesNotMatch(ux,/data-hlx="search"/);assert.match(ux,/nav\.querySelectorAll\("a"\)/);
+  /* About, HaslaEdu and the theme switch are in the footer; the header holds the logo, the menu and the tools */
+  const index=read('index.html'),header=index.slice(index.indexOf('<header>'),index.indexOf('</header>')),footer=index.slice(index.indexOf('<footer>'),index.indexOf('</footer>'));
+  assert.doesNotMatch(header,/eduLink|siteTheme|#\/about|BY MINGYUSONG/);
+  for(const id of ['footAbout','eduLink','siteTheme'])assert.match(footer,new RegExp(`id="${id}"`),id);
+  assert.match(header,/<a class="mark" href="#\/" id="siteHome">/);
+  assert.match(header,/<div class="hd-tools" id="hdTools">\s*<details class="lang lang-picker"/,'search goes first into the tools, the account after the language');
+  const ux=read('site-ux.js');assert.doesNotMatch(ux,/data-hlx="search"/);assert.match(ux,/window\.HL_SITE_MENU/);assert.match(ux,/tools\.prepend\(b\)/);
+  assert.match(read('arena.js'),/box\.className = "acct"; l\.after\(box\)/);
 });
 
-test('the Learn bar: today\'s problems, roadmap, courses, search, lab, in that order; old routes mark where they now live',()=>{
+test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mark where they now live; Practice has no bar',()=>{
   const a=app('#/');
   const bar=(section,hash)=>{a.context.location.hash=hash;return a.run(`sectionLinks(${JSON.stringify(section)}).map(([href,label,current])=>[href,current(${JSON.stringify(hash)})])`);};
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
-    const learn=bar('learn','#/learn/physics/search');
-    assert.deepEqual(Array.from(learn,([href])=>href),['#/learn/practice','#/learn/roadmap','#/learn/guide','#/learn/courses','#/learn/physics/search','#/learn/lab']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['오늘의 문제','로드맵','교재','강좌','문제 검색','실험실']:["Today's problems",'Roadmap','Guide','Courses','Search problems','Lab']);
+    const learn=bar('learn','#/learn/roadmap');
+    assert.deepEqual(Array.from(learn,([href])=>href),['#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['로드맵','강좌','교재','실험실']:['Roadmap','Courses','Guide','Lab']);
     assert.ok(Array.from(a.run('sectionLinks("learn").map(x=>x[3])')).every(line=>line&&line.length<90),'each item has one short line');
-    for(const [hash,on] of [['#/learn/physics/search','#/learn/physics/search'],['#/learn/practice','#/learn/practice'],['#/learn/physics','#/learn/roadmap'],['#/learn/roadmap','#/learn/roadmap'],['#/learn/courses','#/learn/courses'],
+    for(const [hash,on] of [['#/learn/physics','#/learn/roadmap'],['#/learn/roadmap','#/learn/roadmap'],['#/learn/courses','#/learn/courses'],['#/learn/guide/mechanics','#/learn/guide'],
       ['#/learn/lab','#/learn/lab'],['#/learn/concepts','#/learn/lab'],['#/learn/compute','#/learn/lab']])
       assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x).map(([h])=>h),[on],hash);
+    /* today's problems, problem search and the league ranking are Practice, which has no bar under the header */
+    for(const hash of ['#/learn/practice','#/learn/practice?item=ap1-q3','#/learn/physics/search','#/ranking'])assert.equal(a.run(`siteSection("learn",${JSON.stringify(hash)})`),null,hash);
     for(const hash of ['#/workshop/make','#/workshop/create'])assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x),[],'the makers left the Learn bar: '+hash);
     const ws=bar('workshop','#/workshop/storage');
-    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','문제 제작','그림 제작','전산물리 제작','작품 공유','보관함']:['Workshop home','Problems','Figures','Computational physics','Showcase','Storage']);
+    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage','#/learn/practice?mode=class']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','문제 제작','그림 제작','전산물리 제작','작품 공유','보관함','학급']:['Workshop home','Problems','Figures','Computational physics','Showcase','Storage','Classes']);
     assert.deepEqual(Array.from(ws).filter(([,x])=>x).map(([h])=>h),['#/workshop/storage']);
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }
   const oly=bar('olympiad','#/ipho/2019');
-  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/olympiad/schedule','#/monthly','#/hpho']);
-  assert.deepEqual(Array.from(bar('olympiad','#/lab')).filter(([,on])=>on),[],'exam mode is off the bar; #/lab still routes');
+  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/olympiad/schedule','#/monthly','#/hpho','#/lab']);
+  assert.deepEqual(Array.from(bar('olympiad','#/lab')).filter(([,on])=>on).map(([h])=>h),['#/lab'],'exam mode and AI grading are back on the bar');
   assert.deepEqual(Array.from(oly).filter(([,on])=>on).map(([h])=>h),['#/archive/contests']);
   for(const hash of ['#/comps','#/archive/books/phys','#/archive/schools/astro'])assert.deepEqual(Array.from(bar('olympiad',hash)).filter(([,on])=>on).map(([h])=>h),['#/archive/contests'],hash);
   assert.equal(a.run('sectionLinks(null).length'),0);

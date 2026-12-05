@@ -48,22 +48,12 @@ body.hl-site .archive-resources .btn{margin:0 6px 8px 0}
 body.hl-site .archive-resources figure{margin:20px 0;max-width:1024px}
 body.hl-site .archive-resources img{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--grid-bold);border-radius:5px}
 body.hl-site .archive-resources figcaption{margin-top:8px;font-size:12px;color:var(--graphite)}
-body.hl-site .mark em{
-  display:block;font-family:var(--mono);font-size:9px;font-weight:500;
-  letter-spacing:.1em;color:#6e778b;padding-left:1px;
-}
 body.hl-site #nav{margin-left:7px;gap:23px;align-items:center}
 body.hl-site #nav a{
   font-family:var(--sans);font-size:13px;letter-spacing:0;
   font-weight:500;padding:7px 0;border-bottom-width:2px;white-space:nowrap;
 }
 body.hl-site #nav a.on{color:#5c438f;border-color:#7059a4;font-weight:650}
-body.hl-site #siteTheme{
-  width:31px;height:31px;border:1px solid #d5dbe6;border-radius:6px;
-  padding:0;display:grid;place-items:center;flex:none;background:#fff;
-  color:#43516d;cursor:pointer;font:16px/1 var(--sans);
-}
-body.hl-site #siteTheme:hover{border-color:#8670b3;background:#f6f3fc}
 body.hl-site #acct{flex:none;margin-left:auto}
 /* HaslaEdu, the family site: a quiet link beside the logo */
 body.hl-site .hl-edu{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:-8px;padding:4px 9px;border:1px solid #d5dbe6;border-radius:999px;
@@ -213,12 +203,10 @@ html[data-theme="dark"] body.hl-site header{
 }
 html[data-theme="dark"] body.hl-site .mark{color:#e9ecf5}
 html[data-theme="dark"] body.hl-site :is(.about .wm,.cmrail .srv img){filter:none}
-html[data-theme="dark"] body.hl-site .mark em{color:#a8b2c8}
 /* Dark variants remove the exterior backing and brighten neutral lettering.
    Brand colours and the original source files stay intact. */
 html[data-theme="dark"] body.hl-site :is(.clogo,.subjs img){padding:0;border:0;background:transparent}
 html[data-theme="dark"] body.hl-site #nav a.on{color:#cfbdf2;border-color:#b09bdb}
-html[data-theme="dark"] body.hl-site #siteTheme,
 html[data-theme="dark"] body.hl-site header .lang,
 html[data-theme="dark"] body.hl-site #acct a{background:#2b2236;color:#ebe5f4;border-color:#51405e}
 html[data-theme="dark"] body.hl-site header .lang button:hover{background:#3a2c49;color:#ebe5f4}
@@ -373,7 +361,6 @@ html[data-theme="dark"] body.hl-site #view textarea{background:#141019;color:#eb
   body.hl-site #hlxSearch .kb{display:none}
 }
 @media(min-width:1101px) and (max-width:1300px){
-  body.hl-site .mark em{display:none}
   body.hl-site #hlxSearch{width:31px;height:31px;padding:0;justify-content:center;flex:none}
   body.hl-site #hlxSearch .t{display:none}
   body.hl-site #nav{gap:14px}
@@ -385,7 +372,6 @@ html[data-theme="dark"] body.hl-site #view textarea{background:#141019;color:#eb
   }
   body.hl-site .mark{grid-column:1;grid-row:1;justify-self:start}
   body.hl-site .hl-edu{grid-column:1;grid-row:1;justify-self:end;margin-left:0}
-  body.hl-site #siteTheme{grid-column:2;grid-row:1}
   body.hl-site #acct{grid-column:3;grid-row:1;margin-left:0}
   body.hl-site header .lang{grid-column:4;grid-row:1;margin-left:0}
   body.hl-site #nav{
@@ -407,8 +393,6 @@ html[data-theme="dark"] body.hl-site #view textarea{background:#141019;color:#eb
     font-size:20px;line-height:1.1;letter-spacing:-.05em;
   }
   body.hl-site .mark img{width:23px;height:23px;grid-column:1;grid-row:1/3;align-self:center}
-  body.hl-site .mark em{display:block;grid-column:2;grid-row:2;font-size:7.4px;letter-spacing:.08em;padding:0}
-  body.hl-site #siteTheme{width:28px;height:28px;font-size:15px}
   /* no room beside the logo on a phone: the link takes a short second line, under the buttons */
   body.hl-site .hl-edu{grid-column:1/-1;grid-row:2;justify-self:end;margin:-2px 0 6px;padding:3px 8px;font-size:11px}
   body.hl-site #acct a{gap:5px;padding:5px 6px;font-size:11px}
@@ -447,7 +431,6 @@ html[data-theme="dark"] body.hl-site #view textarea{background:#141019;color:#eb
   body.hl-site .hrow{grid-template-columns:minmax(94px,1fr) 26px auto 79px;column-gap:4px}
   body.hl-site .mark{font-size:18px;grid-template-columns:20px auto;column-gap:4px}
   body.hl-site .mark img{width:20px;height:20px}
-  body.hl-site .mark em{font-size:6.8px}
   body.hl-site header .lang{width:79px}
   body.hl-site header .lang button{padding-left:3px;padding-right:3px}
   body.hl-site #acct .acct-me>span:not(.cmav){max-width:38px}
@@ -642,7 +625,7 @@ html[data-theme="dark"] body.hl-site .hlx-cont .go{color:#16121d}
   body.hl-site .hrow{grid-template-columns:minmax(0,1fr) 31px 31px auto auto}
   body.hl-site #hlxSearch{grid-column:2;grid-row:1;width:31px;height:31px;padding:0;justify-content:center}
   body.hl-site #hlxSearch .t,body.hl-site #hlxSearch .kb{display:none}
-  body.hl-site #siteTheme{grid-column:3} body.hl-site #acct{grid-column:4} body.hl-site header .lang{grid-column:5}
+  body.hl-site #acct{grid-column:4} body.hl-site header .lang{grid-column:5}
 }
 /* phones keep the search icon in the header (the bottom bar holds the five menu items) */
 .hlx-dim{position:fixed;inset:0;z-index:200;background:rgba(18,24,33,.38);display:flex;justify-content:center;align-items:flex-start;padding:min(14vh,110px) 12px 12px}
@@ -1370,8 +1353,6 @@ html[data-theme="dark"] body.hl-site .oly-go{background:#7d63b8}html[data-theme=
 @media(max-width:720px){body.hl-site .oly-cards{grid-template-columns:1fr;gap:12px}}
 
 /* ═══════ contrast fixes measured in the 2026-12 audit (WCAG AA), in both themes ═══════ */
-/* the header's byline */
-body.hl-site .mark em{color:var(--muted)}
 /* NAVER: the white button with the green logo (NAVER's own login-button guide), so the label is dark on white */
 body.hl-site .oauth .naver{background:#fff;border-color:#03C75A;color:#1f1f1f}
 body.hl-site .oauth .naver svg path{fill:#03C75A}
@@ -1452,7 +1433,7 @@ html[lang="ko"] body.hl-site :is(.eyebrow,.person .role,.cred .cm,.tally dt,.rit
 /* 12 px is the smallest text: eyebrows, the phone tab bar and the section bar */
 body.hl-site .eyebrow{font-size:var(--t-xs)}
 /* 44 px targets in the header, the bars and the footer */
-body.hl-site :is(#hlxSearch,#siteTheme){min-width:var(--tap);min-height:var(--tap)}
+body.hl-site #hlxSearch{min-width:var(--tap);min-height:var(--tap)}
 body.hl-site #lang-trigger{min-height:var(--tap);display:inline-flex;align-items:center}
 body.hl-site #acct a{min-height:var(--tap);display:inline-flex;align-items:center}
 body.hl-site .section-nav a{min-height:var(--tap);display:inline-flex;align-items:center;font-size:var(--t-sm)}
@@ -1591,3 +1572,51 @@ body.hl-site #cmLearnRecord .ds-banner{margin:0}
 body.hl-site .pv-public .pv-levels{margin-top:var(--s4)}
 body.hl-site .pv-public .pv-badges{margin-top:var(--s4)}
 @media(max-width:760px){body.hl-site .pv-public .me-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ═══════ the header (design phase 5): the logo is Home, then five places, then search, language and account ═══════
+   One flex row on every width; below 1100 px the five places take a second row, and on a phone they move to the
+   bottom bar (site-ux.js). These rules come last so they replace the older grid placements above. */
+body.hl-site .hrow{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--s4);min-height:64px;height:auto;padding-top:var(--s2);padding-bottom:var(--s2)}
+body.hl-site .mark{display:inline-flex;align-items:center;gap:var(--s2);flex:none;min-height:var(--tap);grid-template-columns:none}
+body.hl-site .mark img{grid-column:auto;grid-row:auto}
+body.hl-site #nav{display:flex;flex:1;min-width:0;gap:var(--s1);margin:0;padding:0;border:0;justify-content:flex-start;width:auto}
+body.hl-site #nav a{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:var(--tap);padding:0 var(--s3);
+  font:500 var(--t-md)/1 var(--sans);color:var(--text);border:0;border-bottom:2px solid transparent;border-radius:0;letter-spacing:0;text-decoration:none}
+body.hl-site #nav a:hover{color:var(--accent)}
+body.hl-site #nav a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:650}
+html[data-theme="dark"] body.hl-site #nav a{color:var(--text)}
+html[data-theme="dark"] body.hl-site #nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+body.hl-site .hd-tools{display:flex;align-items:center;gap:var(--s2);flex:none;margin-left:auto}
+body.hl-site .hd-tools>*{grid-column:auto;grid-row:auto;margin:0}
+body.hl-site .hd-tools #hlxSearch{min-height:var(--tap);border-radius:999px}
+body.hl-site header .lang{width:auto;padding:0;border-radius:999px}
+body.hl-site #lang-trigger{gap:6px;min-width:var(--tap);padding:0 var(--s3);font:600 var(--t-sm)/1 var(--sans);letter-spacing:.02em}
+body.hl-site #lang-trigger::after{display:none}
+body.hl-site .hd-globe{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+body.hl-site .lang-options{right:0;left:auto}
+body.hl-site #acct a{border-radius:999px}
+body.hl-site #acct .acct-in{padding:0 var(--s4);background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+html[data-theme="dark"] body.hl-site #acct .acct-in{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media(max-width:1100px){
+  body.hl-site .hrow{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+  body.hl-site #nav{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);justify-content:space-between}
+  body.hl-site #nav a{flex:1}
+}
+@media(max-width:640px){
+  html.hlx-has-tabs body.hl-site #nav{display:none}
+  body.hl-site .hrow{padding-bottom:var(--s2);gap:var(--s2)}
+  body.hl-site .mark{font-size:20px}
+  body.hl-site .hd-tools{gap:var(--s1)}
+  body.hl-site #hlxSearch{width:var(--tap);padding:0;justify-content:center}
+  body.hl-site #hlxSearch :is(.t,.kb){display:none}
+  /* the account shows the picture alone; its name is the link's label */
+  body.hl-site #acct .acct-me>span:not(.cmav){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body.hl-site #acct .acct-me{padding:0;min-width:var(--tap);justify-content:center}
+  body.hl-site #acct .acct-in{padding:0 var(--s3);font-size:var(--t-sm)}
+}
+/* the footer: About, HaslaEdu, the policies and the dark-theme switch */
+body.hl-site footer .hl-edu{display:inline-flex;gap:4px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit}
+body.hl-site footer .hl-edu:hover{background:none;text-decoration:underline}
+body.hl-site .foot-theme{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--text);font:500 var(--t-sm)/1 var(--sans);cursor:pointer}
+body.hl-site .foot-theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+body.hl-site .foot-theme[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}

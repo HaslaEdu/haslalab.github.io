@@ -49,7 +49,9 @@ test('the measured failures are fixed: tier names, the NAVER button, the byline 
     assert.ok(css.includes(`.artier[data-tier="${tier}"]{--tier-c:var(--tier-${tier})}`),tier);
   assert.match(css,/\.oauth \.naver\{background:#fff;border-color:#03C75A;color:#1f1f1f\}/);
   assert.ok(ratio('#1f1f1f','#ffffff')>=4.5);
-  assert.match(css,/body\.hl-site \.mark em\{color:var\(--muted\)\}/);
+  /* the 9 px byline left the header (phase 5); the name stays in the footer line */
+  const index=read('index.html');
+  assert.doesNotMatch(index,/<em>BY MINGYUSONG<\/em>/);assert.match(index,/footL:"HaslaLab · MinGyuSong · HaslaEdu"/);
   assert.match(css,/\[data-site-route="community"\] \.cmrail\{background:var\(--cm-card\);color:var\(--cm-ink\)\}/);
   const league=read('league-view.js');
   assert.doesNotMatch(league,/color:var\(--lg\)/,'league badges keep the tier colour on the gem, not the words');

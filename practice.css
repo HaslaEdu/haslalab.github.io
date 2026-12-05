@@ -348,4 +348,10 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .clalinks{list-style:none;padding:0;margin:6px 0 16px}.clalinks li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
 
 /* a problem's own link: the problem is the first thing on a phone; stats, tabs and the note return once the learner leaves it */
-.focus-item :is(#stats,#tabs,#note){display:none}.focus-item.embedded main{padding-top:0}
+.focus-item :is(#stats,#tabbar,#note){display:none}.focus-item.embedded main{padding-top:0}
+/* the tab row: the practice tabs, then problem search (a page of the site) at its end; 44 px targets */
+.tabbar{display:flex;align-items:flex-end;gap:4px;border-bottom:2px solid var(--line);margin:0 0 16px}
+.tabbar .tabs{flex:1;min-width:0;border-bottom:0;margin:0}
+.tabs button{min-height:44px}
+.tabfind{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-bottom:-2px;border-bottom:2px solid transparent;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.tabfind:hover{border-bottom-color:var(--accent)}

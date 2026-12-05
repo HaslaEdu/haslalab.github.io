@@ -85,12 +85,12 @@ function app(hash){
   return{run:code=>vm.runInContext(code,context),context};
 }
 
-test('the Learn bar has 교재 / Guide between the roadmap and the courses, with a short line, marked on every guide page',()=>{
+test('the Learn bar has 교재 / Guide after the roadmap and the courses, with a short line, marked on every guide page',()=>{
   const a=app('#/learn/guide');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const links=Array.from(a.run('sectionLinks("learn")'));
-    assert.deepEqual(links.map(x=>x[0]),['#/learn/practice','#/learn/roadmap','#/learn/guide','#/learn/courses','#/learn/physics/search','#/learn/lab']);
+    assert.deepEqual(links.map(x=>x[0]),['#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
     assert.equal(links[2][1],language==='ko'?'교재':'Guide');assert.ok(links[2][3].length<90);assert.doesNotMatch(links[2][3],PLAIN);
     for(const h of ['#/learn/guide','#/learn/guide/mechanics/kinematics','#/learn/guide/mechanics/kinematics/constant-acceleration'])
       assert.deepEqual(links.filter(x=>x[2](h)).map(x=>x[0]),['#/learn/guide'],h);

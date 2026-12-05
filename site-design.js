@@ -53,8 +53,9 @@ const SITE_UPDATES = [
 
 function paintSiteTheme(){
   const dark=document.documentElement.dataset.theme==="dark",button=document.getElementById("siteTheme");
-  const label=lang==="ko"?(dark?"화이트 모드":"다크 모드"):(dark?"Light mode":"Dark mode");
-  button.setAttribute("aria-label",label);button.setAttribute("title",label);button.setAttribute("aria-pressed",String(dark));button.textContent=dark?"☀":"◐";
+  /* the footer's switch: its words name the dark theme and aria-pressed says whether it is on */
+  if(button){button.removeAttribute("aria-label");button.removeAttribute("title");button.setAttribute("aria-pressed",String(dark));
+    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span>'+(lang==="ko"?"다크 모드":"Dark mode")+'</span>';}
   document.querySelector('meta[name="theme-color"]').content=dark?"#111017":"#2E3945";
   const icon=document.getElementById("siteFavicon"),href="favicon-"+(dark?"dark":"light")+".svg?v=20261112-logo";
   if(icon&&icon.getAttribute("href")!==href)icon.setAttribute("href",href);
@@ -79,7 +80,7 @@ function applySiteAppearance(value){
   paintSiteTheme();return true;
 }
 function initSiteDesign(){
-  document.getElementById("siteTheme").onclick=()=>{
+  const themeButton=document.getElementById("siteTheme");if(themeButton)themeButton.onclick=()=>{
     const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
     applySiteAppearance({version:1,preference:theme,theme});
   };

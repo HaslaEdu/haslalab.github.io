@@ -47,3 +47,12 @@ test('search height bridge rejects other frames, origins and malformed heights; 
   send();assert.equal(frame.style.height,'902px');send({data:{type:'hl-problem-search-height',height:1e9}});assert.equal(frame.style.height,'30000px');
   a.context.location.hash='#/learn/physics';a.run('render()');assert.equal(a.nodes.has('learnSearchFrame'),false);
 });
+
+test('problem search lives under Practice: the tab row of the practice frame ends with it, and the top menu marks Practice there',()=>{
+  const fs=require('node:fs'),path=require('node:path'),read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+  assert.match(read('practice.html'),/<div class="tabbar" id="tabbar"><div class="tabs" id="tabs" role="tablist"><\/div><a class="tabfind" id="tabFind" href="\/#\/learn\/physics\/search" target="_top">찾기<\/a><\/div>/);
+  const js=read('practice.js');assert.match(js,/tabFind:'찾기'/);assert.match(js,/tabFind:'Search'/);
+  /* the tabs, in the order of the plan: today, by exam, review, sets, class, league, then the books and past papers */
+  assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['custom',tr\('tabCustom'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\],\['bank',tr\('tabBank'\)\],\['contest',tr\('tabContest'\)\]\]/);
+  const index=read('index.html');assert.match(index,/const PRACTICE_ROUTE=h=>\/\^#\\\/\(learn\\\/practice\|learn\\\/physics\\\/search\|ranking\)/);
+});

@@ -181,7 +181,7 @@ function arMath(el) {
 /* ── the account chip in the header, on every page ── */
 async function arChip() {
   let box = document.getElementById("acct");
-  if (!box) { const l = document.querySelector("header .lang"); if (!l) return; box = document.createElement("div"); box.id = "acct"; box.className = "acct"; l.before(box); }
+  if (!box) { const l = document.querySelector("header .lang"); if (!l) return; box = document.createElement("div"); box.id = "acct"; box.className = "acct"; l.after(box); }
   await cmLoadMe();
   const T = arT();
   box.innerHTML = cm.me

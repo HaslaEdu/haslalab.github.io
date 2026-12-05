@@ -20,5 +20,5 @@ test('the practice frame opens the problem first and brings the rest back on lea
   assert.match(js,/classList\.add\('focus-item'\)/);
   assert.match(js,/closest\('#app \.back,#tabs \[data-mode\]'\)\)unfocus\(\)/);
   assert.match(js,/openItem\(item\)\.then\(ok=>\{if\(!ok\)unfocus\(\);\},unfocus\)/,'an unknown problem brings the tabs back');
-  assert.match(css,/\.focus-item :is\(#stats,#tabs,#note\)\{display:none\}/);
+  assert.match(css,/\.focus-item :is\(#stats,#tabbar,#note\)\{display:none\}/,"the stats, the tab row (with its search link) and the note step aside");
 });
