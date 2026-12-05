@@ -1,0 +1,573 @@
+{
+ "track": "apce",
+ "items": [
+  {
+   "id": "apce-u8-001",
+   "syl": "u8",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "num",
+   "q": "A charge $q_1=+3.0\\ \\mu\\text{C}$ sits at $x=0$ and $q_2=-5.0\\ \\mu\\text{C}$ at $x=0.40$ m. What is the magnitude of the force between them? Answer in N.",
+   "answer": {
+    "value": 0.843,
+    "tol": 0.02,
+    "unit": "N"
+   },
+   "hints": [
+    "Coulomb's law: $F=k|q_1q_2|/r^2$ with $k=8.99\\times10^9\\ \\text{N m}^2/\\text{C}^2$.",
+    "Here $r=0.40$ m, so $r^2=0.16\\ \\text{m}^2$."
+   ],
+   "sol": "$F=k|q_1q_2|/r^2=(8.99\\times10^9)(3.0\\times10^{-6})(5.0\\times10^{-6})/0.16\\approx0.843$ N (attractive).",
+   "check": "k*3e-6*5e-6/0.16"
+  },
+  {
+   "id": "apce-u8-002",
+   "syl": "u8",
+   "unit": "em/electrostatics",
+   "step": 7,
+   "type": "num",
+   "q": "A thin rod of length $L=0.50$ m carries total charge $Q=4.0$ nC spread uniformly. Find the field magnitude at a point on the rod's axis $d=0.25$ m beyond one end. Answer in N/C.",
+   "answer": {
+    "value": 191.8,
+    "tol": 0.02,
+    "unit": "N/C"
+   },
+   "hints": [
+    "Cut the rod into pieces $dq=(Q/L)\\,dx$ and add their fields: they all point the same way on the axis.",
+    "$E=\\int_d^{d+L}\\frac{k(Q/L)\\,dx}{x^2}$.",
+    "The integral gives $E=\\frac{kQ}{d(d+L)}$."
+   ],
+   "sol": "$E=\\frac{kQ}{L}\\int_d^{d+L}\\frac{dx}{x^2}=\\frac{kQ}{d(d+L)}=\\frac{(8.99\\times10^9)(4.0\\times10^{-9})}{(0.25)(0.75)}\\approx192$ N/C.",
+   "check": "k*4e-9/(0.25*0.75)"
+  },
+  {
+   "id": "apce-u8-003",
+   "syl": "u8",
+   "unit": "em/electrostatics",
+   "step": 7,
+   "type": "num",
+   "q": "A solid insulating sphere of radius $R=0.10$ m carries $Q=2.0\\ \\mu\\text{C}$ spread uniformly through its volume. What is the field magnitude at $r=0.050$ m from the center? Answer in N/C.",
+   "answer": {
+    "value": 899000.0,
+    "tol": 0.02,
+    "unit": "N/C"
+   },
+   "hints": [
+    "Use Gauss's law with a sphere of radius $r<R$.",
+    "The enclosed charge is $Q(r/R)^3$.",
+    "So $E=kQr/R^3$."
+   ],
+   "sol": "Gauss: $E\\cdot4\\pi r^2=Q(r/R)^3/\\varepsilon_0$, so $E=kQr/R^3=(8.99\\times10^9)(2.0\\times10^{-6})(0.050)/(0.10)^3\\approx8.99\\times10^5$ N/C.",
+   "check": "k*2e-6*0.05/0.1**3"
+  },
+  {
+   "id": "apce-u8-004",
+   "syl": "u8",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "num",
+   "q": "A very long straight line carries charge $\\lambda=5.0$ nC/m. Find the field magnitude $0.20$ m from the line. Answer in N/C.",
+   "answer": {
+    "value": 449.5,
+    "tol": 0.02,
+    "unit": "N/C"
+   },
+   "hints": [
+    "Take a coaxial cylinder as the Gaussian surface.",
+    "$E\\cdot2\\pi rL=\\lambda L/\\varepsilon_0$, so $E=2k\\lambda/r$."
+   ],
+   "sol": "$E=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}=\\frac{2k\\lambda}{r}=\\frac{2(8.99\\times10^9)(5.0\\times10^{-9})}{0.20}\\approx450$ N/C.",
+   "check": "2*k*5e-9/0.2"
+  },
+  {
+   "id": "apce-u8-005",
+   "syl": "u8",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "mc",
+   "q": "A thin spherical shell of radius $R$ carries charge $Q$ spread uniformly. A point charge $q$ is placed at the shell's center. What is the field magnitude at distance $r<R$ from the center?",
+   "choices": [
+    "$\\dfrac{kq}{r^2}$",
+    "$\\dfrac{k(Q+q)}{r^2}$",
+    "$0$",
+    "$\\dfrac{kQ}{R^2}$"
+   ],
+   "answer": 0,
+   "hints": [
+    "Draw a Gaussian sphere of radius $r<R$. Which charges are inside it?",
+    "The shell's charge lies outside the Gaussian surface."
+   ],
+   "sol": "Only $q$ is inside a Gaussian sphere of radius $r<R$, and the shell by itself makes no field inside. So $E=kq/r^2$."
+  },
+  {
+   "id": "apce-u9-001",
+   "syl": "u9",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "num",
+   "q": "Charges of $+2.0$ nC, $+2.0$ nC, $-2.0$ nC and $+2.0$ nC sit at the corners of a square of side $0.20$ m. What is the electric potential at the center (zero at infinity)? Answer in V.",
+   "answer": {
+    "value": 254.3,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "Potential is a scalar: add $kq/r$ for each charge, with signs.",
+    "Each corner is $a/\\sqrt2$ from the center."
+   ],
+   "sol": "Each corner is $r=0.20/\\sqrt2=0.1414$ m away. $V=k(2+2-2+2)\\times10^{-9}/r=(8.99\\times10^9)(4.0\\times10^{-9})/0.1414\\approx254$ V.",
+   "check": "k*4e-9/(0.2/sqrt(2))"
+  },
+  {
+   "id": "apce-u9-002",
+   "syl": "u9",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "num",
+   "q": "How much work must an external agent do to bring a $1.0\\ \\mu\\text{C}$ charge slowly from infinity to a point $0.30$ m from a fixed $6.0\\ \\mu\\text{C}$ charge? Answer in J.",
+   "answer": {
+    "value": 0.1798,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "The work equals the change in potential energy, $W=qV$.",
+    "$V=kQ/r$ at the final point."
+   ],
+   "sol": "$W=qkQ/r=(1.0\\times10^{-6})(8.99\\times10^9)(6.0\\times10^{-6})/0.30\\approx0.180$ J.",
+   "check": "1e-6*k*6e-6/0.3"
+  },
+  {
+   "id": "apce-u9-003",
+   "syl": "u9",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "num",
+   "q": "In a region the potential is $V(x)=3x^2-2x$ (volts, $x$ in metres). What is the $x$-component of the electric field at $x=2.0$ m? Answer in V/m (with its sign).",
+   "answer": {
+    "value": -10,
+    "tol": 0.02,
+    "unit": "V/m"
+   },
+   "hints": [
+    "$E_x=-\\dfrac{dV}{dx}$.",
+    "$\\dfrac{dV}{dx}=6x-2$."
+   ],
+   "sol": "$E_x=-(6x-2)=-(12-2)=-10$ V/m: the field points in the $-x$ direction.",
+   "check": "-(6*2-2)"
+  },
+  {
+   "id": "apce-u9-004",
+   "syl": "u9",
+   "unit": "em/electrostatics",
+   "step": 6,
+   "type": "num",
+   "q": "A proton starts from rest and is accelerated through a potential difference of 500 V. What is its final speed? Answer in m/s.",
+   "answer": {
+    "value": 309500.0,
+    "tol": 0.02,
+    "unit": "m/s"
+   },
+   "hints": [
+    "Energy: $qV=\\tfrac12 mv^2$.",
+    "Use $m_p=1.673\\times10^{-27}$ kg and $e=1.602\\times10^{-19}$ C."
+   ],
+   "sol": "$v=\\sqrt{2eV/m_p}=\\sqrt{2(1.602\\times10^{-19})(500)/(1.673\\times10^{-27})}\\approx3.09\\times10^5$ m/s.",
+   "check": "sqrt(2*qe*500/mp)"
+  },
+  {
+   "id": "apce-u9-005",
+   "syl": "u9",
+   "unit": "em/electrostatics",
+   "step": 7,
+   "type": "num",
+   "q": "Three charges of $+1.0\\ \\mu\\text{C}$ each are placed at the corners of an equilateral triangle of side $0.10$ m. What is the electric potential energy of the arrangement? Answer in J.",
+   "answer": {
+    "value": 0.2697,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "Add $kq_iq_j/r_{ij}$ over each pair once.",
+    "There are three pairs, all at the same distance."
+   ],
+   "sol": "$U=3kq^2/a=3(8.99\\times10^9)(1.0\\times10^{-6})^2/0.10\\approx0.270$ J.",
+   "check": "3*k*1e-12/0.1"
+  },
+  {
+   "id": "apce-u10-001",
+   "syl": "u10",
+   "unit": "em/capacitors",
+   "step": 6,
+   "type": "num",
+   "q": "Two parallel plates of area $0.020\\ \\text{m}^2$ are $1.0$ mm apart in vacuum. What is the capacitance? Answer in pF.",
+   "answer": {
+    "value": 177.1,
+    "tol": 0.02,
+    "unit": "pF"
+   },
+   "hints": [
+    "$C=\\varepsilon_0A/d$.",
+    "Convert: $1\\ \\text{pF}=10^{-12}$ F."
+   ],
+   "sol": "$C=(8.854\\times10^{-12})(0.020)/(1.0\\times10^{-3})=1.77\\times10^{-10}$ F $\\approx177$ pF.",
+   "check": "e0*0.02/1e-3/1e-12"
+  },
+  {
+   "id": "apce-u10-002",
+   "syl": "u10",
+   "unit": "em/capacitors",
+   "step": 7,
+   "type": "num",
+   "q": "The capacitor of the previous kind ($A=0.020\\ \\text{m}^2$, $d=1.0$ mm) stays connected to a 12 V battery while a slab of dielectric constant $\\kappa=3.0$ is slid in to fill the gap. What is the charge on a plate afterwards? Answer in nC.",
+   "answer": {
+    "value": 6.375,
+    "tol": 0.02,
+    "unit": "nC"
+   },
+   "hints": [
+    "With the battery connected, $V$ stays 12 V.",
+    "The capacitance becomes $\\kappa\\varepsilon_0A/d$."
+   ],
+   "sol": "$C=\\kappa\\varepsilon_0A/d=3(177.1\\ \\text{pF})=531$ pF, so $Q=CV=531\\times10^{-12}\\times12\\approx6.38$ nC.",
+   "check": "3*e0*0.02/1e-3*12/1e-9"
+  },
+  {
+   "id": "apce-u10-003",
+   "syl": "u10",
+   "unit": "em/capacitors",
+   "step": 6,
+   "type": "num",
+   "q": "A $4.0\\ \\mu\\text{F}$ and a $6.0\\ \\mu\\text{F}$ capacitor, both uncharged, are connected in series across a 10 V battery. What is the voltage across the $4.0\\ \\mu\\text{F}$ capacitor? Answer in V.",
+   "answer": {
+    "value": 6,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "In series both capacitors carry the same charge.",
+    "$C_{eq}=\\frac{4\\cdot6}{4+6}=2.4\\ \\mu\\text{F}$."
+   ],
+   "sol": "$Q=C_{eq}V=2.4\\ \\mu\\text{F}\\times10\\ \\text{V}=24\\ \\mu\\text{C}$, so $V_4=Q/C=24/4=6.0$ V.",
+   "check": "(4*6/10)*10/4"
+  },
+  {
+   "id": "apce-u10-004",
+   "syl": "u10",
+   "unit": "em/capacitors",
+   "step": 8,
+   "type": "num",
+   "q": "A spherical capacitor has an inner conducting sphere of radius $a=0.10$ m and a concentric outer shell of radius $b=0.20$ m. What is its capacitance? Answer in pF.",
+   "answer": {
+    "value": 22.25,
+    "tol": 0.02,
+    "unit": "pF"
+   },
+   "hints": [
+    "Put $+Q$ on the inner sphere and find $V(a)-V(b)$ from the field between them.",
+    "$\\Delta V=kQ\\left(\\frac1a-\\frac1b\\right)$."
+   ],
+   "sol": "$C=\\frac{Q}{\\Delta V}=\\frac{1}{k(1/a-1/b)}=\\frac{ab}{k(b-a)}=\\frac{0.020}{(8.99\\times10^9)(0.10)}\\approx2.22\\times10^{-11}$ F $=22$ pF.",
+   "check": "0.1*0.2/(k*0.1)/1e-12"
+  },
+  {
+   "id": "apce-u10-005",
+   "syl": "u10",
+   "unit": "em/capacitors",
+   "step": 6,
+   "type": "num",
+   "q": "How much energy is stored in a $50\\ \\mu\\text{F}$ capacitor charged to 200 V? Answer in J.",
+   "answer": {
+    "value": 1.0,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "$U=\\tfrac12CV^2$."
+   ],
+   "sol": "$U=\\tfrac12(50\\times10^{-6})(200)^2=1.0$ J.",
+   "check": "0.5*50e-6*200**2"
+  },
+  {
+   "id": "apce-u11-001",
+   "syl": "u11",
+   "unit": "em/dc_circuits",
+   "step": 7,
+   "type": "num",
+   "q": "An uncharged $500\\ \\mu\\text{F}$ capacitor is connected through a $2.0\\ \\text{k}\\Omega$ resistor to a 9.0 V battery at $t=0$. What is the capacitor's voltage at $t=2.0$ s? Answer in V.",
+   "answer": {
+    "value": 7.782,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "The time constant is $\\tau=RC$.",
+    "$V_C(t)=\\mathcal{E}(1-e^{-t/\\tau})$."
+   ],
+   "sol": "$\\tau=RC=(2000)(5.0\\times10^{-4})=1.0$ s. $V_C=9.0(1-e^{-2})\\approx7.78$ V.",
+   "check": "9*(1-exp(-2))"
+  },
+  {
+   "id": "apce-u11-002",
+   "syl": "u11",
+   "unit": "em/dc_circuits",
+   "step": 7,
+   "type": "num",
+   "q": "A $100\\ \\mu\\text{F}$ capacitor charged to 20 V discharges through a $50\\ \\text{k}\\Omega$ resistor. How long until its voltage is 5.0 V? Answer in s.",
+   "answer": {
+    "value": 6.931,
+    "tol": 0.02,
+    "unit": "s"
+   },
+   "hints": [
+    "$V(t)=V_0e^{-t/RC}$.",
+    "Solve $e^{-t/\\tau}=1/4$."
+   ],
+   "sol": "$\\tau=RC=5.0$ s, and $t=\\tau\\ln(20/5)=5.0\\ln4\\approx6.93$ s.",
+   "check": "5*log(4)"
+  },
+  {
+   "id": "apce-u11-003",
+   "syl": "u11",
+   "unit": "em/dc_circuits",
+   "step": 6,
+   "type": "num",
+   "q": "A battery of emf 12 V and internal resistance $0.50\\ \\Omega$ drives a $5.5\\ \\Omega$ load. What is the terminal voltage? Answer in V.",
+   "answer": {
+    "value": 11.0,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "$I=\\mathcal{E}/(R+r)$.",
+    "Terminal voltage is $\\mathcal{E}-Ir$, or $IR$."
+   ],
+   "sol": "$I=12/6.0=2.0$ A, so $V=IR=2.0\\times5.5=11.0$ V.",
+   "check": "12*5.5/6"
+  },
+  {
+   "id": "apce-u11-004",
+   "syl": "u11",
+   "unit": "em/dc_circuits",
+   "step": 6,
+   "type": "num",
+   "q": "A $6.0\\ \\Omega$ and a $3.0\\ \\Omega$ resistor in parallel are connected in series with a $4.0\\ \\Omega$ resistor across an 18 V source. What current flows in the $3.0\\ \\Omega$ resistor? Answer in A.",
+   "answer": {
+    "value": 2.0,
+    "tol": 0.02,
+    "unit": "A"
+   },
+   "hints": [
+    "The parallel pair is $2.0\\ \\Omega$.",
+    "Total current $=18/6=3.0$ A; it divides inversely with resistance."
+   ],
+   "sol": "$R=2.0+4.0=6.0\\ \\Omega$, $I=3.0$ A. The $3\\ \\Omega$ branch takes $\\frac{6}{6+3}$ of it: $2.0$ A.",
+   "check": "18/6*6/9"
+  },
+  {
+   "id": "apce-u11-005",
+   "syl": "u11",
+   "unit": "em/dc_circuits",
+   "step": 6,
+   "type": "num",
+   "q": "A copper wire ($\\rho=1.7\\times10^{-8}\\ \\Omega\\,\\text{m}$) is 10 m long with a diameter of 1.0 mm. What is its resistance? Answer in $\\Omega$.",
+   "answer": {
+    "value": 0.2165,
+    "tol": 0.02,
+    "unit": "Ω"
+   },
+   "hints": [
+    "$R=\\rho L/A$.",
+    "$A=\\pi d^2/4$."
+   ],
+   "sol": "$A=\\pi(1.0\\times10^{-3})^2/4=7.85\\times10^{-7}\\ \\text{m}^2$, $R=(1.7\\times10^{-8})(10)/A\\approx0.22\\ \\Omega$.",
+   "check": "1.7e-8*10/(pi*1e-6/4)"
+  },
+  {
+   "id": "apce-u12-001",
+   "syl": "u12",
+   "unit": "em/magnetic_field",
+   "step": 6,
+   "type": "num",
+   "q": "A long straight wire carries 15 A. What is the magnetic field $3.0$ cm from it? Answer in $\\mu$T.",
+   "answer": {
+    "value": 100,
+    "tol": 0.02,
+    "unit": "μT"
+   },
+   "hints": [
+    "Ampère's law: $B=\\mu_0I/(2\\pi r)$."
+   ],
+   "sol": "$B=\\frac{(4\\pi\\times10^{-7})(15)}{2\\pi(0.030)}=1.0\\times10^{-4}$ T $=100\\ \\mu$T.",
+   "check": "mu0*15/(2*pi*0.03)/1e-6"
+  },
+  {
+   "id": "apce-u12-002",
+   "syl": "u12",
+   "unit": "em/lorentz",
+   "step": 6,
+   "type": "num",
+   "q": "An electron moves at $2.0\\times10^6$ m/s perpendicular to a uniform field of $0.010$ T. What is the radius of its circle? Answer in mm.",
+   "answer": {
+    "value": 1.137,
+    "tol": 0.02,
+    "unit": "mm"
+   },
+   "hints": [
+    "The magnetic force supplies the centripetal force: $evB=mv^2/r$."
+   ],
+   "sol": "$r=\\frac{m_ev}{eB}=\\frac{(9.109\\times10^{-31})(2.0\\times10^6)}{(1.602\\times10^{-19})(0.010)}\\approx1.14\\times10^{-3}$ m.",
+   "check": "me*2e6/(qe*0.01)/1e-3"
+  },
+  {
+   "id": "apce-u12-003",
+   "syl": "u12",
+   "unit": "em/magnetic_field",
+   "step": 6,
+   "type": "num",
+   "q": "A long solenoid has 2000 turns per metre and carries 3.0 A. What is the field inside? Answer in mT.",
+   "answer": {
+    "value": 7.54,
+    "tol": 0.02,
+    "unit": "mT"
+   },
+   "hints": [
+    "$B=\\mu_0nI$ inside an ideal solenoid."
+   ],
+   "sol": "$B=(4\\pi\\times10^{-7})(2000)(3.0)\\approx7.54\\times10^{-3}$ T.",
+   "check": "mu0*2000*3/1e-3"
+  },
+  {
+   "id": "apce-u12-004",
+   "syl": "u12",
+   "unit": "em/magnetic_field",
+   "step": 7,
+   "type": "num",
+   "q": "Two long parallel wires $5.0$ cm apart carry 10 A and 20 A in the same direction. What force acts on a 1.0 m length of either wire? Answer in N.",
+   "answer": {
+    "value": 0.0008,
+    "tol": 0.02,
+    "unit": "N"
+   },
+   "hints": [
+    "One wire's field at the other is $\\mu_0I_1/(2\\pi d)$.",
+    "The force on length $L$ is $I_2LB$."
+   ],
+   "sol": "$F=\\frac{\\mu_0I_1I_2L}{2\\pi d}=\\frac{(4\\pi\\times10^{-7})(10)(20)(1.0)}{2\\pi(0.050)}=8.0\\times10^{-4}$ N (attractive).",
+   "check": "mu0*10*20*1/(2*pi*0.05)"
+  },
+  {
+   "id": "apce-u12-005",
+   "syl": "u12",
+   "unit": "em/magnetic_field",
+   "step": 7,
+   "type": "num",
+   "q": "A circular loop of radius $0.10$ m carries 5.0 A. Use the Biot–Savart law to find the field at its center. Answer in $\\mu$T.",
+   "answer": {
+    "value": 31.42,
+    "tol": 0.02,
+    "unit": "μT"
+   },
+   "hints": [
+    "Every element $d\\vec l$ is perpendicular to the line to the center, at distance $R$.",
+    "$B=\\frac{\\mu_0I}{4\\pi R^2}\\oint dl=\\frac{\\mu_0I}{2R}$."
+   ],
+   "sol": "$B=\\frac{\\mu_0I}{2R}=\\frac{(4\\pi\\times10^{-7})(5.0)}{0.20}\\approx3.14\\times10^{-5}$ T.",
+   "check": "mu0*5/(2*0.1)/1e-6"
+  },
+  {
+   "id": "apce-u13-001",
+   "syl": "u13",
+   "unit": "em/induction",
+   "step": 7,
+   "type": "num",
+   "q": "A conducting rod $0.50$ m long slides at a constant $4.0$ m/s along frictionless rails joined by a $2.0\\ \\Omega$ resistor, in a uniform field $B=0.20$ T perpendicular to the rails. What force must pull the rod? Answer in N.",
+   "answer": {
+    "value": 0.02,
+    "tol": 0.02,
+    "unit": "N"
+   },
+   "hints": [
+    "emf $=BLv$, current $=BLv/R$.",
+    "The magnetic force on the rod is $ILB$, and at constant speed the pull equals it."
+   ],
+   "sol": "$\\mathcal{E}=BLv=0.40$ V, $I=0.20$ A, $F=ILB=0.20\\times0.50\\times0.20=0.020$ N.",
+   "check": "0.2**2*0.5**2*4/2"
+  },
+  {
+   "id": "apce-u13-002",
+   "syl": "u13",
+   "unit": "em/induction",
+   "step": 6,
+   "type": "num",
+   "q": "A 200-turn coil of area $0.010\\ \\text{m}^2$ lies perpendicular to a field that falls uniformly from 0.50 T to zero in 0.10 s. What is the average emf? Answer in V.",
+   "answer": {
+    "value": 10,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "Faraday: $\\mathcal{E}=N\\,\\Delta\\Phi/\\Delta t$."
+   ],
+   "sol": "$\\mathcal{E}=200\\times(0.50\\times0.010)/0.10=10$ V.",
+   "check": "200*0.5*0.01/0.1"
+  },
+  {
+   "id": "apce-u13-003",
+   "syl": "u13",
+   "unit": "em/induction",
+   "step": 7,
+   "type": "num",
+   "q": "A 0.20 H inductor and a $10\\ \\Omega$ resistor are connected in series to a 5.0 V battery at $t=0$. What is the current at $t=20$ ms? Answer in A.",
+   "answer": {
+    "value": 0.3161,
+    "tol": 0.02,
+    "unit": "A"
+   },
+   "hints": [
+    "$\\tau=L/R$.",
+    "$I(t)=\\frac{\\mathcal{E}}{R}(1-e^{-t/\\tau})$."
+   ],
+   "sol": "$\\tau=0.20/10=0.020$ s, so $I=0.50(1-e^{-1})\\approx0.316$ A.",
+   "check": "0.5*(1-exp(-1))"
+  },
+  {
+   "id": "apce-u13-004",
+   "syl": "u13",
+   "unit": "em/induction",
+   "step": 6,
+   "type": "num",
+   "q": "How much energy is stored in a 0.50 H inductor carrying 4.0 A? Answer in J.",
+   "answer": {
+    "value": 4.0,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "$U=\\tfrac12LI^2$."
+   ],
+   "sol": "$U=\\tfrac12(0.50)(4.0)^2=4.0$ J.",
+   "check": "0.5*0.5*16"
+  },
+  {
+   "id": "apce-u13-005",
+   "syl": "u13",
+   "unit": "em/induction",
+   "step": 6,
+   "type": "mc",
+   "q": "A bar magnet, north pole down, falls through a horizontal copper ring. Seen from above, what is the current in the ring while the magnet approaches (before it reaches the ring)?",
+   "choices": [
+    "Counterclockwise",
+    "Clockwise",
+    "No current until the magnet is inside the ring",
+    "It alternates many times"
+   ],
+   "answer": 0,
+   "hints": [
+    "The downward flux through the ring is growing. The induced current opposes that change.",
+    "The induced field must point up through the ring; use the right-hand rule."
+   ],
+   "sol": "The north pole approaching from above increases the downward flux. Lenz's law: the induced field points up, which needs a counterclockwise current seen from above."
+  }
+ ]
+}

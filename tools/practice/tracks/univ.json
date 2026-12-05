@@ -1,0 +1,551 @@
+{
+ "track": "univ",
+ "items": [
+  {
+   "id": "univ-u1-001",
+   "syl": "u1",
+   "unit": "mechanics/rigid_body",
+   "step": 5,
+   "type": "num",
+   "q": "A thin uniform rod has mass 2.0 kg and length 1.5 m. Integrate to find its moment of inertia about an axis through one end, perpendicular to the rod. Answer in kg m².",
+   "answer": {
+    "value": 1.5,
+    "tol": 0.02,
+    "unit": "kg m²"
+   },
+   "hints": [
+    "$I=\\int_0^L x^2\\,\\lambda\\,dx$ with $\\lambda=M/L$."
+   ],
+   "sol": "$I=\\frac{M}{L}\\cdot\\frac{L^3}{3}=\\frac13ML^2=\\frac13(2.0)(1.5)^2=1.5\\ \\text{kg m}^2$.",
+   "check": "2*1.5**2/3"
+  },
+  {
+   "id": "univ-u1-002",
+   "syl": "u1",
+   "unit": "mechanics/gravitation",
+   "step": 6,
+   "type": "num",
+   "q": "Mars orbits the Sun with a semi-major axis of 1.524 AU. What is its orbital period? Answer in years.",
+   "answer": {
+    "value": 1.881,
+    "tol": 0.02,
+    "unit": "yr"
+   },
+   "hints": [
+    "Kepler's third law in AU and years: $T^2=a^3$."
+   ],
+   "sol": "$T=1.524^{3/2}\\approx1.88$ yr.",
+   "check": "1.524**1.5"
+  },
+  {
+   "id": "univ-u1-003",
+   "syl": "u1",
+   "unit": "mechanics/noninertial",
+   "step": 7,
+   "type": "num",
+   "q": "A Foucault pendulum swings at latitude $45^\\circ$ N. Taking Earth's rotation period as 24 h, how long does its plane of swing take to turn through a full circle? Answer in h.",
+   "answer": {
+    "value": 33.94,
+    "tol": 0.02,
+    "unit": "h"
+   },
+   "hints": [
+    "The precession rate is $\\Omega\\sin\\lambda$."
+   ],
+   "sol": "$T=\\frac{24\\ \\text{h}}{\\sin45^\\circ}\\approx33.9$ h.",
+   "check": "24/sin(radians(45))"
+  },
+  {
+   "id": "univ-u1-004",
+   "syl": "u1",
+   "unit": "mechanics/momentum",
+   "step": 6,
+   "type": "num",
+   "q": "A rocket in free space ejects gas at 2.0 km/s relative to itself. What ratio of initial to final mass gives a speed change of 3.0 km/s?",
+   "answer": {
+    "value": 4.482,
+    "tol": 0.02,
+    "unit": ""
+   },
+   "hints": [
+    "Tsiolkovsky: $\\Delta v=u\\ln(m_0/m_f)$."
+   ],
+   "sol": "$m_0/m_f=e^{3.0/2.0}=e^{1.5}\\approx4.48$.",
+   "check": "exp(1.5)"
+  },
+  {
+   "id": "univ-u1-005",
+   "syl": "u1",
+   "unit": "mechanics/noninertial",
+   "step": 8,
+   "type": "num",
+   "q": "A bead slides without friction on a vertical circular hoop of radius 0.20 m that spins about its vertical diameter at 10 rad/s ($g=9.8\\ \\text{m/s}^2$). At what angle from the bottom is the bead in stable equilibrium (off the axis)? Answer in degrees.",
+   "answer": {
+    "value": 60.66,
+    "tol": 0.02,
+    "unit": "°"
+   },
+   "hints": [
+    "In the rotating frame, balance gravity, the normal force and the centrifugal force $m\\omega^2R\\sin\\theta$.",
+    "Off-axis equilibrium: $\\cos\\theta=g/(\\omega^2R)$, which needs $\\omega^2R>g$."
+   ],
+   "sol": "$\\cos\\theta=\\frac{9.8}{100\\times0.20}=0.49$, so $\\theta\\approx60.7^\\circ$ from the bottom.",
+   "check": "degrees(acos(9.8/(100*0.2)))"
+  },
+  {
+   "id": "univ-u2-001",
+   "syl": "u2",
+   "unit": "waves/shm",
+   "step": 6,
+   "type": "num",
+   "q": "A 1.0 kg mass on a spring of stiffness 100 N/m has a damping force $-bv$ with $b=2.0$ kg/s. What is the angular frequency of its damped oscillation? Answer in rad/s.",
+   "answer": {
+    "value": 9.95,
+    "tol": 0.02,
+    "unit": "rad/s"
+   },
+   "hints": [
+    "$m\\ddot x+b\\dot x+kx=0$ gives $\\omega_d=\\sqrt{\\omega_0^2-(b/2m)^2}$."
+   ],
+   "sol": "$\\omega_0^2=100$, $(b/2m)^2=1$, so $\\omega_d=\\sqrt{99}\\approx9.95$ rad/s.",
+   "check": "sqrt(100-1)"
+  },
+  {
+   "id": "univ-u2-002",
+   "syl": "u2",
+   "unit": "waves/wave_motion",
+   "step": 5,
+   "type": "num",
+   "q": "A string 0.50 m long with linear density 0.010 kg/m is held at both ends under 100 N tension. What is its fundamental frequency? Answer in Hz.",
+   "answer": {
+    "value": 100,
+    "tol": 0.02,
+    "unit": "Hz"
+   },
+   "hints": [
+    "$v=\\sqrt{T/\\mu}$.",
+    "The fundamental has $\\lambda=2L$."
+   ],
+   "sol": "$v=\\sqrt{100/0.010}=100$ m/s, $f=v/2L=100$ Hz.",
+   "check": "sqrt(100/0.01)/(2*0.5)"
+  },
+  {
+   "id": "univ-u2-003",
+   "syl": "u2",
+   "unit": "waves/wave_motion",
+   "step": 7,
+   "type": "num",
+   "q": "Deep-water waves obey $\\omega^2=gk$. What is the group velocity of waves of wavelength 10 m ($g=9.8\\ \\text{m/s}^2$)? Answer in m/s.",
+   "answer": {
+    "value": 1.975,
+    "tol": 0.02,
+    "unit": "m/s"
+   },
+   "hints": [
+    "$v_g=d\\omega/dk$.",
+    "For $\\omega=\\sqrt{gk}$, $v_g=\\tfrac12v_p$."
+   ],
+   "sol": "$v_p=\\sqrt{g\\lambda/2\\pi}=\\sqrt{9.8\\times10/2\\pi}\\approx3.95$ m/s, so $v_g\\approx1.97$ m/s.",
+   "check": "0.5*sqrt(9.8*10/(2*pi))"
+  },
+  {
+   "id": "univ-u2-004",
+   "syl": "u2",
+   "unit": "waves/shm",
+   "step": 6,
+   "type": "num",
+   "q": "A driven oscillator has natural frequency 1000 Hz and quality factor $Q=50$. What is the full width of its resonance at half power? Answer in Hz.",
+   "answer": {
+    "value": 20,
+    "tol": 0.02,
+    "unit": "Hz"
+   },
+   "hints": [
+    "For a weakly damped oscillator, $Q=f_0/\\Delta f$."
+   ],
+   "sol": "$\\Delta f=f_0/Q=1000/50=20$ Hz.",
+   "check": "1000/50"
+  },
+  {
+   "id": "univ-u2-005",
+   "syl": "u2",
+   "unit": "waves/shm",
+   "step": 5,
+   "type": "num",
+   "q": "A mass on a spring ($k=400$ N/m) oscillates with amplitude 5.0 cm. What is its total mechanical energy? Answer in J.",
+   "answer": {
+    "value": 0.5,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "At the turning point all energy is elastic."
+   ],
+   "sol": "$E=\\tfrac12kA^2=\\tfrac12(400)(0.050)^2=0.50$ J.",
+   "check": "0.5*400*0.05**2"
+  },
+  {
+   "id": "univ-u3-001",
+   "syl": "u3",
+   "unit": "thermal/heat_engines",
+   "step": 6,
+   "type": "num",
+   "q": "1.0 kg of water is heated from $20^\\circ$C to $80^\\circ$C. What is its entropy change? Take $c=4186$ J/(kg K). Answer in J/K.",
+   "answer": {
+    "value": 779.6,
+    "tol": 0.02,
+    "unit": "J/K"
+   },
+   "hints": [
+    "$dS=dQ/T=mc\\,dT/T$.",
+    "Use kelvin."
+   ],
+   "sol": "$\\Delta S=mc\\ln\\frac{353.15}{293.15}=4186\\times0.1862\\approx780$ J/K.",
+   "check": "4186*log(353.15/293.15)"
+  },
+  {
+   "id": "univ-u3-002",
+   "syl": "u3",
+   "unit": "thermal/first_law",
+   "step": 6,
+   "type": "num",
+   "q": "2.0 mol of an ideal gas expands isothermally at 300 K to twice its volume. How much work does it do? Answer in J.",
+   "answer": {
+    "value": 3458,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "$W=\\int p\\,dV=nRT\\ln(V_2/V_1)$."
+   ],
+   "sol": "$W=2.0\\times8.314\\times300\\times\\ln2\\approx3.46\\times10^3$ J.",
+   "check": "2*8.314*300*log(2)"
+  },
+  {
+   "id": "univ-u3-003",
+   "syl": "u3",
+   "unit": "thermal/kinetic_theory",
+   "step": 6,
+   "type": "num",
+   "q": "What is the rms speed of nitrogen molecules ($M=28$ g/mol) at 300 K? Answer in m/s.",
+   "answer": {
+    "value": 516.9,
+    "tol": 0.02,
+    "unit": "m/s"
+   },
+   "hints": [
+    "$v_{rms}=\\sqrt{3RT/M}$ with $M$ in kg/mol."
+   ],
+   "sol": "$v_{rms}=\\sqrt{3(8.314)(300)/0.028}\\approx517$ m/s.",
+   "check": "sqrt(3*8.314*300/0.028)"
+  },
+  {
+   "id": "univ-u3-004",
+   "syl": "u3",
+   "unit": "thermal/heat_transfer",
+   "step": 6,
+   "type": "num",
+   "q": "A black sphere of radius 0.10 m is at 1000 K. How much power does it radiate? ($\\sigma=5.67\\times10^{-8}\\ \\text{W m}^{-2}\\text{K}^{-4}$.) Answer in W.",
+   "answer": {
+    "value": 7125,
+    "tol": 0.02,
+    "unit": "W"
+   },
+   "hints": [
+    "$P=\\sigma AT^4$ with $A=4\\pi r^2$."
+   ],
+   "sol": "$P=(5.67\\times10^{-8})(4\\pi\\times0.010)(10^{12})\\approx7.1\\times10^3$ W.",
+   "check": "5.67e-8*4*pi*0.01*1e12"
+  },
+  {
+   "id": "univ-u3-005",
+   "syl": "u3",
+   "unit": "thermal/kinetic_theory",
+   "step": 7,
+   "type": "num",
+   "q": "A system has two non-degenerate levels 0.10 eV apart, in equilibrium at 300 K. What is the ratio of the upper to the lower population? ($k_BT=0.02585$ eV at 300 K.)",
+   "answer": {
+    "value": 0.02088,
+    "tol": 0.02,
+    "unit": ""
+   },
+   "hints": [
+    "Boltzmann: $N_2/N_1=e^{-\\Delta E/k_BT}$."
+   ],
+   "sol": "$N_2/N_1=e^{-0.10/0.02585}=e^{-3.87}\\approx0.021$.",
+   "check": "exp(-0.1/0.02585)"
+  },
+  {
+   "id": "univ-u4-001",
+   "syl": "u4",
+   "unit": "em/em_waves",
+   "step": 7,
+   "type": "num",
+   "q": "Between the plates of a charging capacitor (area $0.010\\ \\text{m}^2$) the field grows at $1.0\\times10^{12}$ V/(m s). What is the displacement current? Answer in A.",
+   "answer": {
+    "value": 0.08854,
+    "tol": 0.02,
+    "unit": "A"
+   },
+   "hints": [
+    "$I_d=\\varepsilon_0\\,d\\Phi_E/dt=\\varepsilon_0A\\,dE/dt$."
+   ],
+   "sol": "$I_d=(8.854\\times10^{-12})(0.010)(10^{12})\\approx0.0885$ A.",
+   "check": "e0*0.01*1e12"
+  },
+  {
+   "id": "univ-u4-002",
+   "syl": "u4",
+   "unit": "em/em_waves",
+   "step": 7,
+   "type": "num",
+   "q": "A laser beam has intensity $1000\\ \\text{W/m}^2$. What is the amplitude of its electric field? Answer in V/m.",
+   "answer": {
+    "value": 867.7,
+    "tol": 0.02,
+    "unit": "V/m"
+   },
+   "hints": [
+    "$I=\\tfrac12c\\varepsilon_0E_0^2$."
+   ],
+   "sol": "$E_0=\\sqrt{2I/(c\\varepsilon_0)}=\\sqrt{2000/(3.0\\times10^8\\times8.854\\times10^{-12})}\\approx868$ V/m.",
+   "check": "sqrt(2*1000/(3e8*e0))"
+  },
+  {
+   "id": "univ-u4-003",
+   "syl": "u4",
+   "unit": "em/magnetic_field",
+   "step": 7,
+   "type": "num",
+   "q": "A small current loop has magnetic moment $1.0\\ \\text{A m}^2$. What is the field on its axis 0.10 m away (far-field dipole formula)? Answer in mT.",
+   "answer": {
+    "value": 0.2,
+    "tol": 0.02,
+    "unit": "mT"
+   },
+   "hints": [
+    "On the axis, $B=\\frac{\\mu_0}{4\\pi}\\frac{2m}{z^3}$."
+   ],
+   "sol": "$B=10^{-7}\\times\\frac{2(1.0)}{(0.10)^3}=2.0\\times10^{-4}$ T.",
+   "check": "1e-7*2*1/0.1**3/1e-3"
+  },
+  {
+   "id": "univ-u4-004",
+   "syl": "u4",
+   "unit": "em/ac_circuits",
+   "step": 8,
+   "type": "num",
+   "q": "Copper has resistivity $1.7\\times10^{-8}\\ \\Omega\\,\\text{m}$ and $\\mu\\approx\\mu_0$. What is its skin depth at 60 Hz? Answer in mm.",
+   "answer": {
+    "value": 8.47,
+    "tol": 0.02,
+    "unit": "mm"
+   },
+   "hints": [
+    "$\\delta=\\sqrt{\\frac{2\\rho}{\\omega\\mu_0}}$."
+   ],
+   "sol": "$\\delta=\\sqrt{\\frac{2(1.7\\times10^{-8})}{(2\\pi\\cdot60)(4\\pi\\times10^{-7})}}\\approx8.5\\times10^{-3}$ m.",
+   "check": "sqrt(2*1.7e-8/(2*pi*60*mu0))/1e-3"
+  },
+  {
+   "id": "univ-u4-005",
+   "syl": "u4",
+   "unit": "em/em_waves",
+   "step": 6,
+   "type": "num",
+   "q": "Sunlight of intensity $1361\\ \\text{W/m}^2$ falls normally on a perfectly absorbing surface. What pressure does it exert? Answer in $\\mu$Pa.",
+   "answer": {
+    "value": 4.54,
+    "tol": 0.02,
+    "unit": "μPa"
+   },
+   "hints": [
+    "Radiation pressure on an absorber is $I/c$."
+   ],
+   "sol": "$p=1361/(3.0\\times10^8)\\approx4.5\\times10^{-6}$ Pa.",
+   "check": "1361/c/1e-6"
+  },
+  {
+   "id": "univ-u5-001",
+   "syl": "u5",
+   "unit": "optics/interference",
+   "step": 6,
+   "type": "num",
+   "q": "Light of 500 nm passes a single slit 0.10 mm wide. How wide is the central bright band on a screen 2.0 m away (between the first minima)? Answer in mm.",
+   "answer": {
+    "value": 20,
+    "tol": 0.02,
+    "unit": "mm"
+   },
+   "hints": [
+    "First minimum: $a\\sin\\theta=\\lambda$.",
+    "Width $\\approx2L\\lambda/a$ for small angles."
+   ],
+   "sol": "$\\theta\\approx5.0\\times10^{-3}$ rad, width $=2(2.0)(5.0\\times10^{-3})=0.020$ m.",
+   "check": "2*2*500e-9/1e-4*1000"
+  },
+  {
+   "id": "univ-u5-002",
+   "syl": "u5",
+   "unit": "optics/interference",
+   "step": 6,
+   "type": "num",
+   "q": "What is the Rayleigh angular resolution of a telescope with a 10 cm aperture at 550 nm? Answer in $\\mu$rad.",
+   "answer": {
+    "value": 6.71,
+    "tol": 0.02,
+    "unit": "μrad"
+   },
+   "hints": [
+    "$\\theta=1.22\\lambda/D$."
+   ],
+   "sol": "$\\theta=1.22(550\\times10^{-9})/0.10\\approx6.7\\times10^{-6}$ rad.",
+   "check": "1.22*550e-9/0.1/1e-6"
+  },
+  {
+   "id": "univ-u5-003",
+   "syl": "u5",
+   "unit": "optics/polarization",
+   "step": 5,
+   "type": "num",
+   "q": "At what angle of incidence is light reflected from glass ($n=1.50$) fully polarized? Answer in degrees.",
+   "answer": {
+    "value": 56.31,
+    "tol": 0.02,
+    "unit": "°"
+   },
+   "hints": [
+    "Brewster: $\\tan\\theta_B=n_2/n_1$."
+   ],
+   "sol": "$\\theta_B=\\arctan1.50\\approx56.3^\\circ$.",
+   "check": "degrees(atan(1.5))"
+  },
+  {
+   "id": "univ-u5-004",
+   "syl": "u5",
+   "unit": "optics/interference",
+   "step": 6,
+   "type": "num",
+   "q": "A grating has 600 lines per mm. At what angle does the second-order maximum of 500 nm light appear? Answer in degrees.",
+   "answer": {
+    "value": 36.87,
+    "tol": 0.02,
+    "unit": "°"
+   },
+   "hints": [
+    "$d\\sin\\theta=m\\lambda$ with $d=1/600$ mm."
+   ],
+   "sol": "$\\sin\\theta=2(500\\times10^{-9})(6\\times10^5)=0.60$, $\\theta\\approx36.9^\\circ$.",
+   "check": "degrees(asin(2*500e-9*6e5))"
+  },
+  {
+   "id": "univ-u5-005",
+   "syl": "u5",
+   "unit": "optics/interference",
+   "step": 7,
+   "type": "num",
+   "q": "A soap film ($n=1.33$) in air reflects 600 nm light most strongly. What is the smallest possible thickness? Answer in nm.",
+   "answer": {
+    "value": 112.8,
+    "tol": 0.02,
+    "unit": "nm"
+   },
+   "hints": [
+    "Only the reflection at the top surface has a half-wave phase shift.",
+    "Constructive reflection: $2nt=(m+\\tfrac12)\\lambda$."
+   ],
+   "sol": "$t=\\frac{\\lambda}{4n}=\\frac{600}{5.32}\\approx113$ nm.",
+   "check": "600/(4*1.33)"
+  },
+  {
+   "id": "univ-u6-001",
+   "syl": "u6",
+   "unit": "modern/matter_waves",
+   "step": 7,
+   "type": "num",
+   "q": "An electron is confined in a one-dimensional box 1.0 nm wide with infinite walls. What is its ground-state energy? Answer in eV.",
+   "answer": {
+    "value": 0.376,
+    "tol": 0.02,
+    "unit": "eV"
+   },
+   "hints": [
+    "$E_1=\\frac{h^2}{8mL^2}$."
+   ],
+   "sol": "$E_1=\\frac{(6.626\\times10^{-34})^2}{8(9.109\\times10^{-31})(10^{-9})^2}\\approx6.0\\times10^{-20}$ J $\\approx0.376$ eV.",
+   "check": "h**2/(8*me*1e-18)/qe"
+  },
+  {
+   "id": "univ-u6-002",
+   "syl": "u6",
+   "unit": "modern/special_relativity",
+   "step": 6,
+   "type": "num",
+   "q": "A muon (proper lifetime $2.2\\ \\mu$s) moves at $0.98c$. What lifetime does the lab measure? Answer in $\\mu$s.",
+   "answer": {
+    "value": 11.06,
+    "tol": 0.02,
+    "unit": "μs"
+   },
+   "hints": [
+    "$\\gamma=1/\\sqrt{1-v^2/c^2}$."
+   ],
+   "sol": "$\\gamma=1/\\sqrt{1-0.9604}\\approx5.03$, so $\\tau=5.03\\times2.2\\approx11.1\\ \\mu$s.",
+   "check": "2.2/sqrt(1-0.98**2)"
+  },
+  {
+   "id": "univ-u6-003",
+   "syl": "u6",
+   "unit": "modern/photon",
+   "step": 6,
+   "type": "num",
+   "q": "By how much does an X-ray's wavelength change when it Compton-scatters through $90^\\circ$ from a free electron? Answer in pm.",
+   "answer": {
+    "value": 2.426,
+    "tol": 0.02,
+    "unit": "pm"
+   },
+   "hints": [
+    "$\\Delta\\lambda=\\frac{h}{m_ec}(1-\\cos\\theta)$."
+   ],
+   "sol": "At $90^\\circ$, $\\Delta\\lambda=h/(m_ec)\\approx2.43$ pm.",
+   "check": "h/(me*c)/1e-12"
+  },
+  {
+   "id": "univ-u6-004",
+   "syl": "u6",
+   "unit": "modern/atoms",
+   "step": 5,
+   "type": "num",
+   "q": "How much energy is needed to ionize a hydrogen atom from its $n=3$ state? Answer in eV.",
+   "answer": {
+    "value": 1.511,
+    "tol": 0.02,
+    "unit": "eV"
+   },
+   "hints": [
+    "$E_n=-13.6\\ \\text{eV}/n^2$."
+   ],
+   "sol": "$13.6/9\\approx1.51$ eV.",
+   "check": "13.6/9"
+  },
+  {
+   "id": "univ-u6-005",
+   "syl": "u6",
+   "unit": "modern/special_relativity",
+   "step": 6,
+   "type": "num",
+   "q": "What is the kinetic energy of a proton ($mc^2=938.3$ MeV) moving at $0.60c$? Answer in MeV.",
+   "answer": {
+    "value": 234.6,
+    "tol": 0.02,
+    "unit": "MeV"
+   },
+   "hints": [
+    "$K=(\\gamma-1)mc^2$."
+   ],
+   "sol": "$\\gamma=1/\\sqrt{1-0.36}=1.25$, so $K=0.25\\times938.3\\approx235$ MeV.",
+   "check": "(1/sqrt(1-0.36)-1)*938.3"
+  }
+ ]
+}

@@ -44,8 +44,8 @@ test('unit step-up: the last five graded fractions in a unit average 0.60 or mor
 test('study levels: four levels with the contract’s pools; problems not in the bank are marked as coming',()=>{
   assert.deepEqual(T.STUDY_LEVELS.map(l=>l.key),['L1','L2','L3','L4']);
   const L=k=>T.levelInfo(k);
-  assert.deepEqual(L('L1').tracks,['ap1','ap2','apcm','fma']);assert.equal(L('L1').calc,true);
-  assert.deepEqual(L('L2').tracks,['jeem']);
+  assert.deepEqual(L('L1').tracks,['ap1','ap2','apcm','apce','fma']);assert.equal(L('L1').calc,true);
+  assert.deepEqual(L('L2').tracks,['jeem','jeea']);assert.deepEqual(L('L4').tracks,['univ']);
   assert.deepEqual(L('L3').tracks,['usapho']);assert.deepEqual(L('L3').contests,['opho','wopho','physcup','eupho','eotvos']);
   assert.deepEqual(L('L4').contests,['baupc','eupho','physcup']);assert.equal(L('L4').bank,true);
   assert.equal(L('L1').name.ko,'AP · Physics Bowl · F=ma');assert.equal(L('L1').name.en,'AP · Physics Bowl · F=ma');assert.equal(L('L2').name.ko,'JEE');

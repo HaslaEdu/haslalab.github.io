@@ -139,42 +139,42 @@ perfect; if an anchor shows up in your batch, judge it afresh like any other pro
 ### Step 5 (R = 1500)
 
 - `kr-kice-mock_evaluation-2024-06-g3-physics2-07` (2024년 6월 평가원 모의평가 물리학Ⅱ 7번; mc; has a figure): 그림과 같이 저항값이 R인 저항 6개와 전압이 V인 전원으로 회로를 구성하였다. 회로상의 점 p에 흐르는 전류의 세기는? [그림: 7번 문항 도식] Choices: $\frac{4V}{11R}$ | $\frac{5V}{11R}$ | $\frac{6V}{11R}$ | $\frac{7V}{11R}$ | $\frac{8V}{11R}$
+- `univ-u6-004` (University physics; numeric): How much energy is needed to ionize a hydrogen atom from its $n=3$ state? Answer in eV.
 - `jeem-u10-001` (JEE Main; mc): A simple pendulum has period $T$ in a stationary lift. The lift now accelerates upward at $g/3$. The new period is: Choices: $\dfrac{2}{\sqrt3}T$ | $\dfrac{3}{4}T$ | $\dfrac{T}{\sqrt3}$ | $\dfrac{\sqrt3}{2}T$
 - `apcm-u1-005` (AP Physics C: Mechanics; mc): A particle moving along a line has velocity $v(t)=3t^2-12t$ in m/s. What total distance does it travel between $t=0$ and $t=5$ s? Choices: $25$ m | $39$ m | $7$ m | $57$ m
 - `ap1-u2-005` (AP Physics 1; mc): A block slides down a rough incline of angle $\theta$ at constant speed. Which expression gives the coefficient of kinetic friction $\mu_k$? Choices: $1/\tan\theta$ | $\sin\theta$ | $\tan\theta$ | $\cos\theta$
 - `ap2-u13-004` (AP Physics 2; mc): A concave spherical mirror has a focal length of 15 cm. A small object is placed 10 cm in front of it. Which description of the image is correct? Choices: Virtual, upright, located 30 cm behind the mirror, and 3.0 times the object height. | Real, inverted, located 6.0 cm in front of the mirror, and 0.60 times the object height. | Real, inverted, located 30 cm in front of the mirror, and 3.0 times the object height. | No image forms because the reflected rays are parallel.
 - `fma-u6-002` (F=ma; mc): A comet orbits the Sun with its closest approach at 0.5 AU and its farthest distance at 7.5 AU. Using Earth's orbit (1 AU, 1 year) as the reference, what is the comet's period? Choices: 16 years | 20.5 years | 8 years | 2 years | 4 years
-- `kr-goe-education_office-2023-05-g3-physics2-13` (2023년 5월 전국연합학력평가 물리학Ⅱ 13번; mc; has a figure): 그림과 같이 원뿔의 꼭짓점과 실로 연결된 질량이 m인 물체가 원뿔의 바깥 면을 따라 등속 원운동을 한다. 실이 원뿔의 중심축과 이루는 각은 60°이다. 물체에 작용하는 구심력의 크기는 원뿔의 바깥 면이 물체에 작용하는 힘의 크기와 같다. 물체에 작용하는 구심력의 크기는? (단, 중력 가속도는 g이고, 물체의 크기, 실의 질량, 마찰은 무시한다.) [3점] [그림: 13번 문항 도식] Choices: $\frac{1}{4}$ $mg$ | $\frac{1}{3}$ $mg$ | $\frac{1}{2}$ $mg$ | − $\sqrt{3}$ 1 $mg$ | − $\sqrt{2}$ 1 $mg$
 
 ### Step 6 (R = 1600)
 
+- `apce-u13-004` (AP Physics C: E&M; numeric): How much energy is stored in a 0.50 H inductor carrying 4.0 A? Answer in J.
+- `univ-u3-003` (University physics; numeric): What is the rms speed of nitrogen molecules ($M=28$ g/mol) at 300 K? Answer in m/s.
 - `jeem-u19-002` (JEE Main; mc): The current gain of a transistor in common-base mode is $\alpha=0.98$. Its current gain $\beta$ in common-emitter mode is: Choices: 98 | 49 | 0.02 | 50
 - `kr-kice-csat-2024-11-g3-physics2-16` (2024학년도 대학수학능력시험 물리학Ⅱ 16번; mc; has a figure): 그림과 같이 저항값이 각각 $R,$ 2R인 저항을 연결하였다. 표는 단자 a, b, c 중 두 단자를 전압이 V인 전원 장치에 연결하여 회로를 구성하였을 때, 회로의 소비 전력을 나타낸 것이다. $\frac{P}{P_{0}}$ 는? [3점] [그림: 16번 문항 도식] Choices: $\frac{1}{2}$ | $\frac{2}{3}$ | $\frac{4}{5}$ | 1 | $\frac{4}{3}$
 - `fma-u5-001` (F=ma; mc): A solid uniform sphere rolls without slipping down an incline whose slope has $\sin\theta=0.60$. Take $g=10\ \text{m/s}^2$. What is the acceleration of its center? Choices: 6.0 m/s$^2$ | 3.0 m/s$^2$ | 2.5 m/s$^2$ | 4.3 m/s$^2$ | 4.0 m/s$^2$
 - `apcm-u5-003` (AP Physics C: Mechanics; mc): A uniform solid cylinder rolls without slipping down a rough incline of angle $\theta$. What is the minimum coefficient of static friction needed to prevent slipping? Choices: $\tan\theta$ | $\tfrac13\tan\theta$ | $\tfrac23\tan\theta$ | $\tfrac12\tan\theta$
 - `usapho-u2-001` (USAPhO; numeric): A solid marble of radius $r=5.0$ cm rolls without slipping near the bottom of a spherical bowl of radius $R=50$ cm. Find the period of small oscillations about the lowest point, in s.
-- `ap1-u2-006` (AP Physics 1; numeric): A 5.0 kg block is pulled up a $37^\circ$ incline by a force parallel to the incline. The coefficient of kinetic friction is 0.30 and the block accelerates up the incline at 1.5 m/s$^2$. Use $g=9.8$ m/s$^2$. What is the magnitude of the pulling force? Answer in newtons.
-- `ap2-u11-006` (AP Physics 2; mc): An ideal battery is connected across a series combination of resistors R$_1$ and R$_2$. A third resistor R$_3$ is then connected in parallel with R$_2$ (its two ends are attached to the two ends of R$_2$). Compared with before R$_3$ was added, what happens to the current through the battery and the current through R$_2$? Choices: The battery current increases and the current through R$_2$ increases. | The battery current decreases and the current through R$_2$ decreases. | The battery current is unchanged and the current through R$_2$ decreases. | The battery current increases and the current through R$_2$ decreases.
 
 ### Step 7 (R = 1700)
 
 - `eotvos-2015-T~2` (Eötvös Competition (Hungary) 2015 · 2; written; has a figure): 사진 속 얇은 렌즈의 초점 거리. 사진에 보이는 얇은 렌즈의 지름은 $4{,}00\,\mathrm{cm}$이고, 렌즈와 줄자 사이의 거리는 $5{,}0\,\mathrm{cm}$이다. 렌즈의 초점 거리는 얼마인가?
+- `jeea-u7-002` (JEE Advanced; numeric): An electron is accelerated from rest through 150 V. What is its de Broglie wavelength? Answer in Å.
 - `opho-2021-T~2` (Online Physics Olympiad (OPhO) 2021 · 2; written): 저항기 퍼즐. 직렬과 병렬 연결만을 포함하는 어떤 배열로 배치했을 때 등가 저항이 $\frac{7}{6}\,\Omega$이 되도록 하려면, $1\,\Omega$ 저항기가 최소 몇 개 필요한가?
+- `univ-u4-002` (University physics; numeric): A laser beam has intensity $1000\ \text{W/m}^2$. What is the amplitude of its electric field? Answer in V/m.
+- `apce-u12-005` (AP Physics C: E&M; numeric): A circular loop of radius $0.10$ m carries 5.0 A. Use the Biot–Savart law to find the field at its center. Answer in $\mu$T.
 - `jeem-u1-002` (JEE Main; mc): A length is constructed from the gravitational constant $G$, Planck's constant $h$ and the speed of light $c$ as $L\propto G^{x}h^{y}c^{z}$. The exponents $(x,y,z)$ are: Choices: $(\tfrac12,\tfrac12,-\tfrac32)$ | $(\tfrac12,\tfrac12,-\tfrac12)$ | $(-\tfrac12,\tfrac12,\tfrac32)$ | $(1,1,-3)$
 - `fma-u5-005` (F=ma; mc): A solid uniform sphere slides at 7.0 m/s along a smooth floor with no spin, then enters a rough region where friction eventually makes it roll without slipping. What is its center-of-mass speed once it rolls without slipping? Choices: 3.5 m/s | 6.0 m/s | 4.7 m/s | 5.0 m/s | 7.0 m/s
-- `apcm-u3-006` (AP Physics C: Mechanics; numeric): A small block sits at the top of a fixed, frictionless hemisphere of radius 1.5 m and is given a negligible nudge so it slides off. Using $g=9.8$ m/s$^2$, find its speed at the instant it leaves the surface of the hemisphere. Answer in m/s.
-- `usapho-u6-003` (USAPhO; numeric): A proton beam strikes protons at rest in a hydrogen target. What is the minimum kinetic energy of a beam proton for the reaction $p+p\to p+p+\pi^0$ to be possible? Use $m_pc^2=938.27$ MeV and $m_{\pi^0}c^2=134.98$ MeV. Give the answer in MeV.
-- `eotvos-2005-T~2` (Eötvös Competition (Hungary) 2005 · 2; written; has a figure): 삼각 격자에 의한 회절 무늬. 불투명한 판에 그림 5와 같은 '삼각 격자' 배열로 작은 구멍들이 뚫려 있다. 이 판에 파장이 $\lambda$인 단색 레이저 빛을 수직으로 비춘다. 격자 상수는 $d=100\,\lambda$이다. 그림 5 격자에서 $3\,\mathrm{m}$ 떨어진 곳에 놓은 스크린에서 어떤 회절 무늬를 관찰할 수 있는지 (크기와 함께 수평 방향과 연직 방향을 표시하여) 대략적으로 그려라!
 
 ### Step 8 (R = 1800)
 
 - `opho-2025-T~9` (Online Physics Olympiad (OPhO) 2025 · 9; written): 병 묘기 2. 병을 비튼 직후, 물병의 안쪽 벽에 물방울이 맺힌다. 이 물방울이 맺히도록 하는 공기의 최소 상대 습도를 구하여라.
+- `jeea-u6-002` (JEE Advanced; numeric): What is the cyclotron frequency of a proton in a 1.0 T field? Answer in MHz.
 - `baupc-1999-T~2` (Berkeley Undergraduate Physics Competition (BAUPC) 1999 · 2; written): 구르는 바퀴의 사진. 바큇살이 있는 바퀴가 땅 위를 구른다. 정지한 카메라가 그 바퀴의 사진을 찍는다. 카메라의 노출 시간이 0이 아니기 때문에, 바큇살은 일반적으로 흐릿하게 찍힌다. 사진에서 바큇살이 흐릿하게 찍히지 않는 위치는 어디인가?
+- `univ-u4-004` (University physics; numeric): Copper has resistivity $1.7\times10^{-8}\ \Omega\,\text{m}$ and $\mu\approx\mu_0$. What is its skin depth at 60 Hz? Answer in mm.
+- `apce-u10-004` (AP Physics C: E&M; numeric): A spherical capacitor has an inner conducting sphere of radius $a=0.10$ m and a concentric outer shell of radius $b=0.20$ m. What is its capacitance? Answer in pF.
 - `eotvos-1949-T~4` (Eötvös Competition (Hungary) 1949 · 4; written): 벽에 튕기는 고무공. 수평한 바닥을 향해 연직선과 $\alpha$ 각을 이루는 방향으로 $c$의 속력으로 고무공을 던진다. 공은 튀어 올라, 충돌 지점에서 $s$만큼 떨어진 연직 벽에 부딪히고, 거기서 튕겨 나와 처음의 수평 바닥에 닿는다. 공기 저항을 무시할 수 있고 모든 충돌이 완전 탄성이라고 가정할 때, 공은 벽으로부터 얼마나 떨어진 곳에 다시 땅에 닿는가? $\alpha=30^\circ$, $s=150\,\mathrm{cm}$, $c=10\,\mathrm{m/sec}$로 계산하여라.
 - `apcm-u6-003` (AP Physics C: Mechanics; numeric): A uniform rod (mass 1.2 kg, length 0.90 m) hangs at rest from a frictionless pivot at its top end. A 0.020 kg bullet moving horizontally at 60 m/s strikes the free bottom end and embeds there. Treat the bullet as a point mass. Using $g=9.8$ m/s$^2$, find the maximum angle the rod swings from the vertical. Answer in degrees.
-- `usapho-u2-005` (USAPhO; numeric): A uniform thin rod of length $1.5$ m stands vertically on a perfectly frictionless horizontal ice surface and is given a negligible nudge so that it falls over. The lower end slides freely on the ice and never leaves it. Find the speed of the rod's upper end just as the rod becomes horizontal (just before it strikes the ice), in m/s.
-- `wopho-2013-T2~T2` (World Physics Olympiad (WoPhO) 2013 · T2; written; has a figure): 두 공 물체. 반지름이 각각 $R_1=2.00\,\mathrm{cm}$, $R_2=4.00\,\mathrm{cm}$인 균일한 공 1과 공 2가 밀도 $\rho=1.50\times10^3\,\mathrm{kg/m^3}$인 같은 재료로 만들어져 있다. 두 공은 그림 1과 같이 단단히 붙어 하나의 강체를 이룬다. 이 문제에서는 두 공 물체라 부르는 이 강체의 여러 가지 운동을 살펴본다. 그림 1: 평평한 수평면 위에 정지해 있는 두 공 물체. 파트 A A1 두 공 물체의 질량 중심에서 공 1의 중심까지의 거리 $x_0$을 구하여라. (0.4점) A2 두 공의 중심을 지나는 축에 대한 두 공 물체의 관성 모멘트 $I_\parallel$를 구하여라. (0.6점) A3 질량 중심을 지나고 두 공의 중심을 잇는 선에 수직인 축에 대한 두 공 물체의 관성…
-- `opho-2024-T~25` (Online Physics Olympiad (OPhO) 2024 · 25; written): 세는 문제. 균일한 차가운 중성자 빔(질량 $m=1.67\times10^{-27}\,\mathrm{kg}$, 속력 $v=0.66\,\mathrm{m/s}$)이 너비 $d=0.5\,\mathrm{mm}$인 얇은 슬릿(slit)을 통과한다. 너비 $w=3\,\mathrm{cm}$인 검출기가 슬릿으로부터 거리 $r=15\,\mathrm{m}$ 떨어진 곳에 놓여 있다. 슬릿을 통과한 중성자 중 실제로 검출기에 기록되는 비율(백분율)을 구하라.
 
 ### Step 9 (R = 1900)
 

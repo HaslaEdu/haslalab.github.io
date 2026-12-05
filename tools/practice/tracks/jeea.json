@@ -1,0 +1,653 @@
+{
+ "track": "jeea",
+ "items": [
+  {
+   "id": "jeea-u1-001",
+   "syl": "u1",
+   "unit": "mechanics/newton",
+   "step": 7,
+   "type": "num",
+   "q": "A block is released on a rough incline of angle $37^\\circ$ ($\\sin37^\\circ=0.6$) with coefficient of kinetic friction $0.5$. Take $g=10\\ \\text{m/s}^2$. What is its acceleration? Answer in m/s².",
+   "answer": {
+    "value": 2.0,
+    "tol": 0.02,
+    "unit": "m/s²"
+   },
+   "hints": [
+    "Along the incline: $mg\\sin\\theta-\\mu mg\\cos\\theta=ma$."
+   ],
+   "sol": "$a=g(\\sin\\theta-\\mu\\cos\\theta)=10(0.6-0.5\\times0.8)=2.0\\ \\text{m/s}^2$.",
+   "check": "10*(0.6-0.5*0.8)"
+  },
+  {
+   "id": "jeea-u1-002",
+   "syl": "u1",
+   "unit": "mechanics/kinematics",
+   "step": 7,
+   "type": "num",
+   "q": "A ball is thrown horizontally at 20 m/s from the top of a 45 m cliff ($g=10\\ \\text{m/s}^2$). What is its speed just before it hits the ground? Answer in m/s.",
+   "answer": {
+    "value": 36.06,
+    "tol": 0.02,
+    "unit": "m/s"
+   },
+   "hints": [
+    "Fall time from $45=\\tfrac12gt^2$.",
+    "Vertical speed then is $gt$; combine with the horizontal 20 m/s."
+   ],
+   "sol": "$t=3$ s, $v_y=30$ m/s, $v=\\sqrt{20^2+30^2}\\approx36.1$ m/s.",
+   "check": "sqrt(400+900)"
+  },
+  {
+   "id": "jeea-u1-003",
+   "syl": "u1",
+   "unit": "mechanics/newton",
+   "step": 7,
+   "type": "num",
+   "q": "Masses of 3 kg and 2 kg hang on either side of a light frictionless pulley ($g=10\\ \\text{m/s}^2$). What is the tension in the string? Answer in N.",
+   "answer": {
+    "value": 24,
+    "tol": 0.02,
+    "unit": "N"
+   },
+   "hints": [
+    "$a=\\frac{m_1-m_2}{m_1+m_2}g$.",
+    "For the lighter mass: $T-m_2g=m_2a$."
+   ],
+   "sol": "$T=\\frac{2m_1m_2g}{m_1+m_2}=\\frac{2\\cdot3\\cdot2\\cdot10}{5}=24$ N.",
+   "check": "2*3*2*10/5"
+  },
+  {
+   "id": "jeea-u1-004",
+   "syl": "u1",
+   "unit": "mechanics/momentum",
+   "step": 8,
+   "type": "num",
+   "q": "A 2000 kg rocket ejects gas at 1000 m/s relative to itself. At what rate must it burn fuel to have an initial upward acceleration of $10\\ \\text{m/s}^2$ ($g=10\\ \\text{m/s}^2$)? Answer in kg/s.",
+   "answer": {
+    "value": 40,
+    "tol": 0.02,
+    "unit": "kg/s"
+   },
+   "hints": [
+    "Thrust $=u\\,|dm/dt|$.",
+    "Thrust $-mg=ma$."
+   ],
+   "sol": "$u|\\dot m|=m(g+a)$, so $|\\dot m|=2000\\times20/1000=40$ kg/s.",
+   "check": "2000*20/1000"
+  },
+  {
+   "id": "jeea-u1-005",
+   "syl": "u1",
+   "unit": "mechanics/momentum",
+   "step": 8,
+   "type": "num",
+   "q": "A 2 kg ball moving at 6 m/s hits a stationary 4 kg ball head-on with coefficient of restitution $0.5$. How much kinetic energy is lost? Answer in J.",
+   "answer": {
+    "value": 18,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "Use momentum conservation and $v_2-v_1=e\\,u$.",
+    "Find both final speeds first."
+   ],
+   "sol": "$2v_1+4v_2=12$, $v_2-v_1=3$ give $v_1=0$, $v_2=3$ m/s. KE: $36\\to18$ J, so 18 J is lost.",
+   "check": "36-0.5*4*9"
+  },
+  {
+   "id": "jeea-u2-001",
+   "syl": "u2",
+   "unit": "mechanics/rigid_body",
+   "step": 7,
+   "type": "num",
+   "q": "A solid sphere rolls without slipping from rest down an incline, dropping a height of 7.0 m ($g=10\\ \\text{m/s}^2$). What is its speed at the bottom? Answer in m/s.",
+   "answer": {
+    "value": 10,
+    "tol": 0.02,
+    "unit": "m/s"
+   },
+   "hints": [
+    "$mgh=\\tfrac12mv^2+\\tfrac12I\\omega^2$ with $I=\\tfrac25mR^2$, $\\omega=v/R$."
+   ],
+   "sol": "$mgh=\\tfrac{7}{10}mv^2$, so $v=\\sqrt{10gh/7}=\\sqrt{100}=10$ m/s.",
+   "check": "sqrt(10*10*7/7)"
+  },
+  {
+   "id": "jeea-u2-002",
+   "syl": "u2",
+   "unit": "mechanics/rigid_body",
+   "step": 8,
+   "type": "num",
+   "q": "A uniform disc (mass 2 kg, radius 0.5 m) spins at 20 rad/s about its axis. An identical disc at rest is dropped gently onto it, coaxially, and they come to a common speed. How much kinetic energy is lost? Answer in J.",
+   "answer": {
+    "value": 25,
+    "tol": 0.02,
+    "unit": "J"
+   },
+   "hints": [
+    "Angular momentum is conserved; kinetic energy is not.",
+    "$I=\\tfrac12MR^2=0.25\\ \\text{kg m}^2$ for each disc."
+   ],
+   "sol": "$\\omega_f=10$ rad/s. $K_i=\\tfrac12(0.25)(400)=50$ J, $K_f=\\tfrac12(0.50)(100)=25$ J: 25 J lost.",
+   "check": "50-25"
+  },
+  {
+   "id": "jeea-u2-003",
+   "syl": "u2",
+   "unit": "mechanics/gravitation",
+   "step": 7,
+   "type": "num",
+   "q": "A planet has 4 times Earth's mass and 2 times Earth's radius. Earth's escape speed is 11.2 km/s. What is the planet's escape speed? Answer in km/s.",
+   "answer": {
+    "value": 15.84,
+    "tol": 0.02,
+    "unit": "km/s"
+   },
+   "hints": [
+    "$v_e=\\sqrt{2GM/R}$.",
+    "Scale by $\\sqrt{(M/M_E)/(R/R_E)}$."
+   ],
+   "sol": "$v=11.2\\sqrt{4/2}\\approx15.8$ km/s.",
+   "check": "11.2*sqrt(2)"
+  },
+  {
+   "id": "jeea-u2-004",
+   "syl": "u2",
+   "unit": "mechanics/rigid_body",
+   "step": 7,
+   "type": "num",
+   "q": "A uniform rod 1.2 m long is pivoted at one end and released from rest horizontal ($g=10\\ \\text{m/s}^2$). What is its angular speed as it passes the vertical? Answer in rad/s.",
+   "answer": {
+    "value": 5,
+    "tol": 0.02,
+    "unit": "rad/s"
+   },
+   "hints": [
+    "The center of mass falls $L/2$.",
+    "$I=\\tfrac13ML^2$ about the end."
+   ],
+   "sol": "$Mg\\frac L2=\\frac12\\cdot\\frac13ML^2\\omega^2$, so $\\omega=\\sqrt{3g/L}=\\sqrt{25}=5$ rad/s.",
+   "check": "sqrt(3*10/1.2)"
+  },
+  {
+   "id": "jeea-u2-005",
+   "syl": "u2",
+   "unit": "mechanics/gravitation",
+   "step": 7,
+   "type": "num",
+   "q": "A satellite skimming Earth's surface has a period of 85 min. What is the period of a satellite orbiting at a height equal to Earth's radius? Answer in min.",
+   "answer": {
+    "value": 240.4,
+    "tol": 0.02,
+    "unit": "min"
+   },
+   "hints": [
+    "Kepler's third law: $T\\propto r^{3/2}$.",
+    "The orbit radius doubles."
+   ],
+   "sol": "$T=85\\times2^{3/2}\\approx240$ min.",
+   "check": "85*2**1.5"
+  },
+  {
+   "id": "jeea-u3-001",
+   "syl": "u3",
+   "unit": "mechanics/fluids",
+   "step": 8,
+   "type": "num",
+   "q": "A steel ball of radius 1.0 mm (density $8000\\ \\text{kg/m}^3$) falls through glycerine (density $1300\\ \\text{kg/m}^3$, viscosity $0.83$ Pa s). Take $g=10\\ \\text{m/s}^2$. What is its terminal speed? Answer in cm/s.",
+   "answer": {
+    "value": 1.794,
+    "tol": 0.02,
+    "unit": "cm/s"
+   },
+   "hints": [
+    "At terminal speed: weight $=$ buoyancy $+$ Stokes drag $6\\pi\\eta rv$."
+   ],
+   "sol": "$v=\\frac{2r^2(\\rho-\\sigma)g}{9\\eta}=\\frac{2(10^{-6})(6700)(10)}{9(0.83)}\\approx0.0179$ m/s.",
+   "check": "2*1e-6*6700*10/(9*0.83)*100"
+  },
+  {
+   "id": "jeea-u3-002",
+   "syl": "u3",
+   "unit": "mechanics/fluids",
+   "step": 7,
+   "type": "num",
+   "q": "Water stands 5.0 m above a small hole of area $1.0\\ \\text{cm}^2$ near the bottom of a wide tank ($g=10\\ \\text{m/s}^2$). What is the volume flow rate out of the hole? Answer in L/s.",
+   "answer": {
+    "value": 1.0,
+    "tol": 0.02,
+    "unit": "L/s"
+   },
+   "hints": [
+    "Torricelli: $v=\\sqrt{2gh}$.",
+    "$Q=Av$."
+   ],
+   "sol": "$v=\\sqrt{100}=10$ m/s, $Q=10^{-4}\\times10=10^{-3}\\ \\text{m}^3/\\text{s}=1.0$ L/s.",
+   "check": "1e-4*sqrt(2*10*5)*1000"
+  },
+  {
+   "id": "jeea-u3-003",
+   "syl": "u3",
+   "unit": "thermal/first_law",
+   "step": 8,
+   "type": "num",
+   "q": "A monatomic ideal gas at 300 K is compressed adiabatically to one-eighth of its volume. What is its final temperature? Answer in K.",
+   "answer": {
+    "value": 1200,
+    "tol": 0.02,
+    "unit": "K"
+   },
+   "hints": [
+    "$TV^{\\gamma-1}$ is constant.",
+    "For a monatomic gas $\\gamma=5/3$."
+   ],
+   "sol": "$T_2=300\\times8^{2/3}=300\\times4=1200$ K.",
+   "check": "300*8**(2/3)"
+  },
+  {
+   "id": "jeea-u3-004",
+   "syl": "u3",
+   "unit": "thermal/heat_transfer",
+   "step": 7,
+   "type": "num",
+   "q": "100 g of ice at $0^\\circ$C is dropped into 400 g of water at $50^\\circ$C. Take $L=80$ cal/g and $c=1$ cal/(g °C), and ignore the container. What is the final temperature? Answer in °C.",
+   "answer": {
+    "value": 24,
+    "tol": 0.02,
+    "unit": "°C"
+   },
+   "hints": [
+    "First check the warm water can melt all the ice.",
+    "Heat lost by water $=$ melting $+$ warming the melt."
+   ],
+   "sol": "$400(50-T)=100\\times80+100T$, so $20000-400T=8000+100T$ and $T=24^\\circ$C.",
+   "check": "(400*50-8000)/500"
+  },
+  {
+   "id": "jeea-u3-005",
+   "syl": "u3",
+   "unit": "thermal/heat_engines",
+   "step": 8,
+   "type": "num",
+   "q": "A Carnot engine has efficiency 40%. Lowering its sink temperature by 50 K raises the efficiency to 50%. What is the source temperature? Answer in K.",
+   "answer": {
+    "value": 500,
+    "tol": 0.02,
+    "unit": "K"
+   },
+   "hints": [
+    "$\\eta=1-T_C/T_H$.",
+    "Subtract the two equations."
+   ],
+   "sol": "$1-T_C/T_H=0.4$ and $1-(T_C-50)/T_H=0.5$ give $50/T_H=0.1$, $T_H=500$ K.",
+   "check": "50/0.1"
+  },
+  {
+   "id": "jeea-u4-001",
+   "syl": "u4",
+   "unit": "waves/sound",
+   "step": 7,
+   "type": "num",
+   "q": "A source of 680 Hz moves at 20 m/s straight toward a stationary listener. The speed of sound is 340 m/s. What frequency is heard? Answer in Hz.",
+   "answer": {
+    "value": 722.5,
+    "tol": 0.02,
+    "unit": "Hz"
+   },
+   "hints": [
+    "For a moving source: $f'=f\\,\\frac{v}{v-v_s}$."
+   ],
+   "sol": "$f'=680\\times340/320=722.5$ Hz.",
+   "check": "680*340/320"
+  },
+  {
+   "id": "jeea-u4-002",
+   "syl": "u4",
+   "unit": "waves/sound",
+   "step": 7,
+   "type": "num",
+   "q": "A pipe 85 cm long is closed at one end. The speed of sound is 340 m/s. What is the frequency of its first overtone? Answer in Hz.",
+   "answer": {
+    "value": 300,
+    "tol": 0.02,
+    "unit": "Hz"
+   },
+   "hints": [
+    "A closed pipe has only odd harmonics: $f_n=nv/(4L)$, $n=1,3,5,\\dots$",
+    "The first overtone is $n=3$."
+   ],
+   "sol": "$f_1=340/(4\\times0.85)=100$ Hz; the first overtone is $3f_1=300$ Hz.",
+   "check": "3*340/(4*0.85)"
+  },
+  {
+   "id": "jeea-u4-003",
+   "syl": "u4",
+   "unit": "optics/interference",
+   "step": 8,
+   "type": "num",
+   "q": "In a Young's double-slit experiment with light of 600 nm, a thin glass sheet ($\\mu=1.5$) over one slit shifts the central bright fringe by 5 fringes. How thick is the sheet? Answer in $\\mu$m.",
+   "answer": {
+    "value": 6.0,
+    "tol": 0.02,
+    "unit": "μm"
+   },
+   "hints": [
+    "The sheet adds an optical path $(\\mu-1)t$.",
+    "A shift of $n$ fringes means $(\\mu-1)t=n\\lambda$."
+   ],
+   "sol": "$t=5\\lambda/(\\mu-1)=5(600\\ \\text{nm})/0.5=6.0\\ \\mu$m.",
+   "check": "5*600e-9/0.5/1e-6"
+  },
+  {
+   "id": "jeea-u4-004",
+   "syl": "u4",
+   "unit": "optics/lenses",
+   "step": 8,
+   "type": "num",
+   "q": "A thin biconvex lens ($\\mu=1.5$) has both radii 20 cm. What is its focal length when it is immersed in water ($\\mu=4/3$)? Answer in cm.",
+   "answer": {
+    "value": 80,
+    "tol": 0.02,
+    "unit": "cm"
+   },
+   "hints": [
+    "Lensmaker: $\\frac1f=\\left(\\frac{\\mu_l}{\\mu_m}-1\\right)\\left(\\frac1{R_1}-\\frac1{R_2}\\right)$."
+   ],
+   "sol": "In air $f=20$ cm. In water $\\frac1f=(1.125-1)\\frac{2}{20}=\\frac1{80}$, so $f=80$ cm.",
+   "check": "1/((1.5/(4/3)-1)*(2/20))"
+  },
+  {
+   "id": "jeea-u4-005",
+   "syl": "u4",
+   "unit": "optics/refraction",
+   "step": 7,
+   "type": "num",
+   "q": "A prism has apex angle $60^\\circ$ and refractive index $\\sqrt3$. What is its angle of minimum deviation? Answer in degrees.",
+   "answer": {
+    "value": 60,
+    "tol": 0.02,
+    "unit": "°"
+   },
+   "hints": [
+    "$\\mu=\\frac{\\sin\\frac{A+\\delta_m}2}{\\sin\\frac A2}$."
+   ],
+   "sol": "$\\sin\\frac{60+\\delta_m}{2}=\\sqrt3\\sin30^\\circ=\\frac{\\sqrt3}2$, so $\\frac{60+\\delta_m}2=60^\\circ$ and $\\delta_m=60^\\circ$.",
+   "check": "2*degrees(asin(sqrt(3)*0.5))-60"
+  },
+  {
+   "id": "jeea-u5-001",
+   "syl": "u5",
+   "unit": "em/capacitors",
+   "step": 8,
+   "type": "num",
+   "q": "A parallel-plate capacitor has capacitance $10\\ \\mu\\text{F}$ in air. Half of the plate area (the full gap, side by side) is filled with a dielectric of $K=3$. What is the new capacitance? Answer in $\\mu$F.",
+   "answer": {
+    "value": 20,
+    "tol": 0.02,
+    "unit": "μF"
+   },
+   "hints": [
+    "Two capacitors in parallel, each with half the area."
+   ],
+   "sol": "$C=\\frac{C_0}{2}+\\frac{3C_0}{2}=2C_0=20\\ \\mu$F.",
+   "check": "10/2+30/2"
+  },
+  {
+   "id": "jeea-u5-002",
+   "syl": "u5",
+   "unit": "em/dc_circuits",
+   "step": 8,
+   "type": "num",
+   "q": "Cells of emf 2 V (internal resistance $1\\ \\Omega$) and 4 V ($2\\ \\Omega$) are connected in parallel, positive to positive. What is the emf of the combination? Answer in V.",
+   "answer": {
+    "value": 2.667,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "$\\mathcal{E}_{eq}=\\frac{\\mathcal{E}_1/r_1+\\mathcal{E}_2/r_2}{1/r_1+1/r_2}$."
+   ],
+   "sol": "$\\mathcal{E}=\\frac{2/1+4/2}{1+1/2}=\\frac{4}{1.5}\\approx2.67$ V.",
+   "check": "(2/1+4/2)/(1+0.5)"
+  },
+  {
+   "id": "jeea-u5-003",
+   "syl": "u5",
+   "unit": "em/electrostatics",
+   "step": 8,
+   "type": "num",
+   "q": "A ring of radius 0.30 m carries $10\\ \\mu\\text{C}$ uniformly. Taking $k=9\\times10^9$ in SI units, what is the field magnitude on its axis 0.40 m from the center? Answer in N/C.",
+   "answer": {
+    "value": 288000.0,
+    "tol": 0.02,
+    "unit": "N/C"
+   },
+   "hints": [
+    "Off-axis components cancel by symmetry.",
+    "$E=\\frac{kQx}{(R^2+x^2)^{3/2}}$."
+   ],
+   "sol": "$E=\\frac{(9\\times10^9)(10^{-5})(0.40)}{(0.25)^{3/2}}=\\frac{3.6\\times10^4}{0.125}=2.88\\times10^5$ N/C.",
+   "check": "9e9*1e-5*0.4/(0.25**1.5)"
+  },
+  {
+   "id": "jeea-u5-004",
+   "syl": "u5",
+   "unit": "em/capacitors",
+   "step": 8,
+   "type": "num",
+   "q": "A $2\\ \\mu\\text{F}$ capacitor charged to 100 V is connected across an uncharged $3\\ \\mu\\text{F}$ capacitor. How much energy is lost as charge flows? Answer in mJ.",
+   "answer": {
+    "value": 6,
+    "tol": 0.02,
+    "unit": "mJ"
+   },
+   "hints": [
+    "Charge is conserved: the common voltage is $Q/(C_1+C_2)$.",
+    "Compare $\\tfrac12C_1V_0^2$ with $\\tfrac12(C_1+C_2)V^2$."
+   ],
+   "sol": "$V=200\\ \\mu\\text{C}/5\\ \\mu\\text{F}=40$ V. Energy: $10$ mJ before, $\\tfrac12(5\\times10^{-6})(1600)=4$ mJ after: 6 mJ lost.",
+   "check": "(0.5*2e-6*1e4-0.5*5e-6*1600)*1000"
+  },
+  {
+   "id": "jeea-u5-005",
+   "syl": "u5",
+   "unit": "em/dc_circuits",
+   "step": 7,
+   "type": "num",
+   "q": "A copper wire of cross-section $1.0\\ \\text{mm}^2$ carries 1.6 A. Take the free-electron density as $1.0\\times10^{29}\\ \\text{m}^{-3}$. What is the drift speed? Answer in mm/s.",
+   "answer": {
+    "value": 0.1,
+    "tol": 0.02,
+    "unit": "mm/s"
+   },
+   "hints": [
+    "$I=neAv_d$."
+   ],
+   "sol": "$v_d=\\frac{1.6}{(10^{29})(1.6\\times10^{-19})(10^{-6})}=10^{-4}$ m/s $=0.10$ mm/s.",
+   "check": "1.6/(1e29*1.6e-19*1e-6)*1000"
+  },
+  {
+   "id": "jeea-u6-001",
+   "syl": "u6",
+   "unit": "em/lorentz",
+   "step": 7,
+   "type": "num",
+   "q": "A charged particle passes undeflected through crossed fields $E=1.0\\times10^4$ V/m and $B=0.50$ T. What is its speed? Answer in m/s.",
+   "answer": {
+    "value": 20000.0,
+    "tol": 0.02,
+    "unit": "m/s"
+   },
+   "hints": [
+    "Undeflected means $qE=qvB$."
+   ],
+   "sol": "$v=E/B=2.0\\times10^4$ m/s.",
+   "check": "1e4/0.5"
+  },
+  {
+   "id": "jeea-u6-002",
+   "syl": "u6",
+   "unit": "em/lorentz",
+   "step": 8,
+   "type": "num",
+   "q": "What is the cyclotron frequency of a proton in a 1.0 T field? Answer in MHz.",
+   "answer": {
+    "value": 15.24,
+    "tol": 0.02,
+    "unit": "MHz"
+   },
+   "hints": [
+    "$\\omega=qB/m$ does not depend on speed (non-relativistic).",
+    "$f=\\omega/2\\pi$."
+   ],
+   "sol": "$f=\\frac{eB}{2\\pi m_p}=\\frac{1.602\\times10^{-19}}{2\\pi(1.673\\times10^{-27})}\\approx1.52\\times10^7$ Hz.",
+   "check": "qe*1/(2*pi*mp)/1e6"
+  },
+  {
+   "id": "jeea-u6-003",
+   "syl": "u6",
+   "unit": "em/induction",
+   "step": 8,
+   "type": "num",
+   "q": "A metal rod 1.0 m long rotates at 10 rad/s about one end in a plane perpendicular to a uniform 0.20 T field. What emf appears between its ends? Answer in V.",
+   "answer": {
+    "value": 1.0,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "A piece at distance $r$ moves at $\\omega r$: $d\\mathcal{E}=B\\omega r\\,dr$."
+   ],
+   "sol": "$\\mathcal{E}=\\tfrac12B\\omega L^2=\\tfrac12(0.20)(10)(1.0)^2=1.0$ V.",
+   "check": "0.5*0.2*10*1"
+  },
+  {
+   "id": "jeea-u6-004",
+   "syl": "u6",
+   "unit": "em/magnetic_field",
+   "step": 7,
+   "type": "num",
+   "q": "A 100-turn coil of area $0.010\\ \\text{m}^2$ carries 2.0 A in a 0.50 T field; its normal makes $30^\\circ$ with the field. What torque acts on it? Answer in N m.",
+   "answer": {
+    "value": 0.5,
+    "tol": 0.02,
+    "unit": "N m"
+   },
+   "hints": [
+    "$\\tau=NIAB\\sin\\theta$, with $\\theta$ between the normal and $\\vec B$."
+   ],
+   "sol": "$\\tau=100\\times2.0\\times0.010\\times0.50\\times\\sin30^\\circ=0.50$ N m.",
+   "check": "100*2*0.01*0.5*0.5"
+  },
+  {
+   "id": "jeea-u6-005",
+   "syl": "u6",
+   "unit": "em/ac_circuits",
+   "step": 8,
+   "type": "num",
+   "q": "A series circuit has $R=100\\ \\Omega$, $L=0.50$ H and $C=20\\ \\mu\\text{F}$. At what angular frequency is the current largest? Answer in rad/s.",
+   "answer": {
+    "value": 316.2,
+    "tol": 0.02,
+    "unit": "rad/s"
+   },
+   "hints": [
+    "The current peaks at resonance, where $X_L=X_C$."
+   ],
+   "sol": "$\\omega_0=1/\\sqrt{LC}=1/\\sqrt{10^{-5}}\\approx316$ rad/s.",
+   "check": "1/sqrt(0.5*20e-6)"
+  },
+  {
+   "id": "jeea-u7-001",
+   "syl": "u7",
+   "unit": "modern/photon",
+   "step": 7,
+   "type": "num",
+   "q": "Light of wavelength 200 nm falls on a metal with work function 4.2 eV. What is the stopping potential? Answer in V. (Use $hc=1240$ eV nm.)",
+   "answer": {
+    "value": 2.0,
+    "tol": 0.02,
+    "unit": "V"
+   },
+   "hints": [
+    "$eV_s=\\frac{hc}{\\lambda}-\\phi$."
+   ],
+   "sol": "$\\frac{1240}{200}=6.2$ eV, so $eV_s=6.2-4.2=2.0$ eV and $V_s=2.0$ V.",
+   "check": "1240/200-4.2"
+  },
+  {
+   "id": "jeea-u7-002",
+   "syl": "u7",
+   "unit": "modern/matter_waves",
+   "step": 7,
+   "type": "num",
+   "q": "An electron is accelerated from rest through 150 V. What is its de Broglie wavelength? Answer in Å.",
+   "answer": {
+    "value": 1.0,
+    "tol": 0.02,
+    "unit": "Å"
+   },
+   "hints": [
+    "$\\lambda=h/\\sqrt{2meV}$.",
+    "For electrons, $\\lambda\\approx\\frac{12.27}{\\sqrt V}$ Å."
+   ],
+   "sol": "$\\lambda=12.27/\\sqrt{150}\\approx1.00$ Å.",
+   "check": "h/sqrt(2*me*qe*150)/1e-10"
+  },
+  {
+   "id": "jeea-u7-003",
+   "syl": "u7",
+   "unit": "modern/atoms",
+   "step": 7,
+   "type": "num",
+   "q": "What is the wavelength of the first Balmer line ($n=3\\to2$) of hydrogen? Take $R=1.097\\times10^7\\ \\text{m}^{-1}$. Answer in nm.",
+   "answer": {
+    "value": 656.3,
+    "tol": 0.02,
+    "unit": "nm"
+   },
+   "hints": [
+    "$\\frac1\\lambda=R\\left(\\frac1{2^2}-\\frac1{3^2}\\right)$."
+   ],
+   "sol": "$\\frac1\\lambda=R\\cdot\\frac5{36}$, so $\\lambda=\\frac{36}{5R}\\approx656$ nm.",
+   "check": "36/(5*1.097e7)/1e-9"
+  },
+  {
+   "id": "jeea-u7-004",
+   "syl": "u7",
+   "unit": "modern/nuclear",
+   "step": 7,
+   "type": "num",
+   "q": "The activity of a sample falls to 1/16 of its first value in 40 days. What is the half-life? Answer in days.",
+   "answer": {
+    "value": 10,
+    "tol": 0.02,
+    "unit": "days"
+   },
+   "hints": [
+    "$1/16=(1/2)^4$."
+   ],
+   "sol": "Four half-lives in 40 days: $T_{1/2}=10$ days.",
+   "check": "40/4"
+  },
+  {
+   "id": "jeea-u7-005",
+   "syl": "u7",
+   "unit": "modern/nuclear",
+   "step": 8,
+   "type": "num",
+   "q": "Two deuterium nuclei (2.0141 u each) fuse into helium-4 (4.0026 u). How much energy is released? Use 1 u $=931.5$ MeV. Answer in MeV.",
+   "answer": {
+    "value": 23.85,
+    "tol": 0.02,
+    "unit": "MeV"
+   },
+   "hints": [
+    "$Q=\\Delta m\\,c^2$."
+   ],
+   "sol": "$\\Delta m=2(2.0141)-4.0026=0.0256$ u, so $Q=0.0256\\times931.5\\approx23.8$ MeV.",
+   "check": "(2*2.0141-4.0026)*931.5"
+  }
+ ]
+}

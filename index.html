@@ -5458,7 +5458,7 @@ function learnAreasHtml(){
 /* Numbers the home page and the Learn pages show. PRACTICE_COUNTS is what practice/ holds (tools/build-courses.cjs
    writes the same counts to data/courses.json, and tests/test-learn-path.cjs checks the two agree); the archive's
    come from the catalogue, without what the English site hides. */
-const PRACTICE_COUNTS={calc:461,track:262,contest:599,total:1322,concepts:6,compute:6};
+const PRACTICE_COUNTS={calc:461,track:357,contest:599,total:1417,concepts:6,compute:6};
 function archiveTotals(){
   const t=window.HL_CATALOGUE?.totals;if(!t)return{comps:Object.keys(DATA).length,years:0,live:0};
   let {comps,years,live}=t;

@@ -10,8 +10,8 @@ p_median은 "그 레벨 중앙 학생의 점수 비율"입니다 (`CODEX_PROMPT.
 
 - Codex에 저장소 **HaslaEdu/haslalab.github.io** 를 연결하고 **`main` 브랜치**에서 작업하게 합니다
   (이 라벨링 도구는 main에 합쳐져 있습니다).
-- 문제 묶음은 `tools/problem-bank/difficulty-batches/batch-01.jsonl` … `batch-14.jsonl` 입니다
-  (모두 1322문제, 묶음당 약 95문제). 풀이·정답은 들어 있지 않습니다.
+- 문제 묶음은 `tools/problem-bank/difficulty-batches/batch-01.jsonl` … `batch-15.jsonl` 입니다
+  (모두 1417문제, 묶음당 약 95문제). 풀이·정답은 들어 있지 않습니다.
 
 ## 묶음 하나 라벨링하기 (묶음마다 반복)
 
