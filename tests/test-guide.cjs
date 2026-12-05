@@ -144,3 +144,11 @@ test('handouts: the page talks to the handout API and admins get the upload form
   assert.match(src,/#\/learn\/practice\?mode=custom&unit=/);
   assert.match(src,/#\/community\/write\/qna\?/,'the discussion link opens a Q&A post');
 });
+
+test('the guide front lists the units with chapters and folds the rest of each area into one line',()=>{
+  const js=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','guide.js'),'utf8');
+  assert.match(js,/const ready=rows\.filter\(u=>u\.cs\.length\),later=rows\.filter\(u=>!u\.cs\.length\);/);
+  assert.match(js,/<details class="gd-later"><summary>\$\{ko\(\)\?`준비 중인 단원 \$\{later\.length\}개`/,'one folded line per area');
+  assert.doesNotMatch(js.slice(js.indexOf('id="gdUnits"'),js.indexOf('gd-foot')),/gd-soon-t/,'no "coming soon" tag on every unit');
+  assert.match(js,/<a href="#\/learn\/guide\/\$\{key\}">\$\{esc\(s\.name\[L\(\)\]\)\}<\/a><\/li>`\)\.join\(''\)\}<\/ul><\/details>/,'a folded unit still opens its problems and simulations');
+});

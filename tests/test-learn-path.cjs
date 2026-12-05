@@ -312,14 +312,16 @@ test('the courses: one per study level from the repository\'s own data, every li
   ctx.document={getElementById:id=>id==='courses'?box:null,body:{contains:()=>true}};
   vm.createContext(ctx);vm.runInContext(read('guides.js'),ctx);
   const view=vm.runInContext('window.HL_GUIDES.coursesView()',ctx);
-  assert.match(view,/강의 영상 준비 중/);assert.doesNotMatch(view,PLAIN);
+  /* no video yet: one muted line, not a banner */
+  assert.match(view,/<p class="co-soon-line">강의 영상은 아직 없습니다\./);assert.doesNotMatch(view,/co-soon"|role="note"/);assert.doesNotMatch(view,PLAIN);
   return vm.runInContext('window.HL_GUIDES.coursesMount()',ctx).then(()=>{
     const html=box.innerHTML;
     assert.equal((html.match(/data-level="L\d"/g)||[]).length,4);
     assert.ok(links(html).includes('#/learn/practice?mode=custom&amp;level=L1&amp;unit=mechanics/newton'));
     assert.ok(links(html).includes('#/learn/concepts?sim=pulley-cart'));
     assert.ok(links(html).some(h=>h.startsWith('#/learn/roadmap?stage=')));
-    assert.match(html,/AP · Physics Bowl · F=ma/);assert.match(html,/Physics Bowl 기출/);
+    assert.match(html,/AP · Physics Bowl · F=ma/);
+    assert.doesNotMatch(html,/Physics Bowl 기출|co-later|준비 중/,'each level lists what it holds today, not what is coming');
   });
 });
 
@@ -464,7 +466,7 @@ test('the Workshop: a short page of cards, two plain lists, the makers moved fro
     a.run(`lang=${JSON.stringify(language)}`);
     const html=a.run('viewWorkshop()');
     assert.deepEqual([...html.matchAll(/<a class="ws-card" href="([^"]+)"/g)].map(m=>m[1]),['#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage']);
-    assert.equal((html.match(/class="ws-card ws-soon"/g)||[]).length,1,'only the lab tools are marked as coming');
+    assert.doesNotMatch(html,/ws-soon|준비 중|Coming soon/,'only what works today: the lab tools get a card when they ship');
     assert.match(html,language==='ko'?/<b>그림 제작<\/b>[\s\S]*<b>전산물리 제작<\/b>[\s\S]*<b>작품 공유<\/b>/:/<b>Figures<\/b>[\s\S]*<b>Computational physics<\/b>[\s\S]*<b>Showcase<\/b>/);
     assert.match(html,/id="wsTeachers"/);assert.match(html,/id="wsClubs"/);
     assert.equal((html.match(/<h1\b/g)||[]).length,1);

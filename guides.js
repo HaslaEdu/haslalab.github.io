@@ -56,7 +56,7 @@
     const K=ko();
     return `<div class="shell guide courses"><div class="phead"><p class="eyebrow"><a href="#/learn">${K?'학습':'Learn'}</a> / ${K?'강좌':'Courses'}</p><h1>${K?'강좌':'Courses'}</h1>
       <p class="lede">${K?'레벨마다 단원을 공부할 순서대로 묶었습니다. 단원마다 그 레벨의 연습 문제와 개념 시뮬레이션, 계산물리 문제가 연결됩니다.':'The units of each level in the order to study them. Each unit links that level\'s practice problems, and its concept simulation and computational problem where there is one.'}</p>
-      <p class="co-soon" role="note"><b>${K?'강의 영상 준비 중':'Video lectures coming'}</b> ${K?'아직 강의 영상은 없습니다. 지금은 문제, 시뮬레이션, 로드맵 자료로 공부합니다.':'There are no video lectures yet. For now each course is its problems, simulations and roadmap resources.'}</p></div>
+      <p class="co-soon-line">${K?'강의 영상은 아직 없습니다. 문제, 시뮬레이션, 로드맵 자료로 공부합니다.':'No video lectures yet: each course is its problems, simulations and roadmap resources.'}</p></div>
       <div id="courses"><p class="note">${K?'불러오는 중…':'Loading…'}</p></div></div>`;
   }
   async function coursesMount(){
@@ -70,7 +70,7 @@
     let level=new URLSearchParams(location.hash.split('?')[1]||'').get('level');if(!LEVEL_KEY.test(level||''))level='L1';
     const paint=()=>{
       const L=d.levels.find(x=>x.key===level)||d.levels[0],n=L.key.slice(1);
-      const has=(K?L.has.ko:L.has.en)||[],soon=(K?L.soon.ko:L.soon.en)||[];
+      const has=(K?L.has.ko:L.has.en)||[];
       const groups=[];for(const u of L.units){const a=u.u.split('/')[0];let g=groups.find(x=>x.a===a);if(!g)groups.push(g={a,units:[]});g.units.push(u);}
       let i=0;
       const unitRows=groups.map(g=>`<li class="co-area"><h3>${esc(areaName(g.a))}</h3><ol class="co-units">${g.units.map(u=>`<li><span class="co-no mono">${++i}</span><div><b>${esc(unitName(u.u))}</b>
@@ -83,7 +83,7 @@
       const res=r=>{const u=safe(r.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}${r.author?` <small>${esc(r.author)}</small>`:''}</li>`;};
       box.innerHTML=`<div class="co-tabs" role="tablist" aria-label="${K?'레벨':'Levels'}">${d.levels.map(x=>`<button type="button" role="tab" data-level="${x.key}" aria-selected="${x.key===L.key}"><span class="mono">${K?'레벨':'Level'} ${x.key.slice(1)}</span>${esc(tl(x.name))}</button>`).join('')}</div>
         <section class="co-course" aria-labelledby="coH"><h2 id="coH">${K?'레벨':'Level'} ${n} · ${esc(tl(L.name))}</h2>
-          <p class="co-has">${K?'들어 있는 문제':'In the bank'}: ${has.map(esc).join(' · ')}${soon.length?` <span class="co-later">${soon.map(x=>`<span class="tag">${K?'준비 중':'coming'}</span> ${esc(x)}`).join(' ')}</span>`:''}</p>
+          <p class="co-has">${K?'들어 있는 문제':'In the bank'}: ${has.map(esc).join(' · ')}</p>
           <p><a class="hm-go" href="#/learn/practice?mode=custom&amp;level=${L.key}">${K?'이 레벨 문제로 세트 시작':'Start a set at this level'}</a></p>
           ${L.units.length?`<h3 class="co-h">${K?'단원 순서':'Units in order'}</h3><ol class="co-groups">${unitRows}</ol>`:''}
           ${L.areas.length?`<h3 class="co-h">${K?'분야 순서':'Fields in order'}</h3><p class="note">${K?'이 레벨의 교재 · 대학 문제는 문제 은행에 분야별로 있습니다.':'This level\'s textbook and university problems are in the problem bank, by field.'}</p><ol class="co-units">${areaRows}</ol>`:''}

@@ -1067,8 +1067,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=f85cac028d27">
-<link rel="stylesheet" href="guide.css?v=022546be75f1">
+<link rel="stylesheet" href="site-design.css?v=be5fdbcd711d">
+<link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
 </head>
@@ -1229,9 +1229,9 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
 <script src="hpho.js?v=ea67208eda3b"></script>
-<script src="guides.js?v=2dcd3d5af493"></script>
+<script src="guides.js?v=c614b70c6eb9"></script>
 <script src="weekly-set.js?v=bf8319ae9261"></script>
-<script src="guide.js?v=3470e35a319e"></script>
+<script src="guide.js?v=a6d632171820"></script>
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
@@ -5896,9 +5896,9 @@ const WORKSHOP_TITLES={make:{ko:"문제 제작",en:"Problems"},draw:{ko:"그림 
 const WORKSHOP_ALIAS={gallery:"#/workshop/share",explore:"#/workshop/share",projects:"#/workshop/share"};
 const wsTitle=key=>lang==="ko"?WORKSHOP_TITLES[key].ko:LX(WORKSHOP_TITLES[key].en);
 function viewWorkshop(){
-  const ko=lang==="ko",soon=ko?"준비 중":LX("Coming soon");
+  const ko=lang==="ko";
   const card=(href,title,line)=>`<a class="ws-card" href="${href}"><b>${title}</b><p>${line}</p><span class="ws-open">${ko?"열기":LX("Open")} →</span></a>`;
-  const later=(title,line)=>`<div class="ws-card ws-soon" aria-disabled="true"><b>${title}</b><p>${line}</p><span class="ws-tag">${soon}</span></div>`;
+  /* only what works today: the lab tools (graphs, fits, video tracking) get a card when they ship */
   const list=items=>`<ul>${items.map(t=>`<li>${t}</li>`).join("")}</ul>`;
   return `<div class="shell ws"><div class="phead"><h1>${UI[lang].navWork}</h1>
       <p class="learn-tool-copy">${ko?"수업과 동아리 활동에 쓸 문제, 시험지, 시뮬레이션을 만들고 보관하는 곳입니다.":LX("Make problems, tests and simulations for a class or a club, and keep them in one place.")}</p></div>
@@ -5908,7 +5908,6 @@ function viewWorkshop(){
       ${card("#/workshop/create",wsTitle("create"),ko?"Python과 C로 시뮬레이션을 만들고 이 기기에서 실행합니다.":LX("Build a simulation in Python or C and run it on this device."))}
       ${card("#/workshop/share",wsTitle("share"),ko?"회원들이 공유한 작품을 실행해 보고, 리믹스해서 내 것으로 고쳐 씁니다.":LX("Run what members have shared, and remix a project to make it your own."))}
       ${card("#/workshop/storage",wsTitle("storage"),ko?"시험지, 실험 자료, 사진을 내 계정에 올려 두고 어디서나 내려받습니다.":LX("Keep tests, lab data and photos in your account and download them anywhere."))}
-      ${later(ko?"실험 도구":LX("Lab tools"),ko?"측정값으로 그래프와 맞춤선을 그리고, 실험 영상에서 물체의 위치를 따라갑니다.":LX("Plot readings and fit a line, and track an object through a video of an experiment."))}
     </div>
     ${adFitBanner("primary",true)}
     <div class="ws-who">

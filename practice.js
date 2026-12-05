@@ -9,7 +9,7 @@
   const SESSION=10;
   const copy={
     ko:{
-      lvTitle:'레벨',lvPick:'어떤 문제를 풀까요?',lvIntro:'레벨을 고르면 오늘의 문제와 세트 만들기의 기본 출처가 그 레벨의 문제로 바뀝니다. 언제든 바꿀 수 있습니다.',lvHas:'들어 있는 문제',lvSoon:'준비 중',lvChange:'바꾸기',lvCurrent:'지금 레벨',lvBankNote:'교재 · 대학 문제는 "교재 · 대학 문제" 탭에서 풉니다.',ob_stage:'어느 레벨에서 시작할까요?',quickIntro:'고르면 바로 첫 문제가 나옵니다. 가입하지 않아도 풀 수 있고, 레벨은 언제든 바꿀 수 있습니다.',
+      lvTitle:'레벨',lvPick:'어떤 문제를 풀까요?',lvIntro:'레벨을 고르면 오늘의 문제와 세트 만들기의 기본 출처가 그 레벨의 문제로 바뀝니다. 언제든 바꿀 수 있습니다.',lvHas:'들어 있는 문제',lvChange:'바꾸기',lvCurrent:'지금 레벨',lvBankNote:'교재 · 대학 문제는 "교재 · 대학 문제" 탭에서 풉니다.',ob_stage:'어느 레벨에서 시작할까요?',quickIntro:'고르면 바로 첫 문제가 나옵니다. 가입하지 않아도 풀 수 있고, 레벨은 언제든 바꿀 수 있습니다.',
       wTitle:'풀이 제출',wIntro:'종이에 풀어 사진을 찍거나, 패드에 쓰거나, 파일을 올리면 채점 기준표로 점수를 매깁니다.',wRule:'70% 이상이면 통과하고 다음 문제로 갑니다. 40–69%는 부분 점수: 복습 목록에 넣고 넘어갑니다. 40% 미만이면 힌트를 보고 다시 풀거나 넘어갈 수 있습니다.',
       wPhoto:'사진',wPad:'패드',wFile:'파일',wTake:'사진 찍기 · 고르기',wFilePick:'이미지나 PDF 고르기',wPdfNote:'PDF는 앞 4쪽까지 이미지로 바꿔 보냅니다.',wPdfFail:'이 PDF를 읽지 못했습니다. 페이지를 사진으로 올려 주세요.',wImgFail:'이 파일은 이미지로 읽을 수 없습니다.',
       wPen:'펜',wEraser:'지우개',wThin:'가늘게',wMid:'보통',wThick:'굵게',wUndo:'되돌리기',wClear:'지우기',wAddPage:'페이지로 추가',wPages:'보낼 페이지',wRemove:'빼기',wMax:'4쪽까지 보낼 수 있습니다.',wNone:'보낼 풀이가 없습니다. 사진을 올리거나 패드에 써 주세요.',
@@ -68,7 +68,7 @@
       icCovers:'이 단원에서 배우는 것',icFormula:'핵심 식',icGuide:'개념 정리 읽기',icSim:'개념 시뮬레이션 해 보기',icStart:'문제 풀기',icSkip:'건너뛰기',
       note:'문항 출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 (웹·앱 배포 허가 범위 안에서 제공). 단원 분류 일부는 자동 분류이며 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.'},
     en:{
-      lvTitle:'Level',lvPick:'What do you want to practise?',lvIntro:'Your level decides where today’s problems and the set builder’s default source come from. You can change it at any time.',lvHas:'In the bank',lvSoon:'coming',lvChange:'Change',lvCurrent:'Your level',lvBankNote:'Textbook and university problems are in the Books & university tab.',ob_stage:'Which level do you want to start at?',quickIntro:'Pick one and the first problem opens. No account needed; you can change the level at any time.',
+      lvTitle:'Level',lvPick:'What do you want to practise?',lvIntro:'Your level decides where today’s problems and the set builder’s default source come from. You can change it at any time.',lvHas:'In the bank',lvChange:'Change',lvCurrent:'Your level',lvBankNote:'Textbook and university problems are in the Books & university tab.',ob_stage:'Which level do you want to start at?',quickIntro:'Pick one and the first problem opens. No account needed; you can change the level at any time.',
       wTitle:'Show your working',wIntro:'Solve on paper and take a photo, write on the pad, or upload a file. It is marked against a rubric.',wRule:'70% or more passes and moves you on. 40–69% is partial credit: the problem goes into your review queue and you move on. Below 40% you can look at a hint and try again, or move on.',
       wPhoto:'Photo',wPad:'Pad',wFile:'File',wTake:'Take or choose a photo',wFilePick:'Choose an image or a PDF',wPdfNote:'A PDF is sent as images of its first four pages.',wPdfFail:'This PDF could not be read. Upload the pages as photos.',wImgFail:'This file cannot be read as an image.',
       wPen:'Pen',wEraser:'Eraser',wThin:'Thin',wMid:'Medium',wThick:'Thick',wUndo:'Undo',wClear:'Clear',wAddPage:'Add as a page',wPages:'Pages to send',wRemove:'Remove',wMax:'You can send up to four pages.',wNone:'Nothing to send yet. Add a photo or write on the pad.',
@@ -2191,8 +2191,9 @@
   }
   const levelName=key=>nameOf(H.levelInfo(key).name);
   function levelCards(cur){
-    return H.STUDY_LEVELS.map((L,n)=>{const has=L.has[state.lang]||L.has.en,soon=L.soon[state.lang]||L.soon.en;
-      return `<button type="button" class="unit lvcard${L.key===cur?' cur':''}" data-level="${L.key}" aria-pressed="${L.key===cur}"><span class="lvno">${n+1}</span><span class="name"><b>${esc(nameOf(L.name))}</b><small>${tr('lvHas')}: ${has.map(esc).join(' · ')}</small>${soon.length?`<small class="soon">${soon.map(x=>`<span class="tag">${tr('lvSoon')}</span> ${esc(x)}`).join(' ')}</small>`:''}${L.bank?`<small>${tr('lvBankNote')}</small>`:''}</span></button>`;}).join('');
+    /* each level lists what it holds today; sources still being added are not shown */
+    return H.STUDY_LEVELS.map((L,n)=>{const has=L.has[state.lang]||L.has.en;
+      return `<button type="button" class="unit lvcard${L.key===cur?' cur':''}" data-level="${L.key}" aria-pressed="${L.key===cur}"><span class="lvno">${n+1}</span><span class="name"><b>${esc(nameOf(L.name))}</b><small>${tr('lvHas')}: ${has.map(esc).join(' · ')}</small>${L.bank?`<small>${tr('lvBankNote')}</small>`:''}</span></button>`;}).join('');
   }
   function levelHome(){
     state.mode='level';state.session=null;paintTabs();paintStats();tellUnit('');

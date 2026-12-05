@@ -241,10 +241,13 @@
           <input id="gdQ" type="search" value="${esc(q)}" placeholder="${T('교재에서 찾기: 예) 가속도, 에너지','Search the guide, e.g. acceleration, energy')}" autocomplete="off"></form></div>
       <div id="gdResults"></div>
       <div id="gdUnits" class="gd-units">${(P()?.AREAS||[]).map(a=>{
-        const units=a.subtopics.map(s=>{const key=a.key+'/'+s.key,cs=chapters.filter(c=>c.unit===key);
-          return `<li><a href="#/learn/guide/${key}">${esc(s.name[L()])}</a>${cs.length?` <span class="gd-count">${ko()?cs.length+'편':cs.length+(cs.length>1?' chapters':' chapter')}</span>${cs.some(c=>marks[chapterId(c)])?' <span class="gd-read">✓</span>':''}`:` <span class="gd-soon-t">${T('준비 중','Soon')}</span>`}</li>`;}).join('');
-        return `<section class="gd-area-card"><h2>${esc(a.name[L()])}</h2><ul>${units}</ul></section>`;}).join('')}</div>
-      <p class="note gd-foot">${T('글이 없는 단원은 준비 중입니다. 그동안 단원을 누르면 그 단원의 문제와 시뮬레이션으로 바로 갈 수 있습니다.','Units without chapters are still being written. Open one to go straight to its problems and simulations.')}</p>`;
+        /* the units with chapters, then one folded line for the rest of the area (each still opens its problems) */
+        const rows=a.subtopics.map(s=>({s,key:a.key+'/'+s.key})).map(u=>({...u,cs:chapters.filter(c=>c.unit===u.key)}));
+        const ready=rows.filter(u=>u.cs.length),later=rows.filter(u=>!u.cs.length);
+        const units=ready.map(({s,key,cs})=>`<li><a href="#/learn/guide/${key}">${esc(s.name[L()])}</a> <span class="gd-count">${ko()?cs.length+'편':cs.length+(cs.length>1?' chapters':' chapter')}</span>${cs.some(c=>marks[chapterId(c)])?` <span class="gd-read">${T('읽음','read')}</span>`:''}</li>`).join('');
+        const rest=later.length?`<details class="gd-later"><summary>${ko()?`준비 중인 단원 ${later.length}개`:`${later.length} more unit${later.length>1?'s':''} being written`}</summary><ul>${later.map(({s,key})=>`<li><a href="#/learn/guide/${key}">${esc(s.name[L()])}</a></li>`).join('')}</ul></details>`:'';
+        return `<section class="gd-area-card"><h2>${esc(a.name[L()])}</h2>${units?`<ul>${units}</ul>`:''}${rest}</section>`;}).join('')}</div>
+      <p class="note gd-foot">${T('준비 중인 단원도 누르면 그 단원의 문제와 시뮬레이션으로 바로 갈 수 있습니다.','A unit still being written opens its problems and simulations.')}</p>`;
     const input=document.getElementById('gdQ'),form=document.getElementById('gdSearch');
     const run=()=>{const v=input.value.trim();search(chapters,v);try{history.replaceState(null,'','#/learn/guide'+(v?'?q='+encodeURIComponent(v):''));}catch(e){}};
     input.addEventListener('input',run);form.addEventListener('submit',e=>{e.preventDefault();run();});

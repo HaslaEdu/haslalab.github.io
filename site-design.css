@@ -1124,8 +1124,7 @@ body.hl-site .rm-tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px sol
 body.hl-site .rm-tabs a{padding:8px 14px;color:#4a5568;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-size:14.5px}
 body.hl-site .rm-tabs a[aria-current="page"]{color:#5c438f;border-bottom-color:#7059a4;font-weight:650}
 body.hl-site .rm-stage{scroll-margin-top:130px}body.hl-site .rm-stage.rm-focus{outline:2px solid #b6a6d8;outline-offset:6px;border-radius:8px}
-body.hl-site .co-soon{font:14px/1.5 var(--sans);background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:9px 12px;color:#5a4520;max-width:70ch}
-body.hl-site .co-soon b{margin-right:6px}
+body.hl-site .co-soon-line{margin:var(--s2) 0 0;font:var(--t-sm)/1.5 var(--sans);color:var(--muted);max-width:70ch}
 body.hl-site .co-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px;scrollbar-width:thin}
 body.hl-site .co-tabs button{flex:0 0 auto;display:grid;text-align:left;gap:1px;padding:8px 12px;border:1px solid #d5dbe6;border-radius:10px;background:#fff;color:#263247;font:600 14px var(--sans);cursor:pointer}
 body.hl-site .co-tabs button .mono{font-size:11.5px;font-weight:400;color:#657187}
@@ -1156,7 +1155,6 @@ html[data-theme="dark"] body.hl-site :is(.hm-acts a:not(.hm-go),.lab-open,.co-li
 html[data-theme="dark"] body.hl-site .hm-go{background:#bca0ed;color:#16121d!important}
 html[data-theme="dark"] body.hl-site .co-tabs button[aria-selected="true"]{background:#30243f;border-color:#bca0ed;color:#cfbdf2}
 html[data-theme="dark"] body.hl-site :is(.co-units,.co-units>li,.co-rm,.rm-tabs){border-color:#3b344d}
-html[data-theme="dark"] body.hl-site .co-soon{background:#2b2418;border-color:#5a4a2a;color:#eedcb5}
 /* the Workshop (#/workshop): a few plain cards, two short lists, and the storage page */
 body.hl-site .ws{max-width:1000px;font-family:var(--sans)}
 body.hl-site .ws-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:4px 0 22px}
@@ -1166,8 +1164,6 @@ body.hl-site a.ws-card:hover{border-color:#7059a4}
 body.hl-site .ws-card b{font-size:16px}
 body.hl-site .ws-card p{margin:2px 0 6px;font-size:13.5px;line-height:1.5;color:#4a5568}
 body.hl-site .ws-open{font-size:13.5px;font-weight:600;color:#5c438f}
-body.hl-site .ws-soon{background:#f7f8fb;border-style:dashed}
-body.hl-site .ws-tag{justify-self:start;font-size:12px;font-weight:600;color:#7a6320;background:#fff7e6;border:1px solid #f0d9a8;border-radius:6px;padding:1px 8px}
 body.hl-site .ws-who{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;border-top:1px solid #e3e8f0;padding-top:16px}
 body.hl-site .ws-who h2{font-size:16px;margin:0 0 6px;color:#263247}
 body.hl-site .ws-who ul{margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:#3d4759}
@@ -1218,7 +1214,6 @@ body.hl-site .ws-bad{color:#b42318;font-size:14px}
 body.hl-site .ws-connect h2{font-size:16px;margin:0 0 4px}
 body.hl-site .ws .ws-connect{border-top:1px solid #e3e8f0;padding-top:16px}
 html[data-theme="dark"] body.hl-site :is(.ws-card,.ws-login,.ws-drop,.ws-btn,.ws-edit input,.ws-edit select){background:#1b1825;border-color:#3b344d;color:#ebe8f5}
-html[data-theme="dark"] body.hl-site .ws-soon{background:#16141e}
 html[data-theme="dark"] body.hl-site :is(.ws-card p,.ws-who ul,.ws-login p){color:#c4bfd3}
 html[data-theme="dark"] body.hl-site :is(.ws-note,.ws-meta,.ws-quota p,.ws-hint,.ws-empty){color:#a39cb8}
 html[data-theme="dark"] body.hl-site :is(.ws-who h2,.ws-name){color:#ebe8f5}
@@ -1227,7 +1222,6 @@ html[data-theme="dark"] body.hl-site .ws-btn.pri{background:#bca0ed;border-color
 html[data-theme="dark"] body.hl-site :is(.ws-row,.ws-who){border-color:#3b344d}
 html[data-theme="dark"] body.hl-site .ws-bar{background:#2c2838}
 html[data-theme="dark"] body.hl-site .ws-ext{background:#30243f;color:#cfbdf2}
-html[data-theme="dark"] body.hl-site .ws-tag{background:#2b2418;border-color:#5a4a2a;color:#eedcb5}
 html[data-theme="dark"] body.hl-site .ws-drop.on{background:#241e30}
 @media(max-width:700px){
   body.hl-site .ws-who{grid-template-columns:1fr}

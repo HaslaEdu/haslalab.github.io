@@ -105,6 +105,12 @@ test('the page sends working to the grading endpoint and reports to the report e
   assert.match(js,/accept="\$\{photo\?'image\/\*':'image\/\*,application\/pdf,\.pdf'\}"\$\{photo\?' capture="environment"':''\} multiple/);
   assert.match(js,/r\.status===404&&code!=='read_not_found'\?tr\('wSoon'\)/,'a missing server reads as "not ready"');
   assert.match(css,/\.padcv\{[^}]*touch-action:none/);
-  for(const k of ['wTitle','wSend','wSoon','wLogin','bandPass','bandPartial','bandRetry','lvTitle','lvSoon','rQueued'])assert.match(js,new RegExp(`(^|[\\s,{])${k}:'[^']*[가-힣]`,'m'),k+' ko');
+  for(const k of ['wTitle','wSend','wSoon','wLogin','bandPass','bandPartial','bandRetry','lvTitle','rQueued'])assert.match(js,new RegExp(`(^|[\\s,{])${k}:'[^']*[가-힣]`,'m'),k+' ko');
   assert.doesNotMatch(js,/seamless|unlock|elevate|delve/i);
+});
+
+test('the level cards list only what each level holds today',()=>{
+  const js=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','practice.js'),'utf8');
+  const card=js.slice(js.indexOf('return H.STUDY_LEVELS.map((L,n)=>'),js.indexOf("}).join('');",js.indexOf('return H.STUDY_LEVELS.map((L,n)=>')));
+  assert.match(card,/tr\('lvHas'\)/);assert.doesNotMatch(card,/L\.soon|class="soon"|lvSoon/);
 });
