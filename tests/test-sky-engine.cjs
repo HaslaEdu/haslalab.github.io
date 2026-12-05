@@ -255,3 +255,60 @@ test('the "find tonight" generator makes valid, visible items and is repeatable 
   for(const it of day)assert.equal(it.target.kind,'planet');
   assert.ok(X.validate({id:'x',type:'find',observer:{lat:0,lon:0,utc:'1700-01-01T00:00:00Z'},target:{kind:'star',id:'HIP1'}},cat).includes('observer.utc outside 1800–2050'));
 });
+
+test('Korean particles follow the final syllable: 별 베텔게우스를, 화성을, M31을, M42를, 북극성(폴라리스)을',()=>{
+  const cases=[['베텔게우스','를','가','는','로'],['화성','을','이','은','으로'],['달','을','이','은','로'],['북극성(폴라리스)','을','이','은','으로'],
+    ['M42','를','가','는','로'],['M31','을','이','은','로'],['M10','을','이','은','으로'],['NGC 7000','을','이','은','으로'],['HIP 1234','를','가','는','로'],
+    ['α Ori','를','가','는','로'],['ε Eri','를','가','는','로'],['안드로메다 은하','를','가','는','로'],['오리온 대성운','을','이','은','으로'],['M','을','이','은','으로'],
+    ['Vega','를','가','는','로'],['Orion','을','이','은','으로']];
+  for(const [w,a,b,c,d] of cases){
+    assert.equal(C.josa(w,'을/를'),a,w);assert.equal(C.josa(w,'이/가'),b,w);assert.equal(C.josa(w,'은/는'),c,w);assert.equal(C.josa(w,'으로/로'),d,w);
+  }
+  assert.equal(C.josa('<b>시리우스</b>','을/를'),'를');
+});
+
+test('snapping prefers well-known objects inside the radius and falls back to a designated star',()=>{
+  const obs=E.observer({lat:37.5665,lon:126.978,utc:Date.parse('2026-01-15T12:00:00Z')});
+  const pool=C.snapPool(cat);
+  assert.ok(pool.length>8000,'every catalogue star can be picked');
+  const bet=C.place(cat,obs,{kind:'star',id:'HIP27989'});
+  /* the unnamed star nearest Betelgeuse */
+  let near=null;
+  for(const c of pool){if(c.kind!=='star'||c.id==='HIP27989'||C.tier(cat,c)<2)continue;const p=C.place(cat,obs,c),d=E.sepVec(p.enu,bet.enu);if(d>0.3&&(!near||d<near.d))near={c,d,p};}
+  assert.ok(near&&near.d<5);
+  /* a wide snap radius with the tap right on that faint star still picks Betelgeuse */
+  const wide=C.nearest(cat,obs,near.p.enu,{maxDeg:near.d+0.5,pool});
+  assert.equal(wide.target.id,'HIP27989');assert.equal(wide.tier,0);
+  /* zoomed in (small radius), the faint star is chosen and shows its designation */
+  const tight=C.nearest(cat,obs,near.p.enu,{maxDeg:Math.min(0.2,near.d/2),pool});
+  assert.equal(tight.target.id,near.c.id);assert.equal(tight.tier,2);
+  assert.match(C.designation(cat,tight.target),/^([α-ω]|\d+ |HIP )/);
+  assert.equal(C.designation(cat,{kind:'star',id:'HIP27989'}),'α Ori');
+  assert.equal(C.designation(cat,{kind:'planet',id:'mars'}),'');
+  /* tiers */
+  assert.equal(C.tier(cat,{kind:'planet',id:'moon'}),0);
+  assert.equal(C.tier(cat,{kind:'dso',id:'M42'}),0);
+  assert.equal(C.tier(cat,{kind:'star',id:'HIP32349'}),0);   /* Sirius */
+});
+
+test('label layout: priority order, no overlaps, a budget, and the answer named once',()=>{
+  const vm=require('node:vm'),fs=require('node:fs');
+  const ctx={self:{HL_SKY:{engine:E,catalog:C}}};vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'..','sky','sky-view.js'),'utf8'),ctx);
+  const {layoutLabels}=ctx.self.HL_SKY.view,measure=t=>t.length*7;
+  const items=[
+    {text:'Messier 42',x:100,y:100,r:3,px:11,prio:4,rank:4,key:'dso:M42'},
+    {text:'Betelgeuse',x:100,y:100,r:3,px:11,prio:2,rank:0.5,key:'star:HIP27989'},
+    {text:'Betelgeuse',x:100,y:100,r:12,px:13,prio:0,rank:0,key:'star:HIP27989',force:true,marker:true},
+    {text:'Mars',x:104,y:100,r:6,px:12,prio:1,rank:0,key:'planet:mars'},
+    {text:'Orion',x:300,y:300,px:11,prio:3,rank:0,center:true},
+    {text:'Rigel',x:300,y:301,r:3,px:11,prio:2,rank:0.1,key:'star:HIP24436'}];
+  const out=[...layoutLabels(items,{w:400,h:400,measure})];  /* copy out of the vm realm for deepEqual */
+  assert.equal(out.filter(o=>o.text==='Betelgeuse').length,1,'the answer is drawn once');
+  assert.ok(out.find(o=>o.text==='Betelgeuse').marker);
+  assert.deepEqual(out.map(o=>o.prio),[...out.map(o=>o.prio)].sort((a,b)=>a-b));
+  for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){const a=out[i].box,b=out[j].box;
+    assert.ok(!(a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0),`${out[i].text} overlaps ${out[j].text}`);}
+  const few=[...layoutLabels(items,{w:400,h:400,measure,budget:1})];
+  assert.deepEqual(few.map(o=>o.text),['Betelgeuse','Mars'],'forced marker plus the single most important label');
+});

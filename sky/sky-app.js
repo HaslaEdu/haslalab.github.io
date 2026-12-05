@@ -50,6 +50,7 @@ function mount(host,opts={}){
   host.classList.add('sky-app');host.dataset.skyTheme=prefs.theme;
   host.innerHTML=`<div class="sky-loading" role="status">${L('별 목록을 불러오는 중…','Loading the star catalogue…')}</div>`;
   let destroyed=false,cat=null,view=null,seed=[],mode='practice',runner=null,timerId=0;
+  let pool=null;const snapPool=()=>pool||(pool=C.snapPool(cat));
   const v=opts.version?('?v='+encodeURIComponent(opts.version)):'';
   const get=f=>fetch(base+f+v).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.json();});
   Promise.all([get('data/stars.json'),get('data/dso.json'),get('data/constellations.json'),get('items/seed.json')]).then(([stars,dso,constellations,items])=>{
@@ -76,7 +77,7 @@ function mount(host,opts={}){
       <div class="sky-below" data-below></div>
       <p class="sky-credit">${L('별·천체·별자리 자료','Star, object and constellation data')}: HYG v4.4 (astronexus), OpenNGC (M. Verga), Stellarium “modern” sky culture — CC BY-SA 4.0. ${L('가공 자료도 CC BY-SA 4.0입니다.','Derived data CC BY-SA 4.0.')} <a href="${esc(base)}data/LICENSE-DATA.md" target="_blank" rel="noopener">${L('출처','Sources')}</a></p>`;
     const stage=host.querySelector('[data-stage]');
-    view=SKY.view.create(stage,{catalog:cat,lang,theme:prefs.theme,onTap,onViewChange:()=>{syncDome();if(mode==='editor')editor?.onView();}});
+    view=SKY.view.create(stage,{catalog:cat,lang,theme:prefs.theme,onTap,overlays:()=>stage.querySelectorAll('.sky-zoom button,.sky-hud'),onViewChange:()=>{syncDome();if(mode==='editor')editor?.onView();}});
     stage.prepend(view.wrap);
     view.setLimitMag(prefs.limitMag||5.5);
     host.querySelector('[data-sky-theme-select]').onchange=e=>{prefs.theme=e.target.value;store.set(PREF_KEY,prefs);host.dataset.skyTheme=prefs.theme;view.setTheme(prefs.theme);};
@@ -124,11 +125,12 @@ function mount(host,opts={}){
     R.cur={it,obs,pending:null,answered:false,t0:performance.now()};
     applyItemView(it,obs);
     const name=C.label(cat,it.target,lang);
-    const kindWord=it.target.kind==='planet'?L('행성','planet'):it.target.kind==='dso'?C.typeName(C.resolve(cat,it.target)?.type,lang):L('별','star');
+    const sunMoon=it.target.kind==='planet'&&(it.target.id==='sun'||it.target.id==='moon');
+    const kindWord=sunMoon?'':it.target.kind==='planet'?L('행성','planet'):it.target.kind==='dso'?C.typeName(C.resolve(cat,it.target)?.type,lang):L('별','star');
     let body;
     if(it.type==='find'){
       view.setInteraction('aim');view.setMarkers([]);
-      body=`<p class="sky-q"><span class="sky-kind">${L('찾아 누르기','Find and tap')}</span> ${L(`<b>${esc(name)}</b>(${esc(kindWord)})을(를) 하늘에서 찾아 누르세요.`,`Find <b>${esc(name)}</b> (${esc(kindWord)}) and tap it.`)}</p>
+      body=`<p class="sky-q"><span class="sky-kind">${L('찾아 누르기','Find and tap')}</span> ${L(`${kindWord?esc(kindWord)+' ':''}<b>${esc(name)}</b>${C.josa(name,'을/를')} 하늘에서 찾아 누르세요.`,`Find the ${kindWord?esc(kindWord)+' ':''}<b>${esc(name)}</b> and tap it.`)}</p>
         <p class="sky-hint">${L('손가락을 잠시 누르고 있거나 펜을 대면 돋보기가 나옵니다. 떼면 그 자리가 답이 됩니다.','Hold a finger still, or touch with a pen, for a magnifier; lift to answer there.')}</p>
         <div class="sky-actions"><button type="button" class="sky-btn pri" data-submit disabled>${L('이 위치로 제출','Submit this point')}</button><button type="button" class="sky-btn" data-skip>${L('모르겠어요','Give up')}</button></div>`;
     }else{
@@ -268,11 +270,12 @@ function mount(host,opts={}){
     const t=hit.target,pl=hit.place,o=view.state.obs,rd=o.radecOf(pl.alt,pl.az);
     const kind=t.kind==='planet'?L('태양계 천체','Solar-system body'):t.kind==='dso'?C.typeName(pl.type,lang):L('별','Star');
     const con=pl.con?` · ${esc(C.conName(pl.con,lang))}`:'';
-    return`<p><b>${esc(C.label(cat,t,lang))}</b> <span class="sky-kind">${esc(kind)}</span>${con}</p>
+    const name=C.label(cat,t,lang),des=C.designation(cat,t);
+    return`<p><b>${esc(name)}</b>${des&&des!==name?` <span class="mono">${esc(des)}</span>`:''} <span class="sky-kind">${esc(kind)}</span>${con}</p>
       <p class="mono sky-coords">${L('고도','alt')} ${pl.alt.toFixed(2)}° · ${L('방위','az')} ${pl.az.toFixed(2)}° · RA ${(rd.ra/15).toFixed(3)}h · Dec ${rd.dec.toFixed(2)}° · ${pl.mag!=null?L('등급 ','mag ')+(+pl.mag).toFixed(1):''}</p>`;
   }
   function exploreTap(x,y){
-    const enu=view.unproject(x,y),hit=C.nearest(cat,view.state.obs,enu,{maxDeg:Math.max(1,view.degPerPxAt(x,y)*28)});
+    const enu=view.unproject(x,y),hit=C.nearest(cat,view.state.obs,enu,{maxDeg:Math.max(1,view.degPerPxAt(x,y)*28),pool:snapPool()});
     const box=below().querySelector('[data-info]');if(!box)return;
     if(!hit){view.setMarkers([]);const h=E.horOf(enu);box.innerHTML=`<p class="mono sky-coords">${L('고도','alt')} ${h.alt.toFixed(2)}° · ${L('방위','az')} ${h.az.toFixed(2)}°</p>`;return;}
     view.setMarkers([{enu:hit.place.enu,style:'snap'}]);box.innerHTML=describe(hit);
@@ -340,7 +343,8 @@ function mount(host,opts={}){
       if(!st.target){view.setMarkers([]);return;}
       const pl=C.place(cat,view.state.obs,st.target);
       view.setMarkers([{enu:pl.enu,style:'target',radiusDeg:st.type==='find'?st.tol:null,label:C.label(cat,st.target,lang),key:tkey(st.target)}]);
-      box.innerHTML=`${L('목표','Target')}: <b>${esc(C.label(cat,st.target,lang))}</b> <span class="mono">(${esc(st.target.kind)} ${esc(st.target.id)})</span> · ${L('고도','alt')} ${pl.alt.toFixed(1)}° ${pl.alt<5?`<span class="sky-warn">${L('지평선 근처/아래','near or below the horizon')}</span>`:''}`;
+      const tname=C.label(cat,st.target,lang),des=C.designation(cat,st.target);
+      box.innerHTML=`${L('목표','Target')}: <b>${esc(tname)}</b>${des&&des!==tname?` <span class="mono">${esc(des)}</span>`:''} <span class="mono">(${esc(st.target.kind)} ${esc(st.target.id)})</span> · ${L('고도','alt')} ${pl.alt.toFixed(1)}° ${pl.alt<5?`<span class="sky-warn">${L('지평선 근처/아래','near or below the horizon')}</span>`:''}`;
       choicesUi();
     }
     function choicesUi(){
@@ -407,7 +411,7 @@ function mount(host,opts={}){
     q('[data-import]').onchange=e=>{const f=e.target.files?.[0];if(f)f.text().then(importText);e.target.value='';};
     q('[data-paste]').onclick=()=>importText(q('[data-json]').value);
     editor={
-      tap(x,y){const enu=view.unproject(x,y),hit=C.nearest(cat,view.state.obs,enu,{maxDeg:Math.max(1.5,view.degPerPxAt(x,y)*30)});
+      tap(x,y){const enu=view.unproject(x,y),hit=C.nearest(cat,view.state.obs,enu,{maxDeg:Math.max(1.5,view.degPerPxAt(x,y)*30),pool:snapPool()});
         if(!hit){q('[data-target]').textContent=L('근처에 고를 천체가 없습니다. 더 가까이 누르거나 확대하세요.','Nothing to snap to nearby; tap closer or zoom in.');return;}
         st.target=hit.target;st.choices=null;if(!q('[data-id]').value)q('[data-id]').value=`${st.obs.place||'site'}-${String(hit.target.id).toLowerCase().replace(/\s+/g,'')}`;refreshTarget();},
       onView(){const g=currentView();q('[data-viewinfo]').textContent=`${L('저장될 시야','View to save')}: ${g.mode==='dome'?L('전천','dome'):`${L('고도','alt')} ${g.alt}°, ${L('방위','az')} ${g.az}°`} · ${L('시야각','fov')} ${g.fov}°`;}

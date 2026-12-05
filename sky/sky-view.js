@@ -33,11 +33,12 @@ const font=(px,weight='')=>`${weight} ${px}px system-ui,-apple-system,"Segoe UI"
    constellations 3, deep-sky objects 4) and then rank (magnitude); each tries right, left, above and below its object
    and is dropped if every spot overlaps a label already placed or leaves the canvas. A marker's key drops the ordinary
    label of the same object, so the answer is named once. Forced items (cardinals, markers) are always drawn and
-   do not use the budget. Returns the placed items with tx, ty (text baseline origin). */
-function layoutLabels(items,{w,h,budget=Infinity,measure}){
+   do not use the budget. obstacles ({x0,y0,x1,y1}: marker rings, buttons over the canvas) are kept clear like placed
+   labels. Returns the placed items with tx, ty (text baseline origin). */
+function layoutLabels(items,{w,h,budget=Infinity,measure,obstacles=[]}){
   const markerKeys=new Set(items.filter(i=>i.marker&&i.key).map(i=>i.key));
   const list=items.filter(i=>i.marker||!i.key||!markerKeys.has(i.key)).sort((a,b)=>a.prio-b.prio||a.rank-b.rank);
-  const boxes=[],out=[];let used=0;
+  const boxes=obstacles.slice(),out=[];let used=0;
   const free=b=>{for(const q of boxes)if(b.x0<q.x1&&b.x1>q.x0&&b.y0<q.y1&&b.y1>q.y0)return false;return true;};
   for(const L of list){
     if(!L.force&&used>=budget)continue;
@@ -144,6 +145,13 @@ function create(host,opts={}){
   const meridianAz=(az,step)=>{const a=[];for(let alt=-90;alt<=90;alt+=step)a.push(E.horVec(alt,az));return a;};
   const eqCircle=(fn,step,o)=>{const a=[];for(let t=0;t<=360;t+=step)a.push(o.hor(fn(t)));return a;};
 
+  /* elements laid over the canvas (zoom buttons, the HUD line): labels keep out from under them */
+  function overlayBoxes(){
+    const out=[];if(!opts.overlays)return out;
+    const cr=canvas.getBoundingClientRect();
+    for(const el of opts.overlays()){const r=el.getBoundingClientRect();if(r.width&&r.height)out.push({x0:r.left-cr.left-4,y0:r.top-cr.top-4,x1:r.right-cr.left+4,y1:r.bottom-cr.top+4});}
+    return out;
+  }
   function renderSky(c,cam,{w,h,labels,boost=0}){
     const T=THEMES[st.theme]||THEMES.night,o=st.obs,cut=Math.cos(Math.min(175,Math.max(120,cam.fov/2+35))*D2R);
     const lim=limitFor(cam,boost),zoomBoost=clamp(1+0.18*Math.log2(120/cam.fov),0.85,1.8);
@@ -154,7 +162,7 @@ function create(host,opts={}){
     const g=c.createRadialGradient(cam.cx,cam.cy,0,cam.cx,cam.cy,Math.max(w,h));g.addColorStop(0,top);g.addColorStop(1,bottom);
     c.fillStyle=g;c.fillRect(0,0,w,h);
     /* labels are collected while drawing and placed at the end (layoutLabels): most important first, none overlapping */
-    const queue=[],below=v=>st.show.horizon&&v[2]<-0.003;
+    const queue=[],obstacles=labels?overlayBoxes():[],below=v=>st.show.horizon&&v[2]<-0.003;
     const label=(o,v)=>{if(labels&&!(v&&below(v)))queue.push(o);};
     const onScreen=(p,m=20)=>p&&p.x>-m&&p.x<w+m&&p.y>-m&&p.y<h+m;
 
@@ -259,20 +267,22 @@ function create(host,opts={}){
       if(m.style==='target'||m.style==='highlight'){
         const r=m.radiusDeg?Math.max(10,m.radiusDeg/cam.degPerPx):16;
         c.strokeStyle=m.style==='target'?T.ok:T.mark;c.beginPath();c.arc(p.x,p.y,r,0,7);c.stroke();
+        if(r<=40)obstacles.push({x0:p.x-r-2,y0:p.y-r-2,x1:p.x+r+2,y1:p.y+r+2});
         if(m.style==='highlight'){c.beginPath();for(const a of [0,90,180,270]){const ca=Math.cos(a*D2R),sa=Math.sin(a*D2R);c.moveTo(p.x+ca*(r+4),p.y+sa*(r+4));c.lineTo(p.x+ca*(r+12),p.y+sa*(r+12));}c.stroke();}
       }else if(m.style==='tap'||m.style==='pending'){
         c.strokeStyle=m.style==='tap'?T.mark:T.tap;const r=9;
         c.beginPath();c.moveTo(p.x-r,p.y);c.lineTo(p.x-3,p.y);c.moveTo(p.x+3,p.y);c.lineTo(p.x+r,p.y);c.moveTo(p.x,p.y-r);c.lineTo(p.x,p.y-3);c.moveTo(p.x,p.y+3);c.lineTo(p.x,p.y+r);c.stroke();
         c.beginPath();c.arc(p.x,p.y,r+3,0,7);c.stroke();
+        obstacles.push({x0:p.x-r-5,y0:p.y-r-5,x1:p.x+r+5,y1:p.y+r+5});
       }else if(m.style==='snap'){c.strokeStyle=T.ok;c.setLineDash([3,3]);c.beginPath();c.arc(p.x,p.y,13,0,7);c.stroke();c.setLineDash([]);}
-      if(m.label&&labels!==false)queue.push({text:m.label,x:p.x,y:p.y,r:m.style==='target'||m.style==='highlight'?(m.radiusDeg?Math.max(10,m.radiusDeg/cam.degPerPx):16)+2:13,px:13,weight:'700',color:m.style==='tap'?T.mark:T.ok,prio:0,rank:0,key:m.key,force:true,marker:true});
+      if(m.label&&labels)queue.push({text:m.label,x:p.x,y:p.y,r:m.style==='target'||m.style==='highlight'?(m.radiusDeg?Math.max(10,m.radiusDeg/cam.degPerPx):16)+2:13,px:13,weight:'700',color:m.style==='tap'?T.mark:T.ok,prio:0,rank:0,key:m.key,force:true,marker:true});
       c.lineWidth=1;
     }
     if(queue.length){
       /* the budget follows the visible sky's area: a phone dome gets a couple of dozen labels, a zoomed tablet more */
       const R=cam.scale*2*Math.tan(Math.min(cam.fov,180)*D2R/4),area=Math.min(w*h,Math.PI*R*R);
       const budget=Math.round(clamp(area/(cam.fov>=150?6500:cam.fov>=60?5000:4000),8,150));
-      for(const L of layoutLabels(queue,{w,h,budget,measure:(t,px,wt)=>{c.font=font(px,wt);return c.measureText(t).width;}})){
+      for(const L of layoutLabels(queue,{w,h,budget,obstacles,measure:(t,px,wt)=>{c.font=font(px,wt);return c.measureText(t).width;}})){
         c.font=font(L.px,L.weight);c.fillStyle=L.color;c.fillText(L.text,L.tx,L.ty);
       }
     }
