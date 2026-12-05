@@ -60,7 +60,7 @@ def validate_ap_frq_asset(series_id, year, edition, kind, url, location):
         legacy_year = str(year) in filename or filename.startswith(f"ap{year % 100:02d}_")
         legacy_course = bool(re.search(
             r"physics[-_]c[-_]?mech" if "mech" in AP_COURSE_FILES[series_id]
-            else r"physics[-_]c[-_]?(?:em|electricity)", filename
+            else r"physics[-_]c[-_]?(?:e[-_]?m|elec[-_]mag|electricity)", filename
         ))
         is_question = "free-response-questions" in filename or "-frq-" in filename
         is_marking_guide = "scoring-guidelines" in filename or filename.endswith("_sg.pdf")
