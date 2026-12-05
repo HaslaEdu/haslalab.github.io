@@ -103,12 +103,17 @@ function makeChoices(cat,item,{count=4,seed}={}){
   let pool;
   if(t.kind==='planet')pool=E.PLANETS.map(id=>({kind:'planet',id}));
   else if(t.kind==='dso')pool=cat.dso.filter(d=>/^M\d/.test(d.id)).map(d=>({kind:'dso',id:d.id}));
-  else pool=cat.named.filter(i=>cat.hip[i]&&cat.mag[i]<=Math.max(3.5,t.mag+1.5)).map(i=>({kind:'star',id:'HIP'+cat.hip[i]}));
+  /* well-known names only (those with a Korean name too), and no close companions of the answer such as α Cen B */
+  else pool=cat.named.filter(i=>cat.hip[i]&&!cat.companion[i]&&C.STAR_KO[cat.name[i]]&&cat.mag[i]<=Math.max(2.6,t.mag+1.2)).map(i=>({kind:'star',id:'HIP'+cat.hip[i]}));
+  const tType=t.kind==='dso'?cat.dsoById.get(t.id)?.type:null;
   const scored=pool.filter(c=>!sameTarget(c,it.target)).map(c=>{
     const p=C.place(cat,o,c);const sep=E.sepVec(p.enu,t.enu),dm=Math.abs((p.mag??0)-(t.mag??0));
-    /* close on the sky or close in brightness; a little noise so the same distractors do not always win */
-    return{c,score:Math.min(sep/25,1)+Math.min(dm/2,1)+r()*0.35,label:C.label(cat,c,'en')};
-  }).sort((a,b)=>a.score-b.score);
+    if(sep<0.3)return null;
+    /* close on the sky or close in brightness, up in the same sky, of the same kind; a little noise so the same
+       distractors do not always win */
+    const below=p.alt<0?1.2:0,kind=tType&&cat.dsoById.get(c.id)?.type!==tType?0.4:0;
+    return{c,score:Math.min(sep/30,1)+Math.min(dm/2,1)+below+kind+r()*0.35,label:C.label(cat,c,'en')};
+  }).filter(Boolean).sort((a,b)=>a.score-b.score);
   const seen=new Set([C.label(cat,it.target,'en')]),picked=[];
   for(const s of scored){if(picked.length>=count-1)break;if(seen.has(s.label))continue;seen.add(s.label);picked.push(s.c);}
   return shuffle([it.target,...picked],r);

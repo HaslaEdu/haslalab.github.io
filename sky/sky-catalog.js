@@ -20,6 +20,9 @@ function load({stars,dso,constellations}){
   const con=new Array(n),bayer=new Array(n),flam=new Int16Array(n),name=new Array(n),byHip=new Map(),named=[];
   for(let i=0;i<n;i++){const s=S[i];hip[i]=s[1];ra[i]=s[2];dec[i]=s[3];mag[i]=s[4];bv[i]=s[5]==null?NaN:s[5];pmra[i]=s[6];pmdec[i]=s[7];con[i]=s[8];bayer[i]=s[9];flam[i]=s[10];name[i]=s[11];
     if(s[1])byHip.set(s[1],i);if(s[11])named.push(i);}
+  /* a named star with a brighter named star within 0.2° (α Cen B beside α Cen A) is a companion: never a distractor */
+  const companion=new Uint8Array(n);
+  for(const i of named)for(const j of named)if(j!==i&&mag[j]<mag[i]&&Math.abs(dec[i]-dec[j])<0.2&&E.separation(ra[i],dec[i],ra[j],dec[j])<0.2){companion[i]=1;break;}
   const D=dso.objects.map(o=>({id:o[0],ngc:o[1],type:o[2],ra:o[3],dec:o[4],mag:o[5],maj:o[6],min:o[7],pa:o[8],con:o[9],common:o[10]}));
   const dsoById=new Map(D.map(o=>[o.id,o]));
   for(const o of D)if(o.ngc&&!dsoById.has(o.ngc))dsoById.set(o.ngc,o);
@@ -28,7 +31,7 @@ function load({stars,dso,constellations}){
   for(const f of figures){let v=[0,0,0];for(const l of f.lines)for(const h of l){const i=byHip.get(h);if(i==null)continue;const u=E.vec(ra[i],dec[i]);v[0]+=u[0];v[1]+=u[1];v[2]+=u[2];}
     const p=E.radec(v);f.ra=p.ra;f.dec=p.dec;}
   const edges=(constellations.edges||[]).map(e=>e.p);
-  return{n,ra,dec,mag,bv,pmra,pmdec,hip,con,bayer,flam,name,byHip,named,dso:D,dsoById,figures,edges,licence:{stars:stars.source,dso:dso.source,constellations:constellations.source}};
+  return{n,ra,dec,mag,bv,pmra,pmdec,hip,con,bayer,flam,name,byHip,named,companion,dso:D,dsoById,figures,edges,licence:{stars:stars.source,dso:dso.source,constellations:constellations.source}};
 }
 
 const isKo=lang=>lang==='ko';
@@ -73,7 +76,7 @@ function place(cat,obs,target){
 /* objects a quiz or the editor may use as a target: named stars (to maxStarMag), planets, Sun/Moon, Messier objects */
 function candidates(cat,{maxStarMag=3.5,includeSunMoon=false,messier=true,dsoMaxMag=99}={}){
   const out=[];
-  for(const i of cat.named)if(cat.mag[i]<=maxStarMag&&cat.hip[i])out.push({kind:'star',id:'HIP'+cat.hip[i]});
+  for(const i of cat.named)if(cat.mag[i]<=maxStarMag&&cat.hip[i]&&!cat.companion[i])out.push({kind:'star',id:'HIP'+cat.hip[i]});
   for(const p of E.PLANETS)out.push({kind:'planet',id:p});
   if(includeSunMoon){out.push({kind:'planet',id:'moon'});}
   if(messier)for(const o of cat.dso)if(/^M\d/.test(o.id)&&(o.mag==null||o.mag<=dsoMaxMag))out.push({kind:'dso',id:o.id});

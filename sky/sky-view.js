@@ -172,7 +172,7 @@ function create(host,opts={}){
     if(st.show.dso){
       c.strokeStyle=T.dso;c.lineWidth=1;
       for(const {d,v} of cache.dso){
-        const messier=/^M\d/.test(d.id);if(!messier&&(cam.fov>60||d.mag==null||d.mag>lim+1))continue;
+        const messier=/^M\d/.test(d.id);if(messier?(cam.fov>=100&&!(d.mag<=6)):(cam.fov>60||d.mag==null||d.mag>lim+1))continue;
         const p=cam.project(disp(v));if(!onScreen(p)||p.c<cut)continue;
         const r=Math.max(4,Math.min(30,(d.maj||6)/60/cam.degPerPx/2));
         c.beginPath();
@@ -224,10 +224,10 @@ function create(host,opts={}){
     if(st.show.horizon)drawGround(c,cam,T,w,h);
     if(st.show.cardinals){
       c.font=font(15,'700');c.textAlign='center';c.textBaseline='middle';
-      CARD[st.lang==='ko'?'ko':'en'].forEach((s,k)=>{const p=cam.project(E.horVec(-1.2*cam.degPerPx*10/Math.max(1,cam.degPerPx*10),k*90));
-        const q=cam.project(E.horVec(0,k*90));if(!q||q.c<cut)return;
-        const x=clamp(q.x,14,w-14),y=clamp(q.y+(cam.alt>80?0:12),14,h-14);
-        c.fillStyle=T.card;c.fillText(s,x,y);void p;});
+      CARD[st.lang==='ko'?'ko':'en'].forEach((s,k)=>{
+        /* just below the horizon, pulled toward the nadir side so it does not cover stars */
+        const q=cam.project(E.horVec(-Math.min(4,14*cam.degPerPx),k*90));if(!q||q.c<cut||!onScreen(q,0))return;
+        c.fillStyle=T.card;c.fillText(s,clamp(q.x,14,w-14),clamp(q.y,14,h-14));});
       c.textAlign='start';c.textBaseline='alphabetic';
     }
 
@@ -273,7 +273,7 @@ function create(host,opts={}){
     const [a,b,d]=pts,den=2*(a.x*(b.y-d.y)+b.x*(d.y-a.y)+d.x*(a.y-b.y));
     const nad=cam.project([0,0,-1]);
     c.fillStyle=T.ground;c.strokeStyle=T.groundLine;c.lineWidth=1.5;
-    c.save();c.globalAlpha=st.theme==='paper'?0.9:0.94;
+    c.save();
     if(Math.abs(den)<1e-6){/* a straight horizon */
       const nx=-(b.y-a.y),ny=b.x-a.x,sideN=nad?Math.sign((nad.x-a.x)*nx+(nad.y-a.y)*ny):-1;
       c.beginPath();const L=Math.max(w,h)*4,ux=(b.x-a.x),uy=(b.y-a.y),ul=Math.hypot(ux,uy)||1;
@@ -286,7 +286,7 @@ function create(host,opts={}){
     const inside=nad&&nad.c>-0.999?Math.hypot(nad.x-ux,nad.y-uy)<R:false;
     c.beginPath();
     if(inside){c.arc(ux,uy,R,0,7);c.fill('nonzero');}
-    else{c.rect(-10,-10,w+20,h+20);c.arc(ux,uy,R,0,7,true);c.fill('evenodd');}
+    else{c.rect(-10,-10,w+20,h+20);c.moveTo(ux+R,uy);c.arc(ux,uy,R,0,2*Math.PI);c.fill('evenodd');}
     c.restore();c.beginPath();c.arc(ux,uy,R,0,7);c.stroke();c.lineWidth=1;
   }
 
@@ -326,7 +326,9 @@ function create(host,opts={}){
     let d=(a1-a0)/D2R;if(d>180)d-=360;if(d<-180)d+=360;
     st.view.az=E.norm360(st.view.az-d);viewChanged();
   }
-  function zoomBy(f){st.view.fov=clamp(st.view.fov*f,st.minFov,st.view.mode==='dome'?st.maxFov:150);viewChanged();}
+  /* zooming into the dome turns it into a local view about the zenith (same picture), which can then be panned */
+  function fovTo(v){st.view.fov=clamp(v,st.minFov,st.view.mode==='dome'?st.maxFov:150);if(st.view.mode==='dome'&&st.view.fov<110){st.view.mode='local';st.view.alt=90;}}
+  function zoomBy(f){fovTo(st.view.fov*f);viewChanged();}
   function onDown(ev){
     const type=ev.pointerType||'mouse',t=now();
     if(type==='touch'&&(penDown!=null||t-penUpAt<500||bigTouch(ev)))return;
@@ -355,7 +357,7 @@ function create(host,opts={}){
     if(aim&&aim.id===ev.pointerId){aim.x=p.x;aim.y=p.y;draw();ev.preventDefault();return;}
     if(gesture?.kind==='pinch'&&ptrs.size>=2){
       const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-      if(gesture.d0>10)st.view.fov=clamp(gesture.fov0*gesture.d0/Math.max(10,d),st.minFov,st.view.mode==='dome'?st.maxFov:150);
+      if(gesture.d0>10)fovTo(gesture.fov0*gesture.d0/Math.max(10,d));
       if(st.view.mode==='dome')turnDome({x:gesture.mx,y:gesture.my},{x:mx,y:my});else panBy(mx-gesture.mx,my-gesture.my);
       gesture.mx=mx;gesture.my=my;viewChanged();
     }else if(gesture?.kind==='one'&&q.moved&&!st.frozen){
