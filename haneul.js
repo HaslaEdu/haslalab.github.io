@@ -24,12 +24,12 @@
   const lang=()=>(document.documentElement.lang||'ko').startsWith('ko')?'ko':'en';
   const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기 (하슬라 AI)`,hello:n=>`안녕! 나는 ${n}야. 막히는 문제는 나를 눌러서 물어봐.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
       sad:['괜찮아, 풀이를 같이 보자.','아깝다! 다시 해 보자.','틀려야 늘어!'],cheer:['오늘 목표 달성!','대단해!'],wake:'앗, 깜빡 졸았네.',drag:'우와아—',hi:['뭐 도와줄 거 있어?','물어볼 거 있으면 눌러 줘!'],
-      setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 누르면 하슬라 AI가 열립니다.',setOn:'하늘이 보이기',
+      setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 누르면 하슬라 AI가 열립니다.',setOn:'하늘이 보이기',setFx:'반짝이·물방울 효과',
       skinH:'내 캐릭터로 바꾸기',skinHelp:'그림을 올리면 하늘이 대신 그 캐릭터가 같은 동작으로 움직입니다. 기본 그림 하나만 올려도 되고, 동작마다 따로 올릴 수도 있습니다. 밝은 단색 배경은 자동으로 지웁니다. 이 기기에만 저장됩니다.',
       poses:{walk:'기본',wave:'인사',jump:'기쁨 (점프)',sleep:'잠'},nameL:'이름',cut:'배경 지우기',save:'적용',reset:'기본 하늘이로',saved:'바꿨습니다.',needBase:'기본 그림을 먼저 올려 주세요.',tooBig:'그림이 너무 큽니다.',bad:'그림을 읽지 못했습니다.'},
     en:{name:'Haneul',open:n=>`Ask ${n} (Hasla AI)`,hello:n=>`Hi! I’m ${n}. Stuck on a problem? Tap me and ask.`,happy:['Correct!','Nice!','That’s it!','Great work!'],
       sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',drag:'Wheee—',hi:['Need a hand?','Tap me if you have a question!'],
-      setH:'Haneul',setHelp:'The mascot in the corner. Tap it to open Hasla AI.',setOn:'Show Haneul',
+      setH:'Haneul',setHelp:'The mascot in the corner. Tap it to open Hasla AI.',setOn:'Show Haneul',setFx:'Sparkles and droplets',
       skinH:'Use your own character',skinHelp:'Upload a picture and your character moves in Haneul’s place with the same motions. One picture is enough, or one per pose. A plain light background is removed. Kept on this device only.',
       poses:{walk:'Default',wave:'Hello',jump:'Happy (jump)',sleep:'Asleep'},nameL:'Name',cut:'Remove background',save:'Apply',reset:'Back to Haneul',saved:'Done.',needBase:'Upload the default picture first.',tooBig:'That picture is too large.',bad:'Could not read that picture.'}};
   const t=()=>TXT[lang()];
@@ -55,7 +55,8 @@
 .hn-img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none;-webkit-user-drag:none}
 .hn-img.flip{transform:translateX(-50%) scaleX(-1)}
 .hn-shadow{position:absolute;left:50%;bottom:2px;width:46px;height:8px;margin-left:-23px;border-radius:50%;background:#1b2a4a;opacity:.15}
-.hn-fx{position:absolute;left:-30px;top:-34px;width:140px;height:140px;overflow:visible;pointer-events:none}
+.hn-fxl{position:fixed;inset:0;z-index:62;pointer-events:none;overflow:hidden;contain:strict}
+.hn-fxl img{position:absolute;left:0;top:0;width:auto;max-width:none;will-change:transform,opacity;transform-origin:50% 50%;-webkit-user-drag:none}
 .hn:focus-visible{outline:2px solid #5B42AE;outline-offset:2px;border-radius:16px}
 .hn.drag{cursor:grabbing}
 .hn-bub{position:fixed;z-index:62;max-width:min(240px,70vw);padding:9px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#1d2a48;box-shadow:0 6px 24px rgba(20,30,60,.18);border:1.5px solid #1d2a48;
@@ -75,27 +76,24 @@ html.hn-on .hlai-btn{display:none!important}
 @media(max-width:640px){.hn{width:62px;height:78px;right:6px}.hn-stage{height:72px}html.hlx-has-tabs .hn{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
 @media print{.hn,.hn-bub{display:none!important}}`;
 
-  /* effects drawn around the picture: sparkles, pixel bits, drifting clouds, zZ and a sweat drop */
-  const INK='#1d2a48',SKY='#7cc3ea',SKY2='#4f9bd6',SCARF='#3f7fc6';
-  const FX=`<svg class="hn-fx" viewBox="0 0 140 140" aria-hidden="true">
-  <g class="hn-clouds" fill="#fff" stroke="${INK}" stroke-width="1.4"></g>
-  <g class="hn-spark" fill="#f6d9a6" stroke="${INK}" stroke-width="1.1" opacity="0"><path d="M18 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 52l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M22 104l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z"/><path d="M118 104l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z"/></g>
-  <g class="hn-bits"></g>
-  <g class="hn-z" fill="${SCARF}" opacity="0" font-family="system-ui,sans-serif" font-weight="800"><text x="102" y="40" font-size="11">z</text><text x="110" y="30" font-size="16">Z</text></g>
-  <path class="hn-sweat" d="M106 46c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#dff1ff" stroke="${INK}" stroke-width="1.4" opacity="0"/>
-</svg>`;
-  const NS='http://www.w3.org/2000/svg';
+  /* the effects are pieces cut from the same drawings (sparkles, blue droplets, pixel bits, little clouds, motion lines, zZ),
+     each its own picture in a layer of its own: they come out of Haneul and then fly, fall, twinkle and fade by themselves,
+     without squashing or turning with the body. They can be switched off in Settings. */
+  const FXN=['sparkle','drop-a','drop-b','pixels-a','pixels-b','pixels-c','cloud','lines-l','lines-r','zz'];
+  const fxSrc=k=>`${ROOT}logo/haneul/fx-${k}.webp?v=${VER}`;
+  const FXOFF='hlHaneulFxOff',fxOff=()=>{try{return localStorage.getItem(FXOFF)==='1';}catch(e){return false;}};
 
   let live=null;   /* the running mascot: {el, bub, reload()} */
   function start(aiBtn){
     if(document.querySelector('.hn'))return;
     if(!document.getElementById('hnCss')){const sheet=document.createElement('style');sheet.id='hnCss';sheet.textContent=css;document.head.append(sheet);}
     const el=document.createElement('button');el.type='button';el.className='hn';
-    el.innerHTML=`<span class="hn-shadow"></span><span class="hn-stage"><img class="hn-img" alt="" draggable="false"></span>${FX}`;
+    el.innerHTML=`<span class="hn-shadow"></span><span class="hn-stage"><img class="hn-img" alt="" draggable="false"></span>`;
     const bub=document.createElement('div');bub.className='hn-bub';bub.setAttribute('role','status');bub.setAttribute('aria-live','polite');
-    document.body.append(el,bub);document.documentElement.classList.add('hn-on');
+    const layer=document.createElement('div');layer.className='hn-fxl';layer.setAttribute('aria-hidden','true');
+    document.body.append(el,layer,bub);document.documentElement.classList.add('hn-on');
     const q=s=>el.querySelector(s);
-    const stage=q('.hn-stage'),img=q('.hn-img'),shadow=q('.hn-shadow'),spark=q('.hn-spark'),bitsG=q('.hn-bits'),cloudsG=q('.hn-clouds'),zz=q('.hn-z'),sweat=q('.hn-sweat');
+    const stage=q('.hn-stage'),img=q('.hn-img'),shadow=q('.hn-shadow');
     const label=()=>{el.setAttribute('aria-label',t().open(nameOf()));el.title=nameOf();};label();
 
     /* the pictures, loaded once so a pose change never flickers */
@@ -105,7 +103,8 @@ html.hn-on .hlai-btn{display:none!important}
     const S={sx:new Spring(1,260,14),sy:new Spring(1,260,14),rot:new Spring(0,120,12),dx:new Spring(0,90,11),dy:new Spring(0,90,11),sink:new Spring(0,80,12)};
     let y=0,vy=0,mood='idle',moodUntil=0,lastInput=performance.now(),nextBlink=performance.now()+2500,blinkUntil=0,nextIdle=performance.now()+6000,running=false;
     let pointer=null,drag=null,last=performance.now(),t0=performance.now(),open=false,walk=null,waveUntil=0,lastWave=0,phase=0,shown='';
-    const still=reduce(),bits=[],clouds=[];
+    const still=reduce(),parts=[];let nextZ=0,nextSweat=0,nextTwinkle=0;
+    for(const k of FXN){const i=new Image();i.src=fxSrc(k);}
 
     /* which picture: the pose for the mood, the blink frame for a moment now and then */
     function pose(now){
@@ -118,7 +117,6 @@ html.hn-on .hlai-btn{display:none!important}
     function show(force){const k=pose(performance.now()),u=pics[k]||pics.walk;if(u&&(force||u!==shown)){img.src=u;shown=u;}
       img.classList.toggle('flip',!!(walk&&walk.dir>0));}
     function setMood(m,ms){mood=m;moodUntil=ms?performance.now()+ms:0;
-      spark.setAttribute('opacity',m==='happy'||m==='cheer'?'1':'0');zz.setAttribute('opacity',m==='sleep'?'1':'0');sweat.setAttribute('opacity',m==='sad'?'1':'0');
       show();if(still)render(performance.now());else kick();}
     function hop(power){if(still)return;walk=null;vy=-(power||150);S.sy.v-=3;S.sx.v+=3;kick();}
     let bubTimer=0;
@@ -126,11 +124,36 @@ html.hn-on .hlai-btn{display:none!important}
       place();bub.classList.add('on');clearTimeout(bubTimer);bubTimer=setTimeout(()=>bub.classList.remove('on'),ms||3200);}
     function place(){const r=el.getBoundingClientRect();bub.style.right=Math.max(8,innerWidth-r.right+r.width*0.3)+'px';bub.style.bottom=Math.max(8,innerHeight-r.top+2)+'px';}
 
-    function burst(n){if(still)return;const colours=[INK,SKY,SKY2,'#a9d6f4'];
-      for(let i=0;i<n;i++){const r=document.createElementNS(NS,'rect'),s=2.4+Math.random()*3,side=i%2?1:-1;r.setAttribute('width',s);r.setAttribute('height',s);r.setAttribute('fill',colours[i%4]);bitsG.append(r);
-        const a=-Math.PI*(0.15+0.6*Math.random()),sp=55+Math.random()*80;bits.push({r,x:70+side*(30+Math.random()*12),y:50+Math.random()*30,vx:Math.abs(Math.cos(a))*sp*side,vy:Math.sin(a)*sp,life:0.9+Math.random()*0.5,age:0});}}
-    function drift(){if(still||clouds.length>1)return;const c=document.createElementNS(NS,'path');c.setAttribute('d','M0 8a5 5 0 0 1 5-5 6.5 6.5 0 0 1 12 0 5 5 0 0 1 5 5z');cloudsG.append(c);
-      const left=Math.random()<0.5;clouds.push({c,x:left?0:118,y:95+Math.random()*25,vx:(left?1:-1)*(7+Math.random()*6),age:0,life:7});}
+    /* one effect piece: where it starts (viewport px), how it moves, how long it lives and how it appears and leaves */
+    function emit(k,o){if(still||fxOff()||parts.length>40)return;const i=document.createElement('img');i.src=fxSrc(k);i.alt='';i.draggable=false;layer.append(i);
+      const p={i,k,x:o.x,y:o.y,vx:o.vx||0,vy:o.vy||0,g:o.g||0,drag:o.drag||0,rot:o.rot||0,vr:o.vr||0,s:o.s||0.42,life:o.life||1,age:-(o.delay||0),pop:o.pop!==false,tw:!!o.tw,flip:!!o.flip,w:0,h:0};
+      i.style.opacity='0';parts.push(p);kick();}
+    /* points on the character, in viewport px */
+    const spot=()=>{const r=stage.getBoundingClientRect();return{cx:r.left+r.width/2,top:r.top,head:r.top+r.height*0.3,foot:r.bottom,w:r.width,h:r.height};};
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    /* a happy jump: sparkles pop around the head, droplets and pixel bits fly out and fall, motion lines under the feet */
+    function burst(n){const P=spot();
+      for(let j=0;j<Math.min(4,1+n/4);j++){const side=j%2?1:-1;emit('sparkle',{x:P.cx+side*rnd(P.w*0.45,P.w*0.75),y:P.head+rnd(-P.h*0.35,P.h*0.4),life:rnd(0.7,1.1),tw:true,vr:rnd(-60,60),s:rnd(0.36,0.5),delay:j*0.08});}
+      for(let j=0;j<Math.min(4,n/4);j++){const side=j%2?1:-1;emit(j%2?'drop-a':'drop-b',{x:P.cx+side*P.w*0.4,y:P.head,vx:side*rnd(60,120),vy:-rnd(90,170),g:520,vr:side*rnd(90,240),life:rnd(0.8,1.1),flip:side>0});}
+      for(let j=0;j<Math.min(3,n/5);j++){const side=j%2?-1:1;emit(['pixels-a','pixels-b','pixels-c'][j%3],{x:P.cx+side*P.w*0.45,y:P.head+P.h*0.2,vx:side*rnd(40,90),vy:-rnd(60,130),g:380,life:rnd(0.9,1.3),s:rnd(0.32,0.42),flip:side<0});}
+      emit('lines-l',{x:P.cx-P.w*0.2,y:P.foot+4,vy:30,life:0.45,s:0.4,pop:false});emit('lines-r',{x:P.cx+P.w*0.2,y:P.foot+2,vy:30,life:0.45,s:0.4,pop:false});}
+    function drift(){const P=spot(),left=Math.random()<0.5;emit('cloud',{x:P.cx+(left?-1:1)*P.w*0.9,y:P.foot-rnd(4,P.h*0.4),vx:(left?1:-1)*rnd(8,14),life:6,s:rnd(0.4,0.5),pop:false});}
+    function zee(){const P=spot();emit('zz',{x:P.cx+P.w*0.42,y:P.head-P.h*0.15,vx:rnd(4,10),vy:-rnd(12,18),life:2.2,s:rnd(0.32,0.42),vr:rnd(-8,8)});}
+    function sweatDrop(){const P=spot();emit('drop-a',{x:P.cx+P.w*0.42,y:P.head-P.h*0.05,vy:8,g:40,life:1.2,s:0.4,rot:-20,flip:true});}
+    function twinkle(){const P=spot(),side=Math.random()<0.5?-1:1;emit('sparkle',{x:P.cx+side*rnd(P.w*0.5,P.w*0.7),y:P.head+rnd(-P.h*0.2,P.h*0.3),life:0.8,tw:true,s:rnd(0.3,0.4)});}
+    function stepFx(dt,now){
+      if(mood==='sleep'&&now>nextZ){zee();nextZ=now+1500;}
+      if(mood==='sad'&&now>nextSweat){sweatDrop();nextSweat=now+1100;}
+      if((mood==='happy'||mood==='cheer')&&now>nextTwinkle){twinkle();nextTwinkle=now+260;}
+      for(let j=parts.length-1;j>=0;j--){const p=parts[j];p.age+=dt;if(p.age<0)continue;
+        if(p.age>p.life){p.i.remove();parts.splice(j,1);continue;}
+        if(!p.w&&p.i.naturalWidth){p.w=p.i.naturalWidth*p.s;p.h=p.i.naturalHeight*p.s;p.i.style.width=p.w.toFixed(1)+'px';}
+        p.vy+=p.g*dt;p.vx*=1-p.drag*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+        const f=p.age/p.life,inn=p.pop?Math.min(1,p.age/0.14):1,sc=p.pop?(f<0.14/p.life?0.4+0.6*inn+0.25*Math.sin(inn*Math.PI):1):1,
+          tw=p.tw?0.75+0.25*Math.sin(p.age*22):1,op=Math.min(inn,1-Math.max(0,(f-0.6)/0.4))*(p.k==='cloud'?Math.min(1,p.age,p.life-p.age):1);
+        p.i.style.opacity=Math.max(0,op).toFixed(2);
+        p.i.style.transform=`translate(${(p.x-p.w/2).toFixed(1)}px,${(p.y-p.h/2).toFixed(1)}px) rotate(${p.rot.toFixed(1)}deg) scale(${((p.flip?-1:1)*sc*tw).toFixed(3)},${(sc*tw).toFixed(3)})`;}
+    }
 
     function frame(now){
       const dt=Math.min(0.033,(now-last)/1000);last=now;
@@ -154,15 +177,12 @@ html.hn-on .hlai-btn{display:none!important}
       if(mood==='sleep')S.rot.target=-3+Math.sin((now-t0)/900)*1.5;
       if(drag)S.rot.target=clamp(drag.vx*0.05,-30,30);
       if(mood==='sad')S.rot.target+=(now<moodUntil-1400?Math.sin(now/55)*4:0)-4;
-      if(near&&mood==='idle'&&!drag&&!walk&&now-lastWave>9000){waveUntil=now+1500;lastWave=now;if(Math.random()<0.35)say(pickOne(t().hi),1800);}
+      if(near&&mood==='idle'&&!drag&&!walk&&now-lastWave>9000){waveUntil=now+1500;lastWave=now;twinkle();if(Math.random()<0.35)say(pickOne(t().hi),1800);}
       if(!drag&&mood==='idle'&&!walk&&now>nextIdle){const c=Math.random();
         if(c<0.3)hop(95);else if(c<0.6)walk={dir:-1,x:0,far:40+Math.random()*70};else if(c<0.8){waveUntil=now+1200;}else drift();
         nextIdle=now+6000+Math.random()*9000;}
       for(const s of Object.values(S))s.step(dt);
-      for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.age+=dt;b.vy+=200*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
-        if(b.age>b.life){b.r.remove();bits.splice(i,1);continue;}b.r.setAttribute('x',b.x.toFixed(1));b.r.setAttribute('y',b.y.toFixed(1));b.r.setAttribute('opacity',(1-b.age/b.life).toFixed(2));}
-      for(let i=clouds.length-1;i>=0;i--){const c=clouds[i];c.age+=dt;c.x+=c.vx*dt;if(c.age>c.life){c.c.remove();clouds.splice(i,1);continue;}
-        c.c.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);c.c.setAttribute('opacity',String(Math.min(1,c.age,c.life-c.age)));}
+      stepFx(dt,now);
       show();render(now,bob);
       if(document.hidden||still){running=false;return;}
       requestAnimationFrame(frame);
@@ -171,8 +191,6 @@ html.hn-on .hlai-btn{display:none!important}
       const sx=still?1:S.sx.x,sy=still?1:S.sy.x,rr=still?0:S.rot.x,yy=(still?0:y)+(bob||0);
       stage.style.transform=`translate(0,${yy.toFixed(2)}px) rotate(${rr.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
       const lift=Math.min(1,-(still?0:y)/60);shadow.style.transform=`scaleX(${(1-lift*0.4).toFixed(3)})`;shadow.style.opacity=(0.15*(1-lift*0.6)).toFixed(3);
-      if(mood==='sleep'&&!still){const k=(now/45)%22;zz.setAttribute('transform',`translate(${(Math.sin(now/700)*2).toFixed(1)} ${(-k).toFixed(1)})`);zz.setAttribute('opacity',(1-k/22).toFixed(2));}
-      if((mood==='happy'||mood==='cheer')&&!still)spark.setAttribute('transform',`translate(70 70) scale(${(1+Math.sin(now/160)*0.08).toFixed(3)}) rotate(${(Math.sin(now/220)*6).toFixed(1)}) translate(-70 -70)`);
       const ox=drag?drag.x:still?0:S.dx.x,oy=drag?drag.y:still?0:S.dy.x;
       el.style.transform=Math.abs(ox)>0.05||Math.abs(oy)>0.05?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)`:'';
     }
@@ -209,7 +227,7 @@ html.hn-on .hlai-btn{display:none!important}
     addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='hl-haneul')return;react(e.data.mood);});
     function react(m){lastInput=performance.now();if(m!=='walk')walk=null;
       if(m==='happy'){setMood('happy',1700);hop(180);burst(10);if(Math.random()<0.5)say(pickOne(t().happy),1600);}
-      else if(m==='sad'){setMood('sad',2400);S.sy.v-=2;say(pickOne(t().sad),2400);}
+      else if(m==='sad'){setMood('sad',2400);nextSweat=0;S.sy.v-=2;say(pickOne(t().sad),2400);}
       else if(m==='cheer'){setMood('cheer',2800);hop(230);burst(16);setTimeout(()=>{hop(170);burst(10);},560);say(pickOne(t().cheer),2600);}
       else if(m==='walk'&&!still)walk={dir:-1,x:0,far:70};
       else if(m==='wave'){waveUntil=performance.now()+1600;lastWave=performance.now();}
@@ -254,14 +272,15 @@ html.hn-on .hlai-btn{display:none!important}
   /* Settings ("Learning"): show or hide Haneul, and give it your own look */
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function settingsHtml(){const T=t(),sk=readSkin(),pics=sprites();
-    return `<h3>${T.setH}</h3><p class="set-help">${T.setHelp}</p><label class="set-toggle"><span>${T.setOn}</span><input type="checkbox" id="hnOn"${isOff()?'':' checked'}></label>
+    return `<h3>${T.setH}</h3><p class="set-help">${T.setHelp}</p><label class="set-toggle"><span>${T.setOn}</span><input type="checkbox" id="hnOn"${isOff()?'':' checked'}></label><label class="set-toggle"><span>${T.setFx}</span><input type="checkbox" id="hnFx"${fxOff()?'':' checked'}></label>
     <form class="hn-skin" id="hnSkin"><h4>${T.skinH}</h4><p class="set-help">${T.skinHelp}</p>
       <div class="hn-skin-grid">${POSES.map(p=>`<label class="hn-skin-slot"><img alt="" src="${esc(pics[p])}" data-prev="${p}"><span>${T.poses[p]}</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-pose="${p}"></label>`).join('')}</div>
       <div class="hn-skin-row"><label>${T.nameL} <input type="text" maxlength="12" name="hnName" value="${esc(sk?.name||'')}" placeholder="${esc(TXT[lang()].name)}"></label>
         <label><input type="checkbox" name="hnCut" checked> ${T.cut}</label></div>
       <div class="hn-skin-row"><button class="ds-btn primary sm" type="submit">${T.save}</button><button class="ds-btn ghost sm" type="button" data-hn="reset"${sk?'':' hidden'}>${T.reset}</button><span class="cmerr" role="status"></span></div></form>`;}
   function wireSettings(box){if(!box)return;box.innerHTML=settingsHtml();const T=t(),c=box.querySelector('#hnOn');
-    c.onchange=()=>{try{localStorage.setItem(OFF,c.checked?'0':'1');}catch(e){}if(c.checked)boot();else{document.querySelector('.hn')?.remove();document.querySelector('.hn-bub')?.remove();document.documentElement.classList.remove('hn-on');live=null;}};
+    c.onchange=()=>{try{localStorage.setItem(OFF,c.checked?'0':'1');}catch(e){}if(c.checked)boot();else{document.querySelector('.hn')?.remove();document.querySelector('.hn-fxl')?.remove();document.querySelector('.hn-bub')?.remove();document.documentElement.classList.remove('hn-on');live=null;}};
+    const fx=box.querySelector('#hnFx');fx.onchange=()=>{try{localStorage.setItem(FXOFF,fx.checked?'0':'1');}catch(e){}};
     const form=box.querySelector('#hnSkin'),msg=form.querySelector('.cmerr'),picked={};
     form.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=async()=>{msg.textContent='';const f=inp.files[0];if(!f)return;
       try{picked[inp.dataset.pose]=await prepare(f,form.hnCut.checked);form.querySelector(`[data-prev="${inp.dataset.pose}"]`).src=picked[inp.dataset.pose];}
