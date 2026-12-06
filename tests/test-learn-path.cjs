@@ -171,7 +171,7 @@ test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mar
 });
 
 const PLAIN=/—|unlock|seamless|elevate|comprehensive|empower|journey|잠금 해제|원활|한 단계 높/i;
-test('the home page, first visit: one h1, one button to practice, a problem loaded later, three steps, four things with real numbers, a line for teachers',()=>{
+test('the home page, first visit: one h1, one button to practice, a tour for newcomers, three real numbers, three places to start; no showcase',()=>{
   const a=app('#/'),counts=require('../tools/build-courses.cjs').build().counts;
   assert.deepEqual({...a.run('PRACTICE_COUNTS')},counts,'the practice counts are what practice/ holds');
   assert.equal(a.run('homeReturning()'),false,'no account and no practice on this device: the first-visit page');
@@ -183,19 +183,16 @@ test('the home page, first visit: one h1, one button to practice, a problem load
     assert.equal((html.match(/class="hm-start"/g)||[]).length,1,'one primary button');
     assert.doesNotMatch(html,/ds-btn primary/,'and no other');
     assert.match(html,/<a class="hm-start" href="#\/learn\/practice">/);
-    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제를 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*첫 문제 풀기/:/Solve physics problems at your level[\s\S]*No account needed[\s\S]*Solve your first problem/);
-    assert.match(html,/<button type="button" class="hm-how-link" data-hm-how aria-controls="hmHow">/,'"how does it work" scrolls, never changes the route');
+    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*첫 문제 풀기/:/Physics problems at your level[\s\S]*No account needed[\s\S]*Solve your first problem/);
+    assert.match(html,/<button type="button" class="hm-tour-btn" data-tour>/,'the tour is a button, never a route');
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
-    assert.match(html,/id="hmStrip"[^>]*data-state="wait"/,'the problem is empty until its data arrives');
-    assert.equal((html.match(/<li><span class="hm-step"/g)||[]).length,3,'three steps');
-    const dos=/<ul class="ds-list hm-dos">([\s\S]*?)<\/ul>/.exec(html)[1];
-    assert.deepEqual(links(dos),['#/learn/practice','#/lab','#/archive/contests','#/learn/lab']);
     /* the numbers are the site's own */
-    for(const n of [counts.total,A.comps,a.run('window.HL_CATALOGUE.totals.live')])assert.ok(dos.includes(a.run(`nfmt(${n})`)),String(n));
-    const teach=/<p class="hm-teach">([\s\S]*?)<\/p>/.exec(html)[1];
-    assert.deepEqual(links(teach),['#/workshop','#/workshop?for=clubs'],'teachers and clubs go to the Workshop');
-    assert.equal(hrefs.length,1+4+2,'nothing else to choose from');
-    assert.doesNotMatch(html,/hm-sec|hm-go|hm-grid"|hm-top|hm-door"/,'the old sections are gone');
+    const nums=/<ul class="hm-nums"[^>]*>([\s\S]*?)<\/ul>/.exec(html)[1];
+    for(const n of [counts.total,A.comps,a.run('window.HL_CATALOGUE.totals.live')])assert.ok(nums.includes(a.run(`nfmt(${n})`)),String(n));
+    const paths=/<ul class="hm-paths">([\s\S]*?)<\/ul>/.exec(html)[1];
+    assert.deepEqual(links(paths),['#/learn','#/olympiad','#/workshop']);
+    assert.equal(hrefs.length,1+3,'nothing else to choose from');
+    assert.doesNotMatch(html,/hmStrip|hm-how|hm-dos|hm-teach|hm-sec|hm-go|hm-grid"|hm-top|hm-door"/,'the showcase sections are gone');
     /* the catalogue grows as papers are added; English hides the Korean-only CPhO */
     const listed=a.run('window.HL_CATALOGUE.totals.comps');assert.ok(listed>=56);
     assert.equal(A.comps,language==='en'?listed-1:listed);
@@ -203,6 +200,11 @@ test('the home page, first visit: one h1, one button to practice, a problem load
     for(const view of ['viewLearnHome()','viewLearnLab()','viewWorkshop()','viewWorkshopStorage()'])assert.doesNotMatch(a.run(view),PLAIN,view);
   }
   assert.deepEqual(Runtime.routeNeeds('#/'),[]);
+  /* the first-visit guide: loaded on the site, once per device, the phone's tabs or the top menu, skippable */
+  assert.match(read('index.html'),/<script src="haneul\.js\?v=[^"]+"><\/script>\n<script src="site-tour\.js\?v=[^"]+"><\/script>/);
+  const tour=read('site-tour.js');
+  assert.match(tour,/hlTourDone/);assert.match(tour,/#hlxTabs a\[href=/);assert.match(tour,/#nav a\[href=/);assert.match(tour,/Escape/);assert.match(tour,/prefers-reduced-motion: reduce/);
+  assert.match(tour,/getElementById\('ppSheet'\)/,'the purpose question comes first');
 });
 
 test('the home page, returning: today\'s streak and goal from this device with one button, the review due, the newest papers; nothing invented',()=>{

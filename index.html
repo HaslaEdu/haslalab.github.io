@@ -1067,7 +1067,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=093bfb44fedc">
+<link rel="stylesheet" href="site-design.css?v=9be0f2181810">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1260,7 +1260,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
 <script src="ai-chat.js?v=467988a097e0"></script>
-<script src="haneul.js?v=b8061d29b9bb"></script>
+<script src="haneul.js?v=7f4261369b38"></script>
+<script src="site-tour.js?v=43a520d0627a"></script>
 <script>
 "use strict";
 
@@ -5482,9 +5483,8 @@ function learnParts(){
 const learnPart=key=>learnParts().find(p=>p.key===key);
 
 /* Home (#/): two variants, picked on the device with nothing fetched first.
-   - first visit: one line, one button, one real problem (or, on a wide screen with motion allowed, the drifting strip
-     of practice/home-strip.json, loaded after the first paint), how it works in three steps, four things to do with
-     their real numbers, and a line for teachers;
+   - first visit: a quiet hero (one line, one button, a tour for newcomers, Haneul waving), three of the site's real
+     numbers and three places to start; the first-visit guide (site-tour.js) points at the menu on this device;
    - returning (signed in, or practice days on this device): today's streak and goal with one button, the things to
      do that apply, and the newest papers. The signed-in parts are filled after the first paint (mountHome). */
 const homeToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -5496,27 +5496,29 @@ function homeReturning(){
 function viewHome(){return homeReturning()?viewHomeReturning():viewHomeFirst();}
 function viewHomeFirst(){
   const ko=lang==="ko",A=archiveTotals(),C=PRACTICE_COUNTS;
-  const row=(href,title,note,num,unit)=>`<li><a class="ds-row hm-do" href="${href}"><span class="ds-row-main"><b>${title}</b><span>${note}</span></span><span class="ds-row-end"><b>${num}</b>${unit?` <span>${unit}</span>`:""}</span></a></li>`;
-  const steps=ko?[["레벨 고르기","시험이나 학년에 맞는 레벨을 하나 고릅니다."],["매일 10문제","답을 내면 바로 채점하고, 틀린 문제는 복습으로 다시 나옵니다."],["풀이 사진으로 AI 채점","손으로 쓴 풀이를 올리면 점수와 고칠 습관을 알려 줍니다."]]
-    :[[LX("Pick a level"),LX("Choose the level that fits your exam or year.")],[LX("Ten problems a day"),LX("Each answer is graded at once; the ones you miss come back for review.")],[LX("AI grading from a photo"),LX("Upload a handwritten solution for a score and the habits to fix.")]];
-  return `<div class="shell hm" data-home="first">
+  const path=(href,tag,title,line)=>`<li><a class="hm-path" href="${href}"><span class="hm-path-tag">${tag}</span><b>${title}</b><span>${line}</span><i aria-hidden="true">→</i></a></li>`;
+  return `<div class="shell hm hm-first" data-home="first">
     <section class="hm-hero" aria-labelledby="hmTitle">
-      <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제를 바로 풀어 보세요":LX("Solve physics problems at your level, right now")}</h1>
-      <p class="hm-sub">${ko?"답을 내면 바로 채점하고, 손으로 쓴 풀이는 사진으로 AI가 채점합니다. 가입하지 않아도 됩니다.":LX("Answers are graded at once, and handwritten solutions are graded by AI from a photo. No account needed.")}</p>
-      <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-how-link" data-hm-how aria-controls="hmHow">${ko?"어떻게 작동하나요?":LX("How does it work?")}</button></p>
+      <div class="hm-copy">
+        <p class="hm-eyebrow">${ko?"입문부터 국제물리올림피아드까지":LX("From a first course to the IPhO")}</p>
+        <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
+        <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
+        <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
+      </div>
+      <div class="hm-art" aria-hidden="true"><span class="hm-orb"></span><img src="logo/haneul/wave.webp" alt="" width="200" height="260" decoding="async"></div>
     </section>
-    <div id="ppHome">${ppHomeBlock()}</div>
-    <section class="hm-strip" id="hmStrip" aria-label="${ko?"문제 미리보기":LX("Some of the problems")}" data-state="wait"></section>
-    <section class="hm-how" id="hmHow" aria-labelledby="hmHowH"><h2 id="hmHowH" tabindex="-1">${ko?"어떻게 작동하나요":LX("How it works")}</h2>
-      <ol class="hm-steps">${steps.map(([t,n],k)=>`<li><span class="hm-step" aria-hidden="true">${k+1}</span><b>${t}</b><span>${n}</span></li>`).join("")}</ol></section>
-    <section class="hm-can" aria-labelledby="hmCanH"><h2 id="hmCanH">${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}</h2>
-      <ul class="ds-list hm-dos">
-        ${row("#/learn/practice",learnPart("practice").name,ko?"매일 10문제, 바로 채점":LX("Ten a day, graded at once"),nfmt(C.total),ko?"문제":LX("problems"))}
-        ${row("#/lab",ko?"AI 채점·첨삭":LX("AI grading and review"),ko?"손으로 쓴 풀이를 사진으로":LX("Handwritten solutions from a photo"),ko?"1회 0.3토큰":LX("0.3 token each"),"")}
-        ${row("#/archive/contests",ko?"기출 아카이브":LX("Past papers"),ko?"대회·연도별 문제와 해설":LX("Problems and solutions by competition and year"),nfmt(A.comps),ko?"개 대회":LX("competitions"))}
-        ${row("#/learn/lab",ko?"가상 실험":LX("Virtual experiments"),ko?"올림피아드 실험을 화면에서":LX("Olympiad experiments on screen"),nfmt(A.live),ko?"개":LX("benches"))}
+    <ul class="hm-nums" aria-label="${ko?"하슬라랩의 숫자":LX("HaslaLab in numbers")}">
+      <li><b>${nfmt(C.total)}</b><span>${ko?"연습 문제":LX("practice problems")}</span></li>
+      <li><b>${nfmt(A.comps)}</b><span>${ko?"대회 기출":LX("competitions archived")}</span></li>
+      <li><b>${nfmt(A.live)}</b><span>${ko?"가상 실험":LX("virtual experiments")}</span></li>
+    </ul>
+    <section class="hm-start-where" aria-labelledby="hmWhereH"><h2 id="hmWhereH">${ko?"어디서 시작할까요":LX("Where to start")}</h2>
+      <ul class="hm-paths">
+        ${path("#/learn",ko?"공부":LX("Study"),UI[lang].navLearn,ko?"로드맵, 개념 노트, 강좌, 시뮬레이션":LX("Roadmap, concept notes, courses, simulations"))}
+        ${path("#/olympiad",ko?"대회 준비":LX("Competitions"),UI[lang].navOly,ko?"대회 일정과 기출, 월별 문제":LX("Calendar, past papers, the monthly problem"))}
+        ${path("#/workshop",ko?"선생님":LX("Teachers"),UI[lang].navWork,ko?"시험지 만들기, 학급 과제, 동아리":LX("Make papers, class assignments, clubs"))}
       </ul></section>
-    <p class="hm-teach">${ko?"선생님: 시험지 만들기 · 학급 과제":LX("Teachers: make a paper · class assignments")} <a href="#/workshop">${ko?"워크샵으로 →":LX("Go to the Workshop →")}</a> <a href="#/workshop?for=clubs">${ko?"동아리":LX("For school clubs")}</a></p>
+    <div id="ppHome">${ppHomeBlock()}</div>
   </div>${adFitBanner("home")}`;
 }
 /* the today card from this device's practice record (profile-view.js); mountHome replaces it with the synced one */
@@ -5556,6 +5558,7 @@ function viewHomeReturning(){
    this month's problems and the last AI grading */
 function mountHome(){
   const box=document.querySelector('[data-home]');if(!box)return;
+  const tourBtn=box.querySelector("[data-tour]");if(tourBtn)tourBtn.onclick=()=>window.HL_TOUR?.start(true);
   const how=box.querySelector("[data-hm-how]");
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
   ppWire(box);ppSync();
