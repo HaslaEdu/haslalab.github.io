@@ -1217,7 +1217,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="monthly-figures.js?v=a75f89ada7f1"></script>
 <script src="examdur.js?v=9a7cae160dd1"></script>
 <script src="paper-languages.js?v=62c8dca6b7d1"></script>
-<script src="site-i18n.js?v=93fd4ab87df4"></script>
+<script src="site-i18n.js?v=c9e1f094c6d2"></script>
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=57047175e02a"></script>
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
@@ -5782,6 +5782,7 @@ function learnStudioMode(){
 function viewLearnStudio(){
   const label=lang==="ko"?"문제 제작소":"Problem Studio";
   const mode=learnStudioMode(),query=new URLSearchParams({embed:"1",subject:"physics",mode,lang,theme:document.documentElement.dataset.theme==="dark"?"dark":"light",v:"20261102-home-studio"});
+  if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
   return `<div class="shell learn-studio"><div class="phead">${learnStudioHeading()}</div>
     <iframe id="learnStudioFrame" class="learn-studio-frame" src="studio.html?${query}" data-route-mode="${mode}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
 }
@@ -5874,6 +5875,7 @@ function homeGoalMoment(d){
 function viewWorkshopCreate(){
   const ko=lang==="ko",label=wsTitle("create");
   const asked=new URLSearchParams(location.hash.split("?")[1]||""),query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light"});
+  if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
   const view = asked.get("view");
   query.set("view", /^(?:gallery|play|edit|compute|compute-preview)$/.test(view||"") ? view : "compute");
   if(["draw","problem"].includes(asked.get("from")))query.set("from",asked.get("from"));
@@ -5891,6 +5893,7 @@ addEventListener("message",event=>{
 function viewWorkshopMake(){
   const ko=lang==="ko",label=wsTitle("make");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light"});
+  if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
   const asked=new URLSearchParams(location.hash.split("?")[1]||""),tab=asked.get("tab");if(["vary","tpl","ai"].includes(tab))query.set("tab",tab);
   if(asked.get("from")==="compute")query.set("from","compute");
   /* a shared problem set to open as a new paper (작품 공유's remix or "open in the editor") */
@@ -5906,10 +5909,11 @@ addEventListener("message",event=>{
 
 /* Figures and simulations (#/workshop/draw, draw.html): a mechanics figure drawn by value, printed on a test or run as a
    simulation; the frame reports its height like the problem maker's. */
-const DRAW_FRAME_VERSION="1c3418cab5f9";
+const DRAW_FRAME_VERSION="c56297e70175";
 function viewWorkshopDraw(){
   const label=wsTitle("draw");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light",v:DRAW_FRAME_VERSION});
+  if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
   const asked=new URLSearchParams(location.hash.split("?")[1]||""),t=asked.get("t");if(/^[a-z_]{2,24}$/.test(t||""))query.set("t",t);
   /* a shared figure to open in the editor (작품 공유's remix or "open in the editor"), as the problem maker does */
   if(/^\d{1,9}$/.test(asked.get("share")||"")&&+asked.get("share")>0)query.set("share",asked.get("share"));
@@ -6147,6 +6151,7 @@ function learnSearchHeading(){
 function viewLearnSearch(){
   const label=lang==='ko'?'문제 검색':'Search problems';
   const query=new URLSearchParams({embed:'1',lang,theme:document.documentElement.dataset.theme==='dark'?'dark':'light',v:'20261121-learn01'});
+  if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
   const asked=new URLSearchParams(location.hash.split('?')[1]||'');
   if(/^[a-z_]{2,40}$/.test(asked.get('subject')||''))query.set('subject',asked.get('subject'));
   if(/^[1-5]$/.test(asked.get('stars')||''))query.set('stars',asked.get('stars'));

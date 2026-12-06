@@ -122,9 +122,13 @@
     }
     readyResolve&&readyResolve(true);return true;
   }
-  /* a page opened with ?lang=<one of ours> (the practice, concept and compute frames, teach.html, …) starts by itself;
-     index.html calls start() itself, after reading the saved choice */
-  if(typeof document!=='undefined')try{const q=new URLSearchParams(location.search).get('lang');if(q&&isLang(q)&&!OWN(q)&&!document.documentElement.hasAttribute('data-i18n-manual'))start(q);}catch(e){}
+  /* a page opened with ?lang=<one of ours> (the practice, concept and compute frames) starts by itself; so does a page
+     that only knows Korean and English and is opened with ?lang=en&tl=<one of ours> (studio, create, teach, draw,
+     search): it draws itself in English and the text is swapped. index.html calls start() itself, after reading the
+     saved choice */
+  if(typeof document!=='undefined')try{const p=new URLSearchParams(location.search),q=p.get('lang'),tl=p.get('tl');
+    const want=q&&isLang(q)&&!OWN(q)?q:tl&&isLang(tl)&&!OWN(tl)?tl:null;
+    if(want&&!document.documentElement.hasAttribute('data-i18n-manual'))start(want);}catch(e){}
 
   const api={LANGS,CODES,isLang,flagSvg,t,start,ready,tmpl,norm,worth,SKIP,ATTRS,get active(){return active;}};
   root.HL_I18N=api;

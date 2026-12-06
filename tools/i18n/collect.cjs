@@ -28,7 +28,7 @@ function add(s,from,table=false){
 const SOURCES=['index.html','purpose.js','learner-form.js','home-show.js','site-ux.js','site-tour.js','haneul.js','ai-chat.js','guides.js','guide.js',
   'hpho.js','hpho-exam.js','hpho-phone.js','growth.js','profile-view.js','league-view.js','share-card.js','share-publish.js','workshop-share.js',
   'workshop-projects.js','workshop-compute.js','workshop-connectors.js','workshop-class-storage.js','practice.js','practice-tools.js','learn-path.js',
-  'concepts.js','compute.js','mock-exam.js','account-page.js','account-ui.js','archive-library.js','archive-navigation.js','weekly-set.js','site-design.js'];
+  'concepts.js','compute.js','mock-exam.js','studio.js','create.js','create-studio.js','teach.js','teach-tools.js','draw.js','problem-search.js','share-makers.js','sim-templates.js','account-page.js','account-ui.js','archive-library.js','archive-navigation.js','weekly-set.js','site-design.js'];
 const LIT=String.raw`(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\`(?:[^\`\\]|\\.)*\`)`;
 const unq=s=>s.slice(1,-1);
 for(const f of SOURCES){
@@ -42,14 +42,26 @@ for(const f of SOURCES){
 }
 /* each page's English table: strings only (a function makes its text at run time and is caught in pass 2) */
 const walkObj=(o,from,table=false)=>{if(typeof o==='string')add(o,from,table);else if(Array.isArray(o))o.forEach(x=>walkObj(x,from,table));else if(o&&typeof o==='object')for(const v of Object.values(o))walkObj(v,from,table);};
-function enTable(src,startRe,from){
-  const m=startRe.exec(src);if(!m)return;let i=m.index+m[0].length-1,depth=0,q=null;
+/* the end of the object literal that opens at src[i] ('{'), skipping strings */
+function objEnd(src,i){let depth=0,q=null;
   for(let j=i;j<src.length;j++){const c=src[j];
     if(q){if(c==='\\'){j++;continue;}if(c===q)q=null;continue;}
     if(c==='"'||c==="'"||c==='`'){q=c;continue;}
-    if(c==='{')depth++;else if(c==='}'){depth--;if(!depth){try{walkObj(Function('return '+src.slice(i,j+1))(),from,true);}catch(e){console.warn('table',from,e.message);}return;}}}
+    if(c==='{')depth++;else if(c==='}'){depth--;if(!depth)return j;}}
+  return -1;}
+/* a table may use the page's variables (a count, a limit): every free name is a stand-in that prints as 0, which the
+   template turns into {0} like any number */
+const STANDIN=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'0':k==='toString'||k==='valueOf'?()=>'0':STANDIN,apply:()=>STANDIN});
+const SCOPE=new Proxy({},{has:()=>true,get:(t,k)=>k===Symbol.unscopables?undefined:STANDIN});
+function table(src,i,from){const j=objEnd(src,i);if(j<0)return -1;
+  try{walkObj(Function('scope','with(scope){return ('+src.slice(i,j+1)+')}')(SCOPE),from,true);}catch(e){console.warn('table',from,e.message);}return j;}
+/* each page's English strings: an "en: {…}" table, or the second half of "T = ko ? {…} : {…}" */
+function enTables(src,from){
+  for(const m of src.matchAll(/\n\s*en\s*:\s*\{/g))table(src,m.index+m[0].length-1,from+' en');
+  for(const m of src.matchAll(/\bko\s*\?\s*\{/g)){const j=objEnd(src,m.index+m[0].length-1);if(j<0)continue;
+    const rest=/^\s*:\s*\{/.exec(src.slice(j+1));if(rest)table(src,j+1+rest[0].length-1,from+' en');}
 }
-enTable(read('practice.js'),/\n\s*en\s*:\s*\{/,'practice.js copy.en');
+for(const f of SOURCES)if(fs.existsSync(path.join(ROOT,f)))enTables(read(f),f);
 {const P=require(path.join(ROOT,'purpose.js'));for(const p of P.PURPOSES){add(p.en,'purpose');add(p.subEn,'purpose');for(const l of p.links)add(l[2],'purpose');}}
 {const H=require(path.join(ROOT,'practice-tools.js'));for(const L of H.STUDY_LEVELS){add(L.name.en,'levels');walkObj(L.has.en,'levels');walkObj(L.soon.en,'levels');}}
 const staticN=out.size;
@@ -86,7 +98,7 @@ async function crawl(){
   /* the practice page on its own, every tab */
   for(const m of ['','?mode=tracks','?mode=exam','?mode=set','?mode=custom','?mode=review','?mode=league','?mode=class','?mode=bank','?mode=contest','?mode=diag','?mode=start']){
     try{await p.goto('http://site.test/practice.html?lang=en'+(m?'&'+m.slice(1):''));await p.waitForTimeout(2500);await harvest(p,'practice'+m);}catch(e){}}
-  for(const pg of ['concepts.html','compute.html']){try{await p.goto('http://site.test/'+pg+'?lang=en');await p.waitForTimeout(2000);await harvest(p,pg);}catch(e){}}
+  for(const pg of ['concepts.html','compute.html','studio.html','create.html','teach.html','draw.html','problem-search.html']){try{await p.goto('http://site.test/'+pg+'?lang=en');await p.waitForTimeout(2000);await harvest(p,pg);}catch(e){}}
   await b.close();
 }
 (async()=>{

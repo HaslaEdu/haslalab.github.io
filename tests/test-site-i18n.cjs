@@ -23,3 +23,9 @@ test('the welcome levels are the practice page levels',()=>{
 test('Haneul, not "Hasla AI", is the assistant name',()=>{
   for(const f of ['ai-chat.js','site-ux.js','haneul.js','privacy.html'])assert.doesNotMatch(fs.readFileSync(path.join(root,f),'utf8'),/하슬라 AI|Hasla AI/,f);
 });
+test('the Korean/English-only frames load the translator and get the reader language as tl',()=>{
+  for(const f of ['studio.html','create.html','teach.html','draw.html','problem-search.html'])assert.match(fs.readFileSync(path.join(root,f),'utf8'),/src="site-i18n\.js\?v=[0-9a-f]+"/,f);
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.equal((html.match(/if\(uiLang!=="ko"&&uiLang!=="en"\)query\.set\("tl",uiLang\);/g)||[]).length,5);
+  assert.match(fs.readFileSync(path.join(root,'site-i18n.js'),'utf8'),/p\.get\('tl'\)/);
+});
