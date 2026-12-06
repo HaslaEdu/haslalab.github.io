@@ -13,14 +13,14 @@ const I=require(path.join(ROOT,'site-i18n.js'));
 const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const out=new Map();   /* key → where it was seen first */
 const HANGUL=/[ㄱ-ㆎ가-힣]/;
-function add(s,from){
+function add(s,from,table=false){
   if(typeof s!=='string')return;
   /* a template literal's ${…} is a value the page fills in: as a number it matches {n} */
   const t=s.replace(/\$\{[^}]*\}/g,'0').replace(/\\n/g,' ').replace(/\\(['"`\\])/g,'$1');
   if(!I.worth(t))return;
   if(/<[a-z][\s\S]*>/i.test(t)){for(const piece of t.split(/<[^>]+>/))add(piece,from);return;}
   if(/\$\{|=>|\)\?|\]\.|\bfunction\b|&&|\|\|/.test(s))return;   /* code caught by the pair pattern */
-  if(/^[\w.-]+\.(js|css|json|png|svg|html|pdf)$/i.test(t)||/^(https?:|#\/|\.\.?\/)/.test(t)||/^[a-z0-9_-]+$/.test(t))return;   /* file names, links, ids */
+  if(/^[\w.-]+\.(js|css|json|png|svg|html|pdf)$/i.test(t)||/^(https?:|#\/|\.\.?\/)/.test(t)||(!table&&/^[a-z0-9_-]+$/.test(t)))return;   /* file names, links, ids (a word from a string table is a label) */
   const {key}=I.tmpl(t);if(!out.has(key))out.set(key,from);
 }
 
@@ -41,13 +41,13 @@ for(const f of SOURCES){
   for(const m of src.matchAll(new RegExp('\\btx\\(\\s*('+LIT+')','g')))add(unq(m[1]),f);
 }
 /* each page's English table: strings only (a function makes its text at run time and is caught in pass 2) */
-const walkObj=(o,from)=>{if(typeof o==='string')add(o,from);else if(Array.isArray(o))o.forEach(x=>walkObj(x,from));else if(o&&typeof o==='object')for(const v of Object.values(o))walkObj(v,from);};
+const walkObj=(o,from,table=false)=>{if(typeof o==='string')add(o,from,table);else if(Array.isArray(o))o.forEach(x=>walkObj(x,from,table));else if(o&&typeof o==='object')for(const v of Object.values(o))walkObj(v,from,table);};
 function enTable(src,startRe,from){
   const m=startRe.exec(src);if(!m)return;let i=m.index+m[0].length-1,depth=0,q=null;
   for(let j=i;j<src.length;j++){const c=src[j];
     if(q){if(c==='\\'){j++;continue;}if(c===q)q=null;continue;}
     if(c==='"'||c==="'"||c==='`'){q=c;continue;}
-    if(c==='{')depth++;else if(c==='}'){depth--;if(!depth){try{walkObj(Function('return '+src.slice(i,j+1))(),from);}catch(e){console.warn('table',from,e.message);}return;}}}
+    if(c==='{')depth++;else if(c==='}'){depth--;if(!depth){try{walkObj(Function('return '+src.slice(i,j+1))(),from,true);}catch(e){console.warn('table',from,e.message);}return;}}}
 }
 enTable(read('practice.js'),/\n\s*en\s*:\s*\{/,'practice.js copy.en');
 {const P=require(path.join(ROOT,'purpose.js'));for(const p of P.PURPOSES){add(p.en,'purpose');add(p.subEn,'purpose');for(const l of p.links)add(l[2],'purpose');}}
