@@ -119,9 +119,13 @@ export function cleanDailyPrefs(v) {
   const units = list(v.units, x => UNIT_KEY.test(x), 60), unitsOff = list(v.unitsOff, x => UNIT_KEY.test(x) && !units.includes(x), 60);
   const review = Number.isFinite(Number(v.review)) ? clamp(Math.round(Number(v.review) / 5) * 5, 0, 50) : 20;
   const time = Number.isFinite(Number(v.time)) ? clamp(Math.round(Number(v.time)), 0, 30) : 0;
+  /* the set by format: how many multiple-choice, short-answer and written problems, 0-20 each; none set, null */
+  const mix = v.mix && typeof v.mix === 'object' && !Array.isArray(v.mix)
+    ? Object.fromEntries(PREF_FORMATS.map(f => [f, clamp(Math.floor(Number(v.mix[f]) || 0), 0, 20)])) : null;
   return {
     levels, off: list(v.off, x => SOURCE_KEY.test(x), 30), units, unitsOff,
     formats: formats.length ? formats : [...PREF_FORMATS],
+    mix: mix && PREF_FORMATS.some(f => mix[f] > 0) ? mix : null,
     diff: PREF_DIFFS.includes(v.diff) ? v.diff : 'mid', review, time, lang: PREF_LANGS.includes(v.lang) ? v.lang : 'any',
     at: Math.max(0, Math.floor(Number(v.at) || 0))
   };

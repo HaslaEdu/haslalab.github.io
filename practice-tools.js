@@ -269,6 +269,8 @@
   function probLabel(p,lang){const b=diffBand(p),w=(DIFF_WORDS[lang]||DIFF_WORDS.en)[b];return{band:b,word:w,pct:Math.round(100*p)};}
 
   /* ── the learner's settings for the daily problems (the server's cleanDailyPrefs is the same) ── */
+  const MIX_MAX=20,DEFAULT_MIX={mc:5,short:3,written:2};
+  const mixTotal=m=>m?PREF_FORMATS.reduce((n,f)=>n+(m[f]|0),0):0;
   const PREF_LEVELS=['L1','L2','L3','L4'],PREF_FORMATS=['mc','short','written'],PREF_DIFFS=['easy','mid','hard'],PREF_LANGS=['any','mine'];
   const SOURCE_KEY=/^(?:calc|track:[a-z0-9]{1,16}|contest:[a-z0-9]{1,16})$/,UNIT_KEY=/^[a-z]+\/[a-z_]+$/;
   function cleanDailyPrefs(v){
@@ -278,7 +280,9 @@
     const units=list(v.units,x=>UNIT_KEY.test(x),60),unitsOff=list(v.unitsOff,x=>UNIT_KEY.test(x)&&!units.includes(x),60);
     const review=Number.isFinite(Number(v.review))?clampN(Math.round(Number(v.review)/5)*5,0,50):20;
     const time=Number.isFinite(Number(v.time))?clampN(Math.round(Number(v.time)),0,30):0;
-    return{levels,off:list(v.off,x=>SOURCE_KEY.test(x),30),units,unitsOff,formats:formats.length?formats:[...PREF_FORMATS],
+    /* the set by format: how many multiple-choice, short-answer and written problems (0–20 each); none set, the old mix */
+    const mix=isObj(v.mix)?Object.fromEntries(PREF_FORMATS.map(f=>[f,clampN(Math.floor(Number(v.mix[f])||0),0,MIX_MAX)])):null;
+    return{levels,off:list(v.off,x=>SOURCE_KEY.test(x),30),units,unitsOff,formats:formats.length?formats:[...PREF_FORMATS],mix:mix&&PREF_FORMATS.some(f=>mix[f]>0)?mix:null,
       diff:PREF_DIFFS.includes(v.diff)?v.diff:'mid',review,time,lang:PREF_LANGS.includes(v.lang)?v.lang:'any',at:Math.max(0,Math.floor(Number(v.at)||0))};
   }
   /* the newer of the account's and this browser's */
@@ -305,14 +309,14 @@
     });
   }
   function dailyPlan(pool,ctx){
-    const c=ctx||{},P=cleanDailyPrefs(c.prefs)||cleanDailyPrefs({}),count=Math.max(1,Math.min(50,Math.floor(Number(c.count)||10)));
+    const c=ctx||{},P=cleanDailyPrefs(c.prefs)||cleanDailyPrefs({}),mix=P.mix,count=mix?Math.min(50,mixTotal(mix)):Math.max(1,Math.min(50,Math.floor(Number(c.count)||10)));
     const fmt=c.fmt||(i=>i.kind==='contest'?'written':'mc'),itemR=c.itemR||(i=>num(i.r)?i.r:itemPrior(i)),skills=c.skills||{},recent=c.recent||{},solved=c.solved||{},wrong=c.wrong||{};
     const now=c.now??Math.floor(Date.now()/1000),seed=String(c.seed||''),pT=DIFF_P[P.diff];
     const rL=lv=>num(c.rLevel?.(lv))?c.rLevel(lv):dailyStart(lv||'L1');
     const byId=new Map();for(const i of pool||[])if(i&&!byId.has(i.id))byId.set(i.id,i);
     const all=[...byId.values()];
     /* the filters, loosened one at a time while too few problems are left */
-    const skip=new Set(),notes=[];let cand=filterPool(all,P,fmt,skip);
+    const skip=new Set(mix?['formats']:[]),notes=[];let cand=filterPool(all,P,fmt,skip);
     for(const step of ['formats','units','sources']){if(cand.length>=count)break;skip.add(step);notes.push(step);cand=filterPool(all,P,fmt,skip);}
     if(cand.length<count&&cand.length<all.length){notes.push('all');cand=all;}
     const view=i=>{const r=itemR(i),rE=effRating(rL(i.lv),skills[i.u]),p=expectedP(rE,r);return{...i,r,p,rEff:rE};};
@@ -329,6 +333,28 @@
       const seen=recent[i.id]&&now-recent[i.id]<14*86400?3:0,done=solved[i.id]?2:0,lang=P.lang==='mine'&&srcLang(i)!=='*'&&srcLang(i)!==c.lang?0.5:0;
       return{v,cost:Math.abs(v.r-t)/100+seen+done-weak(i)+lang+0.6*seedRand(seed,i.id),w:weak(i)};});
     const perUnit={},perFmt={};
+    const why=v=>v.w>=0.3&&v.v.kind!=='contest'?'weak':Math.abs(v.v.p-pT)>0.12&&v.v.p<pT?'stretch':'new';
+    /* a set by format: each review takes a place of a format it can be shown in (its own first), then each format is
+       filled in turn (multiple choice, short answer, written) from the problems that can be shown that way; a format
+       with too few is filled from the others, and said */
+    if(mix){
+      const can=c.can||((i,f)=>f===fmt(i)),left={...mix},order=PREF_FORMATS;
+      for(const r of chosen){const f=[fmt(r),...order].find(f=>left[f]>0&&can(r,f));if(f){left[f]--;r.dfmt=f;}else r.dfmt=fmt(r);}
+      for(const f of order){
+        while(left[f]>0){
+          let best=-1,bc=Infinity;
+          for(let k=0;k<base.length;k++){const b=base[k];if(!can(b.v,f))continue;const x=b.cost+1*(perUnit[b.v.u]||0);if(x<bc){bc=x;best=k;}}
+          if(best<0)break;
+          const b=base.splice(best,1)[0];perUnit[b.v.u]=(perUnit[b.v.u]||0)+1;left[f]--;chosen.push({...b.v,why:why(b),dfmt:f});
+        }
+      }
+      const short=order.filter(f=>left[f]>0);
+      if(short.length){notes.push('mix');
+        while(chosen.length<count&&base.length){const b=base.shift();const f=order.find(f=>can(b.v,f))||fmt(b.v);chosen.push({...b.v,why:why(b),dfmt:f});}}
+      const rank={mc:0,short:1,written:2};
+      const rev=chosen.filter(x=>x.why==='review'),rest=chosen.filter(x=>x.why!=='review').sort((a,b)=>rank[a.dfmt]-rank[b.dfmt]);
+      return{items:[...rev,...rest],pool:cand,notes,matches:cand.length,target:pT,mix:{...mix}};
+    }
     while(chosen.length<count&&base.length){
       let best=-1,bc=Infinity;
       for(let k=0;k<base.length;k++){const b=base[k],x=b.cost+1*(perUnit[b.v.u]||0)+0.3*(perFmt[fmt(b.v)]||0);if(x<bc){bc=x;best=k;}}
@@ -661,7 +687,7 @@
   }
 
   return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,pickRating,unitAlpha,effRating,SOURCES,outcomeOf,selfMarked,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
-    PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
+    PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,MIX_MAX,DEFAULT_MIX,mixTotal,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
     LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,

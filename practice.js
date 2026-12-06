@@ -36,7 +36,7 @@
       right:'정답입니다.',wrong:'오답입니다. 정답은',up:'단계가 올랐습니다',down:'한 단계 쉬운 문제로 갑니다',
       result:'맞힌 문제',of:'/',done:'세션 완료',loading:'문제를 불러오는 중…',failed:'문제를 불러오지 못했습니다.',retry:'다시 시도',
       pdf:'원본 시험지',quit:'← 목록',time:'권장 시간',sec:'초',progress:'해결',skip:'건너뛰기',skipped:'건너뜀',
-      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · JEE · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천',todayTitle:'오늘의 10문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
+      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · JEE · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
       bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
       solvedIt:'풀었어요',missedIt:'못 풀었어요',original:'원문 보기',translated:'번역 보기',noKo:'한국어 번역이 아직 없어 원문을 보여 줍니다.',draft:'하슬라랩 작성 풀이 · 검수 전',refFig:'참고 그림',empty:'이 조건의 문제가 더 없습니다. 난이도나 분야를 바꿔 보세요.',
       contestPick:'대회를 고르면 기출 문제가 하나씩 나옵니다. PDF로 풀고, 풀이를 확인한 뒤 스스로 채점하세요.',paper:'문제',solution:'풀이',noContestSol:'이 문제는 공식 풀이가 없습니다.',problems:'문제',another:'다른 문제',figInPdf:'그림은 아래 원본 PDF에서 볼 수 있습니다.',transcribed:'문제 글은 원본 PDF에서 옮겨 적은 것입니다. 원본과 다르면 PDF를 기준으로 하세요.',noteBank:'문항 출처는 문제마다 표시합니다(교재 · 대학 강의). 한국어 번역과 "하슬라랩 작성" 풀이는 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',noteContest:'각 대회의 공식 문제와 풀이이며, 한국어판은 하슬라랩 번역입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',
@@ -49,7 +49,7 @@
       settings:'진도 관리',exportP:'진도 내보내기',importP:'불러오기',resetP:'초기화',resetConfirm:'이 기기의 진도를 모두 지울까요? 되돌릴 수 없습니다. 계정에 저장된 기록은 남습니다.',importDone:'불러왔습니다. 문제마다 더 최근 기록을 남겼습니다.',resetDone:'이 기기의 진도를 지웠습니다.',imp_not_json:'JSON 파일이 아닙니다.',imp_not_backup:'하슬라랩 진도 파일이 아닙니다.',imp_version:'이 페이지에서 읽을 수 없는 버전입니다.',imp_empty:'파일에 불러올 기록이 없습니다.',settingsNote:'진도는 이 기기에 저장됩니다. 파일로 내보내 두면 다른 브라우저로 옮기거나 나중에 되살릴 수 있습니다. 복습 목록과 나중에 풀기는 계정에 저장되지 않으니 파일로 옮기세요.',
       giveUp:'못 풀겠어요',dContinue:'계속',dLevel:'난이도',dHintNone:'이 문제에는 힌트가 없습니다',dHintCost:'힌트 {n}개 · 이 문제 XP {p}%',dHintTomorrow:'내일 오늘의 문제에 한 번 더 나옵니다.',dSolStep:'풀이 첫 단계',dChoicesHint:'보기를 보여 줍니다',
       dGiveUpNote:'괜찮습니다. 다음 문제는 조금 더 쉽게 고릅니다.',
-      dSet:'오늘의 문제 설정',dSetNote:'고른 범위 안에서 날마다 같은 규칙으로 문제를 고릅니다. 계정에 저장되고, 로그인하지 않으면 이 기기에만 저장됩니다.',dSetLevels:'레벨 (여러 개 가능)',dSetSources:'출처',dSetUnits:'단원 (끄면 빼고 냅니다)',dSetFormats:'형식',dSetDiff:'난이도',dSetReview:'복습 비율',dSetCount:'하루 문제 수',dSetTime:'문제당 시간',dSetLang:'출처 언어',
+      dSet:'오늘의 문제 설정',dSetNote:'고른 범위 안에서 날마다 같은 규칙으로 문제를 고릅니다. 계정에 저장되고, 로그인하지 않으면 이 기기에만 저장됩니다.',dSetLevels:'레벨 (여러 개 가능)',dSetSources:'출처',dSetUnits:'단원 (끄면 빼고 냅니다)',dSetFormats:'형식별 문제 수',dMixNote:'객관식은 보기를 고르고, 단답은 숫자나 식을 입력하고, 서술형은 풀이를 사진·펜으로 내면 AI가 채점합니다. 서술형 채점은 로그인해야 합니다.',dMixTotal:'모두 {n}문제',dMixLine:'객관식 {mc} · 단답 {short} · 서술형 {written}',dFmtTag_mc:'객관식',dFmtTag_short:'단답',dFmtTag_written:'서술형',dWrittenAsk:'서술형: 풀이 전체를 사진이나 펜으로 내 주세요. AI가 채점합니다.',dL_mix:'형식별 문제 수',dSetDiff:'난이도',dSetReview:'복습 비율',dSetCount:'하루 목표 (맞힌 문제)',dSetTime:'문제당 시간',dSetLang:'출처 언어',
       dFmt_mc:'객관식',dFmt_short:'단답 (숫자·식)',dFmt_written:'서술형',dDiff_easy:'쉽게',dDiff_mid:'적당히',dDiff_hard:'도전',dDiffNote:'예상 정답률 {p}% 근처의 문제를 고릅니다.',dTimeOff:'제한 없음',dMin:'{n}분',dLang_any:'상관없음',dLang_mine:'내 언어 원문 우선',
       dSetSave:'저장',dSetSaved:'저장했습니다. 오늘의 문제를 다시 골랐습니다.',dSetLocal:'이 기기에 저장했습니다.',dSetFail:'계정에 저장하지 못해 이 기기에 저장했습니다.',dSetClose:'닫기',dSetAll:'모두',dSetNone:'모두 끄기',
       dLoosened:'조건에 맞는 문제가 모자라 조건을 풀었습니다',dL_formats:'형식',dL_units:'단원',dL_sources:'출처',dL_all:'모든 조건',dPred:'예상 정답률',dMoveOn:'넘어가기',dTimeUp:'정한 시간이 지났어요. 계속 풀어도 됩니다.',dRateMove:'레이팅',dGot:'받은 점수',dSrc_calc:'한국 시험 계산 문제',dSkipNote:'건너뛰었습니다',dWait:'답을 고르거나 풀이를 채점받으면 누를 수 있습니다',dUnrated:'채점 받지 않은 문제는 레이팅에 반영되지 않습니다',dUnratedWhy:'풀이를 확인하고 넘어가세요. 로그인하고 채점 횟수가 남아 있으면 풀이를 채점받을 수 있습니다.',dSolvedWithHints:'힌트를 써서 풀었습니다',
@@ -95,7 +95,7 @@
       right:'Correct.',wrong:'Incorrect. The answer is',up:'Up one step',down:'Back one step',
       result:'Correct',of:'/',done:'Session complete',loading:'Loading problems…',failed:'Could not load the problems.',retry:'Retry',
       pdf:'Original paper',quit:'← Back',time:'Suggested time',sec:'s',progress:'solved',skip:'Skip',skipped:'skipped',
-      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, JEE, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today',todayTitle:'Today’s ten',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
+      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, JEE, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
       bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
       solvedIt:'I solved it',missedIt:'I missed it',original:'Original',translated:'Translation',noKo:'',draft:'HaslaLab draft solution · not yet reviewed',refFig:'Reference figures',empty:'No more problems here. Try another difficulty or field.',
       contestPick:'Pick a competition to get its problems one at a time. Solve from the PDF, check the solution and mark yourself.',paper:'Problem',solution:'Solution',noContestSol:'This problem has no official solution.',problems:'problems',another:'Another problem',figInPdf:'The figures are in the original PDF below.',transcribed:'The text is transcribed from the original paper; if they differ, the PDF is authoritative.',noteBank:'Each problem shows its source (textbook or university course). Translations and HaslaLab draft solutions are under review. Progress is kept on this device and, when you log in, on your account too.',noteContest:'Official problems and solutions of each competition; Korean versions are HaslaLab translations. Progress is kept on this device and, when you log in, on your account too.',
@@ -108,7 +108,7 @@
       settings:'Progress backup',exportP:'Export progress',importP:'Import',resetP:'Reset',resetConfirm:'Clear all progress on this device? This cannot be undone. Progress saved on your account stays.',importDone:'Imported. For each problem the newer record was kept.',resetDone:'Progress on this device is cleared.',imp_not_json:'That is not a JSON file.',imp_not_backup:'That is not a HaslaLab progress file.',imp_version:'This page cannot read that file’s version.',imp_empty:'The file has no progress to import.',settingsNote:'Progress is kept on this device. Export it to a file to move it to another browser or restore it later. The review queue and saved problems are not stored on your account, so move them with a file.',
       giveUp:'I can’t solve this',dContinue:'Continue',dLevel:'Difficulty',dHintNone:'This problem has no hints',dHintCost:'{n} hint(s) · {p}% of this problem’s XP',dHintTomorrow:'It comes back once in tomorrow’s problems.',dSolStep:'First step of the solution',dChoicesHint:'Showing the choices',
       dGiveUpNote:'That’s fine. The next problems will be a little easier.',
-      dSet:'Daily problem settings',dSetNote:'Problems are picked by the same rule every day within what you choose. Saved to your account, or on this device when you are not signed in.',dSetLevels:'Levels (one or more)',dSetSources:'Sources',dSetUnits:'Units (off: left out)',dSetFormats:'Formats',dSetDiff:'Difficulty',dSetReview:'Review share',dSetCount:'Problems a day',dSetTime:'Time per problem',dSetLang:'Source language',
+      dSet:'Daily problem settings',dSetNote:'Problems are picked by the same rule every day within what you choose. Saved to your account, or on this device when you are not signed in.',dSetLevels:'Levels (one or more)',dSetSources:'Sources',dSetUnits:'Units (off: left out)',dSetFormats:'Problems by format',dMixNote:'Multiple choice: pick an option. Short answer: type a number or formula. Written: hand in your working as a photo or with the pen and AI marks it (sign-in needed).',dMixTotal:'{n} problems in all',dMixLine:'Multiple choice {mc} · Short answer {short} · Written {written}',dFmtTag_mc:'Multiple choice',dFmtTag_short:'Short answer',dFmtTag_written:'Written',dWrittenAsk:'Written: hand in your whole working as a photo or with the pen. AI marks it.',dL_mix:'problems by format',dSetDiff:'Difficulty',dSetReview:'Review share',dSetCount:'Daily goal (problems right)',dSetTime:'Time per problem',dSetLang:'Source language',
       dFmt_mc:'Multiple choice',dFmt_short:'Short answer (number or formula)',dFmt_written:'Written',dDiff_easy:'Easier',dDiff_mid:'Just right',dDiff_hard:'Challenge',dDiffNote:'Problems you are expected to get right about {p}% of the time.',dTimeOff:'No limit',dMin:'{n} min',dLang_any:'Any',dLang_mine:'Prefer originals in my language',
       dSetSave:'Save',dSetSaved:'Saved. Today’s problems were picked again.',dSetLocal:'Saved on this device.',dSetFail:'Could not save to your account; saved on this device.',dSetClose:'Close',dSetAll:'All',dSetNone:'None',
       dLoosened:'Too few problems matched, so some settings were loosened',dL_formats:'formats',dL_units:'units',dL_sources:'sources',dL_all:'all settings',dPred:'expected',dMoveOn:'Next',dTimeUp:'Your time is up. You can keep going.',dRateMove:'Rating',dGot:'scored',dSrc_calc:'Calculation problems from Korean exams',dSkipNote:'Skipped',dWait:'Pick an answer or get your working marked first',dUnrated:'Problems that are not marked do not count towards your rating',dUnratedWhy:'Check the solution and move on. Signed in with markings left, you can have your working marked.',dSolvedWithHints:'Solved with hints',
@@ -468,7 +468,9 @@
     $('skip').hidden=!!s.diag;
     if(state.lang!=='ko')localizeExam(item);
     $('app').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>answer(Number(b.dataset.n))));
-    const free=imageChoices||s.format==='choice'?null:freeOfExam(item);s.freeExam=!!free;
+    const want=daily?item.dfmt:'';
+    const free=imageChoices||s.format==='choice'||want==='mc'||want==='written'?null:freeOfExam(item);s.freeExam=!!free;
+    if(want==='written')asWritten(s,item);
     if(free){
       const ch=$('app').querySelector('.choices');ch.hidden=true;
       ch.insertAdjacentHTML('afterend',answerBox(free)+`<button type="button" class="linkbtn" id="showch"${daily?' hidden':''}>${tr('showChoices')}</button>`);
@@ -477,13 +479,14 @@
     }
     $('next').onclick=next;
     const right=item.ch.find(c=>c.n===item.a);
-    wireWritten(item,{source:'exam',mode:'exam',unit:item.u,step:item.s,xpItem:{kind:'exam',s:item.s},open:writtenDefault(false),
+    wireWritten(item,{source:'exam',mode:'exam',unit:item.u,step:item.s,xpItem:{kind:'exam',s:item.s},open:want==='written'||writtenDefault(false),
       gradeItem:()=>({id:item.id,source:'exam',q:item.b.map(b=>b.p?segText(b.p):b.mb!==undefined?'$$'+b.mb+'$$':b.f?(state.lang==='ko'?'[그림]':'[figure]'):'').filter(Boolean).join('\n\n'),
         answer:right?'①②③④⑤'[item.a-1]+' '+choiceText(right):'',choices:item.ch.map(c=>'①②③④⑤'[c.n-1]+' '+(choiceText(c)||(state.lang==='ko'?'[그림]':'[figure]')))}),
       answered:()=>s.answered,solve:()=>{saved.solved[item.id]=item.u;delete saved.wrong[item.id];},miss:()=>{saved.wrong[item.id]=Math.floor(Date.now()/1000);},
       lock:ok=>{s.answered=true;$('app').querySelectorAll('.choice').forEach(b=>b.disabled=true);$('ansbox')?.remove();$('showch')?.remove();$('skip').hidden=true;ready(ok);reportHeight();}});
     $('skip').onclick=()=>{if(s.answered)return;record(item.id,'exam',item.u,item.s,'skip');if(daily)flash(tr('dSkipNote')+' →');s.skipped=(s.skipped||0)+1;s.n--;s.extra=(s.extra||0)+1;if(s.extra>30){summary();return;}next();};
     if(daily)wireDaily(s,item,()=>{$('showch')?.onclick?.();});
+    if(want==='written'&&(!token()||state.plan?.gradeLeft===0))dailyUnrated(s,item);
     reportHeight();window.scrollTo?.(0,0);if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
   /* the Korean exams' calculation problems for English readers: each paragraph and choice goes to the cached AI
@@ -767,10 +770,13 @@
      learner's settings, weak units first and a mix of units and formats. The same all day: seeded by learner and day */
   const onceDue=()=>new Set(Object.entries(saved.review).filter(([,r])=>r.once&&r.due<=today()).map(([id])=>id));
   const fmtOf=i=>i.kind==='contest'?'written':canType(i)?'short':'mc';
-  const todayCount=()=>Math.max(1,Math.min(50,dailyGoal()||10));
+  /* the ways a problem can be shown: choices when it has them, typed when its answer can be checked typed, and any
+     problem as written working (marked against its answer and solution); a competition problem only as written */
+  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
+  const todayCount=()=>Math.max(1,Math.min(50,H.mixTotal(prefsNow().mix)||dailyGoal()||10));
   function chooseToday(items){
     const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:lv=>(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r,skills:saved.skills,
-      due:dueNow(),once:onceDue(),wrong:saved.wrong,recent:saved.recent,solved:solvedMap(),seed:String(saved.profile?.at||'')+'|'+today(),lang:state.lang,fmt:fmtOf});
+      due:dueNow(),once:onceDue(),wrong:saved.wrong,recent:saved.recent,solved:solvedMap(),seed:String(saved.profile?.at||'')+'|'+today(),lang:state.lang,fmt:fmtOf,can:canFmt});
     return{chosen:plan.items,status:unitStatus([...new Set(items.map(i=>i.u))]),notes:plan.notes,pool:plan.pool};
   }
   async function todayHome(){
@@ -802,7 +808,8 @@
         <p class="dlvline"><span class="tag">${esc(dailyText())}</span> <span class="src">${esc(tr('dDiffNote').replace('{p}',Math.round(100*H.DIFF_P[prefsNow().diff])))}</span></p>
         ${notes.length?`<p class="src dnote" id="dNote">${tr('dLoosened')}: ${notes.map(n=>tr('dL_'+n)).join(', ')}</p>`:''}
         <p class="src">${Object.entries(counts).map(([k,n])=>`${why[k]} ${n}`).join(' · ')}${weakUnits.length?` · ${tr('focus')}: ${weakUnits.map(u=>esc(unitPlace(u))).join(', ')}`:''}</p>
-        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span> ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(L.word)} · ${L.pct}%</small></li>`;}).join('')}</ol>
+        <p class="dmixline">${esc(mixLine(prefsNow().mix))}</p>
+        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span>${i.dfmt?` <span class="dfmt f-${i.dfmt}">${tr('dFmtTag_'+i.dfmt)}</span>`:''} ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(L.word)} · ${L.pct}%</small></li>`;}).join('')}</ol>
         <div class="actions"><button type="button" class="primary" id="startToday"${chosen.length?'':' disabled'}>${tr('startToday')}</button>${window.HL_SHARE?HL_SHARE.embedButton('daily',state.lang,'mini'):''}</div>
       </section>
       <div class="areas suggest">
@@ -825,11 +832,12 @@
      source language. Saved to the account (POST /api/me/learner/daily) and on this device; saving picks today's set
      again. The problems a day are the daily goal (1–50, the goal's own rules) ── */
   const chk=(name,value,on,label)=>`<label class="dchk"><input type="checkbox" name="${name}" value="${esc(value)}"${on?' checked':''}><span>${esc(label)}</span></label>`;
+  const mixLine=m=>tr('dMixLine').replace('{mc}',m?.mc|0).replace('{short}',m?.short|0).replace('{written}',m?.written|0);
   function readDailyForm(){
     const f=$('dSetForm');if(!f)return prefsNow();
     const vals=n=>[...f.querySelectorAll(`input[name="${n}"]`)],on=n=>vals(n).filter(x=>x.checked).map(x=>x.value),off=n=>vals(n).filter(x=>!x.checked).map(x=>x.value);
     const prev=state.dSetDraft||prefsNow();
-    return H.cleanDailyPrefs({levels:on('dl'),off:[...prev.off.filter(k=>!vals('ds').some(x=>x.value===k)),...off('ds')],units:[],unitsOff:off('du'),formats:on('df'),
+    return H.cleanDailyPrefs({levels:on('dl'),off:[...prev.off.filter(k=>!vals('ds').some(x=>x.value===k)),...off('ds')],units:[],unitsOff:off('du'),formats:H.PREF_FORMATS.filter(x=>Number($('dm_'+x)?.value)>0),mix:Object.fromEntries(H.PREF_FORMATS.map(x=>[x,Number($('dm_'+x)?.value)||0])),
       diff:f.querySelector('input[name="dd"]:checked')?.value,review:Number($('dRev').value),time:Number($('dTime').value),lang:$('dLang').value,at:prev.at});
   }
   async function paintDailySettings(){
@@ -847,7 +855,8 @@
     box.innerHTML=`<form class="dset" id="dSetForm"><p class="src">${tr('dSetNote')}</p>
       <fieldset><legend>${tr('dSetLevels')}</legend><div class="dchks">${H.STUDY_LEVELS.map(L=>chk('dl',L.key,levels.includes(L.key),L.key.slice(1)+' · '+nameOf(L.name))).join('')}</div></fieldset>
       <fieldset><legend>${tr('dSetSources')}</legend><div class="dchks">${[...srcs].map(([k,n])=>chk('ds',k,!P.off.includes(k),n)).join('')}</div></fieldset>
-      <fieldset><legend>${tr('dSetFormats')}</legend><div class="dchks">${H.PREF_FORMATS.map(f=>chk('df',f,P.formats.includes(f),tr('dFmt_'+f))).join('')}</div></fieldset>
+      <fieldset><legend>${tr('dSetFormats')}</legend><div class="dmix">${H.PREF_FORMATS.map(f=>`<label>${tr('dFmt_'+f)} <input type="number" id="dm_${f}" min="0" max="${H.MIX_MAX}" step="1" inputmode="numeric" value="${(P.mix||{})[f]|0}"></label>`).join('')}<output id="dMixOut">${esc(tr('dMixTotal').replace('{n}',H.mixTotal(P.mix)))}</output></div>
+        <p class="src">${tr('dMixNote')}</p></fieldset>
       <fieldset><legend>${tr('dSetDiff')}</legend><div class="dseg" role="radiogroup">${H.PREF_DIFFS.map(d=>`<label><input type="radio" name="dd" value="${d}"${P.diff===d?' checked':''}><span>${tr('dDiff_'+d)} <small>${Math.round(100*H.DIFF_P[d])}%</small></span></label>`).join('')}</div>
         <p class="src">${esc(tr('dDiffNote').replace('{p}',Math.round(100*H.DIFF_P[P.diff])))}</p></fieldset>
       <div class="drow"><label>${tr('dSetCount')} <input type="number" id="dCount" min="1" max="50" step="1" value="${count}" inputmode="numeric"></label>
@@ -859,6 +868,7 @@
       <div class="actions start"><button type="submit" class="primary" id="dSetSave">${tr('dSetSave')}</button><button type="button" id="dSetClose">${tr('dSetClose')}</button><span class="src" id="dSetMsg" role="status"></span></div></form>`;
     const f=$('dSetForm');
     $('dRev').oninput=()=>{$('dRevOut').textContent=$('dRev').value+'%';};
+    for(const x of H.PREF_FORMATS)$('dm_'+x).oninput=()=>{const n=H.PREF_FORMATS.reduce((a,y)=>a+Math.max(0,Number($('dm_'+y).value)||0),0);$('dMixOut').textContent=tr('dMixTotal').replace('{n}',n);$('dSetSave').disabled=n<1;};
     f.querySelectorAll('input[name="dl"]').forEach(x=>x.onchange=()=>{state.dSetDraft=readDailyForm();paintDailySettings();});
     f.querySelectorAll('input[name="dd"]').forEach(x=>x.onchange=()=>{f.querySelector('.dseg+.src').textContent=tr('dDiffNote').replace('{p}',Math.round(100*H.DIFF_P[x.value]));});
     $('dSetClose').onclick=()=>{state.dSetOpen=false;paintDailySettings();};
@@ -976,7 +986,11 @@
   }
   const dailyGoal=()=>state.learner?.daily_goal||saved.profile?.daily||saved.dailyGoal||0;
   /* the daily problems' settings: the newer of the account's (GET /api/me/learner) and this browser's */
-  const prefsNow=()=>H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({});
+  /* the set by format: the learner's, else one made from the daily goal (half multiple choice, about a third short
+     answer, the rest written), leaving out the formats they unticked before counts existed */
+  const mixFor=(P,n)=>{const g=Math.max(1,Math.min(50,n||10)),w=Math.max(1,Math.round(g*0.2)),sh=Math.round(g*0.3),m={mc:Math.max(0,g-w-sh),short:sh,written:w};
+    for(const f of H.PREF_FORMATS)if(!P.formats.includes(f))m[f]=0;return H.mixTotal(m)?m:{...H.DEFAULT_MIX};};
+  const prefsNow=()=>{const P=H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({});return P.mix?P:{...P,mix:mixFor(P,dailyGoal())};};
   const countryOf=()=>state.learner?.country||'';
   async function loadPlan(){if(!token()){state.plan={plan:'guest',tutorLeft:0};return;}try{state.plan=await api('/api/learn/plan');}catch(e){state.plan=null;if(/api 404/.test(e.message))state.serverOld=true;}}
 
@@ -1062,7 +1076,8 @@
   const numOk=(v,a)=>a.tol>0?Math.abs(v-a.value)<=a.tol*Math.abs(a.value)+1e-12:Math.abs(v-a.value)<1e-9;
   const fmtNum=a=>`${a.value} ${a.unit||''}`.trim();
   function showTrack(item){
-    const s=state.session;s.hints=0;s.answered=false;s.view=null;s.chat=[];s.free=s.format==='choice'&&item.type==='mc'?null:freeOfTrack(item);
+    const s=state.session,want=isDaily(s)?item.dfmt:'';s.hints=0;s.answered=false;s.view=null;s.chat=[];
+    s.free=(s.format==='choice'||want==='mc')&&item.type==='mc'||want==='written'?null:freeOfTrack(item);
     const L='ABCDE',daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       ${sessionHead(s,item)}
@@ -1090,8 +1105,9 @@
     $('skip').onclick=()=>{if(s.answered)return;record(item.id,'track',item.u,item.s,'skip');if(daily)flash(tr('dSkipNote')+' →');s.skipped=(s.skipped||0)+1;s.n--;s.extra=(s.extra||0)+1;if(s.extra>30){summary();return;}next();};
     $('next').onclick=next;
     if(daily)wireDaily(s,item,()=>{});
+    if(want==='written'){asWritten(s,item);if(!token()||state.plan?.gradeLeft===0)dailyUnrated(s,item);}
     $('discuss').onclick=e=>{e.preventDefault();discuss(item);};
-    wireWritten(item,{source:'track',mode:'track',unit:item.u,step:item.s,xpItem:{kind:'track',s:item.s},open:writtenDefault(item.type!=='mc'),
+    wireWritten(item,{source:'track',mode:'track',unit:item.u,step:item.s,xpItem:{kind:'track',s:item.s},open:want==='written'||writtenDefault(item.type!=='mc'),
       gradeItem:()=>({id:item.id,source:'track',q:item.q,answer:item.type==='mc'?'ABCDE'[item.answer]+'. '+item.choices[item.answer]:fmtNum(item.answer),sol:item.sol,choices:item.type==='mc'?item.choices:undefined}),
       answered:()=>s.answered,solve:()=>{saved.solved[item.id]=item.u;delete saved.wrong[item.id];},miss:()=>{saved.wrong[item.id]=Math.floor(Date.now()/1000);},
       /* a daily problem's hints cost XP: they are the learner's choice, never opened for them */
@@ -1509,6 +1525,12 @@
   /* a daily written problem that cannot be marked (a guest, or no markings left today): "Next" opens at once and only
      moves on. Recorded as a skip in the daily context, so it moves no rating, teaches the problem nothing and earns no XP;
      a short line says so */
+  /* a daily problem set as written: no choices and no typed box, only the working, handed in and marked */
+  function asWritten(s,item){
+    const app=$('app');app.querySelectorAll('.choices,#ansbox,#showch,#numf').forEach(el=>el.remove());
+    s.free=null;s.freeExam=false;
+    app.querySelector('.q')?.insertAdjacentHTML('afterend',`<p class="dwrit" id="dWrit">${esc(tr('dWrittenAsk'))}</p>`);
+  }
   function dailyUnrated(s,item){
     const nb=$('next');if(!nb||state.session!==s||s.answered)return;
     nb.disabled=false;nb.removeAttribute('title');nb.textContent=tr('dMoveOn')+' →';nb.classList.add('dunr');
@@ -1887,7 +1909,7 @@
     W.busy=false;
     if(W.item!==item||!$('wSend'))return;
     if(!r){subEvent({type:'fail'});msgW(tr('wFail'),'bad');return;}
-    if(!r.ok){subEvent({type:'fail'});if(j.error==='grade_limit'&&state.plan){state.plan.gradeLeft=0;const s=state.session;if(isDaily(s)&&s.current?.id===item.id&&item.kind==='contest')dailyUnrated(s,s.current);}msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
+    if(!r.ok){subEvent({type:'fail'});if(j.error==='grade_limit'&&state.plan){state.plan.gradeLeft=0;const s=state.session;if(isDaily(s)&&s.current?.id===item.id&&(item.kind==='contest'||s.current.dfmt==='written'))dailyUnrated(s,s.current);}msgW(gradeError(r,j.error),r.status===404?'soon':'bad');return;}
     msgW('');setLeft(j);
     /* a server from before the two steps comes back marked */
     if(j.step!=='read'||!Number.isInteger(j.read_id)){subEvent({type:'graded'});gradeDone(item,ctx,j);return;}
