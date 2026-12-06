@@ -1165,6 +1165,7 @@ async function arMe(root, alive,overview) {
         ${j.subs.length ? `<ul class="ds-list">${j.subs.map((s) => `<li><a class="ds-row" href="#/monthly/p/${s.problem_id}"><span class="ds-row-main"><b>${s.no}. ${esc(lang === "en" ? s.title_en : s.title_ko)}</b><small>${esc(arPeriodLabel(s))} · ${cmShort(s.created_at)}</small></span>${status(s)}</a></li>`).join("")}</ul>`
         : `<p class="ds-empty">${M.noRecent}</p>`}</section>
       <section class="ds-card"><ul class="ds-list">
+        <li><a class="ds-row" href="#/workshop"><span class="ds-row-main"><span>${lang === "en" ? "Workshop" : "워크샵"}</span><small>${lang === "en" ? "Make problems, papers and classes" : "문제·시험지·수업 만들기"}</small></span>${ME_ICON.next}</a></li>
         <li><a class="ds-row" href="#/community/user/${encodeURIComponent(cm.me.nickname)}"><span class="ds-row-main"><span>${M.posts}</span></span>${ME_ICON.next}</a></li>
         <li><a class="ds-row" href="#/me/settings?section=learning"><span class="ds-row-main"><span>${M.groups.learning}</span><small>${M.lines.learning}</small></span>${ME_ICON.next}</a></li>
         <li><a class="ds-row" href="#/me/settings?section=login"><span class="ds-row-main"><span>${M.groups.login}</span><small>${M.lines.login}</small></span>${ME_ICON.next}</a></li></ul></section>
