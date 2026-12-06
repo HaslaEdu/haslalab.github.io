@@ -185,7 +185,7 @@ async function arChip() {
   await cmLoadMe();
   const T = arT();
   box.innerHTML = cm.me
-    ? `<a href="#/me" class="acct-me" title="${esc(T.me)}">${cmAv(cm.me.nickname, "s", cm.me.avatar)}<span>${esc(cm.me.nickname)}</span></a>`
+    ? `<a href="#/me" class="acct-me" title="${esc(T.me)} · ${esc(cm.me.nickname)}" translate="no">${cmAv(cm.me.nickname, "s", cm.me.avatar)}<span>${esc(cm.me.nickname)}</span></a>`
     : `<a href="#/login" class="acct-in" data-ar="login">${T.login}</a>`;
   const a = box.querySelector("[data-ar=login]"); if (a) a.onclick = () => { try { sessionStorage.setItem("hlCmBack", location.hash); } catch (e) {} };
 }
@@ -1093,7 +1093,7 @@ const ME_T = {
        lines: {profile: "사진, 닉네임, 공개 프로필", learning: "하루 목표, 나라, 선생님 확인", login: "연결된 로그인, 비밀번호, 기기", privacy: "학습 데이터 동의, 약관",
                plan: "AI 채점 토큰, 기록, 친구 초대", danger: "계정 삭제", dev: "모델 테스트, 운영 가이드, 통계"},
        avatar: "프로필 사진", avatarHelp: "JPG · PNG · WebP. 정사각형으로 잘라 씁니다.", nickname: "닉네임", username: "아이디",
-       publicH: "공개 학습 프로필", learningH: "하루 목표와 나라", teacherH: "선생님 확인", linkedH: "연결된 로그인",
+       publicH: "공개 학습 프로필", learningH: "하루 목표와 나라", teacherH: "선생님 확인", linkedH: "연결된 로그인", eduHelp: "HaslaEdu(수능·내신, 논술)도 이 계정 하나로 씁니다. 같은 아이디나 같은 소셜 로그인으로 들어가면 됩니다.", eduOpen: "HaslaEdu 열기",
        securityH: "비밀번호·복구 이메일", recover: "비밀번호를 잊었을 때", devicesH: "로그인된 기기",
        devicesHelp: "기기를 잃어버렸거나 다른 곳에 로그인한 채로 두었다면, 이 기기를 뺀 모든 기기에서 로그아웃하세요.",
        logoutOthers: "다른 기기에서 모두 로그아웃", signOut: "이 기기에서 로그아웃", tokensH: "AI 채점 토큰", inviteH: "친구 초대",
@@ -1109,7 +1109,7 @@ const ME_T = {
        lines: {profile: "Picture, nickname, public profile", learning: "Daily goal, country, teacher verification", login: "Sign-in methods, password, devices", privacy: "Learning-data consent, terms",
                plan: "AI grading tokens, history, invites", danger: "Delete the account", dev: "Model test, operations guide, statistics"},
        avatar: "Profile picture", avatarHelp: "JPG, PNG or WebP, cropped to a square.", nickname: "Nickname", username: "Username",
-       publicH: "Public learning profile", learningH: "Daily goal and country", teacherH: "Teacher verification", linkedH: "Sign-in methods",
+       publicH: "Public learning profile", learningH: "Daily goal and country", teacherH: "Teacher verification", linkedH: "Sign-in methods", eduHelp: "HaslaEdu (Korean school exams and essay practice) uses this same account. Sign in there with the same username or the same social sign-in.", eduOpen: "Open HaslaEdu",
        securityH: "Password and recovery email", recover: "Forgot your password", devicesH: "Signed-in devices",
        devicesHelp: "Lost a device, or signed in somewhere you no longer use? End every other session; this device stays signed in.",
        logoutOthers: "Sign out on other devices", signOut: "Sign out on this device", tokensH: "AI grading tokens", inviteH: "Invite friends",
@@ -1202,6 +1202,7 @@ async function arSettings(root, alive, overview) {
     learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
     login: () => `
       <div class="set-item"><h3>${M.linkedH}</h3><div id="arIds" class="arids"></div></div>
+      <div class="set-item"><h3>HaslaEdu</h3><p class="set-help">${M.eduHelp}</p><p class="me-btns"><a class="ds-btn secondary sm" href="https://haslaedu.kr/" target="_blank" rel="noopener">${M.eduOpen} ↗</a></p></div>
       <div class="set-item" id="arSecurity"></div>
       <div class="set-item" data-sessions><h3>${M.devicesH}</h3><p class="set-help">${M.devicesHelp}</p>
         <p class="me-btns"><button type="button" class="ds-btn secondary sm" id="cmLogoutOthers">${M.logoutOthers}</button><button type="button" class="ds-btn ghost sm" id="arLogout">${M.signOut}</button></p><p class="set-help" id="cmLogoutOthersMsg" role="status"></p></div>`,

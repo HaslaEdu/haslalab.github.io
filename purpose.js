@@ -69,23 +69,96 @@
   }
   const chosenIn=box=>{const r=box.querySelector('input[name=pprole]:checked');return clean(r?[r.value,...[...box.querySelectorAll('input[name=purpose]:checked')].map(i=>i.value)]:[]);};
 
-  /* the first visit: a sheet over the home page with the purposes and, when the page gives it, the country field */
-  function openWelcome(doc,{lang,countryHtml='',wireCountry=null,onSave}={}){
+  /* the study level (practice-tools.js STUDY_LEVELS has the same four keys; tests/test-purpose.cjs checks): what a
+     student practises, or the level a teacher teaches. It decides where today's problems come from. */
+  const LEVELS=[
+    {k:'L1',ko:'고등학교 · AP · F=ma',en:'High school, AP, F=ma',subKo:'AP Physics 1·2·C, Physics Bowl, F=ma, 학교 시험',subEn:'AP Physics 1, 2 and C, Physics Bowl, F=ma, school exams'},
+    {k:'L2',ko:'JEE',en:'JEE',subKo:'JEE Main · Advanced',subEn:'JEE Main and Advanced'},
+    {k:'L3',ko:'올림피아드',en:'Olympiad',subKo:'국가 선발전과 국제대회(IPhO·APhO·EuPhO)',subEn:'National selection and international rounds (IPhO, APhO, EuPhO)'},
+    {k:'L4',ko:'대학 물리',en:'University physics',subKo:'일반물리, 대학생 대회, 교재 문제',subEn:'Intro university physics, student contests, textbook problems'}];
+  const LEVEL_SET=new Set(LEVELS.map(l=>l.k)),LEVEL_KEY='hlStudyLevel';
+  /* a level's usual goals, ticked for the reader when they reach the goals step */
+  const LEVEL_GOALS={L1:['ap','school'],L2:['jee'],L3:['olympiad'],L4:['univ']};
+  function readLevel(){try{const v=localStorage.getItem(LEVEL_KEY)||'';return LEVEL_SET.has(v)?v:'';}catch(e){return '';}}
+  function writeLevel(v){if(!LEVEL_SET.has(v))return;try{localStorage.setItem(LEVEL_KEY,v);}catch(e){}}
+  /* the language a country's readers most likely want; the reader confirms it */
+  const COUNTRY_LANG={KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
+    FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',
+    VN:'vi',ID:'id',IN:'en'};
+  const langFor=cc=>COUNTRY_LANG[cc]||'en';
+
+  /* the first visit: a sheet over the home page, one question at a time. 1 language and country (shown in English to
+     everyone at first; choosing another language reloads the page in it and carries on at step 2), 2 who you are,
+     3 your level (needed to go on: it decides today's problems), 4 what you prepare for or teach (optional).
+     Where a step has been answered before (this device), it is filled in. */
+  const STEP_KEY='hlWelcomeAt';
+  const sheetStep=()=>{try{return Math.max(0,Math.min(3,Number(localStorage.getItem(STEP_KEY))||0));}catch(e){return 0;}};
+  function openWelcome(doc,{lang,uiLang,countryHtml='',wireCountry=null,langs=[],flagSvg=null,onLang,onSave,step:at}={}){
     if(!doc||doc.getElementById('ppSheet'))return null;
+    const L=uiLang||lang,cur=read(),lv=readLevel();let step=Number.isInteger(at)?at:sheetStep();
+    if(!countryHtml&&step===0)step=1;   /* a member's country is on the account */
+    const T=(ko,en)=>esc(tx(lang,ko,en));
     const box=doc.createElement('div');box.id='ppSheet';box.className='pp-sheet';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','ppSheetH');
-    box.innerHTML=`<form class="pp-card">
-      <h2 id="ppSheetH">${esc(tx(lang,'하슬라랩에 오신 걸 환영해요','Welcome to HaslaLab'))}</h2>
-      <p class="pp-lead">${esc(tx(lang,'고른 것에 맞춰 홈을 보여 드립니다. 설정에서 언제든 바꿀 수 있어요.','Home follows what you pick. You can change it in Settings at any time.'))}</p>
-      ${chipsHtml(lang,read())}
-      ${countryHtml?`<div class="pp-country">${countryHtml}</div>`:''}
-      <div class="pp-acts"><button type="button" class="pp-skip" data-pp="skip">${esc(tx(lang,'건너뛰기','Skip'))}</button><button type="submit" class="pp-go">${esc(tx(lang,'시작하기','Start'))}</button></div>
+    const langRow=langs.map(l=>`<label class="pp-lang"><input type="radio" name="pplang" value="${l.code}"${l.code===L?' checked':''}><span>${flagSvg?flagSvg(l.code):''}<b lang="${l.code}" translate="no">${esc(l.name)}</b></span></label>`).join('');
+    const levelChips=LEVELS.map(p=>chip('radio','pplevel',p,p.k===lv,lang)).join('');
+    const v=clean(cur),role=v[0]||'',goals=new Set(v.slice(1));
+    box.innerHTML=`<form class="pp-card pp-wiz" novalidate>
+      <p class="pp-count" aria-live="polite"></p>
+      <h2 id="ppSheetH">${T('하슬라랩에 오신 걸 환영해요','Welcome to HaslaLab')}</h2>
+      <p class="pp-lead">${T('네 가지만 물어볼게요. 답에 맞춰 홈과 오늘의 문제를 맞춥니다. 설정에서 언제든 바꿀 수 있어요.','Four quick questions. Home and today’s problems follow your answers, and you can change them in Settings at any time.')}</p>
+      <fieldset class="pp-step" data-step="0"><legend>${T('사용할 언어와 나라','Your language and country')}</legend>
+        ${countryHtml?`<div class="pp-country">${countryHtml}</div>`:''}
+        <div class="pp-langs" role="radiogroup" aria-label="${T('언어','Language')}">${langRow}</div></fieldset>
+      <fieldset class="pp-step" data-step="1"><legend>${T('어떤 분이신가요?','Which describes you?')}</legend>
+        <div class="pp-chips pp-roles">${ROLES.map(p=>chip('radio','pprole',p,p.k===role,lang)).join('')}</div></fieldset>
+      <fieldset class="pp-step" data-step="2"><legend><span data-for="student">${T('어느 수준의 문제를 풀까요?','Which level do you want to practise at?')}</span><span data-for="teacher" hidden>${T('어느 수준을 가르치나요?','Which level do you teach?')}</span></legend>
+        <div class="pp-chips pp-levels">${levelChips}</div></fieldset>
+      <fieldset class="pp-step" data-step="3"><legend><span data-for="student">${T('무엇을 준비하나요? (여러 개, 선택)','What are you preparing for? (any, optional)')}</span><span data-for="teacher" hidden>${T('무엇을 가르치나요? (여러 개, 선택)','What do you teach? (any, optional)')}</span></legend>
+        <div class="pp-chips">${GOALS.map(p=>chip('checkbox','purpose',p,goals.has(p.k),lang)).join('')}</div></fieldset>
+      <p class="pp-need" role="alert" hidden></p>
+      <div class="pp-acts"><button type="button" class="pp-skip" data-pp="skip">${T('나중에','Later')}</button><button type="button" class="pp-back" data-pp="back">${T('이전','Back')}</button><button type="submit" class="pp-go">${T('다음','Next')}</button></div>
     </form>`;
-    doc.body.append(box);wireChips(box);
-    const form=box.querySelector('form'),readCountry=wireCountry?wireCountry(form):()=>null,close=()=>{box.remove();doc.removeEventListener('keydown',key);};
+    doc.body.append(box);
+    const form=box.querySelector('form'),readCountry=wireCountry?wireCountry(form):()=>null,need=box.querySelector('.pp-need');
+    const close=()=>{box.remove();doc.removeEventListener('keydown',key);};
     const key=e=>{if(e.key==='Escape'){markAsked();close();}};doc.addEventListener('keydown',key);
+    const roleNow=()=>box.querySelector('input[name=pprole]:checked')?.value||'';
+    const first=countryHtml?0:1;
+    function paint(){
+      box.querySelectorAll('.pp-step').forEach(f=>{f.hidden=Number(f.dataset.step)!==step;});
+      box.querySelectorAll('[data-for]').forEach(x=>{x.hidden=x.dataset.for!==(roleNow()==='teacher'?'teacher':'student');});
+      box.querySelector('.pp-count').textContent=tx(lang,`${step-first+1} / ${4-first}`,`${step-first+1} of ${4-first}`);
+      box.querySelector('[data-pp="back"]').hidden=step<=first;
+      box.querySelector('.pp-go').textContent=step===3?tx(lang,'시작하기','Start'):tx(lang,'다음','Next');
+      box.querySelector('.pp-lead').hidden=step>first;
+      need.hidden=true;try{localStorage.setItem(STEP_KEY,String(step));}catch(e){}
+      setTimeout(()=>{const x=box.querySelector(`.pp-step[data-step="${step}"] input:checked`)||box.querySelector(`.pp-step[data-step="${step}"] input,.pp-step[data-step="${step}"] select`);x&&x.focus();},0);
+    }
+    const missing=msg=>{need.textContent=msg;need.hidden=false;};
     box.querySelector('[data-pp="skip"]').onclick=()=>{markAsked();close();};
-    form.onsubmit=e=>{e.preventDefault();const list=write(chosenIn(form));const country=readCountry();close();onSave&&onSave(list,country);};
-    setTimeout(()=>{const first=box.querySelector('input');first&&first.focus();},0);
+    box.querySelector('[data-pp="back"]').onclick=()=>{step=Math.max(first,step-1);paint();};
+    /* a level ticks its usual goals the first time the goals step is reached */
+    let goalsSeeded=goals.size>0;
+    form.onsubmit=e=>{e.preventDefault();
+      if(step===0){
+        const country=readCountry();if(country?.country){try{localStorage.setItem('hlCountry',country.country);}catch(x){}}
+        const pick=box.querySelector('input[name=pplang]:checked')?.value||L;
+        step=1;try{localStorage.setItem(STEP_KEY,'1');}catch(x){}
+        if(pick!==L&&onLang){close();onLang(pick);return;}
+        paint();return;}
+      if(step===1){if(!roleNow())return missing(tx(lang,'하나를 골라 주세요.','Please pick one.'));step=2;paint();return;}
+      if(step===2){const l=box.querySelector('input[name=pplevel]:checked')?.value;if(!l)return missing(tx(lang,'수준을 골라 주세요. 오늘의 문제가 이 수준에서 나옵니다.','Please pick a level. Today’s problems come from it.'));
+        writeLevel(l);
+        if(!goalsSeeded){goalsSeeded=true;for(const g of LEVEL_GOALS[l]||[]){const c=box.querySelector(`input[name=purpose][value="${g}"]`);if(c)c.checked=true;}}
+        step=3;paint();return;}
+      const list=write(chosenIn(form));try{localStorage.removeItem(STEP_KEY);}catch(x){}
+      close();onSave&&onSave(list,{level:readLevel()});
+    };
+    /* the country suggests a language (only until the reader picks one themselves) */
+    let langTouched=false;box.querySelectorAll('input[name=pplang]').forEach(r=>r.addEventListener('change',()=>{langTouched=true;}));
+    form.addEventListener('change',e=>{if(langTouched||!e.target.matches('select,[name=country]'))return;const c=readCountry()?.country;const want=c&&langFor(c);
+      const r=want&&box.querySelector(`input[name=pplang][value="${want}"]`);if(r)r.checked=true;});
+    paint();
     return box;
   }
 
@@ -116,7 +189,7 @@
       try{if(onSave)await onSave(list);out.classList.add('set-ok');out.textContent=tx(lang,'저장했습니다.','Saved.');}catch(er){out.textContent=String(er&&er.message||er);}};
   }
 
-  const api={PURPOSES:P,ROLES,GOALS,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
+  const api={PURPOSES:P,ROLES,GOALS,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
   if(typeof window!=='undefined')window.HL_PURPOSE=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

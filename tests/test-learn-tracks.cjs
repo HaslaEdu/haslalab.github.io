@@ -30,11 +30,12 @@ test('every track problem is complete, has one right answer and only formulas th
   assert.ok(n>=190&&math>1500);
 });
 
-test('the Learn pages are in Korean and English only, for now',()=>{
-  for(const f of ['practice.js','concepts.js','compute.js'])assert.match(read(f),/const LANGS=\['ko','en'\];/,f);
+test('the Learn pages take their language list from site-i18n.js, with a dictionary for each translated language',()=>{
+  for(const f of ['practice.js','concepts.js','compute.js'])assert.match(read(f),/const LANGS=window\.HL_I18N\?\.CODES\|\|\['ko','en'\];/,f);
   assert.ok(!fs.existsSync(path.join(root,'learn-i18n.js')));
-  assert.doesNotMatch(read('index.html'),/lang-more|learn-i18n/);
-  assert.match(read('index.html'),/const UI_LANGS = \["ko","en"\];/);
+  assert.match(read('index.html'),/const UI_LANGS = window\.HL_I18N\?\.CODES \|\| \["ko","en"\];/);
+  const I=require(path.join(root,'site-i18n.js'));
+  for(const c of I.CODES)if(c!=='ko'&&c!=='en')assert.ok(fs.existsSync(path.join(root,'i18n',c+'.json')),c);
 });
 
 test('each problem page has its own title, description, canonical link, the problem and a way into the practice page',()=>{

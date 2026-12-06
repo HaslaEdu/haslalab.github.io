@@ -31,8 +31,8 @@ test('module loads merge simultaneous requests once, retain completed chunks and
   await assert.rejects(retry.ensure(['a']));assert.equal(retry.ready(['a']),false);fail=false;await retry.ensure(['a']);assert.equal(retry.ready(['a']),true);
 });
 
-function app({preload=false}={}){
-  const nodes=new Map(),scripts=[],listeners={},store=new Map();
+function app({preload=false,saved=[['hlLang','ko']]}={}){
+  const nodes=new Map(),scripts=[],listeners={},store=new Map(saved);
   const dummy=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{toggle(){},add(){},remove(){}},setAttribute(){},addEventListener(){},querySelector(){return null},querySelectorAll(){return[]},append(){},before(){}});
   const node=id=>{if(!nodes.has(id))nodes.set(id,dummy());return nodes.get(id);};
   const context={window:{HL_RUNTIME:Runtime},URL,URLSearchParams,Blob,console,queueMicrotask,
@@ -737,4 +737,10 @@ test('signed period and rank URLs remain stable while anonymous reads carry thei
       else{assert.ok(new URL(first.url).searchParams.get('__hl_bm'));assert.notEqual(first.url,second.url);assert.equal(first.options.headers.Authorization,undefined);assert.equal(Object.keys(first.options.headers).length,0);}
     }
   }
+});
+
+test('a first visit starts in English; a returning Korean reader keeps Korean',()=>{
+  assert.equal(app({saved:[]}).run('uiLang'),'en');
+  assert.equal(app({saved:[['hlPurposeAsked','1']]}).run('uiLang'),'ko');
+  assert.equal(app().run('uiLang+lang'),'koko');
 });

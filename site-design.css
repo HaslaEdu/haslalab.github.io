@@ -69,8 +69,9 @@ body.hl-site #acct .acct-me>span:not(.cmav){
 }
 body.hl-site #acct .acct-me>.cmav{
   display:inline-flex;align-items:center;justify-content:center;flex:none;
-  width:22px;height:22px;margin:0;line-height:1;vertical-align:middle;
+  width:26px;height:26px;margin:0;line-height:1;vertical-align:middle;border-radius:50%;
 }
+body.hl-site #acct .acct-me{padding-left:5px}
 body.hl-site #acct .acct-me>img.cmav{object-fit:cover;object-position:center}
 body.hl-site header .lang{flex:none;margin-left:0;padding:2px;border-color:#d5dbe6}
 body.hl-site header .lang button{padding:5px 8px;gap:6px;letter-spacing:.02em;font-size:11px}
@@ -399,9 +400,7 @@ html[data-theme="dark"] body.hl-site #view textarea{background:#141019;color:#eb
   body.hl-site #acct .acct-me>span:not(.cmav){display:inline;max-width:48px;font-size:10px;line-height:1.2;white-space:normal}
   body.hl-site header .lang{width:86px;padding:2px;justify-content:space-between;gap:0}
   body.hl-site header .lang button{font-size:10px;padding:4px 4px;gap:3px;letter-spacing:0}
-  body.hl-site header .lang .lflag{height:10px}
-  body.hl-site header .lang .lflag.ko{width:15px}
-  body.hl-site header .lang .lflag.en{width:20px}
+  body.hl-site header .lang .lflag{height:10px;width:auto}
   body.hl-site #nav a{font-size:11.5px;padding-top:10px;padding-bottom:10px;letter-spacing:0}
 
   body.hl-site .hl-home-header{gap:13px;padding-bottom:16px;margin-bottom:18px}
@@ -1603,9 +1602,9 @@ html[data-theme="dark"] body.hl-site #acct .acct-in{background:var(--accent);col
   body.hl-site .hd-tools{gap:var(--s1)}
   body.hl-site #hlxSearch{width:var(--tap);padding:0;justify-content:center}
   body.hl-site #hlxSearch :is(.t,.kb){display:none}
-  /* the account shows the picture alone; its name is the link's label */
-  body.hl-site #acct .acct-me>span:not(.cmav){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  body.hl-site #acct .acct-me{padding:0;min-width:var(--tap);justify-content:center}
+  /* the account: the picture and the start of the name (the whole name is the link's label) */
+  body.hl-site #acct .acct-me>span:not(.cmav){display:block;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  body.hl-site #acct .acct-me{padding:0 8px 0 4px;min-width:var(--tap);min-height:var(--tap);gap:5px;justify-content:center}
   body.hl-site #acct .acct-in{padding:0 var(--s3);font-size:var(--t-sm)}
 }
 /* the footer: About, HaslaEdu, the policies and the dark-theme switch */
@@ -1904,3 +1903,17 @@ html[data-theme="dark"] body.hl-site .hs-ach{--seal-bg:#2a2338}
   body.hl-site .hs-ans{clip-path:none}body.hl-site .hs-ok{transform:none}body.hl-site .hs-tick{stroke-dashoffset:0}body.hl-site .hs-ink{stroke-dashoffset:0}body.hl-site .hs-bub{opacity:1}body.hl-site .hs-scan,body.hl-site text.hs-xp{opacity:0}}
 body.hl-site .hs-pane[hidden]{display:none}
 body.hl-site .hm-first .hm-hero{margin-top:clamp(8px,2vw,20px)}
+/* the welcome sheet, one step at a time (purpose.js openWelcome) */
+body.hl-site .pp-count{margin:0 0 var(--s1);font:600 var(--t-xs) var(--mono);color:var(--muted)}
+body.hl-site .pp-langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:var(--s3)}
+body.hl-site .pp-lang{position:relative;display:block;cursor:pointer}
+body.hl-site .pp-lang input{position:absolute;opacity:0;width:1px;height:1px}
+body.hl-site .pp-lang span{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:1.5px solid var(--line-strong);border-radius:8px;background:var(--surface);font-size:var(--t-sm)}
+body.hl-site .pp-lang b{font-weight:600}
+body.hl-site .pp-lang .lflag{height:13px;width:auto;flex:none;border-radius:1.5px;box-shadow:0 0 0 .5px rgba(22,33,46,.25)}
+body.hl-site .pp-lang input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+body.hl-site .pp-lang input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+body.hl-site .pp-need{margin:0 0 var(--s2);color:#b42318;font-size:var(--t-sm);font-weight:600}
+body.hl-site .pp-need[hidden],body.hl-site .pp-acts [hidden]{display:none}
+body.hl-site .pp-back{margin-right:auto;border:0;background:none;color:var(--muted)}
+body.hl-site .pp-acts .pp-skip{order:-1}

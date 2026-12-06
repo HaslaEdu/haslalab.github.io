@@ -68,7 +68,7 @@ test('translations keep the math, are cached for everyone and fall back to the o
   assert.deepEqual(r.texts,['구하라 $v_0$.',null,null]);
   const again=await route('/api/learn/translate','POST',{to:'ko',texts:['Find $v_0$.']},me);
   assert.deepEqual(again.texts,['구하라 $v_0$.']);assert.equal(calls.length,2,'the cached text costs no second call');
-  await fails(route('/api/learn/translate','POST',{to:'es',texts:['a']},null),'bad_lang','only Korean and English for now');
+  await fails(route('/api/learn/translate','POST',{to:'xx',texts:['a']},null),'bad_lang','only the site\'s reader languages');
   await fails(route('/api/learn/translate','POST',{to:'ko',texts:new Array(13).fill('a')},null),'bad_texts');
   assert.match(utcDay(0),/^1970-01-01$/);
 });

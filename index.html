@@ -204,8 +204,6 @@ nav a:hover,nav a.on{color:var(--ink);border-color:var(--laser)}
   .mark img{width:24px;height:24px}
   .lang button{padding:5px 8px;gap:6px;font-size:11px}
   .lflag{height:11.5px}
-  .lflag.ko{width:17.25px}
-  .lflag.en{width:23px}
   .flag.card{width:38px}
   nav a{font-size:12px;letter-spacing:.03em}
 }
@@ -221,7 +219,7 @@ nav a:hover,nav a.on{color:var(--ink);border-color:var(--laser)}
 .lang-picker summary::-webkit-details-marker{display:none}
 .lang-picker summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .lang-picker[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.lang-options{position:absolute;top:calc(100% + 5px);right:0;z-index:2;min-width:120px;display:grid;gap:3px;padding:4px;border:1px solid var(--grid-bold);border-radius:8px;background:#fff;box-shadow:0 6px 15px #0002}
+.lang-options{position:absolute;top:calc(100% + 5px);right:0;z-index:2;min-width:168px;max-height:min(70vh,460px);overflow:auto;display:grid;gap:3px;padding:4px;border:1px solid var(--grid-bold);border-radius:8px;background:#fff;box-shadow:0 6px 15px #0002}
 .lang-options button{justify-content:space-between;min-height:34px;white-space:nowrap}
 html[data-theme="dark"] .lang-options{background:#2b2236}
 /* experiment | theory, on a competition's pages: the same control as the language one */
@@ -231,10 +229,10 @@ html[data-theme="dark"] .lang-options{background:#2b2236}
 .trknote{margin:0 0 18px;font-size:13.5px;color:var(--graphite)}.trknote button{margin-left:6px;font:inherit;font-weight:600;color:#7a2e1f;background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}
 /* the two switcher flags have different proportions — 3:2 and 2:1 —
    so they share a height, not a width */
-.lflag{height:13px;flex:none;border-radius:1.5px;display:block;
+.lflag{height:13px;width:auto;flex:none;border-radius:1.5px;display:block;overflow:hidden;
   box-shadow:0 0 0 .5px rgba(22,33,46,.25)}
-.lflag.ko{width:19.5px}
-.lflag.en{width:26px}
+/* a translated language: the page waits (at most 2.5 s) for its dictionary instead of flashing English */
+html.i18n-wait #view,html.i18n-wait #sectionNav,html.i18n-wait nav{visibility:hidden}
 
 /* ═══════ hero ═══════ */
 .hero{padding:76px 0 58px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
@@ -1067,7 +1065,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=06cb27062056">
+<link rel="stylesheet" href="site-design.css?v=8362df338e17">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1136,10 +1134,10 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
     <nav id="nav" aria-label="주요 메뉴"></nav>
     <div class="hd-tools" id="hdTools">
     <details class="lang lang-picker" id="lang-picker">
-      <summary id="lang-trigger" aria-label="언어: 한국어"><svg class="hd-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"/></svg><span>KO</span></summary>
-      <div class="lang-options">
-        <button id="lang-ko" type="button" lang="ko" aria-pressed="true">한국어 <svg class="lflag ko" aria-hidden="true"><use href="#flag-ko"/></svg></button>
-        <button id="lang-en" type="button" lang="en" aria-pressed="false">English <svg class="lflag en" aria-hidden="true"><use href="#flag-en"/></svg></button>
+      <summary id="lang-trigger" aria-label="언어: 한국어" translate="no"><svg class="lflag" data-flag="ko" viewBox="0 0 90 60" style="aspect-ratio:1.5" aria-hidden="true"><use href="#flag-ko"/></svg><span>KO</span></summary>
+      <div class="lang-options" id="lang-options" translate="no">
+        <button id="lang-ko" type="button" lang="ko" aria-pressed="true">한국어 <svg class="lflag" viewBox="0 0 90 60" style="aspect-ratio:1.5" aria-hidden="true"><use href="#flag-ko"/></svg></button>
+        <button id="lang-en" type="button" lang="en" aria-pressed="false">English <svg class="lflag" viewBox="0 0 60 30" style="aspect-ratio:2" aria-hidden="true"><use href="#flag-en"/></svg></button>
       </div>
     </details>
     </div>
@@ -1219,13 +1217,14 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="monthly-figures.js?v=a75f89ada7f1"></script>
 <script src="examdur.js?v=9a7cae160dd1"></script>
 <script src="paper-languages.js?v=62c8dca6b7d1"></script>
+<script src="site-i18n.js?v=93fd4ab87df4"></script>
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=57047175e02a"></script>
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
-<script src="purpose.js?v=d5a517fdae15"></script>
+<script src="purpose.js?v=e67332776feb"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=460373bb6be0"></script>
+<script src="site-catalogue.js?v=7658cef5fb26"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -1236,7 +1235,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=869ae187ea54"></script>
+<script src="site-ux.js?v=96a0b189e888"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
@@ -1260,8 +1259,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=467988a097e0"></script>
-<script src="haneul.js?v=8c47f551e96b"></script>
+<script src="ai-chat.js?v=dc307ee13550"></script>
+<script src="haneul.js?v=a01117968e40"></script>
 <script src="site-tour.js?v=43a520d0627a"></script>
 <script>
 "use strict";
@@ -4902,25 +4901,44 @@ function trackSwitch(key,year){
 /* The site is written in Korean and English. `uiLang` is the reader's language and `lang` the site's (the same two for
    now); LX and LP are where a further language would plug in (translated strings looked up by their English text) once
    there is enough content to translate. */
-const UI_LANGS = ["ko","en"];
+/* Every other language in site-i18n.js (Spanish, Russian, Japanese, Chinese, …) is drawn in English and its interface
+   text swapped for a translation made ahead of time. The choice is kept in the address (?lang=) and on this device
+   (hlLang). A first visit starts in English; the welcome sheet then asks for the reader's language and country. */
+const UI_LANGS = window.HL_I18N?.CODES || ["ko","en"];
+const savedLang=(()=>{try{return localStorage.getItem("hlLang")||"";}catch(e){return "";}})();
+const returning=(()=>{try{return localStorage.getItem("hlPurposeAsked")==="1"||!!localStorage.getItem("hlPractice");}catch(e){return false;}})();
 let uiLang = new URLSearchParams(location.search).get("lang");
-if(!UI_LANGS.includes(uiLang)) uiLang = "ko";
+if(!UI_LANGS.includes(uiLang)) uiLang = UI_LANGS.includes(savedLang)?savedLang:returning?"ko":"en";
 let lang = uiLang==="ko" ? "ko" : "en";
+document.documentElement.lang=uiLang;
+if(uiLang!=="ko"&&uiLang!=="en")window.HL_I18N?.start(uiLang);
 const LX = s => uiLang==="ko"||uiLang==="en" ? s : (window.HL_I18N?.t(s,uiLang) ?? s);
 const LP = o => !o ? "" : lang==="ko" ? (o.ko ?? o.en) : LX(o.en ?? o.ko);
 
 const langPicker=document.getElementById("lang-picker");
 const langTrigger=document.getElementById("lang-trigger");
+/* the menu: one row per language, its own name and its flag */
+const langOptions=document.getElementById("lang-options");
+if(window.HL_I18N&&langOptions)langOptions.innerHTML=HL_I18N.LANGS.map(l=>
+  `<button id="lang-${l.code}" type="button" lang="${l.code}" aria-pressed="false">${l.name} ${HL_I18N.flagSvg(l.code)}</button>`).join("");
 function paintLang(){
-  /* a globe and the two-letter code of the page language; the full name is the button's label */
+  /* the page language's flag and two-letter code; the full name is the button's label */
   const code=langTrigger.querySelector?.("span");if(code)code.textContent=uiLang.toUpperCase();
-  langTrigger.setAttribute?.("aria-label",uiLang==="ko"?"언어: 한국어":"Language: English");
-  document.getElementById("lang-ko").setAttribute("aria-pressed", uiLang==="ko");
-  document.getElementById("lang-en").setAttribute("aria-pressed", uiLang==="en");
+  const flag=langTrigger.querySelector?.("svg");
+  if(flag&&window.HL_I18N){const tmp=document.createElement("span");tmp.innerHTML=HL_I18N.flagSvg(uiLang);if(tmp.firstChild)flag.replaceWith(tmp.firstChild);}
+  const L=window.HL_I18N?.LANGS.find(l=>l.code===uiLang);
+  langTrigger.setAttribute?.("aria-label",uiLang==="ko"?"언어: 한국어":"Language: "+(L?L.name:"English"));
+  for(const c of UI_LANGS)document.getElementById("lang-"+c)?.setAttribute("aria-pressed", uiLang===c);
 }
 
 function setLang(next){
-  uiLang = UI_LANGS.includes(next) ? next : "ko";
+  next = UI_LANGS.includes(next) ? next : "ko";
+  try{localStorage.setItem("hlLang",next);}catch(e){}
+  /* into or out of a translated language: load the page again, so nothing translated before is left behind */
+  if(next!==uiLang&&((next!=="ko"&&next!=="en")||(uiLang!=="ko"&&uiLang!=="en"))){
+    try{const u=new URL(location);u.searchParams.set("lang",next);location.replace(u.href);return;}catch(e){}
+  }
+  uiLang = next;
   lang = uiLang==="ko" ? "ko" : "en";
   document.documentElement.lang = uiLang;
   paintLang();
@@ -4933,7 +4951,7 @@ function setLang(next){
   }catch(e){}
   render();
 }
-for(const code of UI_LANGS) document.getElementById("lang-"+code).onclick=()=>{
+for(const code of UI_LANGS) if(document.getElementById("lang-"+code))document.getElementById("lang-"+code).onclick=()=>{
   langPicker.open=false;
   if(code!==uiLang)setLang(code);
   langTrigger.focus();
@@ -5512,6 +5530,7 @@ function viewHomeFirst(){
         ${path("#/learn",UI[lang].navLearn,ko?"로드맵, 개념 노트, 강좌, 시뮬레이션":LX("Roadmap, concept notes, courses, simulations"))}
         ${path("#/olympiad",UI[lang].navOly,ko?"대회 일정과 기출, 월별 문제":LX("Calendar, past papers, the monthly problem"))}
         ${path("#/workshop",UI[lang].navWork,ko?"선생님: 시험지 만들기, 학급 과제, 동아리":LX("For teachers: papers, class assignments, clubs"))}
+        <li><a class="hm-path hm-edu" href="https://haslaedu.kr/" target="_blank" rel="noopener"><b>HaslaEdu</b><span>${ko?"수능·내신과 논술 공부. 하슬라랩 계정으로 로그인합니다":LX("Korean school exams and essay practice. Sign in with your HaslaLab account")}</span><i aria-hidden="true">↗</i></a></li>
       </ul></section>
     ${S?`<section class="hm-block hm-show" aria-labelledby="hmShowH"><h2 id="hmShowH">${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}</h2>${S.featuresHtml(lang)}</section>
     <section class="hm-block hm-ach" aria-labelledby="hmAchH"><h2 id="hmAchH">${ko?"업적":LX("Achievements")}</h2>
@@ -5564,7 +5583,7 @@ function mountHome(){
   const how=box.querySelector("[data-hm-how]");
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
   ppWire(box);ppSync();
-  if(window.HL_PURPOSE&&!HL_PURPOSE.asked()&&!HL_PURPOSE.read().length)setTimeout(()=>{if(box.isConnected)ppOpen();},600);
+  if(window.HL_PURPOSE&&!HL_PURPOSE.asked()&&!HL_PURPOSE.read().length)setTimeout(()=>{if(box.isConnected&&!document.getElementById("ppSheet"))ppOpen();},600);
   if(box.dataset.home==="first"){window.HL_HOME_SHOW?.mount(box);
     const all=box.querySelector("[data-ach-all]"),ach=document.getElementById("hmAch");
     if(all&&ach)all.onclick=()=>{const open=ach.classList.toggle("all");all.setAttribute("aria-expanded",String(open));all.textContent=open?(ko0?"접기":LX("Show fewer")):(ko0?"업적 모두 보기":LX("Show all achievements"));};
@@ -9888,8 +9907,8 @@ const CMT = {
     pwMismatch:"비밀번호 확인이 맞지 않습니다.", mustAgree:"커뮤니티 규칙에 동의해 주세요.",
     consent:{h:"약관 동의", terms:'[필수] <a href="terms.html" target="_blank" rel="noopener">이용약관</a> 동의', privacy:'[필수] <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용</a> 동의',
       age:"[필수] 만 14세 이상입니다.", train:"[선택] 내 답안과 채점 결과를 AI 채점 개선(학습)에 최대 1년 활용하는 데 동의합니다. (언제든 철회 가능)",
-      aiTrain:"[선택] 하슬라 AI와 나눈 대화를 AI 답변 개선(관리자 검토·학습)에 활용하는 데 동의합니다. (언제든 철회 가능)",
-      aiTrainH:"하슬라 AI 대화 학습 활용", aiTrainHelp:"동의하면 이후 하슬라 AI와 나눈 대화를 관리자가 검토해 AI 답변 개선과 학습에 씁니다. 검토되지 않은 대화는 1년 뒤 지우며, 철회하면 남아 있던 대화도 바로 지웁니다.",
+      aiTrain:"[선택] AI 하늘과 나눈 대화를 AI 답변 개선(관리자 검토·학습)에 활용하는 데 동의합니다. (언제든 철회 가능)",
+      aiTrainH:"AI 하늘 대화 학습 활용", aiTrainHelp:"동의하면 이후 AI 하늘과 나눈 대화를 관리자가 검토해 AI 답변 개선과 학습에 씁니다. 검토되지 않은 대화는 1년 뒤 지우며, 철회하면 남아 있던 대화도 바로 지웁니다.",
       aiTrainGiven:"동의했습니다. 이후 대화부터 적용됩니다.", aiTrainWithdrawn:"철회했습니다. 남아 있던 대화도 지웠습니다.",
       ai:"HaslaLab의 채점은 AI가 하는 참고용 결과이며 실제 대회 점수와 다를 수 있습니다.",
       dlgH:"약관 동의가 필요합니다", dlgP:"이용약관과 개인정보 처리방침이 2026년 11월 3일부터 시행됩니다. 계속 이용하려면 아래 항목에 동의해 주세요. 동의하기 전에는 채점을 시작할 수 없습니다.",
@@ -9964,8 +9983,8 @@ const CMT = {
     pwMismatch:"The passwords don't match.", mustAgree:"Please agree to the community rules.",
     consent:{h:"Agreements", terms:'[Required] I agree to the <a href="terms.html#en" target="_blank" rel="noopener">Terms of Service</a>', privacy:'[Required] I agree to the <a href="privacy.html#en" target="_blank" rel="noopener">collection and use of personal data</a>',
       age:"[Required] I am 14 or older.", train:"[Optional] My answers and grading results may be used to improve the AI grading (training) for up to 1 year. (You can withdraw at any time.)",
-      aiTrain:"[Optional] My chats with Hasla AI may be used to improve its answers (admin review and training). (You can withdraw at any time.)",
-      aiTrainH:"Hasla AI chats for training", aiTrainHelp:"If you agree, an admin reviews your later chats with Hasla AI and uses them to improve and train it. Chats not reviewed are deleted after a year; withdrawing deletes the kept chats at once.",
+      aiTrain:"[Optional] My chats with Haneul AI may be used to improve its answers (admin review and training). (You can withdraw at any time.)",
+      aiTrainH:"Haneul AI chats for training", aiTrainHelp:"If you agree, an admin reviews your later chats with Haneul AI and uses them to improve and train it. Chats not reviewed are deleted after a year; withdrawing deletes the kept chats at once.",
       aiTrainGiven:"Agreed. It applies from your next chats.", aiTrainWithdrawn:"Withdrawn. The kept chats were deleted.",
       ai:"HaslaLab's grading is done by AI for reference only and may differ from an official competition score.",
       dlgH:"Please accept the terms", dlgP:"New Terms of Service and a Privacy Policy take effect on 3 November 2026. Please agree below to keep using the site. Grading cannot start until you do.",
@@ -10163,7 +10182,7 @@ async function cmAccountChip(){
   let box=document.getElementById("acct");
   if(!box){const controls=document.querySelector("header .lang");if(!controls)return;box=document.createElement("div");box.id="acct";box.className="acct";controls.after(box);}
   await cmLoadMe();if(current!==cmIdentityScope()||currentLang!==lang)return;
-  box.innerHTML=cm.me?'<a href="#/me" class="acct-me">'+cmAv(cm.me.nickname,"s",cm.me.avatar)+'<span>'+esc(cm.me.nickname)+'</span></a>':'<a href="#/login" class="acct-in">'+(lang==="ko"?"로그인":"Sign in")+'</a>';
+  box.innerHTML=cm.me?'<a href="#/me" class="acct-me" title="'+esc(cm.me.nickname)+'" translate="no">'+cmAv(cm.me.nickname,"s",cm.me.avatar)+'<span>'+esc(cm.me.nickname)+'</span></a>':'<a href="#/login" class="acct-in">'+(lang==="ko"?"로그인":"Sign in")+'</a>';
   const login=box.querySelector('.acct-in');if(login)login.onclick=()=>{try{sessionStorage.setItem("hlCmBack",location.hash);}catch(e){}};
 }
 const cmErr = e => { const T=CMT[lang]; return T.err[e&&e.code]||T.err.server_error; };
@@ -10818,7 +10837,7 @@ async function cmTrainToggle(box,known){
     };};
   draw();
 }
-/* the optional Hasla AI chat box, on the profile page: withdrawing deletes the kept chats at once */
+/* the optional Haneul AI chat box, on the profile page: withdrawing deletes the kept chats at once */
 async function cmAiTrainToggle(box){
   if(!box||!cm.me)return;
   const C=CMT[lang].consent,hide=()=>{box.hidden=true;};let on=false;
@@ -11046,8 +11065,11 @@ function ppOpen(){
   const P=window.HL_PURPOSE;if(!P)return;let token="";try{token=cmTok()||"";}catch(e){}
   const lf=cmLF(),guest=!token&&lf;if(guest)lf.addStyle(document);
   let stored="";try{stored=localStorage.getItem("hlCountry")||"";}catch(e){}
-  P.openWelcome(document,{lang,countryHtml:guest?lf.fieldsHtml(lang,stored?{country:stored}:{}):"",wireCountry:guest?f=>lf.wire(f,lang):null,
-    onSave:(list,country)=>{if(country?.country){try{localStorage.setItem("hlCountry",country.country);}catch(e){}}ppRepaint();ppSave(list).catch(()=>{});}});
+  /* first visit: language and country, who you are, the level (practice.js reads it: hlStudyLevel) and goals */
+  P.openWelcome(document,{lang,uiLang,countryHtml:guest?lf.fieldsHtml(lang,stored?{country:stored}:{}):"",wireCountry:guest?f=>lf.wire(f,lang):null,
+    langs:window.HL_I18N?.LANGS||[],flagSvg:window.HL_I18N?.flagSvg,
+    onLang:code=>setLang(code),
+    onSave:list=>{ppRepaint();ppSave(list).catch(()=>{});}});
 }
 /* the account's choice wins over this device's; a guest's choice made before signing in is saved to the account */
 function ppSync(){
@@ -11331,9 +11353,9 @@ function sectionLinks(section){
     return ["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line]);
   }
   if(section==="olympiad")return [["#/olympiad",ko?"올림피아드 홈":LX("Home"),h=>h==="#/olympiad"],["#/archive/contests",UI[lang].navComps,h=>/^#\/(comps|archive)\b/.test(h)||!!DATA[h.slice(2).split("/")[0]]],["#/olympiad/schedule",ko?"일정":LX("Calendar"),h=>h==="#/olympiad/schedule"],
-    ["#/monthly",UI[lang].navWeekly,h=>/^#\/(monthly|weekly|rank)\b/.test(h)],["#/hpho","HPhO",h=>/^#\/hpho\b/.test(h)],
-    /* exam mode and AI grading are back on the bar */
-    ["#/lab",ko?"실전·AI 채점":LX("Exam · AI grading"),h=>/^#\/lab\b/.test(h)]];
+    ["#/monthly",UI[lang].navWeekly,h=>/^#\/(monthly|weekly|rank)\b/.test(h)],["#/hpho","HPhO",h=>/^#\/hpho\b/.test(h)]];
+    /* exam mode and AI grading (#/lab) are not on this bar: for a guest it opened straight onto a log-in wall. They are
+       reached from a paper's own page and from home's "last AI grading" */
   /* the classes a teacher runs live in Practice's class tab; the Workshop bar points there */
   if(section==="workshop")return [["#/workshop",ko?"워크샵 홈":LX("Workshop home"),h=>h==="#/workshop"],
     ["#/workshop/make",wsTitle("make"),h=>h==="#/workshop/make"],["#/workshop/draw",wsTitle("draw"),h=>h==="#/workshop/draw"],["#/workshop/create",wsTitle("create"),h=>h==="#/workshop/create"],
@@ -11400,7 +11422,7 @@ function render(){
   const archiveRoute=window.HL_ARCHIVE?.parse(location.hash);
   if(archiveController&&archiveUsesNative(archiveRoute)&&archiveMountState?.key===archiveMountKey(archiveRoute)&&document.getElementById('archiveNative')===archiveMountState.container){
     archiveController.update({params:archiveRoute.params,lang,theme:document.documentElement.dataset.theme==='dark'?'dark':'light'});
-    updateArchiveReadingChrome(archiveRoute);document.documentElement.lang=lang;setDocTitle('archive',archiveRoute.category);paintPageChrome('comps');paintSiteTheme();if(typeof arChip==='function')arChip();else cmAccountChip();return;
+    updateArchiveReadingChrome(archiveRoute);document.documentElement.lang=uiLang;setDocTitle('archive',archiveRoute.category);paintPageChrome('comps');paintSiteTheme();if(typeof arChip==='function')arChip();else cmAccountChip();return;
   }
   disposeArchiveLibrary();
   const legacyRuPhO=RUPHO_ARCHIVE?.canonical(location.hash);
@@ -11429,14 +11451,14 @@ function render(){
   if(first==='learn'&&second==='physics'&&third==='search'&&currentSearch&&document.querySelector('.learn-search .phead')){
     document.querySelector('.learn-search .phead').innerHTML=learnSearchHeading();
     currentSearch.title=lang==='ko'?'문제 검색':'Search problems';
-    document.documentElement.lang=lang;setDocTitle(first,second);paintPageChrome('learn');paintSiteTheme();syncLearnSearch();
+    document.documentElement.lang=uiLang;setDocTitle(first,second);paintPageChrome('learn');paintSiteTheme();syncLearnSearch();
     if(typeof arChip==='function')arChip();else cmAccountChip();return;
   }
   const currentStudio=document.getElementById("learnStudioFrame");
   if(first==="learn"&&second==="physics"&&third==="studio"&&currentStudio&&document.querySelector(".learn-studio .phead")){
     document.querySelector(".learn-studio .phead").innerHTML=learnStudioHeading();
     currentStudio.title=lang==="ko"?"문제 제작소":"Problem Studio";
-    document.documentElement.lang=lang;setDocTitle(first,second);paintPageChrome("learn");paintSiteTheme();syncLearnStudio();
+    document.documentElement.lang=uiLang;setDocTitle(first,second);paintPageChrome("learn");paintSiteTheme();syncLearnStudio();
     if(typeof arChip==="function")arChip();else cmAccountChip();
     return;
   }
@@ -11477,7 +11499,7 @@ function render(){
   document.body.dataset.siteRoute=examPage?"hpho-exam":active==="comps"?"archive":active;
   if(!examPage)document.body.classList.remove("hpho-checking");
   document.getElementById("view").innerHTML=html;
-  document.documentElement.lang = lang;
+  document.documentElement.lang=uiLang;
   setDocTitle(first, second);
 
   paintPageChrome(active);

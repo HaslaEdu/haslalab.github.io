@@ -18,7 +18,7 @@ export function loadArchive() {
   for (const f of ['paper-languages.js', 'theory.js', 'contest-exams.js', 'iypt.js', 'usaco.js', 'rupho-selection.js', 'rupho-archive.js'])
     if (fs.existsSync(path.join(root, f))) vm.runInContext(read(f), scope, {filename: f});
   const html = read('index.html'), main = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].find(m => m[1].includes('const REL ='))[1];
-  const begin = main.indexOf('const REL ='), end = main.indexOf('const UI_LANGS = [');
+  const begin = main.indexOf('const REL ='), end = main.indexOf('const UI_LANGS =');
   if (begin < 0 || end < 0) throw Error('index.html: archive bootstrap markers changed');
   vm.runInContext(main.slice(begin, end) + '\nglobalThis.__seo={DATA,THEORY,thyUrl,OFFICIAL_WEBSITES};', scope, {filename: 'archive-bootstrap.js'});
   const {DATA, THEORY, thyUrl, OFFICIAL_WEBSITES} = scope.__seo;

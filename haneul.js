@@ -8,7 +8,7 @@
    here rather than baked in, so they blink, look at the pointer, close happily (^^) when it is petted, and spin when it
    is dizzy.
 
-   What you can do with it: tap to open Hasla AI; press and hold to pick it up and put it somewhere else along the bottom
+   What you can do with it: tap to open the AI chat (Haneul AI), double-tap to send it home; press and hold to pick it up and put it somewhere else along the bottom
    of the screen (it remembers the spot); throw it and it flies, bounces off the edges and lands, dizzy if it was shaken;
    rub its head to pet it. It also walks about on its own, looks where you click, waves when the pointer comes near,
    holds on when the page scrolls fast, yawns and then sits down to doze when nobody is around, and says hello when you
@@ -28,16 +28,16 @@
   const POSES=['walk','wave','jump','sleep'];
   const ROOT=(()=>{try{return new URL('.',document.currentScript?.src||location.href).href;}catch(e){return '';}})();
   const lang=()=>(document.documentElement.lang||'ko').startsWith('ko')?'ko':'en';
-  const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기 (하슬라 AI)`,hello:n=>`안녕! 나는 ${n}야. 막히는 문제는 나를 눌러서 물어봐. 꾹 누르면 옮길 수도 있어.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
+  const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기`,hello:n=>`안녕! 나는 ${n}야. 막히는 문제는 나를 눌러서 물어봐. 꾹 누르면 옮길 수도 있어.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
       sad:['괜찮아, 풀이를 같이 보자.','아깝다! 다시 해 보자.','틀려야 늘어!'],cheer:['오늘 목표 달성!','대단해!'],wake:'앗, 깜빡 졸았네.',hold:['어디로 갈까?','우와, 높다!','살살 다뤄 줘!'],hi:['뭐 도와줄 거 있어?','물어볼 거 있으면 눌러 줘!'],
       pet:['헤헤','좋아~','간지러워!'],dizzy:'어지러워…',back:'다시 왔구나!',yawn:'하아암…',whoa:'으앗, 빠르다!',
-      setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 누르면 하슬라 AI가 열리고, 꾹 누르면 옮길 수 있고, 머리를 문지르면 좋아합니다.',setOn:'하늘이 보이기',setFx:'반짝이·물방울 효과',home:'원래 자리로',
+      setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 한 번 누르면 AI 하늘과 대화하고, 꾹 누른 채 움직이면 옮기고, 두 번 누르면 원래 자리로 돌아가고, 머리를 문지르면 좋아합니다. 문지르는 동안에는 대화창이 열리지 않습니다.',setOn:'하늘이 보이기',setFx:'반짝이·물방울 효과',home:'원래 자리로',
       skinH:'내 캐릭터로 바꾸기',skinHelp:'그림을 올리면 하늘이 대신 그 캐릭터가 같은 동작으로 움직입니다. 기본 그림 하나만 올려도 되고, 동작마다 따로 올릴 수도 있습니다. 밝은 단색 배경은 자동으로 지웁니다. 이 기기에만 저장됩니다.',
       poses:{walk:'기본',wave:'인사',jump:'기쁨 (점프)',sleep:'잠'},nameL:'이름',cut:'배경 지우기',save:'적용',reset:'기본 하늘이로',saved:'바꿨습니다.',needBase:'기본 그림을 먼저 올려 주세요.',tooBig:'그림이 너무 큽니다.',bad:'그림을 읽지 못했습니다.'},
-    en:{name:'Haneul',open:n=>`Ask ${n} (Hasla AI)`,hello:n=>`Hi! I’m ${n}. Stuck on a problem? Tap me and ask. Press and hold to move me.`,happy:['Correct!','Nice!','That’s it!','Great work!'],
+    en:{name:'Haneul',open:n=>`Ask ${n}`,hello:n=>`Hi! I’m ${n}. Stuck on a problem? Tap me and ask. Press and hold to move me.`,happy:['Correct!','Nice!','That’s it!','Great work!'],
       sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',hold:['Where to?','Whoa, high up!','Gently!'],hi:['Need a hand?','Tap me if you have a question!'],
       pet:['Hehe','Nice~','That tickles!'],dizzy:'So dizzy…',back:'You’re back!',yawn:'Yaawn…',whoa:'Whoa, fast!',
-      setH:'Haneul',setHelp:'The mascot in the corner. Tap it to open Hasla AI, press and hold to move it, rub its head to pet it.',setOn:'Show Haneul',setFx:'Sparkles and droplets',home:'Back to the corner',
+      setH:'Haneul',setHelp:'The mascot in the corner. Tap it to talk to Haneul AI, press and hold to move it, double-tap to send it back to the corner, rub its head to pet it. Rubbing never opens the chat.',setOn:'Show Haneul',setFx:'Sparkles and droplets',home:'Back to the corner',
       skinH:'Use your own character',skinHelp:'Upload a picture and your character moves in Haneul’s place with the same motions. One picture is enough, or one per pose. A plain light background is removed. Kept on this device only.',
       poses:{walk:'Default',wave:'Hello',jump:'Happy (jump)',sleep:'Asleep'},nameL:'Name',cut:'Remove background',save:'Apply',reset:'Back to Haneul',saved:'Done.',needBase:'Upload the default picture first.',tooBig:'That picture is too large.',bad:'Could not read that picture.'}};
   const t=()=>TXT[lang()];
@@ -147,7 +147,7 @@ html.hn-on .hlai-btn{display:none!important}
     X=home;
     let mood='idle',moodUntil=0,lastInput=performance.now(),nextBlink=performance.now()+2500,blinkT=-1,nextIdle=performance.now()+5000,running=false;
     let pointer=null,look=null,press=null,held=null,last=performance.now(),t0=performance.now(),open=false,walk=null,waveUntil=0,lastWave=0,phase=0,shownPose='',facing=1;
-    let pet={rev:[],dir:0,lastX:0,until:0},shook=0,dizzyUntil=0,yawnUntil=0,holdOnUntil=0,hiddenAt=0;
+    let tapTimer=0,lastTapAt=0,pet={rev:[],dir:0,lastX:0,until:0},shook=0,dizzyUntil=0,yawnUntil=0,holdOnUntil=0,hiddenAt=0;
     const parts=[];let nextZ=0,nextSweat=0,nextTwinkle=0,nextPetFx=0;
     for(const k of FXN){const i=new Image();i.src=fxSrc(k);}
 
@@ -320,7 +320,7 @@ html.hn-on .hlai-btn{display:none!important}
     const overHead=e=>{const r=stage.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.top+r.height*0.62;};
     function rub(e){const now=performance.now(),dx=e.clientX-pet.lastX;pet.lastX=e.clientX;if(Math.abs(dx)<3)return;
       const d=dx>0?1:-1;if(d!==pet.dir){pet.dir=d;pet.rev.push(now);}pet.rev=pet.rev.filter(x=>now-x<900);
-      if(pet.rev.length>=3){const first=now>=pet.until;pet.until=now+1400;lastInput=now;
+      if(pet.rev.length>=3){clearTimeout(tapTimer);tapTimer=0;const first=now>=pet.until;pet.until=now+1400;lastInput=now;
         if(mood==='sleep'){mood='idle';}if(first&&Math.random()<0.6)say(pickOne(t().pet),1400);ach('pet');kick();}}
     addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY};if(held||press)return;
       if(e.pointerType==='mouse'&&!e.buttons&&overHead(e))rub(e);wake();},{passive:true});
@@ -334,6 +334,9 @@ html.hn-on .hlai-btn{display:none!important}
       if(hiddenAt&&performance.now()-hiddenAt>90000&&!open){lastInput=performance.now();if(mood==='sleep')mood='idle';waveUntil=performance.now()+1800;lastWave=performance.now();say(t().back,1800);}kick();});
     addEventListener('resize',()=>{measure();home=clamp(home,maxLeft(),0);if(!held&&!flying){X=clamp(X,maxLeft(),0);}kick();});
 
+    /* a press is one of three things, told apart by what happens before the hold time: it moves (a rub, which pets and
+       never opens the chat), it stays still past the hold (picked up), or it lifts quickly in place (a tap). A tap opens
+       the chat only after a short wait, so a second tap (double tap: back to the corner) or a rub just before it cancels it */
     el.addEventListener('pointerdown',e=>{if(e.button!==0)return;el.setPointerCapture?.(e.pointerId);walk=null;wake();
       press={x:e.clientX,y:e.clientY,t:performance.now(),moved:false,touch:e.pointerType!=='mouse',timer:setTimeout(()=>grab(e.clientX,e.clientY),380)};pet.lastX=e.clientX;});
     function grab(px,py){if(!press)return;clearTimeout(press.timer);const p=press;press=null;
@@ -341,20 +344,24 @@ html.hn-on .hlai-btn{display:none!important}
       S.sy.v+=3;S.sx.v-=3;if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}say(pickOne(t().hold),1400);kick();}
     el.addEventListener('pointermove',e=>{
       if(press){const d=Math.hypot(e.clientX-press.x,e.clientY-press.y);
-        if(press.touch){if(d>6){press.moved=true;clearTimeout(press.timer);}if(press.moved&&overHead(e))rub(e);return;}
-        if(d>6){grab(e.clientX,e.clientY);}return;}
+        if(d>6){press.moved=true;clearTimeout(press.timer);}if(press.moved&&overHead(e))rub(e);return;}
       if(!held)return;const now=performance.now(),dt=Math.max(8,now-held.t);
       const nx=e.clientX-held.ox,ny=Math.min(0,e.clientY-held.oy-14);
       const ivx=(nx-held.x)/dt*1000,ivy=(ny-held.y)/dt*1000;held.vx=held.vx*0.5+ivx*0.5;held.vy=held.vy*0.5+ivy*0.5;
       const d=Math.sign(ivx);if(Math.abs(ivx)>700&&d&&d!==held.lastDir){held.lastDir=d;shook++;}
       held.x=clamp(nx,maxLeft(),0);held.y=Math.max(ny,-(innerHeight-130));held.t=now;kick();});
     const release=e=>{
-      if(press){clearTimeout(press.timer);const p=press;press=null;if(!p.moved&&e.type==='pointerup')openAI();return;}
+      if(press){clearTimeout(press.timer);const p=press;press=null;
+        if(!p.moved&&e.type==='pointerup')tap();return;}
       if(!held)return;const h=held;held=null;el.classList.remove('held');
       X=h.x;Y=h.y;vx=clamp(h.vx,-2600,2600);vy=clamp(h.vy,-2600,2600);flying=true;if(Math.hypot(vx,vy)>900){lines();ach('throw');}kick();};
     el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
     el.addEventListener('contextmenu',e=>e.preventDefault());
-    el.addEventListener('dblclick',e=>{e.preventDefault();goHome();});
+    el.addEventListener('dblclick',e=>e.preventDefault());
+    function tap(){const now=performance.now();
+      if(now-lastTapAt<320){clearTimeout(tapTimer);tapTimer=0;lastTapAt=0;goHome();return;}
+      lastTapAt=now;clearTimeout(tapTimer);
+      tapTimer=setTimeout(()=>{tapTimer=0;if(performance.now()<pet.until)return;openAI();},330);}
     el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAI();}});
     el.addEventListener('click',e=>{if(e.detail===0)openAI();});   /* a click with no pointer (assistive tech) */
     function openAI(){hop(70);setTimeout(()=>aiBtn.click(),140);}

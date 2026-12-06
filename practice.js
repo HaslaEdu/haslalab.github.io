@@ -128,7 +128,7 @@
       note:'Problems: Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices (Korean only), shared within the permitted web and app use. Some unit labels are automatic and under review. Progress is kept on this device and, when you log in, on your account too.'}
   };
   /* Korean and English for now; tx() is where a further language would look up the English text */
-  const LANGS=['ko','en'];
+  const LANGS=window.HL_I18N?.CODES||['ko','en'];
   const I18N=()=>window.HL_I18N||{};
   const state={lang:LANGS.includes(params.get('lang'))?params.get('lang'):'ko',index:null,shards:{},session:null};
   window.HL_PAGE_COPY=copy;   /* the strings, for the translation catalogue (tools/i18n) */
@@ -1464,17 +1464,21 @@
      year, goal, daily target) stay in the settings; until then every unit starts at the step startStep() gives the level. */
   const QUICK_PROFILE={L1:{},L2:{goal:'exam',region:'in'},L3:{goal:'olympiad',oly:1},L4:{level:'uni'}};
   function quickStart(){
+    const wl=welcomeLevel();if(wl&&QUICK_PROFILE[wl]){applyQuickLevel(wl);return;}
     state.mode='start';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<div class="session onboard"><h2>${tr('lvPick')}</h2><p class="src">${tr('quickIntro')}</p><div class="obopts">${levelCards('')}</div></div>`;
-    $('app').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{
-      const key=b.dataset.level,tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){return '';}})();
+    $('app').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>applyQuickLevel(b.dataset.level));
+    reportHeight();
+  }
+  /* the level picked on the first visit (purpose.js, the welcome sheet) is used as if picked here: no second question */
+  const welcomeLevel=()=>{try{const v=localStorage.getItem('hlStudyLevel')||'';return /^L[1-4]$/.test(v)?v:'';}catch(e){return '';}};
+  function applyQuickLevel(key){
+      const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){return '';}})();
       const profile={region:P.guessRegion(state.lang,tz,countryOf()),level:'',goal:'',oly:0,daily:state.learner?.daily_goal||10,...QUICK_PROFILE[key],quick:true,at:Math.floor(Date.now()/1000)},step=P.startStep(profile);
       saved.profile=profile;saved.studyLevel=key;dailyEnsure(key);
       for(const area of P.AREAS)for(const sub of area.subtopics){const unit=area.key+'/'+sub.key,k=saved.skills[unit];
         if(!k||!k.n)record('start-'+area.key,'diag',unit,step,'place');}
       save();scheduleSync();playHome();
-    });
-    reportHeight();
   }
   async function playHome(){
     if(!saved.profile){quickStart();return;}

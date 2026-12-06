@@ -8,7 +8,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const QID='q_'+'a'.repeat(64),SID='src_'+'b'.repeat(64);
 function app(hash='#/archive/books/phys'){
   const dom=new JSDOM('<!doctype html><html><body></body></html>'),document=dom.window.document;
-  const find=document.getElementById.bind(document),handlers={},observers=[],store=new Map([['hlCmTok','SYNTHETIC_ACCOUNT_TOKEN']]);
+  const find=document.getElementById.bind(document),handlers={},observers=[],store=new Map([['hlCmTok','SYNTHETIC_ACCOUNT_TOKEN'],['hlLang','ko']]);
   const nodes={has:id=>!!find(id),get:id=>find(id)};
   const calls={mounts:[],disposed:[],updates:[],accounts:0};let context;
   const node=id=>{let element=find(id);if(!element){element=document.createElement('div');element.id=id;document.body.append(element);}return element;};

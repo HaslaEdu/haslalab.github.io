@@ -161,8 +161,8 @@ test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mar
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }
   const oly=bar('olympiad','#/ipho/2019');
-  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/olympiad/schedule','#/monthly','#/hpho','#/lab']);
-  assert.deepEqual(Array.from(bar('olympiad','#/lab')).filter(([,on])=>on).map(([h])=>h),['#/lab'],'exam mode and AI grading are back on the bar');
+  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/olympiad/schedule','#/monthly','#/hpho']);
+  assert.deepEqual(Array.from(bar('olympiad','#/lab')).filter(([,on])=>on).map(([h])=>h),[],'AI grading is off the Olympiad bar (it sent guests to a sign-in wall); its page still opens');
   assert.deepEqual(Array.from(oly).filter(([,on])=>on).map(([h])=>h),['#/archive/contests']);
   for(const hash of ['#/comps','#/archive/books/phys','#/archive/schools/astro'])assert.deepEqual(Array.from(bar('olympiad',hash)).filter(([,on])=>on).map(([h])=>h),['#/archive/contests'],hash);
   assert.equal(a.run('sectionLinks(null).length'),0);
@@ -191,7 +191,7 @@ test('the home page, first visit: one h1, one button to practice, a tour, the re
     const facts=/<p class="hm-facts"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1];
     for(const n of [counts.total,A.comps,a.run('window.HL_CATALOGUE.totals.live')])assert.ok(facts.includes(a.run(`nfmt(${n})`)),String(n));
     const paths=/<ul class="hm-paths">([\s\S]*?)<\/ul>/.exec(html)[1];
-    assert.deepEqual(links(paths),['#/learn','#/olympiad','#/workshop']);
+    assert.deepEqual(links(paths),['#/learn','#/olympiad','#/workshop','https://haslaedu.kr/']);
     /* no running experiment here (the Olympiad home has it), no label pills above headings, no row of big numbers */
     assert.doesNotMatch(html,/id="deflect"|hm-eyebrow|hm-kicker|hm-nums|hm-screen/);
     /* the features on one stage: six tabs, six panes, each pane one link and its drawing */

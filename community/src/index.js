@@ -622,7 +622,8 @@ async function handle(req, env, url, ctx) {
     }
     await env.DB.batch([
       env.DB.prepare("DELETE FROM avatars WHERE user_id=? AND k IS NOT ?").bind(me.id, k),
-      env.DB.prepare("UPDATE users SET avatar=? WHERE id=?").bind(k, me.id),
+      /* removed on purpose: '' (not NULL), so a sign-in never puts the provider's picture back */
+      env.DB.prepare("UPDATE users SET avatar=? WHERE id=?").bind(m === "DELETE" ? "" : k, me.id),
     ]);
     return { ok: true, avatar: k };
   }
@@ -5416,7 +5417,35 @@ async function oauthCallback(req, env, url, prov, P, keys, redirectUri, st) {
   if (!mr.ok || !sub) { const why = oauthWhy("profile", mr.status, mj); console.error("oauth profile", prov, why); return oauthBack(env,st.return_to, "e=oauth_failed&d=" + why); }
   const name = prov === "google" ? (prof.name || prof.given_name) : prov === "discord" ? (prof.global_name || prof.username)
     : prov === "github" ? (prof.name || prof.login) : prov === "kakao" ? ((prof.kakao_account || {}).profile || prof.properties || {}).nickname : (prof.nickname || prof.name);
-  return oauthSignIn(req, env, prov, sub, name, st);
+  return oauthSignIn(req, env, prov, sub, name, st, userId => keepProviderPicture(env, userId, providerPicture(prov, prof)));
+}
+/* The sign-in provider's profile picture, copied once for an account that has none, so the header shows the member's
+   face rather than a letter. Only from the providers' own image hosts, at most 64 KB, an image type the site knows.
+   A member who removed their picture (avatar '') is never given it back. Kakao is asked for the nickname only, so it
+   gives no picture. */
+const PROVIDER_PIC = /^https:\/\/(?:lh\d\.googleusercontent\.com|avatars\.githubusercontent\.com|cdn\.discordapp\.com|[a-z0-9-]+\.pstatic\.net)\//;
+function providerPicture(prov, prof) {
+  const p = prof || {};
+  if (prov === "google" && typeof p.picture === "string") return p.picture.replace(/=s\d+(-c)?$/, "") + "=s128-c";
+  if (prov === "github" && typeof p.avatar_url === "string") return p.avatar_url + (p.avatar_url.includes("?") ? "&" : "?") + "s=128";
+  if (prov === "discord" && /^\d+$/.test(String(p.id || "")) && /^(?:a_)?[a-f0-9]{8,64}$/.test(String(p.avatar || ""))) return `https://cdn.discordapp.com/avatars/${p.id}/${p.avatar}.png?size=128`;
+  if (prov === "naver" && typeof p.profile_image === "string") return p.profile_image;
+  return "";
+}
+async function keepProviderPicture(env, userId, url) {
+  if (!url || !PROVIDER_PIC.test(url)) return;
+  try {
+    const row = await env.DB.prepare("SELECT avatar FROM users WHERE id=? AND deleted=0").bind(userId).first();
+    if (!row || row.avatar !== null) return;
+    const r = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(4000), headers: { "User-Agent": OAUTH_UA } });
+    if (!r.ok) return;
+    const buf = new Uint8Array(await r.arrayBuffer()), mime = imageType(buf);
+    if (!mime || buf.length > 65536) return;
+    const k = b64u(crypto.getRandomValues(new Uint8Array(12)));
+    await env.DB.prepare("INSERT INTO avatars(k,user_id,mime,data,created_at) VALUES(?,?,?,?,?)").bind(k, userId, mime, buf, now()).run();
+    const set = await env.DB.prepare("UPDATE users SET avatar=? WHERE id=? AND avatar IS NULL").bind(k, userId).run();
+    if (!set.meta?.changes) await env.DB.prepare("DELETE FROM avatars WHERE k=?").bind(k).run();
+  } catch (e) { console.error("oauth picture", String(e && e.message || e).slice(0, 120)); }
 }
 /* The provider has said who this is (sub): sign in, link, or make the account, then return to the site.
    afterUser(userId) runs once the account is known (Apple keeps its refresh token for revocation). */

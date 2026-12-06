@@ -9,7 +9,7 @@
   const L = () => (typeof lang === "string" && lang === "en") ? "en" : "ko";
   const TX = {
     ko: { exp: "실험하기", expB: "가상 실험대 열기", expS: n => `대회·연도별 실험 ${n}개`, thy: "기출 풀기", thyB: "대회·연도별 이론", thyS: "문제지·해설·답안지, 실전 모드",
-          mon: "월별문제", monB: "이번 달 문제", monS: "매달 새 문제 · 랭킹", ai: "AI에게 묻기", aiB: "하슬라 AI", aiS: "개념·풀이·사이트 사용법",
+          mon: "월별문제", monB: "이번 달 문제", monS: "매달 새 문제 · 랭킹", ai: "AI에게 묻기", aiB: "AI 하늘", aiS: "개념·풀이·사이트 사용법",
           cont: "이어서 하기", contGo: "이어서 →", last: "마지막으로 연 실험", also: "최근", search: "검색", ph: "대회, 연도, 실험, 이론 문제, 메뉴 검색…",
           none: q => `"${q}"에 맞는 결과가 없습니다. 대회 이름(IPhO)이나 연도(2017)로 찾아보세요.`, nav: "↑↓ 이동", open: "Enter 열기", esc: "Esc 닫기",
           kind: { comp: "대회", year: "연도", exp: "실험", thy: "이론", page: "메뉴", recent: "최근", text: "본문" },
@@ -17,7 +17,7 @@
           pages: [["홈", "#/"], ["아카이브 · 대회 목록", "#/comps"], ["학습", "#/learn"], ["오늘의 문제", "#/learn/practice"], ["로드맵", "#/learn/roadmap"], ["강좌", "#/learn/courses"], ["시뮬레이션", "#/learn/lab"], ["개념 노트", "#/learn/guide"], ["워크샵", "#/workshop"], ["문제 제작", "#/workshop/make"], ["그림 제작", "#/workshop/draw"], ["전산물리 제작", "#/workshop/create"], ["작품 공유", "#/workshop/share"], ["보관함", "#/workshop/storage"], ["문제 검색", "#/learn/physics/search"], ["문제 제작소", "#/learn/physics/studio"],
                   ["월별문제", "#/monthly"], ["랭킹", "#/rank"], ["커뮤니티", "#/community"], ["소개", "#/about"], ["로그인", "#/login"], ["내 정보", "#/me"]] },
     en: { exp: "Experiments", expB: "Open a virtual bench", expS: n => `${n} experiments by competition and year`, thy: "Past papers", thyB: "Theory by competition", thyS: "Papers, solutions, answer sheets, exam mode",
-          mon: "Monthly problem", monB: "This month's problem", monS: "A new problem each month · ranking", ai: "Ask the AI", aiB: "Hasla AI", aiS: "Concepts, solutions, using the site",
+          mon: "Monthly problem", monB: "This month's problem", monS: "A new problem each month · ranking", ai: "Ask the AI", aiB: "Haneul AI", aiS: "Concepts, solutions, using the site",
           cont: "Continue", contGo: "Continue →", last: "Last opened", also: "Recent", search: "Search", ph: "Search competitions, years, experiments, theory, pages…",
           none: q => `Nothing matches "${q}". Try a competition (IPhO) or a year (2017).`, nav: "↑↓ move", open: "Enter open", esc: "Esc close",
           kind: { comp: "Comp", year: "Year", exp: "Exp", thy: "Theory", page: "Page", recent: "Recent", text: "Text" },
