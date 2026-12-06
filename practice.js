@@ -18,7 +18,7 @@
       wLeft:'오늘 남은 채점',wTranscript:'읽은 내용',wAiNote:'AI 채점이라 틀릴 수 있습니다. 이상하면 문제 신고로 알려 주세요.',wRubric:'채점 기준',wPoints:'점수',
       bandPass:'통과',bandPartial:'부분 점수',bandRetry:'다시 풀기',wRetry:'다시 풀기',wMoveOn:'넘어가기',wLast:'지난 채점',wNoText:'이 문제는 글로 옮겨 적지 않아 풀이 채점을 쓸 수 없습니다.',wUnitUp:'이 단원의 단계가 올랐습니다',wPassNote:'통과입니다. 다음 문제로 갑니다.',wPartialNote:'부분 점수입니다. 복습 목록에 넣었습니다.',wRetryNote:'힌트를 보고 다시 풀어 보세요.',wRetryPlain:'풀이를 고쳐서 다시 보내 보세요.',wOpen:'✎ 풀이 제출',
       rSentOk:'신고를 보냈습니다. 고치면 "내 신고"에서 상태가 바뀝니다.',rQueued:'지금은 보낼 수 없어 이 기기에 두었습니다. 연결되면 자동으로 다시 보냅니다.',rLimit:'오늘은 신고를 더 보낼 수 없습니다. 내일 다시 보내 주세요.',rStatus_open:'접수',rStatus_fixed:'고침',rStatus_rejected:'반려',rStatus_pending:'보내는 중',
-      moreProblems:'10문제 더',typeNumber:'숫자로 답하세요 (예: 12.5, 3e8)',typeFormula:'식으로 답하세요 (예: 2*sqrt(gL))',answer:'답',keypad:'수식 키패드',typeHelp:'곱하기는 생략해도 됩니다(2mg). 거듭제곱은 ^, 분수는 a⁄b, 10의 거듭제곱은 ×10ⁿ.',notYet:'식을 끝까지 입력하세요',onlyNumber:'숫자만 입력하세요',unknownVar:'이 문제에 없는 문자',showChoices:'보기 보기 (힌트로 셉니다)',ob_region:'어디에서 공부하나요?',ob_level:'지금 어느 단계인가요?',ob_goal:'무엇을 위해 공부하나요?',ob_oly:'올림피아드는 어디까지 해 봤나요?',ob_daily:'하루 목표를 정하세요',
+      moreProblems:'10문제 더',mfPh:'답을 식으로 입력하세요',mfCond:'조건',mfPos:'모든 문자는 양수입니다',mfTabs:['문제 기호','연산','그리스 문자','삼각·로그'],mfBack:'지우기',mfHelp:'키보드로 바로 써도 됩니다: sqrt → √, / → 분수, ^ → 지수, _ → 아래 첨자. 곱하기 기호는 생략해도 됩니다.',numHelp:'숫자만 입력합니다. 10의 거듭제곱은 3.0e8처럼 e로 씁니다.',mfIncomplete:'아직 빈칸이 있거나 읽을 수 없는 식입니다',typeNumber:'숫자로 답하세요 (예: 12.5, 3e8)',typeFormula:'식으로 답하세요 (예: 2*sqrt(gL))',answer:'답',keypad:'수식 키패드',typeHelp:'곱하기는 생략해도 됩니다(2mg). 거듭제곱은 ^, 분수는 a⁄b, 10의 거듭제곱은 ×10ⁿ.',notYet:'식을 끝까지 입력하세요',onlyNumber:'숫자만 입력하세요',unknownVar:'이 문제에 없는 문자',showChoices:'보기 보기 (힌트로 셉니다)',ob_region:'어디에서 공부하나요?',ob_level:'지금 어느 단계인가요?',ob_goal:'무엇을 위해 공부하나요?',ob_oly:'올림피아드는 어디까지 해 봤나요?',ob_daily:'하루 목표를 정하세요',
       obKr:'AP Physics, 한국 시험 계산 문제, 올림피아드',obIn:'JEE Main · Advanced',obUs:'AP Physics, F=ma · USAPhO',obGlobal:'AP Physics와 국제 올림피아드 준비',
       goSchool:'학교 공부 · 내신',goExam:'입시 시험',goOly:'물리 올림피아드',goCurious:'그냥 물리가 좋아서',oly0:'처음 준비합니다',oly1:'1차(예선) 시험을 쳐 봤습니다',oly2:'본선 이상 진출했습니다',
       perDay:'문제',tabLeague:'리그',goalTitle:'하루 목표',goalToday:'오늘',goalSave:'저장',goalSaved:'저장했습니다.',goalFailed:'저장하지 못했습니다. 다시 해 보세요.',goalMember:'계정에 저장됩니다. 오늘 목표는 오늘 첫 문제를 맞힐 때 정해지고, 바꾼 목표는 다음 날부터 셉니다.',goalGuest:'이 기기에만 저장됩니다. 로그인하면 목표를 채운 날 보너스 리그 XP를 받습니다.',goalMet:'목표 달성',goalMetGuest:'로그인하면 +{n} XP를 받습니다',goalTomorrow:'내일부터 {n}문제',goalNext:'다음',goalOpen:'하루 목표 바꾸기',goalLeft:'{n}문제 남음',lfAsk:'나라와 하루 목표를 정해 주세요',lfAskSub:'한 번만 묻습니다. 기본 시험과 하루 목표에 쓰이고, 설정에서 바꿀 수 있습니다.',lfSave:'저장',lfLater:'나중에',lfPick:'나라와 하루 목표를 골라 주세요.',lfFailed:'저장하지 못했습니다. 다시 시도해 주세요.',leagueFailed:'리그를 불러오지 못했습니다.',back:'이전',obDone:'시작 단계',obNext:'모든 단원이 이 단계에서 시작하고, 첫 문제는 위 시험에서 나옵니다. 12문제 수준 찾기로 더 정확하게 맞출 수 있습니다.',
@@ -77,7 +77,7 @@
       wLeft:'Markings left today',wTranscript:'What was read',wAiNote:'AI marking can be wrong. If something looks off, report the problem.',wRubric:'Rubric',wPoints:'Points',
       bandPass:'Pass',bandPartial:'Partial credit',bandRetry:'Try again',wRetry:'Try again',wMoveOn:'Move on',wLast:'Last marked',wNoText:'This problem is only in the PDF, so it cannot be marked from your working.',wUnitUp:'Up one step in this unit',wPassNote:'Passed. On to the next problem.',wPartialNote:'Partial credit. It is in your review queue.',wRetryNote:'Look at the hint and try again.',wRetryPlain:'Fix your working and send it again.',wOpen:'✎ Show your working',
       rSentOk:'Report sent. When it is fixed, the status changes under My reports.',rQueued:'Could not send it now, so it is kept on this device and sent again when you are online.',rLimit:'No more reports today. Send it again tomorrow.',rStatus_open:'received',rStatus_fixed:'fixed',rStatus_rejected:'declined',rStatus_pending:'sending',
-      moreProblems:'Ten more',typeNumber:'Type a number (e.g. 12.5, 3e8)',typeFormula:'Type a formula (e.g. 2*sqrt(gL))',answer:'Answer',keypad:'Math keypad',typeHelp:'You can leave out ×: 2mg works. ^ for powers, a⁄b for a fraction, ×10ⁿ for powers of ten.',notYet:'Finish the expression',onlyNumber:'Numbers only',unknownVar:'Not in this problem',showChoices:'Show the choices (counts as a hint)',ob_region:'Where do you study?',ob_level:'Where are you now?',ob_goal:'What are you studying for?',ob_oly:'How far have you got in olympiads?',ob_daily:'Pick a daily goal',
+      moreProblems:'Ten more',mfPh:'Type the answer as a formula',mfCond:'Conditions',mfPos:'every symbol is positive',mfTabs:['This problem','Operations','Greek','Trig · log'],mfBack:'Delete',mfHelp:'You can type straight in: sqrt → √, / → fraction, ^ → power, _ → subscript. You can leave out ×.',numHelp:'Numbers only. Write powers of ten with e, as in 3.0e8.',mfIncomplete:'There is still an empty box, or the formula cannot be read',typeNumber:'Type a number (e.g. 12.5, 3e8)',typeFormula:'Type a formula (e.g. 2*sqrt(gL))',answer:'Answer',keypad:'Math keypad',typeHelp:'You can leave out ×: 2mg works. ^ for powers, a⁄b for a fraction, ×10ⁿ for powers of ten.',notYet:'Finish the expression',onlyNumber:'Numbers only',unknownVar:'Not in this problem',showChoices:'Show the choices (counts as a hint)',ob_region:'Where do you study?',ob_level:'Where are you now?',ob_goal:'What are you studying for?',ob_oly:'How far have you got in olympiads?',ob_daily:'Pick a daily goal',
       obKr:'AP Physics, calculation problems from Korean exams, olympiads',obIn:'JEE Main and Advanced',obUs:'AP Physics, F=ma and the USAPhO',obGlobal:'AP Physics and international olympiad prep',
       goSchool:'School physics',goExam:'An entrance or AP exam',goOly:'Physics olympiad',goCurious:'Just curious',oly0:'Starting out',oly1:'I have sat a first round',oly2:'I have reached a national final or beyond',
       perDay:'problems',tabLeague:'League',goalTitle:'Daily goal',goalToday:'Today',goalSave:'Save',goalSaved:'Saved.',goalFailed:'Could not save. Please try again.',goalMember:'Saved to your account. Today’s goal is fixed by your first right answer of the day; a new goal counts from the next day.',goalGuest:'Saved on this device only. Sign in to get bonus league XP on the days you reach it.',goalMet:'Goal reached',goalMetGuest:'Sign in to get +{n} XP',goalTomorrow:'{n} from tomorrow',goalNext:'Next',goalOpen:'Change your daily goal',goalLeft:'{n} to go',lfAsk:'Set your country and daily goal',lfAskSub:'Asked once. They set your default exams and daily goal, and you can change them in Settings.',lfSave:'Save',lfLater:'Later',lfPick:'Choose a country and a daily goal.',lfFailed:'Could not save. Please try again.',leagueFailed:'Could not load the league.',back:'Back',obDone:'Your starting step',obNext:'Every unit starts at this step and your first problems come from the exams above. A 12-problem level check can tune it further.',
@@ -927,7 +927,40 @@
   }
   const KEYS=[['7','8','9','÷','⌫'],['4','5','6','×','('],['1','2','3','−',')'],['0','.','π','+','^'],['√','×10ⁿ','frac','←','→']];
   const KEY_IN={'÷':'/','×':'*','−':'-','√':'sqrt(','×10ⁿ':'*10^(','π':'π','frac':')/('};
+  /* the formula box: MathLive (vendor/mathlive, MIT) shows the answer as it is written, fractions and roots in place; a
+     palette in tabs (this problem's symbols, operations, greek letters, trig and logs) inserts with the empty boxes to
+     fill; the conditions say what the symbols may be (the checker tries positive values). A number keeps a plain box
+     with its unit. Until MathLive has loaded, or where it cannot, the calculator keypad below is used. */
+  let mlP=null;
+  function ensureMathLive(){
+    if(window.MathfieldElement)return Promise.resolve(true);if(mlP)return mlP;
+    return mlP=new Promise(res=>{const sc=document.createElement('script');sc.src='vendor/mathlive/mathlive.min.js?v=0.111.4';sc.defer=true;
+      sc.onload=()=>{try{MathfieldElement.fontsDirectory=new URL('vendor/mathlive/fonts/',location.href).href;MathfieldElement.soundsDirectory=null;MathfieldElement.plonkSound=null;}catch(e){}res(!!window.MathfieldElement);};
+      sc.onerror=()=>res(false);document.head.appendChild(sc);});
+  }
+  const MF_OPS=[['+','+'],['−','-'],['×','\\times'],['÷','\\div'],['a⁄b','\\frac{#@}{#?}'],['xⁿ','#@^{#?}'],['xₙ','#@_{#?}'],['√','\\sqrt{#0}'],['ⁿ√','\\sqrt[#?]{#0}'],
+    ['×10ⁿ','\\times10^{#?}'],['(',' \\left(#0\\right)'],['|x|','\\left|#0\\right|'],['π','\\pi'],['eˣ','\\exp\\left(#0\\right)'],['ln','\\ln\\left(#0\\right)'],['log₁₀','\\log_{10}\\left(#0\\right)']];
+  const MF_GREEK=['alpha','beta','gamma','delta','epsilon','theta','lambda','mu','nu','rho','sigma','tau','phi','omega','Delta','Omega'];
+  const MF_TRIG=['sin','cos','tan','arcsin','arccos','arctan'].map(f=>[f,`\\${f}\\left(#0\\right)`]).concat([['°','^{\\circ}']]);
+  function mfPalette(vs){
+    const btn=(label,tex,cls)=>`<button type="button" class="mfk${cls?' '+cls:''}" data-tex="${esc(tex)}">${label}</button>`;
+    const sym=vs.map(v=>btn(math(MI().texVar(v)),MI().texVar(v),'sym')),ops=MF_OPS.map(([l,t])=>btn(esc(l),t)),gr=MF_GREEK.map(g=>btn(MI().GREEK_CHAR[g]||g,'\\'+g)),tr2=MF_TRIG.map(([l,t])=>btn(esc(l),t));
+    const tabs=[sym,ops,gr,tr2],names=tr('mfTabs'),first=vs.length?0:1;
+    return `<div class="keypad mfpal"><div class="mftabs" role="tablist">${names.map((n,i)=>tabs[i].length?`<button type="button" role="tab" class="mftab" data-tab="${i}" aria-selected="${i===first}">${esc(n)}</button>`:'').join('')}
+      <button type="button" class="mfk op mfdel" data-cmd="deleteBackward" aria-label="${tr('mfBack')}">⌫</button></div>
+      ${tabs.map((t,i)=>t.length?`<div class="mfkeys" role="tabpanel" data-pane="${i}"${i===first?'':' hidden'}>${t.join('')}</div>`:'').join('')}</div>`;
+  }
   function answerBox(free){
+    const ml=free.kind==='expr'&&!!window.MathfieldElement&&!state.noMathLive;
+    if(free.kind==='num')return `<div class="ansbox num" id="ansbox">
+      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" placeholder="${tr('typeNumber')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${esc(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
+      <div class="anspreview" id="anspreview" aria-live="polite"></div><div class="keypad" hidden></div><p class="src ansnote">${tr('numHelp')}</p></div>`;
+    if(ml){const vs=free.vars||[];
+      return `<div class="ansbox mf" id="ansbox">
+        ${vs.length?`<p class="anscond"><b>${tr('mfCond')}</b> ${vs.map(v=>math(MI().texVar(v)+'>0')).join(', ')} <span class="src">(${tr('mfPos')})</span></p>`:''}
+        <div class="ansline"><math-field id="ans" math-virtual-keyboard-policy="manual" aria-label="${tr('answer')}" placeholder="\\text{${esc(tr('mfPh'))}}"></math-field>${free.unit?`<span class="unitlbl">${esc(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
+        <div class="anspreview" id="anspreview" aria-live="polite"></div>${mfPalette(vs)}<p class="src ansnote">${tr('mfHelp')}</p></div>`;}
+    ensureMathLive();
     const vs=free.kind==='expr'?free.vars:[],show=v=>{const[n,s]=v.split('_');return (MI().GREEK_CHAR[n]||n)+(s?`<sub>${esc(s)}</sub>`:'');};
     const ins=v=>{const[n,s]=v.split('_');return (MI().GREEK_CHAR[n]||n)+(s?'_'+s:'');};
     return `<div class="ansbox" id="ansbox">
@@ -937,30 +970,46 @@
         ${KEYS.map(r=>`<div class="keyrow">${r.map(k=>`<button type="button" data-k="${k}"${/[⌫←→]/.test(k)?' class="op"':''}>${k==='frac'?'a⁄b':k}</button>`).join('')}</div>`).join('')}</div>
       <p class="src ansnote">${tr('typeHelp')}</p></div>`;
   }
-  /* wires the box: keys insert at the caret, the typed text is shown as math, Enter or the button checks it */
+  /* wires the box: the formula field or the plain box; Enter or the button checks it, once */
   function wireAnswer(free,onDone){
-    const inp=$('ans'),pv=$('anspreview');
-    const paint=()=>{const v=inp.value.trim();if(!v){pv.innerHTML='';return;}const t=MI().preview(v);pv.innerHTML=t?math(t):`<span class="src">${tr('notYet')}</span>`;reportHeight();};
-    const put=t=>{const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+t+inp.value.slice(b);const p=a+t.length;inp.setSelectionRange?.(p,p);paint();};
-    $('ansbox').querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{
-      const k=btn.dataset.k,a=inp.selectionStart??inp.value.length;
-      if(k==='⌫'){if(a>0){inp.value=inp.value.slice(0,a-1)+inp.value.slice(a);inp.setSelectionRange?.(a-1,a-1);}paint();}
-      else if(k==='←')inp.setSelectionRange?.(Math.max(0,a-1),Math.max(0,a-1));
-      else if(k==='→')inp.setSelectionRange?.(a+1,a+1);
-      else if(k==='frac'){inp.value='('+inp.value+')/(';inp.setSelectionRange?.(inp.value.length,inp.value.length);paint();}
-      else put(KEY_IN[k]??k);
-      if(!matchMedia('(pointer:coarse)').matches)inp.focus();
-    });
-    inp.oninput=paint;
-    const go=()=>{
-      const v=inp.value.trim();if(!v)return;
+    const inp=$('ans'),pv=$('anspreview'),box=$('ansbox'),mf=inp.tagName==='MATH-FIELD';
+    const read=()=>mf?MI().fromLatex(inp.getValue('latex-unstyled')||''):inp.value.trim();
+    if(mf){
+      try{inp.menuItems=[];inp.inlineShortcuts={...inp.inlineShortcuts,pi:'\\pi',sqrt:'\\sqrt{#?}'};}catch(e){}
+      box.querySelectorAll('.mftab').forEach(t=>t.onclick=()=>{box.querySelectorAll('.mftab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+        box.querySelectorAll('.mfkeys').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.tab);reportHeight();});
+      box.querySelectorAll('[data-tex]').forEach(b=>b.onclick=()=>{inp.insert(b.dataset.tex,{selectionMode:'placeholder',focus:true,format:'latex'});pv.innerHTML='';});
+      box.querySelector('[data-cmd]').onclick=()=>{inp.executeCommand('deleteBackward');inp.focus();};
+      inp.addEventListener('input',()=>{pv.innerHTML='';});
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}},{capture:true});
+    }else{
+      const paint=()=>{const v=inp.value.trim();if(!v){pv.innerHTML='';return;}if(free.kind==='num'){pv.innerHTML='';return;}const t=MI().preview(v);pv.innerHTML=t?math(t):`<span class="src">${tr('notYet')}</span>`;reportHeight();};
+      const put=t=>{const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+t+inp.value.slice(b);const p=a+t.length;inp.setSelectionRange?.(p,p);paint();};
+      box.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{
+        const k=btn.dataset.k,a=inp.selectionStart??inp.value.length;
+        if(k==='⌫'){if(a>0){inp.value=inp.value.slice(0,a-1)+inp.value.slice(a);inp.setSelectionRange?.(a-1,a-1);}paint();}
+        else if(k==='←')inp.setSelectionRange?.(Math.max(0,a-1),Math.max(0,a-1));
+        else if(k==='→')inp.setSelectionRange?.(a+1,a+1);
+        else if(k==='frac'){inp.value='('+inp.value+')/(';inp.setSelectionRange?.(inp.value.length,inp.value.length);paint();}
+        else put(KEY_IN[k]??k);
+        if(!matchMedia('(pointer:coarse)').matches)inp.focus();
+      });
+      inp.oninput=paint;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+    }
+    let done=false;
+    /* MathLive arrived after the box was drawn: the formula field takes the box's place while nothing is typed yet */
+    if(!mf&&free.kind==='expr'&&!state.noMathLive&&!window.MathfieldElement)ensureMathLive().then(ok=>{
+      if(!ok||done||!box.isConnected||inp.value.trim())return;const t=document.createElement('div');t.innerHTML=answerBox(free);box.replaceWith(t.firstElementChild);wireAnswer(free,onDone);reportHeight();});
+    function go(){
+      if(done)return;let v;try{v=read();}catch(e){pv.innerHTML=`<span class="numerr">${tr(mf?'mfIncomplete':'notYet')}</span>`;reportHeight();return;}
+      if(!v)return;
       const r=MI().check(v,free,free.tol??0.01);
-      if(r.error==='syntax'){pv.innerHTML=`<span class="numerr">${tr('notYet')}</span>`;reportHeight();return;}
+      if(r.error==='syntax'){pv.innerHTML=`<span class="numerr">${tr(mf?'mfIncomplete':'notYet')}</span>`;reportHeight();return;}
       if(r.error==='vars'){pv.innerHTML=`<span class="numerr">${tr(free.kind==='num'?'onlyNumber':'unknownVar')}${r.extra?': '+esc(r.extra.join(', ')):''}</span>`;reportHeight();return;}
-      inp.disabled=true;$('ansgo').disabled=true;$('ansbox').classList.add(r.ok?'right':'wrong');$('ansbox').querySelector('.keypad').hidden=true;
+      done=true;if(mf){inp.readOnly=true;inp.blur();}else inp.disabled=true;$('ansgo').disabled=true;box.classList.add(r.ok?'right':'wrong');box.querySelector('.keypad').hidden=true;
       onDone(r.ok);reportHeight();
-    };
-    $('ansgo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+    }
+    $('ansgo').onclick=go;
   }
   const freeAnswerTex=free=>`${math(free.tex)}${free.unit?' '+esc(free.unit):''}`;
 
@@ -1113,7 +1162,7 @@
       /* a daily problem's hints cost XP: they are the learner's choice, never opened for them */
       hint:daily?undefined:()=>{if(!s.hints&&item.hints.length)$('hint')?.click();},
       lock:ok=>{s.answered=true;$('app').querySelectorAll('.choice').forEach(b=>b.disabled=true);
-        if($('ans')){$('ans').disabled=true;$('ansgo').disabled=true;$('ansbox').querySelector('.keypad').hidden=true;}
+        if($('ans')){$('ans').disabled=true;$('ans').readOnly=true;$('ansgo').disabled=true;$('ansbox').querySelector('.keypad').hidden=true;}
         if($('numf')){$('num').disabled=true;$('numf').querySelector('button').disabled=true;}
         $('showch')?.remove();paintSolution(item);$('hint').hidden=true;$('skip').hidden=true;ready(ok);reportHeight();}});
     if(state.lang!=='en')localizeTrack(item);
@@ -2439,7 +2488,7 @@
   const boot=()=>{
     /* the phone opened from a hand-off QR: only the photo page */
     const ph=/^#ph=([A-HJ-NP-Z2-9]{8})$/.exec(location.hash);if(ph){phoneHome(ph[1]);return;}
-    paintStats();pull();loadPlan();(state.learnerP=loadLearner()).then(()=>{paintStats();learnerPrompt();loadToday();});setTimeout(()=>flushReports().catch(()=>{}),4000);const unit=params.get('unit'),mode=params.get('mode'),item=params.get('item'),track=params.get('track');state.mode='exam';paintTabs();
+    paintStats();pull();loadPlan();ensureMathLive();(state.learnerP=loadLearner()).then(()=>{paintStats();learnerPrompt();loadToday();});setTimeout(()=>flushReports().catch(()=>{}),4000);const unit=params.get('unit'),mode=params.get('mode'),item=params.get('item'),track=params.get('track');state.mode='exam';paintTabs();
     /* a problem's own link (the home cards, the search pages, 863 static problem pages): the problem comes first, with the
        stats, the tabs and the note out of the way until the learner leaves it (its back button or any tab) */
     if(item&&/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(item)){document.documentElement.classList.add('focus-item');

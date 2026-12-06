@@ -117,7 +117,7 @@
     throw new Error('brace');
   }
   function fromLatex(tex){
-    let s=String(tex).replace(/\\left|\\right|\\displaystyle|\\,|\\;|\\!|\\:|\\ /g,' ').replace(/\\(?:mathrm|text|mathit)\{\s*\}/g,'');
+    let s=String(tex).replace(/\\placeholder(?:\[[^\]]*\])?\{\s*\}/g,'').replace(/\\[lr]?vert\b/g,'|').replace(/\\mleft|\\mright|\\left|\\right|\\displaystyle|\\,|\\;|\\!|\\:|\\ /g,' ').replace(/\\(?:mathrm|text|mathit)\{\s*\}/g,'');
     let out='',i=0;
     while(i<s.length){
       const c=s[i];
@@ -133,7 +133,10 @@
         else if(name==='cdot'||name==='times')out+='*';
         else if(name==='div')out+='/';
         else if(name==='pi')out+=' pi ';
-        else if(GREEK.includes(name))out+=' '+(name.startsWith('var')?name.slice(3):name)+' ';
+        /* no space after a greek letter: a subscript that follows is its own (\mu_{0}) */
+        else if(GREEK.includes(name))out+=' '+(name.startsWith('var')?name.slice(3):name)+(s[i]==='_'?'':' ');
+        else if(name==='exponentialE')out+=' exp(1) ';
+        else if(name==='log'&&s[i]==='_'){i++;const[b,k]=s[i]==='{'?group(s,i):[s[i],i+1];out+=`(1/ln(${fromLatex(b)}))*ln `;i=k;}
         else if(FUNCS.includes(name))out+=' '+name+' ';
         else if(name==='text'||name==='mathrm'||name==='mathit'||name==='operatorname'){const[a,k]=group(s,i);out+=' '+a+' ';i=k;}
         else if(name==='circ')out+='*(pi/180)';
@@ -142,6 +145,7 @@
       }
       if(c==='^'||c==='_'){i++;while(s[i]===' ')i++;const[a,k]=s[i]==='{'?group(s,i):[s[i],i+1];out+=c==='^'?`^(${fromLatex(a)})`:`_{${a.replace(/[^A-Za-z0-9]/g,'')}}`;i=k;continue;}
       if(c==='{'){const[a,k]=group(s,i);out+=`(${fromLatex(a)})`;i=k;continue;}
+      if(c==='|'){const j=s.indexOf('|',i+1);if(j<0)throw new Error('char |');out+=`abs(${fromLatex(s.slice(i+1,j))})`;i=j+1;continue;}
       out+=c;i++;
     }
     return out;
