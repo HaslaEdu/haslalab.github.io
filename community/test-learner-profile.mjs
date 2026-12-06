@@ -87,12 +87,12 @@ test('the daily problems\' settings: own call, cleaned, kept with the profile, a
   await fails(route('/api/me/learner/daily','GET',{},me),'method_not_allowed');
   await fails(route('/api/me/learner/daily','PUT',{prefs:'x'},me),'bad_daily_prefs');
   const r=await route('/api/me/learner/daily','POST',{prefs:{levels:['L1','L3','L9'],off:['track:fma','evil;drop'],units:['mechanics/energy'],unitsOff:['mechanics/energy','em/induction'],formats:['written','essay'],diff:'hard',review:73,time:99,lang:'mine',at:1}},me);
-  assert.deepEqual(r.daily_prefs,{levels:['L1','L3'],off:['track:fma'],units:['mechanics/energy'],unitsOff:['em/induction'],formats:['written'],diff:'hard',review:50,time:30,lang:'mine',at:1_800_000_000});
+  assert.deepEqual(r.daily_prefs,{levels:['L1','L3'],off:['track:fma'],units:['mechanics/energy'],unitsOff:['em/induction'],formats:['written'],mix:null,diff:'hard',review:50,time:30,lang:'mine',at:1_800_000_000});
   const got=await route('/api/me/learner','GET',{},me);
   assert.equal(got.country,'KR');assert.equal(got.daily_goal,12,'the goal and country are untouched');assert.deepEqual(got.daily_prefs,r.daily_prefs);
   /* defaults for what is missing; a member with no row yet gets one with only the settings */
   const fresh=await route('/api/me/learner/daily','PUT',{},{id:9},{json:async()=>({prefs:{}})});
-  assert.deepEqual(fresh.daily_prefs,{levels:[],off:[],units:[],unitsOff:[],formats:['mc','short','written'],diff:'mid',review:20,time:0,lang:'any',at:1_800_000_000});
+  assert.deepEqual(fresh.daily_prefs,{levels:[],off:[],units:[],unitsOff:[],formats:['mc','short','written'],mix:null,diff:'mid',review:20,time:0,lang:'any',at:1_800_000_000});
   assert.equal((await readLearner(env,9)).country,null);
 });
 
