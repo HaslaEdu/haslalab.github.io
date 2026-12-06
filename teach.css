@@ -84,3 +84,18 @@ table.bp td span{color:var(--muted)}table.bp td small{display:block;color:var(--
 .vform .ck input{width:auto;margin:0}
 .vform .ck{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:6px;align-self:end;white-space:nowrap;grid-column:span 2}
 .aiv .dfig{margin:8px 0}.aiv .dfig img{max-width:100%;max-height:260px;width:auto;height:auto;display:block;background:#fff;border-radius:6px}
+/* 직접 쓰기 (teach-write.js) */
+.cols.write-only{grid-template-columns:minmax(0,820px);justify-content:center}.cols.write-only #bankPanel{display:none}
+.tw-part{border:1px solid var(--line,#d5dbe6);border-radius:10px;padding:8px 12px 12px;margin:10px 0}.tw-part legend{font-weight:700;padding:0 4px}
+.tw-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.7fr);gap:8px}
+@media(max-width:600px){.tw-grid{grid-template-columns:1fr 1fr}}
+.tw-ans{margin:8px 0 0;font-size:13px;color:var(--muted)}.tw-ans.bad,.tw-check .bad{color:#c23b3b}.tw-check .ok{color:#1f8a52}
+.tw-try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;background:var(--soft,#f6f4fb);border-radius:8px;padding:2px 10px 10px;margin-top:8px}
+.tw-state{margin:0 0 6px;font-weight:600;font-size:13.5px}.tw-state[data-st=correct]{color:#1f8a52}.tw-state[data-st=close],.tw-state[data-st=sign],.tw-state[data-st=units]{color:#a86400}.tw-state[data-st=wrong],.tw-state[data-st=vars],.tw-state[data-st=form]{color:#c23b3b}
+.tw-preview{margin:6px 0;padding:8px 10px;border-left:3px solid var(--line,#d5dbe6);font-size:14px}.tw-preview:empty{display:none}
+.tw-src{border:0;padding:0;margin:14px 0 0}.tw-src legend{font-weight:700;margin-bottom:4px}.tw-src .chk{display:block;margin:4px 0}
+.tw-check{list-style:none;padding:0;margin:12px 0 4px;font-size:13.5px}.tw-del{margin-top:8px}
+@media(max-width:600px){.tw-try{grid-template-columns:1fr}}
+:root[data-theme=dark] .tw-try{background:#241f30}:root[data-theme=dark] .tw-state[data-st=correct],:root[data-theme=dark] .tw-check .ok{color:#7fdcaa}:root[data-theme=dark] .tw-state[data-st=close],:root[data-theme=dark] .tw-state[data-st=sign],:root[data-theme=dark] .tw-state[data-st=units]{color:#f0c06a}:root[data-theme=dark] .tw-state[data-st=wrong],:root[data-theme=dark] .tw-state[data-st=vars],:root[data-theme=dark] .tw-state[data-st=form],:root[data-theme=dark] .tw-ans.bad,:root[data-theme=dark] .tw-check .bad{color:#ff9a9a}
+.tw-src .chk{display:flex;gap:8px;align-items:center;background:none;border:0;padding:2px 0;font-size:14px;color:var(--ink)}.tw-src .chk input{width:auto;margin:0;flex:none}
+.fld[hidden]{display:none}.tw-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}

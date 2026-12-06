@@ -274,3 +274,25 @@ test('an author\'s page lists their public projects and totals; existing creatio
   const o=(await r(`/api/share/${old.id}`,'GET',null,null)).project;assert.equal(o.topic,'other');assert.equal(o.has_thumb,false);assert.deepEqual(o.tags,[]);
   await fails(r('/api/share/user/77','GET',null,null),'not_found');
 });
+
+test('a shared problem is solved part by part: the server grades, the first answer moves the ratings, the author does not count',async()=>{
+  const r=setup();
+  const own={q:'A ball falls from $h$.',answer:'(a) 9.8 m/s^2; (b) sqrt(2*g*h)',unit:'',sol:'',level:'hard',source:{kind:'cited',text:'Halliday 2.1'},
+    parts:[{q:'g?',answer:'9.8',unit:'m/s^2',tol:1,pts:2},{q:'v?',answer:'sqrt(2*g*h)',unit:'',tol:1,pts:3}]};
+  const s=await r('/api/share','POST',{type:'set',title:'Fall',topic:'mechanics',payload:{items:[{key:'own:a',pts:5,own}]}},ana);
+  const got=(await r(`/api/share/${s.id}`,'GET',null,null)).project.payload.items[0].own;
+  assert.equal(got.parts.length,2);assert.equal(got.level,'hard');assert.deepEqual(got.source,{kind:'cited',text:'Halliday 2.1'});
+  await fails(r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:0,answer:'9.8'},null),'login_required');
+  await fails(r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:5,answer:'9.8'},bo),'bad_part');
+  assert.equal((await r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:0,answer:'9.8 km'},bo)).state,'units');
+  assert.equal((await r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:0,answer:'('},bo)).counted,false,'unreadable answers do not count');
+  const second=await r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:0,answer:'9.8'},bo);
+  assert.equal(second.state,'correct');assert.equal(second.counted,false,'only the first readable answer counts');
+  const c=await r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:1,answer:'sqrt(2 g h)'},cy);
+  assert.equal(c.state,'correct');assert.equal(c.counted,true);assert.ok(c.rating>1200&&c.part_rating<1600,'a correct answer on a hard part: the solver rises, the part falls');
+  assert.equal((await r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:1,answer:'-sqrt(2*g*h)'},bo)).state,'sign');
+  assert.equal((await r(`/api/share/${s.id}/attempt`,'POST',{key:'own:a',part:0,answer:'1'},ana)).counted,false,'the author never counts');
+  const rt=await r(`/api/share/${s.id}/ratings`,'GET',null,cy);
+  assert.equal(rt.parts['own:a#1'].n,2);assert.equal(rt.parts['own:a#1'].solved,1);assert.equal(rt.mine['own:a#1'],'correct');assert.equal(rt.me.n,1);
+  assert.equal((await r(`/api/share/${s.id}/ratings`,'GET',null,null)).me,null);
+});

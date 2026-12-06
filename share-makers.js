@@ -53,6 +53,9 @@
       const own={q:str(w.q,6000).trim()||(fig?(lang==='en'?'(figure)':'(그림)'):''),answer:str(w.answer,400),unit:str(w.unit,24),sol:str(w.sol,6000)};
       if(!own.q)continue;
       if(Array.isArray(w.choices)&&w.choices.length){own.choices=w.choices.slice(0,10).map(c=>str(c,500));own.correct=Number.isInteger(w.correct)&&w.correct>=0&&w.correct<own.choices.length?w.correct:0;}
+      if(Array.isArray(w.parts)&&w.parts.length)own.parts=w.parts.slice(0,8).filter(x=>x&&typeof x==='object').map(x=>({q:str(x.q,1000),answer:str(x.answer,400),unit:str(x.unit,24),tol:Math.max(0,Math.min(20,+x.tol||0)),pts:Math.max(0,Math.min(100,+x.pts||0))}));
+      if(['easy','medium','hard','olympiad'].includes(w.level))own.level=w.level;
+      if(w.source&&['own','cited','permitted'].includes(w.source.kind))own.source={kind:w.source.kind,text:str(w.source.text,200)};
       if(fig)own.fig=fig;
       items.push({key:it.key,pts,own});
     }

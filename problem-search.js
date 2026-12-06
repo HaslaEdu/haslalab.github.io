@@ -89,5 +89,6 @@
   /* the learning path links here with a topic (and a difficulty) already chosen */
   if(subjects[launch.searchParams.get('subject')])$('subject').value=launch.searchParams.get('subject');
   if(/^[1-5]$/.test(launch.searchParams.get('stars')||'')&&[...$('stars').options].some(option=>option.value===launch.searchParams.get('stars')))$('stars').value=launch.searchParams.get('stars');
+  {const asked=launch.searchParams.get('q');if(asked&&asked.length<=200&&!asked.includes('\0'))$('query').value=asked;}
   bootstrap();search(true);reportHeight();
 })();

@@ -33,6 +33,7 @@ import {ensureCreationSchema, publicCreationWrite, LIMITS as CL} from './creatio
 import {workshopReadBytes} from './workshop-storage.js';
 import {sceneBounds, validateScene} from '../../draw-scene.mjs';
 import {renderSVG} from '../../draw-render.mjs';
+import HL_MATH from '../../math-input.js';
 
 export const SHARE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS share_meta (
@@ -68,8 +69,34 @@ export const SHARE_SCHEMA = [
      body TEXT NOT NULL,
      created_at INTEGER NOT NULL,
      updated_at INTEGER)`,
-  `CREATE INDEX IF NOT EXISTS share_comments_item ON share_comments(creation_id, id)`
+  `CREATE INDEX IF NOT EXISTS share_comments_item ON share_comments(creation_id, id)`,
+  /* solving a shared problem part by part: each member's first answer to a part moves two ratings, the part's and the
+     member's (Elo, like a chess rating); later answers are graded but move nothing */
+  `CREATE TABLE IF NOT EXISTS share_attempts (
+     creation_id INTEGER NOT NULL, item_key TEXT NOT NULL, part INTEGER NOT NULL, user_id INTEGER NOT NULL,
+     state TEXT NOT NULL, created_at INTEGER NOT NULL,
+     PRIMARY KEY (creation_id, item_key, part, user_id))`,
+  `CREATE TABLE IF NOT EXISTS share_part_ratings (
+     creation_id INTEGER NOT NULL, item_key TEXT NOT NULL, part INTEGER NOT NULL,
+     rating REAL NOT NULL, n INTEGER NOT NULL DEFAULT 0, solved INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (creation_id, item_key, part))`,
+  `CREATE TABLE IF NOT EXISTS solver_ratings (
+     user_id INTEGER PRIMARY KEY, rating REAL NOT NULL, n INTEGER NOT NULL DEFAULT 0, solved INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL)`
 ];
+/* a part's starting rating comes from the level its author gave; a member starts at 1200 */
+export const START_RATING = {easy: 1000, medium: 1300, hard: 1600, olympiad: 1900};
+export const SOLVER_START = 1200;
+export function eloStep(solver, part, correct) {
+  const expect = 1 / (1 + 10 ** ((part.rating - solver.rating) / 400)), s = correct ? 1 : 0;
+  const ks = solver.n < 20 ? 40 : 24, kp = part.n < 10 ? 32 : 16;
+  return {solver: solver.rating + ks * (s - expect), part: part.rating - kp * (s - expect), expect};
+}
+/* the parts of a shared problem as graded: an older one-answer problem is one part */
+export function partsOf(own) {
+  if (!own) return [];
+  if (Array.isArray(own.parts) && own.parts.length) return own.parts;
+  return own.choices ? [] : [{q: '', answer: own.answer, unit: own.unit, tol: 1, pts: 3}];
+}
 /* the page's types and the creations kinds they are kept as */
 export const TYPES = {sim: 'sim', python: 'code', figure: 'figure', set: 'set'};
 const TYPE_OF = {sim: 'sim', code: 'python', figure: 'figure', set: 'set'};
@@ -176,6 +203,22 @@ export function cleanSet(p) {
         const src = cleanThumb(w.fig.src, SHARE_LIMITS.figSrc);
         if (src) own.fig = {src, w: num(+w.fig.w || 800, 40, 2000, 800) ?? 800, h: num(+w.fig.h || 400, 20, 3000, 400) ?? 400};
       }
+      /* a problem written in parts (teach-write.js): each part's answer, unit, tolerance in percent and points */
+      if (w.parts != null) {
+        if (!Array.isArray(w.parts) || !w.parts.length || w.parts.length > 8) return null;
+        own.parts = [];
+        for (const x of w.parts) {
+          if (!x || typeof x !== 'object') return null;
+          const part = {q: plainText(x.q ?? '', 1000), answer: plainText(x.answer, 400), unit: plainText(x.unit ?? '', 24), tol: num(+x.tol || 0, 0, 20, 1), pts: num(+x.pts || 0, 0, 100, 3)};
+          if (part.q == null || part.answer == null || part.unit == null || part.tol == null || part.pts == null) return null;
+          own.parts.push(part);
+        }
+      }
+      if (['easy', 'medium', 'hard', 'olympiad'].includes(w.level)) own.level = w.level;
+      if (w.source && typeof w.source === 'object' && ['own', 'cited', 'permitted'].includes(w.source.kind)) {
+        const text = plainText(w.source.text ?? '', 200); if (text == null) return null;
+        own.source = {kind: w.source.kind, text};
+      }
       o.own = own;
     } else if (it.key.startsWith('own:')) return null;
     out.items.push(o);
@@ -226,6 +269,7 @@ function sourceProject(doc, name) {
   const items = paper.items.map(({key,pts,own}) => own ? {key,pts,own:{
     q:own.q || (own.fig ? '(그림)' : ''), answer:own.answer || '', unit:own.unit || '', sol:own.sol || '',
     ...(own.choices ? {choices:own.choices,correct:own.correct} : {}),
+    ...(Array.isArray(own.parts) ? {parts:own.parts} : {}), ...(own.level ? {level:own.level} : {}), ...(own.source ? {source:own.source} : {}),
     ...(own.fig ? {fig:{src:own.fig.src,w:own.fig.w,h:own.fig.h}} : {})
   }} : {key,pts});
   return {type:'set', title, payload:{title,info:paper.info,minutes:paper.minutes,items}};
@@ -417,7 +461,7 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
       throw new HttpError(404, 'not_found');
     }
 
-    r = /^\/api\/share\/(\d+)(?:\/(thumb|like|fav|view|remix|feature|report|comments))?$/.exec(p);
+    r = /^\/api\/share\/(\d+)(?:\/(thumb|like|fav|view|remix|feature|report|comments|ratings|attempt))?$/.exec(p);
     if (!r) throw new HttpError(404, 'not_found');
     const id = +r[1], act = r[2], row = await load(DB, id);
     if (!visibleTo(row, me) || !Object.hasOwn(TYPE_OF, row.kind)) throw new HttpError(404, 'not_found');
@@ -521,6 +565,41 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
       const type = TYPE_OF[row.kind];
       const edit = type === 'figure' ? '#/workshop/draw?share=' + nid : type === 'set' ? '#/workshop/make?share=' + nid : row.kind === 'sim' && row.code === '/* HaslaLab computational project */' ? '#/workshop/create?view=compute&id=' + nid : '#/workshop/create?view=edit&id=' + nid;
       return {id: nid, edit, remix_of: id};
+    }
+    if (act === 'ratings' && m === 'GET') {
+      if (TYPE_OF[row.kind] !== 'set') throw new HttpError(404, 'not_found');
+      const rs = await DB.prepare('SELECT item_key,part,rating,n,solved FROM share_part_ratings WHERE creation_id=?').bind(id).all();
+      const mine = me ? await DB.prepare('SELECT item_key,part,state FROM share_attempts WHERE creation_id=? AND user_id=?').bind(id, me.id).all() : null;
+      const solver = me ? await DB.prepare('SELECT rating,n,solved FROM solver_ratings WHERE user_id=?').bind(me.id).first() : null;
+      return {parts: Object.fromEntries((rs.results || []).map(r => [r.item_key + '#' + r.part, {rating: Math.round(r.rating), n: r.n, solved: r.solved}])),
+        mine: mine ? Object.fromEntries((mine.results || []).map(r => [r.item_key + '#' + r.part, r.state])) : null,
+        me: me ? {rating: Math.round(solver?.rating ?? SOLVER_START), n: solver?.n || 0, solved: solver?.solved || 0} : null};
+    }
+    if (act === 'attempt' && m === 'POST') {
+      /* the server grades the answer itself (math-input.js, the page's own grader), so a rating cannot be claimed */
+      needUser(me);
+      if (TYPE_OF[row.kind] !== 'set' || row.status !== 'public' || row.mod_hidden) throw new HttpError(404, 'not_found');
+      await limit(env, 'share-attempt:' + me.id, 600, 3600);
+      const key = typeof body?.key === 'string' ? body.key : '', part = Number.isInteger(body?.part) ? body.part : -1;
+      const answer = typeof body?.answer === 'string' ? body.answer.slice(0, 400) : bad('bad_answer');
+      const item = (row.payload ? JSON.parse(row.payload) : {items: []}).items.find(x => x.key === key && x.own);
+      const p = item ? partsOf(item.own)[part] : null;
+      if (!p) bad('bad_part');
+      const g = HL_MATH.grade(answer, {answer: p.answer, unit: p.unit}, (+p.tol || 1) / 100);
+      if (g.state === 'empty' || g.state === 'form') return {state: g.state, counted: false};
+      const first = await DB.prepare('INSERT OR IGNORE INTO share_attempts(creation_id,item_key,part,user_id,state,created_at) VALUES(?,?,?,?,?,?)').bind(id, key, part, me.id, g.state, t).run();
+      if (!first.meta?.changes || row.user_id === me.id) return {state: g.state, counted: false};
+      const correct = g.state === 'correct';
+      const pr = await DB.prepare('SELECT rating,n,solved FROM share_part_ratings WHERE creation_id=? AND item_key=? AND part=?').bind(id, key, part).first()
+        || {rating: START_RATING[item.own.level] ?? START_RATING.medium, n: 0, solved: 0};
+      const sr = await DB.prepare('SELECT rating,n,solved FROM solver_ratings WHERE user_id=?').bind(me.id).first() || {rating: SOLVER_START, n: 0, solved: 0};
+      const next = eloStep(sr, pr, correct);
+      await DB.batch([
+        DB.prepare(`INSERT INTO share_part_ratings(creation_id,item_key,part,rating,n,solved) VALUES(?,?,?,?,1,?)
+          ON CONFLICT(creation_id,item_key,part) DO UPDATE SET rating=excluded.rating,n=n+1,solved=solved+excluded.solved`).bind(id, key, part, next.part, correct ? 1 : 0),
+        DB.prepare(`INSERT INTO solver_ratings(user_id,rating,n,solved,updated_at) VALUES(?,?,1,?,?)
+          ON CONFLICT(user_id) DO UPDATE SET rating=excluded.rating,n=n+1,solved=solved+excluded.solved,updated_at=excluded.updated_at`).bind(me.id, next.solver, correct ? 1 : 0, t)]);
+      return {state: g.state, counted: true, rating: Math.round(next.solver), part_rating: Math.round(next.part)};
     }
     if (act === 'feature' && m === 'POST') {
       needUser(me);

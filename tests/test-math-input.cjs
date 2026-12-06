@@ -24,3 +24,21 @@ test('every exam-track answer that can be typed checks against itself, and no wr
     }
   assert.ok(typed>=100,'most choice problems become typed answers: '+typed);
 });
+
+test('grade says why an answer is off: close, sign, power of ten, unknown symbol, unreadable',()=>{
+  const g=(i,a,u)=>M.grade(i,{answer:a,unit:u}).state;
+  assert.equal(g('9.8','9.8','m/s^2'),'correct');
+  assert.equal(g('0.0098 km/s^2','9.8','m/s^2'),'correct');
+  assert.equal(g('9800 mm','9.8','m'),'correct');
+  assert.equal(g('9.9','9.8'),'close');
+  assert.equal(g('-9.8','9.8'),'sign');
+  assert.equal(g('98','9.8'),'units');
+  assert.equal(g('10.3','9.8'),'wrong');
+  assert.equal(g('sqrt(4 g L)','2*sqrt(g*L)'),'correct');
+  assert.equal(g('-2*sqrt(g*L)','2*sqrt(g*L)'),'sign');
+  assert.equal(g('2*sqrt(g*h)','2*sqrt(g*L)'),'vars');
+  assert.equal(g('2*(','2*sqrt(g*L)'),'form');
+  assert.equal(g('1/2 m v^2','$\\frac{1}{2}mv^2$'),'correct');
+  assert.equal(g('','1'),'empty');
+  for(const k of ['correct','close','sign','units','wrong','vars','form','empty'])assert.ok(M.STATES[k],k);
+});

@@ -201,18 +201,18 @@
   /* a problem's place in the blueprint: what the teacher picked, else the bank's unit and "understanding" */
   const bpOf=(p,item)=>({unit:p.bp?.unit??(item?unitName(item.unit):''),level:LEVELS.includes(p.bp?.level)?p.bp.level:'understand'});
 
-  const state={tab:['vary','tpl','ai'].includes(params.get('tab'))?params.get('tab'):'paper',tplOut:[],src:'ap1',unit:'',level:'',q:'',shown:30,list:[],source:null,variants:[],busy:false,me:null,plan:null,classes:null};
+  const state={tab:['vary','tpl','ai','write'].includes(params.get('tab'))?params.get('tab'):'paper',tplOut:[],src:'ap1',unit:'',level:'',q:'',shown:30,list:[],source:null,variants:[],busy:false,me:null,plan:null,classes:null};
 
   function shell(){
     $('app').innerHTML=`<div class="head"><div><h1>${T.title}</h1><p class="lede">${T.lede}</p></div></div>
-      <div class="seg tabs" role="tablist">${[['paper',T.tabPaper],['tpl',T.tabTpl],['vary',T.tabVar],['ai',X.tabAi]].map(([k,n])=>`<button type="button" role="tab" aria-selected="${state.tab===k}" data-tab="${k}" class="${state.tab===k?'on':''}">${n}</button>`).join('')}
+      <div class="seg tabs" role="tablist">${[['write',ko?'직접 쓰기':'Write a problem'],['paper',T.tabPaper],['tpl',T.tabTpl],['vary',T.tabVar],['ai',X.tabAi]].map(([k,n])=>`<button type="button" role="tab" aria-selected="${state.tab===k}" data-tab="${k}" class="${state.tab===k?'on':''}">${n}</button>`).join('')}
         <button type="button" data-class="1">${T.tabClass}</button></div>
-      <div id="loginNote"></div><div class="cols"><section class="panel" id="bankPanel"></section><section class="panel" id="rightPanel"></section></div>
+      <div id="loginNote"></div><div class="cols${state.tab==='write'?' write-only':''}"><section class="panel" id="bankPanel"></section><section class="panel" id="rightPanel"></section></div>
       <datalist id="bpUnits">${[...(P()?.SUBTOPICS||new Map()).keys()].map(k=>`<option value="${esc(unitName(k))}">`).join('')}</datalist>`;
     $('app').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;shell();});
     $('app').querySelector('[data-class]').onclick=()=>window.top.location.assign('/#/learn/practice?mode=class');
     if(!token()&&state.tab!=='tpl')$('loginNote').innerHTML=`<p class="note">${T.login} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;
-    paintBank();state.tab==='paper'?paintPaper():state.tab==='tpl'?paintTpl():state.tab==='ai'?paintAi():paintVary();
+    paintBank();state.tab==='write'?paintWrite():state.tab==='paper'?paintPaper():state.tab==='tpl'?paintTpl():state.tab==='ai'?paintAi():paintVary();
   }
 
   async function paintBank(){
@@ -271,7 +271,7 @@
         <label>${T.pMin}<input data-f="minutes" inputmode="numeric" value="${esc(paper.minutes)}"></label><label>${T.pNote}<input data-f="note" value="${esc(paper.note)}"></label></div>
       <div class="opts">${[['two',T.two],['key',T.key],['sol',T.sol],['space',T.space],['bp',T.bp.attach]].map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${paper[k]?' checked':''}>${n}</label>`).join('')}</div>
       <div class="plist">${items.length?items.map((x,i)=>`<div class="pitem" data-i="${i}"><span class="n">${i+1}</span><span class="t">${figOf(x.own)?`<img class="fthumb" src="${figOf(x.own).src}" alt="">`:''}${esc(label(x))}${x.own?`<span class="own">${T.own}</span>`:''}</span>
-        <input data-pts value="${esc(x.pts)}" inputmode="decimal" aria-label="${T.pts}"><span class="acts">${x.own?`<button type="button" data-one title="${X.saveOne}">${X.saveOne}</button>`:''}${x.own?`<button type="button" data-fig>${figOf(x.own) ? (ko?'그림 바꾸기':'Replace figure') : (ko?'그림 불러오기':'Import figure')}</button>`:''}<button type="button" data-up title="${T.up}">↑</button><button type="button" data-down title="${T.down}">↓</button><button type="button" data-vary>${T.vary}</button><button type="button" data-compute>${ko?"시뮬레이션으로 제작":"Make a simulation"}</button><button type="button" data-del title="${T.del}">✕</button></span>
+        <input data-pts value="${esc(x.pts)}" inputmode="decimal" aria-label="${T.pts}"><span class="acts">${x.own?`<button type="button" data-edit>${ko?'고치기':'Edit'}</button><button type="button" data-one title="${X.saveOne}">${X.saveOne}</button>`:''}${x.own?`<button type="button" data-fig>${figOf(x.own) ? (ko?'그림 바꾸기':'Replace figure') : (ko?'그림 불러오기':'Import figure')}</button>`:''}<button type="button" data-up title="${T.up}">↑</button><button type="button" data-down title="${T.down}">↓</button><button type="button" data-vary>${T.vary}</button><button type="button" data-compute>${ko?"시뮬레이션으로 제작":"Make a simulation"}</button><button type="button" data-del title="${T.del}">✕</button></span>
         <span class="pbp"><input data-bpu list="bpUnits" maxlength="40" value="${esc(bpOf(x,x.item).unit)}" placeholder="${T.bp.unit}" aria-label="${T.bp.unit}"><select data-bpl aria-label="${T.bp.level}">${LEVELS.map(l=>`<option value="${l}"${bpOf(x,x.item).level===l?' selected':''}>${T.bp.levels[l]}</option>`).join('')}</select></span></div>`).join(''):`<p class="empty">${T.empty}</p>`}</div>
       ${items.length?`<details class="bpbox" id="bpBox"${paper.bp?' open':''}><summary>${T.bp.title}</summary><p class="note">${T.bp.note}</p><div id="bpTable"></div></details>`:''}
       <div class="row store-row"><button type="button" class="primary" id="stSave">${X.save}</button><button type="button" id="stOpen">${X.open}</button><button type="button" id="stNew">${X.newPaper}</button><span class="note" id="stStatus" role="status">${esc(cloudStatus())}</span></div>
@@ -288,6 +288,7 @@
       el.querySelector('[data-down]').onclick=()=>{if(i<paper.items.length-1){[paper.items[i+1],paper.items[i]]=[paper.items[i],paper.items[i+1]];save();paintPaper();}};
       el.querySelector('[data-del]').onclick=()=>{paper.items.splice(i,1);save();paintPaper();paintItems();};
       el.querySelector('[data-compute]').onclick=()=>toCompute(items[i]);
+      const eb=el.querySelector('[data-edit]');if(eb)eb.onclick=()=>{state.writeEdit={key:paper.items[i].key,own:paper.items[i].own};state.tab='write';shell();};
       const ob=el.querySelector('[data-one]');if(ob)ob.onclick=()=>saveProblem(paper.items[i],$('stStatus'));
       const fb=el.querySelector('[data-fig]');if(fb)fb.onclick=()=>importWorkshopFigure(paper.items[i]);
       const bpSet=()=>{paper.items[i].bp={unit:el.querySelector('[data-bpu]').value.trim().slice(0,40),level:el.querySelector('[data-bpl]').value};save();paintBlueprint(items);};
@@ -370,6 +371,9 @@
     const out={q:s(o.q,4000),answer:s(o.answer,400),unit:s(o.unit,24),sol:s(o.sol,4000)};
     if(Array.isArray(o.choices)){out.choices=o.choices.filter(c=>typeof c==='string').slice(0,5).map(c=>c.slice(0,400));out.correct=Number.isInteger(o.correct)&&o.correct>=0&&o.correct<out.choices.length?o.correct:0;}
     if(Array.isArray(o.rubric))out.rubric=o.rubric.slice(0,8).filter(r=>r&&typeof r.desc==='string').map(r=>({desc:r.desc.slice(0,300),pts:+r.pts||0}));
+    if(Array.isArray(o.parts)&&o.parts.length)out.parts=o.parts.slice(0,8).filter(x=>x&&typeof x==='object').map(x=>({q:s(x.q,1000),answer:s(x.answer,400),unit:s(x.unit,24),tol:Math.max(0,Math.min(20,+x.tol||0)),pts:Math.max(0,Math.min(100,+x.pts||0))}));
+    if(['easy','medium','hard','olympiad'].includes(o.level))out.level=o.level;
+    if(o.source&&typeof o.source==='object'&&['own','cited','permitted'].includes(o.source.kind))out.source={kind:o.source.kind,text:s(o.source.text,200)};
     const f=figOf(o);if(f)out.fig={...f,...(o.fig.scene&&typeof o.fig.scene==='object'?{scene:o.fig.scene}:{})};
     return out;};
   const cleanItem=x=>{if(!x||typeof x!=='object'||typeof x.key!=='string')return null;const it={key:x.key.slice(0,80),pts:Math.max(0,Math.min(100,+x.pts||0))};
@@ -434,6 +438,29 @@
     if($('shStop'))$('shStop').onclick=async()=>{if(!confirm(SH.stopAsk))return;
       try{await HS().unpublish(sh.id);paper.share={...sh,published:false};save();paintShare(SH.stopped,'ok');}
       catch(e){paintShare(SM().errText(e.code,lang),'bad');}};
+  }
+  /* 직접 쓰기 (teach-write.js): one problem written by hand, with parts and a try box */
+  function paintWrite(){
+    const box=$('rightPanel'),W=window.HL_TEACH_WRITE;if(!box)return;
+    if(!W||!window.HL_MATH?.grade){box.innerHTML=`<p class="note">${ko?'불러오는 중…':'Loading…'}</p>`;return;}
+    const edit=state.writeEdit;state.writeEdit=null;
+    W.mount(box,{ko,esc,LX:t=>t,M:window.HL_MATH,textHtml,typeset,edit,
+      pickFigure:cb=>{let local;try{local=JSON.parse(localStorage.getItem('hlDrawScene')||'null');}catch(e){}const P=window.HL_WORKSHOP_PROJECTS;P.pickFigure(P.client({base:API,token}),{local,height,allowIllustrations:true,onPick:cb});},
+      addToPaper:(own,key,pts,bp)=>{const at=key?paper.items.findIndex(x=>x.key===key):-1;
+        if(at>=0){paper.items[at].own=own;}else{key='own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);paper.items.push({key,pts,own,...(bp?.unit?{bp:{unit:bp.unit.slice(0,40),level:'apply'}}:{})});}
+        save();paintItems();return key;},
+      saveToStorage:(own,out)=>saveProblem({key:'own:1',pts:3,own},out),
+      shareOne:(own,say)=>shareOne(own,say)});
+  }
+  async function shareOne(own,say){
+    if(!SM()||!HS())return;if(!token()){say(SH.login,'bad');return;}
+    const title=(own.q||'').replace(/\$[^$]*\$/g,'…').replace(/\s+/g,' ').trim().slice(0,60)||(ko?'문제':'Problem');
+    const one={title,items:[{key:'own:1',pts:(own.parts||[]).reduce((a,p)=>a+(+p.pts||0),0)||3,own}]};
+    const thumbnail=SM().paperThumb({title,items:[{own}]},lang);
+    const values={title,description:'',topic:SM().topicGuess([])};
+    const build=fv=>SM().publishInput({type:'set',form:fv,payload:SM().paperPayload(one,lang),thumbnail});
+    SM().dialog({lang,type:'set',values,thumbnail,shared:null,build,publish:input=>HS().publish(input),update:()=>Promise.reject(new Error('no')),unpublish:()=>Promise.resolve(),
+      onDone:r=>{if(r.id){say(ko?'공유했어요. 작품 공유에서 누구나 풀 수 있어요.':'Shared. Anyone can solve it in the Showcase.','ok');HS().open(r.id);}},errText:e=>T.err[e.code]||'',height});
   }
   /* what is shared: the paper's own fields, never its storage reference or the share record itself */
   const sharePayload=()=>SM().paperPayload(paper,lang);

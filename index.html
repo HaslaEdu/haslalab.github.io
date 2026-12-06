@@ -1064,7 +1064,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=015007bec0ba">
+<link rel="stylesheet" href="site-design.css?v=d8d6f03d7bf7">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1220,7 +1220,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=57047175e02a"></script>
 <script src="learner-form.js?v=3f26ac6f4a76"></script>
-<script src="purpose.js?v=c781d0315eb6"></script>
+<script src="purpose.js?v=b1dee01beaf6"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=7658cef5fb26"></script>
@@ -1234,11 +1234,11 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=96a0b189e888"></script>
+<script src="site-ux.js?v=c5f6bd2c4e0a"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
-<script src="workshop-share.js?v=7e6b1855c059"></script>
+<script src="workshop-share.js?v=b2358164abd8"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
@@ -6154,6 +6154,7 @@ function viewLearnSearch(){
   const asked=new URLSearchParams(location.hash.split('?')[1]||'');
   if(/^[a-z_]{2,40}$/.test(asked.get('subject')||''))query.set('subject',asked.get('subject'));
   if(/^[1-5]$/.test(asked.get('stars')||''))query.set('stars',asked.get('stars'));
+  {const q=(asked.get('q')||'').trim();if(q&&q.length<=200)query.set('q',q);}
   return `<div class="shell learn-studio learn-search"><div class="phead">${learnSearchHeading()}</div><iframe id="learnSearchFrame" class="learn-studio-frame" src="problem-search.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
 }
 function syncLearnSearch(){

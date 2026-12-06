@@ -59,7 +59,8 @@
   function style(){
     if(document.getElementById('shrStyle'))return;
     const s=document.createElement('style');s.id='shrStyle';
-    s.textContent=`.shr{--sh-ink:#263247;--sh-mute:#657187;--sh-line:#d5dbe6;--sh-soft:#f4f1fa;--sh-acc:#7059a4;--sh-acc2:#5c438f;--sh-card:#fff;--sh-bg2:#f7f8fb;max-width:1120px}
+    s.textContent=`.shr .shr-prob{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--sh-line)}.shr .shr-ptags{display:flex;gap:8px;align-items:center;margin:0 0 6px}.shr .shr-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sh-soft);color:var(--sh-acc2)}.shr .shr-part{margin:12px 0 0}.shr .shr-pq{margin:0 0 6px}.shr .shr-ansrow{display:flex;gap:8px;flex-wrap:wrap}.shr .shr-ans{flex:1 1 220px;min-width:0;font:inherit;font-family:ui-monospace,Menlo,monospace;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);color:var(--sh-ink)}.shr .shr-state{margin:6px 0 0;font-weight:600;min-height:1em}.shr .shr-state[data-st=ok]{color:#1f8a52}.shr .shr-state[data-st=near]{color:#a86400}.shr .shr-state[data-st=bad]{color:#c23b3b}.shr .shr-choices{display:grid;gap:6px;margin:8px 0}.shr .shr-choice{text-align:left;font:inherit;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);color:var(--sh-ink);cursor:pointer}.shr .shr-choice.picked{border-color:var(--sh-acc);box-shadow:0 0 0 1px var(--sh-acc)}.shr .shr-sol{margin:12px 0 0}.shr .shr-sol summary{cursor:pointer;color:var(--sh-acc2);font-weight:600}
+.shr{--sh-ink:#263247;--sh-mute:#657187;--sh-line:#d5dbe6;--sh-soft:#f4f1fa;--sh-acc:#7059a4;--sh-acc2:#5c438f;--sh-card:#fff;--sh-bg2:#f7f8fb;max-width:1120px}
 .shr [hidden]{display:none!important}.shr .phead h1{margin-bottom:4px}.shr .shr-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:6px 0 18px}
 .shr-search{display:flex;align-items:center;gap:6px;flex:1 1 320px;max-width:520px;border:1px solid var(--sh-line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--sh-card)}
 .shr-search input{flex:1;min-width:0;border:0;background:transparent;font:14px var(--sans);color:var(--sh-ink);padding:5px 0;outline:none}.shr-search:focus-within{border-color:var(--sh-acc)}
@@ -123,6 +124,7 @@
 @media(max-width:900px){.shr-proj{grid-template-columns:minmax(0,1fr)}.shr-stage iframe{height:440px}}
 @media(max-width:560px){.shr-grid{grid-template-columns:1fr;gap:10px}.shr-body{padding:8px 9px 10px}.shr-title{font-size:13.5px}.shr-stats{gap:8px;font-size:11.5px}.shr-row{grid-auto-columns:minmax(250px,85%)}.shr-cmt.re{margin-left:20px}.shr-search{flex-basis:100%}}
 html[data-theme="dark"] .shr{--sh-ink:#ebe8f5;--sh-mute:#aca6bd;--sh-line:#3b344d;--sh-soft:#30243f;--sh-acc:#bca0ed;--sh-acc2:#cfbdf2;--sh-card:#1b1824;--sh-bg2:#211d2b}
+html[data-theme="dark"] .shr .shr-state[data-st=ok]{color:#7fdcaa}html[data-theme="dark"] .shr .shr-state[data-st=near]{color:#f0c06a}html[data-theme="dark"] .shr .shr-state[data-st=bad]{color:#ff9a9a}
 html[data-theme="dark"] .shr .shr-thumb{background:linear-gradient(135deg,#2a2238,#1f2430)}html[data-theme="dark"] .shr .shr-art{stroke:#bca0ed}html[data-theme="dark"] .shr .shr-art .f{fill:#4a3a68}
 html[data-theme="dark"] .shr .shr-text,html[data-theme="dark"] .shr .shr-set .shr-ch{color:#d6d1e4}html[data-theme="dark"] .shr .shr-btn.pri,html[data-theme="dark"] .shr .shr-search button{background:#7059a4;border-color:#7059a4;color:#fff}
 html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-color:#4a3a68}html[data-theme="dark"] .shr :is(.shr-cmt,.shr-set li){border-color:#2f2a3d}`;
@@ -264,7 +266,7 @@ html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-colo
         <p class="shr-msg" id="shrMsg2" role="status"></p><div id="shrEditBox"></div></div></aside></div>`;
     const msg=(t,ok)=>{const m=document.getElementById('shrMsg2');if(m){m.textContent=t;m.classList.toggle('shr-ok',!!ok);}};
     const needMe=()=>{if(me)return true;msg(err({code:'login_required'}));return false;};
-    stage(document.getElementById('shrStage'),p);
+    stage(document.getElementById('shrStage'),p,me);
     const $=x=>document.getElementById(x);
     $('shrLike').onclick=async()=>{if(!needMe())return;try{const on=$('shrLike').getAttribute('aria-pressed')!=='true',r=await api('POST',`/share/${id}/like`,{on});$('shrLike').setAttribute('aria-pressed',String(r.liked));$('shrLike').classList.toggle('on',r.liked);$('shrLike').lastElementChild.textContent=nf(r.likes);}catch(e){msg(err(e));}};
     $('shrFavB').onclick=async()=>{if(!needMe())return;try{const on=$('shrFavB').getAttribute('aria-pressed')!=='true',r=await api('POST',`/share/${id}/fav`,{on});$('shrFavB').setAttribute('aria-pressed',String(r.faved));$('shrFavB').classList.toggle('on',r.faved);$('shrFavB').lastElementChild.textContent=nf(r.favs);}catch(e){msg(err(e));}};
@@ -317,7 +319,7 @@ html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-colo
     function stop(){if(!alive)return;alive=false;clearInterval(dog);removeEventListener('message',on);}
     return stop;
   }
-  function stage(box,p){
+  function stage(box,p,me){
     if(p.type==='sim' && computeLanguage(p)){
       const runtime = p.language === 'c' ? 'C' : 'Python';
       box.innerHTML = `<div class="shr-runtime"><h2>${runtime} ${T('시뮬레이션','simulation')}</h2><p class="shr-note">${T('실행 환경을 열고 이 기기에서 계산할 수 있습니다.','Open the runtime to compute on this device.')}</p><a class="shr-btn pri" href="#/workshop/create?view=compute-preview&id=${+p.id}">${T('실행 환경 열기','Open runtime')}</a></div>`;
@@ -341,11 +343,54 @@ html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-colo
         box.innerHTML=`<img class="shr-fig" alt="${esc(p.title)}" src="data:image/svg+xml;base64,${b64(s)}">`;}).catch(()=>{});
       return;
     }
-    const set=p.payload||{items:[]};
-    box.innerHTML=`${set.title?`<h2>${esc(set.title)}</h2>`:''}${set.info?`<p class="shr-meta">${esc(set.info)}</p>`:''}<p class="shr-meta">${T(`${set.items.length}문항`,`${set.items.length} problems`)}${set.minutes?` · ${T(`${+set.minutes}분`,`${+set.minutes} min`)}`:''}</p>
-      <ol class="shr-set">${set.items.map(it=>`<li>${it.own?`${md(it.own.q)}${it.own.fig&&/^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(it.own.fig.src)?`<img src="${it.own.fig.src}" alt="${T('그림','Figure')}" width="${+it.own.fig.w}" height="${+it.own.fig.h}" loading="lazy">`:''}${Array.isArray(it.own.choices)?`<ol class="shr-ch" type="1">${it.own.choices.map(c=>`<li style="list-style:decimal">${esc(c)}</li>`).join('')}</ol>`:''}`
-        :`${T('하슬라랩 문제','HaslaLab problem')} <code class="shr-code" style="display:inline;padding:1px 5px;border:0">${esc(it.key)}</code>`} <span class="shr-meta">(${+it.pts||0}${T('점',' pts')})</span></li>`).join('')}</ol>
-      <p class="shr-meta">${T('정답과 풀이는 «리믹스»로 문제 제작에 가져가면 볼 수 있습니다.','Remix it into Problems to see the answers and solutions.')}</p>`;
+    solveSet(box,p,me);
+  }
+
+  /* ── a problem set to solve: each part of a member's own problem takes a typed answer, graded by math-input.js's
+     grade (the server grades it again for a signed-in member and moves the ratings); a multiple-choice problem is
+     checked here. Ratings: each part's difficulty rating and how many solved it; the solver's own rating. ── */
+  const LEVEL_NAMES={easy:['쉬움','Easy'],medium:['보통','Medium'],hard:['어려움','Hard'],olympiad:['올림피아드','Olympiad']};
+  const SRC_NAMES={own:['직접 만든 문제','Written by the author'],cited:['출처','Source'],permitted:['허락받아 옮김','Used with permission']};
+  let mathPromise=null;
+  const needMath=()=>window.HL_MATH?.grade?Promise.resolve(window.HL_MATH):(mathPromise||=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='math-input.js';sc.onload=()=>ok(window.HL_MATH);sc.onerror=()=>{mathPromise=null;no(new Error('math'));};document.head.append(sc);}));
+  const typeset=el=>{try{window.archiveMath?.(el)?.catch?.(()=>{});}catch(e){}};
+  const partsOf=own=>Array.isArray(own.parts)&&own.parts.length?own.parts:own.choices?[]:[{q:'',answer:own.answer,unit:own.unit,tol:1,pts:3}];
+  function solveSet(box,p,me){
+    const set=p.payload||{items:[]},letter=i=>String.fromCharCode(97+i);
+    const figOk=f=>f&&/^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(f.src);
+    box.innerHTML=`${set.title?`<h2>${esc(set.title)}</h2>`:''}${set.info?`<p class="shr-meta">${esc(set.info)}</p>`:''}<p class="shr-meta">${T(`${set.items.length}문항`,`${set.items.length} problems`)}${set.minutes?` · ${T(`${+set.minutes}분`,`${+set.minutes} min`)}`:''}<span id="shrMe"></span></p>
+      <ol class="shr-set">${set.items.map((it,n)=>{
+        if(!it.own)return `<li>${T('하슬라랩 문제','HaslaLab problem')} <code class="shr-code" style="display:inline;padding:1px 5px;border:0">${esc(it.key)}</code> <span class="shr-meta">(${+it.pts||0}${T('점',' pts')})</span></li>`;
+        const o=it.own,parts=partsOf(o),lv=LEVEL_NAMES[o.level],src=o.source&&SRC_NAMES[o.source.kind];
+        return `<li class="shr-prob" data-n="${n}"><div class="shr-ptags">${lv?`<span class="shr-tag lv-${esc(o.level)}">${T(...lv)}</span>`:''}<span class="shr-meta">${+it.pts||0}${T('점',' pts')}</span></div>
+          <div class="shr-text shr-stmt">${md(o.q)}</div>${figOk(o.fig)?`<img src="${o.fig.src}" alt="${T('그림','Figure')}" width="${+o.fig.w}" height="${+o.fig.h}" loading="lazy">`:''}
+          ${Array.isArray(o.choices)&&o.choices.length?`<div class="shr-choices">${o.choices.map((c,i)=>`<button type="button" class="shr-choice" data-c="${i}">${i+1}. <span class="shr-text">${esc(c)}</span></button>`).join('')}</div><p class="shr-state" data-cstate aria-live="polite"></p>`:''}
+          ${parts.map((pt,i)=>`<div class="shr-part" data-part="${i}">${parts.length>1||pt.q?`<p class="shr-pq"><b>${parts.length>1?`(${letter(i)})`:''}</b> ${md(pt.q||'').replace(/^<p>|<\/p>$/g,'')}</p>`:''}
+            <form class="shr-ansrow" novalidate><input class="shr-ans" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${pt.unit?T(`답 (단위: ${esc(pt.unit)})`,`Answer (unit: ${esc(pt.unit)})`):T('답 (숫자나 식)','Answer (a number or a formula)')}" aria-label="${T('답','Answer')}${parts.length>1?' '+letter(i):''}">
+            <button type="submit" class="shr-btn pri">${T('확인','Check')}</button></form>
+            <p class="shr-state" data-state aria-live="polite"></p><p class="shr-meta" data-rate></p></div>`).join('')}
+          ${o.sol?`<details class="shr-sol"><summary>${T('해설 보기','Show the solution')}</summary><div class="shr-text">${md(o.sol)}</div></details>`:''}
+          ${src?`<p class="shr-meta">${T(...src)}${o.source.text?': '+esc(o.source.text):''}</p>`:''}</li>`;}).join('')}</ol>
+      ${me?'':`<p class="shr-meta"><a href="#/login" class="shr-login">${T('로그인','Sign in')}</a>${T('하면 푼 기록과 내 점수가 남습니다.',' to keep your answers and your rating.')}</p>`}`;
+    typeset(box);
+    const l=box.querySelector('.shr-login');if(l)l.onclick=()=>{try{sessionStorage.setItem('hlCmBack',location.hash);}catch(x){}};
+    const ST={correct:'ok',close:'near',sign:'near',units:'near'};
+    const show=(el,state,M)=>{const x=M?.STATES?.[state];el.textContent=x?T(x[0],x[1]):'';el.dataset.st=ST[state]||(state==='correct'?'ok':'bad');};
+    let ratings=null;
+    const paintRates=()=>{if(!ratings)return;
+      box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n];li.querySelectorAll('.shr-part').forEach(pe=>{const r=ratings.parts?.[it.key+'#'+pe.dataset.part],el=pe.querySelector('[data-rate]');
+        el.textContent=r&&r.n?T(`난이도 ${r.rating} · ${r.n}명 중 ${r.solved}명 정답`,`Difficulty ${r.rating} · ${r.solved} of ${r.n} solved`):'';});});
+      const m=document.getElementById('shrMe');if(m&&ratings.me)m.textContent=T(` · 내 점수 ${ratings.me.rating} (${ratings.me.n}문항)`,` · Your rating ${ratings.me.rating} (${ratings.me.n} parts)`);};
+    if(p.status==='public')api('GET',`/share/${p.id}/ratings`).then(r=>{ratings=r;paintRates();
+      if(r.mine)needMath().then(M=>box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n];li.querySelectorAll('.shr-part').forEach(pe=>{const st=r.mine[it.key+'#'+pe.dataset.part];if(st)show(pe.querySelector('[data-state]'),st,M);});})).catch(()=>{});}).catch(()=>{});
+    box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n],o=it.own,parts=partsOf(o);
+      li.querySelectorAll('.shr-choice').forEach(b=>b.onclick=()=>{const ok=+b.dataset.c===o.correct;li.querySelectorAll('.shr-choice').forEach(x=>x.classList.remove('picked'));b.classList.add('picked');
+        const el=li.querySelector('[data-cstate]');el.textContent=ok?T('정답입니다.','Correct.'):T('틀렸어요.','Not correct.');el.dataset.st=ok?'ok':'bad';});
+      li.querySelectorAll('.shr-part').forEach(pe=>{const i=+pe.dataset.part,pt=parts[i],f=pe.querySelector('form'),inp=pe.querySelector('input'),out=pe.querySelector('[data-state]');
+        f.onsubmit=async e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;let M;try{M=await needMath();}catch(x){out.textContent=T('채점기를 불러오지 못했어요.','Could not load the grader.');return;}
+          const g=M.grade(v,{answer:pt.answer,unit:pt.unit},(+pt.tol||1)/100);show(out,g.state,M);
+          if(me&&p.status==='public'&&g.state!=='form'&&g.state!=='empty'){try{const r=await api('POST',`/share/${p.id}/attempt`,{key:it.key,part:i,answer:v});show(out,r.state,M);
+            if(r.counted){api('GET',`/share/${p.id}/ratings`).then(x=>{ratings=x;paintRates();}).catch(()=>{});}}catch(x){}}};});});
   }
 
   /* ── comments: the community's rules, escaped ── */

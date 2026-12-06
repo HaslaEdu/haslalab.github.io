@@ -191,6 +191,60 @@
     }
     return{ok:true};
   }
+
+  /* ── grading with a reason: what a typed answer is, compared with an author's answer ──
+     The author's answer is written the way a learner types it (9.8, 2*sqrt(g*L), 1/2 m v^2) or as LaTeX ($\frac{1}{2}mv^2$),
+     with its unit apart. A typed answer may carry a unit after the number (12 km/s); a metric prefix on the author's unit
+     is converted. States, worst first: empty, form (cannot be read), vars (a symbol the answer does not use),
+     wrong, units (right digits, off by a power of ten: a prefix or a unit slip), sign (right size, wrong sign),
+     close (within five times the tolerance), correct. */
+  const PREFIX={k:1e3,M:1e6,G:1e9,T:1e12,c:1e-2,m:1e-3,'μ':1e-6,u:1e-6,n:1e-9,p:1e-12};
+  function answerSpec(answer,unit=''){
+    const raw=String(answer??'').trim();if(!raw)return null;
+    if(!/[$\\]/.test(raw)){try{const ast=parse(raw),vs=[...vars(ast)];
+      if(!vs.length){const v=evaluate(ast,{});if(Number.isFinite(v))return{kind:'num',value:v,unit:String(unit||'').trim()};}
+      else return{kind:'expr',ast,vars:vs,unit:String(unit||'').trim()};}catch(e){}}
+    const a=answerOf(raw);if(!a)return null;if(unit&&!a.unit)a.unit=String(unit).trim();return a;
+  }
+  const normUnit=u=>String(u||'').replace(/\s+/g,'').replace(/·/g,'*').replace(/\*\*/g,'^');
+  function scaleOf(typed,want){
+    const t=normUnit(typed),w=normUnit(want);if(!t||!w||t===w)return 1;
+    const pre=t.slice(0,t.length-w.length);if(t.endsWith(w)&&PREFIX[pre]!=null)return PREFIX[pre];
+    const pw=w.slice(0,w.length-t.length);if(w.endsWith(t)&&PREFIX[pw]!=null)return 1/PREFIX[pw];
+    return null;   /* a unit we cannot convert */
+  }
+  function grade(input,spec,tol=0.01){
+    const raw=String(input??'').trim();if(!raw)return{state:'empty'};
+    const ans=spec&&spec.kind?spec:answerSpec(spec?.answer,spec?.unit);if(!ans)return{state:'form'};
+    tol=tol>0?tol:0.01;
+    if(ans.kind==='num'){
+      let text=raw,typedUnit='',ast=null;
+      try{ast=parse(text);if(vars(ast).size)ast=null;}catch(e){ast=null;}
+      if(!ast){const m=/^(.*?[\d.)\]])\s*([a-zA-ZΩμ°%][a-zA-ZΩμ°%·\/\^\-0-9 ]*)$/.exec(raw);
+        if(m){try{const a=parse(m[1]);if(!vars(a).size){ast=a;typedUnit=m[2].trim();}}catch(e){}}}
+      if(!ast){try{const a=parse(raw);return{state:'vars',used:[...vars(a)]};}catch(e){return{state:'form'};}}
+      let v=evaluate(ast,{});if(!Number.isFinite(v))return{state:'form'};
+      const k=typedUnit?scaleOf(typedUnit,ans.unit):1;if(k==null)return{state:'units',value:v,unit:typedUnit};
+      v*=k;const want=ans.value,err=Math.abs(v-want),size=Math.abs(want)||1;
+      if(err<=tol*size+1e-12)return{state:'correct',value:v};
+      if(Math.abs(v+want)<=tol*size+1e-12)return{state:'sign',value:v};
+      if(err<=5*tol*size)return{state:'close',value:v};
+      if(v&&want){const r=Math.log10(Math.abs(v/want)),n=Math.round(r);if(n&&Math.abs(n)<=12&&Math.abs(r-n)<=Math.log10(1+tol))return{state:'units',value:v};}
+      return{state:'wrong',value:v};
+    }
+    const r=check(raw,ans);
+    if(r.ok)return{state:'correct'};
+    if(r.error==='syntax')return{state:'form'};
+    if(r.error==='vars')return{state:'vars',used:r.extra||r.used||[]};
+    let neg;try{neg=check('-('+raw+')',ans);}catch(e){neg=null;}
+    if(neg&&neg.ok)return{state:'sign'};
+    return{state:'wrong'};
+  }
+  const STATES={
+    correct:['정답입니다.','Correct.'],close:['거의 맞았어요. 계산을 다시 확인해 보세요.','Close. Check your arithmetic.'],
+    sign:['크기는 맞지만 부호가 반대예요.','Right size, wrong sign.'],units:['단위를 확인하세요. 10의 거듭제곱이 다르거나 바꿀 수 없는 단위예요.','Check the unit: the power of ten is off, or the unit cannot be converted.'],
+    wrong:['틀렸어요.','Not correct.'],vars:['문제에 없는 기호를 썼어요.','You used a symbol the answer does not use.'],
+    form:['식을 읽을 수 없어요. 예: 2*sqrt(g*L), 3.2e4, 12 m/s','Cannot read this. Try 2*sqrt(g*L), 3.2e4, 12 m/s'],empty:['답을 입력하세요.','Type an answer.']};
   function preview(input){try{return toTex(parse(input));}catch(e){return null;}}
-  return {parse,evaluate,vars,toTex,fromLatex,answerOf,check,preview,texVar,GREEK_CHAR};
+  return {parse,evaluate,vars,toTex,fromLatex,answerOf,check,preview,texVar,GREEK_CHAR,answerSpec,grade,STATES};
 });

@@ -92,7 +92,7 @@
      3 your level (needed to go on: it decides today's problems), 4 what you prepare for or teach (optional).
      Where a step has been answered before (this device), it is filled in. */
   const STEP_KEY='hlWelcomeAt';
-  const sheetStep=()=>{try{return Math.max(0,Math.min(3,Number(localStorage.getItem(STEP_KEY))||0));}catch(e){return 0;}};
+  const sheetStep=()=>{try{return Math.max(0,Math.min(2,Number(localStorage.getItem(STEP_KEY))||0));}catch(e){return 0;}};
   function openWelcome(doc,{lang,uiLang,countryHtml='',wireCountry=null,langs=[],flagSvg=null,onLang,onSave,step:at}={}){
     if(!doc||doc.getElementById('ppSheet'))return null;
     const L=uiLang||lang,cur=read(),lv=readLevel();let step=Number.isInteger(at)?at:sheetStep();
@@ -105,16 +105,17 @@
     box.innerHTML=`<form class="pp-card pp-wiz" novalidate>
       <p class="pp-count" aria-live="polite"></p>
       <h2 id="ppSheetH">${T('하슬라랩에 오신 걸 환영해요','Welcome to HaslaLab')}</h2>
-      <p class="pp-lead">${T('네 가지만 물어볼게요. 답에 맞춰 홈과 오늘의 문제를 맞춥니다. 설정에서 언제든 바꿀 수 있어요.','Four quick questions. Home and today’s problems follow your answers, and you can change them in Settings at any time.')}</p>
+      <p class="pp-lead">${T('세 가지만 물어볼게요. 답에 맞춰 홈과 오늘의 문제를 맞춥니다. 설정에서 언제든 바꿀 수 있어요.','Three quick questions. Home and today’s problems follow your answers, and you can change them in Settings at any time.')}</p>
       <div class="pp-body">
       <fieldset class="pp-step" data-step="0"><legend>${T('사용할 언어와 나라','Your language and country')}</legend>
         ${countryHtml?`<div class="pp-country">${countryHtml}</div>`:''}
         <div class="pp-langs" role="radiogroup" aria-label="${T('언어','Language')}">${langRow}</div></fieldset>
       <fieldset class="pp-step" data-step="1"><legend>${T('어떤 분이신가요?','Which describes you?')}</legend>
         <div class="pp-chips pp-roles">${ROLES.map(p=>chip('radio','pprole',p,p.k===role,lang)).join('')}</div></fieldset>
-      <fieldset class="pp-step" data-step="2"><legend><span data-for="student">${T('어느 수준의 문제를 풀까요?','Which level do you want to practise at?')}</span><span data-for="teacher" hidden>${T('어느 수준을 가르치나요?','Which level do you teach?')}</span></legend>
-        <div class="pp-chips pp-levels">${levelChips}</div></fieldset>
-      <fieldset class="pp-step" data-step="3"><legend><span data-for="student">${T('무엇을 준비하나요? (여러 개, 선택)','What are you preparing for? (any, optional)')}</span><span data-for="teacher" hidden>${T('무엇을 가르치나요? (여러 개, 선택)','What do you teach? (any, optional)')}</span></legend>
+      <fieldset class="pp-step" data-step="2"><legend><span data-for="student">${T('수준과 목표','Your level and goals')}</span><span data-for="teacher" hidden>${T('가르치는 수준과 과정','What you teach')}</span></legend>
+        <p class="pp-sub">${T('수준 (하나)','Level (pick one)')}</p>
+        <div class="pp-chips pp-levels">${levelChips}</div>
+        <p class="pp-sub">${T('목표 (여러 개, 선택)','Goals (any, optional)')}</p>
         <div class="pp-chips">${GOALS.map(p=>chip('checkbox','purpose',p,goals.has(p.k),lang)).join('')}</div></fieldset>
       <p class="pp-need" role="alert" hidden></p>
       </div>
@@ -129,9 +130,9 @@
     function paint(){
       box.querySelectorAll('.pp-step').forEach(f=>{f.hidden=Number(f.dataset.step)!==step;});
       box.querySelectorAll('[data-for]').forEach(x=>{x.hidden=x.dataset.for!==(roleNow()==='teacher'?'teacher':'student');});
-      box.querySelector('.pp-count').textContent=tx(lang,`${step-first+1} / ${4-first}`,`${step-first+1} of ${4-first}`);
+      box.querySelector('.pp-count').textContent=tx(lang,`${step-first+1} / ${3-first}`,`${step-first+1} of ${3-first}`);
       box.querySelector('[data-pp="back"]').hidden=step<=first;
-      box.querySelector('.pp-go').textContent=step===3?tx(lang,'시작하기','Start'):tx(lang,'다음','Next');
+      box.querySelector('.pp-go').textContent=step===2?tx(lang,'시작하기','Start'):tx(lang,'다음','Next');
       box.querySelector('.pp-lead').hidden=step>first;
       need.hidden=true;try{localStorage.setItem(STEP_KEY,String(step));}catch(e){}
       setTimeout(()=>{const x=box.querySelector(`.pp-step[data-step="${step}"] input:checked`)||box.querySelector(`.pp-step[data-step="${step}"] input,.pp-step[data-step="${step}"] select`);x&&x.focus();},0);
@@ -139,8 +140,6 @@
     const missing=msg=>{need.textContent=msg;need.hidden=false;};
     box.querySelector('[data-pp="skip"]').onclick=()=>{markAsked();close();};
     box.querySelector('[data-pp="back"]').onclick=()=>{step=Math.max(first,step-1);paint();};
-    /* a level ticks its usual goals the first time the goals step is reached */
-    let goalsSeeded=goals.size>0;
     form.onsubmit=e=>{e.preventDefault();
       if(step===0){
         const country=readCountry();if(country?.country){try{localStorage.setItem('hlCountry',country.country);}catch(x){}}
@@ -150,9 +149,7 @@
         paint();return;}
       if(step===1){if(!roleNow())return missing(tx(lang,'하나를 골라 주세요.','Please pick one.'));step=2;paint();return;}
       if(step===2){const l=box.querySelector('input[name=pplevel]:checked')?.value;if(!l)return missing(tx(lang,'수준을 골라 주세요. 오늘의 문제가 이 수준에서 나옵니다.','Please pick a level. Today’s problems come from it.'));
-        writeLevel(l);
-        if(!goalsSeeded){goalsSeeded=true;for(const g of LEVEL_GOALS[l]||[]){const c=box.querySelector(`input[name=purpose][value="${g}"]`);if(c)c.checked=true;}}
-        step=3;paint();return;}
+        writeLevel(l);}
       const list=write(chosenIn(form));try{localStorage.removeItem(STEP_KEY);}catch(x){}
       close();onSave&&onSave(list,{level:readLevel()});
     };
@@ -160,6 +157,11 @@
     let langTouched=false;box.querySelectorAll('input[name=pplang]').forEach(r=>r.addEventListener('change',()=>{langTouched=true;}));
     form.addEventListener('change',e=>{if(langTouched||!e.target.matches('select,[name=country]'))return;const c=readCountry()?.country;const want=c&&langFor(c);
       const r=want&&box.querySelector(`input[name=pplang][value="${want}"]`);if(r)r.checked=true;});
+    /* a level ticks its usual goals until the reader ticks a goal themselves */
+    let goalsTouched=goals.size>0;
+    box.querySelectorAll('input[name=purpose]').forEach(c=>c.addEventListener('change',()=>{goalsTouched=true;}));
+    box.querySelectorAll('input[name=pplevel]').forEach(r=>r.addEventListener('change',()=>{if(goalsTouched)return;
+      const want=new Set(LEVEL_GOALS[r.value]||[]);box.querySelectorAll('input[name=purpose]').forEach(c=>{c.checked=want.has(c.value);});}));
     paint();
     return box;
   }

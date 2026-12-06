@@ -1007,6 +1007,8 @@
       if(r.error==='syntax'){pv.innerHTML=`<span class="numerr">${tr(mf?'mfIncomplete':'notYet')}</span>`;reportHeight();return;}
       if(r.error==='vars'){pv.innerHTML=`<span class="numerr">${tr(free.kind==='num'?'onlyNumber':'unknownVar')}${r.extra?': '+esc(r.extra.join(', ')):''}</span>`;reportHeight();return;}
       done=true;if(mf){inp.readOnly=true;inp.blur();}else inp.disabled=true;$('ansgo').disabled=true;box.classList.add(r.ok?'right':'wrong');box.querySelector('.keypad').hidden=true;
+      /* a wrong answer says how it is off when that is telling (close, sign, power of ten), never what the answer is */
+      if(!r.ok&&MI().grade){const g=MI().grade(v,free,free.tol??0.01),why=MI().STATES[g.state];if(why&&['close','sign','units'].includes(g.state))pv.innerHTML=`<span class="numerr">${esc(state.lang==="ko"?why[0]:tx(why[1]))}</span>`;}
       onDone(r.ok);reportHeight();
     }
     $('ansgo').onclick=go;

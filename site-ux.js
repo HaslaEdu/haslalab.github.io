@@ -14,7 +14,7 @@
           none: q => `"${q}"에 맞는 결과가 없습니다. 대회 이름(IPhO)이나 연도(2017)로 찾아보세요.`, nav: "↑↓ 이동", open: "Enter 열기", esc: "Esc 닫기",
           kind: { comp: "대회", year: "연도", exp: "실험", thy: "이론", page: "메뉴", recent: "최근", text: "본문" },
           done: "해 봄", all: "전체", todo: "안 해 본 것만", ago: t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; },
-          pages: [["홈", "#/"], ["아카이브 · 대회 목록", "#/comps"], ["학습", "#/learn"], ["오늘의 문제", "#/learn/practice"], ["로드맵", "#/learn/roadmap"], ["강좌", "#/learn/courses"], ["시뮬레이션", "#/learn/lab"], ["개념 노트", "#/learn/guide"], ["워크샵", "#/workshop"], ["문제 제작", "#/workshop/make"], ["그림 제작", "#/workshop/draw"], ["전산물리 제작", "#/workshop/create"], ["작품 공유", "#/workshop/share"], ["보관함", "#/workshop/storage"], ["문제 검색", "#/learn/physics/search"], ["문제 제작소", "#/learn/physics/studio"],
+          pages: [["홈", "#/"], ["아카이브 · 대회 목록", "#/comps"], ["학습", "#/learn"], ["오늘의 문제", "#/learn/practice"], ["로드맵", "#/learn/roadmap"], ["강좌", "#/learn/courses"], ["시뮬레이션", "#/learn/lab"], ["개념 노트", "#/learn/guide"], ["워크샵", "#/workshop"], ["문제 제작", "#/workshop/make"], ["문제 직접 쓰기", "#/workshop/make?tab=write"], ["작품 공유", "#/workshop/share"], ["그림 제작", "#/workshop/draw"], ["전산물리 제작", "#/workshop/create"], ["작품 공유", "#/workshop/share"], ["보관함", "#/workshop/storage"], ["문제 검색", "#/learn/physics/search"], ["문제 제작소", "#/learn/physics/studio"],
                   ["월별문제", "#/monthly"], ["랭킹", "#/rank"], ["커뮤니티", "#/community"], ["소개", "#/about"], ["로그인", "#/login"], ["내 정보", "#/me"]] },
     en: { exp: "Experiments", expB: "Open a virtual bench", expS: n => `${n} experiments by competition and year`, thy: "Past papers", thyB: "Theory by competition", thyS: "Papers, solutions, answer sheets, exam mode",
           mon: "Monthly problem", monB: "This month's problem", monS: "A new problem each month · ranking", ai: "Ask the AI", aiB: "Haneul AI", aiS: "Concepts, solutions, using the site",
@@ -22,7 +22,7 @@
           none: q => `Nothing matches "${q}". Try a competition (IPhO) or a year (2017).`, nav: "↑↓ move", open: "Enter open", esc: "Esc close",
           kind: { comp: "Comp", year: "Year", exp: "Exp", thy: "Theory", page: "Page", recent: "Recent", text: "Text" },
           done: "Done", all: "All", todo: "Not tried yet", ago: t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; },
-          pages: [["Home", "#/"], ["Archive · competitions", "#/comps"], ["Learn", "#/learn"], ["Today's problems", "#/learn/practice"], ["Roadmap", "#/learn/roadmap"], ["Courses", "#/learn/courses"], ["Simulations", "#/learn/lab"], ["Concept notes", "#/learn/guide"], ["Workshop", "#/workshop"], ["Problems", "#/workshop/make"], ["Figures", "#/workshop/draw"], ["Computational physics", "#/workshop/create"], ["Showcase", "#/workshop/share"], ["Storage", "#/workshop/storage"], ["Search problems", "#/learn/physics/search"], ["Problem Studio", "#/learn/physics/studio"],
+          pages: [["Home", "#/"], ["Archive · competitions", "#/comps"], ["Learn", "#/learn"], ["Today's problems", "#/learn/practice"], ["Roadmap", "#/learn/roadmap"], ["Courses", "#/learn/courses"], ["Simulations", "#/learn/lab"], ["Concept notes", "#/learn/guide"], ["Workshop", "#/workshop"], ["Problems", "#/workshop/make"], ["Write a problem", "#/workshop/make?tab=write"], ["Showcase", "#/workshop/share"], ["Figures", "#/workshop/draw"], ["Computational physics", "#/workshop/create"], ["Showcase", "#/workshop/share"], ["Storage", "#/workshop/storage"], ["Search problems", "#/learn/physics/search"], ["Problem Studio", "#/learn/physics/studio"],
                   ["Monthly problem", "#/monthly"], ["Ranking", "#/rank"], ["Community", "#/community"], ["About", "#/about"], ["Sign in", "#/login"], ["My page", "#/me"]] }
   };
   const T = () => TX[L()];
@@ -113,7 +113,9 @@
     const q2 = encodeURIComponent(q.trim()), lg = L();
     return hits.sort((a, b) => a[0] - b[0]).slice(0, 7).map(h => h[1]).concat(
       { k: "text", label: lg === "ko" ? `대회 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in contest problems`, href: `#/archive/contests/phys?q=${q2}` },
-      { k: "text", label: lg === "ko" ? `교재 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in textbook problems`, href: `#/archive/books/phys?q=${q2}` });
+      { k: "text", label: lg === "ko" ? `교재 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in textbook problems`, href: `#/archive/books/phys?q=${q2}` },
+      { k: "text", label: lg === "ko" ? `연습 문제에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in practice problems`, href: `#/learn/physics/search?q=${q2}` },
+      { k: "text", label: lg === "ko" ? `작품 공유(회원 문제)에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in members' problems`, href: `#/workshop/share?type=set&q=${q2}` });
   }
   let pal = null, sel = 0, items = [];
   function go(it) {
