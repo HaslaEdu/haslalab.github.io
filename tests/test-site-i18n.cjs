@@ -8,7 +8,7 @@ test('every language has a flag and a complete dictionary that keeps the placeho
   const strings=JSON.parse(fs.readFileSync(path.join(root,'i18n','strings.json'),'utf8'));
   const ph=s=>(s.match(/\{\d+\}/g)||[]).sort().join(',');
   for(const {code} of I.LANGS){
-    assert.match(I.flagSvg(code),/^<svg/,code);
+    assert.match(I.flagSvg(code),/^<img /,code);assert.ok(fs.existsSync(path.join(__dirname,"..","flags","lang",code+".svg")),code);
     if(code==='ko'||code==='en')continue;
     const d=JSON.parse(fs.readFileSync(path.join(root,'i18n',code+'.json'),'utf8')).strings;
     const missing=strings.filter(k=>d[k]==null);

@@ -62,9 +62,9 @@ export const LEARN_SCHEMA = [
 ];
 /* the reader's languages (site-i18n.js has the same list): the site is written in Korean and English, and problem text
    is translated into the others by the cached AI translation below */
-export const LANGS = ['ko', 'en', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'vi', 'id', 'hi'];
+export const LANGS = ['ko', 'en', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'vi', 'id', 'hi', 'bn'];
 export const LANG_NAMES = {ko: 'Korean', en: 'English', es: 'Spanish', fr: 'French', de: 'German', pt: 'Brazilian Portuguese', ru: 'Russian',
-  ja: 'Japanese', zh: 'Simplified Chinese', vi: 'Vietnamese', id: 'Indonesian', hi: 'Hindi'};
+  ja: 'Japanese', zh: 'Simplified Chinese', vi: 'Vietnamese', id: 'Indonesian', hi: 'Hindi', bn: 'Bengali'};
 /* free tutor questions a day; a plan's ceiling only guards against a stolen session */
 export const TUTOR_FREE = 5, TUTOR_PLUS = 100, TUTOR_SCHOOL = 20;
 /* photo gradings of written answers a day (practice-grade.js): a few free, more with any plan */

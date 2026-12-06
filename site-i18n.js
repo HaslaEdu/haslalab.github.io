@@ -17,28 +17,14 @@
     {code:'es',name:'Español',en:'Spanish'},{code:'fr',name:'Français',en:'French'},{code:'de',name:'Deutsch',en:'German'},
     {code:'pt',name:'Português',en:'Portuguese (Brazil)'},{code:'ru',name:'Русский',en:'Russian'},{code:'ja',name:'日本語',en:'Japanese'},
     {code:'zh',name:'简体中文',en:'Chinese (Simplified)'},{code:'vi',name:'Tiếng Việt',en:'Vietnamese'},{code:'id',name:'Bahasa Indonesia',en:'Indonesian'},
-    {code:'hi',name:'हिन्दी',en:'Hindi'}];
+    {code:'hi',name:'हिन्दी',en:'Hindi'},{code:'bn',name:'বাংলা',en:'Bengali'}];
   const CODES=LANGS.map(l=>l.code),isLang=c=>CODES.includes(c),OWN=c=>c==='ko'||c==='en';
 
-  /* the flags, drawn here so no page waits on an outside server; each keeps its own proportions (r: width / height) */
-  const FLAGS={
-    ko:{r:1.5,svg:'<use href="#flag-ko"/>',vb:'0 0 90 60'},
-    en:{r:2,svg:'<use href="#flag-en"/>',vb:'0 0 60 30'},
-    es:{r:1.5,vb:'0 0 3 2',svg:'<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/>'},
-    fr:{r:1.5,vb:'0 0 3 2',svg:'<rect width="3" height="2" fill="#CE1126"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002654"/>'},
-    de:{r:5/3,vb:'0 0 5 3',svg:'<rect width="5" height="3" fill="#FFCE00"/><rect width="5" height="2" fill="#DD0000"/><rect width="5" height="1" fill="#000"/>'},
-    pt:{r:10/7,vb:'0 0 20 14',svg:'<rect width="20" height="14" fill="#009C3B"/><path d="M1.7 7 10 1.7 18.3 7 10 12.3z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path d="M6.6 6.3q3.6-1.2 6.9 1.2" stroke="#fff" stroke-width=".5" fill="none"/>'},
-    ru:{r:1.5,vb:'0 0 3 2',svg:'<rect width="3" height="2" fill="#D52B1E"/><rect width="3" height="1.333" fill="#0039A6"/><rect width="3" height=".667" fill="#fff"/>'},
-    ja:{r:1.5,vb:'0 0 3 2',svg:'<rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#BC002D"/>'},
-    zh:{r:1.5,vb:'0 0 30 20',svg:'<rect width="30" height="20" fill="#DE2910"/><g fill="#FFDE00"><polygon points="5,2 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/>'
-      +'<polygon points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.8 11,2.09 10.29,2.25 10.22,2.97 9.85,2.35"/><polygon points="11.01,4.14 11.66,3.82 11.56,3.1 12.07,3.62 12.72,3.3 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27"/>'
-      +'<polygon points="11.04,6.73 11.76,6.7 11.96,6 12.21,6.68 12.94,6.66 12.37,7.1 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13"/><polygon points="9.22,8.38 9.9,8.63 10.35,8.06 10.32,8.79 11,9.05 10.3,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98"/></g>'},
-    vi:{r:1.5,vb:'0 0 30 20',svg:'<rect width="30" height="20" fill="#DA251D"/><polygon fill="#FFFF00" points="15,4 16.35,8.15 20.71,8.15 17.18,10.71 18.53,14.85 15,12.29 11.47,14.85 12.82,10.71 9.29,8.15 13.65,8.15"/>'},
-    id:{r:1.5,vb:'0 0 3 2',svg:'<rect width="3" height="2" fill="#fff"/><rect width="3" height="1" fill="#CE1126"/>'},
-    hi:{r:1.5,vb:'0 0 30 20',svg:'<rect width="30" height="20" fill="#138808"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".45"/><circle cx="15" cy="10" r=".5" fill="#000080"/>'}};
-  /* the flag at the text's height (CSS sets the height; the width follows the flag's own proportions) */
-  const flagSvg=(code,cls='lflag')=>{const f=FLAGS[code];if(!f)return '';
-    return `<svg class="${cls}" data-flag="${code}" viewBox="${f.vb}" preserveAspectRatio="none" style="aspect-ratio:${f.r}" aria-hidden="true" focusable="false">${f.svg}</svg>`;};
+  /* the flags: flags/lang/<code>.svg, from flag-icons (MIT, flags/lang/LICENSE-flag-icons.txt), served from this site.
+     All are 4:3, so every flag gets the same box (CSS .lflag) and the full design, coats of arms included. */
+  const FLAG_OF={ko:'kr',en:'gb',es:'es',fr:'fr',de:'de',pt:'br',ru:'ru',ja:'jp',zh:'cn',vi:'vn',id:'id',hi:'in',bn:'bd'};
+  const flagBase=(()=>{try{const src=typeof document!=='undefined'&&document.currentScript?.src;return src?new URL('.',src).href:'';}catch(e){return '';}})();
+  const flagSvg=(code,cls='lflag')=>FLAG_OF[code]?`<img class="${cls}" data-flag="${code}" src="${flagBase}flags/lang/${code}.svg" width="20" height="15" alt="" decoding="async">`:'';
 
   /* ── templates: whitespace folded, numbers taken out ── */
   const NUM=/\d+(?:[.,:]\d+)*/g;

@@ -113,6 +113,8 @@
   const COUNTRY_KEY='hlScheduleCountry';
   const savedCountry=()=>{try{return localStorage.getItem(COUNTRY_KEY);}catch(e){return null;}};
   const saveCountry=c=>{try{localStorage.setItem(COUNTRY_KEY,c||'all');}catch(e){}};
+  /* the country the reader gave on the welcome sheet (learner-form, hlCountry), as a two-letter lower-case code */
+  const welcomeCountry=()=>{try{const c=String(localStorage.getItem('hlCountry')||'').toLowerCase();return /^[a-z]{2}$/.test(c)?c:'';}catch(e){return '';}};
   const countryLabel=(c,K)=>{const lf=window.HL_LEARNER_FORM;const n=lf?.countryName?lf.countryName(c.toUpperCase(),K?'ko':'en'):'';return n&&n!==c.toUpperCase()?n:c.toUpperCase();};
   function scheduleView(){
     const K=ko();
@@ -133,6 +135,9 @@
     let kind='all',country='';
     const stored=savedCountry();
     if(stored&&(stored==='all'||countries.includes(stored)))country=stored==='all'?'':stored;
+    else if(stored===null&&countries.includes(welcomeCountry()))country=welcomeCountry();
+    /* the reader's own country: its rounds come first in the table even with "All countries" */
+    const mineC=()=>country||(stored===null||stored==='all'?welcomeCountry():'');
     const dateText=e=>{
       const [y,m,dd]=e.start.split('-').map(Number),[y2,m2,d2]=(e.end||e.start).split('-').map(Number),one=e.end===e.start||!e.end;
       if(K)return `${y}년 ${m}월 ${dd}일${one?'':` – ${y2!==y?y2+'년 ':''}${m2!==m||y2!==y?m2+'월 ':''}${d2}일`}`;
@@ -162,9 +167,10 @@
       paintNational();
       /* a country: its own rounds and the international events */
       const rows=ev.filter(e=>(kind==='all'||kindOf(e)===kind)&&(!country||e.country===country||e.country==='intl'));
-      rows.sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:(a.start||'9999')>(b.start||'9999')?1:a._m-b._m);
+      const own=mineC(),mineTag=K?'내 나라':'Your country',first=e=>own&&e.country===own?0:1;
+      rows.sort((a,b)=>first(a)-first(b)||((a.start||'9999')<(b.start||'9999')?-1:(a.start||'9999')>(b.start||'9999')?1:a._m-b._m));
       box.innerHTML=rows.length?`<table class="sc-table"><thead><tr><th>${K?'날짜':'Date'}</th><th>${K?'대회 · 시험':'Event'}</th><th>${K?'종류':'Kind'}</th><th>${K?'장소':'Where'}</th></tr></thead><tbody>${rows.map(e=>`<tr>
-          <td>${date(e)}</td><td>${title(e)}${K?'':`<small>${esc(e.level||'')}</small>`}</td>
+          <td>${date(e)}</td><td>${own&&e.country===own?`<span class="sc-mine">${mineTag}</span> `:''}${title(e)}${K?'':`<small>${esc(e.level||'')}</small>`}</td>
           <td><span class="sc-kind ${kindOf(e)}">${esc((KINDS.find(k=>k[0]===kindOf(e))||[0,{ko:e.kind,en:e.kind}])[1][K?'ko':'en'])}</span></td>
           <td>${e.country&&e.country!=='intl'&&typeof flagImg==='function'?flagImg(e.country,'sc-flag'):''} ${esc(hostText(e.host)||(e.country==='intl'?'':e.country.toUpperCase()))}</td></tr>`).join('')}</tbody></table>`:`<p class="note">${K?'해당하는 일정이 없습니다.':'Nothing matches.'}</p>`;
     };
@@ -173,7 +179,7 @@
     /* no choice kept on this device: the country of the member's learner profile, when it has a selection */
     if(stored===null&&typeof cmLearner==='function'){
       try{const v=await cmLearner();const c=String(v?.country||'').toLowerCase();
-        if(c&&countries.includes(c)&&!country&&savedCountry()===null&&document.body.contains(box)){country=c;paint();}}catch(e){}
+        if(c&&countries.includes(c)&&savedCountry()===null&&document.body.contains(box)&&country!==c){country=c;paint();}}catch(e){}
     }
   }
   /* the next n dated olympiad events from data/schedule.json (the Olympiad home's card): one going on today counts,
@@ -210,8 +216,8 @@
     return [...mine,...open].slice(0,n).sort(byDate);
   }
   /* whose calendar the Olympiad home shows before the learner profile answers: the country kept by the calendar page
-     on this device, else the Korean site's Korea; the English site has no default country (events open to all only) */
-  const homeCountry=language=>{const s=savedCountry();return s&&s!=='all'&&/^[a-z]{2}$/.test(s)?s:language==='ko'?'kr':'';};
+     on this device, else the country given on the welcome sheet, else the Korean site's Korea; the English site has no default country (events open to all only) */
+  const homeCountry=language=>{const s=savedCountry();return s&&s!=='all'&&/^[a-z]{2}$/.test(s)?s:welcomeCountry()||(language==='ko'?'kr':'');};
   const upcomingForCountry=(country,n=5)=>get('data/schedule.json').then(d=>upcomingFor(d,country,n));
   window.HL_GUIDES={roadmapView,roadmapMount,coursesView,coursesMount,scheduleView,scheduleMount,upcoming,upcomingFrom,upcomingFor,upcomingForCountry,homeCountry};
 })();

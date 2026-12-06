@@ -84,7 +84,7 @@
   /* the language a country's readers most likely want; the reader confirms it */
   const COUNTRY_LANG={KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
     FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',
-    VN:'vi',ID:'id',IN:'en'};
+    VN:'vi',ID:'id',IN:'en',BD:'bn'};
   const langFor=cc=>COUNTRY_LANG[cc]||'en';
 
   /* the first visit: a sheet over the home page, one question at a time. 1 language and country (shown in English to
@@ -98,7 +98,7 @@
     const L=uiLang||lang,cur=read(),lv=readLevel();let step=Number.isInteger(at)?at:sheetStep();
     if(!countryHtml&&step===0)step=1;   /* a member's country is on the account */
     const T=(ko,en)=>esc(tx(lang,ko,en));
-    const box=doc.createElement('div');box.id='ppSheet';box.className='pp-sheet';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','ppSheetH');
+    const box=doc.createElement('div');box.id='ppSheet';box.className='pp-sheet pp-wizsheet';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','ppSheetH');
     const langRow=langs.map(l=>`<label class="pp-lang"><input type="radio" name="pplang" value="${l.code}"${l.code===L?' checked':''}><span>${flagSvg?flagSvg(l.code):''}<b lang="${l.code}" translate="no">${esc(l.name)}</b></span></label>`).join('');
     const levelChips=LEVELS.map(p=>chip('radio','pplevel',p,p.k===lv,lang)).join('');
     const v=clean(cur),role=v[0]||'',goals=new Set(v.slice(1));
@@ -106,6 +106,7 @@
       <p class="pp-count" aria-live="polite"></p>
       <h2 id="ppSheetH">${T('하슬라랩에 오신 걸 환영해요','Welcome to HaslaLab')}</h2>
       <p class="pp-lead">${T('네 가지만 물어볼게요. 답에 맞춰 홈과 오늘의 문제를 맞춥니다. 설정에서 언제든 바꿀 수 있어요.','Four quick questions. Home and today’s problems follow your answers, and you can change them in Settings at any time.')}</p>
+      <div class="pp-body">
       <fieldset class="pp-step" data-step="0"><legend>${T('사용할 언어와 나라','Your language and country')}</legend>
         ${countryHtml?`<div class="pp-country">${countryHtml}</div>`:''}
         <div class="pp-langs" role="radiogroup" aria-label="${T('언어','Language')}">${langRow}</div></fieldset>
@@ -116,6 +117,7 @@
       <fieldset class="pp-step" data-step="3"><legend><span data-for="student">${T('무엇을 준비하나요? (여러 개, 선택)','What are you preparing for? (any, optional)')}</span><span data-for="teacher" hidden>${T('무엇을 가르치나요? (여러 개, 선택)','What do you teach? (any, optional)')}</span></legend>
         <div class="pp-chips">${GOALS.map(p=>chip('checkbox','purpose',p,goals.has(p.k),lang)).join('')}</div></fieldset>
       <p class="pp-need" role="alert" hidden></p>
+      </div>
       <div class="pp-acts"><button type="button" class="pp-skip" data-pp="skip">${T('나중에','Later')}</button><button type="button" class="pp-back" data-pp="back">${T('이전','Back')}</button><button type="submit" class="pp-go">${T('다음','Next')}</button></div>
     </form>`;
     doc.body.append(box);
