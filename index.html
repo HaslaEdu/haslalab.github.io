@@ -1067,7 +1067,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=1fb0aa7b7b98">
+<link rel="stylesheet" href="site-design.css?v=06cb27062056">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1247,7 +1247,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="share-card.js?v=61f3fbcc2915"></script>
 <script src="growth.js?v=0dd220385f51"></script>
 <script src="profile-view.js?v=2322e1bf8138"></script>
-<script src="home-show.js?v=59806a0f3e40"></script>
+<script src="home-show.js?v=908c69f8756e"></script>
 <style>
 .ws-group-panel{background:var(--paper,#fff);border:1px solid var(--rule,#d5dbe6);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
 .ws-group-panel summary{cursor:pointer;font-weight:600}
@@ -5496,39 +5496,29 @@ function homeReturning(){
 }
 function viewHome(){return homeReturning()?viewHomeReturning():viewHomeFirst();}
 function viewHomeFirst(){
-  const ko=lang==="ko",A=archiveTotals(),C=PRACTICE_COUNTS,hero=pickHero(),S=window.HL_HOME_SHOW,d=UI[lang];
+  const ko=lang==="ko",A=archiveTotals(),C=PRACTICE_COUNTS,S=window.HL_HOME_SHOW,d=UI[lang];
   const people=[{...d.person,photo:"logo/mingyu-song.jpg"},...(d.team||[]).map(p=>({...p,photo:String(p.photo||"").replace(/^\//,""),line:p.education||""}))];
-  const path=(href,tag,title,line)=>`<li><a class="hm-path" href="${href}"><span class="hm-path-tag">${tag}</span><b>${title}</b><span>${line}</span><i aria-hidden="true">→</i></a></li>`;
+  const path=(href,title,line)=>`<li><a class="hm-path" href="${href}"><b>${title}</b><span>${line}</span><i aria-hidden="true">→</i></a></li>`;
+  const n=v=>`<b class="hm-n">${nfmt(v)}</b>`;
   return `<div class="shell hm hm-first" data-home="first">
     <section class="hm-hero" aria-labelledby="hmTitle">
-      <div class="hm-copy">
-        <p class="hm-eyebrow">${ko?"입문부터 국제물리올림피아드까지":LX("From a first course to the IPhO")}</p>
-        <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
-        <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
-        <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
-      </div>
-      <figure class="screen hm-screen">
-        <canvas id="deflect" role="img" aria-label="${ko?"올림피아드 실험이 화면에서 진행되는 모습":"An olympiad experiment running on screen"}"></canvas>
-        <figcaption><span id="figL">${hero.capL[lang]}</span><span><span id="figR">${hero.capR[lang]}</span> <b class="mono" id="figClock">&mdash;</b></span></figcaption>
-        <a class="hm-screen-go" href="${heroHref(hero)}">${hero.sim?UI[lang].ctaRun:UI[lang].dlOnly} <span class="mono">${hero.tag}</span> →</a>
-      </figure>
+      <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
+      <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
+      <p class="hm-facts" data-hm-facts>${ko?`연습 문제 ${n(C.total)}개, 대회 ${n(A.comps)}곳의 기출, 가상 실험 ${n(A.live)}개`:`${n(C.total)} ${LX("practice problems")}, ${n(A.comps)} ${LX("competitions archived")}, ${n(A.live)} ${LX("virtual experiments")}`}</p>
+      <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
     </section>
-    <ul class="hm-nums" aria-label="${ko?"하슬라랩의 숫자":LX("HaslaLab in numbers")}">
-      <li><b data-count="${C.total|0}">${nfmt(C.total)}</b><span>${ko?"연습 문제":LX("practice problems")}</span></li>
-      <li><b data-count="${A.comps|0}">${nfmt(A.comps)}</b><span>${ko?"대회 기출":LX("competitions archived")}</span></li>
-      <li><b data-count="${A.live|0}">${nfmt(A.live)}</b><span>${ko?"가상 실험":LX("virtual experiments")}</span></li>
-    </ul>
     <section class="hm-start-where" aria-labelledby="hmWhereH"><h2 id="hmWhereH">${ko?"어디서 시작할까요":LX("Where to start")}</h2>
       <ul class="hm-paths">
-        ${path("#/learn",ko?"공부":LX("Study"),UI[lang].navLearn,ko?"로드맵, 개념 노트, 강좌, 시뮬레이션":LX("Roadmap, concept notes, courses, simulations"))}
-        ${path("#/olympiad",ko?"대회 준비":LX("Competitions"),UI[lang].navOly,ko?"대회 일정과 기출, 월별 문제":LX("Calendar, past papers, the monthly problem"))}
-        ${path("#/workshop",ko?"선생님":LX("Teachers"),UI[lang].navWork,ko?"시험지 만들기, 학급 과제, 동아리":LX("Make papers, class assignments, clubs"))}
+        ${path("#/learn",UI[lang].navLearn,ko?"로드맵, 개념 노트, 강좌, 시뮬레이션":LX("Roadmap, concept notes, courses, simulations"))}
+        ${path("#/olympiad",UI[lang].navOly,ko?"대회 일정과 기출, 월별 문제":LX("Calendar, past papers, the monthly problem"))}
+        ${path("#/workshop",UI[lang].navWork,ko?"선생님: 시험지 만들기, 학급 과제, 동아리":LX("For teachers: papers, class assignments, clubs"))}
       </ul></section>
-    ${S?`<section class="hm-block hm-show" aria-labelledby="hmShowH"><p class="hm-kicker">${ko?"기능":LX("Features")}</p><h2 id="hmShowH">${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}</h2>${S.featuresHtml(lang)}</section>
-    <section class="hm-block hm-ach" aria-labelledby="hmAchH"><p class="hm-kicker">${ko?"업적":LX("Achievements")}</p><h2 id="hmAchH">${ko?"풀수록 열리는 업적":LX("Achievements you earn by solving")}</h2>
-      <p class="hm-block-sub">${ko?"이 기기의 연습 기록으로 계산합니다. 숨은 업적은 하늘이와 놀아 보면 열려요.":LX("Counted from this device’s practice record. The hidden ones open when you play with Haneul.")}</p>
-      <div id="hmAch">${S.achievementsHtml(lang)}</div></section>
-    <section class="hm-block hm-people" aria-labelledby="hmPeopleH"><p class="hm-kicker">${ko?"만든 사람들":LX("The team")}</p><h2 id="hmPeopleH">${ko?"올림피아드를 겪어 본 사람들이 만듭니다":LX("Made by people who sat the olympiads")}</h2>${S.peopleHtml(lang,people)}
+    ${S?`<section class="hm-block hm-show" aria-labelledby="hmShowH"><h2 id="hmShowH">${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}</h2>${S.featuresHtml(lang)}</section>
+    <section class="hm-block hm-ach" aria-labelledby="hmAchH"><h2 id="hmAchH">${ko?"업적":LX("Achievements")}</h2>
+      <p class="hm-block-sub">${ko?"문제를 풀면 쌓입니다. 이 기기의 연습 기록으로 셉니다. 조건을 숨긴 업적도 있어요.":LX("Earned by solving problems, counted from this device’s practice record. Some keep their requirement hidden.")}</p>
+      <div id="hmAch" class="hm-ach-box">${S.achievementsHtml(lang)}</div>
+      <button type="button" class="hm-more-btn" data-ach-all aria-controls="hmAch" aria-expanded="false">${ko?"업적 모두 보기":LX("Show all achievements")}</button></section>
+    <section class="hm-block hm-people" aria-labelledby="hmPeopleH"><h2 id="hmPeopleH">${ko?"만든 사람들":LX("The team")}</h2>${S.peopleHtml(lang,people)}
       <p class="hm-more"><a href="#/about">${ko?"하슬라랩 소개":LX("About HaslaLab")} →</a></p></section>`:""}
     <div id="ppHome">${ppHomeBlock()}</div>
   </div>${adFitBanner("home")}`;
@@ -5569,13 +5559,16 @@ function viewHomeReturning(){
 /* after the first paint: the strip (first visit), "how it works", and for a signed-in learner the synced today card,
    this month's problems and the last AI grading */
 function mountHome(){
-  const box=document.querySelector('[data-home]');if(!box)return;
+  const box=document.querySelector('[data-home]');if(!box)return;const ko0=lang==="ko";
   const tourBtn=box.querySelector("[data-tour]");if(tourBtn)tourBtn.onclick=()=>window.HL_TOUR?.start(true);
   const how=box.querySelector("[data-hm-how]");
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
   ppWire(box);ppSync();
   if(window.HL_PURPOSE&&!HL_PURPOSE.asked()&&!HL_PURPOSE.read().length)setTimeout(()=>{if(box.isConnected)ppOpen();},600);
-  if(box.dataset.home==="first"){startHero();window.HL_HOME_SHOW?.mount(box);mountHomeStrip();return;}
+  if(box.dataset.home==="first"){window.HL_HOME_SHOW?.mount(box);
+    const all=box.querySelector("[data-ach-all]"),ach=document.getElementById("hmAch");
+    if(all&&ach)all.onclick=()=>{const open=ach.classList.toggle("all");all.setAttribute("aria-expanded",String(open));all.textContent=open?(ko0?"접기":LX("Show fewer")):(ko0?"업적 모두 보기":LX("Show all achievements"));};
+    mountHomeStrip();return;}
   const current=lang,ko=current==="ko",alive=()=>box.isConnected&&lang===current;
   let token="";try{token=cmTok()||"";}catch(e){}
   const row=(href,title,note,end)=>`<li><a class="ds-row" href="${href}"><span class="ds-row-main"><b>${title}</b>${note?`<span>${note}</span>`:""}</span>${end?`<span class="ds-row-end">${end}</span>`:""}</a></li>`;
