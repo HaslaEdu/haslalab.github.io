@@ -171,8 +171,9 @@ test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mar
 });
 
 const PLAIN=/—|unlock|seamless|elevate|comprehensive|empower|journey|잠금 해제|원활|한 단계 높/i;
-test('the home page, first visit: one h1, one button to practice, a tour for newcomers, three real numbers, three places to start; no showcase',()=>{
-  const a=app('#/'),counts=require('../tools/build-courses.cjs').build().counts;
+test('the home page, first visit: one h1, one button to practice, a tour, the running experiment, three real numbers, three places to start, then features, achievements and the team',()=>{
+  const a=app('#/');a.context.HL_HOME_SHOW=a.context.window.HL_HOME_SHOW=require('../home-show.js');
+  const counts=require('../tools/build-courses.cjs').build().counts;
   assert.deepEqual({...a.run('PRACTICE_COUNTS')},counts,'the practice counts are what practice/ holds');
   assert.equal(a.run('homeReturning()'),false,'no account and no practice on this device: the first-visit page');
   for(const language of ['ko','en']){
@@ -191,12 +192,22 @@ test('the home page, first visit: one h1, one button to practice, a tour for new
     for(const n of [counts.total,A.comps,a.run('window.HL_CATALOGUE.totals.live')])assert.ok(nums.includes(a.run(`nfmt(${n})`)),String(n));
     const paths=/<ul class="hm-paths">([\s\S]*?)<\/ul>/.exec(html)[1];
     assert.deepEqual(links(paths),['#/learn','#/olympiad','#/workshop']);
-    assert.equal(hrefs.length,1+3,'nothing else to choose from');
-    assert.doesNotMatch(html,/hmStrip|hm-how|hm-dos|hm-teach|hm-sec|hm-go|hm-grid"|hm-top|hm-door"/,'the showcase sections are gone');
+    /* the running experiment, as on the Olympiad home, with one link to its bench */
+    assert.match(html,/<figure class="screen hm-screen">\s*<canvas id="deflect"/);
+    assert.equal((html.match(/class="hm-screen-go"/g)||[]).length,1);
+    /* the features, each with its drawing; the achievements from this device; the team with their medals */
+    const feats=/<ul class="hs-feats">([\s\S]*?)<\/ul>/.exec(html)[1];
+    assert.deepEqual(links(feats),['#/learn/practice','#/lab','#/archive/contests','#/learn/lab','#/workshop','#/community']);
+    assert.equal((feats.match(/<svg class="hs-scene/g)||[]).length,6);
+    assert.equal((html.match(/class="hs-ach[ "]/g)||[]).length,12,'every achievement, the hidden ones locked');
+    assert.equal((html.match(/hs-ach secret/g)||[]).length,3);
+    assert.match(html,/<span class="hs-ach-count"><b>0<\/b> \/ 12<\/span>/,'nothing earned on a new device');
+    assert.match(html,/MinGyuSong[\s\S]*APhO[\s\S]*ISPhO/);assert.match(html,/logo\/mingyu-song\.jpg/);
+    assert.doesNotMatch(html,/hmStrip|hm-how|hm-dos|hm-teach|hm-sec\b|hm-go|hm-grid"|hm-top|hm-door"/,'the old showcase sections are gone');
     /* the catalogue grows as papers are added; English hides the Korean-only CPhO */
     const listed=a.run('window.HL_CATALOGUE.totals.comps');assert.ok(listed>=56);
     assert.equal(A.comps,language==='en'?listed-1:listed);
-    assert.doesNotMatch(html,PLAIN);assert.doesNotMatch(html,/id="deflect"|homeLatest/);
+    assert.doesNotMatch(html,PLAIN);assert.doesNotMatch(html,/homeLatest/);
     for(const view of ['viewLearnHome()','viewLearnLab()','viewWorkshop()','viewWorkshopStorage()'])assert.doesNotMatch(a.run(view),PLAIN,view);
   }
   assert.deepEqual(Runtime.routeNeeds('#/'),[]);

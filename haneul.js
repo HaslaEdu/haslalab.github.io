@@ -140,6 +140,8 @@ html.hn-on .hlai-btn{display:none!important}
       armL:new Spring(0,140,10),armR:new Spring(0,140,10),legL:new Spring(0,220,16),legR:new Spring(0,220,16),liftL:new Spring(0,260,18),liftR:new Spring(0,260,18),
       ex:new Spring(0,90,13),ey:new Spring(0,90,13),lid:new Spring(1,500,30),blush:new Spring(0,40,12)};
     /* where it stands: x is how far left of its corner (px, ≤0), y its height above the ground (px, ≤0) */
+    /* what has been done with Haneul on this device, for the home page's hidden achievements (home-show.js) */
+    const ach=k=>{try{const a=JSON.parse(localStorage.getItem('hlHaneulAch')||'{}')||{};if(!a[k]){a[k]=1;localStorage.setItem('hlHaneulAch',JSON.stringify(a));}}catch(e){}};
     let X=0,Y=0,vx=0,vy=0,flying=false,home=0;
     try{home=Math.min(0,Number(localStorage.getItem(SPOT))||0);}catch(e){}
     X=home;
@@ -222,7 +224,7 @@ html.hn-on .hlai-btn{display:none!important}
       else if(flying||Y<0){vy+=1800*dt;X+=vx*dt;Y+=vy*dt;const ml=maxLeft();
         if(X<ml){X=ml;vx=Math.abs(vx)*0.45;S.rot.v+=40;}if(X>0){X=0;vx=-Math.abs(vx)*0.45;S.rot.v-=40;}
         if(Y>=0){const hit=vy;Y=0;vy=0;vx*=0.3;flying=false;S.sy.v-=Math.min(9,hit/120);S.sx.v+=Math.min(9,hit/120);
-          if(hit>700)dust();if(hit>1500||shook>=4){dizzyUntil=now+2600;say(t().dizzy,2000);}shook=0;
+          if(hit>700)dust();if(hit>1500||shook>=4){dizzyUntil=now+2600;say(t().dizzy,2000);ach('dizzy');}shook=0;
           if(Math.abs(vx)<5){vx=0;home=X;try{localStorage.setItem(SPOT,String(Math.round(home)));}catch(e){}}}}
       else if(vx){X+=vx*dt;vx*=Math.pow(0.02,dt);if(Math.abs(vx)<4){vx=0;home=X;try{localStorage.setItem(SPOT,String(Math.round(home)));}catch(e){}}}
       /* the walk: a few steps to one side and back to its spot, legs and arms in turn */
@@ -319,7 +321,7 @@ html.hn-on .hlai-btn{display:none!important}
     function rub(e){const now=performance.now(),dx=e.clientX-pet.lastX;pet.lastX=e.clientX;if(Math.abs(dx)<3)return;
       const d=dx>0?1:-1;if(d!==pet.dir){pet.dir=d;pet.rev.push(now);}pet.rev=pet.rev.filter(x=>now-x<900);
       if(pet.rev.length>=3){const first=now>=pet.until;pet.until=now+1400;lastInput=now;
-        if(mood==='sleep'){mood='idle';}if(first&&Math.random()<0.6)say(pickOne(t().pet),1400);kick();}}
+        if(mood==='sleep'){mood='idle';}if(first&&Math.random()<0.6)say(pickOne(t().pet),1400);ach('pet');kick();}}
     addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY};if(held||press)return;
       if(e.pointerType==='mouse'&&!e.buttons&&overHead(e))rub(e);wake();},{passive:true});
     addEventListener('pointerdown',e=>{if(el.contains(e.target))return;look={x:e.clientX,y:e.clientY,until:performance.now()+1200};wake();},{passive:true});
@@ -349,7 +351,7 @@ html.hn-on .hlai-btn{display:none!important}
     const release=e=>{
       if(press){clearTimeout(press.timer);const p=press;press=null;if(!p.moved&&e.type==='pointerup')openAI();return;}
       if(!held)return;const h=held;held=null;el.classList.remove('held');
-      X=h.x;Y=h.y;vx=clamp(h.vx,-2600,2600);vy=clamp(h.vy,-2600,2600);flying=true;if(Math.hypot(vx,vy)>900)lines();kick();};
+      X=h.x;Y=h.y;vx=clamp(h.vx,-2600,2600);vy=clamp(h.vy,-2600,2600);flying=true;if(Math.hypot(vx,vy)>900){lines();ach('throw');}kick();};
     el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
     el.addEventListener('contextmenu',e=>e.preventDefault());
     el.addEventListener('dblclick',e=>{e.preventDefault();goHome();});
