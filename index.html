@@ -1068,7 +1068,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=66b1276085ff">
+<link rel="stylesheet" href="site-design.css?v=9d7a2cd9e7c0">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1224,7 +1224,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=7fc2626bd908"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=825ebcced01a"></script>
+<script src="purpose.js?v=398b9490a44a"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=01398762bab8"></script>
@@ -5873,9 +5873,18 @@ function viewClasses(){
   if(/^\d{1,12}$/.test(hq.get("class")||""))query.set("class",hq.get("class"));
   for(const k of ["invite","meet","mstate","mcode","meet_error"]){const v=hq.get(k);if(v&&/^[A-Za-z0-9_\-\/.~%]{1,2048}$/.test(v))query.set(k,v);}
   if(hq.has("mcode")||hq.has("mstate"))try{history.replaceState(null,"","#/classes"+(query.has("class")?"?class="+query.get("class"):""));}catch(e){}
-  return `<div class="shell learn-studio learn-practice learn-classes"><div class="phead"><h1>${label}</h1>
-    <p class="learn-tool-copy">${ko?"학급과 동아리의 스트림(공지), 과제, 미팅, 구성원을 한곳에서 봅니다. 선생님은 워크샵에서 만든 문제·그림·시뮬레이션을 과제로 낼 수 있습니다.":LX("Your classes and clubs in one place: the stream, classwork, meetings and people. Teachers can set problems, figures and simulations made in the Workshop.")}</p></div>
-    <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>`;
+  /* laid out like the Olympiad home: the classes in one card and, beside them, the figure maker (draw.html) in another, so
+     a teacher draws while the class stays open; on a phone the figure card comes after the classes */
+  const draw=wsTitle("draw"),dq=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:query.get("theme"),v:DRAW_FRAME_VERSION});
+  if(uiLang!=="ko"&&uiLang!=="en")dq.set("tl",uiLang);
+  return `<div class="shell learn-studio learn-practice learn-classes cw-home"><div class="phead"><h1>${UI[lang].navClassWs}</h1>
+    <p class="learn-tool-copy">${ko?"학급과 동아리의 스트림(공지), 과제, 미팅, 구성원을 보면서 옆에서 바로 그림을 만듭니다. 만든 그림은 보관함에 저장해 과제로 낼 수 있습니다.":LX("Your classes and clubs (stream, classwork, meetings, people) with the figure maker beside them. Save a figure to Storage and set it as classwork.")}</p></div>
+    <div class="cw-cards">
+      <section class="oly-card cw-card" aria-labelledby="cwClassH"><div class="oly-head"><h2 id="cwClassH">${label}</h2></div>
+        <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></section>
+      <section class="oly-card cw-card cw-draw" aria-labelledby="cwDrawH"><div class="oly-head"><h2 id="cwDrawH">${draw}</h2><a href="#/workshop/draw">${ko?"크게 열기":LX("Open full size")} →</a></div>
+        <iframe id="learnDrawFrame" class="learn-studio-frame" src="draw.html?${dq}" title="${draw}" loading="lazy" referrerpolicy="same-origin"></iframe></section>
+    </div></div>`;
 }
 function viewLearnPractice(){
   const ko=lang==="ko",label=learnPart("practice").name;

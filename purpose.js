@@ -122,9 +122,9 @@
   const LEVELS=[
     {k:'L1',ko:'고등학교',en:'High school',subKo:'나라별 고등학교 과정 (한국: 수능, 인도: JEE)',subEn:'Your country\'s school course (Korea: CSAT, India: JEE)'},
     {k:'L2',ko:'AP',en:'AP',subKo:'AP Physics 1 · 2 · C',subEn:'AP Physics 1, 2 and C'},
-    {k:'L3',ko:'경시대회',en:'Competitions',subKo:'F=ma, Physics Bowl, BPhO, CAP',subEn:'F=ma, Physics Bowl, BPhO, CAP'},
+    {k:'L3',ko:'경시대회',en:'Competitions',subKo:'F=ma, Physics Bowl, BPhO, CAP, 물리대회 중급·고급',subEn:'F=ma, Physics Bowl, BPhO, CAP, KPhC intermediate and advanced'},
     {k:'L4',ko:'올림피아드',en:'Olympiad',subKo:'IPhO · APhO · USAPhO, 각국 올림피아드와 선발 시험',subEn:'IPhO, APhO, USAPhO, national olympiads and selection tests'},
-    {k:'L5',ko:'대학 물리',en:'University physics',subKo:'EuPhO · OPhO · NBPhO · Physics Cup, 대학생 대회, 교재 문제',subEn:'EuPhO, OPhO, NBPhO, Physics Cup, student contests, textbook problems'}];
+    {k:'L5',ko:'대학 물리',en:'University physics',subKo:'EuPhO · OPhO · NBPhO · Physics Cup, 물리대회 전문가, 교재 문제',subEn:'EuPhO, OPhO, NBPhO, Physics Cup, KPhC expert, textbook problems'}];
   const LEVEL_SET=new Set(LEVELS.map(l=>l.k)),LEVEL_KEY='hlStudyLevel';
   /* a level's usual goals, ticked for the reader when they reach the goals step */
   const LEVEL_GOALS={L1:['school','jee'],L2:['ap'],L3:['contest'],L4:['olympiad'],L5:['univ']};

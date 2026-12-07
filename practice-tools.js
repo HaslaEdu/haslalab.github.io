@@ -89,12 +89,12 @@
       has:{ko:['수능 · 모의고사 · 학력평가 계산 문제'],en:['Korean CSAT and mock exam calculation problems']},hasIn:{ko:['JEE Main · Advanced 형식'],en:['JEE Main and Advanced style']},soon:{ko:[],en:[]}},
     {key:'L2',name:{ko:'AP',en:'AP'},tracks:['ap1','ap2','apcm','apce'],calc:false,contests:[],papers:[],bank:false,written:false,
       has:{ko:['AP Physics 1 · 2','AP Physics C: Mechanics · E&M'],en:['AP Physics 1 and 2','AP Physics C: Mechanics and E&M']},soon:{ko:[],en:[]}},
-    {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma'],calc:false,contests:[],papers:['fma','physicsbowl','bpho','capphysics'],bank:false,written:true,
-      has:{ko:['F=ma 형식','F=ma · Physics Bowl · BPhO · CAP 기출'],en:['F=ma style','F=ma, Physics Bowl, BPhO and CAP papers']},soon:{ko:[],en:[]}},
+    {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma'],calc:false,contests:[],papers:['fma','physicsbowl','bpho','capphysics','kphe~b','kphe~c'],bank:false,written:true,
+      has:{ko:['F=ma 형식','F=ma · Physics Bowl · BPhO · CAP 기출','한국 물리대회 중급 · 고급과정'],en:['F=ma style','F=ma, Physics Bowl, BPhO and CAP papers','Korean Physics Contest intermediate and advanced']},soon:{ko:[],en:[]}},
     {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],papers:'all',bank:false,written:true,
       has:{ko:['USAPhO 형식','하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['USAPhO style','Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
-    {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc','eupho','opho','physcup'],papers:['baupc','plancks','ortvay','eupho','opho','nbpho','physcup'],bank:true,written:true,
-      has:{ko:['대학 일반물리 형식','EuPhO · OPhO · NBPhO · Physics Cup','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','EuPhO, OPhO, NBPhO, Physics Cup','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
+    {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc','eupho','opho','physcup'],papers:['baupc','plancks','ortvay','eupho','opho','nbpho','physcup','kphe~d'],bank:true,written:true,
+      has:{ko:['대학 일반물리 형식','EuPhO · OPhO · NBPhO · Physics Cup','한국 물리대회 전문가과정','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','EuPhO, OPhO, NBPhO, Physics Cup','Korean Physics Contest expert course','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
   ];
   /* high school differs by country: Korea (or no country yet) the Korean exams; India JEE; anywhere else the school-level
      problems (AP 1, 2, C) inside that country's syllabus (learn-path.js CURRICULA; cur = its name), or AP 1 and 2 where
@@ -127,7 +127,8 @@
     if(f==='calc')return L.calc;
     if(f==='contest')return L.contests.includes(item.c);
     if(f==='bank')return L.bank;
-    if(f==='paper')return L.papers==='all'||(L.papers||[]).includes(item.c);
+    /* 'c~x': one course of a contest, by the letter ending its paper code (한국 물리대회 T1a 초급 … T1d 전문가) */
+    if(f==='paper'){if(L.papers==='all')return true;const t=/^T\d([a-d])$/.exec(item.code||'');return (L.papers||[]).includes(item.c)||!!t&&(L.papers||[]).includes(item.c+'~'+t[1]);}
     return false;
   }
   /* a first guess from the onboarding answers; the learner can change it */

@@ -60,13 +60,14 @@ test('study levels: five levels (high school, AP, competitions, olympiad, univer
   const tracks=new Set(JSON.parse(read('practice/tracks.json')).tracks.map(t=>t.key)),contests=new Set(JSON.parse(read('practice/contests.json')).contests.map(c=>c.key));
   const archive=new Set(Object.keys(JSON.parse(read('practice/problemset.json')).contests));
   for(const l of T.STUDY_LEVELS){for(const k of [...l.tracks,...(l.tracksIn||[])])assert.ok(tracks.has(k),k);for(const k of l.contests)assert.ok(contests.has(k),k);
-    if(Array.isArray(l.papers))for(const k of l.papers)assert.ok(archive.has(k),k);}
+    if(Array.isArray(l.papers))for(const k of l.papers)assert.ok(archive.has(k.split('~')[0]),k);}
   for(const k of ['ipho','apho','vntst','sphotst','soif','dpho','kphe'])assert.ok(archive.has(k),k);
   const pool=[{id:'a',from:'track:ap1'},{id:'b',from:'track:jeem'},{id:'c',from:'calc'},{id:'d',from:'contest',c:'opho',kind:'contest'},{id:'e',from:'contest',c:'baupc',kind:'contest'},
     {id:'f',from:'contest',c:'eupho',kind:'contest'},{id:'g',from:'track:usapho'},{id:'h',from:'paper',c:'vntst',kind:'paper'},{id:'i',from:'paper',c:'fma',kind:'paper'}].map(i=>({...i,s:5}));
   const ids=k=>T.matchSet(pool,{source:'level:'+k}).map(i=>i.id);
   assert.deepEqual(ids('L1'),['b','c']);assert.deepEqual(ids('L2'),['a']);assert.deepEqual(ids('L3'),['i'],'competitions: F=ma, Physics Bowl, BPhO, CAP');assert.deepEqual(ids('L4'),['d','f','g','h','i']);assert.deepEqual(ids('L5'),['d','e','f'],'university: EuPhO, OPhO, NBPhO, Physics Cup too');
-  assert.equal(T.inLevel({from:'track:cur'},'L1'),true);assert.equal(T.inLevel({from:'track:cur'},'L2'),false);
+  assert.equal(T.inLevel({from:'track:cur'},'L1'),true);
+  const kp=code=>['L3','L5'].filter(k=>T.inLevel({from:'paper',c:'kphe',code},k));assert.deepEqual(kp('T1a'),[]);assert.deepEqual(kp('T1b'),['L3']);assert.deepEqual(kp('T2c'),['L3']);assert.deepEqual(kp('T2d'),['L5']);assert.deepEqual(kp('T1'),[]);assert.equal(T.inLevel({from:'track:cur'},'L2'),false);
   assert.equal(T.inLevel({from:'bank'},'L5'),true);assert.equal(T.inLevel({from:'bank'},'L4'),false);
   assert.equal(T.defaultLevel(null),'L1');assert.equal(T.defaultLevel({goal:'olympiad',oly:1}),'L4');assert.equal(T.defaultLevel({level:'uni'}),'L5');assert.equal(T.defaultLevel({goal:'ap'}),'L2');
   /* the old four levels move once */
