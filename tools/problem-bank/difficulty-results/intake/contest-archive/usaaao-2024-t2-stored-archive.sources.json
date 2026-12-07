@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c9186dedc14ffee452279f6a6c292bf8d51ef86c23546597325ae0814e7c8d26",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Adiabatic cooling of the Boomerang Nebula",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "thermodynamics",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_process": 2,
+        "b_scaling": 6,
+        "c_temperature": 7
+      },
+      "official_section_maximum_points": [
+        2,
+        6,
+        7
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use an adiabatic ideal-gas law and a thin shell of fixed thickness. The shell volume scales as area before converting the initial and present radii to common units.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "radius_exponent": -1.3333333333333333,
+        "temperature_kelvin": 0.7310734
+      },
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3899cfa74139cafdd01c5f1da6fd27e5c80c632856cb0091f842a5b71da98ea2",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Angular column density of gegenschein dust",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_total",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "Accept reasonable non-isotropic scattering assumptions for full credit, including an example with half the isotropic count."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Convert surface brightness into irradiance per square arcsecond. The dust–Earth separation is 1.06 AU, while the dust is illuminated at 2.06 AU from the Sun. State a scattering phase assumption.",
+      "grading_status": "source_verified_with_model_caveat",
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "particles_per_square_arcsecond_isotropic_solar_bolometric_zero_point": 8938789000000.0,
+        "issuer_reference_particles_per_square_arcsecond": 9710000000000.0
+      },
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_26c74fbbed35367dc0d99f0ec5f17e26de880f613d6a7d7eee71a3355227ca67",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Five closest stars in a regular polyhedron",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "The original drawing and issuer solution show the 20 vertices of a regular dodecahedron. In that model the narrowest cap containing five vertices is centered on a pentagonal face. The stated 12 stars would instead fit the 12 face directions or the dual icosahedron.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "official_solution_figure_pdf_pages": [
+        4
+      ],
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "minimum_cap_radius_degrees_for_20_vertices": 37.37736814,
+        "minimum_cap_radius_degrees_for_12_dual_vertices": 63.43494882
+      },
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6e9ee56a81e68f3990a7497a49749c6c2bcdaafef97e577a227716a7281c403b",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/M1",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "M1",
+      "title": "Conditions and duration of a total solar eclipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        5,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_critical_distances": 7,
+        "b_retreat_time": 3,
+        "c_inertial_velocity": 5,
+        "d_solar_frame_velocity": 3,
+        "e_umbra_diameter": 6,
+        "f_duration": 6
+      },
+      "official_section_maximum_points": [
+        7,
+        3,
+        5,
+        3,
+        6,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_critical_distances",
+          "kind": "accepted_alternative",
+          "pdf_page": 6,
+          "condition": "The issuer accepts either the Earth-center comparison or the local noon surface observer for the critical distance."
+        },
+        {
+          "section": "b_retreat_time",
+          "kind": "error_carried_forward",
+          "pdf_page": 6,
+          "condition": "Use the threshold established in part a. The issuer accepts a longer timescale when the noon surface radius is included."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare apparent diameters at the Earth center and noon surface. Follow the lunar velocity through the Sun-fixed frame, then compare the umbral footprint with the moving surface observer.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        5,
+        6
+      ],
+      "independent_reference": {
+        "critical_geocentric_distance_m": 373596867,
+        "critical_noon_surface_geocentric_distance_m": 379951957,
+        "perigee_m": 363257055,
+        "apogee_m": 405540945,
+        "retreat_time_using_center_years": 287936849,
+        "retreat_time_using_surface_years": 464909543,
+        "lunar_perigee_inertial_speed_m_per_s": 1075.9401,
+        "lunar_speed_in_solar_frame_m_per_s": 1003.6161,
+        "diameter_m_in_exact_centerline_geometry": 155656.16,
+        "duration_s_using_lunar_speed_approximation": 288.09,
+        "issuer_approximate_diameter_m": 153240,
+        "issuer_approximate_duration_s": 283
+      },
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0d7d834ca715a0f6d959d4ec91e7ba76621a9576f6738cc3a60448dd425e536a",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/M2",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "M2",
+      "title": "Radiation–matter matching at neutrino decoupling",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        7,
+        11
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_density_scalings": 4,
+        "b_pure_era_expansion": 6,
+        "c_matched_scale_factor": 10,
+        "d_normalization": 2,
+        "e_temperature": 3
+      },
+      "official_section_maximum_points": [
+        4,
+        6,
+        10,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Track radiation redshift and matter dilution, integrate the flat Friedmann scaling, and add a translated time origin in the later era to match both expansion and its rate.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "matter_density_exponent": -3,
+        "radiation_density_exponent": -4,
+        "matter_scale_factor_exponent": 0.6666666666666666,
+        "radiation_scale_factor_exponent": 0.5,
+        "time_origin_offset_as_fraction_of_transition_time": -0.3333333333333333,
+        "scale_factor_at_one_second": 2.2750054e-10,
+        "temperature_kelvin": 11999971000.0
+      },
+      "manual_grading_note": "The issuer prose for part a calls total matter energy density constant. Conserved total matter rest energy in a comoving volume gives the correctly printed a^(-3) density.",
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_66df07df282369ee12b151211f30e48c43e18d79a6528273d14f116d472a6911",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/M3",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "M3",
+      "title": "Limb darkening, planet climate and distant transit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_limb_darkening": 5,
+        "b_energy_balance": 15,
+        "c_transit_time": 4,
+        "d_distant_magnitude": 6
+      },
+      "official_section_maximum_points": [
+        5,
+        15,
+        4,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b_energy_balance",
+          "kind": "model_assumption",
+          "pdf_page": 12,
+          "condition": "The issuer treats the region illuminated sometime during a daily rotation at fixed solstitial orientation as the emitting area, three quarters of the sphere. Explain the chosen model before grading alternate areas."
+        },
+        {
+          "section": "c_transit_time",
+          "kind": "accepted_work_placement",
+          "pdf_page": 12,
+          "condition": "The key asks graders to credit orbit calculations made in c to the relevant section of b."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the radiative-transfer expression at center and limb. The annual timescale follows from the measured stellar drift. The climate subsection needs an emitting-area and zero-albedo model. Distinguish the resulting temperature estimate from a universal habitability criterion.",
+      "grading_status": "source_verified_with_model_caveat",
+      "manual_grading_sections": [
+        "b_energy_balance",
+        "d_distant_magnitude"
+      ],
+      "independent_reference": {
+        "center_to_limb_intensity_ratio": 2.5,
+        "stellar_temperature_kelvin": 5795.54,
+        "planet_orbit_au": 3.961578,
+        "planet_temperature_kelvin_issuer_emitting_fraction": 150.879,
+        "planet_temperature_kelvin_instantaneous_hemisphere_model": 166.975,
+        "central_transit_duration_s": 94681.95,
+        "apparent_magnitude_at_100_pc_using_solar_bolometric_offset": 9.9223,
+        "issuer_apparent_magnitude_at_100_pc_using_solar_visual_offset": 10.01
+      },
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_41638472f939528a8b2eb94a64747b391980adfdb8c4282c1184dfdb03568a71",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Photometric noise and the light-curve dips",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        14,
+        17
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 50,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_apparent_magnitude": 9,
+        "b_signal_only_exposure": 6,
+        "c_background_limited_exposure": 10,
+        "d_angular_drift": 3,
+        "e_projected_speed": 4,
+        "fi_spacing": 5,
+        "fii_width": 5,
+        "fiii_reflected_fraction": 8
+      },
+      "official_section_maximum_points": [
+        9,
+        6,
+        10,
+        3,
+        4,
+        5,
+        5,
+        8
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_apparent_magnitude",
+          "kind": "accepted_alternative",
+          "pdf_page": 16,
+          "condition": "Use a sidereal day or 86400 seconds for the orbit."
+        },
+        {
+          "section": "b_signal_only_exposure",
+          "kind": "derivation_optional",
+          "pdf_page": 16,
+          "condition": "The longest unsaturated exposure can be identified directly without a proof of SNR monotonicity."
+        },
+        {
+          "section": "fi_spacing",
+          "kind": "graph_reading_tolerance",
+          "pdf_page": 17,
+          "condition": "The issuer instructs graders to be lenient about values read from the original curves."
+        },
+        {
+          "section": "fii_width",
+          "kind": "graph_reading_tolerance",
+          "pdf_page": 17,
+          "condition": "The issuer instructs graders to be lenient about values read from the original curves."
+        },
+        {
+          "section": "fiii_reflected_fraction",
+          "kind": "graph_reading_tolerance",
+          "pdf_page": 17,
+          "condition": "The issuer instructs graders to be lenient about values read from the original curves."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the graybody and reflected flux in the stated toy model. Apply detector saturation, plate scale and the original light curves. Estimate a fractional change in reflected light from a dip in the combined signal.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        8
+      ],
+      "official_solution_figure_pdf_pages": [
+        15
+      ],
+      "original_table_pdf_pages": [
+        7
+      ],
+      "independent_reference": {
+        "angular_drift_rad_per_s": 1.0615711e-07,
+        "angular_drift_arcsec_per_min": 1.3137886
+      },
+      "rubric_reference": {
+        "bolometric_magnitude": 13.56,
+        "exposure_s_without_background": 354.8,
+        "snr_without_background": 446.7,
+        "exposure_s_with_background": 0.0263,
+        "snr_with_background": 0.0332,
+        "graph_interval_s": 13.2,
+        "graph_dip_duration_s": 1.8,
+        "graph_relative_dip": 0.31,
+        "blocked_incident_fraction": 0.424
+      },
+      "manual_grading_note": "The key’s angular drift in rad/s is a transcription error. Its arcsec/min value uses the correct conversion. The printed graphs are interpreted in their toy photometric model.",
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_aa5701c0bbdc81df97b1515fe9d7f39d10458168be84f53fdbbf281d9b07ee9d",
+      "source_id": "src_67a9cd2ab8ffc5cf07587f1b231ecb60d35bfa0e04c24690c11733482b0a5a65",
+      "locator": "theory/L2",
+      "competition": "usaaao",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Eccentricity and obliquity in the solar analemma",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "sha256": "65560025f9b5df1f8961180745a998612e01e3c41df22a69bc02d843b2200a5e",
+      "pages": 9,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2024_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2024_T2S.pdf",
+      "official_solution_sha256": "1714a4d10020895c1ecf84254a6e57d5b74efef1f26d3aeee22e839eae4ae75a",
+      "official_solution_page_range": [
+        17,
+        22
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 50,
+      "paper_maximum_points": 225,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_ecliptic_longitude": 20,
+        "b_declination": 10,
+        "c_right_ascension_offset": 15,
+        "d_figure_eight": 5
+      },
+      "official_section_maximum_points": [
+        20,
+        10,
+        15,
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Expand the orbital longitude and then rotate to equatorial coordinates. The first annual harmonic comes from eccentricity and the second from obliquity. If the given phase is the mean anomaly at true vernal equinox, reset the longitude origin there.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        8
+      ],
+      "official_solution_figure_pdf_pages": [
+        17,
+        20,
+        22
+      ],
+      "manual_grading_sections": [
+        "a_ecliptic_longitude",
+        "c_right_ascension_offset"
+      ],
+      "independent_reference": {
+        "longitude_for_given_mean_equinox_anomaly": "L+2*e*(sin(L+phi)-sin(phi))",
+        "leading_declination": "epsilon*sin(L)",
+        "right_ascension_offset_for_given_mean_equinox_anomaly": "2*e*(sin(L+phi)-sin(phi))-epsilon^2*sin(2*L)/4",
+        "drawing_effect_of_equinox_constant": "horizontal translation"
+      },
+      "manual_grading_note": "The issuer uses the true orbital equinox phase in its longitude zero point while the paper defines the phase using mean anomaly. Credit the properly anchored expressions and preserve the issuer variant as documented model evidence.",
+      "result": "usaaao-2024-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

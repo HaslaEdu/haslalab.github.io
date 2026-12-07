@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_dbba238ec65046a277717809342943bfbba660fe8f516f803ab6b2ae8dcbaef3",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Earliest interception of a rolling football and two receiving strategies",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 18,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "use_earliest_positive_interception_branch",
+      "grading_note": "The threshold is a reachable interception point on the positive pass direction. The receiver can prevent interception only by meeting the ball before the earliest defensive arrival.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3d6ace7535a233472b67a428cf3316a7b5addf0a7d1dbbcf684d86a2be36703d",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Satellite ranging, uncertainty propagation and relativistic clocks",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 25,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        8,
+        11
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "state_station_geometry_and_clock_unknowns",
+      "grading_note": "Three synchronized ground distances generally leave a mirror ambiguity without a visibility or domain constraint. An unsynchronized receiving clock contributes a fourth unknown, and the relativistic effects are asked for separately.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9af62d1358031a935edf3b0934c0946a5823f82b588b449f795f7c251ce9a2ec",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Heat-pump operating cost and multilayer window conduction",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 15,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "combine_glass_and_air_thermal_resistance",
+      "grading_note": "The same steady heat flow passes through each layer. Use the total conduction resistance and the minimum reversible electric input.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c/2",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4572417cf96a3c38f6b292d096ada282c2fa0c2be8902256f31dd4ccbdd2ca17",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Coulomb blockade, island charging and the gated energy envelope",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        3,
+        5
+      ],
+      "maximum_points": 25,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        13,
+        14
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "accept_charge_degeneracy_at_blockade_threshold",
+      "grading_note": "The graph follows the minimum discrete charging branch. At half-integer gate charge the neighboring charge states have equal energy, so endpoint ownership depends on the marking convention.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c/3",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_67ffe8a48774eba5954d6223a4b4b768a6039be4abe1aec450631e3f24ace0cb",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Direct transmission and total reflection in a semicylindrical prism",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 15,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        15,
+        16
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "treat_grazing_incidence_as_limit",
+      "grading_note": "Only rays escaping without internal reflection count. The limiting illuminated width is read as incidence approaches grazing.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c/4",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a17f8282b69e910c57cfe3626b51a32b972aeccf951374e42b2dc98fe0867a7f",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "White dwarf mass from symmetric weak gravitational lensing",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 17,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "distinguish_full_image_separation_from_single_ray_deflection",
+      "grading_note": "Use the supplied symmetric weak-field trajectory or the equivalent thin-lens relation. The stated angular separation is the angle between two images, not the bending of one ray.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c/4",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_78d106dd94e78f16d20b7d63786ed9cee4768b83d1e1a999db7a6aee15b64e88",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T7.1",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T7.1",
+      "paper_part": "T",
+      "title": "First helium ionization energy in a two-electron Bohr model",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        6,
+        6
+      ],
+      "maximum_points": 11,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        17,
+        19
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "compare_neutral_and_singly_ionized_ground_energies",
+      "grading_note": "The archive key accepts radial-force balance or minimizing the quantized-radius energy. Include electron-electron repulsion at twice the orbital radius only in the neutral atom model.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c/5",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_43d3a9af1dbdd3fbe0bdcfeaedec19605eb62d973323e06c99aff92febe94214",
+      "source_id": "src_14eaf0e234efa947c9372393c4c6034b79c606bc31845897b8d948666981437e",
+      "locator": "theory/T7.2",
+      "competition": "cpho",
+      "year": 2008,
+      "part": "T7.2",
+      "paper_part": "T",
+      "title": "Relativistic track curvature, momentum loss and energy deposition",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2008_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2008_T_ZH.pdf",
+      "pages": 21,
+      "sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "page_range": [
+        6,
+        6
+      ],
+      "maximum_points": 14,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2008_TS.pdf",
+      "official_solution_sha256": "4e076fb9234683d028792190bcec56f12de72890da6c0e44ddf0e9146013459d",
+      "official_solution_page_range": [
+        19,
+        20
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "assume_deposition_of_the_lost_particle_energy",
+      "grading_note": "Use the image and the decreasing momentum to orient the crossing before assigning the charge sign. Pulse averages use a transit time much shorter than the pulse; the heat account assigns the particle energy loss to the plate.",
+      "paper_contains_answers": true,
+      "maximum_points_source": "https://www.51wendang.com/doc/ff753147d30a3c221c03612c/5",
+      "maximum_points_source_status": "matched_public_problem_copy_printed_points",
+      "subpart_marks_status": "detailed_awards_not_in_archived_organizer_reference",
+      "result": "cpho-2008-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

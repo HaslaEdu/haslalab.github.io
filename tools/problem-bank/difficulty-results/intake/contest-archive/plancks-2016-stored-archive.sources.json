@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T1",
+      "paper_part": "T",
+      "number": 1,
+      "id": "q_16a0db3568fb29cd3c6965eb88f88ba1d97a716ffa78cbf40458e64046233bca",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T1",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "answer_type": "written",
+      "maximum_points": 10.0,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Spheres in Contact",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=1",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "a": 7,
+        "b": 2.25,
+        "c": 0.75
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=1",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "correct_vertical_speed_factor_and_state_height_reference",
+      "grading_note": "The official part a expression for vertical speed squared retains an extra squared normalized height. It cancels through the contact derivative and is absent in the preceding relation. Quote rebound height relative to the lower centres or add the table reference offset explicitly.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T2",
+      "paper_part": "T",
+      "number": 2,
+      "id": "q_d79ad75588016c976b9355df2a00adfefef89fda43ce02d16fa6c3f0872ace10",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T2",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "answer_type": "written",
+      "maximum_points": 9,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "The apparent air temperature in a windy winter day",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=2",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "conduction_law": 1,
+        "calm_profile": 1,
+        "boundary_law": 2,
+        "interface_temperature": 1,
+        "wind_limit": 1,
+        "equivalent_calm_profile": 1,
+        "comparison_formula": 1,
+        "numeric_evaluation": 1
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=3",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "condition_numeric_wind_chill_on_boundary_layer_removal",
+      "grading_note": "The keyed estimate assumes turbulence makes the near-interface air match the outdoor air while retaining the calibrated heat-transfer law. With finite unspecified wind and an unknown transfer coefficient, the numerical equivalent temperature is not unique.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T3",
+      "paper_part": "T",
+      "number": 3,
+      "id": "q_2d6dbf05b1849184ff12d4fbd56fbf684ec5ba5b7a4baed02fd2d45b014399ff",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T3",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        3,
+        3
+      ],
+      "answer_type": "written",
+      "maximum_points": 9,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Huygens cycloidal pendulum",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=3",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "1": 3,
+        "2": 4,
+        "3": 2
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=4",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "use_regular_arc_coordinate_at_cusp",
+      "grading_note": "The cycloidal angle is degenerate at the release cusp. Use a signed arc-length coordinate or its proportional variable to apply the zero-speed initial condition and obtain the isochronous period.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T4",
+      "paper_part": "T",
+      "number": 4,
+      "id": "q_41016bf148df197fe8382c594e5764651901aa08949e1de4f85f6c03028729bd",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T4",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        4,
+        4
+      ],
+      "answer_type": "written",
+      "maximum_points": 10,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Piezoelectric voltage from super-currents",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=4",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "1": 2,
+        "2": 1,
+        "3": 3,
+        "4": 4
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=6",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "specify_flux_constraint_and_consistent_stack_length",
+      "grading_note": "The archived solution uses conserved flux linkage in an isolated ideal superconducting stack and a solenoidal inductance approximation. Its length derivative and compression use different counts of gaps. State a consistent geometric convention, with finite-stack corrections distinguished from the large-N limit.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T5",
+      "paper_part": "T",
+      "number": 5,
+      "id": "q_a693e9ec5792232257b6d4f3a951f5ad9c88e9e40f5b08fe36417f40389dac7c",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T5",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        5,
+        5
+      ],
+      "answer_type": "written",
+      "maximum_points": 9,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Sum rules",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=5",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "5": 3
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=8",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "project_out_ground_state_for_zero_strength_moment",
+      "grading_note": "The strength definition omits the ground state. For positive moments the energy factor removes it, but the zeroth moment needs explicit subtraction. Use momentum-independent interactions for the stated energy-weighted sum.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T6",
+      "paper_part": "T",
+      "number": 6,
+      "id": "q_b25557f25873da4f112c97e27105b8a420f8ac9b6279f909012b9c2fbf400366",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T6",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        6,
+        6
+      ],
+      "answer_type": "written",
+      "maximum_points": 9,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Dynamical symmetries",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=6",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "operator_choice": 4,
+        "conservation_condition": 1,
+        "conservation_proof": 1,
+        "rotation_covariance": 2,
+        "orthogonality": 1
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=9",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "require_hermitian_ordering_and_state_bound_coulomb_symmetry",
+      "grading_note": "The quantum part requires symmetrizing the momentum and angular-momentum cross product. The compact dynamical symmetry applies to the bound spectrum after an energy-dependent normalization.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T7",
+      "paper_part": "T",
+      "number": 7,
+      "id": "q_e0f24ad650c8c84cb2461f0d73ed2a1ca455578cbb4c3fffc044a2a83825ada1",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T7",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        7,
+        7
+      ],
+      "answer_type": "written",
+      "maximum_points": 8,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Neutron star",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=7",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "a": 5,
+        "b": 3
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=10",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "correct_boxed_threshold_factor_and_state_density_assumption",
+      "grading_note": "Keep the uniform sphere factor from the binding-energy equation. The boxed neutron-number relation drops a factor of five and the preceding expanded line drops a mass power. The estimate uses a nuclear density scale and does not give a full stellar stability radius.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T8",
+      "paper_part": "T",
+      "number": 8,
+      "id": "q_a9ece92d905a1ad6d379da5bc87c210d70d343c042b9333e22fad7425f905ec1",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T8",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        8,
+        8
+      ],
+      "answer_type": "written",
+      "maximum_points": 9.0,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Elementary particles",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=8",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "a": 2.5,
+        "b": 2.5,
+        "c": 3,
+        "d": 1
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=12",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "use_kinematic_upper_bound_and_keep_pion_mass_if_needed",
+      "grading_note": "The two-body threshold gives an upper bound on the candidate rest mass though the statement asks for a lower bound. State when the pion mass is neglected in the rest-frame energy and apply lifetime dilation before projecting the laboratory angle.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T9",
+      "paper_part": "T",
+      "number": 9,
+      "id": "q_4b7332ae245d1497ad2a9280cff2b7340a2d119b78827596631784a6e946dd4f",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T9",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        9,
+        9
+      ],
+      "answer_type": "written",
+      "maximum_points": 9.0,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Rapidity and reference systems",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=9",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "initial_rapidity": 3,
+        "boosted_definition": 1,
+        "boost_transformation": 2,
+        "algebraic_reduction": 2.5,
+        "final_identity": 0.5
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=13",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "state_longitudinal_boost_sign_convention",
+      "grading_note": "Use the signed frame velocity with matching longitudinal momentum conventions. A direct rapidity composition proof is equivalent to the key’s light-cone energy calculation.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "competition": "plancks",
+      "year": 2016,
+      "part": "T10",
+      "paper_part": "T",
+      "number": 10,
+      "id": "q_2841f763d0ed69b5223382c14dac0759f5cfbed89c12ee520b1a69b639c0da20",
+      "source_id": "src_fab7cf304681af4c0cca7e9ebce48cb175e6597586bde7f312aec055f11173ca",
+      "locator": "theory/T10",
+      "filename": "PLANCKS_2016_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2016_T_EN.pdf",
+      "sha256": "eb25d4a21bbc60d1978e89788d5b266436add34176e99db91a206d9cfadb2049",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        10,
+        10
+      ],
+      "answer_type": "written",
+      "maximum_points": 9.0,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Langmuir law",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_problems.pdf#page=10",
+      "statement_review": "stored_english_original_and_figures_read",
+      "official_subpart_points": {
+        "1a": 2,
+        "1b": 2,
+        "1c": 1,
+        "2a": 0.5,
+        "2b": 2,
+        "2c": 1,
+        "2d": 0.5
+      },
+      "points_basis": "sum_of_explicit_marks_in_official_solution",
+      "official_solution": "pdfx/plancks/PLANCKS_2016_TS.pdf",
+      "official_solution_sha256": "45c89e31be2dd6d541a90e0ca3994414676d475b2acc4f2bcf0fe34690dc52e8",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2016_solutions.pdf#page=14",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "use_site_count_for_occupation_and_consistent_oscillator_partition",
+      "grading_note": "The grand-canonical mean occupation is multiplied by the available site count. The key labels the numerator with adsorbed particles. Use a consistent angular-frequency convention and the same adsorption reference in both ensembles.",
+      "result": "plancks-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

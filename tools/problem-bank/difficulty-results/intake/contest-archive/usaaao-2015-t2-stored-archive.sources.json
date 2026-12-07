@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_7fa4fdbe6481c2069ac8a142cb2b8e584e110c8733b4ea8c392d13c5c8c6f07d",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Radius of a blue star from photometry",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 2,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 2
+      },
+      "official_section_maximum_points": [
+        2
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use distance modulus to estimate luminosity and combine it with temperature for a radius under the issuer’s bolometric approximation.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "radius_solar_units_if_solar_absolute_magnitude_4_83_is_bolometric_reference": 4.6178826
+      },
+      "manual_grading_note": "The stated magnitude has no band. Using V magnitude for a 10000 K star requires a bolometric correction.",
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9b18177c6c717fa5f15679872202c15fdcaaaba087b4125f2666e6587578a75d",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Mass of a short-period planet from radial velocity",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 2,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 2
+      },
+      "official_section_maximum_points": [
+        2
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Combine the circular edge-on velocity amplitude with the period and stellar mass. Express the small companion mass in Jupiter units.",
+      "grading_status": "source_verified",
+      "rubric_reference": {
+        "planet_mass_in_solar_units": 0.000336,
+        "planet_mass_in_jupiter_units_approx": 0.352
+      },
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_4f7b5b2ea1d714aa2c20e6bf591b547afd8545da0399da9582b5e632d42d47ce",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Solar spin versus Jupiter’s orbital angular momentum",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 2,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 2
+      },
+      "official_section_maximum_points": [
+        2
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the original Jupiter mass exponent and the uniform-sphere Solar moment of inertia used in the key. Compare spin and orbital angular momenta in common units.",
+      "grading_status": "source_verified_with_model_caveat",
+      "rubric_reference": {
+        "larger_angular_momentum": "Jupiter orbit"
+      },
+      "original_exponent_read_from_pdf": true,
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9327b2e766cfa7647f6dd8d1866595a9da4194feaae94df9af4ba854050b49e0",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S4",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Sun-like cluster turnoff distance and age",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 3,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use a Solar-like main-sequence luminosity reference to get distance and Solar lifetime as the age scale. This is an approximate stellar-model inference.",
+      "grading_status": "source_verified_with_model_caveat",
+      "rubric_reference": {
+        "distance_pc_approx": 108,
+        "age_years_approx": 10000000000.0
+      },
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_93d8ffecc3cd0f01244dbc1c070a7b247b37a213025e92b7abe95f1a91f96adf",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S5",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Cooling interval in a matter-dominated universe",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 0,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "The issuer did not grade this problem. Under the flat matter-only model, a temperature ratio determines an age ratio, but a dimensional time requires a present expansion scale.",
+      "grading_status": "official_drop_exclude_from_daily_scoring",
+      "grading_eligible": false,
+      "official_outcome": "dropped",
+      "independent_reference": {
+        "future_age_to_present_age": "(2.73/2.53)^(3/2)"
+      },
+      "original_printed_maximum_points": 3,
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a533736e493d39bb990fcc61afae598b0ff2c111e235b88ddd4c5793ac742b36",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S6",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 6,
+      "problem_code": "S6",
+      "title": "Luminosity and likely type from stellar parallax",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 3,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use parallax for distance, infer an absolute magnitude and compare with the Sun. Solar-like temperature and enhanced luminosity suggest an evolved G-type star.",
+      "grading_status": "source_verified_with_model_caveat",
+      "rubric_reference": {
+        "distance_pc_approx": 333.33,
+        "luminosity_solar_units_approx": 59.9,
+        "suggested_type": "G giant"
+      },
+      "manual_grading_note": "The luminosity inference assumes bolometric magnitudes or suitable corrections.",
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_246ac343ebb7f2ed221fa184a8e5e051405ca8964554394a744e26b5d5193c8a",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S7",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 7,
+      "problem_code": "S7",
+      "title": "CMB temperature at redshift ten",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 3,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use redshifting of the blackbody wavelength scale to derive temperature proportional to one plus redshift.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "temperature_kelvin": 30.03
+      },
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3a3683645fe0acac4a55f6afdd3a8016270f3239f9058e075123e06bc3df13bd",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S8",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 8,
+      "problem_code": "S8",
+      "title": "Deriving a planet’s equilibrium temperature",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 3,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Balance absorbed stellar radiation over a projected disk with thermal radiation over the planet’s full surface.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "temperature": "T_star*(1-albedo)^(1/4)*sqrt(R_star/(2*D))"
+      },
+      "model_assumptions": [
+        "full heat redistribution",
+        "no internal heat"
+      ],
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_cf3c34285f6dc3ac4197a378abf17c11b93b897dc9fc3b6c3a9162e1512271d3",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S9",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 9,
+      "problem_code": "S9",
+      "title": "CCD plate scale on an f/10 telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 3,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Calculate focal length from the aperture and focal ratio, then divide the pixel size by focal length for its angular scale.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "arcsec_per_pixel": 0.58011977
+      },
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_7512904edd046751307f1664f7fd195fc271cc40241d9abbb0f964c0955c3508",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S10",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 10,
+      "problem_code": "S10",
+      "title": "Earth departure and Saturn capture in a stated transfer model",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 4,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare the specified heliocentric transfer speed with the launch parking-orbit speed under the issuer’s convention that later planetary deflections are neglected. State whether the Saturn orbit radius is measured from the center or surface.",
+      "grading_status": "source_verified_with_model_caveat",
+      "manual_grading_sections": [
+        "total"
+      ],
+      "rubric_reference": {
+        "issuer_departure_impulse_m_per_s_approx": 2550,
+        "issuer_saturn_insertion_impulse_m_per_s_approx": 24900
+      },
+      "manual_grading_note": "The worked result uses direct velocity subtraction and the explicit no-deflection approximation. A patched-conic energy treatment gives different impulses and should be distinguished. The capture orbit radius versus altitude is not explicit.",
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_0df11ffa3aff3984605f2539ae1197d122eabce87e13a098acc92576a13ebbd9",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S11",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 11,
+      "problem_code": "S11",
+      "title": "Parallax across an eccentric orbit’s latus rectum",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 4,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the mass and period to find semimajor axis, then use the stated perihelion for eccentricity. The measured angular change corresponds to the full latus-rectum baseline.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "semimajor_axis_au": 2.68884285,
+        "eccentricity": 0.80028584,
+        "distance_pc": 38.67013977
+      },
+      "manual_grading_note": "The issuer computes an incompatible aphelion and eccentricity and then uses a half-latus-rectum baseline for the full measured shift.",
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_f4d7bd74be31f45bbd3cc5da6e1f55266abc6902a8ed10245da6ee6f12d854d0",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S12",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 12,
+      "problem_code": "S12",
+      "title": "Elapsed days for the Sun’s right ascension to advance four hours",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 4,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Rotate the right ascension back into ecliptic longitude with the stated obliquity. Circular orbit gives uniform advance in that longitude.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "days_at_365_25_day_year": 63.0059821
+      },
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_ca401dcf2528065d207f4543ebc3daab318b5a7ced6ec9bfc1de92a679004167",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/S13",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 13,
+      "problem_code": "S13",
+      "title": "Rigel–Betelgeuse separation, position angle and framing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 6,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "total": 6
+      },
+      "official_section_maximum_points": [
+        6
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use both equatorial positions for the included angle and compute position angle at Betelgeuse towards Rigel, east from north. Framing then requires a chosen sensor dimension and orientation.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "total"
+      ],
+      "independent_reference": {
+        "angular_separation_degrees": 18.605809,
+        "position_angle_of_Rigel_from_Betelgeuse_deg": 213.170405
+      },
+      "manual_grading_note": "The key gives the opposite direction near 33 degrees. No film or detector format is supplied. For centered endpoints and a chosen full sensor dimension D, maximum focal length is D/(2*tan(separation/2)).",
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_15f698033260fa015ecaef1ea17b325c99cf3795d4202ead55e50e7f24010983",
+      "source_id": "src_40afa9b8bf2e6878939f4703e044c70f8f559029b6d88fc59c61791668fbbbd4",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Binary light, contact times and an additional velocity period",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "sha256": "ecb34f5718b3d5ea84086f28532c26f7dc67f5c0f2ff328d3c46f9cfc6943cce",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2015_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2015_T2S.pdf",
+      "official_solution_sha256": "64f3e5283376a641484819fe97cceb95e66e464863f11c01fddb9b245e68a6f1",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 64,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a": 4,
+        "b": 5,
+        "c": 3,
+        "d": 4,
+        "e": 3,
+        "f": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        5,
+        3,
+        4,
+        3,
+        6
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read both apparent velocity signals in the original spectral plot and combine them with the two thermal peaks and contact times. The radius ratio assumes a central event. A sinusoidal fit to the original plotted points supports an inner period near 11.3 days and an outer period near 214 days. Different assignments of the thermal peaks to the two stars remain possible.",
+      "grading_status": "source_verified_with_documented_correction",
+      "grading_eligible": false,
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "manual_grading_sections": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "independent_reference": {
+        "larger_to_smaller_radius_ratio_from_central_contact_times": 13.66666667,
+        "cool_temperature_K": 4196.6285,
+        "hot_temperature_K": 6274.084,
+        "rayleigh_resolution_arcsec": 0.01730046,
+        "total_observed_flux_W_per_m2": 3.068e-09
+      },
+      "rubric_reference": {
+        "issuer_binary_period_days": 5.7,
+        "issuer_additional_period_days": 214,
+        "issuer_total_mass_solar_units": 1.9,
+        "issuer_distance_pc": 5.94
+      },
+      "manual_grading_note": "The original resolved graph shows repeating same-series maxima roughly eleven days apart while the key uses 5.7 days. The key also misassigns stellar temperatures when combining its radius ratio and luminosities. The graph was digitized and refit independently. Alternative thermal assignments, central-eclipse geometry and the outer orbital inclination affect the numerical interpretation, so automatic grading remains disabled.",
+      "independent_refit": {
+        "point_counts": [
+          194,
+          193
+        ],
+        "fitted_period_days": 11.305418746988146,
+        "fitted_outer_period_days": 214.1652678362281,
+        "rms_wavelength_residual_nm": 0.010830832787351035,
+        "wavelength_amplitudes_nm": [
+          0.16002920847348664,
+          0.08671340293711637
+        ],
+        "velocity_amplitudes_m_per_s": [
+          73100.03010827517,
+          39609.971366848295
+        ],
+        "axis_m": [
+          11364179449.99884,
+          6157792574.8518
+        ],
+        "mass_solar_units": [
+          0.589420450056088,
+          1.0877728803811926
+        ],
+        "radii_solar_units": [
+          1.2952658643001467,
+          0.0947755510463522
+        ],
+        "temperatures_kelvin": [
+          6274.950097444781,
+          4196.628464880521
+        ],
+        "luminosities_solar_units": [
+          2.3434334468409297,
+          0.0025100848519436303
+        ],
+        "distance_pc": 4.946085127452767,
+        "max_separation_arcsec": 0.023680778918188927,
+        "outer_projected_velocity_m_per_s": 82910.48189094198,
+        "outer_mass_solar_units_if_edge_on": 15.526773681104812,
+        "assumptions": [
+          "circular inner and outer orbit",
+          "central eclipse",
+          "temperature-to-velocity-series assignment is not measured by the prompt",
+          "wavelength peaks treated as individual temperatures",
+          "total flux treated as bolometric",
+          "outer orbit edge-on for mass, otherwise lower bound",
+          "shared slow sinusoid estimated from finite time interval"
+        ]
+      },
+      "original_printed_paper_points": 67,
+      "result": "usaaao-2015-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

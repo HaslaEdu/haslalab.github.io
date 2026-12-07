@@ -1,0 +1,551 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_4c239f075287db24529cdabfda98c8c0344d271a7365f34d333c1e315f09db12",
+      "source_id": "src_70338fcc16f7414c7ae97ca5c63fc98b7ffa97fa474ebcd4f88fde4ec0807256",
+      "locator": "theory/P1",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Earth’s orbit after solar mass loss",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2026_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "sha256": "2b2db9b521c6fd66bee81db0705d0e5cae2451a3d69a5e2cd5a59db13c7a3db7",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T3S.pdf",
+      "official_solution_sha256": "e051458fca1968f313a0327e3e17259af3b8b45f9e94bb60b9db3b437751f53e",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 260,
+      "round_minutes": 210,
+      "official_section_scores": {
+        "a_impulsive": 3,
+        "b_adiabatic": 7
+      },
+      "official_section_maximum_points": [
+        3,
+        7
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b_adiabatic",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "An exact central-force torque argument conserves angular momentum even for fast parameter changes. The slow-change condition is needed for the near-circular branch."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Keep instantaneous velocity fixed through the impulse. For slow symmetric mass loss keep angular momentum, and use the adiabatic persistence of a nearly circular orbit.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "impulsive_semimajor_axis_au": 3,
+        "impulsive_eccentricity": 0.6666666666666666,
+        "adiabatic_semimajor_axis_au": 1.6666666666666667,
+        "adiabatic_eccentricity_in_limit": 0
+      },
+      "official_component_scores": {
+        "a_impulsive": {
+          "semimajor_axis": 1.5,
+          "eccentricity": 1.5
+        },
+        "b_adiabatic": {
+          "circularity": 1,
+          "angular_momentum_conservation": 2,
+          "orbital_angular_momentum": 1,
+          "mass_times_radius": 1,
+          "resulting_radius": 2
+        }
+      },
+      "result": "usaaao-2026-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2db127970c935079d506b50561fe471ad703432b41445ba97270583aea62326c",
+      "source_id": "src_70338fcc16f7414c7ae97ca5c63fc98b7ffa97fa474ebcd4f88fde4ec0807256",
+      "locator": "theory/P2",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Dubhe",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2026_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "sha256": "2b2db9b521c6fd66bee81db0705d0e5cae2451a3d69a5e2cd5a59db13c7a3db7",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T3S.pdf",
+      "official_solution_sha256": "e051458fca1968f313a0327e3e17259af3b8b45f9e94bb60b9db3b437751f53e",
+      "official_solution_page_range": [
+        3,
+        6
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 260,
+      "round_minutes": 210,
+      "official_section_scores": {
+        "a_declination": 15,
+        "b_right_ascension": 5
+      },
+      "official_section_maximum_points": [
+        15,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_declination",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 6,
+          "condition": "The ecliptic longitude of 90 degrees refers to the north celestial pole at J2000 in this coordinate model. The source rubric prints north ecliptic pole in one bullet. The ecliptic latitude expression uses sin(right ascension); the key prints cos but evaluates the sine expression."
+        },
+        {
+          "section": "b_right_ascension",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "Solve with both sine and cosine or an equivalent coordinate-transform matrix. The substitution line has cos(obliquity) in the denominator where the formula immediately above correctly has sin(obliquity)."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Transform coordinates to the ecliptic, advance the precession angle over 3,000 years and transform back. Continuous vector rotations avoid quadrant ambiguities in the printed trigonometric construction.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "a_declination",
+        "b_right_ascension"
+      ],
+      "official_solution_figure_pdf_pages": [
+        3,
+        4
+      ],
+      "independent_reference": {
+        "ecliptic_longitude_degrees": 135.2377,
+        "ecliptic_latitude_degrees": 49.69818,
+        "output_declination_degrees": 45.44142,
+        "output_right_ascension_hours": 13.53125
+      },
+      "result": "usaaao-2026-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_523fb78f51222b7b34ec93c5483af33c2c893932ddcded3e7485126aac8aaa5e",
+      "source_id": "src_70338fcc16f7414c7ae97ca5c63fc98b7ffa97fa474ebcd4f88fde4ec0807256",
+      "locator": "theory/P3",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Recession of the Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2026_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "sha256": "2b2db9b521c6fd66bee81db0705d0e5cae2451a3d69a5e2cd5a59db13c7a3db7",
+      "pages": 10,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T3S.pdf",
+      "official_solution_sha256": "e051458fca1968f313a0327e3e17259af3b8b45f9e94bb60b9db3b437751f53e",
+      "official_solution_page_range": [
+        6,
+        10
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 50,
+      "paper_maximum_points": 260,
+      "round_minutes": 210,
+      "official_section_scores": {
+        "a": 2,
+        "b": 5,
+        "c": 7,
+        "d": 6,
+        "e": 7,
+        "f": 8,
+        "g": 6,
+        "h": 9
+      },
+      "official_section_maximum_points": [
+        2,
+        5,
+        7,
+        6,
+        7,
+        8,
+        6,
+        9
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "pdf_page": 7,
+          "condition": "Using the combined Earth–Moon mass instead of Earth’s alone incurs no deduction."
+        },
+        {
+          "section": "e",
+          "kind": "accepted_alternative",
+          "pdf_page": 9,
+          "condition": "The quadratic angular potential may use cosine squared or minus sine squared, since a constant term has no physical effect."
+        },
+        {
+          "section": "g",
+          "kind": "numeric_tolerance",
+          "pdf_page": 10,
+          "condition": "The source accepts values rounding to 2.4 or 2.5 degrees."
+        },
+        {
+          "section": "h",
+          "kind": "explicit_deduction",
+          "pdf_page": 10,
+          "condition": "Deduct one from the numerical age if it is not given in years. The wording refers to part e, but the direct recession equation used in the age integral is the result of part f."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Conserve angular momentum while tracking separate orbital and rotational energies. Expand the tidal potential and use the bulge torque to turn the observed recession into a lag angle and a model-dependent age.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "effective_tidal_lag_degrees": 2.4507224,
+        "constant_lag_back_extrapolation_gyr": 1.5562713
+      },
+      "result": "usaaao-2026-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_09b8e0af7ecdbcb1ed8bfdcdb6d5e9c4cb0733e41e106aa2b3a9d54f8e1a7ae6",
+      "source_id": "src_70338fcc16f7414c7ae97ca5c63fc98b7ffa97fa474ebcd4f88fde4ec0807256",
+      "locator": "theory/P4",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 4,
+      "problem_code": "P4",
+      "title": "Stellar Odyssey",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "special_relativity",
+      "filename": "USAAAO_2026_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "sha256": "2b2db9b521c6fd66bee81db0705d0e5cae2451a3d69a5e2cd5a59db13c7a3db7",
+      "pages": 10,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T3S.pdf",
+      "official_solution_sha256": "e051458fca1968f313a0327e3e17259af3b8b45f9e94bb60b9db3b437751f53e",
+      "official_solution_page_range": [
+        11,
+        20
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 60,
+      "paper_maximum_points": 260,
+      "round_minutes": 210,
+      "official_section_scores": {
+        "a": 5,
+        "b": 14,
+        "c": 4,
+        "d": 4,
+        "e": 6,
+        "f": 10,
+        "g": 14,
+        "h": 3
+      },
+      "official_section_maximum_points": [
+        5,
+        14,
+        4,
+        4,
+        6,
+        10,
+        14,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 13,
+          "condition": "Nine points for a valid derivation argument, followed by separate final-worldline credit. Multiple derivations are acceptable."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_deduction",
+          "pdf_page": 15,
+          "condition": "The correct final hyperbola receives five final-result points. The key removes two for the wrong acceleration in an otherwise correct expression and gives no final-worldline points to a nonhyperbola."
+        },
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "pdf_page": 16,
+          "condition": "Either the correct maximum Lorentz factor or sufficiently accurate speed is accepted. Subtract two for rounding speed to c without giving the Lorentz factor."
+        },
+        {
+          "section": "g",
+          "kind": "accepted_alternative",
+          "pdf_page": 19,
+          "condition": "A justified circle-preserving aberration transformation is acceptable. The observed angular size can change even though a sphere retains a circular outline."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare the classical result to the constant-proper-acceleration worldline. Compute coordinate and proper time and apply the photon Lorentz transformation to apparent directions, wavelengths and the image of a sphere.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "independent_reference": {
+        "classical_duration_years": 49.7902,
+        "classical_max_speed_m_per_s": 7707026000.0,
+        "earth_frame_duration_years": 641.93385,
+        "ship_proper_duration_years": 12.58244,
+        "max_gamma": 331.44733,
+        "max_beta": 0.9999954486
+      },
+      "result": "usaaao-2026-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1ece708f5c2664129c8f2dccbee7091c326f08f1e150caeac91a7c9b4ec45be5",
+      "source_id": "src_70338fcc16f7414c7ae97ca5c63fc98b7ffa97fa474ebcd4f88fde4ec0807256",
+      "locator": "theory/P5A",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 5,
+      "problem_code": "P5A",
+      "title": "His Dark Materials: Particle in a Box",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "statistical_mechanics",
+      "filename": "USAAAO_2026_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "sha256": "2b2db9b521c6fd66bee81db0705d0e5cae2451a3d69a5e2cd5a59db13c7a3db7",
+      "pages": 10,
+      "page_range": [
+        5,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T3S.pdf",
+      "official_solution_sha256": "e051458fca1968f313a0327e3e17259af3b8b45f9e94bb60b9db3b437751f53e",
+      "official_solution_page_range": [
+        20,
+        28
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 90,
+      "paper_maximum_points": 260,
+      "round_minutes": 210,
+      "official_section_scores": {
+        "a": 2,
+        "b": 2,
+        "c": 1,
+        "d": 5,
+        "e": 5,
+        "f": 5,
+        "g": 5,
+        "h": 10,
+        "i": 10,
+        "j": 5,
+        "k": 5,
+        "l": 10,
+        "m": 15,
+        "n": 10
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        1,
+        5,
+        5,
+        5,
+        5,
+        10,
+        10,
+        5,
+        5,
+        10,
+        15,
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "pdf_page": 24,
+          "condition": "Integer flavor counting from the given table is sufficient for full credit. Noninstantaneous decoupling conventions are additional context."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 24,
+          "condition": "The official instructions award the full one point for any response."
+        },
+        {
+          "section": "f",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 25,
+          "condition": "In the partition-function denominator sum over the weights themselves, with no factor of occupation number. The printed intermediate denominator has an additional n, while its final identity is correct."
+        },
+        {
+          "section": "m",
+          "kind": "accepted_alternative",
+          "pdf_page": 27,
+          "condition": "Either a fully derived kinetic-theory argument or a consistent integration by parts is acceptable."
+        },
+        {
+          "section": "n",
+          "kind": "carry_forward",
+          "pdf_page": 28,
+          "condition": "Accept full error carried forward for consistently used earlier results. The source gives one- or two-point penalties per independent mistake and grades progress proportionally."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Derive single-state occupation from grand partition sums, then construct the momentum-space density, radiation thermodynamics and entropy for bosons and fermions.",
+      "grading_status": "source_verified_with_documented_correction",
+      "practice_prompt_scope": "Part A only, ending before the Part B heading on p. 9",
+      "original_table_pdf_pages": [
+        6
+      ],
+      "manual_grading_sections": [
+        "f"
+      ],
+      "independent_reference": {
+        "electron_photon_neutrino_degrees": [
+          4,
+          2,
+          6
+        ],
+        "ideal_standard_model_relativistic_effective_degrees": 106.75,
+        "ultrarelativistic_fermion_to_boson_density_per_mode": 0.875
+      },
+      "result": "usaaao-2026-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d8930123810dac40c554098788a0f6190b0b160d71f6698380bcb73b5dd85935",
+      "source_id": "src_70338fcc16f7414c7ae97ca5c63fc98b7ffa97fa474ebcd4f88fde4ec0807256",
+      "locator": "theory/P5B",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 5,
+      "problem_code": "P5B",
+      "title": "His Dark Materials: Nothing, Except Everything",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2026_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "sha256": "2b2db9b521c6fd66bee81db0705d0e5cae2451a3d69a5e2cd5a59db13c7a3db7",
+      "pages": 10,
+      "page_range": [
+        9,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T3S.pdf",
+      "official_solution_sha256": "e051458fca1968f313a0327e3e17259af3b8b45f9e94bb60b9db3b437751f53e",
+      "official_solution_page_range": [
+        28,
+        28
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 260,
+      "round_minutes": 210,
+      "official_section_scores": {
+        "o": 5,
+        "p": 10,
+        "q": 10,
+        "r": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        10,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "r",
+          "kind": "carry_forward",
+          "pdf_page": 28,
+          "condition": "Give full error carried forward. Apply deductions of one or two points per independent mistake and award partial credit proportional to progress."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use comoving entropy conservation to separate the neutrino bath from the photon–electron bath, evaluate the two asymptotic balances and find the final temperature and energy density ratios.",
+      "grading_status": "source_verified",
+      "practice_prompt_scope": "Part B starts midway through p. 9 and is independent of Part A",
+      "independent_reference": {
+        "photon_to_neutrino_temperature_ratio": 1.401019665,
+        "neutrino_temperature_kelvin": 1.945011956,
+        "neutrino_to_photon_energy_density_ratio": 0.681321953
+      },
+      "result": "usaaao-2026-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_7c614a2e64d3483c1419c228b1fb130829842b35ad74f2648e24228e94467a23",
+      "source_id": "src_ba8e1862217382e34ec2e17801d1f4ecf95bdfcecf98b509efcaf330d66a744a",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2020,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Hidden charge",
+      "filename": "EuPhO_2020_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2020_E_EN.pdf",
+      "sha256": "844f292ece3a3f1c8d05c1bd38c9f79475ee47e6e914310e92686871fcb84c6d",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 10.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2020_E_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2020_S.pdf",
+      "official_solution_sha256": "95e1f42b583b63a1a3343b16579bf9fb8ee9007d6ee968180856615f02ba83e8",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2020_S.pdf#page=1",
+      "grading_status": "calibrate_scattering_with_simulator_and_mark_uncertainties",
+      "grading_note": "The official online solution documents alternative reconstructions and separate allowances for statistical or systematic error. The published statement includes the interface; original simulator execution is not part of this archive review.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        2,
+        3
+      ],
+      "official_section_maximum_points": [
+        1,
+        3,
+        1,
+        2.5,
+        2.5
+      ],
+      "delivery_mode": "organizer_simulator",
+      "simulator_availability": "published_interface_reviewed_runtime_pending",
+      "simulator_package_url": "https://olimpicos.net/files/eupho/EuPhO_2020_ExperimentData.zip",
+      "result": "eupho-experiment-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1ad76564c2320bf595a89bc1a7dcf324e46897a557700ec5f79e84fcd724b0cd",
+      "source_id": "src_ba8e1862217382e34ec2e17801d1f4ecf95bdfcecf98b509efcaf330d66a744a",
+      "locator": "experiment/E2",
+      "competition": "eupho",
+      "year": 2020,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Mechanical black box",
+      "filename": "EuPhO_2020_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2020_E_EN.pdf",
+      "sha256": "844f292ece3a3f1c8d05c1bd38c9f79475ee47e6e914310e92686871fcb84c6d",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "maximum_points": 10,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2020_E_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2020_S.pdf",
+      "official_solution_sha256": "95e1f42b583b63a1a3343b16579bf9fb8ee9007d6ee968180856615f02ba83e8",
+      "official_solution_page_range": [
+        4,
+        8
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2020_S.pdf#page=4",
+      "grading_status": "separate_low_displacement_calibration_and_normal_modes",
+      "grading_note": "The simulator supplies applied force under programmed acceleration. Account for its measurement noise and displacement-dependent stiffness; infer the five parameters with several excitations or the alternative methods documented in the key.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        4,
+        8
+      ],
+      "official_section_maximum_points": [
+        2,
+        1,
+        3,
+        4
+      ],
+      "delivery_mode": "organizer_simulator",
+      "simulator_availability": "published_interface_reviewed_runtime_pending",
+      "simulator_package_url": "https://olimpicos.net/files/eupho/EuPhO_2020_ExperimentData.zip",
+      "result": "eupho-experiment-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

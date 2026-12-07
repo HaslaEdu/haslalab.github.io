@@ -1,0 +1,863 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_b430aeb12985e8a1d33f91ca9ed7b7efae1df46198fd4a1f5aa2b7dbb11fb5d1",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "observation/OC1",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OC1",
+      "title": "Sky chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        11,
+        11
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Use the clean azimuthal-equidistant chart preserved on the first official answer sheet. Locate the cardinal directions, major circles, three planets and named objects before estimating star coordinates.",
+      "grading_status": "source_verified_with_documented_correction",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "paper_maximum_points": 72,
+      "original_chart_source": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "original_chart_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "original_chart_pdf_pages": [
+        14
+      ],
+      "official_solution_figure_pdf_pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "manual_grading_sections": [
+        "aldebaran"
+      ],
+      "round_minutes": 50,
+      "official_partial_credit_policies": [
+        {
+          "section": "latitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 17,
+          "condition": "Award all four points in 27–28° N, subtracting 0.5 per degree of error outside the stated full-credit interval."
+        },
+        {
+          "section": "directions_and_planets",
+          "kind": "explicit_deduction",
+          "pdf_page": 17,
+          "condition": "Subtract 0.5 for ten degrees of direction error. Planet locations are sufficient without names."
+        },
+        {
+          "section": "reference_circles",
+          "kind": "explicit_deduction",
+          "pdf_page": 17,
+          "condition": "Subtract 0.5 for a ten-degree positioning error, as in the marking notes."
+        },
+        {
+          "section": "constellations",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 18,
+          "condition": "A recognizable trace with the brightest stars receives full credit. Missing prominent stars costs 0.5."
+        },
+        {
+          "section": "bright_stars",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 19,
+          "condition": "For each star award 0.5 each for name, order and placement."
+        },
+        {
+          "section": "objects",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 20,
+          "condition": "Award full credit in the reference circle, or 0.5 for the right constellation but incorrect position."
+        },
+        {
+          "section": "aldebaran",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 21,
+          "condition": "Cover allocates three. The key’s highest declared tolerance band is 2.5 for 3.5–5.5 h and 15.5–17.5°. Lower bands are 2, 1.5, 1 and 0.5. Preserve both values for manual review."
+        }
+      ],
+      "rubric_reference": {
+        "latitude_degrees": 27.116666666666667,
+        "brightest_stars_in_key": [
+          "Sirius",
+          "Capella",
+          "Rigel",
+          "Procyon"
+        ],
+        "aldebaran_right_ascension_hours": 4.6,
+        "aldebaran_declination_degrees": 16.516666666666666
+      },
+      "maximum_points": 45.0,
+      "official_section_scores": {
+        "latitude": 4,
+        "directions_and_planets": 7,
+        "reference_circles": 4.5,
+        "constellations": 10,
+        "bright_stars": 6,
+        "objects": 10.5,
+        "aldebaran": 3
+      },
+      "official_section_maximum_points": [
+        4,
+        7,
+        4.5,
+        10,
+        6,
+        10.5,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        14,
+        21
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e337816efa5d4c50898cf4097dd638362de63ce4c2b762bbee7c4ec6b96ee4a1",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "observation/OC2",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OC2",
+      "title": "Classify six solar system objects",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_system",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        12,
+        12
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Recognize the six source images and sort the numbered objects as asteroids, dwarf planets or satellites.",
+      "grading_status": "source_verified",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "paper_maximum_points": 72,
+      "original_figure_pdf_pages": [
+        12
+      ],
+      "reference_answers": {
+        "asteroids": [
+          5
+        ],
+        "dwarf_planets": [
+          2
+        ],
+        "satellites": [
+          1,
+          3,
+          4,
+          6
+        ]
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "classifications",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 22,
+          "condition": "Each correctly classified image is worth 1.5 points."
+        }
+      ],
+      "maximum_points": 9,
+      "official_section_scores": {
+        "classifications": 9
+      },
+      "official_section_maximum_points": [
+        9
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        22,
+        22
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bcb1375f34b57497f6fda34a1fc3adf490fc47f97a1d876df5a53d72e75fbfa8",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "observation/OC3",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OC3",
+      "title": "Identify six deep-sky photographs",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        13,
+        13
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Identify each pictured deep-sky object and its host constellation from the original images and answer grid.",
+      "grading_status": "source_verified",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "paper_maximum_points": 72,
+      "original_figure_pdf_pages": [
+        13
+      ],
+      "reference_answers": [
+        [
+          "M97",
+          "Ursa Major"
+        ],
+        [
+          "M101",
+          "Ursa Major"
+        ],
+        [
+          "M51",
+          "Canes Venatici"
+        ],
+        [
+          "M45",
+          "Taurus"
+        ],
+        [
+          "M1",
+          "Taurus"
+        ],
+        [
+          [
+            "M42",
+            "M43"
+          ],
+          "Orion"
+        ]
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "objects_and_constellations",
+          "kind": "accepted_alternative",
+          "pdf_page": 23,
+          "condition": "Accept either M42 or M43 for O6. One and a half points per table entry."
+        }
+      ],
+      "maximum_points": 18,
+      "official_section_scores": {
+        "objects_and_constellations": 18
+      },
+      "official_section_maximum_points": [
+        18
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        22,
+        23
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_75ce2c3651beea7a135b55dc8b8509af96fd6f38842b986d4cf0da6ecb84da28",
+      "source_id": "src_03ec19f76a4e9a5c7aa0206d6a26ac56a88dd3d3240a43354e085da00d0cdbe0",
+      "locator": "observation/OC1",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OC1",
+      "title": "Sky chart, 75-point printing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_O1_EN.pdf",
+      "sha256": "8deaaafbc75b1572955ddd1a141bbd61e21d44edb583b5c4717a65f94fed8760",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_O1_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "The stored 75-point printing uses the same requests and objects but allocates 2.5 points to latitude. The preserved official solution refers to the 72-point printing.",
+      "grading_status": "equivalent_prompt_with_variant_point_caps",
+      "marking_scheme_status": "printed_variant_points",
+      "paper_maximum_points": 75,
+      "same_question_as": "q_b430aeb12985e8a1d33f91ca9ed7b7efae1df46198fd4a1f5aa2b7dbb11fb5d1",
+      "original_chart_source": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "original_chart_pdf_pages": [
+        14
+      ],
+      "maximum_points": 43.5,
+      "official_section_scores": {
+        "latitude": 2.5,
+        "directions_and_planets": 7,
+        "reference_circles": 4.5,
+        "constellations": 10,
+        "bright_stars": 6,
+        "objects": 10.5,
+        "aldebaran": 3
+      },
+      "official_section_maximum_points": [
+        2.5,
+        7,
+        4.5,
+        10,
+        6,
+        10.5,
+        3
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "flags": [
+        "multi_part"
+      ],
+      "state": "label_reused"
+    },
+    {
+      "id": "q_da5b3ad16322e76247cd6c294f7961b159c88bd3b14ed93ab3c455f8caf084e9",
+      "source_id": "src_03ec19f76a4e9a5c7aa0206d6a26ac56a88dd3d3240a43354e085da00d0cdbe0",
+      "locator": "observation/OC2",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OC2",
+      "title": "Classify nine solar system objects",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_system",
+      "filename": "IOAAJr_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_O1_EN.pdf",
+      "sha256": "8deaaafbc75b1572955ddd1a141bbd61e21d44edb583b5c4717a65f94fed8760",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_O1_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "The stored 75-point printing includes three images beyond the six-image official key. Compare the repeating six assets by content and treat the extra artist illustrations as a separate version.",
+      "grading_status": "source_verified_with_independent_reference",
+      "marking_scheme_status": "printed_variant_points_without_issuer_key",
+      "paper_maximum_points": 75,
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "official_six_image_mapping_to_variant": [
+        4,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "independent_reference": {
+        "asteroids": [
+          6,
+          8
+        ],
+        "dwarf_planets": [
+          1,
+          2,
+          9
+        ],
+        "satellites": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "additional_gallery_candidates": {
+          "1": "Haumea",
+          "8": "Psyche",
+          "9": "Makemake"
+        }
+      },
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "classifications"
+      ],
+      "supporting_identification_sources": [
+        "https://science.nasa.gov/dwarf-planets/haumea/",
+        "https://images.nasa.gov/details/PIA24471",
+        "https://science.nasa.gov/dwarf-planets/makemake/"
+      ],
+      "maximum_points": 13.5,
+      "official_section_scores": {
+        "classifications": 13.5
+      },
+      "official_section_maximum_points": [
+        13.5
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_161f85e9c121cb70b3d9b4c7acf857c13cf2efa1311d3ff4e93cb1f4cf2b6381",
+      "source_id": "src_03ec19f76a4e9a5c7aa0206d6a26ac56a88dd3d3240a43354e085da00d0cdbe0",
+      "locator": "observation/OC3",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OC3",
+      "title": "Identify six deep-sky photographs, separate printing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_O1_EN.pdf",
+      "sha256": "8deaaafbc75b1572955ddd1a141bbd61e21d44edb583b5c4717a65f94fed8760",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_O1_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "The same six images and response positions appear in the compendium and separate booklet.",
+      "grading_status": "equivalent_prompt",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "paper_maximum_points": 75,
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "same_question_as": "q_bcb1375f34b57497f6fda34a1fc3adf490fc47f97a1d876df5a53d72e75fbfa8",
+      "maximum_points": 18,
+      "official_section_scores": {
+        "objects_and_constellations": 18
+      },
+      "official_section_maximum_points": [
+        18
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        22,
+        23
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "flags": [
+        "multi_part"
+      ],
+      "state": "label_reused"
+    },
+    {
+      "id": "q_3391cd3a998c74699f04ff24b02d1a737a8449caa7aeb382f4bb9b8e1d0a43c8",
+      "source_id": "src_660dc394fbe6e89fa53ee61f57e385ac018301204132254c1ceff81cf7435a53",
+      "locator": "observation/OT1",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_code": "OT1",
+      "title": "The Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_O2_EN.pdf",
+      "sha256": "e97a14fe1af98b2b36d059da93cbb8bbc443a0509b904ee734178967fb9f5f37",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_O2_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "The original chart and official example show the expected features, while the supervised session required pointing and viewing two timed zoom levels.",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "paper_maximum_points": 48,
+      "round_minutes": 25,
+      "effective_telescope_minutes": 8,
+      "full_score_depends_on_equipment_or_data": true,
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "alternate_stored_copy_sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "alternate_stored_copy_page_range": [
+        15,
+        16
+      ],
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "official_solution_figure_pdf_pages": [
+        26
+      ],
+      "required_original_data": [
+        "90-second close lunar projection",
+        "60-second wide lunar projection"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "age_hemisphere_constellation",
+          "kind": "numeric_tolerance",
+          "pdf_page": 27,
+          "condition": "Age 8–8.5 days earns two points. From 7.5–9 outside the full-credit range it earns one."
+        },
+        {
+          "section": "maria_and_craters",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 26,
+          "condition": "Two points for each of three maria and three craters."
+        }
+      ],
+      "rubric_reference": {
+        "age_days": 8.3,
+        "observer_hemisphere": "Southern",
+        "constellation": "Taurus"
+      },
+      "maximum_points": 32,
+      "official_section_scores": {
+        "pointing": 6,
+        "disk_and_terminator": 4,
+        "cardinal_directions": 4,
+        "maria_and_craters": 12,
+        "age_hemisphere_constellation": 6
+      },
+      "official_section_maximum_points": [
+        6,
+        4,
+        4,
+        12,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        26,
+        27
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_f5998840e4953d7f0c6e14758385b2879daa80a142270b7f523c6f02968e1ec9",
+      "source_id": "src_660dc394fbe6e89fa53ee61f57e385ac018301204132254c1ceff81cf7435a53",
+      "locator": "observation/OT2",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_code": "OT2",
+      "title": "Planet and moons animation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_O2_EN.pdf",
+      "sha256": "e97a14fe1af98b2b36d059da93cbb8bbc443a0509b904ee734178967fb9f5f37",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_O2_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "The original moving sequence is a three-day observation. The official stills show the two endpoint configurations and the cross-image label correspondence.",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "paper_maximum_points": 48,
+      "round_minutes": 25,
+      "effective_telescope_minutes": 8,
+      "full_score_depends_on_equipment_or_data": true,
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "alternate_stored_copy_sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "alternate_stored_copy_page_range": [
+        15,
+        15
+      ],
+      "official_solution_figure_pdf_pages": [
+        27,
+        28
+      ],
+      "required_original_data": [
+        "three-day moving satellite sequence"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "two_drawings_and_tracking",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 27,
+          "condition": "Award four for drawings and four for consistently tracked labels across both endpoints."
+        }
+      ],
+      "rubric_reference": {
+        "planet": "Jupiter",
+        "descending_satellite_diameter": [
+          "Ganymede",
+          "Callisto",
+          "Io",
+          "Europa"
+        ]
+      },
+      "maximum_points": 16,
+      "official_section_scores": {
+        "planet": 2,
+        "two_drawings_and_tracking": 8,
+        "size_order": 6
+      },
+      "official_section_maximum_points": [
+        2,
+        8,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        27,
+        28
+      ],
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_c3eaed56a926a54d8e3bde812174a6b494f7c221abc1136856caf7c9f0b48565",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "group/G1",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "G",
+      "paper_part": "G",
+      "problem_code": "G1",
+      "title": "First Destination: Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        17,
+        20
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Identify the first simulated destination from the full-site map and follow the original field rules. The timed choice at the communication breakdown is session guidance.",
+      "paper_maximum_points": 62,
+      "round_minutes": 180,
+      "marking_scheme_status": "printed_team_round_total_only",
+      "grading_eligible": false,
+      "grading_status": "original_team_session_required",
+      "full_score_depends_on_equipment_or_data": true,
+      "original_figure_pdf_pages": [
+        18
+      ],
+      "maximum_points": null,
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_d4baa875571d44172c5a91ac2121c4204a2a1ab25b6533ead37d5cd73fa319c5",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "group/G2",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "G",
+      "paper_part": "G",
+      "problem_code": "G2",
+      "title": "Clue on the Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy_outreach",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        21,
+        21
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Unscramble the directional instruction with the context of the school-based simulation.",
+      "paper_maximum_points": 62,
+      "round_minutes": 180,
+      "marking_scheme_status": "printed_team_round_total_only",
+      "grading_eligible": false,
+      "grading_status": "original_team_session_required",
+      "full_score_depends_on_equipment_or_data": true,
+      "independent_reference": {
+        "next_simulated_destination": "Mars",
+        "site_marker": "Roman Block notice board"
+      },
+      "maximum_points": null,
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3ccbf5a4b3edf7782f78bf0257c89c239703212e5e4594c2dfa8f04d2b7a3a55",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "group/G3",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "G",
+      "paper_part": "G",
+      "problem_code": "G3",
+      "title": "Getting the Spacecraft",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        17,
+        23
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Use the introductory photometry and orbit data to estimate a stellar distance and a planet’s orbital period. In the group competition the two results were verified at a station.",
+      "paper_maximum_points": 62,
+      "round_minutes": 180,
+      "marking_scheme_status": "printed_team_round_total_only",
+      "grading_eligible": false,
+      "grading_status": "original_team_session_required",
+      "full_score_depends_on_equipment_or_data": true,
+      "practice_prompt_scope": "problem page 22 with numerical data on page 17",
+      "independent_reference": {
+        "star_distance_light_years": 165.6392,
+        "orbital_period_days": 375.84896
+      },
+      "maximum_points": null,
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_cdfa167bca76935370e3df67409fadb1319b97e12dcbe7674254f44d9ce1e820",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "group/G4",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "G",
+      "paper_part": "G",
+      "problem_code": "G4",
+      "title": "Escaping from Planet Laligurans: Identify the logo",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy_outreach",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        24,
+        25
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Compare the four full logos and use the header as a reference for small features. A group-stage mark split is absent.",
+      "paper_maximum_points": 62,
+      "round_minutes": 180,
+      "marking_scheme_status": "printed_team_round_total_only",
+      "grading_eligible": false,
+      "grading_status": "original_team_session_required",
+      "full_score_depends_on_equipment_or_data": true,
+      "original_figure_pdf_pages": [
+        25
+      ],
+      "independent_reference": {
+        "matching_logo_number": 1
+      },
+      "maximum_points": null,
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_e29c52d8c0aa86bfc114dfa2709bd9eb8cbe4945883e828bcd8f0959377b7a95",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "group/G5",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "G",
+      "paper_part": "G",
+      "problem_code": "G5",
+      "title": "Escaping from Planet Laligurans: Crossword",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy_outreach",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        24,
+        26
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_note": "Solve the astronomical clue words using the prefilled letter grid, then read the highlighted column.",
+      "paper_maximum_points": 62,
+      "round_minutes": 180,
+      "marking_scheme_status": "printed_team_round_total_only",
+      "grading_eligible": false,
+      "grading_status": "original_team_session_required",
+      "full_score_depends_on_equipment_or_data": true,
+      "original_figure_pdf_pages": [
+        26
+      ],
+      "independent_reference": {
+        "final_clue": "SWIMMING POOL"
+      },
+      "maximum_points": null,
+      "result": "ioaajr-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

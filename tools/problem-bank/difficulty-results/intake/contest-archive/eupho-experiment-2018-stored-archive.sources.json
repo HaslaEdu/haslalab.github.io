@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_7e76a6ec3f1d88337a62e899b765353cb7b8498e1ded9c62b390db4f139bef51",
+      "source_id": "src_1c645116f2f7be9a8be74a0cd7198f89f50b15baa61fa250dfe2c8f3f43a983a",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2018,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Porous membrane",
+      "filename": "EuPhO_2018_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2018_E_EN.pdf",
+      "sha256": "4e37a97e9523ffbcb647661e0d8e10f8595d6104d63e1ad09bd49438e67c2b7b",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 20,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2018_E_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2018_S.pdf",
+      "official_solution_sha256": "c414b879943a14d940f3ccb5f529b587e55fc52540e9a83f1a8adada1c6c1ca4",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2018_S.pdf#page=1",
+      "grading_status": "apply_official_dependent_error_credit_and_graph",
+      "grading_note": "The standalone official rubric assigns 5, 6, 7 and 2 points. Part C keeps full index credit when the discrepancy follows from the prior thickness result. Estimate uncertainties only in part A, and use the separate page of porosity data.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        1,
+        2
+      ],
+      "official_section_maximum_points": [
+        5,
+        6,
+        7,
+        2
+      ],
+      "official_rubric_pdf": "https://olimpicos.net/files/eupho/EuPhO_2018_ExperimentMarkingScheme.pdf",
+      "official_rubric_access": "published_pdf_read_via_search",
+      "result": "eupho-experiment-2018-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

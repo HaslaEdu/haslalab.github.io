@@ -1,0 +1,835 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_f49020b7c9623a56b1872f8d0f0606f98c63f5a4280395834baa5a4c090efc86",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "Sundial",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "true_false",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "a": 2,
+        "b": 2,
+        "c": 2,
+        "d": 2,
+        "e": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Use the actual cardinal marks and the different dashed and solid line families in the printed gnomon diagram. The organizer awards two points per independent selection. In T01.e the wording calls the observation time true solar noon, although the published explanation uses the analemma to indicate mean solar time.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "e"
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1c8f7d302edc6c4c961d68f96480e9a416799031ab6c63e2d6f5825fabf136f4",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Galaxy Cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The given 0.01 rad is the diameter. The velocity dispersion follows from the redshift spread under the stated simplifications. The rubric accepts multiple potential-energy coefficients with a valid mass model.",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "deduction",
+          "points": 0.5,
+          "condition": "Use the incorrect virial relation with the magnitude of potential energy equal to kinetic energy.",
+          "pdf_page": 2
+        },
+        {
+          "section": "estimate",
+          "kind": "alternative_method_credit",
+          "points": 2.5,
+          "condition": "State the dynamical mass scaling directly, such as by dimensional analysis or circular orbits. This applies to the first three criteria, worth 6 points together.",
+          "pdf_page": 2
+        },
+        {
+          "section": "estimate",
+          "kind": "full_credit_range",
+          "points": 2,
+          "lower": 30000000000000.0,
+          "upper": 300000000000000.0,
+          "unit": "solar masses",
+          "condition": "Final numerical estimate criterion.",
+          "pdf_page": 2
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8778dcf6b6ea7ceefeeebd43353ff0c673977dd4bba892a700e4d1829eb1290c",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Asteroid",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        8,
+        2
+      ],
+      "official_section_scores": {
+        "a": 8,
+        "b": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Treat the radial orbit as the limit of a bound ellipse. The observed radius equals the semimajor axis. Outward travel uses the complementary time around that orbit.",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "component_credit",
+          "points": 1,
+          "condition": "Identify the limiting degenerate ellipse without correctly explaining its geometry.",
+          "pdf_page": 2
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_10c36868a5d5cb885eb2836add851f7852d2f4d5c0ea40f723918de49e809515",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "White Dwarf",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        4
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The linear pressure-gradient approximation combines with the supplied nonrelativistic degeneracy law. The carbon case sets the electron molecular weight separately from the mass.",
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f1815c6ca39427c0ebd99312dcee4636bb35b43f723cc1781b4efefc1f8b5bfa",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "CMB",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        7
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 7
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the present blackbody peak and the redshift ratio. The age calculation assumes a flat matter-only Friedmann model, for which the rubric also specifies credit for quoting the known time scaling.",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "deduction",
+          "points": 0.5,
+          "condition": "Write the scale-factor formula without calculating the specified epoch scale factor.",
+          "pdf_page": 3
+        },
+        {
+          "section": "b",
+          "kind": "alternative_method_credit",
+          "points": 3,
+          "condition": "Quote the matter-era time and scale-factor proportionality. The allocation covers the rubric second and fourth criteria only.",
+          "pdf_page": 3
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d5a619ad8f3d515a872fc27c243b5bb4a67f140add38028aa007d8fe775efdb2",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Cluster Photography",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        4,
+        13
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 4,
+        "c": 13
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        9,
+        12
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Compute plate scale and illuminated sensor area before inverting the CCD noise equation for sky counts. The rubric can accept justified neglect of dark noise.",
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "accepted_alternative",
+          "condition": "Justify omission of dark noise. Preserve the full signal-to-noise criterion and the corresponding noise-term point.",
+          "pdf_page": 4
+        },
+        {
+          "section": "c",
+          "kind": "deduction",
+          "points": 0.5,
+          "condition": "Final sky brightness outside the required range.",
+          "pdf_page": 4
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5dc33614e0277af2996d10404e2668170b1623033b09c33ea102fb27b5846ccb",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Castaway",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        7,
+        13
+      ],
+      "official_section_scores": {
+        "a": 7,
+        "b": 13
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        12,
+        15
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The phrase about days longer than nights constrains the solar declination sign. The same latitude applies to both sunrise and sunset separations and the 40-day ecliptic advance.",
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2dbb2a989e09a781a4181a228d11c819c85128feabf99dc133ca23c9425d6d93",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "Binary Hardening",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_dynamics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 25,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        6,
+        14
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 6,
+        "c": 14
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        15,
+        19
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        4,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Combine gravitational focusing, a moving-component energy transfer and the specified velocity-dependent encounter flux. The official encounter-rate derivation reuses a fixed-periapsis relation to map speed to impact parameter throughout the annulus, but the stem does not specify that source-population constraint.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "deduction",
+          "points": 2,
+          "condition": "Apply one speed to all stars when estimating the rate in the cross-section annulus.",
+          "pdf_page": 5
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e2e109e8cbb8c2e19f68a91676e0337c466c14f80538ca518e12489d58e9221e",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Physics of Accretion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 35,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        5,
+        8,
+        10,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 5,
+        "c": 8,
+        "d": 10,
+        "e": 3,
+        "f": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        19,
+        23
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Subtract the two orbit energies to obtain the thin-disk luminosity and differentiate for the ring contribution. Include both disk faces in the blackbody temperature calculation.",
+      "official_partial_credit_policies": [
+        {
+          "section": "d",
+          "kind": "deduction",
+          "points": 2,
+          "condition": "Omit the factor of two for the two faces in the emitting ring area.",
+          "pdf_page": 6
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_51c664ba3b2be2be76069ad5ef307d9f78df5f16f23cdb48f323ca9b933f4936",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "Greatest Eclipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        9,
+        11
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 75,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        3,
+        4,
+        15,
+        10,
+        3,
+        4,
+        14,
+        10,
+        6,
+        3
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 3,
+        "c": 4,
+        "d": 15,
+        "e": 10,
+        "f": 3,
+        "g": 4,
+        "h": 14,
+        "i": 10,
+        "j": 6,
+        "k": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        23,
+        31
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        6,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the line through the Moon along the solar direction to intersect the spherical Earth. Then use the lunar and Earth-rotation velocities in the same tangent frame to estimate totality duration.",
+      "official_partial_credit_policies": [
+        {
+          "section": "e",
+          "kind": "accepted_alternative",
+          "condition": "Approximate beta as a right angle while consistently modifying and computing the related acute angles.",
+          "pdf_page": 6
+        },
+        {
+          "section": "g",
+          "kind": "deduction",
+          "points": 1,
+          "condition": "Assume a circular lunar orbit in the speed calculation.",
+          "pdf_page": 7
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_11eec0fe7b55069d373bf26ac35ed1510e2b6e9a008efd2b6980acd55dd03509",
+      "source_id": "src_1240435697823799c8c9a1ffed141721a63d04ebc1562f56801c9946a09f1dc3",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Ground Tracks",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_T_EN.pdf",
+      "sha256": "06803efbf7eced2048eb7a0138ac716070b1b1d2f7056d7e0ef27258129d95bc",
+      "pages": 13,
+      "page_range": [
+        11,
+        13
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%202024%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 75,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        8,
+        2,
+        1,
+        11,
+        4,
+        12,
+        10,
+        18,
+        6
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 8,
+        "c": 2,
+        "d": 1,
+        "e": 11,
+        "f": 4,
+        "g": 12,
+        "h": 10,
+        "i": 18,
+        "j": 6
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_TS.pdf",
+      "official_solution_sha256": "ed259997ac5fe9dd658b66e129693ef9d972c2e6da13e5bc843faa09561ad47d",
+      "official_solution_page_range": [
+        31,
+        40
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Solutions%202024%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_TM.pdf",
+      "official_marking_scheme_sha256": "a7124769241464874babb3895012c970b9ee8f5d117df436ea2a2eff87045c59",
+      "official_marking_scheme_page_range": [
+        7,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Theory%20Marking%20Scheme%202024%20IOAA.pdf",
+      "official_general_grading_rules_page": 1,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Read inclination and period from the correct ground track before combining elapsed orbital phase with local time. In the second orbit, the symmetric-lobe limit at apogee is the solution reference for T11.j.",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "deduction",
+          "points": 1,
+          "condition": "Give a negative nodal precession rate.",
+          "pdf_page": 7
+        },
+        {
+          "section": "e",
+          "kind": "deduction",
+          "points": 1.5,
+          "condition": "Omit the longitude correction for local time.",
+          "pdf_page": 8
+        },
+        {
+          "section": "h",
+          "kind": "deduction",
+          "points": 1,
+          "condition": "Use a positive signed longitude difference with the correct magnitude.",
+          "pdf_page": 8
+        }
+      ],
+      "result": "ioaa-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "ap-physics-c-mechanics-2024-frq-set-1-q1",
+      "competition": "ap-physics-c",
+      "source_id": "src_e18adcf021a094793ef26bef94b5e05018b6f37b0373fe28840b741820f64050",
+      "scope": "mechanics",
+      "year": 2024,
+      "paper_part": "frq-set-1",
+      "number": 1,
+      "part": "Q1",
+      "form_set": 1,
+      "locator": "frq-set-1/Q1",
+      "title": "Spring release, friction, inelastic impact and pendulum frequency",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-1.pdf",
+      "page_range": [
+        5,
+        8
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-1.pdf",
+      "official_solution_page_range": [
+        2,
+        6
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        6,
+        7,
+        2
+      ],
+      "grading_note": "Apply energy with friction before momentum conservation at impact. The graph ends at the collision and its scoring treats that endpoint as the pre-impact limit. The pendulum comparison uses the stated small angle.",
+      "grading_status": "use_preimpact_graph_endpoint_and_distinct_conservation_laws",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2024-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics-2024-frq-set-1-q2",
+      "competition": "ap-physics-c",
+      "source_id": "src_e18adcf021a094793ef26bef94b5e05018b6f37b0373fe28840b741820f64050",
+      "scope": "mechanics",
+      "year": 2024,
+      "paper_part": "frq-set-1",
+      "number": 2,
+      "part": "Q2",
+      "form_set": 1,
+      "locator": "frq-set-1/Q2",
+      "title": "Quadratic drag, terminal-speed graph and cylinder experiment",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-1.pdf",
+      "page_range": [
+        9,
+        12
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-1.pdf",
+      "official_solution_page_range": [
+        7,
+        10
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        3,
+        3,
+        2,
+        4,
+        3
+      ],
+      "grading_note": "The graph models a finite-time visual plateau. For the exact stated drag equation a drop from rest approaches terminal speed asymptotically. The equal-maximum comparison uses the terminal-plateau idealization rather than a fixed short descent.",
+      "grading_status": "specify_terminal_speed_idealization",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2024-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "unclear"
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics-2024-frq-set-1-q3",
+      "competition": "ap-physics-c",
+      "source_id": "src_e18adcf021a094793ef26bef94b5e05018b6f37b0373fe28840b741820f64050",
+      "scope": "mechanics",
+      "year": 2024,
+      "paper_part": "frq-set-1",
+      "number": 3,
+      "part": "Q3",
+      "form_set": 1,
+      "locator": "frq-set-1/Q3",
+      "title": "Torques on a pivoted rod and inertia from a variable linear density",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-1.pdf",
+      "page_range": [
+        13,
+        15
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-1.pdf",
+      "official_solution_page_range": [
+        11,
+        14
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        3,
+        4,
+        2,
+        6
+      ],
+      "grading_note": "Label complete forces and use their correct application points. The tension comparison assumes the depicted new string has a larger torque arm, which does not follow for an arbitrary higher attachment. The density integrals carry separate mass and inertia units.",
+      "grading_status": "check_depicted_torque_arm_and_mass_moment_integral",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2024-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

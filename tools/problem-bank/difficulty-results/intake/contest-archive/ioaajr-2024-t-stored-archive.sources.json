@@ -1,0 +1,807 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c429840291da8dc11438794834abe617500a952ed1417dec47506b36bc69f7f0",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T1",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Telescope limiting distance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "vacuum": 5,
+        "with_extinction": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        10
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Convert the telescope’s area gain to a limiting magnitude, then solve the distance-modulus equation with linear interstellar extinction included on the apparent-magnitude side.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "telescope_limiting_magnitude": 16.77451,
+        "distance_without_extinction_kpc": 28.50375,
+        "distance_with_extinction_kpc": 18.58169
+      },
+      "rubric_reference": {
+        "rounded_distance_without_extinction_kpc": 29,
+        "distance_with_extinction_kpc": 18.73
+      },
+      "accepted_alternatives": [
+        "Fixed-point iteration",
+        "Numerical root solver",
+        "Lambert W expression"
+      ],
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_163b6f4ffce007e87b2d051acc16aa4686f88b4c36e647330184af943d251fc9",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T2",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Orbital energy and apsidal speeds",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "turning_point_radii": 2,
+        "conserved_energy": 2,
+        "angular_momentum": 1,
+        "velocity_elimination": 3,
+        "energy_substitution": 3,
+        "energy_result": 2,
+        "speed_ratio": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Combine conservation of energy and angular momentum at the apsides, eliminate a speed and simplify the energy. The answer sheet requests perihelion speed divided by aphelion speed. The solution prints its reciprocal.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "speed_ratio"
+      ],
+      "independent_reference": {
+        "energy": "-GMm/(2a)",
+        "perihelion_to_aphelion_speed": "(1+e)/(1-e)"
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1f2040e67f6e50b19e6a3ac7ef21959e24ab677182c17f0150f300bee1a83098",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T3",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Time in Kathmandu and Ranchi",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "longitude": 7,
+        "kathmandu_local_time": 4,
+        "ranchi_times": 4
+      },
+      "official_section_maximum_points": [
+        7,
+        4,
+        4
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Convert the standard meridian from the UTC offset. A fixed-latitude arc has radius R cos(latitude), so its longitude difference divides by cosine. The two civil clocks differ by 15 minutes at the same meridian crossing.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "longitude",
+        "kathmandu_local_time",
+        "ranchi_times"
+      ],
+      "independent_reference": {
+        "kathmandu_longitude_east_degrees": 85.18449,
+        "kathmandu_local_mean_solar_time": "20:30:44",
+        "ranchi_local_time_ahead_of_watch_seconds": 644.28,
+        "ranchi_watch_time": "20:20:00"
+      },
+      "rubric_reference": {
+        "printed_kathmandu_longitude_east_degrees": 85.415,
+        "printed_ranchi_watch_time": "20:16:40"
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ad4cbaab78d8aa9c7c20cff6bf85869d9d6a842ebb305a588fe1ecb156211082",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T4",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Cepheid period and distance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "period_luminosity_relation": 7,
+        "distance_estimate": 8
+      },
+      "official_section_maximum_points": [
+        7,
+        8
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Read the 20-day light-curve period and convert average flux to magnitude. The worked solution averages two extremes in flux. Integrating a complete digitized cycle is a valid reduction of the provided asymmetric curve and yields a different estimate.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "manual_grading_sections": [
+        "distance_estimate"
+      ],
+      "independent_reference": {
+        "period_days": 20,
+        "absolute_magnitude": -9.63144,
+        "two_extrema_flux_magnitude": 22.74826,
+        "two_extrema_distance_mpc": 29.91849,
+        "digitized_cycle_flux_magnitude_approx": 23.352,
+        "digitized_cycle_distance_mpc_approx": 39.5
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_73034e7f0cca192d83aa25bf3fe58d8a78a9861d5178c97c3b474ce79b882f9b",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T5",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Geostationary satellite altitude",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "circular_orbital_radius": 5,
+        "horizon_geometry": 5,
+        "altitude_solution": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use the sidereal rotation period and topocentric line of sight. The key reads “prime meridian” as the observer’s local meridian. The literal Greenwich meridian would yield a negative altitude.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "altitude_solution"
+      ],
+      "independent_reference": {
+        "geo_radius_km": 42163.11183,
+        "local_meridian_altitude_degrees": 57.63857,
+        "greenwich_meridian_altitude_degrees_using_problem3_longitude": -4.41266
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5bdf84e14ba1142a03e41ac76c938eb3f37ede911b7b7cf6c1e96d4290540ac9",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T6",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "Dashain and the Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "dashain_2023": 10,
+        "full_moon_2025": 5
+      },
+      "official_section_maximum_points": [
+        10,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Propagate the mean synodic period over twelve cycles in each direction, taking account of the 2024 leap day. For the 2025 full moon continue from ten days of age to half a synodic period.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "estimated_dashain_2023": "2023-10-24 02:11",
+        "estimated_dashain_2025": "2025-10-01 19:49",
+        "estimated_full_moon_2025": "2025-10-06 14:11"
+      },
+      "rubric_reference": {
+        "estimated_full_moon_2025_date": "2025-10-06"
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_869e70d9131e2a61454fdadec593c423d1a74c0b29f9a795929e056399d7e56b",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T7",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "The Cosmic Horseshoe",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "observed_wavelength": 2,
+        "corrected_magnitude": 2,
+        "flux_densities": 4,
+        "apparent_surface_brightness": 4,
+        "disk_radius": 3
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        4,
+        4,
+        3
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Apply redshift, undo the flux amplification in the AB system, divide flux by apparent angular area and undo the area magnification before recovering a physical radius.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "h_alpha_observed_nm": 2217.6377,
+        "corrected_ab_magnitude": 24.1928,
+        "observed_jy": 2.291006e-05,
+        "corrected_jy": 7.636687e-07,
+        "surface_brightness_mag_per_square_arcsec": 23.28486,
+        "disk_radius_kpc": 2.97116
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_15d0b104d48715f080fb908b33ddae6a82edbb8387f665b5ddde7e2a6b73f9fb",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T8",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Rise and separation of Sagarmatha",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "rise_time": 9,
+        "angular_separation": 6
+      },
+      "official_section_maximum_points": [
+        9,
+        6
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Compute the rising hour angle and the required local sidereal time, then relate sidereal time to the date and the local solar clock. The official solution subtracts the rising hour angle from civil noon as if this star transited at noon on October 6.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "rise_time"
+      ],
+      "independent_reference": {
+        "absolute_rising_hour_angle_hours": 5.83298,
+        "rising_lst_hours": 5.76479,
+        "estimated_local_mean_solar_clock": "04:45",
+        "estimated_local_apparent_solar_clock": "04:57",
+        "estimated_nepal_civil_clock_using_problem3_longitude": "04:50",
+        "spherical_separation_degrees": 4.9213
+      },
+      "rubric_reference": {
+        "printed_rise_time": "06:10",
+        "acceptable_separation_rounded_degrees": 4.9
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6166e43b6ec353b139a0a7a665117e2fd4a6baa37d0847afb7b83f31a539791b",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T9",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T9",
+      "title": "Free fall in a uniform gas sphere",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitation",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "return_time": 5,
+        "escape_speed_from_center": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        10
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Differentiate the given potential to obtain the linear field and identify the full return period. The escape energy includes the potential depth from the center all the way to infinity.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "return_period": "sqrt(3*pi/(G*rho))",
+        "central_escape_speed": "2*R*sqrt(pi*G*rho)"
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ae036e4ae7ae0212960db13da4cf7d403dd6beebd1b91028e83379c3088a8f11",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T10",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "Spectroscopic binary mass functions",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        8,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        11,
+        12
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "two_mass_functions": 10,
+        "minimum_masses": 5
+      },
+      "official_section_maximum_points": [
+        10,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Read both velocity semiamplitudes and the period from the original graph. Combine the two binary mass functions and distinguish projected masses from inclination-independent exact masses.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        9
+      ],
+      "independent_reference": {
+        "period_days": 40,
+        "velocity_semiamplitudes_km_per_s": [
+          75,
+          50
+        ],
+        "mass_functions_solar": [
+          1.74894,
+          0.5182
+        ],
+        "minimum_masses_solar": [
+          3.23878,
+          4.85817
+        ]
+      },
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_61b9b12c40e02bc1bfd8406930c68f99845b00a3eda9a5034887e5be0b13e9ed",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T11",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Critical density and a solar-size sphere",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        12,
+        13
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "analytic_critical_density": 6,
+        "si_density": 4,
+        "tennis_ball_count": 5
+      },
+      "official_section_maximum_points": [
+        6,
+        4,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Combine the Hubble law with zero total mechanical energy in a uniform Newtonian sphere. Convert the Hubble parameter to inverse seconds and multiply the density by the specified volume.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "critical_density_kg_per_m3": 9.202364e-27,
+        "expected_ball_count": 89.43581
+      },
+      "accepted_whole_number_counts": [
+        89,
+        90
+      ],
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_27493332f2004550b589b032fe8d4c065c5acf6cd88c045723e5b1a1d4ed465d",
+      "source_id": "src_7bc5d18771ccf5654719383bdfc4ce6980f949f1621ae20169d081b8f9fe829d",
+      "locator": "theory/T12",
+      "competition": "ioaajr",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "Thermal dust cloud and angular resolution",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAAJr_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "sha256": "cf8555ea670183472afc59082c5fbc5e27a32a16b52dc82646b9f8b986877343",
+      "pages": 26,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2024_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2024_TS.pdf",
+      "official_solution_sha256": "0bc55f3bcf93d3922ab00b1dc5619b1f32a60987fd836e9cd8848b710be3366a",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "rest_wavelength": 3,
+        "physical_radius": 4,
+        "angular_size": 5,
+        "telescope_aperture": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        4,
+        5,
+        3
+      ],
+      "original_constants_page_range": [
+        2,
+        4
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use Wien’s law, Stefan–Boltzmann emission and low-redshift distance. The official Rayleigh calculation treats angular size as the angular radius and redshifts the peak wavelength before evaluating the aperture.",
+      "grading_status": "source_verified",
+      "manual_grading_sections": [
+        "angular_size",
+        "telescope_aperture"
+      ],
+      "independent_reference": {
+        "rest_peak_um": 57.96,
+        "physical_radius_pc": 120.14345,
+        "angular_radius_arcsec": 0.57862,
+        "minimum_diameter_using_angular_radius_m": 25.4591,
+        "minimum_diameter_using_angular_diameter_m": 12.72955
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "telescope_aperture",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 13,
+          "condition": "The correct Rayleigh formula with the rest wavelength earns one of three points. Full credit requires the observed wavelength."
+        }
+      ],
+      "result": "ioaajr-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

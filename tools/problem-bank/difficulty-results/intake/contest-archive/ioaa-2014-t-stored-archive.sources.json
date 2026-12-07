@@ -1,0 +1,1012 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_50a8327526e1de500ad685f7d1ae02c51f0e7976bd5999643b3af5e397eb79ce",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/1",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Earth–Sun L3 distance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 2,
+        "criterion_4": 2,
+        "criterion_5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Keep both the primary’s barycentric displacement and the total-mass rotation rate to first order. The sign in the original diagram is consistent with the full calculation, but the published displacement neglects terms of the same order.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_3",
+        "criterion_4",
+        "criterion_5"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_3",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "Retain both masses in the angular speed and measure centripetal distance from the barycenter."
+        },
+        {
+          "section": "criterion_5",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "Accept a distance offset about 262 km toward the Sun from a consistent first-order or numerical solution."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c41da224e50f0ba93bade109b0839e7597cbbadc38952e4752328e8992314f8a",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/2",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Earth orbit after instantaneous solar mass loss",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "criterion_1": 5,
+        "criterion_2": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Immediately after the change, Earth has the same position and velocity. Post-change energy distinguishes the bound aphelion case and the hyperbolic perihelion case.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_2",
+          "kind": "accepted_alternative",
+          "pdf_page": 6,
+          "condition": "Accept positive specific energy and a hyperbolic trajectory, with no period, for mass loss at perihelion."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9547bd5812a94508273f3934071ec2fafb7a8ac3d97164866047f0d0218bbf78",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/3",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Energy extrema in neutral pion decay",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "special_relativity",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        5,
+        4,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 5,
+        "criterion_2": 4,
+        "criterion_3": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        7,
+        8
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use both conservation laws or a photon Doppler transformation to find the two collinear endpoint energies.",
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_6889d55427d5f3bd32e2d9219a20a8c2024d7755ff2719c800e0fab359189721",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/4",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Astronaut return under a water-vapor model",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "kinetic_theory",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 3,
+        "criterion_2": 4,
+        "criterion_3": 2,
+        "criterion_4": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        9,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The published estimate assumes a six-direction molecular model, a fixed vapor temperature, and a pressure-halving boundary model. The stem does not specify the gas-flow or sublimation model well enough to assign a unique numerical verdict.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_2",
+        "criterion_3",
+        "criterion_4"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_2",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 10,
+          "condition": "The assumed outlet pressure is model-dependent. Grade a stated, physically motivated gas-flow and sublimation model manually."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_60517383aa8e0796ccd5fb3b049a40bd6322c92852f5cc0d859de75944f9bc39",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/5",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Main-sequence lifetime from an observed relation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        11,
+        11
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 1,
+        "criterion_2": 1,
+        "criterion_3": 1,
+        "criterion_4": 1,
+        "criterion_5": 1,
+        "criterion_6": 1,
+        "criterion_7": 1,
+        "criterion_8": 1,
+        "criterion_9": 1,
+        "criterion_10": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        11,
+        13
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Read the log-luminosity versus log-mass slope and divide the usable rest-mass energy by luminosity. Normalize the result to the Sun under the stated constant luminosity approximation.",
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_645db49c930796e248053cb2b6ff0fc01363637dac68785b17f82ebd678435c3",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/6",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 6,
+      "problem_code": "S6",
+      "title": "Two-color Rayleigh–Jeans relation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_radiation",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        13,
+        13
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 3,
+        "criterion_2": 3,
+        "criterion_3": 1,
+        "criterion_4": 1,
+        "criterion_5": 1,
+        "criterion_6": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        14,
+        15
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        14,
+        15
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "For spectral density per wavelength, the Rayleigh–Jeans ratio depends on the inverse fourth power of wavelength. A ratio alone loses its temperature dependence in this limit.",
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_af2fd5ca7fafbd9f1af52a728605da0058e11edd1180f5c1dc633be39f2f43f2",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/7",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 7,
+      "problem_code": "S7",
+      "title": "Apparent magnitude from radiation pressure",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "photometry",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        15,
+        15
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 2,
+        "criterion_4": 2,
+        "criterion_5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        15,
+        15
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        15,
+        15
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The relation in the key converts the pressure ratio to a bolometric magnitude difference. Visual magnitudes additionally require matching bolometric corrections or pressure measured in the visual passband.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_5"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_5",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 15,
+          "condition": "The visual magnitude is underdetermined without the spectral correction unless pressure refers to the visual passband."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_b94be3aa327e879180efc996438828457dde9d2af291f2b955f601812dd9ddc5",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/8",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 8,
+      "problem_code": "S8",
+      "title": "Apparent size of the Sun from a spacecraft",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_radiation",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        16,
+        16
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 1,
+        "criterion_2": 1,
+        "criterion_3": 1,
+        "criterion_4": 1,
+        "criterion_5": 1,
+        "criterion_6": 1,
+        "criterion_7": 1,
+        "criterion_8": 1,
+        "criterion_9": 1,
+        "criterion_10": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        16,
+        17
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Balance intercepted radiation over the projected disk and thermal emission over the entire spherical surface. Use the resulting distance for angular diameter and the inverse-square brightness ratio.",
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_62f165f417c64639f88bdad9cbee3e496bd036bd1fb9f08a467c84c6fa0743cd",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/9",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 9,
+      "problem_code": "S9",
+      "title": "Vega images formed by a partial mirror",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        17,
+        17
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 8,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 2,
+        "criterion_4": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        17,
+        19
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        17,
+        19
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "eight_visible_rubric_points",
+      "grading_status": "source_verified",
+      "grading_note": "The pupil is partitioned into two circular segments by reflection. Convert their area ratio to a magnitude difference under the ideal mirror assumption. The rubric has four visible two-point criteria.",
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8daae300465ddf7a12f33454b1ba0f2f6b2898ec7c2510866b1b4269ed2c99e5",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/10",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 10,
+      "problem_code": "S10",
+      "title": "Separation of two variable stars on the sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        19,
+        19
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        6,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 6,
+        "criterion_2": 2,
+        "criterion_3": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        19,
+        21
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        19,
+        21
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the great-circle angular separation or the small-angle metric with cosine of Galactic latitude multiplying the longitude offset. The key interchanges coordinate symbols in one displayed formula.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_2",
+          "kind": "accepted_alternative",
+          "pdf_page": 20,
+          "condition": "An exact spherical result or a consistent tangent-plane estimate is valid. The longitude increment carries the cosine of latitude."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5ad895618d4e3d42539f48192c576f490d804c57f0682c05eb38a124d09062b2",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/11",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 11,
+      "problem_code": "S11",
+      "title": "Full and first-quarter lunar magnitudes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "photometry",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        21,
+        21
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        6,
+        4
+      ],
+      "official_section_scores": {
+        "criterion_1": 6,
+        "criterion_2": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        21,
+        23
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        21,
+        23
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Apply inverse-square dilution and the supplied phase function. The published quarter-phase numerical substitution is inconsistent with both the stated distances and the stated phase factor.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_2"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_2",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 23,
+          "condition": "Using the printed phase law and distances, the first-quarter magnitude is about −11.0."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_426b4d6898d05e579a8532934eca02fc0d0ba3b38e644a1c60040ff7840c1af3",
+      "source_id": "src_ac0b60909e36328c533ab18dee475623be9247930fd20df6a4766af62ac40396",
+      "locator": "theory/S/12",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 12,
+      "problem_code": "S12",
+      "title": "Cepheid period–luminosity scaling",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2014_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "pages": 24,
+      "page_range": [
+        23,
+        23
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10.0,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        1,
+        1.5,
+        1.5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 1,
+        "criterion_2": 1.5,
+        "criterion_3": 1.5,
+        "criterion_4": 1,
+        "criterion_5": 1,
+        "criterion_6": 1,
+        "criterion_7": 1,
+        "criterion_8": 1,
+        "criterion_9": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_solution_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_solution_page_range": [
+        23,
+        24
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T1_EN.pdf",
+      "official_marking_scheme_sha256": "925e0a568efbaa75ad0fc836c3a06e29bf31a7c0f0af954aa45decc3b0aa6367",
+      "official_marking_scheme_page_range": [
+        23,
+        24
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Short_Problem_problemAndSolution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The period determines the mean-radius scaling. Use Stefan–Boltzmann luminosity and magnitude zero points. The derived luminosity normalization uses mass to the power two thirds, despite a reversed exponent in the key’s expression for its constant.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_8"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_8",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 24,
+          "condition": "The zero-point constant uses mass to the power two thirds as derived from the radius squared."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b0335fd4b5ca31880ff0456440d51d3a63d6923e58144ec18fe768830e624c6d",
+      "source_id": "src_b28da87d4f362f9113e30d353dcaee023c91d42171534946b4b8aa9f6158a3a2",
+      "locator": "theory/L/1",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Sunset, shadows and circumpolarity at altitude",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2014_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T2_EN.pdf",
+      "sha256": "43d4624e7e792df45d487752cac8ba056a579a82f3bafdb791fd69623d636cfe",
+      "pages": 3,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Long_Problem_problem_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        10,
+        10,
+        10,
+        10,
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "A1": 10,
+        "A2": 10,
+        "B1": 10,
+        "B2": 10,
+        "C1": 5,
+        "C2": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T2S.pdf",
+      "official_solution_sha256": "05fbd8543b08070cbe390440ca318dda68c2a46a69aab86bb4be93e19c1ef15c",
+      "official_solution_page_range": [
+        1,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Long_Problem_solution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T2S.pdf",
+      "official_marking_scheme_sha256": "05fbd8543b08070cbe390440ca318dda68c2a46a69aab86bb4be93e19c1ef15c",
+      "official_marking_scheme_page_range": [
+        1,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Long_Problem_solution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Combine solar angular diameter and altitude-rate geometry with horizon depression, local-noon shadow geometry, and refraction at lower culmination. The key treats the day after the equinox with equinox declination and uses an approximate sunset rate.",
+      "official_marking_scheme_folios": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        null
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "A2",
+          "kind": "accepted_alternative",
+          "pdf_page": 8,
+          "condition": "The hour-angle relation with each depressed horizon can replace the approximate sunset duration formula."
+        },
+        {
+          "section": "B1",
+          "kind": "accepted_alternative",
+          "pdf_page": 8,
+          "condition": "Accept the stated equinox approximation or a consistent solar-declination correction for the following day."
+        },
+        {
+          "section": "B2",
+          "kind": "accepted_alternative",
+          "pdf_page": 9,
+          "condition": "A consistent solar-declination correction also applies to the arm shadow geometry."
+        }
+      ],
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fd0b018ecc423b5f97b47c83476e3897f4ca17798c915ec101e6875c4d308bc3",
+      "source_id": "src_b28da87d4f362f9113e30d353dcaee023c91d42171534946b4b8aa9f6158a3a2",
+      "locator": "theory/L/2",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Long problem 2",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "archive_reference",
+      "filename": "IOAA_2014_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_T2_EN.pdf",
+      "sha256": "43d4624e7e792df45d487752cac8ba056a579a82f3bafdb791fd69623d636cfe",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Long_Problem_problem_2014_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "points_basis": "visible_issuer_marking_criteria",
+      "official_section_maximum_points": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "official_section_scores": {
+        "a": 8,
+        "b": 8,
+        "c": 8,
+        "d": 8,
+        "e": 8,
+        "f": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_T2S.pdf",
+      "official_solution_sha256": "05fbd8543b08070cbe390440ca318dda68c2a46a69aab86bb4be93e19c1ef15c",
+      "official_solution_page_range": [
+        11,
+        18
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Long_Problem_solution_2014_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_T2S.pdf",
+      "official_marking_scheme_sha256": "05fbd8543b08070cbe390440ca318dda68c2a46a69aab86bb4be93e19c1ef15c",
+      "official_marking_scheme_page_range": [
+        11,
+        18
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/8th%20IOAA%202014/Long_Problem_solution_2014_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "archival_reference_only",
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "grading_eligible": false,
+      "result": "ioaa-2014-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_31b4340b50acd27c2d20f63c2ee928109d6fb387cd3b42217c0c0c0a88424b34",
+      "source_id": "src_fc24a35e88659c7f93b7f227c3cc270e48b6dd6a63d80f35cdadf438e9f591bb",
+      "locator": "practical/P7",
+      "competition": "iao",
+      "year": 2014,
+      "part": "P7",
+      "paper_part": "P7",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Measuring Jovian atmospheric cloud spreading",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "image_analysis",
+      "filename": "IAO_2014_P_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_P_EN.pdf",
+      "sha256": "89f190f48301885058018bf8ccea7fb66f2d2e8e6055e688bb3457034f18da53",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_P_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Measure longitudinal cloud extent in the first three dated panels, calibrate projected dimensions with Jupiter and its location on the disk, and fit physical length versus elapsed time.",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "matching_registered_variants": [
+        {
+          "filename": "IAO_2014_P_A_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_A_EN.pdf",
+          "sha256": "fb3c3e261b043f43c0694498a037f59cdf0a270754a78b4f17c7767287daefac"
+        },
+        {
+          "filename": "IAO_2014_P_B_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_B_EN.pdf",
+          "sha256": "03f744280711c5f8d172d6beed7923cb0e75bdd5040c2a9d13855db83eca8f01"
+        },
+        {
+          "filename": "IAO_2014_P_KO.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_KO.pdf",
+          "sha256": "99ae42e4f5bc56c12b65d297a07e99a427a009a9e626c58ba835cb8222376f98"
+        }
+      ],
+      "independent_reference": {
+        "dates_of_required_images": [
+          "2009-07-23",
+          "2009-08-03",
+          "2009-08-08"
+        ],
+        "equatorial_diameter_km": 143842
+      },
+      "manual_grading_note": "The prompt explicitly calls for the top three panels. The September and November images are not substitute endpoints. State the foreshortening and diffuse-boundary measurement convention.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5c3cef6873cf855e1f13f3cc5daadc60e4bb3f2a4a1c322abdf0ded79c948516",
+      "source_id": "src_da218ff41a6901523095af5c149387c454e12602b43c389968e9a6ecbc49d0e9",
+      "locator": "practical/P8α",
+      "competition": "iao",
+      "year": 2014,
+      "part": "P8α",
+      "paper_part": "P8α",
+      "problem_number": 8,
+      "problem_code": "P8α",
+      "title": "Comet rotation and an image-based light curve",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "image_analysis",
+      "filename": "IAO_2014_P_A_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_P_A_EN.pdf",
+      "sha256": "fb3c3e261b043f43c0694498a037f59cdf0a270754a78b4f17c7767287daefac",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_P_A_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Read the supplied 40-minute rotation series, fit angular advance versus time for the full rotation period and estimate a brightness curve using the visible illuminated shape under explicit scattering assumptions.",
+      "original_figure_pdf_pages": [
+        3,
+        4,
+        5
+      ],
+      "matching_registered_variants": [
+        {
+          "filename": "IAO_2014_P_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_EN.pdf",
+          "sha256": "89f190f48301885058018bf8ccea7fb66f2d2e8e6055e688bb3457034f18da53"
+        },
+        {
+          "filename": "IAO_2014_P_A_KO.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_A_KO.pdf",
+          "sha256": "f1aeadfe0068205a5ac639099bd6b8111a6d7c6c98c486503efac8f3912d25ec"
+        }
+      ],
+      "independent_reference": {
+        "rough_period_hours_from_19_3_degrees_per_40_min": 12.43523316
+      },
+      "manual_grading_note": "A double-lobed shape can produce two brightness peaks per full rotation. Uniform albedo alone does not eliminate illumination-angle effects, so a projected-area light curve needs a stated model.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_34714f484e2f11675959680007ee3caee849ff67226efc1576c3ee8852c88894",
+      "source_id": "src_d3fd5f627a8a8bfff6823e1e2e3de195518a120326dd055e10c4d9f58ff7aa24",
+      "locator": "practical/P8β",
+      "competition": "iao",
+      "year": 2014,
+      "part": "P8β",
+      "paper_part": "P8β",
+      "problem_number": 8,
+      "problem_code": "P8β",
+      "title": "Eclipsing variable timing and component properties",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "time_series_analysis",
+      "filename": "IAO_2014_P_B_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_P_B_EN.pdf",
+      "sha256": "03f744280711c5f8d172d6beed7923cb0e75bdd5040c2a9d13855db83eca8f01",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_P_B_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Plot the tabulated brightness, identify primary and secondary minima, convert local civil times to Julian dates using the supplied October reference, then fit an explicitly simplified two-star eclipse model.",
+      "original_data_table_pdf_pages": [
+        2
+      ],
+      "matching_registered_variants": [
+        {
+          "filename": "IAO_2014_P_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_EN.pdf",
+          "sha256": "89f190f48301885058018bf8ccea7fb66f2d2e8e6055e688bb3457034f18da53"
+        },
+        {
+          "filename": "IAO_2014_P_B_KO.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2014_P_B_KO.pdf",
+          "sha256": "226774943009a5774422504970c20108281e363f6024a6c8d30d82ab373d4b0c"
+        }
+      ],
+      "manual_grading_note": "The original data contain unequal outside-eclipse levels and intrinsic variability. Radius and temperature ratios require assumptions about totality, surface brightness and reference baseline. Report ranges or a stated fit rather than a unique exact spectral class.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1990dee6a44cbc6258fffd539e003d08323269b30a0ea7c860281cef7408e5b0",
+      "source_id": "src_8f3f1c12cee10a0c928fce54a02485a32f02863bf7d6252d0ba17f12afd87a19",
+      "locator": "observation/O9",
+      "competition": "iao",
+      "year": 2014,
+      "part": "O9–O13",
+      "paper_part": "O9–O13",
+      "problem_number": 9,
+      "problem_code": "O9",
+      "title": "Visual colors of five bright stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2014_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "sha256": "ce19d3a28a067cc6bb06d50557bf2c4a9970911e218a19c432eba23f87b48f65",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Identify and visually classify Polaris, Alpheratz, Hamal, Deneb and Aldebaran in the actual sky. The requested coarse color bins do not define unique spectral-temperature boundaries.",
+      "independent_reference": {
+        "target_stars": [
+          "alpha UMi",
+          "alpha And",
+          "alpha Ari",
+          "alpha Cyg",
+          "alpha Tau"
+        ]
+      },
+      "problem_code_override": "O9",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 20,
+      "grading_limitation": "Observer color perception, atmospheric effects and the actual sky are not reproduced by this PDF.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_428e5952418b49846e897611eb3659ff4c09e26c1d62cc9806d09bbaca5e7640",
+      "source_id": "src_8f3f1c12cee10a0c928fce54a02485a32f02863bf7d6252d0ba17f12afd87a19",
+      "locator": "observation/O10",
+      "competition": "iao",
+      "year": 2014,
+      "part": "O9–O13",
+      "paper_part": "O9–O13",
+      "problem_number": 10,
+      "problem_code": "O10",
+      "title": "Angular distance from Cassiopeia to the pole",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2014_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "sha256": "ce19d3a28a067cc6bb06d50557bf2c4a9970911e218a19c432eba23f87b48f65",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Locate alpha Cassiopeiae and the north celestial pole, then estimate their angular separation. A catalogue comparison uses 90 degrees minus declination.",
+      "independent_reference": {
+        "relation": "distance_to_north_pole = 90 degrees - declination"
+      },
+      "problem_code_override": "O10",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 20,
+      "grading_limitation": "The original on-sky estimation environment and official angular tolerance are absent.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a06d1793d7a6b8d49ebdaabc3abc6a6be099d22b746a871e6eb0e93edd9aae93",
+      "source_id": "src_8f3f1c12cee10a0c928fce54a02485a32f02863bf7d6252d0ba17f12afd87a19",
+      "locator": "observation/O11",
+      "competition": "iao",
+      "year": 2014,
+      "part": "O9–O13",
+      "paper_part": "O9–O13",
+      "problem_number": 11,
+      "problem_code": "O11",
+      "title": "Vernal and autumnal points in the local sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2014_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "sha256": "ce19d3a28a067cc6bb06d50557bf2c4a9970911e218a19c432eba23f87b48f65",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Point out both ecliptic–equator intersections in the observed sky and identify their current constellations. Use precession-aware constellation boundaries for the 2014 exam.",
+      "independent_reference": {
+        "2014_constellation_reference": [
+          "Pisces",
+          "Virgo"
+        ]
+      },
+      "problem_code_override": "O11",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 20,
+      "grading_limitation": "Actual observing time and sky orientation are required for pointing; the constellation-only portion can be used separately.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_8ea6c10d5b62a25f7ce1e6606002382aee9d9f566c655ae1cb3e9253d89e3eef",
+      "source_id": "src_8f3f1c12cee10a0c928fce54a02485a32f02863bf7d6252d0ba17f12afd87a19",
+      "locator": "observation/O12",
+      "competition": "iao",
+      "year": 2014,
+      "part": "O9–O13",
+      "paper_part": "O9–O13",
+      "problem_number": 12,
+      "problem_code": "O12",
+      "title": "Pointing to and classifying the Pleiades",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2014_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "sha256": "ce19d3a28a067cc6bb06d50557bf2c4a9970911e218a19c432eba23f87b48f65",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Locate M45 with the telescope and present it to the examiner, then classify it among the supplied cluster and nebula categories.",
+      "independent_reference": {
+        "classification": "open cluster"
+      },
+      "problem_code_override": "O12",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 20,
+      "grading_limitation": "Remembering the class does not demonstrate the required telescope-pointing skill.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_363b20c1f78e7cc1798f4fd0586423915b7b07b636f414ef0cf9698e65c04ef2",
+      "source_id": "src_8f3f1c12cee10a0c928fce54a02485a32f02863bf7d6252d0ba17f12afd87a19",
+      "locator": "observation/O13",
+      "competition": "iao",
+      "year": 2014,
+      "part": "O9–O13",
+      "paper_part": "O9–O13",
+      "problem_number": 13,
+      "problem_code": "O13",
+      "title": "Resolving and measuring the Pi Pegasi visual pair",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2014_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "sha256": "ce19d3a28a067cc6bb06d50557bf2c4a9970911e218a19c432eba23f87b48f65",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Use the supplied star map and a 10 mm eyepiece to locate the Pi Pegasi visual pair and measure angular separation in arcminutes.",
+      "independent_reference": {},
+      "problem_code_override": "O13",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 20,
+      "grading_limitation": "The telescope focal length, field calibration, star map and visual setup are absent; the observation is not a fully specified numerical text exercise.",
+      "result": "iao-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

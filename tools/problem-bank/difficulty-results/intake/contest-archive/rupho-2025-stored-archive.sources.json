@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_e1a88ebedfb8937e43b235c8efc61992ac3531491e4a935b976e1db0831281aa",
+      "source_id": "src_54461ce9a2188fc13da7e96de3db94e7db59390b471a9e31e9b1aabd53994611",
+      "locator": "theory/Q1",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q1",
+      "paper_part": "T1",
+      "title": "Дал Маха",
+      "filename": "RuPhO_2025_T1_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T1_RU.pdf",
+      "sha256": "06e37a02752628671331fa4eded5409d14b72bbdddbc63fde4e09ba16cc24893",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T1S.pdf",
+      "official_solution_sha256": "00769ab0fe1543236a1afcb1515a95e36934df65ec8a5848ce771cec2069d2d9",
+      "grade": 9,
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-9-teor-final-24-25.pdf#page=1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-9-teor-final-24-25.pdf#page=1",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_7e4d380aa21da5827331068361b760d9d3fe4742a9ed0bf888338c254bfc61a0",
+      "source_id": "src_54461ce9a2188fc13da7e96de3db94e7db59390b471a9e31e9b1aabd53994611",
+      "locator": "theory/Q2",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q2",
+      "paper_part": "T1",
+      "title": "Сингулярность",
+      "filename": "RuPhO_2025_T1_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T1_RU.pdf",
+      "sha256": "06e37a02752628671331fa4eded5409d14b72bbdddbc63fde4e09ba16cc24893",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T1S.pdf",
+      "official_solution_sha256": "00769ab0fe1543236a1afcb1515a95e36934df65ec8a5848ce771cec2069d2d9",
+      "grade": 9,
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-9-teor-final-24-25.pdf#page=2",
+      "official_solution_page_range": [
+        2,
+        8
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-9-teor-final-24-25.pdf#page=2",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "grade_singular_friction_case_separately",
+      "grading_note": "Check both contacts and friction cones. At the singular coefficient solve the original force equations because division by the determinant is invalid.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_43b1126d551f3c7ed2988f1459458ba32ea355d0ab15c3e28ebcc139a233f90f",
+      "source_id": "src_54461ce9a2188fc13da7e96de3db94e7db59390b471a9e31e9b1aabd53994611",
+      "locator": "theory/Q3",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q3",
+      "paper_part": "T1",
+      "title": "Задача трёх тел",
+      "filename": "RuPhO_2025_T1_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T1_RU.pdf",
+      "sha256": "06e37a02752628671331fa4eded5409d14b72bbdddbc63fde4e09ba16cc24893",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        2,
+        3
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T1S.pdf",
+      "official_solution_sha256": "00769ab0fe1543236a1afcb1515a95e36934df65ec8a5848ce771cec2069d2d9",
+      "grade": 9,
+      "number": 3,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-9-teor-final-24-25.pdf#page=2",
+      "official_solution_page_range": [
+        8,
+        13
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-9-teor-final-24-25.pdf#page=8",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6d44d8db86eb0951506c99af3b901b653591e6ca692e40a627f0e0bdf99d6524",
+      "source_id": "src_54461ce9a2188fc13da7e96de3db94e7db59390b471a9e31e9b1aabd53994611",
+      "locator": "theory/Q4",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q4",
+      "paper_part": "T1",
+      "title": "Горячо–холодно",
+      "filename": "RuPhO_2025_T1_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T1_RU.pdf",
+      "sha256": "06e37a02752628671331fa4eded5409d14b72bbdddbc63fde4e09ba16cc24893",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        3,
+        4
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T1S.pdf",
+      "official_solution_sha256": "00769ab0fe1543236a1afcb1515a95e36934df65ec8a5848ce771cec2069d2d9",
+      "grade": 9,
+      "number": 4,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-9-teor-final-24-25.pdf#page=3",
+      "official_solution_page_range": [
+        14,
+        18
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-9-teor-final-24-25.pdf#page=14",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "correct_tangent_units_and_allow_graph_reading_tolerance",
+      "grading_note": "The published slope at D uses the minute axis but labels its units W/s. The numeric slope is in W/min and cancels the 2 W average when multiplied by the corresponding time in minutes. The digitized graph has finite precision.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1bd8bd4f4a4147ced073fe755c3d51d84af8477321f238306e1884182558a959",
+      "source_id": "src_54461ce9a2188fc13da7e96de3db94e7db59390b471a9e31e9b1aabd53994611",
+      "locator": "theory/Q5",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q5",
+      "paper_part": "T1",
+      "title": "Неламповый диод",
+      "filename": "RuPhO_2025_T1_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T1_RU.pdf",
+      "sha256": "06e37a02752628671331fa4eded5409d14b72bbdddbc63fde4e09ba16cc24893",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        4,
+        5
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T1S.pdf",
+      "official_solution_sha256": "00769ab0fe1543236a1afcb1515a95e36934df65ec8a5848ce771cec2069d2d9",
+      "grade": 9,
+      "number": 5,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-9-teor-final-24-25.pdf#page=4",
+      "official_solution_page_range": [
+        19,
+        20
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-9-teor-final-24-25.pdf#page=19",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fa67ce53ce32cbe8b84bb0577037942cd035e58e3980f31613a7287bfc43302a",
+      "source_id": "src_959d80046f12285a612032f8871c7268271cd9bf0c3498c8b063b16ff1806a47",
+      "locator": "theory/Q1",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q1",
+      "paper_part": "T2",
+      "title": "Переправа",
+      "filename": "RuPhO_2025_T2_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T2_RU.pdf",
+      "sha256": "20f975d7ff926a5d82a160c93b8e21959689239357701914637d463592108bfa",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T2S.pdf",
+      "official_solution_sha256": "e7c34297ee289f1e2ae6e933229b769f4c7286bb574f39f54894dd44c0c22685",
+      "grade": 10,
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-10-teor-final-24-25.pdf#page=1",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-10-teor-final-24-25.pdf#page=1",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2f44f70a00a02a7eae74c992f64a91619a4eec6e0185746b754ad7777a111b07",
+      "source_id": "src_959d80046f12285a612032f8871c7268271cd9bf0c3498c8b063b16ff1806a47",
+      "locator": "theory/Q2",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q2",
+      "paper_part": "T2",
+      "title": "Призма",
+      "filename": "RuPhO_2025_T2_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T2_RU.pdf",
+      "sha256": "20f975d7ff926a5d82a160c93b8e21959689239357701914637d463592108bfa",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T2S.pdf",
+      "official_solution_sha256": "e7c34297ee289f1e2ae6e933229b769f4c7286bb574f39f54894dd44c0c22685",
+      "grade": 10,
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-10-teor-final-24-25.pdf#page=1",
+      "official_solution_page_range": [
+        3,
+        6
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-10-teor-final-24-25.pdf#page=3",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "include_static_and_sliding_branches",
+      "grading_note": "The independence from the applied force includes a branch where static friction holds the prism for all nonnegative forces. The sliding branch is a separate cancellation in the force balance.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c24b12e73c7d7127a1ef2e97bfab57677f074095ca286c72679427c031d39e46",
+      "source_id": "src_959d80046f12285a612032f8871c7268271cd9bf0c3498c8b063b16ff1806a47",
+      "locator": "theory/Q3",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q3",
+      "paper_part": "T2",
+      "title": "Падающий поршень",
+      "filename": "RuPhO_2025_T2_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T2_RU.pdf",
+      "sha256": "20f975d7ff926a5d82a160c93b8e21959689239357701914637d463592108bfa",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        2,
+        3
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T2S.pdf",
+      "official_solution_sha256": "e7c34297ee289f1e2ae6e933229b769f4c7286bb574f39f54894dd44c0c22685",
+      "grade": 10,
+      "number": 3,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-10-teor-final-24-25.pdf#page=2",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-10-teor-final-24-25.pdf#page=7",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "separate_first_adiabat_from_final_equilibrium",
+      "grading_note": "Use the reversible adiabatic relation only on the stipulated first leg. For the long-time rest state, use energy conservation and mechanical equilibrium.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3931dd88f72bb7daed53d95aed540166a5011c18306cc59c15a6af4b87f27f3a",
+      "source_id": "src_959d80046f12285a612032f8871c7268271cd9bf0c3498c8b063b16ff1806a47",
+      "locator": "theory/Q4",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q4",
+      "paper_part": "T2",
+      "title": "Квадрат vs круг",
+      "filename": "RuPhO_2025_T2_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T2_RU.pdf",
+      "sha256": "20f975d7ff926a5d82a160c93b8e21959689239357701914637d463592108bfa",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        3,
+        4
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T2S.pdf",
+      "official_solution_sha256": "e7c34297ee289f1e2ae6e933229b769f4c7286bb574f39f54894dd44c0c22685",
+      "grade": 10,
+      "number": 4,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-10-teor-final-24-25.pdf#page=3",
+      "official_solution_page_range": [
+        10,
+        13
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-10-teor-final-24-25.pdf#page=10",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_619e026a0e03ff04dcef15e2fa279be44baec311cc209482ca5a6991f3458ef9",
+      "source_id": "src_959d80046f12285a612032f8871c7268271cd9bf0c3498c8b063b16ff1806a47",
+      "locator": "theory/Q5",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q5",
+      "paper_part": "T2",
+      "title": "Вай кодамо!",
+      "filename": "RuPhO_2025_T2_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T2_RU.pdf",
+      "sha256": "20f975d7ff926a5d82a160c93b8e21959689239357701914637d463592108bfa",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        4,
+        5
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T2S.pdf",
+      "official_solution_sha256": "e7c34297ee289f1e2ae6e933229b769f4c7286bb574f39f54894dd44c0c22685",
+      "grade": 10,
+      "number": 5,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-10-teor-final-24-25.pdf#page=4",
+      "official_solution_page_range": [
+        13,
+        19
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-10-teor-final-24-25.pdf#page=13",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1d126d47dbf0c90420c5e6adeb1ba7b5c396450c300340a5beaa340beb4a6d6d",
+      "source_id": "src_7a2dfad360744afeb413021bccdca699a4aa28485eecc6edaf4274a734ed4f61",
+      "locator": "theory/Q1",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q1",
+      "paper_part": "T3",
+      "title": "Два камня",
+      "filename": "RuPhO_2025_T3_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T3_RU.pdf",
+      "sha256": "aef03f6edcad988df47ba17495f2461dc2fcbfbc3d34a37fa0d7143f7ce07900",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T3S.pdf",
+      "official_solution_sha256": "b0560ec742a1da2afa3d85d18c9ea6eba8135fda82b2f0763713e7d47b85a67a",
+      "grade": 11,
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-11-teor-final-24-25.pdf#page=1",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-11-teor-final-24-25.pdf#page=1",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "check_trajectory_feasibility_and_choose_the_positive_time_branch",
+      "grading_note": "The discriminant requires 2gh no greater than v squared. At equality the shallower stone is launched horizontally, which conflicts with both stones initially rising. Use the branch consistent with both stones initially rising and later falling.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_7be50238bfa22bc70dd9d82ccb78de66c387633536db98da1b1e20f4f6bd1ce7",
+      "source_id": "src_7a2dfad360744afeb413021bccdca699a4aa28485eecc6edaf4274a734ed4f61",
+      "locator": "theory/Q2",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q2",
+      "paper_part": "T3",
+      "title": "Цикл, как цикл",
+      "filename": "RuPhO_2025_T3_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T3_RU.pdf",
+      "sha256": "aef03f6edcad988df47ba17495f2461dc2fcbfbc3d34a37fa0d7143f7ce07900",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T3S.pdf",
+      "official_solution_sha256": "b0560ec742a1da2afa3d85d18c9ea6eba8135fda82b2f0763713e7d47b85a67a",
+      "grade": 11,
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-11-teor-final-24-25.pdf#page=1",
+      "official_solution_page_range": [
+        4,
+        7
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-11-teor-final-24-25.pdf#page=4",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "specify_heat_capacity_for_log_pressure_volume_coordinates",
+      "grading_note": "The official graph assumes molar constant-volume heat capacity 3R. A generic polyatomic gas does not specify rotational geometry or vibrational occupation. The temperature ratio and efficiency follow the given work relations, and a graph with general heat capacity is also valid.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9bd86cde646e5d2e11e89e6f002f4d089ccce3b7f36043534826fbb0ef29e85c",
+      "source_id": "src_7a2dfad360744afeb413021bccdca699a4aa28485eecc6edaf4274a734ed4f61",
+      "locator": "theory/Q3",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q3",
+      "paper_part": "T3",
+      "title": "Электростатическая левитация",
+      "filename": "RuPhO_2025_T3_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T3_RU.pdf",
+      "sha256": "aef03f6edcad988df47ba17495f2461dc2fcbfbc3d34a37fa0d7143f7ce07900",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        1,
+        3
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T3S.pdf",
+      "official_solution_sha256": "b0560ec742a1da2afa3d85d18c9ea6eba8135fda82b2f0763713e7d47b85a67a",
+      "grade": 11,
+      "number": 3,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-11-teor-final-24-25.pdf#page=1",
+      "official_solution_page_range": [
+        7,
+        22
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-11-teor-final-24-25.pdf#page=7",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "grade_contact_and_no_contact_periods",
+      "grading_note": "The initial thin disk starts at the contact boundary. For the smaller disk, compare the oscillation amplitude against the equilibrium gap and include elastic reflection when the trajectory reaches the cylinder.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3ffd21912b5ce6f8010ba9d1070b8e714754bfc3278d7a7fe406a21184ec5118",
+      "source_id": "src_7a2dfad360744afeb413021bccdca699a4aa28485eecc6edaf4274a734ed4f61",
+      "locator": "theory/Q4",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q4",
+      "paper_part": "T3",
+      "title": "Конденсатор Глюка",
+      "filename": "RuPhO_2025_T3_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T3_RU.pdf",
+      "sha256": "aef03f6edcad988df47ba17495f2461dc2fcbfbc3d34a37fa0d7143f7ce07900",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        3,
+        4
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T3S.pdf",
+      "official_solution_sha256": "b0560ec742a1da2afa3d85d18c9ea6eba8135fda82b2f0763713e7d47b85a67a",
+      "grade": 11,
+      "number": 4,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-11-teor-final-24-25.pdf#page=3",
+      "official_solution_page_range": [
+        22,
+        25
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-11-teor-final-24-25.pdf#page=22",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_40cc86a269e184f8426e58795c5b05f69d258f6d84702108eebd89077bea4cb4",
+      "source_id": "src_7a2dfad360744afeb413021bccdca699a4aa28485eecc6edaf4274a734ed4f61",
+      "locator": "theory/Q5",
+      "competition": "rupho",
+      "year": 2025,
+      "part": "Q5",
+      "paper_part": "T3",
+      "title": "Две половинки",
+      "filename": "RuPhO_2025_T3_RU.pdf",
+      "origin": "releases/download/pdf-rupho/RuPhO_2025_T3_RU.pdf",
+      "sha256": "aef03f6edcad988df47ba17495f2461dc2fcbfbc3d34a37fa0d7143f7ce07900",
+      "pages": 5,
+      "language": "RU",
+      "page_range": [
+        4,
+        5
+      ],
+      "official_solution": "releases/download/pdf-rupho/RuPhO_2025_T3S.pdf",
+      "official_solution_sha256": "b0560ec742a1da2afa3d85d18c9ea6eba8135fda82b2f0763713e7d47b85a67a",
+      "grade": 11,
+      "number": 5,
+      "answer_type": "written",
+      "source_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/tasks-phys-11-teor-final-24-25.pdf#page=4",
+      "official_solution_page_range": [
+        25,
+        28
+      ],
+      "official_solution_page_url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2024-25/final/phys/sol-phys-11-teor-final-24-25.pdf#page=25",
+      "statement_review": "stored_russian_statement_reviewed",
+      "key_review": "stored_official_worked_solution_reviewed_no_point_schedule_in_pdf",
+      "grading_status": "accept_both_fringe_counts_with_explanation",
+      "grading_note": "The official key accepts a 20-interval leading approximation and 21 with the thin rising interval at the overlap edge included. Use the phase jump and an explicit endpoint convention.",
+      "result": "rupho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

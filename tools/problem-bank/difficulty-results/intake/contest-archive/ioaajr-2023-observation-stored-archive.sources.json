@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_208f2482aba3ccb871067d298a9e13a61208283e598c38098a80db75423e446f",
+      "source_id": "src_2469319ca9525c4b97de5a784215219c3d6695436095b83755450495a1084cc0",
+      "locator": "observation/O1/Map1",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "Map1",
+      "title": "Navigating the night sky: Southern map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2023_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_O1i_EN.pdf",
+      "sha256": "8a6f4418ec2f74b98d02e94ff6d2e536c5c6c9b660cac9f176380ae2310e61de",
+      "pages": 5,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O1i_EN.pdf",
+      "maximum_points": 22.5,
+      "official_section_scores": {
+        "constellations": 10,
+        "stars": 10,
+        "missing_star": 2.5
+      },
+      "official_section_maximum_points": [
+        10,
+        10,
+        2.5
+      ],
+      "grading_note": "Recognize complete constellations and twenty labeled stars on the original southern chart. Place the missing star in its correct projected position.",
+      "official_partial_credit_policies": [
+        {
+          "section": "constellations",
+          "kind": "explicit_deduction",
+          "pdf_page": 1,
+          "condition": "Ten are requested. One extra is allowed, and further excess responses incur an unspecified partial deduction. Wrong identifications alone do not incur a negative mark."
+        },
+        {
+          "section": "constellations",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "Accept recognizable standard stick patterns. A correct IAU code in the right region may still receive partial credit. Cut-off constellations do not qualify."
+        },
+        {
+          "section": "stars",
+          "kind": "explicit_deduction",
+          "pdf_page": 1,
+          "condition": "Twenty are requested. One extra is allowed, and further excess responses incur an unspecified partial deduction. A proper name or Bayer name suffices."
+        }
+      ],
+      "marking_scheme_status": "rules_and_section_points_printed_in_problem_pdf",
+      "answer_format": "constructed_response",
+      "round_minutes": 40,
+      "paper_maximum_points": 45,
+      "grading_status": "source_verified_with_independent_reference",
+      "catalogue_alignment_evidence": "intake/ioaajr/2023-sky-chart-catalogue-match.json",
+      "original_figure_pdf_pages": [
+        1,
+        4
+      ],
+      "independent_reference": {
+        "missing_star": "Rigel",
+        "missing_star_pixel_in_rotated_alignment": [
+          417,
+          336
+        ]
+      },
+      "result": "ioaajr-2023-observation-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_eae91c319cdad580825000be5ab91956be7d9d2253c76a3300487eb563158ded",
+      "source_id": "src_2469319ca9525c4b97de5a784215219c3d6695436095b83755450495a1084cc0",
+      "locator": "observation/O1/Map2",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "Map2",
+      "title": "Navigating the night sky: Northern map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2023_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_O1i_EN.pdf",
+      "sha256": "8a6f4418ec2f74b98d02e94ff6d2e536c5c6c9b660cac9f176380ae2310e61de",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O1i_EN.pdf",
+      "maximum_points": 22.5,
+      "official_section_scores": {
+        "constellations": 10,
+        "stars": 10,
+        "supernova": 2.5
+      },
+      "official_section_maximum_points": [
+        10,
+        10,
+        2.5
+      ],
+      "grading_note": "Recognize complete constellations and twenty stars, then distinguish an artificial source from both fixed stars and the real Saturn in the original map.",
+      "official_partial_credit_policies": [
+        {
+          "section": "constellations",
+          "kind": "explicit_deduction",
+          "pdf_page": 1,
+          "condition": "Ten are requested. One extra is allowed, and further excess responses incur an unspecified partial deduction. Wrong identifications alone do not incur a negative mark."
+        },
+        {
+          "section": "constellations",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "Accept recognizable standard stick patterns. A correct IAU code in the right region may still receive partial credit. Cut-off constellations do not qualify."
+        },
+        {
+          "section": "stars",
+          "kind": "explicit_deduction",
+          "pdf_page": 1,
+          "condition": "Twenty are requested. One extra is allowed, and further excess responses incur an unspecified partial deduction. A proper name or Bayer name suffices."
+        }
+      ],
+      "marking_scheme_status": "rules_and_section_points_printed_in_problem_pdf",
+      "answer_format": "constructed_response",
+      "round_minutes": 40,
+      "paper_maximum_points": 45,
+      "grading_status": "source_verified_with_independent_reference",
+      "catalogue_alignment_evidence": "intake/ioaajr/2023-sky-chart-catalogue-match.json",
+      "original_figure_pdf_pages": [
+        1,
+        5
+      ],
+      "independent_reference": {
+        "supernova_candidate_pixel_in_rotated_alignment": [
+          718,
+          251
+        ],
+        "saturn_pixel_in_rotated_alignment": [
+          272,
+          91
+        ]
+      },
+      "result": "ioaajr-2023-observation-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e7934c4efa01f9e6937e9e49738bd1bb6a59e842465cfe9f3f653e08d2e87d49",
+      "source_id": "src_3ab7ea9336a21f7dffd7e8599aa765262d19a80b8f3874a8e53b62e79e2919ec",
+      "locator": "observation/O2/2.1",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "2.1",
+      "title": "Navigating the night sky: Messier objects",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2023_O2i_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_O2i_EN.pdf",
+      "sha256": "880c7ffd6b47f755f1b03936dada1edccc6d47c85c99b3d55a620f82b928846e",
+      "pages": 7,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O2i_EN.pdf",
+      "maximum_points": 20,
+      "official_section_scores": {
+        "type": 5,
+        "constellation": 5,
+        "catalogue_number": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        10
+      ],
+      "grading_note": "Use the original three-part response table. Identify object types, constellations and Messier numbers, with ten examples sufficient for each requirement.",
+      "official_partial_credit_policies": [
+        {
+          "section": "type",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade only the first ten entries in the relevant column, with no wrong-answer deduction."
+        },
+        {
+          "section": "constellation",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade only the first ten entries in the relevant column, with no wrong-answer deduction."
+        },
+        {
+          "section": "catalogue_number",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade only the first ten entries in the relevant column, with no wrong-answer deduction."
+        }
+      ],
+      "marking_scheme_status": "rules_and_section_points_printed_in_problem_pdf",
+      "answer_format": "constructed_response",
+      "round_minutes": 40,
+      "paper_maximum_points": 45,
+      "grading_status": "source_verified_with_independent_reference",
+      "original_table_pdf_pages": [
+        3,
+        4
+      ],
+      "independent_reference": {
+        "unambiguous_sample_messier_numbers": {
+          "Andromeda Galaxy": 31,
+          "Beehive Cluster": 44,
+          "Black Eye Galaxy": 64,
+          "Bode’s Galaxy": 81,
+          "Butterfly Cluster": 6,
+          "Cigar Galaxy": 82,
+          "Crab Nebula": 1,
+          "Dumbbell Nebula": 27,
+          "Eagle Nebula": 16,
+          "Lagoon Nebula": 8,
+          "Omega Nebula": 17,
+          "Orion Nebula": 42,
+          "Owl Nebula": 97,
+          "Pinwheel Galaxy": 101,
+          "Pleiades": 45,
+          "Ptolemy Cluster": 7,
+          "Ring Nebula": 57,
+          "Sombrero Galaxy": 104,
+          "Triangulum Galaxy": 33,
+          "Trifid Nebula": 20,
+          "Whirlpool Galaxy": 51,
+          "Wild Duck Cluster": 11
+        },
+        "known_table_ambiguities": [
+          "Cat’s Eye Nebula NGC 6543 has no Messier number. The row prints Cat’s Eye Galaxy.",
+          "Spindle Galaxy and Le Gentil are less standardized names. The candidate can choose ten other rows."
+        ]
+      },
+      "result": "ioaajr-2023-observation-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4494881eaa32bd5068aa599ab52da592565d0bab82e5bc00ff405d42a059f307",
+      "source_id": "src_3ab7ea9336a21f7dffd7e8599aa765262d19a80b8f3874a8e53b62e79e2919ec",
+      "locator": "observation/O2/2.2",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "2.2",
+      "title": "Navigating the night sky: Bright stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2023_O2i_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_O2i_EN.pdf",
+      "sha256": "880c7ffd6b47f755f1b03936dada1edccc6d47c85c99b3d55a620f82b928846e",
+      "pages": 7,
+      "page_range": [
+        1,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O2i_EN.pdf",
+      "maximum_points": 25,
+      "official_section_scores": {
+        "binary_or_multiple": 5,
+        "variable": 10,
+        "cool": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        10
+      ],
+      "grading_note": "Identify ten examples per column from the actual listed objects. Apply the source’s G, K or M criterion and distinguish variability from multiplicity.",
+      "official_partial_credit_policies": [
+        {
+          "section": "binary_or_multiple",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade only the first ten entries in this column, with no wrong-answer deduction."
+        },
+        {
+          "section": "variable",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade only the first ten entries in this column, with no wrong-answer deduction."
+        },
+        {
+          "section": "cool",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade only the first ten entries in this column, with no wrong-answer deduction."
+        }
+      ],
+      "marking_scheme_status": "rules_and_section_points_printed_in_problem_pdf",
+      "answer_format": "constructed_response",
+      "round_minutes": 40,
+      "paper_maximum_points": 45,
+      "grading_status": "source_verified_with_independent_reference",
+      "original_table_pdf_pages": [
+        5,
+        6,
+        7
+      ],
+      "independent_reference": {
+        "binary_or_multiple_examples": [
+          "α Cen",
+          "Sirius",
+          "Procyon",
+          "Castor",
+          "Algol",
+          "Acrux",
+          "Algieba",
+          "Almach",
+          "Capella",
+          "Mizar"
+        ],
+        "variable_examples": [
+          "Algol",
+          "Betelgeuse",
+          "Polaris",
+          "Antares",
+          "Deneb",
+          "Rigel",
+          "Scheat",
+          "Caph",
+          "Avior",
+          "Sadr"
+        ],
+        "cool_examples": [
+          "Aldebaran",
+          "Betelgeuse",
+          "Arcturus",
+          "Antares",
+          "Capella",
+          "Pollux",
+          "Hamal",
+          "Kochab",
+          "Diphda",
+          "Scheat"
+        ]
+      },
+      "result": "ioaajr-2023-observation-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5284feb805ffb124e89a193db3b74fbf7b5e60dff617b574841a514a7e138bee",
+      "source_id": "src_882a633799f14bd77a5496744c9aa1e6fb6c0e0ef0cbc15a7cbcb128365e8f17",
+      "locator": "observation/O3/Solar",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 3,
+      "problem_code": "Solar",
+      "title": "Sun Observations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2023_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_O2_EN.pdf",
+      "sha256": "b632816079807f9c703b4d6b2da5592cabcc71dd20f9b250c3c9304873d7ca6f",
+      "pages": 5,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O2_EN.pdf",
+      "maximum_points": 45,
+      "official_section_scores": {
+        "a": 5,
+        "b": 10,
+        "c": 5,
+        "d": 10,
+        "e": 5,
+        "f": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        5,
+        10,
+        5,
+        10
+      ],
+      "grading_note": "The original supervised task grades a solar image sketch, coordinates and mount handling. The 20-minute session and the official conditions for solar filtering are part of the test.",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Initial pointing failure is recorded by the examiner, who sets the pointing for the rest of the session. The answer form grades the original initial pointing separately."
+        },
+        {
+          "section": "f",
+          "kind": "prerequisite",
+          "pdf_page": 3,
+          "condition": "Examiner records whether the demonstration succeeded."
+        }
+      ],
+      "marking_scheme_status": "rules_and_section_points_printed_in_problem_pdf",
+      "answer_format": "constructed_response",
+      "round_minutes": 20,
+      "original_answer_sheet_figure_pdf_pages": [
+        3
+      ],
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaajr-2023-observation-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b9600e5e06217ec675acade628e436b442f655a16e0735848f36822e49530bd0",
+      "source_id": "src_882a633799f14bd77a5496744c9aa1e6fb6c0e0ef0cbc15a7cbcb128365e8f17",
+      "locator": "observation/O4/Cloudy",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 4,
+      "problem_code": "Cloudy",
+      "title": "Cloudy Sky Observation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2023_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_O2_EN.pdf",
+      "sha256": "b632816079807f9c703b4d6b2da5592cabcc71dd20f9b250c3c9304873d7ca6f",
+      "pages": 5,
+      "page_range": [
+        2,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O2_EN.pdf",
+      "maximum_points": 45,
+      "official_section_scores": {
+        "A": 15,
+        "B": 10,
+        "C": 10,
+        "D": 10
+      },
+      "official_section_maximum_points": [
+        15,
+        10,
+        10,
+        10
+      ],
+      "grading_note": "Read the three landmark directions with the event mount, find a spherical angular separation and complete the two demonstrations. The registered photograph gives the target positions but no angular scale.",
+      "official_partial_credit_policies": [
+        {
+          "section": "C",
+          "kind": "prerequisite",
+          "pdf_page": 5,
+          "condition": "Examiner records whether the equatorial scan succeeded."
+        },
+        {
+          "section": "D",
+          "kind": "prerequisite",
+          "pdf_page": 5,
+          "condition": "Examiner records whether positioning at the specified equatorial coordinates succeeded."
+        }
+      ],
+      "marking_scheme_status": "rules_and_section_points_printed_in_problem_pdf",
+      "answer_format": "constructed_response",
+      "round_minutes": 30,
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaajr-2023-observation-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

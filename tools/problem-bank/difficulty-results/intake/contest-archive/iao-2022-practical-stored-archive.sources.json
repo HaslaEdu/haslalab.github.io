@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_ff1604fd81c8d4b0a75c4e3fba206c9dd3817b8b11f4e18ae2dee05885f0426d",
+      "source_id": "src_f5c85ba2cbe282720dde5a915000a9a5e155c5e6a0d733e664c81d6192fb8e50",
+      "locator": "practical/P13",
+      "competition": "iao",
+      "year": 2022,
+      "part": "P13",
+      "paper_part": "P13",
+      "problem_number": 13,
+      "problem_code": "P13",
+      "title": "Solar differential rotation from tracked sunspots",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "time_series_analysis",
+      "filename": "IAO_2022_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2022_P_KO.pdf",
+      "sha256": "45adc1eb11e0cf2060aab737086a3f362e128d78370895d9504c2dfccd3b9f7a",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2022_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Read each tracked group on four observing dates, account for the two-day final interval, calculate mean longitude rate and fit rate versus absolute latitude independently for both hemispheres.",
+      "original_data_table_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "method": "endpoint longitude change divided by four days; linear least squares versus absolute latitude",
+        "north_latitude_degrees": [
+          8,
+          16,
+          20,
+          28
+        ],
+        "north_mean_deg_per_day": [
+          14.25,
+          13.25,
+          13.25,
+          12.25
+        ],
+        "south_absolute_latitude_degrees": [
+          6,
+          10,
+          18,
+          27
+        ],
+        "south_mean_deg_per_day": [
+          14.75,
+          14.25,
+          11.5,
+          11.75
+        ],
+        "north_slope_deg_per_day_per_degree": -0.0961538462,
+        "south_slope_deg_per_day_per_degree": -0.1606280193,
+        "south_equatorial_intercept_deg_per_day": 15.5120772947,
+        "steeper_hemisphere": "S"
+      },
+      "manual_grading_note": "State whether endpoint rates or regression of each track are used. Do not average unequal-time displacements as if each interval were one day. A physically realistic solar differential-rotation law is not the imposed linear-in-latitude fit.",
+      "result": "iao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e4f158b6d25a83883c5f94ac42bca94f6f32b8b1f8c49e16a9543165d71f690a",
+      "source_id": "src_f5c85ba2cbe282720dde5a915000a9a5e155c5e6a0d733e664c81d6192fb8e50",
+      "locator": "practical/P14",
+      "competition": "iao",
+      "year": 2022,
+      "part": "P14",
+      "paper_part": "P14",
+      "problem_number": 14,
+      "problem_code": "P14",
+      "title": "Hubble parameter calibrated with infrared supernovae",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IAO_2022_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2022_P_KO.pdf",
+      "sha256": "45adc1eb11e0cf2060aab737086a3f362e128d78370895d9504c2dfccd3b9f7a",
+      "pages": 6,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2022_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Calibrate the common J-band absolute magnitude using nine Cepheid distance moduli, derive the low-redshift magnitude–Hubble relation with explicit units, then infer and average Hubble parameters for four more distant supernovae.",
+      "original_data_table_pdf_pages": [
+        4
+      ],
+      "independent_reference": {
+        "mean_M_J": -18.5465555556,
+        "coefficient_A": -5,
+        "coefficient_B": 5,
+        "coefficient_C_if_c_km_per_s_and_H_km_per_s_per_Mpc": 52.3841035146,
+        "individual_H_km_per_s_per_Mpc": [
+          69.75909711,
+          71.22944659,
+          70.77951619,
+          73.56831987
+        ],
+        "mean_H_km_per_s_per_Mpc": 71.334094938
+      },
+      "manual_grading_note": "This reference uses a unit-slope calibrator relation and mean absolute magnitude. Unconstrained graphical regression and c rounded to 300000 km/s give nearby estimates. Use the low-redshift Hubble model explicitly.",
+      "result": "iao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b3c2185f7148937b7a4479c60392be5ef89d603d56b08b04959a68f7579dd977",
+      "source_id": "src_f5c85ba2cbe282720dde5a915000a9a5e155c5e6a0d733e664c81d6192fb8e50",
+      "locator": "practical/P15",
+      "competition": "iao",
+      "year": 2022,
+      "part": "P15",
+      "paper_part": "P15",
+      "problem_number": 15,
+      "problem_code": "P15",
+      "title": "Cluster evolutionary phases and isochrone age",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IAO_2022_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2022_P_KO.pdf",
+      "sha256": "45adc1eb11e0cf2060aab737086a3f362e128d78370895d9504c2dfccd3b9f7a",
+      "pages": 6,
+      "page_range": [
+        2,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2022_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Compute B minus V, plot the supplied apparent color–magnitude diagram and vertically shift the original theoretical isochrones to identify evolutionary branches, distance modulus and age.",
+      "original_data_table_pdf_pages": [
+        5
+      ],
+      "original_figure_pdf_pages": [
+        5,
+        6
+      ],
+      "independent_reference": {
+        "A": "RGB",
+        "B": "MS",
+        "C": "TO",
+        "G": "HB",
+        "approximate_best_age_years": 12000000000.0,
+        "approximate_distance_modulus": 14.2
+      },
+      "manual_grading_note": "The age and modulus are graphical estimates. Reddening is not supplied, so use the intended unreddened comparison or state the assumed correction. Retain a sensible plotting tolerance.",
+      "result": "iao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

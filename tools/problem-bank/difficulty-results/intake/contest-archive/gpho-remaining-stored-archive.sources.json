@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_e1d4777e177b60510c363b88957e6cfaae8eb7e138a644a3f373b3e84f56909f",
+      "source_id": "src_70ddbf920e0b6c61627d207eb509b063b5346e2e509307f93f6498eec58d30b3",
+      "locator": "theory/T1",
+      "competition": "gpho",
+      "year": 2016,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Stabilizing unstable states",
+      "filename": "GPhO_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2016_T_EN.pdf",
+      "sha256": "c8b5ad09965301f881e714a06706f7bd6f7887aa4d0650c680fe77354caa0ce5",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        2,
+        3
+      ],
+      "answer_type": "written",
+      "maximum_points": 11,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2016_TS.pdf",
+      "official_solution_sha256": "5d4a1f2cc21912480e9589dd72daa1a60158322b2a769a129996f73e10444cde",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_section_maximum_points": [
+        3.5,
+        3.5,
+        4
+      ],
+      "official_solution_review": "Original English question and rubric matched to the equivalent stored Russian question",
+      "grading_status": "reuse_ruphox_2018_stability_problem",
+      "grading_note": "All three scenarios, the numeric parameters and the A/B/C score weights match RuPhOX 2018 T6.",
+      "same_question_as": "q_6c1ff4aab1f3d4d90ecf6fa611f72a807f05bb0d005d9e22e77742446500bf28",
+      "result": "ruphox-stored-archive.jsonl",
+      "flags": [
+        "multi_part"
+      ],
+      "state": "label_reused"
+    },
+    {
+      "id": "q_6d7264457b428cf597c5065e5d7baea3e33bae4c3e43c6f915484e82cf018751",
+      "source_id": "src_70ddbf920e0b6c61627d207eb509b063b5346e2e509307f93f6498eec58d30b3",
+      "locator": "theory/T2",
+      "competition": "gpho",
+      "year": 2016,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Gravitational waves",
+      "filename": "GPhO_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2016_T_EN.pdf",
+      "sha256": "c8b5ad09965301f881e714a06706f7bd6f7887aa4d0650c680fe77354caa0ce5",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        4,
+        4
+      ],
+      "answer_type": "written",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2016_TS.pdf",
+      "official_solution_sha256": "5d4a1f2cc21912480e9589dd72daa1a60158322b2a769a129996f73e10444cde",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_section_maximum_points": [
+        2.4,
+        7.6
+      ],
+      "official_solution_review": "Original English question and rubric matched to the equivalent stored Russian question",
+      "grading_status": "reuse_ruphoy_gravitational_wave_question",
+      "grading_note": "The ten prompts, plotted LIGO signal and modeled quantities match RuPhOY 2018 T3. The presentations distribute a few subpart weights differently.",
+      "same_question_as": "q_ee81669a31508b22c8ed3db1072f49e2492d9b005653a64893b85024e006a0a1",
+      "result": "ruphoy-stored-archive.jsonl",
+      "flags": [
+        "multi_part"
+      ],
+      "state": "label_reused"
+    },
+    {
+      "id": "q_0230ab91fe529b98f2bf623abe450ed6ea38fb62a9d85e83256a7403918a4cf8",
+      "source_id": "src_70ddbf920e0b6c61627d207eb509b063b5346e2e509307f93f6498eec58d30b3",
+      "locator": "theory/T3",
+      "competition": "gpho",
+      "year": 2016,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Magnetars",
+      "filename": "GPhO_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2016_T_EN.pdf",
+      "sha256": "c8b5ad09965301f881e714a06706f7bd6f7887aa4d0650c680fe77354caa0ce5",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        5,
+        5
+      ],
+      "answer_type": "written",
+      "maximum_points": 9,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2016_TS.pdf",
+      "official_solution_sha256": "5d4a1f2cc21912480e9589dd72daa1a60158322b2a769a129996f73e10444cde",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "grading_status": "use_printed_nine_point_total",
+      "grading_note": "The original booklet and the sum of the seven listed subparts give 9 points. The solution heading says 11. RuPhOY 2018 T2 is related and omits the final two-point task.",
+      "printed_maximum_points": 9,
+      "solution_header_maximum_points": 11,
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4657e4e658cc420a9336cf852ce526862e9c0edccece03ddcfeb26b6d0435097",
+      "source_id": "src_f5924afd9709f238107963a671962b4b977cfdc43c71b9ab8c69c388e0e5a57c",
+      "locator": "theory/T1",
+      "competition": "gpho",
+      "year": 2017,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Main sequence stars",
+      "filename": "GPhO_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2017_T_EN.pdf",
+      "sha256": "e84ef8d511fa4ecd80814850178f2a28a55ae345609de7c8649556c122900c0e",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        2,
+        3
+      ],
+      "answer_type": "written",
+      "maximum_points": 11,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2017_TS.pdf",
+      "official_solution_sha256": "aa6b0a409cca7f41d1ece2e2ebb367d315d39d78c59f9feff22db90fc6d6680c",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_section_maximum_points": [
+        3,
+        4.5,
+        3.5
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6ba6898aa582e07bc8db27249ded7d4b016dfc78f53035845de7997a75bf1765",
+      "source_id": "src_f5924afd9709f238107963a671962b4b977cfdc43c71b9ab8c69c388e0e5a57c",
+      "locator": "theory/T2",
+      "competition": "gpho",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Water tube",
+      "filename": "GPhO_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2017_T_EN.pdf",
+      "sha256": "e84ef8d511fa4ecd80814850178f2a28a55ae345609de7c8649556c122900c0e",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        4,
+        4
+      ],
+      "answer_type": "written",
+      "maximum_points": 8,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2017_TS.pdf",
+      "official_solution_sha256": "aa6b0a409cca7f41d1ece2e2ebb367d315d39d78c59f9feff22db90fc6d6680c",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a1ea577b258306ee87754c8140e8dbdea74651acc47a3f14dfa192326600ef71",
+      "source_id": "src_f5924afd9709f238107963a671962b4b977cfdc43c71b9ab8c69c388e0e5a57c",
+      "locator": "theory/T3",
+      "competition": "gpho",
+      "year": 2017,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Accelerating shock wave",
+      "filename": "GPhO_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2017_T_EN.pdf",
+      "sha256": "e84ef8d511fa4ecd80814850178f2a28a55ae345609de7c8649556c122900c0e",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        5,
+        5
+      ],
+      "answer_type": "written",
+      "maximum_points": 11,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2017_TS.pdf",
+      "official_solution_sha256": "aa6b0a409cca7f41d1ece2e2ebb367d315d39d78c59f9feff22db90fc6d6680c",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_54be0d8ede68ca32560d679a7a5101300f8f2d4d988aa5d8607e27c5a994ba3f",
+      "source_id": "src_b41a29f2b47edf9bdeefc16b993c3c36784d2e150d3207dc54e7d236e2828241",
+      "locator": "theory/T1",
+      "competition": "gpho",
+      "year": 2019,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Zero gravity",
+      "filename": "GPhO_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2019_T_EN.pdf",
+      "sha256": "95354efca9199edf3754963189857a5a752e2d6966b07d18a40abf80b392cc7a",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "answer_type": "written",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2019_TS.pdf",
+      "official_solution_sha256": "b3df41b10d1f61d6475cd7d98de524dede496eca653726ac99f42a2a7422b754",
+      "official_solution_page_range": [
+        2,
+        4
+      ],
+      "official_section_maximum_points": [
+        3,
+        3,
+        4
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "grading_status": "exclude_weapon_context_subpart_c",
+      "grading_note": "Keep the original 10-point score provenance. The four-point weapon-context part C is excluded from daily scoring. The six points for the first two parts describe separate concepts.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b2853550bad35073376b3a9e1e3e8240747fe71f9862bb4e974e35753baa9ec3",
+      "source_id": "src_b41a29f2b47edf9bdeefc16b993c3c36784d2e150d3207dc54e7d236e2828241",
+      "locator": "theory/T2",
+      "competition": "gpho",
+      "year": 2019,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Controlled fusion",
+      "filename": "GPhO_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2019_T_EN.pdf",
+      "sha256": "95354efca9199edf3754963189857a5a752e2d6966b07d18a40abf80b392cc7a",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        3,
+        4
+      ],
+      "answer_type": "written",
+      "maximum_points": 11,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2019_TS.pdf",
+      "official_solution_sha256": "b3df41b10d1f61d6475cd7d98de524dede496eca653726ac99f42a2a7422b754",
+      "official_solution_page_range": [
+        5,
+        7
+      ],
+      "official_section_maximum_points": [
+        0.5,
+        2.5,
+        3.5,
+        4.5
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "grading_status": "archive_specialized_fusion_context",
+      "grading_note": "Retain the original published marking boundaries. Do not use the inertial-confinement section for daily scoring.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4873cc2f34f54a2af7147f0c09502a271a1b836f1b8bd70e1e7130f0ee9771ec",
+      "source_id": "src_b41a29f2b47edf9bdeefc16b993c3c36784d2e150d3207dc54e7d236e2828241",
+      "locator": "theory/T3",
+      "competition": "gpho",
+      "year": 2019,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Rayleigh-Taylor instability",
+      "filename": "GPhO_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2019_T_EN.pdf",
+      "sha256": "95354efca9199edf3754963189857a5a752e2d6966b07d18a40abf80b392cc7a",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        5,
+        6
+      ],
+      "answer_type": "written",
+      "maximum_points": 9,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2019_TS.pdf",
+      "official_solution_sha256": "b3df41b10d1f61d6475cd7d98de524dede496eca653726ac99f42a2a7422b754",
+      "official_solution_page_range": [
+        8,
+        11
+      ],
+      "official_section_maximum_points": [
+        4,
+        3,
+        2
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7aaaf45b3923213048c1423f591e4d19b623c3a25ba513d3e091388d52c63068",
+      "source_id": "src_c9bcffe386c6e6d742d16f94d60d6f60c46391188e883f1aa8be606af58b6261",
+      "locator": "experiment/E1",
+      "competition": "gpho",
+      "year": 2016,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Rolling cylinder",
+      "filename": "GPhO_2016_E_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2016_E_EN.pdf",
+      "sha256": "3e51f11f5dc36957fb7b938fbba3c48d383d8bee8b329fade5c9636f838e7a56",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "answer_type": "written",
+      "maximum_points": 7,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2016_S.pdf",
+      "official_solution_sha256": "a865ca6c13a8b19f8336806a09026e31c05ec244eeeaf861ee6bb9b7a19b54db",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_section_maximum_points": [
+        1,
+        3,
+        2.3,
+        0.7
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "separate_slope_speed_and_mass_rubrics",
+      "grading_note": "The official rubric separates onset, timing on two sections, inference of the resistance force and the final liquid-mass estimate.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f02ea5426113169a56f313a4f39af92820077f1e03f1fb36f483625a560b38e2",
+      "source_id": "src_c9bcffe386c6e6d742d16f94d60d6f60c46391188e883f1aa8be606af58b6261",
+      "locator": "experiment/E2",
+      "competition": "gpho",
+      "year": 2016,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Tungsten filament",
+      "filename": "GPhO_2016_E_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2016_E_EN.pdf",
+      "sha256": "3e51f11f5dc36957fb7b938fbba3c48d383d8bee8b329fade5c9636f838e7a56",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        3,
+        3
+      ],
+      "answer_type": "written",
+      "maximum_points": 13,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2016_S.pdf",
+      "official_solution_sha256": "a865ca6c13a8b19f8336806a09026e31c05ec244eeeaf861ee6bb9b7a19b54db",
+      "official_solution_page_range": [
+        4,
+        8
+      ],
+      "official_section_maximum_points": [
+        1.5,
+        2,
+        2.5,
+        3.5,
+        3.5
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "keep_rubric_data_count_and_calibration",
+      "grading_note": "The voltage-current fit, optical calibration and transient data are separate scored outputs. The official key gives thresholds for sufficient data and assigns uncertainty marks.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9b272902037b602e40ffb809bc4ba9c3a23eb2d2ace024f05f2f8e2bfef4d32b",
+      "source_id": "src_f573fefe6a9b22699bc6348c76ecb2139b4dc983f204d03e180a88d69d4fb763",
+      "locator": "experiment/E1",
+      "competition": "gpho",
+      "year": 2017,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Electric guitar",
+      "filename": "GPhO_2017_E_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2017_E_EN.pdf",
+      "sha256": "b5ed01849a2660db1bb628da94d603a04fb96eb4d4d65f4332852d316b5e7bb7",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        2,
+        3
+      ],
+      "answer_type": "written",
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2017_S.pdf",
+      "official_solution_sha256": "406f8cdaf3a42fe411fc180cc069905f472f97b190b4e9dd84a3812fd1bd1094",
+      "official_solution_page_range": [
+        1,
+        10
+      ],
+      "official_section_maximum_points": [
+        2,
+        3,
+        3,
+        4.5,
+        3,
+        4.5
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "keep_independent_electrical_and_mechanical_calibrations",
+      "grading_note": "Use the geometry measurement before fitting resistivity, resonance, modulus and thermal expansion. Credit uncertainty and consistency tests independently.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9fc4474bbfe098151f7b75713b9a1b86bc3e0fdba45c27d0f5aa935192bb4aa4",
+      "source_id": "src_ea529312c7001cb281aaa2d511b4a472de54b4eddea2cd5bd24a9df46215ac68",
+      "locator": "experiment/E1",
+      "competition": "gpho",
+      "year": 2019,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Magnetic properties of matter",
+      "filename": "GPhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2019_E_EN.pdf",
+      "sha256": "c903b6fd736c0ce7088040cdf8546702a3661421fe4b8f88291eccf557c30c98",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        2,
+        6
+      ],
+      "answer_type": "written",
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2019_S.pdf",
+      "official_solution_sha256": "bd28400770bb68de209858ee7b7f4a1dbf27577d25c7612c2babd343b3e25231",
+      "official_solution_page_range": [
+        2,
+        6
+      ],
+      "official_section_maximum_points": [
+        3,
+        4,
+        4,
+        9
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "match_optical_and_magnetic_reference_measurements",
+      "grading_note": "The syringe geometry and capillary calibration are scored independently of the later susceptibility and magnetic-force analysis.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_68526c6238d6291ceb0275012697b3f3a61da95adbbc6fbdf942febf6d792595",
+      "source_id": "src_2b7715f7d225ceb030cca35e08564920e640149706bde3254d1679a0ed5788bf",
+      "locator": "experiment/E1",
+      "competition": "gpho",
+      "year": 2022,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Cylinder in cylinder",
+      "filename": "GPhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-gpho/GPhO_2022_E_EN.pdf",
+      "sha256": "1301ba7f19a11c85c09cc916a8bb1408895ec7432e6d197cdc6241aa2dc3f972",
+      "pages": 4,
+      "language": "EN",
+      "page_range": [
+        2,
+        4
+      ],
+      "answer_type": "written",
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-gpho/GPhO_2022_S.pdf",
+      "official_solution_sha256": "6f0df5c0177ec7e96cf92f40d527da60c55ea54635028bd101482663eaa6e224",
+      "official_solution_page_range": [
+        2,
+        5
+      ],
+      "official_section_maximum_points": [
+        5,
+        3,
+        5,
+        7
+      ],
+      "official_solution_review": "Original booklet and official rubric checked. Archive-only sections follow the grading status.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "keep_geometry_mechanics_optics_and_field_marks",
+      "grading_note": "Score geometric, mechanical, optical and magnetic inferences with the printed 5/3/5/7 section weights. Apply the key’s measurement-range conditions.",
+      "result": "gpho-remaining-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

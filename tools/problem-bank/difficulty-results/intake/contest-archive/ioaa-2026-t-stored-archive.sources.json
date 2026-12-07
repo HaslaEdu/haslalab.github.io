@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_85001c939936b1a903a7fd30ebf5a662490b713ae0ec9d6fc14f417ef05987cb",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "Interstellar Object",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        2,
+        3
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 2,
+        "c": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use conservation of energy and angular momentum at perihelion. The thermal and magnitude calculations need the blackbody surface and rotational viewing models supplied in the question.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_67d36922817b6e40a52415ec7107f290db965359c1d52bd5cfd04a42b703a9c9",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Oscillating Around a Lagrange Point",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        3,
+        2
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        3,
+        6
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        2,
+        2
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The z equation is evaluated around the unstable collinear equilibrium, treating the in-plane coordinates at the equilibrium to linear order. A finite three-dimensional trajectory does not stay at fixed planar position.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1b139dcf3470d97e71271ffabcc6e7e57badfe1ca5dd64fd1db7db0376226e03",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Stellar Winds Launched Along Magnetic Field Lines",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2,
+        5,
+        3
+      ],
+      "official_section_scores": {
+        "a": 2,
+        "b": 5,
+        "c": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        6,
+        9
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        3,
+        3
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The stated magnetic inclination is from the disk plane. The potential test expands in the cylindrical displacement about the launch radius, and the angular-momentum budget assumes corotation until decoupling.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_03c47a4303074db2e11d82092b44d16b6481af421d9e7ca42230e3aeb00410a1",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "Great Dimming of Betelgeuse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2.5,
+        2.5,
+        1.5,
+        3.5
+      ],
+      "official_section_scores": {
+        "a": 2.5,
+        "b": 2.5,
+        "c": 1.5,
+        "d": 3.5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        9,
+        11
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        4,
+        5
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        4,
+        4
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Read the normal pulsation minimum and the dimming minimum independently from the official light curve. The specified covering factor changes the transmitted fraction before converting optical depth to ejected mass.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f27e2086a790f72a037f048a3169c09e5549db5b2d5a09857665e9242c0d9544",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "Primordial Black Holes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        12,
+        13
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        5,
+        5
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The cosmological density is an order-of-magnitude expression. The organizer accepts specified alternative normalization factors and requires the lifetime threshold to be a non-strict lower bound.",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "deduction",
+          "points": 0.5,
+          "condition": "Replace the required lifetime inequality ≥ age of the Universe by equality alone or by a strict inequality.",
+          "pdf_page": 6
+        }
+      ],
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b4bb79b4451f8607e49b9c4123712b127c00b517aae6c318e602e75d0dfb7c56",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Solar Neutrinos: From Experimental Measurement to Core Temperature Modeling",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_astrophysics",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        9,
+        10
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        6,
+        9
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 6,
+        "c": 9
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        14,
+        18
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        6,
+        8
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        6,
+        6
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The official rubric accepts a derivative-based sensitivity derivation and gives separate partial credit for the full nonlinear numerical substitution without the requested linearization derivation.",
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "alternative_method_credit",
+          "points": 5,
+          "condition": "Differentiate the reaction law correctly to obtain the thermal sensitivity coefficient.",
+          "pdf_page": 8
+        },
+        {
+          "section": "c",
+          "kind": "alternative_method_credit",
+          "points": 4,
+          "condition": "Solve the unapproximated ratio equation numerically for the temperature change without deriving the requested linearization.",
+          "pdf_page": 8
+        }
+      ],
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_423cfbed888a061ce2df7f5fcdc796017a450f4a58ac6ffb384b4ee8724721ea",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Zenith Blind Spot",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "official_section_scores": {
+        "a": 4,
+        "b": 4,
+        "c": 3,
+        "d": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        19,
+        21
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        8,
+        10
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        7,
+        8
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The sign of azimuthal velocity follows the azimuth and hour-angle conventions and the geometry of the specified transit. The time in the blind region uses the permitted locally straight path.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_87b11af96b3c046244135351a9c506e4c1279dadd153ff7cb5f5572485759e2d",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "Evolved Star Spirals",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        10,
+        12
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 25.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2,
+        4,
+        2,
+        2,
+        6,
+        7,
+        2
+      ],
+      "official_section_scores": {
+        "1a": 2,
+        "1b": 4,
+        "1c": 2,
+        "1d": 2,
+        "2a": 6,
+        "2b": 7,
+        "2c": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        21,
+        26
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        10,
+        12
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        9,
+        11
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The ellipse relation in the zero line-of-sight velocity channel uses local semiaxes from the shell parametrization. The projected spiral follows a family of scaled contours.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_58eff027fb8474a24bbe500c0e348c8e4929096804a83780e8d9e4f3c06ce655",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Gravitational Lensing and Delay",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        12,
+        14
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2,
+        3,
+        3,
+        7,
+        2,
+        3
+      ],
+      "official_section_scores": {
+        "1a": 2,
+        "1b": 3,
+        "1c": 3,
+        "1d": 7,
+        "2a": 2,
+        "2b": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        26,
+        35
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        12,
+        14
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        12,
+        13
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The gravitational delay uses the stated differential approximation with a chosen large-radius reference. The rubric permits upper integration limits below 1 au and retains the specific solar bending tolerance.",
+      "official_partial_credit_policies": [
+        {
+          "section": "1b",
+          "kind": "deduction",
+          "points": 0.5,
+          "condition": "Give the angular radius with a negative sign.",
+          "pdf_page": 12
+        },
+        {
+          "section": "2a",
+          "kind": "full_credit_range",
+          "lower": 1.75,
+          "upper": 1.78,
+          "unit": "arcsec",
+          "pdf_page": 14
+        },
+        {
+          "section": "2b",
+          "kind": "accepted_alternative",
+          "condition": "Integration from the solar radius to a chosen reference below 1 au.",
+          "pdf_page": 14
+        }
+      ],
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_21635753b42cd414509a0fdd2f88ca681fdf8eb508a823eca802c6bd35eddfb8",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "The Chevallier-Polarski-Linder Parametrization for Dynamical Dark Energy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        14,
+        15
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 5,
+        "c": 5,
+        "d": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        35,
+        39
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        14,
+        16
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        14,
+        14
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The supplied cosmological model uses negligible matter pressure. The high-redshift density hierarchy criterion follows by comparing asymptotic powers and assumes comparable finite positive present-day densities.",
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1085323fb297ef1e0d11a3e8b438732d5781152324b1f0521e1f6bf5391e1675",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Physics of Jupiter’s Interior",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_interiors",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        15,
+        18
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        6,
+        8,
+        3,
+        6,
+        7,
+        14
+      ],
+      "official_section_scores": {
+        "1a": 6,
+        "1b": 6,
+        "1c": 8,
+        "1d": 3,
+        "2a": 6,
+        "2b": 7,
+        "2c": 14
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        39,
+        49
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        16,
+        21
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        15,
+        18
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the piecewise hydrostatic model and the given interpolation assumptions. Each missing plot axis unit triggers an official deduction. The mixed case preserves both total planetary mass and total rock mass.",
+      "official_partial_credit_policies": [
+        {
+          "section": "1c",
+          "kind": "deduction",
+          "points": 0.5,
+          "application": "per_graph",
+          "condition": "Omit axis units.",
+          "pdf_page": 19
+        }
+      ],
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4fdbe6f1ce2cd2a38391314381953ffd5ce02ea81eb07420bf896a95ffbf3881",
+      "source_id": "src_05d7acc1ee14132d874c859e1255ea08efe7569e8a97ef680c4158d4bf5eab60",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2026,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "Superluminous Galaxies in the Early Universe",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2026_T_EN.pdf",
+      "sha256": "26ad258a88f40dc7c33093c7e3dc92784c71c7d1b0bea9adddb9c13be8522e55",
+      "pages": 20,
+      "page_range": [
+        18,
+        20
+      ],
+      "source_url": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/question.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50.0,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10,
+        3,
+        8,
+        6,
+        7,
+        5,
+        4,
+        7
+      ],
+      "official_section_scores": {
+        "1a": 10,
+        "1b": 3,
+        "2": 8,
+        "3a": 6,
+        "3b": 7,
+        "3c": 5,
+        "4a": 4,
+        "4b": 7
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2026_TS.pdf",
+      "official_solution_sha256": "6cf8ccfcd1bc702e2c21e6ce7d854660cefb8f1686aef373753f501475ba7fef",
+      "official_solution_page_range": [
+        49,
+        57
+      ],
+      "issuer_solution": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/solution.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2026_TM.pdf",
+      "official_marking_scheme_sha256": "5a3aac8213c6ddfaa63152251d6302001ef69fc507126a8ab64a26a5fabb3679",
+      "official_marking_scheme_page_range": [
+        21,
+        25
+      ],
+      "issuer_marking_scheme": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/marking-scheme.pdf",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2026_TA.pdf",
+      "official_answer_sheet_sha256": "965bd85c3cbb1fd37cc51f9517b978df73bbb08096e3f89202276ac293d30b7a",
+      "official_answer_sheet_page_range": [
+        19,
+        20
+      ],
+      "issuer_answer_sheet": "https://www.ioaa2026.vn/files/problems-and-solutions/theory/summary-answer-sheet.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Separate redshift dimming, observed flux corrections, and the opacity-dependent Eddington limits. The rubric gives numeric tolerance bands for the surface luminosity density and maximum star-formation surface density.",
+      "official_partial_credit_policies": [
+        {
+          "section": "2",
+          "kind": "numeric_tolerance",
+          "full_credit_range": [
+            54000000000000.0,
+            55000000000000.0
+          ],
+          "half_credit_bounds": [
+            53500000000000.0,
+            55500000000000.0
+          ],
+          "unit": "solar luminosities per square kiloparsec",
+          "pdf_page": 22
+        },
+        {
+          "section": "3b",
+          "kind": "numeric_tolerance",
+          "full_credit_range": [
+            990,
+            1010
+          ],
+          "half_credit_bounds": [
+            980,
+            1020
+          ],
+          "unit": "solar masses per year per square kiloparsec",
+          "pdf_page": 23
+        }
+      ],
+      "result": "ioaa-2026-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

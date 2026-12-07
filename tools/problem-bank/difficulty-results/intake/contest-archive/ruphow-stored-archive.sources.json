@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_d9d1f8a9696aebb9e256b39ed8ea245048d5d411ba6e361b6138e537d04c0886",
+      "source_id": "src_ec11e7065df80ae0313c0b5c4631bbcabe56c7a2541cfd27ee3ab190b7e852f1",
+      "locator": "theory/T1",
+      "competition": "ruphow",
+      "year": 2026,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Газ с переменной теплоемкостью",
+      "filename": "RuPhOW_2026_T1_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2026_T1_RU.pdf",
+      "sha256": "8845f09a00ebdeed83227db17bc4f37b27a00522cc52a0bcd2da558d9f9608dd",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/4667",
+      "maximum_points": 9,
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2026_T1S.pdf",
+      "official_solution_sha256": "5cbdfbe4d811f0360ff1617b362091c51543ae31f53a9377758008c473781d60",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4fe96183aa8e3e6c6d81a64cfed6125f0419f6e2edd2c9da887643ce64a966bb",
+      "source_id": "src_a9145bcda83a9aa909fe6387ff07db103997c7272d955c7480ec5a0e56c39a3e",
+      "locator": "theory/T2",
+      "competition": "ruphow",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Вращающаяся среда",
+      "filename": "RuPhOW_2026_T2_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2026_T2_RU.pdf",
+      "sha256": "4a8d9cd60501ad1ff71d83e55f1f8a5da65976a1f8818abf7f669761e516e4dc",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/4672",
+      "maximum_points": 11,
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2026_T2S.pdf",
+      "official_solution_sha256": "389eedc4db91ce6decd2bec14e4475cb05b2553134507327d8f69bba0549b489",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3d60203320741344d0d27fe9aaba9805b9d35fa8ebeef7685bd11c7fc69c8c45",
+      "source_id": "src_9bcfade0befdba6bfa2566e8b4f9ba5fcc5a5f63bc7c09a571cb1b50e5dee14b",
+      "locator": "theory/T1",
+      "competition": "ruphow",
+      "year": 2025,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Разматывающаяся лента",
+      "filename": "RuPhOW_2025_T1_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2025_T1_RU.pdf",
+      "sha256": "1666fc88f279de58303a877d4e739a6fd3abc20b7cf98232a5405caadafc27a5",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/3970",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2025_T1S.pdf",
+      "official_solution_sha256": "8c0a2ba212352a8768a2fbddb7c1efe5dd4db96891c1d34097b2ef40634530e8",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 12,
+      "grading_status": "distinguish_contact_and_finite_length_bounds",
+      "grading_note": "Use the mass still moving for the kinetic energy and the derivative of total momentum for force. Compare the first loss of contact with the finite tape length.",
+      "official_section_maximum_points": [
+        6.7,
+        5.3
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_44fac6dcd737804f1bbcb8db921ebee9cec35651bc6288bae51f5f49fbcf2cf8",
+      "source_id": "src_ddeaf0964f3f0df92e1a0b0956a39bba72aa5ee3af6ebf1516e9485879ef2620",
+      "locator": "theory/T2",
+      "competition": "ruphow",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Эффективный цикл",
+      "filename": "RuPhOW_2025_T2_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2025_T2_RU.pdf",
+      "sha256": "21353a33e482d9a9fc67fbe8daa5ccfc16c413b22657b75c440eaaa7a19f57f4",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/3969",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2025_T2S.pdf",
+      "official_solution_sha256": "8cfded03419008c1192db1ae9dc1250e8700a63f0676ae96e0f6699457fbe495",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 8,
+      "grading_status": "integrate_variable_carnot_refrigerator_cost",
+      "grading_note": "The temperature changes during both cooling legs, so refrigerator work uses the instantaneous reversible coefficient. The requested efficiency is the ratio defined in the question.",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_52c7e0ede2da62b98d2aee8a0c5cf9fcd8515034e87903619274f631a1a84c6c",
+      "source_id": "src_539e608ccb51581af60b6002de0bae7e2a2fc70a2b3368b96cec0fb96d3e0631",
+      "locator": "theory/T1",
+      "competition": "ruphow",
+      "year": 2024,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Соскальзывающая верёвка",
+      "filename": "RuPhOW_2024_T1_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2024_T1_RU.pdf",
+      "sha256": "6eb6382d56ef6855932b85b8aec820365323de4199b31a364710b2aa7035e877",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/3575",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2024_T1S.pdf",
+      "official_solution_sha256": "8606135a26db372030910aa4aa00882525355d205de89589772a8d21e40848f6",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 12,
+      "grading_status": "compare_two_pulley_contact_thresholds",
+      "grading_note": "Evaluate the contact condition at each pulley and use the first admissible threshold. The spring configuration uses its own effective potential.",
+      "official_section_maximum_points": [
+        7.5,
+        4.5
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9f521576bd10081217d3351b0778c0de5cdbc02ce66178a4fb1b62f981d319c9",
+      "source_id": "src_b0d0450ebb112f121a7c617de58e51834fc9f07b49f93fb08b689b03589e0f73",
+      "locator": "theory/T2",
+      "competition": "ruphow",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Посреди моста",
+      "filename": "RuPhOW_2024_T2_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2024_T2_RU.pdf",
+      "sha256": "7b67c609e574f6c1dee18a81385952b35f0074668f3bd9dd91df4fe01aaa6d61",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/3553",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2024_T2S.pdf",
+      "official_solution_sha256": "9a3e72d17ad2d8d415a8d4d61eec5a0ed1b92e43c64236596ebe7043600a430f",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 8,
+      "grading_status": "match_piecewise_transient_and_dissipation",
+      "grading_note": "Preserve continuity of the capacitor voltage at the nonlinear-element threshold and integrate dissipation only in the requested branch.",
+      "official_section_maximum_points": [
+        3,
+        5
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_27e37508cf1b5689d8b980b0b8a2dd78855f222a2e33d71e382a01c7b8c2d153",
+      "source_id": "src_5e3420f125ac34f3b42f4a8f160e8f662226ec40229d775c50ddaf2f569e645e",
+      "locator": "theory/T1",
+      "competition": "ruphow",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Конденсатор с переменным напряжением",
+      "filename": "RuPhOW_2023_T1_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2023_T1_RU.pdf",
+      "sha256": "465b37468fef285fc23367bf3d820fc22277d1edab1942f9e4f9bece1df42b42",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/2928",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2023_T1S.pdf",
+      "official_solution_sha256": "ab780083e88cf7d0fc19e6f93182107ad60f4d48a5dd70224f5c2adb3769a789",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Stored answer sheet, organizer online statement and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "hold_answer_sheet_and_output_peak_conflict",
+      "grading_note": "Stored Russian, English and Korean problem PDFs are answer sheets. The organizer page has the full statement. Its C6 calls U1 the maximum even though U1 is defined at the input peak. The key distinguishes the later output maximum. Grade against a clarified prompt.",
+      "official_section_maximum_points": [
+        2,
+        4.5,
+        3.5
+      ],
+      "source_pdf_content": "response_sheets_only",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_4ea9c2aa0ab4e4c685a25727461d364544119a389ab9befed805fc302129f3be",
+      "source_id": "src_e66c03da417c5936a766fded7a6882ef5dd5d7768da59cbc7cb676ed3f83c5e3",
+      "locator": "theory/T2",
+      "competition": "ruphow",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Лучи света в атмосфере",
+      "filename": "RuPhOW_2023_T2_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2023_T2_RU.pdf",
+      "sha256": "cd304297d1fd5ef614567f3b58574fc54873235ba6d587084a9064b960cc77f2",
+      "pages": 3,
+      "language": "RU",
+      "page_range": [
+        1,
+        3
+      ],
+      "source_page_url": "https://pho.rs/p/2901",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2023_T2S.pdf",
+      "official_solution_sha256": "4825ac5bf10c31bd26c2ba4bc3ab9f01fe0cb95987738451e77ae7788cd61524",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "preserve_signed_curvature",
+      "grading_note": "The signs of the index gradient and the ray curvature must be interpreted relative to the planet surface. A numerical comparison of magnitudes alone cannot determine apparent motion.",
+      "official_section_maximum_points": [
+        5.8,
+        4.2
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c0b907ed487e8c72e4c81a5cc1750fdcc2460f646886639f7e958342d8721e24",
+      "source_id": "src_18d2422a7775ee6a6bbc00003897d7eea319e6b0a81b8b817048a11c008e9ece",
+      "locator": "theory/T1",
+      "competition": "ruphow",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "''Несложный'' конденсатор",
+      "filename": "RuPhOW_2022_T1_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2022_T1_RU.pdf",
+      "sha256": "a3142f0a365fcb08eeccc02ea6dfe011e33f5f9cbe3465be3529cbd8008aa635",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/271",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2022_T1S.pdf",
+      "official_solution_sha256": "fe903824c3f142cd6eff58fb681afbeab7445566e8347d305428a116c5793307",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 9,
+      "grading_status": "separate_switch_sharing_and_leakage",
+      "grading_note": "The immediate charge sharing and subsequent leakage apply on distinct timescales. Score the moving-plate part independently of the dielectric applications.",
+      "official_section_maximum_points": [
+        3,
+        3,
+        3
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2ffac6291a3f13b031533a4ceedb0f82e879fad810a922df499f2e60ee9ece30",
+      "source_id": "src_5da8a720adcce6958ac80d321a64452870e0e85d3f63912e0458f3fdeeb4ce9c",
+      "locator": "theory/T2",
+      "competition": "ruphow",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Переходные процессы в сложной цепи",
+      "filename": "RuPhOW_2022_T2_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2022_T2_RU.pdf",
+      "sha256": "2a911e728208d43873dc4fde1e4275ba11f94be4c18a5aa7ef58562e6bc58e72",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/274",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2022_T2S.pdf",
+      "official_solution_sha256": "ffbf614e0af4003e0d3c85be4863b419a659632e45542d7ae124979e92bab0f8",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 6,
+      "grading_status": "distinguish_switch_impulse_and_resistor_heat",
+      "grading_note": "The ideal-source switching loss is separated from later heat in the two finite resistances. The initial state of the two-mode transient follows the switching impulse.",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_28e035b94fda491a360c7ff224d23b06ca04827123cde2be69c24e94466bfc95",
+      "source_id": "src_61ff0808607995f7bc00ab24d89c415c8271d9b8efb83499e8acd0052cc922fe",
+      "locator": "theory/T1",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Тише, мыши...",
+      "filename": "RuPhOW_2021_T1_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T1_RU.pdf",
+      "sha256": "e401a723ef09dcb1d5352454d35944ccb1f12655acec50eedfa0124daa345528",
+      "pages": 1,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "source_page_url": "https://pho.rs/p/69",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T1S.pdf",
+      "official_solution_sha256": "1ae34942aaba33e0c02d906fdaf47f6117d42f4962706e26f8ddbc2b964d8d64",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "require_original_photograph_scale",
+      "grading_note": "The second part needs the original point locations and scale marker. Use relative motion before enforcing the perpendicular velocity condition.",
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_97f0610f9df2774224eb2e23e69e297f8799e80b60367c0d704a5de21418eeca",
+      "source_id": "src_04f0ef5868743c0bfe55ce3387577fc0d0c86ad9aaec93d22c18f041108729ba",
+      "locator": "theory/T2",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Душ",
+      "filename": "RuPhOW_2021_T2_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T2_RU.pdf",
+      "sha256": "e9090abd20096fc255dd1852a415656df3e798e8fdc38129738a6e262e7a025a",
+      "pages": 1,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "source_page_url": "https://pho.rs/p/65",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T2S.pdf",
+      "official_solution_sha256": "815766ef0a22423ee8129a3897c7275fbf74d868abe2162abcb4a7dfaf558728",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "hold_inclusive_force_interval",
+      "grading_note": "At the lower equality the system approaches the barrier at zero speed and does not complete a turn in finite time. The upper equality gives a degenerate initial equilibrium and must be reconciled with the stated stability.",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_18a06088e17b29a1bb210745f51e6cda3d5f703dee417d2b11b8d32c11acb642",
+      "source_id": "src_23541f67d495a760408d6bd9ec954ae614935d27ae0c90afb8f1831be1c297f2",
+      "locator": "theory/T3",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "Цилиндр с нагревателем",
+      "filename": "RuPhOW_2021_T3_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T3_RU.pdf",
+      "sha256": "ce918f99e0096832422cac3bcbc45c5470aa26b3a0bbb8172e5fcb97a28845cd",
+      "pages": 1,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "source_page_url": "https://pho.rs/p/67",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T3S.pdf",
+      "official_solution_sha256": "9c8e2c82e073e7ab8fbd230efbc64b34db616986b8dbce69705087bdd9a672e0",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "use_isothermal_compartment_constraint",
+      "grading_note": "Pressure equalizes at the frictionless piston; only the unheated compartment is held isothermal.",
+      "official_section_maximum_points": [
+        3,
+        7
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e90eea1de1f102a8d943ac38a78c5cb050bb5a76edebd4bc8c1a1c3a06ca9554",
+      "source_id": "src_e5540424a20d15220bc5a098a7947996dbf1229d34a947658e204778941151d2",
+      "locator": "theory/T4",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T4",
+      "paper_part": "T4",
+      "title": "Ток в шестиугольной пластине",
+      "filename": "RuPhOW_2021_T4_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T4_RU.pdf",
+      "sha256": "c6f789f0fde7bcf0f34c9dd1e3ad2984e3c124e23666b76f547880b78e2e1795",
+      "pages": 1,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "source_page_url": "https://pho.rs/p/68",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T4S.pdf",
+      "official_solution_sha256": "03673c8c5ac106fb9e79101760d7289cefdc8f8de2bb93a4ec2fff8ce33702ef",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "hold_hexagon_diagram_and_text_conflict",
+      "grading_note": "The text gives current at A, B, C and D with x pointing left. The diagram shows a different terminal assignment and x pointing right. The official solution follows yet another terminal description; check against the intended diagram before scoring.",
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f7f3254f5fde1252638741ebe6204e0106c35bd8c895ce163296f398b6f39be5",
+      "source_id": "src_395a0fe3235cb9e54f54b2bda279592170607cdb47b537fc96b2920c7c0581ae",
+      "locator": "theory/T5",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T5",
+      "paper_part": "T5",
+      "title": "Нелинейный элемент",
+      "filename": "RuPhOW_2021_T5_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T5_RU.pdf",
+      "sha256": "125bdd31a1e0c82bf1046643b9620ea68222d3cbdf026c597b92de6be8998b93",
+      "pages": 1,
+      "language": "RU",
+      "page_range": [
+        1,
+        1
+      ],
+      "source_page_url": "https://pho.rs/p/80",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T5S.pdf",
+      "official_solution_sha256": "d440b883ef941c7158fae1c03248594fafcb42be1d8066aeef39d1ddd9d82222",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "keep_element_power_and_capacitor_energy_rate_separate",
+      "grading_note": "The requested two maxima are for different functions of the circuit state. The stated initial potential constrains which times are accessible.",
+      "official_section_maximum_points": [
+        2,
+        8
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8b2042c893f791274af1b44ebab6c7fb47114861fd9724fd8a60781ac6f932ce",
+      "source_id": "src_9bb7edeafe94d2f1aadd8ec659d7cff06728bd54d9c56063b607ac57444498f0",
+      "locator": "theory/T6",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T6",
+      "paper_part": "T6",
+      "title": "Поля заряженных тел",
+      "filename": "RuPhOW_2021_T6_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T6_RU.pdf",
+      "sha256": "b8df84ae4b1f85d9116fdc0166c7dfab780334e44a955dd1075df3da81d0e03c",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/66",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T6S.pdf",
+      "official_solution_sha256": "435873ca1f42bfc0b9466fb3920534d86762320aaaf0e7b221c75886b3b29297",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "retain_numerical_cylinder_integral",
+      "grading_note": "The final part leads to a non-elementary integral. Score its setup separately from the numerical evaluation.",
+      "official_section_maximum_points": [
+        2,
+        2,
+        6
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5ce8f4e87838f3598c158582b56f900903a388d383f754a5b793c7015e7549ac",
+      "source_id": "src_8d3aea2a8825057d83f9668b2e694844b2fc73ec929cf4a976a83f243915d7ad",
+      "locator": "theory/T7",
+      "competition": "ruphow",
+      "year": 2021,
+      "part": "T7",
+      "paper_part": "T7",
+      "title": "Длина тени",
+      "filename": "RuPhOW_2021_T7_RU.pdf",
+      "origin": "releases/download/pdf-ruphow/RuPhOW_2021_T7_RU.pdf",
+      "sha256": "78e39401b00b2233ed25ff4144befae77642152c03e35978212a317f11cfb70d",
+      "pages": 2,
+      "language": "RU",
+      "page_range": [
+        1,
+        2
+      ],
+      "source_page_url": "https://pho.rs/p/70",
+      "official_solution": "releases/download/pdf-ruphow/RuPhOW_2021_T7S.pdf",
+      "official_solution_sha256": "23a70a5ee47c3116f75f1504dd15a97e17c0676e8136811fd479d774526794fd",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original problem and published solution checked",
+      "maximum_points": 10,
+      "grading_status": "use_original_piecewise_shadow_plot",
+      "grading_note": "The quantitative final part uses the two plateaus, slopes and endpoints on the original graph. Carry forward the ray-boundary conditions when scoring the preceding parts.",
+      "official_section_maximum_points": [
+        1.5,
+        3.5,
+        2,
+        3
+      ],
+      "result": "ruphow-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

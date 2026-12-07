@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_37044e073a086010c36844bc4c74b55a96bc7dd3289b0c68875d99c658d30478",
+      "source_id": "src_bca0ae343c01b2a05624edfb516fa701eaab469270f59b62633a09c0afc7446d",
+      "locator": "experiment/P1",
+      "competition": "owao",
+      "year": 2023,
+      "part": "P1",
+      "paper_part": "P1",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Kholshevnikov Metric",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2023_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2023_P_EN.pdf",
+      "sha256": "5fa1fcfa2a9abcbfc1ca094a0c1c371b3c86d94a44c1a2646a8935be9be7be59",
+      "pages": 4,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2023_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2023_S.pdf",
+      "official_solution_sha256": "fe0773ab8345dd78a9d2e7fb972110ba497386878b072f42e46cd003ea8d2323",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2023_S.pdf",
+      "official_marking_scheme_sha256": "fe0773ab8345dd78a9d2e7fb972110ba497386878b072f42e46cd003ea8d2323",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "a": 5,
+        "b": 5,
+        "c": 6,
+        "d": 4
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        6,
+        4
+      ],
+      "official_component_scores": {
+        "a": {
+          "coordinate_transform": 3,
+          "all_meteoroid_plot": 2
+        },
+        "b": {
+          "metric_calculation": 3,
+          "highlight_geminids": 2
+        },
+        "c": {
+          "three_distributions": 6
+        },
+        "d": {
+          "coordinate_medians": 4
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "prerequisite",
+          "pdf_page": 6,
+          "condition": "Apply the elliptical-orbit condition and the logarithmic distance threshold before counting and highlighting accepted meteoroids."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Award two points separately for each of the three distributions. The peak activity date follows from the event-day histogram."
+        },
+        {
+          "section": "d",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Award one for each of the four coordinate medians."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Rotate the full catalogue to ecliptic coordinates, compute a six-component orbital metric, filter elliptic orbits, and summarize the accepted Geminid group.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-P-files.zip",
+      "required_original_data": [
+        "catalog2018.csv"
+      ],
+      "worked_figure_pdf_pages": [
+        3,
+        4,
+        5
+      ],
+      "original_constants_pdf_page": 4,
+      "practice_prompt_scope": "section_1_only",
+      "independent_reference": {
+        "reference_u": [
+          -0.2018,
+          0.02944,
+          0.48279
+        ],
+        "reference_v": [
+          -0.30245,
+          -0.33825,
+          -0.1058
+        ],
+        "first_two_sample_row_log_metrics": [
+          0.01087468,
+          -0.21875841
+        ]
+      },
+      "rubric_reference": {
+        "geminid_count": 2742,
+        "most_active_date": "December 14",
+        "median_equatorial_degrees": [
+          113.29,
+          32.37
+        ],
+        "median_ecliptic_degrees": [
+          109.94,
+          10.76
+        ]
+      },
+      "result": "owao-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_8b28090940764cf9a720682795e23b21267779ccea5c5407998c99ae6326239c",
+      "source_id": "src_bca0ae343c01b2a05624edfb516fa701eaab469270f59b62633a09c0afc7446d",
+      "locator": "experiment/P2",
+      "competition": "owao",
+      "year": 2023,
+      "part": "P2",
+      "paper_part": "P2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Metallica",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "OWAO_2023_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2023_P_EN.pdf",
+      "sha256": "5fa1fcfa2a9abcbfc1ca094a0c1c371b3c86d94a44c1a2646a8935be9be7be59",
+      "pages": 4,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2023_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2023_S.pdf",
+      "official_solution_sha256": "fe0773ab8345dd78a9d2e7fb972110ba497386878b072f42e46cd003ea8d2323",
+      "official_solution_page_range": [
+        7,
+        11
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2023_S.pdf",
+      "official_marking_scheme_sha256": "fe0773ab8345dd78a9d2e7fb972110ba497386878b072f42e46cd003ea8d2323",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "a": 4,
+        "b": 2,
+        "c": 8,
+        "d": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        2,
+        8,
+        6
+      ],
+      "official_component_scores": {
+        "a": {
+          "define_alpha_elements": 1,
+          "three_examples": 3
+        },
+        "b": {
+          "metallicity_ratio": 2
+        },
+        "c": {
+          "metallicity_plot": 2,
+          "pearson_r": 3,
+          "anticorrelation_reason": 1,
+          "outlier_correction": 2
+        },
+        "d": {
+          "velocity_plot": 2,
+          "pearson_r": 3,
+          "correlation_reason": 1
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 11,
+          "condition": "Award one for the definition and one separately for each valid element example."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 11,
+          "condition": "Score the plot, numerical coefficient, explanation and re-fit after excluding minimum alpha enhancement separately."
+        },
+        {
+          "section": "d",
+          "kind": "prerequisite",
+          "pdf_page": 11,
+          "condition": "The perpendicular speed combines radial and vertical components. Normalize by all three velocity components."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Interpret alpha elements and logarithmic abundances, compare full and outlier-filtered correlations and derive a cylindrical velocity ratio for orbital eccentricity.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-P-files.zip",
+      "required_original_data": [
+        "clusters.csv"
+      ],
+      "worked_figure_pdf_pages": [
+        8,
+        10
+      ],
+      "practice_prompt_scope": "section_2_only",
+      "published_catalogue_reference": "https://arxiv.org/abs/2309.17153",
+      "independent_reference": {
+        "metallicity_ratio_for_ngc6791": 1.3677288,
+        "shown_summary_correlation": [
+          -0.3579323,
+          -0.4867915,
+          0.8462657
+        ]
+      },
+      "rubric_reference": {
+        "oldest_cluster": "NGC 6791",
+        "correlation_before_exclusion": -0.358,
+        "correlation_after_exclusion": -0.487,
+        "velocity_eccentricity_correlation": 0.846
+      },
+      "result": "owao-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_50a60db2712d38864eb8cdc54dee3e3996b5ee60e3512f8cf6fa6712a6493e54",
+      "source_id": "src_bca0ae343c01b2a05624edfb516fa701eaab469270f59b62633a09c0afc7446d",
+      "locator": "experiment/P3",
+      "competition": "owao",
+      "year": 2023,
+      "part": "P3",
+      "paper_part": "P3",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Eclipse in Siberia",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "OWAO_2023_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2023_P_EN.pdf",
+      "sha256": "5fa1fcfa2a9abcbfc1ca094a0c1c371b3c86d94a44c1a2646a8935be9be7be59",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2023_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2023_S.pdf",
+      "official_solution_sha256": "fe0773ab8345dd78a9d2e7fb972110ba497386878b072f42e46cd003ea8d2323",
+      "official_solution_page_range": [
+        12,
+        14
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2023_S.pdf",
+      "official_marking_scheme_sha256": "fe0773ab8345dd78a9d2e7fb972110ba497386878b072f42e46cd003ea8d2323",
+      "official_marking_scheme_page_range": [
+        14,
+        14
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "shadow_method": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_component_scores": {
+        "shadow_method": {
+          "passage_duration": 5,
+          "arc_length": 5,
+          "geometry": 5,
+          "altitude_evaluation": 2,
+          "altitude_result": 3
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "shadow_method",
+          "kind": "accepted_alternative",
+          "pdf_page": 14,
+          "condition": "The solar-coordinate method also permits a full 20 points, and the projected-terminator method is capped at 15. Do not combine points from alternative methods."
+        },
+        {
+          "section": "shadow_method",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 14,
+          "condition": "Award separate credit for passage timing, angular geometry and the altitude estimate. The solution diagrams reproduce the geometry rather than the original time-sequence video."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Estimate the duration of the short rear-side antumbra transit, convert an approximate shadow chord to an angle and relate it to the solar altitude.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-P-files.zip",
+      "required_original_data": [
+        "eclipse1.mp4",
+        "eclipse2.mp4"
+      ],
+      "practice_prompt_scope": "section_3_only",
+      "worked_figure_pdf_pages": [
+        12,
+        13
+      ],
+      "original_video_urls": [
+        "https://youtu.be/nsWVPedsQNk",
+        "https://youtu.be/Lw7GGm0U94g"
+      ],
+      "alternate_method_points": {
+        "solar_coordinates": {
+          "local_time": 4,
+          "rotation_assumption": 2,
+          "shadow_coordinates": 4,
+          "solar_declination": 2,
+          "time_to_sunset": 3,
+          "altitude_evaluation": 2,
+          "altitude_result": 3
+        },
+        "terminator": {
+          "distance_from_terminator": 5,
+          "latitude_correction": 5,
+          "altitude_evaluation": 2,
+          "altitude_result": 3
+        }
+      },
+      "independent_reference": {
+        "estimate_using_key_inputs_degrees": 4.40015,
+        "eclipse_catalogue_solar_altitude_degrees": 4.1,
+        "eclipse_catalogue_url": "https://www.eclipsewise.com/solar/SEprime/2101-2200/SE2120Jul25Aprime.html"
+      },
+      "result": "owao-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

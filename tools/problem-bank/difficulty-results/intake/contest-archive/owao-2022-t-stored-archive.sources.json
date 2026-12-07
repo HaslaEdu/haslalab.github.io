@@ -1,0 +1,689 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c1cfb7443455ad9a8553edb4347c4124b11b77dbc482763fdc8adc0983eb9f8e",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T1",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Slow down and shine",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "proper_motion": 3,
+        "projected_trajectory_geometry": 3,
+        "magnitude_equation": 3,
+        "numerical_result": 1
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "projected_trajectory_geometry",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "The sine rule and conservation of the sightline cross velocity both establish that proper motion varies as inverse distance squared."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Use rectilinear motion to relate the changing transverse velocity to the distance and apply the inverse-square law and magnitude scale.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        1
+      ],
+      "independent_reference": {
+        "distance_ratio": 1.41421356,
+        "magnitude_change": 0.75257499
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3be376041bb51014f50b19f5e4b3728a98b1fe700e6aef1779d78b18184e56ec",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T2",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Mysterious Mercury",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "synodic_concept": 1,
+        "synodic_period": 2,
+        "elongation_geometry": 2,
+        "evening_elongation_date": 2,
+        "constellation": 3
+      },
+      "official_section_maximum_points": [
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "elongation_geometry",
+          "kind": "prerequisite",
+          "pdf_page": 2,
+          "condition": "Choose the shorter angular interval from eastern to western elongation consistent with Mercury’s faster heliocentric motion. The lunar occultation before the eclipse determines the morning branch."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Establish that the October elongation was in the morning and calculate the earlier eastern elongation from the circular synodic geometry and the Sun’s ecliptic position.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "synodic_period_days": 115.82007,
+        "backward_interval_days": 43.26011,
+        "elongation_degrees": 22.76796,
+        "date": "2022-08-27",
+        "constellation": "Virgo"
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_271a0a6d5d2eaeb4b9b918d36d839c5e4a36e95328663bac3646844a4af08dc2",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T3",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Anti-Earth",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "orbital_geometry": 2,
+        "crossing_time": 4,
+        "separation_justification": 3,
+        "visibility_conclusion": 1
+      },
+      "official_section_maximum_points": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "crossing_time",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "Kepler’s area law and the eccentric-anomaly equation are accepted with the same one, two and one point subdivisions."
+        },
+        {
+          "section": "separation_justification",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "An argument relying only on a rough two-degree displacement earns one of three. A worked angular calculation or valid geometric separation bound can earn three."
+        },
+        {
+          "section": "visibility_conclusion",
+          "kind": "model_dependence",
+          "pdf_page": 4,
+          "condition": "Geometric visibility is interpreted as being outside the solar disk. An actual detection claim depends on phase, brightness and solar glare."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Apply equal swept areas or Kepler’s equation to both minor-axis crossings, then compare the hypothetical planet’s angular separation with the apparent solar radius.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "earth_crossing_days": 90.34418,
+        "anti_earth_crossing_days": 92.28582,
+        "time_difference_days": 1.94164,
+        "geometric_elongation_degrees": 1.91359
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1aacad7f2080f20c24d1e118032ff2e9fcadf54f8defbc0e426ecb95b851d9d6",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T4",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Red Skies",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "intrinsic_binary_colors": 3,
+        "airmass": 1,
+        "wavelength_scaling": 2,
+        "color_excess_equality": 2,
+        "color_excess_values": 1,
+        "final_colors": 1
+      },
+      "official_section_maximum_points": [
+        3,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "intrinsic_binary_colors",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Correct magnitude combination earns two, and the two intrinsic indices earn half a point each."
+        },
+        {
+          "section": "color_excess_equality",
+          "kind": "model_dependence",
+          "pdf_page": 6,
+          "condition": "The expected equality follows from the problem’s fixed mean filter wavelengths and common line of sight. Broad-band effective wavelengths can depend on the spectrum outside that approximation."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Convert component magnitudes to flux and add them band by band. Apply the fixed effective wavelengths and oblique atmospheric optical path to the combined color indices.",
+      "grading_status": "source_verified",
+      "original_table_pdf_pages": [
+        1
+      ],
+      "independent_reference": {
+        "atmospheric_extinction_u_b_v": [
+          2.05497,
+          0.9452,
+          0.42426
+        ],
+        "observed_b_minus_v": 0.99954,
+        "observed_u_minus_b": 0.66816
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_12f1f839f6d6654b9e3c13a0aef19f632ae12324eb9a94148469aaee4c88fbca",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T5",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Follow the Shadow",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        8,
+        8
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "autumnal_equinox": 2,
+        "descending_node": 2,
+        "lunar_phase": 2,
+        "stellar_coordinates": 2,
+        "event_date": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "stellar_coordinates",
+          "kind": "model_dependence",
+          "pdf_page": 8,
+          "condition": "The solution uses the peak projected orbital inclination and the grazing-plane approximation. Accept a near-autumnal-equinox position, about 12 h and zero declination, within that model."
+        },
+        {
+          "section": "event_date",
+          "kind": "numeric_tolerance",
+          "pdf_page": 8,
+          "condition": "The source expects the June solstice, about June 22. The prompt does not give a year to fix a civil date exactly."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Along the projected grazing track, infer an equatorial star and a lunar inclination equal to the sum of the obliquity and lunar orbital tilt, then use local midnight to identify the seasonal date.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        7
+      ],
+      "independent_reference": {
+        "track_angle_degrees": 28.5,
+        "approximate_star_right_ascension_hours": 12,
+        "approximate_star_declination_degrees": 0,
+        "approximate_solar_right_ascension_hours": 6
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7fa0b4c54ac2c237c11a06317f2772193756d3a6c6540cb00b6f0e38af626777",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T6",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "Orbital Time Machine",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "hubble_distance": 2,
+        "energy_flux": 3,
+        "photon_flux_and_bandpass": 3,
+        "elapsed_time": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "photon_flux_and_bandpass",
+          "kind": "accepted_alternative",
+          "pdf_page": 10,
+          "condition": "A justified mean photon energy and passband approximation earns credit, as does a photon-weighted Planck integral. The frequency radiance peak is distinct from the photon-number spectral peak."
+        },
+        {
+          "section": "elapsed_time",
+          "kind": "model_dependence",
+          "pdf_page": 10,
+          "condition": "The key estimates 23 days ignoring arrival-rate time dilation. The same geometric distance and a numerical Planck integral give 25.3 days, or 30.4 days with an explicit factor of 1+z for time dilation. Credit consistent distance and photon-rate conventions."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Estimate distance and received luminosity, transform the detector passband and count photons from a solar blackbody rather than weighting them by energy.",
+      "grading_status": "source_verified",
+      "rubric_reference": {
+        "elapsed_days": 23
+      },
+      "independent_reference": {
+        "blackbody_photon_band_fraction": 0.8913034,
+        "elapsed_days_without_rate_dilation": 25.31929,
+        "elapsed_days_with_rate_dilation": 30.38315
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_a61da2305e7ac6c7f7ee1a47bf34cd37d49fa694ed12d4ee66833cc052fa9249",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T7",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "Polar Wi-Fi",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        13,
+        13
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "orbital_diagram": 2,
+        "distance": 3,
+        "total_speed": 2,
+        "doppler_shift": 3
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "distance",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 13,
+          "condition": "One point each for anomaly, geocentric radius and observer range. An algebraic horizon equation can obtain the radius before the anomaly."
+        },
+        {
+          "section": "doppler_shift",
+          "kind": "accepted_alternative",
+          "pdf_page": 13,
+          "condition": "Use velocity components or the orbital angle construction. One point each for projected velocity, Doppler conversion and both rise/set signs."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Intersect the eccentric polar orbit with the polar tangent plane, use vis-viva and project the orbital velocity on the local horizontal for both Doppler signs.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        11
+      ],
+      "independent_reference": {
+        "observer_range_km": 12741.509,
+        "total_speed_km_per_s": 5.4815,
+        "absolute_line_of_sight_speed_km_per_s": 0.62573,
+        "absolute_shift_hz": 5005.84
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1f941c0586057eab6079779fa657bcc6b071042d2425a124dcb9ad80c76531df",
+      "source_id": "src_034148cfc7ded4b6a6ae8dfd3c6acf58ecce59af8ab8a567b318f7724c69f4c7",
+      "locator": "theory/T8",
+      "competition": "owao",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Perfect Nebula",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "OWAO_2022_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2022_T_EN.pdf",
+      "sha256": "d4824acff1f5e8469d330b91f3f2376ea2bb7d868fe8f0f6c9f03a84e1b0e0e5",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2022_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_solution_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_solution_page_range": [
+        14,
+        15
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2022_TS.pdf",
+      "official_marking_scheme_sha256": "2474cd58c66f1826cdf61f59bc131199139e056a1641ec76008ae2d2e1cca436",
+      "official_marking_scheme_page_range": [
+        15,
+        15
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "transparent_distance": 2,
+        "irradiation_ratio": 2,
+        "optical_depth_bound": 2,
+        "transport_model": 2,
+        "distance_bound": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "transport_model",
+          "kind": "accepted_alternative",
+          "pdf_page": 15,
+          "condition": "The official scheme allows an adequate alternative energy transport model. The nebular dimensions and scattering optical depth are not specified independently."
+        },
+        {
+          "section": "irradiation_ratio",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 15,
+          "condition": "For equal thermal emissivities and isotropic background heating, the direct-to-background flux ratio is 2^4-1=15. The slab paragraph prints 16, leading to 1/8 in place of 2/15 under that paragraph’s own approximation."
+        },
+        {
+          "section": "distance_bound",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 15,
+          "condition": "Within the adopted toy model an inequality receives two. Reporting only an equality receives one. Exact distance is underdetermined by the stated inputs."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Distinguish the Earth’s Sun in the distance modulus from the host star supplying heat. Use a stated scattering model to relate a temperature ratio to an optical-depth bound.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "transport_model",
+        "irradiation_ratio",
+        "distance_bound"
+      ],
+      "independent_reference": {
+        "unextincted_distance_pc": 11271.97,
+        "corrected_toy_slab_depth": 0.1333333,
+        "upper_distance_with_toy_slab_pc": 10545.01
+      },
+      "original_constants_pdf_page": 2,
+      "result": "owao-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

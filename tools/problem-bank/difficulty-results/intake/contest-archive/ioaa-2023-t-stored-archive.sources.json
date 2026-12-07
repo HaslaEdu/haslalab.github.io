@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_1eda19b66a99dfabf4e083c79342097bf0c5a770f3fe5544b092d6ec60138b92",
+      "source_id": "src_055cc579b1809f0728c3d64821d8dc962139c83f5013b116e3a469f28e87e3ff",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "Neptune",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2023_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "pages": 10,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 5,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_section_scores": {
+        "estimate": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_solution_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_marking_scheme_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The organizer accepts 1941 or 1942 under the circular-orbit assumptions, and 1943 under a physically valid more accurate calculation.",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "accepted_alternative",
+          "condition": "1941 or 1942 with the assumed circular orbits. Accept 1943 when supported by a physically correct method including additional effects.",
+          "pdf_page": 5
+        }
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_6b5314943d4a5e4fd6cb3d6f525fd2f4dfd3f12039eb4be8fe12b12f60d637cf",
+      "source_id": "src_055cc579b1809f0728c3d64821d8dc962139c83f5013b116e3a469f28e87e3ff",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Magnetic field",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2023_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "pages": 10,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 5,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        2
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_solution_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_marking_scheme_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_marking_scheme_page_range": [
+        7,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use nonrelativistic fundamental cyclotron emission in the stated plasma model. The proton line at the same field uses the mass ratio.",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "condition": "Accept 17.9, 18, or 20 kilotesla. Values with more than three significant figures are subject to deduction.",
+          "pdf_page": 7
+        },
+        {
+          "section": "b",
+          "kind": "full_credit_range",
+          "lower": 1.08,
+          "upper": 1.2,
+          "unit": "mm",
+          "pdf_page": 7
+        }
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_280938e6147fdc7a589751dd00971881dabca7d35e7fc04d401d43fd08612f94",
+      "source_id": "src_055cc579b1809f0728c3d64821d8dc962139c83f5013b116e3a469f28e87e3ff",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Microlensing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2023_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "pages": 10,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 5,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_section_scores": {
+        "estimate": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_solution_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_marking_scheme_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_marking_scheme_page_range": [
+        8,
+        8
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "A change in magnitude fixes the flux multiplier. Match photon counts using collecting area, which is proportional to squared diameter.",
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_3cb09a59edae172f229f55f56fe94c4bab199696ec0df245398c8334fb89cf73",
+      "source_id": "src_055cc579b1809f0728c3d64821d8dc962139c83f5013b116e3a469f28e87e3ff",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "Europa",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_interiors",
+      "filename": "IOAA_2023_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "pages": 10,
+      "page_range": [
+        9,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_solution_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_marking_scheme_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_marking_scheme_page_range": [
+        9,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Apply steady heat conduction through the shell and compare its required power with a mass-scaled terrestrial estimate. State the assumed effective conductivity and geometry.",
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_571c0a980032b1a8a49726994d008dbf4aacaced106fd21c2a42ac38209e3bf0",
+      "source_id": "src_055cc579b1809f0728c3d64821d8dc962139c83f5013b116e3a469f28e87e3ff",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "Dark Energy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2023_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "pages": 10,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 12,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        12
+      ],
+      "official_section_scores": {
+        "estimate": 12
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_solution_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_marking_scheme_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Short%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Subtract the present matter density from the stated critical density, convert to energy density and compare with matter scaling as the inverse cube of the scale factor.",
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_3efe3707f348866df07301f3a161e083547c7cb0ef65566f7e22d092dc80c5e0",
+      "source_id": "src_ae87d3a6ecd1b16c6495d64fc98780b0926b147453342ac00b39295eaab004ca",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Bolometer",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "pages": 16,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 13,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        13
+      ],
+      "official_section_scores": {
+        "estimate": 13
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_solution_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_marking_scheme_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": false,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The solution treats incoming sunlight as parallel to the axis, traces six specular reflections and assigns four points to that geometry before applying radiative scaling.",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "component_credit",
+          "points": 4,
+          "condition": "Show the six-reflection cavity geometry before using the reflectivity power.",
+          "pdf_page": 2
+        }
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_80a4451156b2495c9ee28d5e98e205817db11b2c8bc70b2b6497cb39597715d5",
+      "source_id": "src_ae87d3a6ecd1b16c6495d64fc98780b0926b147453342ac00b39295eaab004ca",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Libration",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "pages": 16,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 5,
+        "c": 5,
+        "d": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_solution_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_marking_scheme_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The key awards four of five surface-fraction points for its stated rough approximation, and uses near-coincidence of the latitude and longitude libration periods.",
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "alternative_method_credit",
+          "points": 4,
+          "condition": "Use the less accurate exposed-area approximation described in the rubric.",
+          "pdf_page": 4
+        }
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_be7835f1acde9b9e59753e44349b019e0c38e964b3e938fa3a561b43a39a5121",
+      "source_id": "src_ae87d3a6ecd1b16c6495d64fc98780b0926b147453342ac00b39295eaab004ca",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "Neutrinos",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "pages": 16,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_section_scores": {
+        "estimate": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_solution_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_marking_scheme_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": true,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The supernova count depends on electron loss per conserved nucleon. The Sun estimate uses the reaction energy and two neutrinos per fusion cycle. Both event rates need their own spherical dilution.",
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_0ea74a36c996e98469ffc237d456a75432f4e3a28f5348c2e7f1b80904cde95b",
+      "source_id": "src_ae87d3a6ecd1b16c6495d64fc98780b0926b147453342ac00b39295eaab004ca",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Second eclipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "pages": 16,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        9,
+        11
+      ],
+      "official_section_scores": {
+        "A": 9,
+        "B": 11
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_solution_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_solution_page_range": [
+        10,
+        12
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_marking_scheme_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_marking_scheme_page_range": [
+        10,
+        12
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": false,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The printed rearrangement for the System B radius ratio has the wrong sign. The primary-light-curve flux deficit and which stellar disk is hidden must be treated consistently. The key gives credit for proving the secondary curve is unique.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_answer_sheet_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_answer_sheet_page_range": [
+        9,
+        9
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "B"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "A",
+          "kind": "accepted_alternative",
+          "condition": "Grade matching contact times, depth and overall shape. Fine convexity and curve smoothness are outside the marking requirement.",
+          "pdf_page": 11
+        },
+        {
+          "section": "B",
+          "kind": "component_credit",
+          "points": 1,
+          "condition": "Show that only one secondary shape is compatible with the data by considering both possible primary eclipses or removing the initial assumption.",
+          "pdf_page": 12
+        }
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_079434f39a1d2bbfa356e857897b83306a0c02e282b6c351a5c82f3e136a104d",
+      "source_id": "src_ae87d3a6ecd1b16c6495d64fc98780b0926b147453342ac00b39295eaab004ca",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "Aldebaran",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "pages": 16,
+      "page_range": [
+        13,
+        13
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 25,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        5,
+        7,
+        7
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 5,
+        "c": 7,
+        "d": 7
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_solution_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_solution_page_range": [
+        14,
+        16
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T2_EN.pdf",
+      "official_marking_scheme_sha256": "8ca9fedec23c742e7b91fed524411ff9c657e0a932760895b51605882c1c6f97",
+      "official_marking_scheme_page_range": [
+        14,
+        16
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Medium%20Questions%20with_%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": false,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the local meridian geometry to convert the observed chord into latitude, then include observer motion before converting topocentric speed to angular speed.",
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_883967a3f8cf1ff4edaf041e5c0deeeb71bb36db5aa7cd16f82a4f73c90467dd",
+      "source_id": "src_991f944b7f109e6537de62ce852028a92ec6de362e6fa1d89342a05c480cce70",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "X-ray emission from galaxy clusters",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2023_T3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "pages": 11,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 30,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        16,
+        5,
+        3,
+        6
+      ],
+      "official_section_scores": {
+        "a": 16,
+        "b": 5,
+        "c": 3,
+        "d": 6
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "official_solution_sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "official_marking_scheme_sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": false,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The problem sets T11.c and T11.d at 3 and 6 points, while the published worked scoring gives 4 and 5. The combined total is unchanged. Retain the problem-sheet caps and hold these sections for human review.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c",
+        "d"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Published worked item is labeled 4 points while the statement gives 3.",
+          "pdf_page": 2
+        },
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Published worked components total 5 points while the statement gives 6.",
+          "pdf_page": 3
+        }
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_96ca002ac6a761752bcb1884c147ae46ea43348fe2af6c983dd046285cac1d04",
+      "source_id": "src_991f944b7f109e6537de62ce852028a92ec6de362e6fa1d89342a05c480cce70",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "DART",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2023_T3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "pages": 11,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 40,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        20,
+        15,
+        5
+      ],
+      "official_section_scores": {
+        "a": 20,
+        "b": 15,
+        "c": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "official_solution_sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "official_marking_scheme_sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": false,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Analyze the published planetary-defense observation with the given orbital and momentum model. The official key permits exact and first-order calculations with the required precision.",
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2d33f83be7e11dd779cd326d9c66ce8da39d41524ed5f2fb504349ee9d2c320e",
+      "source_id": "src_991f944b7f109e6537de62ce852028a92ec6de362e6fa1d89342a05c480cce70",
+      "locator": "theory/13",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 13,
+      "problem_code": "T13",
+      "title": "LISA",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_waves",
+      "filename": "IOAA_2023_T3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "pages": 11,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 45,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        25,
+        5,
+        15
+      ],
+      "official_section_scores": {
+        "a": 25,
+        "b": 5,
+        "c": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "official_solution_sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "official_solution_page_range": [
+        9,
+        11
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_T3_EN.pdf",
+      "official_marking_scheme_sha256": "c0d026c47a2109519738ec9c391c35e85f4f48d565ee4c5f9e2dcf9b470afb3c",
+      "official_marking_scheme_page_range": [
+        9,
+        11
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/16th%20IOAA%202023/Theory%20Long%20Questions%20with%20Solutions%202023%20IOAA.pdf",
+      "official_general_grading_rules": "releases/download/pdf-ioaa/IOAA_2023_T1_EN.pdf",
+      "official_general_grading_rules_sha256": "b1faedb5b792f836698093fae457e588f292f011bd4b5dbb23b67bf6e5ff8cb3",
+      "official_general_grading_rules_page": 1,
+      "answer_visible_on_question_page": false,
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Compare characteristic strain with the supplied sensitivity at twice the orbital frequency. The theoretical mass-radius table and chirp mass constrain the two component masses. The displayed solar-unit Kepler formula in the solution has a positive period power, while the table correctly uses inverse-square period scaling.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c"
+      ],
+      "result": "ioaa-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

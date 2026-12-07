@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_958c75ea6a7a6a7eab8fa4c3a24d8c0dc9c949114eade7efb177b45938540b9d",
+      "source_id": "src_f7f86e3bfd19408bae2202682ae145423a150a624c879f4a1cae10d387e9e547",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Estimate the focal length of a stellar camera",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2013_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "sha256": "94824077d0b0692571a1c4e10e83eb9700674916e2c3d14986737534697f3a4c",
+      "pages": 11,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Identify two widely separated stars on the original photo, calculate their angular separation, transfer the print scale to the CCD and recover a focal length with error.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points": 24.5,
+      "official_section_scores": {
+        "coordinate_conversion": 2.5,
+        "angular_separation": 10,
+        "printed_separation": 2.5,
+        "sensor_rescaling": 1.5,
+        "image_scale": 2.5,
+        "focal_length": 1.5,
+        "uncertainty": 4
+      },
+      "official_section_maximum_points": [
+        2.5,
+        10,
+        2.5,
+        1.5,
+        2.5,
+        1.5,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_solution_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "uncertainty",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Credit a numerical sensitivity estimate for coordinate, geometric and print measurements. The worked focal length is about 47.3 mm."
+        }
+      ],
+      "paper_maximum_points": 150,
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_64c90f9463391f4aad06933277cd5f4acc1d110619cab1a71d6869e9a16467b5",
+      "source_id": "src_f7f86e3bfd19408bae2202682ae145423a150a624c879f4a1cae10d387e9e547",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Measure the Sun’s synodic rotation from sunspot tracks",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_physics",
+      "filename": "IOAA_2013_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "sha256": "94824077d0b0692571a1c4e10e83eb9700674916e2c3d14986737534697f3a4c",
+      "pages": 11,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Align two Stonyhurst overlays to five dated images, track three spots and regress longitude against time before averaging the periods. The stored consolidated figures are annotated.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points": 32.5,
+      "official_section_scores": {
+        "axis_orientation": 4,
+        "sunspot_coordinates": 12,
+        "three_plots": 6,
+        "three_periods": 9,
+        "average_period": 1.5
+      },
+      "official_section_maximum_points": [
+        4,
+        12,
+        6,
+        9,
+        1.5
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_solution_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "three_plots",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "Credit each longitude-time plot for two and each period for three. A slope fit with all available epochs is acceptable when the projection is consistent."
+        }
+      ],
+      "paper_maximum_points": 150,
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "grading_eligible": false,
+      "original_observation_material": "five_unmarked_solar_photos_and_two_full_scale_stonyhurst_grids",
+      "original_material_archive": "https://belastro.org/ioaa.html",
+      "reproduced_rotation_periods_days": [
+        27.90698,
+        27.48092,
+        26.86567
+      ],
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_18e34fdedb40d452294311305ca9b19661fbc2fee797d28decb46de38bfa26c7",
+      "source_id": "src_f7f86e3bfd19408bae2202682ae145423a150a624c879f4a1cae10d387e9e547",
+      "locator": "experiment/D3",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 3,
+      "problem_code": "D3",
+      "title": "Identify and estimate magnitudes of Hyades stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2013_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "sha256": "94824077d0b0692571a1c4e10e83eb9700674916e2c3d14986737534697f3a4c",
+      "pages": 11,
+      "page_range": [
+        5,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Register the differently oriented V-band photograph and reference chart, decide which targets are in frame and estimate their magnitudes. The saved photograph shows answer annotations.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points": 18,
+      "official_section_scores": {
+        "identifications_and_magnitudes": 18
+      },
+      "official_section_maximum_points": [
+        18
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_solution_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_solution_page_range": [
+        5,
+        7
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_marking_scheme_page_range": [
+        5,
+        7
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "identifications_and_magnitudes",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "Nine in-frame stars give 18 opportunities at half a point each, totaling nine, while the official cap is 18. The text swaps the reference star chart and photograph in its second item."
+        }
+      ],
+      "paper_maximum_points": 150,
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "grading_eligible": false,
+      "original_observation_material": "clean_unmarked_hyades_photograph",
+      "known_raw_rubric_points": 9,
+      "manual_grading_sections": [
+        "identifications_and_magnitudes"
+      ],
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_ebb07c41f7ea4639ff7a8cfe0ef714e21fddd86abcabbd06c954f2c427c1f788",
+      "source_id": "src_f7f86e3bfd19408bae2202682ae145423a150a624c879f4a1cae10d387e9e547",
+      "locator": "experiment/D4",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 4,
+      "problem_code": "D4",
+      "title": "Compare moving-cluster and parallax distances for the Hyades",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2013_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "sha256": "94824077d0b0692571a1c4e10e83eb9700674916e2c3d14986737534697f3a4c",
+      "pages": 11,
+      "page_range": [
+        8,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Convert 35 rows of positions and velocities, compute two distance measures, apply the specified membership rule and compare the retained sample spreads.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points": 75,
+      "official_section_scores": {
+        "data_import": 12,
+        "coordinate_conversion": 12,
+        "convergent_angle": 15,
+        "proper_motion": 9,
+        "moving_cluster_distances": 12,
+        "parallax_distances": 6,
+        "summary_statistics": 6,
+        "comparison": 3
+      },
+      "official_section_maximum_points": [
+        12,
+        12,
+        15,
+        9,
+        12,
+        6,
+        6,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_solution_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "official_marking_scheme_sha256": "ed743fb64bd281ee2240cedc5d2452edd2cde803a3e91d3ce1ccff9f71105736",
+      "official_marking_scheme_page_range": [
+        10,
+        11
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "proper_motion",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 10,
+          "condition": "Use the catalogued right-ascension motion with its supplied cosine factor already applied, plus the declination component."
+        },
+        {
+          "section": "moving_cluster_distances",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 10,
+          "condition": "Apply the absolute difference from the 46.34 pc center criterion to retain entries at most 10 pc away for both summaries."
+        },
+        {
+          "section": "comparison",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "The key uses lower sample spread as its comparison. A response may distinguish repeatability from agreement with an independently known distance."
+        }
+      ],
+      "paper_maximum_points": 150,
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "independent_reference": {
+        "initial_catalog_rows": 35,
+        "retained_members": 20,
+        "moving_cluster_mean_pc": 39.80525,
+        "moving_cluster_std_pc": 4.63474,
+        "parallax_mean_pc": 52.95586,
+        "parallax_std_pc": 12.95559
+      },
+      "issuer_supplemental_catalog": "https://belastro.org/files/IOAA/IOAA2013/IOAA7-exams/DataAnalysis/IOAA7-Data-Analysis.txt",
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_3df3179a0cb033e327a8a11a78dd7e36e26d61ffa7ef23d8cb9ab0e288589891",
+      "source_id": "src_75abdbcae5936be87840e6a177cebcd97cc405c6e05a307851ecac03d3c74be4",
+      "locator": "experiment/N1",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "N1",
+      "title": "Measure telescope field of view by stellar drift",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2013_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "sha256": "3a76bed0dcb3d7ab269479970cb86e38dbc58628fc2207645d1f21d5ed29ced3",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Select a star with known declination, time a full crossing and convert from sidereal rotation with the cosine-declination factor.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points": 10,
+      "official_section_scores": {
+        "star_selection": 1,
+        "drift_time": 5,
+        "field_of_view": 4
+      },
+      "official_section_maximum_points": [
+        1,
+        5,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_O1_S.pdf",
+      "official_solution_sha256": "6b264cc07cc53a2cba46206eb1ce2f5b86044bb4f8438bcc9e9726628a5e9e1b",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_O1_S.pdf",
+      "official_marking_scheme_sha256": "6b264cc07cc53a2cba46206eb1ce2f5b86044bb4f8438bcc9e9726628a5e9e1b",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "drift_time",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The key gives 100, 80, 60 and 40 percent for the four stated error bands, and zero outside the outer band. Review the overlapping exact 12-second boundary manually."
+        }
+      ],
+      "observation_or_projection_minutes": 10,
+      "grading_eligible": false,
+      "original_observation_material": "actual_telescope_and_attendant_calibration",
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_6f91fea75f8c541b5c8674379bdaf2c4f32e06f9a00d0fcf79ef9871ce2629ce",
+      "source_id": "src_75abdbcae5936be87840e6a177cebcd97cc405c6e05a307851ecac03d3c74be4",
+      "locator": "experiment/N2",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "N2",
+      "title": "Find Gamma Sagittae and the Dumbbell Nebula",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2013_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "sha256": "3a76bed0dcb3d7ab269479970cb86e38dbc58628fc2207645d1f21d5ed29ced3",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Recognize Sagitta in the original field chart, point to the reference star and move to M27 using the stated coordinates without reading the circles.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points": 10,
+      "official_section_scores": {
+        "arrow_orientation": 2,
+        "gamma_sagittae": 3,
+        "m27": 5
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        5
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "official_solution_sha256": "3a76bed0dcb3d7ab269479970cb86e38dbc58628fc2207645d1f21d5ed29ced3",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "official_marking_scheme_sha256": "3a76bed0dcb3d7ab269479970cb86e38dbc58628fc2207645d1f21d5ed29ced3",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "m27",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Apply the time multiplier from the combined version for completion at four, five or six minutes. The other key preserves the multiplier and gives an eight-point alternate split."
+        }
+      ],
+      "alternate_marking_scheme": "releases/download/pdf-ioaa/IOAA_2013_O1_S.pdf",
+      "alternate_marking_scheme_sha256": "6b264cc07cc53a2cba46206eb1ce2f5b86044bb4f8438bcc9e9726628a5e9e1b",
+      "alternate_marking_scheme_pages": [
+        1,
+        2
+      ],
+      "alternate_marking_scheme_maximum_points": 8,
+      "observation_or_projection_minutes": 6,
+      "grading_eligible": false,
+      "original_observation_material": "actual_telescope_and_original_sagitta_sky",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_b4c15ac1b45bc8d59b38831bad5c8f769066e88340414c5941df4896b77c0ca4",
+      "source_id": "src_d427c641f8530e63fdd01c6ba351d44bbdc4457355751fe6fcfa118c7e641364",
+      "locator": "experiment/N3",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "N3",
+      "title": "Polar-align an equatorial mount against a simulated equinox Sun",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2013_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_O2_EN.pdf",
+      "sha256": "0bcc63b37010fee41ada079a0828efb4f410f31da7850779a84c8e32aa84be7d",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Use the mock Sun at upper culmination, a level reference and the declination setting to establish meridian and latitude axes on the station mount.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2013_O1_S.pdf",
+      "official_solution_sha256": "6b264cc07cc53a2cba46206eb1ce2f5b86044bb4f8438bcc9e9726628a5e9e1b",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "observation_or_projection_minutes": 16,
+      "marking_scheme_status": "written_method_without_point_allocation",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "station_mount_level_and_simulated_sun",
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_584b5f4752aebc2f7136d53397a2d0124e444b46751609996c9a9955453afecb",
+      "source_id": "src_75abdbcae5936be87840e6a177cebcd97cc405c6e05a307851ecac03d3c74be4",
+      "locator": "experiment/N3",
+      "competition": "ioaa",
+      "year": 2013,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "N3",
+      "title": "Polar-align an equatorial mount against a simulated equinox Sun",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2013_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "sha256": "3a76bed0dcb3d7ab269479970cb86e38dbc58628fc2207645d1f21d5ed29ced3",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2013_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Use the mock Sun at upper culmination, a level reference and the declination setting to establish meridian and latitude axes on the station mount.",
+      "full_score_depends_on_equipment_or_data": true,
+      "same_question_as": "q_b4c15ac1b45bc8d59b38831bad5c8f769066e88340414c5941df4896b77c0ca4",
+      "grading_eligible": false,
+      "grading_status": "original_observation_material_pending",
+      "practice_prompt_scope": "question_3_stem_only",
+      "result": "ioaa-2013-practical-stored-archive.jsonl",
+      "flags": [
+        "fig_unseen"
+      ],
+      "state": "label_reused"
+    }
+  ]
+}

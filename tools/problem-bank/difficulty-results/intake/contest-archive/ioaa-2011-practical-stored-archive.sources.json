@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_b6db238fcbc34c06fe3c1417bedab1df317f7eff75d3521b5f51c8f1cfac5dc4",
+      "source_id": "src_b75699cb5e87b9d9ce55f6c70c3deb468276f6fbd5bac5383e5998f8b57c26e9",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Refine the eclipse ephemeris of V1107 Cassiopeiae",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2011_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_Q-D1_EN.pdf",
+      "sha256": "896ee5d993841024d013683d931fab0ab1a36949f060272757efc1390ad08087",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-D1_EN.pdf",
+      "grading_note": "Distinguish half cycles from full cycles, choose unambiguous cycle counts for twelve HJD observations, fit the O–C drift and extrapolate the three minima in the specified UT window.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_Q-D1_S.pdf",
+      "official_solution_sha256": "c5c29c32c6ff5f2c7f9478e7658c30b76297c28365f43bb11d652e670ddf9515",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "c5c29c32c6ff5f2c7f9478e7658c30b76297c28365f43bb11d652e670ddf9515",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-D1_S.pdf",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "answer_format": "data_analysis",
+      "official_section_scores": {
+        "initial_ephemeris": 5,
+        "calculated_diagram_points": 6,
+        "diagram": 4,
+        "period_correction": 4,
+        "corrected_elements": 1,
+        "uncertainty": 1,
+        "julian_date_conversion": 1,
+        "predictions": 3
+      },
+      "official_section_maximum_points": [
+        5,
+        6,
+        4,
+        4,
+        1,
+        1,
+        1,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "period_correction",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "A tabulated O–C correction without a graph earns up to four points in place of the graphical procedure."
+        },
+        {
+          "section": "corrected_elements",
+          "kind": "explicit_deduction",
+          "pdf_page": 3,
+          "condition": "Deduct two points for unjustified significant figures in the final ephemeris."
+        },
+        {
+          "section": "predictions",
+          "kind": "explicit_deduction",
+          "pdf_page": 3,
+          "condition": "Deduct one for each missing second or third minimum. Check the actual HJD for the third minimum because the printed line has a transcription error."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "predictions"
+      ],
+      "independent_reference": {
+        "initial_period_choice_days": 0.2734,
+        "weighted_ephemeris_period_days": 0.273412967363,
+        "weighted_ephemeris_reference_hjd": 2454092.411186944,
+        "weighted_ephemeris_candidate_minima_hjd": [
+          2455806.300373,
+          2455806.437079,
+          2455806.573786
+        ],
+        "issuer_ephemeris_recomputed_third_minimum_hjd": 2455806.573277,
+        "issuer_printed_third_minimum_hjd": 2457520.5733
+      },
+      "known_ambiguity": "Rounding a less precise initial estimate can assign incomplete cycles incorrectly. Large or discontinuous O–C residuals warrant changing cycle counts and refitting.",
+      "result": "ioaa-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1f80656030dbd05eb1b829c9005614b3c39d66862cc267f5287af4dfa0bb9644",
+      "source_id": "src_76858d268d436758a982b61faf4b29d47de58399afa002b2441281f44e2bbd7a",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Measure the rotation curve and bulge mass of NGC 7083",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "IOAA_2011_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_Q-D2_EN.pdf",
+      "sha256": "b2ff814816ca124d2ca98e8940aede4e27d0e41370a526fb89c9db6190fea08a",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-D2_EN.pdf",
+      "grading_note": "Measure the major-to-minor axis ratio and spectral pixel positions, determine both scales and the Doppler shift, deproject the velocity curve and choose a radius at the bulge turnover.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_Q-D2_S.pdf",
+      "official_solution_sha256": "2e531d3b8b0a8ca69d5466c4e8ea4d4053cd67518e5c5690640d4c4d1d58d98d",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "2e531d3b8b0a8ca69d5466c4e8ea4d4053cd67518e5c5690640d4c4d1d58d98d",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-D2_S.pdf",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "answer_format": "data_analysis",
+      "official_section_scores": {
+        "spectral_scale": 4,
+        "radial_scale": 2,
+        "inclination": 4,
+        "doppler_velocity": 4,
+        "rotation_curve": 5,
+        "mass_and_error": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        2,
+        4,
+        4,
+        5,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "rotation_curve",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Award one each for solid-body behavior in the bulge, two arms, approximate symmetry, more than ten points per arm and outer velocity fluctuations."
+        },
+        {
+          "section": "mass_and_error",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Award two for the mass expression, two for the use of the bulge boundary and two for propagating the measurement uncertainty."
+        },
+        {
+          "section": "doppler_velocity",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "Evaluating the deprojection on page one with 290.8 km/s splitting and 35 degrees gives approximately 177 km/s. The key prints 216.7 km/s for that same step."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "doppler_velocity",
+        "mass_and_error"
+      ],
+      "independent_reference": {
+        "assumed_line_separation_pixels": 22,
+        "assumed_velocity_split_pixels": 7,
+        "dispersion_angstrom_per_pixel": 0.909091,
+        "bulge_radius_pc": 1590.189,
+        "disc_angle_to_line_of_sight_degrees": 34.417389,
+        "rotation_speed_km_s": 176.158691,
+        "bulge_mass_solar_masses": 11473150000.0
+      },
+      "result": "ioaa-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_2e0685f468f60f2887ce7c9478a8b0b4a1e399377b4d514480643bc727cf3ca1",
+      "source_id": "src_efeaad5de1c7b4a511a75b7afe5b3df82d043ca9605ef7ccf28df0dda9c253e5",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Compare Delphinus and the Little Dolphin in finder and telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2011_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_Q-O1_EN.pdf",
+      "sha256": "6d27dfd8c6d0a0fbac850e6bc947acdbf45dcf8b6817855716385018143a2d11",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O1_EN.pdf",
+      "grading_note": "Use the original region map to find two distinct patterns, draw them in different telescope views and transfer the labels and apparent drift directions.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_Q-O1_S.pdf",
+      "official_solution_sha256": "9ffd05804af7f9df34f357a0a5cddb1353f34064543577c65bee3a739e0d3fd6",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_Q-O1_S.pdf",
+      "official_marking_scheme_sha256": "9ffd05804af7f9df34f357a0a5cddb1353f34064543577c65bee3a739e0d3fd6",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O1_S.pdf",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "answer_format": "observational_task",
+      "official_section_scores": {
+        "finder_shape_and_scale": 5,
+        "finder_drift": 2,
+        "finder_labels": 1,
+        "finder_brightest": 1,
+        "finder_faintest": 1,
+        "telescope_shape_and_scale": 8,
+        "telescope_drift": 2,
+        "telescope_labels": 3,
+        "telescope_brightest": 2
+      },
+      "official_section_maximum_points": [
+        5,
+        2,
+        1,
+        1,
+        1,
+        8,
+        2,
+        3,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "finder_shape_and_scale",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Award one each for the four-star parallelogram, tail, scale, shape and extra field stars."
+        },
+        {
+          "section": "telescope_shape_and_scale",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Award four for the full parallelogram and one each for the tail, scale, shape and extra field stars."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "live_delphinus_finder_and_little_dolphin_telescope_fields",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_0ded34eea7a3fca4851da354caac7eb99d6586a46b20f72b86d97748c955e305",
+      "source_id": "src_64cb31c092603ac3c6de09a16cbf441a5708eab4ee9f763733adc0978ecd18eb",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "Determine an unknown declination with an oblique reticle",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2011_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_Q-O2_EN.pdf",
+      "sha256": "64d6a7ae58b080661b825fe38c385863f4d4e2d277b614c6fd1a15c2fd9ca092",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O2_EN.pdf",
+      "grading_note": "Find the labeled stellar pattern in either view, orient the reticle away from the cardinal axes, compare crossing times to calibrate the geometry and estimate the random error.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_Q-O2_S.pdf",
+      "official_solution_sha256": "e523d1b28145f77ec0bb73a81688dfa329876d02a57d95d51b28a260e913eefb",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "e523d1b28145f77ec0bb73a81688dfa329876d02a57d95d51b28a260e913eefb",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O2_S.pdf",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "answer_format": "observational_task",
+      "official_section_scores": {
+        "field_diagram": 6,
+        "reticle_orientation": 6,
+        "declination_equation": 6,
+        "timing": 3,
+        "declination_calculation": 2,
+        "error_estimate": 2
+      },
+      "official_section_maximum_points": [
+        6,
+        6,
+        6,
+        3,
+        2,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "reticle_orientation",
+          "kind": "prerequisite",
+          "pdf_page": 1,
+          "condition": "If the cross is parallel to the N–S and E–W directions, award only the earlier field-sketch points. Give two for an oblique orientation and four for correct correspondence to the calculation."
+        },
+        {
+          "section": "timing",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "Repeated stopwatch timing earns three points. A subjective transit estimate earns up to two in its place."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "original_shared_chart_source": "releases/download/pdf-ioaa/IOAA_2011_Q-O1_EN.pdf",
+      "original_shared_chart_sha256": "6d27dfd8c6d0a0fbac850e6bc947acdbf45dcf8b6817855716385018143a2d11",
+      "original_shared_chart_page": 3,
+      "catalogued_declination_references": [
+        "+19 48 18",
+        "+20 06 10"
+      ],
+      "original_observation_material": "live_star_transit_times_and_station_reticle",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_7d5b0ec03191538c69d6c4acaa5f59dbe5803077c3be7793bf2a2a5205bd8631",
+      "source_id": "src_04a5ac703af85815cc94f37faf1a21d70da15767466aa6f8bfa50da507efd9e5",
+      "locator": "experiment/O3",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 1,
+      "problem_code": "O3",
+      "title": "Recover Earth sky geometry from a fixed planetarium projection",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "IOAA_2011_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_Q-O3_EN.pdf",
+      "sha256": "97c30131d7d4123b7b25cb79a0d8a09332279b217df5f04f31601a94e554bf60",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O3_EN.pdf",
+      "grading_note": "Plot unfamiliar transient targets on the shared polar map, test object visibility with deductions and infer time, latitude and coordinates from the staged projection.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_Q-O3_S.pdf",
+      "official_solution_sha256": "5630f711c316ba270ce6164e14e2f9f2e03714f13d9d75b909321a1b92194de8",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_Q-O3_S.pdf",
+      "official_marking_scheme_sha256": "5630f711c316ba270ce6164e14e2f9f2e03714f13d9d75b909321a1b92194de8",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O3_S.pdf",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "answer_format": "observational_task",
+      "official_section_scores": {
+        "A": 6,
+        "B": 3,
+        "C": 5,
+        "D": 5,
+        "E": 2,
+        "F": 2,
+        "G": 2
+      },
+      "official_section_maximum_points": [
+        6,
+        3,
+        5,
+        5,
+        2,
+        2,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "A",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "For positions, generally award full credit within one degree and half credit within two degrees. Use tighter printed bounds where the key gives an object-specific rule."
+        },
+        {
+          "section": "B",
+          "kind": "explicit_deduction",
+          "pdf_page": 1,
+          "condition": "Award 0.5 per correctly selected object above the horizon and subtract one per wrong selection. The source does not specify a floor for this section."
+        },
+        {
+          "section": "D",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "Latitude 50 degrees with one-degree tolerance. Local sidereal time 5 h 25 min with eight-minute tolerance. The key underlines January and February."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "original_marked_chart_pdf_page": 2,
+      "azimuth_convention": "south_origin_increasing_towards_west",
+      "original_observation_material": "original_fixed_earth_sky_projection_and_clean_polar_star_map",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_889378b510624c91df5c5ee5fcb6d8e1a117dd3ea26dcfd4aa426053c9d6ea0a",
+      "source_id": "src_17b8278c9e6655ce1f5dd878ca4dea11d55b44858631570d17398fa307ee573d",
+      "locator": "experiment/O4",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 2,
+      "problem_code": "O4",
+      "title": "Infer Martian sky geometry from four simulated days",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "IOAA_2011_Q-O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_Q-O4_EN.pdf",
+      "sha256": "cb9479f9b804a9e241b6d4db8b29579e6a19ab0d0af6f541bc472d83682f9e77",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O4_EN.pdf",
+      "grading_note": "Use the original meridian templates to interpret culminations on Mars, locate the Martian pole and infer the base direction, latitude and season from the projection.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_Q-O4_S.pdf",
+      "official_solution_sha256": "6be899c3889f13ff1381a0f30f15e5987a60cb1e9dda3e6b93e17fb2fcbcc5f1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O4_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_Q-O4_S.pdf",
+      "official_marking_scheme_sha256": "6be899c3889f13ff1381a0f30f15e5987a60cb1e9dda3e6b93e17fb2fcbcc5f1",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2011_Q-O4_S.pdf",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "answer_format": "observational_task",
+      "official_section_scores": {
+        "H": 2,
+        "I": 5,
+        "J": 4,
+        "K": 4,
+        "L": 2,
+        "M": 2,
+        "N": 3,
+        "O": 3
+      },
+      "official_section_maximum_points": [
+        2,
+        5,
+        4,
+        4,
+        2,
+        2,
+        3,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "I",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The listed Pollux upper culmination of 61 degrees at latitude +22.5 degrees yields a lower culmination near −74 degrees in the observed south-meridian configuration. The key gives −50 degrees."
+        },
+        {
+          "section": "K",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Award up to two for each meridian sketch used to establish culminations and declinations."
+        },
+        {
+          "section": "M",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "Use the reverse line-of-sight bearing, approximately 150 degrees in the source south-origin convention."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "manual_grading_sections": [
+        "I"
+      ],
+      "azimuth_convention": "south_origin_increasing_towards_west",
+      "independent_reference": {
+        "mars_north_pole_icrs_degrees": [
+          317.68,
+          52.89
+        ],
+        "pollux_icrs_degrees": [
+          116.329,
+          28.026
+        ],
+        "pollux_approximate_martian_declination_degrees": -6.8,
+        "pollux_consistent_lower_culmination_degrees": -74.3,
+        "key_printed_lower_culmination_degrees": -50
+      },
+      "original_observation_material": "original_four_sol_projection_and_clean_polar_star_map",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,807 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_7f31e0eb655dbd7c5a4bf6deb7dfad5b15e8cff1496e277c94e2d9be47a0801c",
+      "source_id": "src_01bf0af5fbe45526328b703621c00e48b2dfa5aedb882bf0436d5ae40294689e",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Distance to the Large Magellanic Cloud",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2023_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-D1_EN.pdf",
+      "sha256": "64ee0b3f60052627aef64b002c6194e7b7bd1700a9a59ecca0791371d4a5dc3b",
+      "pages": 5,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 50,
+      "paper_maximum_points": 125,
+      "paper_duration_minutes": 180,
+      "official_section_maximum_points": [
+        4,
+        6,
+        7,
+        6,
+        2,
+        6,
+        4,
+        6,
+        3,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "individual_magnitude_formulas": 4,
+        "individual_magnitudes": 6,
+        "fit_line": 7,
+        "surface_brightnesses": 6,
+        "angular_diameter_formula": 2,
+        "angular_diameters": 6,
+        "distance_formula": 4,
+        "distances": 6,
+        "mean_distance": 3,
+        "statistical_error": 3,
+        "correlated_systematic_error": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "official_solution_sha256": "6637f5cbc85e1272fb37aaa168e4c1238cf8311400dfe617156b2541645d58fb",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "official_marking_scheme_sha256": "6637f5cbc85e1272fb37aaa168e4c1238cf8311400dfe617156b2541645d58fb",
+      "official_marking_scheme_page_range": [
+        4,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Decompose combined magnitudes in two bands for six stars, read the color calibration, infer angular diameters and combine with physical sizes. Preserve the shared calibration systematic rather than averaging it away.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_D_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "fit_line",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "Accept least-squares calibration, a line drawn by eye, or a defensible two-point graphical estimate."
+        },
+        {
+          "section": "statistical_error",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "Estimate statistical uncertainty from six components or from the three binary-system averages with the corresponding sample count."
+        },
+        {
+          "section": "correlated_systematic_error",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "Treat 0.8 percent as a shared systematic affecting all inferred distances together."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_46a683f5b32d41860672565068fbaee5dd52888217d6418dfc8855438e6670ea",
+      "source_id": "src_0c7956ecd20f607132ba0d8ac9f0015298c56986244072ab65eb33d5c89eb3da",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Astrometric microlensing by an isolated black hole",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2023_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-D2_EN.pdf",
+      "sha256": "f8309bdc4e3b9902437d58cdca89922ec4ee8d00b79db4c2daccdd7b043f7263",
+      "pages": 9,
+      "page_range": [
+        2,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 125,
+      "paper_duration_minutes": 180,
+      "official_section_maximum_points": [
+        2,
+        8,
+        4,
+        10,
+        8,
+        20,
+        16,
+        7
+      ],
+      "official_section_scores": {
+        "a": 2,
+        "b": 8,
+        "c": 4,
+        "d": 10,
+        "e": 8,
+        "f": 20,
+        "g": 16,
+        "h": 7
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "official_solution_sha256": "6637f5cbc85e1272fb37aaa168e4c1238cf8311400dfe617156b2541645d58fb",
+      "official_solution_page_range": [
+        9,
+        13
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "official_marking_scheme_sha256": "6637f5cbc85e1272fb37aaa168e4c1238cf8311400dfe617156b2541645d58fb",
+      "official_marking_scheme_page_range": [
+        9,
+        13
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_D1_EN.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Derive the centroid deflection, separate proper motion and lensing from the time series, fit the angular scale and use microlensing parallax to infer mass. The key uses an approximate endpoint anchor.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_D_web.html",
+      "simulator_query": "task=D2",
+      "official_partial_credit_policies": [
+        {
+          "section": "e",
+          "kind": "numeric_tolerance",
+          "pdf_page": 13,
+          "condition": "For each component, award three points within three sigma or one within five sigma, plus one for its uncertainty. The rubric rejects a naive fit to all epochs that ignores lensing."
+        },
+        {
+          "section": "e",
+          "kind": "accepted_alternative",
+          "pdf_page": 10,
+          "condition": "An explicit joint proper-motion and microlensing model accounts for both effects and need not set the final epoch deflection to exactly zero."
+        },
+        {
+          "section": "f",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 13,
+          "condition": "For the epoch-based criteria, credit all points for seven or eight correct epochs, sixty percent for five or six, and zero for four or fewer."
+        },
+        {
+          "section": "g",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 13,
+          "condition": "A correct Einstein radius without a stated uncertainty earns eight of the sixteen points."
+        },
+        {
+          "section": "g",
+          "kind": "accepted_alternative",
+          "pdf_page": 12,
+          "condition": "The key provides a deflection-maximum method in addition to the linearized fit."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bb6f62aa583983e918d6c185c1c9e4ce42f22bd7ebc4a080adcdcbb9e790d219",
+      "source_id": "src_4ae978c8992a5ad68a9781d2eb0d0bfd45b651a035b9d62ba073ef81c5e0ac52",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Timing a simulated stellar occultation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2023_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O1_EN.pdf",
+      "sha256": "0a943411f18e596f0f1a4c746b4c02aedeba73981de0aa80330125dc4fe2b654",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        4,
+        3,
+        4,
+        3,
+        1
+      ],
+      "official_section_scores": {
+        "mid_time": 4,
+        "mid_time_error": 3,
+        "duration": 4,
+        "duration_error": 3,
+        "error_ordering": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O1_S.pdf",
+      "official_solution_sha256": "3b92740a286b8e334d037622d71c968e398cb99f66112a83111fc3a5cf59c6a5",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O1_S.pdf",
+      "official_marking_scheme_sha256": "3b92740a286b8e334d037622d71c968e398cb99f66112a83111fc3a5cf59c6a5",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Match the reference star and time the start and end of the simulated disappearance. The event recording and separate finder map are required to obtain the data independently.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O1_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "occultation_timing_video_and_finder_map",
+      "observation_or_projection_minutes": 30,
+      "official_partial_credit_policies": [
+        {
+          "section": "mid_time",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The target mid-time is 23:03:39.5 with three tolerance levels. At an endpoint omitted by the printed inequalities, review the nearest interval manually."
+        },
+        {
+          "section": "duration",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 4,
+          "condition": "The published scoring band uses values near 17 seconds. The instruction to report one significant figure is inconsistent with that band."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c4df5553caf1858c8bce7106e0898d5e966c631dd746517d12eb9e82caf71b0a",
+      "source_id": "src_1839502c64bc60b03156f3dadb03d014b7c7eb48062ae96d6510258f13302220",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "O2",
+      "title": "Measuring the apparent motion of a satellite train",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2023_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O2_EN.pdf",
+      "sha256": "de7ecf6d0f9cb5c03a593142a3f6c0e4991dc3a95c41b4c01b31fa1a4341fe6b",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        5,
+        4,
+        1,
+        2,
+        2,
+        1
+      ],
+      "official_section_scores": {
+        "predicted_angular_speed": 5,
+        "measured_angular_speed": 4,
+        "comparison": 1,
+        "time_interval": 2,
+        "distance": 2,
+        "chart_path": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O2_S.pdf",
+      "official_solution_sha256": "f22871d93086010fa9513875b8e85e02736fff0407627e6c0880350fd3a96a2c",
+      "official_solution_page_range": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "f22871d93086010fa9513875b8e85e02736fff0407627e6c0880350fd3a96a2c",
+      "official_marking_scheme_page_range": [
+        3,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Compare angular motion measured against the simulated star field with a circular-orbit prediction, and infer spacing from passage interval. The projection factor in the key retains the flat-Earth angle in its curved geometry.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O1_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "satellite_pass_video_and_finder_map",
+      "observation_or_projection_minutes": 30,
+      "simulator_query": "task=O2",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "official_partial_credit_policies": [
+        {
+          "section": "predicted_angular_speed",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 4,
+          "condition": "For the curved-Earth construction, project the orbital tangent at the satellite using its angle to the line of sight. The worked expression uses the observer elevation in the projection for both models."
+        },
+        {
+          "section": "measured_angular_speed",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Award four points within five percent of the simulated rate, or two points within ten percent."
+        },
+        {
+          "section": "distance",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "The stated full-credit interval is 13.8–15.2 km, and the one-point interval is 12.5–16.5 km."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_8d01193babf4a8b8556a6db40784aa5e10a6155d803c6203e23747596c0b8f64",
+      "source_id": "src_2ec29aaa47c756a8012fe2334e6230df0b08dd8b4032f865ef71e1ac3d6687ae",
+      "locator": "experiment/O3",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 1,
+      "problem_code": "O3",
+      "title": "Identifying planetary moons from their position chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2023_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O3_EN.pdf",
+      "sha256": "3dfb9bb446b6c7a7f184136af9ceb2571dba9ddf784b65f05213dfaba992fd6d",
+      "pages": 5,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "five_positions": 5,
+        "five_names": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O3_S.pdf",
+      "official_solution_sha256": "dae357aaa4a123edb6e8610ddf79fbbee422f04f34233230dc6fdfd9c83974a7",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O3_S.pdf",
+      "official_marking_scheme_sha256": "dae357aaa4a123edb6e8610ddf79fbbee422f04f34233230dc6fdfd9c83974a7",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O3_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Read the dated moon traces and match position and brightness to the displayed scene. The printed chart and marked solution are present. The original unannotated displayed scene is unavailable.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O1_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "unannotated_moon_view",
+      "observation_or_projection_minutes": 30,
+      "simulator_query": "task=O3",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "official_partial_credit_policies": [
+        {
+          "section": "five_positions",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 5,
+          "condition": "Award one point per correct position and one per identification for up to five moons."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_00992aa2a01ff1c0d112e875ba11b6f89f0877ad8b89dca47d94a188c2807518",
+      "source_id": "src_4f4091e242d479a31549f0e51a1a712480eec3602661361fef555467837bc16c",
+      "locator": "experiment/O4",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 1,
+      "problem_code": "O4",
+      "title": "Position and apparent magnitude of a supernova",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2023_Q-O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O4_EN.pdf",
+      "sha256": "051206007e449c2b1ed802238e23d4277f14c0e61480c01151b6a8008503ff3d",
+      "pages": 5,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O4_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        4,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "ra": 4,
+        "dec": 4,
+        "magnitude": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O4_S.pdf",
+      "official_solution_sha256": "92cf08c3b477774ea070223bc84d18b5327c41e2d280d33279c156c1c884a136",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O4_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O4_S.pdf",
+      "official_marking_scheme_sha256": "92cf08c3b477774ea070223bc84d18b5327c41e2d280d33279c156c1c884a136",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O4_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Compare the two archived images to locate the transient and transfer its position to the gridded sky map. A calibrated comparison-star magnitude estimate still needs the separate finder-map references.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O1_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "comparison_star_magnitudes_from_separate_finder_map",
+      "observation_or_projection_minutes": 30,
+      "simulator_query": "task=O4",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "source_verified_grading_sections": [
+        "ra",
+        "dec"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "dec",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Use 1.5 and 3 arcminutes as the four- and two-point error boundaries respectively."
+        },
+        {
+          "section": "ra",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Use 22.5 and 45 seconds of right ascension as the four- and two-point error boundaries respectively."
+        },
+        {
+          "section": "magnitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Use 0.4 and 0.8 magnitudes as the two- and one-point error boundaries respectively."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_a7a7950912286a6737ea29e3471212cbf6c751dea293f53249b5ed71be4230c5",
+      "source_id": "src_779b8387e40174d2d2a631df9cda7221fb6f8477f52491457a814eeea2b8324d",
+      "locator": "experiment/O5",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O5",
+      "paper_part": "O5",
+      "problem_number": 1,
+      "problem_code": "O5",
+      "title": "Meteor radiant and relative sky brightness",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2023_Q-O5_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O5_EN.pdf",
+      "sha256": "2d5e80242d9d26d39732e4ff0501d80f4edefd798cd558a262bb1d090e6ec08f",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O5_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        3,
+        8,
+        9
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 8,
+        "c": 9
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O5_S.pdf",
+      "official_solution_sha256": "a16e7015c3c2d47194e6d3e8b5b10730fbc161d5831f983fd454614a206dfd9e",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O5_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O5_S.pdf",
+      "official_marking_scheme_sha256": "a16e7015c3c2d47194e6d3e8b5b10730fbc161d5831f983fd454614a206dfd9e",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O5_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Identify the projected radiant, compare variable-star states with the atlas, and identify marked constellation boundaries within the preparation and viewing time. The original moving sky and atlas view are required for direct observation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O5_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "timed_planetarium_scene_and_atlas",
+      "observation_or_projection_minutes": 10,
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "Score the radiant’s constellation, right ascension and declination separately. The coordinate tolerances are half an hour of RA and eight degrees of declination."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "The split constellation in the solution is worth two points, and each other identified constellation one."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_9e491afe27543891e5ae6bc94b1b9873d3397226aaf98d2f085ba77d9bc4c6b0",
+      "source_id": "src_55dcfd56f958257a598b1b8f9fce0bc263ecaf137a88039f6f7aaf5e9cb4a608",
+      "locator": "experiment/O6",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O6",
+      "paper_part": "O6",
+      "problem_number": 1,
+      "problem_code": "O6",
+      "title": "Mars retrograde loop and orbit geometry",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2023_Q-O6_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O6_EN.pdf",
+      "sha256": "c4f4f0c2e9f413ae0ff85e646beabfdbed31b25ea80836315e6953a56049a818",
+      "pages": 4,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O6_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        8,
+        9,
+        3
+      ],
+      "official_section_scores": {
+        "a": 8,
+        "b": 9,
+        "c": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O6_S.pdf",
+      "official_solution_sha256": "299e4211684fbdb3d8d7461264aeecf45cfe532b1b0acfc25856f2604f27a73e",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O6_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O6_S.pdf",
+      "official_marking_scheme_sha256": "299e4211684fbdb3d8d7461264aeecf45cfe532b1b0acfc25856f2604f27a73e",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O6_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Record motion milestones from the projection. Recover heliocentric distances from opposition and quadrature geometry, then infer inclination from the apparent latitude at opposition.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O5_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "timed_mars_path_projection",
+      "observation_or_projection_minutes": 10,
+      "simulator_query": "task=O6",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The opposition date is worth two points. Each other result is one point, with date windows of five days and angular tolerances stated in the key."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_cdbf612c53c0177799cad2941b939b4f5fd3c723b8a5c2fa30bfbefaf2a042b7",
+      "source_id": "src_a0ede7820a360b5f5e6599c5b8096c1104d6538b35adf7c562f3aa37de8a6f08",
+      "locator": "experiment/O7",
+      "competition": "ioaa",
+      "year": 2023,
+      "part": "O7",
+      "paper_part": "O7",
+      "problem_number": 1,
+      "problem_code": "O7",
+      "title": "Orbital properties observed from TRAPPIST-1f",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2023_Q-O7_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2023_Q-O7_EN.pdf",
+      "sha256": "e48ec23d9c4c7a025bb50f5d323c3efdee05c82e92e2836d0ed9ca266ef8f967",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O7_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 35,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 90,
+      "official_section_maximum_points": [
+        7,
+        16,
+        8,
+        4
+      ],
+      "official_section_scores": {
+        "a": 7,
+        "b": 16,
+        "c": 8,
+        "d": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2023_Q-O7_S.pdf",
+      "official_solution_sha256": "dfdeb373f2994578f3aea2f9b4e69e07aad523d5713afeda94dc7acee90a4956",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O7_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2023_Q-O7_S.pdf",
+      "official_marking_scheme_sha256": "dfdeb373f2994578f3aea2f9b4e69e07aad523d5713afeda94dc7acee90a4956",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2023_Q-O7_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Infer rotation and orbit properties from the time-lapse, use observed synodic periods and elongations to recover inner orbits, and match period resonances. The worked period for planet e contains a numerical typo.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2023_O5_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "timed_trappist_1_scene",
+      "observation_or_projection_minutes": 10,
+      "simulator_query": "task=O7",
+      "manual_grading_sections": [
+        "c",
+        "d"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "The outer observing planet’s orbital period is worth three points and each other response in a one point."
+        },
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The supplied synodic period and observer orbit yield approximately 146.4 hours for planet e. The printed result 166.4 hours does not reproduce the observed inner-orbit synodic time."
+        },
+        {
+          "section": "d",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Award half a point per accepted resonance pair except f/e, which earns one point."
+        }
+      ],
+      "result": "ioaa-2023-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "unclear"
+      ]
+    }
+  ]
+}

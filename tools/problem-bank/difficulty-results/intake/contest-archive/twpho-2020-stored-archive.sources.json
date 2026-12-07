@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_1f510fb28dcf19eb0c0050f85569053456d76fbc33e766a3bfbe1a52544560f3",
+      "source_id": "src_70e7dda903e240372d11d630dc49c70a2626a080d719745713531a9fbb68eafa",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2020,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "answer_type": "written",
+      "title": "Otto and Atkinson cycle efficiencies at equal compression",
+      "filename": "TWPhO_2020_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "pages": 16,
+      "page_range": [
+        3,
+        3
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 9,
+        "B": 9,
+        "C": 7
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          2,
+          1,
+          2
+        ],
+        "B": [
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "C": [
+          2,
+          3,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "official_solution_sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2020_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=10",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "official_rubric_revision": "2020-embedded-rubric",
+      "grading_note": "Read which heat rejection is isochoric or isobaric in the two diagrams and use the paper’s inverse compression ratio. The efficiency comparison relies on the physical Atkinson expansion end volume exceeding the initial volume. The rubric also gives the algebraic result in the other branch.",
+      "result": "twpho-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d3b5788bcc3802aa4c3eb89b3a7a028e0b07d2655506db376445f7009f0e36f2",
+      "source_id": "src_70e7dda903e240372d11d630dc49c70a2626a080d719745713531a9fbb68eafa",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2020,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "answer_type": "written",
+      "title": "Fabry–Pérot ring orders, etalon refraction and wavelength matching",
+      "filename": "TWPhO_2020_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "pages": 16,
+      "page_range": [
+        4,
+        4
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 7,
+        "B": 8,
+        "C": 5,
+        "D": 5
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "B": [
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "C": [
+          1,
+          2,
+          2
+        ],
+        "D": [
+          3,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=4",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "official_solution_sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2020_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=11",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "official_rubric_revision": "2020-embedded-rubric",
+      "grading_note": "Trace adjacent transmitted beams and retain the on-axis fractional order if computing the first ring precisely. In the solid etalon the resonance angle is internal, while an air screen maps the external refracted angle. The rubric uses the same angle in both steps. Its wavelength comparison allows either sign of the spacing adjustment.",
+      "grading_status": "hold_etalon_external_angle_treated_as_internal",
+      "result": "twpho-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a09a488372c989b7abf5b3cd6ce29b6b2439f8619a7bbf427a7a9d57db9f1770",
+      "source_id": "src_70e7dda903e240372d11d630dc49c70a2626a080d719745713531a9fbb68eafa",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2020,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "answer_type": "written",
+      "title": "Image charges and energy at a planar dielectric interface",
+      "filename": "TWPhO_2020_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "pages": 16,
+      "page_range": [
+        5,
+        5
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 6,
+        "B": 5,
+        "C": 6,
+        "D": 4,
+        "E": 4
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          2
+        ],
+        "B": [
+          2,
+          2,
+          1
+        ],
+        "C": [
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "D": [
+          2,
+          2
+        ],
+        "E": [
+          2,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=5",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "official_solution_sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2020_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_rubric_revision": "2020-embedded-rubric",
+      "grading_note": "Use continuity of tangential field and normal displacement to establish image and equivalent charges. The field-energy comparison subtracts the singular free-charge self energy. For two real charges, distinguish mutual interaction from the individual induced self energies.",
+      "result": "twpho-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9a15fcbd4f4da704f4e8ff280d31d8ccab5b22512cd0785af5a2c2f69fe5683f",
+      "source_id": "src_70e7dda903e240372d11d630dc49c70a2626a080d719745713531a9fbb68eafa",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2020,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "answer_type": "written",
+      "title": "Elastic oblique impact of a spinning ball",
+      "filename": "TWPhO_2020_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "pages": 16,
+      "page_range": [
+        6,
+        6
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 9,
+        "B": 6,
+        "C": 4,
+        "D": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          1,
+          4
+        ],
+        "B": [
+          2,
+          1,
+          3
+        ],
+        "C": [
+          2,
+          2
+        ],
+        "D": [
+          2,
+          2,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=6",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "official_solution_sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2020_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=13",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "official_rubric_revision": "2020-embedded-rubric",
+      "grading_note": "Conserve angular momentum about the pictured contact and select the nontrivial elastic branch. Use the numerical inertia coefficient provided in part B as the model and carry it into the illustrated special cases. A uniform thin spherical shell would have a different coefficient.",
+      "grading_status": "use_specified_inertia_coefficient_for_special_cases",
+      "result": "twpho-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_dd4ae143cecfcf2a00fbdeee81edf997678678eabffe6502e827e6496884589c",
+      "source_id": "src_70e7dda903e240372d11d630dc49c70a2626a080d719745713531a9fbb68eafa",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2020,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "answer_type": "written",
+      "title": "Translation and rotation exchange energy in a rim-charged disk",
+      "filename": "TWPhO_2020_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "pages": 16,
+      "page_range": [
+        7,
+        7
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 4,
+        "B": 5,
+        "C": 10,
+        "D": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2
+        ],
+        "B": [
+          2,
+          3
+        ],
+        "C": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          3,
+          1
+        ],
+        "D": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=7",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "official_solution_sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2020_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=14",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "official_rubric_revision": "2020-embedded-rubric",
+      "grading_note": "The prescribed field gradient fixes the radial component by zero divergence. Sum the axial force and the torques from the Lorentz components and solve their coupled equations. The key assumes zero initial axial speed and its named oscillation frequency follows from the coupled coefficients.",
+      "grading_status": "specify_zero_initial_axial_velocity",
+      "result": "twpho-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_926a38246544fdbbca3e2d1f236c9d6ca4a9aca45c1697962fab1e7c92db185c",
+      "source_id": "src_70e7dda903e240372d11d630dc49c70a2626a080d719745713531a9fbb68eafa",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2020,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "answer_type": "written",
+      "title": "Open-circuit response of a moving-coil microphone",
+      "filename": "TWPhO_2020_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "pages": 16,
+      "page_range": [
+        8,
+        9
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 4,
+        "B": 8,
+        "C": 13
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          2,
+          1
+        ],
+        "B": [
+          4,
+          1,
+          1,
+          2
+        ],
+        "C": [
+          5,
+          2,
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=8",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2020_T_ZH.pdf",
+      "official_solution_sha256": "bf4fed707193a2e7c917d25588ed5829f31285fec1a50d398ff70c9999135ad7",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2020_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2020/solutions.pdf#page=15",
+      "official_solution_page_range": [
+        15,
+        16
+      ],
+      "official_rubric_revision": "2020-embedded-rubric",
+      "grading_note": "Map force to voltage and velocity to current, taking account of which mechanical elements share motion or force. Read the acoustic branch topology from the diagram, find total mechanical impedance, and distinguish the complex transfer function from the measured voltage-sensitivity magnitude.",
+      "result": "twpho-2020-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

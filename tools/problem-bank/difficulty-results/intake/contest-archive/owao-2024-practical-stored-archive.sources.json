@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_03b6af758fc7ad015a0260b67f540c38cb30bad56d7798b0477846a4f7ce226f",
+      "source_id": "src_9399cd9a6cbb28417559948ae771ee038b959b4dcd249a6acb1dee99801019e3",
+      "locator": "experiment/P1",
+      "competition": "owao",
+      "year": 2024,
+      "part": "P1",
+      "paper_part": "P1",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Scattering of Stones",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_science",
+      "filename": "OWAO_2024_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2024_P_EN.pdf",
+      "sha256": "0c8fde9cf86a25966bbf7b5694ac2f4c0ef745d60a58c6b8bc207429b4cee3f7",
+      "pages": 7,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2024_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2024_S.pdf",
+      "official_solution_sha256": "1d6ceb04a9134ca7e4b319c0113b3e4dce21ccf4149746cd092302fc6520aa99",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2024_S.pdf",
+      "official_marking_scheme_sha256": "1d6ceb04a9134ca7e4b319c0113b3e4dce21ccf4149746cd092302fc6520aa99",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "a": 5,
+        "b": 5,
+        "c": 3,
+        "d": 2,
+        "e": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        3,
+        2,
+        5
+      ],
+      "official_component_scores": {
+        "a": {
+          "color_plot": 2,
+          "filtered_count": 3
+        },
+        "b": {
+          "deming_regression": 5
+        },
+        "c": {
+          "principal_component_plot": 3
+        },
+        "d": {
+          "flora_class_with_reason": 2
+        },
+        "e": {
+          "five_taxonomy_counts": 5
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Award three for 3504 eligible asteroids, two for 3500–3510, one for 3300–3700 outside the higher ranges."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_deduction",
+          "pdf_page": 5,
+          "condition": "From five points subtract one per deviation of 0.01 from 0.40, with a lower bound of zero."
+        },
+        {
+          "section": "e",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 5,
+          "condition": "Each listed spectral-type count is worth one. A different rounding at decision boundaries can slightly shift counts and should be checked."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Filter multiband photometry by its error, remove solar colors, fit the Deming slope and implement inequalities for five asteroid types.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-P-files.zip",
+      "required_original_data": [
+        "ast.dat"
+      ],
+      "worked_figure_pdf_pages": [
+        4
+      ],
+      "original_reference_table_pdf_page": 2,
+      "independent_reference": {
+        "deming_slope_from_published_second_moments": 0.4003235
+      },
+      "rubric_reference": {
+        "selected_asteroids": 3504,
+        "flora": "S",
+        "type_order": [
+          "L&D",
+          "S",
+          "V",
+          "C",
+          "X",
+          "Other"
+        ],
+        "type_counts": [
+          606,
+          1439,
+          207,
+          582,
+          401,
+          269
+        ]
+      },
+      "result": "owao-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_2910b84403a744e5fda8b62644d91778fd40dac4c7d3e1a5344bc955041bf87d",
+      "source_id": "src_9399cd9a6cbb28417559948ae771ee038b959b4dcd249a6acb1dee99801019e3",
+      "locator": "experiment/P2",
+      "competition": "owao",
+      "year": 2024,
+      "part": "P2",
+      "paper_part": "P2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Support Service",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2024_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2024_P_EN.pdf",
+      "sha256": "0c8fde9cf86a25966bbf7b5694ac2f4c0ef745d60a58c6b8bc207429b4cee3f7",
+      "pages": 7,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2024_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2024_S.pdf",
+      "official_solution_sha256": "1d6ceb04a9134ca7e4b319c0113b3e4dce21ccf4149746cd092302fc6520aa99",
+      "official_solution_page_range": [
+        6,
+        11
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2024_S.pdf",
+      "official_marking_scheme_sha256": "1d6ceb04a9134ca7e4b319c0113b3e4dce21ccf4149746cd092302fc6520aa99",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "a": 3,
+        "b": 1,
+        "c": 3,
+        "d": 2,
+        "e": 4,
+        "f": 7
+      },
+      "official_section_maximum_points": [
+        3,
+        1,
+        3,
+        2,
+        4,
+        7
+      ],
+      "official_component_scores": {
+        "a": {
+          "orbital_eccentricity_component": 3
+        },
+        "b": {
+          "ecliptic_longitude": 1
+        },
+        "c": {
+          "axial_tilt_component": 3
+        },
+        "d": {
+          "equation_of_time": 2
+        },
+        "e": {
+          "two_analemmas": 4
+        },
+        "f": {
+          "obliquity_method": 1,
+          "five_obliquities": 2,
+          "perihelion_method": 1,
+          "five_perihelion_longitudes": 1,
+          "eccentricity_method": 1,
+          "five_eccentricities": 1
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "The issuing solution waives the penalty for the inverted perihelion longitude convention because x can be read ambiguously."
+        },
+        {
+          "section": "f",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "Accept a parameter set that reproduces each original analemma and is justified. The prompt allows any fit when solutions are nonunique."
+        },
+        {
+          "section": "f",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 11,
+          "condition": "Allow one point per parameter-estimation method, 0.4 per model obliquity and 0.2 per model eccentricity or longitude."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Solve Kepler’s equation for Earth and Mars, unwrap the right ascension, combine the two equation-of-time components and infer parameters for five drawn model analemmas.",
+      "grading_status": "source_verified",
+      "grading_eligible": true,
+      "full_score_depends_on_equipment_or_data": false,
+      "required_original_data": [],
+      "original_figure_pdf_pages": [
+        3,
+        5
+      ],
+      "original_constants_pdf_page": 7,
+      "worked_figure_pdf_pages": [
+        10
+      ],
+      "independent_reference": {
+        "equation_of_time_range_local_minutes": {
+          "earth": [
+            -16.4389,
+            14.20609
+          ],
+          "mars": [
+            -39.93275,
+            51.08334
+          ]
+        }
+      },
+      "rubric_reference": {
+        "model_eccentricities": [
+          0.3,
+          0.9,
+          0.9,
+          0.9,
+          0.1
+        ],
+        "model_perihelion_longitudes_degrees": [
+          90,
+          90,
+          0,
+          305,
+          90
+        ],
+        "model_obliquities_degrees": [
+          30,
+          20,
+          10,
+          20,
+          40
+        ]
+      },
+      "result": "owao-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_23cd08996bfeecddb88101831a03d08ae95f30e020e328d1b146063c267e6af5",
+      "source_id": "src_9399cd9a6cbb28417559948ae771ee038b959b4dcd249a6acb1dee99801019e3",
+      "locator": "experiment/P3",
+      "competition": "owao",
+      "year": 2024,
+      "part": "P3",
+      "paper_part": "P3",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Ephemeric Quest",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2024_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2024_P_EN.pdf",
+      "sha256": "0c8fde9cf86a25966bbf7b5694ac2f4c0ef745d60a58c6b8bc207429b4cee3f7",
+      "pages": 7,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2024_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2024_S.pdf",
+      "official_solution_sha256": "1d6ceb04a9134ca7e4b319c0113b3e4dce21ccf4149746cd092302fc6520aa99",
+      "official_solution_page_range": [
+        12,
+        18
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2024_S.pdf",
+      "official_marking_scheme_sha256": "1d6ceb04a9134ca7e4b319c0113b3e4dce21ccf4149746cd092302fc6520aa99",
+      "official_marking_scheme_page_range": [
+        18,
+        18
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "a": 3,
+        "b": 5,
+        "c": 4,
+        "d": 4,
+        "e": 4
+      },
+      "official_section_maximum_points": [
+        3,
+        5,
+        4,
+        4,
+        4
+      ],
+      "official_component_scores": {
+        "a": {
+          "orbit_location_method": 2,
+          "supported_answer": 1
+        },
+        "b": {
+          "orbit_radius_method": 2,
+          "read_graph": 1,
+          "process_measurements": 1,
+          "supported_radius": 1
+        },
+        "c": {
+          "quadrature_geometry": 1,
+          "method_and_equation": 2,
+          "minimum_interval": 1
+        },
+        "d": {
+          "extrema_geometry": 1,
+          "method_and_equation": 2,
+          "brightness_range": 1
+        },
+        "e": {
+          "time_dependent_model": 2,
+          "calculate_values": 1,
+          "plot_model": 1
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "prerequisite",
+          "pdf_page": 18,
+          "condition": "Award the final location point only when the conclusion is supported by a method."
+        },
+        {
+          "section": "b",
+          "kind": "prerequisite",
+          "pdf_page": 18,
+          "condition": "The keyed radius comes from opposition angular speed or a track analysis. The answer point requires a method and processing."
+        },
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "pdf_page": 18,
+          "condition": "The key assumes phase effects are small and uses distance to model the brightness range. The prompt does not prescribe a phase function."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Use a geocentric track to identify a superior orbit, recover the orbit radius and quadrature timing, and model phase and range assumptions in the brightness curve.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-P-files.zip",
+      "required_original_data": [
+        "ephem.dat"
+      ],
+      "worked_figure_pdf_pages": [
+        13,
+        14,
+        16,
+        17
+      ],
+      "original_constants_pdf_page": 7,
+      "independent_reference": {
+        "reference_orbit_radius_au": 2.57,
+        "synodic_period_days": 482.32963,
+        "minimum_quadrature_interval_days": 179.80492,
+        "delta_magnitude": 1.78384
+      },
+      "rubric_reference": {
+        "object": "2021 GK139",
+        "published_osculating_semimajor_axis_au": 2.595
+      },
+      "result": "owao-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

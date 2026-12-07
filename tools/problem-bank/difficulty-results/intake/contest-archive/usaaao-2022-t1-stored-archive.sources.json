@@ -1,0 +1,1689 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_9a875af05081ae211f1f024127092e35e891240b1a441ed26e16f77e689594d2",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q1",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 1,
+      "problem_code": "Q1",
+      "title": "Hubble classification of five galaxy images",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "E",
+      "grading_note": "Inspect the original images for spiral winding, a bar, smooth elliptical light, and irregular or unusual structure. Compare the five-object sequence with the official classification.",
+      "original_figure_pdf_pages": [
+        1,
+        2,
+        3
+      ],
+      "rubric_reference": {
+        "classifications": [
+          "Sa",
+          "SBb",
+          "E3",
+          "irregular",
+          "peculiar"
+        ]
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9c868e889fdc16ec2ac9833fa39ba3d04a08ccdc935ef2018493a1000e88092b",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q2",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 2,
+      "problem_code": "Q2",
+      "title": "Speed at the aphelion of a long-period comet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "E",
+      "grading_note": "Use the aphelion distance and eccentricity in vis-viva. The factor one minus eccentricity makes the speed small at the far apsis.",
+      "independent_reference": {
+        "aphelion_speed_using_stated_constants_m_per_s": 9.39578,
+        "nearest_choice_m_per_s": 9.19
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c6ad7b6ace993bc9187bd9b84a813a0ae7e8e64c6c36ce86133c7479509d496f",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q3",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 3,
+      "problem_code": "Q3",
+      "title": "Transit time along one side of a comet ellipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "The counterclockwise path from A to B goes around the right-hand, far side of the ellipse. The swept area is half the ellipse plus the focus-offset triangle.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "independent_reference": {
+        "orbital_time_fraction": "1/2 + e/pi"
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_43d58891a5c3e9f73a22fcd32492e0ff5d4d4671ed0236a0d5bec94012125c04",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q4",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 4,
+      "problem_code": "Q4",
+      "title": "Two great-circle distances at fixed longitude difference",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        6,
+        6
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "The equatorial path is an equator arc. For the second pair find the actual central angle between their positions and use a great-circle arc.",
+      "independent_reference": {
+        "distance_at_equator_km": 3335.8478,
+        "distance_at_60_degrees_latitude_km": 1653.5736
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_214014c130074d4563328a17f46ece46801894ef362ed61f12c0b3bbcbc7a0ae",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q5",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 5,
+      "problem_code": "Q5",
+      "title": "Barycentric angular-momentum ratio of two bodies",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "C",
+      "grading_note": "Use the inverse mass ratio of barycentric radii and the common orbital angular rate. Then add the two parallel orbit angular momenta.",
+      "independent_reference": {
+        "total_to_Do_angular_momentum_ratio": 1.2
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_848f594e8c7c28ab849fcb1098ff54819f153f1f2f1cf0594bb7a4f755b6b5e0",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q6",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 6,
+      "problem_code": "Q6",
+      "title": "Diffraction-limited reach for an open cluster’s extent",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Obtain the aperture diameter from focal length and focal ratio. Equate the full cluster angular diameter to the Rayleigh angle.",
+      "independent_reference": {
+        "distance_pc_for_resolving_cluster_diameter": 1493624.77
+      },
+      "manual_grading_note": "The intended scale is resolving the cluster as extended. Resolving individual cluster stars would require an additional separation scale.",
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_d2712c20153eb9b78c022ebdde197db7d8acccae57fa620a8df111e6e45e4078",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q7",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 7,
+      "problem_code": "Q7",
+      "title": "Duration of a central Earth transit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "E",
+      "grading_note": "Use the circular orbital speed and the projected central chord. The answer choices use the crossing of the solar diameter by the center of Earth.",
+      "independent_reference": {
+        "planet_center_limb_to_limb_hours": 12.97622,
+        "first_to_last_contact_hours": 13.09505
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b5b2150ec1ccc57590ebd960f86404ff16a04f05a37dd45f292b648cf4730ceb",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q8",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 8,
+      "problem_code": "Q8",
+      "title": "Magnitude change for a two-percent transit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "C",
+      "grading_note": "Use the remaining flux fraction 0.98 in the magnitude relation. The star becomes fainter so its magnitude increases.",
+      "independent_reference": {
+        "magnitude_change": 0.02193481
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_6ee23364270de8fe2244c3ca62a5ec247f1532169d1756134cc9600c3db0f086",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q9",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 9,
+      "problem_code": "Q9",
+      "title": "Virial mass estimate for a globular cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Use half the angular diameter to obtain physical radius and convert one-dimensional dispersion to a three-dimensional variance in the uniform isotropic model.",
+      "independent_reference": {
+        "mass_kg_under_uniform_isotropic_model": 3.024944e+36
+      },
+      "manual_grading_note": "The numerical virial factor depends on the assumed density profile and anisotropy.",
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_eaae3cf375f859b2b77764fa015d5fc2f615ce67e04628f907da1eb54e3a016f",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q10",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 10,
+      "problem_code": "Q10",
+      "title": "Local pressure scale height in Jupiter’s atmosphere",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "thermodynamics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Combine the locally isothermal gas relation and hydrostatic balance with Jupiter’s surface gravity. This estimates a local e-folding length.",
+      "independent_reference": {
+        "local_scale_height_km_for_24_79_m_per_s_squared": 72.60992
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_babcde046a4b1cfe0e785f76e016f0434f052c3c77fcc9d2612ca358edf3f2f1",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q11",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 11,
+      "problem_code": "Q11",
+      "title": "Latitude from Polaris above the marked horizon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        11,
+        12
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Locate the northern pole direction using the original chart and the Polaris overlay. The elevation of that direction is the northern latitude.",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "official_solution_figure_pdf_pages": [
+        11
+      ],
+      "rubric_reference": {
+        "approximate_latitude_degrees_north": 20
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c559fba409cb8e5c81327ac51523496402711091917f437e6e50f688191e9648",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q12",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 12,
+      "problem_code": "Q12",
+      "title": "Evolutionary sequence of a Sun-like star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Place the first red giant branch after core hydrogen exhaustion, then the helium flash before the asymptotic giant branch and white dwarf.",
+      "independent_reference": {
+        "chronological_option_codes": [
+          5,
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_673f552a31171adedcfb34e55f751eae835c8c0cd2b0e85047174e3ed010e967",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q13",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 13,
+      "problem_code": "Q13",
+      "title": "Ratio of an orbit’s near and far apsides",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        12,
+        13
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Divide the near apsidal factor one minus eccentricity by the far factor one plus eccentricity.",
+      "independent_reference": {
+        "near_to_far_distance_ratio": 0.841620626
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_268912e1644c2c7d83b6b364b205ac3afc427faa344c754a6e8afeef23b82998",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q14",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 14,
+      "problem_code": "Q14",
+      "title": "Kepler noise floor and detectable planet radii",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        13,
+        14
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Read the low-noise edge at Kepler magnitude 13.5 in the original point-density plot. Compare that threshold with the three radius-squared depths over six hours.",
+      "original_figure_pdf_pages": [
+        7
+      ],
+      "independent_reference": {
+        "transit_depths_ppm": [
+          20.9658,
+          83.8632,
+          8386.316
+        ],
+        "original_best_target_cdpp_ppm_approx": 40
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_826f7dc6be5cb542aca28c2659af66f2d57b393ab05cbdc20e98fa60ec4dc4a9",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q15",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 15,
+      "problem_code": "Q15",
+      "title": "Hydrogen burning lifetime from a stellar fuel budget",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        14,
+        15
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Calculate available energy using the stated hydrogen fraction and efficiency. The official mass-only power law then assumes a cubic main-sequence mass–luminosity relation.",
+      "grading_status": "source_verified_with_model_caveat",
+      "grading_eligible": false,
+      "independent_reference": {
+        "lifetime_from_given_quantities": "0.0035*M*c^2/L",
+        "issuer_mass_only_power_if_L_proportional_M_cubed": -2
+      },
+      "manual_grading_note": "The paper specifies constant luminosity over time and does not give a mass–luminosity relation. The official power law needs the additional assumption.",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_570f173887fb51ca96aeb548dbc9ce1f50ca8e0b022df72066a8996aafcb9f14",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q16",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 16,
+      "problem_code": "Q16",
+      "title": "Speed of Parker Solar Probe at perihelion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        15,
+        16
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Use the stated orbit period for semimajor axis and the stated center-to-probe distance for perihelion in vis-viva.",
+      "independent_reference": {
+        "semimajor_axis_m": 58360606763.4,
+        "perihelion_speed_km_per_s": 190.24554
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_f9b9240e597d4225f00194b2db47d8a51158da0b127e260ea39926886f95396f",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q17",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 17,
+      "problem_code": "Q17",
+      "title": "Eclipsing binary mass from the inter-eclipse interval",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "E",
+      "grading_note": "Read the time from primary to secondary minimum in the original light curve. Double it for the stated circular orbit and use the separation as the relative semimajor axis.",
+      "original_figure_pdf_pages": [
+        9
+      ],
+      "independent_reference": {
+        "approximate_period_years": 8.4,
+        "total_mass_solar_units_with_graph_period": 45.94376
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_64ea87d37b69f8baf3fb4caa3c8b8aaadf21a20749c1faa688175ffcc5ac1928",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q18",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 18,
+      "problem_code": "Q18",
+      "title": "Radius ratio from primary and secondary eclipse depths",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        9,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        17,
+        17
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "C",
+      "grading_note": "Use magnitude differences from the original curve. At deep totality the larger star remains visible. Compare its uneclipsed flux with the shallow eclipse’s missing flux to infer the disk area ratio.",
+      "original_shared_pdf_pages": [
+        9
+      ],
+      "original_figure_pdf_pages": [
+        9
+      ],
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "primary_depth_mag_approx": 1.5,
+        "secondary_depth_mag_approx": 0.2,
+        "radius_ratio_approx": 0.818389
+      },
+      "manual_grading_note": "The estimate assumes a total primary eclipse and a complete crossing of a uniform larger disk during the secondary event.",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_d5cc2d74ab577447a5ac6786141d87a9197201af8e9f59272921b35cecb13f66",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q19",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 19,
+      "problem_code": "Q19",
+      "title": "Diffraction-angle ratio of Hubble and James Webb",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        9,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        17,
+        18
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Compare wavelength divided by aperture at the two stated bands. A smaller diffraction angle corresponds to the sharper instrument in that band comparison.",
+      "independent_reference": {
+        "HST_to_JWST_diffraction_angle_ratio": 0.13541667
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8be2124b9121616b28997e208ce87f97fb227aa74d0eba05d9bbfc69d12dad93",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q20",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 20,
+      "problem_code": "Q20",
+      "title": "Pluto’s reflected-light magnitude range",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        18,
+        18
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "C",
+      "grading_note": "At distances much larger than Earth’s orbital radius, both solar illumination dilution and range dilution contribute a factor of inverse orbital radius squared.",
+      "independent_reference": {
+        "max_minus_min_magnitude_in_distant_reflection_model": 2.2184875
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c275a8a17a00d70c82714d29f69c13597522f84415139b6c978b3ba233dc0168",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q21",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 21,
+      "problem_code": "Q21",
+      "title": "Which small orbital changes reduce perigee",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        18,
+        19
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "C",
+      "grading_note": "Use the radial velocity and new speed in each case to determine whether the impulse point is an apsis. Retrograde and both radial impulses lower perigee.",
+      "independent_reference": {
+        "perigee_lowering_maneuver_indices": [
+          2,
+          3,
+          4
+        ]
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9805e2f2db660d8702a7e5847eeb0e0ba106add9995c8c2ce2337ee308672c7b",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q22",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 22,
+      "problem_code": "Q22",
+      "title": "Ordering apogee radii after equal orbital impulses",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        19,
+        19
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Separate the two changes in total energy from the changes in angular momentum. The two radial impulses have matching apses and a larger apogee shift than the normal impulse.",
+      "independent_reference": {
+        "apogee_groups_ascending": [
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_dfe3b603eb911aceeeb3680d5c62befbdf108d7e24f68f44b3b2d047e4f3f9d6",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q23",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 23,
+      "problem_code": "Q23",
+      "title": "Equilibrium temperature of a short-period exoplanet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        10,
+        11
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        20,
+        20
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Find circular distance from the period and balance the intercepted flux with emission across the whole surface, as stated for efficient heat redistribution.",
+      "independent_reference": {
+        "temperature_kelvin_with_solar_parameters": 1475.83249
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8d8d54f3acb8d80bb24da8edbfc06f0dbe899662c39c580726e8d5a591a15304",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q24",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 24,
+      "problem_code": "Q24",
+      "title": "Space separation between Deneb and Albireo",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        11,
+        11
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        20,
+        21
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Invert both parallaxes for line-of-sight distances. Obtain their included angle from right ascension and declination, then apply the spatial cosine rule.",
+      "original_table_pdf_pages": [
+        11
+      ],
+      "independent_reference": {
+        "separation_pc": 317.41798
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8c5a29441c80325ceb118f84f007c67ce1d04b798e84117146a7db19f852a4b9",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q25",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 25,
+      "problem_code": "Q25",
+      "title": "Solar hour angle at culmination of Deneb",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        11,
+        11
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        21,
+        21
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Deneb’s right ascension equals the local sidereal time at upper culmination. Subtract the equinox Sun’s right ascension to get the solar hour angle.",
+      "original_shared_pdf_pages": [
+        11
+      ],
+      "independent_reference": {
+        "solar_hour_angle": "8 h 41 min"
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9438a76000d1775d936b00733562e0a3c5e48992c352072249929c05cb3af91b",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q26",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 26,
+      "problem_code": "Q26",
+      "title": "Solar constellation inferred from a midnight sky image",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        12,
+        12
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        22,
+        24
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Use the original sky image and annotated constellation overlay. The midnight band highlights the approximate opposing zodiac region, leaving Cancer among the listed choices.",
+      "original_figure_pdf_pages": [
+        12
+      ],
+      "official_solution_figure_pdf_pages": [
+        23,
+        24
+      ],
+      "manual_grading_note": "The identification uses approximate local solar midnight and the opposition region inferred from the chart. The clock label by itself does not fix the Sun’s constellation.",
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c41602e3c3d6069e33c5aa23ad7f4ab4b3d018e6f38c5e261532c39e57911cbc",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q27",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 27,
+      "problem_code": "Q27",
+      "title": "Exposure time for a tenfold signal-to-noise ratio",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        12,
+        12
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        24,
+        24
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "E",
+      "grading_note": "Under stationary independent shot noise, signal-to-noise grows as the square root of exposure. Increase the original exposure by the square of the required factor.",
+      "independent_reference": {
+        "total_exposure_s_in_sqrt_time_model": 500
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_be98792bd4722c5afba23c2ecf648e65e98f2dc96a5836f4b18d0c964317503f",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q28",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 28,
+      "problem_code": "Q28",
+      "title": "Circumpolarity of Dubhe from two cities",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        12,
+        13
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        25,
+        25
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Use the lower culmination altitude criterion, equivalent to declination plus northern latitude exceeding 90 degrees.",
+      "independent_reference": {
+        "circumpolar_in_san_francisco": true,
+        "circumpolar_in_miami": false
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c4bc9cf4fe5adcc695ce5bee77902bb93dca984c50dfa3eb7fc195b59a48be79",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q29",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 29,
+      "problem_code": "Q29",
+      "title": "Galaxy distance from hydrogen-alpha redshift",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        13,
+        13
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        25,
+        25
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Compute the wavelength redshift and apply the intended linear Hubble distance estimate. Exact proper distance depends on the cosmological model.",
+      "independent_reference": {
+        "redshift": 0.09995429,
+        "linear_hubble_distance_mpc_for_H0_70": 428.079
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_d559c9c16c4c8b37ffc7d5297ced204663e83231a4c096918e2af3d5eb73d23d",
+      "source_id": "src_16988da4190cb24b33f9a9c8ea70c50b52ff01707c4aa64fb59dcc48092cb0b4",
+      "locator": "first_round/Q30",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 30,
+      "problem_code": "Q30",
+      "title": "Change in San Francisco daylight across the year",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "sha256": "b8e423bbec6c4e18cfb7ae29a5c1bd85890b64e28b61b7ba103ee08361a85f51",
+      "pages": 13,
+      "page_range": [
+        13,
+        13
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T1_EN.pdf",
+      "issuer_source_url": "https://usaaao.org/resources/past-exams/",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T1S.pdf",
+      "official_solution_sha256": "ace787acfe70532a39e4f332b4c849881d708a062738420f4af5eca63d4e4aff",
+      "official_solution_page_range": [
+        25,
+        27
+      ],
+      "maximum_points": 1,
+      "paper_maximum_points": 30,
+      "point_allocation_evidence": "normalized one-point single-choice response",
+      "answer_format": "single_choice",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Use the horizon hour angles at both solstitial declinations, convert to each daylight duration, and subtract the two.",
+      "independent_reference": {
+        "longest_day_hours": 14.61048,
+        "shortest_day_hours": 9.38952,
+        "difference_hours": 5.220953
+      },
+      "grading_status": "source_verified",
+      "result": "usaaao-2022-t1-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

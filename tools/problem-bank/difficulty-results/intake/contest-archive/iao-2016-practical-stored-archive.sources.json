@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_af53b0a183c5cb4e4b5e368fdbedaae21eefe79bc66a1763f8795f0741beb98a",
+      "source_id": "src_c552334b95b4a75d1bf9c4df8e565f8fe918890ef672466b8463b315779af792",
+      "locator": "practical/P6α",
+      "competition": "iao",
+      "year": 2016,
+      "part": "P6α",
+      "paper_part": "P6α",
+      "problem_number": 6,
+      "problem_code": "P6α",
+      "title": "Comet orbit from twenty elongation measurements",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2016_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_P_KO.pdf",
+      "sha256": "8089f28abf8b6b11b255b9d574072d19120608bea04769ea510a05609c41523c",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Reconstruct heliocentric positions from Earth’s uniformly advancing orbit, observer distance and signed solar elongation. Fit an ellipse, infer timing from the observed sequence without assuming Solar mass, then derive orbital speeds and Solar mass.",
+      "original_data_table_pdf_pages": [
+        2
+      ],
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "method": "Fit a Sun-focused conic to twenty reconstructed planar positions. Fit unwrapped mean anomaly versus elapsed time without using Solar mass or Kepler third law to determine period.",
+        "semimajor_axis_au": 3.4409310887179454,
+        "eccentricity": 0.5757741612099891,
+        "period_days": 2309.044175941956,
+        "solar_mass_kg": 2.0283649425656547e+30,
+        "perihelion_speed_km_per_s": 31.245228147732647,
+        "aphelion_speed_km_per_s": 8.411759404011931,
+        "number_7_speed_km_per_s": 17.270131561319097,
+        "number_7_escape_speed_km_per_s": 23.687228327676042,
+        "radial_fit_rms_au": 0.05925824630632358,
+        "mean_anomaly_fit_rms_rad": 0.058884198500250666
+      },
+      "manual_grading_note": "The reference uses a planar Sun-focused conic fit, neglecting the stated 1.4339 degree inclination. Its radial residual is about 0.059 AU and mean-anomaly residual about 0.059 rad, so parameters are approximate rather than exact graph-reading targets. The observation table and permitted approximations limit precision.",
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_50668f9e82e3f773a7979ba34a788cd26382a158f98d18213445c4a1ef8a4448",
+      "source_id": "src_c552334b95b4a75d1bf9c4df8e565f8fe918890ef672466b8463b315779af792",
+      "locator": "practical/P6β",
+      "competition": "iao",
+      "year": 2016,
+      "part": "P6β",
+      "paper_part": "P6β",
+      "problem_number": 6,
+      "problem_code": "P6β",
+      "title": "GW150914 waveform and Newtonian merger estimates",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "gravitation",
+      "filename": "IAO_2016_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_P_KO.pdf",
+      "sha256": "8089f28abf8b6b11b255b9d574072d19120608bea04769ea510a05609c41523c",
+      "pages": 6,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Read the final waveform period, distinguish the gravitational-wave frequency from orbital frequency, and use an explicitly stated Newtonian contact model to estimate masses, binding-energy release, power and strain-distance scaling.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "independent_reference": {
+        "nonspinning_horizon_radius_formula": "2*G*M/c^2",
+        "horizon_radii_km_using_G_6_67e_11_Msun_2e30_c_3e8": [
+          106.72,
+          83.00444444
+        ],
+        "radius_uncertainty_km_for_4_solar_masses": 11.85777778,
+        "orbital_period": "twice the leading quadrupole wave period",
+        "Newtonian_binding_energy_at_sum_of_Schwarzschild_radii": "M1*M2*c^2/(4*(M1+M2))"
+      },
+      "manual_grading_note": "Near merger, Newtonian orbital energy and contact radii are a pedagogical approximation rather than a full GR answer. Source-frame and detector-frame mass scales differ by redshift. Cosmological LISA sensitivity also requires mass, redshift and distance assumptions absent from the saved prompt.",
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_62be700e3866f87aca45f10cc19ca8371114f8f6bab7c808bb72c4fbd58baa4b",
+      "source_id": "src_c552334b95b4a75d1bf9c4df8e565f8fe918890ef672466b8463b315779af792",
+      "locator": "practical/P7",
+      "competition": "iao",
+      "year": 2016,
+      "part": "P7",
+      "paper_part": "P7",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Initial mass function and supernova occurrence",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IAO_2016_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_P_KO.pdf",
+      "sha256": "8089f28abf8b6b11b255b9d574072d19120608bea04769ea510a05609c41523c",
+      "pages": 6,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Integrate number per logarithmic mass bin and mass-weighted number from the original IMF, normalize to the stated star-formation mass rate, and estimate the rate above eight Solar masses. Compare with observed Galactic events and obscuration selection.",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "independent_reference": {
+        "rate_formula": "8 solar masses per year * integral_{M>8} xi_log(M) dlogM / integral M*xi_log(M) dlogM"
+      },
+      "manual_grading_note": "The plotted ordinate is number per logarithmic mass interval. Integrating as dN/dM without the Jacobian changes the result. Graph endpoints, the chosen IMF curve and the historical event sample require stated conventions.",
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_b38f6cc7f25ac3cd2cb583f9dafdbbea3665c78233d1982a65a64685f3714acb",
+      "source_id": "src_0ff5d99f3a95dcb6bf8097d2deab4f9500d58c558c40648d731ae8988661549c",
+      "locator": "observation/O8",
+      "competition": "iao",
+      "year": 2016,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 8,
+      "problem_code": "O8",
+      "title": "Reading Messier objects and ecliptic latitude from a chart",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2016_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "sha256": "68909e6df0317c6bd328907fbee363f21f023b02113433450cccab3014780cb2",
+      "pages": 7,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Read the Galactic center’s ecliptic latitude and identify four lettered Messier objects using the original equatorial grid and star pattern.",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "Galactic_center_ecliptic_latitude_deg_approx": -5.6,
+        "Messier_labels": {
+          "A": "M7",
+          "B": "M6",
+          "C": "M4",
+          "D": "M80"
+        }
+      },
+      "official_shared_round_maximum_minutes": 40,
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f2caad728550c8feeb964f9efddc717fb308e9efa8412aef9df875072f1e138d",
+      "source_id": "src_0ff5d99f3a95dcb6bf8097d2deab4f9500d58c558c40648d731ae8988661549c",
+      "locator": "observation/O9",
+      "competition": "iao",
+      "year": 2016,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 9,
+      "problem_code": "O9",
+      "title": "Restoring bright stars in an Orion-region image",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2016_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "sha256": "68909e6df0317c6bd328907fbee363f21f023b02113433450cccab3014780cb2",
+      "pages": 7,
+      "page_range": [
+        2,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Use the original north/east orientation and recognizable nebulae to restore the eight stars brighter than magnitude two and determine the southwest-corner constellation.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "independent_reference": {
+        "candidate_removed_stars": [
+          "Sirius",
+          "Procyon",
+          "Rigel",
+          "Betelgeuse",
+          "Bellatrix",
+          "Alnilam",
+          "Alnitak",
+          "Alhena"
+        ],
+        "southwest_corner_candidate": "Eridanus"
+      },
+      "manual_grading_note": "The reference list follows the visible M42 and Rosette geometry and field boundaries. Saiph is normally slightly fainter than magnitude two. Variable magnitudes and exact corner boundaries require a catalogue crosswalk before automatic grading.",
+      "official_shared_round_maximum_minutes": 40,
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a9e8e0243a47e5dfbb80117ef82e99e6c649369ee9e78f9f15bc31fcdc73bb59",
+      "source_id": "src_0ff5d99f3a95dcb6bf8097d2deab4f9500d58c558c40648d731ae8988661549c",
+      "locator": "observation/O10",
+      "competition": "iao",
+      "year": 2016,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 10,
+      "problem_code": "O10",
+      "title": "Stellar coordinates and lunar age from altitude curves",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2016_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "sha256": "68909e6df0317c6bd328907fbee363f21f023b02113433450cccab3014780cb2",
+      "pages": 7,
+      "page_range": [
+        2,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Read transit times and maximum altitudes of three stars from the original winter-night graph, infer their equatorial coordinates and combine Moon–star angular distances to estimate lunar phase age.",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "manual_grading_note": "The graph gives UT and LT axes and several angular-distance labels that change during the night. Account for local sidereal time, the correct culmination branch and lunar motion instead of treating all angular distances as simultaneous.",
+      "official_shared_round_maximum_minutes": 40,
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_78eaf1f2ad43907c35ec7397b905b49e2b6b1e4229a8e1cc297e2f49e7a910ad",
+      "source_id": "src_0ff5d99f3a95dcb6bf8097d2deab4f9500d58c558c40648d731ae8988661549c",
+      "locator": "observation/O11",
+      "competition": "iao",
+      "year": 2016,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 11,
+      "problem_code": "O11",
+      "title": "Quasar field matching and pointing correction",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2016_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "sha256": "68909e6df0317c6bd328907fbee363f21f023b02113433450cccab3014780cb2",
+      "pages": 7,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Match the oriented telescope image against four original finder charts, calibrate the field scale and convert the target offset to coordinate corrections. Distinguish foreground-star distances from an actual quasar distance.",
+      "original_figure_pdf_pages": [
+        6,
+        7
+      ],
+      "manual_grading_note": "Foreground stellar distances cannot alone determine the cosmological distance of the quasar. At most they provide a conditional foreground bound. The RA correction must specify coordinate-angle versus true east–west separation and include the declination factor.",
+      "official_shared_round_maximum_minutes": 40,
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_57e3c96652368b70cb3a3e2cd6c6dd3e785d5b41f8a339eaa6b18d9e2cd239b3",
+      "source_id": "src_0ff5d99f3a95dcb6bf8097d2deab4f9500d58c558c40648d731ae8988661549c",
+      "locator": "observation/O12",
+      "competition": "iao",
+      "year": 2016,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 12,
+      "problem_code": "O12",
+      "title": "Observer latitude from accelerated stellar motion",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2016_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "sha256": "68909e6df0317c6bd328907fbee363f21f023b02113433450cccab3014780cb2",
+      "pages": 7,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2016_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Infer the altitude and side of the celestial pole from the accelerated motion shown in the video, then obtain signed geographic latitude.",
+      "missing_reference_material": [
+        "original accelerated star-motion video"
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "official_round_maximum_minutes": 6,
+      "result": "iao-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

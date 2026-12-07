@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_e776ed675808bcf243406166646aae5d4f1d7307250ab2832e5a948f8bfa41ee",
+      "source_id": "src_a624b1e157cbf7ef533ae209a41e463dba259eebcfcba2a44846957e41639615",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2025,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "answer_type": "written",
+      "title": "Two-body orbital elements and a center-of-mass displacement",
+      "filename": "TWPhO_2025_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "pages": 14,
+      "page_range": [
+        3,
+        3
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 5,
+        "C": 5,
+        "D": 5,
+        "E": 5
+      },
+      "official_criterion_points": {
+        "A": [
+          5
+        ],
+        "B": [
+          2,
+          3
+        ],
+        "C": [
+          2,
+          3
+        ],
+        "D": [
+          1,
+          1,
+          3
+        ],
+        "E": [
+          4,
+          1
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "official_solution_sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2025_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=9",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "official_rubric_revision": "2025-02-17",
+      "grading_note": "Use reduced-mass energy and angular momentum to determine the orbit and the smaller radial turning point. The final chord is first computed in relative coordinates and then scaled by the correct center-of-mass factor. The rubric requires more than merely stating the periapsis relation.",
+      "result": "twpho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7e8bc1d77c7f2f55581d72e3cd8e0a6616cfaf977bf25537a15db2e76360a773",
+      "source_id": "src_a624b1e157cbf7ef533ae209a41e463dba259eebcfcba2a44846957e41639615",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2025,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "answer_type": "written",
+      "title": "Pendulum with fixed, sliding and accelerating supports",
+      "filename": "TWPhO_2025_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "pages": 14,
+      "page_range": [
+        4,
+        4
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 2,
+        "B": 3,
+        "C(i)": 6,
+        "C(ii)": 4,
+        "C(iii)": 4,
+        "D": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          2
+        ],
+        "B": [
+          3
+        ],
+        "C(i)": [
+          2,
+          2,
+          2
+        ],
+        "C(ii)": [
+          4
+        ],
+        "C(iii)": [
+          3,
+          1
+        ],
+        "D": [
+          2,
+          4
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=4",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "official_solution_sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2025_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=10",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "official_rubric_revision": "2025-02-17",
+      "grading_note": "Derive tangential and radial accelerations, then optimize vertical velocity. Eliminate slider motion with horizontal momentum before deriving the angle equation and its linear period. When the car acceleration starts, retain the existing pendulum velocity and use the tilted effective gravitational field.",
+      "result": "twpho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bc86fb31deb51af68c7dc06b4d962f70082fa4d5d49ed744e34981372020ce76",
+      "source_id": "src_a624b1e157cbf7ef533ae209a41e463dba259eebcfcba2a44846957e41639615",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2025,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "answer_type": "written",
+      "title": "Conducting spheres connected by a wire or an inductive coil",
+      "filename": "TWPhO_2025_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "pages": 14,
+      "page_range": [
+        5,
+        5
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A(i)": 5,
+        "A(ii)": 7,
+        "B(i)": 5,
+        "B(ii)": 8
+      },
+      "official_criterion_points": {
+        "A(i)": [
+          2,
+          3
+        ],
+        "A(ii)": [
+          2,
+          2,
+          3
+        ],
+        "B(i)": [
+          2,
+          3
+        ],
+        "B(ii)": [
+          2,
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=5",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "official_solution_sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2025_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=11",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "official_rubric_revision": "2025-02-17",
+      "grading_note": "Use equipotential charge sharing, integrate force on one sphere, then analyze the isolated pair as a capacitance and coil inductance. The rubric allows avoiding the final large-separation simplification. If retaining the subleading mutual Coulomb force, consistently retaining the mutual potential changes its coefficient at the same order.",
+      "grading_status": "accept_consistent_large_separation_approximation",
+      "result": "twpho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a2ba120470e2269bd942244d53eb2d0dd2b84839f799c565e44a8206f1d6153d",
+      "source_id": "src_a624b1e157cbf7ef533ae209a41e463dba259eebcfcba2a44846957e41639615",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2025,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "answer_type": "written",
+      "title": "Internal and external inductance of a two-wire line",
+      "filename": "TWPhO_2025_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "pages": 14,
+      "page_range": [
+        6,
+        6
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 6,
+        "B": 16,
+        "C": 3
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          2
+        ],
+        "B": [
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "C": [
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=6",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "official_solution_sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2025_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_rubric_revision": "2025-02-17",
+      "grading_note": "Use separate interior and exterior Ampère fields and the drawn opposing currents. The flux inside each wire is a current-weighted filament average, while the other wire is approximated as a filament for its contribution at large separation.",
+      "result": "twpho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6f1908bb88aabeb1016cdc8ec06e8109251f7201ad620fb922705ea30cf923e7",
+      "source_id": "src_a624b1e157cbf7ef533ae209a41e463dba259eebcfcba2a44846957e41639615",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2025,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "answer_type": "written",
+      "title": "Steady conduction in a rod with lateral and end heat losses",
+      "filename": "TWPhO_2025_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "pages": 14,
+      "page_range": [
+        7,
+        7
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 5,
+        "C": 9,
+        "D": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          3,
+          2
+        ],
+        "B": [
+          3,
+          2
+        ],
+        "C": [
+          3,
+          3,
+          3
+        ],
+        "D": [
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=7",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "official_solution_sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2025_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=13",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "official_rubric_revision": "2025-02-17",
+      "grading_note": "Derive the axial differential equation from a slice balance using the perimeter, and a distinct end boundary condition using the end area. Solve both constants before calculating the two required temperatures.",
+      "result": "twpho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_004489b67719d5e5602b2b4b4d32ab23b3a509f5f9fbac9a02001722c7e6e8ef",
+      "source_id": "src_a624b1e157cbf7ef533ae209a41e463dba259eebcfcba2a44846957e41639615",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2025,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "answer_type": "written",
+      "title": "Acousto-optic phase grating and binary approximation",
+      "filename": "TWPhO_2025_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "pages": 14,
+      "page_range": [
+        8,
+        8
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 5,
+        "C": 15
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          4
+        ],
+        "B": [
+          5
+        ],
+        "C": [
+          3,
+          4,
+          4,
+          4
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=8",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2025_T_ZH.pdf",
+      "official_solution_sha256": "106a98893295638430f6520f94e6e755f606b94427e8d106dca02c4d0e72e2cb",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2025_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2025/solutions.pdf#page=14",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "official_rubric_revision": "2025-02-17",
+      "grading_note": "Distinguish the optical and acoustic wavelengths and read the direction of the index modulation. The official binary-phase calculation assigns all nonzero-order power to the pair of first orders. A literal square phase grating has higher odd orders of the same perturbative order, so an explicitly resolved Fourier calculation gives a different first-order coefficient.",
+      "grading_status": "hold_binary_grating_first_order_approximation",
+      "result": "twpho-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

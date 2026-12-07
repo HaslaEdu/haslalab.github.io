@@ -1,0 +1,837 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_e4594aad10b8b360d3c7481d0af61c9b82725d09c683216edfbb7a4355666c56",
+      "source_id": "src_e1de35736a77c59f6836988787a492a835056651a2478a2f9a7651b3cf11b6cb",
+      "locator": "experiment/D01",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "D1–D2",
+      "paper_part": "D1–D2",
+      "problem_number": 1,
+      "problem_code": "D01",
+      "title": "30 Years of Exoplanets",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2025_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_D1_EN.pdf",
+      "sha256": "0bf02fe5fbd72940f5da7081e78156a0076e352bfddc5d9bd257ee6a3be21c01",
+      "pages": 9,
+      "page_range": [
+        1,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 90,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": 240,
+      "official_section_maximum_points": [
+        8.0,
+        2.0,
+        11.0,
+        5.0,
+        4.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        4.0,
+        7.0,
+        7.0,
+        2.0,
+        4.0,
+        6.0,
+        5.0,
+        7.0,
+        4.0,
+        2.0
+      ],
+      "official_section_scores": {
+        "1": 8.0,
+        "2a": 2.0,
+        "2b": 11.0,
+        "2c": 5.0,
+        "2d": 4.0,
+        "3": 3.0,
+        "4a": 3.0,
+        "4b": 2.0,
+        "4c": 2.0,
+        "5a": 2.0,
+        "5b": 4.0,
+        "5c": 7.0,
+        "5d": 7.0,
+        "6a": 2.0,
+        "6b": 4.0,
+        "7a": 6.0,
+        "7b": 5.0,
+        "7c": 7.0,
+        "7d": 4.0,
+        "8": 2.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "official_solution_sha256": "1810031a0ba1c613995c66ed29401155a0b3760eaa1f65ba02bd6103ec671e91",
+      "official_solution_page_range": [
+        1,
+        14
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "official_marking_scheme_sha256": "1810031a0ba1c613995c66ed29401155a0b3760eaa1f65ba02bd6103ec671e91",
+      "official_marking_scheme_page_range": [
+        1,
+        14
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Original RV time series and transit plot appear in the official paper and summary sheets. The two-color limb-darkening fit uses their shared intersection.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_answer_sheet": "sim/sheets/IOAA_2025_D1_AS.pdf",
+      "official_answer_sheet_sha256": "329fbc2f4c61181fd8ebdcc8f1815104ae50c0ff082d191a54c61820dfefa590",
+      "official_answer_sheet_page_range": [
+        1,
+        6
+      ],
+      "simulator": "sim/ioaa2025_D1_web.html",
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_504c827a31211ceb13cd69f2e0f16a3f8be8f7a0145fd061dd0bb726ab316f48",
+      "source_id": "src_e1de35736a77c59f6836988787a492a835056651a2478a2f9a7651b3cf11b6cb",
+      "locator": "experiment/D02",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "D1–D2",
+      "paper_part": "D1–D2",
+      "problem_number": 2,
+      "problem_code": "D02",
+      "title": "Predicting arrival times of coronal mass ejections on Earth",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_astrophysics",
+      "filename": "IOAA_2025_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_D1_EN.pdf",
+      "sha256": "0bf02fe5fbd72940f5da7081e78156a0076e352bfddc5d9bd257ee6a3be21c01",
+      "pages": 9,
+      "page_range": [
+        6,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 60,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": 240,
+      "official_section_maximum_points": [
+        3.0,
+        15.0,
+        4.0,
+        4.0,
+        2.0,
+        6.0,
+        4.0,
+        10.0,
+        4.0,
+        1.0,
+        7.0
+      ],
+      "official_section_scores": {
+        "1a": 3.0,
+        "1b": 15.0,
+        "1c": 4.0,
+        "2a": 4.0,
+        "2b": 2.0,
+        "3a": 6.0,
+        "3b": 4.0,
+        "3c": 10.0,
+        "3d": 4.0,
+        "3e": 1.0,
+        "4": 7.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "official_solution_sha256": "1810031a0ba1c613995c66ed29401155a0b3760eaa1f65ba02bd6103ec671e91",
+      "official_solution_page_range": [
+        15,
+        22
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "official_marking_scheme_sha256": "1810031a0ba1c613995c66ed29401155a0b3760eaa1f65ba02bd6103ec671e91",
+      "official_marking_scheme_page_range": [
+        15,
+        22
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_D1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Score fit and uncertainty separately from model validation. The drag-only fit compares the graph crossings at Earth distance under alternative fitted initial conditions.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_answer_sheet": "sim/sheets/IOAA_2025_D1_AS.pdf",
+      "official_answer_sheet_sha256": "329fbc2f4c61181fd8ebdcc8f1815104ae50c0ff082d191a54c61820dfefa590",
+      "official_answer_sheet_page_range": [
+        7,
+        10
+      ],
+      "simulator": "sim/ioaa2025_D1_web.html",
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8c11b56e8005a7bfc52079f50d31107af333eb03c7a82a081c2d19db8b58ddba",
+      "source_id": "src_9b855a12aaedfd3c37c3c924c938cccb3fb94cae316e37c0fb6b9105ff264b52",
+      "locator": "experiment/OP01",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "OP01",
+      "title": "Hypothesized Planet in the Solar System",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2025_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_Q-O1_EN.pdf",
+      "sha256": "2a4e0417300cf6501bdad9bd92f2924ee79349c10223ca108b591486ecbb5021",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        8.0,
+        17.0
+      ],
+      "official_section_scores": {
+        "1": 8.0,
+        "2": 17.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_Q-O1_S.pdf",
+      "official_solution_sha256": "712155e1119f311dba18b7f0f675ed873789914c5e8c9fcd497ccb34865854a2",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_Q-O1_S.pdf",
+      "official_marking_scheme_sha256": "712155e1119f311dba18b7f0f675ed873789914c5e8c9fcd497ccb34865854a2",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Official traces show the map and angular tolerances. The original rotating planetarium projection and timing sequence remain necessary to reproduce the observations.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "official_partial_credit_policies": [
+        {
+          "section": "2",
+          "kind": "numeric_tolerance",
+          "full_credit_absolute_tolerance": 2,
+          "partial_credit_absolute_tolerance": 4,
+          "unit": "degree",
+          "condition": "Award angle points only when more than 25 percent of the trace lies inside the tolerance band.",
+          "pdf_page": 2
+        }
+      ],
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_c29eef1c64ebdebb00a8728b570b347d901b4138f26109d42ad61eae06178f00",
+      "source_id": "src_e610f106539e3d40c2c552dbb56ed385413c6cc762ca65ae56ba8047c8d4a74c",
+      "locator": "experiment/OP02",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "OP02",
+      "title": "Observer on a Ringed Planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2025_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_Q-O2_EN.pdf",
+      "sha256": "793dac589464e50a401bf1f439a80fbeca3eb80d985687d27892315235110966",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        8.0,
+        12.0,
+        5.0
+      ],
+      "official_section_scores": {
+        "1": 8.0,
+        "2": 12.0,
+        "3": 5.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_Q-O2_S.pdf",
+      "official_solution_sha256": "72be24fd82a001cbf74914125f23933d08f7684a1e19c9613f76768671d928b4",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "72be24fd82a001cbf74914125f23933d08f7684a1e19c9613f76768671d928b4",
+      "official_marking_scheme_page_range": [
+        1,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "The marked maps and original worksheet show how to convert the shadow angles into two ring radii. The planetarium presentation needed for the live angles is still pending.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "deduction",
+          "points": 1,
+          "floor": 0,
+          "application": "per_incorrect_extra_mark",
+          "condition": "Each wrongly plotted moon beyond four selected marks.",
+          "pdf_page": 2
+        },
+        {
+          "section": "3",
+          "kind": "numeric_tolerance",
+          "full_credit_range": [
+            106000,
+            134000
+          ],
+          "half_credit_bounds": [
+            94500,
+            145500
+          ],
+          "unit": "km",
+          "pdf_page": 5
+        }
+      ],
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_5fca8d78b86d2c410022d635073fa1819e104da40e4a60f448bf4ed24750de72",
+      "source_id": "src_72c116cde547085057d9256764e0cc46f2d723394960d958dc1202bd612017e9",
+      "locator": "experiment/OM01",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O3–O5",
+      "paper_part": "O3–O5",
+      "problem_number": 3,
+      "problem_code": "OM01",
+      "title": "Know your Sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_O2_EN.pdf",
+      "sha256": "46a274d04bdff56a7230697e1d7c72ab72ecf1663d713b4590f2518be5224750",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 16,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        4.0,
+        6.0,
+        2.0,
+        1.0,
+        3.0
+      ],
+      "official_section_scores": {
+        "1": 4.0,
+        "2": 6.0,
+        "3": 2.0,
+        "4a": 1.0,
+        "4b": 3.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_solution_sha256": "9c873e9d970587015a7aff573200394b0401a0f981fbe277b9e5e2a56deb05f6",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_marking_scheme_sha256": "9c873e9d970587015a7aff573200394b0401a0f981fbe277b9e5e2a56deb05f6",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Official marked maps carry independent object and curve tolerances. HaslaLab supplies a catalog-based interactive redrawing of the map.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_partial_credit_policies": [
+        {
+          "section": "3",
+          "kind": "deduction",
+          "points": 1,
+          "condition": "Draw a clearly non-monotonic or non-smooth ecliptic on the supplied projection.",
+          "pdf_page": 3
+        }
+      ],
+      "simulator": "sim/ioaa2025_O2_web.html",
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f81885e80a434025c08e5c84668f00d26f38a574a5d5db06962eddbba5d6fe74",
+      "source_id": "src_72c116cde547085057d9256764e0cc46f2d723394960d958dc1202bd612017e9",
+      "locator": "experiment/OM02",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O3–O5",
+      "paper_part": "O3–O5",
+      "problem_number": 4,
+      "problem_code": "OM02",
+      "title": "Know your Grid",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_O2_EN.pdf",
+      "sha256": "46a274d04bdff56a7230697e1d7c72ab72ecf1663d713b4590f2518be5224750",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 16,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        4.0
+      ],
+      "official_section_scores": {
+        "1": 1.0,
+        "2a": 1.0,
+        "2b": 1.0,
+        "3": 1.0,
+        "4": 2.0,
+        "5": 2.0,
+        "6": 1.0,
+        "7": 3.0,
+        "8": 4.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_solution_sha256": "9c873e9d970587015a7aff573200394b0401a0f981fbe277b9e5e2a56deb05f6",
+      "official_solution_page_range": [
+        5,
+        11
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_marking_scheme_sha256": "9c873e9d970587015a7aff573200394b0401a0f981fbe277b9e5e2a56deb05f6",
+      "official_marking_scheme_page_range": [
+        5,
+        11
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Distinguish the equatorial coordinate grid from the overlaid ecliptic and constellation boundaries. The official map is reproduced in the worked rubric.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_partial_credit_policies": [
+        {
+          "section": "4",
+          "kind": "component_credit",
+          "points": 0.5,
+          "condition": "Mark only one segment of the celestial equator. Both segments earn 1 point for this criterion.",
+          "pdf_page": 7
+        }
+      ],
+      "simulator": "sim/ioaa2025_O2_web.html",
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0db4b180175cad117ab067c43a4d88c41c16befe7abb33d70584279a916fec07",
+      "source_id": "src_72c116cde547085057d9256764e0cc46f2d723394960d958dc1202bd612017e9",
+      "locator": "experiment/OM03",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O3–O5",
+      "paper_part": "O3–O5",
+      "problem_number": 5,
+      "problem_code": "OM03",
+      "title": "Know your Time",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_O2_EN.pdf",
+      "sha256": "46a274d04bdff56a7230697e1d7c72ab72ecf1663d713b4590f2518be5224750",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 18,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        4.0,
+        14.0
+      ],
+      "official_section_scores": {
+        "1": 4.0,
+        "2": 14.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_solution_sha256": "9c873e9d970587015a7aff573200394b0401a0f981fbe277b9e5e2a56deb05f6",
+      "official_solution_page_range": [
+        12,
+        14
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "official_marking_scheme_sha256": "9c873e9d970587015a7aff573200394b0401a0f981fbe277b9e5e2a56deb05f6",
+      "official_marking_scheme_page_range": [
+        12,
+        14
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The published Mercator diagram and blank grid establish the angular units. Independently assess the latitude and the transferred Orion shape and orientation.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "numeric_tolerance",
+          "full_credit_range": [
+            20,
+            22
+          ],
+          "half_credit_bounds": [
+            19,
+            23
+          ],
+          "unit": "degrees north",
+          "pdf_page": 12
+        }
+      ],
+      "simulator": "sim/ioaa2025_O2_web.html",
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9bc46251ddfed7894c4ab7c4108e24b95c5d8f757280d0253ff6664ce2eec748",
+      "source_id": "src_2f4f08424e56d76c497492cea73962b0eccabaab5889a15c25ecae9cef7ee72b",
+      "locator": "experiment/OT01",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O6",
+      "paper_part": "O6",
+      "problem_number": 6,
+      "problem_code": "OT01",
+      "title": "Discovery of ‘Z’",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2025_Q-O6_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_Q-O6_EN.pdf",
+      "sha256": "2c335bd823296004f9b6d044fa99533b962cf3c4908601e1103a78348520a099",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O6_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        6.0,
+        7.0,
+        12.0
+      ],
+      "official_section_scores": {
+        "1": 6.0,
+        "2": 7.0,
+        "3": 12.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_Q-O6_S.pdf",
+      "official_solution_sha256": "0b958cd4a08ca5f78546b006be4bdb15b82b4b6e1b01850a7ebd398308c76e3d",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O6_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_Q-O6_S.pdf",
+      "official_marking_scheme_sha256": "0b958cd4a08ca5f78546b006be4bdb15b82b4b6e1b01850a7ebd398308c76e3d",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O6_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "The map-based setup is visible in the official solution. The final 12-point observation requires aligning the telescope on the projected station sky, which was not captured.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "official_answer_sheet": "sim/sheets/IOAA_2025_O3_AS.pdf",
+      "official_answer_sheet_sha256": "347f72ee3c6b53146baaf280e088508d2f3704b667a26281792f8a001569b2b3",
+      "official_answer_sheet_page_range": [
+        1,
+        2
+      ],
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_d554688a57d03aa3fc689264556da03ba92df6d2c5bfa0565a20cce203938674",
+      "source_id": "src_e4877fa4a7ccddcc020e37431da9cff07a7af1b8adfa394a26cc792017b0668d",
+      "locator": "experiment/OT02",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "O7",
+      "paper_part": "O7",
+      "problem_number": 7,
+      "problem_code": "OT02",
+      "title": "Lensing Time Delay",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2025_Q-O7_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_Q-O7_EN.pdf",
+      "sha256": "d1e30d7fae71f9c35ee56fe80b888eb9a5fb6f8ae45acce00184435f2979c17c",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O7_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 50,
+      "paper_duration_minutes": 60,
+      "official_section_maximum_points": [
+        25.0
+      ],
+      "official_section_scores": {
+        "1": 25.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_Q-O7_S.pdf",
+      "official_solution_sha256": "8f5a09ecd052c5971643bec0cad4dccc8bf2cd3d6163b2fcf9f4122dbefde397",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O7_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_Q-O7_S.pdf",
+      "official_marking_scheme_sha256": "8f5a09ecd052c5971643bec0cad4dccc8bf2cd3d6163b2fcf9f4122dbefde397",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_Q-O7_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "The printed panels identify the four images and the characteristic brightness feature. Reproducing the measurement depends on the original repeating movie, which remains unverified.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "numeric_tolerance",
+          "full_credit_absolute_tolerance": 25,
+          "partial_credit_absolute_tolerance": 50,
+          "unit": "day",
+          "condition": "Apply separately to each time delay estimate.",
+          "pdf_page": 2
+        }
+      ],
+      "official_answer_sheet": "sim/sheets/IOAA_2025_O3_AS.pdf",
+      "official_answer_sheet_sha256": "347f72ee3c6b53146baaf280e088508d2f3704b667a26281792f8a001569b2b3",
+      "official_answer_sheet_page_range": [
+        3,
+        4
+      ],
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_8d59a1c35ab6deae3188c9c57bf53b77e69095f4bc3d1ef8b8fd1ad8b355277c",
+      "source_id": "src_c15872ba5f61605ba8883e1d8d0e899507e09d0401384ebeb22963d121e882ac",
+      "locator": "experiment/G01",
+      "competition": "ioaa",
+      "year": 2025,
+      "part": "G1",
+      "paper_part": "G1",
+      "problem_number": 1,
+      "problem_code": "G01",
+      "title": "Uncovering Galactic dark matter using a radio telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "IOAA_2025_G1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2025_G1_EN.pdf",
+      "sha256": "35ea74fbb38b4a7fb862b70c9bb1a5f684f15ef2602aff637bb92b5903c6d031",
+      "pages": 14,
+      "page_range": [
+        1,
+        14
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_G1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 150,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": null,
+      "official_section_maximum_points": [
+        7.0,
+        2.0,
+        25.0,
+        14.0,
+        7.0,
+        19.0,
+        10.0,
+        10.0,
+        6.0,
+        10.0,
+        12.0,
+        10.0,
+        9.0,
+        9.0
+      ],
+      "official_section_scores": {
+        "1a": 7.0,
+        "1b": 2.0,
+        "2": 25.0,
+        "3": 14.0,
+        "4": 7.0,
+        "5a": 19.0,
+        "5b": 10.0,
+        "5c": 10.0,
+        "6": 6.0,
+        "6a": 10.0,
+        "6b": 12.0,
+        "6c": 10.0,
+        "7": 9.0,
+        "8": 9.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2025_G1_S.pdf",
+      "official_solution_sha256": "abf89377ed44e20532be367b24445203bfa4c7e695c041be72ef87f864abd89e",
+      "official_solution_page_range": [
+        1,
+        8
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_G1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2025_G1_S.pdf",
+      "official_marking_scheme_sha256": "abf89377ed44e20532be367b24445203bfa4c7e695c041be72ef87f864abd89e",
+      "official_marking_scheme_page_range": [
+        1,
+        8
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2025_G1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Original documentation and marked plots describe the end-to-end observing and calibration task. Full credit requires the field observations or a suitable raw-data simulation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "8",
+          "kind": "deduction",
+          "points": 2,
+          "application": "per_wrong_option",
+          "condition": "Select an incorrect choice.",
+          "pdf_page": 8
+        },
+        {
+          "section": "8",
+          "kind": "component_credit",
+          "points": 3,
+          "condition": "Bonus for selecting only the correct choices.",
+          "pdf_page": 8
+        }
+      ],
+      "official_answer_sheet": "sim/sheets/IOAA_2025_G1_AS.pdf",
+      "official_answer_sheet_sha256": "904f1b82da6590dcc295fd4f4742b908eafbfadc7fdedeab79fd26976bcd03b2",
+      "official_answer_sheet_page_range": [
+        1,
+        6
+      ],
+      "simulator": "sim/ioaa2025_G1_web.html",
+      "result": "ioaa-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

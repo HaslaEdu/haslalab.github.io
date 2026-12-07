@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_a38d9d8d78c08d730084ac2177652832acced5d139eb1b93a48f83197646278f",
+      "source_id": "src_4affff1e34deda1adee55e5fb08d40f60a46483566c415b4eb0fb97fb3f4fdc5",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2026,
+      "part": "Q1",
+      "paper_part": "T",
+      "title": "Maximum horizontal range after circular motion",
+      "filename": "TWPhO_2026_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2026_T_ZH.pdf",
+      "sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "pages": 16,
+      "language": "ZH",
+      "page_range": [
+        3,
+        3
+      ],
+      "number": 1,
+      "maximum_points": 25,
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=3",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=11",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "statement_review": "original_scan_read",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2026_TS.pdf",
+      "official_solution_sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "official_subpart_points": {
+        "A": 10,
+        "B": 3,
+        "C": 4,
+        "D": 8
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "B": [
+          3
+        ],
+        "C": [
+          2,
+          2
+        ],
+        "D": [
+          2,
+          3,
+          3
+        ]
+      },
+      "grading_note": "The final prompt requests an expression in h, while the general maximum also depends on the breaking tension. The rubric awards full credit for the general expression and reserves two of three result points for evaluating the minimally sufficient tension from part C.",
+      "grading_status": "accept_general_breaking_tension_result",
+      "result": "twpho-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_771cc717e8bafccc057956ca5937c1e65ee0c3871f78ba3a38214eb2b2f9b4be",
+      "source_id": "src_4affff1e34deda1adee55e5fb08d40f60a46483566c415b4eb0fb97fb3f4fdc5",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2026,
+      "part": "Q2",
+      "paper_part": "T",
+      "title": "Rigid-ball impulse and rolling transition",
+      "filename": "TWPhO_2026_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2026_T_ZH.pdf",
+      "sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "pages": 16,
+      "language": "ZH",
+      "page_range": [
+        4,
+        4
+      ],
+      "number": 2,
+      "maximum_points": 25,
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=4",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "statement_review": "original_scan_read",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2026_TS.pdf",
+      "official_solution_sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "official_subpart_points": {
+        "A": 9,
+        "B": 8,
+        "C": 8
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          3,
+          2,
+          2
+        ],
+        "B": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "C": [
+          2,
+          3,
+          3
+        ]
+      },
+      "grading_note": "Retain the vertical spin component in part A and restrict the slip evolution in B to the stated horizontal initial spin. In C the lower endpoint of the official speed bound gives gamma equal to minus one, excluded by the strict impact-height domain in the prompt.",
+      "grading_status": "use_strict_speed_bound_for_admissible_impact_height",
+      "result": "twpho-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3fd07d89de23c55b9865e21e4d3a57395f75e187d578605944063fa3d2768bf1",
+      "source_id": "src_4affff1e34deda1adee55e5fb08d40f60a46483566c415b4eb0fb97fb3f4fdc5",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2026,
+      "part": "Q3",
+      "paper_part": "T",
+      "title": "Zero-resistance square loop in a nonuniform magnetic field",
+      "filename": "TWPhO_2026_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2026_T_ZH.pdf",
+      "sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "pages": 16,
+      "language": "ZH",
+      "page_range": [
+        5,
+        5
+      ],
+      "number": 3,
+      "maximum_points": 25,
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=5",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=13",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "statement_review": "original_scan_read",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2026_TS.pdf",
+      "official_solution_sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "official_subpart_points": {
+        "A": 6,
+        "B": 6,
+        "C": 13
+      },
+      "official_criterion_points": {
+        "A": [
+          3,
+          3
+        ],
+        "B": [
+          2,
+          2,
+          2
+        ],
+        "C": [
+          2,
+          2,
+          2,
+          3,
+          4
+        ]
+      },
+      "grading_note": "Conserve total linked flux. The official proportionality assumes zero persistent initial current. Opposite side forces in the gradient provide the linear restoring force and the first stop is a quarter cycle.",
+      "grading_status": "specify_zero_initial_persistent_current",
+      "result": "twpho-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e328db0965c2b132d7e3cd6d282c9ace6a201e4339e9bbde2bfa28853e7ae16b",
+      "source_id": "src_4affff1e34deda1adee55e5fb08d40f60a46483566c415b4eb0fb97fb3f4fdc5",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2026,
+      "part": "Q4",
+      "paper_part": "T",
+      "title": "Solenoid magnetic pressure",
+      "filename": "TWPhO_2026_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2026_T_ZH.pdf",
+      "sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "pages": 16,
+      "language": "ZH",
+      "page_range": [
+        6,
+        6
+      ],
+      "number": 4,
+      "maximum_points": 25,
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=6",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=14",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "statement_review": "original_scan_read",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2026_TS.pdf",
+      "official_solution_sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "official_subpart_points": {
+        "A": 9,
+        "B": 4,
+        "C": 6,
+        "D": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "B": [
+          4
+        ],
+        "C": [
+          3,
+          3
+        ],
+        "D": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "grading_note": "At the current sheet use the average of inside and outside fields. At fixed current the source supplies energy, so field energy and mechanical work have different derivatives from those at fixed flux.",
+      "result": "twpho-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7f68d6e027303d7b41727f89554d43721792cc366d6e4366cc2d76e3eb5fc9e3",
+      "source_id": "src_4affff1e34deda1adee55e5fb08d40f60a46483566c415b4eb0fb97fb3f4fdc5",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2026,
+      "part": "Q5",
+      "paper_part": "T",
+      "title": "Gibbs paradox",
+      "filename": "TWPhO_2026_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2026_T_ZH.pdf",
+      "sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "pages": 16,
+      "language": "ZH",
+      "page_range": [
+        7,
+        8
+      ],
+      "number": 5,
+      "maximum_points": 25,
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=7",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=15",
+      "official_solution_page_range": [
+        15,
+        15
+      ],
+      "statement_review": "original_scan_read",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2026_TS.pdf",
+      "official_solution_sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "official_scheme_revision": "2026-02-11",
+      "official_subpart_points": {
+        "A": 3,
+        "B": 8,
+        "C": 6,
+        "D": 4,
+        "E": 4
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          1,
+          1
+        ],
+        "B": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "C": [
+          2,
+          2,
+          2
+        ],
+        "D": [
+          2,
+          2
+        ],
+        "E": [
+          2,
+          2
+        ]
+      },
+      "grading_note": "Use the corrected February 11 rubric for the chemical-potential volume and particle factors. The partition-removal comparison uses initially equal gas temperatures. If the initial temperatures differ, thermal equilibration adds an entropy contribution.",
+      "grading_status": "specify_initial_thermal_equilibrium_for_mixing",
+      "official_rubric_revision": "2026-02-11",
+      "result": "twpho-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_93b6343c8232e4cd3ea902409ab677e03ff2763d984c52a156e3c750036060a7",
+      "source_id": "src_4affff1e34deda1adee55e5fb08d40f60a46483566c415b4eb0fb97fb3f4fdc5",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2026,
+      "part": "Q6",
+      "paper_part": "T",
+      "title": "Diffraction and interference of unequal slits",
+      "filename": "TWPhO_2026_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2026_T_ZH.pdf",
+      "sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "pages": 16,
+      "language": "ZH",
+      "page_range": [
+        9,
+        10
+      ],
+      "number": 6,
+      "maximum_points": 25,
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=9",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2026/solutions.pdf#page=16",
+      "official_solution_page_range": [
+        16,
+        16
+      ],
+      "statement_review": "original_scan_read",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2026_TS.pdf",
+      "official_solution_sha256": "58f484559441f6d2713b297d8614799ebc44e373bcb57112bc1d3aece610f528",
+      "grading_status": "distinguish_interference_envelope_from_local_extrema",
+      "source_note": "The accepted constructive and destructive expressions give the fringe envelopes. Exact extrema away from the center also depend on the changing diffraction factors.",
+      "official_subpart_points": {
+        "A(i)": 6,
+        "A(ii)": 4,
+        "B(i)": 8,
+        "B(ii)": 7
+      },
+      "official_criterion_points": {
+        "A(i)": [
+          2,
+          2,
+          2
+        ],
+        "A(ii)": [
+          2,
+          2
+        ],
+        "B(i)": [
+          3,
+          3,
+          2
+        ],
+        "B(ii)": [
+          2,
+          2,
+          3
+        ]
+      },
+      "grading_note": "Integrate the complex fields before squaring. The single-slit central peak is the removable zero-angle limit. The official last results are interference envelope bounds, with the upper and lower sign conventions interchanged where the sinc product is negative.",
+      "result": "twpho-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

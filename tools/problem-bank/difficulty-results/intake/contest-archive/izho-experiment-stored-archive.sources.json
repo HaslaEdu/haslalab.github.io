@@ -1,0 +1,742 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_63e3921dbab029439de7c96c780724e579979ec3b9208a158bec5b8f8e9128c6",
+      "source_id": "src_0da70be880f03d6bedaa693ea168cada739c755ad109cf3f30fa4f254bea5b5c",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2010,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Slow Motion",
+      "filename": "IZhO_2010_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2010_E_EN.pdf",
+      "sha256": "4d48c5854d0f21804647394f00a33604540cfe552643c088aee0d6b9bcd287d9",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2010_S.pdf",
+      "official_solution_sha256": "5ff61b518484bec30eb4c2109e11a055d92ed89f3a0fe7e26d14f47752ccc606",
+      "official_solution_page_ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "hold_missing_official_mark_weights",
+      "grading_note": "Metal and wood trials share the same tube and measurement procedure; the stored solution gives results and reasoning but contains no marking weights.",
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6cd3b39c671159b9afee6c9539206cd315cdb0a25faf309ebd9d8fa7f8a73278",
+      "source_id": "src_b11cc325bfda484596e8b68b88a5c2cc157943d5052c17c0e8335e4317494b27",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2011,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Deformation, Hysteresis, and Bistability",
+      "filename": "IZhO_2011_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2011_E_EN.pdf",
+      "sha256": "8468c4034aebffcbbcfb5c77fbe3b94b4e961fe82f476a9361e0a9ee498946cc",
+      "pages": 4,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2011_S.pdf",
+      "official_solution_sha256": "0f6326d803e097188570248b5662007affddf0b479b4910085c8c05b743ce9e9",
+      "official_solution_page_ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "distinguish_loading_and_unloading_curves",
+      "grading_note": "Use the correct loading branch or unloading branch of the rubber cord for each equilibrium candidate. Score the measured and predicted equilibria independently.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        4.5,
+        7.5,
+        3
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f20f67011465c063541beb92a8366bb410a7acb7c90217e59242575c29759217",
+      "source_id": "src_7efc794a8bf079acddaba30b9bad11c596f4a5e3d9ced105de8af26157d9bb07",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2012,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Electric Currents in Volume",
+      "filename": "IZhO_2012_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2012_E_EN.pdf",
+      "sha256": "f773acd3d287e058d44b0869956fbad1ddd4d44ab532c1be06406756b4e865a1",
+      "pages": 4,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2012_S.pdf",
+      "official_solution_sha256": "faef711dde11fd517a4002746936bd685f7b252d13098c8820450d480388df4e",
+      "official_solution_page_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "use_voltage_divider_and_short_pulses",
+      "grading_note": "The rubric uses the reference resistor and voltage readings to determine the sample resistance, then scores the separate geometries and their valid fitting intervals.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        0.5,
+        5,
+        3.5,
+        4,
+        2
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a082e84410508d3c5eb454242e179e276f7f40a693cc0835142b52a80e075e0e",
+      "source_id": "src_4adb3d661a655094795b4a39744fbd542a518f4be8f6560dcdc42e2a256f5cad",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2013,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Advertising Tricks",
+      "filename": "IZhO_2013_E_RU.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2013_E_RU.pdf",
+      "sha256": "a481f9000b2c7c04d449f43a394e91d9518963c08be9cd58d0b7e2a82b635152",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "RU",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2013_S_RU.pdf",
+      "official_solution_sha256": "57b4b37be156220d575c521df01ef39ba794634fad1dc9d7d7d72457d12362c5",
+      "official_solution_page_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "keep_four_official_optics_subscores",
+      "grading_note": "The original Russian key assigns 6, 4, 2, and 3 points to the lens, Fresnel mirror, reflecting strip, and transmitting strip, respectively.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        6,
+        4,
+        2,
+        3
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_61759990ffae5cd5b42cfb8f612234f2ba545134666b174bf94abeb31603411a",
+      "source_id": "src_eb5ebd7e3cb9375b0495f00ea1cd40d037b60547a4be44103ca621986620ec55",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2014,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Magnetic Interactions",
+      "filename": "IZhO_2014_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2014_E_EN.pdf",
+      "sha256": "9a11ff701f805b03e5f0086a7247e032d05f9412e452c067c049451222630f9a",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2014_S.pdf",
+      "official_solution_sha256": "daf8b7289adef4e002a04d664aaff094cd8c11ef630eaf45442eeeec82349b67",
+      "official_solution_page_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "separate_coil_calibration_and_exponent_fit",
+      "grading_note": "The coil and bead use distinct field models. Score the basic period calibration before the point-interaction fit and magnetic material diagnosis.",
+      "maximum_points": 15,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_82a930602eebdc4fe2de94c5313a8e9ce92a2c2c371ecc8b6eb4a9955a9f88b1",
+      "source_id": "src_b99c42c3edc1599f39efb03a10007cbbc1a68e55387314c9aab2e305b355e1c2",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2015,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Resistance of Graphite",
+      "filename": "IZhO_2015_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2015_E_EN.pdf",
+      "sha256": "ef2440e88167b6fa1889f6f0c19544a796897c365cb677422c3c5fa84df8a73c",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2015_S.pdf",
+      "official_solution_sha256": "2cf876d299d94f3ff26b417aa07344a1a93f8960e7d5afeded8a9cd4948e7cf1",
+      "official_solution_page_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "preserve_thermal_regimes_and_rubric_dependencies",
+      "grading_note": "The published rubric separates room-temperature resistance, the power-dependent resistance, the water comparison and the cooling time. Several downstream marks use independently measured data as prerequisites.",
+      "maximum_points": 15,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_063d7447e1904be86ef536517e5a8264665913a181c4d3dfd0356f2974dd1fe9",
+      "source_id": "src_9010b6fc2cb8b16c149881332218e430493675d556d7a7ce3fc78ccbfa41b593",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2016,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Coal Tablet",
+      "filename": "IZhO_2016_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2016_E_EN.pdf",
+      "sha256": "16d9eef63b78cb13f33c0c13b362b7641d4254de9881b67c5799a225c8588453",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2016_S.pdf",
+      "official_solution_sha256": "10f5a2b708ea18197207b806e4fd0d5e2ad939c141f897f7c4edf2aadac2520c",
+      "official_solution_page_ranges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "score_loading_and_unloading_separately",
+      "grading_note": "Record both loading histories and their linearizations. The calibration circuit has a separate subscore.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        7,
+        5,
+        3
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d934b1c291bbc44446c3e3a044bc9c58e696e5b30786c690b322b0e814361121",
+      "source_id": "src_5dbf2b203381a7d229826eaafe103fc7a4058204a04f724c90f6bf0c3453b051",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2017,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Torsion Pendulum",
+      "filename": "IZhO_2017_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2017_E_EN.pdf",
+      "sha256": "6b46405f6c59dabbc1c659da4d894861ea7a604b4302beae6e5d0689855e2aca",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2017_S.pdf",
+      "official_solution_sha256": "8042730879df769d68b3010d30eaf9ee32cdc77735e284899cdffd3220fd67b4",
+      "official_solution_page_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "keep_small_and_large_angle_models_separate",
+      "grading_note": "Initial free torsion, extra tension and finite twist each have their own 5-point rubric. The first small-angle model cannot replace the later large-angle comparison.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        5,
+        5,
+        5
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_942409f3b69dbd4ace6e05e8d7cf4190aa441a2fd33df54654afc261dc177064",
+      "source_id": "src_da7c21ff3d5a9deb00b9c53763b9f5c0276152a916c40ce32fc9daf136e0b679",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2018,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "The Law of Archimedes",
+      "filename": "IZhO_2018_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2018_E_EN.pdf",
+      "sha256": "43d6b942a016ed0461d016b1f5b3547bfa758bac8e74aaa911f707b04134f1e3",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2018_S.pdf",
+      "official_solution_sha256": "e6b0f42578501282ffd830697a308972af46230d47b3e0831f5cb38d969657ba",
+      "official_solution_page_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "separate_geometry_and_container_dependent_period",
+      "grading_note": "The same tube calibration carries into two container measurements; score the geometry and the comparison of measured and predicted periods separately.",
+      "maximum_points": 15,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9fd612bc023d848069bd3c6484e146896404b1157686d977b834883359269ffa",
+      "source_id": "src_8bee3b48108b92973262aecbc5e6c35bb0bacb624cf7a9ebdc86625aaefe8bd6",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2019,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Absorption of Light",
+      "filename": "IZhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2019_E_EN.pdf",
+      "sha256": "d35406462970a371750f88996a945088c0e30179a2acb1d8c81b9afa6a6aef2b",
+      "pages": 4,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2019_S.pdf",
+      "official_solution_sha256": "075c71bdd323e087549e8a886430d69b12462c816ae4709f24167f87ea98656b",
+      "official_solution_page_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "distinguish_monochromatic_and_broadband_transmission",
+      "grading_note": "Use the calibrated detector first. Filter transmittances multiply at one wavelength; the white-light comparison is tested independently.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        6,
+        5.5,
+        3.5
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3cea03de49e1fee0881b66f508ce1258f4950d7b5df909f49c4c6ec16f75b11f",
+      "source_id": "src_20b00140af1fa31478832b0b1c93c16d6de2fb53bf57a10ec5df472e8b54d716",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2020,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Maxwell's Disc",
+      "filename": "IZhO_2020_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2020_E_EN.pdf",
+      "sha256": "8381cf5d965b41b78feafa86a65e41d5948f8ff69090460a3573424b4770ccd4",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2020_S.pdf",
+      "official_solution_sha256": "b55ff356ec008d45e49218c62734b9b8f71db8a5c0e631f35fb4d758baed46e5",
+      "official_solution_page_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "use_separate_motion_regimes",
+      "grading_note": "Award the three directions or configurations by the 8/4/3 rubric. Keep rotation and translation coupled in each applicable configuration.",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        8,
+        4,
+        3
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e314b349a2b4f944a7cf0715567643b65f5557dbefa103aa7c814ebaa5a87805",
+      "source_id": "src_e947bcf16628e61df78bd97e47124ee37087a240d210c9eb96ad371582af27d9",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2021,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "A Mathematical Pendulum (Computer Experiment)",
+      "filename": "IZhO_2021_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2021_E_EN.pdf",
+      "sha256": "e2479da6ff139cadb52519649451e14e6e8185a006bae86c67733d7d431658f8",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2021_S.pdf",
+      "official_solution_sha256": "3021ab0529adaf44744339991c11e42ffea5c7b13e99a8cf7609e4f92d05ce47",
+      "official_solution_page_ranges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": false,
+      "grading_status": "computer_experiment_with_generated_data",
+      "grading_note": "The values in the tables are generated by the candidate. Explicitly permit a spreadsheet or equivalent numerical calculation and score the prescribed midpoint-motion approximation and convergence separately.",
+      "maximum_points": 20,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2a42e8ef4b52c9b79c73631d3f11ada85594b1671dd3c8f8903eafaf50426d3a",
+      "source_id": "src_70ac96f07cc9e580a3be6d620ff072fdd71d250fc24dd9362c483e7f006bbab5",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2022,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Sliding Friction",
+      "filename": "IZhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2022_E_EN.pdf",
+      "sha256": "8c8b66520bee3983853c46c07989f7b834be7ddeb495ed9d56acec726a00b9e8",
+      "pages": 4,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2022_S.pdf",
+      "official_solution_sha256": "0c3fa01e4b99fabf6bcff92ad43cec929781144ad8cfa4bb47a19fee6d815e3e",
+      "official_solution_page_ranges": [
+        [
+          1,
+          6
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": false,
+      "grading_status": "use_supplied_sliding_data_and_critical_angle",
+      "grading_note": "Use the supplied timing table and score both rolling branches, their linearization and the uncertainty of inferred friction and critical angle.",
+      "maximum_points": 10,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6212c4e667195c161a245d6879bdf2ed974e15f127e0f2e3ba62bda9aa69a1b5",
+      "source_id": "src_70ac96f07cc9e580a3be6d620ff072fdd71d250fc24dd9362c483e7f006bbab5",
+      "locator": "experiment/E2",
+      "competition": "izho",
+      "year": 2022,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Rolling Friction",
+      "filename": "IZhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2022_E_EN.pdf",
+      "sha256": "8c8b66520bee3983853c46c07989f7b834be7ddeb495ed9d56acec726a00b9e8",
+      "pages": 4,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2022_S.pdf",
+      "official_solution_sha256": "0c3fa01e4b99fabf6bcff92ad43cec929781144ad8cfa4bb47a19fee6d815e3e",
+      "official_solution_page_ranges": [
+        [
+          7,
+          9
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": false,
+      "grading_status": "use_supplied_rolling_data_and_two_calibrations",
+      "grading_note": "The original supplies stopping points and period data. Score the energy-loss model and the period-derived calibration separately from the linear fit.",
+      "maximum_points": 10,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4679fe83747a2e8f1d674ae71232c70dc16b1d4a67bddf1263062c53cce4d36a",
+      "source_id": "src_29c4d6441b459f254e64c087327a8db213ca51a4e337767595a967e72f2fadfa",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2023,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Fourier Spectrometer",
+      "filename": "IZhO_2023_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2023_E_EN.pdf",
+      "sha256": "098d52e70492512c32becd0a8f7f591684f56e2e7090a367e08ba7ecb07e89bf",
+      "pages": 4,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2023_S.pdf",
+      "official_solution_sha256": "011dd2287cc2464b4c40c72447e9e9ec52ad7ea0c50f772e8045ecab84010997",
+      "official_solution_page_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "official_solution_review": "Published solution checked; original writing-sheet data remain unavailable",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "hold_missing_original_writing_sheet_data",
+      "grading_note": "The booklet refers to separate writing sheets containing the original registered traces and extrema tables. The solution shows fitted and selected data, which are unsuitable as the candidate input sheets.",
+      "maximum_points": 20,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_f5d2de18ca90d75a0cbc8938649a5e9ac27b33afd2801a79d81d464eb788bc09",
+      "source_id": "src_fa3de7aaccfec91bf22bd8c853dd3784f43310b6df312d21a9f64f55a124dded",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2024,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Superposition of Oscillations",
+      "filename": "IZhO_2024_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2024_E_EN.pdf",
+      "sha256": "c8340cc9bf39be47ec36d13a657ad06fc45cf821fccc410cb3539e7faa3ee482",
+      "pages": 12,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2024_S.pdf",
+      "official_solution_sha256": "8e269d9f51505b143e8874a3569af6dff9f5b824dd66557fa3599e4012898446",
+      "official_solution_page_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "score_torsion_fit_and_beat_validation_separately",
+      "grading_note": "The longitudinal and torsional measurements are carried into the beat-count comparison. Apply the rubric measurement tolerances before scoring fitted slopes and the mixed-mode test.",
+      "maximum_points": 20,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_763c168b1cfa5e7486b6d747ffe08ecbbc34c163b0a4ea67aacaeb10e6365f5b",
+      "source_id": "src_4b1b687d3a44176f026ceed495e36915f77183b985c271ae8c511678363e9379",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2025,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Galvanic Cells",
+      "filename": "IZhO_2025_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2025_E_EN.pdf",
+      "sha256": "df8b34e0cbdc899f0bc25a2c9312409b705b493544614d9d7ed4724b281d07ad",
+      "pages": 5,
+      "page_range": [
+        2,
+        5
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2025_S.pdf",
+      "official_solution_sha256": "93dd02088fa76d530b1d1191f4cfd97432de6db444e81565aac28b4cbad8f1b3",
+      "official_solution_page_ranges": [
+        [
+          1,
+          6
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "preserve_low_current_and_changed_polarity_regimes",
+      "grading_note": "Use the cell state and measurement order stated in the booklet. The piecewise current-voltage task carries 13 marks, separate from the two isolated and one connected-cell investigations.",
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        3,
+        3,
+        1,
+        13
+      ],
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e58c6659807dd54ac4b2d7c9a2e23d0f6e9999f661da4f89a2dc217bac44bcb7",
+      "source_id": "src_61e565aa4d390c5b64b3ef06cd2bc39d51e7de79c10fabcf0b7e01aa8de2f429",
+      "locator": "experiment/E1",
+      "competition": "izho",
+      "year": 2026,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Torsion: Construction of the Potential Curve",
+      "filename": "IZhO_2026_E_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2026_E_EN.pdf",
+      "sha256": "8f6d6f3d4306220d44792923cd197bf0937442f239d376ef8643542f1b80fa84",
+      "pages": 4,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "official_solution": "releases/download/pdf-izho/IZhO_2026_S.pdf",
+      "official_solution_sha256": "12c4ac8b767a4e0a559565229398ccd955616248b3b190d78bf93ed752b857cf",
+      "official_solution_page_ranges": [
+        [
+          1,
+          12
+        ]
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "keep_independent_kinetic_energy_curves_and_gates",
+      "grading_note": "The key conditions some fitted quantities on valid raw timing. Track the four energy curves independently and keep the data-based derivative and unwinding-time fit distinct.",
+      "maximum_points": 20,
+      "result": "izho-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

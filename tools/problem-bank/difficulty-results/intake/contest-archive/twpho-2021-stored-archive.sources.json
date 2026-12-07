@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_15579fe96901e3f307fc3c764f5f91cf65b6c1ceec94677c21926680be1eb19f",
+      "source_id": "src_b950b43e4a5f315584c4eb68c46409476e65d6a5bfcf50c6b136d64cb431d9e1",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2021,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "answer_type": "written",
+      "title": "Rotating-frame acceleration and gradient flow around a pressure center",
+      "filename": "TWPhO_2021_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "pages": 15,
+      "page_range": [
+        3,
+        3
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 3,
+        "B": 14,
+        "C": 8
+      },
+      "official_criterion_points": {
+        "A": [
+          3
+        ],
+        "B": [
+          3,
+          4,
+          4,
+          3
+        ],
+        "C": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "official_solution_sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2021_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=10",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "official_rubric_revision": "2021-embedded-rubric",
+      "grading_note": "Differentiate the moving basis twice, keeping Coriolis and centrifugal terms distinct. Resolve the horizontal Coriolis component and use the drawn curvature to balance pressure gradient with centripetal acceleration. The high-pressure root in the key is the regular weak-gradient branch and needs a real discriminant.",
+      "official_secondary_credit": {
+        "A_wrong_direction": 2
+      },
+      "grading_status": "specify_hemisphere_and_high_pressure_root_branch",
+      "result": "twpho-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c46dcfa102d4871feb119af561b2fccd5ee43e3b86e5c3cf0375f8d79203d86f",
+      "source_id": "src_b950b43e4a5f315584c4eb68c46409476e65d6a5bfcf50c6b136d64cb431d9e1",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2021,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "answer_type": "written",
+      "title": "Rolling, slipping and detachment on a hemisphere",
+      "filename": "TWPhO_2021_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "pages": 15,
+      "page_range": [
+        4,
+        4
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 6,
+        "C": 5,
+        "D": 4,
+        "E": 5
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          2,
+          2
+        ],
+        "B": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "C": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "D": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "E": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=4",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "official_solution_sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2021_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=11",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "official_rubric_revision": "2021-embedded-rubric",
+      "grading_note": "Use separate energy and normal-force conditions for sliding and ideal rolling. For finite static friction, slip starts before the ideal rolling detachment, and using the center path radius makes the threshold independent of the sphere radius. Match angular position and speed into the kinetic-friction equations.",
+      "result": "twpho-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f8458ffd8bb206edce946cc16fb735da603b5c6b6cd2dace2f18b180c7dc9046",
+      "source_id": "src_b950b43e4a5f315584c4eb68c46409476e65d6a5bfcf50c6b136d64cb431d9e1",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2021,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "answer_type": "written",
+      "title": "Evanescent fields and power flow in total internal reflection",
+      "filename": "TWPhO_2021_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "pages": 15,
+      "page_range": [
+        5,
+        6
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 4,
+        "B": 4,
+        "C": 2,
+        "D": 8,
+        "E": 7
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "B": [
+          2,
+          2
+        ],
+        "C": [
+          2
+        ],
+        "D": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "E": [
+          2,
+          3,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=5",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "official_solution_sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2021_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_rubric_revision": "2021-embedded-rubric",
+      "grading_note": "Read interface-normal and tangential directions, take the decay branch of the complex wave vector, and evaluate the magnitudes of both Fresnel coefficients. Obtain magnetic field by the complex cross product and average the Poynting vector before interpreting energy flow.",
+      "result": "twpho-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_275d7de0f65d86cde67c692b5347f24dce48ca31c4abefc7eccc3c9901c9d827",
+      "source_id": "src_b950b43e4a5f315584c4eb68c46409476e65d6a5bfcf50c6b136d64cb431d9e1",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2021,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "answer_type": "written",
+      "title": "Temperature, heat reversal and entropy along a linear PV path",
+      "filename": "TWPhO_2021_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "pages": 15,
+      "page_range": [
+        7,
+        7
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 7,
+        "C": 3,
+        "D": 5,
+        "E": 5
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "B": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "C": [
+          2,
+          1
+        ],
+        "D": [
+          2,
+          2,
+          1
+        ],
+        "E": [
+          2,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=7",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "official_solution_sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2021_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=13",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "official_rubric_revision": "2021-embedded-rubric",
+      "grading_note": "Use the diagram intercepts for the pressure law and find separate extrema for temperature and path heat. Compute total heat by the first law and entropy from the endpoint state variables after imposing the stated pressures.",
+      "result": "twpho-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_280a364b7e71b0620f0ba9a18849a50d3a0112a9bb31dc298fbc1566777b559e",
+      "source_id": "src_b950b43e4a5f315584c4eb68c46409476e65d6a5bfcf50c6b136d64cb431d9e1",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2021,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "answer_type": "written",
+      "title": "Inductance and a resistivity bound from persistent loop current",
+      "filename": "TWPhO_2021_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "pages": 15,
+      "page_range": [
+        8,
+        8
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 5,
+        "C": 15
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          3
+        ],
+        "B": [
+          2,
+          3
+        ],
+        "C": [
+          2,
+          2,
+          5,
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=8",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "official_solution_sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2021_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=14",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "official_rubric_revision": "2021-embedded-rubric",
+      "grading_note": "Relate detector resolution to a current decay bound through the RL law and convert resistance to bulk resistivity. The official inductance uses a center-field flux estimate that omits nonuniform loop field and the logarithmic wire-radius dependence. A thin circular loop model gives a different numerical bound.",
+      "grading_status": "hold_center_field_approximation_for_loop_self_inductance",
+      "result": "twpho-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6d3760b96535dfaa519f6d6e723c7d8c6df5951a8642a26e3e229e00c191d779",
+      "source_id": "src_b950b43e4a5f315584c4eb68c46409476e65d6a5bfcf50c6b136d64cb431d9e1",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2021,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "answer_type": "written",
+      "title": "Motional voltage and heating in a vibrating conducting string",
+      "filename": "TWPhO_2021_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "pages": 15,
+      "page_range": [
+        9,
+        9
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 6,
+        "B": 6,
+        "C": 13
+      },
+      "official_criterion_points": {
+        "A": [
+          4,
+          2
+        ],
+        "B": [
+          2,
+          2,
+          2
+        ],
+        "C": [
+          3,
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=9",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2021_T_ZH.pdf",
+      "official_solution_sha256": "bdcb8b6271645b1c21f4c2d5f76879202c2106ab95f5aaf2cb77cc46f77b5bc6",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2021_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2021/solutions.pdf#page=15",
+      "official_solution_page_range": [
+        15,
+        15
+      ],
+      "official_rubric_revision": "2021-embedded-rubric",
+      "grading_note": "Integrate the motional field along the string using half the peak-to-peak amplitude. The source gives no electrical closure between the pegs. Even with a return wire, local string elements do not act as independent loads, and the rubric’s flux row contains an extra frequency factor.",
+      "grading_status": "hold_missing_circuit_closure_and_inconsistent_joule_heating",
+      "official_secondary_credit": {
+        "C_correct_heat_balance_wrong_limits": 2
+      },
+      "result": "twpho-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

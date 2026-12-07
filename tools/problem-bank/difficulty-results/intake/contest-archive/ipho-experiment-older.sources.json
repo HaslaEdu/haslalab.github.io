@@ -1,0 +1,3147 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_88134c9e47913312a0cb84b5a88b167d23bc68ef46d44d726101d2cb5c6d083b",
+      "source_id": "src_fcb700ac39442fc5da29b2a2398cdc7c7f23196d64bde04342dae6d35b70b64c",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2023,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Mass Measurement",
+      "filename": "IPhO_2023_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2023_E1_EN.pdf",
+      "sha256": "01c27da4a0fa4bbdced37c9a7f6eca4eac4254ff3d02502079907871ef540e6e",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2023_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "keep_independent_force_and_emf_calibrations",
+      "grading_note": "The official key separately scores the two static slopes and the induced-voltage slope. Use the combined calibration and its uncertainty before evaluating resonance.",
+      "printed_part_maximum_points": [
+        2.4,
+        3,
+        2.3,
+        2.3
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2023_S1.pdf",
+      "official_solution_sha256": "13553b3a68d1cc4f1f59e77db55641bef9658a810150663a5952969b419ed0ff",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_82b7b8afe3afa62b0336e2ea56cd3fcb1518f9d1ffe02c0d21730e650b85362a",
+      "source_id": "src_0030d43979fc70ea06c3e0db887a1db3c3d391ae9e039ceb2cfefcbf2739de4e",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2023,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Thickness Measurements Using Birefringence",
+      "filename": "IPhO_2023_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2023_E2_EN.pdf",
+      "sha256": "5d2645f3e0f6542259c854a14832733fe5e89a2aeb0be629c8352ad018d961b0",
+      "pages": 12,
+      "page_range": [
+        1,
+        12
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2023_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "apply_dark_offset_normalization_and_fringe_order_check",
+      "grading_note": "The marking scheme distinguishes typical from accepted values. Grade each spectrum before requiring the order assignment used to extract quartz thickness.",
+      "printed_part_maximum_points": [
+        2.3,
+        4.7,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2023_S2.pdf",
+      "official_solution_sha256": "84fc9985ad7d8f95f466e5d01e835394a689456388264b77de541bf1fdf99cf4",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_965a8d5a19fd8b5379a064eb1fa03ca3d31e915e821832bda04ce42a7bab61dd",
+      "source_id": "src_fa0d7e506d94783a6a02459db7e3b7072c71c78e712e51d637314b5200806dcc",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2022,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Planet",
+      "filename": "IPhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2022_E_EN.pdf",
+      "sha256": "b8f3353234619cd4101de1457cdd0900378d58a4b05254571eb527bc1977e881",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2022_E1_web.html",
+      "maximum_points": 12,
+      "answer_type": "written",
+      "grading_status": "apply_simulator_plotting_and_fit_criteria",
+      "grading_note": "The official scheme assigns separate partial marks to plot range, labels and error analysis. Use the simulator condition and the matching sample data for each experiment.",
+      "printed_part_maximum_points": [
+        3,
+        6.5,
+        2.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2022_S.pdf",
+      "official_solution_sha256": "78eef15c2e578fe4ca69fd66df4a2364a0ec20f9ad07c861870fc73d36306e35",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_27bd6c26c5110cbc03d989e50ca48e362dadb0ca5c028fa24b91b4d4f7a14e68",
+      "source_id": "src_fa0d7e506d94783a6a02459db7e3b7072c71c78e712e51d637314b5200806dcc",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2022,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Cylindrical Diode",
+      "filename": "IPhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2022_E_EN.pdf",
+      "sha256": "b8f3353234619cd4101de1457cdd0900378d58a4b05254571eb527bc1977e881",
+      "pages": 6,
+      "page_range": [
+        4,
+        6
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2022_E2_web.html",
+      "maximum_points": 8,
+      "answer_type": "written",
+      "grading_status": "recognize_exponent_block_exceeds_half_credit",
+      "grading_note": "The three independent exponent fits add to 4.5 of 8. The overall coefficient and finite-length dimensionless relation require separate datasets or checks.",
+      "printed_part_maximum_points": [
+        4.5,
+        1,
+        2.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2022_S.pdf",
+      "official_solution_sha256": "78eef15c2e578fe4ca69fd66df4a2364a0ec20f9ad07c861870fc73d36306e35",
+      "official_solution_page_range": [
+        7,
+        11
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_927d87e894f55e455a8d688ed2219deda3ed0a831767491747b36547a561e79e",
+      "source_id": "src_1d3a947b43c4279fe3e116b86eb706bd19ff53f68df2448c94019e796c0969aa",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2021,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Non-ideal Capacitors",
+      "filename": "IPhO_2021_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2021_E1_EN.pdf",
+      "sha256": "2e3003603f5e689ad1c8dcf1672ecd1f8595f154d1e82c621c000d37dcaf181c",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2021_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "use_differential_capacitance_and_error_controls",
+      "grading_note": "The charge estimate is an integral of measured capacitance over voltage. Keep the room-temperature, heated and recharge-time data distinct.",
+      "printed_part_maximum_points": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2021_S1.pdf",
+      "official_solution_sha256": "c4f2db93bb80eb52ba002aea8fec2f109b8962a6af78e74949fa7ea0ed0666ae",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6ad22e6482143bbc89be9c6b52f5ae2e8824b0efd1a4f62e7ce558494817efc2",
+      "source_id": "src_e89b681216437a1b0baa06329fb7755a1fa44d61f03d00e31c4ca608aa165f17",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2021,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Light Emitting Diodes",
+      "filename": "IPhO_2021_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2021_E2_EN.pdf",
+      "sha256": "b2d76544bf01c5e6f6d11625725d6f03939ad9cd1e9755036408643fc032c91d",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2021_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "use_pulsed_data_as_temperature_reference",
+      "grading_note": "The pulsed I-V curves provide the temperature calibration. The continuous-driving curve adds self-heating and must be compared at matched currents.",
+      "printed_part_maximum_points": [
+        5,
+        3.5,
+        1.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2021_S2.pdf",
+      "official_solution_sha256": "e105ed4e4886c107c860e4f990c6ac2fa6871cd5d882e420d6d8fb026d7db676",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_bca6a910089485486f31f6a0e55e5d8062bb07983d07dabec16a840b6898e768",
+      "source_id": "src_620d8a97f59c9869d9566e89c55245af08ced41a5018482e5f3182bc9ecd35c7",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2020,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Crystallography",
+      "filename": "IPhO_2020_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2020_E_EN.pdf",
+      "sha256": "3aebe20ff8a3af686e7c7b052d87d82ce1235bd47134e8cdbde80db49fe36da1",
+      "pages": 13,
+      "page_range": [
+        1,
+        13
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2020_web.html",
+      "source_note": "A 2020 distributed experimental problem filed under IPhO by the site.",
+      "answer_type": "written",
+      "grading_status": "retain_2020_archive_context_and_four_equal_weights",
+      "grading_note": "The site files this in IPhO 2020. The available answer is the archived Pho.rs solution; preserve that provenance and all four five-point diffraction sections.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2020_S.pdf",
+      "official_solution_sha256": "8868df4f36d0fb84e21be56ef52b9b87045b3aa21b3e448ed7f991b80f5018ee",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original problem and archived Pho.rs experimental marking guide checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_fb3bfdc2da585eaf77a82b06f1a93ffd854c5d42baf094bd78de9b4bbc6d16b2",
+      "source_id": "src_6312897487a6f61312734ef5e6fc39585d5d396463230aaff36ed340214ff0e4",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2019,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Optical Measurements",
+      "filename": "IPhO_2019_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2019_E1_EN.pdf",
+      "sha256": "91fdde2739624b552ec578ec07e038159d64823d86bfcf26ff3f0e31edd935d0",
+      "pages": 8,
+      "page_range": [
+        1,
+        8
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2019_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "allow_official_grating_alternative_methods",
+      "grading_note": "The disk section goes beyond half credit. The solution lists alternative grating methods and a separate prism geometry. Use their distinct measured inputs.",
+      "printed_part_maximum_points": [
+        5.5,
+        2.5,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2019_S1.pdf",
+      "official_solution_sha256": "11a5d9509be2250dd2b9e7fea7f2bee0beb231820499eef8c9c94504d56a4aed",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_07122f8e57e9d7fc68062c49a7671dfd90e9f5d61f4c2810f644a720feb6e926",
+      "source_id": "src_25512cf6abc64a9a33781206d509a295cf5e3f965b3d80361383d222fb8424eb",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2019,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Wiedemann–Franz Law",
+      "filename": "IPhO_2019_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2019_E2_EN.pdf",
+      "sha256": "6c4f60f7ea73d300608ebeff80927c94143d360d2c3955d792e441d108530f6d",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2019_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "distinguish_uncorrected_and_heat_loss_corrected_conductivity",
+      "grading_note": "Grade the preliminary temperature-gradient inference separately from the heat-loss correction. The final law comparison uses the corrected conductivity results.",
+      "printed_part_maximum_points": [
+        1.5,
+        3,
+        4,
+        1,
+        0.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2019_S2.pdf",
+      "official_solution_sha256": "085ed117798cb43aad6c2b0957bfa7cb852e63b7817f30eb9d99d8126df1fa2c",
+      "official_solution_page_range": [
+        1,
+        8
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_df54cd59b2798c7e61b754ce17b287205c09aaa62336625da15dd600887970dd",
+      "source_id": "src_e3189a1c92343ddd7372c618bb757821213ac8350ad681e29e374e93a930b49e",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2018,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Paper Transistor",
+      "filename": "IPhO_2018_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2018_E1_EN.pdf",
+      "sha256": "9233c4a76bc944d7c2c8b24df18f24dae5612e063d58f4b707292e188c093fb8",
+      "pages": 13,
+      "page_range": [
+        1,
+        13
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2018_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "use_printed_and_itemized_part_a_weights",
+      "grading_note": "The official solution heading prints 2.4 points for part A; both its seven item weights and the question heading sum to 2.5. Use those item weights.",
+      "printed_part_maximum_points": [
+        2.5,
+        4.5,
+        2,
+        1
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2018_S1.pdf",
+      "official_solution_sha256": "dc4b91bfbc740dd2353df7833d62a1f15439afd39f640bf7892d48740107c035",
+      "official_solution_page_range": [
+        1,
+        19
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9394ea12c6860bbc6a5f61455a72747d27def561af2a5af7cf936840e57d5dae",
+      "source_id": "src_cc32b4cb3544682372ff440d916ebed6cd65c09b01f75ecbbbd6d1aa75b6147a",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2018,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Viscoelasticity of a Polymer Thread",
+      "filename": "IPhO_2018_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2018_E2_EN.pdf",
+      "sha256": "b06660ac30afa2c40c3cc453f82ab86972279869ae2cf83203c8daf3ff0de2b6",
+      "pages": 12,
+      "page_range": [
+        1,
+        12
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2018_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "keep_stress_relaxation_and_constant_stress_results_separate",
+      "grading_note": "The official key scores force and diameter data separately from residual-fit estimates. The last constant-stress measurement provides a separate check.",
+      "printed_part_maximum_points": [
+        1.9,
+        1.5,
+        0.3,
+        5.7,
+        0.6
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2018_S2.pdf",
+      "official_solution_sha256": "87e973b4500503f14a22d292a2675927ec4d1cc0000907663b5fa998b4aa515c",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_201c1f37290aec304e2707c64d27dd3642ce02f87c2b643125e5d89b141fb902",
+      "source_id": "src_c80bd14241a9270fe8e3f34630ad50b13c073c4579451fe05cca4e9e0a4313b1",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2017,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Optics of a Salt Solution",
+      "filename": "IPhO_2017_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2017_E1_EN.pdf",
+      "sha256": "7f56233ce9ebabbd3178d45683ddf3e859de9bb992727557a5f2a26b14ab48ce",
+      "pages": 8,
+      "page_range": [
+        1,
+        8
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2017_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "use_official_deduction_bands_for_deflectogram",
+      "grading_note": "The marking scheme specifies distinct point deductions for the reference line, dip position and number of acceptable samples. Preserve the concentration series for the nonlinear test.",
+      "printed_part_maximum_points": [
+        4.5,
+        4.2,
+        1.3
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2017_S1.pdf",
+      "official_solution_sha256": "0ebea7c0667d2cec94cb0abe4b2412cf47839c556ef0406d6790fab0959df684",
+      "official_solution_page_range": [
+        1,
+        19
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_16bc2243b8604092c357a9ad411cd7c7ff950df850788b1e3ba69731fc02a3a9",
+      "source_id": "src_d20b049e65de9da9db75044dbf44ca9e5e1e0532252a54731e031a2d92674802",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2017,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Parallel Dipole Line Magnetic Trap for Earthquake and Volcanic Sensing",
+      "filename": "IPhO_2017_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2017_E2_EN.pdf",
+      "sha256": "bc75d85492335347a6f97fd37248c1af890df86a51dccd415fc3ac3ca21619f9",
+      "pages": 11,
+      "page_range": [
+        1,
+        11
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2017_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "use_official_tolerances_for_sensor_calibration",
+      "grading_note": "The 7.5-point trap section includes magnetization, susceptibility, oscillation and gas damping. The 2.5-point application section assesses the two sensors separately.",
+      "printed_part_maximum_points": [
+        7.5,
+        2.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2017_S2.pdf",
+      "official_solution_sha256": "46d0d2fc1b737b0b7baf87656ac2a1c983e3471b185fcb8dc12e1370852cb92a",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_970cf140deefe5e906038677e92ee7c7644947c9c433479724893d09d376ad70",
+      "source_id": "src_f69dd9e4af45302e951c668e11ec960253dc7335b6f084a14f5721f817a67c82",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2016,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Electrical Conductivity in Two Dimensions",
+      "filename": "IPhO_2016_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2016_E1_EN.pdf",
+      "sha256": "2ed88d2e3c7bced9295ba0e505cdc6a4bbdfed1a76f8933f03d8bf3ebbbcce9b",
+      "pages": 13,
+      "page_range": [
+        1,
+        13
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2016_E1_web.html",
+      "maximum_points": 10,
+      "source_note": "The general experimental instructions give 20 points across both problems. The electrical conductivity problem on PDF pages 5–13 is 10 points.",
+      "answer_type": "written",
+      "grading_status": "credit_contact_geometry_and_scaling_as_separate_observables",
+      "grading_note": "The answer sheet distinguishes finite-strip measurements, the correction fit and the disk and van der Pauw contact arrangements.",
+      "printed_part_maximum_points": [
+        1.2,
+        0.3,
+        3.2,
+        1.9,
+        3.4
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2016_S1.pdf",
+      "official_solution_sha256": "50d61374c89e7ed63dd997a8205ea47d88b4cb7e35de293cf70e4829880c14c7",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_cedf2cea1527d5cb9dfa0aa29f031769c0ddce144a907d7121172e9ff9cb4ce4",
+      "source_id": "src_3ba55bc9efb77b954f4b0db9907f02cc0b63d0541951c1d8cb1720f8c17c92f7",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2016,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Jumping Beads",
+      "filename": "IPhO_2016_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2016_E2_EN.pdf",
+      "sha256": "8bcd286320d4ecb65b5e35073384df41364e037442106a96cb8eba2162b7eba2",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2016_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "preserve_repetitions_and_calibration_uncertainty",
+      "grading_note": "Check the repeat population counts before calibration and the separate log-log analysis. The final fitted exponent depends on the estimated driving threshold.",
+      "printed_part_maximum_points": [
+        3.3,
+        3.2,
+        3.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2016_S2.pdf",
+      "official_solution_sha256": "769192273804bf9ed4ced585a229b06fd36a42d5fd877d061cf996fa235fcfca",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_11f69a9f0dbcd170e13c8160087cf02b0c96076673df4e814de02095630293d5",
+      "source_id": "src_8661f933b97382ef654da1cd7135bdf6e79a8ff8a769a719e4d0007df11d3449",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2015,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Diffraction due to Helical Structure",
+      "filename": "IPhO_2015_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2015_E1_EN.pdf",
+      "sha256": "de2b9b31dab3e92abc0563bb27c253987899957812492dbaff5cf4b591258807",
+      "pages": 6,
+      "page_range": [
+        1,
+        6
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2015_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "retain_original_diffraction_marking_sheets",
+      "grading_note": "The two pattern marking sheets account for independent points. Fit the spot series separately before assigning the parameters of the double-helix model.",
+      "printed_part_maximum_points": [
+        3.9,
+        6.1
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2015_S1.pdf",
+      "official_solution_sha256": "62d230a6e0e1ed00abe7bf3e36947a840b869b02dd0e75c6548c1d4b0e70daf7",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a302ea05c9c743c2fe96c5b39da1d4a7644bb605ec1a34f9276d18bc4daa8856",
+      "source_id": "src_ea42ac3b6ed68ba0260dd0db7d72f8a65c4f21d8e1e35cd4b4ffc38b94e7e4dc",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2015,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Diffraction due to Surface Tension Waves",
+      "filename": "IPhO_2015_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2015_E2_EN.pdf",
+      "sha256": "a2aa9e6ae4dbea20dcce9d427b04851a259e8732377a3fbe897d093e24aec2ae",
+      "pages": 6,
+      "page_range": [
+        1,
+        6
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2015_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "separate_surface_wave_fits",
+      "grading_note": "Credit the angle calibration, dispersion-derived tension and attenuation-derived viscosity independently. The fitted spectral exponent should use the frequency-sweep measurements.",
+      "printed_part_maximum_points": [
+        1.6,
+        5.2,
+        3.2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2015_S2.pdf",
+      "official_solution_sha256": "218109f7c8c3532064125167c65b7ad70066b485414444bf09d7587256429d70",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e8287bff33c7a9c96f8345fb4cef0333988dd54b4f91a65fbd40740d32486364",
+      "source_id": "src_43e595147bc7640f64d6c423a13004597ecd9706d0e296166e377a6f59cb14ec",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2014,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "To See Invisible!",
+      "filename": "IPhO_2014_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2014_E_EN.pdf",
+      "sha256": "999c398576413f5cc98d677fc2a05d3e34f91472f0a6a70c34ab7fe2a5833682",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2014_web.html",
+      "maximum_points": 20,
+      "answer_type": "written",
+      "grading_status": "check_phase_branch_and_datasets",
+      "grading_note": "Part 2 is split into photodiode, plastic rulers, liquid-crystal cell and curved-strip weights 3.2, 5.4, 4.5 and 3.4. The curved strip has a stated phase interval to resolve periodic transmission ambiguity.",
+      "printed_part_maximum_points": [
+        3.5,
+        16.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2014_S.pdf",
+      "official_solution_sha256": "e251f22bdd8b2fc12f1a44fca509c7c6fe8c71fd92574e9161f487d6f20a46e4",
+      "official_solution_page_range": [
+        1,
+        13
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1c3870c1fc725baf612a7518469c05467f5345af16e8540b8fb7d51d3e0b9bbf",
+      "source_id": "src_2947f4d4386648d68742b19ca7e188c2b29be5c296554c6c5ad138bdf6e22bf6",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2013,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Speed of Light",
+      "filename": "IPhO_2013_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2013_E1_EN.pdf",
+      "sha256": "727bfa5b90f3535be7343096f9303b61f0be92be0fa37090b5daf2a68addb78c",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2013_E1_web.html",
+      "maximum_points": 8,
+      "answer_type": "written",
+      "grading_status": "require_data_and_angle_uncertainty",
+      "grading_note": "Preserve the round-trip distance-meter interpretation and fixed oblique angle. The fibre and liquid use different optical geometries.",
+      "printed_part_maximum_points": [
+        0.4,
+        3,
+        0.6,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2013_S1.pdf",
+      "official_solution_sha256": "e3a96b3036779bb3f57c1ede8468c80a821c1953ba23df3984b066dc933177ed",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_51a36dfeaf6f73a0d74bf73162dcf7d35d45631b3dd7176ccff10045ffb1ec87",
+      "source_id": "src_31c711759776c06726948ca04b48c49babb08008fef105af13546e053fbe22ba",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2013,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Solar Cells",
+      "filename": "IPhO_2013_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2013_E2_EN.pdf",
+      "sha256": "40489a5d2c495fac519718ffb0d3a12b7689ffb35b34966b9a6b50cc394bf68c",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2013_E2_web.html",
+      "maximum_points": 12,
+      "answer_type": "written",
+      "grading_status": "distinguish_power_measurement_and_configuration_proxy",
+      "grading_note": "The product of limiting voltage and current is an explicit estimate for the cell-configuration comparison. Use measured load power for the separate maximum-power task.",
+      "printed_part_maximum_points": [
+        2,
+        1.4,
+        1.6,
+        1,
+        0.8,
+        1,
+        4.2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2013_S2.pdf",
+      "official_solution_sha256": "17388041e3d19a1572cb5c4915c1fbcfc19cf70c6adad268e4c09c5332debcb0",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3799bb399dbea3f02fd8d1241f758510e8ed364d6275deca069f02f241e56055",
+      "source_id": "src_ab026a982eb440922e39ffc8ce51841cc7aadaa4d122f5ef4a10690cb293d626",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2012,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "The Magnetic Permeability of Water",
+      "filename": "IPhO_2012_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2012_E1_EN.pdf",
+      "sha256": "824150e675e8d2ba0defd7531dcc1fdf6ffc4169de63167187e453ce91be87e2",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2012_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "credit_reference_profile_and_field_conversion",
+      "grading_note": "Use the flat-surface reference from far-separated magnet positions before converting spot displacement to local water slope. The original instrument geometry and the stated field model affect the final permeability.",
+      "printed_part_maximum_points": [
+        1,
+        7,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2012_S1.pdf",
+      "official_solution_sha256": "96b24162fbfcc99ebab29d535931283f0aea56c0b3b4b79e6e60c4595a91c298",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b05b2e13da88562c013b3b083708802b0dc5063f95d92b229160508d9faa9d68",
+      "source_id": "src_86d60ea6f2ba753ba0418b5b63701d2095871c4ac39e930329f15349a3ca3d7d",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2012,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Nonlinear Black Box",
+      "filename": "IPhO_2012_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2012_E2_EN.pdf",
+      "sha256": "33a4af915f778563aa19211d6922211a23a165786e400f7334d8d91489064015",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2012_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "use_matched_transient_voltage_points",
+      "grading_note": "The two voltage derivatives for differential capacitance are evaluated at the same voltage. The nonlinear element under inductive operation is compared on the negative differential resistance branch.",
+      "printed_part_maximum_points": [
+        7,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2012_S2.pdf",
+      "official_solution_sha256": "37d43a2fb958b70585e875ec1dde42e31fc68bdeb236e2dd1e383d8dfc87b3c4",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_90afd2a0fb1195e39f1ccc643f95a6d7d891d925728fd48ac16853ac100250af",
+      "source_id": "src_e364f1fe53ba10567b2b30d368c637dac8e2bce49c100c84a24c40d50ef6646c",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2011,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Blackbox: Capacitive Displacement Sensor",
+      "filename": "IPhO_2011_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2011_E1_EN.pdf",
+      "sha256": "e4f3888430349c36821f5befdbf89d289cf6976c34581f133d0509e3be2ec6d9",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2011_E1_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "credit_three_distinct_overlap_patterns",
+      "grading_note": "Use the seven pages of the first solution. Calibrate the stray capacitance, evaluate each plate pattern, and treat the last resolution estimate separately.",
+      "printed_part_maximum_points": [
+        3,
+        6,
+        1
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2011_S.pdf",
+      "official_solution_sha256": "232a6036aa9f93bc8818596b93ce68d5b76873573a9b56601ba2db932adb8a41",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_edf5a319e2f8fad1c593119ebedb17704af34dbd3498ac3c2c477f6802c28b25",
+      "source_id": "src_c3b3c0d6aeee54d9c087d6a4dff5df47789172d4df2d92b94fd6c29c2cc34c41",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2011,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Mechanical Blackbox: A Cylinder with a Ball Inside",
+      "filename": "IPhO_2011_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2011_E2_EN.pdf",
+      "sha256": "0728c8478ced7eb0091a64d3f590b4d40f233e0b7d6338952b5d07de168b8c5e",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2011_E2_web.html",
+      "maximum_points": 10,
+      "answer_type": "written",
+      "grading_status": "check_small_angle_fit_and_error_estimates",
+      "grading_note": "Use the second solution in the combined PDF. The location and mass ratio require both the balance position and pivot-dependent inertia, with stated uncertainties.",
+      "printed_part_maximum_points": [
+        1,
+        3.5,
+        3.5,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2011_S.pdf",
+      "official_solution_sha256": "232a6036aa9f93bc8818596b93ce68d5b76873573a9b56601ba2db932adb8a41",
+      "official_solution_page_range": [
+        8,
+        16
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_59f9b07a0cd865c79be05e780bbafabebd5a06f40fa25b6f02d49168f328af89",
+      "source_id": "src_2dce77fc2aea6d4ec99567e703f3ad0a7a3a3e48a9190fcbf574dbc247563769",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2010,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Elasticity of Sheets",
+      "filename": "IPhO_2010_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2010_E1_EN.pdf",
+      "sha256": "4c95b87d434a8211e02bc0f828d3ca8ab46163f9775e9758faaed27fb9d6fefc",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2010_web.html",
+      "answer_type": "written",
+      "grading_status": "retain_separate_orientation_fits",
+      "grading_note": "The radius differs between the two rolled specimens. Compare the appropriate graph slopes and use the thin-sheet relation before converting bending rigidity to elastic modulus.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        6.2,
+        2.8,
+        1
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2010_S1.pdf",
+      "official_solution_sha256": "9785599a5cb5d73d393bfe9581a7b278f2ecfd72546ce3f4c12d9768853258f4",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b8fb06d5583244ebf156c0c15b76ccd2ffffa367bac714400b3502e164f1f3df",
+      "source_id": "src_677e578460529bf6e18a34e6c487d5a21390b639055b6269db9470c92f0247bd",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2010,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Forces between Magnets",
+      "filename": "IPhO_2010_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2010_E2_EN.pdf",
+      "sha256": "1b5eb029fc4fd921923cc07aeb24c1c035015371c950da9595cb517d877a5808",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2010_web.html",
+      "answer_type": "written",
+      "grading_status": "use_force_slope_for_stability",
+      "grading_note": "Distinguish each force zero from its stable or unstable classification. The final part modifies the force balance by adding the rod weight.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        2.5,
+        3,
+        4,
+        0.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2010_S2.pdf",
+      "official_solution_sha256": "e77761a12956c21838b8a33ada532daae9107b9415dfcfdc381a15e48a65d2f6",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6710892bf83a3c9d7deda26746eb6a267a171d6aafd69591425ab7b396b0398e",
+      "source_id": "src_42e9df97e0cfeb39b016b3edacdd86bd4c30d78f6a939b52bf2eb0ddefb1c6e7",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2009,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Wavelength of a Diode Laser",
+      "filename": "IPhO_2009_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2009_E1_EN.pdf",
+      "sha256": "dc943309ba7cad0d0d7a6d76618416078b174687c883a171eafe3061bd30b000",
+      "pages": 10,
+      "page_range": [
+        1,
+        10
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2009_E1_web.html",
+      "answer_type": "written",
+      "grading_status": "require_both_blade_geometries",
+      "grading_note": "Keep distances and signs distinct for the knife edge before and after focus. The two fits allow the uncalibrated focus separation to be eliminated.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        1,
+        0.5,
+        3.25,
+        3.25,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2009_S1.pdf",
+      "official_solution_sha256": "a797d7a672af428cdf0a03538728811edf8eb7d832cf037bd1275f48b2b884aa",
+      "official_solution_page_range": [
+        1,
+        10
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_edb9a741a4f37944d47a83174f31e4f2afff4387ef4f86aba2bb2f9bb23a3b61",
+      "source_id": "src_926dbccb4bd5463b849c04af499a9fc9cb7c5ebfac0c6d5d61ddfe47f56d6e21",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2009,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Birefringence of Mica",
+      "filename": "IPhO_2009_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2009_E2_EN.pdf",
+      "sha256": "54fcd299289704ca99002b1c358b13b543b7dab47207fc402fc8b4821385616f",
+      "pages": 8,
+      "page_range": [
+        1,
+        8
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2009_E2_web.html",
+      "answer_type": "written",
+      "grading_status": "apply_angle_zero_correction",
+      "grading_note": "Use separately measured parallel and crossed outputs, an angular correction, and the problem’s stated phase range before converting to birefringence.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        1,
+        0.25,
+        3,
+        1,
+        0.5,
+        4.25
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2009_S2.pdf",
+      "official_solution_sha256": "bacceed58f92aa6eca1c5029ffa636b504cf441b24162eae28db42b9a677a0c6",
+      "official_solution_page_range": [
+        1,
+        14
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9bd87c937c0e2f293b5ee28eb0d765079af148269319970f19c31da440f475ee",
+      "source_id": "src_d58df07a8870723c6cee3581368d90a86ef959df8e5be135e18b947aed5ebdbf",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2008,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Differential Thermometric Method",
+      "filename": "IPhO_2008_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2008_E_EN.pdf",
+      "sha256": "ca949b35e187f2f169ef2a5750c241a716594f928ba26f8e6dbf6b5ff1790e5e",
+      "pages": 13,
+      "page_range": [
+        1,
+        13
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2008_web.html",
+      "answer_type": "written",
+      "grading_status": "keep_two_experimental_tasks_and_uncertainties",
+      "grading_note": "The combined problem describes two tasks. The solution covers crystallization in pages 1–8 and solar-cell efficiency in pages 9–15. The English problem and solution do not print a point split.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_2008_S.pdf",
+      "official_solution_sha256": "431fff585e07c15f874e1d1a39944fdff9cd618bddeaf87e548ed30ed143d71c",
+      "official_solution_page_range": [
+        1,
+        15
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_ef5b476fe0e5b39de904834accf94487f4c06d410c173df64cd828f1e9d1e62f",
+      "source_id": "src_9490124f98acfa40e7886039fd0f1b769868001513adb40bc6d3397b2199bd69",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2007,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Band Gap of Semiconductor Thin Films",
+      "filename": "IPhO_2007_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2007_E_EN.pdf",
+      "sha256": "dffc59f0470d00481f0cfe3e8a2c18d67fbdfe38397373538f8c4b115b24128e",
+      "pages": 12,
+      "page_range": [
+        1,
+        12
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2007_web.html",
+      "answer_type": "written",
+      "grading_status": "use_film_and_substrate_reference_curves",
+      "grading_note": "Apply the detector calibration and substrate correction to the data. Select the linear part of the optical gap graph and retain the uncertainty and thickness steps.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        5.3,
+        6.2,
+        8.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2007_S.pdf",
+      "official_solution_sha256": "0f4bed0eba13c359e94189f0c84555c86e7d6391faae3d17cbd1827cff8a76bc",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_514ba93ca7913bbedaa973deef3b4b0c3c84283ab10e196a9291cc1bc8bd00c2",
+      "source_id": "src_d8c7d43b2478f6bec024126e8c28482c989f9bb7d6fbe184bb9a52078ce75661",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2006,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Microwave Optics — Interference, Reflection and Diffraction",
+      "filename": "IPhO_2006_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2006_E_EN.pdf",
+      "sha256": "9e3ffdb6fa3518dc728f66822e6d8f7b6f10721289395dfd30c029ddcb4c79f9",
+      "pages": 15,
+      "page_range": [
+        1,
+        15
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2006_web.html",
+      "answer_type": "written",
+      "grading_status": "require_shared_wavelength_and_distinct_geometry",
+      "grading_note": "The first part measures the wavelength used later. Attach the thin-film ray, prism gap and diagonal lattice planes to the three distinct inference tasks.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        2,
+        6,
+        6,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2006_S.pdf",
+      "official_solution_sha256": "1790c38067de88929354a5db9faacce58cfe85f496cf838121cb90c4b0fb446a",
+      "official_solution_page_range": [
+        1,
+        18
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_39fc98832a0dc5333ccdc54b9a1607b01e232407f5eab2e3e5b8e589a2076433",
+      "source_id": "src_004a711b192c87345df71a80d3085f14da9d79e07386aa1fd9ecae1f9d1db2c5",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2005,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Planck's Constant in the Light of an Incandescent Lamp",
+      "filename": "IPhO_2005_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2005_E_EN.pdf",
+      "sha256": "f6a4a4911a96c9e2741e1ff04c41c54f2861b3fd6d5cbe93b2323889597b01be",
+      "pages": 11,
+      "page_range": [
+        1,
+        11
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2005_web.html",
+      "maximum_points": 20,
+      "answer_type": "written",
+      "grading_status": "calibrate_cold_filament_reference_by_extrapolation",
+      "grading_note": "The ohmmeter can warm the filament, so the prescribed low-bias extrapolation supplies the cold resistance. Keep the filter and detector models separate from the final spectral fit.",
+      "printed_part_maximum_points": [
+        2,
+        6.5,
+        1,
+        10.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2005_S.pdf",
+      "official_solution_sha256": "d8808be2170f8b733c6ee9eaf4e82953da37b868c08c6a5a5c6aa2090144f255",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_99346501860a354d552a892cb21d66ac29d2d7eed0642ac84b7b32b72993dd1c",
+      "source_id": "src_d3b261bf1c312da9f0dfd76ec6186dc3e94beec1c921f40c78ea0b086f02238d",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2004,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Mechanical \"Black Box\"",
+      "filename": "IPhO_2004_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2004_E_EN.pdf",
+      "sha256": "7f8957552f2ac0e8a84d30c7250cb9103e96c484d73707f02d8559dcec854b66",
+      "pages": 12,
+      "page_range": [
+        1,
+        12
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2004_web.html",
+      "maximum_points": 20,
+      "answer_type": "written",
+      "grading_status": "fit_slow_and_fast_rotation_separately",
+      "grading_note": "Use the measured break between regimes and keep the initial static balance independent from the dynamic fit. Preserve the prompt’s significant-figure requirement.",
+      "printed_part_maximum_points": [
+        4,
+        10,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2004_S.pdf",
+      "official_solution_sha256": "e1bf1fb39e1fde4ecfe6565189e843580319aa87b1dceaea3187ea98e9bd2fe7",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_86d6747fe4b122dad32ae51234e09e06c2c6cad5b8a472146b58350ab42d3138",
+      "source_id": "src_f556bd703ab2ebd382249256db7d1054e8df265f535a2b9acbc14d9b599dc1cc",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2003,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Optical Properties of a Laser Diode and Liquid Crystals",
+      "filename": "IPhO_2003_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2003_E_EN.pdf",
+      "sha256": "7bf9860269e8c2fc3abdd077a0445f350df28849b0e971b197587cf6dcfc1033",
+      "pages": 13,
+      "page_range": [
+        1,
+        13
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2003_web.html",
+      "answer_type": "written",
+      "grading_status": "retain_polarization_and_phase_results_by_configuration",
+      "grading_note": "Use the original parallel and crossed polarizer alignments for both cells. The laser-diode part requests error bars. Preserve the separate response threshold and phase tasks.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        5,
+        7.5,
+        7.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2003_S.pdf",
+      "official_solution_sha256": "053db0f17751b2b00951d7dae627a37c6a25626d2195245605a81f85384930e9",
+      "official_solution_page_range": [
+        1,
+        16
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_748638146073b395e3fa9def780b687e936bf45bcc2433081a1bb875d0a91260",
+      "source_id": "src_76af53344eb37301d130e0eb2be575a1b0695487b00f6f7d75594118c4339977",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2002,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "e/k_B Through Electrolysis",
+      "filename": "IPhO_2002_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2002_E1_EN.pdf",
+      "sha256": "6b2a1604302801c3ac0a08ab9467f7bb8426115eabcc880f7525061557f2eafc",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2002_E1_web.html",
+      "answer_type": "written",
+      "grading_status": "use_stepwise_equivalent_method_credit",
+      "grading_note": "The official marking scheme gives credit for either a valid dynamic calibration method or the specified reference derivation, organized measurements and uncertainty.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        5,
+        5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2002_S1.pdf",
+      "official_solution_sha256": "f3656b3128d231e3b5fd49d7f5c74812d86fea2f37f2b68315e3363e70c4c836",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_03e990b370d1d82044e055098a98552eb1babf7ad8c45a98ea594d55f07c636c",
+      "source_id": "src_f59e0916cd1e29fb82f761e519d860ddeed1ea39ea857725b49f58548477e38b",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2002,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Optical Black Box",
+      "filename": "IPhO_2002_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2002_E2_EN.pdf",
+      "sha256": "67c7a12b4ef26938115ad2a5295c0413cee65a0ee7fb41782ff10938f56c62cf",
+      "pages": 7,
+      "page_range": [
+        1,
+        7
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2002_E2_web.html",
+      "answer_type": "written",
+      "grading_status": "separate_identification_from_specification_credit",
+      "grading_note": "The official marks independently cover optical-element type, location, orientation, measurements, derivation and numerical specification.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        1.5,
+        1.5,
+        1,
+        2,
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2002_S2.pdf",
+      "official_solution_sha256": "3d256c5875caa1a68233f0fdc3b207c82707ef6a7f64420f82da1ac3f6723c3b",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_35131b96f72105166467286f5f2e2a88f1a4d043da1c263d0c4464575c2f99eb",
+      "source_id": "src_8f4c1ab2f8e5b6f0f1ae1428c806ae8669646afc6d2f69ec24d308217d33f2a1",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2001,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Rotating Liquid",
+      "filename": "IPhO_2001_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2001_E_EN.pdf",
+      "sha256": "d4dc93246ea0ad707db22c3a52d8a6bdbfe1adcf56638b5e9a75dc5f668b57b1",
+      "pages": 12,
+      "page_range": [
+        1,
+        12
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2001_web.html",
+      "answer_type": "written",
+      "grading_status": "retain_volume_constraint_and_distinct_optical_steps",
+      "grading_note": "The archived key requires OCR for its embedded font. Preserve the separate measured slopes, focus and image analysis, and refractive-index tasks as printed.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        7.5,
+        5.5,
+        3.5,
+        3.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_2001_S.pdf",
+      "official_solution_sha256": "fc81e0f84f51c8aa7e468b7653d8edfaa2f83c1ae7564f54567a5a710b888000",
+      "official_solution_page_range": [
+        1,
+        8
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3607ff4f462b70c0b42a9df73c8cd1d28fff3966b48b5c0d46a7ed275412f056",
+      "source_id": "src_fa2c6d2c35abdcceab1580a23a0125bf7d84e9330237c874da9360523454e8a3",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2000,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "CD-ROM Spectrometer",
+      "filename": "IPhO_2000_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2000_E1_EN.pdf",
+      "sha256": "9196cee05b9d7800a543cd00f1f0cd2cdd10e99e103be9ebd5f161dfd1d148ff",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2000_E1_web.html",
+      "answer_type": "written",
+      "grading_status": "hold_exact_marks_pending_separate_marking_scheme",
+      "grading_note": "The original carries the complete task and reference black-body curves. It does not print the marks by part; the experimental record is required.",
+      "official_solution_review": "Original diagrams checked; no separate solution in the English release index",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_41227b74e70d23bde7861c6032b0c973eb2da872c5bccf8887502c0a65df2e87",
+      "source_id": "src_ffd08b2be32d47b669ec90aab305d316ecc1ad3efbfd478ffee59ec982422542",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2000,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "The Magnetic Puck",
+      "filename": "IPhO_2000_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2000_E2_EN.pdf",
+      "sha256": "1f332deeec1ea8a96ee0a6d3a2feca7992371882835090c97f8460cf607b5b77",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ipho2000_E2_web.html",
+      "answer_type": "written",
+      "grading_status": "hold_exact_marks_pending_separate_marking_scheme",
+      "grading_note": "The original gives the gate calibration and the two face definitions. The result and model depend on the measured data and their uncertainty.",
+      "official_solution_review": "Original diagrams checked; no separate solution in the English release index",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_667b32fc858986b14c6d053949126d63094b28364fc8ca61d71bdaff35a4bf73",
+      "source_id": "src_3436e3ad40562e9c5eb2f5fd3a1bd11e2efd9f219427ddbfc72b07a4f25e3852",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1999,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Torsion Pendulum",
+      "filename": "IPhO_1999_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1999_E_EN.pdf",
+      "sha256": "8ec41eaf21fcca93e06f993ca499e82cba6d326a10412654b93cf175867765e7",
+      "pages": 7,
+      "page_range": [
+        1,
+        7
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "keep_horizontal_and_vertical_axis_datasets_separate",
+      "grading_note": "The balance and inclined-equilibrium data determine mass parameters and torsional stiffness. The vertical-axis period fit and the final bifurcation study have separate measurements.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        0.5,
+        3,
+        0.5,
+        1,
+        4,
+        4.5,
+        4,
+        2.5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1999_S.pdf",
+      "official_solution_sha256": "d84f9c8706a7d405f013169770988e238c0e6b0fd7fb34d7b247f949b0669acb",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fdf247e19c339e5df8f5fc3f26118195135274f7ad665e4fc1d2f2325f48ea42",
+      "source_id": "src_c53454970426d0d24bbe58c8335677af6cfe7b4fc39d31b51bceea20dae20a6a",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1998,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Magnetic Shielding and Flux Linkage",
+      "filename": "IPhO_1998_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1998_E_EN.pdf",
+      "sha256": "26b45ae84bf0eb3bdaed5ac460c2b9b45ec1a8970b4e7b6d4c408d857df5d772",
+      "pages": 6,
+      "page_range": [
+        1,
+        6
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "hold_exact_marks_pending_separate_marking_scheme",
+      "grading_note": "The original gives independent attenuation and inductive-coupling tasks and the geometry of the gapped core. The English release does not list an experimental solution.",
+      "official_solution_review": "Original diagrams checked; no separate solution in the English release index",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_986afd8cbb04f205b5364e820b51c85a925bc4a71e553d74bfdbc2264025e7c0",
+      "source_id": "src_7a07fc3fe347d24bb6ec5aa96100dad9200985aa1281002a73e4e4652abdc389",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1997,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Characterization of a Bimorph",
+      "filename": "IPhO_1997_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1997_E_EN.pdf",
+      "sha256": "6b57d6f9d4719935b19b3a64e89024b96ff60d93ac2b98f668bcad829dedd78a",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "retain_original_bands_and_units",
+      "grading_note": "Grade both directions of the hysteresis sweep and the energy-loss estimate before the scaling-law test. The final capacitance range and uncertainty have their own rubric.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        8.5,
+        5.5,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1997_S.pdf",
+      "official_solution_sha256": "9cbb230c1d8ccec9f8c79f6d83347efffafc773309a8b191c2d8401972856e52",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d055988bf96c9bec80816e7b30ea11eeda3fb18d5b5ecf51916354ec92fa8e22",
+      "source_id": "src_656548bba94c164102b1452d586603276efaa650d9677530a26a98fa95bc883c",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1996,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Gravity and Magnetism",
+      "filename": "IPhO_1996_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1996_E_EN.pdf",
+      "sha256": "aec9411a8119301021fe36578b01189f357c2b40e30d4c12436a0fe3df86cd1d",
+      "pages": 12,
+      "page_range": [
+        1,
+        12
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "apply_official_section_specific_deductions",
+      "grading_note": "The archive includes a marking form. Only the gravity subsection explicitly scores error estimates. Apply the other requested precision conventions and offset rules as written.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        4,
+        5,
+        3,
+        4,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1996_S.pdf",
+      "official_solution_sha256": "c372ccc9bc7167c5ae02b04160c6ec4860dfc89a18fecf50669f0483ca99b189",
+      "official_solution_page_range": [
+        1,
+        18
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_40167d8c9e824f330f1ab634e44740d2b2b4798b028eda02640156bee5281b79",
+      "source_id": "src_7387c986079902bcaa8431b8c1ef9eb93db6c9442fa3b3d46074e8530e361607",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1995,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Terminal Velocity in a Viscous Liquid",
+      "filename": "IPhO_1995_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1995_E1_EN.pdf",
+      "sha256": "3d6ace201fa966ebea1240456128df34f797c9eae9cd140ea1320499e39daac8",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "retain_raw_twenty_point_rubric",
+      "grading_note": "The printed experimental paper uses 20 raw marks. Do not infer a shared combined score from that number; preserve both the exponent and glycerine-density sections.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        2,
+        10,
+        8
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1995_S1.pdf",
+      "official_solution_sha256": "f20b553c8b4e1978873f4c64b834f46b5543c321e8f3f282ce03bf3f42aec9d0",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4df71c1b47ed40d08c5ea90f12b0c94ad135b9cc8b8776ada8ae74d7ba2b1592",
+      "source_id": "src_19edf05f0365d1beea5652d225b69656089bd123a4c72ad4a6a8052dda9aff8e",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1995,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Diffraction and Scattering of Laser Light",
+      "filename": "IPhO_1995_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1995_E2_EN.pdf",
+      "sha256": "244d83a88f4d3e32a6d79f1fba57a6d9762414e2ceb9e1448706d704ddd495d0",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "use_official_itemized_marks_for_section_totals",
+      "grading_note": "The task headings give 6, 4 and 10 with no independent weight on Section 3. The detailed official solution assigns 8, 2, 1 and 9 points. Use its itemized rules while preserving the printed discrepancy.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        8,
+        2,
+        1,
+        9
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1995_S2.pdf",
+      "official_solution_sha256": "878257422ae0985bcc2d6ae0cff9a73b695c40f19d092a5f244a72ac8126ed33",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_fc91faac32d1bc32679ee867ac6c19b55fa19690b1148ce60262518e45d984fa",
+      "source_id": "src_bd99c0f6b888219f7741b042b13dbc4601f1328cdc0448f38fa7cb412d218d05",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1994,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Light Reflectivity of a Transparent Dielectric",
+      "filename": "IPhO_1994_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1994_E1_EN.pdf",
+      "sha256": "cbba8b655f08e684bb2792dfb2ad555f7ef4918f91c797b0b90d21c6871b4b5b",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "credit_detector_calibration_and_brewster_geometry",
+      "grading_note": "The p-reflectivity branch includes the analyzer setting and the detector linearity test. Independently grade refractive-index evidence and the stated angular geometry.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        7,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1994_S1.pdf",
+      "official_solution_sha256": "d83a9d430541c28da2fe3a28d30e2b8fd3d8cf046cfbd2a3dcd716aee115b292",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_60a2859b2cce4716ac077d34064cd349652dad00935e0432ec89770833677a3a",
+      "source_id": "src_54980e4f53f8d14e1b8df283b46f13d528fda19ece9ef0892b49e2281a512145",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1994,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Two-Terminal Electrical Black Box",
+      "filename": "IPhO_1994_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1994_E2_EN.pdf",
+      "sha256": "e4fef19e569973217715cd4b333c1e6fd3868db8c056d8ced880e9b3cf893c24",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "use_measurements_topology_and_component_tolerances",
+      "grading_note": "Score the measurement circuit and data before topology. Each component has separate marks for its value, formula and error estimate.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        2,
+        2,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1994_S2.pdf",
+      "official_solution_sha256": "e88bf0bd726d17dbcfeeff6def1fe10075b5ea88760e1254c0e7f56b388a4861",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c8b4b6f8167ea6e009d9efc4a338622330f10a86e98a6b7f3b0a9979c58daa4d",
+      "source_id": "src_f4d58baf1831cd7172bbacb7ef3c11fe0670f617ae04d5d7cba3189ed2628a3a",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1993,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Heat of Vaporization of Nitrogen",
+      "filename": "IPhO_1993_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1993_E1_EN.pdf",
+      "sha256": "5370ad35e9b46dff115d182db7fbd1c3f5098ec562393bbd697125a4885da999",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "credit_two_independent_latent_heat_methods",
+      "grading_note": "The two five-point schemes each account for heat leakage and its change over time. Use the original apparatus pages and temperature-dependent heat-capacity graph.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        5,
+        5
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1993_S1.pdf",
+      "official_solution_sha256": "e613788a1096201557115d2020735f3643c2c929a36939d1b916ddd682431660",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_838cf9fbf2306faafbe4c95646c49bd036c5ab53a3689ba0b5d8f8b9f174e699",
+      "source_id": "src_43bc053a4b361bd5ff6acaefd70aaa6f75a26614d8901a6f3d81ef5a96b816c2",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1993,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Magnetic Moments and Fields",
+      "filename": "IPhO_1993_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1993_E2_EN.pdf",
+      "sha256": "249bffa43663e16db63cb9764b37e966de0d40f04467e9185eb6ad3e0f78ca8e",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "separate_calibrated_moment_and_distance_law",
+      "grading_note": "The first part permits several dynamic approaches. The second uses measurements at three or more distances and grades accuracy and precision independently.",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        6,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1993_S2.pdf",
+      "official_solution_sha256": "7c980d86295f8bb81590dba74a4c551851d9a1c5b0cf9ed43ffdd647f9811de3",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_74e5142e6608b51b67c42682411f300f4c36488bb0769e741144377f3aa90293",
+      "source_id": "src_e055eb8e4fc29a62f0a46dc66e3337cebd614bc94cc0f46ffa81622afc64062f",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1992,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Electric Breakdown of Air",
+      "filename": "IPhO_1992_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1992_E1_EN.pdf",
+      "sha256": "1630c343036b3d57531ec38cdba566c93426eb6832c584400b7cd0d670d8e164",
+      "pages": 4,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "attach_question_and_apparatus_only",
+      "grading_note": "Restrict the learner prompt to the question and supplied calibration. Page 4 of the question PDF begins the model solution. The official scheme allows bonus routes but specifies a 10-point full score.",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-ipho/IPhO_1992_S1.pdf",
+      "official_solution_sha256": "fcbb3cda6646bc62668553380413fbab7619e5f9d1c19a686b680bd689b2deac",
+      "official_solution_page_range": [
+        2,
+        9
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "excluded_problem_pdf_pages": [
+        4
+      ],
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d949f1b59388c41aa8ebfa1e592d5ac7e4d8114d190999f32cf2f4337a1e2fcb",
+      "source_id": "src_3a395f60009a8483be52f5b56381a7b1c5c8f6ee3be1f722658ffc59f656383c",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1992,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "A Grating and Optical Filters",
+      "filename": "IPhO_1992_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1992_E2_EN.pdf",
+      "sha256": "3af0e0f782b18ff9d8cf07f8ed4321bca9c8191f3029bf22d7dd9c1e1919ae19",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "use_marking_targets_from_official_solution",
+      "grading_note": "The optics key gives expected procedures and sample values but no numeric point split. Preserve the two-dimensional mesh task and the filter spectra.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1992_S2.pdf",
+      "official_solution_sha256": "3e714ce4f090365d5a754ea9a7a380704153c401b14cff08c5c391793affa05e",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_04e83ee43fbe0fb9eedd480147656b98b46a7667700eb00c255a02fd8df8e42a",
+      "source_id": "src_9b5653c9fd09bce6288dd946cb39582724b5684f33a51521429e7ad7ebad8847",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1991,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Three-Terminal Electrical Black Box",
+      "filename": "IPhO_1991_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1991_E_EN.pdf",
+      "sha256": "d4c594ee2afd08e6f2a26f31ba4d911b7f6c6cb7ff50d1b877ff08add6099ab8",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "credit_topology_diode_parameters_and_capacitance_separately",
+      "grading_note": "The marking code gives topology its own 8 points, including the battery check. Use instrument ratings and graph-based value estimation for the remaining sections.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        8,
+        8,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1991_S.pdf",
+      "official_solution_sha256": "e8357dc26c83a2c98e482bc27658f471cd06fc0b2cf5889992fd5a8b0430e0cc",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3df2896fc63709b64242880df92ba65f87d1bb9ff552193dede09955b138e866",
+      "source_id": "src_5ac725b08fb2be60ae6a9a89d22010e44b098699df9401c6cfc3a20f01a19ab5",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1990,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "LED Efficiency",
+      "filename": "IPhO_1990_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1990_E1_EN.pdf",
+      "sha256": "06ebf91fde08d3d4a02a10e5972cce7acaf0168e8647743bb63530446d182072",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "display_only_question_four",
+      "grading_note": "The stored PDF begins with the preceding theory exercise and ends at the heading of Question 5. Use Question 4 only. Preserve the official marking breakdown and its alternative optical calibration methods.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1990_S1.pdf",
+      "official_solution_sha256": "ac450c9c7a3364c8925648328d6001b73cf46a48ea4acd0aecc531ccd815dd97",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "question_start_anchor": "Question 4. Determination of the efficiency of a LED.",
+      "question_end_before_anchor": "Question 5. Determination of the ratio of the magnetic field strengths",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f085c911836e782b6d0493db75980ebce34e250980f61f41edc9fec4a9ee2c42",
+      "source_id": "src_cdf83b9510639f14de2dbe26d94f61781b185ff9dc14e82ffb55237a65cc2b7f",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1990,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Magnetic Field Strength Ratio",
+      "filename": "IPhO_1990_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1990_E2_EN.pdf",
+      "sha256": "67201aee3772415cd9d3bb85f8c6889883c8061e7585354e9cfe026c2f36fafd",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "display_only_question_five",
+      "grading_note": "The first page also contains the end of Question 4. Anchor the prompt at Question 5 and preserve the common-intercept and error-analysis grading checks.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1990_S2.pdf",
+      "official_solution_sha256": "1f27af0509bea9c3a6dcc1476075e91cd07ec853eed26db8375e11250d67c94a",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "question_start_anchor": "Question 5. Determination of the ratio of the magnetic field strengths",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_38bb4dfa5f59e6b12c20ce28cb3cdd7e2c75f310987968cf5c8658ae5a799ced",
+      "source_id": "src_88c36f8a9da6e693cf9102c742e144186782f8fedbcf155e9d81140fa43492b5",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1989,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Piezoelectric Discs",
+      "filename": "IPhO_1989_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1989_E_EN.pdf",
+      "sha256": "7831448d0f9d15be31efa012d47e8c2138b3d7247e78fc698c5a9c47fd75720a",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "keep_both_liquid_measurements_and_ratio",
+      "grading_note": "The draft official scheme gives distinct credit to finding resonance, measuring both liquid velocities, and reaching the specified tolerance on their ratio.",
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-ipho/IPhO_1989_S.pdf",
+      "official_solution_sha256": "63c56fa958dd2eb43d5edd51ea9cdfc46b3b989c153997a1ce77fddfc1048545",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_092884bef26e0f8a7103790982ae9163b6e0f165a86275fd6ab6d565ac524489",
+      "source_id": "src_a343f324a6218163e2ab0b1225feb63044da24b2a96acc4432c6f87b2421b7f5",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1988,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Polarized Light",
+      "filename": "IPhO_1988_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1988_E1_EN.pdf",
+      "sha256": "353de663d2a941e22fe0073985ed2619137ba2fa392da3e5d35fa1c279ab6000",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "use_observational_checkpoints_in_order",
+      "grading_note": "The solution describes the sequence of optical observations. The original apparatus and the result from one stage feed the next. No point schedule is printed in the solution.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1988_S1.pdf",
+      "official_solution_sha256": "d8e47c565a55d7062df189c4795aa8d8be8eac3982168d76f0bd90f280c328f5",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_51290e251f595e9a719456ed0b2b8d57da5c9b74c03ff922e19cf08d7ce00039",
+      "source_id": "src_bdbf15ec37460b153308321b574ba9f321588a19b99a7bb0abcaeaca5af854d4",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1988,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Electron Tube",
+      "filename": "IPhO_1988_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1988_E2_EN.pdf",
+      "sha256": "9e987095820c9271f96d3f5dc0acc8777ce4c03a670dbe2ca898b9d87020fc3a",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "keep_filament_temperature_calibration",
+      "grading_note": "Use the tube circuit and the resistance-temperature graph before taking a slope of the corrected saturation-current relation. The archived answer has no separate point schedule.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1988_S2.pdf",
+      "official_solution_sha256": "95da824a277d6dacf648bc762c80a62254a551ff218a7e9efec83e82e155cb48",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_319eb310947d242e9b399bdb048c2b688869938a19e55d075fa7bdffd5196f74",
+      "source_id": "src_f5664cfd1654746dd3c7965c21b974d387a688e1f1d913d8e3ae63cde19a04b8",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1987,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Refractive Indices",
+      "filename": "IPhO_1987_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1987_E_EN.pdf",
+      "sha256": "ea0e8af898601eae585347e286063375e867bedebff928b0db61fc0522d7335d",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "crop_preceding_theory_and_embedded_solution",
+      "grading_note": "Start at Problem 4 on PDF page 1 and stop before Solution of problem 4 on page 2. Both optical geometries and the liquid measurement are required; no itemized marks are visible.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1987_S.pdf",
+      "official_solution_sha256": "429fc3454f8f09914635290884d2f11421708e9d6489d91c68eeac3da8956f88",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "question_start_anchor": "Problem 4: Refractive indices",
+      "question_end_before_anchor": "Solution of problem 4:",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_93c5daab86d0e3927ca2ba9d44113cc7a339d6c5d44f8b68026c23e1b937baf9",
+      "source_id": "src_f535445e528c7fcd37518fe0659945e81772f21681a2bf5d9085f8f9e252eeaf",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1986,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Rainbow from a Pendant Drop",
+      "filename": "IPhO_1986_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1986_E1_EN.pdf",
+      "sha256": "7628191d38f01108201c5ec201ddda07e66ba7c23cfdfa65eda0eaa995639254",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "use_original_angle_convention_and_dispersion_data",
+      "grading_note": "The summary sheet gives measured angles, reference values and fitted slope. The order of internal reflection and the angular reference must be kept with the readings. No itemized marks are printed.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1986_S1.pdf",
+      "official_solution_sha256": "530ad548dee4bcc320f2eba1addbefdf8c7313e19de47147c865fd861e7c9fde",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5fef9b84dcf99de8b8cb9d37571f77a45a5b73ef941f9f6a3a552568177994fc",
+      "source_id": "src_4fc910eb79d817603883a66cbf7c4a200ef3821e2964509fab15c7deb8a4c3e6",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1986,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Thermodynamic Simulation of Interacting Particles",
+      "filename": "IPhO_1986_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1986_E2_EN.pdf",
+      "sha256": "6a0cb549060117ed645477d2ff237a174907ff55ca9875f89535f33198efc8ee",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "require_simulator_output_or_reproducible_dataset",
+      "grading_note": "The official summary provides an example. Preserve the time and velocity conventions before checking energy, momentum, equilibrium, the distribution fit and the diffusion interval.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1986_S2.pdf",
+      "official_solution_sha256": "3fd03efa2efb67ee0e463b8297352f5792e654ee61b8fad0960a8945a1aab5d3",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_cda13740df8de963f21ac085b14dfae46a79ab7ca66be74106a78239bf54c524",
+      "source_id": "src_1a5de0e014a5e08fd4289eaaf69f262df287f47643d0e74cf99498761a2270ad",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1985,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Motor Torque and Power",
+      "filename": "IPhO_1985_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1985_E1_EN.pdf",
+      "sha256": "953d9e9d8513de21e9188c8e2a7fb0185f9ceab8e404e821b63193358fe01466",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "separate_motor_power_from_net_rotational_power",
+      "grading_note": "Use both the driven and coast-down records at matched speeds. The 10-point allotment is documented in the shared mark-distribution figure accompanying the second experimental solution.",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-ipho/IPhO_1985_S1.pdf",
+      "official_solution_sha256": "7845c30ee79689ab27d94dfc67e0c77a0c02b27d900c09a9f942d2a251a8dc3f",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "supplemental_solution": "releases/download/pdf-ipho/IPhO_1985_S2.pdf",
+      "supplemental_solution_sha256": "022fe541bcc6401a7fb1a8b7d20d1581dd35fd59c72f99040927ecd30a34a9c0",
+      "supplemental_solution_page_range": [
+        4,
+        4
+      ],
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e77734fe9986882d0723d32f0d2292b450178c981cc0538b480ba24e6945bafa",
+      "source_id": "src_6e56043f92c2484e25d5f1af2bd90ec9765255bc12adf19f16dcc81bc0e9afd7",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1985,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Hidden Permanent Magnets",
+      "filename": "IPhO_1985_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1985_E2_EN.pdf",
+      "sha256": "aa0d4c5f15caa62ad231d6bfab20dd1f5bca0722c5da0e1d88a2fe83283ca772",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "preserve_reference_magnet_and_component_conventions",
+      "grading_note": "The experimental mark-distribution figure specifies ten points. Credit a calibrated field map and explicitly distinguish position estimates from magnet-orientation estimates.",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-ipho/IPhO_1985_S2.pdf",
+      "official_solution_sha256": "022fe541bcc6401a7fb1a8b7d20d1581dd35fd59c72f99040927ecd30a34a9c0",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1f3f659a5ce492b803fcfca8899951167a0f55f6651403352670aaf7042d1ef2",
+      "source_id": "src_105e8e68862ca377e463508b99cb99f5fe0e80806d12f176cc30daf8907d52fe",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1984,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Mean Resistor Power in a Rectifier Circuit",
+      "filename": "IPhO_1984_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1984_E1_EN.pdf",
+      "sha256": "f2636997fb18996e45e1cb55ea20c0808e695a00418722c6f723f6be85766258",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "require_full_period_average_and_ocr_verified_circuit",
+      "grading_note": "The OCR was checked against the printed diode, capacitor and resistor diagram. Use the full period and the time integral of squared resistor voltage. The solution contains no itemized marks.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1984_S1.pdf",
+      "official_solution_sha256": "4e11fe62a01a2d34438ca5e2bf1d40f53f1b15497b5f0e9232e01c2737fe2d0b",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_3d882fc1b54217768dedb8ddd5976f534e12f4be7271d48c7e9d3434df08f15f",
+      "source_id": "src_d1f1f4f53c28cac908975125aeaae42f1a6208dc728d1d91600282871e342056",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1984,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Glow Discharge Spectroscopy",
+      "filename": "IPhO_1984_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1984_E2_EN.pdf",
+      "sha256": "18ab4acc61dfe2104c114cd174896826a8c1e42d663e77f8ed445b25078e217c",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "ocr_and_original_figures_checked",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "transfer_calibration_using_the_unknown_laser",
+      "grading_note": "The original forbids using a memorized laser wavelength. The solution first calibrates it with the micro-ruler, then transfers the result to the grating to measure the lamp line.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1984_S2.pdf",
+      "official_solution_sha256": "d4b4f92545c7dd8d6e5099290d7f13d23923537ca6dba92e0bbb848e33d9642f",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_7b91f5029566c8ea9c60e1eae441a597ee56c3d0f3f62e7597a367813224d75d",
+      "source_id": "src_36f1e7edc4a4555e56ca65f0590a69a0f3f9d348756f50590a76c28f284796ee",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1982,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Lens Experiment",
+      "filename": "IPhO_1982_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1982_E1_EN.pdf",
+      "sha256": "b6e450b61d80abdf753e448f5d6648157bfe03dd6ad0a1079049362f4314e169",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "use_archived_lens_experiment_marking_table",
+      "grading_note": "The combined English marking table is on PDF page 5 of IPhO_1982_S2.pdf. It assigns eight points across autocollimation, uncertainty and the water-lens determination.",
+      "maximum_points": 8,
+      "official_solution": "releases/download/pdf-ipho/IPhO_1982_S1.pdf",
+      "official_solution_sha256": "65be1c858643df0133472efee707334bd3a3b0f967d805fd73c969f5b92706b6",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "supplemental_solution": "releases/download/pdf-ipho/IPhO_1982_S2.pdf",
+      "supplemental_solution_sha256": "24f1a0d3e2f1f36c6e117ae397224a6a6ba8f8d57630eae43aeec69470d5c480",
+      "supplemental_solution_page_range": [
+        5,
+        5
+      ],
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_19b354d6feedfa1d19d790f4f4894fac8c0abbd0476e9bbbd64b34ab00a57733",
+      "source_id": "src_f9123a44d1c17a1fdc18788ada68e677546cd1ab5ca4f2d5d8c9dfeec9ae8a41",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 1982,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Motion of a Rolling Cylinder",
+      "filename": "IPhO_1982_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1982_E2_EN.pdf",
+      "sha256": "01dfb6b76b561fc1ef99a5482f69cd682b81da959f808beef5f685fdce88295c",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "crop_adjacent_lens_solution_and_rolling_answer",
+      "grading_note": "Start at Problem 5 within PDF page 1 and end before Solution of problem 5 on page 3. The combined marking table gives this experiment 12 points and labels the plotted variable inconsistently. Use the radius r_i named in the task.",
+      "maximum_points": 12,
+      "official_solution": "releases/download/pdf-ipho/IPhO_1982_S2.pdf",
+      "official_solution_sha256": "24f1a0d3e2f1f36c6e117ae397224a6a6ba8f8d57630eae43aeec69470d5c480",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "question_start_anchor": "Problem 5: Motion of a rolling cylinder",
+      "question_end_before_anchor": "Solution of problem 5:",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_352691d8c35a4e3d28acd23fff32033994d1cf04ec8b06fe3bb3990ee5b3aa66",
+      "source_id": "src_09e1ed0ff13483f3ddf1ef53ad446390ca721ebb6f327e19c530594000a17dc9",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1981,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Elastic Rubber Cord",
+      "filename": "IPhO_1981_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1981_E_EN.pdf",
+      "sha256": "e51b6188b9280ffc79baf7e5ca1f94d9c9337970bb93136f85b3094bbcdd247d",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "preserve_elastic_regime_and_two_independent_inferences",
+      "grading_note": "The static dataset and small-oscillation method use the stated constitutive model with a negligible cord mass. The archived adaptation gives sample results without a point schedule.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1981_S.pdf",
+      "official_solution_sha256": "61c38fff3f7825041ab18cb730f4e05858cc8f2817892c3bf716fcd205a8dfc2",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_7d52e50cd64bd5bdf66a656f371d66e8d1a6819e7862aaf4d3fe7cad2586dd50",
+      "source_id": "src_defc49e18b70d342daa98acecd7a2a32511b0bff5e6b98d717d8f201b1cdcb85",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1979,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Transformer Black Box",
+      "filename": "IPhO_1979_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1979_E_EN.pdf",
+      "sha256": "aadfbfeb4f2364df0bef0daa60926d6d8a15d4ad0151a640edc2b27615072689",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "require_terminal_mapping_and_loading_correction",
+      "grading_note": "Use the original four-terminal arrangement and distinguish DC continuity from AC transformer response. Preserve inferred and directly measured quantities.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1979_S.pdf",
+      "official_solution_sha256": "38cc56fa85b1a107843aa116bba341dc1ac22c7cb28436cfe8448bcd7f88e1ef",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_351e75fe488460343c46d4ac4f3ed89488c6cb8bba073486ac67681c3e141cdf",
+      "source_id": "src_0f0b8a86e5fb4f3d90e47c2afa49124f7f6f1c57fe77115cea0b8443db7abeae",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1976,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Thermal Properties of a Crystalline Solid",
+      "filename": "IPhO_1976_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1976_E_EN.pdf",
+      "sha256": "511829005e509e1a52ea16d59073f9b21b3a5b2c20b95eccfb3c2a7412411de8",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "retain_reference_heating_curve_and_transition_data",
+      "grading_note": "The solution gives the liquid-only comparison and the transition energy balance. The sparse prompt and solution do not specify a points allocation.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1976_S.pdf",
+      "official_solution_sha256": "a5bbb8606181fc5f60450b4ba008fad6396acb3b8e682bdb9fad1700b93176c3",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_3fdd28ec3d4a7af96fd8a4ca8cd51c3cf24ec309a65e516a929455818ec5b3b3",
+      "source_id": "src_7833ae767e023b1967cfbd33d4ac5b0545b4898dee36decf60ea28cce38b60e7",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1975,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Semiconductor Element",
+      "filename": "IPhO_1975_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1975_E_EN.pdf",
+      "sha256": "f8c15116238c0fae78acde4d5637d1b9852566c9fd5c76b7811afca955a909ff",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "preserve_original_measurement_tolerances_and_mark_weights",
+      "grading_note": "The official experimental grading table is at the end of the key. It separately scores the characteristic, dynamic resistance, regulator measurements, range comparison and component identification.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        6,
+        3,
+        5,
+        3,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1975_S.pdf",
+      "official_solution_sha256": "e5d33f08ae504d2e8d7a3221b65fa67fd32cf8b72d8bdb1d7d223f1dbc6453b3",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3c7edcb5c57a1d1523b0a0a33c75538186ba1dfffa139a472395608e72f0f3e6",
+      "source_id": "src_2d45f7e91c2f02353a45a694ccf11f3346dad28557d5d99724b5331f5de980f4",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1974,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Diode and Resistor Black Box",
+      "filename": "IPhO_1974_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1974_E_EN.pdf",
+      "sha256": "5357cdb3f898724e10803ac0e7ff01037779d99d675cbf4f00a5eee07d62e288",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "preserve_theory_and_experimental_mark_weights",
+      "grading_note": "The marking scheme splits reasoning and practical measurement equally. It allows justified error arguments from reverse-polarity data and the measurement class of the meters.",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        10,
+        10
+      ],
+      "official_solution": "releases/download/pdf-ipho/IPhO_1974_S.pdf",
+      "official_solution_sha256": "84a13d29beca32ff2ea4a85a7135b5fe8d37b037d3b0675714dac1154aec3518",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_570882de93361314fe1d121526fc397291f4f2dc5c2cd15f069710882fed3ff5",
+      "source_id": "src_06d969c872cc3a85ca25c178ce400b0365d0886e67a5f5b9dfc2fa0304ac4137",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1972,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "A Cylinder with an Internal Cavity",
+      "filename": "IPhO_1972_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1972_E_EN.pdf",
+      "sha256": "0e22fa78e4df6ba893f7bf3d26258c87f89dde15d08ac894418469e0cf693fb0",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "accept_alternate_flotation_and_balance_methods",
+      "grading_note": "The task explicitly requests multiple variants and asks which is most useful. Preserve the experimental evidence before comparing their precision.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1972_S.pdf",
+      "official_solution_sha256": "18125c39d78b9448efd273409df572c253d1477d62f87597a3710213d273d1d9",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_3acd41c8ab052d7168161a81f4505c39a048be24936d556fe5f828d1355402b7",
+      "source_id": "src_29bf4a26adf53b5da7147081e61d79b024382a6cdc3f195d959f05ff27eba940",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1971,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Power and Efficiency of a DC Source",
+      "filename": "IPhO_1971_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1971_E_EN.pdf",
+      "sha256": "9c3a959973554a8de67438478b27b67126525e468a6ca3bdfb93294f1f8210f2",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "derive_source_parameters_before_power_and_efficiency_graphs",
+      "grading_note": "Preserve the distinction between power in the load and total power supplied by the source. The official archive gives a circuit and model but no numeric rubric.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1971_S.pdf",
+      "official_solution_sha256": "03ecba439a677d0beb47c18afc147163ab230d3cd8e0f7068c2d84c3d6b3489e",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6f61346edb8d58a78429b2a1bce5ce7543258d5ce29069738ea4e72d3002a819",
+      "source_id": "src_5bf6218595734f13f379cbd0aa908f684464688b15636503973160aedd75551c",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1970,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Focal Lengths of Lenses",
+      "filename": "IPhO_1970_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1970_E_EN.pdf",
+      "sha256": "411ec459c68bf9a5435620c2968c64c613a0122b5697257b1936fd94c945e4ce",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "accept_valid_negative_lens_image_constructions",
+      "grading_note": "The solution attributes full credit to repeat measurements and a valid method for the diverging lens. No itemized points are shown.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1970_S.pdf",
+      "official_solution_sha256": "bdfc1d5f5e794861686846267515aa2aaff46d9a2a0e242ce72a8c61c86a1ac3",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1f9ae1a32f49038c4837c554d13e95fb23abb8260c235f1e83a6d146d4e05522",
+      "source_id": "src_8100a094cb597a4148c9e279f7616c933f52a79ca9981e910f41d13328cff977",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1968,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Three Electrical Black Boxes",
+      "filename": "IPhO_1968_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1968_E_EN.pdf",
+      "sha256": "2339af8e24eee72f5bb5c093bc9da4637afc99930efca4bd377cd116a2bb2450",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "retain_ac_and_dc_meter_loading",
+      "grading_note": "Independent topology inferences use the known AC frequency and specified meter properties. The key provides expected components and values without an itemized score.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1968_S.pdf",
+      "official_solution_sha256": "3fb5aa80a6d2a9907ffa562674fa4f3cfde4955219d25a58fdace6e4073b868d",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_01d62f23405c7c6ef3d9049c02077fae7378d3560ff92c9a499d8c929c49968e",
+      "source_id": "src_cddb33cca38710faa52e3365429153cfb946688f0bae43f63e148e7b050993ed",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 1967,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Specific Heat of Petroleum",
+      "filename": "IPhO_1967_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_1967_E_EN.pdf",
+      "sha256": "4762ce2fc922a21444b4f5348dad00abc8c3ada094454a8a596d73a0d9aba706",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "language": "EN",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_type": "written",
+      "grading_status": "accept_three_official_calorimetry_methods",
+      "grading_note": "The archival solution records three different valid approaches, with different assumptions about heat loss and mass matching. The historical average is not a maximum mark.",
+      "official_solution": "releases/download/pdf-ipho/IPhO_1967_S.pdf",
+      "official_solution_sha256": "6651048c73cce04979b6f7be0bdfd309c97ab928ad4d205fc1961c8a994e4814",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and the archived official experimental solution checked",
+      "result": "ipho-experiment-older.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

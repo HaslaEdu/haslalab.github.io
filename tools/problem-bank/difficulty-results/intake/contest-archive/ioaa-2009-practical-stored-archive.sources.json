@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_42ca7c08e1ecd5d8ede1121ba3084a10898e2241f7df40df5603cdb7306bb5b3",
+      "source_id": "src_b48280a553792cda68ca56d7622d7d8304284c0630ff6b6f44d81501fcbc587c",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2009,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Process a five-star CCD image and measure seeing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2009_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2009_Q-D1_EN.pdf",
+      "sha256": "31bbd772f31b2c34c3f24c2eb2970bb0e2874668091ecf1854560c87be047b01",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_Q-D1_EN.pdf",
+      "grading_note": "Apply background-subtracted aperture photometry to the recovered pixel matrix, calibrate zero points, infer unknown stellar magnitudes and sky brightness and read the seeing from a sampled intensity profile.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2009_Q-D1_S.pdf",
+      "official_solution_sha256": "59b5b72e2984bef4c1eed1f7b2483a0ffa458b88fc1c42cc5e3e665d6127437d",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2009_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "59b5b72e2984bef4c1eed1f7b2483a0ffa458b88fc1c42cc5e3e665d6127437d",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_Q-D1_S.pdf",
+      "maximum_points": 60,
+      "official_section_scores": {
+        "a": 10,
+        "b": 10,
+        "c": 10,
+        "d": 10,
+        "e": 10,
+        "f": 10
+      },
+      "official_section_maximum_points": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "Award two for the flux–magnitude relation, six for the three reference-star instrumental magnitudes and two for a background estimate used in the calculation."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_deduction",
+          "pdf_page": 4,
+          "condition": "Calculate three zero points and their mean. The rubric subtracts two for each missing result."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_deduction",
+          "pdf_page": 4,
+          "condition": "The two calibrated magnitudes earn five each. The rubric subtracts two per numerical mistake."
+        },
+        {
+          "section": "f",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "The profile, its FWHM and the conversion earn three, three and four points. The data are undersampled and the approximate scale depends on interpolation in the half-maximum region."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified_with_recovered_appendix",
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 120,
+      "supplemental_source_url": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2009/da.pdf",
+      "supplemental_source_page": 6,
+      "supplemental_source_sha256": "d7c807c6a9262b10a6314ae9963ca5651da2ceb122557411392bc62a801930e8",
+      "supplemental_source_git_blob": "f1118d44045336b32c5542e70ae386a7b4d00c60",
+      "supplemental_source_role": "original_contest_appendix_table_1_1",
+      "independent_reference": {
+        "shape": [
+          50,
+          50
+        ],
+        "decoded_pixel_count": 2500,
+        "background_counts_per_pixel_from_key": 4.42,
+        "five_aperture_fluxes_before_sky_subtraction": [
+          7389,
+          3313,
+          98520,
+          18668,
+          938
+        ],
+        "zero_point_mag": 12.390981,
+        "stars_2_and_5_magnitudes": [
+          9.929276,
+          11.398579
+        ],
+        "pixel_scale_arcsec": 4.297183,
+        "sky_brightness_mag_per_square_arcsec": 20.576376
+      },
+      "result": "ioaa-2009-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5fc29ecd7d1724262ee45427bacfb79dca4b42de0b1b581caada9b44d05c8489",
+      "source_id": "src_5f5b8906afbc007ad2df421c661b639e8d28e83eb1bca889db95606fbf8e4a20",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2009,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Infer Venus orbital elements from phase and elongation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2009_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2009_Q-D2_EN.pdf",
+      "sha256": "f04474e817b27bde53279776cafe77cbe3edd0d22a8c280a7d17640ced042912",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_Q-D2_EN.pdf",
+      "grading_note": "Derive the illuminated fraction in terms of phase angle, apply the sine rule at each epoch and infer semimajor axis and eccentricity from the Venus-distance extrema.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2009_Q-D2_S.pdf",
+      "official_solution_sha256": "2a1f14422133ddae5bd491abbae3dfeb8489e223434e2658c2456fa866b0b07d",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2009_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "2a1f14422133ddae5bd491abbae3dfeb8489e223434e2658c2456fa866b0b07d",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_Q-D2_S.pdf",
+      "maximum_points": 60,
+      "official_section_scores": {
+        "a": 16,
+        "b": 14,
+        "c": 6,
+        "d": 8,
+        "e": 8,
+        "f": 8
+      },
+      "official_section_maximum_points": [
+        16,
+        14,
+        6,
+        8,
+        8,
+        8
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Award six for deriving the phase relation and ten for computing the phase angles."
+        },
+        {
+          "section": "b",
+          "kind": "numeric_tolerance",
+          "pdf_page": 6,
+          "condition": "Award four for the distance relation and ten for distances. The rubric accepts table entries from 0.75 to 1.25 times the expected value."
+        },
+        {
+          "section": "d",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Award four separately for each extreme distance. The orbit size and eccentricity each split into four for the relation and four for the value."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 120,
+      "independent_reference": {
+        "observation_rows": 14,
+        "minimum_distance_au": 0.71841128,
+        "maximum_distance_au": 0.72839498,
+        "semimajor_axis_au": 0.72340313,
+        "eccentricity": 0.00690051
+      },
+      "result": "ioaa-2009-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fdd66f50ea86ab3f93a993981236fc63a7448c2d808aa00a07f802986235bcd7",
+      "source_id": "src_efa53ff241bf217df61226ffae6a0dfedeb75bd707f95d26c0fe2762a6ba9952",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2009,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Locate four missing Perseus and Andromeda stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2009_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2009_O1_EN.pdf",
+      "sha256": "63ede22995bce9728eb9dfb5755831383d6df311a0444e4e804c294e2a312f99",
+      "pages": 7,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_EN.pdf",
+      "grading_note": "Register the unmarked wide-field map against the night sky and transfer four missing stellar positions with their numerical identifiers.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_solution_sha256": "2bfe36534560936c16b402fa0c2514b68b06cf92a75efda0908966de5deef64e",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_marking_scheme_sha256": "2bfe36534560936c16b402fa0c2514b68b06cf92a75efda0908966de5deef64e",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "maximum_points": 40,
+      "official_section_scores": {
+        "four_missing_star_marks": 40
+      },
+      "official_section_maximum_points": [
+        40
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "four_missing_star_marks",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "For each mark, award ten within the small circle with the right identifier. Award five for the large circle with the right identifier or the small circle without an identifier. Incorrect identifiers earn zero."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "answer_format": "observational_task",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "original_observation_material": "original_live_wide_field_or_equivalent_dated_sky",
+      "paper_maximum_points": 200,
+      "combined_naked_eye_minutes": 12,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "result": "ioaa-2009-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_21723564982e50333d70b80fdd650170969514a9380e16d1de3491efe105b27e",
+      "source_id": "src_efa53ff241bf217df61226ffae6a0dfedeb75bd707f95d26c0fe2762a6ba9952",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2009,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "Estimate Cepheus stellar separations and visual magnitudes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2009_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2009_O1_EN.pdf",
+      "sha256": "63ede22995bce9728eb9dfb5755831383d6df311a0444e4e804c294e2a312f99",
+      "pages": 7,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_EN.pdf",
+      "grading_note": "Identify the Cepheus reference stars, estimate two pair separations and bracket two stellar magnitudes on the contest sky with the chart.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_solution_sha256": "2bfe36534560936c16b402fa0c2514b68b06cf92a75efda0908966de5deef64e",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_marking_scheme_sha256": "2bfe36534560936c16b402fa0c2514b68b06cf92a75efda0908966de5deef64e",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "maximum_points": 80,
+      "official_section_scores": {
+        "angular_separations": 40,
+        "apparent_magnitudes": 40
+      },
+      "official_section_maximum_points": [
+        40,
+        40
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "angular_separations",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "For each pair award 20 for angular error at most two degrees, ten through four degrees and zero above four."
+        },
+        {
+          "section": "apparent_magnitudes",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "For each star the ordered absolute-error maxima 0.2, 0.5, 0.8, 1.0 and 1.2 mag map to 20, 15, 10, 5 and 2 points. Larger errors earn zero."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "answer_format": "observational_task",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "original_observation_material": "original_live_cepheus_field_or_equivalent_dated_sky",
+      "independent_reference": {
+        "first_pair_degrees": 11.152777777777779,
+        "second_pair_degrees": 18.61388888888889,
+        "reference_magnitudes": [
+          3.2,
+          2.4
+        ]
+      },
+      "paper_maximum_points": 200,
+      "combined_naked_eye_minutes": 12,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "result": "ioaa-2009-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_11c2881e8e8991b964bd86b7c3405e592cba3b83914b7c1c5042d740a16390de",
+      "source_id": "src_efa53ff241bf217df61226ffae6a0dfedeb75bd707f95d26c0fe2762a6ba9952",
+      "locator": "experiment/O3",
+      "competition": "ioaa",
+      "year": 2009,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "O3",
+      "title": "Point to a selected star and estimate its hour angle and declination",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2009_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2009_O1_EN.pdf",
+      "sha256": "63ede22995bce9728eb9dfb5755831383d6df311a0444e4e804c294e2a312f99",
+      "pages": 7,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_EN.pdf",
+      "grading_note": "Record the initial Caph setting circles, acquire a selected star and use live time and mount offsets to estimate local hour angle and declination.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_solution_sha256": "2bfe36534560936c16b402fa0c2514b68b06cf92a75efda0908966de5deef64e",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "official_marking_scheme_sha256": "2bfe36534560936c16b402fa0c2514b68b06cf92a75efda0908966de5deef64e",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2009_O1_S.pdf",
+      "maximum_points": 80,
+      "official_section_scores": {
+        "pointing": 40,
+        "hour_angle": 20,
+        "declination": 20
+      },
+      "official_section_maximum_points": [
+        40,
+        20,
+        20
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "pointing",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "Award 40 for confirmation in the 32 mm eyepiece, 20 if visible only in the finder and zero if absent from the finder."
+        },
+        {
+          "section": "hour_angle",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The ordered limits 30, 45, 60 and 90 minutes map to 20, 15, 10 and 5 points. The marking scheme awards 20 for a correct right ascension in place of hour angle."
+        },
+        {
+          "section": "declination",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "For errors at most 2, 4, 8 and 10 degrees award respectively 20, 15, 10 and 5 points. Larger errors earn zero."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "answer_format": "observational_task",
+      "observation_or_projection_minutes": 13,
+      "original_observation_material": "live_telescope_time_and_caph_setting_circle_reference",
+      "known_ambiguity": "The worked example expresses western and eastern offsets in opposite orders. Use signed LST minus right ascension, or the corresponding signed direction.",
+      "paper_maximum_points": 200,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "result": "ioaa-2009-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

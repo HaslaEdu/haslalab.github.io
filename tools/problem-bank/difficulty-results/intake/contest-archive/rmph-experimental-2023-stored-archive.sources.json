@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "rmph",
+      "year": 2023,
+      "paper_part": "E1",
+      "part": "E1",
+      "number": 1,
+      "locator": "experiment/E1",
+      "id": "q_f4d5f5a35ff2a1fa10fea0f417f8727feafbfe0dbc5818ef829dc971302a38e6",
+      "source_id": "src_35e3898181b8cf14f16d74381201603f212b484bcb54801e4f541243f3a324fa",
+      "title": "Experimental studies in rotating reference frames",
+      "filename": "RMPh_2023_E_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2023_E_EN.pdf",
+      "sha256": "329eb0b68a0a56bdf7a31640424c7b9532f791eba9c0cda122ed8456111a7a2f",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2023_E1_web.html",
+      "grading_status": "correct_coriolis_vector_sign_and_hold_map_specific_numbers",
+      "grading_note": "Part B prints the Coriolis sign opposite to the rotating-frame equation supplied in Part A. Use a consistent vector orientation and hemisphere. Part A is independently scored. The separate maps are needed for the data-based estimates in Part B.",
+      "maximum_points": 20,
+      "official_subpart_points": {
+        "A1": 1,
+        "A2": 2,
+        "A3": 1.5,
+        "A4": 2,
+        "A5": 0.5,
+        "A6": 1,
+        "A7": 2,
+        "B1": 1,
+        "B2": 1,
+        "B3": 2,
+        "B4": 0.5,
+        "B5": 0.5,
+        "B6": 0.5,
+        "B7": 2,
+        "B8": 0.5,
+        "B9": 1,
+        "B10": 1
+      },
+      "key_review": "official_points_in_statement_no_separate_marking_scheme_located",
+      "auxiliary": [
+        {
+          "label": "Maps 1",
+          "page_count": 4,
+          "source": "https://rmph.lbi.ro/2023/docs/Problems/m1.pdf",
+          "review_status": "organizer_reference_and_page_count_confirmed_image_bytes_unavailable"
+        },
+        {
+          "label": "Maps 2",
+          "page_count": 2,
+          "source": "https://rmph.lbi.ro/2023/docs/Problems/m2.pdf",
+          "review_status": "organizer_reference_and_page_count_confirmed_image_bytes_unavailable"
+        },
+        {
+          "label": "Maps 3",
+          "page_count": 1,
+          "source": "https://rmph.lbi.ro/2023/docs/Problems/m3.pdf",
+          "review_status": "organizer_reference_and_page_count_confirmed_image_bytes_unavailable"
+        }
+      ],
+      "result": "rmph-experimental-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

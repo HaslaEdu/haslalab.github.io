@@ -1,0 +1,1375 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_74a7d77c4b90560fd6d04569de683dc648e3289b33aa8e43f4bf1e8bcfab5a67",
+      "source_id": "src_dd475140f4b6ed39926c90a2f5beefabcdf9759351a65ca79ecc3414c30ab715",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Cepheid distance from photometric and velocity phases",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2015_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_D1_EN.pdf",
+      "sha256": "f5d1b6dbf031966fd8df143b93550020da344c3c7a6d38130e91b204952ef44a",
+      "pages": 7,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 100,
+      "paper_maximum_points": 200,
+      "official_section_scores": {
+        "a": 10,
+        "b": 10,
+        "c": 10,
+        "e_flux_reference": 5,
+        "e_formula": 15,
+        "e_radius_change": 20,
+        "e_temperature": 10,
+        "e_radius": 10,
+        "e_distance": 10
+      },
+      "official_section_maximum_points": [
+        10,
+        10,
+        10,
+        5,
+        15,
+        20,
+        10,
+        10,
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "official_solution_sha256": "ac2ef1ccd4b54e57a0b7e668cc79f054cc6d3fd57a6103e8465098945f55375e",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "official_marking_scheme_sha256": "ac2ef1ccd4b54e57a0b7e668cc79f054cc6d3fd57a6103e8465098945f55375e",
+      "official_marking_scheme_page_range": [
+        1,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Plot three phase-selected series, estimate systemic motion, and use temperature, flux and the integrated photospheric speed to infer distance. The solution requires correction in its radial integration and flux normalization.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "e_radius_change",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 4,
+          "condition": "The worked key integrates a triangle relative to an endpoint velocity. A physically consistent photospheric displacement uses the phase integral of the velocity after removing systemic motion and applying a stated projection convention."
+        },
+        {
+          "section": "e_flux_reference",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The quoted solar luminosity gives 3.31 × 10⁻¹⁰ W/m² at 10 pc. The later worked substitution uses a different normalization."
+        },
+        {
+          "section": "e_temperature",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "Accept defensible interpolated color temperatures and corrections from the printed source plots and tables."
+        }
+      ],
+      "grading_eligible": false,
+      "unallocated_printed_section_codes": [
+        "d"
+      ],
+      "manual_grading_sections": [
+        "e_flux_reference",
+        "e_formula",
+        "e_radius_change",
+        "e_temperature",
+        "e_radius",
+        "e_distance"
+      ],
+      "independent_velocity_estimates_kms": {
+        "arithmetic_sample_mean": 255.933,
+        "phase_weighted_mean": 253.565
+      },
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_fea631dea1c33ae26c89e35d051bbec2b7bb1bafbfa08527fa761a861d10bce0",
+      "source_id": "src_dd475140f4b6ed39926c90a2f5beefabcdf9759351a65ca79ecc3414c30ab715",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Extinction law and Cepheid distance to IC 342",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astronomy",
+      "filename": "IOAA_2015_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_D1_EN.pdf",
+      "sha256": "f5d1b6dbf031966fd8df143b93550020da344c3c7a6d38130e91b204952ef44a",
+      "pages": 7,
+      "page_range": [
+        4,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 100,
+      "paper_maximum_points": 200,
+      "official_section_scores": {
+        "a": 50,
+        "b": 30,
+        "c": 20
+      },
+      "official_section_maximum_points": [
+        50,
+        30,
+        20
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "official_solution_sha256": "ac2ef1ccd4b54e57a0b7e668cc79f054cc6d3fd57a6103e8465098945f55375e",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "official_marking_scheme_sha256": "ac2ef1ccd4b54e57a0b7e668cc79f054cc6d3fd57a6103e8465098945f55375e",
+      "official_marking_scheme_page_range": [
+        7,
+        9
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Compute color excesses across partially overlapping filter data, extrapolate the long-wavelength color law for two calibrators, and apply it to two Cepheid distance moduli.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 8,
+          "condition": "The rubric allocates 30 points across the three calculation tables and 10 for each of the two graphs. Leave absent photometry bands blank."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 9,
+          "condition": "Use the negative zero-wavenumber intercept for R_V. The marking document adds an analogous R-band coefficient required for part c."
+        }
+      ],
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_af65dac1f65220e22903e47ff778579fb3c746434446cf2d3b27082635e80636",
+      "source_id": "src_d57e6e6237e36da10f37b5404041febe3adb5b2fd7afae7c27aea7737e2b9994",
+      "locator": "experiment/NE1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "NE1",
+      "title": "Plot an equatorial grid around Nova Sagittarii",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "sha256": "e7c33453ca73f263971b6eb2175428f11a5d11f851f0b3185b351717081426c2",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "equatorial_grid": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_solution_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Draw right ascension and declination lines at meaningful intervals across a 45-degree field centered on a known nova.",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_12d8b1e262a8b2c2b75fc877bd60b5854c134d9039320bca979904f1aec2a9e0",
+      "source_id": "src_d57e6e6237e36da10f37b5404041febe3adb5b2fd7afae7c27aea7737e2b9994",
+      "locator": "experiment/NE2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "NE2",
+      "title": "Record the five brightest stars near the nova",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "sha256": "e7c33453ca73f263971b6eb2175428f11a5d11f851f0b3185b351717081426c2",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "bright_stars": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_solution_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Identify and position the five brightest stars in the original naked-eye viewing field. The archived answer plate provides tolerance circles.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "bright_stars",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The inner, middle and outer overlay circles give full, half and quarter positional credit."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_naked_eye_field_of_view",
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_d398827b84a640fa72905fd724616369f8a7873d1fc7b875e8f02ab9af2286b6",
+      "source_id": "src_d57e6e6237e36da10f37b5404041febe3adb5b2fd7afae7c27aea7737e2b9994",
+      "locator": "experiment/NE3",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "NE3",
+      "title": "Predict the Moon position on the following night",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2015_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "sha256": "e7c33453ca73f263971b6eb2175428f11a5d11f851f0b3185b351717081426c2",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "moon_position": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_solution_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_marking_scheme_page_range": [
+        1,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Project the next evening lunar position relative to the observed field and the Moon’s average motion in the correct direction.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "moon_position",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "Use the key’s nested region template with full, half and quarter positional credit."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_epoch_sky_reference_for_first_moon_position",
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_3240dfed4821f3a507fd808345bc98f334e81ed797253be3afb833a1e646855e",
+      "source_id": "src_d57e6e6237e36da10f37b5404041febe3adb5b2fd7afae7c27aea7737e2b9994",
+      "locator": "experiment/NE4",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "NE4",
+      "title": "Mark five Messier objects in the nova field",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "sha256": "e7c33453ca73f263971b6eb2175428f11a5d11f851f0b3185b351717081426c2",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "messier_locations": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_solution_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Select five Messier objects from the exact field and place them with their names, anchored by visible Sagittarius and Scorpius stars.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "messier_locations",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "Use nested full, half and quarter-credit position regions. Verify catalog labels against the marked plate when the printed list repeats a designation."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_naked_eye_field_of_view",
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_9d59e0a268fe62cc5296631b909d5256a9117c88b18b1ed70ca578bb3925669e",
+      "source_id": "src_d57e6e6237e36da10f37b5404041febe3adb5b2fd7afae7c27aea7737e2b9994",
+      "locator": "experiment/NE5",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 5,
+      "problem_code": "NE5",
+      "title": "Mark the Galactic plane near Sagittarius",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "sha256": "e7c33453ca73f263971b6eb2175428f11a5d11f851f0b3185b351717081426c2",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "galactic_plane": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_solution_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_marking_scheme_page_range": [
+        1,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Use the Galactic band or well-known reference objects to trace its plane accurately across the observed field.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "galactic_plane",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "A curve within the yellow band earns full credit. Crossing the band earns half under the printed rubric."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_naked_eye_field_of_view",
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_50b8c02af800431bc4eefe36f93d1babba6eb6ed1482f772e19f3ecbe3a832a5",
+      "source_id": "src_d57e6e6237e36da10f37b5404041febe3adb5b2fd7afae7c27aea7737e2b9994",
+      "locator": "experiment/NE6",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 6,
+      "problem_code": "NE6",
+      "title": "Angular distance between Nunki and Shaula",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "sha256": "e7c33453ca73f263971b6eb2175428f11a5d11f851f0b3185b351717081426c2",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "star_separation": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_solution_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "official_marking_scheme_sha256": "04afbcce665605155dee503629b7c466f30e781edf80479ac33207f6dd7cb818",
+      "official_marking_scheme_page_range": [
+        1,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Identify and connect the two named stars, then estimate their angular separation using a calibrated viewing field or sighting method.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "star_separation",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The distance tolerance is two degrees for full credit and five for half. A direct great-circle estimate is about 20.4 degrees."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_naked_eye_field_of_view",
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_db450629123ddcb1de5507dd893e8043d7347966db9738c2faaec366f7f70188",
+      "source_id": "src_5f09f46915d6d8ff0da4c55ef69a4479a6e83409df8478dfc89c6d05948bb113",
+      "locator": "experiment/P1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Identify three stars missing from a planetarium projection",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O2_EN.pdf",
+      "sha256": "fd318f2c652699b21845c45e8f3767392af8d19fec69889b3b027d7b6da38310",
+      "pages": 4,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 60,
+      "paper_maximum_points": 150,
+      "official_section_scores": {
+        "three_missing_star_positions": 60
+      },
+      "official_section_maximum_points": [
+        60
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_solution_sha256": "86640fbeda1218f00e06e0aab55407cfb94c10e4c226d58edd17e9334feef71c",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_marking_scheme_sha256": "86640fbeda1218f00e06e0aab55407cfb94c10e4c226d58edd17e9334feef71c",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Compare the projected Magelang field to known patterns and the named candidate list, then place and label three missing bright stars on the original worksheet.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "original_removed_stars_projection",
+      "paper_duration_minutes": 15,
+      "observation_or_projection_minutes": 6,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_24d41ea2fdbafe81d9cb59397990fc016e646867762803d07eb61b6e3e65a51b",
+      "source_id": "src_5f09f46915d6d8ff0da4c55ef69a4479a6e83409df8478dfc89c6d05948bb113",
+      "locator": "experiment/P2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Place a projected supernova on a reference sky chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O2_EN.pdf",
+      "sha256": "fd318f2c652699b21845c45e8f3767392af8d19fec69889b3b027d7b6da38310",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 50,
+      "paper_maximum_points": 150,
+      "official_section_scores": {
+        "supernova_position": 50
+      },
+      "official_section_maximum_points": [
+        50
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_solution_sha256": "86640fbeda1218f00e06e0aab55407cfb94c10e4c226d58edd17e9334feef71c",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_marking_scheme_sha256": "86640fbeda1218f00e06e0aab55407cfb94c10e4c226d58edd17e9334feef71c",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Register the transient’s position against the Moon, comparison stars and the cardinal directions from the same scene.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "original_placed_supernova_projection",
+      "paper_duration_minutes": 15,
+      "observation_or_projection_minutes": 3,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_a3f8f4a85775b231d717aa7c93ab5a9a0b36d267f32805697ca6366ba756d577",
+      "source_id": "src_5f09f46915d6d8ff0da4c55ef69a4479a6e83409df8478dfc89c6d05948bb113",
+      "locator": "experiment/P3",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Estimate the rise and set times of a projected star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O2_EN.pdf",
+      "sha256": "fd318f2c652699b21845c45e8f3767392af8d19fec69889b3b027d7b6da38310",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 40,
+      "paper_maximum_points": 150,
+      "official_section_scores": {
+        "rise_and_set_times": 40
+      },
+      "official_section_maximum_points": [
+        40
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_solution_sha256": "86640fbeda1218f00e06e0aab55407cfb94c10e4c226d58edd17e9334feef71c",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "official_marking_scheme_sha256": "86640fbeda1218f00e06e0aab55407cfb94c10e4c226d58edd17e9334feef71c",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Recognize the marked star and use its daily track to estimate two horizon crossing times for the specified observing site and date.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "rise_and_set_times",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "The key’s full-credit times are 16:33:57 and 05:51:10 the next morning, within 20 minutes. Use the next page for the 60-minute quarter-credit band."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_marked_star_projection",
+      "paper_duration_minutes": 15,
+      "observation_or_projection_minutes": 6,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_abe2d2a9f91344e5581ee2b0a7d0a6daf90e22480566438da17450ca7e454861",
+      "source_id": "src_0e906fb459b88a9409c7e05f26934b5cb99c7827349a9679b8271c2943c6d5a1",
+      "locator": "experiment/MT1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 1,
+      "problem_code": "MT1",
+      "title": "Acquire the M7 open cluster with the main telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2015_O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "sha256": "70c9533c495f69a500ccddbc6287724a457e966372ea227692c4e74017e2057d",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 23,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "pointing": 23
+      },
+      "official_section_maximum_points": [
+        23
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_solution_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Slew and center M7 using coordinates or star hops under a ten-minute independent acquisition window.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "original_night_telescope_and_field",
+      "embedded_alternate_rubric_maximum_points": 20,
+      "manual_grading_sections": [
+        "pointing"
+      ],
+      "paper_duration_minutes": 20,
+      "unassisted_pointing_time_minutes": 10,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_984295d65000b438f2ef0bfa22d02b954af4c3552ce3c1c517618b7dd0a6df97",
+      "source_id": "src_0e906fb459b88a9409c7e05f26934b5cb99c7827349a9679b8271c2943c6d5a1",
+      "locator": "experiment/MT2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 2,
+      "problem_code": "MT2",
+      "title": "Orient the original M7 telescope chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "sha256": "70c9533c495f69a500ccddbc6287724a457e966372ea227692c4e74017e2057d",
+      "pages": 3,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "cardinal_directions": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_solution_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Orient a one-degree chart using the telescope field and drift, accounting for eyepiece image rotation or inversion.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "cardinal_directions",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "Each correct orientation earns one-quarter of the total orientation score."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_night_telescope_projection_and_drift",
+      "embedded_alternate_rubric_maximum_points": 10,
+      "paper_duration_minutes": 20,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_b2d949fd61e5d9a9b427e5232e3ee2d70e350ff6d53669583b1714ce8944ca89",
+      "source_id": "src_0e906fb459b88a9409c7e05f26934b5cb99c7827349a9679b8271c2943c6d5a1",
+      "locator": "experiment/MT3",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 3,
+      "problem_code": "MT3",
+      "title": "Restore three missing stars in the M7 chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "sha256": "70c9533c495f69a500ccddbc6287724a457e966372ea227692c4e74017e2057d",
+      "pages": 3,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 21,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "missing_positions": 21
+      },
+      "official_section_maximum_points": [
+        21
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_solution_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Match the student chart to the actual telescope field and mark three omitted star locations within the published tolerance regions.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "missing_positions",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "Apply the nested position circles. The draft key gives a different maximum from the printed problem, so retain both caps."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_live_m7_stellar_field",
+      "embedded_alternate_rubric_maximum_points": 25,
+      "manual_grading_sections": [
+        "missing_positions"
+      ],
+      "paper_duration_minutes": 20,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_0b7abce473de636781e88d58e97d14e905118aed736941d0586deb8d2ff8104e",
+      "source_id": "src_0e906fb459b88a9409c7e05f26934b5cb99c7827349a9679b8271c2943c6d5a1",
+      "locator": "experiment/MT4",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 4,
+      "problem_code": "MT4",
+      "title": "Estimate the magnitudes of the three missing M7 stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "sha256": "70c9533c495f69a500ccddbc6287724a457e966372ea227692c4e74017e2057d",
+      "pages": 3,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 21,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "missing_magnitudes": 21
+      },
+      "official_section_maximum_points": [
+        21
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_solution_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_marking_scheme_page_range": [
+        1,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Compare each of the three live target stars against three different known magnitudes, retaining consistent magnitude order.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "missing_magnitudes",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Magnitude errors up to 0.2, 0.5 and 0.8 earn full, half and quarter credit."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_live_m7_stellar_field",
+      "embedded_alternate_rubric_maximum_points": 20,
+      "manual_grading_sections": [
+        "missing_magnitudes"
+      ],
+      "paper_duration_minutes": 20,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_259f8691b36cc89d5f6b4838243938a69ae5c4d5faad42d9bf4aebe9b9ec819e",
+      "source_id": "src_0e906fb459b88a9409c7e05f26934b5cb99c7827349a9679b8271c2943c6d5a1",
+      "locator": "experiment/MT5",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 5,
+      "problem_code": "MT5",
+      "title": "Determine the main telescope field by drift timing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2015_O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "sha256": "70c9533c495f69a500ccddbc6287724a457e966372ea227692c4e74017e2057d",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "field_of_view": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_solution_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "official_marking_scheme_sha256": "bea6ca19cc9de7c33f2c6242b9f312e2025c9ba9078b8b4e7ff35afc1bb865f1",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O3_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Measure a drift interval and convert it to sky displacement at the star declination. A center-to-edge interval spans the field radius.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "field_of_view",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "Convert a center-to-edge crossing to diameter by doubling its angular displacement. A diameter crossing uses the full drift angle directly. The displayed formula omits the factor of two in the first case."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_eyepiece_and_measured_drift_time",
+      "embedded_alternate_rubric_maximum_points": 25,
+      "paper_duration_minutes": 20,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_65d1916b7b0537f1695be85be6f7627c6823a95fd90e53476adc023d2706e424",
+      "source_id": "src_6b51e17cc5b3a6b836169f8e480dfdb4be18b8221b19d558c91b6b5df0cfb0e9",
+      "locator": "experiment/ST1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 1,
+      "problem_code": "ST1",
+      "title": "Transfer the observed lunar terminator to a map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "sha256": "2ee1e3001fababf69d603cdd6ba9e259f959727a46fbc7766e8adf4226201c88",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "terminator_curve": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_solution_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Trace the live boundary of illumination using surface features and an original blank lunar response map.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "terminator_curve",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "The marked tolerance band gives full credit for a curve within it and half for a crossing."
+        }
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "original_lunar_phase_and_orientation",
+      "embedded_alternate_rubric_maximum_points": 30,
+      "manual_grading_sections": [
+        "terminator_curve"
+      ],
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_cb9b413ae141a64b20f51eb92ba8f560de363c78498099bf0d940c0a0de4b9d8",
+      "source_id": "src_6b51e17cc5b3a6b836169f8e480dfdb4be18b8221b19d558c91b6b5df0cfb0e9",
+      "locator": "experiment/ST2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 2,
+      "problem_code": "ST2",
+      "title": "Orient the Moon map using celestial cardinal points",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "sha256": "2ee1e3001fababf69d603cdd6ba9e259f959727a46fbc7766e8adf4226201c88",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "cardinal_directions": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_solution_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Relate the instrument view and sky orientation to a map, distinguishing celestial cardinal directions from the lunar rotation axis.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "original_small_telescope_orientation",
+      "embedded_alternate_rubric_maximum_points": 30,
+      "manual_grading_sections": [
+        "cardinal_directions"
+      ],
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_30946260be0c9860b73bd3254c19acdd15657d04509282eea5b477165bae23c6",
+      "source_id": "src_6b51e17cc5b3a6b836169f8e480dfdb4be18b8221b19d558c91b6b5df0cfb0e9",
+      "locator": "experiment/ST3",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 3,
+      "problem_code": "ST3",
+      "title": "Locate the lunar south pole on the Moon map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "sha256": "2ee1e3001fababf69d603cdd6ba9e259f959727a46fbc7766e8adf4226201c88",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "south_pole": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_solution_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "needs_review",
+      "grading_note": "Find the lunar rotation pole through identifiable map geometry, with separate positional tolerance bands in the key.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "south_pole",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "Use the nested circle rules for full, half and quarter marks."
+        }
+      ],
+      "embedded_alternate_rubric_maximum_points": 20,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "south_pole"
+      ],
+      "original_unmarked_figure_pdf_page": 2,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_4cfaae94aafd07d4d713412a91d85e049b727c749a3224ad7de23908d51e3904",
+      "source_id": "src_6b51e17cc5b3a6b836169f8e480dfdb4be18b8221b19d558c91b6b5df0cfb0e9",
+      "locator": "experiment/ST4",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 4,
+      "problem_code": "ST4",
+      "title": "Locate and size Tycho on the Moon map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2015_O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "sha256": "2ee1e3001fababf69d603cdd6ba9e259f959727a46fbc7766e8adf4226201c88",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 25,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "tycho_crater": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_solution_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "official_marking_scheme_sha256": "a2f1a650910cb2fce2c75b4e3b81c488231608f220eb70dbd71c30145d2b760c",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2015_O4_S.pdf",
+      "marking_scheme_status": "printed_cap_differs_from_embedded_rubric_variant",
+      "grading_status": "needs_review",
+      "grading_note": "Use the original lunar image and the prominent ray system to find Tycho, then distinguish the crater size from the extent of the rays.",
+      "full_score_depends_on_equipment_or_data": true,
+      "embedded_alternate_rubric_maximum_points": 20,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "tycho_crater"
+      ],
+      "original_unmarked_figure_pdf_page": 2,
+      "result": "ioaa-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

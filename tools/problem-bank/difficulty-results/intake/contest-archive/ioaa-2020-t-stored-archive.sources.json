@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c500c0402f5aa79b0c6430a78cd4c1915358b5a86529797070b2c2c98a56c1bf",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "Astrophotography",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        2,
+        5,
+        3
+      ],
+      "official_section_scores": {
+        "a": 2,
+        "b": 5,
+        "c": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the sidereal rather than civil rotation rate to find motion per pixel. The rubric applies the corresponding point loss only once across exposure and stacked field.",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "deduction",
+          "points": 1,
+          "application": "at_most_once_on_problem",
+          "condition": "Use the civil rotation approximation of 15 degrees per hour. Do not apply a second deduction in c.",
+          "pdf_page": 2
+        }
+      ],
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d4c4b5a2a1985289a752b0e6870069ff381aab0ac2e09cf8fa46fa13cbd4b06a",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Flat Earth",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The hypothetical flat disk has one illuminated projected area and two emitting faces. Spherical precession geometry converts the angle required for the stated temperature change into a time interval.",
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3a2a30b077aa0020600d170e153d7b36d0a1779ca81c17035b56502bbfb22482",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Mirror",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        7,
+        3
+      ],
+      "official_section_scores": {
+        "a": 7,
+        "b": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Apply the stated approximation consistently to both legs of the light journey. At stellar distances the travel time is dominated by twice the parallax distance divided by light speed.",
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ce6ae933712e62ee234bfe508674622831e8ecd3bd87aa105b60f392d6a5fbd0",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "Light Curves",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        1,
+        2,
+        2,
+        15
+      ],
+      "official_section_scores": {
+        "a": 1,
+        "b.I": 2,
+        "b.II": 2,
+        "c": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        7,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Read radius and luminosity ratios from eclipse durations and depths. The five comparison curves have distinct published point weights, including different credits for the two variability cases.",
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "component_credit",
+          "component_weights": {
+            "B": 4,
+            "C": 4,
+            "D": 3,
+            "E": 2,
+            "F": 2
+          },
+          "condition": "Award each independently correct comparison choice the indicated weight.",
+          "pdf_page": 9
+        }
+      ],
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_cf8d0e1389cd909af525c6d8130375d3ba0f929eedc8d41c8474a332981d5dc2",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "HII region",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        5,
+        3,
+        4,
+        4,
+        4
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 4,
+        "d": 4,
+        "e": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        10,
+        12
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        10,
+        12
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Balance ionizations and recombinations in a volume before evaluating the neutral-edge mean free path. Compare electron and photon energies, and combine the optically thin depth law with Rayleigh-Jeans emission.",
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0bb90b29644bd479cca7c61a8c76c0cfa1bc93d108f8f3ed743e934beee7815e",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Occultation of an X-ray Source",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        1,
+        4,
+        15
+      ],
+      "official_section_scores": {
+        "a": 1,
+        "b": 4,
+        "c": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        13,
+        15
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        13,
+        15
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Differentiate the tangent altitude geometry first at zero declination. For an inclined line of sight account for how the apparent tangent angle varies with orbital phase.",
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8a07530ab47a0a180d6f969e4f0142062cc60b2caf3607ccd7de2acc2fa1f906",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Radiant of a Meteor Shower",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        9,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 30,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        6,
+        16,
+        6,
+        2
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 16,
+        "c": 6,
+        "d": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        16,
+        19
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        16,
+        19
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Intersect the two meteor-track great circles and choose the antipodal direction consistent with backward tracking. Only then convert to equatorial coordinates using the local sidereal time.",
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b78749ae6adeabe9adec6c10e0cc9da27031e4525bcc5e48cdafce34863aafaa",
+      "source_id": "src_615d8a8c51c779c5e366dde0c9051d3a8912078b886e3fcebe58f77683d02119",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "edition_label": "GeCAA 2020",
+      "year": 2020,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "Jupiter’s Great Red Spot",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_atmospheres",
+      "filename": "IOAA_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_T_EN.pdf",
+      "sha256": "1114cfc0b1ce58ff9328405f02609773d313bceb099d84bc23080b7820a861b6",
+      "pages": 11,
+      "page_range": [
+        10,
+        11
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_2020_GeCAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 30,
+      "paper_maximum_points": 150,
+      "official_section_maximum_points": [
+        4,
+        5,
+        6,
+        2,
+        1,
+        12
+      ],
+      "official_section_scores": {
+        "a": 4,
+        "b": 5,
+        "c": 6,
+        "d": 2,
+        "e": 1,
+        "f": 12
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_solution_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_solution_page_range": [
+        20,
+        23
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_TS.pdf",
+      "official_marking_scheme_sha256": "044fe683f29ad4d8b0cd3e39690db1d29ed834f813532c20c05fe24cfec0bb0f",
+      "official_marking_scheme_page_range": [
+        20,
+        23
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Theory_Solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Read the wind-field axes and scale in the original last-page figure. Use the prompt’s custom classification from absolute vorticity and solve for the nearest latitude where this quantity changes sign.",
+      "result": "ioaa-2020-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

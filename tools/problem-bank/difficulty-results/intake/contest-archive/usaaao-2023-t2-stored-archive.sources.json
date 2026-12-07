@@ -1,0 +1,693 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_06e47cd696813cc132ce639d9e6d77fc11c193102dcc7c63459c9e15c0856cc1",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "White dwarf density from degeneracy pressure",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_remnants",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_density": 8,
+        "b_mass_volume_exponent": 2
+      },
+      "official_section_maximum_points": [
+        8,
+        2
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Connect electron number density to stellar mass density, put the radius in the gravitational pressure in terms of mass and density, and solve the pressure balance.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "a_density"
+      ],
+      "independent_reference": {
+        "mass_volume_exponent": -1,
+        "density_using_printed_pressure": "G^3*M^2*m_e^3*(A*m_p/Z)^5/(2*pi^3*hbar^6)",
+        "density_using_standard_pressure_and_issuer_key": "4*G^3*M^2*m_e^3*(A*m_p/Z)^5/(27*pi^3*hbar^6)"
+      },
+      "manual_grading_note": "The formula as printed adds a factor two thirds to the standard pressure used in the solution. Its resulting density coefficient is larger by 27/8. Both forms give the same exponent.",
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c3587a848bca3d0587ea6df18ae30ab035c2c14287adedd9d1bb165485041ee0",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Large Magellanic Cloud redshift and Hubble distance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_radial_velocity": 4,
+        "b_hubble_estimate": 4,
+        "c_applicability": 2
+      },
+      "official_section_maximum_points": [
+        4,
+        4,
+        2
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the low-redshift approximation to find the recessional radial component. Treat the Hubble distance as a formal calculation and discuss why peculiar motions dominate for this nearby bound satellite.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "heliocentric_radial_velocity_km_per_s_nonrelativistic": 262.3184,
+        "formal_distance_mpc_for_hubble_constant_70": 3.747406
+      },
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_371f8c9506ad6d301f73a48b4d750261da77aa3dc46b890a1496baf0c11a7bf3",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Civil time of Vega’s upper culmination",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_culmination_time": 12,
+        "b_equation_of_time_causes": 3
+      },
+      "official_section_maximum_points": [
+        12,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b_equation_of_time_causes",
+          "kind": "partial_credit",
+          "pdf_page": 4,
+          "condition": "The issuer gives 0.5 points for identifying each cause and 1 point for explaining it. The two causes are orbital eccentricity and obliquity."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Match Vega’s right ascension to local sidereal time and derive the corresponding local apparent solar clock at equinox. Apply equation of time, longitude and CDT offsets with their signs.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "civil_time_CDT": "20:18:32"
+      },
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bd054d85736cd558b47d88ef93ae06259a544be02675147a8d0a8bb0bdbd543f",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/M1",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "M1",
+      "title": "Classical dipole model and hydrogen hyperfine splitting",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "atomic_physics",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_dipole_interaction": 5,
+        "b_transverse_energy": 6,
+        "c_spin_order": 2,
+        "d_wavelength": 7
+      },
+      "official_section_maximum_points": [
+        5,
+        6,
+        2,
+        7
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Apply one dipole’s field to the other dipole, simplify for transverse moments, and use the magnitude of the level difference for the wavelength. Separate the classical moment alignment from the quantum spin-state ordering.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "c_spin_order",
+        "d_wavelength"
+      ],
+      "independent_reference": {
+        "classical_wavelength_m": 1.122188,
+        "observed_hydrogen_line_wavelength_m_approx": 0.211,
+        "classical_transverse_lower_energy_moment_alignment": "antiparallel",
+        "quantum_lower_energy_spin_alignment": "singlet"
+      },
+      "manual_grading_note": "The electron moment is antiparallel to its spin. In the literal transverse dipole model, antiparallel moments correspond to aligned spin vectors. The actual positive quantum hyperfine splitting has an antisymmetric spin singlet ground state.",
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_d8ea38de6710db8a420605a957b19c15c5745bd3d5b94246a2bc4d98a89fd75c",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/M2",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "M2",
+      "title": "Thermal and tunneling scales in the solar core",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "quantum_physics",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_classical_thermal_threshold": 2,
+        "b_de_broglie_wavelength": 2,
+        "c_wavevector_regions": 2,
+        "d_mass_defect": 2,
+        "e_fusion_probability": 6,
+        "f_barrier_temperature": 6
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        6,
+        6
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the two-particle thermal scale and the supplied square-barrier approximation. Connect the solar energy budget to a per-encounter probability and keep pair counting explicit.",
+      "grading_status": "source_verified_with_model_caveat",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "manual_grading_sections": [
+        "e_fusion_probability",
+        "f_barrier_temperature"
+      ],
+      "independent_reference": {
+        "classical_temperature_kelvin": 5570032000.0,
+        "thermal_proton_wavelength_fm": 649.99384,
+        "helium_binding_energy_j_under_printed_reaction": 4.758465e-12,
+        "probability_under_issuer_counting": 1.394168e-31,
+        "probability_using_unique_pairs_same_speed_model": 2.788337e-31,
+        "temperature_kelvin_with_issuer_counting": 82304830.0,
+        "temperature_kelvin_with_unique_pairs_same_speed_model": 83112670.0
+      },
+      "manual_grading_note": "The supplied two-proton, two-neutron reaction models helium binding energy. It is not the net proton–proton chain mass balance. Counting distinct pair events adds a factor of two relative to the key under its assumed single-particle speed.",
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6d3137f87ee61f6d6e8d9a403264c9b06774ccb007b42a28f51e1d739009aa67",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/M3",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "M3",
+      "title": "Inferring gravity from five planetary orbits",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_test_inverse_square": 10,
+        "b_gravity_mass_product": 3,
+        "c_gravity_constant": 5,
+        "d_star_mass": 2,
+        "e_lifetime": 5
+      },
+      "official_section_maximum_points": [
+        10,
+        3,
+        5,
+        2,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_test_inverse_square",
+          "kind": "accepted_alternative",
+          "pdf_page": 9,
+          "condition": "The issuer accepts a well-reasoned comparison of the period-squared to axis-cubed ratios, a graph, or a regression without requiring formal statistical inference."
+        },
+        {
+          "section": "e_lifetime",
+          "kind": "rounding_tolerance",
+          "pdf_page": 10,
+          "condition": "The issuer accepts estimates near 300000 years."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Test the period–axis slope using all five rows of the source table. Use surface gravity and the density of the water world to separate the stellar mass from the gravitational constant, then compare fuel and luminosity with the Sun.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_table_pdf_pages": [
+        5
+      ],
+      "independent_reference": {
+        "p5_semimajor_axis_km": 20.3,
+        "log_period_vs_log_axis_slope": 1.502615,
+        "log_slope_standard_error": 0.01895246,
+        "mean_ratio_t_squared_over_a_cubed_in_min2_per_km3": 0.02505948,
+        "gravitational_parameter_m3_s2": 437607900.0,
+        "gravity_constant_si": 9.396048e-06,
+        "star_mass_kg": 46573610000000.0,
+        "luminosity_w_with_916nm_peak_and_2km_radius": 285467400000000.0,
+        "lifetime_years_under_scaling": 314077
+      },
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8d61dd4eb1942c3a93d7028c5bec18021d2b4da9a584309bd9d1d84f4ccc75e1",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Recovering sundial-stick tilt from hourly azimuths",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        5,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        10,
+        18
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 45,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "ab_ideal_shadow_comparison": 10,
+        "cdefg_reconstruct_tilt": 35
+      },
+      "official_section_maximum_points": [
+        10,
+        35
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "ab_ideal_shadow_comparison",
+          "kind": "accepted_alternative",
+          "pdf_page": 12,
+          "condition": "A valid numerical comparison or a geometric inequality is enough."
+        },
+        {
+          "section": "cdefg_reconstruct_tilt",
+          "kind": "flexible_subpart_allocation",
+          "pdf_page": 13,
+          "condition": "The official aggregate 35 points can be distributed across the reconstruction according to the solving method. Both ground-projected tip and base origins are accepted."
+        },
+        {
+          "section": "cdefg_reconstruct_tilt",
+          "kind": "derivation_required",
+          "pdf_page": 12,
+          "condition": "A final guess without a justified reconstruction earns no credit."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare the ideal horizontal azimuth intervals with the solar hour-angle intervals, then find the horizontal displacement of a tilted stick from multiple observed bearing lines. Stick height is a free scale.",
+      "grading_status": "source_verified",
+      "original_table_pdf_pages": [
+        6
+      ],
+      "official_solution_figure_pdf_pages": [
+        12,
+        14
+      ],
+      "independent_reference": {
+        "ideal_noon_to_13_shadow_angle_degrees": 22.62906,
+        "ideal_17_to_18_shadow_angle_degrees": 9.77243,
+        "base_north_in_tip_height_units_from_tip_ground_projection": 0.05255209,
+        "base_east_in_tip_height_units_from_tip_ground_projection": 0.09102294,
+        "tilt_degrees_from_vertical": 6,
+        "tilt_azimuth_degrees_clockwise_from_north": 240
+      },
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5dc64ad32bcca64c10a2c1fdb4f0be274b50026c1cfd36bc825f19a918a1b707",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/L2",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Hyperbolic comet orbit and apparent motion at its nodes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        18,
+        20
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 40,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_eccentricity_and_axis": 6,
+        "b_inclination_and_node": 6,
+        "c_asymptote_angle": 6,
+        "d_periapsis_argument": 6,
+        "e_exit_coordinates": 6,
+        "f_proper_motion": 10
+      },
+      "official_section_maximum_points": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_eccentricity_and_axis",
+          "kind": "accepted_alternative",
+          "pdf_page": 19,
+          "condition": "The issuer accepts either hyperbolic semimajor-axis sign convention and eccentricity approximations near the square root of two."
+        },
+        {
+          "section": "c_asymptote_angle",
+          "kind": "accepted_alternative",
+          "pdf_page": 19,
+          "condition": "The issuer accepts the approximately 90-degree angle or the 270-degree directed sweep."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Determine the oriented orbital plane from the approach and conjunction geometry. Obtain the hyperbolic elements and propagate to each crossing of the common equatorial and ecliptic node line.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        7
+      ],
+      "manual_grading_sections": [
+        "f_proper_motion"
+      ],
+      "independent_reference": {
+        "signed_semimajor_axis_m": -149444214225,
+        "eccentricity": 1.41494079,
+        "orbital_inclination_degrees": 9.978316,
+        "right_ascension_of_ascending_node_degrees": 180,
+        "oriented_true_anomaly_span_degrees": 269.94112,
+        "angle_between_in_and_out_velocity_degrees": 89.94112,
+        "periapsis_argument_degrees": 252.36226,
+        "exit_ra_degrees": 206.97817,
+        "exit_dec_degrees": 4.56333,
+        "descending_node_distance_m": 104814998983,
+        "descending_node_ra_rate_rad_per_s": 3.996458e-07,
+        "descending_node_dec_rate_rad_per_s": -7.031239e-08,
+        "ascending_node_distance_m": 262135354077,
+        "ascending_node_ra_rate_rad_per_s": 6.389559e-08,
+        "ascending_node_dec_rate_rad_per_s": 1.124158e-08
+      },
+      "manual_grading_note": "Both ends of the node line are reached. The issuer evaluates the descending node and omits the power of ten in the printed total angular speed. Its component exponents are correct.",
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_fb6859362a0df3895e1bfebd35e06955d669da712ceb83d037d149d8df2358ab",
+      "source_id": "src_b4ce6db1993a014d81be8215c95af9dcf4fd9c8da5dfdb6d7fbaef3980b8e8bd",
+      "locator": "theory/L3",
+      "competition": "usaaao",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "L3",
+      "title": "Optimizing a moving observer’s pursuit of a star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "USAAAO_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "sha256": "a62d8eb078e8f43ddedeaded9900b24080ee3856896c68024cd3dac230744e42",
+      "pages": 8,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2023_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2023_T2S.pdf",
+      "official_solution_sha256": "2ba318e37630f5a3dd38c6d6039b10b3fb948d13ea6afce995146aad533ddfce",
+      "official_solution_page_range": [
+        21,
+        25
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 55,
+      "paper_maximum_points": 240,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_angular_separation": 2,
+        "b_stationary_minimum": 2,
+        "c_first_meridian": 3,
+        "d_north_south_crossing": 3,
+        "e_east_west_crossing": 15,
+        "f_local_angle_approximation": 6,
+        "g_northbound_closest_approach": 15,
+        "h_first_transit_unreachable": 2,
+        "i_fastest_intercept": 7
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        3,
+        3,
+        15,
+        6,
+        15,
+        2,
+        7
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "i_fastest_intercept",
+          "kind": "rounding_tolerance",
+          "pdf_page": 25,
+          "condition": "The official 48-second estimate is approximate and the issuer accepts a wide numerical range near it. Solving the root with full precision gives about 45.35 seconds."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the rotating celestial coordinates of the northbound observer and solve crossing conditions on the sphere. For the final intercept, find when a ground-based great-circle distance first equals the maximum travel distance.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "f_local_angle_approximation",
+        "h_first_transit_unreachable"
+      ],
+      "independent_reference": {
+        "initial_separation_degrees": 17.9638601,
+        "stationary_minimum_degrees": 10,
+        "north_south_crossing_zenith_distance_degrees": 6.25,
+        "east_west_crossing_rotation_degrees": 46.9653,
+        "east_west_crossing_zenith_distance_degrees": 31.423705,
+        "local_beta_approx_degrees": 14.03624,
+        "northward_best_rotation_degrees": 16.4935855,
+        "northward_best_zenith_distance_degrees": 6.0604897,
+        "intercept_rotation_degrees": 300.1889478,
+        "intercept_seconds_after_20_hours": 45.34746
+      },
+      "manual_grading_note": "The issuer treats the equatorial longitude-rate bound as global. Up to rotation angle 40 degrees the observer remains within 10 degrees latitude, giving a sufficiently strong corrected bound using the largest local secant of latitude.",
+      "result": "usaaao-2023-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

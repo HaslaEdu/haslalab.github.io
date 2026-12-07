@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "rmph",
+      "year": 2014,
+      "paper_part": "E1",
+      "part": "E1",
+      "number": 1,
+      "locator": "experiment/E1",
+      "id": "q_b6647a4b6f20556e256559c1eb27b5477278f13d98c63ab104d0621a70064b26",
+      "source_id": "src_266c59aadf7eb5bca97a3e82d5f34e72d3ecc63240243893cd967b968ccb196a",
+      "title": "Determination of length, mass and density using a chronometer",
+      "filename": "RMPh_2014_E1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2014_E1_EN.pdf",
+      "sha256": "063ebadc5301b50555a6e913fb0622b64488619f07ffcd9b9d49432310026fdf",
+      "pages": 16,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2014_E1_web.html",
+      "grading_status": "use_first_nonzero_height_and_separate_ideal_and_real_water",
+      "grading_note": "Retain the leading quadratic rise in 1.c even though the English prompt says to set the squared small angle to zero. The ideal water adds weight without changing the torsional inertia of the can. Real viscosity can change measured periods, so a final error discussion may identify deviations from this ideal model.",
+      "maximum_points": 10,
+      "official_subpart_points": {
+        "1.a": 0.2,
+        "1.b": 0.6,
+        "1.c": 0.4,
+        "1.d": 0.6,
+        "1.e": 0.4,
+        "1.f": 0.8,
+        "1.g": 0.6,
+        "1.h": 0.4,
+        "2.a": 0.8,
+        "2.b": 0.2,
+        "2.c": 0.2,
+        "2.d": 1.8,
+        "3.a": 1.8,
+        "3.b": 0.5,
+        "3.c": 0.2,
+        "3.d": 0.2,
+        "3.e": 0.3
+      },
+      "official_solution": "releases/download/pdf-rmph/RMPh_2014_S1.pdf",
+      "official_solution_sha256": "1327d8e2de6e8e41695b62a02f98ce20e26e143ca93de974732fec0e1d960109",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "key_review": "stored_official_solution_read",
+      "answer_sheet_pages": [
+        4,
+        16
+      ],
+      "result": "rmph-experimental-2014-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "competition": "rmph",
+      "year": 2014,
+      "paper_part": "E2",
+      "part": "E2",
+      "number": 2,
+      "locator": "experiment/E2",
+      "id": "q_821ab536e9dfe00ce9d8b8f0d7aa444b1f2996fd5148b7843c303b67ff1f4c82",
+      "source_id": "src_6dda27e23d23f815fc84a4f11a4bfd0fb3fcbb2918b086ca9a98445d214394a0",
+      "title": "Electrical Black Box",
+      "filename": "RMPh_2014_E2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2014_E2_EN.pdf",
+      "sha256": "095f0a3339907cee924c23b0dee3b614bd0dfcdff5f302427739c8d36ee546c6",
+      "pages": 10,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2014_E2_web.html",
+      "grading_status": "use_second_graph_in_1d_and_accept_consistent_sign_conventions",
+      "grading_note": "Part 1.d refers to 1.a in English, but the sequence and official key use the second table and graph from 1.c. Infer the branch conductances from the slopes, use the specified source to fix the offset ambiguity, and require internally consistent source and terminal polarities.",
+      "maximum_points": 10,
+      "official_subpart_points": {
+        "1.a": 0.7,
+        "1.b": 0.3,
+        "1.c": 0.7,
+        "1.d": 0.3,
+        "1.e": 0.7,
+        "1.f": 0.3,
+        "2.a": 4.6,
+        "2.b": 0.4,
+        "3.a": 2
+      },
+      "official_solution": "releases/download/pdf-rmph/RMPh_2014_S2.pdf",
+      "official_solution_sha256": "b75ee46483311894db8591ee5fb879c07ffcb5a74e041d2d33138c86f8655eea",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "key_review": "stored_official_solution_read",
+      "answer_sheet_pages": [
+        3,
+        10
+      ],
+      "result": "rmph-experimental-2014-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

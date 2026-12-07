@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_bfbf487a53e0fc321a14620c1af44c8c8cf748c465c4181cd0d3844d8faeb1a4",
+      "source_id": "src_a98e74371a7a3decfef8b0d79d2c55cd37b2ab0912803ed4d954b73e7259f51e",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2019,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Receiver sensitivity",
+      "filename": "EuPhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf",
+      "sha256": "46cc62193518996e3a3841be06e97f156ed13f8c5baca0eaf08561e57fd60bcb",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 1,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf#page=1",
+      "official_solution": "pdfx/EuPhO_2019_S.pdf",
+      "official_solution_sha256": "9235904ab37f4c6b3c93ad7f8462645fd249179e4b4fcba45f7452ca988e859a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_page_url": "https://haslalab.org/pdfx/EuPhO_2019_S.pdf#page=1",
+      "grading_status": "measure_floor_and_convert_dbm_to_power",
+      "grading_note": "The short independent task uses the apparatus photographs and the specified averaging interval. The lowest stable readout is instrument sensitivity after suppressing stronger stray signals. Convert the logarithmic reading to milliwatts.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        1
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20
+      },
+      "result": "eupho-experiment-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_28aea9323a226ae04e6c2972043fbef105cb89992f38cf817d085f002ffead45",
+      "source_id": "src_a98e74371a7a3decfef8b0d79d2c55cd37b2ab0912803ed4d954b73e7259f51e",
+      "locator": "experiment/E2",
+      "competition": "eupho",
+      "year": 2019,
+      "part": "E2",
+      "paper_part": "E1",
+      "title": "Radio wavelength in water",
+      "filename": "EuPhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf",
+      "sha256": "46cc62193518996e3a3841be06e97f156ed13f8c5baca0eaf08561e57fd60bcb",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "maximum_points": 6,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf#page=1",
+      "official_solution": "pdfx/EuPhO_2019_S.pdf",
+      "official_solution_sha256": "9235904ab37f4c6b3c93ad7f8462645fd249179e4b4fcba45f7452ca988e859a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_page_url": "https://haslalab.org/pdfx/EuPhO_2019_S.pdf#page=1",
+      "grading_status": "read_half_wavelength_from_spacing_of_minima",
+      "grading_note": "Read the source and receiver reference points from the apparatus figures. Vary the known depth and use the interference-minimum spacing. The official worked solution uses depths and an equivalent volume-based approach.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        6
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20
+      },
+      "result": "eupho-experiment-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_d728921f519c52021043669f90b351483ae5c1035073374aa695cd75e2461dea",
+      "source_id": "src_a98e74371a7a3decfef8b0d79d2c55cd37b2ab0912803ed4d954b73e7259f51e",
+      "locator": "experiment/E3",
+      "competition": "eupho",
+      "year": 2019,
+      "part": "E3",
+      "paper_part": "E1",
+      "title": "Radio wave attenuation in water",
+      "filename": "EuPhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf",
+      "sha256": "46cc62193518996e3a3841be06e97f156ed13f8c5baca0eaf08561e57fd60bcb",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 3,
+      "answer_type": "experimental_written",
+      "maximum_points": 3,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf#page=1",
+      "official_solution": "pdfx/EuPhO_2019_S.pdf",
+      "official_solution_sha256": "9235904ab37f4c6b3c93ad7f8462645fd249179e4b4fcba45f7452ca988e859a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "official_solution_page_url": "https://haslalab.org/pdfx/EuPhO_2019_S.pdf#page=2",
+      "grading_status": "distinguish_field_and_power_decay",
+      "grading_note": "The measurement is logarithmic power, while the attenuation in the statement is an electric field coefficient. Choose the fitted region away from end effects and the noise floor, and apply the stated waveguide correction.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        2,
+        2
+      ],
+      "official_section_maximum_points": [
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20
+      },
+      "result": "eupho-experiment-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_007ac6b1095ac4c848b77b103f163d145e9ceb715530811559ad05f0dae10082",
+      "source_id": "src_a98e74371a7a3decfef8b0d79d2c55cd37b2ab0912803ed4d954b73e7259f51e",
+      "locator": "experiment/E4",
+      "competition": "eupho",
+      "year": 2019,
+      "part": "E4",
+      "paper_part": "E1",
+      "title": "Decaying modes in air-filled waveguides",
+      "filename": "EuPhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf",
+      "sha256": "46cc62193518996e3a3841be06e97f156ed13f8c5baca0eaf08561e57fd60bcb",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 4,
+      "answer_type": "experimental_written",
+      "maximum_points": 7,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf#page=1",
+      "official_solution": "pdfx/EuPhO_2019_S.pdf",
+      "official_solution_sha256": "9235904ab37f4c6b3c93ad7f8462645fd249179e4b4fcba45f7452ca988e859a",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "official_solution_page_url": "https://haslalab.org/pdfx/EuPhO_2019_S.pdf#page=2",
+      "grading_status": "fit_cutoff_and_cross_section_scale",
+      "grading_note": "Fit decay for the specified tube, then compare decay constants over tube diameters. The shared official marking maxima are 2 for part 4a and 5 for 4b, with separate fits and checks of the proposed relation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        2,
+        3
+      ],
+      "official_section_maximum_points": [
+        2,
+        5
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20
+      },
+      "result": "eupho-experiment-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_00a300af2a01a4e46c770beb70d45bf7ff80eccbcbc9543024d92854283f336a",
+      "source_id": "src_a98e74371a7a3decfef8b0d79d2c55cd37b2ab0912803ed4d954b73e7259f51e",
+      "locator": "experiment/E5",
+      "competition": "eupho",
+      "year": 2019,
+      "part": "E5",
+      "paper_part": "E1",
+      "title": "Wavelength in air and refractive index",
+      "filename": "EuPhO_2019_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf",
+      "sha256": "46cc62193518996e3a3841be06e97f156ed13f8c5baca0eaf08561e57fd60bcb",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 5,
+      "answer_type": "experimental_written",
+      "maximum_points": 3,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2019_E_EN.pdf#page=1",
+      "official_solution": "pdfx/EuPhO_2019_S.pdf",
+      "official_solution_sha256": "9235904ab37f4c6b3c93ad7f8462645fd249179e4b4fcba45f7452ca988e859a",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "official_solution_page_url": "https://haslalab.org/pdfx/EuPhO_2019_S.pdf#page=3",
+      "grading_status": "retain_air_wavelength_alternatives_and_water_dependency",
+      "grading_note": "The air wavelength follows from the fitted waveguide relation or direct interference. The final refractive index additionally uses the water wavelength. The experiment booklet gives the 3-point maximum.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        3,
+        3
+      ],
+      "official_section_maximum_points": [
+        3
+      ],
+      "depends_on_experiment_task_for_refractive_index": "E2",
+      "overall_experiment_marking": {
+        "maximum_points": 20
+      },
+      "result": "eupho-experiment-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-06 06:44:00 UTC",
+  "publisher": "College Board",
+  "permission_source": "https://privacy.collegeboard.org/copyright-trademark/request-instructions",
+  "acquisition": "link-only",
+  "total_papers": 12,
+  "total_questions": 40,
+  "total_match_confirmed_public_mirrors": 12,
+  "local_pdf_count": 0,
+  "local_render_count": 0,
+  "figure_text_evidence_count": 38,
+  "validation": "Each alternate was opened as a PDF and matched the publisher document's year, subject, edition, page count and extracted line count. Two sampled extraction windows per file match all shared normalized text and physical page annotations. PDF byte identity and actual artwork remain unverified.",
+  "papers": [
+    {
+      "scope": "mechanics",
+      "exam_year": 2026,
+      "edition": "frq",
+      "form_set": null,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-c-mech.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-c-mech.pdf",
+      "mirror_provider": "Jjangji Science",
+      "mirror_pdf": "https://www.jjangji.com/assets/notes/ap26-frq-physics-c-mech.pdf",
+      "pdf_page_count": 12,
+      "search_extracted_line_count": 226,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 60,
+          "shared_line_count": 80,
+          "matched_text_and_page_lines": 80,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 198,
+          "shared_line_count": 56,
+          "matched_text_and_page_lines": 56,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "mechanics",
+      "exam_year": 2025,
+      "edition": "frq",
+      "form_set": null,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-c-mech.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-c-mech.pdf",
+      "mirror_provider": "Jjangji Science",
+      "mirror_pdf": "https://www.jjangji.com/assets/notes/ap25-frq-physics-c-mech.pdf",
+      "pdf_page_count": 13,
+      "search_extracted_line_count": 199,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 60,
+          "shared_line_count": 72,
+          "matched_text_and_page_lines": 72,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 171,
+          "shared_line_count": 50,
+          "matched_text_and_page_lines": 50,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "mechanics",
+      "exam_year": 2024,
+      "edition": "frq-set-1",
+      "form_set": 1,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-1.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-1.pdf",
+      "mirror_provider": "Save My Exams",
+      "mirror_pdf": "https://cdn.savemyexams.com/uploads/2026/02/53844-ap24-frq-physics-c-mech-set-1.pdf",
+      "pdf_page_count": 16,
+      "search_extracted_line_count": 545,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 400,
+          "shared_line_count": 74,
+          "matched_text_and_page_lines": 74,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 517,
+          "shared_line_count": 52,
+          "matched_text_and_page_lines": 52,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "mechanics",
+      "exam_year": 2024,
+      "edition": "frq-set-2",
+      "form_set": 2,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-mech-set-2.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-mech-set-2.pdf",
+      "mirror_provider": "Save My Exams",
+      "mirror_pdf": "https://cdn.savemyexams.com/uploads/2026/02/24984-ap24-frq-physics-c-mech-set-2.pdf",
+      "pdf_page_count": 16,
+      "search_extracted_line_count": 524,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 400,
+          "shared_line_count": 74,
+          "matched_text_and_page_lines": 74,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 496,
+          "shared_line_count": 48,
+          "matched_text_and_page_lines": 48,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "mechanics",
+      "exam_year": 2023,
+      "edition": "frq-set-1",
+      "form_set": 1,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-1.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-1.pdf",
+      "mirror_provider": "TutorChase",
+      "mirror_pdf": "https://cdn.sanity.io/files/uxeri8el/production/e785c77aa7759cd3762689e0725d7829a4584d38.pdf",
+      "pdf_page_count": 17,
+      "search_extracted_line_count": 581,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 405,
+          "shared_line_count": 127,
+          "matched_text_and_page_lines": 127,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 549,
+          "shared_line_count": 50,
+          "matched_text_and_page_lines": 50,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "mechanics",
+      "exam_year": 2023,
+      "edition": "frq-set-2",
+      "form_set": 2,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-2.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-2.pdf",
+      "mirror_provider": "TutorChase",
+      "mirror_pdf": "https://cdn.sanity.io/files/uxeri8el/production/1e53e0e672d406de535b7a658de94ebd84d3d926.pdf",
+      "pdf_page_count": 16,
+      "search_extracted_line_count": 555,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 405,
+          "shared_line_count": 150,
+          "matched_text_and_page_lines": 150,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 523,
+          "shared_line_count": 43,
+          "matched_text_and_page_lines": 43,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "electricity-and-magnetism",
+      "exam_year": 2026,
+      "edition": "frq",
+      "form_set": null,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-physics-c-em.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap26-sg-physics-c-em.pdf",
+      "mirror_provider": "Jjangji Science",
+      "mirror_pdf": "https://www.jjangji.com/assets/notes/ap26-frq-physics-c-em.pdf",
+      "pdf_page_count": 12,
+      "search_extracted_line_count": 202,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 60,
+          "shared_line_count": 74,
+          "matched_text_and_page_lines": 74,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 174,
+          "shared_line_count": 65,
+          "matched_text_and_page_lines": 65,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "electricity-and-magnetism",
+      "exam_year": 2025,
+      "edition": "frq",
+      "form_set": null,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-physics-c-em.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap25-sg-physics-c-em.pdf",
+      "mirror_provider": "Jjangji Science",
+      "mirror_pdf": "https://www.jjangji.com/assets/notes/ap25-frq-physics-c-em.pdf",
+      "pdf_page_count": 10,
+      "search_extracted_line_count": 161,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 60,
+          "shared_line_count": 67,
+          "matched_text_and_page_lines": 67,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 133,
+          "shared_line_count": 59,
+          "matched_text_and_page_lines": 59,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "electricity-and-magnetism",
+      "exam_year": 2024,
+      "edition": "frq-set-1",
+      "form_set": 1,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-1.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-1.pdf",
+      "mirror_provider": "Save My Exams",
+      "mirror_pdf": "https://cdn.savemyexams.com/uploads/2026/02/22211-ap24-frq-physics-c-em-set-1.pdf",
+      "pdf_page_count": 18,
+      "search_extracted_line_count": 560,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 400,
+          "shared_line_count": 81,
+          "matched_text_and_page_lines": 81,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 532,
+          "shared_line_count": 53,
+          "matched_text_and_page_lines": 53,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "electricity-and-magnetism",
+      "exam_year": 2024,
+      "edition": "frq-set-2",
+      "form_set": 2,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-2.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-2.pdf",
+      "mirror_provider": "Save My Exams",
+      "mirror_pdf": "https://cdn.savemyexams.com/uploads/2026/02/50046-ap24-frq-physics-c-em-set-2.pdf",
+      "pdf_page_count": 18,
+      "search_extracted_line_count": 560,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 400,
+          "shared_line_count": 84,
+          "matched_text_and_page_lines": 84,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 532,
+          "shared_line_count": 51,
+          "matched_text_and_page_lines": 51,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "electricity-and-magnetism",
+      "exam_year": 2023,
+      "edition": "frq-set-1",
+      "form_set": 1,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-em-set-1.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-em-set-1.pdf",
+      "mirror_provider": "TutorChase",
+      "mirror_pdf": "https://tutorchase-production.s3.eu-west-2.amazonaws.com/0e622d10-d5e2-42bb-bb01-13763366c1e2-AP%20Physics%20C%20-%20Electricity%20and%20Magnetism%202023%20Free%20Response%20Questions.pdf",
+      "pdf_page_count": 16,
+      "search_extracted_line_count": 542,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 405,
+          "shared_line_count": 75,
+          "matched_text_and_page_lines": 75,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 510,
+          "shared_line_count": 57,
+          "matched_text_and_page_lines": 57,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    },
+    {
+      "scope": "electricity-and-magnetism",
+      "exam_year": 2023,
+      "edition": "frq-set-2",
+      "form_set": 2,
+      "source_publisher": "College Board",
+      "official_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-em-set-2.pdf",
+      "official_scoring_pdf": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-em-set-2.pdf",
+      "mirror_provider": "TutorChase",
+      "mirror_pdf": "https://tutorchase-production.s3.eu-west-2.amazonaws.com/1a194d7c-48b8-4bbf-bba9-dda7024517d6-AP%20Physics%20C%20-%20Electricity%20and%20Magnetism%202023%20Free%20Response%20Questions.pdf",
+      "pdf_page_count": 16,
+      "search_extracted_line_count": 567,
+      "comparison_status": "consistent_in_sampled_text_and_physical_pages",
+      "comparison_samples": [
+        {
+          "sample_center_line": 405,
+          "shared_line_count": 146,
+          "matched_text_and_page_lines": 146,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        },
+        {
+          "sample_center_line": 535,
+          "shared_line_count": 47,
+          "matched_text_and_page_lines": 47,
+          "physical_pdf_page_count_matches": true,
+          "extracted_pdf_text_line_count_matches": true,
+          "source_order_confirmed": true
+        }
+      ],
+      "official_bytes_sha256": null,
+      "mirror_bytes_sha256": null,
+      "verified_local_path": null
+    }
+  ],
+  "workspace_network": {
+    "normal_shell": "Proxy bridge connection failed before request.",
+    "network_enabled_shell": "CONNECT denied by Cloud proxy with HTTP 403 on official and tested alternate hosts.",
+    "tested_hosts": [
+      "apcentral.collegeboard.org",
+      "www.jjangji.com",
+      "files.cognitoedu.org",
+      "cdn.savemyexams.com",
+      "jaymathy.weebly.com",
+      "cdn.sanity.io",
+      "tutorchase-production.s3.eu-west-2.amazonaws.com"
+    ],
+    "local_inventory": "The AP source scratch PDF directory and searched workspace/shared paths contain no matching question PDF.",
+    "connected_drive": "A metadata search by all four exact official filename prefixes returned no files. A subject keyword search returned no matching AP Physics PDF by title.",
+    "public_github_trees_checked": [
+      "BASIS-Peoria/BASIS-Library",
+      "briefcasebrain/physics-c-evals-gemma",
+      "5cisummai/examfig",
+      "MikeWang99/pocket-cosmos",
+      "AnvithPothula/apex-scholar",
+      "SirhanMacx/mr-macs-review-arcade"
+    ],
+    "github_result": "None of these trees contained an in-scope original AP Physics C paper or cited original image asset. The school library links College Board.",
+    "screenshot_interface": "The public search PDF screenshot response supplied a text-only ImageDisplayed marker without transferable image content."
+  }
+}

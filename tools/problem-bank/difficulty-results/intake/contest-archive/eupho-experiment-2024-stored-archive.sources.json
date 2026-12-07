@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_96b06f63dbe8361dd8e56a547a28a4eacd9d960ac4cd326ad84a0989e3eaf648",
+      "source_id": "src_e9d120c7b979f957e7a3ee03477014aed1a599a6d4789112c725024e4a81d891",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2024,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Physics of piezoelectricity",
+      "filename": "EuPhO_2024_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2024_E_EN.pdf",
+      "sha256": "b3930607da4bf274e33111db4e6cce9d55d07701e2d117a81be127ebef59a6ba",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 20.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2024_E_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2024_S.pdf",
+      "official_solution_sha256": "8a7cdc0a4605ffd435d201be78642b8bfe6ebc29e323c559da7203a66e5a2300",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2024_S.pdf#page=1",
+      "grading_status": "apply_coupled_piezoelectric_rubric",
+      "grading_note": "The five tasks form one experiment that reuses the voltage-force characterization and collision apparatus. The official grading instructions award no separate points for uncertainty estimates. Use the stated multimeter range and internal resistance.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        8,
+        10
+      ],
+      "official_section_maximum_points": [
+        2,
+        10,
+        1,
+        4.5,
+        2.5
+      ],
+      "result": "eupho-experiment-2024-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

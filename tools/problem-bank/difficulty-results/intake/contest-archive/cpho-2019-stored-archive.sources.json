@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_1afb81eb2d601efae8dc81b1f4803e9ebc179ce37cbc10bd5167e052daea08d1",
+      "source_id": "src_17173909d595537ffa3dd8c3518dcfe0d7fd27b2cabcf5c2bdcdde02ca830be6",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2019,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Pure rolling and contact reactions of a wheel with an off-center mass",
+      "answer_type": "written",
+      "language": "ZH",
+      "filename": "CPhO_2019_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2019_T_ZH.pdf",
+      "sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "pages": 27,
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 40,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2019_TS.pdf",
+      "official_solution_sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Chinese problem diagrams and worked answers compared in the archived combined edition.",
+      "paper_contains_answers": true,
+      "prompt_end_marker": "参考解答：",
+      "grading_status": "use_actual_center_of_mass_and_moving_contact",
+      "grading_note": "The key distinguishes the geometric wheel center from its center of mass. Contact forces at the second orientation depend on the speed as well as angular acceleration.",
+      "maximum_points_source": "https://app.gaokaozhitongche.com/newsfeatured/h/8mnzgJmd",
+      "subpart_marks_status": "unpublished_in_archived_organizer_reference",
+      "source_edition": "Combined archived Chinese paper and worked answers with a September date on its heading.",
+      "result": "cpho-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_68153c791c56221820ab89749869547cfa5fe5c5e64f4d05cfd34110928d050c",
+      "source_id": "src_17173909d595537ffa3dd8c3518dcfe0d7fd27b2cabcf5c2bdcdde02ca830be6",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2019,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Lossy semicylindrical dielectrics and two relaxation voltages",
+      "answer_type": "written",
+      "language": "ZH",
+      "filename": "CPhO_2019_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2019_T_ZH.pdf",
+      "sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "pages": 27,
+      "page_range": [
+        4,
+        4
+      ],
+      "maximum_points": 40,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2019_TS.pdf",
+      "official_solution_sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "official_solution_review": "Chinese problem diagrams and worked answers compared in the archived combined edition.",
+      "paper_contains_answers": true,
+      "prompt_end_marker": "参考解答：",
+      "grading_status": "use_signed_interface_charge_and_two_time_constants",
+      "grading_note": "Separate the steady conduction boundary condition from the subsequent independent relaxation of the dielectric regions in the open external circuit.",
+      "maximum_points_source": "https://app.gaokaozhitongche.com/newsfeatured/h/8mnzgJmd",
+      "subpart_marks_status": "unpublished_in_archived_organizer_reference",
+      "source_edition": "Combined archived Chinese paper and worked answers with a September date on its heading.",
+      "result": "cpho-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_819f5a6f229ac733aa3878e9cf58a58f157f0aea55b0471911818395be51b997",
+      "source_id": "src_17173909d595537ffa3dd8c3518dcfe0d7fd27b2cabcf5c2bdcdde02ca830be6",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2019,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Gravity anomaly and a superconducting gravimeter readout",
+      "answer_type": "written",
+      "language": "ZH",
+      "filename": "CPhO_2019_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2019_T_ZH.pdf",
+      "sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "pages": 27,
+      "page_range": [
+        7,
+        7
+      ],
+      "maximum_points": 40,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2019_TS.pdf",
+      "official_solution_sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_solution_review": "Chinese problem diagrams and worked answers compared in the archived combined edition.",
+      "paper_contains_answers": true,
+      "prompt_end_marker": "参考解答：",
+      "grading_status": "subtract_displaced_rock_and_restore_bridge_balance",
+      "grading_note": "The anomaly is relative to displaced mean-density Earth matter. The bridge returns the ring to its reference position after the electric force is adjusted.",
+      "maximum_points_source": "https://app.gaokaozhitongche.com/newsfeatured/h/8mnzgJmd",
+      "subpart_marks_status": "unpublished_in_archived_organizer_reference",
+      "source_edition": "Combined archived Chinese paper and worked answers with a September date on its heading.",
+      "result": "cpho-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b658a0422caefb37a88b5a3d54b5fdc0735811804f66e3f290bd42f21c837205",
+      "source_id": "src_17173909d595537ffa3dd8c3518dcfe0d7fd27b2cabcf5c2bdcdde02ca830be6",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2019,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Turbocharger compression and intercooling of an ideal gas",
+      "answer_type": "written",
+      "language": "ZH",
+      "filename": "CPhO_2019_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2019_T_ZH.pdf",
+      "sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "pages": 27,
+      "page_range": [
+        11,
+        11
+      ],
+      "maximum_points": 40,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2019_TS.pdf",
+      "official_solution_sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "official_solution_review": "Chinese problem diagrams and worked answers compared in the archived combined edition.",
+      "paper_contains_answers": true,
+      "prompt_end_marker": "参考解答：",
+      "grading_status": "distinguish_compressor_flow_work_from_closed_gas_work",
+      "grading_note": "The key presents the two work conventions separately when discussing a gas parcel and a steady-flow compressor. The assumed adiabatic compression step is internally reversible.",
+      "maximum_points_source": "https://app.gaokaozhitongche.com/newsfeatured/h/8mnzgJmd",
+      "subpart_marks_status": "unpublished_in_archived_organizer_reference",
+      "source_edition": "Combined archived Chinese paper and worked answers with a September date on its heading.",
+      "result": "cpho-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_cd01dd109903422af6d00bce0bc87e4a0ec3f6365023a4c6e278e9cac1c9a1e0",
+      "source_id": "src_17173909d595537ffa3dd8c3518dcfe0d7fd27b2cabcf5c2bdcdde02ca830be6",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2019,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Optical tweezer imaging, radiation force and particle capture statistics",
+      "answer_type": "written",
+      "language": "ZH",
+      "filename": "CPhO_2019_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2019_T_ZH.pdf",
+      "sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "pages": 27,
+      "page_range": [
+        14,
+        15
+      ],
+      "maximum_points": 40,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2019_TS.pdf",
+      "official_solution_sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "official_solution_page_range": [
+        15,
+        18
+      ],
+      "official_solution_review": "Chinese problem diagrams and worked answers compared in the archived combined edition.",
+      "paper_contains_answers": true,
+      "prompt_end_marker": "参考答案：",
+      "grading_status": "keep_stipulated_paraxial_and_capture_models",
+      "grading_note": "The key uses the specified optical geometry and fixed well depth. Distinguish a condition on kinetic energy from the mass-dependence of the speed distribution.",
+      "maximum_points_source": "https://app.gaokaozhitongche.com/newsfeatured/h/8mnzgJmd",
+      "subpart_marks_status": "unpublished_in_archived_organizer_reference",
+      "source_edition": "Combined archived Chinese paper and worked answers with a September date on its heading.",
+      "result": "cpho-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_58c50abf9f901e22fc4bbc65029f1352a7b2495c65717228adefaa1eef37f17a",
+      "source_id": "src_17173909d595537ffa3dd8c3518dcfe0d7fd27b2cabcf5c2bdcdde02ca830be6",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2019,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Solar transit parallax, stellar luminosity and solar energy balance",
+      "answer_type": "written",
+      "language": "ZH",
+      "filename": "CPhO_2019_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2019_T_ZH.pdf",
+      "sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "pages": 27,
+      "page_range": [
+        19,
+        21
+      ],
+      "maximum_points": 80,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2019_TS.pdf",
+      "official_solution_sha256": "cbe757de9ab4ef6b6c7b0828a3a873235fda8e51fb1c57050824ffb67c313cb8",
+      "official_solution_page_range": [
+        22,
+        27
+      ],
+      "official_solution_review": "Chinese problem diagrams and worked answers compared in the archived combined edition.",
+      "paper_contains_answers": true,
+      "prompt_end_marker": "参考解答：",
+      "grading_status": "record_stellar_model_assumptions_and_ingress_data",
+      "grading_note": "The transit contact times and reaction-rate plot are original figures. The energy balance and timescale are simplified stellar-model estimates with the instructed omissions.",
+      "maximum_points_source": "https://app.gaokaozhitongche.com/newsfeatured/h/8mnzgJmd",
+      "subpart_marks_status": "unpublished_in_archived_organizer_reference",
+      "source_edition": "Combined archived Chinese paper and worked answers with a September date on its heading.",
+      "result": "cpho-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

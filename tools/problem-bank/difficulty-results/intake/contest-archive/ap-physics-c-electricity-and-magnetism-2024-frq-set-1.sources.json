@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "ap-physics-c-electricity-and-magnetism-2024-frq-set-1-q1",
+      "competition": "ap-physics-c",
+      "source_id": "src_38e896ee9e6842c79736c5dd7b4f1091ee9c2864303bc5e13799cfc88e27c3d3",
+      "scope": "electricity-and-magnetism",
+      "year": 2024,
+      "paper_part": "frq-set-1",
+      "number": 1,
+      "part": "Q1",
+      "form_set": 1,
+      "locator": "frq-set-1/Q1",
+      "title": "Equipotential maps, electric flux and potential of a charged rod",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-1.pdf",
+      "page_range": [
+        5,
+        9
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-1.pdf",
+      "official_solution_page_range": [
+        2,
+        6
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        2,
+        4,
+        3,
+        6
+      ],
+      "grading_note": "Separate enclosed charge, finite equipotential differences, a local field-gradient estimate and the force direction of a positive probe. The rod-potential integral needs the correct distance from each element and yields the outside-field trend.",
+      "grading_status": "verify_equipotential_labels_and_local_gradient",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-electricity-and-magnetism-2024-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "ap-physics-c-electricity-and-magnetism-2024-frq-set-1-q2",
+      "competition": "ap-physics-c",
+      "source_id": "src_38e896ee9e6842c79736c5dd7b4f1091ee9c2864303bc5e13799cfc88e27c3d3",
+      "scope": "electricity-and-magnetism",
+      "year": 2024,
+      "paper_part": "frq-set-1",
+      "number": 2,
+      "part": "Q2",
+      "form_set": 1,
+      "locator": "frq-set-1/Q2",
+      "title": "RL inductor-voltage decay and experimental resistance",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-1.pdf",
+      "page_range": [
+        10,
+        12
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-1.pdf",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        3,
+        6,
+        3,
+        3
+      ],
+      "grading_note": "The voltmeter is across the inductor during turn-on. Use the equivalent resistance of the two parallel resistors and credit an exponential fit or an equivalent linearization. A real winding retains a steady resistive voltage.",
+      "grading_status": "distinguish_inductor_voltage_decay_from_current_growth",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-electricity-and-magnetism-2024-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "ap-physics-c-electricity-and-magnetism-2024-frq-set-1-q3",
+      "competition": "ap-physics-c",
+      "source_id": "src_38e896ee9e6842c79736c5dd7b4f1091ee9c2864303bc5e13799cfc88e27c3d3",
+      "scope": "electricity-and-magnetism",
+      "year": 2024,
+      "paper_part": "frq-set-1",
+      "number": 3,
+      "part": "Q3",
+      "form_set": 1,
+      "locator": "frq-set-1/Q3",
+      "title": "Flux and heating for loops crossing piecewise magnetic regions",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-physics-c-em-set-1.pdf",
+      "page_range": [
+        13,
+        17
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-physics-c-em-set-1.pdf",
+      "official_solution_page_range": [
+        10,
+        13
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        4,
+        7,
+        2,
+        2
+      ],
+      "grading_note": "Use overlap area and opposing fluxes in the split field. The energy comparison depends on active induction time at a common current magnitude. The scoring guide explicitly accepts reflected sketches in parts (a) and (d).",
+      "grading_status": "apply_graph_sign_tolerance_and_compare_active_induction_time",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-electricity-and-magnetism-2024-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

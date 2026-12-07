@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_0b3f7a9a574a7935aa9f79d7c7325feae38ffd35549fee550db5a4b11c227fde",
+      "source_id": "src_29c34eac64aa7f942e7a6067a9644135e0b378678196052039590572c605ffe9",
+      "locator": "theory/Q1",
+      "competition": "iao",
+      "year": 2011,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 1,
+      "problem_code": "Q1",
+      "title": "Observer latitude from two stellar altitudes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "IAO_2011_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "sha256": "dd26c9ea856260aa94ea77570ca0e1b5b6054ab0330ac2a233ca7139af863a37",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "A zenith transit sets declination equal to latitude. Convert the subsequent UT interval into sidereal hour angle and solve the altitude equation for the latitude magnitude.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "independent_reference": {
+        "absolute_latitude_degrees_ignoring_refraction": 88.3839993724
+      },
+      "manual_grading_note": "The altitude equations allow both northern and southern latitude signs unless an identified star or hemisphere is supplied. Sidereal conversion matters over an eight-hour interval.",
+      "result": "iao-2011-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_457d6f68f999365eae2d265906562f08390786bbadbb38bc36153e928d93875a",
+      "source_id": "src_29c34eac64aa7f942e7a6067a9644135e0b378678196052039590572c605ffe9",
+      "locator": "theory/Q2",
+      "competition": "iao",
+      "year": 2011,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 2,
+      "problem_code": "Q2",
+      "title": "Brightness of a planetarium without its star masks",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IAO_2011_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "sha256": "dd26c9ea856260aa94ea77570ca0e1b5b6054ab0330ac2a233ca7139af863a37",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Compare each zero-magnitude hole’s projected solid angle with the illuminated total area, then sum the equivalent flux. Convert the resulting magnitude to an illuminance using a stated calibration before deciding whether reading is feasible.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "manual_grading_note": "State whether 16 or 32 projectors and a hemisphere or full sphere are included. Screen reflectance, optical throughput and a visual illuminance calibration are not specified. A geometry-based flux ratio is the defensible core result.",
+      "result": "iao-2011-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f5b3305085e6e0c1f5118f2fdcd94f33580c17dbece66294f3b739dcf31f829a",
+      "source_id": "src_29c34eac64aa7f942e7a6067a9644135e0b378678196052039590572c605ffe9",
+      "locator": "theory/Q3",
+      "competition": "iao",
+      "year": 2011,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 3,
+      "problem_code": "Q3",
+      "title": "Duration of sunrise at the Martian north pole",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IAO_2011_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "sha256": "dd26c9ea856260aa94ea77570ca0e1b5b6054ab0330ac2a233ca7139af863a37",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "At the pole sunrise is controlled by seasonal solar-declination drift rather than the daily rotation. Divide the solar angular diameter by the near-equinox declination rate under the stated circular-orbit approximation.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "Mars obliquity and orbital period",
+        "solar angular diameter at Mars",
+        "refraction convention"
+      ],
+      "manual_grading_note": "A point Sun gives an instantaneous crossing, while a finite solar disk gives a nonzero interval. The calculation requires the supplementary planetary table.",
+      "result": "iao-2011-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_efd8e3cc50650b157f02e4ea6d049c005638b9549371a49887741a12c17089d1",
+      "source_id": "src_29c34eac64aa7f942e7a6067a9644135e0b378678196052039590572c605ffe9",
+      "locator": "theory/Q4",
+      "competition": "iao",
+      "year": 2011,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 4,
+      "problem_code": "Q4",
+      "title": "Identifying a Galilean moon from its shadow",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2011_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "sha256": "dd26c9ea856260aa94ea77570ca0e1b5b6054ab0330ac2a233ca7139af863a37",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Use the moon and shadow offsets on Jupiter and the Sun–Earth–Jupiter observing geometry to estimate orbital distance, then compare with the Galilean moon radii.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "figure_status": "referenced_photo_absent_from_registered_theory_page",
+      "missing_reference_material": [
+        "Jupiter photograph dated 2009-10-19",
+        "spatial image scale",
+        "reference planetary geometry"
+      ],
+      "manual_grading_note": "The saved one-page theory PDF has no photograph. The prompt alone does not support a numerical identification.",
+      "result": "iao-2011-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_a09938010813be23909612b809f9851c8b46347858f0f2ce9effffa667a9670f",
+      "source_id": "src_29c34eac64aa7f942e7a6067a9644135e0b378678196052039590572c605ffe9",
+      "locator": "theory/Q5",
+      "competition": "iao",
+      "year": 2011,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 5,
+      "problem_code": "Q5",
+      "title": "Solar orbits after the disappearance of Jupiter",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2011_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "sha256": "dd26c9ea856260aa94ea77570ca0e1b5b6054ab0330ac2a233ca7139af863a37",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Add each moon’s Jupiter-relative orbital velocity to Jupiter’s heliocentric velocity. Compare with solar escape speed and separately examine angular-momentum cancellation and solar intersection.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "independent_reference": {
+        "circular_coplanar_approximation": "All four Galilean moons can escape for suitable prograde configurations. Io and Europa can have sufficiently canceled heliocentric angular momentum to intersect the Sun in suitable inward configurations."
+      },
+      "required_reference_data": [
+        "Galilean orbital speeds",
+        "Jupiter orbital radius and speed",
+        "solar radius"
+      ],
+      "manual_grading_note": "Escape and solar intersection require different configurations. State the circular coplanar approximation and retain the solar radius when testing intersection.",
+      "result": "iao-2011-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1325 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_8ae6d805f407bb9cf1928bbd41247fab2058f5138e5f3a8daae730ce189d2a43",
+      "source_id": "src_43925aa50e410dacb2da0a32feeabc962aea8bf8c304397e6b52525807988b59",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Astrometric orbit about Sagittarius A*",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2014_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_Q-D1_EN.pdf",
+      "sha256": "ac96832db4c50677e38ea65b5fec98688c339547e4c894bd028b44a330056554",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Plot seventeen astrometric points at a specified scale, compare ellipse foci to the central body, and recover distances, period and dynamical mass using geometry and areal rates.",
+      "maximum_points": 50,
+      "official_section_scores": {
+        "a": 15,
+        "b": 10,
+        "c.I": 5,
+        "c.II": 5,
+        "c.III": 5,
+        "c.IV": 5,
+        "c.V": 5
+      },
+      "official_section_maximum_points": [
+        15,
+        10,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_Q-D1_S.pdf",
+      "official_solution_sha256": "57e86ab4141712c5b7fa3560a28aacfafdbdda00bc7cc37998a9c75bbd7c9bc4",
+      "official_solution_page_range": [
+        4,
+        12
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "57e86ab4141712c5b7fa3560a28aacfafdbdda00bc7cc37998a9c75bbd7c9bc4",
+      "official_marking_scheme_page_range": [
+        4,
+        12
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "Check whether the central body coincides with a focus of the fitted apparent ellipse under the given ideal model. Allow a stated finite plotting precision when interpreting an inclination near zero."
+        },
+        {
+          "section": "c.IV",
+          "kind": "accepted_alternative",
+          "pdf_page": 8,
+          "condition": "Estimate sector areas in multiple measured intervals from the central-body position and use their area rates to infer the orbital period."
+        }
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9217aefa930eb06eeb00621d70069248a54857b551150332fac50888e4e5eb39",
+      "source_id": "src_d4171f8ba61ef13fbcc4c5caa5204b8605ad4a80b648358a93ccf89cc7a2f953",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Atmospheric temperature from a descending probe’s pressure curves",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "thermodynamics",
+      "filename": "IOAA_2014_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_Q-D2_EN.pdf",
+      "sha256": "5bbede43b27ee9449ce31eeef3dd76c959a62318c267e9d461b575495c4d279f",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Use surface pressure and local graph slope to calibrate vertical speed with hydrostatic balance, then infer temperature from the local pressure gradient and plot the second atmosphere.",
+      "maximum_points": 25,
+      "official_section_scores": {
+        "a": 5,
+        "b": 10,
+        "c": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        10
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "official_solution_sha256": "b5a6bd08c7dd4f33e174070ac6e56edaf493bde8dfa3f0c3d5896f79d8186354",
+      "official_solution_page_range": [
+        4,
+        10
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "official_marking_scheme_sha256": "b5a6bd08c7dd4f33e174070ac6e56edaf493bde8dfa3f0c3d5896f79d8186354",
+      "official_marking_scheme_page_range": [
+        4,
+        10
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "pdf_page": 6,
+          "condition": "Use the near-surface pressure derivative and given temperature to infer descent speed. Report a reasonable graphical derivative tolerance."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 7,
+          "condition": "Read both the pressure and its tangent slope at the altitude mapped to the earlier time. These separately constrain the temperature."
+        },
+        {
+          "section": "c",
+          "kind": "accepted_alternative",
+          "pdf_page": 9,
+          "condition": "For the linear pressure-time curve and constant speed, density is constant and temperature is proportional to pressure. Use the prescribed exact base temperature as the normalization."
+        }
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "expected_surface_normalized_p2_temperature_kelvin": [
+        150,
+        300,
+        450,
+        600,
+        750
+      ],
+      "registered_solution_file_mismatch": "The registered Q-D2_S file discusses atmospheric optics. Matching thermodynamic solution is in Q-D3_S pages 4–10.",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b3575e3a55f548c4199bf34d6bde59ff9b12682042aab74cf0d955431b68087a",
+      "source_id": "src_2c6eb3996835f04ef1814c00921e24871ec628521e9c5da29d1e76567b008163",
+      "locator": "experiment/D3",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "D3",
+      "paper_part": "D3",
+      "problem_number": 1,
+      "problem_code": "D3",
+      "title": "The Sun and Mizar as seen from a planet in the Sirius system",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2014_Q-D3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_Q-D3_EN.pdf",
+      "sha256": "80bc7ecd1f9ef51b032e865f7f53683f8e7a36886a52880f3688ebf352953e07",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D3_EN.pdf",
+      "answer_format": "data_analysis",
+      "grading_note": "Combine photometric distance scaling with uncertain parallaxes, component flux sums and spherical geometry. The stored key treats a different object group and uses an invalid angular-separation formula.",
+      "maximum_points": 25,
+      "official_section_scores": {
+        "a": 3,
+        "b": 3,
+        "c": 4,
+        "d": 4,
+        "e": 4,
+        "f": 3,
+        "g": 4
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "official_solution_sha256": "b5a6bd08c7dd4f33e174070ac6e56edaf493bde8dfa3f0c3d5896f79d8186354",
+      "official_solution_page_range": [
+        11,
+        14
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "official_marking_scheme_sha256": "b5a6bd08c7dd4f33e174070ac6e56edaf493bde8dfa3f0c3d5896f79d8186354",
+      "official_marking_scheme_page_range": [
+        11,
+        14
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_Q-D3_S.pdf",
+      "marking_scheme_status": "alternate_dataset_key_and_nominal_caps",
+      "grading_status": "needs_review",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 11,
+          "condition": "Use the Sirius apparent magnitude stated in the original problem and scale it to ten au. The archived alternate uses a separate assumed luminosity."
+        },
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 12,
+          "condition": "The question specifies Mizar components and lines of sight, while the archived worked solution sums the seven Big Dipper stars. Give credit for the membership assumption and the components actually specified."
+        },
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "pdf_page": 12,
+          "condition": "Parallaxes constrain distances but do not alone establish gravitational membership. Use a stated convention for Alcor and propagate the quoted parallax uncertainty."
+        },
+        {
+          "section": "e",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 14,
+          "condition": "The two declinations and right-ascension difference enter a spherical dot product. The official worked expression gives a different result from the correct separation of about 109.17 degrees."
+        },
+        {
+          "section": "g",
+          "kind": "accepted_alternative",
+          "pdf_page": 14,
+          "condition": "Combine component fluxes at their specified distances before converting back to a magnitude. A separate all-line-of-sight total may include Sidus."
+        }
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "independent_reference": {
+        "separation_degrees": 109.17353,
+        "sirius_magnitude_at_ten_au": -25.10699,
+        "mizar_AB_distance_pc": 26.30887,
+        "all_listed_components_apparent_magnitude": 1.9217
+      },
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_dc255fe9de298640df0abb69c73804be9bd84bfc9d2dffaf8b9da7225f995df8",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT1",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "OUT1",
+      "title": "Identify constellations reaching the meridian two hours later",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Use the actual start time, local sidereal progression and star patterns to identify five constellations on the later meridian.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_suceava_live_sky_and_instrument_context",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_850cee8b8a1c1c5b1d381e64fc142097246341c38048168b08d190d5bdf7fedb",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT2",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "OUT2",
+      "title": "Find and classify M39 at the observing station",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Point the provided pre-aligned telescope and identify the object category from the original choices. The progress check is performed at the actual instrument.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_suceava_live_sky_and_instrument_context",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_c826c80bdbe2959c86e3c4d3f685ca4b71369399ed4f942fd7bf40ad24574c46",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT3",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "OUT3",
+      "title": "Determine Delta Cephei’s coordinates with a reference star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Calibrate the equatorial mount with the supplied Alshain coordinates, then transfer the setting-circle offsets to Delta Cephei and read both coordinates.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_suceava_live_sky_and_instrument_context",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_9aaee25be400068f09f521bc271106623aa2949984dcbb939210fc5384e3c592",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT4",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "OUT4",
+      "title": "Identify the telescope field near the Double Cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Slew to the two listed sky coordinates and identify the observed object class using the actual field and assistant verification.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_suceava_live_sky_and_instrument_context",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_1c2cdb94d2155dde931ba2d2cdd7ca78700e83c86bf6cadc7b94dd99692d17a2",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT5",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 5,
+      "problem_code": "OUT5",
+      "title": "Estimate when an equinox point crosses the meridian",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Recognize the intersection of the equatorial and ecliptic great circles, then use the current observation night and local meridian to infer the UT crossing.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_suceava_live_sky_and_instrument_context",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_1ff9b8d129664d74dd259a5eb66e2434568584445580b03b2bdf5c13af2f6788",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT6",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 6,
+      "problem_code": "OUT6",
+      "title": "Determine the Galactic latitude of Grumium",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Locate the named star and estimate angular latitude relative to the Galactic equator, or transform its equatorial coordinates if those are separately supplied.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_stem_verified_rubric_pending",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_ee81f076d48d5d258870df19d87c43c5efa7fcb429f1abc6f456761ba0f80a42",
+      "source_id": "src_32191cf98f1910b63edf044ca6721a94368f8a24d24a5618bdfa6e12605065da",
+      "locator": "experiment/OUT7",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 7,
+      "problem_code": "OUT7",
+      "title": "Determine the ecliptic latitude of Gienah",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "sha256": "ac37ab21700cd14ccb9143da7bb786d8c909db7c2daac5440d41f38d12993a5b",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Locate the named star and estimate its ecliptic latitude from the field or a coordinate transformation. Distinguish the ecliptic reference from the celestial equator.",
+      "paper_duration_minutes": 30,
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_stem_verified_rubric_pending",
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_47706af2097e9f330b99e92b0ffe99e06d93e72bfa432be2bd1eea11786c8cb1",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/P1",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Identify projected arcs and determine a date from the sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Interpret two segmented projected arcs, infer sidereal time from identified sky features and recover the approximate month from the specified universal time.",
+      "maximum_points": 20,
+      "official_section_scores": {
+        "meridian_arc": 3,
+        "equator_arc": 3,
+        "sidereal_time": 6,
+        "calendar_month": 8
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        6,
+        8
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "sidereal_time",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "Full credit at 13:30 within 15 minutes, half credit within 30 minutes."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_dome_projection_and_pointer_targets",
+      "paper_duration_minutes": 30,
+      "scored_part": "planetarium",
+      "observation_or_projection_minutes": 10,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_7e0915f06afd28e3a9f1c7f41f2834cb30f32252724f8acd09d5e481f4812faa",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/P2",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Identify three pointed Messier objects",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Use three red-pointer positions to identify each catalog object, host constellation and morphological type. The projection fixes the exact target set.",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "three_catalog_numbers": 6,
+        "three_object_types": 3,
+        "three_constellations": 6
+      },
+      "official_section_maximum_points": [
+        6,
+        3,
+        6
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "three_catalog_numbers",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "For each target score two points for identification, one for object type, and two for constellation."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_dome_projection_and_pointer_targets",
+      "paper_duration_minutes": 30,
+      "scored_part": "planetarium",
+      "observation_or_projection_minutes": 6,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_66ed4dc9ff38530318e9911d4a3a98fcf87b3f9612bbd396a2be00fb0762b049",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/P3",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Identify and classify three pointed stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Recognize three pointed stars, classify single versus double as used in the visual context, and name their constellations under timed projection.",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "three_star_names": 6,
+        "three_star_types": 3,
+        "three_constellations": 6
+      },
+      "official_section_maximum_points": [
+        6,
+        3,
+        6
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "three_star_names",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Score star name, type and constellation independently for two, one and two points per target."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_dome_projection_and_pointer_targets",
+      "paper_duration_minutes": 30,
+      "scored_part": "planetarium",
+      "observation_or_projection_minutes": 6,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_87773695d0fcfbe1334a715bf990dfe27df4515a799c7f53bcb2e385c58da8e9",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP1",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 4,
+      "problem_code": "MAP1",
+      "title": "Draw the ground horizon on a high-altitude star chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Use the map projection and zenith location to draw the zero-altitude contour for ground observers. The full student map is separate.",
+      "maximum_points": 2,
+      "official_section_scores": {
+        "ground_horizon": 2
+      },
+      "official_section_maximum_points": [
+        2
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_8acfb6410e5d621a0038ae91f3205e10d92ebfcae28235b3b6672afadac341c6",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP2",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 5,
+      "problem_code": "MAP2",
+      "title": "Draw four reference great circles on the chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Recognize coordinate-system landmarks and overlay the two equators, ecliptic and meridian according to the original projection.",
+      "maximum_points": 8,
+      "official_section_scores": {
+        "celestial_equator": 2,
+        "ecliptic": 2,
+        "galactic_equator": 2,
+        "local_meridian": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_e0da571c68561ee86a31cc16785ee0f38eeb711323184688fe46a59ad7d59a5e",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP3",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 6,
+      "problem_code": "MAP3",
+      "title": "Mark compass directions and visible planets",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Orient the star chart and place five numbered planets using the test epoch and orbital ordering. The exact target chart and time are required.",
+      "maximum_points": 9,
+      "official_section_scores": {
+        "four_cardinal_points": 2,
+        "five_planet_positions": 7
+      },
+      "official_section_maximum_points": [
+        2,
+        7
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "four_cardinal_points",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Award 0.5 of a point per cardinal point and 1.4 per planet among the five required entries."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_f6d39b61225d9a8d6e04afa16ce603fd8f25c5959e8154f0ebd4571e61c4d73a",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP4",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 7,
+      "problem_code": "MAP4",
+      "title": "Identify the four brightest stars above the horizon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Distinguish chart exposure or star-symbol size from actual visual magnitudes, and identify and order four above-horizon stars.",
+      "maximum_points": 4,
+      "official_section_scores": {
+        "four_identifications_and_order": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "four_identifications_and_order",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Each accepted star earns 0.5 points for its correct identity and 0.5 for its correct brightness rank."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_6810bc288f3ae2984bb7fc2783a674c79a981e531c3d9f25ce4dd4b23bc1e749",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP5",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 8,
+      "problem_code": "MAP5",
+      "title": "Mark fifteen constellations fully above the horizon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Draw recognizable constellation figures, apply the full-above-horizon criterion, and give each IAU abbreviation. Repeated recognition adds workload.",
+      "maximum_points": 6,
+      "official_section_scores": {
+        "fifteen_constellations": 6
+      },
+      "official_section_maximum_points": [
+        6
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "fifteen_constellations",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "The documented cap is 0.4 points per constellation, up to fifteen."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_29e798b6383ca33d6613107269802bc2b9d91bd31abd41ca39733ef64a903bfc",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP6",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 9,
+      "problem_code": "MAP6",
+      "title": "Place Messier and named stellar targets on the chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Position three Messier objects and two Bayer-designated stars by matching the visible field to recognizable star patterns.",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "five_target_positions": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "five_target_positions",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Award one point per required target location."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_f897f3f478c914e4520b7577b87b2f1a6b703928fc494da98d4f274c7e66967d",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP7",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 10,
+      "problem_code": "MAP7",
+      "title": "Estimate the chart’s local sidereal time",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Recover the right ascension on the map’s local meridian or use known culmination geometry. The chart anchors the accepted time.",
+      "maximum_points": 10,
+      "official_section_scores": {
+        "local_sidereal_time": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "local_sidereal_time",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Award ten within 15 minutes of 18:00, half within 30 minutes."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_6733967b4dafd9c07393c763e32e2959a280ace8610bf0f46d4d111d39741c56",
+      "source_id": "src_eb7341fb8d0c52eeefc06c31cef824585c64757162a18baf71457aca1e07b1d9",
+      "locator": "experiment/MAP8",
+      "competition": "ioaa",
+      "year": 2014,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 11,
+      "problem_code": "MAP8",
+      "title": "Estimate Altair’s equatorial coordinates from the chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2014_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "sha256": "96c1a9b9ee6db25a40e84d2710fad8c35d741847b8ac3ee9a5ea6d89c897d39b",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "grading_note": "Identify Altair and project it onto the reconstructed equatorial coordinate curves to estimate both angular coordinates.",
+      "maximum_points": 6,
+      "official_section_scores": {
+        "right_ascension": 3,
+        "declination": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        3
+      ],
+      "paper_maximum_points": 100,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_solution_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "official_marking_scheme_sha256": "466d28e3632b9654994a98e5fabd2094e86ad6dca56bacda9b1cc958daeb99ef",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2014_O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "right_ascension",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Award three for right ascension near 20 hours within one hour, and separately three for declination near +10 degrees within five degrees."
+        }
+      ],
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "original_observation_material": "original_full_height_student_sky_map",
+      "paper_duration_minutes": 30,
+      "scored_part": "chart",
+      "instructions_example_not_student_chart_pdf_page": 4,
+      "result": "ioaa-2014-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

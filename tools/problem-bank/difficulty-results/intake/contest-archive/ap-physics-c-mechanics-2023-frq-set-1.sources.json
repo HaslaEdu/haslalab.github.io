@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "ap-physics-c-mechanics-2023-frq-set-1-q1",
+      "competition": "ap-physics-c",
+      "source_id": "src_b44d71f05e888ad84c6f307cdca67142ce5d404df3123c36abf383fe4a51b875",
+      "scope": "mechanics",
+      "year": 2023,
+      "paper_part": "frq-set-1",
+      "number": 1,
+      "part": "Q1",
+      "form_set": 1,
+      "locator": "frq-set-1/Q1",
+      "title": "Linear and nonlinear springs with a sticking collision",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-1.pdf",
+      "page_range": [
+        5,
+        9
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-1.pdf",
+      "official_solution_page_range": [
+        2,
+        6
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        2,
+        6,
+        5,
+        2
+      ],
+      "grading_note": "Use force ordinates for the initial force arrows and force integrals for launch work and height. Preserve the sign if describing work during compression. In the collision stage use momentum before applying energy to subsequent spring compression.",
+      "grading_status": "separate_force_ordinate_from_work_area",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2023-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics-2023-frq-set-1-q2",
+      "competition": "ap-physics-c",
+      "source_id": "src_b44d71f05e888ad84c6f307cdca67142ce5d404df3123c36abf383fe4a51b875",
+      "scope": "mechanics",
+      "year": 2023,
+      "paper_part": "frq-set-1",
+      "number": 2,
+      "part": "Q2",
+      "form_set": 1,
+      "locator": "frq-set-1/Q2",
+      "title": "Torsional pendulum graph, disk mass and radial density",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-1.pdf",
+      "page_range": [
+        10,
+        13
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-1.pdf",
+      "official_solution_page_range": [
+        7,
+        11
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        2,
+        2,
+        6,
+        5
+      ],
+      "grading_note": "The mass comes from a linear plot of period against the square root of the disk count. The keyed nonuniform-disk comparison assumes the same total disk mass and radius. A density proportional to radius alone does not establish larger inertia when the total mass also changes.",
+      "grading_status": "specify_equal_mass_for_density_comparison",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2023-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen",
+        "unclear"
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics-2023-frq-set-1-q3",
+      "competition": "ap-physics-c",
+      "source_id": "src_b44d71f05e888ad84c6f307cdca67142ce5d404df3123c36abf383fe4a51b875",
+      "scope": "mechanics",
+      "year": 2023,
+      "paper_part": "frq-set-1",
+      "number": 3,
+      "part": "Q3",
+      "form_set": 1,
+      "locator": "frq-set-1/Q3",
+      "title": "Pivoted rod impact, sliding friction and onset of rolling",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-1.pdf",
+      "page_range": [
+        14,
+        16
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-1.pdf",
+      "official_solution_page_range": [
+        12,
+        18
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        6,
+        3
+      ],
+      "grading_note": "Use energy before impact and angular momentum about the pivot during impact. Friction drives rotation and reduces translational speed after the surface change. Set the rolling condition at the transition, with friction applied at the contact point.",
+      "grading_status": "separate_impact_and_slide_to_roll_stages",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2023-frq-set-1.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

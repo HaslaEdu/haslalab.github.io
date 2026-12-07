@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c17d3cd188c5de2cf533092d7d6e7771e0ae4841b12ad1a48f5f82b3f65be5ad",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q1",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "title": "Equilibrium and angular oscillations of a rod-spring system",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "grading_note": "The anchor is one rod length horizontally from the pivot. Write the zero-rest-length spring energy in terms of the angle, then use the curvature of the combined gravitational and elastic energy divided by the point-mass inertia.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4a9b9d732e85f14242f86380382909963921176759bd88d3865851f81f83963d",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q2",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "title": "Static friction and torque as a ruler tips on a cylinder",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "grading_note": "The vertical net contact force fixes the friction ratio at the threshold. Converting the cylinder arc length to an offset along the ruler requires quasistatic displacement without slipping from the first panel.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "grading_status": "specify_no_slip_displacement_for_force",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5af4f2cc9149324728bf93a9b7648c1a6f9cf4db95d9bc397fefdd7353264c89",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q3",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "title": "Reflection from a circular mirror through a slit",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "grading_note": "Use the normal at the incidence point to trace the reflected ray to the screen. At the upper admissible starting ordinate the intersection tends to the right slit edge. Solve the physical root near half the radius, checking that the reflected ray reaches the opening.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3c803cee77b49239c07906bec2e4730882de5ff2a141d6833fa5bf28c206586a",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q4",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "title": "Heater power optimum with a parallel load circuit",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "grading_note": "The fixed network has open-circuit output equal to half the source voltage and equivalent resistance equal to half the fixed resistance. Use the stationary power condition for the variable element before imposing the requested heating rate.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_cbf3410923b182f67c087dd68162bb3e57c8122c33b585b9974f85ce54caf2f0",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q5",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "title": "Slip and spin after a rolling ring or disk rebounds",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "grading_note": "The smooth wall reverses translation and preserves the original spin. Friction then changes both until contact slip vanishes. Compare the two moments of inertia and the resulting different final center velocities.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a209925bb363db96a45af3b323491d2c070ccfbfb0b5267409c140efab96f99c",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q6",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "title": "Inductive impulse and quantized angular momentum on a circular orbit",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "grading_note": "With the orbit radius held fixed, use Faraday circulation and integrate the tangential acceleration over the field ramp. Set its angular impulse magnitude equal to one quantum step in the second part.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_afca419a928bded4bb5a09f594b6a9cb00e4c4ec352e8a26b240bec4430cc914",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q7",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q7",
+      "paper_part": "T",
+      "number": 7,
+      "title": "Effusion balance across two temperatures",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "grading_note": "Balance the opposing number fluxes using mean thermal speed proportional to the square root of temperature, then convert densities to pressures. This is a stationary particle balance with separately maintained temperatures.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9dbae402f7ef417368fdd349792c9bd4dc439c89260a9e61b24ebe94a51e1240",
+      "source_id": "src_411fa2936252aaddafb8e3d7ea911bd598dacd85f8986bb84539771435eacb78",
+      "locator": "theory/Q8",
+      "competition": "obf",
+      "year": 2017,
+      "part": "Q8",
+      "paper_part": "T",
+      "number": 8,
+      "title": "Spill threshold in a partially filled rotating U-tube",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2017_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2017_T_PT.pdf",
+      "sha256": "7220fa20a161da3daf0496376704457f9ea40a09128fa88f455aad32aa842b98",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "grading_note": "The liquid leaves the axial arm before reaching the outer rim. At the spill threshold one interface is in the horizontal leg, so volume conservation sets its radial position before applying the rotating hydrostatic relation. The worked value uses the source’s rounded square root of three.",
+      "supplemental_worked_reference": "https://noic.com.br/olimpiadas/fisica/comentario-noic/obf-teorica/obf-2017/terceira-fase-nivel-3/",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

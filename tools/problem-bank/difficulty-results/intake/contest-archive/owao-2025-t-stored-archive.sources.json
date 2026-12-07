@@ -1,0 +1,679 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_65ab1d596abda700d393defd4c3477878fc17e343e5537059294a55b556e6b53",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T1",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Celestial Pause",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "radius": 13,
+        "time": 7
+      },
+      "official_section_maximum_points": [
+        13,
+        7
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "radius",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Award five each for the stationary-point relations and an applicable solution technique, and three for the numerical radius."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Couple stationary apparent motion to observer and asteroid velocity, then use the ten-percent angular-diameter change and the synodic geometry.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "radius_au": 5.563854,
+        "elapsed_days": 61.37216
+      },
+      "model_note": "The solution treats the Earth observation as geocentric and uses circular motion in the ecliptic.",
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e60b1d77b43fb241359c2b5172a78ead2fd61d03e7cc331f9c39b380588f83fd",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T2",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Winter Ensemble",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        4,
+        7
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        7,
+        7
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "identification": 3,
+        "always_visible": 5,
+        "sometimes_visible": 6,
+        "same_altitude": 6
+      },
+      "official_section_maximum_points": [
+        3,
+        5,
+        6,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "identification",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 7,
+          "condition": "Award one each for Procyon 1, Betelgeuse 2 and Sirius 3."
+        },
+        {
+          "section": "always_visible",
+          "kind": "accepted_alternative",
+          "pdf_page": 7,
+          "condition": "A sound geometrical argument may receive the reasoning points without an accompanying picture."
+        },
+        {
+          "section": "same_altitude",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 7,
+          "condition": "Award separately for the equidistant-zenith idea, the analytical method, numerical latitude and recognizing both signs."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Identify three stars on the original image, intersect their horizon visibility windows and find the two possible zenith vectors equidistant from the sightlines.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        1
+      ],
+      "independent_reference": {
+        "sometimes_visible_earth_fraction": 0.9746213,
+        "same_altitude_latitudes_degrees": [
+          -1.54025,
+          1.54025
+        ]
+      },
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_395e23908f0c95eb1269d701d4d2917c855cc64290eb5bd44941e63e4c77f11f",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T3",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Swing of the Spheres",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        8,
+        11
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        10,
+        11
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "distance": 4,
+        "interferometer": 4,
+        "apparent_magnitude": 5,
+        "surface_brightness": 2,
+        "culmination": 5
+      },
+      "official_section_maximum_points": [
+        4,
+        4,
+        5,
+        2,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "distance",
+          "kind": "carry_forward",
+          "pdf_page": 10,
+          "condition": "Continue grading later results using a consistently carried distance even when the initial estimate is wrong."
+        },
+        {
+          "section": "interferometer",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "Credit a defensible optical wavelength and resolving fraction of the disk diameter."
+        },
+        {
+          "section": "surface_brightness",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 11,
+          "condition": "For disk area A in square arcseconds use mu = m + 2.5 log10(A). An intermediate formula in the key shows the opposite sign, while its solar comparison and numerical result use the right sign."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Connect annual aberration and parallax to distance, optical resolution, disk surface brightness and culmination constraints.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "surface_brightness"
+      ],
+      "review_note": "The distance calculation gives about 4.85 pc, and absence of an exact G2 V match is a catalogue observation.",
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_294819ccdee6ff126b90c9d2f36403b3b0eecbbd25fbf1e5379bcd6a8a64cebb",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T4",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Tides on a Rod",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "mechanics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        12,
+        15
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        15,
+        15
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "orbit_period": 4,
+        "speed_correction": 8,
+        "rod_oscillation": 8
+      },
+      "official_section_maximum_points": [
+        4,
+        8,
+        8
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "speed_correction",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 15,
+          "condition": "Award two for the force equation, four for the series expansion and two for the dimensionless coefficient."
+        },
+        {
+          "section": "rod_oscillation",
+          "kind": "accepted_alternative",
+          "pdf_page": 15,
+          "condition": "Relative-vector dynamics or the gravity-gradient torque and inertia give the same limiting oscillation frequency."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Expand the endpoint accelerations for the circular center-of-mass motion, then isolate the first-order tidal torque and inertia in the co-rotating dynamics.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "orbital_period_s": 5547.649,
+        "speed_expansion_coefficient": 0.375,
+        "small_oscillation_period_s": 3202.937
+      },
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c49a66487f881bd817328d027381d186bd2a7b4cb6a0c003ad0a866db6f56dbf",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T5",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Above the Photosphere",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        17,
+        17
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "stellar_parameters": 14,
+        "spectral_type": 2,
+        "minimum_rotation_period": 4
+      },
+      "official_section_maximum_points": [
+        14,
+        2,
+        4
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "stellar_parameters",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 17,
+          "condition": "Assign two for radius and four each for mass, luminosity and temperature. The last two require a stated main-sequence scaling."
+        },
+        {
+          "section": "minimum_rotation_period",
+          "kind": "accepted_alternative",
+          "pdf_page": 17,
+          "condition": "Use equality of equatorial centripetal acceleration and surface gravity, or the circular period just above the stellar surface."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Infer radius from a surface-cap visibility fraction and mass from a finite gravity difference, then estimate temperature and centrifugal break-up period.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "radius_m": 704285714,
+        "mass_solar": 1.07523,
+        "temperature_for_luminosity_mass_exponent_4_kelvin": 6199.5,
+        "minimum_rotation_period_s": 9830.2
+      },
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_58c0ecb84bb93f30fce038cc5c70edd2ec0eaa7fc518a89cab3b0aca945982a3",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T6",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "Glimpse of GLIMPSE",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        18,
+        19
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        19,
+        19
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "distance": 7,
+        "v_band_extinction": 4,
+        "distance_uncertainty": 4,
+        "cluster_type": 5
+      },
+      "official_section_maximum_points": [
+        7,
+        4,
+        4,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "distance",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 19,
+          "condition": "Separate the equation, the existence of only one admissible positive root and the numerical estimate."
+        },
+        {
+          "section": "distance_uncertainty",
+          "kind": "accepted_alternative",
+          "pdf_page": 19,
+          "condition": "Accept a derivative propagation or solving independently at the lower and upper extinction-coefficient endpoints."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Solve a monotonic distance modulus with extinction, propagate coefficient bounds through the implicit relation, and assess which cluster class is consistent with the stated stellar population.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "central_distance_kpc": 3.989633,
+        "distance_bounds_kpc": [
+          3.698202,
+          4.347761
+        ],
+        "v_band_extinction_magnitude": 16.158015
+      },
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_386c3d5f975e086338e8c60ebbf52d1554b43cc500bc759a5290ff72283ea2d6",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T7",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "Nothing to Do There",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        20,
+        24
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        24,
+        24
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "transfer": 5,
+        "velocity_turn": 5,
+        "new_orbit": 8,
+        "height_above_orbit": 2
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        8,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "new_orbit",
+          "kind": "accepted_alternative",
+          "pdf_page": 24,
+          "condition": "Use Cartesian position and velocity vectors or the equivalent orbital geometry. The post-impulse solution is hyperbolic and uses a signed semimajor axis."
+        },
+        {
+          "section": "height_above_orbit",
+          "kind": "prerequisite",
+          "pdf_page": 24,
+          "condition": "Find the outgoing intersection with the cylindrical radius of Jupiter’s orbit. A spherical distance equality gives a subtly different point."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Find the transfer time, update orbital energy and vector angular momentum after the out-of-plane impulse, and solve the nonplanar trajectory against Jupiter’s projected orbital radius.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "transfer_years": 2.729057,
+        "velocity_turn_degrees": 6.63627,
+        "signed_semimajor_axis_au": -1.40424,
+        "eccentricity": 1.9057,
+        "inclination_degrees": 7.99926,
+        "height_above_jupiter_projected_orbit_au": 0.540629
+      },
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8bf0198df08924575b299e86f1db3397ee08151f4bfd2527652c7ddf7f132902",
+      "source_id": "src_ebf2572655a4f27187fa086f080a2dd15dd08668bc16cf025fe6a2f3547353e2",
+      "locator": "theory/T8",
+      "competition": "owao",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Stellar Blends",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2025_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2025_T_EN.pdf",
+      "sha256": "43df3302bfe939f1421db63bb2005e9766856118566df6ec4e30e1dbbcbf6820",
+      "pages": 5,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2025_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2025/OWAO-2025-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_solution_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_solution_page_range": [
+        25,
+        30
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2025_TS.pdf",
+      "official_marking_scheme_sha256": "ae655e8784cb18ae4b9942d2fb68363cfb6d51a1141ac2c1f479610b1760c315",
+      "official_marking_scheme_page_range": [
+        30,
+        30
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 160,
+      "official_section_scores": {
+        "spectral_type": 5,
+        "separation": 4,
+        "light_curve_limitations": 3,
+        "color_curve": 5,
+        "reversed_ordering": 3
+      },
+      "official_section_maximum_points": [
+        5,
+        4,
+        3,
+        5,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "light_curve_limitations",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 30,
+          "condition": "Award one each for deformation, surface hot spots and limb darkening. Distinguish their role inside or outside eclipse."
+        },
+        {
+          "section": "reversed_ordering",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 30,
+          "condition": "Award one for considering the A0 V star as the cooler component and up to three for developing and testing that branch."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Read eclipse depths and timing, test each possible temperature ordering and connect binary separation with the missing surface effects and color-index waveform.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "rubric_reference": {
+        "cooler_companion": "G2 V",
+        "approximate_separation_au": 0.038
+      },
+      "model_note": "Temperature from a single photometric band uses a surface-brightness approximation. The alternative temperature ordering is assessed explicitly.",
+      "original_constants_pdf_page": 5,
+      "result": "owao-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

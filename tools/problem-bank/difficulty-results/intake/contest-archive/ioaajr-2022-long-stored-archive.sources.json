@@ -1,0 +1,546 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_2400f21985bf7e65d460aedf4249a3e61c55866368a08b9320d0bcb7147948f8",
+      "source_id": "src_d7a9c74c828ed5633f00fef6f51661ac9562be3eceb528a730de0464595d92b2",
+      "locator": "theory/T1",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Zodiac IOAA – J – 2022",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2022_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_T1_EN.pdf",
+      "sha256": "24c0e794c7f95bf7d2b4de3d2d92d994d52119d8df344dcf6893e02bcea21dd0",
+      "pages": 6,
+      "page_range": [
+        1,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_T1_EN.pdf",
+      "maximum_points": 100,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_section_caps_and_issuer_worked_solution",
+      "original_figure_pdf_pages": [
+        2,
+        5,
+        6
+      ],
+      "manual_grading_sections": [
+        "B",
+        "C"
+      ],
+      "grading_status": "source_verified_with_documented_correction",
+      "grading_note": "Use the zodiac sectors explicitly defined by the task, measure the indicated geometry, compute swept areas with the equal-area law and recover orbital velocity components at quadrature. The key’s elapsed dates and areas do not match its own starting dates.",
+      "independent_reference": {
+        "zodiac_signs": [
+          "Leo",
+          "Aries",
+          "Scorpio"
+        ],
+        "unchecked_epoch_assumption": "2022-11-07 is one reasonable midpoint date for the specified Scorpio sector",
+        "candidate_midpoint_dates": [
+          "2019-08-06",
+          "2020-04-04",
+          "2022-11-07"
+        ],
+        "interval_days": [
+          242,
+          947,
+          1189
+        ],
+        "accumulated_swept_area_square_km": [
+          4.657659005e+16,
+          1.8226459e+17,
+          2.288411801e+17
+        ],
+        "distance_km": 149563841.8934,
+        "gravity_m_per_s_squared": 0.00593072,
+        "parallel_speed_km_per_s": 29.7829,
+        "perpendicular_speed_km_per_s": 0.44673
+      },
+      "rubric_reference": {
+        "approximate_apsidal_angles_degrees": [
+          30,
+          90,
+          60
+        ],
+        "printed_intervals_days": [
+          223,
+          886,
+          1109
+        ]
+      },
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_T1S.pdf",
+      "official_solution_sha256": "249e23a33a16c00f50b867c42555291dec3287b267818a7e1f6ed8b773f654c6",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_section_scores": {
+        "A": 30,
+        "B": 20,
+        "C": 20,
+        "D": 30
+      },
+      "official_section_maximum_points": [
+        30,
+        20,
+        20,
+        30
+      ],
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_8e4637da2851a424fdeee84a2db8e1b00ce318b91a0d6db14815b82dd5b7bb1b",
+      "source_id": "src_a53b3274b207cdc2b495cf86dec144294f96e31b2f084dd0154dc92d2e8f79a0",
+      "locator": "theory/T2",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Theory problem 2",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "mechanics",
+      "filename": "IOAAJr_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_T2_EN.pdf",
+      "sha256": "8133eb568821c5fd38369d09d7f299e250b2e792b3b6d9a82597f6e91cf8ccb0",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_T2_EN.pdf",
+      "maximum_points": 100,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "archival_reference_only",
+      "grading_status": "archival_reference_only",
+      "grading_eligible": false,
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_bc96efa6afcb6809fe8201cee76b0e985adf50936aa281d7b3b4ff322e368909",
+      "source_id": "src_490fa45b414929fbfaa518f9ca1649777973952393ddb5737354bb36410cafee",
+      "locator": "observation/O1",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Sky Map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O1i_EN.pdf",
+      "sha256": "f3156a2a30a54181e60128c8a764df15f11255817da464dff03f495899c16476",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O1i_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "issuer_answer_overlay_without_points",
+      "grading_status": "original_participant_chart_pending",
+      "grading_eligible": false,
+      "original_instruction_figure_pdf_pages": [
+        1
+      ],
+      "official_solution_figure_pdf_pages": [
+        2,
+        3
+      ],
+      "required_original_data": [
+        "unlabelled azimuthal participant sky chart from the envelope"
+      ],
+      "grading_note": "The submitted chart requires constellation outlines, reference circles, planets, stellar positions and inferred site coordinates. The solution contains two marked charts and states that any three visible planets are accepted.",
+      "rubric_reference": {
+        "site_latitude_degrees": 43.666666666666664,
+        "sidereal_time_hours": 1.5666666666666667,
+        "altair_right_ascension_hours": 19.864722222222223,
+        "altair_declination_degrees": 8.933333333333334
+      },
+      "independent_reference": {
+        "screenshot_local_mean_sidereal_time_hours": 1.43143,
+        "screenshot_timestamp": "2022-11-03T23:00:01+02:00",
+        "screenshot_longitude_east_degrees": 23.366666666666667
+      },
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_O1i_S.pdf",
+      "official_solution_sha256": "683b9361c6c0fba31e1cf008af3173870acaa599b283ba7f37937b5dceb9106f",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_9ca2a7abc8dd5e46b1c17a048b83d7604d6abcf95ed6df7adbc57f3337a1ac55",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O2/A1",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2/A1",
+      "title": "Sidereal time at start",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Estimate local sidereal time from the sky at the actual session start.",
+      "printed_accuracy_thresholds": {
+        "sidereal_time_minutes": 10
+      },
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "A1",
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b148639859284c274d4fbbd08c8158c5d827a94040bd77ac11070cf62e398167",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O2/A2",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2/A2",
+      "title": "Angular separations between star pairs",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Estimate two great-circle separations by locating the listed stars and observing their apparent span.",
+      "printed_accuracy_thresholds": {
+        "separation_degrees": 3
+      },
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "A2",
+      "independent_reference": {
+        "mirfak_mirach_degrees": 28.179,
+        "caph_sadr_degrees": 39.6978
+      },
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_259a793a85553e9c9b7bb2b83e7c6dec1ac8b86146c0fe8a035afe9929e7af0a",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O2/A3",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2/A3",
+      "title": "Constellations on the meridian",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Identify two meridian constellations, their culmination branches and their alpha stars.",
+      "printed_accuracy_thresholds": {},
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "A3",
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5c229681b232f9cab9be2497ef9a05bb061227df88a90dbeca4f8b64298bd509",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O2/A4",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2/A4",
+      "title": "Right ascension of Jupiter",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Estimate Jupiter’s right ascension at the event date using the stellar sky as reference.",
+      "printed_accuracy_thresholds": {
+        "right_ascension_minutes": 10
+      },
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "A4",
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_314792338deaf59ac8ca8095332d62c963da8db40ac45bc7ad5e2093beb46b6f",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O2/A5",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2/A5",
+      "title": "Sheratan magnitude and coordinates",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Estimate three observables for beta Arietis with the individually printed accuracy thresholds.",
+      "printed_accuracy_thresholds": {
+        "magnitude": 0.4,
+        "declination_degrees": 3,
+        "right_ascension_minutes": 10
+      },
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "A5",
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b4119a72c81c8657da671f5e340c572f7c0153ac7e1428b7b2b0eb66f26b13a3",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O3/B1",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 3,
+      "problem_code": "O3/B1",
+      "title": "Telescope pointing at Beta Cygni",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Acquire Beta Cygni with the provided mount and classify the resolved stellar system.",
+      "printed_accuracy_thresholds": {},
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "B1",
+      "independent_reference": {
+        "object_type": "visual double star"
+      },
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_76cb0a26e17904c79f7758dfc975a5a8a441058d323335d7f49f9fc2d534fd6b",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O3/B2",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 3,
+      "problem_code": "O3/B2",
+      "title": "Telescope pointing at the Pleiades",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Acquire the Pleiades and give their constellation and object class.",
+      "printed_accuracy_thresholds": {},
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "B2",
+      "independent_reference": {
+        "constellation": "Taurus",
+        "object_type": "open cluster"
+      },
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0076c1c93168a596a99b5467b4273ffd4f38b0deb3a5d80521cfe502ca6ab22d",
+      "source_id": "src_f3a44c587321900e14d7cd9c300351df039b2187b9649f48c66aac5c272584c2",
+      "locator": "observation/O3/B3",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 3,
+      "problem_code": "O3/B3",
+      "title": "Jupiter and the Galilean satellites",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "sha256": "dcfc5eb83811dc6e7fc67001f7838055c012f639c9d4897246c967d8bb61729d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_O2_EN.pdf",
+      "maximum_points": null,
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "printed_observation_criteria_no_point_key_in_archive",
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "grading_note": "Acquire Jupiter, sketch the 25 mm eyepiece field and identify the visible Galilean moons with the 10 mm eyepiece.",
+      "printed_accuracy_thresholds": {},
+      "round_minutes": 30,
+      "acclimation_minutes": 5,
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_task_code": "B3",
+      "independent_reference": {
+        "eyepiece_magnifications": [
+          40,
+          100
+        ]
+      },
+      "result": "ioaajr-2022-long-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

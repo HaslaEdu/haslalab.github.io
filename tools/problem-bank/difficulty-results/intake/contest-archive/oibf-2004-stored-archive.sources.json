@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_b1190caf57df05edb34904e18a0eba766e8b1020f404db5d566d851aff234601",
+      "source_id": "src_e17a5e93b546e630c5f4ea2fab5933c08c1b2e71d056a48f711d5c8cdc060807",
+      "locator": "theory/T1",
+      "competition": "oibf",
+      "year": 2004,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Hall sensors",
+      "filename": "OIbF_2004_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2004_T_EN.pdf",
+      "sha256": "46eb51c098809edcaedba030ce038d0c5eecd89807f02b167b77ea5d669a2f26",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2004_T_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/07/oibf_2004_teorica.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 10,
+      "points_evidence": "problem_statement",
+      "grading_status": "count_full_wheel_cycles_and_report_interval_assignment",
+      "grading_note": "Use carrier drift and transverse magnetic force for the Hall result. The pulses then determine approximate speeds averaged over runs of a complete wheel rotation, with differences referred to the corresponding interval midpoints.",
+      "result": "oibf-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7abb3fe1876af2f5bbca89209f0c4b8aab55e9d2a4486e1c872ea4f5d525574f",
+      "source_id": "src_e17a5e93b546e630c5f4ea2fab5933c08c1b2e71d056a48f711d5c8cdc060807",
+      "locator": "theory/T2",
+      "competition": "oibf",
+      "year": 2004,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Sound waves and thermal expansion",
+      "filename": "OIbF_2004_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2004_T_EN.pdf",
+      "sha256": "46eb51c098809edcaedba030ce038d0c5eecd89807f02b167b77ea5d669a2f26",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        3,
+        3
+      ],
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2004_T_EN.pdf#page=3",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/07/oibf_2004_teorica.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 10,
+      "points_evidence": "problem_statement",
+      "grading_status": "temperature_pairs_produce_different_expansion_estimates",
+      "grading_note": "The 17-to-27 and 17-to-37 degree pairs give different expansion coefficients with the printed rounded frequencies. Accept a stated pair or a fitted common coefficient and report the rounding sensitivity. Use absolute temperature for sound speed.",
+      "result": "oibf-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5becfdafa38f54f2ed8de2ce303f9ba2bf4b8f54bfd98768d628ad7f69c0c46a",
+      "source_id": "src_e17a5e93b546e630c5f4ea2fab5933c08c1b2e71d056a48f711d5c8cdc060807",
+      "locator": "theory/T3",
+      "competition": "oibf",
+      "year": 2004,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Radiation absorption",
+      "filename": "OIbF_2004_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2004_T_EN.pdf",
+      "sha256": "46eb51c098809edcaedba030ce038d0c5eecd89807f02b167b77ea5d669a2f26",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        4,
+        4
+      ],
+      "number": 3,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2004_T_EN.pdf#page=4",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/07/oibf_2004_teorica.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 5,
+      "points_evidence": "problem_statement",
+      "grading_status": "use_steady_periodic_velocity_in_unattached_case",
+      "grading_note": "For the free damped mass, use the periodic steady-state velocity to evaluate average power, including a separate interpretation of the limit of zero driving frequency.",
+      "result": "oibf-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_650a4ec7a0afcfac7e0dcc695721d1971bf23485e566f48738f58c1100b774e2",
+      "source_id": "src_e17a5e93b546e630c5f4ea2fab5933c08c1b2e71d056a48f711d5c8cdc060807",
+      "locator": "theory/T4",
+      "competition": "oibf",
+      "year": 2004,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Expansion of the universe",
+      "filename": "OIbF_2004_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2004_T_EN.pdf",
+      "sha256": "46eb51c098809edcaedba030ce038d0c5eecd89807f02b167b77ea5d669a2f26",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        5,
+        5
+      ],
+      "number": 4,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2004_T_EN.pdf#page=5",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/07/oibf_2004_teorica.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 5,
+      "points_evidence": "problem_statement",
+      "result": "oibf-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2092f4133546899b1de5c7274436872c16de8addb56d728fe95d1e6316a0e3a4",
+      "source_id": "src_2e7fcb04bc613f8bd24cfa13c3c84b42c6fa0504ac199cf02003ac2b84fc1661",
+      "locator": "experiment/E1",
+      "competition": "oibf",
+      "year": 2004,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Viscosity measurements and Stokes law",
+      "filename": "OIbF_2004_E1_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2004_E1_EN.pdf",
+      "sha256": "d604ec67eec8b4b2b862ed5b666e7ccbfa5de35e0605d3c8a484b581ecb04f45",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2004_E1_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/07/oibf_2004_experimental_1.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "grading_status": "keep_wall_correction_and_check_reynolds_range",
+      "grading_note": "Apply the supplied wall correction when fitting data across sphere radii and evaluate Reynolds number for each radius. Discuss terminal-speed observation and cases that depart from laminar validity.",
+      "result": "oibf-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a5448e7064fb26eee59b561fec3e054a86bed45007e37b4a29f058112a1938f6",
+      "source_id": "src_bd802e4507afebd0ff7f6bc91ab7aee4eb39bed6de8d865110674e8c27e84efb",
+      "locator": "experiment/E2",
+      "competition": "oibf",
+      "year": 2004,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Interferometry and polarisation",
+      "filename": "OIbF_2004_E2_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2004_E2_EN.pdf",
+      "sha256": "7732953f84baf190f5ebd2e2135e6f51385d87f7b2077244bc305eac74294627",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2004_E2_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/07/oibf_2004_experimental_2.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "grading_status": "interpret_polarisation_axis_modulo_half_turn",
+      "grading_note": "A linear analyzer determines an axis modulo a half turn for linearly polarized light. Orthogonal output beams have no intensity cross term; a common projection can recover fringes while reducing throughput.",
+      "result": "oibf-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

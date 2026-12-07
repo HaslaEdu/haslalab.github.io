@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_6e5e312e7bddb4a72f8282d9dd540c2fd8e70150538a7fe69d226caa683e53c1",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Radial velocity amplitude for an Earth twin",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Find Earth’s circular orbital speed at the Earth–Sun distance and scale it to the stellar barycentric speed. The intended observed amplitude is the edge-on value.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "earth_sun_distance_m_used": 150000000000.0,
+        "edge_on_stellar_amplitude_m_per_s": 0.0893041
+      },
+      "manual_grading_note": "The paper prints 1.5 times 10^8 m for the Earth–Sun distance. The key correctly gives the unit as km.",
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_599a31261e60ab87abc1be396ab19252ddeacd011a57a7e8f5644671fae02916",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Eccentricity from Planet Nine’s proposed apsides",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Take the difference of the far and near apsides divided by their sum. Compare the result with the known eight planets.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "eccentricity": 0.7142857142857143
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8363e0fc1982e3b23246a7f2442ec048a9ef87cf2623b780cfd49c5b83eab898",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Main-sequence lifetime at two stellar masses",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use lifetime proportional to available mass divided by luminosity under the supplied mass–luminosity law. Normalize to the Sun.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "lifetime_years_for_0_1_solar_mass": 3162277660000.0,
+        "lifetime_years_for_10_solar_masses": 31622776.6
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_0341ccf71ec541653ecdcd4c3b8ae5969eb55c49ebf4edbfa793a217e0143114",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S4",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Optical aperture matching VLA angular resolution",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare wavelength-to-aperture ratios for the two observing regimes. State the resolution coefficient convention when comparing a filled pupil with an interferometer.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "optical_aperture_m_for_identical_resolution_coefficients": 0.02002,
+        "optical_aperture_m_for_rayleigh_optical_and_lambda_over_baseline_radio": 0.0244244
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9bb16b8757c840b00a395e05a6a4f9c290a5618935d84ba7d82b492da8a62320",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S5",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Telescope focal ratio from magnification",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Multiply eyepiece focal length by magnification and divide by objective diameter in the same units.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "focal_length_mm": 1600,
+        "f_number": 8
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8782834f5f5c619957e192333483e9cbf0e5a4f314f4993015347dcec6deae6e",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S6",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 6,
+      "problem_code": "S6",
+      "title": "Blackbody output from human skin",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Estimate skin temperature for the blackbody model, use emitting area and thermal flux for total emitted power, and use the wavelength displacement law to identify the invisible infrared peak.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "assumed_temperature_kelvin": 310,
+        "gross_thermal_power_w": 733.13938,
+        "peak_wavelength_micrometers": 9.3476515
+      },
+      "manual_grading_note": "The paper omits temperature. The issuer uses 310 K and asks for gross emitted power. Net heat loss also depends on environmental radiance.",
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7461080844f7cba1841cc2ef147a2233b8850e052af067e16e402f54f44b8caa",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S7",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 7,
+      "problem_code": "S7",
+      "title": "Latitude from equinox noon shadow length",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Equal rod and shadow lengths give a 45-degree zenith distance. At ideal equinox noon this is the absolute latitude, leaving either hemisphere.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "latitudes_degrees": [
+          45,
+          -45
+        ]
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_ac5712054fda46dbfa800bd41c96fe3e45dd7cbab0050b4e1387294ba1ff704f",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S8",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 8,
+      "problem_code": "S8",
+      "title": "Energy from a stated deuterium fusion mass defect",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "atomic_physics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Subtract the final isotope mass from the sum of reactant masses and convert the missing mass to energy.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "mass_defect_atomic_mass_units": 0.0059,
+        "released_energy_j": 8.8050595e-13,
+        "released_energy_MeV": 5.4956859
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3d9c3c0e2e4fc7bb4117511a5f8a24b5872c92398c8f2d4f25ea89d568ce8cbd",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S9",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 9,
+      "problem_code": "S9",
+      "title": "Solar-wind momentum flux intercepted by the Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "classical_mechanics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the Moon’s projected area and count the incident particles per second. Multiply by momentum transferred per particle in the absorption model.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "force_n_for_absorption": 13649.351
+      },
+      "manual_grading_note": "The source gives the negative proton-mass exponent. The key drops the minus sign and reports a tonne-force equivalent. Use newtons for the force.",
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_639c29472bb9666a9b851dce6d0dc0896da65f8755ebb21e6587e4f4993d2945",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S10",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 10,
+      "problem_code": "S10",
+      "title": "Solar power intercepted by Mars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Dilute Solar luminosity over the sphere at Mars’s orbit, then multiply by Mars’s circular projected capture area.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "solar_power_intercepted_w": 2.11563937e+16
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_09da7c8205ae252efe8429e4a1118a434a6d3c2cedcea3e2c5a486628e63eb80",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/S11",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 11,
+      "problem_code": "S11",
+      "title": "Average luminosity released during a model galaxy collapse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use a circular effective mass estimate at the truncation radius. The total-energy change to the final virial state is the magnitude of its final kinetic energy.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "effective_mass_solar_units": 562653655000.0,
+        "mean_luminosity_in_solar_units": 4482596550.0
+      },
+      "manual_grading_note": "The enclosed-mass expression is an effective spherical approximation to the disk field. The paper ignores random motions.",
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_fb5d96318e2d2000ad2c9775de5e573c68683eb2411530ff4b6c0707e620c778",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "WASP-14b density and eccentricity from transit and velocity curves",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        4,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_semimajor_axis": 5,
+        "b_density": 5,
+        "c_eccentricity": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the period and stellar mass for semimajor axis, then read the transit depth and stellar velocity amplitude from the two original curves. The difference between the velocity extrema midpoint and the systemic velocity constrains eccentricity.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "semimajor_axis_m_in_small_planet_mass_limit": 5348462000.0,
+        "annotated_radial_velocity_max_km_per_s": -4.02,
+        "annotated_radial_velocity_min_km_per_s": -6.01,
+        "radial_velocity_semiamplitude_m_per_s": 995,
+        "annotated_transit_depth_mag": 0.0102,
+        "planet_radius_m": 87858524.0,
+        "density_kg_per_m3_from_eccentric_mass_function": 4861.297,
+        "eccentricity_from_annotated_velocity_extrema": 0.09644988
+      },
+      "manual_grading_note": "The density solution displays minus 6.02 km/s in one expression. The original graph marks minus 6.01 km/s, consistent with its stated 0.995 km/s semi-amplitude.",
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_959489d8ef028feef269934d9ca73ba44b5557315280106846fbbecb90ba2e57",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/L2",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Sualocin, Rotanev and the Sun from a shifted viewpoint",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_angular_separation": 4,
+        "b_spatial_distance": 3,
+        "c_apparent_angle_from_rotanev": 3,
+        "d_flux_ratio": 5
+      },
+      "official_section_maximum_points": [
+        4,
+        3,
+        3,
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Turn both catalogue directions and distances into spatial vectors. Move the origin to Rotanev for the new apparent angle. Combine the distance ratio and absolute magnitude difference for the flux ratio.",
+      "grading_status": "source_verified_with_independent_solution",
+      "official_solution_detail": "prompt_only",
+      "independent_reference": {
+        "angular_separation_at_sun_deg": 1.41072492,
+        "star_pair_distance_pc": 47.015591,
+        "sualocin_sun_angular_separation_from_rotanev_deg": 177.6591586,
+        "sualocin_to_sun_flux_ratio_using_solar_absolute_visual_magnitude_4_83": 53.732814
+      },
+      "manual_grading_note": "The supplied key restates the four questions and proceeds to the next item. These references were calculated from the original data. Use Rotanev’s position for the planet at parsec-scale precision.",
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_817c128a41eddb5eafe8108d06c091d3cbd46a4cce259fe851815ef9db829c7f",
+      "source_id": "src_b5ab7b000e8ccd6b829fbce6819165fde7dbb7f20b48fb4a9fb6fbecb3572ee9",
+      "locator": "theory/L3",
+      "competition": "usaaao",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "L3",
+      "title": "Thermal background if cosmic baryons fuse to iron",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "sha256": "d5155f2f60d4bdf64afbab03083d0ddf8127ed765d9388abb4dd841d957a0abc",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2018_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2018_T2S.pdf",
+      "official_solution_sha256": "68bb052e28cf9556a780638fb07d017c043ba16a033981cafe6a73788752f005",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 100,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_blackbody_temperature": 5,
+        "b_peak_wavelength": 5,
+        "c_fusion_timescale": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Weight binding-energy changes per baryon by the supplied primordial mass fractions. Set the released density equal to blackbody energy density, then compare with the present luminosity per volume.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "thermal_energy_density_j_per_m3": 2.8262347e-13,
+        "radiation_temperature_kelvin": 4.39632,
+        "peak_wavelength_micrometers": 659.135806,
+        "burning_timescale_gyr_at_stated_luminosity_density": 2291.19848
+      },
+      "result": "usaaao-2018-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

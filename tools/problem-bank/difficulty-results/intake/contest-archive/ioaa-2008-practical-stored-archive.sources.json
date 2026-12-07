@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_48b1caa5de07d01edff63d621216802ed1df9b10c6067e01680a2439f48d2b00",
+      "source_id": "src_c13ff1f4062a35eaa047b75ae4bbb035b98b2af6583c2ad8cb4c2612c51f2498",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2008,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Estimate Virgo distance, the Hubble constant and the Hubble time",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2008_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2008_Q-D1_EN.pdf",
+      "sha256": "ae92b6b777535d1c7e8a01d60c265cc9aa67449012ed3731da3285e2a10f7472",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D1_EN.pdf",
+      "grading_note": "Combine eight distance measures using inverse-variance weights, propagate the distance uncertainty to the Hubble constant and convert the inverse rate to a timescale.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2008_Q-D1_S.pdf",
+      "official_solution_sha256": "83f2aa2916b48abab8cf745eaab33d17f8f48b136ddc84819321830a38c0f3d6",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2008_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "83f2aa2916b48abab8cf745eaab33d17f8f48b136ddc84819321830a38c0f3d6",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D1_S.pdf",
+      "maximum_points": 100,
+      "official_section_scores": {
+        "weighted_distance": 30,
+        "distance_uncertainty": 10,
+        "hubble_constant": 15,
+        "rate_uncertainty": 15,
+        "rate_summary": 5,
+        "hubble_time": 20,
+        "time_uncertainty": 5
+      },
+      "official_section_maximum_points": [
+        30,
+        10,
+        15,
+        15,
+        5,
+        20,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "weighted_distance",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The distances and uncertainties printed in the problem give 15.765 Mpc, compared with 15.81 Mpc from the numerator printed in the key. Keep the unrounded inputs."
+        },
+        {
+          "section": "hubble_time",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "Use 3.086 × 10^19 km per Mpc to reproduce the key’s Hubble time near 13.6 Gyr. The intermediate line in the key prints exponent 10."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified_with_documented_correction",
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 300,
+      "manual_grading_sections": [
+        "weighted_distance",
+        "hubble_time"
+      ],
+      "independent_reference": {
+        "virgo_weighted_distance_mpc": 15.765172,
+        "distance_standard_error_mpc": 0.530856,
+        "hubble_constant_km_s_mpc": 72.057572,
+        "hubble_constant_standard_error": 2.426374,
+        "hubble_time_gyr": 13.569597,
+        "time_standard_error_gyr": 0.456925
+      },
+      "result": "ioaa-2008-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_7d4c1f52234d16ae61d910c85dc646226164b3dee0e6614318d9e77cb5a49b6e",
+      "source_id": "src_7bf5979b8b83c8f70226d042dfbe07552367fa6bc80a656aa318c16f49678c50",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2008,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Infer the masses of Alpha Centauri A and B",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2008_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2008_Q-D2_EN.pdf",
+      "sha256": "870e7d7f03ea3692b01c3207c6ee611a51860da01c2f08e2c2381e2fbaf015ca",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D2_EN.pdf",
+      "grading_note": "Read bolometric corrections from the original data, convert the apparent magnitudes and solve the coupled Kepler-orbit and luminosity–mass relations.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2008_Q-D2_S.pdf",
+      "official_solution_sha256": "02415f55cd8d7239e4def5a6143b84d0b6b877b593d8ad841e4d60306ab0f4a4",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2008_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "02415f55cd8d7239e4def5a6143b84d0b6b877b593d8ad841e4d60306ab0f4a4",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D2_S.pdf",
+      "maximum_points": 100,
+      "official_section_scores": {
+        "correction_plot": 20,
+        "correction_a": 10,
+        "correction_b": 10,
+        "apparent_bolometric_a": 10,
+        "apparent_bolometric_b": 10,
+        "orbit_and_mass_model": 30,
+        "refinement_of_masses": 10
+      },
+      "official_section_maximum_points": [
+        20,
+        10,
+        10,
+        10,
+        10,
+        30,
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "correction_b",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "The key estimates 0.25 from its graph. Linear interpolation from the printed table gives 0.235, and a consistent smooth interpolation should receive credit."
+        },
+        {
+          "section": "orbit_and_mass_model",
+          "kind": "prerequisite",
+          "pdf_page": 2,
+          "condition": "Use 17.59 arcsec as the relative orbit’s angular semimajor axis, which is the interpretation in the official key. A single projected separation does not suffice to recover the masses."
+        },
+        {
+          "section": "refinement_of_masses",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "The official award is 30 for modeling in the first iteration and 10 for one refinement. A direct solution of the coupled equations establishes both without iterative work."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified_with_documented_assumption",
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 300,
+      "practice_prompt_scope": "task_ii_only_excluding_task_iii_material_on_last_page",
+      "independent_reference": {
+        "parallax_arcsec_with_key_bolometric_corrections": 0.75298,
+        "masses_solar_with_key_bolometric_corrections": [
+          1.15181,
+          0.87848
+        ],
+        "masses_solar_with_linear_interpolation": [
+          1.15004,
+          0.87515
+        ]
+      },
+      "result": "ioaa-2008-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c5e4a1b7ea862d97b35fa0552221dae9d096babe14856e5485db0e41ce51a6d8",
+      "source_id": "src_c7e128b1f3c14da9467d89ea33ff687e7f57358e541317ae9ada8d05e2ba71e1",
+      "locator": "experiment/D3",
+      "competition": "ioaa",
+      "year": 2008,
+      "part": "D3",
+      "paper_part": "D3",
+      "problem_number": 3,
+      "problem_code": "D3",
+      "title": "Estimate two meteorite ages from Rb–Sr isochrons",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmochemistry",
+      "filename": "IOAA_2008_Q-D3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2008_Q-D3_EN.pdf",
+      "sha256": "0458ee6ba293615b03329443669194d5d64d75a916af37ab0796fba35de12815",
+      "pages": 6,
+      "page_range": [
+        4,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D3_EN.pdf",
+      "grading_note": "Derive the exponential decay and isochron relations, fit separate lines to ten sample measurements and propagate the fitted slope and intercept errors.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2008_Q-D3_S.pdf",
+      "official_solution_sha256": "fa084a5ba0809145967da22dc798262986145283c427e688ee4cae957f3538d4",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2008_Q-D3_S.pdf",
+      "official_marking_scheme_sha256": "fa084a5ba0809145967da22dc798262986145283c427e688ee4cae957f3538d4",
+      "official_marking_scheme_page_range": [
+        1,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-D3_S.pdf",
+      "maximum_points": 100,
+      "official_section_scores": {
+        "decay_relation": 10,
+        "half_life": 5,
+        "isochron_relation": 20,
+        "type_a_data_fit_and_plot": 20,
+        "type_b_data_fit_and_plot": 20,
+        "ages_errors_and_comparison": 20,
+        "initial_isotope_abundances": 5
+      },
+      "official_section_maximum_points": [
+        10,
+        5,
+        20,
+        20,
+        20,
+        20,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "isochron_relation",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "Use 87Rb/86Sr on the horizontal axis and 87Sr/86Sr on the vertical axis as specified in question 3. The wording of question 4 reverses the common x-versus-y order."
+        },
+        {
+          "section": "ages_errors_and_comparison",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "Propagate the slope uncertainty through log1p(b) using derivative 1/(lambda times (1+b)). The key applies log1p to the slope error and lists two inconsistent error bars for sample B."
+        },
+        {
+          "section": "initial_isotope_abundances",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 6,
+          "condition": "Use standard least-squares intercept errors with the n factor in the denominator of the variance term. The key displays larger errors from its formula."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 300,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "ages_errors_and_comparison",
+        "initial_isotope_abundances"
+      ],
+      "practice_prompt_scope": "task_iii_only_excluding_task_ii_material_on_first_page",
+      "independent_reference": {
+        "rows_per_type": 5,
+        "types": [
+          "A",
+          "B"
+        ],
+        "slopes": [
+          0.07077849,
+          0.05237292
+        ],
+        "ages_gyr": [
+          4.815912,
+          3.594897
+        ],
+        "age_standard_errors_gyr": [
+          0.248484,
+          0.090292
+        ],
+        "initial_isotope_ratios": [
+          0.69864196,
+          0.70361404
+        ],
+        "intercept_standard_errors": [
+          0.00038472,
+          0.00270978
+        ]
+      },
+      "result": "ioaa-2008-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_b9767f26ac4ce7ef399d8937560063346a3544c1e4924ecdac15fc4aafbaa72c",
+      "source_id": "src_80bdabc442be74d4d13cb55c692b11b8b84598fe3e34c7ebe46bc0b85496c2ab",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2008,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Complete the Scorpius and Capricornus naked-eye star chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2008_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2008_Q-O1_EN.pdf",
+      "sha256": "16126c2e6ba3273cc6fa0ba092d6e32d100545b953f84dd2bdb314ccf77de50d",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-O1_EN.pdf",
+      "grading_note": "Match the original dated sky to a stripped-down chart, label missing stars and draw both constellation boundaries within a tightly scheduled observing and response window.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2008_O1i_S.pdf",
+      "official_solution_sha256": "7e0ccc4363ceb103fb553a3921c06b7a3de2b00b01bd1ce0845251a38f28e2bc",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_O1i_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2008_O1i_S.pdf",
+      "official_marking_scheme_sha256": "7e0ccc4363ceb103fb553a3921c06b7a3de2b00b01bd1ce0845251a38f28e2bc",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_O1i_S.pdf",
+      "maximum_points": 150,
+      "official_section_scores": {
+        "scorpius_boundary": 15,
+        "capricornus_boundary": 15,
+        "correct_locations": 60,
+        "correct_identifications": 60
+      },
+      "official_section_maximum_points": [
+        15,
+        15,
+        60,
+        60
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "correct_locations",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The key gives ten per initial correctly located target and five for further correct stars. Its three-star Scorpius instruction and forty-point cap are inconsistent without crediting additional targets."
+        },
+        {
+          "section": "correct_identifications",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "The same basic structure applies to names. The problem’s visible maxima are 60 for locations, 60 for names and 30 total for the two boundaries."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "original_observation_material": "dated_bandung_live_southern_sky",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_or_projection_minutes": 20,
+      "manual_grading_sections": [
+        "correct_locations",
+        "correct_identifications"
+      ],
+      "result": "ioaa-2008-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_ce54b4f32c191768b17f2771afda8493a04fa0972cf776cbb6ab0684fefc3a60",
+      "source_id": "src_bd6854aad5f3cbc99f999f7f782e149f90653600cfa25f67179bd21edd7a0e09",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2008,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "Capture CCD sky fields and estimate the detection limit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2008_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2008_Q-O2_EN.pdf",
+      "sha256": "e76e0c3e3611885a6be5924df0f2f7382fcfa7326e37320115d3462f50435684",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_Q-O2_EN.pdf",
+      "grading_note": "Select one target region, register three exposure frames with a sky chart and cross-identify stars while estimating the best frame’s limiting magnitude.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2008_O2i_S.pdf",
+      "official_solution_sha256": "f5f4a1efda74476636c19ece5101ac416d27659f2c30b96dc45fcdcece66cd28",
+      "official_solution_page_range": [
+        1,
+        16
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_O2i_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2008_O2i_S.pdf",
+      "official_marking_scheme_sha256": "f5f4a1efda74476636c19ece5101ac416d27659f2c30b96dc45fcdcece66cd28",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2008_O2i_S.pdf",
+      "maximum_points": 100,
+      "official_section_scores": {
+        "identified_stars_relative_to_cohort": 60,
+        "limiting_magnitude": 20,
+        "image_quality": 20
+      },
+      "official_section_maximum_points": [
+        60,
+        20,
+        20
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "identified_stars_relative_to_cohort",
+          "kind": "relative_cohort",
+          "pdf_page": 1,
+          "condition": "Use 60 times the contestant’s verified count divided by the highest verified count in the cohort. The five regions are alternative choices inside one task."
+        },
+        {
+          "section": "limiting_magnitude",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The key gives full points for errors below one magnitude, half for errors between one and two, and zero over three. It omits the range from two to three and the exact boundaries."
+        },
+        {
+          "section": "image_quality",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Inspect the chosen exposure for saturation and insufficient exposure. This component is worth twenty points."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "original_observation_material": "three_contestant_captured_exposures_and_cohort_best_count",
+      "full_score_depends_on_equipment_or_data": true,
+      "observation_or_projection_minutes": 20,
+      "manual_grading_sections": [
+        "limiting_magnitude",
+        "identified_stars_relative_to_cohort"
+      ],
+      "official_solution_example_ranges": {
+        "M7": [
+          2,
+          4
+        ],
+        "M8": [
+          5,
+          7
+        ],
+        "M20": [
+          8,
+          10
+        ],
+        "M21": [
+          11,
+          13
+        ],
+        "M23": [
+          14,
+          16
+        ]
+      },
+      "result": "ioaa-2008-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

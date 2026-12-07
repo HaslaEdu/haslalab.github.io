@@ -1,0 +1,719 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_f02ad34c11083834359f6b29ba5647dc6c89d5f6d4be4c5bc738abddcced409a",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T1",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Binary System",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 6,
+        "b": 4
+      },
+      "official_section_maximum_points": [
+        6,
+        4
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Recover the temperature ratio from Wien peaks, apply the area and fourth-power temperature factors, then use two flux contributions to solve the individual bolometric magnitudes.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "luminosity_ratio_a_to_b": 0.5736494,
+        "magnitude_difference_a_minus_b": 0.6033837,
+        "magnitudes_a_b": [
+          1.0956536,
+          0.4922699
+        ]
+      },
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_a87ce7047e64b8aed237e4875eefb9aa0d6a7da249dc46cbf0c6714baa0f19a4",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T2",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Speed of Asteroid",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 3,
+        "b": 3,
+        "c": 4
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        4
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "The apsidal speeds fix the ellipse. At a minor-axis endpoint the focus distance equals the semimajor axis. The comet distance assumes a nearly parabolic orbit, an inference from the stated distant origin.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "asteroid_eccentricity": 0.1515152,
+        "minor_axis_endpoint_speed_km_per_s": 16.30951,
+        "asteroid_semimajor_axis_au": 3.33536,
+        "comet_perihelion_au_in_parabolic_model": 0.2190631,
+        "aligned_separation_au": 4.0597804
+      },
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_7d4f340fdada4797d677d25ee9e0ba543bdc99a1109c8bd29c070f9abc310381",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T3",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Where is Theodor?",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 4,
+        "b": 4,
+        "c": 2
+      },
+      "official_section_maximum_points": [
+        4,
+        4,
+        2
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use the city coordinates printed with the photos, convert the solar ecliptic position to the equatorial coordinates and compare latitudinal day lengths. Subtract the sunset hour angle from Kutaisi’s longitude.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "independent_reference": {
+        "equinox_dates_in_september": [
+          22,
+          23
+        ],
+        "declinations_degrees": [
+          -10.61908,
+          -10.2642
+        ],
+        "right_ascensions_hours": [
+          13.70814,
+          13.64581
+        ],
+        "location": "Kutaisi",
+        "subsolar_longitude_east_degrees_from_measured_day_length": -37.59
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Award 75 percent of the relevant marks for advancing right ascension uniformly on the equator. Award 25 percent for an inappropriate Euclidean geometry calculation in place of spherical trigonometry as stated in the key."
+        },
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "pdf_page": 6,
+          "condition": "The horizon equation can be used directly. Either a symmetric half-day angle or two horizon roots and their difference can earn full credit."
+        }
+      ],
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_d1a2cd56535d02a6a73336e184dead984911c2e4f141edf4f1b5438da5607f00",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T4",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Exploring NEAs",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 2,
+        "b": 3,
+        "c": 5
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        5
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Compare diffraction and sampling for the projected feature size. Use surface brightness rather than total flux for exposure transfer. The numeric exposure range depends on the Earth albedo adopted by the key.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "c"
+      ],
+      "independent_reference": {
+        "scale_arcsec_per_pixel": 29.2346,
+        "diffraction_arcsec": 13.84037,
+        "projected_pixel_m": 0.01417333,
+        "expected_exposure_seconds_assuming_earth_albedo_0_30": [
+          2.16,
+          43.2
+        ]
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "pdf_page": 7,
+          "condition": "One-, two- and three-pixel resolution estimates are all accepted when justified."
+        },
+        {
+          "section": "c",
+          "kind": "model_dependence",
+          "pdf_page": 8,
+          "condition": "Earth albedo 0.30 appears in the worked calculation. A correct symbolic dependence or a physically justified reference albedo should be graded consistently if this constant is not supplied to the learner."
+        }
+      ],
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_c6a51defa44e54f9b44e460c10697d05ea14329175c1db07b9c38c7ad6302aec",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T5",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Ceahlău Mountain",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        9,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 4,
+        "d": 3
+      },
+      "official_section_maximum_points": [
+        5,
+        3,
+        4,
+        3
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use lower culmination and the horizon dip of the elevated site, then apply diffraction, combined flux and the distance modulus to the multiple star.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "geometric_sea_level_lower_culmination_degrees": -0.771111,
+        "geometric_horizon_dip_degrees": 1.400931,
+        "circumpolar_for_unobstructed_dipped_horizon": true,
+        "rayleigh_aperture_mm": 13.84037,
+        "combined_apparent_magnitude": 2.172699,
+        "absolute_magnitude": -3.012355
+      },
+      "rubric_reference": {
+        "printed_absolute_magnitude": -3.04
+      },
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_7876443d1e6915310242dc6746f7329d2da4d46461788354a486d903a83fe0d4",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T6",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "The Flying Aquila",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        10,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 5,
+        "b": 4,
+        "c": 6
+      },
+      "official_section_maximum_points": [
+        5,
+        4,
+        6
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Find the rising branch of the hour angle, relate the Sun’s hour angle to the local solar clock and advance to the second observation. Equal altitudes leave two candidate hour angles, of which the western branch is required.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        10
+      ],
+      "independent_reference": {
+        "rising_sidereal_time_hours": 13.33268,
+        "solar_right_ascension_hours": 2.670735,
+        "days_from_vernal_equinox": 40.740025,
+        "arcturus_right_ascension_hours_using_sidereal_rate": 14.233568
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "numeric_tolerance",
+          "pdf_page": 11,
+          "condition": "The accepted western hour angle is 3 h 9 min–3 h 12 min. The accepted final right ascension is 14 h 10 min–14 h 18 min."
+        }
+      ],
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_21622416b4eadd849b675cdd261d4f9133f563bd6dfa85fd94111379e9b34292",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T7",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "Lunar Eclipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        12,
+        14
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        14,
+        16
+      ],
+      "maximum_points": 30,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 4,
+        "b": 4,
+        "c": 7,
+        "d": 6,
+        "e": 2,
+        "f": 3,
+        "g": 4
+      },
+      "official_section_maximum_points": [
+        4,
+        4,
+        7,
+        6,
+        2,
+        3,
+        4
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Read both Earth-shadow diagrams and their own scales. Measure the relative slope, disk sizes and contact intervals, then propagate the measured track rate to the near-central 2029 eclipse.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        13,
+        14
+      ],
+      "manual_grading_sections": [
+        "b",
+        "c"
+      ],
+      "original_plot_issuer_sources": [
+        "https://eclipsewise.com/lunar/LEprime/2001-2100/LE2025Sep07Tprime.html",
+        "https://www.eclipsewise.com/lunar/LEprime/2001-2100/LE2029Jun26Tprime.html"
+      ],
+      "independent_reference": {
+        "moon_distance_km_for_key_angular_diameter_interval": [
+          373212,
+          385251
+        ],
+        "moon_angular_diameter_arcmin_from_printed_ephemeris_semidiameter": 32.3267,
+        "distance_km_from_printed_semidiameter": 369440,
+        "duration_2025_totality_seconds_from_contacts": 4961,
+        "mean_shadow_relative_speed_arcmin_per_hour_using_key_path": 33.09,
+        "duration_2029_from_key_path_hours": 5.505
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "explicit_deduction",
+          "pdf_page": 14,
+          "condition": "Key selects A and C, awarding two each and subtracting one per wrong option, with zero as the floor. Atmospheric extinction and refraction produce the color; orbital distance affects the illumination geometry."
+        },
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 15,
+          "condition": "Key’s diameter interval is 31–32 arcmin. A corresponding Earth–Moon distance is about 373,000–385,000 km. The printed 1,730–1,790 km interval cannot be used to grade distance."
+        },
+        {
+          "section": "d",
+          "kind": "numeric_tolerance",
+          "pdf_page": 16,
+          "condition": "Key accepts 88–90 arcmin for umbra and 150–153 arcmin for penumbra."
+        },
+        {
+          "section": "e",
+          "kind": "numeric_tolerance",
+          "pdf_page": 16,
+          "condition": "Key accepts 32.5–34.1 arcmin per hour."
+        },
+        {
+          "section": "f",
+          "kind": "numeric_tolerance",
+          "pdf_page": 16,
+          "condition": "Key accepts a relative totality increase of 15.7–26.6 percent."
+        },
+        {
+          "section": "g",
+          "kind": "numeric_tolerance",
+          "pdf_page": 16,
+          "condition": "Key accepts 5 h 17 min–5 h 42 min."
+        }
+      ],
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_667f44d31e8744adb941746bc6eab335d527ddd34c48cca72b0bf6e9ef29e7cc",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T8",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Roche Limit, Hill Sphere, Lagrange Points",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        17,
+        17
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        17,
+        22
+      ],
+      "maximum_points": 40,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "a": 13,
+        "b": 9,
+        "c": 15,
+        "d": 3
+      },
+      "official_section_maximum_points": [
+        13,
+        9,
+        15,
+        3
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Expand the circular restricted three-body balance near each secondary. For the tidal estimate the choice of solid-body model changes the Roche distance and whether Phobos is outside that distance now.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "mars_sun_l1_from_mars_km": 1082677.68,
+        "phobos_radius_to_l1_distance_ratio": 0.008663705,
+        "phobos_mars_l2_from_phobos_km": 16.03957,
+        "rigid_surface_roche_km": 6385.912,
+        "constant_decay_time_million_years": 166.33823,
+        "two_sphere_roche_km": 12771.824,
+        "mars_l4_to_l5_au": 2.6396454
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "accepted_alternative",
+          "pdf_page": 22,
+          "condition": "The key allows the separate equal-density two-sphere model. That model’s limit exceeds the current orbital radius, so no positive future time is required for crossing."
+        }
+      ],
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_6003d03c2817c477e49b8863e30fb56ce60108ac7e9c24bcd06e09bf059a67df",
+      "source_id": "src_02fcd415190a6f8dd3517751350a25d17659ca89e9f34badd46076d32dab1802",
+      "locator": "theory/T9",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T9",
+      "title": "Lightcurves",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAAJr_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "pages": 45,
+      "page_range": [
+        23,
+        23
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "official_solution_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "official_solution_page_range": [
+        23,
+        26
+      ],
+      "maximum_points": 40,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "transit_period": 5,
+        "transit_radius_ratio": 10,
+        "binary_period": 6,
+        "binary_radius_ratio": 19
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        6,
+        19
+      ],
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "answer_format": "constructed_response",
+      "practice_prompt_scope": "Use the problem statement and its referenced figures before the Marking Scheme heading. The official PDF embeds answers on these pages.",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Measure repeat intervals and depths on the two original curves. The binary ratio compares separate primary and secondary losses, assuming total eclipse of the smaller star and a uniform-brightness large-star disk.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        23
+      ],
+      "rubric_reference": {
+        "transiting_planet_period_days": 4.81,
+        "transiting_planet_radius_ratio": 0.09,
+        "binary_period_days": 2.42,
+        "binary_radius_ratio": 0.49
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "transit_period",
+          "kind": "numeric_tolerance",
+          "pdf_page": 24,
+          "condition": "Full credit within 0.1 days, whether obtained from one interval or the average of several."
+        },
+        {
+          "section": "transit_radius_ratio",
+          "kind": "accepted_alternative",
+          "pdf_page": 25,
+          "condition": "Use a representative depth in the stated interval or the average of individual transit depths. Calibrate from tick marks rather than physical page size."
+        },
+        {
+          "section": "binary_period",
+          "kind": "numeric_tolerance",
+          "pdf_page": 25,
+          "condition": "Full credit within 0.1 days. Take repeated minima of the same type."
+        },
+        {
+          "section": "binary_radius_ratio",
+          "kind": "numeric_tolerance",
+          "pdf_page": 26,
+          "condition": "The key accepts a radius ratio within 0.02 of 0.49."
+        }
+      ],
+      "result": "ioaajr-2025-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    }
+  ]
+}

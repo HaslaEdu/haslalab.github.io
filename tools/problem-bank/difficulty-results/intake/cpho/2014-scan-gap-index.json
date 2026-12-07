@@ -1,0 +1,48 @@
+{
+  "competition": "cpho",
+  "year": 2014,
+  "published_archive_page": "https://cpho.pku.edu.cn/info/1053/1138.htm",
+  "stored_paper": "releases/download/pdf-cpho/CPhO_2014_T_ZH.pdf",
+  "stored_paper_sha256": "2c86a1164c8680d5c7461e7e42cd35343f3a3d08d7694a28f5d169d04243baa8",
+  "stored_pdf_pages": 21,
+  "distinct_scan_count": 14,
+  "repeated_page_groups": [
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      8,
+      9,
+      10
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      17,
+      18,
+      19
+    ]
+  ],
+  "unresolved": [
+    {
+      "locator": "theory/T5",
+      "status": "original_input_diagram_unseen",
+      "existing_label_is_provisional": true,
+      "accessible_evidence": "The archived page 11 shows the later worked solution and its follow-on diagram. The full stem was checked in the public Chinese transcription and printed compendium."
+    },
+    {
+      "locator": "unidentified_end_fragment/page21",
+      "status": "experimental_first_page_and_edition_unverified",
+      "visible_numbered_parts": {
+        "3": 3,
+        "4": 15
+      },
+      "topic": "DC power source characterization and precision resistance measurement",
+      "source_scope": "The last archive page starts at experimental task 3. It does not show an event title or opening conditions. Do not assign an edition or a complete experiment ID from this fragment."
+    }
+  ]
+}

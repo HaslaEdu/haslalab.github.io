@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T1",
+      "paper_part": "T",
+      "number": 1,
+      "id": "q_f565108534a9b824a301a64e17d674acbafc52146c78a4e47cd6804531a1cd31",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T1",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        3,
+        4
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Quantum Mechanics",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=3",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        5,
+        8
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=5",
+      "official_subpart_points": {
+        "1": 30,
+        "2a": 25,
+        "2b": 45
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "correct_shell_energy_typos_and_state_weak_field_regime",
+      "grading_note": "Twenty spin-half particles fill shells with n = 0, 1, 2, giving 60 hbar omega, as part 2a states. The printed 87 in 2b contradicts this. The field-linear term annihilates the orbital ground state and the first nonzero transition amplitude is quadratic in field. Constant susceptibility is a weak-field result.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T",
+      "number": 2,
+      "id": "q_1979a52cb62aa9df059941feb4bf3d63c930ec1b9cd3deef5e6e1e74197bc6a8",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T2",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        5,
+        9
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Tight-binding model in a magnetic field",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=9",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        14,
+        19
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=14",
+      "official_subpart_points": {
+        "1.1": 20,
+        "1.2": 15,
+        "1.3": 15,
+        "2.1": 20,
+        "2.2": 20,
+        "2.3": 10
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "require_bulk_oscillator_regime_for_landau_level_count",
+      "grading_note": "Match the bond phases around a closed plaquette and accept equivalent gauges. The claimed degeneracy is a bulk flux-counting result with finite-edge corrections and needs a magnetic length small compared with the transverse sample dimension.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T3",
+      "paper_part": "T",
+      "number": 3,
+      "id": "q_8955a76c1d4a427ea3c656b2bbd4c9172f76a2d1793888e42c26f4163f4e86e1",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T3",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        10,
+        12
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Evolution of accretion discs",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=20",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        23,
+        24
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=23",
+      "official_subpart_points": {
+        "1": 20,
+        "2": 30,
+        "3": 30,
+        "4": 20
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "record_spatially_varying_diffusivity_and_local_timescale",
+      "grading_note": "The official transform produces D = 12 nu/R^2, even for constant kinematic viscosity. A constant-coefficient diffusion model only holds locally where R varies little. Apply the separate vertical self-gravity estimate in its stated thin-sheet limit.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T4",
+      "paper_part": "T",
+      "number": 4,
+      "id": "q_ee7bb77584cd35b190345440d925e6ce078f4458e45fc952bb0b70f1dbd124bd",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T4",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        13,
+        15
+      ],
+      "answer_type": "written",
+      "maximum_points": 100.0,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Applications of fluids and Fourier transforms to solid-state physics",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=25",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        28,
+        31
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=28",
+      "official_subpart_points": {
+        "1.1": 32.5,
+        "1.2": 17.5,
+        "2.1": 20,
+        "2.2": 7.5,
+        "2.3": 22.5
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "correct_forced_damped_polarization_and_allow_endpoint_substitution",
+      "grading_note": "A persistent step drive has nonzero steady polarization. The formula on solution page 31 multiplies the entire response by a decay envelope, while its plot tends to the static result. Use the damped transient about the steady value and the effective resonance in the supplied equation. Accept quadrature that regularizes the integrable collapse endpoint.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T5",
+      "paper_part": "T",
+      "number": 5,
+      "id": "q_54ece5f5b8b32e849245583be11fae220dcd9e9dfd71de62398def6c9cc8ef10",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T5",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        16,
+        18
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Exoplanets",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=32",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        35,
+        37
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=35",
+      "official_subpart_points": {
+        "1": 25,
+        "2": 25,
+        "3": 25,
+        "4": 25
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "hold_final_gas_speed_for_wrong_sign_and_missing_gradient_magnitude",
+      "grading_note": "Outward pressure support makes the gas sub-Keplerian. The archived key has the opposite sign from the statement, and the numerical coefficient also requires a specified logarithmic pressure slope. The escape estimate compares thermal and escape scales without modeling a detailed evaporation rate.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T6",
+      "paper_part": "T",
+      "number": 6,
+      "id": "q_f2ae34b56e12755f0d8f9e57d02c37f44f98e7750d14e3b40bd60b301321e42d",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T6",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        19,
+        21
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Cosmology",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=38",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        41,
+        42
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=41",
+      "official_subpart_points": {
+        "1": 16,
+        "2": 16,
+        "3": 16,
+        "4": 16,
+        "5": 36
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "state_dust_only_expanding_branch_for_curvature_discussion",
+      "grading_note": "The effective potential after imposing conserved dust mass is proportional to minus one over scale factor. Compare its intersection with the curvature-dependent energy and describe expansion or recollapse under the stated dust-only assumptions.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T7",
+      "paper_part": "T",
+      "number": 7,
+      "id": "q_dae76536e95a951897d669cb44bbe55eff1bc05fd7dc56e0a318872040f0369f",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T7",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        22,
+        24
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Nanotechnology",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=43",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        46,
+        51
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=46",
+      "official_subpart_points": {
+        "1": 15,
+        "2": 20,
+        "3": 40,
+        "4": 25
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "correct_parallel_resistance_units_and_state_tunnel_model",
+      "grading_note": "The printed parallel resistance is its reciprocal. Combining each spin channel in series and the two channels in parallel gives a value with resistance units. The key diagrams use antiparallel magnetization for the high-resistance state. State the tunnel barrier and dot confinement assumptions.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T8",
+      "paper_part": "T",
+      "number": 8,
+      "id": "q_3cad8a4c430bfa1fdd1ddbb0d810adf5e1f307cc2a8b1ccb233cedc14205af60",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T8",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        25,
+        27
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Cosmological Consequences of Scalar Fields",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=52",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        55,
+        57
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=55",
+      "official_subpart_points": {
+        "1": 20,
+        "2": 20,
+        "3": 30,
+        "4": 30
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "allow_homogeneous_mode_unless_boundary_condition_supplied",
+      "grading_note": "Slow roll requires neglecting scalar acceleration and taking the potential slope approximately constant for the displayed relation. For the sourced equation, the published solution drops a homogeneous velocity mode using a further early-time assumption. A value of the field today alone does not remove that mode.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T9",
+      "paper_part": "T",
+      "number": 9,
+      "id": "q_7e5767b982db334b3aee6c55a50dd1c6743558a09c76178e165ffebdb73704d6",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T9",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        28,
+        29
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Electromagnetism",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=58",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        60,
+        61
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=60",
+      "official_subpart_points": {
+        "1": 10,
+        "2": 20,
+        "3": 35,
+        "4": 35
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "require_positive_normal_energy_for_transmission",
+      "grading_note": "At the interface conserve tangential velocity and use energy conservation for the normal component. The formula for the displaced exit only applies to transmission, with grazing or reflection otherwise.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T10",
+      "paper_part": "T",
+      "number": 10,
+      "id": "q_dae5a1a5dd0086c239a5ca8ab98dfeaba31f291b1eea69fa7c002f48c77e0e77",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T10",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        30,
+        35
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "What can statistical mechanics tell us about pressure, buoyancy and soap bubbles?",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=62",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        68,
+        76
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=68",
+      "official_subpart_points": {
+        "1.1": 8,
+        "1.2c": 4,
+        "1.2d": 4,
+        "1.2e": 4,
+        "2.1": 5,
+        "2.2": 5,
+        "2.3": 5,
+        "2.4": 5,
+        "2.5": 5,
+        "2.6": 5,
+        "3.1": 10,
+        "3.2": 10,
+        "3.3": 10,
+        "4.1": 10,
+        "4.2": 10
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "distinguish_probe_normalization_and_effective_film_tension",
+      "grading_note": "The probe generally removes accessible volume, which affects exact canonical normalization. The stated bubble jump uses an effective total film tension; with the tension of one soap–air interface it receives contributions from both interfaces. Restrict invertibility to nonnegative external pressure.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T11",
+      "paper_part": "T",
+      "number": 11,
+      "id": "q_462b5ba163d77b7cc96a2d1dcfb790e8e8a2945a63789d0feb3d8095264dae9a",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T11",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        36,
+        37
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Medical Physics",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=77",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        79,
+        80
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=79",
+      "official_subpart_points": {
+        "1": 30,
+        "2": 5,
+        "3": 25,
+        "4": 30,
+        "5": 10
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "state_rotating_frame_phase_for_exact_flip",
+      "grading_note": "The pulse in the rotating frame conserves the magnetic moment component along its axis. To reach the y-prime axis exactly the initial moment must be in the y-prime–z plane, with its initial phase and target determining the signed pulse angle.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "plancks",
+      "year": 2021,
+      "part": "T12",
+      "paper_part": "T",
+      "number": 12,
+      "id": "q_1c6f9195e80d1557c3c420ba204d8c2c1bd9b8e928d3b6a67283e5257dfbd743",
+      "source_id": "src_49ceeeacf0f2d7dc9c558655b56f881194c89a8d9043c2498e5602090b749a65",
+      "locator": "theory/T12",
+      "filename": "PLANCKS_2021_T_EN.pdf",
+      "origin": "pdfx/plancks/PLANCKS_2021_T_EN.pdf",
+      "sha256": "d5fe92442f7e3479c884eb0ffcbed30b7a59ac120db5f6f87343d4fff4904bda",
+      "pages": 41,
+      "language": "EN",
+      "page_range": [
+        38,
+        41
+      ],
+      "answer_type": "written",
+      "maximum_points": 100,
+      "competition_format": "team_of_up_to_four_undergraduates_or_masters_students",
+      "title": "Optics",
+      "source_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=81",
+      "official_solution": "pdfx/plancks/PLANCKS_2021_TS.pdf",
+      "official_solution_sha256": "9d1d2eab7fb929cedfa1fccf8fdcc92cd342800d057140d7cea0b825d676ea90",
+      "official_solution_page_range": [
+        85,
+        88
+      ],
+      "official_solution_page_url": "https://plancks.uk/wp-content/uploads/2023/11/plancks2021_problems_solutions.pdf#page=85",
+      "official_subpart_points": {
+        "1": 20,
+        "2": 20,
+        "3": 20,
+        "4": 20,
+        "5": 20
+      },
+      "statement_review": "stored_english_original_and_figures_read",
+      "key_review": "published_structured_solution_read",
+      "grading_status": "hold_frequency_and_energy_for_group_dispersion_and_zero_chirp_limit",
+      "grading_note": "For a material phase index linear in wavelength, the group index is constant at this order. The key instead compares phase velocities, a separate stated modeling assumption if retained. Its final bandwidth formula also gives a nonzero nonlinear increment at zero pulse energy.",
+      "result": "plancks-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

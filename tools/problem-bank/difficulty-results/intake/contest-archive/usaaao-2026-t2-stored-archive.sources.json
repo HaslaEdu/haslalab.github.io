@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_091e1c640168d1e9d2bf049b8d79d449ddeb189bbbd244ea461ca2352b3fa4e9",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P1",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "A gravitational atom",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitation",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "angular_momentum": 2,
+        "force_balance": 2,
+        "radius_expression": 3,
+        "numerical_result": 3
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "force_balance",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "The stationary-neutron approximation and use of the reduced mass are both valid at the specified precision."
+        },
+        {
+          "section": "numerical_result",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "Metres or light years are acceptable when the units are explicit."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Apply a circular two-body gravitational model with quantized angular momentum and compare the resulting length with astronomical distances.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "fixed_neutron_radius_m": 1.1986858e+29,
+        "reduced_mass_relative_separation_m": 1.1993377e+29
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9b0c7a23f31008f7f867eecb234f8ad9e7fcf7c06d0944f488c9d2d7e9dc0205",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P2",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Celestial Sphere: Night at the Observatory",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        3,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_hour_angle": 2,
+        "b_altitude": 5,
+        "c_culmination_clock_time": 3,
+        "d_above_horizon_clock_time": 5
+      },
+      "official_section_maximum_points": [
+        2,
+        5,
+        3,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b_altitude",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "The source gives five for full calculation, four for correct setup with minor arithmetic or rounding errors, and less for incomplete setup."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Find the signed hour angle and altitude, then convert sidereal elapsed intervals to clock time. At zero altitude, the two horizon roots bound the second star’s visibility.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "star_a_hour_angle_hours": -1.5,
+        "star_a_altitude_degrees": 65.94229,
+        "star_a_clock_seconds_to_culmination": 5385,
+        "star_b_clock_hours_visible": 16.13134
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ccfa080ef9675d763f7f8ca38be8a707e224f913961aa23d6783c6bd30e77a07",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P3",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Sky Map Attack!",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15.0,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_latitude": 3,
+        "b_cardinal_points": 2,
+        "c_equator": 2,
+        "d_ecliptic": 2,
+        "e_poles": 3,
+        "f_planet": 1.5,
+        "g_pleiades": 1.5
+      },
+      "official_section_maximum_points": [
+        3,
+        2,
+        2,
+        2,
+        3,
+        1.5,
+        1.5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_latitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "Full three points for 18–24 degrees north. Award 1.5 for the 15–17 or 25–27 degree bands. Without reasoning, the full band receives one point."
+        },
+        {
+          "section": "f_planet",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 8,
+          "condition": "Give one for locating Jupiter and half for its label. A response marking more than one planet receives zero."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the original stereographic chart to infer latitude and draw the observer’s reference directions, two curves and three poles. Identify Jupiter and the Pleiades on the same chart.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "official_solution_figure_pdf_pages": [
+        7
+      ],
+      "original_answer_sheet_status": "not_separately_published_in_issuer_index_original_chart_is_in_paper",
+      "rubric_reference": {
+        "site": "Hanoi",
+        "latitude_degrees": 21,
+        "planet": "Jupiter",
+        "open_cluster": "M45"
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5e097b8019f29ec0445faf5409c600f3f2224fae0c3c4adbbd8e34909e83554a",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P4",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "P4",
+      "title": "Solar Observations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        9,
+        12
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "coordinates_and_dates": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "coordinates_and_dates",
+          "kind": "accepted_alternative",
+          "pdf_page": 12,
+          "condition": "The key independently scores spherical geometry and differential approaches. Exact finite differences in the same circular model are also valid. The key allows adjacent pairs in April 10–15."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Resolve the Sun’s approximately uniform motion along the tilted ecliptic and use the observed one-day change to identify the spring date on the increasing-declination branch.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        9,
+        10
+      ],
+      "independent_reference": {
+        "days_since_equinox_finite_difference": [
+          22.97985,
+          23.97985
+        ],
+        "declination_degrees_for_each_observation": [
+          8.81144,
+          9.17644
+        ],
+        "typical_date_pair": [
+          "April 12",
+          "April 13"
+        ]
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8f92111bfa591462b33efdb1e98d2ffa1eee430e6bbcb25efd0a9ba2dc56344f",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P5",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "P5",
+      "title": "Enceladus geysers",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_system",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        13,
+        14
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_escape": 10,
+        "b_required_pressure": 6,
+        "c_ice_overburden_pressure": 4
+      },
+      "official_section_maximum_points": [
+        10,
+        6,
+        4
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_escape",
+          "kind": "accepted_alternative",
+          "pdf_page": 14,
+          "condition": "An upper bound that adds the full 400 m/s to the orbital speed is sufficient to show the material remains bound to Saturn."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare local escape and Saturn-relative orbital energies, then estimate the pressure difference from the gravity and kinetic heads. Contrast that with the overlying ice weight.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "independent_reference": {
+        "enceladus_escape_speed_m_per_s": 234.5208,
+        "saturn_escape_speed_at_orbit_m_per_s": 17804.9,
+        "saturn_circular_speed_at_orbit_m_per_s": 12589.98,
+        "required_water_pressure_pa": 82750000,
+        "ice_overburden_pressure_pa": 2530000
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c6e2dd7be5bb101bc26b2cbedc08b27b392c2e4e503c050a4e1d8b78e8691ee3",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P6",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 6,
+      "problem_code": "P6",
+      "title": "Build your Own H-R Diagram",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        15,
+        18
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 40,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_colour_magnitude_plot": 18,
+        "b_isochrone_matching": 17,
+        "c_cluster_classification": 5
+      },
+      "official_section_maximum_points": [
+        18,
+        17,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_colour_magnitude_plot",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 16,
+          "condition": "Give nine for the correctly plotted points, three for labeled axes and two for each of up to three correctly labeled features."
+        },
+        {
+          "section": "b_isochrone_matching",
+          "kind": "numeric_tolerance",
+          "pdf_page": 17,
+          "condition": "A distance modulus from 13 to 14 and a distance from 3,900 to 6,400 pc receive the corresponding numeric marks. Allow a visually defensible match within the stated range."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Plot all forty stars with an inverted magnitude axis and identify features. Match age and metallicity using shape and color while allowing a common vertical offset for distance.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "original_table_pdf_pages": [
+        5
+      ],
+      "original_answer_sheet_status": "grid_paper_reproducible_from_original_data",
+      "rubric_reference": {
+        "metallicity_dex": -2,
+        "age_gyr_range": [
+          12,
+          14
+        ],
+        "distance_modulus_range": [
+          13,
+          14
+        ],
+        "distance_pc_range": [
+          3900,
+          6400
+        ],
+        "cluster_class": "globular"
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ad3db5477b95ae5eafe2bf7274bbb0fc48aa253b0bc32677d538cb969ce36d2a",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P7",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Interstellar Flight",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        19,
+        20
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 40,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_propellant_mass": 5,
+        "b_escape_from_planet_and_star": 10,
+        "c_free_fall_time": 5,
+        "d_midpoint_magnitude": 20
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        5,
+        20
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "d_midpoint_magnitude",
+          "kind": "accepted_alternative",
+          "pdf_page": 20,
+          "condition": "Vector dot products and the two cosine laws give the same physical separation. Accept the value obtained consistently from the original coordinates."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Apply the supplied rocket equation, nested orbital energy at two gravity scales and the radial fall scaling. The final part uses two celestial positions, physical separation and the distance modulus.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_table_pdf_pages": [
+        6
+      ],
+      "manual_grading_sections": [
+        "d_midpoint_magnitude"
+      ],
+      "independent_reference": {
+        "propellant_mass_kg": 821516.38,
+        "free_fall_hours": 67.88225,
+        "angular_separation_degrees": 4.247205,
+        "separation_ly": 39.7693,
+        "midpoint_apparent_magnitude": -4.990123
+      },
+      "rubric_reference": {
+        "printed_separation_ly": 41.6,
+        "printed_midpoint_magnitude": -4.89
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1f028f67a8bdc4bd98f2a107df9ac8aa0b2bf1f7811ab89d90dc2da3903bf2be",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P8",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 8,
+      "problem_code": "P8",
+      "title": "Watch Out!",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "special_relativity",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        23,
+        25
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 55,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_galilean": 5,
+        "b_invariance_of_light_speed": 2,
+        "c_receding_signal": 27,
+        "d_initial_energy_momentum": 5,
+        "e_collision": 11,
+        "f_boosted_collision_remnant": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        2,
+        27,
+        5,
+        11,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c_receding_signal",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 23,
+          "condition": "The worked key heading prints 28. The six subcaps and the original paper total 27, and this value preserves the 55-point problem cap."
+        },
+        {
+          "section": "c_receding_signal",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 23,
+          "condition": "In the power part, 2.5 each for rate and photon-energy factors, one for combining them and two for the result."
+        },
+        {
+          "section": "e_collision",
+          "kind": "accepted_alternative",
+          "pdf_page": 25,
+          "condition": "Either exact algebraic prefactors or sufficiently accurate numeric ones are accepted."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Distinguish emission duration from reception duration and transform each photon’s energy. Use energy–momentum conservation for the remnant and then transform its velocity to the moving frame.",
+      "grading_status": "source_verified_with_documented_correction",
+      "official_component_scores": {
+        "c_receding_signal": {
+          "emission_duration": 5,
+          "received_duration": 7,
+          "wavelength": 3,
+          "power": 8,
+          "received_colour": 2,
+          "emitted_colour": 2
+        }
+      },
+      "independent_reference": {
+        "observed_wavelength_nm": 1069.26766,
+        "emission_for_red_nm": 458.25757,
+        "observed_power_fraction": 0.42857142857142855,
+        "total_energy_in_mc_squared": 6.7735027,
+        "initial_momentum_in_mc": 2.8867513,
+        "remnant_rest_mass_in_m": 6.1275611,
+        "remnant_beta_in_a": 0.426182948,
+        "remnant_beta_in_b": 0.031563715
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c73c405d9fbb70ea1f7f8e9ef6ac7e3e77f3f5ee192d35d94fd5e8320d5c5395",
+      "source_id": "src_fecf51d836dc6c1249f6d3218a6f104eddb77c5f2272b4ae8dbd0cb6d42fb8af",
+      "locator": "theory/P9",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 9,
+      "problem_code": "P9",
+      "title": "Neutron Star Dynamics!",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2026_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "sha256": "7bfd78cd05796d0a6e6090caa4b3dc70b34b1f7356786301e8b28d0d24096f13",
+      "pages": 12,
+      "page_range": [
+        9,
+        12
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T2S.pdf",
+      "official_solution_sha256": "e453334d8fc1ac5663ff367d5ce288b2166f3f21100c40144b9593249314038b",
+      "official_solution_page_range": [
+        29,
+        33
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 85,
+      "paper_maximum_points": 300,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_braking_law": 10,
+        "b_accretion": 8,
+        "c_gravitational_waves": 40,
+        "d_dipole_radiation": 27
+      },
+      "official_section_maximum_points": [
+        10,
+        8,
+        40,
+        27
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c_gravitational_waves",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 31,
+          "condition": "With the supplied phase origin Qxx double-dot varies as cosine of 2Ωt. One hxx line prints sine, while its amplitude and frequency are correct."
+        },
+        {
+          "section": "d_dipole_radiation",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 33,
+          "condition": "The four trend choices are 1.5 each plus one point for all correct."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Derive the braking-index identity, compare accretion models and evolve the rotating quadrupole and magnetic dipole. The plotted signal requires tracking both amplitude and changing period.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        10,
+        11
+      ],
+      "official_solution_figure_pdf_pages": [
+        32
+      ],
+      "original_answer_sheet_status": "sketch_and_choice_grid_reproducible_from_original_paper",
+      "official_component_scores": {
+        "a_braking_law": {
+          "identity": 5,
+          "time_exponent": 3,
+          "exponential_case": 2
+        },
+        "b_accretion": {
+          "angular_momentum": 2,
+          "constant_density": 3,
+          "constant_radius": 3
+        },
+        "c_gravitational_waves": {
+          "quadrupole": 12,
+          "second_derivatives": 7,
+          "strain": 3,
+          "power": 6,
+          "braking_index": 6,
+          "sketch": 6
+        },
+        "d_dipole_radiation": {
+          "second_derivative": 4,
+          "constant_dipole": 5,
+          "time_dependent_dipole": 9,
+          "decay": 2,
+          "classification": 7
+        }
+      },
+      "independent_reference": {
+        "constant_density_accretion_braking_index": 1.6,
+        "constant_radius_accretion_braking_index": 2,
+        "gravitational_wave_braking_index": 5,
+        "magnetic_dipole_braking_index": 3,
+        "crab_comparison": [
+          "toward",
+          "away",
+          "toward",
+          "away"
+        ]
+      },
+      "result": "usaaao-2026-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

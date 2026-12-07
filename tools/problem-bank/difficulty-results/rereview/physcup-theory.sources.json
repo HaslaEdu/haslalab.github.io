@@ -1,0 +1,1791 @@
+{
+  "competition": "physcup",
+  "questions": [
+    {
+      "id": "physcup-2026-T1~1",
+      "competition": "physcup",
+      "year": 2026,
+      "part": "T1",
+      "number": 1,
+      "title": "두 평면 사이의 벽돌",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T1_EN.pdf",
+      "problem_sha256": "893df43f6d8b7407602c085080a9750030cd790dac82f89414a7c6a3782cf1a8",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2026-problem-1/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_both_moving_contact_relative_velocities",
+      "grading_note": "The two dry-friction forces have the same magnitude and act opposite to different slip velocities. The difference of distances to the two foci in velocity space is invariant. Credit that reduction and the arbitrary-speed integral before the requested evaluation.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T1S.pdf",
+      "solution_sha256": "74fe3b8545d0929358e86b8be6d11f398cc582bb733e636410f7a4c1134b6e1c",
+      "solution_pages": [
+        1,
+        20
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2026-p1-best-solutions-and-final-results/",
+      "published_submissions": 329,
+      "published_correct_submissions": 182,
+      "published_pre_first_hint_correct_submissions": 119,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "2245160b24d0e98e3492b8a03e2d95b8cab352b1e31bfddc697d95adaea1b8f6"
+    },
+    {
+      "id": "physcup-2026-T2~2",
+      "competition": "physcup",
+      "year": 2026,
+      "part": "T2",
+      "number": 2,
+      "title": "다중 흐름 기체",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T2_EN.pdf",
+      "problem_sha256": "8a4b218b2c2308570c33b3a61662ad2758dc539cec0f6cd8d3eeaa9ecfd64efc",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2026-problem-2/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "compare_collision_column_density_to_ballistic_peak_formation",
+      "grading_note": "Local compression gives several free-streaming arrival branches. Thermal broadening bounds the smallest useful scale while integrated binary collisions can erase the contrast. The problem permits order-of-magnitude prefactors.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T2S.pdf",
+      "solution_sha256": "b25332231ac17d7b4729a999da0c4957e62b217bbc0c6acbb747be34aa18b0e2",
+      "solution_pages": [
+        1,
+        16
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2026-p2-best-solutions-and-final-results/",
+      "published_submissions": 144,
+      "published_correct_submissions": 33,
+      "published_pre_first_hint_correct_submissions": 5,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "927757e0dec42903a5ac3f033467753460210e7f936d859217edaa6e20dbe92f"
+    },
+    {
+      "id": "physcup-2026-T3~3",
+      "competition": "physcup",
+      "year": 2026,
+      "part": "T3",
+      "number": 3,
+      "title": "무한 팔각형 LC 격자",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T3_EN.pdf",
+      "problem_sha256": "4c18d370b1a343ca4740735175d02d244fa4be99c12ed7d6a67739fa97e2daf4",
+      "issuer_statement": "https://physicscup.ee/?page_id=6478",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "preserve_duality_boundary_and_step_response_conditions",
+      "grading_note": "The repeating circuit is self-dual under exchanging suitably scaled inductors and capacitors. Distinguish the terminal excitation from geometric fourfold symmetry. A frequency-independent input impedance gives the ideal step response for an initially unenergized lattice.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://physicscup.ee/wp-content/uploads/2026/09/alon-PC2026_P3.pdf",
+      "solution_pages": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://physicscup.ee/__trashed/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T3S.pdf",
+      "archived_hint_sha256": "64eb20c7ae1b703017df96f4eab4f6596b7070b3b1ed7aa0c9c6f9c2809f8f18",
+      "published_submissions": 88,
+      "published_correct_submissions": 29,
+      "published_pre_first_hint_correct_submissions": 13,
+      "submission_counts_are_not_unassisted_solver_probabilities": true
+    },
+    {
+      "id": "physcup-2026-T4~4",
+      "competition": "physcup",
+      "year": 2026,
+      "part": "T4",
+      "number": 4,
+      "title": "회전하는 그릇 속의 물",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T4_EN.pdf",
+      "problem_sha256": "3d10011acfb03839d26e87fd1f9a533923f02530cbd8351a38d8088db4f02b62",
+      "issuer_statement": "https://physicscup.ee/?page_id=6558",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "identify_dominant_mode_and_cancel_local_added_mass",
+      "grading_note": "Use the nearly two-dimensional incompressible flow, volume conservation and image symmetry in the partitioned vessel. Under generic small perturbations the fastest-growing mode sets the doubling time. The local divergent contribution to passage inertia cancels in the requested difference.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://physicscup.ee/wp-content/uploads/2026/09/Joshua-Wang_PC26_P4.pdf",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2026-p4-best-solutions-and-final-results/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T4S.pdf",
+      "archived_hint_sha256": "acc429c91fe52e27f939591e570f7653174645a9ea668f48303a067fd7ffe00c",
+      "published_submissions": 59,
+      "published_correct_submissions": 37,
+      "published_pre_first_hint_correct_submissions": 12,
+      "submission_counts_are_not_unassisted_solver_probabilities": true
+    },
+    {
+      "id": "physcup-2026-T5~5",
+      "competition": "physcup",
+      "year": 2026,
+      "part": "T5",
+      "number": 5,
+      "title": "수정 구슬",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T5_EN.pdf",
+      "problem_sha256": "666fdfb20cae3e6e2f4721bfd3db9abc4e995fc3f13d64e475c30efa959cf6cf",
+      "issuer_statement": "https://physicscup.ee/?page_id=6652",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_caustic_and_critical_ray_to_find_escaped_fraction",
+      "grading_note": "Measure lengths against the marked diameter. Use the bright caustic and the directly illuminated boundary to infer the index, then combine the two escape cones. The published image applies intensity enhancement to the weakly scattered background.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T5S.pdf",
+      "solution_sha256": "487868d69bd8c96cb0cea35baf3159edba5621c1e9ac9935d6c4eccd1664c1ba",
+      "solution_pages": [
+        1,
+        14
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2026-p5-best-solutions-and-final-results/",
+      "published_submissions": 64,
+      "published_correct_submissions": 24,
+      "published_pre_first_hint_correct_submissions": 12,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2026_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "6cb64910aa29436131fe4a2eb1f9918b78eab3eca8d6a0dccaafbf8a99b45b6a"
+    },
+    {
+      "id": "physcup-2025-T1~1",
+      "competition": "physcup",
+      "year": 2025,
+      "part": "T1",
+      "number": 1,
+      "title": "상호작용 힘",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T1_EN.pdf",
+      "problem_sha256": "78ebb4514d6579d61b368ee5d2a61765315b89d7bc446cee974b11707c8703bb",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2025-problem-1/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_induced_external_quadrupole_and_secondary_spherical_response",
+      "grading_note": "The rotation induces an axisymmetric electric quadrupole around the first sphere; compute the leading induced interaction on the nonrotating conductor. Accept a controlled harmonic expansion or uniqueness construction. Check both the distance and resistive-scale conditions.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T1S.pdf",
+      "solution_sha256": "d2464eff65040b793d3f8ce5c5ae94cfd7f90cb322af4f4600d31b6de0db1cde",
+      "solution_pages": [
+        1,
+        24
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2025-p1-best-solutions-and-final-results",
+      "published_submissions": 233,
+      "published_correct_submissions": 63,
+      "published_pre_first_hint_correct_submissions": 41,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "b8dfcc3e852314affc78b3d855346de1de25a84c6233e3103ea5b18edb8f75e1"
+    },
+    {
+      "id": "physcup-2025-T2~2",
+      "competition": "physcup",
+      "year": 2025,
+      "part": "T2",
+      "number": 2,
+      "title": "정사면체 새 떼",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T2_EN.pdf",
+      "problem_sha256": "fff23202b46accd5fe541bb7bec4d8443faff8b99af59b0b874e89a1c3100bf0",
+      "issuer_statement": "https://physicscup.ee/?page_id=5652",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "admit_reduced_symmetric_pursuit_or_validated_numerical_integration",
+      "grading_note": "Four-cycle symmetry reduces the motion but the tetrahedron need not stay regular. The published solutions use two evolving lengths, an inscribed cuboid, or numerical integration of the full pursuit equations. The requested path length includes the final collision limit.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T2S.pdf",
+      "solution_sha256": "53824fe3588a83953708e511c7495dd8b4523b6c318bdcf40c1a6fa45284a670",
+      "solution_pages": [
+        1,
+        25
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2025-p2-best-solutions-and-final-results/",
+      "published_submissions": 256,
+      "published_correct_submissions": 111,
+      "published_pre_first_hint_correct_submissions": 61,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "4ed30ccb764771d4c16520594c601531bae98be964c101ef67510aae0d8ae913"
+    },
+    {
+      "id": "physcup-2025-T3~3",
+      "competition": "physcup",
+      "year": 2025,
+      "part": "T3",
+      "number": 3,
+      "title": "진동하는 피스톤",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T3_EN.pdf",
+      "problem_sha256": "807a6b95d29b1349e99775ec4fc02f6e1b3568e2113d30f903c844cccf4e026d",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2025-problem-3/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "account_for_unequal_incident_flux_and_fast_thermalization",
+      "grading_note": "The approaching and retreating piston encounter different molecular subsets. The averaged energy gain uses the flux-weighted distribution, and the stated inequalities ensure that internal thermalization is fast relative to warming. Use the evolving speed to find its doubling time.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T3S.pdf",
+      "solution_sha256": "0de2ad804646b8171c82773e72286fcfd132ebb37d46a880e7971a47f4795c5c",
+      "solution_pages": [
+        1,
+        22
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2025-p3-best-solutions-and-final-results/",
+      "published_submissions": 159,
+      "published_correct_submissions": 60,
+      "published_pre_first_hint_correct_submissions": 25,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "3f255f3737b5c27d9dbc5e51fc23ffbb64579315a7e231f5830acc4a02cd5d5f"
+    },
+    {
+      "id": "physcup-2025-T4~4",
+      "competition": "physcup",
+      "year": 2025,
+      "part": "T4",
+      "number": 4,
+      "title": "렌즈의 축",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T4_EN.pdf",
+      "problem_sha256": "a30b350daa2f4b167375aa3ebabe660a09a3286bfb77c2497b91810f68b222c3",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2025-problem-4/",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "grading_status": "require_geometric_construction_and_original_geogebra",
+      "grading_note": "Find the axis from projective imaging of the circular profile, for instance through homothety or the focal plane. The original rules require deterministic allowed construction tools and an eight-decimal slope. Link the editable official figure before assessing the construction.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T4S.pdf",
+      "solution_sha256": "65ac4b4f05e1cada9b66843c44eeb15f2e94988036bc3388f3879d2f4e2f9292",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2025-p4-best-solutions-and-final-results/",
+      "published_submissions": 93,
+      "published_correct_submissions": 79,
+      "published_pre_first_hint_correct_submissions": 31,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "9446c3bf3e02d275b66cf26013f68e7e4d606967b30812ce815aa4ec49456bf5",
+      "required_construction_artifact": "https://www.ioc.ee/~kalda/ipho/PC25-P4.ggb",
+      "awarded_response_format": "geometric construction plus numeric slope"
+    },
+    {
+      "id": "physcup-2025-T5~5",
+      "competition": "physcup",
+      "year": 2025,
+      "part": "T5",
+      "number": 5,
+      "title": "위성 궤도",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T5_EN.pdf",
+      "problem_sha256": "2bebcdf88ad28a5c868861eef60bc6560fc687d5300ad7992c9286c7601024ae",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2025-problem-5/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "derive_circular_velocity_hodograph_and_check_orbit_case",
+      "grading_note": "Express the three velocity vectors as points on the Keplerian circular hodograph and determine its centre offset relative to the radius. Use the stipulated perpendicular and antiparallel directions and verify the resulting eccentricity is compatible with a bound orbit.",
+      "scoring_rules_url": "https://physicscup.ee/participate/",
+      "initial_base_points": 1.0,
+      "published_hint_penalty_per_hint": 0.1,
+      "notified_almost_correct_multiplier": 0.95,
+      "notified_incorrect_multiplier": 0.9,
+      "self_corrected_almost_correct_multiplier": 0.97,
+      "self_corrected_incorrect_multiplier": 0.95,
+      "base_points_are_not_full_score": true,
+      "numerical_rubric_status": "competition_hints_and_submission_penalties_published",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T5S.pdf",
+      "solution_sha256": "3636ee4fbc18981ce415b40b01220fe86491d39530f87dccd3392b9efb759215",
+      "solution_pages": [
+        1,
+        16
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2025-p5-best-solutions-and-final-results/",
+      "published_submissions": 137,
+      "published_correct_submissions": 104,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2025_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "026114aa6a5dd2644be5279b782fc51738855c2d719182cc2a19625c9dcd6863"
+    },
+    {
+      "id": "physcup-2024-T1~1",
+      "competition": "physcup",
+      "year": 2024,
+      "part": "T1",
+      "number": 1,
+      "title": "다이빙하는 원기둥",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T1_EN.pdf",
+      "problem_sha256": "e97c1e360e46427dde220391b9430eae67b5d901e859b28edb1ff383651506a3",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2024-problem-1",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_immediate_impact_velocity_jump_and_free_surface_added_mass",
+      "grading_note": "The published key includes source frames, time-height data and speed measurements around entry. Use the first interval after impact and the free-surface half-disc added mass. Later frames include a growing immersed volume. Numerical precision is limited by the recording.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T1S.pdf",
+      "solution_sha256": "744b5c63fe7e610a752e1952352182cf099ea01926ff68f9c83d5faa719cccb8",
+      "solution_pages": [
+        1,
+        38
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2024-p1-best-solutions-and-final-results/",
+      "published_submissions": 136,
+      "published_correct_submissions": 22,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "0bbee0f02cad9aa5eabb66dc2994983ba867dea073f50f6a73e27f0d2a0149d7",
+      "video_url": "https://physicscup.ee/wp-content/uploads/2024/FallingDisc.mp4",
+      "video_access": "original_video_not_downloadable_key_reproduces_near_impact_frames",
+      "video_frame_figure_pages": [
+        31,
+        37
+      ],
+      "experiment_expected_artifact": "video_frame_measurements"
+    },
+    {
+      "id": "physcup-2024-T2~2",
+      "competition": "physcup",
+      "year": 2024,
+      "part": "T2",
+      "number": 2,
+      "title": "원의 상",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T2_EN.pdf",
+      "problem_sha256": "915d1b73acf6bcbe91a11c120a0d4cb57eef16c0dba236bf7118268ff3477f6c",
+      "issuer_statement": "https://physicscup.ee/?page_id=4614",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "grading_status": "require_geometric_construction_of_lens_centre",
+      "grading_note": "Use the nearer focus and the given ellipse to construct the lens centre. Accept equivalent exact constructions with focal planes or homothetic circles. The original submission needs an allowed GeoGebra construction and coordinates to five decimals.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T2S.pdf",
+      "solution_sha256": "8f412ce60efd6b873f06740d48508500059e7bffff1efc36dbf056f1be6ba9dc",
+      "solution_pages": [
+        1,
+        23
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2024-p2-best-solutions-and-final-results",
+      "published_submissions": 106,
+      "published_correct_submissions": 80,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "d71bea9bfe9e29a910b5fa0f797e6eba71f0611410eb6a204a689ff1b3b00c3b",
+      "required_construction_artifact": "https://www.ioc.ee/~kalda/PC2024-Pr-2.ggb",
+      "awarded_response_format": "geometric construction plus centre coordinates"
+    },
+    {
+      "id": "physcup-2024-T3~3",
+      "competition": "physcup",
+      "year": 2024,
+      "part": "T3",
+      "number": 3,
+      "title": "고철 분류",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T3_EN.pdf",
+      "problem_sha256": "3f5619644bc778e3f706be618879d8828ed83e6f5b96bb5ad2c1c08e238e63db",
+      "issuer_statement": "https://physicscup.ee/?page_id=4761",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "derive_shape_dependent_induced_moment_before_comparing_pickup_heights",
+      "grading_note": "The vertical field induces moments limited by the different demagnetizing factors of the small sphere and thin plate. Compare magnetic force per mass at threshold. A force derived from induced energy must account for the half factor.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T3S.pdf",
+      "solution_sha256": "c2b1ae9c0dfe24b4a8b7fc8bdd1b07df6ad7aa92ff396f0888afc395a9e43f0b",
+      "solution_pages": [
+        1,
+        17
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2024-p3-best-solutions-and-final-results",
+      "published_submissions": 73,
+      "published_correct_submissions": 56,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "5d7b545fda5f227666f7288d56b876474d3e5f0e6e37e8453ca991876b798576"
+    },
+    {
+      "id": "physcup-2024-T4~4",
+      "competition": "physcup",
+      "year": 2024,
+      "part": "T4",
+      "number": 4,
+      "title": "위성들",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T4_EN.pdf",
+      "problem_sha256": "4c2ca3e6aa748f2049e49c7163c8a9d8ec65de18be5a42734a103e686cf3fe3d",
+      "issuer_statement": "https://physicscup.ee/?page_id=4872",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "interpret_maximum_as_supremum_over_dense_relative_phases",
+      "grading_note": "The incommensurate periods densely sample the two orbital phases. In velocity space add the radii of the circular hodographs to the separation of their centres. An actual attaining time need not occur for an arbitrary initial phase.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T4S.pdf",
+      "solution_sha256": "2765e43aced15af8a5bb9d1048eca0c84bd8f937eedf1664b7b0ab5750cebd76",
+      "solution_pages": [
+        1,
+        19
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2024-p4-best-solutions-and-final-results/",
+      "published_submissions": 91,
+      "published_correct_submissions": 71,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "fd2255a8ebb9c2fdf00c118642785ca59fb2184ab81a78b12b9d16daae1ed9fa"
+    },
+    {
+      "id": "physcup-2024-T5~5",
+      "competition": "physcup",
+      "year": 2024,
+      "part": "T5",
+      "number": 5,
+      "title": "수도관",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T5_EN.pdf",
+      "problem_sha256": "df80b58e50aa7081da52b76f9914972cbf13e54fb8c57fc69c6bb34500f5dca9",
+      "issuer_statement": "https://physicscup.ee/?page_id=5177",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_transient_cylindrical_diffusion_and_validate_long_wait_limit",
+      "grading_note": "The soil spreading resistance grows logarithmically with time and the water excess temperature decays along the pipe. Use soil properties for diffusivity, and preserve the order-of-magnitude scope and long waiting time approximation.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T5S.pdf",
+      "solution_sha256": "f96038e18e93272e1e0f857a231ea90114c499b60f296f7ba7f51bc14ae32344",
+      "solution_pages": [
+        1,
+        14
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2024-p5-best-solutions-and-final-results/",
+      "published_submissions": 27,
+      "published_correct_submissions": 10,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2024_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "76e92955018341eeff38f94bf1e53484d5d4055c84a639a91c67e69fa43a6cda"
+    },
+    {
+      "id": "physcup-2023-T1~1",
+      "competition": "physcup",
+      "year": 2023,
+      "part": "T1",
+      "number": 1,
+      "title": "가라앉는 원기둥",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T1_EN.pdf",
+      "problem_sha256": "a8723963c3278e1dd05c80121efd4b0a9d42120c0e67ca8e195b70338021364e",
+      "issuer_statement": "https://physicscup.ee/?page_id=3681",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "check_asymptotic_gap_flow_added_inertia",
+      "grading_note": "Between the cylinder and the bottom the dominant added inertia grows as the gap closes. The stated hierarchy permits neglecting the cylinder inertia at leading order. Use gravity minus buoyancy and check the finite time in the gap-closing limit.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T1S.pdf",
+      "solution_sha256": "f45d75b2d54831eb7088fb705286e5aa519842b84d92e8301a1e4aea73cbc783",
+      "solution_pages": [
+        1,
+        19
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2023-p1-best-solutions-and-final-results/",
+      "published_submissions": 290,
+      "published_correct_submissions": 70,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "8c7712139c31a6dd541e5f1def40101c59a436ff2b7992cfd6203d0cc1436803"
+    },
+    {
+      "id": "physcup-2023-T2~2",
+      "competition": "physcup",
+      "year": 2023,
+      "part": "T2",
+      "number": 2,
+      "title": "도선 속의 상전이",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T2_EN.pdf",
+      "problem_sha256": "a43f5acfd83f02c038a75e8b8f235da5bfee15b6e74d5d10fd6f9107a28df8ee",
+      "issuer_statement": "https://physicscup.ee/?page_id=3795",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "grade_both_hysteresis_branches_and_transition_kinks",
+      "grading_note": "Tiny variations select where a phase first nucleates. Resolve heat transfer at the moving boundary to determine the mixed-phase branch, include the rapid jumps and distinguish increasing from decreasing voltage. The official task requires the qualitative shape and all break values.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T2S.pdf",
+      "solution_sha256": "7e8797097c12af097ae14634fc966d4886355fbe70e45ac0127ee6fee0b03de1",
+      "solution_pages": [
+        1,
+        27
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2023-p2-best-solutions-and-final-results",
+      "published_submissions": 91,
+      "published_correct_submissions": 25,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "71530a8dd0f6032586dc3ac261e64b286f2df3817bcce803b71e6d5ed401268f"
+    },
+    {
+      "id": "physcup-2023-T3~3",
+      "competition": "physcup",
+      "year": 2023,
+      "part": "T3",
+      "number": 3,
+      "title": "전도성 액체 속의 자석",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T3_EN.pdf",
+      "problem_sha256": "32b6d696e16dd4e50101169c4b37f3d3586d16ebb6f787b7e25dc9dc566916d7",
+      "issuer_statement": "https://physicscup.ee/?page_id=3919",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_frozen_flux_and_incompressibility_to_scale_tube_stress",
+      "grading_note": "The original magnetic flux is retained in the conducting liquid. Follow the links between the moving magnets, conserve flux and incompressible fluid volume, and estimate the required stress integral at large separation. Exact prefactors are optional.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T3S.pdf",
+      "solution_sha256": "d501bdf0235f74ee7b29c54b100444ec7fcf621677296cf7b1533948433cd44a",
+      "solution_pages": [
+        1,
+        20
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2023-p3-best-solutions-and-final-results/",
+      "published_submissions": 62,
+      "published_correct_submissions": 18,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "fc29378017d23a1fc1b159130f365add1422bd18043049cfc0ac77b71bde3101"
+    },
+    {
+      "id": "physcup-2023-T4~4",
+      "competition": "physcup",
+      "year": 2023,
+      "part": "T4",
+      "number": 4,
+      "title": "우주선",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T4_EN.pdf",
+      "problem_sha256": "08809b02c9b2b449e893dae8bbf50e8dd84fc3a0c5e20b024c52d13963ba0702",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2023-problem-4",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "compose_noncollinear_rapidity_steps_in_successive_rest_frames",
+      "grading_note": "Equal proper-time segments give equal rapidities in successive instantaneous rest frames. Perpendicular Lorentz boosts do not commute. Solve the equality of the final and first-segment Lorentz factors on the nonzero-speed branch.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T4S.pdf",
+      "solution_sha256": "e117347818b2c1acbcb5d2c214d49532dc109f8df699e19cc2eb22cf541e2554",
+      "solution_pages": [
+        1,
+        20
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2023-p4-best-solutions-and-final-results/",
+      "published_submissions": 67,
+      "published_correct_submissions": 31,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "b9a3a66032de97c9c65a4784cb8698f6ec12274701d6d76b9dad64a2c9658003"
+    },
+    {
+      "id": "physcup-2023-T5~5",
+      "competition": "physcup",
+      "year": 2023,
+      "part": "T5",
+      "number": 5,
+      "title": "광원",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T5_EN.pdf",
+      "problem_sha256": "a97b59e55af975c139d30eb948dc5936b8ae6e76be73e89fc110794f82f028b7",
+      "issuer_statement": "https://physicscup.ee/?page_id=4157",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "find_shared_foci_from_intersections_of_interference_hyperbolas",
+      "grading_note": "Equal-amplitude coherent light gives phase-matching hyperbola families. Identify their common foci from the displayed maxima and show the construction using the allowed GeoGebra tools. Reduced intensity variation with distance is an explicit approximation.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T5S.pdf",
+      "solution_sha256": "2b6a32081b363377390c62efbfb09acc3aae08f02d43172e06cf2222fabc855b",
+      "solution_pages": [
+        1,
+        24
+      ],
+      "issuer_solution": "https://physicscup.ee/pc2023-p5-best-solutions-and-final-results/",
+      "published_submissions": 35,
+      "published_correct_submissions": 32,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2023_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "aa15bf3bab2911be4d635aa35720767c738b6ecf25f2a5ebcf8cd07a239ec50f",
+      "required_construction_artifact": "https://www.ioc.ee/~kalda/ipho/Diffr.ggb",
+      "awarded_response_format": "geometric construction of three source locations"
+    },
+    {
+      "id": "physcup-2022-T1~1",
+      "competition": "physcup",
+      "year": 2022,
+      "part": "T1",
+      "number": 1,
+      "title": "자화된 공",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T1_EN.pdf",
+      "problem_sha256": "9b70c8e5489c5e58138a17b8b990a4a1137519621285a8fc0fa3b3610644bbfb",
+      "issuer_statement": "https://physicscup.ee/pc2022-p1/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "read_demagnetization_load_line_on_both_hysteresis_curves",
+      "grading_note": "For an isolated uniformly magnetized sphere, the demagnetizing field gives a fixed load line. Find the load-line intersections with both temperature curves. The difference in magnetisation times sphere volume is the moment loss.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T1S.pdf",
+      "solution_sha256": "58ea149fa6331eea3ee7170dc738a9e59ca171e6c1860755ffb771ed78f0f5b1",
+      "solution_pages": [
+        1,
+        16
+      ],
+      "issuer_solution": "https://physicscup.ee/2022-p1-best-solutions-and-final-results/",
+      "published_submissions": 186,
+      "published_correct_submissions": 79,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "f1396a16e1e8d218e01492984d62ec52c4cf2244b904f7e914ade3688e11d371"
+    },
+    {
+      "id": "physcup-2022-T2~2",
+      "competition": "physcup",
+      "year": 2022,
+      "part": "T2",
+      "number": 2,
+      "title": "가장 빠른 한 바퀴",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T2_EN.pdf",
+      "problem_sha256": "515d21fc1d3ed9bde5b0affd2c2e17a3c8eafa820dac2dde4fd8c6ebcf6dffaa",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2022-problem-2/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "enforce_friction_bound_and_smooth_vertex_optimum",
+      "grading_note": "The optimum saturates the acceleration bound and uses a symmetric trajectory through the house vertices. A corner would require stopping. Use the velocity-space catenary or an equivalent variational proof to find the smooth optimum.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T2S.pdf",
+      "solution_sha256": "8ac51299729a956d52070aeca97a654ea3da30eed68969f8c44950c6626b52b3",
+      "solution_pages": [
+        1,
+        35
+      ],
+      "issuer_solution": "https://physicscup.ee/2022-p2-best-solutions-and-final-results",
+      "published_submissions": 122,
+      "published_correct_submissions": 38,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "68218d7947b0154d28e6f5fda6ca0280b692b6c38d9b5fa8eb94338f3eb4ad62"
+    },
+    {
+      "id": "physcup-2022-T3~3",
+      "competition": "physcup",
+      "year": 2022,
+      "part": "T3",
+      "number": 3,
+      "title": "광자 로켓",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T3_EN.pdf",
+      "problem_sha256": "5be59c8679a779176fef1a6877c42e5a2539c91c592106c2b749b105faec0219",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2022-problem-3",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_equal_rapidity_allocation_at_minimal_turn_angle",
+      "grading_note": "Four-momentum conservation makes each photon-propulsion rapidity a logarithm of the corresponding mass ratio. Compose the boosts with the angle in the intermediate rest frame and optimize the allocation under the fixed total mass ratio.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T3S.pdf",
+      "solution_sha256": "479a7111bd64d8fe12d74b770fd0395c41f5dcf34d3eed25e246fe42335f9728",
+      "solution_pages": [
+        1,
+        20
+      ],
+      "issuer_solution": "https://physicscup.ee/2022-p3-best-solutions-and-final-results/",
+      "published_submissions": 67,
+      "published_correct_submissions": 39,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "f611bc624c0fe92a008687bbe2dd2299fb05e6d1616ccb17e479a3b26333ff00"
+    },
+    {
+      "id": "physcup-2022-T4~4",
+      "competition": "physcup",
+      "year": 2022,
+      "part": "T4",
+      "number": 4,
+      "title": "한 점의 상",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T4_EN.pdf",
+      "problem_sha256": "169c9c51368c4406df531983a17c9b6a5ca303e2566822f1ee79621350d8536c",
+      "issuer_statement": "https://physicscup.ee/?page_id=3297",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "reconstruct_projective_image_by_cross_ratio",
+      "grading_note": "The three image points determine the fourth through the cross ratio of the four equally spaced object points. A ruler-and-compass projective construction avoids treating image points as equally spaced. Require the source GeoGebra file and coordinates to three decimals.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T4S.pdf",
+      "solution_sha256": "261ae16bdd5d928ec21794450c2c6bf554cc0ee00a07042cb9dfbac8ab62ab2c",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "issuer_solution": "https://physicscup.ee/2022-p4-best-solutions-and-final-results/",
+      "published_submissions": 50,
+      "published_correct_submissions": 43,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "dfe91cf9d59858d696b63fa9e14303e9d9d6079e3a320e7bdf3d8d33eb9ed5ca",
+      "required_construction_artifact": "https://www.ioc.ee/~kalda/ipho/4-points.ggb",
+      "awarded_response_format": "geometric construction plus fourth-point coordinates"
+    },
+    {
+      "id": "physcup-2022-T5~5",
+      "competition": "physcup",
+      "year": 2022,
+      "part": "T5",
+      "number": 5,
+      "title": "위성",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T5_EN.pdf",
+      "problem_sha256": "b9d55edd04ed91288c675a0365eac1df2b967cff0b9e8c2c30761c407848fe00",
+      "issuer_statement": "https://physicscup.ee/?page_id=3417",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "optimize_grey_emissivities_and_reversible_engine_temperatures",
+      "grading_note": "The two faces obey grey radiative balance and an ideal internal engine. Establish the optimal face emissivities and solve the remaining temperature-ratio extremum to the requested numerical precision, neglecting the background as specified.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T5S.pdf",
+      "solution_sha256": "a95c21befc78270bd7da98e568927e0b7c6ec4a49a3c9b3a7a9dfa028f38dcdd",
+      "solution_pages": [
+        1,
+        13
+      ],
+      "issuer_solution": "https://physicscup.ee/2022-p5-best-solutions-and-final-results/",
+      "published_submissions": 55,
+      "published_correct_submissions": 28,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2022_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "1337a53e08daccf746743ab7a256581b825f5b33c2cac5fa37bae582f7855329"
+    },
+    {
+      "id": "physcup-2021-T1~1",
+      "competition": "physcup",
+      "year": 2021,
+      "part": "T1",
+      "number": 1,
+      "title": "자기장 속의 아령",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T1_EN.pdf",
+      "problem_sha256": "f8ad439b96af91c5128483edc885828f91f74589e221cdcb947683aad9fbac99",
+      "issuer_statement": "https://physicscup.ee/pc-2021-problem-1/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "conserve_generalized_momentum_with_initial_sphere_polarization",
+      "grading_note": "Electrical dissipation changes energy during reorientation while generalized momentum in the uniform field is conserved. Include the initial polarization of each sphere and the final charge redistribution between them. The separation of sphere centres is larger than the rod length.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T1S.pdf",
+      "solution_sha256": "be15caf473e6d3b35ac20014c7cf9ef1a8f2319642ee7ca69502cc6d2248192e",
+      "solution_pages": [
+        1,
+        26
+      ],
+      "issuer_solution": "https://physicscup.ee/2021-p1-best-solutions-and-final-results/",
+      "published_submissions": 97,
+      "published_correct_submissions": 31,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "47666e81e4e2382f9a0612daf0800bfd299b477232969a83ad1561cc512efdfc"
+    },
+    {
+      "id": "physcup-2021-T2~2",
+      "competition": "physcup",
+      "year": 2021,
+      "part": "T2",
+      "number": 2,
+      "title": "혜성의 궤도",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T2_EN.pdf",
+      "problem_sha256": "512f52d2b93d233e3892bc096f6e5ee3c109c676e16cb630950f251b4ce9c984",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2021-problem-2/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "minimize_hodograph_center_offset_for_two_velocity_points",
+      "grading_note": "Use the equality and orthogonality conditions to place the two velocities in the hodograph plane. Minimize eccentricity among all hodograph circles through those points, checking real allowed orbit branches.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T2S.pdf",
+      "solution_sha256": "886cac402e3d875a4906094340172bf33bb4b61f4314c11aec8993087aaefdf8",
+      "solution_pages": [
+        1,
+        13
+      ],
+      "issuer_solution": "https://physicscup.ee/2021-p2-best-solutions-and-final-results/",
+      "published_submissions": 151,
+      "published_correct_submissions": 95,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "94e8a16428577b6b48bf34fecd904b4b8d64808fdbec246586e5130103c5f587"
+    },
+    {
+      "id": "physcup-2021-T3~3",
+      "competition": "physcup",
+      "year": 2021,
+      "part": "T3",
+      "number": 3,
+      "title": "진동하는 팔각형",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T3_EN.pdf",
+      "problem_sha256": "810ace9828325aafb60192b690b82ad935313a1f1f8166ca0712af4271ef6f7f",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2021-problem-3/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "remove_three_rigid_modes_and_report_degeneracies",
+      "grading_note": "The joints supply angle restoring torques and bar centres and spins both contribute kinetic inertia. Linearized closure and cyclic symmetry leave five nontrivial planar modes with multiplicities two, two and one.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T3S.pdf",
+      "solution_sha256": "0b56150529ceb2c1410239858756279f39a554d3d1951bd09f5e50a4339b62b3",
+      "solution_pages": [
+        1,
+        32
+      ],
+      "issuer_solution": "https://physicscup.ee/2021-p3-best-solutions-and-final-results/",
+      "published_submissions": 61,
+      "published_correct_submissions": 20,
+      "published_pre_first_hint_correct_submissions": null,
+      "submission_counts_are_not_unassisted_solver_probabilities": true,
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "439b929519955b763eb8bf8fbd17052d59598be5168386675adeb6f96d2a361e"
+    },
+    {
+      "id": "physcup-2021-T4~4",
+      "competition": "physcup",
+      "year": 2021,
+      "part": "T4",
+      "number": 4,
+      "title": "전자 기체 속의 충격파",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T4_EN.pdf",
+      "problem_sha256": "d7e6ff0d07191fe403e19154280dbeeeb860d4275ee594b60899537631143f95",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2021-problem-4",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "cover_both_slow_barrier_limits_using_phase_space_transport",
+      "grading_note": "Strong-field confinement makes the gas effectively one-dimensional. Adiabatic phase area is conserved except at separatrix crossing. The published hint and solution distinguish two regimes within the stated slow-barrier inequality, depending on whether the added loop has appreciable area.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T4S.pdf",
+      "solution_sha256": "b764ffc4b066fc227c2a54cab00fdf47971fe31841bd8c1d56c62e2bfbb98a51",
+      "solution_pages": [
+        1,
+        27
+      ],
+      "issuer_solution": "https://physicscup.ee/2021-p4-best-solutions-and-final-results/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "86bc047fa8c0457eaba8ff9fc41bdc885998011c3f8c5e558fe33903d63699d9"
+    },
+    {
+      "id": "physcup-2021-T5~5",
+      "competition": "physcup",
+      "year": 2021,
+      "part": "T5",
+      "number": 5,
+      "title": "비선형 원형 공진기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T5_EN.pdf",
+      "problem_sha256": "00f82df80e1ee1b3a231507304ddeca44ef969fbbc8a8aa6abae0e6ffab9fd40",
+      "issuer_statement": "https://physicscup.ee/physics-cup-taltech-2021-problem-5",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "grading_status": "retain_coherent_coupling_and_pump_depletion_at_optimum",
+      "grading_note": "Use the drawn two-coupler ring and add fields coherently at resonance. Track conversion loss of the pump and different coupling orders for the second harmonic. The optimum occurs when pump outcoupling and conversion losses balance.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T5S.pdf",
+      "solution_sha256": "a45201520035dba193a1afdf318f89333e2537db1bb395517fef4ecdcdf39953",
+      "solution_pages": [
+        1,
+        19
+      ],
+      "issuer_solution": "https://physicscup.ee/2021-p5-best-solutions-and-final-results/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2021_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "8a5e44e5a111ca49be84e9488a3501a3ba36b96c7f901109e74f9f5e6da9a8f4"
+    },
+    {
+      "id": "physcup-2020-T0~0",
+      "competition": "physcup",
+      "year": 2020,
+      "part": "T0",
+      "number": 0,
+      "title": "면저항",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T0_EN.pdf",
+      "problem_sha256": "da9b23d9c19d3b5d37a589b8894b7cbb0222bda8b8399f34d92849c413fb00a0",
+      "issuer_statement": "https://physicscup.ee/problem-0/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "cancel_contact_singularity_and_impose_insulating_boundary",
+      "grading_note": "Subtract the infinite-sheet result using the same electrode geometry. In the disk the boundary has no normal current. Use the paired image construction or streamfunction for the finite change. The issuer published a hint and the archive separately supplies a model solution.",
+      "issuer_solution": "https://physicscup.ee/problem-0/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T0S.pdf",
+      "archived_hint_sha256": "1fc4d221e057ae645e0dfa643d83edd31563a7a95a2559f9854128bb660f7534",
+      "archived_hint_pages": [
+        1,
+        1
+      ],
+      "solution_status": "issuer_hints_and_archived_condensed_model_solution",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T0_S_EN.pdf",
+      "condensed_model_solution_sha256": "c08b6d11b4bbf9bea470f9af05f863fc0c004b62c4b84c681ed501d7226c6d0c"
+    },
+    {
+      "id": "physcup-2020-T1~1",
+      "competition": "physcup",
+      "year": 2020,
+      "part": "T1",
+      "number": 1,
+      "title": "전기장 속 계의 작은 진동",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T1_EN.pdf",
+      "problem_sha256": "ccd33e0beacdc704bac90acea4bfd2385fa9cdb8b6377406f201920225b7b866",
+      "issuer_statement": "https://physicscup.ee/problem-1/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "find_first_nonzero_torque_from_mutual_polarization",
+      "grading_note": "The leading dipoles follow the applied field independently and provide no restoring torque. Mutual polarization produces the first angular stiffness. Keep the dielectric rod isolated and use the two masses in the leading moment of inertia.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T1S.pdf",
+      "solution_sha256": "11c3d3fb5c6002bc411a471bb8560cfd6f40eb3ee79053b799b37c7453ed677e",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "issuer_solution": "https://physicscup.ee/problem-1-best-solutions/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T1_S_EN.pdf",
+      "condensed_model_solution_sha256": "f9bd0b9456ab87c1d337e5ed04314a0d47f1e31486eddfa3ead5e1e5eae301cf"
+    },
+    {
+      "id": "physcup-2020-T2~2",
+      "competition": "physcup",
+      "year": 2020,
+      "part": "T2",
+      "number": 2,
+      "title": "계단 같은 결정 표면",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T2_EN.pdf",
+      "problem_sha256": "8fbec1d7e7d72af779d801537c4e0dfb54221bf4fe04222cd3189759fc268172",
+      "issuer_statement": "https://physicscup.ee/problem-2/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "read_facet_width_and_keep_crystal_area_fixed",
+      "grading_note": "Use the plotted facet width, step slope law and fixed crystal area to compare the step formation and interaction energies. Varying the facet changes the profile prefactor, so it cannot be held fixed during the optimization.",
+      "issuer_solution": "https://physicscup.ee/problem-2/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T2S.pdf",
+      "archived_hint_sha256": "8c9a4d767d774e6abaf7738df192d27052cfd16dca8355c742c70b7e8e5bf38d",
+      "archived_hint_pages": [
+        1,
+        5
+      ],
+      "solution_status": "issuer_hints_and_archived_condensed_model_solution",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "a75ef719ee76d6074138a6b3eb380f691d80843fabc56975ca6d0f3c52bc30e7"
+    },
+    {
+      "id": "physcup-2020-T3~3",
+      "competition": "physcup",
+      "year": 2020,
+      "part": "T3",
+      "number": 3,
+      "title": "실이 끊어지는 점",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T3_EN.pdf",
+      "problem_sha256": "6cdbc6b6402aa054d28541448f1a26a328dd1367633e58704868a739986de11c",
+      "issuer_statement": "https://physicscup.ee/problem-3/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "separate_tension_limit_from_slack_flight_and_first_reattachment",
+      "grading_note": "Test tension along the taut arc before allowing slack free flight. Match the earliest feasible intersection of the projectile path and string-length circle. The ideal inextensible string is assumed to break upon impulsive re-tension.",
+      "issuer_solution": "https://physicscup.ee/problem-3/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T3S.pdf",
+      "archived_hint_sha256": "0a90b3f85390198c357707dadaaa44ee45bfc3db8add26936a70f43c604394b5",
+      "archived_hint_pages": [
+        1,
+        5
+      ],
+      "solution_status": "issuer_hints_and_archived_condensed_model_solution",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "a0fe42e8d5526f60c4ad2ab53e5df0766ef73f0d4dbc8807035effab95edb022"
+    },
+    {
+      "id": "physcup-2020-T4~4",
+      "competition": "physcup",
+      "year": 2020,
+      "part": "T4",
+      "number": 4,
+      "title": "두 판 사이의 열 흐름",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T4_EN.pdf",
+      "problem_sha256": "54b519f2163cb4bfdd54d1620b94fc26be2120c4a7eccda753ebfd89665d981d",
+      "issuer_statement": "https://physicscup.ee/problem-4/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "extract_finite_difference_via_thermal_dipole_reciprocity",
+      "grading_note": "Both total plate fluxes are individually infinite. Compute the change by comparing the two spherical inclusions, using the far-field dipole moment and reciprocity at the fixed-temperature plates.",
+      "issuer_solution": "https://physicscup.ee/problem-4/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T4S.pdf",
+      "archived_hint_sha256": "8c5629a7572fc3b258833e226ec1e8d5185fd56404f2ab2da04ab8960ec12275",
+      "archived_hint_pages": [
+        1,
+        4
+      ],
+      "solution_status": "issuer_hints_and_archived_condensed_model_solution",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "3b9e988095fa191ce61cd51eedc8365368ff2c7068256c6aef2d6c5c1d452534"
+    },
+    {
+      "id": "physcup-2020-T5~5",
+      "competition": "physcup",
+      "year": 2020,
+      "part": "T5",
+      "number": 5,
+      "title": "렌즈 위치 되찾기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T5_EN.pdf",
+      "problem_sha256": "8f52996138ed387bc23ddeaed325311f31ebd00622af29c33af3533fc1ed395c",
+      "issuer_statement": "https://physicscup.ee/problem-5/",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "grading_status": "reconstruct_focal_plane_then_lens_centre_from_two_images",
+      "grading_note": "Use the two drawn ellipses to construct images of parallel and perpendicular object-space lines. Find their vanishing points, determine the focal plane and recover the lens centre and optical axis. The supplied ellipses have the special compatibility required.",
+      "issuer_solution": "https://physicscup.ee/problem-5/",
+      "archived_hint_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T5S.pdf",
+      "archived_hint_sha256": "a75581c59a3c8b168a08d78dce045ef72c3c47abded76c9b7e71b065c0fa0769",
+      "archived_hint_pages": [
+        1,
+        5
+      ],
+      "solution_status": "issuer_hints_and_archived_condensed_model_solution",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2020_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "580a393887761a3d1a2838eba419092eee7bdf8e96385407b8cb889cf20791fa",
+      "required_construction_artifact": "https://physicscup.ee/wp-content/uploads/2020/03/two_ellipses.zip",
+      "awarded_response_format": "lens position and orientation construction"
+    },
+    {
+      "id": "physcup-2019-T1~1",
+      "competition": "physcup",
+      "year": 2019,
+      "part": "T1",
+      "number": 1,
+      "title": "액체 속 금속 물체의 부가 질량",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T1_EN.pdf",
+      "problem_sha256": "1701a5aebb76b085b23be63928ba6f4d5418f860b59f2702ad136b4c3c25309f",
+      "issuer_statement": "https://physicscup.ee/wp-content/uploads/2019/10/PC19-1-v6.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "match_electrical_and_irrotational_velocity_boundary_conditions",
+      "grading_note": "Use the shape property to obtain a uniform interior auxiliary field and translate the electrostatic polarizability to the fluid potential with the correct normal boundary condition. Subtract the displaced-volume contribution where required by the mapping.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T1S.pdf",
+      "solution_sha256": "4d0922c4a0c12c1250ce83a9ac2ccee08e26b2259cc03bddfbd8ee618031edc7",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2019/02.10Dec1636_Foster.pdf"
+    },
+    {
+      "id": "physcup-2019-T2~2",
+      "competition": "physcup",
+      "year": 2019,
+      "part": "T2",
+      "number": 2,
+      "title": "얼음의 열용량과 열기관",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T2_EN.pdf",
+      "problem_sha256": "746a3b0a67cc3e7dff5fcecfc477c06b316da55abff05f5c0991cebf6adc8122",
+      "issuer_statement": "https://physicscup.ee/wp-content/uploads/Archive/Physics_Cup_TalTech_2019/PC19-2-v5.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "select_cooling_root_and_respect_heat_capacity_validity",
+      "grading_note": "Combine entropy and energy balances with partial freezing of water at the melting point. The archived commentary prints the plus sign, while the worked solutions explicitly select the minus sign. The linear ice heat capacity applies only within its temperature range.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T2S.pdf",
+      "solution_sha256": "43b6f07f79e5426c80382b783094d892d00a225b3aabfb2d92a32aaadb7f7fc0",
+      "solution_pages": [
+        1,
+        16
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2019/03.Foster.pdf"
+    },
+    {
+      "id": "physcup-2019-T3~3",
+      "competition": "physcup",
+      "year": 2019,
+      "part": "T3",
+      "number": 3,
+      "title": "빗면 위에서 튀는 공의 포물선 궤적",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T3_EN.pdf",
+      "problem_sha256": "e982dcb3460c5de8dae3a7446f638241f91590870cb74e1e91ad029f3b383708",
+      "issuer_statement": "https://physicscup.ee/wp-content/uploads/Archive/Physics_Cup_TalTech_2019/PC19-3-v4.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "prove_collinearity_of_foci_and_locate_line",
+      "grading_note": "Use equal collision normal speeds and the common mechanical-energy directrix. Show that the foci lie on the line through the initial position at twice the slope angle relative to the horizontal. Accept a geometric or coordinate derivation.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T3S.pdf",
+      "solution_sha256": "a0f5f9352327f22c9c003483caa6932192fa541981cf44568982d29c9530d2ed",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2019/Foster_P3.pdf"
+    },
+    {
+      "id": "physcup-2019-T4~4",
+      "competition": "physcup",
+      "year": 2019,
+      "part": "T4",
+      "number": 4,
+      "title": "무한한 정사각 저항 격자",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T4_EN.pdf",
+      "problem_sha256": "570eb5ff19bd98b572568b310e3cdb16469cf1fd28011070e51ac001f58cac1f",
+      "issuer_statement": "https://physicscup.ee/wp-content/uploads/Archive/Physics_Cup_TalTech_2019/PC19-4-v5.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_rank_one_short_circuit_response_from_four_terminal_resistances",
+      "grading_note": "Model the remote short by a compensating current between the two new connected nodes. Reciprocity expresses its coupling to the measured terminals using the supplied diagonal resistance sequence. The resulting resistance change is nonpositive.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T4S.pdf",
+      "solution_sha256": "783cc1ef0872dad6089dd7bd3baf3e32f098a8bfbbaff26d6803e0111eb9f865",
+      "solution_pages": [
+        1,
+        12
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2019/2.Johanes-Pr4.pdf"
+    },
+    {
+      "id": "physcup-2019-T5~5",
+      "competition": "physcup",
+      "year": 2019,
+      "part": "T5",
+      "number": 5,
+      "title": "계단형 반사 회절 격자",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T5_EN.pdf",
+      "problem_sha256": "0c1e6969912f5993eac4153bb23a9dea09a0f45713a7fe870cb030fa2651d1f4",
+      "issuer_statement": "https://physicscup.ee/wp-content/uploads/Archive/Physics_Cup_TalTech_2019/PC19-5-v6.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "select_brightest_order_in_both_directions_then_sketch_branch_jumps",
+      "grading_note": "Use round-trip phase changes from the two step heights and the single-tread envelope to pick the brightest order. As wavelength varies the chosen branch can jump. Preserve the two-dimensional pattern and its approximate dimensions.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2019_T5S.pdf",
+      "solution_sha256": "f9ae7f0b49be8bce0d624a4857bdd5dbc34f20fd0d45fd0c6b46382824cf71fd",
+      "solution_pages": [
+        1,
+        25
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2019/Lindstrom-Problem5.pdf"
+    },
+    {
+      "id": "physcup-2018-T1~1",
+      "competition": "physcup",
+      "year": 2018,
+      "part": "T1",
+      "number": 1,
+      "title": "무한 저항 격자",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T1_EN.pdf",
+      "problem_sha256": "6d037fdce5a1b6ae967e5061775736497fb30a563e713b34129e24e09e650634",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/PC18-1-v5.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "prove_two_bounds_with_separate_monotone_circuit_changes",
+      "grading_note": "The red and blue resistor values and A/B nodes are fixed by the figure. Construct a lower bound by shorting and an upper bound by cutting separately, and evaluate their ratio. An exact Fourier or equivalent circuit approach can meet the same proof requirement.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T1S.pdf",
+      "solution_sha256": "de5bc49ccd6d39c904cce617a042aaab220d6fe7ddbf8ef2862d572c1f60db8e",
+      "solution_pages": [
+        1,
+        17
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/2-Navneel-0101-07.52.pdf"
+    },
+    {
+      "id": "physcup-2018-T2~2",
+      "competition": "physcup",
+      "year": 2018,
+      "part": "T2",
+      "number": 2,
+      "title": "가속하는 우주선에서 쫓는 미사일",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T2_EN.pdf",
+      "problem_sha256": "ea250147d81a1e4168b4891fb137347f8e530bbe6deea296115be85782ccdf43",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/PC18-2v4.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "apply_proper_acceleration_and_two_timelike_catch_up_events",
+      "grading_note": "Treat the motion as constant proper acceleration in one spatial dimension. The two coasting world lines meet the accelerated world line at separate events. Use proper time on the accelerating observer and keep each initial speed subluminal.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T2S.pdf",
+      "solution_sha256": "bedc17ec99ae0abd6aa4a39c2127cb0f60ff5879dd4c1e176c4b2f3a46aec672",
+      "solution_pages": [
+        1,
+        12
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/ict-poduval.pdf"
+    },
+    {
+      "id": "physcup-2018-T3~3",
+      "competition": "physcup",
+      "year": 2018,
+      "part": "T3",
+      "number": 3,
+      "title": "강자성 원기둥에 감은 고리의 인덕턴스",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T3_EN.pdf",
+      "problem_sha256": "dcf20d0462ac1a26bd8435029c8d31c907e5092d95678d0e2a8464b4d1b26f29",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/PC18-3-v9.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "justify_logarithmic_cutoff_and_axial_flux_scale",
+      "grading_note": "Use Ampère and flux continuity inside and outside the high-permeability cylinder. The radial exterior field has a limited inverse-radius range, so its logarithmic integral must be cut off consistently with the axial decay scale.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T3S.pdf",
+      "solution_sha256": "811f3d5bd471021b17fced69b181882d2e2055819c81e5615b4b772a2986b535",
+      "solution_pages": [
+        1,
+        17
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/Sakura.pdf"
+    },
+    {
+      "id": "physcup-2018-T4~4",
+      "competition": "physcup",
+      "year": 2018,
+      "part": "T4",
+      "number": 4,
+      "title": "V자 그릇 속 물의 진동",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T4_EN.pdf",
+      "problem_sha256": "a2c8c1f24acb423fc0678ba22db961c17695e71db3c94ef81fa3f4dc12e1a1e5",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/PC18_4-v5.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "derive_constrained_symmetric_flow_and_two_energy_curvatures",
+      "grading_note": "The ropes and hinge set the plate geometry, while the telescopic surface imposes a flat water top. Find static centre-of-mass equilibrium, then calculate the symmetric potential-flow kinetic energy and the small-oscillation stiffness.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T4S.pdf",
+      "solution_sha256": "aa24191c7756e32a2c3a75309a28d5ef80dde79471b8ac6b90c4cc1d3f89f25a",
+      "solution_pages": [
+        1,
+        13
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/Bergamaschi-4.pdf"
+    },
+    {
+      "id": "physcup-2018-T5~5",
+      "competition": "physcup",
+      "year": 2018,
+      "part": "T5",
+      "number": 5,
+      "title": "진공 속 흑체 구의 평균 자유 경로",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T5_EN.pdf",
+      "problem_sha256": "bfeb57e617375698f7952e961a1487e4329afa37e6d754dba614f9478356113d",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/PC18-5-v4.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "infer_thermal_speed_and_accumulate_photon_recoil_variance",
+      "grading_note": "The temperature specifies an isotropic radiation bath and thermally equilibrated translational motion. Estimate photon rates and stochastic recoil from absorption and emission, then use a correlation time for a typical change of momentum direction.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2018_T5S.pdf",
+      "solution_sha256": "48783b8b184d5124acad9896b4dccae53d9f0147db7c659183cf3a4453be647c",
+      "solution_pages": [
+        1,
+        14
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2018/dolteanu.pdf"
+    },
+    {
+      "id": "physcup-2017-T1~1",
+      "competition": "physcup",
+      "year": 2017,
+      "part": "T1",
+      "number": 1,
+      "title": "점전하와 원형 금속 원판 사이의 힘",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T1_EN.pdf",
+      "problem_sha256": "9d82ccd54a9a08810f3ab6e531ec49e58d70b8cdffdea3d1db980c0b15c8aaea",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/PC17-1-v5.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_neutral_disc_and_spatially_varying_tangential_field",
+      "grading_note": "The isolated disk stays neutral and responds at leading order to variation of the off-axis tangential field. Estimate the induced interaction in the far-field limit; an exact prefactor was a bonus rather than a prerequisite.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T1S.pdf",
+      "solution_sha256": "d0896f2eb8a7aed5b1b44555579fc8d6bf99490d9674d70825a7d7abe1d06c64",
+      "solution_pages": [
+        1,
+        23
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/1_Tiwary.pdf"
+    },
+    {
+      "id": "physcup-2017-T2~2",
+      "competition": "physcup",
+      "year": 2017,
+      "part": "T2",
+      "number": 2,
+      "title": "n각형 저항 회로",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T2_EN.pdf",
+      "problem_sha256": "726a2ca6b2360c204d41236938eb384cc902507ee9d9579ee34edc36f92bdf66",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/PC17-2-v4.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "keep_edge_and_diagonal_resistances_distinct",
+      "grading_note": "The problem repeats the same symbol for resistors that its text assigns different values. Use two ohms for polygon sides and one ohm for diagonals. Verify a general network expression at the three requested small sizes.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T2S.pdf",
+      "solution_sha256": "56991a456b33cc3cb91328859f91d297cd04cd63ab81bfbde444d15b834c1906",
+      "solution_pages": [
+        1,
+        22
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/2malandrone.pdf"
+    },
+    {
+      "id": "physcup-2017-T3~3",
+      "competition": "physcup",
+      "year": 2017,
+      "part": "T3",
+      "number": 3,
+      "title": "자기장 속 전자 기체의 온도",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T3_EN.pdf",
+      "problem_sha256": "9a6715edbc951629a8775d9acf3f0cd5e93e19da276fd4374a94961c52385888",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/PC17-3-v4.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "keep_transverse_invariant_and_intermediate_thermalization",
+      "grading_note": "During field changes the transverse cyclotron action is conserved while longitudinal motion is unchanged. Energy is redistributed between changes, so two stages do not cancel. The simple numerical factor assumes the classical high-occupation thermodynamic regime.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T3S.pdf",
+      "solution_sha256": "42efe027267b32c71e954a43647a5e42fdfde91d4e5b27489211e0d39ec33145",
+      "solution_pages": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/3malandrone.pdf"
+    },
+    {
+      "id": "physcup-2017-T4~4",
+      "competition": "physcup",
+      "year": 2017,
+      "part": "T4",
+      "number": 4,
+      "title": "타원의 상으로 렌즈 위치 찾기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T4_EN.pdf",
+      "problem_sha256": "edf472e73f9ab30b959cafdfac71be0d204b95c25f8ce4a4f429329461f89d7b",
+      "issuer_statement": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/PC17-4-v3.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_image_of_centre_instead_of_geometric_ellipse_centre",
+      "grading_note": "The marked point represents the projected centre of the source circle. Opposite chord/image pairs give object-space rectangles, from which vanishing points and the optical centre can be constructed.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2017_T4S.pdf",
+      "solution_sha256": "d2ef9d4c1e5c5f0f0f1cffd8265b94cc5df3f14994e7415158f182259f37c141",
+      "solution_pages": [
+        1,
+        15
+      ],
+      "issuer_solution": "https://www.ioc.ee/~kalda/ipho/PhysicsCup2017/4Golfetti.pdf"
+    },
+    {
+      "id": "physcup-2012-T0~0",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T0",
+      "number": 0,
+      "title": "사진으로 렌즈 지름 구하기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T0_EN.pdf",
+      "problem_sha256": "b728c00c8dec47c9d87ad7c27374639d8a7a8acd68e8f2b187ad94d50d07e744",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-0/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_ruler_calibration_and_distant_point_blur",
+      "grading_note": "The out-of-focus distant lights are circles of confusion. Relate the sensor scale to the sharply focused ruler, and use the distant-object limit to remove the unknown focal length and focus distance.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T0S.pdf",
+      "solution_sha256": "43f57a1418ac1ec3d3ad81338f520c00bb989718a8ae3829fe639dd3d1c04bbe",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-0/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T0_S_EN.pdf",
+      "condensed_model_solution_sha256": "49148e1efb4a998edca7d95727a9c1a4944be26970ec4b7722ec638d92128d57"
+    },
+    {
+      "id": "physcup-2012-T1~1",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T1",
+      "number": 1,
+      "title": "Physics Cup 2012, problem 1",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T1_EN.pdf",
+      "problem_sha256": "e7103f6d7925f83db2e5e9b6d72b390d0006610f9edbe5b60cc1606599d6e041",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-1/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "archival_reference_only",
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "grading_eligible": false
+    },
+    {
+      "id": "physcup-2012-T2~2",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T2",
+      "number": 2,
+      "title": "강자성체 틈 속의 초전도 고리",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T2_EN.pdf",
+      "problem_sha256": "4c8966ed60ae93e59bf29c0d343724bad8c8ec468c04afaed803830b0ae690b1",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-2/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "keep_superconducting_flux_fixed_as_inductance_changes",
+      "grading_note": "The circular loop in the narrow high-permeability slit has a larger inductance than in free space. Derive the dominant flux using the gap field and apply flux conservation while calculating the magnetic energy change.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T2S.pdf",
+      "solution_sha256": "d774edc5991c8617d0ec0da8477718373c0d21de78297f967633688764a76b2e",
+      "solution_pages": [
+        1,
+        14
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-2/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T2_S_EN.pdf",
+      "condensed_model_solution_sha256": "c44df83540e18787524ef33c7b080120ead517ff866fedd02b25dc775871e191"
+    },
+    {
+      "id": "physcup-2012-T3~3",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T3",
+      "number": 3,
+      "title": "희박한 기체를 지나는 열 흐름",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T3_EN.pdf",
+      "problem_sha256": "c3ad7e5c4d8edc1627ac89ce91cf417ab77283ebf3c3d5a9ac9fe38da0907ec3",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-3/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "balance_oppositely_directed_molecular_fluxes",
+      "grading_note": "Half-space hot and cold populations have different densities at a common number flux. Effusion weighting gives the energy per crossing and avoids a bulk Fourier-law model. The numeric prefactor is optional.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T3S.pdf",
+      "solution_sha256": "5288bd890a6e9c0c513b8899687812bac7cae802eff85a5d688d657f32936d9a",
+      "solution_pages": [
+        1,
+        10
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-3/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T3_S_EN.pdf",
+      "condensed_model_solution_sha256": "cb6d6f2aae3f561e1cd52cc7fad5ed4706cae533fa5b34304b86cd5df64b584e"
+    },
+    {
+      "id": "physcup-2012-T4~4",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T4",
+      "number": 4,
+      "title": "경첩으로 이은 막대 위의 세 질량",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T4_EN.pdf",
+      "problem_sha256": "651b69bf377684b984bd63688a6388099a63f009a5f03bf01974859ea485ab84",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-4/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_massless_pin_balance_and_relative_radial_constraints",
+      "grading_note": "All three rod forces balance on the massless connector, and their 120 degree geometry gives their common magnitude. Use each radial constraint relative to the accelerating connector to determine the three laboratory accelerations.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T4S.pdf",
+      "solution_sha256": "64fbc446337baf999a29fde17fced41529c742cd5b2917a0cc906b06a005fa62",
+      "solution_pages": [
+        1,
+        11
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-4/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T4_S_EN.pdf",
+      "condensed_model_solution_sha256": "52f7b6c7fa18532429e30e0acb77eea53dc99b096d2a05e26320375b806ad286"
+    },
+    {
+      "id": "physcup-2012-T5~5",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T5",
+      "number": 5,
+      "title": "LC 회로의 고유 진동수",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T5_EN.pdf",
+      "problem_sha256": "1a8257e1d4556c784690ded91b54fd88ce85b870518ea427018132069ea0b4df",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-5/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "keep_zero_circulation_mode_and_sorted_nonzero_branches",
+      "grading_note": "Read the actual inductor loop and capacitor connections. Separate high and low frequency limits and keep all three nonzero roots at the requested leading order. A constant loop current is the distinct zero-frequency mode.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T5S.pdf",
+      "solution_sha256": "0f0bf783bee4b0a368250ad825f5eba1cdd540fb7cf26f20812b18153222d178",
+      "solution_pages": [
+        1,
+        15
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-5/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T5_S_EN.pdf",
+      "condensed_model_solution_sha256": "427e40c8efb527c00a9b04d6a35bdc9eed585ac3ead4352ee0f7013d1b25731f"
+    },
+    {
+      "id": "physcup-2012-T6~6",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T6",
+      "number": 6,
+      "title": "둘로 자른 대전된 구",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T6_EN.pdf",
+      "problem_sha256": "eeff0275e8609b96b3dcaa7bd8c663f81b54d05d8f56e5ffebc3947952cfb31d",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-6/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "separate_outer_surface_distribution_and_gap_maxwell_stress",
+      "grading_note": "The vanishing insulating thickness preserves the outer sphere potential while the two total charges fix equal and opposite cut-face corrections. Compare stresses on curved and planar surfaces and take the gap energy to zero only after treating its force.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T6S.pdf",
+      "solution_sha256": "1966c533befebc0f9012ecc7b6d50805689cbf9737e62c9d7a4331718de7dee1",
+      "solution_pages": [
+        1,
+        20
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-6/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T6_S_EN.pdf",
+      "condensed_model_solution_sha256": "c6567aaa834307ed5eb1983943979d15bccac20ee9ba99cf3d3845f9c38ac704"
+    },
+    {
+      "id": "physcup-2012-T7~7",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T7",
+      "number": 7,
+      "title": "정사각형의 상으로 렌즈 위치 찾기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T7_EN.pdf",
+      "problem_sha256": "3bf1346a7bbbfb02ca00d63e23e1ac343fd5eaa6c43af64d0d0340aa3d927796",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-7/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "construct_vanishing_points_and_choose_real_image_branch",
+      "grading_note": "Extend the drawn opposite sides and a diagonal to locate their vanishing points. Use the square’s right angles and the diagonal angle to constrain the optical centre. Only the branch producing a real image matches the statement.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T7S.pdf",
+      "solution_sha256": "76e1a4b24abf71719f244e86ba211f148344d140b73de8ed0c0ba76f34dc94f1",
+      "solution_pages": [
+        1,
+        27
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-7/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T7_S_EN.pdf",
+      "condensed_model_solution_sha256": "02cb13fffdca63e7c24c13451ec6d8f8e76961a3c80ba2ba73ffc94538ed605c"
+    },
+    {
+      "id": "physcup-2012-T8~8",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T8",
+      "number": 8,
+      "title": "레이저 빛점 사진",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T8_EN.pdf",
+      "problem_sha256": "9f94be469eb6b5a5f16fdd033fd2fd928618d67755a6efc0498ff2205e6c202b",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-8/",
+      "statement_pages": [
+        1,
+        6
+      ],
+      "grading_status": "measure_speckle_scale_and_distinguish_paper_fluorescence",
+      "grading_note": "Use the grains in the two red photographs and their sensor scales to infer spot dimensions, checking the diaphragm variation. The violet-on-wall image remains speckled, supporting incoherent re-emission by optical brighteners on paper.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T8S.pdf",
+      "solution_sha256": "6f8ed447377ccd68842e385ced2c0ac7c355e41b315d8e916878cc62acf72878",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-8/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T8_S_EN.pdf",
+      "condensed_model_solution_sha256": "ece5e921c39e2eadd0407c3c8cb557b9dcaecd0759730f265e23519199007f8c",
+      "additional_figure_pages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "physcup-2012-T9~9",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T9",
+      "number": 9,
+      "title": "전자-양전자 쌍소멸",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T9_EN.pdf",
+      "problem_sha256": "d18bbcae648b769b0b81811d0923d69cf28ca42adde3df902395f7bac0f490e0",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-9/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "minimize_opening_angle_at_equal_photon_energies",
+      "grading_note": "Use relativistic energy and momentum after acceleration of the incoming electron. At fixed total energy and momentum, the smallest opening angle occurs at equal photon energies. Check the requested numerical case.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T9S.pdf",
+      "solution_sha256": "91a61fca90e64c4f1bc7fa0ca87c38a9c2e5c4ee328268b7bdf1cc45d1fe172d",
+      "solution_pages": [
+        1,
+        14
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-9/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T9_S_EN.pdf",
+      "condensed_model_solution_sha256": "085fb2adc846201c6dd9fa7c7322b3a5991493c7ea9464e25bb99198a2a49a50"
+    },
+    {
+      "id": "physcup-2012-T10~10",
+      "competition": "physcup",
+      "year": 2012,
+      "part": "T10",
+      "number": 10,
+      "title": "모퉁이에 놓인 막대",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T10_EN.pdf",
+      "problem_sha256": "59b32dfd9880bd9528854d2c33a9c09365540f15206256c00ecf45df8ec99a17",
+      "issuer_statement": "http://www.ipho2012.ee/physicscup/problem-no-10/",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "optimize_auxiliary_force_using_both_limiting_friction_cones",
+      "grading_note": "Use the lines of the two limiting contact reactions to locate the moment centre. The required extra torque has the lowest force at the greater available endpoint lever arm, provided the force leaves both reactions feasible.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T10S.pdf",
+      "solution_sha256": "d75ed5798557156a3c9c1181fb0e0f207b58a0f817f35f74aeaf392ab32e07ae",
+      "solution_pages": [
+        1,
+        35
+      ],
+      "issuer_solution": "http://www.ipho2012.ee/physicscup/problem-no-10/",
+      "condensed_model_solution_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-physicscup/PhysicsCup_2012_T10_S_EN.pdf",
+      "condensed_model_solution_sha256": "0cfed936525f955ff7951d2157e794dd03565aeffbab43342fea7430db0a45db"
+    }
+  ],
+  "aliases": [
+    {
+      "id": "q_cf2cdff24b1bb9a8b63ba1daab5d8b69abb9a32d9714e314538e2e09e1be61d1",
+      "canonical_id": "physcup-2026-T1~1",
+      "locator": "2026/theory/problem-1"
+    }
+  ]
+}

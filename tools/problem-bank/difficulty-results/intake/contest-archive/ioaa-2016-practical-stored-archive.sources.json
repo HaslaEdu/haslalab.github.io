@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_312bb183e5c90ec42122eba17a301782ab37f019af05ccb66dde9b689f21964f",
+      "source_id": "src_7792368b9ac0d927eba82e2c057c04909a42764f8ea52e056d38ba1062afd414",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Binary pulsar period and orbit from the acceleration ellipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2016_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-D1_EN.pdf",
+      "sha256": "84fe2b7ad3c74aaf8fb296157a1b088018029261d045c253dc64d2e878b3b2c0",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 50,
+      "official_section_scores": {
+        "D1.1": 7,
+        "D1.2": 2,
+        "D1.3": 7,
+        "D1.4": 4,
+        "D1.5": 6,
+        "D1.6": 4,
+        "D1.7a": 2,
+        "D1.7b": 7,
+        "D1.7c": 4,
+        "D1.7d": 7
+      },
+      "official_section_maximum_points": [
+        7,
+        2,
+        7,
+        4,
+        6,
+        4,
+        2,
+        7,
+        4,
+        7
+      ],
+      "grading_note": "Fit the spin-period and line-of-sight acceleration ellipse, extract orbital parameters and phase-cycle counts, and refine the period with a residual regression. The stated model gives the projected orbital radius.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 150,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_Q-D1_S.pdf",
+      "official_solution_sha256": "109adb9d6748937310c11c24f7893c49b9a78c5969846689d91c48f8afe8393f",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "109adb9d6748937310c11c24f7893c49b9a78c5969846689d91c48f8afe8393f",
+      "official_marking_scheme_page_range": [
+        1,
+        7
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "official_partial_credit_policies": [
+        {
+          "section": "D1.1",
+          "kind": "deduction",
+          "pdf_page": 2,
+          "condition": "The scoring table assigns 4, 3.5, 3, 2, 1 or 0 plot points for 9, 8, 7, 6, 5 or fewer than 5 markers, and deducts 0.5 per incorrectly plotted point as stated."
+        },
+        {
+          "section": "D1.3",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "Use the separate full and half ranges for fitted center, each half-axis and corresponding credible error bounds. Reasonable uncertainty estimation methods are accepted."
+        },
+        {
+          "section": "D1.5",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "The rubric accepts both standard uncertainty propagation and a stated conservative worst-case method."
+        },
+        {
+          "section": "D1.7b",
+          "kind": "deduction",
+          "pdf_page": 6,
+          "condition": "Deduct half a point for wrong or missing computed values. The published rule prevents repeat penalties within a row."
+        },
+        {
+          "section": "D1.7d",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "The reference correction slope is 0.00043 days per orbit with error tolerance 0.00002, and the intercept is −0.010 days with tolerance 0.002."
+        }
+      ],
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c0aa6313bebc518372b683fe23a874e1df54e7733b7c1f8f2f27049a9a978de7",
+      "source_id": "src_8e862ece73762712e03cfba624f2887c2f06adceb1988a1d7a63098aab20314e",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Lunar and solar distances from eclipse geometry and ephemerides",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2016_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-D2_EN.pdf",
+      "sha256": "670ea857fda8bf91f2772219c8cbb55d4ec6d95446025f3083f54c2207980c02",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 50,
+      "official_section_scores": {
+        "D2.1": 3,
+        "D2.2": 4,
+        "D2.3": 4,
+        "D2.4": 8,
+        "D2.5": 9,
+        "D2.6": 5,
+        "D2.7": 3,
+        "D2.8": 4,
+        "D2.9": 10
+      },
+      "official_section_maximum_points": [
+        3,
+        4,
+        4,
+        8,
+        9,
+        5,
+        3,
+        4,
+        10
+      ],
+      "grading_note": "Read libration-free angular size extrema and eclipse media, construct the umbra circle, derive the Moon scale and infer the solar distance from a rounded near-degenerate triangle.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 150,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_Q-D2_S.pdf",
+      "official_solution_sha256": "a20abef0f05bb3c1bbe15c2bbf7e14c068f631ee85171cb9966ae0c8d5398767",
+      "official_solution_page_range": [
+        1,
+        8
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "a20abef0f05bb3c1bbe15c2bbf7e14c068f631ee85171cb9966ae0c8d5398767",
+      "official_marking_scheme_page_range": [
+        1,
+        8
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "official_partial_credit_policies": [
+        {
+          "section": "D2.4",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Separately credit recognizing the umbra center, constructing it and measuring the diameters. Two intersecting chord bisectors suffice."
+        },
+        {
+          "section": "D2.4",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The umbra-to-Moon diameter ratio is 2.76 with tolerance 0.10."
+        },
+        {
+          "section": "D2.7",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "The official approximation is 1713 km, with an accepted uncertainty band of 20 km."
+        },
+        {
+          "section": "D2.9",
+          "kind": "accepted_alternative",
+          "pdf_page": 8,
+          "condition": "Rounded phase and elongation make the small solar angle sensitive. With the printed phase and keeping full precision, about 143.4 million km is consistent with the key’s rounded-angle result."
+        }
+      ],
+      "reproduced_full_precision_solar_distance_km": 143396751,
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_04f35cb8f29a7d868f33f7dde2dac9605f7b9d2de1947db5c11ec8685b16d24b",
+      "source_id": "src_52591b0b5dad3d8313c6fdedc85315032a362350b3318ff468d199c93e07ae19",
+      "locator": "experiment/D3",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "D3",
+      "paper_part": "D3",
+      "problem_number": 1,
+      "problem_code": "D3",
+      "title": "Type Ia supernova stretch and Hubble parameter",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2016_Q-D3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-D3_EN.pdf",
+      "sha256": "142121c70a7f91dfe17273d7cccde06ec97ffb84697888062d7ce417d9cf475a",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D3_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 50,
+      "official_section_scores": {
+        "D3.1": 15,
+        "D3.2": 5,
+        "D3.3": 14,
+        "D3.4": 6,
+        "D3.5": 4,
+        "D3.6": 6
+      },
+      "official_section_maximum_points": [
+        15,
+        5,
+        14,
+        6,
+        4,
+        6
+      ],
+      "grading_note": "Undo cosmological time dilation, estimate three decline times, rescale the curves and calibrate the stretch relation to infer a distance, Hubble parameter and reciprocal Hubble time.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 150,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_Q-D3_S.pdf",
+      "official_solution_sha256": "9b606cd7466556a8c3d681fa6fefd02478aa6176da9e6a402ea5058354c152a1",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_Q-D3_S.pdf",
+      "official_marking_scheme_sha256": "9b606cd7466556a8c3d681fa6fefd02478aa6176da9e6a402ea5058354c152a1",
+      "official_marking_scheme_page_range": [
+        1,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-D3_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "official_partial_credit_policies": [
+        {
+          "section": "D3.1",
+          "kind": "deduction",
+          "pdf_page": 2,
+          "condition": "The level-based table deducts progressively for wrong or missing time entries. Plot entries and the three smooth curves are marked separately."
+        },
+        {
+          "section": "D3.2",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "Use a consistent, justified interpolation around the two-magnitude crossing. Smooth plotting and piecewise interpolation produce different stretch factors."
+        },
+        {
+          "section": "D3.3",
+          "kind": "deduction",
+          "pdf_page": 4,
+          "condition": "Use the official missing-point and missing-entry tables, with separate credit for three smooth curves and explicit axes."
+        },
+        {
+          "section": "D3.6",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "The reference distance gives H0 about 58.5 km/s/Mpc. The key allows the factor two-thirds in a stated matter-only model for characteristic age."
+        }
+      ],
+      "reproduced_linear_interpolation_hubble_parameter_kms_mpc": 58.448986,
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_367a368ba7f62af838a935e8332cb9f4acf1061ad396d8bb0fa4df6f0d463df4",
+      "source_id": "src_a0a8c5dd37f823f95aef21325fd68f00faa18e7c6a74fa6d4e5a1b92a1f7bf7b",
+      "locator": "experiment/OT1",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "OT1",
+      "title": "Identify a pre-pointed deep-sky object",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O1_EN.pdf",
+      "sha256": "241a06975668fa9e5cf39ef32175577ea4495c6848552a814898c9697c4b7274",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "official_section_scores": {
+        "identification": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "grading_note": "Recognize the live field without changing the initial telescope pointing, using visual morphology and available sky context. The original target and choices are separate.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "live_deep_sky_target_and_original_answer_choices",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_91b3d176022cb1ba6f22fcdc2e2b42cd38f6c519e7a3ba404ec8b4d2a590021e",
+      "source_id": "src_a0a8c5dd37f823f95aef21325fd68f00faa18e7c6a74fa6d4e5a1b92a1f7bf7b",
+      "locator": "experiment/OT2",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "OT2",
+      "title": "Point to the Pleiades and rank seven stars by brightness",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O1_EN.pdf",
+      "sha256": "241a06975668fa9e5cf39ef32175577ea4495c6848552a814898c9697c4b7274",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "official_section_scores": {
+        "OT2.1": 5,
+        "OT2.2": 15
+      },
+      "official_section_maximum_points": [
+        5,
+        15
+      ],
+      "grading_note": "Acquire M45 with the telescope and match seven bright stars to the modified answer chart. The timed pointing component and ranking have separate caps.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "contested_instrument_field_and_m45_summary_map",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "printed_grading_rules": [
+        {
+          "section": "OT2.1",
+          "kind": "deduction",
+          "points_per_started_late_minute": 1,
+          "grace_minutes": 5,
+          "evaluation_attempts": 1
+        },
+        {
+          "section": "OT2.2",
+          "kind": "carry_forward",
+          "condition": "The examiner corrects a wrong telescope pointing before brightness ranking."
+        }
+      ],
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_9629a9ac46f7686887c3924fd68a8bbefeacab32f15e1d4440eb67a4f8eb0cb9",
+      "source_id": "src_a0a8c5dd37f823f95aef21325fd68f00faa18e7c6a74fa6d4e5a1b92a1f7bf7b",
+      "locator": "experiment/OT3",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "OT3",
+      "title": "Measure Mare Serenitatis by telescope drift",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2016_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O1_EN.pdf",
+      "sha256": "241a06975668fa9e5cf39ef32175577ea4495c6848552a814898c9697c4b7274",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "official_section_scores": {
+        "diameter_ratio": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "grading_note": "Use the pictured identification and measure drift times across the lunar disk and mare, obtaining a ratio from matched projection and drift speed.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "live_lunar_field_and_crosswire_configuration",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_b4e72ecb6be347741ea4474c6546e6ae83640a6752eef63aafc40753095d38a5",
+      "source_id": "src_80a1a88e48cc258bb7e85a052412c5da458dc94a81350c17d8fc25663649c079",
+      "locator": "experiment/OP1",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "OP1",
+      "title": "Locate eight projected historical supernovae",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O2_EN.pdf",
+      "sha256": "f0f167c1a0d1c2b498d4cbd8a8fab2784536a1e1d82ffa9829dc1b540dea5c0e",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 40,
+      "official_section_scores": {
+        "supernova_positions": 40
+      },
+      "official_section_maximum_points": [
+        40
+      ],
+      "grading_note": "Map eight separate transients onto two answer sheets through a timed sequence with two observing sites. The locations and labels depend on the full projection sequence.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_supernova_projection_and_two_student_maps",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_71350e1ae02db2b8bb54229bab869c3c51923ad02c5720b0c733904abc8e62d2",
+      "source_id": "src_80a1a88e48cc258bb7e85a052412c5da458dc94a81350c17d8fc25663649c079",
+      "locator": "experiment/OP2",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "OP2",
+      "title": "Locate a celestial pole in another planet’s rotating sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O2_EN.pdf",
+      "sha256": "f0f167c1a0d1c2b498d4cbd8a8fab2784536a1e1d82ffa9829dc1b540dea5c0e",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "official_section_scores": {
+        "pole_position": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "grading_note": "Identify the fixed center of rotation over the five-minute projected sequence and transfer it to the correct map.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_planetary_projection_and_student_maps",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_11e196e6f5a3b7a07419783b3e5e8bccb3a67caf7cf85cf76a615a059e36d8f4",
+      "source_id": "src_a8e66a9bb7ed112c4caf343e2263c41af75773caeeebd811601c0e43986ce5b4",
+      "locator": "experiment/OM1",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 1,
+      "problem_code": "OM1",
+      "title": "Mark five selected bright stars on the sky map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "sha256": "07775ead316b56e54bb572cd83752a0aa274d87d6e2d1568130519ae6e5d8685",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "official_section_scores": {
+        "five_selected_stars": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "grading_note": "Find any five of eight named stars on the supplied map using Bayer identifiers and neighboring sky patterns. The question explicitly caps the serially graded choices.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_student_sky_map",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "printed_grading_rules": [
+        {
+          "section": "five_selected_stars",
+          "kind": "graded_response_limit",
+          "maximum_responses": 5,
+          "ordering": "serial_order"
+        }
+      ],
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_bf0fad422a5453f1c3408edff9f1494a97ab70bd7eef182384e29427f557dc59",
+      "source_id": "src_a8e66a9bb7ed112c4caf343e2263c41af75773caeeebd811601c0e43986ce5b4",
+      "locator": "experiment/OM2",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 2,
+      "problem_code": "OM2",
+      "title": "Mark three selected Messier galaxies on the sky map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "sha256": "07775ead316b56e54bb572cd83752a0aa274d87d6e2d1568130519ae6e5d8685",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "three_selected_galaxies": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "grading_note": "Select any three catalog galaxies and locate them through host constellation and approximate coordinates. The question limits the number graded by serial order.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_student_sky_map",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "printed_grading_rules": [
+        {
+          "section": "three_selected_galaxies",
+          "kind": "graded_response_limit",
+          "maximum_responses": 3,
+          "ordering": "serial_order"
+        }
+      ],
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_1a6001b7737422a32ece11cb52042af0cd418f07dfb071bfc2d29fa89e47c89c",
+      "source_id": "src_a8e66a9bb7ed112c4caf343e2263c41af75773caeeebd811601c0e43986ce5b4",
+      "locator": "experiment/OM3",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 3,
+      "problem_code": "OM3",
+      "title": "Trace the ecliptic on the sky map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "sha256": "07775ead316b56e54bb572cd83752a0aa274d87d6e2d1568130519ae6e5d8685",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "ecliptic_curve": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "grading_note": "Use the relation between equator, equinoxes and solstices to sketch the ecliptic on the supplied original map.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_student_sky_map",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_fff56d2bfa1ce8eff3916ac5fd878da6e6b4debef89c3a770eece921abc8cd61",
+      "source_id": "src_a8e66a9bb7ed112c4caf343e2263c41af75773caeeebd811601c0e43986ce5b4",
+      "locator": "experiment/OM4",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 4,
+      "problem_code": "OM4",
+      "title": "Mark the autumnal equinox on the sky map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "sha256": "07775ead316b56e54bb572cd83752a0aa274d87d6e2d1568130519ae6e5d8685",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "autumnal_equinox": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "grading_note": "Identify the descending ecliptic crossing from equatorial and ecliptic orientation, and label it at the correct map position.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_student_sky_map",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_eb78864fd36128915db9842e7eb02c3df3770d1812e85579e49f09cb714cff58",
+      "source_id": "src_a8e66a9bb7ed112c4caf343e2263c41af75773caeeebd811601c0e43986ce5b4",
+      "locator": "experiment/OM5",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 5,
+      "problem_code": "OM5",
+      "title": "Trace the local meridian on the winter solstice",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2016_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "sha256": "07775ead316b56e54bb572cd83752a0aa274d87d6e2d1568130519ae6e5d8685",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2016_Q-O3_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "local_meridian": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "grading_note": "Use the solar right ascension at winter solstice and the 12-hour midnight offset to position the meridian relative to the north and south celestial poles.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 50,
+      "marking_scheme_status": "printed_caps_only",
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_student_sky_map",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "result": "ioaa-2016-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    }
+  ]
+}
