@@ -9,6 +9,10 @@ import { monthlyPublicPresentation } from './monthly-presentation.js';
 import { monthlyRewardSummary } from './monthly-rewards.js';
 export const PUBLIC_BOARDS = Object.freeze(['free', 'qna', 'sim', 'study']);
 export const PUBLIC_TAGS = Object.freeze(['gen', 'q', 'info', 'review', 'bug', 'notice']);
+/* a country's own community (n-kr, n-jp, ...): only members whose account country matches read or write it, it is
+   never auto-translated, and it stays out of every public list (index.js serves it under /api/national) */
+export const NATIONAL_RE = /^n-[a-z]{2}$/;
+export const isNational = board => typeof board === 'string' && NATIONAL_RE.test(board);
 export const PUBLIC_PAGE = 20, PUBLIC_BEST = 3;
 export const TIER_AT = Object.freeze([1, 30, 60, 90, 120, 150, 200, 300, 400, 500, 650, 800, 950, 1100, 1250, 1400, 1600, 1750, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2850, 2900, 3000]);
 const PROBLEM_RATING = [0, 1, 2, 3, 4, 5, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68];
@@ -46,22 +50,22 @@ export function rateUser(levels) {
 export async function readPublicBoards(db, url, time = currentTime()) {
   /* lang=all: one community in every language (each reader sees it translated, community-translate.js) */
   const all = url.searchParams.get('lang') === 'all';
-  const result = await (all ? db.prepare('SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts GROUP BY board').bind(time - 86400)
-    : db.prepare('SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts WHERE lang=? GROUP BY board').bind(time - 86400, pickLang(url.searchParams.get('lang')))).all();
+  const result = await (all ? db.prepare("SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts WHERE board NOT LIKE 'n-%' GROUP BY board").bind(time - 86400)
+    : db.prepare("SELECT board, COUNT(*) n, SUM(created_at > ?) today FROM posts WHERE lang=? AND board NOT LIKE 'n-%' GROUP BY board").bind(time - 86400, pickLang(url.searchParams.get('lang')))).all();
   return { boards: result.results };
 }
 
-export async function readPublicPosts(db, url, time = currentTime()) {
+export async function readPublicPosts(db, url, time = currentTime(), national = null) {
   const sp = url.searchParams, board = sp.get('board') || '', tag = sp.get('tag') || '';
   const query = (sp.get('q') || '').trim().slice(0, 60), field = sp.get('field') || 'all';
   const sort = sp.get('sort') || 'new', best = sp.get('best') === '1', noticesOnly = sp.get('notices') === '1';
   const page = Math.max(1, Math.min(500, parseInt(sp.get('page')) || 1));
-  if (board && !PUBLIC_BOARDS.includes(board) && !/^g-[a-z0-9](?:[a-z0-9-]{1,22}[a-z0-9])$/.test(board)) throw new PublicDataError('bad_board');   /* minor galleries: galleries.js */
+  if (national ? board !== national : board && !PUBLIC_BOARDS.includes(board) && !/^g-[a-z0-9](?:[a-z0-9-]{1,22}[a-z0-9])$/.test(board)) throw new PublicDataError('bad_board');   /* minor galleries: galleries.js */
   /* lang=all lists every language's posts; notices still come in one language, the page's (nl) */
   const all = sp.get('lang') === 'all', lang = all ? pickLang(sp.get('nl')) : pickLang(sp.get('lang'));
   const where = [noticesOnly ? "p.tag='notice'" : "p.tag<>'notice'"], args = [];
   if (!all || noticesOnly) { where.push('p.lang=?'); args.push(lang); }
-  if (board) { where.push('p.board=?'); args.push(board); }
+  if (board) { where.push('p.board=?'); args.push(board); } else where.push("p.board NOT LIKE 'n-%'");
   if (!noticesOnly && tag && PUBLIC_TAGS.includes(tag)) { where.push('p.tag=?'); args.push(tag); }
   if (best) where.push(`(p.n_likes-p.n_dislikes)>=${PUBLIC_BEST}`);
   if (query) {

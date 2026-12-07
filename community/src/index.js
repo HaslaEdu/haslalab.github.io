@@ -28,7 +28,7 @@ import { ensureWeeklyContent } from './weekly-content.js';
 import { monthlyRubric } from './monthly-rubrics.js';
 import { createD1Metrics, timedDB, d1Timing } from './d1-timing.js';
 import { BOOKMARK_HEADER, primaryCheckpointRequest } from './public-consistency.js';
-import { readPublicBoards, readPublicPosts, readPublicRanking, PublicDataError } from './public-data.js';
+import { readPublicBoards, readPublicPosts, readPublicRanking, PublicDataError, isNational } from './public-data.js';
 import { createGalleryRouter, activeGallery } from './galleries.js';
 import { createPracticeRouter, ensurePracticeSchema, itemPriorReport } from './practice-progress.js';
 import { createLearnerRouter, ensureLearnerSchema, learnerDeletion, listLearnerCountries } from './learner-profile.js';
@@ -304,7 +304,21 @@ const workshopCodeAiRouter = createWorkshopCodeAiRouter({HttpError, needUser, li
 const workshopAiRouter = createWorkshopAiRouter({HttpError, needUser, limit, now, bad});
 const galleryRouter = createGalleryRouter({HttpError, needUser, limit, now, text, bad, invalidate: env => invalidatePublicReads(env)});
 /* a post goes to a built-in board of the main gallery or to an open minor gallery */
-const postBoard = async (env, board) => BOARDS.includes(board) ? board : (await activeGallery(env, board)) ? board : null;
+const postBoard = async (env, board, me) => BOARDS.includes(board) ? board : isNational(board) ? (await nationalOf(env, me) === board ? board : null) : (await activeGallery(env, board)) ? board : null;
+/* the member's country board (n-kr, ...) from the account's country (learner-profile.js), or null */
+async function nationalOf(env, me) {
+  if (!me) return null;
+  let row = null;
+  try { await ensureLearnerSchema(env); row = await env.DB.prepare('SELECT country FROM learner_profile WHERE user_id=?').bind(me.id).first(); } catch (e) { row = null; }
+  const c = row && typeof row.country === 'string' && /^[A-Z]{2}$/.test(row.country) ? row.country : null;
+  return c ? 'n-' + c.toLowerCase() : null;
+}
+/* a post on a country board is for that country's members only */
+async function guardNational(env, me, board) {
+  if (!isNational(board)) return;
+  if (!me) throw new HttpError(401, 'login');
+  if (await nationalOf(env, me) !== board) throw new HttpError(403, 'country_only');
+}
 const modelTestRouter = createModelTestRouter({HttpError, currentUser, needUser, limit});
 const accountSecurityRouter = createAccountSecurityRouter({HttpError,now,limit,sha256,hashPw,checkPw,pwOk});
 const signupEmail = createSignupEmail({HttpError,now,limit,sha256,clientIp,scope:env => env[DB_SCOPE] || env.DB});
@@ -672,8 +686,8 @@ async function handle(req, env, url, ctx) {
     if (!user) throw new HttpError(404, "not_found");
     // Omitted language means the author's entire public history, including both community servers.
     const filter = lang === null ? "" : " AND p.lang=?", args = [user.id, ...(lang === null ? [] : [lang])];
-    const postWhere = "WHERE p.user_id=?" + filter;
-    const commentWhere = "FROM comments c JOIN posts p ON p.id=c.post_id WHERE c.user_id=?" + filter;
+    const postWhere = "WHERE p.user_id=? AND p.board NOT LIKE 'n-%'" + filter;   /* country boards stay among their members */
+    const commentWhere = "FROM comments c JOIN posts p ON p.id=c.post_id WHERE c.user_id=? AND p.board NOT LIKE 'n-%'" + filter;
     const postsSQL = `SELECT p.id,p.board,p.tag,p.lang,p.title,substr(p.body,1,160) AS snip,p.created_at,p.updated_at,p.views,p.n_comments,p.n_likes,p.n_dislikes FROM posts p ${postWhere} ORDER BY p.id DESC LIMIT ? OFFSET ?`;
     const commentsSQL = `SELECT c.id,c.parent_id,c.post_id,c.body,c.created_at,c.updated_at,p.title AS post_title,p.board,p.tag,p.lang ${commentWhere} ORDER BY c.id DESC LIMIT ? OFFSET ?`;
     const [postCount, commentCount, activity] = await env.DB.batch([
@@ -691,10 +705,24 @@ async function handle(req, env, url, ctx) {
 
   /* posts */
   if (p === "/api/posts" && m === "GET") return readPublicPosts(env.DB, url);
+  /* the member's own country board: its counts and its list (never cached for everyone, never translated) */
+  if (p === "/api/national" && m === "GET") {
+    const board = await nationalOf(env, needUser(me));
+    if (!board) return { board: null, country: null, n: 0, today: 0 };
+    const c = await env.DB.prepare('SELECT COUNT(*) n, SUM(created_at > ?) today FROM posts WHERE board=?').bind(now() - 86400, board).first();
+    return { board, country: board.slice(2).toUpperCase(), n: c?.n || 0, today: c?.today || 0 };
+  }
+  if (p === "/api/national/posts" && m === "GET") {
+    const board = await nationalOf(env, needUser(me));
+    if (!board) throw new HttpError(403, 'no_country');
+    const u = new URL(url); u.searchParams.set('board', board);
+    return readPublicPosts(env.DB, u, now(), board);
+  }
   if (p === "/api/posts" && m === "POST") {
     needUser(me);
     await limit(env, "post:" + me.id, 5, 600);
-    const board = (await postBoard(env, body.board)) || bad("bad_board");
+    if (isNational(body.board)) await guardNational(env, me, body.board);
+    const board = (await postBoard(env, body.board, me)) || bad("bad_board");
     const tag = pickTag(body.tag, me);
     const title = text(body.title, LIMITS.title, "bad_title");
     const content = text(body.body, LIMITS.body, "bad_body");
@@ -733,6 +761,7 @@ async function handle(req, env, url, ctx) {
         EXISTS(SELECT 1 FROM dislikes WHERE post_id=? AND user_id=?) disliked`).bind(id, me.id, id, me.id));
       const rows = await env.DB.batch(statements), post = rows[postIndex].results[0];
       if (!post) throw new HttpError(404, "not_found");
+      await guardNational(env, me, post.board);
       const comments = rows[postIndex + 1].results, reaction = me ? rows[postIndex + 2].results[0] : null;
       const liked = !!reaction?.liked, disliked = !!reaction?.disliked;
       for (const c of comments) { c.mine = canEdit(me, c.user_id); delete c.user_id; }
@@ -748,7 +777,7 @@ async function handle(req, env, url, ctx) {
     if (m === "PATCH") {
       const title = text(body.title, LIMITS.title, "bad_title");
       const content = text(body.body, LIMITS.body, "bad_body");
-      const board = body.board === undefined || body.board === post.board ? post.board : (await postBoard(env, body.board)) || bad("bad_board");
+      const board = body.board === undefined || body.board === post.board ? post.board : (await postBoard(env, body.board, me)) || bad("bad_board");
       const tag = body.tag === undefined ? post.tag : pickTag(body.tag, me);
       await env.DB.prepare("UPDATE posts SET title=?,body=?,board=?,tag=?,updated_at=? WHERE id=?")
         .bind(title, content, board, tag, now(), id).run();
@@ -769,6 +798,7 @@ async function handle(req, env, url, ctx) {
     needUser(me);
     await limit(env, "vote:" + me.id, 60, 600);
     const id = +r[1], v = r[2] === "like" ? 1 : (body.v === -1 ? -1 : 1);
+    await guardNational(env, me, (await env.DB.prepare("SELECT board FROM posts WHERE id=?").bind(id).first())?.board);
     const selected = v === 1 ? "likes" : "dislikes", opposite = v === 1 ? "dislikes" : "likes";
     // The toggle and its counters share one transaction. Inserting only when the
     // immediately preceding DELETE changed no row preserves same-button undo
@@ -796,6 +826,7 @@ async function handle(req, env, url, ctx) {
     await limit(env, "cmt:" + me.id, 20, 600);
     const id = +r[1];
     const content = text(body.body, LIMITS.comment, "bad_body");
+    await guardNational(env, me, (await env.DB.prepare("SELECT board FROM posts WHERE id=?").bind(id).first())?.board);
     // replies are one level deep: answering a reply joins its thread
     const parentId = body.parent_id ? parseInt(body.parent_id) || 0 : null, createdAt = now();
     const statements = [env.DB.prepare("SELECT id FROM posts WHERE id=?").bind(id)];

@@ -87,8 +87,8 @@ export function createCommunityTranslate({HttpError, limit, now, bad, clientIp})
     const t = now();
     const q = (sql, list) => list.length ? env.DB.prepare(sql.replace('?*', list.map(() => '?').join(','))).bind(...list).all().then(r => r.results || []) : [];
     const [postRows, commentRows] = await Promise.all([
-      q("SELECT id,lang,title,body FROM posts WHERE id IN (?*)", [...new Set([...titleIds, ...postIds])]),
-      q("SELECT c.id,c.body,p.lang FROM comments c JOIN posts p ON p.id=c.post_id WHERE c.id IN (?*)", commentIds),
+      q("SELECT id,lang,title,body FROM posts WHERE board NOT LIKE 'n-%' AND id IN (?*)", [...new Set([...titleIds, ...postIds])]),
+      q("SELECT c.id,c.body,p.lang FROM comments c JOIN posts p ON p.id=c.post_id WHERE p.board NOT LIKE 'n-%' AND c.id IN (?*)", commentIds),
     ]);
     const byPost = new Map(postRows.map(r => [r.id, r]));
     /* each piece: where it goes, its text, and whether it is already in the reader's language */
