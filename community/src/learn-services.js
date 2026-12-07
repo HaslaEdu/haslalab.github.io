@@ -56,6 +56,28 @@ export const LEARN_SCHEMA = [
      assignment_id INTEGER,
      created_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS class_posts_class ON class_posts(class_id, id)`,
+  /* a class's (or a club's: a Workshop group is a class) online meetings and lesson slots, held on Zoom, Google Meet,
+     Teams or Webex: the teacher pastes the meeting link; a slot with seats is booked by members. kind 'coaching' is kept
+     for HaslaLab's own coaching sessions later (a coach as host, the same booking) and is not offered yet. */
+  `CREATE TABLE IF NOT EXISTS class_meetings (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER NOT NULL,
+     kind TEXT NOT NULL,
+     title TEXT NOT NULL,
+     provider TEXT NOT NULL,
+     url TEXT NOT NULL,
+     starts_at INTEGER NOT NULL,
+     minutes INTEGER NOT NULL,
+     seats INTEGER,
+     note TEXT,
+     created_by INTEGER NOT NULL,
+     created_at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS class_meetings_class ON class_meetings(class_id, starts_at)`,
+  `CREATE TABLE IF NOT EXISTS class_meeting_bookings (
+     meeting_id INTEGER NOT NULL,
+     user_id INTEGER NOT NULL,
+     booked_at INTEGER NOT NULL,
+     PRIMARY KEY (meeting_id, user_id))`,
   /* extra AI uses on top of the day's free ones (an invite reward, growth.js): spent only after the day's are used up */
   `CREATE TABLE IF NOT EXISTS ai_bonus (
      user_id INTEGER NOT NULL,
@@ -219,6 +241,15 @@ export function cleanVariant(v, format) {
   return out;
 }
 
+/* a meeting link: https on a known video service only (no other address goes out to a class) */
+const MEETING_HOSTS = [[/^(?:[a-z0-9-]+\.)*zoom\.us$/, 'zoom'], [/^meet\.google\.com$/, 'meet'], [/^teams\.(?:microsoft|live)\.com$/, 'teams'], [/^(?:[a-z0-9-]+\.)*webex\.com$/, 'webex']];
+export const MEETING_KINDS = Object.freeze(['meeting', 'lesson']);
+export function meetingLink(value) {
+  let u; try { u = new URL(String(value || '').trim()); } catch (e) { return null; }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+  const hit = MEETING_HOSTS.find(([re]) => re.test(u.hostname.toLowerCase()));
+  return hit && u.href.length <= 500 ? {url: u.href, provider: hit[1]} : null;
+}
 export function createLearnRouter({HttpError, needUser, limit, now, bad, clientIp}) {
   return async function learnRoute(p, m, body, me, req, env) {
     if (!p.startsWith('/api/learn/')) return undefined;
@@ -305,6 +336,7 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       }
       return {variants, left: Math.max(0, max - used), plan: plan.plan};
     }
+    if (p === '/api/learn/meetings') return classRoute(p, m, req?.url ? Object.fromEntries(new URL(req.url).searchParams) : body || {}, me, env, t);
     if (p.startsWith('/api/learn/classes')) return classRoute(p, m, body, me, env, t);
     throw new HttpError(404, 'not_found');
   };
@@ -352,6 +384,71 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       if (!already && n.n >= seats) throw new HttpError(403, 'class_full');
       await DB.prepare('INSERT OR IGNORE INTO class_members(class_id,user_id,joined_at) VALUES(?,?,?)').bind(c.id, me.id, t).run();
       return {id: c.id, name: c.name};
+    }
+    /* meetings: every class the member teaches or belongs to, in a window (today's, this week's) */
+    const view = (r, mine, isTeacher) => ({id: r.id, class_id: r.class_id, class_name: r.class_name, kind: r.kind, title: r.title, provider: r.provider,
+      url: !r.seats || isTeacher || mine ? r.url : null, starts_at: r.starts_at, minutes: r.minutes, seats: r.seats, booked: r.booked || 0,
+      mine: !!mine, note: r.note || '', role: isTeacher ? 'teacher' : 'student'});
+    const MEET_COLS = `m.id,m.class_id,m.kind,m.title,m.provider,m.url,m.starts_at,m.minutes,m.seats,m.note,
+      (SELECT COUNT(*) FROM class_meeting_bookings b WHERE b.meeting_id=m.id) AS booked,
+      EXISTS(SELECT 1 FROM class_meeting_bookings b WHERE b.meeting_id=m.id AND b.user_id=?) AS mine`;
+    if (p === '/api/learn/meetings' && m === 'GET') {
+      const from = Math.floor(Number(body?.from)), to = Math.floor(Number(body?.to));
+      if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from || to - from > 32 * 86400) bad('bad_range');
+      const rows = await all(`SELECT ${MEET_COLS},c.name AS class_name,c.teacher_id FROM class_meetings m JOIN classes c ON c.id=m.class_id AND c.closed_at IS NULL
+        WHERE m.starts_at+m.minutes*60>? AND m.starts_at<? AND (c.teacher_id=? OR EXISTS(SELECT 1 FROM class_members x WHERE x.class_id=c.id AND x.user_id=?))
+        ORDER BY m.starts_at LIMIT 100`, me.id, from, to, me.id, me.id);
+      return {meetings: rows.map(r => view(r, r.mine, r.teacher_id === me.id))};
+    }
+    const mt = /^\/api\/learn\/classes\/(\d+)\/meetings(?:\/(\d+)(\/book)?)?$/.exec(p);
+    if (mt) {
+      const c = await one('SELECT id,teacher_id,name FROM classes WHERE id=? AND closed_at IS NULL', +mt[1]);
+      if (!c) throw new HttpError(404, 'class_not_found');
+      const isTeacher = c.teacher_id === me.id;
+      if (!isTeacher && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, me.id)) throw new HttpError(403, 'not_member');
+      if (!mt[2] && m === 'GET') {
+        const rows = await all(`SELECT ${MEET_COLS} FROM class_meetings m WHERE m.class_id=? AND m.starts_at+m.minutes*60>? ORDER BY m.starts_at LIMIT 60`, me.id, c.id, t - 86400);
+        return {meetings: rows.map(r => view({...r, class_name: c.name}, r.mine, isTeacher))};
+      }
+      if (mt[3] && m === 'POST') {
+        const id = +mt[2], row = await one('SELECT id,seats,starts_at FROM class_meetings WHERE id=? AND class_id=?', id, c.id);
+        if (!row) throw new HttpError(404, 'not_found');
+        if (!row.seats) bad('not_bookable');
+        if (body?.book === false) { await DB.prepare('DELETE FROM class_meeting_bookings WHERE meeting_id=? AND user_id=?').bind(id, me.id).run(); return {ok: true, mine: false}; }
+        if (row.starts_at <= t) bad('meeting_started');
+        await limit(env, 'meet-book:' + me.id, 60, 86400);
+        const r = await DB.prepare(`INSERT OR IGNORE INTO class_meeting_bookings(meeting_id,user_id,booked_at)
+          SELECT ?,?,? WHERE (SELECT COUNT(*) FROM class_meeting_bookings WHERE meeting_id=?)<?`).bind(id, me.id, t, id, row.seats).run();
+        const mine = await one('SELECT 1 AS y FROM class_meeting_bookings WHERE meeting_id=? AND user_id=?', id, me.id);
+        if (!mine) throw new HttpError(409, 'meeting_full');
+        return {ok: true, mine: true, changed: !!r?.meta?.changes};
+      }
+      if (!isTeacher) throw new HttpError(403, 'not_teacher');
+      if (!mt[2] && m === 'POST') {
+        const kind = MEETING_KINDS.includes(body?.kind) ? body.kind : bad('bad_kind');
+        const title = typeof body?.title === 'string' && body.title.trim() && body.title.trim().length <= 80 ? body.title.trim() : bad('bad_title');
+        const link = meetingLink(body?.url) || bad('bad_meeting_url');
+        const start = Math.floor(Number(body?.starts_at));
+        if (!Number.isFinite(start) || start < t - 3600 || start > t + 366 * 86400) bad('bad_time');
+        const minutes = Number.isInteger(body?.minutes) && body.minutes >= 10 && body.minutes <= 480 ? body.minutes : bad('bad_minutes');
+        const seats = body?.seats == null || body.seats === 0 ? null : Number.isInteger(body.seats) && body.seats >= 1 && body.seats <= 200 ? body.seats : bad('bad_seats');
+        const weeks = body?.repeat_weeks == null ? 1 : Number.isInteger(body.repeat_weeks) && body.repeat_weeks >= 1 && body.repeat_weeks <= 12 ? body.repeat_weeks : bad('bad_repeat');
+        const note = typeof body?.note === 'string' ? body.note.trim().slice(0, 500) : '';
+        await limit(env, 'meet-new:' + me.id, 60, 86400);
+        const ids = [];
+        for (let k = 0; k < weeks; k++) {
+          const r = await DB.prepare('INSERT INTO class_meetings(class_id,kind,title,provider,url,starts_at,minutes,seats,note,created_by,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)')
+            .bind(c.id, kind, title, link.provider, link.url, start + k * 7 * 86400, minutes, seats, note || null, me.id, t).run();
+          ids.push(r.meta.last_row_id);
+        }
+        return {ids, provider: link.provider};
+      }
+      if (mt[2] && !mt[3] && m === 'DELETE') {
+        await DB.batch([DB.prepare('DELETE FROM class_meeting_bookings WHERE meeting_id IN (SELECT id FROM class_meetings WHERE id=? AND class_id=?)').bind(+mt[2], c.id),
+          DB.prepare('DELETE FROM class_meetings WHERE id=? AND class_id=?').bind(+mt[2], c.id)]);
+        return {ok: true};
+      }
+      throw new HttpError(405, 'method');
     }
     const mm = /^\/api\/learn\/classes\/(\d+)(?:\/(leave|assignments|stream|posts|members\/(\d+)|posts\/(\d+)))?$/.exec(p);
     if (!mm) throw new HttpError(404, 'not_found');

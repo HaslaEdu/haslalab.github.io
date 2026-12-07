@@ -55,9 +55,19 @@ const ids = v => Array.isArray(v) ? [...new Set(v.filter(n => Number.isInteger(n
 /* the translator: Gemini Flash-Lite when the server has its key (better at Hindi, Vietnamese, Tamil, ... than the
    small open model), else the site's own chat model on Workers AI. The model is a setting (COMMUNITY_TRANSLATE_MODEL). */
 export async function translateWith(env, system, text, maxTokens) {
+  /* Grok (xAI) when the model setting names it and the server has an xAI key; otherwise Gemini, then Workers AI */
+  const model = env.COMMUNITY_TRANSLATE_MODEL || '';
+  if (/^grok-/.test(model) && env.XAI_API_KEY) {
+    try {
+      const r = await fetch(env.XAI_BASE || 'https://api.x.ai/v1/chat/completions', {
+        method: 'POST', signal: AbortSignal.timeout(25000), headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + env.XAI_API_KEY},
+        body: JSON.stringify({model, temperature: 0.1, max_tokens: maxTokens, messages: [{role: 'system', content: system}, {role: 'user', content: text}]})});
+      if (r.ok) { const out = ((await r.json()).choices?.[0]?.message?.content || '').trim(); if (out) return out; }
+    } catch (e) { /* Gemini below */ }
+  }
   if (env.GEMINI_API_KEY) {
     try {
-      const model = env.COMMUNITY_TRANSLATE_MODEL || 'gemini-3.1-flash-lite';
+      const model = /^gemini-/.test(env.COMMUNITY_TRANSLATE_MODEL || '') ? env.COMMUNITY_TRANSLATE_MODEL : 'gemini-3.1-flash-lite';
       const r = await fetch(`${env.GEMINI_BASE || 'https://generativelanguage.googleapis.com/v1beta/models'}/${model}:generateContent`, {
         method: 'POST', signal: AbortSignal.timeout(25000), headers: {'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY},
         body: JSON.stringify({systemInstruction: {parts: [{text: system}]}, contents: [{role: 'user', parts: [{text}]}],

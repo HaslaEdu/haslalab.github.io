@@ -148,3 +148,34 @@ test('multiple-choice variants need a valid correct index and keep the reasons f
   assert.equal(parseJson('nothing'),null);
   assert.deepEqual(parseJson('text {"a":1} more'),{a:1});
 });
+
+test('meetings: the teacher schedules Zoom/Meet links (weekly too), members see today\'s, a lesson slot is booked up to its seats',async()=>{
+  const {route,now,db}=setup();const t={id:1},a={id:2},b={id:3},x={id:4};
+  db.exec("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,nickname TEXT);INSERT INTO users VALUES(1,'선생'),(2,'가'),(3,'나'),(4,'다')");
+  const c=await route('/api/learn/classes','POST',{name:'물리 동아리'},t);
+  const code=(await route('/api/learn/classes','GET',null,t)).teaching[0].code;
+  for(const u of [a,b])await route('/api/learn/classes/join','POST',{code},u);
+  const at=now()+3600,P=`/api/learn/classes/${c.id}/meetings`;
+  await fails(route(P,'POST',{kind:'meeting',title:'정기 모임',url:'https://evil.example/zoom',starts_at:at,minutes:60},t),'bad_meeting_url');
+  await fails(route(P,'POST',{kind:'meeting',title:'정기 모임',url:'http://zoom.us/j/1',starts_at:at,minutes:60},t),'bad_meeting_url');
+  await fails(route(P,'POST',{kind:'coaching',title:'x',url:'https://meet.google.com/abc-defg-hij',starts_at:at,minutes:60},t),'bad_kind');
+  await fails(route(P,'POST',{kind:'meeting',title:'x',url:'https://meet.google.com/abc-defg-hij',starts_at:at,minutes:60},a),'not_teacher');
+  const weekly=await route(P,'POST',{kind:'meeting',title:'정기 모임',url:'https://us02web.zoom.us/j/123?pwd=x',starts_at:at,minutes:60,repeat_weeks:4},t);
+  assert.equal(weekly.ids.length,4);assert.equal(weekly.provider,'zoom');
+  const slot=await route(P,'POST',{kind:'lesson',title:'1:1 질문',url:'https://meet.google.com/abc-defg-hij',starts_at:at+7200,minutes:30,seats:1},t);
+  assert.equal(slot.provider,'meet');
+  const today=await route('/api/learn/meetings','GET',{from:now(),to:now()+86400},a);
+  assert.deepEqual(today.meetings.map(m=>[m.title,m.kind,!!m.url]),[['정기 모임','meeting',true],['1:1 질문','lesson',false]],'a slot\'s link shows once booked');
+  await fails(route('/api/learn/meetings','GET',{from:now(),to:now()+86400*40},a),'bad_range');
+  assert.equal((await route('/api/learn/meetings','GET',{from:now(),to:now()+86400},x)).meetings.length,0,'not a member: nothing');
+  await fails(route(P,'GET',null,x),'not_member');
+  const sid=slot.ids[0];
+  assert.equal((await route(`${P}/${sid}/book`,'POST',{},a)).mine,true);
+  await fails(route(`${P}/${sid}/book`,'POST',{},b),'meeting_full');
+  const mine=(await route(P,'GET',null,a)).meetings.find(m=>m.id===sid);assert.ok(mine.mine&&mine.url&&mine.booked===1);
+  await route(`${P}/${sid}/book`,'POST',{book:false},a);
+  assert.equal((await route(`${P}/${sid}/book`,'POST',{},b)).mine,true,'a freed seat can be taken');
+  await fails(route(`${P}/${weekly.ids[0]}/book`,'POST',{},a),'not_bookable');
+  await route(`${P}/${weekly.ids[1]}`,'DELETE',null,t);
+  assert.equal((await route(P,'GET',null,t)).meetings.length,4);
+});

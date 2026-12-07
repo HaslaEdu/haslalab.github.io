@@ -450,3 +450,17 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .clasg-i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(91,66,174,.12);font-size:16px}
 .clwork{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .clwork li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+/* meetings (Zoom / Google Meet links) of a class or club, and today's meetings on the class page */
+.clmeets{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.clmeet{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.clmeet.live{border-color:#3b82f6;box-shadow:0 0 0 2px rgba(59,130,246,.15)}
+.clmeet small{display:block;color:var(--muted,#6b7684);font-size:12.5px;margin-top:2px}
+.clmeet em{font-style:normal;color:#2563eb;font-weight:700}
+.clmeet-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.clmeet-act .cal{font-size:12.5px}
+.clform input[type=url],.clform input:not([type]),.clform input[type=datetime-local]{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;background:var(--surface);color:inherit;box-sizing:border-box}
+.clform > input{width:100%}
+.clform label{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;white-space:nowrap}
+.clform label[hidden]{display:none}
+.clmk{margin:0;font-size:12.5px}
+@media (max-width:640px){.clmeet{grid-template-columns:1fr}.clmeet-act{justify-content:flex-start}}
