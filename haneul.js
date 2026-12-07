@@ -399,7 +399,11 @@ html.hn-on .hlai-btn{display:none!important}
     function perch(){if(!open||!box)return;const r=box.getBoundingClientRect();if(!r.width)return;
       /* between the title and the buttons, leaning on the top edge like a railing: the body below the edge is hidden
          behind the panel (clip-path in .hn.perch), the arms rest on the edge */
-      el.style.left=Math.round(r.left+Math.max(96,r.width*0.36))+'px';el.style.top=Math.round(r.top-(el.offsetHeight||100)*PERCH_EDGE)+'px';}
+      const m=box.querySelector('.hlai-main')?.getBoundingClientRect()||r,L=Math.round(m.left+Math.max(60,m.width*0.4))+'px',T=Math.round(r.top-(el.offsetHeight||100)*PERCH_EDGE)+'px';
+      if(el.style.left!==L)el.style.left=L;if(el.style.top!==T)el.style.top=T;}
+    /* the panel moves without changing size (the keyboard on a tablet lifts it, the side list widens it, the page
+       zooms): every frame while it is open, Haneul follows its edge, so it never sits over the header */
+    (function follow(){if(open)perch();requestAnimationFrame(follow);})();
     if(box&&window.ResizeObserver)new ResizeObserver(perch).observe(box);
     box?.addEventListener('transitionend',perch);box?.addEventListener('animationend',perch);
     addEventListener('resize',perch);window.visualViewport?.addEventListener('resize',()=>setTimeout(perch,30));

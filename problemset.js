@@ -38,10 +38,8 @@
   function view(ctx){
     C=ctx;shown=PAGE;
     const q=params(),tab=q.get('tab')==='rank'?'rank':'list';
-    /* a tab of practice: the same row of tabs as the practice page, this one marked */
-    const pt=[['today',T('오늘의 추천','Today')],['tracks',T('시험별','By exam')],['review',T('복습','Review')],['',T('올림피아드 기출','Olympiad problems')],['class',T('학급','Class')],['league',T('리그','League')]];
+    /* an Olympiad page (the Olympiad bar marks it); practice has its own problem list of HaslaLab problems */
     return `<div class="shell ps">
-      <nav class="ps-ptabs" aria-label="${T('연습','Practice')}">${pt.map(([m,l])=>m?`<a href="#/learn/practice?mode=${m}">${l}</a>`:`<a href="#/problems" aria-current="page">${l}</a>`).join('')}</nav>
       <div class="phead ps-head"><h1>${T('올림피아드 기출','Olympiad problems')}</h1>
         <p class="sub">${T('국가·국제 물리올림피아드 기출을 분야와 난이도 레이팅으로 골라 푸세요. 결과를 표시하면 내 레이팅이 바뀝니다.','National and international physics olympiad problems, sorted by field and difficulty rating. Mark how it went and your rating moves.')}</p></div>
       <div class="ps-me" id="psMe" aria-live="polite"></div>

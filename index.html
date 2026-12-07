@@ -1243,7 +1243,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=6b40f197c3f3"></script>
-<script src="problemset.js?v=bad8a10ecad7"></script>
+<script src="problemset.js?v=344a8261a627"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
@@ -1264,7 +1264,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
 <script src="ai-chat.js?v=15ee453e1144"></script>
-<script src="haneul.js?v=251ef23bfb44"></script>
+<script src="haneul.js?v=beac709db876"></script>
 <script src="site-tour.js?v=43a520d0627a"></script>
 <script>
 "use strict";
@@ -5892,7 +5892,7 @@ function viewLearnPractice(){
   if(query.has("item"))return `<div class="shell learn-studio learn-practice learn-practice-item"><div class="phead lp-item-head"><h1 class="ds-sr">${label}</h1><a class="lp-item-back" href="#/learn/practice">${ko?"← 오늘의 문제로":LX("← Today's problems")}</a></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
   return `<div class="shell learn-studio learn-practice"><div class="phead"><p class="eyebrow">${UI[lang].navPractice}</p><h1>${label}</h1>
-    <p class="learn-tool-copy">${learnPart("practice").line} ${ko?"위 탭에서 시험별 문제, 대회 기출, 세트 만들기, 복습도 고를 수 있습니다. 어려운 문제는 건너뛰어도 됩니다.":LX("The tabs above also hold practice by exam, competition problems, a set builder and review. Skip any problem you like.")}</p></div>
+    <p class="learn-tool-copy">${learnPart("practice").line} ${ko?"복습할 문제는 오늘의 추천 아래에 함께 나옵니다. 시험별 문제, 사진과 레이팅으로 고르는 문제 목록, 리그는 아래 탭에 있습니다. 어려운 문제는 건너뛰어도 됩니다.":LX("Problems due for review sit under today's set. The tabs below hold practice by exam, a problem list with pictures and ratings, and the league. Skip any problem you like.")}</p></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
 }
 addEventListener("message",event=>{
@@ -11507,6 +11507,7 @@ function sitePlace(active,hash){
   if(active==="me")return "me";
   if(active==="community")return "community";
   if(active==="classes")return "classes";
+  if(active==="workshop")return "workshop";
   if(active==="practice"||active==="learn")return "learn";
   return siteSection(active,hash)||"";
 }
@@ -11518,10 +11519,10 @@ function sectionLinks(section){
     const on={roadmap:h=>/^#\/learn\/(roadmap|physics)$/.test(h),guide:h=>/^#\/learn\/guide(\/|$)/.test(h),courses:h=>h==="#/learn/courses",
       lab:h=>/^#\/learn\/(lab|concepts|compute)$/.test(h)};
     /* practice leads the bar: today's problems, the exams, review, the rated olympiad problems, search and the league */
-    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 문제, 시험별 문제, 복습, 기출, 리그":LX("Today's problems, exams, review, past problems, league")];
+    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h),ko?"오늘의 추천·복습, 시험별 문제, 문제 목록, 리그":LX("Today and review, exams, the problem list, league")];
     return [practice,...["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line])];
   }
-  if(section==="olympiad")return [["#/olympiad",ko?"올림피아드 홈":LX("Home"),h=>h==="#/olympiad"],["#/archive/contests",UI[lang].navComps,h=>/^#\/(comps|archive)\b/.test(h)||!!DATA[h.slice(2).split("/")[0]]],["#/olympiad/schedule",ko?"일정":LX("Calendar"),h=>h==="#/olympiad/schedule"],
+  if(section==="olympiad")return [["#/olympiad",ko?"올림피아드 홈":LX("Home"),h=>h==="#/olympiad"],["#/archive/contests",UI[lang].navComps,h=>/^#\/(comps|archive)\b/.test(h)||!!DATA[h.slice(2).split("/")[0]]],["#/problems",ko?"레이팅 기출":LX("Rated problems"),h=>h==="#/problems"],["#/olympiad/schedule",ko?"일정":LX("Calendar"),h=>h==="#/olympiad/schedule"],
     ["#/monthly",UI[lang].navWeekly,h=>/^#\/(monthly|weekly|rank)\b/.test(h)],["#/hpho","HPhO",h=>/^#\/hpho\b/.test(h)]];
     /* exam mode and AI grading (#/lab) are not on this bar: for a guest it opened straight onto a log-in wall. They are
        reached from a paper's own page and from home's "last AI grading" */
@@ -11536,11 +11537,11 @@ function sectionLinks(section){
    The rated olympiad problems (#/problems) are a tab of practice, so the menu marks practice there. */
 function siteMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClass],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClass],["#/olympiad","olympiad",d.navOly],["#/workshop","workshop",d.navWork],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClassShort],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClassShort],["#/olympiad","olympiad",d.navOly],["#/workshop","workshop",d.navWork],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11562,7 +11563,7 @@ function paintPageChrome(active){
   nav.setAttribute("aria-label",lang==="ko"?"주요 메뉴":"Main menu");
   nav.innerHTML=siteMenu().map(([href,key,label])=>`<a href="${href}"${key===place?' class="on" aria-current="page"':""}>${label}</a>`).join("");
   /* the phone's bottom bar (site-ux.js draws it from this list) */
-  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===(place==="workshop"?"me":place)}))};
+  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place}))};
   const home=document.getElementById("siteHome");
   if(home){home.setAttribute("aria-label",lang==="ko"?"HaslaLab 홈":"HaslaLab home");if(place==="home")home.setAttribute("aria-current","page");else home.removeAttribute?.("aria-current");}
   const about=document.getElementById("footAbout");if(about)about.textContent=d.navAbout;
@@ -11658,7 +11659,7 @@ function render(){
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }
   else if(first==="community"){   html=viewCommunity(); active="community"; }
-  else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="practice"; }
+  else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="olympiad"; }
   else if(first==="ranking"){     html=viewLeagueRanking(); active="learn"; }
   else if(first==="achievements"){html=viewAchievements(); active="me"; setTimeout(hlAchSync,0); }
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }

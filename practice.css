@@ -465,3 +465,24 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .clmk{margin:0;font-size:12.5px}
 @media (max-width:640px){.clmeet{grid-template-columns:1fr}.clmeet-act{justify-content:flex-start}}
 .space-classes #stats,.space-classes #tabbar,.space-classes #note{display:none!important}
+/* 문제 목록: picture cards (the figure, or the first lines as on paper), the rating as a coloured badge */
+.lshead h2{margin:0 0 4px;font-size:1.15rem}.lsareas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.lsareas button{border:1px solid var(--line,#cdd7e1);background:var(--card,#fff);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:inherit}
+.lsareas button[aria-pressed=true]{background:var(--ink,#1f2a36);color:#fff;border-color:var(--ink,#1f2a36)}
+.lstools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.lstools select{padding:5px 8px;border-radius:8px}.lshide{font-size:13px;display:flex;gap:4px;align-items:center}
+.lsgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lscard{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;border:1px solid var(--line,#cdd7e1);border-radius:12px;background:var(--card,#fff);padding:0;overflow:hidden;cursor:pointer;color:inherit;font:inherit;transition:transform .12s,box-shadow .12s}
+.lscard:hover,.lscard:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,40,60,.12)}
+.lscard.done{opacity:.78}
+.lspic{display:block;height:150px;overflow:hidden;background:#fbfaf6;border-bottom:1px solid var(--line,#e2e8ef);padding:10px 12px;position:relative;font-family:Georgia,'Noto Serif KR',serif;font-size:12.5px;line-height:1.5;color:#2b2b2b}
+.lspic.hasfig{display:grid;grid-template-columns:1fr 46%;gap:8px;align-items:start}.lspic img{max-width:100%;max-height:128px;object-fit:contain;grid-column:2;grid-row:1;justify-self:center;mix-blend-mode:multiply}
+.lspic .lstext{grid-column:1;grid-row:1;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.lspic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(transparent,#fbfaf6)}
+.lsmeta{display:flex;gap:6px;align-items:center;padding:8px 12px 2px;flex-wrap:wrap}.lsunit{font-weight:600;font-size:13.5px}.lsdone{font-size:12px;color:#1a8a4a}
+.lssrc{padding:0 12px 10px;font-size:12px;color:var(--muted,#66727f)}
+.lsr{font:700 12.5px/1 ui-monospace,monospace;padding:4px 7px;border-radius:6px;color:#fff;background:#8a97a5}
+.lsr.r0{background:#8a97a5}.lsr.r1{background:#3a9a5b}.lsr.r2{background:#2b8fb8}.lsr.r3{background:#3d6fd6}.lsr.r4{background:#7a4fd0}.lsr.r5{background:#c4499b}.lsr.r6{background:#e07a1f}.lsr.r7{background:#d33a2c}
+html[data-theme=dark] .lscard{background:#151b22;border-color:#2b3642}html[data-theme=dark] .lspic{background:#1d242c;color:#dfe5ec;border-color:#2b3642}
+html[data-theme=dark] .lspic::after{background:linear-gradient(transparent,#1d242c)}html[data-theme=dark] .lspic img{mix-blend-mode:normal;background:#fff;border-radius:4px}
+html[data-theme=dark] .lsareas button{background:#151b22;border-color:#2b3642}html[data-theme=dark] .lsareas button[aria-pressed=true]{background:#e6edf3;color:#151b22}
+@media(max-width:520px){.lsgrid{grid-template-columns:1fr 1fr;gap:8px}.lspic{height:120px;font-size:11.5px}.lspic.hasfig{grid-template-columns:1fr}.lspic.hasfig .lstext{display:none}}

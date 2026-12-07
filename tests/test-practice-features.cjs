@@ -111,7 +111,7 @@ test('the page loads the helpers, keeps review and saved problems out of the acc
   assert.ok(html.indexOf('practice-tools.js')>0&&html.indexOf('practice-tools.js')<html.indexOf('practice.js?'),'the helpers load before the page script');
   const stateOf=/const stateOf=\(\)=>\(\{([^)]*)\}\);/.exec(js)[1];
   assert.doesNotMatch(stateOf,/review|later|recent/,'the server keeps only the fields it knows, so these stay local');
-  assert.match(js,/\['review',tr\('tabReview'\)/);assert.match(js,/custom:customHome/,'sets still open by link');
+  assert.match(js,/\['today',tr\('tabToday'\)/);assert.match(js,/\['list',tr\('tabList'\)/);assert.match(js,/function reviewBlock\(\)/,'review sits under today');assert.match(js,/custom:customHome/,'sets still open by link');
   assert.match(js,/\/api\/learn\/report'/,'problem reports go to the server');assert.doesNotMatch(js,/mailto:/,'no mail app for reports');assert.match(read('index.html'),/mailto:mgsnew88@naver\.com/);
   /* every new string has Korean and English */
   const keys=['tabReview','tabCustom','report','later','exportP','importP','resetP','cStartSet','avgTime','strike'];

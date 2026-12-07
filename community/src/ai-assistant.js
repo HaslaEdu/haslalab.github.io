@@ -350,7 +350,7 @@ const GREET = /^(안녕\S*|ㅎㅇ|하이|hi|hello|hey|고마워\S*|고맙\S*|감
 const WEB_ASK = /(검색해|찾아봐|인터넷|뉴스|최신|이번\s*(?:대회|시험)|언제\s*(?:열|해|시작|발표|마감)|일정|접수|마감|합격자|결과\s*발표|개최|어디서\s*열|latest|news|schedule|deadline|when\s+is)/i;
 const POSTS_ASK = /(게시판|커뮤|글\b|post|community)/i;
 /* «누가 너를 개발함?», «하슬라에듀가 뭐야?»: answered from ABOUT_US in the chat route, not the web or the solver */
-export const ABOUT_ASK = /(?:누가|누구).{0,12}(?:만들|개발|운영|제작)|개발자|만든\s*(?:사람|이|곳|회사)|제작자|운영자|하슬라\s*(?:에듀|랩|논술)\s*(?:가|이|는|은|란)?\s*(?:뭐|무엇|어떤|누구|소개)|hasla\s*(?:edu|lab)\b.{0,20}(?:what|who)|(?:what|who)\b.{0,20}hasla\s*(?:edu|lab)|who\s+(?:made|built|created|develop(?:s|ed)?|runs|owns)\s+(?:you|this|hasla)/i;
+export const ABOUT_ASK = /^\s*(?:너\s*)?누구(?:야|니|세요|임|냐)?\s*[?？!.]*\s*$|who\s+(?:are|r)\s+(?:you|u)\b|(?:누가|누구).{0,12}(?:만들|개발|운영|제작)|개발자|만든\s*(?:사람|이|곳|회사)|제작자|운영자|하슬라\s*(?:에듀|랩|논술)\s*(?:가|이|는|은|란)?\s*(?:뭐|무엇|어떤|누구|소개)|hasla\s*(?:edu|lab)\b.{0,20}(?:what|who)|(?:what|who)\b.{0,20}hasla\s*(?:edu|lab)|who\s+(?:made|built|created|develop(?:s|ed)?|runs|owns)\s+(?:you|this|hasla)/i;
 export function ruleIntent(history) {
   const q = history[history.length - 1].content.trim();
   if (GREET.test(q) || (q.length <= 120 && ABOUT_ASK.test(q))) return 'chat';
@@ -410,8 +410,11 @@ Hasla Nonsul (하슬라논술, university essay-exam practice) and the problem w
 «HaslaEdu는 교육을 위해 일합니다». The team (https://haslalab.org/#/about): MinGyuSong develops HaslaLab and its physics
 models (APhO 2026 and ISPhO 2026 bronze, IESO 2025 silver, ESF 2025 bronze); 유준우 (Seoul National University) develops
 HaslaEdu and runs promotion. You (the AI) are HaslaLab's assistant, built by the HaslaLab team on open-weight models; say
-so plainly rather than naming another company as your maker. Share no e-mail addresses or private details.`;
-const ABOUT_RE = /하슬라|hasla|개발자|개발했|개발함|만들었|만든\s*사람|만든\s*이|누가\s*(?:너|널|이\s*사이트|운영)|운영자|운영하|제작자|developer|who\s+(?:made|built|created|runs|develop)|founder|team|팀/i;
+so plainly rather than naming another company as your maker. The team members' names and awards above are public (they are on
+the About page): give them when asked, even if an earlier reply in this chat said you could not. Share no e-mail addresses
+or other private details.`;
+const WHO_RE = /^\s*(?:너\s*)?(?:누구(?:야|니|세요|임|냐)?|정체가?\s*뭐|who\s+are\s+you|who\s*r\s*u)\s*[?？!.]*\s*$/i;
+const ABOUT_RE = /하슬라|누가\s*(?:만들|개발)|hasla|개발자|개발했|개발함|만들었|만든\s*사람|만든\s*이|누가\s*(?:너|널|이\s*사이트|운영)|운영자|운영하|제작자|developer|who\s+(?:made|built|created|runs|develop)|founder|team|팀/i;
 /* what the member said they study for (learner_profile.purposes): the closing line follows it, not always olympiads */
 const GOAL_WORDS = {olympiad: 'olympiads', contest: 'competitions', ap: 'AP Physics', jee: 'JEE', univ: 'university physics', school: 'school science classes'};
 export function purposeLine(purposes) {
@@ -442,7 +445,9 @@ export function groundFacts(history, ms = Date.now(), purposes = null) {
     if (hits.length) lines.push('HaslaLab has these papers (facts from the site catalogue): ' + hits.map(h => `${h.competition} ${h.year} ${h.task} «${h.title}» ${h.page}`).join('; ') + '.');
     else if (year) lines.push(`HaslaLab's catalogue has no ${comp.toUpperCase()} ${year} paper yet; say so rather than guessing.`);
   }
-  if (ABOUT_RE.test(q)) lines.push(ABOUT_US);
+  /* a follow-up («누구야?» after «누가 너를 개발함?») still gets the facts: the last three questions are read */
+  const recent = history.filter(m => m.role === 'user').slice(-3).map(m => String(m.content || ''));
+  if (recent.some(x => ABOUT_RE.test(x)) || WHO_RE.test(q)) lines.push(ABOUT_US);
   lines.push(purposeLine(purposes));
   return lines.join('\n');
 }

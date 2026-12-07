@@ -52,10 +52,11 @@ test('problem search lives under Practice: the tab row of the practice frame end
   const fs=require('node:fs'),path=require('node:path'),read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
   assert.match(read('practice.html'),/<div class="tabbar" id="tabbar"><div class="tabs" id="tabs" role="tablist"><\/div><a class="tabfind" id="tabFind" href="\/#\/learn\/physics\/search" target="_top">찾기<\/a><\/div>/);
   const js=read('practice.js');assert.match(js,/tabFind:'찾기'/);assert.match(js,/tabFind:'Search'/);
-  /* the tabs, kept simple: today, by exam, review, the olympiad problems (a page of the site), class, league */
-  assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['ps',tr\('tabPs'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\]\]/);
-  assert.match(js,/k==='ps'\|\|k==='class'\s*\?`<a class="tablink" role="tab" href="\/#\/\$\{k==='ps'\?'problems':'classes'\}" target="_top"/,'the olympiad problems and the classes are pages of the site, linked from the tab row');
-  assert.match(read('problemset.js'),/<nav class="ps-ptabs"/,'the olympiad problems page shows the practice tabs');
+  /* the tabs, kept simple: today with review, by exam, the problem list, league */
+  assert.match(js,/\[\['today',tr\('tabToday'\)[^\]]*\],\['tracks',tr\('tabTracks'\)\],\['list',tr\('tabList'\)\],\['league',tr\('tabLeague'\)\]\]/);
+  assert.doesNotMatch(js,/\['ps',tr\('tabPs'\)\]|\['class',tr\('tabClass'\)\]/,'the olympiad past papers and the class are not practice tabs (Olympiad and Classes & clubs have them)');
+  assert.match(js,/async function listHome\(\)/,'the problem list: picture cards with ratings');
+  assert.doesNotMatch(read('problemset.js'),/<nav class="ps-ptabs"/,'the rated olympiad problems are an Olympiad page, not a practice tab');
   const index=read('index.html');assert.match(index,/const PRACTICE_ROUTE=h=>\/\^#\\\/\(learn\\\/practice\|learn\\\/physics\\\/search\|ranking\)/);
   assert.match(index,/if\(active==="practice"\|\|active==="learn"\)return "learn";/,'practice is part of Learn in the top menu');
 });
