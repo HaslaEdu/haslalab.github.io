@@ -14,7 +14,7 @@
     {k:'student',ko:'학생',en:'Student',subKo:'공부하고 대회를 준비해요',subEn:'Studying and preparing for exams',links:[
       ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/practice?mode=tracks','내 교육과정 문제','My curriculum’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/olympiad/schedule','대회 일정','Calendar']]},
     {k:'teacher',ko:'교사·교수',en:'Teacher or professor',subKo:'가르치고 문제를 내요',subEn:'Teaching and setting problems',links:[
-      ['teach.html','시험지·변형 문제','Tests and variants'],['#/learn/practice?mode=class','학급과 과제','Classes and assignments'],['#/workshop/make','문제 만들기','Make problems'],
+      ['teach.html','시험지·변형 문제','Tests and variants'],['#/classes','학급과 과제','Classes and assignments'],['#/workshop/make','문제 만들기','Make problems'],
       ['#/workshop/share','작품 공유','Shared work'],['#/teachers','교육자 인증','Educator verification']]},
   ];
   const GOALS=[

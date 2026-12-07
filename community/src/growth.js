@@ -300,7 +300,12 @@ export function createGrowthRouter({HttpError, needUser, limit, now, bad, client
       const u = await one('SELECT u.id,u.nickname,p.visible FROM users u LEFT JOIN public_profiles p ON p.user_id=u.id WHERE u.nickname=? AND u.deleted=0', nickname);
       /* a private profile answers exactly as a missing one */
       if (!u || !u.visible) throw new HttpError(404, 'profile_private');
-      return {nickname: u.nickname, ...(await learningProfile(env, u.id, t))};
+      /* the role they chose, and the school only when they made it public (learner-profile.js) */
+      let who = null;
+      try { who = await one('SELECT role,school,school_public FROM learner_profile WHERE user_id=?', u.id); } catch { /* an older table without the columns */ }
+      const role = ['student', 'teacher', 'professor'].includes(who?.role) ? who.role : null;
+      const school = who?.school_public ? who.school || null : null;
+      return {nickname: u.nickname, ...(role ? {role} : {}), ...(school ? {school} : {}), ...(await learningProfile(env, u.id, t))};
     }
 
     /* ── invites ── */

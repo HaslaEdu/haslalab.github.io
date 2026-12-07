@@ -5,6 +5,7 @@
   'use strict';
   const P=window.HL_LEARN_PATH,$=id=>document.getElementById(id);
   const params=new URL(location.href).searchParams;
+  if(params.get('space')==='classes')document.documentElement.classList.add('space-classes');
   const embedded=params.get('embed')==='1'&&window.parent!==window;
   const SESSION=10;
   const copy={
@@ -374,7 +375,7 @@
 
   /* ── unit list ── */
   async function home(){
-    state.mode='exam';paintTabs();
+    state.mode='exam';paintTabs();if(params.get('space')==='classes'){document.body.classList.add('space-classes');const tb=$('tabbar');if(tb)tb.hidden=true;}
     state.session=null;tellUnit('');paintStats();
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let index,tracked;try{[index,tracked]=await Promise.all([loadIndex(),allTrackItems()]);}catch(e){failed(home);return;}
@@ -563,8 +564,8 @@
        (a page of the site, so a link beside the tabs rather than a tab) */
     /* kept simple: today's set, the exams, review, the rated olympiad past problems (#/problems, a
        page of the site), the class and the league. Sets, mock exams, books, university and competition modes still open by link. */
-    $('tabs').innerHTML=[['today',tr('tabToday')],['tracks',tr('tabTracks')],['review',tr('tabReview')+(due?` <b class="badge">${due}</b>`:'')],['ps',tr('tabPs')],['class',tr('tabClass')],['league',tr('tabLeague')]].map(([k,l])=>k==='ps'
-      ?`<a class="tablink" role="tab" href="/#/problems" target="_top" aria-selected="false">${l}</a>`
+    $('tabs').innerHTML=[['today',tr('tabToday')],['tracks',tr('tabTracks')],['review',tr('tabReview')+(due?` <b class="badge">${due}</b>`:'')],['ps',tr('tabPs')],['class',tr('tabClass')],['league',tr('tabLeague')]].map(([k,l])=>k==='ps'||k==='class'
+      ?`<a class="tablink" role="tab" href="/#/${k==='ps'?'problems':'classes'}" target="_top" aria-selected="false">${l}</a>`
       :`<button type="button" role="tab" data-mode="${k}" aria-selected="${state.mode===k||(k==='tracks'&&state.mode==='mock')}">${l}</button>`).join('');
     const find=$('tabFind');if(find)find.textContent=tr('tabFind');
     $('tabs').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>MODES[b.dataset.mode]());

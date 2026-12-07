@@ -87,8 +87,8 @@
     return shell(tx('선생님께','For teachers'),tx('수업에 HaslaLab을 쓰세요. 모두 무료입니다.','Use HaslaLab with your class. It is free.'),
       tx('학급을 만들고 링크나 QR 코드로 학생을 초대하고, 연습 문제를 과제로 내고, 학생의 진행을 봅니다. 아래는 지금 사이트에 있는 것만 적었습니다.','Make a class, invite students with a link or a QR code, set practice problems as assignments and follow each student’s progress. This page lists only what the site has today.'),
       `<div class="hlg-cards">
-        ${card(tx('학급','Classes'),tx('학급을 만들면 6자리 코드와 참여 링크, QR 코드가 생깁니다. 학생은 링크를 열고 로그인한 뒤 버튼 하나로 들어옵니다. 학생별 단원 실력과 과제 진행을 볼 수 있습니다.','A class gets a six-letter code, a join link and a QR code. Students open the link, sign in and join with one button. You see each student’s units and assignment progress.'),'#/learn/practice?mode=class',tx('학급 만들기','Make a class'))}
-        ${card(tx('과제','Assignments'),tx('AP · JEE 형식 문제를 단원별로 골라 마감일과 함께 과제로 냅니다. 과제마다 링크가 있어, 학생은 링크를 열면 바로 그 과제를 풉니다.','Set AP- and JEE-style problems by unit, with a due date. Each assignment has its own link that opens it directly.'),'#/learn/practice?mode=class',tx('과제 내기','Set an assignment'))}
+        ${card(tx('학급','Classes'),tx('학급을 만들면 6자리 코드와 참여 링크, QR 코드가 생깁니다. 학생은 링크를 열고 로그인한 뒤 버튼 하나로 들어옵니다. 학생별 단원 실력과 과제 진행을 볼 수 있습니다.','A class gets a six-letter code, a join link and a QR code. Students open the link, sign in and join with one button. You see each student’s units and assignment progress.'),'#/classes',tx('학급 만들기','Make a class'))}
+        ${card(tx('과제','Assignments'),tx('AP · JEE 형식 문제를 단원별로 골라 마감일과 함께 과제로 냅니다. 과제마다 링크가 있어, 학생은 링크를 열면 바로 그 과제를 풉니다.','Set AP- and JEE-style problems by unit, with a due date. Each assignment has its own link that opens it directly.'),'#/classes',tx('과제 내기','Set an assignment'))}
         ${card(tx('풀이 사진 AI 채점','AI grading of photo solutions'),tx('학생이 손으로 쓴 풀이를 사진으로 올리면 AI가 채점 기준표에 따라 점수와 설명을 줍니다. AI 채점은 틀릴 수 있으니 중요한 점수는 직접 확인하세요. 무료 계정은 하루 횟수 제한이 있습니다.','Students photograph a written solution and the AI scores it against a rubric, with comments. AI grading can be wrong, so check grades that matter yourself. Free accounts have a daily limit.'),'#/learn/practice',tx('연습 열기','Open practice'))}
         ${card(tx('문제 제작','Problem maker'),tx('주제나 기존 문제에서 새 문제와 변형 문제를 만들고, 시험지로 묶어 보관함에 둡니다.','Make new problems and variants from a topic or an existing problem, and put them together as a test in your storage.'),'#/workshop/make',tx('문제 제작 열기','Open the problem maker'))}
         ${card(tx('기출 아카이브','Past papers'),tx('국내외 물리 올림피아드 기출 문제와 풀이를 대회와 연도별로 봅니다.','Physics olympiad papers and solutions from many countries, by contest and year.'),'#/archive',tx('아카이브 열기','Open the archive'))}
@@ -97,7 +97,7 @@
       <section class="cmpanel"><h2>${tx('확인된 선생님','Verified teachers')}</h2>
         <p>${tx('무료 계정은 학급 1개(학생 30명)까지 만들 수 있습니다. 선생님임을 확인받으면 학급 30개(학급마다 학생 200명)까지, 문제 제작은 하루 40번까지 쓸 수 있습니다. 확인도 무료이며 운영자가 직접 봅니다.','A free account can run one class of 30 students. A verified teacher can run up to 30 classes of 200 students each and use the problem maker up to 40 times a day. Verification is free too, and a person checks each request.')}</p>
         <p class="muted">${tx('신청은 계정 설정에서 합니다: 학교 이름과 역할, 원하면 학교 이메일. 학생 정보는 받지 않습니다.','Ask from your account settings with your school and role, and a school email if you like. We never ask for student details.')}</p>
-        <p class="hlg-row"><a class="cmbtn pri" href="#/me/settings?section=learning">${tx('확인 신청하기','Ask for verification')}</a><a class="cmbtn" href="#/learn/practice?mode=class">${tx('학급 만들기','Make a class')}</a><a class="cmbtn" href="#/support">${tx('HaslaLab 돕기','Support HaslaLab')}</a></p></section>
+        <p class="hlg-row"><a class="cmbtn pri" href="#/me/settings?section=learning">${tx('확인 신청하기','Ask for verification')}</a><a class="cmbtn" href="#/classes">${tx('학급 만들기','Make a class')}</a><a class="cmbtn" href="#/support">${tx('HaslaLab 돕기','Support HaslaLab')}</a></p></section>
       <section class="cmpanel"><h2>${tx('블로그 · LMS에 넣기','On your blog or LMS')}</h2>
         <p>${tx('오늘의 문제 위젯이나 시뮬레이션을 임베드 코드로 학교 LMS, 블로그, 노션에 넣을 수 있습니다. 위젯은 로그인 없이 동작하고, 아래에 HaslaLab 링크가 작게 나옵니다. 시뮬레이션의 임베드 코드는 아카이브의 각 실험과 개념 시뮬레이션 페이지에 있습니다.','Put the problem-of-the-day widget or a simulation on your school LMS, a blog or Notion with an embed code. The widget works without signing in and shows a small HaslaLab link under it. Each experiment in the archive and the concept simulations page have their own embed code.')}</p>
         <p class="hlg-row">${window.HL_SHARE?HL_SHARE.embedButton('daily',lang,'cmbtn'):''}<a class="cmbtn" href="embed.html?w=daily&amp;lang=${ko()?'ko':'en'}" target="_blank" rel="noopener">${tx('위젯 미리 보기','Preview the widget')}</a></p></section>
@@ -153,11 +153,11 @@
     if(!CODE.test(code)){el.innerHTML=`<p>${joinErr({code:'bad_code'})}</p>`;return;}
     if(!signedIn()){el.innerHTML=`<p>${tx('학급에 들어가려면 먼저 로그인하세요. 로그인하면 이 페이지로 돌아옵니다.','Sign in first to join the class. You come back to this page afterwards.')}</p>${signInHtml()}`;wireAuth(el);return;}
     await me();if(!alive())return;
-    let c;try{c=await api('GET','/class?code='+code+(a?'&a='+a:''));}catch(e){if(alive())el.innerHTML=`<p>${joinErr(e)}</p><p><a class="cmbtn" href="#/learn/practice?mode=class">${tx('학급 페이지','Class page')}</a></p>`;return;}
+    let c;try{c=await api('GET','/class?code='+code+(a?'&a='+a:''));}catch(e){if(alive())el.innerHTML=`<p>${joinErr(e)}</p><p><a class="cmbtn" href="#/classes">${tx('학급 페이지','Class page')}</a></p>`;return;}
     if(!alive())return;
-    const go='#/learn/practice?mode=class'+(c.assignment?'&assignment='+c.assignment.id:'');
+    const go='#/classes'+(c.assignment?'?assignment='+c.assignment.id:'');
     const head=`<h2>${H(c.name)}</h2>${c.teacher?`<p class="muted">${tx('선생님','Teacher')}: ${H(c.teacher)}</p>`:''}${c.assignment?`<p>${tx('과제','Assignment')}: <b>${H(c.assignment.title)}</b>${c.assignment.due_at?` · ${tx('마감','due')} ${H(day(c.assignment.due_at))}`:''}</p>`:''}`;
-    if(c.own){el.innerHTML=head+`<p>${tx('내가 만든 학급입니다.','This is your own class.')}</p><p><a class="cmbtn pri" href="#/learn/practice?mode=class">${tx('학급 관리','Manage the class')}</a></p>`;return;}
+    if(c.own){el.innerHTML=head+`<p>${tx('내가 만든 학급입니다.','This is your own class.')}</p><p><a class="cmbtn pri" href="#/classes">${tx('학급 관리','Manage the class')}</a></p>`;return;}
     if(c.member){el.innerHTML=head+`<p>${tx('이미 이 학급에 들어와 있습니다.','You are already in this class.')}</p><p><a class="cmbtn pri" href="${H(go)}">${c.assignment?tx('과제 풀기','Open the assignment'):tx('내 학급','My classes')}</a></p>`;return;}
     el.innerHTML=head+`<p class="muted">${tx('들어가면 선생님이 이 학급에서 내 연습 기록(단원별 실력, 푼 문제 수, 과제 진행)을 봅니다. 언제든 학급에서 나갈 수 있습니다.','When you join, the teacher sees your practice record in this class: your level by unit, how many problems you answered and your assignment progress. You can leave the class at any time.')}</p>
       <p class="hlg-row"><button type="button" class="cmbtn pri" id="hlgJoinBtn">${tx('학급에 들어가기','Join the class')}</button><a class="cmbtn" href="#/learn">${tx('취소','Cancel')}</a></p><p class="hlg-msg" role="status" id="hlgJoinMsg"></p>`;
@@ -257,7 +257,7 @@
   async function paintTeacher(box,alive){
     let r;try{r=await api('GET','/teacher');}catch(e){if(alive())box.innerHTML=`<p class="hlg-muted">${err(e)}</p>`;return;}
     if(!alive())return;
-    if(r.teacher?.active){box.innerHTML=`<p>${tx('확인된 선생님입니다.','You are a verified teacher.')}${r.teacher.ends_at?' '+tx(`${day(r.teacher.ends_at)}까지`,`Until ${day(r.teacher.ends_at)}.`):''}</p><p><a class="cmbtn sm" href="#/learn/practice?mode=class">${tx('학급 관리','Manage classes')}</a></p>`;return;}
+    if(r.teacher?.active){box.innerHTML=`<p>${tx('확인된 선생님입니다.','You are a verified teacher.')}${r.teacher.ends_at?' '+tx(`${day(r.teacher.ends_at)}까지`,`Until ${day(r.teacher.ends_at)}.`):''}</p><p><a class="cmbtn sm" href="#/classes">${tx('학급 관리','Manage classes')}</a></p>`;return;}
     if(r.request?.status==='pending'){box.innerHTML=`<p>${tx(`신청을 검토하고 있습니다 (${day(r.request.created_at)} 신청).`,`Your request from ${day(r.request.created_at)} is being reviewed.`)}</p>`;return;}
     const before=r.request?.status==='rejected'?`<p class="hlg-muted">${tx('지난 신청은 승인되지 않았습니다. 정보를 보태 다시 신청할 수 있습니다.','Your last request was not approved. You can ask again with more detail.')}</p>`:'';
     box.innerHTML=`${before}<p class="hlg-muted">${tx('확인된 선생님은 학급 30개(학급마다 200명)와 더 많은 문제 제작을 무료로 씁니다. 운영자가 직접 확인합니다.','Verified teachers get up to 30 classes of 200 students and more problem-maker runs, free. A person checks each request.')} <a href="#/teachers">${tx('자세히','More')}</a></p>

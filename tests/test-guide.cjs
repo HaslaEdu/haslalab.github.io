@@ -90,11 +90,11 @@ test('the Learn bar has 개념 노트 / Concept notes after the roadmap and the 
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const links=Array.from(a.run('sectionLinks("learn")'));
-    assert.deepEqual(links.map(x=>x[0]),['#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
-    assert.equal(links[2][1],language==='ko'?'개념 노트':'Concept notes');assert.ok(links[2][3].length<90);assert.doesNotMatch(links[2][3],PLAIN);
+    assert.deepEqual(links.map(x=>x[0]),['#/learn/practice','#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab'],'practice leads the merged Learn bar');
+    assert.equal(links[3][1],language==='ko'?'개념 노트':'Concept notes');assert.ok(links[3][3].length<90);assert.doesNotMatch(links[3][3],PLAIN);
     for(const h of ['#/learn/guide','#/learn/guide/mechanics/kinematics','#/learn/guide/mechanics/kinematics/constant-acceleration'])
       assert.deepEqual(links.filter(x=>x[2](h)).map(x=>x[0]),['#/learn/guide'],h);
-    assert.equal(links[2][2]('#/learn/guidebook'),false);
+    assert.equal(links[3][2]('#/learn/guidebook'),false);
   }
   for(const h of ['#/learn/guide','#/learn/guide/mechanics/energy/conservation-of-energy'])assert.deepEqual(Runtime.routeNeeds(h),[],h);
 });

@@ -47,14 +47,23 @@ export async function ensureLearnerSchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of LEARNER_SCHEMA) await env.DB.prepare(sql).run();
   const have = new Set(((await env.DB.prepare('PRAGMA table_info(learner_profile)').all()).results || []).map(c => c.name));
-  for (const column of ['daily_prefs', 'purposes']) if (!have.has(column)) {
-    try { await env.DB.prepare(`ALTER TABLE learner_profile ADD COLUMN ${column} TEXT`).run(); }
+  for (const column of ['daily_prefs', 'purposes', 'role', 'school', 'school_public']) if (!have.has(column)) {
+    try { await env.DB.prepare(`ALTER TABLE learner_profile ADD COLUMN ${column} ${column === 'school_public' ? 'INTEGER DEFAULT 0' : 'TEXT'}`).run(); }
     catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
   }
   ready.add(env.DB);
 }
 const prefsOf = text => { try { return text ? cleanDailyPrefs(JSON.parse(text)) : null; } catch { return null; } };
 
+/* who the member says they are (settings → profile): a role, and a school if they want; the school is shown on the public
+   profile only when they say so. Self-declared, unlike the verified teacher grant (growth.js) that opens class tools. */
+export const PROFILE_ROLES = Object.freeze(['student', 'teacher', 'professor']);
+export function cleanIdentity(data, bad) {
+  const role = data?.role == null || data.role === '' ? null : PROFILE_ROLES.includes(data.role) ? data.role : bad('bad_role');
+  const raw = typeof data?.school === 'string' ? data.school.replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim() : '';
+  if (raw.length > 60) bad('bad_school');
+  return { role, school: raw || null, school_public: !!data?.school_public && !!raw };
+}
 export const isCountry = c => typeof c === 'string' && COUNTRY_SET.has(c);
 /* the two fields as the page sends them; anything else is refused with the field's own error code */
 export function cleanLearner(body, bad) {
@@ -81,10 +90,11 @@ export async function listLearnerCountries(env, {query = '', before = 0} = {}) {
 
 export async function readLearner(env, userId) {
   await ensureLearnerSchema(env);
-  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs,purposes FROM learner_profile WHERE user_id=?').bind(userId).first();
+  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs,purposes,role,school,school_public FROM learner_profile WHERE user_id=?').bind(userId).first();
   const purposes = row?.purposes ? (() => { try { return cleanPurposes(JSON.parse(row.purposes)); } catch { return null; } })() : null;
-  return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at, daily_prefs: prefsOf(row.daily_prefs), purposes }
-    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null, purposes: null };
+  return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at, daily_prefs: prefsOf(row.daily_prefs), purposes,
+      role: PROFILE_ROLES.includes(row.role) ? row.role : null, school: row.school || null, school_public: !!row.school_public }
+    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null, purposes: null, role: null, school: null, school_public: false };
 }
 
 /* account deletion (index.js DELETE /api/me) adds this to its batch */
@@ -120,6 +130,20 @@ export function createLearnerRouter({ HttpError, needUser, limit, now, bad }) {
       await env.DB.prepare('INSERT INTO learner_profile(user_id,purposes,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET purposes=excluded.purposes')
         .bind(me.id, JSON.stringify(purposes), t).run();
       return { purposes };
+    }
+    /* role and school (optional): their own call, like the purposes */
+    if (p === '/api/me/learner/identity') {
+      needUser(me);
+      if (m !== 'PUT' && m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      let data = body;
+      if (m === 'PUT' && (!data || !Object.keys(data).length) && req?.json) data = await req.json().catch(() => null);
+      const id = cleanIdentity(data, bad);
+      await limit(env, 'learner-identity:' + me.id, PURPOSE_SAVES_PER_DAY, 86400);
+      await ensureLearnerSchema(env);
+      const t = now();
+      await env.DB.prepare('INSERT INTO learner_profile(user_id,role,school,school_public,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,school=excluded.school,school_public=excluded.school_public')
+        .bind(me.id, id.role, id.school, id.school_public ? 1 : 0, t).run();
+      return id;
     }
     /* the country alone: account information, asked once on the first visit and carried into the account at sign-up */
     if (p === '/api/me/learner/country') {

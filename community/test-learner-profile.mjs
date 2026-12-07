@@ -56,7 +56,7 @@ test('read and save need an account; a PUT body is read from the request; saves 
   const {route,env}=setup();
   await fails(route('/api/me/learner','GET',{},null),'login_required');
   await fails(route('/api/me/learner','PUT',{},null),'login_required');
-  assert.deepEqual(await route('/api/me/learner','GET',{},me),{country:null,daily_goal:null,updated_at:null,daily_prefs:null,purposes:null});
+  assert.deepEqual(await route('/api/me/learner','GET',{},me),{country:null,daily_goal:null,updated_at:null,daily_prefs:null,purposes:null,role:null,school:null,school_public:false});
   const req=body=>({json:async()=>body});
   const saved=await route('/api/me/learner','PUT',{},me,req({country:'IN',daily_goal:20}));
   assert.equal(saved.country,'IN');assert.equal(saved.daily_goal,20);
@@ -120,4 +120,15 @@ test('subjects ride with the purposes; the country has its own call and keeps th
   await route('/api/me/learner','PUT',{country:'KR',daily_goal:20},me);
   await route('/api/me/learner/country','PUT',{country:'US'},me);
   const back=await readLearner(env,31);assert.equal(back.country,'US');assert.equal(back.daily_goal,20);assert.deepEqual(back.purposes,['student','olympiad','phys','math']);
+});
+
+test('role and school: optional, known roles only, school kept private unless shown, cleaned and capped', async()=>{
+  const {route}=setup();
+  await fails(route('/api/me/learner/identity','PUT',{role:'student'},null),'login_required');
+  await fails(route('/api/me/learner/identity','PUT',{role:'king'},me),'bad_role');
+  await fails(route('/api/me/learner/identity','PUT',{school:'x'.repeat(61)},me),'bad_school');
+  assert.deepEqual(await route('/api/me/learner/identity','PUT',{role:'professor',school:'  KAIST <b> ',school_public:true},me),{role:'professor',school:'KAIST b',school_public:true});
+  let r=await route('/api/me/learner','GET',{},me);assert.equal(r.role,'professor');assert.equal(r.school,'KAIST b');assert.equal(r.school_public,true);
+  assert.deepEqual(await route('/api/me/learner/identity','PUT',{role:'',school:'',school_public:true},me),{role:null,school:null,school_public:false},'no school, nothing to show');
+  r=await route('/api/me/learner','GET',{},me);assert.equal(r.role,null);assert.equal(r.school_public,false);
 });

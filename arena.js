@@ -1201,6 +1201,7 @@ async function arSettings(root, alive, overview) {
         <small class="set-help">${C.nicknameHelp}</small><span class="cmnick"></span><span class="arinfo" role="status"></span></form>
       ${cm.me.username_setup_available ? `<div class="set-item"><h3>${M.username}</h3><div id="arUsernameSetup"></div></div>` : ""}
       <div class="set-item" id="cmCountry"></div>
+      <div class="set-item" id="cmIdentity"></div>
       <div class="set-item" id="hlgProfile"></div>`,
     learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
     login: () => `
@@ -1240,6 +1241,7 @@ async function arSettings(root, alive, overview) {
         const h = root.querySelector("#meName"); if (h) h.textContent = r.nickname; } catch (er) { info.textContent = arErr(er); } };
     if (cm.me.username_setup_available && typeof cmAccountUsername === "function") cmAccountUsername(root.querySelector("#arUsernameSetup"), () => { if (alive()) arMount(); });
     if (typeof cmCountrySettings === "function") cmCountrySettings(root.querySelector("#cmCountry"), alive); else root.querySelector("#cmCountry")?.remove?.();
+    if (typeof cmIdentitySettings === "function") cmIdentitySettings(root.querySelector("#cmIdentity"), alive); else root.querySelector("#cmIdentity")?.remove?.();
     const pub = root.querySelector("#hlgProfile"); if (G?.mountProfileToggle) G.mountProfileToggle(pub, alive); else pub?.remove?.();
   }
   if (sec === "learning") {

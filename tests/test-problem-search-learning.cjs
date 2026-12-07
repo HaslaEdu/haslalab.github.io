@@ -54,7 +54,8 @@ test('problem search lives under Practice: the tab row of the practice frame end
   const js=read('practice.js');assert.match(js,/tabFind:'찾기'/);assert.match(js,/tabFind:'Search'/);
   /* the tabs, kept simple: today, by exam, review, the olympiad problems (a page of the site), class, league */
   assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['ps',tr\('tabPs'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\]\]/);
-  assert.match(js,/<a class="tablink" role="tab" href="\/#\/problems" target="_top"/);
+  assert.match(js,/k==='ps'\|\|k==='class'\s*\?`<a class="tablink" role="tab" href="\/#\/\$\{k==='ps'\?'problems':'classes'\}" target="_top"/,'the olympiad problems and the classes are pages of the site, linked from the tab row');
   assert.match(read('problemset.js'),/<nav class="ps-ptabs"/,'the olympiad problems page shows the practice tabs');
   const index=read('index.html');assert.match(index,/const PRACTICE_ROUTE=h=>\/\^#\\\/\(learn\\\/practice\|learn\\\/physics\\\/search\|ranking\)/);
+  assert.match(index,/if\(active==="practice"\|\|active==="learn"\)return "learn";/,'practice is part of Learn in the top menu');
 });

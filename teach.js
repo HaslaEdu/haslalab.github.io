@@ -210,7 +210,7 @@
       <div id="loginNote"></div><div class="cols${state.tab==='write'?' write-only':''}"><section class="panel" id="bankPanel"></section><section class="panel" id="rightPanel"></section></div>
       <datalist id="bpUnits">${[...(P()?.SUBTOPICS||new Map()).keys()].map(k=>`<option value="${esc(unitName(k))}">`).join('')}</datalist>`;
     $('app').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;shell();});
-    $('app').querySelector('[data-class]').onclick=()=>window.top.location.assign('/#/learn/practice?mode=class');
+    $('app').querySelector('[data-class]').onclick=()=>window.top.location.assign('/#/classes');
     if(!token()&&state.tab!=='tpl')$('loginNote').innerHTML=`<p class="note">${T.login} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;
     paintBank();state.tab==='write'?paintWrite():state.tab==='paper'?paintPaper():state.tab==='tpl'?paintTpl():state.tab==='ai'?paintAi():paintVary();
   }
@@ -623,7 +623,7 @@
     if(!token()){box.innerHTML=`<p class="note">${T.login}</p>`;return;}
     box.innerHTML=`<p class="note">${T.loading}</p>`;
     try{state.classes=(await api('/api/learn/classes')).teaching||[];}catch(e){box.innerHTML=`<p class="bad">${esc(errText(e))}</p>`;return;}
-    if(!state.classes.length){box.innerHTML=`<p class="note">${T.noClass} <a class="btn" href="/#/learn/practice?mode=class" target="_top">${T.makeClass}</a></p>`;height();return;}
+    if(!state.classes.length){box.innerHTML=`<p class="note">${T.noClass} <a class="btn" href="/#/classes" target="_top">${T.makeClass}</a></p>`;height();return;}
     box.innerHTML=`<div class="row"><select id="aClass" aria-label="${T.classPick}">${state.classes.map(c=>`<option value="${c.id}">${esc(c.name)} (${c.n})</option>`).join('')}</select>
       <button type="button" class="primary" id="aSend">${T.assign}</button></div><p class="note">${T.assignNote}</p><p id="aMsg"></p>`;
     $('aSend').onclick=async()=>{

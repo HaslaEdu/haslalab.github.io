@@ -107,25 +107,25 @@ test('the search page forwards only a valid topic and difficulty to the search f
   q=new URLSearchParams(src.split('?')[1]);assert.equal(q.get('subject'),null);assert.equal(q.get('stars'),null);
 });
 
-test('the top menu: Home, Practice, Learn, Olympiad, Community; the current one is marked (the olympiad problems are under Practice)',()=>{
+test('the top menu: Home, Learn (with practice), Classes & clubs, Olympiad, Community; the current one is marked',()=>{
   const a=app('#/');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
-    for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn'],['learn','#/learn/lab','#/learn'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
-      ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
+    for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn/practice'],['learn','#/learn/lab','#/learn/practice'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
+      ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['classes','#/classes','#/classes'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
       ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop',null],['workshop','#/workshop/make',null],['practice','#/problems','#/learn/practice'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
       const top=active==='home'?'#/':on;
-      assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/learn','#/olympiad','#/community'],hash);
+      assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/classes','#/olympiad','#/community'],hash);
       assert.equal((a.nav().match(/class="on"/g)||[]).length,top?1:0,hash);
       if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
-      /* the phone bar: Home, Practice, Olympiad, Community, Me (Workshop lives under Me on a phone, Learn is home's first link) */
+      /* the phone bar: Home, Learn, Classes, Olympiad, Community, Me (Workshop lives under Me on a phone) */
       const phone=a.run('window.HL_SITE_MENU');
-      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/olympiad','#/community','#/me'],hash);
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/classes','#/olympiad','#/community','#/me'],hash);
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
-      assert.deepEqual(cur,active==='home'?['#/']:active==='me'||active==='workshop'?['#/me']:on&&on!=='#/learn'?[on]:[],hash);
+      assert.deepEqual(cur,active==='home'?['#/']:active==='me'||active==='workshop'?['#/me']:on?[on]:[],hash);
     }
-    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','연습','올림피아드','커뮤니티','나']:['Home','Practice','Olympiad','Community','Me']);
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급','올림피아드','커뮤니티','나']:['Home','Learn','Classes','Olympiad','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
     assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');
@@ -140,24 +140,24 @@ test('the top menu: Home, Practice, Learn, Olympiad, Community; the current one 
   assert.match(read('arena.js'),/box\.className = "acct"; l\.after\(box\)/);
 });
 
-test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mark where they now live; Practice has no bar',()=>{
+test('the Learn bar: practice, roadmap, courses, guide, lab, in that order; old routes mark where they now live; practice pages show it too',()=>{
   const a=app('#/');
   const bar=(section,hash)=>{a.context.location.hash=hash;return a.run(`sectionLinks(${JSON.stringify(section)}).map(([href,label,current])=>[href,current(${JSON.stringify(hash)})])`);};
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const learn=bar('learn','#/learn/roadmap');
-    assert.deepEqual(Array.from(learn,([href])=>href),['#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['로드맵','강좌','개념 노트','시뮬레이션']:['Roadmap','Courses','Concept notes','Simulations']);
+    assert.deepEqual(Array.from(learn,([href])=>href),['#/learn/practice','#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['연습','로드맵','강좌','개념 노트','시뮬레이션']:['Practice','Roadmap','Courses','Concept notes','Simulations']);
     assert.ok(Array.from(a.run('sectionLinks("learn").map(x=>x[3])')).every(line=>line&&line.length<90),'each item has one short line');
     for(const [hash,on] of [['#/learn/physics','#/learn/roadmap'],['#/learn/roadmap','#/learn/roadmap'],['#/learn/courses','#/learn/courses'],['#/learn/guide/mechanics','#/learn/guide'],
       ['#/learn/lab','#/learn/lab'],['#/learn/concepts','#/learn/lab'],['#/learn/compute','#/learn/lab']])
       assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x).map(([h])=>h),[on],hash);
-    /* today's problems, problem search and the league ranking are Practice, which has no bar under the header */
-    for(const hash of ['#/learn/practice','#/learn/practice?item=ap1-q3','#/learn/physics/search','#/ranking'])assert.equal(a.run(`siteSection("learn",${JSON.stringify(hash)})`),null,hash);
+    /* today's problems, problem search, the league ranking and the rated problems are Practice, the first item of the Learn bar */
+    for(const hash of ['#/learn/practice','#/learn/practice?item=ap1-q3','#/learn/physics/search','#/ranking','#/problems']){assert.equal(a.run(`siteSection("learn",${JSON.stringify(hash)})`),'learn',hash);assert.deepEqual(Array.from(bar('learn',hash.split('?')[0])).filter(([,x])=>x).map(([h])=>h),['#/learn/practice'],hash);}
     for(const hash of ['#/workshop/make','#/workshop/create'])assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x),[],'the makers left the Learn bar: '+hash);
     const ws=bar('workshop','#/workshop/storage');
-    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage','#/learn/practice?mode=class']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','문제 제작','그림 제작','전산물리 제작','작품 공유','보관함','학급']:['Workshop home','Problems','Figures','Computational physics','Showcase','Storage','Classes']);
+    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage','#/classes']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','문제 제작','그림 제작','전산물리 제작','작품 공유','보관함','학급·동아리']:['Workshop home','Problems','Figures','Computational physics','Showcase','Storage','Classes & clubs']);
     assert.deepEqual(Array.from(ws).filter(([,x])=>x).map(([h])=>h),['#/workshop/storage']);
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }

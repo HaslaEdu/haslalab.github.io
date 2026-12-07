@@ -1068,7 +1068,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=cfeb93def8bd">
+<link rel="stylesheet" href="site-design.css?v=2fdc9d78cd51">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1224,10 +1224,10 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=b20dec5f905b"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=7deaa1a70548"></script>
+<script src="purpose.js?v=0f08987d4375"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=c400bfbbe528"></script>
+<script src="site-catalogue.js?v=108ee8eb2218"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -1238,7 +1238,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=fadf503021c3"></script>
+<script src="site-ux.js?v=42f06ca991eb"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
@@ -1248,7 +1248,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
-<script src="growth.js?v=0dd220385f51"></script>
+<script src="growth.js?v=544987d73915"></script>
 <script src="profile-view.js?v=2322e1bf8138"></script>
 <script src="home-show.js?v=73500689f247"></script>
 <style>
@@ -1304,7 +1304,7 @@ const pdfxUrl = p => String(p).replace(PDFX_RE, (m, sub, name) => PDF_BASE + "l/
 /* ── copy ── */
 const UI={
 ko:{
-  navHome:"홈", navPractice:"연습", navMe:"나", navOlyShort:"대회", navComps:"아카이브", navLearn:"학습", navOly:"올림피아드", navAbout:"소개", navComm:"커뮤니티", navWork:"워크샵", navWeekly:"월별문제",
+  navHome:"홈", navPractice:"연습", navClass:"학급·동아리", navClassShort:"학급", navMe:"나", navOlyShort:"대회", navComps:"아카이브", navLearn:"학습", navOly:"올림피아드", navAbout:"소개", navComm:"커뮤니티", navWork:"워크샵", navWeekly:"월별문제",
   hOly:"올림피아드", olyLede:"국제 · 국가 물리올림피아드 기출, 실험 시뮬레이터, 월별 문제와 모의고사를 모았습니다.",
   ebLearn:"학습", hLearn:"학습", learnSoon:"준비중",
   lGuides:"교재 · 학습 가이드", lBasics:"기초 실험 및 관측", lOwn:"HaslaLab", lFound:"공개 자료",
@@ -1373,7 +1373,7 @@ ko:{
   footL:"HaslaLab · MinGyuSong · HaslaEdu", footTop:"맨 위로 ↑"
 },
 en:{
-  navHome:"Home", navPractice:"Practice", navMe:"Me", navOlyShort:"Olympiad", navComps:"Archive", navLearn:"Learn", navOly:"Olympiad", navAbout:"About", navComm:"Community", navWork:"Workshop", navWeekly:"Monthly",
+  navHome:"Home", navPractice:"Practice", navClass:"Classes & clubs", navClassShort:"Classes", navMe:"Me", navOlyShort:"Olympiad", navComps:"Archive", navLearn:"Learn", navOly:"Olympiad", navAbout:"About", navComm:"Community", navWork:"Workshop", navWeekly:"Monthly",
   hOly:"Olympiad", olyLede:"International and national olympiad papers, experiment simulators, monthly problems and mock exams.",
   ebLearn:"Learn", hLearn:"Learn", learnSoon:"Coming soon",
   lGuides:"Textbooks · study guides", lBasics:"Basic experiments and observation", lOwn:"HaslaLab", lFound:"Published elsewhere",
@@ -5862,6 +5862,16 @@ addEventListener("message",event=>{
 if(typeof MutationObserver==="function")new MutationObserver(()=>{document.getElementById("learnConceptsFrame")?.contentWindow?.postMessage({type:"hl-concepts-settings",lang:uiLang,theme:document.documentElement.dataset.theme==="dark"?"dark":"light"},location.origin);}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","lang"]});
 
 /* Practice: short exam problems one at a time, graded at once (practice.html). */
+/* Classes and clubs: their own place in the top menu (#/classes), the practice page's class mode without its tabs */
+function viewClasses(){
+  const ko=lang==="ko",label=UI[lang].navClass;
+  const hq=new URLSearchParams(location.hash.split("?")[1]||"");
+  const query=new URLSearchParams({embed:"1",lang:uiLang,theme:document.documentElement.dataset.theme==="dark"?"dark":"light",mode:"class",space:"classes"});
+  if(/^\d{1,10}$/.test(hq.get("assignment")||""))query.set("assignment",hq.get("assignment"));
+  return `<div class="shell learn-studio learn-practice learn-classes"><div class="phead"><h1>${label}</h1>
+    <p class="learn-tool-copy">${ko?"학급과 동아리의 스트림(공지), 과제, 미팅, 구성원을 한곳에서 봅니다. 선생님은 워크샵에서 만든 문제·그림·시뮬레이션을 과제로 낼 수 있습니다.":LX("Your classes and clubs in one place: the stream, classwork, meetings and people. Teachers can set problems, figures and simulations made in the Workshop.")}</p></div>
+    <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>`;
+}
 function viewLearnPractice(){
   const ko=lang==="ko",label=learnPart("practice").name;
   const unit=new URLSearchParams(location.hash.split("?")[1]||"").get("unit")||"";
@@ -5987,11 +5997,11 @@ function viewWorkshop(){
         "단원과 난이도를 골라 시험지를 만들고, 인쇄하거나 PDF로 저장합니다.",
         "한 문제의 숫자를 바꿔 여러 문제를 만들고, 답은 식으로 계산해 붙입니다.",
         "이원목적분류표를 만들어 시험지와 함께 인쇄합니다.",
-        `문제를 학급 과제로 보내고 학생 진도를 봅니다. (<a href="#/learn/practice?mode=class">내 학급</a>)`]:[
+        `문제를 학급 과제로 보내고 학생 진도를 봅니다. (<a href="#/classes">내 학급</a>)`]:[
         LX("Pick units and difficulty, build a test, and print it or save it as a PDF."),
         LX("Change the numbers in one problem to make several, with each answer computed from a formula."),
         LX("Make an exam blueprint and print it with the test."),
-        `${LX("Send problems to a class as an assignment and follow each student's progress.")} (<a href="#/learn/practice?mode=class">${LX("My classes")}</a>)`])}</section>
+        `${LX("Send problems to a class as an assignment and follow each student's progress.")} (<a href="#/classes">${LX("My classes")}</a>)`])}</section>
       <section id="wsClubs" aria-labelledby="wsClubsH"><h2 id="wsClubsH">${ko?"동아리에게":LX("For school clubs")}</h2>${list(ko?[
         "탐구 주제에 맞는 시뮬레이션이나 가상 실험을 만들어 다른 학생과 나눕니다.",
         "부원끼리 풀 문제 세트를 만들고 정답표와 함께 인쇄합니다.",
@@ -10636,7 +10646,7 @@ async function cmProfile(root, encodedName, q, alive){
   }
   root.innerHTML=`<div class="cmpanel">
     <div class="me-head pv-public-head"><span class="me-av">${cmAv(profile.nickname,"l",profile.avatar)}</span><div class="me-id"><h1>${esc(profile.nickname)}</h1>
-      <p class="me-sub">${T.publicProfile}${profile.created_at?` · ${lang==="ko"?"가입":"Joined"} ${cmFull(profile.created_at).slice(0,10)}`:""}${profile.role==="admin"?' · <span class="ds-chip">admin</span>':""}</p></div>
+      <p class="me-sub">${T.publicProfile}${profile.created_at?` · ${lang==="ko"?"가입":"Joined"} ${cmFull(profile.created_at).slice(0,10)}`:""}${profile.role==="admin"?' · <span class="ds-chip">admin</span>':""}${profile.identity?` · <span class="ds-chip">${({student:lang==="ko"?"학생":"Student",teacher:lang==="ko"?"교사":"Teacher",professor:lang==="ko"?"교수":"Professor"})[profile.identity]}</span>`:""}${profile.school?` · ${esc(profile.school)}`:""}</p></div>
       ${typeof cm!=="undefined"&&cm.me?.nickname===profile.nickname?`<div class="me-acts"><a class="ds-btn secondary sm" href="#/me/settings?section=profile">${lang==="ko"?"프로필 편집":"Edit profile"}</a><a class="ds-btn ghost sm" href="#/me">${lang==="ko"?"내 프로필":"My profile"}</a></div>`:""}</div>
     <p class="pv-note">${T.profileNote}</p>
     <div id="cmLearnRecord"></div>
@@ -11203,6 +11213,25 @@ async function cmCountrySettings(box,alive){
   f.onsubmit=async e=>{e.preventDefault();out.classList.remove("set-ok");const v=read();if(!v){out.textContent=cmCountryMissing();return;}
     try{await cmSaveCountry(v.country);out.classList.add("set-ok");out.textContent=ko?"저장했습니다.":"Saved.";}catch(er){out.textContent=cmErr(er);}};
 }
+/* Settings → Profile: who you are (student, teacher, professor) and your school, both optional; the school shows on the
+   public profile only when ticked. Saved with PUT /api/me/learner/identity. */
+async function cmIdentitySettings(box,alive){
+  if(!box)return;const ko=lang==="ko";
+  let v=null;try{v=await cmLearner(true);}catch(e){}
+  if(alive&&!alive())return;
+  const role=v?.role||"",school=v?.school||"";
+  const R=[["",ko?"선택 안 함":"Not set"],["student",ko?"학생":"Student"],["teacher",ko?"교사":"Teacher"],["professor",ko?"교수":"Professor"]];
+  box.innerHTML=`<h3>${ko?"신분 · 학교":"Role and school"}</h3><p class="set-help">${ko?"선택 사항입니다. 학교는 체크했을 때만 공개 프로필에 보입니다. 학급 도구는 교사 인증을 따로 받아야 열립니다.":"Optional. Your school shows on your public profile only if you tick the box. Class tools still need teacher verification."}</p>
+    <form id="cmIdentityForm" class="set-idform"><div class="set-roles" role="radiogroup" aria-label="${ko?"신분":"Role"}">${R.map(([k,l])=>`<label class="set-role"><input type="radio" name="role" value="${k}"${k===role?" checked":""}> ${l}</label>`).join("")}</div>
+    <label class="set-school">${ko?"학교 (선택)":"School (optional)"}<input type="text" name="school" maxlength="60" autocomplete="organization" value="${esc(school)}" placeholder="${ko?"예: 서울과학고등학교":"e.g. Lincoln High School"}"></label>
+    <label class="chk"><input type="checkbox" name="pub"${v?.school_public?" checked":""}> ${ko?"공개 프로필에 학교 표시":"Show my school on my public profile"}</label>
+    <div class="set-toggle"><span class="cmerr" role="status"></span><button class="ds-btn primary sm" type="submit">${ko?"저장":"Save"}</button></div></form>`;
+  const f=box.querySelector("form"),out=f.querySelector(".cmerr");
+  f.onsubmit=async e=>{e.preventDefault();out.classList.remove("set-ok");
+    try{const r=await cmApi("PUT","/me/learner/identity",{role:f.role.value||null,school:f.school.value.trim(),school_public:f.pub.checked});
+      cmLearnerScope="";cmLearnerP=null;f.pub.checked=!!r.school_public;out.classList.add("set-ok");out.textContent=ko?"저장했습니다.":"Saved.";}
+    catch(er){out.textContent=er.code==="bad_school"?(ko?"학교 이름은 60자까지 쓸 수 있습니다.":"Keep the school name to 60 characters."):cmErr(er);}};
+}
 /* the step after a social sign-up's username (or a fresh social account): both fields, then on */
 function cmLearnerStep(root,next){
   const lf=cmLF();if(!lf||!root){next();return;}
@@ -11440,14 +11469,13 @@ const siteDataLoader=window.HL_RUNTIME&&window.HL_CATALOGUE?window.HL_RUNTIME.cr
 }):null;
 let siteRenderSeq=0;
 
-/* Five places in the top menu: Home, Practice (with the rated olympiad problems as one of its tabs), Learn, Olympiad
-   and Community.
-   The Workshop is reached from Home, the footer and the phone's Me tab.
-   Practice (today's problems, the league, problem search) has no bar of its own; Learn, Olympiad and the Workshop each
-   have one under the header. About, HaslaEdu and the theme switch are in the footer. */
+/* Five places in the top menu: Home, Learn (practice and study together: today's problems, the exams, the rated
+   olympiad problems, the roadmap, courses, notes and simulations), Classes & clubs, Olympiad and Community.
+   Learn, Olympiad and the Workshop each have a bar under the header; the Workshop is reached from Home, the footer
+   and the phone's Me tab. About, HaslaEdu and the theme switch are in the footer. */
 const PRACTICE_ROUTE=h=>/^#\/(learn\/practice|learn\/physics\/search|ranking)(?:[/?]|$)/.test(h);
 function siteSection(active,hash){
-  if(active==="learn")return PRACTICE_ROUTE(hash??(typeof location==="object"?location.hash:""))?null:"learn";
+  if(active==="learn"||active==="practice")return "learn";
   if(active==="workshop")return "workshop";
   if(["olympiad","comps","weekly","hpho"].includes(active))return "olympiad";
   return null;
@@ -11457,8 +11485,8 @@ function sitePlace(active,hash){
   if(active==="home")return "home";
   if(active==="me")return "me";
   if(active==="community")return "community";
-  if(active==="practice")return "practice";
-  if(active==="learn"&&PRACTICE_ROUTE(hash))return "practice";
+  if(active==="classes")return "classes";
+  if(active==="practice"||active==="learn")return "learn";
   return siteSection(active,hash)||"";
 }
 function sectionLinks(section){
@@ -11468,7 +11496,9 @@ function sectionLinks(section){
   if(section==="learn"){
     const on={roadmap:h=>/^#\/learn\/(roadmap|physics)$/.test(h),guide:h=>/^#\/learn\/guide(\/|$)/.test(h),courses:h=>h==="#/learn/courses",
       lab:h=>/^#\/learn\/(lab|concepts|compute)$/.test(h)};
-    return ["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line]);
+    /* practice leads the bar: today's problems, the exams, review, the rated olympiad problems, search and the league */
+    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 문제, 시험별 문제, 복습, 기출, 리그":LX("Today's problems, exams, review, past problems, league")];
+    return [practice,...["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line])];
   }
   if(section==="olympiad")return [["#/olympiad",ko?"올림피아드 홈":LX("Home"),h=>h==="#/olympiad"],["#/archive/contests",UI[lang].navComps,h=>/^#\/(comps|archive)\b/.test(h)||!!DATA[h.slice(2).split("/")[0]]],["#/olympiad/schedule",ko?"일정":LX("Calendar"),h=>h==="#/olympiad/schedule"],
     ["#/monthly",UI[lang].navWeekly,h=>/^#\/(monthly|weekly|rank)\b/.test(h)],["#/hpho","HPhO",h=>/^#\/hpho\b/.test(h)]];
@@ -11478,18 +11508,18 @@ function sectionLinks(section){
   if(section==="workshop")return [["#/workshop",ko?"워크샵 홈":LX("Workshop home"),h=>h==="#/workshop"],
     ["#/workshop/make",wsTitle("make"),h=>h==="#/workshop/make"],["#/workshop/draw",wsTitle("draw"),h=>h==="#/workshop/draw"],["#/workshop/create",wsTitle("create"),h=>h==="#/workshop/create"],
     ["#/workshop/share",wsTitle("share"),h=>/^#\/workshop\/share(\/|$)/.test(h)],["#/workshop/storage",wsTitle("storage"),h=>h==="#/workshop/storage"],
-    ["#/learn/practice?mode=class",ko?"학급":LX("Classes"),()=>false]];
+    ["#/classes",UI[lang].navClass,()=>false]];
   return [];
 }
 /* the top-menu places, and the five on a phone's bottom bar (홈 · 연습 · 올림피아드 · 커뮤니티 · 나; Learn is home's first link).
    The rated olympiad problems (#/problems) are a tab of practice, so the menu marks practice there. */
 function siteMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","practice",d.navPractice],["#/learn","learn",d.navLearn],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClass],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","practice",d.navPractice],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClassShort],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11597,6 +11627,11 @@ function render(){
   if(skyApp&&!(first==="learn"&&second==="sky")){skyApp.destroy();skyApp=null;}
   if(first==="about"){            html=viewAbout();  active="about"; }
   else if(first==="olympiad"){    html=second==="schedule"&&window.HL_GUIDES?HL_GUIDES.scheduleView():viewOlympiad(); active="olympiad"; }
+  else if(first==="learn"&&second==="practice"&&new URLSearchParams(location.hash.split("?")[1]||"").get("mode")==="class"){
+    /* the old class links (#/learn/practice?mode=class&assignment=N) open the Classes place */
+    const a=new URLSearchParams(location.hash.split("?")[1]||"").get("assignment");try{history.replaceState(null,"","#/classes"+(/^\d{1,10}$/.test(a||"")?"?assignment="+a:""));}catch(e){}
+    html=viewClasses(); active="classes"; }
+  else if(first==="classes"){     html=viewClasses(); active="classes"; }
   else if(first==="learn"){       html=!second?viewLearnHome():second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
   else if(first==="workshop"){    html=second==="make"?viewWorkshopMake():second==="draw"?viewWorkshopDraw():second==="create"?viewWorkshopCreate():second==="share"?viewWorkshopShare():second==="storage"?viewWorkshopStorage():viewWorkshop(); active="workshop"; }
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }

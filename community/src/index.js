@@ -697,7 +697,10 @@ async function handle(req, env, url, ctx) {
     ]);
     const counts = { posts: postCount.results[0].n, comments: commentCount.results[0].n };
     return {
-      profile: { nickname: user.nickname, avatar: user.avatar || null, role: user.role === "admin" ? "admin" : "user" },
+      profile: { nickname: user.nickname, avatar: user.avatar || null, role: user.role === "admin" ? "admin" : "user",
+        ...(await env.DB.prepare("SELECT role,school,school_public FROM learner_profile WHERE user_id=?").bind(user.id).first()
+          .then(w => ({ identity: ["student", "teacher", "professor"].includes(w?.role) ? w.role : null, school: w?.school_public ? w.school || null : null }))
+          .catch(() => ({ identity: null, school: null }))) },
       counts, tab, posts: tab === "posts" ? activity.results : [], comments: tab === "comments" ? activity.results : [],
       total: counts[tab], page, per: PAGE,
     };

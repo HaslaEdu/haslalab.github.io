@@ -1487,6 +1487,7 @@ body.hl-site .set-inline{display:flex;gap:var(--s2);flex-wrap:wrap}
 body.hl-site .set-inline input,body.hl-site .set-item input[type=text],body.hl-site .set-item input[type=email],body.hl-site .set-item select{min-height:var(--tap);padding:0 var(--s3);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--text);font-size:var(--t-md)}
 body.hl-site .set-inline input{flex:1;min-width:0;max-width:320px}
 body.hl-site .set-toggle{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin:var(--s2) 0}
+body.hl-site .set-idform .set-roles{display:flex;flex-wrap:wrap;gap:8px 16px;margin:var(--s2) 0}body.hl-site .set-idform .set-role{display:inline-flex;align-items:center;gap:6px;cursor:pointer}body.hl-site .set-idform .set-school{display:flex;flex-direction:column;gap:4px;margin:var(--s2) 0;max-width:420px}body.hl-site .set-idform .set-school input{font:inherit;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:8px;background:var(--bg,#fff);color:inherit}
 body.hl-site .set-toggle b{font-size:var(--t-sm)}
 body.hl-site .set-item .cmerr,body.hl-site .set-item .arinfo{display:block;font-size:var(--t-sm);margin-top:var(--s1)}
 body.hl-site .set-item .cmerr:empty,body.hl-site .set-item .arinfo:empty{display:none}
