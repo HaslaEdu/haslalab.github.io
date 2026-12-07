@@ -3279,4 +3279,31 @@ try { const d = prefs().dstyle; if (d && typeof d === 'object') { const ds = st.
   st.startDirty = isDirty();
   save();
 }
+/* Work mode of the AI chat (workshop-agent.js, kind 'figure'): the agent replaces, adds, changes or removes objects of
+   the open figure. What it writes is checked by validateScene leniently (an object with a problem is left out and
+   reported back to it, so it can fix it) and goes in through commit(), one step of 되돌리기 like any edit. */
+window.HL_WORKSHOP_AGENT?.register('figure', {
+  describe: () => ({title: st.scene.title || '', g: st.scene.g, style: st.scene.style, page: (st.project?.index || 0) + 1, pages: st.project?.pages?.length || 1, objects: st.scene.objects}),
+  snapshot: () => clone(st.scene),
+  restore(s) { if (s && Array.isArray(s.objects)) commit(clone(s)); },
+  apply(a) {
+    const next = clone(st.scene);
+    if (a.type === 'set_scene') { next.objects = a.objects; delete next.view; delete next.groups; }
+    else if (a.type === 'add_objects') { next.objects = [...next.objects, ...a.objects]; delete next.view; }
+    else if (a.type === 'remove_objects') { const gone = new Set(a.ids); next.objects = next.objects.filter(o => !gone.has(o.id)); }
+    else if (a.type === 'update_object') {
+      const o = next.objects.find(x => x.id === a.id);
+      if (!o) return {error: `there is no object ${a.id}`};
+      const {id, type, ...fields} = a.fields;
+      if (type !== undefined && type !== o.type) return {error: 'the type of an object cannot change: remove it and add a new one'};
+      Object.assign(o, fields);
+    } else if (a.type !== 'set_info') return {error: 'not an action of this maker'};
+    for (const k of ['title', 'g', 'style']) if (a[k] !== undefined) next[k] = a[k];
+    const r = validateScene(next, {lenient: true});
+    if (next.objects.length && !r.scene.objects.length) return {error: 'no object could be used: ' + JSON.stringify(r.errors.slice(0, 8))};
+    const want = new Set(next.objects.map(o => o?.id)), kept = new Set(r.scene.objects.map(o => o.id));
+    if (!commit(r.scene)) return {error: 'the figure was not accepted'};
+    return {objects: r.scene.objects.length, ...(r.errors.length ? {problems: r.errors.slice(0, 8), left_out: [...want].filter(id => !kept.has(id)).slice(0, 20)} : {}), ...(r.notes.length ? {adjusted: r.notes.slice(0, 8)} : {})};
+  },
+});
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', shell); else shell();

@@ -798,5 +798,109 @@
     height();
   }
 
+  /* ── Work mode of the AI chat (workshop-agent.js): kind 'problem' on the 직접 쓰기 tab, 'paper' on the others ──
+     The writer's own hooks (HL_TEACH_WRITE.agent: describe() → the draft, apply(draft) → what its checks find) are used
+     when teach-write.js has them; otherwise the draft it keeps in this browser (hlTeachWrite) is changed and the tab is
+     drawn again from it. Every action was checked against workshop-agent.js's ACTIONS before it gets here. */
+  (()=>{
+    const AG=window.HL_WORKSHOP_AGENT;if(!AG)return;
+    const WKEY='hlTeachWrite',W=()=>window.HL_TEACH_WRITE;
+    const own=d=>d&&d.own&&Array.isArray(d.own.parts)?d.own:d;
+    const readW=()=>{try{const d=JSON.parse(localStorage.getItem(WKEY)||'null');if(d&&d.own&&Array.isArray(d.own.parts)&&d.own.parts.length)return d;}catch(e){}
+      return{key:null,own:{q:'',sol:'',parts:[{q:'',answer:'',unit:'',tol:1,pts:3}],level:'medium',unit:'',source:{kind:'own',text:''},fig:null}};};
+    const draftNow=()=>{const A=W()?.agent;if(A&&typeof A.describe==='function'){const d=A.describe();return{key:d?.key??null,own:JSON.parse(JSON.stringify(own(d)||{}))};}return readW();};
+    function problemsOf(w){
+      const M=window.HL_MATH,out=[];
+      if(!String(w.q||'').trim()&&!w.fig)out.push('the statement is empty');
+      (w.parts||[]).forEach((p,i)=>{const tag=(w.parts.length>1?`(${String.fromCharCode(97+i)}) `:'');
+        if(!String(p.answer||'').trim())out.push(tag+'no answer');else if(M?.answerSpec&&!M.answerSpec(p.answer,p.unit))out.push(tag+'the answer cannot be read: write a number or a calculator formula');});
+      if(w.source&&w.source.kind!=='own'&&!String(w.source.text||'').trim())out.push('name the source');
+      return out;
+    }
+    /* the changed draft into the writer: its own apply when it has one, else this browser's copy and the tab drawn again */
+    function putDraft(d){
+      const A=W()?.agent;
+      if(A&&typeof A.apply==='function'){const r=A.apply(d.own);const list=Array.isArray(r)?r:Array.isArray(r?.problems)?r.problems:problemsOf(d.own);return list.map(x=>typeof x==='string'?x:x?.message||x?.text||JSON.stringify(x)).slice(0,12);}
+      try{localStorage.setItem(WKEY,JSON.stringify(d));}catch(e){throw new Error('the draft could not be kept in this browser');}
+      if(state.tab==='write')paintWrite();
+      return problemsOf(d.own);
+    }
+    const figInfo=f=>!f?null:Array.isArray(f.scene?.objects)?{objects:f.scene.objects}:{image:true};
+    AG.register('problem',{
+      active:()=>state.tab==='write',
+      describe(){const d=draftNow(),w=d.own;return{draft:{q:w.q||'',sol:w.sol||'',level:w.level||'medium',unit:w.unit||'',source:w.source||{kind:'own',text:''},
+        parts:(w.parts||[]).map((p,i)=>({part:i,q:p.q||'',answer:p.answer||'',unit:p.unit||'',tol:p.tol,pts:p.pts})),figure:figInfo(w.fig)},in_paper:!!d.key,problems:problemsOf(w)};},
+      snapshot:()=>draftNow(),
+      restore(s){if(s&&s.own)putDraft({key:s.key??null,own:s.own});},
+      async apply(a){
+        if(a.type==='open_paper'){state.tab='paper';shell();return{tab:'paper'};}
+        const d=draftNow(),w=d.own;w.parts=Array.isArray(w.parts)&&w.parts.length?w.parts:[{q:'',answer:'',unit:'',tol:1,pts:3}];
+        if(a.type==='check')return{problems:problemsOf(w)};
+        if(a.type==='set_text')for(const k of ['q','sol','level','unit'])if(a[k]!==undefined)w[k]=a[k];
+        if(a.type==='set_part'){
+          if(a.part>w.parts.length)return{error:`there are ${w.parts.length} parts: use part ${w.parts.length} to add the next one`};
+          if(a.part===w.parts.length)w.parts.push({q:'',answer:'',unit:'',tol:1,pts:3});
+          const p=w.parts[a.part];for(const k of ['q','answer','unit','tol','pts'])if(a[k]!==undefined)p[k]=a[k];
+        }
+        if(a.type==='remove_part'){if(a.part>=w.parts.length)return{error:'no such part'};if(w.parts.length<2)return{error:'a problem keeps at least one part'};w.parts.splice(a.part,1);}
+        if(a.type==='set_source')w.source={kind:a.kind,text:a.kind==='own'?'':a.text||''};
+        if(a.type==='remove_figure')w.fig=null;
+        let figNote=null;
+        if(a.type==='set_figure'){
+          drawMods=drawMods||Promise.all([import('./draw-render.mjs'),import('./draw-scene.mjs')]);
+          const [,S]=await drawMods,r=S.validateScene({format:'haslalab-scene',version:2,title:a.title||'',g:9.8,grid:0.1,style:'textbook',objects:a.objects},{lenient:true});
+          if(!r.scene.objects.length)return{error:'no object of the figure could be used: '+JSON.stringify(r.errors.slice(0,8))};
+          const fig=await figFromScene(r.scene);if(!fig)return{error:'the figure could not be drawn'};
+          w.fig=fig;figNote={objects:r.scene.objects.length,dropped:r.errors.slice(0,8)};
+        }
+        if(a.type==='add_to_paper'){
+          const list=problemsOf(w);if(list.length)return{error:'fix these first: '+list.join('; ')};
+          const o=typeof W()?.toOwn==='function'?W().toOwn(w):w,pts=w.parts.reduce((n,p)=>n+(+p.pts||0),0)||3;
+          const at=d.key?paper.items.findIndex(x=>x.key===d.key):-1;
+          if(at>=0)paper.items[at].own=o;else{d.key='own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);paper.items.push({key:d.key,pts,own:o,...(w.unit?{bp:{unit:String(w.unit).slice(0,40),level:'apply'}}:{})});}
+          save();paintItems();
+        }
+        const problems=putDraft(d);
+        return{parts:w.parts.length,problems,...(figNote?{figure:figNote}:{}),...(a.type==='add_to_paper'?{in_paper:true,items_in_paper:paper.items.length}:{})};
+      },
+    });
+    /* the paper */
+    const brief=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,160);
+    const repaint=()=>{save();paintItems();if(state.tab==='paper')paintPaper();};
+    AG.register('paper',{
+      active:()=>state.tab!=='write',
+      describe:()=>({tab:state.tab,title:paper.title,school:paper.school,info:paper.info,minutes:paper.minutes,note:paper.note,
+        options:{two:!!paper.two,key:!!paper.key,sol:!!paper.sol,space:!!paper.space,bp:!!paper.bp},
+        items:paper.items.map((p,i)=>({index:i,key:p.key,pts:p.pts,...(p.own?{own:{q:brief(p.own.q),answer:String(p.own.answer||'').slice(0,80),figure:!!p.own.fig}}:{text:brief(byKey.get(p.key)?.q)})})),
+        total:paper.items.reduce((n,p)=>n+(+p.pts||0),0)}),
+      snapshot:()=>JSON.parse(JSON.stringify(paper)),
+      restore(s){if(s&&Array.isArray(s.items)){paper={...blank(),...s};repaint();}},
+      async apply(a){
+        switch(a.type){
+          case 'open_writer':state.tab='write';shell();return{tab:'write'};
+          case 'set_info':for(const k of ['title','school','info','minutes','note'])if(a[k]!==undefined)paper[k]=a[k];repaint();return{title:paper.title};
+          case 'set_options':for(const k of ['two','key','sol','space','bp'])if(a[k]!==undefined)paper[k]=a[k];repaint();return{ok:true};
+          case 'search':{
+            const list=await loadSource(a.source,null).catch(()=>[]);list.forEach(i=>byKey.set(i.key,i));
+            const words=String(a.query||'').toLowerCase().split(/\s+/).filter(Boolean),u=String(a.unit||'').toLowerCase();
+            const hit=list.filter(i=>(!u||String(i.unit).toLowerCase().includes(u)||String(unitName(i.unit)).toLowerCase().includes(u))&&words.every(w=>(i.q+' '+i.plainCh.join(' ')).toLowerCase().includes(w)));
+            return{found:hit.length,items:hit.slice(0,a.limit||6).map(i=>({key:i.key,unit:unitName(i.unit),level:i.level,text:String(i.q).slice(0,260),
+              ...(i.plainCh.length?{choices:i.plainCh.map(c=>String(c).slice(0,60))}:{}),answer:String(i.answerPlain||i.answer||'').slice(0,80),figure:!!i.hasFig,in_paper:paper.items.some(x=>x.key===i.key)}))};
+          }
+          case 'add_problems':{
+            const added=[],missing=[];
+            for(const k of a.keys){if(paper.items.some(x=>x.key===k))continue;const it=await itemOf(k).catch(()=>null);if(!it){missing.push(k);continue;}paper.items.push({key:k,pts:a.pts??3});added.push(k);}
+            repaint();return{added,...(missing.length?{not_found:missing}:{}),items:paper.items.length};
+          }
+          case 'add_own':paper.items.push({key:'own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pts:a.pts??3,own:{q:a.q,answer:a.answer||'',unit:a.unit||'',sol:a.sol||''}});repaint();return{index:paper.items.length-1};
+          case 'remove':if(a.index>=paper.items.length)return{error:'no item at that index'};paper.items.splice(a.index,1);repaint();return{items:paper.items.length};
+          case 'move':{if(a.from>=paper.items.length||a.to>=paper.items.length)return{error:'no item at that index'};const [x]=paper.items.splice(a.from,1);paper.items.splice(a.to,0,x);repaint();return{order:paper.items.map(p=>p.key)};}
+          case 'set_points':if(a.index>=paper.items.length)return{error:'no item at that index'};paper.items[a.index].pts=a.pts;repaint();return{total:paper.items.reduce((n,p)=>n+(+p.pts||0),0)};
+        }
+        return{error:'not an action of this maker'};
+      },
+    });
+  })();
+
   addEventListener('DOMContentLoaded',()=>{shell();const sid=params.get('share');if(/^\d{1,9}$/.test(sid||''))loadShared(+sid);});
 })();
