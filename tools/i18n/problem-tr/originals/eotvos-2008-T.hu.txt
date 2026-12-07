@@ -1,0 +1,477 @@
+Vermes Miklós Az Eötvös-versenyek feladatai 19591988
+
+. könyvében írja: A háború utáni versenyek 1949-ben
+
+indultak meg újra, és azóta Eötvös-verseny néven rendezik meg minden ®sszel. Minthogy azóta is minden évben
+sikerült megtartani a versenyt, 2008-ban volt a háború utáni 60. Eötvös-verseny.
+A Versenybizottságban Károlyházy Frigyes több, mint 40 éve, Radnai Gyula 35 éve, Gnädig Péter 20 éve, Honyek
+
+Gyula 5 éve vesz részt. 1987-ig Vermes Miklós, 1988-tól Radnai Gyula az elnöke a Versenybizottságnak.
+A 2008. október 17-én délután 3 és este 8 óra között tartott versenyen Budapesten 40, a 14 vidéki városban összesen
+59 versenyz® adott be dolgozatot. Valamennyien hazai középiskolába jártak vagy járnak, külföldi versenyz® nem volt.
+A Fazekas Mihály F®városi Gyakorló Gimnáziumból 15-en indultak, többen, mint akármelyik vidéki városból. Sajnos
+két helyszínr®l, Ke skemétr®l és Székesfehérvárról egyetlen dolgozat sem érkezett. A viszonylag ala sony részvételi
+létszám jól tükrözi a zika tantárgy országosan nehéz helyzetét, ugyanakkor a legjobb tíz dolgozat átlagos színvonala
+ugyanolyan magas volt, mint az elmúlt években  méltón az Eötvös-verseny hagyományaihoz.
+1. feladat. Egy
+
+irkuszi egyensúlyozóm¶vész egy hosszú függ®leges rúdra akar felmászni. A rúd hossza ℓ, tömege m.
+
+A produk ió kezdetekor a rudat az egyik végéhez er®sített, elhanyagolható súlyú rugalmas kötélen engedik le a
+
+irkusz
+
+kupolájától. Amikor a rúd alja éppen a talajhoz ér, a kötél 2ℓ hosszú (1. ábra). A kötél nyújtatlan hossza ℓ, megnyúlása
+közben jól követi a Hooke-törvényt.
+
+1. ábra
+
+a) Milyen magasra mászhat fel a rúdra az ugyan sak m tömeg¶ artista anélkül, hogy a rúd függ®leges egyensúlyi
+helyzete instabillá válna? (Az egyszer¶ség kedvéért tételezzük fel, hogy az artista mérete ℓ-hez képest elhanyagolható.)
+
+b) A rúd fele magasságánál az artista ki sit kibillen és a rúddal együtt oldalirányú lengésekbe kezd. Mekkora a lengés
+T periódusideje? (A rúd alsó vége nem tud elmozdulni, de a rúd szabadon elfordulhat az alsó végpontja körül.)
+(Balogh Péter )
+Megoldás. Azoknak a versenyz®knek sikerült jól megoldaniuk ezt a feladatot, akik elég bátrak voltak, és már
+
+kezdetben gyelembe vették, hogy elegend® az artista ki siny kibillenését vizsgálni. k azután nem tévedtek el a
+tetsz®leges szögekre érvényes, bonyolult összefüggések erdejében.
+A 2. ábrán a hosszakat, a 3. ábrán az er®ket ábrázoltuk az α szöggel kibillent rúd esetében. Ekkor a kötélnek a
+függ®legessel bezárt szöge β . Ha gyelembe vesszük, hogy ki siny szögekr®l van szó, jó közelítéssel írhatjuk:
+
+β≈
+
+α
+.
+2
+
+2. ábra
+
+3. ábra
+
+A kilendült rudat a rúdra és az artistára ható nehézségi er® tovább akarja lendíteni, a kötél rugalmassága pedig
+visszahúzza. A nehézségi er®k forgatónyomatékának nagysága (a rúd alsó végpontjára):
+
+ℓ
+M1 = mg sin α + mgx sin α ≈
+2
+
+
+ℓ
+≈ mg
++ x α,
+2
+a visszahúzó kötéler® forgatónyomatékának nagysága pedig
+
+3
+M2 = F ℓ sin (α + β) ≈ F ℓ(α + β) ≈ F ℓ α.
+2
+A stabilitás feltétele:
+
+M2 > M1 .
+Felhasználva, hogy kis szögekr®l van szó:
+
+3
+F ℓ α > mg
+2
+
+
+
+
+ℓ
++ x α.
+2
+
+Ha eltekintünk a kötél ki siny, további megnyúlásától, F továbbra is jó közelítéssel mg nagyságú marad. (F ki siny
+megváltozását az ugyan sak ki siny α-val szorozva másodrend¶en ki siny tagot kapunk, amit elhanyagolunk.) Ezt
+felhasználva a stabilitási feltétel:
+
+3
+mgℓ α > mg
+2
+
+
+
+
+ℓ
++ x α,
+2
+
+ℓ
+3
+ℓ > + x,
+2
+2
+x < ℓ.
+Tehát az artista felmászhat egészen a rúd tetejéig, amíg
+
+sak x < ℓ teljesül. Ezzel válaszoltunk az a) kérdésre, most
+
+foglalkozzunk a b)-vel.
+Tekintsük a 4. ábrát, amelyen már gyelembe vettük a
+lengésekr®l lehet
+
+β ≈
+
+α
+közelítést, mivel továbbra is kis szögkitérés¶
+2
+
+ℓ
+. A visszatérít® forgatónyomaték:
+2
+
+
+ℓ
+3
+3
+F − mg =
+M = M2 − M1 = F ℓ α − 2mg α = ℓα
+2
+2
+2
+1
+= mgℓ · α.
+2
+
+sak szó, továbbá azt, hogy most x =
+
+4. ábra
+Ez a visszatér® forgatónyomaték egyenesen arányos
+
+α-val! Ebben az esetben harmonikus rezgés (lengés) jöhet
+
+létre, melynek periódusidejét az arányossági tényez®b®l olvashatjuk ki. A rúdból és az artistából álló rendszer teljes
+tehetetlenségi nyomatéka (a rúd legalsó pontjára vonatkoztatva):
+
+1
+Θ = mℓ2 + m
+3
+
+ 2
+7
+ℓ
+=
+mℓ2 .
+2
+12
+
+A harmonikus rezg®mozgásnál, ahol a visszahúzó er® nagysága F = Dx, fennáll a következ® összefüggés:
+
+ω2 =
+
+D
+F/x
+=
+.
+m
+m
+
+Ezzel analóg módon a lengésekre (harmonikusan változó forgómozgásra)
+
+ω2 =
+
+1
+mgℓ
+M/α
+6 g
+= 27
+=
+2
+Θ
+7 ℓ
+mℓ
+12
+
+érvényes. Ebb®l a lengés periódusideje:
+
+T = 2π
+
+s
+
+7 ℓ
+,
+6 g
+
+mivel
+
+T =
+
+2π
+.
+ω
+
+2. feladat. Ugyanabból az anyagból készült, állandó fajh®j¶ három test h®mérséklete
+
+A két melegebb test tömege egyenként fele a 13
+
+◦
+
+13 ◦ C, 27 ◦ C és 90 ◦ C.
+
+C-os test tömegének. Megfelel® h®gépek és energiatároló eszközök
+◦
+C-os testet minél jobban leh¶teni.
+
+közbeiktatásával, küls® energia befektetése nélkül szeretnénk a 13
+
+a) Hogyan kell eljárnunk? (A testek
+
+sak h®felvétel vagy h®leadás során változtathatják meg h®mérsékletüket, hal-
+
+mazállapotváltozás nem történik, h®tágulásuk elhanyagolható.)
+b) Mennyire h¶lhet le az eredetileg 13 ◦ C-os test?
+(Radnai Gyula )
+Megoldás. a) Hogyan lehet három test közül a leghidegebbet még tovább h¶teni? Nin s nála hidegebb test, amivel
+
+kap solatba hozhatnánk. Adiabatikus munka végzésére sin s lehet®ség, a testek most
+
+sak h®felvétel vagy h®leadás
+
+során változtathatják meg a h®mérsékletüket.
+Semmi kétség: h¶t®gépre van szükségünk! Viszont minden h¶t®gép m¶ködtetéséhez küls® energiaforrás kell, ami
+most nem áll rendelkezésre.
+Illetve mégis van egy kiút: ha a két különböz® h®mérséklet¶ másik test felhasználásával m¶ködtetünk egy h®er®gépet! Azt a munkát, amit ebb®l nyerünk, felhalmozzuk egy energiatárolóban. Mire a két melegebb test között végül
+megsz¶nik a h®mérsékletkülönbség, az így el®állt középmeleg test és a hideg test közé már beiktathatunk egy h¶t®gépet, amely az el®bb nyert munka befektetésével biztosan m¶ködik valameddig. Ennek eredményeképpen a hideg
+test tovább h¶l. Már
+
+sak azt kell kiszámítanunk, mennyire h¶l le.
+
+b) El®ször azt számítsuk ki, mennyi munka nyerhet® a kezdetben T1 = 90◦ C = 363 K és T2 = 27 ◦ C = 300 K
+h®mérséklet¶, m tömeg¶, c fajh®j¶ testek között m¶ködtetett h®er®gép segítségével! A legnagyobb munkát akkor
+nyerjük, ha egyensúlyi folyamatokat végz®, úgynevezett reverzibilis Carnot-gépet használunk. Q1 -gyel, illetve Q2 -vel
+jelölve e körfolyamatot végz® gép egyetlen iklusában a T1 , illetve T2 h®mérséklet¶ testekt®l felvett h®t, Q1 > 0 és
+Q2 < 0, ha T1 > T2 . Ekkor a iklusonként végzett munka a termodinamika els® f®tétele szerint:
+W = Q1 + Q2 .
+
+Ugyanakkor a termodinamika második f®tétele szerint
+
+
+
+Q1
+Q2
++
+=0
+T1
+T2
+Egyetlen
+
+η=
+
+W
+T1 − T2
+=
+Q1
+T1
+
+
+
+.
+
+iklus még alig változtatja meg a h®tartálynak tekinthet® testek h®mérsékletét, elég sok
+
+iklus után azonban
+
+egyre közelebb kerül egymáshoz a két test h®mérséklete.
+Hogyan függ össze ez a két h®mérséklet? Helyettesítsük be a második f®tételbe
+
+Q1 = −c m ∆T1
+
+és
+
+Q2 = −c m ∆T2
+
+értékeit (a negatív el®jel azért kell, mert ami a munkavégz® közeg szempontjából felvett h®, az a h®tartályok szempontjából leadott h®nek számít):
+
+−c m ∆T1 −c m ∆T2
++
+= 0.
+T1
+T2
+Innen kapjuk, hogy
+
+∆T2
+∆T1
++
+= 0,
+T1
+T2
+T2 ∆T1 + T1 ∆T2 = ∆ (T1 T2 ) = 0,
+vagyis
+
+T1 T2 = állandó.
+Tehát úgy változik a két test abszolút h®mérséklete, hogy a szorzatuk állandó marad! (Ez akkor és
+
+sak akkor van
+
+így, ha a két test h®kapa itása egyenl®; de ez most teljesül.) Végül is egy olyan közös h®mérséklet áll be, amelyre
+
+2
+Tközös
+= T1 T2 ,
+vagyis a közös h®mérséklet a kezdeti h®mérsékletek mértani közepe lesz. Esetünkben
+
+Tközös =
+
+√
+363 K · 300 K = 330 K.
+
+A melegebb test által leadott h® nagysága (a h®mérséklet kelvin mértékegységének kiírása nélkül):
+
+c m · (363 − 330) = c m · 33.
+A hidegebb test által felvett h® nagysága:
+
+c m · (330 − 300) = c m · 30.
+Így az összesen nyert munka: c m · 3, ezt használhatjuk fel majd a h¶t®gép meghajtására.
+
+Most már foglalkozhatunk a h¶t®géppel, aminek az alsó h®tartálya lesz a c fajh®j¶, 2m tömeg¶, T3 = 13
+
+◦
+
+C = 286 K
+
+h®mérséklet¶ test. A fels® h®tartály is c fajh®j¶, és ugyan sak 2m tömeg¶, az el®z® folyamat végén nyert 330 K
+h®mérséklet¶ test. Ismét két azonos h®kapa itású testr®l van szó, vagyis most is állandó marad a két (abszolút)
+h®mérséklet szorzata.
+
+⋆
+Jelöljük T -vel az a kiszámítandó h®mérsékletet, amire a hideg test leh¶l, és T -gal azt a h®mérsékletet, amire a
+két másik test felmelegszik. Ekkor tehát
+
+T · T ⋆ = 286 · 330,
+és az energiaegyenlet:
+
+c · 2m(T ⋆ − 330) − c · 2m(286 − T ) = c m · 3.
+
+A fenti két egyenlet már meghatározza a keresett T és T
+
+T = 278 K = 5 ◦ C,
+Vagyis a kezdetben 13
+
+◦
+
+⋆
+
+értékeket:
+
+T ⋆ = 339,5 K = 66,5 ◦ C.
+
+C-os test végül is 5 ◦ C-osra h¶thet® le. Ezt kellett kiszámítanunk.
+
+3. feladat. Egy zikaszakkörön valaki demonstrálni szeretné, hogy ellentétes irányú elektromos térer®sségvektorok
+
+leronthatják egymást. Elképzelése a következ®. Szigetel® lábakon két egyforma fémgömböt állít egymás mellé és pontosan
+ugyanakkora poten iálra tölti fel ®ket. Ezután a kettejük közé középre belógatott próbatöltésre nem fog elektromos er®
+hatni.
+A gyakorlati kivitelezéshez a kísérletez® egy néhány száz V feszültség¶ telep egyik sarkát leföldeli, vagyis az asztallapra tett nagy fémtál ához
+
+satlakoztatja  ezt tekinthetjük zérus poten iálú helynek , a másik pólushoz
+
+satlakozó
+
+banándugóval pedig el®ször a bal oldali, utána a jobb oldali gömböt, majd végül a szigetel® szálon közéjük lógatott alufólia
+
+síkot érinti meg (5. ábra). Meglep®dve tapasztalja, hogy az alufólia igenis kitér a függ®leges irányból, elmozdul
+
+az egyik gömb felé.
+
+5. ábra
+
+Mi lehet a kudar
+
+magyarázata? (A leveg® száraz, a lábak jól szigetelnek, a gömbök sokáig megtartják a rájuk vitt
+
+töltést.)
+Melyik gömb felé tér ki az alufólia?
+Hogyan lehetne a kudar ot elkerülni?
+(Károlyházy Frigyes )
+Megoldás. A feladat az 1992. évi Eötvös-verseny 3. problémájára emlékeztet, amelynek megoldása megtalálható
+
+Az Eötvös-versenyek feladatai II. 19891997
+
+. Typotex kiadványban, és ma már az interneten is olvasható a Kempe-
+
+len Farkas Digitális Tankönyvtárban. Két versenyz®, akik kés®bb di séretet kaptak, rá is talált az ott közölt megoldásra,
+melynek nyomán sikerült is megoldaniuk ezt a feladatot. Az Eötvös-versenyen bármely segédeszköz (könyvek, jegyzetek, zsebszámológép) használható (mobiltelefon és laptop kivételével), ezért megoldásukat természetesen elfogadta
+a Versenybizottság. Most viszont szándékosan más megoldást közlünk, olyat, amilyet az idei verseny gy®ztesei adtak
+erre a feladatra.
+Tekintsük el®ször azt az esetet, amikor még
+
+sak a bal oldali gömböt töltöttük fel a telep feszültségére. Ekkor ez a
+
+gömb felvett valamennyi töltést. A jobb oldali gömb, ami ugyan töltetlen, most egy elektromos er®térbe került, ennek
+hatására benne töltésszétválás történt és már nem zérus a feszültsége, hiába zérus a rajta lév® össztöltés.
+Ezek után érintjük meg a jobb oldali gömböt a telep el®bbi  pozitív  sarkából jöv® vezetékkel. Ennek hatására ez
+a gömb is a telep feszültségére tölt®dik fel, viszont ehhez már kevesebb töltésnek kell felmennie rá, mint amennyi töltés
+a másik gömbre került! S®t, ha a második gömb feltöltése után megmérjük az els® (a bal oldali) gömb feszültségét, az
+nagyobb lesz, mint a telep feszültsége, hiszen most már ez a gömb is er®térbe, a jobb oldali gömb er®terébe került!
+A helyzet annyira meglep®, hogy eredményhirdetéskor (te hnikai okokból egy 3000 V-os feszültségforrást használva) kísérletileg is bemutattuk. Amikor a bal oldali gömböt feltöltöttük 3000 V-ra, a jobb oldali gömbre kap solt
+elektrosztatikus voltmér® 800 V-ot mutatott. Amikor pedig a jobb oldali gömböt is feltöltöttük 3000 V-ra, a bal oldali
+gömb feszültsége 3800 V-ra n®tt!
+Mindenképpen több töltés került tehát a bal oldali gömbre, mint a jobb oldalira, ezért a közéjük középre lógatott
+és feltöltött alufólia
+
+síkra a bal oldali gömb nagyobb taszítóer®t gyakorol, mint a másik gömb. A fólia sík tehát jobbra
+
+fog kilendülni!
+Az egyik gy®ztes versenyz® (Almási Gábor) még azt is megjegyezte, hogy ha túl közel van egymáshoz a két gömb,
+akkor a közéjük lógatott fémfólián már töltetlen állapotban is a két gömb poten iálja közötti, tehát a telepfeszültségnél
+nagyobb poten iál alakulhat ki. Ezért, amikor hozzáérünk a telepb®l jöv® vezetékkel, lehet, hogy leveszünk róla töltést,
+így áll be a fólia a telep feszültségére. Ebben az esetben azonban negatív töltése lesz, s a bal oldali gömb jobban fogja
+vonzani, mint a jobb oldali, vagyis ilyenkor a fólia balra lendül ki.
+Hogyan lehetne elkerülni a kudar ot? Több mód is van rá. A legbiztosabb eljárás az, hogy egyszerre töltjük fel a
+két gömböt, de az is elég, ha kell® távolságra, viszonylag messze helyezzük ®ket egymástól. Igaz, ebben az esetben nem
+olyan látványos az a kísérlet, hogy közöttük középen nem hat er® a belógatott fóliára.
+
+A verseny eredménye
+
+Két versenyz®nek sikerült mindhárom feladatot hibátlanul megoldania, ezért két els® díjat adott ki a Versenybizottság.
+
+I. díj: Almási Gábor, az ELTE zika BS szakos hallgatója, aki a pé si Le®vey Klára Gimnáziumban érettségizett
+Simon Péter és Kotek László tanítványaként; és Szolnoki Lénárd, a BME zika BS szakos hallgatója, aki a Debre eni
+Református Kollégium Dó zy Gimnáziumában érettségizett Tófalusi Péter tanítványaként.
+
+II. díj: Balogh Máté, a Fazekas Mihály F®városi Gyakorló Gimnázium 12. évf. tanulója, Horváth Gábor tanítványa; és Lovas Lia Izabella, a pé si Le®vey Klára Gimnázium 12. évf. tanulója, Simon Péter tanítványa.
+
+III. díj: Farkas Márton, a Fazekas Mihály F®városi Gyakorló Gimnázium 12. évf. tanulója, Horváth Gábor
+tanítványa.
+
+Di séretet kaptak: A zél Gergely, a Pápai Református Kollégium Gimnáziumának 12. évf. tanulója, Somosi
+István tanítványa; Iván Dávid, a fonyódi Mátyás Király Gimnázium 12. évf. tanulója, Németh László tanítványa;
+Karsa Anita, a Fazekas Mihály F®városi Gyakorló Gimnázium 12. évf. tanulója, Horváth Gábor tanítványa; Szilágyi
+Zsombor, az ELTE zika BS
+
+szakos hallgatója, aki a budapesti Karinthy Frigyes Gimnáziumban érettségizett Szilágyi
+
+László tanítványaként; és Wang Daqian, a Fazekas Mihály F®városi Gyakorló Gimnázium 11. évf. tanulója, Horváth
+Gábor tanítványa.
+
+∗
+2008. november 21-én zajlott le az ünnepélyes eredményhirdetés. El®ször a Versenybizottság elnöke ismertette
+az 50, valamint a 25 évvel korábbi Eötvös-verseny feladatait, majd bemutatta az akkori díjazottak közül megjelent
+egykori versenyz®ket.
+
+Ková s Béla villamosmérnök, informatikus, aki 1958-ban érettségizett Sárospatakon, ma is gyakori látogatója egykori iskolájának. t is, mint az utána megszólaló, 25 évvel atalabb nyerteseket ez a verseny indította el életpályájukon.
+
+Árkossy Ottó orvos, Fodor Gyula és Frei Zsolt zikusok lettek. Erd®s László, aki Árkossy Ottóval holtversenyben lett
+els®, matematikus lett. Jelenleg Mün henben dolgozik, onnan küldött üdvözletét Honyek Gyula olvasta fel.
+A 25 évvel ezel®tt díjazott versenyz®k mind a KöMaL sikeres megoldói voltak, az akkori fotóikból készített tabló
+nagy tetszést aratott. Meghívást kaptak az ünnepélyes eredményhirdetésre a díjazott és di séretet kapott diákok
+tanárai, az Eötvös Loránd Fizikai Társulat minden tisztségvisel®je, valamint az Eötvös-versenyek nyertesei. Sokan
+eljöttek, néhányan levelet írtak, melyben üdvözölték az idei nyerteseket.
+A díjakat és okleveleket Sólyom Jen®, az Eötvös Loránd Fizikai Társulat elnöke adta át. A két els® díjas megkapta
+a Társulat Eötvös-verseny érmét és egyéves el®zetést a Fizikai Szemlére. Ezen kívül az els® díjasok 20-20 ezer Ft,
+a második díjasok 15-15 ezer Ft, a harmadik díjas versenyz® 10 ezer Ft, a di séretes versenyz®k pedig 5-5 ezer Ft
+pénzjutalomban részesültek, és mind a tízen megkapták Staar Gyula Fizikusok az aranykorból
+
+. könyvét.
+
+A nyertes diákok megjelent tanárai a Vin e és a Typotex kiadók által felajánlott könyvekb®l válogathattak.
+A díjkiosztás után a Versenybizottság elnöke értékelte az idei versenyt, majd állófogadással egybekötött beszélgetésre invitálta a résztvev®ket, megköszönve a Matfund Alapítvány, az Indotek Zrt., a Ramasoft Zrt. és Gutai László
+(USA) anyagi támogatását, amely nélkül nem lehetett volna megrendezni ezt az ünnepélyes eredményhirdetést és
+meleg kézszorításon kívül nem lehetett volna mással honorálni a versenyz®k és tanáraik szép teljesítményét.
+Ehhez
+
+satlakozik a Versenybizottság is. Bízzunk a lendület megmaradásában . . .
+
+

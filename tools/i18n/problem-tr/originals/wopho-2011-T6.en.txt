@@ -1,0 +1,204 @@
+: = I. Lagrange Points
+WaoPrhs Stability
+
+In a system that rotates with the Earth around the Sun, there are five equilibrium points
+(where the sum of the forces is zero). These 5 points are known as Lagrange Points (named
+after Joseph Lagrange, the first person to study this three-body system). Exact analysis of
+this system is very complicated and chaotic. In the following problem, the mass of the two
+bodies (M, and M2) are taken to be much larger than that of the third body (m). The
+distance between M, and Mg is taken to be R.
+
+m
+
+1. Basic equations of the system
+
+(a)
+(b)
+
+(c)
+(d)
+
+Write down the vector of the total gravitational forces F, on m.
+
+By assuming M,, M, >> m, determine the angular velocity of the M, and M,
+system (Q).
+
+In a frame that rotates with the system, there are fictitious forces on m. Write
+down the vector of the total forces on this mass (Fe) in this frame.
+
+Choose a coordinate system where the three masses are in the xy-plane and the
+
+angular velocity 2 is in the positive z-axis. The center of the coordinate is set at
+the center of mass of M, and My on the z-axis. Write the position of m as
+
+r = x(t)i + y(t)j. In the rotating frame where m is at rest, write down the total
+
+seg ; _ ~ayig <i are — _M2_, — _M
+forces on m in the x- and y-axis using parameter a = Mis and 8 = Main:
+
+2. Identifying Lagrange Points
+There are 5 points with zero net forces in this rotating system. Three of them (call
+them L;, Ly and Ls) lie on the line connecting M; and Mp» (the z-axis) and the other
+two (call them L4 and Ls) lie on the zy-plane on symmetric positions above and below
+the x-axis; that is, ys = —ys.
+WaPh
+
+(a)
+
+(b)
+
+First consider the case of finding the position of L,, Lz and L3. Use x = (v—a)R,
+with v the distance of m from M, in units of R. Write down the equation of force
+that must be satisfied to identify these points. Express this equation in terms of v
+and a.
+
+The equation above gives rise to three cases (each for L,, Lz and Ls) to consider,
+y<a,a<v<bandb<v. Determine the values of a and b.
+
+From here on, we will also assume that a is small (in the Earth-Sun system, a is
+
+3.0 x 10~°). Use only the lowest order non-zero term in a, ignore all higher order terms
+in a. The following three questions will help you determine the three Lagrange points
+on the x-axis.
+
+(c)
+
+(d)
+
+(e)
+
+For the first case, v < a, write v = —1+ 6, with 4 a small positive number that
+depends on a. This value of v will determine the position of the first Lagrange
+point at z= —R(1+&). Determine & as a function of a.
+
+For the second case, a < v < b, write vy = 1 — d2 with 62 a small positive number
+that depends on a. This value of v will determine the position of the second
+Lagrange point at x = R(1— 2). Determine € as a function of a.
+
+For the third case, b < v, write y = 1+ 63 with 63 a small positive number that
+depends on a. This value of v will determine the position of the third Lagrange
+point at « = R(1+ 3). Determine &3 as a function of a.
+
+Determining the fourth and fifth Lagrange points requires a more complicated method.
+First decompose the gravitational force on m into components parallel and
+perpendicular to the vector r.
+
+(f)
+
+(i)
+
+Find the unit vector parallel to the vector r, 6). Find also the unit vector
+perpendicular to the vector r on the xy-plane, é,.
+
+Find the component of the force on m parallel to the vector r, Fi, and find the
+component perpendicular to the vector r, Fd.
+
+Specify the condition that must be satisfied by the force component perpendicular
+to the vector r in order that mass m be in equilibrium. With this condition,
+determine the relation between r,; and Tmo.
+
+Specify the condition that must be satisfied by the force component parallel to the
+vector r in order that mass m be in equilibrium. With this equation, determine
+the relation between 7; and R.
+
+Now determine the position of the fourth Lagrange point (x4, y,) and the fifth
+Lagrange point (25, ys).
+
+3. Lagrange Point Stability
+To test the stability of these Lagrange points, small perturbation are given to the mass
+m around its equilibrium points. Because the forces in this system depend on the
+
+Page 2
+WaPh
+
+position (x,y) and the velocity (uz, vy) of the mass m, the restoring forces must be
+calculated for variations in position and velocity. Expand the total force as follows:
+
+OF, OF, OF, OF,
+F;, (x0 + 62, yo + OY, Ur0 + OUe, Vy0 + OVy) = dr + —Sy + —*bv, + —*6v,
+y ¥ Ox Oy Ovz Ov, *
+
+OF, OF, OF, OF,
+F, (xo + 62x, yo + Oy, Vr9 + 5Uz, Vyo + 6Uy) = 2 5a + —*d5y + —du, + —*dvy.
+¥ y y Ox Oy Ovz Ovy *
+
+This force has taken into account the contribution of the velocity of the mass m. All
+the partial derivatives are evaluated at the point (0, yo, Uz,0; Uy,0)-
+
+. OF, aF, aF, OF, }
+(a) Write down the general form for 12%, 10f: 1% 1% Show that Su = OF,
+m Ox? m Oy? m Ox? m Oy Ox oy
+
+aR, é OF, OF, .
+(b) Calculate 12%, 10F Lo", 1%. These four coefficients should not change for
+m Ovx? m Ovy? m Ovz? mM dvy
+
+the five Lagrange points.
+
+These eight coefficients should act as a restoring constant (analog to the spring
+constant). Now we are ready to check the stability of the five Lagrange points.
+Consider only the lowest order term in a, ignore all higher order terms.
+
+(c) The first Lagrange Point
+
+i. Show that 42% = ¢,9?. Determine cy.
+
+ii. Show that 4 = 2 — 9,
+7
+
+see OF, © .
+iii. Show that aoe = aM. Determine cy.
+
+iv. By substituting dz = Ae and dy = Be’, with A and B nonzero, determine
+as a function of a and (2 only.
+
+v. There are four solutions to A. Write down the condition that these solutions
+must satisfy in order that the first Lagrange point is stable and then
+determine the stability of this point.
+
+vi. For the Earth-Sun system a is 3.0 x 107° and 2 is 27/year. If this point is
+stable, determine its period of oscillation (in days), if not, determine its time
+constant 1/A (in days also).
+
+(d) The second Lagrange Point
+
+i. Show that A oke = 307. Determine c3.
+
+=0.
+
+ii. Show that 2 = 2%
+Ou Oy
+
+eee OF, .
+iii. Show that te = c49?. Determine cy.
+
+iv. By substituting dz = Ae“ and dy = Be*, with A and B nonzero, determine
+as a function of a and 2 only.
+
+v. There are four solutions to A. Write down the condition that these solutions
+must satisfy in order that the second Lagrange point is stable and then
+determine the stability of this point.
+
+Page 3
+WaPh
+
+vi.
+
+For the Earth-Sun system: if this point is stable, determine its period of
+oscillation (in days), if not, determine its time constant 1/A (in days also).
+
+The third Lagrange point is similar to the second Lagrange point hence it need not be
+
+considered.
+(e) The fourth Lagrange Point
+i. Show that 42% = ¢59?. Determine c;.
+ii. Show that 2 Fy = noe = (ce + ¢7a)N?. Determine cg and cz.
+iii. Show that 1% = cg. Determine cg.
+iv. By substituting dz = Ae” and dy = Be*, with A and B nonzero, determine
+as a function of a and ( only.
+v. Define M,/M2 = €. Find the range of value of € for the fourth Lagrange point
+to be stable.
+The fifth Lagrange point has the same behavior as the fourth Lagrange point, hence it
+need not be considered.
+
+Page 4

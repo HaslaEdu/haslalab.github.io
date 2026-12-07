@@ -1,0 +1,174 @@
+Problem 3 The Bohr’s molecule
+
+Deadline April, 30 2012
+In 1913 Niels Bohr published his famous model of the hydrogen atom explaining for the
+first time the Rydberg’s formula for the emission spectrum of atomic hydrogen. According to
+the Bohr’s model, the electron in the hydrogen atom revolves around the positively charged
+nucleus along one of the allowed ‘stationary’ orbits satisfying the condition:
+h
+,
+(1)
+2π
+where L is the electron’s angular momentum, n = 1, 2, ... is a positive integer number, and
+h = 6.626 × 10−34 J.s is the Planck’s constant. For the sake of simplicity we will use also the
+‘reduced’ Planck’s constanth ~ = 1.055 × 10−34 J.s . Thus, the quantization condition (1)
+could be rewritten in the form:
+L=n
+
+L = n~.
+
+(2)
+
+Figure 1. Stationary electronic orbits for different molecules as suggested by Niels Bohr in
+Figure 1: Stationary electronic orbits for different molecules as suggested by Niels Bohr in
+1913.
+Inspired by the agreement between the theoretical predictions of his model and the experimental data for the hydrogen atom, Niels Bohr has made an attempt to apply the concept
+of stationary orbit to more complicated systems like many-electron atoms and molecules.
+Figure 1 represents an original sketch by Niels Bohr of possible stationary electron orbits
+in a number of molecules. For the suggested molecular models, however, Bohr did not
+
+Problem 3 The Bohr’s molecule
+
+Page 1 of 5
+
+Problem 3 The Bohr’s molecule
+
+Deadline April, 30 2012
+observed precise agreement with the experimental data concerning the distances between
+atomic protons and the molecular bonding energies.
+The interest to the Bohr’s molecular model, however, has revived after a number of recent publications showing that there is a larger variety of stationary orbits in the hydrogen
+molecule than originally suggested by Niels Bohr. It was demonstrated that by using different sets of orbits the Bohr’s model provides a computationally non-demanding method
+for an approximate calculation of the molecular properties. In this problem you are going
+to investigate some physical characteristics of the hydrogen molecule as predicted by the
+original model of Bohr.
+Description of the Bohr’s model for H2 molecule
+Shown in Figure 2 is a detailed sketch of the model of the hydrogen molecule proposed
+by Niels Bohr. The two protons (p+ ) are separated by a distance R. The two electrons (e− )
+revolve with the same angular velocity around the same circular orbit, which is perpendicular
+to and bisects the line connecting the two protons. The electron-proton distances are denoted
+by r, and the radius of the circular orbit by ρ.
+radius of the circular orbit by U.
+e–
+
+r
+p+
+
+U
+
+r
+p+
+
+R
+U
+
+e–
+Figure 2: A schematic representation of the Bohr’s model for the hydrogen molecule. Shown
+are all the relevant distances:
+It is assumed that:
+• The electrons move according to the Newton’s laws of dynamics.
+• The quantization condition (2) is satisfied by each of the electrons.
+• The electrons lie on a same diameter of the circular orbit.
+
+Problem 3 The Bohr’s molecule
+
+Page 2 of 5
+
+Problem 3 The Bohr’s molecule
+
+Deadline April, 30 2012
+List of available physical constants
+• Elementary electric charge: e = 1.602 × 10−19 C
+1
+• Coulomb’s constant: k = 4π
+= 8.988 × 109 N.m2 /C2
+0
+
+• electric permittivity of vacuum: 0 = 8.854 × 10−12 F/m
+h
+• Reduced Plank’s constant: ~ = 2π
+= 1.055 × 10−34 J.s
+
+• Mass of the electron: me = 9.109 × 10−31 kg
+• Mass of the proton: mp = 1.673 × 10−27 kg
+• Speed of light: c = 2.998 × 108 m/s
+Part 1. H2 molecule in equilibrium
+In this task we assume that the two protons are at rest in their equilibrium positions.
+1.A. Calculate the ratios r/R and ρ/R for a molecule with protons in equilibrium.
+1.B. Derive an expression for the electric potential energy Ep of the molecule in terms of
+the internuclear distance R and the available physical constants.
+1.C. Calculate the ratio Ek /Ep of the total kinetic energy of electrons to the potential energy
+of the molecule provided that the protons are in equilibrium positions.
+1.D. Derive an expression for the minimum distance R0 between protons in equilibrium in
+terms of the provided constants. Calculate the numerical value of R0 .
+The bonding energy Eb of a molecule is defined as the minimum energy required to dissociate
+the molecule into electrically neutral atoms separated by an infinite distances from each other.
+1.E. Calculate the bonding energy Eb of the hydrogen molecule as predicted by the Bohr’s
+model. You can use the ionization energy of the hydrogen atom, EI = 13.606 eV.
+
+Problem 3 The Bohr’s molecule
+
+Page 3 of 5
+
+Problem 3 The Bohr’s molecule
+
+Deadline April, 30 2012
+Part 2. Vibrating H2 molecule
+
+In practice atomic nuclei in a molecule are not at rest but vibrate around their equilibrium
+positions. These vibrations persist even at temperatures close to 0 K due to the quantum
+nature of atomic motion. Therefore, as the temperature tends to 0 K, the energy and the
+amplitude of atomic vibrations tend to specific minimum values.
+Since the protons are much heavier than the electrons, the velocities of the electrons
+in a molecule are several orders of magnitude higher than the nuclear velocities. For that
+reason, it is assumed in molecular physics that in each moment of time the electrons move
+along stationary orbits corresponding to the instantaneous positions of the protons as if the
+later were at rest. According to this approximation the effective potential energy E of the
+hydrogen molecule (does not include the kinetic energy of the protons) is a function of the
+instantaneous distance R between protons. The effective potential energy of the molecule
+when the atoms are at an infinite distance is taken to be zero. It is not possible to derive
+an exact expression for the function E(R) even in the frame of the Bohr’s model. Instead,
+this function can be approximated by several expressions, whose applicability is justified on
+an experimental basis. In this task we will adopt the so called Morse function:
+E(R) = D(e2α(1−R/R0 ) − 2eα(1−R/R0 ) )
+
+(3)
+
+where D and α are positive constants.
+Remark: If you did not calculated R0 and Eb in points (1D) and (1E), use in this task
+the following values instead: R0 = 0.6 Å and Eb = 3.0 eV.
+2.A. Sketch qualitatively a graph of the Morse function. Indicate on the graph the equilibrium distance R0 between protons and the bonding energy Eb of the molecule.
+2.B. Write down a relation between the constant D and the bonding energy Eb .
+We will consider the vibrations of the protons in the H2 molecule in a reference frame where
+the molecular center–of–mass is at rest. Assume that the displacements of the protons from
+their equilibrium positions are much smaller than the distance R0 .
+2.C. Derive an expression for the linear frequency vvib of vibration of the hydrogen molecule
+in terms of α, R0 , Eb , and the proton mass mp .
+
+Problem 3 The Bohr’s molecule
+
+Page 4 of 5
+
+Problem 3 The Bohr’s molecule
+
+Deadline April, 30 2012
+One of the experimental techniques used to measure the frequency of molecular oscillations
+is known as Raman spectroscopy. According to quantum mechanics, each system vibrating
+with a frequency vvib can exchange energy only in discrete quanta hvvib . Raman scattering
+is a process in which an incident photon of a specific wavelength λi interacts with a molecule
+and transfers to it one quantum of vibrational energy. As a result, the photon scatters away
+with a wavelength λs larger than the initial wavelength λi . In the Raman process the energy
+transformed into translational and rotational motion of the molecule is several orders of
+magnitude smaller than the energy transferred to vibration.
+In a particular experiment an ampoule containing molecular hydrogen is illuminated with a
+monochromatic light of wavelength λi = 514 nm.It has been established that there is a weak
+scattered light from the ampoule with a wavelength λs = 664 nm.
+2.D. Calculate numerically vvib and determine the value of the constant α in the Morse
+function.
+2.E. Make an order of magnitude estimate of the minimum possible amplitude Amin of the
+vibrations of protons in the hydrogen molecule.
+
+Problem 3 The Bohr’s molecule
+
+Page 5 of 5
+
+

@@ -1,0 +1,108 @@
+Problem 4 Heat capacity of moist porous solid
+
+Deadline April, 30 2012
+When fabricated or in use, solid porous bodies may be exposed to moisture penetrating their pores in a form of difficult–to–remove water. In this problem, you are asked to
+investigate the moisture content influence on thermal properties of porous solids.
+The porous solid considered in the problem contains only closed pores with a little amount
+of water in them (Fig. 1). A volume of liquid water is negligible compared to that of the
+pore. The water is in equilibrium with the vapour phase. For simplicity the pores are taken
+to be void of any other gases. The pore heat expansion also can be neglected.
+
+Figure 1: Porous solid and single pore.
+
+Part 1. Pore contents
+
+To begin with, consider processes involving a liquid and vapour in a single pore. Let an
+amount of liquid water with mass mW 0 be in the pore of the volume V . The saturated vapour
+pressure is p0 , temperature is T0 . The molar mass of water is M , specific heat capacity is
+cW , specific heat of evaporation is L. The vapour molar heat capacity at constant volume is
+3R. Assume that the specific heat capacity, specific heat of evaporation, and vapour molar
+heat capacity do not depend on temperature and pressure.
+1.A. Find the mass of vapour mS0 in the pore.
+
+Problem 4 Heat capacity of moist porous solid
+
+Page 1 of 3
+
+Problem 4 Heat capacity of moist porous solid
+
+Deadline April, 30 2012
+On heating a fraction of water evaporates and the vapour content in the pore increases. The
+saturated vapour pressure depends on temperature as follows:
+ML 1 1
+
+− 
+R
+T
+T ,
+0
+p=p e
+
+
+
+
+0
+
+(1)
+
+where p0 is the pressure at temperature T0 .
+The saturated vapour pressure variation near a curved surface of water can be neglected.
+1.B. How do the masses of vapour and liquid water depend on temperature (mW (T ) and
+mS (T ))?
+Let the vapour mass be equal mS at a certain temperature T . The temperature of pore
+content increases from T to T + ∆T .
+1.C. Considering the temperature change to be small (∆T /T  1), write down the expression for the vapour mass change (∆mS (T )).
+Hint. use the following approximations valid for x  1:
+ex ≈ 1 + x
+
+and (1 + x)α ≈ 1 + αx.
+
+(2)
+
+1.D. How does the heat capacity CP (T ) of the pore contents depend on temperature. Assume that the water does not evaporate completely.
+At temperature T0 = 3.0 × 102 K, the saturated vapour pressure is P0 = 3.5 kPa and liquid
+water occupies δ = 0.3 % of the pore volume. The water molar mass is M = 18 × 10−3 kg/mole,
+the density is ρw = 9.5×102 kg/m3 , the specific heat capacity is cw = 4.2×103 J/K.mole and the
+specific heat of evaporation is L = 2.3 × 106 J/kg. Universal gas constant is R = 8.3 J/K.mole.
+Assume that the density does not depend on temperature and pressure.
+1.E. At what temperature T1 will water completely evaporate? You can calculate the value
+of the temperature numerically.
+1.F. Estimate the values of all terms in the expression for heat capacity of pore content
+CP (T ). Write down the expression for CP (T ) retaining only two the most significant
+summands. What is the physical meaning of these terms?
+Let’s define the specific heat capacity of the pore contents as a ratio of heat capacity of the
+pore contents to the mass of the pore contents:
+cp =
+
+Cp
+mW + mS
+
+Problem 4 Heat capacity of moist porous solid
+
+(3)
+
+Page 2 of 3
+
+Problem 4 Heat capacity of moist porous solid
+
+Deadline April, 30 2012
+1.G. Calculate the values of the specific heat capacity for the pore contents at T = T0 ,
+T → T1 , and T > T1 .
+Part 2. Porous solid
+
+In this part, you should solve the problem by taking into account properties of the porous
+body.
+Let the porosity (a ratio of the volume of pores to the total body volume) be ξ = 2/3.
+The density of a body skeletal portion is ρS = 6.0 × 102 kg/m3 and its specific heat capacity
+is CS = 4.0 × 102 J/kg.K. Initial conditions for the pore contents is the same as in part 1:
+δ = 0.30 %, T0 = 3.0 × 102 K, and p0 = 3.5 kPa.
+2.A. Write down the expression for the specific heat capacity c(T ) of the moist porous solid.
+2.B. Find numerical values of the specific heat capacity of porous solid at T = T0 , T → T1
+and T > T1 .
+2.C. Plot the specific heat capacity versus temperature for T ∈ (T0 ; T > T1 ).
+
+Problem 4 Heat capacity of moist porous solid
+
+Page 3 of 3
+
+

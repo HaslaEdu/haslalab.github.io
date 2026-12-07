@@ -1,0 +1,140 @@
+Problem Creator: J. F. Romero, J. Medina and A. Gimeno
+
+4: Atmospheric evaporation by Jeans escape
+Thermal atmospheric escape is a process in which small gas molecules reach speeds high enough
+to escape the gravitational field of the Earth and reach outer space. Particles in a gas collide
+with each other due to their thermal energy. These collisions constantly accelerate and decelerate
+particles, varying their speed continuously. Paticles might be accelerated until they reach the socalled escape velocity and leave the atmosphere. This process, known as Jeans escape, is critical
+for the formation and maintenance or the evaporation of the atmosphere of a planet. It is believed
+that it played an important role in the loss of water from Venus and Mars atmospheres, due to
+their lower escape velocity.
+In this problem we will quantify the scattering (collisions between gas particles) and rate of
+loss of hydrogen in Earths atmosphere. The modulus and direction velocity distribution of the
+molecules of a gas of mass m and at a temperature T is given by the Maxwellian distribution:
+f (v)d3 v = (
+
+m 3
+mv 2 2
+) 2 exp(−
+) v sin(θ) dvdθdϕ
+2πkT
+2kT
+
+(1)
+
+where d3 v is the velocity differential. In spherical coordinates it is expressed as d3 v = v 2 sin(θ) dvdθdϕ.
+
+Figure 1: Schematic illustration of the spherical coordinate
+
+Atmospheric evaporation by Jeans escape
+
+Page 1 of 3
+
+Problem Creator:J. F. Romero, J. Medina and A. Gimeno
+
+4: Atmospheric evaporation by Jeans escape
+Thus at any temperature there can always be some molecules whose velocity is greater than the
+escape velocity. A molecule located in the lower part of the atmosphere would not, in general, be
+able to escape to outer space even though its velocity is greater than the limit velocity because it
+would soon collide with other molecules, losing a big part of its energy. In order to escape, these
+molecules need to be at a certain height such that density is so low that their probability of colliding
+is negligible. The region in the atmosphere where this condition is satisfied is called exosphere and
+its lower boundary, which separates the dense zone from the exosphere, is called exobase. The
+temperature at the exobase is roughly 1000 K.
+
+1
+
+Exobase height
+
+Exobase is defined as the height above which a radially outward moving particle will suffer less
+than one backscattering collision on average. This means that the mean free path has to be equal
+to the scale height, which is defined as the height where the atmospheres density is 1e lower than
+on Earths surface (RE = 6.37 × 106 m). The mean free path λ is the average distance covered by a
+moving particle in a gas (that we consider to be ideal) between two consecutive collisions and this
+can be expressed by the following equality:
+λ(h) =
+
+1
+σnV (h)
+
+,
+
+(2)
+
+where σ is the effective cross sectional area for the collision hydrogen atom-atmosphere σ = 2 ×
+10−19 m2 and nV is the number of molecules per unit volume. Atmospheres density decreases with
+exponentially from altitude 250 km:
+P (h) = PRef exp(−
+
+(h − hRef )
+),
+H
+
+(3)
+
+where we know that at an altitude of 250 km, the pressure is 21 µ Pa. H is the scale height, and
+its value is H = 60 km.
+
+(a) Determine the air particles mean free path λ at the altitude of 250 km.
+
+(0.8 points )
+
+(b) Determine the exobase height hEB .
+
+(1.2 points)
+
+2
+
+Atmospheric escape flux
+
+Particles in the exobase with enough outwards velocity will escape gravitational attraction.
+(a) Assuming a Maxwellian distribution, determine the probability that a hydrogen atom has a
+velocity greater than the escape velocity in the exobase.
+(2.0 points)
+(b) Determine the hydrogen atoms flux (number of particle per unit area and per unit time) Φ
+that will escape the atmosphere, knowing that the concentration of hydrogen atoms in the
+exobase is nH = 1011 m−3 . Be careful with the dimensions
+(2.0 points)
+
+Atmospheric evaporation by Jeans escape
+
+Page 2 of 3
+
+Problem Creator:J. F. Romero, J. Medina and A. Gimeno
+
+4: Atmospheric evaporation by Jeans escape
+
+Figure 2: Diagram showing different zones of the atmosphere. In exosphere, particles with high enough velocities
+may leave the atmosphere
+
+3
+
+Evaporation of the atmosphere
+
+Thermal atmospheric escape is one of the processes that explain why some gases are present in
+the atmosphere and some others are not. Currently the atmospheric pressure is approximately
+P0 = 105 P a and a fraction of χH = 5.5 × 10−5 % of the atmosphere molecules are hydrogen
+molecules. When these molecules reach a certain height (lower than hEB ) they split into two atoms
+due to solar radiation. Concentration of hydrogen atoms in the exobase can be considered constant
+over time.
+gr
+(a) Knowing that the average molar mass of the atmosphere is MAtm = 29 mol
+, estimate the
+number NH of hydrogen atoms present in the Earths atmosphere. Assume that the gravity
+near earth surface is 9.5 sm2
+(1 points)
+(b) Find out how much time would it take for half of the hydrogen atom to escape the Earths
+atmosphere.
+(1.5 points)
+(c) Find also this time for Helium atoms on Earth, knowing that their concentration in the exobase
+is nHe = 2.5 × 1012 m−3 . Helium atoms are the 5 × 10−4 % of the atmosphere.
+(1.5 points)
+Jeans escape is not the only atmospheric escape process and there are also other reactions on
+the surface on Earth that may produce atmospheric gases. Yet this calculations should show
+the difference in orders of magnitude of the escape of different gases
+
+Atmospheric evaporation by Jeans escape
+
+Page 3 of 3
+
+

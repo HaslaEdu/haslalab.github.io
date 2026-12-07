@@ -1,0 +1,147 @@
+Dielectric Slab
+
+Wak 1 Waveguide
+
+1 Total Internal Reflection
+
+The electric field of a polarized monochromatic plane wave can be generally represented as
+E(r, t) = Eexpi(k.r — wt), where E is the amplitude of the wave, k the wavenumber, and
+w the frequency. Suppose that a monochromatic plane wave with frequency w travels in
+the medium of refractive index n,, and is incident on the boundary of another medium of
+refractive index nz. The incoming wave forms an angle 0; with respect to the normal of
+the boundary. Throughout this problem, we only consider transverse electric (TE) polarized
+wave where the electric field is perpendicular to the plane of incidence and all media are
+non-magnetic.
+
+ne E;
+
+1. In the case of ny > mg, there exists a critical angle 8, where the incoming wave will be
+totally reflected for 6; > 6, (total internal reflection or TIR). The phase of the reflected
+wave lags by 6 with respect to the incident wave. Derive 6 and state it in terms of n4,
+n2, and 6;.
+
+2. Using the necessary boundary conditions, derive the reflectance R for the case of TIR.
+Show that the wave is perfectly reflected for all 0; > 6..
+
+2 Constructive Phase Matching
+
+The most simple dielectric waveguide is a planar slab with thickness d and refractive index
+
+n, located in a homogeneous background medium with refractive index nz (nz < nj). In the
+
+case of TIR, the slab can be used to guide waves without loss, with the additional condition
+
+that the waves interfere constructively. In other words, the wavefronts should be preserved
+
+as the waves travel inside the waveguide. The wavenumbers for the vacuum, medium nj,
+and medium ny are taken to be ko, k,, and ko, respectively.
+, er)
+
+| , 0 ae
+
+d / / ny
+
+ws /
+
+’ ng
+
+1
+
+WaPh
+
+1. Find the necessary condition for the constructive phase matching.
+
+2. The wave can only be guided without loss for certain values of 6. Show that in these
+cases, 0 must satisfy the equations:
+
+kidcos@ — 6 = mr; m =0,1,2,3,.... (1)
+Verify that the equations above can also be written as:
+
+Vato = 0 In — i 2)
+
+u tanu =v or —u cotu=v, (3)
+
+with u = "4cos and v = 4\/k? sin? 6 — ke.
+
+3 Maxwell’s Equations
+
+The Maxwell wave equation for the electric field in a dielectric medium of relative permittivity
+
+eis
+(= + 2 + 5) E(r,t) = josey? 9 t) (4)
+1 na
+7 x
+dl“ a ~
+—,
+
+In the case of the slab waveguide shown in the figure above, ¢ = nj for 0 < z < d, and
+e =n for z <0 or z>d. Taking the system coordinates such that the wave travels in the
+xz-plane, the electric field can be generally written as
+
+E(r,t) = E(z, z,t) = E(z) expi(Bx — wt), (5)
+
+where £ is the effective propagation constant along the waveguide due to the translational
+symmetry of the structure in the x-direction. In the case of waveguiding the TE polarized
+wave (E(z) = E(z)¥), E(r,t) should be simple harmonic inside the slab and decay
+exponentially outside.
+
+1. What is the relation of 8 to k, and 0?
+
+2. From the boundary conditions at z = 0 and z = d, derive from the Maxwell equations
+the condition for waveguiding as found in Part 2.
+
+3. Sketch the functions in eqs. (1)-(2) in (u,v) coordinates. Determine the necessary
+condition for only one solution of @ to exist.
+
+Page 2
+WaPh
+
+4
+
+Mode Solutions
+
+The waveguide mode solutions are solutions of 6 where waveguiding occurs inside the slab.
+The solution for m = 0 (see Part 2) is commonly called the fundamental mode (the lowest
+mode or the first mode), the m = 1 mode is called as the second mode, and so on.
+
+1.
+
+Sketch the functions in eqs. (2)-(3) in (u,v) coordinates. Determine the necessary
+condition for only one mode solution to exist.
+
+Show that the maximum number of modes supported by the dielectric slab is
+
+M= et 13] (6)
+
+where the |] symbol denotes the ceiling function for which the expression inside is
+increased to the nearest integer.
+
+Verify that the number of mode solutions is incremented by one for every increase of
+
+frequency:
+TC
+
+Aw = —————— (7)
+
+2 2°
+dy/ni — n3
+
+. From eq.1, show that the group velocity (dw/d8) of each supported mode solution is
+
+dtan 6 + 2%
+~ nid 05 . (8)
+
+ccosé Ow
+
+Ug
+
+. Show that the maximum time disparity for different modes in the dielectric slab
+
+waveguide to travel a distance L is
+
+r= =(m—m). (9)
+
+For ny = 1.7, ng = 1.5, A = 800 nm (in vacuum), and d = 1 yum, find all the mode
+solutions for @ (with 6 > 6.). Plot the electric field E(z) for these solutions.
+
+Page 3

@@ -26,7 +26,7 @@ if (cur.length) batches.push(cur);
 const files = new Map(), manifest = { note: 'node tools/i18n/problem-tr/export.mjs', batches: [] }, seen = new Set();
 batches.forEach((b, i) => {
   const name = 'batch-' + String(i + 1).padStart(2, '0'), lines = [];
-  for (const it of b) for (const s of it.segs) { if (seen.has(s.k)) continue; seen.add(s.k); lines.push(JSON.stringify({ k: s.k, id: it.id, role: s.role, from: it.from, ...(it.orig ? { original: it.orig.url, original_lang: it.orig.lang } : {}), text: s.text })); }
+  for (const it of b) for (const s of it.segs) { if (seen.has(s.k)) continue; seen.add(s.k); lines.push(JSON.stringify({ k: s.k, id: it.id, role: s.role, from: it.from, ...(it.orig ? { original: it.orig.url, original_lang: it.orig.lang, ...(it.orig.text ? { original_text: it.orig.text } : {}) } : {}), text: s.text })); }
   const text = lines.join('\n') + '\n';
   files.set(name + '.jsonl', text);
   manifest.batches.push({ name, n: lines.length, ko: b.filter(x => x.from === 'ko').length, en: b.filter(x => x.from === 'en').length,

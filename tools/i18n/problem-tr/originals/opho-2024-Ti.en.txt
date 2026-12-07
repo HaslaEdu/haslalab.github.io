@@ -1,0 +1,306 @@
+2024 Online Physics Olympiad:
+Invitational Contest
+
+Theoretical Examination
+Sponsors
+This competition could not be possible without the help of our sponsors, who are all doing great things in
+physics, math, and education.
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+Instructions for Theoretical Exam
+The theoretical examination consists of 4 long answer questions over 2 full days from August 30, 12:00AM
+UTC to September 1, 12:00 AM UTC.
+• The team leader should submit their final solution document in this google form. We
+don’t anticipate a tie, but in the rare circumstance that there is one, the time you submit
+will be used to break it.
+• If you wish to request a clarification, please use this form. To see all clarifications, view this document.
+• Participants are given a Google Form where they are allowed to submit up 50 MB of data for each
+problem solution. It is recommended that participants write their solutions in LATEX. However,
+handwritten solutions (or a combination of both) are accepted too. If participants have more than one
+photo of a handwritten solution (jpg, png, etc), it is required to organize them in the correct order in
+a pdf before submitting. If you wish a premade LATEX template, we have made one for you here.
+• Since each question is a long answer response, participants will be judged on the quality of your work.
+To receive full points, participants need to show their work, including deriving equations. As a general
+rule of thumb, any common equations (such as the ones in the IPhO formula sheet) can be cited
+without proof.
+• Remember to state any approximations made and which system of equations were solved after every
+step. Explicitly showing every step of algebra is not necessary. Participants may leave all final answers
+in symbolic form (in terms of variables) unless otherwise specified. Be sure to state all assumptions.
+
+Problems
+• T1: Penned Particles
+• T2: Bouncy Bubble
+• T3: Stellar Shaping
+• T4: Hot Solids
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+List of Constants
+• Proton mass, mp = 1.67 · 10−27 kg
+• Neutron mass, mn = 1.67 · 10−27 kg
+
+• Permittivity of free space,
+ϵ0 = 8.85 · 10−12 C2 /(N · m2 )
+
+• Electron mass, me = 9.11 · 10−31 kg
+• Avogadro’s constant, N0 = 6.02 · 1023 mol−1
+• Universal gas constant, R = 8.31 J/(mol · K)
+
+• Coulomb’s law constant,
+k=
+
+1
+= 8.99 · 109 (N · m2 )/C2
+4πϵ0
+
+• Boltzmann’s constant, kB = 1.38 · 10−23 J/K
+• Electron charge magnitude, e = 1.60 · 10−19 C
+• 1 electron volt, 1 eV = 1.60 · 10−19 J
+• Speed of light, c = 3.00 · 108 m/s
+• Universal Gravitational constant,
+G = 6.67 · 10−11 (N · m2 )/kg2
+• Solar Mass
+M⊙ = 1.988 · 1030 kg
+
+• Permeability of free space,
+µ0 = 4π · 10−7 T · m/A
+
+• Magnetic constant,
+µ0
+= 1 · 10−7 (T · m)/A
+4π
+• 1 atmospheric pressure,
+1 atm = 1.01 · 105 N/m2 = 1.01 · 105 Pa
+
+• Acceleration due to gravity, g = 9.8 m/s2
+• 1 unified atomic mass unit,
+1 u = 1.66 · 10−27 kg = 931 MeV/c2
+• Planck’s constant,
+h = 6.63 · 10−34 J · s = 4.41 · 10−15 eV · s
+
+• Wien’s displacement constant, b = 2.9 ·
+10−3 m · K
+• Stefan-Boltzmann constant,
+σ = 5.67 · 10−8 W/m2 /K4
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+1 Penned Particles
+A Penning trap is a device used to store charged particles using static magnetic and electric fields. In this
+problem we will investigate the motion of an ion inside the trap.
+
+1.1
+(a) The trap is a cylinder, parallel to the z-axis, with the origin at the center. Inside, the electric potential
+2
+2
+is V = V0 z 2d−r2 , where d is the characteristic dimension of the trap. In order to generate the quadrupole
+field inside, there are two sets of electrodes: two endcaps and the ring electrode, which are held at potential
+difference V0 , and are solids of revolution. Refer to part (e) for a diagram. Let the minimum distance
+between endcaps be 2z0 , and the smallest inside diameter of the ring be 2r0 .
+• Take a cross section parallel to the z-axis through the origin. What are the equations of the cross
+section of the ring and endcap electrodes?
+• Express d in terms of r0 and z0 .
+(b) The magnetic field B = B0 ẑ is homogeneous inside the trap. Suppose we have a particle with charge q
+and mass m. Assume its speed is nonrelativistic, and neglect energy loss from radiation. Throughout the
+rest of the problem, assume q is positive.
+• The z-axis motion is simple harmonic. Find the angular frequency ωz .
+• Write the differential equation for the motion in the xy-plane.
+• Suppose ωz = 0. Solve the differential equation, and find the angular frequency of the motion ωc . This
+is the cyclotron frequency.
+Typically, ωc ≫ ωz . Assume this for the rest of the problem.
+(c) The motion of the electron in the xy-plane consists of two separate uniform circular motions overlaid on
+top of each other. One is the cyclotron motion and the other is the magnetron motion. Find expressions for
+the angular frequencies of the cyclotron motion and the magnetron motion, in terms of ωz and ωc .
+
+1.2
+(d) We will now consider the effects of radiation. Typically, the magnetron motion has a much lower frequency
+than the cyclotron motion, so the decay of the magnetron motion is negligible. The power radiated by an
+accelerating particle is:
+q 2 a2
+P =
+.
+6πε0 c3
+• The energy of the orbit decays as e−t/γc . Find γc .
+• Now consider the radiation damping of the axial motion. The energy of the oscillation decays as e−t/γz .
+Find γz .
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+(e) For an electron at typical ωc , γc is quite small, allowing for easy damping. However, γz is much larger,
+and for a proton, radiation damping is insignificant. In order to cool large particles, a circuit is used instead.
+We first consider axial damping.
+The oscillations of the ion induce image charges in the electrode, which can be interpreted as a current I.
+See the following circuit:
+
+You may ignore the quadrupole potential in this part.
+• There will be a potential difference of IR between the endcap and the ring (as well as the other endcap).
+This will produce an electric field Eẑ proportional to I inside the trap. Find E, up to a constant factor
+κ, which depends on the geometry of the electrodes. Hint: if the endcaps are infinite flat planes, κ is
+equal to 1.
+• Consider the power lost through the resistor. Use this to derive the force on the ion, f = −mζ ż. Write
+an expression for ζ.
+(f) To conclude, we will consider how to cool the magnetron motion (decrease its radius).
+• Find the total energy of the magnetron motion. Assume z = 0.
+The process works as follows. We shine photons of energy ℏ(ωz + ωm ), which interact with the ion. Let the
+quantum numbers of the z motion and the magnetron motion be k and l respectively. Then, the cooling
+transition is from (k, l) → (k + 1, l − 1), and the heating transition is from (k, l) → (k − 1, l + 1). Using
+quantum mechanics, we can derive that these happen at rates proportional to (k +1)l and k(l +1) respectively.
+The magnetron motion will be cooled until l = k, at which point it will be in equilibrium, and there is no
+long term change in temperature.
+• We will now derive the equilibrium energy of the magnetron motion. Assume that at equilibrium, the
+axial and magnetron motions are at temperatures Tz and Tm respectively. As we continue to shine
+photons, consider the change in entropy. Use this to derive Tm in terms of ωm , ωz , and Tz .
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+2 Bouncy Bubble
+In this problem, we will investigate the interaction between fast oscillations and gradual changes in a physical
+system.
+
+2.1
+A large volume of incompressible, non-viscous liquid with density ρ is kept at temperature Tc and pressure
+Pc . A spherical bubble consisting of N particles of ideal gas with temperature T0 > Tc is introduced into the
+liquid. Neglect surface tension and any heat transfer between the liquid and the gas.
+(a) Find the equilibrium radius R0 of the bubble.
+The bubble’s radius is perturbed slightly from equilibrium and its oscillations are observed; the gas remains
+near thermal equilibrium at all times. Assume that the motion of the liquid is laminar and radial, and that
+the density of the gas is negligible compared to ρ. You may express future answers in terms of R0 .
+(b) Find the frequency ω of the bubble’s small oscillations.
+
+2.2
+Now, assume that the interface between the gas and the liquid has thermal conductance per unit area κ.
+Then, because of heat loss, the bubble will shrink over time, approaching a final radius Rf (which you may
+use in future answers). The shrinkage is slow enough that the kinetic energy of the liquid can be neglected.
+(c) If the bubble starts at radius R0 , find the approximate time τ until it shrinks to radius (R0 + Rf )/2.
+Express your answer to the lowest order in the quantity α = R0 /Rf − 1.
+(d) Next, the bubble starts off oscillating around R0 with amplitude R0 δ0 , where δ0 ≪ 1; assume that the
+oscillations are much faster than the shrinkage. Find the time-averaged final radius Rf′ of the bubble, to the
+lowest order in δ0 . Qualitatively explain the reason for any difference between Rf′ and Rf .
+(e) Given the situation in part (d), find the approximate time τ ′ until the bubble’s time-averaged radius
+shrinks to (R0 + Rf′ )/2, to the lowest orders in α′ = R0 /Rf′ − 1 and δ0 .
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+3 Stellar Shaping
+In this problem, we investigate the formation of stellar systems.
+
+3.1
+Consider a cloud of dust of radius R of mass M with particles of mass m, all held at a constant temperature
+T . Assume that kT ≫ GM m/R; i.e. the particles are far enough apart such that gravitational interactions
+are nearly negligible.
+(a) What is the expected value and variance of the angular momentum of one particle in the x̂ direction?
+(b) What is variance in the total angular momentum of the cloud, L2 ?
+
+3.2
+Suppose some density fluctuations occur, which leads this cloud of gas into gravitational collapse. Now, we
+must take gravitational interaction into account; assume that the cloud remains at thermal equilibrium and
+that the total energy of the cloud remains constant–the work done by the exterior gas is small.
+(c) Assume that the cloud remains spherically symmetric. Find the approximate distribution of densities
+ρ(r). You can use the new equilibrium temperature in your expression, which will be calculated in part (f).
+The model you find should work under the limit
+r2 ≫ kb T /Gm.
+(d) What is the new radius of the cloud, R′ ?
+(e) Find the angular velocity ω of thep
+cloud, assuming that the cloud rotates uniformly. Take the total
+angular momentum of the cloud to be ⟨L2 ⟩ ẑ, which you found in part (b).
+(f) What is the new temperature of the cloud, T ′ ?
+
+3.3
+The nebula is not at its most stable state because of the high angular velocity. Suppose that the part of the
+cloud that reaches beyond a critical density limit ρc collapses and begins forming a star.
+(g) Find the initial radius of collapse, Rc , and the mass of the star Ms . Assume the radius of the star is a lot
+smaller than Rc .
+For the last two parts, we will assume that the gravitational potential is quadratic, U = 12 k(x2 + y 2 + z 2 ),
+and the angular velocity of the particles is ω. Leave answers in terms of the variables given in this part.
+(h) Suppose all the leftover material, some N particles at temperature T ′ , begins to settle into a gas. What
+is the expected value for r2 , the distance of these particles to the axis of rotation, once they reach their most
+stable state?
+(i) What is the approximate variance in the orbital inclination for this leftover material–that eventually
+begins to form asteroids and planets? (to first order in ω 2 )
+
+August 30 - September 1
+
+Online Physics Olympiad 2024 - Invitational Round
+
+4 Hot Solids
+In this problem, we investigate a one-dimensional model of atoms in a solid. Assume the atoms are point
+masses of mass m connected by springs with spring constant κ and rest length a, and the total rest length of
+the chain is L.
+
+4.1
+First, assume that the mass is spread continuously throughout the chain (in other words, a is very small).
+Here, longitudinal waves have the same speed for all values of the angular frequency ω and wavenumber k.
+(a) Find this speed of sound in the solid, v, up to a dimensionless constant.
+Now, we get rid of this assumption and solve fully.
+(b) Find a dispersion relation (a relationship between ω and k) for the chain of atoms if a is not required to
+be small. Use this result to find the dimensionless constant from part (a).
+
+4.2
+We can use the above results to find the heat capacity of the chain. To do so, treat each possible frequency
+ω as its own quantum harmonic oscillator (QHO) with a particle of mass m moving in a potential defined by
+V (x) = 12 mω 2 x2 . Each of these harmonic oscillators is at thermal equilibrium, and the total energy of the
+chain is the sum of the contributions from each frequency. You may find the following integrals useful:
+Z ∞
+0
+
+x
+π2
+dx
+=
+,
+ex − 1
+6
+
+Z ∞
+0
+
+x3
+π4
+dx
+=
+ex − 1
+15
+
+(c) First, derive the energy levels of a quantum harmonic oscillator by using the WKB approximation:
+I
+p(x) dx = 2πℏ(n + 1/2)
+(1)
+Here, p(x) is the momentum of the particle as a function of position and the integral is across one classical
+period.
+(d) Using the model from part (a), derive the total energy and heat capacity as a function of the temperature
+T . (Your result only needs to hold for βℏωavg ≫ 1, with β = 1/kB T .) Assume that the atoms at either end
+of the chain must remain fixed in place.
+(e) Using the dispersion relation from part (b), find the energy and heat capacity to the next order in T .
+(f) Above we assumed βℏωavg ≫ 1. Why do our results fail for high T ?
+
+4.3
+When the mass-energy of a particle is small compared to its energy level, relativistic corrections are required.
+The relativistic energy levels of a particle in a harmonic oscillator potential are given by:
+s
+
+!
+2ℏω
+1
+En = mc2 −1 + 1 +
+n+
+(2)
+mc2
+2
+(g) Use the given energy levels to find the total energy and heat capacity of the chain where each particle
+is moving relativistically; you may assume that the dispersion relation is linear as in part (d). Give your
+answer to the lowest order in ℏω/mc2 .
+
+

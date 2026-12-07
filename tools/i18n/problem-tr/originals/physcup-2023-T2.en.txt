@@ -1,0 +1,61 @@
+Physics Cup 2023 — Problem 2: Phase transitions in a wire
+Source: https://physicscup.ee/?page_id=3795
+
+By Jaan Kalda (TalTech).
+A thin long wire is made of a material that undergoes a phase transition so that its resistivity takes one of
+the two values, ρ1 if its temperature is smaller than Tc , and ρ2 = 2ρ1 if the temperature is larger than
+​
+
+​
+
+​
+
+​
+
+Tc .
+​
+
+Assume the following:
+(a) the heat flux per unit length of the wire to the ambient medium is W = α(T − T0 ), where α is a
+​
+
+constant, T denotes the temperature of the wire, and T0 is the ambient temperature (T0 < Tc );
+​
+
+​
+
+​
+
+(b) the wire is so thin that the thermal flux along the wire can be almost everywhere neglected, and the
+characteristic thermalization time is much shorter than the time during which the voltage is changed;
+(c) while the coefficient α and cross-sectional area A are almost constant along the wire, due to
+imperfections, there are tiny variations;
+(d) the length of the wire L ≫
+
+A.
+​
+
+The voltage V applied to the ends of the wire is increased very slowly, at a constant rate (i.e. linearly in
+time), from zero until the whole wire has undergone a phase transition, and then reduced back to zero, at
+the same constant rate. Sketch how the total power P dissipated in the wire depends on time t.
+Your sketch should show power and voltage values at any point where either P or its time derivative is
+discontinuous, expressed in terms of P0 = αL(Tc − T0 ) and V0 = L αρ1 (Tc − T0 )/A. The
+solution is considered to be correct only if all these points have correct values, and all segments of the
+graph are qualitatively correct (e.g. a convex curve should not be drawn as a straight line).
+​
+
+​
+
+​
+
+​
+
+​
+
+​
+
+​
+
+​
+
+

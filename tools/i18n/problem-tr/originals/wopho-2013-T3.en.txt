@@ -1,0 +1,81 @@
+Particles in the magnetosphere
+Deadline: April 3rd, 2013
+Earth is a very interesting magnetic system. Earth is frequently approximated as a huge magnetic dipole and therefore its magnetic field is not uniform. Due to this non-uniformity there are
+some zones in the magnetosphere in which charged particles get trapped. These zones are known
+as Van Allen belts and particles inside them have three main movements: gyration around each
+magnetic field line (Gyro motion), movement along the field line (Bounce motion), and rotation of
+lines around the magnetic axis of the Earth (ignored in this question).
+
+Due to the first two movements, particles travel along a helical path around the field lines. A
+key parameter to define such movement is the pitch angle α, which is the ratio of the perpendicular
+and the parallel velocity components to the field line :
+tan α =
+
+1
+
+v⊥
+vk
+
+(1)
+
+Path around field lines
+
+The modulus of Earths magnetic dipole moment is ME = 8.05 × 1022 A m2 . Earths magnetic field
+can be expressed in spherical coordinates as a function of the latitude λ and the distance r to the
+center of the planet:
+~ = µ0 ME (−2 sin λ~ur + cos λ~uλ )
+B
+(2)
+4π r3
+where ur and uλ are unitary vectors pointing radial and polar directions respectively, with azimuthal
+symmetry. However, for our purposes it will be useful to express the field modulus value along one
+
+Page 1 of 2
+
+Particles in the magnetosphere
+of the field lines. These lines follow the equation r = rEq cos2 λ where rEq is the distance from
+the line to the center of the Earth at Equator. Moreover, the distance rEq can also be expressed
+r
+as a function of the parameter L = REq
+. With this notation, we can identify a field line with the
+E
+parameter L.
+(a) Determine the modulus of the magnetic field B along a field line as a function of the variables
+λ and L. The magnetic field in the surface of the Earth at the Equator is BE . (1.5 points)
+(b) Calculate the gyrofrequency ωg and the gyroradius rg of the path of the protons around a field
+line as a function of α, λ, L, and its kinetic energy W .
+(2.0 points)
+
+2
+
+Mirror points
+
+When a proton rotates around a field line it generates a magnetic moment which remains constant
+along its path. When the proton reaches some latitude λm the parallel velocity becomes zero and
+the particle starts its path backwards. This latitude is known as the mirror point.
+(a) Determine the magnetic moment µ created by a proton when it rotates around a magnetic
+field line as a function of L, W and the pitch angle of a particle at Equator αEq . (0.8 point)
+(b) Determine the relation between the mirror point latitude λm and αEq . Compute its value
+numerically when αEq = 30◦ .
+(2.0 points)
+
+3
+
+Particle collision
+
+If the mirror point lies not far from the surface of the Earth the proton collides with the particles
+of the atmosphere. This distance is small compared with Earth radius (RE = 6400 km), so we will
+assume that the particles will collide when the mirror point is in the surface of the Earth.
+(a) Determine the minimum equatorial pitch angle αl , below which a proton would collide with
+the surface of the Earth as a function of L.
+(1.2 points)
+(b) Determine the time that it takes for a proton to complete a whole cycle of the bouncing
+movement between the mirror points, with αEq = 30◦ , W = 10.0 MeV and L = 5.0.
+(1.2 points)
+(c) Compute the length of the helical path of the proton in a whole cycle, taking into account the
+two movements we have considered in this problem.
+(0.8 point)
+
+Page 2 of 2
+
+

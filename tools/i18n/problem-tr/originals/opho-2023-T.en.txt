@@ -1,0 +1,556 @@
+2023 Online Physics Olympiad:
+Open Contest
+
+Sponsors
+This competition could not be possible without the help of our sponsors, who are all doing great things
+in physics, math, and education.
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+Instructions
+If you wish to request a clarification, please use this form. To see all clarifications, see this document.
+• Use g = 9.8 m/s2 in this contest, unless otherwise specified. See the constants sheet on the
+following page for other constants.
+• This test contains 35 short answer questions. Each problem will have three possible attempts.
+• The weight of each question depends on our scoring system found here. Put simply, the later
+questions are worth more, and the overall amount of points from a certain question decreases with
+the number of attempts that you take to solve a problem as well as the number of teams who solve
+it.
+• Any team member is able to submit an attempt. Choosing to split up the work or doing each
+problem together is up to you. Note that after you have submitted an attempt, your teammates
+must refresh their page before they are able to see it.
+• Answers should contain three significant figures, unless otherwise specified. All answers within the
+1% range will be accepted.
+• When submitting a response using scientific notation, please use exponential form. In other words,
+if your answer to a problem is A × 10B , please type AeB into the submission portal.
+• A standard scientific or graphing handheld calculator may be used. Technology and computer
+algebra systems like Wolfram Alpha or the one in the TI nSpire will not be needed or allowed.
+Attempts to use these tools will be classified as cheating.
+• You are allowed to use Wikipedia or books in this exam. Asking for help on online forums or your
+teachers will be considered cheating and may result in a possible ban from future competitions.
+• Top scorers from this contest will qualify to compete in the Online Physics Olympiad Invitational
+Contest, which is an olympiad-style exam. More information will be provided to invitational qualifiers after the end of the Open Contest.
+• In general, answer in base SI units (meter, second, kilogram, watt, etc.) unless otherwise specified.
+Please input all angles in degrees unless otherwise specified.
+• If the question asks to give your answer as a percent and your answer comes out to be “x%”, please
+input the value x into the submission form.
+• Do not put units in your answer on the submission portal! If your answer is “x meters”, input only
+the value x into the submission portal.
+• Do not communicate information to anyone else apart from your team-members before
+July 25, 2023.
+
+Page 1
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+List of Constants
+• Proton mass, mp = 1.67 · 10−27 kg
+• Neutron mass, mn = 1.67 · 10−27 kg
+
+• Permittivity of free space,
+ϵ0 = 8.85 · 10−12 C2 /(N · m2 )
+
+• Electron mass, me = 9.11 · 10−31 kg
+• Avogadro’s constant, N0 = 6.02 · 1023 mol−1
+• Universal gas constant, R = 8.31 J/(mol · K)
+• Boltzmann’s constant, kB = 1.38 · 10−23 J/K
+• Electron charge magnitude, e = 1.60 · 10−19 C
+• 1 electron volt, 1 eV = 1.60 · 10−19 J
+
+• Coulomb’s law constant,
+k=
+
+1
+= 8.99 · 109 (N · m2 )/C2
+4πϵ0
+
+• Permeability of free space,
+µ0 = 4π · 10−7 T · m/A
+
+• Speed of light, c = 3.00 · 108 m/s
+• Universal Gravitational constant,
+G = 6.67 · 10−11 (N · m2 )/kg2
+• Solar Mass
+M⊙ = 1.988 · 1030 kg
+• Acceleration due to gravity, g = 9.8 m/s2
+• 1 unified atomic mass unit,
+1 u = 1.66 · 10−27 kg = 931 MeV/c2
+• Planck’s constant,
+h = 6.63 · 10−34 J · s = 4.41 · 10−15 eV · s
+
+• Magnetic constant,
+µ0
+= 1 · 10−7 (T · m)/A
+4π
+• 1 atmospheric pressure,
+1 atm = 1.01 · 105 N/m2 = 1.01 · 105 Pa
+• Wien’s displacement constant, b = 2.9 ·
+10−3 m · K
+• Stefan-Boltzmann constant,
+σ = 5.67 · 10−8 W/m2 /K4
+
+Page 2
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+Problems
+1. Coin Flip 1 The coin flip has long been recognized as a simple and unbiased method to randomly
+determine the outcome of an event. In the case of an ideal coin, it is well-established that each flip has
+an equal 50% chance of landing as either heads or tails.
+However, coin flips are not entirely random. They appear random to us because we lack sufficient information about the coin’s initial conditions. If we possessed this information, we would always be able to
+predict the outcome without needing to flip the coin. For an intriguing discussion on why this observation
+is significant, watch this video by Vsauce.
+Now, consider a scenario where a coin with uniform density and negligible width is tossed directly upward
+from a height of h = 0.75 m above the ground. The coin starts with its heads facing upward and is given
+an initial vertical velocity of vy = 49 m/s and a positive angular velocity of ω = π rad/s. What face does
+the coin display upon hitting the ground? Submit 0 for heads and 1 for tails. You only have one
+attempt for this problem. Assume the floor is padded and it absorbs all of the coin’s energy upon contact.
+The radius of the coin is negligible.
+2. Coin Flip 2 A coin of uniform mass density with a radius of r = 1 cm is initially at rest and is
+released from a slight tilt of θ = 8◦ onto a horizontal surface with an infinite coefficient of static friction.
+The coin has a thicker rim, allowing it to drop and rotate on one point. With every collision, the coin
+switches pivot points on the rim, and energy is dissipated through heat so that k = 0.9 of the coin’s prior
+total energy is conserved. How long will it take for the coin to come to a complete stop?
+
+θ
+A cross-sectional view of the coin before release. The rim can be seen on the edges of the coin.
+3. Highway Suppose all cars on a (single-lane) highway are identical. Their length is l = 4m, their
+wheels have coefficients of friction µ = 0.7, and they all travel at speed v0 . Find the v0 which maximizes
+the flow rate of cars (i.e. how many cars travel across an imaginary line per minute). Assume that they
+need to be able to stop in time if the car in front instantaneously stops. Disregard reaction time.
+4. Spinning Around Here is a Physoly round button badge, in which the logo is printed on the flat
+and rigid surface of this badge. Toss it in the air and track the motions of three points (indicated by cyan
+circles in the figure) separated a straight-line distance of L = 5 mm apart. At a particular moment, we
+find that these all have the same speed V = 4 cm/s but are heading to different directions which form an
+angle of θ = 30◦ between each pair. Determine the then angular velocity of the badge (in rad/s).
+
+Page 3
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+5. Born To Try In a resource-limited ecological system, a population of organisms cannot keep growing forever (such as lab bacteria growing inside culture tube). The effective growth rate g (including
+contributions from births and deaths) depends on the instantaneous abundance of resource R(t), which
+in this problem we will consider the simple case of linear-dependency:
+d
+N = g(R)N = αRN ,
+dt
+where N (t) is the population size at time t. The resources is consumed at a constant rate β by each
+organism:
+d
+R = −βN .
+dt
+Initially, the total amount of resources is R0 and the population size is N0 . Given that α = 10−9 resourceunit−1 s−1 , β = 1 resource-unit/s, R0 = 106 resource-units and N0 = 1 cell, find the total time it takes
+from the beginning to when all resources are depleted (in hours).
+6. Lightbulb [This problem is removed from the test.]
+7. Hyperdrive In hyperdrive, Spaceship-0 is relativistically moving at the velocity 13 c with respect to
+reference frame R1 , as measured by Spaceship-1. Spaceship-1 is moving at 21 c with respect to reference
+frame R2 , as measured by Spaceship-2. Spaceship-k is moving at speed vk = k+1
+k+3 c with respect to reference
+frame Rk+1 . The speed of Spaceship-0 with respect to reference frame R20 can be expressed as a decimal
+fraction of the speed of light which has only x number of 9s following the decimal point (i.e., in the form
+of 0. 99
+. . . 9} c). Find the value of x.
+| {z
+x times
+
+8. Asteroid The path of an asteroid that comes close to the Earth can be modeled as follows: neglect
+gravitational effects due to other bodies, and assume the asteroid comes in from far away with some speed
+v and lever arm distance r to Earth’s center. On January 26, 2023, a small asteroid called 2023 BU came
+to a close distance of 3541 km to Earth’s surface with a speed of 9300 m/s. Although BU had a very
+small mass estimated to be about 300,000 kg, if it was much more massive, it could have hit the Earth.
+How massive would BU have had to have been to make contact with the Earth? Express your answer in
+scientific notation with 3 significant digits. Use 6357 km as the radius of the Earth. The parameters that
+remain constant when the asteroid mass changes are v and r, where v is the speed at infinity and r is the
+impact parameter.
+9. Spaceship IK Pegasi and Betelgeuse are two star systems that can undergo a supernova. Betelgeuse
+is 548 light-years away from Earth and IK Pegasi is 154 light-years away from Earth. Assume that the
+two star systems are 500 light-years away from each other.
+Page 4
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+Astronomers on Earth observe that the two star systems undergo a supernova explosion 300 years apart. A
+spaceship, the OPhO Galaxia Explorer which left Earth in an unknown direction before the first supernova
+observes both explosions occur simultaneously. Assume that this spaceship travels in a straight line at
+a constant speed v. How far are the two star systems according to the OPhO Galaxia Explorer at the
+moment of the simultaneous supernovae? Answer in light-years.
+Note: Like standard relativity problems, we are assuming intelligent observers that know the finite speed
+of light and correct for it.
+10. Drag 1 A ball of mass 1 kg is thrown vertically upwards and it faces a quadratic drag with a
+terminal velocity of 20 m/s. It reaches a maximum height of 30 m and falls back to the ground. Calculate
+the energy dissipated until the point of impact (in J).
+11. Drag 2 In general, we can describe the quadratic drag on an object by the following force law:
+1
+FD = CD ρAv 2
+2
+where A is the cross-sectional area of the object exposed to the airflow, v is the speed of the object in a
+fluid, and CD is the drag coefficient, a dimensionless quantity that varies based on shape.
+Another useful quantity to know is the Reynold’s number, a dimensionless quantity that helps predict
+fluid flow patterns. It is given by the formula:
+Re =
+
+ρvL
+µ
+
+where ρ is the density of the surrounding fluid, µ is the dynamic viscosity of the fluid, and L is a reference
+length parameter that varies based on each object. For a smooth 1 sphere traveling in a fluid, its diameter
+serves as the reference length parameter.
+
+A logarithmic graph of CD vs Re of a sphere from the NASA Glenn Research Center.
+The relationship between the drag coefficient and the Reynold’s number holds significant importance. Due
+to the complexity of fluid dynamics, empirical data is commonly used, as depicted in the figure provided
+above. Notably, the figure indicates a significant decrease in the drag coefficient around Re ≈ 4 × 105 .
+This phenomenon, known as the drag crisis, occurs when a sphere transitions from laminar to turbulent
+flow, resulting in a broad wake and high drag. The table in the link below presents a range of Cd versus
+Re values of a smooth sphere.
+1
+
+meaning a smooth surface.
+
+Page 5
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+Desmos table: https://www.desmos.com/calculator/wnpkg5wnt0
+Let’s consider a smooth ball with a radius of 0.2 m and a mass of 0.1 kg dropped in air with a constant
+density of ρ = 1.255 kg/m3 . It is found that at velocity 5 m/s, the Reynold’s number of the ball is
+3.41 · 105 . If the ball is dropped from rest, it approaches a stable terminal velocity v1 . If the ball is thrown
+downwards with enough velocity, it will experience turbulence, and approach a stable terminal velocity
+v2 . Find ∆v = v2 − v1 . Ignore any terminal velocities found for Reynold numbers less than an order of
+magnitude 10−1 .
+Note: This problem is highly idealized as it assumes the atmosphere has air of constant density and
+temperature. In reality, this is not true!
+The following information applies for the next two problems. Pictured is a wheel from a 4wheeled car of weight 1200kg. The absolute pressure inside the tire is 3.0 × 105 Pa. Atmospheric pressure
+is 1.0 × 105 Pa. Assume the rubber has negligible "stiffness" (i.e. a negligibly low Sheer modulus compared
+to its Young’s modulus).
+
+20 cm
+20 cm
+12. Hysteresis 1 The rubber on the bottom of the wheel is completely unstretched. The rubber has
+a thickness of 7 mm. Based on this information, find the Young’s Modulus of the rubber. Is this answer
+reasonable?
+13. Hysteresis 2 The rubber experiences a phenomena known as hysteresis – it takes more force to
+stretch the rubber than allow it to return to equilibrium. Specifically, assume that the Young’s Modulus
+when the rubber is stretched is the answer to 12, and is 1/2 of that when the rubber returns to equilibrium.
+Compute the power the car’s engines has to deliver to overcome the hysteresis losses, if the car moves at
+20 m/s. Remember that there are 4 tires!
+14. Marbles Two identical spherical marbles of radius 3 cm are placed in a spherical bowl of radius
+10 cm. The coefficient of static friction between the two surfaces of the marble is 0.31 and the coefficient
+of static friction between the surfaces of the marbles and the bowl is 0.13. Find the maximum elevation
+from the bottom of the bowl that the center of one of the marbles can achieve in equilibrium. The bowl
+is fixed in place and will neither rotate nor translate. Equilibrium refers to stable equilibrium.
+15. Fringe effect approximation Two parallel square plates of side length 1 m are placed a
+distance 30 cm apart whose centers are at (−15 cm, 0, 0) and (15 cm, 0, 0) have uniform charge densities
+−10−6 C/m2 and 10−6 C/m2 respectively. Find the magnitude of the component of the electric field
+perpendicular to axis passing through the centers of the two plates at (10 cm, 1 mm, 0).
+16. Sliding Along A hollow sphere of mass M and radius R is placed under a plank of mass 3M and
+length 2R. The plank is hinged to the floor, and it initially makes an angle θ = π3 rad to the horizontal.
+Page 6
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+M, R
+θ
+
+A not-to-scale picture of the sphere-plank setup.
+Under the weight of the plank, the sphere starts rolling without slipping across the floor. What is the
+sphere’s initial translational acceleration? Assume the plank is frictionless.
+The following information applies for the next two problems. A space elevator consists of a
+heavy counterweight placed near geostationary orbit, a thread that connects it to the ground (assume
+this is massless), and elevators that run on the threads (also massless). The mass of the counterweight is
+107 kg. Mass is continuously delivered to the counterweight at a rate of 0.001 kg/s. The elevators move
+upwards at a rate of 20 m/s. Assume there are many elevators, so their discreteness can be neglected.
+The elevators are massless. The counterweight orbits the Earth.
+17. Space Elevator 1 Find the minimum possible displacement radially of the counterweight. Specify
+the sign.
+18. Space Elevator 2 Assuming a radial displacement that is 10 times what you found in the previous
+part, find the displacement tangentially of the counterweight. Does it lag or lead Earth’s motion?
+19. Laser Power Consider a spherical shell of thickness δ = 0.5cm and radius R = 5cm made of
+an Ohmic material with resistivity ρ = 10−7 Ωm. A spherical laser source with a tuned frequency of
+f0 = 3 × 1012 Hz and intensity I0 = 105 W/m2 is placed at the center of the shell and is turned on.
+Working in the limit fc0 ≪ δ ≪ R, approximate the initial average power dissipated by the shell. Neglect
+inductance.
+20. Twinkle Twinkle. A stable star of radius R has a mass density profile ρ(r) = α(1 − r/R). Here,
+“stable” means that the star doesn’t collapse under its own gravity. If the internal pressure at the core
+is provided solely by the radiation of photons, calculate the temperature at the core. Assume the star is
+a perfect black body and treat photons as a classical ideal gas. Use R = 7 × 105 km and α = 3 g/cm3 .
+Round your answer to the nearest kilokelvin. We treat photons as a classical gas here to neglect any
+relativistic effects.
+21. My Heart Will Go On On a flat playground, choose a Cartesian Oxy coordinate system (in
+unit of meters). A child running at a constant velocity V = 1m/s around a heart-shaped path satisfies
+the following order-6 algebraic equation:
+x2 + y 2 − L2
+
+3
+
+− Lx2 y 3 = 0 , L = 10 .
+
+When the child is at the position (x, y) = (L, 0), what is the magnitude of their acceleration?
+
+Page 7
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+22. Tricycle A boy is riding a tricycle across along a sidewalk that is parallel to the x-axis. This
+tricycle contains three identical wheels with radius 0.5 m. The front wheel is free to rotate while the last
+two wheels are parallel to each other and to the main body of the tricycle. See the diagram.
+
+1m
+
+1m
+
+⊕
+
+The front wheel is rotating at a constant angular speed of ω = 3 rad/s. The child is controlling the tricycle
+such that the front wheel is making an angle of θ(t) = 0.15 sin((0.1 rad/s)t) with the main body of the
+tricycle. Determine the maximum lateral acceleration in m/s2 . Assume a massless frame. The marked
+plus sign implies CoM. The degree is in radians.
+23. Sonic Fryer In this problem, we consider a simple model for a thermoacoustic device. The device
+uses heavily amplified sound to provide work for a pump that can then extract heat. Sound waves form
+standing waves in a tube of radius 0.25 mm that is closed on both sides, and a two-plate stack is inserted
+in the tube. A temperature gradient forms between the plates of the stack, and the parcel of gas trapped
+between the plates oscillates sinusoidally between a maximum pressure of 1.03 MPa and a minimum of
+0.97 MPa. The gas is argon, with density 1.78 kg/m3 and adiabatic constant 5/3. The speed of sound is
+323 m/s. The heat pump itself operates as follows:
+The parcel of gas starts at minimum pressure. The stack plates adiabatically compress the parcel of gas
+to its maximum pressure, heating the gas to a temperature higher than that of the hotter stack plate.
+Then, the gas is allowed to isobarically cool to the temperature of the hotter stack plate. Next, the plates
+adiabatically expand the gas back to its minimum pressure, cooling it to a temperature lower than that
+of the colder plate. Finally, the gas is allowed to isobarically heat up to the temperature of the colder
+stack plate.
+Page 8
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+Find the power at which the thermoacoustic heat pump emits heat.
+The following information applies for the next two problems. For your mass spectroscopy practical you are using an apparatus consisting of a solenoid enclosed by a uniformly charged hollow cylinder of
+charge density σ = 50 µC/m2 and radius r0 = 7 cm. There exists an infinitesimal slit of insular material
+between the cylinder and solenoid to stop any charge transfer. Also, assume that there is no interaction
+between the solenoid and the cylinder, and that the magnetic field produced by the solenoid can be easily
+controlled to a value of B0 .
+An electron is released from rest at a distance of R = 10 cm from the axis. Assume that it is small enough
+to pass through the cylinder in both directions without exchanging charge. It is observed that the electron
+reaches a distance R at different points from the axis 7 times before returning to the original position.
+24. Isotope Separator 1 Calculate B0 under the assumption that the path of the electron does not
+self-intersect with itself.
+25. Isotope Separator 2 Calculate the time it took for the particle to return to original position.
+Answer in milliseconds.
+Hint: You may find interest in the Gaussian error function:
+Z z
+2
+2
+erf(z) = √
+e−t dt.
+π 0
+Specific values of the error function can be calculated on desmos.
+26. Somos El Barco For any circuit network made of batteries and resistors, if we know the voltages
+of all the batteries and the resistance values of all the resistors, we can calculate all the electrical currents.
+However, if we know the voltages of all the batteries and all the currents, it is still not enough to uniquely
+determine the resistance values of all the resistors. Consider a sail-shape circuit network, in which we
+connect points H and N with a EHN = 10V battery, points A and M with a EAM = 20V battery. The
+electrical currents in this network have directions and magnitudes (in mA) as shown the figure. The
+possible resistance values of resistors Rα , Rβ , Rγ is not a single point (corresponds to an unique solution)
+but a confined region in the three-dimensional (Rα , Rβ , Rγ )-space. Determine the volume of this region
+(in Ω3 ).
+
+The title of this problem means “we are the boat”.
+Page 9
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+27. The Final Countdown A model of cancer tumor dynamics under a low-dose chemotherapy
+consists of three non-negative variables (P, Q, R), in which P represents the cancer tumor size, Q represents the (normalized) carrying capability of the tumor vasculature network, and R represents the local
+(normalized) activity of the immunology system:
+d
+Q
+P = ξP ln − θP R − φ1 P C ,
+dt
+P
+
+
+d
+Q = bP − µ + dP 2/3 Q − φ2 QC ,
+dt
+
+d
+R = α P − βP 2 R + γ − δR + φ3 RC .
+dt
+Here, C is the local concentration of chemotherapeutic agent at the tumor site, which we can assume to
+follow by a simple pharmacokinetics model:
+1
+d
+C =− C +U ,
+dt
+τ
+where U is the rate of chemotherapy drug administrated to the patient body. Let us assume an unchanging
+rate U , and treat it as another parameter of the model. All other unmentioned symbols are positive
+constant parameters, which values can be measured and should depends on the particular kinds of cancers
+and treatments. In total, there are 14 parameters – such a high-degree of complexity is very common in
+biophysical models. For each set of parameters, there can be many possible stationary states, which can
+be associated with various levels of malignancy. What is the maximum number of stationary non-zero
+tumor sizes (including both stable and unstable ones) for a set of parameters in this model? For this
+problem, you can only submit your answer once.
+
+Page 10
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+28. Magnetic Carts Two carts, each with a mass of 300 g, are fixed to move on a horizontal track.
+As shown in the figure, the first cart has a strong, tiny permanent magnet of dipole moment 0.5 A · m2
+attached to it, which is aligned along the axis of the track pointing toward the other cart. On the second
+cart, a copper tube of radius 7 mm, thickness 0.5 mm, resistivity 1.73 · 10−8 Ω, and length 30 cm is
+attached. The masses of the magnet and coil are negligible compared to the mass of the carts. At the
+moment its magnet enters through the right end of the copper tube, the velocity of the first cart is 0.3 m/s
+and the distance between the two ends of each cart is 50 cm, find the minimum distance achieved between
+the two ends of the carts in centimeters. While on the track, the carts experience an effective coefficient
+of static friction (i.e., what it would be as if they did not have wheels) of 0.01. Neglect the self-inductance
+of the copper tube.
+
+A picture of the two cart setup. The black rectangle represents the magnet while the gold rectangle
+represents the copper tube.
+Hint 1: The magnetic field due to a dipole of moment µ
+⃗ , at a position ⃗r away from the dipole
+can be written as
+⃗) − µ
+⃗)
+⃗ = µ0 (3r̂(⃗r · µ
+B
+r̂
+3
+4π
+r
+where r̂ is the unit vector in the direction of ⃗r.
+Hint 2: The following mathematical identity may be useful:
+Z ∞
+u2 du
+5π
+=
+.
+2
+5
+128
+−∞ (1 + u )
+29. De-Terraforming In the far future, the Earth received an enormous amount of charge as a result
+of Mad Scientist ecilA’s nefarious experiments. Specifically, the total charge on Earth is Q = 1.0 × 1011 C.
+(compare this with the current 5 × 105 C).
+Estimate the maximum height of a "mountain" on Earth that has a circular base with diameter w = 1.0
+km, if it has the shape of a spherical sector. You may assume that hmax ≪ w. The tensile strength of
+rock is 10 MPa.
+30. All Around The World The logo of OPhO describes two objects travelling around their
+center-of-mass, following the same oval-shape trajectory. For simplicity, we assume these objects are
+point-like, have identical mass, and interacts via an interacting potential U (d) depends on the distance d
+between them. Choose the polar coordinates (r, θ) as shown in the figure, where the origin is located at
+the center of the logo, then the shared trajectory obeys the equation:
+r(θ) =
+
+L
+[1 − ϵ cos (2θ)]−(1+γ) ,
+2
+
+in which we consider ϵ = 0.12 and γ = 0.05. Here the smallest and largest separation between the objects
+are dmin and dmax . Since the interacting potential U (d) is defined up to a constant, let us pick U (L) = 0.
+Find the ratio U (dmin )/U (dmax ).
+
+Page 11
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+31. Electrostatic Pendulum 1 Follin is investigating the electrostatic pendulum. His apparatus
+consists of an insulating Styrofoam ball with a mass of 14 mg and radius r = 0.5 cm suspended on a
+uniform electrically-insulating string of length 1 m and mass per unit length density of 1.1 · 10−5 kg/m
+between two large metal plates separated by a distance 17 cm with a voltage drop of 10kV between them,
+such that when the ball is in equilibrium, its center of mass is exactly equidistant to the two plates.
+Neglect the possibility of electrical discharge throughout the next two problems.
+Follin then gives the ball a charge 0.15 nC. Assuming that the charge is distributed evenly across the
+surface of the ball, find the subsequent horizontal deflection of the pendulum bob’s center of mass from
+its hanging point at equilibrium.
+32. Electrostatic Pendulum 2 Hoping to get a larger deflection, Follin replaces the insulating
+Styrofoam ball with a conducting pith ball of mass 250 mg and 2 cm and daisy chains 4 additional 10 kV
+High Voltage Power Supplies to increase the voltage drop across the plates to 50 kV. Leaving the plate
+separation and the string unchanged, he repeats the same experiment as before, but forgets to measure
+the charge on the ball. Nonetheless, once the ball reaches equilibrium, he measures the deflection from
+the hanging point to be 5.6 cm. Find the charge on the ball.
+The following information applies for the next two problems. Consider a uniform isosceles triangle
+prism ABC, with the apex angle θ = 110◦ at vertex A. One of the sides, AC, is coated with silver, allowing
+it to function as a mirror. When a monochrome light-ray of wavelength λ approaches side AB at an angle
+of incidence α, it first refracts, then reaches side AC, reflects, and continues to base BC. After another
+refraction, the ray eventually exits the prism at the angle of emergence which is also equal to the angle of
+incidence.
+
+33. Man In The Mirror 1 What is the relative refractive index of the prism for that particular
+wavelength λ with respect to the outside environment, given that α = 70◦ .
+34. Man In The Mirror 2 Consider keeping the incident ray fixed while changing the monochrome
+color to a different wavelength λ′ , so that by rotating the prism around an axis of rotation O it can follows
+Page 12
+
+June 10 - 12, 2023
+
+Online Physics Olympiad 2023 - Open Round
+
+the above description (approaches side AB at an angle of incidence α′ , refracts, then reaches side AC,
+reflects, and continues to base BC, then another refraction, the ray eventually exits the prism at the angle
+of emergence which is also equal to the angle of incidence). We observe then the emergent ray remains
+unchanged for any value of λ′ . Find the maximum possible length-ratio between the distance from the
+axis to the one of the vertices max(OA, OB, OC) and the base BC.
+35. Funiculì, Funiculà Field-drive is a locomotion mechanism that is analogous to general relativistic warp-drive. In this mechanism, an active particle continuously climbs up the field-gradient generated
+by its own influence on the environment so that the particle can bootstrap itself into a constant non-zero
+velocity motion. Consider a field-drive in one-dimensional (the Ox axis) environment, where the position
+of the particle at time t is given by X(t) and its instantaneous velocity follows from:
+d
+∂
+,
+X(t) = κ R(x, t)
+dt
+∂x
+x=X(t)
+in which κ is called the guiding coefficient and R(x, t) is the field-value in this space. Note that, the
+operation ...|x=X(t) means you have to calculate the part in ... first, then replace x with X(t). For a
+biological example, the active particle can be a cell, the field can be the nutrient concentration, and the
+strategy of climbing up the gradient can be chemotaxis. The cell consumes the nutrient and also responses
+to the local nutrient concentration, biasing its movement toward the direction where the concentration
+increases the most. If the nutrient is not diffusive and always recovers locally (e.g. a surface secretion) to
+the value which we defined to be 0, then its dynamics can usually be approximated by:
+(
+)
+∂
+1
+[x − X(t)]2
+R(x, t) = − R(x, t) − γ exp −
+,
+∂t
+τ
+2λ2
+where τ is the timescale of recovery, γ is the consumption, and λ is the characteristic radius of influence.
+Before we inoculate the cell into the environment, R = 0 everywhere at any time. What is the smallest
+guiding coefficient κ (in µm2 /s) for field-drive to emerge, if the parameters are τ = 50s, γ = 1s−1 , and
+λ = 10µm.
+
+The title of this problem means “funicular up, funicular down”.
+
+Page 13
+
+

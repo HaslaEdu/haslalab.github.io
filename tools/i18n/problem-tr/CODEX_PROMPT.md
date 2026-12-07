@@ -27,6 +27,10 @@ Languages: `ko` Korean, `en` English, `es` Spanish, `fr` French, `de` German, `p
 
 Lines with an `original` field are competition problems (OPhO, EuPhO, Physics Cup, WoPhO, BAUPC, Eötvös). Their `text`
 is HaslaLab's Korean transcription of the paper at `original` (language `original_lang`), one paragraph per line.
+`original_text` is the paper's text, already extracted into this repository: read that file. You do not need the
+internet. It was taken from the PDF with pdftotext, and with OCR for scanned papers, so its formulas are broken and its
+line breaks are the page's. Use it for the wording only; the math comes from `text`. Open `original` only when a
+paragraph cannot be found in the text file.
 
 - **Target `en` and `original_lang` is `en`:** open the original PDF and write the paper's own English wording for that
   paragraph. Do not translate the Korean back. Keep the math spans of `text` unchanged (the import checks them), even

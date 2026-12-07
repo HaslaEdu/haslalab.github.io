@@ -1,0 +1,389 @@
+2021 Online Physics Olympiad:
+Invitational Contest
+
+v1.1 Theoretical Exam
+Sponsors
+This competition could not be possible without the help of our sponsors, who are all doing great things in
+physics, math, and education.
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+Instructions for Theoretical Exam
+The theoretical examination consists of 4 long answer questions and 100 points over 2 full days from August
+13, 0:01 am GMT.
+• The team leader should submit their final solution document in this google form. We don’t anticipate
+a tie, but in the rare circumstance that there is one, the time you submit will be used to break it.
+• If you wish to request a clarification, please use this form. To see all clarifications, view this document.
+• Each question in this examination are equally worth 25 points. Be sure to spend your time wisely.
+• Participants are given a google form where they are allowed to submit up-to 1 gigabyte of data for their
+solutions. It is recommended that participants write their solutions in LATEX. However, handwritten
+solutions (or a combination of both) are accepted too. If participants have more than one photo of
+a handwritten solution (jpg, png, etc), it is required to organize them in the correct order in a pdf
+before submitting. If you wish a premade LATEX template, we have made one for you here.
+• Since each question is a long answer response, participants will be judged on the quality of your work.
+To receive full points, participants need to show their work, including deriving equations. As a general
+rule of thumb, any common equations (such as the ones in the IPhO formula sheet) can be cited
+without proof.
+• Remember to state any approximations made and which system of equations were solved after every
+step. Explicitly showing every step of algebra is not necessary. Participants may leave all final answers
+in symbolic form (in terms of variables) unless otherwise specified. Be sure to state all assumptions.
+
+Problems
+• T1: Levitation
+• T2: Thomas Precession
+• T3: Moving Media
+• T4: Missing Energy
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+List of Constants
+Proton mass
+Neutron mass
+Electron mass
+Avogadro’s constant
+Universal gas constant
+Boltzmann’s constant
+Electron charge magnitude
+1 electron volt
+Speed of light
+Universal Gravitational constant
+Acceleration due to gravity
+1 unified atomic mass unit
+Planck’s constant
+Permittivity of free space
+Coulomb’s law constant
+Permeability of free space
+Stefan-Boltzmann constant
+
+mp = 1.67 · 10−27 kg
+mn = 1.67 · 10−27 kg
+me = 9.11 · 10−31 kg
+N0 = 6.02 · 1023 mol−1
+R = 8.31 J/(mol · K)
+kB = 1.38 · 10−23 J/K
+e = 1.60 · 10−19
+1 eV = 1.60 · 10−19 J
+c = 3.00 · 108 m/s
+G = 6.67 · 10−11 (N · m2 )/kg2
+g = 9.81 m/s2
+1 u = 1.66 · 10−27 kg = 931 MeV/c2
+h = 6.63 · 10−34 J · s = 4.41 · 10−15 eV · s
+0 = 8.85 · 10−12 C2 /(N · m2 )
+1
+= 8.99 · 109 (N · m2 )/C2
+k = 4π
+0
+µ0 = 4π · 10−7 T · m/A
+σ = 5.67 · 10−8 W/m2 /K4
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+T1: Levitation
+Levitation is a widely researched area in physics with wide applications in real life. Commercial high speed
+trains use magnetic levitation to transport passengers and the very physics of aerodynamics helps planes fly
+in the sky. Although the many uses of levitation physics apply on macroscopic dimensions, this problem will
+also analyze the various applications of levitation on the microscopic scale.
+
+Optical Tweezers
+An optical tweezer (OT) is a device which uses tightly focused laser beams to trap an object in all three
+spacial dimensions (x − y − z). Consider using an OT to trap a dielectric polystyrene nanosphere with mass
+m, radius R, and relative dielectric constant εr . A laser beam is directed to the vertical z-direction (the
+laser beam is similar to a monochromatic light wave propagating a sparse medium.) The laser beam has
+a wavelength λ. The time averaged intensity in the z-direction due to light can be considered to follow a
+Gaussian distribution function:
+
+
+
+
+W0 2
+−2ρ2
+I(ρ, z) = I0
+exp
+W (z)
+W (z)2
+where ρ is the distance from the center of the beam and W0 is known as the waist size, or theqmeasure of
+the beam size at the point of its focus. Here the waist length, in general, follows W (z) = W0
+
+2
+1 + z 2 /zR
+
+where zR = πW02 /λ denotes the Rayleigh length.
+
+W0
+
+Figure 1: A nanosphere placed off center in a Gaussian beam.
+
+Figure 2: A graphic of the intensity
+distribution in a Gaussian
+beam.
+
+The OT traps particles via three different forces: scattering forces created by the change in momentum of
+light scattered or absorbed by a particle; gradient forces due to the polarization of the particle created
+by the strong electric fields of the laser beam; and, radiation forces produced by an accelerating charge.
+The total power radiated by an oscillating electric dipole with dipole moment p0 at frequency ω will be
+µ0 p20 ω 4
+PR = 12πc
+, where c is the speed of light.
+1. (6 pts.) In the Rayleigh spectrum, the nanosphere’s size is such that λ  R. Find the oscillation
+frequency Ω and equilibrium position of the nanosphere when slightly displaced a distance d  W0 in
+the x-direction. Neglect the scattering forces in this part.
+In the Mie spectrum, the particle size is no longer negligible such as in part A, and follows R & λ1 . As
+a result, a non-homogenous electric field is incident upon the sphere and scattering forces are no longer
+neglectable. Parts B and C will investigate the nanosphere in the Mie spectrum.
+
+1
+
+The order of magnitude of R is greater than λ.
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+2. (5 pts.) Determine the scattering force and torque on the nanosphere as a function of a distance
+x  W0 from its origin. We can consider x ∼ R. Assume that 100% of light is transmitted for
+simplicity.2 The index of refraction of the nanosphere is n while the index of refraction of the medium
+is m. You may express your answer as an integral if needed.
+3. (2 pts.) In a simplified model, the torque acting on the nanosphere can be represented as τ = κω
+where κ is a numerical constant and ω is the angular velocity of the nanosphere. At t = 0, the
+nanosphere is stationary with an angular velocity ω0 and the OT is turned on. After a time T , the OT
+is turned off with the nanosphere left floating in the medium again. Determine the angular velocity of
+the nanosphere after a time t passes where t is the time of the entire process. It can be expressed as a
+piecewise function.
+
+Acoustic Levitation
+Objects can also be trapped via sound waves. Consider the simplest way to model sound waves; that is, in
+one dimension. A cylindrical tube of length L0 with ambient temperature and pressure T0 and P0 is fixed
+with a piston at one end3 of cross-sectional area S that moves periodically as x(t) = A cos(2πf t) where
+A  L0 is the amplitude of the piston and f is the frequency of the process. The tube contains n monatomic
+particles of mass m per unit volume. As the piston moves back and forth, the air in the tube compresses or
+expands (rarefies) in the tube as a sound wave. The molecules within the tube move back or forth parallel
+to their equilibrium position as the air travels within the piston. Neglect any viscous or turbulent friction
+within the pipe.
+4. (6 pts.) What is the average power required to move the piston? Consider the limits of f  cs /A
+and f  cs /A where cs is the speed of the sound wave.
+In sound waves, the density perturbations are very small, so it can be assumed that ∆ρ  ρ0 4 . where ρ0 is
+the original density of the pipe. Furthermore, the wavelength of the sound waves are much larger than the
+mean free path of the gas molecules. The sound wave created by the oscillating piston moves at a speed cs
+and dissipates the power given by the piston.
+5. (4 pts.) As a result of compression, the air within the sound wave has a larger temperature ∆T  T0 .
+Find the change in temperature ∆T . If you were unable to solve problem 4, express the average power
+to move the piston as P .
+√
+6. (2 pts.) Consider a small cylindrical object of radius R < S and width h  R in the pipe where
+variations of pressure on the cylinder’s surface are negligible. Determine the force F acting on the
+cylinder when the sound wave passes through it. If the pipe is placed on a vertical plane where gravity
+is present, qualitatively describe what location(s) the cylinder would levitate.
+
+L0
+Figure 3: A visualization of how acoustic waves within the pipe are created via the oscillation of the piston.
+
+2
+
+In reality, some light will be reflected due to Fresnel’s equations.
+In some models, the piston can represent the moving cone of a loud speaker.
+4
+You cannot use ∆ρ as a variable in this problem, but you can use ρ0 .
+3
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+T2: Thomas Precession
+Sucessive Transformations
+In this section, we examine what happens when two successive Lorentz transformations are applied in
+non-parallel directions.
+1. (6 pts.) Consider the three reference frames S1 , S2 , and S3 . Events as seen from frame Si will be
+labeled with the space-time coordinates (xi , yi , zi , ti ), for i = 1, 2, 3. All three frames coincide at
+(0, 0, 0, 0). Suppose frame S2 travels with velocity βc in the x1 -direction of frame S1 and frame S3
+travels with velocity βx0 cî2 + βy0 cĵ2 with respect to frame S2 .
+Perform two successive Lorentz transformations: one expressing the S3 coordinates in terms of the S2
+coordinates and another expressing the S2 coordinates in terms of the S1 coordinates. Then, as the
+final answer, express the S3 coordinates in terms of the S1 coordinates.
+Assume that β 0 = (βx02 + βy02 )1/2  β and work to first order.
+2. (5 pts.) Now, find the velocity of S3 in S1 with the appropriate velocity addition. Perform a single
+Lorentz transformation to express the S3 coordinates in terms of the S1 coordinates. Once again, work
+to first order. The answer will not be the same as part 1.
+3. (3 pts.) Show that your answer in Problem 1 differs from your answer in Problem 2 by a spatial rotation.
+In other words, two successive Lorentz transformations in non-parallel directions cannot be combined
+as one Lorentz transformation. Rather, they are the combination of one Lorentz transformation and
+one spatial rotation. Determine the magnitude and direction of this spatial rotation in the current
+setup.
+Then argue and explain why the answer in Problem 1 and not Problem 2 is the correct transformation.
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+Precession Frequency
+In this section, we examine the precession of the electron’s spin magnetic moment within the hydrogen atom.
+Electrons possess an attribute known as spin. One can imagine the electron as being a small, spherical
+charged particle that is spinning on some axis. Although this mental picture is not physically correct, it
+is enough for us. From this mental picture, we can gather that the electron will possess a dipole moment
+and angular momentum intrinsic to itself and not induced by any orbital motion. Respectively, these are
+known as the spin magnetic moment and the spin angular momentum that behave, in our model, just as
+their classical counterparts do. These two vector quantities, µ and L respectively, are related by
+µ≃−
+
+e
+L,
+me
+
+which is determined by experiment.
+In this section, we will use the Bohr model of the hydrogen atom, where the electron circles the proton at
+some radius r, pulled in by the Coulomb force.
+4. (3 pts.) In the laboratory frame, the electron orbits the proton with some velocity v in the x-y plane.
+Now switch to the instantaneous rest frame of the electron, where the proton moves with speed v
+relative to the stationary electron. The moving proton will then induce some magnetic field at the
+electron’s location.
+Suppose the spin angular momentum of the electron points in some direction other than the direction
+of the magnetic field. Because the electron also possesses a spin magnetic moment, it will precess as a
+result of the torque done on it. Find the angular frequency of the precession of the electron’s spin in
+terms of r and whatever fundamental constants.
+Ignore any relativistic effects.
+5. (6 pts.) This problem will use the answer from Part 1. Once again, assume that the electron is
+orbiting in the x-y plane.
+Consider the instantaneous rest frame of the electron at some time t, S2 . Also consider the instantaneous
+rest frame of the electron at some time t + dt, S3 . Relative to the laboratory frame, S1 , S2 will have
+velocity v. S3 will have a velocity dv relative to S2 , but v and dv won’t be parallel.
+The result from Part 1 tells us that S3 will experience an infinitesimal rotation in this time dt with
+respect to the laboratory frame. Since the electron is continuously accelerating, its rest frame, S3 ,
+must then rotate continuously relative to the lab frame. Assume that the spin of the electron always
+points in the same direction in its rest frame. If the spin is not pointing in the z direction, find the
+angular frequency of the spin’s precession in terms of r and whatever fundamental constants. Ignore
+the effects of the previous problem.
+Note: although relativistic effects cannot be ignored, you can assume that the electron’s velocity v is
+not comparable to the speed of light in the calculation.
+6. (2 pts.) Combine your answers from parts 4 and 5 and find the relativistically correct angular
+frequency of the precession of the electron’s spin.
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+T3: Moving Media
+Interesting phenomena can arise in situations where there are 2 media that are moving with respect to each
+other. In particular, objects can move at much faster speeds than the relative speeds of the media, without
+using any energy. In this problem, we explore two such examples of this effect.
+
+Moving Cylinders
+Suppose we have three cylinders, two small cylinders and a large cylinder, of radii r and R. The frictionless
+pivots (centers) of the cylinders are attached to a massless triangular frame, such that the large cylinder is
+in contact with the two small cylinders but the two small cylinders are not touching each other. The small
+cylinders each have a thin groove along their circumferences (which does not affect the moment of inertia
+significantly), so that the large cylinder makes contact with the small cylinder at a point with radial distance
+αr from the center of the small cylinder. The axes of all cylinders are perpendicular to the plane of the
+triangular frame. The system is placed on a level ground and a long flat horizontal board is put on top of
+the large cylinder, with the two small cylinders touching the ground (making contact at their outer edge
+with radial distance r, not αr). Assume that the friction due to contact between all surfaces is large enough
+to prevent any slipping.
+1. (4 pts.) The board is moved with speed v in a direction perpendicular to the axes of the cylinders.
+Find the speed of the cylinder system.
+2. (5 pts.) The mass of the small and large cylinders are m and M , respectively. The mass of the board
+is m0 . If at a moment in time the board is pushed with speed v and acceleration a, find the power P
+required to push the board. Assume the cylinders have uniform mass distribution.
+v
+M
+
+αr
+
+Figure 4: A visual of the three cylinder setup.
+
+Windsurfing
+In windsurfing, it is possible to sail faster than the wind without using any energy. Suppose we have a
+sailboat moving on a large, motionless body of water. The air of density ρ is moving at a speed v uniformly
+in one direction. If the sailboat is pointed in a certain direction and moves in that direction with velocity
+u, the drag force from the water F satisfies F · u = −γu2 , where γ can be assumed to be a constant drag
+coefficient.
+3. (10 pts.) If the wind is moving in the x̂ direction, what is the maximum possible sustainable
+x-component of velocity for the sailboat? Assume that the sailboat can neither generate nor store
+energy in its interaction with the air. Also, the effective cross-sectional area of the sail is A (this is
+the component of cross-sectional area that is perpendicular to the wind in the reference frame of the
+sailboat).
+4. (3 pts.) What is the power dissipated due to the interaction with the water?
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+5. (3 pts.) It seems that the law of conservation of energy is being violated, as the speed of the sailboat
+isn’t changing despite heat generation in the water. Explain why energy is still conserved.
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+T4: Missing Energy
+Part A
+1. (3 pts.) Consider a simple circuit with two parallel-plate capacitors of capacitance C1 and C2
+connected to each other using purely conducting wires and a switch. One of the capacitors is initially
+charged to a voltage V0 , while the other one is completely uncharged. The circuit is kept in a square
+shaped figure of side length ` throughout the problem, while the diameter of the conducting wires is D.
+Find the initial total energy of the circuit when the switch is open, given by E0 , and a sufficiently long
+time after the switch is closed, given by E∞ . Calculate the remaining energy E∆ = E0 − E∞ . What is
+E∆ for the case C2 → ∞?
+
+C1
+
+C2
+
+Figure 5: The two parallel plate capacitor-switch circuit.
+It seems odd for there to be a difference in energy as the circuit is a closed system. Three young scientists
+Fermi, Jackson, and Feynman have created different theories to find and verify the correct source of this
+missing energy.
+Thermal Losses: Fermi
+To investigate the cause of this missing energy, Fermi assumes that there must be an ohmic resistive load r
+and a self-inductance L in the circuit responsible for E∆ .
+2. (3 pts.) Find the current in the circuit I(t) as a function of time and E∆ for the circuit.
+3. (1 pt.) For small values of r, find the oscillation frequency Ω of I(t).
+4. (1 pt.) For L = 0, can Fermi’s reasoning be correct for any value of r? If yes, what is this value of r?
+Dipole Radiation Losses: Jackson
+Jackson believes that the missing energy is dissipated in the form of dipole radiation losses due to the charges
+accelerating. He assumes that the electric dipole moment of the system remains constant during the process,
+but the magnetic moment is allowed to vary. Thus, he seeks to determine the maximal possible radiation
+losses. For this he uses Larmor’s formula, which states that for small velocities relative to the speed of light
+c, total power radiated which the radiation power is defined as:
+Pr =
+
+m̈2
+4π0 c3
+
+where m is the magnetic moment of the circuit as a function of time. Ignore all relativistic effects and the
+possible charge accumulation in the wires compared to that on the capacitor plates. Moreover, note that he
+does not assume any resistance or self-inductance in the circuit in his model.
+5. (4 pts.) Find the total energy dissipation Er due to this radiation.
+6. (1 pt.) For what value of time interval ∆τ taken by the charges to move from one capacitor to another,
+can Jackson’s theory be reasoned true?
+
+August 13-14
+
+Online Physics Olympiad 2021 - Invitational Round
+
+Kinetic Energy: Feynman
+Feynman has the following hypothesis:
+The missing energy goes into the kinetic energy of the charge carriers going from C1 to C2 .
+Assume that the mean free path of collisions of the carriers is λ > 2`.
+7. (4 pts.) Find the total kinetic energy ∆K gained by the carriers during a total charge
+transfer from C1 to C2 .
+8. (1 pt.) Could this be a valid hypothesis to explain the cause of the missing energy? When
+the charges get completely deposited on the plates of C2 , what happens to this kinetic
+energy?
+
+Part B
+Instead of charging one capacitor using the other, we take an ideal parallel-plate capacitor such that the
+surface charge density ±σ on its plates is uniform throughout both plates, and that the charges are ‘fixed’ to
+the surface as the plate expands. The dimensions of the plates are a, b and the plate separation distance is d.
+The plate is now stretched quasi-statically by a factor of κ in one of the dimensions such that the dimensions
+of the capacitor plates are now κa, b but the plate separation remains d.
+1. (6 pts.) Calculate the work dW done during stretching the plates of this capacitor. Also write a
+simplified form of this expression for d  κa, b.
+2. (1 pt.) In this case, there are no resistive loads, and since the process of plate expansion is quasi-static,
+there is no gain in kinetic energy of the charge carriers. Where does the energy disappear in this case?
+
+

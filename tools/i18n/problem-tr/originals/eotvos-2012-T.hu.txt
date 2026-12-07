@@ -1,0 +1,676 @@
+Beszámoló a 2012. évi Eötvös-versenyr®l
+
+Radnai Gyula
+
+2012. október 12-én délután 3 órai kezdettel került sor a háború utáni 64. Eötvös-versenyre. A versenyen részt
+vehetett bárki, aki 2012-ben fejezte be középiskolai tanulmányait, vagy ebben az évben is középiskolai tanuló volt.
+Az öt óra (300 per ) megoldási id® alatt mobiltelefon és laptop kivételével bármely magukkal hozott segédeszközt
+(könyvet, füzeteket, táblázatokat, zsebszámológépet) használhattak a versenyz®k.
+Budapesten 56, Pé sett 12, Debre enben 11, Veszprémben 8, Nagykanizsán 6, Miskol on, Szegeden és Szekszárdon 4-4, Egerben 3, Székesfehérváron 2, Ke skeméten 1 dolgozat született. Négy városban (Békés sabán, Gy®rben,
+Nyíregyházán és Szombathelyen) hiába várták a verseny rendez®i a diákokat, egyetlen versenyz® se jelent meg a verseny meghirdetett helyszínén. A vidéki városokban  tavalyhoz hasonlóan idén is  összesen kevesebb versenyz® volt,
+mint Budapesten.
+A 111 versenyz® közül 14-en voltak az ELTE, ugyan sak 14-en a BME els®éves hallgatói. Egyikük az Amerikai
+Egyesült Államokban érettségizett. Hét versenyz® járt Veszprémben a Pannon Egyetemre, Miskol on két, Pé sett egy
+versenyz® volt egyetemista. Sajnos sem debre eni, sem szegedi egyetemi hallgató nem volt a versenyz®k között.
+Középiskolai versenyz®k legtöbben ebben az évben is a F®városi Fazekas Mihály Gyakorlóiskolából jöttek. Közülük
+négyen voltak 12. osztályosok, heten 11.-esek, s®t volt négy 10. osztályos versenyz®, akik közül hárman is szépen
+szerepeltek.
+A feladatokat az Eötvös-versenybizottság t¶zte ki, és a versenyz®k dolgozatait is ugyanez a bizottság értékelte.
+Tagjai
+
+Honyek Gyula és Vigh Máté, elnöke Radnai Gyula volt. Károlyházy Frigyes, aki több mint fél évszázadon át
+
+volt tagja a versenybizottságnak, már nem tudott részt venni a munkában, 2012. július 2-án, 83 éves korában elhunyt.
+Ismertetjük a feladatokat és azok megoldását.
+1. feladat. Egy sík, érdes felület¶, a vízszinteshez képest α szögben döntött korong egyenletesen, Ω szögsebességgel
+forog. Egy b¶vész a forgó korong közepére egy R sugarú, tömör gumilabdát helyez, majd megfelel® irányban elgurítja.
+A közönség legnagyobb ámulatára a labda középpontja ezután egyenes vonalú, egyenletes mozgást végez, amit mindaddig
+folytat, amíg a labda a forgó korong peremére ér. (A labda mindvégig tisztán gördül, a korong szögsebessége nem
+változik.)
+
+1. ábra
+Adjunk zikai magyarázatot a fur sa jelenségre! Milyen irányban és milyen kezd®feltételekkel kell indítania a b¶vésznek a labdát, hogy a mutatvány sikerüljön?
+Vigh Máté )
+
+(
+
+Megoldás.
+
+Ismert mennyiségek:
+
+α a korong d®lésszöge;
+Ω a korong szögsebessége;
+R a labda sugara.
+
+Szükség lehet még a következ®kre:
+
+m a labda tömege;
+2
+Θ = mR2 a labda tehetetlenségi nyomatéka a középpontján átmen® tengelyre vonatkozólag;
+5
+S a labdára ható súrlódási er®;
+N a labdára ható nyomóer®;
+v0 a labda (tömeg)középpontjának kezd®sebessége;
+ω0 a labda kezdeti szögsebessége.
+A labda tömegközéppontja egyenes vonalú egyenletes mozgást végez, miközben a nyomóer®, a súrlódási er® és
+a nehézségi er® hat rá. Ezek ered®je tehát zérus kell legyen. Ez
+
+sak úgy lehet, ha a nyomóer® nagysága N = mg cos α
+
+és a súrlódási er® nagysága S = mg sin α. A súrlódási er®nek mer®legesnek kell lennie a sebességre, mert különben
+gyorsítaná vagy lassítaná azt. Ez pedig azt jelenti, hogy a labdának vízszintesen (felülr®l nézve balra) kell gurulnia,
+hiszen
+
+S a lejt® síkjában felfelé mutató vektor!
+
+A megoldás kul sa, hogy a labda forgását két, egymásra mer®leges tengely körüli forgás ered®jeként fogjuk fel.
+
+1. A korong síkjával párhuzamos, lejtés irányú tengely körül a labda egyenletesen forog:
+
+ω1 = ω0 =
+
+v0
+.
+R
+
+2. A korong síkjával párhuzamos, vízszintes tengely körül a labda gyorsulva forog:
+
+ω2 =
+
+rΩ
+,
+R
+
+ahol
+
+r = v0 t.
+
+A szöggyorsulás, mivel ω2 (t) lineáris függvénye az id®nek:
+
+β=
+
+v0 Ω
+ω2
+=
+.
+t
+R
+
+Erre a forgásra a dinamika alaptörvénye:
+
+X
+
+M = Θβ,
+
+SR =
+
+2
+v0 Ω
+mR2
+,
+5
+R
+
+R mg sin α =
+
+2
+v0 Ω
+mR2
+.
+5
+R
+
+Ebb®l kifejezhet® v0 és ω0 is:
+
+v0 =
+
+5 g sin α
+,
+2 Ω
+
+ω0 =
+
+5 g sin α
+v0
+=
+.
+R
+2 ΩR
+
+Megkaptuk a szükséges kezd®feltételeket. Érdekes, hogy sem v0 , sem ω0 nem függ a labda m tömegét®l, v0 pedig még
+a labda R sugarától sem!
+Megjegyzések. 1. Az a gondolat, hogy egy labda forgása két forgás ered®jeként fogható fel, már szerepelt egyszer az Eötvösversenyen. 1972-ben ez volt a 3. feladat:
+
+Felfújt, könny¶ m¶anyag labdát találomra megpörgetve sima vízfelületre ejtünk. Azt tapasztaljuk, hogy miel®tt megáll, rendszerint függ®leges tengely körül forog. Mi a jelenség magyarázata?
+A megoldás az, hogy a labda bármely tengely körüli forgása egy függ®leges és egy vízszintes tengely körüli forgás ered®jeként
+tárgyalható. A vízszintes tengely körüli forgást a súrlódás sokkal jobban fékezi, ezért marad meg végül mindig a függ®leges tengely
+körüli forgás.
+2. Az eredményhirdetéskor Vigh Máté levetítette azt a videót, amely több variá ióban mutatta be a feladatban leírt jelenséget.
+A bemutatást a közönség élénk gyelemmel kísérte.
+
+2. feladat. Egy 10 m hosszú és 2 m vastag, hengeres üvegrúd mindkét domború vége egy-egy félgömb. A rúd
+tengelye mentén, egyik végét®l mekkora távolságra helyezzünk el egy pontszer¶ fényforrást a leveg®ben, ha azt akarjuk,
+hogy a rúd másik végét®l a) ugyanakkora, b) kétszer akkora távolságra találkozzanak az onnan kilép®, a tengellyel kis
+szöget bezáró fénysugarak? Az üveg leveg®re vonatkoztatott törésmutatója 1,5.
+
+2. ábra
+(Radnai Gyula)
+Megoldás. a) Ha azt szeretnénk, hogy a rúd másik végét®l ugyanakkora távolságra találkozzanak az onnan kilép®
+
+fénysugarak, akkor egy nyilvánvaló megoldás erre az, hogy a rúd egyik küls® fókuszába helyezzük el a pontszer¶
+fényforrást. Az ebb®l kiinduló fénysugarak a rúd belsejében párhuzamosan haladnak, majd a másik végénél kilépve
+újra fókusztávolságnyira egyesülnek.
+Tovább egyszer¶síti a megoldást, ha gondolatban levágjuk a rúd végeit. Ezáltal két vékony len sét és közöttük egy
+
+3. ábra ).
+
+plánparalel réteget kapunk (
+
+3. ábra
+A vékony, síkdomború len se fókusztávolságára
+
+1
+= (n − 1)
+f
+Így
+
+f=
+
+
+
+1
+1
++
+R1
+R2
+
+
+
+,
+
+most
+
+R2 → ∞.
+
+R
+1 cm
+=
+= 2 cm.
+n−1
+1,5 − 1
+
+Van azonban egy másik lehetséges megoldás is! Ekkor a fénysugarak nem párhuzamosan haladnak a rúd belsejében,
+hanem a rúd közepén találkoznak, majd ebb®l a pontból kiindulva érik el a rúd másik végét. Ott kilépve éppen olyan
+messze találkoznak, mint amilyen távolságra voltak a rúd els® végét®l, amikor elindultak. Ez is egy szimmetrikus
+sugármenet, de most már nem segít a megoldásban az el®bbi felszeletelés.
+Vizsgáljuk meg általánosan az els® felület adta leképezést! Legyen a kiindulási T tárgypont a rúdvégt®l t távolságra,
+keletkezzék ennek K képe a rúd belsejében k távolságra a leképez® rúdvégt®l. További jelölések a
+
+4. ábrán láthatók.
+
+4. ábra
+Az ábráról leolvasható, hogy α = ε + γ , valamint γ = β + δ . Mindegyik szög külön-külön is ki si, ezért a Snellius
+Des artes-törvény felhasználásával
+
+n=
+
+α
+ε+γ
+sin α
+≈ =
+.
+sin β
+β
+γ−δ
+
+Ebb®l
+
+n(γ − δ) = ε + γ,
+nγ − γ = ε + nδ,
+(n − 1)
+1
+1 n
++ = (n − 1)
+t
+k
+R
+
+⇒
+
+h
+h
+h
+= +n ,
+R
+t
+k
+
+1
+1,5
+0,5
++
+=
+t
+5 cm
+1 cm
+
+A kétféle sugármenet tehát a következ®:
+
+5. ábra
+b) Tekintsük a 6. ábrát!
+
+⇒
+
+t = 5 cm.
+
+6. ábra
+Az el®z® gondolatmenethez hasonlóan most is meghatározhatnánk a kis szöget bezáró fénysugarakra érvényes leképezési törvényeket. Helykímélés éljából ezt itt nem tesszük meg, de bárki ellen®rizheti, hogy a két végnél a következ®ket
+kapjuk:
+
+n
+n−1
+1
++
+=
+,
+t1
+k1
+R
+
+illetve
+
+1
+n−1
+n
++
+=
+.
+t2
+k2
+R
+
+(Megjegyezni úgy lehet, hogy mindig azt a kép-, illetve tárgytávolságot kell osztani n-nel, amelyik az üvegben van.)
+A keresett t1 távolságot x-szel jelölve:
+
+0,5
+1 1,5
+=
++
+,
+x
+k1
+1 cm
+
+1
+0,5
+1,5
++
+=
+.
+10 cm − k1
+2x
+1 cm
+
+illetve
+
+Ebb®l x-re másodfokú egyenlet adódik, megoldása:
+
+x1 = 4 cm;
+
+x2 = 1,25 cm.
+
+Ellen®rzésképpen kiszámíthatjuk az új képpontok helyzetét. Eredményünket a
+
+7. ábra mutatja.
+
+7. ábra. x = 4 m esetén k1 = 6 m, t2 = 4 m, k2 = 8 m.
+x = 1,25
+
+m esetén k1 = −5
+
+m, t2 = 15
+
+m, k2 = 2,5
+
+m
+
+Megjegyzések. 1. További megoldásokat is kaphatnánk, ha nem sak a második rúdvégen átmen®, hanem az innen visszaver®d® fénysugarakat is vizsgálnánk. Ezek egy része az els® felületr®l is visszaver®dik, és újra a második felület felé halad.
+Itt egy részük kilép, másik részük visszaver®dik. Vagyis páros számú visszaver®dés után újabb és újabb, egyre halványabb
+képpontok keletkeznek a rúd másik végér®l történ® kilépés után a leveg®ben. Ennek vizsgálatát természetesen nem várta el
+a versenybizottság.
+2. Több versenyz® próbálkozott olyan megoldással, amikor az üveghenger oldala is részt vesz a leképezésben. Ez hibás
+gondolat, mivel a rúd tengelyén lév® pontból kiinduló és a tengellyel kis szöget bezáró fénysugarak az üvegben is a tengely
+közelében haladnak, nem érhetik el a henger oldalát.
+
+3. feladat. Két ugyanolyan méret¶, sak a menetszámukban különböz®, egyenletes teker selés¶, N1 és N2 (> N1 )
+menetes toroid teker s egymásba van f¶zve az ábra szerint. (A középkörök síkjai mer®legesek egymásra.)
+a) Melyik teker s kivezetései között indukálódik nagyobb feszültség, ha a másik teker sben adott eektív áramer®sség¶
+és frekven iájú váltakozó áram folyik?
+b) Az N1 menetes teker sre Ueff eektív érték¶, hálózati váltakozó feszültséget kap solunk, a másik (N2 menetes)
+teker s kivezetéseire pedig ideálisnak tekinthet® voltmér®t kötünk. Mekkora eektív feszültséget jelez a m¶szer? Legyen
+mondjuk N1 = 100, N2 = 900, Ueff = 230 V!
+
+8. ábra
+
+Vigh Máté )
+
+(
+
+Megoldás. Azt, hogy egy teker sben folyó áram változása mekkora feszültséget kelt egy másik teker sben, a két
+
+teker s közötti M köl sönös induk iós együttható felhasználásával adhatjuk meg:
+
+U2 = M
+
+∆I1
+.
+∆t
+
+Vákuumban lév® teker sek esetén  jó közelítéssel a légmagos teker sek is ilyennek tekinthet®k elektromos szempontból  a köl sönös induk iós együtthatónak a két teker sre vonatkozóan szimmetrikusnak kell lennie, vagyis fenn kell
+állnia a következ® összefüggésnek is:
+
+U1 = M
+
+∆I2
+.
+∆t
+
+Most már válaszolhatunk az a) kérdésre: Bármelyik teker sben folyik adott eektív áramer®sség¶ és frekven iájú
+váltakozó áram,
+
+a másik teker sben mindig ugyanakkora feszültség indukálódik!
+
+A b) kérdésre akkor tudunk válaszolni, ha meg tudjuk határozni a feladatban látható légmagos teker spár köl sönös
+induk iós együtthatóját. Ne felejtsük el: ennek (N1 , N2 )-ben szimmetrikus kifejezésnek kell lennie.
+A megoldáshoz azt kell észrevennünk, hogy a feladatban a voltmér® által jelzett U2 feszültség fellépése két okra
+vezethet® vissza.
+
+(I)
+I. Az (1) teker s uxusának változása hatással van a (2) teker sre, ebben U2 körfeszültséget indukál:
+(I)
+
+U2 =
+Az (1) teker sben létrejöv®
+
+∆(BA1 )
+∆Φ1
+=
+.
+∆t
+∆t
+
+B értékét a gerjesztési törvényb®l kaphatjuk meg, ha azt az (1) teker s középkörére
+
+alkalmazzuk, gyelembe véve, hogy az R1 sugarú körlapot N1 I1 áram metszi:
+
+B · 2πR1 = µ0 N1 I1 ,
+
+B = µ0
+
+ebb®l
+
+N1 I1
+.
+2πR1
+
+(I)
+Helyettesítsük be ezt U2 kifejezésébe:
+
+(I)
+
+U2 =
+Fontos összefüggéshez jutottunk, de itt a
+
+
+
+N1 I1
+∆ µ0 2πR
+A
+1
+1
+∆t
+
+= µ0
+
+N1 A1 ∆I1
+.
+2πR1 ∆t
+
+∆I1
+el®tt álló arányossági tényez® még
+∆t
+
+sak N1 -t®l függ, ezért biztosan
+
+nem lehet a keresett köl sönös induk iós együttható. Szükségünk van a már jelzett másik ok megvizsgálására is. Ez
+pedig a következ®:
+II. Az (1) teker s szórt mágneses terének változása hatással van a (2) teker sre, ebben
+
+(II)
+U2
+
+
+
+=
+
+X
+
+(II)
+Ui2
+
+i
+
+
+
+körfeszültséget indukál.
+
+(II)
+
+U2
+
+= N2
+
+∆(B n A2 )
+,
+∆t
+
+(II)
+(ahol B n a menetfelületre mer®leges B komponens nagyságának átlaga). Itt Ui2 -vel jelöltük a második teker s iedik menetében indukálódó feszültséget, amely lehet, hogy ki si a szórt mágneses tér gyengesége miatt, de összegezve
+az egész (2) teker sre, már nem hanyagolható el. Ez a szórt mágneses uxus a különböz® menetekre más és más lehet,
+egy menetre vonatkozó átlagértékét jelöltük B n A2 -vel.
+
+B n kiszámításához írjuk fel újra a gerjesztési törvényt, de most a (2) teker s középkörére:
+B n · 2πR2 = µ0 I1
+(mivel most az R2 sugarú körlapot egyetlen I1 áram metszi).
+A II. ok miatt indukálódó körfeszültség tehát
+
+(II)
+
+U2
+
+= N2
+
+
+
+I1
+A
+∆ µ0 2πR
+2
+2
+∆t
+
+= µ0
+
+Most már felírhatjuk a voltmér®re jutó teljes feszültséget:
+
+(I)
+
+(II)
+
+U2 = U2 + U2 .
+
+N2 A2 ∆I1
+.
+2πR2 ∆t
+
+Használjuk ki, hogy a két teker s
+
+sak menetszámában különbözik, vagyis A1 = A2 = A és R1 = R2 = R, ekkor
+
+U 2 = µ0
+
+(N1 + N2 )A ∆I1
+.
+2πR
+∆t
+
+Megkaptuk a keresett köl sönös induk iós együtthatót:
+
+M = µ0
+
+(N1 + N2 )A
+,
+2πR
+
+és ez már valóban szimmetrikus (N1 , N2 )-ben!
+Hogyan határozhatjuk meg U2 konkrét, numerikus értékét? Az ismert eektív érték¶ U1 feszültség és az (1) teker sben folyó áram változási sebessége között az induktivitás, az (1) teker s öninduk iós együtthatója teremt kap solatot:
+
+U1 = L 1
+
+N 2 A ∆I1
+∆I1
+= µ0 1
+.
+∆t
+2πR ∆t
+
+Az el®bb kaptuk:
+
+U2 = M
+
+∆I1
+(N1 + N2 ) A ∆I1
+= µ0
+.
+∆t
+2πR
+∆t
+
+Ezek szerint
+
+M
+N1 + N2
+100 + 900
+1
+U2
+=
+=
+=
+=
+,
+U1
+L1
+N12
+1002
+10
+U1
+230 V
+=
+= 23 V.
+10
+10
+
+U2 =
+
+Megjegyzések. 1. A megoldásban feltételeztük, hogy mindkét teker sen ugyanolyan irányú ( savarodású) a teker selés. Ha
+véletlenül nem ez a helyzet, akkor a voltmér® által mutatott érték
+
+U2 =
+
+N2 − N1
+800
+U1 =
+230 V = 18,4 V
+N12
+10 000
+
+lesz. Ennek felismerését  észrevételét  már nem várta el a versenybizottság.
+2. Az eredményhirdetéskor Vankó Péter, az 1976-os Eötvös-verseny gy®ztese, aki ma már a hazai zikai diákolimpiai
+
+sapat
+
+vezet®je, saját készítés¶ teker sekkel és nagyfrekven iás berendezéssel demonstrálta a feladatban leírt jelenséget. A kvantitatív
+kísérlet összeállításáért és bemutatásáért  melyben Vigh Máté segédkezett  külön köszönet illeti a BME do ensét.
+
+∗
+Az ünnepélyes eredményhirdetésre és díjkiosztásra 2012. november 16-án délután került sor az ELTE Konferen iatermében (ugyanott, ahol a budapesti versenyz®k a dolgozatokat írták októberben.)
+Mint az utóbbi években mindig, most is el®ször az 50, illetve 25 évvel ezel®tti Eötvös-verseny feladatainak bemutatására került sor. A régi nyertesek közül elég sokan eleget tudtak tenni a meghívásnak, és szívesen emlékeztek vissza
+az akkori versenyre. 50 évvel ezel®tt két osztálytárs,
+
+Nagy Dénes Lajos és Szegi András a budapesti II. Rákó zi Feren
+Máté Eörs, di séretet Góth László és Simonovits
+
+Gimnáziumból holtversenyben nyerték el az I. díjat, III. díjat a szegedi
+
+Miklós budapesti versenyz®k kaptak. Mind az öten eljöttek, és jó hangulatban idézték fel 1962-es emlékeiket.
+
+25 évvel ezel®tt a zs¶ri nem adott ki I. díjat, mivel nem volt olyan versenyz®, aki mindhárom feladatot hibátlanul
+oldotta volna meg. Ráadásul az érettségizett versenyz®k többsége el®felvettként 1 éves katonai kiképzésben kellett,
+hogy részt vegyen. Hódmez®vásárhelyr®l vagy Lentib®l a dolgozat megírására még
+
+sak elengedték ®ket, az eredmény-
+
+Gyuris Viktor, aki ma már az USA-ban él és dolgozik, hangulatos levélben
+számolt be a viszontagságos körülményekr®l. Levelét Honyek Gyula olvasta fel. A III. díjasok közül Cynolter Gábor,
+Fu skár Attila és Kiss Tamás jött el, a di séretet kapott versenyz®k közül Derényi Imre és Szokoly Gyula. k nem sak
+hirdetésre azonban már nem. A II. díjat nyert
+
+emlékeiket elevenítették fel, de élvezettel kap solódtak be a mostani Eötvös-verseny feladatainak diszkussziójába is.
+A versenybizottság elnöke ismertette a zs¶ri által elvárt megoldásokat, vezette a diszkussziót, majd a díjak és
+jutalmak átadására felkérte
+
+Kroó Norbertet, az Eötvös Loránd Fizikai Társulat elnökét és Kürti Jen®t, a Társulat
+
+f®titkárát.
+Els® díjat nem adott ki a versenybizottság, sajnos a harmadik feladatot senkinek sem sikerült jól megoldania.
+
+Második díjas lett Janzer Barnabás, a F®városi Fazekas Mihály Gyakorlóiskola 10. évf. tanulója, Horváth Gábor
+tanítványa, és Szabó Attila, a pé si Le®wey Klára Gimnázium 12. évf. tanulója, Simon Péter és Kotek László
+tanítványa. Pénzjutalmuk 2020 ezer forint.
+
+Harmadik díjat, s vele 15-15 ezer forint jutalmat hárman vehettek át: Cs®sz Gábor, a Ke skeméti Református
+Galambos Péter tanítványa; Juhász Péter, a Budapesti Piarista Gimnázium 11. évf.
+tanulója, Urbán János tanítványa; valamint La zkó Zoltán, az ELTE zika BS szakos hallgatója, aki a szegedi
+Ságvári Endre Gimnáziumban érettségizett mint Gy®ri István tanítványa.
+Gimnázium 12. évf. tanulója,
+
+di séretet: Béres Bertold, a BME zika BS szakos hallgatója, aki a budapesti Puskás Tivadar
+Beregszászi Zoltán és Alapiné E seri Éva tanítványa; Fehér Zsombor,
+a F®városi Fazekas Mihály Gyakorlóiskola 10. évf. tanulója, Horváth Gábor tanítványa; Homonnay Bálint, a F®városi
+Fazekas Mihály Gyakorlóiskola 11. évf. tanulója, Horváth Gábor tanítványa; Ková s Péter, BME zika BS szakos
+hallgatója, aki az ELTE Apá zai Csere János Gyakorló Gimnáziumában érettségizett mint Zsigri Feren tanítványa;
+Olosz Balázs, a PTE Babits Mihály Gyakorló Gimnáziumának 10. évf. tanulója, Kon z Károly tanítványa; Öreg
+Botond, a F®városi Fazekas Mihály Gyakorlóiskola 10. évf. tanulója, Horváth Gábor tanítványa, valamint Szigeti
+Bertalan György, a veszprémi Lovassy László Gimnázium 12. évf. tanulója, Varga Vin e tanítványa.
+Mind a díjazott, mind a di séretes versenyz®k 1-1 értékes könyvet is kaptak (Simonyi Károly: A zika kultúrtörténete; J. D. Ja kson: Klasszikus elektrodinamika; I. N. Bronstein: Matematikai kézikönyv ). Az Eötvös-versenyre immár
+Heten kaptak
+
+Távközlési Te hnikumban érettségizett mint
+
+évek óta eredményesen felkészít® tanárt, Horváth Gábort, a versenybizottság javaslatára Lán zos Kornél hat kötetben
+összegy¶jtött munkáival ajándékozta meg az Eötvös Loránd Fizikai Társulat.
+A díjazott és di séretet nyert diákok jelenlév® tanárai 1-1 m¶vészeti és 1-1 szakmai kiadványt választhattak a Vin ze
+Kiadó, a Nemzeti Tankönyvkiadó, a Typotex Kiadó, valamint a MATFUND Alapítvány által felajánlott könyvek közül.
+Befejezésül
+
+Kádár György és Kürti Jen®, a Társulat volt és jelenlegi f®titkára emlékezett meg néhány baráti szóval
+
+az elhunyt Károlyházy Frigyesr®l.
+Zárszavában az elnök röviden értékelte az idei Eötvös-versenyt, és köszönetet mondott a verseny lebonyolítását
+anyagilag támogató MOL-nak, az ajándékkönyveket felajánló kiadóknak, valamint a záró állófogadást biztosító RAMASOFT Zrt-nek. A nyertes diákokról készül®
+
+soportképre ebben az évben öt 50 évvel ezel®tti és öt 25 évvel ezel®tti
+
+nyertes is rákerült, h¶en kifejezve a zika szeretetének összetartó erejét.
+
+

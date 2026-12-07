@@ -1,0 +1,97 @@
+Problem 10 Tides
+
+Deadline July, 31 2012
+The Moon’s gravitational pull is commonly known to be among main reasons for cyclic
+sea level changes, or tides. In this problem, you are asked to determine a shape of the
+ocean water surface and a tide height. To estimate the influence of the Moon, it will suffice
+to consider the simplest model of an Earth-Moon system (part 1). A detailed and correct
+description is to be based on a more sophisticated model (part 2).
+The only objects considered in the problem are Earth and Moon. The influence of the
+Sun and the rest of planets in the solar system will be neglected (except for question 2.7
+where the Earth-Sun system is considered). Assume also that the Earth surface is completely
+covered by water and the ocean floor doesn’t prevent the water movement. You should solve
+the problem in terms of gravitational potential.
+Potential of the gravitational field is the ratio between the potential energy of a material
+point placed into the gravitational field and the mass of the point. It is analogous to the
+electric potential.
+The gravitational potential of the point mass m at a distance r from it is:
+ϕ = −G
+
+m
++ const
+r
+
+(1)
+
+where G = 6.67 × 10−11 Nm2 /s2 gravitational constant.
+The arbitrary constant is governed by conditions of the potential normalization. The
+value of the constant does not matter, so while solving the problem, one can drop all the
+constants from expressions for the gravitational potential.
+
+Figure 1: Earth and Moon
+
+Problem 10 Tides
+
+Page 1 of 3
+
+Problem 10 Tides
+
+Deadline July, 31 2012
+Earth–Moon system parameters:
+Earth Mass : ME = 6.0 × 1024 kg;
+Moon Mass : MM = 7.4 × 1022 kg;
+Earth Radius : RE = 6.4 × 106 m;
+Earth–Moon distance: REM = 3.8 × 108 m;
+Part 1. Simplest model
+
+In the simplest model, the revolution of Earth and Moon about the barycentre and their
+rotation around axes are neglected. Assume that Moon and Earth are fixed and the distance
+between their centers is REM (fig. 1).
+1.A. Write down the expressions for gravitational potentials ϕE (r) and ϕM (r, θ) of the field
+created by Earth and Moon respectively in a point A located close to the Earth surface
+at a distance r from its centre and at an angle θ to the Earth–Moon line (fig. 1).
+1.B. Using the approximation (1 + x)α ≈ 1 + αx, write down the expression for the resultant
+potential: ϕ(r, θ) = ϕE (r) + ϕM (r, θ). Discard all constants.
+1.C. The ocean water surface is equipotential. Which points at the Earth surface correspond
+to minimum and maximum water levels? Sketch a water surface shape, indicate the
+Moon location on your sketch.
+1.D. The tidal height is a half of the difference between maximal and minimal marks of the
+water level. Calculate the value of the tidal height.
+
+Part 2.More sophisticated and correct model.
+In this part you should take account of the Earth and Moon orbiting around their barycentre.
+Neglect as before the rotation of the Earth about its axis.
+2.A. Assuming that Earth and Moon move in circular orbits, find the distance d between the
+centre of Earth and the Earth–Moon system barycentre. Find the angular velocity ω of
+the system rotation. Express d and ω in terms of the Earth–Moon system parameters.
+2.B. There is centrifugal force in the rotating frame of references. This force can be taken
+into account by introducing a centrifugal potential ϕC . Express the centrifugal potential in terms of both the distance x to the axis of rotation and the angular velocity
+ω.
+
+Problem 10 Tides
+
+Page 2 of 3
+
+Problem 10 Tides
+
+Deadline July, 31 2012
+2.C. Write down the expression for the centrifugal potential ϕC (r, θ) in the point A (fig. 1).
+As before, discard all the constants.
+2.D. Write down the expression for the total potential, ϕ(r, θ) = ϕE (r)+ϕM (r, θ)+ϕC (r, θ).
+α(α − 1) 2
+x to retain
+When writing ϕM (r, θ), use the approximation (1+x)α ≈ 1+αx+
+2
+the dependence on angle θ.
+2.E. Which points at the Earth surface correspond to minimum and maximum water levels?
+Sketch a water surface shape; indicate the Moon location on your sketch.
+2.F. Calculate the value of the tidal height.
+2.G. Consider the Earth-Sun two-body system. Calculate the value of the tidal height
+caused by the Sun. The Sun mass: Ms = 2.0 × 1030 kg. The distance between the
+Earth and the Sun: RES = 1.5 × 1011 m.
+
+Problem 10 Tides
+
+Page 3 of 3
+
+

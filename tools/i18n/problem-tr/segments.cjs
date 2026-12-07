@@ -12,7 +12,7 @@ const cache=new Map(),load=f=>{if(!cache.has(f))cache.set(f,JSON.parse(fs.readFi
 /* the original paper of a transcribed competition problem: English when the archive has it, else the original language */
 function originals(){
   const m=new Map();
-  for(const c of load('practice/contests.json').contests)for(const p of c.problems){const pp=p.papers||{};const l=pp.en?'en':Object.keys(pp).find(k=>k!=='ko');if(l)m.set(p.id,{lang:l,url:pp[l]});}
+  for(const c of load('practice/contests.json').contests)for(const p of c.problems){const pp=p.papers||{};const l=pp.en?'en':Object.keys(pp).find(k=>k!=='ko');if(!l)continue;const t='tools/i18n/problem-tr/originals/'+p.id+'.'+l+'.txt';m.set(p.id,{lang:l,url:pp[l],...(fs.existsSync(path.join(root,t))?{text:t}:{})});}
   return m;
 }
 function items(){
