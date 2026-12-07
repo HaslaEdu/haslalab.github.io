@@ -1220,7 +1220,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=57047175e02a"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=eb203d5b3163"></script>
+<script src="purpose.js?v=46cd85a05b97"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=c400bfbbe528"></script>
@@ -5274,7 +5274,7 @@ function archiveCategories(category,subject){
   return `<nav class="archive-categories" aria-label="${lang==="ko"?"아카이브 자료 구분":"Archive categories"}">${[["contests","대회","Contests"],["books","교재","Books"],["schools","학교","Schools"]].map(([key,ko,en])=>`<a href="${archiveHref(key,subject==="sci"&&key!=="contests"?"phys":subject)}"${key===category?' aria-current="page"':""}>${lang==="ko"?ko:en}</a>`).join("")}</nav>`;
 }
 function archiveSubjects(category,subject,scope=""){
-  const d=UI[lang],mine=mySubjects(),all=category==="contests"?SUBJ:SUBJ.filter(x=>x.k!=="sci");
+  const d=UI[lang],mine=typeof mySubjects==="function"?mySubjects():[],all=category==="contests"?SUBJ:SUBJ.filter(x=>x.k!=="sci");
   /* the subjects chosen on the first-visit sheet come first */
   const list=[...all.filter(x=>mine.includes(x.k)).sort((a,b)=>mine.indexOf(a.k)-mine.indexOf(b.k)),...all.filter(x=>!mine.includes(x.k))];
   return `<nav class="subjs${category==="contests"?"":" archive-library-subjects"}" aria-label="${d.subjLabel}">${list.map(x=>{
