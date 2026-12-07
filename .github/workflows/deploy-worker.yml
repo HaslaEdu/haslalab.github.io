@@ -7,7 +7,7 @@ name: Deploy community Worker
 on:
   push:
     branches: [main]
-    paths: ["community/src/**", "schemes/**", "tools/model-test-catalogue.cjs", "tools/build-site-catalogue.cjs", "tests/test-physics-archive.cjs", "community/test-*.mjs", "problem-search.*", "index.html", "arena.js", "tests/test-problem-search-*.cjs", "community/provision-jobs.mjs", "community/provision-replication.mjs", "community/weekly/**", "community/migrations/**", "community/wrangler.toml", "community/wrangler.edge.toml", "community/package*.json", "monthly-problems.mjs", "draw-scene.mjs", "math-input.js", "draw-physics.mjs", "draw-render.mjs", "draw-ink.mjs", "tests/test-draw-ink.cjs", "tests/helpers/ink-strokes.cjs", "sky/**", "tests/test-sky-*.cjs", "monthly-experiment-sheet.mjs", "wrangler.toml", "tools/sync-root-wrangler.mjs", "workshop-share.js", "teach-write.js", "tests/test-teach-write.cjs", "practice/problemset.json", "practice/archive-links.json", "practice/data/**", "practice/track/**", "practice/tracks.json", "ai/**", "tools/build-ai-index.cjs", "share-publish.js", "tests/test-workshop-share.cjs", "workshop-class-storage.js", "tests/test-workshop-groups-ui.cjs", "pdf-worker/**", "ai-egress/**", ".github/workflows/deploy-worker.yml"]
+    paths: ["community/src/**", "problem-bank/**", "schemes/**", "tools/model-test-catalogue.cjs", "tools/build-site-catalogue.cjs", "tests/test-physics-archive.cjs", "community/test-*.mjs", "problem-search.*", "index.html", "arena.js", "tests/test-problem-search-*.cjs", "community/provision-jobs.mjs", "community/provision-replication.mjs", "community/weekly/**", "community/migrations/**", "community/wrangler.toml", "community/wrangler.edge.toml", "community/package*.json", "monthly-problems.mjs", "draw-scene.mjs", "math-input.js", "draw-physics.mjs", "draw-render.mjs", "draw-ink.mjs", "tests/test-draw-ink.cjs", "tests/helpers/ink-strokes.cjs", "sky/**", "tests/test-sky-*.cjs", "monthly-experiment-sheet.mjs", "wrangler.toml", "tools/sync-root-wrangler.mjs", "workshop-share.js", "teach-write.js", "tests/test-teach-write.cjs", "practice/problemset.json", "practice/archive-links.json", "practice/data/**", "practice/track/**", "practice/tracks.json", "ai/**", "tools/build-ai-index.cjs", "share-publish.js", "tests/test-workshop-share.cjs", "workshop-class-storage.js", "tests/test-workshop-groups-ui.cjs", "pdf-worker/**", "ai-egress/**", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -117,3 +117,14 @@ jobs:
       - run: node --check ../pdf-worker/src/index.js && npx wrangler deploy --config ../pdf-worker/wrangler.toml
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # the problem-bank Worker (textbook search, ratings, recommendations) bundles community/src/problem-bank*.js
+      - run: node --test test-problem-bank.mjs test-problem-bank-model.mjs test-problem-bank-archive-scope.mjs ../problem-bank/test-worker.mjs ../problem-bank/test-public-ui.mjs
+      - run: python3 ../tools/worker-secrets-guard.py haslalab-problem-bank
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: node --check ../problem-bank/worker.mjs && npx wrangler deploy --config ../problem-bank/wrangler.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: |
+          sleep 5
+          curl -fsS -A 'HaslaLab deploy check' 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/search?lang=en&limit=1&collection=physics&rating_min=800&rating_max=3600' | grep -q '"rating":[0-9]'
