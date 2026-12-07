@@ -152,7 +152,7 @@
     const {panelHandle,panelTab} = P;
     if (!isLanguage(project.language)) project.language = 'python';
     root.innerHTML = '<section id="cpProjects" hidden></section><div class="compute-maker" id="cpEditor">' +
-      '<header class="head"><div><h1>' + tr('전산물리 제작', 'Computational physics maker') + '</h1><p class="lede">' +
+      '<header class="head"><div><h1>' + tr('시뮬레이션 제작', 'Simulation maker') + '</h1><p class="lede">' +
       tr('Python 또는 C로 계산하고, 결과를 그래프로 확인하세요.', 'Compute in Python or C and plot the results.') +
       '</p></div><div class="acts"><a class="btn" href="/#/workshop/share" target="_top">' + tr('작품 공유', 'Showcase') + '</a>' +
       (preview ? '' : '<button type="button" id="cpWorkspace" aria-controls="cpAssistant" aria-expanded="false">' + tr('AI에게 맡기기','Ask AI') + '</button><a class="btn" href="' + esc('create.html?' + new URLSearchParams({view:'edit',kind:'code',lang:ctx.lang,embed:new URLSearchParams(location.search).get('embed') || '0',theme:document.documentElement.dataset.theme})) + '">' + tr('Python 채점 문제', 'Graded Python problem') + '</a>') + '</div></header>' +

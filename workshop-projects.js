@@ -455,7 +455,7 @@
     const compute = kind === 'compute', dialog = make('dialog', null, 'stdlg workshop-guide');
     dialog.id = 'workshopGuide';
     dialog.setAttribute('aria-labelledby','workshopGuideTitle');
-    const title = make('h2', compute ? txt('전산물리 제작 시작하기','Getting started with computational physics') : txt('그림 제작 시작하기','Getting started with the figure editor'));
+    const title = make('h2', compute ? txt('시뮬레이션 제작 시작하기','Getting started with the simulation maker') : txt('그림 제작 시작하기','Getting started with the figure editor'));
     title.id = 'workshopGuideTitle';
     const steps = make('ol');
     const instructions = compute ? [

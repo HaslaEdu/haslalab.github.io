@@ -107,25 +107,25 @@ test('the search page forwards only a valid topic and difficulty to the search f
   q=new URLSearchParams(src.split('?')[1]);assert.equal(q.get('subject'),null);assert.equal(q.get('stars'),null);
 });
 
-test('the top menu: Home, Learn (with practice), Classes & clubs, Olympiad, Workshop, Community; the current one is marked',()=>{
+test('the top menu: Home, Learn (with practice), Classes & clubs, Classes & Workshop, Olympiad, Community; the current one is marked',()=>{
   const a=app('#/');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn/practice'],['learn','#/learn/lab','#/learn/practice'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
       ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['classes','#/classes','#/classes'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
-      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['olympiad','#/problems','#/olympiad'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
+      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/classes'],['workshop','#/workshop/make','#/classes'],['olympiad','#/problems','#/olympiad'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
       const top=active==='home'?'#/':on;
-      assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/classes','#/olympiad','#/workshop','#/community'],hash);
+      assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/classes','#/olympiad','#/community'],hash);
       assert.equal((a.nav().match(/class="on"/g)||[]).length,top?1:0,hash);
       if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
-      /* the phone bar: Home, Learn, Classes, Olympiad, Workshop, Community, Me */
+      /* the phone bar: Home, Learn, Classes & Workshop, Olympiad, Community, Me */
       const phone=a.run('window.HL_SITE_MENU');
-      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/classes','#/olympiad','#/workshop','#/community','#/me'],hash);
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/classes','#/olympiad','#/community','#/me'],hash);
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
       assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:on?[on]:[],hash);
     }
-    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급','올림피아드','워크샵','커뮤니티','나']:['Home','Learn','Classes','Olympiad','Workshop','Community','Me']);
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급·워크샵','올림피아드','커뮤니티','나']:['Home','Learn','Workshop','Olympiad','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
     assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');
@@ -156,8 +156,8 @@ test('the Learn bar: practice, roadmap, courses, guide, lab, in that order; old 
     for(const hash of ['#/learn/practice','#/learn/practice?item=ap1-q3','#/learn/physics/search','#/ranking']){assert.equal(a.run(`siteSection("learn",${JSON.stringify(hash)})`),'learn',hash);assert.deepEqual(Array.from(bar('learn',hash.split('?')[0])).filter(([,x])=>x).map(([h])=>h),['#/learn/practice'],hash);}
     for(const hash of ['#/workshop/make','#/workshop/create'])assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x),[],'the makers left the Learn bar: '+hash);
     const ws=bar('workshop','#/workshop/storage');
-    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage','#/classes']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','문제 제작','그림 제작','전산물리 제작','작품 공유','보관함','학급·동아리']:['Workshop home','Problems','Figures','Computational physics','Showcase','Storage','Classes & clubs']);
+    assert.deepEqual(Array.from(ws,([href])=>href),['#/classes','#/workshop','#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['학급·동아리','워크샵 홈','문제 제작','그림 제작','시뮬레이션 제작','작품 공유','보관함']:['Classes & clubs','Workshop home','Problems','Figures','Simulations','Showcase','Storage']);
     assert.deepEqual(Array.from(ws).filter(([,x])=>x).map(([h])=>h),['#/workshop/storage']);
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }
@@ -503,7 +503,7 @@ test('the Workshop: a short page of cards, two plain lists, the makers moved fro
     const html=a.run('viewWorkshop()');
     assert.deepEqual([...html.matchAll(/<a class="ws-card" href="([^"]+)"/g)].map(m=>m[1]),['#/workshop/make','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage']);
     assert.doesNotMatch(html,/ws-soon|준비 중|Coming soon/,'only what works today: the lab tools get a card when they ship');
-    assert.match(html,language==='ko'?/<b>그림 제작<\/b>[\s\S]*<b>전산물리 제작<\/b>[\s\S]*<b>작품 공유<\/b>/:/<b>Figures<\/b>[\s\S]*<b>Computational physics<\/b>[\s\S]*<b>Showcase<\/b>/);
+    assert.match(html,language==='ko'?/<b>그림 제작<\/b>[\s\S]*<b>시뮬레이션 제작<\/b>[\s\S]*<b>작품 공유<\/b>/:/<b>Figures<\/b>[\s\S]*<b>Simulations<\/b>[\s\S]*<b>Showcase<\/b>/);
     assert.match(html,/id="wsTeachers"/);assert.match(html,/id="wsClubs"/);
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
     assert.doesNotMatch(html,PLAIN);
@@ -531,5 +531,5 @@ test('the Workshop: a short page of cards, two plain lists, the makers moved fro
   assert.equal(a.run('WORKSHOP_TITLES.draw.ko'),'그림 제작');assert.equal(a.run('WORKSHOP_TITLES.share.en'),'Showcase');
   const ux=read('site-ux.js');assert.match(ux,/"#\/workshop": '<path/,'the phone bar has an icon for the Workshop');
   assert.match(ux,/\["워크샵", "#\/workshop"\]/);assert.match(ux,/\["그림 제작", "#\/workshop\/draw"\]/);assert.match(ux,/\["Figures", "#\/workshop\/draw"\]/);
-  assert.match(ux,/\["작품 공유", "#\/workshop\/share"\]/);assert.match(ux,/\["Showcase", "#\/workshop\/share"\]/);assert.match(ux,/\["전산물리 제작", "#\/workshop\/create"\]/);assert.doesNotMatch(ux,/#\/learn\/teach/);
+  assert.match(ux,/\["작품 공유", "#\/workshop\/share"\]/);assert.match(ux,/\["Showcase", "#\/workshop\/share"\]/);assert.match(ux,/\["시뮬레이션 제작", "#\/workshop\/create"\]/);assert.doesNotMatch(ux,/#\/learn\/teach/);
 });
