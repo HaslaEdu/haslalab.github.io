@@ -1260,7 +1260,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
 <script src="ai-chat.js?v=dac0c0642cd6"></script>
-<script src="haneul.js?v=0898b4c0c231"></script>
+<script src="haneul.js?v=5aa9b0d21785"></script>
 <script src="site-tour.js?v=43a520d0627a"></script>
 <script>
 "use strict";
@@ -5201,7 +5201,9 @@ const SUBJ=[
   {k:"math", ko:"수학", en:"Mathematics", logo:"imo", comps:["imo","kmo","cmo","amc","usamo","putnam","kumc"], soon:"IMO"},
   {k:"info", ko:"정보", en:"Informatics", logo:"ioi", comps:["ioi","usaco"], soon:"IOI"},
 ];
-for(const k of Object.keys(DATA)) if(!SUBJ.some(x=>x.comps.includes(k))) SUBJ.find(x=>x.k==="sci").comps.push(k);   // a new competition, until it is filed
+/* not olympiads: JEE is an entrance exam (its practice is under Practice), so it is filed under no subject */
+const NOT_OLYMPIAD=new Set(["jeem","jeea"]);
+for(const k of Object.keys(DATA)) if(!NOT_OLYMPIAD.has(k)&&!SUBJ.some(x=>x.comps.includes(k))) SUBJ.find(x=>x.k==="sci").comps.push(k);   // a new competition, until it is filed
 /* the subjects this visitor chose (purpose.js), in their order; [] when none */
 const mySubjects=()=>{try{return window.HL_PURPOSE?HL_PURPOSE.subjectsOf(HL_PURPOSE.read()):[];}catch(e){return [];}};
 const subjOf=key=>(SUBJ.find(x=>x.comps.includes(RUPHO_ARCHIVE?.isStage(key)?"rupho":key))||SUBJ[0]).k;

@@ -29,14 +29,14 @@
   const ROOT=(()=>{try{return new URL('.',document.currentScript?.src||location.href).href;}catch(e){return '';}})();
   const lang=()=>(document.documentElement.lang||'ko').startsWith('ko')?'ko':'en';
   const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기`,hello:n=>`안녕! 나는 ${n}야. 막히는 문제는 나를 눌러서 물어봐. 꾹 누르면 옮길 수도 있어.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
-      sad:['괜찮아, 풀이를 같이 보자.','아깝다! 다시 해 보자.','틀려야 늘어!'],cheer:['오늘 목표 달성!','대단해!'],wake:'앗, 깜빡 졸았네.',hold:['어디로 갈까?','우와, 높다!','살살 다뤄 줘!'],hi:['뭐 도와줄 거 있어?','물어볼 거 있으면 눌러 줘!'],
+      sad:['괜찮아, 풀이를 같이 보자.','아깝다! 다시 해 보자.','틀려야 늘어!'],cheer:['오늘 목표 달성!','대단해!'],wake:'앗, 깜빡 졸았네.',hold:['어디로 갈까?','살살 다뤄 줘!','어디 가는 거야?'],high:'우와, 높다!',hi:['뭐 도와줄 거 있어?','물어볼 거 있으면 눌러 줘!'],
       pet:['헤헤','좋아~','간지러워!'],dizzy:'어지러워…',back:'다시 왔구나!',yawn:'하아암…',whoa:'으앗, 빠르다!',
       setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 한 번 누르면 AI 하늘과 대화하고, 꾹 누른 채 움직이면 옮기고, 두 번 누르면 원래 자리로 돌아가고, 머리를 문지르면 좋아합니다. 문지르는 동안에는 대화창이 열리지 않습니다.',setOn:'하늘이 보이기',setFx:'반짝이·물방울 효과',home:'원래 자리로',
       skinH:'내 캐릭터로 바꾸기',skinHelp:'그림을 올리면 하늘이 대신 그 캐릭터가 같은 동작으로 움직입니다. 기본 그림 하나만 올려도 되고, 동작마다 따로 올릴 수도 있습니다. 밝은 단색 배경은 자동으로 지웁니다. 이 기기에만 저장됩니다.',
       nameH:'이름과 AI 말투',nameHelp:'마스코트와 AI 대화창이 이 이름을 씁니다. 말투는 AI 하늘의 답변 말투입니다.',toneL:'AI 말투',tones:{haneul:'하늘이 말투',default:'존댓말',community:'커뮤 말투'},
       poses:{walk:'기본',wave:'인사',jump:'기쁨 (점프)',sleep:'잠'},nameL:'이름',cut:'배경 지우기',save:'적용',reset:'기본 하늘이로',saved:'바꿨습니다.',needBase:'기본 그림을 먼저 올려 주세요.',tooBig:'그림이 너무 큽니다.',bad:'그림을 읽지 못했습니다.'},
     en:{name:'Haneul',open:n=>`Ask ${n}`,hello:n=>`Hi! I’m ${n}. Stuck on a problem? Tap me and ask. Press and hold to move me.`,happy:['Correct!','Nice!','That’s it!','Great work!'],
-      sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',hold:['Where to?','Whoa, high up!','Gently!'],hi:['Need a hand?','Tap me if you have a question!'],
+      sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',hold:['Where to?','Gently!','Where are we going?'],high:'Whoa, high up!',hi:['Need a hand?','Tap me if you have a question!'],
       pet:['Hehe','Nice~','That tickles!'],dizzy:'So dizzy…',back:'You’re back!',yawn:'Yaawn…',whoa:'Whoa, fast!',
       setH:'Haneul',setHelp:'The mascot in the corner. Tap it to talk to Haneul AI, press and hold to move it, double-tap to send it back to the corner, rub its head to pet it. Rubbing never opens the chat.',setOn:'Show Haneul',setFx:'Sparkles and droplets',home:'Back to the corner',
       skinH:'Use your own character',skinHelp:'Upload a picture and your character moves in Haneul’s place with the same motions. One picture is enough, or one per pose. A plain light background is removed. Kept on this device only.',
@@ -87,6 +87,8 @@
 .hn-fxl img{position:absolute;left:0;top:0;width:auto;max-width:none;will-change:transform,opacity;transform-origin:50% 50%;-webkit-user-drag:none}
 .hn:focus-visible{outline:2px solid #5B42AE;outline-offset:2px;border-radius:16px}
 .hn.held{cursor:grabbing;z-index:63}
+.hn.perch{right:auto;bottom:auto;z-index:62;clip-path:inset(-80px -80px 30% -80px)}.hn.perch .hn-shadow{display:none}
+@media(max-width:640px){html.hn-on .hlai.on{top:calc(92px + env(safe-area-inset-top,0px))}}
 .hn-bub{position:fixed;z-index:64;max-width:min(240px,70vw);padding:9px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#1d2a48;box-shadow:0 6px 24px rgba(20,30,60,.18);border:1.5px solid #1d2a48;
   font:500 13.5px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;opacity:0;transform:translateY(6px) scale(.96);transform-origin:100% 100%;transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
 .hn-bub.left{border-radius:14px 14px 14px 4px;transform-origin:0 100%}
@@ -229,7 +231,7 @@ html.hn-on .hlai-btn{display:none!important}
       else if(flying||Y<0){vy+=1800*dt;X+=vx*dt;Y+=vy*dt;const ml=maxLeft();
         if(X<ml){X=ml;vx=Math.abs(vx)*0.45;S.rot.v+=40;}if(X>0){X=0;vx=-Math.abs(vx)*0.45;S.rot.v-=40;}
         if(Y>=0){const hit=vy;Y=0;vy=0;vx*=0.3;flying=false;S.sy.v-=Math.min(9,hit/120);S.sx.v+=Math.min(9,hit/120);
-          if(hit>700)dust();if(hit>1500||shook>=4){dizzyUntil=now+2600;say(t().dizzy,2000);ach('dizzy');}shook=0;
+          if(hit>700)dust();if(hit>1500||shook>=4||now<dizzyUntil){dizzyUntil=Math.max(dizzyUntil,now+2600);say(t().dizzy,2000);ach('dizzy');}shook=0;
           if(Math.abs(vx)<5){vx=0;home=X;try{localStorage.setItem(SPOT,String(Math.round(home)));}catch(e){}}}}
       else if(vx){X+=vx*dt;vx*=Math.pow(0.02,dt);if(Math.abs(vx)<4){vx=0;home=X;try{localStorage.setItem(SPOT,String(Math.round(home)));}catch(e){}}}
       /* the walk: a few steps to one side and back to its spot, legs and arms in turn */
@@ -268,6 +270,8 @@ html.hn-on .hlai-btn{display:none!important}
       if(dizzy){aL=25*Math.sin(T*5);aR=-25*Math.sin(T*5+1);}
       if(yawning){const k=Math.sin(Math.min(1,(yawnUntil-now)/1800)*Math.PI);aL=70*k;aR=-70*k;}
       if(sad){aL=-12;aR=12;}
+      /* on the chat panel: sitting on its top edge, hands on the frame, legs swinging over it */
+      if(open&&!dizzy){aL=78+Math.sin(T*1.2)*2;aR=-78-Math.sin(T*1.2)*2;lL=0;lR=0;}   /* elbows out along the edge */
       if(shownPose==='wave'){aR=Math.sin(T*9)*22-6;aL=idleA;}
       if(mood==='idle'&&!walk&&!held&&!flying&&Math.sin(T*0.6)>0.97)lR=Math.sin(T*20)*5;   /* a foot tap now and then */
       S.armL.target=aL;S.armR.target=aR;S.legL.target=lL;S.legR.target=lR;S.liftL.target=uL;S.liftR.target=uR;
@@ -280,7 +284,7 @@ html.hn-on .hlai-btn{display:none!important}
       /* wave when the pointer comes close; something to do now and then */
       const near=pointer&&Math.hypot(pointer.x-cx,pointer.y-cy)<170;
       if(near&&mood==='idle'&&!held&&!walk&&!petting&&!flying&&now-lastWave>9000){waveUntil=now+1600;lastWave=now;twinkle();if(Math.random()<0.35)say(pickOne(t().hi),1800);}
-      if(!held&&mood==='idle'&&!walk&&!flying&&!petting&&!dizzy&&now>nextIdle){const c=Math.random(),ml=maxLeft();
+      if(!held&&!open&&mood==='idle'&&!walk&&!flying&&!petting&&!dizzy&&now>nextIdle){const c=Math.random(),ml=maxLeft();
         if(c<0.22)hop(70);
         else if(c<0.62){const to=clamp(home+rnd(-110,-30),ml,0);walk={dir:to<X?-1:1,to,back:home};}
         else if(c<0.75){waveUntil=now+1300;}
@@ -313,7 +317,7 @@ html.hn-on .hlai-btn{display:none!important}
               :kind==='spin'?`translate(${x} ${y}) rotate(${((now/3)%360)*(i?1:-1)})`:`translate(${x} ${y})`);});
           if(blush[shownPose])blush[shownPose].setAttribute('opacity',(S.blush.x*0.75).toFixed(2));}}
       const lift=Math.min(1,-Y/80);shadow.style.transform=`translateX(${0}px) scaleX(${(1-lift*0.5).toFixed(3)})`;shadow.style.opacity=(0.15*(1-lift*0.7)).toFixed(3);
-      const ox=still?home:X,oy=still?0:Y;
+      const ox=open?0:still?home:X,oy=open?0:still?0:Y;
       el.style.transform=Math.abs(ox)>0.05||Math.abs(oy)>0.05?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)`:'';
       shadow.style.transform=`translateY(${(-oy).toFixed(1)}px) scaleX(${(1-lift*0.5).toFixed(3)})`;
     }
@@ -353,8 +357,13 @@ html.hn-on .hlai-btn{display:none!important}
       if(!held)return;const now=performance.now(),dt=Math.max(8,now-held.t);
       const nx=e.clientX-held.ox,ny=Math.min(0,e.clientY-held.oy-14);
       const ivx=(nx-held.x)/dt*1000,ivy=(ny-held.y)/dt*1000;held.vx=held.vx*0.5+ivx*0.5;held.vy=held.vy*0.5+ivy*0.5;
-      const d=Math.sign(ivx);if(Math.abs(ivx)>700&&d&&d!==held.lastDir){held.lastDir=d;shook++;}
-      held.x=clamp(nx,maxLeft(),0);held.y=Math.max(ny,-(innerHeight-130));held.t=now;kick();});
+      /* shaking: fast turns one after another (a pause starts the count again); four make it dizzy right in the hand */
+      const d=Math.sign(ivx);if(Math.abs(ivx)>700&&d&&d!==held.lastDir){if(now-(held.flipAt||0)>650)shook=0;held.lastDir=d;held.flipAt=now;shook++;
+        if(shook>=4&&now>dizzyUntil){dizzyUntil=now+2600;say(t().dizzy,2000);ach('dizzy');S.rot.v+=60;shook=0;}}
+      held.x=clamp(nx,maxLeft(),0);held.y=Math.max(ny,-(innerHeight-130));held.t=now;
+      /* «high up» only once it is really lifted, not while it is carried along the ground */
+      if(!held.high&&held.y<-Math.min(160,innerHeight*0.25)){held.high=true;say(t().high,1400);}
+      kick();});
     const release=e=>{
       if(press){clearTimeout(press.timer);const p=press;press=null;
         if(!p.moved&&e.type==='pointerup')tap();return;}
@@ -369,14 +378,24 @@ html.hn-on .hlai-btn{display:none!important}
       tapTimer=setTimeout(()=>{tapTimer=0;if(performance.now()<pet.until)return;openAI();},330);}
     el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAI();}});
     el.addEventListener('click',e=>{if(e.detail===0)openAI();});   /* a click with no pointer (assistive tech) */
-    function openAI(){hop(70);setTimeout(()=>aiBtn.click(),140);}
+    /* a tap opens the chat; tapped on the chat's edge, it closes it */
+    function openAI(){if(open){box?.querySelector('[data-a=close]')?.click();return;}hop(70);setTimeout(()=>aiBtn.click(),140);}
     function goHome(){home=0;try{localStorage.removeItem(SPOT);}catch(e){}walk={dir:1,to:0,back:null};kick();}
 
     /* the AI panel: Haneul steps aside while it is open, and follows the AI button's own visibility rules on other pages */
     const box=document.querySelector('.hlai');
     const sync=()=>{open=!!box?.classList.contains('on');document.documentElement.classList.remove('hn-on');
       const hiddenByPage=getComputedStyle(aiBtn).display==='none'&&!open;document.documentElement.classList.add('hn-on');
-      el.style.display=open||hiddenByPage?'none':'';if(open)bub.classList.remove('on');};
+      el.style.display=hiddenByPage?'none':'';el.classList.toggle('perch',open);if(open){bub.classList.remove('on');walk=null;held=null;flying=false;perch();for(const ms of [60,200,400,700])setTimeout(perch,ms);}
+      else{el.style.left=el.style.top='';}kick();};
+    /* where it sits while the chat is open: on the panel's top edge, near its left end (the buttons are on the right) */
+    function perch(){if(!open||!box)return;const r=box.getBoundingClientRect();if(!r.width)return;
+      /* between the title and the buttons, leaning on the top edge like a railing: the body below the edge is hidden
+         behind the panel (clip-path in .hn.perch), the arms rest on the edge */
+      el.style.left=Math.round(r.left+Math.max(96,r.width*0.36))+'px';el.style.top=Math.round(r.top-(el.offsetHeight||100)*PERCH_EDGE)+'px';}
+    if(box&&window.ResizeObserver)new ResizeObserver(perch).observe(box);
+    box?.addEventListener('transitionend',perch);box?.addEventListener('animationend',perch);
+    addEventListener('resize',perch);window.visualViewport?.addEventListener('resize',()=>setTimeout(perch,30));
     if(box)new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['class']});
     addEventListener('hashchange',()=>setTimeout(sync,50));sync();
     new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -399,7 +418,7 @@ html.hn-on .hlai-btn{display:none!important}
   }
 
   /* ── your own character: a picture per pose, its light background cut away, scaled to 260 px high ── */
-  const MAX_FILE=8*1024*1024,H=260;
+  const MAX_FILE=8*1024*1024,H=260,PERCH_EDGE=0.7;
   function loadImage(file){return new Promise((ok,no)=>{if(!file||!/^image\//.test(file.type))return no(new Error('bad'));if(file.size>MAX_FILE)return no(new Error('big'));
     const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i);};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad'));};i.src=u;});}
   /* the background: light, grey-ish pixels reached from the edges (also a checkerboard drawn into the picture), or
