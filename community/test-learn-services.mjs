@@ -181,3 +181,42 @@ test('meetings: the teacher schedules Zoom/Meet links (weekly too), members see 
   await route(`${P}/${weekly.ids[1]}`,'DELETE',null,t);
   assert.equal((await route(P,'GET',null,t)).meetings.length,4);
 });
+
+test('the class stream as in Classroom: attachments from the Workshop, class comments, Workshop-only assignments and turn-ins',async()=>{
+  const {route,db}=setup();
+  const {PRACTICE_SCHEMA}=await import('./src/practice-progress.js');for(const s of PRACTICE_SCHEMA)db.exec(s);
+  const t={id:7},a={id:8},out={id:9};
+  const c=await route('/api/learn/classes','POST',{name:'Club'},t);
+  await route('/api/learn/classes/join','POST',{code:c.code},a);
+  const base=`/api/learn/classes/${c.id}`;
+  await fails(route(base+'/posts','POST',{body:'x',attach:[{kind:'link',url:'javascript:alert(1)'}]},t),'bad_attach');
+  await fails(route(base+'/posts','POST',{body:'x',attach:[{kind:'sim',id:'1;drop'}]},t),'bad_attach');
+  await fails(route(base+'/posts','POST',{body:'x',attach:Array.from({length:9},(_,i)=>({kind:'sim',id:i+1}))},t),'bad_attach');
+  const p=await route(base+'/posts','POST',{body:'Read before Friday',attach:[{kind:'figure',id:12,title:'Free-body <b>'},{kind:'link',url:'https://example.org/notes',title:''}]},t);
+  await fails(route(base+'/posts','POST',{body:'hi'},a),'not_teacher');
+  /* a Workshop-only assignment: no practice items, only materials */
+  const as=await route(base+'/assignments','POST',{title:'Build a pendulum',materials:[{kind:'sim',id:44,title:'Pendulum'}]},t);
+  await fails(route(base+'/assignments','POST',{title:'Empty',items:[],materials:[]},t),'bad_items');
+  /* comments by a member and the teacher; an outsider cannot */
+  await fails(route(`${base}/posts/${p.id}/comments`,'POST',{body:'?'},out),'not_member');
+  await fails(route(`${base}/posts/${p.id}/comments`,'POST',{body:''},a),'bad_comment');
+  const k=await route(`${base}/posts/${p.id}/comments`,'POST',{body:'Is it due Friday night?'},a);
+  await route(`${base}/posts/${p.id}/comments`,'POST',{body:'Yes, 23:59.'},t);
+  /* the member turns the Workshop assignment in */
+  await fails(route(`${base}/assignments/${as.id}/turnin`,'POST',{},t),'not_student');
+  await route(`${base}/assignments/${as.id}/turnin`,'POST',{},a);
+  let s=await route(base+'/stream','GET',null,a);
+  const post=s.posts.find(x=>x.id===p.id);
+  assert.deepEqual(post.attach,[{kind:'figure',id:12,title:'Free-body b'},{kind:'link',url:'https://example.org/notes',title:'example.org'}]);
+  assert.equal(post.comments.length,2);assert.equal(post.comments[0].mine,true);assert.equal(post.comments[1].mine,false);assert.equal(post.by_teacher,true);
+  const sa=s.assignments.find(x=>x.id===as.id);assert.deepEqual(sa.materials,[{kind:'sim',id:44,title:'Pendulum'}]);assert.equal(sa.turned_in,true);
+  const st=await route(base+'/stream','GET',null,t);
+  const ta=st.assignments.find(x=>x.id===as.id);assert.equal(ta.turned_in,1);assert.equal(ta.finished,1,'a materials-only assignment is finished by turning it in');
+  /* undo, and the writer takes a comment down; the teacher can take any down */
+  await route(`${base}/assignments/${as.id}/turnin`,'POST',{done:false},a);
+  assert.equal((await route(base+'/stream','GET',null,a)).assignments.find(x=>x.id===as.id).turned_in,false);
+  await route(`${base}/comments/${k.id}`,'DELETE',null,a);
+  s=await route(base+'/stream','GET',null,a);assert.equal(s.posts.find(x=>x.id===p.id).comments.length,1);
+  await route(`${base}/posts/${p.id}`,'DELETE',null,t);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM class_post_comments WHERE post_id=?').get(p.id).n,0,'a post\'s comments go with it');
+});

@@ -56,6 +56,20 @@ export const LEARN_SCHEMA = [
      assignment_id INTEGER,
      created_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS class_posts_class ON class_posts(class_id, id)`,
+  /* the stream's class comments (members and the teacher) and each member's "turned in" mark on an assignment */
+  `CREATE TABLE IF NOT EXISTS class_post_comments (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER NOT NULL,
+     post_id INTEGER NOT NULL,
+     user_id INTEGER NOT NULL,
+     body TEXT NOT NULL,
+     created_at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS class_post_comments_post ON class_post_comments(class_id, post_id, id)`,
+  `CREATE TABLE IF NOT EXISTS class_turnins (
+     assignment_id INTEGER NOT NULL,
+     user_id INTEGER NOT NULL,
+     at INTEGER NOT NULL,
+     PRIMARY KEY (assignment_id, user_id))`,
   /* a class's (or a club's: a Workshop group is a class) online meetings and lesson slots, held on Zoom, Google Meet,
      Teams or Webex: the teacher pastes the meeting link; a slot with seats is booked by members. kind 'coaching' is kept
      for HaslaLab's own coaching sessions later (a coach as host, the same booking) and is not offered yet. */
@@ -109,6 +123,26 @@ export const TRANSLATE_MEMBER = 1200, TRANSLATE_GUEST = 240;
 export const VARIANT_FREE = 3, VARIANT_PLAN = 40, VARIANT_MAX = 5;
 /* classes: free for every teacher up to FREE_CLASSES classes of FREE_SEATS students; a teacher or school plan lifts both */
 export const FREE_CLASSES = 1, FREE_SEATS = 30, PLAN_CLASSES = 30, PLAN_SEATS = 200;
+/* what a post or an assignment may carry: Workshop work by its share id (a problem, a figure, a simulation or a
+   computational problem, opened at #/workshop/share/<id>) or an https link; at most eight, titles kept short */
+export const ATTACH_KINDS = ['problem', 'figure', 'sim', 'code', 'set', 'link'];
+export function cleanAttach(list, bad) {
+  if (list == null) return [];
+  if (!Array.isArray(list) || list.length > 8) bad('bad_attach');
+  return list.map(a => {
+    const kind = ATTACH_KINDS.includes(a?.kind) ? a.kind : bad('bad_attach');
+    const title = String(a?.title || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80);
+    if (kind === 'link') {
+      let u; try { u = new URL(String(a.url || '')); } catch { bad('bad_attach'); }
+      if (u.protocol !== 'https:' || u.username || u.password || u.href.length > 500) bad('bad_attach');
+      return {kind, url: u.href, title: title || u.hostname};
+    }
+    const id = Number(a?.id);
+    if (!Number.isInteger(id) || id <= 0 || id > 1e12) bad('bad_attach');
+    return {kind, id, title};
+  });
+}
+const jsonOr = (v, d) => { try { return v ? JSON.parse(v) : d; } catch { return d; } };
 const ITEM_ID = /^[a-z0-9]+-[a-z0-9-]{1,40}$/, CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => CODE_CHARS[b % CODE_CHARS.length]).join('');
 
@@ -117,6 +151,14 @@ export async function ensureLearnSchema(env) {
   if (ready.has(env.DB)) return;
   /* one statement at a time: an index is prepared only after its table exists */
   for (const sql of LEARN_SCHEMA) await env.DB.prepare(sql).run();
+  /* attachments on a post and an assignment's Workshop materials: added to older tables */
+  for (const [table, column] of [['class_posts', 'attach'], ['class_assignments', 'materials']]) {
+    const have = ((await env.DB.prepare(`PRAGMA table_info(${table})`).all()).results || []).map(c => c.name);
+    if (!have.includes(column)) {
+      try { await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} TEXT`).run(); }
+      catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+    }
+  }
   ready.add(env.DB);
 }
 /* the learner's day in UTC: one boundary for everyone, wherever they are */
@@ -452,6 +494,35 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       }
       throw new HttpError(405, 'method');
     }
+    /* the class comments and the turn-in marks, for the teacher and members */
+    const cm = /^\/api\/learn\/classes\/(\d+)\/(?:posts\/(\d+)\/comments|comments\/(\d+)|assignments\/(\d+)\/turnin)$/.exec(p);
+    if (cm) {
+      const c = await one('SELECT id,teacher_id FROM classes WHERE id=? AND closed_at IS NULL', +cm[1]);
+      if (!c) throw new HttpError(404, 'class_not_found');
+      const teacher = c.teacher_id === me.id;
+      if (!teacher && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, me.id)) throw new HttpError(403, 'not_member');
+      if (cm[2] && m === 'POST') {
+        const text = typeof body?.body === 'string' ? body.body.trim() : '';
+        if (!text || text.length > 1000) bad('bad_comment');
+        if (!await one('SELECT 1 AS y FROM class_posts WHERE id=? AND class_id=?', +cm[2], c.id)) throw new HttpError(404, 'not_found');
+        await limit(env, 'class-comment:' + me.id, 120, 86400);
+        const r = await DB.prepare('INSERT INTO class_post_comments(class_id,post_id,user_id,body,created_at) VALUES(?,?,?,?,?)').bind(c.id, +cm[2], me.id, text, t).run();
+        return {id: r.meta.last_row_id};
+      }
+      if (cm[3] && m === 'DELETE') {
+        /* the writer, or the teacher, takes a comment down */
+        await DB.prepare(`DELETE FROM class_post_comments WHERE id=? AND class_id=?${teacher ? '' : ' AND user_id=?'}`).bind(+cm[3], c.id, ...(teacher ? [] : [me.id])).run();
+        return {ok: true};
+      }
+      if (cm[4] && m === 'POST') {
+        if (teacher) throw new HttpError(403, 'not_student');
+        if (!await one('SELECT 1 AS y FROM class_assignments WHERE id=? AND class_id=?', +cm[4], c.id)) throw new HttpError(404, 'not_found');
+        if (body?.done === false) await DB.prepare('DELETE FROM class_turnins WHERE assignment_id=? AND user_id=?').bind(+cm[4], me.id).run();
+        else await DB.prepare('INSERT OR IGNORE INTO class_turnins(assignment_id,user_id,at) VALUES(?,?,?)').bind(+cm[4], me.id, t).run();
+        return {ok: true, done: body?.done !== false};
+      }
+      throw new HttpError(405, 'method_not_allowed');
+    }
     const mm = /^\/api\/learn\/classes\/(\d+)(?:\/(leave|assignments|stream|posts|members\/(\d+)|posts\/(\d+)))?$/.exec(p);
     if (!mm) throw new HttpError(404, 'not_found');
     const c = await one('SELECT id,teacher_id,name,code FROM classes WHERE id=? AND closed_at IS NULL', +mm[1]);
@@ -463,13 +534,21 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
     if (mm[2] === 'stream' && m === 'GET') {
       if (!teacher && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, me.id)) throw new HttpError(403, 'not_member');
       const head = await one('SELECT u.nickname AS teacher,(SELECT COUNT(*) FROM class_members x WHERE x.class_id=?) AS n FROM users u WHERE u.id=?', c.id, c.teacher_id).catch(() => null);
-      const posts = await all(`SELECT p.id,p.body,p.assignment_id,p.created_at,u.nickname AS author FROM class_posts p LEFT JOIN users u ON u.id=p.author_id WHERE p.class_id=? ORDER BY p.id DESC LIMIT 60`, c.id);
-      const assignments = (await all('SELECT id,title,items,due_at,created_at FROM class_assignments WHERE class_id=? ORDER BY id DESC LIMIT 50', c.id)).map(a => ({...a, items: JSON.parse(a.items)}));
+      const posts = (await all(`SELECT p.id,p.body,p.assignment_id,p.created_at,p.attach,p.author_id,u.nickname AS author FROM class_posts p LEFT JOIN users u ON u.id=p.author_id WHERE p.class_id=? ORDER BY p.id DESC LIMIT 60`, c.id))
+        .map(({attach, author_id, ...x}) => ({...x, attach: jsonOr(attach, []), by_teacher: author_id === c.teacher_id}));
+      const comments = posts.length ? await all(`SELECT k.id,k.post_id,k.body,k.created_at,k.user_id,u.nickname AS author FROM class_post_comments k LEFT JOIN users u ON u.id=k.user_id
+        WHERE k.class_id=? AND k.post_id>=? ORDER BY k.id LIMIT 600`, c.id, posts[posts.length - 1].id).catch(() => []) : [];
+      for (const x of posts) x.comments = comments.filter(k => k.post_id === x.id).slice(-50).map(({user_id, post_id, ...k}) => ({...k, mine: user_id === me.id}));
+      const assignments = (await all('SELECT id,title,items,due_at,created_at,materials FROM class_assignments WHERE class_id=? ORDER BY id DESC LIMIT 50', c.id))
+        .map(a => ({...a, items: JSON.parse(a.items), materials: jsonOr(a.materials, [])}));
+      const aids = assignments.map(a => a.id), aq = aids.map(() => '?').join(',');
+      const turned = aids.length ? await all(`SELECT assignment_id,user_id FROM class_turnins WHERE assignment_id IN (${aq})${teacher ? '' : ' AND user_id=?'}`, ...aids, ...(teacher ? [] : [me.id])).catch(() => []) : [];
+      for (const a of assignments) { const n = turned.filter(r => r.assignment_id === a.id); if (teacher) a.turned_in = n.length; else a.turned_in = n.length > 0; }
       const wanted = [...new Set(assignments.flatMap(a => a.items))], qs = wanted.map(() => '?').join(',');
       if (teacher) {
         const rows = wanted.length ? await all(`SELECT a.user_id,a.item_id FROM practice_attempts a JOIN class_members x ON x.user_id=a.user_id AND x.class_id=? WHERE a.item_id IN (${qs}) AND a.result IN ('right','solved') GROUP BY a.user_id,a.item_id`, c.id, ...wanted).catch(() => []) : [];
         const by = new Map();for (const r of rows) (by.get(r.user_id) || by.set(r.user_id, new Set()).get(r.user_id)).add(r.item_id);
-        for (const a of assignments) a.finished = [...by.values()].filter(set => a.items.every(i => set.has(i))).length;
+        for (const a of assignments) a.finished = a.items.length ? [...by.values()].filter(set => a.items.every(i => set.has(i))).length : a.turned_in;
       } else {
         const rows = wanted.length ? await all(`SELECT item_id FROM practice_attempts WHERE user_id=? AND item_id IN (${qs}) AND result IN ('right','solved') GROUP BY item_id`, me.id, ...wanted).catch(() => []) : [];
         const set = new Set(rows.map(r => r.item_id));
@@ -480,12 +559,17 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
     if (!teacher) throw new HttpError(403, 'not_teacher');
     if (mm[2] === 'posts' && m === 'POST') {
       const text = typeof body?.body === 'string' ? body.body.trim() : '';
-      if (!text || text.length > 2000) bad('bad_post');
+      const attach = cleanAttach(body?.attach, bad);
+      if ((!text && !attach.length) || text.length > 2000) bad('bad_post');
       await limit(env, 'class-post:' + me.id, 60, 86400);
-      const r = await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,created_at) VALUES(?,?,?,?)').bind(c.id, me.id, text, t).run();
+      const r = await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,created_at,attach) VALUES(?,?,?,?,?)').bind(c.id, me.id, text, t, attach.length ? JSON.stringify(attach) : null).run();
       return {id: r.meta.last_row_id};
     }
-    if (mm[4] && m === 'DELETE') { await DB.prepare('DELETE FROM class_posts WHERE id=? AND class_id=?').bind(+mm[4], c.id).run(); return {ok: true}; }
+    if (mm[4] && m === 'DELETE') {
+      await DB.batch([DB.prepare('DELETE FROM class_posts WHERE id=? AND class_id=?').bind(+mm[4], c.id),
+        DB.prepare('DELETE FROM class_post_comments WHERE post_id=? AND class_id=?').bind(+mm[4], c.id)]);
+      return {ok: true};
+    }
     if (!mm[2] && m === 'GET') {
       /* what the teacher sees: each student's units (rating, answers) and how far each assignment is done — only for
          students in this class, and only their Learn practice */
@@ -506,13 +590,15 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
     if (!mm[2] && m === 'DELETE') { await DB.prepare('UPDATE classes SET closed_at=? WHERE id=?').bind(t, c.id).run(); return {ok: true}; }
     if (mm[2] === 'assignments' && m === 'POST') {
       const title = typeof body?.title === 'string' && body.title.trim() && body.title.trim().length <= 80 ? body.title.trim() : bad('bad_title');
-      const items = Array.isArray(body?.items) ? [...new Set(body.items)] : bad('bad_items');
-      if (!items.length || items.length > 40 || items.some(i => typeof i !== 'string' || !ITEM_ID.test(i))) bad('bad_items');
+      const items = body?.items == null ? [] : Array.isArray(body.items) ? [...new Set(body.items)] : bad('bad_items');
+      const materials = cleanAttach(body?.materials, bad);
+      /* practice problems, Workshop materials (problems, figures, simulations), or both */
+      if ((!items.length && !materials.length) || items.length > 40 || items.some(i => typeof i !== 'string' || !ITEM_ID.test(i))) bad('bad_items');
       const due = body.due_at == null ? null : Number.isInteger(body.due_at) && body.due_at > t && body.due_at < t + 400 * 86400 ? body.due_at : bad('bad_due');
       await limit(env, 'class-assign:' + me.id, 60, 86400);
       const note = typeof body?.note === 'string' ? body.note.trim() : '';
       if (note.length > 2000) bad('bad_post');
-      const r = await DB.prepare('INSERT INTO class_assignments(class_id,title,items,due_at,created_at) VALUES(?,?,?,?,?)').bind(c.id, title, JSON.stringify(items), due, t).run();
+      const r = await DB.prepare('INSERT INTO class_assignments(class_id,title,items,due_at,created_at,materials) VALUES(?,?,?,?,?,?)').bind(c.id, title, JSON.stringify(items), due, t, materials.length ? JSON.stringify(materials) : null).run();
       /* every assignment shows in the stream; its note (what to do, how) is the post's text */
       await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,assignment_id,created_at) VALUES(?,?,?,?,?)').bind(c.id, me.id, note, r.meta.last_row_id, t).run();
       return {id: r.meta.last_row_id};
