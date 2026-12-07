@@ -54,7 +54,7 @@ const kindOf = v => (typeof v === 'string' && WORKSHOP_KINDS.includes(v) ? v : n
 export const WORKSHOP_PREFIX = 'workshop/';
 export const WORKSHOP_MAX_FILE = 20 * 1024 * 1024;
 export const WORKSHOP_FREE_QUOTA = 1 * 1024 * 1024;   /* 1 MB on the free plan (2026-12) */
-export const WORKSHOP_PAID_QUOTA = 100 * 1024 * 1024;
+export const WORKSHOP_PAID_QUOTA = 20 * 1024 * 1024;   /* 20 MB on a paid plan (2026-12) */
 
 async function storageLimits(env, userId, now) {
   await ensureLearnSchema(env);

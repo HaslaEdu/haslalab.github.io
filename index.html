@@ -1224,7 +1224,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=7fc2626bd908"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=398b9490a44a"></script>
+<script src="purpose.js?v=30dfb9bf63f8"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=01398762bab8"></script>
@@ -6088,7 +6088,7 @@ function mountWorkshopStorage(generation){
   cmLoadMe().then(me=>{
     if(!here())return;
     if(!me){
-      box.innerHTML=`<div class="ws-login"><p>${ko?"로그인하면 기본 5 MB를 쓸 수 있습니다. 구독 중에는 100 MB를 쓸 수 있습니다.":LX("Sign in for 5 MB of storage. An active subscription includes 100 MB.")}</p><a class="hm-go" href="#/login">${CMT[lang].login}</a></div>`;
+      box.innerHTML=`<div class="ws-login"><p>${ko?"로그인하면 기본 1 MB를 쓸 수 있습니다. 구독 중에는 20 MB를 쓸 수 있습니다.":LX("Sign in for 1 MB of storage. An active subscription includes 20 MB.")}</p><a class="hm-go" href="#/login">${CMT[lang].login}</a></div>`;
       box.querySelector("a").addEventListener("click",()=>{try{sessionStorage.setItem("hlCmBack",location.hash);}catch(e){}});
       return;
     }
@@ -6130,7 +6130,7 @@ ${files.map(f=>`<li class="ws-row"><span class="ws-name"><span class="ws-ext">${
   box.innerHTML=`<div class="ws-quota"><div class="ws-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${T("사용한 용량","Space used")}"><span style="width:${pct}%"></span></div>
       <p>${capacity ? esc(capacity)+" · " : ""}${wsBytes(D.used)} / ${wsBytes(D.quota)} ${T("사용","used")} · ${T("파일당 최대 "+wsBytes(maxFile),"Up to "+wsBytes(maxFile)+" per file")}</p>
       ${D.used>D.quota?`<p class="ws-note">${T("현재 용량을 초과했습니다. 기존 파일은 내려받을 수 있으며, 새 파일을 올리려면 용량을 확보해야 합니다.","You are over your storage limit. You can still download your files. Free up space to upload new files.")}</p>`:""}
-      ${D.plan==="free"?`<p class="ws-note">${T("구독 중에는 보관함 100 MB를 사용할 수 있습니다.","An active subscription includes 100 MB of storage.")}</p>`:""}</div>
+      ${D.plan==="free"?`<p class="ws-note">${T("구독 중에는 보관함 20 MB를 사용할 수 있습니다.","An active subscription includes 20 MB of storage.")}</p>`:""}</div>
     <div class="ws-tools"><b>${T("보관함","Storage")}</b><a class="ws-btn ghost" href="#/classes">${T("학급·동아리 자료","Class and club materials")}</a>${folderTools("")}</div>
     ${editFolder("")}
     <div class="ws-drop" data-ws-drop>${render("")}

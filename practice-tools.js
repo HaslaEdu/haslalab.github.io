@@ -86,7 +86,7 @@
      Keys L1–L5; an older saved level is moved by migrateLevel (version 2). */
   const STUDY_LEVELS=[
     {key:'L1',name:{ko:'고등학교',en:'High school'},nameIn:{ko:'고등학교 (JEE)',en:'High school (JEE)'},tracks:[],tracksIn:['jeem','jeea'],calc:true,calcIn:false,contests:[],papers:[],bank:false,written:false,
-      has:{ko:['수능 · 모의고사 · 학력평가 계산 문제'],en:['Korean CSAT and mock exam calculation problems']},hasIn:{ko:['JEE Main · Advanced 형식'],en:['JEE Main and Advanced style']},soon:{ko:[],en:[]}},
+      has:{ko:['내신 물리학 Ⅰ 대비: 수능 · 모의고사 · 학력평가 기출 계산 문제'],en:['School-exam (내신) Physics I practice: calculation problems from past CSAT and mock exams']},hasIn:{ko:['JEE Main · Advanced 형식'],en:['JEE Main and Advanced style']},soon:{ko:[],en:[]}},
     {key:'L2',name:{ko:'AP',en:'AP'},tracks:['ap1','ap2','apcm','apce'],calc:false,contests:[],papers:[],bank:false,written:false,
       has:{ko:['AP Physics 1 · 2','AP Physics C: Mechanics · E&M'],en:['AP Physics 1 and 2','AP Physics C: Mechanics and E&M']},soon:{ko:[],en:[]}},
     {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma'],calc:false,contests:[],papers:['fma','physicsbowl','bpho','capphysics','kphe~b','kphe~c'],bank:false,written:true,
