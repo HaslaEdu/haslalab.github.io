@@ -44,15 +44,18 @@ export function studentWorksheet(doc) {
 export function classStorageRoutes({HttpError, limit, bad, cleanFolder, fileView, download}) {
   const missing = () => { throw new HttpError(404, 'not_found'); };
   const failure = () => { throw new HttpError(405, 'method_not_allowed'); };
-  return async function route(path, method, body, uid, now, env) {
+  return async function route(path, method, body, uid, now, env, req = null) {
     await ensureLearnSchema(env);
     const db = env.DB;
     if (path === '/api/workshop/storage/shared') {
       if (method === 'GET') {
-        const shares = (await db.prepare(`SELECT s.id,s.kind,s.title,s.instructions,s.due_at,s.created_at,c.name AS group_name,
-          (s.owner_id=?) AS mine,
+        /* ?class_id= : one class's or club's shares (its 자료 tab on the class page) */
+        const raw = req?.url ? new URL(req.url).searchParams.get('class_id') : null, one = raw == null ? null : Number(raw);
+        if (one != null && (!Number.isSafeInteger(one) || one < 1)) bad('bad_class');
+        const shares = (await db.prepare(`SELECT s.id,s.class_id,s.kind,s.title,s.instructions,s.due_at,s.created_at,c.name AS group_name,
+          (s.owner_id=?) AS mine,u.nickname AS owner,
           (SELECT COUNT(*) FROM json_each(s.file_ids) j JOIN workshop_files f ON f.id=j.value AND f.owner_id=s.owner_id) AS file_count
-          ${access} WHERE ${canRead} ORDER BY s.created_at DESC,s.id LIMIT 100`).bind(uid, uid, uid).all()).results;
+          ${access} WHERE ${canRead}${one == null ? '' : ' AND s.class_id=?'} ORDER BY s.created_at DESC,s.id LIMIT 100`).bind(uid, uid, uid, ...(one == null ? [] : [one])).all()).results;
         return {shares};
       }
       if (method !== 'POST') failure();

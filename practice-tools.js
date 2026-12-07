@@ -100,6 +100,16 @@
   const levelFor=(L,country)=>country==='IN'&&L.tracksIn?{...L,name:L.nameIn||L.name,tracks:L.tracksIn,calc:L.calcIn}:L;
   /* the four levels before 2026-12 → the five: L1 (AP and the Korean exams) stays high school for Korea, else AP;
      L2 (JEE) is India's high school; L3 olympiad → L4; L4 university → L5 */
+  /* a pasted meeting link (the class page's 지금 회의 시작): the first https address in the text, on Zoom, Google Meet,
+     Teams or Webex (the hosts community/src/learn-services.js meetingLink accepts), else null; a Zoom invitation's whole
+     text works too */
+  const MEET_HOSTS=[[/^(?:[a-z0-9-]+\.)*zoom\.us$/,'zoom'],[/^meet\.google\.com$/,'meet'],[/^teams\.(?:microsoft|live)\.com$/,'teams'],[/^(?:[a-z0-9-]+\.)*webex\.com$/,'webex']];
+  function meetLinkOf(text){
+    const m=String(text||'').match(/https:\/\/[^\s<>"'()]+/);if(!m)return null;
+    let u;try{u=new URL(m[0].replace(/[.,;]+$/,''));}catch(e){return null;}
+    const hit=MEET_HOSTS.find(([re])=>re.test(u.hostname.toLowerCase()));
+    return hit&&!u.username&&!u.password&&!u.port&&u.href.length<=500?{url:u.href,provider:hit[1]}:null;
+  }
   function migrateLevel(key,country){return {L1:country==='KR'||!country?'L1':'L2',L2:'L1',L3:'L4',L4:'L5'}[key]||key;}
   const levelInfo=key=>STUDY_LEVELS.find(l=>l.key===key)||STUDY_LEVELS[0];
   /* item.from: 'track:<key>' | 'calc' | 'contest' (with c) | 'bank' */
@@ -703,5 +713,5 @@
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
-    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup};
+    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
 });
