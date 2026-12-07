@@ -9,19 +9,26 @@ const segText=p=>(p||[]).map(x=>x.m!==undefined?'$'+x.m+'$':(x.t||'')).join('');
 const words=t=>/[^\s\d.,()+\-=]/.test(t.replace(/\$[^$]*\$/g,''));
 const cache=new Map(),load=f=>{if(!cache.has(f))cache.set(f,JSON.parse(fs.readFileSync(path.join(root,f),'utf8')));return cache.get(f);};
 /* [{id, source, from, segs:[{k, role, text}]}] in the difficulty batches' order */
+/* the original paper of a transcribed competition problem: English when the archive has it, else the original language */
+function originals(){
+  const m=new Map();
+  for(const c of load('practice/contests.json').contests)for(const p of c.problems){const pp=p.papers||{};const l=pp.en?'en':Object.keys(pp).find(k=>k!=='ko');if(l)m.set(p.id,{lang:l,url:pp[l]});}
+  return m;
+}
 function items(){
+  const orig=originals();
   const pool=dailyPool().sort((a,b)=>a.source.localeCompare(b.source)||a.id.localeCompare(b.id,'en')),out=[];
   for(const p of pool){
     const raw=load(p.file).items.find(i=>i.id===p.id);if(!raw)continue;
-    let segs=[],from;
+    let segs=[],from,o;
     if(p.source==='calc'){from='ko';
       segs=[...(raw.b||[]).filter(b=>b.p).map(b=>({role:'para',text:segText(b.p)})),
         ...(raw.ch||[]).map(c=>(c.c||[]).filter(b=>b.p).map(b=>segText(b.p)).join(' ')).filter(words).map(t=>({role:'choice',text:t}))];
     }else if(p.source.startsWith('track:')){from='en';
       segs=[{role:'q',text:raw.q},...(raw.choices||[]).map(t=>({role:'choice',text:String(t)})),...(raw.hints||[]).map(t=>({role:'hint',text:t})),{role:'solution',text:raw.sol}];
-    }else{from='ko';segs=(raw.b||[]).filter(b=>b.t).map(b=>({role:'para',text:b.t}));}
+    }else{from='ko';segs=(raw.b||[]).filter(b=>b.t).map(b=>({role:'para',text:b.t}));o=orig.get(raw.pdf);}
     const seen=new Set();segs=segs.filter(s=>typeof s.text==='string'&&s.text.trim()&&!seen.has(s.text)&&seen.add(s.text)).map(s=>({k:keyOf(s.text),...s}));
-    if(segs.length)out.push({id:p.id,source:p.source,from,segs});
+    if(segs.length)out.push({id:p.id,source:p.source,from,segs,...(p.source.startsWith('contest:')&&o?{orig:o}:{})});
   }
   return out;
 }

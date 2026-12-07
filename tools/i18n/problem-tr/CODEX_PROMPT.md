@@ -23,6 +23,20 @@ The owner tells you a **language** and a **batch**, for example `ja` and `batch-
 Languages: `ko` Korean, `en` English, `es` Spanish, `fr` French, `de` German, `pt` Portuguese (Brazil), `ru` Russian,
 `ja` Japanese, `zh` Simplified Chinese, `vi` Vietnamese, `id` Indonesian, `hi` Hindi, `bn` Bengali.
 
+## Competition problems: use the original paper
+
+Lines with an `original` field are competition problems (OPhO, EuPhO, Physics Cup, WoPhO, BAUPC, Eötvös). Their `text`
+is HaslaLab's Korean transcription of the paper at `original` (language `original_lang`), one paragraph per line.
+
+- **Target `en` and `original_lang` is `en`:** open the original PDF and write the paper's own English wording for that
+  paragraph. Do not translate the Korean back. Keep the math spans of `text` unchanged (the import checks them), even
+  where the paper typesets a formula slightly differently.
+- **Target `en` and the original is not English** (Eötvös, Hungarian): translate from the original paper. Use the
+  Korean text to see where the paragraph starts and ends.
+- **Other targets:** translate from the English original where you can open it, else from the Korean text.
+
+If a PDF cannot be opened, translate the Korean text and list the keys at the end.
+
 ## Rules
 
 - **Math stays byte-for-byte.** Every `$…$` and `$$…$$` span must appear in the translation exactly as in the source,
