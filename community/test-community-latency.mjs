@@ -235,3 +235,27 @@ test('deleting a thread while a reply arrives leaves no orphan reply or stale co
   assert.equal(sql.prepare('SELECT n_comments FROM posts WHERE id=101').get().n_comments,
     sql.prepare('SELECT COUNT(*) n FROM comments WHERE post_id=101').get().n);
 });
+
+test('a country board: only members of that country read, write, vote and comment; it stays out of public lists', async () => {
+  sql.exec("CREATE TABLE IF NOT EXISTS learner_profile(user_id INTEGER PRIMARY KEY,country TEXT,daily_goal INTEGER,updated_at INTEGER)");
+  sql.exec("INSERT OR REPLACE INTO learner_profile(user_id,country) VALUES(1,'KR'),(2,'JP')");
+  let r = await api('/posts', { user: 1, method: 'POST', body: { board: 'n-kr', title: '우리끼리', body: '한국 회원만' } });
+  assert.equal(r.status, 200);
+  const id = r.data.id;
+  assert.equal((await api('/posts', { user: 2, method: 'POST', body: { board: 'n-kr', title: 'x', body: 'y' } })).status, 403);
+  assert.equal((await api('/national', { user: 1 })).data.board, 'n-kr');
+  assert.deepEqual((await api('/national/posts?page=1&lang=all&nl=ko', { user: 1 })).data.posts.map(p => p.id), [id]);
+  assert.deepEqual((await api('/national/posts?page=1&lang=all&nl=ko', { user: 2 })).data.posts, []);
+  assert.equal((await api('/posts?page=1&lang=all&nl=ko', { user: null })).data.posts.some(p => p.id === id), false);
+  assert.equal((await api('/posts?board=n-kr&lang=all', { user: null })).status, 400);
+  assert.equal((await api(`/posts/${id}`, { user: 2 })).status, 403);
+  assert.equal((await api(`/posts/${id}`, { user: null })).status, 401);
+  assert.equal((await api(`/posts/${id}`, { user: 1 })).data.post.title, '우리끼리');
+  assert.equal((await api(`/posts/${id}/vote`, { user: 2, method: 'POST', body: { v: 1 } })).status, 403);
+  assert.equal((await api(`/posts/${id}/vote`, { user: 1, method: 'POST', body: { v: 1 } })).data.n_likes, 1);
+  assert.equal((await api(`/posts/${id}/vote`, { user: 1, method: 'POST', body: { v: 1 } })).data.n_likes, 0, 'the same button undoes');
+  assert.equal((await api(`/posts/${id}/comments`, { user: 2, method: 'POST', body: { body: '몰래' } })).status, 403);
+  assert.equal((await api(`/posts/${id}/comments`, { user: 1, method: 'POST', body: { body: '댓글' } })).status, 200);
+  const after = await api(`/posts/${id}`, { user: 1 });
+  assert.equal(after.data.comments.length, 1); assert.equal(after.data.post.n_comments, 1);
+});

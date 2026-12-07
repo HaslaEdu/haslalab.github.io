@@ -798,7 +798,6 @@ async function handle(req, env, url, ctx) {
     needUser(me);
     await limit(env, "vote:" + me.id, 60, 600);
     const id = +r[1], v = r[2] === "like" ? 1 : (body.v === -1 ? -1 : 1);
-    await guardNational(env, me, (await env.DB.prepare("SELECT board FROM posts WHERE id=?").bind(id).first())?.board);
     const selected = v === 1 ? "likes" : "dislikes", opposite = v === 1 ? "dislikes" : "likes";
     // The toggle and its counters share one transaction. Inserting only when the
     // immediately preceding DELETE changed no row preserves same-button undo
@@ -807,15 +806,29 @@ async function handle(req, env, url, ctx) {
       env.DB.prepare(`DELETE FROM ${opposite} WHERE post_id=? AND user_id=?`).bind(id, me.id),
       env.DB.prepare(`DELETE FROM ${selected} WHERE post_id=? AND user_id=?`).bind(id, me.id),
       env.DB.prepare(`INSERT INTO ${selected}(post_id,user_id,created_at)
-        SELECT ?,?,? WHERE changes()=0 AND EXISTS(SELECT 1 FROM posts WHERE id=?)`).bind(id, me.id, now(), id),
+        SELECT ?,?,? WHERE changes()=0 AND EXISTS(SELECT 1 FROM posts WHERE id=? AND board NOT LIKE 'n-%')`).bind(id, me.id, now(), id),
       env.DB.prepare(`UPDATE posts SET n_likes=(SELECT COUNT(*) FROM likes WHERE post_id=?),
         n_dislikes=(SELECT COUNT(*) FROM dislikes WHERE post_id=?) WHERE id=?`).bind(id, id, id),
-      env.DB.prepare(`SELECT n_likes,n_dislikes,
+      env.DB.prepare(`SELECT n_likes,n_dislikes,board,
         EXISTS(SELECT 1 FROM likes WHERE post_id=? AND user_id=?) liked,
         EXISTS(SELECT 1 FROM dislikes WHERE post_id=? AND user_id=?) disliked FROM posts WHERE id=?`).bind(id, me.id, id, me.id, id),
     ]);
-    const c = rows[4].results[0];
+    let c = rows[4].results[0];
     if (!c) throw new HttpError(404, "not_found");
+    /* a country board's post: only its members vote; the batch above never adds a vote there, so a member's is added now */
+    if (isNational(c.board)) {
+      await guardNational(env, me, c.board);
+      if (!(rows[1].meta?.changes > 0)) {
+        const again = await env.DB.batch([
+          env.DB.prepare(`INSERT OR IGNORE INTO ${selected}(post_id,user_id,created_at) VALUES(?,?,?)`).bind(id, me.id, now()),
+          env.DB.prepare(`UPDATE posts SET n_likes=(SELECT COUNT(*) FROM likes WHERE post_id=?),
+            n_dislikes=(SELECT COUNT(*) FROM dislikes WHERE post_id=?) WHERE id=?`).bind(id, id, id),
+          env.DB.prepare(`SELECT n_likes,n_dislikes,board,
+            EXISTS(SELECT 1 FROM likes WHERE post_id=? AND user_id=?) liked,
+            EXISTS(SELECT 1 FROM dislikes WHERE post_id=? AND user_id=?) disliked FROM posts WHERE id=?`).bind(id, me.id, id, me.id, id)]);
+        c = again[2].results[0];
+      }
+    }
     const my = c.liked ? 1 : c.disliked ? -1 : 0;
     return { my, liked: !!c.liked, n_likes: c.n_likes, n_dislikes: c.n_dislikes };
   }
@@ -826,21 +839,27 @@ async function handle(req, env, url, ctx) {
     await limit(env, "cmt:" + me.id, 20, 600);
     const id = +r[1];
     const content = text(body.body, LIMITS.comment, "bad_body");
-    await guardNational(env, me, (await env.DB.prepare("SELECT board FROM posts WHERE id=?").bind(id).first())?.board);
     // replies are one level deep: answering a reply joins its thread
     const parentId = body.parent_id ? parseInt(body.parent_id) || 0 : null, createdAt = now();
-    const statements = [env.DB.prepare("SELECT id FROM posts WHERE id=?").bind(id)];
-    if (parentId !== null) statements.push(env.DB.prepare("SELECT id,parent_id FROM comments WHERE id=? AND post_id=?").bind(parentId, id));
-    const insertIndex = statements.length;
-    statements.push(parentId === null
-      ? env.DB.prepare(`INSERT INTO comments(post_id,parent_id,user_id,body,created_at)
-          SELECT ?,NULL,?,?,? WHERE EXISTS(SELECT 1 FROM posts WHERE id=?)`).bind(id, me.id, content, createdAt, id)
-      : env.DB.prepare(`INSERT INTO comments(post_id,parent_id,user_id,body,created_at)
-          SELECT ?,COALESCE(parent_id,id),?,?,? FROM comments WHERE id=? AND post_id=?
-          AND EXISTS(SELECT 1 FROM posts WHERE id=?)`).bind(id, me.id, content, createdAt, parentId, id, id));
-    statements.push(env.DB.prepare("UPDATE posts SET n_comments=n_comments+1 WHERE id=? AND changes()>0").bind(id));
-    const rows = await env.DB.batch(statements), ins = rows[insertIndex];
+    /* the insert skips a country board's post (open = board NOT LIKE 'n-%'); there a member's comment is added after the check */
+    const commentBatch = open => {
+      const cond = open ? "board NOT LIKE 'n-%'" : '1';
+      const statements = [env.DB.prepare("SELECT id,board FROM posts WHERE id=?").bind(id)];
+      if (parentId !== null) statements.push(env.DB.prepare("SELECT id,parent_id FROM comments WHERE id=? AND post_id=?").bind(parentId, id));
+      statements.push(parentId === null
+        ? env.DB.prepare(`INSERT INTO comments(post_id,parent_id,user_id,body,created_at)
+            SELECT ?,NULL,?,?,? WHERE EXISTS(SELECT 1 FROM posts WHERE id=? AND ${cond})`).bind(id, me.id, content, createdAt, id)
+        : env.DB.prepare(`INSERT INTO comments(post_id,parent_id,user_id,body,created_at)
+            SELECT ?,COALESCE(parent_id,id),?,?,? FROM comments WHERE id=? AND post_id=?
+            AND EXISTS(SELECT 1 FROM posts WHERE id=? AND ${cond})`).bind(id, me.id, content, createdAt, parentId, id, id));
+      statements.push(env.DB.prepare("UPDATE posts SET n_comments=n_comments+1 WHERE id=? AND changes()>0").bind(id));
+      return statements;
+    };
+    const insertIndex = parentId === null ? 1 : 2;
+    let rows = await env.DB.batch(commentBatch(true));
     if (!rows[0].results.length || (parentId !== null && !rows[1].results.length)) throw new HttpError(404, "not_found");
+    if (isNational(rows[0].results[0].board)) { await guardNational(env, me, rows[0].results[0].board); rows = await env.DB.batch(commentBatch(false)); }
+    const ins = rows[insertIndex];
     const parent = parentId === null ? null : rows[1].results[0].parent_id || rows[1].results[0].id;
     return { id: ins.meta.last_row_id, comment: { id: ins.meta.last_row_id, parent_id: parent, body: content,
       created_at: createdAt, updated_at: null, nickname: me.nickname, av: me.avatar || null, gone: 0, mine: true } };
