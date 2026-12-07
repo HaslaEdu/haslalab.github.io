@@ -8,7 +8,7 @@
   /* the rating areas (learn-path.js RATING_AREAS); the list is built with them (tools/problemset/build.cjs) */
   const AREAS=[['mechanics','역학','Mechanics'],['em','전자기','Electromagnetism'],['thermal','열·통계','Thermal and statistical'],['optics','광학','Optics'],
     ['fluids','유체역학','Fluid mechanics'],['quantum','양자역학','Quantum mechanics'],['relativity','상대론','Relativity'],['solid','고체물리','Solid-state physics'],
-    ['astro','천체','Astrophysics'],['experiment','실험','Experiment']];
+    ['nuclear','핵물리','Nuclear physics'],['astro','천체','Astrophysics'],['experiment','실험','Experiment']];
   const FIELDS=AREAS.map(a=>a[0]);
   let data=null,dataP=null,stats={},me=null,C=null,shown=PAGE,open='';
   const local=()=>{try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');return v&&typeof v==='object'?{marks:v.marks||{},rating:Number(v.rating)||1200,n:v.n|0}:{marks:{},rating:1200,n:0};}catch(e){return{marks:{},rating:1200,n:0};}};

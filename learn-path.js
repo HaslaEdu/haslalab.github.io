@@ -246,9 +246,9 @@
     {key:'mechanics',name:{ko:'역학',en:'Mechanics'}},{key:'em',name:{ko:'전자기',en:'Electromagnetism'}},
     {key:'thermal',name:{ko:'열 · 통계',en:'Thermal and statistical'}},{key:'optics',name:{ko:'광학',en:'Optics'}},
     {key:'fluids',name:{ko:'유체역학',en:'Fluid mechanics'}},{key:'quantum',name:{ko:'양자역학',en:'Quantum mechanics'}},
-    {key:'relativity',name:{ko:'상대론',en:'Relativity'}},{key:'solid',name:{ko:'고체물리',en:'Solid-state physics'}},
+    {key:'relativity',name:{ko:'상대론',en:'Relativity'}},{key:'solid',name:{ko:'고체물리',en:'Solid-state physics'}},{key:'nuclear',name:{ko:'핵물리',en:'Nuclear physics'}},
     {key:'astro',name:{ko:'천체',en:'Astrophysics'}},{key:'experiment',name:{ko:'실험',en:'Experiment'}}];
-  const RATING_UNIT={'mechanics/fluids':'fluids','modern/special_relativity':'relativity','modern/general_relativity':'relativity','modern/solids':'solid'};
+  const RATING_UNIT={'mechanics/fluids':'fluids','modern/special_relativity':'relativity','modern/general_relativity':'relativity','modern/solids':'solid','modern/nuclear':'nuclear'};
   const RATING_FROM={mechanics:'mechanics',waves:'mechanics',em:'em',thermal:'thermal',optics:'optics',modern:'quantum',experiment:'experiment'};
   const RATING_KEYS=new Set(RATING_AREAS.map(a=>a.key));
   function ratingAreaOf(unit){
@@ -262,6 +262,7 @@
     const t=(Array.isArray(tags)?tags:[]).join(' | ').toLowerCase();
     if(field==='astro')return 'astro';
     if((field==='modern'||field==='mechanics')&&/relativ|lorentz transform|four-vector|spacetime/.test(t))return 'relativity';
+    if(field==='modern'&&/nucle|radioactiv|half-life|isotope|fission|fusion|alpha decay|beta decay|gamma ray|neutron|binding energy|mass defect|particle physics|quark|neutrino/.test(t))return 'nuclear';
     if(field==='modern')return /solid|semiconductor|crystal|band gap|band structure|lattice|superconduct|phonon|transistor|diode/.test(t)?'solid':'quantum';
     if(field==='waves')return /optic|light|interferen|diffraction|thin film|polariz|polaris|lens|slit|laser|refraction/.test(t)?'optics':'mechanics';
     if(field==='mechanics'&&/fluid|buoyan|hydrostat|surface tension|viscos|bernoulli|archimedes/.test(t))return 'fluids';

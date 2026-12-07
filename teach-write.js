@@ -20,7 +20,7 @@
      hints: [string, …],            up to 6 hints, text with $…$
      source: {kind: 'own'|'cited'|'permitted', text: string},   'cited' = adapted from; text names the source
      rating: null | integer 0–4000, difficulty; its band (Novice … Beyond olympiad) is shown beside it
-     topic: '' | 'mechanics'|'em'|'thermal'|'optics'|'fluids'|'quantum'|'relativity'|'solid'|'astro'|'experiment'|'math'|'other'   (required)
+     topic: '' | 'mechanics'|'em'|'thermal'|'optics'|'fluids'|'quantum'|'relativity'|'solid'|'nuclear'|'astro'|'experiment'|'math'|'other'   (required)
      unit: string,                  the blueprint unit for the test paper (optional)
      rights: boolean                the author may share it, and anyone may solve and remix it (required)
    }
@@ -51,7 +51,7 @@
   const SOURCES=[['own','제가 직접 만들었어요','I wrote it'],['cited','다른 문제를 바꿔 만들었어요','Adapted from another problem'],['permitted','허락을 받고 옮겼어요','Used with permission']];
   const TOPICS=[['mechanics','역학','Mechanics'],['em','전자기','Electricity and magnetism'],['thermal','열 · 통계','Thermal and statistical'],['optics','광학','Optics'],
     ['fluids','유체역학','Fluid mechanics'],['quantum','양자역학','Quantum mechanics'],['relativity','상대론','Relativity'],['solid','고체물리','Solid-state physics'],
-    ['astro','천체','Astrophysics'],['experiment','실험','Experiment'],['math','수학적 방법','Math methods'],['other','기타','Other']];
+    ['nuclear','핵물리','Nuclear physics'],['astro','천체','Astrophysics'],['experiment','실험','Experiment'],['math','수학적 방법','Math methods'],['other','기타','Other']];
   const SHARE_TOPIC={math:'other',waves:'mechanics',modern:'quantum'};   /* older drafts' waves and modern go to their rating area */
   const BANDS=[[0,'입문','Novice'],[800,'초급','Beginner'],[1200,'중급','Intermediate'],[1600,'상급','Advanced'],[2000,'숙련','Expert'],[2400,'올림피아드','Olympiad'],
     [3000,'국제 올림피아드','International olympiad'],[3600,'최상위','Beyond olympiad']];
