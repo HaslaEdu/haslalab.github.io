@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_602dfe6b28a37fb5798667b0e5ed4ad8e4f3ba753ff30d6b0553f6b4a79e4d51",
+      "source_id": "src_03c3afc5990ccbbbdad61d7f836b7d69d7d3b6f0491fedd264196beeec48129e",
+      "locator": "practical/P6",
+      "competition": "iao",
+      "year": 2015,
+      "part": "P6",
+      "paper_part": "P6",
+      "problem_number": 6,
+      "problem_code": "P6",
+      "title": "Extinction coefficient and zenith magnitude",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IAO_2015_P_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_P_EN.pdf",
+      "sha256": "7f8481cfde107e76debaf2b967827a44b94bf5586812ec0b518553f3de841f07",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_P_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Compute air mass as secant of zenith distance and relative magnitude as -2.5 log10(n/N). Fit relative magnitude versus air mass, then evaluate at X=1 for the requested zenith observation.",
+      "independent_reference": {
+        "air_mass": [
+          1.29971481,
+          1.42925882,
+          1.53976904,
+          1.66164014,
+          1.73911455,
+          1.89769238
+        ],
+        "relative_magnitudes": [
+          -0.46086808,
+          -0.36186782,
+          -0.31070054,
+          -0.23089765,
+          -0.19061703,
+          -0.02053232
+        ],
+        "least_squares_extinction_mag_per_airmass": 0.69672524546,
+        "least_squares_relative_intercept": -1.37353101182,
+        "zenith_magnitude": 8.96319423364,
+        "outside_atmosphere_magnitude": 8.26646898818
+      },
+      "original_data_table_pdf_pages": [
+        1
+      ],
+      "matching_registered_variants": [
+        {
+          "filename": "IAO_2015_P_A_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_A_EN.pdf",
+          "sha256": "23116fbf80e78a329abe8f4be52010cb4fe6ac848df52b48a9403bc38198e5e1"
+        },
+        {
+          "filename": "IAO_2015_P_B_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_B_EN.pdf",
+          "sha256": "ee4677729852318c97be41f423a161510bca5c7448e0e5634408cda8cbb5be5e"
+        },
+        {
+          "filename": "IAO_2015_P_KO.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_KO.pdf",
+          "sha256": "069ff77972dd264f1d01e0aa94cde84718bfc47560f658963f28fb71417e9178"
+        }
+      ],
+      "manual_grading_note": "The requested zenith value includes one air mass of extinction. Do not return only the extrapolated X=0 magnitude. The calibration uncertainty alone is about 0.011 mag.",
+      "result": "iao-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a46c47af6acf1e5607eff9e52a7a03a9e82df2fdc855b6d5bbb1d24b4545d490",
+      "source_id": "src_0eb07bf7d11924830b4a96040087cc160685189beea9ca34087c0fa85f508656",
+      "locator": "practical/P7α",
+      "competition": "iao",
+      "year": 2015,
+      "part": "P7α",
+      "paper_part": "P7α",
+      "problem_number": 7,
+      "problem_code": "P7α",
+      "title": "Variable-star curve and integer cycle counting",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "time_series_analysis",
+      "filename": "IAO_2015_P_A_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_P_A_EN.pdf",
+      "sha256": "23116fbf80e78a329abe8f4be52010cb4fe6ac848df52b48a9403bc38198e5e1",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_P_A_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Plot the supplied first-night magnitudes, locate its maximum, and search integer cycle counts consistent with every later observed maximum. Use asymmetry and period to choose the intended variable type.",
+      "independent_reference": {
+        "first_night_sampled_maximum_JD": 2452805.4161,
+        "cycles_relative_to_first_maximum": [
+          0,
+          47,
+          49,
+          64,
+          92
+        ],
+        "linear_ephemeris_T0_JD": 2452805.41622771,
+        "period_days": 0.53389230735,
+        "linear_ephemeris_residual_minutes": [
+          -0.1839,
+          -0.3833,
+          0.3589,
+          0.6691,
+          -0.4608
+        ],
+        "intended_classification": "Pulsating"
+      },
+      "original_data_table_pdf_pages": [
+        1
+      ],
+      "matching_registered_variants": [
+        {
+          "filename": "IAO_2015_P_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_EN.pdf",
+          "sha256": "7f8481cfde107e76debaf2b967827a44b94bf5586812ec0b518553f3de841f07"
+        },
+        {
+          "filename": "IAO_2015_P_A_KO.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_A_KO.pdf",
+          "sha256": "9c33dbaa2aba87820b98928b6da3def353c5b17ab7bc12ae62d131ea1a03a1fa"
+        }
+      ],
+      "manual_grading_note": "A single interval between observing nights is not the physical period. Treat the first-night maximum as graphically estimated rather than exact to every printed digit.",
+      "result": "iao-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7588dc1db2165dd42e46937e0cfa8daa082af89f35e0ff19fe8c74c797f11ca5",
+      "source_id": "src_866c23b6a2b8e9d32ea315092394856199ef9bd08d6ca2758149c883223329b8",
+      "locator": "practical/P7β",
+      "competition": "iao",
+      "year": 2015,
+      "part": "P7β",
+      "paper_part": "P7β",
+      "problem_number": 7,
+      "problem_code": "P7β",
+      "title": "Radial-velocity measurements and stellar coordinates",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2015_P_B_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_P_B_EN.pdf",
+      "sha256": "ee4677729852318c97be41f423a161510bca5c7448e0e5634408cda8cbb5be5e",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_P_B_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Measure multiple common absorption lines against the bold laboratory reference at each dated spectrum, convert shifts into radial velocities, fit the annual modulation and infer the stellar direction from the projected terrestrial orbit.",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "matching_registered_variants": [
+        {
+          "filename": "IAO_2015_P_EN.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_EN.pdf",
+          "sha256": "7f8481cfde107e76debaf2b967827a44b94bf5586812ec0b518553f3de841f07"
+        },
+        {
+          "filename": "IAO_2015_P_B_KO.pdf",
+          "origin": "releases/download/pdf-iao/IAO_2015_P_B_KO.pdf",
+          "sha256": "716d56dc6c5f45afed069260bd15a3321931cf195156a2b757ee51322a6825ee"
+        }
+      ],
+      "manual_grading_note": "The dated original spectra are present and have been visually read. A numerical line-picking calibration and coordinate reference are still required for an answer key. Include constant stellar radial velocity, annual phase, inclination ambiguity and measurement uncertainty explicitly.",
+      "result": "iao-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1bf7ebacdb7a338e571803939cc02ab16f4cd7878a0f461228bfb50f7b713027",
+      "source_id": "src_c368d6a33c572fbe859c970ae79363e35ae54ccb0b8c762739f544f98baa7e5d",
+      "locator": "practical/O8",
+      "competition": "iao",
+      "year": 2015,
+      "part": "O8",
+      "paper_part": "O8",
+      "problem_number": 8,
+      "problem_code": "O8",
+      "title": "Month from accelerated lunar motion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2015_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_O_EN.pdf",
+      "sha256": "f1baefb75893647c81a3e65a5f00b5d2b5c9579c4014deddf614c6fccb656226",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Infer the calendar month from lunar motion relative to stars and its changing geometry in the shown animation.",
+      "grading_limitation": "The original two-pass lunar animation and its beginning/end frames are absent.",
+      "missing_reference_material": [
+        "The original two-pass lunar animation and its beginning/end frames are absent."
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "official_timing_minutes": {
+        "reading": 3,
+        "animation_total": 4,
+        "answer": 2
+      },
+      "official_response_format": "Only drawings, plots, formulas, numbers and international astronomical symbols are accepted. Natural-language text is ignored.",
+      "response_format_policy_pdf_page": 1,
+      "result": "iao-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_82ca7e2d46fb1af80f8d865daa74b0b03d789ce9bc34bd3cb9af40cd4cba69f3",
+      "source_id": "src_c368d6a33c572fbe859c970ae79363e35ae54ccb0b8c762739f544f98baa7e5d",
+      "locator": "practical/O9",
+      "competition": "iao",
+      "year": 2015,
+      "part": "O9",
+      "paper_part": "O9",
+      "problem_number": 9,
+      "problem_code": "O9",
+      "title": "Dates and constellations from planetary motion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2015_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_O_EN.pdf",
+      "sha256": "f1baefb75893647c81a3e65a5f00b5d2b5c9579c4014deddf614c6fccb656226",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Track Sun and planet motion against constellations, estimate the displayed start and end dates to the requested one-week accuracy, and list Venus and Mars constellation paths.",
+      "grading_limitation": "The original two-pass planetary animation and its beginning/end frames are absent.",
+      "missing_reference_material": [
+        "The original two-pass planetary animation and its beginning/end frames are absent."
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "official_timing_minutes": {
+        "reading": 2.5,
+        "animation_total": 5,
+        "answer": 2
+      },
+      "official_response_format": "Only drawings, plots, formulas, numbers and international astronomical symbols are accepted. Natural-language text is ignored.",
+      "response_format_policy_pdf_page": 1,
+      "result": "iao-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_a69467bb73c7296c50c13b08c532ef4d1073a7ec9b7fe67687b586d5d388f247",
+      "source_id": "src_c368d6a33c572fbe859c970ae79363e35ae54ccb0b8c762739f544f98baa7e5d",
+      "locator": "practical/O10",
+      "competition": "iao",
+      "year": 2015,
+      "part": "O10",
+      "paper_part": "O10",
+      "problem_number": 10,
+      "problem_code": "O10",
+      "title": "Telescope pointing to a copied cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2015_O_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_O_EN.pdf",
+      "sha256": "f1baefb75893647c81a3e65a5f00b5d2b5c9579c4014deddf614c6fccb656226",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_O_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Point the telescope to the supplied artificial cluster, sketch its apparent star pattern and identify the corresponding constellation by its standard abbreviation.",
+      "grading_limitation": "The artificial cluster target, telescope and pointing environment are absent.",
+      "missing_reference_material": [
+        "The artificial cluster target, telescope and pointing environment are absent."
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "official_timing_minutes": {
+        "total_maximum": 11
+      },
+      "official_response_format": "Only drawings, plots, formulas, numbers and international astronomical symbols are accepted. Natural-language text is ignored.",
+      "response_format_policy_pdf_page": 1,
+      "result": "iao-2015-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

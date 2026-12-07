@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_9434d7af185b4ce0ccf8d86c93d71ab2c70de192f117940e2010a371216de1a8",
+      "source_id": "src_03cda1bebf56c16daab5067162a8edf07d11aae2cc0807da74999819f61a5609",
+      "locator": "practical/P6",
+      "competition": "iao",
+      "year": 2019,
+      "part": "P6",
+      "paper_part": "P6",
+      "problem_number": 6,
+      "problem_code": "P6",
+      "title": "Archived practical problem 6",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "archive_reference",
+      "filename": "IAO_2019_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_P_KO.pdf",
+      "sha256": "279f1c59256f9a780a19f2485febfdcdda5d8bfa6110cd9cbff7d46c76f49555",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "archival_reference_only",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9837a1d34dfce3397362c53b47386895783895bd3a9a1256aace6b883bbdfb87",
+      "source_id": "src_03cda1bebf56c16daab5067162a8edf07d11aae2cc0807da74999819f61a5609",
+      "locator": "practical/P7",
+      "competition": "iao",
+      "year": 2019,
+      "part": "P7",
+      "paper_part": "P7",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Analemma on an east-facing landscape photograph",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IAO_2019_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_P_KO.pdf",
+      "sha256": "279f1c59256f9a780a19f2485febfdcdda5d8bfa6110cd9cbff7d46c76f49555",
+      "pages": 6,
+      "page_range": [
+        4,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 10,
+      "marking_scheme_status": "issuer_solution_total_verified_no_detailed_point_split",
+      "grading_note": "Use the original annual declination and European-sign equation-of-time table to plot the solar analemma on the calibrated east-facing image. Add the celestial equator, current solar point, ecliptic and constant civil clock time.",
+      "original_figure_pdf_pages": [
+        5,
+        6
+      ],
+      "independent_reference": {
+        "constant_civil_time_at_UTC_plus_3": "07:14:32",
+        "equator_angle_to_horizon_deg": 43.06666666666667,
+        "linearized_height_offset_deg": "delta*sin(phi) - eta_angle*cos(phi)",
+        "linearized_azimuth_offset_toward_south_deg": "-delta*cos(phi) - eta_angle*sin(phi)"
+      },
+      "manual_grading_note": "The source assumes a locally flat sky projection. The supplied solution’s printed horizontal-offset expression omits the declination term although its drawing includes the declination displacement. Include both terms and convert equation-of-time minutes to angular units.",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_P_S_KO.pdf",
+      "official_solution_sha256": "f5382b0862bef115cf28f44c7ee580b299b1913ba763eda691fd1deedb3876b4",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "total",
+          "kind": "substance_over_wording",
+          "pdf_page": 1,
+          "condition": "Credit the correctly executed reasoning or construction; the outline does not require literal reproduction of named formulae or prose."
+        }
+      ],
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9ede2195c8549040ab0aaad661cd554959ebc823ea36ddef9a2aa216745e4ea5",
+      "source_id": "src_3f04951bde271e352818700e76d7cd17b1b73f844be5325915bf3988f752dd38",
+      "locator": "observation/O8",
+      "competition": "iao",
+      "year": 2019,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 8,
+      "problem_code": "O8",
+      "title": "Angular separation of Capella and Deneb",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2019_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "sha256": "700a0a0898cddc14a26f2383917074d8ce1988b2782486bc1ce9cf200ae86de3",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 2.5,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_note": "Estimate the on-sky angular separation of Capella and Deneb. The official reference is 78 degrees with explicit full- and half-credit tolerances.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "rubric_reference": {
+        "angle_degrees": 78
+      },
+      "observational_skill": "angular_estimation",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_O_S_KO.pdf",
+      "official_solution_sha256": "c0402dddf12f2e788c1899aeef745049deec03e11ec8153ee9d8e909175165c4",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        2.5
+      ],
+      "paper_maximum_points": 20,
+      "manual_grading_note": "The source prints B as 55 percent although the three B tasks total 50 percent and ten points. The explicit point totals sum to twenty. Live pointing and observation remain held pending the required environment.",
+      "official_partial_credit_policies": [
+        {
+          "section": "total",
+          "kind": "full_credit_tolerance",
+          "pdf_page": 1,
+          "condition": "Absolute angular error at most five degrees earns 2.5 points."
+        },
+        {
+          "section": "total",
+          "kind": "half_credit_tolerance",
+          "pdf_page": 1,
+          "condition": "Absolute angular error greater than five and at most ten degrees earns half credit, 1.25 points."
+        }
+      ],
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_fa88767211bd98e10e18fdc2794477cc21a999ffc6dd019bef6d140c0e27e359",
+      "source_id": "src_3f04951bde271e352818700e76d7cd17b1b73f844be5325915bf3988f752dd38",
+      "locator": "observation/O9",
+      "competition": "iao",
+      "year": 2019,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 9,
+      "problem_code": "O9",
+      "title": "Bright stars passing close to the local zenith",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2019_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "sha256": "700a0a0898cddc14a26f2383917074d8ce1988b2782486bc1ce9cf200ae86de3",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 4.5,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_note": "Find three stars brighter than magnitude 1.5 whose daily paths pass within ten degrees of the venue zenith. Order does not matter.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "rubric_reference": {
+        "unordered_stars": [
+          "alpha Cyg",
+          "alpha Lyr",
+          "alpha Aur"
+        ]
+      },
+      "observational_skill": "star_identification",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_O_S_KO.pdf",
+      "official_solution_sha256": "c0402dddf12f2e788c1899aeef745049deec03e11ec8153ee9d8e909175165c4",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        4.5
+      ],
+      "paper_maximum_points": 20,
+      "manual_grading_note": "The source prints B as 55 percent although the three B tasks total 50 percent and ten points. The explicit point totals sum to twenty. Live pointing and observation remain held pending the required environment.",
+      "official_section_scores": {
+        "star_A": 1.5,
+        "star_B": 1.5,
+        "star_C": 1.5
+      },
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_188b35fd5499c40c89f51c2b78ef68439923f267c0f91ac8f011496479a89d5d",
+      "source_id": "src_3f04951bde271e352818700e76d7cd17b1b73f844be5325915bf3988f752dd38",
+      "locator": "observation/O10",
+      "competition": "iao",
+      "year": 2019,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 10,
+      "problem_code": "O10",
+      "title": "Ancient northern declination of an ecliptic constellation",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2019_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "sha256": "700a0a0898cddc14a26f2383917074d8ce1988b2782486bc1ce9cf200ae86de3",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 3,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_note": "Identify the ecliptic-crossed constellation whose alpha star reached the northernmost declination at 11000 BC, using precession-aware geometry.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "rubric_reference": {
+        "issuer_constellation": "Ophiuchus"
+      },
+      "observational_skill": "precession",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_O_S_KO.pdf",
+      "official_solution_sha256": "c0402dddf12f2e788c1899aeef745049deec03e11ec8153ee9d8e909175165c4",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        3
+      ],
+      "paper_maximum_points": 20,
+      "manual_grading_note": "The source prints B as 55 percent although the three B tasks total 50 percent and ten points. The explicit point totals sum to twenty. Live pointing and observation remain held pending the required environment.",
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_31a2e63cbc2791316ba4ba59b59099c480c75a3695f93135ab9f2689641adca0",
+      "source_id": "src_3f04951bde271e352818700e76d7cd17b1b73f844be5325915bf3988f752dd38",
+      "locator": "observation/O11",
+      "competition": "iao",
+      "year": 2019,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 11,
+      "problem_code": "O11",
+      "title": "Acquiring M31 in a telescope",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2019_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "sha256": "700a0a0898cddc14a26f2383917074d8ce1988b2782486bc1ce9cf200ae86de3",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 3,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_note": "Point the telescope so the examiner can see M31 in the eyepiece.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "rubric_reference": {
+        "examiner_criterion": "M31 is visible in the eyepiece"
+      },
+      "observational_skill": "telescope_pointing",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_O_S_KO.pdf",
+      "official_solution_sha256": "c0402dddf12f2e788c1899aeef745049deec03e11ec8153ee9d8e909175165c4",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        3
+      ],
+      "paper_maximum_points": 20,
+      "manual_grading_note": "The source prints B as 55 percent although the three B tasks total 50 percent and ten points. The explicit point totals sum to twenty. Live pointing and observation remain held pending the required environment.",
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_2b54d93f2c102409ff6f94eecb12e98bb52da0c0965fb700666bc5ede92fa7de",
+      "source_id": "src_3f04951bde271e352818700e76d7cd17b1b73f844be5325915bf3988f752dd38",
+      "locator": "observation/O12",
+      "competition": "iao",
+      "year": 2019,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 12,
+      "problem_code": "O12",
+      "title": "Identifying the two bright companions of M31",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2019_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "sha256": "700a0a0898cddc14a26f2383917074d8ce1988b2782486bc1ce9cf200ae86de3",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 4,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_note": "Find the two nearby Messier objects and record both their catalogue numbers and directions relative to the M31 bulge.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "rubric_reference": {
+        "unordered_object_direction_pairs": [
+          [
+            "M32",
+            "S"
+          ],
+          [
+            "M110",
+            "NW"
+          ]
+        ]
+      },
+      "observational_skill": "object_identification",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_O_S_KO.pdf",
+      "official_solution_sha256": "c0402dddf12f2e788c1899aeef745049deec03e11ec8153ee9d8e909175165c4",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        4
+      ],
+      "paper_maximum_points": 20,
+      "manual_grading_note": "The source prints B as 55 percent although the three B tasks total 50 percent and ten points. The explicit point totals sum to twenty. Live pointing and observation remain held pending the required environment.",
+      "official_section_scores": {
+        "M32_name": 1,
+        "M32_direction": 1,
+        "M110_name": 1,
+        "M110_direction": 1
+      },
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_4d4314fefed8f4218082a58d6dfdb197256f626bdbd42f47bbde17d365d2d87b",
+      "source_id": "src_3f04951bde271e352818700e76d7cd17b1b73f844be5325915bf3988f752dd38",
+      "locator": "observation/O13",
+      "competition": "iao",
+      "year": 2019,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 13,
+      "problem_code": "O13",
+      "title": "Acquiring Neptune from a supplied chart",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2019_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "sha256": "700a0a0898cddc14a26f2383917074d8ce1988b2782486bc1ce9cf200ae86de3",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2019_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": 3,
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_note": "Use the supplied chart to center Neptune and show the examiner the eyepiece view.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "rubric_reference": {
+        "examiner_criterion": "Neptune is visible in the eyepiece"
+      },
+      "observational_skill": "telescope_pointing",
+      "official_solution": "releases/download/pdf-iao/IAO_2019_O_S_KO.pdf",
+      "official_solution_sha256": "c0402dddf12f2e788c1899aeef745049deec03e11ec8153ee9d8e909175165c4",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_section_maximum_points": [
+        3
+      ],
+      "paper_maximum_points": 20,
+      "manual_grading_note": "The source prints B as 55 percent although the three B tasks total 50 percent and ten points. The explicit point totals sum to twenty. Live pointing and observation remain held pending the required environment.",
+      "result": "iao-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

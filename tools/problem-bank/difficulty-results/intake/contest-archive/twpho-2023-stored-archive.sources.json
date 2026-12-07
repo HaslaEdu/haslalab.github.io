@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_eecae3982ee4250b8e20131377830fc92aae019363e6da6a3ccbd475a277235e",
+      "source_id": "src_9d5e3b5f11968d6e9e76ce88a397eb5fb6c208a26e3bec5c0e071c4dfd93299c",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2023,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "answer_type": "written",
+      "title": "Three optical methods for measuring liquid refractive index",
+      "filename": "TWPhO_2023_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "pages": 15,
+      "page_range": [
+        3,
+        4
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 9,
+        "B": 8,
+        "C": 8
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          5
+        ],
+        "B": [
+          2,
+          6
+        ],
+        "C": [
+          8
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "official_solution_sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2023_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=10",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "official_rubric_revision": "2023-02-13",
+      "grading_note": "Use both prism faces, two distinct critical-angle ring paths, and a double-pass interferometer. The first minimum after mirror movement gives phase only modulo one fringe. The thickness condition alone does not fix the unwrapped refractive index without an additional bound on the added optical path.",
+      "grading_status": "hold_interferometer_fringe_order_unfixed",
+      "official_method_credit": {
+        "A": 5,
+        "B": 4,
+        "C": 4
+      },
+      "result": "twpho-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_10a172bf53153c24ff99a6d7e6e5bee923c69642bb9397bae43b726238e98589",
+      "source_id": "src_9d5e3b5f11968d6e9e76ce88a397eb5fb6c208a26e3bec5c0e071c4dfd93299c",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2023,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "answer_type": "written",
+      "title": "Momentum-flux drag in a simplified atmospheric descent model",
+      "filename": "TWPhO_2023_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "pages": 15,
+      "page_range": [
+        5,
+        5
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 6,
+        "B": 6,
+        "C": 5,
+        "D": 3,
+        "E": 5
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          4
+        ],
+        "B": [
+          6
+        ],
+        "C": [
+          2,
+          2,
+          1
+        ],
+        "D": [
+          3
+        ],
+        "E": [
+          2,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=5",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "official_solution_sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2023_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=11",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "official_rubric_revision": "2023-02-13",
+      "grading_note": "Read the angle from downward vertical and distinguish the component equations from the drag-only stage. The key and numerical example use positive pressure increase along the descent, while the problem defines the pressure difference in the opposite order for a downward step.",
+      "grading_status": "accept_consistent_pressure_difference_sign",
+      "official_secondary_credit": {
+        "B_correct_method_wrong_sign": 2
+      },
+      "result": "twpho-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_efd5b0eb8c4d5b3ff18122714f3342890c4ac351a79ffe8e9cf61d3083fb7ee5",
+      "source_id": "src_9d5e3b5f11968d6e9e76ce88a397eb5fb6c208a26e3bec5c0e071c4dfd93299c",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2023,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "answer_type": "written",
+      "title": "Pressure equalization and mixing in three insulated gas compartments",
+      "filename": "TWPhO_2023_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "pages": 15,
+      "page_range": [
+        6,
+        6
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 9,
+        "B": 8,
+        "C": 8
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          5
+        ],
+        "B": [
+          4,
+          4
+        ],
+        "C": [
+          2,
+          6
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=6",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "official_solution_sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2023_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_rubric_revision": "2023-02-13",
+      "grading_note": "The key sets equal final pressure with each compartment adiabatic and reversible. The initial free piston release from unequal pressures cannot satisfy those endpoints while conserving total internal energy in the closed rigid container. A controlled extraction of work or a dissipative model would be needed.",
+      "grading_status": "hold_free_release_inconsistent_with_reversible_endpoints",
+      "result": "twpho-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_24089fa5dfe64968c378990c7b64065636a254e4023f0574eee028fdda71d585",
+      "source_id": "src_9d5e3b5f11968d6e9e76ce88a397eb5fb6c208a26e3bec5c0e071c4dfd93299c",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2023,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "answer_type": "written",
+      "title": "Electrostatic compression and charging work of an elastic membrane",
+      "filename": "TWPhO_2023_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "pages": 15,
+      "page_range": [
+        7,
+        7
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 5,
+        "C": 5,
+        "D": 5,
+        "E": 5
+      },
+      "official_criterion_points": {
+        "A": [
+          1,
+          4
+        ],
+        "B": [
+          5
+        ],
+        "C": [
+          2,
+          2,
+          1
+        ],
+        "D": [
+          1,
+          2,
+          2
+        ],
+        "E": [
+          5
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=7",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "official_solution_sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2023_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=13",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "official_rubric_revision": "2023-02-13",
+      "grading_note": "Compute mutual sheet attraction and the resulting membrane thickness. Maximize voltage along the quasistatic charging curve, then compare the electrical and elastic energies at threshold and at contact. The exact threshold is an infimum if the pump switches off only above it.",
+      "official_secondary_credit": {
+        "E_correct_collapse_concept": 1
+      },
+      "result": "twpho-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_51674c4ffaaf5b18594f69358d28284683fe9cda6ebfab6868cdd458b2853f34",
+      "source_id": "src_9d5e3b5f11968d6e9e76ce88a397eb5fb6c208a26e3bec5c0e071c4dfd93299c",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2023,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "answer_type": "written",
+      "title": "Method of images at a grounded plane and a conducting wedge",
+      "filename": "TWPhO_2023_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "pages": 15,
+      "page_range": [
+        8,
+        8
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A(i)": 3,
+        "A(ii)": 4,
+        "B(i)": 3,
+        "B(ii)": 4,
+        "C(i)": 4,
+        "C(ii)": 7
+      },
+      "official_criterion_points": {
+        "A(i)": [
+          1,
+          2
+        ],
+        "A(ii)": [
+          4
+        ],
+        "B(i)": [
+          3
+        ],
+        "B(ii)": [
+          1,
+          3
+        ],
+        "C(i)": [
+          2,
+          2
+        ],
+        "C(ii)": [
+          3,
+          2,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=8",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "official_solution_sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2023_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=14",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "official_rubric_revision": "2023-02-13",
+      "grading_note": "Use normal field for induced surface charge and the half factor for induced-charge energy. Generate both alternating-sign families of mirror charges for the wedge and reduce the distances to angular chord lengths.",
+      "result": "twpho-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7b90c7773d14d9cd77cdcae75127ebcbfffe1779b30e4b7c43c72234b3305e74",
+      "source_id": "src_9d5e3b5f11968d6e9e76ce88a397eb5fb6c208a26e3bec5c0e071c4dfd93299c",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2023,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "answer_type": "written",
+      "title": "Longitudinal waves in an elastic bar with two attached masses",
+      "filename": "TWPhO_2023_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "pages": 15,
+      "page_range": [
+        9,
+        9
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 7,
+        "B": 6,
+        "C": 5,
+        "D": 3,
+        "E": 4
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "B": [
+          2,
+          2,
+          2
+        ],
+        "C": [
+          2,
+          2,
+          1
+        ],
+        "D": [
+          3
+        ],
+        "E": [
+          2,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=9",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2023_T_ZH.pdf",
+      "official_solution_sha256": "e63769e78505b2bd82cc7c6a5b32422dc8549d26080f1eb43512d648d66cb5d0",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2023_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2023/solutions.pdf#page=15",
+      "official_solution_page_range": [
+        15,
+        15
+      ],
+      "official_rubric_revision": "2023-02-13",
+      "grading_note": "Derive the axial wave equation and impose force balances on both end masses to identify the eigenvalue condition. Expand the lowest-frequency relation in the small bar mass and use zero external horizontal force to establish the center-of-mass property.",
+      "official_secondary_credit": {
+        "B_correct_speed_without_derivation": 1
+      },
+      "result": "twpho-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

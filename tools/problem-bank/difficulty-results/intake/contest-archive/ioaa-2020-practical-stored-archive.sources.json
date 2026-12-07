@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_fb5bbd59bbddfeed8bb2e1059ccc764839dfecb5b888cc9a04061ceb8e000833",
+      "source_id": "src_e215833e08d7e9ebdf583976b7d6d028b6711c9e9e569094b73d025388df6e51",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Active galactic nucleus reverberation mapping",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astronomy",
+      "filename": "IOAA_2020_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_Q-D1_EN.pdf",
+      "sha256": "516821eb90a696d855adaad25f12feada9ab006468c0c84f0346b05b168d0958",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "a": 1,
+        "b": 3,
+        "c": 2,
+        "d": 5,
+        "e": 4
+      },
+      "official_section_maximum_points": [
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_Q-D1_EN.pdf",
+      "official_solution_sha256": "516821eb90a696d855adaad25f12feada9ab006468c0c84f0346b05b168d0958",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_Q-D1_EN.pdf",
+      "official_marking_scheme_sha256": "516821eb90a696d855adaad25f12feada9ab006468c0c84f0346b05b168d0958",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Data_Analysis_solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "needs_review",
+      "grading_note": "Read two light curves and an emission profile, convert the time delay to a radius and angular separation, then estimate a virial mass. The broad component must be distinguished from the narrow peak.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Data_Analysis_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        1,
+        3
+      ],
+      "paper_maximum_points": 120,
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2020_D_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "Accept 15–25 days for the lag estimated from the repeated rise, dip and peak features."
+        },
+        {
+          "section": "d",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Two points for measuring the line width and central wavelength, two for converting to a dispersion and one for its numerical value."
+        },
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The plotted composite reaches half of its narrow peak within a smaller span than the stated 85 angstroms. A broad-component measurement must justify how the narrow core or continuum is removed."
+        }
+      ],
+      "manual_grading_sections": [
+        "d",
+        "e"
+      ],
+      "grading_eligible": false,
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_a70f226d13865696fbdd5f10d105870e6c5407f6509a313d3d500e6486ad468f",
+      "source_id": "src_f7e714f8c04f4893f5bc4e0be0cafb5fb862386176bebca03792d22b59f6f673",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Reconstructing an orbit from a minor planet’s parallax",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2020_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_Q-D2_EN.pdf",
+      "sha256": "e9f744b39e925486ee9d7e4723a86e54dc2f464e46c7554b446beebe477f118e",
+      "pages": 5,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 50,
+      "official_section_scores": {
+        "a": 38,
+        "b": 6,
+        "c": 6
+      },
+      "official_section_maximum_points": [
+        38,
+        6,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_Q-D2_EN.pdf",
+      "official_solution_sha256": "e9f744b39e925486ee9d7e4723a86e54dc2f464e46c7554b446beebe477f118e",
+      "official_solution_page_range": [
+        2,
+        5
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_Q-D2_EN.pdf",
+      "official_marking_scheme_sha256": "e9f744b39e925486ee9d7e4723a86e54dc2f464e46c7554b446beebe477f118e",
+      "official_marking_scheme_page_range": [
+        2,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Data_Analysis_solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "needs_review",
+      "grading_note": "Convert longitude and parallax to heliocentric positions, reject a suspect epoch, recover the major axis, eccentricity and period, and propagate observational error. The key uses half the explicitly stated observational baseline.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Data_Analysis_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        4,
+        4
+      ],
+      "paper_maximum_points": 120,
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2020_D_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Grade the 11 coordinate rows independently for two points each, with separate credit for finding the outlier and plotting the orbit and line of apsides."
+        },
+        {
+          "section": "a",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The written baseline is two Earth radii, while the worked model uses one Earth radius. State whether the tabulated p is full or horizontal parallax. Credit a consistent convention under manual review."
+        },
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "The worked solution uses a parallax error not supplied in the prompt, and the published question version also requests a solar mass error. Accept a justified uncertainty model or an explicit symbolic propagation."
+        }
+      ],
+      "simulator_query": "task=D2",
+      "manual_grading_sections": [
+        "a",
+        "b",
+        "c"
+      ],
+      "grading_eligible": false,
+      "reproduced_orbit_with_key_parallax_convention": {
+        "semi_major_axis_au": 2.96845,
+        "eccentricity": 0.34203,
+        "period_years": 5.1144
+      },
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_36bd88a0321bd4876c3a52995688fb6bd30d0d59882e1c2a24069d47cdaa32ba",
+      "source_id": "src_a3e087f50bd3a8191a9ef13015af9af6797ac37572cdcd213a80e906ad367d20",
+      "locator": "experiment/D3",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "D3",
+      "paper_part": "D3",
+      "problem_number": 1,
+      "problem_code": "D3",
+      "title": "Spectroscopic and astrometric evidence for a hypervelocity star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2020_Q-D3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_Q-D3_EN.pdf",
+      "sha256": "aeb12582a2dcbdebb9753edc9d8c9c91bd885451ceaac6558951e90e9307a8d4",
+      "pages": 7,
+      "page_range": [
+        1,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_Q-D3_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 55,
+      "official_section_scores": {
+        "a": 7,
+        "b": 18,
+        "c": 17,
+        "d": 6,
+        "e": 2,
+        "f": 3,
+        "g": 2
+      },
+      "official_section_maximum_points": [
+        7,
+        18,
+        17,
+        6,
+        2,
+        3,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_Q-D3_EN.pdf",
+      "official_solution_sha256": "aeb12582a2dcbdebb9753edc9d8c9c91bd885451ceaac6558951e90e9307a8d4",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_Q-D3_EN.pdf",
+      "official_marking_scheme_sha256": "aeb12582a2dcbdebb9753edc9d8c9c91bd885451ceaac6558951e90e9307a8d4",
+      "official_marking_scheme_page_range": [
+        1,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Data_Analysis_solutions_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Read a stellar spectrum, compare spectral templates, infer two distance branches, and combine the Doppler and proper-motion constraints with a Galactic mass model. The separate issuer question file supplies the appendix references.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Data_Analysis_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        5,
+        7
+      ],
+      "paper_maximum_points": 120,
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2020_D_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "The worked key accepts a spectral type within B8–A0 with supported comparison to the standard spectra."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Treat the two luminosity classes separately for the distance and Gaia detectability. The Galactic-centre geometry also has sketch credit."
+        },
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "The key corrects the line-of-sight speed for the Sun’s motion but uses the heliocentric proper-motion component directly. Allow a consistent frame correction and uncertainty treatment."
+        },
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 6,
+          "condition": "The key treats the mass as truncated at the target radius. If the listed profile is continued to infinity, its exterior potential changes the escape criterion and the result depends on truncation."
+        }
+      ],
+      "simulator_query": "task=D3",
+      "issuer_original_problem_appendices": [
+        8,
+        13
+      ],
+      "original_observation_material": "spectral_templates_and_luminosity_table",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "f"
+      ],
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_7560a0d268d55cab34e25c831cb37c96f45902229d164c2253580c7c39bf7c52",
+      "source_id": "src_11437daf22d313a934c795e75bfe528057e2957d79e7f5ae1509d7bea0d7f112",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "NEOWISE star chart and solar direction",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2020_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "pages": 9,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "bright_star_matches": 5,
+        "sun_constellation": 2,
+        "sun_chart_point": 3,
+        "gas_tail_direction": 2,
+        "comet_constellation": 3
+      },
+      "official_section_maximum_points": [
+        5,
+        2,
+        3,
+        2,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_solution_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_marking_scheme_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "needs_review",
+      "grading_note": "Identify five depicted stars, locate the Sun’s constellation and chart-side direction, determine the anti-solar comet tail and recognize the comet’s constellation. Order is defined by the depicted field.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        1,
+        3
+      ],
+      "paper_maximum_points": 80,
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "sun_chart_point",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The stored annotated answer copy marks this canvas item ungraded despite the three-point printed cap. The issuer version includes a normalized target ellipse."
+        }
+      ],
+      "original_unmarked_figure_pdf_page": 3,
+      "manual_grading_sections": [
+        "sun_chart_point"
+      ],
+      "grading_eligible": false,
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_e1373047604912b6659d731b31544a03c4838ae1d386a7bda3bacbbd34fae46c",
+      "source_id": "src_11437daf22d313a934c795e75bfe528057e2957d79e7f5ae1509d7bea0d7f112",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "NEOWISE photograph from the MAGIC telescopes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2020_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "pages": 9,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "official_section_scores": {
+        "latitude": 5,
+        "time_of_night": 3,
+        "gas_and_dust_tails": 2
+      },
+      "official_section_maximum_points": [
+        5,
+        3,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_solution_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_solution_page_range": [
+        3,
+        5
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_marking_scheme_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_marking_scheme_page_range": [
+        3,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "needs_review",
+      "grading_note": "Use the photographed horizon, twilight and visible comet morphology to estimate the site latitude and observing phase and distinguish the two tails.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        3,
+        5
+      ],
+      "paper_maximum_points": 80,
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "latitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The published expected latitude is 30 degrees with a ten percent tolerance."
+        },
+        {
+          "section": "time_of_night",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 4,
+          "condition": "The prompt cap is three points for the observation phase. The issuer document radio annotation gives five to the evening response."
+        }
+      ],
+      "original_unmarked_figure_pdf_page": 4,
+      "manual_grading_sections": [
+        "time_of_night"
+      ],
+      "grading_eligible": false,
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_02c204f8a2ee6d3508beac7c93a806ed8ead7ec131d8c14d8c4b1fbd18d5d4cc",
+      "source_id": "src_11437daf22d313a934c795e75bfe528057e2957d79e7f5ae1509d7bea0d7f112",
+      "locator": "experiment/O3",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "O3",
+      "title": "All-sky field orientation and source identification",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2020_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "pages": 9,
+      "page_range": [
+        5,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 40,
+      "official_section_scores": {
+        "canvas_directions_and_objects": 26,
+        "observatory_latitude": 4,
+        "sidereal_time": 4,
+        "galactic_equator": 6
+      },
+      "official_section_maximum_points": [
+        26,
+        4,
+        4,
+        6
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_solution_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_solution_page_range": [
+        5,
+        7
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_marking_scheme_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_marking_scheme_page_range": [
+        5,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Orient an all-sky image and identify planets, deep-sky objects and constellations, then infer latitude, local sidereal time and the Galactic equator intersections. The saved local canvas is annotated.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        5,
+        8
+      ],
+      "paper_maximum_points": 80,
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "canvas_directions_and_objects",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "The header caps the canvas at 26. The prose subgroups sum to 28. The issuer version defines 26 eligible one-point targets, with one point each for north and east."
+        },
+        {
+          "section": "observatory_latitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "The expected estimate is 58 degrees with a five percent tolerance."
+        },
+        {
+          "section": "sidereal_time",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "The accepted estimate is 20:21–20:51, inclusive."
+        },
+        {
+          "section": "galactic_equator",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 7,
+          "condition": "The issuer checkbox key awards half a point apiece for the twelve listed constellations."
+        }
+      ],
+      "annotated_figure_pdf_page": 6,
+      "original_observation_material": "unmarked_full_sky_canvas",
+      "official_rubric_grouped_scores": {
+        "north_east": 2,
+        "planets": 3,
+        "deep_sky": 6,
+        "constellation_centres": 15
+      },
+      "grading_eligible": false,
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_f5048c92130746c2c026cef5560db373cf8a6150047ab97e5d520126f64bc273",
+      "source_id": "src_11437daf22d313a934c795e75bfe528057e2957d79e7f5ae1509d7bea0d7f112",
+      "locator": "experiment/O4",
+      "competition": "ioaa",
+      "year": 2020,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "O4",
+      "title": "Recovering missing stars and planets in the Tallinn sky map",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2020_O1i_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "pages": 9,
+      "page_range": [
+        7,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "planets": 4,
+        "missing_stars": 8,
+        "mars_right_ascension": 3
+      },
+      "official_section_maximum_points": [
+        4,
+        8,
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_solution_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2020_O1i_EN.pdf",
+      "official_marking_scheme_sha256": "627bda0852255df2e2676feb669bf32c01b71c13564c9bd909310f70de3819e4",
+      "official_marking_scheme_page_range": [
+        7,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "marking_scheme_status": "issuer_original_and_annotated_key_versions_compared",
+      "grading_status": "source_verified",
+      "grading_note": "Compare the original projection with expected visible planets, recover four missing bright Bayer stars, and read the approximate right ascension of Mars. The local key has a floor and different penalties by incorrect planet.",
+      "practice_prompt_scope": "numbered_stem_and_unmarked_figures_only",
+      "issuer_original_problem": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/GeCAA/Observation_2020_GeCAA.pdf",
+      "issuer_original_problem_page_range": [
+        8,
+        11
+      ],
+      "paper_maximum_points": 80,
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "planets",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 9,
+          "condition": "The official answer export assigns one point each for Jupiter, Saturn, Uranus and Neptune."
+        },
+        {
+          "section": "planets",
+          "kind": "deduction",
+          "pdf_page": 9,
+          "condition": "The stored annotated key deducts two for Earth, one each for Venus and Mercury, and floors this section at zero."
+        },
+        {
+          "section": "mars_right_ascension",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Accept the rounded results 01:40, 01:50 or 02:00."
+        }
+      ],
+      "original_unmarked_figure_pdf_page": 8,
+      "result": "ioaa-2020-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    }
+  ]
+}

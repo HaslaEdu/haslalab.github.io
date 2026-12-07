@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_a8d6992729756165adce313604882d8612b0ee27e6c227b50aa3adf07cc49475",
+      "source_id": "src_be6badf1f78208b3fc618e522ecf3ee45f2595639afeddb60903a4b4f2bea085",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2024,
+      "part": "E1",
+      "title": "Heat Conduction in a Copper Rod",
+      "filename": "IPhO_2024_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2024_E1_EN.pdf",
+      "sha256": "b3b1f0bff9aecfb4e0f9e657748d4af98433a286bbec4c3deb219f259f7f7f4a",
+      "pages": 10,
+      "language": "EN",
+      "simulator": "sim/ipho2024_E1_web.html",
+      "paper_part": "E1",
+      "page_range": [
+        1,
+        10
+      ],
+      "answer_type": "written",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ipho/IPhO_2024_S1.pdf",
+      "official_solution_sha256": "a878d383526f75862a6f320d476d54c185296c65cbe5298ff629fe4c5d12a929",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original problem and official experimental marking evidence checked",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        3.9,
+        4.1,
+        2
+      ],
+      "grading_status": "keep_two_length_configurations_and_unknown_power_fit",
+      "grading_note": "Map sensor readings to temperature and preserve the decay correction. The short rod gives 3.9 points; the long-rod measurements and model carry the response past half.",
+      "result": "ipho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_cab05d5dc47e25a211e9520bd29286e9abee112e1a4196ef381ba1da16f31e2d",
+      "source_id": "src_9e6990d180b3683192182082b8b62d46723f4c297e2cbac424df0ad3e060a2db",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2024,
+      "part": "E2",
+      "title": "Diffraction from Phase Steps",
+      "filename": "IPhO_2024_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2024_E2_EN.pdf",
+      "sha256": "5b2694682b0035a7d04801bc92bed8e1f97e97450b73a44577018345204e7434",
+      "pages": 11,
+      "language": "EN",
+      "simulator": "sim/ipho2024_E2_web.html",
+      "paper_part": "E2",
+      "page_range": [
+        1,
+        11
+      ],
+      "answer_type": "written",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ipho/IPhO_2024_S2.pdf",
+      "official_solution_sha256": "3bc21d2c2f078e928300882e7d89f5e4d9bad2c85708afc15048880df08e8cb6",
+      "official_solution_page_range": [
+        1,
+        10
+      ],
+      "official_solution_review": "Original problem and official experimental marking evidence checked",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        2,
+        1.6,
+        1.6,
+        4.8
+      ],
+      "grading_status": "state_physical_root_and_propagate_calibration_uncertainty",
+      "grading_note": "The two algebraic roots can both be positive. Use the refractive-index regime of the given liquid to select the intended root. The worked error illustration explicitly neglects some thickness dependencies.",
+      "result": "ipho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_25aea3cd1ad5c5cafd1831665e038fcdd3e0115685199d2904b42e7bb0dbeea9",
+      "source_id": "src_dfd263a78fe4ad07b2e3bc3056fd44c7c0365fd039c4c7af8c7344b966541795",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2025,
+      "part": "E1",
+      "title": "Earth's Magnetic Field Measurement",
+      "filename": "IPhO_2025_E1_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2025_E1_EN.pdf",
+      "sha256": "eae8d246bbd812547299a4d126281138f1225a4eaa6da8298f6bfb4570e4b314",
+      "pages": 6,
+      "language": "EN",
+      "simulator": "sim/ipho2025_E1_web.html",
+      "paper_part": "E1",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ipho/IPhO_2025_S1.pdf",
+      "official_solution_sha256": "b82d635a27ef6bba42d5fa67146e2114ca9c2bf13bded41c6c0ebd5b082c4cd3",
+      "official_solution_page_range": [
+        1,
+        16
+      ],
+      "official_solution_review": "Original problem and official experimental marking evidence checked",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        4.2,
+        5.8
+      ],
+      "grading_status": "use_independent_moment_estimates_and_length_dependent_torsion",
+      "grading_note": "Part A gives 4.2 points for the apparatus calibration and two moment estimates. Part B uses several wire lengths and separates torsional and magnetic restoring effects.",
+      "result": "ipho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_7453b3b86038ccf8786d466c4ddf40fa413af363a0672c5111dac6ca3479afce",
+      "source_id": "src_d332e07e78de0166534327b1321f58245354712398c91f1e457b58f08d4e4583",
+      "locator": "experiment/E2",
+      "competition": "ipho",
+      "year": 2025,
+      "part": "E2",
+      "title": "Sand Craters and Dunes",
+      "filename": "IPhO_2025_E2_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2025_E2_EN.pdf",
+      "sha256": "52e680658d4b701e4fe0d78a342130cdedbe312fefebac4f17f131617eb98572",
+      "pages": 7,
+      "language": "EN",
+      "simulator": "sim/ipho2025_E2_web.html",
+      "paper_part": "E2",
+      "page_range": [
+        1,
+        7
+      ],
+      "answer_type": "written",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ipho/IPhO_2025_S2.pdf",
+      "official_solution_sha256": "704b6852472f728587d8593539bb9d0d83cb3eadbf5df2ccefbd2852632704bd",
+      "official_solution_page_range": [
+        1,
+        13
+      ],
+      "official_solution_review": "Original problem and official experimental marking evidence checked",
+      "maximum_points": 10,
+      "printed_part_maximum_points": [
+        4,
+        6
+      ],
+      "grading_status": "grade_independent_crater_and_sand_trapping_parts",
+      "grading_note": "The publisher prints one E2 problem with independent parts A and B that may be attempted in either order. Preserve independent scores and the official sample-count, fit and error-bar criteria.",
+      "independent_scored_parts": {
+        "A": {
+          "title": "Crater formation",
+          "maximum_points": 4
+        },
+        "B": {
+          "title": "Sand trapping",
+          "maximum_points": 6
+        }
+      },
+      "result": "ipho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c62677c93b391b83e313072c96a1deb658a4b2ecdeac29f82bf50c88e4da8d8b",
+      "source_id": "src_57d7d1c7c8beac5e8df76a649873dd34f558af7f750357f6be0804a307daf0f7",
+      "locator": "experiment/E1",
+      "competition": "ipho",
+      "year": 2026,
+      "part": "E1",
+      "title": "Ideal Gas, Vapor Pressure, and Heat Conduction",
+      "filename": "IPhO_2026_E_EN.pdf",
+      "origin": "releases/download/pdf-ipho/IPhO_2026_E_EN.pdf",
+      "sha256": "3f79b7d7fd62784a61679721d953e3eadf9d1a2838b5bec34c6a249a14014471",
+      "pages": 14,
+      "language": "EN",
+      "simulator": "sim/ipho2026_E1_web.html",
+      "paper_part": "E1",
+      "page_range": [
+        1,
+        14
+      ],
+      "answer_type": "written",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ipho/IPhO_2026_S.pdf",
+      "official_solution_sha256": "544def93580d3691f488347f44a3eade20f777379ddade4fb50905e11d8663f9",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original problem and official experimental marking evidence checked",
+      "maximum_points": 20,
+      "printed_part_maximum_points": [
+        4,
+        8,
+        8
+      ],
+      "grading_status": "retain_problem_and_solution_item_weight_differences",
+      "grading_note": "Question A1 asks for mass while solution A1 gives the pressure table. Align by task wording. The printed and official solution weights differ for the mass and pressure records, B1 and B4, and C1, C3, C4 and C5. Both total 4+8+8. Use the official solution item weights for its scheme.",
+      "printed_item_points": {
+        "A1": 0.4,
+        "A2": 1,
+        "A3": 0.9,
+        "A4": 1,
+        "A5": 0.7,
+        "B1": 1,
+        "B2": 1,
+        "B3": 0.5,
+        "B4": 1,
+        "B5": 4,
+        "B6": 0.5,
+        "C1": 1,
+        "C2": 1,
+        "C3": 0.7,
+        "C4": 1.1,
+        "C5": 1,
+        "C6": 1.6,
+        "C7": 1.6
+      },
+      "official_marking_points_in_printed_item_order": {
+        "A1": 0.9,
+        "A2": 0.5,
+        "A3": 0.9,
+        "A4": 1,
+        "A5": 0.7,
+        "B1": 0.5,
+        "B2": 1,
+        "B3": 0.5,
+        "B4": 1.5,
+        "B5": 4,
+        "B6": 0.5,
+        "C1": 0.5,
+        "C2": 1,
+        "C3": 1,
+        "C4": 0.8,
+        "C5": 1.5,
+        "C6": 1.6,
+        "C7": 1.6
+      },
+      "result": "ipho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

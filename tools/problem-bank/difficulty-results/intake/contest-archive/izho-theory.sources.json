@@ -1,0 +1,1144 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_32233675ddf2fa5ff09b78928645e22af6fda6eb51be91f0dfacdcc685415d12",
+      "source_id": "src_7ed8dbe4881c8dd98c5d97f9298f09d5731ea05925a30b37e5bfd9c2182eb294",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2026,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Steam Engine",
+      "filename": "IZhO_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2026_T_EN.pdf",
+      "sha256": "1782a8234a1dbd752ec2cd3715da41aaed51992b041c53bc3b5b4201e938daa3",
+      "pages": 8,
+      "page_range": [
+        3,
+        5
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2026_TS.pdf",
+      "official_solution_sha256": "2b27f8e79e0aa84027a08983a04bd59593e1d5839fac466e51c6cca2bad17b92",
+      "official_solution_page_range": [
+        4,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "separate_engine_cycle_from_governor_threshold",
+      "grading_note": "The rubric separates the idealized cycle and power calculation from the governor equilibrium, including the stationary and displaced branches.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f92c8b37f54e740c135a687da25934b93f3ca6509190ae449d137fa824fd8216",
+      "source_id": "src_7ed8dbe4881c8dd98c5d97f9298f09d5731ea05925a30b37e5bfd9c2182eb294",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2026,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Electron Paramagnetic Resonance",
+      "filename": "IZhO_2026_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2026_T_EN.pdf",
+      "sha256": "1782a8234a1dbd752ec2cd3715da41aaed51992b041c53bc3b5b4201e938daa3",
+      "pages": 8,
+      "page_range": [
+        6,
+        7
+      ],
+      "language": "EN",
+      "supplemental_pages": [
+        8
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2026_TS.pdf",
+      "official_solution_sha256": "2b27f8e79e0aa84027a08983a04bd59593e1d5839fac466e51c6cca2bad17b92",
+      "official_solution_page_range": [
+        8,
+        11
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "separate_classical_rotation_from_quantum_resonance",
+      "grading_note": "The rubric separately scores the classical moment and precession and the later two-level resonance response.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1ff98c6251e918404736d68ccd906db5a662a6105ab29ee403a5c63b292d6cc9",
+      "source_id": "src_ce6d1adf0334b7ed784226cb8b24f89b6db7d889499b0c59910c692585511552",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "First estimate of the age of the Earth",
+      "filename": "IZhO_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2025_T_EN.pdf",
+      "sha256": "389e0250c9d9a7dd637a7b0656b2e7e0508c0ea3fa550ec7de24fd75b6963b8b",
+      "pages": 7,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2025_TS.pdf",
+      "official_solution_sha256": "9b4bbf5fdf1a4d763a379665c199e55164e3878918bae9871e6c42695374df83",
+      "official_solution_page_range": [
+        4,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "state_piecewise_heat_model_assumptions",
+      "grading_note": "The rubric scores the temperature profile, resistance limit, and cooling model independently. Use each stated conductivity law only in its own regime.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_81fdde2a3f3d29359931d478436eccfa5bfa72047a8912a43950c388e8ac43c6",
+      "source_id": "src_ce6d1adf0334b7ed784226cb8b24f89b6db7d889499b0c59910c692585511552",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2025,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Dirac's monopole",
+      "filename": "IZhO_2025_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2025_T_EN.pdf",
+      "sha256": "389e0250c9d9a7dd637a7b0656b2e7e0508c0ea3fa550ec7de24fd75b6963b8b",
+      "pages": 7,
+      "page_range": [
+        5,
+        6
+      ],
+      "language": "EN",
+      "supplemental_pages": [
+        7
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2025_TS.pdf",
+      "official_solution_sha256": "9b4bbf5fdf1a4d763a379665c199e55164e3878918bae9871e6c42695374df83",
+      "official_solution_page_range": [
+        8,
+        12
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "keep_induction_flux_and_superconducting_steps_separate",
+      "grading_note": "Separate the classical induced response from the later flux quantization and energy comparison in the official subparts.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1ffd4aad431c5b1c2397f1f0339194111443ea38aa595ef6a325ca31cec1805a",
+      "source_id": "src_62c388cfbed821831f70ba868c8f4b8e4d12c4d22c234c208b9ae8ac22fb6ac2",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Lagrange points",
+      "filename": "IZhO_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2024_T_EN.pdf",
+      "sha256": "adad60cced7c5ca359544553ed41435fabc55043f2d8e165e7151f6526427865",
+      "pages": 18,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "source_note": "The paper omits the Earth orbital radius unit. The official solutions use kilometres.",
+      "official_solution": "releases/download/pdf-izho/IZhO_2024_TS.pdf",
+      "official_solution_sha256": "b0caedaf42ed084821305e453962cb38563c926031c43d107fd46474b18e0e1b",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        5,
+        9
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_2653e5ea69c0fe58970f5e2a13577c02bb11ffb98cdf6e01eda9b48858004316",
+      "source_id": "src_62c388cfbed821831f70ba868c8f4b8e4d12c4d22c234c208b9ae8ac22fb6ac2",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2024,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Geometric optics and photodetector",
+      "filename": "IZhO_2024_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2024_T_EN.pdf",
+      "sha256": "adad60cced7c5ca359544553ed41435fabc55043f2d8e165e7151f6526427865",
+      "pages": 18,
+      "page_range": [
+        5,
+        6
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2024_TS.pdf",
+      "official_solution_sha256": "b0caedaf42ed084821305e453962cb38563c926031c43d107fd46474b18e0e1b",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        9,
+        14
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e8de780ab7c0c389686553e33276e1894db08e67f2625f721dc2e4cf3d988150",
+      "source_id": "src_b6ed741c7c58825e7c44291066888cf29e25ad6553ed839cce83caf6603e8a1e",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Fermi acceleration",
+      "filename": "IZhO_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2023_T_EN.pdf",
+      "sha256": "f70b8ea60d432120db4f7ed28a00aa55e1e4e2050e6b53dc0c2d9fc7cde33646",
+      "pages": 20,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2023_TS.pdf",
+      "official_solution_sha256": "f71699850bf7313579b273c6b40e17984edfeb8fadde30354c8afe1b526ce93d",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        30,
+        37
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f05ab32b9adbb2446c6f03e631adb81ae7512179d8e0965b3dfad513e1fa4bb2",
+      "source_id": "src_b6ed741c7c58825e7c44291066888cf29e25ad6553ed839cce83caf6603e8a1e",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2023,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Magnetron",
+      "filename": "IZhO_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2023_T_EN.pdf",
+      "sha256": "f70b8ea60d432120db4f7ed28a00aa55e1e4e2050e6b53dc0c2d9fc7cde33646",
+      "pages": 20,
+      "page_range": [
+        5,
+        6
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2023_TS.pdf",
+      "official_solution_sha256": "f71699850bf7313579b273c6b40e17984edfeb8fadde30354c8afe1b526ce93d",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        37,
+        43
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bb70ea874947ffb2d369b0fb4d73ebd7e4892a827d7bf6798d8216e27c8e31fb",
+      "source_id": "src_466f2b265250be4df78c7ddc7c95b5a983620d45d31efc6f82eb043ca867ac61",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Greenhouse effect",
+      "filename": "IZhO_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2022_T_EN.pdf",
+      "sha256": "979b3ed80a9f4ebc185cb19cab10cdb7242d36ae296797da5690ddf8768892f2",
+      "pages": 7,
+      "page_range": [
+        3,
+        5
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2022_TS.pdf",
+      "official_solution_sha256": "4b38c9d060853831701a6067cda4d4183f14a8597a5308d5471481b994b97fe2",
+      "grading_status": "reconcile_numeric_criteria_against_worked_solution",
+      "source_note": "The worked alpha is 0.014 K^-1 from K0=0.092 and K50=0.158; the grading table lists 0.031 K^-1 and different later numeric values.",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        5,
+        9
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5e46df07c27aca6d2cdee5aa38a38d2f9d41cf63d5c364c9aab940231d5011dc",
+      "source_id": "src_466f2b265250be4df78c7ddc7c95b5a983620d45d31efc6f82eb043ca867ac61",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2022,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Corpuscular interpretation of light pressure",
+      "filename": "IZhO_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2022_T_EN.pdf",
+      "sha256": "979b3ed80a9f4ebc185cb19cab10cdb7242d36ae296797da5690ddf8768892f2",
+      "pages": 7,
+      "page_range": [
+        6,
+        7
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2022_TS.pdf",
+      "official_solution_sha256": "4b38c9d060853831701a6067cda4d4183f14a8597a5308d5471481b994b97fe2",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        9,
+        15
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c226e76f9a9fabb650336fdab416e3752f5abd00524b1ef456f1ebcb6252efc5",
+      "source_id": "src_ed86a438c7d127fd2328b6ec22acfec86112a6f8f447cd2a362a31a844409394",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Thermodynamics of one-component plasma",
+      "filename": "IZhO_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2021_T_EN.pdf",
+      "sha256": "96b36cbbaf2d7fd19532afa0651aaf19f9b3c55b7c251c0572bfc9f04cad0598",
+      "pages": 6,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2021_TS.pdf",
+      "official_solution_sha256": "cb00b5d2dd6df547ae969c4a940339f8e539f949b900d9851eb4b253388b41de",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        6,
+        11
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2a3f4df3d295e44222a87df1b335acc92d06ed32f52c91b726f67e2a8d5eb929",
+      "source_id": "src_ed86a438c7d127fd2328b6ec22acfec86112a6f8f447cd2a362a31a844409394",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2021,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Optical waveguide",
+      "filename": "IZhO_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2021_T_EN.pdf",
+      "sha256": "96b36cbbaf2d7fd19532afa0651aaf19f9b3c55b7c251c0572bfc9f04cad0598",
+      "pages": 6,
+      "page_range": [
+        4,
+        6
+      ],
+      "language": "EN",
+      "official_solution": "releases/download/pdf-izho/IZhO_2021_TS.pdf",
+      "official_solution_sha256": "cb00b5d2dd6df547ae969c4a940339f8e539f949b900d9851eb4b253388b41de",
+      "maximum_points": 10,
+      "official_solution_page_range": [
+        11,
+        16
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3ecc327bc42aaad715f4f59ea1688388ab25d2e1d85d650d410f674cf254c28a",
+      "source_id": "src_adbf1a6e70136842dc19365a5e232e9f1e21f397d1cd2e5c0bc37139b5f1bee0",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2020,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Phase states and phase transitions",
+      "filename": "IZhO_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2020_T_EN.pdf",
+      "sha256": "97754809daa7dc2ba95679ac93d8192db0357624777801bb563342dd86bb3e20",
+      "pages": 5,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2020_TS.pdf",
+      "official_solution_sha256": "2b553d707456ac992698b78d2ef94bd1a81994833b4815a3a0a60884b88823e9",
+      "official_solution_page_range": [
+        5,
+        9
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1a7c3069d2bf1aa08299a8848d1d335e1d03f119e678a892b2fc76620ad1b667",
+      "source_id": "src_adbf1a6e70136842dc19365a5e232e9f1e21f397d1cd2e5c0bc37139b5f1bee0",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Ring in a magnetic field",
+      "filename": "IZhO_2020_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2020_T_EN.pdf",
+      "sha256": "97754809daa7dc2ba95679ac93d8192db0357624777801bb563342dd86bb3e20",
+      "pages": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2020_TS.pdf",
+      "official_solution_sha256": "2b553d707456ac992698b78d2ef94bd1a81994833b4815a3a0a60884b88823e9",
+      "official_solution_page_range": [
+        9,
+        13
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bf4871ecc4bfdef30997ade242ce1e93d4293bb884d4ca775732706fdf295472",
+      "source_id": "src_e1969de063b9ce218a826c14e6384d0d0f340b8162a3b1082510f0e047e40d8a",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2019,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Conductors in an electric field",
+      "filename": "IZhO_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2019_T_EN.pdf",
+      "sha256": "29daec0cb9f759bed9b755cbae2937e1c4ab068fa804c62d512ea291e42619d1",
+      "pages": 8,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2019_TS.pdf",
+      "official_solution_sha256": "5e83000f5d2abe161186a6f81e5b9cd306a0758d2969744edbfb68fcad413da8",
+      "official_solution_page_range": [
+        3,
+        7
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_de3ccdbe7d0037296ace767daf656925d85c346fe882f1c13c3767fdf1fdf520",
+      "source_id": "src_e1969de063b9ce218a826c14e6384d0d0f340b8162a3b1082510f0e047e40d8a",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2019,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Laser",
+      "filename": "IZhO_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2019_T_EN.pdf",
+      "sha256": "29daec0cb9f759bed9b755cbae2937e1c4ab068fa804c62d512ea291e42619d1",
+      "pages": 8,
+      "page_range": [
+        5,
+        8
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2019_TS.pdf",
+      "official_solution_sha256": "5e83000f5d2abe161186a6f81e5b9cd306a0758d2969744edbfb68fcad413da8",
+      "official_solution_page_range": [
+        7,
+        12
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_553a7d98dcb64c4c90abaa240a2b834a24c9a3eb983867122c3e105abb51f4f9",
+      "source_id": "src_65fe799a7b46ece9234ec5407c436320ad684a2c418e74be9036125cb26cb1db",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Problem 2",
+      "filename": "IZhO_2018_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2018_T_EN.pdf",
+      "sha256": "0782ab2ced4c911ce92b550aa2fd86cb7f6c9a6e24d7a60f64b13275df1e38ba",
+      "pages": 6,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2018_TS.pdf",
+      "official_solution_sha256": "f338dd0093628b658df3f02ca40a34b97e6ecd8fa431cf8517f08aa4eb14ff49",
+      "official_solution_page_range": [
+        5,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_91cd02d26b17a3cf8fc2540064dbaba763434166d082a6805f918f6cd362cf34",
+      "source_id": "src_65fe799a7b46ece9234ec5407c436320ad684a2c418e74be9036125cb26cb1db",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2018,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Problem 3",
+      "filename": "IZhO_2018_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2018_T_EN.pdf",
+      "sha256": "0782ab2ced4c911ce92b550aa2fd86cb7f6c9a6e24d7a60f64b13275df1e38ba",
+      "pages": 6,
+      "page_range": [
+        5,
+        6
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2018_TS.pdf",
+      "official_solution_sha256": "f338dd0093628b658df3f02ca40a34b97e6ecd8fa431cf8517f08aa4eb14ff49",
+      "official_solution_page_range": [
+        8,
+        15
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8d896aa7472eaae0b6d7401edea47566f9a4c8acbb541aec2e2ed8fdcbc05868",
+      "source_id": "src_0477486bf933cca57ba8b80056f51541f9cbf2558a847fb716b998e789a48b8d",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Problem 2",
+      "filename": "IZhO_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2017_T_EN.pdf",
+      "sha256": "f5259f9967c78a97b6f4533225ccf74e170dedb8d7585006f0c496998fc4e787",
+      "pages": 7,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2017_TS.pdf",
+      "official_solution_sha256": "fb90239d8da3dea3dcfe104551243f444802632a74a47a139374013aa16080f1",
+      "official_solution_page_range": [
+        3,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "official_section_maximum_points": [
+        3.9,
+        6.1
+      ],
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6b9536b54e0faf3a72a59d2b9eda254131470681366b5b405b22619e21d8ade2",
+      "source_id": "src_0477486bf933cca57ba8b80056f51541f9cbf2558a847fb716b998e789a48b8d",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2017,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Problem 3",
+      "filename": "IZhO_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2017_T_EN.pdf",
+      "sha256": "f5259f9967c78a97b6f4533225ccf74e170dedb8d7585006f0c496998fc4e787",
+      "pages": 7,
+      "page_range": [
+        5,
+        7
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2017_TS.pdf",
+      "official_solution_sha256": "fb90239d8da3dea3dcfe104551243f444802632a74a47a139374013aa16080f1",
+      "official_solution_page_range": [
+        8,
+        14
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "official_section_maximum_points": [
+        3,
+        7
+      ],
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5a95b315d176753c8e1fb2415ef0e2c2e25432a985a6f8b41c09154f70efa73d",
+      "source_id": "src_0f6f1a75daa3b1421e045bb585f72b645ccfc0cfc7e0a5098967b70d8cdee281",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2016,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Equilibrium in terms of potential energy",
+      "filename": "IZhO_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2016_T_EN.pdf",
+      "sha256": "88f5f2c904884d0a4f41f74b6fa54428f95aaa18ae15d33731687d42777db94c",
+      "pages": 6,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2016_TS.pdf",
+      "official_solution_sha256": "19f23f790b5dd43bf2303f4b597da862c5d17a0267320fee3cca7f5f015a1df8",
+      "official_solution_page_range": [
+        2,
+        5
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "official_section_maximum_points": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fe7abbd64ea7d31a4910a00f0a615aebe443df9137c11c2e0ff77629ee7572bd",
+      "source_id": "src_0f6f1a75daa3b1421e045bb585f72b645ccfc0cfc7e0a5098967b70d8cdee281",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2016,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Nonlinear capacitor",
+      "filename": "IZhO_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2016_T_EN.pdf",
+      "sha256": "88f5f2c904884d0a4f41f74b6fa54428f95aaa18ae15d33731687d42777db94c",
+      "pages": 6,
+      "page_range": [
+        4,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2016_TS.pdf",
+      "official_solution_sha256": "19f23f790b5dd43bf2303f4b597da862c5d17a0267320fee3cca7f5f015a1df8",
+      "official_solution_page_range": [
+        5,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "correct_trigonometric_identity_and_use_differential_capacitance",
+      "grading_note": "The text gives a negative-shift identity for cosine with the wrong sign. Use the capacitive voltage phase relative to the resistor and differentiate the given static charge relation.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_d98acdc4814563b323dc4ab05748463a1c02c7bc8a608b58c40817fb1199710b",
+      "source_id": "src_83c0e0b686db7431946ac7f0fbdb496bb6d30f91f0dd31abfd9bee18c36a87d5",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Vessel with water",
+      "filename": "IZhO_2015_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2015_T_EN.pdf",
+      "sha256": "f44e9ad512d9dee30b76feffa626be6448630f59627ba462fe58030937dfc84c",
+      "pages": 5,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "maximum_points": 7,
+      "official_solution": "releases/download/pdf-izho/IZhO_2015_TS.pdf",
+      "official_solution_sha256": "c1bc32cc38c3f3b65121439f41feee3a8bcb48dcce1a41e14b16ba177eccbcde",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e43323cc79db3e9513317c3f8db54242fe7a22852349796a1a675b59f72555ef",
+      "source_id": "src_83c0e0b686db7431946ac7f0fbdb496bb6d30f91f0dd31abfd9bee18c36a87d5",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2015,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Delay and attenuation",
+      "filename": "IZhO_2015_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2015_T_EN.pdf",
+      "sha256": "f44e9ad512d9dee30b76feffa626be6448630f59627ba462fe58030937dfc84c",
+      "pages": 5,
+      "page_range": [
+        3,
+        5
+      ],
+      "language": "EN",
+      "maximum_points": 16,
+      "official_solution": "releases/download/pdf-izho/IZhO_2015_TS.pdf",
+      "official_solution_sha256": "c1bc32cc38c3f3b65121439f41feee3a8bcb48dcce1a41e14b16ba177eccbcde",
+      "official_solution_page_range": [
+        5,
+        11
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "keep_magnetic_and_electric_subscores",
+      "grading_note": "Record the magnetic and electric sections separately. They carry 6.5 and 9.5 marks within the same task.",
+      "official_section_maximum_points": [
+        6.5,
+        9.5
+      ],
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8d93726792e134abdedf1f1e48add24e4cd4d8b96aa4830cd3b017f45b686a05",
+      "source_id": "src_2d8091a1c9e885cb8a760a6cca9fa3d456389034e187b60c6df29d413fe51362",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2014,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Jet propulsion",
+      "filename": "IZhO_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2014_T_EN.pdf",
+      "sha256": "aeb3bf3e3eb7330ae56e8399b0eef3b3df52d014c93b745188bf6eaeca5a53a5",
+      "pages": 5,
+      "page_range": [
+        2,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2014_TS.pdf",
+      "official_solution_sha256": "1e526966f308280accc9fe747d08259279f35324e7e7f2e0290271adcaf6536c",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a96062c62438171004cc743762d274baba21e35bab8c0f62eca6cb8d0aab22de",
+      "source_id": "src_2d8091a1c9e885cb8a760a6cca9fa3d456389034e187b60c6df29d413fe51362",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2014,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Metamaterials",
+      "filename": "IZhO_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2014_T_EN.pdf",
+      "sha256": "aeb3bf3e3eb7330ae56e8399b0eef3b3df52d014c93b745188bf6eaeca5a53a5",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2014_TS.pdf",
+      "official_solution_sha256": "1e526966f308280accc9fe747d08259279f35324e7e7f2e0290271adcaf6536c",
+      "official_solution_page_range": [
+        7,
+        10
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9eee48443dd51a371301f52e394ad7129b0c79623fce181f6da466a32ce7fd6d",
+      "source_id": "src_0fa8702b02ec6bcf71f530926581eb97a950e2ba1b0a0f4746de7d14fc089167",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2013,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Problem 2",
+      "filename": "IZhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2013_T_EN.pdf",
+      "sha256": "1ac01c052414ffb4237de9844faa0669cc0ab7b8a903de8d7b1f6d41f1912d8a",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2013_TS.pdf",
+      "official_solution_sha256": "2804ded48ad009bf58884b871f0f4817c64762b8a0f586e42056908fc4be10f1",
+      "official_solution_page_range": [
+        3,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4dd498ab7daf074cbc9d1aa937ebdea6f24fc0bfd079d8bfc79ef108d9c9dea3",
+      "source_id": "src_0fa8702b02ec6bcf71f530926581eb97a950e2ba1b0a0f4746de7d14fc089167",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2013,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Problem 3",
+      "filename": "IZhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2013_T_EN.pdf",
+      "sha256": "1ac01c052414ffb4237de9844faa0669cc0ab7b8a903de8d7b1f6d41f1912d8a",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2013_TS.pdf",
+      "official_solution_sha256": "2804ded48ad009bf58884b871f0f4817c64762b8a0f586e42056908fc4be10f1",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "state_classical_model_validity",
+      "grading_note": "The official rubric follows the stated classical model. State where its extrapolation is no longer physically reliable.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4e2c96449b2bca179f35883c94ffd3609b140aeeb81d3006fa5e920f9795d186",
+      "source_id": "src_963b97dc7065f10c09c10ad9790666946c1041b1f876ff59cb58ecf14e6bd694",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2012,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Problem 2",
+      "filename": "IZhO_2012_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2012_T_EN.pdf",
+      "sha256": "cf56e25bec03807bbde1be9433c2c35d4eb47e45ba90d4a04c7dc0fa509a64e0",
+      "pages": 6,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2012_TS.pdf",
+      "official_solution_sha256": "41a2fa97853ffdf4ee0bc3a2e665c79387741beeff41d6cc9df29591335410db",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4eda66932c7dc95f1c394f19c929e70d28136922014998223332ecdade69228c",
+      "source_id": "src_963b97dc7065f10c09c10ad9790666946c1041b1f876ff59cb58ecf14e6bd694",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2012,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Problem 3",
+      "filename": "IZhO_2012_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2012_T_EN.pdf",
+      "sha256": "cf56e25bec03807bbde1be9433c2c35d4eb47e45ba90d4a04c7dc0fa509a64e0",
+      "pages": 6,
+      "page_range": [
+        4,
+        5
+      ],
+      "language": "EN",
+      "supplemental_pages": [
+        6
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2012_TS.pdf",
+      "official_solution_sha256": "41a2fa97853ffdf4ee0bc3a2e665c79387741beeff41d6cc9df29591335410db",
+      "official_solution_page_range": [
+        9,
+        11
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "exclude_weapon_context_from_daily_scoring",
+      "grading_note": "Keep archival provenance and the original score boundary. Exclude this nuclear-fission modelling task from daily scoring.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a24f6bfba0525bf70b3ad08bebf7b62d8fe6eb9fd27fdff45f2b47ed223c73df",
+      "source_id": "src_78dae24cc88bfdaa733d8989dfc46c5a96029a369ce7d38b2ba7fe605ab33da6",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2011,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Problem 2",
+      "filename": "IZhO_2011_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2011_T_EN.pdf",
+      "sha256": "40aeea9651c28025282b0e57f3353f3fee1158dc00b42706806a7e8ae5970111",
+      "pages": 6,
+      "page_range": [
+        2,
+        5
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2011_TS.pdf",
+      "official_solution_sha256": "ecc4a34a50fade6a08fd5f629480bebfa20ec418cdc19fa87915f6c0465ee008",
+      "official_solution_page_range": [
+        4,
+        7
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3402f2096525e0a47bd3fab187929eb33c6fa990379a6f35674220240b4ab365",
+      "source_id": "src_78dae24cc88bfdaa733d8989dfc46c5a96029a369ce7d38b2ba7fe605ab33da6",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2011,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Problem 3",
+      "filename": "IZhO_2011_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2011_T_EN.pdf",
+      "sha256": "40aeea9651c28025282b0e57f3353f3fee1158dc00b42706806a7e8ae5970111",
+      "pages": 6,
+      "page_range": [
+        5,
+        6
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2011_TS.pdf",
+      "official_solution_sha256": "ecc4a34a50fade6a08fd5f629480bebfa20ec418cdc19fa87915f6c0465ee008",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "grading_status": "state_molar_normalization_and_toy_spectrum",
+      "grading_note": "Normalize the energy and heat capacity per mole and use the equally spaced spectrum defined in the question.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6b824923a77fc286d1aa0aed9e5df1e870a62fd5bd3d6a9efd7fb419d889316e",
+      "source_id": "src_68458301b3e68119e252ff913a28ff3397789950e4a6a3360301e7ee04230f9a",
+      "locator": "theory/T2",
+      "competition": "izho",
+      "year": 2010,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Problem 2",
+      "filename": "IZhO_2010_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2010_T_EN.pdf",
+      "sha256": "c3d309b54a876a0e71284afa01c5a180b3bb005e69781bcfaabe8f9dff9c8051",
+      "pages": 5,
+      "page_range": [
+        3,
+        4
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-izho/IZhO_2010_TS.pdf",
+      "official_solution_sha256": "10d2fd1634d6abbcb763e030d3472878f52b3ddc2a4d9ae2a36c5145072fb3bc",
+      "official_solution_page_range": [
+        5,
+        7
+      ],
+      "official_solution_review": "Original question and published solution checked",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f9b2162f498b66bc41acf77e5492ca16e2701d64f5c0fa0e8d5b98a7eab4b7b0",
+      "source_id": "src_68458301b3e68119e252ff913a28ff3397789950e4a6a3360301e7ee04230f9a",
+      "locator": "theory/T3",
+      "competition": "izho",
+      "year": 2010,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Problem 3",
+      "filename": "IZhO_2010_T_EN.pdf",
+      "origin": "releases/download/pdf-izho/IZhO_2010_T_EN.pdf",
+      "sha256": "c3d309b54a876a0e71284afa01c5a180b3bb005e69781bcfaabe8f9dff9c8051",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "language": "EN",
+      "maximum_points": 10,
+      "official_solution_review": "Original question checked; the available archived solution file ends before this task",
+      "supplemental_solution": "releases/download/pdf-izho/IZhO_2010_TS.pdf",
+      "supplemental_solution_sha256": "10d2fd1634d6abbcb763e030d3472878f52b3ddc2a4d9ae2a36c5145072fb3bc",
+      "grading_status": "hold_missing_official_solution_for_task",
+      "grading_note": "The seven-page archived solution ends with the rubric for Problem 2. Problem 3 is present in the question paper. Specify the spectral-density convention before assigning marks for the peak.",
+      "result": "izho-theory.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

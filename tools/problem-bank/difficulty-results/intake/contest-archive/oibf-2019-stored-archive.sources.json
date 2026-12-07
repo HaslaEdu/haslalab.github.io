@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c588d4fd2d6247abee4fd6f29fe9ffdd7dd49b34e26ee2c61dab8f07ce80d0e6",
+      "source_id": "src_3fdd3d19d3d960cf7021918fe36472dbaf7ae23fd427977239606d922ab471bf",
+      "locator": "theory/T1",
+      "competition": "oibf",
+      "year": 2019,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Thermal conduction in a gas",
+      "filename": "OIbF_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2019_T_EN.pdf",
+      "sha256": "dde08075df13a8069ad4b5645682fb0031eab2ca83c22e47c1f85ae0f341d8bf",
+      "pages": 21,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_T_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/teorica_oibf_2019.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "stored_edition_organizer_solution_and_marking_reviewed",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        2.5,
+        1,
+        1.5,
+        1.5,
+        2,
+        1.5
+      ],
+      "points_evidence": "problem_statement",
+      "official_solution": "releases/download/pdf-oibf/OIbF_2019_T_EN.pdf",
+      "official_solution_sha256": "dde08075df13a8069ad4b5645682fb0031eab2ca83c22e47c1f85ae0f341d8bf",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "official_rubric_page_range": [
+        5,
+        6
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_T_EN.pdf#page=5",
+      "official_rubric_point_column": [
+        2.5,
+        1,
+        1.5,
+        1.5,
+        2,
+        1.5
+      ],
+      "grading_status": "use_kinetic_model_as_given",
+      "grading_note": "Apply the specified fixed-target, single-direction model. The conductivity plateau assumes gap size large relative to the mean free path, with the low-pressure and high-pressure regions read from the graph.",
+      "result": "oibf-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_98025d9949b56283fa9eca43c2e30f7414252c2f57fa788ea17ac26f3270887f",
+      "source_id": "src_3fdd3d19d3d960cf7021918fe36472dbaf7ae23fd427977239606d922ab471bf",
+      "locator": "theory/T2",
+      "competition": "oibf",
+      "year": 2019,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Radiation from accelerated charges",
+      "filename": "OIbF_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2019_T_EN.pdf",
+      "sha256": "dde08075df13a8069ad4b5645682fb0031eab2ca83c22e47c1f85ae0f341d8bf",
+      "pages": 21,
+      "language": "EN",
+      "page_range": [
+        7,
+        9
+      ],
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_T_EN.pdf#page=7",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/teorica_oibf_2019.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "stored_edition_organizer_solution_and_marking_reviewed",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0.5,
+        1,
+        1.5
+      ],
+      "points_evidence": "problem_statement",
+      "official_solution": "releases/download/pdf-oibf/OIbF_2019_T_EN.pdf",
+      "official_solution_sha256": "dde08075df13a8069ad4b5645682fb0031eab2ca83c22e47c1f85ae0f341d8bf",
+      "official_solution_page_range": [
+        11,
+        15
+      ],
+      "official_rubric_page_range": [
+        11,
+        15
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_T_EN.pdf#page=11",
+      "official_rubric_point_column": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0.5,
+        1,
+        1.5
+      ],
+      "grading_status": "use_binding_energy_magnitude_for_radiated_fraction",
+      "grading_note": "The worked energy fraction uses the magnitude of the negative ground-state energy. Interpret the given oscillation frequency in cycles per second and use its angular frequency in the Larmor average.",
+      "result": "oibf-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_102b3bc5967459f07244c73ce519e6548122ddc97a0f8b0edd31c793a8de105e",
+      "source_id": "src_3fdd3d19d3d960cf7021918fe36472dbaf7ae23fd427977239606d922ab471bf",
+      "locator": "theory/T3",
+      "competition": "oibf",
+      "year": 2019,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Connected vessels",
+      "filename": "OIbF_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2019_T_EN.pdf",
+      "sha256": "dde08075df13a8069ad4b5645682fb0031eab2ca83c22e47c1f85ae0f341d8bf",
+      "pages": 21,
+      "language": "EN",
+      "page_range": [
+        16,
+        18
+      ],
+      "number": 3,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_T_EN.pdf#page=16",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/teorica_oibf_2019.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "stored_edition_organizer_solution_and_marking_reviewed",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        3,
+        2,
+        1.5,
+        3.5
+      ],
+      "points_evidence": "problem_statement",
+      "official_solution": "releases/download/pdf-oibf/OIbF_2019_T_EN.pdf",
+      "official_solution_sha256": "dde08075df13a8069ad4b5645682fb0031eab2ca83c22e47c1f85ae0f341d8bf",
+      "official_solution_page_range": [
+        20,
+        21
+      ],
+      "official_rubric_page_range": [
+        20,
+        21
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_T_EN.pdf#page=20",
+      "official_rubric_point_column": [
+        3,
+        2,
+        1.5,
+        3.5
+      ],
+      "grading_status": "drop_extra_r_in_isobaric_heat_capacity_step",
+      "grading_note": "The intermediate printed isobaric term adds an extra factor of R despite the given molar heat capacity already including R. The final constant-pressure heat matches n*c_p*Delta T. Use the pressure-volume path for part D.",
+      "result": "oibf-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_dd472dd0e62f72438c1b53417d04903d1b35416ca348c24457d50bb5286c5a6e",
+      "source_id": "src_0ec94461c0a9937895793d1910385fb995c12ccd199b13fcf3647a81551bb721",
+      "locator": "experiment/E1",
+      "competition": "oibf",
+      "year": 2019,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Surface tension in capillary tubes",
+      "filename": "OIbF_2019_E1_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf",
+      "sha256": "36fcb272f9345f511aeeba4ffbf0803f9c94d525259105314bd6e49e7cc461b6",
+      "pages": 28,
+      "language": "EN",
+      "page_range": [
+        1,
+        6
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/experimental_oibf_2019.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "stored_edition_organizer_solution_and_marking_reviewed",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        2.5,
+        2,
+        2,
+        1,
+        0.5,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "official_solution": "releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf",
+      "official_solution_sha256": "36fcb272f9345f511aeeba4ffbf0803f9c94d525259105314bd6e49e7cc461b6",
+      "official_solution_page_range": [
+        9,
+        14
+      ],
+      "official_rubric_page_range": [
+        9,
+        14
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf#page=9",
+      "official_rubric_point_column": [
+        2.5,
+        2,
+        2,
+        1,
+        0.5,
+        2
+      ],
+      "grading_status": "use_residual_uncertainty_for_calibration_fit",
+      "grading_note": "Repeated heights give a standard error of the mean. For an unweighted linear fit the slope uncertainty uses the residual standard deviation, rather than the standard deviation of the measured ordinates. Accept valid endpoint or uncertainty-weighted alternatives.",
+      "result": "oibf-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_385f5bdc6d363b0d1ab0cf9985447994ba8436b78cd8a0b5da2c238be6b55edf",
+      "source_id": "src_0ec94461c0a9937895793d1910385fb995c12ccd199b13fcf3647a81551bb721",
+      "locator": "experiment/E2",
+      "competition": "oibf",
+      "year": 2019,
+      "part": "E2",
+      "paper_part": "E1",
+      "title": "LED and photoresistor",
+      "filename": "OIbF_2019_E1_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf",
+      "sha256": "36fcb272f9345f511aeeba4ffbf0803f9c94d525259105314bd6e49e7cc461b6",
+      "pages": 28,
+      "language": "EN",
+      "page_range": [
+        15,
+        21
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf#page=15",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/experimental_oibf_2019.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "stored_edition_organizer_solution_and_marking_reviewed",
+      "maximum_points": 10,
+      "official_section_maximum_points": [
+        2,
+        3,
+        1,
+        2,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "official_solution": "releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf",
+      "official_solution_sha256": "36fcb272f9345f511aeeba4ffbf0803f9c94d525259105314bd6e49e7cc461b6",
+      "official_solution_page_range": [
+        23,
+        28
+      ],
+      "official_rubric_page_range": [
+        23,
+        28
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2019_E1_EN.pdf#page=23",
+      "official_rubric_point_column": [
+        2,
+        3,
+        1,
+        2,
+        2
+      ],
+      "grading_status": "align_led_offset_and_current_power_units",
+      "grading_note": "State the approximation that the LED current offset is negligible or take the logarithm of offset-corrected current. The page 27 table numeric currents and powers are in A and W, despite mA and mW header labels. Adjust equivalent fitted coefficients consistently.",
+      "result": "oibf-2019-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

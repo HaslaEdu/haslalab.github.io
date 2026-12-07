@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_35498cb345ebaf196c61089f3fed6b9480336f9255853b957e8c699ef7c4bcf0",
+      "source_id": "src_8539229f5f0e0016b30a28267c27af660c7f1088c1851afdef65f6cc275675e8",
+      "locator": "experiment/E",
+      "competition": "opho",
+      "year": 2023,
+      "part": "E",
+      "paper_part": "E",
+      "title": "The Lorenz System",
+      "filename": "OPhO_2023_E.pdf",
+      "origin": "releases/download/pdf-opho/OPhO_2023_E.pdf",
+      "sha256": "eba82da785037fdf558a021ecad192d019952d4b93c996cd1a8aff61b33d6332",
+      "pages": 5,
+      "page_range": [
+        2,
+        5
+      ],
+      "language": "EN",
+      "problem_number": 1,
+      "catalogue_number": "E",
+      "source_url": "https://opho.physoly.org/archives/2023-invitational-experimental.pdf",
+      "supplemental_solution": "releases/download/pdf-opho/OPhO_2023_S_E.pdf",
+      "supplemental_solution_sha256": "55d070673abb3dd4d35663baabc892fc797f7c82961dbb0ee3e38ab4cf92f934",
+      "supplemental_solution_status": "haslalab_worked_example_using_issuer_notebook",
+      "official_solution_status": "unpublished",
+      "maximum_points": 25,
+      "grading_status": "statement_total_with_independent_numerical_evidence",
+      "grading_note": "The statement awards 25 points overall and requires input parameters and screenshots for simulation tasks. The HaslaLab worked example uses organizer notebook functions. Distinguish bounded trajectories, unstable fixed points and chaotic divergence. Report uncertainty and numerical accuracy separately.",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "opho-2023-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

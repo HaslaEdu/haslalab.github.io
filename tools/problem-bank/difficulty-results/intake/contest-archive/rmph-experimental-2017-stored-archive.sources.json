@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "rmph",
+      "year": 2017,
+      "paper_part": "E1",
+      "part": "E1",
+      "number": 1,
+      "locator": "experiment/E1",
+      "id": "q_96b6b89c39c9bca15359dc62ad3a320abedba625f18196221e782ea829ba9a21",
+      "source_id": "src_26dad657d725c7a780ebed188591d9fa8cf23a4899712e0638a5d9a4f10e1b35",
+      "title": "Polarization and Photodiodes",
+      "filename": "RMPh_2017_E_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2017_E_EN.pdf",
+      "sha256": "b06a9f484e48a994c5f6986d3fe1457d25e0fcd24f21ef3aaae71fe5ed9ab2ba",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2017_E1_web.html",
+      "grading_status": "grade_calibrated_trends_and_fit_based_values",
+      "grading_note": "Grade the measured curves, fit choices and consistent units. Fit the diode logarithm only in the forward exponential region. Establish the crossed-filter angle before fitting Malus law. The official optical rotation fit for column length says it passes through zero, while the plotted regression has an intercept of 1.766 degrees with standard error 1.142 degrees. The official rubric explicitly permits differing absolute photocurrents.",
+      "maximum_points": 20,
+      "official_subpart_points": {
+        "4.1.1.a": 0.5,
+        "4.1.2.a": 2,
+        "4.1.2.b": 1,
+        "4.1.2.c": 1,
+        "4.1.2.d": 0.5,
+        "4.1.3.a": 2,
+        "4.1.3.b": 0.5,
+        "4.1.3.c": 1,
+        "4.1.4.a": 2,
+        "4.1.4.b": 1,
+        "4.2.1.a": 1,
+        "4.2.2.a": 0.5,
+        "4.2.2.b": 1,
+        "4.2.2.c": 1,
+        "4.3.a": 1,
+        "4.3.b": 1,
+        "4.3.c": 1,
+        "4.3.d": 1,
+        "4.3.e": 1
+      },
+      "official_solution": "releases/download/pdf-rmph/RMPh_2017_S.pdf",
+      "official_solution_sha256": "1cbc312e546ef3a8b539e2acd3634f347524a26ba9d0f8e3794bf16950b683f9",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "key_review": "stored_official_solution_read",
+      "result": "rmph-experimental-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

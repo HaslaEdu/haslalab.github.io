@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_95bcd10d05cb6ea0bd283c38e0073959ca9482238c2c81e25bb15e818c4c0b41",
+      "source_id": "src_c1684bbf7914aac5e72379f33bea4110b0eab5a39dc468563e9cde3151aa225b",
+      "locator": "practical/P6α",
+      "competition": "iao",
+      "year": 2018,
+      "part": "P6α",
+      "paper_part": "P6α",
+      "problem_number": 6,
+      "problem_code": "P6α",
+      "title": "SZ Lyn pulsation period and distance",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "time_series_analysis",
+      "filename": "IAO_2018_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "sha256": "ecb88889bf6285128a45581db3a787cc257abb1f9d8129f362b322bf2bb4ddc6",
+      "pages": 7,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Plot the supplied single-night differential magnitudes, read adjacent brightness maxima and use the supplied period–luminosity relation before applying distance modulus.",
+      "original_data_table_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "rough_period_days": 0.12,
+        "M_B_for_period_0_12_days": 1.5531322593276053,
+        "distance_pc_for_m_B_9_7_and_period_0_12_days": 425.96463902788844
+      },
+      "manual_grading_note": "Use period in days and remember brighter means a more negative differential magnitude. Rounded duplicate displayed times limit the period precision.",
+      "result": "iao-2018-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_844822dbd2b053b6a0a24e1623a53e950bce821aa15ca8d36501b5ed719af2dc",
+      "source_id": "src_c1684bbf7914aac5e72379f33bea4110b0eab5a39dc468563e9cde3151aa225b",
+      "locator": "practical/P6β",
+      "competition": "iao",
+      "year": 2018,
+      "part": "P6β",
+      "paper_part": "P6β",
+      "problem_number": 6,
+      "problem_code": "P6β",
+      "title": "S Ant spectroscopic velocities and stellar masses",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2018_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "sha256": "ecb88889bf6285128a45581db3a787cc257abb1f9d8129f362b322bf2bb4ddc6",
+      "pages": 7,
+      "page_range": [
+        2,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Measure the primary’s H-alpha displacement for each phase, combine with tabulated secondary velocities and fit both velocity amplitudes. Remove systemic velocity and use period and inclination for the two component masses.",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "original_data_table_pdf_pages": [
+        4
+      ],
+      "manual_grading_note": "Use semiamplitudes rather than full velocity ranges, and distinguish projected radial amplitudes from deprojected orbital speeds. The overlapping lines require the stated deblending treatment. Numerical line-center calibration remains manual.",
+      "result": "iao-2018-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e15235470830dec2ebde51e13df9732189b8470f8918d2f9f7d9d1a0e813e6be",
+      "source_id": "src_c1684bbf7914aac5e72379f33bea4110b0eab5a39dc468563e9cde3151aa225b",
+      "locator": "practical/P7",
+      "competition": "iao",
+      "year": 2018,
+      "part": "P7",
+      "paper_part": "P7",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Solar-spectrum pixel-to-wavelength calibration",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IAO_2018_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "sha256": "ecb88889bf6285128a45581db3a787cc257abb1f9d8129f362b322bf2bb4ddc6",
+      "pages": 7,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Read the identified Fe–Ne line positions in pixel coordinates, fit a linear wavelength calibration and interpolate the marked solar absorption line L1.",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "original_data_table_pdf_pages": [
+        5
+      ],
+      "independent_reference": {
+        "L1_wavelength_angstrom_approx": 6563
+      },
+      "manual_grading_note": "The CCD coordinate in the prompt is a graph coordinate, not the physical pixel count in a screenshot. Graphically measured coefficients and line centers require an appropriate reading tolerance.",
+      "result": "iao-2018-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fa17b33514355dc3d3a28249db171da8b5f1e69446947bd900cb716b027e292f",
+      "source_id": "src_c1684bbf7914aac5e72379f33bea4110b0eab5a39dc468563e9cde3151aa225b",
+      "locator": "practical/P8",
+      "competition": "iao",
+      "year": 2018,
+      "part": "P8",
+      "paper_part": "P8",
+      "problem_number": 8,
+      "problem_code": "P8",
+      "title": "Eclipse timing residuals and revised ephemeris",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "time_series_analysis",
+      "filename": "IAO_2018_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "sha256": "ecb88889bf6285128a45581db3a787cc257abb1f9d8129f362b322bf2bb4ddc6",
+      "pages": 7,
+      "page_range": [
+        5,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2018_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Calculate C_n = t0+nP, subtract from each observed Julian date, convert residual days to minutes, and diagnose the trend across cycle count.",
+      "original_data_table_pdf_pages": [
+        7
+      ],
+      "independent_reference": {
+        "cycles": [
+          300,
+          500,
+          950,
+          1000,
+          1250,
+          1350,
+          1400,
+          1700,
+          1750,
+          1850,
+          2100,
+          2400,
+          2550,
+          3200,
+          3250,
+          3500
+        ],
+        "O_minus_C_minutes": [
+          -8.352,
+          -9.072,
+          -10.944,
+          -5.328,
+          -7.056,
+          -5.04,
+          -7.056,
+          -7.632,
+          -4.032,
+          -2.448,
+          -4.32,
+          -5.328,
+          -3.456,
+          2.592,
+          -0.576,
+          -0.432
+        ],
+        "linear_residual_slope_minutes_per_cycle": 0.00314844587,
+        "classification_among_supplied_options": "almost periodic"
+      },
+      "manual_grading_note": "A linear O–C trend can arise from an inaccurate adopted period, without intrinsic period evolution. The data scatter does not by itself prove a changing period.",
+      "result": "iao-2018-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_dbf233d78da8e3c40b96303b00a777127795504587a184ecc5fb5d10b3c1cc93",
+      "source_id": "src_1a016f7ce259b0f5d4efa49f2e9ce710d12354ae79cf1f6cc8bac420b0b09d00",
+      "locator": "observation/O9",
+      "competition": "iao",
+      "year": 2018,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 9,
+      "problem_code": "O9",
+      "title": "Calibrating a telescope’s declination setting circle",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2018_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2018_O_KO.pdf",
+      "sha256": "2de7f716499b88487ce6e0d0db430c61b69a1c10d02174c4114cf67719faae1e",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2018_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Point the polar-aligned telescope at zenith, calibrate declination to site latitude and then use the calibrated circle to point to the celestial equator.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "manual_grading_note": "The translated longitude is printed west although the Sri Lankan site is east. Longitude is irrelevant to these declination-circle operations. Physical pointing cannot be assessed from a text answer alone.",
+      "result": "iao-2018-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f3706d5e810966c98fb627774a02d1d9a94ceb53ff499e9586b2feea09d08f54",
+      "source_id": "src_1a016f7ce259b0f5d4efa49f2e9ce710d12354ae79cf1f6cc8bac420b0b09d00",
+      "locator": "observation/O10",
+      "competition": "iao",
+      "year": 2018,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 10,
+      "problem_code": "O10",
+      "title": "Identifying a sky image with astronomy software",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2018_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2018_O_KO.pdf",
+      "sha256": "2de7f716499b88487ce6e0d0db430c61b69a1c10d02174c4114cf67719faae1e",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2018_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Match the supplied image to The Sky software, identify two marked stars and their equatorial coordinates, infer image orientation and calculate field dimensions.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_shared_round_maximum_minutes": 25,
+      "missing_reference_material": [
+        "separately supplied image A with stars numbered 1 and 4",
+        "the original software state and sky-region field"
+      ],
+      "manual_grading_note": "The separate target image is not in the registered observation PDF. The rotation-button illustration is not a substitute target.",
+      "result": "iao-2018-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

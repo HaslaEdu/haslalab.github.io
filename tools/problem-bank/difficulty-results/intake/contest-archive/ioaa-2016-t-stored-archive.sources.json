@@ -1,0 +1,892 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_d3e63045df192e0a52666672dd28328ccf243da3a8e752fd7bfb7995c3fc6f93",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "True or False",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy_foundations",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "true_false",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "grading_note": "Each statement has an independent two-point maximum. The topics include scattering, celestial motion, orbital crossing, barycentre and cosmological redshift.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a081221060ffcccfabc5bd246991da9d6d528aab881107001d7443b40b7ea2f5",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Gases on Titan",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_atmospheres",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "grading_note": "Apply the provided empirical escape criterion to the thermal root mean square speed. Report the continuous mass threshold in atomic mass units.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "full_credit_range",
+          "lower": 13.0,
+          "upper": 13.4,
+          "unit": "atomic mass units",
+          "pdf_page": 3
+        }
+      ],
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_e3d632b06794e705537e41726fa3c8295a1f6b6d3cc8903f6b0b80ee08d33b96",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Early Universe",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        3,
+        4,
+        3
+      ],
+      "official_section_scores": {
+        "1": 3,
+        "2": 4,
+        "3": 3
+      },
+      "grading_note": "The keyed calculation treats 2.732 K as the present observed temperature of early-Universe radiation. The wording is ambiguous about whether that value describes emission or observation.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "accepted_alternative",
+          "condition": "Accept equality redshift of 2999 or its rounded value of 3000.",
+          "pdf_page": 3
+        },
+        {
+          "section": "2",
+          "kind": "numeric_tolerance",
+          "full_credit_range": [
+            8100,
+            8200
+          ],
+          "partial_credit_range": [
+            8200,
+            9000
+          ],
+          "partial_credit_open_lower_bound": true,
+          "points": 0.5,
+          "unit": "K",
+          "condition": "Tolerance for the final numerical temperature component.",
+          "pdf_page": 3
+        }
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "2"
+      ],
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5961f035bd343d64b19422657a5bdc8a2b5f6bed134963cc81ec1732bc1ea564",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "Shadows",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "grading_note": "Finite longest shadow implies polar daylight across the full daily cycle. Upper and lower culmination altitudes give the two linear combinations of latitude and declination.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "numeric_tolerance",
+          "absolute_tolerance": 0.5,
+          "unit": "degree",
+          "pdf_page": 4
+        }
+      ],
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3cf01f96d624ddd50116b33477696a9ccb375032bd1a49fc74dc00c000ebc155",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "GMRT beam transit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "grading_note": "Use the stated dish resolution approximation, and correct the angular sweep rate by source declination. The supplied FWHM identification uses the Rayleigh scale as an approximation.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "deduction",
+          "points": 2,
+          "condition": "Omit the declination projection from the angular rate.",
+          "pdf_page": 6
+        }
+      ],
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_0868c90d079ac0c1ef651acc0c85bf14fd938b9879d3e480f4441d74284f3fa0",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Cepheid Pulsations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        7,
+        3,
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "1": 7,
+        "2": 3,
+        "3": 5,
+        "4": 5
+      },
+      "grading_note": "Combine Wien temperatures with bolometric magnitude and radius ratios. The half-period radial travel fixes the size difference, and bolometric calibration gives distance.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        6,
+        8
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_76bf74db0de64eeba545836a789ed9c4c7f561ac3e19d399ee2c26bd04cd9e76",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Telescope optics",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        4,
+        6,
+        4,
+        6
+      ],
+      "official_section_scores": {
+        "1": 4,
+        "2": 6,
+        "3": 4,
+        "4": 6
+      },
+      "grading_note": "The diverging Barlow lens acts on converging rays before prime focus. Use signed object distance and a separate unmodified plate scale for the CCD case.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        8,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fc57314ec51d31fc12c107d7748bdc46a4f17859671d70f98f5bc98dda0b2ab3",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "U-Band photometry",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        8,
+        8,
+        4
+      ],
+      "official_section_scores": {
+        "1": 8,
+        "2": 8,
+        "3": 4
+      },
+      "grading_note": "Convert the wavelength edges to an interval in frequency before computing photon flux. Use the actual sky aperture area and distinguish atmospheric transmission from detector efficiency.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        10,
+        11
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "accepted_alternative",
+          "condition": "Accept exact photon-energy integration through the frequency band.",
+          "pdf_page": 10
+        },
+        {
+          "section": "2",
+          "kind": "numeric_tolerance",
+          "absolute_tolerance": 5,
+          "unit": "dimensionless",
+          "pdf_page": 11
+        },
+        {
+          "section": "3",
+          "kind": "numeric_tolerance",
+          "absolute_tolerance": 50,
+          "unit": "photons per second",
+          "pdf_page": 11
+        }
+      ],
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e4023b3195d3f2988d05f97175dcf0fa2bad6a602732461e090023fd85ede66d",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Mars Orbiter Mission",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        14,
+        6
+      ],
+      "official_section_scores": {
+        "1": 14,
+        "2": 6
+      },
+      "grading_note": "Use the total wet mass in the impulse update at the existing perigee. The new energy gives the other apsis, orbital eccentricity and period.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        11,
+        13
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ae13dabc1f82e47d59fba647088429c616771816f70f3bcc539b0c27ff6c3095",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "Gravitational Lensing Telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        6,
+        8,
+        6
+      ],
+      "official_section_scores": {
+        "1": 6,
+        "2": 8,
+        "3": 6
+      },
+      "grading_note": "Use the limb as the first unobstructed impact parameter before mapping the annulus onto the detector. The ideal single-focus condition applies to the enclosed mass in the simplified deflection law.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        13,
+        16
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        13,
+        16
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a2652d6757f88a42cd9cd1d102c9c726dad0bb05458a09fa4b5bf10d5a258fd4",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Gravitational Waves",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_waves",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        3,
+        10,
+        9,
+        8,
+        8,
+        7,
+        5
+      ],
+      "official_section_scores": {
+        "1": 3,
+        "2": 10,
+        "3": 9,
+        "4": 8,
+        "5": 8,
+        "6": 7,
+        "7": 5
+      },
+      "grading_note": "Read several oscillation peaks near merger and distinguish waves from orbital frequency. Compare main-sequence and compact-object surface cutoffs with the black-hole ISCO model.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        16,
+        19
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        16,
+        19
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6f987e694af734f76024be9ed2df5782fa04d06ae3ba53eca54319bb787ea067",
+      "source_id": "src_a92a12bca98e3ddd35b1c061128f72367e51d88b307badd4e1e6383a959cedef",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "AstroSat",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_detectors",
+      "filename": "IOAA_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_T_EN.pdf",
+      "sha256": "af6ff3e094aedc3a21bf24fb630e6f04b7bc1b278151124c77cfffe237ecfd77",
+      "pages": 6,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_problem_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        13,
+        8,
+        4,
+        8,
+        10,
+        7
+      ],
+      "official_section_scores": {
+        "1": 13,
+        "2": 8,
+        "3": 4,
+        "4": 8,
+        "5": 10,
+        "6": 7
+      },
+      "grading_note": "The problem sheet prints the instrument bands and all six section maxima. The separately archived official solution has an Exoplanets question at T12. The released IOAA compilation likewise documents no matching published AstroSat solution.",
+      "paper_variant": "astrosat",
+      "source_selection_status": "present_in_stored_question_paper",
+      "marking_scheme_status": "no_matching_published_rubric",
+      "grading_status": "grading_key_pending",
+      "grading_eligible": false,
+      "supplemental_documentation_url": "https://github.com/ioanazelko/ioaa-problem-book/releases/download/v1.1.0/ioaa-problem-book.pdf#page=346",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_4f60ef154e82b7445780a580ee52ce94c8a3963a91ec8b8c2a505c471b1530d9",
+      "source_id": "src_5c1f70404f018c53cf97a7bbd4990723ca93e6bd975a17470d2b1841808fc564",
+      "locator": "theory/12-exoplanets",
+      "competition": "ioaa",
+      "year": 2016,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "paper_variant": "exoplanets",
+      "source_selection_status": "variant_present_in_stored_marking_pdf",
+      "title": "Exoplanets",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2016_TS.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "pages": 27,
+      "page_range": [
+        20,
+        27
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "answer_format": "written_solution",
+      "answer_visible_on_question_page": true,
+      "maximum_points": 50,
+      "paper_maximum_points": 250,
+      "official_section_maximum_points": [
+        3,
+        4,
+        2,
+        1,
+        8,
+        5,
+        3,
+        6,
+        2,
+        2,
+        8,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "1": 3,
+        "2": 4,
+        "3": 2,
+        "4": 1,
+        "5": 8,
+        "6": 5,
+        "7": 3,
+        "8": 6,
+        "9": 2,
+        "10": 2,
+        "11": 8,
+        "12": 4,
+        "13": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_solution_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_solution_page_range": [
+        20,
+        27
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2016_TS.pdf",
+      "official_marking_scheme_sha256": "671213d9b1660cf3e8da1b25d12e31a8c676fd5ca8ca24601ba447a7cc8eb9c1",
+      "official_marking_scheme_page_range": [
+        20,
+        27
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/10th%20IOAA%202016/Theory_solution_2016_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "6",
+          "kind": "deduction",
+          "points": 2,
+          "condition": "Fail to apply the requested large-orbit approximation, with otherwise correct work. Accept proper justified use at a later step.",
+          "pdf_page": 24
+        },
+        {
+          "section": "7",
+          "kind": "deduction",
+          "points": 1,
+          "condition": "Fail to use the approximation in this part, unless penalized for the same omission in section 6.",
+          "pdf_page": 25
+        },
+        {
+          "section": "13",
+          "kind": "accepted_alternative",
+          "condition": "Tolerate curvature at ingress and egress when the light curve has a non-flat bottom and central minimum.",
+          "pdf_page": 27
+        }
+      ],
+      "grading_note": "This archived alternative includes the full problem and its grading steps. It models radial-velocity and transit measurements through stellar density, inferred planetary mass and radius, starspots and limb darkening. The supplied page layouts show the solutions adjacent to the prompts.",
+      "result": "ioaa-2016-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    }
+  ]
+}

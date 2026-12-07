@@ -1,0 +1,582 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_e9f97b2f6160994389f50bb67feda0713c1d3bb51f1ab4b261af395b05ff52a2",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P1",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Tracking a Bootes Planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "semimajor_axis": 2,
+        "true_anomalies": 3,
+        "eccentric_anomalies": 4,
+        "mean_anomalies": 4,
+        "elapsed_time": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        4,
+        4,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "eccentric_anomalies",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "Directly obtaining the two eccentric anomalies from radial distances is equivalent to passing through true anomaly when both branches are justified."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the opposite signs of the velocity component and the post-aphelion condition to choose the two orbital branches. Propagate through Kepler’s equation.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "semimajor_axis_au": 3.6840315,
+        "elapsed_time_years": 3.4270067
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_fa008b71edd6bf6e2015ba63634747bc19d84a345501f53db6e8fc9819ccb9d5",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P2",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "The Eye as a Camera",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "limiting_magnitude": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "limiting_magnitude",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The original assumption gives SNR equal to the square root of the detected count. The worked prose drops that square root on one side, though its unit-SNR threshold is the same."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use one detected photon as the limiting equality in the ideal shot-noise model. Convert to incident irradiance with the pupil area and wavelength, then compare with the Sun.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "photon_threshold_at_pupil_per_second": 666.6667,
+        "limiting_flux_w_per_square_m": 9.367623e-12,
+        "apparent_limiting_magnitude": 7.61835
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_00d878536a89ba35f59473e005097fe96b06843c39cc52d40090a6438a62273e",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P3",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Sailing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "solar_sail_travel_time": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "solar_sail_travel_time",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "The key accepts estimates within one day of its rounded result. Use a stated large-distance approximation or a justified direct time integral."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Balance absorbed and reflected radiation momentum against solar gravity. Integrate the inverse-square net acceleration for the speed and either estimate the travel time or integrate it directly.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "asymptotic_speed_m_per_s": 541938.53,
+        "exact_model_time_days": 16.6689
+      },
+      "rubric_reference": {
+        "approximate_days": 16
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_81f627c2fa3361659aafa01e7e9d91486a4d813dc6f3ffb66f45b67136296d29",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P4",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "P4",
+      "title": "Gravitational Waves",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_luminosity": 5,
+        "b_orbit_decay": 5,
+        "c_mass": 3,
+        "d_adiabatic_circle": 3,
+        "e_coalescence_time": 4
+      },
+      "official_section_maximum_points": [
+        5,
+        5,
+        3,
+        3,
+        4
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Determine the luminosity powers by dimensional analysis. Couple the radiated energy to the equal-mass orbital radius and integrate the slow decay law.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "mass_of_each_neutron_star_solar": 1.5028924,
+        "fractional_radius_change_per_orbit": -1.1067812e-18,
+        "coalescence_seconds_in_model": 7.5527124e+24,
+        "coalescence_years_in_model": 2.3933101e+17
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ccdbadd235d4fcba97bfafa1603d35304ad955a2821c2694adfab4d12cc0c75b",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P5AB",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "P5AB",
+      "title": "Great-circle flight geometry",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 11,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_extremal_latitude": 2,
+        "b_path_length_fraction": 9
+      },
+      "official_section_maximum_points": [
+        2,
+        9
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Find the turning point in latitude for a shortest great-circle path and compare the two arcs measured from that point.",
+      "grading_status": "source_verified",
+      "practice_prompt_scope": "Geometry-only subparts a and b.",
+      "official_solution_figure_pdf_pages": [
+        9
+      ],
+      "independent_reference": {
+        "great_circle_path_fraction_above_reference_parallel": 0.988206
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9c19b7dbb5f367e56abce63702e332bd5ae6d7deabd9f4215cc430f56087259e",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P5CD",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "P5CD",
+      "title": "Question 5 archive reference",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "marking_scheme_status": "archival_reference_only",
+      "maximum_points": 4,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "grading_status": "archival_reference_only",
+      "grading_eligible": false,
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e96e6a32bcd299b4868cb5d98139a7c84cad6044f434a6888e9e7da3aa27bbaa",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P5E",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "P5E",
+      "title": "Track the setting Sun from an ascending balloon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        10,
+        12
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "e_vertical_speed": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "e_vertical_speed",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 11,
+          "condition": "The organizer accepts both the derivative as printed in the problem and the corrected derivative. For standalone grading prefer the mathematically correct derivative."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Equate the falling solar altitude rate to the increasing geometric horizon depression. The rate depends on the local sunset geometry and the observer’s altitude.",
+      "grading_status": "source_verified_with_documented_correction",
+      "practice_prompt_scope": "Only subpart e, with the stated latitude and starting altitude.",
+      "official_solution_figure_pdf_pages": [
+        11
+      ],
+      "independent_reference": {
+        "instantaneous_ascent_m_per_s": 2.150982
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_859a0336e50d40693c5527de0a1054e3d22cb524ed1b800440fde68661b4801c",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P6",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 6,
+      "problem_code": "P6",
+      "title": "Spherical cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2025_T2S.pdf",
+      "official_solution_sha256": "a527d2c68ed2fc6875a9ff54aaf6a7037b59e2511fbe89f0aae969b50872a361",
+      "official_solution_page_range": [
+        14,
+        17
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_distance_and_resolution": 5,
+        "b_virial_radius": 6,
+        "c_collision_time": 7,
+        "d_mean_molecular_weight": 6,
+        "e_iron_abundance": 4,
+        "f_age_population": 2
+      },
+      "official_section_maximum_points": [
+        5,
+        6,
+        7,
+        6,
+        4,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c_collision_time",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 16,
+          "condition": "The key’s approximate gravity encounter radius gives a much shorter timescale than stellar surface contact. Credit a justified geometric and focused cross section, as the marking scheme allows alternate approaches."
+        },
+        {
+          "section": "e_iron_abundance",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 17,
+          "condition": "The universal result is the number ratio divided by solar. Solar total metals by mass are distinct from the solar iron-to-hydrogen number ratio. A stated solar iron abundance gives a valid absolute estimate."
+        },
+        {
+          "section": "f_age_population",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 17,
+          "condition": "The prompt refers to part a for a time comparison. Part c is the time estimate used for comparison in the worked solution."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Combine unresolved-cluster photometry, virial contraction and a collision-rate model, then derive molecular weight and use the age–metallicity diagram. Distinguish gravitational encounters from actual stellar surface contacts.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "manual_grading_sections": [
+        "c_collision_time",
+        "e_iron_abundance",
+        "f_age_population"
+      ],
+      "independent_reference": {
+        "distance_pc_for_solar_luminosity_members": 7286.43,
+        "angular_separation_arcsec": 3.09397,
+        "rayleigh_aperture_m_at_500nm": 0.0406667,
+        "initial_radius_pc": 27.57696,
+        "final_radius_pc": 13.78848,
+        "relative_rms_speed_m_per_s_for_uniform_virial_model": 8652.87,
+        "physical_contact_wait_years_for_two_solar_radii_with_focusing": 190582630000000.0,
+        "solar_mean_molecular_weight_fully_ionized": 0.5985336,
+        "iron_to_hydrogen_ratio_relative_to_solar": 0.00295121,
+        "iron_to_hydrogen_ratio_assuming_solar_log_abundance_7_46": 8.51138e-08
+      },
+      "abundance_reference_url": "https://doi.org/10.1051/0004-6361/202140445",
+      "rubric_reference": {
+        "gravity_encounter_timescale_gyr": 1.3,
+        "likely_population": "old halo globular cluster",
+        "age_gyr_range_from_chart": [
+          13,
+          14
+        ]
+      },
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_d97196c42d71ec600f11668d5197cb33af97b98084768efb2f772d56362273a3",
+      "source_id": "src_1f4f0f6c887672fc132606c2688f91ec35673e4f3bf2a664b79f550ec3182b63",
+      "locator": "theory/P7",
+      "competition": "usaaao",
+      "year": 2025,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Question 7 archive reference",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy",
+      "filename": "USAAAO_2025_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "sha256": "256b3a8f8bd7966cc9b2ab6de7d9e5c58fef5d7b3ae85b213a3f30672cc7e8f5",
+      "pages": 8,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2025_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "marking_scheme_status": "archival_reference_only",
+      "maximum_points": 55,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 55
+      },
+      "official_section_maximum_points": [
+        55
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "grading_status": "archival_reference_only",
+      "grading_eligible": false,
+      "result": "usaaao-2025-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

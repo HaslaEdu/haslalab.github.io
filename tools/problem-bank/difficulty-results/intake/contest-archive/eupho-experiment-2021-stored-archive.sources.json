@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_a4fdd9fab30dd80348102bb1fd735382e422a336d1e25ec4af211105f04dc449",
+      "source_id": "src_09b92d96d14f3358b0a9fbcf6bd3c37062e8a2d84446a6ab3790f98200527dd5",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2021,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Hidden wire",
+      "filename": "EuPhO_2021_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2021_E_EN.pdf",
+      "sha256": "4ce95ca661bc348d8353b326b93c199bc26c4d863a6910a23c203d8fa0bc7f35",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 10,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2021_E_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2021_S.pdf",
+      "official_solution_sha256": "8f80070a0163dbdc11b3c5fa69b2f30d65d6e6ea37e2429bca9a8088be59ef2b",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2021_S.pdf#page=1",
+      "grading_status": "require_orientation_error_and_keep_depth_section_precision",
+      "grading_note": "The statement asks explicit uncertainty for line geometry and suitable significant digits for depth and Earth field. Reverse current to distinguish the wire field from the common background and use the official digit tolerances.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        3,
+        4
+      ],
+      "official_section_maximum_points": [
+        1,
+        3,
+        6
+      ],
+      "delivery_mode": "organizer_simulator",
+      "simulator_availability": "published_interface_reviewed_runtime_pending",
+      "simulator_package_url": "https://eupho.ee/wp-content/uploads/2021/06/experiment_nopassword.zip",
+      "result": "eupho-experiment-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_14c34af6b572f669cab82d09b44455bd5e3592200f2b423578440cd4e3025c58",
+      "source_id": "src_09b92d96d14f3358b0a9fbcf6bd3c37062e8a2d84446a6ab3790f98200527dd5",
+      "locator": "experiment/E2",
+      "competition": "eupho",
+      "year": 2021,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Hot cylinder",
+      "filename": "EuPhO_2021_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2021_E_EN.pdf",
+      "sha256": "4ce95ca661bc348d8353b326b93c199bc26c4d863a6910a23c203d8fa0bc7f35",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "maximum_points": 10.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2021_E_EN.pdf#page=2",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2021_S.pdf",
+      "official_solution_sha256": "8f80070a0163dbdc11b3c5fa69b2f30d65d6e6ea37e2429bca9a8088be59ef2b",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2021_S.pdf#page=4",
+      "grading_status": "distinguish_inverse_thermal_models_and_local_heat_flux",
+      "grading_note": "Use short heating, low-temperature cooling and high-temperature steady measurements for different coefficients. The official key has separate marks for numerical integration, symmetric spatial derivatives and each reported parameter.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        5,
+        6
+      ],
+      "official_section_maximum_points": [
+        2.5,
+        2,
+        2.5,
+        0.5,
+        2.5
+      ],
+      "delivery_mode": "organizer_simulator",
+      "simulator_availability": "published_interface_reviewed_runtime_pending",
+      "simulator_package_url": "https://eupho.ee/wp-content/uploads/2021/06/experiment_nopassword.zip",
+      "result": "eupho-experiment-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

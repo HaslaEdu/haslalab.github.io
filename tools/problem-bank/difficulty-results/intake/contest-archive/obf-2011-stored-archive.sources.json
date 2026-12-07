@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_9e209262f4732d3be864977b549e1d04abde65c2ca2cea8b5b5b93dcb44defb1",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q1",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "title": "Velocity of a wedge carrying a wall-anchored pulley",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        1,
+        1
+      ],
+      "grading_note": "The rope fixes the block velocity relative to the wedge by the rate of change of the wall segment. Form the block ground velocity vector before using energy. The fixed anchor does no work.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c3783a6bb3f18c7c066b68496ea5e662e800a99ea769f203b41f8d7b4a5c6b55",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q2",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "title": "Small oscillations of a spring-coupled pendulum with rod inertia",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        1,
+        2
+      ],
+      "grading_note": "Linear spring extension follows the attachment offset, and its restoring torque contains the square of that offset. A massive rod contributes both gravitational torque through its center and its own pivot inertia.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_92f90524e6b346fe711083bda43333c283b82292d93ebd5b03f9a92a9cb631da",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q3",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "title": "Condensation, heat flux and open-subsystem energies below a piston",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "grading_note": "The condensation rate follows volume displacement and the density difference, with negligible liquid volume as the usual approximation. Heat of condensation is an enthalpy difference. Individual phase internal-energy rates depend on a common energy datum and the piston-work model.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "grading_status": "hold_unspecified_phase_energy_datum",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_265b4b17786c86aa442b4fb745e97e4c376b2664d7a4a442fcfa7c67dff59798",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q4",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "title": "Entropy bounds on spontaneous temperature differences",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "grading_note": "Use total entropy of both the cup and reservoir in the first case. In the isolated two-body case impose fixed total energy and use log concavity or the supplied inequality to show the equal-temperature state maximizes entropy.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a9280ac507a7e7801e2808254018859e27cb9d0f815ad0a952f0821b27631c0c",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q5",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "title": "Radial normal mode and angular momentum of a tether through a hole",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        2,
+        3
+      ],
+      "grading_note": "Include radial inertia of both masses and use conserved angular momentum rather than fixed angular speed in the perturbation. The final angular speed is conditional on reaching the ground. The radius inequality alone does not establish access to that state.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "grading_status": "check_radial_turning_point_in_final_part",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a8fbc2a1703457a9098450f54c1ac2d44a6bd7b8df6591cadf1b1f9c5d56a411",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q6",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "title": "Spherical-mirror imaging of off-axis objects and parallel beams",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        3,
+        4
+      ],
+      "grading_note": "Use the two drawn rays and convert radial distances to axial projections. Generalize within the paraxial approximation to an arbitrary ray height, then derive the transverse image location in the focal plane.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_70e674e311931e5fdc1748cd10d66466c424152451b6169511785215f68ae691",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q7",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q7",
+      "paper_part": "T",
+      "number": 7,
+      "title": "Image charges for grounded and isolated conducting spheres",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        4,
+        5
+      ],
+      "grading_note": "First enforce zero potential on the spherical surface with the off-center image. For the isolated neutral sphere, add a center image that cancels the net interior charge and retain both force contributions.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6c0687f3d1217baef5d65de6961b8304c3f8aeecb3bbfe8aae3b072a171c5f58",
+      "source_id": "src_1524e6f88a05203bf266f1b4d287da26bd6ff6f55fadd6cdd19c712e5a5ea6f7",
+      "locator": "theory/Q8",
+      "competition": "obf",
+      "year": 2011,
+      "part": "Q8",
+      "paper_part": "T",
+      "number": 8,
+      "title": "Newtonian kinetic formula with relativistic momentum",
+      "answer_type": "written",
+      "language": "PT",
+      "filename": "OBF_2011_T_PT.pdf",
+      "origin": "releases/download/pdf-obf/OBF_2011_T_PT.pdf",
+      "sha256": "ef7e7db933d546d942e7c43c67862fc79d0f491902a14b1706b4dde4392d4177",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "grading_note": "The instruction mixes kinetic energy with a relativistic momentum and then compares against total energy. A grading rule must define the intended Newtonian substitution and whether to subtract rest energy before comparison.",
+      "maximum_points": 10,
+      "subpart_marks_status": "whole_question_total_without_official_subpart_rubric",
+      "grading_status": "hold_ambiguous_newtonian_energy_substitution",
+      "result": "obf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_4f1aaa9f8d563787c1049f50dfcde4340af646a2ff7d2d75106e9d5222e6888a",
+      "source_id": "src_dceae8dae81f84c11946d8c701ed81cef1f7cf366177320e6647e4e49e93e058",
+      "locator": "experiment/E",
+      "competition": "opho",
+      "year": 2024,
+      "part": "E",
+      "paper_part": "E",
+      "title": "Ising Model of Ferromagnetism",
+      "filename": "OPhO_2024_E.pdf",
+      "origin": "releases/download/pdf-opho/OPhO_2024_E.pdf",
+      "sha256": "93511fbf9363be01319ee807e01201b4c7883d747499b8a5245b1062ae12360d",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "language": "EN",
+      "problem_number": 1,
+      "catalogue_number": "E",
+      "source_url": "https://opho.physoly.org/archives/2024-invitational-experimental.pdf",
+      "official_solution": "releases/download/pdf-opho/OPhO_2024_S_E.pdf",
+      "official_solution_sha256": "919ae04e5f83c9ed7808646703112848e2b5284f62163a389083235d6a1cf9de",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "official_solution_url": "https://opho.physoly.org/archives/2024-invitational-experimental-solutions.pdf",
+      "official_solution_web_page_range": [
+        2,
+        6
+      ],
+      "maximum_points": 25,
+      "official_section_maximum_points": [
+        6,
+        4,
+        5,
+        6,
+        4
+      ],
+      "grading_status": "official_experiment_rubric_requires_simulation_outputs",
+      "grading_note": "The issuer web solution and archived reflow have the same five maxima. Give independent credit for the transition indicator, energy and heat-capacity plots, critical-exponent fit, and field sweep. The plot and fit uncertainties depend on finite-size simulation data.",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "opho-2024-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

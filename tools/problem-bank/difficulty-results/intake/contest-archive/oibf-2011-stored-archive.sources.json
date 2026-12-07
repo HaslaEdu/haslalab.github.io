@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_b65e9ffab3e4399b406b88e4ea665fcafee56ab6e17b084925ffd869709b547b",
+      "source_id": "src_52cb9a656dc826787d2d28632f70de02bb26733fcc7d1d42d7cd942e7181ee1a",
+      "locator": "theory/T1",
+      "competition": "oibf",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Wave energy",
+      "filename": "OIbF_2011_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2011_T_EN.pdf",
+      "sha256": "e54e805da04df5d75179fee85772a796ff68b60bf85a700587229ffede6494fb",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2011_T_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/08/oibf_2011_teorica.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 10,
+      "official_section_maximum_points": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "two_delivery_strokes_in_each_ideal_cycle",
+      "grading_note": "The pump is double acting, so both piston strokes deliver water. The apparatus does not specify turbine losses; use ideal transfer if calculating average electrical output. State a consistent phase and origin.",
+      "result": "oibf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0a6424b785a602898ebfe5e45fe78ab4a340f62439d5ecd8cc247fe39ada9a97",
+      "source_id": "src_52cb9a656dc826787d2d28632f70de02bb26733fcc7d1d42d7cd942e7181ee1a",
+      "locator": "theory/T2",
+      "competition": "oibf",
+      "year": 2011,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Initial-position spread in time-of-flight mass spectrometry",
+      "filename": "OIbF_2011_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2011_T_EN.pdf",
+      "sha256": "e54e805da04df5d75179fee85772a796ff68b60bf85a700587229ffede6494fb",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        3,
+        5
+      ],
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2011_T_EN.pdf#page=3",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/08/oibf_2011_teorica.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "compare_mass_separation_against_position_broadening",
+      "grading_note": "Distinguish the ion’s start distance to the first grid from the full accelerating gap. Calculate delays for both mass and start-position shifts under the same potentials and compare on the same time scale.",
+      "result": "oibf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d3d384a68773f2bdd84dcc18fefde77f4bafa8571f9d4f6ec7ef298a498c0835",
+      "source_id": "src_c1cf604fcc2c6ceede5a861da51658cd71a92b548d4d6c4b748a77b2221727d7",
+      "locator": "experiment/E1",
+      "competition": "oibf",
+      "year": 2011,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Determination of refractive index by the Pfund method",
+      "filename": "OIbF_2011_E1_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2011_E1_EN.pdf",
+      "sha256": "1ec70441c5cb6dacd32caefa530216ffd7d25503977b99d575228bc0043c2f2e",
+      "pages": 4,
+      "language": "EN",
+      "page_range": [
+        2,
+        4
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2011_E1_EN.pdf#page=2",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2018/08/oibf_2011_experimental.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        6,
+        2,
+        2,
+        2,
+        6,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "account_for_internal_air_gap_and_wetting_layer",
+      "grading_note": "Use the supplied total-reflection formula for individual plates. A dry contact may leave an air boundary; a wetted stack can act close to a thicker slab but still includes a thin layer of differing refractive index.",
+      "result": "oibf-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

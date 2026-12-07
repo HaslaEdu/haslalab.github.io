@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "rmph",
+      "year": 2013,
+      "paper_part": "E1",
+      "part": "E1",
+      "number": 1,
+      "locator": "experiment/E1",
+      "id": "q_39822aeca126cad759c408b23ae866210eaf6536f8eee57f0bd7b4b2874ee827",
+      "source_id": "src_8ab6bca0b37d8bbaecdbbc66e047000042f8844c49216a77b93fb947a32fcd89",
+      "title": "Porosity",
+      "filename": "RMPh_2013_E1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2013_E1_EN.pdf",
+      "sha256": "35c20da41473dd821e3c21f9bf67b8e0483470f13cebad6b0a084da7f72be5f6",
+      "pages": 9,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2013_E1_web.html",
+      "grading_status": "accept_justified_average_channel_length",
+      "grading_note": "The marked plateaux represent capillary penetration thresholds, with isothermal compression in the other segments. Keep true solid, particle and bulk volume separate. The final channel count is conditional on an assumed mean pore length, set to 100 micrometres in the solution. Use the tabulated plateau pressures where the sketch is approximate.",
+      "maximum_points": 10,
+      "official_subpart_points": {
+        "I": 1,
+        "1.a": 1,
+        "1.b": 1,
+        "2.a": 1,
+        "2.b": 0.5,
+        "2.c": 1.5,
+        "2.d": 0.5,
+        "2.e": 1.5,
+        "2.f": 0.5,
+        "2.g": 0.5,
+        "2.h": 1
+      },
+      "official_solution": "releases/download/pdf-rmph/RMPh_2013_S1.pdf",
+      "official_solution_sha256": "d761d35133e8f7065cec1a22d3a8fe74f4a1e19ec823270e27178060c65ec07b",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "key_review": "stored_official_solution_read",
+      "answer_sheet_pages": [
+        4,
+        9
+      ],
+      "result": "rmph-experimental-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "competition": "rmph",
+      "year": 2013,
+      "paper_part": "E2",
+      "part": "E2",
+      "number": 2,
+      "locator": "experiment/E2",
+      "id": "q_a994fe057451ee9b1a4f2f0733b6c3766275115169fcf91588ffad5062d11dd9",
+      "source_id": "src_d83e19d758d91d5afeebee9d47460bf452cf650177847473ac0e3d22fd345f34",
+      "title": "Four-terminal black box with optical coupling",
+      "filename": "RMPh_2013_E2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2013_E2_EN.pdf",
+      "sha256": "7f1e02b0ebba8db59c302ff087f5e70a54bba5bd51b0689b8433e06be10cdc48",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2013_E2_web.html",
+      "grading_status": "correct_rc_exponent_and_preserve_apparatus_specific_calibration",
+      "grading_note": "The official figure shows electric separation, and its discussion of measurement 22 infers optical coupling from the shorter RC charging time. Use a negative exponent in the charging expression, consistent with the official inverse resistance formula. The statement gives 4 mF while the solution lists 4.4 mF. Accept the stated value or a documented individual apparatus value.",
+      "maximum_points": 10,
+      "official_subpart_points": {
+        "1.a": 2,
+        "1.b": 2,
+        "2.a": 1.5,
+        "2.b": 1.5,
+        "3.a": 1.5,
+        "3.b": 1.5
+      },
+      "official_solution": "releases/download/pdf-rmph/RMPh_2013_S2.pdf",
+      "official_solution_sha256": "03a62b237db22434eb1beaa976b752b6371f351b310e288d750f8dd154d5d412",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "key_review": "stored_official_solution_read",
+      "answer_sheet_pages": [
+        4,
+        6
+      ],
+      "result": "rmph-experimental-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

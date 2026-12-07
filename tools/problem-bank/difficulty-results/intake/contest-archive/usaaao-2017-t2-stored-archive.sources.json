@@ -1,0 +1,582 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_098ac0e4e0bd36fb009ced6944185c21dcb44cf3c46e256c1c6da178d5b3ad06",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P1",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Hydrostatic central pressure in a uniform neutron star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_remnants",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_total",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "The issuer accepts an order estimate near 10^33 Pa in addition to the hydrostatic integral."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Find the radius from the supplied constant density and mass. Integrate the hydrostatic pressure gradient with the enclosed mass of a uniform sphere, or make the accepted order estimate.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "uniform_density_radius_m": 12383.1217,
+        "central_pressure_pa": 5.358764e+33
+      },
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_f6c2f4376a53944e1d50cc7bb2fb45fa8cd066dfa3e9d55f3726e36102d38371",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P2",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Spin and orbital angular momentum of the Sun–Jupiter system",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use a uniform-sphere moment of inertia for the key’s Solar spin estimate. Compare with Jupiter’s circular orbital angular momentum and discuss partition of angular momentum during formation.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "uniform_sphere_solar_spin_kg_m2_per_s": 1.1164031e+42,
+        "jupiter_orbital_angular_momentum_kg_m2_per_s": 1.9305469e+43
+      },
+      "manual_grading_note": "The key adopts a uniform spherical Sun. An actual centrally concentrated Solar inertia differs. Both approaches leave Jupiter’s orbital contribution dominant in this comparison.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_da9d56f5fad79276965c349dd7b7bd13936d718af18434ce95de1dd7297444ce",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P3",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Arrival-time offset for two quasar jet emissions",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "relativity",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read the line-of-sight projection in the original diagram. Add the emission interval and subtract the reduced light-travel time from the closer emission point.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "arrival_interval_in_distant_observer_limit": "tau*(1-v*cos(theta)/c)"
+      },
+      "manual_grading_note": "The calculation treats tau as the source-frame emission interval and t_A and t_B as the arrival times of light signals.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_b7c8e8f4a3941b43ae6074d4b0592e8f39a674c9f72bec46a69d3a66d8d0f48c",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P4",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "P4",
+      "title": "Redshifts across a step in cosmic scale factor",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Determine which signal passes through the expansion step and apply the ratio of receiving and emitting scale factors. Present proper distance is related to emission time by the null path with its scale-factor dependence.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "A_redshift": 0,
+        "B_redshift": 1,
+        "A_emission_cosmic_time_gyr_for_present_proper_distance": 12,
+        "B_emission_cosmic_time_gyr_for_present_proper_distance": 7.5
+      },
+      "manual_grading_note": "The issuer reaches the correct redshifts but identifies current distances directly with object ages. In the stated flat geometric model source B emitted earlier than the size step after 2.5 Gyr of propagation at the earlier scale factor.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_c784acfd6d6baf07d2f323b3dc2fbfa5ca3788f1381b9c4bed9dc57620b8352e",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P5",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "P5",
+      "title": "Force balance and the Eddington luminosity",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Balance gravity with the radiation momentum flux multiplied by opacity per unit mass. Apply the resulting scale to the three stated astrophysical classes.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "eddington_luminosity": "4*pi*G*M*c/kappa",
+        "issuer_option_match": {
+          "Sun": "i",
+          "AGB star": "ii",
+          "gamma ray burst": "iii"
+        }
+      },
+      "manual_grading_note": "The steady spherical electron-scattering limit sets a comparison scale. Transient beaming and changes in opacity alter the interpretation.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_d62ffe3bf43cf44a3917cf4a07fe33d0f6454454ee8333ca3c7f35bd64c2c18d",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P6",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 6,
+      "problem_code": "P6",
+      "title": "Horizontal coordinates of a high-declination star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Transform the supplied declination and hour angle to local east, north and vertical components. Use the azimuth quadrant and specify the reference direction.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified_with_documented_correction",
+      "independent_reference": {
+        "altitude_deg": 22.0759939,
+        "azimuth_clockwise_from_north_deg": 318.7151996,
+        "azimuth_clockwise_from_south_deg": 138.7151996
+      },
+      "manual_grading_note": "The key rounds an intermediate spherical cosine and gives about 138.37 degrees from south. The exact stated coordinates give about 138.72 in that convention.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_f01b470d2cb5fc4692819e8c6bbb25021df964abd097b220f038f4f9f48628d2",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P7",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Protoplanetary disk viscosity and diffusion time",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "a_scaling_and_constant": 6,
+        "a_radial_property": 2,
+        "b_1_au_diffusion_time": 2,
+        "b_100_au_diffusion_time": 2,
+        "c_disk_dispersal": 3
+      },
+      "official_section_maximum_points": [
+        6,
+        2,
+        2,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_scaling_and_constant",
+          "kind": "partial_credit",
+          "pdf_page": 4,
+          "condition": "The issuer gives four of six points if the radius dependence is derived without its coefficient."
+        },
+        {
+          "section": "c_disk_dispersal",
+          "kind": "partial_credit",
+          "pdf_page": 4,
+          "condition": "The issuer gives one point each for typical lifetime, inner accretion, and a separate outer dispersal mechanism."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Combine the temperature profile with the gas sound speed and local Kepler angular rate. Compare the resulting times at the two radii with observed disk lifetimes.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "viscosity_expression": "alpha*k_B*T*R^(3/2)/(mu*m_p*sqrt(G*M))",
+        "viscosity_radius_exponent_at_given_temperature_profile": 1,
+        "diffusion_time_years_at_1_au": 342109.88,
+        "diffusion_time_years_at_100_au": 34210988.34
+      },
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_de5d0eb665eb5912073d6a5e19629f5a8856c2e8a6555297e1e56c778be0c7da",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P8",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 8,
+      "problem_code": "P8",
+      "title": "Apsides of a gas parcel released from a binary companion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read the original transverse orbital velocity and inward radial release diagram. Conserve specific energy and angular momentum about the compact primary, and determine when the resulting path has a second apsis.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "prompt_figure_occurs_after_solution_label": true,
+      "prompt_layout_note": "Use the prompt through part b on page 4 and the standalone diagram with Figure 2 caption at the top of page 5. The surrounding solution starts at the end of page 4.",
+      "independent_reference": {
+        "eccentricity": "v0*sqrt(r0/(G*M))",
+        "closest_radius": "r0/(1+e)",
+        "farthest_radius_for_e_less_than_one": "r0/(1-e)",
+        "farthest_radius_for_e_at_least_one": null
+      },
+      "manual_grading_note": "The key assumes a bound orbit. The paper supplies no corresponding upper bound on release speed. For equality the orbit is parabolic, and for larger speed it is hyperbolic.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "answer_in_text"
+      ]
+    },
+    {
+      "id": "q_79f60a650b0a6474b2373a621e4ee3fbddc3464793f75f6c8f182f6322d5a791",
+      "source_id": "src_b1a6d979ad253423dfaafaad3445eb53f96f9f2f3ced31ce2827fb915f3db490",
+      "locator": "theory/P9",
+      "competition": "usaaao",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 9,
+      "problem_code": "P9",
+      "title": "Twenty-one-centimeter spectroscopy and Galactic kinematic distances",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "USAAAO_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "pages": 8,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2017_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2017_T2S.pdf",
+      "official_solution_sha256": "82b44bf33fdcbee33704edfd2b4c600c307af477e8047fd2c0bdaedf12753907",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 90,
+      "round_minutes": 180,
+      "official_section_scores": {
+        "published_total": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read the three original diagrams and associate the Doppler peaks with the clouds. Use the tangent-point assumption for the measured Galactic rotation curve and keep both inner-Galaxy distance branches.",
+      "embedded_solution": true,
+      "practice_prompt_scope": "Use numbered prompt only, stopping before its Solution label. Include any original figures on the listed pages.",
+      "grading_status": "source_verified_with_model_caveat",
+      "original_figure_pdf_pages": [
+        6,
+        7
+      ],
+      "official_solution_figure_pdf_pages": [
+        8
+      ],
+      "independent_reference": {
+        "cloud_peak_mapping": {
+          "A": "X",
+          "B": "Z",
+          "C": "Y"
+        },
+        "tangent_radius": "R0*sin(l)",
+        "tangent_rotation_speed": "V_r_max+V0*sin(l)",
+        "line_of_sight_distances": "R0*cos(l) +/- sqrt(R^2-(R0*sin(l))^2)"
+      },
+      "manual_grading_note": "Uniqueness of inferred galactocentric radius requires an adequate monotonic rotation relation over the considered range. The recorded near/far distances remain distinct away from the tangent point.",
+      "result": "usaaao-2017-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "answer_in_text"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_880787295e6ba290ec371d68a94403cd84b90598978a3ccbf2d0bd86438fbc3e",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Both circular-orbit quadratures of Mars in 2020",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the synodic period from the supplied periods and solve the quadrature triangle for the heliocentric phase offset. Count both signs of that offset from the next opposition.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "synodic_period_days": 779.92671,
+        "days_on_either_side_of_opposition": 105.85445,
+        "modeled_opposition_date_starting_at_midnight_2018_07_27": "2020-09-13",
+        "modeled_quadrature_dates_starting_at_midnight_2018_07_27": [
+          "2020-05-31",
+          "2020-12-28"
+        ]
+      },
+      "manual_grading_note": "The official date near June 2 has a two-day tolerance. The same circular-orbit calculation yields a second quadrature near December 29. Noncircular orbits explain differences from the actual sky dates.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_ae10a5bb15a5aa2564e84545ba89637061aebcaafa5dcbe1265915d2302b98b3",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Isothermal pulsation model of Betelgeuse’s dimming",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Convert magnitude to a luminosity ratio. At constant effective temperature luminosity scales as area. Use conservation of angular momentum under homologous contraction for the changed spin.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "final_radius_solar_units": 546.91977,
+        "new_angular_speed_rad_per_s": 2.13120085e-08
+      },
+      "manual_grading_note": "Unchanged mass alone does not determine the new moment of inertia. The worked solution assumes the structural factor in I proportional to M R squared remains constant.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c38449db3416a9c4f77083d8087408b30c1cfb33d6e1377bcb1798575971430b",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Lyman-break redshift interval in the V band",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Find the hydrogen ionization wavelength and map it across the filter’s two edges. Turning the large redshift into distance requires a stated cosmological model.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "redshift_interval": [
+          4.50102359,
+          5.58696842
+        ],
+        "issuer_special_relativistic_equivalent_speed_interval_km_per_s": [
+          280612.65,
+          286284.69
+        ],
+        "issuer_formal_linear_hubble_distance_mpc": [
+          4008.75,
+          4089.78
+        ],
+        "example_flat_LCDM_comoving_distance_mpc_at_H0_70_Om_0_3": [
+          7493.84,
+          8065.1
+        ]
+      },
+      "manual_grading_note": "The issuer combines a special-relativistic Doppler equivalent with a linear Hubble relation. It yields the recorded formal answers. For cosmological recession at these redshifts, accept a consistent specified cosmology and distance convention.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6f319797174c367a6d6de37f199ac8ea9f8937766b51471ad1d6d66b50afe843",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/S4",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "TRAPPIST-1 radial velocity from a transiting planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the circular speed and convert relative orbit motion into stellar barycentric motion using the mass ratio. A transit implies a nearly edge-on projection.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "stellar_semiamplitude_m_per_s": 0.84909219
+      },
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_057ac250980d46c71d411d7c287852099600756f5ae1f74db070e53d8d1e9318",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/S5",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Central pressure estimate of an inflated giant planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "thermodynamics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_total",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "The issuer accepts a hydrostatic order estimate or the uniform-density integral, with pressures from 1 to 5 megabars."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Estimate hydrostatic pressure with the supplied mass and radius in a constant-density model, and compare the central value with the stated metallic-hydrogen threshold.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "uniform_density_central_pressure_megabar": 1.57726317,
+        "constant_surface_gravity_rough_pressure_megabar": 3.15452634
+      },
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_4158b19e822db234ad53e09508ba7bba967be93c75223e53b8c0d5315be0bf15",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/M1",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 1,
+      "problem_code": "M1",
+      "title": "Telescope sensitivity and resolution for an eclipsing binary",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        3,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Calculate magnification, field, light-gathering gain and Rayleigh angle. Estimate the largest separation under the intended circular orbit and compare it with the resolution requirement.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "field_of_view_deg_approx": 1.73076923,
+        "limiting_magnitude_approx": 12.34423,
+        "rayleigh_angle_rad": 5.16153846e-06,
+        "circular_separation_au": 1.45319778,
+        "maximum_angular_separation_arcsec_circular": 0.00063458418,
+        "resolved": false
+      },
+      "manual_grading_note": "The paper omits eccentricity and orbital phase. The exact projected separation is undetermined, but even the two-semimajor-axis bound is far below the telescope resolution.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_af91b34280fbfffe019ca8ce048e9ea2b70c15f937e638cdef04d1d2d36e5787",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/M2",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 2,
+      "problem_code": "M2",
+      "title": "Rotation curve and dark mass of a spiral galaxy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read the original 1/r luminous surface density. Convert rotation speed to period and small-radius angular velocity, and use the stated photometric model to locate the luminous boundary. Track the geometry approximation used in enclosed-mass estimates.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "period_years_at_10_kpc": 333711344,
+        "effective_enclosed_mass_solar_units_at_10_kpc": 78804290600.0,
+        "central_angular_frequency_rad_per_s": 1.08025976e-15,
+        "luminous_radius_kpc": 14.97200458,
+        "luminous_mass_solar_units": 23988329200.0,
+        "effective_dark_mass_fraction": 0.85235654
+      },
+      "manual_grading_note": "The issuer uses the spherical enclosed-mass relation for a disk. Treat the enclosed masses and dark fraction as effective estimates. The far-field flat curve does support a 1/r surface profile for an ideal Mestel disk.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_11b1f336bb939e170b60ee3382c9237e491e3a181deb9cbfaabd3897efd4dd33",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/M3",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 3,
+      "problem_code": "M3",
+      "title": "Latitude and sidereal time from a crescent Moon at sunset",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the original crescent placement and the green angular guides to estimate the horizon–ecliptic angle. Combine the hemisphere and solstitial declination with the sunset hour-angle relation.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "official_solution_figure_pdf_pages": [
+        6
+      ],
+      "independent_reference": {
+        "ecliptic_horizon_angle_degrees_approx": 40,
+        "latitude_degrees_for_40_degree_ecliptic_tilt": -44.65436,
+        "local_sidereal_time_hours_approx": 1.69094
+      },
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_793bd7780d24b56f144095dadf023d0d525f22082dd0b0eaec8df1f147d153de",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/M4",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 4,
+      "problem_code": "M4",
+      "title": "Relativistic orbital correction and the innermost stable circular orbit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Retain the area law from angular momentum. Use the effective radial potential to distinguish the stable and unstable circular branches, then match turning-point energies for periapsis and apoapsis speeds.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "isco_in_gravitational_radius_units": 6,
+        "sagittarius_A_isco_m": 31895100800.0,
+        "periapsis_speed_m_per_s_in_printed_model": 52308892.8,
+        "apoapsis_speed_m_per_s_in_printed_model": 6970342.4
+      },
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4e72b3d947d792b66afa34ad89f6f3c1726c282805306d99df0e7ace3b55d3b2",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/M5",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 5,
+      "problem_code": "M5",
+      "title": "Parallax, extinction and a four-star photometry table",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        8,
+        11
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 15,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read all four columns in the original table. Deredden apparent magnitudes and colors, then propagate temperatures, radii and luminosities. Distinguish geometric parallax from a distance inferred solely from brightness.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_table_pdf_pages": [
+        5
+      ],
+      "official_solution_table_pdf_pages": [
+        11
+      ],
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "star_order": [
+          "kappa Velorum",
+          "beta Tauri",
+          "Sirius A",
+          "Sun"
+        ],
+        "geometric_parallax_distances_pc": [
+          165.28926,
+          40.17678,
+          2.637131
+        ],
+        "dereddened_visual_magnitudes": [
+          2.66,
+          1.6,
+          -1.47,
+          -26.73
+        ],
+        "effective_temperatures_kelvin": [
+          13645.32,
+          11326.57,
+          10002.19,
+          5778.42
+        ],
+        "wavelength_peaks_nm": [
+          212.364,
+          255.838,
+          289.714,
+          501.481
+        ],
+        "luminosities_in_model_solar_units": [
+          2575.018,
+          312.372,
+          26.2503,
+          1
+        ],
+        "visual_absolute_magnitudes_using_geometric_distance": [
+          -3.4312,
+          -1.4199,
+          1.42434,
+          4.84129
+        ],
+        "bolometric_absolute_magnitudes_using_printed_solar_zero_point": [
+          -3.88695,
+          -1.59668,
+          1.09216,
+          4.64
+        ]
+      },
+      "manual_grading_note": "The issuer solution alters geometric parallax with extinction, which is appropriate only for a photometric distance proxy under its assumptions. It also gives 2.26 as the dereddened V magnitude for kappa Velorum, while 2.86 minus 0.20 is 2.66. The paper’s given Solar distance is the Earth–Sun distance for absolute-magnitude reference.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_41c04b197cad4d5405aa72d38f014cc7d102a50400454f1a649fa30f26c62550",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "M15 color–magnitude diagram and population estimates",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 30
+      },
+      "official_section_maximum_points": [
+        30
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Read the original color–magnitude plot and the printed luminosity-over-mass-cubed relation. Apply the toy turnoff lifetime and distance scale, then connect the evolved star count, diffraction crowding and mass distribution.",
+      "grading_status": "source_verified_with_model_caveat",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "official_solution_figure_pdf_pages": [
+        12
+      ],
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "solar_color_apparent_magnitude_used": 21.4,
+        "turnoff_magnitude_used": 19.3,
+        "toy_age_Gyr": 2.75423,
+        "toy_distance_pc": 20606.3,
+        "turnoff_mass_solar_units": 1.905461,
+        "evolved_upper_mass_solar_units": 1.998464,
+        "mass_function_normalization": 19736.01,
+        "two_stars_per_central_resolution_cylinder_count": 379102.1,
+        "lowest_mass_solar_units_under_toy_model": 0.11193561
+      },
+      "manual_grading_note": "Age and distance depend on graph reading and the simplified V-band luminosity model. The narrow mass bin makes the normalization sensitive to rounding. The count is a crowding estimate, not a strict lower bound from any single unresolved pair.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f5edfd971e4bc99a5c3043f93bee409bbe0f4769673694d24fd9cd9301169251",
+      "source_id": "src_b7cad3fb0712ce5b90c35a0ebfa58b257e1adc9617fa4c5f7f7ece9ff4babe1f",
+      "locator": "theory/L2",
+      "competition": "usaaao",
+      "year": 2020,
+      "part": "T3",
+      "paper_part": "T3",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Solar magnetograms, sunspot projection and fusion timescale",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2020_T3_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "sha256": "34c9c4efed383d93d963fd43c7828b4781892eae6654668cdc5400c69e3e05f1",
+      "pages": 10,
+      "page_range": [
+        7,
+        10
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2020_T3_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2020_T3S.pdf",
+      "official_solution_sha256": "5a40ecd026d6b7109ff11399e64af562269018601066b453f7873add0ebc3feb",
+      "official_solution_page_range": [
+        13,
+        19
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 175,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_total",
+          "kind": "partial_credit",
+          "pdf_page": 16,
+          "condition": "The issuer gives full credit for absolute latitude from 26 to 29 degrees and half credit at 25 or 30 degrees."
+        },
+        {
+          "section": "published_total",
+          "kind": "accepted_alternative",
+          "pdf_page": 17,
+          "condition": "The issuer accepts a planar small-triangle area calculation and tolerates large relative rounding differences in spherical excess."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare all five original annotated magnetogram pairs and the earlier viewing geometry. Use spherical excess for sunspot area, project the area, and compare its angular scale with the aperture limit. State how the fusion fuel fraction is interpreted.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        7,
+        8,
+        9
+      ],
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "correct_magnetogram_choice": "III",
+        "full_credit_latitude_absolute_degrees": [
+          26,
+          29
+        ],
+        "internal_angles_degrees_in_original_side_order": [
+          61.116994,
+          29.2126513,
+          89.6705054
+        ],
+        "spherical_excess_degrees": 0.0001506684464,
+        "foreshortening_cosine": 0.61336901,
+        "sunspot_to_disk_area_ratio": 5.13418647e-07,
+        "disk_to_sunspot_area_ratio": 1947728.25,
+        "rayleigh_limit_rad": 2.58076923e-07,
+        "lifetime_years_if_one_tenth_of_mass_processed_as_fuel": 10172330000.0,
+        "lifetime_years_if_one_tenth_of_rest_mass_is_converted_directly": 1479396000000.0
+      },
+      "manual_grading_note": "The official solution reports spot-to-disk area while the wording asks for disk-to-spot. It treats ten percent of the stellar mass as fusion fuel. Opposite-cycle polarity regions may coexist near a cycle transition. Individual sunspots need not occur in opposite hemispheres at identical latitudes.",
+      "result": "usaaao-2020-t3-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

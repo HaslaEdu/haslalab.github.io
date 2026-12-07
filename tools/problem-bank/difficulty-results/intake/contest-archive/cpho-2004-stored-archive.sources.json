@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_65cebe98c62f43db4d345bb60b06a0ff70df3cdac1a210cd97deca5a1f5953c0",
+      "source_id": "src_a185f0e2a0aab0bb7fcd88c0f1c88e47f29b667ccf24c3e7cb3f43451c3cc7b8",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2004,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Spherical-cap coupling to a step-index optical fiber",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2004_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2004_T_ZH.pdf",
+      "pages": 18,
+      "sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2004_TS.pdf",
+      "official_solution_sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "official_solution_review": "Original statement diagrams and embedded worked reference inspected. Whole-question marks are printed in the statement.",
+      "grading_status": "check_cap_aperture_before_fiber_total_reflection",
+      "grading_note": "The cap intercepts the emitted cone under a tangent condition. Trace each edge case to the core junction first, then test the core-cladding incidence for rays that reach it.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "whole_question_total_without_printed_subpart_marks",
+      "result": "cpho-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3eab18ad37e5d4f46fb2ee12f03d0083e5620a175adc71842a78a05dff79f874",
+      "source_id": "src_a185f0e2a0aab0bb7fcd88c0f1c88e47f29b667ccf24c3e7cb3f43451c3cc7b8",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2004,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Free-electron photon absorption and photoemission from a solid",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2004_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2004_T_ZH.pdf",
+      "pages": 18,
+      "sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2004_TS.pdf",
+      "official_solution_sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "official_solution_review": "Original statement diagrams and embedded worked reference inspected. Whole-question marks are printed in the statement.",
+      "grading_status": "include_the_remaining_solid_in_energy_momentum_balance",
+      "grading_note": "A one-body final state cannot satisfy the free-particle energy-momentum invariant. In a solid the remainder can carry momentum and the energy threshold includes the work function.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "whole_question_total_without_printed_subpart_marks",
+      "result": "cpho-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2a3b599ac6afa88d079666690eaa197fa76f84e7e8e27b10171c336e9503892e",
+      "source_id": "src_a185f0e2a0aab0bb7fcd88c0f1c88e47f29b667ccf24c3e7cb3f43451c3cc7b8",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2004,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Work on a wedge that changes from static to kinetic friction",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2004_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2004_T_ZH.pdf",
+      "pages": 18,
+      "sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 25,
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2004_TS.pdf",
+      "official_solution_sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "official_solution_review": "Original statement diagrams and embedded worked reference inspected. Whole-question marks are printed in the statement.",
+      "grading_status": "verify_static_and_sliding_branches_separately",
+      "grading_note": "Check the stationary solution against the friction bound on each slope. Only the sliding segment has wedge displacement, and the calculation uses the stipulated negligible speed change through the bend.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "whole_question_total_without_printed_subpart_marks",
+      "result": "cpho-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_71590ff9e9530967c58b837fa9f55bc7713f985630e2f1c9fcc0b48835a0d8a2",
+      "source_id": "src_a185f0e2a0aab0bb7fcd88c0f1c88e47f29b667ccf24c3e7cb3f43451c3cc7b8",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2004,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Equivalent capacitance and Joule heat in an eight-capacitor bridge",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2004_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2004_T_ZH.pdf",
+      "pages": 18,
+      "sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 25,
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2004_TS.pdf",
+      "official_solution_sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "official_solution_review": "Original statement diagrams and embedded worked reference inspected. Whole-question marks are printed in the statement.",
+      "grading_status": "impose_floating_node_charge_and_keep_polarity",
+      "grading_note": "Conserve charge on all floating nodes and use the depicted connectivity. Credit equivalent node-potential methods with marked plate polarities. Subtract stored field energy from total work of the fixed-voltage source.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "whole_question_total_without_printed_subpart_marks",
+      "result": "cpho-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9cd274cd90fbcf164c912f562aa848d1ecf4d183fd05403e49c36ad1ac0130f7",
+      "source_id": "src_a185f0e2a0aab0bb7fcd88c0f1c88e47f29b667ccf24c3e7cb3f43451c3cc7b8",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2004,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Time-gated laboratory particles and a translated magnetic boundary",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2004_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2004_T_ZH.pdf",
+      "pages": 18,
+      "sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "page_range": [
+        3,
+        4
+      ],
+      "maximum_points": 25,
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2004_TS.pdf",
+      "official_solution_sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "official_solution_page_range": [
+        10,
+        12
+      ],
+      "official_solution_review": "Original statement diagrams and embedded worked reference inspected. Whole-question marks are printed in the statement.",
+      "grading_status": "enumerate_both_entrance_phases_and_check_exit_tangent",
+      "grading_note": "The timing admits two entrance phases and several subsequent gate windows. Apply the last shutter at the energy modulator, rank the energies after modulation, and require an outward crossing with a tangent toward the observation point.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "whole_question_total_without_printed_subpart_marks",
+      "result": "cpho-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8e9d30b5357a8987d8236ee4666b7bf9cfe11e4166fa75c76efc9ead95c26190",
+      "source_id": "src_a185f0e2a0aab0bb7fcd88c0f1c88e47f29b667ccf24c3e7cb3f43451c3cc7b8",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2004,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Elastic impact and recontact of two spring-linked mass pairs",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2004_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2004_T_ZH.pdf",
+      "pages": 18,
+      "sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "page_range": [
+        4,
+        4
+      ],
+      "maximum_points": 25,
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2004_TS.pdf",
+      "official_solution_sha256": "88ce9d79f80b87bef5b73afef7dfe392905e2ee01c7fed4cdc9b50f5ad0ec359",
+      "official_solution_page_range": [
+        12,
+        17
+      ],
+      "official_solution_review": "Original statement diagrams and embedded worked reference inspected. Whole-question marks are printed in the statement.",
+      "grading_status": "hold_four_to_one_branch_for_unilateral_contact_review",
+      "grading_note": "The reference treats the zero relative velocity touch in the 4:1 branch as unconstrained continuation. Its separated-pair gap is proportional to sin(x)(1+cos(x)), which changes sign at the first half-period. Ordered hard blocks would interpenetrate under that continuation, so check sustained contact before using the published branch for grading.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "whole_question_total_without_printed_subpart_marks",
+      "result": "cpho-2004-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

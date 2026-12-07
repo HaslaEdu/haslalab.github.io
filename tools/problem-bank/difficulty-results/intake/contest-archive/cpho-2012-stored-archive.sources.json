@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_98afc4729c6346395503c53e52606f068b582a48c96a3e46a76e0bcc7659eea7",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Vertical velocity zeros before and after a collision at a guide peg",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 5,
+      "grading_status": "separate_velocity_zeroes_before_impact_and_afterward",
+      "grading_note": "The guide peg is part of the dynamical geometry. The collision at the peg resets the velocity, and the period after it should not be extrapolated to the pre-collision phase.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_efab4827f99698039eb4ce0e1493ca2ca2c4e92a01493d95591ad76c7209c703",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Static friction saturation and the optimal pivot of a T-shaped frame",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        8,
+        12
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 7,
+      "grading_status": "require_friction_threshold_force_balance",
+      "grading_note": "The first part tests incompatible hypothetical subsets of saturated contacts. For the pivoted part, equivalent minimization and discriminant methods earn the same result.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2150b6a0da6c86e14cca3c2c8b0416b7b11929d80521ce0d2295c05efe9a712b",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "A sliding chain and the sliding versus tipping thresholds of its support",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        13,
+        4,
+        3
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 10,
+      "grading_status": "compare_thresholds_only_in_full_contact_regime",
+      "grading_note": "First solve the chain and reactions while the support is stationary. Thresholds apply until the lower end hits the ground and are used to decide which failure occurs first.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4c11c575b17801a6b9c6bc537887df431cf56fd0092357c0e627859ca7bdc057",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Two-body electrostatic motion on a minimum-radius circular table",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        18,
+        2
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        10,
+        13
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 12,
+      "alternative_grading_reference_page": 13,
+      "alternative_section_maximum_points": [
+        14,
+        6
+      ],
+      "grading_status": "distinguish_grazing_bound_from_strict_separation",
+      "grading_note": "Two official solution paths assign different subtotals to the same two requests. The minimal orbit uses zero normal relative velocity at grazing closest approach. Strict separation would make that value an infimum.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_853f46e67506c02e83bbc248c13ea2456bb6c100fde0b2e02f724912c49b7db6",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Induction-driven rotation and forces on a charged disc",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        14,
+        16
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 16,
+      "grading_status": "read_ring_current_direction_and_report_force_magnitude",
+      "grading_note": "The key uses the exterior complement of the magnetic flux for the induction impulse. Its last force expression is a signed radial reaction, while the question requests its magnitude.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5bb9cbccc9bae07dba1b28fcfbe54c580ac19a69aecaef41717edeb6bd40f239",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Adiabatic piston motion, dissipative heating and molecular dissociation",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        11,
+        4
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 17,
+      "grading_status": "use_unrounded_threshold_and_track_dissociation_energy",
+      "grading_note": "Carry the exact no-dissociation temperature inequality before rounding. Frictional heating goes to the conductive side, and dissociation changes both the molecule count and the energy balance.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0413162634202c1828b206557bc3fdb2f6e7759b008ea919ca6e3c851b5ec29b",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T7",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T7",
+      "paper_part": "T",
+      "title": "Autocollimation and mirror curvature with a beam-splitter cube",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        4,
+        2,
+        9
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        18,
+        19
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 19,
+      "grading_status": "retain_autocollimation_geometry_and_glass_correction",
+      "grading_note": "The first two measurements establish the telescope angle and collimator focal length. Preserve the finite beam-splitter thickness and its paraxial apparent-depth correction in the radius calculation.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_319f62a4166ec5bd695bc33f0cddfaa76d31f4cfb99fb46ff6efc9b95be395c5",
+      "source_id": "src_c08d1d0036d2e1dd8015137692cca8ddae7b744e1f5c141f871238285200e3ab",
+      "locator": "theory/T8",
+      "competition": "cpho",
+      "year": 2012,
+      "part": "T8",
+      "paper_part": "T",
+      "title": "Atomic units from Bohr energy, radius and orbital time scale",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2012_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2012_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "page_range": [
+        3,
+        3
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        7,
+        4,
+        4
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2012_TS.pdf",
+      "official_solution_sha256": "594456a9687611282bbcd914affc2477a20ffa1a92379dadcfb531c8e4f5b5be",
+      "official_solution_page_range": [
+        19,
+        20
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 20,
+      "grading_status": "retain_charge_unit_and_angular_time_convention",
+      "grading_note": "The visual statement defines the charge unit with the square root of the electrostatic constant. The unit of time is the inverse orbital angular frequency at the Bohr scale, not one full orbital period.",
+      "paper_contains_answers": true,
+      "result": "cpho-2012-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_a690bb33512ba5711aa56313694247b5d7cdf2c84b4727f5c6cc44acd8fc70c0",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Regenerative energy and minimum freight load on a train route",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "apply_efficiency_in_both_directions",
+      "grading_note": "Track the loaded downhill and unloaded uphill accounts. The generator and motor have separate efficiency factors.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f962790cfdceaaa5da99574109d0fe3d756298e42380ab9ed60f1c90ce26b257",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Impulsive and constrained motion of a rod hung from a string",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        2,
+        6
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "distinguish_impulse_and_later_constraint_equations",
+      "grading_note": "Immediately after the impulse, the string projects allowable motion at B. During subsequent motion, solve the two coupled angular accelerations.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_82a1bc99a88ae3e5c55a9bad1b6a39fef31f824ee977cc83599fd99e5747ba5f",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Mars atmospheric profiles and a landing trajectory with quadratic drag",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "retain_atmospheric_density_exponent_and_surface_limit",
+      "grading_note": "The original density exponent is one minus n. The drag calculation holds gravity and density constant in the separate near-surface limit.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fef81d62c599f87dada58002e01387810e601b88dacf9e1e256e2b5686be7722",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Photon angular momentum and pulsed nanoparticle rotation",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 15,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "use_visual_optical_power_and_pulse_timing",
+      "grading_note": "The scan gives 20.0 milliwatts. The discrete observation time is at the end of a full on-plus-off pulse period.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a733a348c3b5b6153cb520be2ac5a13100817b0531207dd517b28a237775071e",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Traction power and cornering with an adjustable aerodynamic wing",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        10,
+        13
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "compare_traction_limited_and_contact_limited_cases",
+      "grading_note": "The worked key compares stationary points with the allowed velocity-domain endpoints and checks whether the normal force stays positive.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e8a18ee25ec81634351c3dcf44e5295715cb4b061cc561c09ac7505d102b612d",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Air-cushion lift and electromagnetic forces on a guided vehicle",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        3,
+        4
+      ],
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        14,
+        17
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "attach_finite_wire_reference_on_following_page",
+      "grading_note": "The finite-wire field and integral are printed at the top of page 4. The entry and departure configurations use different current paths.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c0ba2b8676261bd2d7cacbc26b82f685bf572037e208bc382e0a8e4dedb813f6",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T7",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T7",
+      "paper_part": "T",
+      "title": "Plane gravitational-wave strain and a circular-binary amplitude",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        4,
+        5
+      ],
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        17,
+        20
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "use_proper_distance_and_double_orbital_frequency",
+      "grading_note": "The first-order distance perturbation follows from the supplied spatial metric. The quadrupole oscillates at twice the circular orbital frequency.",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_d2482dcf65c977e56c6879e46d49ae9985fc8f81e2e1b5df384ca2bf6d032436",
+      "source_id": "src_f009525602c09c3e415b7dacc1a3ddabbc6c32b340b2992f47e8ad7e35020d61",
+      "locator": "theory/T8",
+      "competition": "cpho",
+      "year": 2016,
+      "part": "T8",
+      "paper_part": "T",
+      "title": "Positronium binding and two-photon kinematics under a boost",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2016_T_ZH.pdf",
+      "pages": 5,
+      "sha256": "646951cc68c2267def664fc30a6c1e221535f6f67f1d3a6162d01389c17164ca",
+      "page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 20,
+      "official_solution": "releases/download/pdf-cpho/CPhO_2016_TS.pdf",
+      "official_solution_sha256": "33f625c7500157a84616506d7f5c5408d957e95181e27c5355707e71006069c1",
+      "official_solution_page_range": [
+        20,
+        22
+      ],
+      "official_solution_review": "Chinese problem and solution scans read visually. OCR used for locating boundaries.",
+      "subpart_marks_status": "complete_subpart_breakdown_not_in_archived_edition",
+      "grading_status": "identify_unprinted_eighth_heading_in_archive_scan",
+      "grading_note": "The scan moves directly from the gravitational-wave question to positronium. The worked reference explicitly labels the positronium task eighth. The 20-point maximum is inferred from the 140-point paper total minus the first seven printed maxima.",
+      "maximum_points_source": "https://www.cps-net.org.cn/Home/Content/show/id/905.do",
+      "maximum_points_source_status": "inferred_from_paper_total_and_first_seven_printed_marks",
+      "result": "cpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

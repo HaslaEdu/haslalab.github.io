@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_112c6f5e552f55996a4848bc34325f76db702de6d83d4d98ea3b789700937533",
+      "source_id": "src_f9ef6d7b5a49c87e31caff6caf5a8e929a8df35f630517994d7d89fc7163ae61",
+      "locator": "data_observation/P1",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T4",
+      "paper_part": "T4",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Type II Supernova",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2026_T4_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "sha256": "274855b5530ce307ef33c8cdffabc100c3ff6b689d961159cb9e25e7f6652464",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T4S.pdf",
+      "official_solution_sha256": "21dd088f79287684969703b117136ddbe34374d664c76f9a0df79b04d5e9bf5b",
+      "official_solution_page_range": [
+        3,
+        5
+      ],
+      "official_answer_sheet": "releases/download/pdf-usaaao/USAAAO_2026_T4A.pdf",
+      "official_answer_sheet_sha256": "90a18480c9ea2dacfc68cbfa4357858097bcf055e475fd7b8bc694fb2922cc4d",
+      "official_answer_sheet_page_range": [
+        1,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 55,
+      "paper_maximum_points": 230,
+      "round_minutes": 120,
+      "official_section_scores": {
+        "a": 20,
+        "b": 23,
+        "c": 12
+      },
+      "official_section_maximum_points": [
+        20,
+        23,
+        12
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_deduction",
+          "pdf_page": 3,
+          "condition": "Deduct 20 percent of the graph marks for each of the specified conditions: occupying less than 70 percent of the allotted area, a nonconstant axis scale, or missing or incorrect axis labels or units."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_deduction",
+          "pdf_page": 3,
+          "condition": "Deduct 20 percent of the graph marks for each of the specified conditions: occupying less than 70 percent of the allotted area, a nonconstant axis scale, or missing or incorrect axis labels or units."
+        },
+        {
+          "section": "c",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "The scheme accepts population or sample standard deviation for the reported uncertainty."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Fit luminosity and circumstellar density from the raw table in log coordinates. Infer the mass-loss rate from each measured density rather than the fitted density trend.",
+      "original_table_pdf_pages": [
+        2
+      ],
+      "grading_status": "source_verified",
+      "worked_figure_pdf_pages": [
+        3,
+        4
+      ],
+      "official_component_scores": {
+        "a": {
+          "luminosity_equation": 3,
+          "luminosity_values": 5,
+          "trend": 5,
+          "plot": 7
+        },
+        "b": {
+          "shock_radius": 3,
+          "density_values": 7,
+          "trend": 5,
+          "plot": 8
+        },
+        "c": {
+          "wind_equation": 3,
+          "individual_rates": 5,
+          "mean": 2,
+          "spread": 2
+        }
+      },
+      "independent_reference": {
+        "log10_luminosity_intercept": 40.39618718,
+        "log10_luminosity_slope": -0.97391774,
+        "log10_density_intercept": 11.2363175,
+        "log10_density_slope": -1.80786744,
+        "mean_mass_loss_solar_per_year": 6.4327757e-05,
+        "population_std_solar_per_year": 2.5865225e-05,
+        "sample_std_solar_per_year": 2.7434214e-05
+      },
+      "observational_source_doi": "10.3847/1538-4357/ae4ec6",
+      "result": "usaaao-2026-t4-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_65af8fd0c5b23c35f5f464e45346740faa3c2838dcbb6224bb07381fc01d82b2",
+      "source_id": "src_f9ef6d7b5a49c87e31caff6caf5a8e929a8df35f630517994d7d89fc7163ae61",
+      "locator": "data_observation/P2a",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T4",
+      "paper_part": "T4",
+      "problem_number": 2,
+      "problem_code": "P2a",
+      "title": "Travelers in Outer Space: Esker",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2026_T4_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "sha256": "274855b5530ce307ef33c8cdffabc100c3ff6b689d961159cb9e25e7f6652464",
+      "pages": 6,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T4S.pdf",
+      "official_solution_sha256": "21dd088f79287684969703b117136ddbe34374d664c76f9a0df79b04d5e9bf5b",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "official_answer_sheet": "releases/download/pdf-usaaao/USAAAO_2026_T4A.pdf",
+      "official_answer_sheet_sha256": "90a18480c9ea2dacfc68cbfa4357858097bcf055e475fd7b8bc694fb2922cc4d",
+      "official_answer_sheet_page_range": [
+        5,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 230,
+      "round_minutes": 120,
+      "official_section_scores": {
+        "i_distance_ratio": 5,
+        "ii_synodic_period": 10,
+        "iii_orbit_and_planet": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        10,
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "i_distance_ratio",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 7,
+          "condition": "The paper requests nearest divided by farthest. The key computes farthest divided by nearest, about 6.8. Award a correctly labeled reciprocal and propagated uncertainty."
+        },
+        {
+          "section": "ii_synodic_period",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "The key takes 590 days from the sampled maxima and accepts reasonable stated uncertainties from 10 to 50 days."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Infer a distance ratio from angular-size extremes and estimate the period from two maxima. Test both interior and exterior circular-orbit branches against the two independent constraints.",
+      "original_table_pdf_pages": [
+        3
+      ],
+      "worked_figure_pdf_pages": [
+        7
+      ],
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "i_distance_ratio"
+      ],
+      "independent_reference": {
+        "nearest_to_farthest_distance_ratio_from_raw_extremes": 0.1467662,
+        "propagated_ratio_uncertainty": 0.0125711,
+        "peak_difference_days": 590,
+        "fitted_circular_orbit_radius_au": 0.7097,
+        "fitted_synodic_period_days": 586.89,
+        "object": "Venus"
+      },
+      "result": "usaaao-2026-t4-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9fee874af530566798a5cfafb6650878b8a89c586e8a9cd65fb2c40c74d54247",
+      "source_id": "src_f9ef6d7b5a49c87e31caff6caf5a8e929a8df35f630517994d7d89fc7163ae61",
+      "locator": "data_observation/P2b",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T4",
+      "paper_part": "T4",
+      "problem_number": 2,
+      "problem_code": "P2b",
+      "title": "Travelers in Outer Space: Chert",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2026_T4_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "sha256": "274855b5530ce307ef33c8cdffabc100c3ff6b689d961159cb9e25e7f6652464",
+      "pages": 6,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T4S.pdf",
+      "official_solution_sha256": "21dd088f79287684969703b117136ddbe34374d664c76f9a0df79b04d5e9bf5b",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_answer_sheet": "releases/download/pdf-usaaao/USAAAO_2026_T4A.pdf",
+      "official_answer_sheet_sha256": "90a18480c9ea2dacfc68cbfa4357858097bcf055e475fd7b8bc694fb2922cc4d",
+      "official_answer_sheet_page_range": [
+        6,
+        6
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 230,
+      "round_minutes": 120,
+      "official_section_scores": {
+        "i_parallax_limits": 5,
+        "ii_graph_and_distance": 12,
+        "iii_direction_distribution": 3,
+        "iv_location": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        12,
+        3,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "ii_graph_and_distance",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "A slope uncertainty from 0.1 to 0.5 mas per inverse light-year is accepted. The maximum raw product has large measurement uncertainty."
+        },
+        {
+          "section": "iii_direction_distribution",
+          "kind": "accepted_alternative",
+          "pdf_page": 10,
+          "condition": "An area argument favoring angles near 90 degrees, or an equivalent sine distribution argument, earns full marks."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the perpendicular baseline to derive the parallax envelope, read a credible upper trend with measurement scatter and connect the scale to the Earth–Moon distance.",
+      "original_table_pdf_pages": [
+        4
+      ],
+      "worked_figure_pdf_pages": [
+        9,
+        10
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "upper_envelope_central_mas_light_years": 8.7,
+        "envelope_distance_m": 399042166,
+        "maximum_observed_product_mas_light_years": 9.594,
+        "uncertainty_in_maximum_product_mas_light_years": 3.198,
+        "candidate_location": "Far side of the Moon"
+      },
+      "result": "usaaao-2026-t4-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_eef6fd96790843502d37faee4985569f1fcc5712dffd48b914b58a054c0c10d1",
+      "source_id": "src_f9ef6d7b5a49c87e31caff6caf5a8e929a8df35f630517994d7d89fc7163ae61",
+      "locator": "data_observation/P2c",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T4",
+      "paper_part": "T4",
+      "problem_number": 2,
+      "problem_code": "P2c",
+      "title": "Travelers in Outer Space: Gabbro",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "USAAAO_2026_T4_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "sha256": "274855b5530ce307ef33c8cdffabc100c3ff6b689d961159cb9e25e7f6652464",
+      "pages": 6,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T4S.pdf",
+      "official_solution_sha256": "21dd088f79287684969703b117136ddbe34374d664c76f9a0df79b04d5e9bf5b",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "official_answer_sheet": "releases/download/pdf-usaaao/USAAAO_2026_T4A.pdf",
+      "official_answer_sheet_sha256": "90a18480c9ea2dacfc68cbfa4357858097bcf055e475fd7b8bc694fb2922cc4d",
+      "official_answer_sheet_page_range": [
+        7,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 25,
+      "paper_maximum_points": 230,
+      "round_minutes": 120,
+      "official_section_scores": {
+        "locate_star": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "locate_star",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "A three-dimensional solution gives the same direction and may be credited as a verified alternative. Converging projected lines are sufficient under the official method."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Pair the apparent directions from two viewpoints. Their great circles share the displaced observer’s direction, with a gnomonic chart converting each into a line.",
+      "original_table_pdf_pages": [
+        4
+      ],
+      "original_answer_sheet_figure_pdf_pages": [
+        7
+      ],
+      "worked_figure_pdf_pages": [
+        11
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "least_squares_ra_hours": 5.274995,
+        "least_squares_declination_degrees": 45.9993,
+        "least_squares_distance_ly": 42.18272,
+        "reference_star": "Capella"
+      },
+      "result": "usaaao-2026-t4-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_7af6a413ff524a87de354af59d24e5056b7d604999a89559d39d0844f1f2ba59",
+      "source_id": "src_f9ef6d7b5a49c87e31caff6caf5a8e929a8df35f630517994d7d89fc7163ae61",
+      "locator": "data_observation/P3",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T4",
+      "paper_part": "T4",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Stars in the Telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "USAAAO_2026_T4_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "sha256": "274855b5530ce307ef33c8cdffabc100c3ff6b689d961159cb9e25e7f6652464",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T4S.pdf",
+      "official_solution_sha256": "21dd088f79287684969703b117136ddbe34374d664c76f9a0df79b04d5e9bf5b",
+      "official_solution_page_range": [
+        12,
+        13
+      ],
+      "official_answer_sheet": "releases/download/pdf-usaaao/USAAAO_2026_T4A.pdf",
+      "official_answer_sheet_sha256": "90a18480c9ea2dacfc68cbfa4357858097bcf055e475fd7b8bc694fb2922cc4d",
+      "official_answer_sheet_page_range": [
+        8,
+        8
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 46,
+      "paper_maximum_points": 230,
+      "round_minutes": 120,
+      "official_section_scores": {
+        "a_cardinal_orientation": 16,
+        "b_magnitude": 10,
+        "c_field_diameter": 20
+      },
+      "official_section_maximum_points": [
+        16,
+        10,
+        20
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_cardinal_orientation",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 12,
+          "condition": "Four points per direction, within the marked sector."
+        },
+        {
+          "section": "b_magnitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 13,
+          "condition": "Full credit for 8.20–8.60 and five points for 8.00–8.20 or 8.60–8.80 outside the full-credit band."
+        },
+        {
+          "section": "c_field_diameter",
+          "kind": "answer_sheet_format",
+          "pdf_page": 13,
+          "condition": "The paper asks for three significant figures and the answer sheet allows three or four."
+        },
+        {
+          "section": "c_field_diameter",
+          "kind": "explicit_deduction",
+          "pdf_page": 13,
+          "condition": "The key lists deductions of two for units other than degrees, three for a 24-hour day, three for missing cos(declination) and eight for treating a radius measurement as the full diameter."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the drift direction and known image orientation, compare apparent marker sizes and convert sidereal displacement at the stated declination to a field diameter.",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "original_answer_sheet_figure_pdf_pages": [
+        8
+      ],
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "c_field_diameter"
+      ],
+      "independent_reference": {
+        "key_half_radius_approximation_degrees": 0.673633,
+        "measured_star4_shift_fraction_of_field_radius": 0.970548,
+        "field_degrees_using_measured_shift": 0.694075,
+        "magnitude_estimate_reference": 8.4
+      },
+      "result": "usaaao-2026-t4-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_712d07f052008c741cf85b282c9b7df5917004cb9fb01f239ad8234ae9792d7a",
+      "source_id": "src_f9ef6d7b5a49c87e31caff6caf5a8e929a8df35f630517994d7d89fc7163ae61",
+      "locator": "data_observation/P4",
+      "competition": "usaaao",
+      "year": 2026,
+      "part": "T4",
+      "paper_part": "T4",
+      "problem_number": 4,
+      "problem_code": "P4",
+      "title": "Sky Map Attack 2!",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2026_T4_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "sha256": "274855b5530ce307ef33c8cdffabc100c3ff6b689d961159cb9e25e7f6652464",
+      "pages": 6,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2026_T4_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2026_T4S.pdf",
+      "official_solution_sha256": "21dd088f79287684969703b117136ddbe34374d664c76f9a0df79b04d5e9bf5b",
+      "official_solution_page_range": [
+        14,
+        16
+      ],
+      "official_answer_sheet": "releases/download/pdf-usaaao/USAAAO_2026_T4A.pdf",
+      "official_answer_sheet_sha256": "90a18480c9ea2dacfc68cbfa4357858097bcf055e475fd7b8bc694fb2922cc4d",
+      "official_answer_sheet_page_range": [
+        9,
+        9
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 54,
+      "paper_maximum_points": 230,
+      "round_minutes": 120,
+      "official_section_scores": {
+        "a_constellations": 12,
+        "b_poles": 8,
+        "c_latitude": 10,
+        "d_directions": 8,
+        "e_planes": 8,
+        "f_planet": 3,
+        "g_cluster": 5
+      },
+      "official_section_maximum_points": [
+        12,
+        8,
+        10,
+        8,
+        8,
+        3,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a_constellations",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 15,
+          "condition": "Two points per valid constellation up to six."
+        },
+        {
+          "section": "b_poles",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 16,
+          "condition": "Each pole receives four in the red zone, two in the orange zone or zero outside, with one off for an incorrect label."
+        },
+        {
+          "section": "c_latitude",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 16,
+          "condition": "Use the stated full-credit band of 11–20 degrees south before evaluating the overlapping four-point band. The no-working clause separately specifies up to 2.5 points for 10–20 degrees south."
+        },
+        {
+          "section": "e_planes",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 16,
+          "condition": "Award full credit for correct labels and 90–100 percent of the trace in tolerance, half credit for 50–90 percent and zero otherwise."
+        },
+        {
+          "section": "f_planet",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 16,
+          "condition": "Credit two if a correctly placed planet lacks the name Saturn, or one for an affirmative response without correct placement."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the original azimuthal-equidistant sky chart to estimate latitude and draw poles and planes. The reference overlay sets position tolerances and confirms Saturn near east.",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "original_answer_sheet_figure_pdf_pages": [
+        9
+      ],
+      "worked_figure_pdf_pages": [
+        15
+      ],
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "c_latitude"
+      ],
+      "independent_reference": {
+        "approximate_reference_latitude_degrees": -15,
+        "planet": "Saturn",
+        "accepted_object": [
+          "M4",
+          "M13"
+        ]
+      },
+      "result": "usaaao-2026-t4-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

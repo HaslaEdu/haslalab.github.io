@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "rmph",
+      "year": 2021,
+      "paper_part": "E1",
+      "part": "E1",
+      "number": 1,
+      "locator": "experiment/E1",
+      "id": "q_0aa2bbc29541dbc0c89e337768eeab60fc1be761645d4ff077da91cb199dd0e1",
+      "source_id": "src_24e01c849b816489f39a8e54468a1179ec6df6d550bb8d02127f5c7b376b5af9",
+      "title": "Measurement of D0 lifetime",
+      "filename": "RMPh_2021_E_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2021_E_EN.pdf",
+      "sha256": "ee2fb26615cf98480424eeaba82932c2ed1b4247414c92a0f7deb424fe9a87d4",
+      "pages": 9,
+      "page_range": [
+        1,
+        9
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2021_E1_web.html",
+      "grading_status": "use_official_twenty_point_scheme_and_correct_mass_window",
+      "grading_note": "The stored answer file is identical to the statement. The organizer’s four-page rubric gives 20 points. Its upper three-sigma mass limit is a typographical error relative to its own centre and width. Distinguish exponential mean lifetime from half-life and account for longer-lived secondary production. Absolute fit values depend on the assigned event data.",
+      "maximum_points": 20,
+      "official_subpart_points": {
+        "1.1": 2.1,
+        "1.2": 0.5,
+        "2.1": 1.5,
+        "2.2": 0.5,
+        "2.3": 1,
+        "2.4": 1,
+        "2.5": 1,
+        "2.6": 1.5,
+        "2.7": 1,
+        "2.8": 1,
+        "2.9": 0.5,
+        "3.1_IP": 1.6,
+        "3.1_TAU": 1.6,
+        "3.1_PT": 1.6,
+        "3.1_mass": 1.6,
+        "3.2": 1,
+        "3.3": 1
+      },
+      "official_solution_page_url": "https://rmph.lbi.ro/2021/docs/Solutions/RMPh_solutions_Experimental_2021_v2.pdf",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "key_review": "organizer_official_web_marking_scheme_read",
+      "archived_solution_is_statement": "releases/download/pdf-rmph/RMPh_2021_S.pdf",
+      "archived_solution_is_statement_sha256": "ee2fb26615cf98480424eeaba82932c2ed1b4247414c92a0f7deb424fe9a87d4",
+      "simulator_scope": "archived_application_supports_lifetime_fit_exercises_not_original_track_selection_gui",
+      "result": "rmph-experimental-2021-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

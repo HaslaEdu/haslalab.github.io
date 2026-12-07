@@ -1,0 +1,740 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_398fc544e67f69ae56916241a8c9a0c303deddeb06c68796b93ea589538a0d5f",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T1",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Horizon crossing",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "angular_rate": 5,
+        "crossing_time": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Project the solar disk’s angular speed onto the normal to the local horizon. The key’s 361 degrees per solar day gives nearly the same estimate as solar motion at 360 degrees per mean solar day.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "crossing_minutes": 3.01699
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_2f66582161bbc087f0f625c426729513a86d6d4328c5c731413a3edce7b97cdd",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T2",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Planet orbits",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "kepler_relation": 3,
+        "planet_b_period": 2,
+        "next_transit": 5
+      },
+      "official_section_maximum_points": [
+        3,
+        2,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use Kepler’s third law for the outer orbit and the signed difference of angular velocities for the next matching transit configuration.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "outer_period_days": 270,
+        "synodic_period_days": 10.384615384615385,
+        "next_transit_local_clock": "2023-10-06 19:13:51"
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3e99aa774b18060742896f0aced4e806d42780a8e499a1dbf90c90ac3978097f",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T3",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Unresolved binary star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "magnitude_to_flux": 4,
+        "combined_magnitude": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        6
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Add the two normalized fluxes before converting back to apparent magnitude.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "combined_magnitude": 1.896518
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_fd18948ae6d47d2554c802d51831429f81ee8b6ed7dc32711c21296d1b98655e",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T4",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Rapidly spinning neutron star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "breakup_condition": 4,
+        "period": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        6
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Equate centripetal acceleration and Newtonian surface gravity at the equator under the spherical approximation.",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "minimum_newtonian_period_ms": 0.461014
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_7916e0498253dace0d1dadd189125bfa34f00c944a9651ed4bcfde3cf1292493",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T5",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Moon phases",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "synodic_month": 3,
+        "elapsed_time_and_calendar": 7
+      },
+      "official_section_maximum_points": [
+        3,
+        7
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Count eleven local-clock synodic intervals before the end of the leap year. This is a constant-period estimate. The official solution accepts 29.5 and 29.53 days with their different clock times.",
+      "grading_status": "source_verified",
+      "rubric_reference": {
+        "accepted_mean_synodic_month_days": [
+          29.5,
+          29.53
+        ],
+        "accepted_local_clocks": [
+          "2024-12-15 07:54",
+          "2024-12-15 15:49"
+        ]
+      },
+      "independent_reference": {
+        "local_clock_with_29_53059_days": "2024-12-15 15:59"
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_887dc3eb07410f94177241494470ba664db1dc5c9a9b04ff891f97f5c6a97a03",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T6",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "Solar Eclipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "angular_sizes": 6,
+        "covered_fraction": 4
+      },
+      "official_section_maximum_points": [
+        6,
+        4
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Subtract the Earth radius from both geocentric distances because the disks are at zenith. Under the intended central alignment, compare the two angular areas.",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "solar_disk_covered_fraction": 0.8493174
+      },
+      "rubric_reference": {
+        "covered_fraction": 0.8482
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_0a2dd039bab872a3bf99200b75a163c588d24422179ce443827f5afff9afec92",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T7",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "Parallax and proper motion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "radial_speed": 3,
+        "transverse_speed": 4,
+        "total_speed": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        4,
+        3
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use the sign of the wavelength shift for radial motion, then use parallax and proper motion in the transverse component and add the perpendicular components in quadrature.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "radial_velocity_km_per_s": -108.26551,
+        "transverse_speed_km_per_s": 88.55137,
+        "total_speed_km_per_s": 139.86696
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3ea9daa34c5bad6b34901d6e4a2a406ce71c36a69565cf740afc7346d3ce0b40",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T8",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "magnification": 5,
+        "focal_ratio": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "For magnification compare objective and eyepiece focal lengths. For focal ratio convert the aperture to the same units as the objective.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "magnification": 36,
+        "focal_ratio": 8.858267716535433
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4b250a653604ae2f955edc0179523a55a9a5b3151a94c6b668d6ad495466ec21",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T9",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T9",
+      "title": "Cosmology",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "chronological_order": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "answer_only",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Order inflation, primordial nucleosynthesis, recombination, first stars and subsequent oxygen production. The cover permits the ordered answers alone.",
+      "grading_status": "source_verified",
+      "reference_order": [
+        "B",
+        "C",
+        "D",
+        "A",
+        "E"
+      ],
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_f4293122c47d6114f676fd45ad07bf259020b7c8d639a1e537ce578f24d3b14d",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T10",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "H-R diagram",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "A": 2,
+        "B": 2,
+        "C": 2,
+        "D": 2,
+        "E": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "answer_only",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use each plotted temperature, luminosity and sequence location. The key’s age comparison assumes ordinary single-star main-sequence evolution for star 2.",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "grading_status": "source_verified",
+      "reference_answers": {
+        "A": "FALSE",
+        "B": "FALSE",
+        "C": "TRUE",
+        "D": "MAYBE",
+        "E": "TRUE"
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b286cc9deb6c637ee1a5bd83a50cecc8a334b0aa4d057bfbb5badbe3ad647be9",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T11",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "SIRIUS A and B",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        14,
+        15
+      ],
+      "maximum_points": 40,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "A": 12,
+        "B": 8,
+        "C": 8,
+        "D": 6,
+        "E": 6
+      },
+      "official_section_maximum_points": [
+        12,
+        8,
+        8,
+        6,
+        6
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Combine the distance modulus, bolometric correction, radiative scaling and binary orbit. The final classification uses question 10’s H-R diagram.",
+      "cross_referenced_original_figure_pdf_pages": [
+        6
+      ],
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "luminosities_watts": [
+          1.370835e+28,
+          1.409241e+24
+        ],
+        "radii_m": [
+          1387063000.0,
+          2250174.0
+        ],
+        "orbital_separation_m": 2992000000000.0,
+        "total_mass_solar": 3.2,
+        "sirius_b_density_kg_per_m3": 44433260000.0,
+        "sirius_b_plot_star_number": 1
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c50509195cc287c2032a2d2c90bdd12951020d8b974d2016b5f595a2922e2d8c",
+      "source_id": "src_1636202b80bfe595c771d396c5baaae90bb18804ed449759fc71786192364e1f",
+      "locator": "theory/T12",
+      "competition": "ioaajr",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "SATELLITES",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2023_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "sha256": "7021a54d2b9a77ccc47e47d9a35d7fac4f4f507ed742bde91f0dc28f4c8dc1c7",
+      "pages": 8,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_T_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2023_TS.pdf",
+      "official_solution_sha256": "39a86da9f30527312b19557ede000fd854948a544ae910fc7b266fa7bec03ef1",
+      "official_solution_page_range": [
+        16,
+        18
+      ],
+      "maximum_points": 40,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "A": 12,
+        "B": 10,
+        "C": 10,
+        "D": 8
+      },
+      "official_section_maximum_points": [
+        12,
+        10,
+        10,
+        8
+      ],
+      "original_constants_page_range": [
+        2,
+        3
+      ],
+      "answer_format": "constructed_response",
+      "marking_scheme_status": "official_section_points_and_worked_solution",
+      "grading_note": "Use two horizon tangencies, the circular-orbit total energy and the inverse-square relation for local acceleration. The visibility limit is achieved on the satellite meridian.",
+      "grading_status": "source_verified",
+      "official_solution_figure_status": "referenced_but_absent_in_stored_pdf_page_17",
+      "independent_reference": {
+        "geostationary_radius_km": 42163.11183,
+        "absolute_latitude_limit_degrees": 81.29949,
+        "second_orbital_radius_km": 73179.34308,
+        "change_in_total_energy_joules": 2003290211.0,
+        "surface_to_orbital_gravity_ratio": 131.6461
+      },
+      "result": "ioaajr-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

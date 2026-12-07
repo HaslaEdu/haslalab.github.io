@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_73933172f8f455e8c7846311e74ad0c895bc8fd2aeafaf5163043207fcc3cd74",
+      "source_id": "src_9a20857ade271a48ea617c07eefd0a36593a28be08c03b860c5f3697b525fc1e",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Gravitational-wave chirp mass from GW170817",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_waves",
+      "filename": "IOAA_2022_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_Q-D1_EN.pdf",
+      "sha256": "43711b671cd087d7086460ae2ce2440c55de09e4bd4594825f2ecee518c5a9e7",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 45,
+      "paper_maximum_points": 150,
+      "official_section_scores": {
+        "1.1.1": 2,
+        "1.1.2": 3,
+        "1.1.3": 7,
+        "1.2.1": 3,
+        "1.2.2": 22,
+        "1.2.3": 2,
+        "1.2.4": 6
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        7,
+        3,
+        22,
+        2,
+        6
+      ],
+      "grading_status": "needs_review",
+      "grading_note": "Read the linear time and logarithmic frequency axes, extract 14 samples, fit inverse frequency to the eight-thirds power, and infer source-frame component mass ranges from the mass ratio.",
+      "full_score_depends_on_equipment_or_data": true,
+      "supplemental_solution": "releases/download/pdf-ioaa/IOAA_2022_D1i_S.pdf",
+      "supplemental_solution_sha256": "b89d3ef6239e3f587579ed56b449a47316d7c0cb65ceb3a3f6860a98afe7eca0",
+      "supplemental_solution_page_range": [
+        1,
+        4
+      ],
+      "supplemental_solution_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_D1i_S.pdf",
+      "issuer_marking_scheme_web_copy": "https://www.studocu.com/row/document/hangzhou-normal-university/astrophysics/ioaa-data-solution-international-astronomy-and-astrophysics-olympiad-ioaa-2022/123353826",
+      "marking_scheme_status": "final_key_web_preview_and_registered_preliminary_key",
+      "grading_eligible": false,
+      "simulator": "sim/ioaa2022_D_web.html",
+      "public_final_rubric_verified_sections": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3"
+      ],
+      "manual_grading_sections": [
+        "1.2.4"
+      ],
+      "rubric_version_notes": [
+        "The original final paper has 14 samples, at least one above 100 Hz. The archived preliminary key asks for 12 and shows different scoring caps.",
+        "The final key copy confirms a separate high-frequency criterion and 70/30 treatment for value and uncertainty.",
+        "The preliminary solution mislabels the lower endpoint of the smaller mass as m2,min. With q=m1/m2 in [0.73,1], that endpoint belongs to m1. The mass-relative slope uncertainty is three fifths of the slope-relative uncertainty.",
+        "The preliminary key also includes distance and gravitational-wave speed sections absent in the final stored question."
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f28f54b5e2e311962b4ce6a765a55657447d9be91e55d14b2ea5fd81148cb310",
+      "source_id": "src_604d4597c3dbc7d680e2c0b5a2398f256a3a0bf7c7fdc0f0a8151be215e9e9c7",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Galaxy pair distributions in modeled dark-matter halos",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astronomy",
+      "filename": "IOAA_2022_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_Q-D2_EN.pdf",
+      "sha256": "5754f79013763c6e2a857a35ce9728bbf5903215e9e37bb8ba16b9577eb670e2",
+      "pages": 6,
+      "page_range": [
+        2,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 105,
+      "paper_maximum_points": 150,
+      "official_section_scores": {
+        "1a": 6,
+        "1b": 4,
+        "1c": 2,
+        "1d": 24,
+        "1e": 11,
+        "1f": 9,
+        "1g": 4,
+        "2a": 5,
+        "2b": 4,
+        "2c": 8,
+        "3a": 5,
+        "3b": 15,
+        "3c": 8
+      },
+      "official_section_maximum_points": [
+        6,
+        4,
+        2,
+        24,
+        11,
+        9,
+        4,
+        5,
+        4,
+        8,
+        5,
+        15,
+        8
+      ],
+      "grading_status": "needs_review",
+      "grading_note": "Infer the disk basis and transform satellite coordinates. Normalize a galaxy-count-weighted radial histogram, correct azimuths for redshift bias, and mix the five pair distributions with consistent multiplicities.",
+      "full_score_depends_on_equipment_or_data": true,
+      "supplemental_solution": "releases/download/pdf-ioaa/IOAA_2022_D2i_S.pdf",
+      "supplemental_solution_sha256": "342b4d2993f202c7d45b7b9b0b6d7ed1fbe95d1091bba7cd63ea668bb525a4fa",
+      "supplemental_solution_page_range": [
+        5,
+        16
+      ],
+      "supplemental_solution_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_D2i_S.pdf",
+      "issuer_marking_scheme_web_copy": "https://www.studocu.com/row/document/hangzhou-normal-university/astrophysics/ioaa-data-solution-international-astronomy-and-astrophysics-olympiad-ioaa-2022/123353826",
+      "marking_scheme_status": "final_key_web_preview_and_registered_preliminary_key",
+      "grading_eligible": false,
+      "simulator": "sim/ioaa2022_D_web.html",
+      "manual_grading_sections": [
+        "1c",
+        "1d",
+        "1e",
+        "2a",
+        "2b",
+        "2c",
+        "3a",
+        "3c"
+      ],
+      "rubric_version_notes": [
+        "The 28-point Part 3 allocates 5 to a, 15 to b and 8 to c. Part 3a is confirmed by the public final key copy.",
+        "The preliminary key uses y-prime = x-prime cross z-prime, which reverses the azimuth handedness relative to the final key. A consistently declared equivalent basis preserves radii and normalized pair densities.",
+        "The orbital correction depends on the assumed direction, smoothing and azimuth bin edges. Apply the same pair-ordering convention across all five terms of the final mixture."
+      ],
+      "simulator_query": "task=D2",
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1ae08dc0a7c72533a81b788009cef6f85953977600b33631cea28eeaf58cb198",
+      "source_id": "src_6aefe03a30ccd209ebf4c5e1d7eb77cbfa458e72756c2a152015b39c7207aa98",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Identifying five telescope-assistant targets",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2022_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "sha256": "ad0647aa493d6ab2228497dd6adbedc7d9460cc140f11e57568f48f4647d9a7f",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "five_ordered_targets": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Identify five sequential laser-pointed stars against a supplied list during the timed observation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "laser_target_sequence_live_view",
+      "observation_or_projection_minutes": 3,
+      "paper_duration_minutes": 20,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "five_ordered_targets",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Award three points for each of the five correctly identified and ordered targets."
+        }
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_67ecc59bbd3d4a12aa17974ae3ea062814084d184b95be49235ef73b7b6e3f75",
+      "source_id": "src_6aefe03a30ccd209ebf4c5e1d7eb77cbfa458e72756c2a152015b39c7207aa98",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "Measuring a telescope field of view",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2022_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "sha256": "ad0647aa493d6ab2228497dd6adbedc7d9460cc140f11e57568f48f4647d9a7f",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "method_and_measured_field": 15
+      },
+      "official_section_maximum_points": [
+        15
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Measure the true field of view with the supplied telescope and the 25 mm eyepiece, including the method used.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "contest_telescope_and_eyepiece",
+      "observation_or_projection_minutes": 6,
+      "paper_duration_minutes": 20,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "method_and_measured_field",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The stored key awards full credit for a working method and a field of 0.6–1.2 degrees for the contest telescope."
+        }
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_886e2106a1cdc1a0f55b8ece2f15e22a4b1c1803430ce9a384bae8939e59a574",
+      "source_id": "src_6aefe03a30ccd209ebf4c5e1d7eb77cbfa458e72756c2a152015b39c7207aa98",
+      "locator": "experiment/O3",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "O3",
+      "title": "Measuring the Albireo binary orientation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2022_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "sha256": "ad0647aa493d6ab2228497dd6adbedc7d9460cc140f11e57568f48f4647d9a7f",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "night_binary_angle_and_verification": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Locate and resolve Albireo in the live telescope, register the field to the archived finder chart, and report the acute angle to the chart reference. The stored observation rubric instead uses a daytime building-line task.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "resolved_albireo_telescope_view_with_field_orientation",
+      "observation_or_projection_minutes": 6,
+      "paper_duration_minutes": 20,
+      "marking_scheme_status": "alternate_observation_rubric_only",
+      "alternate_observation_paper": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Observation_alternative_2022_IOAA.pdf",
+      "supplemental_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "supplemental_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "supplemental_solution_page_range": [
+        1,
+        1
+      ],
+      "supplemental_solution_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_7cf8b975f40431079cec9d9f5a5f1899b6b624674a10675faa859ccb2842d08e",
+      "source_id": "src_6aefe03a30ccd209ebf4c5e1d7eb77cbfa458e72756c2a152015b39c7207aa98",
+      "locator": "experiment/O4",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "O4",
+      "title": "Inferring a telescope focal length",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2022_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "sha256": "ad0647aa493d6ab2228497dd6adbedc7d9460cc140f11e57568f48f4647d9a7f",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "formula_and_focal_length": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Use the measured true field from O2 and the supplied eyepiece data. The printed reference to the previous task points to O3, which measures the orientation of a binary. The alternative paper uses the same focal-length method at a different cap.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "measured_event_telescope_field_from_O2",
+      "observation_or_projection_minutes": 5,
+      "paper_duration_minutes": 20,
+      "marking_scheme_status": "alternate_observation_rubric_only",
+      "alternate_observation_paper": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Observation_alternative_2022_IOAA.pdf",
+      "supplemental_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "supplemental_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "supplemental_solution_page_range": [
+        1,
+        1
+      ],
+      "supplemental_solution_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "alternate_marking_problem_code": "O3",
+      "alternate_marking_maximum_points": 6,
+      "corrected_reference_problem_code": "O2",
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_bff85249aaf06be9162051292f56adb16c80baca7a3074030facd5e2c62e9c8f",
+      "source_id": "src_61578da752e8cebaaba9fda1acb59f702e005465bef224a0516454e8aa34d2a0",
+      "locator": "experiment/O5",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "O5",
+      "title": "Identifying three reflecting telescope designs",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "sha256": "11af4cb262af3865a8b34dc0338274b67b82692ab3dd99b4f26dc14eb111858f",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 9,
+      "paper_maximum_points": 85,
+      "official_section_scores": {
+        "gregorian": 3,
+        "newtonian": 3,
+        "cassegrain": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        3
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Distinguish three reflector designs using secondary-mirror position, reflected beam direction and final focus.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "gregorian",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Grade each of the three reflector identifications separately for three points."
+        }
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_629be317f6a00ed2cb7f7d48539a7b8463fb7fed51b31300d04164cfd5e1cd95",
+      "source_id": "src_61578da752e8cebaaba9fda1acb59f702e005465bef224a0516454e8aa34d2a0",
+      "locator": "experiment/O6",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O6",
+      "title": "Equatorial and ecliptic constellation identification",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "sha256": "11af4cb262af3865a8b34dc0338274b67b82692ab3dd99b4f26dc14eb111858f",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 21,
+      "paper_maximum_points": 85,
+      "official_section_scores": {
+        "seven_equatorial_blanks": 14,
+        "ecliptic_selection": 7
+      },
+      "official_section_maximum_points": [
+        14,
+        7
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Fill seven positions in an ordered equatorial constellation list, then identify the members intersected by the ecliptic.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "seven_equatorial_blanks",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Each correct equatorial blank earns two points."
+        },
+        {
+          "section": "ecliptic_selection",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Ophiuchus earns two points, and each of the other five accepted constellations earns one."
+        }
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5f58d33852edcca6bc4b3f4d90f547c7131b330b4294b0012693b59eebee416b",
+      "source_id": "src_61578da752e8cebaaba9fda1acb59f702e005465bef224a0516454e8aa34d2a0",
+      "locator": "experiment/O7",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 3,
+      "problem_code": "O7",
+      "title": "Identifying five Messier objects from images",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "sha256": "11af4cb262af3865a8b34dc0338274b67b82692ab3dd99b4f26dc14eb111858f",
+      "pages": 6,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 20.0,
+      "paper_maximum_points": 85,
+      "official_section_scores": {
+        "catalog_numbers": 12.5,
+        "constellations": 7.5
+      },
+      "official_section_maximum_points": [
+        12.5,
+        7.5
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Identify five objects by morphology and star arrangement, then associate each with its catalog number and constellation.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "catalog_numbers",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "For each of five objects award 2.5 points for the catalog number and 1.5 points for the constellation."
+        }
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a14ed64d2e47735464791d5d7cb121833dccfd3118a9759e970cefb8901fa87c",
+      "source_id": "src_61578da752e8cebaaba9fda1acb59f702e005465bef224a0516454e8aa34d2a0",
+      "locator": "experiment/O8",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 4,
+      "problem_code": "O8",
+      "title": "Missing and extra stars in a chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "sha256": "11af4cb262af3865a8b34dc0338274b67b82692ab3dd99b4f26dc14eb111858f",
+      "pages": 6,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 30,
+      "paper_maximum_points": 85,
+      "official_section_scores": {
+        "six_star_differences": 30
+      },
+      "official_section_maximum_points": [
+        30
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Register the supplied suspect chart to a clear reference and identify positioning discrepancies. The printed number of missing stars conflicts with the set of response labels and the marked key.",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "independent_reference_chart_for_student_comparison",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "six_star_differences",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "The marked key shows three extra and three missing stars, worth five points each."
+        },
+        {
+          "section": "six_star_differences",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The original prose asks for two missing stars but gives three indices for them. Review responses that stopped after two missing stars under the printed instructions."
+        }
+      ],
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_4d9ba57084d36eb29b5a2042796e4ebd3c72650e8605b64eda7283eac194bfe9",
+      "source_id": "src_61578da752e8cebaaba9fda1acb59f702e005465bef224a0516454e8aa34d2a0",
+      "locator": "experiment/O9",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 5,
+      "problem_code": "O9",
+      "title": "Elapsed time from two sky charts",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2022_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "sha256": "11af4cb262af3865a8b34dc0338274b67b82692ab3dd99b4f26dc14eb111858f",
+      "pages": 6,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "paper_maximum_points": 85,
+      "official_section_scores": {
+        "sidereal_interval": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Identify shared stellar reference features and infer the directed sidereal time interval from the initial and final sky charts.",
+      "full_score_depends_on_equipment_or_data": false,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_solution_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "official_marking_scheme_sha256": "4828baed257cf9c353bbc966ff3f426d418f18cb0f3a8cf2fdff7ca65a5f11bd",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2022_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "result": "ioaa-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

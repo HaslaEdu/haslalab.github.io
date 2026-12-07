@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_1484449d1a4c97241fd448b4adb7786e361b4161e7bf70c7a9ef633443f7059b",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Rebound areas and the total normal impulse of a bouncing ball",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "grading_reference_page": 2,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "use_visual_square_root_and_rebounds_only_area",
+      "grading_note": "The PDF shows a square root in the horizontal speed. The area data start after the first collision, and the total impulse includes that collision.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c582ed5da1c20d187728cea7eee25a512c7ab1c0d138561d5d185918d3476c62",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Loss of contact for two linked balls in a frictionless corner",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        2,
+        4
+      ],
+      "grading_reference_page": 4,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "use_tiny_perturbation_limit",
+      "grading_note": "The supplied tiny initial velocity is used in the limiting energy balance. Loss of contact is determined by a zero wall reaction.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8457b44ae6ccf504b467a8b1571358b47d501e2f5266205a3cf4f26dc8ffec5e",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Vertical transport work on a rotating Earth",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 25,
+      "official_section_maximum_points": [
+        6,
+        6,
+        4,
+        9
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        4,
+        7
+      ],
+      "grading_reference_page": 7,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "separate_positive_push_work_and_net_effective_work",
+      "grading_note": "The minimum positive input occurs before the effective gravity reverses. Integrate the distributed tube force for the support calculation.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f5c8bc951e2fbaf2176f509b484639c0dfd3308ee2dfffa3afe708abe5cbb66e",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Radius of shielded conducting spheres in a DC chain",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "grading_reference_page": 8,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "use_grounded_first_node_and_shells",
+      "grading_note": "The circuit figure continues onto page 2. It grounds the first node and the outer shells. That reference is needed to identify the net sphere charge.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c53bb628339b9728a33bb5138ce545ee9142e43904657974076962eb2b5b7f44",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Flux conservation and a vertically released superconducting ring",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        18,
+        2
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "grading_reference_page": 9,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "conserve_total_linked_flux",
+      "grading_note": "The steady superconductor constraint includes flux from the ring current as well as the external magnetic field.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bbd55bdc861d6527170f9727b34a8164203da64240dc4a7c9c62d3cbc2321b12",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Steady heating of a thickened disk in sunlight",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "grading_reference_page": 10,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "retain_same_surface_properties_and_incident_flux",
+      "grading_note": "The comparison assumes unchanged incident power and heat-loss coefficient at each face.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_6584ef4a0e99d6a8a1f47028d04d7e6280ef3a3055817f507a49c10c65c22c7a",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T7",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T7",
+      "paper_part": "T",
+      "title": "Wire diameter inferred from a two-beam interference pattern",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        10,
+        5
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "grading_reference_page": 13,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "attach_wire_and_mirror_diagrams_from_next_page",
+      "grading_note": "The original figures are on the third physical page, despite a two-page footer. Use the specified far-field approximation for the fringe conversion.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fcf33e8ed36c8240203d6210d19cde9d1b79b40fadb60ca69cf2f419238ad008",
+      "source_id": "src_9a3b6ae6078e87300e6e9bd6f34a6520f24432751048591c10f51630659164c8",
+      "locator": "theory/T8",
+      "competition": "cpho",
+      "year": 2013,
+      "part": "T8",
+      "paper_part": "T",
+      "title": "Reciprocal simultaneity and a sequence of relativistic claps",
+      "language": "EN",
+      "answer_type": "written",
+      "filename": "CPhO_2013_T_EN.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2013_T_EN.pdf",
+      "sha256": "f544f841f9d68644bafac8062b1454d6e8a9abae71c932f52795c9b88986759a",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        3,
+        8,
+        4
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2013_TS.pdf",
+      "official_solution_sha256": "115e1b09220e93c65738f086bd1def0b62e71fa3b2ca7ad5392b68c3fdcab83c",
+      "official_solution_page_range": [
+        13,
+        15
+      ],
+      "grading_reference_page": 15,
+      "official_solution_review": "Archived English question images compared with the English translation of the solutions and marking scheme.",
+      "grading_status": "use_alternating_simultaneity_conditions",
+      "grading_note": "The paired events are simultaneous in alternating frames. Their ordering here is specifically in the ground frame.",
+      "result": "cpho-2013-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

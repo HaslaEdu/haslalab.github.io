@@ -1,0 +1,1025 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_a65549b4cc144ed7cf0f434319fd27a9249a564844184b8ae53482d3dbed2284",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "Famous astronomical events",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomy_history",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "ordering": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The organizer starts from ten points and penalizes each inverted chronological pair. The paper lists eleven events in a fixed answer-sheet order.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "official_partial_credit_policies": [
+        {
+          "section": "ordering",
+          "kind": "deduction",
+          "points": 1,
+          "application": "per_inverted_chronological_pair",
+          "pdf_page": 1
+        }
+      ],
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b54c1bc3d18083cd9c86b49cc733e16c024c038d18c285e587c621d8bb11f978",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Deflection of radio photons in the gravitational field of solar system bodies",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        4,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "geometry": 4,
+        "a": 3,
+        "b": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The printed solar deflection fixes the grazing-ray normalization. The tested best-case values use each body’s radius as the closest distance and compare against the instrument threshold.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b82913843d66e0cb01ac100300741fb604402469baa40018282e226f0f6596c8",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "The supermassive black hole in the centre of Milky Way Galaxy and M87",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        6,
+        1,
+        1,
+        2
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b.i": 1,
+        "b.ii": 1,
+        "c": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the shadow-size approximation supplied by the problem, its angular diameter and the diffraction criterion. The two source distances and masses set different required baselines.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f7aca8e47c32b2a4f6e934c7cdfe4ecbf438594c3f1eb1526a16988b36eba938",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "Improving a common reflecting telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        5,
+        3,
+        2
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The published solution labels its visual-detectability answer as b and its three-mirror calculation as c, reversing the order in the paper. Capture the quantitative and qualitative criteria against the written prompt.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "b",
+        "c"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The three-mirror quantitative step is labeled c in the solution, though the paper requests it in b.",
+          "pdf_page": 4
+        },
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The visual detectability judgement is labeled b in the solution, though the paper requests it in c.",
+          "pdf_page": 4
+        }
+      ],
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_58c150133495392892da6c93531b603c269661143de29b69fdbec3db3f14b6a1",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "Cosmic Microwave Background Oven",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        5,
+        3,
+        2
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "In an isotropic blackbody bath, incident radiation reaches every part of the sphere. Under the stated toy assumptions, calculate power, approximate photon rate and thermal time separately.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5afd651c1d7698a6dcd9dd734659273bf430632f2b1ed1e76ed24762442ebd06",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "The height of the chimney of Tiszaújváros power plant",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        2,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        1,
+        1,
+        16,
+        2
+      ],
+      "official_section_scores": {
+        "a": 1,
+        "b": 1,
+        "c": 16,
+        "d": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        6,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The shadow direction in the supplied satellite frames distinguishes time of day. The pair of shadow lengths and solar elevations gives two roots, and the winter solar altitude rejects the taller one.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_17855877d98dc09cd574e8613a3e2921d286297e1493744670dad887d2b7908d",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Effect of sunspots on solar irradiance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_astrophysics",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        4,
+        4,
+        7,
+        5
+      ],
+      "official_section_scores": {
+        "a": 4,
+        "b": 4,
+        "c": 7,
+        "d": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        8,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "First compare orbital distances, then replace a local surface contribution proportional to the fourth power of temperature. The last part compares the projected visible disk rather than the entire isotropically emitting sphere.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0513c52efa86be6eb59a5ff2ff08fc6a8a66bdc65c2643fcc5e71ca94063748b",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "Amplitude variation of RR Lyrae stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        5,
+        3,
+        3,
+        5,
+        4
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 3,
+        "d": 5,
+        "e": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the Wien approximation given in the problem at both wavelengths. Distinguish the magnitude response to temperature from the response to radius and then compare changes across the Blazhko cycle.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_738dc2af0d69a1222061cbc74debf2f66f6159ff5369b0b99d86463d0979f388",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Distance of the Lagrangian point L2 of the Earth–Moon system",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_section_scores": {
+        "estimate": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        11,
+        12
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        11,
+        12
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Derive the collinear balance about the barycentre under circular motion. The rubric permits a consistent small-lunar-mass approximation and penalizes dropping the mass from one side only.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "accepted_alternative",
+          "condition": "A consistent negligible-lunar-mass approximation in both equations earns full credit.",
+          "pdf_page": 12
+        },
+        {
+          "section": "estimate",
+          "kind": "deduction",
+          "points": 2,
+          "condition": "Deduct at least two points for dropping lunar mass in only one of the compared equations.",
+          "pdf_page": 12
+        }
+      ],
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_dd3ab73a7b11e7a142bf0c3acff665201d132f0bff69a4809a82cdf532098518",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "South → East → North",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_section_scores": {
+        "estimate": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        13,
+        17
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        13,
+        17
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The north-pole family and the southern closed-parallel families satisfy different conditions. An integer number of eastward loops is necessary away from a polar start.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_019482d25e843d4213a2649a1445c42837d4938a5183a2fc0143f398d815fb7f",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Identification of light curves of types of selected variable stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 25,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        8,
+        16,
+        1
+      ],
+      "official_section_scores": {
+        "a": 8,
+        "b": 16,
+        "c": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        18,
+        18
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        18,
+        18
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_figure_sheet_pending",
+      "grading_note": "The main paper and official key confirm the no-extra-sheet subpart c and all scoring weights. The separate original sheet of eight inspection curves for a and b remains pending.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "b"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "component_credit",
+          "points": 1,
+          "application": "per_correct_classification",
+          "pdf_page": 18
+        },
+        {
+          "section": "b",
+          "kind": "component_credit",
+          "points": 2,
+          "application": "per_period_within_tolerance",
+          "relative_tolerance": 0.05,
+          "pdf_page": 18
+        }
+      ],
+      "original_figure_evidence": {
+        "available": [
+          "c"
+        ],
+        "pending": [
+          "a",
+          "b"
+        ],
+        "organizer_archive": "https://ioaa2019.hu/questions-and-solutions/"
+      },
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_0889084a15dbc33a7a6cd7f28da5ab4837c6f3336efa00f46941c6b983fceed0",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "Distance to a Near-Earth Asteroid",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 25,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        5,
+        20
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        19,
+        20
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        19,
+        20
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use two zenith angles on the common meridian to build the observer-source triangle and infer the geocentric distance. The rubric allows a deduction for ignoring the second distance relation.",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "deduction",
+          "points": 1,
+          "condition": "The rubric permits a deduction when only one of the two distance-reconstruction triangles is used, disregarding the other observation’s error.",
+          "pdf_page": 20
+        }
+      ],
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fb733a83ab72061232eb11eea21e73fccb0f048807d620af1e1b65c4208240ad",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/13",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 13,
+      "problem_code": "T13",
+      "title": "Distance to the Coma galaxy cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 40,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        8,
+        4,
+        10,
+        12,
+        2,
+        4
+      ],
+      "official_section_scores": {
+        "a": 8,
+        "b": 4,
+        "c": 10,
+        "d": 12,
+        "e": 2,
+        "f": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        21,
+        23
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        21,
+        23
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Convert mean redshift to distance and angular diameter to physical size. The coefficient five in the prescribed virial relation assumes a uniform mass density and isotropic velocities. The rubric computes both sample and population dispersions.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "condition": "Accept either the population or the sample standard-deviation normalization shown in the official rubric.",
+          "pdf_page": 22
+        }
+      ],
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_85ed79af9ea88d77466954f00be9fd63df677fe42bd5430b4bfb37c186186111",
+      "source_id": "src_6bf35ff2c9701ca46570cae4a41f3419d0efe15a1486dd7da88d4584ff847e2d",
+      "locator": "theory/14",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 14,
+      "problem_code": "T14",
+      "title": "Photographing a nanosatellite",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_detectors",
+      "filename": "IOAA_2019_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_T_EN.pdf",
+      "sha256": "769db632b315b18b2125abc1bb05a84f0807c887d478c30a5ba72cf7dbb6bfcf",
+      "pages": 9,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_problem_2019_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 60,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        10,
+        42,
+        8
+      ],
+      "official_section_scores": {
+        "a": 10,
+        "b": 42,
+        "c": 8
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_solution_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_solution_page_range": [
+        24,
+        27
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_TS.pdf",
+      "official_marking_scheme_sha256": "d39498dac074b969a97c5063144fcafa8c1e44d2e45db828c01da68311ef8e79",
+      "official_marking_scheme_page_range": [
+        24,
+        27
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_solution_2019_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The official comparison with the Moon adopts diffuse scattering, although the problem describes specular aluminum. The image angular rate also depends on the observer-satellite range, and a short exposure alone does not remove an instantaneous atmospheric point-spread function.",
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_TA.pdf",
+      "official_answer_sheet_sha256": "acd2db9704b9b37aa3dffdfbdcd6ee786f446d9bb2cf2837c978e523094381d2",
+      "official_answer_sheet_page_range": [
+        2,
+        2
+      ],
+      "issuer_answer_sheet": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/13th%20IOAA%202019/Theory_answersheet_2019_IOAA.pdf",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "b",
+        "c"
+      ],
+      "result": "ioaa-2019-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

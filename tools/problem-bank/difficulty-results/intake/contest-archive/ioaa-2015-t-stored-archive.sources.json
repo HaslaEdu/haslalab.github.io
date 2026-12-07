@@ -1,0 +1,1168 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_2e91ebc3eb8224adc4916cc18677e2ae13328fb4f7ddf0a71702f9bf51b0adfd",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Gliese 876 orbital resonances",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        50,
+        25,
+        25
+      ],
+      "official_section_scores": {
+        "criterion_1": 50,
+        "criterion_2": 25,
+        "criterion_3": 25
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use periods inferred under the common stellar mass to compare pairwise beat periods. The criterion is the near-integer relationship described in the stem.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_df1f72ea671b9535050e6b8590750c53c93aaab2c507043cbb1e9c1f20291eaa",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Planetary density from a satellite orbit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        30,
+        30,
+        30,
+        10
+      ],
+      "official_section_scores": {
+        "criterion_1": 30,
+        "criterion_2": 30,
+        "criterion_3": 30,
+        "criterion_4": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Eliminate the planet mass and physical radius by combining the orbital period with the dimensionless orbital radius for each system.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_556ff5614e9822f62ac8a871218bbe42f449f659b8b5745383ece14f03ae9e4d",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/3",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Julietta occultation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        20,
+        25,
+        40,
+        15
+      ],
+      "official_section_scores": {
+        "criterion_1": 20,
+        "criterion_2": 25,
+        "criterion_3": 40,
+        "criterion_4": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Use vis-viva near aphelion and project the relative motion perpendicular to the line of sight. The worked numerical speed does not equal the subtraction printed immediately before it.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_3",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The printed relative speed is inconsistent with the stated projected subtraction. Grade a consistent transverse-velocity calculation.",
+          "pdf_page": 5
+        }
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_3",
+        "criterion_4"
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6c45b673bc28a71aab6dbd171bf6f37655f4bdc7ec53be9d54e1a554602db111",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/4",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Resolving a supermassive black hole",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        25,
+        50,
+        25
+      ],
+      "official_section_scores": {
+        "criterion_1": 25,
+        "criterion_2": 50,
+        "criterion_3": 25
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        6,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the event horizon diameter adopted in the key and the shortest accessible infrared wavelength to maximize the resolving distance.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b7364b41529580e7758467f7a6033c44cda31cb8a81fd4c23626b43a80cdc970",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/5",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Orbital eccentricity from angular sweeps",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        30,
+        20,
+        30,
+        20
+      ],
+      "official_section_scores": {
+        "criterion_1": 30,
+        "criterion_2": 20,
+        "criterion_3": 30,
+        "criterion_4": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        7,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Equal short time intervals imply equal swept areas. Compare the apogee and right-angle radii through the conic equation before inverting the angular-sweep ratio.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_6eba272d092c3df260931f026238ed97074adccba961dd1a2da8d42a27b0ed63",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/6",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 6,
+      "problem_code": "S6",
+      "title": "Zenith atmospheric optical depth",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        50,
+        50
+      ],
+      "official_section_scores": {
+        "criterion_1": 50,
+        "criterion_2": 50
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        8,
+        8
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Recover the slant optical depth from exponential attenuation and convert with the altitude-dependent air mass.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_eb5a65f673a243ea46e539be9938ceaeb3d0e5d2f40da0d088e0b27031491bba",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/7",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 7,
+      "problem_code": "S7",
+      "title": "Galaxy cluster density from escape speed",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        15,
+        10,
+        15,
+        20,
+        15,
+        25
+      ],
+      "official_section_scores": {
+        "criterion_1": 15,
+        "criterion_2": 10,
+        "criterion_3": 15,
+        "criterion_4": 20,
+        "criterion_5": 15,
+        "criterion_6": 25
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        9,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Apply the Newtonian surface escape condition and divide the enclosed mass by the cluster volume to obtain an average density.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8b2b4c62148d15054de4188754a391419865778cca05a6a44863ed4e1bb6dff5",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/8",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 8,
+      "problem_code": "S8",
+      "title": "Radio burst brightness temperature",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        10,
+        10,
+        30,
+        20,
+        20,
+        10
+      ],
+      "official_section_scores": {
+        "criterion_1": 10,
+        "criterion_2": 10,
+        "criterion_3": 30,
+        "criterion_4": 20,
+        "criterion_5": 20,
+        "criterion_6": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The light-crossing convention gives a limiting source size. Flux density divided by this solid angle sets a characteristic lower brightness temperature under the assumed geometry.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b7f56eff8d2c593006e2786cb75be967a4d4beffa08479c570cf9f90ac533a2f",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/9",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 9,
+      "problem_code": "S9",
+      "title": "Venus radio flux",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        10,
+        30,
+        20,
+        40
+      ],
+      "official_section_scores": {
+        "criterion_1": 10,
+        "criterion_2": 30,
+        "criterion_3": 20,
+        "criterion_4": 40
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Use blackbody equilibrium and the observed disk solid angle. The official numeric flux applies the stated angular diameter as a radius, increasing the flux by a factor of four.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_4",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Use half the stated angular diameter for the disk solid-angle radius. The worked substitution uses the full diameter.",
+          "pdf_page": 11
+        }
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_4"
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_0dcc8a293b5225563c8a9f8eb80820e278b803cc925d04d98909af62a04305ce",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/10",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 10,
+      "problem_code": "S10",
+      "title": "Hydrogen molecule rotation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "molecular_astrophysics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        30,
+        30,
+        40
+      ],
+      "official_section_scores": {
+        "criterion_1": 30,
+        "criterion_2": 30,
+        "criterion_3": 40
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        12,
+        12
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The rubric estimates a classical rotation rate via equipartition. Its reported frequency does not match the stated angular rate divided by two pi, and pure rotational emission from H2 is quantum quadrupole radiation.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_3",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Convert the estimated classical angular rotation rate to ordinary frequency consistently and state whether the classical interpretation applies.",
+          "pdf_page": 12
+        }
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_3"
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_ca3fa712625b2f5fb20317569b0a5c664623d4b57421293e867a71f1442177ed",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/11",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 11,
+      "problem_code": "S11",
+      "title": "Mass of an inverse-radius density sphere",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        20,
+        30,
+        30,
+        20
+      ],
+      "official_section_scores": {
+        "criterion_1": 20,
+        "criterion_2": 30,
+        "criterion_3": 30,
+        "criterion_4": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        13,
+        13
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The central density singularity is integrable over volume. Integrate to the surface and solve the escape condition for its radius and total mass.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3b77f71aa0155fa4a5b0c10a0db2813b7ba0a0def730929dcb2e1a99181cec23",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/12",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 12,
+      "problem_code": "S12",
+      "title": "Travel time of a solar proton",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "special_relativity",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        20,
+        20,
+        30,
+        30
+      ],
+      "official_section_scores": {
+        "criterion_1": 20,
+        "criterion_2": 20,
+        "criterion_3": 30,
+        "criterion_4": 30
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        14,
+        14
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use relativistic kinetic energy and the proton rest mass to infer the speed before dividing the Sun-Earth distance by it.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_e00a5cbdc1669b29cf78709d6a2cbcf8cdf8bfa5596a6cd7fec73388e8a5d115",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/13",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 13,
+      "problem_code": "S13",
+      "title": "Tidal heating on Io",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_interiors",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        50,
+        30,
+        20
+      ],
+      "official_section_scores": {
+        "criterion_1": 50,
+        "criterion_2": 30,
+        "criterion_3": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        15,
+        17
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        15,
+        17
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the stated two-hemisphere work model and compare tidal forces at perijove and apojove. The worked alternatives use different representative locations for each hemisphere.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_1",
+          "kind": "accepted_alternative",
+          "condition": "Place the hemisphere mass at its solid hemisphere center of mass as in the rubric second solution.",
+          "pdf_page": 16
+        }
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b4ee9070d14cb9053acdbbf6330fdd21bc4373fd6376196d3931c222b895b943",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/14",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 14,
+      "problem_code": "S14",
+      "title": "Mean clear line of sight in a stellar universe",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        50,
+        25,
+        25
+      ],
+      "official_section_scores": {
+        "criterion_1": 50,
+        "criterion_2": 25,
+        "criterion_3": 25
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        18,
+        18
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        18,
+        18
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Treat the obstruction as a geometric cross section in the assumed uniform population. The characteristic path has optical depth one.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_3f6f7002f86ea8c6dfcd78668f40f9231499c7b8e807c7dc013b2183a1b164e6",
+      "source_id": "src_eb38e47486a94adb63c5466cb64a6bd7d5a79df3aee3b41469340804871de213",
+      "locator": "theory/S/15",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 15,
+      "problem_code": "S15",
+      "title": "Southernmost point on a great-circle flight",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2015_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T1_EN.pdf",
+      "sha256": "198f142c7941d4b5c8cb1bf8eda771102d92c00db47455b41e1b9e2ff79435b2",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        15,
+        20,
+        25,
+        30,
+        10
+      ],
+      "official_section_scores": {
+        "criterion_1": 15,
+        "criterion_2": 20,
+        "criterion_3": 25,
+        "criterion_4": 30,
+        "criterion_5": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_solution_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_solution_page_range": [
+        19,
+        22
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T1S.pdf",
+      "official_marking_scheme_sha256": "5f452e16cad9c1f3cbb384744d84820363bdf349aa94ee665e1c4b71af849325",
+      "official_marking_scheme_page_range": [
+        19,
+        22
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Short_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Choose the shorter connecting great-circle arc and find the latitude extremum in its plane. The marking scheme provides independent Cartesian and spherical routes.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_4",
+          "kind": "accepted_alternative",
+          "condition": "The published Cartesian and spherical methods use different individual step allocations. Credit a method consistently under its own weights.",
+          "pdf_page": 20
+        }
+      ],
+      "official_marking_route_criterion_maxima": [
+        [
+          15,
+          20,
+          25,
+          30,
+          10
+        ],
+        [
+          20,
+          30,
+          20,
+          20,
+          10
+        ],
+        [
+          20,
+          30,
+          50
+        ]
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_0385da615a9b5be154f5b7e23a6d33845fb5c82e82294b1204c38f5497d2f576",
+      "source_id": "src_cdceee159e25e534316a942aa399f4bed3ae769c66d224f5a72287a63c4e2f26",
+      "locator": "theory/L/1",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Apparent size of an orbiting moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T2_EN.pdf",
+      "sha256": "70fe388c32c5d6c547c3c9faeacf878d491ea2a14ca6e8c2fd1ef534b8b2638e",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        30,
+        20,
+        50
+      ],
+      "official_section_scores": {
+        "a": 30,
+        "b": 20,
+        "c": 50
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T2S.pdf",
+      "official_solution_sha256": "9cc99d519c42aaa34b1544d8b1f2ee431023c1d4be7194e11d6a2502480abbbf",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T2S.pdf",
+      "official_marking_scheme_sha256": "9cc99d519c42aaa34b1544d8b1f2ee431023c1d4be7194e11d6a2502480abbbf",
+      "official_marking_scheme_page_range": [
+        1,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Rotate the observer-coordinate ellipse before finding focus geometry and a tangent sightline. The worked solution maximizes the fully visible lunar disk, a condition that is not explicit in the question.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c"
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_4bd889d936e0743f2f18b43972089ccd4472473c5a7c53ad2dc21edcf530c0f8",
+      "source_id": "src_cdceee159e25e534316a942aa399f4bed3ae769c66d224f5a72287a63c4e2f26",
+      "locator": "theory/L/2",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Minimum compact-object mass from a binary spectrum",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T2_EN.pdf",
+      "sha256": "70fe388c32c5d6c547c3c9faeacf878d491ea2a14ca6e8c2fd1ef534b8b2638e",
+      "pages": 3,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        30,
+        30,
+        40
+      ],
+      "official_section_scores": {
+        "a": 30,
+        "b": 30,
+        "c": 40
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T2S.pdf",
+      "official_solution_sha256": "9cc99d519c42aaa34b1544d8b1f2ee431023c1d4be7194e11d6a2502480abbbf",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T2S.pdf",
+      "official_marking_scheme_sha256": "9cc99d519c42aaa34b1544d8b1f2ee431023c1d4be7194e11d6a2502480abbbf",
+      "official_marking_scheme_page_range": [
+        8,
+        9
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Reduce the two-body circular geometry to a radial-velocity mass function. Monotonicity of the mass term gives the two inclination ranges at the specified mass threshold.",
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_05cd05a1165065b4530e5a3f005d17bb89f048adbd04f3237fb2072fe94c96ee",
+      "source_id": "src_cdceee159e25e534316a942aa399f4bed3ae769c66d224f5a72287a63c4e2f26",
+      "locator": "theory/L/3",
+      "competition": "ioaa",
+      "year": 2015,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "L3",
+      "title": "Thermodynamics of an idealized star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_thermodynamics",
+      "filename": "IOAA_2015_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2015_T2_EN.pdf",
+      "sha256": "70fe388c32c5d6c547c3c9faeacf878d491ea2a14ca6e8c2fd1ef534b8b2638e",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_problem_2015_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 100,
+      "points_basis": "published_normalized_marking_scale",
+      "official_section_maximum_points": [
+        15,
+        30,
+        20,
+        15,
+        10,
+        10
+      ],
+      "official_section_scores": {
+        "a": 15,
+        "b": 30,
+        "c": 20,
+        "d": 15,
+        "e": 10,
+        "f": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2015_T2S.pdf",
+      "official_solution_sha256": "9cc99d519c42aaa34b1544d8b1f2ee431023c1d4be7194e11d6a2502480abbbf",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_solution_2015_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2015_T2S.pdf",
+      "official_marking_scheme_sha256": "9cc99d519c42aaa34b1544d8b1f2ee431023c1d4be7194e11d6a2502480abbbf",
+      "official_marking_scheme_page_range": [
+        11,
+        13
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/9th%20IOAA%202015/Long_Problem_solution_2015_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Differentiate the supplied logarithmic temperature mean under the prescribed thermal conditions. Section d lacks the measured flux or fluence needed for distance, and the official 15-point box is blank.",
+      "official_partial_credit_policies": [
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "condition": "No flux or fluence measurement is specified and the official scoring cell is blank.",
+          "pdf_page": 13
+        }
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "d"
+      ],
+      "result": "ioaa-2015-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

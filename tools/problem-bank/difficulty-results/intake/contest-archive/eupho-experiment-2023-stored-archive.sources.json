@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_d5c68f4c5829a510a5e02758cb805de8be0196cb5c1adbb09c292b0ae52a5340",
+      "source_id": "src_d0277d07c35cd736ffcfada275e710243cdc4bbd1289bae5ed8d22a137eea8b9",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2023,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Magnetic pendulum",
+      "filename": "EuPhO_2023_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2023_E1_EN.pdf",
+      "sha256": "d90eaadebb6446624a3376a3f9db0f5684e4b3fd847e8f99912f1231dd9ebb61",
+      "pages": 4,
+      "language": "EN",
+      "page_range": [
+        1,
+        4
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 10,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2023_E1_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2023_S1.pdf",
+      "official_solution_sha256": "b669e9cb6a487aaebfcde151aff0ba2fde1b98a3524236dc5b84f65601968b98",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2023_S1.pdf#page=1",
+      "grading_status": "keep_shared_pendulum_calibration_and_alternative_models",
+      "grading_note": "The tasks reuse the mass and geometry from the same pendulum. Separate the linear frequency shift from nonlinear amplitude-dependent behavior near cancellation, and use the experimental tolerances in the official key.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        6,
+        12
+      ],
+      "official_section_maximum_points": [
+        1,
+        4,
+        3,
+        2
+      ],
+      "result": "eupho-experiment-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_156310829961d420398f6553a0603b2f085c439302d6f6901c2c19d48cf2d89e",
+      "source_id": "src_2bf17b610b5cf665bc6acf3031afaf002aac5d9ade658467f74edc30439ed933",
+      "locator": "experiment/E2",
+      "competition": "eupho",
+      "year": 2023,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Optical black box",
+      "filename": "EuPhO_2023_E2_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2023_E2_EN.pdf",
+      "sha256": "cb0e5d27de0366ba0430ae8d000f3fa474217d025007b3bc0582c069e49cc7a7",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "maximum_points": 10.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2023_E2_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2023_S2.pdf",
+      "official_solution_sha256": "16aa99f610789d9d1568fdb140fa9c593050fdc46fd31ab4c54a65af9acb276c",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2023_S2.pdf#page=1",
+      "grading_status": "connect_optical_property_estimates_to_identification",
+      "grading_note": "The central beam splitter and the port elements are inferred from external optical observations. Identify the relevant lenses, grating and polarizer before applying property-specific measurements and the official marking tolerances.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        8,
+        9
+      ],
+      "official_section_maximum_points": [
+        0.3,
+        2.2,
+        7.5
+      ],
+      "result": "eupho-experiment-2023-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

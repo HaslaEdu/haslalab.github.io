@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_8f6e7d039caf76b627f9c902487280192cb3ae45731a1f40f79fe07359d673be",
+      "source_id": "src_3a0d8d4accc41a32291b220f5a4053fb3c0e76785edbae4561cbe07f0af4038b",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2017,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Light-emitting diode",
+      "filename": "EuPhO_2017_E_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2017_E_EN.pdf",
+      "sha256": "f130f8b548f862f5086988f45eb54901a5edb072324e2dfa802ca6b86aae6aef",
+      "pages": 1,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 20,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2017_E_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2017_S.pdf",
+      "official_solution_sha256": "3ff07535869922c9d31ed580d6818e357514fa574906bff3605bf449ca302701",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2017_S.pdf#page=1",
+      "grading_status": "keep_linked_led_regimes_and_event_maximum",
+      "grading_note": "Analyse junction characteristics at low current, series resistance at high current, heat loss and detector response as separate measurements within the same apparatus. The event rules give the 20-point maximum; a per-task rubric was unavailable.",
+      "full_score_depends_on_equipment_or_data": true,
+      "maximum_points_source": "https://eupho.ut.ee/",
+      "result": "eupho-experiment-2017-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

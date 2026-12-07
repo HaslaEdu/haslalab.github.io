@@ -1,0 +1,1037 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_5f28da61a5f4548af02cbf3ac41e006b1b8630afa096fe3dc3845ee3d9f30cb9",
+      "source_id": "src_2eab72a56e9100a55e579c03f3969157e2efca780d6731d7d8b41df05d6bd362",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Nova Delphini light curve and spectroscopy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2019_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_Q-D1_EN.pdf",
+      "sha256": "43bd1c4941cf0e3f6ae20681b17f0ad56b27ef218a924c3277b064190290212f",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 60,
+      "official_section_scores": {
+        "a": 3,
+        "b": 6,
+        "c": 5,
+        "d": 4,
+        "e": 11,
+        "f": 14,
+        "g": 6,
+        "h": 7,
+        "i": 4
+      },
+      "official_section_maximum_points": [
+        3,
+        6,
+        5,
+        4,
+        11,
+        14,
+        6,
+        7,
+        4
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Read the time of maximum and decline times, calibrate extinction and distance, measure six Doppler shifts and integrate the speed history to estimate the shell diameter.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 150,
+      "issuer_marking_scheme": "https://belastro.org/files/IOAA/IOAA2019/DA-solution-final.pdf",
+      "issuer_marking_scheme_page_range": [
+        1,
+        6
+      ],
+      "marking_scheme_status": "issuer_full_marking_scheme_public_copy_verified",
+      "supporting_marking_transcription_url": "https://github.com/ioanazelko/ioaa-problem-book/releases/download/v1.1.0/ioaa-problem-book.pdf",
+      "supporting_marking_transcription_sha256": "d59d7961a109a63d00636b9e88258f54bcdc7df5a523bdf02fc120a333128254",
+      "supporting_marking_transcription_page_range": [
+        524,
+        529
+      ],
+      "simulator": "sim/ioaa2019_D_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "Allow about one day in each decline date and decline duration, as specified in the full official marking document."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Award one point per empirical absolute magnitude and two for their mean and sample deviation. The prompt treats the spread across models as the uncertainty."
+        },
+        {
+          "section": "e",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "The key adds uncertainty magnitudes to obtain a conservative distance range. An independent-error quadratic combination gives a smaller one-sigma interval if stated."
+        },
+        {
+          "section": "f",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "Velocities within 50 km/s of the reference earn full credit. Within 100 km/s earns half. Wavelength and velocity measurements have separate per-epoch credit."
+        },
+        {
+          "section": "h",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "Accept integration of a fit or a trapezoid based on the endpoints. The archived data reproduce approximately 3.49 au by the latter method."
+        }
+      ],
+      "supplemental_marked_large_figure_pages": [
+        528,
+        529
+      ],
+      "original_problem_figure_pdf_page": 1,
+      "reproduced_nova_distance_parsec": 3220.4755,
+      "reproduced_expansion_radius_au": 3.4893,
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c0b3a988b6b28e33c7c8c9b8287030c5959ee74cd5d76ad1113bcbad54370cf3",
+      "source_id": "src_1486f340ebb87bf5d6f0bc19f5107e76c71d097d63965404f370e872cb4c7337",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Contact geometry and dynamics of a triply eclipsing stellar system",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2019_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_Q-D2_EN.pdf",
+      "sha256": "cf39ff7ad266fe00fc7b4c3a3f55690dcb9c46092820f1c6e1cca612fe6eedfd",
+      "pages": 3,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 90,
+      "official_section_scores": {
+        "i.a": 10,
+        "i.b": 5,
+        "i.c": 30,
+        "i.d": 8,
+        "ii": 22,
+        "iii": 15
+      },
+      "official_section_maximum_points": [
+        10,
+        5,
+        30,
+        8,
+        22,
+        15
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Convert ten contact times to two orbital phases, solve normalized eclipse geometry, and combine radial velocities and eclipse light-travel delays to determine masses and radii.",
+      "full_score_depends_on_equipment_or_data": true,
+      "paper_maximum_points": 150,
+      "issuer_marking_scheme": "https://belastro.org/files/IOAA/IOAA2019/DA-solution-final.pdf",
+      "issuer_marking_scheme_page_range": [
+        7,
+        15
+      ],
+      "marking_scheme_status": "issuer_full_marking_scheme_public_copy_verified",
+      "supporting_marking_transcription_url": "https://github.com/ioanazelko/ioaa-problem-book/releases/download/v1.1.0/ioaa-problem-book.pdf",
+      "supporting_marking_transcription_sha256": "d59d7961a109a63d00636b9e88258f54bcdc7df5a523bdf02fc120a333128254",
+      "supporting_marking_transcription_page_range": [
+        529,
+        537
+      ],
+      "simulator": "sim/ioaa2019_D_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "i.a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 7,
+          "condition": "Use fractional parts modulo one for negative epoch offsets. The official reference contains all ten cases."
+        },
+        {
+          "section": "i.c",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "The written solution compares multiple contact combinations. Numerically unstable pairs can be excluded by a justified precision test, or the system can be fit jointly."
+        },
+        {
+          "section": "ii",
+          "kind": "accepted_alternative",
+          "pdf_page": 13,
+          "condition": "A direct propagation from the independent timing and radial-velocity amplitude observables handles the derived separations and mass ratio together."
+        }
+      ],
+      "official_answer_sheet": "releases/download/pdf-ioaa/IOAA_2019_D1_S.pdf",
+      "official_answer_sheet_sha256": "031b43a051ca234c6fce65514fa5a1c43b529aa8acf8c7ec7be01ca0fdd2f60a",
+      "official_answer_sheet_page_range": [
+        1,
+        1
+      ],
+      "simulator_query": "task=D2",
+      "reproduced_outer_mass_ratio": 0.62094,
+      "reproduced_mass_A_solar": 2.6606,
+      "reproduced_mass_BC_solar": 1.65208,
+      "manual_grading_sections": [
+        "i.c",
+        "ii"
+      ],
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fb927ed768e1b99cd2117dcc4c3012a33530c340879f140aba4f1827f1e6769a",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Align the telescope finderscope on Saturn",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "alignment": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Centre Saturn in the main scope and align the finder against it, sustaining the alignment until inspection. Live scope setup determines the result.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 5,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_99cd90c68d27fff28ae959fea5660c7fd6c437ff79a098d7c740c989dfa484d8",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O2",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "Measure Titan position and sketch Saturn’s rings",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "titan_position": 2,
+        "ring_continuity": 2,
+        "ring_tilt": 2,
+        "ring_orientation": 2,
+        "titan_distance": 3,
+        "titan_position_angle": 4
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        4
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Sketch the ring orientation and assess Titan’s projected separation and position angle using the given ring scale. The date subtly changes both Titan targets.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        1,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "ring_continuity",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 5,
+          "condition": "The 6 drawing points separate continuity, Earth-facing tilt, and sky orientation. The official visual rubric illustrates the point bands."
+        },
+        {
+          "section": "titan_position_angle",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "Apply the correct date-specific position angle, with two points within 20 degrees and four within 10 degrees."
+        },
+        {
+          "section": "titan_distance",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The scoring regions are date specific. The documented relative tolerances are 10, 15 and 25 percent for three, two and one point."
+        }
+      ],
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 10,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_58948392b0bb02656bf50c6412fb2690db72422e3d4d15de5a7326821ffc2bd4",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O3",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 3,
+      "problem_code": "O3",
+      "title": "Point at M57 and measure the eyepiece field",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "official_section_scores": {
+        "pointing": 4,
+        "field_circle": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        6
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Find M57 in Lyra and transfer a calibrated field circle to a finder chart. The archived overlay supports partial grading and the actual telescope check is separate.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        9,
+        10
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "field_circle",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Award six points within 10 percent and three within 20 percent of the marked official field radius."
+        }
+      ],
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 10,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_320195ab01bc328dd7d5a7390dba54ee80c6c4499f051b042bfd46310be4ef05",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O4",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 4,
+      "problem_code": "O4",
+      "title": "Estimate AF Cygni’s variable magnitude",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "pointing": 8,
+        "magnitude": 6,
+        "utc_time": 1
+      },
+      "official_section_maximum_points": [
+        8,
+        6,
+        1
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Match two charts with opposite orientations, compare the variable to reference stars, and write a time-corrected magnitude. Independent night visual observations define the standard.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "magnitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 11,
+          "condition": "Errors of 0.2, 0.3 and 0.4 magnitude from the contemporaneous reference earn six, four and two points."
+        }
+      ],
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 15,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_aece305f6e243313fd9117960fe987983a8fd914c416934854f2542f1325f2c5",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O5",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 5,
+      "problem_code": "O5",
+      "title": "Compare naked-eye brightnesses in Ursa Minor",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "zeta_magnitude": 2,
+        "gamma_magnitude": 2,
+        "separation_from_polaris": 1
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        1
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Estimate two stellar magnitudes and one angular separation using the original sky and finder field. The rubric tolerances are separate for each estimate.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "zeta_magnitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 11,
+          "condition": "Each magnitude earns two points within 0.2, or one within 0.3. The separation point allows an error of three degrees."
+        }
+      ],
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 5,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_2dc451c67ca2df0230a343405b333f55c7868874f47114193497959feea9fddb",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O1-alt",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 6,
+      "problem_code": "O1-alt",
+      "title": "Align the telescope finderscope on Altair",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "alignment": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Use a bright stellar reference to align the main scope and finder in the poor-horizon alternative. Both fields and the assistant check are needed.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "alignment_criterion_shared_with_standard_task",
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 5,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "alternative_to": "O1",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_eeb92aa16c17fcf4cfd0013ff7b86b331e71c4c1cf2b8d201d6ff17b12c026e9",
+      "source_id": "src_cf14556ade8e7518de9c7e79a7cd559346cd405f9a7f546c194ce8683f8a31b7",
+      "locator": "experiment/O2-alt",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O1–O5",
+      "paper_part": "O1–O5",
+      "problem_number": 7,
+      "problem_code": "O2-alt",
+      "title": "Resolve and measure Epsilon Lyrae",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "sha256": "9fe7585e5338c2429b23abbdf473876941e988f799f67929fb953da2c130da88",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "official_section_scores": {
+        "pointing": 3,
+        "north_east": 2,
+        "star_field": 2,
+        "wide_pair_separation": 2,
+        "wide_pair_position_angle": 3,
+        "close_pair_relative_angle": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Find the wide double, sketch an oriented field, and use higher magnification to resolve both close pairs and compare their orientations.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_solution_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "official_marking_scheme_sha256": "9f18d2a086df18846a6dabe1f2f8b81f4bde1a6560d2d16fca89191f1f44cacd",
+      "official_marking_scheme_page_range": [
+        7,
+        8
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "wide_pair_separation",
+          "kind": "numeric_tolerance",
+          "pdf_page": 8,
+          "condition": "Award two points for 3.2–3.8 arcminutes or one for 2.8–4.2 arcminutes."
+        },
+        {
+          "section": "close_pair_relative_angle",
+          "kind": "numeric_tolerance",
+          "pdf_page": 8,
+          "condition": "Score angles near 90 degrees in three bands, accepting the supplementary orientation as described by the key."
+        }
+      ],
+      "paper_maximum_points": 50,
+      "observation_or_projection_minutes": 10,
+      "paper_duration_minutes": 45,
+      "grading_eligible": false,
+      "original_observation_material": "contest_live_scope_or_sky_with_relevant_finder_chart",
+      "simulator": "sim/ioaa2019_O1_web.html",
+      "alternative_to": "O2",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_9a1695bc46384d36ad271c390da6bad71efe7c6d84538fd04f31d3127da1b6dc",
+      "source_id": "src_e28fb576bafe6610d4c95b39fee75546a863478d5620228273c134e32e3c7b34",
+      "locator": "experiment/P1",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O6",
+      "paper_part": "O6",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Keszthely sky, novae and Messier globular clusters",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O2_EN.pdf",
+      "sha256": "d7d0f4f24b93ec8fd7a325c4c45af32c0284ecaf5147e48800766dfe58854ed4",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 44,
+      "official_section_scores": {
+        "1.1": 9,
+        "1.2": 24,
+        "1.3": 2,
+        "1.4": 3,
+        "1.5": 6
+      },
+      "official_section_maximum_points": [
+        9,
+        24,
+        2,
+        3,
+        6
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Compare the unmarked worksheet and projected field to find added novae and missing clusters. Infer observation month and sidereal time from sky orientation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_solution_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_marking_scheme_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "official_marking_scheme_page_range": [
+        1,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "1.1",
+          "kind": "deduction",
+          "pdf_page": 3,
+          "condition": "Assign three points per correct nova and deduct one for each wrongly placed circle as stated in the key."
+        },
+        {
+          "section": "1.2",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Each of eight clusters earns two position points inside the five-degree-diameter circle or one inside the ten-degree-diameter circle, plus one for its catalog number."
+        },
+        {
+          "section": "1.4",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "Award three for 01:00, two within 15 minutes and one within 30 minutes at the stepped boundary values."
+        },
+        {
+          "section": "1.5",
+          "kind": "deduction",
+          "pdf_page": 3,
+          "condition": "The question sheet deducts one per incorrect constellation. The marking document gives one per accepted constellation, capped at six."
+        }
+      ],
+      "paper_maximum_points": 100,
+      "observation_or_projection_minutes": 15,
+      "paper_duration_minutes": 45,
+      "supplemental_figure_pdf": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "supplemental_figure_pdf_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "original_projection_and_student_figures_pdf_pages": [
+        1,
+        2
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_unmarked_projection_and_student_map",
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1966064593a3bb1b00d139f5bf71d87c22e39ac20a79b79428e4ec6df2bc4b46",
+      "source_id": "src_e28fb576bafe6610d4c95b39fee75546a863478d5620228273c134e32e3c7b34",
+      "locator": "experiment/P2",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O6",
+      "paper_part": "O6",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "Southern sky, comets and stellar azimuths",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O2_EN.pdf",
+      "sha256": "d7d0f4f24b93ec8fd7a325c4c45af32c0284ecaf5147e48800766dfe58854ed4",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 28,
+      "official_section_scores": {
+        "2.1": 3,
+        "2.2": 12,
+        "2.3": 2,
+        "2.4": 9,
+        "2.5": 2
+      },
+      "official_section_maximum_points": [
+        3,
+        12,
+        2,
+        9,
+        2
+      ],
+      "grading_status": "needs_review",
+      "grading_note": "Locate the south celestial pole, identify three bright stars, measure their azimuths, distinguish the ecliptic and list constellations containing circumpolar stars. The answer sheet and key state different azimuth conventions.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_solution_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "official_solution_page_range": [
+        6,
+        10
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_marking_scheme_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "official_marking_scheme_page_range": [
+        6,
+        10
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "2.1",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "Score hemisphere independently. The main latitude band is 24–26 degrees, and the next band is 22–23 or 27–28 degrees."
+        },
+        {
+          "section": "2.2",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 7,
+          "condition": "The paper defines azimuth from north toward east. The key defines it from south toward west. Rotate numeric reference values by 180 degrees when applying the paper convention. The displayed per-star windows also differ from the generic summary tolerances."
+        },
+        {
+          "section": "2.2",
+          "kind": "deduction",
+          "pdf_page": 7,
+          "condition": "Credit names and azimuths separately. The worked rubric deducts one point for each wrong ranking position."
+        }
+      ],
+      "paper_maximum_points": 100,
+      "observation_or_projection_minutes": 15,
+      "paper_duration_minutes": 45,
+      "supplemental_figure_pdf": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "supplemental_figure_pdf_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "original_projection_and_student_figures_pdf_pages": [
+        6
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_unmarked_projection_and_student_map",
+      "manual_grading_sections": [
+        "2.2"
+      ],
+      "grading_eligible": false,
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_303c7c2c23796d7c532feabc8da208c7f92e6e7cdee2bfd4739f0905e414817f",
+      "source_id": "src_e28fb576bafe6610d4c95b39fee75546a863478d5620228273c134e32e3c7b34",
+      "locator": "experiment/P3",
+      "competition": "ioaa",
+      "year": 2019,
+      "part": "O6",
+      "paper_part": "O6",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Solar eclipse at a lunar observing site",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2019_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2019_O2_EN.pdf",
+      "sha256": "d7d0f4f24b93ec8fd7a325c4c45af32c0284ecaf5147e48800766dfe58854ed4",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 28,
+      "official_section_scores": {
+        "3.1": 2,
+        "3.2": 2,
+        "3.3_sunset": 4,
+        "3.3_earthset": 2,
+        "3.4_coordinates": 6,
+        "3.4_name": 6,
+        "3.5": 6
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        4,
+        2,
+        6,
+        6,
+        6
+      ],
+      "grading_status": "source_verified",
+      "grading_note": "Use the lunar projection and map to infer eclipse alignment, Sun and Earth behavior, the observing coordinates and a great-circle surface distance.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_solution_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "official_solution_page_range": [
+        11,
+        14
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "official_marking_scheme_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "official_marking_scheme_page_range": [
+        11,
+        14
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "3.2",
+          "kind": "numeric_tolerance",
+          "pdf_page": 12,
+          "condition": "The key accepts within one million km for full credit or within two million km for one point."
+        },
+        {
+          "section": "3.3_sunset",
+          "kind": "numeric_tolerance",
+          "pdf_page": 12,
+          "condition": "Award four points for a three–four day estimate, or two for two or five days. The Earth-set response is scored separately."
+        },
+        {
+          "section": "3.4_coordinates",
+          "kind": "numeric_tolerance",
+          "pdf_page": 13,
+          "condition": "Score the two coordinates independently with full-credit windows of two degrees and lower credit to five degrees."
+        },
+        {
+          "section": "3.5",
+          "kind": "numeric_tolerance",
+          "pdf_page": 13,
+          "condition": "The published distance bands run from six points for 700–900 km down to three for 400–499 or 1101–1200 km."
+        }
+      ],
+      "paper_maximum_points": 100,
+      "observation_or_projection_minutes": 15,
+      "paper_duration_minutes": 45,
+      "supplemental_figure_pdf": "releases/download/pdf-ioaa/IOAA_2019_O2_S.pdf",
+      "supplemental_figure_pdf_sha256": "d08b76252df844b262147e7ca3cdacd7d7be12d56205add9cf78fa2769078389",
+      "original_projection_and_student_figures_pdf_pages": [
+        11,
+        14
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_unmarked_projection_and_student_map",
+      "manual_grading_sections": [
+        "3.4_name"
+      ],
+      "result": "ioaa-2019-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

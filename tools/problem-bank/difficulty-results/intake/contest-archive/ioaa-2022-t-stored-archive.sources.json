@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_007fa5c4af222e34458c0645e5cf07c78b38d628b060beb795ef101660dca41e",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "Planck’s units",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "dimensional_analysis",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "all": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The rubric assigns separate steps for the dimensional bases, the length and mass combinations, and the additional temperature and charge units.",
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_cdddb37f62077550f8787630b3416ef3ad334fec02f594838e61a99cd12ef83f",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Circumbinary planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        6,
+        4
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The tracked positions relative to the two individually identified stars recur at the full synodic period. The union of illuminated hemispheres depends on the maximum angular separation of the two stellar directions.",
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_555f66fcb7eda82ff4e538f4b6852c2e8ade16d93abf468c568790f5590835d1",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Expanding ring nebula",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        4,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "a": 4,
+        "b": 3,
+        "c": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The question gives a full shell angular thickness of one arcminute. The worked visual-resolution test uses half that span and supplies no assumed visual pupil diameter.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Explain the angular resolution criterion using the full stated shell width and an explicit optical or human-vision model. The published rubric uses half that width.",
+          "pdf_page": 2
+        }
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a2e7bb2897e8fd27bab8e2fbbe59eb11f6a82604be2e87e6abc8d05ea03b7206",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "Journey Between Galaxies",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        2,
+        8
+      ],
+      "official_section_scores": {
+        "a": 2,
+        "b": 8
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "For H=70 km/s/Mpc and 10 Mpc, the receding target requires speed strictly above 700 km/s. The printed 70 km/s and 5.3e16 s conflict with its formula and approximately 17 Gyr result.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "b"
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_02adc8e7ca66a542b0bb142ea0be6e72e53f35cec7327a8536530c2aecc5a769",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "Flaring protoplanetary disk",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "planetary_interiors",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        4,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "a": 4,
+        "b": 3,
+        "c": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        3,
+        4
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The grazing angle is the difference between local surface slope and the radial ray angle. Heating per area combines this small angle with inverse-square illumination.",
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b346d19ffda39e318c907bc714895e9970292dc661ab5bde6813c9ed74c7e133",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Photometry of Binary stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        2,
+        6,
+        2,
+        10
+      ],
+      "official_section_scores": {
+        "a": 2,
+        "b": 6,
+        "c": 2,
+        "d": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        4,
+        6
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The stated 500 nm peak gives approximately 5796 K using the standard Wien constant. The worked answer prints 5978 K and uses stellar temperatures in the later photometric mass calculation.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "d"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The 500 nm Wien result is about 5796 K, while the worked solution lists 5978 K.",
+          "pdf_page": 4
+        }
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_cc19b6037114196d87a8a660cc05f8e85b32b2d4a1951e669c9550c147cd3e56",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Georgia to Georgia",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_section_scores": {
+        "estimate": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        6,
+        8
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The southern horizon crossing during the westbound flight constrains the northern vertex of the great circle. The longitude must be selected from the correct spherical inverse branch.",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "accepted_alternative",
+          "condition": "Accept a valid great-circle solution by the spherical four-part rule, Napier rules or an equivalent method.",
+          "pdf_page": 8
+        }
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5f0d5d10b21bd3cd9d7721b8396ec35bdcfc46291fc50b0330f2c141c56bdfff",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "Ring of a planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        10,
+        10
+      ],
+      "official_section_scores": {
+        "a": 10,
+        "b": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        8,
+        9
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The official solid-angle argument uses a uniform surface density. If the annulus is interpreted as having arbitrary radial density, the stated total mass and radii alone are insufficient.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "b"
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_ecb8d8b0633c0453e4d4721d886ba00da4ba2a23341d87f2dbb1b88209c5326b",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Solar Retrograde Motion on Mercury",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_section_scores": {
+        "estimate": 20
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        9,
+        10
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The apparent direction reverses when the orbital angular speed exceeds spin. The worked formula uses total speed over radius where the exact angular rate uses the transverse component.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "estimate"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "accepted_alternative",
+          "condition": "Use a true-anomaly derivation and convert through the eccentric anomaly to time.",
+          "pdf_page": 10
+        },
+        {
+          "section": "estimate",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The worked expression uses total speed divided by orbital radius. The actual angular rate is angular momentum per mass divided by squared radius.",
+          "pdf_page": 9
+        }
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_962e0c4ba8c1c67989b8bf44fc444e4dd205115018f5a0aee4b03a85fffb9a2a",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "Accretion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        3,
+        4,
+        2,
+        2,
+        2,
+        7
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 4,
+        "c": 2,
+        "d": 2,
+        "e": 2,
+        "f": 7
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        10,
+        11
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Radiation pressure acts on the hydrogen mass through electron scattering. The binary sign condition survives the worked derivation’s use of a fixed angular rate, while Keplerian conversion gives a different coefficient.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "f"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "f",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Do not assume the angular speed stays constant when separation changes. A calculation imposing Kepler’s law gives the same separation-increase criterion.",
+          "pdf_page": 11
+        }
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_12a79898ff2485bee428f198b3b0e3e291f291054658b2d244ed9b0975039c03",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Dyson Sphere",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_thermodynamics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        3,
+        4,
+        2,
+        2,
+        5,
+        3,
+        13,
+        13,
+        5
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 4,
+        "c": 2,
+        "d": 2,
+        "e": 5,
+        "f": 3,
+        "g": 13,
+        "h": 13,
+        "i": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        11,
+        14
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        11,
+        14
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Separate conversion and waste heat before comparing gravity to radiation pressure. Explicitly state the force ratio convention. For the two holes use the asteroid angular displacement relative to the rotating sphere.",
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_93c5676d0132448c72146918344719db496eb36c215f35ff0632e12d9f8f6f6f",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "Co-orbital satellites",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        3,
+        8,
+        18,
+        8,
+        5,
+        2,
+        6
+      ],
+      "official_section_scores": {
+        "a": 3,
+        "b": 8,
+        "c": 18,
+        "d": 8,
+        "e": 5,
+        "f": 2,
+        "g": 6
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        14,
+        18
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        14,
+        18
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Track the changing displacement of the barycentre before evaluating both torques. The small radial differences and angular evolution then constrain the observed moons’ mass ratio and sum.",
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b26b254d75efe9aaebd2c1e69f9fe910e5384aabbaa5a4ba84513595c1d9f04e",
+      "source_id": "src_03c0452af3947571996b14d46970e82f3bd4dd978f59ce97e60310576b44d6f4",
+      "locator": "theory/13",
+      "competition": "ioaa",
+      "year": 2022,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 13,
+      "problem_code": "T13",
+      "title": "Relativistic Beaming",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "special_relativity",
+      "filename": "IOAA_2022_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2022_T_EN.pdf",
+      "sha256": "8112d665bd7783c4f5ac5cdd0d2260d1100f100496e43b9517803514efd2ad2c",
+      "pages": 11,
+      "page_range": [
+        9,
+        11
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/15th%20IOAA%202022/Theory_Final_2022_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "paper_maximum_points": 300,
+      "official_section_maximum_points": [
+        11,
+        4,
+        7,
+        10,
+        15,
+        3
+      ],
+      "official_section_scores": {
+        "a": 11,
+        "b": 4,
+        "c": 7,
+        "d": 10,
+        "e": 15,
+        "f": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_solution_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_solution_page_range": [
+        18,
+        22
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2022_TS.pdf",
+      "official_marking_scheme_sha256": "a604b64456984d61b9623065a126c24306bae067f813a04469639b8d1e47ff30",
+      "official_marking_scheme_page_range": [
+        18,
+        22
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Separate photon arrival time from emission time. At relativistic speed the small absolute light-travel correction can still change orbital phase, so accept an implicit retarded-time solution. The published final numeric factors substitute 1-beta squared for gamma.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c",
+        "e",
+        "f"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c",
+          "kind": "accepted_alternative",
+          "condition": "Keep the phase at the retarded emission time. The R much greater than r assumption allows a fixed line of sight, but does not justify discarding a phase correction of order v/c.",
+          "pdf_page": 19
+        },
+        {
+          "section": "b",
+          "kind": "component_credit",
+          "points": 0.5,
+          "application": "per_correct_direction_per_frame",
+          "condition": "One correct sketch direction in one frame. Four cases in two frames.",
+          "pdf_page": 19
+        },
+        {
+          "section": "f",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Evaluate the Lorentz factor as the inverse square root of 1-beta squared. The two official numeric amplification factors are inconsistent with its stated formula.",
+          "pdf_page": 22
+        }
+      ],
+      "result": "ioaa-2022-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

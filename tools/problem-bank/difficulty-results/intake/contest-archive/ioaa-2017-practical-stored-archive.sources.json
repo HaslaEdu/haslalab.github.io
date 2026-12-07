@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_cf44717543d35b92f408e5bb0fc90f81fdcdaf0c6ca9d389fd8c899304ff1246",
+      "source_id": "src_f3f20c91dd2dcbe1ef4f7102b45119839ca9227f7708171967049e4534237d9b",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Calibrate the Cepheid distance ladder to the LMC",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2017_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-D1_EN.pdf",
+      "sha256": "238db17408b50eaeb8b07115a44b297e8bf28d38170ada041207cef0283c7a4d",
+      "pages": 4,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-D1_EN.pdf",
+      "grading_note": "Calibrate two extinction-corrected period–luminosity fits and a Wesenheit fit from independent parallaxes, then estimate five paired distances and compare their uncertainties.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": 240,
+      "official_section_scores": {
+        "D1.1": 36.5,
+        "D1.2": 14.5,
+        "D1.3": 24
+      },
+      "official_section_maximum_points": [
+        36.5,
+        14.5,
+        24
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_Q-D1_S.pdf",
+      "official_solution_sha256": "22e525ccc56e340cdda2b4c7f1e2a9aee0c74aa4b19898b93e6033d527b25e10",
+      "official_solution_page_range": [
+        2,
+        9
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "22e525ccc56e340cdda2b4c7f1e2a9aee0c74aa4b19898b93e6033d527b25e10",
+      "official_marking_scheme_page_range": [
+        2,
+        9
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-D1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_partial_credit_policies": [
+        {
+          "section": "D1.1",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The original question prints 36.5 points, and the solution version displays 39.5. Both full papers total 75 due to the opposite change in D1.3."
+        },
+        {
+          "section": "D1.1",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "Accept V slope near −2.5 and K slope near −3.4, with full slope credit within 0.2 and half within 0.3. Separate plot and parallax-error credit."
+        },
+        {
+          "section": "D1.2",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "Award full slope credit near −3.4 within 0.2 and half within 0.3. The accepted slope-error range is 0.1–0.3."
+        },
+        {
+          "section": "D1.3",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 9,
+          "condition": "The solution cap is 21, while the question prints 24. The prose reverses its interpretation of whether similar standard deviations are significantly different. Credit an explicit test or comparison consistent with the observations."
+        }
+      ],
+      "official_rubric_section_scores": {
+        "D1.1": 39.5,
+        "D1.2": 14.5,
+        "D1.3": 21
+      },
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "D1.1",
+        "D1.3"
+      ],
+      "reproduced_weighted_fit": {
+        "v_slope": -2.49033,
+        "k_slope": -3.42409,
+        "wesenheit_slope": -3.48853,
+        "v_mean_distance_pc": 46936.45,
+        "wesenheit_mean_distance_pc": 47739.46
+      },
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2689c292f02d26a6d8a06ebe2ab51eaf7f82ea591f46ed3ae3ff12f71c22fc3a",
+      "source_id": "src_a77077551158f9d13beeb835c5e8e2d52c65f35708169a0852ec298b675462d3",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Mass profile of a low-surface-brightness galaxy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astronomy",
+      "filename": "IOAA_2017_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-D2_EN.pdf",
+      "sha256": "076cbf6da870dc398b2060200b678607c043822bf9c0abcf9dda7a43280af93a",
+      "pages": 5,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-D2_EN.pdf",
+      "grading_note": "Convert line shifts to rotation speeds, separate baryonic and dark contributions in quadrature, derive the halo mass and fit the density profile in two regimes.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": 240,
+      "official_section_scores": {
+        "D2.1": 21,
+        "D2.2": 16,
+        "D2.3": 7,
+        "D2.4": 19,
+        "D2.5": 12
+      },
+      "official_section_maximum_points": [
+        21,
+        16,
+        7,
+        19,
+        12
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_Q-D2_S.pdf",
+      "official_solution_sha256": "6cabec36d0199bcb545164dd6c1c5e82ac4027acadaa5ed2ec046aefae6a0765",
+      "official_solution_page_range": [
+        2,
+        12
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "6cabec36d0199bcb545164dd6c1c5e82ac4027acadaa5ed2ec046aefae6a0765",
+      "official_marking_scheme_page_range": [
+        2,
+        12
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-D2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "D2.1",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Credit each correctly evaluated velocity and mass independently after scoring the redshift and Doppler setup."
+        },
+        {
+          "section": "D2.2",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "Score each plot label and curve separately. A correct plotting procedure with velocities carried forward from an earlier redshift error has a reduced cap."
+        },
+        {
+          "section": "D2.3",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "The accepted large-radius methods include a two-point asymptotic slope and a one-point cubic equation. Select the geometrically meaningful positive core radius."
+        },
+        {
+          "section": "D2.4",
+          "kind": "accepted_alternative",
+          "pdf_page": 9,
+          "condition": "Use either of the two equivalent linearized axes stated by the marking scheme. The archival table column printed as kg contains solar masses."
+        },
+        {
+          "section": "D2.5",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 12,
+          "condition": "The marking scheme has separate axes, computed logged densities, size, scales and plotted-data points, with carry-forward credit when the halo parameters were computed earlier."
+        }
+      ],
+      "manual_grading_sections": [
+        "D2.3",
+        "D2.4"
+      ],
+      "reproduced_mass_endpoints_solar": [
+        202184591,
+        17367798450
+      ],
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fd3e1c22e6d97f5f23108662b2dddd5acaa2ad5b6ccd3e7e2bb4d97f7192b116",
+      "source_id": "src_ddac503b82536ce829ca2359bec2c8c33df61e8968a3a2084e8600cece388197",
+      "locator": "experiment/P1",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Local sidereal time from a panoramic sky view",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O1_EN.pdf",
+      "sha256": "5dc4b184ebf87fbd6ba6775eeedb3f00ddd8b105ad5ed1f462aedd850321dc0e",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O1_EN.pdf",
+      "grading_note": "Recognize bright stars, find the local meridian and interpolate its right ascension to the nearest hour from the supplied catalog.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "observer_panorama_360_degrees",
+      "observation_or_projection_minutes": 5,
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_628b25685aba02d2c803d3e6c5861fc4b1788cc12503235a3ed8b780cadff2ea",
+      "source_id": "src_7bfcac90a94f66c3df29ca2681cdbc841c87a9b23886ff2ee522ddd28c2eb194",
+      "locator": "experiment/P2",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "P2",
+      "title": "Count the planets in a panoramic sky view",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O2_EN.pdf",
+      "sha256": "198c554f67a50ea2df2c91471d4a7000d52191fecdca408203eafa9f5d6f1e98",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O2_EN.pdf",
+      "grading_note": "Recognize the above-horizon planets in the panoramic view and identify their host constellations using IAU designations.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "observer_panorama_360_degrees",
+      "observation_or_projection_minutes": 5,
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_6d099628d80fb8111c0cd26633137a519d465cd3e2fa2d1822d9682c1e149760",
+      "source_id": "src_459254d74965f95a65891e3fa99fb1a59914538ca17323d91a188cdb8f5e54a7",
+      "locator": "experiment/P3",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_number": 1,
+      "problem_code": "P3",
+      "title": "Obliquity from a plotted planetary analemma",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O3_EN.pdf",
+      "sha256": "fad97184e51a97a3913aa85d1d20eb5dbd74ae93029e06145e34cf7a2d2558d6",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O3_EN.pdf",
+      "grading_note": "Use the north–south angular span of the original scaled curve to estimate half of the declination range, with the depicted range about 90 degrees.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_figure_verified_rubric_pending",
+      "observation_or_projection_minutes": 5,
+      "original_unmarked_figure_pdf_page": 3,
+      "independent_obliquity_estimate_degrees": 45,
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_906b7bea39777d7e10427ed64b5fa002cfaceb2324847f9516b317a1afac32fc",
+      "source_id": "src_d9937dced1ab10407c5e947e15ecd7d207d4771ad127f9476f8ec6c5fc92486c",
+      "locator": "experiment/P4",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_number": 1,
+      "problem_code": "P4",
+      "title": "Exposure duration from a star-trail photograph",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O4_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O4_EN.pdf",
+      "sha256": "88928e50a302e63cc2f1e334761784da6d6fdc42a825e857aadf89e9bb53a093",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O4_EN.pdf",
+      "grading_note": "Identify the rotation centre and measure a trail angle before converting it to sidereal rotation time. A candidate image is shared by the night station archive PDFs, with the link to P4 still unresolved.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "confirmed_original_p4_station_photograph",
+      "observation_or_projection_minutes": 5,
+      "unconfirmed_station_image_candidates": [
+        {
+          "pdf": "releases/download/pdf-ioaa/IOAA_2017_Q-O8_EN.pdf",
+          "sha256": "28dc1177d3ed34e269cdf401688c62f513ce71534bf67a55746ffeedcbd7d3b5",
+          "page": 5,
+          "image_sha256": "85385c4e6ab3e8da5db385d4343d2220ce0ce33842dc6e3eed0d5d85bd210d83"
+        },
+        {
+          "pdf": "releases/download/pdf-ioaa/IOAA_2017_Q-O9_EN.pdf",
+          "sha256": "1e36361d800dd6b01fec4a97e48c90fac7102a7cfffe1f0b2c680669efafeb5b",
+          "page": 4,
+          "image_sha256": "85385c4e6ab3e8da5db385d4343d2220ce0ce33842dc6e3eed0d5d85bd210d83"
+        }
+      ],
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_0e4fbf17fda44f2794dcfa8ee605b2336c6e20ca62bdabff420bc78be8861380",
+      "source_id": "src_dc4c95ad9610ebbe86a102225e07457dcd76ac454f59fdc841e8efb21e937c96",
+      "locator": "experiment/P5",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O5",
+      "paper_part": "O5",
+      "problem_number": 1,
+      "problem_code": "P5",
+      "title": "True north from the Moon’s shadow",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O5_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O5_EN.pdf",
+      "sha256": "436200f496bb22eac0aa57a3436bdc3efc8787568ea631e5c8ff0c653bf3e81e",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O5_EN.pdf",
+      "grading_note": "Use the plotted shadow locus to recover the meridian and choose its north end from observer latitude and lunar declination. The shorter upper-transit shadow is directed south.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_figure_verified_rubric_pending",
+      "observation_or_projection_minutes": 5,
+      "original_unmarked_figure_pdf_page": 3,
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_887ee5f6309b55f81ea2db1fc70391b12040d35e503977a2468b9a2d5e574b1f",
+      "source_id": "src_310836eb28d338a2ebcb8ffae62c676dd868c9184a05b8d55f4a0628cfdca17d",
+      "locator": "experiment/P6",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O6",
+      "paper_part": "O6",
+      "problem_number": 1,
+      "problem_code": "P6",
+      "title": "Observer latitude from a polar-aligned mount",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O6_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O6_EN.pdf",
+      "sha256": "2c33c70a482c6289d7ece41d5e6c1b07f7e15904f97c1fcee225c7272a4e6106",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O6_EN.pdf",
+      "grading_note": "Use gravity as a reference and determine the orientation of the polar axis above the horizontal without moving the aligned mount or reading its covered dial.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_physical_mount_geometry",
+      "observation_or_projection_minutes": 5,
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_a5af24019d602435f11080275c49a34d0ec1bef2ba5c86c130016e191ef97387",
+      "source_id": "src_52b5e4d015abaf8a5f07155c47f4ff9cdabca363c3df9cfb1dc3b3bcba6d7885",
+      "locator": "experiment/P7",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O7",
+      "paper_part": "O7",
+      "problem_number": 1,
+      "problem_code": "P7",
+      "title": "Precision polar alignment with a polar scope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O7_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O7_EN.pdf",
+      "sha256": "cf9b2cec207986308a1923771c781847cd90700a47fe9dac400d844e970ef1d6",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O7_EN.pdf",
+      "grading_note": "Use the prescribed time, longitude and sky orientation to set the simulated Polaris offset in the scope and adjust the mount while respecting instrument orientation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "original_polar_scope_station_and_orientation_diagram",
+      "observation_or_projection_minutes": 5,
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_90c5970b630c8711df88ce2b982d868abfc3766cc88cf2f26839aed67e53d5df",
+      "source_id": "src_17f054358a678cf076e310d604a6cfd2fc545f87b6058b221dea354e930452ee",
+      "locator": "experiment/N1",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O8",
+      "paper_part": "O8",
+      "problem_number": 1,
+      "problem_code": "N1",
+      "title": "Equatorial-mount observation from a marked starting star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O8_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O8_EN.pdf",
+      "sha256": "28dc1177d3ed34e269cdf401688c62f513ce71534bf67a55746ffeedcbd7d3b5",
+      "pages": 5,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O8_EN.pdf",
+      "grading_note": "Transfer the marked starting and target field into a real telescope with a polar alignment, star-hop to the target, and identify it while keeping it focused.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "live_sky_and_equatorial_station",
+      "shared_night_session_minutes": [
+        6,
+        4
+      ],
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_928b31a6ef9200ebe8a67f8e1562fd7b5bf655f9cde007c6f085d2e498f4ba6a",
+      "source_id": "src_52cf228829c630429cbf3ba7a3fabe02dcef8705f7732225782ce43c19344fa4",
+      "locator": "experiment/N2",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "O9",
+      "paper_part": "O9",
+      "problem_number": 1,
+      "problem_code": "N2",
+      "title": "Finding and focusing a star with a Dobsonian telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2017_Q-O9_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_Q-O9_EN.pdf",
+      "sha256": "1e36361d800dd6b01fec4a97e48c90fac7102a7cfffe1f0b2c680669efafeb5b",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2017_Q-O9_EN.pdf",
+      "grading_note": "Choose one of five listed naked-eye targets, use a finder and the manual mounting axes to acquire it, then focus and sustain it for verification.",
+      "full_score_depends_on_equipment_or_data": true,
+      "answer_format": "observational_task",
+      "grading_eligible": false,
+      "marking_scheme_status": "official_rubric_not_located",
+      "grading_status": "original_observation_material_pending",
+      "original_observation_material": "live_sky_and_dobsonian_station",
+      "shared_night_session_minutes": [
+        6,
+        4
+      ],
+      "result": "ioaa-2017-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

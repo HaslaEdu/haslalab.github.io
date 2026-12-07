@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c355aabed1510e6747e1b5f02efeefd7e4203938ba3cea0ab75957249fbcc2fb",
+      "source_id": "src_a65753b6c6149126036f74e955c41edee344d5f4bae5162a9024330c2cdd385a",
+      "locator": "practical/P6α",
+      "competition": "iao",
+      "year": 2011,
+      "part": "P6α",
+      "paper_part": "P6α",
+      "problem_number": 6,
+      "problem_code": "P6α",
+      "title": "Saturn rotation and storm drift from dated images",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "image_analysis",
+      "filename": "IAO_2011_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_P_KO.pdf",
+      "sha256": "07932870b62e3e8c36b0e59b6ec743f6bb65a6442b2c8911ce986a21b208152f",
+      "pages": 5,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Measure the storm center relative to the projected disk and local parallel in the two December 13 images, then use the whole dated series and central-meridian longitudes to separate rotation from storm drift.",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "December_13_image_times_UT": [
+          "20:32",
+          "21:36"
+        ],
+        "same_day_interval_minutes": 64,
+        "printed_central_meridian_longitudes_degrees": [
+          242,
+          278
+        ]
+      },
+      "manual_grading_note": "Measure longitude through inverse projection, not a linear image displacement. Storm longitude in the rotating coordinate system differs from its apparent motion across the disk. Diffuse storm boundaries and the chosen core require a documented image calibration.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_0672f4166b6eb81410343729bbc8b478648a4eb3d2dac768638dcb7c164a2231",
+      "source_id": "src_a65753b6c6149126036f74e955c41edee344d5f4bae5162a9024330c2cdd385a",
+      "locator": "practical/P6β",
+      "competition": "iao",
+      "year": 2011,
+      "part": "P6β",
+      "paper_part": "P6β",
+      "problem_number": 6,
+      "problem_code": "P6β",
+      "title": "Velocity pattern across a planetary nebula",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2011_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_P_KO.pdf",
+      "sha256": "07932870b62e3e8c36b0e59b6ec743f6bb65a6442b2c8911ce986a21b208152f",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Plot Doppler velocity against declination, infer the systemic velocity from the two boundary values and the expansion speed from the central deviation, under the stated spherical-shell interpretation.",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "original_data_table_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "candidate_intended_object": "NGC 6543, consistent with the original Cat’s Eye image and declination",
+        "conditional_corrected_third_wavelength_angstrom": 6562.68,
+        "systemic_velocity_km_per_s_approx": 16.22,
+        "near_side_expansion_speed_relative_to_system_km_per_s_approx": 34.95
+      },
+      "manual_grading_note": "The saved paper calls the object NGC 5643 and prints the third wavelength as 6262.68 angstrom rather than the surrounding 6562–6563 values. Preserve those source strings and hold grading until the correction is approved. The conditional numerical reference does not silently rewrite the source.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_35289677b79513b04964845a44d7c16523d7998a0fdd011e0a6c48c4b501226d",
+      "source_id": "src_a65753b6c6149126036f74e955c41edee344d5f4bae5162a9024330c2cdd385a",
+      "locator": "practical/P7",
+      "competition": "iao",
+      "year": 2011,
+      "part": "P7",
+      "paper_part": "P7",
+      "problem_number": 7,
+      "problem_code": "P7",
+      "title": "Hot-Jupiter transit contact geometry",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2011_P_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_P_KO.pdf",
+      "sha256": "07932870b62e3e8c36b0e59b6ec743f6bb65a6442b2c8911ce986a21b208152f",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_P_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Estimate four transit contact phases and depth from the original phase curve. Combine duration, shape and circular orbital scale to infer inclination and stellar and planetary radii.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "manual_grading_note": "The plot is smooth and noisy at the contact scale and supplies no official numerical rubric. Resolve contact reading and model choices before automatic grading. The Korean prompt prints twelve Jupiter masses; the stated period and orbital radius are preserved independently, without silently changing that mass.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_330e495d607d54cdee990be9f234ac6af9293aeee2bf0a1a0ec3a4886451a276",
+      "source_id": "src_3904c5ecbb51a3155e5498a56908ee753f2bf221b05c19f6d2532b53dbd0f949",
+      "locator": "observation/O1",
+      "competition": "iao",
+      "year": 2011,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Jupiter pointing and moon positions",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2011_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "sha256": "33327a71d34123e07ac9631bbc712a5662ade571104e05e4fba4218bcff45c0f",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Center Jupiter and sketch the positions of its visible moons at the actual observation time.",
+      "official_shared_round_maximum_minutes": 20,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_limitation": "The instrument and actual sky timestamp are required.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_b947c4a8bdac6359fd08cbf12b245022fd52a9538c0e69790b15761ba0bd73c5",
+      "source_id": "src_3904c5ecbb51a3155e5498a56908ee753f2bf221b05c19f6d2532b53dbd0f949",
+      "locator": "observation/O2",
+      "competition": "iao",
+      "year": 2011,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 2,
+      "problem_code": "O2",
+      "title": "Markab hour angle and horizontal coordinates",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2011_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "sha256": "33327a71d34123e07ac9631bbc712a5662ade571104e05e4fba4218bcff45c0f",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Compute alpha Pegasi hour angle, altitude and azimuth for the current observing place and time.",
+      "official_shared_round_maximum_minutes": 20,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_limitation": "No fixed date, time or observer coordinate is provided on this observation sheet.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1d6783d1507c9925cdce43cca8649c63d33fe2b375f23a157924b529a73cfccd",
+      "source_id": "src_3904c5ecbb51a3155e5498a56908ee753f2bf221b05c19f6d2532b53dbd0f949",
+      "locator": "observation/O3",
+      "competition": "iao",
+      "year": 2011,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 3,
+      "problem_code": "O3",
+      "title": "Eight bright Cygnus stars and magnitude order",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2011_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "sha256": "33327a71d34123e07ac9631bbc712a5662ade571104e05e4fba4218bcff45c0f",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Sketch the eight brightest stars in Cygnus and number them by apparent brightness.",
+      "official_shared_round_maximum_minutes": 20,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_limitation": "The intended observation and variable-star brightness convention are unspecified.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_873185ed49a3daddb82fa883840d7184eef6e61f224e332c01040ccbeb96a2d6",
+      "source_id": "src_3904c5ecbb51a3155e5498a56908ee753f2bf221b05c19f6d2532b53dbd0f949",
+      "locator": "observation/O4",
+      "competition": "iao",
+      "year": 2011,
+      "part": "O",
+      "paper_part": "O",
+      "problem_number": 4,
+      "problem_code": "O4",
+      "title": "Field of view with a ten-millimeter eyepiece",
+      "language": "KO",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IAO_2011_O_KO.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "sha256": "33327a71d34123e07ac9631bbc712a5662ade571104e05e4fba4218bcff45c0f",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2011_O_KO.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "maximum_points": null,
+      "marking_scheme_status": "no_official_point_allocation_in_registered_paper",
+      "grading_note": "Measure or calculate the actual telescope field of view with the supplied ten-millimeter eyepiece.",
+      "official_shared_round_maximum_minutes": 20,
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_limitation": "Eyepiece focal length alone does not determine field; telescope focal length and apparent field or a drift calibration are needed.",
+      "result": "iao-2011-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

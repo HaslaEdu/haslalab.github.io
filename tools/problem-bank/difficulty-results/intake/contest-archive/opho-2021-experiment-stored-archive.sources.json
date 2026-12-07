@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_32bb9585e9d6f9ea37c68be47536099709e0e2c31c9049210367d7857c259df6",
+      "source_id": "src_801db3d02f4032fae68e3d48f29760ff19b33334ee103d347859d21696144cb5",
+      "locator": "experiment/E",
+      "competition": "opho",
+      "year": 2021,
+      "part": "E",
+      "paper_part": "E",
+      "title": "Slit Interference",
+      "filename": "OPhO_2021_E.pdf",
+      "origin": "releases/download/pdf-opho/OPhO_2021_E.pdf",
+      "sha256": "1eea007c1c3cba141d78e05fa3224bcf69fb3f037e63f13cbeabfbb0455df5bd",
+      "pages": 6,
+      "page_range": [
+        2,
+        6
+      ],
+      "language": "EN",
+      "problem_number": 1,
+      "catalogue_number": "E",
+      "source_url": "https://opho.physoly.org/archives/2021-invitational-experimental.pdf",
+      "original_notebook": "https://colab.research.google.com/drive/1Byw5KcvgsUqC8mKMbiG6hn-niHr33nTA?usp=sharing",
+      "supplemental_solution": "releases/download/pdf-opho/OPhO_2021_S_E.pdf",
+      "supplemental_solution_sha256": "ef9d8e91e5bfb361174395313f8b302f2730e245ae87a378a24d37889b2cbf47",
+      "supplemental_solution_status": "archived_worked_solution_in_issuer_layout",
+      "supplemental_solution_page_range": [
+        2,
+        7
+      ],
+      "official_solution_status": "live_issuer_solution_unlocated",
+      "maximum_points": 50,
+      "official_section_maximum_points": [
+        1,
+        4,
+        3,
+        5,
+        8,
+        4,
+        4,
+        11,
+        7,
+        3
+      ],
+      "official_results_mean_points": 22.9,
+      "official_results_sample_teams": 37,
+      "official_results_url": "https://opho.physoly.org/results/2021-invitational",
+      "grading_status": "statement_subpart_maxima_with_simulation_and_inverse_problem",
+      "grading_note": "The 50 official points cover basic interference, Fourier-optical aperture design and inverse reconstruction. Forward simulation needs settings and plots. Reconstruction uses distinction between the intensity and amplitude traces and accounts for reflection or phase ambiguities.",
+      "simulator": "sim/opho2021_E_web.html",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "opho-2021-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

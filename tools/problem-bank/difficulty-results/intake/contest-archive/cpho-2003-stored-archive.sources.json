@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_af46ec9984d2d61c558224a6553a1e9bdd18634dbcdcf6c2e5900ba1f8bab1bd",
+      "source_id": "src_659e82263d57a94795db55381907d7a90c16e8654070930da047d783a90a89fc",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2003,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Loss of mutual contact for four spheres supporting a fifth in a bowl",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2003_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2003_T_ZH.pdf",
+      "pages": 10,
+      "sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2003_TS.pdf",
+      "official_solution_sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "test_loss_of_compressive_contact_and_stack_geometry",
+      "grading_note": "Apply the symmetry of the square of lower centers. The constrained solution becomes inadmissible when it would require tensile contact. Check that the upper sphere can be supported before using that criterion.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_numerical_marks_in_archived_paper_or_reference",
+      "result": "cpho-2003-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_a8f5c918fd8c2d8dea4a800601976796eca441e43d166c8df0765e72f61cc3f0",
+      "source_id": "src_659e82263d57a94795db55381907d7a90c16e8654070930da047d783a90a89fc",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2003,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Energy increment for an elliptical-to-hyperbolic orbit transfer",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2003_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2003_T_ZH.pdf",
+      "pages": 10,
+      "sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2003_TS.pdf",
+      "official_solution_sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "compare_specific_energies_at_the_common_apsis",
+      "grading_note": "The probe inherits the satellite velocity before the impulse. The eccentric geometry determines the common radius and the new hyperbolic semimajor-axis magnitude. A signed semimajor-axis energy derivation is equivalent to the reference.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_numerical_marks_in_archived_paper_or_reference",
+      "result": "cpho-2003-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_ba583eafa1f6bf46f65ec5682fa8b685c21ae68b3d10c1dd2c981fe3b54cfee6",
+      "source_id": "src_659e82263d57a94795db55381907d7a90c16e8654070930da047d783a90a89fc",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2003,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Homopolar wheel with an RL load and coupled decay graphs",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2003_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2003_T_ZH.pdf",
+      "pages": 10,
+      "sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2003_TS.pdf",
+      "official_solution_sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "official_solution_review": "The original wheel schematic and reference matches were inspected. The twelve candidate curves referenced by the paper are absent.",
+      "grading_status": "hold_graph_matching_without_the_twelve_curve_appendix",
+      "grading_note": "The paper says a wrong match makes the graph-matching part score zero and a correct subset can earn partial credit. The archive has the answer boxes and supplied matching, but omits the curve appendix and exact partial marks.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_numerical_marks_in_archived_paper_or_reference",
+      "result": "cpho-2003-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_fb227e2e39e5d351ae2503387b076a57cb58b10479972a7f833e9cae6e5dd4ad",
+      "source_id": "src_659e82263d57a94795db55381907d7a90c16e8654070930da047d783a90a89fc",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2003,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Earliest meeting of two charges in adjacent magnetic fields",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2003_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2003_T_ZH.pdf",
+      "pages": 10,
+      "sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "page_range": [
+        1,
+        2
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2003_TS.pdf",
+      "official_solution_sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "compare_earliest_positive_delay_over_crossing_branches",
+      "grading_note": "Trace the alternating semicircles with the correct radii and unequal time intervals. At every relevant crossing evaluate the signed time difference, including the translation back from the auxiliary coordinates.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_numerical_marks_in_archived_paper_or_reference",
+      "result": "cpho-2003-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_051be08259f982647b0a7135df45bbbe9c86984ecdc83c10181e40d9513f6376",
+      "source_id": "src_659e82263d57a94795db55381907d7a90c16e8654070930da047d783a90a89fc",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2003,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Pinhole correction of myopia with geometric and diffraction blur",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2003_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2003_T_ZH.pdf",
+      "pages": 10,
+      "sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "page_range": [
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2003_TS.pdf",
+      "official_solution_sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "distinguish_diffraction_radius_from_blur_diameter",
+      "grading_note": "The near-point conjugate sets defocus at the retina for parallel rays. The Airy relation gives an angle for the radius, while the geometric target is a diameter. The worked reference adopts the crossover of the two blur scales.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_numerical_marks_in_archived_paper_or_reference",
+      "result": "cpho-2003-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_25d1ed0f217f41d9191615eaaa704566d5de673c3d057d8dd33276e32e71c815",
+      "source_id": "src_659e82263d57a94795db55381907d7a90c16e8654070930da047d783a90a89fc",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2003,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Relativistic geomagnetic orbit and invariant mass after capture",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2003_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2003_T_ZH.pdf",
+      "pages": 10,
+      "sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "page_range": [
+        2,
+        3
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2003_TS.pdf",
+      "official_solution_sha256": "52f8a891d6129becf4d21ccb60f46997cedf9aa50123ffd147294cedcb121b63",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "accept_energy_momentum_invariant_for_capture",
+      "grading_note": "Magnetic curvature gives momentum even at relativistic speed. Obtain the composite rest mass from total energy and momentum after absorbing the stationary neutral particle.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_numerical_marks_in_archived_paper_or_reference",
+      "result": "cpho-2003-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

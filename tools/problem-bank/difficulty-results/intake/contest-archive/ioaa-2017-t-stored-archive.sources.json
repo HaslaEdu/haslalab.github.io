@@ -1,0 +1,889 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_719afe92f8e8d9049220d0aa39ba655314ffa9b273e42ea5c3f63a8b3b13b7b4",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "The Large Magellanic Cloud in Phuket",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use local sidereal time equal to right ascension at upper culmination, convert the local clock to UT and carry the longitude and yearly sidereal offsets separately.",
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_43db23691ebefc249f7bc12e18e69c3bc39f583e8499a6a2c24a85bc0ba2433b",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Earth's Transit Zone",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        2,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The full transit band subtracts Earth radius while the grazing-inclusive band adds it. The geometry and official tolerance permit the stated small-angle alternatives.",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "condition": "Use the corresponding arctangent or small-angle limit consistently.",
+          "pdf_page": 2
+        },
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "condition": "Use the corresponding arctangent or small-angle limit consistently.",
+          "pdf_page": 3
+        }
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_b94ace002a565daef996e9ce8a6675bd0c52060d67e60aa8d7d28cd143f2e030",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "The Milky Way’s Distant Outer Arm",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_dynamics",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        7,
+        3
+      ],
+      "official_section_scores": {
+        "a": 7,
+        "b": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        4,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the sign of the measured CO velocity and the flat rotation curve to recover the galactocentric radius. The original arm sketch identifies the far-side line-of-sight root.",
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5cf207e4ea1db952b2abe1349ed69def5b8795c0dd750acde37f53abcd27dfe9",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "21-cm HI galaxy survey",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        6,
+        7
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Calculate the bandpass and flux limits independently before taking their smaller redshift. The official last point requires both constraints and allows a consistent more precise cosmological treatment.",
+      "official_partial_credit_policies": [
+        {
+          "section": "estimate",
+          "kind": "component_credit",
+          "points": 1,
+          "condition": "Award the final comparison point only when both the sensitivity and bandpass redshift limitations are evaluated.",
+          "pdf_page": 7
+        }
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_f1d88cd48f71fb81eaa9fd6a0e1f0c259a91c5e38581d6406eaa05a9fa9ac332",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "A Synchronous Satellite",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_section_scores": {
+        "estimate": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        8,
+        8
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "For the maximum altitude align the longitude of the subsatellite point with the observer at the orbit’s northern latitude extremum. The geocentric angle is not the observed zenith angle.",
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_be4f88bfb485fa559f837bd2ccd9ad391b3c5d44d2785d5eeccc63fde1b54c51",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Supernova 1987A",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        10
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        9,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "A linear change in magnitude represents an exponential flux decline. The aperture ratio and transmission set a new magnitude threshold and hence a new calendar date.",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "full_credit_range",
+          "lower": 11,
+          "upper": 13,
+          "unit": "September 1989 day",
+          "pdf_page": 10
+        }
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2cac9d3ec4e5ea0aae2a5a89db97cdc037580c166ab8069478b2d2958f670066",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Life on Other Planets",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        6,
+        8
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 6,
+        "c": 8
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        11,
+        13
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        11,
+        13
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use stellar energy and luminosity scaling for lifetime, interpolate the subclass in log mass, and apply the equal-irradiance orbit to the radial-velocity detection threshold.",
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2ee9729b1209043c858d4f58bc00008c5ba04ceed70409e54644f03dda2303ed",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "The Star of Bethlehem",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        2,
+        8,
+        4
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 2,
+        "c": 8,
+        "d": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        14,
+        15
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        14,
+        15
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Obtain the heliocentric conjunction period and angular step before extrapolating to a BCE event. Correctly interpret solar elongation and the opposition geometry of the middle conjunction.",
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6a77172f13feedb4cdec82b959850e6dc876920eea4bce861c6febbe18387c6a",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Galactic Outflow",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_dynamics",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        7,
+        8
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 20,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        9,
+        6
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 9,
+        "c": 6
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        16,
+        19
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        16,
+        19
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The rubric uses the Hubble estimate of systemic velocity, a spherical interior mass for escape and line-of-sight outflow speed. The observed shift does not directly fix total space speed.",
+      "printed_marking_scheme_question_code": "T2",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "c"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "full_credit_range",
+          "lower": 1050,
+          "upper": 1060,
+          "unit": "km/s",
+          "pdf_page": 17
+        },
+        {
+          "section": "b",
+          "kind": "full_credit_range",
+          "lower": 1487,
+          "upper": 1497,
+          "unit": "km/s",
+          "pdf_page": 18
+        },
+        {
+          "section": "c",
+          "kind": "full_credit_range",
+          "lower": -900,
+          "upper": -300,
+          "unit": "km/s",
+          "condition": "Signed line-of-sight velocity from the plot-reading component.",
+          "pdf_page": 19
+        }
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_95759c0b2fafc029c835d6039e5e0a2e392492be374c3d9297d6045c8428190c",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "GOTO",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_detectors",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 25,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6,
+        8,
+        6,
+        5
+      ],
+      "official_section_scores": {
+        "a": 6,
+        "b": 8,
+        "c": 6,
+        "d": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        20,
+        23
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        20,
+        23
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Use plate scale and seeing to estimate noise per source, then count only complete pointings. The paper’s a and d caps are six and five, while the printed solution assigns five and six.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "d"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Paper grants 6 points while the worked rubric specifies 5.",
+          "pdf_page": 20
+        },
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Paper grants 5 points while the worked rubric specifies 6.",
+          "pdf_page": 23
+        },
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "condition": "The worked deduction framework accepts both 6588 and 6589 pixels.",
+          "pdf_page": 23
+        }
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_61450560cdc4892ef9617b2a62b29b9ad34fba3202d6e31effea141aa9f32252",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": "Mass of the Local Group",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_dynamics",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        10,
+        11
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 50,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        10,
+        5,
+        10,
+        10,
+        10
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 10,
+        "c": 5,
+        "d": 10,
+        "e": 10,
+        "f": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        24,
+        30
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        24,
+        30
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Reduce the radial two-body energy to a relative coordinate. Combining the turnaround parametrization with signed present-day speed selects the returning branch before recovering total mass.",
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9b374a076c75d614852df51c436c8b48c1e9c295a80ed854761d47d7214081fb",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "Shipwreck",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        11,
+        11
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 40,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10,
+        10,
+        5,
+        15
+      ],
+      "official_section_scores": {
+        "a": 10,
+        "b": 10,
+        "c": 5,
+        "d": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        31,
+        34
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        31,
+        34
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Apply the specified astronomical-azimuth convention, convert clock time across the UT date boundary, and use both the horizon observation and the sidereal calculation for the geographic solution.",
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "accepted_alternative",
+          "condition": "Accept another consistent correct Greenwich sidereal-time calculation.",
+          "pdf_page": 32
+        }
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_22e06e4b8af2b3bab906b130cde29f6d92e6ce5b1b895d6305eb4bd2fa759bcb",
+      "source_id": "src_d01e33c3a5b1f9dc32addb85e3711352b6adf89e63aeb77eb95a8352d10c4d37",
+      "locator": "theory/13",
+      "competition": "ioaa",
+      "year": 2017,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 13,
+      "problem_code": "T13",
+      "title": "Exomoon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2017_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2017_T_EN.pdf",
+      "sha256": "08e0624df12a9ec36321de43bb100f22a1e7f968ddd7a78131a6702717bb7c72",
+      "pages": 14,
+      "page_range": [
+        12,
+        14
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_problem_2017_IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 60,
+      "paper_maximum_points": 300,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10,
+        13,
+        6,
+        7,
+        7,
+        11,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "a": 10,
+        "b": 13,
+        "c": 6,
+        "d": 7,
+        "e": 7,
+        "f": 11,
+        "g": 3,
+        "h": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_solution_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_solution_page_range": [
+        35,
+        41
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2017_TS.pdf",
+      "official_marking_scheme_sha256": "9d4466b2c5a613432678f3e40e7800ed08da2ad4b3fa381b643d411752e15086",
+      "official_marking_scheme_page_range": [
+        35,
+        41
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/11th%20IOAA%202017/Theory_solution_2017_IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The timing and duration variations have different orbital-phase dependence. The official stability test uses only Roche and Hill boundaries; being inside the Hill sphere alone does not prove prograde long-term stability.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "h"
+      ],
+      "result": "ioaa-2017-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

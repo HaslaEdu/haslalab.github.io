@@ -1,0 +1,3482 @@
+{
+  "competition": "eotvos",
+  "questions": [
+    {
+      "id": "eotvos-2026-T~1",
+      "competition": "eotvos",
+      "year": 2026,
+      "part": "T",
+      "number": 1,
+      "title": "온도 차가 있는 유리관 속 수증기 응결",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2026_T_HU.pdf",
+      "problem_sha256": "b173f5669cbaae5a2ae5dd7d9d15967a13017c49e734c871d363d14e64679732",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2026.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_open_humidity_from_closed_water_inventory",
+      "grading_note": "For the open tube compare the ambient partial pressure with the local saturation pressure across the wall temperature gradient. Sealing the ends changes the available vapour and the cold-end boundary condition; identify the resulting tendency to redistribute condensate.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "organizer_report_scheduled_for_komal_january_2027",
+      "publication_notice": "https://eik.bme.hu/~vanko/fizika/eotvos.htm"
+    },
+    {
+      "id": "eotvos-2026-T~2",
+      "competition": "eotvos",
+      "year": 2026,
+      "part": "T",
+      "number": 2,
+      "title": "금속판으로 만든 정사면체",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2026_T_HU.pdf",
+      "problem_sha256": "b173f5669cbaae5a2ae5dd7d9d15967a13017c49e734c871d363d14e64679732",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2026.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_surface_current_density_from_net_magnetic_force",
+      "grading_note": "Apply the thin-sheet current law and symmetries of the regular tetrahedron for face-centre current densities. The uniform-field net force can be reduced to the current injection and withdrawal geometry without computing the full current distribution.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "organizer_report_scheduled_for_komal_january_2027",
+      "publication_notice": "https://eik.bme.hu/~vanko/fizika/eotvos.htm"
+    },
+    {
+      "id": "eotvos-2026-T~3",
+      "competition": "eotvos",
+      "year": 2026,
+      "part": "T",
+      "number": 3,
+      "title": "물이 채워지는 회전 원통 놀이 기구",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2026_T_HU.pdf",
+      "problem_sha256": "b173f5669cbaae5a2ae5dd7d9d15967a13017c49e734c871d363d14e64679732",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2026.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "select_upper_threshold_for_a_filling_cylinder",
+      "grading_note": "The water free surface stays horizontal under a small tilt, so the water centroid shifts relative to the vessel. The linear torque has two zero crossings, at 8 and 36 cm with the given dimensions. Filling a stable vessel reaches the upper threshold.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "organizer_report_scheduled_for_komal_january_2027",
+      "publication_notice": "https://eik.bme.hu/~vanko/fizika/eotvos.htm"
+    },
+    {
+      "id": "eotvos-2025-T~1",
+      "competition": "eotvos",
+      "year": 2025,
+      "part": "T",
+      "number": 1,
+      "title": "뜨거운 물속에서 꺼낸 유리컵",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2025_T_HU.pdf",
+      "problem_sha256": "aae7286058bb7797763eb12760f9bdad75020acc483f53a6c9ff11db8f13cb03",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2025.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "include_early_venting_and_partial_pressures",
+      "grading_note": "The official model allows initial overpressure to vent slightly. During cooling, dry-air partial pressure follows fixed volume while saturated vapour pressure changes separately. The key allows a near-atmospheric initial total pressure for a leaky rim.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://www.komal.hu/oldal?lap=EotvosVerseny2025beszamolo",
+      "solution_status": "organizer_report_read_on_komal"
+    },
+    {
+      "id": "eotvos-2025-T~2",
+      "competition": "eotvos",
+      "year": 2025,
+      "part": "T",
+      "number": 2,
+      "title": "비탈면에 착륙한 다리 넷의 탐사선",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2025_T_HU.pdf",
+      "problem_sha256": "aae7286058bb7797763eb12760f9bdad75020acc483f53a6c9ff11db8f13cb03",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2025.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "correct_two_leg_title_and_apply_friction_thresholds",
+      "grading_note": "The Hungarian original and Korean problem body describe two legs. The catalogue title says four. Compare normal reactions and both static-friction thresholds, including cases with no initial static equilibrium and the equal-threshold case.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://www.komal.hu/oldal?lap=EotvosVerseny2025beszamolo",
+      "solution_status": "organizer_report_read_on_komal",
+      "source_confirmed_korean_title": "비탈면에 착륙한 두 다리 탐사선"
+    },
+    {
+      "id": "eotvos-2025-T~3",
+      "competition": "eotvos",
+      "year": 2025,
+      "part": "T",
+      "number": 3,
+      "title": "자기장 속의 두 점전하",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2025_T_HU.pdf",
+      "problem_sha256": "aae7286058bb7797763eb12760f9bdad75020acc483f53a6c9ff11db8f13cb03",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2025.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_asymptotic_threshold_approach",
+      "grading_note": "Mirror symmetry gives equal transverse velocities, and integrating the magnetic equation yields a relation to inward displacement. The official turning-point condition has a double root at threshold, so the limiting distance is approached asymptotically.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://www.komal.hu/oldal?lap=EotvosVerseny2025beszamolo",
+      "solution_status": "organizer_report_read_on_komal"
+    },
+    {
+      "id": "eotvos-2024-T~1",
+      "competition": "eotvos",
+      "year": 2024,
+      "part": "T",
+      "number": 1,
+      "title": "풍선과 물 마노미터",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_T_HU.pdf",
+      "problem_sha256": "c377daa94f2af47f0323e5b8f411e01d5bf99d6c0ccd0544f9eeab967dd1eab3",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2024.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "differentiate_balloon_energy_and_use_manometer_limit",
+      "grading_note": "The pressure is the elastic energy derivative with respect to volume. The two surfaces each move 5 cm, giving 10 cm of water head. The pressure curve crosses the manometer limit before reaching its own maximum; the water is expelled and the balloon deflates in the official model.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_TS.pdf",
+      "solution_sha256": "5fac5d59a93ad70539eda3759ba6b7eecb1e63547057176b78d851c6af97fa64",
+      "solution_pages": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2024_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_T_EN.pdf",
+      "english_variant_sha256": "99598bd187b97a67d637c089db2278ad9b3c0741b1262b279a896d641d6da7bc",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2024/problems_en.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2024-T~2",
+      "competition": "eotvos",
+      "year": 2024,
+      "part": "T",
+      "number": 2,
+      "title": "자기장 속에서 회전하는 알루미늄 관",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_T_HU.pdf",
+      "problem_sha256": "c377daa94f2af47f0323e5b8f411e01d5bf99d6c0ccd0544f9eeab967dd1eab3",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2024.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "close_axial_current_loops_and_derive_exponential_braking",
+      "grading_note": "Unwrap the tube and use the motional electric field around the circumference. The long axial current branches turn near the ends, and the leading drag torque scales with angular speed. Keep translation separate from rotation in the uniform field.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_TS.pdf",
+      "solution_sha256": "5fac5d59a93ad70539eda3759ba6b7eecb1e63547057176b78d851c6af97fa64",
+      "solution_pages": [
+        4,
+        7
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2024_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_T_EN.pdf",
+      "english_variant_sha256": "99598bd187b97a67d637c089db2278ad9b3c0741b1262b279a896d641d6da7bc",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2024/problems_en.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2024-T~3",
+      "competition": "eotvos",
+      "year": 2024,
+      "part": "T",
+      "number": 3,
+      "title": "경통 속 볼록 렌즈 네 개",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_T_HU.pdf",
+      "problem_sha256": "c377daa94f2af47f0323e5b8f411e01d5bf99d6c0ccd0544f9eeab967dd1eab3",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2024.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "require_the_same_ray_transfer_as_free_space",
+      "grading_note": "The outgoing ray angle and lateral position must match free propagation between the endpoints of the device. Use the order of lenses in the original diagram, and distinguish the hidden no-ray region from a mere magnification effect.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_TS.pdf",
+      "solution_sha256": "5fac5d59a93ad70539eda3759ba6b7eecb1e63547057176b78d851c6af97fa64",
+      "solution_pages": [
+        7,
+        13
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2024_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2024_T_EN.pdf",
+      "english_variant_sha256": "99598bd187b97a67d637c089db2278ad9b3c0741b1262b279a896d641d6da7bc",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2024/problems_en.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2023-T~1",
+      "competition": "eotvos",
+      "year": 2023,
+      "part": "T",
+      "number": 1,
+      "title": "금성의 모양과 겉보기 크기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2023_T_HU.pdf",
+      "problem_sha256": "fba9e093e6ec00ba0e20d81293810834f97316a3c192e23a966cbf2f1e356970",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2023.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_increasing_elongation_to_select_the_orbit_branch",
+      "grading_note": "The equal elongation has two Venus geometries. The next-day trend selects the earlier branch. Use the relative phase and observer distance, then the synodic period to predict the next matching elongation under the circular planar model.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2023_TS.pdf",
+      "solution_sha256": "6b723478c71a96930b376ffe8a2989410848e572d7e4248a84aefdc786d117e8",
+      "solution_pages": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2023_S.pdf"
+    },
+    {
+      "id": "eotvos-2023-T~2",
+      "competition": "eotvos",
+      "year": 2023,
+      "part": "T",
+      "number": 2,
+      "title": "자기장 속에서 진동하는 금속 막대",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2023_T_HU.pdf",
+      "problem_sha256": "fba9e093e6ec00ba0e20d81293810834f97316a3c192e23a966cbf2f1e356970",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2023.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "include_motional_emf_as_electromagnetic_damping",
+      "grading_note": "The rod’s motion produces a back electromotive force even with air drag neglected. Combine its resistive circuit with the small-angle mechanics, then evaluate the steady forced oscillation with the specified frequency.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2023_TS.pdf",
+      "solution_sha256": "6b723478c71a96930b376ffe8a2989410848e572d7e4248a84aefdc786d117e8",
+      "solution_pages": [
+        6,
+        8
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2023_S.pdf"
+    },
+    {
+      "id": "eotvos-2023-T~3",
+      "competition": "eotvos",
+      "year": 2023,
+      "part": "T",
+      "number": 3,
+      "title": "구멍이 뚫린 판의 회절 무늬",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2023_T_HU.pdf",
+      "problem_sha256": "fba9e093e6ec00ba0e20d81293810834f97316a3c192e23a966cbf2f1e356970",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2023.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "apply_issuer_wavelength_correction_before_scoring",
+      "grading_note": "The organizer corrects the printed wavelength from much larger than the lattice spacing to smaller. Use the corrected geometry, subtract the removed sublattice coherently, and square the summed amplitudes to obtain intensity.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2023_TS.pdf",
+      "solution_sha256": "6b723478c71a96930b376ffe8a2989410848e572d7e4248a84aefdc786d117e8",
+      "solution_pages": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2023_S.pdf"
+    },
+    {
+      "id": "eotvos-2022-T~1",
+      "competition": "eotvos",
+      "year": 2022,
+      "part": "T",
+      "number": 1,
+      "title": "원통 위에 놓인 사슬",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2022_T_HU.pdf",
+      "problem_sha256": "b120af520af308c7ffcb96a95257998ee4605286c2692c5b48dc0221a11d10c4",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2022.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "separate_global_tangential_acceleration_from_local_tension",
+      "grading_note": "The drawing shows the chain covering a quarter-circle. Radial contact forces produce no torque about the cylinder centre. At release, integrate the local difference between the chain acceleration and gravity’s tangential component, with zero tension at both ends.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2022_TS.pdf",
+      "solution_sha256": "b9d41db7ce1f30986031b7279133ec787531da5b5bcf3536d30720aad77a3f5f",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2022_S.pdf"
+    },
+    {
+      "id": "eotvos-2022-T~2",
+      "competition": "eotvos",
+      "year": 2022,
+      "part": "T",
+      "number": 2,
+      "title": "금속 그물로 나뉜 기체 용기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2022_T_HU.pdf",
+      "problem_sha256": "b120af520af308c7ffcb96a95257998ee4605286c2692c5b48dc0221a11d10c4",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2022.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "balance_flux_and_keep_voltage_polarity",
+      "grading_note": "Equal particle numbers imply unequal number densities. The larger compartment must be at higher potential for positive ions. A Boltzmann-density argument or a flux calculation weighted by normal speed gives the same voltage magnitude.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2022_TS.pdf",
+      "solution_sha256": "b9d41db7ce1f30986031b7279133ec787531da5b5bcf3536d30720aad77a3f5f",
+      "solution_pages": [
+        4,
+        10
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2022_S.pdf"
+    },
+    {
+      "id": "eotvos-2022-T~3",
+      "competition": "eotvos",
+      "year": 2022,
+      "part": "T",
+      "number": 3,
+      "title": "바퀴살로 연결된 두 도선 고리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2022_T_HU.pdf",
+      "problem_sha256": "b120af520af308c7ffcb96a95257998ee4605286c2692c5b48dc0221a11d10c4",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2022.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_signed_circular_contributions_and_voltage_telescoping",
+      "grading_note": "Radial leads contribute no field at the centre. On either circle the Biot–Savart contributions are proportional to signed potential drops along the arcs. These telescope to zero around each complete circle, even though some arcs carry current.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2022_TS.pdf",
+      "solution_sha256": "b9d41db7ce1f30986031b7279133ec787531da5b5bcf3536d30720aad77a3f5f",
+      "solution_pages": [
+        10,
+        12
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2022_S.pdf"
+    },
+    {
+      "id": "eotvos-2021-T~1",
+      "competition": "eotvos",
+      "year": 2021,
+      "part": "T",
+      "number": 1,
+      "title": "피스톤으로 압축하는 헬륨과 산소",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2021_T_HU.pdf",
+      "problem_sha256": "68150ff0e87bd195eeea5df9e1363d6ffc717bb294be1e10f9dadb77bb6a276e",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2021.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "enforce_common_temperature_and_total_entropy",
+      "grading_note": "The gases share a temperature during quasistatic compression. Only helium changes volume, but both gases contribute to internal energy or total entropy. The key includes reversible energy and entropy derivations.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2021_TS.pdf",
+      "solution_sha256": "860d991113d53e0ad8dde6e83efbbabca1d29143794e40e20cdefa739a7eb4f2",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2021_S.pdf"
+    },
+    {
+      "id": "eotvos-2021-T~2",
+      "competition": "eotvos",
+      "year": 2021,
+      "part": "T",
+      "number": 2,
+      "title": "솔레노이드 안의 초전도 고리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2021_T_HU.pdf",
+      "problem_sha256": "68150ff0e87bd195eeea5df9e1363d6ffc717bb294be1e10f9dadb77bb6a276e",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2021.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "eliminate_superconducting_loop_current_at_fixed_flux",
+      "grading_note": "A change in primary current induces a current in the ring to maintain flux linkage. Mutual induction reduces effective primary inductance by the square of mutual inductance divided by self-inductance of the ring.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2021_TS.pdf",
+      "solution_sha256": "860d991113d53e0ad8dde6e83efbbabca1d29143794e40e20cdefa739a7eb4f2",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2021_S.pdf"
+    },
+    {
+      "id": "eotvos-2021-T~3",
+      "competition": "eotvos",
+      "year": 2021,
+      "part": "T",
+      "number": 3,
+      "title": "물속에 눌러 넣은 플라스틱 공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2021_T_HU.pdf",
+      "problem_sha256": "68150ff0e87bd195eeea5df9e1363d6ffc717bb294be1e10f9dadb77bb6a276e",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2021.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "combine_wrinkling_pressure_and_equilibrium_geometry",
+      "grading_note": "The nearly inextensible skin can wrinkle into approximately flat faces while retaining spherical sections. Use the platen contact, hydrostatic pressure on the lower face and volume constraints. The key accepts a less precise numerical solution of the dimensions.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2021_TS.pdf",
+      "solution_sha256": "860d991113d53e0ad8dde6e83efbbabca1d29143794e40e20cdefa739a7eb4f2",
+      "solution_pages": [
+        5,
+        8
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2021_S.pdf"
+    },
+    {
+      "id": "eotvos-2020-T~1",
+      "competition": "eotvos",
+      "year": 2020,
+      "part": "T",
+      "number": 1,
+      "title": "액체 질소로 시료 냉각",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_T_HU.pdf",
+      "problem_sha256": "eb2e0311dd6ba7757a391701273f6d2556efd828911c72d8c3e1219fe8b16ca7",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2020.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "integrate_reversible_heat_extraction_with_variable_sample_temperature",
+      "grading_note": "Boiling nitrogen stays at fixed temperature until its latent heat is used. The sample temperature varies, so use reversible differential heat or the total entropy balance. The stated starting temperature is approximated by the nitrogen boiling point as in the key.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_TS.pdf",
+      "solution_sha256": "5bfd9a30b6b022e8b83f370af381e0fa802fd8687d3387c69b0495a6c10d3899",
+      "solution_pages": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/uploads/2021/03/fizszem-202102-tichy-vanko-vigh_12_02_47_1615201367.5205.pdf"
+    },
+    {
+      "id": "eotvos-2020-T~2",
+      "competition": "eotvos",
+      "year": 2020,
+      "part": "T",
+      "number": 2,
+      "title": "경사면 위 수레에 매달린 진자",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_T_HU.pdf",
+      "problem_sha256": "eb2e0311dd6ba7757a391701273f6d2556efd828911c72d8c3e1219fe8b16ca7",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2020.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "separate_centroid_motion_from_relative_pendulum_period",
+      "grading_note": "Use the along-slope acceleration of the total centre of mass. The pendulum angle and return time come from motion relative to the moving cart. Compute distance using the same relative configuration at the start and the first full return.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_TS.pdf",
+      "solution_sha256": "5bfd9a30b6b022e8b83f370af381e0fa802fd8687d3387c69b0495a6c10d3899",
+      "solution_pages": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/uploads/2021/03/fizszem-202102-tichy-vanko-vigh_12_02_47_1615201367.5205.pdf"
+    },
+    {
+      "id": "eotvos-2020-T~3",
+      "competition": "eotvos",
+      "year": 2020,
+      "part": "T",
+      "number": 3,
+      "title": "다이오드와 축전기 회로",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_T_HU.pdf",
+      "problem_sha256": "eb2e0311dd6ba7757a391701273f6d2556efd828911c72d8c3e1219fe8b16ca7",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2020.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_periodic_peak_from_high_frequency_average",
+      "grading_note": "The two diode states give different effective resistances in the diagram. Balance capacitor charge over a cycle. The official 1.2 V is the high-frequency approximation and the exact fixed cycle has a small ripple.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_TS.pdf",
+      "solution_sha256": "5bfd9a30b6b022e8b83f370af381e0fa802fd8687d3387c69b0495a6c10d3899",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/uploads/2021/03/fizszem-202102-tichy-vanko-vigh_12_02_47_1615201367.5205.pdf"
+    },
+    {
+      "id": "eotvos-2019-T~1",
+      "competition": "eotvos",
+      "year": 2019,
+      "part": "T",
+      "number": 1,
+      "title": "열전도하는 피스톤으로 나뉜 두 기체",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_T_HU.pdf",
+      "problem_sha256": "5e5899ae0f47d15abf8424b48f7a0fc1bcaea4bf0f2045dbc10324c01dbd8341",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2019.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "include_equal_pressure_and_piston_work",
+      "grading_note": "Under quasistatic mechanical equilibrium the pressures stay equal. Insulation and the monatomic equations of state fix their common value. The energy balances include moving-piston work, and the heat-transfer law then determines the exponential approach.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_TS.pdf",
+      "solution_sha256": "2bbda04a875ef5712d57433fb04e31e4855cfa434913ce36cd06d5a1608cf088",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2019_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_T_EN.pdf",
+      "english_variant_sha256": "288d345ed85b21588392cff464bd9c6d722d063095f9a66f02e281ce8d272b4f",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2019_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2019-T~2",
+      "competition": "eotvos",
+      "year": 2019,
+      "part": "T",
+      "number": 2,
+      "title": "정육면체 도선 틀 속 자기장 감소",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_T_HU.pdf",
+      "problem_sha256": "5e5899ae0f47d15abf8424b48f7a0fc1bcaea4bf0f2045dbc10324c01dbd8341",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2019.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_cartesian_drives_and_cubic_symmetry",
+      "grading_note": "Solve the inductive current pattern for one field component and superpose three such patterns. In the total Joule integral, symmetry cancels mixed terms. The final energy depends on field magnitude alone.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_TS.pdf",
+      "solution_sha256": "2bbda04a875ef5712d57433fb04e31e4855cfa434913ce36cd06d5a1608cf088",
+      "solution_pages": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2019_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_T_EN.pdf",
+      "english_variant_sha256": "288d345ed85b21588392cff464bd9c6d722d063095f9a66f02e281ce8d272b4f",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2019_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2019-T~3",
+      "competition": "eotvos",
+      "year": 2019,
+      "part": "T",
+      "number": 3,
+      "title": "팽팽한 줄 위의 파동과 반사",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_T_HU.pdf",
+      "problem_sha256": "5e5899ae0f47d15abf8424b48f7a0fc1bcaea4bf0f2045dbc10324c01dbd8341",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2019.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_reflected_amplitude_from_signed_coefficient",
+      "grading_note": "Use the rope’s transverse tension component to compute source power. The damping boundary can be impedance matched. Its two full-reflection limits have different phases even though their amplitude ratios coincide.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_TS.pdf",
+      "solution_sha256": "2bbda04a875ef5712d57433fb04e31e4855cfa434913ce36cd06d5a1608cf088",
+      "solution_pages": [
+        4,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2019_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2019_T_EN.pdf",
+      "english_variant_sha256": "288d345ed85b21588392cff464bd9c6d722d063095f9a66f02e281ce8d272b4f",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2019_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2018-T~1",
+      "competition": "eotvos",
+      "year": 2018,
+      "part": "T",
+      "number": 1,
+      "title": "회전하는 물통 속의 부피 1 cm³ 방울",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_T_HU.pdf",
+      "problem_sha256": "b5efb9551be5803ced22fd65f12a446dd4a6f057cdd667de4a7f0c0443b55ee7",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2018.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "justify_slender_bubble_model_and_fixed_volume",
+      "grading_note": "Centrifugal buoyancy places the gas near the rotation axis. Balance surface area against displaced-fluid centrifugal potential. The solution provides both an energy estimate and pressure-profile reasoning, then checks the small end correction.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_TS.pdf",
+      "solution_sha256": "437faf66b1ce0765e4fdef46368a31df826582e9dde25bc540d4b8c7d1b88648",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2018_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_T_EN.pdf",
+      "english_variant_sha256": "1cee5bd7d37605103c1bb94b3b708ce67cbcaaa75c0fce6ecf1d7c65a11bd181",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2018_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2018-T~2",
+      "competition": "eotvos",
+      "year": 2018,
+      "part": "T",
+      "number": 2,
+      "title": "단원자·이원자 기체 혼합물의 가열",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_T_HU.pdf",
+      "problem_sha256": "b5efb9551be5803ced22fd65f12a446dd4a6f057cdd667de4a7f0c0443b55ee7",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2018.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_original_temperature_rise_and_open_system_heat",
+      "grading_note": "The original temperature increases by 100 °C, to 120 °C. The report restates the increment as 120 °C but correctly uses 293 to 393 K in its calculation. The permeable gas retains constant partial pressure while exporting enthalpy; the sealed component retains its mole count.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_TS.pdf",
+      "solution_sha256": "437faf66b1ce0765e4fdef46368a31df826582e9dde25bc540d4b8c7d1b88648",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2018_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_T_EN.pdf",
+      "english_variant_sha256": "1cee5bd7d37605103c1bb94b3b708ce67cbcaaa75c0fce6ecf1d7c65a11bd181",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2018_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2018-T~3",
+      "competition": "eotvos",
+      "year": 2018,
+      "part": "T",
+      "number": 3,
+      "title": "솔레노이드 속 대전된 절연체 원기둥",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_T_HU.pdf",
+      "problem_sha256": "b5efb9551be5803ced22fd65f12a446dd4a6f057cdd667de4a7f0c0443b55ee7",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2018.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_contact_point_torque_and_nonuniform_induced_field",
+      "grading_note": "Split the circulating induced electric field about the solenoid axis into a uniform part at the cylinder centre and a relative circulation about that centre. The two torques about contact compete, with zero net torque at radius ratio 2/3.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_TS.pdf",
+      "solution_sha256": "437faf66b1ce0765e4fdef46368a31df826582e9dde25bc540d4b8c7d1b88648",
+      "solution_pages": [
+        3,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2018_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2018_T_EN.pdf",
+      "english_variant_sha256": "1cee5bd7d37605103c1bb94b3b708ce67cbcaaa75c0fce6ecf1d7c65a11bd181",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2018_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2017-T~1",
+      "competition": "eotvos",
+      "year": 2017,
+      "part": "T",
+      "number": 1,
+      "title": "낚싯줄로 끌어당기는 탁자 위의 동전",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2017_T_HU.pdf",
+      "problem_sha256": "054f9f0da49d9755fa36439e677bdf722ef565c153dba98fdee35ca894d48b0b",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2017.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_hyperbolic_path_and_estimate_arc_length",
+      "grading_note": "Equal rope tension means equal shortening rates of the two string segments. Their length difference remains fixed, giving the exit location. The work equals kinetic-friction magnitude times the hyperbolic arc length; the key accepts bounds and a numerical estimate.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2017_TS.pdf",
+      "solution_sha256": "1d3304398e0c698e0c3fab2a00eade193b0f19ae646dcd1983c98cae360ef0dc",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2017_S.pdf"
+    },
+    {
+      "id": "eotvos-2017-T~2",
+      "competition": "eotvos",
+      "year": 2017,
+      "part": "T",
+      "number": 2,
+      "title": "동심 구형 축전기와 움직이는 점전하",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2017_T_HU.pdf",
+      "problem_sha256": "054f9f0da49d9755fa36439e677bdf722ef565c153dba98fdee35ca894d48b0b",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2017.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "differentiate_induced_charge_via_reciprocity",
+      "grading_note": "The off-centre point charge breaks local spherical symmetry, but reciprocity or spherical averaging gives total induced charge on each shell. Differentiate the total inner-shell charge along the prescribed radial path.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2017_TS.pdf",
+      "solution_sha256": "1d3304398e0c698e0c3fab2a00eade193b0f19ae646dcd1983c98cae360ef0dc",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2017_S.pdf"
+    },
+    {
+      "id": "eotvos-2017-T~3",
+      "competition": "eotvos",
+      "year": 2017,
+      "part": "T",
+      "number": 3,
+      "title": "끓는 물에서 꺼낸 유리구의 평형 온도",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2017_T_HU.pdf",
+      "problem_sha256": "054f9f0da49d9755fa36439e677bdf722ef565c153dba98fdee35ca894d48b0b",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2017.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "estimate_transient_diffusion_then_conserve_mean_internal_energy",
+      "grading_note": "Thermal diffusion penetrates only part of the radius during 30 seconds. Estimate the resulting volume-averaged temperature before insulation. The key gives two approximations and cautions against treating the second digit as precise.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2017_TS.pdf",
+      "solution_sha256": "1d3304398e0c698e0c3fab2a00eade193b0f19ae646dcd1983c98cae360ef0dc",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2017_S.pdf"
+    },
+    {
+      "id": "eotvos-2016-T~1",
+      "competition": "eotvos",
+      "year": 2016,
+      "part": "T",
+      "number": 1,
+      "title": "원운동하는 제도판 위의 동전",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_T_HU.pdf",
+      "problem_sha256": "c47e2e6b4430e50d6160843f3b463f88b84b3572fecbc776a425d0eddef52e7f",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2016.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "separate_two_stationary_circular_paths",
+      "grading_note": "Kinetic friction points against board-relative slip, so the steady inertial circle has radius μg/ω² with a phase lag. The two velocity vectors are related by a right triangle, which also gives the different radius of the mark on the board.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "solution_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf"
+    },
+    {
+      "id": "eotvos-2016-T~2",
+      "competition": "eotvos",
+      "year": 2016,
+      "part": "T",
+      "number": 2,
+      "title": "사진으로 렌즈 지름 어림하기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_T_HU.pdf",
+      "problem_sha256": "c47e2e6b4430e50d6160843f3b463f88b84b3572fecbc776a425d0eddef52e7f",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2016.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "calibrate_dot_spacings_and_subtract_finite_dot_size",
+      "grading_note": "The original photographs supply the dot spacing ratio, the unblurred diameter fraction and the broadened diameter. Use similar triangles at the fixed sensor plane, subtract finite image size and apply the defocus cone. The key estimates 5.8 cm and 3.5 mm.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "solution_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf"
+    },
+    {
+      "id": "eotvos-2016-T~3",
+      "competition": "eotvos",
+      "year": 2016,
+      "part": "T",
+      "number": 3,
+      "title": "금속 원판에서 측정되는 전압",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_T_HU.pdf",
+      "problem_sha256": "c47e2e6b4430e50d6160843f3b463f88b84b3572fecbc776a425d0eddef52e7f",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2016.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "enforce_insulated_rim_with_tangential_current_lines",
+      "grading_note": "The diagram places the terminals on opposite rim points and C and D a radius apart on their diameter. Superpose radial source and sink currents in a plane at twice the actual current, prove the circular rim is a streamline, and integrate the two logarithmic drops.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "solution_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf"
+    },
+    {
+      "id": "eotvos-2015-T~1",
+      "competition": "eotvos",
+      "year": 2015,
+      "part": "T",
+      "number": 1,
+      "title": "진동하는 빗면 위의 나무토막",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_T_HU.pdf",
+      "problem_sha256": "aadd28f772ff20cdbf7471d4edca9407d8d93ea0ee83a366c71676963190a592",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_periodic_friction_duty_cycle_at_nonzero_drift",
+      "grading_note": "The rapidly driven plank slips immediately. Divide a drive period at the two relative-velocity sign changes and impose zero net velocity change in the steady cycle. Check that sticking is precluded and estimate a descent time of 18.8 s.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "solution_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf"
+    },
+    {
+      "id": "eotvos-2015-T~2",
+      "competition": "eotvos",
+      "year": 2015,
+      "part": "T",
+      "number": 2,
+      "title": "사진 속 얇은 렌즈의 초점 거리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_T_HU.pdf",
+      "problem_sha256": "aadd28f772ff20cdbf7471d4edca9407d8d93ea0ee83a366c71676963190a592",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "calibrate_perspective_before_applying_thin_lens_law",
+      "grading_note": "The original ruler photograph shows an upright virtual image. The ruler sections visible around and through the lens are in different apparent planes. Eliminate the camera distance with perspective geometry and report a precision consistent with the 13.3 cm key.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "solution_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf"
+    },
+    {
+      "id": "eotvos-2015-T~3",
+      "competition": "eotvos",
+      "year": 2015,
+      "part": "T",
+      "number": 3,
+      "title": "솔레노이드 옆의 납작한 코일",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_T_HU.pdf",
+      "problem_sha256": "aadd28f772ff20cdbf7471d4edca9407d8d93ea0ee83a366c71676963190a592",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "include_finite_solenoid_return_flux",
+      "grading_note": "The adjacent coil links only the small exterior return field of the finite solenoid. The official approximations keep the leading term and compare the flux linkages of the coils, giving approximately 4.5 mV.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "solution_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "solution_pages": [
+        4,
+        6
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf"
+    },
+    {
+      "id": "eotvos-2014-T~1",
+      "competition": "eotvos",
+      "year": 2014,
+      "part": "T",
+      "number": 1,
+      "title": "저절로 풀리는 카펫",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_T_HU.pdf",
+      "problem_sha256": "449cbe99fbc88965c874d798e0097aa3f85bdda6e0294b19922b2d7e3a69ae89",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2014.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "differentiate_both_roll_mass_and_radius",
+      "grading_note": "The drawing fixes the horizontal force through the centre and the carpet exit near the floor. The wound mass and radius both change during virtual unrolling; derive the initial force by differentiating gravitational energy in the thin-carpet limit.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "solution_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "solution_pages": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf"
+    },
+    {
+      "id": "eotvos-2014-T~2",
+      "competition": "eotvos",
+      "year": 2014,
+      "part": "T",
+      "number": 2,
+      "title": "자전거 여행에서 찻물이 끓는 시간",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_T_HU.pdf",
+      "problem_sha256": "449cbe99fbc88965c874d798e0097aa3f85bdda6e0294b19922b2d7e3a69ae89",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2014.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "explain_pressure_drop_with_evaporative_cooling",
+      "grading_note": "Liquid remains, so pressure is set by temperature-dependent saturation. With less liquid the thermal capacity is smaller; evaporation cools it faster and reduces the vapour pressure and heating rate. Address the two hypotheses in the statement.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "solution_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "solution_pages": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf"
+    },
+    {
+      "id": "eotvos-2014-T~3",
+      "competition": "eotvos",
+      "year": 2014,
+      "part": "T",
+      "number": 3,
+      "title": "구 껍질에 전류를 흘릴 때의 자기장",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_T_HU.pdf",
+      "problem_sha256": "449cbe99fbc88965c874d798e0097aa3f85bdda6e0294b19922b2d7e3a69ae89",
+      "issuer_statement": "https://eik.bme.hu/~vanko/fizika/eotvos/Eotvos_2014.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "superpose_two_axially_symmetric_current_problems",
+      "grading_note": "Use the perpendicular feeds in the diagram. Decompose current on the thin shell into a radial feed and a surface-distributed return in each of two rotated problems. Ampère circulation includes the spherical cap fraction, the interior field vanishes and exterior fields add as vectors.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "solution_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "solution_pages": [
+        4,
+        6
+      ],
+      "issuer_solution": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf"
+    },
+    {
+      "id": "eotvos-2013-T~1",
+      "competition": "eotvos",
+      "year": 2013,
+      "part": "T",
+      "number": 1,
+      "title": "빗면을 내려오는 원기둥과 구리 관",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_T_HU.pdf",
+      "problem_sha256": "1fc7bc4a9b3d90b096ae91b1cd7a13152d746653a4a8b4c0fdda22640c69d826",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2013.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "reuse_contact_offset_with_distinct_rotational_inertias",
+      "grading_note": "Use equal mass and outer size to infer the inner radius from the densities. The two moments of inertia change both release height and the distance over which the common-offset normal reaction brings each cylinder to rest.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_TS.pdf",
+      "solution_sha256": "4be6cad8324cc9dbd9b405afbb82b14c0d7f2d88a41f74cd279adce32820f806",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2013_S.pdf"
+    },
+    {
+      "id": "eotvos-2013-T~2",
+      "competition": "eotvos",
+      "year": 2013,
+      "part": "T",
+      "number": 2,
+      "title": "불균등 간격 슬릿 격자의 회절",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_T_HU.pdf",
+      "problem_sha256": "1fc7bc4a9b3d90b096ae91b1cd7a13152d746653a4a8b4c0fdda22640c69d826",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2013.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "combine_four_order_classes_of_shifted_gratings",
+      "grading_note": "Alternate gaps give two equally spaced subgratings with a quarter-period shift. Add their amplitudes, giving relative peak intensities 4, 2, 0, 2 over each four-order cycle in the narrow-slit model.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_TS.pdf",
+      "solution_sha256": "4be6cad8324cc9dbd9b405afbb82b14c0d7f2d88a41f74cd279adce32820f806",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2013_S.pdf"
+    },
+    {
+      "id": "eotvos-2013-T~3",
+      "competition": "eotvos",
+      "year": 2013,
+      "part": "T",
+      "number": 3,
+      "title": "자기장 속에서 전류가 흐르는 가는 도선",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_T_HU.pdf",
+      "problem_sha256": "1fc7bc4a9b3d90b096ae91b1cd7a13152d746653a4a8b4c0fdda22640c69d826",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2013.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "derive_tension_from_arc_and_helical_equilibria",
+      "grading_note": "Perpendicular anchors give the long circular arc. Parallel anchors give a stable single-turn helix. Use uniform tension and local curvature balance with the current force, then impose length and fixed chord. The report identifies the higher-turn equilibria as unstable.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_TS.pdf",
+      "solution_sha256": "4be6cad8324cc9dbd9b405afbb82b14c0d7f2d88a41f74cd279adce32820f806",
+      "solution_pages": [
+        4,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2013_S.pdf"
+    },
+    {
+      "id": "eotvos-2012-T~1",
+      "competition": "eotvos",
+      "year": 2012,
+      "part": "T",
+      "number": 1,
+      "title": "기울어진 회전 원판 위를 등속으로 구르는 공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_TS.pdf",
+      "problem_sha256": "46f56f830f4e1e69ac763493c5fc01e59282ab5c1d4562e006f4f42ba9d276da",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2012_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "cancel_downslope_force_with_no_slip_torque",
+      "grading_note": "Constant centre velocity requires friction to cancel downslope gravity. Motion along a contour produces a time-dependent plate velocity at contact; differentiating the no-slip constraint fixes the required angular acceleration and hence initial speed and spin.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_TS.pdf",
+      "solution_sha256": "46f56f830f4e1e69ac763493c5fc01e59282ab5c1d4562e006f4f42ba9d276da",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2012_S.pdf"
+    },
+    {
+      "id": "eotvos-2012-T~2",
+      "competition": "eotvos",
+      "year": 2012,
+      "part": "T",
+      "number": 2,
+      "title": "유리 막대 끝의 반구와 점광원",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_TS.pdf",
+      "problem_sha256": "46f56f830f4e1e69ac763493c5fc01e59282ab5c1d4562e006f4f42ba9d276da",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2012_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "retain_both_paraxial_roots_and_intermediate_image_signs",
+      "grading_note": "Use the two curved interfaces and the full tip-to-tip distance from the diagram. For equal distances the internal rays may be collimated or cross at the midpoint. The official pairs are 2 and 5 cm in a, then 4 and 1.25 cm in b.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_TS.pdf",
+      "solution_sha256": "46f56f830f4e1e69ac763493c5fc01e59282ab5c1d4562e006f4f42ba9d276da",
+      "solution_pages": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2012_S.pdf"
+    },
+    {
+      "id": "eotvos-2012-T~3",
+      "competition": "eotvos",
+      "year": 2012,
+      "part": "T",
+      "number": 3,
+      "title": "서로 꿰인 두 토로이드 코일",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_TS.pdf",
+      "problem_sha256": "46f56f830f4e1e69ac763493c5fc01e59282ab5c1d4562e006f4f42ba9d276da",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2012_S.pdf",
+      "statement_pages": [
+        4,
+        4
+      ],
+      "grading_status": "state_winding_handedness_for_linked_toroids",
+      "grading_note": "Mutual inductance is reciprocal at fixed current. In this linked geometry include the internal flux and the contribution of the net encircled current to the other toroid. The key obtains 23 V for like winding handedness and allows 18.4 V for opposite handedness.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_TS.pdf",
+      "solution_sha256": "46f56f830f4e1e69ac763493c5fc01e59282ab5c1d4562e006f4f42ba9d276da",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2012_S.pdf"
+    },
+    {
+      "id": "eotvos-2011-T~1",
+      "competition": "eotvos",
+      "year": 2011,
+      "part": "T",
+      "number": 1,
+      "title": "공기 저항을 받는 인공위성",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2011_TS.pdf",
+      "problem_sha256": "f265be5a8e29babd2f72fa7c685a6c6852dd944cc1049297a9ba39f68f169b5e",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2011_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_adiabatic_orbital_shrinkage_and_energy_balance",
+      "grading_note": "Use orbital speed at the Earth-centred radius. The circular-orbit energy becomes more negative as the speed increases, so the along-trajectory net force is forward and has the drag magnitude to first order. Use the radial decrement per orbit for the density.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2011_TS.pdf",
+      "solution_sha256": "f265be5a8e29babd2f72fa7c685a6c6852dd944cc1049297a9ba39f68f169b5e",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2011_S.pdf"
+    },
+    {
+      "id": "eotvos-2011-T~2",
+      "competition": "eotvos",
+      "year": 2011,
+      "part": "T",
+      "number": 2,
+      "title": "밀폐 용기 속 물과 수증기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2011_TS.pdf",
+      "problem_sha256": "f265be5a8e29babd2f72fa7c685a6c6852dd944cc1049297a9ba39f68f169b5e",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2011_S.pdf",
+      "statement_pages": [
+        3,
+        4
+      ],
+      "grading_status": "find_vapour_interface_temperature_from_thermal_resistances",
+      "grading_note": "The thin layer pins vapour pressure near the cold value while warming lowers the vapour density. For the thick layer, use conductive heat flow through both layers to get the warmer interface and increased pressure; the key finds the vapour count then increases.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2011_TS.pdf",
+      "solution_sha256": "f265be5a8e29babd2f72fa7c685a6c6852dd944cc1049297a9ba39f68f169b5e",
+      "solution_pages": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2011_S.pdf"
+    },
+    {
+      "id": "eotvos-2011-T~3",
+      "competition": "eotvos",
+      "year": 2011,
+      "part": "T",
+      "number": 3,
+      "title": "토로이드 철심의 세 코일",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2011_TS.pdf",
+      "problem_sha256": "f265be5a8e29babd2f72fa7c685a6c6852dd944cc1049297a9ba39f68f169b5e",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2011_S.pdf",
+      "statement_pages": [
+        5,
+        5
+      ],
+      "grading_status": "infer_mutual_inductance_then_impose_short_circuit",
+      "grading_note": "The open secondary reading fixes M/L=1/2 for the symmetric coil set. Shorting the second coil imposes its zero terminal voltage; solve the coupled equations for the new readout of one-third of the source.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2011_TS.pdf",
+      "solution_sha256": "f265be5a8e29babd2f72fa7c685a6c6852dd944cc1049297a9ba39f68f169b5e",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2011_S.pdf"
+    },
+    {
+      "id": "eotvos-2010-T~1",
+      "competition": "eotvos",
+      "year": 2010,
+      "part": "T",
+      "number": 1,
+      "title": "회전하는 자전거 체인의 모양",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2010_TS.pdf",
+      "problem_sha256": "64eaad78ed8af470b0b65007ac258063d0f5e9832b7f9894c4e9f52157082772",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2010_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "add_constant_centripetal_tension_to_static_chain",
+      "grading_note": "The diagram contrasts the original hanging shape with an almost circular chain. In the ideal flexible continuum, add a constant tension ρv² to the static tension field. This supplies exactly the required curvature acceleration without changing the shape.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2010_TS.pdf",
+      "solution_sha256": "64eaad78ed8af470b0b65007ac258063d0f5e9832b7f9894c4e9f52157082772",
+      "solution_pages": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2010_S.pdf"
+    },
+    {
+      "id": "eotvos-2010-T~2",
+      "competition": "eotvos",
+      "year": 2010,
+      "part": "T",
+      "number": 2,
+      "title": "질소와 산소 혼합 기체의 등온 압축",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2010_TS.pdf",
+      "problem_sha256": "64eaad78ed8af470b0b65007ac258063d0f5e9832b7f9894c4e9f52157082772",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2010_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "use_plot_kinks_then_identify_first_condensing_species",
+      "grading_note": "The graph fixes both kink coordinates. With separate saturated partial pressures, the first species condenses at the first kink and both thereafter. Identifying oxygen as the first species requires the tabulated nitrogen boiling point, as the key states.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2010_TS.pdf",
+      "solution_sha256": "64eaad78ed8af470b0b65007ac258063d0f5e9832b7f9894c4e9f52157082772",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2010_S.pdf"
+    },
+    {
+      "id": "eotvos-2010-T~3",
+      "competition": "eotvos",
+      "year": 2010,
+      "part": "T",
+      "number": 3,
+      "title": "대전된 두 원판과 전기 차폐",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2010_TS.pdf",
+      "problem_sha256": "64eaad78ed8af470b0b65007ac258063d0f5e9832b7f9894c4e9f52157082772",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2010_S.pdf",
+      "statement_pages": [
+        3,
+        4
+      ],
+      "grading_status": "distinguish_fringe_limit_from_sign_reversal",
+      "grading_note": "The cross-sections show a floating centred disc and two like-charged discs. The key uses the small-gap limit for the nearly unchanged repulsion at equal radii, induction to obtain attraction for a large disc, and continuity for a zero. Finite-size edge effects qualify exact claims in a.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2010_TS.pdf",
+      "solution_sha256": "64eaad78ed8af470b0b65007ac258063d0f5e9832b7f9894c4e9f52157082772",
+      "solution_pages": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2010_S.pdf"
+    },
+    {
+      "id": "eotvos-2009-T~1",
+      "competition": "eotvos",
+      "year": 2009,
+      "part": "T",
+      "number": 1,
+      "title": "회전하는 플렉시 유리 구 속의 고무공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2009_TS.pdf",
+      "problem_sha256": "ef487abd312e51f94db84e17ebd52dfb473ab58b18fc379325da561d79fdf04d",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2009_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "switch_from_small_oscillation_to_contact_impulse_and_top_constraint",
+      "grading_note": "The small-angle rolling equation gives a shifted equilibrium under angular acceleration. At sudden stop, conserve angular momentum about the instantaneous contact during slip-to-roll, then use rolling energy and nonnegative normal reaction at the top.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2009_TS.pdf",
+      "solution_sha256": "ef487abd312e51f94db84e17ebd52dfb473ab58b18fc379325da561d79fdf04d",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2009_S.pdf"
+    },
+    {
+      "id": "eotvos-2009-T~2",
+      "competition": "eotvos",
+      "year": 2009,
+      "part": "T",
+      "number": 2,
+      "title": "원통형 꽃병 속의 촛불 상",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2009_TS.pdf",
+      "problem_sha256": "ef487abd312e51f94db84e17ebd52dfb473ab58b18fc379325da561d79fdf04d",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2009_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "state_specified_mirror_approximation_for_image_locus",
+      "grading_note": "Horizontal magnification is one at object distance 2f. The competition uses an ideal cylindrical-mirror analogue of the spherical-mirror law and derives a radial line segment for the image. The report notes the limits for nonparaxial viewing.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2009_TS.pdf",
+      "solution_sha256": "ef487abd312e51f94db84e17ebd52dfb473ab58b18fc379325da561d79fdf04d",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2009_S.pdf"
+    },
+    {
+      "id": "eotvos-2009-T~3",
+      "competition": "eotvos",
+      "year": 2009,
+      "part": "T",
+      "number": 3,
+      "title": "솔레노이드 속 초전도 고리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2009_TS.pdf",
+      "problem_sha256": "ef487abd312e51f94db84e17ebd52dfb473ab58b18fc379325da561d79fdf04d",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2009_S.pdf",
+      "statement_pages": [
+        5,
+        5
+      ],
+      "grading_status": "conserve_flux_linkage_and_allow_inductance_estimate",
+      "grading_note": "Combine half-strength field at the solenoid mouth with the two closely coupled turns, giving an approximate fourfold current ratio. The central-field estimate is an upper bound; a self-inductance estimate depends weakly on the unspecified wire radius.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2009_TS.pdf",
+      "solution_sha256": "ef487abd312e51f94db84e17ebd52dfb473ab58b18fc379325da561d79fdf04d",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2009_S.pdf"
+    },
+    {
+      "id": "eotvos-2008-T~1",
+      "competition": "eotvos",
+      "year": 2008,
+      "part": "T",
+      "number": 1,
+      "title": "막대를 타고 오르는 곡예사",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2008_TS.pdf",
+      "problem_sha256": "648dd9be40d142daee6b647b3c8569dc3563ade1a006807e5f3d4d3cf2a9e08e",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2008_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "separate_linear_stability_threshold_from_small_oscillation",
+      "grading_note": "Linear torque gives the stability boundary at the rod tip and the period at half height. Exactly at the tip the quadratic potential term vanishes. In the fixed-foot exact geometry the elastic plus gravitational energy increment is a positive square, so weak nonlinear stability is compatible with the boundary.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2008_TS.pdf",
+      "solution_sha256": "648dd9be40d142daee6b647b3c8569dc3563ade1a006807e5f3d4d3cf2a9e08e",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2008_S.pdf"
+    },
+    {
+      "id": "eotvos-2008-T~2",
+      "competition": "eotvos",
+      "year": 2008,
+      "part": "T",
+      "number": 2,
+      "title": "세 물체와 열기관, 냉동기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2008_TS.pdf",
+      "problem_sha256": "648dd9be40d142daee6b647b3c8569dc3563ade1a006807e5f3d4d3cf2a9e08e",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2008_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "optimize_with_both_energy_and_entropy_constraints",
+      "grading_note": "For maximum cooling the hot pair shares its final temperature and all heat transfers can be made reversible. The official key combines energy conservation with the product of absolute temperatures and selects the solution with the cold body at about 278 K.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2008_TS.pdf",
+      "solution_sha256": "648dd9be40d142daee6b647b3c8569dc3563ade1a006807e5f3d4d3cf2a9e08e",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2008_S.pdf"
+    },
+    {
+      "id": "eotvos-2008-T~3",
+      "competition": "eotvos",
+      "year": 2008,
+      "part": "T",
+      "number": 3,
+      "title": "대전된 두 금속 공과 알루미늄 포일",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2008_TS.pdf",
+      "problem_sha256": "648dd9be40d142daee6b647b3c8569dc3563ade1a006807e5f3d4d3cf2a9e08e",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2008_S.pdf",
+      "statement_pages": [
+        4,
+        5
+      ],
+      "grading_status": "consider_foil_charge_sign_after_sequential_contact",
+      "grading_note": "Charging the two isolated spheres sequentially changes the first sphere’s potential after its contact is removed. The foil usually deflects toward the second sphere, but the official key also accepts the reversed direction if the foil loses charge upon contact. Symmetric charging restores cancellation.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2008_TS.pdf",
+      "solution_sha256": "648dd9be40d142daee6b647b3c8569dc3563ade1a006807e5f3d4d3cf2a9e08e",
+      "solution_pages": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2008_S.pdf"
+    },
+    {
+      "id": "eotvos-2007-T~1",
+      "competition": "eotvos",
+      "year": 2007,
+      "part": "T",
+      "number": 1,
+      "title": "비스듬한 유리판 사이로 올라가는 물",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2007_TS.pdf",
+      "problem_sha256": "3eb12b565940310e9e9419b136d2013f4f0929700ed31b49e223e61010cb6aba",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2007_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "select_stable_capillary_branch_and_jump_to_ridge",
+      "grading_note": "The drawing places the horizontal ridge above the reservoir. The narrowing gap makes curvature pressure increase with height. Choose the lower stable root at 30 mm, then follow the saddle-node jump to the contact ridge before reaching 15 mm.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2007_TS.pdf",
+      "solution_sha256": "3eb12b565940310e9e9419b136d2013f4f0929700ed31b49e223e61010cb6aba",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2007_S.pdf"
+    },
+    {
+      "id": "eotvos-2007-T~2",
+      "competition": "eotvos",
+      "year": 2007,
+      "part": "T",
+      "number": 2,
+      "title": "가운데 단자가 있는 코일과 전구",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2007_TS.pdf",
+      "problem_sha256": "3eb12b565940310e9e9419b136d2013f4f0929700ed31b49e223e61010cb6aba",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2007_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "treat_center_tap_as_autotransformer_and_track_winding_currents",
+      "grading_note": "The initial circuit lets the large inductance limit lamp current. With a centre tap, the driven half winding and full lamp winding double the voltage. The winding currents cancel most of the opposing magnetomotive force and their directions follow the marked instantaneous current.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2007_TS.pdf",
+      "solution_sha256": "3eb12b565940310e9e9419b136d2013f4f0929700ed31b49e223e61010cb6aba",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2007_S.pdf"
+    },
+    {
+      "id": "eotvos-2007-T~3",
+      "competition": "eotvos",
+      "year": 2007,
+      "part": "T",
+      "number": 3,
+      "title": "렌즈와 평면거울로 이루어진 오목거울",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2007_TS.pdf",
+      "problem_sha256": "3eb12b565940310e9e9419b136d2013f4f0929700ed31b49e223e61010cb6aba",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2007_S.pdf",
+      "statement_pages": [
+        5,
+        5
+      ],
+      "grading_status": "find_effective_mirror_focus_and_centre_from_two_ray_conditions",
+      "grading_note": "Follow the double passage through the convex lens with reflection between passes. The example gives 45 cm focal length and 60 cm mirror position. Set the domain for a concave effective mirror, distinguishing the planar case at separation equal to focal length.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2007_TS.pdf",
+      "solution_sha256": "3eb12b565940310e9e9419b136d2013f4f0929700ed31b49e223e61010cb6aba",
+      "solution_pages": [
+        5,
+        7
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2007_S.pdf"
+    },
+    {
+      "id": "eotvos-2006-T~1",
+      "competition": "eotvos",
+      "year": 2006,
+      "part": "T",
+      "number": 1,
+      "title": "밀봉된 원통 속 물의 상태 분포",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2006_TS.pdf",
+      "problem_sha256": "83a826984f8f1db5674fc7dbddf10aab257e312138c9564bbd453f6aa1cc4e1f",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2006_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_thermal_resistance_to_determine_phase_at_interface",
+      "grading_note": "The gas has much lower thermal conductivity than water or ice, so the temperature drop is primarily in the gas. At the resulting subfreezing interface the condensed phase is ice. The key checks the phase diagram and permits a little saturated vapour in the headspace.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2006_TS.pdf",
+      "solution_sha256": "83a826984f8f1db5674fc7dbddf10aab257e312138c9564bbd453f6aa1cc4e1f",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2006_S.pdf"
+    },
+    {
+      "id": "eotvos-2006-T~2",
+      "competition": "eotvos",
+      "year": 2006,
+      "part": "T",
+      "number": 2,
+      "title": "우주 탐사선과 먼지 구름",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2006_TS.pdf",
+      "problem_sha256": "83a826984f8f1db5674fc7dbddf10aab257e312138c9564bbd453f6aa1cc4e1f",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2006_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "integrate_reciprocal_speed_over_distance_with_mass_pickup",
+      "grading_note": "For stationary dust and constant sweep cross-section, collected mass increases linearly with distance. Momentum conservation makes reciprocal speed linear in distance, so the transit time increases by half the final fractional mass gain.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2006_TS.pdf",
+      "solution_sha256": "83a826984f8f1db5674fc7dbddf10aab257e312138c9564bbd453f6aa1cc4e1f",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2006_S.pdf"
+    },
+    {
+      "id": "eotvos-2006-T~3",
+      "competition": "eotvos",
+      "year": 2006,
+      "part": "T",
+      "number": 3,
+      "title": "초전도체 코일의 회전",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2006_TS.pdf",
+      "problem_sha256": "83a826984f8f1db5674fc7dbddf10aab257e312138c9564bbd453f6aa1cc4e1f",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2006_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "use_flux_conservation_and_resolve_turning_point_separatrix",
+      "grading_note": "The fixed horizontal hinge permits one rotation coordinate. Conserved flux gives the induced current, and magnetic energy and gravity set an energy barrier. The limiting double turning point is approached asymptotically, while a simple first root reverses the motion.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2006_TS.pdf",
+      "solution_sha256": "83a826984f8f1db5674fc7dbddf10aab257e312138c9564bbd453f6aa1cc4e1f",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2006_S.pdf"
+    },
+    {
+      "id": "eotvos-2005-T~1",
+      "competition": "eotvos",
+      "year": 2005,
+      "part": "T",
+      "number": 1,
+      "title": "도르래에 건 실과 두 물체",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2005_TS.pdf",
+      "problem_sha256": "2a86c78af097f93aae378dce4d6d6808c70bb180a0a11f5ed2c9c05a2b7d72c4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2005_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_constraint_impulse_from_finite_turning_acceleration",
+      "grading_note": "The hand-release case requires the end masses to lose finite velocity at straightening. With a middle mass the end velocities vanish smoothly there. Use energy for the middle speed and differentiate the length constraint to obtain the finite end-mass acceleration and tension.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2005_TS.pdf",
+      "solution_sha256": "2a86c78af097f93aae378dce4d6d6808c70bb180a0a11f5ed2c9c05a2b7d72c4",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2005_S.pdf"
+    },
+    {
+      "id": "eotvos-2005-T~2",
+      "competition": "eotvos",
+      "year": 2005,
+      "part": "T",
+      "number": 2,
+      "title": "삼각 격자에 의한 회절 무늬",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2005_TS.pdf",
+      "problem_sha256": "2a86c78af097f93aae378dce4d6d6808c70bb180a0a11f5ed2c9c05a2b7d72c4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2005_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "intersect_three_reciprocal_grating_conditions",
+      "grading_note": "Use the orientation of the triangular lattice in the figure. Three row families give interference directions whose intersections form the rotated reciprocal spot lattice. The problem also requires a screen length scale, obtained from the 100-wavelength spacing and 3 m distance.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2005_TS.pdf",
+      "solution_sha256": "2a86c78af097f93aae378dce4d6d6808c70bb180a0a11f5ed2c9c05a2b7d72c4",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2005_S.pdf"
+    },
+    {
+      "id": "eotvos-2005-T~3",
+      "competition": "eotvos",
+      "year": 2005,
+      "part": "T",
+      "number": 3,
+      "title": "변압기와 전구",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2005_TS.pdf",
+      "problem_sha256": "2a86c78af097f93aae378dce4d6d6808c70bb180a0a11f5ed2c9c05a2b7d72c4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2005_S.pdf",
+      "statement_pages": [
+        5,
+        5
+      ],
+      "grading_status": "refer_lamp_load_to_primary_before_voltage_division",
+      "grading_note": "The drawing puts the four parallel lamps in series with the primary input. Reflect the secondary lamp impedance by the square of the turns ratio, divide the primary-circuit voltage, and compare the resulting lamp powers. Choice a is correct in the stated good-transformer model.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2005_TS.pdf",
+      "solution_sha256": "2a86c78af097f93aae378dce4d6d6808c70bb180a0a11f5ed2c9c05a2b7d72c4",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2005_S.pdf"
+    },
+    {
+      "id": "eotvos-2004-T~1",
+      "competition": "eotvos",
+      "year": 2004,
+      "part": "T",
+      "number": 1,
+      "title": "사분원 모양 탄성 금속선 옷걸이",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_TS.pdf",
+      "problem_sha256": "f7129ab6a27f5323113ec18838e696ff62e075538d009cc78847700d5ddaa3d5",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2004_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "compare_bending_moments_at_corresponding_arc_positions",
+      "grading_note": "The two quarter arcs have the same radius but the fixed and loaded ends are interchanged by rotation. The torque diagrams give larger bending moments throughout the first orientation and hence a greater endpoint drop in the small-deflection limit.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_TS.pdf",
+      "solution_sha256": "f7129ab6a27f5323113ec18838e696ff62e075538d009cc78847700d5ddaa3d5",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2004_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_T_EN.pdf",
+      "english_variant_sha256": "6048cbebcebfc887a2ccf7763612d4344fbeaaa9b8e3b0366e01dafe88b9e028",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2004_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2004-T~2",
+      "competition": "eotvos",
+      "year": 2004,
+      "part": "T",
+      "number": 2,
+      "title": "물그릇에 잠긴 시험관과 가열",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_TS.pdf",
+      "problem_sha256": "f7129ab6a27f5323113ec18838e696ff62e075538d009cc78847700d5ddaa3d5",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2004_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "infer_air_mole_loss_and_interpolate_saturated_vapour_pressure",
+      "grading_note": "At peak heat the tube is effectively full of gas at external pressure. Cooling and filling to half its volume determine the remaining air moles. Separate air and saturated steam partial pressures; the official key interpolates to about 74 °C.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_TS.pdf",
+      "solution_sha256": "f7129ab6a27f5323113ec18838e696ff62e075538d009cc78847700d5ddaa3d5",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2004_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_T_EN.pdf",
+      "english_variant_sha256": "6048cbebcebfc887a2ccf7763612d4344fbeaaa9b8e3b0366e01dafe88b9e028",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2004_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2004-T~3",
+      "competition": "eotvos",
+      "year": 2004,
+      "part": "T",
+      "number": 3,
+      "title": "자기장 속의 두 전자",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_TS.pdf",
+      "problem_sha256": "f7129ab6a27f5323113ec18838e696ff62e075538d009cc78847700d5ddaa3d5",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2004_S.pdf",
+      "statement_pages": [
+        4,
+        4
+      ],
+      "grading_status": "separate_cyclotron_centre_motion_from_relative_circle",
+      "grading_note": "In Hungarian, part a asks for equal opposite launch speeds, while b explicitly asks for the centre-of-mass path. At the minimum separation, the relative frequency is half the cyclotron frequency and produces the cardioids. The English translation additionally requests the minimum in a and omits the explicit centre-of-mass question in b.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_TS.pdf",
+      "solution_sha256": "f7129ab6a27f5323113ec18838e696ff62e075538d009cc78847700d5ddaa3d5",
+      "solution_pages": [
+        4,
+        7
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2004_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2004_T_EN.pdf",
+      "english_variant_sha256": "6048cbebcebfc887a2ccf7763612d4344fbeaaa9b8e3b0366e01dafe88b9e028",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2004_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2003-T~1",
+      "competition": "eotvos",
+      "year": 2003,
+      "part": "T",
+      "number": 1,
+      "title": "빗면을 구르는 물이 든 원통",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2003_TS.pdf",
+      "problem_sha256": "0f83c4d0601b8a5f40d80e0a56cc23bd13024f2a797f37d0d50194157fc17a83",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2003_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "keep_mercury_translation_separate_from_shell_rotation",
+      "grading_note": "The source and Korean body specify mercury. The Korean title says water. The liquid shares the cylinder’s acceleration but contributes no frictional spin inertia. Its free surface is perpendicular to effective gravity, giving 10° for negligible shell mass and about 6.6° for equal masses.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2003_TS.pdf",
+      "solution_sha256": "0f83c4d0601b8a5f40d80e0a56cc23bd13024f2a797f37d0d50194157fc17a83",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2003_S.pdf",
+      "source_confirmed_korean_title": "빗면을 구르는 수은이 든 원통"
+    },
+    {
+      "id": "eotvos-2003-T~2",
+      "competition": "eotvos",
+      "year": 2003,
+      "part": "T",
+      "number": 2,
+      "title": "반대 방향 전류가 흐르는 두 직선 도선의 자기력선",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2003_TS.pdf",
+      "problem_sha256": "0f83c4d0601b8a5f40d80e0a56cc23bd13024f2a797f37d0d50194157fc17a83",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2003_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "include_perpendicular_bisector_as_a_straight_field_line",
+      "grading_note": "Superpose the two Biot–Savart fields or use the logarithm of the ratio of distances as a stream function. Constant-ratio loci are Apollonius circles, with a straight perpendicular bisector at ratio one.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2003_TS.pdf",
+      "solution_sha256": "0f83c4d0601b8a5f40d80e0a56cc23bd13024f2a797f37d0d50194157fc17a83",
+      "solution_pages": [
+        2,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2003_S.pdf"
+    },
+    {
+      "id": "eotvos-2003-T~3",
+      "competition": "eotvos",
+      "year": 2003,
+      "part": "T",
+      "number": 3,
+      "title": "무중력 상태의 물방울과 유리 막대",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2003_TS.pdf",
+      "problem_sha256": "0f83c4d0601b8a5f40d80e0a56cc23bd13024f2a797f37d0d50194157fc17a83",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2003_S.pdf",
+      "statement_pages": [
+        5,
+        5
+      ],
+      "grading_status": "compare_wetting_force_with_laplace_pressure",
+      "grading_note": "Wetting pulls a thin rod into the drop more strongly than the Laplace overpressure opposes it. The final nearly spherical drop encloses the middle of the rod, with both ends protruding. The sketch is part of the requested answer.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2003_TS.pdf",
+      "solution_sha256": "0f83c4d0601b8a5f40d80e0a56cc23bd13024f2a797f37d0d50194157fc17a83",
+      "solution_pages": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2003_S.pdf"
+    },
+    {
+      "id": "eotvos-2002-T~1",
+      "competition": "eotvos",
+      "year": 2002,
+      "part": "T",
+      "number": 1,
+      "title": "줄에 매달린 막대가 떨어질 때 줄의 장력",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2002_TS.pdf",
+      "problem_sha256": "b1a61e5247deef2867bfbdc1ec791617461228afc006cb6f005495ab7d10d70b",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2002_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "derive_centre_of_mass_acceleration_from_nearly_vertical_rope_constraint",
+      "grading_note": "The diagram starts with the rod above its attachment and ends with it below. The long light rope remains nearly vertical, leaving the centre on a vertical line. Energy fixes the angular speed and the low-point geometry gives the large instantaneous tension of 13mg.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2002_TS.pdf",
+      "solution_sha256": "b1a61e5247deef2867bfbdc1ec791617461228afc006cb6f005495ab7d10d70b",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2002_S.pdf"
+    },
+    {
+      "id": "eotvos-2002-T~2",
+      "competition": "eotvos",
+      "year": 2002,
+      "part": "T",
+      "number": 2,
+      "title": "회전하는 플라스크 속의 물",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2002_TS.pdf",
+      "problem_sha256": "b1a61e5247deef2867bfbdc1ec791617461228afc006cb6f005495ab7d10d70b",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2002_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "compare_effective_potential_across_disconnected_liquid_pools",
+      "grading_note": "Use the dimensions in the drawing and the common rotating equipotential to show that the stable free surface also meets the bulb. Water stays in the neck and in a narrow annulus; evaporation and condensation can equilibrate these disconnected pools. A precise annulus width was not requested.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2002_TS.pdf",
+      "solution_sha256": "b1a61e5247deef2867bfbdc1ec791617461228afc006cb6f005495ab7d10d70b",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2002_S.pdf"
+    },
+    {
+      "id": "eotvos-2002-T~3",
+      "competition": "eotvos",
+      "year": 2002,
+      "part": "T",
+      "number": 3,
+      "title": "두 반구 껍질 사이의 힘",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2002_TS.pdf",
+      "problem_sha256": "b1a61e5247deef2867bfbdc1ec791617461228afc006cb6f005495ab7d10d70b",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2002_S.pdf",
+      "statement_pages": [
+        4,
+        5
+      ],
+      "grading_status": "reuse_spherical_shell_superposition_and_keep_outer_radius",
+      "grading_note": "The two insulating hemispherical charges are uniform. Use a uniform full sphere to relate the equal-radius problem to surface stress. A shell-theorem superposition gives the same force when the inner radius is halved, with the outer radius retained.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2002_TS.pdf",
+      "solution_sha256": "b1a61e5247deef2867bfbdc1ec791617461228afc006cb6f005495ab7d10d70b",
+      "solution_pages": [
+        5,
+        8
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2002_S.pdf"
+    },
+    {
+      "id": "eotvos-2001-T~1",
+      "competition": "eotvos",
+      "year": 2001,
+      "part": "T",
+      "number": 1,
+      "title": "둘로 잘린 납 공의 전기력선",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2001_TS.pdf",
+      "problem_sha256": "efecced8310358f1efe2be0877a055f0c4159e1b446838611601ce8aa206f655",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2001_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "explain_near_zero_contact_potential_difference_with_finite_charge",
+      "grading_note": "Both diagrams depict the limit of an extremely thin insulator. An arbitrarily small piece-to-piece potential difference can support a finite compensating charge on the facing surfaces. The exterior tends to the same approximately radial field for either cut.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2001_TS.pdf",
+      "solution_sha256": "efecced8310358f1efe2be0877a055f0c4159e1b446838611601ce8aa206f655",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2001_S.pdf"
+    },
+    {
+      "id": "eotvos-2001-T~2",
+      "competition": "eotvos",
+      "year": 2001,
+      "part": "T",
+      "number": 2,
+      "title": "회전하는 통 속 모래의 온도 상승",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2001_TS.pdf",
+      "problem_sha256": "efecced8310358f1efe2be0877a055f0c4159e1b446838611601ce8aa206f655",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2001_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "estimate_drive_work_from_offset_centre_of_mass",
+      "grading_note": "The sand slowly circulates in a steady displaced pile. Estimate its centre offset and repose angle, then multiply the gravitational torque by the drum rotation and divide by heat capacity. The report accepts about 5–8 °C. Its printed 520 J should be about 520 kJ, consistent with the calculation and final temperature.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2001_TS.pdf",
+      "solution_sha256": "efecced8310358f1efe2be0877a055f0c4159e1b446838611601ce8aa206f655",
+      "solution_pages": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2001_S.pdf"
+    },
+    {
+      "id": "eotvos-2001-T~3",
+      "competition": "eotvos",
+      "year": 2001,
+      "part": "T",
+      "number": 3,
+      "title": "기울어진 탁자 위의 압정",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2001_TS.pdf",
+      "problem_sha256": "efecced8310358f1efe2be0877a055f0c4159e1b446838611601ce8aa206f655",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2001_S.pdf",
+      "statement_pages": [
+        4,
+        5
+      ],
+      "grading_status": "separate_static_reaction_geometry_from_three_dimensional_rolling",
+      "grading_note": "In equilibrium the contact moments give a normal-force ratio near 2.14. In the oscillation the rod tip stays fixed and the circular edge rolls, so use the mass-centre path and two coupled angular accelerations. The key gives approximately 1.44 Hz.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2001_TS.pdf",
+      "solution_sha256": "efecced8310358f1efe2be0877a055f0c4159e1b446838611601ce8aa206f655",
+      "solution_pages": [
+        5,
+        7
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2001_S.pdf"
+    },
+    {
+      "id": "eotvos-2000-T~1",
+      "competition": "eotvos",
+      "year": 2000,
+      "part": "T",
+      "number": 1,
+      "title": "원기둥에 감긴 사슬",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_TS.pdf",
+      "problem_sha256": "527bff363f4b8d33809c2882f738ae55a430b88030869e4914d093dc9d03418a",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2000_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "require_nonnegative_contact_reaction_everywhere",
+      "grading_note": "The original diagram shows the chain anchored level with the cylinder axis and hanging vertically after passing over the top. Integrate its tangential balance for tension, then impose nonnegative normal contact pressure along the whole arc. The top sets the limiting length 2R.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_TS.pdf",
+      "solution_sha256": "527bff363f4b8d33809c2882f738ae55a430b88030869e4914d093dc9d03418a",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2000_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_T_EN.pdf",
+      "english_variant_sha256": "a5e82e3fcb1f9da2c79dcd6e29eeb4eef3a32303b403923d4a552abef0c6b1b1",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2000_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-2000-T~2",
+      "competition": "eotvos",
+      "year": 2000,
+      "part": "T",
+      "number": 2,
+      "title": "밀폐된 시험관 속의 증기압",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_TS.pdf",
+      "problem_sha256": "527bff363f4b8d33809c2882f738ae55a430b88030869e4914d093dc9d03418a",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2000_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "keep_saturation_controlled_by_remaining_cold_liquid",
+      "grading_note": "There is some liquid at the bottom at sealing. Warming the upper vapour lowers the total vapour mass that can coexist at the original pressure, so liquid remains and sets the pressure near one atmosphere, as in the key’s pure-water-vapour model.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_TS.pdf",
+      "solution_sha256": "527bff363f4b8d33809c2882f738ae55a430b88030869e4914d093dc9d03418a",
+      "solution_pages": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2000_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_T_EN.pdf",
+      "english_variant_sha256": "a5e82e3fcb1f9da2c79dcd6e29eeb4eef3a32303b403923d4a552abef0c6b1b1",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2000_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-2000-T~3",
+      "competition": "eotvos",
+      "year": 2000,
+      "part": "T",
+      "number": 3,
+      "title": "서로 다른 두 슬릿 너비를 갖는 회절발",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_TS.pdf",
+      "problem_sha256": "527bff363f4b8d33809c2882f738ae55a430b88030869e4914d093dc9d03418a",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/2000_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "square_in_phase_and_opposite_phase_slit_amplitudes",
+      "grading_note": "Two unequal slit widths double the grating cell. The narrow-slit principal and interleaved orders carry intensities proportional to the squared sum and difference of aperture widths. A weak second slit makes the two families nearly equally strong.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_TS.pdf",
+      "solution_sha256": "527bff363f4b8d33809c2882f738ae55a430b88030869e4914d093dc9d03418a",
+      "solution_pages": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/2000_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2000_T_EN.pdf",
+      "english_variant_sha256": "a5e82e3fcb1f9da2c79dcd6e29eeb4eef3a32303b403923d4a552abef0c6b1b1",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/2000_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        6
+      ]
+    },
+    {
+      "id": "eotvos-1999-T~1",
+      "competition": "eotvos",
+      "year": 1999,
+      "part": "T",
+      "number": 1,
+      "title": "초음속 전투기의 소리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_TS.pdf",
+      "problem_sha256": "d0c85638beedb181215998744d212d2edbf81b77eec8d995669183d72f1cb937",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1999_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "keep_both_retarded_wavefront_intersections",
+      "grading_note": "Use the initial tangency of the expanding spherical wavefronts. At the later observation time the official construction gives two possible arriving directions, because the receiver is behind the shock front. Diagram pages specify the two sound rays.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_TS.pdf",
+      "solution_sha256": "d0c85638beedb181215998744d212d2edbf81b77eec8d995669183d72f1cb937",
+      "solution_pages": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1999_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_T_EN.pdf",
+      "english_variant_sha256": "eb266584e04f5abfde620d2c980845d84a5084ef36c73bcfcc222b4a6f591939",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1999_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-1999-T~2",
+      "competition": "eotvos",
+      "year": 1999,
+      "part": "T",
+      "number": 2,
+      "title": "목이 굽은 플라스크와 곧은 플라스크",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_TS.pdf",
+      "problem_sha256": "d0c85638beedb181215998744d212d2edbf81b77eec8d995669183d72f1cb937",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1999_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "compare_buoyant_exchange_with_diffusive_escape",
+      "grading_note": "The flask diagram distinguishes an open neck pointing upward from a neck bending downward. The official model compares vapour density to ambient air and explains why the directional buoyant advantage reverses between water and ether.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_TS.pdf",
+      "solution_sha256": "d0c85638beedb181215998744d212d2edbf81b77eec8d995669183d72f1cb937",
+      "solution_pages": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1999_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_T_EN.pdf",
+      "english_variant_sha256": "eb266584e04f5abfde620d2c980845d84a5084ef36c73bcfcc222b4a6f591939",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1999_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-1999-T~3",
+      "competition": "eotvos",
+      "year": 1999,
+      "part": "T",
+      "number": 3,
+      "title": "원형 도선 속에서 떨어지는 막대자석",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_TS.pdf",
+      "problem_sha256": "d0c85638beedb181215998744d212d2edbf81b77eec8d995669183d72f1cb937",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1999_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "connect_per_ring_joule_loss_to_terminal_speed_scaling",
+      "grading_note": "Use a single-ring flux change from an axial dipole, or dimensional analysis after identifying the ring’s Joule loss. Convert losses to work per distance and retain the density of turns. The scaling applies to either the radius label in Hungarian or the proportional diameter in English.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_TS.pdf",
+      "solution_sha256": "d0c85638beedb181215998744d212d2edbf81b77eec8d995669183d72f1cb937",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1999_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1999_T_EN.pdf",
+      "english_variant_sha256": "eb266584e04f5abfde620d2c980845d84a5084ef36c73bcfcc222b4a6f591939",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1999_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-1998-T~1",
+      "competition": "eotvos",
+      "year": 1998,
+      "part": "T",
+      "number": 1,
+      "title": "외트뵈시의 비틀림 저울과 Gellért 언덕",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_TS.pdf",
+      "problem_sha256": "fa60999cb2525df23783b3b2ee83ec8659ae0f485113f34605df1b22d8c7b763",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1998_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "eliminate_unknown_fibre_constant_using_both_tidal_orientations",
+      "grading_note": "The radial and transverse rod equilibria give opposite tidal stiffness corrections. Subtract the squared angular frequencies to eliminate the fibre spring constant. Convert the inferred horizontal field into a plumb-line direction shift.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_TS.pdf",
+      "solution_sha256": "fa60999cb2525df23783b3b2ee83ec8659ae0f485113f34605df1b22d8c7b763",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1998_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_T_EN.pdf",
+      "english_variant_sha256": "cd41034fbc02e91ab38185afc5501f69e5501d8b740118e99dafec6849991b8e",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1998_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        7
+      ]
+    },
+    {
+      "id": "eotvos-1998-T~2",
+      "competition": "eotvos",
+      "year": 1998,
+      "part": "T",
+      "number": 2,
+      "title": "시험관 속 향수의 증발",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_TS.pdf",
+      "problem_sha256": "fa60999cb2525df23783b3b2ee83ec8659ae0f485113f34605df1b22d8c7b763",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1998_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "distinguish_diffusion_column_from_aperture_limited_flow",
+      "grading_note": "For open tubes, the diffusion distance and initial liquid quantity each double. With identical very small apertures, evaporation is instead aperture-limited after saturation builds below the covers. The ideal ratios are approximately four and two.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_TS.pdf",
+      "solution_sha256": "fa60999cb2525df23783b3b2ee83ec8659ae0f485113f34605df1b22d8c7b763",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1998_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_T_EN.pdf",
+      "english_variant_sha256": "cd41034fbc02e91ab38185afc5501f69e5501d8b740118e99dafec6849991b8e",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1998_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-1998-T~3",
+      "competition": "eotvos",
+      "year": 1998,
+      "part": "T",
+      "number": 3,
+      "title": "솔레노이드에서 빠져나가는 자기장과 매달린 고리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_TS.pdf",
+      "problem_sha256": "fa60999cb2525df23783b3b2ee83ec8659ae0f485113f34605df1b22d8c7b763",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1998_S.pdf",
+      "statement_pages": [
+        4,
+        4
+      ],
+      "grading_status": "state_resistive_fast_withdrawal_and_fringe_approximation",
+      "grading_note": "The end field of the long solenoid is half the interior axial field over the ideal aperture. Use the flux change to integrate a resistive current pulse and find the magnetic impulse toward the withdrawing coil, then convert its kinetic energy into rise. The result assumes negligible motion and self-inductive delay during withdrawal.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_TS.pdf",
+      "solution_sha256": "fa60999cb2525df23783b3b2ee83ec8659ae0f485113f34605df1b22d8c7b763",
+      "solution_pages": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1998_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1998_T_EN.pdf",
+      "english_variant_sha256": "cd41034fbc02e91ab38185afc5501f69e5501d8b740118e99dafec6849991b8e",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1998_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        7
+      ]
+    },
+    {
+      "id": "eotvos-1997-T~1",
+      "competition": "eotvos",
+      "year": 1997,
+      "part": "T",
+      "number": 1,
+      "title": "개기 월식",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1997_TS.pdf",
+      "problem_sha256": "ad23d51db5c1a4381281047e0f5ca26fdad67800149175301c521e5d2c85f0d4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1997_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_relative_synodic_motion_and_full_umbra_chord",
+      "grading_note": "The apparent angular diameters determine the width of the fully dark chord and the Moon moves relative to the Sun–Earth line. Use the synodic rate and a central passage. Refraction through the atmosphere and preferential blue scattering explain the red residual light.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1997_TS.pdf",
+      "solution_sha256": "ad23d51db5c1a4381281047e0f5ca26fdad67800149175301c521e5d2c85f0d4",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1997_S.pdf",
+      "additional_figure_pages": [
+        7
+      ]
+    },
+    {
+      "id": "eotvos-1997-T~2",
+      "competition": "eotvos",
+      "year": 1997,
+      "part": "T",
+      "number": 2,
+      "title": "탁자 구멍으로 미끄러져 내려가는 사슬",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1997_TS.pdf",
+      "problem_sha256": "ad23d51db5c1a4381281047e0f5ca26fdad67800149175301c521e5d2c85f0d4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1997_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "account_for_inelastic_chain_pickup_before_free_fall",
+      "grading_note": "A length of vertical chain accelerates new links from a loose pile, so the moving mass and its momentum change together. Neglect the initial hanging length in the key’s constant-acceleration limit; then switch to free fall for the last link after the first reaches the floor.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1997_TS.pdf",
+      "solution_sha256": "ad23d51db5c1a4381281047e0f5ca26fdad67800149175301c521e5d2c85f0d4",
+      "solution_pages": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1997_S.pdf",
+      "additional_figure_pages": [
+        7
+      ]
+    },
+    {
+      "id": "eotvos-1997-T~3",
+      "competition": "eotvos",
+      "year": 1997,
+      "part": "T",
+      "number": 3,
+      "title": "도선 가까이 다가가는 전자",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1997_TS.pdf",
+      "problem_sha256": "ad23d51db5c1a4381281047e0f5ca26fdad67800149175301c521e5d2c85f0d4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1997_S.pdf",
+      "statement_pages": [
+        4,
+        4
+      ],
+      "grading_status": "integrate_magnetic_field_for_axial_impulse_at_turn",
+      "grading_note": "The field does no work, so speed remains fixed. Integrate the axial Lorentz equation over radial displacement in the inverse-radius wire field. At closest approach the radial component vanishes, setting the launch speed through the logarithm of two.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1997_TS.pdf",
+      "solution_sha256": "ad23d51db5c1a4381281047e0f5ca26fdad67800149175301c521e5d2c85f0d4",
+      "solution_pages": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1997_S.pdf",
+      "additional_figure_pages": [
+        7
+      ]
+    },
+    {
+      "id": "eotvos-1996-T~1",
+      "competition": "eotvos",
+      "year": 1996,
+      "part": "T",
+      "number": 1,
+      "title": "나무줄기를 뛰어넘는 메뚜기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_TS.pdf",
+      "problem_sha256": "082451820dd9872a22e2cd34bb7a0915ef832d7913af100d0d89fd35c94eff21",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1996_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "optimize_clearance_of_entire_circular_boundary",
+      "grading_note": "The trunk is a horizontal cylinder. The official geometry finds a tangency of the optimal trajectory with the circular cross-section rather than using only maximum projectile height. Its result for the minimum speed is about 2.2 m/s.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_TS.pdf",
+      "solution_sha256": "082451820dd9872a22e2cd34bb7a0915ef832d7913af100d0d89fd35c94eff21",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1996_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_T_EN.pdf",
+      "english_variant_sha256": "d2cf032f0133becf1359f83418ee26e20bb0a2346e6e4427ef7cab94565629bd",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1996_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-1996-T~2",
+      "competition": "eotvos",
+      "year": 1996,
+      "part": "T",
+      "number": 2,
+      "title": "온도 차가 있는 그릇 속의 기체",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_TS.pdf",
+      "problem_sha256": "082451820dd9872a22e2cd34bb7a0915ef832d7913af100d0d89fd35c94eff21",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1996_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "apply_hungarian_330_k_boundary_and_integrate_layer_density",
+      "grading_note": "The Hungarian source and Korean archive use a 330 K top boundary. The English translation prints 300 K. With the original linear thermal profile and nearly uniform pressure, conserve the integral of inverse temperature and use its first moment for the centre shift.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_TS.pdf",
+      "solution_sha256": "082451820dd9872a22e2cd34bb7a0915ef832d7913af100d0d89fd35c94eff21",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1996_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_T_EN.pdf",
+      "english_variant_sha256": "d2cf032f0133becf1359f83418ee26e20bb0a2346e6e4427ef7cab94565629bd",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1996_EN.pdf",
+      "english_variant_pdf_page": 1
+    },
+    {
+      "id": "eotvos-1996-T~3",
+      "competition": "eotvos",
+      "year": 1996,
+      "part": "T",
+      "number": 3,
+      "title": "소금물 위의 대전된 공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_TS.pdf",
+      "problem_sha256": "082451820dd9872a22e2cd34bb7a0915ef832d7913af100d0d89fd35c94eff21",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1996_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "include_image_field_and_average_surface_force",
+      "grading_note": "The centimetre clearance is from the sphere bottom. Use the sphere-centre height in the plane-image calculation, then balance the electric surface stress with the hydrostatic head. Avoid double-counting the local self-field of the surface charge.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_TS.pdf",
+      "solution_sha256": "082451820dd9872a22e2cd34bb7a0915ef832d7913af100d0d89fd35c94eff21",
+      "solution_pages": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1996_S.pdf",
+      "english_variant_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1996_T_EN.pdf",
+      "english_variant_sha256": "d2cf032f0133becf1359f83418ee26e20bb0a2346e6e4427ef7cab94565629bd",
+      "english_variant_publisher": "https://cdn.phoxiv.org/olympiads/eotvos/1996_EN.pdf",
+      "english_variant_pdf_page": 1,
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-1995-T~1",
+      "competition": "eotvos",
+      "year": 1995,
+      "part": "T",
+      "number": 1,
+      "title": "움직이는 벨트가 있는 탁자 위의 원판",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1995_TS.pdf",
+      "problem_sha256": "e1d94c2f9204e06be637781b718082b47a30d5af319814e55c9cc78ae5f367e4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1995_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_belt_frame_and_transform_exit_position_back",
+      "grading_note": "In the belt frame the disc velocity is oblique, and dry friction slows it along a straight line. Check that it crosses before it stops, then transform back to the lab and propagate over the last frictionless section. The official offset is 42.6 cm using standard gravity.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1995_TS.pdf",
+      "solution_sha256": "e1d94c2f9204e06be637781b718082b47a30d5af319814e55c9cc78ae5f367e4",
+      "solution_pages": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1995_S.pdf"
+    },
+    {
+      "id": "eotvos-1995-T~2",
+      "competition": "eotvos",
+      "year": 1995,
+      "part": "T",
+      "number": 2,
+      "title": "자기장 속의 동심 초전도 고리",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1995_TS.pdf",
+      "problem_sha256": "e1d94c2f9204e06be637781b718082b47a30d5af319814e55c9cc78ae5f367e4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1995_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "include_mutual_flux_and_justify_the_current_directions",
+      "grading_note": "Both superconducting loops conserve flux, so invert their two mutual-inductance equations. Estimate coupling from the large loop field across the small aperture. The large loop self-flux exceeds its centre-field estimate, which fixes the sign of the weaker inner current.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1995_TS.pdf",
+      "solution_sha256": "e1d94c2f9204e06be637781b718082b47a30d5af319814e55c9cc78ae5f367e4",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1995_S.pdf"
+    },
+    {
+      "id": "eotvos-1995-T~3",
+      "competition": "eotvos",
+      "year": 1995,
+      "part": "T",
+      "number": 3,
+      "title": "틈에 의한 레이저 회절",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1995_TS.pdf",
+      "problem_sha256": "e1d94c2f9204e06be637781b718082b47a30d5af319814e55c9cc78ae5f367e4",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1995_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "project_the_constant_phase_cone_onto_the_screen",
+      "grading_note": "The vertical slit gives a horizontal diffraction band. After rotation, equal phase along the narrow illuminated aperture constrains outgoing rays to a cone about the slit. The screen intersects it in a parabola at 45 degrees, with the orientation set by the tilt.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1995_TS.pdf",
+      "solution_sha256": "e1d94c2f9204e06be637781b718082b47a30d5af319814e55c9cc78ae5f367e4",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1995_S.pdf",
+      "additional_figure_pages": [
+        5
+      ]
+    },
+    {
+      "id": "eotvos-1994-T~1",
+      "competition": "eotvos",
+      "year": 1994,
+      "part": "T",
+      "number": 1,
+      "title": "잠수종 속으로 공기를 압축해 넣는 일",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1994_TS.pdf",
+      "problem_sha256": "98bb6b93cd3651124384ec8f10e5e37ea10365b13fd23ea939f3c1d7e0f416cc",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1994_S.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_reversible_isothermal_compression_at_correct_control_volume",
+      "grading_note": "At 20 m depth the air pressure is about three atmospheres. The minimum shaft work is the reversible isothermal compressor work for enough atmospheric air to occupy the bell, about 330 kJ. Ambient pressure contributes to the flow work, so the separate push-in work is not an extra compressor charge.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1994_TS.pdf",
+      "solution_sha256": "98bb6b93cd3651124384ec8f10e5e37ea10365b13fd23ea939f3c1d7e0f416cc",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1994_S.pdf",
+      "additional_figure_pages": [
+        8
+      ]
+    },
+    {
+      "id": "eotvos-1994-T~2",
+      "competition": "eotvos",
+      "year": 1994,
+      "part": "T",
+      "number": 2,
+      "title": "초유체 헬륨 속의 마개",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1994_TS.pdf",
+      "problem_sha256": "98bb6b93cd3651124384ec8f10e5e37ea10365b13fd23ea939f3c1d7e0f416cc",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1994_S.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "distinguish_the_brief_startup_from_the_slow_inviscid_drain",
+      "grading_note": "The small annular clearance produces outlet flow much faster than the equal-density plug motion. Continuity and a changing gravitational head give approximately uniform deceleration until contact, reached at about 14 s. The key checks the negligible initial transient.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1994_TS.pdf",
+      "solution_sha256": "98bb6b93cd3651124384ec8f10e5e37ea10365b13fd23ea939f3c1d7e0f416cc",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1994_S.pdf",
+      "additional_figure_pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "eotvos-1994-T~3",
+      "competition": "eotvos",
+      "year": 1994,
+      "part": "T",
+      "number": 3,
+      "title": "접지된 금속판 앞의 대전된 진자",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1994_TS.pdf",
+      "problem_sha256": "98bb6b93cd3651124384ec8f10e5e37ea10365b13fd23ea939f3c1d7e0f416cc",
+      "issuer_statement": "https://cdn.phoxiv.org/olympiads/eotvos/1994_S.pdf",
+      "statement_pages": [
+        3,
+        3
+      ],
+      "grading_status": "find_image_charge_equilibrium_fold_and_phase_driven_escape",
+      "grading_note": "The diagram measures d from the suspension point to the conducting plane. Use the opposite image charge, find the minimum of the equilibrium distance curve, and explain how phased plate motion can drive the pendulum across the barrier without exceeding that proximity.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://haslalab.org/pdfx/eotvos/Eotvos_1994_TS.pdf",
+      "solution_sha256": "98bb6b93cd3651124384ec8f10e5e37ea10365b13fd23ea939f3c1d7e0f416cc",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "issuer_solution": "https://cdn.phoxiv.org/olympiads/eotvos/1994_S.pdf",
+      "additional_figure_pages": [
+        7,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "eotvos-1991-T~1",
+      "competition": "eotvos",
+      "year": 1991,
+      "part": "T",
+      "number": 1,
+      "title": "원형 바퀴 속 사다리 위의 쥐",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "problem_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "make_wheel_contact_resultant_pass_through_pivot",
+      "grading_note": "The ladder lies below the pivot and is an equilateral-triangle chord. To keep the wheel stationary the total contact force must pass through its axis. The resulting horizontal restoring acceleration gives half a harmonic period from one end to the other.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199272&tabla=Cikk",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199272"
+    },
+    {
+      "id": "eotvos-1991-T~2",
+      "competition": "eotvos",
+      "year": 1991,
+      "part": "T",
+      "number": 2,
+      "title": "가열되는 기체 속 피스톤",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "problem_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "verify_liquid_remains_before_solving_piston_equilibrium",
+      "grading_note": "The official report checks that full evaporation would require more than the available volume at 100 °C saturation. The two chambers have equal final total pressure, but only the left contains saturated vapour. It occupies 1.33 L and the right occupies 0.67 L.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199272&tabla=Cikk",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199272"
+    },
+    {
+      "id": "eotvos-1991-T~3",
+      "competition": "eotvos",
+      "year": 1991,
+      "part": "T",
+      "number": 3,
+      "title": "금속 구 속의 알루미늄 포일",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "problem_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "distinguish_current_carrying_shell_from_equipotential_cage",
+      "grading_note": "The diagram connects a source to opposite points on a thin resistive shell. The potential is nonuniform and the cavity has an electric field. The report explains why induced charge cancels the field between the two connected foil branches and why the net field opens the fold.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199272&tabla=Cikk",
+      "solution_pages": [
+        4,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199272"
+    },
+    {
+      "id": "eotvos-1990-T~1",
+      "competition": "eotvos",
+      "year": 1990,
+      "part": "T",
+      "number": 1,
+      "title": "턴테이블 위 물속의 탁구공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "problem_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_ball_from_displaced_water_centroid_in_rotating_frame",
+      "grading_note": "The spinning water surface is a paraboloid. The displaced water centroid is farther from the axis than the floating ball centre. Rotating-frame buoyancy therefore has a larger inward component than the ball’s outward term, so it drifts toward the axis and remains there.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199173&tabla=Cikk",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199173"
+    },
+    {
+      "id": "eotvos-1990-T~2",
+      "competition": "eotvos",
+      "year": 1990,
+      "part": "T",
+      "number": 2,
+      "title": "회전하는 평행판 축전기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "problem_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "combine_radial_midplane_field_with_earth_field",
+      "grading_note": "The two rotating plates carry opposite surface currents. Vertical field components cancel and radial components add in the midplane. The radial sign changes with the sense of rotation or polarity, and the compass deflects only when the resulting field has a transverse component relative to its initial alignment.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199173&tabla=Cikk",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199173"
+    },
+    {
+      "id": "eotvos-1990-T~3",
+      "competition": "eotvos",
+      "year": 1990,
+      "part": "T",
+      "number": 3,
+      "title": "현미경으로 본 부유 입자",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "problem_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "combine_buoyant_mass_with_apparent_depth",
+      "grading_note": "The Boltzmann factor uses the particle mass minus displaced-water mass. A factor of two fixes a true focal-depth difference. The air–water refraction correction divides this difference by 1.33, giving about 0.08 mm of tube motion.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199173&tabla=Cikk",
+      "solution_pages": [
+        4,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199173"
+    },
+    {
+      "id": "eotvos-1989-T~1",
+      "competition": "eotvos",
+      "year": 1989,
+      "part": "T",
+      "number": 1,
+      "title": "봉지 우유와 플라스틱 병",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "problem_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "restore_missing_question_and_compare_hydrostatic_contact_friction",
+      "grading_note": "The official report includes the missing request for an explanation. Fluid redistribution changes both pressure and contact area at the bottle wall. The official worked estimates show why friction can hold the loading in one orientation but cannot prevent the bag falling when inverted.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199071&tabla=Cikk",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199071"
+    },
+    {
+      "id": "eotvos-1989-T~2",
+      "competition": "eotvos",
+      "year": 1989,
+      "part": "T",
+      "number": 2,
+      "title": "모세관에 남는 물기둥의 길이",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "problem_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "grading_status": "combine_fixed_upper_contact_angle_with_pinned_lower_meniscus",
+      "grading_note": "The upper contact angle is fixed while the lower meniscus can vary at the rim. Combine the two capillary forces. The official thin-wall upper limit is 64.6 mm, so the three shorter proposed heights are possible.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199071&tabla=Cikk",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199071"
+    },
+    {
+      "id": "eotvos-1989-T~3",
+      "competition": "eotvos",
+      "year": 1989,
+      "part": "T",
+      "number": 3,
+      "title": "교류 회로에서 전구를 밝게 켜기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "problem_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "use_resonant_voltage_step_up_with_loaded_reactive_branch",
+      "grading_note": "The two reactances are equal at the given frequency. Place the bulb across either one of the series reactive elements and calculate the loaded branch voltage using phasors. The constant-rated-resistance estimate gives 22 V and the key accepts both topologies.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=199071&tabla=Cikk",
+      "solution_pages": [
+        3,
+        5
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=199071"
+    },
+    {
+      "id": "eotvos-1988-T~1",
+      "competition": "eotvos",
+      "year": 1988,
+      "part": "T",
+      "number": 1,
+      "title": "동전 두 개로 만든 납작한 아령의 미끄러짐",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_HistoricalReport_HU.pdf",
+      "problem_sha256": "59fd2a2473b9408bad35537f59d7bfc0e7746d833c2f43fca576f2abb136aeb4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1404/Tichy-RacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "sum_equal_magnitude_friction_opposite_distinct_local_velocities",
+      "grading_note": "The original drawing labels the struck coin and shows three possible paths. Write each coin’s lab velocity as translation plus rotation. The equal-magnitude friction forces are opposite to those different velocity directions, giving a net transverse component. The key neglects the individual coin radii.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=198985&tabla=Cikk",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=198985"
+    },
+    {
+      "id": "eotvos-1988-T~2",
+      "competition": "eotvos",
+      "year": 1988,
+      "part": "T",
+      "number": 2,
+      "title": "정육면체 도선 회로를 지나는 전하",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_HistoricalReport_HU.pdf",
+      "problem_sha256": "59fd2a2473b9408bad35537f59d7bfc0e7746d833c2f43fca576f2abb136aeb4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1404/Tichy-RacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "take_signed_projected_area_and_optimize_flux_direction",
+      "grading_note": "The original cube drawing fixes the four diagonals of the spatial loop. Two face-normal projections consist of oppositely oriented triangles and cancel, and the third has area a². The area vector then proves no oblique field yields more total charge.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=198985&tabla=Cikk",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=198985"
+    },
+    {
+      "id": "eotvos-1988-T~3",
+      "competition": "eotvos",
+      "year": 1988,
+      "part": "T",
+      "number": 3,
+      "title": "두 개의 작은 구멍과 평면거울",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_HistoricalReport_HU.pdf",
+      "problem_sha256": "59fd2a2473b9408bad35537f59d7bfc0e7746d833c2f43fca576f2abb136aeb4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1404/Tichy-RacsAdam.pdf",
+      "statement_pages": [
+        2,
+        3
+      ],
+      "grading_status": "use_mirror_phase_to_suppress_one_or_both_apertures",
+      "grading_note": "Place the mirror on the source side and tune the virtual-source path differences. Suppression at one tiny aperture removes two-source fringes, and suppression at both gives near darkness. The official report distinguishes the finite-aperture minimum from literally blocking the openings.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=198985&tabla=Cikk",
+      "solution_pages": [
+        3,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=198985"
+    },
+    {
+      "id": "eotvos-1987-T~1",
+      "competition": "eotvos",
+      "year": 1987,
+      "part": "T",
+      "number": 1,
+      "title": "경사각이 다른 빗면에서 굴러 내려오는 공의 발열",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_HistoricalReport_HU.pdf",
+      "problem_sha256": "ea8f32b0bd715aee89f6371655941f0817c0fd2e6bfe45c77c99cb2d0b0228fa",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1303/TichyRacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "separate_rolling_and_slipping_then_optimize_dissipated_energy",
+      "grading_note": "The official key assumes a homogeneous solid sphere. Below the no-slip threshold there is no heat. Above it, find both kinetic energies after the common vertical drop and maximize their missing fraction, giving about 32.85 degrees.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=198874&tabla=Cikk",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=198874"
+    },
+    {
+      "id": "eotvos-1987-T~2",
+      "competition": "eotvos",
+      "year": 1987,
+      "part": "T",
+      "number": 2,
+      "title": "헬륨과 수증기로 나뉜 피스톤의 위치와 온도",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_HistoricalReport_HU.pdf",
+      "problem_sha256": "ea8f32b0bd715aee89f6371655941f0817c0fd2e6bfe45c77c99cb2d0b0228fa",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1303/TichyRacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "include_saturation_free_motion_end_stop_and_all_vapour_regimes",
+      "grading_note": "Equal pressures and the helium ideal-gas law determine position while liquid and vapour coexist. At low temperature the piston hits the water-side stop. At about 113 °C the last liquid evaporates and the two-gas volume ratio stays fixed in the key’s ideal model.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=198874&tabla=Cikk",
+      "solution_pages": [
+        3,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=198874"
+    },
+    {
+      "id": "eotvos-1987-T~3",
+      "competition": "eotvos",
+      "year": 1987,
+      "part": "T",
+      "number": 3,
+      "title": "코일 근처에 매단 연철 조각",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_HistoricalReport_HU.pdf",
+      "problem_sha256": "ea8f32b0bd715aee89f6371655941f0817c0fd2e6bfe45c77c99cb2d0b0228fa",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1303/TichyRacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "distinguish_fixed_ac_voltage_from_fixed_current",
+      "grading_note": "The original asks about a small displacement, while the Korean text describes oscillation. At fixed alternating voltage, doubling the winding raises its inductive reactance fourfold. In the ideal inductive model ampere-turns decrease and the attraction weakens.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=198874&tabla=Cikk",
+      "solution_pages": [
+        4,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=198874"
+    },
+    {
+      "id": "eotvos-1970-T~1",
+      "competition": "eotvos",
+      "year": 1970,
+      "part": "T",
+      "number": 1,
+      "title": "은과 알루미늄으로 된 반쪽 원통의 회전",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_TS.pdf",
+      "problem_sha256": "5bfd9a30b6b022e8b83f370af381e0fa802fd8687d3387c69b0495a6c10d3899",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2021/03/fizszem-202102-tichy-vanko-vigh_12_02_47_1615201367.5205.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "check_effective_potential_barrier_before_evaluating_one_turn",
+      "grading_note": "Combine the off-axis cylinder gravitational energy with the hanging mass work. With equal masses the cylinder completes a turn and both kinetic energies determine its speed. With mass ratio one eighth it turns back before the saddle, making the requested post-turn speed inapplicable.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=197171&tabla=Cikk",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=197171"
+    },
+    {
+      "id": "eotvos-1970-T~2",
+      "competition": "eotvos",
+      "year": 1970,
+      "part": "T",
+      "number": 2,
+      "title": "사람의 근력으로 나는 비행기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_TS.pdf",
+      "problem_sha256": "5bfd9a30b6b022e8b83f370af381e0fa802fd8687d3387c69b0495a6c10d3899",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2021/03/fizszem-202102-tichy-vanko-vigh_12_02_47_1615201367.5205.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "minimize_power_using_lift_constraint_and_wing_weight",
+      "grading_note": "Eliminate speed or area with horizontal force and lift balance and include the mass cost of the wing. The optimum has wing weight half the payload and requires about 910 W under the stated aerodynamic coefficients. The conclusion is tied to this design and sustained effort.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=197171&tabla=Cikk",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=197171"
+    },
+    {
+      "id": "eotvos-1970-T~3",
+      "competition": "eotvos",
+      "year": 1970,
+      "part": "T",
+      "number": 3,
+      "title": "회절 격자를 붙인 렌즈로 본 슬릿의 상",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2020_TS.pdf",
+      "problem_sha256": "5bfd9a30b6b022e8b83f370af381e0fa802fd8687d3387c69b0495a6c10d3899",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2021/03/fizszem-202102-tichy-vanko-vigh_12_02_47_1615201367.5205.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "combine_lens_magnification_with_two_grating_order_families",
+      "grading_note": "The screen first images the slit with a fourfold magnification. Then the grating shifts its blue and red images by about 10 and 15 mm per low order respectively. The coincident order pairs appear mixed in colour, as does the central image.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=197171&tabla=Cikk",
+      "solution_pages": [
+        3,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=197171"
+    },
+    {
+      "id": "eotvos-1966-T~1",
+      "competition": "eotvos",
+      "year": 1966,
+      "part": "T",
+      "number": 1,
+      "title": "수평 탁자 위 두 구슬의 충돌과 에너지",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "problem_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "preserve_spins_during_collision_then_track_two_slips",
+      "grading_note": "In the homogeneous solid-sphere model, the perfectly elastic central collision exchanges translational velocities while preserving spins. The two contacts then slip oppositely until pure rolling resumes. Account for both translational and rotational energies and the heat during slip.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    },
+    {
+      "id": "eotvos-1966-T~2",
+      "competition": "eotvos",
+      "year": 1966,
+      "part": "T",
+      "number": 2,
+      "title": "진공 속 백열 도선이 내는 가시광",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "problem_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "hold_resistance_fixed_while_maximizing_visible_power_fraction",
+      "grading_note": "Fixed voltage and absorbed power fix resistance, hence length divided by cross-sectional area. Changing dimensions at that ratio changes radiating area and equilibrium temperature. An optimum requires a spectral model and a definition of the visible band, which the statement leaves unspecified.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    },
+    {
+      "id": "eotvos-1966-T~3",
+      "competition": "eotvos",
+      "year": 1966,
+      "part": "T",
+      "number": 3,
+      "title": "물에 비친 달의 상과 물결의 진폭",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2016_TS.pdf",
+      "problem_sha256": "6f534f302c044a86ecb743bb52782fff455675b1d65f1708567503ccf59d15c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/uploads/2017/08/fizszem-20170708-tichy-vanko-vigh_11_09_24_1504170564.3743.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "combine_moon_diameter_with_double_angle_surface_reflection",
+      "grading_note": "In a far-view small-slope model, the surface-normal tilt changes the reflected angle by twice the local slope angle. Use both extrema of a sinusoid and add the intrinsic lunar diameter before inferring wave amplitude.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    },
+    {
+      "id": "eotvos-1965-T~1",
+      "competition": "eotvos",
+      "year": 1965,
+      "part": "T",
+      "number": 1,
+      "title": "도르래에 걸쳐 풀려 내려가는 줄의 속력",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "problem_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_two_gravitational_energy_regimes_before_and_after_release",
+      "grading_note": "While the rope straddles the pulley, integrate the potential energies of both hanging lengths. Once the shorter end clears, switch to free fall of the whole rope. The second depth exceeds the rope’s length.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196673&tabla=Cikk",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196673"
+    },
+    {
+      "id": "eotvos-1965-T~2",
+      "competition": "eotvos",
+      "year": 1965,
+      "part": "T",
+      "number": 2,
+      "title": "원판 여섯 개로 만든 축전기의 최대 전기용량",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "problem_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "maximize_combined_central_disk_and_outer_annular_capacitances",
+      "grading_note": "Alternating the three large plates creates two annular capacitors across gaps of width 2d. This sacrifices two central overlaps but increases total capacitance. The key gives six times the elementary small-disc capacitance and half the surface charge density on active annuli.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196673&tabla=Cikk",
+      "solution_pages": [
+        2,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196673"
+    },
+    {
+      "id": "eotvos-1965-T~3",
+      "competition": "eotvos",
+      "year": 1965,
+      "part": "T",
+      "number": 3,
+      "title": "휘어진 두꺼운 유리판 속의 빛",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2015_TS.pdf",
+      "problem_sha256": "58c149484075fa37c4e77295830eda74d48a7a97458b0b9e4a4919a62a2f77c4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1601/Eotvosversenyrol_2015.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_worst_impact_parameter_then_check_straight_extension",
+      "grading_note": "The curved-panel drawing shows a ray entering normally. The ray nearest the inner edge has the limiting incidence angle at the outer wall. The official condition for all entry positions is outer-to-inner radius ratio at most the glass refractive index in air. The straight extension preserves confinement.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196673&tabla=Cikk",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196673"
+    },
+    {
+      "id": "eotvos-1964-T~1",
+      "competition": "eotvos",
+      "year": 1964,
+      "part": "T",
+      "number": 1,
+      "title": "두 경사면 위에서 도르래로 연결된 상자",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "problem_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "intersect_static_tension_intervals_for_both_inclines",
+      "grading_note": "For each box find the full tension interval allowed by static friction, then require the two intervals to overlap. The official report labels the 30 degree box as 1 for its numerical mass-ratio inequality. The coefficient must be interpreted as the limiting static coefficient.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196573&tabla=Cikk",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196573"
+    },
+    {
+      "id": "eotvos-1964-T~2",
+      "competition": "eotvos",
+      "year": 1964,
+      "part": "T",
+      "number": 2,
+      "title": "아홉 개의 정사각형 저항 회로망",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "problem_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "short_circuit_central_square_and_merge_symmetric_nodes",
+      "grading_note": "The whole square grid has nine cells. Merge the four central conductor nodes, then use diagonal and terminal-exchange symmetry to merge equal-potential nodes. Series-parallel reduction gives 1.6R.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196573&tabla=Cikk",
+      "solution_pages": [
+        2,
+        2
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196573"
+    },
+    {
+      "id": "eotvos-1964-T~3",
+      "competition": "eotvos",
+      "year": 1964,
+      "part": "T",
+      "number": 3,
+      "title": "볼록렌즈로 본 코르크 마개",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2014_TS.pdf",
+      "problem_sha256": "133415b69df0c8ff86652c68ae367a898562ec675b9b99ff20b69bbf1ef6823e",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/old/archivum/fsz1501/TichyG_VankoP_VighM.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "locate_axial_eye_beyond_the_image_side_focus",
+      "grading_note": "The Hungarian task asks whether the cylindrical side can be seen, while the initial front face is in clear focus. Its virtual side generators form a truncated cone whose extensions pass through the focus. The side can become visible when the coaxial eye is moved beyond that focus.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196573&tabla=Cikk",
+      "solution_pages": [
+        2,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196573"
+    },
+    {
+      "id": "eotvos-1963-T~1",
+      "competition": "eotvos",
+      "year": 1963,
+      "part": "T",
+      "number": 1,
+      "title": "회전하는 막대의 베어링 마찰",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_HistoricalReport_HU.pdf",
+      "problem_sha256": "59fd2a2473b9408bad35537f59d7bfc0e7746d833c2f43fca576f2abb136aeb4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1404/Tichy-RacsAdam.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "derive_signed_bearing_reactions_and_compare_load_scaled_torques",
+      "grading_note": "The overhung load gives opposite-signed vertical bearing reactions with magnitudes in ratio two to one. With shaft weight neglected, both the drive and available friction torque scale with the applied weight. The given coefficient cannot keep the shaft stationary for any positive load.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196472&tabla=Cikk",
+      "solution_pages": [
+        1,
+        1
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196472"
+    },
+    {
+      "id": "eotvos-1963-T~2",
+      "competition": "eotvos",
+      "year": 1963,
+      "part": "T",
+      "number": 2,
+      "title": "직렬 축전기와 코일로 전구 전류 일정하게 하기",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_HistoricalReport_HU.pdf",
+      "problem_sha256": "59fd2a2473b9408bad35537f59d7bfc0e7746d833c2f43fca576f2abb136aeb4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1404/Tichy-RacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "read_actual_boucherot_topology_and_cancel_load_dependence",
+      "grading_note": "The picture shows a series lamp string shunting the inductor, with a capacitor in series with the parallel pair. Equal capacitive and inductive reactances cancel the resistance-dependent part of the lamp current formula. The Korean wording may be read as connecting the individual lamps in parallel.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196472&tabla=Cikk",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196472"
+    },
+    {
+      "id": "eotvos-1963-T~3",
+      "competition": "eotvos",
+      "year": 1963,
+      "part": "T",
+      "number": 3,
+      "title": "안경 렌즈를 쓴 선명한 시야 범위",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2013_HistoricalReport_HU.pdf",
+      "problem_sha256": "59fd2a2473b9408bad35537f59d7bfc0e7746d833c2f43fca576f2abb136aeb4",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1404/Tichy-RacsAdam.pdf",
+      "statement_pages": [
+        2,
+        2
+      ],
+      "grading_status": "apply_near_and_far_accommodation_limits_with_lens_offset",
+      "grading_note": "A one-dioptre lens has focal length one metre. For the near limit it must form a virtual image 23 cm in front of itself to match the eye’s 25 cm accommodation. Convert both object bounds back to distance measured from the eye.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=196472&tabla=Cikk",
+      "solution_pages": [
+        3,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=196472"
+    },
+    {
+      "id": "eotvos-1962-T~1",
+      "competition": "eotvos",
+      "year": 1962,
+      "part": "T",
+      "number": 1,
+      "title": "세 개의 매달린 공 위의 작은 공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_HistoricalReport_HU.pdf",
+      "problem_sha256": "ea8f32b0bd715aee89f6371655941f0817c0fd2e6bfe45c77c99cb2d0b0228fa",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1303/TichyRacsAdam.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "use_three_dimensional_contact_geometry_and_opening_threshold",
+      "grading_note": "Reduce the three identical supports by symmetry and use the common suspension point and sphere centres for the force triangles. At the marginal load the large spheres lose their mutual contact force. The key obtains 2.276 kp and explains why a displaced small sphere then drops.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=200808&tabla=Cikk",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=200808"
+    },
+    {
+      "id": "eotvos-1962-T~2",
+      "competition": "eotvos",
+      "year": 1962,
+      "part": "T",
+      "number": 2,
+      "title": "세 원통의 전기 저항",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_HistoricalReport_HU.pdf",
+      "problem_sha256": "ea8f32b0bd715aee89f6371655941f0817c0fd2e6bfe45c77c99cb2d0b0228fa",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1303/TichyRacsAdam.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "include_radial_resistance_of_end_discs_and_finite_contact",
+      "grading_note": "Each end-disc current spreads radially from the measuring contact, while the shell current is axial. The ideal point-contact resistance diverges, so compare differences with a common finite contact radius. The official order is I < II < III.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=200808&tabla=Cikk",
+      "solution_pages": [
+        3,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=200808"
+    },
+    {
+      "id": "eotvos-1962-T~3",
+      "competition": "eotvos",
+      "year": 1962,
+      "part": "T",
+      "number": 3,
+      "title": "유리창에서 반사된 햇빛",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_2012_HistoricalReport_HU.pdf",
+      "problem_sha256": "ea8f32b0bd715aee89f6371655941f0817c0fd2e6bfe45c77c99cb2d0b0228fa",
+      "issuer_statement": "https://fizikaiszemle.elft.hu/archivum/fsz1303/TichyRacsAdam.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "add_angular_diameters_along_apparent_solar_motion",
+      "grading_note": "Use a reflected observer to project the round window into an angular ellipse, then take a central transit along its major axis. The Sun’s finite angular diameter adds to the window’s angular size. The official numerical estimate uses the nominal daily angular rate.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "official_solution": "https://db.komal.hu/KomalHU/showpdf.phtml?id=200808&tabla=Cikk",
+      "solution_pages": [
+        4,
+        4
+      ],
+      "solution_status": "contemporary_competition_report_read_online",
+      "issuer_solution": "https://db.komal.hu/KomalHU/cikk.phtml?id=200808"
+    },
+    {
+      "id": "eotvos-1949-T~1",
+      "competition": "eotvos",
+      "year": 1949,
+      "part": "T",
+      "number": 1,
+      "title": "중력 방향의 편차와 추선",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1949_T_HU.pdf",
+      "problem_sha256": "3d0f053bf2a44f09c9c426c462f73216454ec6ad9fb332e5ea2d6b1801a12dd1",
+      "issuer_statement": "https://elft.hu/wp-content/uploads/2016/11/Eotvos-verseny_1949.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "resolve_centrifugal_acceleration_and_compare_small_plumb_tilts",
+      "grading_note": "Use the spherical-Earth model in the statement. At 45 degrees the centrifugal acceleration has both outward radial and equatorward components. Vary the radial gravitational term by the stated fractions and compare the resulting small directions.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    },
+    {
+      "id": "eotvos-1949-T~2",
+      "competition": "eotvos",
+      "year": 1949,
+      "part": "T",
+      "number": 2,
+      "title": "백열전구의 필라멘트",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1949_T_HU.pdf",
+      "problem_sha256": "3d0f053bf2a44f09c9c426c462f73216454ec6ad9fb332e5ea2d6b1801a12dd1",
+      "issuer_statement": "https://elft.hu/wp-content/uploads/2016/11/Eotvos-verseny_1949.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "couple_electrical_resistance_and_nonblackbody_emitting_area",
+      "grading_note": "Use the given radiative temperature exponent 4.5 and cylindrical surface area, together with the fixed lamp voltage and wire resistance. Exact dimensions in the second part depend on tungsten resistivity at the two temperatures or an explicitly stated approximation.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    },
+    {
+      "id": "eotvos-1949-T~3",
+      "competition": "eotvos",
+      "year": 1949,
+      "part": "T",
+      "number": 3,
+      "title": "탐조등의 증폭 계수",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1949_T_HU.pdf",
+      "problem_sha256": "3d0f053bf2a44f09c9c426c462f73216454ec6ad9fb332e5ea2d6b1801a12dd1",
+      "issuer_statement": "https://elft.hu/wp-content/uploads/2016/11/Eotvos-verseny_1949.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "distinguish_directional_luminous_intensity_from_illumination_and_flux",
+      "grading_note": "Identify luminous intensity as flux per solid angle and illumination as flux incident per area. An optical system concentrates existing light by changing angular spread; the stated aperture alone cannot fix the historical candlepower without source luminance, angular spread or optical loss data.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    },
+    {
+      "id": "eotvos-1949-T~4",
+      "competition": "eotvos",
+      "year": 1949,
+      "part": "T",
+      "number": 4,
+      "title": "벽에 튕기는 고무공",
+      "problem_pdf": "https://haslalab.org/pdfx/eotvos/Eotvos_1949_T_HU.pdf",
+      "problem_sha256": "3d0f053bf2a44f09c9c426c462f73216454ec6ad9fb332e5ea2d6b1801a12dd1",
+      "issuer_statement": "https://elft.hu/wp-content/uploads/2016/11/Eotvos-verseny_1949.pdf",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "grading_status": "unfold_the_vertical_wall_reflection_and_keep_flight_time",
+      "grading_note": "Treat the quoted speed and angle as the incident values at the floor hit. The first elastic impact reverses vertical speed and the wall reverses only horizontal speed. The wall-to-landing distance follows by unfolding the horizontal path.",
+      "numerical_rubric_status": "not_published_in_exam_or_report",
+      "solution_status": "official_solution_not_located"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_43072a257ca1d0604547eb0c206188bc9e8a8debf448ba59bc48fcd1f9b38c99",
+      "source_id": "src_8ceb250dc6192a9e8381f0fd711a246d395234109b8ddd2ee6dd18631f65760d",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2025,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Analogue electronic neuron",
+      "filename": "EuPhO_2025_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2025_E1_EN.pdf",
+      "sha256": "6c91cd58d0266c668e82d54b598534a7396f0e775b8fa026a175979fad7db461",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 10.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2025_E1_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2025_S1.pdf",
+      "official_solution_sha256": "69d817eb9eaae478ab3b8e131451af7d77c0b1ed2f18e9f95ea8ea7cf73d24ab",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2025_S1.pdf#page=1",
+      "grading_status": "test_loaded_output_and_validate_logit_fit",
+      "grading_note": "Use the observed reachable maximum as the prescribed approximation to saturation amplitude, then fit the transformed activation curves over useful nonsaturated values. The final output offset depends on series source resistance and loading.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        1,
+        12
+      ],
+      "official_section_maximum_points": [
+        0.5,
+        0.5,
+        1.5,
+        3.5,
+        1.5,
+        2.5
+      ],
+      "result": "eupho-experiment-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_06788891c1f8c8b2b1dd42835c5123161d0d1ef19158421f64a0459296c2668b",
+      "source_id": "src_b61a65b685e4a9f86fc550e060633aef936248ed534597230c148748b6c8478a",
+      "locator": "experiment/E2",
+      "competition": "eupho",
+      "year": 2025,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Hidden pattern",
+      "filename": "EuPhO_2025_E2_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2025_E2_EN.pdf",
+      "sha256": "d26b44e7be1161849eb13ef9dc8be6a44d45909afa0cba31bbe851b1f3d3786a",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "maximum_points": 10,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2025_E2_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2025_S2.pdf",
+      "official_solution_sha256": "49f09768d47c261398e70f2f73c5403d884db75358e5ac412676ecb95c5555e6",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2025_S2.pdf#page=1",
+      "grading_status": "identify_independent_diffraction_scales",
+      "grading_note": "Separate primary diffraction from the additional line sampling and use the figure’s angular convention. The four inferred spatial scales need distinct measurements and explicit uncertainty estimates.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        4,
+        10
+      ],
+      "official_section_maximum_points": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "result": "eupho-experiment-2025-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

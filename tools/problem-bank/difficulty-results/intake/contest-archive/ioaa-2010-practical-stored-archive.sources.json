@@ -1,0 +1,817 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_eaf31377664b8d8ec064886d6eaed343dd2f6de6126647f446f1e73b1185aebb",
+      "source_id": "src_12f0ac929df9a1617732412e1e7ca83765cfbea7322ac940f7b33dfae37776ef",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Calibrate a CCD image and measure apparent motion",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2010_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-D1_EN.pdf",
+      "sha256": "70b9d88261489a1f95a9335d90a1669ab791bdf91f08a8752e7d0371521c6b46",
+      "pages": 6,
+      "page_range": [
+        1,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-D1_EN.pdf",
+      "grading_note": "Match the CCD frame to the original field map, infer the sensor and image scales, compare seeing with diffraction and track two moving objects across separate exposures.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2010_Q-D1_S.pdf",
+      "official_solution_sha256": "4fcce193b7d1db79bcf98e9d1d8991e5801440a138ab2250e5f66ff5166eeb76",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-D1_S.pdf",
+      "maximum_points": 35,
+      "official_section_scores": {
+        "star_registration": 2,
+        "field_outline": 2,
+        "sensor_size": 4,
+        "seeing": 4,
+        "diffraction": 4,
+        "one_arcsecond_seeing": 3,
+        "first_object_speed": 3,
+        "second_object_speed": 3,
+        "hypotheses_a": 2,
+        "hypotheses_b": 3,
+        "hypotheses_c": 3,
+        "hypotheses_d": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2010_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "4fcce193b7d1db79bcf98e9d1d8991e5801440a138ab2250e5f66ff5166eeb76",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "official_partial_credit_policies": [
+        {
+          "section": "star_registration",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The key assigns 0.5 per star and caps this item at 2. The prompt requests five marked matches."
+        },
+        {
+          "section": "diffraction",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "Accept a visible wavelength from 450 to 650 nm and compare the Airy diameter with measured seeing."
+        },
+        {
+          "section": "one_arcsecond_seeing",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "Distinguish the about 0.66-pixel FWHM from the about 2.3-pixel printed profile. The key rounds the FWHM to one before scaling and separately grants two points for 2.3 pixels."
+        },
+        {
+          "section": "first_object_speed",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "The key allows ±10 percent for each angular speed. Use the timestamps printed in the two image captions for the second object."
+        },
+        {
+          "section": "second_object_speed",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The printed time interval is 1087.1 seconds. The solution uses 1047 seconds. Both estimates are close enough for the stated ten-percent tolerance."
+        },
+        {
+          "section": "hypotheses_a",
+          "kind": "explicit_deduction",
+          "pdf_page": 3,
+          "condition": "Retain the publisher’s scoring split for answers a–d. Its wording gives a deduction of one for a wrong choice and excludes choice e from scoring."
+        },
+        {
+          "section": "hypotheses_d",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The key rejects different sky-plane velocity projections, which are possible for general circular orbit inclinations. Review the underlying geometrical assumption."
+        }
+      ],
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 70,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "star_registration",
+        "one_arcsecond_seeing",
+        "second_object_speed",
+        "hypotheses_d"
+      ],
+      "independent_reference": {
+        "second_exposure_midpoint_separation_seconds": 1087.1,
+        "image_scale_arcsec_per_pixel": 1.51367,
+        "one_arcsecond_seeing_fwhm_pixels": 0.661,
+        "one_arcsecond_seeing_printed_width_pixels": 2.312,
+        "second_object_speed_arcsec_per_second_for_8_pixels": 0.01114
+      },
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_004763136096bc7cc0ed04d304059301a809162fc507fe6ca056c40edd60bc92",
+      "source_id": "src_16e397b9fc8699f12f30a3ffc2a25de780a3692a49b861f9d9dc646bf6014e1e",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Compare pulsation in the V and R light curves of KZ Hydrae",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2010_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-D2_EN.pdf",
+      "sha256": "05213b177dfe84ce1be98b7df4d3b638927c413641dede79dbe45eb909e46e21",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-D2_EN.pdf",
+      "grading_note": "Build two 36-row differential light curves, use the check star to measure photometric repeatability and estimate interband phase lag from fitted maxima.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2010_Q-D2_S.pdf",
+      "official_solution_sha256": "cf6878ee3a8399f30fdc823fbce08f18fd632538923cd082074c177ae92643dd",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-D2_S.pdf",
+      "maximum_points": 35,
+      "official_section_scores": {
+        "light_curves": 6,
+        "average_v": 4,
+        "average_r": 4,
+        "precision_v": 4,
+        "precision_r": 4,
+        "periods": 4,
+        "amplitudes": 4,
+        "phase_delay": 5
+      },
+      "official_section_maximum_points": [
+        6,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2010_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "cf6878ee3a8399f30fdc823fbce08f18fd632538923cd082074c177ae92643dd",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-D2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified_with_documented_correction",
+      "official_partial_credit_policies": [
+        {
+          "section": "precision_v",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "Compute precision from the check-star column. The printed notation reuses the variable star labels even though the cited result corresponds to the check star scatter."
+        },
+        {
+          "section": "phase_delay",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "The key allows a signed delay within 0.025 of a cycle from zero. Compare fitted brightness peaks, corresponding to magnitude minima."
+        }
+      ],
+      "answer_format": "data_analysis",
+      "paper_maximum_points": 70,
+      "independent_reference": {
+        "rows_per_band": 36,
+        "mean_variable_magnitudes": [
+          -0.248333,
+          0.126861
+        ],
+        "check_star_sample_scatter_mag": [
+          0.083782,
+          0.010967
+        ],
+        "local_quadratic_periods_days": [
+          0.059,
+          0.059825
+        ],
+        "first_peak_r_minus_v_in_cycles": -0.00418
+      },
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7798bae2c2018bcf67bd5bfa8c9b9249ac3d121c108d526b2788bd3148351ec5",
+      "source_id": "src_ff7f8697e84334e435b1a3caf41190faf2fe217018b9dcdd07bef13e2ea55cd1",
+      "locator": "experiment/TEL1",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "TEL1",
+      "title": "Find the assigned Messier object or star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2010_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "sha256": "9bc116246f25cda739a7d462e04a4d3a63097691316c49246abf01cbcdd50d60",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "grading_note": "Select an observing route and locate the assigned field. The original proceedings list M15, M27 or a specified star.",
+      "answer_format": "observational_task",
+      "original_observation_material": "exact_examiner_target_and_telescope_field",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_numbered_key_or_point_allocation_in_proceedings",
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_4a5ac382c7f98b47f93372328025b95835c69a39016286440efa840cab25499e",
+      "source_id": "src_ff7f8697e84334e435b1a3caf41190faf2fe217018b9dcdd07bef13e2ea55cd1",
+      "locator": "experiment/TEL2",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "TEL2",
+      "title": "Estimate the magnitude of the assigned star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2010_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "sha256": "9bc116246f25cda739a7d462e04a4d3a63097691316c49246abf01cbcdd50d60",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "grading_note": "Compare the assigned star with visible references and estimate its visual magnitude.",
+      "answer_format": "observational_task",
+      "original_observation_material": "assigned_star_comparison_field_and_station_reference",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_numbered_key_or_point_allocation_in_proceedings",
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_f4932cd5ffa00f1d13cd1b354d8a7672f7d8fc98c3c69cefce2753556035f255",
+      "source_id": "src_ff7f8697e84334e435b1a3caf41190faf2fe217018b9dcdd07bef13e2ea55cd1",
+      "locator": "experiment/TEL3",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "TEL3",
+      "title": "Measure the separation of an assigned pair",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2010_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "sha256": "9bc116246f25cda739a7d462e04a4d3a63097691316c49246abf01cbcdd50d60",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "grading_note": "Use the telescope field or a calibrated reference to determine an angular distance.",
+      "answer_format": "observational_task",
+      "original_observation_material": "assigned_pair_and_station_angle_calibration",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_numbered_key_or_point_allocation_in_proceedings",
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_59b5e5daaa8215623956746bbabb425f42c73d2a2e3dbc54c0ecfb919efdcdd2",
+      "source_id": "src_ff7f8697e84334e435b1a3caf41190faf2fe217018b9dcdd07bef13e2ea55cd1",
+      "locator": "experiment/TEAM",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "TEAM",
+      "title": "Assemble and align a team telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2010_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "sha256": "9bc116246f25cda739a7d462e04a4d3a63097691316c49246abf01cbcdd50d60",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "grading_note": "Assemble the equatorial mount and optical tube, balance both axes and make a rough polar alignment under ten-minute team timing.",
+      "answer_format": "observational_task",
+      "original_observation_material": "station_telescope_mount_and_examiner_observation",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_S.pdf",
+      "official_solution_sha256": "5bad937a8733ae2bdd18d6ac261a682617a07b869a1778348abfc6741d30e553",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_S.pdf",
+      "original_evidence_role": "group_task_embedded_in_stored_telescope_paper",
+      "observation_or_projection_minutes": 10,
+      "marking_scheme_status": "verified_relative_weights_no_absolute_cap",
+      "relative_marking_weights": {
+        "timing": 0.5,
+        "collaboration": 0.2,
+        "assembly_errors": 0.3
+      },
+      "relative_marking_policy": "Judge balance on both axes, correct accessory placement, tightened screws and approximate polar alignment within the 30 percent assembly component.",
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_8e1de9af2d29ff351666dab1d256c2daa63754ae54cf52335fb304fa96cca256",
+      "source_id": "src_ff7f8697e84334e435b1a3caf41190faf2fe217018b9dcdd07bef13e2ea55cd1",
+      "locator": "experiment/PL1",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 5,
+      "problem_code": "PL1",
+      "title": "Identify five indicated constellations in the Beijing sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2010_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "sha256": "9bc116246f25cda739a7d462e04a4d3a63097691316c49246abf01cbcdd50d60",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "grading_note": "Orient to a dated fixed sky and identify five constellations selected by the examiner during the display.",
+      "same_question_as": "q_dda7dc5a52fa5b5cddb728c2213c5f7e0044357323fa855781505027fd50fba9",
+      "grading_eligible": false,
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ],
+      "state": "label_reused",
+      "full_score_depends_on_equipment_or_data": true
+    },
+    {
+      "id": "q_ac549a9ca0d05611ac2714264bf24050ffaf21ccf260458075bea3739d925098",
+      "source_id": "src_ff7f8697e84334e435b1a3caf41190faf2fe217018b9dcdd07bef13e2ea55cd1",
+      "locator": "experiment/PL2",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 6,
+      "problem_code": "PL2",
+      "title": "Name five constellations crossed by the celestial equator",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "IOAA_2010_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "sha256": "9bc116246f25cda739a7d462e04a4d3a63097691316c49246abf01cbcdd50d60",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O1_EN.pdf",
+      "grading_note": "Trace zero declination on the date-equator and identify five distinct official constellation regions.",
+      "same_question_as": "q_eb3455476bd4412b3b6a39a73c8cf837f266daa6671bf94d00ffaf536d211f0d",
+      "grading_eligible": false,
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ],
+      "state": "label_reused",
+      "full_score_depends_on_equipment_or_data": true
+    },
+    {
+      "id": "q_dda7dc5a52fa5b5cddb728c2213c5f7e0044357323fa855781505027fd50fba9",
+      "source_id": "src_4a2c9cd470d961173795221e2e7038790f2cb589d4e333ce726141b3affb3f99",
+      "locator": "experiment/PL1",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "PL1",
+      "title": "Identify five indicated constellations in the Beijing sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2010_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "sha256": "aef03daf15eef403b945e21f7918914f53900d16b7cb6dfafbfabfb7809d5cd3",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "grading_note": "Orient to a dated fixed sky and identify five constellations selected by the examiner during the display.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "official_solution_sha256": "c0e3cdec2e888bae72c82bb1ff3ef2cdd2c4eb0b0468bd76d15bc97b1f6d29bc",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "maximum_points": 25,
+      "official_section_scores": {
+        "constellation_names": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "c0e3cdec2e888bae72c82bb1ff3ef2cdd2c4eb0b0468bd76d15bc97b1f6d29bc",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "constellation_names",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Five points per correct constellation. The fifth answer pairs the words Proxima Centauri with the abbreviation Sgr, so confirm the original displayed field before grading."
+        }
+      ],
+      "answer_format": "observational_task",
+      "original_observation_material": "original_beijing_sky_display_and_examiner_pointer_locations",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "constellation_names"
+      ],
+      "practice_prompt_scope": "section_ii_question_1_before_answer_key",
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_eb3455476bd4412b3b6a39a73c8cf837f266daa6671bf94d00ffaf536d211f0d",
+      "source_id": "src_4a2c9cd470d961173795221e2e7038790f2cb589d4e333ce726141b3affb3f99",
+      "locator": "experiment/PL2",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "PL2",
+      "title": "Name five constellations crossed by the celestial equator",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "IOAA_2010_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "sha256": "aef03daf15eef403b945e21f7918914f53900d16b7cb6dfafbfabfb7809d5cd3",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "grading_note": "Trace zero declination on the date-equator and identify five distinct official constellation regions.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "official_solution_sha256": "c0e3cdec2e888bae72c82bb1ff3ef2cdd2c4eb0b0468bd76d15bc97b1f6d29bc",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "maximum_points": 25,
+      "official_section_scores": {
+        "equatorial_constellations": 25
+      },
+      "official_section_maximum_points": [
+        25
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "c0e3cdec2e888bae72c82bb1ff3ef2cdd2c4eb0b0468bd76d15bc97b1f6d29bc",
+      "official_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "official_partial_credit_policies": [
+        {
+          "section": "equatorial_constellations",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "The key names seven constellations for five points each and six others for two points each, with at most five named answers contributing."
+        },
+        {
+          "section": "equatorial_constellations",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "For the full date-equator the IAU boundaries include several valid examples omitted by the key and exclude every name in its two-point list. The original planetarium may have imposed a view-dependent subset."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_eligible": false,
+      "observation_or_projection_minutes": 10,
+      "manual_grading_sections": [
+        "equatorial_constellations"
+      ],
+      "practice_prompt_scope": "section_ii_question_2_before_marking_criterion",
+      "independent_reference": {
+        "reference_epoch": 2010,
+        "sample_step_ra_degrees": 0.01,
+        "distinct_crossed_iau_constellations": [
+          "Aql",
+          "Aqr",
+          "CMi",
+          "Cet",
+          "Eri",
+          "Hya",
+          "Leo",
+          "Mon",
+          "Oph",
+          "Ori",
+          "Psc",
+          "Ser",
+          "Sex",
+          "Tau",
+          "Vir"
+        ],
+        "boundary_catalogue": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/42",
+        "boundary_table_sha256": "17407174f8d1e2771e4e693bc007d542b69ae0b604cec311774c7e91e146f196"
+      },
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e2fbc73465def858be64b61443be9a07609c39d3f8d8b5bf84b72ac30bbfa137",
+      "source_id": "src_4a2c9cd470d961173795221e2e7038790f2cb589d4e333ce726141b3affb3f99",
+      "locator": "experiment/PL3",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 3,
+      "problem_code": "PL3",
+      "title": "Estimate the month and lunar age from a planetarium sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2010_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "sha256": "aef03daf15eef403b945e21f7918914f53900d16b7cb6dfafbfabfb7809d5cd3",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "grading_note": "Estimate the date from the evening sky and infer lunar age from its appearance and geometry in the original scene.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "official_solution_sha256": "c0e3cdec2e888bae72c82bb1ff3ef2cdd2c4eb0b0468bd76d15bc97b1f6d29bc",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "maximum_points": 20,
+      "official_section_scores": {
+        "month": 10,
+        "lunar_age": 10
+      },
+      "official_section_maximum_points": [
+        10,
+        10
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "c0e3cdec2e888bae72c82bb1ff3ef2cdd2c4eb0b0468bd76d15bc97b1f6d29bc",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "official_partial_credit_policies": [
+        {
+          "section": "month",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "February earns ten, either adjacent calendar month earns five and other months earn zero."
+        },
+        {
+          "section": "lunar_age",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Approximately nine days earns ten. Eight or ten days earn seven. Seven or eleven earn three and the rest earn zero."
+        }
+      ],
+      "answer_format": "observational_task",
+      "original_observation_material": "original_beijing_2008_february_15_planetarium_display",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "observation_or_projection_minutes": 10,
+      "practice_prompt_scope": "section_ii_question_3_before_marking_criterion",
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_704eef73538f4314e1c6625085f91e66e2c514b5a6cafb8a4fa66d880738d1a2",
+      "source_id": "src_4a2c9cd470d961173795221e2e7038790f2cb589d4e333ce726141b3affb3f99",
+      "locator": "experiment/TEL1",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 4,
+      "problem_code": "TEL1",
+      "title": "Find the assigned Messier object or star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2010_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "sha256": "aef03daf15eef403b945e21f7918914f53900d16b7cb6dfafbfabfb7809d5cd3",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "grading_note": "Select an observing route and locate the assigned field. The original proceedings list M15, M27 or a specified star.",
+      "same_question_as": "q_7798bae2c2018bcf67bd5bfa8c9b9249ac3d121c108d526b2788bd3148351ec5",
+      "grading_eligible": false,
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "flags": [
+        "fig_unseen"
+      ],
+      "state": "label_reused",
+      "full_score_depends_on_equipment_or_data": true
+    },
+    {
+      "id": "q_e9d7a13630f8f3f6af1bd3aecef64b79c7756cb9c1e2b2e22d6ddaa9f3b68073",
+      "source_id": "src_4a2c9cd470d961173795221e2e7038790f2cb589d4e333ce726141b3affb3f99",
+      "locator": "experiment/TEL2",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 5,
+      "problem_code": "TEL2",
+      "title": "Estimate the magnitude of the assigned star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2010_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "sha256": "aef03daf15eef403b945e21f7918914f53900d16b7cb6dfafbfabfb7809d5cd3",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "grading_note": "Compare the assigned star with visible references and estimate its visual magnitude.",
+      "same_question_as": "q_4a5ac382c7f98b47f93372328025b95835c69a39016286440efa840cab25499e",
+      "grading_eligible": false,
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "flags": [
+        "fig_unseen"
+      ],
+      "state": "label_reused",
+      "full_score_depends_on_equipment_or_data": true
+    },
+    {
+      "id": "q_eab153583edc1cf316842a576c01795e36c5b0d7d140f350857fa75bfabc15a9",
+      "source_id": "src_4a2c9cd470d961173795221e2e7038790f2cb589d4e333ce726141b3affb3f99",
+      "locator": "experiment/TEL3",
+      "competition": "ioaa",
+      "year": 2010,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 6,
+      "problem_code": "TEL3",
+      "title": "Measure the separation of an assigned pair",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2010_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "sha256": "aef03daf15eef403b945e21f7918914f53900d16b7cb6dfafbfabfb7809d5cd3",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2010_Q-O2_EN.pdf",
+      "grading_note": "Use the telescope field or a calibrated reference to determine an angular distance.",
+      "same_question_as": "q_f4932cd5ffa00f1d13cd1b354d8a7672f7d8fc98c3c69cefce2753556035f255",
+      "grading_eligible": false,
+      "result": "ioaa-2010-practical-stored-archive.jsonl",
+      "flags": [
+        "fig_unseen"
+      ],
+      "state": "label_reused",
+      "full_score_depends_on_equipment_or_data": true
+    }
+  ]
+}

@@ -1,0 +1,1362 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_ac46916c13ddb544f8cc7d0836a76dd5e4b7f430af27468f1599b974fc66b5bf",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/1",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Travel time from the Oort cloud",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 1,
+        "criterion_2": 4,
+        "criterion_3": 4,
+        "criterion_4": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        72
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Estimate the semimajor axis from the aphelion of a very elongated orbit. The inward journey spans approximately half the Kepler period.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_945782864566d462fe9e5ce564a21211defdba1c1e911efcfd246812e729a77a",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/2",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Globular cluster population from escape speed",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "criterion_1": 5,
+        "criterion_2": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        72
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Use the cluster radius and edge escape speed to estimate total mass, then use the solar mass as the model mean mass per star.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_ecdcf534a3d6507c12fb5e10ee6b5ced9d7dc5c966e78e5ccebe286cb34e9f2a",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/3",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Voyager orbital class and the Sun’s magnitude",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        3,
+        3,
+        1,
+        2,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 3,
+        "criterion_2": 3,
+        "criterion_3": 1,
+        "criterion_4": 2,
+        "criterion_5": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        72
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "The sign of heliocentric specific orbital energy identifies the conic. The apparent solar magnitude changes by the distance-dependent flux ratio.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6ad2c7414477b1b031f2b4672c08032e7d280ca7069d7ac86937687b7ae7999a",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/4",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Duration of a Phobos pass",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 1,
+        "criterion_3": 2,
+        "criterion_4": 1,
+        "criterion_5": 2,
+        "criterion_6": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        73
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Find the tangent horizon at the Martian surface and divide the visible swept angle by the relative Phobos–Mars angular rate.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_b6a4410bc95cc2538dfcbe75a4a6e2fabeb4157fde9ac3e0b08d8e4c0439d4f5",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/5",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Matching radio and optical diffraction limits",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 2,
+        "criterion_4": 2,
+        "criterion_5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        74
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "For the same angular resolution the aperture scales linearly with wavelength. State the representative optical wavelength and allow values justified within the band.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_5",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "Credit a consistently stated representative optical wavelength and matching radio aperture within the scheme’s tolerance."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_704ad25ff888c2fca74f8eee2fbf4139f64338acacdc02f6a84ecda2ff6ac465",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/6",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 6,
+      "problem_code": "S6",
+      "title": "Earth’s ancient day length from tidal torque",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "rotational_mechanics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 1,
+        "criterion_4": 1,
+        "criterion_5": 2,
+        "criterion_6": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        74
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Use the prescribed spherical moment of inertia and integrate a constant braking torque backwards. The official text subtracts the speed increment while its roughly 420-day result uses the opposite sign.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_5",
+        "criterion_6"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_5",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "Use an angular speed larger in the past under tidal braking. The printed intermediate speed has the wrong sign of the increment."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_83df6a9ca2ba3b0468ad3d493a2e2c7e4417a266b6ea730dec395eb4152ac545",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/7",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 7,
+      "problem_code": "S7",
+      "title": "Conic classification after an orbital impulse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 2,
+        "criterion_4": 2,
+        "criterion_5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        74
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Identify the energy and angular-momentum conditions for each conic in the idealized instantaneous impulse model. The key uses directed angles where the question can be read as asking for ordinary angles between vectors.",
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_1",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "An ordinary angle between vectors and an equivalent directed angle both describe valid geometries when stated consistently."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_25e2f1bb368cc95166a6289e615254b3767ed50bcd6c62b592f4d6f8155a29fe",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/8",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 8,
+      "problem_code": "S8",
+      "title": "Dust-grain size at radiation–gravity balance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_radiation",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 2,
+        "criterion_4": 2,
+        "criterion_5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        75
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Radiation pressure scales with intercepted area and gravity with grain mass. The solution calculates a radius of roughly half a micrometre, and the requested diameter is twice that.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_5"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_5",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 4,
+          "condition": "The key’s final value is a radius. Double it for the requested diameter."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6e7be16733da6327a85d8407f54f00692b8e2e62113149d9e0009367b8377c34",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/9",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 9,
+      "problem_code": "S9",
+      "title": "Projected stellar covering fraction of a galaxy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "photometry",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        1,
+        1,
+        3,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 1,
+        "criterion_4": 1,
+        "criterion_5": 3,
+        "criterion_6": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        75
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Compute the mean surface brightness of a solar disk and compare it to the galaxy’s surface brightness in the same angular units. The brightness ratio gives the projected covering fraction.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_f1a25680c6ae301bbd6aeee6688f8f51518d2496fde0b3027630f05a7dca189b",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/10",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 10,
+      "problem_code": "S10",
+      "title": "Proton motion through an idealized magnetic layer",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "charged_particle_motion",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 4,
+        "criterion_3": 3,
+        "criterion_4": 1
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        76
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Within the ideal uniform belt, the trajectory is a circular arc and relativistic momentum sets its curvature. The key overstates the energy for the stated field and thickness.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "criterion_4"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "criterion_4",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 5,
+          "condition": "For a radius equal to the stated uniform layer thickness, use the relativistic momentum relation consistently with the supplied field. The printed numerical estimate differs by about a factor of two."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_2647b6f42267bda299ef53d79811d7f3f7256a8374c8e416735187347619deb4",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/11",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 11,
+      "problem_code": "S11",
+      "title": "Galaxy star-formation redshift",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        5,
+        3,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 5,
+        "criterion_2": 3,
+        "criterion_3": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        76
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Use the supplied matter-era redshift–age relation for the observed galaxy, subtract the stellar age interval, and invert to obtain the formation-redshift range.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_16184f855f53e24931ed976d80389d083f366b12a1cb30b1385b8f279384334b",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/12",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 12,
+      "problem_code": "S12",
+      "title": "Precessional visibility of Sirius and Canopus",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 3,
+        "criterion_4": 1,
+        "criterion_5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        76
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Transform each star to ecliptic latitude to bound declination during precession. Compare the extrema with the local rising threshold, accounting for the convention that 47 degrees is the full cone angle.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8057d5c52638a93e5cadf42aa9d12ffc9a4e73b168ecb67c3b4eb4adb458ecbc",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/13",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 13,
+      "problem_code": "S13",
+      "title": "Galactic equator in local horizontal coordinates",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 4,
+        "criterion_4": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        76,
+        77
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Find the north Galactic pole in the observer’s horizontal frame at the stated sidereal time, then impose orthogonality for each point on the Galactic equator.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_47e47e9b149e5fa5ff2181994caaf87002bccbc4fd160b344d6609726fe16f6a",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/14",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 14,
+      "problem_code": "S14",
+      "title": "Solar neutrino flux estimate",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        4,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 4,
+        "criterion_2": 4,
+        "criterion_3": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        6,
+        6
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        77
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Divide the prescribed solar energy flux by the energy per stellar fusion cycle, with a MeV-to-joule conversion, then use the stated neutrino yield per cycle.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_1a7ad413877e74b8091bcf170a5a2bea81bec6ecc4da4f24b0a261a0babcc0e1",
+      "source_id": "src_9170ada6fcc3ac12de31286970a13bccc7a9c167cd2557b153beb818306b2fcd",
+      "locator": "theory/S/15",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T1",
+      "problem_number": 15,
+      "problem_code": "S15",
+      "title": "Temperature of the cosmic background at redshift ten",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2011_T1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T1_EN.pdf",
+      "sha256": "c40c67755e95600094554cab69760350647fc712ec66c3cb9b35e67eed597db3",
+      "pages": 4,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Short%20Problem%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "criterion_1": 2,
+        "criterion_2": 2,
+        "criterion_3": 4,
+        "criterion_4": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        6,
+        6
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        77
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Cosmological expansion stretches every wavelength by the same redshift factor. Use Wien’s relation for the unchanged blackbody spectral shape.",
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_8255bb695fbc93e5ec83406f7baca6e4a333cb16b967e7aabe555d74520d910f",
+      "source_id": "src_31897e545fe78a0533bc4ae1f3e4d66278a5ad25067265f32c359de2ec3f6559",
+      "locator": "theory/L/1",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Stellar and orbital parameters from an exoplanet transit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2011_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T2_EN.pdf",
+      "sha256": "9c1344707fd0604b6aef962ef86006de039c14ff99ec3c8634a248fcb7c878f1",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Long%20Problems%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 30,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        6,
+        12,
+        4,
+        4,
+        4
+      ],
+      "official_section_scores": {
+        "transit_angle": 6,
+        "orbital_speed": 12,
+        "orbital_radius": 4,
+        "stellar_radius": 4,
+        "stellar_mass": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        7,
+        7
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        78
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Combine contact-to-contact orbital phase and line-of-sight velocity change to infer speed. Use circular motion, edge-on transit geometry and negligible planet radius to estimate the four scales. The speed unit in the key is a typo.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "orbital_speed"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "orbital_speed",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 7,
+          "condition": "Use kilometres per second for the speed derived from the stated Doppler difference. The subsequent radius and mass computations in the key use that unit."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_97dc079e6efc14c4f2bcc143203e148f506500eefc8794c5512b0757307d070b",
+      "source_id": "src_31897e545fe78a0533bc4ae1f3e4d66278a5ad25067265f32c359de2ec3f6559",
+      "locator": "theory/L/2",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Elliptical galaxy luminosity with a spectral correction",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "IOAA_2011_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T2_EN.pdf",
+      "sha256": "9c1344707fd0604b6aef962ef86006de039c14ff99ec3c8634a248fcb7c878f1",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Long%20Problems%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 30,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        3,
+        9,
+        3,
+        9,
+        3,
+        3
+      ],
+      "official_section_scores": {
+        "bolometric_distance": 3,
+        "spectral_flux": 9,
+        "absolute_reference": 3,
+        "filter_ratio": 9,
+        "magnitude": 3,
+        "membership": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        8,
+        9
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        79,
+        80
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Apply a luminosity distance and wavelength-bin redshift factor before the band correction. The spectral slope gives a positive correction to observed modulus. The displayed absolute-magnitude equation and its numerical substitution have opposite signs.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "magnitude",
+        "membership"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "magnitude",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 9,
+          "condition": "Subtract the magnitude band correction from the observed-minus-distance modulus to recover the rest-frame magnitude. This agrees with the numerical substitution and the spectral flux ratio."
+        },
+        {
+          "section": "membership",
+          "kind": "accepted_alternative",
+          "pdf_page": 9,
+          "condition": "The luminosity for a cluster-distance ordinary elliptical is inconsistent with the given cap. Its exclusion under that premise does not establish a foreground location."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_d8b790d14afc0b495781b5d2dfc78506516fd27e53a073d61c543eb34e9cdd5d",
+      "source_id": "src_31897e545fe78a0533bc4ae1f3e4d66278a5ad25067265f32c359de2ec3f6559",
+      "locator": "theory/L/3",
+      "competition": "ioaa",
+      "year": 2011,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "L3",
+      "title": "Gravitational binding from stellar astrometry",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_dynamics",
+      "filename": "IOAA_2011_T2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2011_T2_EN.pdf",
+      "sha256": "9c1344707fd0604b6aef962ef86006de039c14ff99ec3c8634a248fcb7c878f1",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/5th%20IOAA%202011/Long%20Problems%202011%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 30,
+      "points_basis": "issuer_paper_and_stepwise_rubric",
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        4,
+        4,
+        2,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "radial_separation": 2,
+        "ra_separation": 2,
+        "dec_separation": 2,
+        "angular_separation": 3,
+        "projected_separation": 2,
+        "spatial_separation": 3,
+        "proper_motion": 4,
+        "transverse_speed": 4,
+        "velocity_bound": 2,
+        "escape_comparison": 4,
+        "conclusion": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_solution_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "issuer_solution": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2011_TS.pdf",
+      "official_marking_scheme_sha256": "a2a320fdff944bd2bfd2d119abbb887f476ec22d5d85e8530268635f553e16a6",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "issuer_marking_scheme": "https://olimpicos.net/files/ioaa/IOAA_2011_S1-18.pdf",
+      "official_marking_scheme_folios": [
+        81
+      ],
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "official_constants_page_range": [
+        1,
+        1
+      ],
+      "grading_note": "Convert each proper-motion vector from its own tangent basis and distance, then project the relative velocity on a direction perpendicular to both sightlines. The two missing radial velocities allow both bound and unbound solutions for these data.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "angular_separation",
+        "projected_separation",
+        "spatial_separation",
+        "proper_motion",
+        "transverse_speed",
+        "velocity_bound",
+        "escape_comparison",
+        "conclusion"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "angular_separation",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 10,
+          "condition": "Use a spherical separation and include declination when interpreting right-ascension angles."
+        },
+        {
+          "section": "velocity_bound",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 10,
+          "condition": "For two different sightlines, subtract space-velocity components in a common basis. The cross-sightline projection is the component unaffected by either radial velocity."
+        },
+        {
+          "section": "conclusion",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 10,
+          "condition": "The radial-velocity-independent bound is about 0.35 km/s, below the approximately 0.49 km/s escape speed. Both binding outcomes are consistent with the supplied data."
+        }
+      ],
+      "result": "ioaa-2011-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_f54c5d5e019454ab44d780ca9ad9402ad0891fc3ba6f7257b6a0335defb3b73b",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC1",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC1",
+      "paper_part": "MC1",
+      "problem_number": 1,
+      "problem_code": "MC1",
+      "title": "The stars observed with the telescope",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC1S.pdf",
+      "official_solution_sha256": "742ae7ba78341762f006e7e600d02eda145486703fa6b8e90624a591224d251d",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Use the objective-to-pupil collecting area ratio, neglecting throughput losses.",
+      "original_figure_pdf_pages": [
+        1
+      ],
+      "independent_reference": {
+        "light_gathering_ratio": 2500
+      },
+      "grading_status": "source_verified",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c92915e0bfea93e5ca5eea6dc482a6be164298bc3804720e9dc5ca1ae26a1e9b",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC2",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC2",
+      "paper_part": "MC2",
+      "problem_number": 2,
+      "problem_code": "MC2",
+      "title": "The Sun on the Horizon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        1,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC2S.pdf",
+      "official_solution_sha256": "cf1f89a3483e102bb85e36c46d6f11e9a08209f69b7089ab7d5e6ec4148c69e7",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_verified_with_numeric_correction",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Given the stated one-disk displacement approximation, calculate twice the apparent angular solar radius. The key uses 0.0098 rad instead of 0.00928 rad, leaving the same nearest choice.",
+      "independent_reference": {
+        "angular_diameter_arcmin": 31.9024
+      },
+      "rubric_reference": {
+        "key_value_arcmin": 33.7
+      },
+      "grading_status": "source_verified_with_documented_correction",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_0b05af19c8b52b42360f2f11d814f7541de3db21e41036aaf26a8299ba36a36c",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC3",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC3",
+      "paper_part": "MC3",
+      "problem_number": 3,
+      "problem_code": "MC3",
+      "title": "The escape velocity",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC3S.pdf",
+      "official_solution_sha256": "e113b30f2e1badefeb0c41049e187d236cf4e2c140e405e0324e9942bc086a36",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_supports_original_reference_frame",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "Use the heliocentric frame and the stated neglect of the Earth-to-Sun potential contribution. The reprinted key heading refers to an Earth-relative launch, whereas its calculation and the original answer are heliocentric.",
+      "independent_reference": {
+        "heliocentric_escape_speed_km_per_s": 42.42641
+      },
+      "grading_status": "source_verified_with_documented_correction",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_504c8a8279d7d349090ed3b9e8a3602d3fe4522e5a61cd602bc3f3660a53c268",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC4",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC4",
+      "paper_part": "MC4",
+      "problem_number": 4,
+      "problem_code": "MC4",
+      "title": "The Terrestrial Satellite",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC4S.pdf",
+      "official_solution_sha256": "d65b898407afd5cea405049fa4562dec00ffdbbae9a54333e1643bcfea33c4ae",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_with_prompt_conflict",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "The key chooses A using focused finite-distance magnification f/(h-f). The original diagram fixes the plate in the focal plane, where the chief-ray centroid scale is f/h. These agree to leading order for h much larger than f.",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "manual_grading_sections": [
+        "image_scale"
+      ],
+      "grading_status": "source_verified_with_documented_correction",
+      "grading_eligible": false,
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_d4303d1c3d456e0baedbac7d90a44dfbd2f4319a6ba9e5c5eadf0ea53537b7b9",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC5",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC5",
+      "paper_part": "MC5",
+      "problem_number": 5,
+      "problem_code": "MC5",
+      "title": "Andromeda Galaxy Rotation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC5S.pdf",
+      "official_solution_sha256": "b4394b634f2dd3a339079f9ecfe9ba1ebe694ae10f137e0c63abe11a4185a13e",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_solution_for_related_variant",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "B",
+      "grading_note": "Use the combined mass in the two-body version of Kepler’s third law. The supplied key concerns a different diffraction question, but its intermediate Kepler expression matches the stored test.",
+      "independent_reference": {
+        "orbital_period_years": 68512150412
+      },
+      "grading_status": "source_verified_with_variant_key",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5beb9920539b0badc812fcc0fa4921ba154288bde74baf9307d03d12be0983fa",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC6",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC6",
+      "paper_part": "MC6",
+      "problem_number": 6,
+      "problem_code": "MC6",
+      "title": "The Sun as seen from Saturn",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC6S.pdf",
+      "official_solution_sha256": "aa0680af9474f4fbe88e03755ccb3cd550d79b70eb27c13527e71fb90774f365",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Divide the angular diameter by the distance factor and convert arcminutes to radians.",
+      "independent_reference": {
+        "angular_diameter_radians": 0.00097573
+      },
+      "grading_status": "source_verified",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_65dd37501b8717012128d2751f58a5aed8d9cb07ceccaee0a72eeadeb88d80db",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC7",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC7",
+      "paper_part": "MC7",
+      "problem_number": 7,
+      "problem_code": "MC7",
+      "title": "Balls Suspended inside a Terrestrial Satellite",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC7S.pdf",
+      "official_solution_sha256": "82872bb36cd3772fafdf8fac2316bef13cc517a3b67e3ccb04031aa3b39a3b23",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "All masses share the reference angular speed. To first order the radial effective acceleration at offsets ±d is ±3GMd/r³. The two masses on the middle-radius path have zero radial residual.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "independent_reference": {
+        "tension_coefficients_a_b_c_d": [
+          0,
+          3,
+          3,
+          0
+        ]
+      },
+      "grading_status": "source_verified",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_af6fcd6b51228e75da8201dd02d620132e3bbf81c29d2470061748c529694ba5",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC8",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC8",
+      "paper_part": "MC8",
+      "problem_number": 8,
+      "problem_code": "MC8",
+      "title": "Spaceship to the Sun",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC8S.pdf",
+      "official_solution_sha256": "98c6b5ff243da3d51a185058bd3043f3f5d4ce17cad697f2a62d98f30c8b7227",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "C",
+      "grading_note": "The key uses radial free fall from heliocentric rest, obtained as half the period of the degenerate ellipse. The finite solar surface changes the time by well below one percent.",
+      "independent_reference": {
+        "time_to_center_seconds": 5568465.9,
+        "time_to_surface_seconds": 5567629.08
+      },
+      "grading_status": "source_verified",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_6af2925386ecd0351deab67d9d8124dcf01b0dbd56d438d228998d1699458cfc",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC9",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC9",
+      "paper_part": "MC9",
+      "problem_number": 9,
+      "problem_code": "MC9",
+      "title": "The Moon, seen on the way to the Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC9S.pdf",
+      "official_solution_sha256": "333ece8b2a53a92ca60315b4d19d1e15d24465e1a1f54a2bc51cc576538f9d10",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_solution_for_different_prompt",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "D",
+      "grading_note": "The stored question halves the numerical solar magnitude to −13.42, then uses the magnitude difference and inverse-square law. The supplied solution instead requires equal flux to the Sun, with a different set of options.",
+      "independent_reference": {
+        "target_magnitude": -13.42,
+        "moon_distance_km": 275633.01
+      },
+      "grading_status": "source_verified_with_variant_key",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_51151354b7ce0e5a602ad0ffeb4abdf603638b0a61ff366d6d6fdb59da879bdc",
+      "source_id": "src_57b7f48b51dec8c8a88b6afcc53d499726388e70f1e49e25d55013b4a122acc4",
+      "locator": "theory/MC10",
+      "competition": "ioaajr",
+      "year": 2022,
+      "part": "MC10",
+      "paper_part": "MC10",
+      "problem_number": 10,
+      "problem_code": "MC10",
+      "title": "The luminosity of a star",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAAJr_2022_MC_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "sha256": "5cad4ad0161ec71b5b5da77f7dcda1429515af4662dbfdaf4e459e8040dd15de",
+      "pages": 5,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2022_MC_EN.pdf",
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2022_MC10S.pdf",
+      "official_solution_sha256": "12555481c6258f0dec9b1117e715f0940eae0fb0dbc14affba0a8c80b304d232",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "point_allocation_evidence": "equal allocation inferred from ten single-choice tasks and the printed 100-point block total",
+      "marking_scheme_status": "issuer_worked_solution_verified",
+      "answer_format": "single_choice",
+      "answer_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reference_correct_option": "A",
+      "grading_note": "Use the Stefan–Boltzmann scaling to obtain the surface-radius ratio at half the solar temperature.",
+      "independent_reference": {
+        "stellar_to_solar_radius_ratio": 40
+      },
+      "grading_status": "source_verified",
+      "result": "ioaajr-2022-mc-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,1589 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_6498f2059672a829d3e06fb5033c5aafce196cb60c3c8caa30a22d87d831a55c",
+      "source_id": "src_bb69b882a866d0bce46e7fda3a1216008254494af3b561d115a2df7843715c42",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2026,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Water Clock Experiment",
+      "filename": "APhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2026_E1_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "0ad0ca419f9952d294963e7ad8b38a4c8c6ee7d2defece211c8e5b64aa10fce4",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2026_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2026_S1.pdf",
+      "official_solution_sha256": "5de7b8d8e2aecd18b2eabbbc1976e527b25a62c09a2b3a11b6d6e34932376c76",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_official_measurement_and_graph_tolerances",
+      "grading_note": "The official scheme gives separate credit for repeat counts, the spread in times, measurement bands and log-log plot quality. Grade the clock design independently.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bab52f8886a8c52ecb2bbe4cd1b221988447908aee2c3a2b87fef9a54fa871cd",
+      "source_id": "src_8dbc2ac8f7086caf8bb44fdb234b7481d3903eed1da2cb202f1a7012c80fa83e",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2026,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Estimation of Unknown Resistance",
+      "filename": "APhO_2026_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2026_E2_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "19dd68d2d384b38eb234be3ad1b4c22b44f94ac610ccaf481c4a8e2e0f77252e",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2026_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2026_S2.pdf",
+      "official_solution_sha256": "12865fbd346447ab42a405c3ad723f39e1a0a11005e58d9bf6302364a37003a7",
+      "official_solution_page_range": [
+        1,
+        13
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "separate_adc_calibration_quantization_and_input_loading",
+      "grading_note": "Calibrate each ADC, then apply the official relative-error bands. The final correction models input impedance separately from count quantisation and can be evaluated only with a documented circuit.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a792f133341ce582fe923d6f97e38547bbb635609c83d605b577456c1bec9215",
+      "source_id": "src_03664489753b0050399ce5524011a1311a265eecfef6594d94ec675d4e5f3ee9",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2025,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Physics of Induction Cooking",
+      "filename": "APhO_2025_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2025_E_EN.pdf",
+      "language": "EN",
+      "pages": 12,
+      "sha256": "c9c8e9f6cb6396dc00257f5f7fb76171730be07678273ec8cff43e3474d93bf8",
+      "page_range": [
+        1,
+        12
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2025_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2025_S.pdf",
+      "official_solution_sha256": "76fb13ebe4c833b256717deec22415fbec185adea948814274cb857046a34616",
+      "official_solution_page_range": [
+        1,
+        19
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "separate_measured_and_derived_terms",
+      "grading_note": "Use separate source fits for self and mutual inductance and use RMS current in the effective-load model. The published cooling example limits its fit to the modelled interval and assumes an emissivity.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7a616d8a583d396b1c5061553bca92058f0e11b89fe0b2fd925476f79a9f4287",
+      "source_id": "src_cd24567919e25b0213e4c5da58a41f4f05370d4939611321bd2010169e0bfdeb",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2024,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Gyroscope",
+      "filename": "APhO_2024_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2024_E_EN.pdf",
+      "language": "EN",
+      "pages": 22,
+      "sha256": "97fcc45b99f4f0041227ff534f46554350e184ef3bbdfd2641f2287156f0dfac",
+      "page_range": [
+        1,
+        22
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2024_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2024_S.pdf",
+      "official_solution_sha256": "c4f783d3fe3e08a7ad1ab994ec3d057acf091017ec17b211047ad7363bf341bc",
+      "official_solution_page_range": [
+        1,
+        32
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "use_printed_nutation_point_total",
+      "grading_note": "Nutation Part F is 1.5 in the original. The solution heading says 2.1 but its detailed entries are 0.4, 1.0 and 0.1. In B.2 the visible line items add to 0.7, versus 0.8 in both the question and subsection heading; clarify the remaining 0.1 before exact automatic scoring.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_eb6fbc71a4660d5720194771ef389b57462e3a2c482f5deb4f541b4b001838af",
+      "source_id": "src_daf5b36fb2387425b8274cf45161ce6d5ae3e11d9d5af3a5359c3de0a4a44dc7",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2023,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Hertzian Contact Stress",
+      "filename": "APhO_2023_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2023_E1_EN.pdf",
+      "language": "EN",
+      "pages": 10,
+      "sha256": "86fa88c1728aaaed3203ff1da002a519c24fd9a623fcb2d44dbc270c1da3c24d",
+      "page_range": [
+        1,
+        10
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2023_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2023_S1.pdf",
+      "official_solution_sha256": "ce0ea1c5375d1a6dd89251af7c7b7a141cdd9a4075b273cf6fddefbba38316e2",
+      "official_solution_page_range": [
+        1,
+        15
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "grade_data_and_hertz_inference_separately",
+      "grading_note": "Give credit for original timing data and the regression before calculating the contact quantities. Compare the setup diagrams when interpreting which sphere touches and what the sensor trace represents.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a2bcd559c1de079bbf13edabe81b816140cef84fdff4ac7bf29b788bf39a218a",
+      "source_id": "src_cad38d3ff0ad9d070e9139c24db45310f209c1944f92c44735d0b1db689d979a",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2023,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Interference from a Thermally Deformed Surface",
+      "filename": "APhO_2023_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2023_E2_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "e81d29a298f6b0bdd0112b96b5ed66dc8116bec0eb9eefe4f916a6ab83a2fb1a",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2023_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2023_S2.pdf",
+      "official_solution_sha256": "b158d82e3f2197e3bbd774974afb45904c092893f4b276462eaa400a41e21952",
+      "official_solution_page_range": [
+        1,
+        9
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_measurement_bands_and_explicit_fringe_order",
+      "grading_note": "The source uses separate points for collecting data, graph coverage and the physical quantities obtained from the graph. Compare fringe order and angle conventions before assigning numeric marks.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a6d590da51735e6f95cb5cb00cda97bd67ef52b68819c0f04ef4d15dc285cd85",
+      "source_id": "src_4400387f47dac450f66f6a8bcf17a259ae815eb580d6333a951efdd22629459d",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2022,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Magnetic Black Box",
+      "filename": "APhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2022_E_EN.pdf",
+      "language": "EN",
+      "pages": 9,
+      "sha256": "4d41d4cf8c0dbbd626785426c5723e91abcd3430747bf6d42d11ad6aabf7e88f",
+      "page_range": [
+        1,
+        5
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2022_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2022_S.pdf",
+      "official_solution_sha256": "a139f2d8d348dbceaa9260bd162a0918d05f7b519a8520a5d4e6f3ccda299a35",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_simulator_data_and_separate_segments",
+      "grading_note": "The official solution distinguishes the two terminal-velocity segments from the wooden interval. Accept a consistent field-to-position model and a justified segmentation using the measured profile.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ecf2d74955595a637a3af156b4eb2e082944aa3f120ff82353115b218aac5fab",
+      "source_id": "src_4400387f47dac450f66f6a8bcf17a259ae815eb580d6333a951efdd22629459d",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2022,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Acoustic Black Box",
+      "filename": "APhO_2022_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2022_E_EN.pdf",
+      "language": "EN",
+      "pages": 9,
+      "sha256": "4d41d4cf8c0dbbd626785426c5723e91abcd3430747bf6d42d11ad6aabf7e88f",
+      "page_range": [
+        6,
+        9
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2022_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2022_S.pdf",
+      "official_solution_sha256": "a139f2d8d348dbceaa9260bd162a0918d05f7b519a8520a5d4e6f3ccda299a35",
+      "official_solution_page_range": [
+        13,
+        24
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "credit_trace_and_parameter_inference_independently",
+      "grading_note": "The question requires the chosen simulator inputs and working, and explicitly does not require error estimation. The official alternative for direction is acceptable when the frequency-extrema interpretation is consistent.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_238dcc335a7a8ea30921d1dab43ba7bb4aa3244c23376e3c9772643bb3ee5a5e",
+      "source_id": "src_ffb0c5d161db1cce25a23b39b25cce3b86b50d9cf4c9e496ef149deb2a4f8a40",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2021,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Elasticity of Cantilever",
+      "filename": "APhO_2021_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2021_E_EN.pdf",
+      "language": "EN",
+      "pages": 19,
+      "sha256": "56d0492d8ac3e1f64e466d2f0d158d765434cb5eca5b8f61ce98f6e3c2f954ba",
+      "page_range": [
+        1,
+        12
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2021_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2021_S.pdf",
+      "official_solution_sha256": "2059d13ba6681b3719ed0bfab422be5298ccec8c9a74a62dd762ea9c9ee7b6cb",
+      "official_solution_page_range": [
+        1,
+        8
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "carry_optical_calibration_into_later_fits",
+      "grading_note": "Use a stable trace for the baseline, propagate the optical lever calibration into the bilayer and adsorption fits, and allow consistent sign and length conventions.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a7870bc5f32323ad0438ef46d6e1d2a46723c6d5fcf28ba9bb6ae75c6eb24dc3",
+      "source_id": "src_ffb0c5d161db1cce25a23b39b25cce3b86b50d9cf4c9e496ef149deb2a4f8a40",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2021,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Exploring the Spatial Structure of the Sample with Optical Methods",
+      "filename": "APhO_2021_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2021_E_EN.pdf",
+      "language": "EN",
+      "pages": 19,
+      "sha256": "56d0492d8ac3e1f64e466d2f0d158d765434cb5eca5b8f61ce98f6e3c2f954ba",
+      "page_range": [
+        13,
+        19
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2021_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2021_S.pdf",
+      "official_solution_sha256": "2059d13ba6681b3719ed0bfab422be5298ccec8c9a74a62dd762ea9c9ee7b6cb",
+      "official_solution_page_range": [
+        9,
+        25
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "separate_fine_and_coarse_diffraction_features",
+      "grading_note": "Use the stated screen position within each part. Credit the orientation and lattice reconstruction from consistent coordinate choices, including equivalent rotated axes.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_43b9948c9a4d4bdcc22ec65ef8431640755230a269690f1d0837010b63d7f542",
+      "source_id": "src_00c5dfc86237a3f29c163c94f0b99c74ba0a0093dfe057dd0bf664902ec202c4",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2019,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Static Response of a Magnetically Active Fluid",
+      "filename": "APhO_2019_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2019_E1_EN.pdf",
+      "language": "EN",
+      "pages": 8,
+      "sha256": "ce8635a6dd13fd56c32ac484826f12556d73133649e26418f05b80230fe0262a",
+      "page_range": [
+        1,
+        8
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2019_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2019_S1.pdf",
+      "official_solution_sha256": "564ae055cbe63ba39002f842d36e072b689310cfc39c58fa59158a03142b5a55",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "reference_distance_to_ferrofluid_surface",
+      "grading_note": "The official C.2 fit requires the magnet-to-surface distance, including the stand offset, and distinguishes the valid log-log segment before the instability.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_50d919c7525e9702e3164bd34a9c763cd07c78da9971fce0d4f43d4b997004ab",
+      "source_id": "src_1886cd7a715226dec6a6c3f2a8439dac9ca0a5081eecfa6f1620ecdcbf4bca66",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2019,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Wave Pulses in a Magnetically Active Fluid",
+      "filename": "APhO_2019_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2019_E2_EN.pdf",
+      "language": "EN",
+      "pages": 8,
+      "sha256": "70cee4e2453c3a28268ff8fd434c5a3b37082c6152db1dd136c3645924b011b8",
+      "page_range": [
+        1,
+        8
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2019_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2019_S2.pdf",
+      "official_solution_sha256": "18e4de1e13b7cfedc4f4ad21ec2cee0e59b0b97cd5f2b5569d7c751081234fc5",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "accept_valid_data_region_and_uncertainties",
+      "grading_note": "Apply the varying-depth approximation only in the regime stated. Credit pulse shape and uncertainty independently from the measured change in speed, with the E1 comparison used for the depth explanation.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_21f366d21796c589de8ac8037b28b243d2f9b2d1b9042e745a2eef829cb28548",
+      "source_id": "src_50145ccb750c70ccd56732fb9963f492451edb74be52ca3ecff035d17df3d079",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2018,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Giant Magnetoresistance (GMR)",
+      "filename": "APhO_2018_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2018_E_EN.pdf",
+      "language": "EN",
+      "pages": 13,
+      "sha256": "07b973fcd31c221d7eb082ca1bfd722ef8bf45cc8599fe155dc54e10fa7c0d8d",
+      "page_range": [
+        1,
+        13
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2018_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2018_S.pdf",
+      "official_solution_sha256": "a83bdd045ca93469dd21a8fc13907a2d470d944ab55baebd08b6289df292d3c9",
+      "official_solution_page_range": [
+        1,
+        13
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "retain_bridge_configuration_and_field_references",
+      "grading_note": "Distinguish actual GMR elements from fixed references. Score calibration, hysteresis and each application separately and use the stated current and field direction conventions.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_06426d582abfd493f6f5edf0b9bdfb0cfc028bac0288911c9306940ce7b0ba0a",
+      "source_id": "src_9f9c93d07adb731533779ab745daec382bd2ccf981deef7da1b2494c6c5e679c",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2017,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Photonic Crystal",
+      "filename": "APhO_2017_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2017_E_EN.pdf",
+      "language": "EN",
+      "pages": 19,
+      "sha256": "82fa3c79ef2498ae80c0ce53c05641b1b84154f8e4eb743bac73d636e01023d3",
+      "page_range": [
+        1,
+        19
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2017_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2017_S.pdf",
+      "official_solution_sha256": "caa8ec6abf04d160409d8536d2172ddf7fbcd44544805344a3d4e1f089d83571",
+      "official_solution_page_range": [
+        1,
+        10
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "use_consistent_bragg_orders_and_measurement_models",
+      "grading_note": "Match spectral and laser minima under the same Bragg model. The samples intentionally omit some orders; apply the provided porosity and layer models only to the stated specimens.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_582a6d3c115b701ad61b813a9467d9888636e80c691cf085d93587ae50db7de0",
+      "source_id": "src_a76f1c4770c95f3c40fcf45ca228290f396c0ecd1d31cae75218e9d57bfec539",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2016,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Reflected Optical Diffraction Patterns from 1D Structures",
+      "filename": "APhO_2016_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2016_E1_EN.pdf",
+      "language": "EN",
+      "pages": 11,
+      "sha256": "993e29122ff52ef88b104f5a17bdc936028de49dab151ce12fe85f8c19017a45",
+      "page_range": [
+        1,
+        11
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2016_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2016_S1.pdf",
+      "official_solution_sha256": "861211a0b8d57d4afafa0b8d95ebdefc4d617a8c3a67dd5242b1f68d203f556b",
+      "official_solution_page_range": [
+        1,
+        14
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 12,
+      "grading_status": "use_signed_geometry_and_validate_selected_diffraction_orders",
+      "grading_note": "The original task is out of 12. Use the board coordinates and consistent order signs to infer groove spacings. The final RHEED scale requires reading the printed image.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_cdaf0a8ceec6783cbdc81e4a1b30dcb36ccb970fc44d80c015f3dc3568ec0833",
+      "source_id": "src_1ca71a1d754498f08bd304a86443833d0222e45187af55c95f8f1d50283b2a53",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2016,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Reflection Phase Shift of Metal",
+      "filename": "APhO_2016_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2016_E2_EN.pdf",
+      "language": "EN",
+      "pages": 10,
+      "sha256": "e8e0bb0c4a8c425dd0444bb3a7b8e8dfada5c85c9698ee34f94f8caeb75802df",
+      "page_range": [
+        1,
+        10
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2016_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2016_S2.pdf",
+      "official_solution_sha256": "faaecfd0f7d7dd8743a65d6f35c29b1b9e5045277fdcaa89cc29d3b857336179",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 8,
+      "grading_status": "use_both_scans_and_separate_peak_index_from_true_order",
+      "grading_note": "The original task is out of 8. Match the same peaks between both signed angular scans. Use the physical phase interval to resolve the integer offset, and accept the official graphical option without error analysis.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_992607f01ff86971399ba4989d079276084dfd65fa4ed8d85306e0ce6948f65d",
+      "source_id": "src_e2687426f63dc36701a3511b2469500b611533ae86754348e4da9f1e03e7cef5",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2015,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "The Piezoelectric Effect and Its Applications",
+      "filename": "APhO_2015_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2015_E_EN.pdf",
+      "language": "EN",
+      "pages": 22,
+      "sha256": "a4e3ebadf2f8eb572913b425bf0839876ae9df94d3739830cef75f4e4873bddb",
+      "page_range": [
+        1,
+        22
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2015_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2015_S.pdf",
+      "official_solution_sha256": "5821556a6e1b7935ccf47749ac069d8f9fa7d453c6c85ec997d5fd4d4b5b3d82",
+      "official_solution_page_range": [
+        1,
+        17
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "distinguish_material_parameters_resonance_modes_and_defect",
+      "grading_note": "Use separate fits for the electrical resonance and the temperature dependence. The two sound measurements must distinguish the resonant mode families before inferring rod properties or defect location.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6944a7a2587b9fdfe9af246bea31c81f501cb800f784a35965110ec417845517",
+      "source_id": "src_e69b5f2f825e863ae2c4aacdd19f929da08e286ac7b4a38109fb4478c5d1b855",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2014,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Speed of Ultrasonic Sound in Solution",
+      "filename": "APhO_2014_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2014_E_EN.pdf",
+      "language": "EN",
+      "pages": 14,
+      "sha256": "7dfd7f89dbb0b8285ffa395726ddcb611eda440e5717cc400070656b13c75098",
+      "page_range": [
+        1,
+        14
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2014_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2014_S.pdf",
+      "official_solution_sha256": "13091f2862a0e706a22b6dfc33a6e88d15f6a3f799af47d2e22cd44d215019d5",
+      "official_solution_page_range": [
+        1,
+        22
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "score_fringe_records_and_propagated_error_by_method",
+      "grading_note": "Both frequency methods need their own geometry and counts. The official tables allow alternative estimates and specified measurement deductions; use data-dependent error and interpolation for the salt task.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_8cb086cac6c1a26398b7f3daca5bed415f39f9b6e89b5ba2fd0f8209d60cdf4e",
+      "source_id": "src_17faedf52a6f47c0662b8a8582b766c466dc9c4fbe75dd63491546a4191e4cbc",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2013,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Wind Power and Its Metrologies",
+      "filename": "APhO_2013_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2013_E_EN.pdf",
+      "language": "EN",
+      "pages": 14,
+      "sha256": "2d93cde21ab176e76e952d08e7800647a55b5a8ddd42971169346786af147396",
+      "page_range": [
+        1,
+        14
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2013_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2013_S.pdf",
+      "official_solution_sha256": "26ff0f17a89530515f03bc804516709303e44917d62fbbf339b99e85303c17a2",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "distinguish_hot_wire_operating_modes_and_load_optimum",
+      "grading_note": "Keep fan calibration, ball drag, constant-temperature and constant-current wire measurements separate. Account for contact or lead resistance when comparing applied load and turbine power.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_00d41a688ffc570405bb78eb37cb0f50b65fd7107cb7df2793e7b766d5763fe1",
+      "source_id": "src_64033bc4e4cbe1f58fb26fa9f44359fb0ec072f66f8cc71067eb175ab33754ca",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2012,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Friction",
+      "filename": "APhO_2012_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2012_E1_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "ca2f846ae32935ade91cd5ab8ea7b0522c9a2030c394ee5f74272871ac49dbd8",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2012_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2012_S1.pdf",
+      "official_solution_sha256": "81acfeffdb197526f1d7de71eeaee3ddc5756e032c9a689a896c504821036744",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_threshold_interval_and_expanded_uncertainty",
+      "grading_note": "Use both static threshold readings. Convert the bracket to a standard uncertainty by the stated distribution and report the expanded interval with consistent rounding.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_16e852d167899bf83936ea1d27f128874fe702a244c41558456ef4bacf890a9e",
+      "source_id": "src_4d9a461fb66368f1aa35e5a92f2ec577a77249f8d43a129446394ffe5f2e10ce",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2012,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Electromagnetic Induction",
+      "filename": "APhO_2012_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2012_E2_EN.pdf",
+      "language": "EN",
+      "pages": 8,
+      "sha256": "0adf8eb388054ecb9e5230f9b6d291274782449a734880820a27910d6dc0fc4f",
+      "page_range": [
+        1,
+        8
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2012_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2012_S2.pdf",
+      "official_solution_sha256": "49dd930e281a6d9a8dbc4f59df15083263998286636691edef0bf0ce01c32fe7",
+      "official_solution_page_range": [
+        1,
+        14
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "preserve_ac_impedance_and_reflected_quantity_signs",
+      "grading_note": "Do not substitute the measured DC resistance for an effective AC resistance without the specified model. Credit both coupling calibration and the independent eddy-current comparison.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f0889a470e5c5a2f962c62568cdd97d6b224f1ad6aa3c3bc18b3b0ea066daa52",
+      "source_id": "src_9c57cc3e91328e27df13c9cbfba2e3890a9f6d2fc3d990378f3aa57c470731cf",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2011,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Levitation of Conductors in an Oscillating Magnetic Field",
+      "filename": "APhO_2011_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2011_E1_EN.pdf",
+      "language": "EN",
+      "pages": 5,
+      "sha256": "95d5181dfab61900b72a3f60121b4ee367ec23be206c13f535c8a62842bc761a",
+      "page_range": [
+        1,
+        5
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2011_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2011_S1.pdf",
+      "official_solution_sha256": "c549229f38bb1213fa9ce210defb34a4ae0a5db65faf8e9dd608ae7135366b0d",
+      "official_solution_page_range": [
+        1,
+        10
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "account_for_lead_resistance_and_common_force_zero",
+      "grading_note": "Use the supplied contact model or a four-terminal method for small resistance. The two force datasets require the same position origin before the inductance can be inferred.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c4f0cf0ef6e4d15786cd4117ac821d6276c17aab3742e688e2bf0ef74d2d0117",
+      "source_id": "src_f98e8faee0b521836510e3cc495bd995c5a4afd9a41abe4ebe81665a9d82a7a1",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2011,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "An Optical \"Black Box\"",
+      "filename": "APhO_2011_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2011_E2_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "854fa3ae6b55f46f15255d76be33d53197a7d077ef8a2ab5ca441158ed2462a6",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2011_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2011_S2.pdf",
+      "official_solution_sha256": "b6cef80d203337f05c7f66a835598c66ddb501c397909ae2fc60f0fe995b9db3",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "separate_white_light_refraction_and_interference",
+      "grading_note": "Identify pattern types from wavelength ordering and compare incidence sides. The sine condition, angular uncertainty and final inferred dimensions each earn distinct credit.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_370745b6c916ce77e19e941a19105d58d92dd6643a6379441ac7de8e207b259a",
+      "source_id": "src_3b10af08306ee0b0847d1984c578d776c8442e3bc4ce6e8a404589f2925118e4",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2010,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Magnetic Force Probe",
+      "filename": "APhO_2010_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2010_E1_EN.pdf",
+      "language": "EN",
+      "pages": 12,
+      "sha256": "aef95844872b4b95ba3ff57efd3db1f89a2f19b920bb32853aaed3025fb367f5",
+      "page_range": [
+        1,
+        12
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2010_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2010_S1.pdf",
+      "official_solution_sha256": "e7190d97f65eeac3877410c56b1b1493a6b8735a4fc36ee0c5b516f037d8493a",
+      "official_solution_page_range": [
+        1,
+        8
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "carry_resonance_calibration_into_force_gradient",
+      "grading_note": "Use the measured baseline resonance and the distance reference in the force-gradient fit. The second magnet is inferred from the combined spatial response with the published comparison method.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ae7d57f2881cb9d784bb8517b449d4ccd5c2603616122678c32ab58acd201769",
+      "source_id": "src_af23b87534285a6e165e4368f51a7d5cfc323906213ffdd91403d26842db1a76",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2010,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Understanding Semiconductor Lasers",
+      "filename": "APhO_2010_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2010_E2_EN.pdf",
+      "language": "EN",
+      "pages": 8,
+      "sha256": "8bf9e0f6498e7bdf115ef4cd8ca518b9aebc979a385b5a8e00660d27e5eafb66",
+      "page_range": [
+        1,
+        8
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2010_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2010_S2.pdf",
+      "official_solution_sha256": "50e85bc1ee96caaf1c1fc1335ee73f2e64c747eb8968cc1c6f8ba7c05cbdf303",
+      "official_solution_page_range": [
+        1,
+        12
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "distinguish_optical_calibration_threshold_and_differential_yield",
+      "grading_note": "Calibrate the conductance thermometer and avoid extrapolating through the wrong threshold regime. The final photon-per-electron quantity uses changes rather than a ratio of raw readings.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2eba05cd81a4f1922702869d583fd4916bc7334f1ac9e37ebeff47be3e18f749",
+      "source_id": "src_f7cbade2039124a0c420286d0bfb785b4900257c1e7fb98716a0e4f5ce28c32d",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2009,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "The Earth's Horizontal Magnetic Field",
+      "filename": "APhO_2009_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2009_E1_EN.pdf",
+      "language": "EN",
+      "pages": 4,
+      "sha256": "cdefbfb3aecf851389f96697d9615d2bdb2a54f6c26a1ec2617d29f8e0b86eb8",
+      "page_range": [
+        1,
+        4
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2009_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2009_S1.pdf",
+      "official_solution_sha256": "a30a5d566d1ce4538f6235d87d632b2972f4cc86505fe021c6048728699726d0",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "compare_alignment_and_reversal_using_period_fit",
+      "grading_note": "Keep the magnet-centre height and string configuration consistent across the field additions. The solutions use a plateau in period as the check for the string length.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7b3d52d530182504d62582d682bb6c54f2c795d6403b76d38087216fca48f524",
+      "source_id": "src_0bc77724b03e764ad8edb5675cd2d1822633bc87def629c5d954c5b585934264",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2009,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Oscillation of a Water-Filled Vessel",
+      "filename": "APhO_2009_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2009_E2_EN.pdf",
+      "language": "EN",
+      "pages": 5,
+      "sha256": "4418dcc2c2ee724758f2b17d768b0cdd14caa000f84b0fa4134fd92041caced6",
+      "page_range": [
+        1,
+        5
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2009_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2009_S2.pdf",
+      "official_solution_sha256": "4c9fbf670fbb8ac2d5df582b5f06b7ff11c744b2441afb53da6d26ea2ad1108c",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "distinguish_ideal_and_measured_rotational_participation",
+      "grading_note": "Use one coordinate convention for both torsional axes and separate the vessel components from the portion of liquid moving with it.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f3b8a32a41c3fe328865a9bed26b320ee7262703300b4e2d540bf24f5e831276",
+      "source_id": "src_f739c26e2a0e5274a37320f46a91e2777ee9b3a7ba81653e497fc2815ff15e4d",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2008,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "The Physics of Sound Waves",
+      "filename": "APhO_2008_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2008_E_EN.pdf",
+      "language": "EN",
+      "pages": 12,
+      "sha256": "596b055b99b4377ae5c5074e26703ee2b5328c65d6ad304dbd76e61795639018",
+      "page_range": [
+        1,
+        12
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2008_web.html",
+      "official_solution_review": "No matching marking scheme is linked in the archive",
+      "maximum_points": 20,
+      "grading_status": "hold_automatic_scoring_until_written_rubric_available",
+      "grading_note": "The source supplies four point totals but no linked official marking scheme. The subjective hearing measurements require alternative data or separate treatment for physics rating.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_89fd6643115f159174ccafa2b618749d64ee3a2e09386910f486d2499e201a98",
+      "source_id": "src_837ea4ce89c655a5ea0d8dd8c127dfcc05895e9f59485aec40656fee1e22200f",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2007,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Interference Method for the Thermal Expansion and Refractive Index of Glass",
+      "filename": "APhO_2007_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2007_E1_EN.pdf",
+      "language": "EN",
+      "pages": 7,
+      "sha256": "9a5a8fc5e42668f17791bc5f2ad2d218497a9cda9f716c45925b9d9c3a62e5f6",
+      "page_range": [
+        1,
+        7
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2007_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2007_S1.pdf",
+      "official_solution_sha256": "4fa58d1388272126188a213ca4dae7712d5740cb38d015b019ea365efca9ddd5",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_two_optical_configurations_and_propagate_uncertainty",
+      "grading_note": "The two fringe counts supply different linear combinations of expansion and refractive-index change. Accept a consistent sign and propagated uncertainty with measured temperatures.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e590474d67fba6eee1fee9e4a2031fe07e5165908acd7ca6259b3d49174b637d",
+      "source_id": "src_a2eb6cbd4ff9535143f99029ec87fe5b01486ee5c3cb84aef5b4c37a40779084",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2007,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Measurement of Liquid Electric Conductivity",
+      "filename": "APhO_2007_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2007_E2_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "0884a9574361373b5bcbc7b8aa6161e4fea6536ed3a03a1765cc2a41d15311dd",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2007_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2007_S2.pdf",
+      "official_solution_sha256": "a4c1e0b2c667b999129a50d71c6d732957843a97f37fc793107005b09065d6a0",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "fit_cell_response_and_report_slope_uncertainty",
+      "grading_note": "Separate the geometric cell factor and the measurement-range fit. The official solution accepts alternative slope-uncertainty methods.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ccb7ff74d5954345d0e2280334692f9a77949f09869775736e1b81103fd15c36",
+      "source_id": "src_63d000420fd2cbe6b4eea1ec122aa579b12858118d14deb1875a05aed1cdc627",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2006,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Specific Heat of Aluminium and Latent Heat of Evaporation",
+      "filename": "APhO_2006_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2006_E_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "7aa9a7c4ddcc796b3d38f2f5090f996f92f43bd12d29a57b82202ad77aa3d98c",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2006_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2006_S.pdf",
+      "official_solution_sha256": "8a9298a0b5100114db3447acb33fb64b7439094d92a94220bf5cbd37dd094323",
+      "official_solution_page_range": [
+        1,
+        11
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "carry_specific_heat_and_separate_background_evaporation",
+      "grading_note": "Use the 45 to 65 degree Celsius interval from the displayed original and propagate the measured aluminium result. The official scheme separates background evaporation from evaporation due to the sample.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_adf943e3a95e3d735b2d6cf2fa2423c279b42015805e0981dcce879cc22b8b59",
+      "source_id": "src_ab21a1532c3bb440de48cdb5561f871ff81c1641b625c5e99f27fadb9f29e827",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2005,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Determination of Shapes by Reflection",
+      "filename": "APhO_2005_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2005_E1_EN.pdf",
+      "language": "EN",
+      "pages": 4,
+      "sha256": "1f9646ae7281195ded465f2c62dd7b35d79116df6d2587ec549b94198d2b774d",
+      "page_range": [
+        1,
+        4
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2005_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2005_S.pdf",
+      "official_solution_sha256": "c31f77d190c7bb6b88eeb8cfe085ae5aec69d3dff8ac18c8e1772dd37fd6d53e",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_consistent_angle_unwrapping_and_geometric_tolerances",
+      "grading_note": "The solution uses changes in reflecting surface and angles, with uncertainty, to reconstruct side boundaries. Accept equivalent coordinate origins and rotations.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9d04dbc3f771fb89ea19b1a2c7b4a3ea1f70468fc3c5b3d656e01e0f43a24134",
+      "source_id": "src_3fcff19f6ed7ce451106ea972b03422c8a5b08a89518ed4983e9c758c92d8cbb",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2005,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Magnetic Braking on an Inclined Plane",
+      "filename": "APhO_2005_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2005_E2_EN.pdf",
+      "language": "EN",
+      "pages": 5,
+      "sha256": "a6c87eb8821385fd06b7793dd6c1849e37539afc4fbde2f125408d990df8b92e",
+      "page_range": [
+        1,
+        5
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2005_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2005_S.pdf",
+      "official_solution_sha256": "c31f77d190c7bb6b88eeb8cfe085ae5aec69d3dff8ac18c8e1772dd37fd6d53e",
+      "official_solution_page_range": [
+        8,
+        17
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "separate_speed_and_separation_power_law_fits",
+      "grading_note": "Use the terminal-speed balance, distinguish exponents inferred from the two independent sweeps, and carry measurement uncertainties through each fit.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4fc38a2e2484e37d628376a35060f9054ce46b65e8e789b8c8bc32d4844d5a1a",
+      "source_id": "src_fd3eec5d1bbce079e5b79b0495d28a1c8c81500dcc49c004484cd01a8de5c3f8",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2004,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Hall Effect and Magnetoresistivity",
+      "filename": "APhO_2004_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2004_E1_EN.pdf",
+      "language": "EN",
+      "pages": 3,
+      "sha256": "53a8726fe156936b693aa05f79a1b005c04211992f0e689254d89f540cae9012",
+      "page_range": [
+        1,
+        3
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2004_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2004_S1.pdf",
+      "official_solution_sha256": "99f373ffc1bbf5244cf4808d5875729fc0c1269020b5f1024748a992e731e1aa",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "allow_consistent_log_linear_methods_and_field_calibration",
+      "grading_note": "The official key accepts a slope range by graphical bounds or least squares. Keep the Hall angular calibration separate from the magnetoresistance fit.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bcdb4c730825c68c1d8d3233349658934276231183cb6e02f67e2c6b07e596e6",
+      "source_id": "src_98242d481d91b4210586331b9defb95f97f8949352beebfbfced398976c68954",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2004,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Black Box",
+      "filename": "APhO_2004_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2004_E2_EN.pdf",
+      "language": "EN",
+      "pages": 1,
+      "sha256": "9fd3020eb5986202b9e82cd734ed137812a33102ff04467def5243fe9876864c",
+      "page_range": [
+        1,
+        1
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2004_E2_web.html",
+      "official_solution_review": "No matching marking scheme is linked in the archive",
+      "maximum_points": 10,
+      "grading_status": "hold_automatic_scoring_until_written_rubric_available",
+      "grading_note": "The original circuit and the two five-point task totals are visible, but a matching official marking scheme is not linked. Numerical component values must come from the provided apparatus or measured data.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_01e917bdd6d33068cd3c44f53022e96cea584ea8d9a582e6a366332616482327",
+      "source_id": "src_839ee57e9615ace1a89de157a1d6405479e58f45ec3b66b9baaa07b0f80a7f14",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2003,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Determination of Capacitance",
+      "filename": "APhO_2003_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2003_E1_EN.pdf",
+      "language": "EN",
+      "pages": 2,
+      "sha256": "f0a9f7c1bcc6cc9d50f7a45b09e3aa37546e44b526e8d72171d57948a59e4037",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2003_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2003_S1.pdf",
+      "official_solution_sha256": "5f341c2056c7b8031cc54bd1a12274b013c6b86e27ec60485419cc3d017af66c",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "assess_two_capacitance_estimates_independently",
+      "grading_note": "Use the actual effective circuit resistance. Credit the power curve and the linearized complementary relation independently, with their own uncertainties.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6e99a946aa345103e22aa5f20fdccd3116cbaba6bac1fb35c3fb0557b1678d6d",
+      "source_id": "src_a7bf95a6e7fdcea49bcdbe241e63ba42609babbed35bbbb33738ca7e218e880d",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2003,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Cylindrical Bore",
+      "filename": "APhO_2003_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2003_E2_EN.pdf",
+      "language": "EN",
+      "pages": 3,
+      "sha256": "8595d41b2068a8c62eacbed0f901b237d2b2b408fbf44cee6d456bbd8585576c",
+      "page_range": [
+        1,
+        3
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2003_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2003_S2.pdf",
+      "official_solution_sha256": "b74d0ccdb23cdef9989cca6d8da291696de9c8231efc54079990c860c99feb21",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_two_boundary_crossings_and_graph_uncertainty",
+      "grading_note": "Keep both thread crossing positions and their separation when recovering the chord geometry. The later radius estimate needs a fit and appropriate error treatment.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_206735bd762ef1e12f4154c6120901515af5c6aea6fbf966b67806846586622e",
+      "source_id": "src_e21a92449028677ac96010698f4032ccbfa75bdedfd259a2e5f2454b59aba138",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2002,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Measurement of Reflectance and Determination of Refractive Index",
+      "filename": "APhO_2002_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2002_E1_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "9237fa34f2cc878c674a3108470370185cf1b2089cc68c097b67af56207acd4c",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2002_E1_web.html",
+      "official_solution_review": "No matching marking scheme is linked in the archive",
+      "maximum_points": 10,
+      "grading_status": "hold_automatic_scoring_until_written_rubric_available",
+      "grading_note": "No official solution is linked. The source gives the 1, 5 and 4 point totals. The Fresnel inversion requires consistent signs on either side of the Brewster angle.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_eec1fde22b7bb39dade7f96ef32f8d061b09778a6c286a0fb84814dc71c7cb8b",
+      "source_id": "src_625a3c78e22fe0963355e3855cd02beae86fe78a6ad019596688ce02d1bc7a33",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2002,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Frequency of Vibration of a Tuning Fork",
+      "filename": "APhO_2002_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2002_E2_EN.pdf",
+      "language": "EN",
+      "pages": 6,
+      "sha256": "ef5ca5755edd82c709aab080ff826f78e0ec500a0d49662e1fe7c6644d77b7e2",
+      "page_range": [
+        1,
+        6
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2002_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2002_S2.pdf",
+      "official_solution_sha256": "07a782e0200a30547e4844c85abdb3cdddf486427501c347dd241f6761622325",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 10,
+      "grading_status": "use_question_point_scale_and_flag_raw_table_total",
+      "grading_note": "The three printed tasks carry 2.7, 2.3 and 5.0 points. The detailed marking sheet columns sum to 100 raw marks while its last row prints 50. Use the problem’s proportional 10-point rubric after resolving the raw total.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a223bb1ea41e117fb42855c4e90c005fdf8f53b8658b62edd0d31bd88b0dbbf5",
+      "source_id": "src_a2ca9303c7fde071deacb64a5d89bc947b6204c71d0f115c8af3f6e403de709d",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2001,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Basic Characteristics of Solar Cells",
+      "filename": "APhO_2001_E_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2001_E_EN.pdf",
+      "language": "EN",
+      "pages": 7,
+      "sha256": "6fcabdb731d44bb140a1ca09baa16e51b36dc76dfe5779d5febb58ee0319576d",
+      "page_range": [
+        1,
+        7
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2001_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2001_S.pdf",
+      "official_solution_sha256": "4284106ce39c115cc62136b40248787d910d39379d51a4fe0a877317e42b11e0",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "grade_dark_and_illuminated_curves_separately",
+      "grading_note": "Use the stated optical-intensity reference. Grade the equivalent circuit, I–V quantities, intensity response and threshold estimates separately with the official range checks.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_54f633465041a520f468dd616d6c54eacde816756a744f5f07c1db1e40a47b1d",
+      "source_id": "src_bec7ddec4ec01669bdfcc969499ebf19c0cd84d97aff9264201c20c9df4b3c99",
+      "locator": "experiment/E1",
+      "competition": "apho",
+      "year": 2000,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Determination of the Density of Oil",
+      "filename": "APhO_2000_E1_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2000_E1_EN.pdf",
+      "language": "EN",
+      "pages": 2,
+      "sha256": "924cc744fd376956747380b27611ec2320b6a85fb6433051a9a0982b48dd19f5",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2000_E1_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2000_S.pdf",
+      "official_solution_sha256": "e5198201e36c039a7e08b171fd88cef7bf8a9c9816b8ea2511bfd185d27b0ffc",
+      "official_solution_page_range": [
+        2,
+        8
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "use_suggested_raw_rubric_and_two_calibrations",
+      "grading_note": "The published suggested raw point assignments add to 20. A water calibration and an oil series must both be used, and usable data points must lie within the tube’s uniform region.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ad803910a7c6e2831f89e03af180ed75b6b645fd79699251700fc70dc56163c6",
+      "source_id": "src_90ea5ceb3e79420c06f7bb0a05b583c7895fa1c6bf13f8a940cbf39bf9ff9a76",
+      "locator": "experiment/E2",
+      "competition": "apho",
+      "year": 2000,
+      "part": "E2",
+      "paper_part": "E2",
+      "title": "Determination of the Stefan–Boltzmann Constant",
+      "filename": "APhO_2000_E2_EN.pdf",
+      "origin": "releases/download/pdf-apho/APhO_2000_E2_EN.pdf",
+      "language": "EN",
+      "pages": 2,
+      "sha256": "4c52d3e748cfb5e7e2189bb229592b2b01b2ba0b18fd0547e331ce6f8e466d92",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_type": "written",
+      "source_parse_status": "text_staged",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/apho2000_E2_web.html",
+      "official_solution": "releases/download/pdf-apho/APhO_2000_S.pdf",
+      "official_solution_sha256": "e5198201e36c039a7e08b171fd88cef7bf8a9c9816b8ea2511bfd185d27b0ffc",
+      "official_solution_page_range": [
+        9,
+        14
+      ],
+      "official_solution_review": "Original diagrams and official item-by-item marking scheme checked",
+      "maximum_points": 20,
+      "grading_status": "allow_published_thermal_loss_correction_methods",
+      "grading_note": "The suggested raw point assignments add to 20. The official example gives three temperature or power comparison methods. Credit a method with its stated approximation, using Kelvin for radiative terms.",
+      "result": "apho-experiment.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

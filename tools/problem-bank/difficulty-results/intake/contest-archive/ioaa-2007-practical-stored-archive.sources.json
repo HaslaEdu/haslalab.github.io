@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_72ead1fc2ffc70a1127a5aefbeafa8669d37bc73516941120e920049bde9ab9f",
+      "source_id": "src_ac2764f9c82a939f9b83652132a6880ba0553ee6ba0966f5e00f0ca3f8e6c73b",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Identify four Galilean moons from the contest simulation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2007_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-D1_EN.pdf",
+      "sha256": "b923cb5a2bfe0fab17d115b1fe1ae0bffe064814b511d97795364713978a5818",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D1_EN.pdf",
+      "grading_note": "Track each satellite over time and use the differing periods or orbital ranges to distinguish four similar points in the final view.",
+      "answer_format": "data_analysis",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2007_Q-D1_S.pdf",
+      "official_solution_sha256": "82d8ae09f2402853f27592a1a925db7881edbbdfca7dd388963e63e229bbca56",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2007_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "82d8ae09f2402853f27592a1a925db7881edbbdfca7dd388963e63e229bbca56",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D1_S.pdf",
+      "maximum_points": 6.0,
+      "official_section_scores": {
+        "callisto": 1.5,
+        "europa": 1.5,
+        "io": 1.5,
+        "ganymede": 1.5
+      },
+      "official_section_maximum_points": [
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "callisto",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "Each of the four independent identifications earns 1.5 in the key. The original question heading gives four total points."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "printed_problem_maximum_points": 4,
+      "marking_scheme_stated_maximum_points": 6,
+      "original_final_frame_key_pdf_page": 1,
+      "manual_grading_sections": [
+        "callisto",
+        "europa",
+        "io",
+        "ganymede"
+      ],
+      "grading_eligible": false,
+      "original_observation_material": "unmarked_galilean_moon_animation_or_ordered_original_frames",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_55fe5a4a9c4a86bc0a79f0be224c4a2e45bab116bb65e9c7f741252b00dc6c62",
+      "source_id": "src_5c0cffe5eea77d882f86cb319b31fe2e4c8ee013a4fd7f5df388fe09ad7e3c96",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Infer the lunar age on Einstein’s birthday using dated photographs",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2007_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-D2_EN.pdf",
+      "sha256": "27c5c21d59e5cd2fc81fb91bf849e9f727d683dd66981ed5a4b9ee52b0fca3f3",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D2_EN.pdf",
+      "grading_note": "Locate a full-moon reference in six pictures, count the Gregorian elapsed days across 127 years and apply the synodic-phase remainder and uncertainty.",
+      "answer_format": "data_analysis",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2007_Q-D2_S.pdf",
+      "official_solution_sha256": "5752888dac34c4d6a2da15faf8d4ae60309078365c0a068c5183c397a2b39e7a",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2007_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "5752888dac34c4d6a2da15faf8d4ae60309078365c0a068c5183c397a2b39e7a",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D2_S.pdf",
+      "maximum_points": 7,
+      "official_section_scores": {
+        "published_marking_scheme_item_cap": 7
+      },
+      "official_section_maximum_points": [
+        7
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_marking_scheme_item_cap",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The presented cap is seven. The component marks total eight and the published optional bonus is 0.2. Preserve both source statements and review normalization before grading."
+        },
+        {
+          "section": "published_marking_scheme_item_cap",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "The key gives one for identifying the full-moon date and one for uncertainty of half a day. Uncertainty above half a day through one day receives half a point. Missing reasoning steps in the 5.5-point calculation each cost half a point."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "printed_problem_maximum_points": 8,
+      "marking_scheme_stated_maximum_points": 7,
+      "published_marking_components": {
+        "timezone_treatment": 0.5,
+        "identify_full_moon": 1,
+        "reference_date_uncertainty": 1,
+        "calculation": 5.5
+      },
+      "published_bonus": 0.2,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "published_marking_scheme_item_cap"
+      ],
+      "independent_reference": {
+        "elapsed_calendar_days": 46475,
+        "mean_synodic_month_days": 29.5306,
+        "reference_date": "2006-06-11",
+        "age_days_before_clock_or_model_adjustment": 20.9297
+      },
+      "known_ambiguity": "The prompt gives Germany GMT+01 and the key uses GMT+02. The exact lunar photography clock time is unspecified. The time-zone adjustment is smaller than the roughly half-day image reference uncertainty.",
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_07799f460e620531cca3ab3866b485a36840be797045acdbaafd10f25c3c2bc5",
+      "source_id": "src_2d049fd2b73c64ca2a7065adc24aef39b7eb49aca0f7d70e51de7af315002c93",
+      "locator": "experiment/D3",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "D3",
+      "paper_part": "D3",
+      "problem_number": 3,
+      "problem_code": "D3",
+      "title": "Identify solar-system objects and compare their nighttime visibility",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2007_Q-D3_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-D3_EN.pdf",
+      "sha256": "223ff79886ca2bf4500f7af44177a3d0976466ec000cad697517364e3cd66458",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D3_EN.pdf",
+      "grading_note": "Classify four objects from a 365-day coordinate table, intersect their horizon windows with the night window and map their positions and angular offsets near opposition.",
+      "answer_format": "data_analysis",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2007_Q-D3_S.pdf",
+      "official_solution_sha256": "91a2eef552a1d3d746558f682161db6db13ae44bfb3a37a7fad7d858e69eede1",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D3_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2007_Q-D3_S.pdf",
+      "official_marking_scheme_sha256": "91a2eef552a1d3d746558f682161db6db13ae44bfb3a37a7fad7d858e69eede1",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-D3_S.pdf",
+      "maximum_points": 7.0,
+      "official_section_scores": {
+        "object_identifications": 2,
+        "longest_visible_object": 0.5,
+        "date": 0.5,
+        "earth_position": 1,
+        "three_orbit_positions": 1.5,
+        "three_elongations": 1.5
+      },
+      "official_section_maximum_points": [
+        2,
+        0.5,
+        0.5,
+        1,
+        1.5,
+        1.5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "object_identifications",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Award half a point for each of the four object names, including the Sun."
+        },
+        {
+          "section": "date",
+          "kind": "accepted_alternative",
+          "pdf_page": 1,
+          "condition": "The keyed date is February 3 for geometric horizon crossings. A different specified twilight criterion can shift the date."
+        },
+        {
+          "section": "three_elongations",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The key gives Jupiter 181.20 degrees. The original apparent coordinates give unsigned Sun-object separations of about 178.88, 45.54 and 62.89 degrees for Jupiter, Venus and Mars. A directed planar offset uses a distinct convention."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "printed_problem_maximum_points": 8,
+      "marking_scheme_stated_maximum_points": 7,
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "date",
+        "three_elongations"
+      ],
+      "supplemental_source_url": "https://astroarena.github.io/astroarena/olympiads/ioaa/compilation%202007-2012/ioaa_2007-2012.pdf#page=26",
+      "supplemental_source_page_range": [
+        26,
+        29
+      ],
+      "supplemental_source_sha256": "711ac8d837c5f8d9a39467d3a734940e193d151edef342c2c232a543d4b48062",
+      "supplemental_source_git_blob": "e4da84715b7aed98e58f5877e3986fa796bfb48f",
+      "supplemental_source_role": "participant_coordinate_table_reprinted_in_ioaa_compilation",
+      "original_answer_template_status": "unmarked_orbit_template_not_located",
+      "independent_reference": {
+        "ephemeris_dates_checked": 365,
+        "object_order": [
+          "Jupiter",
+          "Venus",
+          "Mars"
+        ],
+        "geometric_longest_night_date": "February 3",
+        "jupiter_geometric_hours_on_that_date": 12.776513,
+        "jupiter_maximum_night_date_with_standard_sunset_criterion": "February 2",
+        "unsigned_geocentric_elongations_degrees": [
+          178.883453,
+          45.542865,
+          62.892379
+        ],
+        "key_printed_elongations_degrees": [
+          181.2,
+          48.07,
+          69.39
+        ]
+      },
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_5e07c9497813c0c2d7d16afdc7d838dbc67980b5a8fba8bd0d1dd82981c1ce3f",
+      "source_id": "src_f765acff5e2a792d3abdfca795ffe88e6feb5134c8061f5e4da827fb31373ca2",
+      "locator": "experiment/O1.1",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1.1",
+      "title": "Trace the celestial equator in the sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2007_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "sha256": "c6ecfe2b454e9b2f5e75dbb6eddde70c691aa656c6357d9acaeedeba66b8362d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "grading_note": "Use the orientation of the local sky to follow the zero-declination great circle.",
+      "answer_format": "observational_task",
+      "maximum_points": 1,
+      "paper_maximum_points": 10,
+      "marking_scheme_status": "printed_points_without_separate_answer_key",
+      "shared_round_minutes": 20,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_live_sky_and_examiner_assessment",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_f4dafa4dcd94538128d3d8cc6a124468cda0aaf8bf6ee78b38bc1b988103ada7",
+      "source_id": "src_f765acff5e2a792d3abdfca795ffe88e6feb5134c8061f5e4da827fb31373ca2",
+      "locator": "experiment/O1.2",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "O1.2",
+      "title": "Locate the vernal equinox in the sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2007_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "sha256": "c6ecfe2b454e9b2f5e75dbb6eddde70c691aa656c6357d9acaeedeba66b8362d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "grading_note": "Locate the intersection of the celestial equator with the northbound ecliptic on the local sky.",
+      "answer_format": "observational_task",
+      "maximum_points": 1,
+      "paper_maximum_points": 10,
+      "marking_scheme_status": "printed_points_without_separate_answer_key",
+      "shared_round_minutes": 20,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_live_sky_and_examiner_assessment",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_fc516f29a47f08a55db2b39068ceed72f6e1c670e3ef8e783ffd2a1bd9beee0e",
+      "source_id": "src_f765acff5e2a792d3abdfca795ffe88e6feb5134c8061f5e4da827fb31373ca2",
+      "locator": "experiment/O1.3",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "O1.3",
+      "title": "Locate the brightest star of the Great Square of Pegasus",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2007_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "sha256": "c6ecfe2b454e9b2f5e75dbb6eddde70c691aa656c6357d9acaeedeba66b8362d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "grading_note": "Find the four vertices and use naked-eye comparison to select the brightest.",
+      "answer_format": "observational_task",
+      "maximum_points": 2,
+      "paper_maximum_points": 10,
+      "marking_scheme_status": "printed_points_without_separate_answer_key",
+      "shared_round_minutes": 20,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_live_sky_and_examiner_assessment",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_51f4f7b0d65b0ccebe6ecd6ee41b0aa22c4771ec61c8e16cd96fedbe7abb8f26",
+      "source_id": "src_f765acff5e2a792d3abdfca795ffe88e6feb5134c8061f5e4da827fb31373ca2",
+      "locator": "experiment/O1.4",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "O1.4",
+      "title": "Locate Alpha Arietis in the sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2007_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "sha256": "c6ecfe2b454e9b2f5e75dbb6eddde70c691aa656c6357d9acaeedeba66b8362d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "grading_note": "Identify Hamal in Aries and point out the correct naked-eye star.",
+      "answer_format": "observational_task",
+      "maximum_points": 2,
+      "paper_maximum_points": 10,
+      "marking_scheme_status": "printed_points_without_separate_answer_key",
+      "shared_round_minutes": 20,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_live_sky_and_examiner_assessment",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_e56d4bfd7bfd5864e5012e2c0eacb8fdf10386a6940964b3db7b9a23ac822179",
+      "source_id": "src_f765acff5e2a792d3abdfca795ffe88e6feb5134c8061f5e4da827fb31373ca2",
+      "locator": "experiment/O1.5",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 5,
+      "problem_code": "O1.5",
+      "title": "Navigate from Aldebaran by equatorial-coordinate offsets",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2007_Q-O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "sha256": "c6ecfe2b454e9b2f5e75dbb6eddde70c691aa656c6357d9acaeedeba66b8362d",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O1_EN.pdf",
+      "grading_note": "Apply a northward offset followed by a westward offset in equatorial coordinates and identify the brightest visible object in the specified field.",
+      "answer_format": "observational_task",
+      "maximum_points": 4,
+      "paper_maximum_points": 10,
+      "marking_scheme_status": "printed_points_without_separate_answer_key",
+      "shared_round_minutes": 20,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "original_observation_material": "original_live_sky_and_examiner_assessment",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_e631596fb4aad8c378b8be21bb8bbad135b3675d3d580fe4d2d209f100261d6a",
+      "source_id": "src_41f541c6aa252539d27694e054670b536c4c8aea2f9e3ab0a1f211b6c6981db7",
+      "locator": "experiment/O2.1",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "O2.1",
+      "title": "Estimate Gamma Tauri’s magnitude from the Hyades field",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2007_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O2_EN.pdf",
+      "sha256": "108f2752ef448c969cdd5557c5f72bf0f6f9ea2e293eeb0db7a6ffc6b1df1e99",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O2_EN.pdf",
+      "grading_note": "Compare Gamma Tauri with six charted photometric references and report a magnitude to a tenth using the binocular field.",
+      "answer_format": "observational_task",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "official_solution_sha256": "3ac1cac5e8a83acac2663c7e43e530f67f3f6fd30911df4dca76caad98afc806",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "3ac1cac5e8a83acac2663c7e43e530f67f3f6fd30911df4dca76caad98afc806",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "gamma_tauri_magnitude": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "gamma_tauri_magnitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The tenth-magnitude values 3.5, 3.6 and 3.7 earn five. Values 3.3, 3.4, 3.8 and 3.9 earn three. Other values earn zero."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "paper_maximum_points": 10,
+      "shared_round_minutes": 20,
+      "grading_eligible": false,
+      "original_observation_material": "original_hyades_binocular_brightness_view",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_fb8fb6cbb6c617d767825ea386ff625b765f27f37d4712b2a6535860ccca9fb8",
+      "source_id": "src_41f541c6aa252539d27694e054670b536c4c8aea2f9e3ab0a1f211b6c6981db7",
+      "locator": "experiment/O2.2",
+      "competition": "ioaa",
+      "year": 2007,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2.2",
+      "title": "Sketch Andromeda’s apparent shape and orientation in binoculars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2007_Q-O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2007_Q-O2_EN.pdf",
+      "sha256": "108f2752ef448c969cdd5557c5f72bf0f6f9ea2e293eeb0db7a6ffc6b1df1e99",
+      "pages": 3,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O2_EN.pdf",
+      "grading_note": "Transfer the visible extent and major-axis orientation from the live binocular view to an explicitly sized equatorial frame.",
+      "answer_format": "observational_task",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "official_solution_sha256": "3ac1cac5e8a83acac2663c7e43e530f67f3f6fd30911df4dca76caad98afc806",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "official_marking_scheme_sha256": "3ac1cac5e8a83acac2663c7e43e530f67f3f6fd30911df4dca76caad98afc806",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2007_Q-O2_S.pdf",
+      "maximum_points": 5,
+      "official_section_scores": {
+        "shape_and_extent": 3,
+        "orientation": 2
+      },
+      "official_section_maximum_points": [
+        3,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "shape_and_extent",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Award three for a correct elongated outline with visible size between 0.5 and 1 degree under the original viewing conditions."
+        },
+        {
+          "section": "orientation",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Award two if the orientation is within 23 degrees of the marked sketch."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "original_observation_material_pending",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "paper_maximum_points": 10,
+      "shared_round_minutes": 20,
+      "grading_eligible": false,
+      "original_observation_material": "original_andromeda_binocular_view_and_sky_conditions",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2007-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_dfb340ada1c0b9c7caa1536aca790c90430c38b61f7fc7e60b552dc0afd43834",
+      "source_id": "src_2b94138634fb0f4d4191a100c776a7f68003d0125c204922949952e3c54e30e7",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2022,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "answer_type": "written",
+      "title": "Orbit stability and relativistic periapsis precession",
+      "filename": "TWPhO_2022_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "pages": 14,
+      "page_range": [
+        3,
+        3
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 6,
+        "B": 5,
+        "C": 4,
+        "D": 4,
+        "E": 2,
+        "F": 4
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          4
+        ],
+        "B": [
+          1,
+          2,
+          2
+        ],
+        "C": [
+          4
+        ],
+        "D": [
+          4
+        ],
+        "E": [
+          2
+        ],
+        "F": [
+          1,
+          1,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "official_solution_sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2022_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=9",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "official_rubric_revision": "2022-embedded-rubric",
+      "grading_note": "Differentiate the effective potential for two circular radii, check stability, and compare the radial and mean orbital frequencies. The printed intermediate second derivative has a cubic angular momentum in its centrifugal term, which requires a square. The later frequencies follow the square and the numerical rubric accepts a range.",
+      "grading_status": "use_correct_angular_momentum_square_in_second_derivative",
+      "official_method_credit": {
+        "C": 1,
+        "D": 1,
+        "E": 1
+      },
+      "result": "twpho-2022-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5c68855d5dfc8a7662cd0d2ae99affc260576fa218dd45bf4c2ee2cd72829af7",
+      "source_id": "src_2b94138634fb0f4d4191a100c776a7f68003d0125c204922949952e3c54e30e7",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2022,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "answer_type": "written",
+      "title": "Current through a weak conductor between two cylinders",
+      "filename": "TWPhO_2022_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "pages": 14,
+      "page_range": [
+        4,
+        4
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 2,
+        "C": 12,
+        "D": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          5
+        ],
+        "B": [
+          2
+        ],
+        "C": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "D": [
+          2,
+          4
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=4",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "official_solution_sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2022_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=10",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "official_rubric_revision": "2022-embedded-rubric",
+      "grading_note": "Use the logarithmic potential from opposed line charges and find its equipotential circles. Match their radii and axes to the actual cylinders, enforce the sign of the line charges, and integrate Ohmic flux using the field of the constructed potential.",
+      "official_secondary_credit": {
+        "A_correct_field_or_integral_setup": 1,
+        "C_both_root_signs_in_final_line_charge": 2,
+        "D_correct_current_density_only": 2
+      },
+      "result": "twpho-2022-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c1dfb6a548247d472cb59c0582e9ee8fdcc127d0bdba28d122de30209061a3dd",
+      "source_id": "src_2b94138634fb0f4d4191a100c776a7f68003d0125c204922949952e3c54e30e7",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2022,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "answer_type": "written",
+      "title": "Phase-dependent growth in a parametrically driven oscillator",
+      "filename": "TWPhO_2022_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "pages": 14,
+      "page_range": [
+        5,
+        5
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 7,
+        "B": 8,
+        "C": 10
+      },
+      "official_criterion_points": {
+        "A": [
+          4,
+          3
+        ],
+        "B": [
+          4,
+          4
+        ],
+        "C": [
+          4,
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=5",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "official_solution_sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2022_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=11",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "official_rubric_revision": "2022-embedded-rubric",
+      "grading_note": "Take the given voltage equation as the model, then match the resonant cosine and sine terms while discarding the high harmonic. The resulting damping threshold concerns the phase between pump and assumed signal oscillation, and equality is the zero-growth case.",
+      "grading_status": "use_given_oscillator_equation_as_model",
+      "result": "twpho-2022-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4e113444db8e60ba60934b4bacddac8fcb0e377f986df4af81773f05383199da",
+      "source_id": "src_2b94138634fb0f4d4191a100c776a7f68003d0125c204922949952e3c54e30e7",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2022,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "answer_type": "written",
+      "title": "Compressible Bernoulli relation and an adiabatic atmospheric lapse rate",
+      "filename": "TWPhO_2022_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "pages": 14,
+      "page_range": [
+        6,
+        6
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 9,
+        "B(1)": 3,
+        "B(2)": 7,
+        "C": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          3,
+          2,
+          4
+        ],
+        "B(1)": [
+          3
+        ],
+        "B(2)": [
+          2,
+          3,
+          2
+        ],
+        "C": [
+          2,
+          2,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=6",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "official_solution_sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2022_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_rubric_revision": "2022-embedded-rubric",
+      "grading_note": "Use diatomic specific heats and a pressure-density adiabat. The Bernoulli constant contains specific enthalpy, so the incremental relation uses heat capacity at constant pressure. The key labels both capacities as constant-volume in adjacent rows, but its second numerical expression is the constant-pressure value.",
+      "grading_status": "read_second_specific_heat_label_as_constant_pressure",
+      "result": "twpho-2022-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_456b9d30474ef0cd971824587c37e2edcb3a2b3134a7bf2e82e55575a9098b03",
+      "source_id": "src_2b94138634fb0f4d4191a100c776a7f68003d0125c204922949952e3c54e30e7",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2022,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "answer_type": "written",
+      "title": "Falling conducting ring in an axial magnetic field gradient",
+      "filename": "TWPhO_2022_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "pages": 14,
+      "page_range": [
+        7,
+        7
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 7,
+        "C": 4,
+        "D": 9
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          3
+        ],
+        "B": [
+          2,
+          5
+        ],
+        "C": [
+          4
+        ],
+        "D": [
+          3,
+          4,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=7",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "official_solution_sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2022_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=13",
+      "official_solution_page_range": [
+        13,
+        13
+      ],
+      "official_rubric_revision": "2022-embedded-rubric",
+      "grading_note": "Use zero magnetic divergence for the radial field, then combine flux change, the image’s field direction, and an Ohmic loop model. The ensuing upward force is linear in falling speed. The exponential approach uses negligible loop self-inductance.",
+      "official_direction_credit": {
+        "B": 2,
+        "C": 1
+      },
+      "grading_status": "specify_negligible_loop_self_inductance",
+      "result": "twpho-2022-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_52256312a72197647cde11caa45afb25f2d37ea2d918be07558f52cb1f0b2f19",
+      "source_id": "src_2b94138634fb0f4d4191a100c776a7f68003d0125c204922949952e3c54e30e7",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2022,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "answer_type": "written",
+      "title": "Tangential free flight and friction in an open circular track",
+      "filename": "TWPhO_2022_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "pages": 14,
+      "page_range": [
+        8,
+        8
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 4,
+        "B": 2,
+        "C": 5,
+        "D": 4,
+        "E": 4,
+        "F": 6
+      },
+      "official_criterion_points": {
+        "A": [
+          4
+        ],
+        "B": [
+          2
+        ],
+        "C": [
+          5
+        ],
+        "D": [
+          4
+        ],
+        "E": [
+          4
+        ],
+        "F": [
+          6
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=8",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2022_T_ZH.pdf",
+      "official_solution_sha256": "28d7bc88c2b19c869bb34fb5fdca0f2b8698e371197daacd346b3eecfd30601a",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2022_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2022/solutions.pdf#page=14",
+      "official_solution_page_range": [
+        14,
+        14
+      ],
+      "official_rubric_revision": "2022-embedded-rubric",
+      "grading_note": "Match both endpoint tangents for the free flight, then use gravitational energy on the track. Resolve the radial contact force and use the arc-length Jacobian for the friction integral. The official last expression is positive and represents dissipated energy, while friction does negative signed work.",
+      "grading_status": "hold_sign_of_signed_friction_work",
+      "official_deductions": {
+        "F_missing_limits": 2
+      },
+      "result": "twpho-2022-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

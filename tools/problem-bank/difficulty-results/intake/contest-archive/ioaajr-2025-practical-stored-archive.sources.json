@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_8444f8459dbf227259a12eef2837f71a6be55b96e3a14443dc099b7a20640c4a",
+      "source_id": "src_ac42451881abdd9607cdfccfed92c9696ad4e563fb6d3dab477d0429c1788d3b",
+      "locator": "observation/OM1",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_code": "OM1",
+      "title": "Know your sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "sha256": "1b0278397d76e426165cd6b5d88107765dea65f9b4b3932a450263e9fa76a28d",
+      "pages": 10,
+      "page_range": [
+        3,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        29,
+        31
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "official_solution_sha256": "1b0278397d76e426165cd6b5d88107765dea65f9b4b3932a450263e9fa76a28d",
+      "official_solution_page_range": [
+        6,
+        6
+      ],
+      "maximum_points": 40,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "stars": 10,
+        "messier_objects": 8,
+        "meridian_and_constellations": 10,
+        "equator": 2,
+        "directions": 2,
+        "ecliptic": 2,
+        "galactic_plane": 4,
+        "circumpolar_circle": 2
+      },
+      "official_section_maximum_points": [
+        10,
+        8,
+        10,
+        2,
+        2,
+        2,
+        4,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Identify the named objects and draw the reference geometry on the original stereographic chart. The overlay marks the Galactic anticenter, not the center.",
+      "round_minutes": 60,
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "official_solution_figure_pdf_pages": [
+        6
+      ],
+      "reference_answers": {
+        "galactic_feature_visible": "Galactic anticenter",
+        "messier_numbers": [
+          15,
+          31,
+          34,
+          35,
+          39,
+          42,
+          44,
+          45
+        ]
+      },
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_15fcd83346e39791a5936e7e586d6eb16db07db30193aea8d3c086dd41c15845",
+      "source_id": "src_ac42451881abdd9607cdfccfed92c9696ad4e563fb6d3dab477d0429c1788d3b",
+      "locator": "observation/OM2",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_code": "OM2",
+      "title": "Chart and time",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "sha256": "1b0278397d76e426165cd6b5d88107765dea65f9b4b3932a450263e9fa76a28d",
+      "pages": 10,
+      "page_range": [
+        4,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        30,
+        33
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "official_solution_sha256": "1b0278397d76e426165cd6b5d88107765dea65f9b4b3932a450263e9fa76a28d",
+      "official_solution_page_range": [
+        8,
+        8
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "constellations": 2,
+        "alpha_stars": 2,
+        "visible_equinox": 2,
+        "grid_type": 4
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Recognize both constellation patterns and use their labeled projection to locate the equinox. Identify which coordinate family the grid depicts.",
+      "round_minutes": 60,
+      "grading_status": "source_verified",
+      "practice_prompt_pdf_pages": [
+        4,
+        7
+      ],
+      "original_figure_pdf_pages": [
+        7
+      ],
+      "official_solution_figure_pdf_pages": [
+        8
+      ],
+      "reference_answers": {
+        "C1": "Grus",
+        "C2": "Delphinus",
+        "alpha_stars": [
+          "Alnair",
+          "Sualocin"
+        ],
+        "visible_equinox": "vernal",
+        "grid_type": "equatorial"
+      },
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1b52460920c9860e1dc8bbe4c7a9c21eb245456d483ac1aece67023c5bfccd37",
+      "source_id": "src_ac42451881abdd9607cdfccfed92c9696ad4e563fb6d3dab477d0429c1788d3b",
+      "locator": "observation/OM3",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O3",
+      "paper_part": "O3",
+      "problem_code": "OM3",
+      "title": "Missing stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "sha256": "1b0278397d76e426165cd6b5d88107765dea65f9b4b3932a450263e9fa76a28d",
+      "pages": 10,
+      "page_range": [
+        4,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        30,
+        35
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O1_EN.pdf",
+      "official_solution_sha256": "1b0278397d76e426165cd6b5d88107765dea65f9b4b3932a450263e9fa76a28d",
+      "official_solution_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "positions": 4,
+        "identifications_and_multiplicity": 6
+      },
+      "official_section_maximum_points": [
+        4,
+        6
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Place each missing object on the original field using known stellar patterns. Supply the name and whether it is a multiple system under the source convention.",
+      "round_minutes": 60,
+      "grading_status": "source_verified",
+      "practice_prompt_pdf_pages": [
+        4,
+        9
+      ],
+      "original_figure_pdf_pages": [
+        9
+      ],
+      "official_solution_figure_pdf_pages": [
+        10
+      ],
+      "reference_answers": [
+        {
+          "name": "Izar",
+          "multiple": true
+        },
+        {
+          "name": "Castor",
+          "multiple": true
+        },
+        {
+          "name": "Algieba",
+          "multiple": true
+        },
+        {
+          "name": "Merak",
+          "multiple": false
+        }
+      ],
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f6696f34a07da4bebf1bc341c24822d9f94940002e19acd5c85f516ff2fb2044",
+      "source_id": "src_4a4c3858ea919b9be10099327dee8ae5020aa70f021034c755db6909cb5dce6b",
+      "locator": "observation/OT1",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_code": "OT1",
+      "title": "Identify telescope adjustment axes",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "pages": 9,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        38,
+        39
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "official_solution_sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 4,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "knob_1": 2,
+        "knob_2": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Identify both labeled telescope controls. The instructions say the hour-angle axis scale has been calibrated to display right ascension.",
+      "round_minutes": 20,
+      "original_live_session_required": true,
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "reference_answers": [
+        "right ascension",
+        "declination"
+      ],
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7a719e3122cea0ed78dedbe23643ae5950c5f167d2ba782c59c2fa848c7b8c86",
+      "source_id": "src_4a4c3858ea919b9be10099327dee8ae5020aa70f021034c755db6909cb5dce6b",
+      "locator": "observation/OT2",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_code": "OT2",
+      "title": "Recognize three coordinate angles",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "pages": 9,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        39,
+        39
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "official_solution_sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 9,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "A": 3,
+        "B": 3,
+        "C": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Acquire the station sign and identify each schematic coordinate of the marked star. The key is present, but the participant-facing sign is not reproduced in the bundle.",
+      "round_minutes": 20,
+      "original_live_session_required": true,
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "required_original_data": [
+        "sign 1 showing the star and angles A, B and C"
+      ],
+      "reference_answers": {
+        "A": "altitude",
+        "B": "zenith angle",
+        "C": "azimuth"
+      },
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_c51848863050647d80994a830753bc9b7d60431d4d88573dc08018789ae01b5a",
+      "source_id": "src_4a4c3858ea919b9be10099327dee8ae5020aa70f021034c755db6909cb5dce6b",
+      "locator": "observation/OT3",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_code": "OT3",
+      "title": "Identify and sketch the Lyra field",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "pages": 9,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        39,
+        39
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "official_solution_sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "constellation_drawing": 5,
+        "iau_name": 2,
+        "alpha_star_marker": 2,
+        "alpha_star_name": 3,
+        "messier_name_or_number": 3,
+        "messier_type": 3,
+        "messier_position_marker": 2
+      },
+      "official_section_maximum_points": [
+        5,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Acquire the labeled field, recognize the constellation and place its brightest star and Ring Nebula on the sketch. The key includes the marked field image.",
+      "round_minutes": 20,
+      "original_live_session_required": true,
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "official_solution_figure_pdf_pages": [
+        5
+      ],
+      "reference_answers": {
+        "constellation": "Lyra",
+        "alpha_star": "Vega",
+        "messier_object": "M57",
+        "object_type": "planetary nebula"
+      },
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a1f7002637d5809c35dd4a3f0a2cf388875c8a52c7c447f3c34253982afd31e5",
+      "source_id": "src_4a4c3858ea919b9be10099327dee8ae5020aa70f021034c755db6909cb5dce6b",
+      "locator": "observation/OT4",
+      "competition": "ioaajr",
+      "year": 2025,
+      "part": "O4",
+      "paper_part": "O4",
+      "problem_code": "OT4",
+      "title": "Read targets at telescope stations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAAJr_2025_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "pages": 9,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "issuer_source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/Junior%20IOAA%202025/Junior_IOAA_2025_Questions_and_Answers.pdf",
+      "alternate_stored_copy": "releases/download/pdf-ioaajr/IOAAJr_2025_T_EN.pdf",
+      "alternate_stored_copy_sha256": "6a9a1eed7a0240a6e182d94e2a5a7d1b63068cbfab3482c428230754892a865f",
+      "alternate_stored_copy_page_range": [
+        40,
+        40
+      ],
+      "official_solution": "releases/download/pdf-ioaajr/IOAAJr_2025_O2_EN.pdf",
+      "official_solution_sha256": "ded4051f6576c9689ed9557f452bb84645a56c9d80a2967aacd498aff2f40906",
+      "official_solution_page_range": [
+        6,
+        9
+      ],
+      "maximum_points": 27,
+      "paper_maximum_points": 60,
+      "official_section_scores": {
+        "R": 9,
+        "N": 9,
+        "Y": 9
+      },
+      "official_section_maximum_points": [
+        9,
+        9,
+        9
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Point to the three simulated targets and read the station-specific coordinates from the dials. The catalogue identities stay the same across stations, while dial readings change.",
+      "round_minutes": 20,
+      "original_live_session_required": true,
+      "grading_status": "original_live_session_required",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "reference_objects": {
+        "R": "Orion Nebula (M42)",
+        "N": "Andromeda Galaxy (M31)",
+        "Y": "Albireo"
+      },
+      "reference_station_table": {
+        "1": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "22:10",
+            "declination_degrees": 32
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:30",
+            "declination_degrees": 26
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "23:00",
+            "declination_degrees": 22
+          }
+        },
+        "2": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 40
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:00",
+            "declination_degrees": 32
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "22:30",
+            "declination_degrees": 30
+          }
+        },
+        "3": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "20:00",
+            "declination_degrees": 44
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "20:50",
+            "declination_degrees": 40
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 38
+          }
+        },
+        "4": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "19:40",
+            "declination_degrees": 48
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "20:20",
+            "declination_degrees": 44
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "21:00",
+            "declination_degrees": 42
+          }
+        },
+        "5": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "19:40",
+            "declination_degrees": 48
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "20:20",
+            "declination_degrees": 44
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "21:20",
+            "declination_degrees": 42
+          }
+        },
+        "6": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "22:10",
+            "declination_degrees": 42
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:30",
+            "declination_degrees": 35
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "23:10",
+            "declination_degrees": 30
+          }
+        },
+        "7": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "20:40",
+            "declination_degrees": 47
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "21:20",
+            "declination_degrees": 40
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "22:10",
+            "declination_degrees": 36
+          }
+        },
+        "8": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 34
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:00",
+            "declination_degrees": 28
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "22:40",
+            "declination_degrees": 24
+          }
+        },
+        "9": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "22:10",
+            "declination_degrees": 24
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:40",
+            "declination_degrees": 18
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "23:20",
+            "declination_degrees": 16
+          }
+        },
+        "10": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "19:50",
+            "declination_degrees": 46
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "20:30",
+            "declination_degrees": 48
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "19:00",
+            "declination_degrees": 48
+          }
+        },
+        "11": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "22:30",
+            "declination_degrees": 30
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "23:00",
+            "declination_degrees": 28
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "21:55",
+            "declination_degrees": 36
+          }
+        },
+        "12": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "20:00",
+            "declination_degrees": 42
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "20:30",
+            "declination_degrees": 40
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "19:10",
+            "declination_degrees": 44
+          }
+        },
+        "13": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:00",
+            "declination_degrees": 32
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 32
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "20:20",
+            "declination_degrees": 36
+          }
+        },
+        "14": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 36
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:00",
+            "declination_degrees": 34
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "21:00",
+            "declination_degrees": 42
+          }
+        },
+        "15": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 40
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "22:00",
+            "declination_degrees": 38
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "20:50",
+            "declination_degrees": 44
+          }
+        },
+        "16": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:20",
+            "declination_degrees": 36
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "21:50",
+            "declination_degrees": 36
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "20:40",
+            "declination_degrees": 40
+          }
+        },
+        "17": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "20:50",
+            "declination_degrees": 32
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "21:20",
+            "declination_degrees": 32
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "20:10",
+            "declination_degrees": 36
+          }
+        },
+        "18": {
+          "R": {
+            "object": "Orion Nebula (M42)",
+            "right_ascension_hours_and_minutes": "21:00",
+            "declination_degrees": 36
+          },
+          "N": {
+            "object": "Andromeda Galaxy (M31)",
+            "right_ascension_hours_and_minutes": "21:30",
+            "declination_degrees": 36
+          },
+          "Y": {
+            "object": "Albireo",
+            "right_ascension_hours_and_minutes": "20:20",
+            "declination_degrees": 40
+          }
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "R",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Three points each for object, right ascension and declination. Accept right ascension within ten minutes and declination within two degrees of the applicable station key."
+        },
+        {
+          "section": "N",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Three points each for object, right ascension and declination. Accept right ascension within ten minutes and declination within two degrees of the applicable station key."
+        },
+        {
+          "section": "Y",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Three points each for object, right ascension and declination. Accept right ascension within ten minutes and declination within two degrees of the applicable station key."
+        }
+      ],
+      "result": "ioaajr-2025-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_21d2c1ef172d17dbde99f3bf26744964475557de6a085353540b61f80be3f346",
+      "source_id": "src_56865dae4ffbfe317500a295f2ffcfea9421439f6522873fe4870577ec08ac7c",
+      "locator": "experiment/E",
+      "competition": "opho",
+      "year": 2022,
+      "part": "E",
+      "paper_part": "E",
+      "title": "Fluid Dynamics",
+      "filename": "OPhO_2022_E.pdf",
+      "origin": "releases/download/pdf-opho/OPhO_2022_E.pdf",
+      "sha256": "eede85b6a7737df5a7ed43062980a88d6edc83dc5d262b24cc505261995dfff5",
+      "pages": 2,
+      "page_range": [
+        1,
+        2
+      ],
+      "language": "EN",
+      "problem_number": 1,
+      "catalogue_number": "E",
+      "source_url": "https://opho.physoly.org/archives/2022-invitational-experimental.pdf",
+      "organizer_clarification": "https://docs.google.com/document/d/1bHlC5R_OLfEVP8yAwU-YQQgCfLPJ9WwqdZALvZdbKiA/edit",
+      "organizer_simulation": "https://physics.weber.edu/schroeder/fluids/",
+      "supplemental_solution": "releases/download/pdf-opho/OPhO_2022_S_E.pdf",
+      "supplemental_solution_sha256": "77b45a9f5702dfa3b4dec955518a39a043bd01cad4a63bafe05ffd04ddfbfdfc",
+      "supplemental_solution_status": "haslalab_worked_example_using_local_simulator",
+      "official_solution_status": "unpublished",
+      "maximum_points": 40,
+      "official_results_mean_points": 19.5,
+      "official_results_sample_teams": 29,
+      "official_results_url": "https://opho.physoly.org/results/2022-invitational",
+      "official_section_maximum_points": [
+        10,
+        5,
+        10,
+        10,
+        5
+      ],
+      "grading_status": "statement_subpart_maxima_and_independent_lattice_boltzmann_data",
+      "grading_note": "Award 15 points for paired mass flux measurements and comparison with uncertainty. Award 25 for testing the wall-law profile, fitting parameters and comparing with the physical experiment. The organizer requires geometry and parameter screenshots. Example measured values are geometry dependent.",
+      "simulator": "sim/opho2022_E_web.html",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "opho-2022-experiment-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

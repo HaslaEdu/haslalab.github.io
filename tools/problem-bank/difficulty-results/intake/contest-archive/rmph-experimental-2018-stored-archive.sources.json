@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "competition": "rmph",
+      "year": 2018,
+      "paper_part": "E1",
+      "part": "E1",
+      "number": 1,
+      "locator": "experiment/E1",
+      "id": "q_9743c91eafd401e958a23ed861e342e1ec843f7dc9aa15439271f0aef9133be8",
+      "source_id": "src_90e56358e021b818c0af8821ebe718a6afbc625a1717041676e2235d8d8a6c42",
+      "title": "Calibration, electron diffraction and stearic acid monolayers",
+      "filename": "RMPh_2018_E_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2018_E_EN.pdf",
+      "sha256": "658dd3c081cd7ff6e3159c3b38616ade45351543977211a1b3e969b48042cf7a",
+      "pages": 23,
+      "page_range": [
+        1,
+        7
+      ],
+      "language": "EN",
+      "answer_type": "written",
+      "statement_review": "stored_english_statement_and_included_figures_read",
+      "simulator": "sim/rmph2018_E1_web.html",
+      "grading_status": "grade_propagated_calibration_and_dataset_specific_measurements",
+      "grading_note": "The booklet header says 2017 and the archive files it under 2018. Apply the square root of the area enlargement to image lengths, preserve the distinction between ring diameter and radius, and use the relativistic electron wavelength. Equal plane spacings must not be counted as distinct rings. The results of measurement parts depend on the supplied data and apparatus.",
+      "maximum_points": 20,
+      "official_subpart_points": {
+        "A1": 1,
+        "A2": 1.5,
+        "A3": 1.5,
+        "B1": 1,
+        "B2": 0.5,
+        "B3": 1,
+        "B4": 3,
+        "B5": 1,
+        "B6": 1,
+        "B7": 1,
+        "B8": 1,
+        "C1.1": 1,
+        "C1.2": 1,
+        "C1.3": 1,
+        "C1.4": 1,
+        "C2.1": 1,
+        "C2.2": 0.5,
+        "C3.1": 0.5,
+        "C3.2": 0.5
+      },
+      "key_review": "official_answer_sheet_allocations_read_no_published_solution_located",
+      "simulator_scope": "archive_provides_replacement_models_and_measurement_data",
+      "printed_year": 2017,
+      "answer_sheet_pages": [
+        8,
+        23
+      ],
+      "result": "rmph-experimental-2018-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}

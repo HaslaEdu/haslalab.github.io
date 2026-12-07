@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_d12735205e967d525ed251f12d134d4fed4f6fa6b958fdb2a4d146794715d8df",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Guide force on a ring with slack and taut elastic-cord branches",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        8,
+        7
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 2,
+      "grading_status": "check_reachability_and_signed_guide_force",
+      "grading_note": "The printed cases need slack or taut elastic energy. For arbitrary stiffness, first check that the ring can reach the selected position; the guide reaction can change direction and its magnitude is requested.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_540ffad44de2e2dc3b2af059ef9dfeb1b1203820f4bc2a52bfb58258bd5e4365",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Recoil, an inelastic collision and two springs in a moving cart",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 3,
+      "grading_status": "separate_conservative_and_inelastic_stages",
+      "grading_note": "Conserve total horizontal momentum throughout but mechanical energy only within the spring stages. The measured cart displacement constrains the system center of mass.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_529032bb65b900dc6f08ff573e9070ee16ed5b42c469747bd4000c5dbde0f4ee",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Satellite retrieval with eccentric transfer and a phasing wait",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        10,
+        10
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 6,
+      "grading_status": "correct_duplicate_velocity_increment_subscript",
+      "grading_note": "The second printed velocity increment is at the satellite orbit, not at the station. The return requires a positive coast to the earliest acceptable phase angle and a separate transfer time.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3a205088cbe854e46c77aa4a717607914f56fb0eb268f346b68354ad1620b2d2",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T4a",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T4a",
+      "paper_part": "T",
+      "title": "Steady compressible flow with a heat input",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 8,
+      "official_section_maximum_points": [
+        8
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 9,
+      "grading_status": "include_pressure_work_and_heat_per_mole",
+      "grading_note": "Link the mass flux to upstream state and include the flow work at both cross sections. Use the physically admissible branch of the energy equation.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_82066e0c1eb6d23051021bde59e329775579d8e15cbdaa97b3d490915d44942f",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T4b",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T4b",
+      "paper_part": "T",
+      "title": "Steady adiabatic compressible flow through a porous plug",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 7,
+      "official_section_maximum_points": [
+        7
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 9,
+      "grading_status": "retain_flow_kinetic_energy_across_porous_plug",
+      "grading_note": "The plug does not supply heat or work, but the flow kinetic energy can change. Keep the enthalpy and kinetic terms together and enforce mass continuity.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_0cd6282c81ae1b39aeccb05cd9ea1c99ba2676cb282dd6d3e92f7de008e06f7c",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Prism total reflection for an interval of entry angles",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        7,
+        8
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        9,
+        12
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 11,
+      "alternative_grading_reference_page": 12,
+      "alternative_section_maximum_points": [
+        9,
+        6
+      ],
+      "grading_status": "require_both_second_face_intersection_and_reflection",
+      "grading_note": "The upper-side rays must meet the second face before the total-reflection criterion can be applied. The late key accepts a geometric extreme-angle argument and gives a different part allocation.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6d05629c88ae9e7f2922bda46e1113c56fe7bb8ae683f8eaf1d2c5c0602af24f",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "An AC force-balance measurement of electric and magnetic constants",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        2,
+        3
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        13,
+        15
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 15,
+      "grading_status": "balance_cycle_averaged_forces_from_distinct_branches",
+      "grading_note": "The source voltage determines capacitor attraction while the second capacitor current sets the long-rod force. Compare the averages of their squares; do not equate peak voltages to peak currents.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_6802507e9dfa02947fe8238e3d0088c793b37ccc1a5f81b2421ee53225b99b65",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T7",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T7",
+      "paper_part": "T",
+      "title": "Mechanical impedance mapped to a parallel LC circuit",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        3,
+        3
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 17,
+      "grading_status": "define_equivalent_circuit_operating_regime",
+      "grading_note": "Motional emf ties source voltage to rod speed. The current contains separate time-derivative and time-integral terms after the mechanical equilibrium offset is removed.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_c3a41dbe6f99708cfd23217d3fac99432d802ef9b8ec82de0547be893850c2a1",
+      "source_id": "src_3fa578e3dec3ce8144df642378dba74be03cdf10ae2e009dad4e355307adeb6a",
+      "locator": "theory/T8",
+      "competition": "cpho",
+      "year": 2011,
+      "part": "T8",
+      "paper_part": "T",
+      "title": "Doppler and Zeeman shifts for longitudinal laser slowing",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2011_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2011_T_ZH.pdf",
+      "pages": 4,
+      "sha256": "834cf89c87442874b76a8aba714d814440b413fe1b3cde98ff773ce1ce72ff48",
+      "page_range": [
+        3,
+        4
+      ],
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        6,
+        3,
+        9,
+        2
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2011_TS.pdf",
+      "official_solution_sha256": "fcf800c80d52d575811dfa5105449001020956b050b44dd5914565970506278f",
+      "official_solution_page_range": [
+        18,
+        21
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_reference_page": 21,
+      "grading_status": "preserve_average_recoil_model_and_doppler_sign",
+      "grading_note": "Use the head-on Doppler convention and isotropic emission only after averaging. The stopping-distance calculation treats the repeated recoil as uniform deceleration over the modeled interval.",
+      "result": "cpho-2011-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

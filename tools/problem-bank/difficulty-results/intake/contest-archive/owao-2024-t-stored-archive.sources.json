@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_21347abcc2b20662b0f9fcddd21b0845018d5d4fd01dd0b9d248cb1a7101278f",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T1",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Crossroad of Worlds",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        1,
+        5
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "geometric_model": 4,
+        "tangential_velocities": 4,
+        "equations": 4,
+        "solution_method": 6,
+        "numerical_results": 2
+      },
+      "official_section_maximum_points": [
+        4,
+        4,
+        4,
+        6,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "solution_method",
+          "kind": "explicit_deduction",
+          "pdf_page": 5,
+          "condition": "Deduct two when a numerical method is used without a description. The method earns zero if the model cannot yield a meaningful result."
+        },
+        {
+          "section": "numerical_results",
+          "kind": "numeric_tolerance",
+          "pdf_page": 5,
+          "condition": "Award one per root, with a five-percent tolerance in the main marking method. Compare against full-precision rectilinear coordinates when alternative worked approximations differ."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Convert each position and proper motion to a Cartesian line of sight and combine transverse and radial space velocities to solve for two future separations.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "elapsed_years": [
+          57639.518,
+          146026.751
+        ]
+      },
+      "rubric_reference": {
+        "main_solution_kyr": [
+          59,
+          148
+        ],
+        "alternate_worked_approximation_kyr": [
+          55,
+          141
+        ]
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c997adcf6c7ba1baa704d1873c3b074b4bd09131e269c8dd9a502fd75a5aeca6",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T2",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Satellite Tracking",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        8,
+        8
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "subpoint": 14,
+        "topocentric_altitude": 6
+      },
+      "official_section_maximum_points": [
+        14,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "subpoint",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 8,
+          "condition": "Separately credit the orbital arc, geometry and both node cases, coordinate expressions, Earth rotation and the numerical answer."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Propagate the orbit from either equatorial node, subtract Earth rotation to find the surface subpoint and compute the topocentric altitude from the first site.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "absolute_latitude_degrees": 19.30477,
+        "longitude_east_degrees": 39.11709,
+        "altitude_degrees": 47.25014
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_732174683e6e5cc35d644edce7b932a496aaf1b6fd14cb48654b18fd189787b3",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T3",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Planet on the Spot",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "starspot_size": 6,
+        "orbital_velocity": 5,
+        "spot_velocity": 4,
+        "transit_duration": 5
+      },
+      "official_section_maximum_points": [
+        6,
+        5,
+        4,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "orbital_velocity",
+          "kind": "numeric_tolerance",
+          "pdf_page": 10,
+          "condition": "The official key accepts stellar mass estimates from 0.3 to 0.8 solar masses."
+        },
+        {
+          "section": "transit_duration",
+          "kind": "accepted_alternative",
+          "pdf_page": 10,
+          "condition": "Inner and outer contact intervals are both allowed when clearly specified. A justified signed relative speed should be carried through the timing calculation."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Translate the two equivalent dimmings into a starspot size, estimate the stellar mass and compare orbital and rotational velocities for the transit contacts.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "spot_radius_km": 87451,
+        "orbital_velocity_km_s": 29.78679,
+        "spot_velocity_km_s": 1.77151,
+        "prograde_outer_contact_hours": 2.92402,
+        "prograde_inner_contact_hours": 0.54437
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_46738146aabdb7aa6d3f9cfe2ecc9526d0f6d36459f2fed2d6eb7f6a1006464f",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T4",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Let the Sky Fall",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        11,
+        12
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        12,
+        12
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "rotation_reversal": 8,
+        "temperature": 6,
+        "atmosphere": 6
+      },
+      "official_section_maximum_points": [
+        8,
+        6,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "temperature",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 12,
+          "condition": "The key uses sphere-averaged radiation balance for about 1600 K. A local subsolar radiative-equilibrium interpretation of maximum temperature gives about 2300 K when heat redistribution is ignored."
+        },
+        {
+          "section": "atmosphere",
+          "kind": "accepted_alternative",
+          "pdf_page": 12,
+          "condition": "Compare an explicitly chosen molecular thermal speed with escape speed and distinguish gravitational retention in the toy model from long-term atmospheric survival."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Find the eccentricity at which the orbital angular motion overtakes Earth’s rotation, estimate the irradiated temperature and compare molecular and escape speeds.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "temperature",
+        "atmosphere"
+      ],
+      "independent_reference": {
+        "minimum_eccentricity": 0.97548862,
+        "perihelion_solar_radii": 5.26854,
+        "global_radiative_equilibrium_kelvin": 1626.13,
+        "subsolar_radiative_equilibrium_kelvin": 2299.69
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_70d560bf5c1e75a9dc9274b850e37ea5037fd1b37a9e3143c823f11c2f2007f7",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T5",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Almost Circumpolar",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        13,
+        14
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        14,
+        14
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "latitude_fraction": 16,
+        "maximum_and_location": 4
+      },
+      "official_section_maximum_points": [
+        16,
+        4
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "latitude_fraction",
+          "kind": "accepted_alternative",
+          "pdf_page": 14,
+          "condition": "The case-by-case approach and the intersection of two declination intervals are mathematically equivalent. Credit all correctly established regimes."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Combine the horizon-crossing band with the north-of-zenith upper-transit condition, integrate the corresponding spherical area and maximize the piecewise result.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "maximum_observer_latitude_degrees": -45,
+        "maximum_fraction": 0.70710678
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_cc0b6ddef7913bb389a81bb2705e648944e7ccf03d57109a02408bd33936b6d8",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T6",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "Jupiter in Sirius",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        15,
+        18
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        18,
+        18
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "constellation": 2,
+        "upper_culmination": 5,
+        "night_visibility": 4,
+        "elongation": 3,
+        "angular_diameter": 3,
+        "opposition": 3
+      },
+      "official_section_maximum_points": [
+        2,
+        5,
+        4,
+        3,
+        3,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "elongation",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 18,
+          "condition": "Convert 174.5 degrees of estimated solar right ascension to about 11 h 38 min. The alternate derivation prints 7.3 h for this same quantity."
+        },
+        {
+          "section": "opposition",
+          "kind": "accepted_alternative",
+          "pdf_page": 18,
+          "condition": "A simplified circular-orbit estimate near December 10 is consistent with the source model. The key separately gives the observed opposition date of December 7."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Use the dated coordinates for transit time, height and nocturnal visibility, then estimate elongation, angular diameter and future opposition using orbital geometry.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "elongation"
+      ],
+      "rubric_reference": {
+        "transit_altitude_degrees": 69,
+        "transit_civil_clock": "06:00",
+        "night_visibility_hours": 7.5,
+        "elongation_west_degrees": 96,
+        "angular_diameter_arcsec": 38,
+        "approximate_opposition_date": "2024-12-10"
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f479f37b7a0b6384754691aa2b643c93fd245817e51cd34b75a340dc619b8c14",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T7",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "Yet Another Pinwheel",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        19,
+        21
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        21,
+        21
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "half_light_radius": 10,
+        "central_surface_brightness": 7,
+        "baryonic_mass": 3
+      },
+      "official_section_maximum_points": [
+        10,
+        7,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "half_light_radius",
+          "kind": "prerequisite",
+          "pdf_page": 21,
+          "condition": "Finding where local surface brightness drops to half its central value instead of enclosing half the light caps this part at one."
+        },
+        {
+          "section": "baryonic_mass",
+          "kind": "accepted_alternative",
+          "pdf_page": 21,
+          "condition": "A Milky Way comparison or a reasonable stellar mass-to-light estimate can be used. If a total mass model is used, account for its baryonic fraction."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Integrate an exponential disk profile, find the half-light radius, obtain luminosity from redshift and magnitude and estimate baryonic mass with a stated scaling.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "effective_to_scale_radius_ratio": 1.678347,
+        "effective_radius_kpc": 5.03504,
+        "hubble_distance_mpc": 70.00496,
+        "central_brightness_solar_per_square_pc": 171.33074
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_de78b48ac11806d8095368964095ac05028159d7a25a590c815ef20dedc5a4ba",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T8",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Thirty Degrees of Freedom",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "interstellar_medium",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        22,
+        23
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        23,
+        23
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "molecular_collisions": 12,
+        "absorption_interval": 8
+      },
+      "official_section_maximum_points": [
+        12,
+        8
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "molecular_collisions",
+          "kind": "accepted_alternative",
+          "pdf_page": 23,
+          "condition": "A collision-time estimate should state whether thermal velocities, virial velocities or an assumed turbulent scale are used. The official criteria award comparison of thermal and gravitational scales."
+        },
+        {
+          "section": "absorption_interval",
+          "kind": "prerequisite",
+          "pdf_page": 23,
+          "condition": "Use the atomic hydrogen column, which counts two nuclei per H2 molecule in this cloud. Distinguish the threshold line-of-sight chord from the star’s projected track."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Estimate molecular density and collision time, distinguish a molecular count from a hydrogen-nucleus column and derive the chord length that remains above an extinction threshold.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "molecular_density_per_m3": 77461578,
+        "mean_free_path_m": 39858528531,
+        "threshold_passage_years": 136829.78
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5346e5c8b9840c9a2ea2f7bd2470b3527171204744112148c02f20ff6cbf240f",
+      "source_id": "src_c38585b2eca65efca1d7ccad9fa2758dd900f14754440f60660e85ef0e4d5192",
+      "locator": "theory/T9",
+      "competition": "owao",
+      "year": 2024,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T9",
+      "title": "High Precision Guidance",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "OWAO_2024_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2024_T_EN.pdf",
+      "sha256": "65914688f9ea1eee750655327db8fe620dd6feab6d43ed0d80d2496cd0042f94",
+      "pages": 4,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2024_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2024/OWAO-2024-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_solution_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_solution_page_range": [
+        24,
+        25
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2024_TS.pdf",
+      "official_marking_scheme_sha256": "b302b6d65fe9a92ab9758c598aeb1a92703c283af18dd4f9bb631b47cbe673f7",
+      "official_marking_scheme_page_range": [
+        25,
+        25
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "official_section_scores": {
+        "frequency_to_wavelength": 2,
+        "angular_resolution": 3,
+        "sidelobe_position": 6,
+        "projected_shadow_offset": 4,
+        "spherical_correction": 5
+      },
+      "official_section_maximum_points": [
+        2,
+        3,
+        6,
+        4,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "sidelobe_position",
+          "kind": "accepted_alternative",
+          "pdf_page": 25,
+          "condition": "Accept either the worked Airy-ring estimate or a justified numerical maximum using the first positive noncentral root of J2."
+        },
+        {
+          "section": "projected_shadow_offset",
+          "kind": "explicit_deduction",
+          "pdf_page": 25,
+          "condition": "The key allows at most two significant digits and subtracts two per extra digit. A reasonable attempt receives the stated one-point minimum."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Use the circular aperture’s first sidelobe angle and project the receiver’s displacement on the nearly flat central region of the spherical dish.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "independent_reference": {
+        "first_sidelobe_peak_angle_radians": 0.05310025,
+        "shadow_offset_m": 0.504927
+      },
+      "original_constants_pdf_page": 4,
+      "result": "owao-2024-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

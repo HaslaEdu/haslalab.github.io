@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_565a51dd0bac988d01391cf05494102d82c1dd836645ec4fe7862bb3e24d12a2",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T1",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T1",
+      "title": "Ceres",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "ceres_speed": 1,
+        "initial_spacecraft_speed": 1,
+        "speed_after_impulse": 1,
+        "semimajor_axis_or_energy": 1,
+        "eccentricity_or_angular_momentum": 1,
+        "crossing_speed": 1,
+        "flight_path_angle": 1,
+        "angle_between_velocities": 1,
+        "relative_velocity_expression": 1,
+        "relative_speed": 1
+      },
+      "official_section_maximum_points": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "angle_between_velocities",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "Evaluate directly from radial and transverse components or from the angle between velocity vectors. The worked estimate treats the Ceres and spacecraft tangent directions as parallel. The stated along-orbit separation allows either ordering."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Determine the transfer ellipse and the velocity components at its first outbound intersection with the reference circular orbit.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "semimajor_axis_au": 2.23909717,
+        "eccentricity": 0.41940885,
+        "outbound_radial_speed_km_s": 5.354665,
+        "outbound_transverse_speed_km_s": 14.450772,
+        "relative_speed_approximating_parallel_tangents_km_s": 6.31637
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_38fb33de3d1fd3edf070c0e0a4832076b0b7fb6b988f2224bd00e2b10f17aaa9",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T2",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T2",
+      "title": "Straight Forward",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "initial_distance": 1,
+        "tangential_velocity": 1,
+        "initial_radial_velocity": 1,
+        "trajectory_geometry": 1,
+        "traveled_distance": 1,
+        "velocity_orientation": 1,
+        "final_distance": 2,
+        "final_angle": 1,
+        "final_radial_velocity": 1
+      },
+      "official_section_maximum_points": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "final_angle",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "The dot product with the final unit line of sight replaces explicit triangle-angle calculations. Retain the approaching sign."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Recover the initial three-dimensional velocity, propagate a rectilinear space trajectory and project the unchanged velocity on the final line of sight.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "initial_distance_pc": 12.5,
+        "initial_tangential_velocity_km_s": 29.62794,
+        "initial_radial_velocity_km_s": -82.28195,
+        "final_distance_pc": 10.83395,
+        "final_radial_velocity_km_s": -80.49583
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_700d1763d10d2437864e36da4676803632c8b2bef58080a71c60e12297d325f5",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T3",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T3",
+      "title": "Apparently Invisible",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        7,
+        7
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "absolute_magnitude": 1.5,
+        "luminosity": 1.5,
+        "stellar_mass": 1.5,
+        "orbital_radius": 1.5,
+        "angular_separation": 1,
+        "diffraction_limit": 2,
+        "conclusion": 1
+      },
+      "official_section_maximum_points": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1,
+        2,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "stellar_mass",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 7,
+          "condition": "Award 1.5 for a main-sequence mass–luminosity exponent from 3.5 through 4, and 1 for an exponent from 3 to below 3.5."
+        },
+        {
+          "section": "conclusion",
+          "kind": "accepted_alternative",
+          "pdf_page": 7,
+          "condition": "The two sources can be spatially separated at the stated angular resolution. Actual planet detection also requires a favorable contrast and sensitivity, neither given in the problem."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Infer stellar mass from the bolometric luminosity and estimate a face-on projected maximum separation from Kepler’s law, then compare to the diffraction limit.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "distance_pc": 118.04,
+        "luminosity_solar": 17.3808,
+        "orbital_radius_au": 87.2146,
+        "maximum_separation_arcsec": 0.738846,
+        "rayleigh_angle_arcsec": 0.1471145
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_deeb82e9991f0e488bdf98d8c7812f789d146b99fab488dfc959d53eb82e43fd",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T4",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T4",
+      "title": "Hot Potato",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        8,
+        10
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        10,
+        10
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "mean_density": 3,
+        "orbital_radius": 2,
+        "equilibrium_temperature": 2,
+        "naked_eye_visibility": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "mean_density",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 10,
+          "condition": "Separate one-point steps for stellar luminosity, mass and density. Carry the adopted mass consistently into the orbital-radius estimate."
+        },
+        {
+          "section": "naked_eye_visibility",
+          "kind": "accepted_alternative",
+          "pdf_page": 10,
+          "condition": "Apply the bolometric correction with the stated sign. The official solution permits omitting interstellar extinction."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Connect the stellar radius and effective temperature to luminosity, mass and density, then estimate orbital size, global equilibrium temperature and visual brightness.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "example_luminosity_solar": 110.4,
+        "example_mass_solar": 3.2415,
+        "example_mean_density_kg_m3": 77.0,
+        "orbital_radius_au": 1.47995,
+        "temperature_kelvin": 681.78,
+        "visual_magnitude": 4.57562
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a613482bb0144578f755d1943b4bc2670f6ac86b4e4bdf7586db29f205a9472c",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T5",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T5",
+      "title": "Hide and Seek",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "horizon_geometry_and_sidereal_time": 4,
+        "second_reference_event": 1,
+        "right_ascension": 2,
+        "declination": 2,
+        "identification": 1
+      },
+      "official_section_maximum_points": [
+        4,
+        1,
+        2,
+        2,
+        1
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "horizon_geometry_and_sidereal_time",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "Use the spherical altitude law at zero altitude or the equivalent horizon triangle. Continue the sidereal arc across zero hours before averaging."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Find the local sidereal times of the two named horizon events and use the midpoints and half-width of the correct visibility arc to identify the unknown bright star.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "rising_local_sidereal_time_hours": 20.06123,
+        "setting_local_sidereal_time_hours": 26.14817,
+        "estimated_right_ascension_hours": 23.1047,
+        "estimated_declination_degrees": -30.39344,
+        "star": "Fomalhaut"
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9b766524c86ae7f3da472b78f93b92ac1658c4e1908af273dcfca446db8aab4a",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T6",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T6",
+      "title": "Space Vodka",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radio_astronomy",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        12,
+        12
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        12,
+        12
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "distances": 2,
+        "flux_density_relation": 2,
+        "angular_extent_geometry": 2,
+        "brightness_temperature": 2,
+        "ratio": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "brightness_temperature",
+          "kind": "prerequisite",
+          "pdf_page": 12,
+          "condition": "Use spectral radiance per frequency because the tabulated flux densities are in janskys. The square-root conversion from solid angle to linear angle is separately scored."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Use parallax and flux density at the specified wavelength with the Rayleigh–Jeans brightness temperature to compare the masers’ physical sizes.",
+      "grading_status": "source_verified",
+      "original_table_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "methanol_to_water_source_linear_size_ratio": 19758.66
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_898c4ef1abd7ce6df2744d9ca5e4a0547590e1ab951b126358d75e82b3ecd3bf",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T7",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T7",
+      "title": "One Thousand and One Nights",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "spherical_astronomy",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        13,
+        15
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        15,
+        15
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "obliquity": 5,
+        "surface_fraction": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "obliquity",
+          "kind": "accepted_alternative",
+          "pdf_page": 15,
+          "condition": "Official branches include the spherical-triangle method and the equatorial unit-vector cross product."
+        },
+        {
+          "section": "surface_fraction",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 15,
+          "condition": "Separate the latitude boundary and the spherical-cap area, each two points, from the final fraction, one point. Count both polar caps."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Find the plane of the local ecliptic from two directions and compute the area fraction of the polar caps that experience polar night.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "obliquity_degrees": 50.03255,
+        "surface_fraction": 0.3576477
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_a6ba5062465466f9590bf62b1be317680c15451516287ae71a6e2cfc338a27c3",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T8",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T8",
+      "title": "Omega Sirius",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        16,
+        17
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        17,
+        17
+      ],
+      "maximum_points": 10,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "angular_separation": 3,
+        "luminosity_model": 2,
+        "absolute_visual_magnitudes": 1,
+        "individual_distances": 2,
+        "spatial_separation": 2
+      },
+      "official_section_maximum_points": [
+        3,
+        2,
+        1,
+        2,
+        2
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "luminosity_model",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 17,
+          "condition": "Award two for a mass–luminosity exponent from 3.5 through 4 and one for 3 to below 3.5."
+        },
+        {
+          "section": "spatial_separation",
+          "kind": "model_dependence",
+          "pdf_page": 17,
+          "condition": "Distance depends on the chosen luminosity normalization and exponent. The suggested alternatives should be compared using their own stated normalizations."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Derive a sky separation and use visual bolometric corrections and mass–luminosity scaling for the line-of-sight distances, then reconstruct the spatial separation.",
+      "grading_status": "source_verified",
+      "original_table_pdf_pages": [
+        2
+      ],
+      "independent_reference": {
+        "angular_separation_degrees": 12.18148,
+        "distances_pc_at_coefficient_1_5_and_exponent_3_5": [
+          2.5028,
+          166.5743
+        ],
+        "spatial_separation_pc_at_coefficient_1_5_and_exponent_3_5": 164.12876,
+        "spatial_separation_pc_at_coefficient_1_5_and_exponent_4": 294.0222
+      },
+      "rubric_reference": {
+        "worked_spatial_separation_pc": 166,
+        "illustrative_exponent_4_estimate_pc": 240
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5466973db2527335830891c323bad23e82e8659592256f05d7acde766c030503",
+      "source_id": "src_36834fe2d0f62fc1367a9d168cae5d27ddce35fa9ad0c8e6bab699ddc1789460",
+      "locator": "theory/T9",
+      "competition": "owao",
+      "year": 2023,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T9",
+      "title": "Get Into the Loop",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "OWAO_2023_T_EN.pdf",
+      "origin": "pdfx/owao/OWAO_2023_T_EN.pdf",
+      "sha256": "324cdd43f2b98e91b7fb50a399500db6524e44a9b3b7fa1a3981ba9f5cedd713",
+      "pages": 3,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/blob/HEAD/pdfx/owao/OWAO_2023_T_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-prob-T.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2023/OWAO-2023-sol-T.pdf",
+      "official_solution": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_solution_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_solution_page_range": [
+        18,
+        21
+      ],
+      "official_marking_scheme": "pdfx/owao/OWAO_2023_TS.pdf",
+      "official_marking_scheme_sha256": "1213cbd3c011dc53fe35cdb808d6c19fbcfa9cf04f4aa9436b95fe617729b817",
+      "official_marking_scheme_page_range": [
+        21,
+        21
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 100,
+      "official_section_scores": {
+        "latitude": 3,
+        "inertial_longitude": 3,
+        "angular_momentum_conservation": 3,
+        "earth_rotation": 3,
+        "rotating_longitude": 3,
+        "geosynchronous_angular_velocity": 2,
+        "ground_track_plot": 3
+      },
+      "official_section_maximum_points": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "inertial_longitude",
+          "kind": "accepted_alternative",
+          "pdf_page": 21,
+          "condition": "Use continuous atan2 or an explicit quadrant correction. An arbitrary longitude origin is valid."
+        },
+        {
+          "section": "angular_momentum_conservation",
+          "kind": "accepted_alternative",
+          "pdf_page": 21,
+          "condition": "The solution’s time integral and the eccentric-anomaly form of Kepler’s equation give the same time since perigee."
+        },
+        {
+          "section": "ground_track_plot",
+          "kind": "accepted_alternative",
+          "pdf_page": 21,
+          "condition": "The optional participant graph grid is absent from this PDF. A plot with consistent axes, units and a complete loop satisfies the requirement."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "constructed_response",
+      "grading_note": "Construct an inclined, eccentric orbit’s latitude and inertial longitude, advance time with Kepler’s equation and subtract Earth rotation to draw the repeated ground track.",
+      "grading_status": "source_verified",
+      "official_solution_figure_pdf_pages": [
+        20
+      ],
+      "original_optional_plot_grid_status": "not_in_stored_problem_pdf",
+      "independent_reference": {
+        "sample_true_anomaly_degrees": [
+          30,
+          90,
+          150,
+          180
+        ],
+        "sample_latitude_degrees": [
+          24.88103,
+          57.29578,
+          24.88103,
+          0
+        ],
+        "sample_relative_longitude_degrees": [
+          1.58542,
+          33.85461,
+          33.87085,
+          0
+        ]
+      },
+      "original_constants_pdf_page": 3,
+      "result": "owao-2023-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

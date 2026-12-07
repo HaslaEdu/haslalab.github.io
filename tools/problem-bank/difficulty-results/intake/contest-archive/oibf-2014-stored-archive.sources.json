@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_c94bd93273e930c39fd58130bfac0ff2e5c2e79a04b3f8e69b3255678538e354",
+      "source_id": "src_83783f2baaa6bb6b613c3f26fae8859aa35c05ac0c00950febac3cfebdffedad",
+      "locator": "theory/T1",
+      "competition": "oibf",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Two symmetric charged pendulums",
+      "filename": "OIbF_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2014_T_EN.pdf",
+      "sha256": "d52e80c9c53eff3c491511a495ec02bd69f8cdd685687e41e8d7a3d8163b2ce2",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "number": 1,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2014_T_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/teorica_oibf_2014.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 9,
+      "official_section_maximum_points": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "use_shared_height_and_graph_tolerance",
+      "grading_note": "The two bobs have identical vertical acceleration in each configuration. Their mutual force is horizontal; inverse-square separation determines horizontal work. Halving one charge and doubling the other leaves the product unchanged. Part four is a separate equal-charge configuration.",
+      "result": "oibf-2014-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2a8e0d6b75db706202d004ec6a25c59f588a1b7a209f829fd5d6798fa27198c8",
+      "source_id": "src_83783f2baaa6bb6b613c3f26fae8859aa35c05ac0c00950febac3cfebdffedad",
+      "locator": "theory/T2",
+      "competition": "oibf",
+      "year": 2014,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Solar radiation",
+      "filename": "OIbF_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2014_T_EN.pdf",
+      "sha256": "d52e80c9c53eff3c491511a495ec02bd69f8cdd685687e41e8d7a3d8163b2ce2",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        4,
+        4
+      ],
+      "number": 2,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2014_T_EN.pdf#page=4",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/teorica_oibf_2014.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 7,
+      "official_section_maximum_points": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "clarify_solar_zenith_angle_for_maximum",
+      "grading_note": "The country-area question does not specify a date. Near zenith incidence is attainable at the supplied mean latitude and gives the annual-maximum estimate. A cosine-of-latitude factor applies to an equinox-noon model; require the chosen date or zenith assumption.",
+      "result": "oibf-2014-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_3babdebd37bd6223146bd696f4935e023fd37fd771c6ee8acf4ee079e1cb270f",
+      "source_id": "src_83783f2baaa6bb6b613c3f26fae8859aa35c05ac0c00950febac3cfebdffedad",
+      "locator": "theory/T3",
+      "competition": "oibf",
+      "year": 2014,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Improving a cyclotron’s efficiency",
+      "filename": "OIbF_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2014_T_EN.pdf",
+      "sha256": "d52e80c9c53eff3c491511a495ec02bd69f8cdd685687e41e8d7a3d8163b2ce2",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        5,
+        6
+      ],
+      "number": 3,
+      "answer_type": "written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2014_T_EN.pdf#page=5",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/teorica_oibf_2014.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 14,
+      "official_section_maximum_points": [
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "fixed_radius_limits_output_energy_in_stated_model",
+      "grading_note": "In the uniform nonrelativistic model, a fixed maximum orbit radius limits output kinetic energy regardless of injection speed. Initial kinetic energy changes the number of gap crossings. Count the crossings from the pictured a, b and c positions.",
+      "result": "oibf-2014-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_b74aaed7c2d944ef7ea0e0500ba6dbfd7e7251013f81544412f10e37ab768d18",
+      "source_id": "src_fe34c29fe0d849a5f8f6970bd5011e785fcf2706f162bf31bcfda91857ff3ca9",
+      "locator": "experiment/E1",
+      "competition": "oibf",
+      "year": 2014,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Experimental determination of Young’s modulus",
+      "filename": "OIbF_2014_E1_EN.pdf",
+      "origin": "releases/download/pdf-oibf/OIbF_2014_E1_EN.pdf",
+      "sha256": "7539a7c733871d5f6606dc34677050471385eedd53fb32db8f44d833e2a9a353",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-oibf/OIbF_2014_E1_EN.pdf#page=1",
+      "organizer_statement_url": "https://oaf.famaf.unc.edu.ar/wp-content/uploads/sites/18/2024/03/experimental_oibf_2014.pdf",
+      "statement_review": "stored_english_edition_original_figures_and_points_reviewed",
+      "key_review": "official_worked_solution_pending",
+      "maximum_points": 20,
+      "official_section_maximum_points": [
+        2,
+        5,
+        2,
+        6,
+        5
+      ],
+      "points_evidence": "problem_statement",
+      "grading_status": "fit_deflection_relative_to_unloaded_rod",
+      "grading_note": "Obtain Young’s modulus from the mass-deflection slope with the measured load and readout positions. The thickness enters the second moment cubed, so include its uncertainty; allow an intercept or unloaded-reference subtraction for initial sag.",
+      "result": "oibf-2014-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

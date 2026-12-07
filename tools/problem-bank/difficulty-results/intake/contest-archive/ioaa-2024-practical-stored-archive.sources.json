@@ -1,0 +1,849 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_250ebaeac0af30ed03e27689af3c4a0925ae3e7bb70ea7014d694c33851b613f",
+      "source_id": "src_3df5b2419cc6b58e60cfa7c0f0e9f8b4124f817fb7936ff7f90e7737b4c5b23a",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Photometric comparison of surveys",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2024_Q-D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_Q-D1_EN.pdf",
+      "sha256": "6d3b5b61b5208ee1a682d478cf83555e44993dc099494dc6db48319bde46629f",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_Q-D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": 180,
+      "official_section_maximum_points": [
+        5,
+        35,
+        5,
+        15,
+        15
+      ],
+      "official_section_scores": {
+        "a": 5,
+        "b": 35,
+        "c": 5,
+        "d": 15,
+        "e": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_Q-D1_S.pdf",
+      "official_solution_sha256": "9ea3eeeec62c707d3962a92cc19df1b96deda2eb89681a2af22e4a49585e4238",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_Q-D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_Q-D1_S.pdf",
+      "official_marking_scheme_sha256": "9ea3eeeec62c707d3962a92cc19df1b96deda2eb89681a2af22e4a49585e4238",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_Q-D1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Compare photometric errors, fit the logarithmic uncertainties, and match the two catalogs using angular positions. The printed matched table copies one declination imprecisely. Both zero- and nonzero-offset calibrations are credited.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_D_web.html",
+      "supplementary_marking_scheme_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Data%20Analysis%20Marking%20Scheme%20rules%202024%20IOAA.pdf",
+      "supplementary_marking_scheme_page_range": [
+        1,
+        2
+      ],
+      "supplementary_marking_scheme_status": "issuer_public_pdf_text_verified",
+      "official_grading_criteria_maximum_points": {
+        "a": {
+          "survey_identification": 5
+        },
+        "b": {
+          "sdss_data_plot": 12.5,
+          "des_data_plot": 12.5,
+          "sdss_fit": 5,
+          "des_fit": 5
+        },
+        "c": {
+          "sdss_signal_to_noise": 2.5,
+          "des_signal_to_noise": 2.5
+        },
+        "d": {
+          "catalog_matching": 15
+        },
+        "e": {
+          "two_sigma_graph": 12,
+          "calibration_star_ids": 3
+        }
+      },
+      "official_grading_granular_policies": [
+        {
+          "section": "b",
+          "condition": "Award each plotted SDSS point 12.5/14 and each DES data point 12.5/12 under the graph criterion.",
+          "pdf_page": 2
+        },
+        {
+          "section": "b",
+          "condition": "Award 2.5 points per fitted parameter within ten percent. The graphical method requires support lines.",
+          "pdf_page": 2
+        },
+        {
+          "section": "d",
+          "condition": "Award 15/7 for every correctly matched ID pair.",
+          "pdf_page": 2
+        },
+        {
+          "section": "e",
+          "condition": "Award 12/7 for each correctly placed data point with both two-sigma bars. The remaining three points are for suitable calibration IDs.",
+          "pdf_page": 2
+        }
+      ],
+      "official_common_graph_deductions": {
+        "source_pdf_page": 1,
+        "percent_per_listed_error": 20,
+        "errors": [
+          "graph_uses_less_than_seventy_percent_of_area",
+          "inconsistent_axis_scale",
+          "axis_labels_or_units_missing_or_incorrect"
+        ]
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "b",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Use the published signed intervals for each fitted slope and intercept. The DES intercept endpoints are printed in descending numerical order."
+        },
+        {
+          "section": "c",
+          "kind": "numeric_tolerance",
+          "pdf_page": 3,
+          "condition": "The published full credit S/N intervals are 19.8–24.2 for SDSS and 95.4–116.6 for DES. A result propagated from a valid prior hand fit should be scored consistently."
+        },
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "Use the problem catalog coordinates. The solution table’s declination for SDSS ID 11 is mistyped, but the match remains within one arcsecond."
+        },
+        {
+          "section": "e",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "The final diagram permits both zero-offset and stated nonzero-offset calibrations. Credit the matching selection under the declared convention."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0056d26ef9a85f3636ff0dbd24dff4d1b413ebbb6670d91587afab8a10946646",
+      "source_id": "src_9de6bacc5ca8144c64f9f3e9ffc2a75d3bb20a4e06a2228b83d03c6949bbc26d",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Symmetry of the Galactic globular-cluster sample",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galaxy_astrophysics",
+      "filename": "IOAA_2024_Q-D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_Q-D2_EN.pdf",
+      "sha256": "fb9234089b6dcb3fe1f9f53f1c030e87ba62d918e0da96c17e3041e501f13fdc",
+      "pages": 4,
+      "page_range": [
+        2,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_Q-D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 150,
+      "paper_duration_minutes": 180,
+      "official_section_maximum_points": [
+        25,
+        15,
+        30,
+        5
+      ],
+      "official_section_scores": {
+        "a": 25,
+        "b": 15,
+        "c": 30,
+        "d": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_Q-D2_S.pdf",
+      "official_solution_sha256": "147b55ee7e94e08a7a9f431224b45ade8cb6daf7a2aaefdb16847579e05a62d5",
+      "official_solution_page_range": [
+        1,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_Q-D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_Q-D2_S.pdf",
+      "official_marking_scheme_sha256": "147b55ee7e94e08a7a9f431224b45ade8cb6daf7a2aaefdb16847579e05a62d5",
+      "official_marking_scheme_page_range": [
+        1,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_Q-D2_S.pdf",
+      "marking_scheme_status": "paper_and_rubric_section_caps_differ",
+      "grading_status": "needs_review",
+      "grading_note": "Transform 25 distance moduli and Galactic coordinates into Cartesian positions. Use the mean position and propagated uncertainty, then compare quartile-based asymmetry. The marking scheme changes the split between a and b.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_D_web.html",
+      "supplementary_marking_scheme_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/17th%20IOAA%202024/Data%20Analysis%20Marking%20Scheme%20rules%202024%20IOAA.pdf",
+      "supplementary_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "supplementary_marking_scheme_status": "issuer_public_pdf_text_verified",
+      "official_grading_criteria_maximum_points": {
+        "a": {
+          "distances": 2.5,
+          "coordinate_formulas": 2.5,
+          "coordinate_table": 15
+        },
+        "b": {
+          "mean_coordinates": 3,
+          "standard_errors": 6,
+          "distance_formula": 2,
+          "uncertainty_propagation": 3,
+          "distance_value": 2.5,
+          "uncertainty_value": 3.5
+        },
+        "c": {
+          "histograms": 24,
+          "quartile_calculation": 3,
+          "quartile_marks_on_plots": 3
+        },
+        "d": {
+          "symmetry_factors_and_classes": 3,
+          "hypothesis_conclusion": 2
+        }
+      },
+      "official_grading_granular_policies": [
+        {
+          "section": "a",
+          "condition": "Deduct 0.1 for each incorrect distance and 0.2 for each incorrect entry per Cartesian axis, from the respective criteria.",
+          "pdf_page": 3
+        },
+        {
+          "section": "b",
+          "condition": "Deduct 1.5 from a reasonable numerical uncertainty if its method is unexplained.",
+          "pdf_page": 3
+        },
+        {
+          "section": "c",
+          "condition": "Deduct half of the histogram criterion when the bin construction method is incorrect.",
+          "pdf_page": 3
+        }
+      ],
+      "official_common_graph_deductions": {
+        "source_pdf_page": 1,
+        "percent_per_listed_error": 20,
+        "errors": [
+          "graph_uses_less_than_seventy_percent_of_area",
+          "inconsistent_axis_scale",
+          "axis_labels_or_units_missing_or_incorrect"
+        ]
+      },
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "official_rubric_section_scores": {
+        "a": 20,
+        "b": 20,
+        "c": 30,
+        "d": 5
+      },
+      "simulator_query": "task=D2",
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The problem gives 25 points to a. The solution gives it 20."
+        },
+        {
+          "section": "b",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The problem gives 15 points to b. The solution gives it 20. Propagating the full sample covariance gives a consistent uncertainty alternative."
+        },
+        {
+          "section": "c",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "The key uses the exclusive quartile convention. Credit a stated standard sample-quantile convention and consistent five equal-width bins."
+        },
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "pdf_page": 6,
+          "condition": "Carry forward the quartile convention consistently. The rounded z quartiles in the key give about 0.586, while the final table prints 0.588."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a795f9983e6adcd7291f4fb734579e9ceae60038d78f3d1bd13aa74419d9d6e8",
+      "source_id": "src_885a0ee7922898f824d1059b73e1ec94302ff57b760088b0233f3712b02ce466",
+      "locator": "experiment/O1Q1",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1Q1",
+      "title": "Magnitude-selected stars around Alpha Corvi",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "sha256": "2e048e155c7609b844ece205c71363b744bd3511937c315f9d9351462fbf1e8a",
+      "pages": 7,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 18,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 40,
+      "official_section_maximum_points": [
+        18
+      ],
+      "official_section_scores": {
+        "stars": 18
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_solution_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_solution_page_range": [
+        2,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_marking_scheme_page_range": [
+        2,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Calibrate the star-chart scale using the reference pair. Draw an eight-degree radius aperture and use the magnitude key and the annotated boundary exception to identify qualifying stars.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O1_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "stars",
+          "kind": "explicit_penalty",
+          "pdf_page": 4,
+          "condition": "Award 1.5 per correctly circled star and deduct 1.5 for another circled star, except the near-boundary star shown with the rubric arrow."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_cb2ec6bfe0fdf3c1b43cb6d75a89cc9ea8dd4289865fca631cf024d0f1273d6f",
+      "source_id": "src_885a0ee7922898f824d1059b73e1ec94302ff57b760088b0233f3712b02ce466",
+      "locator": "experiment/O1Q2",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "O1Q2",
+      "title": "Orienting a zenith-centred stellar chart",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "sha256": "2e048e155c7609b844ece205c71363b744bd3511937c315f9d9351462fbf1e8a",
+      "pages": 7,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 16,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 40,
+      "official_section_maximum_points": [
+        4,
+        6,
+        6
+      ],
+      "official_section_scores": {
+        "2.1": 4,
+        "2.2": 6,
+        "2.3": 6
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_solution_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_solution_page_range": [
+        5,
+        6
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_marking_scheme_page_range": [
+        5,
+        6
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Recognize stellar patterns in the unlabeled sky disk, then orient the cardinal directions and distinguish the equator, meridian and ecliptic. Score the chart star list separately.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O1_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "2.3",
+          "kind": "explicit_penalty",
+          "pdf_page": 5,
+          "condition": "Award two points per correct star on the list and deduct two for an incorrectly checked star."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7523ff081054116e885030b4e984cbfdbf77145f267b9770c56710cd647a2020",
+      "source_id": "src_885a0ee7922898f824d1059b73e1ec94302ff57b760088b0233f3712b02ce466",
+      "locator": "experiment/O1Q3",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "O1Q3",
+      "title": "Transit and setting times from a projected sky",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "sha256": "2e048e155c7609b844ece205c71363b744bd3511937c315f9d9351462fbf1e8a",
+      "pages": 7,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 11,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 40,
+      "official_section_maximum_points": [
+        4,
+        3,
+        4
+      ],
+      "official_section_scores": {
+        "star": 4,
+        "transit": 3,
+        "setting": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_solution_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_solution_page_range": [
+        7,
+        7
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_marking_scheme_page_range": [
+        7,
+        7
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Identify the marked star on the printed projection and estimate time offsets to meridian crossing and setting. The rubric has nested time windows and asks for the next event from the depicted reference time.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O1_web.html",
+      "official_partial_credit_policies": [
+        {
+          "section": "transit",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "Around 03:00 award three points within 10 minutes, two within 20 minutes and one within 30 minutes."
+        },
+        {
+          "section": "setting",
+          "kind": "numeric_tolerance",
+          "pdf_page": 7,
+          "condition": "Award four points for 15:00–15:30, three for 15:00–16:00, two for 15:00–16:30 and one for 14:30–16:30. Apply the highest overlapping tier."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1fbb2d4f1df1de04011319db1a991d8bbce97f076a394a64ea092ebc1dcca4f8",
+      "source_id": "src_885a0ee7922898f824d1059b73e1ec94302ff57b760088b0233f3712b02ce466",
+      "locator": "experiment/O1S1",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "O1S1",
+      "title": "Telescope pointing and coordinate measurement",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_instrumentation",
+      "filename": "IOAA_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "sha256": "2e048e155c7609b844ece205c71363b744bd3511937c315f9d9351462fbf1e8a",
+      "pages": 7,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15.0,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 40,
+      "official_section_maximum_points": [
+        7.5,
+        7.5
+      ],
+      "official_section_scores": {
+        "altitude": 7.5,
+        "azimuth": 7.5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_solution_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_marking_scheme_page_range": [
+        8,
+        9
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Start from the stated default mount position, acquire the assigned target, and read both scales. The original physical targets and per-table coordinate reference mentioned in the key are unavailable in these files.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O1_web.html",
+      "grading_eligible": false,
+      "original_observation_material": "physical_target_and_table_specific_reference",
+      "task_duration_minutes": 10,
+      "official_partial_credit_policies": [
+        {
+          "section": "altitude",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Award 7.5 points within 1.5 degrees of the table-specific reference, six within two degrees and zero outside."
+        },
+        {
+          "section": "azimuth",
+          "kind": "numeric_tolerance",
+          "pdf_page": 9,
+          "condition": "Apply the same tolerances to the shortest wrapped azimuth difference relative to the table-specific reference."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_14fa23687779ffd7f5a0700f096582048957721b422d373bc2c61037dd4a4d4d",
+      "source_id": "src_885a0ee7922898f824d1059b73e1ec94302ff57b760088b0233f3712b02ce466",
+      "locator": "experiment/O1S2",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 5,
+      "problem_code": "O1S2",
+      "title": "Horizontal-to-equatorial coordinate identification",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2024_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "sha256": "2e048e155c7609b844ece205c71363b744bd3511937c315f9d9351462fbf1e8a",
+      "pages": 7,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 15,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 40,
+      "official_section_maximum_points": [
+        1,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "zenith_distance": 1,
+        "ra": 3,
+        "hour_angle": 2,
+        "dec": 3,
+        "chart": 2,
+        "star": 2,
+        "constellation": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_solution_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "official_marking_scheme_sha256": "52ae632d37ed1027dfebe205c090eaf3ad5a61f488ead553ca2698cf5941af9a",
+      "official_marking_scheme_page_range": [
+        9,
+        10
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the given time, latitude and horizontal coordinates to recover declination and the hour-angle quadrant, then identify the star and constellation on the supplied chart.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O1_web.html",
+      "task_duration_minutes": 30,
+      "official_partial_credit_policies": [
+        {
+          "section": "ra",
+          "kind": "numeric_tolerance",
+          "pdf_page": 10,
+          "condition": "Award three points from 01h58m to 01h59m and two points from 01h57m to 02h00m."
+        },
+        {
+          "section": "dec",
+          "kind": "numeric_tolerance",
+          "pdf_page": 10,
+          "condition": "Award three points from −62 degrees to −61 degrees."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_393b30d615cfb15d948b17bf11946c8c871fb88b8c591e7144937096bc6f1451",
+      "source_id": "src_28d74139894fd3f0a3e50674864aa4795c48556221c502235f6e2c41d595a7a4",
+      "locator": "experiment/O2P1",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "O2P1",
+      "title": "Planetarium scene 1 star and ecliptic identification",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2024_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O2_EN.pdf",
+      "sha256": "afae5b9059ef27c71f412b63bd36348dea981d9f7552de00461f7a6a3f24f1f3",
+      "pages": 4,
+      "page_range": [
+        2,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 20,
+      "official_section_maximum_points": [
+        4,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "1": 4,
+        "2": 4,
+        "3": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "official_solution_sha256": "1771e6764cb9a9e177e5b64e9cf84b10d896a16a311f70d91eb26ecbc16f403b",
+      "official_solution_page_range": [
+        2,
+        13
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "official_marking_scheme_sha256": "1771e6764cb9a9e177e5b64e9cf84b10d896a16a311f70d91eb26ecbc16f403b",
+      "official_marking_scheme_page_range": [
+        2,
+        13
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Read the visible zodiacal boundary and locate bright point references, a meridian star and a nearby nebula. The official solution includes static scene images. Timing under the original dome display remains unverified.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O2_web.html",
+      "grading_eligible": false,
+      "paper_raw_maximum_points": 20,
+      "competition_maximum_points": 37.5,
+      "competition_score_multiplier": 3.75,
+      "original_observation_material": "timed_dome_projection",
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "explicit_penalty",
+          "pdf_page": 3,
+          "condition": "Award 0.5 per correct full or abbreviated constellation and deduct 0.8 per incorrect constellation."
+        },
+        {
+          "section": "3",
+          "kind": "accepted_alternative",
+          "pdf_page": 10,
+          "condition": "Accept M8, NGC 6523, M20 or NGC 6514 for the nebula."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_b55692ed52e56e2ff3d57e5291d24d370552828db48cb14028006374613dec72",
+      "source_id": "src_28d74139894fd3f0a3e50674864aa4795c48556221c502235f6e2c41d595a7a4",
+      "locator": "experiment/O2P2",
+      "competition": "ioaa",
+      "year": 2024,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "O2P2",
+      "title": "Planetarium scene 2 timing and circumpolar identification",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2024_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2024_O2_EN.pdf",
+      "sha256": "afae5b9059ef27c71f412b63bd36348dea981d9f7552de00461f7a6a3f24f1f3",
+      "pages": 4,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O2_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 10,
+      "paper_maximum_points": 75,
+      "paper_duration_minutes": 20,
+      "official_section_maximum_points": [
+        4,
+        4,
+        2
+      ],
+      "official_section_scores": {
+        "1": 4,
+        "2": 4,
+        "3": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "official_solution_sha256": "1771e6764cb9a9e177e5b64e9cf84b10d896a16a311f70d91eb26ecbc16f403b",
+      "official_solution_page_range": [
+        14,
+        31
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "official_marking_scheme_sha256": "1771e6764cb9a9e177e5b64e9cf84b10d896a16a311f70d91eb26ecbc16f403b",
+      "official_marking_scheme_page_range": [
+        14,
+        31
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2024_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Use projected features to infer lunar constellation and season, distinguish circumpolar stars, and use the moving marker as a sky-location reference. The slide deck gives still images and answers. The original timed display remains unverified.",
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2024_O2_web.html",
+      "grading_eligible": false,
+      "paper_raw_maximum_points": 20,
+      "competition_maximum_points": 37.5,
+      "competition_score_multiplier": 3.75,
+      "original_observation_material": "timed_dome_projection",
+      "official_partial_credit_policies": [
+        {
+          "section": "3",
+          "kind": "accepted_alternative",
+          "pdf_page": 27,
+          "condition": "The two consecutive marking slides describe separate one-point target identifications under a single two-point question."
+        }
+      ],
+      "result": "ioaa-2024-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

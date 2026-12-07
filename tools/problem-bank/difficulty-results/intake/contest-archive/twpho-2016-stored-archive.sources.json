@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_19f5a97f38a03afb7d422045ef365acabc3d5399f341812025214cfd34f94276",
+      "source_id": "src_164697fca98f152ccf5eca9e2b7a27a9e637128ca50427d0f5b255efe02a60ed",
+      "locator": "theory/Q1",
+      "competition": "twpho",
+      "year": 2016,
+      "part": "Q1",
+      "paper_part": "T",
+      "number": 1,
+      "answer_type": "written",
+      "title": "Small oscillations of a semicylinder on smooth and rough tables",
+      "filename": "TWPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "pages": 17,
+      "page_range": [
+        3,
+        3
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 5,
+        "B": 10,
+        "C": 10
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          1,
+          2
+        ],
+        "B": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "C": [
+          5,
+          5
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "official_solution_sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2016_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=9",
+      "official_solution_page_range": [
+        9,
+        9
+      ],
+      "official_rubric_revision": "2016-embedded-rubric",
+      "grading_note": "On the smooth table horizontal center-of-mass momentum vanishes, so use the center inertia to leading order. No-slip rolling adds inertia about the contact and produces a separate friction threshold. The official middle rubric finds maximum angular acceleration and center acceleration instead of the requested maximum angular speed.",
+      "grading_status": "hold_angular_acceleration_given_for_requested_maximum_speed",
+      "result": "twpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_1e54825dd153a75faf60327f819d71230d9674e20a5548a1d4fdf1f805d3cdeb",
+      "source_id": "src_164697fca98f152ccf5eca9e2b7a27a9e637128ca50427d0f5b255efe02a60ed",
+      "locator": "theory/Q2",
+      "competition": "twpho",
+      "year": 2016,
+      "part": "Q2",
+      "paper_part": "T",
+      "number": 2,
+      "answer_type": "written",
+      "title": "Two spring-connected blocks with liftoff and ground recontact",
+      "filename": "TWPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "pages": 17,
+      "page_range": [
+        3,
+        4
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 7,
+        "B": 18
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          1,
+          1,
+          1,
+          2
+        ],
+        "B": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=3",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "official_solution_sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2016_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=10",
+      "official_solution_page_range": [
+        10,
+        11
+      ],
+      "official_rubric_revision": "2016-embedded-rubric",
+      "grading_note": "Start with the lower block stationary, then use its zero normal reaction to define liftoff. After release separate center-of-mass free fall and internal oscillation. The numeric rubric uses the upper-velocity amplitude in the lower-position line. Recomputing the first positive root of the corrected lower position gives about 0.53 seconds, instead of the printed 0.26 seconds.",
+      "grading_status": "hold_incorrect_recontact_time_in_rubric",
+      "result": "twpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f5cf06ba4e5743f72d0c10d4ab0798fb194d028ea1607b7e0f80bfee3fcda45f",
+      "source_id": "src_164697fca98f152ccf5eca9e2b7a27a9e637128ca50427d0f5b255efe02a60ed",
+      "locator": "theory/Q3",
+      "competition": "twpho",
+      "year": 2016,
+      "part": "Q3",
+      "paper_part": "T",
+      "number": 3,
+      "answer_type": "written",
+      "title": "Charged slab motion and a piecewise magnetic beam model",
+      "filename": "TWPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "pages": 17,
+      "page_range": [
+        4,
+        5
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A(a)": 4,
+        "A(b)": 2,
+        "A(c)": 5,
+        "B(a)": 4,
+        "B(b)": 4,
+        "B(c)": 6
+      },
+      "official_criterion_points": {
+        "A(a)": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "A(b)": [
+          1,
+          1
+        ],
+        "A(c)": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "B(a)": [
+          2,
+          1,
+          1
+        ],
+        "B(b)": [
+          2,
+          1,
+          1
+        ],
+        "B(c)": [
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=4",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "official_solution_sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2016_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=12",
+      "official_solution_page_range": [
+        12,
+        14
+      ],
+      "official_rubric_revision": "2016-embedded-rubric",
+      "grading_note": "Use a signed slab field and match uniform acceleration to the interior oscillator. Some printed negative-side field and force signs violate the same signed coordinate rule. The independent beam task uses the stated schematic, circular-arc boundaries and reflection symmetries, with the rubric illustrating one admissible design.",
+      "grading_status": "accept_consistent_signed_slab_field",
+      "result": "twpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_7840d70fa4664fb8bec3fffd7a98474e72155c5f8d47a9e6201d2d5a6df78e32",
+      "source_id": "src_164697fca98f152ccf5eca9e2b7a27a9e637128ca50427d0f5b255efe02a60ed",
+      "locator": "theory/Q4",
+      "competition": "twpho",
+      "year": 2016,
+      "part": "Q4",
+      "paper_part": "T",
+      "number": 4,
+      "answer_type": "written",
+      "title": "Independent checks of Poynting flow for three electromagnetic systems",
+      "filename": "TWPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "pages": 17,
+      "page_range": [
+        5,
+        6
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "a": 3,
+        "b": 2,
+        "c": 3,
+        "d": 3,
+        "e": 2,
+        "f": 3,
+        "g": 3,
+        "h": 3,
+        "i": 3
+      },
+      "official_criterion_points": {
+        "a": [
+          1,
+          1,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "c": [
+          1,
+          1,
+          1
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "e": [
+          1,
+          1
+        ],
+        "f": [
+          1,
+          1,
+          1
+        ],
+        "g": [
+          1,
+          1,
+          1
+        ],
+        "h": [
+          1,
+          1,
+          1
+        ],
+        "i": [
+          1,
+          1,
+          1
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=5",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "official_solution_sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2016_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=15",
+      "official_solution_page_range": [
+        15,
+        15
+      ],
+      "official_rubric_revision": "2016-embedded-rubric",
+      "grading_note": "Find mechanical or circuit power before computing fields, as required by the problem. Then compare inward lateral flux for a moving charged rod, a charging capacitor and a solenoid with growing current. The final capacitor flux line in the key loses one radius factor in its denominator.",
+      "grading_status": "use_dimensionally_consistent_capacitor_flux",
+      "result": "twpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_886a9badd3c4813f3aa183e13353b12303c26eb4e1af54e9fbd987bb88e85bea",
+      "source_id": "src_164697fca98f152ccf5eca9e2b7a27a9e637128ca50427d0f5b255efe02a60ed",
+      "locator": "theory/Q5",
+      "competition": "twpho",
+      "year": 2016,
+      "part": "Q5",
+      "paper_part": "T",
+      "number": 5,
+      "answer_type": "written",
+      "title": "Graded-index focusing and astronomical refraction",
+      "filename": "TWPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "pages": 17,
+      "page_range": [
+        6,
+        7
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "A": 7,
+        "B(a)": 9,
+        "B(b)": 9
+      },
+      "official_criterion_points": {
+        "A": [
+          2,
+          2,
+          3
+        ],
+        "B(a)": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "B(b)": [
+          3,
+          3,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=6",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "official_solution_sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2016_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=16",
+      "official_solution_page_range": [
+        16,
+        16
+      ],
+      "official_rubric_revision": "2016-embedded-rubric",
+      "grading_note": "Use the phase-plate optical path model for the graded-index disk and the local ray angle for the spherical Snell invariant. A circular ray needs a stationary refractive-index times radius at that radius. The rubric’s final refraction calculation compares angles measured at different radial normals and predicts nonzero refraction even if the atmosphere is replaced by vacuum.",
+      "grading_status": "hold_atmospheric_shift_fails_vacuum_limit",
+      "result": "twpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c0a4a06ebbd876524b1124931168fcee4d3bb4662f1415645d9f91b7f3fa0c69",
+      "source_id": "src_164697fca98f152ccf5eca9e2b7a27a9e637128ca50427d0f5b255efe02a60ed",
+      "locator": "theory/Q6",
+      "competition": "twpho",
+      "year": 2016,
+      "part": "Q6",
+      "paper_part": "T",
+      "number": 6,
+      "answer_type": "written",
+      "title": "Debye density of states and low-temperature electronic heat capacity",
+      "filename": "TWPhO_2016_T_ZH.pdf",
+      "origin": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "language": "ZH",
+      "sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "pages": 17,
+      "page_range": [
+        7,
+        8
+      ],
+      "statement_review": "original_text_and_figures_read",
+      "maximum_points": 25,
+      "official_subpart_points": {
+        "a": 4,
+        "b": 6,
+        "c": 5,
+        "d": 5,
+        "e": 5
+      },
+      "official_criterion_points": {
+        "a": [
+          1,
+          1,
+          2
+        ],
+        "b": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "c": [
+          2,
+          3
+        ],
+        "d": [
+          3,
+          2
+        ],
+        "e": [
+          2,
+          3
+        ]
+      },
+      "source_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=7",
+      "official_solution": "releases/download/pdf-twpho/TWPhO_2016_T_ZH.pdf",
+      "official_solution_sha256": "4e74bf29300788899cb973d67a8e243a5d12f0a2e5f13667ed8d13d16d0d69b4",
+      "catalog_solution_alias": "releases/download/pdf-twpho/TWPhO_2016_TS.pdf",
+      "official_solution_page_url": "https://cdn.phoxiv.org/olympiads/twpho/2016/solutions.pdf#page=17",
+      "official_solution_page_range": [
+        17,
+        17
+      ],
+      "official_rubric_revision": "2016-embedded-rubric",
+      "grading_note": "Derive a three-dimensional shell state count for the supplied dispersion. Read the intercept and slope of heat capacity divided by temperature against squared temperature, and connect the electronic linear term to a locally constant density near the Fermi level.",
+      "result": "twpho-2016-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

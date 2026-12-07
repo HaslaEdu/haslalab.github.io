@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_23e2aefa0fe944ef8e8c71fa2c625863c76a54137caad1798c34131b904cdbc2",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Jupiter’s intrinsic thermal temperature",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "radiative_transfer",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_total",
+          "kind": "accepted_alternative",
+          "pdf_page": 2,
+          "condition": "The issuer accepts a Solar-constant estimate in place of a blackbody model for the Sun."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Set absorbed sunlight at Jupiter equal to its equilibrium radiation over the whole surface. Remove equilibrium heating in fourth powers to obtain the intrinsic temperature.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "equilibrium_temperature_kelvin": 102.72508,
+        "intrinsic_temperature_kelvin": 120.53231
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_56d687ef5fd5a58a1cff141f588ec77b3f92eb373d3bd4a4dc93316e5245f96d",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Adiabatic upper temperature bound in the solar convection zone",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "thermodynamics",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Eliminate pressure between the specified adiabatic temperature law and the fixed-composition ideal-gas relation. The adiabatic profile bounds a steeper convective profile at the lower density.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "adiabatic_density_exponent": 0.6666666666666666,
+        "temperature_upper_bound_kelvin": 66038.545
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_ed45fcc35e1473b670fec0eb06254ec91649c90b7dd6775bbc8d255ad4c9418e",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Surface brightness under Euclidean distance scaling",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Under Euclidean small-angle geometry, total observed flux and apparent solid angle of the same physical emitting patch have identical inverse-square distance factors.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "average_surface_brightness_distance_exponent": 0
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_a36f201c9929810be11719c6cf45eb9ebb9ca8ae37c3f33cbaf004c237a39058",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/S4",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Orbital eccentricity from a satellite state vector",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Obtain specific orbital energy and the cross-product angular momentum, or use the eccentricity vector directly with consistent units.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "specific_angular_momentum_km2_per_s": 53000,
+        "eccentricity": 0.52588941
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_df28969bac2774ebb53375d1e5430b69135ae4574d46cf82b6c3957fce196c66",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/S5",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Wait until geometric winter sunset in Chicago",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 5,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Set the solar altitude to zero to obtain the evening hour angle. Convert it to true solar time and subtract the stated clock reading.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "wait_seconds_ignoring_refraction": 7109.65624
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_23bd10efe00c7160d8b850eab4501e78acbaedcde409fb685fa297b915fd9840",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/M1",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "M1",
+      "title": "Proper and coordinate intervals in a transverse light clock",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "relativity",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 20,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 20
+      },
+      "official_section_maximum_points": [
+        20
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "The spacecraft drawing sets the light clock perpendicular to the travel direction. Use a diagonal photon path in the Earth frame, match the invariant light speed, and apply the same relation after exchanging frames.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "official_solution_figure_pdf_pages": [
+        6
+      ],
+      "independent_reference": {
+        "proper_tick_interval": "2*d/c",
+        "earth_frame_round_trip_lapse_for_ship_tick": "2*d/(c*sqrt(1-u^2/c^2))",
+        "gamma_includes_unity_at_zero_relative_speed": true
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_53c46cd9c7ddb2a545573f575aaea9f2566e151e3b01e4006f34a333ca80b951",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/M2",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "M2",
+      "title": "Comparing Earth–Jupiter transfer orbits",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        3,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        7,
+        11
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 30
+      },
+      "official_section_maximum_points": [
+        30
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use the original transfer diagrams with angular momentum and energy on each unpowered arc. Compare Kepler times and sums of speed increments. Distinguish re-reaching a circular orbit’s radius from meeting the moving planet again.",
+      "grading_status": "source_verified_with_documented_correction",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "official_solution_figure_pdf_pages": [
+        8
+      ],
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "hohmann_transfer_time_years": 2.59807621,
+        "bielliptic_transfer_time_years": 20.67667949,
+        "hohmann_speed_increments_km_per_s": [
+          8.66718,
+          5.629745
+        ],
+        "bielliptic_speed_increments_km_per_s": [
+          10.684735,
+          3.221989,
+          2.506541
+        ],
+        "hohmann_total_speed_increment_km_per_s": 14.296925,
+        "bielliptic_total_speed_increment_km_per_s": 16.413265
+      },
+      "manual_grading_note": "The issuer accepts an arbitrary wait if only reaching Jupiter’s orbit is required. To meet Jupiter on the first planned encounter, thrust must be restored before that encounter. A subsequent exact rendezvous also requires correcting the planetary phase. The general conserved angular momentum uses a cross product except at the apsides.",
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_563756be686efc3cf6bc051e77753b4daa31182dff96acf7eb5802ebf7bfd5cd",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/M3",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "M3",
+      "title": "Paired orbits after radial separation of equal masses",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        11,
+        15
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 30
+      },
+      "official_section_maximum_points": [
+        30
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Conserve momentum during radial separation and use the released body’s specific energy and angular momentum to determine its bound orbit. Specify the meaning of the given relative velocity before choosing each radial speed.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "published_total"
+      ],
+      "independent_reference": {
+        "equal_mass_radial_speed_each_if_w_is_post_release_relative_speed": "w/2",
+        "equal_mass_radial_speed_each_if_w_is_initial_frame_radial_speed": "w",
+        "eccentricity_for_each_in_terms_of_its_radial_speed": "radial_speed/sqrt(G*M0/r)",
+        "semimajor_axis_for_eccentricity_e": "r/(1-e^2)",
+        "semiminor_axis_for_eccentricity_e": "r/sqrt(1-e^2)",
+        "periapsis_radius": "r/(1+e)",
+        "apoapsis_radius": "r/(1-e)"
+      },
+      "manual_grading_note": "The original gives equal body masses, whereas the key’s station calculation assumes unequal masses. Both equal-mass interpretations remain elliptical under the stated speed bound.",
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e05c8460a36a794802413d7378160c35ded1d8e0181eaeb6bb04d246fa603cb4",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Neutron freeze-out and the deuterium bottleneck",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        5,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        16,
+        19
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 40,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "ai_freezeout_time": 2,
+        "aii_freezeout_ratio": 2,
+        "b_neutron_decay": 3,
+        "ci_nucleus_ratio": 5,
+        "cii_helium_mass": 2,
+        "d_stellar_evolution_direction": 2,
+        "ei_fusion_energy_density": 4,
+        "eii_average_luminosity_density": 3,
+        "f_proton_density": 3,
+        "g_baryon_ratio": 3,
+        "hi_bottleneck_equation": 5,
+        "hii_temperature": 1,
+        "hiii_check_equation": 2,
+        "i_quark_asymmetry": 3
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        5,
+        1,
+        2,
+        3
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "hiii_check_equation",
+          "kind": "rounding_tolerance",
+          "pdf_page": 19,
+          "condition": "The issuer accepts the strong exponential sensitivity explanation. The 200-second input gives a residual around 13 in the equation, while the numerical root is nearer 172 seconds."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Track neutron-to-proton conversion and the resulting primordial composition, then relate the observed abundance difference to a toy energy budget. Apply the supplied thermal equilibrium and photon-density equations to the deuterium bottleneck.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "ei_fusion_energy_density",
+        "hiii_check_equation"
+      ],
+      "independent_reference": {
+        "freezeout_time_s": 1.160202,
+        "freezeout_neutron_proton_ratio": 0.19855979,
+        "pre_nucleosynthesis_neutron_proton_ratio": 0.15232522,
+        "helium_to_hydrogen_nucleus_ratio": 0.08984885,
+        "primordial_helium_mass_fraction": 0.26437886,
+        "reaction_energy_MeV_with_modern_proton_mass_and_stated_helium_mass": 24.68836,
+        "fusion_energy_j_per_kpc3": 6.187344e+52,
+        "mean_solar_luminosity_per_kpc3": 371149800.0,
+        "baryon_to_photon_ratio": 5.374868e-10,
+        "kBT_at_200_s_MeV": 0.06093375,
+        "bottleneck_equation_rhs_at_200_s_under_issuer_counting": 13.14703,
+        "kBT_at_bottleneck_equation_root_MeV_under_issuer_counting": 0.06579395,
+        "bottleneck_root_time_s_under_issuer_counting": 171.54335,
+        "quark_asymmetry": 1.61246045e-09
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6ae148033304409f18962df73033f09e02dd180d236f98bd8eeceec575680026",
+      "source_id": "src_06acaf3b496405cc17ae28da0afd059dc6206cf75397ae2347a109753dec4e9c",
+      "locator": "theory/L2",
+      "competition": "usaaao",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Planetary alignments and the 2020 Great Conjunction",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "sha256": "50bedb6aebf8078fb7851dbf64143ccbf6817f9b0df7e422615eb26c3bf39530",
+      "pages": 7,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2021_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2021_T2S.pdf",
+      "official_solution_sha256": "93732457b4171b316b1847e4bcfccdef33195a1f8beefbaa2440a0c311994c26",
+      "official_solution_page_range": [
+        19,
+        25
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 35,
+      "paper_maximum_points": 180,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_three_planet_recurrence": 6,
+        "b_N_planet_recurrence": 4,
+        "c_nonrecurrence_counterexample": 8,
+        "d_aperture": 4,
+        "e_combined_magnitude": 8,
+        "f_differential_extinction": 5
+      },
+      "official_section_maximum_points": [
+        6,
+        4,
+        8,
+        4,
+        8,
+        5
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "For commensurable periods, a common multiple returns all initial orbital phases. Use modular conditions to test initially unaligned systems. For the observing parts apply diffraction, add reflected flux before conversion to magnitude, and use the differential air mass.",
+      "grading_status": "source_verified",
+      "original_table_pdf_pages": [
+        7
+      ],
+      "independent_reference": {
+        "minimum_diffraction_aperture_m": 0.00037753324,
+        "combined_opposition_magnitude_in_given_isotropic_model": -1.98670131,
+        "differential_magnitude_at_15_deg_zenith_distance": 0.01915031
+      },
+      "result": "usaaao-2021-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

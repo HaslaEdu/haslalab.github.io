@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_81386d7ee8a9834f3612bdba27c7d4426ff519ba7ace02ebf07cf2a08c7258b8",
+      "source_id": "src_e62f59ce5db829468fc2de23c92a38c53eda8fb2349e93681b7f2d91d59bdfc7",
+      "locator": "experiment/P1",
+      "competition": "owao",
+      "year": 2022,
+      "part": "P1",
+      "paper_part": "P1",
+      "problem_number": 1,
+      "problem_code": "P1",
+      "title": "Stone Ecliptic",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "OWAO_2022_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "sha256": "3a3ff4dc5e9023bc0dfbb090ef5f0c6f74aa70035d0b4c9639efa74ecda6b4e1",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_solution_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_marking_scheme_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "geometry": 16,
+        "other_towers": 4
+      },
+      "official_section_maximum_points": [
+        16,
+        4
+      ],
+      "official_component_scores": {
+        "geometry": {
+          "distance": 2,
+          "azimuth": 4,
+          "solar_altitude": 8,
+          "main_tower_height": 2
+        },
+        "other_towers": {
+          "explanation_or_estimates": 4
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "geometry",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "A tangent-plane approximation earns up to four of the eight solar-altitude points. Retain independently stated azimuth and map-scale credit."
+        },
+        {
+          "section": "other_towers",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The official equal-height argument uses solstitial sunrise azimuth separation at a level horizon even though the central result is high above it. At the marked northern azimuth the summer-solstice solar declination is geometrically impossible for the stated latitude."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Read azimuths and a distance scale from the original site map, solve solar altitude from spherical coordinates and recover the towers’ heights where the geometry permits.",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": false,
+      "required_original_data": [],
+      "practice_prompt_scope": "section_1_and_original_embedded_map",
+      "original_figure_pdf_pages": [
+        1
+      ],
+      "original_embedded_map_sha256": "10a0cc3673e4d20d8a68673641015a230127cae084ed85d123ed7d1f094d006e",
+      "original_embedded_map_pixels": [
+        1400,
+        1000
+      ],
+      "manual_grading_sections": [
+        "other_towers"
+      ],
+      "independent_reference": {
+        "azimuths_clockwise_from_north_degrees": [
+          80.84,
+          103.88,
+          124.99
+        ],
+        "northern_tower_reachable_declination_upper_bound_degrees": 20.13,
+        "central_tower_height_m": 60.45,
+        "southern_tower_height_m": 33.73
+      },
+      "result": "owao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e8f15d573aa1988890347e58efdff3a20610db1ddba7ab55df93cb86eafecade",
+      "source_id": "src_e62f59ce5db829468fc2de23c92a38c53eda8fb2349e93681b7f2d91d59bdfc7",
+      "locator": "experiment/P2",
+      "competition": "owao",
+      "year": 2022,
+      "part": "P2",
+      "paper_part": "P2",
+      "problem_number": 2,
+      "problem_code": "P2",
+      "title": "RR Lyrae",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2022_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "sha256": "3a3ff4dc5e9023bc0dfbb090ef5f0c6f74aa70035d0b4c9639efa74ecda6b4e1",
+      "pages": 2,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_solution_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_solution_page_range": [
+        3,
+        5
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_marking_scheme_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "a": 6,
+        "b": 6,
+        "c": 2,
+        "d": 6
+      },
+      "official_section_maximum_points": [
+        6,
+        6,
+        2,
+        6
+      ],
+      "official_component_scores": {
+        "a": {
+          "membership_selection": 6
+        },
+        "b": {
+          "period_luminosity_fit": 6
+        },
+        "c": {
+          "cluster_distance": 2
+        },
+        "d": {
+          "cluster_mass": 6
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 5,
+          "condition": "Two membership passes with four diagnostics earn full credit. Parallax only earns two and two passes with parallax or some diagnostics earn four."
+        },
+        {
+          "section": "b",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 5,
+          "condition": "The correct coefficient obtained from a different or incorrect selection can receive three of six points."
+        },
+        {
+          "section": "d",
+          "kind": "accepted_alternative",
+          "pdf_page": 5,
+          "condition": "Any suitable mass method is accepted. Ignoring velocities relative to the cluster center earns at most three, and an inadequate result at most one."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Filter cluster membership using correlated kinematic diagnostics, correct magnitudes for absorption, fit a period–luminosity relation and infer a virial mass.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-P-files.zip",
+      "required_original_data": [
+        "M4_0.csv"
+      ],
+      "practice_prompt_scope": "section_2_only",
+      "worked_figure_pdf_pages": [
+        3,
+        4
+      ],
+      "rubric_reference": {
+        "mean_retained_parallax_mas": 0.561,
+        "period_luminosity_slope": -1.657,
+        "period_luminosity_intercept": 0.289,
+        "virial_mass_order_solar": 100000
+      },
+      "independent_reference": {
+        "distance_kpc_from_key_parallax": 1.782531,
+        "virial_mass_solar_from_key_rounded_scales": 120514
+      },
+      "result": "owao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_2cba1fbfb43581a53ee29e3be18b0d7008b50e2a03ba12f7e3bb0c90fa632855",
+      "source_id": "src_e62f59ce5db829468fc2de23c92a38c53eda8fb2349e93681b7f2d91d59bdfc7",
+      "locator": "experiment/P3",
+      "competition": "owao",
+      "year": 2022,
+      "part": "P3",
+      "paper_part": "P3",
+      "problem_number": 3,
+      "problem_code": "P3",
+      "title": "Statistical Parallax",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "OWAO_2022_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "sha256": "3a3ff4dc5e9023bc0dfbb090ef5f0c6f74aa70035d0b4c9639efa74ecda6b4e1",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_solution_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_marking_scheme_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_marking_scheme_page_range": [
+        8,
+        8
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "a": 7,
+        "b": 11,
+        "c": 2
+      },
+      "official_section_maximum_points": [
+        7,
+        11,
+        2
+      ],
+      "official_component_scores": {
+        "a": {
+          "statistical_apex_method": 5,
+          "apex_right_ascension": 1,
+          "apex_declination": 1
+        },
+        "b": {
+          "parallax_relation": 5,
+          "individual_parallaxes": 3,
+          "distribution_plot": 3
+        },
+        "c": {
+          "cluster_parallax": 2
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "pdf_page": 8,
+          "condition": "A plotted convergence method or least-squares solution can establish the apex. Score the two angular coordinates separately."
+        },
+        {
+          "section": "b",
+          "kind": "prerequisite",
+          "pdf_page": 8,
+          "condition": "Use the supplied right-ascension component, which already contains cos declination. Require an individual list and a histogram with readable bins."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Fit the convergence of proper-motion vectors on the sphere, convert the individual radial velocity and proper motion measurements to parallaxes and characterize their distribution.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-P-files.zip",
+      "required_original_data": [
+        "statistical_parallax.csv"
+      ],
+      "practice_prompt_scope": "section_3_only",
+      "worked_figure_pdf_pages": [
+        6,
+        7
+      ],
+      "rubric_reference": {
+        "apex_degrees": [
+          101,
+          8
+        ],
+        "mean_parallax_mas": 19.2
+      },
+      "independent_reference": {
+        "reciprocal_distance_pc": 52.083333
+      },
+      "result": "owao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_4d1e8c1438cd66b02b350d8ac4c3aadd902a7d7964f90c01938c75e190ec0d05",
+      "source_id": "src_e62f59ce5db829468fc2de23c92a38c53eda8fb2349e93681b7f2d91d59bdfc7",
+      "locator": "experiment/P4",
+      "competition": "owao",
+      "year": 2022,
+      "part": "P4",
+      "paper_part": "P4",
+      "problem_number": 4,
+      "problem_code": "P4",
+      "title": "Nearby Cluster",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astrophysics",
+      "filename": "OWAO_2022_P_EN.pdf",
+      "origin": "releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "sha256": "3a3ff4dc5e9023bc0dfbb090ef5f0c6f74aa70035d0b4c9639efa74ecda6b4e1",
+      "pages": 2,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-owao/OWAO_2022_P_EN.pdf",
+      "issuer_problem": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-prob-P.pdf",
+      "issuer_solution": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-sol-P.pdf",
+      "official_solution": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_solution_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_solution_page_range": [
+        9,
+        11
+      ],
+      "official_marking_scheme": "releases/download/pdf-owao/OWAO_2022_S.pdf",
+      "official_marking_scheme_sha256": "86de7d575d03fc9a751ba0e46be8a010780ac38d992a9cfed3d1ad5e23a4d5c3",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "maximum_points": 20,
+      "paper_maximum_points": 80,
+      "official_section_scores": {
+        "a": 5,
+        "b": 3,
+        "c": 7,
+        "d": 5
+      },
+      "official_section_maximum_points": [
+        5,
+        3,
+        7,
+        5
+      ],
+      "official_component_scores": {
+        "a": {
+          "sky_center": 5
+        },
+        "b": {
+          "constellation": 3
+        },
+        "c": {
+          "distance": 7
+        },
+        "d": {
+          "angular_size": 2,
+          "declination_factor": 1,
+          "linear_size": 2
+        }
+      },
+      "official_partial_credit_policies": [
+        {
+          "section": "a",
+          "kind": "accepted_alternative",
+          "pdf_page": 11,
+          "condition": "Coordinate medians earn full marks, arithmetic means earn four and a clearly explained graph estimate earns up to three. The source specifies two-point deductions for excessive precision and computational error."
+        },
+        {
+          "section": "c",
+          "kind": "explicit_deduction",
+          "pdf_page": 11,
+          "condition": "The key deducts two points for restricting the estimate to the two outermost galaxies, omitting ellipticity or quoting unrealistic precision."
+        },
+        {
+          "section": "d",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 11,
+          "condition": "Using the given distance and angular dimensions gives approximately 1.40 Mpc in right ascension and 1.01 Mpc in declination. The answer key prints 1.7 Mpc and 1.2 Mpc."
+        }
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "answer_format": "data_analysis",
+      "grading_note": "Infer a robust sky centroid, integrate mean surface brightness over projected elliptic apertures, determine the cluster identity and convert angular extents to linear dimensions.",
+      "grading_status": "original_data_attachment_pending",
+      "grading_eligible": false,
+      "full_score_depends_on_equipment_or_data": true,
+      "issuer_data_archive": "https://astroedu.ru/assets/problems/owao/2022/OWAO-2022-P-files.zip",
+      "required_original_data": [
+        "nearby_cluster.csv"
+      ],
+      "practice_prompt_scope": "section_4_only",
+      "worked_figure_pdf_pages": [
+        9
+      ],
+      "manual_grading_sections": [
+        "d"
+      ],
+      "rubric_reference": {
+        "center_degrees": [
+          54.22,
+          -35.11
+        ],
+        "constellation": "Fornax",
+        "distance_mpc": 20,
+        "printed_dimensions_mpc": [
+          1.7,
+          1.2
+        ]
+      },
+      "independent_reference": {
+        "distance_from_two_sample_catalogue_rows_mpc": [
+          20.08705,
+          19.96885
+        ],
+        "angular_extents_degrees": [
+          3.99928,
+          2.8891
+        ],
+        "linear_dimensions_at_20_mpc": [
+          1.39658,
+          1.0087
+        ]
+      },
+      "result": "owao-2022-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1606 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_ccc37618aa14fe6f23aab566d23346712e73881953f81233cbdeacef8095bc4c",
+      "source_id": "src_f786d66a089e072987806dccc83cc7492600ebf547ca098d632bebeca6e779e4",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Galactic scaling relations and uncertainties",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "galactic_astronomy",
+      "filename": "IOAA_2021_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_D1_EN.pdf",
+      "sha256": "2a0d86edf7f1e73fbccfc1c0dda03bce332ad4f6c5b9d3cd54ad222095e4af8a",
+      "pages": 5,
+      "page_range": [
+        1,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_D1_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "1.1": 5,
+        "1.2": 15,
+        "2.1": 6,
+        "2.2": 4,
+        "2.3": 6,
+        "3.1": 15,
+        "4.1": 4,
+        "4.2": 10,
+        "4.3": 10
+      },
+      "official_section_maximum_points": [
+        5,
+        15,
+        6,
+        4,
+        6,
+        15,
+        4,
+        10,
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_D1_S.pdf",
+      "official_solution_sha256": "d755391b9c916508f3d42dbbfde86d6b905f149760f6f71194247b3c853cf570",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_D1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_D1_S.pdf",
+      "official_marking_scheme_sha256": "d755391b9c916508f3d42dbbfde86d6b905f149760f6f71194247b3c853cf570",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_D1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Derive the gas fraction power law from the source graph, regress the five Tully–Fisher points, infer mass ratios and mass budgets, and propagate bounded and RMS scatter. The computed fit is slope −10.0031 with intercept 1.4673.",
+      "official_partial_credit_policies": [
+        {
+          "section": "1.1",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The key states exact coefficient and exponent values for a read-from-graph fit. Accept defensible pixel and ruler variation under manual review."
+        },
+        {
+          "section": "1.2",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The official coefficient tolerance is 0.01, with separate slope, intercept and intermediate-calculation credit. The table and rounded coefficients are alternatives."
+        },
+        {
+          "section": "2.1",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 2,
+          "condition": "The rubric heading says 10, but the three criteria are two points each, matching the printed six-point cap."
+        },
+        {
+          "section": "3.1",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Award five points per mass within five percent, or setup credit for a correct baryonic split equation when the gas and stellar results do not score."
+        },
+        {
+          "section": "4.2",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "With an incorrect final RMS, credit each correctly computed log velocity up to five points, with a tolerance of 0.01."
+        },
+        {
+          "section": "4.3",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "The target interval is approximately 0.49 to 1.91 with 0.02 tolerance on its limits."
+        }
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2021_D_web.html",
+      "manual_grading_sections": [
+        "1.1",
+        "2.1",
+        "3.1",
+        "4.1"
+      ],
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_0f22d15376b250f6153d3716dc0e5e84d929ab791df3ebaa09a3708df17a7831",
+      "source_id": "src_4fff56eb47f5621279e4f4270ca9a9c24a43b37388475eb7351dccb66c43e73b",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "D2",
+      "paper_part": "D2",
+      "problem_number": 1,
+      "problem_code": "D2",
+      "title": "Physical properties of exoplanets and host stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "exoplanets",
+      "filename": "IOAA_2021_D2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_D2_EN.pdf",
+      "sha256": "b520b250f7d8bdd061747787c3c94ed26acdf23be7bac5597a216c02d84b6abc",
+      "pages": 7,
+      "page_range": [
+        1,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_D2_EN.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 75,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "1.1": 20,
+        "2.1": 15,
+        "2.2": 10,
+        "3.1": 10,
+        "3.2": 5,
+        "3.3": 10,
+        "3.4": 5
+      },
+      "official_section_maximum_points": [
+        20,
+        15,
+        10,
+        10,
+        5,
+        10,
+        5
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_D2_S.pdf",
+      "official_solution_sha256": "e10c10580a7778c33da2a98e6b0563eb2dd535591d0f3e337b52cfaa03ce0f9b",
+      "official_solution_page_range": [
+        1,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_D2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_D2_S.pdf",
+      "official_marking_scheme_sha256": "e10c10580a7778c33da2a98e6b0563eb2dd535591d0f3e337b52cfaa03ce0f9b",
+      "official_marking_scheme_page_range": [
+        1,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_D2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use parallax, flux, surface gravity and transit depth to infer system properties. Calibrate the decreasing flux axis, classify seven planets, and independently reproduce the three sigma-clipping rounds and two box plots.",
+      "official_partial_credit_policies": [
+        {
+          "section": "1.1",
+          "kind": "numeric_tolerance",
+          "pdf_page": 1,
+          "condition": "The published final-numerical tolerance is five percent. Accept intermediate values rounded to two figures where the rubric permits."
+        },
+        {
+          "section": "2.1",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 2,
+          "condition": "Axis calibration is scored separately, with one-point fallbacks for establishing the solar anchor on each axis."
+        },
+        {
+          "section": "2.1",
+          "kind": "numeric_tolerance",
+          "pdf_page": 2,
+          "condition": "Position tolerances are 0.025 in effective flux and 25 kelvin in effective temperature."
+        },
+        {
+          "section": "2.2",
+          "kind": "accepted_alternative",
+          "pdf_page": 3,
+          "condition": "A limiting-case argument gets nine points plus one for the minimum flux within 10 percent. An exhaustive calculation gets one per flux and three for the conclusion with all seven flux values correct."
+        },
+        {
+          "section": "3.1",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 3,
+          "condition": "Score each of the three iteration rows for three points and the final sample count for one."
+        },
+        {
+          "section": "3.3",
+          "kind": "numeric_tolerance",
+          "pdf_page": 4,
+          "condition": "Use 1.5 points per quartile, one per median, and 0.5 per minimum and maximum, with the published five percent tolerance."
+        }
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "simulator": "sim/ioaa2021_D_web.html",
+      "simulator_query": "task=D2",
+      "reproduced_statistics": {
+        "sample_size_per_iteration": [
+          38,
+          34,
+          29,
+          24
+        ],
+        "quartile_method_matching_key": "linear_interpolation_inclusive",
+        "standard_deviation_method_matching_first_two_key_rows": "population",
+        "third_iteration_standard_deviation_population": 0.6040694,
+        "third_iteration_standard_deviation_sample": 0.6147618,
+        "lme_median_temperature_kelvin": 5932.5,
+        "hme_median_temperature_kelvin": 6177.0
+      },
+      "manual_grading_sections": [
+        "3.1",
+        "3.3",
+        "3.4"
+      ],
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_6549e2ce6ebb1cd88fba87dfaac4a98a330cdff06a22d2ac7d0210a3f9cb654b",
+      "source_id": "src_eb5bee1bf9301d2376c270e3cfcae7fbee023a2d8c1cf8d8cac10c358b12dcd2",
+      "locator": "experiment/O1",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "O1",
+      "title": "Measuring a coronal mass ejection and estimating its arrival",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_physics",
+      "filename": "IOAA_2021_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O1_EN.pdf",
+      "sha256": "f3a99e038fa77d57785fd5e95db7906597fca0adcdf8e1e5ff64b45033cba26d",
+      "pages": 4,
+      "page_range": [
+        1,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O1_EN.pdf",
+      "answer_format": "observational_task",
+      "maximum_points": 75,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "1.1": 10,
+        "1.2": 10,
+        "1.3": 10,
+        "2.1": 15,
+        "3.1": 10,
+        "4.1": 2,
+        "4.2": 2,
+        "4.3": 2,
+        "4.4": 2,
+        "4.5": 2,
+        "5.1": 10
+      },
+      "official_section_maximum_points": [
+        10,
+        10,
+        10,
+        15,
+        10,
+        2,
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O1_S.pdf",
+      "official_solution_sha256": "997a97fdeefea116de13a5a85a765421b77775f78352bc0b049e773bdd3e3ab4",
+      "official_solution_page_range": [
+        1,
+        7
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O1_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O1_S.pdf",
+      "official_marking_scheme_sha256": "997a97fdeefea116de13a5a85a765421b77775f78352bc0b049e773bdd3e3ab4",
+      "official_marking_scheme_page_range": [
+        1,
+        7
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O1_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "original_observation_material_pending",
+      "grading_note": "Choose matched solar images, track the coronal front, correct projection, plot its propagation, extrapolate to Parker Solar Probe and calculate particle energies. The archive key mixes units and paraphrases away an absolute quantifier.",
+      "official_partial_credit_policies": [
+        {
+          "section": "1.1",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 5,
+          "condition": "Mark the combined data-selection and distance table as 2, 7, 9, 11 or 13 points for one, two, three, four or at least five frames. These maxima apply to the full Part 1 rubric."
+        },
+        {
+          "section": "1.3",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 6,
+          "condition": "Award six points each for cumulative and interval speeds and five for deprojection. Together with the frame-table points these make Part 1 worth 30."
+        },
+        {
+          "section": "3.1",
+          "kind": "numeric_tolerance",
+          "pdf_page": 6,
+          "condition": "For speed the worked scoring range is 500–600 km/s, with distance and extrapolated duration scored independently."
+        },
+        {
+          "section": "4.1",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 7,
+          "condition": "The original uses always. Shorter differences can amplify fixed distance error in finite-difference velocity. The key answers a weaker paraphrase."
+        },
+        {
+          "section": "5.1",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 7,
+          "condition": "Score proton and alpha calculations separately for four and six points. The worked example uses 511 m/s instead of 511 km/s. At the contest Sun-frame speed use about 1.36 and 5.41 keV, or recognize a stated spacecraft-frame velocity assumption."
+        }
+      ],
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_eligible": false,
+      "original_observation_material": "full_calibrated_jhelioviewer_observation_series",
+      "official_rubric_grouped_scores": {
+        "frame_data": 13,
+        "cumulative_speed": 6,
+        "interval_speed": 6,
+        "deprojection": 5,
+        "plots": 15,
+        "arrival": 10,
+        "true_false": 10,
+        "proton_energy": 4,
+        "alpha_energy": 6
+      },
+      "manual_grading_sections": [
+        "1.2",
+        "1.3",
+        "4.1",
+        "4.4",
+        "5.1"
+      ],
+      "grading_reference_frame": "Sun_frame_for_key_velocity_spacecraft_frame_requires_relative_velocity",
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_c5b77b7a7d30d652da3f3c0981dcd2f664a9f036af1d937d0116fbda472132aa",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.1",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 1,
+      "problem_code": "1.1",
+      "title": "Identify three reference circles",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 6,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 2,
+        "response_2": 2,
+        "response_3": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Map three drawn curves to the meridian, celestial equator and ecliptic. Three identifications earn independent partial credit.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 1,
+      "verified_original_projection_slides": [
+        3
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_569fb0de72bfacf40560622591ee2061651fe223db9a165044701d8575ef9cf3",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.2",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 2,
+      "problem_code": "1.2",
+      "title": "Infer the latitude of Fada",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 3,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Infer the horizon-to-pole angle or the equatorial tilt in the Fada projection. The keyed 17 degrees is consistent with Fada in Chad.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 2,
+      "verified_original_projection_slides": [
+        4
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_ceeeb6c9a180af3dd88b92e4030ab65b18b9e8283b7b7d213f4c70741742657b",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.3",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 3,
+      "problem_code": "1.3",
+      "title": "Identify stars transiting the meridian",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 4,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 2,
+        "response_2": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Locate two transiting stars among four candidate names by identifying the original projection meridian and its nearby stars.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 3,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 3,
+      "verified_original_projection_slides": [
+        5
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_7a202ddbbb9d92e9988ac6dbad3821c8b1be6af7e71cda463b0960638edd4091",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.4",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 4,
+      "problem_code": "1.4",
+      "title": "When and where to see the waning Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 2,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 2
+      },
+      "official_section_maximum_points": [
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "A lunar age of 27.5 days implies a thin waning crescent rising before sunrise in the eastern sky.",
+      "paper_duration_minutes": 45,
+      "shared_response_minutes": 8,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": []
+    },
+    {
+      "id": "q_36bad8bafe64f9b20c52a46a48cc9778c7b1172486a6a1d90ee591feb93618ea",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.5",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 5,
+      "problem_code": "1.5",
+      "title": "Estimate meridian right ascension in Pune",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 5,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Convert India civil time to local solar time at the stated longitude and add the solar right ascension estimated from the April date. The key gives about eight hours.",
+      "paper_duration_minutes": 45,
+      "shared_response_minutes": 8,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": []
+    },
+    {
+      "id": "q_68bf2a9378e4e655f5fdb702589e94f5486b3a5164e14b94cf440fd3ce7506dd",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.6",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 6,
+      "problem_code": "1.6",
+      "title": "Estimate the time of Regulus upper culmination",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 4,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the Regulus right ascension and the change in local sidereal time to interpolate the upper culmination to the available clock-hour options.",
+      "paper_duration_minutes": 45,
+      "shared_response_minutes": 8,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": []
+    },
+    {
+      "id": "q_cfc6bc0fe64a431985ec8ae9a094be0330175c2f4803a770043b2d3ca5f68feb",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.7",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 7,
+      "problem_code": "1.7",
+      "title": "Identify constellations crossing the projected equator",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 3,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the projected sky or distinguish the equatorial constellation sequence from the distractor lists.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 4,
+      "verified_original_projection_slides": [
+        8
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_eaf8296b462b35e9550457f17ed09c6ad7b8c9606b99d9c3e612fae4ececf42f",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.8",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 8,
+      "problem_code": "1.8",
+      "title": "Identify three marked southern sky stars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 6,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 2,
+        "response_2": 2,
+        "response_3": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Identify three arrowed stars from six options using their locations and observed brightness, independently of catalog distractors.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 4,
+      "verified_original_projection_slides": [
+        9
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_e5c73d0b75d98acf7e11e7e77cc1e7a2723867ff44f183a69d64f3e6caeac619",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.9",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 9,
+      "problem_code": "1.9",
+      "title": "Check Messier object and constellation pairs",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 6,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 1,
+        "response_2": 1,
+        "response_3": 1,
+        "response_4": 1,
+        "response_5": 1,
+        "response_6": 1
+      },
+      "official_section_maximum_points": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Decide six presence claims on the projection. Slide 10 carries the official correction changing M16 from Aquila to Serpens. Apply it to the archival worksheet.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 3,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 4,
+      "verified_original_projection_slides": [
+        10
+      ],
+      "practice_prompt_scope": "numbered_stem_with_issued_correction_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "issued_correction": {
+        "slide": 10,
+        "section": "response_2",
+        "printed_constellation": "Aql",
+        "corrected_constellation": "Ser"
+      },
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "response_2"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "response_2",
+          "kind": "issuer_projection_correction",
+          "pdf_page": 3,
+          "condition": "Apply the correction on panel 10 to the official answer grid. Credit M16 in Serpens when present in the projected field."
+        }
+      ],
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part",
+        "unclear"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_cfbbd10489192af1e29ab2174af3b5e543a888be3cf704f7b004658a9e48a0ec",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.10",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 10,
+      "problem_code": "1.10",
+      "title": "Match stellar names and constellations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 3,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 1,
+        "response_2": 1,
+        "response_3": 1
+      },
+      "official_section_maximum_points": [
+        1,
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Match three arrowed stars and choose the correct host constellation for each, with false repeated name-and-constellation pairs in the response grid.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 3,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 4,
+      "verified_original_projection_slides": [
+        11
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_1eaaae8a2e5350c40abaeb7a83893d81d8cfc7657c120cf219551138081a84e1",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.11",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 11,
+      "problem_code": "1.11",
+      "title": "Recognize the displayed ecliptic constellations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 4,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 4
+      },
+      "official_section_maximum_points": [
+        4
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Select the group actually visible on the projected ecliptic. Multiple options can contain constellations that intersect the full ecliptic, so the scene determines the key.",
+      "paper_duration_minutes": 45,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 5,
+      "verified_original_projection_slides": [
+        12
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "shared_projection_minutes": 4,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_21ca9b558d0bc3de56aab68305bc06e9d47ce28a1b8d542384cc03b9dc4b57b1",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.12",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 12,
+      "problem_code": "1.12",
+      "title": "Identify a circled constellation",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 3,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Locate the marked sky pattern against four nearby candidates. The original field is required for recognition.",
+      "paper_duration_minutes": 45,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 5,
+      "verified_original_projection_slides": [
+        12
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "shared_projection_minutes": 4,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_3862cd4be055d6ed8e57c9defcbecc39ba45385c4b40d4156a0aab97c7037af3",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.13",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 13,
+      "problem_code": "1.13",
+      "title": "Identify the telescope field near the Galactic centre",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        6,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 3,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 3
+      },
+      "official_section_maximum_points": [
+        3
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the visible morphology near the Galactic centre, with neighboring Lagoon and Trifid Nebulae both among the choices.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 6,
+      "verified_original_projection_slides": [
+        13
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_59b57c052ee6d86bc81e4093087d303c924beb9a6c79d4a06571e710185b679d",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.14",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 14,
+      "problem_code": "1.14",
+      "title": "Identify the disputed Messier galaxy",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 5,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 5
+      },
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the projected image and historical duplicate clue to recognize M102. The inference depends on the catalog identification adopted by the key.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 7,
+      "verified_original_projection_slides": [
+        14
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_abd4a8e7ca3170f6c50df4a1806f2148c35ab6386aa01ebaa53e61777eee4894",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.15",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 15,
+      "problem_code": "1.15",
+      "title": "Estimate Shaula’s apparent magnitude from the projection",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        7,
+        7
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "single_choice",
+      "maximum_points": 2,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response": 2
+      },
+      "official_section_maximum_points": [
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Compare Shaula’s plotted symbol with the magnitude legend on the projected star chart. The key gives full credit at 2.5 and half credit at 2 or 3.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 2,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 8,
+      "verified_original_projection_slides": [
+        15
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_partial_credit_policies": [
+        {
+          "section": "response",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "The projected estimate 2.5 earns two points. Estimates of 2.0 and 3.0 earn one point each."
+        }
+      ],
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ],
+      "reviewed_flags": [],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_54983f21281f40c2893246ef99e4b7596f5eebe9646a9b607af4c1c9e0212987",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.16",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 16,
+      "problem_code": "1.16",
+      "title": "Identify four marked stars in the projection",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        8,
+        8
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 8,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 2,
+        "response_2": 2,
+        "response_3": 2,
+        "response_4": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        4,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Match four numbered stars to names using relative angular placement in a larger ten-name list.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 4,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 9,
+      "verified_original_projection_slides": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    },
+    {
+      "id": "q_37e1a972644fcd5b76c5293c7c2c480a3502f67fde2cb2ffa0ff7cd7e0973bff",
+      "source_id": "src_750a5c47f4638ee2aed7a932e905d6ca1e9da5a67365e68b5aa48e04b6243567",
+      "locator": "experiment/1.17",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "O2",
+      "paper_part": "O2",
+      "problem_number": 17,
+      "problem_code": "1.17",
+      "title": "Identify four numbered Messier objects",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2021_O2_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "sha256": "7c9318e2aceacb284b43fff0da79d8745b02861e7e065f855c2006c3f6a486d3",
+      "pages": 9,
+      "page_range": [
+        9,
+        9
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_EN.pdf",
+      "answer_format": "response_grid",
+      "maximum_points": 8,
+      "paper_maximum_points": 75,
+      "official_section_scores": {
+        "response_1": 2,
+        "response_2": 2,
+        "response_3": 2,
+        "response_4": 2
+      },
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_solution_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_solution_page_range": [
+        5,
+        5
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "official_marking_scheme_sha256": "fa88e1a0e9b1a91669c2c270c326a38946293e1f1ba387cbe9496f64c9c14d2e",
+      "official_marking_scheme_page_range": [
+        5,
+        5
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2021_O2_S.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Match the four projected objects to the catalog grid. The solution heading mistakenly refers to the previous image, while the answer grid matches the original.",
+      "paper_duration_minutes": 45,
+      "observation_or_projection_minutes": 4,
+      "has_figure": true,
+      "official_projection_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Planetarium%20Exam%20Simulation%202021%20IOAA.ppsx",
+      "supplemental_projection_reference": "https://raw.githubusercontent.com/bunchofcellulose/aoxiv/HEAD/static/aoxiv/ioaa/2021/op_sim.ppsx",
+      "supplemental_projection_sha256": "f7affd257032364f2443f99f2e0f9b07dd8c768472e004ce5131553485227f12",
+      "official_projection_image_number": 10,
+      "verified_original_projection_slides": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "practice_prompt_scope": "numbered_stem_plus_verified_original_projection",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "ioaa-2021-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ],
+      "reviewed_flags": [
+        "multi_part"
+      ],
+      "preferred_result": "../../rereview-added/ioaa-2021-planetarium.jsonl"
+    }
+  ]
+}

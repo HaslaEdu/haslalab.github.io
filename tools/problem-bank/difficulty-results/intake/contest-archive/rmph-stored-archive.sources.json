@@ -1,0 +1,927 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_9adeb96527920acfa08cd91a1e74a6e5193bf4eab0576f49cc973fc6f6298c7b",
+      "source_id": "src_d7b60c6fe62c643fc2d915abb82c2ec369c4ca7df6b797c4535097f34b3402ff",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2024,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Hurricane Physics",
+      "filename": "RMPh_2024_T1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2024_T1_EN.pdf",
+      "sha256": "d3f6dc5fd486e5b950c5515dbef3c50451f1502301718bb876aec9103b29ced2",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2024_T1S.pdf",
+      "official_solution_sha256": "5a2471ed3555245dbb45ce36677c2fd7ab0e8a05cc675625e58c9aee7793f87d",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c09d6871409eee9a32d10cac4d1e6f5279b4aa89b6ca26e53a992aca8c61489f",
+      "source_id": "src_b33815a0862a360766b74124d1e987ee1596adaa99de982713b9a7adf40a149e",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2024,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Thinking outside the conducting sphere",
+      "filename": "RMPh_2024_T2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2024_T2_EN.pdf",
+      "sha256": "2f338c4d3d7de872c2fb88682babfe03dbefcd734eab897827584280169654b3",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2024_T2S.pdf",
+      "official_solution_sha256": "13fc56cdd7f73de499c57c3a8a68c98c806163c8b5f5aedca404dc92030ac9cf",
+      "grading_status": "correct_outer_sphere_contact_and_mean_value_argument",
+      "source_note": "The outer sphere must satisfy center radius minus its own radius greater than R. The official last equations should use the outer charge, mass and radius throughout. The field average inside the uniformly charged sphere requires the mean-value property.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_c16a1a4c531740ef89bf82bfca560a9f24802175fd1d6ef180c99a1c5af80196",
+      "source_id": "src_ae4099471d74f3a03b255c3476f988b9ef3dc3ec07c511c4035fda7066957078",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2024,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "Polarization and Diffraction",
+      "filename": "RMPh_2024_T3_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2024_T3_EN.pdf",
+      "sha256": "1694feb1fbecbd5afdcecd96af305d8fa21115f97ecc4710ed978dfbd3e812f1",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2024_T3S.pdf",
+      "official_solution_sha256": "5e5a5ce3934e9784ede1d24143fe8a9d69116fa1ab01b6dd72226a59bf952988",
+      "grading_status": "align_key_subparts_by_content",
+      "source_note": "The solution labels the two steps of c separately as c and d and shifts later letters by one. Align by the optical configuration.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3d1c6b19155b101c7386df896703e8f8017acc0cbb1ad053e00134d8d4bf28d1",
+      "source_id": "src_7cb0b21de6defa8d805c13cee4f14b2eac8cede8c7b4e5e2a6b93eda8b93e475",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2023,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Building bridges",
+      "filename": "RMPh_2023_T1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2023_T1_EN.pdf",
+      "sha256": "a2376d8aa80ddbba811fbf343c5dd6595caa87263dd69e0081968d1f80a38a1c",
+      "pages": 1,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2023_T1S.pdf",
+      "official_solution_sha256": "5fd4f20d5573bb5b92ad6c224ad289417d278983503a7b848fb41dc27af779de",
+      "grading_status": "clarify_fixed_shape_approximation",
+      "grading_note": "The maximum over cable position occurs at a tower. For a variable tower height the original maximum tension has a limiting infimum with no finite minimizer. In part d, clarify that the unchanged cable shape is an approximation. The distributed weight of finite-mass hangers changes curvature in exact local force balance.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_9ac02178dc5800ce4ad90ce76daf34b1d73c975fbb1fd4f76f84474785ff735a",
+      "source_id": "src_49bde26537f4603e56b6b7a97a70e9cbd0b47e5ff3155c2efcd27b656bfe48a7",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2023,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "The adiabatic piston",
+      "filename": "RMPh_2023_T2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2023_T2_EN.pdf",
+      "sha256": "888490d07ce7940dd747f22ec2f7361143714f324f6343ade2978af06fdfbf81",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2023_T2S.pdf",
+      "official_solution_sha256": "9d4c165117dfd070ec3d6245505b53328aedfe98a9e93de056199f99eec07e1e",
+      "grading_status": "use_stated_near_equilibrium_model",
+      "grading_note": "Use the moving-wall momentum flux for part C3 and distinguish amplitude relaxation from energy relaxation for C5.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_203c5b82a4f94799a48888c77d1be26096493c94cfe199c2d05fd6a09df76d8d",
+      "source_id": "src_651ba7eb9b2de1ed13e54358014acfe5a1fbe924a07e8a0717e6557dbf6a2966",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2023,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "Diffraction",
+      "filename": "RMPh_2023_T3_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2023_T3_EN.pdf",
+      "sha256": "3f31354fe682e9361611db3f789b8ee4e532da7144a5d32722a5a5febc7e7c7f",
+      "pages": 1,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2023_T3S.pdf",
+      "official_solution_sha256": "224de11223ca540c3fec88b3b4e70d7c8e15fc4fcc7d7bffdd38237ae75d1f64",
+      "grading_status": "clarify_diffracted_power_and_sampling",
+      "grading_note": "Use the ideal scalar amplitude-grating power sum in part c. Finite propagating orders can reduce the achieved efficiency. The key in f uses one pixel pitch as a position criterion; an explicit multi-pixel resolution criterion warrants credit if stated.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c0f73d676ff56ec91ea987c4a6508d2401260d8c0f43b583f779ab0bac2535ee",
+      "source_id": "src_30ac2810798e5d679084814889863000bda26fbc01493916a7dc09e10795c93b",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2021,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Steiner’s symmetry breaking highway",
+      "filename": "RMPh_2021_T1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2021_T1_EN.pdf",
+      "sha256": "6cfce24d4fb80b2806a1c5b3e45d53772479fb52f145d80c2eb42be4dd338abb",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2021_T1S.pdf",
+      "official_solution_sha256": "07fb5d27241f86552ef7e365616e32f6cc96b74f24c8f86b9865462990929fa9",
+      "grading_status": "accept_symmetry_related_minima",
+      "grading_note": "The square admits two equivalent minimal networks related by a quarter turn. The antipodal case reaches its lower bound along the meridian through the third city.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4cf05017917f91ed3310a94e25f8e96caf37190b176c1250963cb48808fb18d5",
+      "source_id": "src_a72b295869c29a86e24e3303f22fc8cb72b7c80ff2462cdff9b4fedd71d1ea09",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2021,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Coffee-Flavored Physics",
+      "filename": "RMPh_2021_T2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2021_T2_EN.pdf",
+      "sha256": "e588b65ab768622460586bc55a7813d8134be52bbb3940214cbe05e1c0780164",
+      "pages": 4,
+      "language": "EN",
+      "page_range": [
+        1,
+        4
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2021_T2S.pdf",
+      "official_solution_sha256": "67b14747bfb98d476bd4759bd6f0ff5f535867684775a5e10ca9d560061a7566",
+      "grading_status": "clarify_porous_flow_scaling",
+      "grading_note": "Part B1 uses the Darcy proportionalities to the length and inverse area of the plug in addition to dimensional units. Use the model conditions to evaluate the later work integrals.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_648ba71ab27dce1a98b05cf26ddb5472a1afabaa1953d9343fdcbcaa1f022bee",
+      "source_id": "src_36f35e0645b9b63155a8138a7972863398d14e75af477b7e4efccc1e15a70d35",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2021,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "Water world",
+      "filename": "RMPh_2021_T3_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2021_T3_EN.pdf",
+      "sha256": "b490a82e557b33683b21e383046122c89cac00a8f531e8d836c0dcdb937d44fb",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2021_T3S.pdf",
+      "official_solution_sha256": "eed382397eba94cdbe53344a03421a2394639cfb11b657533f9b4ccc1822a3ec",
+      "grading_status": "hold_e2_without_drag_coefficient",
+      "grading_note": "The numeric rise time assumes quadratic drag with coefficient one, which is absent from the question. Accept a symbolic result in terms of the stated rise speed or supply the drag model.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e8fe407bc7c1c9cee4b1c6fa144bb739d4647cf724af3d43d11ff90f2887f48b",
+      "source_id": "src_1ba1f75c671474252d4bcf09f889296e6e927b8404d38a621f325b861437ad46",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2018,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Reflection and refraction of light",
+      "filename": "RMPh_2018_T1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2018_T1_EN.pdf",
+      "sha256": "85c22a11c792ed1cc94dd2b723909aa86b9510f6dc852fcbc3d30677de87bb8c",
+      "pages": 8,
+      "language": "EN",
+      "page_range": [
+        1,
+        5
+      ],
+      "answer_sheet_page_range": [
+        6,
+        8
+      ],
+      "printed_exam_year": 2017,
+      "edition_note": "HaslaLab catalogues this as 2018. The source page header says 2017. Preserve the catalogue identifier pending edition reconciliation.",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2018_T1S.pdf",
+      "official_solution_sha256": "a77468da86b389671e1b2f527a5b247c098e3b52961f0c028654b2ed23f19c9c",
+      "grading_status": "hold_goos_haenchen_phase_assumption",
+      "grading_note": "The Fresnel coefficient has an angle-dependent nonzero phase under total reflection. Clarify the intended ray-phase comparison or accept the finite-beam stationary-phase derivation. Account for medium index in a dielectric intensity expression.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_61e3e30c38d629b168785bb50df433a488d5850fd663d2e7b8bf4d5780486cb8",
+      "source_id": "src_cd28822a00de08c9db2ed14542a501b36251d4c7d0db063db61a7501ab2c78b4",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2018,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Bicycle pump",
+      "filename": "RMPh_2018_T2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2018_T2_EN.pdf",
+      "sha256": "ee7839f705724378a30203daac7ce4788c3436bfd0cfa7a7984f598bb3fb8641",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "answer_sheet_page_range": [
+        4,
+        6
+      ],
+      "printed_exam_year": 2017,
+      "edition_note": "HaslaLab catalogues this as 2018. The source page header says 2017. Preserve the catalogue identifier pending edition reconciliation.",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2018_T2S.pdf",
+      "official_solution_sha256": "208e2aa1833f77b205e5c4dc6ed046d8ca2054ebe46cdff56ef039694b0c2da5",
+      "grading_status": "clarify_work_and_effusion_conventions",
+      "grading_note": "State whether pressure on the outer face of the pump piston is included in the requested hand work. Use the printed molecular flux as a model assumption.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_604dd562672b42e15c28ab552242f7965e7881d4646b778d702d11c1a0bf805e",
+      "source_id": "src_e02492ebe84ff71b7546e44083568cd34f25dfa971ba1e79cbb9a179e197b402",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2018,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "Rings and strips",
+      "filename": "RMPh_2018_T3_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2018_T3_EN.pdf",
+      "sha256": "7d20e1050f395b8940c0f9ba3d93f8a768dc5d011e2bd5cf7c8a53005588c629",
+      "pages": 4,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_sheet_page_range": [
+        3,
+        4
+      ],
+      "printed_exam_year": 2017,
+      "edition_note": "HaslaLab catalogues this as 2018. The source page header says 2017. Preserve the catalogue identifier pending edition reconciliation.",
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2018_T3S.pdf",
+      "official_solution_sha256": "08230ed46cec6a0860dec6ec1ce2a0c94d1481b68e8ede1e82612c2cb13c2167",
+      "grading_status": "specify_solenoidal_compatibility",
+      "grading_note": "In the empty region above the magnet, divergence-free B requires alpha=2 beta. Enforce it for a consistent flux and force description. Interpret lead voltage as a line integral on a specified path in the induction parts.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_30fb52e8ca4da6a3b67ed1079da67530b89b06d83d1fb276c5d8c8275fe2165a",
+      "source_id": "src_53b42053089f42f82a4455ee73669fb838e83d0afd912ddc7eb8313ea82a7f2b",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2017,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Two paradoxes",
+      "filename": "RMPh_2017_T1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2017_T1_EN.pdf",
+      "sha256": "dffa566502da53408caa7c47295a02e12b6abcac9d2e9990de8fc28acae1b32a",
+      "pages": 2,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2017_T1S.pdf",
+      "official_solution_sha256": "2098840869106d645e6c8d2c2892e770ee7c03655f7904fe8d0c6f65bbd283d7",
+      "grading_status": "accept_galilean_work_identity",
+      "grading_note": "A direct normal impulse argument proves part A2 without separately parameterizing the rounded transition. For B2.3 state that discharge proceeds to equal potentials and keep the long-solenoid approximation.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_7bb933401a5efa9acdce17068a3b92e13eca0c9da127a92830eeeed46903cdb1",
+      "source_id": "src_eed744d496d1b913217e2a8e6ff9bedc86522335bd82cd620dfca839fa875631",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2017,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Part A – Sir Geoffrey I. Taylor; Part B – Estimation of the density of the watermelon in the photo",
+      "filename": "RMPh_2017_T2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2017_T2_EN.pdf",
+      "sha256": "1e6de231a4f2e47fd0cd18b3be7e90d56c63c6e3f6211474840058a4dc2785cd",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2017_T2aS.pdf",
+      "official_solution_sha256": "a756514f6912b0a6f847896b698012dfb9d03299dfd3562399344154d1d33cd3",
+      "supplemental_solution": "releases/download/pdf-rmph/RMPh_2017_T2bS.pdf",
+      "supplemental_solution_sha256": "fe47dfe952d69743e5f6c291f68fbe9d3695754d8f374b9508876ae7c1724d02",
+      "grading_status": "retain_measurement_tolerance",
+      "grading_note": "Allow source-photo digitization uncertainty and justify geometric, refraction and oscillation approximations.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_9427381da10d53a40e19b65178236e54a767d66826c0f66d537f642dc4553d12",
+      "source_id": "src_122d9481bc746eeb997843432e5f6ef3cf88a9b7504c80e9fa975f5f54f02a92",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2017,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "On the propagation and generation of gravitational waves",
+      "filename": "RMPh_2017_T3_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2017_T3_EN.pdf",
+      "sha256": "695f0354bc342cd6f2cd247a6b3ab9b5dc6101edabf6f5c25e4fd46bef1c278e",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        3
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2017_T3S.pdf",
+      "official_solution_sha256": "a93b0f66cf7cf88dd52fc2b5467d9e87e96d00b74fd5ca1be151385ad37fa4eb",
+      "grading_status": "clarify_fluence_and_isotropy",
+      "grading_note": "The numerical energy per detector area is fluence under the stated isotropic approximation. A power flux would require event duration. The entropy argument is an upper bound for the given nonspinning black-hole model.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ebe1afaa824d25431a20311b413eee385f5b847015b4717d27f51fd084343d49",
+      "source_id": "src_59c0e13830c01a3a599e7f7279a9dcddd2f267a20f1dc828c01ae4c24bfae2bf",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2013,
+      "part": "T1",
+      "paper_part": "T1",
+      "title": "Fred & Barney's car",
+      "filename": "RMPh_2013_T1_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2013_T1_EN.pdf",
+      "sha256": "cc349fa4befa925654c4676d8d0d192397bee6ed9cac9e1cbec4fed6eef79d95",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_sheet_page_range": [
+        3,
+        5
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2013_T1S.pdf",
+      "official_solution_sha256": "10ca6e6363b03c7ca7138c9d9751a2833e728e118337e6bfe2a13c02428a9ce7",
+      "grading_status": "clarify_ideal_rolling_and_energy_transfer",
+      "grading_note": "Use the ideal contact geometry and state the no-impact continuation through successive corners. The inelastic stop can transfer kinetic energy to heat and deformation; retain the problem’s ideal energy accounting.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_2bfdc3b1a73a4934ad27b225925874d1eeba969a5524121be5aa0486b65b3946",
+      "source_id": "src_dc713e1d5ef747835e157477bc6c4fd1cdb95add1e28f53b18eceab506a1a58e",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2013,
+      "part": "T2",
+      "paper_part": "T2",
+      "title": "Compton scattering",
+      "filename": "RMPh_2013_T2_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2013_T2_EN.pdf",
+      "sha256": "766cded588fb544270aa3112822f6bed1c23e75d029ee9e8bab1c23f07148678",
+      "pages": 6,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_sheet_page_range": [
+        3,
+        6
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2013_T2S.pdf",
+      "official_solution_sha256": "8fbd0da5bcdb200b8ee7d662162c9aa2366bbec9d2cd36b40d09ca679a5a5f76",
+      "grading_status": "accept_relativistic_four_momentum",
+      "grading_note": "The first scattering reverses the kinematics of a conventional Compton event with a stationary final electron. Accept the four-momentum invariant derivation.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_14f41477c0dc25414170a10570390f827359344af739eda62a432381dd25631c",
+      "source_id": "src_f9cc232408204c96d4f8cbe338df00b77f2a6bc67626b3df5de935abb70b5aee",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2013,
+      "part": "T3",
+      "paper_part": "T3",
+      "title": "Star Trek Watching",
+      "filename": "RMPh_2013_T3_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2013_T3_EN.pdf",
+      "sha256": "603ed300dacd3e9d0c39b0d8f3d385dcea1518951176aee2ce11568775519c9f",
+      "pages": 4,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "answer_sheet_page_range": [
+        3,
+        4
+      ],
+      "maximum_points": 10,
+      "official_solution": "releases/download/pdf-rmph/RMPh_2013_T3S.pdf",
+      "official_solution_sha256": "98afe44ad0cbdb7b88cbe458c75dd1ad0d5e55837c9042d61d463775799599d7",
+      "grading_status": "hold_task_four_conflicting_apparent_lengths",
+      "grading_note": "The English body says 160 m while its choices and official Romanian problem and solution use 200 m. Correct or explicitly accept either consistent numerical branch before scoring.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_ae654bafe6e6f81ee8acac406d10de7dab6c89cfb9a389b0a47e41c1580f0d1d",
+      "source_id": "src_c013e38544a46f998259fc3751e52ef1251e25663630861cc28aef30946e0a86",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2016,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Compressible fluids",
+      "filename": "RMPh_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2016_T_EN.pdf",
+      "sha256": "3370084dfb36b63a80cf0e70396169fa051d5f696a679b1515ebe1482b26d7bc",
+      "pages": 14,
+      "language": "EN",
+      "page_range": [
+        1,
+        4
+      ],
+      "grading_status": "hold_b3_3_inconsistent_adiabatic_data",
+      "grading_note": "Under steady adiabatic flow without shaft work, the increase in Mach number in B3.3 requires static temperature to fall, but the stem specifies a rise. Accept normalization-equivalent coefficient sets in C1.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6254e681465764f0ff5ee35acc14117ad4df86eb09b57c26569681b54701eeb7",
+      "source_id": "src_c013e38544a46f998259fc3751e52ef1251e25663630861cc28aef30946e0a86",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2016,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Sources, atoms, and spectra",
+      "filename": "RMPh_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2016_T_EN.pdf",
+      "sha256": "3370084dfb36b63a80cf0e70396169fa051d5f696a679b1515ebe1482b26d7bc",
+      "pages": 14,
+      "language": "EN",
+      "page_range": [
+        8,
+        8
+      ],
+      "grading_status": "independent_reasoning_official_solution_pending",
+      "grading_note": "Use the given ideal spectral criterion and document the wavelength-rounding tolerance for the adjacent absorption lines.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_e3af72a49467e9b102e3f26d90de21a7337389acdbbf944de6892a8cba216418",
+      "source_id": "src_c013e38544a46f998259fc3751e52ef1251e25663630861cc28aef30946e0a86",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2016,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Squeezing electrical charge carriers using magnetic fields",
+      "filename": "RMPh_2016_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2016_T_EN.pdf",
+      "sha256": "3370084dfb36b63a80cf0e70396169fa051d5f696a679b1515ebe1482b26d7bc",
+      "pages": 14,
+      "language": "EN",
+      "page_range": [
+        10,
+        11
+      ],
+      "grading_status": "hold_ambiguous_field_and_boundary_conventions",
+      "grading_note": "Use H/m for vacuum permeability. State the lab wire neutrality assumption and include the transformed electric field in a total Lorentz force comparison. Provide zero exterior pressure if using it to fix the constant of integration.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_65af2fa90e8385150de90933586cb61b5c44c87faa3bfe21709c4dec64f5fa50",
+      "source_id": "src_2bc9ad5d749b1828b07ce76c73ec261ee830e425e9d2ee4ad56fa1e1ac2a477f",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2014,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Circles all the way",
+      "filename": "RMPh_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2014_T_EN.pdf",
+      "sha256": "7302559eaf1009287a22659157bcf003d4b6a1483061736119013df2c4557921",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2014_TS.pdf",
+      "official_solution_sha256": "1f8023697b1100548b10d40279f4091f5b3c77253889fa8c15e570ab95bb21fd",
+      "grading_status": "clarify_small_remaining_spring_sets",
+      "grading_note": "Exclude the empty system and state a nondegenerate uniform set of retained springs when claiming unchanged radial dynamics about the same center.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_34ec30d6cfb76f96f76c6c23afa7ab16918da091a13739c02ed5947907477a0d",
+      "source_id": "src_2bc9ad5d749b1828b07ce76c73ec261ee830e425e9d2ee4ad56fa1e1ac2a477f",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2014,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Terrestrial climate modeling",
+      "filename": "RMPh_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2014_T_EN.pdf",
+      "sha256": "7302559eaf1009287a22659157bcf003d4b6a1483061736119013df2c4557921",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        3,
+        5
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2014_TS.pdf",
+      "official_solution_sha256": "1f8023697b1100548b10d40279f4091f5b3c77253889fa8c15e570ab95bb21fd",
+      "grading_status": "state_global_radiative_balance_assumptions",
+      "grading_note": "Use a globally uniform one-layer model with equal upward and downward atmospheric emission. A local albedo change requires the illuminated area convention of the scoring guide.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_987e484527320aa5feaf04b263f12f80d4e3cf7b6b694524d9a3cfc5041968f3",
+      "source_id": "src_2bc9ad5d749b1828b07ce76c73ec261ee830e425e9d2ee4ad56fa1e1ac2a477f",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2014,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Black holes physics",
+      "filename": "RMPh_2014_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2014_T_EN.pdf",
+      "sha256": "7302559eaf1009287a22659157bcf003d4b6a1483061736119013df2c4557921",
+      "pages": 10,
+      "language": "EN",
+      "page_range": [
+        8,
+        10
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2014_TS.pdf",
+      "official_solution_sha256": "1f8023697b1100548b10d40279f4091f5b3c77253889fa8c15e570ab95bb21fd",
+      "grading_status": "clarify_radial_coordinate_acceleration",
+      "grading_note": "Part b uses d²r/dτ². The accelerometer-measured four-acceleration of a free-falling observer is zero. The evaporation estimate uses ideal blackbody power.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_bdee58d892ba9884719634c1f044e108de8a72877f0c13c352116e1b81f2d75e",
+      "source_id": "src_9a39432c1bae6893048eea3b36270a152f8282f481936f614bb8255e26b3c83f",
+      "locator": "theory/T1",
+      "competition": "rmph",
+      "year": 2012,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Magnetostatics",
+      "filename": "RMPh_2012_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2012_T_EN.pdf",
+      "sha256": "1d8a67813006e7ac81900225340ea9a122af22098f3a29436298101d8e1460a9",
+      "pages": 18,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2012_TS.pdf",
+      "official_solution_sha256": "f70d2b5ed88f57e86ada7cf51e7df5e0487e6edfe3bc635db9a832fb8d87abc0",
+      "grading_status": "clarify_surface_current_paths",
+      "grading_note": "Use axial symmetry and the prescribed return paths. The term magnetomotive force is locally defined using B in the problem; normal Ampere H notation is equivalent with the permeability conversion.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_5b50ad5ff454a00ec22712631ac1f93d6f9f7a99233afe2e3c17df0f34380658",
+      "source_id": "src_9a39432c1bae6893048eea3b36270a152f8282f481936f614bb8255e26b3c83f",
+      "locator": "theory/T2",
+      "competition": "rmph",
+      "year": 2012,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Oscillations of elastic bodies",
+      "filename": "RMPh_2012_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2012_T_EN.pdf",
+      "sha256": "1d8a67813006e7ac81900225340ea9a122af22098f3a29436298101d8e1460a9",
+      "pages": 18,
+      "language": "EN",
+      "page_range": [
+        3,
+        4
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2012_TS.pdf",
+      "official_solution_sha256": "f70d2b5ed88f57e86ada7cf51e7df5e0487e6edfe3bc635db9a832fb8d87abc0",
+      "grading_status": "specify_affine_deformation_and_poisson_cross_terms",
+      "grading_note": "The scoring key uses a spatially uniform strain ansatz and cross-coupling to the orthogonal stress. Clarify those assumptions before using exact eigenmode comparisons or the printed Poisson relations.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_6e457338c735ff8029a3e311bc42d4f7cc0d4c248993fa69f6c63d688bc0f141",
+      "source_id": "src_9a39432c1bae6893048eea3b36270a152f8282f481936f614bb8255e26b3c83f",
+      "locator": "theory/T3",
+      "competition": "rmph",
+      "year": 2012,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Fundaments of General Relativity",
+      "filename": "RMPh_2012_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2012_T_EN.pdf",
+      "sha256": "1d8a67813006e7ac81900225340ea9a122af22098f3a29436298101d8e1460a9",
+      "pages": 18,
+      "language": "EN",
+      "page_range": [
+        5,
+        7
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2012_TS.pdf",
+      "official_solution_sha256": "f70d2b5ed88f57e86ada7cf51e7df5e0487e6edfe3bc635db9a832fb8d87abc0",
+      "grading_status": "use_strict_horizon_inequality",
+      "grading_note": "A finite-time reception requires a strict light-cone inequality. Keep coordinate light speed distinct from locally measured c.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c531f582e0becb7a7f0e3663be4e763d6318f0c5511aecfee84eab59253bf9b0",
+      "source_id": "src_feba716fbbdf5d285f01627d89f6c504428411ad20fc92562ea83096a96ed58e",
+      "locator": "theory/A",
+      "competition": "rmph",
+      "year": 2010,
+      "part": "A",
+      "paper_part": "T",
+      "title": "Electricity",
+      "filename": "RMPh_2010_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2010_T_EN.pdf",
+      "sha256": "d4d54845072ea37baeb3c60ac90c861c5a812239938ce0615c1e99948c34d62c",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2010_TS.pdf",
+      "official_solution_sha256": "4505bf6ac5f4a1e9034ed05320c9a25e017e9ad52e9fc318cdc72f689755ed1c",
+      "grading_status": "correct_signed_inductor_voltage",
+      "grading_note": "The key gives the correct magnitude and direction in prose but prints V minus R1 I as positive. Grade the derivative with its sign.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_f0d1891630cef6bdda85f097192a611adb96f295e1cca5bbcb6c4986c4f1bd46",
+      "source_id": "src_feba716fbbdf5d285f01627d89f6c504428411ad20fc92562ea83096a96ed58e",
+      "locator": "theory/B",
+      "competition": "rmph",
+      "year": 2010,
+      "part": "B",
+      "paper_part": "T",
+      "title": "Michelson’s Ladder",
+      "filename": "RMPh_2010_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2010_T_EN.pdf",
+      "sha256": "d4d54845072ea37baeb3c60ac90c861c5a812239938ce0615c1e99948c34d62c",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2010_TS.pdf",
+      "official_solution_sha256": "4505bf6ac5f4a1e9034ed05320c9a25e017e9ad52e9fc318cdc72f689755ed1c",
+      "grading_status": "allow_exact_near_zero_order",
+      "grading_note": "The exact phase includes the h times one-minus-cosine term and admits a positive-order root just inside the slit envelope. The key drops that term and treats the weak fringe as unobservable. Specify a visibility threshold if only the central fringe is accepted.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_25e86b97b4d3077dc94654c18bee054784ed0802f08e46160e1f4b6e8154c081",
+      "source_id": "src_feba716fbbdf5d285f01627d89f6c504428411ad20fc92562ea83096a96ed58e",
+      "locator": "theory/SR",
+      "competition": "rmph",
+      "year": 2010,
+      "part": "SR",
+      "paper_part": "T",
+      "title": "Accelerating spaceship",
+      "filename": "RMPh_2010_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2010_T_EN.pdf",
+      "sha256": "d4d54845072ea37baeb3c60ac90c861c5a812239938ce0615c1e99948c34d62c",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        3,
+        3
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2010_TS.pdf",
+      "official_solution_sha256": "4505bf6ac5f4a1e9034ed05320c9a25e017e9ad52e9fc318cdc72f689755ed1c",
+      "grading_status": "use_strict_horizon_limit",
+      "grading_note": "The emission cutoff is a supremum. The signal emitted at that exact time never reaches the spacecraft. The first round-trip return occurs at the cutoff, so no later return is possible.",
+      "source_note": "Independent printed problem omitted from the catalogue heading list. Preserved as a separate locator under the same stored paper.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_c2e2edac6e2c2abbbece8b4119801fbe8cfc3c42db0fbcb85d82791fbf4b6882",
+      "source_id": "src_feba716fbbdf5d285f01627d89f6c504428411ad20fc92562ea83096a96ed58e",
+      "locator": "theory/C",
+      "competition": "rmph",
+      "year": 2010,
+      "part": "C",
+      "paper_part": "T",
+      "title": "Newtonian Cosmology",
+      "filename": "RMPh_2010_T_EN.pdf",
+      "origin": "releases/download/pdf-rmph/RMPh_2010_T_EN.pdf",
+      "sha256": "d4d54845072ea37baeb3c60ac90c861c5a812239938ce0615c1e99948c34d62c",
+      "pages": 5,
+      "language": "EN",
+      "page_range": [
+        4,
+        5
+      ],
+      "official_solution": "releases/download/pdf-rmph/RMPh_2010_TS.pdf",
+      "official_solution_sha256": "4505bf6ac5f4a1e9034ed05320c9a25e017e9ad52e9fc318cdc72f689755ed1c",
+      "grading_status": "clarify_turnaround_branch",
+      "grading_note": "The energy sign classifies the model even at closed-universe turnaround where H vanishes and the density parameter is undefined. Treat expansion and contraction branches separately.",
+      "result": "rmph-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_26324ecfc55d470c28216f28776d3f575e9ef54eeadd976ab372f15b29a03dc4",
+      "source_id": "src_846946acbb6e1f1ca4acfd88d9120c60b5aa556846a35ea0a73fcb1cb4bad393",
+      "locator": "theory/Q1",
+      "competition": "iao",
+      "year": 2015,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 1,
+      "problem_code": "Q1",
+      "title": "Day-to-day change in solar culmination",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IAO_2015_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "sha256": "f6ce6705b95a9ddaafcb027de266273189c10445bec7ce5c6ca2dee621971473",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Use the daily change of the equation of time for the transit-clock difference and the change of solar declination for the culmination-altitude difference. Date and venue determine the local branch.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "equation of time or a stated orbital approximation",
+        "Kazan latitude"
+      ],
+      "independent_reference": {
+        "relations": "clock transit difference = minus the daily equation-of-time difference; upper altitude difference = daily declination difference for a southern culmination"
+      },
+      "manual_grading_note": "Exact-to-the-second results need a specified ephemeris. The day-to-day clock correction is not the four-minute sidereal shift.",
+      "result": "iao-2015-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_2781fab48622cd38ff8db42c465b0a037aeddb26b23c35c4fe9af0f6acfbe44d",
+      "source_id": "src_846946acbb6e1f1ca4acfd88d9120c60b5aa556846a35ea0a73fcb1cb4bad393",
+      "locator": "theory/Q2",
+      "competition": "iao",
+      "year": 2015,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 2,
+      "problem_code": "Q2",
+      "title": "A horizon solar eclipse viewed from opposite poles",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IAO_2015_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "sha256": "f6ce6705b95a9ddaafcb027de266273189c10445bec7ce5c6ca2dee621971473",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Compare topocentric directions at antipodal observers, retaining lunar horizontal parallax and atmospheric refraction. Draw true and apparent centers separately.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "lunar and solar angular radii",
+        "horizontal parallaxes",
+        "horizon refraction",
+        "observer height if horizon dip is included"
+      ],
+      "manual_grading_note": "Apparent solar and lunar centers on the southern visible horizon are not at equal geocentric declination. Do not mirror the apparent eclipse unchanged to the north pole.",
+      "result": "iao-2015-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_40e6b16e94622542abe66e793ff41364d04deef59d6e233149b96dfd372e8a06",
+      "source_id": "src_846946acbb6e1f1ca4acfd88d9120c60b5aa556846a35ea0a73fcb1cb4bad393",
+      "locator": "theory/Q3",
+      "competition": "iao",
+      "year": 2015,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 3,
+      "problem_code": "Q3",
+      "title": "Planetary conjunction and a polar lunar eclipse",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2015_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "sha256": "f6ce6705b95a9ddaafcb027de266273189c10445bec7ce5c6ca2dee621971473",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Combine maximum eastern elongation of Venus with Mars near its aphelion to recover the Earth–Sun orbital direction. Use full-Moon geometry to test polar visibility and lunar longitude, then compare seasonal timing with the preceding eclipse.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "Venus orbit size",
+        "Mars aphelion radius and longitude",
+        "obliquity",
+        "constellation boundaries or the allowed sky atlas"
+      ],
+      "manual_grading_note": "This question explicitly depends on the previous eclipse problem and external planetary tables. A precise minimum interval requires a stated orbital model.",
+      "source_dependencies": [
+        "Q2"
+      ],
+      "result": "iao-2015-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_7c220d369673d1c398e279fda5a524250747cfa6e68ed1500637a1c54487926c",
+      "source_id": "src_846946acbb6e1f1ca4acfd88d9120c60b5aa556846a35ea0a73fcb1cb4bad393",
+      "locator": "theory/Q4",
+      "competition": "iao",
+      "year": 2015,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 4,
+      "problem_code": "Q4",
+      "title": "Solar and Alpha Centauri luminosities",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IAO_2015_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "sha256": "f6ce6705b95a9ddaafcb027de266273189c10445bec7ce5c6ca2dee621971473",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Compare the combined luminosity of Alpha Centauri A and B with the Sun using distance and component magnitudes, with bolometric corrections if total emitted energy is meant.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "Alpha Centauri distance",
+        "component absolute or apparent magnitudes",
+        "bolometric corrections"
+      ],
+      "independent_reference": {
+        "qualitative_reference": "Alpha Centauri A+B has greater bolometric luminosity than the Sun"
+      },
+      "manual_grading_note": "Apparent brightness alone cannot answer the emitted-energy comparison. No stellar data table is attached to this saved page.",
+      "result": "iao-2015-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e8412f20bf54d507b5820e2fdd43b5c4848f023189484d9d8063d3abe9dddc2d",
+      "source_id": "src_846946acbb6e1f1ca4acfd88d9120c60b5aa556846a35ea0a73fcb1cb4bad393",
+      "locator": "theory/Q5",
+      "competition": "iao",
+      "year": 2015,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 5,
+      "problem_code": "Q5",
+      "title": "First arrival at a specified satellite height",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2015_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "sha256": "f6ce6705b95a9ddaafcb027de266273189c10445bec7ce5c6ca2dee621971473",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2015_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Infer the elliptical orbit from perigee and speed above local circular speed. Convert the target radius to eccentric anomaly and then elapsed time, choosing the first outward crossing.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "independent_reference": {
+        "Earth_radius_km_assumed": 6371,
+        "Earth_mu_km3_per_s2_assumed": 398600.4418,
+        "semimajor_axis_km": 6881.8297023,
+        "eccentricity": 0.012036,
+        "apogee_altitude_km": 593.6594046,
+        "first_outward_crossing_seconds": 1269.0081661
+      },
+      "manual_grading_note": "Using constant vertical velocity or a circular orbital period misses the eccentric-anomaly timing.",
+      "result": "iao-2015-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    }
+  ]
+}

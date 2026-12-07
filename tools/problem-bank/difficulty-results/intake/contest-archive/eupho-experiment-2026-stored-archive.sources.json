@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_7a54adf7964825b4a4a3866787892bc574f277e8487364207f56b2f6b73d4e90",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E1",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E1",
+      "paper_part": "E1",
+      "title": "Probing the acoustic field",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "number": 1,
+      "answer_type": "experimental_written",
+      "maximum_points": 1.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        1,
+        2
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=1",
+      "grading_status": "recognize_antinode_spacing_is_half_wavelength",
+      "grading_note": "Use the transducer as an acoustic pickup, and distinguish adjacent antinodes from the full wavelength. The sample construction admits the equivalent circuits in the official key.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        2,
+        2
+      ],
+      "official_section_maximum_points": [
+        0.5,
+        0.5
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fc2980ba891b6fc455579fbc147aac6df67bd456b8d5b4ae36216e84677e004b",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E2",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E2",
+      "paper_part": "E1",
+      "title": "Acoustic levitator properties",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "number": 2,
+      "answer_type": "experimental_written",
+      "maximum_points": 4,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        2,
+        4
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=2",
+      "grading_status": "infer_detuning_sign_from_direction_and_time",
+      "grading_note": "Use a calibrated screen or direct spacing for the main frequency. Track moving equilibrium nodes under detuning and infer its sign from the stated upper and lower transducer reference.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        4,
+        4
+      ],
+      "official_section_maximum_points": [
+        2,
+        2
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_126b559693661dae7c57a11364074131f5c08b0e0d1a7d9d83726307b8a7bd68",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E3",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E3",
+      "paper_part": "E1",
+      "title": "Density of solid beads",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        1
+      ],
+      "number": 3,
+      "answer_type": "experimental_written",
+      "maximum_points": 3,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        4,
+        6
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=4",
+      "grading_status": "match_bead_sizes_and_operating_regime",
+      "grading_note": "Compare equal-size unknown and reference beads. In the small-offset method the restoring-force ratio depends on squared drive and displacement relative to the same field node.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        5,
+        6
+      ],
+      "official_section_maximum_points": [
+        3
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_232286c098c44311e8fdfd8fb96a78bfa15f9b439295944dc424fb9b53edc506",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E4",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E4",
+      "paper_part": "E1",
+      "title": "Evaporation of a levitated droplet",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        1,
+        2
+      ],
+      "number": 4,
+      "answer_type": "experimental_written",
+      "maximum_points": 3.0,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=1",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        6,
+        8
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=6",
+      "grading_status": "fit_equivalent_diameter_squared_in_valid_range",
+      "grading_note": "Infer equivalent diameter from the visible axes with the stated ellipsoid model, fit the specified diameter range, and use departures from that line to assess the extrapolation.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        8,
+        8
+      ],
+      "official_section_maximum_points": [
+        2.5,
+        0.5
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_dfea456a7ce6d3c4648a405078f5e0b7d02c369797966ae4ca0ae166fcb17820",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E5",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E5",
+      "paper_part": "E1",
+      "title": "Surface tension of a levitated droplet",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "number": 5,
+      "answer_type": "experimental_written",
+      "maximum_points": 2.5,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=2",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        8,
+        9
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=8",
+      "grading_status": "match_shape_and_volume_for_pressure_ratio",
+      "grading_note": "Compare both liquids at controlled volume and use equal deformation to set the ratio of acoustic pressure squared to surface tension. Different droplet sizes are a confounder.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        9,
+        9
+      ],
+      "official_section_maximum_points": [
+        0.5,
+        2
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_fc4da09a291871677e35dc43fcb44a0eef998dd5101262d440ecd4b4cc80fd76",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E6",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E6",
+      "paper_part": "E1",
+      "title": "Droplet breakup and maximum diameter",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "number": 6,
+      "answer_type": "experimental_written",
+      "maximum_points": 4,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=2",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        9,
+        12
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=9",
+      "grading_status": "fit_squared_voltage_and_intersect_constraints",
+      "grading_note": "The square root covers the entire expression in the rendered statement, so the measured response is linear in inverse diameter only after squaring voltage. The maximum diameter also requires the minimum levitation-voltage constraint.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        11,
+        12
+      ],
+      "official_section_maximum_points": [
+        2,
+        2
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_729e794fd609cac519bc514a3fb975d9fcf18992c3acc0080559f7e9a39ef933",
+      "source_id": "src_ab7c6893eb170e085f11f5d666a956628f51823d7f74bf17bbac5970a425b09b",
+      "locator": "experiment/E7",
+      "competition": "eupho",
+      "year": 2026,
+      "part": "E7",
+      "paper_part": "E1",
+      "title": "Refractive index from a line image",
+      "filename": "EuPhO_2026_E1_EN.pdf",
+      "origin": "releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf",
+      "sha256": "46a2836608c2dddc6bf3de68c5761e66878629eeeb182370f1bf52505aba5208",
+      "pages": 3,
+      "language": "EN",
+      "page_range": [
+        2,
+        2
+      ],
+      "number": 7,
+      "answer_type": "experimental_written",
+      "maximum_points": 2.5,
+      "source_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_E1_EN.pdf#page=2",
+      "official_solution": "releases/download/pdf-eupho/EuPhO_2026_S1.pdf",
+      "official_solution_sha256": "1007a7570196111230b96dc82889ddbcf4be3d8b5a8952cef9902f44b5af2fea",
+      "official_solution_page_range": [
+        12,
+        13
+      ],
+      "official_solution_page_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-eupho/EuPhO_2026_S1.pdf#page=12",
+      "grading_status": "focus_condition_and_shape_measurement",
+      "grading_note": "Use the aligned light source and the observed focusing line to locate the principal ray convergence, then estimate refractive index from droplet shape and the optical geometry.",
+      "full_score_depends_on_equipment_or_data": true,
+      "official_rubric_page_range": [
+        13,
+        13
+      ],
+      "official_section_maximum_points": [
+        2.5
+      ],
+      "shared_equipment_page_range": [
+        2,
+        3
+      ],
+      "overall_experiment_marking": {
+        "maximum_points": 20,
+        "additional_equipment_damage_deduction": 0.5,
+        "applies_once_per_booklet": true
+      },
+      "result": "eupho-experiment-2026-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

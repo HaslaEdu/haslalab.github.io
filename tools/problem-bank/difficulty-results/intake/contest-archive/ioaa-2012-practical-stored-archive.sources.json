@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_790bb812611c7f328d029b831f0af8fccfcdc3c2d75770fe6fd30c42ad6fdb66",
+      "source_id": "src_4b6c1d64803ba5ab392ffed9225f04246d2d6bb05f35f7ac33f9c81ec38f16b5",
+      "locator": "experiment/D1",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 1,
+      "problem_code": "D1",
+      "title": "Calibrate asteroid photometry and infer a phase curve",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_D1_EN.pdf",
+      "sha256": "b4315a6fc6e9ca4cdf9794d5ab1084b71cf84fd15c55134d0a0178dd40a8514e",
+      "pages": 6,
+      "page_range": [
+        1,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_D1_EN.pdf",
+      "grading_note": "Fit comparison-star extinction for three 18-row data sets, calibrate differential photometry, read two same-type extrema per night and correct the mean magnitudes for Sun and Earth distance.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "official_solution_sha256": "646fc7f3e38bb0ab6a1937fc0ef18de34c3805d19d5029192e0296e8eb1621eb",
+      "official_solution_page_range": [
+        1,
+        3
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 13.5,
+      "paper_maximum_points": 19,
+      "official_section_scores": {
+        "comparison_plots": 1.5,
+        "extinction_coefficient": 3,
+        "cloud_night": 0.5,
+        "differential_light_curves": 3,
+        "periods": 1.5,
+        "amplitudes": 1.5,
+        "reduced_phase_curve": 1.5,
+        "phase_coefficient": 0.5,
+        "regolith": 0.5
+      },
+      "official_section_maximum_points": [
+        1.5,
+        3,
+        0.5,
+        3,
+        1.5,
+        1.5,
+        1.5,
+        0.5,
+        0.5
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "official_marking_scheme_sha256": "646fc7f3e38bb0ab6a1937fc0ef18de34c3805d19d5029192e0296e8eb1621eb",
+      "official_marking_scheme_page_range": [
+        1,
+        3
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "problem_key_discrepancy_needs_review",
+      "official_partial_credit_policies": [
+        {
+          "section": "comparison_plots",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Each of the three plots earns 0.5 points, each extinction fit earns 1 and each calibrated light curve earns 1."
+        },
+        {
+          "section": "cloud_night",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 1,
+          "condition": "The archived key labels the cloudy data Night B. The tabulated Night C series yields that plot with scatter 0.0571 mag. Night B has scatter 0.0045 mag."
+        },
+        {
+          "section": "periods",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 1,
+          "condition": "Each period and each amplitude earns 0.5 points. Use the average of the two same-type extrema intervals as the semiperiod."
+        },
+        {
+          "section": "reduced_phase_curve",
+          "kind": "prompt_rubric_conflict",
+          "pdf_page": 3,
+          "condition": "The key interchanges the B and C photometry in the later plots as well. Review the resulting phase curve, slope and interpretation against the printed table before assigning points."
+        }
+      ],
+      "appendix_page_range": [
+        6,
+        6
+      ],
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "extinction_coefficient",
+        "cloud_night",
+        "differential_light_curves",
+        "periods",
+        "amplitudes",
+        "reduced_phase_curve",
+        "phase_coefficient",
+        "regolith"
+      ],
+      "independent_reference": {
+        "night_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "extinction_coefficients_mag_per_airmass": [
+          0.349338,
+          0.20587,
+          0.428481
+        ],
+        "extinction_residual_rms_mag": [
+          0.006898,
+          0.004522,
+          0.057057
+        ],
+        "light_curve_peak_to_peak_mag": [
+          0.09,
+          0.1,
+          0.21
+        ],
+        "mean_reduced_magnitudes": [
+          8.507374,
+          10.876279,
+          7.605317
+        ],
+        "phase_coefficient_mag_per_degree": -0.46728
+      },
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_902a044a064e74f2179192270bf5726df7585e0d5ccc0bc24483634518ab7997",
+      "source_id": "src_4b6c1d64803ba5ab392ffed9225f04246d2d6bb05f35f7ac33f9c81ec38f16b5",
+      "locator": "experiment/D2",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "D1",
+      "paper_part": "D1",
+      "problem_number": 2,
+      "problem_code": "D2",
+      "title": "Fit Cepheid magnitudes and compare two extragalactic distances",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2012_D1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_D1_EN.pdf",
+      "sha256": "b4315a6fc6e9ca4cdf9794d5ab1084b71cf84fd15c55134d0a0178dd40a8514e",
+      "pages": 6,
+      "page_range": [
+        4,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_D1_EN.pdf",
+      "grading_note": "Regress fifteen calibration stars on log period, read the mean apparent magnitudes and periods from two original plots, propagate distance uncertainty and compare galaxy scale.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "official_solution_sha256": "646fc7f3e38bb0ab6a1937fc0ef18de34c3805d19d5029192e0296e8eb1621eb",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "answer_format": "data_analysis",
+      "maximum_points": 5.5,
+      "paper_maximum_points": 19,
+      "official_section_scores": {
+        "scatter_plot": 1,
+        "period_luminosity_fit": 1,
+        "both_cepheid_distances_and_uncertainties": 3,
+        "galaxy_membership": 0.5
+      },
+      "official_section_maximum_points": [
+        1,
+        1,
+        3,
+        0.5
+      ],
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "official_marking_scheme_sha256": "646fc7f3e38bb0ab6a1937fc0ef18de34c3805d19d5029192e0296e8eb1621eb",
+      "official_marking_scheme_page_range": [
+        4,
+        4
+      ],
+      "issuer_marking_scheme": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_D1_S.pdf",
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "grading_status": "source_verified",
+      "official_partial_credit_policies": [
+        {
+          "section": "both_cepheid_distances_and_uncertainties",
+          "kind": "explicit_partial_credit",
+          "pdf_page": 4,
+          "condition": "Each Cepheid independently earns 1.5 points. Read plot values, use the fitted relation and provide a reasonable uncertainty."
+        },
+        {
+          "section": "galaxy_membership",
+          "kind": "accepted_alternative",
+          "pdf_page": 4,
+          "condition": "The central values differ by 0.67 Mpc while the key estimates 0.4 Mpc uncertainty for each point. The key accepts possible common membership under those assumptions."
+        }
+      ],
+      "independent_reference": {
+        "calibration_rows": 15,
+        "slope": -2.884895,
+        "intercept": -1.205285,
+        "periods_days": [
+          48,
+          22
+        ],
+        "mean_apparent_magnitudes": [
+          25.35,
+          26.25
+        ],
+        "distances_mpc": [
+          19.103,
+          18.433
+        ]
+      },
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "full_score_depends_on_equipment_or_data": true,
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ac367391013b5c13a543a3ea803b62665199f23d8437a9f6e8dd204d72c76377",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N1Q1",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 1,
+      "problem_code": "N1Q1",
+      "title": "Estimate a telescope field of view using NGC 6231",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Compare the live field diameter with the chart references at 13.3 and 9.5 arcmin.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 1,
+      "printed_problem_number": 1,
+      "observation_or_projection_minutes": 5,
+      "original_observation_material": "telescope_with_10mm_eyepiece_and_live_ngc6231",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "24 arcmin receives full credit up to 10 percent error and 70 percent from above 10 through 20 percent.",
+      "original_figure_pdf_pages": [
+        2
+      ],
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_b09fb7792a77d42f9629fc32d4bf7c44eac6ec6daabaccfc2775b5fd13b6f453",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N1Q2",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 2,
+      "problem_code": "N1Q2",
+      "title": "Estimate the missing magnitude in NGC 6231",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Identify the crossed-out star in the live view and bracket its visual brightness with the labeled comparison stars.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 1,
+      "printed_problem_number": 2,
+      "observation_or_projection_minutes": 5,
+      "original_observation_material": "live_ngc6231_with_target_star",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "Magnitude 7.7 through 8.1 receives full credit. The outer range from 7.5 through 8.3 receives 70 percent with the full-credit interval taking precedence.",
+      "original_figure_pdf_pages": [
+        3
+      ],
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_3e0ef1bf98637e08a388cb1ad784c8c0f82b2b3b9ff27e52ebbdfd0337a7fdca",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N1Q3",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 3,
+      "problem_code": "N1Q3",
+      "title": "Find and distinguish the colors of Epsilon Trianguli Australis",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Use the regional chart to find the close pair, resolve its uneven components and select each observed color.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 1,
+      "printed_problem_number": 3,
+      "observation_or_projection_minutes": 5,
+      "original_observation_material": "live_epsilon_trianguli_australis",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "The brighter component is yellow and the fainter component is white-blue. Evaluator-assisted pointing halves the credit.",
+      "original_figure_pdf_pages": [
+        4
+      ],
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_25ded7c8b60e594f5ca54b9ef0e09cbffb16c6a8e526b8d50994376065b9dd74",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N1Q4",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 4,
+      "problem_code": "N1Q4",
+      "title": "Classify four deep-sky targets in the first observation session",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Inspect each telescope field under a 30-second limit and classify morphology across four object types.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 1,
+      "printed_problem_number": 4,
+      "observation_or_projection_minutes": 2,
+      "original_observation_material": "live_examiner_selected_telescope_fields",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "In the numbered answer boxes the sequence is M22 globular cluster, M57 planetary nebula, M7 open cluster and M8 emission nebula. The introductory target list uses a different order.",
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_db0e46a06cde52fb02cb40eb9efb47337845ea6a3575f6a1a3da0383aa43c7af",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N1Q5",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 5,
+      "problem_code": "N1Q5",
+      "title": "Locate Antares, Vega, Altair, Peacock and Corona Australis",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Identify four named stars and a southern constellation in the sky under a three-minute limit.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 1,
+      "printed_problem_number": 5,
+      "observation_or_projection_minutes": 3,
+      "original_observation_material": "local_night_sky_and_examiner_reference",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "Three minutes are allowed. The key gives no award per marked object.",
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_40e0e4e656ab5225ac5a69cb87c71a5edaea397b80a3639b55d78102ce5be313",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N2Q1",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 6,
+      "problem_code": "N2Q1",
+      "title": "Locate three zodiacal constellations by eye",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Select three visible zodiacal constellations and identify their positions under a two-minute limit.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 2,
+      "printed_problem_number": 1,
+      "observation_or_projection_minutes": 2,
+      "original_observation_material": "local_night_sky_and_examiner_reference",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "Any three correctly identified zodiacal constellations satisfy the prompt. The key gives a two-minute limit.",
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_6f31ebf513170ca64d487dcf367453baa59783423a685e2d3ba752cc9fdfe52b",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N2Q2",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 7,
+      "problem_code": "N2Q2",
+      "title": "Compare the multiple components of Beta and Nu Scorpii",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Locate both systems on the chart and compare their resolved configuration through the specified eyepiece and Barlow.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 2,
+      "printed_problem_number": 2,
+      "observation_or_projection_minutes": 6,
+      "original_observation_material": "live_beta_and_nu_scorpii_with_specified_optics",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "The key only prints a) 1.5 and b) 0.5 without descriptions. Keep those isolated numerals as unresolved evidence and leave the task cap unspecified.",
+      "original_figure_pdf_pages": [
+        6
+      ],
+      "uninterpreted_key_entries": {
+        "a": 1.5,
+        "b": 0.5
+      },
+      "manual_grading_sections": [
+        "component_comparison"
+      ],
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_32f3d9c9e5a249bd307c9dfb13f8fe641b414cb2b561f9a02be72c16e5440d6d",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N2Q3",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 8,
+      "problem_code": "N2Q3",
+      "title": "Estimate the separation of SAO 209318 and a nebulous patch",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_instrumentation",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Locate the star on the supplied Scorpius chart and scale its sky separation from the nebula against the eyepiece field of view.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 2,
+      "printed_problem_number": 3,
+      "observation_or_projection_minutes": 5,
+      "original_observation_material": "live_sao209318_and_nebulous_patch",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "The exact reference is 4 arcmin 18 arcsec. The 4–5 arcmin band receives full credit and the 3.0–3.9 and 5.1–6.0 bands receive 70 percent.",
+      "original_figure_pdf_pages": [
+        7
+      ],
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_258bbe3e8edee8dd78f78f81bce1966b974763e99bc3bbbf706383740a642682",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N2Q4",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 9,
+      "problem_code": "N2Q4",
+      "title": "Find Albireo and classify its component colors",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Use the original Cygnus chart to find the pair, resolve the components and classify their different colors.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 2,
+      "printed_problem_number": 4,
+      "observation_or_projection_minutes": 5,
+      "original_observation_material": "live_albireo_in_telescope",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "The brighter component is yellow and the fainter component is blue. The allowed time is five minutes.",
+      "original_figure_pdf_pages": [
+        8
+      ],
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "q_ec64d52a0290e6196f2463a9a1879d1869d35a293257b85ca3ffbc882ddf284f",
+      "source_id": "src_493319946d04ce198a561a9d77b8132f3a6e8935dcf463cb67da1a06f0b656a1",
+      "locator": "experiment/N2Q5",
+      "competition": "ioaa",
+      "year": 2012,
+      "part": "O1",
+      "paper_part": "O1",
+      "problem_number": 10,
+      "problem_code": "N2Q5",
+      "title": "Classify four deep-sky targets in the second observation session",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "IOAA_2012_O1_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "sha256": "2b986f7546ca47b4f6cc9a6bd94424ba7bd1f045469547f119d20c24bb2ce02f",
+      "pages": 8,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_EN.pdf",
+      "grading_note": "Inspect four fresh fields and distinguish populations of resolved stars, diffuse emission and a compact planetary nebula.",
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "official_solution_sha256": "b4ddfc4035a6ed665d9c44edbd19648862a72550d920fc78e742ff31fdb2101a",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaa/IOAA_2012_O1_S.pdf",
+      "answer_format": "observational_task",
+      "official_night": 2,
+      "printed_problem_number": 5,
+      "observation_or_projection_minutes": 2,
+      "original_observation_material": "live_examiner_selected_telescope_fields",
+      "full_score_depends_on_equipment_or_data": true,
+      "grading_status": "original_observation_material_pending",
+      "grading_eligible": false,
+      "marking_scheme_status": "relative_or_descriptive_key_without_verified_task_total",
+      "relative_marking_policy": "In the numbered answer boxes the sequence is M4 globular cluster, M57 planetary nebula, M6 open cluster and M8 emission nebula. The introductory target list uses a different order.",
+      "result": "ioaa-2012-practical-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

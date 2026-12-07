@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_553f595a9e6fcc709f45ea23bcca8e07d0e16ac86326a7cb961f0eaae680b260",
+      "source_id": "src_a7fc3909eaca6662b1736f44fd9b48954ce6688f4780b6b4202c1f64e9ea7a12",
+      "locator": "theory/Q1",
+      "competition": "iao",
+      "year": 2014,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 1,
+      "problem_code": "Q1",
+      "title": "Testing an extreme approach to the full Moon",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IAO_2014_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "sha256": "f70c9fc61d441f6adbbc2195736111ebd6f5240ec18151fc8c941acd5a91fd4b",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Check geometric consistency before applying an inverse-square brightness formula. A center-to-center distance reduced by a factor of a thousand is inside the Moon, where an external full-disk magnitude is undefined.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "independent_reference": {
+        "mean_Earth_Moon_distance_km_assumed": 384400,
+        "scaled_center_distance_km": 384.4,
+        "Moon_radius_km_approx": 1737.4,
+        "conclusion_under_center_distance_interpretation": "impossible external full-disk viewing position"
+      },
+      "manual_grading_note": "The original general instruction explicitly requests logically or numerically justified impossible-situation answers. A distance from the lunar surface has a different interpretation.",
+      "result": "iao-2014-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f5601b1cf6d21a9ecdb25dd98fa576803aa17be687bd1cbd6e25b7cd5c5ba2b8",
+      "source_id": "src_a7fc3909eaca6662b1736f44fd9b48954ce6688f4780b6b4202c1f64e9ea7a12",
+      "locator": "theory/Q2",
+      "competition": "iao",
+      "year": 2014,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 2,
+      "problem_code": "Q2",
+      "title": "Great oppositions after changing Mars’s orbit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IAO_2014_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "sha256": "f70c9fc61d441f6adbbc2195736111ebd6f5240ec18151fc8c941acd5a91fd4b",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Apply Kepler’s law to the reduced semimajor axis and examine near-recurrence of opposition close to perihelion. Great opposition recurrence differs from the ordinary synodic interval.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "independent_reference": {
+        "new_period_years_if_original_axis_1_524_au": 1.7146253129244344,
+        "near_recurrence": "approximately 7 new Mars periods and 12 Earth years"
+      },
+      "manual_grading_note": "A single synodic period is not the requested great-opposition recurrence. The return is approximate, depending on the adopted original orbit.",
+      "result": "iao-2014-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_9af64bc2d55bb42dd78bb4eacf0f2434362d0f39a2c65c5d522c3d39cac1cb49",
+      "source_id": "src_a7fc3909eaca6662b1736f44fd9b48954ce6688f4780b6b4202c1f64e9ea7a12",
+      "locator": "theory/Q3",
+      "competition": "iao",
+      "year": 2014,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 3,
+      "problem_code": "Q3",
+      "title": "Proxima’s naked-eye visibility from Alpha Centauri",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IAO_2014_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "sha256": "f70c9fc61d441f6adbbc2195736111ebd6f5240ec18151fc8c941acd5a91fd4b",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Use the distance modulus with the Proxima–Alpha Centauri spatial separation, not its distance from Earth, and compare with a stated naked-eye threshold.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "Proxima absolute magnitude",
+        "three-dimensional separation from Alpha Centauri",
+        "limiting visual magnitude"
+      ],
+      "independent_reference": {
+        "reference_example": "M_V about 15.5 and a separation about 0.06 pc give m_V about 4.4, visible in a dark sky"
+      },
+      "result": "iao-2014-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_e4a3430700293afd67eaf642b46100a4c099ee5e54e339ad1c94d0e002a893e3",
+      "source_id": "src_a7fc3909eaca6662b1736f44fd9b48954ce6688f4780b6b4202c1f64e9ea7a12",
+      "locator": "theory/Q4",
+      "competition": "iao",
+      "year": 2014,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 4,
+      "problem_code": "Q4",
+      "title": "Refraction and daylight on an ocean-covered planet",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "geometrical_optics",
+      "filename": "IAO_2014_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "sha256": "f70c9fc61d441f6adbbc2195736111ebd6f5240ec18151fc8c941acd5a91fd4b",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Use the ray impact parameter at the water boundary and the tangent ray at the solid core to find the minimum water depth. Combine the boundary refraction with horizon geometry and an explicit stellar declination for daylight.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "independent_reference": {
+        "minimum_depth": "H = (n_water/n_outside - 1)*R",
+        "horizon_depression_at_minimum_depth": "acos(n_outside/n_water)",
+        "daylight_for_zero_declination_and_n_4_3_hours": 17.521282947902783
+      },
+      "manual_grading_note": "The saved page supplies no refractive index or stellar declination. The daylight example uses n=4/3 and zero declination; do not grade that special case as universal.",
+      "result": "iao-2014-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_77e813b7cb6014c8a263bbed22d6c901caf31b1dfd90b2c3ffa7110f078b9a66",
+      "source_id": "src_a7fc3909eaca6662b1736f44fd9b48954ce6688f4780b6b4202c1f64e9ea7a12",
+      "locator": "theory/Q5",
+      "competition": "iao",
+      "year": 2014,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 5,
+      "problem_code": "Q5",
+      "title": "Aries visibility and culmination from Cholpon-Ata",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IAO_2014_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "sha256": "f70c9fc61d441f6adbbc2195736111ebd6f5240ec18151fc8c941acd5a91fd4b",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Identify the ram constellation as Aries and its brightest star as Hamal. Use venue latitude and longitude, observation date, sidereal time and the Kyrgyz time zone to calculate visibility, culmination time and altitude.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "Hamal equatorial coordinates",
+        "Cholpon-Ata coordinates",
+        "precise intended observing date",
+        "civil time convention"
+      ],
+      "manual_grading_note": "The page gives the event date range but does not identify which date is meant by tonight. The answer depends on that date.",
+      "result": "iao-2014-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_a62ce7c30651cee5e38f41c30d581ca6d0e9e9aad2906cbddf6ba1a3a479e86c",
+      "source_id": "src_a7fc3909eaca6662b1736f44fd9b48954ce6688f4780b6b4202c1f64e9ea7a12",
+      "locator": "theory/Q6",
+      "competition": "iao",
+      "year": 2014,
+      "part": "Ta",
+      "paper_part": "Ta",
+      "problem_number": 6,
+      "problem_code": "Q6",
+      "title": "Brightest visible stars in the 150th century",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IAO_2014_Ta_EN.pdf",
+      "origin": "releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "sha256": "f70c9fc61d441f6adbbc2195736111ebd6f5240ec18151fc8c941acd5a91fd4b",
+      "pages": 1,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-iao/IAO_2014_Ta_EN.pdf",
+      "answer_format": "constructed_response",
+      "grading_status": "manual_rubric_required",
+      "grading_eligible": false,
+      "marking_scheme_status": "no_official_rubric_in_registered_theory_pdfs",
+      "maximum_points": null,
+      "grading_note": "Evolve candidate stars’ distances, proper motions and equatorial directions to the requested future epoch. Apply the precession-adjusted horizon limit and the five-degree mountain obstruction at the observing site.",
+      "review_limitation": "Difficulty is a direct Codex estimate from the complete saved prompt. Official point allocation and permitted reference tables are not included in the registered one-page theory PDF. Automatic grading is held.",
+      "required_reference_data": [
+        "stellar space motions",
+        "reference epoch",
+        "precession model",
+        "site coordinates"
+      ],
+      "manual_grading_note": "Extrapolating only sky precession ignores changes in distance and apparent brightness. The reference catalogue required for a defensible ranking is absent.",
+      "result": "iao-2014-ta-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    }
+  ]
+}

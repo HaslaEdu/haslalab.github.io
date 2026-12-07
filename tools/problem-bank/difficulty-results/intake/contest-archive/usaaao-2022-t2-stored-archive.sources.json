@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_ac4325bc051c6b92d3702984cc13b3244cedfef5da28ca11349c1cbbfa96eb48",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/S1",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "S1",
+      "title": "Galaxy distance from the hydrogen Lyman-alpha redshift",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "cosmology",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "published_total",
+          "kind": "rounding_tolerance",
+          "pdf_page": 2,
+          "condition": "The issuer accepts rest wavelengths up to 0.5 nm from the worked wavelength."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Find the rest wavelength from the hydrogen energy gap, then apply the low-redshift and Hubble approximations to the measured wavelength offset.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "rest_wavelength_nm": 121.49953,
+        "distance_mpc": 251.3261
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_5a3dca6858de6acab21b4a7966546511d49cbb6fb868a39e406abeaae38acc92",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/S2",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "S2",
+      "title": "Mass function of an eclipsing binary",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        2,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Infer the total mass from relative orbit and period. Use the inverse barycentric-axis mass ratio and the nearly edge-on eclipsing limit in the given mass function.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "mass_function_solar_units": 2.82122449
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_bcb35829536598bfdae383ccaea9b3daf0704a47a41750eebdbd808853f87b68",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/S3",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 3,
+      "problem_code": "S3",
+      "title": "Planet radius from fractional transit depth",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use percent as a dimensionless fraction and take its square root to obtain the radius ratio for a complete transit of a uniform stellar disk.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "planet_radius_earth_units": 1.21342436
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_67aaa601c636d1c435de9b0a4553c8e58f2445331b7bc72938ff43cedcb54be8",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/S4",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 4,
+      "problem_code": "S4",
+      "title": "Earth radius from two Canopus culminations",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        4,
+        4
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Under the same-longitude simplification, the difference in culmination altitude gives the central angle. Use an arc-length relation and compare with the supplied radius.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "earth_radius_km": 6111.5498,
+        "relative_shortfall_percent": 4.507034
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_43f61e07090f98a86eed528f5a6badfe58a5a9afa8e357f3ad43498ed87af646",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/S5",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 5,
+      "problem_code": "S5",
+      "title": "Energy and angular momentum in a classical Coulomb orbit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "atomic_physics",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 10,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 10
+      },
+      "official_section_maximum_points": [
+        10
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Use centripetal balance for a classical circular orbit and eliminate the radius between the energy and angular-momentum equations.",
+      "grading_status": "source_verified",
+      "independent_reference": {
+        "energy_in_radius": "-e^2/(8*pi*epsilon_0*r)",
+        "energy_in_angular_momentum": "-m_e*e^4/(32*pi^2*epsilon_0^2*L^2)"
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_05356751a00ce03da8cb92d2fd6ad7eacfb2f50fe4bd2992e031432ad95c5962",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/M1",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "M1",
+      "title": "Rømer light-travel-time estimate from Io eclipses",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "observational_astronomy",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        6,
+        7
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_intervals": 2,
+        "b_delay_explanation": 7,
+        "c_speed_estimate": 15,
+        "d_unknown_distance_expression": 6
+      },
+      "official_section_maximum_points": [
+        2,
+        7,
+        15,
+        6
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "c_speed_estimate",
+          "kind": "model_assumption",
+          "pdf_page": 7,
+          "condition": "The issuer uses Earth’s orbital speed as the full range rate. A circular-orbit refinement includes the smaller projected velocity of Jupiter."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Compare the two apparent periods and use the opposite signs of radial light-time changes at quadrature. Eliminate the unknown gravitational quantities by writing the Earth’s orbital speed in terms of its radius and year.",
+      "grading_status": "source_verified_with_model_caveat",
+      "manual_grading_sections": [
+        "c_speed_estimate",
+        "d_unknown_distance_expression"
+      ],
+      "independent_reference": {
+        "december_apparent_interval_s": 152901,
+        "june_apparent_interval_s": 152920,
+        "true_interval_average_s": 152910.5,
+        "half_difference_s": 9.5,
+        "speed_estimate_m_per_s_ignoring_jupiter_radial_motion": 479418750.0,
+        "speed_estimate_m_per_s_for_circular_earth_and_jupiter": 438988170.0,
+        "au_light_travel_time_s_in_issuer_model": 312.04009
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_785194aa286df16db62d6c1d06ac67663283fb6b42f0d8018d5da425a0203ee8",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/M2",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "M2",
+      "title": "Orbit following an inelastic meteorite collision",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 30,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "published_total": 30
+      },
+      "official_section_maximum_points": [
+        30
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "After the specified collision, conserve radial and tangential momentum through the merger. Use Kepler energy and angular momentum to match the required apsis and distinguish the escape-energy limit.",
+      "grading_status": "source_verified_with_model_caveat",
+      "independent_reference": {
+        "minimum_tangential_fraction_for_r_peri_equals_R_over_2": 0.81649658,
+        "bound_case_maximum_speed_in_initial_circular_speed": "2*m2/(m1+m2)",
+        "escape_case_pericenter_fraction_of_R": "m2^2/(2*(m1+m2)^2)"
+      },
+      "manual_grading_note": "The official solutions use a point Earth and an inelastic merger. For physical trajectories the derived closest orbit radius must lie above the Earth surface. The problem assigns 30 points overall without itemizing the subparts.",
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_72465056f9bb0c0c3a15f080287ce77ac8f97920863db847050f11d25024c10f",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/L1",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 1,
+      "problem_code": "L1",
+      "title": "Geometry and linear stability in the James Webb L2 model",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        10,
+        13
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 45,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_location_benefits": 2,
+        "b_l2_distance": 5,
+        "c_full_sunlight_radius": 5,
+        "d_linearized_acceleration": 20,
+        "e_stability": 5,
+        "f_coriolis_force": 8
+      },
+      "official_section_maximum_points": [
+        2,
+        5,
+        5,
+        20,
+        5,
+        8
+      ],
+      "official_partial_credit_policies": [],
+      "answer_format": "constructed_response",
+      "grading_note": "Find the first-order collinear balance and the penumbra boundary, then linearize the gravitational and centrifugal response. Separate the in-plane and out-of-plane restoring curvatures before applying any orbit assumption.",
+      "grading_status": "source_verified_with_documented_correction",
+      "manual_grading_sections": [
+        "d_linearized_acceleration",
+        "e_stability",
+        "f_coriolis_force"
+      ],
+      "independent_reference": {
+        "l2_distance_km_first_order": 1496546.08,
+        "penumbra_avoidance_radius_km": 13394.5202,
+        "linear_acceleration_coefficients_in_orbital_frequency_squared": {
+          "radial": 9,
+          "in_plane_transverse": -3,
+          "out_of_plane": -4
+        },
+        "mean_coriolis_force_n_issuer_circular_model": 0.28412054
+      },
+      "manual_grading_note": "The official d expression takes the transverse coordinate in the rotating orbital plane. The out-of-plane coordinate has no centrifugal restoring term. With only Coriolis canceled the natural transverse frequencies differ, so the uniform circle in f needs an additional assumption. The static-equilibrium Gauss-law argument does not generally rule out finite periodic orbits.",
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f91d693936858a8f25de657f7ba869a19db4722cd540fae2712b8b5fd3bcdb7f",
+      "source_id": "src_50700c8cd421f1dd3868bc78e2cca5c370121436cde20424700dc561ac551065",
+      "locator": "theory/L2",
+      "competition": "usaaao",
+      "year": 2022,
+      "part": "T2",
+      "paper_part": "T2",
+      "problem_number": 2,
+      "problem_code": "L2",
+      "title": "Solstice and equinox traces on a Princeton wall sundial",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "USAAAO_2022_T2_EN.pdf",
+      "origin": "releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "sha256": "028111fff97b1a58d263738f60db28aac62b6aff317e91d83e06174b6bbda973",
+      "pages": 6,
+      "page_range": [
+        4,
+        6
+      ],
+      "source_url": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-usaaao/USAAAO_2022_T2_EN.pdf",
+      "issuer_archive_url": "https://usaaao.org/resources/past-exams/",
+      "official_solution": "releases/download/pdf-usaaao/USAAAO_2022_T2S.pdf",
+      "official_solution_sha256": "f9b102a2c461bee1bae4d90b0d155845db76a729854559ec25b33988773b0e6d",
+      "official_solution_page_range": [
+        14,
+        18
+      ],
+      "marking_scheme_status": "issuer_marking_scheme_verified",
+      "maximum_points": 45,
+      "paper_maximum_points": 200,
+      "round_minutes": 150,
+      "official_section_scores": {
+        "a_curve_matches": 3,
+        "b_declination": 1,
+        "c_only_at_equinox": 9,
+        "d_line_proof": 24,
+        "e_wall_direction": 8
+      },
+      "official_section_maximum_points": [
+        3,
+        1,
+        9,
+        24,
+        8
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "d_line_proof",
+          "kind": "accepted_alternative",
+          "pdf_page": 18,
+          "condition": "The issuer accepts a rigorous plane-intersection proof or a coordinate derivation. A combined proof can fulfill parts c and d if both implications are shown."
+        }
+      ],
+      "answer_format": "constructed_response",
+      "grading_note": "Read the seasonal lines in the original photograph. For the proof, project the solar direction from the gnomon tip and identify when the solar path lies in a plane through the tip. Use the equinox track tilt to infer the wall orientation.",
+      "grading_status": "source_verified",
+      "original_figure_pdf_pages": [
+        5
+      ],
+      "official_solution_figure_pdf_pages": [
+        16
+      ],
+      "rubric_reference": {
+        "top": "winter solstice",
+        "middle": "both equinoxes",
+        "bottom": "summer solstice",
+        "equinox_declination_degrees": 0,
+        "wall_direction": "southwest–northeast"
+      },
+      "result": "usaaao-2022-t2-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

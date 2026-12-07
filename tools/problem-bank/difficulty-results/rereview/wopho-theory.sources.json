@@ -1,0 +1,965 @@
+{
+  "competition": "wopho",
+  "questions": [
+    {
+      "id": "wopho-2013-T1~T1",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T1",
+      "number": 1,
+      "title": "유도 전동기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T1_EN.pdf",
+      "problem_sha256": "538089f26e1b1bebd7a973089b1d79a694dc57a9a22bf6328c6be316cf0d5292",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q1.pdf",
+      "round": "selection",
+      "grading_status": "constrain_slip_maximum_and_apply_correct_slope_sign",
+      "grading_note": "Use the electrical response at the relative rotation frequency and distinguish rotor work from resistive loss. At a load intersection, use the derivative of net torque in the slip variable. The steady scalar model alone does not predict oscillatory convergence.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T1S.pdf",
+      "solution_sha256": "92348bf5d1bc0d23489c947824229e153140b3c9034e40367c78c55c17e2d395",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S1.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T2~T2",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T2",
+      "number": 2,
+      "title": "두 공 물체",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T2_EN.pdf",
+      "problem_sha256": "d53c4cec59ceb5341ffe00833c94a58ca258805b170ea54bbfca344db8cc7b8f",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q2.pdf",
+      "round": "selection",
+      "grading_status": "accept_worked_numerical_route_and_include_axis_precession",
+      "grading_note": "Apply distinct constraints for rolling and slipping before the second contact. With two no-slip contacts the instantaneous axis is their joining line. A change in the direction of the rotation axis may contribute angular acceleration when its magnitude is maximal. The statement accepts numerical working.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T2S.pdf",
+      "solution_sha256": "eb39ec9058c61b7331ba1cb88238bfc3817be74f425cd696ccefecd472a685dd",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S2.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.4,
+        0.6,
+        1,
+        1.5,
+        2.5,
+        2,
+        1.2,
+        0.8
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T2_EN.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T3~T3",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T3",
+      "number": 3,
+      "title": "자기권 속의 입자",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T3_EN.pdf",
+      "problem_sha256": "1af72147f8995463a3236a1c7dae34057fee740ef8f05105abc9d18cd675cb15",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q3.pdf",
+      "round": "selection",
+      "grading_status": "use_magnetic_moment_invariant_and_printed_points",
+      "grading_note": "The printed points add to 9.5. Use the invariance of the magnetic moment and energy under the stated guiding-centre approximation. For the bounce integral use distance along the curved field line and handle the integrable endpoint singularity.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T3S.pdf",
+      "solution_sha256": "918ef9c343d3acefb330a7c05ed16823ef5c9747be43c7887f02a4d2fd96f879",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S3.pdf",
+      "maximum_points": 9.5,
+      "official_section_maximum_points": [
+        1.5,
+        2,
+        0.8,
+        2,
+        1.2,
+        1.2,
+        0.8
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T3_EN.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T4~T4",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T4",
+      "number": 4,
+      "title": "진스 탈출에 의한 대기 증발",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T4_EN.pdf",
+      "problem_sha256": "a170da63f4b9fdcbad5960ead8cda7e08536822cffca94ae41215c716b263bfb",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q4.pdf",
+      "round": "selection",
+      "grading_status": "distinguish_speed_tail_outward_flux_and_depletion_model",
+      "grading_note": "Compute the speed-tail probability before weighting outward velocities by their normal component for flux. The stated constant exobase abundance leads to linear depletion. The published solution discusses an alternate abundance-dependent model separately.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T4S.pdf",
+      "solution_sha256": "b58b7adb268572aec88f00d32cc17e43bff1592bb2be7ae4e4a30ab5d8800250",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S4.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.8,
+        1.2,
+        2,
+        2,
+        1,
+        1.5,
+        1.5
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T4_EN.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T5~T5",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T5",
+      "number": 5,
+      "title": "쌍극자의 정전기장 속 운동",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T5_EN.pdf",
+      "problem_sha256": "9e1bc792937f8b0ad7a1c9438ae0073c40f48096c0d27e24ab8c9144e1bdf1e8",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q5.pdf",
+      "round": "selection",
+      "grading_status": "clarify_adiabatic_alignment_and_dipole_inertia",
+      "grading_note": "Part 1 assumes the dipole follows the radial direction. Physical adiabatic following calls for a short internal period relative to orbital changes, despite the wording. The rod inertia is negligible, while the separated end masses supply the inertia used in the first oscillation calculation.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T5S.pdf",
+      "solution_sha256": "e0ab4ab43243625e893fef9e7fe6c0a0f0b03968b22f8e1e1a80a3df82ba1cc4",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S5.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T6~6",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T6",
+      "number": 6,
+      "title": "정십이면체 축전기 회로",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T6_EN.pdf",
+      "problem_sha256": "830488903e5a13adce3825a400e74ad5f74b7c13347367412080cf4b579847b8",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q6.pdf",
+      "round": "selection",
+      "grading_status": "check_removed_edges_and_equivalent_network",
+      "grading_note": "Use the diagram’s adjacency and remove both specified edges. The A-to-E connection terminates at a floating leaf and carries no net incremental charge. The remaining graph can be reduced by symmetry or solved with a nodal capacitance system.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T6S.pdf",
+      "solution_sha256": "ba13e551a06aad97432efc2a359eb26c76cf425ab7addfd340a3bfc829c8bad5",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S6.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T7~7",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T7",
+      "number": 7,
+      "title": "두 레일 위의 고리",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T7_EN.pdf",
+      "problem_sha256": "b6894f3efdd1a9a509c582cfbfd27ce0054d5f1227d492c354d542be7fe4d9ed",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q7.pdf",
+      "round": "selection",
+      "grading_status": "state_steady_symmetric_kinetic_friction_model",
+      "grading_note": "The published solution uses steady motion, identical Coulomb friction and equal reactions within each rail pair. Concurrency of the four friction forces follows from this geometry. The near-tangency distance and useful force-balance correction are second order in alpha.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T7S.pdf",
+      "solution_sha256": "ef6872b5aafe693e856ba41301bc190853cbab7e3137d36c3cb7aeb3beb0899f",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S7.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T8~8",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T8",
+      "number": 8,
+      "title": "물속의 기체 거품",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T8_EN.pdf",
+      "problem_sha256": "951c261225eebaa75c614d45191ec1fc333e16a21805b8f12c772b8694d1f441",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q8.pdf",
+      "round": "selection",
+      "grading_status": "compare_reflected_and_refracted_rays_and_allow_fringe_penalty",
+      "grading_note": "The images provide a fringe count across a known angular aperture. The accepted models use optical paths or the apparent two-source separation. Organizer commentary reports a 0.9 score factor for a minor stripe-count error in a qualifying solution.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T8S.pdf",
+      "solution_sha256": "1a6d05e06cf4c675c949ed0553fd548fb1babaf2cd7341c364c62e00b541dc96",
+      "solution_pages": [
+        1,
+        15
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S8.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T9~9",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T9",
+      "number": 9,
+      "title": "고효율 발광 다이오드",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T9_EN.pdf",
+      "problem_sha256": "a8f60d11de9e5ca314f5a42dd161bf343f80ac36fbee60639e420038f060b6bb",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q9.pdf",
+      "round": "selection",
+      "grading_status": "enforce_entropy_balance_and_spectral_cutoff",
+      "grading_note": "The electrical power can be lower than the radiated power when the surrounding heat reservoir contributes. Establish the entropy bound for the truncated spectrum and identify the maximum-entropy radiation distribution at fixed emitted power.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T9S.pdf",
+      "solution_sha256": "551464a335c9f8ca2ac2a4c539c1072ef4a8d0bace512619b0b7398af28a5e1b",
+      "solution_pages": [
+        1,
+        13
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S9.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2013-T10~10",
+      "competition": "wopho",
+      "year": 2013,
+      "part": "T10",
+      "number": 10,
+      "title": "자기 부상",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T10_EN.pdf",
+      "problem_sha256": "e9ec5c33ba1cf80ccac26415e0cac66c6c9dabe39dfdd2375b57466149cb863a",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2013_Q10.pdf",
+      "round": "selection",
+      "grading_status": "separate_fixed_flux_from_variable_air_gap",
+      "grading_note": "Scale the gap field at fixed trapped flux and separate its leading energy from gap-independent contributions. Relate the new equilibrium gap to the loaded weight, then linearize the restoring force about that new equilibrium.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2013_T10S.pdf",
+      "solution_sha256": "1f2fd96b7239e542c2a704cfb4dcda589ad17e8bb8513c20b5e19288b8b7dea9",
+      "solution_pages": [
+        1,
+        8
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2013_S10.pdf",
+      "selection_rules": "https://physicscup.ee/archive/physics-cup-2013/"
+    },
+    {
+      "id": "wopho-2012-T1~1",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T1",
+      "number": 1,
+      "title": "정전기 풍선",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T1_EN.pdf",
+      "problem_sha256": "3ab57899b98a28c7ca8f64651a0a35257b8c14de8585fd7eac0b6afe1e6f73ad",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q1.pdf",
+      "round": "selection",
+      "grading_status": "distinguish_bulk_leakage_and_ideal_pump_limit",
+      "grading_note": "The foil sees the average of the fields across its surface. Uniform air conductivity makes the spherical capacitance and spreading resistance set the charge decay. The vacuum-pump and thermal-balloon estimates depend on the stipulated leakage and heat-flow models.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2012-T2~2",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T2",
+      "number": 2,
+      "title": "컨베이어 벨트 위의 짐을 단 고리",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T2_EN.pdf",
+      "problem_sha256": "1b41929caf41264496293438c8ac5c1b93dfc5d74376da07bd426d3cf55da487",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q2.pdf",
+      "round": "selection",
+      "grading_status": "apply_distinct_contact_regimes_and_numerical_extrema",
+      "grading_note": "Derive kinematics with independent translation and angle. Compare sliding and no-slip dynamics in the accelerating belt frame, and check the largest required friction ratio over the no-slip orbit. The original repeats the label 4.A.1 for two distinct subparts.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2012-T3~3",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T3",
+      "number": 3,
+      "title": "보어의 분자",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T3_EN.pdf",
+      "problem_sha256": "bcf2a7a30e599a92266de98d7b43e372a6ece71965e464630cf9249be4ad78ee",
+      "statement_pages": [
+        1,
+        5
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q3.pdf",
+      "round": "selection",
+      "grading_status": "separate_coulomb_force_geometry_from_morse_reduced_mass",
+      "grading_note": "Use the drawn shared orbit to enforce proton equilibrium and electron quantization. The Morse calculation remains accessible with the supplied fallback values and requires the reduced proton mass, photon energy difference and harmonic zero-point estimate.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2012-T4~4",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T4",
+      "number": 4,
+      "title": "젖은 다공성 고체의 열용량",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T4_EN.pdf",
+      "problem_sha256": "faa043414d35fa6133f8a16a832910da94bed3ddde164f6e989d95075d35c02b",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q4.pdf",
+      "round": "selection",
+      "grading_status": "state_mass_specific_heat_units_and_keep_evaporation_threshold",
+      "grading_note": "The printed cW value is a mass-specific water heat capacity in J/(kg K), despite the statement’s molar unit. Track internal energy in the fixed pore, include phase change while liquid remains, and switch to the all-vapour heat capacity above the threshold.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2012-T5~5",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T5",
+      "number": 5,
+      "title": "무지개",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T5_EN.pdf",
+      "problem_sha256": "610c1fbdd5ba072f2c46bd205b53acf662999c6c1401c81634d0c8d2bb949aa9",
+      "statement_pages": [
+        1,
+        4
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q5.pdf",
+      "round": "selection",
+      "grading_status": "sum_positive_ray_branch_contributions_and_note_missing_3d_key",
+      "grading_note": "Angular power density must use an absolute ray-angle Jacobian and sum contributions where two incident rays share an outgoing angle. The published worked solution stops at 3.C. Parts 3.C and 3.D use different limiting mechanisms, and day length alone does not fix the solar altitude curve.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T5S.pdf",
+      "solution_sha256": "8dde3b23eb935c0b4835debacee151bc05cb5e468d276d3ae0ad55b8ebd0600e",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S5.pdf"
+    },
+    {
+      "id": "wopho-2012-T6~6",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T6",
+      "number": 6,
+      "title": "쓰나미",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T6_EN.pdf",
+      "problem_sha256": "de247dfffb2c99f3cc93414b5c8963309ea91a67ac7c5362b8c43a7e92036290",
+      "statement_pages": [
+        1,
+        6
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q6.pdf",
+      "round": "selection",
+      "grading_status": "use_shallow_water_geometry_and_energy_flux",
+      "grading_note": "The diagrams define the initial displaced volume, an approximate oscillating tank model, and a depth profile. Integrate the changing propagation speed over the slope, use energy-flux conservation for shoaling, and distinguish the particle-trajectory sketch from surface phase motion.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2012-T7~7",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T7",
+      "number": 7,
+      "title": "떨어지는 공 자석",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T7_EN.pdf",
+      "problem_sha256": "61283870cd751c67d6fb191f4dc6b151ab70d4dca4f2b35dcc87db5c31df36d2",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q7.pdf",
+      "round": "selection",
+      "grading_status": "derive_linear_drag_in_thin_wall_quasistatic_limit",
+      "grading_note": "The sphere’s outside field is dipolar. In the long thin tube, sum Joule power over the rings to infer resistive drag. The stated time scale is the exponential relaxation constant, with exact terminal speed reached asymptotically.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T7S.pdf",
+      "solution_sha256": "cc1e269e0e4110259d8d6bb872a40e6a276355f155e8e7ad52d71dd96ee194c2",
+      "solution_pages": [
+        1,
+        2
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S7.pdf"
+    },
+    {
+      "id": "wopho-2012-T8~8",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T8",
+      "number": 8,
+      "title": "상대론적 상",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T8_EN.pdf",
+      "problem_sha256": "e777040544315205f0fca456db18bded2484726b03541b92200c112a1d5a7e47",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q8.pdf",
+      "round": "selection",
+      "grading_status": "use_event_times_and_mirror_rest_frame",
+      "grading_note": "Transform photon directions for reflection and use retarded emission positions for image sizes and clock readings. For the expanding star, light from different surface points reaches the observer at different times.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T8S.pdf",
+      "solution_sha256": "f9839504e0c4c7da48f7bd4467839e246c8257d52fc55c0f5a643a651e333b77",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S8.pdf"
+    },
+    {
+      "id": "wopho-2012-T9~9",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T9",
+      "number": 9,
+      "title": "관에 물 붓기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T9_EN.pdf",
+      "problem_sha256": "03a709d776aeaa238a5b31e69f19b6e1baf4a15732095b59fb7a4b14e73a1973",
+      "statement_pages": [
+        1,
+        5
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q9.pdf",
+      "round": "selection",
+      "grading_status": "use_large_spectrograms_and_distinguish_before_and_after_leakage",
+      "grading_note": "Read the odd resonance harmonics on the enlarged spectrograms on pages 4 and 5. Use their reciprocal frequency to infer air-column length and fit the early fill rate, the onset of slower rise, and the eventual outflow balance.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index",
+      "spectrogram_pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "wopho-2012-T10~10",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T10",
+      "number": 10,
+      "title": "조석",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T10_EN.pdf",
+      "problem_sha256": "4a6e871cd348aff01e0b54d6050b9a1d76f706602c4cac47a7eaae6d56dd288e",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q10.pdf",
+      "round": "selection",
+      "grading_status": "cancel_linear_gravitational_term_with_orbital_inertia",
+      "grading_note": "The first model fixes the bodies and retains a spurious leading term by design. The barycentric model cancels the linear angular term and leaves the quadrupolar tide. The requested tide height is half the level range.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T10S.pdf",
+      "solution_sha256": "0eb6e90baae08ac4f0307fd0ba0c1400784918d7aaab6cfbd0f6259772f423cd",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S10.pdf"
+    },
+    {
+      "id": "wopho-2012-T11~___1",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T11",
+      "number": 11,
+      "title": "자기 홀극",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T11_EN.pdf",
+      "problem_sha256": "4791ac3de984c001ca417bc2f8526aeb333185e62ea69946f48d612dc10fe81e",
+      "statement_pages": [
+        1,
+        4
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q11.pdf",
+      "round": "final",
+      "grading_status": "use_signed_flux_with_monopole_crossing_and_official_rubric",
+      "grading_note": "Use the stated magnetic charge convention. The moving source introduces both field sign and flux-branch choices. The official marking scheme accepts alternate relative-frame or flux derivations and records criterion-level deductions.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T11S.pdf",
+      "solution_sha256": "e73a9286f86af096bd1d7da6492edcc98524cfbbab7580bad9b9ff22b1ac45a2",
+      "solution_pages": [
+        1,
+        17
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S11.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.8,
+        1.1,
+        1.6,
+        0.5,
+        1.7,
+        0.4,
+        1,
+        1.3,
+        1.1,
+        0.5
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T11_EN.pdf",
+      "rubric_pages": [
+        14,
+        17
+      ],
+      "rubric_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T11S.pdf",
+      "rubric_sha256": "e73a9286f86af096bd1d7da6492edcc98524cfbbab7580bad9b9ff22b1ac45a2"
+    },
+    {
+      "id": "wopho-2012-T12~___2",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T12",
+      "number": 12,
+      "title": "석유와 가스 생산의 물리",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T12_EN.pdf",
+      "problem_sha256": "21560b6f7aefc7501ade317f6ba5744558f6ac5d6fa6ce04bcdab047ed3dfd65",
+      "statement_pages": [
+        1,
+        6
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q12.pdf",
+      "round": "final",
+      "grading_status": "separate_series_permeability_radial_flow_and_storage",
+      "grading_note": "Darcy transport, Poiseuille flow, compressible storage and the matrix-block shape factor require different boundary conditions. Preserve the pressure and flow-rate sign conventions shown in the diagrams and keep the subpart marks from the statement.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T12S.pdf",
+      "solution_sha256": "77ab888c6fe7246e47f54b7cd68aeb590fd1eccf897a2d87691cb84d4cbb4670",
+      "solution_pages": [
+        1,
+        4
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S12.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.3,
+        0.6,
+        0.3,
+        0.1,
+        0.8,
+        0.4,
+        0.4,
+        1,
+        0.4,
+        1.2,
+        1,
+        0.5,
+        0.3,
+        2.2,
+        0.5
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T12_EN.pdf"
+    },
+    {
+      "id": "wopho-2012-T13~___3",
+      "competition": "wopho",
+      "year": 2012,
+      "part": "T13",
+      "number": 13,
+      "title": "토네이도",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T13_EN.pdf",
+      "problem_sha256": "3fece89d0fa4a8fc3e2a0b54c72a4a243dc00f8db74e7464618b88b1d4a143d3",
+      "statement_pages": [
+        1,
+        4
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2012_Q13.pdf",
+      "round": "final",
+      "grading_status": "match_vortex_profiles_and_keep_roof_model_idealized",
+      "grading_note": "The two radial regions have different angular velocity profiles but continuous matched pressure. Combine hydrostatics, radial balance and the stipulated condensation threshold. The roof result refers to the simplified boundary conditions of the exam.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T13S.pdf",
+      "solution_sha256": "9d567a91d93cd7ffcf3a9a56cf7c09b49dd6d29263ae21c79d54eb2aa9c435bc",
+      "solution_pages": [
+        1,
+        7
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2012_S13.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.8,
+        1,
+        0.2,
+        0.4,
+        0.5,
+        0.5,
+        2,
+        0.5,
+        1.1,
+        1.2,
+        0.5,
+        0.3,
+        0.8,
+        0.2
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2012_T13_EN.pdf"
+    },
+    {
+      "id": "wopho-2011-T1~1",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T1",
+      "number": 1,
+      "title": "두 고체 사이의 충돌 모형",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T1_EN.pdf",
+      "problem_sha256": "eece3ca33e1cfe24a264368f0cd20a38d0f0c6ad9e9dfaf7ef018b7341ad37f6",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q1.pdf",
+      "round": "selection",
+      "grading_status": "match_wave_impedance_and_stop_contact_at_zero_force",
+      "grading_note": "The space-time diagram partitions the two finite springs into branches before and after the reflected fronts arrive. Use continuity of displacement and axial force while in contact, and zero axial stress at a free end. Translational energy after separation excludes the remaining internal modes.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T2~1",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T2",
+      "number": 2,
+      "title": "용수철과 질량",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T2_EN.pdf",
+      "problem_sha256": "c6336a0e5fa689de195d18b5cd6aca6ab45456f45fb6d7b3de220bae81ac83b3",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q2.pdf",
+      "round": "selection",
+      "grading_status": "use_spring_wave_impedance_and_delayed_reflection",
+      "grading_note": "An outgoing disturbance produces an impedance load on the first mass. At the remote mass add the incident and reflected waves, and end the contact when the compressive force vanishes. The delayed-reflection bound makes the driving history independent of the motion at the remote end.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T3~1",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T3",
+      "number": 3,
+      "title": "미끄러지는 토막",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T3_EN.pdf",
+      "problem_sha256": "7e0c76c2e3a47b3052efe015715530c7c73751c6490e8a56980c25e0d2b2bfa0",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q3.pdf",
+      "round": "selection",
+      "grading_status": "test_positive_contact_and_compatibility_of_final_state",
+      "grading_note": "The front lower edge in the diagram can slide while the block is rotating. Check rear lift-off by force and torque balance, follow the coupled sliding and rotation while the front reaction is admissible, and test the supplied final state and both numerical constraints together.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T4~T4",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T4",
+      "number": 4,
+      "title": "유전체 평판 도파관",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T4_EN.pdf",
+      "problem_sha256": "3aa4cc2ea4d3abd3e06c5ada895678e5cd75d18790de74928c89ee2bccfae95c",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q4.pdf",
+      "round": "selection",
+      "grading_status": "exclude_cutoff_only_states_and_verify_phase_derivative",
+      "grading_note": "The diagram places the high-index slab between identical lower-index regions. Match tangential fields and exponentially decaying exterior solutions. Count only confined modes, handle the threshold separately, and retain the reflection-phase derivative for group velocity.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T5~T5",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T5",
+      "number": 5,
+      "title": "액체 공기",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T5_EN.pdf",
+      "problem_sha256": "5096f795b14662b76c2f095f79f6c80a0fb0acc511485f78f516796b4746f745",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q5.pdf",
+      "round": "selection",
+      "grading_status": "state_ideal_partial_pressure_and_condensation_approximations",
+      "grading_note": "Estimate the oxygen saturation pressure at the fixed temperature from the phase-change data. In a simple mixture model track the partial pressure of each gas and successive condensation regimes. A more detailed nonideal mixture would require vapour–liquid equilibrium data.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T6~T6",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T6",
+      "number": 6,
+      "title": "라그랑주점의 안정성",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T6_EN.pdf",
+      "problem_sha256": "5f53a99fc2f84cde5a493c3d8911f03874fcffd70f21b0a13299edf2e2e0cb09",
+      "statement_pages": [
+        1,
+        4
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q6.pdf",
+      "round": "selection",
+      "grading_status": "keep_coriolis_coupling_in_the_stability_matrix",
+      "grading_note": "The rendered figure and statement put the primary bodies on the x axis and the rotation along z. Solve separate collinear branches and the triangular geometry, then use the coupled linear equations including velocity derivatives to identify stable and unstable eigenvalues.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T7~T7",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T7",
+      "number": 7,
+      "title": "나선 줄",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T7_EN.pdf",
+      "problem_sha256": "23ccc1e90ac1d64e8fbaee2e97e602a18642ad8e82269676e296fee1da4f8428",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q7.pdf",
+      "round": "selection",
+      "grading_status": "develop_helix_and_distinguish_static_and_impulsive_loads",
+      "grading_note": "The unfolded cylinder fixes the rope length and axial projection. Differentiate stored energy about the preloaded equilibrium. Slow loading and suddenly applied constant loading reach the breaking extension through different energy and force balances.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T8~T8",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T8",
+      "number": 8,
+      "title": "자기 쌍극자 진동",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T8_EN.pdf",
+      "problem_sha256": "6cb5b08732fe2b2ee954fe9387278a00904f080bfe9f5c25b28dcc062ac0c538",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q8.pdf",
+      "round": "selection",
+      "grading_status": "use_signed_normal_mode_amplitudes_in_the_drawn_plane",
+      "grading_note": "In the drawn xy plane both angles are measured from x. Derive forces and torques from the same dipole interaction energy. The linearized equations couple orbital angle to rotation of the mobile dipole; a signed amplitude ratio represents the out-of-phase mode.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T9~T9",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T9",
+      "number": 9,
+      "title": "원통 충돌",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T9_EN.pdf",
+      "problem_sha256": "452f1e3d7a9fb43e78d1d93842433d1531e7fe1fab748ad605c9c75d2890be70",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q9.pdf",
+      "round": "selection",
+      "grading_status": "use_relative_chord_dynamics_and_contact_impulse",
+      "grading_note": "Use centre-of-mass and relative velocities so the frictionless billiard reflections depend on the contact normal and chord geometry. Only the last part adds a tangential impulse and spin under its no-slide impact assumption.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T10~1",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T10",
+      "number": 10,
+      "title": "대전된 원판",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T10_EN.pdf",
+      "problem_sha256": "c781401cf2a8b60e8673f6f27ea6e8577e672889e955b0ff1a410c54374ab7f5",
+      "statement_pages": [
+        1,
+        1
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q10.pdf",
+      "round": "selection",
+      "grading_status": "distinguish_finite_disk_distribution_and_close_plate_approximation",
+      "grading_note": "The isolated disk’s surface charge is nonuniform, while the close opposed plates admit a leading uniform-field approximation. The three-disk problem requires charge constraints on the floating middle conductor and separate covered and exposed regions.",
+      "solution_status": "official_solution_not_in_registered_archive_or_public_index"
+    },
+    {
+      "id": "wopho-2011-T11~___1",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T11",
+      "number": 11,
+      "title": "구르는 막대의 운동",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T11_EN.pdf",
+      "problem_sha256": "9cb910c3a24e8f3eb59f383a79db4db5633546a4632b302251664f8f03d818ab",
+      "statement_pages": [
+        1,
+        2
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q11.pdf",
+      "round": "final",
+      "grading_status": "use_rolling_constraint_and_check_each_caster",
+      "grading_note": "The axle geometry constrains centre velocity perpendicular to the rod. Friction along the rod enforces that constraint and gives no torque about its centre in the stated limit. On slopes use the moving rod axes and check the largest required static friction.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T11S.pdf",
+      "solution_sha256": "e024e4a371fe39723306589a211029169a8f63fecd8247ba125b241d5551d2a8",
+      "solution_pages": [
+        1,
+        3
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2011_S11.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.8,
+        0.8,
+        0.6,
+        1.9,
+        0.5,
+        0.8,
+        0.8,
+        1.2,
+        1.6,
+        1
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T11_EN.pdf"
+    },
+    {
+      "id": "wopho-2011-T12~___2",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T12",
+      "number": 12,
+      "title": "자기 부상 열차는 왜 떠오르는가",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T12_EN.pdf",
+      "problem_sha256": "ab0335971b05ec06dee896ce2f5a93c0c0ec8a918b40aea37447df8eff07e3c5",
+      "statement_pages": [
+        1,
+        3
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q12.pdf",
+      "round": "final",
+      "grading_status": "keep_force_phase_and_finite_frame_count",
+      "grading_note": "Use the travelling field of the Halbach array to find flux and driven current. Current phase creates distinct average lift and drag. The array width, loop geometry and number of active frames all affect the finite-car optimization.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T12S.pdf",
+      "solution_sha256": "3646be63f47846c7fed8366ebee12a3d0342ad42b49ead3d8d88caec91aec787",
+      "solution_pages": [
+        1,
+        12
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2011_S12.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.3,
+        1.5,
+        0.4,
+        2,
+        3,
+        1.2,
+        1,
+        0.3,
+        0.3
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T12_EN.pdf"
+    },
+    {
+      "id": "wopho-2011-T13~___3",
+      "competition": "wopho",
+      "year": 2011,
+      "part": "T13",
+      "number": 13,
+      "title": "신기루",
+      "problem_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T13_EN.pdf",
+      "problem_sha256": "4db563d4c005f17bc2aa6f39fee832f3259de0a72b998ab4423edd3793de832e",
+      "statement_pages": [
+        1,
+        5
+      ],
+      "issuer_statement": "https://olimpicos.net/files/wopho/WoPhO_2011_Q13.pdf",
+      "round": "final",
+      "grading_status": "preserve_snell_analogy_and_turning_ray_branches",
+      "grading_note": "The optical trajectory shares a path with a mechanical particle after the appropriate reparameterization. Match across the refractive-index layer in the flat case, and use the curved-shell geometry and a turning-ray condition in the superior mirage.",
+      "official_solution": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T13S.pdf",
+      "solution_sha256": "6766d44d3f924f059918eb0d18d19d69875f67306bff00422a78d75301c571ac",
+      "solution_pages": [
+        1,
+        18
+      ],
+      "publisher_solution": "https://olimpicos.net/files/wopho/WoPhO_2011_S13.pdf",
+      "maximum_points": 10.0,
+      "official_section_maximum_points": [
+        0.2,
+        0.2,
+        0.4,
+        0.6,
+        0.6,
+        1.9,
+        0.7,
+        0.7,
+        0.3,
+        1.4,
+        0.8,
+        1.4,
+        0.3,
+        0.5
+      ],
+      "maximum_points_source": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T13_EN.pdf",
+      "rubric_pages": [
+        8,
+        18
+      ],
+      "rubric_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-wopho/WoPhO_2011_T13S.pdf",
+      "rubric_sha256": "6766d44d3f924f059918eb0d18d19d69875f67306bff00422a78d75301c571ac"
+    }
+  ]
+}

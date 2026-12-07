@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "ap-physics-c-mechanics-2023-frq-set-2-q1",
+      "competition": "ap-physics-c",
+      "source_id": "src_e84687958c5a5d7f27961ee3cab1da1afb25beb16a9343827e369a24468c283f",
+      "scope": "mechanics",
+      "year": 2023,
+      "paper_part": "frq-set-2",
+      "number": 1,
+      "part": "Q1",
+      "form_set": 2,
+      "locator": "frq-set-2/Q1",
+      "title": "Foam-mediated cart collision, velocity graphs and force maxima",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-2.pdf",
+      "page_range": [
+        5,
+        8
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-2.pdf",
+      "official_solution_page_range": [
+        2,
+        7
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        5,
+        7,
+        3
+      ],
+      "grading_note": "Derive the second velocity from momentum and use area under the first velocity for displacement. Differentiate the supplied cubic and maximize the force magnitude. Equal impulse in the shorter collision implies a larger average force.",
+      "grading_status": "keep_impulse_displacement_and_force_graph_relationships_distinct",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2023-frq-set-2.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics-2023-frq-set-2-q2",
+      "competition": "ap-physics-c",
+      "source_id": "src_e84687958c5a5d7f27961ee3cab1da1afb25beb16a9343827e369a24468c283f",
+      "scope": "mechanics",
+      "year": 2023,
+      "paper_part": "frq-set-2",
+      "number": 2,
+      "part": "Q2",
+      "form_set": 2,
+      "locator": "frq-set-2/Q2",
+      "title": "Parallel-spring period, line fit and orientation comparison",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-2.pdf",
+      "page_range": [
+        9,
+        12
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-2.pdf",
+      "official_solution_page_range": [
+        8,
+        12
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        2,
+        2,
+        6,
+        5
+      ],
+      "grading_note": "Add the spring constants, then fit period squared against inverse spring count. In the ideal model gravity shifts equilibrium without changing frequency. A fixed release displacement makes maximum speed depend on total stiffness.",
+      "grading_status": "use_parallel_stiffness_and_compare_about_equilibrium",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2023-frq-set-2.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    },
+    {
+      "id": "ap-physics-c-mechanics-2023-frq-set-2-q3",
+      "competition": "ap-physics-c",
+      "source_id": "src_e84687958c5a5d7f27961ee3cab1da1afb25beb16a9343827e369a24468c283f",
+      "scope": "mechanics",
+      "year": 2023,
+      "paper_part": "frq-set-2",
+      "number": 3,
+      "part": "Q3",
+      "form_set": 2,
+      "locator": "frq-set-2/Q3",
+      "title": "Wind turbine inertia and exponential angular deceleration",
+      "answer_type": "written",
+      "language": "EN",
+      "source_status": "ap_public_frq_text_and_rubric",
+      "source_url": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-physics-c-mechanics-set-2.pdf",
+      "page_range": [
+        13,
+        15
+      ],
+      "official_solution": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-physics-c-mech-set-2.pdf",
+      "official_solution_page_range": [
+        13,
+        17
+      ],
+      "rubric_question_type": null,
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        3,
+        1,
+        9,
+        2
+      ],
+      "grading_note": "Apply the parallel-axis theorem to each blade and sum all three. Differentiate or integrate the given angular speed for the torque and angle. The energy loss at rest uses the infinite-time limit of the exponential.",
+      "grading_status": "retain_three_blade_count_and_limiting_stop",
+      "figure_review_status": "question_and_marking_text_read_original_figures_not_rendered",
+      "acquisition": "link-only",
+      "result": "ap-physics-c-mechanics-2023-frq-set-2.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "fig_unseen"
+      ]
+    }
+  ]
+}

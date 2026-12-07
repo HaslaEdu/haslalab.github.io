@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_cfcca7fdc93f45c53da054c3b7142b201b01c8aaa53ec207a399c25ddc77099b",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T1",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T1",
+      "paper_part": "T",
+      "title": "Constrained collision impulse and closest approach to a center of mass",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        5,
+        7
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "use_taut_string_impulses_during_collision",
+      "grading_note": "The constraints act during the elastic impact and are removed immediately afterward. The key checks that another collision does not occur before the computed closest approach.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_e1ed0385813b9654cfb749f3ef7a406d88c995f2e1347a3cee661c6a33f9bb57",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T2",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T2",
+      "paper_part": "T",
+      "title": "Same-period solar probe orbit and launch energy in two frames",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        1,
+        1
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        7,
+        9
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "accept_both_heliocentric_orientation_speeds",
+      "grading_note": "The official solution accepts both orbital motion directions, which give different Earth-relative launch speeds. Its numerical calculation uses the usual one-year orbital period.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_e096403d18d8f7821807fb2a66d74d878f9a914728e14670b646792b41cdf620",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T3",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T3",
+      "paper_part": "T",
+      "title": "Heating a gas against two series springs and a vertical piston",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        1,
+        2
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "include_piston_gravity_and_initial_spring_compression",
+      "grading_note": "Use the effective series stiffness in the two equilibrium pressures. The internal-energy rise comes from the endpoint pressure-volume products and differs from the work on the springs and piston.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_13a70fe8b2aefe3b20d12a1ab24dcb5b5a98ae5695398894f8a54944e5fa5630",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T4",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T4",
+      "paper_part": "T",
+      "title": "Dielectric breakdown and capacitive voltage grading in an insulator string",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        2,
+        3
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        10,
+        12
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "identify_the_most_stressed_insulator",
+      "grading_note": "Peak field sets breakdown. The capacitive ladder yields unequal rms voltage drops, and the largest element drop sets the permitted supply voltage.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_1ea12cd303029ba4ebc0ea8afbb339fcbb9fdedd948ebf22aeeb4d481d9a5a71",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T5",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T5",
+      "paper_part": "T",
+      "title": "Electrostatic equilibrium branches, oscillations and an energy barrier",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        3,
+        3
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        12,
+        15
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "check_stationary_inflection_endpoint",
+      "grading_note": "The maximum vertical electric force gives a threshold with zero linear restoring coefficient. It is not a stable harmonic equilibrium, and the release-to-bottom condition must include the full potential barrier.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_a319232ad162db74b30dd194088d52f3b09bb4f7b99a5448406c9687aafd1802",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T6",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T6",
+      "paper_part": "T",
+      "title": "Moving paraxial image of a spherical retroreflector",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        4,
+        4
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        15,
+        16
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "grading_status": "retain_signed_conjugates_and_image_at_infinity",
+      "grading_note": "Treat the two refractions and one reflection in order with appropriate signed object and image distances. Differentiate away from the conjugate pole before identifying the index for constant image speed.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_36314618789ada7d1710fc86514f4dbaab0f81044db56ab891dbc598ff387eaf",
+      "source_id": "src_dc4feeb48c3aaf300fae7a1febaeffe9a8b7839b65c63ff4c87bc8b876270724",
+      "locator": "theory/T7",
+      "competition": "cpho",
+      "year": 2007,
+      "part": "T7",
+      "paper_part": "T",
+      "title": "Angular Doppler selection and single-photon sodium recoil",
+      "language": "ZH",
+      "answer_type": "written",
+      "filename": "CPhO_2007_T_ZH.pdf",
+      "origin": "releases/download/pdf-cpho/CPhO_2007_T_ZH.pdf",
+      "pages": 20,
+      "sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "page_range": [
+        4,
+        4
+      ],
+      "official_solution": "releases/download/pdf-cpho/CPhO_2007_TS.pdf",
+      "official_solution_sha256": "2e30b56ab9274363686cbf5bc1ef7532dcf579e0703de2c01098b003ab70cdd9",
+      "official_solution_page_range": [
+        17,
+        19
+      ],
+      "official_solution_review": "Original Chinese paper, diagrams and organizer marking scheme compared.",
+      "alternative_grading_reference_page": 19,
+      "grading_status": "use_projected_velocity_then_full_vector_recoil",
+      "grading_note": "Resonance depends on the axial velocity component. The requested magnitude is the difference of the velocity vectors, which follows from photon momentum even when the atomic trajectory is oblique.",
+      "paper_contains_answers": true,
+      "subpart_marks_status": "no_points_printed_in_archived_paper_or_worked_reference",
+      "result": "cpho-2007-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

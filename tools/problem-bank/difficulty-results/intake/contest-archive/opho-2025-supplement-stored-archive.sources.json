@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_960021a403b719fefc159a51d3a8b88bf8047f933def04319e8fd4680a017b44",
+      "source_id": "src_579eb43a0be78c8f7cfea3d8f186436c01e743d530ab868d0c77097cdd9ae81f",
+      "locator": "theory/Ti4",
+      "competition": "opho",
+      "year": 2025,
+      "part": "T2i",
+      "paper_part": "T2i",
+      "title": "Paradoxes",
+      "filename": "OPhO_2025_T2i_EN.pdf",
+      "origin": "releases/download/pdf-opho/OPhO_2025_T2i_EN.pdf",
+      "sha256": "5f6b793d2b7bfcb995b1b56ec1ff210974bbc06c445cb220170fcace0ba318d0",
+      "pages": 5,
+      "page_range": [
+        4,
+        5
+      ],
+      "language": "EN",
+      "organizer_clarification": "https://docs.google.com/document/d/1acJ_hUNaJzggG--tlP7cy0nZVKQawNep4BD6aMKMszM/edit",
+      "problem_number": 4,
+      "catalogue_number": "Ti4",
+      "maximum_points": 5,
+      "official_section_maximum_points": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "grading_eligible": false,
+      "grading_status": "statement_subpart_maxima_with_organizer_correction_and_independent_solution",
+      "grading_note": "The organizer removes the factor of thickness from surface charge density. Each of ten independent explanations is worth half a point. Several scenarios require an explicit observation model or geometry. The HaslaLab solution identifies the assumptions and gives worked examples.",
+      "supplemental_solution": "pdfx/opho/OPhO_2025_Invitational_PartII_Q4_HaslaLab_Solution_KO.pdf",
+      "supplemental_solution_sha256": "8c110a2e85f6a05fb08b216565a4c98de3998996db2ea9a640c7d1f840217aab",
+      "supplemental_solution_status": "independent_haslalab_explanation",
+      "official_solution_status": "unpublished",
+      "result": "opho-2025-supplement-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_3eca7f31c0e019d200d86fe4b8c98373eff167c008612ff99968035b9811c253",
+      "source_id": "src_bba2a199f5e34cec49ef4e8072e26b45ceaab520e01461cfa3916de043a2678e",
+      "locator": "experiment/E",
+      "competition": "opho",
+      "year": 2025,
+      "part": "E",
+      "paper_part": "E",
+      "title": "Ball Knowledge",
+      "filename": "OPhO_2025_E.pdf",
+      "origin": "releases/download/pdf-opho/OPhO_2025_E.pdf",
+      "sha256": "74e6aecf02b87d29893797a402bcec4a6e467253d4915c35cb03667d8dff468f",
+      "pages": 3,
+      "page_range": [
+        2,
+        3
+      ],
+      "language": "EN",
+      "organizer_clarification": "https://docs.google.com/document/d/1acJ_hUNaJzggG--tlP7cy0nZVKQawNep4BD6aMKMszM/edit",
+      "problem_number": 1,
+      "catalogue_number": "E",
+      "maximum_points": 15,
+      "official_section_maximum_points": [
+        2,
+        2.6,
+        2.6,
+        0.8,
+        3,
+        4
+      ],
+      "grading_eligible": false,
+      "grading_status": "official_subpart_maxima_and_independent_simulated_example",
+      "grading_note": "The organizer defines the velocity relative to the air, with horizontal wind and a planar trajectory. Recover six parameters and uncertainties from recorded tracks over several conditions. The archived worked solution uses HaslaLab simulation data and independently chosen hidden values.",
+      "supplemental_solution": "releases/download/pdf-opho/OPhO_2025_S_E.pdf",
+      "supplemental_solution_sha256": "cba5e313a294267338320b5335dea425bbc81a3f9afc1968d449b6ba282bd937",
+      "supplemental_solution_status": "independent_haslalab_simulator_model_solution",
+      "official_solution_status": "unpublished",
+      "simulator": "sim/opho2025_E_web.html",
+      "full_score_depends_on_equipment_or_data": true,
+      "result": "opho-2025-supplement-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    }
+  ]
+}

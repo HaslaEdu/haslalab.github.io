@@ -1,0 +1,96 @@
+{
+  "paper_pdf": "https://github.com/HaslaEdu/haslalab.github.io/releases/download/pdf-ioaajr/IOAAJr_2023_O1i_EN.pdf",
+  "paper_sha256": "8a6f4418ec2f74b98d02e94ff6d2e536c5c6c9b660cac9f176380ae2310e61de",
+  "star_catalogue": "https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v40.csv.gz",
+  "star_catalogue_sha256": "8e3ff9e67445e558a759b117910850cff1b1d4d492f45f715c2ee2db3d869bac",
+  "saturn_orbit_element_reference": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+  "alignment_coordinate_system": "Render the PDF image rectangle at two pixels per PDF point and rotate 90 degrees counterclockwise. Pixel coordinates use the rotated top left.",
+  "method": "Find 60 major stellar peaks per chart, fit a stereographic transform with crop offset and anisotropic scaling, and compare J2000 star directions with the HYG catalogue. Use 0.2292 degrees for counting matches.",
+  "charts": [
+    {
+      "page": 4,
+      "pdf_image_rectangle_points": [
+        104.92996,
+        136.72797,
+        491.12997,
+        712.198
+      ],
+      "pixel_height_width": [
+        774,
+        1152
+      ],
+      "peaks_compared": 60,
+      "catalogue_matches": 60,
+      "matched_median_residual_deg": 0.04171258809313344,
+      "fitted_camera_to_j2000_rotation_vector": [
+        -1.5942902589393075,
+        1.8182085416684883,
+        0.8576951956782977
+      ],
+      "fitted_projection_radians_per_pixel": 0.002311025984373854,
+      "fitted_origin_shift_pixels": [
+        87.19685426713912,
+        11.735280775480726
+      ],
+      "fitted_y_scale_relative_to_x": 0.9314416385908303,
+      "missing_star": "Rigel",
+      "missing_star_hip": 24436,
+      "missing_star_projected_pixel": [
+        417,
+        336
+      ],
+      "expected_bright_star_comparison": "Rigel is the only missing object among the catalogue stars brighter than 1.6 mag in the fitted region outside the title label. The matched bright-star peaks have contrast above 200/255 and the Rigel position has contrast 5/255."
+    },
+    {
+      "page": 5,
+      "pdf_image_rectangle_points": [
+        120.06406,
+        136.36896,
+        523.46405,
+        716.65698
+      ],
+      "pixel_height_width": [
+        807,
+        1162
+      ],
+      "peaks_compared": 60,
+      "catalogue_matches": 58,
+      "matched_median_residual_deg": 0.035119305016125285,
+      "fitted_camera_to_j2000_rotation_vector": [
+        1.0498125704368249,
+        -0.09173476649735503,
+        1.8403178598003562
+      ],
+      "fitted_projection_radians_per_pixel": 0.002335709306201112,
+      "fitted_origin_shift_pixels": [
+        0.201789999499007,
+        6.465288932917833
+      ],
+      "fitted_y_scale_relative_to_x": 0.8981636662438502,
+      "supernova_candidate": {
+        "pixel": [
+          718,
+          251
+        ],
+        "right_ascension_degrees": 356.085,
+        "declination_degrees": 40.913,
+        "ecliptic_latitude_degrees": 38.418
+      },
+      "second_unmatched_peak": {
+        "pixel": [
+          272,
+          91
+        ],
+        "right_ascension_degrees": 334.2862,
+        "declination_degrees": -12.5709,
+        "ecliptic_latitude_degrees": -1.7902,
+        "identification": "Saturn",
+        "geocentric_saturn_j2000_2023_09_24_degrees": [
+          334.28708,
+          -12.57148
+        ]
+      },
+      "source_marking_key_status": "not_available_used_independent_astrometric_check"
+    }
+  ]
+}

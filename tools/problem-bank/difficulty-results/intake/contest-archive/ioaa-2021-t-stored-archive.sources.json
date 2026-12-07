@@ -1,0 +1,1035 @@
+{
+  "version": 1,
+  "repository": "https://github.com/HaslaEdu/haslalab.github.io",
+  "questions": [
+    {
+      "id": "q_fa20046741c9fc0b3a56a5b749959f8f0e20ad2272a8799d9f8437152dbc6f23",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/1",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 1,
+      "problem_code": "T01",
+      "title": "LIGO",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_waves",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        1,
+        1
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 5,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5
+      ],
+      "official_section_scores": {
+        "1": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        1,
+        1
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        1,
+        1
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Convert the total mass deficit directly to gravitational-wave energy and use the same energy units for the supernova comparison.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": []
+    },
+    {
+      "id": "q_bf28031f28d11d746765a503f51cf263f22c05f30053b4823a4bb65c52a3692b",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/2",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 2,
+      "problem_code": "T02",
+      "title": "Temperature of the Earth",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_thermodynamics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        2,
+        2
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        4,
+        2,
+        4
+      ],
+      "official_section_scores": {
+        "1": 4,
+        "2": 2,
+        "3": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        2,
+        2
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        2,
+        2
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Calculate geometrical dilution over the dayside cross-section and emission from the whole surface. The final estimate uses the question’s one-step atmospheric retention model.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_ab79753f3220a6b5a5f934255e71d69ac6443483a8b11df891c06b6658a11428",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/3",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 3,
+      "problem_code": "T03",
+      "title": "Mars",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        3,
+        3
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        4,
+        3
+      ],
+      "official_section_scores": {
+        "1": 3,
+        "2": 4,
+        "3": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        3,
+        3
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        3,
+        3
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "The initial trajectory has zero specific mechanical energy. The subsequent tangent ellipse uses both the braking radius and the opposite surface radius as apsides.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_db0a3550f689cfadc0f0fd1aa8b037f7f24874f25997b2a90de22a8b6db10608",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/4",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 4,
+      "problem_code": "T04",
+      "title": "ALMA - Calculating photons",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_optics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        4,
+        4
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        4,
+        5
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        4,
+        5
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The worked steps for 4.4 mention two angular conventions, but the final tolerance table supplies only the single-slit numerical result. Use the explicit slit requirement from the problem.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "4"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "1",
+          "kind": "numeric_tolerance",
+          "absolute_tolerance": 10,
+          "unit": "photons per second",
+          "pdf_page": 5
+        },
+        {
+          "section": "2",
+          "kind": "numeric_tolerance",
+          "absolute_tolerance": 10,
+          "unit": "photons per second",
+          "pdf_page": 5
+        },
+        {
+          "section": "3",
+          "kind": "full_credit_range",
+          "lower": 83,
+          "upper": 85,
+          "unit": "arcsec",
+          "pdf_page": 5
+        },
+        {
+          "section": "4",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The worked detail lists both baseline conventions, while the tolerance table specifies 0.05 arcsec. The problem explicitly specifies the single-slit convention.",
+          "pdf_page": 5
+        },
+        {
+          "section": "5",
+          "kind": "full_credit_range",
+          "lower": 289,
+          "upper": 291,
+          "unit": "jansky",
+          "pdf_page": 5
+        }
+      ],
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_ac613cdec752a236cfe0dcebd9915195b7a61a7ae6f191b1b5cdcde90779b1e1",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/5",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 5,
+      "problem_code": "T05",
+      "title": "Under pressure",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "solar_astrophysics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        5,
+        5
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 10,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        7,
+        3
+      ],
+      "official_section_scores": {
+        "1": 7,
+        "2": 3
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        6,
+        6
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        6,
+        6
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Balance the gas and magnetic pressures at each height. A common gas scale height makes the magnetic pressure exponential and the field strength decay with twice that scale.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_222154cc032e909a995b0d917dbadc9d0fa86901bba141d7601742c07b9c8c8d",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/6",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 6,
+      "problem_code": "T06",
+      "title": "Macondo and Melquiades",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_photometry",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        6,
+        7
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 12,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "official_section_scores": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        7,
+        8
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        7,
+        8
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Separate the systemic velocity from the reflex semiamplitude in the printed spectrum plot. The written orbital-period formula in 6.5 is inverted, although the numerical period follows circumference divided by speed.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "5"
+      ],
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_39bcb8880c34cb84b1b67e81516d717d3396342897daeffffd0670fb94d06fc1",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/7",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 7,
+      "problem_code": "T07",
+      "title": "Menkalinan (β Aurigae)",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "stellar_astrophysics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        8,
+        9
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 13,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        4,
+        2,
+        2
+      ],
+      "official_section_scores": {
+        "1": 5,
+        "2": 4,
+        "3": 2,
+        "4": 2
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        9,
+        10
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        9,
+        10
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The spectrum is plotted in angstroms. Section 7.2 names the component’s semimajor axis, while the published mass effectively uses it as the full relative semimajor axis. The latter interpretation changes the mass by almost a factor of eight.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "2",
+        "3",
+        "4"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "2",
+          "kind": "prompt_rubric_conflict",
+          "condition": "Use the relative semimajor axis derived from the stated component axis and mass ratio. The worked numerical mass instead uses approximately the component axis itself.",
+          "pdf_page": 10
+        }
+      ],
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_f116d77ea3325471bea134dec9b6cffebd81bcf255de0bc02dc01511021817c6",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/8",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 8,
+      "problem_code": "T08",
+      "title": "IOAA Logo",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "positional_astronomy",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        10,
+        12
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        3,
+        6,
+        6
+      ],
+      "official_section_scores": {
+        "1": 3,
+        "2": 6,
+        "3": 6
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        11,
+        11
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        11,
+        11
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Use the surveyed latitude, longitude and elevation differences for the city sightlines. The lunar coordinates separately require an ecliptic-to-equatorial rotation with the correct quadrant.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_4d78fcddd361b5d08cb1c1533f0979d34284c677ec5d3b4d2ef557cd49955814",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/9",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 9,
+      "problem_code": "T09",
+      "title": "Pluto Satellites",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        13,
+        13
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        15
+      ],
+      "official_section_scores": {
+        "1": 15
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        12,
+        13
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        12,
+        13
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "The official solution uses effective surface gravity in the corotating frame. The stem refers to gravitational acceleration alone, which can also be read as excluding the inertial term.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "1"
+      ],
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_33bcfac9580cb798e6f83045738a62e17d7989a5f2919d8d25ce3c61e597fc26",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/10",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 10,
+      "problem_code": "T10",
+      "title": "Terrestrial Transit",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        14,
+        14
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        5,
+        10
+      ],
+      "official_section_scores": {
+        "1": 5,
+        "2": 10
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        14,
+        15
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        14,
+        15
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Under the point-planet distant-observer convention the full stellar-disk chord gives the maximal duration for fixed orbit and minimal period for fixed observed duration.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_3a870119415172527e94a4c68548ef19684ecfd560f9898281032bcc0918b7fa",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/11",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 11,
+      "problem_code": "T11",
+      "title": null,
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "unspecified",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        15,
+        15
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        12,
+        3
+      ],
+      "official_section_scores": {
+        "1": 12,
+        "2": 3
+      },
+      "grading_status": "archival_reference_only",
+      "grading_note": "Archive location recorded. The record is excluded from difficulty-based selection and daily-practice scoring.",
+      "grading_eligible": false,
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_3237b58b8264b4c8ae84e80b86c59f3ff80ba5bb5cf55b1e06d1dfff9b2c1c97",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/12",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 12,
+      "problem_code": "T12",
+      "title": "Hodograph",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        16,
+        18
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        1,
+        4,
+        2,
+        4,
+        4
+      ],
+      "official_section_scores": {
+        "1": 1,
+        "2": 4,
+        "3": 2,
+        "4": 4,
+        "5": 4
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        19,
+        20
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        19,
+        20
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Use instantaneous speed changes in velocity space to derive the hodograph radius; the printed finite difference relation is only valid to first order. Use periapsis and apoapsis velocities to put the center in the correct position.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "2"
+      ],
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_40377bd1dae70f71ff112fc01ee7656eee4ff012606fa1ee8c3d611a39c22877",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/13",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 13,
+      "problem_code": "T13",
+      "title": "Lucy: The First Mission to the Trojan Asteroids",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "astronomical_detectors",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        19,
+        20
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 15,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        10,
+        5
+      ],
+      "official_section_scores": {
+        "1": 10,
+        "2": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        21,
+        21
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        21,
+        21
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "source_verified",
+      "grading_note": "Convert areal stopping power times the traversed silicon column into electron-hole pairs. The area and exposure yield the event count, with independent nonoverlapping affected pixels under the stated idealization.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part"
+      ]
+    },
+    {
+      "id": "q_84d359c10ff6ffa8c0f6fac8a5bab42602b336b5a77384b36339a07a4b8a6829",
+      "source_id": "src_f972b496e12cb15729c3d30d82e0c3aef1b62179b7174cdbc4ecb84a9146ff56",
+      "locator": "theory/14",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 14,
+      "problem_code": "T14",
+      "title": "Formation of the Venus-2",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "orbital_mechanics",
+      "filename": "IOAA_2021_T_EN.pdf",
+      "origin": "releases/download/pdf-ioaa/IOAA_2021_T_EN.pdf",
+      "sha256": "38ddecbf1f9e3a8b69e1fd92a25422f921894950fcb81d86aa60dd7ed9daffa8",
+      "pages": 22,
+      "page_range": [
+        21,
+        22
+      ],
+      "source_url": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Problems%202021%20IOAA.pdf",
+      "answer_format": "written_solution",
+      "maximum_points": 35,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        1,
+        1,
+        10,
+        5,
+        5,
+        3,
+        5,
+        5
+      ],
+      "official_section_scores": {
+        "1": 1,
+        "2": 1,
+        "3": 10,
+        "4": 5,
+        "5": 5,
+        "6": 3,
+        "7": 5,
+        "8": 5
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        22,
+        25
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        22,
+        25
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_note": "Follow the idealized inelastic comet collision through orbital energy and angular momentum. For the final deflection use the angle from the components; the worked numerical angle is the arctangent of the printed ratio.",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "8"
+      ],
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    },
+    {
+      "id": "q_66d86f3013c272ae4348c97f25cae7e126747f84a99039aff0932c8546de96c6",
+      "source_id": "src_81d72bde5999772fed796841f8d3226e006e67d3379b701b0b4f30d6a2125bde",
+      "locator": "theory/15",
+      "competition": "ioaa",
+      "year": 2021,
+      "part": "T",
+      "paper_part": "T",
+      "problem_number": 15,
+      "problem_code": "T15",
+      "title": "Cosmic String",
+      "language": "EN",
+      "discipline": "astronomy",
+      "topic": "gravitational_lensing",
+      "filename": "ioaa-problem-book-github.pdf",
+      "origin": "https://github.com/ioanazelko/ioaa-problem-book/releases/download/v1.1.0/ioaa-problem-book.pdf",
+      "sha256": "d59d7961a109a63d00636b9e88258f54bcdc7df5a523bdf02fc120a333128254",
+      "pages": 982,
+      "page_range": [
+        753,
+        756
+      ],
+      "source_url": "https://github.com/ioanazelko/ioaa-problem-book/releases/download/v1.1.0/ioaa-problem-book.pdf",
+      "source_status": "external_archived_problem_transcription",
+      "organizer_supplement_locator": "https://belastro.org/files/IOAA/IOAA2021/IOAA2021%20-%20Theory.pdf#page=128",
+      "organizer_supplement_pages": [
+        128,
+        133
+      ],
+      "answer_format": "written_solution",
+      "maximum_points": 55,
+      "paper_maximum_points": 250,
+      "paper_duration_minutes": 300,
+      "official_section_maximum_points": [
+        6.0,
+        1.0,
+        3.0,
+        4.0,
+        3.0,
+        4.0,
+        1.0,
+        2.0,
+        4.0,
+        2.0,
+        5.0,
+        3.0,
+        1.0,
+        6.0,
+        6.0,
+        4.0
+      ],
+      "official_section_scores": {
+        "A.1": 6.0,
+        "A.2": 1.0,
+        "A.3": 3.0,
+        "A.4": 4.0,
+        "A.5": 3.0,
+        "A.6": 4.0,
+        "A.7": 1.0,
+        "B.1": 2.0,
+        "B.2": 4.0,
+        "B.3": 2.0,
+        "B.4": 5.0,
+        "B.5": 3.0,
+        "B.6": 1.0,
+        "C.1": 6.0,
+        "C.2": 6.0,
+        "C.3": 4.0
+      },
+      "official_solution": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_solution_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_solution_page_range": [
+        26,
+        34
+      ],
+      "issuer_solution": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "official_marking_scheme": "releases/download/pdf-ioaa/IOAA_2021_TS.pdf",
+      "official_marking_scheme_sha256": "625c7de03eb9405f48b7dad7515de6e5e67acedcfe4893bac2d4d3fafa8fbbb8",
+      "official_marking_scheme_page_range": [
+        26,
+        34
+      ],
+      "issuer_marking_scheme": "https://cdn.ioaastrophysics.org/assets/IOAA%20problems/14th%20IOAA%202021/Theory%20Solutions%202021%20IOAA.pdf",
+      "marking_scheme_status": "issuer_stepwise_rubric_verified",
+      "grading_status": "needs_review",
+      "grading_eligible": false,
+      "manual_grading_sections": [
+        "A.5",
+        "A.6"
+      ],
+      "official_partial_credit_policies": [
+        {
+          "section": "A.5",
+          "kind": "prompt_rubric_conflict",
+          "condition": "The prompt’s exterior potential lacks a factor of two that is present in the official field and solution.",
+          "pdf_page": 28
+        },
+        {
+          "section": "B.4",
+          "kind": "numeric_tolerance",
+          "relative_tolerance": 0.05,
+          "condition": "Numerical prefactor of the weak-field condition.",
+          "pdf_page": 31
+        },
+        {
+          "section": "B.5",
+          "kind": "numeric_tolerance",
+          "relative_tolerance": 0.05,
+          "condition": "Each of the two phase-transition weak-field parameters.",
+          "pdf_page": 31
+        }
+      ],
+      "grading_note": "The site question PDF ends at T14. The public compilation and national archive carry the official T15 wording and lens diagrams. The supplied logarithmic potential omits the factor of two present in the official solution and the field derived in A.1.",
+      "result": "ioaa-2021-t-stored-archive.jsonl",
+      "state": "labelled",
+      "flags": [
+        "multi_part",
+        "unclear"
+      ]
+    }
+  ]
+}
