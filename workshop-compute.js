@@ -465,6 +465,54 @@
     }
     $('cpRun').onclick = () => run();
     $('cpStop').onclick = () => running?.stop();
+    /* Work mode of the AI chat (workshop-agent.js, kind 'sim'): the agent sets the code, the language, the title and runs
+       the program here, reading its output and errors as a coding agent reads its test run. The code only ever runs in
+       launch()'s sandboxed runtime frame, as when the member presses Run. */
+    const tail = (t, n) => { t = String(t || ''); return t.length > n ? '…' + t.slice(-n) : t; };
+    const unregisterAgent = preview ? () => {} : window.HL_WORKSHOP_AGENT?.register('sim', {
+      active: () => active,
+      describe: () => ({project_open: !$('cpEditor').hidden, language: project.language, title: project.title, description: clip(project.description, 600), question: clip(project.question, 1500),
+        code: project.sources[project.language] || '', last_run: lastOutput || lastError ? {output: tail(lastOutput, 1500), error: tail(lastError, 1500)} : null}),
+      snapshot: () => ({language: project.language, sources: {...project.sources}, title: project.title, description: project.description}),
+      restore(s) {
+        cancelRun();
+        if (isLanguage(s?.language)) project.language = s.language;
+        for (const l of Object.keys(examples)) if (typeof s?.sources?.[l] === 'string') project.sources[l] = s.sources[l];
+        project.title = clip(s?.title, 80); project.description = clip(s?.description, 3000);
+        delete project.appliedVersion; lastError = lastOutput = '';
+        paint(); persist();
+      },
+      async apply(a) {
+        if (busy) return {error: 'the maker is busy with its own AI request'};
+        /* the project list is showing: the draft this browser keeps is resumed, else a new project is started */
+        if ($('cpEditor').hidden) { if (hasDraft) showEditor(snapshot()); else loadProject(blank(), null); }
+        if ($('cpEditor').hidden) return {error: 'no project is open'};
+        if (a.type === 'set_code' || a.type === 'set_language') {
+          cancelRun();
+          if (a.language) project.language = a.language;
+          if (a.type === 'set_code') project.sources[project.language] = a.code;
+          delete project.appliedVersion; lastError = lastOutput = '';
+          if (undo) { undo = null; $('cpUndo').hidden = true; }
+          $('cpPlots').replaceChildren(); $('cpOutput').hidden = true; $('cpRunStatus').textContent = '';
+          paint(); persist();
+          return {language: project.language, lines: (project.sources[project.language] || '').split('\n').length};
+        }
+        if (a.type === 'set_title') {
+          if (a.title !== undefined) project.title = a.title;
+          if (a.description !== undefined) project.description = a.description;
+          paint(); persist();
+          return {title: project.title};
+        }
+        if (a.type === 'run') {
+          const r = await run({fromAI: true});
+          if (!r) return {error: source.value.trim() ? 'the run did not finish (stopped, or the maker was closed)' : 'there is no code to run'};
+          const failed = !!lastError || (r.stage === 'runtime' && !!r.error);
+          return {status: r.stopped ? 'stopped' : failed ? 'error' : 'finished', stdout: tail(r.stdout, 2500), stderr: tail(r.stderr, 1500), failure: tail(lastError, 2000),
+            plots: (r.plots || []).map(p => clip(p?.label, 80) || 'x,y').concat((r.images || []).map(() => 'image'))};
+        }
+        return {error: 'not an action of this maker'};
+      },
+    }) || (() => {});
     $('cpDown').onclick = () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([source.value], {type: 'text/plain'}));
@@ -718,6 +766,7 @@
     }
     return {stop() {
       persist();
+      unregisterAgent();
       active = false;
       window.removeEventListener('pagehide', persist);
       cancelRun();

@@ -14,22 +14,50 @@
   const T = {
     ko: {open: 'AI에게 묻기', title: 'AI 하늘', hint: '문제 위치, 풀이 설명, 커뮤니티 글, 웹 정보를 물어보세요.', ph: '질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)',
       send: '보내기', newChat: '새 채팅', chats: '저장된 채팅', noChats: '아직 저장된 채팅이 없어요.', delChat: '채팅 삭제', list: '채팅 목록', savedHere: '이 기기에 저장됩니다', clear: '대화 지우기', close: '닫기', style: {haneul: '말투: 하늘이', default: '말투: 존댓말', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
-      err: {guest_limit: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.', rate_limited: '질문이 너무 많습니다. 잠시 후 다시 시도해 주세요.', login_required: '로그인이 필요합니다.', ai_unavailable: 'AI를 지금 쓸 수 없습니다.', _: '답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'},
+      err: {guest_limit: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.', rate_limited: '질문이 너무 많습니다. 잠시 후 다시 시도해 주세요.', login_required: '로그인이 필요합니다.', ai_unavailable: 'AI를 지금 쓸 수 없습니다.', daily_limit: '오늘 쓸 수 있는 만큼 다 썼어요. 내일 다시 시도해 주세요.', ai_failed: 'AI가 답하지 못했습니다. 다시 시도해 주세요.', _: '답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'},
       note: 'AI 답변은 틀릴 수 있습니다. 중요한 내용은 원문과 해설로 확인하세요.',
       train: '내 대화를 AI 하늘 학습에 활용 동의 (끄면 남은 대화도 삭제)', edit: '수정', del: '삭제', resend: '다시 보내기', cancel: '취소', good: '도움이 됐어요', bad: '별로예요',
       ask: 'AI 하늘이 더 똑똑해지도록 대화를 학습에 활용해도 될까요? 관리자가 검토한 대화만 쓰고, 검토되지 않은 대화는 1년 뒤 지웁니다. 동의하지 않아도 AI는 그대로 쓸 수 있고, 아래 체크박스로 언제든 바꿀 수 있어요.',
       yes: '동의', later: '괜찮아요',
-      guest: '로그인하지 않아도 하루 2번까지 물어볼 수 있어요. 로그인하면 계속 쓸 수 있습니다.', guestDone: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.'},
+      guest: '로그인하지 않아도 하루 2번까지 물어볼 수 있어요. 로그인하면 계속 쓸 수 있습니다.', guestDone: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.',
+      work: {on: '작업 모드 켜짐', off: '작업 모드 꺼짐', hint: '작업 모드를 켜거나 끄기', intro: '작업 모드: 하늘이가 열려 있는 제작 도구에서 직접 만들어 줄게. 만들고 싶은 걸 말해 줘! 한 단계씩 보여 주고, 끝나면 "되돌리기"로 한 번에 되돌릴 수 있어.',
+        ph: '무엇을 만들까? 예: 소문항 두 개와 그림이 있는 포물선 운동 문제 만들어 줘', none: '열려 있는 제작 도구를 아직 못 찾았어. 문제·그림·시뮬레이션 제작 화면이 다 열린 뒤에 다시 말해 줘.', login: '작업 모드는 로그인한 회원만 쓸 수 있어.',
+        plan: '계획 세우는 중…', working: '작업하는 중…', undo: '되돌리기', undone: '처음 상태로 되돌렸어.', undoFail: '되돌리지 못했어. 제작 화면이 다시 열렸다면 직접 고쳐 줘.', stop: '멈추기', stopped: '여기서 멈췄어.', limit: '여기까지 했어. 더 하려면 이어서 말해 줘.', done: '다 했어!'}},
     en: {open: 'Ask AI', title: 'Haneul AI', hint: 'Ask where a problem is, for an explanation, about posts, or for web information.', ph: 'Type a question (Enter to send, Shift+Enter for a new line)',
       send: 'Send', newChat: 'New chat', chats: 'Saved chats', noChats: 'No saved chats yet.', delChat: 'Delete chat', list: 'Chat list', savedHere: 'Kept on this device', clear: 'Clear chat', close: 'Close', style: {haneul: 'Tone: Haneul', default: 'Tone: polite', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
-      err: {guest_limit: 'You have used today\'s two free questions. Log in to keep going.', rate_limited: 'Too many questions. Please try again shortly.', login_required: 'Please log in.', ai_unavailable: 'The assistant is unavailable right now.', _: 'No answer came back. Please try again.'},
+      err: {guest_limit: 'You have used today\'s two free questions. Log in to keep going.', rate_limited: 'Too many questions. Please try again shortly.', login_required: 'Please log in.', ai_unavailable: 'The assistant is unavailable right now.', daily_limit: 'You have reached today\'s limit. Please try again tomorrow.', ai_failed: 'The AI could not answer. Please try again.', _: 'No answer came back. Please try again.'},
       note: 'AI answers can be wrong. Check important points against the papers and solutions.',
       train: 'Let Haneul AI learn from my chats (unticking deletes the kept chats)', edit: 'Edit', del: 'Delete', resend: 'Send again', cancel: 'Cancel', good: 'Helpful', bad: 'Not helpful',
       ask: 'May Haneul AI learn from your chats so it gets better? Only chats an admin reviews are used, and unreviewed ones are deleted after a year. You can use the AI either way and change this any time with the box below.',
       yes: 'Agree', later: 'No thanks',
-      guest: 'You can ask twice a day without logging in. Log in to keep going.', guestDone: 'You have used today\'s two free questions. Log in to keep going.'},
+      guest: 'You can ask twice a day without logging in. Log in to keep going.', guestDone: 'You have used today\'s two free questions. Log in to keep going.',
+      work: {on: 'Work mode on', off: 'Work mode off', hint: 'Turn work mode on or off', intro: 'Work mode: Haneul makes it for you in the open maker. Say what you want! Each step shows here, and "Undo" takes the whole run back.',
+        ph: 'What should I make? E.g. a projectile problem with two parts and a figure', none: 'I can\'t find an open maker yet. Ask again once the problem, figure or simulation maker has loaded.', login: 'Work mode is for members who are logged in.',
+        plan: 'Planning…', working: 'Working…', undo: 'Undo', undone: 'Back to how it was before.', undoFail: 'Could not undo. If the maker was reopened, change it by hand.', stop: 'Stop', stopped: 'Stopped here.', limit: 'That is as far as I got. Tell me to keep going for more.', done: 'Done!'}},
   };
   const t = () => T[ko() ? 'ko' : 'en'];
+  /* work mode: one line per action the AI took in the maker (✓ done, ✗ refused or failed) */
+  const part = a => '(' + String.fromCharCode(97 + (+a.part || 0)) + ')';
+  const STEP = {
+    ko: {set_text: a => a.q !== undefined ? '문제 글을 썼어' : a.sol !== undefined ? '해설을 썼어' : '수준·단원을 정했어', set_part: a => a.answer !== undefined ? `${part(a)}의 답을 정했어` : `${part(a)} 소문항을 썼어`,
+      remove_part: a => `${part(a)} 소문항을 지웠어`, set_source: () => '출처를 적었어', set_figure: () => '그림을 그렸어', remove_figure: () => '그림을 뺐어', check: () => '검사했어', add_to_paper: () => '시험지에 넣었어',
+      open_paper: () => '시험지 화면으로 옮겼어', open_writer: () => '직접 쓰기 화면으로 옮겼어', set_info: () => '정보를 바꿨어', set_options: () => '인쇄 설정을 바꿨어', search: a => `문제를 찾았어${a.query ? ` (${a.query})` : ''}`,
+      add_problems: a => `문제 ${a.keys?.length || 0}개를 넣었어`, add_own: () => '직접 쓴 문제를 넣었어', remove: () => '문항을 뺐어', move: () => '순서를 바꿨어', set_points: () => '배점을 바꿨어',
+      set_code: () => '코드를 썼어', set_language: a => `언어를 ${a.language === 'c' ? 'C' : 'Python'}로 바꿨어`, set_title: () => '제목을 정했어', run: () => '실행했어', runBad: () => '실행했는데 오류가 났어',
+      set_scene: () => '그림을 새로 그렸어', add_objects: a => `그림에 ${a.objects?.length || 0}개를 더했어`, update_object: a => `${a.id}를 고쳤어`, remove_objects: () => '그림에서 지웠어', other: a => a.type},
+    en: {set_text: a => a.q !== undefined ? 'Wrote the problem' : a.sol !== undefined ? 'Wrote the solution' : 'Set the level and topic', set_part: a => a.answer !== undefined ? `Set the answer of part ${part(a)}` : `Wrote part ${part(a)}`,
+      remove_part: a => `Removed part ${part(a)}`, set_source: () => 'Set the source', set_figure: () => 'Drew the figure', remove_figure: () => 'Removed the figure', check: () => 'Checked the problem', add_to_paper: () => 'Added it to the paper',
+      open_paper: () => 'Opened the test paper', open_writer: () => 'Opened the problem writer', set_info: () => 'Changed the details', set_options: () => 'Changed the print options', search: a => `Searched for problems${a.query ? ` (${a.query})` : ''}`,
+      add_problems: a => `Added ${a.keys?.length || 0} problem(s)`, add_own: () => 'Added a problem', remove: () => 'Removed an item', move: () => 'Reordered the items', set_points: () => 'Changed the points',
+      set_code: () => 'Wrote the code', set_language: a => `Switched to ${a.language === 'c' ? 'C' : 'Python'}`, set_title: () => 'Set the title', run: () => 'Ran the simulation', runBad: () => 'Ran it: the program failed',
+      set_scene: () => 'Redrew the figure', add_objects: a => `Added ${a.objects?.length || 0} object(s) to the figure`, update_object: a => `Changed ${a.id}`, remove_objects: () => 'Removed objects', other: a => a.type}};
+  function stepOf(action, res) {
+    const L = STEP[ko() ? 'ko' : 'en'], a = action && typeof action === 'object' ? action : {type: '?'};
+    const runBad = a.type === 'run' && res.ok && res.result && res.result.status !== 'finished';
+    const label = (runBad ? L.runBad : L[a.type] || L.other)(a);
+    const why = !res.ok ? res.error : runBad ? (res.result.failure || res.result.stderr || res.result.status) : (a.type === 'check' && Array.isArray(res.result?.problems) && res.result.problems.length ? res.result.problems.slice(0, 3).map(p => typeof p === 'string' ? p : p.code || '').join('; ') : '');
+    return {ok: res.ok && !runBad, text: String(label).slice(0, 120), why: String(why || '').replace(/\s+/g, ' ').slice(0, 200)};
+  }
   /* saved chats, kept on this device (localStorage hlAiChats, newest first, up to MAX_CHATS), listed on the left of the
      panel as in Gemini; the open one's id in sessionStorage. A chat of this tab from before (sessionStorage hlAiChat)
      becomes the first saved one. */
@@ -144,6 +172,16 @@ html[data-theme="dark"] .hlai-side{background:rgba(255,255,255,.03)}html[data-th
 .hlai-f textarea{flex:1;resize:none;height:44px;border:1px solid var(--grid-bold,#B4CADC);border-radius:8px;padding:8px;font:14px var(--sans,sans-serif);background:transparent;color:inherit}
 .hlai-f button{border:0;border-radius:8px;padding:0 14px;background:var(--rail,#2E3945);color:#fff;font:600 13px var(--sans,sans-serif);cursor:pointer}
 .hlai-f button:disabled{opacity:.5;cursor:default}
+/* work mode: the switch in the header, the steps of a run, its undo */
+.hlai-h button[data-a=work]{border:1px solid var(--grid-bold,#B4CADC);border-radius:999px;padding:3px 9px}
+.hlai-h button[data-a=work][aria-pressed=true]{background:var(--rail,#2E3945);color:#fff;border-color:var(--rail,#2E3945)}
+.hlai-h button[data-a=work][hidden]{display:none}
+.hlai-steps{list-style:none;padding:0;margin:6px 0 0;font-size:12.5px;white-space:normal}
+.hlai-steps li{padding:1px 0}.hlai-steps li.bad{color:var(--laser,#E02424)}
+.hlai-steps small{display:block;margin-left:1.3em;color:var(--graphite,#5C6B7A);overflow-wrap:anywhere}
+.hlai-wact{display:flex;gap:6px;margin-top:6px;white-space:normal}
+.hlai-wact button{border:1px solid var(--grid-bold,#B4CADC);background:transparent;color:inherit;border-radius:999px;padding:3px 12px;font:12px var(--sans,sans-serif);cursor:pointer}
+.hlai-wact span{font-size:12px;color:var(--graphite,#5C6B7A);align-self:center}
 html[data-theme="dark"] .hlai{background:#151b22;color:#e6edf3;border-color:#2b3642}
 html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
 @media print{.hlai,.hlai-btn{display:none!important}}`;
@@ -203,6 +241,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     const d = document.createElement('div');
     d.className = 'hlai-m ' + role;
     d.innerHTML = role === 'a' ? rich(text) : linkify(text);
+    if (msg && msg.work) workSteps(d, msg);
     if (msg && msg.id) d.appendChild(feedback(msg));
     if (sources && sources.length) {
       const s = document.createElement('div');
@@ -270,7 +309,8 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   }
   function paint() {
     log.innerHTML = '';
-    if (!history.length) { const h = document.createElement('div'); h.className = 'hlai-hint'; h.textContent = t().hint; log.appendChild(h); }
+    if (work) { const h = document.createElement('div'); h.className = 'hlai-hint'; h.textContent = t().work.intro; log.appendChild(h); }
+    else if (!history.length) { const h = document.createElement('div'); h.className = 'hlai-hint'; h.textContent = t().hint; log.appendChild(h); }
     if (!token()) {
       const d = document.createElement('div'); d.className = 'hlai-hint'; d.textContent = t().guest + ' ';
       d.appendChild(loginLink());
@@ -278,7 +318,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     }
     pendingMath = false;
     history.forEach((m, i) => { bubble(m.role === 'user' ? 'u' : 'a', m.content, m.sources, m); if (m.role === 'user') log.appendChild(actions(i)); });
-    if (pendingMath) loadKatex().then(() => { if (box.classList.contains('on')) paint(); }).catch(() => {});
+    if (pendingMath) loadKatex().then(() => { if (box.classList.contains('on') && !busy) paint(); }).catch(() => {});
   }
   /* the answer arrives as server-sent events: meta, delta (text), done (the whole answer, links, id) or error */
   async function readEvents(res, on) {
@@ -324,9 +364,107 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     bubbleEl.replaceWith(box2); row.remove();
     ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   }
+  /* ── work mode (작업 모드) in the Workshop ─────────────────────────────────────────────────────────────────────
+     On a maker page (#/workshop/make, /draw, /create) the chat opens in work mode: the request goes to /api/ai/agent
+     (community/src/ai-agent.js) with the open maker's kind and state, and the AI answers with actions. Each action is
+     checked and applied by the maker's registration (workshop-agent.js: HL_WORKSHOP_AGENT, in this page or in the
+     maker's same-origin frame), its result goes back with the next round, up to WORK_ROUNDS rounds, until the AI says it
+     is done. Before the first action the maker's state is kept, so "되돌리기" puts the whole run back. */
+  const WORK_ROUNDS = 6;
+  let work = false, stopWork = false;
+  const runs = new Map();   // run id → the makers' states before it, for undo (this page only)
+  function findAgent() {
+    const pick = w => { try { return w && w.HL_WORKSHOP_AGENT && typeof w.HL_WORKSHOP_AGENT.current === 'function' ? w.HL_WORKSHOP_AGENT.current() : null; } catch { return null; } };
+    let a = pick(window);
+    if (a) return a;
+    for (const f of document.querySelectorAll('iframe')) { a = pick(f.contentWindow); if (a) return a; }
+    return null;
+  }
+  const workshopPage = () => /^#\/workshop\/(?:make|draw|create)(?:[?/]|$)/.test(location.hash) || !!findAgent();
+  function paintWork() {
+    const b = box.querySelector('[data-a=work]'), W = t().work, page = workshopPage();
+    if (!page) work = false;
+    b.hidden = !page; b.setAttribute('aria-pressed', String(work)); b.textContent = work ? W.on : W.off; b.title = W.hint;
+    input.placeholder = work ? W.ph : t().ph;
+  }
+  function workSteps(d, msg) {
+    const w = msg.work, W = t().work;
+    if (w.lines?.length) {
+      const ul = document.createElement('ul'); ul.className = 'hlai-steps';
+      for (const l of w.lines) {
+        const li = document.createElement('li'); li.className = l.ok ? 'ok' : 'bad'; li.textContent = (l.ok ? '✓ ' : '✗ ') + l.text;
+        if (l.why) { const sm = document.createElement('small'); sm.textContent = l.why; li.appendChild(sm); }
+        ul.appendChild(li);
+      }
+      d.appendChild(ul);
+    }
+    const row = document.createElement('div'); row.className = 'hlai-wact';
+    if (w.live) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = W.stop; b.addEventListener('click', () => { stopWork = true; b.disabled = true; }); row.appendChild(b);
+    } else if (w.undone) { const sp = document.createElement('span'); sp.textContent = W.undone; row.appendChild(sp); }
+    else if (runs.has(w.run)) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = W.undo;
+      b.addEventListener('click', async () => {
+        if (busy) return;
+        b.disabled = true;
+        try { for (const x of runs.get(w.run).slice().reverse()) await x.agent.restore(x.snap); w.undone = true; runs.delete(w.run); save(); paint(); }
+        catch { b.disabled = false; const sp = document.createElement('span'); sp.textContent = W.undoFail; row.appendChild(sp); }
+      });
+      row.appendChild(b);
+    }
+    if (row.childNodes.length) d.appendChild(row);
+  }
+  async function workSend(q) {
+    const W = t().work;
+    const fail = (text, login) => { const e = bubble('e', text + ' '); if (login) e.appendChild(loginLink()); };
+    if (!token()) return fail(W.login, true);
+    let agent = findAgent();
+    if (!agent) return fail(W.none);
+    input.value = '';
+    history.push({role: 'user', content: q.slice(0, 2000)});
+    save(); paint();
+    busy = true; sendBtn.disabled = true; stopWork = false;
+    const run = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), snaps = [], steps = [], says = [];
+    const msg = {role: 'assistant', content: '', work: {run, kind: agent.kind, lines: [], live: true}};
+    const live = bubble('a', W.plan, null, msg);
+    const draw = note => { live.innerHTML = rich(says.join('\n\n') || note || W.working); workSteps(live, msg); log.scrollTop = log.scrollHeight; };
+    let finished = false, error = null;
+    try {
+      try { localStorage.setItem('hlAiAsk', String((+localStorage.getItem('hlAiAsk') || 0) + 1)); } catch {}   /* Haneul's Buddy (home-show.js) */
+      for (let round = 0; round < WORK_ROUNDS && !stopWork; round++) {
+        agent = findAgent();
+        if (!agent) break;
+        /* the state of each maker the run touches, before its first change (the writer and the paper are two) */
+        if (!snaps.some(x => x.kind === agent.kind)) snaps.push({kind: agent.kind, agent, snap: agent.snapshot()});
+        const r = await fetch(api() + '/api/ai/agent', {method: 'POST', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token()},
+          body: JSON.stringify({kind: agent.kind, request: q.slice(0, 2000), state: agent.describe(), steps, round, lang: ko() ? 'ko' : 'en', style, name: aiName()})});
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw Object.assign(new Error(data.error || '_'), {code: data.error});
+        if (data.say) says.push(String(data.say));
+        draw();
+        const actions = Array.isArray(data.actions) ? data.actions : [], results = [];
+        for (const action of actions) {
+          if (stopWork) break;
+          const res = await agent.run(action);
+          results.push(res);
+          msg.work.lines.push(stepOf(action, res));
+          draw();
+        }
+        steps.push({say: data.say || '', actions: actions.slice(0, results.length), results});
+        if (data.done && !stopWork) { finished = true; break; }
+      }
+    } catch (e) { error = e; }
+    delete msg.work.live;
+    const end = error ? (t().err[error.code] || t().err._) : stopWork ? W.stopped : finished ? '' : W.limit;
+    msg.content = [...says, end].filter(Boolean).join('\n\n') || W.done;
+    if (msg.work.lines.length && snaps.length) runs.set(run, snaps);
+    history.push(msg); save(); paint();
+    busy = false; sendBtn.disabled = false; input.focus();
+  }
   async function send() {
     const q = input.value.trim();
     if (!q || busy) return;
+    if (work) return workSend(q);
     input.value = '';
     history.push({role: 'user', content: q.slice(0, 4000)});
     save(); paint();
@@ -362,7 +500,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   const vv = window.visualViewport, keyboard = () => { if (!vv) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); box.style.setProperty('--hlai-kb', (kb > 60 ? kb : 0) + 'px'); };
   function toggle(on) { box.classList.toggle('on', on); btn.style.display = on ? 'none' : '';
     if (vv) for (const ev of ['resize', 'scroll']) on ? vv.addEventListener(ev, keyboard) : vv.removeEventListener(ev, keyboard);
-    if (on) { keyboard(); paint(); readTrain(); input.focus(); } else box.style.removeProperty('--hlai-kb'); }
+    if (on) { work = workshopPage(); paintWork(); keyboard(); paint(); readTrain(); input.focus(); } else box.style.removeProperty('--hlai-kb'); }
 
   const sheet = document.createElement('style'); sheet.textContent = css; document.head.appendChild(sheet);
   const btn = document.createElement('button');
@@ -372,7 +510,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   btn.addEventListener('click', () => toggle(true));
   box = document.createElement('div');
   box.className = 'hlai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', title());
-  box.innerHTML = `<aside class="hlai-side" aria-label="${esc(t().chats)}"><button type="button" class="hlai-new" data-a="new">＋ <span data-t="newChat">${esc(t().newChat)}</span></button><p class="hlai-sh" data-t="chats">${esc(t().chats)}</p><ul class="hlai-list"></ul><p class="hlai-sn" data-t="savedHere">${esc(t().savedHere)}</p></aside><div class="hlai-main"><div class="hlai-h"><button type="button" class="hlai-menu" data-a="side" aria-label="${esc(t().list)}" title="${esc(t().list)}">☰</button><b data-title>${esc(title())}</b><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
+  box.innerHTML = `<aside class="hlai-side" aria-label="${esc(t().chats)}"><button type="button" class="hlai-new" data-a="new">＋ <span data-t="newChat">${esc(t().newChat)}</span></button><p class="hlai-sh" data-t="chats">${esc(t().chats)}</p><ul class="hlai-list"></ul><p class="hlai-sn" data-t="savedHere">${esc(t().savedHere)}</p></aside><div class="hlai-main"><div class="hlai-h"><button type="button" class="hlai-menu" data-a="side" aria-label="${esc(t().list)}" title="${esc(t().list)}">☰</button><b data-title>${esc(title())}</b><button type="button" data-a="work" aria-pressed="false" hidden title="${esc(t().work.hint)}">${esc(t().work.off)}</button><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
 <div class="hlai-log" aria-live="polite"></div><div class="hlai-note"><span data-t="note">${esc(t().note)}</span><label class="hlai-train" hidden><input type="checkbox" data-a="train"><span data-t="train">${esc(t().train)}</span></label></div>
 <form class="hlai-f"><textarea rows="2" maxlength="4000" placeholder="${esc(t().ph)}"></textarea><button type="submit" data-t="send">${esc(t().send)}</button></form></div>`;
   log = box.querySelector('.hlai-log'); input = box.querySelector('textarea'); sendBtn = box.querySelector('.hlai-f button');
@@ -383,6 +521,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     e.currentTarget.textContent = t().style[style];
   });
   box.querySelector('[data-a=train]').addEventListener('change', e => setTrain(e.currentTarget.checked));
+  box.querySelector('[data-a=work]').addEventListener('click', () => { if (busy) return; work = !work; paintWork(); paint(); input.focus(); });
+  /* leaving the Workshop turns work mode off; coming to a maker with the chat open shows the switch */
+  addEventListener('hashchange', () => { if (!box.classList.contains('on') || busy) return; const was = work; if (!workshopPage()) work = false; paintWork(); if (was !== work) paint(); });
   box.querySelector('[data-a=clear]').addEventListener('click', () => { history = []; save(); paint(); });
   box.querySelector('[data-a=new]').addEventListener('click', () => openChat(''));
   box.querySelector('[data-a=side]').addEventListener('click', () => side(!box.classList.contains('side')));
@@ -404,7 +545,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     box.querySelector('[data-a=clear]').textContent = T.clear;
     box.querySelector('[data-a=side]').setAttribute('aria-label', T.list); box.querySelector('.hlai-side').setAttribute('aria-label', T.chats); paintList();
     box.querySelector('[data-a=close]').setAttribute('aria-label', T.close);
-    input.placeholder = T.ph;
+    input.placeholder = T.ph; paintWork();
     if (box.classList.contains('on') && !busy) paint();
   }
   let shown = ko();

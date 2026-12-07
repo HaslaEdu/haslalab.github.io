@@ -186,12 +186,12 @@ outputs.set('practice.html',practiceHtml);
   derivedSources.set('workshop-compute.js',compute);outputs.set('workshop-compute.js',compute);
 }
 let createHtml=read('create.html').replace(/href="create\.css(?:\?[^"\n]*)?"/,'href="create.css?v='+digest(read('create.css'))+'"');
-for(const file of ['site-i18n.js','math-input.js','compute-problems.js','code-editor.js','sim-templates.js','share-publish.js','share-makers.js','create-studio.js','workshop-projects.js','workshop-compute.js','create.js'])createHtml=createHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
+for(const file of ['site-i18n.js','math-input.js','compute-problems.js','code-editor.js','sim-templates.js','share-publish.js','share-makers.js','create-studio.js','workshop-projects.js','workshop-agent.js','workshop-compute.js','create.js'])createHtml=createHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
 outputs.set('create.html',createHtml);
 /* the teachers' page (teach.html): test builder and AI variants */
 let teachHtml=read('teach.html');
 for(const file of ['create.css','teach.css'])teachHtml=teachHtml.replace(new RegExp('href="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'href="'+file+'?v='+digest(read(file))+'"');
-for(const file of ['site-i18n.js','learn-path.js','math-input.js','teach-tools.js','share-publish.js','share-makers.js','workshop-projects.js','math-editor.js','teach-write.js','teach.js'])teachHtml=teachHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
+for(const file of ['site-i18n.js','learn-path.js','math-input.js','teach-tools.js','share-publish.js','share-makers.js','workshop-projects.js','math-editor.js','workshop-agent.js','teach-write.js','teach.js'])teachHtml=teachHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
 outputs.set('teach.html',teachHtml);
 /* the studio and the problem search: only the shared translation script is stamped here */
 for(const page of ['studio.html','problem-search.html'])outputs.set(page,read(page).replace(/src="site-i18n\.js(?:\?[^"\n]*)?"/,'src="site-i18n.js?v='+digest(read('site-i18n.js'))+'"'));
@@ -205,6 +205,7 @@ for(const page of ['studio.html','problem-search.html'])outputs.set(page,read(pa
   for(const file of ['create.css','draw.css'])drawHtml=drawHtml.replace(new RegExp('href="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'href="'+file+'?v='+digest(read(file))+'"');
   drawHtml=drawHtml.replace(/src="draw\.js(?:\?[^"\n]*)?"/,'src="draw.js?v='+digest(drawJs)+'"').replace(/src="share-publish\.js(?:\?[^"\n]*)?"/,'src="share-publish.js?v='+digest(read('share-publish.js'))+'"');
   drawHtml=drawHtml.replace(/src="workshop-projects\.js(?:\?[^"\n]*)?"/,'src="workshop-projects.js?v='+digest(read('workshop-projects.js'))+'"');
+  drawHtml=drawHtml.replace(/src="workshop-agent\.js(?:\?[^"\n]*)?"/,'src="workshop-agent.js?v='+digest(read('workshop-agent.js'))+'"');
   drawHtml=drawHtml.replace(/src="site-i18n\.js(?:\?[^"\n]*)?"/,'src="site-i18n.js?v='+digest(read('site-i18n.js'))+'"');
   outputs.set('draw.html',drawHtml);
   expectedHtml=expectedHtml.replace(/const DRAW_FRAME_VERSION="[a-f0-9]{12}";/,'const DRAW_FRAME_VERSION="'+digest(drawHtml)+'";');

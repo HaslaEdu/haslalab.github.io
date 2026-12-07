@@ -688,10 +688,10 @@ export async function answer(env0, history, {lang = 'ko', style = 'haneul', name
    gets AI_GUEST_LIMIT (default 2) messages a day per IP address. A member's exchange is kept for review only with
    the AI-chat box of their consent (given at sign-up, or later in the chat or on the profile) ─────────────── */
 export const AI_FEEDBACK_PATH = '/api/ai/feedback', AI_FORGET_PATH = '/api/ai/forget';
-const FLOOD_PER_MINUTE = 30, GUEST_PER_DAY = 2;
+export const FLOOD_PER_MINUTE = 30, GUEST_PER_DAY = 2;
 /* a day's ceiling per member (AI_MEMBER_DAY_LIMIT): a stolen session can only spend so much on the model in a day.
    A ceiling for the whole site (AI_SITE_DAY_LIMIT) is off unless set: it would cut off everyone at once. */
-const MEMBER_PER_DAY = 300;
+export const MEMBER_PER_DAY = 300;
 const sse = (event, data) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 export function createAiAssistantRouter({HttpError, currentUser, needUser, limit, clientIp = req => req.headers.get('CF-Connecting-IP') || 'local',
   trainAllowed = async () => false}) {

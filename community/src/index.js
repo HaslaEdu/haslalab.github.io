@@ -70,6 +70,7 @@ import { pageStrips, cropJpeg, reencodeJpeg, fitPhoto, warnNotJpeg } from './pag
 import { upstageParse, upstageTunedRead } from './upstage-ocr.js';
 import { createProblemBankOcrRouter, PROBLEM_BANK_OCR_PATH } from './problem-bank-ocr.js';
 import { createAiAssistantRouter, AI_ASSISTANT_PATH, AI_FEEDBACK_PATH, AI_FORGET_PATH, readCompletion, stripThinking, sseTexts } from './ai-assistant.js';
+import { createAiAgentRouter, AI_AGENT_PATH } from './ai-agent.js';
 import { reasonBudgeted, readMarkLines, QWQ_MODEL, QWQ_CONTEXT } from './qwq-reason.js';
 import { forgetMember } from './ai-memory.js';
 import { createAiEvalRouter, AI_EVAL_PATH } from './ai-eval.js';
@@ -379,6 +380,7 @@ const monthlyExperimentRouter = createMonthlyExperimentRouter({HttpError,needUse
   ensureContent:ensureWeeklyContent,visibleSql:visibleMonthlySql,scope:env=>env[DB_SCOPE]||env.DB});
 const problemBankOcrRouter=createProblemBankOcrRouter({HttpError,currentUser,needUser});
 const aiAssistantRouter=createAiAssistantRouter({HttpError,currentUser,needUser,limit,clientIp,trainAllowed:(env,id)=>aiTrainAllowed(env.DB,id,env[DB_SCOPE]||env.DB)});
+const aiAgentRouter=createAiAgentRouter({HttpError,currentUser,needUser,limit});
 const aiEvalRouter=createAiEvalRouter({HttpError,currentUser});
 const aiTrainRouter=createAiTrainRouter({HttpError,currentUser});
 
@@ -388,6 +390,7 @@ async function handle(req, env, url, ctx) {
   const m = req.method;
   if(p===PROBLEM_BANK_OCR_PATH)return problemBankOcrRouter(req,env);
   if(p===AI_ASSISTANT_PATH||p===AI_FEEDBACK_PATH||p===AI_FORGET_PATH)return aiAssistantRouter(req,env);
+  if(p===AI_AGENT_PATH)return aiAgentRouter(req,env);
   if(p===AI_EVAL_PATH||p.startsWith(AI_EVAL_PATH+'/'))return aiEvalRouter(req,env);
   if(p.startsWith(AI_TRAIN_PATH+'/'))return aiTrainRouter(req,env);
   if (p === MODEL_TEST_PATH) return modelTestRouter(req, env);
