@@ -99,7 +99,9 @@
     chats = [c, ...chats.filter(x => x.id !== cur)].slice(0, MAX_CHATS);
     store(); paintList();
   };
-  function openChat(id) { if (busy) return; const c = chats.find(x => x.id === id); cur = c ? id : ''; history = c ? c.messages.slice() : []; store(); paint(); paintList(); if (narrow()) side(false); input.focus(); }
+  /* switching chats: no keyboard on a touch screen (the reader reads first); on a computer the box takes the typing */
+  function openChat(id) { if (busy) return; const c = chats.find(x => x.id === id); cur = c ? id : ''; history = c ? c.messages.slice() : []; store(); paint(); paintList(); if (narrow()) side(false); if (touchy()) input.blur(); else input.focus(); }
+  const touchy = () => { try { return matchMedia('(pointer:coarse)').matches || !matchMedia('(hover:hover)').matches; } catch { return false; } };
   function delChat(id) { if (busy) return; chats = chats.filter(x => x.id !== id); if (id === cur) { cur = ''; history = []; paint(); } store(); paintList(); }
   const narrow = () => matchMedia('(max-width:720px)').matches;
   function side(on) { box.classList.toggle('side', on); try { localStorage.setItem('hlAiSide', on ? '1' : '0'); } catch {} }
@@ -134,12 +136,15 @@
 .hlai-sh{font-size:11.5px;font-weight:700;color:var(--graphite,#5C6B7A);margin:6px 4px 0}
 .hlai-list{list-style:none;padding:0;margin:0;flex:1;overflow:auto;display:flex;flex-direction:column;gap:1px}
 .hlai-list li{display:flex;align-items:center;border-radius:8px}
-.hlai-list li.on,.hlai-list li:hover{background:rgba(46,57,69,.09)}
+.hlai-list li.on{background:rgba(46,57,69,.09)}
+@media(hover:hover){.hlai-list li:hover{background:rgba(46,57,69,.09)}}
 .hlai-list li.none{font-size:12px;color:var(--graphite,#5C6B7A);padding:6px 4px}
 .hlai-list button{border:0;background:none;color:inherit;cursor:pointer;font:13px var(--sans,sans-serif);text-align:left;padding:7px 6px}
 .hlai-list button[data-open]{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hlai-list .x{opacity:0;font-size:11px;color:var(--graphite,#5C6B7A);padding:6px}
-.hlai-list li:hover .x,.hlai-list li.on .x,.hlai-list .x:focus-visible{opacity:.8}
+.hlai-list li.on .x,.hlai-list .x:focus-visible{opacity:.8}
+@media(hover:hover){.hlai-list li:hover .x{opacity:.8}}
+@media(hover:none){.hlai-list .x{opacity:.55}}
 .hlai-sn{font-size:11px;color:var(--graphite,#5C6B7A);margin:0 4px}
 .hlai-h .hlai-menu{font-size:16px;line-height:1;padding:4px 6px;color:inherit}
 /* a narrow screen: the list slides over the chat */
@@ -691,6 +696,10 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   box.querySelector('[data-a=clear]').addEventListener('click', () => { history = []; save(); paint(); });
   box.querySelector('[data-a=new]').addEventListener('click', () => openChat(''));
   box.querySelector('[data-a=side]').addEventListener('click', () => side(!box.classList.contains('side')));
+  /* one tap opens a chat: a hover-only change no longer eats the first tap, and pressing a row keeps the box's focus
+     where it is, so a closing keyboard does not move the list out from under the finger before the click lands */
+  box.querySelector('.hlai-list').addEventListener('pointerdown', e => { if (e.target.closest('[data-open],[data-del]')) e.preventDefault(); });
+  box.querySelector('[data-a=new]').addEventListener('pointerdown', e => e.preventDefault());
   box.querySelector('.hlai-list').addEventListener('click', e => { const o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]'); if (d) delChat(d.dataset.del); else if (o) openChat(o.dataset.open); });
   try { if (localStorage.getItem('hlAiSide') !== '0' && !narrow()) box.classList.add('side'); } catch {}
   paintList();
