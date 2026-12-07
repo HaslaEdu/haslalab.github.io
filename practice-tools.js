@@ -86,18 +86,25 @@
      Keys L1–L5; an older saved level is moved by migrateLevel (version 2). */
   const STUDY_LEVELS=[
     {key:'L1',name:{ko:'고등학교',en:'High school'},nameIn:{ko:'고등학교 (JEE)',en:'High school (JEE)'},tracks:[],tracksIn:['jeem','jeea'],calc:true,calcIn:false,contests:[],papers:[],bank:false,written:false,
-      has:{ko:['수능 · 모의고사 · 학력평가 계산 문제','인도: JEE Main · Advanced 형식'],en:['Korean CSAT and mock exam calculation problems','India: JEE Main and Advanced style']},soon:{ko:[],en:[]}},
+      has:{ko:['수능 · 모의고사 · 학력평가 계산 문제'],en:['Korean CSAT and mock exam calculation problems']},hasIn:{ko:['JEE Main · Advanced 형식'],en:['JEE Main and Advanced style']},soon:{ko:[],en:[]}},
     {key:'L2',name:{ko:'AP',en:'AP'},tracks:['ap1','ap2','apcm','apce'],calc:false,contests:[],papers:[],bank:false,written:false,
       has:{ko:['AP Physics 1 · 2','AP Physics C: Mechanics · E&M'],en:['AP Physics 1 and 2','AP Physics C: Mechanics and E&M']},soon:{ko:[],en:[]}},
-    {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma','usapho'],calc:false,contests:['opho','wopho','physcup','eotvos'],papers:['fma','physicsbowl','capphysics','bpho','opho'],bank:false,written:true,
-      has:{ko:['F=ma · USAPhO 형식','Physics Bowl · F=ma · CAP · BPhO 기출','OPhO · WoPhO · Physics Cup · Eötvös'],en:['F=ma and USAPhO style','Physics Bowl, F=ma, CAP and BPhO papers','OPhO, WoPhO, Physics Cup, Eötvös']},soon:{ko:[],en:[]}},
+    {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma'],calc:false,contests:[],papers:['fma','physicsbowl','bpho','capphysics'],bank:false,written:true,
+      has:{ko:['F=ma 형식','F=ma · Physics Bowl · BPhO · CAP 기출'],en:['F=ma style','F=ma, Physics Bowl, BPhO and CAP papers']},soon:{ko:[],en:[]}},
     {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],papers:'all',bank:false,written:true,
-      has:{ko:['하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
-    {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc'],papers:['baupc','plancks','ortvay'],bank:true,written:true,
-      has:{ko:['대학 일반물리 형식','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
+      has:{ko:['USAPhO 형식','하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['USAPhO style','Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
+    {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc','eupho','opho','physcup'],papers:['baupc','plancks','ortvay','eupho','opho','nbpho','physcup'],bank:true,written:true,
+      has:{ko:['대학 일반물리 형식','EuPhO · OPhO · NBPhO · Physics Cup','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','EuPhO, OPhO, NBPhO, Physics Cup','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
   ];
-  /* India's high school is JEE; elsewhere the Korean exams */
-  const levelFor=(L,country)=>country==='IN'&&L.tracksIn?{...L,name:L.nameIn||L.name,tracks:L.tracksIn,calc:L.calcIn}:L;
+  /* high school differs by country: Korea (or no country yet) the Korean exams; India JEE; anywhere else the school-level
+     problems (AP 1, 2, C) inside that country's syllabus (learn-path.js CURRICULA; cur = its name), or AP 1 and 2 where
+     the site has no syllabus for it. practice.js levelItems loads them as the virtual track 'cur'. */
+  const levelFor=(L,country,cur)=>{
+    if(L.key!=='L1'||!country||country==='KR')return L;
+    if(country==='IN'&&L.tracksIn)return {...L,name:L.nameIn||L.name,tracks:L.tracksIn,calc:L.calcIn,has:L.hasIn||L.has};
+    const n=cur?.name;
+    return {...L,tracks:[],calc:false,cur:true,has:n?{ko:[n.ko+' 범위의 연습 문제'],en:['Practice problems in the '+n.en+' syllabus']}:{ko:['고등학교 물리 범위의 연습 문제 (AP 1 · 2 수준)'],en:['High-school physics practice problems (AP 1 and 2 level)']}};
+  };
   /* the four levels before 2026-12 → the five: L1 (AP and the Korean exams) stays high school for Korea, else AP;
      L2 (JEE) is India's high school; L3 olympiad → L4; L4 university → L5 */
   /* a pasted meeting link (the class page's 지금 회의 시작): the first https address in the text, on Zoom, Google Meet,
@@ -115,6 +122,7 @@
   /* item.from: 'track:<key>' | 'calc' | 'contest' (with c) | 'bank' */
   function inLevel(item,key){
     const L=levelInfo(key),f=item?.from||'';
+    if(f==='track:cur')return L.key==='L1';
     if(f.startsWith('track:'))return L.tracks.includes(f.slice(6))||(L.tracksIn||[]).includes(f.slice(6));
     if(f==='calc')return L.calc;
     if(f==='contest')return L.contests.includes(item.c);

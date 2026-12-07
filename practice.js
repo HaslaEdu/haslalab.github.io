@@ -1128,7 +1128,7 @@
   }
   /* the study levels offered here: JEE (L2) only in India */
   const regionNow=()=>countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region||(state.lang==='ko'?'kr':'global');
-  const levelsHere=()=>H.STUDY_LEVELS.map(L=>H.levelFor(L,countryOf()));
+  const levelsHere=()=>H.STUDY_LEVELS.map(L=>H.levelFor(L,countryOf(),P.curriculumOf?.(countryOf())));
   async function allTrackItems(){return (await Promise.all((await loadTracks()).map(t=>trackItems(t.key)))).flat();}
   const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:tx(o.en||'')):'';
   const sylName=(t,key)=>nameOf(t.syl.find(u=>u.key===key)?.name)||key;
@@ -2599,14 +2599,20 @@
   }
   const contestLabel=c=>state.paperContests?.[c]||String(c).toUpperCase();
   async function levelItems(key){
-    const L=H.levelFor(H.levelInfo(key),countryOf()),parts=[];
+    const L=H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())),parts=[];
+    if(L.cur)parts.push(schoolItems().then(a=>a.map(i=>({...i,from:'track:cur'}))).catch(()=>[]));
     if(L.papers==='all'||L.papers?.length)parts.push(allPaperItems().then(a=>a.filter(i=>H.inLevel(i,key))).catch(()=>[]));
     if(L.calc)parts.push(allExamItems().then(a=>a.map(i=>({...i,from:'calc'}))).catch(()=>[]));
     for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
     if(L.contests.length)parts.push(allContestItems().then(a=>a.filter(i=>L.contests.includes(i.c))).catch(()=>[]));
     return (await Promise.all(parts)).flat();
   }
-  const levelName=key=>nameOf(H.levelFor(H.levelInfo(key),countryOf()).name);
+  const levelName=key=>nameOf(H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())).name);
+  /* a country's high-school problems: its syllabus's units, or AP 1 and 2 where there is no syllabus here */
+  async function schoolItems(){
+    if(await curTrack().catch(()=>null))return state.trackData.cur;
+    return (await Promise.all(['ap1','ap2'].map(k=>trackItems(k).catch(()=>[])))).flat();
+  }
   function levelCards(cur){
     /* each level lists what it holds today; sources still being added are not shown */
     return levelsHere().map((L,n)=>{const has=L.has[state.lang]||L.has.en;

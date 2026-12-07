@@ -17,12 +17,14 @@
    },
    "has": {
     "ko": [
-     "수능 · 모의고사 · 학력평가 계산 문제",
-     "인도: JEE Main · Advanced 형식"
+     "한국: 수능 · 모의고사 · 학력평가 계산 문제",
+     "인도: JEE Main · Advanced 형식",
+     "다른 나라: 그 나라 교육과정 범위의 연습 문제"
     ],
     "en": [
-     "Korean CSAT and mock exam calculation problems",
-     "India: JEE Main and Advanced style"
+     "Korea: Korean CSAT and mock exam calculation problems",
+     "India: JEE Main and Advanced style",
+     "Elsewhere: practice problems in your country's syllabus"
     ]
    },
    "soon": {
@@ -507,14 +509,12 @@
    },
    "has": {
     "ko": [
-     "F=ma · USAPhO 형식",
-     "Physics Bowl · F=ma · CAP · BPhO 기출",
-     "OPhO · WoPhO · Physics Cup · Eötvös"
+     "F=ma 형식",
+     "F=ma · Physics Bowl · BPhO · CAP 기출"
     ],
     "en": [
-     "F=ma and USAPhO style",
-     "Physics Bowl, F=ma, CAP and BPhO papers",
-     "OPhO, WoPhO, Physics Cup, Eötvös"
+     "F=ma style",
+     "F=ma, Physics Bowl, BPhO and CAP papers"
     ]
    },
    "soon": {
@@ -524,10 +524,10 @@
    "units": [
     {
      "u": "mechanics/kinematics",
-     "n": 6,
+     "n": 5,
      "steps": [
       5,
-      7
+      6
      ]
     },
     {
@@ -540,23 +540,23 @@
     },
     {
      "u": "mechanics/energy",
-     "n": 6,
+     "n": 5,
      "steps": [
       5,
-      7
+      6
      ]
     },
     {
      "u": "mechanics/momentum",
-     "n": 6,
+     "n": 5,
      "steps": [
       5,
-      8
+      6
      ]
     },
     {
      "u": "mechanics/gravitation",
-     "n": 6,
+     "n": 5,
      "steps": [
       5,
       7
@@ -571,19 +571,11 @@
      ]
     },
     {
-     "u": "mechanics/noninertial",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
      "u": "mechanics/rigid_body",
-     "n": 7,
+     "n": 5,
      "steps": [
       6,
-      8
+      7
      ]
     },
     {
@@ -596,153 +588,9 @@
     },
     {
      "u": "waves/shm",
-     "n": 7,
+     "n": 5,
      "steps": [
       5,
-      6
-     ]
-    },
-    {
-     "u": "waves/wave_motion",
-     "n": 1,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "waves/sound",
-     "n": 1,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "waves/superposition",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "optics/refraction",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "optics/lenses",
-     "n": 1,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "optics/interference",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "em/capacitors",
-     "n": 2,
-     "steps": [
-      6,
-      7
-     ]
-    },
-    {
-     "u": "em/dc_circuits",
-     "n": 1,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "em/lorentz",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "em/induction",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "thermal/first_law",
-     "n": 2,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "thermal/heat_engines",
-     "n": 1,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "thermal/heat_transfer",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "thermal/kinetic_theory",
-     "n": 1,
-     "steps": [
-      7,
-      7
-     ]
-    },
-    {
-     "u": "modern/special_relativity",
-     "n": 2,
-     "steps": [
-      6,
-      7
-     ]
-    },
-    {
-     "u": "modern/matter_waves",
-     "n": 1,
-     "steps": [
-      8,
-      8
-     ]
-    },
-    {
-     "u": "modern/atoms",
-     "n": 1,
-     "steps": [
-      6,
-      6
-     ]
-    },
-    {
-     "u": "modern/nuclear",
-     "n": 1,
-     "steps": [
-      6,
       6
      ]
     }
@@ -752,31 +600,10 @@
     {
      "key": "fma",
      "n": 40
-    },
-    {
-     "key": "usapho",
-     "n": 30
     }
    ],
    "calc": 0,
-   "contests": [
-    {
-     "key": "opho",
-     "n": 276
-    },
-    {
-     "key": "wopho",
-     "n": 36
-    },
-    {
-     "key": "physcup",
-     "n": 61
-    },
-    {
-     "key": "eotvos",
-     "n": 136
-    }
-   ],
+   "contests": [],
    "bank": false,
    "roadmap": [
     "exam",
@@ -791,10 +618,12 @@
    },
    "has": {
     "ko": [
+     "USAPhO 형식",
      "하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO",
      "각국 국가 올림피아드와 대표 선발 시험(TST)"
     ],
     "en": [
+     "USAPhO style",
      "Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO",
      "National olympiads and team selection tests of many countries"
     ]
@@ -1050,11 +879,13 @@
    "has": {
     "ko": [
      "대학 일반물리 형식",
+     "EuPhO · OPhO · NBPhO · Physics Cup",
      "BAUPC · PLANCKS · Ortvay",
      "교재 · 대학 강의 문제"
     ],
     "en": [
      "University physics style",
+     "EuPhO, OPhO, NBPhO, Physics Cup",
      "BAUPC, PLANCKS, Ortvay",
      "Textbook and university course problems"
     ]
@@ -1258,6 +1089,18 @@
     {
      "key": "baupc",
      "n": 60
+    },
+    {
+     "key": "eupho",
+     "n": 30
+    },
+    {
+     "key": "opho",
+     "n": 276
+    },
+    {
+     "key": "physcup",
+     "n": 61
     }
    ],
    "bank": true,

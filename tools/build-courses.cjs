@@ -34,7 +34,9 @@ function build(){
     /* the books & university level has no unit-tagged problems in practice/: its course goes area by area to the
        problem bank's subjects (problem search) */
     const areas=L.bank?P.AREAS.filter(a=>a.bank).map(a=>({area:a.key,bank:a.bank})):[];
-    return{key:L.key,name:L.name,has:L.has,soon:L.soon,units,areas,tracks:L.tracks.map(k=>({key:k,n:(track[k]||[]).length})),calc:L.calc?calc.length:0,
+    /* high school differs by country (practice-tools.js levelFor): the course lists each */
+    const has=L.hasIn?{ko:[...L.has.ko.map(x=>'한국: '+x),...L.hasIn.ko.map(x=>'인도: '+x),'다른 나라: 그 나라 교육과정 범위의 연습 문제'],en:[...L.has.en.map(x=>'Korea: '+x),...L.hasIn.en.map(x=>'India: '+x),'Elsewhere: practice problems in your country\'s syllabus']}:L.has;
+    return{key:L.key,name:L.name,has,soon:L.soon,units,areas,tracks:L.tracks.map(k=>({key:k,n:(track[k]||[]).length})),calc:L.calc?calc.length:0,
       contests:L.contests.map(k=>({key:k,n:contest[k]||0})),bank:!!L.bank,roadmap:ROADMAP[L.key]||[]};
   });
   const nTrack=Object.values(track).reduce((n,a)=>n+a.length,0),nContest=Object.values(contest).reduce((n,x)=>n+x,0);

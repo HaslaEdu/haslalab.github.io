@@ -121,7 +121,7 @@ outputs.set('community/src/olympiad-badge-catalog.js',generated+'export const OL
    (unitOfText, the learning path's keywords; none found: left out), its step is the competition's, one less in the
    first third of its paper and one more in the last third. weekly-set.js carries the file's digest. */
 {
-  const W=require('../weekly-set.js'),PT=require('../practice-tools.js'),L3=PT.levelInfo('L3');
+  const W=require('../weekly-set.js'),L3={tracks:['fma','usapho'],contests:['opho','wopho','physcup','eotvos']};   /* the weekly set's pool: the competition tracks and contests the practice page transcribes, whatever level holds them */
   const items=[],names={};
   const tracks=JSON.parse(read('practice/tracks.json')).tracks;
   for(const key of L3.tracks){
@@ -226,7 +226,7 @@ outputs.set('sim/scan.html',read('sim/scan.html').replace(/import\("\.\/monthly-
 /* the home page's strip of problem cards (index.html viewHome, mountHomeStrip): four problems from each exam track and
    two from each competition the practice page transcribes, the first ~120 characters of each, never cut inside math */
 {
-  const LEVEL_OF={ap1:'L2',ap2:'L2',apcm:'L2',fma:'L3',jeem:'L1',usapho:'L3',opho:'L3',wopho:'L3',physcup:'L4',eupho:'L4',eotvos:'L3',baupc:'L5'};
+  const LEVEL_OF={ap1:'L2',ap2:'L2',apcm:'L2',fma:'L3',jeem:'L1',usapho:'L4',opho:'L5',wopho:'L4',physcup:'L5',eupho:'L5',eotvos:'L4',baupc:'L5'};
   const excerpt=(raw,limit=120)=>{
     const text=String(raw||'').replace(/\$\$([\s\S]*?)\$\$/g,(_m,x)=>'$'+x.trim()+'$').replace(/\\\[([\s\S]*?)\\\]/g,(_m,x)=>'$'+x.trim()+'$').replace(/\s+/g,' ').trim();
     const parts=text.split(/(\$[^$]*\$|\\\([\s\S]*?\\\))/);let out='',n=0;
