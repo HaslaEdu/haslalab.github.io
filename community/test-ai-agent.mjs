@@ -39,6 +39,10 @@ test('the model is shown exactly the actions the browser accepts, with the figur
   assert.doesNotMatch(agentSystem('sim'), /Types and fields/);
   assert.match(agentSystem('sim', {lang: 'en', style: 'default'}), /Tone: friendly, clear and concise English\.\nWrite "say" in English\.$/);
   assert.match(sceneFieldsText(), /^Figure objects/);
+  /* the problem writer: similar and new problems go to their makers; plain talk is answered without actions */
+  assert.match(agentSystem('problem'), /use make_similar/);
+  assert.match(agentSystem('problem'), /use\ngenerate_problem|use generate_problem/);
+  assert.match(agentSystem('sim'), /answer it in "say" with no actions and\ndone true/);
 });
 
 test('a reply is one JSON object: actions with a type, at most eight; no actions means done', () => {

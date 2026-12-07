@@ -1263,7 +1263,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=e6fa5fc1de3b"></script>
+<script src="ai-chat.js?v=e50e18256597"></script>
 <script src="haneul.js?v=1927b76e6d82"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
@@ -5944,8 +5944,9 @@ function viewWorkshopMake(part="problem"){
   const ko=lang==="ko",label=wsTitle(part==="paper"?"paper":"make");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light"});
   if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
-  const asked=new URLSearchParams(location.hash.split("?")[1]||""),tab=asked.get("tab");if(["write","vary","tpl","ai"].includes(tab))query.set("tab",tab);
-  /* 문제 제작 (writing, templates, changed numbers, AI) and 시험지 제작 (the paper) are two pages of teach.html */
+  const asked=new URLSearchParams(location.hash.split("?")[1]||"");
+  /* 문제 제작 (the writer, with problems loaded from the bank, storage or a photo; similar and new problems come from
+     Haneul AI's work mode) and 시험지 제작 (the paper) are two pages of teach.html */
   query.set("part",part==="paper"?"paper":"problem");
   if(asked.get("from")==="compute")query.set("from","compute");
   /* a shared problem set to open as a new paper (작품 공유's remix or "open in the editor") */
@@ -5961,7 +5962,7 @@ addEventListener("message",event=>{
 
 /* Figures and simulations (#/workshop/draw, draw.html): a mechanics figure drawn by value, printed on a test or run as a
    simulation; the frame reports its height like the problem maker's. */
-const DRAW_FRAME_VERSION="991b011f5193";
+const DRAW_FRAME_VERSION="57e672a60ccf";
 function viewWorkshopDraw(){
   const label=wsTitle("draw");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light",v:DRAW_FRAME_VERSION});

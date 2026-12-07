@@ -2,7 +2,8 @@
    they want, and the AI acts on the open maker the way a coding agent does: it plans briefly, then performs edits step by
    step, reads what each step did (the writer's checks, the simulation's output and errors) and goes on until it is done.
    This file is the registry the makers sign into and the one list of what the AI may do in each:
-     problem  the problem writer (teach.js, #/workshop/make?tab=write; teach-write.js draws it)
+     problem  the problem writer (teach.js, #/workshop/make; teach-write.js draws it), and the problem makers behind it:
+              similar problems (/api/learn/variants) and new ones from a description (/api/workshop/ai/problem)
      paper    the test-paper builder (teach.js, #/workshop/make)
      sim      the simulation maker (workshop-compute.js, #/workshop/create): code, language, run
      figure   the figure editor (draw.js, #/workshop/draw): the scene's objects (draw-scene.mjs)
@@ -27,14 +28,18 @@
 
   const LEVELS=['easy','medium','hard','olympiad'];
   const PAPER_SOURCES=['kr','ap1','ap2','apcm','jeem','fma','usapho'];
+  /* the writer's fields (teach-write.js TOPICS) and the variant maker's modes (community/src/learn-services.js) */
+  const TOPICS=['mechanics','em','thermal','optics','fluids','quantum','relativity','solid','nuclear','particle','astro','experiment','math','other'];
+  const VARY_MODES=['numbers','context','new'];
   const SCENE_OBJECT=free('one figure object: {id, type, …fields} of the figure editor (see the scene fields)');
   const SCENE_OBJECTS=arr(SCENE_OBJECT,60,'figure objects');
   const ACTIONS={
     problem:{
-      set_text:{description:'Set the problem statement q ($...$ for maths), the worked solution sol, the level or the topic (unit). Give only the fields to change.',
-        params:obj({q:str(4000),sol:str(4000),level:oneOf(LEVELS),unit:str(40,'topic, e.g. "kinematics"')})},
-      set_part:{description:'Set part number `part` (0 is (a), 1 is (b) …); part equal to the current number of parts adds a new part. answer is a number or a calculator formula (9.8, 2*sqrt(g*L)), never LaTeX; unit like m/s; tol is the tolerance in %; pts the points.',
-        params:obj({part:int(0,7),q:str(1000,'the question of this part'),answer:str(400),unit:str(24),tol:num(0,20),pts:num(0,100)},['part'])},
+      set_text:{description:'Set the problem statement q ($...$ for maths), the worked solution sol, the level, the field (topic) or the unit of the curriculum (unit). Give only the fields to change.',
+        params:obj({q:str(4000),sol:str(4000),level:oneOf(LEVELS),topic:oneOf(TOPICS),unit:str(40,'unit of the curriculum, e.g. "kinematics"')})},
+      set_part:{description:'Set part number `part` (0 is (a), 1 is (b) …); part equal to the current number of parts adds a new part. kind: num (a number with a unit), expr (a formula) or mc (multiple choice with choices and the index correct). answer is a number or a calculator formula (9.8, 2*sqrt(g*L)), never LaTeX; unit like m/s; tol is the tolerance in %; pts the points.',
+        params:obj({part:int(0,7),q:str(1000,'the question of this part'),kind:oneOf(['num','expr','mc']),answer:str(400),unit:str(24),tol:num(0,20),pts:num(0,100),
+          choices:arr(str(300),8,'the choices of a multiple-choice part, without their marks'),correct:int(0,7,'index of the right choice')},['part'])},
       remove_part:{description:'Remove part number `part` (a problem keeps at least one part).',params:obj({part:int(0,7)},['part'])},
       set_source:{description:'Where the problem comes from: own (written by the member), cited (based on a source, name it in text), permitted (used with permission, say whose).',
         params:obj({kind:oneOf(['own','cited','permitted']),text:str(200)},['kind'])},
@@ -42,6 +47,10 @@
         params:obj({title:str(80),objects:SCENE_OBJECTS},['objects'])},
       remove_figure:{description:'Remove the figure.',params:obj({})},
       check:{description:'Read the writer\'s checks again (missing or unreadable answers, missing source).',params:obj({})},
+      make_similar:{description:'Make problems like the one in the writer with HaslaLab\'s variant maker (it writes them and solves each a second time to check): numbers changes only the numbers, context the situation, new the question type. The first opens in the writer, the others go into the member\'s list of drafts. Takes about a minute and counts against the member\'s daily variant runs.',
+        params:obj({count:int(1,5),mode:oneOf(VARY_MODES),level:oneOf(['easier','same','harder']),format:oneOf(['free','mc'])})},
+      generate_problem:{description:'Write new problems from a description with HaslaLab\'s problem maker (it writes the statement, answer and solution, recomputes each answer, and can draw a figure). The first opens in the writer, the others go into the member\'s list of drafts. Takes about 30 seconds and counts against the member\'s daily AI runs.',
+        params:obj({prompt:str(1500,'what the problem is about, with any values or conditions the member gave'),unit:str(60),level:oneOf(LEVELS),count:int(1,5),format:oneOf(['mc','short','written']),with_figure:bool()},['prompt'])},
       add_to_paper:{description:'Put the finished problem into the test paper (only when the member asked for it).',params:obj({})},
       open_paper:{description:'Switch the maker to the test-paper builder.',params:obj({})},
     },

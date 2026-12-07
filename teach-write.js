@@ -39,9 +39,11 @@
      extra: {text: string, fig: null | {src, w, h, alt}},   more text, an equation or a picture shown with the part
      subs: [Part, …]                sub-parts a(i), a(ii), … (only on lettered parts; then the part itself has no answer)
    }
-   window.HL_TEACH_WRITE.agent = {describe(), apply(draft, {merge = true})} lets an agent read and fill the open draft:
-   apply merges the given fields (parts and hints are replaced as a whole), saves, re-renders and returns the problems
-   still in the way of publishing, each {code, step, where, message}. */
+   window.HL_TEACH_WRITE.agent = {describe(), apply(draft, {merge = true}), add(drafts), snapshot(), restore(snapshot)}
+   lets an agent read and fill the open draft: apply merges the given fields (parts and hints are replaced as a whole),
+   saves, re-renders and returns the problems still in the way of publishing, each {code, step, where, message}; add puts
+   new drafts in the list (an import, the AI chat's similar or new problems) and opens the first; snapshot and restore
+   take the open draft and the list back to how they were (the chat's 되돌리기). */
 (function(){
   'use strict';
   const STORE='hlTeachWriteDrafts',OLD_KEY='hlTeachWrite';
@@ -321,7 +323,8 @@
           <label class="fld"><span>${T('그림 설명 (대체 텍스트, 공개 전 필수)','Picture description (alt text, needed to publish)')}</span><input data-f="${where==='main'?'fig.alt':'extra.fig.alt'}" maxlength="300" value="${esc(fig.alt)}" placeholder="${T('예: 경사각 30°인 빗면 위의 나무 토막','e.g. a block on a 30° incline')}"></label>`
         :`<p class="tw-dropnote">${label}</p>`}
         <div class="row"><label class="btnlike"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-file="${where}" hidden>${fig?T('다른 그림 고르기','Choose another picture'):T('그림 고르기','Choose a picture')}</label>
-          ${where==='main'?`<button type="button" data-act="fig-editor">${T('그림 편집기에서 가져오기','From the figure editor')}</button>`:''}${fig?`<button type="button" data-act="fig-del" data-where="${where}">${T('그림 빼기','Remove picture')}</button>`:''}</div></div>`;
+          ${where==='main'?`<button type="button" data-act="fig-editor">${T('그림 편집기에서 가져오기','From the figure editor')}</button>`:''}${where==='main'&&fig&&fig.scene&&ctx.editFigure?`<button type="button" data-act="fig-edit">${T('그림 편집기에서 고치기','Edit in the figure editor')}</button>`:''}${fig?`<button type="button" data-act="fig-del" data-where="${where}">${T('그림 빼기','Remove picture')}</button>`:''}</div>
+        ${where==='main'&&fig&&fig.scene&&ctx.editFigure?`<p class="note">${T('그림 편집기에서 고친 뒤 이 화면으로 돌아와 ‘그림 편집기에서 가져오기’ → ‘현재 브라우저 작업’을 고르면 고친 그림으로 바뀌어요.','After editing, come back here and choose "From the figure editor" → "Current browser draft" to use the edited figure.')}</p>`:''}</div>`;
     }
     function moreOptions(p,isSub){
       return `<details class="tw-more"${p.label||p.methods.length||p.extra.text||p.extra.fig||p.conds?' open':''}><summary>${T('더 보기','More options')}</summary>
@@ -540,6 +543,7 @@
       if(act==='add-hint'){if(w.hints.length<MAX_HINTS){w.hints.push('');changed();paintEdit();}return;}
       if(act==='del-hint'){w.hints.splice(+b.dataset.hi,1);changed();paintEdit();return;}
       if(act==='fig-del'){if(b.dataset.where==='main')w.fig=null;else{const p=target(b);if(p)p.extra.fig=null;}changed();paintEdit();return;}
+      if(act==='fig-edit'){if(w.fig&&w.fig.scene)ctx.editFigure(w.fig.scene);return;}
       if(act==='fig-editor'){ctx.pickFigure&&ctx.pickFigure(fig=>{w.fig={src:fig.src,w:fig.w,h:fig.h,alt:w.fig?.alt||'',...(fig.scene?{scene:fig.scene}:{})};changed();paintEdit();});return;}
       if(act==='paper'){const e=st.entry;e.paperKey=ctx.addToPaper(toOwn(w),e.paperKey,totalPts(w),{unit:w.unit});changed();paintEdit();say(T('시험지에 넣었어요.','Added to the paper.'),'ok');return;}
       if(act==='store'){ctx.saveToStorage(toOwn(w),box.querySelector('#twMsg'));return;}
@@ -566,7 +570,14 @@
     live={box,onInput,onChange,onClick,onKey,onPaste,onDrop,onSubmit,
       current:()=>st.entry,
       ensure(){if(!st.entry){const e={id:uid(),at:Date.now(),draft:blank(),paperKey:null,cloud:null,shared:null};store.items.unshift(e);openEntry(e);}return st.entry;},
-      repaint(){if(st.view==='edit')paintEdit();else paintList();},changed};
+      repaint(){if(st.view==='edit')paintEdit();else paintList();},changed,
+      /* new drafts from an import or an AI maker: the first opens, the others wait in the list */
+      add(drafts,{open=true}={}){const made=drafts.map(dr=>({id:uid(),at:Date.now(),draft:normalize(dr),paperKey:null,cloud:null,shared:null}));
+        store.items.unshift(...made);if(open&&made[0]){openEntry(made[0]);paintEdit();changed();}else{saveStore(store);if(st.view==='list')paintList();}return made.map(e=>e.id);},
+      snapshot:()=>({open:st.entry?.id||null,draft:st.entry?clone(st.entry.draft):null,ids:store.items.map(x=>x.id)}),
+      restore(s){if(!s||!Array.isArray(s.ids))return;const keep=new Set(s.ids);
+        for(let i=store.items.length-1;i>=0;i--)if(!keep.has(store.items[i].id))store.items.splice(i,1);
+        const e=s.open&&entryOf(s.open);if(e&&s.draft){e.draft=normalize(s.draft);openEntry(e);paintEdit();changed();}else{st.entry=null;st.view='list';store.open=null;saveStore(store);paintList();}}};
     if(st.view==='edit')paintEdit();else{paintList();loadCloudList();}
   }
 
@@ -576,6 +587,15 @@
       if(live&&live.current())return clone(live.current().draft);
       const s=loadStore(),e=s.items.find(x=>x.id===s.open);return e?clone(e.draft):null;
     },
+    /* new drafts (normalized here), the first opened in the writer; ids of the drafts */
+    add(drafts,opts){const list=(Array.isArray(drafts)?drafts:[drafts]).filter(x=>x&&typeof x==='object').slice(0,MAX_DRAFTS);
+      if(live)return live.add(list,opts);
+      const s=loadStore(),made=list.map(dr=>({id:uid(),at:Date.now(),draft:normalize(dr),paperKey:null,cloud:null,shared:null}));
+      s.items.unshift(...made);if(made[0]&&(!opts||opts.open!==false))s.open=made[0].id;saveStore(s);return made.map(e=>e.id);},
+    /* the open draft and the list as they are, and back to them (drafts added since are dropped) */
+    snapshot(){if(live)return live.snapshot();const s=loadStore(),e=s.items.find(x=>x.id===s.open);return{open:e?e.id:null,draft:e?clone(e.draft):null,ids:s.items.map(x=>x.id)};},
+    restore(snap){if(live){live.restore(snap);return;}if(!snap||!Array.isArray(snap.ids))return;const s=loadStore(),keep=new Set(snap.ids);
+      s.items=s.items.filter(x=>keep.has(x.id));const e=s.items.find(x=>x.id===snap.open);if(e&&snap.draft)e.draft=normalize(snap.draft);s.open=e?e.id:null;saveStore(s);},
     apply(input,{merge=true}={}){
       const problems=[];
       if(!input||typeof input!=='object'||Array.isArray(input))return[{code:'bad_draft',step:'',where:'',message:'Give the draft as a JSON object.'}];
@@ -595,6 +615,6 @@
     }
   };
 
-  window.HL_TEACH_WRITE={mount,toOwn,fromOwn,normalize,check,leaves,autoTitle,bandOf,levelOf,verdictFor,verdictText,blank,blankPart,agent,
+  window.HL_TEACH_WRITE={mount,toOwn,fromOwn,normalize,check,leaves,autoTitle,bandOf,levelOf,verdictFor,verdictText,blank,blankPart,agent,readImage,guessKind,
     LEVELS,SOURCES,TOPICS,BANDS,STEPS,KINDS,SHARE_TOPIC};
 })();

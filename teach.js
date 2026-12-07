@@ -1,14 +1,18 @@
-/* The Workshop's problem and test maker (#/workshop/make): put a test together from HaslaLab's problems, make number
-   variants of a problem written with named values (the answers computed by teach-tools.js), make new problems from one
-   with the AI (each checked by evaluating the stated calculation and by a second, independent solve), tag each problem
-   with a unit and a level for the exam blueprint, print the paper with its answer key and blueprint, or send the bank
-   problems to a class as an assignment. The server parts are /api/learn/variants and /api/learn/classes
-   (community/src/learn-services.js). The paper and the template being written are kept in this browser (localStorage) as
-   a draft; a signed-in teacher saves the paper into HaslaLab storage (보관함, folder "시험지", kind 'paper'), and once it
-   has a file there every change is saved back into that same file (PUT …/files/:id/content, community/src/workshop-storage.js);
-   "이 문제만 저장" keeps one problem in the folder "문제" (kind 'problem'), and "보관함에서 열기" opens either. The AI tab
-   writes new problems from a prompt (POST /api/workshop/ai/problem, community/src/workshop-ai.js), each with our own
-   check of its answer; a figure it draws is rendered with the figure editor's renderer (draw-render.mjs). There is no
+/* The Workshop's problem and test maker, two pages of teach.html.
+   문제 제작 (#/workshop/make, part=problem) is the problem writer (teach-write.js) with two ways in above it: 문제
+   불러오기 opens one of HaslaLab's problems (the bank below) or a problem file of the member's storage in the writer, and
+   사진으로 불러오기 sends a photo to POST /api/workshop/problem-from-image (community/src/workshop-problem-photo.js), which
+   reads its text and its figure; the figure comes back as a scene of the figure editor, drawn here with its renderer
+   (draw-render.mjs), so both can be edited. Similar and new problems are asked of Haneul in the AI chat (ai-chat.js): its
+   work mode (workshop-agent.js) calls the variant maker (/api/learn/variants, community/src/learn-services.js) or the
+   Workshop AI maker (/api/workshop/ai/problem, community/src/workshop-ai.js) from here and puts what they make straight
+   into the writer. Classes are run on the class page, not here.
+   시험지 제작 (#/workshop/paper, part=paper): put a test together from HaslaLab's problems and the member's own, tag each
+   problem with a unit and a level for the exam blueprint, print the paper with its answer key and blueprint, or send the
+   bank problems to a class as an assignment (/api/learn/classes). The paper is kept in this browser (localStorage) as a
+   draft; a signed-in teacher saves it into HaslaLab storage (보관함, folder "시험지", kind 'paper'), and once it has a
+   file there every change is saved back into that same file (PUT …/files/:id/content, community/src/workshop-storage.js);
+   "이 문제만 저장" keeps one problem in the folder "문제" (kind 'problem'), and "보관함에서 열기" opens either. There is no
    PDF file pipeline: printing goes through the browser's print dialog, so a PDF is not saved into storage from here. */
 (()=>{
   'use strict';
@@ -17,97 +21,47 @@
   const lang=params.get('lang')==='en'?'en':'ko',ko=lang==='ko',dark=params.get('theme')==='dark';
   document.documentElement.lang=lang;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.classList.toggle('embedded',embedded);
   const T=ko?{
-    title:'문제·시험지 만들기',lede:'하슬라랩 문제와 직접 쓴 문제로 시험지를 만듭니다. 숫자만 바꾼 문제를 여러 개 만들 수 있고, 시험지는 정답표, 이원목적분류표와 함께 인쇄하거나 PDF로 저장합니다.',
-    tabPaper:'시험지 만들기',tabTpl:'숫자 바꾼 문제',tabVar:'AI로 비슷한 문제',tabClass:'내 학급',
-    tpl:{title:'숫자 바꾼 문제',how:'문제 글에서 바꿀 값을 {m}처럼 중괄호로 적고, 값마다 범위와 간격을 정한 다음 답을 식으로 적으세요. 문제마다 답을 계산해 붙입니다.',
-      q:'문제 (바꿀 값은 {이름})',qPh:'질량 {m} kg인 공을 높이 {h} m에서 가만히 놓았다. 바닥에 닿기 직전 공의 속력은?',name:'값',min:'최소',max:'최대',step:'간격',
-      noNames:'문제 글에 {m}처럼 중괄호로 값을 적으면 여기에 범위를 정하는 칸이 생깁니다.',formula:'답 (식)',formulaPh:'sqrt(2 g h)',unit:'답의 단위',constants:'상수 (선택)',constPh:'g = 9.8',
-      sig:'유효숫자',bpUnit:'단원 (분류표용)',n:'몇 문제',make:'만들기',example:'예시 넣기',all:'모두 시험지에 넣기',allIn:n=>`${n}문제를 시험지에 넣었습니다.`,answer:'답',
-      syntax:'식은 계산기처럼 씁니다: 2*sqrt(g*h), v_0^2/(2g), m g sin(theta). 값 이름은 글자 하나(m, h), 아래 첨자가 붙은 글자(v_0), 그리스 문자 이름(theta)만 됩니다.',
-      err:{no_template:'문제 글을 적으세요.',no_values:'바꿀 값을 {m}처럼 중괄호로 적으세요.',too_many_values:'바꿀 값은 8개까지입니다.',bad_name:n=>`{${n}}: 값 이름은 m, v_0, theta처럼 적어야 식에서 읽을 수 있습니다.`,
-        no_range:n=>`{${n}}의 범위를 정하세요.`,bad_range:n=>`{${n}}: 최소가 최대보다 작고 간격이 0보다 커야 합니다.`,no_formula:'답을 계산할 식을 적으세요.',bad_formula:'답 식을 읽지 못했습니다.',
-        unknown_in_formula:n=>`식의 ${n}이(가) 문제의 값이나 상수에 없습니다.`,no_valid_values:'이 범위에서는 답을 계산할 수 없습니다. 0으로 나누거나 음수의 제곱근이 되는지 보세요.',bad_constants:'상수는 g = 9.8, c = 3e8처럼 적으세요.'}},
+    title:'문제·시험지 만들기',lede:'하슬라랩 문제와 직접 쓴 문제로 시험지를 만듭니다. 시험지는 정답표, 이원목적분류표와 함께 인쇄하거나 PDF로 저장합니다.',
     bp:{title:'이원목적분류표',unit:'단원',level:'수준',levels:{know:'지식',understand:'이해',apply:'적용',analyze:'분석'},attach:'분류표 붙이기',total:'합계',items:n=>`${n}문항`,
       note:'문항마다 단원과 수준을 고르면 아래 표가 채워집니다.',nos:'문항'},
     bank:'문제 고르기',source:'문제 출처',unit:'단원',level:'난이도',all:'전체',search:'검색',searchPh:'낱말이나 수식',
-    srcKr:'국내 학력평가 · 모의고사 (객관식)',add:'넣기',added:'넣음',vary:'비슷한 문제',more:'더 보기',none:'맞는 문제가 없습니다.',loading:'불러오는 중…',
+    srcKr:'국내 학력평가 · 모의고사 (객관식)',add:'넣기',added:'넣음',more:'더 보기',none:'맞는 문제가 없습니다.',loading:'불러오는 중…',
     paper:'시험지',pTitle:'시험 이름',pSchool:'학교 · 학원',pInfo:'학년 · 반 · 날짜',pMin:'시간 (분)',pNote:'안내 (선택)',pts:'점',total:'총점',
     two:'2단으로',key:'정답표 붙이기 (시험지 뒤 새 쪽)',sol:'해설 붙이기',space:'풀이 칸 두기',print:'인쇄 · PDF 저장',clear:'비우기',clearAsk:'시험지를 비울까요?',
     empty:'왼쪽에서 문제를 넣으세요.',own:'직접 만든 문제',up:'위로',down:'아래로',del:'빼기',
     assign:'학급 과제로 보내기',assignNote:'직접 만든 문제는 과제로 보낼 수 없어 빠집니다. 학생은 문제 풀기 화면에서 풀고, 진도는 내 학급에서 봅니다.',
     noClass:'아직 학급이 없습니다.',makeClass:'학급 만들기',classPick:'학급',sent:'과제로 보냈습니다.',
-    vSrc:'바탕 문제',vOther:'다른 문제로',vFig:'그림이 있는 문제입니다. AI는 글만 읽으므로, 그림에 있는 조건은 문제 직접 입력에 글로 적어 주세요.',vPick:'왼쪽 목록이나 시험지에서 \'비슷한 문제\'를 누르거나, 문제를 직접 붙여 넣으세요.',vOwn:'문제 직접 입력 (수식은 $...$)',vAns:'답 (선택)',
-    vN:'몇 문제',vMode:'바꾸는 방식',vLevel:'난이도',vFormat:'형식',
-    modes:{numbers:'숫자만 바꾸기',context:'상황 바꾸기',new:'새 유형'},levels:{easier:'조금 쉽게',same:'비슷하게',harder:'조금 어렵게'},formats:{free:'주관식',mc:'객관식'},
-    make:'만들기',making:'만드는 중입니다. 문제마다 따로 한 번 더 풀어 확인하느라 1분 정도 걸립니다.',left:n=>`오늘 ${n}번 더 만들 수 있습니다.`,
-    calcOk:'계산식이 답과 맞음',calcBad:'계산식이 답과 다름',calcNone:'계산식 없음',checkOk:'따로 풀어도 같은 답',checkBad:'따로 푼 답이 다름',checkNone:'따로 풀기 실패',
-    verify:'두 확인이 모두 맞아도 정답을 보장하지는 않습니다. 시험에 쓰기 전에 직접 풀어 보세요.',
-    q:'문제',a:'답',unitL:'단위',solL:'해설',choices:'선택지 (한 줄에 하나, 정답 앞에 *)',why:'오답 선택지가 나온 실수',toPaper:'시험지에 넣기',inPaper:'시험지에 넣었습니다.',
-    login:'로그인하면 AI 문제 만들기와 학급 과제를 쓸 수 있습니다. 시험지 만들기와 인쇄는 로그인 없이 됩니다.',loginBtn:'로그인',
-    keyTitle:'정답',name:'이름',number:'번호',src:'출처',fig:'그림',editFig:'그림 고치기',drawFig:'그림 그려 넣기',
+    login:'로그인하면 시험지를 보관함에 저장하고 학급 과제로 보낼 수 있습니다. 시험지 만들기와 인쇄는 로그인 없이 됩니다.',loginBtn:'로그인',
+    keyTitle:'정답',name:'이름',number:'번호',src:'출처',fig:'그림',
     err:{variant_limit:'오늘 만들 수 있는 횟수를 다 썼습니다. 교사 플랜은 하루 40번입니다.',ai_failed:'AI가 문제를 만들지 못했습니다. 다시 시도해 주세요.',ai_unavailable:'AI를 지금 쓸 수 없습니다.',
       login_required:'로그인하세요.',rate_limited:'잠시 뒤에 다시 시도해 주세요.',bad_source:'바탕 문제를 넣으세요.',bad_items:'과제로 보낼 문제가 없습니다.',bad_title:'시험 이름을 입력하세요.',class_not_found:'학급을 찾지 못했습니다.'}
   }:{
-    title:'Problems and tests',lede:'Build a test from HaslaLab problems and your own. Make several versions of a problem with different numbers, and print the paper with its answer key and exam blueprint or save it as a PDF.',
-    tabPaper:'Build a test',tabTpl:'Number variants',tabVar:'Similar problems (AI)',tabClass:'My classes',
-    tpl:{title:'Number variants',how:'Write the problem with the values to change in braces, like {m}. Give each value a range and a step, then write the answer as a formula. Each version gets its own computed answer.',
-      q:'Problem (values to change in {braces})',qPh:'A ball of mass {m} kg is released from rest at a height of {h} m. How fast is it moving just before it hits the floor?',name:'Value',min:'Min',max:'Max',step:'Step',
-      noNames:'Write a value in braces, like {m}, and a row for its range appears here.',formula:'Answer (formula)',formulaPh:'sqrt(2 g h)',unit:'Answer unit',constants:'Constants (optional)',constPh:'g = 9.8',
-      sig:'Significant figures',bpUnit:'Unit (for the blueprint)',n:'How many',make:'Make',example:'Fill in an example',all:'Add all to the paper',allIn:n=>`Added ${n} to the paper.`,answer:'Answer',
-      syntax:'Write formulas the way a calculator takes them: 2*sqrt(g*h), v_0^2/(2g), m g sin(theta). A value is named by one letter (m, h), a letter with a subscript (v_0) or a Greek letter name (theta).',
-      err:{no_template:'Write the problem.',no_values:'Put the values to change in braces, like {m}.',too_many_values:'Up to 8 values can change.',bad_name:n=>`{${n}}: name values like m, v_0 or theta so the formula can read them.`,
-        no_range:n=>`Give {${n}} a range.`,bad_range:n=>`{${n}}: the minimum must not exceed the maximum and the step must be above 0.`,no_formula:'Write the formula for the answer.',bad_formula:'The answer formula could not be read.',
-        unknown_in_formula:n=>`${n} in the formula is not a value of the problem or a constant.`,no_valid_values:'No answer can be computed in these ranges. Check for division by zero or a root of a negative number.',bad_constants:'Write constants like g = 9.8, c = 3e8.'}},
+    title:'Problems and tests',lede:'Build a test from HaslaLab problems and your own, and print the paper with its answer key and exam blueprint or save it as a PDF.',
     bp:{title:'Exam blueprint',unit:'Unit',level:'Level',levels:{know:'Knowledge',understand:'Understanding',apply:'Application',analyze:'Analysis'},attach:'Add the blueprint',total:'Total',items:n=>`${n} item${n===1?'':'s'}`,
       note:'Pick a unit and a level for each problem and the table below fills in.',nos:'No.'},
     bank:'Pick problems',source:'Source',unit:'Topic',level:'Difficulty',all:'All',search:'Search',searchPh:'a word or a formula',
-    srcKr:'Korean national practice exams (multiple choice, Korean)',add:'Add',added:'Added',vary:'Similar',more:'More',none:'No problems match.',loading:'Loading…',
+    srcKr:'Korean national practice exams (multiple choice, Korean)',add:'Add',added:'Added',more:'More',none:'No problems match.',loading:'Loading…',
     paper:'Test paper',pTitle:'Test name',pSchool:'School',pInfo:'Class and date',pMin:'Time (min)',pNote:'Instructions (optional)',pts:'pts',total:'Total',
     two:'Two columns',key:'Answer key (new page after the test)',sol:'Solutions',space:'Working space',print:'Print or save as PDF',clear:'Clear',clearAsk:'Clear the paper?',
     empty:'Add problems from the list.',own:'your own',up:'Up',down:'Down',del:'Remove',
     assign:'Send to a class',assignNote:'Problems you wrote are left out of assignments. Students solve the rest on the practice page; you see progress under My classes.',
     noClass:'No classes yet.',makeClass:'Make a class',classPick:'Class',sent:'Sent as an assignment.',
-    vSrc:'Source problem',vOther:'Use another problem',vFig:'This problem has a figure. The AI reads only the text, so describe what the figure shows when you type the problem yourself.',vPick:'Press "Similar" on a problem in the list or the paper, or paste a problem.',vOwn:'Type a problem ($...$ for math)',vAns:'Answer (optional)',
-    vN:'How many',vMode:'What changes',vLevel:'Difficulty',vFormat:'Format',
-    modes:{numbers:'Numbers only',context:'New situation',new:'New question type'},levels:{easier:'A little easier',same:'About the same',harder:'A little harder'},formats:{free:'Free response',mc:'Multiple choice'},
-    make:'Make',making:'Working. Each problem is solved a second time to check it, so this takes about a minute.',left:n=>`${n} more today.`,
-    calcOk:'calculation matches the answer',calcBad:'calculation differs from the answer',calcNone:'no calculation given',checkOk:'second solve agrees',checkBad:'second solve disagrees',checkNone:'second solve failed',
-    verify:'Passing both checks does not prove the answer right. Solve each problem yourself before you use it.',
-    q:'Problem',a:'Answer',unitL:'Unit',solL:'Solution',choices:'Choices (one per line, * before the right one)',why:'The mistake behind each wrong choice',toPaper:'Add to the paper',inPaper:'Added to the paper.',
-    login:'Log in to make problems with the AI and to send assignments. Building and printing a paper works without an account.',loginBtn:'Log in',
-    keyTitle:'Answer key',name:'Name',number:'No.',src:'Sources',fig:'figure',editFig:'Edit the figure',drawFig:'Draw a figure',
+    login:'Log in to keep the paper in Storage and to send assignments. Building and printing a paper works without an account.',loginBtn:'Log in',
+    keyTitle:'Answer key',name:'Name',number:'No.',src:'Sources',fig:'figure',
     err:{variant_limit:'You have used today\'s runs. A teacher plan gives 40 a day.',ai_failed:'The AI could not write the problems. Try again.',ai_unavailable:'The AI is not available right now.',
       login_required:'Log in first.',rate_limited:'Try again in a moment.',bad_source:'Add a source problem.',bad_items:'No problems to send.',bad_title:'Enter a test name.',class_not_found:'Class not found.'}
   };
   /* storage (보관함) and the AI maker */
-  const X=ko?{tabAi:'AI로 문제 만들기',save:'보관함에 저장',open:'보관함에서 열기',saveOne:'이 문제만 저장',folderPaper:'시험지',folderProblem:'문제',
+  const X=ko?{save:'보관함에 저장',open:'보관함에서 열기',saveOne:'이 문제만 저장',folderPaper:'시험지',folderProblem:'문제',
       local:'이 기기에만 임시 저장되어 있습니다. 로그인하면 보관함에 저장됩니다.',unsaved:'아직 보관함에 저장하지 않았습니다.',cloud:(n,t)=>`보관함 ‘${n}’에 저장됨 · ${t}`,saving:'보관함에 저장하는 중…',
       savedOne:n=>`보관함 ‘${n}’에 저장했습니다.`,openTitle:'보관함에서 열기',papers:'시험지',problems:'문제',none:'저장한 것이 없습니다.',close:'닫기',opened:'열었습니다.',
       addedOne:'시험지에 넣었습니다.',badFile:'이 파일은 시험지나 문제 파일이 아닙니다.',replaceAsk:'지금 시험지를 보관함의 시험지로 바꿀까요? (지금 시험지가 보관함에 없으면 사라집니다)',
-      newPaper:'새 시험지',newAsk:'새 시험지를 시작할까요? 지금 시험지는 보관함에 저장된 그대로 남습니다.',
-      ai:{title:'AI로 문제 만들기',how:'만들고 싶은 문제를 적으면 AI가 문제, 답, 해설을 씁니다. 답은 하슬라랩이 따로 계산해 맞는지 확인하고, 객관식은 정답이 하나뿐인지 봅니다.',
-        prompt:'어떤 문제를 만들까요?',promptPh:'예) 빗면 위 물체의 운동, 마찰 계수 0.2, 가속도를 묻는 문제',unit:'단원 (선택)',level:'난이도',count:'몇 문제',format:'형식',model:'AI 모델',fig:'그림도 같이',
-        levels:{easy:'쉬움',medium:'보통',hard:'어려움',olympiad:'올림피아드'},formats:{mc:'객관식',short:'단답형',written:'서술형'},
-        auto:'자동 (가장 저렴한 모델)',notConf:'설정 안 됨',make:'만들기',making:'만드는 중입니다… 30초쯤 걸립니다.',left:n=>`오늘 ${n}번 더 만들 수 있습니다.`,
-        ok:'검증됨',mismatch:'확인 필요 · 계산이 답과 다름',unverified:'확인 필요 · 검산할 수 없음',fixed:'정답 번호를 계산에 맞게 고침',tplOk:'숫자 바꾼 문제 틀 있음',
-        answer:'답',solution:'해설',rubric:'채점 기준',toPaper:'시험지에 넣기',inPaper:'시험지에 넣었습니다.',toTpl:'숫자 바꾼 문제로',editFig:'그림 편집기에서 열기',noFig:'그림을 그리지 못했습니다. 그림 편집기에서 열어 보세요.',
-        verify:'검증됨은 AI가 적은 계산식을 하슬라랩이 다시 계산해 답과 같다는 뜻입니다. 시험에 쓰기 전에 직접 풀어 보세요.',
-        err:{ai_limit:'오늘 만들 수 있는 횟수를 다 썼습니다.',busy:'오늘은 AI 사용량이 많아 잠시 멈췄습니다. 내일 다시 시도해 주세요.',not_configured:'고른 AI 모델이 아직 설정되지 않았습니다. 다른 모델을 고르세요.',
-          ai_failed:'AI가 답하지 못했습니다. 다시 시도해 주세요.',ai_unusable:'AI의 답이 확인을 통과하지 못했습니다. 요청을 조금 바꿔 다시 시도해 주세요.',bad_prompt:'만들 문제를 1500자 안으로 적으세요.'}}}
-    :{tabAi:'Make with AI',save:'Save to Storage',open:'Open from Storage',saveOne:'Save this problem',folderPaper:'Test papers',folderProblem:'Problems',
+      newPaper:'새 시험지',newAsk:'새 시험지를 시작할까요? 지금 시험지는 보관함에 저장된 그대로 남습니다.'}
+    :{save:'Save to Storage',open:'Open from Storage',saveOne:'Save this problem',folderPaper:'Test papers',folderProblem:'Problems',
       local:'Kept on this device only. Log in to save to Storage.',unsaved:'Not saved to Storage yet.',cloud:(n,t)=>`Saved in Storage as “${n}” · ${t}`,saving:'Saving to Storage…',
       savedOne:n=>`Saved to Storage as “${n}”.`,openTitle:'Open from Storage',papers:'Test papers',problems:'Problems',none:'Nothing saved yet.',close:'Close',opened:'Opened.',
       addedOne:'Added to the paper.',badFile:'This file is not a test paper or a problem.',replaceAsk:'Replace the current paper with the one from Storage? (The current paper is lost unless it is in Storage.)',
-      newPaper:'New paper',newAsk:'Start a new paper? The current one stays in Storage as saved.',
-      ai:{title:'Make problems with AI',how:'Describe the problems you want and the AI writes them with answers and solutions. HaslaLab recomputes each answer, and checks that a multiple-choice problem has exactly one right choice.',
-        prompt:'What should the problems be about?',promptPh:'e.g. a block on an incline with friction 0.2; ask for the acceleration',unit:'Unit (optional)',level:'Level',count:'How many',format:'Format',model:'AI model',fig:'With a figure',
-        levels:{easy:'Easy',medium:'Medium',hard:'Hard',olympiad:'Olympiad'},formats:{mc:'Multiple choice',short:'Short answer',written:'Written'},
-        auto:'Auto (cheapest model)',notConf:'not set up',make:'Make',making:'Working… about 30 seconds.',left:n=>`${n} more today.`,
-        ok:'Verified',mismatch:'Check · the calculation differs from the answer',unverified:'Check · could not be recomputed',fixed:'Answer key corrected to match the calculation',tplOk:'has a number-variant template',
-        answer:'Answer',solution:'Solution',rubric:'Marking scheme',toPaper:'Add to the paper',inPaper:'Added to the paper.',toTpl:'Open as number variants',editFig:'Open in the figure editor',noFig:'The figure could not be drawn here. Open it in the figure editor.',
-        verify:'Verified means HaslaLab recomputed the AI\'s own calculation and it matches the answer. Solve each problem yourself before you use it.',
-        err:{ai_limit:'You have used today\'s runs.',busy:'AI use is paused for today because of high demand. Try again tomorrow.',not_configured:'That AI model is not set up yet. Pick another one.',
-          ai_failed:'The AI did not answer. Try again.',ai_unusable:'The AI\'s answer did not pass the checks. Rephrase the request and try again.',bad_prompt:'Describe the problems in at most 1500 characters.'}}};
+      newPaper:'New paper',newAsk:'Start a new paper? The current one stays in Storage as saved.'};
   /* sharing the paper in 작품 공유 (share-publish.js, share-makers.js) */
   const SH=ko?{share:'공유하기',update:'공유 내용 업데이트',stop:'공유 취소',view:'작품 공유에서 보기',login:'로그인하면 이 시험지를 문제 세트로 작품 공유에 올릴 수 있습니다.',
       live:'작품 공유에 올라가 있습니다.',draft:'리믹스한 문제 세트입니다. 공유하기를 누르면 이 리믹스로 올라갑니다.',stopAsk:'공유를 취소할까요? 작품 공유 목록에서 사라집니다.',stopped:'공유를 취소했습니다.',
@@ -155,12 +109,13 @@
     const qHtml=x.b.map(b=>b.p?`<p>${esc(seg(b.p))}</p>`:b.mb!==undefined?`<p>$$${esc(b.mb)}$$</p>`:b.f?fig(b.f,b.w,b.h):'').join('');
     const choices=x.ch.map(c=>c.c.map(b=>b.p?esc(seg(b.p)):b.f?fig(b.f,b.w,b.h):'').join(' '));
     const plainCh=x.ch.map(c=>c.c.filter(b=>b.p).map(b=>seg(b.p)).join(' '));
-    return {key:'kr:'+x.id,id:x.id,src:x.src||'',by:x.by||'',unit:x.u,level:x.s,qHtml,q:text.join('\n\n'),choices,plainCh,mark:'①②③④⑤',answer:'①②③④⑤'[x.a-1]||'',answerPlain:plainCh[x.a-1]||'',sol:'',hasFig:x.b.some(b=>b.f)};
+    return {key:'kr:'+x.id,id:x.id,src:x.src||'',by:x.by||'',unit:x.u,level:x.s,qHtml,q:text.join('\n\n'),choices,plainCh,mark:'①②③④⑤',answer:'①②③④⑤'[x.a-1]||'',answerPlain:plainCh[x.a-1]||'',correct:x.a-1,sol:'',hasFig:x.b.some(b=>b.f),figs:x.b.filter(b=>b.f).map(b=>b.f)};
   }
   function fromTrack(t,name,x){
     const ans=x.type==='num'?`${+x.answer.value} ${x.answer.unit||''}`.trim():String.fromCharCode(65+x.answer)+'. '+(x.choices?.[x.answer]||'');
     return {key:t+':'+x.id,id:x.id,src:name,unit:x.unit,level:x.step,qHtml:textHtml(x.q),q:x.q,choices:(x.choices||[]).map(c=>esc(c)),plainCh:x.choices||[],mark:'ABCDE',
-      answer:x.type==='num'?ans:'('+String.fromCharCode(65+x.answer)+')',answerPlain:x.type==='num'?ans:x.choices[x.answer],sol:x.sol||'',hasFig:false};
+      answer:x.type==='num'?ans:'('+String.fromCharCode(65+x.answer)+')',answerPlain:x.type==='num'?ans:x.choices[x.answer],sol:x.sol||'',hasFig:false,
+      correct:x.type==='num'?-1:x.answer,num:x.type==='num'?{value:+x.answer.value,unit:x.answer.unit||''}:null};
   }
   async function loadSource(src,unit){
     if(src==='kr'){
@@ -191,36 +146,151 @@
   const figHtml=own=>{const f=figOf(own);return f?`<figure class="dfig"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${T.fig}"></figure>`:'';};
   /* the editor writes the paper while this page may be open in another tab */
   addEventListener('storage',e=>{if(e.key!==KEY)return;try{const p=JSON.parse(e.newValue||'null');if(p&&Array.isArray(p.items)){paper={...blank(),...p};cloudSoon();if(state.tab==='paper')paintPaper();}}catch(x){}});
-  /* the number-variant template being written, kept the same way */
-  const TPL_KEY='hlTeachTemplate';
-  const tplBlank=()=>({template:'',params:{},formula:'',unit:'',constants:'',sig:3,n:5,bpUnit:''});
-  let tpl=(()=>{try{const t=JSON.parse(localStorage.getItem(TPL_KEY)||'null');return t&&typeof t==='object'&&t.params&&typeof t.params==='object'?{...tplBlank(),...t}:tplBlank();}catch(e){return tplBlank();}})();
-  const saveTpl=()=>{try{localStorage.setItem(TPL_KEY,JSON.stringify(tpl));}catch(e){}};
   const TT=()=>window.HL_TEACH_TOOLS;
   const LEVELS=['know','understand','apply','analyze'];
   /* a problem's place in the blueprint: what the teacher picked, else the bank's unit and "understanding" */
   const bpOf=(p,item)=>({unit:p.bp?.unit??(item?unitName(item.unit):''),level:LEVELS.includes(p.bp?.level)?p.bp.level:'understand'});
 
-  /* two Workshop pages share this file: 문제 제작 (part=problem: write by hand first, then numbers changed or AI, the way
-     the Nova AI maker groups them) and 시험지 제작 (part=paper: the paper alone). A step that needs the other page moves
-     the top window there. */
-  const PART=params.get('part')==='paper'?'paper':'problem',PROBLEM_TABS=['write','tpl','vary','ai'];
-  const state={tab:PART==='paper'?'paper':PROBLEM_TABS.includes(params.get('tab'))?params.get('tab'):'write',tplOut:[],src:'ap1',unit:'',level:'',q:'',shown:30,list:[],source:null,variants:[],busy:false,me:null,plan:null,classes:null};
+  /* two Workshop pages share this file: 문제 제작 (part=problem: the writer, with a problem loaded from HaslaLab's problems,
+     from storage or from a photo to start from; similar and new problems are asked of Haneul in the AI chat, whose work
+     mode calls the makers below and puts what they make into the writer) and 시험지 제작 (part=paper: the paper alone).
+     A step that needs the other page moves the top window there. */
+  const PART=params.get('part')==='paper'?'paper':'problem';
+  const state={tab:PART==='paper'?'paper':'write',src:'ap1',unit:'',level:'',q:'',shown:30,list:[],busy:false,me:null,plan:null,classes:null};
+  /* the strings of the problem page's import bar and of its two ways in */
+  const IM=ko?{lede:'문제를 직접 쓰거나, 하슬라랩 문제·보관함의 문제·문제 사진을 불러와 고칩니다. 만든 문제는 시험지 제작에서 시험지로 엮습니다.',
+      load:'문제 불러오기',photo:'사진으로 불러오기',how:'하슬라랩 문제나 보관함의 문제를 불러와 고치거나, 문제 사진을 올리면 글과 그림을 사진 그대로 옮겨 드립니다. 불러온 글과 그림은 아래에서 고칠 수 있습니다.',
+      ai:'비슷한 문제나 새 문제는 하늘 AI에게 말하면 바로 만들어 넣어 줍니다.',aiBtn:'하늘 AI에게 말하기',
+      login:'로그인하면 사진으로 불러오기와 하늘 AI의 문제 만들기를 쓸 수 있고, 초안이 보관함에도 저장됩니다.',
+      pickTitle:'문제 불러오기',bankTab:'하슬라랩 문제',storeTab:'내 보관함',open:'불러오기',opened:'불러온 문제를 열었습니다. 답과 풀이를 확인하세요.',
+      storeLogin:'보관함의 문제를 열려면 로그인하세요.',none:'보관함에 저장한 문제가 없습니다.',
+      reading:'사진을 읽는 중입니다. 30초쯤 걸립니다.',read:'사진에서 읽은 문제를 넣었습니다. 글과 그림이 사진과 같은지 확인하고, 답과 풀이를 채우세요.',
+      noFig:'그림은 옮기지 못했습니다. 그림 편집기에서 그리거나 그림을 넣으세요.',left:n=>`오늘 ${n}번 더 쓸 수 있습니다.`,
+      err:{scene_limit:'오늘 사진으로 불러올 수 있는 20번을 다 썼습니다.',not_problem:'사진에서 문제를 찾지 못했습니다. 문제가 잘 보이게 다시 찍어 주세요.',bad_photo:'이 사진은 쓸 수 없습니다.',
+        photo_failed:'사진을 읽지 못했습니다. 다시 시도해 주세요.',bad_image:'JPEG, PNG, WebP 사진만 됩니다.',image_too_large:'사진이 너무 큽니다.',ai_unavailable:'AI를 지금 쓸 수 없습니다.',
+        rate_limited:'잠시 뒤에 다시 시도해 주세요.',login_required:'로그인하세요.',network:'서버에 연결하지 못했습니다.',bad_file:'이 파일은 문제 파일이 아닙니다.',read:'이 사진을 열 수 없습니다. 다른 사진을 골라 주세요.'}}
+    :{lede:'Write a problem, or load one from HaslaLab\'s problems, your Storage or a photo and edit it. Put problems together into a test on the Test papers page.',
+      load:'Load a problem',photo:'Load from a photo',how:'Load one of HaslaLab\'s problems or one from your Storage to edit, or upload a photo of a problem and its text and figure are copied as they are. You can edit the loaded text and figure below.',
+      ai:'For similar or new problems, ask Haneul AI and it makes them and puts them in here.',aiBtn:'Ask Haneul AI',
+      login:'Log in to load from a photo and to have Haneul AI make problems; your drafts are then kept in Storage too.',
+      pickTitle:'Load a problem',bankTab:'HaslaLab problems',storeTab:'My Storage',open:'Load',opened:'Opened the problem. Check its answer and solution.',
+      storeLogin:'Log in to open the problems in your Storage.',none:'No problems saved in Storage.',
+      reading:'Reading the photo. This takes about 30 seconds.',read:'The problem read from the photo is in. Check that the text and figure match the photo, then add the answers and the solution.',
+      noFig:'The figure could not be copied. Draw it in the figure editor or add a picture.',left:n=>`${n} more today.`,
+      err:{scene_limit:'You have used today\'s 20 photo loads.',not_problem:'No problem was found in the photo. Take it again with the problem clearly visible.',bad_photo:'This photo cannot be used.',
+        photo_failed:'The photo could not be read. Try again.',bad_image:'Only JPEG, PNG and WebP photos.',image_too_large:'The photo is too large.',ai_unavailable:'The AI is not available right now.',
+        rate_limited:'Try again in a moment.',login_required:'Log in first.',network:'Could not reach the server.',bad_file:'This file is not a problem.',read:'This photo cannot be opened. Choose another one.'}};
 
   function shell(){
     if(PART==='problem'&&state.tab==='paper'){try{window.top.location.hash='#/workshop/paper';return;}catch(e){}}
-    if(PART==='paper'&&state.tab!=='paper'){try{window.top.location.hash='#/workshop/make?tab='+state.tab;return;}catch(e){}}
-    const tabs=PART==='paper'?[]:[['write',ko?'직접 쓰기':'Write a problem'],['tpl',T.tabTpl],['vary',T.tabVar],['ai',X.tabAi]];
-    $('app').innerHTML=`<div class="head"><div><h1>${PART==='paper'?(ko?'시험지 제작':'Test papers'):(ko?'문제 제작':'Problems')}</h1><p class="lede">${PART==='paper'?T.lede:(ko?'문제를 직접 쓰거나, 템플릿·숫자 바꾸기·AI로 만듭니다. 만든 문제는 시험지 제작에서 시험지로 엮습니다.':'Write a problem yourself, or make one from a template, by changing the numbers, or with AI. Put problems together into a test on the Test papers page.')}</p></div></div>
-      <div class="seg tabs" role="tablist">${tabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${state.tab===k}" data-tab="${k}" class="${state.tab===k?'on':''}">${n}</button>`).join('')}
-        <button type="button" data-class="1">${T.tabClass}</button></div>
-      <div id="loginNote"></div><div class="cols${state.tab==='write'?' write-only':''}"><section class="panel" id="bankPanel"></section><section class="panel" id="rightPanel"></section></div>
-      <datalist id="bpUnits">${[...(P()?.SUBTOPICS||new Map()).keys()].map(k=>`<option value="${esc(unitName(k))}">`).join('')}</datalist>`;
-    $('app').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;shell();});
-    $('app').querySelector('[data-class]').onclick=()=>window.top.location.assign('/#/classes');
-    if(!token()&&state.tab!=='tpl')$('loginNote').innerHTML=`<p class="note">${T.login} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;
-    paintBank();state.tab==='write'?paintWrite():state.tab==='paper'?paintPaper():state.tab==='tpl'?paintTpl():state.tab==='ai'?paintAi():paintVary();
+    if(PART==='paper'&&state.tab!=='paper'){
+      /* a problem of the paper to edit goes with the move, in this tab's sessionStorage */
+      if(state.writeEdit){try{sessionStorage.setItem('hlTeachEdit',JSON.stringify(state.writeEdit));}catch(e){}}
+      try{window.top.location.hash='#/workshop/make';return;}catch(e){}
+    }
+    const units=`<datalist id="bpUnits">${[...(P()?.SUBTOPICS||new Map()).keys()].map(k=>`<option value="${esc(unitName(k))}">`).join('')}</datalist>`;
+    if(PART==='problem'){
+      $('app').innerHTML=`<div class="head"><div><h1>${ko?'문제 제작':'Problems'}</h1><p class="lede">${IM.lede}</p></div></div>
+        <section class="imbar" aria-label="${esc(IM.load)}"><div class="row"><button type="button" class="primary" id="imLoad">${IM.load}</button>
+          <label class="btnlike" id="imPhotoL"><input type="file" accept="image/*" id="imPhoto" hidden>${IM.photo}</label></div>
+          <p class="note">${IM.how}</p>
+          <p class="imai"><span>${IM.ai}</span>${embedded?`<button type="button" id="imAi">${IM.aiBtn}</button>`:''}</p>
+          <p class="note" id="imMsg" role="status" aria-live="polite"></p><div id="loginNote"></div></section>
+        <div class="cols write-only"><section class="panel" id="rightPanel"></section></div>${units}`;
+      $('imLoad').onclick=()=>loadDialog();
+      $('imPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)photoImport(f);};
+      if($('imAi'))$('imAi').onclick=()=>openChat();
+      if(!token())$('loginNote').innerHTML=`<p class="note">${IM.login} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;
+      paintWrite();
+      return;
+    }
+    $('app').innerHTML=`<div class="head"><div><h1>${ko?'시험지 제작':'Test papers'}</h1><p class="lede">${T.lede}</p></div></div>
+      <div id="loginNote"></div><div class="cols"><section class="panel" id="bankPanel"></section><section class="panel" id="rightPanel"></section></div>${units}`;
+    if(!token())$('loginNote').innerHTML=`<p class="note">${T.login} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;
+    paintBank();paintPaper();
   }
+
+  /* ── 문제 불러오기: one of HaslaLab's problems or a problem file of the member's storage, opened in the writer ── */
+  const W=()=>window.HL_TEACH_WRITE;
+  const imSay=(t,cls)=>{const m=$('imMsg');if(m){m.className='note '+(cls||'');m.textContent=t;}};
+  /* new drafts into the writer: the first opens, the others wait in its list */
+  function openDrafts(list){const A=W()?.agent;if(!A||!list.length)return[];const ids=A.add(list);height();return ids;}
+  /* a bank problem as a draft of the writer: its text, its choices and right choice or its number answer, its first
+     picture (fetched from this site and made small enough to keep), and where it is from */
+  async function bankDraft(it){
+    const part=it.plainCh.length>=2&&it.correct>=0?{kind:'mc',choices:it.plainCh.slice(0,8),correct:Math.min(it.correct,7)}
+      :it.num?{kind:'num',answer:String(it.num.value),unit:it.num.unit||''}:{kind:'num',answer:'',unit:''};
+    const d={title:'',titleAuto:true,setup:it.q,parts:[part],sol:it.sol||'',source:{kind:'cited',text:[it.src,it.id].filter(Boolean).join(' ').slice(0,200)},unit:unitName(it.unit).slice(0,40)};
+    const f=it.figs?.[0];
+    if(f&&W()?.readImage){try{const r=await fetch('practice/fig/'+encodeURIComponent(f));if(r.ok){const b=await r.blob();const img=await W().readImage(new File([b],f,{type:b.type||'image/png'}));d.fig={...img,alt:''};}}catch(e){}}
+    return d;
+  }
+  async function loadDialog(){
+    let dlg=$('imDlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='imDlg';dlg.className='stdlg imdlg';document.body.append(dlg);}
+    let tab='bank';
+    const paint=async()=>{
+      dlg.innerHTML=`<div class="dlg-head"><h2>${IM.pickTitle}</h2><button type="button" data-x aria-label="${X.close}">✕</button></div>
+        <div class="seg" role="tablist">${[['bank',IM.bankTab],['store',IM.storeTab]].map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===tab}" data-k="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div>
+        <div id="imBody"></div><p class="note" id="imDlgMsg" role="status"></p>`;
+      dlg.querySelector('[data-x]').onclick=()=>dlg.close();
+      dlg.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{tab=b.dataset.k;paint();});
+      const body=$('imBody'),msg=$('imDlgMsg');
+      if(tab==='bank'){body.innerHTML='<section id="bankPanel"></section>';paintBank();return;}
+      if(!token()){body.innerHTML=`<p class="note">${IM.storeLogin} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;return;}
+      body.innerHTML=`<div class="dlg-list"><p class="note">${T.loading}</p></div>`;
+      let files=[];
+      try{files=(await api('/api/workshop/storage?kind=problem')).files||[];}catch(e){body.innerHTML=`<p class="bad">${esc(storeErr(e))}</p>`;return;}
+      const list=body.querySelector('.dlg-list');
+      list.innerHTML=files.length?files.map(f=>`<button type="button" class="dlg-file" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span>${esc(f.folder||'/')} · ${timeText(f.updated_at*1000)}</span></button>`).join(''):`<p class="empty">${IM.none}</p>`;
+      list.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
+        try{
+          const doc=await getDoc(b.dataset.id);
+          const own=doc?.format==='haslalab-problem'?cleanOwn(doc.item?.own):null;
+          const draft=doc?.format==='haslalab-problem'&&doc.draft&&typeof doc.draft==='object'?W().normalize(doc.draft):own?W().fromOwn(own):null;
+          if(!draft)throw Object.assign(new Error('bad'),{code:'bad_file'});
+          openDrafts([draft]);dlg.close();imSay(IM.opened,'ok');
+        }catch(e){msg.innerHTML=`<span class="bad">${esc(e.code==='bad_file'||e instanceof SyntaxError?IM.err.bad_file:storeErr(e))}</span>`;}
+      });
+    };
+    if(!dlg.open)dlg.showModal();
+    await paint();
+  }
+
+  /* ── 사진으로 불러오기: one photo, shrunk here (long side PHOTO_SIDE px, JPEG under PHOTO_BYTES), read by the Worker
+     (POST /api/workshop/problem-from-image, community/src/workshop-problem-photo.js): the statement, the parts and their
+     choices as printed, and the figure as a scene of the figure editor, drawn here with its renderer ── */
+  const PHOTO_SIDE=1600,PHOTO_BYTES=1400*1024;
+  async function shrinkPhoto(file){
+    const viaImg=()=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),0);};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('read'));};im.src=u;});
+    const img=window.createImageBitmap?await createImageBitmap(file,{imageOrientation:'from-image'}).catch(viaImg):await viaImg();
+    const w0=img.width||img.naturalWidth,h0=img.height||img.naturalHeight;if(!w0||!h0)throw new Error('read');
+    let scale=Math.min(1,PHOTO_SIDE/Math.max(w0,h0)),q=0.86;
+    for(let k=0;k<8;k++){
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w0*scale));c.height=Math.max(1,Math.round(h0*scale));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      const out=c.toDataURL('image/jpeg',q);if(out.length*3/4<=PHOTO_BYTES)return out;
+      if(q>0.6)q-=0.12;else scale*=0.8;
+    }
+    throw new Error('read');
+  }
+  async function photoImport(file){
+    if(!token()){const m=$('imMsg');m.className='note';m.innerHTML=`<span class="bad">${esc(IM.err.login_required)}</span> <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a>`;return;}
+    const lbl=$('imPhotoL');lbl.classList.add('busy');lbl.setAttribute('aria-disabled','true');$('imPhoto').disabled=true;
+    imSay(IM.reading);
+    try{
+      let image;try{image=await shrinkPhoto(file);}catch(e){throw Object.assign(new Error('read'),{code:'read'});}
+      let r;try{r=await api('/api/workshop/problem-from-image','POST',{image,lang});}catch(e){throw e.code?e:Object.assign(e,{code:'network'});}
+      const p=r.problem||{},fig=r.scene?await figFromScene(r.scene):null;
+      const parts=(Array.isArray(p.parts)?p.parts:[]).map((x,i)=>({q:x.q||'',label:x.label&&x.label!==String.fromCharCode(97+i)?x.label:'',
+        ...(Array.isArray(x.choices)&&x.choices.length>=2?{kind:'mc',choices:x.choices,correct:0}:{kind:'num'})}));
+      openDrafts([{title:p.title||'',titleAuto:!p.title,setup:p.setup||'',parts:parts.length?parts:[{}],fig:fig?{...fig,alt:p.figure||''}:null,
+        source:p.source?{kind:'cited',text:p.source}:{kind:'own',text:''}}]);
+      imSay([IM.read,!fig&&p.figure?IM.noFig:'',Number.isFinite(r.left)?IM.left(r.left):''].filter(Boolean).join(' '),'ok');
+    }catch(e){imSay(IM.err[e.code]||errText(e),'bad');}
+    finally{lbl.classList.remove('busy');lbl.removeAttribute('aria-disabled');$('imPhoto').disabled=false;}
+  }
+  /* the AI chat of the page around this frame (ai-chat.js listens for hl-ai-open) */
+  function openChat(text){try{const top=window.top;top.dispatchEvent(new top.CustomEvent('hl-ai-open',{detail:{text:text||''}}));}catch(e){}}
 
   async function paintBank(){
     const box=$('bankPanel');
@@ -248,13 +318,13 @@
     box.innerHTML=list.length?list.slice(0,state.shown).map(i=>`<div class="item${inPaper.has(i.key)?' added':''}" data-k="${esc(i.key)}"><div class="q">${i.qHtml}</div>
         ${i.choices.length&&!i.choices.every(c=>c.includes('<figure'))?`<div class="ch">${i.choices.map((c,n)=>`<span>${i.mark[n]}${i.mark==='ABCDE'?'.':''} ${c}</span>`).join('')}</div>`:''}
         <div class="bar"><span>${esc(unitName(i.unit))} · ${T.level} ${i.level}${i.src&&state.src==='kr'?' · '+esc(i.src):''}</span>
-        <span class="acts"><button type="button" data-vary>${T.vary}</button><button type="button" data-add${inPaper.has(i.key)?' disabled':''}>${inPaper.has(i.key)?T.added:T.add}</button></span></div></div>`).join('')
+        <span class="acts">${PART==='problem'?`<button type="button" class="primary" data-open>${IM.open}</button>`:`<button type="button" data-add${inPaper.has(i.key)?' disabled':''}>${inPaper.has(i.key)?T.added:T.add}</button>`}</span></div></div>`).join('')
       +(list.length>state.shown?`<button type="button" id="more">${T.more} (${list.length-state.shown})</button>`:''):`<p class="empty">${T.none}</p>`;
     typeset(box);
     box.querySelectorAll('.item').forEach(el=>{
       const it=byKey.get(el.dataset.k);
-      el.querySelector('[data-add]').onclick=()=>{paper.items.push({key:it.key,pts:3});save();paintItems();if(state.tab==='paper')paintPaper();};
-      el.querySelector('[data-vary]').onclick=()=>{state.source=it;state.tab='vary';shell();};
+      const ab=el.querySelector('[data-add]');if(ab)ab.onclick=()=>{paper.items.push({key:it.key,pts:3});save();paintItems();if(state.tab==='paper')paintPaper();};
+      const ob=el.querySelector('[data-open]');if(ob)ob.onclick=async()=>{ob.disabled=true;try{openDrafts([await bankDraft(it)]);$('imDlg')?.close();imSay(IM.opened,'ok');}finally{ob.disabled=false;}};
     });
     if($('more'))$('more').onclick=()=>{state.shown+=30;paintItems();};
     height();
@@ -278,7 +348,7 @@
         <label>${T.pMin}<input data-f="minutes" inputmode="numeric" value="${esc(paper.minutes)}"></label><label>${T.pNote}<input data-f="note" value="${esc(paper.note)}"></label></div>
       <div class="opts">${[['two',T.two],['key',T.key],['sol',T.sol],['space',T.space],['bp',T.bp.attach]].map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${paper[k]?' checked':''}>${n}</label>`).join('')}</div>
       <div class="plist">${items.length?items.map((x,i)=>`<div class="pitem" data-i="${i}"><span class="n">${i+1}</span><span class="t">${figOf(x.own)?`<img class="fthumb" src="${figOf(x.own).src}" alt="">`:''}${esc(label(x))}${x.own?`<span class="own">${T.own}</span>`:''}</span>
-        <input data-pts value="${esc(x.pts)}" inputmode="decimal" aria-label="${T.pts}"><span class="acts">${x.own?`<button type="button" data-edit>${ko?'고치기':'Edit'}</button><button type="button" data-one title="${X.saveOne}">${X.saveOne}</button>`:''}${x.own?`<button type="button" data-fig>${figOf(x.own) ? (ko?'그림 바꾸기':'Replace figure') : (ko?'그림 불러오기':'Import figure')}</button>`:''}<button type="button" data-up title="${T.up}">↑</button><button type="button" data-down title="${T.down}">↓</button><button type="button" data-vary>${T.vary}</button><button type="button" data-compute>${ko?"시뮬레이션으로 제작":"Make a simulation"}</button><button type="button" data-del title="${T.del}">✕</button></span>
+        <input data-pts value="${esc(x.pts)}" inputmode="decimal" aria-label="${T.pts}"><span class="acts">${x.own?`<button type="button" data-edit>${ko?'고치기':'Edit'}</button><button type="button" data-one title="${X.saveOne}">${X.saveOne}</button>`:''}${x.own?`<button type="button" data-fig>${figOf(x.own) ? (ko?'그림 바꾸기':'Replace figure') : (ko?'그림 불러오기':'Import figure')}</button>`:''}<button type="button" data-up title="${T.up}">↑</button><button type="button" data-down title="${T.down}">↓</button><button type="button" data-compute>${ko?"시뮬레이션으로 제작":"Make a simulation"}</button><button type="button" data-del title="${T.del}">✕</button></span>
         <span class="pbp"><input data-bpu list="bpUnits" maxlength="40" value="${esc(bpOf(x,x.item).unit)}" placeholder="${T.bp.unit}" aria-label="${T.bp.unit}"><select data-bpl aria-label="${T.bp.level}">${LEVELS.map(l=>`<option value="${l}"${bpOf(x,x.item).level===l?' selected':''}>${T.bp.levels[l]}</option>`).join('')}</select></span></div>`).join(''):`<p class="empty">${T.empty}</p>`}</div>
       ${items.length?`<details class="bpbox" id="bpBox"${paper.bp?' open':''}><summary>${T.bp.title}</summary><p class="note">${T.bp.note}</p><div id="bpTable"></div></details>`:''}
       <div class="row store-row"><button type="button" class="primary" id="stSave">${X.save}</button><button type="button" id="stOpen">${X.open}</button><button type="button" id="stNew">${X.newPaper}</button><span class="note" id="stStatus" role="status">${esc(cloudStatus())}</span></div>
@@ -300,7 +370,6 @@
       const fb=el.querySelector('[data-fig]');if(fb)fb.onclick=()=>importWorkshopFigure(paper.items[i]);
       const bpSet=()=>{paper.items[i].bp={unit:el.querySelector('[data-bpu]').value.trim().slice(0,40),level:el.querySelector('[data-bpl]').value};save();paintBlueprint(items);};
       el.querySelector('[data-bpu]').onchange=bpSet;el.querySelector('[data-bpl]').onchange=bpSet;
-      el.querySelector('[data-vary]').onclick=()=>{const x=items[i];state.source=x.own?{q:x.own.q,answerPlain:x.own.answer,sol:x.own.sol,plainCh:x.own.choices||[],qHtml:textHtml(x.own.q)}:x.item;state.tab='vary';shell();};
     });
     paintBlueprint(items);paintShare();
     $('stFigure').onclick=()=>importWorkshopFigure(null);
@@ -348,7 +417,7 @@
     const items=await Promise.all(paper.items.map(async p=>({...p,item:p.own?null:await itemOf(p.key).catch(()=>null)})));
     const rows=items.map(x=>({...bpOf(x,x.item),pts:x.pts}));
     const {store,...rest}=paper;
-    return {format:'haslalab-paper',version:1,saved_at:Date.now(),paper:rest,template:tpl,variants:state.tplOut.slice(0,30),blueprint:TT()?.blueprint(rows)||null};
+    return {format:'haslalab-paper',version:1,saved_at:Date.now(),paper:rest,blueprint:TT()?.blueprint(rows)||null};
   }
   async function saveCloud(quiet){
     const st=$('stStatus');
@@ -414,7 +483,6 @@
             const p=d.paper,str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
             paper={...blank(),title:str(p.title,120),school:str(p.school,120),info:str(p.info,120),minutes:str(p.minutes,120),note:str(p.note,120),
               ...Object.fromEntries(['two','key','sol','space','bp'].map(k=>[k,!!p[k]])),items:p.items.slice(0,200).map(cleanItem).filter(Boolean),store:{id:f.id,name:f.name,folder:f.folder,at:f.updated_at}};
-            if(d.template&&typeof d.template==='object'&&d.template.params&&typeof d.template.params==='object'){tpl={...tplBlank(),...d.template};saveTpl();}
             try{localStorage.setItem(KEY,JSON.stringify(paper));}catch(e){}
             dlg.close();state.tab='paper';shell();
           }else{
@@ -453,7 +521,9 @@
   function paintWrite(){
     const box=$('rightPanel'),W=window.HL_TEACH_WRITE;if(!box)return;
     if(!W||!window.HL_MATH?.grade){box.innerHTML=`<p class="note">${ko?'불러오는 중…':'Loading…'}</p>`;return;}
-    const edit=state.writeEdit;state.writeEdit=null;
+    let edit=state.writeEdit;state.writeEdit=null;
+    if(!edit){try{edit=JSON.parse(sessionStorage.getItem('hlTeachEdit')||'null');sessionStorage.removeItem('hlTeachEdit');}catch(e){edit=null;}
+      if(edit&&!(edit.own&&typeof edit.own==='object'))edit=null;}
     W.mount(box,{ko,esc,LX:t=>t,M:window.HL_MATH,textHtml,typeset,edit,
       pickFigure:cb=>{let local;try{local=JSON.parse(localStorage.getItem('hlDrawScene')||'null');}catch(e){}const P=window.HL_WORKSHOP_PROJECTS;P.pickFigure(P.client({base:API,token}),{local,height,allowIllustrations:true,onPick:cb});},
       addToPaper:(own,key,pts,bp)=>{const at=key?paper.items.findIndex(x=>x.key===key):-1;
@@ -461,6 +531,9 @@
         save();paintItems();return key;},
       saveToStorage:(own,out)=>saveProblem({key:'own:1',pts:3,own},out),
       shareOne:(own,say,opts)=>shareOne(own,say,opts),height,
+      /* the figure into the figure editor (draw.js takes it from this tab's sessionStorage once) */
+      editFigure:scene=>{try{sessionStorage.setItem('hlDrawOpenScene',JSON.stringify(scene));}catch(e){return;}
+        if(embedded)window.top.location.hash='#/workshop/draw';else location.assign('draw.html?lang='+lang);},
       /* the writer's drafts in the member's storage (보관함): problem files that also carry the draft */
       cloud:{on:()=>!!token(),list:async()=>(await api('/api/workshop/storage?kind=problem')).files||[],get:getDoc,
         put:({id,name,folder,data})=>putDoc({id,name,folder,kind:'problem',data})}});
@@ -507,51 +580,7 @@
     save();state.tab='paper';shell();say(SH.loaded(p.title));
   }
 
-  /* ── the AI maker: a prompt → checked problems (community/src/workshop-ai.js) ── */
-  const ai={busy:false,out:[],notes:[],models:null,left:null,f:{prompt:'',unit:'',level:'medium',count:3,format:'mc',model:'auto',withFigure:false}};
-  let importedCompute = null;
-  if (params.get('from') === 'compute') {
-    try {
-      importedCompute = JSON.parse(sessionStorage.getItem('hlWorkshopProblem') || 'null');
-      sessionStorage.removeItem('hlWorkshopProblem');
-    } catch {}
-  }
-  function useCompute(project) {
-    importedCompute = project;
-    const snippet = String(importedCompute.code || '').slice(0, 650);
-    const output = String(importedCompute.output || '').slice(0, 300);
-    ai.f.prompt = [ko ? '다음 시뮬레이션의 물리 조건을 바탕으로 문제를 만들어 줘. 코드나 출력만으로 확정할 수 없는 물리 조건은 필요하면 명시해 줘.' : 'Write a physics problem using this simulation. State any necessary assumptions missing from the code or output.',
-      String(importedCompute.title || '').slice(0, 80), String(importedCompute.description || '').slice(0, 250), snippet, output].filter(Boolean).join('\n\n');
-    ai.f.count = 1;
-  }
-  if (importedCompute) useCompute(importedCompute);
-  function pickCompute() {
-    const projects = window.HL_WORKSHOP_PROJECTS;
-    const trigger = $('aiImportCompute');
-    const dialog = document.createElement('dialog');
-    dialog.className = 'stdlg';
-    const close = document.createElement('button'), host = document.createElement('div');
-    close.type = 'button';
-    close.textContent = ko ? '닫기' : 'Close';
-    close.onclick = () => dialog.close();
-    dialog.append(close, host);
-    dialog.addEventListener('close', () => { dialog.remove(); if (trigger.isConnected) trigger.focus(); height(); }, {once:true});
-    document.body.append(dialog);
-    const library = projects.library(host, projects.client({base:API,token}), {
-      kind:'compute', unified:true, title:ko ? '전산물리 프로젝트' : 'Computational physics projects', height,
-      onOpen(raw) {
-        const {language, title, description, sources, figure} = raw || {};
-        if (!['python','c'].includes(language) || typeof sources?.[language] !== 'string') throw new Error(ko ? '전산물리 프로젝트를 읽을 수 없습니다.' : 'Could not read this simulation.');
-        useCompute({language,title,description,code:sources[language],figure});
-        dialog.close();
-        paintAi();
-        $('aiPrompt').focus();
-      }
-    });
-    dialog.showModal();
-    library.heading.focus();
-    height();
-  }
+  /* ── figures drawn from a scene (the AI's, a photo's): the figure editor's own renderer ── */
   let drawMods=null;
   const b64=s=>{const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(bin);};
   /* a scene → the paper's figure ({src, w, h, scene}) with the figure editor's own renderer, or null */
@@ -562,75 +591,6 @@
       const svg=R.renderSVG(scene,{width:640,...(view?{view}:{})}),m=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg),src='data:image/svg+xml;base64,'+b64(svg);
       return src.length<400000?{src,w:m?Math.round(+m[1]):640,h:m?Math.round(+m[2]):400,scene}:null;
     }catch(e){return null;}
-  }
-  function paintAi(){
-    const box=$('rightPanel'),A=X.ai,f=ai.f;
-    const opt=(k,n,sel)=>`<option value="${k}"${k===sel?' selected':''}>${n}</option>`;
-    const models=ai.models?ai.models.models:[{id:'gemini',model:'gemini',configured:true},{id:'gpt',model:'gpt',configured:true},{id:'claude',model:'claude',configured:true}];
-    box.innerHTML=`<h2>${A.title}${ai.left!=null?`<span class="plan">${A.left(ai.left)}</span>`:''}</h2><p class="note">${A.how}</p>
-      <div class="row"><button type="button" id="aiImportCompute">${ko?'전산물리 불러오기':'Import simulation'}</button></div>
-      ${importedCompute ? `<p class="note">${ko ? '연결된 전산물리 작품' : 'Linked simulation'} · ${esc(importedCompute.title || importedCompute.language)}</p>${figHtml({fig:importedCompute.figure})}<button type="button" class="btn" id="aiUseDraft">${ko?'시험지에 초안 추가':'Add a draft to the paper'}</button>` : ''}
-      <label class="fld">${A.prompt}<textarea id="aiPrompt" rows="4" maxlength="1500" placeholder="${esc(A.promptPh)}">${esc(f.prompt)}</textarea></label>
-      <div class="vform"><label>${A.unit}<input id="aiUnit" list="bpUnits" maxlength="60" value="${esc(f.unit)}"></label>
-        <label>${A.level}<select id="aiLevel">${Object.entries(A.levels).map(([k,n])=>opt(k,n,f.level)).join('')}</select></label>
-        <label>${A.count}<select id="aiCount">${[1,2,3,4,5].map(n=>opt(n,n,f.count)).join('')}</select></label>
-        <label>${A.format}<select id="aiFormat">${Object.entries(A.formats).map(([k,n])=>opt(k,n,f.format)).join('')}</select></label>
-        <label>${A.model}<select id="aiModel">${opt('auto',A.auto,f.model)}${models.map(m=>`<option value="${m.id}"${m.id===f.model?' selected':''}${m.configured?'':' disabled'}>${esc(m.model)}${m.configured?'':' ('+A.notConf+')'}</option>`).join('')}</select></label>
-        <label class="inl ck"><input type="checkbox" id="aiFig"${f.withFigure?' checked':''}> ${A.fig}</label></div>
-      <div class="row"><button type="button" class="primary" id="aiMake"${ai.busy?' disabled':''}>${A.make}</button><span id="aiMsg" class="note" role="status">${ai.busy?A.making:''}</span></div>
-      <p class="note">${A.verify}</p>${ai.notes.length?`<ul class="ainotes">${ai.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<div id="aiList"></div>`;
-    const read=()=>{f.prompt=$('aiPrompt').value;f.unit=$('aiUnit').value;f.level=$('aiLevel').value;f.count=+$('aiCount').value;f.format=$('aiFormat').value;f.model=$('aiModel').value;f.withFigure=$('aiFig').checked;};
-    box.querySelectorAll('textarea,input,select').forEach(el=>el.onchange=el.oninput=read);
-    $('aiMake').onclick=()=>{read();makeAi();};
-    $('aiImportCompute').onclick=pickCompute;
-    if ($('aiUseDraft')) $('aiUseDraft').onclick = () => {
-      const q = [importedCompute.title, importedCompute.description, importedCompute.output?.slice(0, 400)].filter(Boolean).join('\n').slice(0, 4000) || (ko ? '시뮬레이션을 실행하고 어떤 물리 관계가 나타나는지 설명하세요.' : 'Run the simulation and explain the physical relationship you observe.');
-      const fig = figOf({fig: importedCompute.figure}) ? importedCompute.figure : null;
-      paper.items.push(aiItem({stem:q, answer:'', fig}));
-      save();
-      state.tab = 'paper'; shell();
-    };
-    paintAiOut();
-    if(!ai.models)api('/api/workshop/ai/models').then(r=>{ai.models=r;if(r.left!=null)ai.left=r.left;if(state.tab==='ai'&&!ai.busy)paintAi();}).catch(()=>{ai.models={models}; });
-    height();
-  }
-  async function makeAi(){
-    const msg=$('aiMsg'),A=X.ai,f=ai.f;
-    if(!token()){msg.innerHTML=`<span class="bad">${T.err.login_required}</span> <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a>`;return;}
-    if(!f.prompt.trim()||f.prompt.length>1500){msg.innerHTML=`<span class="bad">${A.err.bad_prompt}</span>`;return;}
-    ai.busy=true;$('aiMake').disabled=true;msg.textContent=A.making;
-    try{
-      const r=await api('/api/workshop/ai/problem','POST',{prompt:f.prompt.trim(),unit:f.unit.trim(),level:f.level,count:f.count,format:f.format,model:f.model,withFigure:f.withFigure,lang});
-      ai.out=await Promise.all((r.problems||[]).map(async p=>({...p,fig:p.figure_scene?await figFromScene(p.figure_scene):figOf({fig:importedCompute?.figure}) ? importedCompute.figure : null,added:false})));
-      ai.notes=Array.isArray(r.notes)?r.notes:[];if(Number.isFinite(r.left))ai.left=r.left;
-      ai.busy=false;paintAi();
-    }catch(e){ai.busy=false;$('aiMake').disabled=false;msg.innerHTML=`<span class="bad">${esc(A.err[e.code]||errText(e))}</span>`;}
-  }
-  const aiItem=p=>({key:'own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pts:3,
-    own:{q:p.stem,answer:p.answer,unit:p.unit||'',sol:p.solution||'',...(p.choices?{choices:p.choices,correct:p.correct}:{}),...(p.rubric?.length?{rubric:p.rubric}:{}),...(p.fig?{fig:p.fig}:{})},
-    bp:{unit:ai.f.unit.trim().slice(0,40),level:ai.f.level==='easy'?'know':ai.f.level==='medium'?'understand':ai.f.level==='hard'?'apply':'analyze'},...(p.template?{template:p.template}:{})});
-  function paintAiOut(){
-    const box=$('aiList');if(!box)return;const A=X.ai;
-    const badge=c=>c.status==='verified'?`<span class="chk ok">✓ ${A.ok}</span>`:c.status==='mismatch'?`<span class="chk bad">✕ ${A.mismatch}</span>`:`<span class="chk">${A.unverified}</span>`;
-    box.innerHTML=ai.out.map((p,i)=>`<div class="variant aiv" data-i="${i}"><div class="checks">${badge(p.check||{})}${p.check?.mc==='fixed'?`<span class="chk bad">${A.fixed}</span>`:''}${p.template?`<span class="chk">${A.tplOk}</span>`:''}</div>
-      <div class="text">${textHtml(p.stem)}</div>
-      ${p.fig?`<figure class="dfig"><img src="${p.fig.src}" width="${p.fig.w}" height="${p.fig.h}" alt="${T.fig}"></figure>`:p.figure_scene?`<p class="note">${A.noFig}</p>`:''}
-      ${p.choices?`<ol class="aich">${p.choices.map((c,k)=>`<li class="${k===p.correct?'right':''}">${'①②③④⑤'[k]} ${esc(c)}</li>`).join('')}</ol>`:''}
-      <p class="tans"><b>${A.answer}</b> ${esc(p.answer)}${p.unit&&!String(p.answer).includes(p.unit)?' '+esc(p.unit):''}</p>
-      ${p.solution?`<details><summary>${A.solution}</summary>${textHtml(p.solution)}</details>`:''}
-      ${p.rubric?.length?`<details open><summary>${A.rubric}</summary><ul>${p.rubric.map(r=>`<li>${esc(r.desc)} <b>${r.pts}${ko?'점':' pts'}</b></li>`).join('')}</ul></details>`:''}
-      <div class="row"><button type="button" class="primary" data-take${p.added?' disabled':''}>${p.added?A.inPaper:A.toPaper}</button><button type="button" data-one>${X.saveOne}</button>
-        ${p.template?`<button type="button" data-tpl>${A.toTpl}</button>`:''}${p.figure_scene?`<button type="button" data-fig>${A.editFig}</button>`:''}<span class="note" data-msg></span></div></div>`).join('');
-    typeset(box);
-    box.querySelectorAll('.aiv').forEach(el=>{
-      const p=ai.out[+el.dataset.i],out=el.querySelector('[data-msg]');
-      const take=()=>{if(p.item)return p.item;p.item=aiItem(p);paper.items.push(p.item);p.added=true;save();return p.item;};
-      el.querySelector('[data-take]').onclick=()=>{take();paintAiOut();};
-      el.querySelector('[data-one]').onclick=()=>saveProblem(p.item||aiItem(p),out);
-      const tb=el.querySelector('[data-tpl]');if(tb)tb.onclick=()=>{const t=p.template;tpl={...tplBlank(),template:t.template,params:t.params,formula:t.formula,unit:t.unit||p.unit||'',constants:t.constants||'',bpUnit:ai.f.unit.trim()};saveTpl();state.tplOut=[];state.tab='tpl';shell();};
-      const fb=el.querySelector('[data-fig]');if(fb)fb.onclick=()=>{const it=take();try{localStorage.setItem('hlDrawEdit',JSON.stringify({key:it.key,scene:p.figure_scene}));}catch(e){}window.top.location.assign(embedded?'/#/workshop/draw':'draw.html');};
-    });
-    height();
   }
 
   async function assignBox(items){
@@ -683,60 +643,7 @@
     Promise.all(imgs.map(im=>im.complete?0:new Promise(r=>{im.loading='eager';im.onload=im.onerror=r;}))).then(()=>window.print());
   }
 
-  /* ── number variants: a template with named values, the answers computed in this browser ── */
-  const EXAMPLE=ko?{template:'질량 {m} kg인 공을 높이 {h} m에서 가만히 놓았다. 공기 저항을 무시할 때, 바닥에 닿기 직전 공의 속력은? (중력 가속도 $g = 9.8\\ \\mathrm{m/s^2}$)',
-      params:{m:{min:0.5,max:3,step:0.5},h:{min:2,max:20,step:1}},formula:'sqrt(2 g h)',unit:'m/s',constants:'g = 9.8',sig:3,n:5,bpUnit:unitName('mechanics/energy')}
-    :{template:'A ball of mass {m} kg is released from rest at a height of {h} m. Ignoring air resistance, how fast is it moving just before it hits the floor? ($g = 9.8\\ \\mathrm{m/s^2}$)',
-      params:{m:{min:0.5,max:3,step:0.5},h:{min:2,max:20,step:1}},formula:'sqrt(2 g h)',unit:'m/s',constants:'g = 9.8',sig:3,n:5,bpUnit:unitName('mechanics/energy')};
-  const tplErr=e=>{const f=T.tpl.err[e.code];return typeof f==='function'?f(e.name):f||e.code;};
-  function paintTpl(){
-    const box=$('rightPanel'),L=T.tpl;
-    box.innerHTML=`<h2>${L.title}<button type="button" class="link" id="tEx">${L.example}</button></h2><p class="note">${L.how}</p>
-      <label class="fld">${L.q}<textarea id="tTpl" rows="5" placeholder="${esc(L.qPh)}">${esc(tpl.template)}</textarea></label>
-      <div id="tParams"></div>
-      <div class="two"><label class="fld">${L.formula}<input id="tFormula" class="mono" value="${esc(tpl.formula)}" placeholder="${esc(L.formulaPh)}" autocomplete="off" spellcheck="false"></label><label class="fld">${L.unit}<input id="tUnit" value="${esc(tpl.unit)}" placeholder="m/s"></label></div>
-      <div class="fpre" id="tPre" aria-live="polite"></div>
-      <div class="two"><label class="fld">${L.constants}<input id="tConst" class="mono" value="${esc(tpl.constants)}" placeholder="${esc(L.constPh)}" spellcheck="false"></label><label class="fld">${L.sig}<select id="tSig">${[2,3,4].map(n=>`<option${n===+tpl.sig?' selected':''}>${n}</option>`).join('')}</select></label></div>
-      <label class="fld">${L.bpUnit}<input id="tBp" list="bpUnits" maxlength="40" value="${esc(tpl.bpUnit)}"></label>
-      <p class="note">${L.syntax}</p>
-      <div class="row"><label class="inl">${L.n}<select id="tN">${[1,2,3,4,5,6,8,10,12,15,20].map(n=>`<option${n===+tpl.n?' selected':''}>${n}</option>`).join('')}</select></label><button type="button" class="primary" id="tMake">${L.make}</button><span id="tMsg" class="note" role="status"></span></div>
-      <div id="tList"></div>`;
-    const sync=()=>{
-      const names=TT().namesIn($('tTpl').value);
-      for(const n of names)if(!tpl.params[n])tpl.params[n]={min:1,max:10,step:1};
-      const rows=names.map(n=>{const p=tpl.params[n];return `<tr data-n="${esc(n)}"><th scope="row" class="mono">{${esc(n)}}</th>${['min','max','step'].map(k=>`<td><input data-k="${k}" inputmode="decimal" value="${esc(p[k])}" aria-label="${esc(n)} ${L[k]}"></td>`).join('')}</tr>`;}).join('');
-      $('tParams').innerHTML=names.length?`<table class="ptab"><thead><tr><th>${L.name}</th><th>${L.min}</th><th>${L.max}</th><th>${L.step}</th></tr></thead><tbody>${rows}</tbody></table>`:`<p class="note">${L.noNames}</p>`;
-      $('tParams').querySelectorAll('tr[data-n]').forEach(tr=>tr.querySelectorAll('input').forEach(i=>i.oninput=()=>{tpl.params[tr.dataset.n][i.dataset.k]=i.value.trim();saveTpl();}));
-      height();
-    };
-    const pre=()=>{const tex=window.HL_MATH?.preview($('tFormula').value);$('tPre').innerHTML=tex?`$${esc(tex)}$${tpl.unit?' '+esc(tpl.unit):''}`:'';typeset($('tPre'));};
-    let tm;$('tTpl').oninput=()=>{tpl.template=$('tTpl').value;saveTpl();clearTimeout(tm);tm=setTimeout(sync,200);};
-    $('tFormula').oninput=()=>{tpl.formula=$('tFormula').value;saveTpl();pre();};
-    for(const [id,k] of [['tUnit','unit'],['tConst','constants'],['tBp','bpUnit']])$(id).oninput=()=>{tpl[k]=$(id).value;saveTpl();if(k==='unit')pre();};
-    $('tSig').onchange=()=>{tpl.sig=+$('tSig').value;saveTpl();};$('tN').onchange=()=>{tpl.n=+$('tN').value;saveTpl();};
-    $('tEx').onclick=()=>{tpl={...tplBlank(),...JSON.parse(JSON.stringify(EXAMPLE))};saveTpl();state.tplOut=[];paintTpl();};
-    $('tMake').onclick=makeTpl;
-    sync();pre();paintTplOut();
-  }
-  function makeTpl(){
-    const msg=$('tMsg'),consts=TT().constants(tpl.constants);
-    if(consts===null){msg.innerHTML=`<span class="bad">${esc(T.tpl.err.bad_constants)}</span>`;return;}
-    const r=TT().variants({template:tpl.template,params:tpl.params,formula:tpl.formula,constants:consts},+tpl.n||5,{sig:+tpl.sig||3});
-    if(r.errors.length){msg.innerHTML=r.errors.map(e=>`<span class="bad">${esc(tplErr(e))}</span>`).join('<br>');state.tplOut=[];paintTplOut();return;}
-    msg.textContent='';state.tplOut=r.items.map(x=>({...x,unit:tpl.unit,bpUnit:tpl.bpUnit.trim(),added:false}));paintTplOut();
-  }
-  function paintTplOut(){
-    const box=$('tList');if(!box)return;const L=T.tpl,out=state.tplOut;
-    const add=v=>{paper.items.push({key:'own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pts:3,own:{q:v.text,answer:v.answerText,unit:v.unit,sol:''},bp:{unit:v.bpUnit,level:'apply'}});v.added=true;};
-    box.innerHTML=out.length?`<div class="row"><button type="button" id="tAll">${L.all}</button><span class="note" id="tAllMsg"></span></div>`+out.map((v,i)=>`<div class="variant tv" data-i="${i}"><div class="text"><span class="vno">${i+1}</span>${textHtml(v.text)}</div>
-      <p class="tans"><b>${L.answer}</b> ${esc(v.answerText)}${v.unit?' '+esc(v.unit):''}</p><div class="row"><button type="button" class="primary" data-take${v.added?' disabled':''}>${v.added?T.inPaper:T.toPaper}</button></div></div>`).join(''):'';
-    typeset(box);
-    box.querySelectorAll('.tv').forEach(el=>{const v=out[+el.dataset.i];el.querySelector('[data-take]').onclick=()=>{add(v);save();paintTplOut();};});
-    if($('tAll'))$('tAll').onclick=()=>{const left=out.filter(v=>!v.added);left.forEach(add);save();paintTplOut();$('tAllMsg').textContent=L.allIn(left.length);};
-    height();
-  }
-
-  /* ── variants ── */
+  /* ── the checks of a similar problem (/api/learn/variants): its own calculation and a second solve against its answer ── */
   function answerObj(s){
     const M=window.HL_MATH;if(!M||!s)return null;
     const lead=/^\s*([-+]?\d[\d.,]*(?:\s*[eE][-+]?\d+)?(?:\s*[*×x]\s*10\s*\^\s*\(?[-+]?\d+\)?)?)/.exec(s);
@@ -750,112 +657,100 @@
     const input=lead&&a.kind==='num'?lead[1].replace(/,/g,'').replace(/[×x]/,'*'):given;
     try{return window.HL_MATH.check(input,a,tol).ok;}catch(e){return false;}
   }
-  function paintVary(){
-    const box=$('rightPanel'),s=state.source;
-    box.innerHTML=`<h2>${T.vSrc}${state.plan?`<span class="plan">${T.left(state.plan.variantLeft??0)}</span>`:''}</h2>
-      ${s?`<div class="srcbox">${s.qHtml||textHtml(s.q)}</div><div class="row"><button type="button" class="back" id="vReset">✕ ${T.vOther}</button></div>${s.hasFig?`<p class="note">${T.vFig}</p>`:''}`:
-        `<p class="note">${T.vPick}</p><label class="fld"><textarea id="vOwn" rows="5" placeholder="${T.vOwn}"></textarea></label><label class="fld"><input id="vAns" placeholder="${T.vAns}"></label>`}
-      <div class="vform"><label>${T.vN}<select id="vN">${[1,2,3,4,5].map(n=>`<option${n===3?' selected':''}>${n}</option>`).join('')}</select></label>
-        <label>${T.vMode}<select id="vMode">${Object.entries(T.modes).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
-        <label>${T.vLevel}<select id="vLevel">${Object.entries(T.levels).map(([k,n])=>`<option value="${k}"${k==='same'?' selected':''}>${n}</option>`).join('')}</select></label>
-        <label>${T.vFormat}<select id="vFormat">${Object.entries(T.formats).map(([k,n])=>`<option value="${k}"${(s?.plainCh?.length?'mc':'free')===k?' selected':''}>${n}</option>`).join('')}</select></label></div>
-      <div class="row"><button type="button" class="primary" id="vMake"${state.busy?' disabled':''}>${T.make}</button><span id="vMsg" class="note">${state.busy?T.making:''}</span></div>
-      <p class="note">${T.verify}</p><div id="vList"></div>`;
-    typeset(box);
-    if($('vReset'))$('vReset').onclick=()=>{state.source=null;paintVary();};
-    $('vMake').onclick=make;
-    paintVariants();
-    if(token()&&!state.plan)api('/api/learn/plan').then(p=>{state.plan=p;if(state.tab==='vary'){const el=box.querySelector('h2');if(el&&!el.querySelector('.plan'))el.insertAdjacentHTML('beforeend',`<span class="plan">${T.left(p.variantLeft??0)}</span>`);}}).catch(()=>{});
-    height();
-  }
-  async function make(){
-    if(!token()){$('vMsg').innerHTML=`<span class="bad">${T.err.login_required}</span>`;return;}
-    const s=state.source;
-    const source=s?{q:s.q,answer:s.answerPlain||'',sol:s.sol||'',choices:s.plainCh||[]}:{q:($('vOwn').value||'').trim(),answer:($('vAns').value||'').trim()};
-    if(!source.q){$('vMsg').innerHTML=`<span class="bad">${T.err.bad_source}</span>`;return;}
-    state.busy=true;$('vMake').disabled=true;$('vMsg').textContent=T.making;
-    try{
-      const r=await api('/api/learn/variants','POST',{source,n:+$('vN').value,mode:$('vMode').value,level:$('vLevel').value,format:$('vFormat').value,lang});
-      state.variants=r.variants.map(v=>({...v,calcOk:agree(v.calc,v.answer,0.02),checkOk:v.choices?agreeChoice(v):agree(v.check,v.answer,0.03)}));
-      if(state.plan)state.plan.variantLeft=r.left;
-      state.busy=false;paintVary();
-    }catch(e){state.busy=false;$('vMake').disabled=false;$('vMsg').innerHTML=`<span class="bad">${esc(errText(e))}</span>`;}
-  }
   /* a multiple-choice check may name the choice number or give the value */
   function agreeChoice(v){
     if(!v.check)return null;
     const k=/^\s*\(?([1-5])\)?\s*$/.exec(v.check);if(k)return +k[1]-1===v.correct;
     return agree(v.check,v.answer,0.03);
   }
-  function paintVariants(){
-    const box=$('vList');if(!box)return;
-    const badge=(ok,yes,no,none)=>`<span class="chk ${ok===true?'ok':ok===false?'bad':''}">${ok===true?'✓ '+yes:ok===false?'✕ '+no:none}</span>`;
-    box.innerHTML=state.variants.map((v,i)=>`<div class="variant" data-i="${i}"><div class="checks">${badge(v.calcOk,T.calcOk,T.calcBad,T.calcNone)}${badge(v.checkOk,T.checkOk,T.checkBad,T.checkNone)}</div>
-      <div class="text" data-view>${textHtml(v.q)}</div>
-      <label class="fld">${T.q}<textarea data-e="q">${esc(v.q)}</textarea></label>
-      ${v.choices?`<label class="fld">${T.choices}<textarea data-e="choices">${esc(v.choices.map((c,k)=>(k===v.correct?'*':'')+c).join('\n'))}</textarea></label>${v.why?.length?`<div class="note">${T.why}</div><ul class="why">${v.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}`:''}
-      <div class="two"><label class="fld">${T.a}<input data-e="answer" value="${esc(v.answer)}"></label><label class="fld">${T.unitL}<input data-e="unit" value="${esc(v.unit)}"></label></div>
-      <label class="fld">${T.solL}<textarea data-e="sol">${esc(v.sol)}</textarea></label>
-      <div class="row"><button type="button" class="primary" data-take>${T.toPaper}</button><span class="note" data-msg></span></div></div>`).join('');
-    typeset(box);
-    box.querySelectorAll('.variant').forEach(el=>{
-      const v=state.variants[+el.dataset.i];
-      el.querySelectorAll('[data-e]').forEach(f=>f.oninput=()=>{
-        if(f.dataset.e==='choices'){const lines=f.value.split('\n').map(x=>x.trim()).filter(Boolean);v.correct=Math.max(0,lines.findIndex(x=>x.startsWith('*')));v.choices=lines.map(x=>x.replace(/^\*\s*/,''));}
-        else v[f.dataset.e]=f.value;
-        if(f.dataset.e==='q'){const view=el.querySelector('[data-view]');view.innerHTML=textHtml(v.q);typeset(view);}
-      });
-      el.querySelector('[data-take]').onclick=()=>{
-        paper.items.push({key:'own:'+Date.now().toString(36)+i,pts:3,own:{q:v.q,answer:v.answer,unit:v.unit,sol:v.sol,...(v.choices?{choices:v.choices,correct:v.correct}:{})}});
-        save();el.querySelector('[data-msg]').innerHTML=`<span class="ok">${T.inPaper}</span>`;
-      };
-    });
-    height();
-  }
-
-  /* ── Work mode of the AI chat (workshop-agent.js): kind 'problem' on the 직접 쓰기 tab, 'paper' on the others ──
-     The writer's own hooks (HL_TEACH_WRITE.agent: describe() → the draft, apply(draft) → what its checks find) are used
-     when teach-write.js has them; otherwise the draft it keeps in this browser (hlTeachWrite) is changed and the tab is
-     drawn again from it. Every action was checked against workshop-agent.js's ACTIONS before it gets here. */
+  /* ── Work mode of the AI chat (workshop-agent.js): kind 'problem' on 문제 제작, 'paper' on 시험지 제작 ──
+     The problem is the writer's open draft (teach-write.js HL_TEACH_WRITE.agent: describe() → the draft, apply(draft)
+     writes it back and redraws, add(drafts) opens new ones, snapshot()/restore() for the chat's 되돌리기). Besides
+     writing by hand, the chat asks the two problem makers: make_similar → POST /api/learn/variants (the variant maker,
+     its plan's daily runs, each problem solved a second time) and generate_problem → POST /api/workshop/ai/problem (the
+     Workshop AI maker, model 'auto', its own daily runs, answers recomputed, a figure as a scene); what they make goes
+     into the writer at once, the first opened and the others in the list of drafts. Every action was checked against
+     workshop-agent.js's ACTIONS before it gets here. */
   (()=>{
     const AG=window.HL_WORKSHOP_AGENT;if(!AG)return;
-    const WKEY='hlTeachWrite',W=()=>window.HL_TEACH_WRITE;
-    const own=d=>d&&d.own&&Array.isArray(d.own.parts)?d.own:d;
-    const readW=()=>{try{const d=JSON.parse(localStorage.getItem(WKEY)||'null');if(d&&d.own&&Array.isArray(d.own.parts)&&d.own.parts.length)return d;}catch(e){}
-      return{key:null,own:{q:'',sol:'',parts:[{q:'',answer:'',unit:'',tol:1,pts:3}],level:'medium',unit:'',source:{kind:'own',text:''},fig:null}};};
-    const draftNow=()=>{const A=W()?.agent;if(A&&typeof A.describe==='function'){const d=A.describe();return{key:d?.key??null,own:JSON.parse(JSON.stringify(own(d)||{}))};}return readW();};
-    function problemsOf(w){
-      const M=window.HL_MATH,out=[];
-      if(!String(w.q||'').trim()&&!w.fig)out.push('the statement is empty');
-      (w.parts||[]).forEach((p,i)=>{const tag=(w.parts.length>1?`(${String.fromCharCode(97+i)}) `:'');
-        if(!String(p.answer||'').trim())out.push(tag+'no answer');else if(M?.answerSpec&&!M.answerSpec(p.answer,p.unit))out.push(tag+'the answer cannot be read: write a number or a calculator formula');});
-      if(w.source&&w.source.kind!=='own'&&!String(w.source.text||'').trim())out.push('name the source');
-      return out;
+    const START={easy:1000,medium:1300,hard:1600,olympiad:1900};
+    const draftNow=()=>{const d=W()?.agent?.describe();return d&&Array.isArray(d.parts)&&d.parts.length?d:W()?W().blank():{parts:[]};};
+    const figInfo=f=>!f?null:Array.isArray(f.scene?.objects)?{objects:f.scene.objects,alt:f.alt||''}:{image:true,alt:f.alt||''};
+    /* what the writer's checks say, less what only the member can do (tick the right to share) */
+    const problemsOf=w=>W()?W().check(w).filter(x=>x.code!=='rights').map(x=>x.message).slice(0,12):[];
+    const partOut=(p,i)=>({part:i,q:p.q||'',kind:p.kind,...(p.kind==='mc'?{choices:p.choices,correct:p.correct}:{answer:p.answer||'',unit:p.unit||'',tol:p.tol}),pts:p.pts,
+      ...(p.label?{label:p.label}:{}),...(p.subs?.length?{subs:p.subs.map(x=>({q:x.q,kind:x.kind,answer:x.answer,unit:x.unit}))}:{})});
+    /* a maker's refusal in words the model can pass on */
+    const WHY={variant_limit:'the member has used today\'s similar-problem runs (a teacher plan gives 40 a day)',ai_limit:'the member has used today\'s AI problem runs',
+      busy:'AI problem making is paused for today because of demand',ai_busy:'AI problem making is paused for today because of demand',login_required:'the member must log in first',
+      rate_limited:'too many requests: try again in a minute',ai_unavailable:'the problem maker is not available right now',ai_failed:'the problem maker did not answer: try again',
+      ai_unusable:'the problem maker\'s problems did not pass the checks: rephrase the request',bad_prompt:'the description must be 1500 characters at most',bad_source:'the problem in the writer cannot be used as a source',network:'the server could not be reached'};
+    const failed=e=>({error:WHY[e?.code]||String(e?.code||e?.message||'failed').slice(0,200)});
+    /* the open problem as text, for the variant maker */
+    function sourceOf(w){
+      const o=W().toOwn(w),parts=o.parts||[];
+      const text=[o.q&&o.q!==o.title?o.q:'',...parts.map(p=>[(parts.length>1&&p.label?`(${p.label}) `:'')+(p.lead?p.lead+' ':'')+(p.q||''),
+        p.choices?p.choices.map((c,k)=>`(${k+1}) ${c}`).join(' '):''].filter(x=>x.trim()).join('\n'))].filter(x=>x.trim()).join('\n\n').trim();
+      const mc=parts.length===1&&parts[0].kind==='mc';
+      return {q:text.slice(0,6000),answer:String(o.answer||'').slice(0,300),sol:String(o.sol||'').slice(0,2000),choices:mc?parts[0].choices:[],mc};
     }
-    /* the changed draft into the writer: its own apply when it has one, else this browser's copy and the tab drawn again */
-    function putDraft(d){
-      const A=W()?.agent;
-      if(A&&typeof A.apply==='function'){const r=A.apply(d.own);const list=Array.isArray(r)?r:Array.isArray(r?.problems)?r.problems:problemsOf(d.own);return list.map(x=>typeof x==='string'?x:x?.message||x?.text||JSON.stringify(x)).slice(0,12);}
-      try{localStorage.setItem(WKEY,JSON.stringify(d));}catch(e){throw new Error('the draft could not be kept in this browser');}
-      if(state.tab==='write')paintWrite();
-      return problemsOf(d.own);
+    async function similar(a,w){
+      if(!token())return failed({code:'login_required'});
+      const src=sourceOf(w);
+      if(!src.q)return{error:'the writer is empty: load or write a problem first, or use generate_problem'};
+      let r;try{r=await api('/api/learn/variants','POST',{source:{q:src.q,answer:src.answer,sol:src.sol,choices:src.choices},n:a.count||1,mode:a.mode||'numbers',level:a.level||'same',format:a.format||(src.mc?'mc':'free'),lang});}
+      catch(e){return failed(e);}
+      const vs=(r.variants||[]).filter(v=>v&&typeof v.q==='string');
+      if(!vs.length)return failed({code:'ai_failed'});
+      const rating=Number.isInteger(w.rating)?Math.max(0,Math.min(4000,w.rating+(a.level==='easier'?-200:a.level==='harder'?200:0))):null;
+      const drafts=vs.map(v=>{const d=W().fromOwn({q:v.q,answer:v.answer,unit:v.unit,sol:v.sol,...(v.choices?{choices:v.choices,correct:v.correct}:{})});
+        d.topic=w.topic;d.unit=w.unit;d.rating=rating;return d;});
+      openDrafts(drafts);
+      return{made:drafts.length,opened_in_writer:drafts[0].title||1,in_the_list_of_drafts:drafts.length-1,
+        checks:vs.map((v,i)=>({problem:i+1,calculation_matches_answer:agree(v.calc,v.answer,0.02),second_solve_agrees:v.choices?agreeChoice(v):agree(v.check,v.answer,0.03)})),
+        ...(Number.isFinite(r.left)?{runs_left_today:r.left}:{})};
     }
-    const figInfo=f=>!f?null:Array.isArray(f.scene?.objects)?{objects:f.scene.objects}:{image:true};
+    async function generate(a){
+      if(!token())return failed({code:'login_required'});
+      const level=a.level||'medium',unit=String(a.unit||'').trim();
+      let r;try{r=await api('/api/workshop/ai/problem','POST',{prompt:a.prompt.trim(),unit,level,count:a.count||1,format:a.format||'short',model:'auto',withFigure:a.with_figure===true,lang});}
+      catch(e){return failed(e);}
+      const ps=(r.problems||[]).filter(p=>p&&typeof p.stem==='string');
+      if(!ps.length)return failed({code:'ai_failed'});
+      const drafts=[];
+      for(const p of ps){
+        const d=W().fromOwn({q:p.stem,answer:p.answer,unit:p.unit||'',sol:[p.solution||'',...(p.rubric||[]).map(x=>`· ${x.desc} (${x.pts})`)].filter(Boolean).join('\n'),level,
+          ...(Array.isArray(p.choices)?{choices:p.choices,correct:p.correct}:{})});
+        const fig=p.figure_scene?await figFromScene(p.figure_scene):null;
+        if(fig)d.fig={...fig,alt:d.title||''};
+        d.unit=unit.slice(0,40);drafts.push(d);
+      }
+      openDrafts(drafts);
+      return{made:drafts.length,opened_in_writer:drafts[0].title||1,in_the_list_of_drafts:drafts.length-1,checks:ps.map((p,i)=>({problem:i+1,status:p.check?.status||'unverified'})),
+        ...(Array.isArray(r.notes)&&r.notes.length?{notes:r.notes.slice(0,5)}:{}),...(Number.isFinite(r.left)?{runs_left_today:r.left}:{})};
+    }
     AG.register('problem',{
       active:()=>state.tab==='write',
-      describe(){const d=draftNow(),w=d.own;return{draft:{q:w.q||'',sol:w.sol||'',level:w.level||'medium',unit:w.unit||'',source:w.source||{kind:'own',text:''},
-        parts:(w.parts||[]).map((p,i)=>({part:i,q:p.q||'',answer:p.answer||'',unit:p.unit||'',tol:p.tol,pts:p.pts})),figure:figInfo(w.fig)},in_paper:!!d.key,problems:problemsOf(w)};},
-      snapshot:()=>draftNow(),
-      restore(s){if(s&&s.own)putDraft({key:s.key??null,own:s.own});},
+      describe(){const w=draftNow();return{draft:{title:w.title||'',q:w.setup||'',sol:w.sol||'',level:W()?W().levelOf(w.rating):'medium',rating:w.rating??null,topic:w.topic||'',unit:w.unit||'',
+        source:w.source||{kind:'own',text:''},parts:(w.parts||[]).map(partOut),hints:(w.hints||[]).length,figure:figInfo(w.fig)},problems:problemsOf(w)};},
+      snapshot:()=>W()?.agent?.snapshot?W().agent.snapshot():null,
+      restore(s){if(s&&W()?.agent?.restore)W().agent.restore(s);},
       async apply(a){
+        if(!W()?.agent)return{error:'the writer has not loaded yet'};
         if(a.type==='open_paper'){state.tab='paper';shell();return{tab:'paper'};}
-        const d=draftNow(),w=d.own;w.parts=Array.isArray(w.parts)&&w.parts.length?w.parts:[{q:'',answer:'',unit:'',tol:1,pts:3}];
+        const w=draftNow();
+        if(a.type==='make_similar')return similar(a,w);
+        if(a.type==='generate_problem')return generate(a);
         if(a.type==='check')return{problems:problemsOf(w)};
-        if(a.type==='set_text')for(const k of ['q','sol','level','unit'])if(a[k]!==undefined)w[k]=a[k];
+        if(a.type==='set_text'){if(a.q!==undefined)w.setup=a.q;if(a.sol!==undefined)w.sol=a.sol;if(a.level!==undefined)w.rating=START[a.level];
+          if(a.topic!==undefined)w.topic=a.topic;if(a.unit!==undefined)w.unit=a.unit;}
         if(a.type==='set_part'){
           if(a.part>w.parts.length)return{error:`there are ${w.parts.length} parts: use part ${w.parts.length} to add the next one`};
-          if(a.part===w.parts.length)w.parts.push({q:'',answer:'',unit:'',tol:1,pts:3});
+          if(a.part===w.parts.length)w.parts.push(W().blankPart());
           const p=w.parts[a.part];for(const k of ['q','answer','unit','tol','pts'])if(a[k]!==undefined)p[k]=a[k];
+          if(a.choices!==undefined){p.choices=a.choices.slice(0,8);while(p.choices.length<2)p.choices.push('');}
+          if(a.correct!==undefined)p.correct=a.correct;
+          p.kind=a.kind||(a.choices!==undefined?'mc':a.answer!==undefined&&p.kind!=='mc'?W().guessKind(a.answer):p.kind);
         }
         if(a.type==='remove_part'){if(a.part>=w.parts.length)return{error:'no such part'};if(w.parts.length<2)return{error:'a problem keeps at least one part'};w.parts.splice(a.part,1);}
         if(a.type==='set_source')w.source={kind:a.kind,text:a.kind==='own'?'':a.text||''};
@@ -866,17 +761,19 @@
           const [,S]=await drawMods,r=S.validateScene({format:'haslalab-scene',version:2,title:a.title||'',g:9.8,grid:0.1,style:'textbook',objects:a.objects},{lenient:true});
           if(!r.scene.objects.length)return{error:'no object of the figure could be used: '+JSON.stringify(r.errors.slice(0,8))};
           const fig=await figFromScene(r.scene);if(!fig)return{error:'the figure could not be drawn'};
-          w.fig=fig;figNote={objects:r.scene.objects.length,dropped:r.errors.slice(0,8)};
+          w.fig={...fig,alt:a.title||w.fig?.alt||''};figNote={objects:r.scene.objects.length,dropped:r.errors.slice(0,8)};
         }
         if(a.type==='add_to_paper'){
-          const list=problemsOf(w);if(list.length)return{error:'fix these first: '+list.join('; ')};
-          const o=typeof W()?.toOwn==='function'?W().toOwn(w):w,pts=w.parts.reduce((n,p)=>n+(+p.pts||0),0)||3;
-          const at=d.key?paper.items.findIndex(x=>x.key===d.key):-1;
-          if(at>=0)paper.items[at].own=o;else{d.key='own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);paper.items.push({key:d.key,pts,own:o,...(w.unit?{bp:{unit:String(w.unit).slice(0,40),level:'apply'}}:{})});}
-          save();paintItems();
+          const list=W().check(w).filter(x=>['question','answer','conds','too_many','too_large'].includes(x.code)).map(x=>x.message);
+          if(list.length)return{error:'fix these first: '+list.join('; ')};
+          const o=W().toOwn(w),pts=W().leaves(w).reduce((n,l)=>n+(+l.part.pts||0),0)||3;
+          paper.items.push({key:'own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pts,own:o,...(w.unit?{bp:{unit:String(w.unit).slice(0,40),level:'apply'}}:{})});
+          save();
+          return{in_paper:true,items_in_paper:paper.items.length};
         }
-        const problems=putDraft(d);
-        return{parts:w.parts.length,problems,...(figNote?{figure:figNote}:{}),...(a.type==='add_to_paper'?{in_paper:true,items_in_paper:paper.items.length}:{})};
+        W().agent.apply(w,{merge:false});
+        const now=draftNow();
+        return{parts:now.parts.length,problems:problemsOf(now),...(figNote?{figure:figNote}:{})};
       },
     });
     /* the paper */

@@ -190,3 +190,31 @@ test('teach.html loads the writer\'s style sheet, the catalogue stamps it, and t
   const js=read('teach.js');assert.match(js,/cloud:\{on:\(\)=>!!token\(\)/);assert.match(js,/kind:'problem'/);
   const css=read('teach-write.css');assert.match(css,/@media\(max-width:600px\)/);assert.match(css,/:root\[data-theme=dark\]/);assert.match(css,/var\(--surface\)/);
 });
+
+test('agent.add opens the first new draft and lists the others; snapshot and restore take the list and the open draft back',()=>{
+  const {W,store}=load();
+  W.agent.apply({setup:'Original problem.',parts:[{kind:'num',answer:'2',unit:'m'}]});
+  const snap=plain(W.agent.snapshot());assert.equal(snap.ids.length,1);assert.equal(snap.draft.setup,'Original problem.');
+  const ids=W.agent.add([W.fromOwn({q:'Variant one.',answer:'3',unit:'m'}),W.fromOwn({q:'Variant two.',choices:['a','b','c'],correct:1})]);
+  assert.equal(ids.length,2);
+  const s=JSON.parse(store.hlTeachWriteDrafts);assert.equal(s.items.length,3);assert.equal(s.open,ids[0],'the first is opened');
+  assert.equal(W.agent.describe().setup,'Variant one.');
+  assert.equal(s.items.find(x=>x.id===ids[1]).draft.parts[0].kind,'mc');
+  W.agent.restore(snap);
+  const back=JSON.parse(store.hlTeachWriteDrafts);assert.equal(back.items.length,1,'the drafts added since are gone');assert.equal(W.agent.describe().setup,'Original problem.');
+  assert.equal(typeof W.readImage,'function');assert.equal(W.guessKind('9.8'),'num');assert.equal(W.guessKind('2*sqrt(g*h)'),'expr');
+});
+
+test('문제 제작 is one writer: no tabs and no class button; problems come in from the bank, storage or a photo, and the AI chat makes similar or new ones',()=>{
+  const js=read('teach.js');
+  assert.doesNotMatch(js,/data-class|tabClass|PROBLEM_TABS|paintVary|paintTpl|paintAi\b|role="tablist">\$\{tabs/,'the old tabs are gone');
+  assert.match(js,/id="imLoad"/);assert.match(js,/id="imPhoto"/);assert.match(js,/'\/api\/workshop\/problem-from-image'/);
+  assert.match(js,/'hl-ai-open'/);assert.match(read('ai-chat.js'),/addEventListener\('hl-ai-open'/);
+  assert.match(js,/비슷한 문제나 새 문제는 하늘 AI에게 말하면 바로 만들어 넣어 줍니다\./);
+  /* the chat's two makers, behind the work mode's actions, with the endpoints the tabs used */
+  assert.match(js,/'\/api\/learn\/variants'/);assert.match(js,/'\/api\/workshop\/ai\/problem'/);
+  assert.match(js,/a\.type==='make_similar'/);assert.match(js,/a\.type==='generate_problem'/);
+  /* a figure goes to the figure editor once through sessionStorage */
+  assert.match(js,/sessionStorage\.setItem\('hlDrawOpenScene'/);assert.match(read('draw.js'),/sessionStorage\.getItem\('hlDrawOpenScene'/);
+  const css=read('teach.css');assert.match(css,/\.imbar\{/);assert.match(css,/dialog\.imdlg\{/);
+});

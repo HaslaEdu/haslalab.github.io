@@ -25,6 +25,16 @@ test('every action is checked against its schema: unknown actions and fields, wr
   assert.equal(A.validate('figure',{type:'update_object',id:'B1',fields:{mass:2,anything:'the editor checks it'}}).length,0);
   assert.match(A.validate('nope',{type:'x'})[0],/unknown maker/);
   assert.match(A.validate('sim',null)[0],/an action is an object/);
+  /* the problem makers behind the writer, asked from the chat */
+  assert.equal(A.validate('problem',{type:'make_similar',count:3,mode:'numbers',level:'same',format:'mc'}).length,0);
+  assert.match(A.validate('problem',{type:'make_similar',count:6})[0],/between 1 and 5/);
+  assert.match(A.validate('problem',{type:'make_similar',mode:'anything'})[0],/one of numbers, context, new/);
+  assert.equal(A.validate('problem',{type:'generate_problem',prompt:'운동량 보존 문제',level:'hard',count:1,format:'short',with_figure:true}).length,0);
+  assert.match(A.validate('problem',{type:'generate_problem'})[0],/prompt is required/);
+  assert.match(A.validate('problem',{type:'generate_problem',prompt:'x'.repeat(1501)})[0],/longer than 1500/);
+  assert.match(A.validate('problem',{type:'generate_problem',prompt:'x',model:'gpt'})[0],/model is not a field/);
+  assert.equal(A.validate('problem',{type:'set_part',part:0,kind:'mc',choices:['a','b','c'],correct:2}).length,0);
+  assert.match(A.validate('problem',{type:'set_text',topic:'chemistry'})[0],/one of mechanics/);
 });
 
 test('the current maker is the latest active one; a refused action never reaches it; results are cut to size',async()=>{

@@ -30,7 +30,7 @@
       pic: '사진 올리기', picTake: '사진 찍기', picPick: '앨범에서 고르기', picDel: '사진 빼기', picMax: '사진은 한 번에 3장까지 보낼 수 있어요.', picBad: '이 사진은 올릴 수 없어요. 다른 사진을 골라 주세요.',
       picBusy: '사진 줄이는 중…', picAsk: '사진 속 문제를 설명해 줘.', picMark: '사진', picAlt: '보낸 사진', refs: '참고한 문제',
       work: {on: '작업 모드 켜짐', off: '작업 모드 꺼짐', hint: '작업 모드를 켜거나 끄기', intro: '작업 모드: 하늘이가 열려 있는 제작 도구에서 직접 만들어 줄게. 만들고 싶은 걸 말해 줘! 한 단계씩 보여 주고, 끝나면 "되돌리기"로 한 번에 되돌릴 수 있어.',
-        ph: '무엇을 만들까? 예: 소문항 두 개와 그림이 있는 포물선 운동 문제 만들어 줘', none: '열려 있는 제작 도구를 아직 못 찾았어. 문제·그림·시뮬레이션 제작 화면이 다 열린 뒤에 다시 말해 줘.', login: '작업 모드는 로그인한 회원만 쓸 수 있어.',
+        ph: '무엇을 만들까? 예: 이거 비슷한 문제 3개 만들어 줘 · 운동량 보존 문제 하나 만들어 줘', none: '열려 있는 제작 도구를 아직 못 찾았어. 문제·그림·시뮬레이션 제작 화면이 다 열린 뒤에 다시 말해 줘.', login: '작업 모드는 로그인한 회원만 쓸 수 있어.',
         plan: '계획 세우는 중…', working: '작업하는 중…', undo: '되돌리기', undone: '처음 상태로 되돌렸어.', undoFail: '되돌리지 못했어. 제작 화면이 다시 열렸다면 직접 고쳐 줘.', stop: '멈추기', stopped: '여기서 멈췄어.', limit: '여기까지 했어. 더 하려면 이어서 말해 줘.', done: '다 했어!'}},
     en: {open: 'Ask AI', title: 'Haneul AI', hint: 'Ask where a problem is, for an explanation, about posts, or for web information.', ph: 'Type a question (Enter to send, Shift+Enter for a new line)',
       send: 'Send', newChat: 'New chat', chats: 'Saved chats', noChats: 'No saved chats yet.', delChat: 'Delete chat', list: 'Chat list', savedHere: 'Kept on this device', clear: 'Clear chat', close: 'Close', style: {haneul: 'Tone: Haneul', default: 'Tone: polite', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
@@ -44,7 +44,7 @@
       pic: 'Add a photo', picTake: 'Take a photo', picPick: 'Choose from album', picDel: 'Remove photo', picMax: 'You can send up to 3 photos at a time.', picBad: 'That photo can\'t be added. Please choose another.',
       picBusy: 'Shrinking the photo…', picAsk: 'Explain the problem in the photo.', picMark: 'photo', picAlt: 'Photo sent', refs: 'Problems used',
       work: {on: 'Work mode on', off: 'Work mode off', hint: 'Turn work mode on or off', intro: 'Work mode: Haneul makes it for you in the open maker. Say what you want! Each step shows here, and "Undo" takes the whole run back.',
-        ph: 'What should I make? E.g. a projectile problem with two parts and a figure', none: 'I can\'t find an open maker yet. Ask again once the problem, figure or simulation maker has loaded.', login: 'Work mode is for members who are logged in.',
+        ph: 'What should I make? E.g. three problems like this one · a momentum conservation problem', none: 'I can\'t find an open maker yet. Ask again once the problem, figure or simulation maker has loaded.', login: 'Work mode is for members who are logged in.',
         plan: 'Planning…', working: 'Working…', undo: 'Undo', undone: 'Back to how it was before.', undoFail: 'Could not undo. If the maker was reopened, change it by hand.', stop: 'Stop', stopped: 'Stopped here.', limit: 'That is as far as I got. Tell me to keep going for more.', done: 'Done!'}},
   };
   const t = () => T[ko() ? 'ko' : 'en'];
@@ -55,18 +55,20 @@
       remove_part: a => `${part(a)} 소문항을 지웠어`, set_source: () => '출처를 적었어', set_figure: () => '그림을 그렸어', remove_figure: () => '그림을 뺐어', check: () => '검사했어', add_to_paper: () => '시험지에 넣었어',
       open_paper: () => '시험지 화면으로 옮겼어', open_writer: () => '직접 쓰기 화면으로 옮겼어', set_info: () => '정보를 바꿨어', set_options: () => '인쇄 설정을 바꿨어', search: a => `문제를 찾았어${a.query ? ` (${a.query})` : ''}`,
       add_problems: a => `문제 ${a.keys?.length || 0}개를 넣었어`, add_own: () => '직접 쓴 문제를 넣었어', remove: () => '문항을 뺐어', move: () => '순서를 바꿨어', set_points: () => '배점을 바꿨어',
+      make_similar: (a, r) => r && r.ok ? `비슷한 문제 ${r.result?.made || a.count || 1}개를 만들어 넣었어` : '비슷한 문제를 만들지 못했어', generate_problem: (a, r) => r && r.ok ? `새 문제 ${r.result?.made || a.count || 1}개를 만들어 넣었어` : '새 문제를 만들지 못했어',
       set_code: () => '코드를 썼어', set_language: a => `언어를 ${a.language === 'c' ? 'C' : 'Python'}로 바꿨어`, set_title: () => '제목을 정했어', run: () => '실행했어', runBad: () => '실행했는데 오류가 났어',
       set_scene: () => '그림을 새로 그렸어', add_objects: a => `그림에 ${a.objects?.length || 0}개를 더했어`, update_object: a => `${a.id}를 고쳤어`, remove_objects: () => '그림에서 지웠어', other: a => a.type},
     en: {set_text: a => a.q !== undefined ? 'Wrote the problem' : a.sol !== undefined ? 'Wrote the solution' : 'Set the level and topic', set_part: a => a.answer !== undefined ? `Set the answer of part ${part(a)}` : `Wrote part ${part(a)}`,
       remove_part: a => `Removed part ${part(a)}`, set_source: () => 'Set the source', set_figure: () => 'Drew the figure', remove_figure: () => 'Removed the figure', check: () => 'Checked the problem', add_to_paper: () => 'Added it to the paper',
       open_paper: () => 'Opened the test paper', open_writer: () => 'Opened the problem writer', set_info: () => 'Changed the details', set_options: () => 'Changed the print options', search: a => `Searched for problems${a.query ? ` (${a.query})` : ''}`,
       add_problems: a => `Added ${a.keys?.length || 0} problem(s)`, add_own: () => 'Added a problem', remove: () => 'Removed an item', move: () => 'Reordered the items', set_points: () => 'Changed the points',
+      make_similar: (a, r) => r && r.ok ? `Made ${r.result?.made || a.count || 1} similar problem(s) and put them in` : 'Could not make similar problems', generate_problem: (a, r) => r && r.ok ? `Made ${r.result?.made || a.count || 1} new problem(s) and put them in` : 'Could not make new problems',
       set_code: () => 'Wrote the code', set_language: a => `Switched to ${a.language === 'c' ? 'C' : 'Python'}`, set_title: () => 'Set the title', run: () => 'Ran the simulation', runBad: () => 'Ran it: the program failed',
       set_scene: () => 'Redrew the figure', add_objects: a => `Added ${a.objects?.length || 0} object(s) to the figure`, update_object: a => `Changed ${a.id}`, remove_objects: () => 'Removed objects', other: a => a.type}};
   function stepOf(action, res) {
     const L = STEP[ko() ? 'ko' : 'en'], a = action && typeof action === 'object' ? action : {type: '?'};
     const runBad = a.type === 'run' && res.ok && res.result && res.result.status !== 'finished';
-    const label = (runBad ? L.runBad : L[a.type] || L.other)(a);
+    const label = (runBad ? L.runBad : L[a.type] || L.other)(a, res);
     const why = !res.ok ? res.error : runBad ? (res.result.failure || res.result.stderr || res.result.status) : (a.type === 'check' && Array.isArray(res.result?.problems) && res.result.problems.length ? res.result.problems.slice(0, 3).map(p => typeof p === 'string' ? p : p.code || '').join('; ') : '');
     return {ok: res.ok && !runBad, text: String(label).slice(0, 120), why: String(why || '').replace(/\s+/g, ' ').slice(0, 200)};
   }
@@ -705,6 +707,14 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   paintList();
   box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  /* another part of the site asks for the chat (the problem maker's "하늘 AI에게 말하기", teach.js in its frame): open it,
+     with a request typed in when one is given and the box is empty */
+  addEventListener('hl-ai-open', e => {
+    if (!box.classList.contains('on')) toggle(true);
+    const text = e && e.detail && typeof e.detail.text === 'string' ? e.detail.text.slice(0, 500) : '';
+    if (text && !input.value.trim()) input.value = text;
+    input.focus();
+  });
   /* Settings changed the tone or the name */
   addEventListener('hl-haneul-change', () => { style = readTone(); relabel(); });
   addEventListener('storage', e => { if (e.key === 'hlCmTok' && box.classList.contains('on')) { paint(); readTrain(); } });

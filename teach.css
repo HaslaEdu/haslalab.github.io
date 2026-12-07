@@ -99,3 +99,16 @@ table.bp td span{color:var(--muted)}table.bp td small{display:block;color:var(--
 :root[data-theme=dark] .tw-try{background:#241f30}:root[data-theme=dark] .tw-state[data-st=correct],:root[data-theme=dark] .tw-check .ok{color:#7fdcaa}:root[data-theme=dark] .tw-state[data-st=close],:root[data-theme=dark] .tw-state[data-st=sign],:root[data-theme=dark] .tw-state[data-st=units]{color:#f0c06a}:root[data-theme=dark] .tw-state[data-st=wrong],:root[data-theme=dark] .tw-state[data-st=vars],:root[data-theme=dark] .tw-state[data-st=form],:root[data-theme=dark] .tw-ans.bad,:root[data-theme=dark] .tw-check .bad{color:#ff9a9a}
 .tw-src .chk{display:flex;gap:8px;align-items:center;background:none;border:0;padding:2px 0;font-size:14px;color:var(--ink)}.tw-src .chk input{width:auto;margin:0;flex:none}
 .fld[hidden]{display:none}.tw-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+/* 문제 제작: the two ways in (문제 불러오기, 사진으로 불러오기) and the line about Haneul AI, above the writer */
+.imbar{max-width:820px;margin:0 auto 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 16px;display:grid;gap:6px}
+.imbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.imbar .note{margin:0}.imbar .note:empty{display:none}.imbar .note.ok{color:var(--ok)}.imbar .note.bad,.imbar .bad{color:var(--bad)}
+.imbar .btnlike{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:14px;font-weight:600}
+.imbar .btnlike:focus-within{outline:2px solid var(--accent);outline-offset:2px}.imbar .btnlike.busy{opacity:.6;cursor:progress}
+.imbar .primary{min-height:40px}
+.imai{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:2px 0 0;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--accent2);font-size:13.5px;font-weight:600}
+.imai span{flex:1 1 240px}.imai button{padding:4px 12px;font-size:13px}
+dialog.imdlg{width:min(760px,calc(100vw - 24px));margin:16px auto auto;max-height:min(86vh,760px)}
+.imdlg #bankPanel h2{display:none}.imdlg .items{max-height:min(52vh,460px)}
+@media(max-width:600px){.imbar{padding:10px 12px}.imbar .row>*{flex:1 1 auto;justify-content:center}.imdlg .filt{grid-template-columns:1fr}}
+.imbar #loginNote:empty{display:none}.imbar #loginNote .note{margin:0}

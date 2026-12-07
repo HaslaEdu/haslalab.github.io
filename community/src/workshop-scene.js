@@ -93,10 +93,11 @@ export function sceneFromAnswer(raw) {
   return {scene: r.scene, unsure};
 }
 
-const readScene = (env, {provider, image, lang, prompt}) => visionJSON(env, {provider, stage: 'scene', policy: scenePolicy(),
+/* also the figure half of the photo → problem route (workshop-problem-photo.js) */
+export const readFigureScene = (env, {provider, image, lang, prompt}) => visionJSON(env, {provider, stage: 'scene', policy: scenePolicy(),
   input: {task: 'figure_to_scene', language_of_labels: lang === 'en' ? 'English' : 'Korean', ...(prompt ? {user_tracing_instructions: prompt} : {})}, images: [image], schema: SCENE_RESPONSE, maxTokens: 6144, timeoutMs: 60000});
 
-export function createWorkshopSceneRouter({HttpError, needUser, limit, now, bad, vision = readScene, detect = detectWorkshopRegions, generate = generateWorkshopIllustration}) {
+export function createWorkshopSceneRouter({HttpError, needUser, limit, now, bad, vision = readFigureScene, detect = detectWorkshopRegions, generate = generateWorkshopIllustration}) {
   return async function workshopSceneRoute(p, m, body, me, req, env) {
     if (p !== SCENE_PATH && p !== REGION_PATH && p !== ILLUSTRATION_PATH) return undefined;
     if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');

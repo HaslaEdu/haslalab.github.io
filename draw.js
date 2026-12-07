@@ -479,6 +479,12 @@ function paintProject() {
 function startScene() {
   const t = params.get('t');
   if (t && TEMPLATE_KEYS.includes(t)) { st.dom = TEMPLATE_DOMAIN[t] || 'mech'; return {scene: validateScene(template(t, lang)).scene}; }
+  /* a figure sent from the problem writer ("그림 편집기에서 고치기", teach-write.js): taken once from this tab's
+     sessionStorage and checked like any scene; the project open before is kept as a recovery draft below */
+  try {
+    const sent = JSON.parse(sessionStorage.getItem('hlDrawOpenScene') || 'null'); sessionStorage.removeItem('hlDrawOpenScene');
+    if (sent && Array.isArray(sent.objects)) { const r = validateScene(sent, {lenient: true}); if (r.scene.objects.length) return {scene: r.scene}; }
+  } catch (e) {}
   try { const raw = JSON.parse(store.get(SCENE_KEY) || 'null'), p = raw && decodeProject(raw); if (p) { st.project = p; st.savedProject = true; return {scene: p.pages[p.index], restored: true, raw}; } } catch (e) {}
   if (prefs().example === false) return {scene: {...blankScene(), view: {x: -0.5, y: -0.5, w: 4, h: 3}}};
   return {scene: validateScene(template(EXAMPLE, lang)).scene};
