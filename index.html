@@ -1064,7 +1064,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=ee4907a3cd7e">
+<link rel="stylesheet" href="site-design.css?v=41c252810d16">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1234,7 +1234,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=1f4afb202172"></script>
+<script src="site-ux.js?v=fadf503021c3"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
@@ -1259,8 +1259,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=dc307ee13550"></script>
-<script src="haneul.js?v=b9521e4ea977"></script>
+<script src="ai-chat.js?v=dac0c0642cd6"></script>
+<script src="haneul.js?v=0898b4c0c231"></script>
 <script src="site-tour.js?v=43a520d0627a"></script>
 <script>
 "use strict";
@@ -11232,6 +11232,14 @@ function mountLearnerPrompt(){
       catch(er){err.textContent=cmErr(er);}};
   },()=>{});
 }
+/* ── every achievement on one page (#/achievements), reached from the header's ranking button ── */
+function viewAchievements(){
+  const ko=lang==="ko",S=window.HL_HOME_SHOW;
+  return `<div class="shell"><div class="phead"><h1>${ko?"업적":LX("Achievements")}</h1>
+    <div class="sub">${ko?"이 기기의 연습 기록으로 셉니다. 조건을 숨긴 업적도 있어요.":LX("Counted from this device’s practice record. Some keep their requirement hidden.")}</div></div>
+    <p class="hm-more"><a href="#/problems?tab=rank">${ko?"문제 레이팅 순위":LX("Problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
+    <section class="hm-ach"><div class="hm-ach-box all">${S?S.achievementsHtml(lang):""}</div></section></div>`;
+}
 /* ── the weekly league's all-time ranking (#/ranking): rebirths, then league, then total league XP (league.js) ── */
 function viewLeagueRanking(){
   const ko=lang==="ko";
@@ -11295,6 +11303,7 @@ function setDocTitle(first, second){
   else if(first==="community")   parts.push(d.navComm);
   else if(first==="problems")    parts.push(lang==="ko"?"문제":"Problems");
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
+  else if(first==="achievements")parts.push(lang==="ko"?"업적":"Achievements");
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);
   else if(["monthly","weekly","rank"].includes(first)) parts.push(d.navWeekly);
@@ -11571,6 +11580,7 @@ function render(){
   else if(first==="community"){   html=viewCommunity(); active="community"; }
   else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="problems"; }
   else if(first==="ranking"){     html=viewLeagueRanking(); active="learn"; }
+  else if(first==="achievements"){html=viewAchievements(); active="me"; }
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM){ html=HL_HPHO_EXAM.view(); active="weekly"; }
   else if(first==="hpho"&&window.HL_HPHO){ html=HL_HPHO.view(); active="hpho"; }

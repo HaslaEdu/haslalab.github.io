@@ -179,6 +179,25 @@
     dim.addEventListener("mousedown", e => { if (e.target === dim) close(); });
   }
   function close() { if (!pal) return; const back = pal.back; pal.dim.remove(); pal = null; if (back && back.focus) back.focus(); }
+  /* next to search on a tablet or a computer: the rankings and the achievements (the phone has them under 나) */
+  function rankButton() {
+    const tools = document.getElementById("hdTools"), search = document.getElementById("hlxSearch"); if (!tools || !search) return;
+    let w = document.getElementById("hlxRank");
+    const ko = (document.documentElement.lang || "ko").startsWith("ko");
+    const items = [["#/problems?tab=rank", ko ? "문제 레이팅 순위" : "Problem rating ranking"], ["#/ranking", ko ? "리그 순위" : "League ranking"], ["#/achievements", ko ? "업적 모음" : "Achievements"]];
+    if (!w) {
+      w = document.createElement("div"); w.id = "hlxRank"; search.after(w);
+      w.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (b) { const m = w.querySelector("[role=menu]"), on = m.hidden; m.hidden = !on; b.setAttribute("aria-expanded", String(on)); return; }
+        if (e.target.closest("a")) { w.querySelector("[role=menu]").hidden = true; w.querySelector("button").setAttribute("aria-expanded", "false"); }
+      });
+      document.addEventListener("click", e => { if (!w.contains(e.target)) { const m = w.querySelector("[role=menu]"); if (m && !m.hidden) { m.hidden = true; w.querySelector("button").setAttribute("aria-expanded", "false"); } } });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") { const m = w.querySelector("[role=menu]"); if (m && !m.hidden) { m.hidden = true; w.querySelector("button").focus(); } } });
+    }
+    const label = ko ? "랭킹·업적" : "Rankings";
+    w.innerHTML = `<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg><span class="t">${label}</span></button>
+      <div role="menu" hidden>${items.map(([h, l]) => `<a role="menuitem" href="${h}">${l}</a>`).join("")}</div>`;
+  }
   function searchButton() {
     const nav = document.getElementById("nav"); if (!nav) return;
     let b = document.getElementById("hlxSearch");
@@ -275,7 +294,7 @@
     afterRender(first, second) {
       try { notice(first, second); } catch (e) {}
       try { eduLink(); } catch (e) {}
-      try { searchButton(); tabs();
+      try { searchButton(); rankButton(); tabs();
         if (!first) home();
         else if (hasData() && DATA[first] && second && /^\d{4}$/.test(second)) year();
       } catch (e) { if (window.console) console.warn("site-ux", e); }

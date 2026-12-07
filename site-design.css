@@ -2024,3 +2024,14 @@ body.hl-site .hm-acts .hm-start.hm-start2{background:var(--surface);color:var(--
 @media (max-width:760px){body.hl-site .hm-acts .hm-start.hm-start2{margin:10px 0 0}}
 html[data-theme="dark"] body.hl-site .hm-acts .hm-start.hm-start2{background:transparent;color:#bca0ed!important}
 .ds-banner .ds-banner-never{border:0;background:none;padding:0 0 0 8px;font:inherit;font-size:.92em;color:var(--muted);text-decoration:underline;cursor:pointer}
+/* the rankings and achievements menu beside search (tablet and computer only; the phone has them under 나) */
+#hlxRank{position:relative;flex:none}
+#hlxRank>button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--grid-bold);border-radius:999px;padding:5px 10px;background:var(--hlx-card);color:var(--graphite);font:13px var(--sans);cursor:pointer;white-space:nowrap}
+#hlxRank>button:hover,#hlxRank>button[aria-expanded=true]{border-color:var(--hlx-acc);color:var(--ink)}
+#hlxRank svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hlxRank [role=menu]{position:absolute;right:0;top:calc(100% + 6px);z-index:80;min-width:180px;display:grid;padding:6px;border:1px solid var(--grid-bold);border-radius:10px;background:var(--hlx-card,#fff);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#hlxRank [role=menu][hidden]{display:none}
+#hlxRank [role=menu] a{padding:9px 10px;border-radius:6px;color:var(--ink);font:14px var(--sans);text-decoration:none}
+#hlxRank [role=menu] a:hover,#hlxRank [role=menu] a:focus{background:var(--grid,rgba(0,0,0,.05))}
+@media(max-width:1100px){#hlxRank>button .t{display:none}#hlxRank>button{width:31px;height:31px;padding:0;justify-content:center}}
+@media(max-width:719px){#hlxRank{display:none}}

@@ -411,3 +411,13 @@ test('AI_GUEST_LIMIT=0 (or below) turns the assistant off for visitors from the 
   assert.equal((await route(post(false), one)).answer, '안녕하세요');
   await assert.rejects(route(post(false), one), e => e.message === 'guest_limit');
 });
+
+test('the default tone is Haneul\'s own voice, and a renamed mascot keeps its new name', async () => {
+  const {styleOf, toneOf, styled, nameOf} = await import('./src/ai-assistant.js');
+  assert.equal(styleOf(undefined), 'haneul');assert.equal(styleOf('default'), 'default');assert.equal(styleOf('community'), 'community');
+  assert.match(toneOf(undefined, 'ko'), /Your name is 하늘;[\s\S]*speak as 하늘, HaslaLab's mascot/);
+  assert.match(toneOf('haneul', 'ko', '별이'), /Your name is 별이 \(the member renamed you/);
+  assert.equal(nameOf('<b>별이</b>!!'), 'b별이b');assert.equal(nameOf('', 'en'), 'Haneul');
+  const m = styled('SYS', [{role: 'user', content: '안녕'}], 'haneul', 'ko', '별이');
+  assert.match(m[0].content, /별이/);assert.match(m.at(-1).content, /하늘이 말투/);
+});

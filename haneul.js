@@ -33,12 +33,14 @@
       pet:['헤헤','좋아~','간지러워!'],dizzy:'어지러워…',back:'다시 왔구나!',yawn:'하아암…',whoa:'으앗, 빠르다!',
       setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 한 번 누르면 AI 하늘과 대화하고, 꾹 누른 채 움직이면 옮기고, 두 번 누르면 원래 자리로 돌아가고, 머리를 문지르면 좋아합니다. 문지르는 동안에는 대화창이 열리지 않습니다.',setOn:'하늘이 보이기',setFx:'반짝이·물방울 효과',home:'원래 자리로',
       skinH:'내 캐릭터로 바꾸기',skinHelp:'그림을 올리면 하늘이 대신 그 캐릭터가 같은 동작으로 움직입니다. 기본 그림 하나만 올려도 되고, 동작마다 따로 올릴 수도 있습니다. 밝은 단색 배경은 자동으로 지웁니다. 이 기기에만 저장됩니다.',
+      nameH:'이름과 AI 말투',nameHelp:'마스코트와 AI 대화창이 이 이름을 씁니다. 말투는 AI 하늘의 답변 말투입니다.',toneL:'AI 말투',tones:{haneul:'하늘이 말투',default:'존댓말',community:'커뮤 말투'},
       poses:{walk:'기본',wave:'인사',jump:'기쁨 (점프)',sleep:'잠'},nameL:'이름',cut:'배경 지우기',save:'적용',reset:'기본 하늘이로',saved:'바꿨습니다.',needBase:'기본 그림을 먼저 올려 주세요.',tooBig:'그림이 너무 큽니다.',bad:'그림을 읽지 못했습니다.'},
     en:{name:'Haneul',open:n=>`Ask ${n}`,hello:n=>`Hi! I’m ${n}. Stuck on a problem? Tap me and ask. Press and hold to move me.`,happy:['Correct!','Nice!','That’s it!','Great work!'],
       sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',hold:['Where to?','Whoa, high up!','Gently!'],hi:['Need a hand?','Tap me if you have a question!'],
       pet:['Hehe','Nice~','That tickles!'],dizzy:'So dizzy…',back:'You’re back!',yawn:'Yaawn…',whoa:'Whoa, fast!',
       setH:'Haneul',setHelp:'The mascot in the corner. Tap it to talk to Haneul AI, press and hold to move it, double-tap to send it back to the corner, rub its head to pet it. Rubbing never opens the chat.',setOn:'Show Haneul',setFx:'Sparkles and droplets',home:'Back to the corner',
       skinH:'Use your own character',skinHelp:'Upload a picture and your character moves in Haneul’s place with the same motions. One picture is enough, or one per pose. A plain light background is removed. Kept on this device only.',
+      nameH:'Name and AI tone',nameHelp:'The mascot and the AI chat use this name. The tone is how the AI answers.',toneL:'AI tone',tones:{haneul:'Haneul’s voice',default:'Polite',community:'Casual'},
       poses:{walk:'Default',wave:'Hello',jump:'Happy (jump)',sleep:'Asleep'},nameL:'Name',cut:'Remove background',save:'Apply',reset:'Back to Haneul',saved:'Done.',needBase:'Upload the default picture first.',tooBig:'That picture is too large.',bad:'Could not read that picture.'}};
   const t=()=>TXT[lang()];
   const pickOne=a=>a[Math.floor(Math.random()*a.length)];
@@ -47,7 +49,10 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const rnd=(a,b)=>a+Math.random()*(b-a);
   const readSkin=()=>{try{const s=JSON.parse(localStorage.getItem(SKIN)||'null');return s&&typeof s.walk==='string'&&s.walk.startsWith('data:image/')?s:null;}catch(e){return null;}};
-  const nameOf=()=>{const s=readSkin();return (s&&s.name)||t().name;};
+  /* the name: its own setting (hlHaneulName), or the one saved with a picture earlier */
+  const NAME_KEY='hlHaneulName',TONE_KEY='hlAiTone';
+  const customName=()=>{try{const n=(localStorage.getItem(NAME_KEY)||'').trim();if(n)return n.slice(0,12);}catch(e){}const s=readSkin();return (s&&s.name)||'';};
+  const nameOf=()=>customName()||t().name;
   /* the visitor's own pictures (no parts: the whole picture moves); the original's whole poses for the Settings preview */
   function sprites(){const s=readSkin(),base=k=>`${ROOT}logo/haneul/${k}.webp?v=${VER}`;
     if(!s)return{walk:base('walk'),wave:base('wave'),jump:base('jump'),sleep:base('sleep')};
@@ -425,14 +430,18 @@ html.hn-on .hlai-btn{display:none!important}
 
   /* Settings ("Learning"): show or hide Haneul, its effects, bring it back to its corner, and give it your own look */
   const FXOFF_KEY='hlHaneulFxOff';
+  const tone=()=>{try{const v=localStorage.getItem(TONE_KEY);return ['haneul','default','community'].includes(v)?v:(localStorage.getItem('hlAiStyle')==='community'?'community':'haneul');}catch(e){return 'haneul';}};
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function settingsHtml(){const T=t(),sk=readSkin(),pics=sprites();
     return `<h3>${T.setH}</h3><p class="set-help">${T.setHelp}</p><label class="set-toggle"><span>${T.setOn}</span><input type="checkbox" id="hnOn"${isOff()?'':' checked'}></label><label class="set-toggle"><span>${T.setFx}</span><input type="checkbox" id="hnFx"${fxOff()?'':' checked'}></label>
     <p class="hn-skin-row"><button class="ds-btn ghost sm" type="button" data-hn="home">${T.home}</button></p>
+    <form class="hn-skin" id="hnName"><h4>${T.nameH}</h4><p class="set-help">${T.nameHelp}</p>
+      <div class="hn-skin-row"><label>${T.nameL} <input type="text" maxlength="12" name="hnName" value="${esc(customName())}" placeholder="${esc(TXT[lang()].name)}"></label></div>
+      <div class="hn-skin-row" role="radiogroup" aria-label="${esc(T.toneL)}"><span>${T.toneL}</span>${Object.entries(T.tones).map(([k,l])=>`<label><input type="radio" name="hnTone" value="${k}"${k===tone()?' checked':''}> ${l}</label>`).join('')}</div>
+      <div class="hn-skin-row"><button class="ds-btn primary sm" type="submit">${T.save}</button><span class="cmerr" role="status"></span></div></form>
     <form class="hn-skin" id="hnSkin"><h4>${T.skinH}</h4><p class="set-help">${T.skinHelp}</p>
       <div class="hn-skin-grid">${POSES.map(p=>`<label class="hn-skin-slot"><img alt="" src="${esc(pics[p])}" data-prev="${p}"><span>${T.poses[p]}</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-pose="${p}"></label>`).join('')}</div>
-      <div class="hn-skin-row"><label>${T.nameL} <input type="text" maxlength="12" name="hnName" value="${esc(sk?.name||'')}" placeholder="${esc(TXT[lang()].name)}"></label>
-        <label><input type="checkbox" name="hnCut" checked> ${T.cut}</label></div>
+      <div class="hn-skin-row"><label><input type="checkbox" name="hnCut" checked> ${T.cut}</label></div>
       <div class="hn-skin-row"><button class="ds-btn primary sm" type="submit">${T.save}</button><button class="ds-btn ghost sm" type="button" data-hn="reset"${sk?'':' hidden'}>${T.reset}</button><span class="cmerr" role="status"></span></div></form>`;}
   function wireSettings(box){if(!box)return;box.innerHTML=settingsHtml();const T=t(),c=box.querySelector('#hnOn');
     c.onchange=()=>{try{localStorage.setItem(OFF,c.checked?'0':'1');}catch(e){}if(c.checked)boot();else{document.querySelector('.hn')?.remove();document.querySelector('.hn-fxl')?.remove();document.querySelector('.hn-bub')?.remove();document.documentElement.classList.remove('hn-on');live=null;}};
@@ -442,10 +451,14 @@ html.hn-on .hlai-btn{display:none!important}
     form.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=async()=>{msg.textContent='';const f=inp.files[0];if(!f)return;
       try{picked[inp.dataset.pose]=await prepare(f,form.hnCut.checked);form.querySelector(`[data-prev="${inp.dataset.pose}"]`).src=picked[inp.dataset.pose];}
       catch(e){msg.textContent=e.message==='big'?T.tooBig:T.bad;}});
-    form.onsubmit=e=>{e.preventDefault();msg.textContent='';const old=readSkin()||{},next={...old,...picked,name:form.hnName.value.trim().slice(0,12)};
+    form.onsubmit=e=>{e.preventDefault();msg.textContent='';const old=readSkin()||{},next={...old,...picked};
       if(!next.walk){msg.textContent=T.needBase;return;}
       try{localStorage.setItem(SKIN,JSON.stringify(next));}catch(er){msg.textContent=T.tooBig;return;}
       live?.reload();msg.textContent=T.saved;box.querySelector('[data-hn="reset"]').hidden=false;};
+    const nf=box.querySelector('#hnName'),nmsg=nf.querySelector('.cmerr');
+    nf.onsubmit=e=>{e.preventDefault();const n=nf.hnName.value.replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,12),tn=nf.querySelector('input[name=hnTone]:checked')?.value||'haneul';
+      try{if(n)localStorage.setItem(NAME_KEY,n);else localStorage.removeItem(NAME_KEY);localStorage.setItem(TONE_KEY,tn);}catch(er){}
+      nf.hnName.value=n;live?.reload();dispatchEvent(new Event("hl-haneul-change"));nmsg.classList.add("set-ok");nmsg.textContent=T.saved;};
     form.querySelector('[data-hn="reset"]').onclick=()=>{try{localStorage.removeItem(SKIN);}catch(e){}live?.reload();wireSettings(box);};
   }
 
@@ -455,7 +468,7 @@ html.hn-on .hlai-btn{display:none!important}
     if(b){start(b);return;}
     if((tries||0)<40)setTimeout(()=>boot((tries||0)+1),250);
   }
-  const api={react(){},say(){},settingsHtml,wireSettings,boot,Spring,cutOut,sprites,RIG};
+  const api={react(){},say(){},name:nameOf,settingsHtml,wireSettings,boot,Spring,cutOut,sprites,RIG};
   window.HL_HANEUL=api;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>boot());else boot();
 })();

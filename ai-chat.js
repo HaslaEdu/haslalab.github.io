@@ -5,7 +5,7 @@
    withdrawing deletes what was kept). */
 (() => {
   'use strict';
-  const PROD = 'https://haslalab-community-edge.haslalab.workers.dev', MAX_TURNS = 20, KEY = 'hlAiChat', STYLE_KEY = 'hlAiStyle';
+  const PROD = 'https://haslalab-community-edge.haslalab.workers.dev', MAX_TURNS = 20, KEY = 'hlAiChat', STYLE_KEY = 'hlAiTone', OLD_STYLE_KEY = 'hlAiStyle', TONES = ['haneul', 'default', 'community'];
   const BASE = new URL('.', (document.currentScript && document.currentScript.src) || location.href).href;
   const api = () => { try { const o = localStorage.getItem('hlCmApi') || ''; return (/^(?:https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?|https:\/\/[a-z0-9-]+\.haslalab\.workers\.dev)\/?$/.test(o) ? o : PROD).replace(/\/+$/, ''); } catch { return PROD; } };
   const token = () => { try { return localStorage.getItem('hlCmTok') || ''; } catch { return ''; } };
@@ -13,7 +13,7 @@
   const ko = () => { const l = document.documentElement.lang; return l === 'ko' ? true : l ? false : !/[?&]lang=(?!ko\b)/.test(location.search); };
   const T = {
     ko: {open: 'AI에게 묻기', title: 'AI 하늘', hint: '문제 위치, 풀이 설명, 커뮤니티 글, 웹 정보를 물어보세요.', ph: '질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)',
-      send: '보내기', clear: '대화 지우기', close: '닫기', style: {default: '말투: 기본', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
+      send: '보내기', clear: '대화 지우기', close: '닫기', style: {haneul: '말투: 하늘이', default: '말투: 존댓말', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
       err: {guest_limit: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.', rate_limited: '질문이 너무 많습니다. 잠시 후 다시 시도해 주세요.', login_required: '로그인이 필요합니다.', ai_unavailable: 'AI를 지금 쓸 수 없습니다.', _: '답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'},
       note: 'AI 답변은 틀릴 수 있습니다. 중요한 내용은 원문과 해설로 확인하세요.',
       train: '내 대화를 AI 하늘 학습에 활용 동의 (끄면 남은 대화도 삭제)', edit: '수정', del: '삭제', resend: '다시 보내기', cancel: '취소', good: '도움이 됐어요', bad: '별로예요',
@@ -21,7 +21,7 @@
       yes: '동의', later: '괜찮아요',
       guest: '로그인하지 않아도 하루 2번까지 물어볼 수 있어요. 로그인하면 계속 쓸 수 있습니다.', guestDone: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.'},
     en: {open: 'Ask AI', title: 'Haneul AI', hint: 'Ask where a problem is, for an explanation, about posts, or for web information.', ph: 'Type a question (Enter to send, Shift+Enter for a new line)',
-      send: 'Send', clear: 'Clear chat', close: 'Close', style: {default: 'Tone: default', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
+      send: 'Send', clear: 'Clear chat', close: 'Close', style: {haneul: 'Tone: Haneul', default: 'Tone: polite', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
       err: {guest_limit: 'You have used today\'s two free questions. Log in to keep going.', rate_limited: 'Too many questions. Please try again shortly.', login_required: 'Please log in.', ai_unavailable: 'The assistant is unavailable right now.', _: 'No answer came back. Please try again.'},
       note: 'AI answers can be wrong. Check important points against the papers and solutions.',
       train: 'Let Haneul AI learn from my chats (unticking deletes the kept chats)', edit: 'Edit', del: 'Delete', resend: 'Send again', cancel: 'Cancel', good: 'Helpful', bad: 'Not helpful',
@@ -33,8 +33,13 @@
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(m => m && typeof m.content === 'string').slice(-MAX_TURNS); } catch { history = []; }
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-MAX_TURNS))); } catch {} };
-  let style = 'default', train = null;   // train: the account's AI-chat consent, read from the server (null: not known)
-  try { if (localStorage.getItem(STYLE_KEY) === 'community') style = 'community'; } catch {}
+  /* the tone: Haneul's own voice unless the reader chose another (here or in Settings → Learning → Haneul) */
+  let style = 'haneul', train = null;   // train: the account's AI-chat consent, read from the server (null: not known)
+  const readTone = () => { try { const v = localStorage.getItem(STYLE_KEY) || (localStorage.getItem(OLD_STYLE_KEY) === 'community' ? 'community' : ''); return TONES.includes(v) ? v : 'haneul'; } catch { return 'haneul'; } };
+  style = readTone();
+  /* the mascot's name (haneul.js; the reader may rename it): the chat's title and the AI's own name */
+  const aiName = () => { try { return window.HL_HANEUL?.name?.() || ''; } catch { return ''; } };
+  const title = () => { const n = aiName(); return n ? (ko() ? `AI ${n}` : `${n} AI`) : t().title; };
 
   const css = `
 .hlai-btn{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:11px 16px;background:var(--rail,#2E3945);color:#fff;
@@ -283,7 +288,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     const draw = () => { timer = 0; live.innerHTML = rich(text.replace(/^\s+/, '')); log.scrollTop = log.scrollHeight; };
     try {
       const r = await fetch(api() + '/api/ai/chat', {method: 'POST', headers: {'Content-Type': 'application/json', ...(token() ? {Authorization: 'Bearer ' + token()} : {})},
-        body: JSON.stringify({lang: ko() ? 'ko' : 'en', style, stream: true, messages: history.map(m => ({role: m.role, content: m.content}))})});
+        body: JSON.stringify({lang: ko() ? 'ko' : 'en', style, name: aiName(), stream: true, messages: history.map(m => ({role: m.role, content: m.content}))})});
       if (!r.ok) { const data = await r.json().catch(() => ({})); throw Object.assign(new Error(data.error || '_'), {code: data.error}); }
       if (/event-stream/.test(r.headers.get('Content-Type') || '') && r.body) {
         await readEvents(r, (ev, data) => {
@@ -317,14 +322,14 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   btn.className = 'hlai-btn'; btn.type = 'button'; btnLabel(t());
   btn.addEventListener('click', () => toggle(true));
   box = document.createElement('div');
-  box.className = 'hlai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', t().title);
-  box.innerHTML = `<div class="hlai-h"><b data-t="title">${esc(t().title)}</b><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
+  box.className = 'hlai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', title());
+  box.innerHTML = `<div class="hlai-h"><b data-title>${esc(title())}</b><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
 <div class="hlai-log" aria-live="polite"></div><div class="hlai-note"><span data-t="note">${esc(t().note)}</span><label class="hlai-train" hidden><input type="checkbox" data-a="train"><span data-t="train">${esc(t().train)}</span></label></div>
 <form class="hlai-f"><textarea rows="2" maxlength="4000" placeholder="${esc(t().ph)}"></textarea><button type="submit" data-t="send">${esc(t().send)}</button></form>`;
   log = box.querySelector('.hlai-log'); input = box.querySelector('textarea'); sendBtn = box.querySelector('.hlai-f button');
   box.querySelector('[data-a=close]').addEventListener('click', () => toggle(false));
   box.querySelector('[data-a=style]').addEventListener('click', e => {
-    style = style === 'community' ? 'default' : 'community';
+    style = TONES[(TONES.indexOf(style) + 1) % TONES.length];
     try { localStorage.setItem(STYLE_KEY, style); } catch {}
     e.currentTarget.textContent = t().style[style];
   });
@@ -332,12 +337,14 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   box.querySelector('[data-a=clear]').addEventListener('click', () => { history = []; save(); paint(); });
   box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  /* Settings changed the tone or the name */
+  addEventListener('hl-haneul-change', () => { style = readTone(); relabel(); });
   addEventListener('storage', e => { if (e.key === 'hlCmTok' && box.classList.contains('on')) { paint(); readTrain(); } });
   /* the site switches language without a reload (setLang sets <html lang>): every fixed label follows */
   function relabel() {
     const T = t();
     btnLabel(T);
-    box.setAttribute('aria-label', T.title);
+    box.setAttribute('aria-label', title());box.querySelector('[data-title]').textContent = title();
     for (const el of box.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
     const sb = box.querySelector('[data-a=style]'); sb.textContent = T.style[style]; sb.title = T.styleHint;
     box.querySelector('[data-a=clear]').textContent = T.clear;
