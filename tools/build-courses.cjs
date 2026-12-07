@@ -11,7 +11,7 @@ const ROOT=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'
 const P=require('../learn-path.js'),T=require('../practice-tools.js'),C=require('../compute-problems.js');
 
 /* which roadmap stages (data/roadmap.json keys) each level's course points to */
-const ROADMAP={L1:['start','school','exam','olympiad1'],L2:['exam'],L3:['olympiad1','olympiad2'],L4:['undergrad','upper']};
+const ROADMAP={L1:['start','school','exam'],L2:['school','exam'],L3:['exam','olympiad1'],L4:['olympiad1','olympiad2'],L5:['undergrad','upper']};
 
 function build(){
   const calc=[];

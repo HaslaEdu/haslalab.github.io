@@ -286,8 +286,11 @@
   }
   const unitPlace=u=>u.startsWith('contest/')?nameOf(state.contests?.find(c=>'contest/'+c.key===u)?.name)||u.slice(8):unitName(u);
   const itemPlace=i=>i.kind==='paper'?`${contestLabel(i.c)} ${i.year} · ${i.code}`:i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
-  const unitName=key=>{if(/\/\*$/.test(key)){const a=P.AREAS.find(x=>x.key===key.slice(0,-2));if(a)return areaName(a);}const e=P.SUBTOPICS.get(key);return e?(state.lang==='ko'?e.sub.name.ko:tx(e.sub.name.en)):key;};
+  const unitName=key=>{if(/\/\*$/.test(key)){const a=P.AREAS.find(x=>x.key===key.slice(0,-2));if(a)return areaName(a);if(P.RATING_AREAS?.some(x=>x.key===key.slice(0,-2)))return rAreaName(key.slice(0,-2));}const e=P.SUBTOPICS.get(key);return e?(state.lang==='ko'?e.sub.name.ko:tx(e.sub.name.en)):key;};
   const areaName=a=>state.lang==='ko'?a.name.ko:tx(a.name.en);
+  /* the rating areas (learn-path.js): how the rated list and the ratings are grouped */
+  const rAreaOf=u=>P.ratingAreaOf?P.ratingAreaOf(u):String(u).split('/')[0];
+  const rAreaName=k=>{const a=P.RATING_AREAS?.find(x=>x.key===k);return a?areaName(a):k;};
   function paintStats(){
     const solvedCount=Object.keys(saved.solved).length;
     const badge=state.sync==='saved'?`<span class="stat sync ok">☁ ${tr('synced')}</span>`:state.sync==='error'?`<span class="stat sync">⚠ ${tr('syncFailed')}</span>`:state.sync==='local'?`<a class="stat sync" href="/#/login" target="_top">${tr('loginToSave')}</a>`:'';
@@ -1344,7 +1347,7 @@
       for(const sub of a.subtopics)record('diag-'+area,'diag',area+'/'+sub.key,step,'place');}
     save();
     $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('diagTitle')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('diagDone')}</p>
-      <table class="diagres">${Object.entries(d.res).map(([a,st])=>`<tr><td>${esc(areaName(P.AREAS.find(x=>x.key===a)))}</td><td>${tr('step')} ${st}</td><td><span class="lv lv${levelOf(st)}">${tr(LEVELS[levelOf(st)])}</span></td></tr>`).join('')}</table>
+      <table class="diagres">${Object.entries(d.res).map(([a,st])=>`<tr><td>${esc(rAreaName(a))}</td><td>${tr('step')} ${st}</td><td><span class="lv lv${levelOf(st)}">${tr(LEVELS[levelOf(st)])}</span></td></tr>`).join('')}</table>
       <div class="actions"><button type="button" class="primary" id="units">${tr('startToday')}</button></div></div>`;
     $('units').onclick=todayHome;reportHeight();
   }
@@ -2498,7 +2501,7 @@
     const [ps,ln]=await Promise.all([fetch('practice/problemset.json').then(r=>r.json()),fetch('practice/archive-links.json').then(r=>r.json())]);
     state.paperContests=ps.contests;
     return state.papers=ps.items.filter(([id])=>ln.links[id]).map(([id,c,y,code,title,field,tags,r])=>{const L=ln.links[id];
-      return {id,kind:'paper',from:'paper',c,year:+y||0,code,title,field,tags:tags||[],r,base:r,s:ratingStep(r),u:(field==='astro'?'modern':field)+'/*',
+      return {id,kind:'paper',from:'paper',c,year:+y||0,code,title,field,tags:tags||[],r,base:r,s:ratingStep(r),u:field+'/*',
         paper:paperUrl(L[0]),sol:paperUrl(L[1]),whole:!!L[2],paperKo:paperUrl(L[3]),solKo:paperUrl(L[4])};});
   }
   const contestLabel=c=>state.paperContests?.[c]||String(c).toUpperCase();
@@ -2653,13 +2656,14 @@
       const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:Math.round(itemRating(i))})).concat(pa);}
     catch(e){failed(listHome);return;}
     const F=state.listF||={area:'all',src:'all',c:'all',lv:'all',sort:'near',hide:false,shown:24};
-    const areas=[...new Set(items.map(i=>String(i.u).split('/')[0]))].filter(a=>P.AREAS.some(x=>x.key===a));
+    const areas=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>items.some(i=>rAreaOf(i.u)===k));
+    if(F.area!=='all'&&!areas.includes(F.area))F.area='all';   /* a filter saved under the old areas */
     const mine=Math.round(Math.max(START,...Object.values(saved.skills).map(k=>k.rating)));
     const contests=[...new Set(items.filter(i=>i.kind==='paper').map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
     const srcs=[['all',tr('lsAllSrc')],['oly',tr('lsOly')],['ours',tr('lsOurs')],['exam',tr('calcName')],...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
     const paint=()=>{
       const [lo,hi]={a:[0,1199],b:[1200,1599],c:[1600,1999],d:[2000,2399],e:[2400,9999]}[F.lv]||[0,9999];
-      let list=items.filter(i=>(F.area==='all'||String(i.u).startsWith(F.area+'/'))&&(F.src==='all'||(F.src==='oly'?i.kind==='paper'&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':i.track===F.src.slice(2)))&&i.r>=lo&&i.r<=hi&&(!F.hide||!(saved.solved[i.id]||saved.contest.done[i.id]===1)));
+      let list=items.filter(i=>(F.area==='all'||rAreaOf(i.u)===F.area)&&(F.src==='all'||(F.src==='oly'?i.kind==='paper'&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':i.track===F.src.slice(2)))&&i.r>=lo&&i.r<=hi&&(!F.hide||!(saved.solved[i.id]||saved.contest.done[i.id]===1)));
       const by={near:(a,b)=>(!!saved.solved[a.id]-!!saved.solved[b.id])||Math.abs(a.r-mine-100)-Math.abs(b.r-mine-100)||(!!previewOf(b).fig-!!previewOf(a).fig),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
       list.sort(by[F.sort]||by.near);
       const sel=(k,opts)=>`<select data-lf="${k}" aria-label="${tr('ls_'+k)}">${opts.map(([v,l])=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;

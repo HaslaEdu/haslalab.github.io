@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /* Builds practice/problemset.json, the rated problem list (#/problems), from the archive catalogue (titles, which
    problems have a paper) and tools/problemset/ratings.json (field, tags, starting rating; tools/problemset/rate.mjs).
-   One row per problem: [id, contest, year, code, title, field, tags, rating, hasPaper].
+   One row per problem: [id, contest, year, code, title, field, tags, rating, hasPaper]; the field is the rating area
+   (learn-path.js paperArea: the rater's field moved by its tags).
    Run: node tools/problemset/build.cjs [--check] */
 'use strict';
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..','..');
 const OUT=path.join(ROOT,'practice/problemset.json');
 const {ABBR,list}=require('./list.cjs');
+const {paperArea,RATING_AREAS}=require('../../learn-path.js');   /* the rating areas (mechanics … experiment) */
 global.window={};
 for(const f of fs.readdirSync(path.join(ROOT,'catalogue')))if(f.startsWith('theory-'))eval(fs.readFileSync(path.join(ROOT,'catalogue',f),'utf8'));
 const ratings=JSON.parse(fs.readFileSync(path.join(__dirname,'ratings.json'),'utf8')).items;
@@ -20,11 +22,11 @@ for(const p of list(window.THEORY)){
   const r=ratings[p.id];if(!r)continue;
   const F=p.f||{},paper=url(F.papers?.en||F.paper||p.paper),sol=url(F.sol),kp=url(F.ko?.paper),ks=url(F.ko?.sol);
   if(paper||kp)links[p.id]=[paper,sol,p.whole?1:0,kp,ks].map(x=>x===''?0:typeof x==='string'&&x.startsWith(PDF_BASE)?x.slice(PDF_BASE.length):x);   /* paths are under PDF_BASE unless they start with https */
-  rows.push([p.id,p.c,+p.y||p.y,p.code,p.title.replace(/\s+/g,' ').trim(),r.field,r.tags,r.rating,p.f.paper||p.f.papers?1:0]);
+  rows.push([p.id,p.c,+p.y||p.y,p.code,p.title.replace(/\s+/g,' ').trim(),paperArea(r.field,r.tags),r.tags,r.rating,p.f.paper||p.f.papers?1:0]);
 }
 rows.sort((a,b)=>(b[2]-a[2])||a[1].localeCompare(b[1])||a[3].localeCompare(b[3],'en',{numeric:true}));
 const used=new Set(rows.map(r=>r[1]));
-const body=JSON.stringify({version:1,contests:Object.fromEntries(Object.entries(ABBR).filter(([k])=>used.has(k))),fields:['mechanics','em','thermal','optics','waves','modern','astro'],
+const body=JSON.stringify({version:1,contests:Object.fromEntries(Object.entries(ABBR).filter(([k])=>used.has(k))),fields:RATING_AREAS.map(a=>a.key).filter(k=>rows.some(r=>r[5]===k)),
   items:rows}).replace(/\],\[/g,'],\n[');
 const LINKS=path.join(ROOT,'practice/archive-links.json'),linksBody=JSON.stringify({version:1,links}).replace(/\],"/g,'],\n"');
 if(process.argv.includes('--check')){

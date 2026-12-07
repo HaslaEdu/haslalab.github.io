@@ -16,11 +16,12 @@
    textContent. */
 (function(){
   'use strict';
-  const TOPICS=['mechanics','em','thermal','optics','waves','modern','other'];
+  /* the rating areas (learn-path.js RATING_AREAS); 'waves' and 'modern' are only read from older shares */
+  const TOPICS=['mechanics','em','thermal','optics','fluids','quantum','relativity','solid','astro','experiment','other'];
   const S={
     ko:{title:'작품 공유에 올리기',updTitle:'공유 내용 고치기',name:'제목',desc:'설명',descPh:'무엇을 만들었는지, 누구에게 쓸모 있는지 적어 주세요.',howto:'사용 방법',howtoPh:'어떻게 쓰면 좋은지 (예: 수업 도입에 10분, 슬라이더로 길이를 바꿔 보기)',
       notes:'참고 · 출처',notesPh:'참고한 자료나 도와준 사람',tags:'태그 (쉼표로, 8개까지)',tagsPh:'진자, 주기, 고1',topic:'분야',thumb:'미리보기 그림',noThumb:'미리보기 그림 없이 올립니다.',
-      topics:{mechanics:'역학',em:'전자기',thermal:'열',optics:'광학',waves:'파동',modern:'현대물리',other:'기타'},
+      topics:{mechanics:'역학',em:'전자기',thermal:'열 · 통계',optics:'광학',fluids:'유체역학',quantum:'양자역학',relativity:'상대론',solid:'고체물리',astro:'천체',experiment:'실험',waves:'파동',modern:'현대물리',other:'기타'},
       publish:'공유하기',update:'공유 내용 업데이트',unpublish:'공유 취소',cancel:'닫기',sending:'올리는 중…',done:'작품 공유에 올렸습니다.',updated:'공유 내용을 고쳤습니다.',unpublished:'공유를 취소했습니다. 다시 공유하면 같은 작품으로 올라갑니다.',
       view:'작품 공유에서 보기',unpubAsk:'공유를 취소할까요? 작품 공유 목록에서 사라집니다.',hint:'설명은 글로만 보입니다. **굵게**, `코드`, "- "로 시작하는 줄, https 링크만 꾸며집니다.',
       err:{bad_title:'제목을 1~80자로 적어 주세요.',bad_description:'설명은 3000자까지입니다.',bad_howto:'사용 방법은 3000자까지입니다.',bad_notes:'참고 · 출처는 2000자까지입니다.',bad_tags:'태그는 20자 안의 낱말로 8개까지입니다.',
@@ -28,7 +29,7 @@
         problem_incomplete:'문제가 아직 다 채워지지 않았습니다. 마지막 단계의 확인 목록을 보세요.',login_required:'로그인하세요.',hidden_by_staff:'운영진이 숨긴 작품이라 다시 올릴 수 없습니다.',rate_limited:'오늘 올릴 수 있는 수를 넘었습니다. 잠시 뒤에 다시 해 주세요.',not_owner:'내 작품만 고칠 수 있습니다.',not_found:'작품을 찾지 못했습니다.',network:'서버에 연결하지 못했습니다.',bad_request:'입력을 확인해 주세요.'}},
     en:{title:'Share in the gallery',updTitle:'Edit what is shared',name:'Title',desc:'Description',descPh:'What you made and who it is for.',howto:'How to use it',howtoPh:'How to use it (e.g. a 10-minute class opener; change the length with the slider)',
       notes:'Notes and credits',notesPh:'Sources you used, people who helped',tags:'Tags (comma-separated, up to 8)',tagsPh:'pendulum, period',topic:'Topic',thumb:'Thumbnail',noThumb:'Shared without a thumbnail.',
-      topics:{mechanics:'Mechanics',em:'Electromagnetism',thermal:'Thermal',optics:'Optics',waves:'Waves',modern:'Modern physics',other:'Other'},
+      topics:{mechanics:'Mechanics',em:'Electromagnetism',thermal:'Thermal and statistical',optics:'Optics',fluids:'Fluid mechanics',quantum:'Quantum mechanics',relativity:'Relativity',solid:'Solid-state physics',astro:'Astrophysics',experiment:'Experiment',waves:'Waves',modern:'Modern physics',other:'Other'},
       publish:'Share',update:'Update the shared copy',unpublish:'Stop sharing',cancel:'Close',sending:'Sharing…',done:'Shared in the gallery.',updated:'Updated.',unpublished:'No longer shared. Sharing again brings back the same project.',
       view:'View in the gallery',unpubAsk:'Stop sharing? It leaves the gallery.',hint:'Descriptions are plain text: **bold**, `code`, lines starting "- " and https links are drawn.',
       err:{bad_title:'Give it a title of 1–80 characters.',bad_description:'The description is limited to 3000 characters.',bad_howto:'"How to use it" is limited to 3000 characters.',bad_notes:'Notes are limited to 2000 characters.',bad_tags:'Up to 8 tags of at most 20 characters.',
@@ -105,7 +106,7 @@
   }
   /** the most common area of the bank problems' units ('mechanics/energy' → 'mechanics'), else 'other' */
   function topicGuess(units){
-    const n={};for(const u of units||[]){const a=String(u||'').split('/')[0];if(TOPICS.includes(a)&&a!=='other')n[a]=(n[a]||0)+1;}
+    const n={};for(const u of units||[]){const a=window.HL_LEARN_PATH?.ratingAreaOf?.(u)||String(u||'').split('/')[0];if(TOPICS.includes(a)&&a!=='other')n[a]=(n[a]||0)+1;}
     return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'other';
   }
 

@@ -5,14 +5,17 @@
 (function(){
   'use strict';
   const STORE='hlProblemset',PAGE=60;
-  const FIELDS=['mechanics','em','thermal','optics','waves','modern','astro'];
+  /* the rating areas (learn-path.js RATING_AREAS); the list is built with them (tools/problemset/build.cjs) */
+  const AREAS=[['mechanics','역학','Mechanics'],['em','전자기','Electromagnetism'],['thermal','열·통계','Thermal and statistical'],['optics','광학','Optics'],
+    ['fluids','유체역학','Fluid mechanics'],['quantum','양자역학','Quantum mechanics'],['relativity','상대론','Relativity'],['solid','고체물리','Solid-state physics'],
+    ['astro','천체','Astrophysics'],['experiment','실험','Experiment']];
+  const FIELDS=AREAS.map(a=>a[0]);
   let data=null,dataP=null,stats={},me=null,C=null,shown=PAGE,open='';
   const local=()=>{try{const v=JSON.parse(localStorage.getItem(STORE)||'{}');return v&&typeof v==='object'?{marks:v.marks||{},rating:Number(v.rating)||1200,n:v.n|0}:{marks:{},rating:1200,n:0};}catch(e){return{marks:{},rating:1200,n:0};}};
   const saveLocal=v=>{try{localStorage.setItem(STORE,JSON.stringify(v));}catch(e){}};
   const T=(a,b)=>C&&C.ko?a:b;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fieldName=f=>({mechanics:T('역학','Mechanics'),em:T('전자기','Electromagnetism'),thermal:T('열·통계','Thermal'),optics:T('광학','Optics'),
-    waves:T('파동·진동','Waves'),modern:T('현대물리','Modern'),astro:T('천체','Astrophysics')})[f]||f;
+  const fieldName=f=>{const a=AREAS.find(x=>x[0]===f);return a?T(a[1],a[2]):f;};
   /* rating colours and tier names: a rating is easier to read as a colour band */
   const BANDS=[[0,'r0'],[1200,'r1'],[1400,'r2'],[1600,'r3'],[1900,'r4'],[2100,'r5'],[2400,'r6'],[3000,'r7']];
   const band=r=>BANDS.filter(b=>r>=b[0]).pop()[1];
@@ -76,7 +79,7 @@
     const q=params(),f=q.get('f')||'all',contests=Object.entries(data.contests).filter(([k])=>data.items.some(p=>p.c===k));
     const count=k=>data.items.filter(p=>k==='all'||p.field===k).length;
     const sel=(name,val,opts,label)=>`<label class="ps-sel"><span>${label}</span><select data-p="${name}">${opts.map(([v,t])=>`<option value="${v}"${v===val?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
-    return `<div class="ps-fields" role="group" aria-label="${T('분야','Field')}">${['all',...FIELDS].map(k=>`<button type="button" data-f="${k}" class="${k===f?'on':''}" aria-pressed="${k===f}">${k==='all'?T('전체','All'):fieldName(k)}<small>${count(k)}</small></button>`).join('')}</div>
+    return `<div class="ps-fields" role="group" aria-label="${T('분야','Field')}">${['all',...FIELDS.filter(k=>count(k))].map(k=>`<button type="button" data-f="${k}" class="${k===f?'on':''}" aria-pressed="${k===f}">${k==='all'?T('전체','All'):fieldName(k)}<small>${count(k)}</small></button>`).join('')}</div>
       <div class="ps-tools">
         <label class="ps-q"><span class="sr">${T('검색','Search')}</span><input type="search" data-p="q" value="${esc(q.get('q')||'')}" placeholder="${T('제목, 주제, 대회, 연도','Title, topic, contest, year')}"></label>
         ${sel('c',q.get('c')||'all',[['all',T('모든 대회','All contests')],...contests.map(([k,n])=>[k,n])],T('대회','Contest'))}
@@ -200,7 +203,7 @@
   }
 
   window.HL_PROBLEMSET={view,mount,load,band,tier,items:()=>data?data.items:null,
-    contestName:c=>data?.contests[c]||c,fieldName:(f,ko)=>({mechanics:['역학','Mechanics'],em:['전자기','Electromagnetism'],thermal:['열·통계','Thermal'],optics:['광학','Optics'],waves:['파동·진동','Waves'],modern:['현대물리','Modern'],astro:['천체','Astrophysics']}[f]||[f,f])[ko?0:1],
+    contestName:c=>data?.contests[c]||c,fieldName:(f,ko)=>{const a=AREAS.find(x=>x[0]===f);return a?a[ko?1:2]:f;},
     /* home: a few unmarked problems near the visitor's rating */
     async pick(n=5){await load();const t=myRating()+100;return data.items.filter(p=>!markOf(p.id)&&p.paper).sort((a,b)=>Math.abs(a.r-t)-Math.abs(b.r-t)).slice(0,40).sort(()=>Math.random()-.5).slice(0,n);}};
 })();

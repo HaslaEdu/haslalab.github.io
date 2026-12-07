@@ -533,3 +533,17 @@ test('the Workshop: a short page of cards, two plain lists, the makers moved fro
   assert.match(ux,/\["워크샵", "#\/workshop"\]/);assert.match(ux,/\["그림 제작", "#\/workshop\/draw"\]/);assert.match(ux,/\["Figures", "#\/workshop\/draw"\]/);
   assert.match(ux,/\["작품 공유", "#\/workshop\/share"\]/);assert.match(ux,/\["Showcase", "#\/workshop\/share"\]/);assert.match(ux,/\["시뮬레이션 제작", "#\/workshop\/create"\]/);assert.doesNotMatch(ux,/#\/learn\/teach/);
 });
+
+test('the rating areas: ten of them; oscillations and mechanical waves count as mechanics, fluids, relativity and solids stand alone, and the olympiad list uses them',()=>{
+  const L=require('../learn-path.js');
+  assert.deepEqual(L.RATING_AREAS.map(a=>a.name.ko),['역학','전자기','열 · 통계','광학','유체역학','양자역학','상대론','고체물리','천체','실험']);
+  assert.deepEqual(['waves/shm','waves/sound','optics/interference','mechanics/fluids','modern/special_relativity','modern/atoms','modern/solids','thermal/ideal_gas','astro/*','contest/opho'].map(L.ratingAreaOf),
+    ['mechanics','mechanics','optics','fluids','relativity','quantum','solid','thermal','astro',null]);
+  assert.equal(L.paperArea('waves',['thin film','interference']),'optics');assert.equal(L.paperArea('waves',['standing waves','string']),'mechanics');
+  assert.equal(L.paperArea('mechanics',['buoyancy']),'fluids');assert.equal(L.paperArea('modern',['special relativity']),'relativity');
+  assert.equal(L.paperArea('modern',['semiconductor']),'solid');assert.equal(L.paperArea('modern',['bohr model']),'quantum');
+  const ps=JSON.parse(read('practice/problemset.json')),keys=new Set(L.RATING_AREAS.map(a=>a.key));
+  assert.ok(ps.items.every(r=>keys.has(r[5])),'every archive problem sits in a rating area');
+  assert.ok(!ps.items.some(r=>r[5]==='waves'||r[5]==='modern'));
+  assert.deepEqual(ps.fields,L.RATING_AREAS.map(a=>a.key).filter(k=>ps.items.some(r=>r[5]===k)));
+});

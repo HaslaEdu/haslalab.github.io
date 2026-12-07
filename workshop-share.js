@@ -15,8 +15,8 @@
   let C=null,stopSim=null,observer=null;
   const T=(ko,en)=>C.ko?ko:C.LX(en);
   const esc=s=>C.esc(s==null?'':String(s));
-  const TOPICS=['mechanics','em','thermal','optics','waves','modern','other'];
-  const TOPIC_NAMES={mechanics:['역학','Mechanics'],em:['전자기','Electromagnetism'],thermal:['열','Heat'],optics:['광학','Optics'],waves:['파동','Waves'],modern:['현대물리','Modern physics'],other:['기타','Other']};
+  const TOPICS=['mechanics','em','thermal','optics','fluids','quantum','relativity','solid','astro','experiment','other'];
+  const TOPIC_NAMES={mechanics:['역학','Mechanics'],em:['전자기','Electromagnetism'],thermal:['열 · 통계','Thermal and statistical'],optics:['광학','Optics'],fluids:['유체역학','Fluid mechanics'],quantum:['양자역학','Quantum mechanics'],relativity:['상대론','Relativity'],solid:['고체물리','Solid-state physics'],astro:['천체','Astrophysics'],experiment:['실험','Experiment'],waves:['파동','Waves'],modern:['현대물리','Modern physics'],other:['기타','Other']};
   const TYPE_NAMES={set:['문제·시험지','Problems & papers'],figure:['그림','Figures'],sim:['시뮬레이션','Simulations'],python:['전산물리 문제','Coding problems']};
   const TABS=[['popular','인기','Popular'],['new','최신','New'],['featured','추천','Staff picks'],['topic','주제별','By topic']];
   const SORTS=[['popular','인기순','Most popular'],['new','최신순','Newest'],['likes','좋아요순','Most liked'],['views','조회순','Most viewed'],['remixes','리믹스순','Most remixed']];

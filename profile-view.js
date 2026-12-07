@@ -88,7 +88,7 @@
   const LEVELS={ko:['입문','익숙','능숙','마스터'],en:['Beginner','Familiar','Proficient','Master']};
   function skillRows(skills,paths){
     const list=(Array.isArray(skills)?skills:Object.values(skills||{})).filter(k=>k&&k.n>0&&Number.isFinite(k.rating));
-    return list.map(k=>{const s=paths?.SUBTOPICS?.get(k.unit);return s?{unit:k.unit,name:s.sub.name,area:s.area.name,step:ratingStep(k.rating),n:k.n,right:k.right_n||0}:null;})
+    return list.map(k=>{const s=paths?.SUBTOPICS?.get(k.unit);const ra=paths.ratingAreaOf&&paths.RATING_AREAS.find(a=>a.key===paths.ratingAreaOf(k.unit));return s?{unit:k.unit,name:s.sub.name,area:(ra||s.area).name,step:ratingStep(k.rating),n:k.n,right:k.right_n||0}:null;})
       .filter(Boolean).sort((a,b)=>b.n-a.n);
   }
   function skillsHtml(rows,lang){

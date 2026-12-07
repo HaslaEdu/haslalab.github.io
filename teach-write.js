@@ -20,7 +20,7 @@
      hints: [string, …],            up to 6 hints, text with $…$
      source: {kind: 'own'|'cited'|'permitted', text: string},   'cited' = adapted from; text names the source
      rating: null | integer 0–4000, difficulty; its band (Novice … Beyond olympiad) is shown beside it
-     topic: '' | 'mechanics'|'em'|'thermal'|'waves'|'optics'|'modern'|'experiment'|'math'|'other'   (required)
+     topic: '' | 'mechanics'|'em'|'thermal'|'optics'|'fluids'|'quantum'|'relativity'|'solid'|'astro'|'experiment'|'math'|'other'   (required)
      unit: string,                  the blueprint unit for the test paper (optional)
      rights: boolean                the author may share it, and anyone may solve and remix it (required)
    }
@@ -49,9 +49,10 @@
   const STEPS=[['question','문제','Question'],['answer','답','Answer'],['solution','풀이','Worked solution'],['details','정보','Details'],['review','검토','Review']];
   const LEVELS=[['easy','쉬움','Easy'],['medium','보통','Medium'],['hard','어려움','Hard'],['olympiad','올림피아드','Olympiad']];
   const SOURCES=[['own','제가 직접 만들었어요','I wrote it'],['cited','다른 문제를 바꿔 만들었어요','Adapted from another problem'],['permitted','허락을 받고 옮겼어요','Used with permission']];
-  const TOPICS=[['mechanics','역학','Mechanics'],['em','전자기','Electricity and magnetism'],['thermal','열','Heat'],['waves','파동','Waves'],['optics','광학','Optics'],
-    ['modern','현대물리','Modern physics'],['experiment','실험','Experiment'],['math','수학적 방법','Math methods'],['other','기타','Other']];
-  const SHARE_TOPIC={experiment:'other',math:'other'};
+  const TOPICS=[['mechanics','역학','Mechanics'],['em','전자기','Electricity and magnetism'],['thermal','열 · 통계','Thermal and statistical'],['optics','광학','Optics'],
+    ['fluids','유체역학','Fluid mechanics'],['quantum','양자역학','Quantum mechanics'],['relativity','상대론','Relativity'],['solid','고체물리','Solid-state physics'],
+    ['astro','천체','Astrophysics'],['experiment','실험','Experiment'],['math','수학적 방법','Math methods'],['other','기타','Other']];
+  const SHARE_TOPIC={math:'other',waves:'mechanics',modern:'quantum'};   /* older drafts' waves and modern go to their rating area */
   const BANDS=[[0,'입문','Novice'],[800,'초급','Beginner'],[1200,'중급','Intermediate'],[1600,'상급','Advanced'],[2000,'숙련','Expert'],[2400,'올림피아드','Olympiad'],
     [3000,'국제 올림피아드','International olympiad'],[3600,'최상위','Beyond olympiad']];
   const METHODS=[['뉴턴 법칙',"Newton's laws"],['자유물체도','Free-body diagram'],['에너지 보존','Energy conservation'],['운동량 보존','Momentum conservation'],['각운동량 보존','Angular momentum'],
@@ -104,7 +105,7 @@
     d.hints=(Array.isArray(raw.hints)?raw.hints:[]).slice(0,MAX_HINTS).map(h=>str(h,2000));
     const s=raw.source&&typeof raw.source==='object'?raw.source:{};d.source={kind:SOURCES.some(x=>x[0]===s.kind)?s.kind:'own',text:str(s.text,200)};
     if(raw.rating==null||raw.rating==='')d.rating=null;else{const r=Math.round(+raw.rating);if(Number.isFinite(r)&&r>=0&&r<=4000)d.rating=r;else{d.rating=null;problems.push({code:'bad_rating',where:'rating',message:'rating must be a whole number from 0 to 4000.'});}}
-    d.topic=TOPICS.some(t=>t[0]===raw.topic)?raw.topic:'';if(raw.topic&&!d.topic)problems.push({code:'bad_topic',where:'topic',message:'Unknown topic.'});
+    const tp=({waves:'mechanics',modern:'quantum'})[raw.topic]||raw.topic;d.topic=TOPICS.some(t=>t[0]===tp)?tp:'';if(tp&&!d.topic)problems.push({code:'bad_topic',where:'topic',message:'Unknown topic.'});
     d.unit=str(raw.unit,40);d.rights=raw.rights===true;
     if(d.titleAuto)d.title=autoTitle(d);
     return d;

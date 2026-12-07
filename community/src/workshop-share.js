@@ -114,9 +114,10 @@ export function partsOf(own) {
 /* the page's types and the creations kinds they are kept as */
 export const TYPES = {sim: 'sim', python: 'code', figure: 'figure', set: 'set'};
 const TYPE_OF = {sim: 'sim', code: 'python', figure: 'figure', set: 'set'};
-export const TOPICS = ['mechanics', 'em', 'thermal', 'optics', 'waves', 'modern', 'other'];
+/* the rating areas (learn-path.js RATING_AREAS); 'waves' and 'modern' stay valid for older shares */
+export const TOPICS = ['mechanics', 'em', 'thermal', 'optics', 'fluids', 'quantum', 'relativity', 'solid', 'astro', 'experiment', 'waves', 'modern', 'other'];
 /* a written problem's own topic (teach-write.js); the Showcase files 'experiment' and 'math' under 'other' */
-export const PROBLEM_TOPICS = ['mechanics', 'em', 'thermal', 'waves', 'optics', 'modern', 'experiment', 'math', 'other'];
+export const PROBLEM_TOPICS = ['mechanics', 'em', 'thermal', 'optics', 'fluids', 'quantum', 'relativity', 'solid', 'astro', 'experiment', 'math', 'waves', 'modern', 'other'];
 export const PART_KINDS = ['num', 'expr', 'mc'];
 export const SHARE_LIMITS = {title: 80, descr: 3000, howto: 3000, notes: 2000, tag: 20, tags: 8, comment: 2000, reason: 300,
   thumbBytes: 200 * 1024, figureJson: 120000, setJson: 400000, setItems: 100, figSrc: 300000, parts: 16};

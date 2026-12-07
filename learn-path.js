@@ -238,5 +238,34 @@
   const CURRICULA=Object.freeze(Object.fromEntries(CUR_ROWS.map(([c,ko,en,subKo,subEn,secs])=>[c,Object.freeze({code:c,name:{ko,en},sub:{ko:subKo,en:subEn},
     sections:secs.split(' ').map(k=>({key:k,name:{ko:CUR_SECTIONS[k].ko,en:CUR_SECTIONS[k].en},units:CUR_SECTIONS[k].u}))})])));
   const curriculumOf=country=>CURRICULA[String(country||'').toUpperCase()]||null;
-  return{VERSION:'learn-path-v1',CURRICULA,CUR_SOURCES,curriculumOf,STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams};
+  /* the rating areas: how ratings and the rated problem list are grouped. Units keep their keys (accounts store them);
+     oscillations and mechanical waves count as mechanics, wave optics is already under optics, fluids, relativity and
+     solids leave their old areas, the rest of modern physics is quantum. The olympiad archive's problems are placed
+     from their field and tags (paperArea). */
+  const RATING_AREAS=[
+    {key:'mechanics',name:{ko:'역학',en:'Mechanics'}},{key:'em',name:{ko:'전자기',en:'Electromagnetism'}},
+    {key:'thermal',name:{ko:'열 · 통계',en:'Thermal and statistical'}},{key:'optics',name:{ko:'광학',en:'Optics'}},
+    {key:'fluids',name:{ko:'유체역학',en:'Fluid mechanics'}},{key:'quantum',name:{ko:'양자역학',en:'Quantum mechanics'}},
+    {key:'relativity',name:{ko:'상대론',en:'Relativity'}},{key:'solid',name:{ko:'고체물리',en:'Solid-state physics'}},
+    {key:'astro',name:{ko:'천체',en:'Astrophysics'}},{key:'experiment',name:{ko:'실험',en:'Experiment'}}];
+  const RATING_UNIT={'mechanics/fluids':'fluids','modern/special_relativity':'relativity','modern/general_relativity':'relativity','modern/solids':'solid'};
+  const RATING_FROM={mechanics:'mechanics',waves:'mechanics',em:'em',thermal:'thermal',optics:'optics',modern:'quantum',experiment:'experiment'};
+  const RATING_KEYS=new Set(RATING_AREAS.map(a=>a.key));
+  function ratingAreaOf(unit){
+    const u=String(unit||''),a=u.split('/')[0];
+    if(RATING_UNIT[u])return RATING_UNIT[u];
+    if(u.endsWith('/*')&&RATING_KEYS.has(a))return a;
+    return RATING_FROM[a]||null;
+  }
+  const ratingAreaName=(key,lang)=>{const a=RATING_AREAS.find(x=>x.key===key);return a?(lang==='en'?a.name.en:a.name.ko):key;};
+  function paperArea(field,tags){
+    const t=(Array.isArray(tags)?tags:[]).join(' | ').toLowerCase();
+    if(field==='astro')return 'astro';
+    if((field==='modern'||field==='mechanics')&&/relativ|lorentz transform|four-vector|spacetime/.test(t))return 'relativity';
+    if(field==='modern')return /solid|semiconductor|crystal|band gap|band structure|lattice|superconduct|phonon|transistor|diode/.test(t)?'solid':'quantum';
+    if(field==='waves')return /optic|light|interferen|diffraction|thin film|polariz|polaris|lens|slit|laser|refraction/.test(t)?'optics':'mechanics';
+    if(field==='mechanics'&&/fluid|buoyan|hydrostat|surface tension|viscos|bernoulli|archimedes/.test(t))return 'fluids';
+    return RATING_KEYS.has(field)?field:'mechanics';
+  }
+  return{VERSION:'learn-path-v1',CURRICULA,CUR_SOURCES,curriculumOf,STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams,RATING_AREAS,ratingAreaOf,ratingAreaName,paperArea};
 });
