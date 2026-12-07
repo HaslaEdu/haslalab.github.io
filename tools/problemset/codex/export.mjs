@@ -24,7 +24,7 @@ const ratings = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/problemset/rat
 const PDF_BASE = 'https://haslalab-pdf.haslalab.workers.dev/pdf/';
 const url = f => { f = typeof f === 'string' ? f : f && (f.en || Object.values(f)[0]); if (!f) return ''; return /^https?:/.test(f) ? f : /^pdfx\//.test(f) ? PDF_BASE + f.replace(/^pdfx\/(?:([a-z]+)\/)?/, (m, d) => 'l/' + (d ? d + '/' : '')) : PDF_BASE + f; };
 const rows = L.list(window.THEORY).filter(p => ratings[p.id]).map(p => {
-  const F = p.f || {}, r = ratings[p.id];
+  const F = p.f || {}, r = ratings[p.id].prev || ratings[p.id];   /* the first pass, also after Codex's rating is merged */
   return { id: p.id, contest: p.c, contest_name: L.NAMES?.[p.c] || L.ABBR[p.c], year: +p.y || p.y, code: p.code, title: p.title.replace(/\s+/g, ' ').trim(),
     paper: url(F.papers?.en || F.paper || p.paper), paper_ko: url(F.ko?.paper), solution: url(F.sol), whole: !!p.whole,
     current: { field: r.field, tags: r.tags, rating: r.rating, src: r.src } };

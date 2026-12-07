@@ -40,7 +40,7 @@ if (errors.length) { console.error(errors.length + ' refused line(s); nothing wr
 if (check) process.exit(0);
 for (const [id, runs] of got) {
   const rs = runs.map(r => r.rating).sort((a, b) => a - b), med = Math.round(rs[Math.floor((rs.length - 1) / 2)] / 100) * 100, last = runs[runs.length - 1];
-  const prev = R.items[id]?.prev || (R.items[id] && R.items[id].by !== 'codex' ? { rating: R.items[id].rating, field: R.items[id].field, model: R.model } : undefined);
+  const prev = R.items[id]?.prev || (R.items[id] && R.items[id].by !== 'codex' ? { field: R.items[id].field, tags: R.items[id].tags, rating: R.items[id].rating, src: R.items[id].src, model: R.model } : undefined);
   R.items[id] = { field: last.field, tags: last.tags, rating: med, why: last.why, src: last.read.startsWith('paper') ? 'paper' : 'title', by: 'codex', ...(prev ? { prev } : {}) };
 }
 R.items = Object.fromEntries(Object.entries(R.items).sort());
