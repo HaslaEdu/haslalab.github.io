@@ -72,7 +72,7 @@ here. Do not search the web. Do not change any file other than the result files 
 
 1. The owner tells you which batch to do (for example \`batch-03\`). Read
    \`tools/problem-bank/difficulty-batches/<batch>.jsonl\`. Each line is one problem: \`id\`, \`source\`/\`track\` (where it
-   comes from), \`levels\` (L1 AP · Physics Bowl · F=ma, L2 JEE, L3 olympiad, L4 university), \`answer_type\` (\`mc\`
+   comes from), \`levels\` (L1 high school: Korean exams, JEE in India; L2 AP; L3 competitions: F=ma, Physics Bowl, BPhO; L4 olympiad: IPhO, APhO, USAPhO; L5 university: EuPhO, OPhO, Physics Cup), \`answer_type\` (\`mc\`
    multiple choice, \`numeric\` a number entered as the answer, \`written\` a full solution handed in as a photo or a
    drawing and marked against a rubric), \`prior_step\` (the bank's current
    guess), \`text\` (the statement; Korean or English; LaTeX in \`$…$\`), \`choices\`, \`figures\` (paths of figure images
@@ -162,7 +162,7 @@ harder in practice: learners stop early and hand in partial work, which lowers S
 learner at the problem's own step needs for a complete answer, and let a very long problem's \`p_median\` fall.
 
 **p_median**: the **median score fraction** (0.05–0.95) for the median student of the problem's own level (from
-\`levels\`: L1 for AP / F=ma / Korean exams, L2 JEE, L3 olympiad, L4 university); if several levels are listed, use the
+\`levels\`: L1 high school (Korean exams, JEE), L2 AP, L3 competitions (F=ma, Physics Bowl), L4 olympiad, L5 university); if several levels are listed, use the
 lowest. For \`written\` it is the expected share of the rubric (partial credit counts); for \`mc\` and \`numeric\` it
 is the chance of a correct answer (for \`mc\` including lucky guesses).
 

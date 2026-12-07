@@ -1,0 +1,487 @@
+{"k":"5b507915fabf85b5993b3ccc82cacdfb","id":"apce-u8-002","role":"q","from":"en","text":"A thin rod of length $L=0.50$ m carries total charge $Q=4.0$ nC spread uniformly. Find the field magnitude at a point on the rod's axis $d=0.25$ m beyond one end. Answer in N/C."}
+{"k":"0e719ce3af95358f54af852686502a93","id":"apce-u8-002","role":"hint","from":"en","text":"Cut the rod into pieces $dq=(Q/L)\\,dx$ and add their fields: they all point the same way on the axis."}
+{"k":"1f457a4254e1d4593bb6b02269639bb0","id":"apce-u8-002","role":"hint","from":"en","text":"$E=\\int_d^{d+L}\\frac{k(Q/L)\\,dx}{x^2}$."}
+{"k":"e7435aa4a31bcb5f53630e37723dab92","id":"apce-u8-002","role":"hint","from":"en","text":"The integral gives $E=\\frac{kQ}{d(d+L)}$."}
+{"k":"06d18e2083b292d6510bb8bf1234889b","id":"apce-u8-002","role":"solution","from":"en","text":"$E=\\frac{kQ}{L}\\int_d^{d+L}\\frac{dx}{x^2}=\\frac{kQ}{d(d+L)}=\\frac{(8.99\\times10^9)(4.0\\times10^{-9})}{(0.25)(0.75)}\\approx192$ N/C."}
+{"k":"f2965c29afc1b878a6d6c5fabc6ef247","id":"apce-u8-003","role":"q","from":"en","text":"A solid insulating sphere of radius $R=0.10$ m carries $Q=2.0\\ \\mu\\text{C}$ spread uniformly through its volume. What is the field magnitude at $r=0.050$ m from the center? Answer in N/C."}
+{"k":"95f55a8748d34cf7385f3c90fd0d38af","id":"apce-u8-003","role":"hint","from":"en","text":"Use Gauss's law with a sphere of radius $r<R$."}
+{"k":"de378c71411554ac4bdbca0c5a570568","id":"apce-u8-003","role":"hint","from":"en","text":"The enclosed charge is $Q(r/R)^3$."}
+{"k":"295437fe2339781d93067fe8161b632a","id":"apce-u8-003","role":"hint","from":"en","text":"So $E=kQr/R^3$."}
+{"k":"ed5082daf04425bf9f481b7a83bc8616","id":"apce-u8-003","role":"solution","from":"en","text":"Gauss: $E\\cdot4\\pi r^2=Q(r/R)^3/\\varepsilon_0$, so $E=kQr/R^3=(8.99\\times10^9)(2.0\\times10^{-6})(0.050)/(0.10)^3\\approx8.99\\times10^5$ N/C."}
+{"k":"23da066ae6610933e0996caf1306947f","id":"apce-u8-004","role":"q","from":"en","text":"A very long straight line carries charge $\\lambda=5.0$ nC/m. Find the field magnitude $0.20$ m from the line. Answer in N/C."}
+{"k":"9cb442f5a8e2ae250ab351802e88d14f","id":"apce-u8-004","role":"hint","from":"en","text":"Take a coaxial cylinder as the Gaussian surface."}
+{"k":"5533ed08f1a5b95b2b3ad3b0c893e9cd","id":"apce-u8-004","role":"hint","from":"en","text":"$E\\cdot2\\pi rL=\\lambda L/\\varepsilon_0$, so $E=2k\\lambda/r$."}
+{"k":"b8026104fdadb7cfa33288dad1570429","id":"apce-u8-004","role":"solution","from":"en","text":"$E=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}=\\frac{2k\\lambda}{r}=\\frac{2(8.99\\times10^9)(5.0\\times10^{-9})}{0.20}\\approx450$ N/C."}
+{"k":"4482cbbad870523ed8b772e97f2c2e45","id":"apce-u8-005","role":"q","from":"en","text":"A thin spherical shell of radius $R$ carries charge $Q$ spread uniformly. A point charge $q$ is placed at the shell's center. What is the field magnitude at distance $r<R$ from the center?"}
+{"k":"a1735b6b6b6a8169053355fd27c28289","id":"apce-u8-005","role":"choice","from":"en","text":"$\\dfrac{kq}{r^2}$"}
+{"k":"31d4989ebe9c80125c37d48537c653fc","id":"apce-u8-005","role":"choice","from":"en","text":"$\\dfrac{k(Q+q)}{r^2}$"}
+{"k":"04059783893b129d925417c55e95e559","id":"apce-u8-005","role":"choice","from":"en","text":"$0$"}
+{"k":"68a1e29023a7e4277f803984cdf08385","id":"apce-u8-005","role":"choice","from":"en","text":"$\\dfrac{kQ}{R^2}$"}
+{"k":"97c0041338d1a9532b066436b553ca28","id":"apce-u8-005","role":"hint","from":"en","text":"Draw a Gaussian sphere of radius $r<R$. Which charges are inside it?"}
+{"k":"1fd8c1307e73869b7da85cdabd6d5ee7","id":"apce-u8-005","role":"hint","from":"en","text":"The shell's charge lies outside the Gaussian surface."}
+{"k":"5519da6e4d69b91290cd69507a5ebe8e","id":"apce-u8-005","role":"solution","from":"en","text":"Only $q$ is inside a Gaussian sphere of radius $r<R$, and the shell by itself makes no field inside. So $E=kq/r^2$."}
+{"k":"1f47113bac2e1a1d616e47844348f3ff","id":"apce-u9-001","role":"q","from":"en","text":"Charges of $+2.0$ nC, $+2.0$ nC, $-2.0$ nC and $+2.0$ nC sit at the corners of a square of side $0.20$ m. What is the electric potential at the center (zero at infinity)? Answer in V."}
+{"k":"e0c57906abccbc838812be5bf7875210","id":"apce-u9-001","role":"hint","from":"en","text":"Potential is a scalar: add $kq/r$ for each charge, with signs."}
+{"k":"8ac4de3ec19588b9706e133d463a52e5","id":"apce-u9-001","role":"hint","from":"en","text":"Each corner is $a/\\sqrt2$ from the center."}
+{"k":"f91a9bf3d72827ec1e46344fc3b7e201","id":"apce-u9-001","role":"solution","from":"en","text":"Each corner is $r=0.20/\\sqrt2=0.1414$ m away. $V=k(2+2-2+2)\\times10^{-9}/r=(8.99\\times10^9)(4.0\\times10^{-9})/0.1414\\approx254$ V."}
+{"k":"6fe1685e31f5b1ebcbfb31431a6ac777","id":"apce-u9-002","role":"q","from":"en","text":"How much work must an external agent do to bring a $1.0\\ \\mu\\text{C}$ charge slowly from infinity to a point $0.30$ m from a fixed $6.0\\ \\mu\\text{C}$ charge? Answer in J."}
+{"k":"f0667fb36433928a8578a3ce90dc1aee","id":"apce-u9-002","role":"hint","from":"en","text":"The work equals the change in potential energy, $W=qV$."}
+{"k":"ce0db6d0a9548c9fa231a60ba37daa1b","id":"apce-u9-002","role":"hint","from":"en","text":"$V=kQ/r$ at the final point."}
+{"k":"56a9a5ec0437ecc34c9798855ad7ef37","id":"apce-u9-002","role":"solution","from":"en","text":"$W=qkQ/r=(1.0\\times10^{-6})(8.99\\times10^9)(6.0\\times10^{-6})/0.30\\approx0.180$ J."}
+{"k":"52a2bee872ac8de617251f6d2746311a","id":"apce-u9-003","role":"q","from":"en","text":"In a region the potential is $V(x)=3x^2-2x$ (volts, $x$ in metres). What is the $x$-component of the electric field at $x=2.0$ m? Answer in V/m (with its sign)."}
+{"k":"340dbcc3ef6a0641719941e23e7e78a6","id":"apce-u9-003","role":"hint","from":"en","text":"$E_x=-\\dfrac{dV}{dx}$."}
+{"k":"33321d41d148a7661de39b1355c341dc","id":"apce-u9-003","role":"hint","from":"en","text":"$\\dfrac{dV}{dx}=6x-2$."}
+{"k":"5df394c8f77d4e42c6dbe1703c742dd9","id":"apce-u9-003","role":"solution","from":"en","text":"$E_x=-(6x-2)=-(12-2)=-10$ V/m: the field points in the $-x$ direction."}
+{"k":"3adbe14025f55202eb49ce78cbb5a400","id":"apce-u9-004","role":"q","from":"en","text":"A proton starts from rest and is accelerated through a potential difference of 500 V. What is its final speed? Answer in m/s."}
+{"k":"6cae253849fd1587ac98d58023046430","id":"apce-u9-004","role":"hint","from":"en","text":"Energy: $qV=\\tfrac12 mv^2$."}
+{"k":"fda06f4131ba25ddbfe76a3d8fa0755f","id":"apce-u9-004","role":"hint","from":"en","text":"Use $m_p=1.673\\times10^{-27}$ kg and $e=1.602\\times10^{-19}$ C."}
+{"k":"39b275b4506efedac22e70af7f053897","id":"apce-u9-004","role":"solution","from":"en","text":"$v=\\sqrt{2eV/m_p}=\\sqrt{2(1.602\\times10^{-19})(500)/(1.673\\times10^{-27})}\\approx3.09\\times10^5$ m/s."}
+{"k":"32bba8246c0e30dbc850e59ac9a998dc","id":"apce-u9-005","role":"q","from":"en","text":"Three charges of $+1.0\\ \\mu\\text{C}$ each are placed at the corners of an equilateral triangle of side $0.10$ m. What is the electric potential energy of the arrangement? Answer in J."}
+{"k":"3b43e2c80987a2d55e09f04e88cd236f","id":"apce-u9-005","role":"hint","from":"en","text":"Add $kq_iq_j/r_{ij}$ over each pair once."}
+{"k":"d4cbd883f1b2a1ba3be4a9b943cc1a07","id":"apce-u9-005","role":"hint","from":"en","text":"There are three pairs, all at the same distance."}
+{"k":"27dc8eaad9becf04d99f08a098763df5","id":"apce-u9-005","role":"solution","from":"en","text":"$U=3kq^2/a=3(8.99\\times10^9)(1.0\\times10^{-6})^2/0.10\\approx0.270$ J."}
+{"k":"1fe215834ce4136c5e219cc224445b2c","id":"apcm-u1-001","role":"q","from":"en","text":"A particle moves along a line with position $x(t)=2t^3-9t^2+12t+1$ (SI units). At the second instant when the particle is momentarily at rest, what is its acceleration?"}
+{"k":"dc628eb55744e702e214e37ef5c26677","id":"apcm-u1-001","role":"choice","from":"en","text":"$-6\\ \\text{m/s}^2$"}
+{"k":"e3f4d557a66b37d4ed3bc11e1347bf9a","id":"apcm-u1-001","role":"choice","from":"en","text":"$+12\\ \\text{m/s}^2$"}
+{"k":"eeead65430fc8f88ff72330087ffb2a3","id":"apcm-u1-001","role":"choice","from":"en","text":"$+6\\ \\text{m/s}^2$"}
+{"k":"f2e6896767b122e5240d84e8630af9b6","id":"apcm-u1-001","role":"hint","from":"en","text":"Momentarily at rest means the velocity, the derivative of position, is zero."}
+{"k":"f961909cba9aa2a7dbf5080dd709fdc3","id":"apcm-u1-001","role":"hint","from":"en","text":"Solve $v(t)=0$ for both times, then differentiate again."}
+{"k":"cc7009f3e2e37ec08c6b9a48d0f70db3","id":"apcm-u1-001","role":"hint","from":"en","text":"$v=6t^2-18t+12=6(t-1)(t-2)$, so the second time is $t=2$ s; evaluate $a=dv/dt$ there."}
+{"k":"70364b326c33cc9e5dd6caaf33b66665","id":"apcm-u1-001","role":"solution","from":"en","text":"$v=dx/dt=6t^2-18t+12=6(t-1)(t-2)$, zero at $t=1$ s and $t=2$ s. Then $a=dv/dt=12t-18$. At $t=2$ s, $a=+6\\ \\text{m/s}^2$ (at $t=1$ s it would be $-6$)."}
+{"k":"8b9818c73cff6da4315872809544688d","id":"apcm-u1-002","role":"q","from":"en","text":"A particle on the $x$-axis has acceleration that depends on position, $a=(3\\ \\text{s}^{-2})\\,x$. At $x=1.0$ m it has velocity $+2.0$ m/s. Find its speed at $x=3.0$ m. Answer in m/s."}
+{"k":"368cdfdb1e328bac0c38cb2a39c24934","id":"apcm-u1-002","role":"hint","from":"en","text":"Acceleration is given as a function of $x$, not $t$; use $a=v\\,dv/dx$."}
+{"k":"b86eac209e69e362f76cc9e0e73896d9","id":"apcm-u1-002","role":"hint","from":"en","text":"Integrate $v\\,dv=a\\,dx$ from $x=1$ to $x=3$."}
+{"k":"b58177cf2e373f986da8cd686ce8bb83","id":"apcm-u1-002","role":"hint","from":"en","text":"$\\tfrac12 v^2-\\tfrac12 v_0^2=\\int_1^3 3x\\,dx$."}
+{"k":"2b3b30b2cd8d2c79f3c9745aebdace01","id":"apcm-u1-002","role":"solution","from":"en","text":"From $v\\,dv=a\\,dx=3x\\,dx$: $\\tfrac12v^2=\\tfrac12(2)^2+\\tfrac32(3^2-1^2)=2+12=14$. So $v=\\sqrt{28}\\approx5.29$ m/s. The final answer is about 5.29 m/s."}
+{"k":"be1479b79938f2873b84dd6099fbd94a","id":"apcm-u1-003","role":"q","from":"en","text":"A projectile is launched from level ground with speed $v_0$ at angle $\\theta$ above the horizontal, ignoring air resistance. Its horizontal range $R$ turns out to be exactly four times its maximum height $H$. What is $\\theta$?"}
+{"k":"00a8d062d2b895b0fb256c34b11ccf17","id":"apcm-u1-003","role":"choice","from":"en","text":"$30^\\circ$"}
+{"k":"d9c01779df97bc120cba2d4b017185f0","id":"apcm-u1-003","role":"choice","from":"en","text":"$53^\\circ$"}
+{"k":"4930558bac424b7750d0c42bdc08dd73","id":"apcm-u1-003","role":"choice","from":"en","text":"$60^\\circ$"}
+{"k":"34949a15666d287c1701c7ba19e22be6","id":"apcm-u1-003","role":"choice","from":"en","text":"$45^\\circ$"}
+{"k":"2aff93ca9a72dfb45efc5f8e0cadd5a8","id":"apcm-u1-003","role":"hint","from":"en","text":"Write $R$ and $H$ in terms of $v_0$ and $\\theta$ and take the ratio."}
+{"k":"b85cb17c38c1ce4c93b5cdc9720dbdf0","id":"apcm-u1-003","role":"hint","from":"en","text":"$R=v_0^2\\sin2\\theta/g$ and $H=v_0^2\\sin^2\\theta/(2g)$."}
+{"k":"0e1001b03f0f87cce02cd49d98e22e57","id":"apcm-u1-003","role":"hint","from":"en","text":"$R/H=4\\cot\\theta$; set it equal to 4."}
+{"k":"b6f4fb822bdd39e8a039e5020801288a","id":"apcm-u1-003","role":"solution","from":"en","text":"$R=\\dfrac{v_0^2\\sin2\\theta}{g}$, $H=\\dfrac{v_0^2\\sin^2\\theta}{2g}$, so $R/H=\\dfrac{2\\sin2\\theta}{\\sin^2\\theta}=4\\cot\\theta$. Setting $R/H=4$ gives $\\cot\\theta=1$, so $\\theta=45^\\circ$. The correct choice is D."}
+{"k":"a62e57104e43daa12bbb35b97d15775e","id":"apcm-u1-004","role":"q","from":"en","text":"A 0.50 kg block slides on a surface where the only horizontal force is a drag $F=-bv$ with $b=0.20$ kg/s. It starts at $v_0=8.0$ m/s. How far does it travel before its speed has dropped to 2.0 m/s? Answer in meters."}
+{"k":"fde1b63bcfa045e3b1c827bcd02dac12","id":"apcm-u1-004","role":"hint","from":"en","text":"Eliminate time: write $dv/dt=v\\,dv/dx$."}
+{"k":"8947c08c9e69db2d5d5c59ffcaa8be8e","id":"apcm-u1-004","role":"hint","from":"en","text":"Newton's second law gives $m\\,v\\,dv/dx=-bv$, so $dv/dx$ is constant."}
+{"k":"9e4c2d8ccd6cfa4dfeeb069fc5279ad3","id":"apcm-u1-004","role":"hint","from":"en","text":"$x=(m/b)(v_0-v)$."}
+{"k":"d6b70ce5966dd92cb00931061b8cc76e","id":"apcm-u1-004","role":"solution","from":"en","text":"$m\\,dv/dt=-bv$ and $dv/dt=v\\,dv/dx$ give $dv/dx=-b/m$. Integrating, $x=\\dfrac{m}{b}(v_0-v)=\\dfrac{0.50}{0.20}(8.0-2.0)=15$ m. The final answer is about 15 m."}
+{"k":"4b667fc8b10a32708937278c08a71150","id":"apcm-u1-005","role":"q","from":"en","text":"A particle moving along a line has velocity $v(t)=3t^2-12t$ in m/s. What total distance does it travel between $t=0$ and $t=5$ s?"}
+{"k":"023c4c7163cabf11a0c4a3beb23e0d1b","id":"apcm-u1-005","role":"choice","from":"en","text":"$25$ m"}
+{"k":"aefbca104c0fd364480acea366ce559a","id":"apcm-u1-005","role":"choice","from":"en","text":"$39$ m"}
+{"k":"6876a00b5c97144c5c9cc873c6af9229","id":"apcm-u1-005","role":"choice","from":"en","text":"$7$ m"}
+{"k":"a01545bf41d38b3941b7893b19a4a827","id":"apcm-u1-005","role":"choice","from":"en","text":"$57$ m"}
+{"k":"662400b919875046fec0391c21b639d4","id":"apcm-u1-005","role":"hint","from":"en","text":"Distance and displacement differ if the velocity changes sign."}
+{"k":"db64a529acf5fad2a2a1b92a1b99320a","id":"apcm-u1-005","role":"hint","from":"en","text":"Find when $v=0$ and integrate $|v|$ piece by piece."}
+{"k":"93de98dc76ff24b58eb9f93eb6e54148","id":"apcm-u1-005","role":"hint","from":"en","text":"$x(t)-x(0)=t^3-6t^2$; $v<0$ for $0<t<4$ and $v>0$ for $4<t<5$."}
+{"k":"1f085767aa598fee5e00d4887f0851a8","id":"apcm-u1-005","role":"solution","from":"en","text":"$\\Delta x(t)=t^3-6t^2$. The velocity is negative until $t=4$ s: displacement $-32$ m, so distance $32$ m. From 4 s to 5 s, $\\Delta x=-25-(-32)=+7$ m. Total distance $=32+7=39$ m (the net displacement is only $-25$ m)."}
+{"k":"ee3402e36488b79fc569a7ae679d684d","id":"apcm-u1-006","role":"q","from":"en","text":"A projectile is fired from the foot of a smooth incline that rises at $30^\\circ$ above the horizontal. Its launch speed is 20 m/s at $60^\\circ$ above the horizontal, in the vertical plane containing the line of steepest slope. Using $g=9.8$ m/s$^2$ and no air resistance, find how far up the incline (measured along the slope) it lands. Answer in meters."}
+{"k":"4e89d07c95da2e29b7b76694b1f10792","id":"apcm-u1-006","role":"hint","from":"en","text":"Choose axes along and perpendicular to the incline and resolve both $g$ and the launch velocity."}
+{"k":"5940fdc8f8a0cadba078ec0e33da4566","id":"apcm-u1-006","role":"hint","from":"en","text":"Perpendicular to the slope: $a_\\perp=-g\\cos30^\\circ$, launch component $v\\sin30^\\circ$. Along the slope: $a_\\parallel=-g\\sin30^\\circ$, launch component $v\\cos30^\\circ$."}
+{"k":"5d18d59c55a42025d671e792f69c8df4","id":"apcm-u1-006","role":"hint","from":"en","text":"Flight time $t=2v\\sin30^\\circ/(g\\cos30^\\circ)$, then $R=v\\cos30^\\circ\\,t-\\tfrac12 g\\sin30^\\circ\\,t^2$."}
+{"k":"838ce4492cf6d9449324cb8c6606414d","id":"apcm-u1-006","role":"solution","from":"en","text":"Relative to the slope the launch angle is $30^\\circ$. Perpendicular motion gives $t=\\dfrac{2v\\sin30^\\circ}{g\\cos30^\\circ}=2.36$ s. Along the slope, $R=v\\cos30^\\circ\\,t-\\tfrac12 g\\sin30^\\circ\\,t^2\\approx27.2$ m."}
+{"k":"b8e63f2e580d5c0862aac8ab7ba08120","id":"apcm-u2-001","role":"q","from":"en","text":"Two blocks of mass 3.0 kg and 5.0 kg hang from the two ends of a light string passing over a frictionless, massless pulley (an Atwood machine). Take $g=9.8$ m/s$^2$. What is the tension in the string while the blocks accelerate?"}
+{"k":"4e3926960686ca4edb2a627407e51bf2","id":"apcm-u2-001","role":"choice","from":"en","text":"$36.75$ N"}
+{"k":"52f8bea2beb3f19e87b8850be19666af","id":"apcm-u2-001","role":"choice","from":"en","text":"$29.4$ N"}
+{"k":"0be87dfbfb4e71ef3daa9665f1c0c907","id":"apcm-u2-001","role":"choice","from":"en","text":"$49.0$ N"}
+{"k":"4297f1516681cd9c6184dce9ed135081","id":"apcm-u2-001","role":"choice","from":"en","text":"$39.2$ N"}
+{"k":"d26fe8863ad5178b86873db5d95e9957","id":"apcm-u2-001","role":"hint","from":"en","text":"Write Newton's second law for each block separately with the same acceleration magnitude."}
+{"k":"6eb24c6a0f0ac10aa48635d72269cc73","id":"apcm-u2-001","role":"hint","from":"en","text":"Find $a$ first: $a=(m_2-m_1)g/(m_1+m_2)$."}
+{"k":"6ff62eea65355476d9805352a4750584","id":"apcm-u2-001","role":"hint","from":"en","text":"$T=\\dfrac{2m_1m_2g}{m_1+m_2}$."}
+{"k":"222a51dbf716633c52d660af662fd629","id":"apcm-u2-001","role":"solution","from":"en","text":"$a=\\dfrac{(5-3)(9.8)}{8}=2.45$ m/s$^2$. For the lighter block, $T-m_1g=m_1a$, so $T=3.0(9.8+2.45)=36.75$ N. It lies between the two weights (29.4 N and 49 N) and is not their average."}
+{"k":"4d2f8efe2be3e6a087412d6b5272b801","id":"apcm-u2-002","role":"q","from":"en","text":"A 2.0 kg block starts from rest on a frictionless horizontal surface. A horizontal force $F(t)=8t-t^2$ (newtons, $t$ in seconds) acts on it. Find its speed at $t=4.0$ s. Answer in m/s."}
+{"k":"f6ab0c7ec68006541aa4f4f4819e0115","id":"apcm-u2-002","role":"hint","from":"en","text":"The force varies with time, so the acceleration is not constant."}
+{"k":"61df53a6101a7178baa3220f374c4da5","id":"apcm-u2-002","role":"hint","from":"en","text":"Divide by mass to get $a(t)$, then integrate over time."}
+{"k":"241054e6e9246746ea1b5ba347038e8f","id":"apcm-u2-002","role":"hint","from":"en","text":"$v=\\int_0^4 (4t-\\tfrac12 t^2)\\,dt$."}
+{"k":"56c92e515eb42d985e487bd517738a03","id":"apcm-u2-002","role":"solution","from":"en","text":"$a=F/m=4t-\\tfrac12t^2$. $v=\\int_0^4(4t-\\tfrac12t^2)\\,dt=\\left[2t^2-\\tfrac{t^3}{6}\\right]_0^4=32-10.67=21.3$ m/s. (Equivalently, impulse $=\\int F\\,dt=42.7$ N s divided by 2.0 kg.) The final answer is about 21.3 m/s."}
+{"k":"12cf564ccefdac686dd413b3c2ed678e","id":"apcm-u2-003","role":"q","from":"en","text":"An object of mass $m$ is released from rest in a fluid that exerts a drag force $-b\\mathbf v$, in addition to gravity. Let $v_t=mg/b$ be its terminal speed. What is its speed at time $t=m/b$ after release?"}
+{"k":"ccb078f4e55a2edd03ce203039fd9a11","id":"apcm-u2-003","role":"choice","from":"en","text":"$v_t\\,e^{-1}$"}
+{"k":"024befb87df598e1bacaef71dec86b4f","id":"apcm-u2-003","role":"choice","from":"en","text":"$v_t\\,(1-e^{-2})$"}
+{"k":"68dd3ad9140e5e5a02aa61e2ffbd949d","id":"apcm-u2-003","role":"choice","from":"en","text":"$v_t\\,(1-e)$"}
+{"k":"cdd9149198389f9c8c5c1df809b4030b","id":"apcm-u2-003","role":"choice","from":"en","text":"$v_t\\,(1-e^{-1})$"}
+{"k":"085d2fcfc2624b4afb56758fabe19c0c","id":"apcm-u2-003","role":"hint","from":"en","text":"Write $m\\,dv/dt=mg-bv$ and solve this first-order equation with $v(0)=0$."}
+{"k":"9e7e590ed04a043431227eb7d277df53","id":"apcm-u2-003","role":"hint","from":"en","text":"Separate variables: $dv/(v_t-v)=(b/m)\\,dt$."}
+{"k":"51adb24a95ff6173f596dc52c94ebd47","id":"apcm-u2-003","role":"hint","from":"en","text":"$v(t)=v_t\\,(1-e^{-bt/m})$; put in $t=m/b$."}
+{"k":"5e94464502e52ed534a40937cbea6348","id":"apcm-u2-003","role":"solution","from":"en","text":"$m\\,\\dfrac{dv}{dt}=mg-bv$ gives $v(t)=\\dfrac{mg}{b}\\left(1-e^{-bt/m}\\right)=v_t(1-e^{-bt/m})$. At $t=m/b$ the exponent is $-1$, so $v=v_t(1-1/e)\\approx0.63\\,v_t$. The correct choice is D."}
+{"k":"5a22dc6fcae908a1a1d1bd47cc2974d5","id":"apcm-u2-004","role":"q","from":"en","text":"A block slides down a rough incline of angle $30^\\circ$ with kinetic friction coefficient $0.20$. Taking $g=9.8$ m/s$^2$, what is the magnitude of its acceleration down the slope?"}
+{"k":"ba608b2304f8441388a96453b2c89e2a","id":"apcm-u2-004","role":"choice","from":"en","text":"$4.9$ m/s$^2$"}
+{"k":"97cbd54f3d3dcdd2088c88707e7c8613","id":"apcm-u2-004","role":"choice","from":"en","text":"$3.2$ m/s$^2$"}
+{"k":"56766e550f83baacfd80f1c821fb0975","id":"apcm-u2-004","role":"choice","from":"en","text":"$6.6$ m/s$^2$"}
+{"k":"1525b90c41bc02bdab41ce6442fa9a9c","id":"apcm-u2-004","role":"choice","from":"en","text":"$7.5$ m/s$^2$"}
+{"k":"c0c85c85141fb9ea1c3b11612b740802","id":"apcm-u2-004","role":"hint","from":"en","text":"Friction opposes the sliding motion, so it reduces the acceleration."}
+{"k":"cfe1c08490177030e07b20e9234424be","id":"apcm-u2-004","role":"hint","from":"en","text":"Along the slope: $ma=mg\\sin\\theta-\\mu mg\\cos\\theta$."}
+{"k":"7913182fe77f41f04e12ff2030bba58d","id":"apcm-u2-004","role":"hint","from":"en","text":"$a=g(\\sin30^\\circ-0.20\\cos30^\\circ)$."}
+{"k":"7eecd26806c9bca63c5bce20c30ca950","id":"apcm-u2-004","role":"solution","from":"en","text":"Normal force $N=mg\\cos\\theta$, friction $\\mu N$ up the slope. $a=g(\\sin\\theta-\\mu\\cos\\theta)=9.8(0.500-0.2\\times0.866)\\approx3.2$ m/s$^2$. The value 4.9 ignores friction; 6.6 adds friction instead of subtracting it."}
+{"k":"9327976e44ad8ac0de28fca3f86fe005","id":"apcm-u2-005","role":"q","from":"en","text":"A 4.0 kg block rests on a horizontal table with kinetic friction coefficient 0.25. A light string runs from it over a frictionless pulley to a 6.0 kg block hanging freely. After release, what is the acceleration of the blocks? Use $g=9.8$ m/s$^2$."}
+{"k":"e318f39312e6978151f569f266d1e8ef","id":"apcm-u2-005","role":"choice","from":"en","text":"$5.88$ m/s$^2$"}
+{"k":"989d22bc89d8ed200d313c052e5a53ab","id":"apcm-u2-005","role":"choice","from":"en","text":"$3.43$ m/s$^2$"}
+{"k":"3a91e2a18af5d9b5276f47d6fab6d5f7","id":"apcm-u2-005","role":"choice","from":"en","text":"$4.41$ m/s$^2$"}
+{"k":"81f0c61a9416e51f4bf5f677067f4f12","id":"apcm-u2-005","role":"hint","from":"en","text":"Friction acts only on the block on the table, with normal force equal to its own weight."}
+{"k":"b806dbf6a1070dabfb7a06525811a5d3","id":"apcm-u2-005","role":"hint","from":"en","text":"Treat the two blocks as one system along the string: net force $=m_2g-\\mu m_1g$."}
+{"k":"c9cd90ab284ec9d84c7a0db110a6fcf0","id":"apcm-u2-005","role":"hint","from":"en","text":"$a=(m_2g-\\mu m_1g)/(m_1+m_2)$."}
+{"k":"16625b4fef0b0d5364bbfb045c6b954d","id":"apcm-u2-005","role":"solution","from":"en","text":"The friction force is $\\mu m_1g=0.25(4.0)(9.8)=9.8$ N. The net driving force is $6.0(9.8)-9.8=49$ N on a total mass of 10 kg, so $a=4.9$ m/s$^2$. The correct choice is C."}
+{"k":"7507d9e83cf17acbd4890b03aa167c56","id":"apcm-u2-006","role":"q","from":"en","text":"A uniform flexible rope of length 2.0 m lies on a frictionless horizontal table with one quarter of its length hanging over the edge, then is released from rest. The rope stays in contact with the edge without friction. Using $g=9.8$ m/s$^2$, find the speed of the rope at the instant its last end leaves the table. Answer in m/s."}
+{"k":"dd40307ab2d623f7b59f5d7334a1142d","id":"apcm-u2-006","role":"hint","from":"en","text":"Only the hanging part is pulled by gravity, but the whole rope accelerates."}
+{"k":"85daa3c9fb11297bcade3b64055f693e","id":"apcm-u2-006","role":"hint","from":"en","text":"If a length $x$ hangs, $M\\ddot x=(M x/L)\\,g$, so $\\ddot x=gx/L$."}
+{"k":"722bf709724be5bfea1cf31e08350473","id":"apcm-u2-006","role":"hint","from":"en","text":"Use $\\ddot x=v\\,dv/dx$ and integrate from $x=L/4$ to $x=L$: $v^2=\\dfrac gL\\left(L^2-x_0^2\\right)$."}
+{"k":"5b7bac1b5f199c734b738523814c937c","id":"apcm-u2-006","role":"solution","from":"en","text":"With $x$ hanging, $\\ddot x=\\dfrac{g}{L}x$. Then $v\\,dv=\\dfrac gL x\\,dx$ gives $\\tfrac12v^2=\\dfrac{g}{2L}(L^2-x_0^2)$ with $x_0=L/4$. So $v^2=gL\\left(1-\\tfrac1{16}\\right)=9.8(2.0)(0.9375)=18.4$ and $v\\approx4.29$ m/s."}
+{"k":"a85065c7c71728c6f80c670175015722","id":"apcm-u3-001","role":"q","from":"en","text":"A force $F(x)=3x^2-2x$ (newtons, $x$ in meters) acts on a particle along the $x$-axis. How much work does this force do as the particle moves from $x=1.0$ m to $x=3.0$ m?"}
+{"k":"96a2339ef4a2c4a8ab6a2efbe23451f3","id":"apcm-u3-001","role":"choice","from":"en","text":"$18$ J"}
+{"k":"dc44ff8ae6deffd95984d3907c91e002","id":"apcm-u3-001","role":"choice","from":"en","text":"$22$ J"}
+{"k":"2e5094c6c721fd6de7fd57c166f9cd72","id":"apcm-u3-001","role":"choice","from":"en","text":"$42$ J"}
+{"k":"870823611fd6c930461b24e11d639397","id":"apcm-u3-001","role":"choice","from":"en","text":"$26$ J"}
+{"k":"2894c4ae9b0fb3a8680f1121c6f672b0","id":"apcm-u3-001","role":"hint","from":"en","text":"For a force that depends on position, work is an integral, not force times distance."}
+{"k":"c9edbb2b78ffea15525bf723099bb0af","id":"apcm-u3-001","role":"hint","from":"en","text":"$W=\\int_{x_1}^{x_2}F\\,dx$; integrate both terms."}
+{"k":"069fbd7e1c0d02926cdbcc95d589e1df","id":"apcm-u3-001","role":"hint","from":"en","text":"$W=[x^3-x^2]_1^3$."}
+{"k":"571843a9854936736275babde767aeb5","id":"apcm-u3-001","role":"solution","from":"en","text":"$W=\\int_1^3(3x^2-2x)\\,dx=\\left[x^3-x^2\\right]_1^3=(27-9)-(1-1)=18$ J. Using $F(3)\\times2=42$ J, the endpoint sum $22$ J, or dropping the $-2x$ term ($26$ J) are all wrong. The correct choice is A."}
+{"k":"6cdac35fe1efac5d0dea64645fcc13cd","id":"apcm-u3-002","role":"q","from":"en","text":"A 1.5 kg block is launched at 6.0 m/s across a rough floor where the kinetic friction coefficient grows with distance as $\\mu_k=(0.10\\ \\text{m}^{-1})\\,x$, with $x$ the distance from the launch point. Take $g=9.8$ m/s$^2$. How far does it slide before stopping? Answer in meters."}
+{"k":"6f5d7810c5e72b1347baa79b9827d7e1","id":"apcm-u3-002","role":"hint","from":"en","text":"Friction force is not constant, so use the work-energy theorem with an integral."}
+{"k":"c34550d6c72cb4f8d4438ffa27b5efa3","id":"apcm-u3-002","role":"hint","from":"en","text":"Work by friction $=-\\int_0^{d}\\mu_k mg\\,dx$."}
+{"k":"fb0d7a003b49197ab9c2a9774751e0ce","id":"apcm-u3-002","role":"hint","from":"en","text":"$\\tfrac12mv_0^2=\\int_0^d 0.10\\,x\\,mg\\,dx=0.05\\,mg\\,d^2$ (the mass cancels)."}
+{"k":"e15e0fa6a174f1b63712a11ce033367f","id":"apcm-u3-002","role":"solution","from":"en","text":"$\\tfrac12mv_0^2=\\int_0^d(0.10x)mg\\,dx=0.05\\,mg\\,d^2$. So $d=\\sqrt{\\dfrac{v_0^2}{0.10\\,g}}=\\sqrt{\\dfrac{36}{0.98}}\\approx6.06$ m. The mass cancels."}
+{"k":"78d07f52610a778ab163d7b3773ce725","id":"apcm-u3-003","role":"q","from":"en","text":"A 1200 kg car's engine delivers a constant mechanical power of 60 kW to the wheels. Ignoring air drag and rolling resistance, what is the car's acceleration at the instant its speed is 20 m/s on a level road?"}
+{"k":"5a40aa906e56fafbd40cee9ceed0459d","id":"apcm-u3-003","role":"choice","from":"en","text":"$5.0$ m/s$^2$"}
+{"k":"5c9e8b0b2a923139bd33bfa23791d754","id":"apcm-u3-003","role":"choice","from":"en","text":"$1.25$ m/s$^2$"}
+{"k":"4947bd19ffcf43c973560e635ada8bd3","id":"apcm-u3-003","role":"choice","from":"en","text":"$2.5$ m/s$^2$"}
+{"k":"01006c45ea68127df9cdf3739c61ef40","id":"apcm-u3-003","role":"choice","from":"en","text":"$50$ m/s$^2$"}
+{"k":"e6d59f0bf5fe5d76e3bdafd50f03d621","id":"apcm-u3-003","role":"hint","from":"en","text":"Power relates force to speed."}
+{"k":"900e08c67e85949e8dbb5097b245f1de","id":"apcm-u3-003","role":"hint","from":"en","text":"Use $P=Fv$ and then Newton's second law."}
+{"k":"4d76db501fe85a4404801aa5b3a7f7f7","id":"apcm-u3-003","role":"hint","from":"en","text":"$a=P/(mv)$."}
+{"k":"741ea210932c176cfc512b0887c31c33","id":"apcm-u3-003","role":"solution","from":"en","text":"$P=Fv$ so $F=P/v=60000/20=3000$ N and $a=F/m=3000/1200=2.5$ m/s$^2$. The acceleration falls as speed rises. The correct choice is C."}
+{"k":"ccf6a046946bbb6513b5ef67a693c4c2","id":"apcm-u3-004","role":"q","from":"en","text":"A 0.40 kg particle moves along the $x$-axis under a conservative force with potential energy $U(x)=x^3-3x$ (joules, $x$ in meters). It is released from rest at $x=2.0$ m. What is its speed as it passes the equilibrium point at $x=1.0$ m? Answer in m/s."}
+{"k":"5006b8b2598d65019b95e74f79dded8b","id":"apcm-u3-004","role":"hint","from":"en","text":"Use conservation of mechanical energy with the given potential."}
+{"k":"998a7edff05dc3c6d89343c49c4b3494","id":"apcm-u3-004","role":"hint","from":"en","text":"$F=-dU/dx$ shows that the force pushes the particle toward $x=1$."}
+{"k":"b2c1e2e5206d0578808bf56a4b6bea94","id":"apcm-u3-004","role":"hint","from":"en","text":"$\\tfrac12mv^2=U(2)-U(1)$."}
+{"k":"061db0faa0bad70995c72b18b833e0e1","id":"apcm-u3-004","role":"solution","from":"en","text":"$F=-(3x^2-3)$ is zero at $x=1$ and pushes the particle left from $x=2$. Energy conservation: $\\tfrac12mv^2=U(2)-U(1)=2-(-2)=4$ J, so $v=\\sqrt{2(4)/0.40}=\\sqrt{20}\\approx4.47$ m/s. The final answer is about 4.47 m/s."}
+{"k":"1e8f67732284112c670a7da5597e9a26","id":"apcm-u3-005","role":"q","from":"en","text":"A nonlinear spring exerts a restoring force of magnitude $F=kx+\\alpha x^3$ when stretched a distance $x$ from equilibrium. How much work must be done against the spring to stretch it from $x=0$ to $x=d$?"}
+{"k":"ff24ebfd56005d0a581d42c2af891294","id":"apcm-u3-005","role":"choice","from":"en","text":"$\\dfrac12kd^2+\\dfrac14\\alpha d^4$"}
+{"k":"99e8189fe732eff1ff414279555cecd8","id":"apcm-u3-005","role":"choice","from":"en","text":"$kd+\\alpha d^3$"}
+{"k":"1158c8636a549bdcaac36c2496a60b8e","id":"apcm-u3-005","role":"choice","from":"en","text":"$\\dfrac12kd^2+\\dfrac13\\alpha d^4$"}
+{"k":"bdfcfc1651bd9a6ec7a5b3feabc29d91","id":"apcm-u3-005","role":"choice","from":"en","text":"$kd^2+\\dfrac14\\alpha d^4$"}
+{"k":"adaf5f6a08ed82266fcd3c695361d42e","id":"apcm-u3-005","role":"hint","from":"en","text":"The force depends on position, so integrate it."}
+{"k":"36161a4ab66e991476cdd86754bc6711","id":"apcm-u3-005","role":"hint","from":"en","text":"$W=\\int_0^dF\\,dx$."}
+{"k":"f1d8f9e6e11fe71a9efff3775554a407","id":"apcm-u3-005","role":"hint","from":"en","text":"$\\int x\\,dx=x^2/2$ and $\\int x^3\\,dx=x^4/4$."}
+{"k":"d3965c996e42b293d4a12f4b98dceb9c","id":"apcm-u3-005","role":"solution","from":"en","text":"$W=\\int_0^d(kx+\\alpha x^3)\\,dx=\\dfrac12kd^2+\\dfrac14\\alpha d^4$. The choice $kd+\\alpha d^3$ is just the force at $x=d$, not the work. The correct choice is A."}
+{"k":"045adb61d2622182f163f3c77b8c5baf","id":"apcm-u3-006","role":"q","from":"en","text":"A small block sits at the top of a fixed, frictionless hemisphere of radius 1.5 m and is given a negligible nudge so it slides off. Using $g=9.8$ m/s$^2$, find its speed at the instant it leaves the surface of the hemisphere. Answer in m/s."}
+{"k":"75e110a2dd7a86a0728e6f0c3a4369c2","id":"apcm-u3-006","role":"hint","from":"en","text":"The block leaves when the normal force becomes zero."}
+{"k":"c218c46ef0bf6a43985badd7d3fcb86c","id":"apcm-u3-006","role":"hint","from":"en","text":"Combine energy conservation $v^2=2gR(1-\\cos\\theta)$ with the radial equation $mg\\cos\\theta-N=mv^2/R$."}
+{"k":"a67e5184a4224d0dc997d3d84defb35e","id":"apcm-u3-006","role":"hint","from":"en","text":"Setting $N=0$ gives $v^2=gR\\cos\\theta$, which together with energy gives $\\cos\\theta=2/3$."}
+{"k":"8b374c7e5beb8e9734ef936839858d7c","id":"apcm-u3-006","role":"solution","from":"en","text":"Energy: $v^2=2gR(1-\\cos\\theta)$. Radial: $mg\\cos\\theta-N=mv^2/R$, with $N=0$ at departure so $v^2=gR\\cos\\theta$. Equating gives $\\cos\\theta=2/3$, hence $v=\\sqrt{gR\\cdot\\tfrac23}=\\sqrt{9.8}\\approx3.13$ m/s."}
+{"k":"41edd01e0290ab0cdabbdf8d2bda7d09","id":"apcm-u4-001","role":"q","from":"en","text":"An 8.0 kg cart moving at 1.5 m/s along a track is pushed in the direction of motion by a force $F(t)=24t-6t^2$ (newtons) for $0\\le t\\le4.0$ s. What is its speed after the push?"}
+{"k":"8baa45254a3afa7b62fa2485755c12bd","id":"apcm-u4-001","role":"choice","from":"en","text":"$9.5$ m/s"}
+{"k":"4ab0b71ad6ed456c9731541d8436bbff","id":"apcm-u4-001","role":"choice","from":"en","text":"$8.0$ m/s"}
+{"k":"6df0b5ff420fd98273a50e8a7aab211f","id":"apcm-u4-001","role":"choice","from":"en","text":"$13.5$ m/s"}
+{"k":"e79082796b9c31f38a529b04c8479192","id":"apcm-u4-001","role":"choice","from":"en","text":"$6.5$ m/s"}
+{"k":"efe9b4fde94f4231023ded65fe5acf60","id":"apcm-u4-001","role":"hint","from":"en","text":"Use the impulse-momentum theorem with an integral of the force."}
+{"k":"581dd47085d2030cdfb007198e1542ff","id":"apcm-u4-001","role":"hint","from":"en","text":"$J=\\int_0^4F\\,dt$ and $J=m\\,\\Delta v$."}
+{"k":"7ac69a216546416888d445277bf63174","id":"apcm-u4-001","role":"hint","from":"en","text":"$J=[12t^2-2t^3]_0^4=64$ N s."}
+{"k":"b2811e6c2fefe0966686115f89e87c8c","id":"apcm-u4-001","role":"solution","from":"en","text":"$J=\\int_0^4(24t-6t^2)\\,dt=[12t^2-2t^3]_0^4=192-128=64$ N s. Then $\\Delta v=J/m=8.0$ m/s and $v=1.5+8.0=9.5$ m/s. Forgetting the initial speed gives 8.0."}
+{"k":"8b91b9db44d1801d445f5e096a88758e","id":"apcm-u4-002","role":"q","from":"en","text":"Sand drops vertically onto a horizontal conveyor belt at a steady rate of 5.0 kg/s. The belt moves at constant speed 2.0 m/s. What power must the motor supply to keep the belt at constant speed (beyond friction in the belt itself)? Answer in watts."}
+{"k":"f16ae019687356a5c88e880a8b77d2bb","id":"apcm-u4-002","role":"hint","from":"en","text":"The sand gains horizontal momentum, so the belt must exert a horizontal force on it."}
+{"k":"0d282c7d33299e960dd1aa0cdb79c02f","id":"apcm-u4-002","role":"hint","from":"en","text":"$F=\\dfrac{dp}{dt}=v\\,\\dfrac{dm}{dt}$ since $v$ is constant."}
+{"k":"f2656f4e170a09be672442093511a00e","id":"apcm-u4-002","role":"hint","from":"en","text":"$P=Fv=v^2\\,dm/dt$."}
+{"k":"fd8bc428e2b31f6aa45b64358fa426fe","id":"apcm-u4-002","role":"solution","from":"en","text":"$F=v\\,\\dfrac{dm}{dt}=(2.0)(5.0)=10$ N. $P=Fv=10\\times2.0=20$ W. Only half of this ($\\tfrac12v^2\\,dm/dt=10$ W) becomes kinetic energy of the sand; the rest is dissipated as the sand slips onto the belt."}
+{"k":"61d05f3c9cd84070f3adea7ad4581d3b","id":"apcm-u4-003","role":"q","from":"en","text":"A 2.0 kg block moving at 3.0 m/s on a frictionless surface collides head-on and elastically with a stationary 1.0 kg block. What is the speed of the 1.0 kg block just after the collision?"}
+{"k":"fa6521aa291f75430db7de640d2d9b46","id":"apcm-u4-003","role":"choice","from":"en","text":"$1.0$ m/s"}
+{"k":"db48e799a3dab222aecb74cf232acb3d","id":"apcm-u4-003","role":"choice","from":"en","text":"$2.0$ m/s"}
+{"k":"66e081de9c3f98dc6761570a0dbb1771","id":"apcm-u4-003","role":"choice","from":"en","text":"$3.0$ m/s"}
+{"k":"9e952ff2fcb2c6afc7cb2b2638684f88","id":"apcm-u4-003","role":"choice","from":"en","text":"$4.0$ m/s"}
+{"k":"5cf11a2f555f22a7844ad0b9a34785ba","id":"apcm-u4-003","role":"hint","from":"en","text":"Both momentum and kinetic energy are conserved in an elastic collision."}
+{"k":"aa87d162da5290be4395a8bee6277ca4","id":"apcm-u4-003","role":"hint","from":"en","text":"For a stationary target, $v_2'=\\dfrac{2m_1}{m_1+m_2}v_1$."}
+{"k":"b47bc6f3423cb1451e1332c2851b7034","id":"apcm-u4-003","role":"hint","from":"en","text":"$v_2'=\\dfrac{2(2.0)}{3.0}(3.0)$."}
+{"k":"21364627ff3b5fd42d2f3bad6e57eaaa","id":"apcm-u4-003","role":"solution","from":"en","text":"Momentum: $2(3)=2v_1'+v_2'$. Elastic: $v_2'-v_1'=3$. Solving gives $v_1'=1.0$ m/s and $v_2'=4.0$ m/s. The value 2.0 m/s would be the common speed if the collision were perfectly inelastic."}
+{"k":"099ee16f516befb005ece42ff6409d63","id":"apcm-u4-004","role":"q","from":"en","text":"A thin rod of length $L$ has linear mass density $\\lambda(x)=kx$, increasing from zero at the end $x=0$ to its largest value at $x=L$. Where is its center of mass measured from $x=0$?"}
+{"k":"12ee50e2e8883710a1f606d03f03b299","id":"apcm-u4-004","role":"choice","from":"en","text":"$\\dfrac L2$"}
+{"k":"e3f35ea7d4eeba712b0cd5c2eed6338f","id":"apcm-u4-004","role":"choice","from":"en","text":"$\\dfrac L3$"}
+{"k":"a5e380c62e9b17b895907af82b5ff9bd","id":"apcm-u4-004","role":"choice","from":"en","text":"$\\dfrac{2L}{3}$"}
+{"k":"f40d0dc07337a04bfae9197b4dc3ef40","id":"apcm-u4-004","role":"choice","from":"en","text":"$\\dfrac{3L}{4}$"}
+{"k":"ccc17916ce8713d7c29c2ddd0cc6d1f6","id":"apcm-u4-004","role":"hint","from":"en","text":"Use $x_{cm}=\\frac1M\\int x\\,dm$ with $dm=\\lambda\\,dx$."}
+{"k":"ccf53eb16f92e689a4b517d0055417d3","id":"apcm-u4-004","role":"hint","from":"en","text":"$M=\\int_0^L kx\\,dx=kL^2/2$."}
+{"k":"10be8b68df650c74b6976c8c52248906","id":"apcm-u4-004","role":"hint","from":"en","text":"$\\int_0^L x(kx)\\,dx=kL^3/3$."}
+{"k":"801a0e02bd7477459ae228ca397e57f4","id":"apcm-u4-004","role":"solution","from":"en","text":"$M=\\int_0^L kx\\,dx=\\dfrac{kL^2}{2}$ and $\\int x\\,dm=\\int_0^L kx^2\\,dx=\\dfrac{kL^3}{3}$. So $x_{cm}=\\dfrac{kL^3/3}{kL^2/2}=\\dfrac{2L}{3}$. The correct choice is C."}
+{"k":"4d188b08201a344261d9d2f53bd8d165","id":"apcm-u4-005","role":"q","from":"en","text":"A rocket in deep space, far from any gravity, has an initial mass of 1000 kg including fuel. It burns fuel at a steady rate and ejects it at 2500 m/s relative to the rocket, until its mass is 400 kg. Starting from rest, what is its final speed? Answer in m/s."}
+{"k":"a31f2c4d96ae03bf90e291a9421e5966","id":"apcm-u4-005","role":"hint","from":"en","text":"Momentum conservation applied over a small time gives a differential equation."}
+{"k":"82d9aec4cda578cc222a6db6c6f1ad23","id":"apcm-u4-005","role":"hint","from":"en","text":"$m\\,dv=-u\\,dm$ for exhaust speed $u$ relative to the rocket."}
+{"k":"54edccfdb00599dc5bc7885b7879784c","id":"apcm-u4-005","role":"hint","from":"en","text":"$\\Delta v=u\\ln(m_i/m_f)$."}
+{"k":"e22e2da01237d1f87c989022ee05503b","id":"apcm-u4-005","role":"solution","from":"en","text":"$m\\,dv=-u\\,dm$ gives $\\Delta v=u\\ln\\dfrac{m_i}{m_f}=2500\\ln\\dfrac{1000}{400}=2500(0.9163)\\approx2291$ m/s."}
+{"k":"d5e71eb507f6af89fe5236a942326e38","id":"apcm-u4-006","role":"q","from":"en","text":"A ball moving at speed $v$ strikes an identical stationary ball in a perfectly elastic, glancing collision on a frictionless surface. The first ball is deflected by $30^\\circ$ from its original direction. What is the speed of the second ball just after the collision?"}
+{"k":"7524ab406585554958da2cf590677742","id":"apcm-u4-006","role":"choice","from":"en","text":"$0.50\\,v$"}
+{"k":"2647e1a5a5ab926acefe114aeb0e8131","id":"apcm-u4-006","role":"choice","from":"en","text":"$0.87\\,v$"}
+{"k":"cb483adc585f3c9bfbab4f29de2c8127","id":"apcm-u4-006","role":"choice","from":"en","text":"$0.25\\,v$"}
+{"k":"b77fcd6297ffd0898dc3935169d69e85","id":"apcm-u4-006","role":"choice","from":"en","text":"$0.71\\,v$"}
+{"k":"8ef8765cff3d384cdd2435261b3a8668","id":"apcm-u4-006","role":"hint","from":"en","text":"For identical masses in an elastic collision with one at rest, the outgoing velocities are perpendicular."}
+{"k":"234865d3fa6be28f5c69a3ad182017e3","id":"apcm-u4-006","role":"hint","from":"en","text":"So the second ball moves at $60^\\circ$ on the other side; use momentum components or the right triangle of velocities."}
+{"k":"a040e5cc96fd7f39b844541d1d6e106b","id":"apcm-u4-006","role":"hint","from":"en","text":"$v_1'=v\\cos30^\\circ$, $v_2'=v\\sin30^\\circ$."}
+{"k":"10a4910d231d95031fc45d16256500ed","id":"apcm-u4-006","role":"solution","from":"en","text":"Momentum conservation makes $\\vec v=\\vec v_1'+\\vec v_2'$, and energy conservation makes $v^2=v_1'^2+v_2'^2$, so the outgoing velocities are perpendicular (right triangle with hypotenuse $v$). Then $v_1'=v\\cos30^\\circ=0.87v$ and $v_2'=v\\sin30^\\circ=0.50v$. The correct choice is A."}
+{"k":"855178473666b395b757851eb50a6346","id":"apcm-u5-001","role":"q","from":"en","text":"A thin rod of length $L$ and total mass $M$ has linear mass density $\\lambda(x)=kx$, with $x$ measured from end A. What is its moment of inertia about an axis perpendicular to the rod through end A?"}
+{"k":"71f4a0a8c01ce8d4e6429faefd8ad748","id":"apcm-u5-001","role":"choice","from":"en","text":"$\\dfrac12ML^2$"}
+{"k":"5a010aa78e35bed75dd0d005afeebdfc","id":"apcm-u5-001","role":"choice","from":"en","text":"$\\dfrac13ML^2$"}
+{"k":"56a6369bacc6fd9aec496fd64db3984f","id":"apcm-u5-001","role":"choice","from":"en","text":"$\\dfrac14ML^2$"}
+{"k":"ae578ad5d75d2767f572a5aefecd1805","id":"apcm-u5-001","role":"choice","from":"en","text":"$\\dfrac23ML^2$"}
+{"k":"f7269cc30194c7fba4c7a96c7f8aa6ed","id":"apcm-u5-001","role":"hint","from":"en","text":"Use $I=\\int x^2\\,dm$ with $dm=kx\\,dx$ and find $k$ from $M$."}
+{"k":"f15d72f81b0bed6a11d23a809649a031","id":"apcm-u5-001","role":"hint","from":"en","text":"$M=\\int_0^Lkx\\,dx=kL^2/2$, so $k=2M/L^2$."}
+{"k":"ddd84333fdd4120cf00c0392f971093c","id":"apcm-u5-001","role":"hint","from":"en","text":"$I=\\int_0^Lkx^3\\,dx=kL^4/4$."}
+{"k":"79dc0e3b30f270ab37da3812b0ff2313","id":"apcm-u5-001","role":"solution","from":"en","text":"$M=\\int_0^Lkx\\,dx=\\dfrac{kL^2}{2}$ so $k=\\dfrac{2M}{L^2}$. $I=\\int_0^Lx^2(kx)\\,dx=\\dfrac{kL^4}{4}=\\dfrac{2M}{L^2}\\cdot\\dfrac{L^4}{4}=\\dfrac12ML^2$. This exceeds the uniform-rod value $\\tfrac13ML^2$ because mass is concentrated far from the axis."}
+{"k":"52358c25b9e8e032861974983012a9ac","id":"apcm-u5-002","role":"q","from":"en","text":"Two blocks of mass 2.0 kg and 3.0 kg hang from a light string that passes over a pulley, which is a uniform solid disk of mass 4.0 kg and radius 0.10 m. The string does not slip and the axle is frictionless. Using $g=9.8$ m/s$^2$, find the acceleration of the blocks. Answer in m/s$^2$."}
+{"k":"f8800fb8ab53f50f09daa177d61ec864","id":"apcm-u5-002","role":"hint","from":"en","text":"The tensions on the two sides of the pulley are different, because the pulley has rotational inertia."}
+{"k":"f20c7a9a06a17e66727876ff89dfd5d8","id":"apcm-u5-002","role":"hint","from":"en","text":"Apply $\\tau=I\\alpha$ to the pulley with $\\alpha=a/R$ and $I=\\tfrac12MR^2$."}
+{"k":"60ee136f170277ee8c43959e1805bb86","id":"apcm-u5-002","role":"hint","from":"en","text":"$a=\\dfrac{(m_2-m_1)g}{m_1+m_2+M/2}$."}
+{"k":"e6b2ee8fc5642b0055133830569559f1","id":"apcm-u5-002","role":"solution","from":"en","text":"Blocks: $m_2g-T_2=m_2a$, $T_1-m_1g=m_1a$. Pulley: $(T_2-T_1)R=\\tfrac12MR^2(a/R)$, so $T_2-T_1=\\tfrac12Ma$. Adding: $(m_2-m_1)g=(m_1+m_2+\\tfrac M2)a$, giving $a=\\dfrac{9.8}{2+3+2}=1.4$ m/s$^2$."}
+{"k":"2fdd79c5bb1a03198e5890073ea2194d","id":"apcm-u5-003","role":"q","from":"en","text":"A uniform solid cylinder rolls without slipping down a rough incline of angle $\\theta$. What is the minimum coefficient of static friction needed to prevent slipping?"}
+{"k":"3449ca9c1700529245a0b0206db73865","id":"apcm-u5-003","role":"choice","from":"en","text":"$\\tfrac13\\tan\\theta$"}
+{"k":"43dfae0af5785912b716a532430685d9","id":"apcm-u5-003","role":"choice","from":"en","text":"$\\tfrac23\\tan\\theta$"}
+{"k":"07dab657d1ef1793bd274a6ca3279bd8","id":"apcm-u5-003","role":"choice","from":"en","text":"$\\tfrac12\\tan\\theta$"}
+{"k":"8c7ac4932e31b9fce4223a0b19c92206","id":"apcm-u5-003","role":"hint","from":"en","text":"Friction provides the torque that makes it roll, so find the friction force actually required."}
+{"k":"e10b1de7d260b22a32999e068c15b31d","id":"apcm-u5-003","role":"hint","from":"en","text":"Rolling down: $a=\\tfrac23g\\sin\\theta$. Then $mg\\sin\\theta-f=ma$."}
+{"k":"7099eb10e7439022468e1c8d82a11909","id":"apcm-u5-003","role":"hint","from":"en","text":"$f=\\tfrac13mg\\sin\\theta\\le\\mu_s\\,mg\\cos\\theta$."}
+{"k":"e731374388cf0ffaed62b5b7bda55b15","id":"apcm-u5-003","role":"solution","from":"en","text":"With $I=\\tfrac12mR^2$, $a=\\dfrac{g\\sin\\theta}{1+1/2}=\\tfrac23g\\sin\\theta$. Then $f=mg\\sin\\theta-ma=\\tfrac13mg\\sin\\theta$. Rolling without slipping requires $f\\le\\mu_smg\\cos\\theta$, so $\\mu_s\\ge\\tfrac13\\tan\\theta$."}
+{"k":"068a6dd673a41ef37c705b213062e357","id":"apcm-u5-004","role":"q","from":"en","text":"A wheel with moment of inertia 0.80 kg m$^2$ starts from rest. A net torque $\\tau(t)=0.60\\,t$ (N m, $t$ in seconds) acts on it. Through what total angle does it turn in the first 4.0 s? Answer in radians."}
+{"k":"60bd44c7816eb8855e0942013499d76f","id":"apcm-u5-004","role":"hint","from":"en","text":"Angular acceleration is torque divided by moment of inertia, and it changes with time."}
+{"k":"1e36de41e2471f443bc5170e93d841f0","id":"apcm-u5-004","role":"hint","from":"en","text":"Integrate $\\alpha$ once to get $\\omega$, then again to get $\\theta$."}
+{"k":"aff097f0b044c6c58836106ac882b3c9","id":"apcm-u5-004","role":"hint","from":"en","text":"$\\alpha=0.75t$, $\\omega=0.375t^2$, $\\theta=0.125t^3$."}
+{"k":"2979cbd971c72d3974d8ba5fe5d11287","id":"apcm-u5-004","role":"solution","from":"en","text":"$\\alpha=\\tau/I=0.75t$ rad/s$^2$. $\\omega=\\int\\alpha\\,dt=0.375t^2$. $\\theta=\\int\\omega\\,dt=0.125t^3$. At $t=4.0$ s, $\\theta=0.125(64)=8.0$ rad."}
+{"k":"38588984432599c011c49fde8abb6168","id":"apcm-u5-005","role":"q","from":"en","text":"A 0.50 kg particle is at position $(4.0,\\,3.0)$ m in the $xy$-plane, moving with velocity $(2.0,\\,-1.0)$ m/s. What is its angular momentum $L_z$ about the origin, in kg m$^2$/s?"}
+{"k":"b97349a2405ca381814288777fb07671","id":"apcm-u5-005","role":"choice","from":"en","text":"$-5.0$"}
+{"k":"c2908abd2e557a4e1d9741b8445d9c2e","id":"apcm-u5-005","role":"choice","from":"en","text":"$+5.0$"}
+{"k":"4c8f98397c3e9653406374ad1461151b","id":"apcm-u5-005","role":"choice","from":"en","text":"$+2.5$"}
+{"k":"232331de35e9544fb6b8ad2e6baccf8c","id":"apcm-u5-005","role":"choice","from":"en","text":"$-10.0$"}
+{"k":"fb73ffa2a2c9d3319411851ad7f2d4b5","id":"apcm-u5-005","role":"hint","from":"en","text":"Angular momentum is $\\vec r\\times m\\vec v$, not a dot product."}
+{"k":"105a07a4afe04b452e0d9726c2d4e161","id":"apcm-u5-005","role":"hint","from":"en","text":"For motion in the plane, $L_z=m(xv_y-yv_x)$."}
+{"k":"1f49df0a22d69091fd3a3aa45c9eba13","id":"apcm-u5-005","role":"hint","from":"en","text":"$L_z=0.50\\,[(4.0)(-1.0)-(3.0)(2.0)]$."}
+{"k":"7f5241be5270f9244b74ee010ec216cd","id":"apcm-u5-005","role":"solution","from":"en","text":"$L_z=m(xv_y-yv_x)=0.50[(4.0)(-1.0)-(3.0)(2.0)]=0.50(-10)=-5.0$ kg m$^2$/s (clockwise). The $+2.5$ choice comes from a dot product, and $-10$ forgets the mass. The correct choice is A."}
+{"k":"752473f7fa1b1b0f9dccc983d5f8f5cf","id":"apcm-u5-006","role":"q","from":"en","text":"A uniform rod of mass 2.0 kg and length 1.2 m is pivoted at one end and released from rest in the horizontal position. When the rod has swung to $60^\\circ$ below the horizontal, find the magnitude of the total force the pivot exerts on the rod. Take $g=9.8$ m/s$^2$. Answer in newtons."}
+{"k":"41b1a8b25edcb6fdf24e0e3e37526770","id":"apcm-u5-006","role":"hint","from":"en","text":"You need both the angular speed (from energy) and the angular acceleration (from torque) at that angle."}
+{"k":"140bfadc0936f1ce91498d1ff4797df8","id":"apcm-u5-006","role":"hint","from":"en","text":"With $I=\\tfrac13mL^2$: $\\omega^2=3g\\sin\\theta/L$ and $\\alpha=3g\\cos\\theta/(2L)$. The center of mass moves in a circle of radius $L/2$."}
+{"k":"8f4070b25bff07af09d0b3fdc614bd8e","id":"apcm-u5-006","role":"hint","from":"en","text":"Along the rod (toward pivot): $N_\\parallel-mg\\sin\\theta=m\\omega^2L/2$. Perpendicular: $mg\\cos\\theta-N_\\perp=m\\alpha L/2$."}
+{"k":"4856cf81affdf90de4e1a357ae34c459","id":"apcm-u5-006","role":"solution","from":"en","text":"Energy: $\\tfrac12(\\tfrac13mL^2)\\omega^2=mg\\tfrac L2\\sin\\theta$, so $\\omega^2=3g\\sin\\theta/L$. Torque: $\\alpha=\\dfrac{3g\\cos\\theta}{2L}$. Along the rod: $N_\\parallel=mg\\sin\\theta+m\\omega^2L/2=\\tfrac52mg\\sin\\theta=42.4$ N. Perpendicular: $N_\\perp=mg\\cos\\theta-m\\alpha L/2=\\tfrac14mg\\cos\\theta=2.45$ N. Total $=\\sqrt{42.4^2+2.45^2}\\approx42.5$ N."}
+{"k":"6a392a4a9d380fe80cbdeb178776db9b","id":"apcm-u6-001","role":"q","from":"en","text":"A solid sphere rolls without slipping from rest down a ramp, dropping a vertical height of 1.4 m. Using $g=9.8$ m/s$^2$, what is the speed of its center at the bottom? Answer in m/s."}
+{"k":"23caa3f09db60b322eb93ee5e35fe99c","id":"apcm-u6-001","role":"hint","from":"en","text":"Energy is conserved; the kinetic energy has translational and rotational parts."}
+{"k":"6982153134bb413f05353ac3eeb57367","id":"apcm-u6-001","role":"hint","from":"en","text":"$mgh=\\tfrac12mv^2+\\tfrac12I\\omega^2$ with $\\omega=v/R$ and $I=\\tfrac25mR^2$."}
+{"k":"55ad40f59696a2303db199688f0d1ee3","id":"apcm-u6-001","role":"hint","from":"en","text":"$v=\\sqrt{\\dfrac{2gh}{1+2/5}}=\\sqrt{\\dfrac{10gh}{7}}$."}
+{"k":"e0e939df7692793b1beffea43f910b74","id":"apcm-u6-001","role":"solution","from":"en","text":"$mgh=\\tfrac12mv^2+\\tfrac12\\left(\\tfrac25mR^2\\right)\\left(\\tfrac vR\\right)^2=\\tfrac7{10}mv^2$. So $v=\\sqrt{\\dfrac{10gh}{7}}=\\sqrt{\\dfrac{10(9.8)(1.4)}{7}}=\\sqrt{19.6}\\approx4.43$ m/s. The final answer is about 4.43 m/s."}
+{"k":"04c25cd5bed903cfa4fff6e3166a05be","id":"apcm-u6-002","role":"q","from":"en","text":"A frictionless turntable of moment of inertia 2.0 kg m$^2$ spins at 3.0 rad/s. A 0.50 kg lump of clay is dropped onto it at 0.80 m from the axis and sticks. What is the angular speed afterward?"}
+{"k":"9cfd6b8d93c87906262d11e8a3ff86be","id":"apcm-u6-002","role":"choice","from":"en","text":"$2.40$ rad/s"}
+{"k":"53336ddee5af5584d2b54bd6fe19dc3c","id":"apcm-u6-002","role":"choice","from":"en","text":"$2.50$ rad/s"}
+{"k":"4902169854904446c829db610d0e0011","id":"apcm-u6-002","role":"choice","from":"en","text":"$2.59$ rad/s"}
+{"k":"cfc3f64750946ce5938511f73f257953","id":"apcm-u6-002","role":"choice","from":"en","text":"$3.57$ rad/s"}
+{"k":"d904b10392f8b696d9725c63a16ac1d1","id":"apcm-u6-002","role":"hint","from":"en","text":"No external torque acts about the axis during the sticking."}
+{"k":"ce3d69c96dc01ff428a00ceda0397a6f","id":"apcm-u6-002","role":"hint","from":"en","text":"Conserve angular momentum: $I\\omega=(I+mr^2)\\omega'$."}
+{"k":"d35d26a0ea3c7ed350a01a7d74c0e873","id":"apcm-u6-002","role":"hint","from":"en","text":"$\\omega'=\\dfrac{2.0(3.0)}{2.0+0.50(0.80)^2}$."}
+{"k":"9cfb9cf33a08424cd22dc6b37cb0beef","id":"apcm-u6-002","role":"solution","from":"en","text":"Conservation of angular momentum: $\\omega'=\\dfrac{I\\omega}{I+mr^2}=\\dfrac{6.0}{2.0+0.50(0.64)}=\\dfrac{6.0}{2.32}\\approx2.59$ rad/s. Using $mr$ instead of $mr^2$ gives 2.50. The correct choice is C."}
+{"k":"95fe76b5e34dfe648d4777fbbfd1cba3","id":"apcm-u6-003","role":"q","from":"en","text":"A uniform rod (mass 1.2 kg, length 0.90 m) hangs at rest from a frictionless pivot at its top end. A 0.020 kg bullet moving horizontally at 60 m/s strikes the free bottom end and embeds there. Treat the bullet as a point mass. Using $g=9.8$ m/s$^2$, find the maximum angle the rod swings from the vertical. Answer in degrees."}
+{"k":"9d385147b385335ef40a7ae8d1cc13fa","id":"apcm-u6-003","role":"hint","from":"en","text":"Split the motion into two stages: the collision (conserved quantity about the pivot) and the swing (conserved quantity for the rod and bullet together)."}
+{"k":"ab42b5f9f3ad4527613888682c5288ed","id":"apcm-u6-003","role":"hint","from":"en","text":"Collision: $m v L=I\\omega$ with $I=\\tfrac13ML^2+mL^2$. Swing: kinetic energy converts to potential energy of the center of mass of the system."}
+{"k":"74de254f2196e43ec04b29eb5d8ee277","id":"apcm-u6-003","role":"hint","from":"en","text":"$\\tfrac12I\\omega^2=g\\,(M\\tfrac L2+mL)(1-\\cos\\phi)$."}
+{"k":"5b22a8da65f0edd0a82d04c09a799438","id":"apcm-u6-003","role":"solution","from":"en","text":"Angular momentum about the pivot: $mvL=I\\omega$ with $I=\\tfrac13ML^2+mL^2=0.340$ kg m$^2$, so $\\omega\\approx3.17$ rad/s and $\\tfrac12I\\omega^2\\approx1.71$ J. Energy: $1.71=g L(\\tfrac M2+m)(1-\\cos\\phi)=5.47(1-\\cos\\phi)$, so $\\cos\\phi\\approx0.687$ and $\\phi\\approx46.6^\\circ$. The final answer is about 46.6 deg."}
+{"k":"62a7ea0d0598b2348db29e39898c8ea4","id":"apcm-u6-004","role":"q","from":"en","text":"A thin disk of mass $M$ and radius $R$ has surface mass density $\\sigma(r)=\\sigma_0\\,r/R$, increasing toward the rim. What is its moment of inertia about the axis through its center, perpendicular to the disk?"}
+{"k":"54ff738ec35efea1781aecc9ee10c33c","id":"apcm-u6-004","role":"choice","from":"en","text":"$\\dfrac12MR^2$"}
+{"k":"9cbdb7351edb0a2390b3cacdea2a586c","id":"apcm-u6-004","role":"choice","from":"en","text":"$\\dfrac25MR^2$"}
+{"k":"4871765a6a26c7c7189eaa4eca4841c0","id":"apcm-u6-004","role":"choice","from":"en","text":"$\\dfrac35MR^2$"}
+{"k":"6547e0946989b20fcfa57dadafc6b89c","id":"apcm-u6-004","role":"choice","from":"en","text":"$\\dfrac23MR^2$"}
+{"k":"648260e7f7ffc2dc282c6af00e26fd10","id":"apcm-u6-004","role":"hint","from":"en","text":"Use thin rings: $dm=\\sigma\\,2\\pi r\\,dr$ and $dI=r^2\\,dm$. Find $M$ in terms of $\\sigma_0$ first."}
+{"k":"bb4340b66c324a450776071677df9cfe","id":"apcm-u6-004","role":"hint","from":"en","text":"$M=\\int_0^R\\sigma_0\\frac rR\\,2\\pi r\\,dr=\\tfrac23\\pi\\sigma_0R^2$."}
+{"k":"d617305cf8667c9e2fe7448c3d78e7ce","id":"apcm-u6-004","role":"hint","from":"en","text":"$I=\\int_0^R\\frac{2\\pi\\sigma_0}{R}r^4\\,dr=\\tfrac25\\pi\\sigma_0R^4$."}
+{"k":"6cc580318334333e067337276178949c","id":"apcm-u6-004","role":"solution","from":"en","text":"$M=\\dfrac{2\\pi\\sigma_0}{R}\\displaystyle\\int_0^Rr^2dr=\\dfrac{2\\pi\\sigma_0R^2}{3}$. $I=\\dfrac{2\\pi\\sigma_0}{R}\\displaystyle\\int_0^Rr^4dr=\\dfrac{2\\pi\\sigma_0R^4}{5}$. Dividing, $I/M=\\dfrac{3}{5}R^2$. It is larger than $\\tfrac12MR^2$ (uniform disk) since mass is shifted outward."}
+{"k":"9b643b59d52e62e0a907afcf5acfaa94","id":"apcm-u6-005","role":"q","from":"en","text":"A flywheel with moment of inertia 0.50 kg m$^2$ starts from rest and is driven by a constant net torque of 4.0 N m for 3.0 s. How much work does the torque do in this time? Answer in joules."}
+{"k":"654b08cbee794ca1f9a94b38f5dbd76b","id":"apcm-u6-005","role":"hint","from":"en","text":"Work done by the net torque equals the change in rotational kinetic energy."}
+{"k":"c54e35db3f087edb5781999164024bcf","id":"apcm-u6-005","role":"hint","from":"en","text":"Find $\\alpha=\\tau/I$ and then $\\omega$ after 3.0 s."}
+{"k":"5e67ab2613b48da4241f763e52012ce1","id":"apcm-u6-005","role":"hint","from":"en","text":"$W=\\tfrac12I\\omega^2$ with $\\omega=\\alpha t=24$ rad/s."}
+{"k":"68f426996d64d5323dce675a84ad8c08","id":"apcm-u6-005","role":"solution","from":"en","text":"$\\alpha=\\tau/I=8.0$ rad/s$^2$ and $\\omega=\\alpha t=24$ rad/s. $W=\\Delta K=\\tfrac12(0.50)(24)^2=144$ J. Check: $W=\\tau\\theta=4.0\\times\\tfrac12(8.0)(3.0)^2=144$ J."}
+{"k":"c03193ed3dd2c93af7ed3478eec549d6","id":"apcm-u6-006","role":"q","from":"en","text":"A solid sphere and a thin hoop of the same mass and radius are released from rest at the same height on a ramp and roll without slipping to the bottom. What is the ratio of the sphere's speed to the hoop's speed at the bottom?"}
+{"k":"8297ceb26a247897c6dfe2ea9c6e4fe5","id":"apcm-u6-006","role":"choice","from":"en","text":"$1.43$"}
+{"k":"5d6c961a0759c77883d5394c8afcb64d","id":"apcm-u6-006","role":"choice","from":"en","text":"$1.20$"}
+{"k":"5cfb15be243d98e28444ea4df2ec3a9c","id":"apcm-u6-006","role":"choice","from":"en","text":"$0.84$"}
+{"k":"085b62db8e68ae1dbe300148e253fe10","id":"apcm-u6-006","role":"choice","from":"en","text":"$1.41$"}
+{"k":"cf46bf1bddbdfc9b6a5c4bee08a82c8a","id":"apcm-u6-006","role":"hint","from":"en","text":"Use energy conservation with the proper $I=kmR^2$ for each shape."}
+{"k":"f3574ef7a93f34eabf9093f96da341a8","id":"apcm-u6-006","role":"hint","from":"en","text":"$v^2=\\dfrac{2gh}{1+k}$, with $k=2/5$ for the sphere and $k=1$ for the hoop."}
+{"k":"37568f5b5eba604a21c37d33d6f91f7b","id":"apcm-u6-006","role":"hint","from":"en","text":"Ratio $=\\sqrt{\\dfrac{1+1}{1+2/5}}$."}
+{"k":"1adc1114e47cba60fa1ae10196a8398a","id":"apcm-u6-006","role":"solution","from":"en","text":"$v=\\sqrt{\\dfrac{2gh}{1+k}}$. Sphere: $v^2=\\dfrac{10gh}{7}$; hoop: $v^2=gh$. The ratio of speeds is $\\sqrt{10/7}\\approx1.20$. The value 1.43 is the ratio of squares."}
+{"k":"009b3eb8a5520e8a75d4416018a61407","id":"apcm-u7-001","role":"q","from":"en","text":"A 0.50 kg block on a frictionless horizontal surface is attached to a spring of constant 200 N/m and oscillates. What is the period of the motion?"}
+{"k":"a984d0abba5e5d9b462209833b413ff3","id":"apcm-u7-001","role":"choice","from":"en","text":"$0.314$ s"}
+{"k":"27c98c2d2ba885a7a1cd0d62516c8486","id":"apcm-u7-001","role":"choice","from":"en","text":"$0.050$ s"}
+{"k":"04593fb4997abb29c77079367d0c1859","id":"apcm-u7-001","role":"choice","from":"en","text":"$0.628$ s"}
+{"k":"f9cccadbfe8e9daf9d861c9aae5acf29","id":"apcm-u7-001","role":"choice","from":"en","text":"$0.157$ s"}
+{"k":"4b8c3ec5945fd80cd4dd61aca0a00f64","id":"apcm-u7-001","role":"hint","from":"en","text":"The period depends only on the mass and the spring constant, not on the amplitude."}
+{"k":"450785ec49f5f35688c13ac087fc8df8","id":"apcm-u7-001","role":"hint","from":"en","text":"$\\omega=\\sqrt{k/m}$ and $T=2\\pi/\\omega$."}
+{"k":"0e418be02c45174c10f67c31e0d85cac","id":"apcm-u7-001","role":"hint","from":"en","text":"$T=2\\pi\\sqrt{0.50/200}$."}
+{"k":"194700e51bb1d6720edb60bc6c55251b","id":"apcm-u7-001","role":"solution","from":"en","text":"$\\omega=\\sqrt{k/m}=\\sqrt{200/0.50}=20$ rad/s and $T=2\\pi/\\omega=0.314$ s. The correct choice is A."}
+{"k":"0fc4bde923274b3db7496fefd9fd5388","id":"apcm-u7-002","role":"q","from":"en","text":"A uniform thin rod of length $L$ is pivoted at one end and swings as a physical pendulum through small angles in a uniform gravitational field $g$. What is its period?"}
+{"k":"d9e340c3a72b0a705ae8ac363aef951b","id":"apcm-u7-002","role":"choice","from":"en","text":"$2\\pi\\sqrt{\\dfrac{L}{g}}$"}
+{"k":"84d5deb35701b5effa3d8b4c95a8e379","id":"apcm-u7-002","role":"choice","from":"en","text":"$2\\pi\\sqrt{\\dfrac{L}{2g}}$"}
+{"k":"61991933cefcce167765bac2cad89c77","id":"apcm-u7-002","role":"choice","from":"en","text":"$2\\pi\\sqrt{\\dfrac{2L}{3g}}$"}
+{"k":"e9e7267631d4f80b336ae5da19f6d19b","id":"apcm-u7-002","role":"choice","from":"en","text":"$2\\pi\\sqrt{\\dfrac{3L}{2g}}$"}
+{"k":"d79b1e6b79af0f6a6d227fb34c88b850","id":"apcm-u7-002","role":"hint","from":"en","text":"For a physical pendulum, $T=2\\pi\\sqrt{I/(mgd)}$ with $d$ the distance from pivot to center of mass."}
+{"k":"f82b220224a253413431dc9fe1f51602","id":"apcm-u7-002","role":"hint","from":"en","text":"$I=\\tfrac13mL^2$ about the end and $d=L/2$."}
+{"k":"89eace798e51e27ae1823036c8098cc0","id":"apcm-u7-002","role":"hint","from":"en","text":"$I/(mgd)=\\dfrac{mL^2/3}{mgL/2}$."}
+{"k":"c59603bbcbabaeaa9957092397dbc725","id":"apcm-u7-002","role":"solution","from":"en","text":"Small-angle torque: $I\\ddot\\theta=-mg\\tfrac L2\\theta$ with $I=\\tfrac13mL^2$, so $\\omega^2=\\dfrac{mgL/2}{mL^2/3}=\\dfrac{3g}{2L}$ and $T=2\\pi\\sqrt{\\dfrac{2L}{3g}}$. The correct choice is C."}
+{"k":"79681cf3d65d5b6ba16de645d91b7219","id":"apcm-u7-003","role":"q","from":"en","text":"A 0.40 kg mass on a spring of constant 50 N/m oscillates with amplitude 0.12 m. What is the mass's speed when it is 0.060 m from equilibrium? Answer in m/s."}
+{"k":"206a7b8dc6b1f4cf4c6a2d32b4030b86","id":"apcm-u7-003","role":"hint","from":"en","text":"Use conservation of energy for the spring and mass."}
+{"k":"63da0d23539057958732c383d8e5879a","id":"apcm-u7-003","role":"hint","from":"en","text":"$\\tfrac12kA^2=\\tfrac12mv^2+\\tfrac12kx^2$."}
+{"k":"e4384502d7bf3eff0a62ec81dbf65a3b","id":"apcm-u7-003","role":"hint","from":"en","text":"$v=\\sqrt{\\dfrac km\\,(A^2-x^2)}$."}
+{"k":"0fac4e2ff216da4b708dd2f379cdb77c","id":"apcm-u7-003","role":"solution","from":"en","text":"$\\tfrac12kA^2=\\tfrac12mv^2+\\tfrac12kx^2$ gives $v=\\sqrt{\\dfrac{k}{m}(A^2-x^2)}=\\sqrt{125(0.0144-0.0036)}=\\sqrt{1.35}\\approx1.16$ m/s. The final answer is about 1.16 m/s."}
+{"k":"c576062dc4313007ee2390ddd2879710","id":"apcm-u7-004","role":"q","from":"en","text":"A block on a frictionless table can be connected to two springs ($k_1=300$ N/m and $k_2=600$ N/m) in two ways. In arrangement P the block is attached between the springs so that both act in parallel (each stretched by the same displacement). In arrangement S the springs are joined end to end in series with the block at the end. What is the ratio $f_P/f_S$ of oscillation frequencies?"}
+{"k":"92f53df6226a41bc3d1496fb770608c8","id":"apcm-u7-004","role":"choice","from":"en","text":"$2.12$"}
+{"k":"4a53301adb0fce6088248e72cf27d8e7","id":"apcm-u7-004","role":"choice","from":"en","text":"$4.50$"}
+{"k":"5be70717f97f3784130c727372a8b00d","id":"apcm-u7-004","role":"choice","from":"en","text":"$1.50$"}
+{"k":"d9ebc57860ee0e46895d513960eb0b2d","id":"apcm-u7-004","role":"choice","from":"en","text":"$3.00$"}
+{"k":"0a806bffa1181fde55566c17d8889604","id":"apcm-u7-004","role":"hint","from":"en","text":"Find the effective spring constant for each arrangement."}
+{"k":"06aeddfa9cad01524bc32cf541b5b7cd","id":"apcm-u7-004","role":"hint","from":"en","text":"Parallel: $k_P=k_1+k_2$. Series: $k_S=\\dfrac{k_1k_2}{k_1+k_2}$."}
+{"k":"20e625b22f0f34397c58d3c1447ab102","id":"apcm-u7-004","role":"hint","from":"en","text":"$f\\propto\\sqrt{k}$, so the ratio is $\\sqrt{k_P/k_S}=\\sqrt{900/200}$."}
+{"k":"3b8b8a275c69a2c80b5a4bc2aaaab692","id":"apcm-u7-004","role":"solution","from":"en","text":"$k_P=900$ N/m and $k_S=\\dfrac{300\\cdot600}{900}=200$ N/m. Since $f=\\dfrac1{2\\pi}\\sqrt{k/m}$ with the same mass, $f_P/f_S=\\sqrt{900/200}=\\sqrt{4.5}\\approx2.12$. The value 4.50 forgets the square root."}
+{"k":"8145109ae87c386f2f7a3aeeddc5e01c","id":"apcm-u7-005","role":"q","from":"en","text":"A mass hangs at rest from a vertical spring, stretching it 0.098 m. It is then pulled down slightly and released. Using $g=9.8$ m/s$^2$, what is the period of the vertical oscillations?"}
+{"k":"305bb65be412dff3f0b48847eaa654cc","id":"apcm-u7-005","role":"choice","from":"en","text":"$1.97$ s"}
+{"k":"e733523fffeffc6225757c2470eb39ec","id":"apcm-u7-005","role":"choice","from":"en","text":"$0.100$ s"}
+{"k":"fdc5e6e5bf08036a6b29cde18092c785","id":"apcm-u7-005","role":"hint","from":"en","text":"At equilibrium the spring force balances the weight, which gives $k/m$ without knowing either."}
+{"k":"cb5476650cfee61272e636bdc9baf6d2","id":"apcm-u7-005","role":"hint","from":"en","text":"$mg=k\\,\\Delta$ so $k/m=g/\\Delta$."}
+{"k":"e6684b2c28ee7e491b23a208a7f2ab01","id":"apcm-u7-005","role":"hint","from":"en","text":"$T=2\\pi\\sqrt{\\Delta/g}$."}
+{"k":"06d326dc49bc48cdf80c126eff80dd46","id":"apcm-u7-005","role":"solution","from":"en","text":"Equilibrium: $k\\Delta=mg$, so $k/m=g/\\Delta=100$ s$^{-2}$ and $\\omega=10$ rad/s. $T=2\\pi/\\omega=0.628$ s. The correct choice is A."}
+{"k":"cc008f55a90124b056adf92a7502eeea","id":"apcm-u7-006","role":"q","from":"en","text":"A 0.25 kg block on a spring ($k=100$ N/m) moves in a viscous medium with drag $-b\\dot x$, $b=0.50$ kg/s. Its initial amplitude is 8.0 cm. The motion is $x=A_0e^{-\\gamma t}\\cos(\\omega' t)$ with $\\gamma=b/2m$ and $\\omega'=\\sqrt{k/m-\\gamma^2}$. What is the amplitude envelope after exactly 10 full oscillations (10 periods of $\\omega'$)? Answer in cm."}
+{"k":"4da5f9d3873ea061f00ad3f479807293","id":"apcm-u7-006","role":"hint","from":"en","text":"Find the decay rate $\\gamma$ and the damped angular frequency $\\omega'$ first."}
+{"k":"ce612995d21999a959a416c1b4761b75","id":"apcm-u7-006","role":"hint","from":"en","text":"$\\gamma=b/(2m)=1.0$ s$^{-1}$ and $\\omega'=\\sqrt{400-1}$ rad/s."}
+{"k":"11a29760286c37e6055d3b31f46b532e","id":"apcm-u7-006","role":"hint","from":"en","text":"$A=A_0e^{-\\gamma t}$ with $t=10\\cdot2\\pi/\\omega'$."}
+{"k":"4de53e18e7c9ad29319caf3feb4432bf","id":"apcm-u7-006","role":"solution","from":"en","text":"$\\gamma=\\dfrac{b}{2m}=1.0$ s$^{-1}$, $\\omega'=\\sqrt{400-1}=19.97$ rad/s, so ten periods take $t=\\dfrac{20\\pi}{\\omega'}=3.146$ s. The amplitude is $A=A_0e^{-\\gamma t}=8.0\\,e^{-3.146}\\approx0.344$ cm. The final answer is about 0.344 cm."}
+{"k":"426b36b7b7b49050184c5a97a8ee7472","id":"fma-u1-001","role":"q","from":"en","text":"A stone is thrown straight up at 20 m/s from the edge of a cliff 25 m above the ground below. Take $g=10\\ \\text{m/s}^2$. The stone misses the cliff on the way down and lands on the ground below. What total distance does it travel from release to landing?"}
+{"k":"5b9c0e7b2b5256abebe65408f09067b3","id":"fma-u1-001","role":"choice","from":"en","text":"40 m"}
+{"k":"6f8c82319647bac6907223964a384fda","id":"fma-u1-001","role":"choice","from":"en","text":"85 m"}
+{"k":"c14056b81c7993fa13ff320728476ef7","id":"fma-u1-001","role":"choice","from":"en","text":"25 m"}
+{"k":"edffc10a5beb8bdbd02aeb7998810456","id":"fma-u1-001","role":"choice","from":"en","text":"65 m"}
+{"k":"8ab090e2f06d30781be9e7b74f0b3db0","id":"fma-u1-001","role":"choice","from":"en","text":"45 m"}
+{"k":"1afbd9d7c846ce9febe20ab208f5310a","id":"fma-u1-001","role":"hint","from":"en","text":"Break the motion into an upward leg and a downward leg."}
+{"k":"c9b3dc9a731e7b18d90101b86e46e66b","id":"fma-u1-001","role":"hint","from":"en","text":"Find how far above the cliff edge the stone rises before stopping."}
+{"k":"31ca7db4bc9a4d5dcc81b8e129f5d5cd","id":"fma-u1-001","role":"hint","from":"en","text":"Distance = rise + (rise + 25 m)."}
+{"k":"38e82bbf9499fa1369d68f48fbf5fa87","id":"fma-u1-001","role":"solution","from":"en","text":"The rise is $h=v_0^2/2g=400/20=20$ m. The stone then falls $20+25=45$ m to the ground. The total path length is $20+45=65$ m (the displacement would be only 25 m downward, which is a distractor)."}
+{"k":"b31f776b494f605ac0b7a8da15f44033","id":"fma-u1-002","role":"q","from":"en","text":"A particle starts from rest at $t=0$ and moves along a straight line with acceleration $a=ct$, where $c$ is a constant. Let $d_1$ be the distance it covers between $t=0$ and $t=1$ s, and $d_2$ the distance between $t=1$ s and $t=2$ s. What is $d_2/d_1$?"}
+{"k":"ef2d127de37b942baad06145e54b0c61","id":"fma-u1-002","role":"choice","from":"en","text":"5"}
+{"k":"7902699be42c8a8e46fbbb4501726517","id":"fma-u1-002","role":"choice","from":"en","text":"7"}
+{"k":"4b227777d4dd1fc61c6f884f48641d02","id":"fma-u1-002","role":"choice","from":"en","text":"4"}
+{"k":"2c624232cdd221771294dfbb310aca00","id":"fma-u1-002","role":"choice","from":"en","text":"8"}
+{"k":"dfaa5800676aac78e09c831d8a05179b","id":"fma-u1-002","role":"hint","from":"en","text":"Integrate the acceleration twice, using the starting conditions."}
+{"k":"b3b82337a3cd3d22c962c82a243bbc5c","id":"fma-u1-002","role":"hint","from":"en","text":"The position grows like a power of $t$; find which power."}
+{"k":"7dffb87ee4f65f66850e66601d30edf1","id":"fma-u1-002","role":"hint","from":"en","text":"Compute $x(1)$, $x(2)$ and form $(x(2)-x(1))/x(1)$."}
+{"k":"1de2cfe14e26544f95eb5132bea7c80e","id":"fma-u1-002","role":"solution","from":"en","text":"From $a=ct$ and rest at $t=0$: $v=ct^2/2$ and $x=ct^3/6$. Then $d_1=c/6$ and $d_2=c(8-1)/6=7c/6$. So $d_2/d_1=7$. (The answer 3 would hold for constant acceleration, and 8 is $x(2)/x(1)$.)"}
+{"k":"651a908954d9ebe14d72ec2744d6ebbf","id":"fma-u1-003","role":"q","from":"en","text":"A projectile is launched from level ground and lands on the ground 60 m away. At its highest point it is 20 m above the ground. Take $g=10\\ \\text{m/s}^2$ and neglect air resistance. What was its launch speed?"}
+{"k":"51d03d2a7c5b22d42c5e8cc9f3e61eea","id":"fma-u1-003","role":"choice","from":"en","text":"25 m/s"}
+{"k":"d0ed14a3252c9764f0967ed499582b21","id":"fma-u1-003","role":"choice","from":"en","text":"35 m/s"}
+{"k":"900ed174ce1e64c0e1a7d8883bade89e","id":"fma-u1-003","role":"choice","from":"en","text":"30 m/s"}
+{"k":"a5b2df1fa3892eb5b9b91dd5f404bd1d","id":"fma-u1-003","role":"choice","from":"en","text":"20 m/s"}
+{"k":"538ab4b3a3b2db2f7a4572de74b11042","id":"fma-u1-003","role":"choice","from":"en","text":"15 m/s"}
+{"k":"42b8fbbc317694c4d1022e8352d3b23c","id":"fma-u1-003","role":"hint","from":"en","text":"The maximum height fixes the initial vertical speed, which fixes the flight time."}
+{"k":"e6ffe6c620f19ebea1d2d742b3aa14ed","id":"fma-u1-003","role":"hint","from":"en","text":"$v_y=\\sqrt{2gH}$, $T=2v_y/g$, $v_x=R/T$, then combine."}
+{"k":"001cbc3a5002e2763db6cb89f4f349d7","id":"fma-u1-003","role":"solution","from":"en","text":"$v_y=\\sqrt{2\\cdot10\\cdot20}=20$ m/s, so the flight time is $T=2v_y/g=4$ s. Then $v_x=60/4=15$ m/s. The launch speed is $\\sqrt{15^2+20^2}=25$ m/s."}
+{"k":"e3291659942dacec24d13914d4a5ed8d","id":"fma-u1-004","role":"q","from":"en","text":"A boat has a speed of 5 m/s relative to still water. It crosses a river 120 m wide with a uniform current of 3 m/s, and the pilot steers so that the boat lands at the point on the far bank directly opposite the starting point. How long does the crossing take?"}
+{"k":"6ddfbe757a3737dad631f65eada86f8f","id":"fma-u1-004","role":"choice","from":"en","text":"15 s"}
+{"k":"beca8ec4907c89415f9c4f42603b3e1a","id":"fma-u1-004","role":"choice","from":"en","text":"60 s"}
+{"k":"1422c6b064e0e207519ca19d568efc63","id":"fma-u1-004","role":"choice","from":"en","text":"30 s"}
+{"k":"8432db07a137e839ad94526bbf3fa4d5","id":"fma-u1-004","role":"choice","from":"en","text":"24 s"}
+{"k":"00422c824fe2e30510e75e1de931df1e","id":"fma-u1-004","role":"choice","from":"en","text":"40 s"}
+{"k":"146a3c929e4365d2ced96e9aee6af692","id":"fma-u1-004","role":"hint","from":"en","text":"Which component of the boat's velocity relative to the water must cancel the current?"}
+{"k":"5594f41da7404d2fea1145db0aa219e1","id":"fma-u1-004","role":"hint","from":"en","text":"Part of the 5 m/s is spent cancelling the 3 m/s current; what is left crosses the river."}
+{"k":"a10135143d433c2e217612484463544e","id":"fma-u1-004","role":"hint","from":"en","text":"Crossing speed $=\\sqrt{5^2-3^2}$."}
+{"k":"224cd576996462e4baa89821b341c631","id":"fma-u1-004","role":"solution","from":"en","text":"To go straight across, the upstream component of the boat's velocity must equal 3 m/s. The remaining component across the river is $\\sqrt{5^2-3^2}=4$ m/s. Time $=120/4=30$ s. (24 s is the time if the boat pointed straight across and drifted downstream.)"}
+{"k":"f420fbc5e788cdecd477a502f53817d8","id":"fma-u1-005","role":"q","from":"en","text":"A stone is dropped from rest from the top of a tower and falls freely ($g=10\\ \\text{m/s}^2$). During the last 2.0 s of its fall it covers 60 m. How tall is the tower?"}
+{"k":"6f63135582a9c51e7d39f540e907b572","id":"fma-u1-005","role":"choice","from":"en","text":"80 m"}
+{"k":"4f458acf18f1f7a43e4f0d743156b838","id":"fma-u1-005","role":"choice","from":"en","text":"60 m"}
+{"k":"15ee1559a43deccad681a4f4b369ac5c","id":"fma-u1-005","role":"choice","from":"en","text":"125 m"}
+{"k":"6c0310bcab30d77e5dc1085afe7969da","id":"fma-u1-005","role":"choice","from":"en","text":"100 m"}
+{"k":"6b9e6f101ac4cb2046d4e35d96e1b267","id":"fma-u1-005","role":"hint","from":"en","text":"Let the total fall time be $t$ and write the distance fallen in time $t$ and in time $t-2$."}
+{"k":"19d127804790fafd7ba0b2f2d1c67ddf","id":"fma-u1-005","role":"hint","from":"en","text":"The last-2-s distance is the difference of those two expressions."}
+{"k":"fe02c3e25815c073f566a553aeef2c3b","id":"fma-u1-005","role":"hint","from":"en","text":"$\\tfrac12 g t^2-\\tfrac12 g(t-2)^2=60$."}
+{"k":"db5c2962bac4413cb83a4114ba1363eb","id":"fma-u1-005","role":"solution","from":"en","text":"With $h=5t^2$ the last 2 s give $5t^2-5(t-2)^2=20t-20=60$, so $t=4$ s. Then $h=5\\cdot16=80$ m."}
+{"k":"4e2155cb271403b53c22b83c16924463","id":"fma-u2-001","role":"q","from":"en","text":"A block is launched up a rough incline of angle $\\theta$, comes to rest momentarily, and then slides back down to its starting point. The coefficient of kinetic friction is $\\mu=\\tfrac12\\tan\\theta$. What is the ratio (time spent sliding down)/(time spent sliding up)?"}
+{"k":"b71be43b02045b8b4173d0bc2a348d09","id":"fma-u2-001","role":"choice","from":"en","text":"$2$"}
+{"k":"1b65c648e3566876e3af03395e859b3c","id":"fma-u2-001","role":"choice","from":"en","text":"$\\sqrt2$"}
+{"k":"8035778d63572bc78d92d0941246a13e","id":"fma-u2-001","role":"choice","from":"en","text":"$\\sqrt3$"}
+{"k":"4744619e242f97cd64e0c3fa5235121a","id":"fma-u2-001","role":"choice","from":"en","text":"$3$"}
+{"k":"72bc3c1b3553a71d525d8715f4963adf","id":"fma-u2-001","role":"choice","from":"en","text":"$1$"}
+{"k":"8efa59a10baa97e0b6fbeaa12e80cab2","id":"fma-u2-001","role":"hint","from":"en","text":"Both trips cover the same distance, and each one starts or ends at rest at the turning point."}
+{"k":"1ecf2818e7b0b1a15fe3ea8b6eb4918e","id":"fma-u2-001","role":"hint","from":"en","text":"For equal distances from rest, $t\\propto 1/\\sqrt a$."}
+{"k":"639c5a82750cda748eac506542605f2c","id":"fma-u2-001","role":"hint","from":"en","text":"Up: $a_u=g(\\sin\\theta+\\mu\\cos\\theta)$; down: $a_d=g(\\sin\\theta-\\mu\\cos\\theta)$."}
+{"k":"83d9ed2bd1447462b8689e3a94874502","id":"fma-u2-001","role":"solution","from":"en","text":"With $\\mu\\cos\\theta=\\tfrac12\\sin\\theta$: $a_u=\\tfrac32 g\\sin\\theta$ and $a_d=\\tfrac12 g\\sin\\theta$. The distance $d=\\tfrac12 a t^2$ is the same both ways, so $t_d/t_u=\\sqrt{a_u/a_d}=\\sqrt3$."}
+{"k":"66e05c8291606d06786ed8a113bf4993","id":"fma-u2-002","role":"q","from":"en","text":"A 2 kg block sits on a horizontal table and is connected by a light string over a light, frictionless pulley at the table edge to a 3 kg block hanging freely. The coefficient of kinetic friction between the 2 kg block and the table is 0.25. Take $g=10\\ \\text{m/s}^2$. What is the string tension while the blocks move?"}
+{"k":"cba7c2860fc1939d74cc7bf8c1232017","id":"fma-u2-002","role":"choice","from":"en","text":"12 N"}
+{"k":"e72bf95316430b59978caeed99b18c53","id":"fma-u2-002","role":"choice","from":"en","text":"18 N"}
+{"k":"d93f44f2877fdd9e025854da2c74e337","id":"fma-u2-002","role":"hint","from":"en","text":"Write Newton's second law separately for each block; they share the same acceleration and tension."}
+{"k":"b6a9831ec3555aae72858444acb154e2","id":"fma-u2-002","role":"hint","from":"en","text":"Friction on the table block is $\\mu m g$."}
+{"k":"d805495f75c2808be5065ab3900c256e","id":"fma-u2-002","role":"hint","from":"en","text":"$30-T=3a$ and $T-5=2a$."}
+{"k":"06562bb7d62a48081d7fd14eee21c9da","id":"fma-u2-002","role":"solution","from":"en","text":"Friction is $0.25\\cdot2\\cdot10=5$ N. Adding $30-T=3a$ and $T-5=2a$ gives $25=5a$, so $a=5$ m/s$^2$ and $T=30-15=15$ N. (12 N would be the frictionless result.)"}
+{"k":"3dc1bc88546758d2163d40aae72b13ab","id":"fma-u2-003","role":"q","from":"en","text":"A 1 kg block rests on top of a 4 kg block, which lies on a frictionless floor. The coefficient of static friction between the two blocks is 0.50. A horizontal force $F$ is applied to the 4 kg block. What is the largest $F$ for which the blocks move together without slipping? ($g=10\\ \\text{m/s}^2$)"}
+{"k":"df368f7593ed6775df53634a0727f0c6","id":"fma-u2-003","role":"choice","from":"en","text":"5 N"}
+{"k":"82f27838b3b65de2df842d069fcf1739","id":"fma-u2-003","role":"choice","from":"en","text":"25 N"}
+{"k":"5a92070a38856124acc559a4365e2aa4","id":"fma-u2-003","role":"choice","from":"en","text":"50 N"}
+{"k":"300e445fb21ba1faab70ca0a1e5d0bb0","id":"fma-u2-003","role":"hint","from":"en","text":"Only static friction can accelerate the top block."}
+{"k":"08e30f8d19c7b286a41255e65d78468d","id":"fma-u2-003","role":"hint","from":"en","text":"Find the largest acceleration the top block can have."}
+{"k":"4659a72465b87177c080c36657c15db6","id":"fma-u2-003","role":"hint","from":"en","text":"Then apply $F=(m+M)a_{\\max}$ to the whole system."}
+{"k":"4847de11b429b25290881bafbac4471a","id":"fma-u2-003","role":"solution","from":"en","text":"The top block's maximum acceleration is $a=\\mu_s g=5$ m/s$^2$. For the pair to share it, $F=(1+4)(5)=25$ N. The value 5 N is just the maximum friction force, which is not the applied force."}
+{"k":"63b36b632af115cbaef6cbe86f88e537","id":"fma-u2-004","role":"q","from":"en","text":"Inside an elevator accelerating upward at $2\\ \\text{m/s}^2$, a 2 kg block hangs from the ceiling by a string, and a 3 kg block hangs from the 2 kg block by a second string. Take $g=10\\ \\text{m/s}^2$. What is the tension in the lower string (between the two blocks)?"}
+{"k":"4ba8125386d797001cca94554160572e","id":"fma-u2-004","role":"choice","from":"en","text":"60 N"}
+{"k":"c36626ba6bb39dafd0edf3c520c200be","id":"fma-u2-004","role":"choice","from":"en","text":"36 N"}
+{"k":"83a539d62ce6bf222cfeacd061e4420d","id":"fma-u2-004","role":"hint","from":"en","text":"Which blocks does the lower string have to accelerate?"}
+{"k":"e77f53e2861ccf6fc913502320432899","id":"fma-u2-004","role":"hint","from":"en","text":"Only the 3 kg block hangs from the lower string."}
+{"k":"6d46e727ebdbaade943d11064c8a0121","id":"fma-u2-004","role":"hint","from":"en","text":"$T-m g=m a$ with $a=+2$ upward."}
+{"k":"d2b13382749f9edab2fd9f92b765f760","id":"fma-u2-004","role":"solution","from":"en","text":"For the 3 kg block: $T-30=3(2)$, so $T=36$ N. (The upper string carries $5\\cdot12=60$ N; 30 N would be the tension without the elevator's acceleration.)"}
+{"k":"e010ea50c8f3b9ae8e3fd5833e452103","id":"fma-u2-005","role":"q","from":"en","text":"A falling object experiences air drag proportional to the square of its speed, $F=kv^2$. Its terminal speed is 40 m/s. At what speed is the magnitude of its downward acceleration equal to $g/4$?"}
+{"k":"a7f9377888c69b770a8d19c86d2fe26d","id":"fma-u2-005","role":"choice","from":"en","text":"34.6 m/s"}
+{"k":"e52bf51eec99486c80581a08c1b3161a","id":"fma-u2-005","role":"choice","from":"en","text":"10 m/s"}
+{"k":"b87dac3dfebcd9d54a53c2fbdf21da30","id":"fma-u2-005","role":"choice","from":"en","text":"38 m/s"}
+{"k":"489bfb4080bb8af24b9bac9b174f339c","id":"fma-u2-005","role":"hint","from":"en","text":"At terminal speed, drag equals weight; use this to eliminate $k$."}
+{"k":"f9c6601f98f14a603e4cceb9e76c9c7a","id":"fma-u2-005","role":"hint","from":"en","text":"Write $ma=mg-kv^2$ and express it using $v_t$."}
+{"k":"d3a38ca3bf5ace610b7c906197d35aa8","id":"fma-u2-005","role":"hint","from":"en","text":"$a=g\\,(1-v^2/v_t^2)$."}
+{"k":"7ceb3fa4160b5eb04639820044264c01","id":"fma-u2-005","role":"solution","from":"en","text":"Since $kv_t^2=mg$, $a=g(1-v^2/v_t^2)$. Setting $a=g/4$ gives $v^2=\\tfrac34 v_t^2$, so $v=40\\sqrt{3}/2\\approx34.6$ m/s. (30 m/s would be the answer for drag proportional to $v$.)"}
+{"k":"2703ecabd01084cc7a7a78eb0e782e45","id":"fma-u3-001","role":"q","from":"en","text":"A 0.50 kg block compresses a spring ($k=200$ N/m) by 0.30 m on a horizontal table and is released. After leaving the spring it crosses a rough 1.0 m stretch (kinetic friction coefficient 0.40), then slides up a frictionless ramp. Take $g=10\\ \\text{m/s}^2$. What maximum height above the table does it reach?"}
+{"k":"a0ee598117946759c39ce8bcb378d779","id":"fma-u3-001","role":"choice","from":"en","text":"1.8 m"}
+{"k":"571d56e7558b41316710c61b2f0ec5fe","id":"fma-u3-001","role":"choice","from":"en","text":"2.0 m"}
+{"k":"0a88a2009498c104434d984d2b19ee58","id":"fma-u3-001","role":"choice","from":"en","text":"1.0 m"}
+{"k":"a28389bac2d723722f8c246173133377","id":"fma-u3-001","role":"choice","from":"en","text":"0.90 m"}
+{"k":"887b57565cb9452b899ff3e6a7d516d1","id":"fma-u3-001","role":"choice","from":"en","text":"1.4 m"}
+{"k":"50851059667d7c8c4158a091bce125e9","id":"fma-u3-001","role":"hint","from":"en","text":"Use energy: where does the stored spring energy go?"}
+{"k":"ebbe125ea5da20c8a3b1029def164c21","id":"fma-u3-001","role":"hint","from":"en","text":"Friction removes $\\mu m g d$ of energy on the rough stretch."}
+{"k":"229dc3f29bb977c6e278a9eae47d60ce","id":"fma-u3-001","role":"hint","from":"en","text":"$\\tfrac12 kx^2-\\mu m g d=mgh$."}
+{"k":"03e6c836c28d8501faa70a16e1ba3515","id":"fma-u3-001","role":"solution","from":"en","text":"Spring energy $=\\tfrac12(200)(0.3)^2=9$ J. Friction removes $0.4\\cdot0.5\\cdot10\\cdot1.0=2$ J. The remaining 7 J becomes $mgh=5h$, so $h=1.4$ m. (1.8 m ignores friction.)"}
+{"k":"428c6f523947c31ad2658cb0753dd3d9","id":"fma-u3-002","role":"q","from":"en","text":"A 1000 kg car's engine delivers a constant 40 kW to the driving wheels. The total resistive force opposing the motion is a constant 1000 N. What is the car's acceleration when its speed is 10 m/s?"}
+{"k":"b61a0ef4abd7084e2fb9324af053cdde","id":"fma-u3-002","role":"choice","from":"en","text":"3.0 m/s$^2$"}
+{"k":"672ee8f4ce674a9f0b0672c19bb80cce","id":"fma-u3-002","role":"choice","from":"en","text":"1.0 m/s$^2$"}
+{"k":"c04afc90fd18dbd168fe7f5be5e1f07b","id":"fma-u3-002","role":"choice","from":"en","text":"2.0 m/s$^2$"}
+{"k":"514a05577fc0d868a0cd3e3120247584","id":"fma-u3-002","role":"choice","from":"en","text":"4.0 m/s$^2$"}
+{"k":"9431167745bfa45c53a26271fb86f444","id":"fma-u3-002","role":"choice","from":"en","text":"0.4 m/s$^2$"}
+{"k":"83964713c56b36a422412ebe6e5cfae1","id":"fma-u3-002","role":"hint","from":"en","text":"Power and speed together fix the driving force."}
+{"k":"c59745c07cbef8abf5e6d6e4d40ee0ff","id":"fma-u3-002","role":"hint","from":"en","text":"The net force is the driving force minus the resistance."}
+{"k":"757205942265b4253ed31a7aa35fd012","id":"fma-u3-002","role":"hint","from":"en","text":"$F=P/v$, then $a=(F-f)/m$."}
+{"k":"bc13d63679b3c2074319eb1726580662","id":"fma-u3-002","role":"solution","from":"en","text":"Driving force $F=P/v=40000/10=4000$ N. Net force $=4000-1000=3000$ N, so $a=3.0$ m/s$^2$. (4.0 m/s$^2$ forgets the resistance.)"}
+{"k":"66e0bc76d81d3acea8ff5844d72d1359","id":"fma-u3-003","role":"q","from":"en","text":"A uniform chain of mass 8.0 kg and length 2.0 m lies on a frictionless horizontal table with one quarter of its length hanging over the edge, held at rest. How much work is needed to pull the chain slowly entirely onto the table? ($g=10\\ \\text{m/s}^2$)"}
+{"k":"dd93d9166f8f347bc62f2cd2fc417cc9","id":"fma-u3-003","role":"choice","from":"en","text":"40 J"}
+{"k":"4b3cd0f3ca43ef228d323524711ac0d1","id":"fma-u3-003","role":"choice","from":"en","text":"5 J"}
+{"k":"6b23525f990dbf2124c23a9b8f250b5e","id":"fma-u3-003","role":"choice","from":"en","text":"2.5 J"}
+{"k":"b29b87c8f46ff828594774412d53b4f4","id":"fma-u3-003","role":"choice","from":"en","text":"10 J"}
+{"k":"aae717a5ca37d0697da1a99f67cf7bda","id":"fma-u3-003","role":"choice","from":"en","text":"20 J"}
+{"k":"54590187be78a54c689aa303eace88bb","id":"fma-u3-003","role":"hint","from":"en","text":"Only the hanging part has to be raised, and different bits rise different distances."}
+{"k":"2dd58f0ab6b51a1ed40b2fae48d396fd","id":"fma-u3-003","role":"hint","from":"en","text":"Treat the hanging piece as a point mass at its center."}
+{"k":"9edfdb101228747c9e3506c3621e1038","id":"fma-u3-003","role":"hint","from":"en","text":"The hanging piece has mass $M/4$ and its center is $L/8$ below the edge."}
+{"k":"f53b1cb7fe5feeb2fa5167871299e854","id":"fma-u3-003","role":"solution","from":"en","text":"The hanging piece has mass 2 kg and length 0.5 m; its center of mass is 0.25 m below the edge. Raising it to table level takes $W=(2)(10)(0.25)=5$ J. (10 J would come from lifting all of it by the full 0.5 m.)"}
+{"k":"70f596a134c93408f2f8cd5129e9ba0c","id":"fma-u3-004","role":"q","from":"en","text":"A pendulum bob of mass $m$ hangs from a light string of length $L$. It is released from rest with the string making an angle of $60^\\circ$ to the vertical. What is the string tension when the bob passes the lowest point?"}
+{"k":"bb4d643141800a85af379005abdc9be3","id":"fma-u3-004","role":"choice","from":"en","text":"$1.5\\,mg$"}
+{"k":"56ae44fcfcf9a4f7a6a42545970ed409","id":"fma-u3-004","role":"choice","from":"en","text":"$2.5\\,mg$"}
+{"k":"7de09a00a6c03141938e216b7b6ec184","id":"fma-u3-004","role":"choice","from":"en","text":"$2mg$"}
+{"k":"9b92e1b2e40bd5948ecf1e83c66c76c7","id":"fma-u3-004","role":"choice","from":"en","text":"$mg$"}
+{"k":"ad9e1cfc6d3275823449a71b1c269e75","id":"fma-u3-004","role":"choice","from":"en","text":"$3mg$"}
+{"k":"8f984f5a0f9ded3e74f7ffacbd984c0e","id":"fma-u3-004","role":"hint","from":"en","text":"Energy conservation gives the speed at the bottom."}
+{"k":"8ac28042ad5a74a7a3e4f02d645a2362","id":"fma-u3-004","role":"hint","from":"en","text":"At the bottom the net upward force provides the centripetal force."}
+{"k":"068285352958dc0a82c1774beb86c956","id":"fma-u3-004","role":"hint","from":"en","text":"$v^2=2gL(1-\\cos60^\\circ)$ and $T-mg=mv^2/L$."}
+{"k":"feb22acab3707217f4c1d1d6742a5d10","id":"fma-u3-004","role":"solution","from":"en","text":"The bob drops $L(1-\\cos60^\\circ)=L/2$, so $v^2=gL$. At the bottom $T-mg=mv^2/L=mg$, giving $T=2mg$. (3mg is the result for release from the horizontal.)"}
+{"k":"c6bd1d65defae907e84f6ce0faa9bc09","id":"fma-u3-005","role":"q","from":"en","text":"A small block slides without friction from rest down a track and into a vertical circular loop of radius $R$. It is released from a height $h$ above the lowest point of the loop. For what value of $h/R$ does the track push on the block with a force equal to $mg$ when the block is at the top of the loop?"}
+{"k":"b8736b999909049671d0ea075a42b308","id":"fma-u3-005","role":"choice","from":"en","text":"2.5"}
+{"k":"d4735e3a265e16eee03f59718b9b5d03","id":"fma-u3-005","role":"choice","from":"en","text":"2"}
+{"k":"8a199b120cf400d69c300e1dd6eacdc8","id":"fma-u3-005","role":"choice","from":"en","text":"3.5"}
+{"k":"baf0ef6b477522b92f8b04844b13c093","id":"fma-u3-005","role":"hint","from":"en","text":"At the top, both gravity and the normal force point toward the center."}
+{"k":"72a44b477d18c7ef4d9594b29c2ec2ed","id":"fma-u3-005","role":"hint","from":"en","text":"Use energy conservation to relate the speed at the top to $h$."}
+{"k":"a3b281101b3ee1f58e41516cfd4c0371","id":"fma-u3-005","role":"hint","from":"en","text":"$N+mg=mv^2/R$ with $v^2=2g(h-2R)$."}
+{"k":"f98e91e3b79255783162ca5ebbf84da4","id":"fma-u3-005","role":"solution","from":"en","text":"At the top, $N+mg=mv^2/R$. With $N=mg$, $v^2=2gR$. Energy gives $v^2=2g(h-2R)$, so $h-2R=R$ and $h=3R$. (2.5 would just barely keep contact, $N=0$.)"}
+{"k":"a2dabe35d8bf9b0d60e12e97804713eb","id":"fma-u4-001","role":"q","from":"en","text":"A block of mass $m$ moving at speed $v$ makes a head-on elastic collision with a stationary block of mass $3m$ on a frictionless surface. What fraction of the original kinetic energy is carried by the $3m$ block after the collision?"}
+{"k":"4f5d1010d013b62737194a73733b546f","id":"fma-u4-001","role":"choice","from":"en","text":"$1/4$"}
+{"k":"889c09a260e3d0781398d1a27d6c8ce9","id":"fma-u4-001","role":"choice","from":"en","text":"$3/4$"}
+{"k":"4526300ede1fee5ea60f6d5663095e93","id":"fma-u4-001","role":"choice","from":"en","text":"$3/8$"}
+{"k":"3f22c2f1206a6016436652a21518d9e9","id":"fma-u4-001","role":"choice","from":"en","text":"$1/2$"}
+{"k":"d6fda9d7d8d45ea0f93e29797b6c1f41","id":"fma-u4-001","role":"hint","from":"en","text":"Use momentum conservation together with the fact that an elastic head-on collision reverses the relative velocity."}
+{"k":"c105ce8dfac91e01e1a018a54bfe9fa8","id":"fma-u4-001","role":"hint","from":"en","text":"Find the final speed of the heavy block in terms of $v$."}
+{"k":"b39ecdfd099bdd790be2aa1e627a14b4","id":"fma-u4-001","role":"hint","from":"en","text":"$v_2=2m\\,v/(m+3m)$."}
+{"k":"4a14f35e2aff3523d6040996dea85162","id":"fma-u4-001","role":"solution","from":"en","text":"For an elastic collision with a stationary target, $v_2=\\dfrac{2m}{m+3m}v=v/2$. Its kinetic energy is $\\tfrac12(3m)(v/2)^2=\\tfrac38 mv^2$, compared with the initial $\\tfrac12 mv^2$. The fraction is $3/4$."}

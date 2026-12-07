@@ -1096,7 +1096,24 @@
   /* ── AI translation of English problem text into the learner's language: cached on the server for everyone; the
      original is one tap away and is shown whenever a translation is missing or loses the math ── */
   const trCache=new Map();
+  /* translations written ahead of time (tools/i18n/problem-tr: Codex, checked by import.mjs) in practice/tr/<lang>/<0-f>.json,
+     keyed by the first 32 hex digits of SHA-256 of the source text; looked up before the server is asked */
+  const trShards=new Map();let trIndex=null;
+  const trKey=async t=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('');};
+  async function staticTranslate(to,texts){
+    try{
+      trIndex||=await fetch('practice/tr/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+      if(!trIndex[to]||!crypto?.subtle)return;
+      for(const t of texts){
+        if(!t||trCache.has(to+'\n'+t))continue;
+        const k=await trKey(t),id=to+'/'+k[0];
+        if(!trShards.has(id))trShards.set(id,fetch('practice/tr/'+to+'/'+k[0]+'.json?n='+trIndex[to]).then(r=>r.ok?r.json():{}).catch(()=>({})));
+        const v=(await trShards.get(id))[k];if(v)trCache.set(to+'\n'+t,v);
+      }
+    }catch(e){}
+  }
   async function aiTranslate(texts){
+    await staticTranslate(state.lang,texts);
     const to=state.lang,keys=texts.map(t=>to+'\n'+t),need=[...new Set(texts.filter((t,i)=>t&&!trCache.has(keys[i])))];
     for(let i=0;i<need.length;i+=12){
       const part=need.slice(i,i+12);

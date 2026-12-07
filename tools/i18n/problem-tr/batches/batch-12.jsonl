@@ -1,0 +1,455 @@
+{"k":"abea192d0deb13b96a1f748a4b0365c6","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"지구는 매우 흥미로운 자기계이다. 지구는 흔히 거대한 자기 쌍극자로 근사되며, 따라서 그 자기장은 균일하지 않다. 이 불균일성 때문에 자기권에는 전하를 띤 입자가 갇히는 영역들이 있다. 이 영역을 밴앨런대라 하며, 그 안의 입자는 세 가지 주된 운동을 한다. 각 자기력선 둘레의 회전(자이로 운동), 자기력선을 따른 운동(튕김 운동), 지구의 자기축 둘레로 자기력선이 도는 운동(이 문제에서는 무시한다)이다."}
+{"k":"fe920f335fa6855c3e48b375bd750919","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(그림 설명: 왼쪽부터 회전 운동, 튕김 운동, 표류 운동)"}
+{"k":"363872831aa499ff0fcc7e8da3b4f0dc","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"앞의 두 운동 때문에 입자는 자기력선 둘레로 나선 경로를 따라 움직인다. 이런 운동을 정의하는 핵심 매개변수가 피치각 $\\alpha$로, 자기력선에 대한 수직 속도 성분과 나란한 속도 성분의 비로 정해진다."}
+{"k":"2a42a7b39847b1c30155253994a6122c","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"$$\\tan\\alpha=\\frac{v_\\perp}{v_\\parallel}\\qquad(1)$$"}
+{"k":"562c3cfa4dbe3767ba084e5041c5888c","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"1 자기력선 둘레의 경로"}
+{"k":"851e2e24fe24a36fd98534f9259cbd71","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"지구의 자기 쌍극자 모멘트의 크기는 $M_E=8.05\\times10^{22}\\,\\mathrm{A\\,m^2}$이다. 지구의 자기장은 구면 좌표에서 위도 $\\lambda$와 행성 중심까지의 거리 $r$의 함수로 나타낼 수 있다."}
+{"k":"fec885a9497174efab502d61054317fa","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"$$\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{M_E}{r^3}\\left(-2\\sin\\lambda\\,\\vec u_r+\\cos\\lambda\\,\\vec u_\\lambda\\right)\\qquad(2)$$"}
+{"k":"b8b0d555c7e857a351180c065402e7cc","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"여기서 $u_r$와 $u_\\lambda$는 각각 지름 방향과 극 방향을 가리키는 단위 벡터이며, 방위각 대칭이 있다. 그러나 우리 목적에는 자기장의 크기를 자기력선 하나를 따라 나타내는 것이 쓸모 있다. 이 선들은 방정식 $r=r_{Eq}\\cos^2\\lambda$를 따르며, $r_{Eq}$는 적도에서 선과 지구 중심 사이의 거리이다. 또 거리 $r_{Eq}$는 매개변수 $L=\\frac{r_{Eq}}{R_E}$의 함수로도 나타낼 수 있다. 이 기호를 쓰면 자기력선을 매개변수 $L$로 구별할 수 있다."}
+{"k":"42b56f9b7943a87a8431e95b36ebf8db","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(a) 자기력선을 따른 자기장의 크기 $B$를 변수 $\\lambda$와 $L$의 함수로 구하여라. 적도에서 지구 표면의 자기장은 $B_E$이다. (1.5점)"}
+{"k":"063337f7f6e938e42892c5f95d38fe24","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(b) 자기력선 둘레를 도는 양성자의 경로의 회전 진동수 $\\omega_g$와 회전 반지름 $r_g$를 $\\alpha$, $\\lambda$, $L$과 운동 에너지 $W$의 함수로 계산하여라. (2.0점)"}
+{"k":"a194cb94fdf6309f31b580d2c5d691f7","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"2 거울점"}
+{"k":"36d4dbb65bfd2f8752e632530bd13917","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"양성자가 자기력선 둘레를 돌면 자기 모멘트가 생기며, 이 모멘트는 경로를 따라 일정하게 유지된다. 양성자가 어떤 위도 $\\lambda_m$에 이르면 나란한 속도가 0이 되어 입자는 되돌아가기 시작한다. 이 위도를 거울점이라 한다."}
+{"k":"996010bf33b10396a052272dc5bed154","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(a) 양성자가 자기력선 둘레를 돌 때 만드는 자기 모멘트 $\\mu$를 $L$, $W$와 적도에서 입자의 피치각 $\\alpha_{Eq}$의 함수로 구하여라. (0.8점)"}
+{"k":"83cf7afa9d363bb682882e9a70937cd8","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(b) 거울점의 위도 $\\lambda_m$과 $\\alpha_{Eq}$ 사이의 관계를 구하여라. $\\alpha_{Eq}=30^\\circ$일 때 그 값을 수치로 계산하여라. (2.0점)"}
+{"k":"134e3f723687a36630ae72359821c0e0","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"3 입자 충돌"}
+{"k":"9cbea3b83a00506d9708da04313121f7","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"거울점이 지구 표면에서 멀지 않으면 양성자는 대기의 입자와 충돌한다. 이 거리는 지구의 반지름($R_E=6400\\,\\mathrm{km}$)에 비해 작으므로, 거울점이 지구 표면에 있을 때 입자가 충돌한다고 가정한다."}
+{"k":"4266ad716dc339a9a5befba49236639c","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(a) 그보다 작으면 양성자가 지구 표면과 충돌하게 되는 최소 적도 피치각 $\\alpha_l$을 $L$의 함수로 구하여라. (1.2점)"}
+{"k":"2182d058cae64f2064eb8f8908fcc892","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(b) $\\alpha_{Eq}=30^\\circ$, $W=10.0\\,\\mathrm{MeV}$, $L=5.0$일 때, 양성자가 거울점 사이의 튕김 운동 한 주기를 마치는 데 걸리는 시간을 구하여라. (1.2점)"}
+{"k":"2cf8486add6d1b06282ff9e670c223a0","id":"wopho-2013-T3~T3","role":"para","from":"ko","text":"(c) 이 문제에서 다룬 두 운동을 모두 고려하여, 한 주기 동안 양성자의 나선 경로의 길이를 계산하여라. (0.8점)"}
+{"k":"3a1ecb2fafefc594a82b3a96ce895569","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"열적 대기 탈출은 작은 기체 분자가 지구의 중력장을 벗어날 만큼 빠른 속력에 이르러 우주 공간으로 나가는 과정이다. 기체 속 입자는 열에너지 때문에 서로 충돌한다. 이 충돌로 입자는 끊임없이 가속되고 감속되어 속력이 계속 바뀐다. 입자는 이른바 탈출 속도에 이를 때까지 가속되어 대기를 떠날 수 있다. 진스 탈출이라 부르는 이 과정은 행성 대기의 형성과 유지 또는 증발에 결정적이다. 금성과 화성은 탈출 속도가 더 낮아서, 이 과정이 두 행성의 대기에서 물이 사라지는 데 중요한 역할을 했다고 여겨진다."}
+{"k":"bbf0be29752cf9be84dbf4b4e76e2196","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"이 문제에서는 지구 대기에서 산란(기체 입자 사이의 충돌)과 수소의 손실률을 정량화한다. 질량 $m$, 온도 $T$인 기체 분자의 속도의 크기와 방향 분포는 맥스웰 분포로 주어진다."}
+{"k":"c653773e85a9290e12eccdbc36989ea0","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"$$f(v)\\,d^3v=\\left(\\frac{m}{2\\pi kT}\\right)^{3/2}\\exp\\!\\left(-\\frac{mv^2}{2kT}\\right)v^2\\sin(\\theta)\\,dv\\,d\\theta\\,d\\phi\\qquad(1)$$"}
+{"k":"b205c35e9106fd55e62ea5147aac260d","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"여기서 $d^3v$는 속도의 미분소이다. 구면 좌표에서는 $d^3v=v^2\\sin(\\theta)\\,dv\\,d\\theta\\,d\\phi$로 나타낸다."}
+{"k":"cbd45b2fff5e2794a6ab0096fa7a0d0b","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"그림 1: 구면 좌표의 모식도"}
+{"k":"b7d42f4f8133658553b78523148baaa3","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"따라서 어떤 온도에서든 속도가 탈출 속도보다 큰 분자가 늘 얼마쯤 있을 수 있다. 대기 아래쪽에 있는 분자는 속도가 한계 속도보다 크더라도 대개 우주 공간으로 탈출하지 못한다. 곧 다른 분자와 충돌하여 에너지의 상당 부분을 잃기 때문이다. 탈출하려면 이 분자들이 밀도가 아주 낮아 충돌할 확률을 무시할 수 있는 높이에 있어야 한다. 대기에서 이 조건이 만족되는 영역을 외기권이라 하고, 빽빽한 영역과 외기권을 가르는 그 아래 경계를 외기권 바닥(exobase)이라 한다. 외기권 바닥의 온도는 대략 $1000\\,\\mathrm{K}$이다."}
+{"k":"61c8ff7c938ffd27bb827177163d98b5","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"1 외기권 바닥의 높이"}
+{"k":"118631f636580bd1e3fe4639ac027c1f","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"외기권 바닥은 그 위에서 지름 방향 바깥으로 움직이는 입자가 평균적으로 되튀는 충돌을 한 번도 채 겪지 않는 높이로 정의된다. 이는 평균 자유 경로가 척도 높이와 같아야 한다는 뜻이며, 척도 높이는 대기 밀도가 지구 표면($R_E=6.37\\times10^{6}\\,\\mathrm{m}$)보다 $\\frac{1}{e}$배로 낮아지는 높이로 정의된다. 평균 자유 경로 $\\lambda$는 (이상 기체로 보는) 기체 속에서 움직이는 입자가 연이은 두 충돌 사이에 가는 평균 거리이며, 다음 등식으로 나타낼 수 있다."}
+{"k":"52462362cd4a5fdb0442ae85f3da6c14","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"$$\\lambda(h)=\\frac{1}{\\sigma\\,n_V(h)},\\qquad(2)$$"}
+{"k":"97d62c5bde428cafeb4cec265a4b934f","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"여기서 $\\sigma$는 수소 원자-대기 충돌의 유효 단면적 $\\sigma=2\\times10^{-19}\\,\\mathrm{m^2}$이고, $n_V$는 단위 부피당 분자 수이다. 대기의 밀도는 고도 $250\\,\\mathrm{km}$부터 지수적으로 줄어든다."}
+{"k":"7549fbe011de9333ebee071eb79e75fd","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"$$P(h)=P_{Ref}\\exp\\!\\left(-\\frac{h-h_{Ref}}{H}\\right),\\qquad(3)$$"}
+{"k":"1878560043bb396107316715a88bafd1","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"여기서 고도 $250\\,\\mathrm{km}$에서 압력은 $21\\,\\mu\\mathrm{Pa}$임을 알고 있다. $H$는 척도 높이이며 그 값은 $H=60\\,\\mathrm{km}$이다."}
+{"k":"598b425fd5bb33318221db7a9f7626c2","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(a) 고도 $250\\,\\mathrm{km}$에서 공기 입자의 평균 자유 경로 $\\lambda$를 구하여라. (0.8점)"}
+{"k":"23aafd092b5503d241cf0186d682d4df","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(b) 외기권 바닥의 높이 $h_{EB}$를 구하여라. (1.2점)"}
+{"k":"427b8835af25a2f0dc614669f2fd86af","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"2 대기 탈출 선속"}
+{"k":"a38d8bcfa4fa9a1372078a554d0fbca5","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"외기권 바닥에서 바깥 방향 속도가 충분한 입자는 중력의 끌림을 벗어난다."}
+{"k":"5aa80ce073c1acb3d20bf382ab6934f5","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(a) 맥스웰 분포를 가정하고, 외기권 바닥에서 수소 원자의 속도가 탈출 속도보다 클 확률을 구하여라. (2.0점)"}
+{"k":"222ff7ddc61add7e4bf9d748950ab5fb","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(b) 외기권 바닥에서 수소 원자의 농도가 $n_H=10^{11}\\,\\mathrm{m^{-3}}$임을 알 때, 대기를 탈출하는 수소 원자의 선속(단위 넓이당·단위 시간당 입자 수) $\\Phi$를 구하여라. 차원에 주의하라. (2.0점)"}
+{"k":"775d9526b963040bde5aeff6f601cc86","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"그림 2: 대기의 여러 영역을 보여 주는 그림. 외기권에서는 속도가 충분히 큰 입자가 대기를 떠날 수 있다."}
+{"k":"7d048b0a9a63fe201c273cc6aa892b5c","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"3 대기의 증발"}
+{"k":"90b7453a7817c94c724ce923ced31037","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"열적 대기 탈출은 어떤 기체는 대기에 있고 어떤 기체는 없는 까닭을 설명하는 과정 가운데 하나이다. 현재 대기압은 대략 $P_0=10^5\\,\\mathrm{Pa}$이고, 대기 분자의 $\\chi_H=5.5\\times10^{-5}\\,\\%$가 수소 분자이다. 이 분자들은 어떤 높이($h_{EB}$보다 낮은)에 이르면 태양 복사 때문에 두 원자로 쪼개진다. 외기권 바닥에서 수소 원자의 농도는 시간에 따라 일정하다고 볼 수 있다."}
+{"k":"4be78484f928c742ff6428eaafd06103","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(a) 대기의 평균 몰 질량이 $M_{Atm}=29\\,\\mathrm{g/mol}$임을 알 때, 지구 대기에 있는 수소 원자의 수 $N_H$를 어림하여라. 지구 표면 가까이의 중력 가속도는 $9.5\\,\\mathrm{m/s^2}$라고 가정한다. (1점)"}
+{"k":"9aa21ce8a7b1dc34a8ff408f8d5c4054","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(b) 수소 원자의 절반이 지구 대기를 탈출하는 데 걸리는 시간을 구하여라. (1.5점)"}
+{"k":"953653dd192a5e33dd7d874ddaace88c","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"(c) 외기권 바닥에서 헬륨 원자의 농도가 $n_{He}=2.5\\times10^{12}\\,\\mathrm{m^{-3}}$임을 알 때, 지구의 헬륨 원자에 대해서도 이 시간을 구하여라. 헬륨 원자는 대기의 $5\\times10^{-4}\\,\\%$이다. (1.5점)"}
+{"k":"91355766debc3af70ff255ae8d6442ef","id":"wopho-2013-T4~T4","role":"para","from":"ko","text":"진스 탈출이 유일한 대기 탈출 과정은 아니며, 지구 표면에는 대기 기체를 만들어 내는 다른 반응들도 있다. 그래도 이 계산은 여러 기체가 탈출하는 정도의 자릿수 차이를 보여 줄 것이다."}
+{"k":"a57b766c70d2b4a947bc5ada7ea84ddc","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"지름 방향 힘과 접선 방향 힘이 함께 작용할 때 점 물체의 운동을 다루는 것은 대개 꽤 복잡하며 고급 수학 도구가 필요하다. 그러나 전기 쌍극자 근처의 점전하의 운동처럼 정전기장이 매우 특수한 계는, 각운동량이 보존되지 않는 경우에도 흥미로운 결과를 준다. 따로 말하지 않으면 상대론적 효과와 전자기 복사 효과는 무시할 수 있다고 가정한다."}
+{"k":"18650647cc30bac2bac58f2bf29de0e3","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"1 쌍극자의 운동"}
+{"k":"7b1f3be840346611927e26c260cdba59","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"전하 $+Q$인 작은 대전 물체가 탁자에 고정된 경우에서 시작하자. 쌍극자의 중심은 대전 물체에서 거리 $L$인 곳에 고정되어 있다(그림 1 참고). 쌍극자는 길이 $d\\,(d\\ll L)$인 가늘고 단단한 막대에 붙은 똑같은 작은 공 두 개로 이루어져 있으며, 막대의 관성 모멘트는 무시할 수 있다. 각 공의 질량은 $m$이고 전하는 각각 $+q$와 $-q$이다. 쌍극자는 매끄러운 탁자 면에 나란한 평면에서 그 중심 둘레로 돌 수 있다."}
+{"k":"5a24a9a9e114bcf37c17a90bbf0213f5","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"그림 1: 1.1절에서 쓰는 계의 모식도"}
+{"k":"e4946a650f9e36d71701e3d00c85b3b7","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"1. 대전 물체의 정전기장 속에서 쌍극자가 안정한 평형 축 둘레로 하는 작은 진동의 주기 $T$를 계산하여라."}
+{"k":"3dfc5d14b66ca80ded713a249acf1262","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"이제 쌍극자가 여전히 탁자에 고정된 대전 물체 둘레를 자유롭게 움직인다. 쌍극자는 그림 2와 같이 처음 속도 $u$로 출발한다. 계의 매개변수는 고정된 물체의 정전기장 속에서 쌍극자의 진동 주기가 충분히 커서, 쌍극자가 늘 쌍극자와 대전 물체를 잇는 선을 따라 놓인다고 가정할 수 있도록 골라져 있다."}
+{"k":"41f20ea36b7e70e93db480537756036f","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"2. 쌍극자의 속도의 접선 성분 $v_{t1}$과 법선 성분 $v_{n1}$의 크기를 $Q,\\,q,\\,m,\\,d,\\,u,\\,L,\\,r$로 구하여라. ($r$은 쌍극자의 중심에서 대전 물체까지의 거리이다.)"}
+{"k":"415d9bdd53ec0041af30e978114e82a3","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"쌍극자가 대전 물체에 더 가까워지려면 처음 속도가 어떤 임계값보다 작아야 한다: $u<v_{cr}$."}
+{"k":"3946af3dcd006fd3075bb554e4c6ebd6","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"3. 이 임계 처음 속도 $v_{cr}$를 구하여라."}
+{"k":"eebe099ce091ce1de510759e5bc655b8","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"4. 쌍극자가 임계 처음 속도 $v_{cr}$로 출발한 경우, 아주 긴 시간을 고려하여(복사 효과가 나타난다) 쌍극자의 질량 중심의 궤적을 대강 그려라."}
+{"k":"084492ba763bc224d9a55eef0bc0b980","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"그림 2: 쌍극자가 고정된 대전 물체 둘레를 움직이는 경우를 위에서 본 그림. (축척은 맞지 않음)"}
+{"k":"8f9d58066f82483181625148b966b326","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"조건 $u<v_{cr}$이 적용되고 복사 효과는 매우 작다고 하자."}
+{"k":"f45ace17abd74756afdb2457214fda7c","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"5. 쌍극자와 대전 물체 사이 거리가 처음 거리의 절반으로 줄어드는 데 필요한 시간 $t_1$은 얼마인가?"}
+{"k":"d151ee194305db6613ed4998b4cb8250","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"2 고정된 쌍극자 둘레의 운동"}
+{"k":"872af3687c38021281807eac3411ed93","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"이 파트에서는 각운동량이 보존되지 않는 상황을 분석한다. 계는 앞 파트와 같지만, 다른 점은 쌍극자가 고정되고 질량 $2m$인 작은 대전 물체가 쌍극자 둘레를 움직인다는 것뿐이다. 쌍극자의 정전기장은 극좌표계에서 나타내기가 더 쉽다. 극좌표는 쌍극자의 중심에서의 거리 $r$과 그림 3과 같이 시계 반대 방향으로 잰 각 $\\theta$로 정의된다."}
+{"k":"0dca8a2fb067845b71a66127c2483c24","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"그림 3: 파트 2에서 분석하는 계. (벡터 $E_n$과 $E_t$의 방향은 틀릴 수 있다)"}
+{"k":"0388a05959b5778e4a7eb0066ded56d6","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"1. 쌍극자에서 거리 $r\\gg d$인 곳의 정전기 퍼텐셜 $\\phi$를 $\\theta$의 함수로 구하여라."}
+{"k":"a5484e82f5c1bef4efb399eb39d2f44e","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"2. 전기장의 성분 $E_n$과 $E_\\tau$를 $r,\\,\\theta,\\,q,\\,d$로 구하여라."}
+{"k":"d1e8a379bdc14dee2f6991a6dc79b0a5","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"3. 물체가 쌍극자에서 거리 $r$, 각 $\\theta$에 있을 때, 쌍극자의 중심에 대해 움직이는 물체에 작용하는 돌림힘은 얼마인가?"}
+{"k":"04fbdd7034f31c6b756929e7e9492290","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"4. 대전 물체의 속도의 접선 성분 $v_{\\tau2}$를 좌표 $r$과 $\\theta$의 함수로 구하여라. 힌트: $\\frac{d\\theta}{dt}=\\omega$는 각속도이다."}
+{"k":"332783fbcdb166af1f5d627163d40af3","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"5. 움직이는 물체의 속도의 법선 성분 $v_{n2}$를 계산하여라."}
+{"k":"5ee6ba9982442d5888b6596112a78c0a","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"이제 첫째 파트의 결과와 비교할 때이다."}
+{"k":"e95eb7cf9e038fb587aa91d803dd7396","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"6. 쌍극자와 대전 물체 사이 거리가 $L/2$로 줄어드는 시간 $t_2$를 구하여라."}
+{"k":"3652b7a955526e5204aa42e238861705","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"3 원운동"}
+{"k":"bad3a957d0e55279bd0f97f33f6e14c0","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"이 파트에서는 쌍극자 둘레의 원운동의 특이한 점을 분석한다. 처음에 계는 파트 2와 같되, 대전 물체가 길이 $L$인 가볍고 단단한 절연 막대로 쌍극자의 중심과 이어져 있다는 점만 다르다. 이 막대는 탁자 면에 수직인 축 둘레로 쉽게 돈다. 따라서 대전 물체는 반지름 $L$인 원 궤도를 따라 쌍극자 둘레를 움직인다."}
+{"k":"e6ae33e511057a3ef731d9982810e06f","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"1. 쌍극자 둘레를 원운동하는 동안 대전 물체의 최대 속도 $v_{\\max}$와 최소 속도 $v_{\\min}$은 얼마인가?"}
+{"k":"33718314609dd6145702eb0077045846","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"2. 움직이는 물체가 막대에 작용하는 힘 $N$의 식을 $m,\\,L,\\,Q,\\,q,\\,d,\\,u$로 이끌어 내어라."}
+{"k":"c7978928f893777847aebd909c099c9d","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"3. 단단한 막대가 없어도 대전 물체가 원 궤도를 따라 쌍극자 둘레를 돌게 하려면, 대전 물체를 어떤 처음 속도 $u_c$로 출발시켜야 하는가?"}
+{"k":"85e7acd05fccf5da0f1a6be41866ff34","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"4. 3에서 설명한 상황에서 긴 시간이 지난 뒤(복사 효과가 운동에 영향을 준다) 대전 물체의 궤도를 대강 그려라."}
+{"k":"8bf8ddfa6df6d9d02511e04d2c38fa39","id":"wopho-2013-T5~T5","role":"para","from":"ko","text":"쓸모 있는 수학: $\\displaystyle\\int\\frac{x\\,dx}{\\sqrt{A-x^2}}=-\\sqrt{A-x^2}+C$, 여기서 $A$와 $C$는 어떤 상수이다."}
+{"k":"88e390dacb398b0db6e06eb17217a381","id":"wopho-2013-T6~6","role":"para","from":"ko","text":"정십이면체의 모서리가 전기 저항을 무시할 수 있는 도선으로 만들어져 있다. 각 도선에는 전기 용량이 $C$인 축전기가 하나씩 들어 있다(그림 참고). 꼭짓점 $A$와 그 이웃 꼭짓점 셋 $B$, $D$, $E$를 표시하자. 도선 $AB$와 $AD$를 떼어 낸다. 꼭짓점 $B$와 $E$ 사이의 전기 용량은 얼마인가?"}
+{"k":"984e73f5660add87144341680d9065e0","id":"wopho-2013-T7~7","role":"para","from":"ko","text":"균일한 고리가 나란한 똑같은 레일 두 개 위에 수평으로 놓여 있다. 첫째 레일은 일정한 속력 $v$로 자신에 나란하게 움직이고, 둘째 레일은 정지해 있다. 고리의 중심에서 본 고리-레일 접점 사이의 각거리는 그림과 같이 첫째 레일에서 $2\\alpha$, 둘째 레일에서 $2\\beta$이다. $\\alpha\\ll1$이고 $\\beta=\\pi/3$이라고 가정하고, 고리 중심의 속력을 구하여라."}
+{"k":"ee9d355b60e4a060cd918c1fe450a4ed","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"(출제: Mihkel Kree)"}
+{"k":"2d6eb1fa299ac92a67cecfecec5f15aa","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"머리말. 추운 기후에 사는 사람이라면 컵에 찬 수돗물을 따르면 뿌옇게(아니, 우윳빛으로) 흐린 물이 된다는 것을 틀림없이 보았을 것이다. 그 까닭은 물의 압력이 낮아지고 온도가 오르면서, 처음에 녹아 있던 기체가 용액에서 빠져나와 아주 작은 거품을 이루기 때문이다. 이 문제에서는 이런 물속 기체 거품의 크기를 계산한다."}
+{"k":"bc13685b1aef11bb76ca900c4cc708bf","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"한 사진가가 유리벽으로 된 직육면체 수조, 수조의 한 면에 수직으로 들어가는 레이저 빔, 수조의 이웃한 면을 똑바로 바라보는 카메라로 이루어진 장치를 준비하였다. 기체 거품 하나가 레이저 빔 속으로 들어왔고, 사진가는 카메라의 초점을 계속 흐리게 하면서 거품의 사진을 다섯 장 찍었다. 렌즈는 내부 초점 방식이어서, 초점을 흐리게 한다는 것은 렌즈의 위치는 그대로 두고 초점 거리를 바꾼다는 뜻이다(그림 참고). 카메라에서 거품을 바라보는 시선은 레이저 빔에 수직이었고, 거품은 완전히 빔 속에 있었다."}
+{"k":"ae2d9b04f7f8ee568a6ad28bd4171dcd","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"(그림 설명: 위에서부터 카메라 센서, 카메라 렌즈(지름 $D$), 수조. 수조 속에 레이저 빔 속의 거품이 있고, 렌즈 중심에서 물 속 굴절로 생긴 거품의 광학적 상까지의 거리가 $L$이다. 거품에서 온 광선(1번 사진), 거품에서 온 광선(5번 사진), 거품에서 온 광선(모든 사진)이 표시되어 있다.)"}
+{"k":"90587154a47a417de85f21082ca47562","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"아래 그림에 찍은 사진들을 나란히 놓고 1-5의 번호로 나타내었다."}
+{"k":"b9d811b004581101b566732da5eb8b3a","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"과제: 기체 거품의 지름을 계산하여라."}
+{"k":"2ece64d850986e24249945fd3340d137","id":"wopho-2013-T8~8","role":"para","from":"ko","text":"매개변수: 기체에 대한 물의 굴절률 $n=1.3$; 레이저의 파장 $\\lambda=488\\,\\mathrm{nm}$; 카메라 렌즈는 초점 거리 $f=10\\,\\mathrm{cm}$, 지름 $D=3.6\\,\\mathrm{cm}$인 볼록 렌즈 하나로 볼 수 있다(초점을 흐리게 하여 바뀐 초점 거리는 $10\\,\\%$ 미만이었다); 거품에서 렌즈까지의 거리 $L=30\\,\\mathrm{cm}$(더 정확히는 위 그림과 같이 렌즈의 중심에서 본 거품의 상과 렌즈 사이의 거리이다)."}
+{"k":"b7e7711b64feb8aac220a39c51fe6649","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"(착상: Mihkel Heidelberg)"}
+{"k":"ab3a8469dccfec483d598d97b4f53ed5","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"머리말. 보통 전구와 견주면 발광 다이오드(LED)는 조명 효율이 매우 높다. 그 까닭은 보통 램프의 분광 에너지 분포가 흑체 복사에 가깝기 때문인데, 이 경우 광자가 흑체와 열평형을 이룬다고 말할 수 있다. 그러면 흑체가 단위 넓이·단위 시간·단위 진동수 간격당 내는 전체 에너지는 플랑크 법칙"}
+{"k":"592d9c6ea9419c48b1b6635723a0318d","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"$$I=\\frac{2\\pi h}{c^2}\\,\\frac{\\nu^3}{e^{h\\nu/kT}-1}$$"}
+{"k":"9b91aeb08336f55fef41e05862430a40","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"으로 주어진다. 여기서 $\\nu$는 진동수, $h=6.626\\times10^{-34}\\,\\mathrm{J\\cdot s}$는 플랑크 상수, $c=2.997\\times10^{8}\\,\\mathrm{m/s}$는 빛의 속력, $k=1.38\\times10^{-23}\\,\\mathrm{J\\cdot K^{-1}}$은 볼츠만 상수, $T$는 온도이다. 다음에 유의하라."}
+{"k":"aef930d2dee1ba23a1948b70b2fd7869","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"$$\\int_0^\\infty I\\,d\\nu=\\sigma T^4,$$"}
+{"k":"a1063e9743e292419b9cbab4b842dcef","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"여기서 $\\sigma=5.678\\times10^{-8}\\,\\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$는 슈테판-볼츠만 상수이다. 흑체 복사에서는 보이지 않는 빛을 내느라 많은 에너지가 버려진다. 한편 LED는 거의 가시광만 내도록 만들 수 있다."}
+{"k":"f2dfa906e5707a04bd3997d1521d2eb8","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"최근 실험들(P. Santhanam et al, Thermoelectrically Pumped Light-Emitting Diodes Operating above Unity Efficiency, Phys. Rev. Lett. 108, 097403 (2012))에서는 효율이 $100\\,\\%$보다 높은 LED를 만들었다고 보고되었다. 여기서 효율은 소비한 전기 에너지에 대한 내보낸 빛 에너지의 비로 정의한다."}
+{"k":"5bbad87392a086c2e18cedcd2f0704a8","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"문제. 합리적인 근사를 바탕으로, 다음을 가정할 때 LED의 이론적으로 가능한 가장 높은 효율이 얼마인지 구하여라."}
+{"k":"f444908450d6fd3afb418da35355027f","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"(a) LED에는 (둘레 매질과의 충분히 빠른 열교환을 통해) 실온 $T_0=293\\,\\mathrm{K}$로 유지되는 방열판이 있다;"}
+{"k":"da21f7416918f87f913bff3657624244","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"(b) LED는 파장이 $\\lambda_0=700\\,\\mathrm{nm}$보다 짧은 빛을 낸다;"}
+{"k":"065d81683889d6beed66a300907d4c11","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"(b) LED의 발광 부분의 겉넓이는 $S=1\\,\\mathrm{mm^2}$이다;"}
+{"k":"70c571d0dae431afd99861a3b6353495","id":"wopho-2013-T9~9","role":"para","from":"ko","text":"(c) LED의 발광 출력은 $P=1\\,\\mu\\mathrm{W}$이다."}
+{"k":"9a6a559ed462163da61e1ec70e474ea0","id":"ap1-u1-001","role":"q","from":"en","text":"A cart starts from rest and speeds up with constant acceleration along a straight track. Compared with the distance it covers in the first 2.0 s, how far does it travel in the first 4.0 s?"}
+{"k":"5ab39e36ea0f58faa5b5ffeba4dbee03","id":"ap1-u1-001","role":"choice","from":"en","text":"Eight times as far"}
+{"k":"dd937f8834390ea2db1d121437ac6fc7","id":"ap1-u1-001","role":"choice","from":"en","text":"Four times as far"}
+{"k":"eaf2ba80e5a44165ba9bfaa2917a3acb","id":"ap1-u1-001","role":"choice","from":"en","text":"Three times as far"}
+{"k":"98721eb76d9b52026ed56983bdc336c6","id":"ap1-u1-001","role":"choice","from":"en","text":"Twice as far"}
+{"k":"ba02829e2f40167fd07ed1f68229426a","id":"ap1-u1-001","role":"hint","from":"en","text":"For constant acceleration from rest, which kinematic equation links distance and time?"}
+{"k":"06d15b0b7ebbc230065a4611d769e4cf","id":"ap1-u1-001","role":"hint","from":"en","text":"Distance depends on the square of the elapsed time."}
+{"k":"e0f4c9d475cc7f89f8e6cc499cbae261","id":"ap1-u1-001","role":"hint","from":"en","text":"Use $\\Delta x=\\tfrac12 a t^2$ and compare $t=4$ with $t=2$."}
+{"k":"79fbec9ddc337e7167d137c6e6d0608e","id":"ap1-u1-001","role":"solution","from":"en","text":"From rest, $\\Delta x=\\tfrac12 a t^2$, so $\\Delta x\\propto t^2$. Doubling the time from 2.0 s to 4.0 s multiplies the distance by $2^2=4$. The cart travels four times as far."}
+{"k":"93b34673f40e1ce448e5988fabd19e16","id":"ap1-u1-002","role":"q","from":"en","text":"A car moving at 25 m/s brakes with a constant deceleration of 5.0 m/s$^2$ until it stops. How far does it travel while braking? Answer in meters."}
+{"k":"a450abf380e013b72e52790d153c4941","id":"ap1-u1-002","role":"hint","from":"en","text":"Which kinematic equation connects velocities, acceleration and displacement without time?"}
+{"k":"adedf0abbfa87850127cc53656bb5a92","id":"ap1-u1-002","role":"hint","from":"en","text":"The final speed is zero and the acceleration is opposite to the motion."}
+{"k":"76f1eba3fe2db03d95fe9846ed7de29b","id":"ap1-u1-002","role":"hint","from":"en","text":"Use $v^2=v_0^2+2a\\Delta x$ with $v=0$."}
+{"k":"16f3bddfb036d97574a3f2db11464da0","id":"ap1-u1-002","role":"solution","from":"en","text":"With $v=0$: $0=v_0^2+2a\\Delta x$, so $\\Delta x=v_0^2/(2|a|)=25^2/(2\\cdot 5.0)=62.5$ m. The distance is 62.5 m."}
+{"k":"f2ffaf140d20bf1a21cc80dceefba960","id":"ap1-u1-003","role":"q","from":"en","text":"A ball is tossed straight up and is momentarily at its highest point. Air resistance is negligible. Which statement describes the ball at that instant?"}
+{"k":"ce3d4ed769684bb42602b769141b53bc","id":"ap1-u1-003","role":"choice","from":"en","text":"Its velocity is zero and its acceleration is 9.8 m/s$^2$ directed downward."}
+{"k":"4a585fe725036962c95c6118d75caae6","id":"ap1-u1-003","role":"choice","from":"en","text":"Its velocity is zero and its acceleration is 9.8 m/s$^2$ directed upward."}
+{"k":"69aba22d510cd4dbffd1dda8d59be424","id":"ap1-u1-003","role":"choice","from":"en","text":"Its velocity and its acceleration are both zero."}
+{"k":"52bf4e02131fa6d61b0e564ecdfdc9de","id":"ap1-u1-003","role":"choice","from":"en","text":"Its velocity is 9.8 m/s downward and its acceleration is zero."}
+{"k":"acc140f06be0b702e32e94e354344606","id":"ap1-u1-003","role":"hint","from":"en","text":"Separate the idea of velocity from the idea of acceleration."}
+{"k":"44215014db8af8ee1ae8871102c9aa33","id":"ap1-u1-003","role":"hint","from":"en","text":"What force acts on the ball at every point of the flight?"}
+{"k":"f26538e44c47bf9f9bd012dc23a4994f","id":"ap1-u1-003","role":"hint","from":"en","text":"Gravity is the only force, so the acceleration is the same throughout the flight."}
+{"k":"ae405a70b5b5ef45aa7345bc362135ac","id":"ap1-u1-003","role":"solution","from":"en","text":"The only force on the ball is gravity, so its acceleration is $g=9.8$ m/s$^2$ downward at every instant, including the top. At the top the velocity changes sign from upward to downward, so it is momentarily zero. Zero velocity does not mean zero acceleration."}
+{"k":"c0f84311e24340cd2724a8b88a73de12","id":"ap1-u1-004","role":"q","from":"en","text":"A stone is thrown horizontally at 12 m/s from the top of a 45 m cliff over level ground. Ignore air resistance and use $g=9.8$ m/s$^2$. How far from the base of the cliff does it land? Answer in meters."}
+{"k":"287b2e78b1eec76c6060124d941e0a80","id":"ap1-u1-004","role":"hint","from":"en","text":"Treat the horizontal and vertical motions separately."}
+{"k":"28003c3574b8928859037f0c16f61cd1","id":"ap1-u1-004","role":"hint","from":"en","text":"The vertical motion starts with zero vertical velocity and sets the time of flight."}
+{"k":"156d5e637518125a804afebe06700da1","id":"ap1-u1-004","role":"hint","from":"en","text":"Find $t$ from $h=\\tfrac12 g t^2$, then use $x=v_x t$."}
+{"k":"9836f956b37daaa2298d3b3d45f3a5d0","id":"ap1-u1-004","role":"solution","from":"en","text":"Vertically $h=\\tfrac12 g t^2$ gives $t=\\sqrt{2h/g}=\\sqrt{2(45)/9.8}=3.030$ s. Horizontally the speed is constant, so $x=v_x t=12\\times3.030=36.4$ m."}
+{"k":"5b0f303eed52bd3c3f78361cae7e737d","id":"ap1-u1-005","role":"q","from":"en","text":"An object moves along a line. Its velocity changes at a steady rate from $+4.0$ m/s at $t=0$ to $-2.0$ m/s at $t=6.0$ s. What is its displacement during these 6.0 s?"}
+{"k":"5fb91c550c56015e291e72c6d6ccb877","id":"ap1-u1-005","role":"choice","from":"en","text":"6.0 m"}
+{"k":"786fcd35a63815e3c7954c73f92a63a8","id":"ap1-u1-005","role":"choice","from":"en","text":"8.0 m"}
+{"k":"8fa112ad61e7be12ad2c70a4b67a8be8","id":"ap1-u1-005","role":"choice","from":"en","text":"10 m"}
+{"k":"d9c65ecbccf48c55948ee05e48f430f4","id":"ap1-u1-005","role":"choice","from":"en","text":"12 m"}
+{"k":"db6737c67c5d627e339822b8403dcd42","id":"ap1-u1-005","role":"hint","from":"en","text":"Displacement is the signed area under the velocity-time graph."}
+{"k":"363cabf8e0ff0562a03454072b649b45","id":"ap1-u1-005","role":"hint","from":"en","text":"Find the time at which the velocity crosses zero."}
+{"k":"78d49bad7e1bf0ed0c70b1a46b44a189","id":"ap1-u1-005","role":"hint","from":"en","text":"Subtract the area below the axis from the area above it, or use the average velocity."}
+{"k":"ed6b4c2a41a2a5a06c5b9847d13f8af5","id":"ap1-u1-005","role":"solution","from":"en","text":"The velocity falls by 6.0 m/s in 6.0 s, so it crosses zero at $t=4.0$ s. Area above the axis is $\\tfrac12(4.0)(4.0)=8.0$ m, area below is $\\tfrac12(2.0)(2.0)=2.0$ m. Displacement $=8.0-2.0=6.0$ m (10 m is the total distance). Check: average velocity $=(4.0-2.0)/2=1.0$ m/s times 6.0 s gives 6.0 m."}
+{"k":"55465e3ebe6006c0a00b03c289208c7b","id":"ap1-u1-006","role":"q","from":"en","text":"A speeding car passes a stationary police car at a constant 20 m/s. At that instant the police car starts from rest and accelerates uniformly at 4.0 m/s$^2$ until it catches the speeder. How far from the starting point does the catch occur? Answer in meters."}
+{"k":"b26e3da2f38ba83cca5b3dcccdc3fd01","id":"ap1-u1-006","role":"hint","from":"en","text":"At the moment of the catch, both cars have traveled the same distance from the start."}
+{"k":"6a77f229e6ef815ba2dc2abfc52591ea","id":"ap1-u1-006","role":"hint","from":"en","text":"Write a position equation for each car using the same time $t$."}
+{"k":"aa1049cc112ebf58b59f0c19ba756603","id":"ap1-u1-006","role":"hint","from":"en","text":"Set $20t=\\tfrac12(4.0)t^2$ and solve for the nonzero $t$."}
+{"k":"c5419291ea538055853ed8979ca2c91b","id":"ap1-u1-006","role":"solution","from":"en","text":"Speeder: $x=20t$. Police car: $x=\\tfrac12(4.0)t^2$. Setting them equal gives $t=2(20)/4.0=10$ s. Then $x=20\\times10=200$ m."}
+{"k":"f94c8f8eb5d188baa3c73b52ec3bd95f","id":"ap1-u2-001","role":"q","from":"en","text":"A net force $F$ acts on a cart of mass $m$ and gives it acceleration $a$. If the net force is doubled and the mass is also doubled, what is the new acceleration?"}
+{"k":"5a4e5d19459e7340883037fecb152876","id":"ap1-u2-001","role":"choice","from":"en","text":"It stays equal to $a$."}
+{"k":"a20669c985a043f9369f86f28512f1f0","id":"ap1-u2-001","role":"choice","from":"en","text":"It quadruples to $4a$."}
+{"k":"d5994b1dca7cf4ffa494e52cda957307","id":"ap1-u2-001","role":"choice","from":"en","text":"It doubles to $2a$."}
+{"k":"33f76a4a43c3af307694f11c1fbf020c","id":"ap1-u2-001","role":"choice","from":"en","text":"It halves to $a/2$."}
+{"k":"260f849cd8fd5ec8d84493a4eac9ddd7","id":"ap1-u2-001","role":"hint","from":"en","text":"Start from Newton's second law, $a=F_{net}/m$."}
+{"k":"cae4e23469042f01ecd1842e0d47ba2d","id":"ap1-u2-001","role":"hint","from":"en","text":"Substitute $2F$ and $2m$."}
+{"k":"751377f1b2341ce3c0c0ca8a5498ba1a","id":"ap1-u2-001","role":"hint","from":"en","text":"Write $a'=F'/m'$ with $F'=2F$ and $m'=2m$, and compare with $a=F/m$."}
+{"k":"b70c0ecd8520c56bb1bd521a4d3b876e","id":"ap1-u2-001","role":"solution","from":"en","text":"Newton's second law gives $a=F_{net}/m$. With $2F$ and $2m$, $a'=2F/(2m)=F/m=a$. The acceleration is unchanged."}
+{"k":"419f40f2301c1a15802ddfb5ea8fc7dd","id":"ap1-u2-002","role":"q","from":"en","text":"A 4.0 kg block on a horizontal floor is pulled by a 30 N horizontal force. The coefficient of kinetic friction is 0.25. Use $g=9.8$ m/s$^2$. What is the block's acceleration?"}
+{"k":"980329b5d8aafa622daf52bb505c7d14","id":"ap1-u2-002","role":"choice","from":"en","text":"5.05 m/s$^2$"}
+{"k":"954c977b728208292a58355a1a27d032","id":"ap1-u2-002","role":"choice","from":"en","text":"7.25 m/s$^2$"}
+{"k":"422cc14f6735d463d22e2517bd7e06b8","id":"ap1-u2-002","role":"choice","from":"en","text":"7.50 m/s$^2$"}
+{"k":"9109e5c9614643ecf9d86405f0305f63","id":"ap1-u2-002","role":"choice","from":"en","text":"9.95 m/s$^2$"}
+{"k":"7e49ad71a143cf9865961331687addbd","id":"ap1-u2-002","role":"hint","from":"en","text":"Draw a free-body diagram and find the normal force first."}
+{"k":"798566be1ce690dd505ec6e6c6596784","id":"ap1-u2-002","role":"hint","from":"en","text":"Kinetic friction is $\\mu_k N$ and opposes the motion."}
+{"k":"d50ce427e2c44e3dce5bb87c171680cc","id":"ap1-u2-002","role":"hint","from":"en","text":"Use $F-\\mu_k mg=ma$."}
+{"k":"ab4a2dd269d09bda03376fe0f6a496a4","id":"ap1-u2-002","role":"solution","from":"en","text":"On a level floor $N=mg=39.2$ N, so friction is $0.25\\times39.2=9.8$ N opposing the motion. Net force $=30-9.8=20.2$ N. Then $a=20.2/4.0=5.05$ m/s$^2$."}
+{"k":"5adcee0ea7c5a7db27e0a558c737b5a7","id":"ap1-u2-003","role":"q","from":"en","text":"A 60 kg person stands on a scale in an elevator that is accelerating upward at 2.0 m/s$^2$. Use $g=9.8$ m/s$^2$. What does the scale read (the normal force)?"}
+{"k":"bbb2c82d456d8c07b2fe7ea931e8ebbc","id":"ap1-u2-003","role":"choice","from":"en","text":"120 N"}
+{"k":"d626fc972d7bfcbbe05d72cbb5dea8ab","id":"ap1-u2-003","role":"choice","from":"en","text":"468 N"}
+{"k":"3d007ee4f0c318c177e04236b73502be","id":"ap1-u2-003","role":"choice","from":"en","text":"588 N"}
+{"k":"838e53a8b9df7c5cd38d1cbe5f8417f5","id":"ap1-u2-003","role":"choice","from":"en","text":"708 N"}
+{"k":"e8f46d962d5748b945646aa3f99151b7","id":"ap1-u2-003","role":"hint","from":"en","text":"The scale reading is the normal force on the person."}
+{"k":"e65fad2775491a6969a089bc87dcddbe","id":"ap1-u2-003","role":"hint","from":"en","text":"Upward acceleration means the net force points up."}
+{"k":"e4b7e08fe0acfbd9ccecf9136f7ede67","id":"ap1-u2-003","role":"hint","from":"en","text":"Apply $N-mg=ma$ with upward positive."}
+{"k":"a2f50933a18669eeba80910791b55155","id":"ap1-u2-003","role":"solution","from":"en","text":"Taking up as positive, $N-mg=ma$, so $N=m(g+a)=60(9.8+2.0)=708$ N. This is larger than the 588 N weight because the net force must point upward."}
+{"k":"702e2c7489b0e5213d644cfccfe8a542","id":"ap1-u2-004","role":"q","from":"en","text":"Masses of 3.0 kg and 5.0 kg hang from the two ends of a light string passing over a frictionless, massless pulley. They are released from rest. Use $g=9.8$ m/s$^2$. What is the tension in the string? Answer in newtons."}
+{"k":"9c6f21cc232c6376d3245f8100e4ad16","id":"ap1-u2-004","role":"hint","from":"en","text":"Write Newton's second law for each mass separately; they share the same acceleration magnitude and tension."}
+{"k":"55c0d5581d7806a67c54c507a7617f64","id":"ap1-u2-004","role":"hint","from":"en","text":"Add the two equations to eliminate $T$ and find $a$."}
+{"k":"105e2859ceeb6a4096a799fe450410e5","id":"ap1-u2-004","role":"hint","from":"en","text":"$a=(m_2-m_1)g/(m_1+m_2)$, then $T=m_1(g+a)$."}
+{"k":"5fad9b2ad87cd0c66f850dc0eb9285d5","id":"ap1-u2-004","role":"solution","from":"en","text":"$a=(5.0-3.0)(9.8)/8.0=2.45$ m/s$^2$. For the lighter mass moving up, $T-m_1g=m_1a$, so $T=3.0(9.8+2.45)=36.75$ N. Check with the heavier mass: $5.0(9.8-2.45)=36.75$ N."}
+{"k":"6f015bae7781c5400b415f26b3423320","id":"ap1-u2-005","role":"q","from":"en","text":"A block slides down a rough incline of angle $\\theta$ at constant speed. Which expression gives the coefficient of kinetic friction $\\mu_k$?"}
+{"k":"511aca7d0aaa58e05c547f364983d594","id":"ap1-u2-005","role":"choice","from":"en","text":"$1/\\tan\\theta$"}
+{"k":"82aff3476aa7ace4d891c79f83370d9d","id":"ap1-u2-005","role":"choice","from":"en","text":"$\\sin\\theta$"}
+{"k":"f0aa32c4a936d245e0433c5b7dd540b2","id":"ap1-u2-005","role":"choice","from":"en","text":"$\\tan\\theta$"}
+{"k":"c2931fb6746ec5dfc21ddafdaf321438","id":"ap1-u2-005","role":"choice","from":"en","text":"$\\cos\\theta$"}
+{"k":"71a2e7dd0836c9003f67f649d7fe2b34","id":"ap1-u2-005","role":"hint","from":"en","text":"Constant speed means zero net force along the incline."}
+{"k":"2abaead108709296c982db35fcb51253","id":"ap1-u2-005","role":"hint","from":"en","text":"Which component of gravity points down the slope, and what balances it?"}
+{"k":"0ad1369ae2457b3e11e027f0b1ebbc14","id":"ap1-u2-005","role":"hint","from":"en","text":"$mg\\sin\\theta=\\mu_k mg\\cos\\theta$."}
+{"k":"886e438e4994f04105ecd582b4b7b198","id":"ap1-u2-005","role":"solution","from":"en","text":"Constant velocity means the net force is zero. Along the incline $mg\\sin\\theta=\\mu_k N$ and perpendicular to it $N=mg\\cos\\theta$. Dividing gives $\\mu_k=\\tan\\theta$."}
+{"k":"2a58a37dbc4e80bb606b0312f49e722d","id":"ap1-u2-006","role":"q","from":"en","text":"A 5.0 kg block is pulled up a $37^\\circ$ incline by a force parallel to the incline. The coefficient of kinetic friction is 0.30 and the block accelerates up the incline at 1.5 m/s$^2$. Use $g=9.8$ m/s$^2$. What is the magnitude of the pulling force? Answer in newtons."}
+{"k":"f417c01c6adde14fb95ad578a8052253","id":"ap1-u2-006","role":"hint","from":"en","text":"Choose axes along and perpendicular to the incline."}
+{"k":"796a06d3993b139aa876ba56390ce021","id":"ap1-u2-006","role":"hint","from":"en","text":"Friction points down the incline because the block moves up."}
+{"k":"269a5dd267e9fb0e7b0f6d185550e12c","id":"ap1-u2-006","role":"hint","from":"en","text":"$F-mg\\sin\\theta-\\mu_k mg\\cos\\theta=ma$."}
+{"k":"dfb205d032655844d17cdb02af88a178","id":"ap1-u2-006","role":"solution","from":"en","text":"Perpendicular: $N=mg\\cos37^\\circ=39.13$ N, so friction is $0.30N=11.74$ N. Gravity along the slope is $mg\\sin37^\\circ=29.49$ N. Along the incline $F=ma+mg\\sin\\theta+f_k=7.5+29.49+11.74=48.7$ N."}
+{"k":"7a53b00ede01722889457dec1a525d32","id":"ap1-u3-001","role":"q","from":"en","text":"A spring is compressed by a distance $x$ and stores elastic potential energy $U$. If the same spring is compressed by $3x$, how much energy does it store?"}
+{"k":"09981729f5386926bcea8626dbab42ca","id":"ap1-u3-001","role":"choice","from":"en","text":"$27U$"}
+{"k":"4c4ac1fde5befd211eb8d884b53be385","id":"ap1-u3-001","role":"choice","from":"en","text":"$9U$"}
+{"k":"b8aa4cbf046397b4fef7ff6e75c7c2a4","id":"ap1-u3-001","role":"choice","from":"en","text":"$6U$"}
+{"k":"8ac4f17b59ad270c8ddf91e40d0e734a","id":"ap1-u3-001","role":"choice","from":"en","text":"$3U$"}
+{"k":"07f6449a60b534e77eb1f80d696cfd2b","id":"ap1-u3-001","role":"hint","from":"en","text":"Recall the formula for elastic potential energy."}
+{"k":"67e0c2e7730d6c477b3cb4956128893d","id":"ap1-u3-001","role":"hint","from":"en","text":"The energy depends on the square of the compression."}
+{"k":"af5299b0f917b41d82e0cd223a6ff07b","id":"ap1-u3-001","role":"hint","from":"en","text":"$U=\\tfrac12 kx^2$."}
+{"k":"b704af94632b7ef01f134e9e222f1920","id":"ap1-u3-001","role":"solution","from":"en","text":"Elastic potential energy is $U=\\tfrac12 kx^2$, so $U\\propto x^2$. Tripling the compression multiplies the energy by $3^2=9$. The stored energy is $9U$."}
+{"k":"f2fb73959826ecef4eb63947c6d0e8c4","id":"ap1-u3-002","role":"q","from":"en","text":"A 1200 kg car speeds up from 10 m/s to 20 m/s. How much net work is done on the car?"}
+{"k":"dc657b3142f201a122ba0633b9e95f21","id":"ap1-u3-002","role":"choice","from":"en","text":"60 kJ"}
+{"k":"54f7dda7230f8dee90367c11f6a702b3","id":"ap1-u3-002","role":"choice","from":"en","text":"180 kJ"}
+{"k":"fb285a891cdb74fbd3d4c0966f624aae","id":"ap1-u3-002","role":"choice","from":"en","text":"240 kJ"}
+{"k":"b9e50029a47c10b3212617f4e34c21c0","id":"ap1-u3-002","role":"choice","from":"en","text":"360 kJ"}
+{"k":"975928260a5e19f007bfcbbc4ab56aeb","id":"ap1-u3-002","role":"hint","from":"en","text":"Use the work-energy theorem."}
+{"k":"5a6324298a322e8d206755c069a7fd1b","id":"ap1-u3-002","role":"hint","from":"en","text":"Net work equals the change in kinetic energy; square each speed before subtracting, not the difference of the speeds."}
+{"k":"03010e97f9f290ca05117a28e88fff10","id":"ap1-u3-002","role":"hint","from":"en","text":"$W=\\tfrac12 m(v_f^2-v_i^2)$."}
+{"k":"4f1a425cb83cbf9986fe7071cf62fd35","id":"ap1-u3-002","role":"solution","from":"en","text":"By the work-energy theorem $W_{net}=\\Delta K=\\tfrac12 m(v_f^2-v_i^2)=\\tfrac12(1200)(400-100)=1.8\\times10^5$ J $=180$ kJ. Note $\\tfrac12m(\\Delta v)^2$ would give 60 kJ, which is wrong because kinetic energy is not linear in speed."}
+{"k":"c17a6235cc44b5890091e23039ff8e02","id":"ap1-u3-003","role":"q","from":"en","text":"A ball is dropped from rest from a height $H$ and falls freely. Compared with its speed just before hitting the ground, what is its speed when it is at height $H/2$?"}
+{"k":"e1d363a6955e0e85d15b067e17d28dc5","id":"ap1-u3-003","role":"choice","from":"en","text":"$1/\\sqrt{2}$ of the final speed"}
+{"k":"3fb6ad9b5a642e1c65eb03ccec89f782","id":"ap1-u3-003","role":"choice","from":"en","text":"$3/4$ of the final speed"}
+{"k":"afbbbc823eab6d4192a3d99e3424b74f","id":"ap1-u3-003","role":"choice","from":"en","text":"$1/4$ of the final speed"}
+{"k":"b2c3be98b67b287e89ccd50dab828799","id":"ap1-u3-003","role":"choice","from":"en","text":"$1/2$ of the final speed"}
+{"k":"f41ba13e1d3baad319edd6491a620d02","id":"ap1-u3-003","role":"hint","from":"en","text":"Use conservation of mechanical energy."}
+{"k":"067cd984bbbe0ebe2f61b64ac34e474b","id":"ap1-u3-003","role":"hint","from":"en","text":"At half the height, half of the initial potential energy has become kinetic energy."}
+{"k":"7b6909cf16043470ed92dda665e1304f","id":"ap1-u3-003","role":"hint","from":"en","text":"$\\tfrac12 mv^2\\propto$ distance fallen."}
+{"k":"2db753606a6dd1cefcfd6660bab5a12f","id":"ap1-u3-003","role":"solution","from":"en","text":"Kinetic energy gained equals $mg\\,(\\text{distance fallen})$. At $H/2$ the ball has fallen $H/2$, so $K=\\tfrac12 mgH$, half of the final $K=mgH$. Since $K\\propto v^2$, the speed is $\\sqrt{1/2}=1/\\sqrt2$ of the final speed."}
+{"k":"556058fbd4e5f377574e738c7181223f","id":"ap1-u3-004","role":"q","from":"en","text":"A 70 kg student climbs a staircase and gains 3.0 m of height in 5.0 s at a steady pace. Use $g=9.8$ m/s$^2$. What average power does the student use against gravity? Answer in watts."}
+{"k":"99e7e6a50578f036a9183f6ba8f0abfe","id":"ap1-u3-004","role":"hint","from":"en","text":"Power is work (or energy change) divided by time."}
+{"k":"a07bee11867d189baae04728cc0580d8","id":"ap1-u3-004","role":"hint","from":"en","text":"The work done against gravity equals the gain in gravitational potential energy."}
+{"k":"603d6fcd62f645e4cfb896c360d11a52","id":"ap1-u3-004","role":"hint","from":"en","text":"$P=mg\\Delta h/\\Delta t$."}
+{"k":"03c2a0c22a8adee0e945fe27986cbedb","id":"ap1-u3-004","role":"solution","from":"en","text":"Work against gravity is $mg\\Delta h=70(9.8)(3.0)=2058$ J. The average power is $P=W/t=2058/5.0=412$ W."}
+{"k":"9b308f30ff1467d357f519a7322ec58b","id":"ap1-u3-005","role":"q","from":"en","text":"A block slides across a rough horizontal floor and stops after a distance $d$ when launched at speed $v$. Assuming the same constant friction force, how far will it slide if launched at speed $2v$?"}
+{"k":"5b99d66e1bc7bc20680151adc9004135","id":"ap1-u3-005","role":"choice","from":"en","text":"$2d$"}
+{"k":"0f138f7b7e1ddc8d3336662c81f9bddb","id":"ap1-u3-005","role":"choice","from":"en","text":"$\\sqrt{2}\\,d$"}
+{"k":"84f3e7e3260e8d3ea65a4c5fd8f72a45","id":"ap1-u3-005","role":"choice","from":"en","text":"$4d$"}
+{"k":"23e06e9a00aa9364de55dcc17b1a4275","id":"ap1-u3-005","role":"choice","from":"en","text":"$8d$"}
+{"k":"1ab9f8d36877152fc13e3e7dca3659ae","id":"ap1-u3-005","role":"hint","from":"en","text":"Friction removes the block's kinetic energy."}
+{"k":"a13e5a2708cf452bb30dc54bdb2cc980","id":"ap1-u3-005","role":"hint","from":"en","text":"Work done by friction is force times distance."}
+{"k":"7368e899bfac9c87a1cadd38178fe9f5","id":"ap1-u3-005","role":"hint","from":"en","text":"$\\tfrac12 mv^2=f\\,d$ so $d\\propto v^2$."}
+{"k":"bcfa248a761f98288e5a9bdb3cc2a589","id":"ap1-u3-005","role":"solution","from":"en","text":"The work done by friction, $f d$, must remove all the kinetic energy: $f d=\\tfrac12 mv^2$. So $d\\propto v^2$. Doubling the speed multiplies the stopping distance by 4, giving $4d$."}
+{"k":"a3a14ade9ddd480cb2336be5ad7304fb","id":"ap1-u3-006","role":"q","from":"en","text":"A 2.0 kg block is released from rest at a height of 1.5 m on a frictionless curved track. At the bottom it crosses a rough horizontal section 2.0 m long (coefficient of kinetic friction 0.40), then moves onto a frictionless horizontal surface where it strikes a horizontal spring of constant 800 N/m, compressing it. Use $g=9.8$ m/s$^2$. What is the maximum compression of the spring? Answer in meters."}
+{"k":"7f1985b9f4f30dd8a0f25df8d09d57c3","id":"ap1-u3-006","role":"hint","from":"en","text":"Use energy: initial gravitational energy minus friction loss equals the final spring energy."}
+{"k":"eeeef1ced9f9d539c8c287f716331f98","id":"ap1-u3-006","role":"hint","from":"en","text":"The block is momentarily at rest at maximum compression, and the spring section is frictionless."}
+{"k":"11756ed0e44b5951d33c6f3524d29983","id":"ap1-u3-006","role":"hint","from":"en","text":"$mgh-\\mu mgL=\\tfrac12 kx^2$."}
+{"k":"9935fb511e146060a69ccd1c4866bbde","id":"ap1-u3-006","role":"solution","from":"en","text":"Initial energy $mgh=2.0(9.8)(1.5)=29.40$ J. Friction removes $\\mu mgL=0.40(2.0)(9.8)(2.0)=15.68$ J. The rest, $13.72$ J, becomes $\\tfrac12 kx^2$, so $x=\\sqrt{2(13.72)/800}=0.185$ m."}
+{"k":"b3e04958faf5de3af95b9c01c9f4c6a9","id":"ap1-u4-001","role":"q","from":"en","text":"A heavy truck and a small car collide head-on. During the collision, which statement about the magnitudes of the average force each vehicle exerts on the other is correct?"}
+{"k":"181c027371c4b044bd73d191735a3f7d","id":"ap1-u4-001","role":"choice","from":"en","text":"It depends on which vehicle was moving faster."}
+{"k":"2c6e48802a7b65a753655c84d2653476","id":"ap1-u4-001","role":"choice","from":"en","text":"The force on the car is larger."}
+{"k":"f02cda0b1eecf68eabade8267408d19e","id":"ap1-u4-001","role":"choice","from":"en","text":"The forces are equal in magnitude."}
+{"k":"00c57220103ce642aa51ca08197b8dd0","id":"ap1-u4-001","role":"choice","from":"en","text":"The force on the truck is larger."}
+{"k":"3a8b4f0e1c40a405ded29ee892accb8c","id":"ap1-u4-001","role":"hint","from":"en","text":"Think about Newton's third law."}
+{"k":"024eed2e363f3b3613bad69652012064","id":"ap1-u4-001","role":"hint","from":"en","text":"Interaction forces form an action-reaction pair."}
+{"k":"b9a0737de96bbe765b0240b73c5f31f3","id":"ap1-u4-001","role":"hint","from":"en","text":"The accelerations differ, but the forces do not."}
+{"k":"f24e6f09b124f897fbe7b7b393115c05","id":"ap1-u4-001","role":"solution","from":"en","text":"By Newton's third law, the two vehicles exert equal and opposite forces on each other at every instant. The car suffers the larger acceleration only because its mass is smaller. Speeds and masses do not change the force magnitudes."}
+{"k":"2ea866a726b8cffd668ee572a8812755","id":"ap1-u4-002","role":"q","from":"en","text":"A 0.15 kg ball hits a wall moving horizontally at 20 m/s and bounces straight back at 15 m/s. The contact lasts 5.0 ms. What is the magnitude of the average force of the wall on the ball?"}
+{"k":"48b13a4c9d52ce4c4f9c1df43d4c009a","id":"ap1-u4-002","role":"choice","from":"en","text":"150 N"}
+{"k":"fb9f43ca0836a9e473dbda8b48dce12a","id":"ap1-u4-002","role":"choice","from":"en","text":"525 N"}
+{"k":"89f43e03e888e379dbe957acf6bbf4c3","id":"ap1-u4-002","role":"choice","from":"en","text":"600 N"}
+{"k":"f58bc493419d3b08ec3568d4f727eef0","id":"ap1-u4-002","role":"choice","from":"en","text":"1050 N"}
+{"k":"69a00bf2d5055eddbdd061c3dbfe5919","id":"ap1-u4-002","role":"hint","from":"en","text":"Impulse equals the change in momentum, and direction matters."}
+{"k":"4d9c5f38df85b886d3198e6f6af2514c","id":"ap1-u4-002","role":"hint","from":"en","text":"The velocity reverses, so the two speeds add in the change of velocity."}
+{"k":"01d4020a955b8ad816089493af8fda52","id":"ap1-u4-002","role":"hint","from":"en","text":"$F\\Delta t=m(v_f-v_i)$ with opposite signs for $v_i$ and $v_f$."}
+{"k":"9998d331f2872e33830665cbd025cbc8","id":"ap1-u4-002","role":"solution","from":"en","text":"Taking the initial direction as positive, $\\Delta p=m(-15-20)=0.15(-35)=-5.25$ kg m/s. The average force magnitude is $|\\Delta p|/\\Delta t=5.25/0.0050=1050$ N. Subtracting the speeds instead of adding them gives 150 N, which is wrong."}
+{"k":"96f8dbc74349f55b8b1d2e087d5de9a3","id":"ap1-u4-003","role":"q","from":"en","text":"A 2.0 kg cart moving at 6.0 m/s collides with a 4.0 kg cart at rest. They stick together. What is their common speed just after the collision?"}
+{"k":"2a8365685db494d68007ad5f620183af","id":"ap1-u4-003","role":"choice","from":"en","text":"1.0 m/s"}
+{"k":"1f054e597d685bad953bb74d3f5cba6f","id":"ap1-u4-003","role":"choice","from":"en","text":"2.0 m/s"}
+{"k":"8e24553c06d6c49d85b362658bcf9b54","id":"ap1-u4-003","role":"choice","from":"en","text":"3.0 m/s"}
+{"k":"8ff5b665309ce71e0afdf7b682e73c77","id":"ap1-u4-003","role":"choice","from":"en","text":"4.0 m/s"}
+{"k":"b87b37e39620ef76d5668171f91751ea","id":"ap1-u4-003","role":"hint","from":"en","text":"Which quantity is conserved when no external horizontal force acts?"}
+{"k":"729e8a30af74d80b2227eb138c7a2c91","id":"ap1-u4-003","role":"hint","from":"en","text":"Total momentum before equals total momentum after."}
+{"k":"5f9a8cc2be7cffff6acb874b30dcde62","id":"ap1-u4-003","role":"hint","from":"en","text":"$m_1v_1=(m_1+m_2)v_f$."}
+{"k":"58039da6d4d40949cc499aca259b0b58","id":"ap1-u4-003","role":"solution","from":"en","text":"Momentum is conserved: $(2.0)(6.0)=(2.0+4.0)v_f$, so $v_f=12/6.0=2.0$ m/s. The average of the two speeds (3.0 m/s) is not the correct approach."}
+{"k":"f5f1812ad2a7a2946077ce8951dc0fcc","id":"ap1-u4-004","role":"q","from":"en","text":"On a frictionless track a 3.0 kg cart moving at 4.0 m/s makes a perfectly elastic head-on collision with a 1.0 kg cart at rest. What is the speed of the 1.0 kg cart just after the collision? Answer in m/s."}
+{"k":"1fba4d288ec0486782c97deb605aa0de","id":"ap1-u4-004","role":"hint","from":"en","text":"Both momentum and kinetic energy are conserved."}
+{"k":"ac1a10b70c1aa7785fb18e69579d3ef7","id":"ap1-u4-004","role":"hint","from":"en","text":"For an elastic collision the relative speed of approach equals the relative speed of separation."}
+{"k":"1662fa016c96176c60136330df863844","id":"ap1-u4-004","role":"hint","from":"en","text":"Solve $m_1v_1=m_1v_{1f}+m_2v_{2f}$ together with $v_{2f}-v_{1f}=v_1$."}
+{"k":"11c57ce856a4840226fa585a75197cdb","id":"ap1-u4-004","role":"solution","from":"en","text":"Momentum: $12=3.0v_{1f}+1.0v_{2f}$. Elastic: $v_{2f}-v_{1f}=4.0$. Substituting $v_{1f}=v_{2f}-4.0$ gives $12=3.0v_{2f}-12+v_{2f}$, so $v_{2f}=24/4=6.0$ m/s. (Then $v_{1f}=2.0$ m/s.)"}
+{"k":"a723b94f59b9cef5d7e9aa12600d399e","id":"ap1-u4-005","role":"q","from":"en","text":"Two blocks of masses $3m$ and $m$ are at rest on a frictionless surface with a compressed light spring between them. When the spring is released, the blocks fly apart. What is the ratio of the kinetic energy of the lighter block to that of the heavier block?"}
+{"k":"6b86b273ff34fce19d6b804eff5a3f57","id":"ap1-u4-005","role":"choice","from":"en","text":"1"}
+{"k":"19581e27de7ced00ff1ce50b2047e7a5","id":"ap1-u4-005","role":"choice","from":"en","text":"9"}
+{"k":"4e07408562bedb8b60ce05c1decfe3ad","id":"ap1-u4-005","role":"choice","from":"en","text":"3"}
+{"k":"0d7f0e336166042f8cc9e4c20ae427ba","id":"ap1-u4-005","role":"choice","from":"en","text":"1/3"}
+{"k":"dbdec658494cd64672490d7235240f17","id":"ap1-u4-005","role":"hint","from":"en","text":"What is the total momentum before and after?"}
+{"k":"4c226cd72d9d186daf7fe3df7fc2e513","id":"ap1-u4-005","role":"hint","from":"en","text":"The two blocks end with momenta of equal magnitude and opposite direction."}
+{"k":"83353ea0901990d85b2dde8099e2d7b3","id":"ap1-u4-005","role":"hint","from":"en","text":"Write $K=p^2/2m$ for each block."}
+{"k":"b10f40aeecc257e4751d318126648c74","id":"ap1-u4-005","role":"solution","from":"en","text":"Total momentum starts at zero, so the blocks have equal momentum magnitudes $p$. Since $K=p^2/(2m)$, the kinetic energy is inversely proportional to mass. The lighter block ($m$) has $K=p^2/2m$, the heavier ($3m$) has $p^2/6m$, so the ratio is 3."}
+{"k":"2d5fd0eb1a8d663de686ac91dc3207e2","id":"ap1-u4-006","role":"q","from":"en","text":"A 10 g bullet is fired horizontally into a 1.99 kg wooden block hanging at rest from light strings and stays embedded. The block with the bullet swings up to a maximum height of 0.20 m above its starting level. Use $g=9.8$ m/s$^2$. What was the bullet's speed before impact? Answer in m/s."}
+{"k":"6a12115666e7d8f226cb23937b95d960","id":"ap1-u4-006","role":"hint","from":"en","text":"Split the problem into two stages: collision, then swing."}
+{"k":"abe879dde26d7338431bca6dabafb06c","id":"ap1-u4-006","role":"hint","from":"en","text":"The collision conserves momentum; the swing conserves mechanical energy."}
+{"k":"50b957c29c77c66b51ade342b564e391","id":"ap1-u4-006","role":"hint","from":"en","text":"Find $V=\\sqrt{2gh}$, then $m v=(m+M)V$."}
+{"k":"7a863605c0112974b64fa8ecf3547bad","id":"ap1-u4-006","role":"solution","from":"en","text":"Swing: $V=\\sqrt{2gh}=\\sqrt{2(9.8)(0.20)}=1.980$ m/s just after impact. Collision: $mv=(m+M)V$ with total mass $2.00$ kg, so $v=(2.00/0.010)1.980=396$ m/s."}
+{"k":"1715c7d470acc3a00bd9759744e9368a","id":"ap1-u5-001","role":"q","from":"en","text":"A 40 N force is applied to the end of a wrench 0.30 m from the bolt. The force makes an angle of $30^\\circ$ with the wrench handle (measured from the line along the handle). What is the magnitude of the torque about the bolt?"}
+{"k":"7f09c18ced512bbd63c3e89d7dca504f","id":"ap1-u5-001","role":"choice","from":"en","text":"6.0 N m"}
+{"k":"1d9d2272cc3dc3544daa8be41a53b373","id":"ap1-u5-001","role":"choice","from":"en","text":"10.4 N m"}
+{"k":"4bbf7f1ed74b171da3e1afde2fd2c009","id":"ap1-u5-001","role":"choice","from":"en","text":"12 N m"}
+{"k":"42fa7c937f6c0f999737d496f8f6b554","id":"ap1-u5-001","role":"choice","from":"en","text":"20 N m"}
+{"k":"288a2a4414faf8b0cc1cc2699dda6495","id":"ap1-u5-001","role":"hint","from":"en","text":"Torque depends on the component of force perpendicular to the lever arm."}
+{"k":"4b749cc57832705f0f077ad686b36b17","id":"ap1-u5-001","role":"hint","from":"en","text":"The angle is measured from the handle, not from the perpendicular."}
+{"k":"ead52dbe9e6a3b578e78a0f8bc656499","id":"ap1-u5-001","role":"hint","from":"en","text":"$\\tau=rF\\sin\\theta$."}
+{"k":"690433e73d3b6b0a604d6326d84887c0","id":"ap1-u5-001","role":"solution","from":"en","text":"The torque is $\\tau=rF\\sin\\theta=(0.30)(40)\\sin30^\\circ=12\\times0.50=6.0$ N m. Using $\\cos30^\\circ$ gives 10.4 N m, which would apply only if the angle were measured from the perpendicular."}
+{"k":"b9ec32aa34a888f7330db48a9fbba090","id":"ap1-u5-002","role":"q","from":"en","text":"A uniform seesaw is balanced on a pivot at its center. A 40 kg child sits 1.5 m from the pivot. Where must a 30 kg child sit on the other side to balance it?"}
+{"k":"2917c76ab9666fe5da721642b89d4d31","id":"ap1-u5-002","role":"choice","from":"en","text":"1.1 m from the pivot"}
+{"k":"ea37d4e00193b86aad6aad44a77dfad0","id":"ap1-u5-002","role":"choice","from":"en","text":"1.5 m from the pivot"}
+{"k":"9854a73420979f2d45451a4b2a2713ce","id":"ap1-u5-002","role":"choice","from":"en","text":"2.0 m from the pivot"}
+{"k":"36e4edd655537219d55b18a27a35db6a","id":"ap1-u5-002","role":"choice","from":"en","text":"2.7 m from the pivot"}
+{"k":"0148af1363bcef3390892d2c437dc50b","id":"ap1-u5-002","role":"hint","from":"en","text":"Balance means the net torque about the pivot is zero."}
+{"k":"92b1a16a6bcb9244f65d8ce4aaa4bcd2","id":"ap1-u5-002","role":"hint","from":"en","text":"Each child's torque is weight times distance."}
+{"k":"01bbe28274f5e3720ca573a655ecd90e","id":"ap1-u5-002","role":"hint","from":"en","text":"$m_1 d_1=m_2 d_2$."}
+{"k":"7b854fd243663eb931c07f1cce0d64c0","id":"ap1-u5-002","role":"solution","from":"en","text":"For rotational equilibrium the torques about the pivot cancel: $m_1 g d_1=m_2 g d_2$. So $d_2=m_1d_1/m_2=(40)(1.5)/30=2.0$ m. The lighter child must sit farther from the pivot."}
+{"k":"b4e0b78b4f9559314b3f8eb47bc5a04e","id":"ap1-u5-003","role":"q","from":"en","text":"A solid disc and a thin hoop have the same mass and the same radius. Each is free to rotate about its central axis and the same constant net torque is applied to each, starting from rest. Which statement is correct?"}
+{"k":"ca5cedeed7c6b529c931d4814345f208","id":"ap1-u5-003","role":"choice","from":"en","text":"The hoop has the larger angular acceleration because more of its mass is far from the axis."}
+{"k":"cb0255fda2bbfb9b57d9226c2a74d8e6","id":"ap1-u5-003","role":"choice","from":"en","text":"Both have the same angular acceleration because they have the same mass and radius."}
+{"k":"3b8534803306e6c8538daf8913c36b11","id":"ap1-u5-003","role":"choice","from":"en","text":"The disc has the larger angular acceleration because its mass is larger."}
+{"k":"f4d654e9f306cfffc1d7b06aba0e4c68","id":"ap1-u5-003","role":"choice","from":"en","text":"The disc has the larger angular acceleration because its rotational inertia is smaller."}
+{"k":"712c16505bd8444cef34ad4d3770f981","id":"ap1-u5-003","role":"hint","from":"en","text":"Use the rotational form of Newton's second law."}
+{"k":"919fb1297e3ee467c16f200f9811d0eb","id":"ap1-u5-003","role":"hint","from":"en","text":"Compare $I=\\tfrac12MR^2$ and $I=MR^2$."}
+{"k":"d5fd7c6c313cba896492375fffd28ecd","id":"ap1-u5-003","role":"hint","from":"en","text":"$\\alpha=\\tau_{net}/I$."}
+{"k":"2175203b34c95f22ea2410bdef251455","id":"ap1-u5-003","role":"solution","from":"en","text":"Rotational dynamics gives $\\alpha=\\tau_{net}/I$. The disc has $I=\\tfrac12MR^2$ and the hoop has $I=MR^2$, so for the same torque the disc has twice the angular acceleration. Mass farther from the axis increases rotational inertia and makes spinning harder."}
+{"k":"b418e7a4de0094b9ea187728d5d1f748","id":"ap1-u5-004","role":"q","from":"en","text":"A uniform horizontal beam of mass 8.0 kg and length 2.0 m is hinged to a wall at one end. A 15 kg load hangs from the far end. The beam is held horizontal by a cable attached to the far end, making $30^\\circ$ with the beam, running up to the wall. Use $g=9.8$ m/s$^2$. What is the tension in the cable? Answer in newtons."}
+{"k":"df557658381dd81c319acbb2958e3ae2","id":"ap1-u5-004","role":"hint","from":"en","text":"Take torques about the hinge so the unknown hinge force drops out."}
+{"k":"9b46c82ca0a47d9887a5ae32ad08a96d","id":"ap1-u5-004","role":"hint","from":"en","text":"The beam's weight acts at its center; the load acts at the far end."}
+{"k":"f3c96d8db50b2fb0cad551322f3fa8fc","id":"ap1-u5-004","role":"hint","from":"en","text":"$T\\sin30^\\circ\\,L=mg\\,L/2+Mg\\,L$."}
+{"k":"c92c9b6e7fbffc8ba190e81523da1c55","id":"ap1-u5-004","role":"solution","from":"en","text":"About the hinge, the cable's perpendicular component $T\\sin30^\\circ$ acts at distance $L$. Setting torques equal: $T\\sin30^\\circ L=(8.0)(9.8)(L/2)+(15)(9.8)L$. The $L$ cancels: $0.50T=(4.0+15)(9.8)=186.2$, so $T=372$ N."}
+{"k":"7d9cce7cfb130084b1c41e307401c332","id":"ap1-u5-005","role":"q","from":"en","text":"A wheel is spinning up under a net torque $\\tau_0$ with angular acceleration $\\alpha_0$. The net torque is doubled while a ring of material is added that triples the wheel's rotational inertia. What is the new angular acceleration?"}
+{"k":"3382f0fcaed8c6580e653f3e64244020","id":"ap1-u5-005","role":"choice","from":"en","text":"$\\tfrac{2}{3}\\alpha_0$"}
+{"k":"b31379f66ac8bf409421bea2388a4e8f","id":"ap1-u5-005","role":"choice","from":"en","text":"$\\tfrac{3}{2}\\alpha_0$"}
+{"k":"58183c384f23d0c572c2e7348d8f24e4","id":"ap1-u5-005","role":"choice","from":"en","text":"$\\tfrac{1}{6}\\alpha_0$"}
+{"k":"5dc4ad2edd3d0d82d89d76cc59d74557","id":"ap1-u5-005","role":"choice","from":"en","text":"$6\\alpha_0$"}
+{"k":"e1d6897a7b1d575d2583da3a1925af84","id":"ap1-u5-005","role":"hint","from":"en","text":"Use $\\alpha=\\tau/I$."}
+{"k":"ce0eb1a38ad89431d1a73458816d907f","id":"ap1-u5-005","role":"hint","from":"en","text":"Torque is in the numerator and rotational inertia in the denominator."}
+{"k":"a6aae67d5d52587fade4b3d57e831d5f","id":"ap1-u5-005","role":"hint","from":"en","text":"New $\\alpha=(2\\tau_0)/(3I_0)$."}
+{"k":"ecc21f1334a65f8c73b60420f3cf3fab","id":"ap1-u5-005","role":"solution","from":"en","text":"Since $\\alpha=\\tau_{net}/I$, the new value is $(2\\tau_0)/(3I_0)=\\tfrac23\\alpha_0$. Torque raises $\\alpha$ and rotational inertia lowers it."}
+{"k":"84a5239ca1141bb67d0b3ee53d7828ca","id":"ap1-u5-006","role":"q","from":"en","text":"A 4.0 kg mass hangs from a light string wrapped around the rim of a solid disc pulley of mass 2.0 kg and radius 0.10 m. The pulley turns on a frictionless axle through its center, and the string does not slip. The mass is released from rest. Use $g=9.8$ m/s$^2$. What is the downward acceleration of the mass? Answer in m/s$^2$."}
+{"k":"53c2a134b6c800483c4393530789d965","id":"ap1-u5-006","role":"hint","from":"en","text":"Write Newton's second law for the hanging mass and the rotational form for the pulley."}
+{"k":"d2d15831294a4dc1d07c3f6045495475","id":"ap1-u5-006","role":"hint","from":"en","text":"The string tension provides the torque, and $a=\\alpha R$."}
+{"k":"2ba004a1c76aaf1c346ea4ddfafad5e2","id":"ap1-u5-006","role":"hint","from":"en","text":"$mg-T=ma$ and $TR=\\tfrac12MR^2(a/R)$."}
+{"k":"ed5706928c65c2c4855f0d76507eaded","id":"ap1-u5-006","role":"solution","from":"en","text":"Mass: $mg-T=ma$. Pulley: $TR=I\\alpha=\\tfrac12MR^2(a/R)$, so $T=\\tfrac12Ma$. Adding: $mg=(m+M/2)a$, so $a=4.0(9.8)/(4.0+1.0)=7.84$ m/s$^2$."}
+{"k":"269152bfe2693d3138176569d5c327d7","id":"ap1-u6-001","role":"q","from":"en","text":"A spinning ice skater pulls her arms in close to her body. Friction and air resistance are negligible. What happens to her angular speed, and why?"}
+{"k":"b8113c1832064577ba97dcd9b58fadf7","id":"ap1-u6-001","role":"choice","from":"en","text":"It decreases, because her angular momentum decreases."}
+{"k":"0a67a85fae146c0e1ab2a4643cc4f1d1","id":"ap1-u6-001","role":"choice","from":"en","text":"It increases, because angular momentum is conserved and her rotational inertia decreases."}
+{"k":"33ca892715eac09023c68ad86fdaca37","id":"ap1-u6-001","role":"choice","from":"en","text":"It increases, because her angular momentum increases."}
+{"k":"39c8b0290c0c0f4bbe5c9c9df0bf7a30","id":"ap1-u6-001","role":"choice","from":"en","text":"It stays the same, because no net torque acts on her."}
+{"k":"41874367c09801ece31c51307a38dfc6","id":"ap1-u6-001","role":"hint","from":"en","text":"Is there an external torque on the skater?"}
+{"k":"ed6879f34859a45d6683b842ff44d399","id":"ap1-u6-001","role":"hint","from":"en","text":"If the net external torque is zero, which quantity stays constant?"}
+{"k":"7f25b8ce108c247e1509e471edb711fc","id":"ap1-u6-001","role":"hint","from":"en","text":"$L=I\\omega$ stays constant while $I$ changes."}
+{"k":"aa8666f67e13211f3ecdfeb0fa580ab3","id":"ap1-u6-001","role":"solution","from":"en","text":"With negligible external torque, angular momentum $L=I\\omega$ is conserved. Pulling the arms in reduces $I$, so $\\omega$ must increase. The absence of torque keeps $L$ constant, not $\\omega$."}
+{"k":"42e97463c8ba08455f781d2238f9eb25","id":"ap1-u6-002","role":"q","from":"en","text":"A solid disc of mass 2.0 kg and radius 0.30 m spins about its central axis at 10 rad/s. What is its rotational kinetic energy? Answer in joules."}
+{"k":"3ca4111889610ab7ab4ca1d44e5e5f8f","id":"ap1-u6-002","role":"hint","from":"en","text":"Rotational kinetic energy depends on rotational inertia and angular speed."}
+{"k":"801a1efba07221864e5690c3406e71b5","id":"ap1-u6-002","role":"hint","from":"en","text":"Look up the rotational inertia of a solid disc about its axis."}
+{"k":"6a7c4cc98e1f7e6661fbafbbd11731cc","id":"ap1-u6-002","role":"hint","from":"en","text":"$K=\\tfrac12I\\omega^2$ with $I=\\tfrac12MR^2$."}
+{"k":"3bb7a19cc0e16ea697235ac996c6c3c5","id":"ap1-u6-002","role":"solution","from":"en","text":"$I=\\tfrac12MR^2=\\tfrac12(2.0)(0.30)^2=0.090$ kg m$^2$. Then $K=\\tfrac12I\\omega^2=\\tfrac12(0.090)(10)^2=4.5$ J."}
+{"k":"ec7e38c288dae35c7dc3cea8933c722f","id":"ap1-u6-003","role":"q","from":"en","text":"A solid disc and a thin hoop of equal mass and radius are released from rest at the top of the same incline and roll without slipping. Which statement is correct about their speeds at the bottom?"}
+{"k":"d11af316bdce251849704f8213e1ccca","id":"ap1-u6-003","role":"choice","from":"en","text":"The disc is faster, because less of its energy goes into rotation."}
+{"k":"e0406650941a42ef389fb524e17c47fb","id":"ap1-u6-003","role":"choice","from":"en","text":"The hoop is faster, because it has more rotational inertia."}
+{"k":"d8f23f32dab6f2148acab8348ea3378b","id":"ap1-u6-003","role":"choice","from":"en","text":"They arrive with the same speed, because they lose the same gravitational potential energy."}
+{"k":"7d4f82d353ee06d9dbcaaaf1ed535b40","id":"ap1-u6-003","role":"choice","from":"en","text":"The hoop is faster, because it has more kinetic energy at the bottom."}
+{"k":"6ff0b9717679f615514f93ec1d6e7c94","id":"ap1-u6-003","role":"hint","from":"en","text":"Both lose the same gravitational potential energy."}
+{"k":"5c6aee7e0bb1a8dd9cf66e23b396c8d8","id":"ap1-u6-003","role":"hint","from":"en","text":"That energy is shared between translation and rotation."}
+{"k":"45f9060fb94cf16b809d3ce5ac331e2d","id":"ap1-u6-003","role":"hint","from":"en","text":"The hoop needs a larger share for rotation because its rotational inertia is larger."}
+{"k":"53059d052c68dc17c76b78a05daf5317","id":"ap1-u6-003","role":"solution","from":"en","text":"Both objects convert the same $mgh$ into kinetic energy, so their total kinetic energies are equal. Rolling splits this into $\\tfrac12mv^2+\\tfrac12I\\omega^2$. The hoop ($I=MR^2$) puts a larger share into rotation than the disc ($I=\\tfrac12MR^2$), leaving less for translation, so the disc moves faster."}
+{"k":"4424bdc416d5620260dd41a4e3eb993e","id":"ap1-u6-004","role":"q","from":"en","text":"A solid cylinder rolls without slipping from rest down an incline, dropping a vertical height of 0.80 m. Use $g=9.8$ m/s$^2$. What is the speed of its center of mass at the bottom? Answer in m/s."}
+{"k":"291603fa9ada7cd2576d71aff908987a","id":"ap1-u6-004","role":"hint","from":"en","text":"Use conservation of energy with both translational and rotational kinetic energy."}
+{"k":"0467d36f3a4da674bb3fe572914dbada","id":"ap1-u6-004","role":"hint","from":"en","text":"Rolling without slipping links $\\omega$ and $v$: $\\omega=v/R$."}
+{"k":"82118dba45e45527f2a4fcda505b4a5c","id":"ap1-u6-004","role":"hint","from":"en","text":"$mgh=\\tfrac12mv^2+\\tfrac12(\\tfrac12mR^2)(v/R)^2=\\tfrac34mv^2$."}
+{"k":"911ca9cd64c85fc2cccc4a1e00f8b637","id":"ap1-u6-004","role":"solution","from":"en","text":"Energy: $mgh=\\tfrac12mv^2+\\tfrac12I\\omega^2$ with $I=\\tfrac12mR^2$ and $\\omega=v/R$, so $mgh=\\tfrac34mv^2$. Then $v=\\sqrt{4gh/3}=\\sqrt{4(9.8)(0.80)/3}=3.23$ m/s."}
+{"k":"0ea2dca730bde366c055fcfa21c1bfde","id":"ap1-u6-005","role":"q","from":"en","text":"A disc spins freely about its axis with angular speed $\\omega_0$. A second, identical disc, initially at rest, is dropped onto the first so that they share the same axis, and they end up rotating together. What happens to the total rotational kinetic energy?"}
+{"k":"f2290177a163fa0ff641e850a3a580af","id":"ap1-u6-005","role":"choice","from":"en","text":"It is reduced to one quarter of its original value."}
+{"k":"404e26e0496168987ac288795334766b","id":"ap1-u6-005","role":"choice","from":"en","text":"It doubles."}
+{"k":"86c0d3945a634bc6627d17ce43a816b9","id":"ap1-u6-005","role":"choice","from":"en","text":"It is unchanged."}
+{"k":"d76444565cf31050a2d7326ac915104c","id":"ap1-u6-005","role":"choice","from":"en","text":"It is reduced to half its original value."}
+{"k":"4da772c9c657139bf0fd174f92144a6e","id":"ap1-u6-005","role":"hint","from":"en","text":"First find the final angular speed from conservation of angular momentum."}
+{"k":"5ebf446fda440d5d334a36c465eb4a30","id":"ap1-u6-005","role":"hint","from":"en","text":"Then compare $\\tfrac12I\\omega^2$ before and after."}
+{"k":"6a356c3c9cdbc4f8b3c7453103a98631","id":"ap1-u6-005","role":"hint","from":"en","text":"Final $I$ is $2I$ and final $\\omega=\\omega_0/2$."}
+{"k":"65c102cab4f230882d948e85b2c60fb7","id":"ap1-u6-005","role":"solution","from":"en","text":"Angular momentum is conserved: $I\\omega_0=2I\\omega_f$, so $\\omega_f=\\omega_0/2$. The initial energy is $\\tfrac12I\\omega_0^2$. The final energy is $\\tfrac12(2I)(\\omega_0/2)^2=\\tfrac14I\\omega_0^2$, which is half the original. The rest is dissipated by friction between the discs."}
+{"k":"1d9034698db483eb16b85edfdfc51616","id":"ap1-u6-006","role":"q","from":"en","text":"A uniform rod of mass 1.2 kg and length 0.80 m is pivoted at one end and released from rest in a horizontal position. Its rotational inertia about the pivot is $\\tfrac13ML^2$. Use $g=9.8$ m/s$^2$. What is the rod's angular speed when it passes through the vertical position? Answer in rad/s."}
+{"k":"f940ccf5159664919183dcc3d4c5c8c7","id":"ap1-u6-006","role":"hint","from":"en","text":"Use energy conservation: the rod's center of mass falls through a known height."}
+{"k":"2d01fd89a433b44ddd1ea61f6323e3fb","id":"ap1-u6-006","role":"hint","from":"en","text":"The center of mass is at the middle of the rod, so it drops $L/2$."}
+{"k":"4e1191159efca74bd7fd64492bb6006f","id":"ap1-u6-006","role":"hint","from":"en","text":"$Mg\\,L/2=\\tfrac12\\left(\\tfrac13ML^2\\right)\\omega^2$."}
+{"k":"faacb26fcf6525f3dcff28884779d028","id":"ap1-u6-006","role":"solution","from":"en","text":"The center of mass falls $L/2$, so $MgL/2=\\tfrac12(\\tfrac13ML^2)\\omega^2$. The mass cancels, giving $\\omega^2=3g/L=3(9.8)/0.80=36.75$. So $\\omega=6.06$ rad/s."}
+{"k":"f517a13ea3973e783c6f1c4bae35bdc7","id":"ap1-u7-001","role":"q","from":"en","text":"A block oscillates on a spring with period $T$. If the block is replaced by one with four times the mass, what is the new period?"}
+{"k":"c1d1eb6324fb941d95e011752944e614","id":"ap1-u7-001","role":"choice","from":"en","text":"$4T$"}
+{"k":"cd15d3a571b67c26cfa4d135c0beb323","id":"ap1-u7-001","role":"choice","from":"en","text":"$T$"}
+{"k":"dcdee34e9de981901d27f722bfec7e87","id":"ap1-u7-001","role":"choice","from":"en","text":"$T/2$"}
+{"k":"9e7ed619f09413d17f6d84011aa21fb2","id":"ap1-u7-001","role":"choice","from":"en","text":"$2T$"}
+{"k":"5a4ea037fafd8f6666b71a0e8cf49409","id":"ap1-u7-001","role":"hint","from":"en","text":"Recall the period formula for a mass-spring system."}
+{"k":"4ec522f20e84de59aec108e65aa666c2","id":"ap1-u7-001","role":"hint","from":"en","text":"Period depends on the square root of the mass."}
+{"k":"ee0098cadd18fd9146f60ed1db4a1947","id":"ap1-u7-001","role":"hint","from":"en","text":"$T=2\\pi\\sqrt{m/k}$."}
+{"k":"a9ddd6e641e8070a00b077acb81d9ef8","id":"ap1-u7-001","role":"solution","from":"en","text":"For a mass-spring system $T=2\\pi\\sqrt{m/k}$. Four times the mass multiplies the period by $\\sqrt4=2$. The new period is $2T$."}
+{"k":"ba2f55210df1b6a3c8a922063094752d","id":"ap1-u7-002","role":"q","from":"en","text":"A 0.50 kg block attached to a spring of constant 200 N/m oscillates horizontally on a frictionless surface. What is the period of the oscillation?"}
+{"k":"2cc259c6bc737d80957b28f0206b8d94","id":"ap1-u7-002","role":"choice","from":"en","text":"0.050 s"}
+{"k":"a186408a89898ace213b30284072424f","id":"ap1-u7-002","role":"choice","from":"en","text":"0.314 s"}
+{"k":"d1769e9898715feff19e1106440f4dbc","id":"ap1-u7-002","role":"choice","from":"en","text":"3.18 s"}
+{"k":"ee54889e34cff067a82d29c251b94253","id":"ap1-u7-002","role":"choice","from":"en","text":"20 s"}
+{"k":"4275d18d169e7d31b36ebe02321d7aea","id":"ap1-u7-002","role":"hint","from":"en","text":"The period depends on both the mass and the spring constant."}
+{"k":"1e48935f3d24cd584df5630b53b1aaed","id":"ap1-u7-002","role":"hint","from":"en","text":"Be careful to distinguish period, frequency and angular frequency."}
+{"k":"3bb2fb6cf60c53cf261760d09e164633","id":"ap1-u7-002","role":"solution","from":"en","text":"$T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.50/200}=2\\pi(0.0500)=0.314$ s. The value 3.18 is the frequency in Hz and 20 is the angular frequency in rad/s."}
+{"k":"8ce2e95f9e0cdb82fdfde3c426a973cd","id":"ap1-u7-003","role":"q","from":"en","text":"A block oscillates horizontally on an ideal spring. At the instant the block is at its maximum displacement from equilibrium, which statement is correct?"}
+{"k":"620833116b465adca5beed3dae11307d","id":"ap1-u7-003","role":"choice","from":"en","text":"The block's speed is at its maximum and its acceleration is zero."}
+{"k":"4e7ddb73f9a6ec14841377a73a829568","id":"ap1-u7-003","role":"choice","from":"en","text":"The block's kinetic energy and spring potential energy are both zero."}
+{"k":"c4d80b10ed20674e3f752ad824072f34","id":"ap1-u7-003","role":"choice","from":"en","text":"The block's kinetic energy is at its maximum and the spring energy is zero."}
+{"k":"5c27205bcac0bfd395f5cfcd508e3d33","id":"ap1-u7-003","role":"choice","from":"en","text":"The block's speed is zero and the magnitude of its acceleration is at its maximum."}
+{"k":"c7a7a1aecefdf998f52620460b0ede4f","id":"ap1-u7-003","role":"hint","from":"en","text":"At the turning point the block momentarily stops."}
+{"k":"ff8474596661ad80da7c242361cabb83","id":"ap1-u7-003","role":"hint","from":"en","text":"The restoring force is proportional to displacement."}
+{"k":"43178787de81f0b3fb5eeb92bb13f901","id":"ap1-u7-003","role":"hint","from":"en","text":"Total energy there is all spring potential energy, and $a=-kx/m$ is largest."}
+{"k":"e25db1e334653a50a37f928bf6d95024","id":"ap1-u7-003","role":"solution","from":"en","text":"At maximum displacement (the turning point) the block is momentarily at rest, so its kinetic energy is zero and all the energy is stored in the spring. The restoring force $F=-kx$ is largest there, so the acceleration magnitude is also largest. The two energies cannot both be zero because the total is conserved."}
+{"k":"0fe7b5bd238c72c1e086a6dd27b9a90e","id":"ap1-u7-004","role":"q","from":"en","text":"A 0.40 kg mass hangs at rest from a vertical spring and stretches it by 0.049 m from its relaxed length. It is then pulled down slightly and released to oscillate vertically. Use $g=9.8$ m/s$^2$. What is the period of oscillation? Answer in seconds."}
+{"k":"1620ef796ddf16042585c42916e641c9","id":"ap1-u7-004","role":"hint","from":"en","text":"Use the equilibrium stretch to find the spring constant."}
+{"k":"ad060880e0d724170d9c2c26b601517b","id":"ap1-u7-004","role":"hint","from":"en","text":"At equilibrium the spring force equals the weight."}
+{"k":"3e329a4b600656674c62e1cda76bf575","id":"ap1-u7-004","role":"hint","from":"en","text":"$k=mg/x$, then $T=2\\pi\\sqrt{m/k}$."}
+{"k":"d4c60f51a4d6f0713727bb79349ca6fb","id":"ap1-u7-004","role":"solution","from":"en","text":"At equilibrium $kx=mg$, so $k=0.40(9.8)/0.049=80$ N/m. Then $T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.40/80}=0.444$ s. (Equivalently $T=2\\pi\\sqrt{x/g}$.)"}
+{"k":"1425be3b49d5069d13a3aed37f208f93","id":"ap1-u7-005","role":"q","from":"en","text":"An ideal mass-spring system oscillates with amplitude $A$. The system is restarted with the amplitude doubled to $2A$ (same mass and spring). Which pair correctly describes the new period and total mechanical energy compared with the originals?"}
+{"k":"81e3e5426f7301e9e1f830bb26de4b80","id":"ap1-u7-005","role":"choice","from":"en","text":"The period is unchanged and the total energy doubles."}
+{"k":"b5ee9c4233f3a470460c7726fb8bef98","id":"ap1-u7-005","role":"choice","from":"en","text":"The period doubles and the total energy doubles."}
+{"k":"e33da7c8e735a616f144b6d1838686e1","id":"ap1-u7-005","role":"choice","from":"en","text":"The period doubles and the total energy is four times larger."}
+{"k":"861c742b0862962870205a0380f6bdad","id":"ap1-u7-005","role":"choice","from":"en","text":"The period is unchanged and the total energy is four times larger."}
+{"k":"66076a6f541fa318a39ee80ca3ff5f81","id":"ap1-u7-005","role":"hint","from":"en","text":"Does the period depend on amplitude for a mass-spring system?"}
+{"k":"dc5798ba5fb8001c16410f1a557201f5","id":"ap1-u7-005","role":"hint","from":"en","text":"Total energy equals the spring energy at maximum displacement."}
+{"k":"e496eb99c8839b250989622103b664bd","id":"ap1-u7-005","role":"hint","from":"en","text":"$E=\\tfrac12kA^2$ and $T=2\\pi\\sqrt{m/k}$."}
+{"k":"c7777f24b0f7c461aa26762a25ce6716","id":"ap1-u7-005","role":"solution","from":"en","text":"The period $T=2\\pi\\sqrt{m/k}$ does not depend on amplitude. The total energy is $E=\\tfrac12kA^2$, so doubling $A$ multiplies $E$ by 4."}
+{"k":"accc05701d9b23a88e81f82445789d81","id":"ap1-u7-006","role":"q","from":"en","text":"A 0.25 kg block on a spring of constant 100 N/m oscillates on a frictionless surface with amplitude 0.080 m. What is the block's speed when it is 0.040 m from the equilibrium position? Answer in m/s."}
+{"k":"100d331eef599391e848b9ca66393880","id":"ap1-u7-006","role":"hint","from":"en","text":"Use conservation of mechanical energy between the turning point and the given position."}
+{"k":"d10202ce7df13b2a044a93c8757ea30a","id":"ap1-u7-006","role":"hint","from":"en","text":"Total energy is $\\tfrac12kA^2$; part is spring energy and part is kinetic."}
+{"k":"1edb19fd7c789370b1a48e6b4e7c5a83","id":"ap1-u7-006","role":"hint","from":"en","text":"$\\tfrac12kA^2=\\tfrac12kx^2+\\tfrac12mv^2$."}
+{"k":"7a5cd45f803d2eac0996c245de0df189","id":"ap1-u7-006","role":"solution","from":"en","text":"Energy conservation: $\\tfrac12kA^2=\\tfrac12kx^2+\\tfrac12mv^2$, so $v=\\sqrt{k(A^2-x^2)/m}=\\sqrt{100(0.0064-0.0016)/0.25}=\\sqrt{1.92}=1.386$ m/s."}
+{"k":"3aed394241ab4896981043bf886b61e1","id":"ap1-u8-001","role":"q","from":"en","text":"A diver descends from 5 m to 10 m below the surface of a lake. Which statement about the pressure is correct?"}
+{"k":"c3cf972d0b4f0552e98f1926974aed38","id":"ap1-u8-001","role":"choice","from":"en","text":"The gauge pressure doubles, but the absolute pressure less than doubles."}
+{"k":"e580f76d487dc85a70c775e20140a011","id":"ap1-u8-001","role":"choice","from":"en","text":"Both the gauge pressure and the absolute pressure double."}
+{"k":"ed876a7a0af5d1f06fe980e70348fa9c","id":"ap1-u8-001","role":"choice","from":"en","text":"The gauge pressure is unchanged and the absolute pressure doubles."}
+{"k":"e7af044b170abc21418923bef956e22d","id":"ap1-u8-001","role":"choice","from":"en","text":"The gauge pressure doubles and the absolute pressure is unchanged."}
+{"k":"738ef95d7ca53f3de5a5a0e8fb859dda","id":"ap1-u8-001","role":"hint","from":"en","text":"Gauge pressure is the part due to the water alone."}
+{"k":"309a89e6c6c52e66669545c512a88e93","id":"ap1-u8-001","role":"hint","from":"en","text":"Absolute pressure includes the atmosphere above the surface."}
+{"k":"5f8e5818942f6c07ec15635c22bc390a","id":"ap1-u8-001","role":"hint","from":"en","text":"$P=P_{atm}+\\rho gh$."}
+{"k":"934958e76106294465e1b300bdd9bd0b","id":"ap1-u8-001","role":"solution","from":"en","text":"The gauge pressure is $\\rho gh$, which is proportional to depth and so doubles. The absolute pressure is $P_{atm}+\\rho gh$; the constant atmospheric term does not double, so the total increases by less than a factor of 2."}
+{"k":"6a4cdd5612c5f923ce43d232f8c73a47","id":"ap1-u8-002","role":"q","from":"en","text":"In a hydraulic lift the small piston has an area of 0.010 m$^2$ and the large piston an area of 0.50 m$^2$. A force of 200 N is applied to the small piston. What maximum load force can the large piston support? Answer in newtons."}
+{"k":"b6119586e4a10c0372e88e2f46f7f395","id":"ap1-u8-002","role":"hint","from":"en","text":"Pressure applied to an enclosed fluid is transmitted equally."}
+{"k":"491d2d1188050473567ad7cfea27fdf7","id":"ap1-u8-002","role":"hint","from":"en","text":"Set the pressure under each piston equal."}
+{"k":"2b7865cda4a283bee2be420a70988d4b","id":"ap1-u8-002","role":"hint","from":"en","text":"$F_1/A_1=F_2/A_2$."}
+{"k":"29c90236e58aa077cc1a69d428b9db90","id":"ap1-u8-002","role":"solution","from":"en","text":"Pascal's principle gives $F_1/A_1=F_2/A_2$, so $F_2=F_1(A_2/A_1)=200(0.50/0.010)=10000$ N, i.e. $1.0\\times10^4$ N."}
+{"k":"bb8c64bd30cede2706781ab23448c1c4","id":"ap1-u8-003","role":"q","from":"en","text":"A uniform block of density 800 kg/m$^3$ floats in fresh water (density 1000 kg/m$^3$). What fraction of the block's volume is below the water surface?"}
+{"k":"0e1a3f9422355b9afe6d53b976c5dc9c","id":"ap1-u8-003","role":"choice","from":"en","text":"0.20"}
+{"k":"04bd088be6c6f4228903a04eab7817db","id":"ap1-u8-003","role":"choice","from":"en","text":"0.64"}
+{"k":"1d464f4ecc27b72a9ec9055c27fd9fb9","id":"ap1-u8-003","role":"choice","from":"en","text":"0.80"}
+{"k":"004a9e0878ff83e6b91f50d50dad439d","id":"ap1-u8-003","role":"choice","from":"en","text":"1.25"}
+{"k":"615bfdb6ced93c3edbe29c4f0355292a","id":"ap1-u8-003","role":"hint","from":"en","text":"A floating object has buoyant force equal to its weight."}
+{"k":"e3cf44977c426b2c06cfec5ca81461f0","id":"ap1-u8-003","role":"hint","from":"en","text":"Compare the weight of the block with the weight of the displaced water."}
+{"k":"3ecdb5328f5a2c77e7f916bafbbf7333","id":"ap1-u8-003","role":"hint","from":"en","text":"$\\rho_{block}V g=\\rho_{water}V_{sub}g$."}
+{"k":"f0a4fc54a1ae8102f007f07713104a4e","id":"ap1-u8-003","role":"solution","from":"en","text":"Floating requires $F_B=W$: $\\rho_{water}V_{sub}g=\\rho_{block}Vg$. So $V_{sub}/V=\\rho_{block}/\\rho_{water}=800/1000=0.80$. A value above 1 would be impossible for a floating object."}
+{"k":"d0932217781d62fa7850668995399916","id":"ap1-u8-004","role":"q","from":"en","text":"Water flows through a horizontal pipe at 1.5 m/s where the pipe radius is 0.020 m. The pipe then narrows to a radius of 0.010 m. What is the speed of the water in the narrow section? Answer in m/s."}
+{"k":"4e51745cfd631db95bd614e830ceb612","id":"ap1-u8-004","role":"hint","from":"en","text":"Use the continuity equation for an incompressible fluid."}
+{"k":"ecfa152f33c3bfd58ffd81b7b19c5c63","id":"ap1-u8-004","role":"hint","from":"en","text":"The cross-section area depends on the square of the radius."}
+{"k":"b1b20bb4e2c0942694b5106be0b679b6","id":"ap1-u8-004","role":"hint","from":"en","text":"$A_1v_1=A_2v_2$ with $A=\\pi r^2$."}
+{"k":"683bd1abe7da92569e7f6364240210fc","id":"ap1-u8-004","role":"solution","from":"en","text":"Continuity: $A_1v_1=A_2v_2$ with $A=\\pi r^2$. So $v_2=v_1(r_1/r_2)^2=1.5(2)^2=6.0$ m/s. Halving the radius quarters the area and quadruples the speed."}
+{"k":"743dc753b1db7fc76e306e012a132183","id":"ap1-u8-005","role":"q","from":"en","text":"Water flows steadily through a horizontal pipe that narrows from a wide section to a narrow section. How does the pressure in the narrow section compare with that in the wide section, and why?"}
+{"k":"3bf6860b0e2efbdba6ab8a49773c3d47","id":"ap1-u8-005","role":"choice","from":"en","text":"It is higher, because the water is moving faster."}
+{"k":"7a98d8e273c5f346e31651c72ef223f4","id":"ap1-u8-005","role":"choice","from":"en","text":"It is lower, because the faster-moving water in the narrow section has more kinetic energy per volume."}
+{"k":"4021cbff348c201496b9f80e3b69c14e","id":"ap1-u8-005","role":"choice","from":"en","text":"It is the same, because the pipe is horizontal."}
+{"k":"d6c8c1bf7bb7325d1340de98d68edbaa","id":"ap1-u8-005","role":"choice","from":"en","text":"It is higher, because the same fluid is squeezed into a smaller area."}
+{"k":"6205254b662f281054ba7cc6e0e8624d","id":"ap1-u8-005","role":"hint","from":"en","text":"First decide where the water moves faster (continuity)."}
+{"k":"cd86465a657dc8ee4b7b4399634b5a27","id":"ap1-u8-005","role":"hint","from":"en","text":"Apply Bernoulli's equation along the horizontal streamline."}
+{"k":"44c9517831c76513d61b1b538942bf06","id":"ap1-u8-005","role":"hint","from":"en","text":"$P+\\tfrac12\\rho v^2$ is constant, so higher speed means lower pressure."}
+{"k":"2f6fe5b28b9385089ae9da5311e5ddce","id":"ap1-u8-005","role":"solution","from":"en","text":"By continuity the water moves faster in the narrow section. For a horizontal pipe Bernoulli's equation gives $P+\\tfrac12\\rho v^2=$ constant, so where $v$ is larger, $P$ is lower. Horizontal pipe only means the $\\rho gh$ term does not change; it does not make the pressures equal."}
+{"k":"2402d7d77583d8ae9e6207cbdd29921d","id":"ap1-u8-006","role":"q","from":"en","text":"A 2.0 kg metal object is suspended from a spring scale. When it is completely submerged in water (density 1000 kg/m$^3$), the scale reads 16.8 N. Use $g=9.8$ m/s$^2$. What is the density of the metal? Answer in kg/m$^3$."}
+{"k":"3d13bb6411fc258d1af0c21d820b7432","id":"ap1-u8-006","role":"hint","from":"en","text":"The scale reading drops by the buoyant force."}
+{"k":"2e641462145c7f0960baaa5772978a05","id":"ap1-u8-006","role":"hint","from":"en","text":"The buoyant force tells you the volume of displaced water, which is the object's volume."}
+{"k":"4ed3805be5c936b4cfc401359a9b7b57","id":"ap1-u8-006","role":"hint","from":"en","text":"$B=\\rho_w V g$, then $\\rho=m/V$."}
+{"k":"73f3099d3da24652745442f1c7fef553","id":"ap1-u8-006","role":"solution","from":"en","text":"Weight $=2.0(9.8)=19.6$ N, so the buoyant force is $B=19.6-16.8=2.8$ N. The volume is $V=B/(\\rho_wg)=2.8/(1000\\times9.8)=2.857\\times10^{-4}$ m$^3$. Then $\\rho=m/V=2.0/2.857\\times10^{-4}=7000$ kg/m$^3$."}
+{"k":"b9990469dafc1751bf7ae3e7fbd80b83","id":"ap2-u10-001","role":"q","from":"en","text":"A point charge of $+3.0\\ \\mu\\text{C}$ and a point charge of $-5.0\\ \\mu\\text{C}$ are 0.30 m apart in vacuum. Using $k = 8.99\\times10^{9}\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, find the magnitude of the electric force each exerts on the other, in newtons."}
+{"k":"ad455f9e81b51f26d00f81482d1d0242","id":"ap2-u10-001","role":"hint","from":"en","text":"Which law gives the force between two point charges?"}
+{"k":"b7f98c08f9e2da636710fc3916989618","id":"ap2-u10-001","role":"hint","from":"en","text":"Convert microcoulombs to coulombs before substituting."}
+{"k":"799ebff2a9413d0808d0c8e7e8c27963","id":"ap2-u10-001","role":"hint","from":"en","text":"$F = k|q_1q_2|/r^2$."}
+{"k":"b5b928ff59772e4d6f92d7c79b7e467e","id":"ap2-u10-001","role":"solution","from":"en","text":"Coulomb's law gives $F = k|q_1 q_2|/r^2 = (8.99\\times10^9)(3.0\\times10^{-6})(5.0\\times10^{-6})/(0.30)^2 = 1.498\\ \\text{N}$. The force is attractive because the charges have opposite signs. By Newton's third law each charge feels a force of this same magnitude."}
