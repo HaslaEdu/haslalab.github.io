@@ -256,7 +256,7 @@ test('the home strip: real problems from every level, short excerpts with whole 
   const strip=JSON.parse(read('practice/home-strip.json')),a=app('#/');
   assert.match(read('index.html'),new RegExp('const HOME_STRIP_V="'+require('node:crypto').createHash('sha256').update(read('practice/home-strip.json')).digest('hex').slice(0,12)+'"'),'the page asks for the current file');
   assert.ok(strip.items.length>=24);
-  assert.deepEqual([...new Set(strip.items.map(i=>i.level))].sort(),['L1','L2','L3','L4']);
+  assert.deepEqual([...new Set(strip.items.map(i=>i.level))].sort(),['L1','L2','L3','L4','L5']);
   assert.ok(new Set(strip.items.map(i=>i.src.en)).size>=10,'many sources');
   const ids=new Set();
   for(const it of strip.items){

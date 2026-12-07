@@ -16,7 +16,7 @@ const skill=(unit,step,n,right)=>({unit,rating:1000+100*step,n,right_n:right,las
 const att=(id,ok,ago)=>({id,u:'',ok,at:S-ago});
 /* n answers spread over the units, a share right */
 const answers=(n,share,unit)=>Array.from({length:n},(_,i)=>att(pool.find(p=>p.u===(unit||UNITS[i%UNITS.length])&&p.s===9-i%2)?.id||pool[i].id,i<Math.round(n*share),40*day+i*60));
-const base={pool,now:NOW,user:'u1',level:'L3'};
+const base={pool,now:NOW,user:'u1',level:'L4'};
 
 test('the week is the ISO week in Korean time: a new one starts Monday 00:00 KST',()=>{
   assert.equal(W.weekKey(Date.parse('2026-11-23T00:00:00+09:00')),'2026-W48');
@@ -128,7 +128,7 @@ test('no record yet: a starter set across the core units at the Olympiad level\'
   /* a skip-only record is still no record */
   assert.equal(W.select({...base,seed:'n',...W.inputsFrom({local:{queue:[{item_id:pool[0].id,unit:'contest/opho',result:'skip',at:S}]}})}).starter,true);
   /* on the real bank too */
-  const real=W.select({pool:realPool.items,now:NOW,seed:'n',skills:{},attempts:[],level:'L3'});
+  const real=W.select({pool:realPool.items,now:NOW,seed:'n',skills:{},attempts:[],level:'L4'});
   assert.equal(real.items.length,5);assert.equal(new Set(real.items.map(i=>i.u)).size,5);
 });
 
@@ -140,8 +140,8 @@ test('the national competition comes first when it has a problem near the step i
   assert.ok(hu.items.filter(i=>i.c==='eotvos').length>plain.items.filter(i=>i.c==='eotvos').length);
   /* a country whose national paper is not in the bank: the same set as no country */
   assert.deepEqual(W.select({...base,seed:'z',skills,attempts:[],country:'kr'}).items,W.select({...base,seed:'z',skills,attempts:[],country:''}).items);
-  const us=W.select({pool:realPool.items,now:NOW,seed:'z',skills:{'mechanics/energy':skill('mechanics/energy',5,8,2)},attempts:[],country:'us',level:'L3'});
-  assert.ok(us.items.some(i=>i.c==='usapho'),'the United States: USAPhO-style problems');
+  const us=W.select({pool:realPool.items,now:NOW,seed:'z',skills:{'mechanics/energy':skill('mechanics/energy',5,8,2)},attempts:[],country:'us',level:'L4'});
+  assert.ok(us.items.some(i=>i.c==='usapho'||i.c==='fma'),'the United States: F=ma and USAPhO-style problems');
 });
 
 test('the two records join: the account\'s ratings with more answers win, every answer source counts once',()=>{

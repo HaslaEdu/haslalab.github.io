@@ -5,7 +5,7 @@
 
    The rules, in order:
    - level: the ratings' average step (weighted by answers) once there are 5 answers, else the study level's first
-     step (L3, the Olympiad level: step 7). Recent accuracy (the last 30 answers, newer ones weigh more) moves it one
+     step (L4, the Olympiad level: step 7). Recent accuracy (the last 30 answers, newer ones weigh more) moves it one
      step up above 75 % and one step down below 45 %, once there are 5 answers. That is the target step.
    - units: a unit is known once it has 3 rated answers or 2 recent ones. Its weakness is how far its rating sits
      below the target, plus 2 for each recent miss there, minus 1 for each recent right answer.
@@ -31,9 +31,9 @@
   const LP=()=>root.HL_LEARN_PATH||(typeof require==='function'?require('./learn-path.js'):null);
 
   const SIZE=5,WINDOW=30,DECAY=0.93,MIN_ANSWERS=5,UP=0.75,DOWN=0.45,SOLVED_DAYS=30,KNOWN_RATED=3,KNOWN_RECENT=2;
-  const LEVEL_STEP={L1:6,L2:6,L3:7,L4:8};
+  const LEVEL_STEP={L1:6,L2:6,L3:6,L4:7,L5:8};
   /* the competitions a country selects its team with, when the bank has them */
-  const NATIONAL={hu:['eotvos'],us:['usapho'],kr:['kpho']};
+  const NATIONAL={hu:['eotvos'],us:['usapho','fma'],kr:['kpho']};
   /* the starter set's units: mechanics, electricity, oscillations, heat and optics first */
   const CORE=['mechanics/newton','em/electrostatics','waves/shm','thermal/ideal_gas','optics/lenses','mechanics/energy','mechanics/momentum','em/dc_circuits','em/magnetic_field','thermal/first_law','optics/refraction','mechanics/rigid_body'];
   const stepRating=s=>1000+100*s,ratingStep=r=>Math.max(1,Math.min(10,Math.round((r-1000)/100)));
@@ -110,7 +110,7 @@
     const accuracy=win.length>=MIN_ANSWERS?so/sw:null;
     const rated=Object.values(o.skills||{}).filter(k=>isObj(k)&&Number(k.n)>0&&Number.isFinite(Number(k.rating)));
     const answers=rated.reduce((n,k)=>n+Number(k.n),0);
-    const levelStep=LEVEL_STEP[o.level]||LEVEL_STEP.L3;
+    const levelStep=LEVEL_STEP[o.level]||LEVEL_STEP.L4;
     const fromRatings=answers>=MIN_ANSWERS?ratingStep(rated.reduce((x,k)=>x+Number(k.rating)*Number(k.n),0)/answers):null;
     const base=fromRatings??levelStep,adjust=accuracy==null?0:accuracy>UP?1:accuracy<DOWN?-1:0;
     const steps=pool.map(i=>i.s),lo=Math.min(...steps),hi=Math.max(...steps);
