@@ -528,12 +528,6 @@
     "only_plot_table_and_text_available": true
   },
   "jee_main": {
-    "added_edition": {
-      "year": 2025,
-      "part": "T12",
-      "count": 25,
-      "final_answer_key_verified": false
-    },
     "registered_editions_without_exported_labels": [
       {
         "year": 2026,
@@ -597,15 +591,6 @@
         "source_url": "https://nta.ac.in/Download/ExamPaper/Paper_20250910115723.pdf",
         "pdf_hash": "2303861bf486ce2efc5cbb57a162a5f058de9f674a2cad66689910ab8e4554ac",
         "pdf_pages": 116
-      },
-      {
-        "year": 2025,
-        "part": "T13",
-        "title": "Apr 2 · Shift 2",
-        "status": "local_official_origin_question_pdf",
-        "source_url": "https://nta.ac.in/Download/ExamPaper/Paper_20250715180818.pdf",
-        "pdf_hash": "6c99d655d233f02f81786fee03af53a37a59e4f2ce8c5c4f9ba3a1e4a20d9d09",
-        "pdf_pages": 67
       },
       {
         "year": 2025,
@@ -2050,6 +2035,20 @@
         "pdf_pages": null
       }
     ],
-    "scope_note": "Counts compare source-ledger editions to the exported initial rating ledger. An edition without exported labels may have separately staged handwritten ratings."
+    "scope_note": "Counts compare source-ledger editions to the exported initial rating ledger. An edition without exported labels may have separately staged handwritten ratings.",
+    "added_editions": [
+      {
+        "year": 2025,
+        "part": "T12",
+        "count": 25,
+        "final_answer_key_verified": false
+      },
+      {
+        "year": 2025,
+        "part": "T13",
+        "count": 25,
+        "final_answer_key_verified": false
+      }
+    ]
   }
 }
