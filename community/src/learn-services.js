@@ -47,6 +47,15 @@ export const LEARN_SCHEMA = [
      due_at INTEGER,
      created_at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS class_assignments_class ON class_assignments(class_id)`,
+  /* the class stream (as in Google Classroom): the teacher's announcements, and the note of each assignment */
+  `CREATE TABLE IF NOT EXISTS class_posts (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER NOT NULL,
+     author_id INTEGER NOT NULL,
+     body TEXT NOT NULL,
+     assignment_id INTEGER,
+     created_at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS class_posts_class ON class_posts(class_id, id)`,
   /* extra AI uses on top of the day's free ones (an invite reward, growth.js): spent only after the day's are used up */
   `CREATE TABLE IF NOT EXISTS ai_bonus (
      user_id INTEGER NOT NULL,
@@ -344,13 +353,40 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       await DB.prepare('INSERT OR IGNORE INTO class_members(class_id,user_id,joined_at) VALUES(?,?,?)').bind(c.id, me.id, t).run();
       return {id: c.id, name: c.name};
     }
-    const mm = /^\/api\/learn\/classes\/(\d+)(?:\/(leave|assignments|members\/(\d+)))?$/.exec(p);
+    const mm = /^\/api\/learn\/classes\/(\d+)(?:\/(leave|assignments|stream|posts|members\/(\d+)|posts\/(\d+)))?$/.exec(p);
     if (!mm) throw new HttpError(404, 'not_found');
     const c = await one('SELECT id,teacher_id,name,code FROM classes WHERE id=? AND closed_at IS NULL', +mm[1]);
     if (!c) throw new HttpError(404, 'class_not_found');
     const teacher = c.teacher_id === me.id;
     if (mm[2] === 'leave' && m === 'POST') { await DB.prepare('DELETE FROM class_members WHERE class_id=? AND user_id=?').bind(c.id, me.id).run(); return {ok: true}; }
+    /* the stream, for the teacher and the class's members: announcements and assignment notes, newest first, and the
+       assignments (a student's own progress; the teacher's count of students who finished each) */
+    if (mm[2] === 'stream' && m === 'GET') {
+      if (!teacher && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, me.id)) throw new HttpError(403, 'not_member');
+      const head = await one('SELECT u.nickname AS teacher,(SELECT COUNT(*) FROM class_members x WHERE x.class_id=?) AS n FROM users u WHERE u.id=?', c.id, c.teacher_id).catch(() => null);
+      const posts = await all(`SELECT p.id,p.body,p.assignment_id,p.created_at,u.nickname AS author FROM class_posts p LEFT JOIN users u ON u.id=p.author_id WHERE p.class_id=? ORDER BY p.id DESC LIMIT 60`, c.id);
+      const assignments = (await all('SELECT id,title,items,due_at,created_at FROM class_assignments WHERE class_id=? ORDER BY id DESC LIMIT 50', c.id)).map(a => ({...a, items: JSON.parse(a.items)}));
+      const wanted = [...new Set(assignments.flatMap(a => a.items))], qs = wanted.map(() => '?').join(',');
+      if (teacher) {
+        const rows = wanted.length ? await all(`SELECT a.user_id,a.item_id FROM practice_attempts a JOIN class_members x ON x.user_id=a.user_id AND x.class_id=? WHERE a.item_id IN (${qs}) AND a.result IN ('right','solved') GROUP BY a.user_id,a.item_id`, c.id, ...wanted).catch(() => []) : [];
+        const by = new Map();for (const r of rows) (by.get(r.user_id) || by.set(r.user_id, new Set()).get(r.user_id)).add(r.item_id);
+        for (const a of assignments) a.finished = [...by.values()].filter(set => a.items.every(i => set.has(i))).length;
+      } else {
+        const rows = wanted.length ? await all(`SELECT item_id FROM practice_attempts WHERE user_id=? AND item_id IN (${qs}) AND result IN ('right','solved') GROUP BY item_id`, me.id, ...wanted).catch(() => []) : [];
+        const set = new Set(rows.map(r => r.item_id));
+        for (const a of assignments) a.done = a.items.filter(i => set.has(i)).length;
+      }
+      return {id: c.id, name: c.name, teacher: head?.teacher || '', n: head?.n || 0, role: teacher ? 'teacher' : 'student', ...(teacher ? {code: c.code} : {}), posts, assignments};
+    }
     if (!teacher) throw new HttpError(403, 'not_teacher');
+    if (mm[2] === 'posts' && m === 'POST') {
+      const text = typeof body?.body === 'string' ? body.body.trim() : '';
+      if (!text || text.length > 2000) bad('bad_post');
+      await limit(env, 'class-post:' + me.id, 60, 86400);
+      const r = await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,created_at) VALUES(?,?,?,?)').bind(c.id, me.id, text, t).run();
+      return {id: r.meta.last_row_id};
+    }
+    if (mm[4] && m === 'DELETE') { await DB.prepare('DELETE FROM class_posts WHERE id=? AND class_id=?').bind(+mm[4], c.id).run(); return {ok: true}; }
     if (!mm[2] && m === 'GET') {
       /* what the teacher sees: each student's units (rating, answers) and how far each assignment is done — only for
          students in this class, and only their Learn practice */
@@ -375,7 +411,11 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       if (!items.length || items.length > 40 || items.some(i => typeof i !== 'string' || !ITEM_ID.test(i))) bad('bad_items');
       const due = body.due_at == null ? null : Number.isInteger(body.due_at) && body.due_at > t && body.due_at < t + 400 * 86400 ? body.due_at : bad('bad_due');
       await limit(env, 'class-assign:' + me.id, 60, 86400);
+      const note = typeof body?.note === 'string' ? body.note.trim() : '';
+      if (note.length > 2000) bad('bad_post');
       const r = await DB.prepare('INSERT INTO class_assignments(class_id,title,items,due_at,created_at) VALUES(?,?,?,?,?)').bind(c.id, title, JSON.stringify(items), due, t).run();
+      /* every assignment shows in the stream; its note (what to do, how) is the post's text */
+      await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,assignment_id,created_at) VALUES(?,?,?,?,?)').bind(c.id, me.id, note, r.meta.last_row_id, t).run();
       return {id: r.meta.last_row_id};
     }
     if (mm[3] && m === 'DELETE') { await DB.prepare('DELETE FROM class_members WHERE class_id=? AND user_id=?').bind(c.id, +mm[3]).run(); return {ok: true}; }

@@ -1,4 +1,4 @@
-// Rates every physics olympiad theory problem in the archive for the problem list (#/problems):
+// Rates every physics olympiad theory problem in the archive, national and international (list.cjs) for the problem list (#/problems):
 // field (mechanics, em, thermal, optics, waves, modern, astro), up to three topic tags and a starting difficulty
 // rating on an 800–3500 scale. The rating is only the starting point; solvers' results move it on the server.
 // Reads the problem paper's first pages where the archive has a PDF, else the title alone.
@@ -15,12 +15,10 @@ const CACHE = path.join(os.tmpdir(), 'hl-problemset-pdf');
 fs.mkdirSync(CACHE, {recursive: true});
 const PDF_BASE = 'https://haslalab-pdf.haslalab.workers.dev/pdf/';
 const MODEL = process.env.RATE_MODEL || 'gemini-3.5-flash';
-export const CONTESTS = ['ipho', 'apho', 'eupho', 'nbpho', 'opho', 'physcup', 'ruphox', 'ruphoy', 'ruphow', 'wopho', 'gpho', 'ispho', 'rmph', 'plancks', 'izho', 'inpho', 'oibf'];
-const NAMES = {ipho: 'International Physics Olympiad', apho: 'Asian-Pacific Physics Olympiad', eupho: 'European Physics Olympiad',
-  nbpho: 'Nordic-Baltic Physics Olympiad', opho: 'Online Physics Olympiad', physcup: 'Physics Cup (Jaan Kalda)', ruphox: 'All-Russian Physics Olympiad, final round',
-  ruphoy: 'Russian olympiad (Moscow / regional round, grades 9-11)', ruphow: 'Russian olympiad (Leningrad / St Petersburg)', wopho: 'World Physics Olympiad',
-  gpho: 'Gulf Physics Olympiad', ispho: 'International Science Physics Olympiad', rmph: 'Romanian Master of Physics', plancks: 'PLANCKS (university students)',
-  izho: 'International Zhautykov Olympiad', inpho: 'Indian National Physics Olympiad', oibf: 'Ibero-American Physics Olympiad'};
+import {createRequire} from 'node:module';
+const L = createRequire(import.meta.url)('./list.cjs');
+export const CONTESTS = L.CONTESTS;
+const NAMES = L.NAMES;
 
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
@@ -30,15 +28,7 @@ global.window = {};
 for (const f of fs.readdirSync(path.join(ROOT, 'catalogue'))) if (f.startsWith('theory-')) eval(fs.readFileSync(path.join(ROOT, 'catalogue', f), 'utf8'));
 const THEORY = window.THEORY;
 
-const list = [];
-for (const c of CONTESTS) {
-  if (only && !only.includes(c)) continue;
-  for (const [y, v] of Object.entries(THEORY[c] || {})) for (const [code, title] of v.p || []) {
-    const f = v.f?.[code] || v.f?.T || {};
-    const paper = f.papers?.en || f.paper || '';
-    list.push({id: `${c}-${y}-${code}`, c, y, code, title, paper: /^pdfx\//.test(paper) ? '' : paper, whole: !v.f?.[code] && !!v.f?.T});
-  }
-}
+const list = L.list(THEORY, only).map(p => ({...p, paper: /^pdfx\//.test(p.paper) ? '' : p.paper}));
 const done = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {model: MODEL, items: {}};
 
 const SYSTEM = `You rate physics olympiad theory problems for a problem list like a competitive-programming problemset.
@@ -91,7 +81,8 @@ async function paperText(p) {
 }
 async function rate(p) {
   const text = await paperText(p);
-  const user = `Contest: ${NAMES[p.c]} ${p.y}, problem ${p.code}: "${p.title}"` + (p.whole ? '\n(The text below is the whole paper; rate only this problem.)' : '') +
+  const user = (p.isPaper ? `Contest: ${NAMES[p.c]} ${p.y}, the whole theory paper "${p.title}" (rate the paper as one item: its main field and its overall difficulty)`
+    : `Contest: ${NAMES[p.c]} ${p.y}, problem ${p.code}: "${p.title}"`) + (p.whole ? '\n(The text below is the whole paper; rate only this problem.)' : '') +
     (text ? `\n\nStart of the paper (extracted text, figures missing):\n${text}` : '\n\n(No text available; rate from the title and what you know.)');
   const j = await chat([{role: 'system', content: SYSTEM}, {role: 'user', content: user}]);
   if (!j) return null;

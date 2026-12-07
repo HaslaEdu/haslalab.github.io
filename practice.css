@@ -34,6 +34,8 @@ button:disabled{opacity:.55;cursor:default}.choice:disabled{opacity:1}.choice:di
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 16px;overflow-x:auto}
 .tabs button{border:none;border-radius:8px 8px 0 0;background:none;padding:9px 14px;color:var(--muted);font-weight:600;white-space:nowrap;margin-bottom:-2px;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs a.tablink{display:inline-block;border-radius:8px 8px 0 0;padding:9px 14px;color:var(--muted);font-weight:600;white-space:nowrap;margin-bottom:-2px;border-bottom:2px solid transparent;text-decoration:none;font-size:inherit}
+.tabs a.tablink:hover{color:var(--text)}
 .starrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.starrow .unit{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;margin:0;font-size:12px;color:var(--fire)}
 .starrow .unit small{color:var(--muted)}.starrow .unit.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .footbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -417,3 +419,34 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .ansbox.num .ansline input{font-family:inherit}
 .choices[hidden],.mfkeys[hidden]{display:none}
 .mfpal .mftabs{gap:4px}.mfpal .mftab{padding:7px 12px}
+
+/* classes, as in Google Classroom: class cards, a banner, the stream and the classwork */
+.clcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.clcard{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);padding:0;cursor:pointer;color:inherit;font:inherit;min-height:120px}
+.clcard:hover{box-shadow:0 4px 16px rgba(20,30,60,.12)}
+.clcard-top{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:linear-gradient(135deg,#3b6fd8,#5b42ae);color:#fff}
+.clcard.t .clcard-top{background:linear-gradient(135deg,#1f8a70,#2e6fb0)}
+.clcard-top b{font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clcard-top small{opacity:.9}
+.clcard-body{padding:10px 16px;font-size:13px;color:var(--muted)}
+.cljoinmake{margin-top:6px}.cljoinmake .areas{margin-top:10px}
+.clpage{display:flex;flex-direction:column;gap:12px}.clpage .back{align-self:flex-start}
+.clbanner{border-radius:14px;padding:22px 20px;background:linear-gradient(135deg,#3b6fd8,#5b42ae);color:#fff}
+.clbanner h2{margin:0 0 4px;font-size:1.5rem}.clbanner p{margin:0;opacity:.92}.clbanner b{letter-spacing:.08em}
+.cltabs{display:flex;gap:2px;border-bottom:2px solid var(--line)}
+.cltabs button{border:none;background:none;padding:9px 14px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer}
+.cltabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.clcompose,.clform{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.clcompose textarea,.clform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;background:transparent;color:inherit;resize:vertical}
+.clform .numrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.clform select,.clform input[type=date]{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;background:var(--surface);color:inherit}
+.clform select#asTrack{flex:1 1 240px;min-width:0}
+.clpost{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.clpost header{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.clpost header small{color:var(--muted)}
+.clpost .cldel{margin-left:auto;font-size:12px;color:var(--muted)}
+.clbody{margin:0;white-space:pre-wrap;word-break:break-word}
+.clasg,.clwork li{display:flex;align-items:center;gap:10px}
+.clasg{margin:2px 0 6px}.clasg>span:nth-child(2),.clwork li>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.clasg small,.clwork small{color:var(--muted);font-size:12px}
+.clasg-i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(91,66,174,.12);font-size:16px}
+.clwork{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.clwork li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}

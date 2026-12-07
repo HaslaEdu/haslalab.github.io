@@ -13,7 +13,7 @@
   const ko = () => { const l = document.documentElement.lang; return l === 'ko' ? true : l ? false : !/[?&]lang=(?!ko\b)/.test(location.search); };
   const T = {
     ko: {open: 'AI에게 묻기', title: 'AI 하늘', hint: '문제 위치, 풀이 설명, 커뮤니티 글, 웹 정보를 물어보세요.', ph: '질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)',
-      send: '보내기', clear: '대화 지우기', close: '닫기', style: {haneul: '말투: 하늘이', default: '말투: 존댓말', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
+      send: '보내기', newChat: '새 채팅', chats: '저장된 채팅', noChats: '아직 저장된 채팅이 없어요.', delChat: '채팅 삭제', list: '채팅 목록', savedHere: '이 기기에 저장됩니다', clear: '대화 지우기', close: '닫기', style: {haneul: '말투: 하늘이', default: '말투: 존댓말', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
       err: {guest_limit: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.', rate_limited: '질문이 너무 많습니다. 잠시 후 다시 시도해 주세요.', login_required: '로그인이 필요합니다.', ai_unavailable: 'AI를 지금 쓸 수 없습니다.', _: '답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'},
       note: 'AI 답변은 틀릴 수 있습니다. 중요한 내용은 원문과 해설로 확인하세요.',
       train: '내 대화를 AI 하늘 학습에 활용 동의 (끄면 남은 대화도 삭제)', edit: '수정', del: '삭제', resend: '다시 보내기', cancel: '취소', good: '도움이 됐어요', bad: '별로예요',
@@ -21,7 +21,7 @@
       yes: '동의', later: '괜찮아요',
       guest: '로그인하지 않아도 하루 2번까지 물어볼 수 있어요. 로그인하면 계속 쓸 수 있습니다.', guestDone: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.'},
     en: {open: 'Ask AI', title: 'Haneul AI', hint: 'Ask where a problem is, for an explanation, about posts, or for web information.', ph: 'Type a question (Enter to send, Shift+Enter for a new line)',
-      send: 'Send', clear: 'Clear chat', close: 'Close', style: {haneul: 'Tone: Haneul', default: 'Tone: polite', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
+      send: 'Send', newChat: 'New chat', chats: 'Saved chats', noChats: 'No saved chats yet.', delChat: 'Delete chat', list: 'Chat list', savedHere: 'Kept on this device', clear: 'Clear chat', close: 'Close', style: {haneul: 'Tone: Haneul', default: 'Tone: polite', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
       err: {guest_limit: 'You have used today\'s two free questions. Log in to keep going.', rate_limited: 'Too many questions. Please try again shortly.', login_required: 'Please log in.', ai_unavailable: 'The assistant is unavailable right now.', _: 'No answer came back. Please try again.'},
       note: 'AI answers can be wrong. Check important points against the papers and solutions.',
       train: 'Let Haneul AI learn from my chats (unticking deletes the kept chats)', edit: 'Edit', del: 'Delete', resend: 'Send again', cancel: 'Cancel', good: 'Helpful', bad: 'Not helpful',
@@ -30,9 +30,36 @@
       guest: 'You can ask twice a day without logging in. Log in to keep going.', guestDone: 'You have used today\'s two free questions. Log in to keep going.'},
   };
   const t = () => T[ko() ? 'ko' : 'en'];
-  let history = [];
-  try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(m => m && typeof m.content === 'string').slice(-MAX_TURNS); } catch { history = []; }
-  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-MAX_TURNS))); } catch {} };
+  /* saved chats, kept on this device (localStorage hlAiChats, newest first, up to MAX_CHATS), listed on the left of the
+     panel as in Gemini; the open one's id in sessionStorage. A chat of this tab from before (sessionStorage hlAiChat)
+     becomes the first saved one. */
+  const CHATS_KEY = 'hlAiChats', CUR_KEY = 'hlAiChatCur', MAX_CHATS = 40;
+  const clean = list => (Array.isArray(list) ? list : []).filter(m => m && typeof m.content === 'string').slice(-MAX_TURNS);
+  let chats = [];
+  try { chats = (JSON.parse(localStorage.getItem(CHATS_KEY) || '[]') || []).filter(c => c && c.id && Array.isArray(c.messages)).map(c => ({...c, messages: clean(c.messages)})); } catch { chats = []; }
+  try { const old = clean(JSON.parse(sessionStorage.getItem(KEY) || '[]')); if (old.length) { chats.unshift({id: 'c' + Date.now().toString(36), at: Date.now(), messages: old}); sessionStorage.removeItem(KEY); } } catch {}
+  let cur = ''; try { cur = sessionStorage.getItem(CUR_KEY) || ''; } catch {}
+  let history = chats.find(c => c.id === cur)?.messages || [];
+  if (!history.length) cur = '';
+  const chatTitle = c => { const q = c.messages.find(m => m.role === 'user')?.content || ''; return q.replace(/\s+/g, ' ').trim().slice(0, 40) || '…'; };
+  const store = () => { try { localStorage.setItem(CHATS_KEY, JSON.stringify(chats.slice(0, MAX_CHATS))); sessionStorage.setItem(CUR_KEY, cur); } catch {} };
+  const save = () => {
+    history = history.slice(-MAX_TURNS);
+    if (!history.length) { if (cur) { chats = chats.filter(c => c.id !== cur); cur = ''; } store(); paintList(); return; }
+    if (!cur) cur = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const c = {id: cur, at: Date.now(), messages: history};
+    chats = [c, ...chats.filter(x => x.id !== cur)].slice(0, MAX_CHATS);
+    store(); paintList();
+  };
+  function openChat(id) { if (busy) return; const c = chats.find(x => x.id === id); cur = c ? id : ''; history = c ? c.messages.slice() : []; store(); paint(); paintList(); if (narrow()) side(false); input.focus(); }
+  function delChat(id) { if (busy) return; chats = chats.filter(x => x.id !== id); if (id === cur) { cur = ''; history = []; paint(); } store(); paintList(); }
+  const narrow = () => matchMedia('(max-width:720px)').matches;
+  function side(on) { box.classList.toggle('side', on); try { localStorage.setItem('hlAiSide', on ? '1' : '0'); } catch {} }
+  function paintList() {
+    const ul = box?.querySelector('.hlai-list'); if (!ul) return;
+    ul.innerHTML = chats.length ? chats.map(c => `<li class="${c.id === cur ? 'on' : ''}"><button type="button" data-open="${esc(c.id)}" title="${esc(chatTitle(c))}">${esc(chatTitle(c))}</button><button type="button" class="x" data-del="${esc(c.id)}" aria-label="${esc(t().delChat)}">✕</button></li>`).join('')
+      : `<li class="none">${esc(t().noChats)}</li>`;
+  }
   /* the tone: Haneul's own voice unless the reader chose another (here or in Settings → Learning → Haneul) */
   let style = 'haneul', train = null;   // train: the account's AI-chat consent, read from the server (null: not known)
   const readTone = () => { try { const v = localStorage.getItem(STYLE_KEY) || (localStorage.getItem(OLD_STYLE_KEY) === 'community' ? 'community' : ''); return TONES.includes(v) ? v : 'haneul'; } catch { return 'haneul'; } };
@@ -49,7 +76,28 @@
 @media(max-width:640px){.hlai-btn{width:44px;height:44px;padding:0;justify-content:center;right:12px}.hlai-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .hlai{position:fixed;right:18px;bottom:calc(18px + var(--hlai-kb,0px));z-index:61;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 36px));height:min(620px,calc(100dvh - 36px - var(--hlai-kb,0px)));display:none;flex-direction:column;
   background:var(--paper,#FBFCFD);color:var(--ink,#16212E);border:1px solid var(--grid-bold,#B4CADC);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.22);overflow:hidden;font:14px/1.55 var(--sans,sans-serif)}
-.hlai.on{display:flex}
+.hlai.on{display:flex;flex-direction:row}
+.hlai-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.hlai-side{display:none;width:178px;flex:none;flex-direction:column;border-right:1px solid var(--grid-bold,#B4CADC);background:rgba(46,57,69,.035);padding:10px 8px;gap:6px;overflow:hidden}
+.hlai.side .hlai-side{display:flex}
+@media(min-width:721px){.hlai.side{width:min(600px,calc(100vw - 24px))}}
+.hlai-new{border:1px solid var(--grid-bold,#B4CADC);background:var(--paper,#FBFCFD);color:inherit;border-radius:999px;padding:7px 12px;font:600 13px var(--sans,sans-serif);cursor:pointer;text-align:left}
+.hlai-new:hover{border-color:var(--rail,#2E3945)}
+.hlai-sh{font-size:11.5px;font-weight:700;color:var(--graphite,#5C6B7A);margin:6px 4px 0}
+.hlai-list{list-style:none;padding:0;margin:0;flex:1;overflow:auto;display:flex;flex-direction:column;gap:1px}
+.hlai-list li{display:flex;align-items:center;border-radius:8px}
+.hlai-list li.on,.hlai-list li:hover{background:rgba(46,57,69,.09)}
+.hlai-list li.none{font-size:12px;color:var(--graphite,#5C6B7A);padding:6px 4px}
+.hlai-list button{border:0;background:none;color:inherit;cursor:pointer;font:13px var(--sans,sans-serif);text-align:left;padding:7px 6px}
+.hlai-list button[data-open]{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hlai-list .x{opacity:0;font-size:11px;color:var(--graphite,#5C6B7A);padding:6px}
+.hlai-list li:hover .x,.hlai-list li.on .x,.hlai-list .x:focus-visible{opacity:.8}
+.hlai-sn{font-size:11px;color:var(--graphite,#5C6B7A);margin:0 4px}
+.hlai-h .hlai-menu{font-size:16px;line-height:1;padding:4px 6px;color:inherit}
+/* a narrow screen: the list slides over the chat */
+@media(max-width:720px){.hlai{position:fixed}.hlai.side .hlai-side{position:absolute;left:0;top:0;bottom:0;z-index:2;width:min(250px,78%);background:var(--paper,#FBFCFD);box-shadow:6px 0 24px rgba(0,0,0,.18)}}
+html[data-theme="dark"] .hlai-side{background:rgba(255,255,255,.03)}html[data-theme="dark"] .hlai-new{background:#151b22}
+@media(max-width:720px){html[data-theme="dark"] .hlai.side .hlai-side{background:#151b22}}
 /* phones: a sheet between the top of the screen and the bottom tab bar (which sits above everything, z-index 70),
    sized by top and bottom, not by 100vh, which on a phone counts the space under the browser's toolbars; the
    keyboard, when open, lifts it (--hlai-kb, from visualViewport) */
@@ -323,9 +371,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   btn.addEventListener('click', () => toggle(true));
   box = document.createElement('div');
   box.className = 'hlai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', title());
-  box.innerHTML = `<div class="hlai-h"><b data-title>${esc(title())}</b><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
+  box.innerHTML = `<aside class="hlai-side" aria-label="${esc(t().chats)}"><button type="button" class="hlai-new" data-a="new">＋ <span data-t="newChat">${esc(t().newChat)}</span></button><p class="hlai-sh" data-t="chats">${esc(t().chats)}</p><ul class="hlai-list"></ul><p class="hlai-sn" data-t="savedHere">${esc(t().savedHere)}</p></aside><div class="hlai-main"><div class="hlai-h"><button type="button" class="hlai-menu" data-a="side" aria-label="${esc(t().list)}" title="${esc(t().list)}">☰</button><b data-title>${esc(title())}</b><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
 <div class="hlai-log" aria-live="polite"></div><div class="hlai-note"><span data-t="note">${esc(t().note)}</span><label class="hlai-train" hidden><input type="checkbox" data-a="train"><span data-t="train">${esc(t().train)}</span></label></div>
-<form class="hlai-f"><textarea rows="2" maxlength="4000" placeholder="${esc(t().ph)}"></textarea><button type="submit" data-t="send">${esc(t().send)}</button></form>`;
+<form class="hlai-f"><textarea rows="2" maxlength="4000" placeholder="${esc(t().ph)}"></textarea><button type="submit" data-t="send">${esc(t().send)}</button></form></div>`;
   log = box.querySelector('.hlai-log'); input = box.querySelector('textarea'); sendBtn = box.querySelector('.hlai-f button');
   box.querySelector('[data-a=close]').addEventListener('click', () => toggle(false));
   box.querySelector('[data-a=style]').addEventListener('click', e => {
@@ -335,6 +383,11 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   });
   box.querySelector('[data-a=train]').addEventListener('change', e => setTrain(e.currentTarget.checked));
   box.querySelector('[data-a=clear]').addEventListener('click', () => { history = []; save(); paint(); });
+  box.querySelector('[data-a=new]').addEventListener('click', () => openChat(''));
+  box.querySelector('[data-a=side]').addEventListener('click', () => side(!box.classList.contains('side')));
+  box.querySelector('.hlai-list').addEventListener('click', e => { const o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]'); if (d) delChat(d.dataset.del); else if (o) openChat(o.dataset.open); });
+  try { if (localStorage.getItem('hlAiSide') !== '0' && !narrow()) box.classList.add('side'); } catch {}
+  paintList();
   box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
   /* Settings changed the tone or the name */
@@ -348,6 +401,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     for (const el of box.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
     const sb = box.querySelector('[data-a=style]'); sb.textContent = T.style[style]; sb.title = T.styleHint;
     box.querySelector('[data-a=clear]').textContent = T.clear;
+    box.querySelector('[data-a=side]').setAttribute('aria-label', T.list); box.querySelector('.hlai-side').setAttribute('aria-label', T.chats); paintList();
     box.querySelector('[data-a=close]').setAttribute('aria-label', T.close);
     input.placeholder = T.ph;
     if (box.classList.contains('on') && !busy) paint();

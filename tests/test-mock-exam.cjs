@@ -30,7 +30,7 @@ test('assembling: fixed questions, a seeded draw that is the same for everyone, 
 });
 test('the practice page has the tab, loads the module, and no paper is published yet',()=>{
   assert.match(read('practice.html'),/<script defer src="mock-exam\.js(\?v=[0-9a-f]+)?"><\/script>\s*<script defer src="practice\.js/);
-  const p=read('practice.js');assert.match(p,/\['mock',tr\('tabMock'\)\]/);assert.match(p,/mock:mockHome/);assert.match(p,/tabMock:'모의고사'/);
+  const p=read('practice.js');assert.match(p,/mock:mockHome/);assert.match(p,/tabMock:'모의고사'/);
   const j=JSON.parse(read('practice/mocks.json'));assert.deepEqual(j.mocks,[]);
   assert.match(M.T.ko.none,/아직 공개된 모의고사가 없습니다/);
 });

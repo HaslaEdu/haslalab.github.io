@@ -88,8 +88,10 @@
     contest:{ko:'경시대회',en:'Contests',subKo:'F=ma · AMC · USNCO · BPhO 1단계 등',subEn:'F=ma, AMC, USNCO, BPhO Round 1 and more'},
     olympiad:{ko:'올림피아드',en:'Olympiad',subKo:'국가 선발전과 국제대회(IPhO · IMO · IChO …)',subEn:'National selection and international rounds (IPhO, IMO, IChO …)'}};
   /* the school goal in the reader's own country's words: Korea's curriculum, or the syllabus learn-path.js lists */
-  const schoolLabel=country=>{const C=country!=='KR'&&curriculumOf(country);
-    return C?{ko:C.name.ko,en:C.name.en,subKo:C.sub.ko,subEn:C.sub.en}:TRACK_LABEL.school;};
+  const countryName=(cc,lang)=>{try{return new Intl.DisplayNames([lang],{type:'region'}).of(cc)||cc;}catch(e){return cc;}};
+  const schoolLabel=country=>{const C=country!=='KR'&&curriculumOf(country),L=C?{ko:C.name.ko,en:C.name.en,subKo:C.sub.ko,subEn:C.sub.en}:TRACK_LABEL.school,cc=C?country:'KR';
+    /* under the name, whose curriculum it follows, so the reader sees it is their own */
+    return {...L,subKo:`${countryName(cc,'ko')} 교육과정에 맞춤 · ${L.subKo}`,subEn:`${countryName(cc,'en')}’s curriculum · ${L.subEn}`};};
   const TRACK_GOALS=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
     return tracksFor(cc,lang).map(k=>({k,...(k==='school'?schoolLabel(cc):TRACK_LABEL[k])}));};
   const trackOf=list=>TRACKS.find(k=>list.includes(k))||'';

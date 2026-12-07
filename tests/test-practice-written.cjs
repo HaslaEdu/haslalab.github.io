@@ -111,6 +111,6 @@ test('the page sends working to the grading endpoint and reports to the report e
 
 test('the level cards list only what each level holds today',()=>{
   const js=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','practice.js'),'utf8');
-  const card=js.slice(js.indexOf('return H.STUDY_LEVELS.map((L,n)=>'),js.indexOf("}).join('');",js.indexOf('return H.STUDY_LEVELS.map((L,n)=>')));
+  const card=js.slice(js.indexOf('return levelsHere().map((L,n)=>'),js.indexOf("}).join('');",js.indexOf('return levelsHere().map((L,n)=>')));
   assert.match(card,/tr\('lvHas'\)/);assert.doesNotMatch(card,/L\.soon|class="soon"|lvSoon/);
 });

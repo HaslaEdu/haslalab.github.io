@@ -97,6 +97,20 @@ test('a teacher makes a free class, students join with its code, and the teacher
   assert.equal(view.members.find(m=>m.id===9).assignments[as.id],0);
   const mine=await route('/api/learn/classes','GET',null,a);
   assert.equal(mine.joined[0].teacher,'teacher');assert.equal(mine.assignments[0].done,1);assert.deepEqual(mine.assignments[0].items,['ap1-u1-001','ap1-u1-002']);
+  /* the stream: the teacher announces, an assignment with a note shows in it, members read it, others cannot */
+  await fails(route(`/api/learn/classes/${c.id}/posts`,'POST',{body:'Hi'},a),'not_teacher');
+  await fails(route(`/api/learn/classes/${c.id}/posts`,'POST',{body:'  '},t),'bad_post');
+  const post=await route(`/api/learn/classes/${c.id}/posts`,'POST',{body:'Quiz on Friday'},t);
+  const as2=await route(`/api/learn/classes/${c.id}/assignments`,'POST',{title:'Energy',items:['ap1-u3-001'],note:'Show your work'},t);
+  const st=await route(`/api/learn/classes/${c.id}/stream`,'GET',null,a);
+  assert.equal(st.role,'student');assert.equal(st.teacher,'teacher');assert.equal(st.code,undefined,'a student does not get the code');
+  assert.deepEqual(st.posts.map(x=>[x.body,x.assignment_id]),[['Show your work',as2.id],['Quiz on Friday',null],['',as.id]]);
+  assert.equal(st.assignments.find(x=>x.id===as.id).done,1);
+  const ts=await route(`/api/learn/classes/${c.id}/stream`,'GET',null,t);
+  assert.equal(ts.role,'teacher');assert.equal(ts.code,c.code);assert.equal(ts.n,2);assert.equal(ts.assignments.find(x=>x.id===as.id).finished,0);
+  await fails(route(`/api/learn/classes/${c.id}/stream`,'GET',null,{id:99}),'not_member');
+  await route(`/api/learn/classes/${c.id}/posts/${post.id}`,'DELETE',null,t);
+  assert.equal((await route(`/api/learn/classes/${c.id}/stream`,'GET',null,a)).posts.length,2);
   await route(`/api/learn/classes/${c.id}/leave`,'POST',{},b);
   assert.equal((await route(`/api/learn/classes/${c.id}`,'GET',null,t)).members.length,1);
   await route(`/api/learn/classes/${c.id}`,'DELETE',null,t);

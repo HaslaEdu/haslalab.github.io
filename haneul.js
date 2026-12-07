@@ -65,6 +65,10 @@
     jump:{w:196,layers:{head:{x:.8,y:.8,w:194,h:163,px:97.8,py:163.3},torso:{x:8.4,y:123.5,w:184,h:136}},eyes:[],er:0},
     sleep:{w:200,layers:{head:{x:.7,y:.7,w:199,h:169,px:100.2,py:169.6},torso:{x:16.1,y:154.2,w:156,h:105}},eyes:[],er:0}};
   const ORDER=['armL','armR','legL','legR','torso','head'];
+  /* the forearms resting on the chat panel's top edge, hands over its front, as in leaning on a railing: shown only
+     while perched (.hn.perch), in front of the body and of the panel's edge */
+  const ARM=flip=>`<g${flip?' transform="translate(72 0) scale(-1 1)"':''} stroke-linecap="round"><path d="M22.5 5.5 Q18.2 9 16.5 13.5" fill="none" stroke="#24425f" stroke-width="8.6"/><path d="M22.5 5.5 Q18.2 9 16.5 13.5" fill="none" stroke="#7dc7e7" stroke-width="5"/><path d="M10.1 16.4c0-2.7 2.6-4.7 5.9-4.7s5.9 2 5.9 4.7c0 1.6-1.2 2.6-2.7 2.6h-6.4c-1.5 0-2.7-1-2.7-2.6z" fill="#7dc7e7" stroke="#24425f" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.4 16.6v2.2M17.6 16.6v2.2" stroke="#24425f" stroke-width="1.2"/></g>`;
+  const RAIL=`<svg viewBox="0 0 72 22" width="100%" height="100%">${ARM(false)}${ARM(true)}</svg>`;
 
   /* ── a damped spring: x moves toward target; k stiffness, c damping (semi-implicit Euler, stable at 60 fps) ── */
   class Spring{constructor(x,k,c){this.x=x;this.v=0;this.target=x;this.k=k;this.c=c;}
@@ -88,6 +92,7 @@
 .hn:focus-visible{outline:2px solid #5B42AE;outline-offset:2px;border-radius:16px}
 .hn.held{cursor:grabbing;z-index:63}
 .hn.perch{right:auto;bottom:auto;z-index:62;clip-path:inset(-80px -80px 30% -80px)}.hn.perch .hn-shadow{display:none}
+.hn-rail{display:none;position:absolute;left:0;right:0;top:calc(70% - 19px);height:22px;pointer-events:none}.hn.perch .hn-rail{display:block}.hn.perch [data-part=armL],.hn.perch [data-part=armR]{visibility:hidden}
 @media(max-width:640px){html.hn-on .hlai.on{top:calc(92px + env(safe-area-inset-top,0px))}}
 .hn-bub{position:fixed;z-index:64;max-width:min(240px,70vw);padding:9px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#1d2a48;box-shadow:0 6px 24px rgba(20,30,60,.18);border:1.5px solid #1d2a48;
   font:500 13.5px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;opacity:0;transform:translateY(6px) scale(.96);transform-origin:100% 100%;transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
@@ -124,7 +129,7 @@ html.hn-on .hlai-btn{display:none!important}
       const box=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;${o}`;
       return n==='head'?`<div class="hn-head" data-part="head" style="${box}"><img alt="" draggable="false" src="${rigSrc(p,'head')}">${R.eyes.length?`<svg class="hn-eyes" width="${L.w}" height="${L.h}" viewBox="${L.x} ${L.y} ${L.w} ${L.h}" aria-hidden="true"><g class="hn-blush" opacity="0" fill="#f4a7b9">${R.eyes.map(([x,y],i)=>`<ellipse cx="${x+(i?6:-6)}" cy="${y+R.er*2.1}" rx="${R.er*1.15}" ry="${R.er*.6}"/>`).join('')}</g><g class="hn-eye-g"></g></svg>`:''}</div>`
         :`<img alt="" draggable="false" data-part="${n}" src="${rigSrc(p,n)}" style="${box}">`;}).join('')+'</div>';};
-    el.innerHTML=`<span class="hn-shadow"></span><span class="hn-stage"><span class="hn-rig" style="width:200px">${POSES.map(poseHtml).join('')}</span><img class="hn-img" alt="" draggable="false"></span>`;
+    el.innerHTML=`<span class="hn-shadow"></span><span class="hn-rail" aria-hidden="true">${RAIL}</span><span class="hn-stage"><span class="hn-rig" style="width:200px">${POSES.map(poseHtml).join('')}</span><img class="hn-img" alt="" draggable="false"></span>`;
     const bub=document.createElement('div');bub.className='hn-bub';bub.setAttribute('role','status');bub.setAttribute('aria-live','polite');
     const layer=document.createElement('div');layer.className='hn-fxl';layer.setAttribute('aria-hidden','true');
     document.body.append(el,layer,bub);document.documentElement.classList.add('hn-on');
@@ -174,7 +179,8 @@ html.hn-on .hlai-btn{display:none!important}
     function setMood(m,ms){mood=m;moodUntil=ms?performance.now()+ms:0;show();kick();}
     function hop(power){if(still)return;walk=null;vy=-(power||150)*1.7;flying=true;S.sy.v-=3;S.sx.v+=3;kick();}
     let bubTimer=0;
-    function say(text,ms){if(!text)return;bub.innerHTML='';const b=document.createElement('b');b.textContent=nameOf();bub.append(b,document.createTextNode(text));
+    /* on the chat panel 하늘이 keeps quiet (the chat is busy enough) and speaks only when petted */
+    function say(text,ms,petted){if(!text||open&&!petted)return;bub.innerHTML='';const b=document.createElement('b');b.textContent=nameOf();bub.append(b,document.createTextNode(text));
       place();bub.classList.add('on');clearTimeout(bubTimer);bubTimer=setTimeout(()=>bub.classList.remove('on'),ms||3200);}
     function place(){const r=el.getBoundingClientRect(),left=r.left+r.width/2<innerWidth*0.45;bub.classList.toggle('left',left);
       if(left){bub.style.left=Math.max(8,r.left+r.width*0.3)+'px';bub.style.right='auto';}else{bub.style.right=Math.max(8,innerWidth-r.right+r.width*0.3)+'px';bub.style.left='auto';}
@@ -270,9 +276,10 @@ html.hn-on .hlai-btn{display:none!important}
       if(dizzy){aL=25*Math.sin(T*5);aR=-25*Math.sin(T*5+1);}
       if(yawning){const k=Math.sin(Math.min(1,(yawnUntil-now)/1800)*Math.PI);aL=70*k;aR=-70*k;}
       if(sad){aL=-12;aR=12;}
-      /* on the chat panel: sitting on its top edge, hands on the frame, legs swinging over it */
-      if(open&&!dizzy){aL=78+Math.sin(T*1.2)*2;aR=-78-Math.sin(T*1.2)*2;lL=0;lR=0;}   /* elbows out along the edge */
-      if(shownPose==='wave'){aR=Math.sin(T*9)*22-6;aL=idleA;}
+      /* on the chat panel: leaning on its top edge */
+      /* the arms hang behind the panel; the forearms on the edge are their own layer (.hn-rail), as one leans on a railing */
+      if(open&&!dizzy){aL=0;aR=0;lL=0;lR=0;}
+      if(shownPose==='wave'&&!open){aR=Math.sin(T*9)*22-6;aL=idleA;}
       if(mood==='idle'&&!walk&&!held&&!flying&&Math.sin(T*0.6)>0.97)lR=Math.sin(T*20)*5;   /* a foot tap now and then */
       S.armL.target=aL;S.armR.target=aR;S.legL.target=lL;S.legR.target=lR;S.liftL.target=uL;S.liftR.target=uR;
       /* the eyes: look at what is going on, blink every few seconds */
@@ -283,7 +290,7 @@ html.hn-on .hlai-btn{display:none!important}
       S.blush.target=petting||mood==='happy'||mood==='cheer'?1:0;
       /* wave when the pointer comes close; something to do now and then */
       const near=pointer&&Math.hypot(pointer.x-cx,pointer.y-cy)<170;
-      if(near&&mood==='idle'&&!held&&!walk&&!petting&&!flying&&now-lastWave>9000){waveUntil=now+1600;lastWave=now;twinkle();if(Math.random()<0.35)say(pickOne(t().hi),1800);}
+      if(near&&!open&&mood==='idle'&&!held&&!walk&&!petting&&!flying&&now-lastWave>9000){waveUntil=now+1600;lastWave=now;twinkle();if(Math.random()<0.35)say(pickOne(t().hi),1800);}
       if(!held&&!open&&mood==='idle'&&!walk&&!flying&&!petting&&!dizzy&&now>nextIdle){const c=Math.random(),ml=maxLeft();
         if(c<0.22)hop(70);
         else if(c<0.62){const to=clamp(home+rnd(-110,-30),ml,0);walk={dir:to<X?-1:1,to,back:home};}
@@ -330,7 +337,7 @@ html.hn-on .hlai-btn{display:none!important}
     function rub(e){const now=performance.now(),dx=e.clientX-pet.lastX;pet.lastX=e.clientX;if(Math.abs(dx)<3)return;
       const d=dx>0?1:-1;if(d!==pet.dir){pet.dir=d;pet.rev.push(now);}pet.rev=pet.rev.filter(x=>now-x<900);
       if(pet.rev.length>=3){clearTimeout(tapTimer);tapTimer=0;const first=now>=pet.until;pet.until=now+1400;lastInput=now;
-        if(mood==='sleep'){mood='idle';}if(first&&Math.random()<0.6)say(pickOne(t().pet),1400);ach('pet');kick();}}
+        if(mood==='sleep'){mood='idle';}if(first&&(open||Math.random()<0.6))say(pickOne(t().pet),1400,true);ach('pet');kick();}}
     addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY};if(held||press)return;
       if(e.pointerType==='mouse'&&!e.buttons&&overHead(e))rub(e);wake();},{passive:true});
     addEventListener('pointerdown',e=>{if(el.contains(e.target))return;look={x:e.clientX,y:e.clientY,until:performance.now()+1200};wake();},{passive:true});

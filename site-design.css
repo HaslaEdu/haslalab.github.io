@@ -1954,6 +1954,9 @@ html[data-theme="dark"] body.hl-site{--r0:#a3abb8;--r1:#6fcf8e;--r2:#5fd2cf;--r3
 .ps-mel{font-size:13px;color:var(--muted)}.ps-rt{font-size:26px;font-variant-numeric:tabular-nums;line-height:1}.ps-tier{font-size:13px;font-weight:700}
 .ps-mes{font-size:13px;color:var(--muted);margin-left:auto}
 .ps-guest{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.ps-ptabs{display:flex;gap:2px;overflow-x:auto;border-bottom:2px solid var(--line);margin:4px 0 14px;scrollbar-width:none}
+.ps-ptabs a{padding:9px 14px;font-weight:600;font-size:14.5px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px}
+.ps-ptabs a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
 .ps-tabs{display:flex;gap:4px;margin:18px 0 12px;border-bottom:1px solid var(--line)}
 .ps-tabs a{padding:9px 14px;font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
 .ps-tabs a.on{color:var(--text);border-bottom-color:var(--accent)}

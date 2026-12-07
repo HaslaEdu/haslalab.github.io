@@ -1,0 +1,44 @@
+/* The problems in the rated list (#/problems): every physics olympiad theory problem in the archive, national and
+   international. A contest whose catalogue lists its problems gives one row per problem; one that has only whole
+   papers (a national round with a PDF per year) gives one row per paper. Shared by rate.mjs and build.cjs. */
+'use strict';
+const ABBR={ipho:'IPhO',apho:'APhO',eupho:'EuPhO',nbpho:'NBPhO',opho:'OPhO',physcup:'Physics Cup',ruphox:'RusPhO Final',ruphoy:'Moscow PhO',ruphow:'St Petersburg PhO',
+  wopho:'WoPhO',gpho:'GPhO',ispho:'ISPhO',rmph:'RMPh',plancks:'PLANCKS',izho:'IZhO',inpho:'INPhO',oibf:'OIbF',
+  usapho:'USAPhO',fma:'F=ma',physicsbowl:'Physics Bowl',cpho:'CPhO',jpho:'JPhO',kphe:'KPhO',twpho:'TWPhO',panpho:'PanPhO',vpho:'VPhO',vntst:'VN TST',
+  spho:'SPhO',sphotst:'SPhO TST',aupho:'AuPhO',bpho:'BPhO R1',bphoii:'BPhO R2',dpho:'DPhO',polpho:'PolPhO',swpho:'SwPhO',efo:'EstPhO',
+  obf:'OBF',soif:'SOIF',onf:'ONF',osn:'OSN',azpho:'AzPhO',capphysics:'CAP Physics',rupho:'RusPhO',bpo:'BPO',fipho:'FIPhO',eotvos:'Eötvös',ortvay:'Ortvay',baupc:'BAUPC'};
+const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics Olympiad',eupho:'European Physics Olympiad',
+  nbpho:'Nordic-Baltic Physics Olympiad',opho:'Online Physics Olympiad',physcup:'Physics Cup (Jaan Kalda)',ruphox:'All-Russian Physics Olympiad, final round',
+  ruphoy:'Russian olympiad (Moscow / regional round, grades 9-11)',ruphow:'Russian olympiad (Leningrad / St Petersburg)',wopho:'World Physics Olympiad',
+  gpho:'Gulf Physics Olympiad',ispho:'International Science Physics Olympiad',rmph:'Romanian Master of Physics',plancks:'PLANCKS (university students)',
+  izho:'International Zhautykov Olympiad',inpho:'Indian National Physics Olympiad',oibf:'Ibero-American Physics Olympiad',
+  usapho:'US Physics Olympiad (USAPhO)',fma:'US F=ma exam (first round of the US olympiad)',physicsbowl:'AAPT Physics Bowl',cpho:'Chinese Physics Olympiad (national final)',
+  jpho:'Japan Physics Olympiad',kphe:'Korean Physics Olympiad',twpho:'Taiwan Physics Olympiad',panpho:'Pan Pearl River Delta Physics Olympiad',
+  vpho:'Vietnam national physics olympiad',vntst:'Vietnam IPhO team selection test',spho:'Singapore Physics Olympiad',sphotst:'Singapore IPhO team selection test',
+  aupho:'Australian Science Olympiad (physics)',bpho:'British Physics Olympiad, Round 1',bphoii:'British Physics Olympiad, Round 2',dpho:'German Physics Olympiad (IPhO selection)',
+  polpho:'Polish Physics Olympiad',swpho:'Swiss Physics Olympiad',efo:'Estonian-Finnish / Estonian Physics Olympiad',obf:'Brazilian Physics Olympiad (OBF)',
+  soif:'Brazilian IPhO team selection (SOIF)',onf:'Argentine national physics olympiad (ONF)',osn:'Indonesian national science olympiad, physics (OSN)',
+  azpho:'Azerbaijan Physics Olympiad',capphysics:'Canadian Association of Physicists high-school prize exam',rupho:'All-Russian Physics Olympiad',
+  bpo:'Benelux Physics Olympiad',fipho:'Finnish Physics Olympiad',eotvos:'Eötvös physics competition (Hungary)',ortvay:'Ortvay competition (Hungary, university)',
+  baupc:'Boston Area Undergraduate Physics Competition'};
+const CONTESTS=Object.keys(ABBR);
+function list(THEORY,only){
+  const out=[];
+  for(const c of CONTESTS){
+    if(only&&!only.includes(c))continue;
+    for(const [y,v] of Object.entries(THEORY[c]||{})){
+      const probs=v.p||[];
+      if(probs.length)for(const [code,title] of probs){
+        const f=v.f?.[code]||v.f?.T||{};
+        out.push({id:`${c}-${y}-${code}`,c,y,code,title:String(title),f,paper:f.papers?.en||f.paper||'',whole:!v.f?.[code]&&!!v.f?.T});
+      }
+      else for(const [code,f] of Object.entries(v.f||{})){
+        if(!/^T/.test(code)||!(f.paper||f.papers))continue;
+        const t=f.title?.en||(code==='T'?'Theory paper':'Theory '+code.slice(1));
+        out.push({id:`${c}-${y}-${code}`,c,y,code,title:t,f,paper:f.papers?.en||f.paper||'',whole:false,isPaper:true});
+      }
+    }
+  }
+  return out;
+}
+module.exports={ABBR,NAMES,CONTESTS,list};

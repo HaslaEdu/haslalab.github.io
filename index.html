@@ -1064,7 +1064,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=41c252810d16">
+<link rel="stylesheet" href="site-design.css?v=cfeb93def8bd">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1220,7 +1220,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=b20dec5f905b"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=d00b513b650d"></script>
+<script src="purpose.js?v=7deaa1a70548"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=c400bfbbe528"></script>
@@ -1239,7 +1239,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=6b40f197c3f3"></script>
-<script src="problemset.js?v=bddb2be90b72"></script>
+<script src="problemset.js?v=bad8a10ecad7"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
@@ -1259,8 +1259,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=dac0c0642cd6"></script>
-<script src="haneul.js?v=5aa9b0d21785"></script>
+<script src="ai-chat.js?v=adac4e9a19c8"></script>
+<script src="haneul.js?v=03ca3d882a68"></script>
 <script src="site-tour.js?v=43a520d0627a"></script>
 <script>
 "use strict";
@@ -11303,7 +11303,7 @@ function setDocTitle(first, second){
   }
   else if(first==="comps")       parts.push(d.hComps);
   else if(first==="community")   parts.push(d.navComm);
-  else if(first==="problems")    parts.push(lang==="ko"?"문제":"Problems");
+  else if(first==="problems")    parts.push(lang==="ko"?"올림피아드 기출":"Olympiad problems");
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
   else if(first==="achievements")parts.push(lang==="ko"?"업적":"Achievements");
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
@@ -11420,7 +11420,8 @@ const siteDataLoader=window.HL_RUNTIME&&window.HL_CATALOGUE?window.HL_RUNTIME.cr
 }):null;
 let siteRenderSeq=0;
 
-/* Six places in the top menu: Home, Problems (the rated list), Practice, Learn, Olympiad and Community.
+/* Five places in the top menu: Home, Practice (with the rated olympiad problems as one of its tabs), Learn, Olympiad
+   and Community.
    The Workshop is reached from Home, the footer and the phone's Me tab.
    Practice (today's problems, the league, problem search) has no bar of its own; Learn, Olympiad and the Workshop each
    have one under the header. About, HaslaEdu and the theme switch are in the footer. */
@@ -11436,7 +11437,7 @@ function sitePlace(active,hash){
   if(active==="home")return "home";
   if(active==="me")return "me";
   if(active==="community")return "community";
-  if(active==="problems")return "problems";
+  if(active==="practice")return "practice";
   if(active==="learn"&&PRACTICE_ROUTE(hash))return "practice";
   return siteSection(active,hash)||"";
 }
@@ -11460,14 +11461,15 @@ function sectionLinks(section){
     ["#/learn/practice?mode=class",ko?"학급":LX("Classes"),()=>false]];
   return [];
 }
-/* the top-menu places, and the six on a phone's bottom bar (홈 · 문제 · 연습 · 올림피아드 · 커뮤니티 · 나; Learn is home's first link) */
+/* the top-menu places, and the five on a phone's bottom bar (홈 · 연습 · 올림피아드 · 커뮤니티 · 나; Learn is home's first link).
+   The rated olympiad problems (#/problems) are a tab of practice, so the menu marks practice there. */
 function siteMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/problems","problems",lang==="ko"?"문제":LX("Problems")],["#/learn/practice","practice",d.navPractice],["#/learn","learn",d.navLearn],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
+  return [["#/","home",d.navHome],["#/learn/practice","practice",d.navPractice],["#/learn","learn",d.navLearn],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/problems","problems",lang==="ko"?"문제":LX("Problems")],["#/learn/practice","practice",d.navPractice],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/practice","practice",d.navPractice],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11580,7 +11582,7 @@ function render(){
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }
   else if(first==="community"){   html=viewCommunity(); active="community"; }
-  else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="problems"; }
+  else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="practice"; }
   else if(first==="ranking"){     html=viewLeagueRanking(); active="learn"; }
   else if(first==="achievements"){html=viewAchievements(); active="me"; }
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }

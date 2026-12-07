@@ -52,7 +52,9 @@ test('problem search lives under Practice: the tab row of the practice frame end
   const fs=require('node:fs'),path=require('node:path'),read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
   assert.match(read('practice.html'),/<div class="tabbar" id="tabbar"><div class="tabs" id="tabs" role="tablist"><\/div><a class="tabfind" id="tabFind" href="\/#\/learn\/physics\/search" target="_top">찾기<\/a><\/div>/);
   const js=read('practice.js');assert.match(js,/tabFind:'찾기'/);assert.match(js,/tabFind:'Search'/);
-  /* the tabs, in the order of the plan: today, by exam, review, sets, class, league, then the books and past papers */
-  assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['custom',tr\('tabCustom'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\],\['mock',tr\('tabMock'\)\],\['bank',tr\('tabBank'\)\],\['contest',tr\('tabContest'\)\]\]/);
+  /* the tabs, kept simple: today, by exam, review, the olympiad problems (a page of the site), class, league */
+  assert.match(js,/\[\['today',tr\('tabToday'\)\],\['tracks',tr\('tabTracks'\)\],\['review',[^\]]+\],\['ps',tr\('tabPs'\)\],\['class',tr\('tabClass'\)\],\['league',tr\('tabLeague'\)\]\]/);
+  assert.match(js,/<a class="tablink" role="tab" href="\/#\/problems" target="_top"/);
+  assert.match(read('problemset.js'),/<nav class="ps-ptabs"/,'the olympiad problems page shows the practice tabs');
   const index=read('index.html');assert.match(index,/const PRACTICE_ROUTE=h=>\/\^#\\\/\(learn\\\/practice\|learn\\\/physics\\\/search\|ranking\)/);
 });
