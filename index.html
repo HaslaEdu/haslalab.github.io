@@ -11165,7 +11165,7 @@ function ppMaybeAsk(){
   try{sessionStorage.removeItem("hlAskPurpose");}catch(e){}
   ppOpen();
 }
-addEventListener("hashchange",()=>setTimeout(ppMaybeAsk,900));
+if(typeof addEventListener==="function")addEventListener("hashchange",()=>setTimeout(ppMaybeAsk,900));
 function ppOpen(){
   const P=window.HL_PURPOSE;if(!P)return;let token="";try{token=cmTok()||"";}catch(e){}
   const lf=cmLF(),guest=!token&&lf;if(guest)lf.addStyle(document);
