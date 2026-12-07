@@ -213,10 +213,14 @@
     const pw=w.slice(0,w.length-t.length);if(w.endsWith(t)&&PREFIX[pw]!=null)return 1/PREFIX[pw];
     return null;   /* a unit we cannot convert */
   }
+  /* what was typed, as the calculator form: an answer written in LaTeX (the equation editor's output) is read with its unit apart */
+  function typedForm(input){
+    let raw=String(input??'').trim().replace(/^\$+|\$+$/g,'').trim();
+    if(raw&&/[\\{}]/.test(raw)){const a=answerOf('$'+raw+'$');if(a)raw=a.kind==='num'?String(a.value)+(a.unit?' '+a.unit:''):fromLatex(a.tex);}
+    return raw;
+  }
   function grade(input,spec,tol=0.01){
-    let raw=String(input??'').trim().replace(/^\$+|\$+$/g,'').trim();if(!raw)return{state:'empty'};
-    /* an answer written in LaTeX (the equation editor's output): read it as the calculator form, its unit apart */
-    if(/[\\{}]/.test(raw)){const a=answerOf('$'+raw+'$');if(a)raw=a.kind==='num'?String(a.value)+(a.unit?' '+a.unit:''):fromLatex(a.tex);}
+    let raw=typedForm(input);if(!raw)return{state:'empty'};
     const ans=spec&&spec.kind?spec:answerSpec(spec?.answer,spec?.unit);if(!ans)return{state:'form'};
     tol=tol>0?tol:0.01;
     if(ans.kind==='num'){
@@ -247,6 +251,97 @@
     sign:['크기는 맞지만 부호가 반대예요.','Right size, wrong sign.'],units:['단위를 확인하세요. 10의 거듭제곱이 다르거나 바꿀 수 없는 단위예요.','Check the unit: the power of ten is off, or the unit cannot be converted.'],
     wrong:['틀렸어요.','Not correct.'],vars:['문제에 없는 기호를 썼어요.','You used a symbol the answer does not use.'],
     form:['식을 읽을 수 없어요. 예: 2*sqrt(g*L), 3.2e4, 12 m/s','Cannot read this. Try 2*sqrt(g*L), 3.2e4, 12 m/s'],empty:['답을 입력하세요.','Type an answer.']};
+  STATES.ambiguous=['두 가지로 읽을 수 있는 식이에요. 괄호를 넣어 주세요.','This can be read two ways. Add brackets.'];
+  STATES.undecided=['맞는지 정할 수 없어요. 식을 다른 꼴로 써 보세요.','We could not decide whether this is right. Write it another way.'];
+
+  /* ── a fuller verdict (the Workshop's problem writer, teach-write.js, and the Showcase that grades its problems):
+     grade's states, plus conditions on symbols ("m>0, theta<pi/2": where a formula is compared), 'undecided' when a
+     formula cannot be compared at enough points, 'ambiguous' when the answer is right only once a denominator is put
+     in brackets (1/2m read as m/2 but meant as 1/(2m)), and for a symbol the answer does not use, the answer's symbol
+     it most likely meant. The server grades with this same function, so the author's preview is the solver's verdict. */
+  function parseConds(src){
+    const out={},bad=[];
+    for(const piece of String(src||'').split(/[,;\n]+/)){
+      const s=piece.trim().replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/≠/g,'!=');if(!s)continue;
+      const m=/^(.+?)\s*(>=|<=|!=|>|<)\s*(.+)$/.exec(s);let name=null,val=NaN;
+      if(m){try{const a=parse(m[1]);if(a.k==='v')name=a.v;}catch(e){}try{const b=parse(m[3]);if(!vars(b).size)val=evaluate(b,{});}catch(e){}}
+      if(!name||!Number.isFinite(val)){bad.push(s);continue;}
+      const c=out[name]||(out[name]={});
+      if(m[2][0]==='>')c.lo=Math.max(c.lo??-Infinity,val);else if(m[2][0]==='<')c.hi=Math.min(c.hi??Infinity,val);else c.ne=val;
+    }
+    return{vars:out,bad};
+  }
+  function sampler(conds){
+    let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    return name=>{const c=conds&&conds[name]||{},r=rnd();
+      if(c.lo!=null&&c.hi!=null&&c.hi>c.lo)return c.lo+(c.hi-c.lo)*(0.1+0.8*r);
+      if(c.lo!=null)return c.lo+0.6+2.4*r;
+      if(c.hi!=null)return c.hi-0.6-2.4*r;
+      return 0.6+2.4*r;};
+  }
+  function compareAt(ast,ans,conds){
+    const pick=sampler(conds);let finite=0;
+    for(let t=0;t<10;t++){
+      const env=Object.fromEntries(ans.vars.map(v=>[v,pick(v)]));
+      let a,b;try{a=evaluate(ans.ast,env);b=evaluate(ast,env);}catch(e){return{ok:false,error:'syntax'};}
+      if(!Number.isFinite(a)&&!Number.isFinite(b))continue;
+      if(!Number.isFinite(a)||!Number.isFinite(b))return{ok:false};
+      finite++;if(!(Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(a))))return{ok:false};
+    }
+    return finite>=3?{ok:true}:{ok:false,undecided:true};
+  }
+  function gradeExpr(raw,ans,conds){
+    let ast;try{ast=parse(raw);}catch(e){return{state:'form'};}
+    const extra=[...vars(ast)].filter(v=>!ans.vars.includes(v));
+    if(extra.length)return{state:'vars',used:extra};
+    const r=compareAt(ast,ans,conds);
+    if(r.ok)return{state:'correct'};if(r.error)return{state:'form'};if(r.undecided)return{state:'undecided'};
+    if(compareAt({k:'neg',a:ast},ans,conds).ok)return{state:'sign'};
+    return{state:'wrong'};
+  }
+  const edits=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];};
+  /* the answer's symbol a stray one most likely stands for: another case, a missing or extra subscript, a Greek letter
+     written as its Latin look-alike, or one letter off */
+  function meant(sym,known){
+    const base=s=>s.split('_')[0],look={w:'omega',u:'mu',v:'nu',p:'rho',t:'tau',a:'alpha',b:'beta',l:'lambda',o:'theta',f:'phi'};
+    return known.find(k=>k.toLowerCase()===sym.toLowerCase())||known.find(k=>base(k)===base(sym))||known.find(k=>look[sym]===k||look[base(sym)]===base(k))
+      ||known.find(k=>k.length>1&&sym.length>1&&edits(k,sym)<=1)||null;
+  }
+  /* the same answer with the run of factors after a slash put in brackets: 1/2m → 1/(2 m), g/2L → g/(2 L) */
+  function bracketed(raw){
+    let tk;try{tk=tokenize(raw);}catch(e){return null;}
+    const out=[];let changed=false,i=0;
+    const atomEnd=j=>{const t=tk[j];if(!t)return -1;let k=j;
+      if(t.t==='('){let d=0;for(;k<tk.length;k++){if(tk[k].t==='(')d++;else if(tk[k].t===')'&&!--d)break;}if(k>=tk.length)return -1;}
+      else if(t.t==='f'){if(tk[k+1]?.t==='('){k=atomEnd(k+1);if(k<0)return -1;}else{k=atomEnd(k+1);if(k<0)return -1;}}
+      else if(t.t!=='n'&&t.t!=='v')return -1;
+      if(tk[k+1]?.t==='^'){const e=tk[k+2]?.t==='-'?k+3:k+2;const z=atomEnd(e);if(z<0)return -1;k=z;}
+      return k;};
+    const str=t=>t.t==='n'?String(t.v):t.t==='v'||t.t==='f'?t.v:t.t;
+    while(i<tk.length){
+      out.push(str(tk[i]));
+      if(tk[i].t==='/'&&!changed){
+        let j=i+1,n=0,end=i;
+        for(;;){const z=atomEnd(j);if(z<0)break;n++;end=z;j=z+1;const nx=tk[j];if(!nx||!['n','v','f','('].includes(nx.t))break;}
+        if(n>=2){out.push('('+tk.slice(i+1,end+1).map(str).join(' ')+')');i=end+1;changed=true;continue;}
+      }
+      i++;
+    }
+    return changed?out.join(' '):null;
+  }
+  function verdict(input,spec,tol=0.01,opts={}){
+    const raw=typedForm(input);if(!raw)return{state:'empty'};
+    const ans=spec&&spec.kind?spec:answerSpec(spec?.answer,spec?.unit);if(!ans)return{state:'form'};
+    const conds=opts&&opts.conds?(typeof opts.conds==='string'?parseConds(opts.conds).vars:opts.conds):null;
+    const one=r=>ans.kind==='num'?grade(r,ans,tol):gradeExpr(r,ans,conds);
+    let g=one(raw);
+    if(g.state==='vars'){const sug={};for(const v of g.used||[]){const k=meant(v,ans.vars||[]);if(k)sug[v]=k;}g={...g,meant:sug};}
+    if(['wrong','close','form','vars','units'].includes(g.state)){
+      const alt=bracketed(raw);
+      if(alt){const h=one(alt);if(h.state==='correct')return{state:'ambiguous',suggest:alt,was:g.state};}
+    }
+    return g;
+  }
   function preview(input){try{return toTex(parse(input));}catch(e){return null;}}
-  return {parse,evaluate,vars,toTex,fromLatex,answerOf,check,preview,texVar,GREEK_CHAR,answerSpec,grade,STATES};
+  return {parse,evaluate,vars,toTex,fromLatex,answerOf,check,preview,texVar,GREEK_CHAR,answerSpec,grade,verdict,parseConds,bracketed,STATES};
 });

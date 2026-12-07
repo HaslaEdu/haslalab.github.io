@@ -375,6 +375,9 @@
     if(['easy','medium','hard','olympiad'].includes(o.level))out.level=o.level;
     if(o.source&&typeof o.source==='object'&&['own','cited','permitted'].includes(o.source.kind))out.source={kind:o.source.kind,text:s(o.source.text,200)};
     const f=figOf(o);if(f)out.fig={...f,...(o.fig.scene&&typeof o.fig.scene==='object'?{scene:o.fig.scene}:{})};
+    /* a problem from the writer (teach-write.js): its parts, sub-parts, hints, rating and the rest come back through the
+       writer's own cleaning */
+    const W=window.HL_TEACH_WRITE;if(W&&(o.title||o.hints||Number.isInteger(o.rating)||o.topic||(o.parts||[]).some(x=>x&&(x.kind||x.label)))){const w=W.toOwn(W.fromOwn(o));for(const k of ['parts','title','hints','rating','topic','rights','fig'])if(w[k]!=null)out[k]=k==='fig'&&out.fig?{...out.fig,alt:w.fig.alt}:w[k];}
     return out;};
   const cleanItem=x=>{if(!x||typeof x!=='object'||typeof x.key!=='string')return null;const it={key:x.key.slice(0,80),pts:Math.max(0,Math.min(100,+x.pts||0))};
     if(x.own){const o=cleanOwn(x.own);if(!o)return null;it.own=o;}else if(!/^[a-z0-9]+:[^\s<>"]{1,70}$/i.test(it.key))return null;
@@ -450,17 +453,22 @@
         if(at>=0){paper.items[at].own=own;}else{key='own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);paper.items.push({key,pts,own,...(bp?.unit?{bp:{unit:bp.unit.slice(0,40),level:'apply'}}:{})});}
         save();paintItems();return key;},
       saveToStorage:(own,out)=>saveProblem({key:'own:1',pts:3,own},out),
-      shareOne:(own,say)=>shareOne(own,say)});
+      shareOne:(own,say,opts)=>shareOne(own,say,opts),height,
+      /* the writer's drafts in the member's storage (보관함): problem files that also carry the draft */
+      cloud:{on:()=>!!token(),list:async()=>(await api('/api/workshop/storage?kind=problem')).files||[],get:getDoc,
+        put:({id,name,folder,data})=>putDoc({id,name,folder,kind:'problem',data})}});
   }
-  async function shareOne(own,say){
+  async function shareOne(own,say,opts={}){
     if(!SM()||!HS())return;if(!token()){say(SH.login,'bad');return;}
-    const title=(own.q||'').replace(/\$[^$]*\$/g,'…').replace(/\s+/g,' ').trim().slice(0,60)||(ko?'문제':'Problem');
+    const title=(opts.title||own.title||(own.q||'').replace(/\$[^$]*\$/g,'…').replace(/\s+/g,' ').trim()).slice(0,60)||(ko?'문제':'Problem');
     const one={title,items:[{key:'own:1',pts:(own.parts||[]).reduce((a,p)=>a+(+p.pts||0),0)||3,own}]};
     const thumbnail=SM().paperThumb({title,items:[{own}]},lang);
-    const values={title,description:'',topic:SM().topicGuess([])};
+    const sharedId=Number.isInteger(opts.shared?.id)?opts.shared.id:null;
+    const values={title,description:'',topic:SM().TOPICS.includes(opts.topic)?opts.topic:SM().topicGuess([]),tags:own.community?[ko?'커뮤니티':'community']:[]};
     const build=fv=>SM().publishInput({type:'set',form:fv,payload:SM().paperPayload(one,lang),thumbnail});
-    SM().dialog({lang,type:'set',values,thumbnail,shared:null,build,publish:input=>HS().publish(input),update:()=>Promise.reject(new Error('no')),unpublish:()=>Promise.resolve(),
-      onDone:r=>{if(r.id){say(ko?'공유했어요. 작품 공유에서 누구나 풀 수 있어요.':'Shared. Anyone can solve it in the Showcase.','ok');HS().open(r.id);}},errText:e=>T.err[e.code]||'',height});
+    SM().dialog({lang,type:'set',values,thumbnail,shared:sharedId?{id:sharedId,published:true}:null,build,publish:input=>HS().publish(input),
+      update:input=>sharedId?HS().update(sharedId,input):Promise.reject(new Error('no')),unpublish:()=>sharedId?HS().unpublish(sharedId):Promise.resolve(),
+      onDone:r=>{const id=r.id||sharedId;if(r.unpublished){opts.onShared?.(null);return;}if(id){opts.onShared?.(id);say(ko?'공유했어요. 작품 공유에서 누구나 풀 수 있어요.':'Shared. Anyone can solve it in the Showcase.','ok');HS().open(id);}},errText:e=>T.err[e.code]||'',height});
   }
   /* what is shared: the paper's own fields, never its storage reference or the share record itself */
   const sharePayload=()=>SM().paperPayload(paper,lang);
