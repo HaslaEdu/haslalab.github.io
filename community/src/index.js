@@ -306,6 +306,15 @@ const galleryRouter = createGalleryRouter({HttpError, needUser, limit, now, text
 /* a post goes to a built-in board of the main gallery or to an open minor gallery */
 const postBoard = async (env, board, me) => BOARDS.includes(board) ? board : isNational(board) ? (await nationalOf(env, me) === board ? board : null) : (await activeGallery(env, board)) ? board : null;
 /* the member's country board (n-kr, ...) from the account's country (learner-profile.js), or null */
+/* the role and school a member chose to show (learner-profile.js): only the keys that are set, nothing on an older table */
+async function publicIdentity(env, userId) {
+  let w = null;
+  try { w = await env.DB.prepare("SELECT role,school,school_public FROM learner_profile WHERE user_id=?").bind(userId).first(); } catch { return {}; }
+  const out = {};
+  if (["student", "teacher", "professor"].includes(w?.role)) out.identity = w.role;
+  if (w?.school_public && w.school) out.school = w.school;
+  return out;
+}
 async function nationalOf(env, me) {
   if (!me) return null;
   let row = null;
@@ -697,10 +706,7 @@ async function handle(req, env, url, ctx) {
     ]);
     const counts = { posts: postCount.results[0].n, comments: commentCount.results[0].n };
     return {
-      profile: { nickname: user.nickname, avatar: user.avatar || null, role: user.role === "admin" ? "admin" : "user",
-        ...(await env.DB.prepare("SELECT role,school,school_public FROM learner_profile WHERE user_id=?").bind(user.id).first()
-          .then(w => ({ identity: ["student", "teacher", "professor"].includes(w?.role) ? w.role : null, school: w?.school_public ? w.school || null : null }))
-          .catch(() => ({ identity: null, school: null }))) },
+      profile: { nickname: user.nickname, avatar: user.avatar || null, role: user.role === "admin" ? "admin" : "user", ...(await publicIdentity(env, user.id)) },
       counts, tab, posts: tab === "posts" ? activity.results : [], comments: tab === "comments" ? activity.results : [],
       total: counts[tab], page, per: PAGE,
     };

@@ -15,7 +15,8 @@ const MONDAY=Date.parse('2026-11-23T01:00:00Z')/1000;
 function setup(){
   const db=new DatabaseSync(':memory:');
   const D1={async batch(s){const out=[];for(const x of s)out.push(await x.all());return out;},prepare(sql){let args=[];return{bind(...a){args=a;return this;},async first(){return db.prepare(sql).get(...args)||null;},async all(){return{results:db.prepare(sql).all(...args)};},async run(){const r=db.prepare(sql).run(...args);return{meta:{last_row_id:Number(r.lastInsertRowid)}};}};}};
-  db.exec('CREATE TABLE users (id INTEGER PRIMARY KEY, nickname TEXT, avatar TEXT, deleted INTEGER NOT NULL DEFAULT 0)');
+  db.exec('CREATE TABLE users (id INTEGER PRIMARY KEY, nickname TEXT, avatar TEXT, deleted INTEGER NOT NULL DEFAULT 0, exam_tokens REAL DEFAULT 3, exam_half INTEGER DEFAULT 0)');
+  db.exec('CREATE TABLE IF NOT EXISTS lab_ledger (id INTEGER PRIMARY KEY, user_id INTEGER, delta REAL, reason TEXT, note TEXT, created_at INTEGER)');
   for(let i=1;i<=120;i++)db.prepare('INSERT INTO users(id,nickname) VALUES(?,?)').run(i,'member'+i);
   let t=MONDAY;
   const deps={HttpError:H,bad,now:()=>t,clientIp:()=>'1.2.3.4',needUser:u=>{if(!u)throw new H(401,'login_required');return u;},limit:async()=>{}};
