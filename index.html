@@ -1068,7 +1068,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=9d7a2cd9e7c0">
+<link rel="stylesheet" href="site-design.css?v=1d85e1a82f18">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -6000,7 +6000,7 @@ function viewWorkshop(){
       <p class="learn-tool-copy">${ko?"학급·동아리를 운영하고, 수업과 동아리 활동에 쓸 문제·시험지·그림·시뮬레이션을 만드는 곳입니다.":LX("Run your classes and clubs, and make problems, tests, figures and simulations for them.")}</p></div>
     <section class="hl-home-cover ws-cover"><a class="ws-figbox" href="#/workshop/draw">${fig}</a><div class="hl-cover-info">
       <p class="eyebrow">${wsTitle("draw")}</p><h2>${ko?"값으로 그리는 물리 그림":LX("Physics figures drawn by value")}</h2>
-      <p>${ko?"빗면, 도르래, 용수철, 회로를 각도와 길이를 넣어 정확하게 그립니다. 힘 화살표와 기호를 붙이고, 그린 그림을 그대로 시뮬레이션으로 돌려 봅니다. 문제 사진을 올리면 AI가 그림을 옮겨 그려 줍니다.":LX("Draw inclines, pulleys, springs and circuits with exact angles and lengths, label forces, and run the figure as a simulation. Upload a problem photo and AI redraws its figure.")}</p>
+      <p>${ko?"빗면, 도르래, 용수철, 회로를 각도와 길이를 넣어 정확하게 그립니다. 힘 화살표와 기호를 붙이고, 그린 그림을 그대로 시뮬레이션으로 돌려 봅니다. 문제 사진을 올리면 AI가 그림을 옮겨 그려 줍니다.":LX("Draw inclines, pulleys and circuits to exact sizes, label the forces, and run the figure as a simulation.")}</p>
       <p><a class="oly-go" href="#/workshop/draw">${ko?"그림 그려 보기":LX("Start drawing")}</a></p></div></section>
     <div class="oly-cards">
       ${olyCard("wsClasses",UI[lang].navClass,"#/classes",ko?"열기":LX("Open"),`<ul class="oly-list">${row("#/classes",ko?"내 학급·동아리":LX("My classes and clubs"),ko?"스트림, 과제, 미팅, 귓속말, 자료":LX("Stream, classwork, meetings, whispers, materials"))}${row("#/classes",ko?"학급 만들기 · 코드로 들어가기":LX("Create a class or join with a code"),ko?"선생님·동아리장은 학급을 만들고 학생은 6자리 코드로 들어옵니다":LX("Teachers and club leaders create one; students join with a 6-character code"))}</ul>`)}
