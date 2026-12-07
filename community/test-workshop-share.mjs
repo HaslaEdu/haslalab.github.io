@@ -335,3 +335,29 @@ test('a problem from the writer: published only when complete, answers numbered,
   assert.deepEqual(rc.attempts['own:c#2'],[{n:1,state:'correct',assisted:true}]);
   assert.equal((await r(path+'/ratings','GET',null,null)).attempts,null,'a guest has no attempts here');
 });
+
+test('the Practice rating list reads shared sets with a gradeable problem: their rating, solvers and the member\'s state; hidden and answerless sets stay out',async()=>{
+  const r=setup();
+  const own={title:'Cart',q:'A cart of mass $m$ rolls down height $h$.',answer:'',unit:'',sol:'Energy.',community:true,rating:2000,topic:'em',rights:true,source:{kind:'own',text:''},
+    parts:[{label:'a',q:'Speed?',kind:'expr',answer:'sqrt(2*g*h)',tol:1,pts:2},{label:'b',q:'Time?',kind:'num',answer:'1.01',unit:'s',tol:2,pts:2}]};
+  const a=await r('/api/share','POST',{type:'set',title:'Cart',topic:'mechanics',payload:{items:[{key:'own:c',pts:5,own},{key:'ap1:3'}]}},ana);
+  r.tick(10);
+  const legacy=await r('/api/share','POST',{type:'set',title:'Old',payload:{items:[{key:'own:q1',own:{q:'A car moves.',answer:'2',level:'easy'}}]}},bo);
+  r.tick(10);
+  await r('/api/share','POST',{type:'set',title:'Keys only',payload:{items:[{key:'ap1:3'}]}},bo);
+  await r('/api/share','POST',{type:'set',title:'Choices only',payload:{items:[{key:'own:x',own:{q:'Pick.',answer:'',choices:['a','b'],correct:0}}]}},bo);
+  const hid=await r('/api/share','POST',{type:'set',title:'Hidden',payload:{items:[{key:'own:h',own:{q:'Q.',answer:'1'}}]}},cy);
+  await r('/api/share/'+hid.id,'DELETE',null,staff);
+  let list=(await r('/api/share/rated','GET',null,null)).items;
+  assert.deepEqual(list.map(x=>x.id),[legacy.id,a.id],'newest first, only sets with a gradeable problem');
+  assert.equal(list[0].rating,1000,'an older problem starts at its level');assert.equal(list[0].parts,1);
+  assert.equal(list[1].rating,2000);assert.equal(list[1].parts,2);assert.equal(list[1].topic,'mechanics');assert.equal(list[1].author,'ana');assert.equal(list[1].preview,'Cart');
+  assert.equal(list[1].mine,undefined,'a guest has no state');
+  await r('/api/share/'+a.id+'/attempt','POST',{key:'own:c',part:0,answer:'sqrt(2*g*h)'},bo);
+  list=(await r('/api/share/rated','GET',null,bo)).items;
+  const row=list.find(x=>x.id===a.id);
+  assert.equal(row.solved,1);assert.equal(row.mine,'tried','one of two parts right');assert.ok(row.rating<2000,'a solved part loses rating');
+  await r('/api/share/'+a.id+'/attempt','POST',{key:'own:c',part:1,answer:'1.01 s'},bo);
+  assert.equal((await r('/api/share/rated','GET',null,bo)).items.find(x=>x.id===a.id).mine,'solved');
+  assert.equal((await r('/api/share/rated','GET',null,cy)).items.find(x=>x.id===a.id).mine,null);
+});

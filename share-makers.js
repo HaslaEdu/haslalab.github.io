@@ -24,6 +24,7 @@
       topics:{mechanics:'역학',em:'전자기',thermal:'열 · 통계',optics:'광학',fluids:'유체역학',quantum:'양자역학',relativity:'상대론',solid:'고체물리',astro:'천체',experiment:'실험',waves:'파동',modern:'현대물리',other:'기타'},
       publish:'공유하기',update:'공유 내용 업데이트',unpublish:'공유 취소',cancel:'닫기',sending:'올리는 중…',done:'작품 공유에 올렸습니다.',updated:'공유 내용을 고쳤습니다.',unpublished:'공유를 취소했습니다. 다시 공유하면 같은 작품으로 올라갑니다.',
       view:'작품 공유에서 보기',unpubAsk:'공유를 취소할까요? 작품 공유 목록에서 사라집니다.',hint:'설명은 글로만 보입니다. **굵게**, `코드`, "- "로 시작하는 줄, https 링크만 꾸며집니다.',
+      rated:'답이 있는 문제는 공유하면 연습 → 레이팅 문제에 자동으로 실려, 다른 사람이 내 레이팅에 맞춰 골라 풀 수 있습니다.',ratedLink:'레이팅 문제 보기',
       err:{bad_title:'제목을 1~80자로 적어 주세요.',bad_description:'설명은 3000자까지입니다.',bad_howto:'사용 방법은 3000자까지입니다.',bad_notes:'참고 · 출처는 2000자까지입니다.',bad_tags:'태그는 20자 안의 낱말로 8개까지입니다.',
         bad_topic:'분야를 고르세요.',bad_thumbnail:'미리보기 그림을 쓸 수 없습니다.',bad_payload:'올릴 내용이 비어 있거나 형식이 맞지 않습니다.',payload_too_large:'내용이 너무 큽니다.',bad_type:'올릴 수 없는 종류입니다.',
         problem_incomplete:'문제가 아직 다 채워지지 않았습니다. 마지막 단계의 확인 목록을 보세요.',login_required:'로그인하세요.',hidden_by_staff:'운영진이 숨긴 작품이라 다시 올릴 수 없습니다.',rate_limited:'오늘 올릴 수 있는 수를 넘었습니다. 잠시 뒤에 다시 해 주세요.',not_owner:'내 작품만 고칠 수 있습니다.',not_found:'작품을 찾지 못했습니다.',network:'서버에 연결하지 못했습니다.',bad_request:'입력을 확인해 주세요.'}},
@@ -32,6 +33,7 @@
       topics:{mechanics:'Mechanics',em:'Electromagnetism',thermal:'Thermal and statistical',optics:'Optics',fluids:'Fluid mechanics',quantum:'Quantum mechanics',relativity:'Relativity',solid:'Solid-state physics',astro:'Astrophysics',experiment:'Experiment',waves:'Waves',modern:'Modern physics',other:'Other'},
       publish:'Share',update:'Update the shared copy',unpublish:'Stop sharing',cancel:'Close',sending:'Sharing…',done:'Shared in the gallery.',updated:'Updated.',unpublished:'No longer shared. Sharing again brings back the same project.',
       view:'View in the gallery',unpubAsk:'Stop sharing? It leaves the gallery.',hint:'Descriptions are plain text: **bold**, `code`, lines starting "- " and https links are drawn.',
+      rated:'A shared problem with an answer appears in Practice → Rated problems automatically, where others pick it by their rating.',ratedLink:'See rated problems',
       err:{bad_title:'Give it a title of 1–80 characters.',bad_description:'The description is limited to 3000 characters.',bad_howto:'"How to use it" is limited to 3000 characters.',bad_notes:'Notes are limited to 2000 characters.',bad_tags:'Up to 8 tags of at most 20 characters.',
         bad_topic:'Pick a topic.',bad_thumbnail:'The thumbnail cannot be used.',bad_payload:'There is nothing to share, or it is not in the right form.',payload_too_large:'It is too large to share.',bad_type:'This kind cannot be shared.',
         problem_incomplete:'The problem is not complete yet. See the checklist on the last step.',login_required:'Log in first.',hidden_by_staff:'Staff hid this project, so it cannot be shared again.',rate_limited:'You have shared as much as today allows. Try again later.',not_owner:'You can only edit your own.',not_found:'Not found.',network:'Could not reach the server.',bad_request:'Check the fields.'}}
@@ -153,6 +155,7 @@
         <div class="sh-two"><label>${T.tags}<input name="tags"></label>
           <label>${T.topic}<select name="topic">${TOPICS.map(k=>`<option value="${k}">${T.topics[k]}</option>`).join('')}</select></label></div>
         <p class="help">${T.hint}</p>
+        ${o.type==='set'?`<p class="help sh-rated">${T.rated} <a href="/#/learn/practice?mode=list" target="_top">${T.ratedLink} →</a></p>`:''}
         <div class="sh-thumb"><span class="note">${T.thumb}</span><span data-thumb></span></div>
       </div>
       <ul class="sh-errs" role="alert"></ul><p class="note sh-msg" role="status"></p>

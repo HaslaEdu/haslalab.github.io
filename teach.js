@@ -201,11 +201,18 @@
   /* a problem's place in the blueprint: what the teacher picked, else the bank's unit and "understanding" */
   const bpOf=(p,item)=>({unit:p.bp?.unit??(item?unitName(item.unit):''),level:LEVELS.includes(p.bp?.level)?p.bp.level:'understand'});
 
-  const state={tab:['vary','tpl','ai','write'].includes(params.get('tab'))?params.get('tab'):'paper',tplOut:[],src:'ap1',unit:'',level:'',q:'',shown:30,list:[],source:null,variants:[],busy:false,me:null,plan:null,classes:null};
+  /* two Workshop pages share this file: 문제 제작 (part=problem: write by hand first, then numbers changed or AI, the way
+     the Nova AI maker groups them) and 시험지 제작 (part=paper: the paper alone). A step that needs the other page moves
+     the top window there. */
+  const PART=params.get('part')==='paper'?'paper':'problem',PROBLEM_TABS=['write','tpl','vary','ai'];
+  const state={tab:PART==='paper'?'paper':PROBLEM_TABS.includes(params.get('tab'))?params.get('tab'):'write',tplOut:[],src:'ap1',unit:'',level:'',q:'',shown:30,list:[],source:null,variants:[],busy:false,me:null,plan:null,classes:null};
 
   function shell(){
-    $('app').innerHTML=`<div class="head"><div><h1>${T.title}</h1><p class="lede">${T.lede}</p></div></div>
-      <div class="seg tabs" role="tablist">${[['write',ko?'직접 쓰기':'Write a problem'],['paper',T.tabPaper],['tpl',T.tabTpl],['vary',T.tabVar],['ai',X.tabAi]].map(([k,n])=>`<button type="button" role="tab" aria-selected="${state.tab===k}" data-tab="${k}" class="${state.tab===k?'on':''}">${n}</button>`).join('')}
+    if(PART==='problem'&&state.tab==='paper'){try{window.top.location.hash='#/workshop/paper';return;}catch(e){}}
+    if(PART==='paper'&&state.tab!=='paper'){try{window.top.location.hash='#/workshop/make?tab='+state.tab;return;}catch(e){}}
+    const tabs=PART==='paper'?[]:[['write',ko?'직접 쓰기':'Write a problem'],['tpl',T.tabTpl],['vary',T.tabVar],['ai',X.tabAi]];
+    $('app').innerHTML=`<div class="head"><div><h1>${PART==='paper'?(ko?'시험지 제작':'Test papers'):(ko?'문제 제작':'Problems')}</h1><p class="lede">${PART==='paper'?T.lede:(ko?'문제를 직접 쓰거나, 템플릿·숫자 바꾸기·AI로 만듭니다. 만든 문제는 시험지 제작에서 시험지로 엮습니다.':'Write a problem yourself, or make one from a template, by changing the numbers, or with AI. Put problems together into a test on the Test papers page.')}</p></div></div>
+      <div class="seg tabs" role="tablist">${tabs.map(([k,n])=>`<button type="button" role="tab" aria-selected="${state.tab===k}" data-tab="${k}" class="${state.tab===k?'on':''}">${n}</button>`).join('')}
         <button type="button" data-class="1">${T.tabClass}</button></div>
       <div id="loginNote"></div><div class="cols${state.tab==='write'?' write-only':''}"><section class="panel" id="bankPanel"></section><section class="panel" id="rightPanel"></section></div>
       <datalist id="bpUnits">${[...(P()?.SUBTOPICS||new Map()).keys()].map(k=>`<option value="${esc(unitName(k))}">`).join('')}</datalist>`;

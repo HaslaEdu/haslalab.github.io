@@ -37,7 +37,7 @@
       right:'정답입니다.',wrong:'오답입니다. 정답은',up:'단계가 올랐습니다',down:'한 단계 쉬운 문제로 갑니다',
       result:'맞힌 문제',of:'/',done:'세션 완료',loading:'문제를 불러오는 중…',failed:'문제를 불러오지 못했습니다.',retry:'다시 시도',
       pdf:'원본 시험지',quit:'← 목록',time:'권장 시간',sec:'초',progress:'해결',skip:'건너뛰기',skipped:'건너뜀',
-      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'문제 목록',paperWhole:'이 PDF는 시험지 전체입니다. {code}번 문제를 찾아 푸세요.',paperPartly:'일부만 풀었다',lsOly:'올림피아드 기출 (아카이브)',lsOurs:'하슬라랩 문제',lsContest:'대회',lsAllContests:'모든 대회',lsAll:'전체',lsAllSrc:'모든 출처',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'하슬라랩 연습 문제, 수능·모의고사 계산 문제, 아카이브의 모든 물리 올림피아드 기출(각국 선발 시험 포함)을 한곳에 모았습니다. 숫자는 문제 레이팅이고, 카드를 누르면 바로 풉니다. 내 레이팅 {r}.',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
+      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'레이팅 문제',paperWhole:'이 PDF는 시험지 전체입니다. {code}번 문제를 찾아 푸세요.',paperPartly:'일부만 풀었다',lsOly:'올림피아드 기출 (아카이브)',lsOurs:'하슬라랩 문제',lsContest:'대회',lsAllContests:'모든 대회',lsAll:'전체',lsAllSrc:'모든 출처',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'내 레이팅에 맞춰 골라 푸는 문제입니다. 하슬라랩 문제, 수능·모의고사 계산 문제, 올림피아드 기출, 워크샵에서 공유된 문제를 레이팅과 티어로 모았습니다. 오늘의 추천·복습은 하슬라랩이 따로 골라 주는 문제입니다.',lsMine:'내 레이팅',lsFit:'내 레이팅에 맞는 문제 ({lo}–{hi})',lsFitShort:'맞춤 ({lo}–{hi})',lsWs:'워크샵',lsTier:'티어',lsProb:'문제',lsArea:'분야',lsState:'상태',lsTried:'시도함',lsPrev:'이전',lsNext:'다음',lsPages:'페이지',lsEmpty:'조건에 맞는 문제가 없습니다. 레이팅 범위나 분야를 바꿔 보세요.',lsProblems:'{n}문제',lsBy:'{a} 작성',lsSolvedBy:'{n}명 풂',tier_b:'브론즈',tier_s:'실버',tier_g:'골드',tier_p:'플래티넘',tier_d:'다이아몬드',tier_r:'루비',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
       bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
       solvedIt:'풀었어요',missedIt:'못 풀었어요',original:'원문 보기',translated:'번역 보기',noKo:'한국어 번역이 아직 없어 원문을 보여 줍니다.',draft:'하슬라랩 작성 풀이 · 검수 전',refFig:'참고 그림',empty:'이 조건의 문제가 더 없습니다. 난이도나 분야를 바꿔 보세요.',
       contestPick:'대회를 고르면 기출 문제가 하나씩 나옵니다. PDF로 풀고, 풀이를 확인한 뒤 스스로 채점하세요.',paper:'문제',solution:'풀이',noContestSol:'이 문제는 공식 풀이가 없습니다.',problems:'문제',another:'다른 문제',figInPdf:'그림은 아래 원본 PDF에서 볼 수 있습니다.',transcribed:'문제 글은 원본 PDF에서 옮겨 적은 것입니다. 원본과 다르면 PDF를 기준으로 하세요.',noteBank:'문항 출처는 문제마다 표시합니다(교재 · 대학 강의). 한국어 번역과 "하슬라랩 작성" 풀이는 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',noteContest:'각 대회의 공식 문제와 풀이이며, 한국어판은 하슬라랩 번역입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',
@@ -96,7 +96,7 @@
       right:'Correct.',wrong:'Incorrect. The answer is',up:'Up one step',down:'Back one step',
       result:'Correct',of:'/',done:'Session complete',loading:'Loading problems…',failed:'Could not load the problems.',retry:'Retry',
       pdf:'Original paper',quit:'← Back',time:'Suggested time',sec:'s',progress:'solved',skip:'Skip',skipped:'skipped',
-      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Problem list',paperWhole:'This PDF is the whole paper. Find problem {code} in it.',paperPartly:'Partly solved',lsOly:'Olympiad papers (archive)',lsOurs:'HaslaLab problems',lsContest:'Contest',lsAllContests:'All contests',lsAll:'All',lsAllSrc:'All sources',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'HaslaLab practice problems, Korean exam calculation problems and every physics olympiad paper in the archive (team selection tests too) in one place. The number is the problem rating; tap a card to solve it. Your rating: {r}.',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
+      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Rated problems',paperWhole:'This PDF is the whole paper. Find problem {code} in it.',paperPartly:'Partly solved',lsOly:'Olympiad papers (archive)',lsOurs:'HaslaLab problems',lsContest:'Contest',lsAllContests:'All contests',lsAll:'All',lsAllSrc:'All sources',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'Problems to pick and solve at your own rating: HaslaLab problems, Korean exam calculation problems, olympiad papers and problem sets shared in the Workshop, with their rating and tier. Today’s picks and review are chosen for you by HaslaLab.',lsMine:'My rating',lsFit:'Problems at my rating ({lo}–{hi})',lsFitShort:'My range ({lo}–{hi})',lsWs:'Workshop',lsTier:'Tier',lsProb:'Problem',lsArea:'Field',lsState:'Status',lsTried:'Tried',lsPrev:'Prev',lsNext:'Next',lsPages:'Pages',lsEmpty:'No problems match. Try another rating range or field.',lsProblems:'{n} problems',lsBy:'by {a}',lsSolvedBy:'solved by {n}',tier_b:'Bronze',tier_s:'Silver',tier_g:'Gold',tier_p:'Platinum',tier_d:'Diamond',tier_r:'Ruby',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
       bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
       solvedIt:'I solved it',missedIt:'I missed it',original:'Original',translated:'Translation',noKo:'',draft:'HaslaLab draft solution · not yet reviewed',refFig:'Reference figures',empty:'No more problems here. Try another difficulty or field.',
       contestPick:'Pick a competition to get its problems one at a time. Solve from the PDF, check the solution and mark yourself.',paper:'Problem',solution:'Solution',noContestSol:'This problem has no official solution.',problems:'problems',another:'Another problem',figInPdf:'The figures are in the original PDF below.',transcribed:'The text is transcribed from the original paper; if they differ, the PDF is authoritative.',noteBank:'Each problem shows its source (textbook or university course). Translations and HaslaLab draft solutions are under review. Progress is kept on this device and, when you log in, on your account too.',noteContest:'Official problems and solutions of each competition; Korean versions are HaslaLab translations. Progress is kept on this device and, when you log in, on your account too.',
@@ -2715,11 +2715,30 @@
     return ids.map(id=>byId.get(id)).filter(Boolean);
   }
   const entryName=e=>e.k==='contest'?nameOf(state.contests?.find(c=>c.key===e.c)?.name)||e.c:unitName(e.u||'');
-  /* ── 문제 목록 (tab «문제 목록»): every practice problem as a card, as on physcratic: a picture of the problem (its figure,
-     or its first lines set as on paper), its difficulty rating, unit and source; filter by field, source and rating; a
-     card opens that problem. Olympiad past papers are not here (they live under Olympiad). ── */
-  const RBANDS=[[0,'r0'],[1000,'r1'],[1200,'r2'],[1400,'r3'],[1600,'r4'],[1800,'r5'],[2000,'r6'],[2300,'r7']];
-  const rband=r=>RBANDS.filter(b=>r>=b[0]).pop()[1];
+  /* ── 레이팅 문제 (tab «레이팅 문제»): every rated problem in one dense table, as on Baekjoon / solved.ac — its tier badge and
+     rating, the problem, field, source and my state (solved, tried); by default the problems that fit my rating
+     ([mine−150, mine+300]), unsolved first; 50 a page. HaslaLab's practice problems, Korean exam problems, olympiad
+     papers and the problem sets shared in the Workshop. Today's picks and review are HaslaLab's own choice (tab «오늘»). ── */
+  /* tiers from rating bands, each in five steps of 60 (V lowest … I highest): Bronze below 1200, then Silver, Gold,
+     Platinum and Diamond 300 points each, Ruby from 2400. The badge is a small gem drawn here (practice.css colours it). */
+  const RTIERS=[{k:'b'},{k:'s'},{k:'g'},{k:'p'},{k:'d'},{k:'r'}],RROMAN=['','I','II','III','IV','V'];
+  function rTierOf(r){r=Math.round(r)||0;const i=r<1200?0:Math.min(5,Math.floor((r-1200)/300)+1),base=900+300*i;
+    return {k:RTIERS[i].k,i,sub:5-Math.max(0,Math.min(4,Math.floor((r-base)/60)))};}
+  const rTierName=r=>{const t=rTierOf(r);return tr('tier_'+t.k)+' '+RROMAN[t.sub];};
+  const rTierBadge=(r,big)=>{const t=rTierOf(r),s=big?34:20;
+    return `<svg class="tgem t-${t.k}" width="${s}" height="${s}" viewBox="0 0 20 20" role="img" aria-label="${esc(rTierName(r))}"><path d="M10 1 18 5.5v9L10 19 2 14.5v-9z" fill="currentColor"/><path d="M10 1 18 5.5 10 10 2 5.5z" fill="#fff" opacity=".25"/><text x="10" y="14.2" text-anchor="middle" font-size="${t.sub>=3?7:8.5}" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${RROMAN[t.sub]}</text></svg>`;};
+  const rband=r=>'t-'+rTierOf(r).k;
+  /* a statement's first words for a table row, never cut inside $…$ */
+  function shortTex(t,n){t=String(t||'').replace(/\s+/g,' ').trim();if(t.length<=n)return t;let out='';
+    for(const part of t.split(/(\$[^$]*\$)/)){if(out.length>=n)break;out+=/^\$.*\$$/.test(part)?part:part.slice(0,n-out.length);}return out.trim()+' …';}
+  /* problem sets shared in the Workshop with a gradeable problem (GET /api/share/rated): solved on their share page */
+  async function wsRated(){
+    try{const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac?.abort(),6000);
+      const r=await fetch(API+'/api/share/rated',{headers:token()?{Authorization:'Bearer '+token()}:{},signal:ac?.signal});clearTimeout(tm);
+      if(!r.ok)return [];const d=await r.json();
+      return (d.items||[]).filter(x=>x&&Number.isInteger(x.id)&&Number.isFinite(x.rating)).map(x=>({id:'ws:'+x.id,kind:'ws',ws:x,r:Math.round(x.rating),u:String(x.topic||'other')+'/*'}));}
+    catch(e){return [];}
+  }
   function previewOf(i){
     let text='',fig='';
     if(i.q)text=i.q;
@@ -2730,66 +2749,73 @@
     return {text,fig};
   }
   const srcOf=i=>i.kind==='track'?(nameOf(state.tracks?.find(t=>t.key===i.track)?.name)||i.track.toUpperCase()):(state.lang==='ko'?(i.src||'한국 시험'):tr('calcName'));
-  /* the first page of a problem's own PDF as the card's picture, drawn when the card comes into view (two at a time;
-     pdf.js asks for byte ranges, so only the first page is fetched); kept for this visit */
-  const thumbCache=new Map();let thumbBusy=0;const thumbQ=[];
-  function paperThumbs(){
-    const els=[...document.querySelectorAll('[data-thumb]')];if(!els.length)return;
-    const put=(el,src)=>{if(!src||el.querySelector('img'))return;el.classList.add('hasthumb');el.insertAdjacentHTML('afterbegin',`<img src="${src}" alt="" class="lsthumb">`);};
-    const pump=()=>{while(thumbBusy<2&&thumbQ.length){const el=thumbQ.shift(),url=el.dataset.thumb;if(!el.isConnected)continue;
-      if(thumbCache.has(url)){put(el,thumbCache.get(url));continue;}thumbBusy++;
-      loadPdfjs().then(lib=>lib.getDocument({url,isEvalSupported:false,disableAutoFetch:true,disableStream:true}).promise).then(doc=>doc.getPage(1)).then(page=>{
-        const vp=page.getViewport({scale:300/page.getViewport({scale:1}).width}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-        return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(()=>cv.toDataURL('image/webp',0.7));})
-        .then(src=>{thumbCache.set(url,src);put(el,src);},()=>thumbCache.set(url,''))
-        .finally(()=>{thumbBusy--;pump();});}};
-    const io=window.IntersectionObserver?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);thumbQ.push(e.target);}pump();},{rootMargin:'200px'}):null;
-    for(const el of els){if(thumbCache.has(el.dataset.thumb)){put(el,thumbCache.get(el.dataset.thumb));continue;}if(io)io.observe(el);else thumbQ.push(el);}pump();
-  }
   async function listHome(){
     state.mode='list';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;
     try{await loadTracks();await loadItemRatings();
-      const [tr1,ex,pa]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[]),allPaperItems().catch(()=>[])]);
-      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:Math.round(itemRating(i))})).concat(pa);}
+      const [tr1,ex,pa,ws]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[]),allPaperItems().catch(()=>[]),wsRated()]);
+      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:Math.round(itemRating(i))})).concat(pa,ws);}
     catch(e){failed(listHome);return;}
-    const F=state.listF||={area:'all',src:'all',c:'all',lv:'all',sort:'near',hide:false,shown:24};
+    const F=state.listF||={area:'all',src:'all',c:'all',lv:'fit',sort:'near',hide:false,page:1};
     const areas=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>items.some(i=>rAreaOf(i.u)===k));
     if(F.area!=='all'&&!areas.includes(F.area))F.area='all';   /* a filter saved under the old areas */
     const mine=Math.round(Math.max(START,...Object.values(saved.skills).map(k=>k.rating)));
+    const fit=[mine-150,mine+300];
     const contests=[...new Set(items.filter(i=>i.kind==='paper').map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
-    const srcs=[['all',tr('lsAllSrc')],['oly',tr('lsOly')],['ours',tr('lsOurs')],['exam',tr('calcName')],...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
+    const srcs=[['all',tr('lsAllSrc')],['oly',tr('lsOly')],['ours',tr('lsOurs')],['exam',tr('calcName')],...(items.some(i=>i.kind==='ws')?[['ws',tr('lsWs')]]:[]),...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
+    const isSolved=i=>i.kind==='ws'?i.ws.mine==='solved':!!(saved.solved[i.id]||saved.contest.done[i.id]===1);
+    const isTried=i=>i.kind==='ws'?i.ws.mine==='tried':!!(saved.wrong[i.id]||saved.contest.done[i.id]===0);
+    const PER=50;
     const paint=()=>{
-      const [lo,hi]={a:[0,1199],b:[1200,1599],c:[1600,1999],d:[2000,2399],e:[2400,9999]}[F.lv]||[0,9999];
-      let list=items.filter(i=>(F.area==='all'||rAreaOf(i.u)===F.area)&&(F.src==='all'||(F.src==='oly'?i.kind==='paper'&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':i.track===F.src.slice(2)))&&i.r>=lo&&i.r<=hi&&(!F.hide||!(saved.solved[i.id]||saved.contest.done[i.id]===1)));
-      const by={near:(a,b)=>(!!saved.solved[a.id]-!!saved.solved[b.id])||Math.abs(a.r-mine-100)-Math.abs(b.r-mine-100)||(!!previewOf(b).fig-!!previewOf(a).fig),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
+      const [lo,hi]=F.lv==='fit'?fit:({a:[0,1199],b:[1200,1499],c:[1500,1799],d:[1800,2099],e:[2100,2399],f:[2400,9999]}[F.lv]||[0,9999]);
+      const srcOk=i=>F.src==='all'||(F.src==='oly'?i.kind==='paper'&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':F.src==='ws'?i.kind==='ws':i.track===F.src.slice(2));
+      let list=items.filter(i=>(F.area==='all'||rAreaOf(i.u)===F.area)&&srcOk(i)&&i.r>=lo&&i.r<=hi&&(!F.hide||!isSolved(i)));
+      const by={near:(a,b)=>(isSolved(a)-isSolved(b))||Math.abs(a.r-mine-100)-Math.abs(b.r-mine-100),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
       list.sort(by[F.sort]||by.near);
+      const pages=Math.max(1,Math.ceil(list.length/PER));F.page=Math.min(Math.max(1,F.page||1),pages);
+      const shown=list.slice((F.page-1)*PER,F.page*PER);
       const sel=(k,opts)=>`<select data-lf="${k}" aria-label="${tr('ls_'+k)}">${opts.map(([v,l])=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
-      $('app').innerHTML=`<section class="lshead"><h2>${tr('tabList')}</h2><p class="src">${tr('lsIntro').replace('{r}',mine)}</p>
-        <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(areaName(P.AREAS.find(x=>x.key===a)))}</button>`).join('')}</div>
-        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['all',tr('lsAnyR')],['a','~1199'],['b','1200–1599'],['c','1600–1999'],['d','2000–2399'],['e','2400+']])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
+      const mt=rTierOf(mine);
+      const row=i=>{
+        const t=rTierOf(i.r),done=isSolved(i),tried=!done&&isTried(i);
+        let title,sub,area=rAreaOf(i.u),src;
+        if(i.kind==='paper'){title=`${esc(contestLabel(i.c))} ${esc(i.year)} · ${esc(i.code)}${i.title?' — '+esc(i.title):''}`;src=esc(contestLabel(i.c));}
+        else if(i.kind==='ws'){title=esc(i.ws.title)+(i.ws.problems>1?` <span class="ptn">${tr('lsProblems').replace('{n}',i.ws.problems)}</span>`:'');src=esc(tr('lsWs'));}
+        else{const pv=previewOf(i).text;title=pv?esc(shortTex(pv,90)):esc(itemPlace(i));src=esc(srcOf(i));}
+        const who=i.kind==='ws'?[i.ws.author?tr('lsBy').replace('{a}',i.ws.author):'',i.ws.solved?tr('lsSolvedBy').replace('{n}',i.ws.solved):''].filter(Boolean).map(esc).join(' · '):'';
+        sub=[area?esc(rAreaName(area)):'',src,who].filter(Boolean).join(' · ');
+        const st=done?`<span class="pst ok" title="${tr('lsSolved')}">✓<span class="sr">${tr('lsSolved')}</span></span>`:tried?`<span class="pst no" title="${tr('lsTried')}">✗<span class="sr">${tr('lsTried')}</span></span>`:'';
+        const href=i.kind==='ws'?`/#/workshop/share/${i.ws.id}`:'';
+        return `<tr data-li="${esc(i.id)}" class="${done?'solved':tried?'tried':''}">
+          <td class="ptier">${rTierBadge(i.r)}<span class="prt t-${t.k}">${i.r}</span></td>
+          <td class="ptitle">${href?`<a href="${href}" target="_top">${title}</a>`:`<button type="button">${title}</button>`}<small class="psub">${sub}</small></td>
+          <td class="parea">${area?esc(rAreaName(area)):'—'}</td>
+          <td class="psrc">${src}${who?`<small>${who}</small>`:''}</td>
+          <td class="pstate">${st}</td></tr>`;
+      };
+      const pageNos=[...new Set([1,...Array.from({length:9},(_,k)=>F.page-4+k),pages])].filter(n=>n>=1&&n<=pages).sort((a,b)=>a-b);
+      const pager=pages>1?`<nav class="ppager" aria-label="${tr('lsPages')}"><button type="button" data-pg="${F.page-1}"${F.page>1?'':' disabled'}>‹ ${tr('lsPrev')}</button>${pageNos.map((n,k)=>`${k&&n-pageNos[k-1]>1?'<span class="pgap">…</span>':''}<button type="button" data-pg="${n}"${n===F.page?' aria-current="page"':''}>${n}</button>`).join('')}<button type="button" data-pg="${F.page+1}"${F.page<pages?'':' disabled'}>${tr('lsNext')} ›</button></nav>`:'';
+      $('app').innerHTML=`<section class="lshead"><h2>${tr('tabList')}</h2><p class="src">${tr('lsIntro')}</p>
+        <div class="pmine">${rTierBadge(mine,true)}<div><span class="src">${tr('lsMine')}</span><b class="t-${mt.k}">${mine}</b> <span class="ptiername t-${mt.k}">${esc(rTierName(mine))}</span></div>
+          <button type="button" class="pfit" data-lv="fit" aria-pressed="${F.lv==='fit'}">${tr('lsFit').replace('{lo}',fit[0]).replace('{hi}',fit[1])}</button></div>
+        <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(rAreaName(a))}</button>`).join('')}</div>
+        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],tr('tier_'+t.k)+(k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
           <label class="lshide"><input type="checkbox" data-lf="hide"${F.hide?' checked':''}> ${tr('lsHide')}</label><span class="src">${tr('lsCount').replace('{n}',list.length)}</span></div></section>
-        <ul class="lsgrid">${list.slice(0,F.shown).map(i=>{const done=saved.solved[i.id]||saved.contest.done[i.id]===1;
-          if(i.kind==='paper')return `<li><button type="button" class="lscard paper${done?' done':''}" data-li="${esc(i.id)}">
-            <span class="lspic paperpic"${!i.whole?` data-thumb="${esc(state.lang==='ko'&&i.paperKo?i.paperKo:i.paper)}"`:''}><span class="lspaper"><b>${esc(contestLabel(i.c))}</b><span>${esc(i.year)} · ${esc(i.code)}</span><em>${esc(i.title)}</em></span></span>
-            <span class="lsmeta"><span class="lsr ${rband(i.r)}">${i.r}</span><span class="lsunit">${esc(unitName(i.u))}</span>${done?`<span class="lsdone">✓ ${tr('lsSolved')}</span>`:''}</span>
-            <span class="lssrc">${esc(i.title)}${i.tags.length?' · '+esc(i.tags.slice(0,2).join(', ')):''}</span></button></li>`;
-          const pv=previewOf(i),L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');
-          return `<li><button type="button" class="lscard${done?' done':''}" data-li="${esc(i.id)}">
-            <span class="lspic${pv.fig?' hasfig':''}">${pv.fig?`<img src="${pv.fig}" alt="" loading="lazy">`:''}<span class="lstext">${esc(pv.text)}</span></span>
-            <span class="lsmeta"><span class="lsr ${rband(i.r)}">${i.r}</span><span class="lsunit">${esc(unitName(i.u))}</span>${done?`<span class="lsdone">✓ ${tr('lsSolved')}</span>`:''}</span>
-            <span class="lssrc">${esc(srcOf(i))} · <span class="dprob d-${L.band}">${esc(L.word)} ${L.pct}%</span></span></button></li>`;}).join('')}</ul>
-        ${list.length>F.shown?`<div class="actions"><button type="button" id="lsMore">${tr('lsMore').replace('{n}',list.length-F.shown)}</button></div>`:''}`;
-      typeset($('app'));paperThumbs();
-      $('app').querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{F.area=b.dataset.la;F.shown=24;paint();});
-      $('app').querySelectorAll('select[data-lf]').forEach(x=>x.onchange=()=>{F[x.dataset.lf]=x.value;F.shown=24;paint();});
-      $('app').querySelector('input[data-lf=hide]').onchange=e=>{F.hide=e.target.checked;paint();};
-      if($('lsMore'))$('lsMore').onclick=()=>{F.shown+=24;paint();};
-      $('app').querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const k=list.findIndex(i=>i.id===b.dataset.li);
+        ${list.length?`<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="ptier">${tr('lsTier')}</th><th class="ptitle">${tr('lsProb')}</th><th class="parea">${tr('lsArea')}</th><th class="psrc">${tr('ls_src')}</th><th class="pstate">${tr('lsState')}</th></tr></thead>
+          <tbody>${shown.map(row).join('')}</tbody></table></div>${pager}`:`<p class="pempty">${tr('lsEmpty')}</p>`}`;
+      typeset($('app'));
+      const again=()=>{F.page=1;paint();};
+      $('app').querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{F.area=b.dataset.la;again();});
+      $('app').querySelectorAll('select[data-lf]').forEach(x=>x.onchange=()=>{F[x.dataset.lf]=x.value;again();});
+      $('app').querySelector('input[data-lf=hide]').onchange=e=>{F.hide=e.target.checked;again();};
+      $('app').querySelector('[data-lv]').onclick=()=>{F.lv=F.lv==='fit'?'all':'fit';again();};
+      $('app').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{F.page=+b.dataset.pg;paint();$('app').querySelector('.ptable-wrap')?.scrollIntoView?.({block:'start'});if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);});
+      $('app').querySelectorAll('tr[data-li]').forEach(tr0=>tr0.onclick=e=>{const k=list.findIndex(i=>i.id===tr0.dataset.li),it=list[k];if(!it)return;
+        if(it.kind==='ws'){if(e.target.closest('a'))return;(window.top||window).location.href=`/#/workshop/share/${it.ws.id}`;return;}
+        if(it.kind==='paper'){state.session=null;paperShow(it);return;}
         /* the problem picked, then the next ones of the same list, as a short set */
-        if(list[k].kind==='paper'){state.session=null;paperShow(list[k]);return;}
-        runSet({items:list.slice(k,k+5).filter(i=>i.kind!=='paper'),label:tr('tabList'),back:listHome,again:listHome});});
+        runSet({items:list.slice(k,k+5).filter(i=>i.kind!=='paper'&&i.kind!=='ws'),label:tr('tabList'),back:listHome,again:listHome});});
       reportHeight();
     };
     paint();

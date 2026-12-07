@@ -12,6 +12,7 @@
      GET    /api/share?tab=week|popular|new|featured&type=sim|python|figure|set&topic=&q=&sort=&page=&user=&fav=1
      POST   /api/share                         publish (new, or a draft/creation of one's own with creation_id)
      GET    /api/share/user/:id                an author's shared projects
+     GET    /api/share/rated                   shared sets with a gradeable problem and their rating (Practice's rating list)
      GET    /api/share/:id                     one project (payload included)
      PATCH  /api/share/:id                     owner edits
      DELETE /api/share/:id                     owner unpublishes; staff hide (and the owner cannot publish it again)
@@ -122,6 +123,8 @@ export const PART_KINDS = ['num', 'expr', 'mc'];
 export const SHARE_LIMITS = {title: 80, descr: 3000, howto: 3000, notes: 2000, tag: 20, tags: 8, comment: 2000, reason: 300,
   thumbBytes: 200 * 1024, figureJson: 120000, setJson: 400000, setItems: 100, figSrc: 300000, parts: 16};
 const PER_PAGE = 24;
+/* how many shared sets the Practice rating list reads at most (GET /api/share/rated) */
+const RATED_MAX = 500;
 const ready = new WeakSet();
 export async function ensureShareSchema(env) {
   if (ready.has(env.DB)) return;
@@ -447,6 +450,49 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
     return {items: rows.slice(0, per).map(card), more: rows.length > per, page};
   }
 
+  async function rated(DB, me) {
+    const sets = `SELECT c.id FROM creations c LEFT JOIN share_meta s ON s.creation_id=c.id WHERE ${VISIBLE} AND c.kind='set' AND s.payload IS NOT NULL
+      ORDER BY COALESCE(s.shared_at,c.created_at) DESC, c.id DESC LIMIT ${RATED_MAX}`;
+    const [heads, items, parts, solvers, mine] = await Promise.all([
+      DB.prepare(`SELECT c.id,c.title,COALESCE(s.topic,'other') AS topic,COALESCE(s.shared_at,c.created_at) AS shared_at,u.nickname,u.deleted AS gone
+        FROM creations c LEFT JOIN users u ON u.id=c.user_id LEFT JOIN share_meta s ON s.creation_id=c.id WHERE c.id IN (${sets})`).all(),
+      DB.prepare(`SELECT s.creation_id AS id,json_extract(j.value,'$.key') AS k,json_extract(j.value,'$.own.rating') AS rating,json_extract(j.value,'$.own.level') AS level,
+        json_extract(j.value,'$.own.topic') AS topic,COALESCE(json_array_length(j.value,'$.own.parts'),0) AS np,json_type(j.value,'$.own.choices') AS ch,
+        COALESCE(json_extract(j.value,'$.own.answer'),'') AS ans,json_extract(j.value,'$.own.title') AS title,substr(json_extract(j.value,'$.own.q'),1,160) AS q
+        FROM share_meta s, json_each(s.payload,'$.items') j WHERE s.creation_id IN (${sets}) AND json_type(j.value,'$.own')='object'`).all(),
+      DB.prepare(`SELECT creation_id AS id,item_key AS k,part,rating FROM share_part_ratings WHERE creation_id IN (${sets})`).all(),
+      DB.prepare(`SELECT creation_id AS id,COUNT(DISTINCT user_id) AS n FROM share_attempts WHERE state='correct' AND creation_id IN (${sets}) GROUP BY creation_id`).all(),
+      me ? DB.prepare(`SELECT creation_id AS id,item_key AS k,part,state FROM share_attempts WHERE user_id=? AND creation_id IN (${sets})`).bind(me.id).all() : null]);
+    const pr = new Map((parts.results || []).map(x => [x.id + '|' + x.k + '#' + x.part, x.rating]));
+    const my = new Map((mine?.results || []).map(x => [x.id + '|' + x.k + '#' + x.part, x.state]));
+    const solved = new Map((solvers.results || []).map(x => [x.id, x.n]));
+    const by = new Map();
+    for (const it of items.results || []) {
+      /* the parts as graded (partsOf): the written parts, else one answer when the problem has no choices */
+      const n = it.np > 0 ? it.np : it.ch == null && String(it.ans).trim() ? 1 : 0;
+      if (!n) continue;
+      const own = {rating: Number.isInteger(it.rating) ? it.rating : undefined, level: it.level};
+      const e = by.get(it.id) || {sum: 0, parts: 0, problems: 0, ok: 0, tried: 0, first: null, topic: null};
+      for (let i = 0; i < n; i++) {
+        const key = it.id + '|' + it.k + '#' + i;
+        e.sum += pr.get(key) ?? startRating(own); e.parts++;
+        const st = my.get(key); if (st) { e.tried++; if (st === 'correct') e.ok++; }
+      }
+      e.problems++;
+      if (!e.first) e.first = (it.title || it.q || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      if (!e.topic && it.topic) e.topic = it.topic;
+      by.set(it.id, e);
+    }
+    const out = [];
+    for (const h of (heads.results || []).sort((a, b) => b.shared_at - a.shared_at || b.id - a.id)) {
+      const e = by.get(h.id); if (!e) continue;
+      out.push({id: h.id, title: h.title, topic: h.topic !== 'other' ? h.topic : e.topic || 'other', rating: Math.round(e.sum / e.parts), parts: e.parts, problems: e.problems,
+        solved: solved.get(h.id) || 0, author: h.gone ? null : h.nickname || null, preview: e.first || '', shared_at: h.shared_at,
+        ...(me ? {mine: e.tried ? (e.ok === e.parts ? 'solved' : 'tried') : null} : {})});
+    }
+    return {items: out};
+  }
+
   return async function shareRoute(p, m, body, me, req, env) {
     if (p !== '/api/share' && !p.startsWith('/api/share/')) return undefined;
     await ensureShareSchema(env);
@@ -520,6 +566,12 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
       await publicCreationWrite({run:()=>DB.batch([publish, metaStatement(DB,id,{...o,payload:cols?.payload ?? undefined},t,true)])},HttpError);
       return {id, url: '#/workshop/share/' + id};
     }
+
+    /* the shared problem sets the Practice page's rating list (연습 → 레이팅 문제) shows beside HaslaLab's own problems:
+       public, not hidden sets with at least one gradeable problem, newest 500. A set's rating is the mean over its
+       gradeable parts of each part's Elo rating, or the part's starting rating (the writer's own 0–4000) before anyone
+       answered it. The payload is read with SQLite's JSON functions, so only the small fields leave the database. */
+    if (p === '/api/share/rated' && m === 'GET') return rated(DB, me);
 
     let r = /^\/api\/share\/user\/(\d+)$/.exec(p);
     if (r && m === 'GET') {

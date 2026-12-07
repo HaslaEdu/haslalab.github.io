@@ -5873,18 +5873,9 @@ function viewClasses(){
   if(/^\d{1,12}$/.test(hq.get("class")||""))query.set("class",hq.get("class"));
   for(const k of ["invite","meet","mstate","mcode","meet_error"]){const v=hq.get(k);if(v&&/^[A-Za-z0-9_\-\/.~%]{1,2048}$/.test(v))query.set(k,v);}
   if(hq.has("mcode")||hq.has("mstate"))try{history.replaceState(null,"","#/classes"+(query.has("class")?"?class="+query.get("class"):""));}catch(e){}
-  /* laid out like the Olympiad home: the classes in one card and, beside them, the figure maker (draw.html) in another, so
-     a teacher draws while the class stays open; on a phone the figure card comes after the classes */
-  const draw=wsTitle("draw"),dq=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:query.get("theme"),v:DRAW_FRAME_VERSION});
-  if(uiLang!=="ko"&&uiLang!=="en")dq.set("tl",uiLang);
-  return `<div class="shell learn-studio learn-practice learn-classes cw-home"><div class="phead"><h1>${UI[lang].navClassWs}</h1>
-    <p class="learn-tool-copy">${ko?"학급과 동아리의 스트림(공지), 과제, 미팅, 구성원을 보면서 옆에서 바로 그림을 만듭니다. 만든 그림은 보관함에 저장해 과제로 낼 수 있습니다.":LX("Your classes and clubs (stream, classwork, meetings, people) with the figure maker beside them. Save a figure to Storage and set it as classwork.")}</p></div>
-    <div class="cw-cards">
-      <section class="oly-card cw-card" aria-labelledby="cwClassH"><div class="oly-head"><h2 id="cwClassH">${label}</h2></div>
-        <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></section>
-      <section class="oly-card cw-card cw-draw" aria-labelledby="cwDrawH"><div class="oly-head"><h2 id="cwDrawH">${draw}</h2><a href="#/workshop/draw">${ko?"크게 열기":LX("Open full size")} →</a></div>
-        <iframe id="learnDrawFrame" class="learn-studio-frame" src="draw.html?${dq}" title="${draw}" loading="lazy" referrerpolicy="same-origin"></iframe></section>
-    </div></div>`;
+  return `<div class="shell learn-studio learn-practice learn-classes"><div class="phead"><p class="eyebrow"><a href="#/workshop">${UI[lang].navWork}</a> / ${label}</p><h1>${label}</h1>
+    <p class="learn-tool-copy">${ko?"학급과 동아리의 스트림(공지), 과제, 미팅, 구성원을 한곳에서 봅니다. 선생님은 워크샵에서 만든 문제·그림·시뮬레이션을 과제로 낼 수 있습니다.":LX("Your classes and clubs in one place: the stream, classwork, meetings and people. Teachers can set problems, figures and simulations made in the Workshop.")}</p></div>
+    <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>`;
 }
 function viewLearnPractice(){
   const ko=lang==="ko",label=learnPart("practice").name;
@@ -5907,7 +5898,7 @@ function viewLearnPractice(){
   if(query.has("item"))return `<div class="shell learn-studio learn-practice learn-practice-item"><div class="phead lp-item-head"><h1 class="ds-sr">${label}</h1><a class="lp-item-back" href="#/learn/practice">${ko?"← 오늘의 문제로":LX("← Today's problems")}</a></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
   return `<div class="shell learn-studio learn-practice"><div class="phead"><p class="eyebrow">${UI[lang].navPractice}</p><h1>${label}</h1>
-    <p class="learn-tool-copy">${learnPart("practice").line} ${ko?"복습할 문제는 오늘의 추천 아래에 함께 나옵니다. 시험별 문제, 사진과 레이팅으로 고르는 문제 목록, 리그는 아래 탭에 있습니다. 어려운 문제는 건너뛰어도 됩니다.":LX("Problems due for review sit under today's set. The tabs below hold practice by exam, a problem list with pictures and ratings, and the league. Skip any problem you like.")}</p></div>
+    <p class="learn-tool-copy">${learnPart("practice").line} ${ko?"복습할 문제는 오늘의 추천 아래에 함께 나옵니다. 시험별 문제, 내 레이팅에 맞춰 골라 푸는 레이팅 문제, 리그는 아래 탭에 있습니다. 어려운 문제는 건너뛰어도 됩니다.":LX("Problems due for review sit under today's set. The tabs below hold practice by exam, rated problems to pick at your own rating, and the league. Skip any problem you like.")}</p></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
 }
 addEventListener("message",event=>{
@@ -5949,11 +5940,13 @@ addEventListener("message",event=>{
   if(event.data?.type==="hl-create-top"){const top=frame.getBoundingClientRect().top+scrollY-120;if(scrollY>top)scrollTo({top:Math.max(0,top)});}
 });
 
-function viewWorkshopMake(){
-  const ko=lang==="ko",label=wsTitle("make");
+function viewWorkshopMake(part="problem"){
+  const ko=lang==="ko",label=wsTitle(part==="paper"?"paper":"make");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light"});
   if(uiLang!=="ko"&&uiLang!=="en")query.set("tl",uiLang);   /* Korean/English-only page: drawn in English, text swapped by site-i18n.js */
-  const asked=new URLSearchParams(location.hash.split("?")[1]||""),tab=asked.get("tab");if(["vary","tpl","ai"].includes(tab))query.set("tab",tab);
+  const asked=new URLSearchParams(location.hash.split("?")[1]||""),tab=asked.get("tab");if(["write","vary","tpl","ai"].includes(tab))query.set("tab",tab);
+  /* 문제 제작 (writing, templates, changed numbers, AI) and 시험지 제작 (the paper) are two pages of teach.html */
+  query.set("part",part==="paper"?"paper":"problem");
   if(asked.get("from")==="compute")query.set("from","compute");
   /* a shared problem set to open as a new paper (작품 공유's remix or "open in the editor") */
   if(/^\d{1,9}$/.test(asked.get("share")||""))query.set("share",asked.get("share"));
@@ -5989,22 +5982,31 @@ addEventListener("message",event=>{
    editor (create.html) and the storage moved here from Learn; #/learn/teach and #/learn/create redirect. */
 const WORKSHOP_MOVED={teach:"#/workshop/make",create:"#/workshop/create"};
 /* the bar's order: 문제 제작 · 그림 제작 · 시뮬레이션 제작 · 작품 공유 · 보관함; older Workshop addresses of the sharing place redirect */
-const WORKSHOP_TITLES={make:{ko:"문제 제작",en:"Problems"},draw:{ko:"그림 제작",en:"Figures"},create:{ko:"시뮬레이션 제작",en:"Simulations"},share:{ko:"작품 공유",en:"Showcase"},storage:{ko:"보관함",en:"Storage"}};
+const WORKSHOP_TITLES={make:{ko:"문제 제작",en:"Problems"},paper:{ko:"시험지 제작",en:"Test papers"},draw:{ko:"그림 제작",en:"Figures"},create:{ko:"시뮬레이션 제작",en:"Simulations"},share:{ko:"작품 공유",en:"Showcase"},storage:{ko:"보관함",en:"Storage"}};
 const WORKSHOP_ALIAS={gallery:"#/workshop/share",explore:"#/workshop/share",projects:"#/workshop/share"};
 const wsTitle=key=>lang==="ko"?WORKSHOP_TITLES[key].ko:LX(WORKSHOP_TITLES[key].en);
 function viewWorkshop(){
   const ko=lang==="ko";
-  const card=(href,title,line)=>`<a class="ws-card" href="${href}"><b>${title}</b><p>${line}</p><span class="ws-open">${ko?"열기":LX("Open")} →</span></a>`;
-  /* only what works today: the lab tools (graphs, fits, video tracking) get a card when they ship */
   const list=items=>`<ul>${items.map(t=>`<li>${t}</li>`).join("")}</ul>`;
-  return `<div class="shell ws"><div class="phead"><h1>${UI[lang].navWork}</h1>
-      <p class="learn-tool-copy">${ko?"수업과 동아리 활동에 쓸 문제, 시험지, 시뮬레이션을 만들고 보관하는 곳입니다.":LX("Make problems, tests and simulations for a class or a club, and keep them in one place.")}</p></div>
-    <div class="ws-cards">
-      ${card("#/workshop/make",wsTitle("make"),ko?"하슬라랩 문제와 직접 쓴 문제로 시험지를 엮어 정답표와 함께 인쇄합니다.":LX("Build a test from HaslaLab problems and your own, and print it with the answer key."))}
-      ${card("#/workshop/draw",wsTitle("draw"),ko?"빗면, 도르래, 회로 같은 물리 그림을 값으로 그리고 시뮬레이션으로 돌려 봅니다.":LX("Draw physics figures such as inclines, pulleys and circuits by value, and run them as simulations."))}
-      ${card("#/workshop/create",wsTitle("create"),ko?"Python과 C로 시뮬레이션을 만들고 이 기기에서 실행합니다.":LX("Build a simulation in Python or C and run it on this device."))}
-      ${card("#/workshop/share",wsTitle("share"),ko?"회원들이 공유한 작품을 실행해 보고, 리믹스해서 내 것으로 고쳐 씁니다.":LX("Run what members have shared, and remix a project to make it your own."))}
-      ${card("#/workshop/storage",wsTitle("storage"),ko?"시험지, 실험 자료, 사진을 내 계정에 올려 두고 어디서나 내려받습니다.":LX("Keep tests, lab data and photos in your account and download them anywhere."))}
+  const row=(href,name,line)=>`<li><a href="${href}"><span>${name}<small>${line}</small></span><b class="oly-dday">${ko?"열기":LX("Open")}</b></a></li>`;
+  /* laid out like the Olympiad home: a cover that shows off the figure maker, then cards (classes, making, sharing) */
+  const fig=`<svg class="ws-fig" viewBox="0 0 360 220" role="img" aria-label="${ko?"빗면 위 물체와 도르래 그림 예시":LX("Example figure: a block on an incline with a pulley")}">
+    <path d="M30 190 H330" class="g"/><path d="M40 190 L250 190 L250 70 Z" class="w"/><path d="M60 190 A22 22 0 0 0 58 180" class="t"/><text x="70" y="182" class="l">θ</text>
+    <g transform="rotate(-29.7 150 133)"><rect x="128" y="104" width="46" height="30" rx="3" class="b"/><text x="151" y="124" class="l c">m</text></g>
+    <circle cx="262" cy="62" r="13" class="w"/><path d="M174 104 L252 58" class="r"/><path d="M275 62 V128" class="r"/><rect x="262" y="128" width="26" height="30" rx="3" class="b"/><text x="275" y="148" class="l c">M</text>
+    <path d="M152 116 V166" class="f"/><path d="M146 158 L152 168 L158 158" class="f"/><text x="160" y="172" class="l s">mg</text>
+    <path d="M150 112 L120 60" class="f n"/><path d="M118 70 L119 58 L128 64" class="f n"/><text x="100" y="58" class="l s">N</text></svg>`;
+  return `<div class="shell hl-home oly-home ws ws-home"><div class="phead"><h1>${UI[lang].navClassWs}</h1>
+      <p class="learn-tool-copy">${ko?"학급·동아리를 운영하고, 수업과 동아리 활동에 쓸 문제·시험지·그림·시뮬레이션을 만드는 곳입니다.":LX("Run your classes and clubs, and make problems, tests, figures and simulations for them.")}</p></div>
+    <section class="hl-home-cover ws-cover"><a class="ws-figbox" href="#/workshop/draw">${fig}</a><div class="hl-cover-info">
+      <p class="eyebrow">${wsTitle("draw")}</p><h2>${ko?"값으로 그리는 물리 그림":LX("Physics figures drawn by value")}</h2>
+      <p>${ko?"빗면, 도르래, 용수철, 회로를 각도와 길이를 넣어 정확하게 그립니다. 힘 화살표와 기호를 붙이고, 그린 그림을 그대로 시뮬레이션으로 돌려 봅니다. 문제 사진을 올리면 AI가 그림을 옮겨 그려 줍니다.":LX("Draw inclines, pulleys, springs and circuits with exact angles and lengths, label forces, and run the figure as a simulation. Upload a problem photo and AI redraws its figure.")}</p>
+      <p><a class="oly-go" href="#/workshop/draw">${ko?"그림 그려 보기":LX("Start drawing")}</a></p></div></section>
+    <div class="oly-cards">
+      ${olyCard("wsClasses",UI[lang].navClass,"#/classes",ko?"열기":LX("Open"),`<ul class="oly-list">${row("#/classes",ko?"내 학급·동아리":LX("My classes and clubs"),ko?"스트림, 과제, 미팅, 귓속말, 자료":LX("Stream, classwork, meetings, whispers, materials"))}${row("#/classes",ko?"학급 만들기 · 코드로 들어가기":LX("Create a class or join with a code"),ko?"선생님·동아리장은 학급을 만들고 학생은 6자리 코드로 들어옵니다":LX("Teachers and club leaders create one; students join with a 6-character code"))}</ul>`)}
+      ${olyCard("wsMakers",ko?"만들기":LX("Make"),"#/workshop/make",ko?"문제 제작":LX("Problems"),`<ul class="oly-list">${row("#/workshop/make",wsTitle("make"),ko?"직접 쓰기, 템플릿, 숫자 바꾸기, AI 제작":LX("Write, templates, changed numbers, AI"))}${row("#/workshop/paper",wsTitle("paper"),ko?"문제를 엮어 정답표·이원목적분류표와 함께 인쇄":LX("Put problems together and print with the answer key and blueprint"))}${row("#/workshop/create",wsTitle("create"),ko?"Python·C 시뮬레이션과 가상 실험":LX("Python and C simulations and virtual experiments"))}</ul>`)}
+      ${olyCard("wsShared",wsTitle("share"),"#/workshop/share",ko?"둘러보기":LX("Browse"),`<ul class="oly-list">${row("#/workshop/share",ko?"회원들이 공유한 작품":LX("What members shared"),ko?"실행하고, 풀고, 리믹스합니다. 공유한 문제는 연습의 레이팅 문제에도 나옵니다":LX("Run, solve and remix. Shared problems also appear in Practice's rated problems"))}</ul>`)}
+      ${olyCard("wsStoreCard",wsTitle("storage"),"#/workshop/storage",ko?"열기":LX("Open"),`<ul class="oly-list">${row("#/workshop/storage",ko?"내 파일":LX("My files"),ko?"시험지, 문제, 그림, 실험 자료. 기본 1 MB, 구독 20 MB":LX("Tests, problems, figures, lab data. 1 MB free, 20 MB with a subscription"))}</ul>`)}
     </div>
     ${adFitBanner("primary",true)}
     <div class="ws-who">
@@ -11546,7 +11548,7 @@ function sectionLinks(section){
     const on={roadmap:h=>/^#\/learn\/(roadmap|physics)$/.test(h),guide:h=>/^#\/learn\/guide(\/|$)/.test(h),courses:h=>h==="#/learn/courses",
       lab:h=>/^#\/learn\/(lab|concepts|compute)$/.test(h)};
     /* practice leads the bar: today's problems, the exams, review, the rated olympiad problems, search and the league */
-    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 추천·복습, 시험별 문제, 문제 목록, 리그":LX("Today and review, exams, the problem list, league")];
+    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 추천·복습, 시험별 문제, 레이팅 문제, 리그":LX("Today and review, exams, rated problems, league")];
     return [practice,...["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line])];
   }
   if(section==="olympiad")return [["#/olympiad",ko?"올림피아드 홈":LX("Home"),h=>h==="#/olympiad"],["#/archive/contests",UI[lang].navComps,h=>/^#\/(comps|archive)\b/.test(h)||!!DATA[h.slice(2).split("/")[0]]],["#/olympiad/schedule",ko?"일정":LX("Calendar"),h=>h==="#/olympiad/schedule"],
@@ -11554,8 +11556,8 @@ function sectionLinks(section){
     /* exam mode and AI grading (#/lab) are not on this bar: for a guest it opened straight onto a log-in wall. They are
        reached from a paper's own page and from home's "last AI grading" */
   /* the classes a teacher runs live in Practice's class tab; the Workshop bar points there */
-  if(section==="workshop")return [["#/classes",UI[lang].navClass,h=>/^#\/classes\b/.test(h)],["#/workshop",ko?"워크샵 홈":LX("Workshop home"),h=>h==="#/workshop"],
-    ["#/workshop/make",wsTitle("make"),h=>h==="#/workshop/make"],["#/workshop/draw",wsTitle("draw"),h=>h==="#/workshop/draw"],["#/workshop/create",wsTitle("create"),h=>h==="#/workshop/create"],
+  if(section==="workshop")return [["#/workshop",ko?"워크샵 홈":LX("Workshop home"),h=>h==="#/workshop"],["#/classes",UI[lang].navClass,h=>/^#\/classes\b/.test(h)],
+    ["#/workshop/make",wsTitle("make"),h=>/^#\/workshop\/make\b/.test(h)],["#/workshop/paper",wsTitle("paper"),h=>h==="#/workshop/paper"],["#/workshop/draw",wsTitle("draw"),h=>h==="#/workshop/draw"],["#/workshop/create",wsTitle("create"),h=>h==="#/workshop/create"],
     ["#/workshop/share",wsTitle("share"),h=>/^#\/workshop\/share(\/|$)/.test(h)],["#/workshop/storage",wsTitle("storage"),h=>h==="#/workshop/storage"]];
   return [];
 }
@@ -11563,11 +11565,11 @@ function sectionLinks(section){
    The rated olympiad problems (#/problems) are a tab of practice, so the menu marks practice there. */
 function siteMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClassWs],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/workshop","classes",d.navClassWs],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClassWsShort],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/workshop","classes",d.navClassWsShort],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11690,7 +11692,7 @@ function render(){
     const o=new URLSearchParams(location.hash.split("?")[1]||"").get("open");try{history.replaceState(null,"","#/learn/practice?mode=list"+(/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(o||"")?"&open="+o:""));}catch(e){}
     html=viewLearnPractice(); active="learn"; }
   else if(first==="learn"){       html=!second?viewLearnHome():second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
-  else if(first==="workshop"){    html=second==="make"?viewWorkshopMake():second==="draw"?viewWorkshopDraw():second==="create"?viewWorkshopCreate():second==="share"?viewWorkshopShare():second==="storage"?viewWorkshopStorage():viewWorkshop(); active="workshop"; }
+  else if(first==="workshop"){    html=second==="make"?viewWorkshopMake():second==="paper"?viewWorkshopMake("paper"):second==="draw"?viewWorkshopDraw():second==="create"?viewWorkshopCreate():second==="share"?viewWorkshopShare():second==="storage"?viewWorkshopStorage():viewWorkshop(); active="workshop"; }
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }
   else if(first==="community"){   html=viewCommunity(); active="community"; }

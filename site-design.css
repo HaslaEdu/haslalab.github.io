@@ -1345,11 +1345,21 @@ html[data-theme="dark"] body.hl-site .oly-wk.wrong .oly-tick{border-color:#f0a37
 html[data-theme="dark"] body.hl-site :is(.oly-dots,.oly-note a){color:#cfbdf2}
 html[data-theme="dark"] body.hl-site .oly-go{background:#7d63b8}html[data-theme="dark"] body.hl-site .oly-wk-n{color:inherit}
 @media(max-width:720px){body.hl-site .oly-cards{grid-template-columns:1fr;gap:12px}}
-/* 학급·워크샵 (#/classes): the classes and the figure maker side by side, Olympiad-home cards */
-body.hl-site .cw-cards{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
-body.hl-site .cw-card{min-width:0;background:#fff;border:1px solid var(--grid-bold);border-radius:12px;padding:12px 12px 8px;font-family:var(--sans)}
-html[data-theme="dark"] body.hl-site .cw-card{background:#1b1825;border-color:#3b344d}
-@media(max-width:1080px){body.hl-site .cw-cards{grid-template-columns:1fr}}
+/* 학급·워크샵 home (#/workshop): the Olympiad home's cover and cards; the cover shows off the figure maker */
+body.hl-site .ws-home .ws-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 16px}
+body.hl-site .ws-figbox{display:block;background:#fff;border:1px solid var(--grid-bold);border-radius:12px;padding:10px;color:#2E3945}
+body.hl-site .ws-fig{display:block;width:100%;height:auto}
+body.hl-site .ws-fig :is(.g,.w,.t,.r,.f){fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+body.hl-site .ws-fig .w{fill:rgba(92,67,143,.08)}body.hl-site .ws-fig .g{stroke-width:2.5}body.hl-site .ws-fig .r{stroke-width:1.6}
+body.hl-site .ws-fig .b{fill:#efe9f8;stroke:#5c438f;stroke-width:2}
+body.hl-site .ws-fig .f{stroke:#c2410c;stroke-width:2.2}body.hl-site .ws-fig .f.n{stroke:#1f7a4d}
+body.hl-site .ws-fig .l{fill:currentColor;font:600 15px var(--sans,sans-serif)}body.hl-site .ws-fig .c{text-anchor:middle}body.hl-site .ws-fig .s{font-size:13px;font-style:italic}
+body.hl-site .ws-home .hl-cover-info h2{margin:2px 0 8px;font-size:22px}
+body.hl-site .ws-home .oly-card{min-width:0;background:#fff;border:1px solid var(--grid-bold);border-radius:12px;padding:12px 16px 8px;font-family:var(--sans)}
+html[data-theme="dark"] body.hl-site .ws-figbox{background:#1b1825;border-color:#3b344d;color:#e6e1ee}
+html[data-theme="dark"] body.hl-site .ws-fig .b{fill:#30243f;stroke:#cfbdf2}
+html[data-theme="dark"] body.hl-site .ws-home .oly-card{background:#1b1825;border-color:#3b344d}
+@media(max-width:720px){body.hl-site .ws-home .ws-cover{grid-template-columns:1fr}}
 
 /* ═══════ contrast fixes measured in the 2026-12 audit (WCAG AA), in both themes ═══════ */
 /* NAVER: the white button with the green logo (NAVER's own login-button guide), so the label is dark on white */
@@ -1598,7 +1608,9 @@ body.hl-site #acct a{border-radius:999px}
 body.hl-site #acct .acct-in{padding:0 var(--s4);background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
 html[data-theme="dark"] body.hl-site #acct .acct-in{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 @media(max-width:1100px){
-  body.hl-site .hrow{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+  /* the tools (search, rankings, language, account) keep a gap above the menu row under them */
+  body.hl-site .hrow{flex-wrap:wrap;row-gap:10px;padding-bottom:0}
+  body.hl-site .hrow>.hd-tools{padding-bottom:2px}
   body.hl-site #nav{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);justify-content:space-between}
   body.hl-site #nav a{flex:1}
 }
