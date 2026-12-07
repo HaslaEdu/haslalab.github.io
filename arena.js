@@ -1202,7 +1202,8 @@ async function arSettings(root, alive, overview) {
       ${cm.me.username_setup_available ? `<div class="set-item"><h3>${M.username}</h3><div id="arUsernameSetup"></div></div>` : ""}
       <div class="set-item" id="cmCountry"></div>
       <div class="set-item" id="cmIdentity"></div>
-      <div class="set-item" id="hlgProfile"></div>`,
+      <div class="set-item" id="hlgProfile"></div>
+      <div class="set-item" id="hlOlyBadge"></div>`,
     learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
     login: () => `
       <div class="set-item"><h3>${M.linkedH}</h3><div id="arIds" class="arids"></div></div>
@@ -1218,7 +1219,7 @@ async function arSettings(root, alive, overview) {
       <div class="set-item"><h3>${M.inviteH}</h3><div id="hlgRef"></div></div>`,
     danger: () => `<div class="set-item"><h3>${M.deleteH}</h3><p class="set-help">${C.delAccHelp}</p><p class="me-btns"><button class="ds-btn danger sm" type="button" id="cmDelAcc">${C.delAcc}</button></p></div>`,
     dev: () => `<div role="navigation" class="set-item" aria-label="${M.groups.dev}"><ul class="ds-list">${[["#/lab/model-test", lang === "en" ? "Model test" : "모델 테스트"], ["#/lab/server-guide", lang === "en" ? "Server & operations guide" : "서버 구조·운영 가이드"],
-      ["#/lab/admin-stats", lang === "en" ? "Site statistics" : "사이트 통계"], ["#/admin/teachers", lang === "en" ? "Teacher verification" : "선생님 확인"]].map(([h, l]) => `<li><a class="ds-row" href="${h}"><span class="ds-row-main"><span>${l}</span></span>${ME_ICON.next}</a></li>`).join("")}</ul></div>`
+      ["#/lab/admin-stats", lang === "en" ? "Site statistics" : "사이트 통계"], ["#/admin/teachers", lang === "en" ? "Teacher verification" : "선생님 확인"], ["#/admin/badges", lang === "en" ? "Olympiad badge review" : "올림피아드 배지 심사"]].map(([h, l]) => `<li><a class="ds-row" href="${h}"><span class="ds-row-main"><span>${l}</span></span>${ME_ICON.next}</a></li>`).join("")}</ul></div>`
   };
   root.innerHTML = `<div class="me-page me-settings${chosen ? " has-section" : ""}">
     ${meHead(null, true)}
@@ -1243,6 +1244,7 @@ async function arSettings(root, alive, overview) {
     if (typeof cmCountrySettings === "function") cmCountrySettings(root.querySelector("#cmCountry"), alive); else root.querySelector("#cmCountry")?.remove?.();
     if (typeof cmIdentitySettings === "function") cmIdentitySettings(root.querySelector("#cmIdentity"), alive); else root.querySelector("#cmIdentity")?.remove?.();
     const pub = root.querySelector("#hlgProfile"); if (G?.mountProfileToggle) G.mountProfileToggle(pub, alive); else pub?.remove?.();
+    const oly = root.querySelector("#hlOlyBadge"); if (window.HL_OLYBADGE) HL_OLYBADGE.mountSettings(oly, alive); else oly?.remove?.();
   }
   if (sec === "learning") {
     if (typeof cmPurposeSettings === "function") cmPurposeSettings(root.querySelector("#ppPurpose"), alive);

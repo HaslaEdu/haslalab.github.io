@@ -37,6 +37,7 @@ import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeek
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
 import { createCommunityTranslate, postLang } from './community-translate.js';
 import { createGrowthRouter, ensureGrowthSchema, growthDeletion } from './growth.js';
+import { createBadgeRouter, attachBadges, badgeOf, ensureBadgeSchema, badgeDeletion } from './olympiad-badges.js';
 import { createHandoutRouter } from './handouts.js';
 import { createWorkshopStorageRouter, workshopForgetUser } from './workshop-storage.js';
 import { createWorkshopConnectorsRouter, workshopConnectorsForgetUser } from './workshop-connectors.js';
@@ -306,6 +307,8 @@ const workshopSceneRouter = createWorkshopSceneRouter({HttpError, needUser, limi
 const workshopCodeAiRouter = createWorkshopCodeAiRouter({HttpError, needUser, limit, now, bad});
 const workshopAiRouter = createWorkshopAiRouter({HttpError, needUser, limit, now, bad});
 const galleryRouter = createGalleryRouter({HttpError, needUser, limit, now, text, bad, invalidate: env => invalidatePublicReads(env)});
+/* olympiad badges: requests, the administrators' review and the badge a member wears (olympiad-badges.js) */
+const badgeRouter = createBadgeRouter({HttpError, needUser, limit, now, bad, isAdmin: u => isAdmin(u), invalidate: env => invalidatePublicReads(env)});
 /* a post goes to a built-in board of the main gallery or to an open minor gallery */
 const postBoard = async (env, board, me) => BOARDS.includes(board) ? board : isNational(board) ? (await nationalOf(env, me) === board ? board : null) : (await activeGallery(env, board)) ? board : null;
 /* the member's country board (n-kr, ...) from the account's country (learner-profile.js), or null */
@@ -574,11 +577,13 @@ async function handle(req, env, url, ctx) {
     await ensureLeagueSchema(env);
     // teacher requests, the public profile switch, invites and invite bonuses (growth.js)
     await ensureGrowthSchema(env);
+    await ensureBadgeSchema(env);
     await ensureAchSchema(env);
     await env.DB.batch([
       learnerDeletion(env, me.id),
       env.DB.prepare("DELETE FROM user_achievements WHERE user_id=?").bind(me.id),
       ...growthDeletion(env, me.id),
+      ...badgeDeletion(env, me.id),
       ...leagueDeletion(env, me.id),
       env.DB.prepare("DELETE FROM practice_attempts WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM practice_skills WHERE user_id=?").bind(me.id),
@@ -715,7 +720,7 @@ async function handle(req, env, url, ctx) {
     ]);
     const counts = { posts: postCount.results[0].n, comments: commentCount.results[0].n };
     return {
-      profile: { nickname: user.nickname, avatar: user.avatar || null, role: user.role === "admin" ? "admin" : "user", ...(await publicIdentity(env, user.id)) },
+      profile: { nickname: user.nickname, avatar: user.avatar || null, role: user.role === "admin" ? "admin" : "user", ...(await publicIdentity(env, user.id)), ...await badgeOf(env, user.id) },
       counts, tab, posts: tab === "posts" ? activity.results : [], comments: tab === "comments" ? activity.results : [],
       total: counts[tab], page, per: PAGE,
     };
@@ -782,6 +787,7 @@ async function handle(req, env, url, ctx) {
       await guardNational(env, me, post.board);
       const comments = rows[postIndex + 1].results, reaction = me ? rows[postIndex + 2].results[0] : null;
       const liked = !!reaction?.liked, disliked = !!reaction?.disliked;
+      await attachBadges(env.DB, [post, ...comments]);
       for (const c of comments) { c.mine = canEdit(me, c.user_id); delete c.user_id; }
       post.mine = canEdit(me, post.user_id) && (post.tag !== "notice" || me.role === "admin");
       if (post.tag === "notice") post.pinned = await noticeIsPinned(env.DB, id);
@@ -880,7 +886,7 @@ async function handle(req, env, url, ctx) {
     const ins = rows[insertIndex];
     const parent = parentId === null ? null : rows[1].results[0].parent_id || rows[1].results[0].id;
     return { id: ins.meta.last_row_id, comment: { id: ins.meta.last_row_id, parent_id: parent, body: content,
-      created_at: createdAt, updated_at: null, nickname: me.nickname, av: me.avatar || null, gone: 0, mine: true } };
+      created_at: createdAt, updated_at: null, nickname: me.nickname, av: me.avatar || null, gone: 0, mine: true, ...await badgeOf(env, me.id) } };
   }
   if ((r = /^\/api\/comments\/(\d+)$/.exec(p))) {
     const id = +r[1];
@@ -963,6 +969,8 @@ async function handle(req, env, url, ctx) {
   if (workshopCodeAi !== undefined) return workshopCodeAi;
   const workshopAi = await workshopAiRouter(p, m, body, me, req, env);
   if (workshopAi !== undefined) return workshopAi;
+  const badge = await badgeRouter(p, m, body, me, req, env);
+  if (badge !== undefined) return badge;
   const gallery = await galleryRouter(p, m, body, me, env);
   if (gallery !== undefined) return gallery;
   const omr = await omrRouter(p, m, body, me, req, env, url);

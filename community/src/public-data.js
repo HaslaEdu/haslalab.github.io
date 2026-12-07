@@ -5,6 +5,7 @@ import { canonicalProblemPeriod, isMonthPeriod, isProblemPeriod, isoMonth } from
 import { getMonthlyAnswerSheet, getMonthlyProblemRound } from '../../monthly-problems.mjs';
 import { visibleMonthlySql } from './monthly-answers.js';
 import { missingNoticePins } from './notice-pins.js';
+import { BADGE_COLUMNS, BADGE_JOIN, foldBadge, missingBadges } from './olympiad-badges.js';
 import { monthlyPublicPresentation } from './monthly-presentation.js';
 import { monthlyRewardSummary } from './monthly-rewards.js';
 export const PUBLIC_BOARDS = Object.freeze(['free', 'qna', 'sim', 'study']);
@@ -79,24 +80,32 @@ export async function readPublicPosts(db, url, time = currentTime(), national = 
     : sort === 'cmt' ? 'p.n_comments DESC, p.id DESC'
     : sort === 'hot' ? `((p.n_likes-p.n_dislikes)*2+p.n_comments+p.views*0.05+1)*1.0/((${time}-p.created_at)/3600.0+2) DESC, p.id DESC`
     : 'p.id DESC';
-  const columns = 'p.id,p.board,p.tag,p.lang,p.title,substr(p.body,1,160) AS snip,p.created_at,p.updated_at,p.views,p.n_comments,p.n_likes,p.n_dislikes,u.nickname,u.avatar AS av,u.deleted AS gone';
-  const load = withPins => {
-    const join = withPins ? ' LEFT JOIN notice_pins np ON np.post_id=p.id' : '';
+  const base = 'p.id,p.board,p.tag,p.lang,p.title,substr(p.body,1,160) AS snip,p.created_at,p.updated_at,p.views,p.n_comments,p.n_likes,p.n_dislikes,u.nickname,u.avatar AS av,u.deleted AS gone';
+  /* the author's worn olympiad badge (olympiad-badges.js) comes with the row; a database without the table lists without it */
+  const load = (withPins, withBadges) => {
+    const join = (withPins ? ' LEFT JOIN notice_pins np ON np.post_id=p.id' : '') + (withBadges ? BADGE_JOIN : '');
+    const columns = base + (withBadges ? BADGE_COLUMNS : ''), listJoin = noticesOnly ? join : withBadges ? BADGE_JOIN : '';
     const pin = withPins ? 'CASE WHEN np.post_id IS NULL THEN 0 ELSE 1 END AS pinned' : '0 AS pinned';
     const noticeOrder = withPins ? 'pinned DESC, p.id DESC' : 'p.id DESC';
     const statements = [
       db.prepare(`SELECT COUNT(*) n FROM posts p JOIN users u ON u.id=p.user_id ${filter}`).bind(...args),
-      db.prepare(`SELECT ${columns}${noticesOnly ? ',p.body,' + pin : ''} FROM posts p JOIN users u ON u.id=p.user_id${noticesOnly ? join : ''} ${filter} ORDER BY ${noticesOnly ? noticeOrder : order} LIMIT ? OFFSET ?`).bind(...args, PUBLIC_PAGE, (page - 1) * PUBLIC_PAGE),
+      db.prepare(`SELECT ${columns}${noticesOnly ? ',p.body,' + pin : ''} FROM posts p JOIN users u ON u.id=p.user_id${listJoin} ${filter} ORDER BY ${noticesOnly ? noticeOrder : order} LIMIT ? OFFSET ?`).bind(...args, PUBLIC_PAGE, (page - 1) * PUBLIC_PAGE),
     ];
     if (!noticesOnly && page === 1 && !query) statements.push(db.prepare(`SELECT ${columns},${pin} FROM posts p JOIN users u ON u.id=p.user_id${join}
       WHERE p.tag='notice' AND p.lang=? ${board ? "AND (p.board=? OR p.board='free')" : ''} ORDER BY ${noticeOrder} LIMIT 5`).bind(lang, ...(board ? [board] : [])));
     return db.batch(statements);
   };
-  let data;
-  try { data = await load(true); }
-  catch (error) { if (!missingNoticePins(error)) throw error; data = await load(false); }
+  let data, pins = true, badges = true;
+  for (;;) {
+    try { data = await load(pins, badges); break; }
+    catch (error) {
+      if (pins && missingNoticePins(error)) pins = false;
+      else if (badges && missingBadges(error)) badges = false;
+      else throw error;
+    }
+  }
   const [count, rows, notices] = data;
-  return { posts: rows.results, notices: notices?.results || [], total: count.results[0].n, page, per: PUBLIC_PAGE };
+  return { posts: rows.results.map(foldBadge), notices: (notices?.results || []).map(foldBadge), total: count.results[0].n, page, per: PUBLIC_PAGE };
 }
 
 function rankingStatement(db, weekExpression = null, args = []) {
