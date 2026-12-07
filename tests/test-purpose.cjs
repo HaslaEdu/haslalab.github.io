@@ -22,14 +22,14 @@ test('home shows the goals of a student, or the role\'s own card, and nothing be
   /* the form: a role, any subjects, one of the five goals */
   const empty=P.chipsHtml('ko',[]);
   assert.equal((empty.match(/name="ppsubj"/g)||[]).length,8);
-  assert.deepEqual([...empty.matchAll(/type="radio" name="purpose" value="(\w+)"/g)].map(m=>m[1]),['school','univ','contest','olympiad'],'Korean: the Korean curriculum, no JEE or AP');
+  assert.deepEqual([...empty.matchAll(/type="radio" name="purpose" value="(\w+)"/g)].map(m=>m[1]),['school','ap','univ','contest','olympiad'],'Korean: the Korean curriculum and AP, no JEE');
   /* each country its own exam; the rest the same everywhere */
-  assert.deepEqual(P.tracksFor('IN','en'),['jee','univ','contest','olympiad']);
-  assert.deepEqual(P.tracksFor('KR','en'),['school','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('IN','en'),['jee','ap','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('KR','en'),['school','ap','univ','contest','olympiad']);
   assert.deepEqual(P.tracksFor('US','en'),['ap','univ','contest','olympiad']);
   assert.deepEqual(P.tracksFor('SA','en'),['ap','univ','contest','olympiad'],'no syllabus listed: AP');
   /* a country with its own syllabus: that, named in its own words */
-  assert.deepEqual(P.tracksFor('JP','en'),['school','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('JP','en'),['school','ap','univ','contest','olympiad']);
   assert.equal(P.TRACK_GOALS('GB','en')[0].en,'A-level Physics (UK)');
   assert.equal(P.TRACK_GOALS('KR','ko')[0].ko,'고등학교 물리 (한국 교육과정)');
 });

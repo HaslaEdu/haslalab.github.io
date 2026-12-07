@@ -49,14 +49,15 @@
   ];
   /* what the reader prepares for, one of five; it also sets the level today's problems come from (hlStudyLevel) */
   const TRACKS=['school','univ','ap','jee','contest','olympiad'];
-  /* what a country is offered: its own school exam first (Korea its curriculum, India JEE, elsewhere AP), then the
+  /* what a country is offered: its own school exam first (Korea its curriculum, India JEE), AP everywhere, then the
      ones that are the same everywhere (university physics, contests such as F=ma, BPhO and Physics Bowl, olympiad) */
   const countryNow=()=>{try{const c=localStorage.getItem('hlCountry')||'';return /^[A-Z]{2}$/.test(c)?c:'';}catch(e){return '';}};
   /* the national curricula (learn-path.js CURRICULA): read from the page, or required in Node */
   const LP=()=>{if(typeof window!=='undefined'&&window.HL_LEARN_PATH)return window.HL_LEARN_PATH;try{return typeof require==='function'?require('./learn-path.js'):null;}catch(e){return null;}};
   const curriculumOf=cc=>LP()?.curriculumOf?.(cc)||null;
   const tracksFor=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
-    return [cc==='KR'||curriculumOf(cc)?'school':cc==='IN'?'jee':'ap','univ','contest','olympiad'];};
+    const own=cc==='KR'||curriculumOf(cc)?'school':cc==='IN'?'jee':'';
+    return [...(own?[own]:[]),'ap','univ','contest','olympiad'];};   /* AP is offered everywhere (Korean schools take it too) */
   const TRACK_LEVEL={univ:'L5',ap:'L2',jee:'L1',contest:'L3',olympiad:'L4',school:'L1'};
   const P=[...ROLES,...GOALS,...SUBJECTS],ROLE_SET=new Set(ROLES.map(r=>r.k)),GOAL_SET=new Set(GOALS.map(g=>g.k)),SUBJ_SET=new Set(SUBJECTS.map(x=>x.k));
   /* one role and any goals (what a student prepares for, or what a teacher teaches). An older list with goals and no
