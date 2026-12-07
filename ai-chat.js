@@ -2,7 +2,13 @@
    models on Workers AI, members only) and shows the answer as it is written (server-sent events); the conversation
    lives in this tab only (sessionStorage). Without signing in a visitor may ask twice a day. Whether a member's chats
    are kept to train the assistant is the AI-chat box of their consent (sign-up, profile, or the box under the chat;
-   withdrawing deletes what was kept). */
+   withdrawing deletes what was kept).
+   Photos: the camera button (on a phone: take a photo or choose one from the album; on a computer also paste or drag and
+   drop) adds up to MAX_PICS pictures to a message, shrunk here (long side PIC_SIDE px, WebP or JPEG under PIC_BYTES) and
+   shown as thumbnails that can be removed before sending. The Worker reads them (community/src/ai-photo.js); a saved
+   chat keeps a small thumbnail and the text the AI read, never the photo itself.
+   하슬라랩 서칭: the chat sends the page it is open on (and the practice problem on screen), and an answer built on the
+   site's own problems lists them under it («참고한 문제», community/src/ai-lookup.js). */
 (() => {
   'use strict';
   const PROD = 'https://haslalab-community-edge.haslalab.workers.dev', MAX_TURNS = 20, KEY = 'hlAiChat', STYLE_KEY = 'hlAiTone', OLD_STYLE_KEY = 'hlAiStyle', TONES = ['haneul', 'default', 'community'];
@@ -14,23 +20,29 @@
   const T = {
     ko: {open: 'AI에게 묻기', title: 'AI 하늘', hint: '문제 위치, 풀이 설명, 커뮤니티 글, 웹 정보를 물어보세요.', ph: '질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)',
       send: '보내기', newChat: '새 채팅', chats: '저장된 채팅', noChats: '아직 저장된 채팅이 없어요.', delChat: '채팅 삭제', list: '채팅 목록', savedHere: '이 기기에 저장됩니다', clear: '대화 지우기', close: '닫기', style: {haneul: '말투: 하늘이', default: '말투: 존댓말', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
-      err: {guest_limit: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.', rate_limited: '질문이 너무 많습니다. 잠시 후 다시 시도해 주세요.', login_required: '로그인이 필요합니다.', ai_unavailable: 'AI를 지금 쓸 수 없습니다.', daily_limit: '오늘 쓸 수 있는 만큼 다 썼어요. 내일 다시 시도해 주세요.', ai_failed: 'AI가 답하지 못했습니다. 다시 시도해 주세요.', _: '답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'},
+      err: {guest_limit: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.', rate_limited: '질문이 너무 많습니다. 잠시 후 다시 시도해 주세요.', login_required: '로그인이 필요합니다.', ai_unavailable: 'AI를 지금 쓸 수 없습니다.', daily_limit: '오늘 쓸 수 있는 만큼 다 썼어요. 내일 다시 시도해 주세요.', ai_failed: 'AI가 답하지 못했습니다. 다시 시도해 주세요.',
+        invalid_image: '사진을 읽을 수 없어요. 다른 사진으로 다시 보내 주세요.', image_too_large: '사진이 너무 커요. 더 작은 사진으로 보내 주세요.', too_many_images: '사진은 한 번에 3장까지 보낼 수 있어요.', _: '답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'},
       note: 'AI 답변은 틀릴 수 있습니다. 중요한 내용은 원문과 해설로 확인하세요.',
       train: '내 대화를 AI 하늘 학습에 활용 동의 (끄면 남은 대화도 삭제)', edit: '수정', del: '삭제', resend: '다시 보내기', cancel: '취소', good: '도움이 됐어요', bad: '별로예요',
       ask: 'AI 하늘이 더 똑똑해지도록 대화를 학습에 활용해도 될까요? 관리자가 검토한 대화만 쓰고, 검토되지 않은 대화는 1년 뒤 지웁니다. 동의하지 않아도 AI는 그대로 쓸 수 있고, 아래 체크박스로 언제든 바꿀 수 있어요.',
       yes: '동의', later: '괜찮아요',
       guest: '로그인하지 않아도 하루 2번까지 물어볼 수 있어요. 로그인하면 계속 쓸 수 있습니다.', guestDone: '오늘 무료 질문 2번을 다 썼어요. 로그인하면 계속 쓸 수 있습니다.',
+      pic: '사진 올리기', picTake: '사진 찍기', picPick: '앨범에서 고르기', picDel: '사진 빼기', picMax: '사진은 한 번에 3장까지 보낼 수 있어요.', picBad: '이 사진은 올릴 수 없어요. 다른 사진을 골라 주세요.',
+      picBusy: '사진 줄이는 중…', picAsk: '사진 속 문제를 설명해 줘.', picMark: '사진', picAlt: '보낸 사진', refs: '참고한 문제',
       work: {on: '작업 모드 켜짐', off: '작업 모드 꺼짐', hint: '작업 모드를 켜거나 끄기', intro: '작업 모드: 하늘이가 열려 있는 제작 도구에서 직접 만들어 줄게. 만들고 싶은 걸 말해 줘! 한 단계씩 보여 주고, 끝나면 "되돌리기"로 한 번에 되돌릴 수 있어.',
         ph: '무엇을 만들까? 예: 소문항 두 개와 그림이 있는 포물선 운동 문제 만들어 줘', none: '열려 있는 제작 도구를 아직 못 찾았어. 문제·그림·시뮬레이션 제작 화면이 다 열린 뒤에 다시 말해 줘.', login: '작업 모드는 로그인한 회원만 쓸 수 있어.',
         plan: '계획 세우는 중…', working: '작업하는 중…', undo: '되돌리기', undone: '처음 상태로 되돌렸어.', undoFail: '되돌리지 못했어. 제작 화면이 다시 열렸다면 직접 고쳐 줘.', stop: '멈추기', stopped: '여기서 멈췄어.', limit: '여기까지 했어. 더 하려면 이어서 말해 줘.', done: '다 했어!'}},
     en: {open: 'Ask AI', title: 'Haneul AI', hint: 'Ask where a problem is, for an explanation, about posts, or for web information.', ph: 'Type a question (Enter to send, Shift+Enter for a new line)',
       send: 'Send', newChat: 'New chat', chats: 'Saved chats', noChats: 'No saved chats yet.', delChat: 'Delete chat', list: 'Chat list', savedHere: 'Kept on this device', clear: 'Clear chat', close: 'Close', style: {haneul: 'Tone: Haneul', default: 'Tone: polite', community: 'Tone: casual'}, styleHint: 'Change the answer tone', login: 'Members only.', loginGo: 'Log in', wait: 'Thinking…', sources: 'Links',
-      err: {guest_limit: 'You have used today\'s two free questions. Log in to keep going.', rate_limited: 'Too many questions. Please try again shortly.', login_required: 'Please log in.', ai_unavailable: 'The assistant is unavailable right now.', daily_limit: 'You have reached today\'s limit. Please try again tomorrow.', ai_failed: 'The AI could not answer. Please try again.', _: 'No answer came back. Please try again.'},
+      err: {guest_limit: 'You have used today\'s two free questions. Log in to keep going.', rate_limited: 'Too many questions. Please try again shortly.', login_required: 'Please log in.', ai_unavailable: 'The assistant is unavailable right now.', daily_limit: 'You have reached today\'s limit. Please try again tomorrow.', ai_failed: 'The AI could not answer. Please try again.',
+        invalid_image: 'That photo could not be read. Please send another one.', image_too_large: 'That photo is too large. Please send a smaller one.', too_many_images: 'You can send up to 3 photos at a time.', _: 'No answer came back. Please try again.'},
       note: 'AI answers can be wrong. Check important points against the papers and solutions.',
       train: 'Let Haneul AI learn from my chats (unticking deletes the kept chats)', edit: 'Edit', del: 'Delete', resend: 'Send again', cancel: 'Cancel', good: 'Helpful', bad: 'Not helpful',
       ask: 'May Haneul AI learn from your chats so it gets better? Only chats an admin reviews are used, and unreviewed ones are deleted after a year. You can use the AI either way and change this any time with the box below.',
       yes: 'Agree', later: 'No thanks',
       guest: 'You can ask twice a day without logging in. Log in to keep going.', guestDone: 'You have used today\'s two free questions. Log in to keep going.',
+      pic: 'Add a photo', picTake: 'Take a photo', picPick: 'Choose from album', picDel: 'Remove photo', picMax: 'You can send up to 3 photos at a time.', picBad: 'That photo can\'t be added. Please choose another.',
+      picBusy: 'Shrinking the photo…', picAsk: 'Explain the problem in the photo.', picMark: 'photo', picAlt: 'Photo sent', refs: 'Problems used',
       work: {on: 'Work mode on', off: 'Work mode off', hint: 'Turn work mode on or off', intro: 'Work mode: Haneul makes it for you in the open maker. Say what you want! Each step shows here, and "Undo" takes the whole run back.',
         ph: 'What should I make? E.g. a projectile problem with two parts and a figure', none: 'I can\'t find an open maker yet. Ask again once the problem, figure or simulation maker has loaded.', login: 'Work mode is for members who are logged in.',
         plan: 'Planning…', working: 'Working…', undo: 'Undo', undone: 'Back to how it was before.', undoFail: 'Could not undo. If the maker was reopened, change it by hand.', stop: 'Stop', stopped: 'Stopped here.', limit: 'That is as far as I got. Tell me to keep going for more.', done: 'Done!'}},
@@ -70,7 +82,15 @@
   let history = chats.find(c => c.id === cur)?.messages || [];
   if (!history.length) cur = '';
   const chatTitle = c => { const q = c.messages.find(m => m.role === 'user')?.content || ''; return q.replace(/\s+/g, ' ').trim().slice(0, 40) || '…'; };
-  const store = () => { try { localStorage.setItem(CHATS_KEY, JSON.stringify(chats.slice(0, MAX_CHATS))); sessionStorage.setItem(CUR_KEY, cur); } catch {} };
+  /* a full storage drops the photo thumbnails of the older chats first, then of all; the «사진» marker and the text stay */
+  const noThumbs = c => ({...c, messages: c.messages.map(m => (m.photos ? {...m, photos: m.photos.map(() => '')} : m))});
+  const store = () => {
+    const list = chats.slice(0, MAX_CHATS);
+    for (const v of [list, list.map((c, i) => (i ? noThumbs(c) : c)), list.map(noThumbs)]) {
+      try { localStorage.setItem(CHATS_KEY, JSON.stringify(v)); break; } catch {}
+    }
+    try { sessionStorage.setItem(CUR_KEY, cur); } catch {}
+  };
   const save = () => {
     history = history.slice(-MAX_TURNS);
     if (!history.length) { if (cur) { chats = chats.filter(c => c.id !== cur); cur = ''; } store(); paintList(); return; }
@@ -172,6 +192,23 @@ html[data-theme="dark"] .hlai-side{background:rgba(255,255,255,.03)}html[data-th
 .hlai-f textarea{flex:1;resize:none;height:44px;border:1px solid var(--grid-bold,#B4CADC);border-radius:8px;padding:8px;font:14px var(--sans,sans-serif);background:transparent;color:inherit}
 .hlai-f button{border:0;border-radius:8px;padding:0 14px;background:var(--rail,#2E3945);color:#fff;font:600 13px var(--sans,sans-serif);cursor:pointer}
 .hlai-f button:disabled{opacity:.5;cursor:default}
+/* photos: the camera button, the menu on a phone, the thumbnails waiting to be sent, the ones in a sent message */
+.hlai-f .hlai-pic{flex:none;width:40px;padding:0;background:transparent;color:var(--graphite,#5C6B7A);border:1px solid var(--grid-bold,#B4CADC);display:inline-flex;align-items:center;justify-content:center}
+.hlai-f .hlai-pic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.hlai-f .hlai-pic[hidden],.hlai-pics[hidden],.hlai-pmenu[hidden]{display:none}
+.hlai-pmenu{display:flex;gap:6px;padding:0 12px 6px}
+.hlai-pmenu button{flex:1;border:1px solid var(--grid-bold,#B4CADC);background:transparent;color:inherit;border-radius:999px;padding:7px 10px;font:13px var(--sans,sans-serif);cursor:pointer;min-height:40px}
+.hlai-pics{display:flex;gap:8px;padding:8px 12px 0;flex-wrap:wrap;align-items:center}
+.hlai-pv{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--grid-bold,#B4CADC);background:rgba(127,127,127,.12)}
+.hlai-pv img{width:100%;height:100%;object-fit:cover;display:block}
+.hlai-pv button{position:absolute;top:2px;right:2px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font:12px/22px var(--sans,sans-serif);padding:0;cursor:pointer}
+.hlai-pv.busy::after{content:"…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hlai-pics small{font-size:12px;color:var(--graphite,#5C6B7A)}
+.hlai-thumbs{display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap}
+.hlai-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;display:block}
+.hlai-refs{margin-top:6px;font-size:12px;color:var(--graphite,#5C6B7A);white-space:normal}
+.hlai-refs a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hlai.drop .hlai-log{outline:2px dashed var(--rail,#2E3945);outline-offset:-8px}
 /* work mode: the switch in the header, the steps of a run, its undo */
 .hlai-h button[data-a=work]{border:1px solid var(--grid-bold,#B4CADC);border-radius:999px;padding:3px 9px}
 .hlai-h button[data-a=work][aria-pressed=true]{background:var(--rail,#2E3945);color:#fff;border-color:var(--rail,#2E3945)}
@@ -241,6 +278,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     const d = document.createElement('div');
     d.className = 'hlai-m ' + role;
     d.innerHTML = role === 'a' ? rich(text) : linkify(text);
+    if (msg && Array.isArray(msg.photos) && msg.photos.length) d.prepend(thumbs(msg.photos));
     if (msg && msg.work) workSteps(d, msg);
     if (msg && msg.id) d.appendChild(feedback(msg));
     if (sources && sources.length) {
@@ -249,9 +287,31 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
       s.innerHTML = `<div>${esc(t().sources)}</div>` + sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.url)}</a>`).join('');
       d.appendChild(s);
     }
+    if (msg && Array.isArray(msg.refs) && msg.refs.length) d.appendChild(refList(msg.refs));
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
     return d;
+  }
+  /* the photos a message was sent with: the saved thumbnails (only image data URLs), or a «사진» marker when storage was
+     too full to keep them */
+  const THUMB_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  function thumbs(list) {
+    const w = document.createElement('div'); w.className = 'hlai-thumbs';
+    for (const src of list.slice(0, MAX_PICS)) {
+      if (typeof src === 'string' && THUMB_RE.test(src)) { const im = document.createElement('img'); im.src = src; im.alt = t().picAlt; w.appendChild(im); }
+      else { const sp = document.createElement('span'); sp.textContent = '📷 ' + t().picMark; w.appendChild(sp); }
+    }
+    return w;
+  }
+  /* «참고한 문제»: the HaslaLab problems the answer was built on (only links on the site) */
+  function refList(refs) {
+    const r = document.createElement('div'); r.className = 'hlai-refs';
+    const h = document.createElement('div'); h.textContent = t().refs; r.appendChild(h);
+    for (const x of refs.slice(0, 4)) {
+      if (!x || typeof x.url !== 'string' || !/^https:\/\/haslalab\.org\//.test(x.url)) continue;
+      const a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = String(x.title || x.url).slice(0, 120); r.appendChild(a);
+    }
+    return r;
   }
   /* 👍/👎 on an answer that was kept for review */
   function feedback(msg) {
@@ -386,6 +446,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     if (!page) work = false;
     b.hidden = !page; b.setAttribute('aria-pressed', String(work)); b.textContent = work ? W.on : W.off; b.title = W.hint;
     input.placeholder = work ? W.ph : t().ph;
+    const pb = box.querySelector('[data-a=pic]'); pb.hidden = work; pb.setAttribute('aria-label', t().pic); pb.title = t().pic;
+    if (work && pics.length) { pics = []; paintPics(); }
+    if (work) picMenu(false);
   }
   function workSteps(d, msg) {
     const w = msg.work, W = t().work;
@@ -461,12 +524,94 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     history.push(msg); save(); paint();
     busy = false; sendBtn.disabled = false; input.focus();
   }
+  /* ── photos ────────────────────────────────────────────────────────────────────────────────────────────────
+     Each picture is drawn on a canvas at most PIC_SIDE px on its long side and saved as WebP (JPEG where the browser
+     cannot write WebP), lowering the quality and then the size until it is under PIC_BYTES; a THUMB px thumbnail is kept
+     for the saved chat. */
+  const MAX_PICS = 3, PIC_SIDE = 1600, PIC_BYTES = 950 * 1024, THUMB = 128;
+  let pics = [];   // {data, thumb} or {busy: true} while it is being shrunk
+  const viaImg = file => new Promise((resolve, reject) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { resolve(im); setTimeout(() => URL.revokeObjectURL(u), 0); };
+    im.onerror = () => { URL.revokeObjectURL(u); reject(new Error('img')); };
+    im.src = u;
+  });
+  const decode = file => (window.createImageBitmap ? createImageBitmap(file, {imageOrientation: 'from-image'}).catch(() => viaImg(file)) : viaImg(file));
+  const toBlob = (c, type, q) => new Promise(resolve => { try { c.toBlob(b => resolve(b), type, q); } catch { resolve(null); } });
+  const toData = b => new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result)); r.onerror = reject; r.readAsDataURL(b); });
+  const scaled = (img, side) => {
+    const w0 = img.width || img.naturalWidth, h0 = img.height || img.naturalHeight, k = Math.min(1, side / Math.max(w0, h0));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w0 * k)); c.height = Math.max(1, Math.round(h0 * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  };
+  async function shrink(file) {
+    if (!file || !/^image\//.test(file.type || '')) throw new Error('type');
+    const img = await decode(file);
+    if (!(img.width || img.naturalWidth)) throw new Error('img');
+    let out = null;
+    for (let side = PIC_SIDE; side >= 600 && !out; side = Math.round(side * 0.75)) {
+      const c = scaled(img, side);
+      for (const q of [0.85, 0.72, 0.6]) {
+        let b = await toBlob(c, 'image/webp', q);
+        if (!b || b.type !== 'image/webp') b = await toBlob(c, 'image/jpeg', q);
+        if (b && b.size <= PIC_BYTES) { out = b; break; }
+      }
+    }
+    if (!out) throw new Error('big');
+    const thumb = scaled(img, THUMB).toDataURL('image/jpeg', 0.6);
+    if (img.close) img.close();
+    return {data: await toData(out), thumb};
+  }
+  function paintPics(note) {
+    const strip = box.querySelector('.hlai-pics');
+    strip.innerHTML = '';
+    pics.forEach((p, i) => {
+      const v = document.createElement('span'); v.className = 'hlai-pv' + (p.busy ? ' busy' : '');
+      if (p.thumb) { const im = document.createElement('img'); im.src = p.thumb; im.alt = ''; v.appendChild(im); }
+      if (!p.busy) { const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', t().picDel); x.addEventListener('click', () => { pics.splice(i, 1); paintPics(); }); v.appendChild(x); }
+      strip.appendChild(v);
+    });
+    if (note) { const sm = document.createElement('small'); sm.textContent = note; sm.setAttribute('role', 'status'); strip.appendChild(sm); }
+    strip.hidden = !pics.length && !note;
+    sendBtn.disabled = busy || pics.some(p => p.busy);
+  }
+  async function addPics(files) {
+    if (work || busy) return;
+    const list = [...(files || [])].filter(f => /^image\//.test(f.type || ''));
+    if (!list.length) return;
+    let note = '';
+    const room = MAX_PICS - pics.length;
+    if (list.length > room) note = t().picMax;
+    for (const f of list.slice(0, Math.max(0, room))) {
+      const slot = {busy: true};
+      pics.push(slot); paintPics(t().picBusy);
+      try { Object.assign(slot, await shrink(f)); delete slot.busy; }
+      catch { pics = pics.filter(p => p !== slot); note = t().picBad; }
+      paintPics(note);
+    }
+  }
+  function picMenu(on) { box.querySelector('.hlai-pmenu').hidden = !on; }
+  /* the practice problem on screen (practice.html in the learn page's frame, same origin), for 하슬라랩 서칭 */
+  const practiceItem = () => { try { const f = document.getElementById('learnPracticeFrame'); const v = f && f.contentWindow && f.contentWindow.HL_PRACTICE_ITEM ? f.contentWindow.HL_PRACTICE_ITEM() : ''; return /^[a-z0-9]+-[A-Za-z0-9~._-]{1,80}$/.test(v || '') ? v : ''; } catch { return ''; } };
+  /* an earlier message as the Worker reads it: a photo goes as the text the AI read from it (or a marker) */
+  const wire = m => {
+    let c = m.content;
+    if (m.role === 'user' && m.photoText) c += '\n\n' + m.photoText;
+    else if (m.role === 'user' && Array.isArray(m.photos) && m.photos.length) c += `\n[${t().picMark} ${m.photos.length}]`;
+    return {role: m.role, content: c.slice(0, 4000)};
+  };
   async function send() {
-    const q = input.value.trim();
-    if (!q || busy) return;
-    if (work) return workSend(q);
+    if (pics.some(p => p.busy) || busy) return;
+    let q = input.value.trim();
+    if (work) { if (q) workSend(q); return; }
+    const sending = pics.filter(p => p.data);
+    if (!q && !sending.length) return;
+    if (!q) q = t().picAsk;
     input.value = '';
-    history.push({role: 'user', content: q.slice(0, 4000)});
+    pics = []; paintPics(); picMenu(false);
+    const mine = {role: 'user', content: q.slice(0, 4000), ...(sending.length ? {photos: sending.map(p => p.thumb)} : {})};
+    history.push(mine);
     save(); paint();
     busy = true; sendBtn.disabled = true;
     const live = bubble('a', t().wait);
@@ -475,7 +620,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     try {
       try { localStorage.setItem('hlAiAsk', String((+localStorage.getItem('hlAiAsk') || 0) + 1)); } catch {}   /* Haneul's Buddy (home-show.js) */
       const r = await fetch(api() + '/api/ai/chat', {method: 'POST', headers: {'Content-Type': 'application/json', ...(token() ? {Authorization: 'Bearer ' + token()} : {})},
-        body: JSON.stringify({lang: ko() ? 'ko' : 'en', style, name: aiName(), purposes: (() => { try { const v = JSON.parse(localStorage.getItem('hlPurposes') || 'null'); return Array.isArray(v) ? v.slice(0, 8) : undefined; } catch { return undefined; } })(), stream: true, messages: history.map(m => ({role: m.role, content: m.content}))})});
+        body: JSON.stringify({lang: ko() ? 'ko' : 'en', style, name: aiName(), purposes: (() => { try { const v = JSON.parse(localStorage.getItem('hlPurposes') || 'null'); return Array.isArray(v) ? v.slice(0, 8) : undefined; } catch { return undefined; } })(), stream: true,
+          messages: history.map((m, i) => (i === history.length - 1 ? {role: m.role, content: m.content} : wire(m))),
+          ...(sending.length ? {images: sending.map(p => p.data)} : {}), page: String(location.hash || '').slice(0, 400), item: practiceItem()})});
       if (!r.ok) { const data = await r.json().catch(() => ({})); throw Object.assign(new Error(data.error || '_'), {code: data.error}); }
       if (/event-stream/.test(r.headers.get('Content-Type') || '') && r.body) {
         await readEvents(r, (ev, data) => {
@@ -486,7 +633,8 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
       } else final = await r.json();
       if (failed || !final) throw Object.assign(new Error(failed || '_'), {code: failed});
       clearTimeout(timer);
-      history.push({role: 'assistant', content: String(final.answer || text), sources: Array.isArray(final.sources) ? final.sources : [], id: final.id || null});
+      if (final.photo && typeof final.photo.text === 'string') mine.photoText = final.photo.text.slice(0, 2000);
+      history.push({role: 'assistant', content: String(final.answer || text), sources: Array.isArray(final.sources) ? final.sources : [], refs: Array.isArray(final.refs) ? final.refs.slice(0, 4) : [], id: final.id || null});
       save(); paint();
     } catch (e) {
       clearTimeout(timer);
@@ -494,7 +642,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
       live.textContent = (t().err[e.code] || t().err._) + ' ';
       if (e.code === 'guest_limit' || e.code === 'login_required') live.appendChild(loginLink());
       history.pop(); save();
-    } finally { busy = false; sendBtn.disabled = false; input.focus(); }
+      /* the photos come back to the input, so they can be sent again */
+      if (sending.length && !pics.length) { pics = sending; if (!input.value) input.value = q === t().picAsk ? '' : q; }
+    } finally { busy = false; paintPics(); input.focus(); }
   }
   /* the on-screen keyboard: how much of the bottom of the window it covers, so the input stays above it */
   const vv = window.visualViewport, keyboard = () => { if (!vv) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); box.style.setProperty('--hlai-kb', (kb > 60 ? kb : 0) + 'px'); };
@@ -512,8 +662,22 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   box.className = 'hlai'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', title());
   box.innerHTML = `<aside class="hlai-side" aria-label="${esc(t().chats)}"><button type="button" class="hlai-new" data-a="new">＋ <span data-t="newChat">${esc(t().newChat)}</span></button><p class="hlai-sh" data-t="chats">${esc(t().chats)}</p><ul class="hlai-list"></ul><p class="hlai-sn" data-t="savedHere">${esc(t().savedHere)}</p></aside><div class="hlai-main"><div class="hlai-h"><button type="button" class="hlai-menu" data-a="side" aria-label="${esc(t().list)}" title="${esc(t().list)}">☰</button><b data-title>${esc(title())}</b><button type="button" data-a="work" aria-pressed="false" hidden title="${esc(t().work.hint)}">${esc(t().work.off)}</button><button type="button" data-a="style" title="${esc(t().styleHint)}">${esc(t().style[style])}</button><button type="button" data-a="clear">${esc(t().clear)}</button><button type="button" data-a="close" aria-label="${esc(t().close)}">✕</button></div>
 <div class="hlai-log" aria-live="polite"></div><div class="hlai-note"><span data-t="note">${esc(t().note)}</span><label class="hlai-train" hidden><input type="checkbox" data-a="train"><span data-t="train">${esc(t().train)}</span></label></div>
-<form class="hlai-f"><textarea rows="2" maxlength="4000" placeholder="${esc(t().ph)}"></textarea><button type="submit" data-t="send">${esc(t().send)}</button></form></div>`;
-  log = box.querySelector('.hlai-log'); input = box.querySelector('textarea'); sendBtn = box.querySelector('.hlai-f button');
+<div class="hlai-pics" hidden></div><div class="hlai-pmenu" hidden><button type="button" data-a="take" data-t="picTake">${esc(t().picTake)}</button><button type="button" data-a="pick" data-t="picPick">${esc(t().picPick)}</button></div>
+<form class="hlai-f"><button type="button" class="hlai-pic" data-a="pic" aria-label="${esc(t().pic)}" title="${esc(t().pic)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5l1.6-2.5h5.8L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button><input type="file" accept="image/*" capture="environment" data-in="camera" hidden><input type="file" accept="image/*" multiple data-in="album" hidden><textarea rows="2" maxlength="4000" placeholder="${esc(t().ph)}"></textarea><button type="submit" data-t="send">${esc(t().send)}</button></form></div>`;
+  log = box.querySelector('.hlai-log'); input = box.querySelector('textarea'); sendBtn = box.querySelector('.hlai-f button[type=submit]');
+  /* photos: on a phone the button offers the camera or the album; on a computer it opens the file chooser, and a pasted or
+     dropped picture is added too */
+  const camIn = box.querySelector('[data-in=camera]'), albumIn = box.querySelector('[data-in=album]');
+  const coarse = () => { try { return matchMedia('(pointer:coarse)').matches; } catch { return false; } };
+  box.querySelector('[data-a=pic]').addEventListener('click', () => { if (busy || work) return; if (coarse()) picMenu(box.querySelector('.hlai-pmenu').hidden); else albumIn.click(); });
+  box.querySelector('[data-a=take]').addEventListener('click', () => { picMenu(false); camIn.click(); });
+  box.querySelector('[data-a=pick]').addEventListener('click', () => { picMenu(false); albumIn.click(); });
+  for (const el of [camIn, albumIn]) el.addEventListener('change', () => { const f = [...el.files]; el.value = ''; addPics(f); });
+  input.addEventListener('paste', e => { const f = [...((e.clipboardData && e.clipboardData.files) || [])].filter(x => /^image\//.test(x.type)); if (f.length && !work) { e.preventDefault(); addPics(f); } });
+  const hasFiles = e => !!e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  box.addEventListener('dragover', e => { if (!hasFiles(e) || work) return; e.preventDefault(); box.classList.add('drop'); });
+  box.addEventListener('dragleave', e => { if (e.target === box || !box.contains(e.relatedTarget)) box.classList.remove('drop'); });
+  box.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); box.classList.remove('drop'); addPics(e.dataTransfer.files); });
   box.querySelector('[data-a=close]').addEventListener('click', () => toggle(false));
   box.querySelector('[data-a=style]').addEventListener('click', e => {
     style = TONES[(TONES.indexOf(style) + 1) % TONES.length];
