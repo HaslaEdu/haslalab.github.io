@@ -132,6 +132,8 @@
   const LANGS=window.HL_I18N?.CODES||['ko','en'];
   const I18N=()=>window.HL_I18N||{};
   const state={lang:LANGS.includes(params.get('lang'))?params.get('lang'):'ko',index:null,shards:{},session:null};
+  /* the problem on screen, for the AI chat on the page around this frame (ai-chat.js: 하슬라랩 서칭) */
+  window.HL_PRACTICE_ITEM=()=>String(state.session?.current?.id||'');
   window.HL_PAGE_COPY=copy;   /* the strings, for the translation catalogue (tools/i18n) */
   const tx=en=>state.lang==='en'||state.lang==='ko'?en:(I18N().t?.(en,state.lang)??en);
   const tr=k=>copy[state.lang]?.[k]??tx(copy.en[k]);

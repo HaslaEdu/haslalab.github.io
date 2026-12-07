@@ -7,7 +7,7 @@ name: Deploy community Worker
 on:
   push:
     branches: [main]
-    paths: ["community/src/**", "schemes/**", "tools/model-test-catalogue.cjs", "tools/build-site-catalogue.cjs", "tests/test-physics-archive.cjs", "community/test-*.mjs", "problem-search.*", "index.html", "arena.js", "tests/test-problem-search-*.cjs", "community/provision-jobs.mjs", "community/provision-replication.mjs", "community/weekly/**", "community/migrations/**", "community/wrangler.toml", "community/wrangler.edge.toml", "community/package*.json", "monthly-problems.mjs", "draw-scene.mjs", "math-input.js", "draw-physics.mjs", "draw-render.mjs", "draw-ink.mjs", "tests/test-draw-ink.cjs", "tests/helpers/ink-strokes.cjs", "sky/**", "tests/test-sky-*.cjs", "monthly-experiment-sheet.mjs", "wrangler.toml", "tools/sync-root-wrangler.mjs", "workshop-share.js", "teach-write.js", "tests/test-teach-write.cjs", "practice/problemset.json", "share-publish.js", "tests/test-workshop-share.cjs", "workshop-class-storage.js", "tests/test-workshop-groups-ui.cjs", "pdf-worker/**", "ai-egress/**", ".github/workflows/deploy-worker.yml"]
+    paths: ["community/src/**", "schemes/**", "tools/model-test-catalogue.cjs", "tools/build-site-catalogue.cjs", "tests/test-physics-archive.cjs", "community/test-*.mjs", "problem-search.*", "index.html", "arena.js", "tests/test-problem-search-*.cjs", "community/provision-jobs.mjs", "community/provision-replication.mjs", "community/weekly/**", "community/migrations/**", "community/wrangler.toml", "community/wrangler.edge.toml", "community/package*.json", "monthly-problems.mjs", "draw-scene.mjs", "math-input.js", "draw-physics.mjs", "draw-render.mjs", "draw-ink.mjs", "tests/test-draw-ink.cjs", "tests/helpers/ink-strokes.cjs", "sky/**", "tests/test-sky-*.cjs", "monthly-experiment-sheet.mjs", "wrangler.toml", "tools/sync-root-wrangler.mjs", "workshop-share.js", "teach-write.js", "tests/test-teach-write.cjs", "practice/problemset.json", "practice/archive-links.json", "practice/data/**", "practice/track/**", "practice/tracks.json", "ai/**", "tools/build-ai-index.cjs", "share-publish.js", "tests/test-workshop-share.cjs", "workshop-class-storage.js", "tests/test-workshop-groups-ui.cjs", "pdf-worker/**", "ai-egress/**", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -66,7 +66,9 @@ jobs:
       - run: node --test ../tests/test-learn-tracks.cjs ../tests/test-math-input.cjs ../tests/test-teach-tools.cjs ../tests/test-draw-physics.cjs ../tests/test-draw-ink.cjs
       # the admin-only sky observation beta (sky/): engine accuracy, question logic, label layout and the admin gate in index.html
       - run: node --test ../tests/test-sky-engine.cjs ../tests/test-sky-admin-gate.cjs
-      - run: node --test test-ai-assistant.mjs test-ai-agent.mjs ../tests/test-workshop-agent.cjs
+      # Haneul's site search reads ai/problem-index.json (tools/build-ai-index.cjs, from practice/data and practice/track)
+      - run: node ../tools/build-ai-index.cjs --check
+      - run: node --test test-ai-assistant.mjs test-ai-agent.mjs test-ai-lookup.mjs ../tests/test-workshop-agent.cjs ../tests/test-ai-chat-photos.cjs
       - run: node --test test-ai-eval.mjs
       - run: node --test test-ai-train.mjs test-ai-keys.mjs test-ai-egress.mjs
       - run: node --test test-ocr-parity.mjs ../tests/test-scan-quality.mjs ../tests/test-contest-review.cjs
