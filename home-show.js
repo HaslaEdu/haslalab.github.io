@@ -71,7 +71,8 @@
       contest:done.length,comps:new Set(done.map(id=>id.split('-')[0])).size,physcup:comp('physcup'),eotvos:comp('eotvos'),eupho:comp('eupho'),
       ap:track('ap1','ap2','apcm','apce'),usa:track('fma','usapho'),jee:track('jeem','jeea'),
       theory:['mechanics','em','thermal','waves','optics','modern'].filter(a=>area[a]).length,
-      pet:h.pet?1:0,throw:h.throw?1:0,dizzy:h.dizzy?1:0};
+      pet:h.pet?1:0,throw:h.throw?1:0,dizzy:h.dizzy?1:0,
+      country:(()=>{try{return localStorage.getItem('hlCountry')||'';}catch(e){return '';}})()};
   }
   /* [id, icon, tier, have, need, title ko, title en, how ko, how en, hidden] */
   function achievements(lang,r){
@@ -108,7 +109,8 @@
       ['pet','hand','rare',r.pet,1,'쓰담쓰담','Head pats','하늘이 머리 쓰다듬기','Pet Haneul’s head',1],
       ['throw','throw','epic',r.throw,1,'포물선 운동','Projectile motion','하늘이를 꾹 눌러 던지기','Hold Haneul and throw it',1],
       ['dizzy','spiral','epic',r.dizzy,1,'원심분리기','Centrifuge','하늘이를 어지럽게 하기','Make Haneul dizzy',1]];
-    return A.map(([id,icon,tier,have,need,tk,te,hk,he,hid])=>({id,icon,tier,have:Math.min(have|0,need),need,done:(have|0)>=need,title:tx(lang,tk,te),how:tx(lang,hk,he),hidden:!!hid}));
+    /* a country's own exam is that country's achievement: JEE only for India */
+    return A.filter(([id])=>id!=='jee'||r.country==='IN').map(([id,icon,tier,have,need,tk,te,hk,he,hid])=>({id,icon,tier,have:Math.min(have|0,need),need,done:(have|0)>=need,title:tx(lang,tk,te),how:tx(lang,hk,he),hidden:!!hid}));
   }
   /* the earned ones first, then the nearest to earning (the home page shows the first eight until asked for all) */
   function achievementsHtml(lang,opts={}){

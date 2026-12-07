@@ -48,7 +48,12 @@
     {k:'sci',ko:'통합과학',en:'Integrated science',subKo:'IJSO',subEn:'IJSO',links:[['#/comps/sci','통합과학 대회 기출','Integrated science papers']]},
   ];
   /* what the reader prepares for, one of five; it also sets the level today's problems come from (hlStudyLevel) */
-  const TRACKS=['univ','ap','jee','contest','olympiad'];
+  const TRACKS=['school','univ','ap','jee','contest','olympiad'];
+  /* what a country is offered: its own school exam first (Korea its curriculum, India JEE, elsewhere AP), then the
+     ones that are the same everywhere (university physics, contests such as F=ma, BPhO and Physics Bowl, olympiad) */
+  const countryNow=()=>{try{const c=localStorage.getItem('hlCountry')||'';return /^[A-Z]{2}$/.test(c)?c:'';}catch(e){return '';}};
+  const tracksFor=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
+    return [cc==='KR'?'school':cc==='IN'?'jee':'ap','univ','contest','olympiad'];};
   const TRACK_LEVEL={univ:'L4',ap:'L1',jee:'L2',contest:'L1',olympiad:'L3',school:'L1'};
   const P=[...ROLES,...GOALS,...SUBJECTS],ROLE_SET=new Set(ROLES.map(r=>r.k)),GOAL_SET=new Set(GOALS.map(g=>g.k)),SUBJ_SET=new Set(SUBJECTS.map(x=>x.k));
   /* one role and any goals (what a student prepares for, or what a teacher teaches). An older list with goals and no
@@ -73,12 +78,13 @@
       <label class="pp-chip"><input type="${type}" name="${name}" value="${p.k}"${on?' checked':''}><span><b>${esc(tx(lang,p.ko,p.en))}</b><small>${esc(tx(lang,p.subKo,p.subEn))}</small></span></label>`;
   /* the five as the sheet names them: not tied to physics, since the subjects are chosen beside them */
   const TRACK_LABEL={
+    school:{ko:'고등학교 물리 (한국 교육과정)',en:'High-school physics (Korean curriculum)',subKo:'통합과학 · 물리학 Ⅰ · Ⅱ, 수능 · 내신 기출',subEn:'Integrated science, Physics I and II, CSAT and school exams'},
     univ:{ko:'대학물리',en:'University physics',subKo:'일반물리 · 대학생 대회',subEn:'Intro university physics and student contests'},
     ap:{ko:'AP',en:'AP',subKo:'AP Physics · Chemistry · Biology · Calculus',subEn:'AP Physics, Chemistry, Biology, Calculus'},
     jee:{ko:'JEE',en:'JEE',subKo:'JEE Main · Advanced',subEn:'JEE Main and Advanced'},
     contest:{ko:'경시대회',en:'Contests',subKo:'F=ma · AMC · USNCO · BPhO 1단계 등',subEn:'F=ma, AMC, USNCO, BPhO Round 1 and more'},
     olympiad:{ko:'올림피아드',en:'Olympiad',subKo:'국가 선발전과 국제대회(IPhO · IMO · IChO …)',subEn:'National selection and international rounds (IPhO, IMO, IChO …)'}};
-  const TRACK_GOALS=()=>TRACKS.map(k=>({k,...TRACK_LABEL[k]}));
+  const TRACK_GOALS=(country,lang)=>tracksFor(country,lang).map(k=>({k,...TRACK_LABEL[k]}));
   const trackOf=list=>TRACKS.find(k=>list.includes(k))||'';
   function chipsHtml(lang,chosen){
     const v=clean(chosen),role=v[0]||'',track=trackOf(v),subs=new Set(v.filter(k=>SUBJ_SET.has(k)));
@@ -87,7 +93,7 @@
       <fieldset class="pp-step"><legend>${esc(tx(lang,'과목 (여러 개)','Subjects (choose any)'))}</legend>
       <div class="pp-chips pp-subjs">${SUBJECTS.map(p=>chip('checkbox','ppsubj',p,subs.has(p.k),lang)).join('')}</div></fieldset>
       <fieldset class="pp-step"><legend><span data-for="student"${role==='teacher'?' hidden':''}>${esc(tx(lang,'무엇을 준비하나요?','What are you preparing for?'))}</span><span data-for="teacher"${role==='teacher'?'':' hidden'}>${esc(tx(lang,'무엇을 가르치나요?','What do you teach?'))}</span></legend>
-      <div class="pp-chips">${TRACK_GOALS().map(p=>chip('radio','purpose',p,p.k===track,lang)).join('')}</div></fieldset>`;
+      <div class="pp-chips">${TRACK_GOALS(countryNow(),lang).map(p=>chip('radio','purpose',p,p.k===track,lang)).join('')}</div></fieldset>`;
   }
   function wireChips(box){
     box.querySelectorAll('input[name=pprole]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)box.querySelectorAll('[data-for]').forEach(x=>{x.hidden=x.dataset.for!==r.value;});}));
@@ -150,7 +156,7 @@
       <fieldset class="pp-step" data-step="2"><legend><span data-for="student">${T('어떤 과목을 공부하나요? (여러 개)','Which subjects do you study? (choose any)')}</span><span data-for="teacher" hidden>${T('어떤 과목을 가르치나요? (여러 개)','Which subjects do you teach? (choose any)')}</span></legend>
         <div class="pp-chips pp-subjs">${SUBJECTS.map(p=>chip('checkbox','ppsubj',p,subs.has(p.k),lang)).join('')}</div></fieldset>
       <fieldset class="pp-step" data-step="3"><legend><span data-for="student">${T('무엇을 준비하나요?','What are you preparing for?')}</span><span data-for="teacher" hidden>${T('무엇을 가르치나요?','What do you teach?')}</span></legend>
-        <div class="pp-chips pp-tracks">${TRACK_GOALS().map(p=>chip('radio','purpose',p,p.k===track,lang)).join('')}</div></fieldset>
+        <div class="pp-chips pp-tracks"></div></fieldset>
       <p class="pp-need" role="alert" hidden></p>
       </div>
       <div class="pp-acts"><button type="button" class="pp-skip" data-pp="skip">${T('나중에','Later')}</button><button type="button" class="pp-back" data-pp="back">${T('이전','Back')}</button><button type="submit" class="pp-go">${T('다음','Next')}</button></div>
@@ -169,6 +175,9 @@
       box.querySelector('[data-pp="back"]').hidden=step<=first;
       box.querySelector('.pp-go').textContent=step===LAST?tx(lang,'시작하기','Start'):tx(lang,'다음','Next');
       box.querySelector('.pp-lead').hidden=step>first;
+      /* the goals follow the country chosen in the first step */
+      if(step===LAST){const tb=box.querySelector('.pp-tracks'),was=tb.querySelector('input:checked')?.value||track;
+        tb.innerHTML=TRACK_GOALS(countryNow(),lang).map(p=>chip('radio','purpose',p,p.k===was,lang)).join('');}
       need.hidden=true;try{localStorage.setItem(STEP_KEY,String(step));}catch(e){}
       setTimeout(()=>{const x=box.querySelector(`.pp-step[data-step="${step}"] input:checked`)||box.querySelector(`.pp-step[data-step="${step}"] input,.pp-step[data-step="${step}"] select`);x&&x.focus();},0);
     }
@@ -225,7 +234,7 @@
       try{if(onSave)await onSave(list);out.classList.add('set-ok');out.textContent=tx(lang,'저장했습니다.','Saved.');}catch(er){out.textContent=String(er&&er.message||er);}};
   }
 
-  const api={PURPOSES:P,ROLES,GOALS,SUBJECTS,TRACKS,TRACK_LEVEL,subjectsOf,countryKept,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
+  const api={PURPOSES:P,ROLES,GOALS,SUBJECTS,TRACKS,tracksFor,TRACK_LEVEL,subjectsOf,countryKept,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
   if(typeof window!=='undefined')window.HL_PURPOSE=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

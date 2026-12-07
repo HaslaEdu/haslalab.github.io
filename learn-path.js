@@ -150,15 +150,18 @@
      have got; startStep() turns that into the step every unit starts at, and the region's exams fill the first
      problems. The other exams stay one tap away. ── */
   const REGIONS={
-    kr:{name:{ko:'한국',en:'Korea'},lang:'ko',exam:['ap1','ap2','apcm','calc'],olympiad:['fma','usapho','calc'],other:['jeem'],
-      examName:{ko:'AP Physics · 계산 문제',en:'AP Physics and calculation problems'},olyName:{ko:'물리올림피아드(KPhO · F=ma · USAPhO 형식)',en:'Physics olympiad (KPhO, F=ma, USAPhO style)'}},
-    in:{name:{ko:'인도',en:'India'},lang:'en',exam:['jeem'],olympiad:['jeem'],other:['ap1','ap2','apcm','fma','usapho'],
-      examName:{ko:'JEE Main · Advanced',en:'JEE Main · Advanced'},olyName:{ko:'JEE Advanced · INPhO',en:'JEE Advanced · INPhO'}},
-    us:{name:{ko:'미국',en:'United States'},lang:'en',exam:['ap1','ap2','apcm'],olympiad:['fma','usapho'],other:['jeem'],
+    kr:{name:{ko:'한국',en:'Korea'},lang:'ko',exam:['calc'],olympiad:['fma','usapho','calc'],other:['ap1','ap2','apcm'],
+      examName:{ko:'고등학교 물리 (한국 교육과정 · 기출 계산 문제)',en:'High-school physics (Korean curriculum)'},olyName:{ko:'물리올림피아드(KPhO · F=ma · USAPhO 형식)',en:'Physics olympiad (KPhO, F=ma, USAPhO style)'}},
+    in:{name:{ko:'인도',en:'India'},lang:'en',exam:['jeem'],olympiad:['fma','usapho'],other:['ap1','ap2','apcm'],
+      examName:{ko:'JEE Main · Advanced',en:'JEE Main · Advanced'},olyName:{ko:'F=ma · USAPhO',en:'F=ma · USAPhO'}},
+    us:{name:{ko:'미국',en:'United States'},lang:'en',exam:['ap1','ap2','apcm'],olympiad:['fma','usapho'],other:[],
       examName:{ko:'AP Physics',en:'AP Physics'},olyName:{ko:'F=ma · USAPhO',en:'F=ma · USAPhO'}},
-    global:{name:{ko:'그 밖의 나라',en:'Another country'},lang:'en',exam:['ap1','ap2','apcm'],olympiad:['ap1','apcm'],other:['jeem','fma','usapho'],
+    global:{name:{ko:'그 밖의 나라',en:'Another country'},lang:'en',exam:['ap1','ap2','apcm'],olympiad:['fma','usapho'],other:[],
       examName:{ko:'AP Physics',en:'AP Physics'},olyName:{ko:'국제 올림피아드 준비',en:'International olympiad prep'}}
   };
+  /* each country's own exam: JEE is India's alone, so it is offered only there; the contests (F=ma, BPhO, Physics
+     Bowl, USAPhO) and university physics are the same everywhere */
+  const trackAllowed=(key,region)=>!/^jee/.test(String(key||''))||region==='in';
   const LEVELS=[['middle',{ko:'중학생',en:'Middle school'},2],['high1',{ko:'고1',en:'High school, first years'},3],['high2',{ko:'고2 · 고3',en:'High school, final years'},4],['uni',{ko:'대학생 · 성인',en:'University or adult'},5]];
   const GOALS=['school','exam','olympiad','curious'];
   /* olympiad experience: 0 first time, 1 has sat the first round, 2 has reached the national final or beyond */
@@ -177,5 +180,5 @@
   }
   /* the exams that fill the first problems: the goal's own, else the region's school exam */
   function startExams(p){const r=REGIONS[p?.region]||REGIONS.global;return p?.goal==='olympiad'?r.olympiad:r.exam;}
-  return{VERSION:'learn-path-v1',STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,LEVELS,GOALS,guessRegion,startStep,startExams};
+  return{VERSION:'learn-path-v1',STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams};
 });

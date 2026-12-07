@@ -52,14 +52,18 @@ test('each problem page has its own title, description, canonical link, the prob
   assert.match(read('sitemap-index.xml'),/<loc>https:\/\/haslalab\.org\/sitemap-learn\.xml<\/loc>/);
 });
 
-test('each region starts on its own exams: Korea AP and calculation problems, India JEE, the US F=ma and USAPhO, elsewhere AP',()=>{
+test('each region starts on its own exams: Korea its own curriculum, India JEE, the US AP, olympiads the same everywhere',()=>{
   const P=require(path.join(root,'learn-path.js'));
   assert.equal(P.guessRegion('ko',''),'kr');assert.equal(P.guessRegion('en','Asia/Kolkata'),'in');
   assert.equal(P.guessRegion('en','America/Los_Angeles'),'us');assert.equal(P.guessRegion('en','Europe/Berlin'),'global');
   assert.deepEqual(P.startExams({region:'in',goal:'exam'}),['jeem']);
   assert.deepEqual(P.startExams({region:'us',goal:'olympiad'}),['fma','usapho']);
   assert.deepEqual(P.startExams({region:'global',goal:'school'}),['ap1','ap2','apcm']);
-  assert.deepEqual(P.startExams({region:'kr',goal:'exam'}),['ap1','ap2','apcm','calc'],'Korea: AP-level physics and the Korean exams’ calculation problems, no CSAT framing');
+  assert.deepEqual(P.startExams({region:'kr',goal:'exam'}),['calc'],'Korea: the Korean curriculum’s problems first');
+  assert.deepEqual(P.startExams({region:'global',goal:'olympiad'}),['fma','usapho'],'olympiads are the same everywhere');
+  /* JEE only for India */
+  assert.ok(P.trackAllowed('jeem','in'));assert.ok(!P.trackAllowed('jeem','kr'));assert.ok(!P.trackAllowed('jeea','us'));assert.ok(P.trackAllowed('fma','kr'));
+  for(const [r,v] of Object.entries(P.REGIONS))if(r!=='in')assert.ok(![...v.exam,...v.olympiad,...v.other].some(k=>/^jee/.test(k)),r);
   assert.equal(P.startStep({level:'middle',goal:'curious'}),2);
   assert.equal(P.startStep({level:'high2',goal:'olympiad',oly:2}),7);
   assert.equal(P.startStep({level:'high2',goal:'exam',region:'in'}),5);

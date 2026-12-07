@@ -22,14 +22,19 @@ test('home shows the goals of a student, or the role\'s own card, and nothing be
   /* the form: a role, any subjects, one of the five goals */
   const empty=P.chipsHtml('ko',[]);
   assert.equal((empty.match(/name="ppsubj"/g)||[]).length,8);
-  assert.deepEqual([...empty.matchAll(/type="radio" name="purpose" value="(\w+)"/g)].map(m=>m[1]),['univ','ap','jee','contest','olympiad']);
+  assert.deepEqual([...empty.matchAll(/type="radio" name="purpose" value="(\w+)"/g)].map(m=>m[1]),['school','univ','contest','olympiad'],'Korean: the Korean curriculum, no JEE or AP');
+  /* each country its own exam; the rest the same everywhere */
+  assert.deepEqual(P.tracksFor('IN','en'),['jee','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('KR','en'),['school','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('US','en'),['ap','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('DE','en'),['ap','univ','contest','olympiad']);
 });
 
 test('subjects are kept with the goals, in a fixed order, and the goal sets the practice level',()=>{
   assert.deepEqual(P.clean(['math','olympiad','phys','student']),['student','olympiad','phys','math']);
   assert.deepEqual(P.clean(['chem']),['student','chem'],'a subject alone reads as a student');
   assert.deepEqual(P.subjectsOf(['teacher','ap','bio','phys']),['phys','bio']);
-  assert.deepEqual(P.TRACKS.map(t=>P.TRACK_LEVEL[t]),['L4','L1','L2','L1','L3']);
+  assert.deepEqual(P.TRACKS.map(t=>P.TRACK_LEVEL[t]),['L1','L4','L1','L2','L1','L3']);
   const cards=h=>[...h.matchAll(/data-purpose="(\w+)"/g)].map(m=>m[1]);
   assert.deepEqual(cards(P.homeHtml('ko',['student','olympiad','phys','chem'])),['olympiad','phys','chem']);
   /* the server keeps the same keys */

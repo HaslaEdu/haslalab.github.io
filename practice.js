@@ -1045,7 +1045,8 @@
   const mixFor=(P,n)=>{const g=Math.max(1,Math.min(50,n||10)),w=Math.max(1,Math.round(g*0.2)),sh=Math.round(g*0.3),m={mc:Math.max(0,g-w-sh),short:sh,written:w};
     for(const f of H.PREF_FORMATS)if(!P.formats.includes(f))m[f]=0;return H.mixTotal(m)?m:{...H.DEFAULT_MIX};};
   const prefsNow=()=>{const P=H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({});return P.mix?P:{...P,mix:mixFor(P,dailyGoal())};};
-  const countryOf=()=>state.learner?.country||'';
+  /* the account's country, else the one this device kept from the first-visit sheet */
+  const countryOf=()=>state.learner?.country||(()=>{try{const c=localStorage.getItem('hlCountry')||'';return /^[A-Z]{2}$/.test(c)?c:'';}catch(e){return '';}})();
   async function loadPlan(){if(!token()){state.plan={plan:'guest',tutorLeft:0};return;}try{state.plan=await api('/api/learn/plan');}catch(e){state.plan=null;if(/api 404/.test(e.message))state.serverOld=true;}}
 
   /* ── AI translation of English problem text into the learner's language: cached on the server for everyone; the
@@ -1078,10 +1079,12 @@
     let tracks;try{tracks=await loadTracks();}catch(e){failed(tracksHome);return;}
     const done=prefix=>Object.keys(saved.solved).filter(id=>id.startsWith(prefix)).length;
     /* the learner's own exams first (their region's school exam and olympiad), the rest folded away */
-    const R=P.REGIONS[saved.profile?.region]||(state.lang==='ko'?P.REGIONS.kr:P.REGIONS.global),mine=new Set([...R.exam,...R.olympiad]);
+    const R=P.REGIONS[countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region]||(state.lang==='ko'?P.REGIONS.kr:P.REGIONS.global),mine=new Set([...R.exam,...R.olympiad]);
     const card=t=>`<section class="area"><h2>${esc(nameOf(t.name))}</h2><p class="src">${esc(nameOf(t.blurb))}</p>
       ${t.syl.map(u=>{const d=done(t.key+'-'+u.key+'-');return `<button type="button" class="unit" data-track="${t.key}" data-syl="${u.key}"><span class="name">${esc(nameOf(u.name))}<small>${u.n} ${tr('problems')} · ${d} ${tr('progress')}</small></span><span class="bar"><i style="width:${Math.round(100*d/Math.max(1,u.n))}%"></i></span></button>`;}).join('')}
       <button type="button" class="unit mixed" data-track="${t.key}" data-syl=""><span class="name"><b>${tr('mixed')}</b><small>${t.n} ${tr('problems')} · ${done(t.key+'-')} ${tr('progress')}</small></span><span>→</span></button></section>`;
+    const region=countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region||(state.lang==='ko'?'kr':'global');
+    tracks=tracks.filter(t=>P.trackAllowed(t.key,region));   /* JEE only for India */
     const first=tracks.filter(t=>mine.has(t.key)),rest=tracks.filter(t=>!mine.has(t.key));
     $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(pickName(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
       ${rest.length?`<details class="alt otherexams"${first.length?'':' open'}><summary>${tr('otherExams')}</summary><div class="areas">${rest.map(card).join('')}</div></details>`:''}`;
