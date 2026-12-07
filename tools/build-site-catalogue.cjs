@@ -190,7 +190,7 @@ for(const file of ['site-i18n.js','math-input.js','compute-problems.js','code-ed
 outputs.set('create.html',createHtml);
 /* the teachers' page (teach.html): test builder and AI variants */
 let teachHtml=read('teach.html');
-for(const file of ['create.css','teach.css'])teachHtml=teachHtml.replace(new RegExp('href="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'href="'+file+'?v='+digest(read(file))+'"');
+for(const file of ['create.css','teach.css','teach-write.css'])teachHtml=teachHtml.replace(new RegExp('href="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'href="'+file+'?v='+digest(read(file))+'"');
 for(const file of ['site-i18n.js','learn-path.js','math-input.js','teach-tools.js','share-publish.js','share-makers.js','workshop-projects.js','math-editor.js','workshop-agent.js','teach-write.js','teach.js'])teachHtml=teachHtml.replace(new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?[^"\\n]*)?"'),'src="'+file+'?v='+digest(read(file))+'"');
 outputs.set('teach.html',teachHtml);
 /* the studio and the problem search: only the shared translation script is stamped here */

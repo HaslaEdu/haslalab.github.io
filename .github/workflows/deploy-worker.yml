@@ -7,7 +7,7 @@ name: Deploy community Worker
 on:
   push:
     branches: [main]
-    paths: ["community/src/**", "schemes/**", "tools/model-test-catalogue.cjs", "tools/build-site-catalogue.cjs", "tests/test-physics-archive.cjs", "community/test-*.mjs", "problem-search.*", "index.html", "arena.js", "tests/test-problem-search-*.cjs", "community/provision-jobs.mjs", "community/provision-replication.mjs", "community/weekly/**", "community/migrations/**", "community/wrangler.toml", "community/wrangler.edge.toml", "community/package*.json", "monthly-problems.mjs", "draw-scene.mjs", "math-input.js", "draw-physics.mjs", "draw-render.mjs", "draw-ink.mjs", "tests/test-draw-ink.cjs", "tests/helpers/ink-strokes.cjs", "sky/**", "tests/test-sky-*.cjs", "monthly-experiment-sheet.mjs", "wrangler.toml", "tools/sync-root-wrangler.mjs", "workshop-share.js", "practice/problemset.json", "share-publish.js", "tests/test-workshop-share.cjs", "workshop-class-storage.js", "tests/test-workshop-groups-ui.cjs", "pdf-worker/**", "ai-egress/**", ".github/workflows/deploy-worker.yml"]
+    paths: ["community/src/**", "schemes/**", "tools/model-test-catalogue.cjs", "tools/build-site-catalogue.cjs", "tests/test-physics-archive.cjs", "community/test-*.mjs", "problem-search.*", "index.html", "arena.js", "tests/test-problem-search-*.cjs", "community/provision-jobs.mjs", "community/provision-replication.mjs", "community/weekly/**", "community/migrations/**", "community/wrangler.toml", "community/wrangler.edge.toml", "community/package*.json", "monthly-problems.mjs", "draw-scene.mjs", "math-input.js", "draw-physics.mjs", "draw-render.mjs", "draw-ink.mjs", "tests/test-draw-ink.cjs", "tests/helpers/ink-strokes.cjs", "sky/**", "tests/test-sky-*.cjs", "monthly-experiment-sheet.mjs", "wrangler.toml", "tools/sync-root-wrangler.mjs", "workshop-share.js", "teach-write.js", "tests/test-teach-write.cjs", "practice/problemset.json", "share-publish.js", "tests/test-workshop-share.cjs", "workshop-class-storage.js", "tests/test-workshop-groups-ui.cjs", "pdf-worker/**", "ai-egress/**", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -62,7 +62,7 @@ jobs:
       # sharing and teachers: class links, verified teachers, invites, public profiles (growth.js), share cards, the embed page
       - run: node --test test-growth.mjs test-profile-activity.mjs test-community-translate.mjs test-national.mjs test-achievements.mjs ../tests/test-share-card.cjs ../tests/test-embed-csp.cjs
       # the Workshop's sharing place, 작품 공유 (workshop-share.js, share-publish.js)
-      - run: node --test test-workshop-share.mjs test-problemset.mjs ../tests/test-workshop-share.cjs
+      - run: node --test test-workshop-share.mjs test-problemset.mjs ../tests/test-workshop-share.cjs ../tests/test-teach-write.cjs
       - run: node --test ../tests/test-learn-tracks.cjs ../tests/test-math-input.cjs ../tests/test-teach-tools.cjs ../tests/test-draw-physics.cjs ../tests/test-draw-ink.cjs
       # the admin-only sky observation beta (sky/): engine accuracy, question logic, label layout and the admin gate in index.html
       - run: node --test ../tests/test-sky-engine.cjs ../tests/test-sky-admin-gate.cjs

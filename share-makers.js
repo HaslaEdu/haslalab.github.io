@@ -25,7 +25,7 @@
       view:'작품 공유에서 보기',unpubAsk:'공유를 취소할까요? 작품 공유 목록에서 사라집니다.',hint:'설명은 글로만 보입니다. **굵게**, `코드`, "- "로 시작하는 줄, https 링크만 꾸며집니다.',
       err:{bad_title:'제목을 1~80자로 적어 주세요.',bad_description:'설명은 3000자까지입니다.',bad_howto:'사용 방법은 3000자까지입니다.',bad_notes:'참고 · 출처는 2000자까지입니다.',bad_tags:'태그는 20자 안의 낱말로 8개까지입니다.',
         bad_topic:'분야를 고르세요.',bad_thumbnail:'미리보기 그림을 쓸 수 없습니다.',bad_payload:'올릴 내용이 비어 있거나 형식이 맞지 않습니다.',payload_too_large:'내용이 너무 큽니다.',bad_type:'올릴 수 없는 종류입니다.',
-        login_required:'로그인하세요.',hidden_by_staff:'운영진이 숨긴 작품이라 다시 올릴 수 없습니다.',rate_limited:'오늘 올릴 수 있는 수를 넘었습니다. 잠시 뒤에 다시 해 주세요.',not_owner:'내 작품만 고칠 수 있습니다.',not_found:'작품을 찾지 못했습니다.',network:'서버에 연결하지 못했습니다.',bad_request:'입력을 확인해 주세요.'}},
+        problem_incomplete:'문제가 아직 다 채워지지 않았습니다. 마지막 단계의 확인 목록을 보세요.',login_required:'로그인하세요.',hidden_by_staff:'운영진이 숨긴 작품이라 다시 올릴 수 없습니다.',rate_limited:'오늘 올릴 수 있는 수를 넘었습니다. 잠시 뒤에 다시 해 주세요.',not_owner:'내 작품만 고칠 수 있습니다.',not_found:'작품을 찾지 못했습니다.',network:'서버에 연결하지 못했습니다.',bad_request:'입력을 확인해 주세요.'}},
     en:{title:'Share in the gallery',updTitle:'Edit what is shared',name:'Title',desc:'Description',descPh:'What you made and who it is for.',howto:'How to use it',howtoPh:'How to use it (e.g. a 10-minute class opener; change the length with the slider)',
       notes:'Notes and credits',notesPh:'Sources you used, people who helped',tags:'Tags (comma-separated, up to 8)',tagsPh:'pendulum, period',topic:'Topic',thumb:'Thumbnail',noThumb:'Shared without a thumbnail.',
       topics:{mechanics:'Mechanics',em:'Electromagnetism',thermal:'Thermal',optics:'Optics',waves:'Waves',modern:'Modern physics',other:'Other'},
@@ -33,7 +33,7 @@
       view:'View in the gallery',unpubAsk:'Stop sharing? It leaves the gallery.',hint:'Descriptions are plain text: **bold**, `code`, lines starting "- " and https links are drawn.',
       err:{bad_title:'Give it a title of 1–80 characters.',bad_description:'The description is limited to 3000 characters.',bad_howto:'"How to use it" is limited to 3000 characters.',bad_notes:'Notes are limited to 2000 characters.',bad_tags:'Up to 8 tags of at most 20 characters.',
         bad_topic:'Pick a topic.',bad_thumbnail:'The thumbnail cannot be used.',bad_payload:'There is nothing to share, or it is not in the right form.',payload_too_large:'It is too large to share.',bad_type:'This kind cannot be shared.',
-        login_required:'Log in first.',hidden_by_staff:'Staff hid this project, so it cannot be shared again.',rate_limited:'You have shared as much as today allows. Try again later.',not_owner:'You can only edit your own.',not_found:'Not found.',network:'Could not reach the server.',bad_request:'Check the fields.'}}
+        problem_incomplete:'The problem is not complete yet. See the checklist on the last step.',login_required:'Log in first.',hidden_by_staff:'Staff hid this project, so it cannot be shared again.',rate_limited:'You have shared as much as today allows. Try again later.',not_owner:'You can only edit your own.',not_found:'Not found.',network:'Could not reach the server.',bad_request:'Check the fields.'}}
   };
   const L=lang=>S[lang==='en'?'en':'ko'];
   const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -49,18 +49,37 @@
       if(!it||typeof it.key!=='string'||!KEY.test(it.key))continue;
       const pts=Math.max(0,Math.min(100,+it.pts||0));
       if(!it.own){if(!it.key.startsWith('own:'))items.push({key:it.key,pts});continue;}
-      const w=it.own,fig=w.fig&&typeof w.fig.src==='string'&&/^data:image\/svg\+xml;base64,/.test(w.fig.src)&&w.fig.src.length<=300000*1.4?{src:w.fig.src,w:+w.fig.w||800,h:+w.fig.h||400}:null;
+      const w=it.own,fig=figOf(w.fig);
       const own={q:str(w.q,6000).trim()||(fig?(lang==='en'?'(figure)':'(그림)'):''),answer:str(w.answer,400),unit:str(w.unit,24),sol:str(w.sol,6000)};
       if(!own.q)continue;
       if(Array.isArray(w.choices)&&w.choices.length){own.choices=w.choices.slice(0,10).map(c=>str(c,500));own.correct=Number.isInteger(w.correct)&&w.correct>=0&&w.correct<own.choices.length?w.correct:0;}
-      if(Array.isArray(w.parts)&&w.parts.length)own.parts=w.parts.slice(0,8).filter(x=>x&&typeof x==='object').map(x=>({q:str(x.q,1000),answer:str(x.answer,400),unit:str(x.unit,24),tol:Math.max(0,Math.min(20,+x.tol||0)),pts:Math.max(0,Math.min(100,+x.pts||0))}));
+      if(Array.isArray(w.parts)&&w.parts.length)own.parts=w.parts.slice(0,16).filter(x=>x&&typeof x==='object').map(partOf);
       if(['easy','medium','hard','olympiad'].includes(w.level))own.level=w.level;
       if(w.source&&['own','cited','permitted'].includes(w.source.kind))own.source={kind:w.source.kind,text:str(w.source.text,200)};
-      if(fig)own.fig=fig;
+      if(fig)own.fig={...fig,...(w.fig.alt?{alt:str(w.fig.alt,300)}:{})};
+      /* what the problem writer (teach-write.js) adds: a title, hints, a 0–4000 rating, a topic, the rights, the community mark */
+      if(w.title)own.title=str(w.title,120);
+      if(Array.isArray(w.hints)&&w.hints.length)own.hints=w.hints.slice(0,6).map(h=>str(h,2000));
+      if(Number.isInteger(w.rating)&&w.rating>=0&&w.rating<=4000)own.rating=w.rating;
+      if(typeof w.topic==='string'&&w.topic)own.topic=w.topic.slice(0,20);
+      if(w.rights===true)own.rights=true;if(w.community===true)own.community=true;
       items.push({key:it.key,pts,own});
     }
     const min=parseInt(p.minutes,10);
     return {title:str(p.title,120).trim(),info,minutes:Number.isFinite(min)&&min>0?Math.min(600,min):0,items};
+  }
+  /* a figure the Showcase can show: the figure editor's SVG or a picture (PNG, JPEG, WebP) of at most about 300 KB */
+  function figOf(f){
+    return f&&typeof f.src==='string'&&/^data:image\/(?:svg\+xml|png|jpeg|webp);base64,/.test(f.src)&&f.src.length<=300000*1.4?{src:f.src,w:+f.w||800,h:+f.h||400}:null;
+  }
+  function partOf(x){
+    const p={q:str(x.q,1000),answer:str(x.answer,400),unit:str(x.unit,24),tol:Math.max(0,Math.min(20,+x.tol||0)),pts:Math.max(0,Math.min(100,+x.pts||0))};
+    for(const [k,n] of [['label',12],['lead',1000],['conds',200]])if(x[k])p[k]=str(x[k],n);
+    if(['num','expr','mc'].includes(x.kind))p.kind=x.kind;
+    if(p.kind==='mc'&&Array.isArray(x.choices)){p.choices=x.choices.slice(0,8).map(c=>str(c,300));p.correct=Number.isInteger(x.correct)?x.correct:0;}
+    if(Array.isArray(x.methods)&&x.methods.length)p.methods=x.methods.slice(0,6).map(m=>str(m,40));
+    if(x.extra&&typeof x.extra==='object'){const e={};if(x.extra.text)e.text=str(x.extra.text,2000);const f=figOf(x.extra.fig);if(f)e.fig={...f,alt:str(x.extra.fig.alt,300)};if(Object.keys(e).length)p.extra=e;}
+    return p;
   }
   function paperFromPayload(pl){
     if(!pl||typeof pl!=='object'||!Array.isArray(pl.items))return null;

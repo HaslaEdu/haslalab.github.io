@@ -296,3 +296,42 @@ test('a shared problem is solved part by part: the server grades, the first answ
   assert.equal(rt.parts['own:a#1'].n,2);assert.equal(rt.parts['own:a#1'].solved,1);assert.equal(rt.mine['own:a#1'],'correct');assert.equal(rt.me.n,1);
   assert.equal((await r(`/api/share/${s.id}/ratings`,'GET',null,null)).me,null);
 });
+
+test('a problem from the writer: published only when complete, answers numbered, hints make later answers assisted, its own rating starts the part',async()=>{
+  const r=setup();
+  const own={title:'Cart',q:'A cart of mass $m$ rolls down height $h$.',answer:'',unit:'',sol:'Energy is conserved.',community:true,rating:2000,topic:'mechanics',rights:true,hints:['Energy.'],
+    fig:{src:PNG,w:100,h:70,alt:'a cart on a ramp'},source:{kind:'own',text:''},
+    parts:[{label:'a',q:'Speed?',kind:'expr',answer:'sqrt(2*g*h)',conds:'h>0',tol:1,pts:2,methods:['Energy conservation']},
+      {label:'b(i)',lead:'About the track.',q:'Shape?',kind:'mc',choices:['flat','curved'],correct:1,answer:'curved',tol:1,pts:1},
+      {label:'b(ii)',q:'Time from 5 m?',kind:'num',answer:'1.01',unit:'s',tol:2,pts:2}]};
+  const post=o=>r('/api/share','POST',{type:'set',title:'Cart',topic:'mechanics',payload:{items:[{key:'own:c',pts:5,own:o}]}},ana);
+  await fails(post({...own,rights:false}),'problem_incomplete');
+  await fails(post({...own,fig:{...own.fig,alt:''}}),'problem_incomplete');
+  await fails(post({...own,parts:[{...own.parts[0],answer:'('}]}),'problem_incomplete');
+  await fails(post({...own,sol:''}),'problem_incomplete');
+  const s=await post(own),path=`/api/share/${s.id}`;
+  const got=(await r(path,'GET',null,null)).project.payload.items[0].own;
+  assert.deepEqual(got.parts.map(p=>p.label),['a','b(i)','b(ii)']);assert.equal(got.parts[1].lead,'About the track.');
+  assert.equal(got.fig.alt,'a cart on a ramp');assert.equal(got.community,true);assert.deepEqual(got.parts[0].methods,['Energy conservation']);assert.equal(got.parts[0].conds,'h>0');
+  /* the server's verdicts carry the writer's extras; a choice part is graded by the choice's number */
+  const v=await r(path+'/attempt','POST',{key:'own:c',part:0,answer:'sqrt(2 g H)'},bo);
+  assert.equal(v.state,'vars');assert.deepEqual(v.meant,{H:'h'});assert.equal(v.n,1);assert.equal(v.counted,true,'the first readable answer counts');
+  assert.equal((await r(path+'/ratings','GET',null,null)).parts['own:c#0'].rating,2000,'the part started at the author\'s rating');
+  assert.equal((await r(path+'/attempt','POST',{key:'own:c',part:0,answer:'sqrt(2gh)'},bo)).n,2,'attempts are numbered');
+  assert.equal((await r(path+'/attempt','POST',{key:'own:c',part:1,answer:'1'},bo)).state,'correct');
+  assert.equal((await r(path+'/attempt','POST',{key:'own:c',part:1,answer:'0'},cy)).state,'wrong');
+  const amb=await r(path+'/attempt','POST',{key:'own:c',part:0,answer:'1/2gh'},cy);
+  assert.equal(amb.state,'wrong','no bracketing makes 1/2gh right here');
+  /* cy opens a hint: from then on cy's answers to this problem are assisted and move nothing */
+  await fails(r(path+'/reveal','POST',{key:'nope'},cy),'bad_part');
+  await fails(r(path+'/reveal','POST',{key:'own:c'},null),'login_required');
+  await r(path+'/reveal','POST',{key:'own:c'},cy);
+  const as=await r(path+'/attempt','POST',{key:'own:c',part:2,answer:'1.0 s'},cy);
+  assert.equal(as.state,'correct');assert.equal(as.assisted,true);assert.equal(as.counted,false);
+  const rb=await r(path+'/ratings','GET',null,bo);
+  assert.deepEqual(rb.attempts['own:c#0'].map(a=>[a.n,a.state,a.assisted]),[[1,'vars',false],[2,'correct',false]]);assert.deepEqual(rb.revealed,[]);
+  const rc=await r(path+'/ratings','GET',null,cy);
+  assert.deepEqual(rc.revealed,['own:c']);assert.equal(rc.parts['own:c#2'],undefined,'an assisted answer moved no rating');
+  assert.deepEqual(rc.attempts['own:c#2'],[{n:1,state:'correct',assisted:true}]);
+  assert.equal((await r(path+'/ratings','GET',null,null)).attempts,null,'a guest has no attempts here');
+});

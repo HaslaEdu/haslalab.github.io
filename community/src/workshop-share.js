@@ -22,6 +22,9 @@
      POST   /api/share/:id/feature {on}        staff pick (admins only)
      POST   /api/share/:id/report  {reason}    into the community's reports table (kind 'share')
      GET    /api/share/:id/comments            POST the same with {body, parent_id}
+     GET    /api/share/:id/ratings             a set's part ratings; for a member also their first states, numbered attempts
+     POST   /api/share/:id/attempt {key, part, answer}   graded here; the first unassisted readable answer moves ratings
+     POST   /api/share/:id/reveal  {key}       the member opened a problem's hints or solution: later answers are assisted
      PATCH|DELETE /api/share/comments/:cid     the writer or an admin; POST /api/share/comments/:cid/report
 
    Safety: the page never puts a member's HTML or SVG into its own document. Descriptions are plain text (tags are
@@ -81,7 +84,16 @@ export const SHARE_SCHEMA = [
      rating REAL NOT NULL, n INTEGER NOT NULL DEFAULT 0, solved INTEGER NOT NULL DEFAULT 0,
      PRIMARY KEY (creation_id, item_key, part))`,
   `CREATE TABLE IF NOT EXISTS solver_ratings (
-     user_id INTEGER PRIMARY KEY, rating REAL NOT NULL, n INTEGER NOT NULL DEFAULT 0, solved INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL)`
+     user_id INTEGER PRIMARY KEY, rating REAL NOT NULL, n INTEGER NOT NULL DEFAULT 0, solved INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL)`,
+  /* every checked answer, numbered per member and part (share_attempts keeps only the first, for the ratings); an answer
+     checked after the member opened that problem's hints or solution is marked assisted and never moves a rating */
+  `CREATE TABLE IF NOT EXISTS share_attempt_log (
+     creation_id INTEGER NOT NULL, item_key TEXT NOT NULL, part INTEGER NOT NULL, user_id INTEGER NOT NULL, n INTEGER NOT NULL,
+     answer TEXT NOT NULL, state TEXT NOT NULL, assisted INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL,
+     PRIMARY KEY (creation_id, item_key, part, user_id, n))`,
+  `CREATE TABLE IF NOT EXISTS share_reveals (
+     creation_id INTEGER NOT NULL, item_key TEXT NOT NULL, user_id INTEGER NOT NULL, created_at INTEGER NOT NULL,
+     PRIMARY KEY (creation_id, item_key, user_id))`
 ];
 /* a part's starting rating comes from the level its author gave; a member starts at 1200 */
 export const START_RATING = {easy: 1000, medium: 1300, hard: 1600, olympiad: 1900};
@@ -91,6 +103,8 @@ export function eloStep(solver, part, correct) {
   const ks = solver.n < 20 ? 40 : 24, kp = part.n < 10 ? 32 : 16;
   return {solver: solver.rating + ks * (s - expect), part: part.rating - kp * (s - expect), expect};
 }
+/* a problem written in the Workshop's writer gives its own starting rating (0–4000) */
+export const startRating = own => Number.isFinite(own?.rating) ? own.rating : START_RATING[own?.level] ?? START_RATING.medium;
 /* the parts of a shared problem as graded: an older one-answer problem is one part */
 export function partsOf(own) {
   if (!own) return [];
@@ -101,8 +115,11 @@ export function partsOf(own) {
 export const TYPES = {sim: 'sim', python: 'code', figure: 'figure', set: 'set'};
 const TYPE_OF = {sim: 'sim', code: 'python', figure: 'figure', set: 'set'};
 export const TOPICS = ['mechanics', 'em', 'thermal', 'optics', 'waves', 'modern', 'other'];
+/* a written problem's own topic (teach-write.js); the Showcase files 'experiment' and 'math' under 'other' */
+export const PROBLEM_TOPICS = ['mechanics', 'em', 'thermal', 'waves', 'optics', 'modern', 'experiment', 'math', 'other'];
+export const PART_KINDS = ['num', 'expr', 'mc'];
 export const SHARE_LIMITS = {title: 80, descr: 3000, howto: 3000, notes: 2000, tag: 20, tags: 8, comment: 2000, reason: 300,
-  thumbBytes: 200 * 1024, figureJson: 120000, setJson: 400000, setItems: 100, figSrc: 300000};
+  thumbBytes: 200 * 1024, figureJson: 120000, setJson: 400000, setItems: 100, figSrc: 300000, parts: 16};
 const PER_PAGE = 24;
 const ready = new WeakSet();
 export async function ensureShareSchema(env) {
@@ -199,21 +216,15 @@ export function cleanSet(p) {
         own.choices = w.choices.map(c => plainText(c, 500)); if (own.choices.some(c => c == null)) return null;
         own.correct = Number.isInteger(w.correct) && w.correct >= 0 && w.correct < own.choices.length ? w.correct : null;
       }
-      if (w.fig && typeof w.fig === 'object') {
-        const src = cleanThumb(w.fig.src, SHARE_LIMITS.figSrc);
-        if (src) own.fig = {src, w: num(+w.fig.w || 800, 40, 2000, 800) ?? 800, h: num(+w.fig.h || 400, 20, 3000, 400) ?? 400};
-      }
-      /* a problem written in parts (teach-write.js): each part's answer, unit, tolerance in percent and points */
+      if (w.fig && typeof w.fig === 'object') { const f = cleanFig(w.fig, false); if (f) own.fig = f; }
+      /* a problem written in parts (teach-write.js): each part's answer, unit, tolerance in percent and points; a
+         sub-part a(i) is its own part with its label, the lettered part's text going with its first sub-part as lead */
       if (w.parts != null) {
-        if (!Array.isArray(w.parts) || !w.parts.length || w.parts.length > 8) return null;
+        if (!Array.isArray(w.parts) || !w.parts.length || w.parts.length > SHARE_LIMITS.parts) return null;
         own.parts = [];
-        for (const x of w.parts) {
-          if (!x || typeof x !== 'object') return null;
-          const part = {q: plainText(x.q ?? '', 1000), answer: plainText(x.answer, 400), unit: plainText(x.unit ?? '', 24), tol: num(+x.tol || 0, 0, 20, 1), pts: num(+x.pts || 0, 0, 100, 3)};
-          if (part.q == null || part.answer == null || part.unit == null || part.tol == null || part.pts == null) return null;
-          own.parts.push(part);
-        }
+        for (const x of w.parts) { const part = cleanPart(x); if (!part) return null; own.parts.push(part); }
       }
+      if (!cleanWritten(w, own)) return null;
       if (['easy', 'medium', 'hard', 'olympiad'].includes(w.level)) own.level = w.level;
       if (w.source && typeof w.source === 'object' && ['own', 'cited', 'permitted'].includes(w.source.kind)) {
         const text = plainText(w.source.text ?? '', 200); if (text == null) return null;
@@ -224,6 +235,87 @@ export function cleanSet(p) {
     out.items.push(o);
   }
   return out;
+}
+function cleanFig(f, alt) {
+  if (!f || typeof f !== 'object') return null;
+  const src = cleanThumb(f.src, SHARE_LIMITS.figSrc);
+  if (!src) return null;
+  const out = {src, w: num(+f.w || 800, 40, 2000, 800) ?? 800, h: num(+f.h || 400, 20, 3000, 400) ?? 400};
+  if (alt) { const a = plainText(f.alt ?? '', 300); if (a) out.alt = a; }
+  return out;
+}
+/** one part of a written problem, or null when it does not have the shape the writer makes */
+export function cleanPart(x) {
+  if (!x || typeof x !== 'object') return null;
+  const part = {q: plainText(x.q ?? '', 1000), answer: plainText(x.answer ?? '', 400), unit: plainText(x.unit ?? '', 24), tol: num(+x.tol || 0, 0, 20, 1), pts: num(+x.pts || 0, 0, 100, 3)};
+  if (part.q == null || part.answer == null || part.unit == null || part.tol == null || part.pts == null) return null;
+  for (const [k, max] of [['label', 12], ['lead', 1000], ['conds', 200]]) {
+    if (x[k] == null) continue;
+    const v = plainText(x[k], max); if (v == null) return null; if (v) part[k] = v;
+  }
+  if (x.kind != null) { if (!PART_KINDS.includes(x.kind)) return null; part.kind = x.kind; }
+  if (part.kind === 'mc') {
+    if (!Array.isArray(x.choices) || x.choices.length < 2 || x.choices.length > 8) return null;
+    part.choices = x.choices.map(c => plainText(c, 300)); if (part.choices.some(c => c == null)) return null;
+    if (!Number.isInteger(x.correct) || x.correct < 0 || x.correct >= part.choices.length) return null;
+    part.correct = x.correct;
+  }
+  if (x.methods != null) {
+    if (!Array.isArray(x.methods) || x.methods.length > 6) return null;
+    const m = x.methods.map(t => plainText(t, 40)); if (m.some(t => t == null)) return null;
+    const keep = m.map(t => t.trim()).filter(Boolean); if (keep.length) part.methods = keep;
+  }
+  if (x.extra != null) {
+    if (typeof x.extra !== 'object') return null;
+    const text = plainText(x.extra.text ?? '', 2000); if (text == null) return null;
+    const extra = {}; if (text) extra.text = text;
+    if (x.extra.fig) { const f = cleanFig(x.extra.fig, true); if (f) extra.fig = f; }
+    if (Object.keys(extra).length) part.extra = extra;
+  }
+  return part;
+}
+/** what the writer adds to a problem: a title, the figure's alt text, hints, a 0–4000 rating, a topic, the author's
+ *  word on the rights, and the "community" mark; false when one of them has the wrong shape */
+function cleanWritten(w, own) {
+  if (w.title != null) { const t = plainText(w.title, 120); if (t == null) return false; if (t) own.title = t; }
+  if (own.fig && w.fig?.alt != null) { const a = plainText(w.fig.alt, 300); if (a == null) return false; if (a) own.fig.alt = a; }
+  if (w.hints != null) {
+    if (!Array.isArray(w.hints) || w.hints.length > 6) return false;
+    const h = w.hints.map(t => plainText(t, 2000)); if (h.some(t => t == null)) return false;
+    const keep = h.map(t => t.trim()).filter(Boolean); if (keep.length) own.hints = keep;
+  }
+  if (w.rating != null) { if (!Number.isInteger(w.rating) || w.rating < 0 || w.rating > 4000) return false; own.rating = w.rating; }
+  if (w.topic != null && w.topic !== '') { if (!PROBLEM_TOPICS.includes(w.topic)) return false; own.topic = w.topic; }
+  if (w.rights === true) own.rights = true;
+  if (w.community === true) own.community = true;
+  return true;
+}
+/** what a community problem still lacks before it may be published; the writer's own checklist, kept here too */
+export function communityProblems(own) {
+  const out = [];
+  if (!own || typeof own !== 'object') return ['shape'];
+  if (own.fig && !own.fig.alt) out.push('alt');
+  for (const p of own.parts || []) if (p.extra?.fig && !p.extra.fig.alt) { out.push('alt'); break; }
+  if (!String(own.sol || '').trim()) out.push('solution');
+  if (!Number.isInteger(own.rating)) out.push('rating');
+  if (!own.topic) out.push('topic');
+  if (own.rights !== true) out.push('rights');
+  if (own.source && own.source.kind !== 'own' && !String(own.source.text || '').trim()) out.push('source');
+  const parts = partsOf(own);
+  if (!parts.length) out.push('answer');
+  parts.forEach((p, i) => {
+    const ok = p.kind === 'mc' ? Array.isArray(p.choices) && p.choices.length >= 2 && Number.isInteger(p.correct) : !!HL_MATH.answerSpec(p.answer, p.unit);
+    if (!ok) out.push('answer:' + i);
+  });
+  return out;
+}
+/** a typed answer to one part, graded the way the writer's preview grades it (a choice is sent as its number) */
+export function gradePart(p, answer) {
+  if (p.kind === 'mc') {
+    const i = /^\s*\d+\s*$/.test(answer) ? +answer : -1;
+    return i < 0 ? {state: 'empty'} : {state: i === p.correct ? 'correct' : 'wrong'};
+  }
+  return HL_MATH.verdict(answer, {answer: p.answer, unit: p.unit}, (+p.tol || 1) / 100, {conds: p.conds || ''});
 }
 /** the payload of one type as the columns it is kept in, or a bad_payload error */
 function payloadColumns(type, p, bad) {
@@ -252,6 +344,8 @@ function payloadColumns(type, p, bad) {
   const set = cleanSet(p);
   if (set === 'too_large') bad('payload_too_large');
   if (!set) bad('bad_payload');
+  /* a problem marked for the community is published only when the writer's checklist is complete */
+  if (set.items.some(it => it.own?.community && communityProblems(it.own).length)) bad('problem_incomplete');
   return {code: '', body: '', starter: '', grader: '', answer: null, unit: '', payload: JSON.stringify(set)};
 }
 
@@ -461,7 +555,7 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
       throw new HttpError(404, 'not_found');
     }
 
-    r = /^\/api\/share\/(\d+)(?:\/(thumb|like|fav|view|remix|feature|report|comments|ratings|attempt))?$/.exec(p);
+    r = /^\/api\/share\/(\d+)(?:\/(thumb|like|fav|view|remix|feature|report|comments|ratings|attempt|reveal))?$/.exec(p);
     if (!r) throw new HttpError(404, 'not_found');
     const id = +r[1], act = r[2], row = await load(DB, id);
     if (!visibleTo(row, me) || !Object.hasOwn(TYPE_OF, row.kind)) throw new HttpError(404, 'not_found');
@@ -571,8 +665,13 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
       const rs = await DB.prepare('SELECT item_key,part,rating,n,solved FROM share_part_ratings WHERE creation_id=?').bind(id).all();
       const mine = me ? await DB.prepare('SELECT item_key,part,state FROM share_attempts WHERE creation_id=? AND user_id=?').bind(id, me.id).all() : null;
       const solver = me ? await DB.prepare('SELECT rating,n,solved FROM solver_ratings WHERE user_id=?').bind(me.id).first() : null;
+      const log = me ? await DB.prepare('SELECT item_key,part,n,state,assisted FROM share_attempt_log WHERE creation_id=? AND user_id=? ORDER BY n LIMIT 500').bind(id, me.id).all() : null;
+      const seen = me ? await DB.prepare('SELECT item_key FROM share_reveals WHERE creation_id=? AND user_id=?').bind(id, me.id).all() : null;
+      const attempts = {};
+      for (const a of log?.results || []) (attempts[a.item_key + '#' + a.part] ||= []).push({n: a.n, state: a.state, assisted: !!a.assisted});
       return {parts: Object.fromEntries((rs.results || []).map(r => [r.item_key + '#' + r.part, {rating: Math.round(r.rating), n: r.n, solved: r.solved}])),
         mine: mine ? Object.fromEntries((mine.results || []).map(r => [r.item_key + '#' + r.part, r.state])) : null,
+        attempts: me ? attempts : null, revealed: me ? (seen?.results || []).map(r => r.item_key) : null,
         me: me ? {rating: Math.round(solver?.rating ?? SOLVER_START), n: solver?.n || 0, solved: solver?.solved || 0} : null};
     }
     if (act === 'attempt' && m === 'POST') {
@@ -585,13 +684,21 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
       const item = (row.payload ? JSON.parse(row.payload) : {items: []}).items.find(x => x.key === key && x.own);
       const p = item ? partsOf(item.own)[part] : null;
       if (!p) bad('bad_part');
-      const g = HL_MATH.grade(answer, {answer: p.answer, unit: p.unit}, (+p.tol || 1) / 100);
-      if (g.state === 'empty' || g.state === 'form') return {state: g.state, counted: false};
+      const g = gradePart(p, answer);
+      const more = {...(g.meant && Object.keys(g.meant).length ? {meant: g.meant} : {}), ...(g.suggest ? {suggest: g.suggest} : {})};
+      if (g.state === 'empty' || g.state === 'form') return {state: g.state, counted: false, ...more};
+      /* numbered and kept; after the hints or the solution were opened, an answer is assisted */
+      const assisted = !!(await DB.prepare('SELECT 1 AS x FROM share_reveals WHERE creation_id=? AND item_key=? AND user_id=?').bind(id, key, me.id).first());
+      const n = ((await DB.prepare('SELECT MAX(n) AS n FROM share_attempt_log WHERE creation_id=? AND item_key=? AND part=? AND user_id=?').bind(id, key, part, me.id).first())?.n || 0) + 1;
+      if (n <= 200) await DB.prepare('INSERT OR IGNORE INTO share_attempt_log(creation_id,item_key,part,user_id,n,answer,state,assisted,created_at) VALUES(?,?,?,?,?,?,?,?,?)')
+        .bind(id, key, part, me.id, n, answer, g.state, assisted ? 1 : 0, t).run();
+      const told = {state: g.state, n, assisted, ...more};
+      if (g.state === 'ambiguous' || g.state === 'undecided') return {...told, counted: false};
       const first = await DB.prepare('INSERT OR IGNORE INTO share_attempts(creation_id,item_key,part,user_id,state,created_at) VALUES(?,?,?,?,?,?)').bind(id, key, part, me.id, g.state, t).run();
-      if (!first.meta?.changes || row.user_id === me.id) return {state: g.state, counted: false};
+      if (!first.meta?.changes || row.user_id === me.id || assisted) return {...told, counted: false};
       const correct = g.state === 'correct';
       const pr = await DB.prepare('SELECT rating,n,solved FROM share_part_ratings WHERE creation_id=? AND item_key=? AND part=?').bind(id, key, part).first()
-        || {rating: START_RATING[item.own.level] ?? START_RATING.medium, n: 0, solved: 0};
+        || {rating: startRating(item.own), n: 0, solved: 0};
       const sr = await DB.prepare('SELECT rating,n,solved FROM solver_ratings WHERE user_id=?').bind(me.id).first() || {rating: SOLVER_START, n: 0, solved: 0};
       const next = eloStep(sr, pr, correct);
       await DB.batch([
@@ -599,7 +706,17 @@ export function createShareRouter({HttpError, needUser, limit, now, bad, clientI
           ON CONFLICT(creation_id,item_key,part) DO UPDATE SET rating=excluded.rating,n=n+1,solved=solved+excluded.solved`).bind(id, key, part, next.part, correct ? 1 : 0),
         DB.prepare(`INSERT INTO solver_ratings(user_id,rating,n,solved,updated_at) VALUES(?,?,1,?,?)
           ON CONFLICT(user_id) DO UPDATE SET rating=excluded.rating,n=n+1,solved=solved+excluded.solved,updated_at=excluded.updated_at`).bind(me.id, next.solver, correct ? 1 : 0, t)]);
-      return {state: g.state, counted: true, rating: Math.round(next.solver), part_rating: Math.round(next.part)};
+      return {...told, counted: true, rating: Math.round(next.solver), part_rating: Math.round(next.part)};
+    }
+    if (act === 'reveal' && m === 'POST') {
+      /* the member opened a problem's hints or solution: their later answers to it are assisted */
+      needUser(me);
+      if (TYPE_OF[row.kind] !== 'set' || row.status !== 'public' || row.mod_hidden) throw new HttpError(404, 'not_found');
+      await limit(env, 'share-reveal:' + me.id, 300, 3600);
+      const key = typeof body?.key === 'string' ? body.key : '';
+      if (!(row.payload ? JSON.parse(row.payload) : {items: []}).items.some(x => x.key === key && x.own)) bad('bad_part');
+      await DB.prepare('INSERT OR IGNORE INTO share_reveals(creation_id,item_key,user_id,created_at) VALUES(?,?,?,?)').bind(id, key, me.id, t).run();
+      return {ok: true};
     }
     if (act === 'feature' && m === 'POST') {
       needUser(me);

@@ -59,7 +59,7 @@
   function style(){
     if(document.getElementById('shrStyle'))return;
     const s=document.createElement('style');s.id='shrStyle';
-    s.textContent=`.shr .shr-prob{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--sh-line)}.shr .shr-ptags{display:flex;gap:8px;align-items:center;margin:0 0 6px}.shr .shr-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sh-soft);color:var(--sh-acc2)}.shr .shr-part{margin:12px 0 0}.shr .shr-pq{margin:0 0 6px}.shr .shr-ansrow{display:flex;gap:8px;flex-wrap:wrap}.shr .shr-ans{flex:1 1 220px;min-width:0;font:inherit;font-family:ui-monospace,Menlo,monospace;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);color:var(--sh-ink)}.shr .shr-state{margin:6px 0 0;font-weight:600;min-height:1em}.shr .shr-state[data-st=ok]{color:#1f8a52}.shr .shr-state[data-st=near]{color:#a86400}.shr .shr-state[data-st=bad]{color:#c23b3b}.shr .shr-choices{display:grid;gap:6px;margin:8px 0}.shr .shr-choice{text-align:left;font:inherit;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);color:var(--sh-ink);cursor:pointer}.shr .shr-choice.picked{border-color:var(--sh-acc);box-shadow:0 0 0 1px var(--sh-acc)}.shr .shr-sol{margin:12px 0 0}.shr .shr-sol summary{cursor:pointer;color:var(--sh-acc2);font-weight:600}
+    s.textContent=`.shr .shr-prob{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--sh-line)}.shr .shr-ptags{display:flex;gap:8px;align-items:center;margin:0 0 6px}.shr .shr-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sh-soft);color:var(--sh-acc2)}.shr .shr-part{margin:12px 0 0}.shr .shr-pq{margin:0 0 6px}.shr .shr-ansrow{display:flex;gap:8px;flex-wrap:wrap}.shr .shr-ans{flex:1 1 220px;min-width:0;font:inherit;font-family:ui-monospace,Menlo,monospace;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);color:var(--sh-ink)}.shr .shr-state{margin:6px 0 0;font-weight:600;min-height:1em}.shr .shr-state[data-st=ok]{color:#1f8a52}.shr .shr-state[data-st=near]{color:#a86400}.shr .shr-state[data-st=bad]{color:#c23b3b}.shr .shr-choices{display:grid;gap:6px;margin:8px 0}.shr .shr-choice{text-align:left;font:inherit;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);color:var(--sh-ink);cursor:pointer}.shr .shr-choice.picked{border-color:var(--sh-acc);box-shadow:0 0 0 1px var(--sh-acc)}.shr .shr-sol{margin:12px 0 0}.shr .shr-sol summary{cursor:pointer;color:var(--sh-acc2);font-weight:600}.shr .shr-comm{background:var(--sh-acc);color:#fff}.shr .shr-tag.soft{font-weight:500}.shr .shr-ptitle{margin:0 0 6px;font-size:1.05rem}.shr .shr-lead{margin:12px 0 0}.shr .shr-mc{display:grid;gap:6px;flex:1 1 100%}.shr .shr-mcopt{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--sh-line);border-radius:8px;background:var(--sh-card);cursor:pointer}.shr .shr-mcopt input{margin-top:3px}.shr .shr-tries{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;font-size:12.5px}.shr .shr-tries:empty{display:none}.shr .shr-tries li{padding:1px 8px;border-radius:999px;border:1px solid var(--sh-line)}.shr .shr-tries li[data-st=ok]{color:#1f8a52}.shr .shr-tries li[data-st=near]{color:#a86400}.shr .shr-tries li[data-st=bad]{color:#c23b3b}.shr .shr-assist{margin:8px 0 0}.shr .shr-prob img{max-width:100%;height:auto}
 .shr{--sh-ink:#263247;--sh-mute:#657187;--sh-line:#d5dbe6;--sh-soft:#f4f1fa;--sh-acc:#7059a4;--sh-acc2:#5c438f;--sh-card:#fff;--sh-bg2:#f7f8fb;max-width:1120px}
 .shr [hidden]{display:none!important}.shr .phead h1{margin-bottom:4px}.shr .shr-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:6px 0 18px}
 .shr-search{display:flex;align-items:center;gap:6px;flex:1 1 320px;max-width:520px;border:1px solid var(--sh-line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--sh-card)}
@@ -124,7 +124,7 @@
 @media(max-width:900px){.shr-proj{grid-template-columns:minmax(0,1fr)}.shr-stage iframe{height:440px}}
 @media(max-width:560px){.shr-grid{grid-template-columns:1fr;gap:10px}.shr-body{padding:8px 9px 10px}.shr-title{font-size:13.5px}.shr-stats{gap:8px;font-size:11.5px}.shr-row{grid-auto-columns:minmax(250px,85%)}.shr-cmt.re{margin-left:20px}.shr-search{flex-basis:100%}}
 html[data-theme="dark"] .shr{--sh-ink:#ebe8f5;--sh-mute:#aca6bd;--sh-line:#3b344d;--sh-soft:#30243f;--sh-acc:#bca0ed;--sh-acc2:#cfbdf2;--sh-card:#1b1824;--sh-bg2:#211d2b}
-html[data-theme="dark"] .shr .shr-state[data-st=ok]{color:#7fdcaa}html[data-theme="dark"] .shr .shr-state[data-st=near]{color:#f0c06a}html[data-theme="dark"] .shr .shr-state[data-st=bad]{color:#ff9a9a}
+html[data-theme="dark"] .shr .shr-state[data-st=ok]{color:#7fdcaa}html[data-theme="dark"] .shr .shr-state[data-st=near]{color:#f0c06a}html[data-theme="dark"] .shr .shr-state[data-st=bad]{color:#ff9a9a}html[data-theme="dark"] .shr .shr-tries li[data-st=ok]{color:#7fdcaa}html[data-theme="dark"] .shr .shr-tries li[data-st=near]{color:#f0c06a}html[data-theme="dark"] .shr .shr-tries li[data-st=bad]{color:#ff9a9a}html[data-theme="dark"] .shr .shr-comm{color:#15121c}
 html[data-theme="dark"] .shr .shr-thumb{background:linear-gradient(135deg,#2a2238,#1f2430)}html[data-theme="dark"] .shr .shr-art{stroke:#bca0ed}html[data-theme="dark"] .shr .shr-art .f{fill:#4a3a68}
 html[data-theme="dark"] .shr .shr-text,html[data-theme="dark"] .shr .shr-set .shr-ch{color:#d6d1e4}html[data-theme="dark"] .shr .shr-btn.pri,html[data-theme="dark"] .shr .shr-search button{background:#7059a4;border-color:#7059a4;color:#fff}
 html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-color:#4a3a68}html[data-theme="dark"] .shr :is(.shr-cmt,.shr-set li){border-color:#2f2a3d}`;
@@ -350,48 +350,93 @@ html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-colo
      grade (the server grades it again for a signed-in member and moves the ratings); a multiple-choice problem is
      checked here. Ratings: each part's difficulty rating and how many solved it; the solver's own rating. ── */
   const LEVEL_NAMES={easy:['쉬움','Easy'],medium:['보통','Medium'],hard:['어려움','Hard'],olympiad:['올림피아드','Olympiad']};
-  const SRC_NAMES={own:['직접 만든 문제','Written by the author'],cited:['출처','Source'],permitted:['허락받아 옮김','Used with permission']};
+  const SRC_NAMES={own:['직접 만든 문제','Written by the author'],cited:['바꿔 만든 문제, 출처','Adapted from'],permitted:['허락받아 옮김','Used with permission']};
+  /* a written problem's 0–4000 rating and the name of its band (the same bands as the writer, teach-write.js) */
+  const BANDS=[[0,'입문','Novice'],[800,'초급','Beginner'],[1200,'중급','Intermediate'],[1600,'상급','Advanced'],[2000,'숙련','Expert'],[2400,'올림피아드','Olympiad'],[3000,'국제 올림피아드','International olympiad'],[3600,'최상위','Beyond olympiad']];
+  const bandOf=r=>Number.isInteger(r)?BANDS.filter(b=>r>=b[0]).pop():null;
   let mathPromise=null;
   const needMath=()=>window.HL_MATH?.grade?Promise.resolve(window.HL_MATH):(mathPromise||=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='math-input.js';sc.onload=()=>ok(window.HL_MATH);sc.onerror=()=>{mathPromise=null;no(new Error('math'));};document.head.append(sc);}));
   const typeset=el=>{try{window.archiveMath?.(el)?.catch?.(()=>{});}catch(e){}};
   const partsOf=own=>Array.isArray(own.parts)&&own.parts.length?own.parts:own.choices?[]:[{q:'',answer:own.answer,unit:own.unit,tol:1,pts:3}];
+  /* a typed answer to one part, graded as the server grades it (community/src/workshop-share.js gradePart) */
+  function gradePart(M,pt,v){
+    if(pt.kind==='mc'){const i=/^\s*\d+\s*$/.test(v)?+v:-1;return i<0?{state:'empty'}:{state:i===pt.correct?'correct':'wrong'};}
+    return (M.verdict||M.grade)(v,{answer:pt.answer,unit:pt.unit},(+pt.tol||1)/100,{conds:pt.conds||''});
+  }
+  /* this browser's numbered attempts and opened hints, for a guest (a member's come from the server) */
+  const triesKey=id=>'hlShareTries:'+(+id);
+  const readTries=id=>{try{const t=JSON.parse(localStorage.getItem(triesKey(id))||'null');if(t&&typeof t==='object'&&t.att&&Array.isArray(t.seen))return t;}catch(e){}return{att:{},seen:[]};};
+  const writeTries=(id,t)=>{try{localStorage.setItem(triesKey(id),JSON.stringify(t));}catch(e){}};
   function solveSet(box,p,me){
     const set=p.payload||{items:[]},letter=i=>String.fromCharCode(97+i);
     const figOk=f=>f&&/^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(f.src);
+    const figHtml=(f,fallback)=>figOk(f)?`<img src="${f.src}" alt="${esc(f.alt||fallback)}" width="${+f.w}" height="${+f.h}" loading="lazy">`:'';
+    const label=(pt,i,n)=>pt.label?(pt.label.includes('(')?pt.label:`(${pt.label})`):n>1?`(${letter(i)})`:'';
     box.innerHTML=`${set.title?`<h2>${esc(set.title)}</h2>`:''}${set.info?`<p class="shr-meta">${esc(set.info)}</p>`:''}<p class="shr-meta">${T(`${set.items.length}문항`,`${set.items.length} problems`)}${set.minutes?` · ${T(`${+set.minutes}분`,`${+set.minutes} min`)}`:''}<span id="shrMe"></span></p>
       <ol class="shr-set">${set.items.map((it,n)=>{
         if(!it.own)return `<li>${T('하슬라랩 문제','HaslaLab problem')} <code class="shr-code" style="display:inline;padding:1px 5px;border:0">${esc(it.key)}</code> <span class="shr-meta">(${+it.pts||0}${T('점',' pts')})</span></li>`;
-        const o=it.own,parts=partsOf(o),lv=LEVEL_NAMES[o.level],src=o.source&&SRC_NAMES[o.source.kind];
-        return `<li class="shr-prob" data-n="${n}"><div class="shr-ptags">${lv?`<span class="shr-tag lv-${esc(o.level)}">${T(...lv)}</span>`:''}<span class="shr-meta">${+it.pts||0}${T('점',' pts')}</span></div>
-          <div class="shr-text shr-stmt">${md(o.q)}</div>${figOk(o.fig)?`<img src="${o.fig.src}" alt="${T('그림','Figure')}" width="${+o.fig.w}" height="${+o.fig.h}" loading="lazy">`:''}
-          ${Array.isArray(o.choices)&&o.choices.length?`<div class="shr-choices">${o.choices.map((c,i)=>`<button type="button" class="shr-choice" data-c="${i}">${i+1}. <span class="shr-text">${esc(c)}</span></button>`).join('')}</div><p class="shr-state" data-cstate aria-live="polite"></p>`:''}
-          ${parts.map((pt,i)=>`<div class="shr-part" data-part="${i}">${parts.length>1||pt.q?`<p class="shr-pq"><b>${parts.length>1?`(${letter(i)})`:''}</b> ${md(pt.q||'').replace(/^<p>|<\/p>$/g,'')}</p>`:''}
-            <form class="shr-ansrow" novalidate><input class="shr-ans" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${pt.unit?T(`답 (단위: ${esc(pt.unit)})`,`Answer (unit: ${esc(pt.unit)})`):T('답 (숫자나 식)','Answer (a number or a formula)')}" aria-label="${T('답','Answer')}${parts.length>1?' '+letter(i):''}">
-            <button type="submit" class="shr-btn pri">${T('확인','Check')}</button></form>
-            <p class="shr-state" data-state aria-live="polite"></p><p class="shr-meta" data-rate></p></div>`).join('')}
-          ${o.sol?`<details class="shr-sol"><summary>${T('해설 보기','Show the solution')}</summary><div class="shr-text">${md(o.sol)}</div></details>`:''}
+        const o=it.own,parts=partsOf(o),lv=LEVEL_NAMES[o.level],src=o.source&&SRC_NAMES[o.source.kind],band=bandOf(o.rating),hints=Array.isArray(o.hints)?o.hints:[];
+        return `<li class="shr-prob" data-n="${n}"><div class="shr-ptags">${o.community?`<span class="shr-tag shr-comm">${T('커뮤니티','Community')}</span>`:''}${band?`<span class="shr-tag">${esc(T(band[1],band[2]))} · ${+o.rating}</span>`:lv?`<span class="shr-tag lv-${esc(o.level)}">${T(...lv)}</span>`:''}<span class="shr-meta">${+it.pts||0}${T('점',' pts')}</span></div>
+          ${o.title&&o.title!==set.title?`<h3 class="shr-ptitle">${esc(o.title)}</h3>`:''}
+          ${o.q&&o.q!==o.title?`<div class="shr-text shr-stmt">${md(o.q)}</div>`:''}${figHtml(o.fig,T('그림','Figure'))}
+          ${Array.isArray(o.choices)&&o.choices.length&&!(o.parts||[]).length?`<div class="shr-choices">${o.choices.map((c,i)=>`<button type="button" class="shr-choice" data-c="${i}">${i+1}. <span class="shr-text">${esc(c)}</span></button>`).join('')}</div><p class="shr-state" data-cstate aria-live="polite"></p>`:''}
+          ${parts.map((pt,i)=>`${pt.lead?`<div class="shr-text shr-lead">${md(pt.lead)}</div>`:''}<div class="shr-part" data-part="${i}">${label(pt,i,parts.length)||pt.q?`<p class="shr-pq"><b>${esc(label(pt,i,parts.length))}</b> ${md(pt.q||'').replace(/^<p>|<\/p>$/g,'')}</p>`:''}
+            ${pt.extra?.text?`<div class="shr-text">${md(pt.extra.text)}</div>`:''}${figHtml(pt.extra?.fig,T('그림','Figure'))}
+            ${Array.isArray(pt.methods)&&pt.methods.length?`<p class="shr-ptags">${pt.methods.map(m=>`<span class="shr-tag soft">${esc(m)}</span>`).join('')}</p>`:''}
+            <form class="shr-ansrow" novalidate>${pt.kind==='mc'&&Array.isArray(pt.choices)?`<div class="shr-mc" role="radiogroup" aria-label="${T('보기','Choices')}">${pt.choices.map((c,ci)=>`<label class="shr-mcopt"><input type="radio" name="shr${n}_${i}" value="${ci}"> <span class="shr-text">${ci+1}. ${esc(c)}</span></label>`).join('')}</div>`
+              :`<input class="shr-ans" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${pt.unit?T(`답 (단위: ${esc(pt.unit)})`,`Answer (unit: ${esc(pt.unit)})`):T('답 (숫자나 식)','Answer (a number or a formula)')}" aria-label="${T('답','Answer')}${parts.length>1?' '+esc(label(pt,i,parts.length)):''}">`}
+            <button type="submit" class="shr-btn pri">${T('답 확인','Check answer')}</button></form>
+            <p class="shr-state" data-state aria-live="polite"></p><ol class="shr-tries" data-tries></ol><p class="shr-meta" data-rate></p></div>`).join('')}
+          ${hints.length?`<div class="shr-hints" data-hints>${hints.map((h,i)=>`<details class="shr-sol" data-hint="${i}"${i?' hidden':''}><summary>${T(`힌트 ${i+1}`,`Hint ${i+1}`)} / ${hints.length}</summary><div class="shr-text">${md(h)}</div></details>`).join('')}</div>`:''}
+          ${o.sol?`<details class="shr-sol" data-solution><summary>${T('해설 보기','Show the solution')}</summary><div class="shr-text">${md(o.sol)}</div></details>`:''}
+          ${hints.length||o.sol?`<p class="shr-meta shr-assist" data-assist hidden>${T('힌트나 해설을 열었어요. 이제부터의 답은 ‘도움 받음’으로 기록되고 점수에 들어가지 않아요.','You opened a hint or the solution. Answers from now on are marked "assisted" and do not change ratings.')}</p>`:''}
           ${src?`<p class="shr-meta">${T(...src)}${o.source.text?': '+esc(o.source.text):''}</p>`:''}</li>`;}).join('')}</ol>
       ${me?'':`<p class="shr-meta"><a href="#/login" class="shr-login">${T('로그인','Sign in')}</a>${T('하면 푼 기록과 내 점수가 남습니다.',' to keep your answers and your rating.')}</p>`}`;
     typeset(box);
     if(typeof window.attachMathEditor==='function')window.attachMathEditor(box.querySelectorAll('.shr-ans'),'answer');
     const l=box.querySelector('.shr-login');if(l)l.onclick=()=>{try{sessionStorage.setItem('hlCmBack',location.hash);}catch(x){}};
-    const ST={correct:'ok',close:'near',sign:'near',units:'near'};
-    const show=(el,state,M)=>{const x=M?.STATES?.[state];el.textContent=x?T(x[0],x[1]):'';el.dataset.st=ST[state]||(state==='correct'?'ok':'bad');};
+    const ST={correct:'ok',close:'near',sign:'near',units:'near',ambiguous:'near',undecided:'near'};
+    const say=(el,g,M)=>{const x=M?.STATES?.[g.state];let t=x?T(x[0],x[1]):'';
+      if(g.meant&&Object.keys(g.meant).length)t+=' '+Object.entries(g.meant).map(([a,b])=>T(`${a} 대신 ${b}를 뜻했나요?`,`Did you mean ${b} for ${a}?`)).join(' ');
+      if(g.state==='ambiguous'&&g.suggest)t+=' '+T(`이렇게 쓰면 정답이에요: ${g.suggest}`,`Written as ${g.suggest} it is right.`);
+      el.textContent=t;el.dataset.st=ST[g.state]||(g.state==='correct'?'ok':'bad');};
+    const show=(el,state,M)=>say(el,{state},M);
+    const STATE_SHORT={correct:['정답','correct'],close:['거의','close'],sign:['부호','sign'],units:['단위','unit'],wrong:['틀림','wrong'],vars:['기호','symbol'],ambiguous:['괄호','brackets'],undecided:['판정 못 함','undecided']};
+    const paintTries=(pe,list)=>{const ol=pe.querySelector('[data-tries]');if(!ol)return;
+      ol.innerHTML=(list||[]).slice(-8).map(a=>`<li data-st="${ST[a.state]||(a.state==='correct'?'ok':'bad')}">${T(`${+a.n}번째`,`#${+a.n}`)} · ${esc(T(...(STATE_SHORT[a.state]||[a.state,a.state])))}${a.assisted?` · ${T('도움 받음','assisted')}`:''}</li>`).join('');};
+    /* attempts and opened hints: the server's for a member, this browser's for a guest */
+    const local=readTries(p.id);
+    let att=me?{}:local.att,seen=new Set(me?[]:local.seen);
+    const assistNote=li=>{const n=li.querySelector('[data-assist]');if(n)n.hidden=!seen.has(set.items[+li.dataset.n].key);};
+    const paintAllTries=()=>box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n];assistNote(li);li.querySelectorAll('.shr-part').forEach(pe=>paintTries(pe,att[it.key+'#'+pe.dataset.part]));});
+    paintAllTries();
     let ratings=null;
     const paintRates=()=>{if(!ratings)return;
       box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n];li.querySelectorAll('.shr-part').forEach(pe=>{const r=ratings.parts?.[it.key+'#'+pe.dataset.part],el=pe.querySelector('[data-rate]');
         el.textContent=r&&r.n?T(`난이도 ${r.rating} · ${r.n}명 중 ${r.solved}명 정답`,`Difficulty ${r.rating} · ${r.solved} of ${r.n} solved`):'';});});
       const m=document.getElementById('shrMe');if(m&&ratings.me)m.textContent=T(` · 내 점수 ${ratings.me.rating} (${ratings.me.n}문항)`,` · Your rating ${ratings.me.rating} (${ratings.me.n} parts)`);};
     if(p.status==='public')api('GET',`/share/${p.id}/ratings`).then(r=>{ratings=r;paintRates();
+      if(me&&r.attempts){att=r.attempts;seen=new Set(r.revealed||[]);paintAllTries();}
       if(r.mine)needMath().then(M=>box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n];li.querySelectorAll('.shr-part').forEach(pe=>{const st=r.mine[it.key+'#'+pe.dataset.part];if(st)show(pe.querySelector('[data-state]'),st,M);});})).catch(()=>{});}).catch(()=>{});
     box.querySelectorAll('.shr-prob').forEach(li=>{const it=set.items[+li.dataset.n],o=it.own,parts=partsOf(o);
       li.querySelectorAll('.shr-choice').forEach(b=>b.onclick=()=>{const ok=+b.dataset.c===o.correct;li.querySelectorAll('.shr-choice').forEach(x=>x.classList.remove('picked'));b.classList.add('picked');
         const el=li.querySelector('[data-cstate]');el.textContent=ok?T('정답입니다.','Correct.'):T('틀렸어요.','Not correct.');el.dataset.st=ok?'ok':'bad';});
-      li.querySelectorAll('.shr-part').forEach(pe=>{const i=+pe.dataset.part,pt=parts[i],f=pe.querySelector('form'),inp=pe.querySelector('input'),out=pe.querySelector('[data-state]');
-        f.onsubmit=async e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;let M;try{M=await needMath();}catch(x){out.textContent=T('채점기를 불러오지 못했어요.','Could not load the grader.');return;}
-          const g=M.grade(v,{answer:pt.answer,unit:pt.unit},(+pt.tol||1)/100);show(out,g.state,M);
-          if(me&&p.status==='public'&&g.state!=='form'&&g.state!=='empty'){try{const r=await api('POST',`/share/${p.id}/attempt`,{key:it.key,part:i,answer:v});show(out,r.state,M);
-            if(r.counted){api('GET',`/share/${p.id}/ratings`).then(x=>{ratings=x;paintRates();}).catch(()=>{});}}catch(x){}}};});});
+      /* opening a hint shows the next one; a hint or the solution makes later answers assisted */
+      const reveal=()=>{if(seen.has(it.key))return;seen.add(it.key);assistNote(li);
+        if(me&&p.status==='public')api('POST',`/share/${p.id}/reveal`,{key:it.key}).catch(()=>{});
+        else{local.seen=[...seen];writeTries(p.id,local);}};
+      li.querySelectorAll('[data-hint],[data-solution]').forEach(dt=>dt.addEventListener('toggle',()=>{if(!dt.open)return;reveal();
+        const nx=li.querySelector(`[data-hint="${+dt.dataset.hint+1}"]`);if(dt.dataset.hint!=null&&nx)nx.hidden=false;}));
+      li.querySelectorAll('.shr-part').forEach(pe=>{const i=+pe.dataset.part,pt=parts[i],f=pe.querySelector('form'),out=pe.querySelector('[data-state]'),k=it.key+'#'+i;
+        f.onsubmit=async e=>{e.preventDefault();
+          const v=pt.kind==='mc'?(f.querySelector('input[type=radio]:checked')?.value??''):f.querySelector('.shr-ans').value.trim();if(v==='')return;
+          let M;try{M=await needMath();}catch(x){out.textContent=T('채점기를 불러오지 못했어요.','Could not load the grader.');return;}
+          const g=gradePart(M,pt,v);say(out,g,M);
+          if(g.state==='form'||g.state==='empty')return;
+          if(me&&p.status==='public'){try{const r=await api('POST',`/share/${p.id}/attempt`,{key:it.key,part:i,answer:v});say(out,r,M);
+              if(r.n){(att[k]||=[]).push({n:r.n,state:r.state,assisted:!!r.assisted});paintTries(pe,att[k]);}
+              if(r.counted){api('GET',`/share/${p.id}/ratings`).then(x=>{ratings=x;paintRates();}).catch(()=>{});}}catch(x){}}
+          else{const list=(att[k]||=[]);list.push({n:list.length+1,state:g.state,assisted:seen.has(it.key)});if(list.length>50)list.splice(0,list.length-50);local.att=att;writeTries(p.id,local);paintTries(pe,list);}};});});
   }
 
   /* ── comments: the community's rules, escaped ── */
