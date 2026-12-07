@@ -11,16 +11,24 @@ const {ABBR,list}=require('./list.cjs');
 global.window={};
 for(const f of fs.readdirSync(path.join(ROOT,'catalogue')))if(f.startsWith('theory-'))eval(fs.readFileSync(path.join(ROOT,'catalogue',f),'utf8'));
 const ratings=JSON.parse(fs.readFileSync(path.join(__dirname,'ratings.json'),'utf8')).items;
-const rows=[];
+const rows=[],links={};
+/* where each problem's paper and solution are (practice/archive-links.json, for practice's problem list and the olympiad
+   level of today's problems): the same rule as index.html's thyUrl, without its cache versions */
+const PDF_BASE='https://haslalab-pdf.haslalab.workers.dev/pdf/';
+const url=f=>{f=typeof f==='string'?f:f&&(f.en||Object.values(f)[0]);if(!f)return '';return /^https?:/.test(f)?f:/^pdfx\//.test(f)?PDF_BASE+f.replace(/^pdfx\/(?:([a-z]+)\/)?/,(m,d)=>'l/'+(d?d+'/':'')):PDF_BASE+f;};
 for(const p of list(window.THEORY)){
   const r=ratings[p.id];if(!r)continue;
+  const F=p.f||{},paper=url(F.papers?.en||F.paper||p.paper),sol=url(F.sol),kp=url(F.ko?.paper),ks=url(F.ko?.sol);
+  if(paper||kp)links[p.id]=[paper,sol,p.whole?1:0,kp,ks].map(x=>x===''?0:typeof x==='string'&&x.startsWith(PDF_BASE)?x.slice(PDF_BASE.length):x);   /* paths are under PDF_BASE unless they start with https */
   rows.push([p.id,p.c,+p.y||p.y,p.code,p.title.replace(/\s+/g,' ').trim(),r.field,r.tags,r.rating,p.f.paper||p.f.papers?1:0]);
 }
 rows.sort((a,b)=>(b[2]-a[2])||a[1].localeCompare(b[1])||a[3].localeCompare(b[3],'en',{numeric:true}));
 const used=new Set(rows.map(r=>r[1]));
 const body=JSON.stringify({version:1,contests:Object.fromEntries(Object.entries(ABBR).filter(([k])=>used.has(k))),fields:['mechanics','em','thermal','optics','waves','modern','astro'],
   items:rows}).replace(/\],\[/g,'],\n[');
+const LINKS=path.join(ROOT,'practice/archive-links.json'),linksBody=JSON.stringify({version:1,links}).replace(/\],"/g,'],\n"');
 if(process.argv.includes('--check')){
+  if(!fs.existsSync(LINKS)||fs.readFileSync(LINKS,'utf8')!==linksBody+'\n'){console.error('practice/archive-links.json is out of date: node tools/problemset/build.cjs');process.exit(1);}
   if(!fs.existsSync(OUT)||fs.readFileSync(OUT,'utf8')!==body+'\n'){console.error('practice/problemset.json is out of date: node tools/problemset/build.cjs');process.exit(1);}
   console.log('problemset ok',rows.length);
-}else{fs.writeFileSync(OUT,body+'\n');console.log(rows.length,'problems');}
+}else{fs.writeFileSync(OUT,body+'\n');fs.writeFileSync(LINKS,linksBody+'\n');console.log(rows.length,'problems');}

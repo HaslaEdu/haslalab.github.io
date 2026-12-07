@@ -37,7 +37,7 @@
       right:'정답입니다.',wrong:'오답입니다. 정답은',up:'단계가 올랐습니다',down:'한 단계 쉬운 문제로 갑니다',
       result:'맞힌 문제',of:'/',done:'세션 완료',loading:'문제를 불러오는 중…',failed:'문제를 불러오지 못했습니다.',retry:'다시 시도',
       pdf:'원본 시험지',quit:'← 목록',time:'권장 시간',sec:'초',progress:'해결',skip:'건너뛰기',skipped:'건너뜀',
-      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'문제 목록',lsAll:'전체',lsAllSrc:'모든 출처',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'하슬라랩 연습 문제와 한국 시험 계산 문제를 한곳에 모았습니다. 숫자는 문제 레이팅이고, 카드를 누르면 바로 풉니다. 내 레이팅 {r}.',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
+      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'문제 목록',paperWhole:'이 PDF는 시험지 전체입니다. {code}번 문제를 찾아 푸세요.',paperPartly:'일부만 풀었다',lsOly:'올림피아드 기출 (아카이브)',lsOurs:'하슬라랩 문제',lsContest:'대회',lsAllContests:'모든 대회',lsAll:'전체',lsAllSrc:'모든 출처',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'하슬라랩 연습 문제, 수능·모의고사 계산 문제, 아카이브의 모든 물리 올림피아드 기출(각국 선발 시험 포함)을 한곳에 모았습니다. 숫자는 문제 레이팅이고, 카드를 누르면 바로 풉니다. 내 레이팅 {r}.',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
       bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
       solvedIt:'풀었어요',missedIt:'못 풀었어요',original:'원문 보기',translated:'번역 보기',noKo:'한국어 번역이 아직 없어 원문을 보여 줍니다.',draft:'하슬라랩 작성 풀이 · 검수 전',refFig:'참고 그림',empty:'이 조건의 문제가 더 없습니다. 난이도나 분야를 바꿔 보세요.',
       contestPick:'대회를 고르면 기출 문제가 하나씩 나옵니다. PDF로 풀고, 풀이를 확인한 뒤 스스로 채점하세요.',paper:'문제',solution:'풀이',noContestSol:'이 문제는 공식 풀이가 없습니다.',problems:'문제',another:'다른 문제',figInPdf:'그림은 아래 원본 PDF에서 볼 수 있습니다.',transcribed:'문제 글은 원본 PDF에서 옮겨 적은 것입니다. 원본과 다르면 PDF를 기준으로 하세요.',noteBank:'문항 출처는 문제마다 표시합니다(교재 · 대학 강의). 한국어 번역과 "하슬라랩 작성" 풀이는 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',noteContest:'각 대회의 공식 문제와 풀이이며, 한국어판은 하슬라랩 번역입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',
@@ -96,7 +96,7 @@
       right:'Correct.',wrong:'Incorrect. The answer is',up:'Up one step',down:'Back one step',
       result:'Correct',of:'/',done:'Session complete',loading:'Loading problems…',failed:'Could not load the problems.',retry:'Retry',
       pdf:'Original paper',quit:'← Back',time:'Suggested time',sec:'s',progress:'solved',skip:'Skip',skipped:'skipped',
-      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Problem list',lsAll:'All',lsAllSrc:'All sources',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'HaslaLab practice problems and calculation problems from Korean exams in one place. The number is the problem rating; tap a card to solve it. Your rating: {r}.',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
+      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Problem list',paperWhole:'This PDF is the whole paper. Find problem {code} in it.',paperPartly:'Partly solved',lsOly:'Olympiad papers (archive)',lsOurs:'HaslaLab problems',lsContest:'Contest',lsAllContests:'All contests',lsAll:'All',lsAllSrc:'All sources',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'HaslaLab practice problems, Korean exam calculation problems and every physics olympiad paper in the archive (team selection tests too) in one place. The number is the problem rating; tap a card to solve it. Your rating: {r}.',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
       bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
       solvedIt:'I solved it',missedIt:'I missed it',original:'Original',translated:'Translation',noKo:'',draft:'HaslaLab draft solution · not yet reviewed',refFig:'Reference figures',empty:'No more problems here. Try another difficulty or field.',
       contestPick:'Pick a competition to get its problems one at a time. Solve from the PDF, check the solution and mark yourself.',paper:'Problem',solution:'Solution',noContestSol:'This problem has no official solution.',problems:'problems',another:'Another problem',figInPdf:'The figures are in the original PDF below.',transcribed:'The text is transcribed from the original paper; if they differ, the PDF is authoritative.',noteBank:'Each problem shows its source (textbook or university course). Translations and HaslaLab draft solutions are under review. Progress is kept on this device and, when you log in, on your account too.',noteContest:'Official problems and solutions of each competition; Korean versions are HaslaLab translations. Progress is kept on this device and, when you log in, on your account too.',
@@ -146,6 +146,12 @@
   const fill=v=>{v.solved||={};v.level||={};v.xp||=0;v.days||=[];v.skills||={};v.queue||=[];v.wrong||={};v.bank||={done:{},stars:{}};v.contest||={done:{}};v.review||={};v.later||={};v.recent||={};v.graded||={};v.gradedHist||={};v.streakCfg||={pauses:[]};v.intro||={};v.appeals||={};v.dailyR||={};return v;};
   let saved=fill(store.read());
   const save=()=>store.write(saved);
+  /* the five levels (2026-12): a level saved under the old four moves once (practice-tools.js migrateLevel) */
+  if(saved.lvVer!==2){const c=(()=>{try{return localStorage.getItem('hlCountry')||'';}catch(e){return '';}})(),m=k=>window.HL_PRACTICE_TOOLS.migrateLevel(k,c);
+    if(/^L[1-4]$/.test(saved.studyLevel||''))saved.studyLevel=m(saved.studyLevel);
+    if(Array.isArray(saved.dailyPrefs?.levels))saved.dailyPrefs.levels=[...new Set(saved.dailyPrefs.levels.map(m))];
+    try{const w=localStorage.getItem('hlStudyLevel');if(/^L[1-4]$/.test(w||'')&&localStorage.getItem('hlStudyLevelV')!=='2'){localStorage.setItem('hlStudyLevel',m(w));localStorage.setItem('hlStudyLevelV','2');}}catch(e){}
+    saved.lvVer=2;save();}
 
   /* ── progress on the account (community/src/practice-progress.js): the same Elo-style rating per unit is kept
      here so guests see it too; signed-in members' attempts go to the server in batches and their state merges
@@ -230,7 +236,7 @@
   }
   const isDaily=s=>!!s&&s.daily===true&&!s.diag;
   /* the level of the problem on screen (today's set can draw from several levels), else the study level */
-  const curLv=()=>{const s=state.session;return isDaily(s)&&/^L[1-4]$/.test(s.current?.lv||'')?s.current.lv:isDaily(s)&&s.lv?s.lv:studyLevel();};
+  const curLv=()=>{const s=state.session;return isDaily(s)&&/^L[1-5]$/.test(s.current?.lv||'')?s.current.lv:isDaily(s)&&s.lv?s.lv:studyLevel();};
   const dailyNow=()=>saved.dailyR[curLv()]||{r:H.dailyStart(curLv()),n:0,dir:0,at:0};
   /* how the last answer moved the rating, shown after it: "+4.8" */
   const moveText=()=>{const m=state.lastMove,s=state.session;if(!m||!isDaily(s)||s.current?.id!==m.id||!Number.isFinite(m.delta))return '';
@@ -239,7 +245,7 @@
   /* the problem relative to the learner: its predicted chance from the level's rating (pulled towards the unit's) and the
      problem's own rating */
   function probOf(item){
-    if(!item)return null;const lv=/^L[1-4]$/.test(item.lv||'')?item.lv:curLv(),r=Number.isFinite(item.r)?item.r:itemRating(item);
+    if(!item)return null;const lv=/^L[1-5]$/.test(item.lv||'')?item.lv:curLv(),r=Number.isFinite(item.r)?item.r:itemRating(item);
     const rL=(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r;return H.expectedP(H.effRating(rL,saved.skills[item.u]),r);
   }
   function dailyChip(item){
@@ -279,8 +285,8 @@
     }).join('');
   }
   const unitPlace=u=>u.startsWith('contest/')?nameOf(state.contests?.find(c=>'contest/'+c.key===u)?.name)||u.slice(8):unitName(u);
-  const itemPlace=i=>i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
-  const unitName=key=>{const e=P.SUBTOPICS.get(key);return e?(state.lang==='ko'?e.sub.name.ko:tx(e.sub.name.en)):key;};
+  const itemPlace=i=>i.kind==='paper'?`${contestLabel(i.c)} ${i.year} · ${i.code}`:i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
+  const unitName=key=>{if(/\/\*$/.test(key)){const a=P.AREAS.find(x=>x.key===key.slice(0,-2));if(a)return areaName(a);}const e=P.SUBTOPICS.get(key);return e?(state.lang==='ko'?e.sub.name.ko:tx(e.sub.name.en)):key;};
   const areaName=a=>state.lang==='ko'?a.name.ko:tx(a.name.en);
   function paintStats(){
     const solvedCount=Object.keys(saved.solved).length;
@@ -455,6 +461,7 @@
     s.current=item;s.answered=false;s.usedChoices=false;s.seen.add(item.id);s.n++;
     if(item.kind==='track'){showTrack(item);return;}
     if(item.kind==='contest'){contestShow(item.c,null,item);return;}
+    if(item.kind==='paper'){paperShow(item);return;}
     const imageChoices=item.ch.every(c=>!c.c.length),daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       ${sessionHead(s,item)}
@@ -688,6 +695,34 @@
     return state.contestItems[key];
   }
   /* fixed: a problem of a running set (custom, review): marked within the set, then on to the set's next problem */
+  /* one archive problem: its paper drawn with pdf.js, the solution a link, and the learner marks how it went (solved,
+     partly, not solved). It counts toward the field's rating (unit '<field>/*') like a competition problem. */
+  function paperShow(item){
+    const s=state.session,daily=isDaily(s),ko=state.lang==='ko',pref=ko&&item.paperKo?item.paperKo:item.paper,sol=ko&&item.solKo?item.solKo:item.sol;
+    const langs=[[item.paper,'English'],...(item.paperKo?[[item.paperKo,'한국어']]:[])].filter(([u])=>u);
+    $('app').innerHTML=`<div class="session${daily?' daily':''}">
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>
+      ${item.whole?`<p class="src">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
+      <div class="langrow">${tr('paper')}: ${langs.map(([u,l])=>`<button type="button" class="${u===pref?'cur':''}" data-pdf="${esc(u)}">${l} PDF</button>`).join('')} <a href="${esc(pref)}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
+      <div id="pdf" class="pdf" role="document" aria-label="${esc(contestLabel(item.c)+' '+item.year+' '+item.code)}"><p class="src">${tr('loading')}</p></div>
+      <div id="feedback"></div>${toolsHtml({id:item.id,kind:'contest',c:item.c})}
+      <div class="foot"><span class="src">${sol?`${tr('solution')}: <a href="${esc(sol)}" target="_blank" rel="noopener">PDF ↗</a>`:tr('noContestSol')}</span>
+        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="part">${tr('paperPartly')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span></div></div>`;
+    const pace={id:item.id,s:item.s};startPace(pace);wireTools({id:item.id,kind:'contest',c:item.c},contestLabel(item.c)+' '+item.year+' · '+item.code);
+    showPdf(pref);
+    $('app').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{showPdf(b.dataset.pdf);$('openPdf').href=b.dataset.pdf;$('app').querySelectorAll('[data-pdf]').forEach(x=>x.classList.toggle('cur',x===b));});
+    $('quit').onclick=s?s.back||(()=>todayHome()):listHome;
+    $('skip').onclick=()=>{if(s?.answered)return;record(item.id,'contest',item.u,item.s,'skip');if(s){s.skipped=(s.skipped||0)+1;s.n--;next();return;}listHome();};
+    $('next').onclick=()=>s?next():listHome();
+    const mark=how=>{if(s?.answered)return;if(s)s.answered=true;stopPace(pace);const ok=how==='solved',gain=ok?20+5*item.s:how==='partial'?8+2*item.s:2;
+      if(s){if(ok)s.right++;s.xp+=gain;}noteOutcome(item,ok?'right':'wrong');
+      saved.contest.done[item.id]=ok?1:0;if(ok)saved.solved[item.id]=item.u;
+      record(item.id,'contest',item.u,item.s,ok?'solved':'missed');studied(gain);
+      ['good','part','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;$('next').focus();
+      $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):how==='partial'?'◐ '+tr('paperPartly'):tr('missedIt')}</p>`;reportHeight();};
+    $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
+    reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
+  }
   async function contestShow(key,skipId,fixed){
     const c=state.contests.find(x=>x.key===key);if(!c){contestHome();return;}
     const items=await contestItems(key);
@@ -775,10 +810,10 @@
      "again tomorrow" among them), then problems near the rating that gives the chosen chance of success, within the
      learner's settings, weak units first and a mix of units and formats. The same all day: seeded by learner and day */
   const onceDue=()=>new Set(Object.entries(saved.review).filter(([,r])=>r.once&&r.due<=today()).map(([id])=>id));
-  const fmtOf=i=>i.kind==='contest'?'written':canType(i)?'short':'mc';
+  const fmtOf=i=>i.kind==='contest'||i.kind==='paper'?'written':canType(i)?'short':'mc';
   /* the ways a problem can be shown: choices when it has them, typed when its answer can be checked typed, and any
      problem as written working (marked against its answer and solution); a competition problem only as written */
-  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
+  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'||i.kind==='paper'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
   const todayCount=()=>Math.max(1,Math.min(50,H.mixTotal(prefsNow().mix)||dailyGoal()||10));
   function chooseToday(items){
     const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:lv=>(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r,skills:saved.skills,
@@ -1088,7 +1123,7 @@
   }
   /* the study levels offered here: JEE (L2) only in India */
   const regionNow=()=>countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region||(state.lang==='ko'?'kr':'global');
-  const levelsHere=()=>H.STUDY_LEVELS.filter(L=>L.key!=='L2'||regionNow()==='in');
+  const levelsHere=()=>H.STUDY_LEVELS.map(L=>H.levelFor(L,countryOf()));
   async function allTrackItems(){return (await Promise.all((await loadTracks()).map(t=>trackItems(t.key)))).flat();}
   const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:tx(o.en||'')):'';
   const sylName=(t,key)=>nameOf(t.syl.find(u=>u.key===key)?.name)||key;
@@ -1636,7 +1671,7 @@
     state.session={unit:'today',fixed:true,daily:true,lv:studyLevel(),pool:pool||chosen,items:chosen,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0,total:todayCount()};next();}
   /* the home page's first visit: only the four level cards, then the first problem. The full questions (region, school
      year, goal, daily target) stay in the settings; until then every unit starts at the step startStep() gives the level. */
-  const QUICK_PROFILE={L1:{},L2:{goal:'exam',region:'in'},L3:{goal:'olympiad',oly:1},L4:{level:'uni'}};
+  const QUICK_PROFILE={L1:{},L2:{goal:'ap'},L3:{goal:'contest'},L4:{goal:'olympiad',oly:1},L5:{level:'uni'}};
   function quickStart(){
     const wl=welcomeLevel();if(wl&&QUICK_PROFILE[wl]){applyQuickLevel(wl);return;}
     state.mode='start';state.session=null;paintTabs();paintStats();tellUnit('');
@@ -1645,7 +1680,7 @@
     reportHeight();
   }
   /* the level picked on the first visit (purpose.js, the welcome sheet) is used as if picked here: no second question */
-  const welcomeLevel=()=>{try{const v=localStorage.getItem('hlStudyLevel')||'';return /^L[1-4]$/.test(v)?v:'';}catch(e){return '';}};
+  const welcomeLevel=()=>{try{const v=localStorage.getItem('hlStudyLevel')||'';return /^L[1-5]$/.test(v)?v:'';}catch(e){return '';}};
   function applyQuickLevel(key){
       const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){return '';}})();
       const profile={region:P.guessRegion(state.lang,tz,countryOf()),level:'',goal:'',oly:0,daily:state.learner?.daily_goal||10,...QUICK_PROFILE[key],quick:true,at:Math.floor(Date.now()/1000)},step=P.startStep(profile);
@@ -2453,15 +2488,29 @@
     return state.allContest=cs.flatMap((c,k)=>lists[k].filter(i=>c.problems.some(p=>p.id===i.pdf)).map(i=>({...i,kind:'contest',from:'contest',c:c.key,s:c.step,u:state.contestUnits?.[i.id]||'contest/'+c.key,year:Number(i.year)||0})));
   }
   /* ── study level: picked in the first questions or on the today page; it picks the pool ── */
-  const studyLevel=()=>/^L[1-4]$/.test(saved.studyLevel||'')?saved.studyLevel:H.defaultLevel(saved.profile);
+  const studyLevel=()=>/^L[1-5]$/.test(saved.studyLevel||'')?saved.studyLevel:H.defaultLevel(saved.profile);
+  /* the olympiad archive's problems (practice/problemset.json, rated; practice/archive-links.json, their PDFs): solved from
+     the paper and marked by the learner */
+  const PAPER_BASE='https://haslalab-pdf.haslalab.workers.dev/pdf/';
+  const paperUrl=x=>!x?'':/^https:/.test(x)?x:PAPER_BASE+x;
+  async function allPaperItems(){
+    if(state.papers)return state.papers;
+    const [ps,ln]=await Promise.all([fetch('practice/problemset.json').then(r=>r.json()),fetch('practice/archive-links.json').then(r=>r.json())]);
+    state.paperContests=ps.contests;
+    return state.papers=ps.items.filter(([id])=>ln.links[id]).map(([id,c,y,code,title,field,tags,r])=>{const L=ln.links[id];
+      return {id,kind:'paper',from:'paper',c,year:+y||0,code,title,field,tags:tags||[],r,base:r,s:ratingStep(r),u:(field==='astro'?'modern':field)+'/*',
+        paper:paperUrl(L[0]),sol:paperUrl(L[1]),whole:!!L[2],paperKo:paperUrl(L[3]),solKo:paperUrl(L[4])};});
+  }
+  const contestLabel=c=>state.paperContests?.[c]||String(c).toUpperCase();
   async function levelItems(key){
-    const L=H.levelInfo(key),parts=[];
+    const L=H.levelFor(H.levelInfo(key),countryOf()),parts=[];
+    if(L.papers==='all'||L.papers?.length)parts.push(allPaperItems().then(a=>a.filter(i=>H.inLevel(i,key))).catch(()=>[]));
     if(L.calc)parts.push(allExamItems().then(a=>a.map(i=>({...i,from:'calc'}))).catch(()=>[]));
     for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
     if(L.contests.length)parts.push(allContestItems().then(a=>a.filter(i=>L.contests.includes(i.c))).catch(()=>[]));
     return (await Promise.all(parts)).flat();
   }
-  const levelName=key=>nameOf(H.levelInfo(key).name);
+  const levelName=key=>nameOf(H.levelFor(H.levelInfo(key),countryOf()).name);
   function levelCards(cur){
     /* each level lists what it holds today; sources still being added are not shown */
     return levelsHere().map((L,n)=>{const has=L.has[state.lang]||L.has.en;
@@ -2486,7 +2535,7 @@
     return state.setPools[source]=(await Promise.all(parts)).flat();
   }
   const typeable=new Map();
-  const canType=i=>{if(i.kind==='contest')return false;if(!typeable.has(i.id))typeable.set(i.id,i.kind==='track'?i.type==='num'||!!freeOfTrack(i):!i.ch.every(c=>!c.c.length)&&!!freeOfExam(i));return typeable.get(i.id);};
+  const canType=i=>{if(i.kind==='contest'||i.kind==='paper')return false;if(!typeable.has(i.id))typeable.set(i.id,i.kind==='track'?i.type==='num'||!!freeOfTrack(i):!i.ch.every(c=>!c.c.length)&&!!freeOfExam(i));return typeable.get(i.id);};
   const hasChoices=i=>i.kind==='track'?i.type==='mc':i.kind!=='contest';
   const solvedMap=()=>({...saved.solved,...Object.fromEntries(Object.entries(saved.contest.done).filter(([,v])=>v===1))});
   const setOpts=()=>{const d={source:'all',units:[],min:1,max:10,count:10,format:'typed',contest:'',yearMin:0,yearMax:0,timer:true};
@@ -2579,42 +2628,65 @@
     return {text,fig};
   }
   const srcOf=i=>i.kind==='track'?(nameOf(state.tracks?.find(t=>t.key===i.track)?.name)||i.track.toUpperCase()):(state.lang==='ko'?(i.src||'한국 시험'):tr('calcName'));
+  /* the first page of a problem's own PDF as the card's picture, drawn when the card comes into view (two at a time;
+     pdf.js asks for byte ranges, so only the first page is fetched); kept for this visit */
+  const thumbCache=new Map();let thumbBusy=0;const thumbQ=[];
+  function paperThumbs(){
+    const els=[...document.querySelectorAll('[data-thumb]')];if(!els.length)return;
+    const put=(el,src)=>{if(!src||el.querySelector('img'))return;el.classList.add('hasthumb');el.insertAdjacentHTML('afterbegin',`<img src="${src}" alt="" class="lsthumb">`);};
+    const pump=()=>{while(thumbBusy<2&&thumbQ.length){const el=thumbQ.shift(),url=el.dataset.thumb;if(!el.isConnected)continue;
+      if(thumbCache.has(url)){put(el,thumbCache.get(url));continue;}thumbBusy++;
+      loadPdfjs().then(lib=>lib.getDocument({url,isEvalSupported:false,disableAutoFetch:true,disableStream:true}).promise).then(doc=>doc.getPage(1)).then(page=>{
+        const vp=page.getViewport({scale:300/page.getViewport({scale:1}).width}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+        return page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(()=>cv.toDataURL('image/webp',0.7));})
+        .then(src=>{thumbCache.set(url,src);put(el,src);},()=>thumbCache.set(url,''))
+        .finally(()=>{thumbBusy--;pump();});}};
+    const io=window.IntersectionObserver?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);thumbQ.push(e.target);}pump();},{rootMargin:'200px'}):null;
+    for(const el of els){if(thumbCache.has(el.dataset.thumb)){put(el,thumbCache.get(el.dataset.thumb));continue;}if(io)io.observe(el);else thumbQ.push(el);}pump();
+  }
   async function listHome(){
     state.mode='list';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;
     try{await loadTracks();await loadItemRatings();
-      const [tr1,ex]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[])]);
-      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:Math.round(itemRating(i))}));}
+      const [tr1,ex,pa]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[]),allPaperItems().catch(()=>[])]);
+      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:Math.round(itemRating(i))})).concat(pa);}
     catch(e){failed(listHome);return;}
-    const F=state.listF||={area:'all',src:'all',lv:'all',sort:'near',hide:false,shown:24};
+    const F=state.listF||={area:'all',src:'all',c:'all',lv:'all',sort:'near',hide:false,shown:24};
     const areas=[...new Set(items.map(i=>String(i.u).split('/')[0]))].filter(a=>P.AREAS.some(x=>x.key===a));
     const mine=Math.round(Math.max(START,...Object.values(saved.skills).map(k=>k.rating)));
-    const srcs=[['all',tr('lsAllSrc')],['exam',tr('calcName')],...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
+    const contests=[...new Set(items.filter(i=>i.kind==='paper').map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
+    const srcs=[['all',tr('lsAllSrc')],['oly',tr('lsOly')],['ours',tr('lsOurs')],['exam',tr('calcName')],...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
     const paint=()=>{
-      const [lo,hi]={a:[0,1199],b:[1200,1599],c:[1600,1999],d:[2000,9999]}[F.lv]||[0,9999];
-      let list=items.filter(i=>(F.area==='all'||String(i.u).startsWith(F.area+'/'))&&(F.src==='all'||(F.src==='exam'?i.kind==='exam':i.track===F.src.slice(2)))&&i.r>=lo&&i.r<=hi&&(!F.hide||!saved.solved[i.id]));
+      const [lo,hi]={a:[0,1199],b:[1200,1599],c:[1600,1999],d:[2000,2399],e:[2400,9999]}[F.lv]||[0,9999];
+      let list=items.filter(i=>(F.area==='all'||String(i.u).startsWith(F.area+'/'))&&(F.src==='all'||(F.src==='oly'?i.kind==='paper'&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':i.track===F.src.slice(2)))&&i.r>=lo&&i.r<=hi&&(!F.hide||!(saved.solved[i.id]||saved.contest.done[i.id]===1)));
       const by={near:(a,b)=>(!!saved.solved[a.id]-!!saved.solved[b.id])||Math.abs(a.r-mine-100)-Math.abs(b.r-mine-100)||(!!previewOf(b).fig-!!previewOf(a).fig),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
       list.sort(by[F.sort]||by.near);
       const sel=(k,opts)=>`<select data-lf="${k}" aria-label="${tr('ls_'+k)}">${opts.map(([v,l])=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
       $('app').innerHTML=`<section class="lshead"><h2>${tr('tabList')}</h2><p class="src">${tr('lsIntro').replace('{r}',mine)}</p>
         <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(areaName(P.AREAS.find(x=>x.key===a)))}</button>`).join('')}</div>
-        <div class="lstools">${sel('src',srcs)}${sel('lv',[['all',tr('lsAnyR')],['a','~1199'],['b','1200–1599'],['c','1600–1999'],['d','2000+']])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
+        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['all',tr('lsAnyR')],['a','~1199'],['b','1200–1599'],['c','1600–1999'],['d','2000–2399'],['e','2400+']])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
           <label class="lshide"><input type="checkbox" data-lf="hide"${F.hide?' checked':''}> ${tr('lsHide')}</label><span class="src">${tr('lsCount').replace('{n}',list.length)}</span></div></section>
-        <ul class="lsgrid">${list.slice(0,F.shown).map(i=>{const pv=previewOf(i),done=saved.solved[i.id],L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');
+        <ul class="lsgrid">${list.slice(0,F.shown).map(i=>{const done=saved.solved[i.id]||saved.contest.done[i.id]===1;
+          if(i.kind==='paper')return `<li><button type="button" class="lscard paper${done?' done':''}" data-li="${esc(i.id)}">
+            <span class="lspic paperpic"${!i.whole?` data-thumb="${esc(state.lang==='ko'&&i.paperKo?i.paperKo:i.paper)}"`:''}><span class="lspaper"><b>${esc(contestLabel(i.c))}</b><span>${esc(i.year)} · ${esc(i.code)}</span><em>${esc(i.title)}</em></span></span>
+            <span class="lsmeta"><span class="lsr ${rband(i.r)}">${i.r}</span><span class="lsunit">${esc(unitName(i.u))}</span>${done?`<span class="lsdone">✓ ${tr('lsSolved')}</span>`:''}</span>
+            <span class="lssrc">${esc(i.title)}${i.tags.length?' · '+esc(i.tags.slice(0,2).join(', ')):''}</span></button></li>`;
+          const pv=previewOf(i),L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');
           return `<li><button type="button" class="lscard${done?' done':''}" data-li="${esc(i.id)}">
             <span class="lspic${pv.fig?' hasfig':''}">${pv.fig?`<img src="${pv.fig}" alt="" loading="lazy">`:''}<span class="lstext">${esc(pv.text)}</span></span>
             <span class="lsmeta"><span class="lsr ${rband(i.r)}">${i.r}</span><span class="lsunit">${esc(unitName(i.u))}</span>${done?`<span class="lsdone">✓ ${tr('lsSolved')}</span>`:''}</span>
             <span class="lssrc">${esc(srcOf(i))} · <span class="dprob d-${L.band}">${esc(L.word)} ${L.pct}%</span></span></button></li>`;}).join('')}</ul>
         ${list.length>F.shown?`<div class="actions"><button type="button" id="lsMore">${tr('lsMore').replace('{n}',list.length-F.shown)}</button></div>`:''}`;
-      typeset($('app'));
+      typeset($('app'));paperThumbs();
       $('app').querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{F.area=b.dataset.la;F.shown=24;paint();});
       $('app').querySelectorAll('select[data-lf]').forEach(x=>x.onchange=()=>{F[x.dataset.lf]=x.value;F.shown=24;paint();});
       $('app').querySelector('input[data-lf=hide]').onchange=e=>{F.hide=e.target.checked;paint();};
       if($('lsMore'))$('lsMore').onclick=()=>{F.shown+=24;paint();};
       $('app').querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const k=list.findIndex(i=>i.id===b.dataset.li);
         /* the problem picked, then the next ones of the same list, as a short set */
-        runSet({items:list.slice(k,k+5),label:tr('tabList'),back:listHome,again:listHome});});
+        if(list[k].kind==='paper'){state.session=null;paperShow(list[k]);return;}
+        runSet({items:list.slice(k,k+5).filter(i=>i.kind!=='paper'),label:tr('tabList'),back:listHome,again:listHome});});
       reportHeight();
     };
     paint();
@@ -2751,6 +2823,6 @@
       openItem(item).then(ok=>{if(!ok)unfocus();},unfocus);}
     else if(mode==='bank')bankHome();else if(mode==='contest')contestHome();else if(mode==='tracks'||track)track&&/^[a-z0-9]{2,8}$/.test(track)?trackStart(track,params.get('syl')||''):tracksHome();
     else if(mode==='play'){document.documentElement.classList.add('play');playHome();}
-    else if(mode==='diag')diagStart();else if(mode==='start')startHome(!!saved.profile);else if(mode==='class')classHome();else if(mode==='league')leagueHome();else if(mode==='review')reviewHome();else if(mode==='list')listHome();else if(mode==='set')idSet(params.get('ids'));else if(mode==='custom'){presetCustom(params.get('level'),unit);customHome();}else if(unit&&P.SUBTOPICS.has(unit))start(unit);else if(mode==='exam')home();else todayHome();};
+    else if(mode==='diag')diagStart();else if(mode==='start')startHome(!!saved.profile);else if(mode==='class')classHome();else if(mode==='league')leagueHome();else if(mode==='review')reviewHome();else if(mode==='list'&&params.get('open'))allPaperItems().then(a=>{const it=a.find(i=>i.id===params.get('open'));if(it)paperShow(it);else listHome();}).catch(()=>listHome());else if(mode==='list')listHome();else if(mode==='set')idSet(params.get('ids'));else if(mode==='custom'){presetCustom(params.get('level'),unit);customHome();}else if(unit&&P.SUBTOPICS.has(unit))start(unit);else if(mode==='exam')home();else todayHome();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

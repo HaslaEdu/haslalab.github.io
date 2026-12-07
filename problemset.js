@@ -44,7 +44,7 @@
         <p class="sub">${T('국가·국제 물리올림피아드 기출을 분야와 난이도 레이팅으로 골라 푸세요. 결과를 표시하면 내 레이팅이 바뀝니다.','National and international physics olympiad problems, sorted by field and difficulty rating. Mark how it went and your rating moves.')}</p></div>
       <div class="ps-me" id="psMe" aria-live="polite"></div>
       <div class="ps-tabs" role="tablist">
-        <a href="#/problems" role="tab" aria-selected="${tab==='list'}" class="${tab==='list'?'on':''}">${T('문제 목록','Problem list')}</a>
+        <a href="#/learn/practice?mode=list" role="tab" aria-selected="${tab==='list'}" class="${tab==='list'?'on':''}">${T('문제 목록','Problem list')}</a>
         <a href="#/problems?tab=rank" role="tab" aria-selected="${tab==='rank'}" class="${tab==='rank'?'on':''}">${T('레이팅 순위','Rating ranking')}</a></div>
       <div id="psBody"><p class="ps-note" role="status">${T('문제를 불러오는 중…','Loading problems…')}</p></div>
     </div>`;

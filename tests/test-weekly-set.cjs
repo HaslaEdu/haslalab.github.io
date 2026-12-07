@@ -158,7 +158,7 @@ test('the two records join: the account\'s ratings with more answers win, every 
   assert.equal(inp.attempts[0].u,'','a contest rating key is not a unit');
   assert.ok(inp.solvedEver.has('wopho-2011-T1~1')&&inp.solvedEver.has('eotvos-1949-T~2'));
   assert.ok(inp.reported.has('opho-2022-T~2'));assert.equal(inp.level,'L4');
-  assert.equal(W.inputsFrom({}).level,'L3','the Olympiad home\'s default level');
+  assert.equal(W.inputsFrom({}).level,'L4','the Olympiad home\'s default level');
 });
 
 test('the bank: every problem has a learning-path unit, a step and a competition name; units come from keywords',()=>{

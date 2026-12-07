@@ -109,7 +109,7 @@ export function replayLevel(events, start, bounds) {
 
 /* ── the learner's settings for the daily problems ("오늘의 문제 설정"): stored on the account (learner-profile.js) and
    in the browser; anything out of shape is dropped ── */
-export const PREF_LEVELS = ['L1', 'L2', 'L3', 'L4'], PREF_FORMATS = ['mc', 'short', 'written'], PREF_DIFFS = ['easy', 'mid', 'hard'], PREF_LANGS = ['any', 'mine'];
+export const PREF_LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5'], PREF_FORMATS = ['mc', 'short', 'written'], PREF_DIFFS = ['easy', 'mid', 'hard'], PREF_LANGS = ['any', 'mine'];
 const SOURCE_KEY = /^(?:calc|track:[a-z0-9]{1,16}|contest:[a-z0-9]{1,16})$/, UNIT_KEY = /^[a-z]+\/[a-z_]+$/;
 export function cleanDailyPrefs(v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return null;

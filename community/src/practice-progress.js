@@ -96,7 +96,7 @@ export const MODES = ['exam', 'bank', 'contest', 'track', 'diag'];
    'giveup': "I can't solve this" on a daily problem — a miss that also lowers the daily difficulty */
 export const RESULTS = ['right', 'wrong', 'solved', 'missed', 'skip', 'place', 'hint', 'giveup'];
 export const CONTEXTS = ['daily'];
-export const STUDY_LEVELS = ['L1', 'L2', 'L3', 'L4'];
+export const STUDY_LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5'];
 export const MAX_HINTS = 5;
 export const UNIT_RE = /^(?:[a-z]+\/[a-z_]+|[a-z]+\/\*|contest\/[a-z]+)$/;
 const ITEM = /^[\w~.:-]{3,120}$/;
@@ -124,7 +124,8 @@ export function updateRatingBy(rating, step, won, k = 32) {
    after; right or solved goes up, wrong, missed or "I can't solve this" goes down (the last at least K/2, so the next
    problems are easier); hints shrink a rise by a third each (three or more: no change) and never turn it into a fall.
    Kept inside the level's steps widened by one. A problem moves the rating once a day, and at most 60 a day. ── */
-export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [5, 7], L3: [6, 9], L4: [8, 9] });
+/* five levels since 2026-12: high school, AP, competitions, olympiad, university (practice-tools.js STUDY_LEVELS) */
+export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [3, 7], L3: [5, 8], L4: [7, 10], L5: [8, 9] });
 export const DAILY_K_FIRST = 48, DAILY_K = 20, DAILY_FIRST_N = 10, DAILY_RATED_PER_DAY = 60;
 const levelKey = level => (LEVEL_STEPS[level] ? level : 'L1');
 export const dailyBounds = level => { const [lo, hi] = LEVEL_STEPS[levelKey(level)]; return [stepRating(Math.max(1, lo - 1)), stepRating(Math.min(10, hi + 1))]; };
@@ -331,7 +332,7 @@ export async function itemPriorReport(env, { minN = 20 } = {}) {
 }
 
 /* the learner's answers to the first questions (learn-path.js): kept only in this shape, the newer one wins */
-const PROFILE = {region: ['kr', 'in', 'us', 'global'], level: ['middle', 'high1', 'high2', 'uni', 'L1', 'L2', 'L3', 'L4'], goal: ['school', 'exam', 'olympiad', 'curious']};
+const PROFILE = {region: ['kr', 'in', 'us', 'global'], level: ['middle', 'high1', 'high2', 'uni', 'L1', 'L2', 'L3', 'L4', 'L5'], goal: ['school', 'exam', 'olympiad', 'curious', 'ap', 'contest']};
 function profileOf(p) {
   if (!p || typeof p !== 'object' || Object.entries(PROFILE).some(([k, ok]) => !ok.includes(p[k]))) return undefined;
   return {region: p.region, level: p.level, goal: p.goal, oly: Math.max(0, Math.min(2, p.oly | 0)), daily: [5, 10, 15, 20].includes(p.daily) ? p.daily : 10, at: Math.floor(Number(p.at) || 0)};

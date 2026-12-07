@@ -101,8 +101,8 @@ test('the recent answers (the weekly set reads them): newest first, own only, no
 
 /* ── the daily problems' difficulty: one rating per study level, worked out here from the recorded answers ── */
 test('daily difficulty math: medium start, up when right, down when wrong or given up, hints shrink a rise, bigger steps at first',()=>{
-  assert.deepEqual(LEVEL_STEPS,{L1:[2,7],L2:[5,7],L3:[6,9],L4:[8,9]});
-  assert.equal(dailyStart('L1'),1450);assert.equal(dailyStart('L3'),1750);assert.equal(dailyStart('nope'),1450);
+  assert.deepEqual(LEVEL_STEPS,{L1:[2,7],L2:[3,7],L3:[5,8],L4:[7,10],L5:[8,9]});
+  assert.equal(dailyStart('L1'),1450);assert.equal(dailyStart('L3'),1650);assert.equal(dailyStart('nope'),1450);
   const r=dailyStart('L1'),step=4.5;
   const up=dailyUpdate(r,0,step,'right',0,'L1'),down=dailyUpdate(r,0,step,'wrong',0,'L1');
   assert.equal(up,r+24);assert.equal(down,r-24,'an even problem moves K/2 either way');

@@ -113,7 +113,7 @@ test('the top menu: Home, Learn (with practice), Classes & clubs, Classes & Work
     a.run(`lang=${JSON.stringify(language)}`);
     for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn/practice'],['learn','#/learn/lab','#/learn/practice'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
       ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['classes','#/classes','#/classes'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
-      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/classes'],['workshop','#/workshop/make','#/classes'],['olympiad','#/problems','#/olympiad'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
+      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/classes'],['workshop','#/workshop/make','#/classes'],['learn','#/problems?tab=rank','#/learn/practice'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
       const top=active==='home'?'#/':on;
       assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/classes','#/olympiad','#/community'],hash);
@@ -162,7 +162,7 @@ test('the Learn bar: practice, roadmap, courses, guide, lab, in that order; old 
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }
   const oly=bar('olympiad','#/ipho/2019');
-  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/problems','#/olympiad/schedule','#/monthly','#/hpho']);
+  assert.deepEqual(Array.from(oly,([href])=>href),['#/olympiad','#/archive/contests','#/olympiad/schedule','#/monthly','#/hpho']);
   assert.deepEqual(Array.from(bar('olympiad','#/lab')).filter(([,on])=>on).map(([h])=>h),[],'AI grading is off the Olympiad bar (it sent guests to a sign-in wall); its page still opens');
   assert.deepEqual(Array.from(oly).filter(([,on])=>on).map(([h])=>h),['#/archive/contests']);
   for(const hash of ['#/comps','#/archive/books/phys','#/archive/schools/astro'])assert.deepEqual(Array.from(bar('olympiad',hash)).filter(([,on])=>on).map(([h])=>h),['#/archive/contests'],hash);
@@ -184,7 +184,7 @@ test('the home page, first visit: one h1, a button to the rated problems and one
     assert.doesNotMatch(html,/<iframe|practice\.html/,'today\'s problem is not embedded');
     assert.equal((html.match(/class="hm-start"/g)||[]).length,1,'one primary button');
     assert.doesNotMatch(html,/ds-btn primary/,'and no other');
-    assert.match(html,/<a class="hm-start" href="#\/problems">/);
+    assert.match(html,/<a class="hm-start" href="#\/learn\/practice\?mode=list">/);
     assert.match(html,/<a class="hm-start hm-start2" href="#\/learn\/practice">/);
     assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*문제 고르기[\s\S]*오늘의 연습/:/Physics problems at your level[\s\S]*No account needed[\s\S]*Pick a problem[\s\S]*Today's practice/);
     assert.match(html,/<button type="button" class="hm-tour-btn" data-tour>/,'the tour is a button, never a route');
@@ -197,7 +197,7 @@ test('the home page, first visit: one h1, a button to the rated problems and one
     /* no running experiment here (the Olympiad home has it), no label pills above headings, no row of big numbers */
     assert.doesNotMatch(html,/id="deflect"|hm-eyebrow|hm-kicker|hm-nums|hm-screen/);
     /* the rated problems, filled in after mounting; the showcase stage is gone */
-    assert.match(html,/<section class="hm-block hm-ps"[\s\S]*<ol class="hm-ps-list" id="hmPs"><\/ol>[\s\S]*href="#\/problems"/);
+    assert.match(html,/<section class="hm-block hm-ps"[\s\S]*<ol class="hm-ps-list" id="hmPs"><\/ol>[\s\S]*href="#\/learn\/practice\?mode=list"/);
     assert.doesNotMatch(html,/class="hs-show"/);
     /* the achievements, graded, nothing earned on a new device, the Haneul ones hiding their rule */
     const A2=require('../home-show.js').achievements(language,require('../home-show.js').record());
@@ -332,11 +332,11 @@ test('the courses: one per study level from the repository\'s own data, every li
   assert.match(view,/<p class="co-soon-line">강의 영상은 아직 없습니다\./);assert.doesNotMatch(view,/co-soon"|role="note"/);assert.doesNotMatch(view,PLAIN);
   return vm.runInContext('window.HL_GUIDES.coursesMount()',ctx).then(()=>{
     const html=box.innerHTML;
-    assert.equal((html.match(/data-level="L\d"/g)||[]).length,4);
+    assert.equal((html.match(/data-level="L\d"/g)||[]).length,5);
     assert.ok(links(html).includes('#/learn/practice?mode=custom&amp;level=L1&amp;unit=mechanics/newton'));
     assert.ok(links(html).includes('#/learn/concepts?sim=pulley-cart'));
     assert.ok(links(html).some(h=>h.startsWith('#/learn/roadmap?stage=')));
-    assert.match(html,/AP · Physics Bowl · F=ma/);
+    assert.match(html,/data-level="L2"[^<]*><span class="mono">레벨 2<\/span>AP</);assert.match(html,/인도: JEE Main/);
     assert.doesNotMatch(html,/Physics Bowl 기출|co-later|준비 중/,'each level lists what it holds today, not what is coming');
   });
 });

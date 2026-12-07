@@ -80,34 +80,45 @@
   /* ── study levels: the learner picks one; it decides which problems today's set and the set builder draw from.
      tracks: exam-track keys; calc: the Korean exams' calculation items; contests: competition keys; bank: the
      books & university bank. soon: what the level will hold but the bank does not have yet. ── */
+  /* five levels (2026-12): high school (Korean exams; JEE for India), AP, competitions, olympiad, university.
+     papers: archive contests whose papers (practice/archive-links.json, one PDF per problem or per paper, marked by the
+     learner) are in the pool; 'all' is every physics contest in the archive, national rounds and team selection tests too.
+     Keys L1–L5; an older saved level is moved by migrateLevel (version 2). */
   const STUDY_LEVELS=[
-    {key:'L1',name:{ko:'AP · Physics Bowl · F=ma',en:'AP · Physics Bowl · F=ma'},tracks:['ap1','ap2','apcm','apce','fma'],calc:true,contests:[],bank:false,written:false,
-      has:{ko:['AP Physics 1 · 2 · C: Mechanics · C: E&M','F=ma 형식','한국 시험 계산 문제'],en:['AP Physics 1, 2, C: Mechanics and C: E&M','F=ma style','Calculation problems from Korean exams']},
-      soon:{ko:['Physics Bowl 기출'],en:['Physics Bowl past papers']}},
-    {key:'L2',name:{ko:'JEE',en:'JEE'},tracks:['jeem','jeea'],calc:false,contests:[],bank:false,written:false,
-      has:{ko:['JEE Main 형식','JEE Advanced 형식'],en:['JEE Main style','JEE Advanced style']},soon:{ko:['JEE Advanced 기출'],en:['JEE Advanced past papers']}},
-    {key:'L3',name:{ko:'올림피아드 (국가 + 국제)',en:'Olympiad (national + international)'},tracks:['usapho'],calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],bank:false,written:true,
-      has:{ko:['USAPhO 형식','OPhO','WoPhO','Physics Cup','EuPhO','Eötvös'],en:['USAPhO style','OPhO','WoPhO','Physics Cup','EuPhO','Eötvös']},
-      soon:{ko:['국가 선발 시험 기출 (KPhO 등)','IPhO · APhO 기출'],en:['National selection papers (KPhO and others)','IPhO and APhO papers']}},
-    {key:'L4',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc','eupho','physcup'],bank:true,written:true,
-      has:{ko:['대학 일반물리 형식','BAUPC','EuPhO','Physics Cup','교재 · 대학 강의 문제'],en:['University physics style','BAUPC','EuPhO','Physics Cup','Textbook and university course problems']},soon:{ko:[],en:[]}}
+    {key:'L1',name:{ko:'고등학교',en:'High school'},nameIn:{ko:'고등학교 (JEE)',en:'High school (JEE)'},tracks:[],tracksIn:['jeem','jeea'],calc:true,calcIn:false,contests:[],papers:[],bank:false,written:false,
+      has:{ko:['수능 · 모의고사 · 학력평가 계산 문제','인도: JEE Main · Advanced 형식'],en:['Korean CSAT and mock exam calculation problems','India: JEE Main and Advanced style']},soon:{ko:[],en:[]}},
+    {key:'L2',name:{ko:'AP',en:'AP'},tracks:['ap1','ap2','apcm','apce'],calc:false,contests:[],papers:[],bank:false,written:false,
+      has:{ko:['AP Physics 1 · 2','AP Physics C: Mechanics · E&M'],en:['AP Physics 1 and 2','AP Physics C: Mechanics and E&M']},soon:{ko:[],en:[]}},
+    {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma','usapho'],calc:false,contests:['opho','wopho','physcup','eotvos'],papers:['fma','physicsbowl','capphysics','bpho','opho'],bank:false,written:true,
+      has:{ko:['F=ma · USAPhO 형식','Physics Bowl · F=ma · CAP · BPhO 기출','OPhO · WoPhO · Physics Cup · Eötvös'],en:['F=ma and USAPhO style','Physics Bowl, F=ma, CAP and BPhO papers','OPhO, WoPhO, Physics Cup, Eötvös']},soon:{ko:[],en:[]}},
+    {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],papers:'all',bank:false,written:true,
+      has:{ko:['하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
+    {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc'],papers:['baupc','plancks','ortvay'],bank:true,written:true,
+      has:{ko:['대학 일반물리 형식','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
   ];
+  /* India's high school is JEE; elsewhere the Korean exams */
+  const levelFor=(L,country)=>country==='IN'&&L.tracksIn?{...L,name:L.nameIn||L.name,tracks:L.tracksIn,calc:L.calcIn}:L;
+  /* the four levels before 2026-12 → the five: L1 (AP and the Korean exams) stays high school for Korea, else AP;
+     L2 (JEE) is India's high school; L3 olympiad → L4; L4 university → L5 */
+  function migrateLevel(key,country){return {L1:country==='KR'||!country?'L1':'L2',L2:'L1',L3:'L4',L4:'L5'}[key]||key;}
   const levelInfo=key=>STUDY_LEVELS.find(l=>l.key===key)||STUDY_LEVELS[0];
   /* item.from: 'track:<key>' | 'calc' | 'contest' (with c) | 'bank' */
   function inLevel(item,key){
     const L=levelInfo(key),f=item?.from||'';
-    if(f.startsWith('track:'))return L.tracks.includes(f.slice(6));
+    if(f.startsWith('track:'))return L.tracks.includes(f.slice(6))||(L.tracksIn||[]).includes(f.slice(6));
     if(f==='calc')return L.calc;
     if(f==='contest')return L.contests.includes(item.c);
     if(f==='bank')return L.bank;
+    if(f==='paper')return L.papers==='all'||(L.papers||[]).includes(item.c);
     return false;
   }
   /* a first guess from the onboarding answers; the learner can change it */
   function defaultLevel(p){
     if(!p)return 'L1';
-    if(p.goal==='olympiad'&&(p.oly|0)>=1)return 'L3';
-    if(p.region==='in')return 'L2';
-    if(p.level==='uni')return 'L4';
+    if(p.goal==='olympiad'&&(p.oly|0)>=1)return 'L4';
+    if(p.goal==='contest')return 'L3';
+    if(p.level==='uni')return 'L5';
+    if(p.goal==='ap'||p.region==='us')return 'L2';
     return 'L1';
   }
 
@@ -168,7 +179,7 @@
   /* ── the daily problems ("오늘의 문제"): a difficulty rating per study level, hints, and how the working is handed in.
      The rating math is community/src/practice-progress.js dailyUpdate (the server recomputes it from the recorded
      answers and its value wins for members; the tests check the two give the same numbers). ── */
-  const LEVEL_STEPS={L1:[2,7],L2:[5,7],L3:[6,9],L4:[8,9]};
+  const LEVEL_STEPS={L1:[2,7],L2:[3,7],L3:[5,8],L4:[7,10],L5:[8,9]};
   const DAILY_K_FIRST=48,DAILY_K=20,DAILY_FIRST_N=10;
   const stepR=s=>1000+100*s;
   const lvKey=level=>LEVEL_STEPS[level]?level:'L1';
@@ -271,7 +282,7 @@
   /* ── the learner's settings for the daily problems (the server's cleanDailyPrefs is the same) ── */
   const MIX_MAX=20,DEFAULT_MIX={mc:5,short:3,written:2};
   const mixTotal=m=>m?PREF_FORMATS.reduce((n,f)=>n+(m[f]|0),0):0;
-  const PREF_LEVELS=['L1','L2','L3','L4'],PREF_FORMATS=['mc','short','written'],PREF_DIFFS=['easy','mid','hard'],PREF_LANGS=['any','mine'];
+  const PREF_LEVELS=['L1','L2','L3','L4','L5'],PREF_FORMATS=['mc','short','written'],PREF_DIFFS=['easy','mid','hard'],PREF_LANGS=['any','mine'];
   const SOURCE_KEY=/^(?:calc|track:[a-z0-9]{1,16}|contest:[a-z0-9]{1,16})$/,UNIT_KEY=/^[a-z]+\/[a-z_]+$/;
   function cleanDailyPrefs(v){
     if(!isObj(v))return null;
@@ -512,7 +523,7 @@
     if(num(s.diagAt))out.diagAt=s.diagAt;
     const gm=mapOf(s.graded,gradedOk);if(gm)out.graded=gm;
     const hm=mapOf(s.gradedHist,h=>Array.isArray(h)&&h.length<=UNIT_WINDOW&&h.every(x=>num(x)&&x>=0&&x<=1));if(hm)out.gradedHist=hm;
-    if(typeof s.studyLevel==='string'&&/^L[1-4]$/.test(s.studyLevel))out.studyLevel=s.studyLevel;
+    if(typeof s.studyLevel==='string'&&/^L[1-5]$/.test(s.studyLevel))out.studyLevel=s.studyLevel;
     if(isObj(s.streakCfg)&&Array.isArray(s.streakCfg.pauses))out.streakCfg={pauses:s.streakCfg.pauses.filter(pauseOk).slice(-12)};
     const im=mapOf(s.intro,num);if(im)out.intro=im;
     const dm=mapOf(s.dailyR,d=>isObj(d)&&num(d.r)&&Number.isInteger(d.n)&&d.n>=0);if(dm){for(const k of Object.keys(dm))if(!LEVEL_STEPS[k])delete dm[k];else{const [lo,hi]=dailyBounds(k);dm[k]={...dm[k],r:Math.max(lo,Math.min(hi,dm[k].r))};}out.dailyR=dm;}
@@ -692,5 +703,5 @@
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
-    STUDY_LEVELS,levelInfo,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup};
+    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup};
 });

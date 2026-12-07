@@ -63,7 +63,7 @@ const MAX_GRANT_SEC = 5 * 366 * 86400;
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', REF_CODE = /^[A-Z2-9]{8}$/, CLASS_CODE = /^[A-Z0-9]{6}$/;
 const EMAIL = /^[^\s@<>"']{1,64}@[A-Za-z0-9.-]{1,120}\.[A-Za-z]{2,24}$/;
 const DEVICE = /^[A-Za-z0-9_-]{16,64}$/;
-const LEVEL_KEYS = ['L1', 'L2', 'L3', 'L4'];
+const LEVEL_KEYS = ['L1', 'L2', 'L3', 'L4', 'L5'];
 export const SOLVED_MILESTONES = [10, 50, 100, 250, 500, 1000], STREAK_MILESTONES = [7, 30, 100, 365];
 
 const ready = new WeakSet();

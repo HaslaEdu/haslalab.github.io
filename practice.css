@@ -486,3 +486,14 @@ html[data-theme=dark] .lscard{background:#151b22;border-color:#2b3642}html[data-
 html[data-theme=dark] .lspic::after{background:linear-gradient(transparent,#1d242c)}html[data-theme=dark] .lspic img{mix-blend-mode:normal;background:#fff;border-radius:4px}
 html[data-theme=dark] .lsareas button{background:#151b22;border-color:#2b3642}html[data-theme=dark] .lsareas button[aria-pressed=true]{background:#e6edf3;color:#151b22}
 @media(max-width:520px){.lsgrid{grid-template-columns:1fr 1fr;gap:8px}.lspic{height:120px;font-size:11.5px}.lspic.hasfig{grid-template-columns:1fr}.lspic.hasfig .lstext{display:none}}
+/* an olympiad paper's card: the first page of its PDF when it has its own, else the contest, year and title set as a cover */
+.lspic.paperpic{display:flex;align-items:flex-end;padding:0;background:linear-gradient(160deg,#f3f0e6,#e6ecf3)}
+.lspic.paperpic::after{display:none}
+.lspaper{display:flex;flex-direction:column;gap:2px;padding:12px;width:100%;position:relative;z-index:1}
+.lspaper b{font:700 18px/1.2 Georgia,serif}.lspaper span{font-size:12px;color:#55606c}.lspaper em{font-style:normal;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lspic.hasthumb .lsthumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;max-height:none;mix-blend-mode:normal}
+.lspic.hasthumb .lspaper{background:linear-gradient(transparent,rgba(255,255,255,.95) 45%);padding-top:28px}
+.lspic.hasthumb .lspaper b{font-size:14px}
+html[data-theme=dark] .lspic.paperpic{background:linear-gradient(160deg,#232a33,#1b2129)}html[data-theme=dark] .lspaper span{color:#a8b3bf}
+html[data-theme=dark] .lspic.hasthumb .lspaper{background:linear-gradient(transparent,rgba(21,27,34,.95) 45%)}
+.shead .lsr{margin-left:4px}

@@ -38,7 +38,7 @@ test('subjects are kept with the goals, in a fixed order, and the goal sets the 
   assert.deepEqual(P.clean(['math','olympiad','phys','student']),['student','olympiad','phys','math']);
   assert.deepEqual(P.clean(['chem']),['student','chem'],'a subject alone reads as a student');
   assert.deepEqual(P.subjectsOf(['teacher','ap','bio','phys']),['phys','bio']);
-  assert.deepEqual(P.TRACKS.map(t=>P.TRACK_LEVEL[t]),['L1','L4','L1','L2','L1','L3']);
+  assert.deepEqual(P.TRACKS.map(t=>P.TRACK_LEVEL[t]),['L1','L5','L2','L1','L3','L4']);
   const cards=h=>[...h.matchAll(/data-purpose="(\w+)"/g)].map(m=>m[1]);
   assert.deepEqual(cards(P.homeHtml('ko',['student','olympiad','phys','chem'])),['olympiad','phys','chem']);
   /* the server keeps the same keys */

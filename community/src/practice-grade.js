@@ -128,7 +128,7 @@ export async function ensureGradeSchema(env) {
   ready.add(env.DB);
 }
 
-export const LEVELS = ['L1', 'L2', 'L3', 'L4'];
+export const LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5'];
 export const SOURCES = ['track', 'exam', 'contest', 'bank', 'archive'];   /* archive: a solution error reported from the olympiad archive */
 export const REASONS = ['wrong_answer', 'typo', 'figure', 'translation', 'other'];
 export const STATUSES = ['open', 'fixed', 'rejected'];

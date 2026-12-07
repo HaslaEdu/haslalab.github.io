@@ -1,4 +1,4 @@
-/* Every problem the daily set ("오늘의 문제") can draw from, as practice.js levelItems builds it for L1-L4:
+/* Every problem the daily set ("오늘의 문제") can draw from, as practice.js levelItems builds it for L1-L5 (the archive's PDF-only papers are not here):
    the Korean exams' calculation problems (practice/data/*.json), the track problems (practice/track/*.json) and the
    transcribed competition problems listed in practice/contests.json (practice/contest/*.json). Each comes with the id the
    page and the server use, the step prior (practice-tools.js itemPriorStep), its statement as text (no answers, no
@@ -31,7 +31,7 @@ function dailyPool(){
   /* tracks */
   for(const t of json('practice/tracks.json').tracks){
     const file='practice/track/'+t.key+'.json';if(!fs.existsSync(path.join(root,file)))continue;
-    const lv=levelsOf(L=>L.tracks.includes(t.key));if(!lv.length)continue;
+    const lv=levelsOf(L=>L.tracks.includes(t.key)||(L.tracksIn||[]).includes(t.key));if(!lv.length)continue;
     for(const i of json(file).items){
       push({id:i.id,source:'track:'+t.key,track:t.key,file,levels:lv,unit:i.unit,step:Number(i.step),prior_step:T.itemPriorStep({kind:'track',s:i.step}),
         answer_type:i.type==='num'?'numeric':'mc',src:(t.name&&(t.name.en||t.name.ko))||t.key,text:String(i.q||''),choices:Array.isArray(i.choices)?i.choices.map(String):[],

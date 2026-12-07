@@ -57,7 +57,7 @@
   const curriculumOf=cc=>LP()?.curriculumOf?.(cc)||null;
   const tracksFor=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
     return [cc==='KR'||curriculumOf(cc)?'school':cc==='IN'?'jee':'ap','univ','contest','olympiad'];};
-  const TRACK_LEVEL={univ:'L4',ap:'L1',jee:'L2',contest:'L1',olympiad:'L3',school:'L1'};
+  const TRACK_LEVEL={univ:'L5',ap:'L2',jee:'L1',contest:'L3',olympiad:'L4',school:'L1'};
   const P=[...ROLES,...GOALS,...SUBJECTS],ROLE_SET=new Set(ROLES.map(r=>r.k)),GOAL_SET=new Set(GOALS.map(g=>g.k)),SUBJ_SET=new Set(SUBJECTS.map(x=>x.k));
   /* one role and any goals (what a student prepares for, or what a teacher teaches). An older list with goals and no
      role (or 'club', 'create') reads as a student's; the older 'prof' is now part of 'teacher'. */
@@ -116,18 +116,23 @@
   const subjectsOf=list=>{const v=clean(list).filter(k=>SUBJ_SET.has(k));return v;};
   function applySubjects(list){const v=subjectsOf(list);if(v.length){try{localStorage.setItem('hlSubj',v[0]);}catch(e){}}}
 
-  /* the study level (practice-tools.js STUDY_LEVELS has the same four keys; tests/test-purpose.cjs checks): what a
+  /* the study level (practice-tools.js STUDY_LEVELS has the same five keys; tests/test-purpose.cjs checks): what a
      student practises, or the level a teacher teaches. It decides where today's problems come from. */
   const LEVELS=[
-    {k:'L1',ko:'고등학교 · AP · F=ma',en:'High school, AP, F=ma',subKo:'AP Physics 1·2·C, Physics Bowl, F=ma, 학교 시험',subEn:'AP Physics 1, 2 and C, Physics Bowl, F=ma, school exams'},
-    {k:'L2',ko:'JEE',en:'JEE',subKo:'JEE Main · Advanced',subEn:'JEE Main and Advanced'},
-    {k:'L3',ko:'올림피아드',en:'Olympiad',subKo:'국가 선발전과 국제대회(IPhO·APhO·EuPhO)',subEn:'National selection and international rounds (IPhO, APhO, EuPhO)'},
-    {k:'L4',ko:'대학 물리',en:'University physics',subKo:'일반물리, 대학생 대회, 교재 문제',subEn:'Intro university physics, student contests, textbook problems'}];
+    {k:'L1',ko:'고등학교',en:'High school',subKo:'수능 · 모의고사 (인도: JEE)',subEn:'School exams (India: JEE)'},
+    {k:'L2',ko:'AP',en:'AP',subKo:'AP Physics 1 · 2 · C',subEn:'AP Physics 1, 2 and C'},
+    {k:'L3',ko:'경시대회',en:'Competitions',subKo:'F=ma, Physics Bowl, USAPhO, OPhO',subEn:'F=ma, Physics Bowl, USAPhO, OPhO'},
+    {k:'L4',ko:'올림피아드',en:'Olympiad',subKo:'IPhO · APhO · EuPhO, 각국 올림피아드와 선발 시험',subEn:'IPhO, APhO, EuPhO, national olympiads and selection tests'},
+    {k:'L5',ko:'대학 물리',en:'University physics',subKo:'일반물리, 대학생 대회, 교재 문제',subEn:'Intro university physics, student contests, textbook problems'}];
   const LEVEL_SET=new Set(LEVELS.map(l=>l.k)),LEVEL_KEY='hlStudyLevel';
   /* a level's usual goals, ticked for the reader when they reach the goals step */
-  const LEVEL_GOALS={L1:['ap','school'],L2:['jee'],L3:['olympiad'],L4:['univ']};
-  function readLevel(){try{const v=localStorage.getItem(LEVEL_KEY)||'';return LEVEL_SET.has(v)?v:'';}catch(e){return '';}}
-  function writeLevel(v){if(!LEVEL_SET.has(v))return;try{localStorage.setItem(LEVEL_KEY,v);}catch(e){}}
+  const LEVEL_GOALS={L1:['school','jee'],L2:['ap'],L3:['contest'],L4:['olympiad'],L5:['univ']};
+  /* a level saved before the five levels (no hlStudyLevelV) moves once: L1 → high school in Korea else AP, L2 (JEE) →
+     high school, L3 → olympiad, L4 → university (practice-tools.js migrateLevel) */
+  function readLevel(){try{let v=localStorage.getItem(LEVEL_KEY)||'';
+      if(v&&localStorage.getItem(LEVEL_KEY+'V')!=='2'){const c=localStorage.getItem('hlCountry')||'';v={L1:c==='KR'||!c?'L1':'L2',L2:'L1',L3:'L4',L4:'L5'}[v]||v;localStorage.setItem(LEVEL_KEY,v);localStorage.setItem(LEVEL_KEY+'V','2');}
+      return LEVEL_SET.has(v)?v:'';}catch(e){return '';}}
+  function writeLevel(v){if(!LEVEL_SET.has(v))return;try{localStorage.setItem(LEVEL_KEY,v);localStorage.setItem(LEVEL_KEY+'V','2');}catch(e){}}
   /* the language a country's readers most likely want; the reader confirms it */
   const COUNTRY_LANG={KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
     FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',

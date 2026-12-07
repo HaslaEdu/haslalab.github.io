@@ -59,7 +59,7 @@
 
   /* ── the courses: one per study level, its units in order, each with its problems and simulations; video lectures later ── */
   const tl=o=>!o?'':ko()?(o.ko??o.en):(typeof LX==='function'?LX(o.en??o.ko):(o.en??o.ko));
-  const LEVEL_KEY=/^L[1-4]$/;
+  const LEVEL_KEY=/^L[1-5]$/;
   function coursesView(){
     const K=ko();
     return `<div class="shell guide courses"><div class="phead"><p class="eyebrow"><a href="#/learn">${K?'학습':'Learn'}</a> / ${K?'강좌':'Courses'}</p><h1>${K?'강좌':'Courses'}</h1>

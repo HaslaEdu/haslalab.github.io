@@ -41,31 +41,31 @@ test('unit step-up: the last five graded fractions in a unit average 0.60 or mor
   assert.deepEqual(T.pushGraded({a:[1]},'b',2).hist,{a:[1],b:[1]},'fractions are clamped to 0..1; other units untouched');
 });
 
-test('study levels: four levels with the contract’s pools; problems not in the bank are marked as coming',()=>{
-  assert.deepEqual(T.STUDY_LEVELS.map(l=>l.key),['L1','L2','L3','L4']);
+test('study levels: five levels (high school, AP, competitions, olympiad, university); the olympiad holds every archive contest',()=>{
+  assert.deepEqual(T.STUDY_LEVELS.map(l=>l.key),['L1','L2','L3','L4','L5']);
   const L=k=>T.levelInfo(k);
-  assert.deepEqual(L('L1').tracks,['ap1','ap2','apcm','apce','fma']);assert.equal(L('L1').calc,true);
-  assert.deepEqual(L('L2').tracks,['jeem','jeea']);assert.deepEqual(L('L4').tracks,['univ']);
-  assert.deepEqual(L('L3').tracks,['usapho']);assert.deepEqual(L('L3').contests,['opho','wopho','physcup','eupho','eotvos']);
-  assert.deepEqual(L('L4').contests,['baupc','eupho','physcup']);assert.equal(L('L4').bank,true);
-  assert.equal(L('L1').name.ko,'AP · Physics Bowl · F=ma');assert.equal(L('L1').name.en,'AP · Physics Bowl · F=ma');assert.equal(L('L2').name.ko,'JEE');
-  assert.equal(L('L3').name.ko,'올림피아드 (국가 + 국제)');assert.equal(L('L3').name.en,'Olympiad (national + international)');
-  assert.equal(L('L4').name.ko,'대학 물리');assert.equal(L('L4').name.en,'University physics');
-  assert.ok(L('L1').soon.ko.includes('Physics Bowl 기출'));assert.ok(L('L1').soon.en.includes('Physics Bowl past papers'));
-  assert.doesNotMatch(JSON.stringify(T.STUDY_LEVELS),/Brawl/);assert.ok(L('L3').soon.ko.some(x=>/국가 선발/.test(x)));
+  assert.deepEqual(['L1','L2','L3','L4','L5'].map(k=>L(k).name.ko),['고등학교','AP','경시대회','올림피아드','대학 물리']);
+  assert.equal(L('L1').calc,true);assert.deepEqual(L('L1').tracks,[]);
+  /* India's high school is JEE */
+  const IN=T.levelFor(L('L1'),'IN');assert.deepEqual(IN.tracks,['jeem','jeea']);assert.equal(IN.calc,false);assert.equal(IN.name.ko,'고등학교 (JEE)');
+  assert.deepEqual(T.levelFor(L('L1'),'KR').tracks,[]);
+  assert.deepEqual(L('L2').tracks,['ap1','ap2','apcm','apce']);assert.deepEqual(L('L5').tracks,['univ']);assert.equal(L('L5').bank,true);
+  assert.equal(L('L4').papers,'all','every physics contest in the archive, national rounds and selection tests');
   assert.equal(L('L3').written,true);assert.equal(L('L4').written,true);assert.equal(L('L1').written,false);
   assert.equal(T.levelInfo('nope').key,'L1');
-  /* every pool key exists in the data */
   const tracks=new Set(JSON.parse(read('practice/tracks.json')).tracks.map(t=>t.key)),contests=new Set(JSON.parse(read('practice/contests.json')).contests.map(c=>c.key));
-  for(const l of T.STUDY_LEVELS){for(const k of l.tracks)assert.ok(tracks.has(k),k);for(const k of l.contests)assert.ok(contests.has(k),k);}
-  /* inLevel and the set builder's level source */
-  const pool=[{id:'a',from:'track:ap1'},{id:'b',from:'track:jeem'},{id:'c',from:'calc'},{id:'d',from:'contest',c:'opho',kind:'contest'},{id:'e',from:'contest',c:'baupc',kind:'contest'},{id:'f',from:'contest',c:'eupho',kind:'contest'},{id:'g',from:'track:usapho'}].map(i=>({...i,s:5}));
+  const archive=new Set(Object.keys(JSON.parse(read('practice/problemset.json')).contests));
+  for(const l of T.STUDY_LEVELS){for(const k of [...l.tracks,...(l.tracksIn||[])])assert.ok(tracks.has(k),k);for(const k of l.contests)assert.ok(contests.has(k),k);
+    if(Array.isArray(l.papers))for(const k of l.papers)assert.ok(archive.has(k),k);}
+  for(const k of ['ipho','apho','vntst','sphotst','soif','dpho','kphe'])assert.ok(archive.has(k),k);
+  const pool=[{id:'a',from:'track:ap1'},{id:'b',from:'track:jeem'},{id:'c',from:'calc'},{id:'d',from:'contest',c:'opho',kind:'contest'},{id:'e',from:'contest',c:'baupc',kind:'contest'},
+    {id:'f',from:'contest',c:'eupho',kind:'contest'},{id:'g',from:'track:usapho'},{id:'h',from:'paper',c:'vntst',kind:'paper'},{id:'i',from:'paper',c:'fma',kind:'paper'}].map(i=>({...i,s:5}));
   const ids=k=>T.matchSet(pool,{source:'level:'+k}).map(i=>i.id);
-  assert.deepEqual(ids('L1'),['a','c']);assert.deepEqual(ids('L2'),['b']);assert.deepEqual(ids('L3'),['d','f','g']);assert.deepEqual(ids('L4'),['e','f']);
-  assert.equal(T.inLevel({from:'bank'},'L4'),true);assert.equal(T.inLevel({from:'bank'},'L3'),false);
-  /* a first guess from the onboarding answers */
-  assert.equal(T.defaultLevel(null),'L1');assert.equal(T.defaultLevel({region:'in'}),'L2');assert.equal(T.defaultLevel({goal:'olympiad',oly:1}),'L3');
-  assert.equal(T.defaultLevel({level:'uni'}),'L4');assert.equal(T.defaultLevel({goal:'olympiad',oly:0,region:'kr'}),'L1');
+  assert.deepEqual(ids('L1'),['b','c']);assert.deepEqual(ids('L2'),['a']);assert.deepEqual(ids('L3'),['d','g','i']);assert.deepEqual(ids('L4'),['d','f','g','h','i']);assert.deepEqual(ids('L5'),['e']);
+  assert.equal(T.inLevel({from:'bank'},'L5'),true);assert.equal(T.inLevel({from:'bank'},'L4'),false);
+  assert.equal(T.defaultLevel(null),'L1');assert.equal(T.defaultLevel({goal:'olympiad',oly:1}),'L4');assert.equal(T.defaultLevel({level:'uni'}),'L5');assert.equal(T.defaultLevel({goal:'ap'}),'L2');
+  /* the old four levels move once */
+  assert.deepEqual(['L1','L2','L3','L4'].map(k=>T.migrateLevel(k,'KR')),['L1','L1','L4','L5']);assert.equal(T.migrateLevel('L1','US'),'L2');
 });
 
 test('images: the long side shrinks to 1600 px (never grows), the data URL fits 1.5 MB, the steps get smaller',()=>{
