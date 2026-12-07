@@ -80,5 +80,7 @@ test('each region starts on its own exams: Korea its own curriculum, India JEE, 
   const js=read('practice.js');
   assert.match(js,/async function todayHome\(\)\{\s*\/\*[^*]*\*\/\s*if\(!saved\.profile\)\{quickStart\(\);return;\}/,'the first visit shows the four level cards, then the first problem');
   assert.match(js,/else if\(mode==='start'\)startHome/,'the full questions stay one link away (after sign-up)');
-  assert.match(read('index.html'),/sessionStorage\.setItem\("hlCmBack","#\/learn\/practice\?mode=start"\)/,'a new member goes to the questions after signing up');
+  assert.match(read('index.html'),/cmAuthDone\(signed\); if\(typeof ppAfterSignup==="function"\)ppAfterSignup\(\);/,'a new member gets the questions right after signing up');
+  assert.doesNotMatch(read('index.html'),/HL_PURPOSE\.asked\(\)&&!HL_PURPOSE\.read\(\)\.length\)setTimeout/,'not on a first visit');
+  assert.match(read('site-tour.js'),/return;\}catch\(e\)\{return;\}\}\n    try\{localStorage\.setItem\(DONE,'1'\)/,'the guide counts as seen once it opens');
 });

@@ -1224,7 +1224,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=7fc2626bd908"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=09b5688821c6"></script>
+<script src="purpose.js?v=0745d76d9ed2"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=01398762bab8"></script>
@@ -1265,7 +1265,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 </style>
 <script src="ai-chat.js?v=36ed60d0f644"></script>
 <script src="haneul.js?v=beac709db876"></script>
-<script src="site-tour.js?v=43a520d0627a"></script>
+<script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
 "use strict";
 
@@ -5616,7 +5616,7 @@ function mountHome(){
   const how=box.querySelector("[data-hm-how]");
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
   ppWire(box);ppSync();
-  if(window.HL_PURPOSE&&!HL_PURPOSE.asked()&&!HL_PURPOSE.read().length)setTimeout(()=>{if(box.isConnected&&!document.getElementById("ppSheet"))ppOpen();},600);
+  /* the questions (language, who you are, level, goals) are asked once an account is made (ppAfterSignup), not on a first visit */
   mountHomeProblems();setTimeout(hlAchSync,1200);
   if(box.dataset.home==="first"){window.HL_HOME_SHOW?.mount(box);
     const all=box.querySelector("[data-ach-all]"),ach=document.getElementById("hmAch");
@@ -11023,8 +11023,8 @@ function cmSignup(root){
     try{ const signed=await cmApi("POST","/signup",{username:f.username.value.trim(),nickname:f.nickname.value.trim(),password:f.password.value,consent,email,code,country:learner?.country||undefined});
       if(learner&&signed?.token){ cmTok(signed.token); try{ await cmSaveCountry(learner.country); }catch(e){ /* asked again on the Learn pages */ } }
       /* a new member answers the Learn questions first (level, goal, exam), unless they came here from somewhere they want to go back to */
-      try{ const back=sessionStorage.getItem("hlCmBack")||""; if(!back||back==="#/"||/^#\/(community|learn\/practice)\b/.test(back)&&!/[?&]item=/.test(back)) sessionStorage.setItem("hlCmBack","#/learn/practice?mode=start"); }catch(e){}
-      cmAuthDone(signed); }
+      try{ const back=sessionStorage.getItem("hlCmBack")||""; if(!back||/^#\/community\/(signup|login)\b/.test(back)) sessionStorage.setItem("hlCmBack","#/"); }catch(e){}
+      cmAuthDone(signed); if(typeof ppAfterSignup==="function")ppAfterSignup(); }
     catch(er){ err.textContent=cmErr(er);
       if(er.code==="nickname_taken"||er.code==="bad_nickname"||er.code==="nickname_reserved"){ const o=root.querySelector("#cmSnick"); o.className="cmnick no"; o.textContent=cmErr(er); f.nickname.focus(); }
       else if(/^code_/.test(er.code)) f.code.focus(); else if(er.code==="bad_email"||er.code==="email_taken"||er.code==="email_disposable") f.email.focus(); }
@@ -11135,8 +11135,8 @@ function cmAccountUsername(root,done){
     if(typeof arChip==='function')arChip();else cmAccountChip();
     if(!signingUp||!cmLF()){done?.();return;}
     root.parentNode?.querySelectorAll?.("[data-cancel-signup]").forEach(x=>x.remove());
-    const kept=cmKeptCountry();
-    cmLearner(true).then(v=>v?.country?done?.():kept?cmSaveCountry(kept).then(()=>done?.(),()=>cmLearnerStep(root,()=>done?.())):cmLearnerStep(root,()=>done?.()),()=>cmLearnerStep(root,()=>done?.()));
+    const kept=cmKeptCountry(),fin=()=>{done?.();ppAfterSignup();};   /* then the sign-up questions (ppAfterSignup) */
+    cmLearner(true).then(v=>v?.country?fin():kept?cmSaveCountry(kept).then(fin,()=>cmLearnerStep(root,fin)):cmLearnerStep(root,fin),()=>cmLearnerStep(root,fin));
   }});
   /* changed one's mind before choosing a username: the half-made account can still be deleted */
   if(cm.me?.username_required===true&&!root.parentNode?.querySelector?.("[data-cancel-signup]")){
@@ -11156,6 +11156,16 @@ function ppHomeBlock(){const P=window.HL_PURPOSE;if(!P)return "";const list=P.re
 function ppRepaint(){const el=document.getElementById("ppHome");if(el)el.innerHTML=ppHomeBlock();ppWire(el);}
 function ppWire(scope){scope?.querySelectorAll?.("[data-pp-open]").forEach(b=>b.onclick=()=>ppOpen());}
 async function ppSave(list){let token="";try{token=cmTok()||"";}catch(e){}if(token)await cmApi("PUT","/me/learner/purposes",{purposes:list});}
+/* a new account: the questions (language, who you are, level, goals) open once, right after sign-up, on the page
+   the member lands on; a social sign-up first finishes its username and country steps */
+function ppAfterSignup(){try{sessionStorage.setItem("hlAskPurpose","1");}catch(e){}setTimeout(ppMaybeAsk,900);}
+function ppMaybeAsk(){
+  let f="";try{f=sessionStorage.getItem("hlAskPurpose")||"";}catch(e){}
+  if(!f||!cmTok()||cm.me?.username_required===true||document.getElementById("ppSheet"))return;
+  try{sessionStorage.removeItem("hlAskPurpose");}catch(e){}
+  ppOpen();
+}
+addEventListener("hashchange",()=>setTimeout(ppMaybeAsk,900));
 function ppOpen(){
   const P=window.HL_PURPOSE;if(!P)return;let token="";try{token=cmTok()||"";}catch(e){}
   const lf=cmLF(),guest=!token&&lf;if(guest)lf.addStyle(document);

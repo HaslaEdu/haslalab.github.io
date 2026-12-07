@@ -1,7 +1,7 @@
 /* The first-visit guide: the first time someone opens the site on a device, a few cards point at where things are, each
    with a hand-drawn arrow and a spotlight on the thing it points at. On a computer or a tablet it points at the top menu;
    on a phone at the bottom tabs (Workshop lives under "나" there). The last card points at Haneul. It runs once per
-   device (localStorage hlTourDone), can be skipped at any point (button, Esc or a click outside), and can be run again
+   device (localStorage hlTourDone, set as soon as it opens), can be skipped at any point (button, Esc or a click outside), and can be run again
    from the home page ("처음이라면 둘러보기"). Steps whose target is not on the page are left out. */
 (function(){
   'use strict';
@@ -66,6 +66,7 @@ html[data-theme="dark"] .tour-card{background:#241f2f;color:#ebe8f5}html[data-th
   function start(force){
     if(state)return;
     if(!force){try{if(localStorage.getItem(DONE)==='1')return;}catch(e){return;}}
+    try{localStorage.setItem(DONE,'1');}catch(e){}   /* seen once it opens: leaving the page midway does not bring it back */
     const list=steps();if(list.length<2)return;
     if(!document.getElementById('tourCss')){const s=document.createElement('style');s.id='tourCss';s.textContent=css;document.head.append(s);}
     const veil=document.createElement('div');veil.className='tour-veil';
@@ -138,7 +139,7 @@ html[data-theme="dark"] .tour-card{background:#241f2f;color:#ebe8f5}html[data-th
     try{if(localStorage.getItem(DONE)==='1')return;}catch(e){return;}
     const ready=document.querySelector('#nav a')&&(!phone()||document.querySelector('#hlxTabs a'));
     if(!ready||(!document.querySelector('.hn')&&(tries||0)<12)){if((tries||0)<24)setTimeout(()=>auto((tries||0)+1),250);return;}
-    /* the purpose question (purpose.js) comes first; the guide follows once it is answered or skipped */
+    /* an open dialog (the sign-up questions, purpose.js) comes first; the guide waits for it */
     if(document.getElementById('ppSheet')||document.querySelector('dialog[open]')){setTimeout(()=>auto(tries),700);return;}
     start(false);
   }

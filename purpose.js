@@ -1,4 +1,4 @@
-/* Who a visitor is and what they study for, asked once on the first visit and changed any time in Settings.
+/* Who a visitor is and what they study for, asked once right after sign-up (index.html ppAfterSignup) and changed any time in Settings.
    The sheet: the language and country (once per device), the role, any of the subjects (physics, chemistry, …, the
    olympiad section's subjects) and one of five goals (university physics, AP, JEE, contest prep, olympiad), which also
    sets the level today's problems come from. The goals, as listed in Settings and on home:
@@ -140,7 +140,7 @@
     VN:'vi',ID:'id',IN:'en',BD:'bn'};
   const langFor=cc=>COUNTRY_LANG[cc]||'en';
 
-  /* the first visit: a sheet over the home page, one question at a time. 1 language and country (shown in English to
+  /* after sign-up: a sheet over the page, one question at a time. 1 language and country (shown in English to
      everyone at first; choosing another language reloads the page in it and carries on at step 2), 2 who you are,
      3 your level (needed to go on: it decides today's problems), 4 what you prepare for or teach (optional).
      Where a step has been answered before (this device), it is filled in. */
