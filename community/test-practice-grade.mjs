@@ -4,6 +4,9 @@ import {DatabaseSync} from 'node:sqlite';
 import {createGradeRouter, ensureGradeSchema, UNREADABLE_REFUNDS, READ_TTL, bandOf, cleanPages, cleanRubric, scoreOf, gradePolicy, gradeProvider, readPolicy, markPolicy, addedTokens, editAllowed, anchorQuote, cleanAnnotations, criteriaOf, MAX_ANNOTATIONS, rubricMessages, GRADE_RESPONSE, MARK_RESPONSE} from './src/practice-grade.js';
 import {officialRubric} from './src/practice-schemes.js';
 import {createLearnRouter, GRADE_FREE, GRADE_PLAN} from './src/learn-services.js';
+import {usePriors} from './src/item-priors.js';
+/* the ratings here count on the step formula: no labelled priors */
+usePriors({v:'none',n:0,p:{}});
 import {PRACTICE_SCHEMA} from './src/practice-progress.js';
 
 class H extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}

@@ -4,6 +4,8 @@ import {DatabaseSync} from 'node:sqlite';
 import {createPracticeRouter, updateRating, ratingStep, stepRating, mergeState, START, dailyUpdate, dailyStart, dailyBounds, dailyK, LEVEL_STEPS, DAILY_RATED_PER_DAY} from './src/practice-progress.js';
 import {itemPriorReport} from './src/practice-progress.js';
 import {usePriors} from './src/item-priors.js';
+/* these tests count on the step formula: no labelled priors unless a test sets its own */
+const NO_PRIORS={v:'none',n:0,p:{}};usePriors(NO_PRIORS);
 
 class H extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
 const bad=code=>{throw new H(400,code);};
@@ -263,5 +265,5 @@ test('labelled priors are the server\'s: the page\'s step is ignored for a label
     assert.equal(rep.items,3);assert.equal(rep.bias,Math.round((40+40+10)/3*10)/10);assert.ok(rep.corr>0.99,'priors and calibrated ratings line up');
     assert.equal(rep.largest[0].id,'lab-1');assert.ok(rep.sources.some(x=>x.src==='step'&&x.items===1));
     assert.equal((await itemPriorReport(env,{minN:100})).items,0);
-  }finally{usePriors(null);}
+  }finally{usePriors(NO_PRIORS);}
 });
