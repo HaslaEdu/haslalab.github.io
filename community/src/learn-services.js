@@ -250,6 +250,7 @@ export function meetingLink(value) {
   const hit = MEETING_HOSTS.find(([re]) => re.test(u.hostname.toLowerCase()));
   return hit && u.href.length <= 500 ? {url: u.href, provider: hit[1]} : null;
 }
+import { tokensOf } from './lab-tokens.js';
 export function createLearnRouter({HttpError, needUser, limit, now, bad, clientIp}) {
   return async function learnRoute(p, m, body, me, req, env) {
     if (!p.startsWith('/api/learn/')) return undefined;
@@ -261,7 +262,8 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       const vmax = plan.plan === 'free' ? VARIANT_FREE : VARIANT_PLAN;
       return {...plan, tutorLeft: Math.max(0, plan.tutorLimit - await usedToday(env, me.id, 'tutor', utcDay(t))),
         variantLeft: Math.max(0, vmax - await usedToday(env, me.id, 'variant', utcDay(t))),
-        gradeLeft: Math.max(0, (plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN) - await usedToday(env, me.id, 'grade', utcDay(t))),
+        /* a written-answer grading costs a tenth of a token (practice-grade.js GRADE_COST): how many the balance pays for */
+        gradeLeft: Math.floor(await tokensOf(env, me.id) * 10 + 1e-9), tokens: await tokensOf(env, me.id),
         gradeBonus: await bonusLeft(env, me.id, 'grade')};
     }
     if (p === '/api/learn/tutor' && m === 'POST') {

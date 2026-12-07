@@ -11,6 +11,8 @@ const bad=code=>{throw new H(400,code);};
 const RUBRIC='{"items":[{"id":"a","desc":"Energy conservation $mgh=\\\\frac12 mv^2$","pts":3},{"id":"b","desc":"Sets up with $h=5$ m","pts":3},{"id":"c","desc":"Final $v\\\\approx 9.9$ m/s","pts":4}]}';
 function setup({ai=()=>RUBRIC,vision,schemes}={}){
   const db=new DatabaseSync(':memory:');
+  db.exec("CREATE TABLE users(id INTEGER PRIMARY KEY,nickname TEXT,exam_tokens REAL NOT NULL DEFAULT 1,exam_half INTEGER NOT NULL DEFAULT 0);CREATE TABLE lab_ledger(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,delta REAL,reason TEXT,session_id INTEGER,by_user INTEGER,note TEXT,created_at INTEGER)");
+  for(let i=1;i<=40;i++)db.prepare('INSERT INTO users(id,nickname) VALUES(?,?)').run(i,'u'+i);
   const D1={async batch(s){const out=[];for(const x of s)out.push(await x.all());return out;},prepare(sql){let args=[];return{bind(...a){args=a;return this;},async first(){return db.prepare(sql).get(...args)||null;},async all(){return{results:db.prepare(sql).all(...args)};},async run(){const r=db.prepare(sql).run(...args);return{meta:{last_row_id:Number(r.lastInsertRowid)}};}};}};
   let t=1_800_000_000;const aiCalls=[],visionCalls=[],counts=new Map();
   const AI={async run(model,input){aiCalls.push(input);return{response:ai(input)};}};
@@ -82,9 +84,11 @@ test('the day has a quota, a plan has more, and a failure gives the grading back
   mode='ok';
   for(let i=1;i<GRADE_FREE;i++)await route('/api/learn/grade','POST',body(),me);
   await fails(route('/api/learn/grade','POST',body(),me),'grade_limit');
-  db.prepare('INSERT INTO entitlements(user_id,kind,starts_at,ends_at,source,created_at) VALUES(?,?,?,?,?,?)').run(7,'plus',now()-10,null,'test',now());
-  assert.equal((await route('/api/learn/plan','GET',null,me)).gradeLeft,GRADE_PLAN-GRADE_FREE);
-  assert.equal((await route('/api/learn/grade','POST',body(),me)).left,GRADE_PLAN-GRADE_FREE-1);
+  /* a grading is a tenth of a token: a token bought (or earned) pays for ten more */
+  db.prepare('UPDATE users SET exam_tokens=exam_tokens+1 WHERE id=7').run();
+  assert.equal((await route('/api/learn/plan','GET',null,me)).gradeLeft,10);
+  assert.equal((await route('/api/learn/grade','POST',body(),me)).left,9);
+  assert.ok(db.prepare("SELECT COUNT(*) n FROM lab_ledger WHERE user_id=7 AND reason='grade'").get().n>=GRADE_FREE+1,'every grading is in the token ledger');
   const rows=db.prepare('SELECT * FROM practice_graded').all();
   assert.equal(rows.length,GRADE_FREE+1,'every grading is recorded, failures are not');
   assert.ok(rows.every(r=>r.level==='L1'&&r.band==='pass'));

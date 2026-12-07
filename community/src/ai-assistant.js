@@ -349,9 +349,11 @@ const MATHY = /[$\\=^∫√∑∂]|\d\s*(?:m|kg|s|N|J|K|V|A|Hz|cm|mm|km|g|mol|eV
 const GREET = /^(안녕\S*|ㅎㅇ|하이|hi|hello|hey|고마워\S*|고맙\S*|감사\S*|ㄱㅅ|ㄳ|땡큐|thanks?|thank you|ㅋ+|ㅎ+|ㅠ+|ㅜ+|ㅇㅋ|오케이|ok|okay|굿|좋아\S*|ㄱㄱ|ㅇㅇ)[\s!.~?ㅋㅎㅠㅜ]*$/i;
 const WEB_ASK = /(검색해|찾아봐|인터넷|뉴스|최신|이번\s*(?:대회|시험)|언제\s*(?:열|해|시작|발표|마감)|일정|접수|마감|합격자|결과\s*발표|개최|어디서\s*열|latest|news|schedule|deadline|when\s+is)/i;
 const POSTS_ASK = /(게시판|커뮤|글\b|post|community)/i;
+/* «누가 너를 개발함?», «하슬라에듀가 뭐야?»: answered from ABOUT_US in the chat route, not the web or the solver */
+export const ABOUT_ASK = /(?:누가|누구).{0,12}(?:만들|개발|운영|제작)|개발자|만든\s*(?:사람|이|곳|회사)|제작자|운영자|하슬라\s*(?:에듀|랩|논술)\s*(?:가|이|는|은|란)?\s*(?:뭐|무엇|어떤|누구|소개)|hasla\s*(?:edu|lab)\b.{0,20}(?:what|who)|(?:what|who)\b.{0,20}hasla\s*(?:edu|lab)|who\s+(?:made|built|created|develop(?:s|ed)?|runs|owns)\s+(?:you|this|hasla)/i;
 export function ruleIntent(history) {
   const q = history[history.length - 1].content.trim();
-  if (GREET.test(q)) return 'chat';
+  if (GREET.test(q) || (q.length <= 120 && ABOUT_ASK.test(q))) return 'chat';
   if (q.length <= 200 && SITE_ASK.test(q) && !SLOW_ASK.test(q) && !MATHY.test(q) && !WEB_ASK.test(q)) return 'site';
   if (q.length <= 200 && WEB_ASK.test(q) && !MATHY.test(q)) return 'web';
   if (q.length > 80 && MATHY.test(q)) return 'solve';
@@ -397,7 +399,41 @@ const TONE_REMINDER = {haneul: '\n\n[답변 말투: 하늘이 말투(다정한 �
 /* what the model cannot know from its training: today's date, and the site's own papers for a competition the message
    names (a model trained in 2024 said IPhO 2026 «has not been held» and that «it is still 2023») */
 export const koreaDay = (ms = Date.now()) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
-export function groundFacts(history, ms = Date.now()) {
+/* who made the site and the assistant: models answered «누가 너를 만들었어?» from memory (wrongly) */
+export const ABOUT_US = `About HaslaLab, HaslaEdu and you (facts; use them when asked who made you or the site, who runs it, or what
+HaslaLab or HaslaEdu is; never invent other people, companies or dates): HaslaLab (하슬라랩, https://haslalab.org/) is a study site
+for physics and science olympiads, AP Physics, JEE, university physics and school science: past papers with Korean
+translations and solutions, experiment simulators and exam mode, a practice path with ratings, classes and clubs for
+teachers, and a community. It began to recreate olympiad experiment equipment in the browser so students can assemble and
+measure it themselves. HaslaEdu (하슬라에듀, https://haslaedu.kr/) is the learning space that runs HaslaLab together with
+Hasla Nonsul (하슬라논술, university essay-exam practice) and the problem workshop, under one account; its motto is
+«HaslaEdu는 교육을 위해 일합니다». The team (https://haslalab.org/#/about): MinGyuSong develops HaslaLab and its physics
+models (APhO 2026 and ISPhO 2026 bronze, IESO 2025 silver, ESF 2025 bronze); 유준우 (Seoul National University) develops
+HaslaEdu and runs promotion. You (the AI) are HaslaLab's assistant, built by the HaslaLab team on open-weight models; say
+so plainly rather than naming another company as your maker. Share no e-mail addresses or private details.`;
+const ABOUT_RE = /하슬라|hasla|개발자|개발했|개발함|만들었|만든\s*사람|만든\s*이|누가\s*(?:너|널|이\s*사이트|운영)|운영자|운영하|제작자|developer|who\s+(?:made|built|created|runs|develop)|founder|team|팀/i;
+/* what the member said they study for (learner_profile.purposes): the closing line follows it, not always olympiads */
+const GOAL_WORDS = {olympiad: 'olympiads', contest: 'competitions', ap: 'AP Physics', jee: 'JEE', univ: 'university physics', school: 'school science classes'};
+export function purposeLine(purposes) {
+  const list = Array.isArray(purposes) ? purposes : [];
+  const goals = list.map(k => GOAL_WORDS[k]).filter(Boolean), teacher = list.includes('teacher') || list.includes('prof');
+  const who = teacher ? 'The member is a teacher' : 'The member is a learner';
+  const aim = goals.length ? `${who} working on ${goals.join(', ')}.` : `${who}; their goal is not known.`;
+  return `${aim} If you end with an encouraging line, fit it to the question and to this; mention olympiads only when the member or their goals do. An answer about the site or the team needs no study pep talk; a short friendly close is enough.${teacher ? ' Speak to them as someone who teaches, not as a student preparing for an exam.' : ''}`;
+}
+const PURPOSE_KEYS = new Set(['student', 'teacher', 'prof', ...Object.keys(GOAL_WORDS)]);
+const cleanKeys = v => (Array.isArray(v) ? [...new Set(v.filter(k => typeof k === 'string' && PURPOSE_KEYS.has(k)))].slice(0, 8) : null);
+export async function memberPurposes(env, me, given) {
+  if (me && env.DB) {
+    try {
+      const row = await env.DB.prepare('SELECT purposes FROM learner_profile WHERE user_id=?').bind(me.id).first();
+      const saved = row?.purposes ? cleanKeys(JSON.parse(row.purposes)) : null;
+      if (saved?.length) return saved;
+    } catch { /* no profile table yet, or unreadable: fall back to what the page sent */ }
+  }
+  return cleanKeys(given);
+}
+export function groundFacts(history, ms = Date.now(), purposes = null) {
   const q = String([...history].reverse().find(m => m.role === 'user')?.content || '');
   const lines = [`Today is ${koreaDay(ms)} (Korea time). Your own knowledge may be out of date: never say a year is earlier than this or that a competition up to this year has not happened; for when, where or whether a competition was held, rely on the site facts below or the tools, never on memory.`];
   const comp = compIn(q), year = +(q.match(/\b(?:19|20)\d{2}\b/) || [0])[0] || null;
@@ -406,12 +442,14 @@ export function groundFacts(history, ms = Date.now()) {
     if (hits.length) lines.push('HaslaLab has these papers (facts from the site catalogue): ' + hits.map(h => `${h.competition} ${h.year} ${h.task} «${h.title}» ${h.page}`).join('; ') + '.');
     else if (year) lines.push(`HaslaLab's catalogue has no ${comp.toUpperCase()} ${year} paper yet; say so rather than guessing.`);
   }
+  if (ABOUT_RE.test(q)) lines.push(ABOUT_US);
+  lines.push(purposeLine(purposes));
   return lines.join('\n');
 }
-export function styled(system, history, style, lang = 'ko', name = '') {
+export function styled(system, history, style, lang = 'ko', name = '', purposes = null) {
   style = styleOf(style);
   const en = lang === 'en';
-  const msgs = [{role: 'system', content: `${system}\n${groundFacts(history)}\n${toneOf(style, lang, name)}\n${en ? 'Reply in English.' : 'Reply in Korean.'}`},
+  const msgs = [{role: 'system', content: `${system}\n${groundFacts(history, Date.now(), purposes)}\n${toneOf(style, lang, name)}\n${en ? 'Reply in English.' : 'Reply in Korean.'}`},
     ...(en ? [] : TONE_EXAMPLES[style] || []), ...history.map(m => ({...m}))];
   const reminder = en ? '\n\n[Reply in English.]' : TONE_REMINDER[style];
   if (reminder) msgs[msgs.length - 1].content += reminder;
@@ -424,9 +462,9 @@ competition and year, e.g. https://haslalab.org/#/ipho/2025; list at https://has
 (https://haslalab.org/#/learn), experiment simulators and exam mode (https://haslalab.org/#/lab), monthly problems
 (https://haslalab.org/#/monthly), the problem bank search (https://haslalab.org/problem-search.html), the community
 (https://haslalab.org/#/community) and the member page (https://haslalab.org/#/me).`;
-const CHAT_SYSTEM = `You are HaslaLab's AI assistant, a friendly study companion for Korean students preparing
-for science and mathematics olympiads. Chat briefly (one to four sentences) about studying, olympiads, motivation and
-HaslaLab; stay on these topics and do not start other ones. Answer in the member's language (the language of their last message). ${MATH_RULE}`;
+const CHAT_SYSTEM = `You are HaslaLab's AI assistant, a friendly study companion for students and teachers of science
+and mathematics (olympiads, AP, JEE, university and school courses). Chat briefly (one to four sentences) about studying,
+motivation, HaslaLab, HaslaEdu and the team behind them; stay on these topics and do not start other ones. Answer in the member's language (the language of their last message). ${MATH_RULE}`;
 const EXPLAIN_SYSTEM = `You are HaslaLab's AI assistant, an olympiad tutor. Explain the concept, law, method or
 study question clearly and correctly for a strong high-school student: the idea first, then the key equations, an
 example or a typical olympiad use, and common mistakes. Be concise; use headings or lists only when they help. Answer in
@@ -532,13 +570,13 @@ export function keywordOf(text) {
 
 /* site: the Worker looks the problems and posts up itself and the chat model answers from them in one call;
    null when it is not sure (the orchestrator with tools takes over) */
-export async function siteAnswer(env, history, {style = 'haneul', lang = 'ko', onDelta, name = ''} = {}) {
+export async function siteAnswer(env, history, {style = 'haneul', lang = 'ko', onDelta, name = '', purposes = null} = {}) {
   const q = history[history.length - 1].content, year = (q.match(/(?:19|20)\d{2}/) || [])[0];
   const comp = compIn(q);
   const problems = comp || year ? findOlympiadProblems({query: q, comp, year: year ? +year : null}).slice(0, 6) : findOlympiadProblems({query: q}).slice(0, 4);
   const posts = POSTS_ASK.test(q) && keywordOf(q) && env.DB ? (await searchCommunity(env, {query: keywordOf(q)}).catch(() => ({posts: []}))).posts : [];
   const data = `Question: ${q}\n\nHaslaLab data:\n${JSON.stringify({problems, posts}).slice(0, TOOL_CHARS)}`;
-  const msgs = styled(SITE_SYSTEM, [...history.slice(0, -1).slice(-4), {role: 'user', content: data}], style, lang, name);
+  const msgs = styled(SITE_SYSTEM, [...history.slice(0, -1).slice(-4), {role: 'user', content: data}], style, lang, name, purposes);
   // held back until it is known to be sure: a NONE must not reach the member
   const text = await generate(env, 'CHAT', msgs, 700, null);
   const links = [...problems.map(p => p.page), ...posts.map(p => p.link), ...(ABOUT.match(/https:\/\/[^\s),;]+/g) || [])];
@@ -551,17 +589,17 @@ export async function siteAnswer(env, history, {style = 'haneul', lang = 'ko', o
 /* kept under its old name for the self-test */
 export const fastAnswer = siteAnswer;
 
-async function webAnswer(env, history, {style, lang, onDelta, name = ''}) {
+async function webAnswer(env, history, {style, lang, onDelta, name = '', purposes = null}) {
   const q = history[history.length - 1].content;
   const found = await webSearch(env, {query: q});
   if (!found.results?.length) return null;
   const data = `Question: ${q}\n\nWeb search results:\n${JSON.stringify(found.results).slice(0, TOOL_CHARS)}`;
-  const text = await generate(env, 'CHAT', styled(WEB_SYSTEM, [...history.slice(0, -1).slice(-4), {role: 'user', content: data}], style, lang, name), 1200, onDelta);
+  const text = await generate(env, 'CHAT', styled(WEB_SYSTEM, [...history.slice(0, -1).slice(-4), {role: 'user', content: data}], style, lang, name, purposes), 1200, onDelta);
   return {answer: text, tools: ['web_search'], sources: found.results.map(r => ({title: r.title, url: r.url})).slice(0, 5)};
 }
 
-async function bigAnswer(env, history, {style = 'haneul', lang = 'ko', onDelta, name = ''} = {}) {
-  const messages = styled(SYSTEM, fitHistory(history), style, lang, name), sources = [], used = [];
+async function bigAnswer(env, history, {style = 'haneul', lang = 'ko', onDelta, name = '', purposes = null} = {}) {
+  const messages = styled(SYSTEM, fitHistory(history), style, lang, name, purposes), sources = [], used = [];
   let text = '';
   for (let step = 0; step < MAX_STEPS; step++) {
     const done = step === MAX_STEPS - 1;
@@ -600,7 +638,7 @@ function metered(env, meter) {
 /* route: an intent to use without classifying, or 'tools' for the orchestrator; memory: false skips the approved
    answers (the self-test must really answer); onDelta(text) receives the answer as it is written; onMeta({intent})
    is told the intent as soon as it is known */
-export async function answer(env0, history, {lang = 'ko', style = 'haneul', name = '', route = null, memory = true, onDelta = null, onMeta = null} = {}) {
+export async function answer(env0, history, {lang = 'ko', style = 'haneul', name = '', purposes = null, route = null, memory = true, onDelta = null, onMeta = null} = {}) {
   // the adapters the automatic training promoted (ai-train.js); a Worker variable of the same name still wins
   const promoted = env0.DB ? await aiSettings(env0.DB) : {};
   const t0 = Date.now(), usage = {in: 0, out: 0, calls: 0}, env = metered({...promoted, ...env0}, usage);
@@ -621,13 +659,13 @@ export async function answer(env0, history, {lang = 'ko', style = 'haneul', name
      which find the paper on the site and its links */
   const bare = intent === 'solve' && compIn(q) && q.replace(/\s+/g, '').length < 60;
   if (onMeta) onMeta({intent});
-  const opts = {style, lang, onDelta, name};
+  const opts = {style, lang, onDelta, name, purposes};
   let r = null, via = bare ? 'tools' : intent;
   switch (bare ? 'tools' : intent) {
     case 'off': r = {answer: say(canned(OFF))}; break;
-    case 'chat': r = {answer: await generate(env, 'CHAT', styled(CHAT_SYSTEM, fitHistory(history).slice(-8), style, lang, name), 400, onDelta)}; break;
-    case 'explain': r = {answer: await generate(env, 'CHAT', styled(EXPLAIN_SYSTEM, fitHistory(history), style, lang, name), 1800, onDelta)}; break;
-    case 'solve': r = {answer: await generate(env, 'SOLVER', styled(SOLVER_SYSTEM, fitHistory(history).slice(-6), style, lang, name), 8192, onDelta, {reasoning: true}), tools: ['solve_problem']}; break;
+    case 'chat': r = {answer: await generate(env, 'CHAT', styled(CHAT_SYSTEM, fitHistory(history).slice(-8), style, lang, name, purposes), 400, onDelta)}; break;
+    case 'explain': r = {answer: await generate(env, 'CHAT', styled(EXPLAIN_SYSTEM, fitHistory(history), style, lang, name, purposes), 1800, onDelta)}; break;
+    case 'solve': r = {answer: await generate(env, 'SOLVER', styled(SOLVER_SYSTEM, fitHistory(history).slice(-6), style, lang, name, purposes), 8192, onDelta, {reasoning: true}), tools: ['solve_problem']}; break;
     case 'web': r = await webAnswer(env, history, opts).catch(() => null); if (!r) via = 'web→tools'; break;
     case 'site':
       if (forced !== 'site' && !await fastAllowed(env, env.DB)) { via = 'tools'; break; }
@@ -689,7 +727,9 @@ export function createAiAssistantRouter({HttpError, currentUser, needUser, limit
       try { await limit(env, `ai:g:${clientIp(req)}`, guestMax, 86400); }
       catch (e) { throw e?.status === 429 ? new HttpError(429, 'guest_limit') : e; }
     }
-    const opts = {lang: body?.lang === 'en' ? 'en' : 'ko', style: body?.style, name: typeof body?.name === 'string' ? body.name.slice(0, 40) : ''};
+    /* the member's own goals (learner_profile.purposes) shape the closing line; a visitor's come from the page, checked */
+    const purposes = await memberPurposes(env, me, body?.purposes);
+    const opts = {lang: body?.lang === 'en' ? 'en' : 'ko', style: body?.style, name: typeof body?.name === 'string' ? body.name.slice(0, 40) : '', purposes};
     /* after the answer: usage for the review page and, when the member allowed it, the exchange for training */
     const finish = async r => {
       if (!env.DB) return null;

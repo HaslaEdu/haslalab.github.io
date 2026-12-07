@@ -336,7 +336,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     const draw = () => { timer = 0; live.innerHTML = rich(text.replace(/^\s+/, '')); log.scrollTop = log.scrollHeight; };
     try {
       const r = await fetch(api() + '/api/ai/chat', {method: 'POST', headers: {'Content-Type': 'application/json', ...(token() ? {Authorization: 'Bearer ' + token()} : {})},
-        body: JSON.stringify({lang: ko() ? 'ko' : 'en', style, name: aiName(), stream: true, messages: history.map(m => ({role: m.role, content: m.content}))})});
+        body: JSON.stringify({lang: ko() ? 'ko' : 'en', style, name: aiName(), purposes: (() => { try { const v = JSON.parse(localStorage.getItem('hlPurposes') || 'null'); return Array.isArray(v) ? v.slice(0, 8) : undefined; } catch { return undefined; } })(), stream: true, messages: history.map(m => ({role: m.role, content: m.content}))})});
       if (!r.ok) { const data = await r.json().catch(() => ({})); throw Object.assign(new Error(data.error || '_'), {code: data.error}); }
       if (/event-stream/.test(r.headers.get('Content-Type') || '') && r.body) {
         await readEvents(r, (ev, data) => {

@@ -25,6 +25,7 @@ import { visionJSON, visionCapabilities, TRANSCRIPT_POLICY } from './vision-prov
 import { rulesFor } from './grading-rules.js';
 import { planOf, takeOne, giveBack, takeQuota, giveQuotaBack, utcDay, parseJson, LANGS, GRADE_FREE, GRADE_PLAN, ensureLearnSchema } from './learn-services.js';
 import { settleReferral } from './growth.js';
+import { spendTenths, giveTenths, tokensOf } from './lab-tokens.js';
 import { ensurePracticeSchema, rateGraded, replayGraded, UNIT_RE } from './practice-progress.js';
 import { leagueFromGrading } from './league.js';
 import { officialRubric, PRACTICE_SCHEMES } from './practice-schemes.js';
@@ -381,6 +382,8 @@ export function addedTokens(read, edited) {
 }
 export const editAllowed = (read, edited) => addedTokens(read, edited) <= Math.max(25, Math.ceil(tokens(read).length * 0.35));
 
+/* one written-answer grading: a tenth of a token */
+export const GRADE_COST = 1;
 export function createGradeRouter({HttpError, needUser, limit, now, bad, clientIp, isStaff = u => u?.role === 'admin', vision = readPages, schemes = PRACTICE_SCHEMES}) {
   /* step 'read' for one learner: one of today's markings is taken (given back on a failure on our side, and on an
      unreadable page only UNREADABLE_REFUNDS times a day); the transcript is kept an hour for step 'grade' */
@@ -389,16 +392,14 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
     if (!provider) throw new HttpError(503, 'ai_unavailable');
     await limit(env, 'grade-flood:' + userId, 6, 60);
     const h = await rubricKey(item);
-    const plan = await planOf(env, userId, t), day = utcDay(t), max = plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN;
-    /* the day's gradings first, then any invite bonus (growth.js) */
-    const took = await takeQuota(env, userId, 'grade', day, max);
-    if (took == null) throw new HttpError(429, 'grade_limit');
-    const used = took.used;
+    const day = utcDay(t);
+    /* a grading costs GRADE_COST tenths of a token (the exam tokens), given back on a failure on our side */
+    if (!await spendTenths(env, userId, GRADE_COST, 'grade', item.id, t)) throw new HttpError(402, 'grade_limit');
     const fail = async (status, code) => {
-      if (code !== 'unreadable' || await takeOne(env, userId, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null) await giveQuotaBack(env, userId, 'grade', day, took);
+      if (code !== 'unreadable' || await takeOne(env, userId, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null) await giveTenths(env, userId, GRADE_COST, 'grade_refund', item.id, t);
       throw new HttpError(status, code);
     };
-    const left = Math.max(0, max - used);
+    const tokens = await tokensOf(env, userId), left = Math.floor(tokens * 10 / GRADE_COST + 1e-9);
     let raw;
     try { raw = (await vision(env, {mode: 'read', provider, item, pages, lang}))?.raw; }
     catch (e) { await fail(503, e?.code === 'provider_unavailable' ? 'ai_unavailable' : 'grade_failed'); }
@@ -411,7 +412,7 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
     /* reads older than a day are of no use: keep the table small */
     await DB.prepare('DELETE FROM practice_reads WHERE user_id=? AND created_at<?').bind(userId, t - 86400).run();
     return {step: 'read', read_id: ins.meta.last_row_id, transcript, confidence, low_confidence: confidence != null && confidence < LOW_CONFIDENCE,
-      expires_at: t + READ_TTL, left};
+      expires_at: t + READ_TTL, left, tokens};
   }
   return async function gradeRoute(p, m, body, me, req, env) {
     if (p !== '/api/learn/grade' && !p.startsWith('/api/learn/grade/') && p !== '/api/learn/graded' && p !== '/api/learn/report' && !p.startsWith('/api/learn/reports')) return undefined;
@@ -442,7 +443,7 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
       if (!provider) throw new HttpError(503, 'ai_unavailable');
       await limit(env, 'grade-flood:' + me.id, 6, 60);
       const h = await rubricKey(item);
-      const plan = await planOf(env, me.id, t), day = utcDay(t), max = plan.plan === 'free' ? GRADE_FREE : GRADE_PLAN;
+      const day = utcDay(t);
       /* step 'grade' was paid for by its read: the read must be this learner's, for this problem, unused and under an hour old */
       let read = null, used, took = null;
       if (step === 'grade') {
@@ -451,21 +452,18 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
         if (read.created_at < t - READ_TTL) throw new HttpError(410, 'read_expired');
         if (read.graded_at) throw new HttpError(409, 'read_used');
         if (!editAllowed(read.transcript, edited)) throw new HttpError(422, 'transcript_changed');
-        const u = await DB.prepare("SELECT n FROM ai_usage_daily WHERE user_id=? AND kind='grade' AND day=?").bind(me.id, day).first().catch(() => null);
-        used = u?.n ?? 0;
       } else {
-        took = await takeQuota(env, me.id, 'grade', day, max);
-        if (took == null) throw new HttpError(429, 'grade_limit');
-        used = took.used;
+        if (!await spendTenths(env, me.id, GRADE_COST, 'grade', item.id, t)) throw new HttpError(402, 'grade_limit');
+        took = true;
       }
       /* a failure on our side is always given back; an unreadable page (the learner's side, after a paid model call) only
          UNREADABLE_REFUNDS times a day, so blank pages cannot buy unlimited free model calls. Step 'grade' took nothing:
          its read stays good for another try within the hour */
       const fail = async (status, code) => {
-        if (step !== 'grade' && (code !== 'unreadable' || await takeOne(env, me.id, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null)) await giveQuotaBack(env, me.id, 'grade', day, took);
+        if (step !== 'grade' && (code !== 'unreadable' || await takeOne(env, me.id, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null)) await giveTenths(env, me.id, GRADE_COST, 'grade_refund', item.id, t);
         throw new HttpError(status, code);
       };
-      const left = Math.max(0, max - used);
+      const tokens = await tokensOf(env, me.id), left = Math.floor(tokens * 10 / GRADE_COST + 1e-9);
       /* the rubric: the paper's official scheme when there is one; else kept per problem content, written once by the solver model */
       let rubric = officialRubric(item, schemes), rubricSource = rubric ? 'official' : 'cached';
       const row = rubric ? null : await DB.prepare('SELECT rubric FROM practice_rubrics WHERE h=?').bind(h).first();

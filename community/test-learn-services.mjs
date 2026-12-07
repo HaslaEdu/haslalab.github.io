@@ -7,6 +7,8 @@ class H extends Error{constructor(status,code){super(code);this.status=status;th
 const bad=code=>{throw new H(400,code);};
 function setup({ai,limit=async()=>{}}={}){
   const db=new DatabaseSync(':memory:');
+  db.exec("CREATE TABLE users(id INTEGER PRIMARY KEY,nickname TEXT,exam_tokens REAL NOT NULL DEFAULT 3,exam_half INTEGER NOT NULL DEFAULT 0);CREATE TABLE lab_ledger(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,delta REAL,reason TEXT,session_id INTEGER,by_user INTEGER,note TEXT,created_at INTEGER)");
+  for(let i=1;i<=40;i++)db.prepare('INSERT INTO users(id,nickname) VALUES(?,?)').run(i,'u'+i);
   const D1={async batch(s){const out=[];for(const x of s)out.push(await x.all());return out;},prepare(sql){let args=[];return{bind(...a){args=a;return this;},async first(){return db.prepare(sql).get(...args)||null;},async all(){return{results:db.prepare(sql).all(...args)};},async run(){const r=db.prepare(sql).run(...args);return{meta:{last_row_id:Number(r.lastInsertRowid)}};}};}};
   let t=1_800_000_000;const calls=[];
   const AI={async run(model,input){calls.push(input);return{response:ai?ai(input):'ok'};}};
@@ -75,7 +77,7 @@ test('translations keep the math, are cached for everyone and fall back to the o
 
 test('a teacher makes a free class, students join with its code, and the teacher sees assignments done',async()=>{
   const {route,db,now}=setup();
-  db.exec("CREATE TABLE users(id INTEGER PRIMARY KEY,nickname TEXT)");db.exec("INSERT INTO users VALUES(7,'teacher'),(8,'ana'),(9,'bo')");
+  db.exec("UPDATE users SET nickname='teacher' WHERE id=7;UPDATE users SET nickname='ana' WHERE id=8;UPDATE users SET nickname='bo' WHERE id=9");
   const {PRACTICE_SCHEMA}=await import('./src/practice-progress.js');for(const s of PRACTICE_SCHEMA)db.exec(s);
   const t={id:7},a={id:8},b={id:9};
   await fails(route('/api/learn/classes','POST',{name:''},t),'bad_name');
@@ -151,7 +153,7 @@ test('multiple-choice variants need a valid correct index and keep the reasons f
 
 test('meetings: the teacher schedules Zoom/Meet links (weekly too), members see today\'s, a lesson slot is booked up to its seats',async()=>{
   const {route,now,db}=setup();const t={id:1},a={id:2},b={id:3},x={id:4};
-  db.exec("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,nickname TEXT);INSERT INTO users VALUES(1,'선생'),(2,'가'),(3,'나'),(4,'다')");
+  db.exec("UPDATE users SET nickname='선생' WHERE id=1");
   const c=await route('/api/learn/classes','POST',{name:'물리 동아리'},t);
   const code=(await route('/api/learn/classes','GET',null,t)).teaching[0].code;
   for(const u of [a,b])await route('/api/learn/classes/join','POST',{code},u);
