@@ -12,7 +12,7 @@
   'use strict';
   const ROLES=[
     {k:'student',ko:'학생',en:'Student',subKo:'공부하고 대회를 준비해요',subEn:'Studying and preparing for exams',links:[
-      ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/olympiad/schedule','대회 일정','Calendar']]},
+      ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/practice?mode=tracks','내 교육과정 문제','My curriculum’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/olympiad/schedule','대회 일정','Calendar']]},
     {k:'teacher',ko:'교사·교수',en:'Teacher or professor',subKo:'가르치고 문제를 내요',subEn:'Teaching and setting problems',links:[
       ['teach.html','시험지·변형 문제','Tests and variants'],['#/learn/practice?mode=class','학급과 과제','Classes and assignments'],['#/workshop/make','문제 만들기','Make problems'],
       ['#/workshop/share','작품 공유','Shared work'],['#/teachers','교육자 인증','Educator verification']]},
@@ -33,7 +33,7 @@
     {k:'univ',ko:'대학 물리',en:'University physics',subKo:'일반물리·대학생 대회',subEn:'Intro university physics and student contests',links:[
       ['#/learn/practice?track=univ','대학 일반물리 연습','Intro university practice'],['#/plancks','PLANCKS 기출','PLANCKS papers'],['#/ortvay','Ortvay 기출','Ortvay papers'],['#/physcup','Physics Cup','Physics Cup']]},
     {k:'school',ko:'고등학교 물리',en:'High-school physics',subKo:'나라별 교육과정에 맞춰',subEn:'Following your country’s curriculum',links:[
-      ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/learn/lab','시뮬레이션','Simulations']]},
+      ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/practice?mode=tracks','내 교육과정 문제','My curriculum’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/learn/lab','시뮬레이션','Simulations']]},
   ];
   /* the subjects HaslaLab covers (index.html SUBJ, the olympiad section): any of them. The olympiad pages open on the
      first one, and home shows a card per subject. */
@@ -52,8 +52,11 @@
   /* what a country is offered: its own school exam first (Korea its curriculum, India JEE, elsewhere AP), then the
      ones that are the same everywhere (university physics, contests such as F=ma, BPhO and Physics Bowl, olympiad) */
   const countryNow=()=>{try{const c=localStorage.getItem('hlCountry')||'';return /^[A-Z]{2}$/.test(c)?c:'';}catch(e){return '';}};
+  /* the national curricula (learn-path.js CURRICULA): read from the page, or required in Node */
+  const LP=()=>{if(typeof window!=='undefined'&&window.HL_LEARN_PATH)return window.HL_LEARN_PATH;try{return typeof require==='function'?require('./learn-path.js'):null;}catch(e){return null;}};
+  const curriculumOf=cc=>LP()?.curriculumOf?.(cc)||null;
   const tracksFor=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
-    return [cc==='KR'?'school':cc==='IN'?'jee':'ap','univ','contest','olympiad'];};
+    return [cc==='KR'||curriculumOf(cc)?'school':cc==='IN'?'jee':'ap','univ','contest','olympiad'];};
   const TRACK_LEVEL={univ:'L4',ap:'L1',jee:'L2',contest:'L1',olympiad:'L3',school:'L1'};
   const P=[...ROLES,...GOALS,...SUBJECTS],ROLE_SET=new Set(ROLES.map(r=>r.k)),GOAL_SET=new Set(GOALS.map(g=>g.k)),SUBJ_SET=new Set(SUBJECTS.map(x=>x.k));
   /* one role and any goals (what a student prepares for, or what a teacher teaches). An older list with goals and no
@@ -84,7 +87,11 @@
     jee:{ko:'JEE',en:'JEE',subKo:'JEE Main · Advanced',subEn:'JEE Main and Advanced'},
     contest:{ko:'경시대회',en:'Contests',subKo:'F=ma · AMC · USNCO · BPhO 1단계 등',subEn:'F=ma, AMC, USNCO, BPhO Round 1 and more'},
     olympiad:{ko:'올림피아드',en:'Olympiad',subKo:'국가 선발전과 국제대회(IPhO · IMO · IChO …)',subEn:'National selection and international rounds (IPhO, IMO, IChO …)'}};
-  const TRACK_GOALS=(country,lang)=>tracksFor(country,lang).map(k=>({k,...TRACK_LABEL[k]}));
+  /* the school goal in the reader's own country's words: Korea's curriculum, or the syllabus learn-path.js lists */
+  const schoolLabel=country=>{const C=country!=='KR'&&curriculumOf(country);
+    return C?{ko:C.name.ko,en:C.name.en,subKo:C.sub.ko,subEn:C.sub.en}:TRACK_LABEL.school;};
+  const TRACK_GOALS=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
+    return tracksFor(cc,lang).map(k=>({k,...(k==='school'?schoolLabel(cc):TRACK_LABEL[k])}));};
   const trackOf=list=>TRACKS.find(k=>list.includes(k))||'';
   function chipsHtml(lang,chosen){
     const v=clean(chosen),role=v[0]||'',track=trackOf(v),subs=new Set(v.filter(k=>SUBJ_SET.has(k)));
@@ -234,7 +241,7 @@
       try{if(onSave)await onSave(list);out.classList.add('set-ok');out.textContent=tx(lang,'저장했습니다.','Saved.');}catch(er){out.textContent=String(er&&er.message||er);}};
   }
 
-  const api={PURPOSES:P,ROLES,GOALS,SUBJECTS,TRACKS,tracksFor,TRACK_LEVEL,subjectsOf,countryKept,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
+  const api={PURPOSES:P,ROLES,GOALS,SUBJECTS,TRACKS,tracksFor,TRACK_GOALS,TRACK_LEVEL,subjectsOf,countryKept,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
   if(typeof window!=='undefined')window.HL_PURPOSE=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

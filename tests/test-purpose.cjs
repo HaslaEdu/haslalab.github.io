@@ -27,7 +27,11 @@ test('home shows the goals of a student, or the role\'s own card, and nothing be
   assert.deepEqual(P.tracksFor('IN','en'),['jee','univ','contest','olympiad']);
   assert.deepEqual(P.tracksFor('KR','en'),['school','univ','contest','olympiad']);
   assert.deepEqual(P.tracksFor('US','en'),['ap','univ','contest','olympiad']);
-  assert.deepEqual(P.tracksFor('DE','en'),['ap','univ','contest','olympiad']);
+  assert.deepEqual(P.tracksFor('SA','en'),['ap','univ','contest','olympiad'],'no syllabus listed: AP');
+  /* a country with its own syllabus: that, named in its own words */
+  assert.deepEqual(P.tracksFor('JP','en'),['school','univ','contest','olympiad']);
+  assert.equal(P.TRACK_GOALS('GB','en')[0].en,'A-level Physics (UK)');
+  assert.equal(P.TRACK_GOALS('KR','ko')[0].ko,'고등학교 물리 (한국 교육과정)');
 });
 
 test('subjects are kept with the goals, in a fixed order, and the goal sets the practice level',()=>{

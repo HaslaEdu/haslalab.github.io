@@ -1070,6 +1070,18 @@
     if(!state.trackData[key]){const r=await fetch('practice/track/'+encodeURIComponent(key)+'.json');if(!r.ok)throw new Error('track');state.trackData[key]=(await r.json()).items.map(i=>({...i,kind:'track',track:key,u:i.unit,s:i.step}));}
     return state.trackData[key];
   }
+  /* the learner's own country's syllabus (learn-path.js CURRICULA): the school-level problems (AP 1, 2, C) whose unit
+     the syllabus covers, in its sections. A virtual track 'cur'; the problems keep their own ids, so progress is shared. */
+  async function curTrack(){
+    const C=P.curriculumOf?.(countryOf());if(!C||C.code==='KR')return null;
+    if(state.cur?.code===C.code)return state.cur.t;
+    const base=(await Promise.all(P.CUR_SOURCES.map(k=>trackItems(k).catch(()=>[])))).flat(),sec=new Map();
+    for(const x of C.sections)for(const u of x.units)sec.set(u,x.key);
+    const items=base.filter(i=>sec.has(i.u)).map(i=>({...i,syl:sec.get(i.u)}));
+    const syl=C.sections.map(x=>({key:x.key,name:x.name,ids:items.filter(i=>i.syl===x.key).map(i=>i.id)})).filter(x=>x.ids.length).map(x=>({...x,n:x.ids.length}));
+    const t={key:'cur',cur:true,name:C.name,blurb:{ko:`${C.sub.ko}. 이 교육과정 범위의 단원만 모은 하슬라랩 연습 문제입니다(실제 기출은 아닙니다).`,en:`${C.sub.en}. HaslaLab practice problems from the units this syllabus covers (not past papers).`},syl,n:items.length,ids:items.map(i=>i.id)};
+    state.trackData||={};state.trackData.cur=items;state.cur={code:C.code,t};return t;
+  }
   async function allTrackItems(){return (await Promise.all((await loadTracks()).map(t=>trackItems(t.key)))).flat();}
   const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:tx(o.en||'')):'';
   const sylName=(t,key)=>nameOf(t.syl.find(u=>u.key===key)?.name)||key;
@@ -1077,16 +1089,19 @@
     state.mode='tracks';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let tracks;try{tracks=await loadTracks();}catch(e){failed(tracksHome);return;}
-    const done=prefix=>Object.keys(saved.solved).filter(id=>id.startsWith(prefix)).length;
+    const done=prefix=>Object.keys(saved.solved).filter(id=>id.startsWith(prefix)).length,doneIds=ids=>ids.filter(id=>saved.solved[id]).length;
+    const cur=await curTrack().catch(()=>null);
     /* the learner's own exams first (their region's school exam and olympiad), the rest folded away */
     const R=P.REGIONS[countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region]||(state.lang==='ko'?P.REGIONS.kr:P.REGIONS.global),mine=new Set([...R.exam,...R.olympiad]);
     const card=t=>`<section class="area"><h2>${esc(nameOf(t.name))}</h2><p class="src">${esc(nameOf(t.blurb))}</p>
-      ${t.syl.map(u=>{const d=done(t.key+'-'+u.key+'-');return `<button type="button" class="unit" data-track="${t.key}" data-syl="${u.key}"><span class="name">${esc(nameOf(u.name))}<small>${u.n} ${tr('problems')} · ${d} ${tr('progress')}</small></span><span class="bar"><i style="width:${Math.round(100*d/Math.max(1,u.n))}%"></i></span></button>`;}).join('')}
-      <button type="button" class="unit mixed" data-track="${t.key}" data-syl=""><span class="name"><b>${tr('mixed')}</b><small>${t.n} ${tr('problems')} · ${done(t.key+'-')} ${tr('progress')}</small></span><span>→</span></button></section>`;
+      ${t.syl.map(u=>{const d=t.cur?doneIds(u.ids):done(t.key+'-'+u.key+'-');return `<button type="button" class="unit" data-track="${t.key}" data-syl="${u.key}"><span class="name">${esc(nameOf(u.name))}<small>${u.n} ${tr('problems')} · ${d} ${tr('progress')}</small></span><span class="bar"><i style="width:${Math.round(100*d/Math.max(1,u.n))}%"></i></span></button>`;}).join('')}
+      <button type="button" class="unit mixed" data-track="${t.key}" data-syl=""><span class="name"><b>${tr('mixed')}</b><small>${t.n} ${tr('problems')} · ${t.cur?doneIds(t.ids):done(t.key+'-')} ${tr('progress')}</small></span><span>→</span></button></section>`;
     const region=countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region||(state.lang==='ko'?'kr':'global');
     tracks=tracks.filter(t=>P.trackAllowed(t.key,region));   /* JEE only for India */
-    const first=tracks.filter(t=>mine.has(t.key)),rest=tracks.filter(t=>!mine.has(t.key));
-    $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(pickName(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
+    /* a country with its own syllabus: that first, AP with the other exams */
+    if(cur)for(const k of R.exam)mine.delete(k);
+    const first=[...(cur?[cur]:[]),...tracks.filter(t=>mine.has(t.key))],rest=tracks.filter(t=>!mine.has(t.key));
+    $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(cur?nameOf(cur.name):pickName(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
       ${rest.length?`<details class="alt otherexams"${first.length?'':' open'}><summary>${tr('otherExams')}</summary><div class="areas">${rest.map(card).join('')}</div></details>`:''}`;
     $('app').querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>trackStart(b.dataset.track,b.dataset.syl));
     reportHeight();
@@ -1094,7 +1109,7 @@
   async function trackStart(key,syl,opts){
     state.mode='tracks';paintTabs();
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
-    let t,items;try{t=(await loadTracks()).find(x=>x.key===key);if(!t){tracksHome();return;}items=(await trackItems(key)).filter(i=>!syl||i.syl===syl);}catch(e){failed(()=>trackStart(key,syl));return;}
+    let t,items;try{t=key==='cur'?await curTrack():(await loadTracks()).find(x=>x.key===key);if(!t){tracksHome();return;}items=(await trackItems(key)).filter(i=>!syl||i.syl===syl);}catch(e){failed(()=>trackStart(key,syl));return;}
     if(!items.length){tracksHome();return;}
     const steps=[...new Set(items.map(i=>i.s))].sort((a,b)=>a-b),lk='track:'+key+'/'+(syl||'*');
     const own=ratingStep(saved.skills[items[0].u]?.rating??START),level=saved.level[lk]&&steps.includes(saved.level[lk])?saved.level[lk]:steps.reduce((b,x)=>Math.abs(x-own)<Math.abs(b-own)?x:b,steps[0]);

@@ -63,6 +63,12 @@ test('each region starts on its own exams: Korea its own curriculum, India JEE, 
   assert.deepEqual(P.startExams({region:'global',goal:'olympiad'}),['fma','usapho'],'olympiads are the same everywhere');
   /* JEE only for India */
   assert.ok(P.trackAllowed('jeem','in'));assert.ok(!P.trackAllowed('jeem','kr'));assert.ok(!P.trackAllowed('jeea','us'));assert.ok(P.trackAllowed('fma','kr'));
+  /* each country's syllabus: real subtopics, and most sections have problems from the school-level tracks */
+  const units=new Set();for(const src of P.CUR_SOURCES)for(const i of JSON.parse(read('practice/track/'+src+'.json')).items)units.add(i.unit);
+  assert.ok(Object.keys(P.CURRICULA).length>=30);
+  for(const C of Object.values(P.CURRICULA))for(const x of C.sections)for(const u of x.units){assert.ok(P.SUBTOPICS.has(u),C.code+' '+u);}
+  for(const C of Object.values(P.CURRICULA))assert.ok(C.sections.filter(x=>x.units.some(u=>units.has(u))).length>=5,C.code+' has problems in most sections');
+  assert.equal(P.curriculumOf('jp').code,'JP');assert.equal(P.curriculumOf('KR'),null);assert.equal(P.curriculumOf('IN'),null);assert.equal(P.curriculumOf('US'),null);
   for(const [r,v] of Object.entries(P.REGIONS))if(r!=='in')assert.ok(![...v.exam,...v.olympiad,...v.other].some(k=>/^jee/.test(k)),r);
   assert.equal(P.startStep({level:'middle',goal:'curious'}),2);
   assert.equal(P.startStep({level:'high2',goal:'olympiad',oly:2}),7);

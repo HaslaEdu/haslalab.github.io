@@ -180,5 +180,63 @@
   }
   /* the exams that fill the first problems: the goal's own, else the region's school exam */
   function startExams(p){const r=REGIONS[p?.region]||REGIONS.global;return p?.goal==='olympiad'?r.olympiad:r.exam;}
-  return{VERSION:'learn-path-v1',STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams};
+
+  /* each country's own school physics: the syllabus's sections, each a set of this file's subtopics. Practice builds a
+     "my curriculum" set from the school-level tracks (AP 1, 2, C) by these sections, so a learner in Japan or the UK
+     practises the units of their own syllabus. A section with no problems yet is left out of the list. Korea has its own past problems (the calculation bank), India JEE and
+     the US AP; a country not listed here gets AP. The sections follow each syllabus at the level of whole topics. */
+  const CUR_SECTIONS={
+    mech:{ko:'운동과 힘',en:'Motion and forces',u:['mechanics/kinematics','mechanics/newton','mechanics/energy','mechanics/momentum','mechanics/statics','mechanics/circular','mechanics/gravitation']},
+    rot:{ko:'회전 운동',en:'Rotation',u:['mechanics/rigid_body']},
+    fluid:{ko:'유체',en:'Fluids',u:['mechanics/fluids']},
+    osc:{ko:'진동과 파동',en:'Oscillations and waves',u:['waves/shm','waves/wave_motion','waves/sound','waves/superposition']},
+    opt:{ko:'빛과 광학',en:'Light and optics',u:['optics/refraction','optics/lenses','optics/interference','optics/polarization']},
+    therm:{ko:'열과 기체',en:'Heat and gases',u:['thermal/ideal_gas','thermal/kinetic_theory','thermal/first_law','thermal/heat_engines','thermal/heat_transfer']},
+    elec:{ko:'전기',en:'Electricity',u:['em/electrostatics','em/capacitors','em/dc_circuits']},
+    mag:{ko:'자기장과 전자기 유도',en:'Magnetism and induction',u:['em/magnetic_field','em/lorentz','em/induction','em/ac_circuits','em/em_waves']},
+    mod:{ko:'원자 · 양자 · 핵',en:'Atoms, quanta and nuclei',u:['modern/photon','modern/matter_waves','modern/atoms','modern/nuclear']},
+    rel:{ko:'특수 상대성 이론',en:'Special relativity',u:['modern/special_relativity']}};
+  const CUR_SOURCES=['ap1','ap2','apcm','apce'];
+  const CUR_ROWS=[
+    ['GB','영국 A-level 물리','A-level Physics (UK)','GCSE · AS · A2 (AQA · OCR · Edexcel)','GCSE, AS and A2 (AQA, OCR, Edexcel)','mech osc opt therm elec mag mod'],
+    ['IE','아일랜드 Leaving Certificate 물리','Leaving Certificate Physics (Ireland)','Higher Level','Higher Level','mech osc opt therm elec mag mod'],
+    ['JP','일본 고등학교 물리','High-school physics (Japan)','物理基礎 · 物理, 대학입학공통테스트','Butsuri Kiso and Butsuri, the Common Test','mech osc opt therm elec mag mod'],
+    ['CN','중국 고등학교 물리','High-school physics (China)','必修 · 选择性必修, 가오카오(高考)','Compulsory and elective modules, the gaokao','mech osc opt therm elec mag mod'],
+    ['TW','대만 고등학교 물리','High-school physics (Taiwan)','108 課綱, 學測 · 分科測驗','The 108 curriculum, GSAT and AST','mech osc opt therm elec mag mod'],
+    ['HK','홍콩 HKDSE 물리','HKDSE Physics (Hong Kong)','Compulsory part','Compulsory part','mech osc opt therm elec mag mod'],
+    ['SG','싱가포르 A-level H2 물리','A-level H2 Physics (Singapore)','GCE A-Level','GCE A-Level','mech osc opt therm elec mag mod'],
+    ['DE','독일 아비투어 물리','Abitur physics (Germany)','Oberstufe (Grund- · Leistungskurs)','Upper secondary, basic and advanced course','mech osc opt elec mag mod rel'],
+    ['AT','오스트리아 마투라 물리','Matura physics (Austria)','AHS-Oberstufe','Upper secondary (AHS)','mech fluid osc opt therm elec mag mod rel'],
+    ['CH','스위스 마투라 물리','Matura physics (Switzerland)','Gymnasium','Gymnasium','mech osc opt therm elec mag mod rel'],
+    ['FR','프랑스 바칼로레아 물리화학','Baccalauréat physique-chimie (France)','Première · Terminale 전공','Première and Terminale specialty','mech fluid osc opt therm elec mod'],
+    ['ES','스페인 바치예라토 물리','Bachillerato physics (Spain)','1 · 2학년, PAU','Years 1 and 2, the PAU','mech osc opt elec mag mod rel'],
+    ['IT','이탈리아 리체오 시엔티피코 물리','Liceo scientifico physics (Italy)','Esame di Stato','The Esame di Stato','mech fluid osc opt therm elec mag mod rel'],
+    ['NL','네덜란드 VWO 물리','VWO physics (Netherlands)','Centraal examen','The central exam','mech osc opt therm elec mag mod rel'],
+    ['PL','폴란드 마투라 물리','Matura physics (Poland)','Poziom rozszerzony','Extended level','mech rot osc opt therm elec mag mod'],
+    ['RU','러시아 통합국가시험(ЕГЭ) 물리','ЕГЭ physics (Russia)','10–11학년','Grades 10–11','mech fluid osc opt therm elec mag mod rel'],
+    ['UA','우크라이나 НМТ 물리','НМТ physics (Ukraine)','10–11학년','Grades 10–11','mech fluid osc opt therm elec mag mod'],
+    ['KZ','카자흐스탄 ЕНТ 물리','ЕНТ physics (Kazakhstan)','10–11학년','Grades 10–11','mech fluid osc opt therm elec mag mod'],
+    ['VN','베트남 고등학교 물리','Vật lí THPT (Vietnam)','10–12학년, 고등학교 졸업시험','Grades 10–12, the graduation exam','mech osc therm elec mag mod'],
+    ['ID','인도네시아 고등학교 물리','Fisika SMA (Indonesia)','Kurikulum Merdeka, 10–12학년','Kurikulum Merdeka, grades 10–12','mech rot fluid osc opt therm elec mag mod rel'],
+    ['MY','말레이시아 SPM 물리','SPM Fizik (Malaysia)','Tingkatan 4–5','Forms 4 and 5','mech fluid osc opt therm elec mag mod'],
+    ['TH','태국 고등학교 물리','High-school physics (Thailand)','ม.4–6, A-Level','Grades 10–12, the A-Level exam','mech rot fluid osc opt therm elec mag mod'],
+    ['PH','필리핀 SHS 일반물리','General Physics, Senior High (Philippines)','STEM 계열, 11–12학년','STEM strand, grades 11–12','mech rot fluid osc opt therm elec mag mod'],
+    ['TR','튀르키예 YKS 물리','YKS physics (Türkiye)','TYT · AYT','TYT and AYT','mech rot fluid osc opt therm elec mag mod rel'],
+    ['IR','이란 콘쿠르 물리','Konkur physics (Iran)','10–12학년','Grades 10–12','mech osc opt therm elec mag mod'],
+    ['EG','이집트 사나위야 암마 물리','Thanaweya Amma physics (Egypt)','고등학교 과정','Upper secondary','fluid osc opt therm elec mag mod'],
+    ['BR','브라질 고등학교 물리','Física do ensino médio (Brazil)','ENEM','ENEM','mech fluid osc opt therm elec mag mod'],
+    ['MX','멕시코 바치예라토 물리','Física de bachillerato (Mexico)','고등학교 과정','Upper secondary','mech fluid osc opt therm elec mag'],
+    ['AU','호주 고등학교 물리','Senior secondary physics (Australia)','HSC · VCE · QCE 등','HSC, VCE, QCE and others','mech osc opt therm elec mag mod rel'],
+    ['NZ','뉴질랜드 NCEA 물리','NCEA Physics (New Zealand)','Level 2 · 3','Levels 2 and 3','mech rot osc opt elec mag mod'],
+    ['CA','캐나다 고등학교 물리','High-school physics (Canada)','11–12학년 (주별 교육과정)','Grades 11–12, by province','mech osc opt elec mag mod'],
+    ['PK','파키스탄 FSc 물리','FSc physics (Pakistan)','Intermediate (11–12학년)','Intermediate, grades 11–12','mech rot fluid osc opt therm elec mag mod rel'],
+    ['BD','방글라데시 HSC 물리','HSC physics (Bangladesh)','11–12학년','Grades 11–12','mech rot fluid osc opt therm elec mag mod rel'],
+    ['NG','나이지리아 WASSCE 물리','WASSCE Physics (Nigeria)','SS1–SS3','SS1 to SS3','mech fluid osc opt therm elec mag mod'],
+    ['GH','가나 WASSCE 물리','WASSCE Physics (Ghana)','SHS 1–3','SHS 1 to 3','mech fluid osc opt therm elec mag mod'],
+    ['KE','케냐 KCSE 물리','KCSE Physics (Kenya)','Form 1–4','Forms 1 to 4','mech fluid osc opt therm elec mag mod'],
+    ['ZA','남아공 NSC 물리과학','NSC Physical Sciences (South Africa)','10–12학년','Grades 10–12','mech osc opt elec mag mod']];
+  const CURRICULA=Object.freeze(Object.fromEntries(CUR_ROWS.map(([c,ko,en,subKo,subEn,secs])=>[c,Object.freeze({code:c,name:{ko,en},sub:{ko:subKo,en:subEn},
+    sections:secs.split(' ').map(k=>({key:k,name:{ko:CUR_SECTIONS[k].ko,en:CUR_SECTIONS[k].en},units:CUR_SECTIONS[k].u}))})])));
+  const curriculumOf=country=>CURRICULA[String(country||'').toUpperCase()]||null;
+  return{VERSION:'learn-path-v1',CURRICULA,CUR_SOURCES,curriculumOf,STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams};
 });
