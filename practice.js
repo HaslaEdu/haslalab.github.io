@@ -1230,6 +1230,8 @@
     else if($('numf')){$('num').disabled=true;$('numf').querySelector('button').disabled=true;$('numf').classList.add(ok?'right':'wrong');}
     $('showch')?.remove();
     let note='';
+    /* Mind the Gap: a measured value from an optics or experiment problem, right within 1 % */
+    if(ok&&item.type!=='mc'&&/^(optics|experiment)\//.test(item.u||'')&&(item.answer?.tol??0.01)<=0.01)try{const t=JSON.parse(localStorage.getItem('hlAchTrack')||'null')||{};t.precise=1;localStorage.setItem('hlAchTrack',JSON.stringify(t));}catch(e){}
     if(ok){
       s.right++;s.run++;const gain=isDaily(s)?Math.round((10+2*item.s)*H.hintMult(s.hints)):Math.max(4,10+2*item.s-3*s.hints);s.xp+=gain;saved.xp+=gain;saved.solved[item.id]=item.u;delete saved.wrong[item.id];
       if(!s.fixed&&!s.diag&&s.run>=2){const up=s.steps.find(x=>x>s.level);if(up){s.level=up;note=' · '+tr('up')+' ↑';}s.run=0;}
@@ -1639,7 +1641,25 @@
   /* t: a readable name for the lists (the exam and question for school items, competition, year and problem for contest items) */
   const titleOf=item=>String(item.src||(item.kind==='contest'?[item.c,item.year,item.key].filter(Boolean).join(' · '):'')||'').slice(0,120);
   const metaOf=item=>({...(item.kind==='contest'?{k:'contest',c:item.c}:{k:item.kind==='track'?'track':'exam',u:item.u}),...(titleOf(item)?{t:titleOf(item)}:{})});
+  /* the achievements this page sees (home-show.js reads hlAchTrack): wrong tries before a right one, a first try under a
+     minute, the run of right answers, the languages solved in, a problem above one's own rating solved first time */
+  function achTrack(item,outcome){
+    let t;try{t=JSON.parse(localStorage.getItem('hlAchTrack')||'null')||{};}catch(e){t={};}
+    const ok=outcome!=='wrong',hinted=outcome==='hinted',wrongs=t.wrongs&&typeof t.wrongs==='object'?t.wrongs:{},first=!(item.id in saved.recent)&&!(item.id in wrongs);
+    if(!ok){wrongs[item.id]=(wrongs[item.id]|0)+1;t.run=0;}
+    else{
+      if((wrongs[item.id]|0)>=3)t.edison=1;
+      t.run=(t.run|0)+1;t.bestRun=Math.max(t.bestRun|0,t.run);
+      const p=state.pace;if(first&&!hinted&&p&&p.id===item.id&&p.end&&(p.end-p.t0)<60000)t.tachyon=1;
+      const own=saved.skills?.[item.u]?.rating??START;if(first&&!hinted&&Number.isFinite(item.s)&&stepRating(item.s)>own)t.leap=1;
+      (t.langs||={})[state.lang||'ko']=1;
+      delete wrongs[item.id];
+    }
+    const ids=Object.keys(wrongs);if(ids.length>300)for(const id of ids.slice(0,ids.length-300))delete wrongs[id];
+    t.wrongs=wrongs;try{localStorage.setItem('hlAchTrack',JSON.stringify(t));}catch(e){}
+  }
   function noteOutcome(item,outcome){
+    achTrack(item,outcome);
     saved.review=H.reviewUpdate(saved.review,item.id,outcome,today(),metaOf(item));
     saved.recent[item.id]=Math.floor(Date.now()/1000);
     const ids=Object.keys(saved.recent);if(ids.length>800)for(const [id] of Object.entries(saved.recent).sort((a,b)=>a[1]-b[1]).slice(0,ids.length-800))delete saved.recent[id];

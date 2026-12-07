@@ -203,7 +203,7 @@ test('the home page, first visit: one h1, a button to the rated problems and one
     const A2=require('../home-show.js').achievements(language,require('../home-show.js').record());
     assert.equal((html.match(/class="hs-ach t-/g)||[]).length,A2.length);assert.ok(A2.length>=30);
     assert.match(html,new RegExp(`<p class="hs-ach-sum"><b>0</b> / ${A2.length} `),'nothing earned on a new device');
-    assert.equal((html.match(/조건 비공개|Requirement hidden/g)||[]).length,3);
+    assert.equal((html.match(/조건 비공개|Requirement hidden/g)||[]).length,4,'the three Haneul ones and the sandbox easter eggs');
     assert.deepEqual([...new Set(A2.map(x=>x.tier))].sort(),['common','epic','legend','rare']);
     assert.match(html,/MinGyuSong[\s\S]*APhO[\s\S]*ISPhO/);assert.match(html,/logo\/mingyu-song\.jpg/);
     assert.doesNotMatch(html,/hmStrip|hm-how|hm-dos|hm-teach|hm-sec\b|hm-go|hm-grid"|hm-top|hm-door"/,'the old showcase sections are gone');

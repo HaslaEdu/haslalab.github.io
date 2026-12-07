@@ -55,6 +55,16 @@
     cup:'<path d="M8 4h8v4a4 4 0 0 1-8 0V4zM12 12v4M8 20h8M6 4H4v2a3 3 0 0 0 3 3M18 4h2v2a3 3 0 0 1-3 3"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',hand:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     throw:'<path d="M4 18c4-10 10-13 16-12M16 3l4 3-3 4"/>',spiral:'<path d="M12 12m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0a7 7 0 1 1-14 0"/>',
+    bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+    users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5M15 15c.6-.4 1.3-.6 2-.6 2.2 0 3.7 1.7 4 4.6"/>',
+    apple:'<path d="M12 7c-4-2-8 1-7 6s4 8 7 6c3 2 6-1 7-6s-3-8-7-6z"/><path d="M12 7c0-2 1-3.5 3-4"/>',rocket:'<path d="M12 3c4 2 6 6 5 11l-5 4-5-4c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="2"/><path d="M8 17l-3 4M16 17l3 4"/>',
+    cat:'<path d="M5 20V9l3-5 2 4h4l2-4 3 5v11z"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/>',fast:'<path d="M3 12h7M5 8h6M5 16h6"/><circle cx="16" cy="12" r="5"/><path d="M16 9v3l2 1.5"/>',
+    chip:'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',stone:'<path d="M6 3h12l2 18H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    books:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2.5 15.5-3.5 1z"/>',leap:'<path d="M3 20c5 0 6-13 12-13"/><path d="M12 4l4 3-3 4"/><path d="M15 20h6"/>',
+    crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',beaker:'<path d="M6 3h12M8 3v6l-4 10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L16 9V3"/><circle cx="10" cy="15" r="1"/><circle cx="14" cy="17" r="1"/>',
+    gap:'<path d="M4 12h6M14 12h6M10 8v8M14 8v8"/>',trinity:'<circle cx="12" cy="7" r="3.5"/><circle cx="7" cy="16" r="3.5"/><circle cx="17" cy="16" r="3.5"/>',
+    egg:'<path d="M12 3c4 0 7 7 7 11a7 7 0 0 1-14 0c0-4 3-11 7-11z"/>',
+    grad:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M18 11v6"/>',
     hidden:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12.5 12.5 0 0 1-3 4.1M6.3 6.3C4.3 7.6 2.8 9.6 2 12c1 2.5 5 7 10 7a9.9 9.9 0 0 0 4.3-1"/>'};
   const TIER={common:['일반','Common'],rare:['희귀','Rare'],epic:['영웅','Epic'],legend:['전설','Legendary']};
   function record(){
@@ -72,6 +82,24 @@
       ap:track('ap1','ap2','apcm','apce'),usa:track('fma','usapho'),jee:track('jeem','jeea'),
       theory:['mechanics','em','thermal','waves','optics','modern'].filter(a=>area[a]).length,
       pet:h.pet?1:0,throw:h.throw?1:0,dizzy:h.dizzy?1:0,
+      ...(()=>{
+        /* the newer ones: practice.js (hlAchTrack), the Haneul chat (hlAiAsk), the simulators (sim/simfull.js: hlSimTrack) and what
+           the account's server counted (hlAchServer, written after /api/me/achievements) */
+        const t=read('hlAchTrack')||{},sim=read('hlSimTrack')||{},srv=read('hlAchServer')||{};
+        const units=Object.values(solved).map(u=>String(u||''));
+        const sub=(...us)=>units.filter(u=>us.includes(u)).length;
+        const hit=(...pre)=>[...ids,...done].some(id=>pre.some(x=>id.startsWith(x+'-')));
+        const rating=Math.max(0,...Object.values(p.skills&&typeof p.skills==='object'?p.skills:{}).map(k=>+k?.rating||0));
+        return{edison:t.edison?1:0,tachyon:t.tachyon?1:0,bestRun:t.bestRun|0,leap:t.leap?1:0,precise:t.precise?1:0,
+          langs:Object.keys(t.langs||{}).length,aiAsk:(()=>{try{return +localStorage.getItem('hlAiAsk')||0;}catch(e){return 0;}})(),
+          sims:Object.keys(sim.used||{}).length,extreme:Object.keys(sim.extreme||{}).length,
+          rel:sub('modern/special_relativity'),quantum:sub('modern/photon','modern/atoms','modern/matter_waves'),
+          rating:Math.round(rating),
+          poly:done.filter(id=>/^(icho|ioaa|ieso|ibo|iao|ijso|imo|ioi|ilo|igeo|ioi)[-_]/.test(id)).length,
+          trinity:['ipho','apho','eupho'].filter(k=>hit(k)).length,
+          ipsi:[['ap1','ap2','apcm','apce'],['fma','usapho'],['jeem','jeea']].filter(g=>hit(...g)).length,
+          posts:srv.posts|0,comments:srv.comments|0,server:new Set(Array.isArray(srv.earned)?srv.earned:[])};
+      })(),
       country:(()=>{try{return localStorage.getItem('hlCountry')||'';}catch(e){return '';}})()};
   }
   /* [id, icon, tier, have, need, title ko, title en, how ko, how en, hidden] */
@@ -83,14 +111,13 @@
       ['rank3','cap','epic',r.solved,100,'박사과정','PhD student','연습 문제 100개 맞히기','Get 100 practice problems right'],
       ['rank4','cap','legend',r.solved,500,'정교수','Professor','연습 문제 500개 맞히기','Get 500 practice problems right'],
       ['mech','incline','common',a('mechanics'),1,'갈릴레이의 경사면','Galileo’s incline','역학 문제 1개 맞히기','Get 1 mechanics problem right'],
-      ['em','bolt','common',a('em'),1,'맥스웰','Maxwell','전자기 문제 1개 맞히기','Get 1 electromagnetism problem right'],
+      ['em','bolt','common',a('em'),1,'쿨롱','Coulomb','전자기 문제 1개 맞히기','Get 1 electromagnetism problem right'],
       ['thermal','thermo','common',a('thermal'),1,'카르노','Carnot','열역학 문제 1개 맞히기','Get 1 thermodynamics problem right'],
       ['waves','wave','common',a('waves'),1,'호이겐스','Huygens','파동 문제 1개 맞히기','Get 1 waves problem right'],
-      ['optics','lens','common',a('optics'),1,'프레넬','Fresnel','광학 문제 1개 맞히기','Get 1 optics problem right'],
+      ['optics','lens','common',a('optics'),1,'스넬','Snell','광학 문제 1개 맞히기','Get 1 optics problem right'],
       ['modern','atom','common',a('modern'),1,'플랑크','Planck','현대물리 문제 1개 맞히기','Get 1 modern physics problem right'],
       ['exp','ruler','rare',a('experiment'),1,'눈금 읽기','Reading the scale','실험 문제 1개 맞히기','Get 1 experiment problem right'],
       ['all','compass','epic',r.theory,6,'여섯 갈래','All six branches','역학·전자기·열·파동·광학·현대 모두에서 맞히기','Get a problem right in all six branches'],
-      ['mech50','incline','epic',a('mechanics'),50,'뉴턴의 사과나무','Newton’s apple tree','역학 문제 50개 맞히기','Get 50 mechanics problems right'],
       ['streak3','flame','common',r.best,3,'작심삼일 돌파','Past day three','3일 연속 풀기','Practise 3 days running'],
       ['streak7','flame','rare',r.best,7,'일주일','A full week','7일 연속 풀기','Practise 7 days running'],
       ['streak30','flame','legend',r.best,30,'한 달 관측','A month of observations','30일 연속 풀기','Practise 30 days running'],
@@ -106,11 +133,35 @@
       ['ap','flag','rare',r.ap,10,'AP 5점 준비','AP ready','AP 물리 문제 10개 맞히기','Get 10 AP Physics problems right'],
       ['usa','flag','rare',r.usa,10,'F = ma','F = ma','F=ma·USAPhO 문제 10개 맞히기','Get 10 F=ma or USAPhO problems right'],
       ['jee','flag','rare',r.jee,10,'JEE 도전','JEE run','JEE 문제 10개 맞히기','Get 10 JEE problems right'],
+      /* the set from haslalab_achievements.json */
+      ['edisons_lightbulb','bulb','rare',r.edison,1,'에디슨의 전구','Edison’s Lightbulb','한 문제에서 3번 이상 틀린 뒤 마침내 맞히기','Get a problem right after 3 or more wrong tries'],
+      ['haneuls_buddy','chat','common',r.aiAsk,10,'하늘이의 친구','Haneul’s Buddy','AI 하늘이에게 10번 질문하기','Ask Haneul AI 10 questions'],
+      ['friendly_neighborhood','users','rare',Math.min(r.posts,r.comments),5,'우리들의 친절한 이웃','Friendly Neighborhood Physicist','커뮤니티에 글 5개와 답글 5개 쓰기','Write 5 posts and 5 replies in the community'],
+      ['master_mechanics_newton','apple','epic',a('mechanics'),50,'뉴턴','Newton','역학 문제 50개 맞히기','Get 50 mechanics problems right'],
+      ['master_em_maxwell','bolt','epic',a('em'),50,'맥스웰','Maxwell','전자기 문제 50개 맞히기','Get 50 electromagnetism problems right'],
+      ['master_thermo_boltzmann','thermo','epic',a('thermal'),50,'볼츠만','Boltzmann','열·통계 문제 50개 맞히기','Get 50 thermal and statistical problems right'],
+      ['master_optics_fresnel','lens','epic',a('optics'),50,'프레넬','Fresnel','광학 문제 50개 맞히기','Get 50 optics problems right'],
+      ['master_relativity_einstein','rocket','epic',r.rel,50,'아인슈타인','Einstein','상대론 문제 50개 맞히기','Get 50 relativity problems right'],
+      ['master_quantum_schrodinger','cat','epic',r.quantum,50,'슈뢰딩거의 고양이','Schrödinger’s Cat','양자역학 문제 50개 맞히기','Get 50 quantum problems right'],
+      ['tachyon','fast','epic',r.tachyon,1,'타키온','Tachyon','처음 보는 문제를 1분 안에 한 번에 맞히기','Get a new problem right first time within a minute'],
+      ['quantum_computer','chip','rare',r.bestRun,5,'퀀텀 컴퓨터','Quantum Computer','틀리지 않고 5문제 연속 맞히기','Get 5 problems right in a row'],
+      ['rosetta_stone','stone','rare',r.langs,3,'로제타 스톤','Rosetta Stone','서로 다른 언어 화면 3개에서 각각 1문제 이상 맞히기','Solve a problem in 3 different site languages'],
+      ['polymath','books','epic',r.poly,5,'폴리매스','Polymath','화학·천문·지구과학 등 다른 과목 대회 문제 5개 해결','Solve 5 problems from chemistry, astronomy, earth-science and other olympiads'],
+      ['giant_quantum_leap','leap','epic',r.leap,1,'자이언트 퀀텀 리프','Giant Quantum Leap','내 레이팅보다 어려운 문제를 힌트 없이 한 번에 맞히기','Solve a problem above your rating first time, without hints'],
+      ['grandmaster','crown','legend',r.rating,1000000,'그랜드마스터','Grandmaster','한 분야에서 레이팅 1,000,000 달성','Reach a rating of 1,000,000 in one branch'],
+      ['mad_scientist','beaker','epic',r.sims,50,'매드 사이언티스트','Mad Scientist','가상 실험 시뮬레이션 50종 다뤄 보기','Work with 50 different simulators'],
+      ['mind_the_gap','gap','rare',r.precise,1,'마인드 더 갭','Mind the Gap','광학·실험 측정 문제를 오차 1% 안으로 맞히기','Get an optics or lab measurement right within 1 %'],
+      ['samraman_sang','trinity','legend',r.trinity,3,'삼라만상','The Holy Trinity','IPhO·APhO·EuPhO 문제를 각각 1개 이상 해결','Solve at least one IPhO, one APhO and one EuPhO problem'],
+      ['ipsi_master','grad','rare',r.ipsi,3,'입시마스터','All-rounder','AP Physics·F=ma·JEE 문제를 각각 1개 이상 맞히기','Get at least one AP Physics, F=ma and JEE problem right'],
+      ['sandbox_easter_eggs','egg','epic',r.extreme,3,'샌드박스의 비밀','Sandbox Easter Eggs','시뮬레이터 3곳에서 변수를 끝까지 밀어 보기','Push a setting to its very limit in 3 simulators',1],
       ['pet','hand','rare',r.pet,1,'쓰담쓰담','Head pats','하늘이 머리 쓰다듬기','Pet Haneul’s head',1],
       ['throw','throw','epic',r.throw,1,'포물선 운동','Projectile motion','하늘이를 꾹 눌러 던지기','Hold Haneul and throw it',1],
       ['dizzy','spiral','epic',r.dizzy,1,'원심분리기','Centrifuge','하늘이를 어지럽게 하기','Make Haneul dizzy',1]];
     /* a country's own exam is that country's achievement: JEE only for India */
-    return A.filter(([id])=>id!=='jee'||r.country==='IN').map(([id,icon,tier,have,need,tk,te,hk,he,hid])=>({id,icon,tier,have:Math.min(have|0,need),need,done:(have|0)>=need,title:tx(lang,tk,te),how:tx(lang,hk,he),hidden:!!hid}));
+    /* the server's count wins where it has one (an account solving on another device) */
+    const srv=r.server||new Set();
+    return A.filter(([id])=>id!=='jee'||r.country==='IN').map(([id,icon,tier,have,need,tk,te,hk,he,hid])=>{const done=(have|0)>=need||srv.has(id);
+      return {id,icon,tier,have:done?need:Math.min(have|0,need),need,done,title:tx(lang,tk,te),how:tx(lang,hk,he),hidden:!!hid};});
   }
   /* the earned ones first, then the nearest to earning (the home page shows the first eight until asked for all) */
   function achievementsHtml(lang,opts={}){

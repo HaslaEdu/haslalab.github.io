@@ -32,6 +32,7 @@ import { readPublicBoards, readPublicPosts, readPublicRanking, PublicDataError, 
 import { createGalleryRouter, activeGallery } from './galleries.js';
 import { createPracticeRouter, ensurePracticeSchema, itemPriorReport } from './practice-progress.js';
 import { createLearnerRouter, ensureLearnerSchema, learnerDeletion, listLearnerCountries } from './learner-profile.js';
+import { createAchievementRouter, ensureAchSchema } from './achievements.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
 import { createCommunityTranslate, postLang } from './community-translate.js';
@@ -284,6 +285,7 @@ const omrRouter = createOmrRouter({HttpError, needUser, limit, now});
 const practiceRouter = createPracticeRouter({HttpError, needUser, limit, now, bad});
 const problemsetRouter = createProblemsetRouter({needUser, limit, now, bad});
 const learnerRouter = createLearnerRouter({HttpError, needUser, limit, now, bad});
+const achievementRouter = createAchievementRouter({HttpError, needUser, limit, now});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
 const communityTranslate = createCommunityTranslate({HttpError, limit, now, bad, clientIp});
@@ -569,8 +571,10 @@ async function handle(req, env, url, ctx) {
     await ensureLeagueSchema(env);
     // teacher requests, the public profile switch, invites and invite bonuses (growth.js)
     await ensureGrowthSchema(env);
+    await ensureAchSchema(env);
     await env.DB.batch([
       learnerDeletion(env, me.id),
+      env.DB.prepare("DELETE FROM user_achievements WHERE user_id=?").bind(me.id),
       ...growthDeletion(env, me.id),
       ...leagueDeletion(env, me.id),
       env.DB.prepare("DELETE FROM practice_attempts WHERE user_id=?").bind(me.id),
@@ -910,6 +914,8 @@ async function handle(req, env, url, ctx) {
   if (practice !== undefined) return practice;
   const learner = await learnerRouter(p, m, body, me, req, env);
   if (learner !== undefined) return learner;
+  const ach = await achievementRouter(p, m, body, me, req, env);
+  if (ach !== undefined) return ach;
   const league = await leagueRouter(p, m, body, me, req, env, url);
   if (league !== undefined) return league;
   const graded = await gradeRouter(p, m, body, me, req, env);

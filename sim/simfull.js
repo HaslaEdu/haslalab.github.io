@@ -371,3 +371,23 @@
   addEventListener("dblclick", e => { if (e.isTrusted && performance.now() - sentDbl < 600 && e.target && e.target.tagName === "CANVAS") e.stopImmediatePropagation(); }, true);
   window.HLtouch = { enable, state: S };
 })();
+
+/* the achievements this page feeds (home-show.js reads hlSimTrack): the simulators touched (Mad Scientist), and a
+   slider pushed to its very end, the way a frictionless table or a centrifuge at full speed is (a hidden one, three sims) */
+(() => {
+  const id = (location.pathname.split("/").pop() || "").replace(/\.html$/, "").slice(0, 60);
+  if (!id) return;
+  const read = () => { try { return JSON.parse(localStorage.getItem("hlSimTrack") || "null") || {}; } catch (e) { return {}; } };
+  const write = t => { try { localStorage.setItem("hlSimTrack", JSON.stringify(t)); } catch (e) {} };
+  let used = false;
+  const mark = (key) => { const t = read(); (t[key] ||= {})[id] = 1; const k = Object.keys(t[key]); if (k.length > 400) delete t[key][k[0]]; write(t); };
+  addEventListener("input", e => {
+    const el = e.target;
+    if (!used) { used = true; mark("used"); }
+    if (el && el.type === "range") {
+      const v = +el.value, lo = el.min === "" ? 0 : +el.min, hi = el.max === "" ? 100 : +el.max;
+      if (Number.isFinite(v) && (v === lo || v === hi) && hi > lo) mark("extreme");
+    }
+  }, true);
+  addEventListener("pointerdown", e => { if (!used && e.target && e.target.closest && e.target.closest("canvas,button,input,select")) { used = true; mark("used"); } }, true);
+})();
