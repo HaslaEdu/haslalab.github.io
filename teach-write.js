@@ -79,8 +79,11 @@
           <button type="button" id="twStore">${T('보관함에 저장','Save to storage')}</button><button type="button" id="twShare">${T('이 문제 공유하기','Share this problem')}</button>
           <button type="button" id="twNew">${T('새 문제','New problem')}</button></div>
         <p class="note" id="twMsg" role="status"></p>`;
-      wire();preview();paintParts();paintCheck();
+      wire();editors();preview();paintParts();paintCheck();
     }
+    function editors(){const E=window.HL_MATH_EDITOR;if(!E)return;const L=ko?'ko':'en';
+      E.attach(box.querySelector('#twQ'),{lang:L,mode:'inline'});E.attach(box.querySelector('#twSol'),{lang:L,mode:'inline'});
+      box.querySelectorAll('[data-k=answer],[data-try]').forEach(x=>E.attach(x,{lang:L,mode:'answer'}));}
     function preview(){const el=box.querySelector('#twPrev');el.innerHTML=w.q.trim()?ctx.textHtml(w.q):'';ctx.typeset(el);}
     function stateText(st){const x=M.STATES[st];return x?T(x[0],x[1]):'';}
     function paintParts(){

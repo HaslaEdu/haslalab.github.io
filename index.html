@@ -1223,7 +1223,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="purpose.js?v=b1dee01beaf6"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=7658cef5fb26"></script>
+<script src="site-catalogue.js?v=4c1d7ad6507e"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -1238,7 +1238,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
-<script src="workshop-share.js?v=b2358164abd8"></script>
+<script src="workshop-share.js?v=6b40f197c3f3"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
@@ -5309,6 +5309,13 @@ function loadArchiveModule(){
   if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=c0550edf71f9"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=68513d2479c3"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
   return archiveModulePromise;
 }
+/* the equation editor (math-editor.js): loaded the first time an answer box needs its "수식 입력" button */
+let mathEditorPromise=null;
+function loadMathEditor(){
+  if(window.HL_MATH_EDITOR)return Promise.resolve(window.HL_MATH_EDITOR);
+  return mathEditorPromise||=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="math-editor.js";sc.onload=()=>ok(window.HL_MATH_EDITOR);sc.onerror=()=>{mathEditorPromise=null;no(new Error("math_editor"));};document.head.append(sc);});
+}
+function attachMathEditor(fields,mode){const list=[...(fields||[])].filter(Boolean);if(!list.length)return;loadMathEditor().then(E=>{for(const f of list)if(f.isConnected)E.attach(f,{lang,mode});}).catch(()=>{});}
 function archiveMath(element){
   if(!element)return Promise.resolve();
   if(!archiveMathPromise)archiveMathPromise=new Promise((resolve,reject)=>{
@@ -10760,6 +10767,7 @@ function cmWrite(root, post, board, requestedTag, prefill){
         <button class="cmbtn pri" type="submit">${post?T.save:noticeMode?(lang==="ko"?"공지 등록":"Publish notice"):T.post}</button></div>
     </form></div>`;
   const f=root.querySelector("#cmW"), cnt=root.querySelector("#cmCnt"), prev=root.querySelector(".cmprev");
+  if(f)attachMathEditor([f.querySelector("textarea[name=body]")],"inline");
   const count=()=>{ cnt.textContent=`${f.body.value.length.toLocaleString()} / 20,000`; };
   count();
   /* a language switch redraws the page — keep what was typed */

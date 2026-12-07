@@ -28,7 +28,7 @@ function add(s,from,table=false){
 const SOURCES=['index.html','purpose.js','learner-form.js','home-show.js','site-ux.js','site-tour.js','haneul.js','ai-chat.js','guides.js','guide.js',
   'hpho.js','hpho-exam.js','hpho-phone.js','growth.js','profile-view.js','league-view.js','share-card.js','share-publish.js','workshop-share.js',
   'workshop-projects.js','workshop-compute.js','workshop-connectors.js','workshop-class-storage.js','practice.js','practice-tools.js','learn-path.js',
-  'concepts.js','compute.js','mock-exam.js','studio.js','create.js','create-studio.js','teach.js','teach-write.js','math-input.js','teach-tools.js','draw.js','problem-search.js','share-makers.js','sim-templates.js','account-page.js','account-ui.js','archive-library.js','archive-navigation.js','weekly-set.js','site-design.js'];
+  'concepts.js','compute.js','mock-exam.js','studio.js','create.js','create-studio.js','teach.js','teach-write.js','math-editor.js','math-input.js','teach-tools.js','draw.js','problem-search.js','share-makers.js','sim-templates.js','account-page.js','account-ui.js','archive-library.js','archive-navigation.js','weekly-set.js','site-design.js'];
 const LIT=String.raw`(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\`(?:[^\`\\]|\\.)*\`)`;
 const unq=s=>s.slice(1,-1);
 for(const f of SOURCES){

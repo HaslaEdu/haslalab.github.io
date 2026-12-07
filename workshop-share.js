@@ -373,6 +373,7 @@ html[data-theme="dark"] .shr .shr-badge{background:rgba(27,24,36,.9);border-colo
           ${src?`<p class="shr-meta">${T(...src)}${o.source.text?': '+esc(o.source.text):''}</p>`:''}</li>`;}).join('')}</ol>
       ${me?'':`<p class="shr-meta"><a href="#/login" class="shr-login">${T('로그인','Sign in')}</a>${T('하면 푼 기록과 내 점수가 남습니다.',' to keep your answers and your rating.')}</p>`}`;
     typeset(box);
+    if(typeof window.attachMathEditor==='function')window.attachMathEditor(box.querySelectorAll('.shr-ans'),'answer');
     const l=box.querySelector('.shr-login');if(l)l.onclick=()=>{try{sessionStorage.setItem('hlCmBack',location.hash);}catch(x){}};
     const ST={correct:'ok',close:'near',sign:'near',units:'near'};
     const show=(el,state,M)=>{const x=M?.STATES?.[state];el.textContent=x?T(x[0],x[1]):'';el.dataset.st=ST[state]||(state==='correct'?'ok':'bad');};

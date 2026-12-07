@@ -883,6 +883,7 @@ function arBindMonthlyAnswer(root, p, alive, ocrOn) {
   const edited = () => { if (busy || !alive()) return; requestId = null; accepted = false; updateButton(); save(); clearTimeout(previewTimer); previewTimer = setTimeout(preview,250); };
   if(providerField)providerField.onchange=()=>{if(!alive()||busy||photoBusy||providerField.disabled)return;edited();};
   for (const field of fields) field.oninput = edited;
+  if (typeof attachMathEditor === "function") attachMathEditor(fields,"inline");
   preview();
   const switchMode=(selected,restore=false)=>{
     if(busy||photoBusy||!alive())return;const changed=mode!==selected;mode=selected;const photo=mode==="photo";
@@ -1039,6 +1040,7 @@ async function arProblem(root, alive, id,preloaded) {
     const prev = root.querySelector("#arPrev"); let tm = 0;
     const upd = () => { prev.innerHTML = arText(ta.value); arMath(prev); try { localStorage.setItem(key, ta.value); } catch (e) {} };
     ta.oninput = () => { clearTimeout(tm); tm = setTimeout(upd, 350); }; upd();
+    if (typeof attachMathEditor === "function") attachMathEditor([ta],"inline");
     arBindAnswerPhoto(f, alive, T, (text,_destination,result) => { const content=text.trim()?text:(lang==="en"?"[Graphical answer in attached photo]":"[첨부한 사진의 그림 답안]");ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + content; viaOcr = true;if(typeof result?.photo_id==="string"&&result.photo_id.length<=100)photoIds.add(result.photo_id);upd(); },{problemId:id,provider:()=>providerPinned||arVisionProvider(f),capabilities:j,onProviderPinned:value=>{providerPinned=value;const select=arVisionField(f);if(select){select.value=value;select.disabled=true;}},onBusy:value=>{const select=arVisionField(f);if(select)select.disabled=value||!!providerPinned;}});
   }
   f.onsubmit = async (e) => {

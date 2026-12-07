@@ -204,7 +204,7 @@
     if(!/[$\\]/.test(raw)){try{const ast=parse(raw),vs=[...vars(ast)];
       if(!vs.length){const v=evaluate(ast,{});if(Number.isFinite(v))return{kind:'num',value:v,unit:String(unit||'').trim()};}
       else return{kind:'expr',ast,vars:vs,unit:String(unit||'').trim()};}catch(e){}}
-    const a=answerOf(raw);if(!a)return null;if(unit&&!a.unit)a.unit=String(unit).trim();return a;
+    const a=answerOf(/\$/.test(raw)?raw:'$'+raw+'$');if(!a)return null;if(unit&&!a.unit)a.unit=String(unit).trim();return a;
   }
   const normUnit=u=>String(u||'').replace(/\s+/g,'').replace(/·/g,'*').replace(/\*\*/g,'^');
   function scaleOf(typed,want){
@@ -214,7 +214,9 @@
     return null;   /* a unit we cannot convert */
   }
   function grade(input,spec,tol=0.01){
-    const raw=String(input??'').trim();if(!raw)return{state:'empty'};
+    let raw=String(input??'').trim().replace(/^\$+|\$+$/g,'').trim();if(!raw)return{state:'empty'};
+    /* an answer written in LaTeX (the equation editor's output): read it as the calculator form, its unit apart */
+    if(/[\\{}]/.test(raw)){const a=answerOf('$'+raw+'$');if(a)raw=a.kind==='num'?String(a.value)+(a.unit?' '+a.unit:''):fromLatex(a.tex);}
     const ans=spec&&spec.kind?spec:answerSpec(spec?.answer,spec?.unit);if(!ans)return{state:'form'};
     tol=tol>0?tol:0.01;
     if(ans.kind==='num'){
