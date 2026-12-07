@@ -82,7 +82,7 @@ test('the code alone joins: preview shows name, owner and count; members are lis
   const od=await s.call(`${G}/${g.id}`,'GET',null,owner);
   for(const m of od.members)assert.deepEqual(Object.keys(m).sort(),['avatar','can_invite','joined_at','last_active_at','me','nickname','role']);
   assert.equal(od.members[1].last_active_at,s.now(),'the last visit to the shared storage');
-  assert.equal(od.group.storage.quota,5*1024*1024);assert.equal(od.group.storage.used,0);
+  assert.equal(od.group.storage.quota,1*1024*1024);assert.equal(od.group.storage.used,0);
   assert.match(od.group.class_code,/^[A-Z2-9]{6}$/);
 });
 
