@@ -45,7 +45,9 @@
   const t=()=>TXT[lang()];
   const pickOne=a=>a[Math.floor(Math.random()*a.length)];
   const reduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
-  const isOff=()=>{try{return localStorage.getItem(OFF)==='1';}catch(e){return false;}};
+  /* the character is off unless the reader turns it on (Settings → Haneul): the plain 하늘 AI button opens the chat, as
+     before the character came (2026-12) */
+  const isOff=()=>{try{return localStorage.getItem(OFF)!=='0';}catch(e){return true;}};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const rnd=(a,b)=>a+Math.random()*(b-a);
   const readSkin=()=>{try{const s=JSON.parse(localStorage.getItem(SKIN)||'null');return s&&typeof s.walk==='string'&&s.walk.startsWith('data:image/')?s:null;}catch(e){return null;}};

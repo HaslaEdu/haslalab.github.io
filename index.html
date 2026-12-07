@@ -1222,7 +1222,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="paper-languages.js?v=62c8dca6b7d1"></script>
 <script src="site-i18n.js?v=c594acaefe58"></script>
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
-<script src="learn-path.js?v=04bf381930be"></script>
+<script src="learn-path.js?v=2bb46ddd7cc4"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=30dfb9bf63f8"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
@@ -1242,8 +1242,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
-<script src="workshop-share.js?v=47a11ae74aa1"></script>
-<script src="problemset.js?v=2fc9fcccad19"></script>
+<script src="workshop-share.js?v=266ab3df1319"></script>
+<script src="problemset.js?v=99fca948da4f"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
@@ -1264,7 +1264,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
 <script src="ai-chat.js?v=e6fa5fc1de3b"></script>
-<script src="haneul.js?v=beac709db876"></script>
+<script src="haneul.js?v=1927b76e6d82"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
 "use strict";
@@ -5961,7 +5961,7 @@ addEventListener("message",event=>{
 
 /* Figures and simulations (#/workshop/draw, draw.html): a mechanics figure drawn by value, printed on a test or run as a
    simulation; the frame reports its height like the problem maker's. */
-const DRAW_FRAME_VERSION="0f745b63cd03";
+const DRAW_FRAME_VERSION="991b011f5193";
 function viewWorkshopDraw(){
   const label=wsTitle("draw");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light",v:DRAW_FRAME_VERSION});
