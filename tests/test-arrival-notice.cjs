@@ -21,12 +21,14 @@ test('the notice is an inline banner with a link and a close button, never a dia
   assert.doesNotMatch(ux,/hlx-notice/,'the old modal is gone');
 });
 
-test('it shows only on the home and the Olympiad home, and ends by itself',()=>{
-  assert.equal(ctx.noticeRoute('',''),true);
+test('it shows only in the Olympiad section, once a visit, and ends by itself',()=>{
   assert.equal(ctx.noticeRoute('olympiad',''),true);
-  for(const [a,b] of [['olympiad','exam'],['me',''],['learn','practice'],['community','account'],['monthly','']])
+  assert.equal(ctx.noticeRoute('archive','contests'),true);
+  for(const [a,b] of [['',''],['problems',''],['olympiad','exam'],['me',''],['learn','practice'],['community','account'],['monthly','']])
     assert.equal(ctx.noticeRoute(a,b),false,a+'/'+b);
   assert.equal(ctx.noticeHtml('ko',Date.parse('2027-01-01T00:00:00+09:00')),'','after its end the banner is empty');
-  assert.match(ux,/localStorage\.setItem\(NOTICE\.key, "never"\)/,'closing is remembered on this device');
+  assert.match(ux,/localStorage\.setItem\(NOTICE\.key, "never"\)/,'"don\'t show again" is remembered on this device');
+  assert.match(ux,/sessionStorage\.setItem\(NOTICE\.key, "shown"\)/,'it shows once a visit');
+  assert.match(ctx.noticeHtml('ko',Date.parse('2026-12-10T00:00:00+09:00')),/다시 보지 않기/);
   assert.match(ux,/afterRender\(first, second\) \{\s*try \{ notice\(first, second\); \}/);
 });

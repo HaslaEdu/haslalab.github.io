@@ -84,7 +84,7 @@
     return ()=>{const g=Number(input.value);return isDailyGoal(g)?g:null;};
   }
   /* the two fields as HTML; wire() makes the search filter the list and returns read() */
-  function fieldsHtml(lang,value={}){
+  function fieldsHtml(lang,value={},{goal:withGoal=true}={}){
     const t=T[lang==='ko'?'ko':'en'],id='lf'+(++seq),cc=isCountry(value.country)?value.country:browserGuess(lang);
     const sorted=[...COUNTRIES].sort((a,b)=>countryName(a,lang).localeCompare(countryName(b,lang),lang==='ko'?'ko':'en'));
     return `<div class="lf" data-learner-fields>
@@ -92,7 +92,7 @@
         <input type="search" class="lf-search" placeholder="${t.search}" aria-label="${t.search}" aria-controls="${id}c" autocomplete="off">
         <div class="lf-pick"><span class="lf-show" aria-hidden="true">${flagImg(cc)}</span><select id="${id}c" name="country" required>${sorted.map(c=>`<option value="${c}"${c===cc?' selected':''}>${flagEmoji(c)} ${esc(countryName(c,lang))}</option>`).join('')}</select></div>
         <small class="lf-help">${value.country?'':t.countryHelp}</small></div>
-      ${goalHtml(lang,value.daily_goal)}</div>`;
+      ${withGoal?goalHtml(lang,value.daily_goal):''}</div>`;
   }
   function wire(box,lang){
     const t=T[lang==='ko'?'ko':'en'],sel=box.querySelector('select[name=country]'),search=box.querySelector('.lf-search'),show=box.querySelector('.lf-show'),help=box.querySelector('.lf-field small');
@@ -108,6 +108,8 @@
       sel.onchange();
     };
     search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sel.focus();}};
+    /* the country alone (sign-up, the account's information) when the form has no daily goal */
+    if(!box.querySelector('.lf-goalnum'))return ()=>isCountry(sel.value)?{country:sel.value}:null;
     const goal=wireGoal(box,lang);
     return ()=>{const country=sel.value,g=goal();return isCountry(country)&&g?{country,daily_goal:g}:null;};
   }

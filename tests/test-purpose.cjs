@@ -19,5 +19,20 @@ test('home shows the goals of a student, or the role\'s own card, and nothing be
   assert.equal(P.homeHtml('ko',[]),'');
   const form=P.chipsHtml('ko',['teacher']);
   assert.match(form,/type="radio" name="pprole" value="teacher" checked/);assert.match(form,/무엇을 가르치나요/);assert.doesNotMatch(form,/pp-goals" hidden/);
-  assert.match(P.chipsHtml('ko',[]),/class="pp-step pp-goals" hidden/);
+  /* the form: a role, any subjects, one of the five goals */
+  const empty=P.chipsHtml('ko',[]);
+  assert.equal((empty.match(/name="ppsubj"/g)||[]).length,8);
+  assert.deepEqual([...empty.matchAll(/type="radio" name="purpose" value="(\w+)"/g)].map(m=>m[1]),['univ','ap','jee','contest','olympiad']);
+});
+
+test('subjects are kept with the goals, in a fixed order, and the goal sets the practice level',()=>{
+  assert.deepEqual(P.clean(['math','olympiad','phys','student']),['student','olympiad','phys','math']);
+  assert.deepEqual(P.clean(['chem']),['student','chem'],'a subject alone reads as a student');
+  assert.deepEqual(P.subjectsOf(['teacher','ap','bio','phys']),['phys','bio']);
+  assert.deepEqual(P.TRACKS.map(t=>P.TRACK_LEVEL[t]),['L4','L1','L2','L1','L3']);
+  const cards=h=>[...h.matchAll(/data-purpose="(\w+)"/g)].map(m=>m[1]);
+  assert.deepEqual(cards(P.homeHtml('ko',['student','olympiad','phys','chem'])),['olympiad','phys','chem']);
+  /* the server keeps the same keys */
+  const src=require('fs').readFileSync(require('path').join(__dirname,'../community/src/learner-profile.js'),'utf8');
+  assert.deepEqual(JSON.parse(/PURPOSE_SUBJECTS = Object\.freeze\((\[[^\]]*\])/.exec(src)[1].replace(/'/g,'"')),P.SUBJECTS.map(x=>x.k));
 });

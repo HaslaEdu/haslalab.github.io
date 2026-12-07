@@ -12,17 +12,17 @@
           mon: "월별문제", monB: "이번 달 문제", monS: "매달 새 문제 · 랭킹", ai: "AI에게 묻기", aiB: "AI 하늘", aiS: "개념·풀이·사이트 사용법",
           cont: "이어서 하기", contGo: "이어서 →", last: "마지막으로 연 실험", also: "최근", search: "검색", ph: "대회, 연도, 실험, 이론 문제, 메뉴 검색…",
           none: q => `"${q}"에 맞는 결과가 없습니다. 대회 이름(IPhO)이나 연도(2017)로 찾아보세요.`, nav: "↑↓ 이동", open: "Enter 열기", esc: "Esc 닫기",
-          kind: { comp: "대회", year: "연도", exp: "실험", thy: "이론", page: "메뉴", recent: "최근", text: "본문" },
+          kind: { comp: "대회", year: "연도", exp: "실험", thy: "이론", page: "메뉴", recent: "최근", text: "본문", ps: "문제", sug: "추천", unit: "단원" },
           done: "해 봄", all: "전체", todo: "안 해 본 것만", ago: t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; },
-          pages: [["홈", "#/"], ["아카이브 · 대회 목록", "#/comps"], ["학습", "#/learn"], ["오늘의 문제", "#/learn/practice"], ["로드맵", "#/learn/roadmap"], ["강좌", "#/learn/courses"], ["시뮬레이션", "#/learn/lab"], ["개념 노트", "#/learn/guide"], ["워크샵", "#/workshop"], ["문제 제작", "#/workshop/make"], ["문제 직접 쓰기", "#/workshop/make?tab=write"], ["작품 공유", "#/workshop/share"], ["그림 제작", "#/workshop/draw"], ["전산물리 제작", "#/workshop/create"], ["작품 공유", "#/workshop/share"], ["보관함", "#/workshop/storage"], ["문제 검색", "#/learn/physics/search"], ["문제 제작소", "#/learn/physics/studio"],
+          pages: [["홈", "#/"], ["문제 · 레이팅별 기출", "#/problems"], ["아카이브 · 대회 목록", "#/comps"], ["학습", "#/learn"], ["오늘의 문제", "#/learn/practice"], ["로드맵", "#/learn/roadmap"], ["강좌", "#/learn/courses"], ["시뮬레이션", "#/learn/lab"], ["개념 노트", "#/learn/guide"], ["워크샵", "#/workshop"], ["문제 제작", "#/workshop/make"], ["문제 직접 쓰기", "#/workshop/make?tab=write"], ["작품 공유", "#/workshop/share"], ["그림 제작", "#/workshop/draw"], ["전산물리 제작", "#/workshop/create"], ["작품 공유", "#/workshop/share"], ["보관함", "#/workshop/storage"], ["문제 검색", "#/learn/physics/search"], ["문제 제작소", "#/learn/physics/studio"],
                   ["월별문제", "#/monthly"], ["랭킹", "#/rank"], ["커뮤니티", "#/community"], ["소개", "#/about"], ["로그인", "#/login"], ["내 정보", "#/me"]] },
     en: { exp: "Experiments", expB: "Open a virtual bench", expS: n => `${n} experiments by competition and year`, thy: "Past papers", thyB: "Theory by competition", thyS: "Papers, solutions, answer sheets, exam mode",
           mon: "Monthly problem", monB: "This month's problem", monS: "A new problem each month · ranking", ai: "Ask the AI", aiB: "Haneul AI", aiS: "Concepts, solutions, using the site",
           cont: "Continue", contGo: "Continue →", last: "Last opened", also: "Recent", search: "Search", ph: "Search competitions, years, experiments, theory, pages…",
           none: q => `Nothing matches "${q}". Try a competition (IPhO) or a year (2017).`, nav: "↑↓ move", open: "Enter open", esc: "Esc close",
-          kind: { comp: "Comp", year: "Year", exp: "Exp", thy: "Theory", page: "Page", recent: "Recent", text: "Text" },
+          kind: { comp: "Comp", year: "Year", exp: "Exp", thy: "Theory", page: "Page", recent: "Recent", text: "Text", ps: "Problem", sug: "Try", unit: "Unit" },
           done: "Done", all: "All", todo: "Not tried yet", ago: t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; },
-          pages: [["Home", "#/"], ["Archive · competitions", "#/comps"], ["Learn", "#/learn"], ["Today's problems", "#/learn/practice"], ["Roadmap", "#/learn/roadmap"], ["Courses", "#/learn/courses"], ["Simulations", "#/learn/lab"], ["Concept notes", "#/learn/guide"], ["Workshop", "#/workshop"], ["Problems", "#/workshop/make"], ["Write a problem", "#/workshop/make?tab=write"], ["Showcase", "#/workshop/share"], ["Figures", "#/workshop/draw"], ["Computational physics", "#/workshop/create"], ["Showcase", "#/workshop/share"], ["Storage", "#/workshop/storage"], ["Search problems", "#/learn/physics/search"], ["Problem Studio", "#/learn/physics/studio"],
+          pages: [["Home", "#/"], ["Problems · rated past papers", "#/problems"], ["Archive · competitions", "#/comps"], ["Learn", "#/learn"], ["Today's problems", "#/learn/practice"], ["Roadmap", "#/learn/roadmap"], ["Courses", "#/learn/courses"], ["Simulations", "#/learn/lab"], ["Concept notes", "#/learn/guide"], ["Workshop", "#/workshop"], ["Problems", "#/workshop/make"], ["Write a problem", "#/workshop/make?tab=write"], ["Showcase", "#/workshop/share"], ["Figures", "#/workshop/draw"], ["Computational physics", "#/workshop/create"], ["Showcase", "#/workshop/share"], ["Storage", "#/workshop/storage"], ["Search problems", "#/learn/physics/search"], ["Problem Studio", "#/learn/physics/studio"],
                   ["Monthly problem", "#/monthly"], ["Ranking", "#/rank"], ["Community", "#/community"], ["About", "#/about"], ["Sign in", "#/login"], ["My page", "#/me"]] }
   };
   const T = () => TX[L()];
@@ -94,32 +94,60 @@
       const c = DATA[key], full = (c.full && (c.full[lg] || c.full.ko)) || "";
       out.push({ k: "thy", label: `${c.abbr} · ${lg === "ko" ? "이론 문제" : "theory papers"}`, href: `#/${key}`, track: "thy", hay: `${c.abbr} ${full} 이론 기출 theory papers` });
     }
+    /* the Learn units (learn-path.js): each opens its practice */
+    const LP = window.HL_LEARN_PATH;
+    if (LP && Array.isArray(LP.AREAS)) for (const a of LP.AREAS) for (const st of a.subtopics || []) {
+      const an = (a.name && (a.name[lg] || a.name.en)) || a.key, sn = (st.name && (st.name[lg] || st.name.en)) || st.key;
+      out.push({ k: "unit", label: `${an} · ${sn}`, href: `#/learn/practice?unit=${a.key}/${st.key}`,
+        hay: `${a.name ? a.name.ko + " " + a.name.en : ""} ${st.name ? st.name.ko + " " + st.name.en : ""} ${(st.kw || []).join(" ")}` });
+    }
+    /* the rated olympiad problems (problemset.js), once its list has loaded */
+    const P = window.HL_PROBLEMSET, ps = P && P.items && P.items();
+    if (ps) for (const p of ps) out.push({ k: "ps", label: `${p.title} · ${P.contestName(p.c)} ${p.y} · ${p.r}`, href: `#/problems?open=${encodeURIComponent(p.id)}`,
+      hay: `${p.title} ${P.contestName(p.c)} ${p.y} ${p.code} ${p.tags.join(" ")} ${P.fieldName(p.field, true)} ${P.fieldName(p.field, false)}` });
     index = out; indexLang = lg;
+  }
+  /* which part of the site the search was opened from: the Olympiad section puts contests first, everywhere else
+     the pages and the rated problems come first and contests last */
+  function olySection() {
+    const first = (location.hash.replace(/^#\/?/, "").split(/[/?]/)[0] || "");
+    return ["olympiad", "archive", "comps", "monthly", "weekly", "rank", "hpho", "lab"].includes(first) || (hasData() && !!DATA[first]);
+  }
+  /* suggested searches for an empty box, by section */
+  function suggestions() {
+    const ko = L() === "ko";
+    return olySection() ? ["IPhO 2025", "APhO", "EuPhO", "Physics Cup", "NBPhO", ko ? "광학" : "optics"]
+      : ko ? ["역학", "회로", "단진동", "열역학", "상대론", "광학"] : ["rigid body", "circuit", "oscillation", "thermodynamics", "relativity", "optics"];
   }
   const norm = s => String(s).toLowerCase().replace(/\s+/g, " ");
   function find(q) {
     if (!index || indexLang !== L()) buildIndex();
     const words = norm(q).trim().split(" ").filter(Boolean);
     if (!words.length) {
-      const r = recent().slice(0, 4).map(x => ({ k: "recent", label: x.title, href: simHref(x.file), ext: true }));
-      return r.concat(index.filter(i => i.k === "page").slice(0, 8 - r.length));
+      const sug = suggestions().map(w => ({ k: "sug", label: w, fill: w }));
+      const r = recent().slice(0, 3).map(x => ({ k: "recent", label: x.title, href: simHref(x.file), ext: true }));
+      return sug.concat(r, index.filter(i => i.k === "page").slice(0, 5));
     }
-    const order = { comp: 0, page: 1, exp: 2, thy: 3, year: 4 }, hits = [];
+    const oly = olySection();
+    const order = oly ? { comp: 0, ps: 1, page: 2, exp: 3, thy: 4, year: 5, unit: 6 } : { page: 0, unit: 1, ps: 3, exp: 4, thy: 5, comp: 6, year: 7 }, hits = [];
     for (const it of index) {
       const h = norm(it.hay); let s = 0, ok = true;
       for (const w of words) { const at = h.indexOf(w); if (at < 0) { ok = false; break; } s += at === 0 ? 0 : at < 6 ? 1 : 2; }
       if (ok) hits.push([s * 10 + order[it.k], it]);
     }
     const q2 = encodeURIComponent(q.trim()), lg = L();
-    return hits.sort((a, b) => a[0] - b[0]).slice(0, 7).map(h => h[1]).concat(
-      { k: "text", label: lg === "ko" ? `대회 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in contest problems`, href: `#/archive/contests/phys?q=${q2}` },
-      { k: "text", label: lg === "ko" ? `교재 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in textbook problems`, href: `#/archive/books/phys?q=${q2}` },
-      { k: "text", label: lg === "ko" ? `연습 문제에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in practice problems`, href: `#/learn/physics/search?q=${q2}` },
-      { k: "text", label: lg === "ko" ? `작품 공유(회원 문제)에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in members' problems`, href: `#/workshop/share?type=set&q=${q2}` });
+    const contest = { k: "text", label: lg === "ko" ? `대회 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in contest problems`, href: `#/archive/contests/phys?q=${q2}` },
+      rated = { k: "text", label: lg === "ko" ? `레이팅별 문제에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in rated problems`, href: `#/problems?q=${q2}` },
+      books = { k: "text", label: lg === "ko" ? `교재 문제 본문에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in textbook problems`, href: `#/archive/books/phys?q=${q2}` },
+      practice = { k: "text", label: lg === "ko" ? `연습 문제에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in practice problems`, href: `#/learn/physics/search?q=${q2}` },
+      members = { k: "text", label: lg === "ko" ? `작품 공유(회원 문제)에서 「${q.trim()}」 찾기` : `Find “${q.trim()}” in members' problems`, href: `#/workshop/share?type=set&q=${q2}` };
+    return hits.sort((a, b) => a[0] - b[0]).slice(0, 7).map(h => h[1]).concat(oly ? [contest, rated, books, practice, members] : [rated, practice, members, books, contest]);
   }
   let pal = null, sel = 0, items = [];
   function go(it) {
-    if (!it) return; close();
+    if (!it) return;
+    if (it.fill) { pal.input.value = it.fill; sel = 0; paint(); pal.input.focus(); return; }
+    close();
     if (it.ext) { location.href = it.href; return; }
     if (it.track) { try { localStorage.setItem("hlTrack", it.track); } catch (e) {} }
     if (location.hash === it.href) { if (it.track && typeof setTrack === "function") setTrack(it.track); } else location.hash = it.href;
@@ -134,6 +162,8 @@
   function open() {
     if (pal) { pal.input.focus(); return; }
     index = null;                                        /* theory papers may have loaded since the last search */
+    const P = window.HL_PROBLEMSET;
+    if (P && !P.items()) P.load().then(() => { index = null; if (pal) paint(); }, () => {});
     const t = T(), dim = document.createElement("div"); dim.className = "hlx-dim";
     dim.innerHTML = `<div class="hlx-pal" role="dialog" aria-modal="true" aria-label="${t.search}"><input type="search" id="hlxQ" placeholder="${esc(t.ph)}" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="hlxList"><ul id="hlxList" role="listbox"></ul><div class="f"><span>${t.nav}</span><span>${t.open}</span><span>${t.esc}</span></div></div>`;
     document.body.append(dim);
@@ -168,12 +198,13 @@
   const ICONS = { "#/learn/practice": '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "#/me": '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>', "#/": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/>', "#/olympiad": '<circle cx="12" cy="14.5" r="5"/><path d="M8.5 4l2.5 5.5M15.5 4L13 9.5M12 12.5v4"/>', "#/comps": '<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
     "#/learn": '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v4.5c3 2 7 2 10 0V10"/>', "#/monthly": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M9 3v4M15 3v4"/>',
     "#/workshop": '<path d="M14.5 5.5a3.5 3.5 0 0 0 4.4 4.4l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.6-8.6"/><path d="M6 6l3 3"/>',
+    "#/problems": '<path d="M5 6h14M5 12h14M5 18h9"/><path d="M17 16l1.5 1.5L21 15"/>',
     "#/community": '<path d="M4.5 5h15v10.5H10L5.5 19z"/>', "#/about": '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>' };
   function tabs() {
     const nav = document.getElementById("nav"); if (!nav) return;
     let bar = document.getElementById("hlxTabs");
     if (!bar) { bar = document.createElement("div"); bar.id = "hlxTabs"; bar.setAttribute("role", "navigation"); document.body.append(bar); }
-    /* six places: Home, Practice, Learn, Olympiad, Workshop and Me (index.html's sitePhoneMenu); search stays in the header as an icon.
+    /* six places: Home, Problems, Practice, Olympiad, Community and Me (index.html's sitePhoneMenu); search stays in the header as an icon.
        Without that list (an older cached page) the bar copies the top menu. */
     const menu = window.HL_SITE_MENU, items = menu && Array.isArray(menu.items) ? menu.items
       : [...nav.querySelectorAll("a")].map(a => ({ href: a.getAttribute("href"), label: a.textContent.trim(), on: a.classList.contains("on") }));
@@ -212,29 +243,32 @@
     a.title = L() === "en" ? "Go to HaslaEdu" : "하슬라에듀로 이동";
   }
 
-  /* ── time-bound news: one line under the header on the home and Olympiad pages, never a dialog. Closing it is
-     remembered on this device for that notice; it ends by itself. ── */
+  /* ── time-bound news: one line under the header in the Olympiad section only, never a dialog. It shows once per visit
+     (closing it hides it until the next visit); "다시 보지 않기" hides it for good on this device. It ends by itself. ── */
   const NOTICE_TEXT = {
-    ko: { text: "11월 월별문제 마감을 12월 31일까지 늘렸습니다. 상위 3명은 AI 채점 토큰 9·6·3개를 받습니다.", go: "월별문제 보기", close: "알림 닫기" },
-    en: { text: "The November Monthly Problems now close on December 31. The top 3 get 9, 6 and 3 AI-grading tokens.", go: "See the Monthly Problems", close: "Dismiss" } };
+    ko: { text: "11월 월별문제 마감을 12월 31일까지 늘렸습니다. 상위 3명은 AI 채점 토큰 9·6·3개를 받습니다.", go: "월별문제 보기", close: "알림 닫기", never: "다시 보지 않기" },
+    en: { text: "The November Monthly Problems now close on December 31. The top 3 get 9, 6 and 3 AI-grading tokens.", go: "See the Monthly Problems", close: "Dismiss", never: "Don't show again" } };
   const NOTICE = { key: "hl-notice-2026-12-monthly-extended", until: Date.parse("2027-01-01T00:00:00+09:00"), href: "#/monthly" };
-  /* where the banner may appear: home and the Olympiad home, nowhere else (no exam, no account page) */
-  const noticeRoute = (first, second) => !first || (first === "olympiad" && !second);
+  /* where the banner may appear: the Olympiad home and the archive, nowhere else (not home, no exam, no account page) */
+  const noticeRoute = (first, second) => (first === "olympiad" && second !== "exam") || first === "archive" || first === "comps";
   function noticeHtml(lg, at) {
     if ((at || Date.now()) >= NOTICE.until) return "";
     const t = NOTICE_TEXT[lg] || NOTICE_TEXT.ko;
-    return `<aside class="ds-banner" data-notice="${NOTICE.key}" aria-label="${lg === "en" ? "Notice" : "알림"}"><p>${esc(t.text)} <a href="${NOTICE.href}">${esc(t.go)}</a></p>` +
+    return `<aside class="ds-banner" data-notice="${NOTICE.key}" aria-label="${lg === "en" ? "Notice" : "알림"}"><p>${esc(t.text)} <a href="${NOTICE.href}">${esc(t.go)}</a> <button type="button" class="ds-banner-never" data-notice-never>${esc(t.never || t.close)}</button></p>` +
       `<button type="button" class="ds-icon-btn" data-notice-close aria-label="${esc(t.close)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></aside>`;
   }
   function notice(first, second) {
     if (!noticeRoute(first, second)) return;
-    try { if (localStorage.getItem(NOTICE.key) === "never") return; } catch (e) {}
+    try { if (localStorage.getItem(NOTICE.key) === "never" || sessionStorage.getItem(NOTICE.key) === "shown") return; } catch (e) {}
     const view = document.getElementById("view"), shell = view && view.querySelector(".shell");
     if (!shell || shell.querySelector(".ds-banner")) return;
     const html = noticeHtml(L()); if (!html) return;
     shell.insertAdjacentHTML("afterbegin", html);
     const box = shell.querySelector(".ds-banner");
-    box.querySelector("[data-notice-close]").addEventListener("click", () => { try { localStorage.setItem(NOTICE.key, "never"); } catch (e) {} box.remove(); });
+    /* seen once this visit: the next page of the section goes without it */
+    try { sessionStorage.setItem(NOTICE.key, "shown"); } catch (e) {}
+    box.querySelector("[data-notice-close]").addEventListener("click", () => box.remove());
+    box.querySelector("[data-notice-never]").addEventListener("click", () => { try { localStorage.setItem(NOTICE.key, "never"); } catch (e) {} box.remove(); });
   }
 
   window.HL_UX = {

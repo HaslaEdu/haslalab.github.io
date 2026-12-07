@@ -109,3 +109,15 @@ test('purposes: several at once, only known ones, saved without a country or goa
   const back=await readLearner(env,21);assert.deepEqual(back.purposes,['student','ap','jee']);assert.equal(back.country,null);
   assert.deepEqual((await route('/api/me/learner/purposes','PUT',{purposes:[]},me)).purposes,[],'all may be cleared');
 });
+
+test('subjects ride with the purposes; the country has its own call and keeps the daily goal', async()=>{
+  const {env,route}=setup(),me={id:31};
+  assert.deepEqual((await route('/api/me/learner/purposes','PUT',{purposes:['math','olympiad','phys','student','alchemy']},me)).purposes,['student','olympiad','phys','math']);
+  await fails(route('/api/me/learner/country','PUT',{country:'KR'},null),'login_required');
+  await fails(route('/api/me/learner/country','GET',{},me),'method_not_allowed');
+  await fails(route('/api/me/learner/country','PUT',{country:'XX'},me),'bad_country');
+  assert.equal((await route('/api/me/learner/country','PUT',{country:'kr'},me)).country,'KR');
+  await route('/api/me/learner','PUT',{country:'KR',daily_goal:20},me);
+  await route('/api/me/learner/country','PUT',{country:'US'},me);
+  const back=await readLearner(env,31);assert.equal(back.country,'US');assert.equal(back.daily_goal,20);assert.deepEqual(back.purposes,['student','olympiad','phys','math']);
+});

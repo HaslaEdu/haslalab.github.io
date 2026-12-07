@@ -107,24 +107,25 @@ test('the search page forwards only a valid topic and difficulty to the search f
   q=new URLSearchParams(src.split('?')[1]);assert.equal(q.get('subject'),null);assert.equal(q.get('stars'),null);
 });
 
-test('the top menu has five places (the logo is Home): Practice, Learn, Olympiad, Workshop, Community; the current one is marked',()=>{
+test('the top menu: Home, Problems, Practice, Learn, Olympiad, Community; the current one is marked',()=>{
   const a=app('#/');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn'],['learn','#/learn/lab','#/learn'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
       ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
-      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
+      ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop',null],['workshop','#/workshop/make',null],['problems','#/problems','#/problems'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
-      assert.deepEqual(links(a.nav()),['#/learn/practice','#/learn','#/olympiad','#/workshop','#/community'],hash);
-      assert.equal((a.nav().match(/class="on"/g)||[]).length,on?1:0,hash);
+      const top=active==='home'?'#/':on;
+      assert.deepEqual(links(a.nav()),['#/','#/problems','#/learn/practice','#/learn','#/olympiad','#/community'],hash);
+      assert.equal((a.nav().match(/class="on"/g)||[]).length,top?1:0,hash);
       if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
-      /* the phone bar: Home, Practice, Learn, Olympiad, Community, Me (Workshop lives under Me on a phone); one is current where the page belongs to one */
+      /* the phone bar: Home, Problems, Practice, Olympiad, Community, Me (Workshop lives under Me on a phone, Learn is home's first link) */
       const phone=a.run('window.HL_SITE_MENU');
-      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/learn','#/olympiad','#/community','#/me'],hash);
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/problems','#/learn/practice','#/olympiad','#/community','#/me'],hash);
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
-      assert.deepEqual(cur,active==='home'?['#/']:active==='me'||active==='workshop'?['#/me']:on?[on]:[],hash);
+      assert.deepEqual(cur,active==='home'?['#/']:active==='me'||active==='workshop'?['#/me']:on&&on!=='#/learn'?[on]:[],hash);
     }
-    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','연습','학습','올림피아드','커뮤니티','나']:['Home','Practice','Learn','Olympiad','Community','Me']);
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','문제','연습','올림피아드','커뮤니티','나']:['Home','Problems','Practice','Olympiad','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
     assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');
@@ -171,8 +172,8 @@ test('the Learn bar: roadmap, courses, guide, lab, in that order; old routes mar
 });
 
 const PLAIN=/—|unlock|seamless|elevate|comprehensive|empower|journey|잠금 해제|원활|한 단계 높/i;
-test('the home page, first visit: one h1, one button to practice, a tour, the real counts in a line, three places to start, then one feature stage, the achievements and the team',()=>{
-  const a=app('#/');a.context.HL_HOME_SHOW=a.context.window.HL_HOME_SHOW=require('../home-show.js');
+test('the home page, first visit: one h1, a button to the rated problems and one to the practice of the day, a tour, the real counts in a line, three places to start, then the rated problems, the achievements and the team',()=>{
+  const a=app('#/');a.context.HL_HOME_SHOW=a.context.window.HL_HOME_SHOW=require('../home-show.js');a.context.window.HL_PROBLEMSET={};
   const counts=require('../tools/build-courses.cjs').build().counts;
   assert.deepEqual({...a.run('PRACTICE_COUNTS')},counts,'the practice counts are what practice/ holds');
   assert.equal(a.run('homeReturning()'),false,'no account and no practice on this device: the first-visit page');
@@ -183,8 +184,9 @@ test('the home page, first visit: one h1, one button to practice, a tour, the re
     assert.doesNotMatch(html,/<iframe|practice\.html/,'today\'s problem is not embedded');
     assert.equal((html.match(/class="hm-start"/g)||[]).length,1,'one primary button');
     assert.doesNotMatch(html,/ds-btn primary/,'and no other');
-    assert.match(html,/<a class="hm-start" href="#\/learn\/practice">/);
-    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*첫 문제 풀기/:/Physics problems at your level[\s\S]*No account needed[\s\S]*Solve your first problem/);
+    assert.match(html,/<a class="hm-start" href="#\/problems">/);
+    assert.match(html,/<a class="hm-start hm-start2" href="#\/learn\/practice">/);
+    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*문제 고르기[\s\S]*오늘의 연습/:/Physics problems at your level[\s\S]*No account needed[\s\S]*Pick a problem[\s\S]*Today's practice/);
     assert.match(html,/<button type="button" class="hm-tour-btn" data-tour>/,'the tour is a button, never a route');
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
     /* the numbers are the site's own, in one line of text */
@@ -194,11 +196,9 @@ test('the home page, first visit: one h1, one button to practice, a tour, the re
     assert.deepEqual(links(paths),['#/learn','#/olympiad','#/workshop','https://haslaedu.kr/']);
     /* no running experiment here (the Olympiad home has it), no label pills above headings, no row of big numbers */
     assert.doesNotMatch(html,/id="deflect"|hm-eyebrow|hm-kicker|hm-nums|hm-screen/);
-    /* the features on one stage: six tabs, six panes, each pane one link and its drawing */
-    const show=/<div class="hs-show"[\s\S]*?<\/section>/.exec(html)[0];
-    assert.equal((show.match(/role="tab"/g)||[]).length,6);assert.equal((show.match(/role="tabpanel"/g)||[]).length,6);
-    assert.equal((show.match(/aria-selected="true"/g)||[]).length,1);
-    assert.deepEqual(links(show),['#/learn/practice','#/lab','#/archive/contests','#/learn/lab','#/workshop','#/community']);
+    /* the rated problems, filled in after mounting; the showcase stage is gone */
+    assert.match(html,/<section class="hm-block hm-ps"[\s\S]*<ol class="hm-ps-list" id="hmPs"><\/ol>[\s\S]*href="#\/problems"/);
+    assert.doesNotMatch(html,/class="hs-show"/);
     /* the achievements, graded, nothing earned on a new device, the Haneul ones hiding their rule */
     const A2=require('../home-show.js').achievements(language,require('../home-show.js').record());
     assert.equal((html.match(/class="hs-ach t-/g)||[]).length,A2.length);assert.ok(A2.length>=30);

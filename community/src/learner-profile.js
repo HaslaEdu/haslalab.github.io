@@ -24,12 +24,15 @@ export const LEARNER_SAVES_PER_DAY = 20, DAILY_PREFS_SAVES_PER_DAY = 60, PURPOSE
    The older 'prof' is read as 'teacher' (teachers and professors are one role now). */
 export const PURPOSE_ROLES = Object.freeze(['student', 'teacher']);
 export const PURPOSE_GOALS = Object.freeze(['olympiad', 'contest', 'ap', 'jee', 'univ', 'school']);
-export const PURPOSES = Object.freeze([...PURPOSE_ROLES, ...PURPOSE_GOALS]);
+/* the subjects the member studies or teaches (the olympiad section's subjects): any of them, after the goals */
+export const PURPOSE_SUBJECTS = Object.freeze(['phys', 'chem', 'bio', 'earth', 'astro', 'math', 'info', 'sci']);
+export const PURPOSES = Object.freeze([...PURPOSE_ROLES, ...PURPOSE_GOALS, ...PURPOSE_SUBJECTS]);
 export const cleanPurposes = v => {
   if (!Array.isArray(v) || v.length > 20 || !v.every(k => typeof k === 'string')) return null;
   const list = v.map(k => k === 'prof' ? 'teacher' : k), goals = PURPOSE_GOALS.filter(k => list.includes(k));
-  const role = list.find(k => PURPOSE_ROLES.includes(k)) || (goals.length ? 'student' : null);
-  return role ? [role, ...goals] : [];
+  const subjects = PURPOSE_SUBJECTS.filter(k => list.includes(k));
+  const role = list.find(k => PURPOSE_ROLES.includes(k)) || (goals.length || subjects.length ? 'student' : null);
+  return role ? [role, ...goals, ...subjects] : [];
 };
 
 export const LEARNER_SCHEMA = [
@@ -117,6 +120,21 @@ export function createLearnerRouter({ HttpError, needUser, limit, now, bad }) {
       await env.DB.prepare('INSERT INTO learner_profile(user_id,purposes,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET purposes=excluded.purposes')
         .bind(me.id, JSON.stringify(purposes), t).run();
       return { purposes };
+    }
+    /* the country alone: account information, asked once on the first visit and carried into the account at sign-up */
+    if (p === '/api/me/learner/country') {
+      needUser(me);
+      if (m !== 'PUT' && m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      let data = body;
+      if (m === 'PUT' && (!data || !Object.keys(data).length) && req?.json) data = await req.json().catch(() => null);
+      const country = typeof data?.country === 'string' ? data.country.trim().toUpperCase() : '';
+      if (!isCountry(country)) bad('bad_country');
+      await limit(env, 'learner:' + me.id, LEARNER_SAVES_PER_DAY, 86400);
+      await ensureLearnerSchema(env);
+      const t = now();
+      await env.DB.prepare('INSERT INTO learner_profile(user_id,country,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET country=excluded.country,updated_at=excluded.updated_at')
+        .bind(me.id, country, t).run();
+      return { country, updated_at: t };
     }
     if (p !== '/api/me/learner') return undefined;
     needUser(me);

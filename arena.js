@@ -1200,6 +1200,7 @@ async function arSettings(root, alive, overview) {
         <div class="set-inline"><input id="arNickIn" name="n" value="${esc(cm.me.nickname)}" required minlength="2" maxlength="16" autocomplete="nickname"><button class="ds-btn primary sm">${T.change}</button></div>
         <small class="set-help">${C.nicknameHelp}</small><span class="cmnick"></span><span class="arinfo" role="status"></span></form>
       ${cm.me.username_setup_available ? `<div class="set-item"><h3>${M.username}</h3><div id="arUsernameSetup"></div></div>` : ""}
+      <div class="set-item" id="cmCountry"></div>
       <div class="set-item" id="hlgProfile"></div>`,
     learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
     login: () => `
@@ -1238,6 +1239,7 @@ async function arSettings(root, alive, overview) {
       try { const r = await cmApi("PATCH", "/me", {nickname: nf.n.value.trim()}); cm.me.nickname = r.nickname; nf.n.value = r.nickname; info.textContent = T.done; arChip();
         const h = root.querySelector("#meName"); if (h) h.textContent = r.nickname; } catch (er) { info.textContent = arErr(er); } };
     if (cm.me.username_setup_available && typeof cmAccountUsername === "function") cmAccountUsername(root.querySelector("#arUsernameSetup"), () => { if (alive()) arMount(); });
+    if (typeof cmCountrySettings === "function") cmCountrySettings(root.querySelector("#cmCountry"), alive); else root.querySelector("#cmCountry")?.remove?.();
     const pub = root.querySelector("#hlgProfile"); if (G?.mountProfileToggle) G.mountProfileToggle(pub, alive); else pub?.remove?.();
   }
   if (sec === "learning") {

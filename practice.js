@@ -649,7 +649,7 @@
   async function contestHome(){
     state.mode='contest';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
-    try{if(!state.contests){const r=await fetch('practice/contests.json');if(!r.ok)throw 0;state.contests=(await r.json()).contests;}}catch(e){failed(contestHome);return;}
+    try{await loadContests();}catch(e){failed(contestHome);return;}
     $('app').innerHTML=`<p class="pick">${tr('contestPick')}</p><div class="areas">${state.contests.map(c=>{
       const total=c.structured||c.problems.length,done=Object.entries(saved.contest.done).filter(([id,v])=>v===1&&id.startsWith(c.key+'-')&&(c.structured?id.includes('~'):!id.includes('~'))).length;
       return `<section class="area"><button type="button" class="unit" data-contest="${c.key}"><span class="name"><b>${esc(nameOf(c.name))}</b><small>${tr('step')} ${c.step} · ${total} ${tr('problems')} · ${done} ${tr('progress')}</small></span><span class="bar"><i style="width:${Math.round(100*done/Math.max(1,total))}%"></i></span></button></section>`;}).join('')}</div>`;
@@ -699,6 +699,8 @@
       p=pool[Math.floor(Math.random()*pool.length)];
     }
     const doneId=item?item.id:p.id,paceItem={id:doneId,s:c.step},tItem={id:doneId,kind:'contest',c:key};
+    /* the skill it counts toward: its physics unit (practice/contest-units.json), the contest only for a whole paper */
+    const skillUnit=state.contestUnits?.[doneId]||'contest/'+key;
     const langs=Object.entries(p.papers).filter(([,u])=>safe(u)),pref=langs.find(([l])=>l===state.lang)||langs[0];
     const sols=Object.entries(p.sols||{}).filter(([,u])=>safe(u));
     const label=item?`${item.year} · ${p.key}${item.key&&item.key!==p.key?' · '+item.key:''}`:`${p.year} · ${p.key}`;
@@ -715,7 +717,7 @@
       <div class="foot"><span class="src">${sols.length?`${tr('solution')}: `+sols.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${L[l]||l} ↗</a>`).join(' · '):tr('noContestSol')}${item?' · '+tr('transcribed'):''}</span>
         ${daily?dailyFoot():`<span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span>`}</div></div>`;
     startPace(paceItem);wireTools(tItem,nameOf(c.name)+' · '+label);
-    wireWritten(tItem,{source:'contest',mode:'contest',unit:'contest/'+key,step:c.step,xpItem:{kind:'contest',s:c.step},open:!!item&&writtenDefault(true),noText:!item,
+    wireWritten(tItem,{source:'contest',mode:'contest',unit:skillUnit,step:c.step,xpItem:{kind:'contest',s:c.step},open:!!item&&writtenDefault(true),noText:!item,
       gradeItem:()=>({id:doneId,source:'contest',q:(title?title+'\n\n':'')+item.b.filter(b=>b.t).map(b=>b.t).join('\n\n')}),
       answered:()=>s?s.answered:W.locked,solve:()=>{saved.contest.done[doneId]=1;},miss:()=>{saved.contest.done[doneId]=0;},
       lock:ok=>{if(s)s.answered=true;W.locked=true;['good','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});ready(ok);reportHeight();}});
@@ -738,11 +740,11 @@
     $('app').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{$('pdf').hidden=false;showPdf(b.dataset.pdf);$('openPdf').href=b.dataset.pdf;$('app').querySelectorAll('[data-pdf]').forEach(x=>x.classList.toggle('cur',x===b));});
     if(!item)showPdf(pref[1]);
     $('quit').onclick=s?s.back:contestHome;
-    $('skip').onclick=()=>{if(s?.answered)return;record(doneId,'contest','contest/'+key,c.step,'skip');if(s){if(daily)flash(tr('dSkipNote')+' →');s.skipped=(s.skipped||0)+1;s.n--;next();return;}contestShow(key,doneId);};
+    $('skip').onclick=()=>{if(s?.answered)return;record(doneId,'contest',skillUnit,c.step,'skip');if(s){if(daily)flash(tr('dSkipNote')+' →');s.skipped=(s.skipped||0)+1;s.n--;next();return;}contestShow(key,doneId);};
     $('next').onclick=()=>s?next():contestShow(key,doneId);
     const mark=ok=>{if(W.locked&&W.item===tItem)return;W.locked=true;if(s){if(s.answered)return;s.answered=true;if(ok){s.right++;s.xp+=20+5*c.step;}}
       stopPace(paceItem);noteOutcome({id:doneId,kind:'contest',c:key},ok?'right':'wrong');
-      saved.contest.done[doneId]=ok?1:0;record(doneId,'contest','contest/'+key,c.step,ok?'solved':'missed');studied(ok?20+5*c.step:2);['good','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});ready(ok);
+      saved.contest.done[doneId]=ok?1:0;record(doneId,'contest',skillUnit,c.step,ok?'solved':'missed');studied(ok?20+5*c.step:2);['good','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});ready(ok);
       $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):tr('missedIt')}</p>`;reportHeight();};
     if($('good')){$('good').onclick=()=>mark(true);$('miss').onclick=()=>mark(false);}
     /* a daily competition problem is marked from the working; where it cannot be (no account, or no markings left
@@ -794,9 +796,10 @@
     const field=[...BANK_FIELDS].sort((x,y)=>areaRating(BANK_AREA[x[0]])-areaRating(BANK_AREA[y[0]]))[0];
     const fieldStars=Math.max(1,Math.min(5,ratingStep(areaRating(BANK_AREA[field[0]]))-3));
     const best=Math.max(START,...Object.values(saved.skills).map(k=>k.rating)),bestStep=ratingStep(best);
-    let contests=state.contests;try{if(!contests){const r=await fetch('practice/contests.json');contests=state.contests=(await r.json()).contests;}}catch(e){contests=[];}
+    let contests=state.contests;try{if(!contests)contests=await loadContests();}catch(e){contests=[];}
     const contest=[...contests].sort((a,b)=>Math.abs(a.step-(bestStep+3))-Math.abs(b.step-(bestStep+3)))[0];
-    const top=status.filter(x=>x.k).sort((a,b)=>a.r-b.r);
+    /* skills by the physics units everyone uses; older records filed under a contest's name are left out */
+    const top=status.filter(x=>x.k&&!String(x.u).startsWith('contest/')).sort((a,b)=>a.r-b.r);
     const answers=Object.values(saved.skills).reduce((n,k)=>n+(k.n||0),0);
     const placeCard=answers<5&&!saved.diagAt?`<section class="session diagcard"><h2>${tr('diagTitle')}</h2><p class="src">${tr('diagBody')}</p><div class="actions"><button type="button" class="primary" id="diagGo">${tr('diagStart')}</button></div></section>`:'';
     const due=dueNow().length;
@@ -2255,11 +2258,12 @@
     runSet({items,label:tr('weeklyName'),back:todayHome,backLabel:tr('tabToday'),again:todayHome,timer:true});
   }
   /* competition problems transcribed per problem, as set items (self-marked) */
-  async function loadContests(){if(!state.contests){const r=await fetch('practice/contests.json');if(!r.ok)throw new Error('contests');state.contests=(await r.json()).contests;}return state.contests;}
+  async function loadContests(){if(!state.contests){const [r,u]=await Promise.all([fetch('practice/contests.json'),fetch('practice/contest-units.json').catch(()=>null)]);if(!r.ok)throw new Error('contests');state.contests=(await r.json()).contests;
+    try{state.contestUnits=u&&u.ok?(await u.json()).units||{}:{};}catch(e){state.contestUnits={};}}return state.contests;}
   async function allContestItems(){
     if(state.allContest)return state.allContest;
     const cs=await loadContests(),lists=await Promise.all(cs.map(c=>contestItems(c.key)));
-    return state.allContest=cs.flatMap((c,k)=>lists[k].filter(i=>c.problems.some(p=>p.id===i.pdf)).map(i=>({...i,kind:'contest',from:'contest',c:c.key,s:c.step,u:'contest/'+c.key,year:Number(i.year)||0})));
+    return state.allContest=cs.flatMap((c,k)=>lists[k].filter(i=>c.problems.some(p=>p.id===i.pdf)).map(i=>({...i,kind:'contest',from:'contest',c:c.key,s:c.step,u:state.contestUnits?.[i.id]||'contest/'+c.key,year:Number(i.year)||0})));
   }
   /* ── study level: picked in the first questions or on the today page; it picks the pool ── */
   const studyLevel=()=>/^L[1-4]$/.test(saved.studyLevel||'')?saved.studyLevel:H.defaultLevel(saved.profile);

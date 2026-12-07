@@ -1064,7 +1064,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=d8d6f03d7bf7">
+<link rel="stylesheet" href="site-design.css?v=ee4907a3cd7e">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1219,11 +1219,11 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-i18n.js?v=c594acaefe58"></script>
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=57047175e02a"></script>
-<script src="learner-form.js?v=3f26ac6f4a76"></script>
-<script src="purpose.js?v=b1dee01beaf6"></script>
+<script src="learner-form.js?v=ba694710b076"></script>
+<script src="purpose.js?v=eb203d5b3163"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=4c1d7ad6507e"></script>
+<script src="site-catalogue.js?v=c400bfbbe528"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -1234,11 +1234,12 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=c5f6bd2c4e0a"></script>
+<script src="site-ux.js?v=1f4afb202172"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=6b40f197c3f3"></script>
+<script src="problemset.js?v=bddb2be90b72"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
@@ -5191,7 +5192,7 @@ function contestStageNav(key,year=""){
 }
 /* the competitions by subject; each subject shows the logo of its leading olympiad */
 const SUBJ=[
-  {k:"phys", ko:"물리", en:"Physics", logo:"ipho", comps:["ipho","apho","eupho","nbpho","ispho","opho","rmph","usapho","gpho","izho","fipho","bpo","oibf","iypt","wopho","physcup","ortvay","eotvos","plancks","baupc","cpho","rupho","kphe","obf","twpho","inpho","fma","bpho","bphoii","vpho","vntst","aupho","efo","onf","azpho","osn","soif","spho","sphotst","panpho","dpho","jpho","polpho","swpho","capphysics","physicsbowl","jeem","jeea"]},
+  {k:"phys", ko:"물리", en:"Physics", logo:"ipho", comps:["ipho","apho","eupho","nbpho","ispho","opho","rmph","usapho","gpho","izho","fipho","bpo","oibf","iypt","wopho","physcup","ortvay","eotvos","plancks","baupc","cpho","rupho","kphe","obf","twpho","inpho","fma","bpho","bphoii","vpho","vntst","aupho","efo","onf","azpho","osn","soif","spho","sphotst","panpho","dpho","jpho","polpho","swpho","capphysics","physicsbowl"]},
   {k:"chem", ko:"화학", en:"Chemistry", logo:"icho", comps:["icho","imcho","kmchc","usnco"]},
   {k:"bio", ko:"생물", en:"Biology", logo:"ibo", comps:["ibo","mskbo","usabo"]},
   {k:"earth", ko:"지구과학", en:"Earth science", logo:"ieso", comps:["ieso","useso","ceso","jeso"]},
@@ -5201,6 +5202,8 @@ const SUBJ=[
   {k:"info", ko:"정보", en:"Informatics", logo:"ioi", comps:["ioi","usaco"], soon:"IOI"},
 ];
 for(const k of Object.keys(DATA)) if(!SUBJ.some(x=>x.comps.includes(k))) SUBJ.find(x=>x.k==="sci").comps.push(k);   // a new competition, until it is filed
+/* the subjects this visitor chose (purpose.js), in their order; [] when none */
+const mySubjects=()=>{try{return window.HL_PURPOSE?HL_PURPOSE.subjectsOf(HL_PURPOSE.read()):[];}catch(e){return [];}};
 const subjOf=key=>(SUBJ.find(x=>x.comps.includes(RUPHO_ARCHIVE?.isStage(key)?"rupho":key))||SUBJ[0]).k;
 /* Olympiad home: the former HaslaLab home (experiment hero, community and updates, studio). Its sections are in the section bar. */
 function viewOlympiad(){
@@ -5271,7 +5274,9 @@ function archiveCategories(category,subject){
   return `<nav class="archive-categories" aria-label="${lang==="ko"?"아카이브 자료 구분":"Archive categories"}">${[["contests","대회","Contests"],["books","교재","Books"],["schools","학교","Schools"]].map(([key,ko,en])=>`<a href="${archiveHref(key,subject==="sci"&&key!=="contests"?"phys":subject)}"${key===category?' aria-current="page"':""}>${lang==="ko"?ko:en}</a>`).join("")}</nav>`;
 }
 function archiveSubjects(category,subject,scope=""){
-  const d=UI[lang],list=category==="contests"?SUBJ:SUBJ.filter(x=>x.k!=="sci");
+  const d=UI[lang],mine=mySubjects(),all=category==="contests"?SUBJ:SUBJ.filter(x=>x.k!=="sci");
+  /* the subjects chosen on the first-visit sheet come first */
+  const list=[...all.filter(x=>mine.includes(x.k)).sort((a,b)=>mine.indexOf(a.k)-mine.indexOf(b.k)),...all.filter(x=>!mine.includes(x.k))];
   return `<nav class="subjs${category==="contests"?"":" archive-library-subjects"}" aria-label="${d.subjLabel}">${list.map(x=>{
     const count=category==="contests"?x.comps.filter(k=>DATA[k]&&archiveListed(k)&&(!scope||contestScope(k)===scope)).length:null;
     const note=count===null?(category==="books"?(lang==="ko"?"교재 보기":"Books"):(lang==="ko"?"학교 보기":"Schools")):(count?d.subjN(count):d.subjSoon);
@@ -5529,7 +5534,7 @@ function viewHomeFirst(){
       <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
       <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
       <p class="hm-facts" data-hm-facts>${ko?`연습 문제 ${n(C.total)}개, 대회 ${n(A.comps)}곳의 기출, 가상 실험 ${n(A.live)}개`:`${n(C.total)} ${LX("practice problems")}, ${n(A.comps)} ${LX("competitions archived")}, ${n(A.live)} ${LX("virtual experiments")}`}</p>
-      <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"첫 문제 풀기":LX("Solve your first problem")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
+      <p class="hm-acts"><a class="hm-start" href="#/problems">${ko?"문제 고르기":LX("Pick a problem")}</a><a class="hm-start hm-start2" href="#/learn/practice">${ko?"오늘의 연습":LX("Today's practice")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
     </section>
     <section class="hm-start-where" aria-labelledby="hmWhereH"><h2 id="hmWhereH">${ko?"어디서 시작할까요":LX("Where to start")}</h2>
       <ul class="hm-paths">
@@ -5538,8 +5543,8 @@ function viewHomeFirst(){
         ${path("#/workshop",UI[lang].navWork,ko?"선생님: 시험지 만들기, 학급 과제, 동아리":LX("For teachers: papers, class assignments, clubs"))}
         <li><a class="hm-path hm-edu" href="https://haslaedu.kr/" target="_blank" rel="noopener"><b>HaslaEdu</b><span>${ko?"수능·내신과 논술 공부. 하슬라랩 계정으로 로그인합니다":LX("Korean school exams and essay practice. Sign in with your HaslaLab account")}</span><i aria-hidden="true">↗</i></a></li>
       </ul></section>
-    ${S?`<section class="hm-block hm-show" aria-labelledby="hmShowH"><h2 id="hmShowH">${ko?"하슬라랩에서 할 수 있는 것":LX("What you can do here")}</h2>${S.featuresHtml(lang)}</section>
-    <section class="hm-block hm-ach" aria-labelledby="hmAchH"><h2 id="hmAchH">${ko?"업적":LX("Achievements")}</h2>
+    ${homeProblemsBlock()}
+    ${S?`<section class="hm-block hm-ach" aria-labelledby="hmAchH"><h2 id="hmAchH">${ko?"업적":LX("Achievements")}</h2>
       <p class="hm-block-sub">${ko?"문제를 풀면 쌓입니다. 이 기기의 연습 기록으로 셉니다. 조건을 숨긴 업적도 있어요.":LX("Earned by solving problems, counted from this device’s practice record. Some keep their requirement hidden.")}</p>
       <div id="hmAch" class="hm-ach-box">${S.achievementsHtml(lang)}</div>
       <button type="button" class="hm-more-btn" data-ach-all aria-controls="hmAch" aria-expanded="false">${ko?"업적 모두 보기":LX("Show all achievements")}</button></section>
@@ -5573,16 +5578,32 @@ function viewHomeReturning(){
         <div id="hmLastAi"></div>
       </div>
       <div class="hm-col">
+        ${homeProblemsBlock()}
         <div id="ppHome">${ppHomeBlock()}</div>
         ${recent.length?`<section class="ds-card" aria-labelledby="hmNewH"><div class="ds-card-h"><h2 id="hmNewH">${ko?"새로 추가된 기출":LX("New papers")}</h2><a href="#/archive/contests">${ko?"아카이브":LX("Archive")}</a></div>
           <ul class="ds-list">${recent.map(u=>`<li><a class="ds-row" href="${esc(u.href)}"><span class="ds-row-main"><b>${esc(u[lang]||u.en)}</b></span><span class="ds-row-end"><time datetime="${u.date}">${olyShortDate(u.date,ko)}</time></span></a></li>`).join("")}</ul></section>`:""}
-        <p class="hm-more"><a href="#/learn">${UI[lang].navLearn}</a> <a href="#/olympiad">${UI[lang].navOly}</a> <a href="#/workshop">${UI[lang].navWork}</a> <a href="#/community">${UI[lang].navComm}</a></p>
+        <p class="hm-more"><a href="#/problems">${ko?"문제":LX("Problems")}</a> <a href="#/learn">${UI[lang].navLearn}</a> <a href="#/olympiad">${UI[lang].navOly}</a> <a href="#/workshop">${UI[lang].navWork}</a> <a href="#/community">${UI[lang].navComm}</a></p>
       </div>
     </div>
   </div>${adFitBanner("home")}`;
 }
 /* after the first paint: the strip (first visit), "how it works", and for a signed-in learner the synced today card,
    this month's problems and the last AI grading */
+/* home: a few rated olympiad problems near the visitor's rating (problemset.js); the list is filled by mountHome */
+function homeProblemsBlock(){
+  if(!window.HL_PROBLEMSET)return "";
+  const ko=lang==="ko";
+  return `<section class="hm-block hm-ps" aria-labelledby="hmPsH"><h2 id="hmPsH">${ko?"내 레이팅에 맞는 올림피아드 문제":LX("Olympiad problems at your rating")}</h2>
+    <p class="hm-block-sub" id="hmPsSub">${ko?"기출마다 분야와 난이도 레이팅을 붙였습니다. 풀고 결과를 표시하면 레이팅이 바뀝니다.":LX("Every past problem has a field and a difficulty rating. Solve one, mark the result and your rating moves.")}</p>
+    <ol class="hm-ps-list" id="hmPs"></ol><p class="hm-more"><a href="#/problems">${ko?"문제 전체 보기":LX("See all problems")} →</a></p></section>`;
+}
+function mountHomeProblems(){
+  const box=document.getElementById("hmPs");if(!box||!window.HL_PROBLEMSET)return;
+  const P=HL_PROBLEMSET,ko=lang==="ko";
+  P.pick(5).then(list=>{if(!box.isConnected)return;
+    box.innerHTML=list.map(p=>`<li><a href="#/problems?open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(p.title)}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
+  },()=>{box.closest(".hm-ps")?.remove();});
+}
 function mountHome(){
   const box=document.querySelector('[data-home]');if(!box)return;const ko0=lang==="ko";
   const tourBtn=box.querySelector("[data-tour]");if(tourBtn)tourBtn.onclick=()=>window.HL_TOUR?.start(true);
@@ -5590,6 +5611,7 @@ function mountHome(){
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
   ppWire(box);ppSync();
   if(window.HL_PURPOSE&&!HL_PURPOSE.asked()&&!HL_PURPOSE.read().length)setTimeout(()=>{if(box.isConnected&&!document.getElementById("ppSheet"))ppOpen();},600);
+  mountHomeProblems();
   if(box.dataset.home==="first"){window.HL_HOME_SHOW?.mount(box);
     const all=box.querySelector("[data-ach-all]"),ach=document.getElementById("hmAch");
     if(all&&ach)all.onclick=()=>{const open=ach.classList.toggle("all");all.setAttribute("aria-expanded",String(open));all.textContent=open?(ko0?"접기":LX("Show fewer")):(ko0?"업적 모두 보기":LX("Show all achievements"));};
@@ -6004,6 +6026,19 @@ async function wsFetch(method,path,body){
   return r;
 }
 /* the sharing place (#/workshop/share, workshop-share.js): the shell here, the pages drawn by HL_SHARE_PAGE */
+/* 문제 (#/problems, problemset.js): the page's links to one archive problem, worked out once its contest's catalogue is in */
+async function problemsetLinks(c,y,code){
+  if(siteDataLoader){const needs=window.HL_RUNTIME.routeNeeds("#/"+c+"/"+y,{known:Object.keys(window.HL_CATALOGUE.competitions),theory:window.HL_CATALOGUE.theoryKeys,versions:window.HL_CATALOGUE.versions});if(!siteDataLoader.ready(needs))await siteDataLoader.ensure(needs);}
+  const t=thyOf(c,y),year="#/"+c+"/"+y;if(!t)return{year};
+  const f=t.f[code]||(t.f.T1?{}:t.f.T)||{},yr=(compOf(c)?.years||[]).find(x=>String(x.y)===String(y))||{y:Number(y)||y};
+  const pick=v=>typeof v==="string"?v:v&&(v[lang]||v.en);
+  const paper=lang==="ko"&&f.ko?.paper||f.papers?.[lang]||f.papers?.en||f.paper,sol=lang==="ko"&&f.ko?.sol||f.sol;
+  let exam="";try{if(t.f[code]&&compOf(c))exam=theoryHref(c,yr,[code]);}catch(e){}
+  return{paper:paper?thyUrl(pick(paper)):"",sol:sol?thyUrl(pick(sol)):"",exam,year};
+}
+function problemsetCtx(generation){
+  return {ko:lang==="ko",lang,api:cmApi,me:cmLoadMe,av:cmAv,links:problemsetLinks,here:()=>generation===siteRenderSeq};
+}
 function workshopShareCtx(generation){
   return {ko:lang==="ko",uiLang,LX,esc,api:cmApi,base:cmBase,av:cmAv,me:cmLoadMe,here:()=>generation===siteRenderSeq,title:wsTitle("share"),workshop:UI[lang].navWork,adBanner:()=>adFitBanner("primary",true)};
 }
@@ -10902,7 +10937,7 @@ function cmSignup(root){
       <label>${T.password2}<input type="password" name="password2" autocomplete="new-password" required minlength="8"></label>
       <label>${T.email}<span class="cmmail"><input type="email" name="email" autocomplete="email" maxlength="254"><button type="button" class="cmbtn" data-code>${T.sendCode}</button></span><small>${T.emailHelp}</small></label>
       <label>${T.code}<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7"><small data-codeinfo>${T.codeHelp}</small></label>
-      ${cmLF()?`<div class="cmlearner">${cmLF().fieldsHtml(lang,{})}</div>`:""}
+      ${cmLF()?`<div class="cmlearner">${cmLF().fieldsHtml(lang,cmKeptCountry()?{country:cmKeptCountry()}:{},{goal:false})}</div>`:""}
       <ol class="rules">${T.rules.map(r=>`<li>${r}</li>`).join("")}</ol>
       <label class="chk"><input type="checkbox" name="agree"> ${T.agree}</label>
       ${cmConsentHtml()}
@@ -10911,9 +10946,14 @@ function cmSignup(root){
     </form>
     <p class="alt">${T.haveAcc} <a href="#/community/login">${T.login}</a></p></div></div>`;
   const f=root.querySelector("#cmS"), err=f.querySelector(".cmerr"), consentOf=cmConsentWire(f);
-  /* country and daily goal: required with the account, saved with PUT /api/me/learner once it exists */
+  /* the country: account information, filled in from the first-visit sheet; saved with PUT /api/me/learner/country once
+     the account exists. Korea asks the age box too (PIPA), wherever the person signs up from. */
   if(cmLF())cmLF().addStyle(document);
   const readLearner=cmLF()&&f.querySelector(".cmlearner")?cmLF().wire(f.querySelector(".cmlearner"),lang):()=>null;
+  const ageRow=f.querySelector("[data-age]"),countrySel=f.querySelector(".cmlearner select[name=country]");
+  let ipAge=false;cmConsentInfo().then(i=>{ipAge=!!i.age_required;},()=>{});
+  const paintAge=()=>{if(ageRow)ageRow.hidden=!(ipAge||countrySel?.value==="KR");};
+  if(countrySel){countrySel.addEventListener("change",paintAge);setTimeout(paintAge,0);cmConsentInfo().then(paintAge,()=>{});}
   const nickFree=cmNickCheck(f.nickname, root.querySelector("#cmSnick"));
   /* a password account is made only for an address its owner reads: the server mails a 6-digit code (10 minutes,
      5 tries) and the sign-up spends it. The button waits a minute between sends; the server allows 5 an hour.
@@ -10938,9 +10978,10 @@ function cmSignup(root){
     const email=f.email.value.trim(), code=digits(f.code.value);
     if(!email||!f.email.checkValidity()){ err.textContent=cmErr({code:"bad_email"}); f.email.focus(); return; }
     if(!/^\d{6}$/.test(code)){ err.textContent=cmErr({code:"code_required"}); f.code.focus(); return; }
-    const learner=readLearner(); if(cmLF()&&!learner){ err.textContent=cmLearnerMissing(); return; }
-    try{ const signed=await cmApi("POST","/signup",{username:f.username.value.trim(),nickname:f.nickname.value.trim(),password:f.password.value,consent,email,code});
-      if(learner&&signed?.token){ cmTok(signed.token); try{ await cmSaveLearner(learner); }catch(e){ /* asked again on the Learn pages */ } }
+    const learner=readLearner(); if(cmLF()&&!learner){ err.textContent=cmCountryMissing(); return; }
+    if(learner?.country==="KR"&&!consent.age14){ err.textContent=cmErr({code:"age_required"}); return; }
+    try{ const signed=await cmApi("POST","/signup",{username:f.username.value.trim(),nickname:f.nickname.value.trim(),password:f.password.value,consent,email,code,country:learner?.country||undefined});
+      if(learner&&signed?.token){ cmTok(signed.token); try{ await cmSaveCountry(learner.country); }catch(e){ /* asked again on the Learn pages */ } }
       /* a new member answers the Learn questions first (level, goal, exam), unless they came here from somewhere they want to go back to */
       try{ const back=sessionStorage.getItem("hlCmBack")||""; if(!back||back==="#/"||/^#\/(community|learn\/practice)\b/.test(back)&&!/[?&]item=/.test(back)) sessionStorage.setItem("hlCmBack","#/learn/practice?mode=start"); }catch(e){}
       cmAuthDone(signed); }
@@ -11054,7 +11095,8 @@ function cmAccountUsername(root,done){
     if(typeof arChip==='function')arChip();else cmAccountChip();
     if(!signingUp||!cmLF()){done?.();return;}
     root.parentNode?.querySelectorAll?.("[data-cancel-signup]").forEach(x=>x.remove());
-    cmLearner(true).then(v=>v?.country?done?.():cmLearnerStep(root,()=>done?.()),()=>cmLearnerStep(root,()=>done?.()));
+    const kept=cmKeptCountry();
+    cmLearner(true).then(v=>v?.country?done?.():kept?cmSaveCountry(kept).then(()=>done?.(),()=>cmLearnerStep(root,()=>done?.())):cmLearnerStep(root,()=>done?.()),()=>cmLearnerStep(root,()=>done?.()));
   }});
   /* changed one's mind before choosing a username: the half-made account can still be deleted */
   if(cm.me?.username_required===true&&!root.parentNode?.querySelector?.("[data-cancel-signup]")){
@@ -11079,7 +11121,9 @@ function ppOpen(){
   const lf=cmLF(),guest=!token&&lf;if(guest)lf.addStyle(document);
   let stored="";try{stored=localStorage.getItem("hlCountry")||"";}catch(e){}
   /* first visit: language and country, who you are, the level (practice.js reads it: hlStudyLevel) and goals */
-  P.openWelcome(document,{lang,uiLang,countryHtml:guest?lf.fieldsHtml(lang,stored?{country:stored}:{}):"",wireCountry:guest?f=>lf.wire(f,lang):null,
+  /* the country is asked once: not again once this device keeps one, and never of a member (it is on the account) */
+  const askCountry=guest&&!/^[A-Z]{2}$/.test(stored);
+  P.openWelcome(document,{lang,uiLang,countryHtml:askCountry?lf.fieldsHtml(lang,{},{goal:false}):"",wireCountry:askCountry?f=>lf.wire(f,lang):null,
     langs:window.HL_I18N?.LANGS||[],flagSvg:window.HL_I18N?.flagSvg,
     onLang:code=>setLang(code),
     onSave:list=>{ppRepaint();ppSave(list).catch(()=>{});}});
@@ -11114,29 +11158,55 @@ async function cmSaveLearner(value){
   return r;
 }
 const cmLearnerMissing=()=>lang==="ko"?"나라와 하루 목표를 골라 주세요.":"Choose a country and a daily goal.";
+const cmCountryMissing=()=>lang==="ko"?"나라를 골라 주세요.":"Choose your country.";
+/* the country this device keeps from the first-visit sheet (hlCountry), or "" */
+function cmKeptCountry(){try{const c=localStorage.getItem("hlCountry")||"";return /^[A-Z]{2}$/.test(c)&&cmLF()?.isCountry(c)?c:"";}catch(e){return "";}}
+/* the country is account information: its own call, so it never needs a daily goal */
+async function cmSaveCountry(country){
+  const r=await cmApi("PUT","/me/learner/country",{country});
+  try{localStorage.setItem("hlCountry",r.country);}catch(e){}
+  cmLearnerScope="";cmLearnerP=null;
+  return r;
+}
+/* Settings → Profile: the country with the account's other information */
+async function cmCountrySettings(box,alive){
+  const lf=cmLF();if(!box||!lf)return;lf.addStyle(document);
+  const ko=lang==="ko",head=`<h3>${ko?"나라":"Country"}</h3>`;
+  let value=null;try{value=await cmLearner(true);}catch(e){}
+  if(alive&&!alive())return;
+  const cc=value?.country||cmKeptCountry();
+  box.innerHTML=head+`<p class="set-help">${ko?"계정 정보입니다. 대회 일정과 문제 풀기의 기본 시험, 리그 국기에 쓰입니다.":"Part of your account. Used for the olympiad calendar, your default exams in Practice and your flag in the league."}</p>
+    <form id="cmCountryForm">${lf.fieldsHtml(lang,cc?{country:cc}:{},{goal:false})}<div class="set-toggle"><span class="cmerr" role="status"></span><button class="ds-btn primary sm" type="submit">${ko?"저장":"Save"}</button></div></form>`;
+  const f=box.querySelector("form"),read=lf.wire(f,lang),out=f.querySelector(".cmerr");
+  f.onsubmit=async e=>{e.preventDefault();out.classList.remove("set-ok");const v=read();if(!v){out.textContent=cmCountryMissing();return;}
+    try{await cmSaveCountry(v.country);out.classList.add("set-ok");out.textContent=ko?"저장했습니다.":"Saved.";}catch(er){out.textContent=cmErr(er);}};
+}
 /* the step after a social sign-up's username (or a fresh social account): both fields, then on */
 function cmLearnerStep(root,next){
   const lf=cmLF();if(!lf||!root){next();return;}
   lf.addStyle(document);const ko=lang==="ko";
-  root.innerHTML=`<div class="cmauth"><div class="card"><h2>${ko?"나라와 하루 목표":"Country and daily goal"}</h2>
-    <p class="lead">${ko?"가입 마지막 단계입니다. 문제 풀기의 기본 시험과 하루 목표에 쓰입니다. 나중에 설정에서 바꿀 수 있습니다.":"The last step of sign-up. These set your default exams and daily goal in Practice. You can change them later in Settings."}</p>
-    <form id="cmLearnerStep">${lf.fieldsHtml(lang,{})}<p class="cmerr" role="status"></p><button class="cmbtn pri" type="submit">${ko?"저장하고 계속":"Save and continue"}</button></form></div></div>`;
+  root.innerHTML=`<div class="cmauth"><div class="card"><h2>${ko?"나라":"Country"}</h2>
+    <p class="lead">${ko?"가입 마지막 단계입니다. 계정 정보로 저장되고, 설정 > 프로필에서 바꿀 수 있습니다.":"The last step of sign-up. It is saved with your account; change it in Settings → Profile."}</p>
+    <form id="cmLearnerStep">${lf.fieldsHtml(lang,{},{goal:false})}<p class="cmerr" role="status"></p><button class="cmbtn pri" type="submit">${ko?"저장하고 계속":"Save and continue"}</button></form></div></div>`;
   const f=root.querySelector("#cmLearnerStep"),read=lf.wire(f,lang),err=f.querySelector(".cmerr"),btn=f.querySelector("button[type=submit]");
-  f.onsubmit=async e=>{e.preventDefault();const v=read();if(!v){err.textContent=cmLearnerMissing();return;}
-    btn.disabled=true;err.textContent="";try{await cmSaveLearner(v);next();}catch(er){err.textContent=cmErr(er);btn.disabled=false;}};
+  f.onsubmit=async e=>{e.preventDefault();const v=read();if(!v){err.textContent=cmCountryMissing();return;}
+    btn.disabled=true;err.textContent="";try{await cmSaveCountry(v.country);next();}catch(er){err.textContent=cmErr(er);btn.disabled=false;}};
 }
 /* Settings: the "Learning" section of the account page */
 async function cmLearningSettings(box,alive){
   const lf=cmLF();if(!box)return;
-  const ko=lang==="ko",head=`<h3 id="cmLearningH">${ko?"하루 목표와 나라":"Daily goal and country"}</h3>`;
+  const ko=lang==="ko",head=`<h3 id="cmLearningH">${ko?"하루 목표":"Daily goal"}</h3>`;
   if(!lf){box.innerHTML=head+`<p class="cmnote">${ko?"페이지를 새로고침해 주세요.":"Reload this page."}</p>`;return;}
   lf.addStyle(document);
   box.innerHTML=head+`<p class="set-help">${CMT[lang].loading||"…"}</p>`;
   let value;try{value=await cmLearner(true);}catch(e){if(!alive||alive())box.innerHTML=head+`<p class="cmerr">${esc(cmErr(e))}</p>`;return;}
   if(alive&&!alive())return;
-  box.innerHTML=head+`<p class="set-help">${ko?"문제 풀기의 하루 목표와 기본 시험에 쓰입니다. 리그 순위에는 나라 국기가 나옵니다.":"Used for your daily goal and default exams in Practice. The league ranking shows your country's flag."}</p>
+  box.innerHTML=head+`<p class="set-help">${ko?"문제 풀기에서 하루에 맞힐 문제 수입니다.":"How many problems you aim to get right each day in Practice."}</p>
     <form id="cmLearnForm">${lf.fieldsHtml(lang,value||{})}<div class="set-toggle"><span class="cmerr" role="status"></span><button class="ds-btn primary sm" type="submit">${ko?"저장":"Save"}</button></div></form>`;
   const f=box.querySelector("#cmLearnForm"),read=lf.wire(f,lang),out=f.querySelector(".cmerr");
+  /* the country is account information (Settings → Profile); here only the daily goal shows, once a country is known */
+  const known=value?.country||cmKeptCountry(),cf=f.querySelector(".lf-field");
+  if(known&&cf){const sel=cf.querySelector("select[name=country]");if(sel){sel.value=known;cf.hidden=true;}}
   f.onsubmit=async e=>{e.preventDefault();out.classList.remove("set-ok");const v=read();if(!v){out.textContent=cmLearnerMissing();return;}
     try{await cmSaveLearner(v);out.classList.add("set-ok");out.textContent=ko?"저장했습니다.":"Saved.";}catch(er){out.textContent=cmErr(er);}};
 }
@@ -11223,6 +11293,7 @@ function setDocTitle(first, second){
   }
   else if(first==="comps")       parts.push(d.hComps);
   else if(first==="community")   parts.push(d.navComm);
+  else if(first==="problems")    parts.push(lang==="ko"?"문제":"Problems");
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);
@@ -11338,7 +11409,8 @@ const siteDataLoader=window.HL_RUNTIME&&window.HL_CATALOGUE?window.HL_RUNTIME.cr
 }):null;
 let siteRenderSeq=0;
 
-/* Five places in the top menu, the logo being Home: Practice, Learn, Olympiad, Workshop and Community.
+/* Six places in the top menu: Home, Problems (the rated list), Practice, Learn, Olympiad and Community.
+   The Workshop is reached from Home, the footer and the phone's Me tab.
    Practice (today's problems, the league, problem search) has no bar of its own; Learn, Olympiad and the Workshop each
    have one under the header. About, HaslaEdu and the theme switch are in the footer. */
 const PRACTICE_ROUTE=h=>/^#\/(learn\/practice|learn\/physics\/search|ranking)(?:[/?]|$)/.test(h);
@@ -11353,6 +11425,7 @@ function sitePlace(active,hash){
   if(active==="home")return "home";
   if(active==="me")return "me";
   if(active==="community")return "community";
+  if(active==="problems")return "problems";
   if(active==="learn"&&PRACTICE_ROUTE(hash))return "practice";
   return siteSection(active,hash)||"";
 }
@@ -11376,14 +11449,14 @@ function sectionLinks(section){
     ["#/learn/practice?mode=class",ko?"학급":LX("Classes"),()=>false]];
   return [];
 }
-/* the five top-menu places and the five on a phone's bottom bar (홈 · 연습 · 학습 · 대회 · 나) */
+/* the top-menu places, and the six on a phone's bottom bar (홈 · 문제 · 연습 · 올림피아드 · 커뮤니티 · 나; Learn is home's first link) */
 function siteMenu(){
   const d=UI[lang];
-  return [["#/learn/practice","practice",d.navPractice],["#/learn","learn",d.navLearn],["#/olympiad","olympiad",d.navOly],["#/workshop","workshop",d.navWork],["#/community","community",d.navComm]];
+  return [["#/","home",d.navHome],["#/problems","problems",lang==="ko"?"문제":LX("Problems")],["#/learn/practice","practice",d.navPractice],["#/learn","learn",d.navLearn],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","practice",d.navPractice],["#/learn","learn",d.navLearn],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/problems","problems",lang==="ko"?"문제":LX("Problems")],["#/learn/practice","practice",d.navPractice],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11496,6 +11569,7 @@ function render(){
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }
   else if(first==="community"){   html=viewCommunity(); active="community"; }
+  else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="problems"; }
   else if(first==="ranking"){     html=viewLeagueRanking(); active="learn"; }
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM){ html=HL_HPHO_EXAM.view(); active="weekly"; }
@@ -11518,6 +11592,7 @@ function render(){
   paintPageChrome(active);
   if(!examPage)mountHaslaAdFit();
   if(window.HL_UX) HL_UX.afterRender(first, second);
+  if(first==="problems"&&window.HL_PROBLEMSET) HL_PROBLEMSET.mount(problemsetCtx(generation));
   if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE) HL_HPHO_PHONE.mount(third||"");
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM) HL_HPHO_EXAM.mount();
   else if(first==="hpho"&&window.HL_HPHO) HL_HPHO.mount();

@@ -24,10 +24,11 @@ export const ageRequired=country=>country==='KR';
 export const consentInfo=req=>{const country=requestCountry(req);return {version:TERMS_VERSION,country,age_required:ageRequired(country)}};
 /* body.consent = {terms:true, privacy:true, age14:bool, train:bool, aiTrain:bool}. Only literal true counts as agreement,
    so a missing field or the string "true" is no consent. `fail(code)` throws the caller's 400. */
-export function readConsent(value,country,fail){
+/* `declared` is the country the person picked on the site: a Korean who signs up from abroad is asked the same */
+export function readConsent(value,country,fail,declared=null){
  const c=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
  if(c.terms!==true||c.privacy!==true)fail('consent_required');
- if(ageRequired(country)&&c.age14!==true)fail('age_required');
+ if((ageRequired(country)||ageRequired(declared))&&c.age14!==true)fail('age_required');
  return {age14:c.age14===true,train:c.train===true,aiTrain:c.aiTrain===true,country:country||null};
 }
 /* one upsert; train_at / ai_train_at are the times of the last decision on each optional box (given or withdrawn) */

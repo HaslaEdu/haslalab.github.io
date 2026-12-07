@@ -195,3 +195,11 @@ test('the AI-chat box is asked at sign-up, read back, toggled on its own, and wi
     assert.equal((await s.api('POST','/me/consent/ai-train',{on:true},tok)).data.ai_train_ok,true);
   }finally{s.close()}
 });
+
+test('a person who picks Korea on the site is asked the age box wherever they sign up from', async()=>{
+  const {readConsent}=await import('./src/consent.js');
+  const fail=code=>{throw Object.assign(new Error(code),{code});};
+  assert.throws(()=>readConsent({terms:true,privacy:true},'US',fail,'KR'),e=>e.code==='age_required');
+  assert.equal(readConsent({terms:true,privacy:true},'US',fail,'US').age14,false);
+  assert.equal(readConsent({terms:true,privacy:true,age14:true},'US',fail,'KR').age14,true);
+});

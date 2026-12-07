@@ -45,6 +45,7 @@ import { createWorkshopAiRouter, workshopAiForgetUser } from './workshop-ai.js';
 import { createGradeRouter, ensureGradeSchema } from './practice-grade.js';
 import { createCreationRouter, ensureCreationSchema } from './creations.js';
 import { createShareRouter, ensureShareSchema, shareDeletion } from './workshop-share.js';
+import { createProblemsetRouter, problemsetDeletion, ensureProblemsetSchema } from './problemset.js';
 import { isProblemPeriod, isMonthPeriod, canonicalProblemPeriod, isoMonth } from './problem-period.js';
 import { getMonthlyAnswerSheet, getMonthlyProblemRound } from '../../monthly-problems.mjs';
 import { ensureMonthlyAnswerSetup, visibleMonthlySql, normalizeMonthlyParts,
@@ -281,6 +282,7 @@ const canEdit = (u, ownerId) => u && (u.id === ownerId || u.role === "admin");
 const pickTag = (t, u) => (TAGS.includes(t) && (t !== "notice" || u.role === "admin")) ? t : "gen";
 const omrRouter = createOmrRouter({HttpError, needUser, limit, now});
 const practiceRouter = createPracticeRouter({HttpError, needUser, limit, now, bad});
+const problemsetRouter = createProblemsetRouter({needUser, limit, now, bad});
 const learnerRouter = createLearnerRouter({HttpError, needUser, limit, now, bad});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
@@ -388,7 +390,7 @@ async function handle(req, env, url, ctx) {
     if (!nickOk(nickname)) bad("bad_nickname");
     if (reservedName(nickname)) bad("nickname_reserved");
     if (!pwOk(body.password)) bad("bad_password");
-    const consent = readConsent(body.consent, requestCountry(req), bad);     // before anything is written: a refusal leaves no account
+    const consent = readConsent(body.consent, requestCountry(req), bad, typeof body.country === 'string' ? body.country.toUpperCase() : null);     // before anything is written: a refusal leaves no account
     const clash = await env.DB.prepare("SELECT username,nickname FROM users WHERE username=? OR nickname=?")
       .bind(username, nickname).first();
     if (clash) throw new HttpError(409, clash.username.toLowerCase() === username.toLowerCase() ? "username_taken" : "nickname_taken");
@@ -458,7 +460,7 @@ async function handle(req, env, url, ctx) {
   if (p === "/api/me/consent" && m === "GET") { needUser(me); return { ...await consentStatus(env.DB, me.id, env[DB_SCOPE] || env.DB), ...consentInfo(req) }; }
   if (p === "/api/me/consent" && m === "POST") {        // an account from before the terms, or one asked again after a new version
     needUser(me);
-    const consent = readConsent(body.consent, requestCountry(req), bad), scope = env[DB_SCOPE] || env.DB;
+    const consent = readConsent(body.consent, requestCountry(req), bad, typeof body.country === 'string' ? body.country.toUpperCase() : null), scope = env[DB_SCOPE] || env.DB;
     await limit(env, "consent:" + me.id, 20, 600);
     await recordConsent(env.DB, me.id, consent, now(), scope);
     // agreeing again without the training box withdraws it: what was captured before goes
@@ -538,7 +540,7 @@ async function handle(req, env, url, ctx) {
     await ensureLearnSchema(env);
     await ensureGradeSchema(env);
     await ensureCreationSchema(env);
-    await ensureShareSchema(env);
+    await ensureShareSchema(env); await ensureProblemsetSchema(env);
     // country and daily goal (learner-profile.js) and the weekly league (league.js)
     await ensureLearnerSchema(env);
     await ensureLeagueSchema(env);
@@ -562,6 +564,7 @@ async function handle(req, env, url, ctx) {
       env.DB.prepare("DELETE FROM creation_likes WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM creation_solves WHERE user_id=?").bind(me.id),
       ...shareDeletion(env, me.id),
+      ...problemsetDeletion(env, me.id),
       env.DB.prepare("UPDATE classes SET closed_at=? WHERE teacher_id=? AND closed_at IS NULL").bind(now(), me.id),
       ...hphoRows,
       env.DB.prepare("UPDATE users SET deleted=1,pw=NULL,username=?,nickname=? WHERE id=?")
@@ -842,6 +845,8 @@ async function handle(req, env, url, ctx) {
     return { ok: true };
   }
 
+  const problemset = await problemsetRouter(p, m, body, me, req, env);
+  if (problemset !== undefined) return problemset;
   const practice = await practiceRouter(p, m, body, me, env);
   if (practice !== undefined) return practice;
   const learner = await learnerRouter(p, m, body, me, req, env);

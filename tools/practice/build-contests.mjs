@@ -14,7 +14,7 @@ const CONTESTS=[
   {key:'eotvos',name:{ko:'Eötvös 대회 (헝가리)',en:'Eötvös Competition (Hungary)'},step:7},
   {key:'opho',name:{ko:'OPhO 온라인 물리올림피아드',en:'Online Physics Olympiad (OPhO)'},step:7},
   {key:'wopho',name:{ko:'WoPhO 세계물리올림피아드',en:'World Physics Olympiad (WoPhO)'},step:8},
-  {key:'baupc',name:{ko:'BAUPC 버클리 대학생 물리 대회',en:'Berkeley Undergraduate Physics Competition (BAUPC)'},step:8},
+  {key:'baupc',name:{ko:'BAUPC 보스턴 지역 대학생 물리 대회',en:'Boston Area Undergraduate Physics Competition (BAUPC)'},step:8},
   {key:'physcup',name:{ko:'Physics Cup',en:'Physics Cup'},step:9},
   {key:'eupho',name:{ko:'EuPhO 유럽물리올림피아드',en:'European Physics Olympiad (EuPhO)'},step:9}];
 const out=[];
