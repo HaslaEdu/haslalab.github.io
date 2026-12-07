@@ -49,7 +49,10 @@ export const GROUP_SCHEMA = [
 /* added to the Learn table; a duplicate column error means another isolate added it already */
 const GROUP_COLUMNS = [
   `ALTER TABLE class_members ADD COLUMN role TEXT NOT NULL DEFAULT 'member'`,
-  'ALTER TABLE class_members ADD COLUMN last_active_at INTEGER'
+  'ALTER TABLE class_members ADD COLUMN last_active_at INTEGER',
+  /* the invite permission (the class code, its link and QR, the group's invite codes): the owner always has it, a member
+     only when the owner grants it; admins, who could make codes before, keep it when the column first comes in */
+  `ALTER TABLE class_members ADD COLUMN can_invite INTEGER NOT NULL DEFAULT 0`
 ];
 
 const ready = new WeakSet();
@@ -58,9 +61,19 @@ export async function ensureGroupSchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of GROUP_SCHEMA) await env.DB.prepare(sql).run();
   for (const sql of GROUP_COLUMNS) {
-    try { await env.DB.prepare(sql).run(); } catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+    try {
+      await env.DB.prepare(sql).run();
+      if (/can_invite/.test(sql)) await env.DB.prepare("UPDATE class_members SET can_invite=1 WHERE role='admin'").run();
+    } catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
   }
   ready.add(env.DB);
+}
+
+/* may this member hand out the class's way in (code, link, invite codes)? the owner, or a member granted can_invite */
+export async function canInvite(env, c, userId) {
+  if (c.teacher_id === userId) return true;
+  await ensureGroupSchema(env);
+  return !!(await env.DB.prepare('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=? AND can_invite=1').bind(c.id, userId).first());
 }
 
 /* the Learn join with the class code: null to go ahead, else the error code to refuse with. With approval on, the

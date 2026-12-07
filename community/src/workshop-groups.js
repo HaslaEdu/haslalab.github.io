@@ -14,11 +14,13 @@
    - POST   /api/workshop/storage/groups/:id/leave             admin or member
    - POST   /api/workshop/storage/groups/:id/transfer          {nickname} owner: that member becomes the owner, the old
                                                                owner an admin
-   - PATCH  /api/workshop/storage/groups/:id/members/:nickname {role: 'admin'|'member'} owner
+   - PATCH  /api/workshop/storage/groups/:id/members/:nickname {role: 'admin'|'member'} and/or {can_invite: true|false} owner;
+                                                               an admin gets the invite permission, a member loses it
    - DELETE /api/workshop/storage/groups/:id/members/:nickname owner (admins and members) or admin (members only)
    - POST   /api/workshop/storage/groups/:id/requests/:nickname {approve: true|false} owner/admin
    - POST   /api/workshop/storage/groups/:id/invites           {expires: '1d'|'7d'|'never', max_uses: 1|10|50|null}
-                                                               owner/admin; the code is in this answer only
+                                                               the owner or a member with the invite permission
+                                                               (can_invite); the code is in this answer only
    - DELETE /api/workshop/storage/groups/:id/invites/:inviteId revokes
    - POST   /api/workshop/storage/groups/:id/invites/:inviteId/regenerate  revokes it and makes a new code with its settings
 
@@ -104,9 +106,9 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
       COALESCE(g.approval,0) AS approval,COALESCE(g.legacy_code,1) AS legacy_code,g.owner_active_at
       FROM classes c LEFT JOIN workshop_groups g ON g.class_id=c.id WHERE c.id=? AND c.closed_at IS NULL`).bind(gid).first();
     if (!c) return null;
-    if (c.teacher_id === uid) return {c, role: 'owner'};
-    const m = await db.prepare('SELECT role FROM class_members WHERE class_id=? AND user_id=?').bind(gid, uid).first();
-    return m ? {c, role: m.role === 'admin' ? 'admin' : 'member'} : null;
+    if (c.teacher_id === uid) return {c, role: 'owner', invite: true};
+    const m = await db.prepare('SELECT role,can_invite FROM class_members WHERE class_id=? AND user_id=?').bind(gid, uid).first();
+    return m ? {c, role: m.role === 'admin' ? 'admin' : 'member', invite: !!m.can_invite} : null;
   }
   const seatsOf = async (env, ownerId, t) => ((await planOf(env, ownerId, t)).plan === 'free' ? FREE_SEATS : PLAN_SEATS);
   const memberCount = async (db, gid) => (await db.prepare('SELECT COUNT(*) AS n FROM class_members WHERE class_id=?').bind(gid).first()).n;
@@ -204,7 +206,7 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
     if (p === base && m === 'GET') {
       await touchGroupActivity(env, uid, t);
       const groups = await all(`SELECT c.id,c.name,c.created_at,c.teacher_id,COALESCE(g.description,'') AS description,COALESCE(g.approval,0) AS approval,
-        o.nickname AS owner_nickname,o.avatar AS owner_avatar,x.role AS my_role
+        o.nickname AS owner_nickname,o.avatar AS owner_avatar,x.role AS my_role,x.can_invite AS my_invite
         FROM classes c LEFT JOIN workshop_groups g ON g.class_id=c.id LEFT JOIN users o ON o.id=c.teacher_id
         LEFT JOIN class_members x ON x.class_id=c.id AND x.user_id=?
         WHERE c.closed_at IS NULL AND (c.teacher_id=? OR x.user_id IS NOT NULL) ORDER BY c.id DESC LIMIT ${LIST_MAX}`, uid, uid);
@@ -220,7 +222,7 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
       }
       return {groups: groups.map(g => {
         const role = g.teacher_id === uid ? 'owner' : g.my_role === 'admin' ? 'admin' : 'member';
-        return {id: g.id, name: g.name, description: g.description, created_at: g.created_at, approval: !!g.approval, role,
+        return {id: g.id, name: g.name, description: g.description, created_at: g.created_at, approval: !!g.approval, role, can_invite: role === 'owner' || !!g.my_invite,
           owner: {nickname: g.owner_nickname, avatar: g.owner_avatar || null}, member_count: 1 + (counts.get(g.id) || 0),
           avatars: [{nickname: g.owner_nickname, avatar: g.owner_avatar || null}, ...(faces.get(g.id) || [])],
           ...(role !== 'member' ? {pending_requests: waiting.get(g.id) || 0} : {})};
@@ -274,18 +276,18 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
     const gid = Number(mm[1]), [, , part, arg, sub] = mm;
     const access = await roleOf(db, gid, uid);
     if (!access) missing();   /* not a member: the group does not exist for them */
-    const {c, role} = access, owner = role === 'owner', manager = role !== 'member';
+    const {c, role} = access, owner = role === 'owner', manager = role !== 'member', inviter = owner || access.invite;
     let nick = '';
     if (arg != null && part !== 'invites') { try { nick = decodeURIComponent(arg); } catch { bad('bad_nickname'); } }
 
     if (!part && m === 'GET') {
       await touchGroupActivity(env, uid, t);
       const ownerRow = await db.prepare('SELECT nickname,avatar FROM users WHERE id=?').bind(c.teacher_id).first() || {};
-      const rows = await all(`SELECT u.nickname,u.avatar,x.role,x.joined_at,x.last_active_at,(x.user_id=?) AS me FROM class_members x
+      const rows = await all(`SELECT u.nickname,u.avatar,x.role,x.can_invite,x.joined_at,x.last_active_at,(x.user_id=?) AS me FROM class_members x
         JOIN users u ON u.id=x.user_id AND u.deleted=0 WHERE x.class_id=? ORDER BY ${ROLE_ORDER},x.joined_at,u.nickname LIMIT 500`, uid, gid);
-      const members = [{...person(ownerRow), role: 'owner', joined_at: c.created_at, last_active_at: c.owner_active_at ?? null, me: owner},
-        ...rows.map(r => ({...person(r), role: r.role === 'admin' ? 'admin' : 'member', joined_at: r.joined_at, last_active_at: r.last_active_at ?? null, me: !!r.me}))]
-        .map(r => (manager ? r : (({last_active_at, ...rest}) => rest)(r)));
+      const members = [{...person(ownerRow), role: 'owner', can_invite: true, joined_at: c.created_at, last_active_at: c.owner_active_at ?? null, me: owner},
+        ...rows.map(r => ({...person(r), role: r.role === 'admin' ? 'admin' : 'member', can_invite: !!r.can_invite, joined_at: r.joined_at, last_active_at: r.last_active_at ?? null, me: !!r.me}))]
+        .map(r => (manager ? r : (({last_active_at, can_invite, ...rest}) => rest)(r)));
       /* the distinct files shared into the group by people still in it, as the shared list counts them */
       const used = await db.prepare(`SELECT COUNT(*) AS files,COALESCE(SUM(size),0) AS bytes FROM (SELECT DISTINCT f.id,f.size
         FROM workshop_class_shares s JOIN json_each(s.file_ids) j JOIN workshop_files f ON f.id=j.value AND f.owner_id=s.owner_id
@@ -293,14 +295,17 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
         .bind(gid, c.teacher_id).first();
       const shares = (await db.prepare('SELECT COUNT(*) AS n FROM workshop_class_shares WHERE class_id=?').bind(gid).first()).n;
       const {plan} = await planOf(env, c.teacher_id, t);
-      const out = {group: {id: c.id, name: c.name, description: c.description, created_at: c.created_at, approval: !!c.approval, role,
+      const out = {group: {id: c.id, name: c.name, description: c.description, created_at: c.created_at, approval: !!c.approval, role, can_invite: inviter,
         owner: person(ownerRow), member_count: members.length, seats: 1 + await seatsOf(env, c.teacher_id, t),
         storage: {used: used.bytes, files: used.files, shares, quota: quotaOf(plan)},
-        ...(manager ? {legacy_code: !!c.legacy_code, class_code: c.legacy_code ? c.code : null} : {})}, members};
-      if (manager) {
+        ...(manager ? {legacy_code: !!c.legacy_code} : {}), ...(inviter ? {class_code: c.legacy_code ? c.code : null} : {})}, members};
+      /* the way in only for the owner and those granted it; join requests for the managers */
+      if (inviter) {
         out.invites = (await all(`SELECT i.id,i.hint,i.created_at,i.expires_at,i.max_uses,i.uses,u.nickname FROM workshop_group_invites i LEFT JOIN users u ON u.id=i.created_by
           WHERE i.class_id=? AND i.revoked_at IS NULL AND (i.expires_at IS NULL OR i.expires_at>?) AND (i.max_uses IS NULL OR i.uses<i.max_uses)
           ORDER BY i.created_at DESC`, gid, t)).map(inviteView);
+      }
+      if (manager) {
         out.requests = (await all(`SELECT u.nickname,u.avatar,r.created_at FROM workshop_group_requests r JOIN users u ON u.id=r.user_id AND u.deleted=0
           WHERE r.class_id=? ORDER BY r.created_at`, gid)).map(r => ({...person(r), requested_at: r.created_at}));
       }
@@ -350,7 +355,7 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
       const r = await db.prepare('UPDATE classes SET teacher_id=? WHERE id=? AND teacher_id=? AND closed_at IS NULL').bind(target.user_id, gid, uid).run();
       if (!r.meta.changes) missing();
       await db.prepare('DELETE FROM class_members WHERE class_id=? AND user_id=?').bind(gid, target.user_id).run();
-      await db.prepare("INSERT OR REPLACE INTO class_members(class_id,user_id,joined_at,role) VALUES(?,?,?,'admin')").bind(gid, uid, c.created_at).run();
+      await db.prepare("INSERT OR REPLACE INTO class_members(class_id,user_id,joined_at,role,can_invite) VALUES(?,?,?,'admin',1)").bind(gid, uid, c.created_at).run();
       return {ok: true, owner: target.nickname};
     }
     if (part === 'members' && arg != null && !sub) {
@@ -358,10 +363,15 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
       if (m === 'PATCH') {
         if (!owner) forbidden();
         if (!target) fail(404, 'member_not_found');
-        const next = body?.role;
-        if (next !== 'admin' && next !== 'member') bad('bad_role');
-        await db.prepare('UPDATE class_members SET role=? WHERE class_id=? AND user_id=?').bind(next, gid, target.user_id).run();
-        return {ok: true, role: next};
+        const next = body?.role, invite = body?.can_invite;
+        if (next === undefined && invite === undefined) bad('nothing_to_change');
+        if (next !== undefined && next !== 'admin' && next !== 'member') bad('bad_role');
+        if (invite !== undefined && typeof invite !== 'boolean') bad('bad_permission');
+        await limit(env, 'wsg-edit:' + uid, 120, 3600);
+        if (next !== undefined) await db.prepare('UPDATE class_members SET role=?,can_invite=? WHERE class_id=? AND user_id=?').bind(next, next === 'admin' ? 1 : 0, gid, target.user_id).run();
+        if (invite !== undefined) await db.prepare('UPDATE class_members SET can_invite=? WHERE class_id=? AND user_id=?').bind(invite ? 1 : 0, gid, target.user_id).run();
+        const now = await db.prepare('SELECT role,can_invite FROM class_members WHERE class_id=? AND user_id=?').bind(gid, target.user_id).first();
+        return {ok: true, role: now.role, can_invite: !!now.can_invite};
       }
       if (m === 'DELETE') {
         if (!manager) forbidden();
@@ -385,7 +395,7 @@ export function createGroupRoutes({HttpError, limit, bad, quotaOf = () => null})
       return {ok: true, status: 'denied'};
     }
     if (part === 'invites') {
-      if (!manager) forbidden();
+      if (!inviter) forbidden();
       if (arg == null && m === 'POST') {
         if (!Object.hasOwn(INVITE_EXPIRY, body?.expires ?? '')) bad('bad_expiry');
         const maxUses = body?.max_uses ?? null;

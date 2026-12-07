@@ -6,7 +6,8 @@
    Plans live in `entitlements` (one row per grant: a payment, a school, an admin). Nothing here charges anyone; a
    payment provider's webhook or an admin adds the row. */
 import { generate } from './ai-assistant.js';
-import { legacyJoinGate } from './workshop-group-gate.js';
+import { legacyJoinGate, ensureGroupSchema, canInvite } from './workshop-group-gate.js';
+import { meetApis, meetAuthorizeUrl, meetReturn, meetBack, meetPlain, createProviderMeeting, randomToken, sha256, MEET_PROVIDERS, MEET_STATE_TTL, MEET_CALLBACK } from './class-live.js';
 
 export const LEARN_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS entitlements (
@@ -92,6 +93,31 @@ export const LEARN_SCHEMA = [
      user_id INTEGER NOT NULL,
      booked_at INTEGER NOT NULL,
      PRIMARY KEY (meeting_id, user_id))`,
+  /* 귓속말: a member's private thread with the class's teacher or club leader (the owner when it was started); only
+     those two read it. read_at is set when the other one opens the thread. */
+  `CREATE TABLE IF NOT EXISTS class_whispers (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     class_id INTEGER NOT NULL,
+     member_id INTEGER NOT NULL,
+     leader_id INTEGER NOT NULL,
+     from_id INTEGER NOT NULL,
+     body TEXT NOT NULL,
+     created_at INTEGER NOT NULL,
+     read_at INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS class_whispers_thread ON class_whispers(class_id, leader_id, member_id, id)`,
+  `CREATE INDEX IF NOT EXISTS class_whispers_member ON class_whispers(member_id)`,
+  /* a meeting made through the Google Calendar or Zoom API, between /live/start and /live/finish (class-live.js) */
+  `CREATE TABLE IF NOT EXISTS class_meet_states (
+     state_hash TEXT PRIMARY KEY,
+     user_id INTEGER NOT NULL,
+     class_id INTEGER NOT NULL,
+     provider TEXT NOT NULL,
+     verifier TEXT NOT NULL,
+     title TEXT NOT NULL,
+     starts_at INTEGER,
+     minutes INTEGER NOT NULL,
+     return_to TEXT NOT NULL,
+     created_at INTEGER NOT NULL)`,
   /* extra AI uses on top of the day's free ones (an invite reward, growth.js): spent only after the day's are used up */
   `CREATE TABLE IF NOT EXISTS ai_bonus (
      user_id INTEGER NOT NULL,
@@ -151,11 +177,11 @@ export async function ensureLearnSchema(env) {
   if (ready.has(env.DB)) return;
   /* one statement at a time: an index is prepared only after its table exists */
   for (const sql of LEARN_SCHEMA) await env.DB.prepare(sql).run();
-  /* attachments on a post and an assignment's Workshop materials: added to older tables */
-  for (const [table, column] of [['class_posts', 'attach'], ['class_assignments', 'materials']]) {
+  /* attachments on a post, an assignment's Workshop materials and a post's live meeting: added to older tables */
+  for (const [table, column, type] of [['class_posts', 'attach', 'TEXT'], ['class_assignments', 'materials', 'TEXT'], ['class_posts', 'meeting_id', 'INTEGER']]) {
     const have = ((await env.DB.prepare(`PRAGMA table_info(${table})`).all()).results || []).map(c => c.name);
     if (!have.includes(column)) {
-      try { await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} TEXT`).run(); }
+      try { await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`).run(); }
       catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
     }
   }
@@ -293,11 +319,17 @@ export function meetingLink(value) {
   return hit && u.href.length <= 500 ? {url: u.href, provider: hit[1]} : null;
 }
 import { tokensOf } from './lab-tokens.js';
-export function createLearnRouter({HttpError, needUser, limit, now, bad, clientIp}) {
+export const WHISPER_MAX = 1000;
+/* the unread whispers of a member in a class: the leader's from every member, a member's from the leader */
+const unreadSql = `(SELECT COUNT(*) FROM class_whispers w WHERE w.class_id=c.id AND w.from_id<>?1 AND w.read_at IS NULL
+  AND ((c.teacher_id=?1 AND w.leader_id=?1) OR (c.teacher_id<>?1 AND w.member_id=?1 AND w.leader_id=c.teacher_id)))`;
+export function createLearnRouter({HttpError, needUser, limit, now, bad, clientIp, fetchImpl = null}) {
   return async function learnRoute(p, m, body, me, req, env) {
     if (!p.startsWith('/api/learn/')) return undefined;
     await ensureLearnSchema(env);
     const t = now();
+    /* Google or Zoom sends the browser back here (no bearer): the state and code go on to the class page */
+    if (p.startsWith(MEET_CALLBACK) && m === 'GET') return meetCallback(p.slice(MEET_CALLBACK.length), req, env, t);
     if (p === '/api/learn/plan' && m === 'GET') {
       if (!me) return {plan: 'guest', ads: true, tutorLimit: 0, tutorLeft: 0, gradeLeft: 0};
       const plan = await planOf(env, me.id, t);
@@ -384,14 +416,57 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
     if (p.startsWith('/api/learn/classes')) return classRoute(p, m, body, me, env, t);
     throw new HttpError(404, 'not_found');
   };
+  async function meetCallback(prov, req, env, t) {
+    if (!MEET_PROVIDERS.includes(prov) || !req?.url) throw new HttpError(404, 'not_found');
+    const url = new URL(req.url), state = url.searchParams.get('state') || '';
+    const row = /^[A-Za-z0-9_-]{20,100}$/.test(state)
+      ? await env.DB.prepare('SELECT class_id,return_to,created_at FROM class_meet_states WHERE state_hash=? AND provider=?').bind(await sha256(state), prov).first() : null;
+    if (!row || row.created_at < t - MEET_STATE_TTL) return meetPlain(400, 'This link has expired or was already used. Start the meeting again from the HaslaLab class page.');
+    const code = url.searchParams.get('code') || '';
+    if (!code || code.length > 2048 || url.searchParams.get('error')) return meetBack(row.return_to, {class: row.class_id, meet_error: 'cancelled'});
+    return meetBack(row.return_to, {class: row.class_id, meet: prov, mstate: state, mcode: code});
+  }
+  /* 귓속말 between a member and the class's leader (the owner): the leader has a thread per member, a member one thread */
+  async function whisperRoute(c, leader, other, m, body, me, env, t) {
+    const DB = env.DB, one = (sql, ...a) => DB.prepare(sql).bind(...a).first(), all = async (sql, ...a) => (await DB.prepare(sql).bind(...a).all()).results || [];
+    if (!leader && other != null) throw new HttpError(404, 'not_found');
+    const leaderId = leader ? me.id : c.teacher_id;
+    if (m === 'GET' && leader && other == null) {
+      const threads = await all(`SELECT w.member_id,u.nickname,MAX(w.id) AS last_id,SUM(CASE WHEN w.from_id<>? AND w.read_at IS NULL THEN 1 ELSE 0 END) AS unread
+        FROM class_whispers w LEFT JOIN users u ON u.id=w.member_id WHERE w.class_id=? AND w.leader_id=? GROUP BY w.member_id ORDER BY last_id DESC LIMIT 200`, me.id, c.id, me.id);
+      const ids = threads.map(r => r.last_id), lasts = ids.length ? new Map((await all(`SELECT id,body,from_id,created_at FROM class_whispers WHERE id IN (${ids.map(() => '?').join(',')})`, ...ids)).map(r => [r.id, r])) : new Map();
+      return {role: 'leader', threads: threads.map(r => { const l = lasts.get(r.last_id) || {};
+        return {member_id: r.member_id, nickname: r.nickname || '', unread: r.unread || 0, last: {body: String(l.body || '').slice(0, 120), created_at: l.created_at || 0, mine: l.from_id === me.id}}; })};
+    }
+    const memberId = leader ? other : me.id;
+    if (m === 'GET') {
+      const rows = await all('SELECT id,body,from_id,created_at,read_at FROM class_whispers WHERE class_id=? AND leader_id=? AND member_id=? ORDER BY id DESC LIMIT 200', c.id, leaderId, memberId);
+      await DB.prepare('UPDATE class_whispers SET read_at=? WHERE class_id=? AND leader_id=? AND member_id=? AND from_id<>? AND read_at IS NULL').bind(t, c.id, leaderId, memberId, me.id).run();
+      const who = await one('SELECT nickname FROM users WHERE id=?', leader ? memberId : leaderId);
+      return {role: leader ? 'leader' : 'member', with: who?.nickname || '', member_id: memberId,
+        messages: rows.reverse().map(r => ({id: r.id, body: r.body, created_at: r.created_at, mine: r.from_id === me.id, read: !!r.read_at}))};
+    }
+    if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+    const text = typeof body?.body === 'string' ? body.body.trim() : '';
+    if (!text || text.length > WHISPER_MAX) bad('bad_whisper');
+    const target = leader ? Number(other ?? body?.to) : me.id;
+    if (!Number.isSafeInteger(target) || target <= 0 || target === leaderId) bad('bad_whisper');
+    if (leader && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, target)) throw new HttpError(404, 'member_not_found');
+    await limit(env, 'class-whisper-flood:' + me.id, 10, 60);
+    await limit(env, 'class-whisper:' + me.id, 200, 86400);
+    const r = await DB.prepare('INSERT INTO class_whispers(class_id,member_id,leader_id,from_id,body,created_at) VALUES(?,?,?,?,?,?)').bind(c.id, target, leaderId, me.id, text, t).run();
+    return {id: r.meta.last_row_id};
+  }
   async function classRoute(p, m, body, me, env, t) {
     needUser(me);
+    await ensureGroupSchema(env);
     const DB = env.DB, one = (sql, ...a) => DB.prepare(sql).bind(...a).first(), all = async (sql, ...a) => (await DB.prepare(sql).bind(...a).all()).results || [];
     if (p === '/api/learn/classes' && m === 'GET') {
-      const teaching = await all(`SELECT c.id,c.name,c.code,c.created_at,(SELECT COUNT(*) FROM class_members x WHERE x.class_id=c.id) AS n
-        FROM classes c WHERE c.teacher_id=? AND c.closed_at IS NULL ORDER BY c.id DESC`, me.id);
-      const joined = await all(`SELECT c.id,c.name,u.nickname AS teacher FROM class_members x JOIN classes c ON c.id=x.class_id LEFT JOIN users u ON u.id=c.teacher_id
-        WHERE x.user_id=? AND c.closed_at IS NULL ORDER BY x.joined_at DESC`, me.id);
+      const teaching = await all(`SELECT c.id,c.name,c.code,c.created_at,(SELECT COUNT(*) FROM class_members x WHERE x.class_id=c.id) AS n,${unreadSql} AS whispers
+        FROM classes c WHERE c.teacher_id=?1 AND c.closed_at IS NULL ORDER BY c.id DESC`, me.id);
+      /* a member granted the invite permission gets the class code too */
+      const joined = (await all(`SELECT c.id,c.name,u.nickname AS teacher,x.can_invite,c.code,${unreadSql} AS whispers FROM class_members x JOIN classes c ON c.id=x.class_id LEFT JOIN users u ON u.id=c.teacher_id
+        WHERE x.user_id=?1 AND c.closed_at IS NULL ORDER BY x.joined_at DESC`, me.id)).map(({can_invite, code, ...c}) => ({...c, ...(can_invite ? {code, can_invite: true} : {})}));
       const ids = joined.map(c => c.id);
       const assignments = ids.length ? await all(`SELECT id,class_id,title,items,due_at,created_at FROM class_assignments WHERE class_id IN (${ids.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 100`, ...ids) : [];
       const mine = new Map((await all(`SELECT item_id,MAX(CASE WHEN result IN ('right','solved') THEN 1 ELSE 0 END) AS ok FROM practice_attempts WHERE user_id=? AND result<>'skip' GROUP BY item_id`, me.id).catch(() => [])).map(r => [r.item_id, r.ok]));
@@ -494,6 +569,60 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       }
       throw new HttpError(405, 'method');
     }
+    /* the live meeting (the teacher starts it on the class page) and 귓속말 */
+    const lw = /^\/api\/learn\/classes\/(\d+)\/(?:live(?:\/(start|finish|end))?|(whispers)(?:\/(\d+))?)$/.exec(p);
+    if (lw) {
+      const c = await one('SELECT id,teacher_id,name FROM classes WHERE id=? AND closed_at IS NULL', +lw[1]);
+      if (!c) throw new HttpError(404, 'class_not_found');
+      const isTeacher = c.teacher_id === me.id;
+      if (!isTeacher && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, me.id)) throw new HttpError(403, 'not_member');
+      if (lw[3]) return whisperRoute(c, isTeacher, lw[4] ? +lw[4] : null, m, body, me, env, t);
+      if (!isTeacher) throw new HttpError(403, 'not_teacher');
+      if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      const title = (typeof body?.title === 'string' ? body.title.trim().slice(0, 80) : '') || c.name;
+      const minutes = body?.minutes == null ? 60 : Number.isInteger(body.minutes) && body.minutes >= 10 && body.minutes <= 480 ? body.minutes : bad('bad_minutes');
+      /* a meeting row (in the meetings tab, today's list and the calendar link) and a stream post with its join button */
+      const save = async (link, start, title, minutes) => {
+        await limit(env, 'meet-new:' + me.id, 60, 86400);
+        const r = await DB.prepare('INSERT INTO class_meetings(class_id,kind,title,provider,url,starts_at,minutes,seats,note,created_by,created_at) VALUES(?,?,?,?,?,?,?,NULL,NULL,?,?)')
+          .bind(c.id, 'meeting', title, link.provider, link.url, start, minutes, me.id, t).run();
+        const id = r.meta.last_row_id;
+        const post = await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,created_at,meeting_id) VALUES(?,?,?,?,?)').bind(c.id, me.id, title, t, id).run();
+        return {meeting_id: id, post_id: post.meta.last_row_id, provider: link.provider, url: link.url, starts_at: start, minutes, title};
+      };
+      if (!lw[2]) return save(meetingLink(body?.url) || bad('bad_meeting_url'), t, title, minutes);
+      if (lw[2] === 'end') {
+        const id = Number(body?.meeting_id);
+        if (!Number.isSafeInteger(id) || id <= 0) bad('bad_meeting');
+        await DB.prepare('UPDATE class_meetings SET minutes=MAX(1,CAST((?-starts_at+59)/60 AS INTEGER)) WHERE id=? AND class_id=? AND starts_at<=? AND starts_at+minutes*60>?').bind(t, id, c.id, t, t).run();
+        return {ok: true};
+      }
+      const prov = MEET_PROVIDERS.includes(body?.provider) ? body.provider : bad('bad_provider');
+      if (!meetApis(env)[prov]) throw new HttpError(503, 'meet_api_off');
+      if (lw[2] === 'start') {
+        const ret = meetReturn(env, body?.return) || bad('bad_return');
+        const start = body?.starts_at == null ? null : Math.floor(Number(body.starts_at));
+        if (start != null && (!Number.isFinite(start) || start < t - 3600 || start > t + 366 * 86400)) bad('bad_time');
+        await limit(env, 'meet-api:' + me.id, 20, 3600);
+        const state = randomToken(32), verifier = randomToken(48);
+        await DB.prepare('DELETE FROM class_meet_states WHERE created_at<?').bind(t - MEET_STATE_TTL).run();
+        await DB.prepare('INSERT INTO class_meet_states(state_hash,user_id,class_id,provider,verifier,title,starts_at,minutes,return_to,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
+          .bind(await sha256(state), me.id, c.id, prov, verifier, title, start, minutes, ret, t).run();
+        return {url: await meetAuthorizeUrl(env, prov, state, verifier)};
+      }
+      /* finish: the state once, only for the member who started it, then the provider makes the meeting */
+      const state = typeof body?.state === 'string' && /^[A-Za-z0-9_-]{20,100}$/.test(body.state) ? body.state : bad('meet_state_invalid');
+      const code = typeof body?.code === 'string' && body.code.length >= 1 && body.code.length <= 2048 ? body.code : bad('meet_state_invalid');
+      const row = await one('DELETE FROM class_meet_states WHERE state_hash=? AND user_id=? AND class_id=? AND provider=? RETURNING verifier,title,starts_at,minutes,created_at', await sha256(state), me.id, c.id, prov);
+      if (!row || row.created_at < t - MEET_STATE_TTL) bad('meet_state_invalid');
+      let made;
+      try { made = await createProviderMeeting(env, prov, {code, verifier: row.verifier, title: row.title, start: row.starts_at ?? t, minutes: row.minutes}, fetchImpl || fetch); }
+      catch (e) { throw new HttpError(502, /^meet_[a-z_]+$/.test(e?.code || '') ? e.code : 'meet_api_failed'); }
+      const link = meetingLink(made.url);
+      if (!link) throw new HttpError(502, 'meet_api_failed');
+      const out = await save(link, row.starts_at ?? t, row.title, row.minutes);
+      return {...out, ...(made.start_url && meetingLink(made.start_url) ? {start_url: made.start_url} : {})};
+    }
     /* the class comments and the turn-in marks, for the teacher and members */
     const cm = /^\/api\/learn\/classes\/(\d+)\/(?:posts\/(\d+)\/comments|comments\/(\d+)|assignments\/(\d+)\/turnin)$/.exec(p);
     if (cm) {
@@ -523,7 +652,7 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       }
       throw new HttpError(405, 'method_not_allowed');
     }
-    const mm = /^\/api\/learn\/classes\/(\d+)(?:\/(leave|assignments|stream|posts|members\/(\d+)|posts\/(\d+)))?$/.exec(p);
+    const mm = /^\/api\/learn\/classes\/(\d+)(?:\/(leave|assignments|stream|posts|code|members\/(\d+)|posts\/(\d+)))?$/.exec(p);
     if (!mm) throw new HttpError(404, 'not_found');
     const c = await one('SELECT id,teacher_id,name,code FROM classes WHERE id=? AND closed_at IS NULL', +mm[1]);
     if (!c) throw new HttpError(404, 'class_not_found');
@@ -534,8 +663,16 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
     if (mm[2] === 'stream' && m === 'GET') {
       if (!teacher && !await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, me.id)) throw new HttpError(403, 'not_member');
       const head = await one('SELECT u.nickname AS teacher,(SELECT COUNT(*) FROM class_members x WHERE x.class_id=?) AS n FROM users u WHERE u.id=?', c.id, c.teacher_id).catch(() => null);
-      const posts = (await all(`SELECT p.id,p.body,p.assignment_id,p.created_at,p.attach,p.author_id,u.nickname AS author FROM class_posts p LEFT JOIN users u ON u.id=p.author_id WHERE p.class_id=? ORDER BY p.id DESC LIMIT 60`, c.id))
+      const posts = (await all(`SELECT p.id,p.body,p.assignment_id,p.meeting_id,p.created_at,p.attach,p.author_id,u.nickname AS author FROM class_posts p LEFT JOIN users u ON u.id=p.author_id WHERE p.class_id=? ORDER BY p.id DESC LIMIT 60`, c.id))
         .map(({attach, author_id, ...x}) => ({...x, attach: jsonOr(attach, []), by_teacher: author_id === c.teacher_id}));
+      /* a live meeting's post carries the meeting (its join button); the meetings on now head the stream */
+      const MCOLS = 'id,title,provider,url,starts_at,minutes';
+      const mids = posts.map(x => x.meeting_id).filter(Boolean);
+      const meetRows = mids.length ? new Map((await all(`SELECT ${MCOLS} FROM class_meetings WHERE class_id=? AND seats IS NULL AND id IN (${mids.map(() => '?').join(',')})`, c.id, ...mids)).map(r => [r.id, r])) : new Map();
+      for (const x of posts) { if (x.meeting_id) x.meeting = meetRows.get(x.meeting_id) || null; delete x.meeting_id; }
+      const live = await all(`SELECT ${MCOLS} FROM class_meetings WHERE class_id=? AND seats IS NULL AND starts_at<=? AND starts_at+minutes*60>? ORDER BY starts_at DESC LIMIT 5`, c.id, t + 300, t);
+      const inviter = await canInvite(env, c, me.id);
+      const whispers = (await one(`SELECT ${unreadSql} AS n FROM classes c WHERE c.id=?2`, me.id, c.id))?.n || 0;
       const comments = posts.length ? await all(`SELECT k.id,k.post_id,k.body,k.created_at,k.user_id,u.nickname AS author FROM class_post_comments k LEFT JOIN users u ON u.id=k.user_id
         WHERE k.class_id=? AND k.post_id>=? ORDER BY k.id LIMIT 600`, c.id, posts[posts.length - 1].id).catch(() => []) : [];
       for (const x of posts) x.comments = comments.filter(k => k.post_id === x.id).slice(-50).map(({user_id, post_id, ...k}) => ({...k, mine: user_id === me.id}));
@@ -554,7 +691,8 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
         const set = new Set(rows.map(r => r.item_id));
         for (const a of assignments) a.done = a.items.filter(i => set.has(i)).length;
       }
-      return {id: c.id, name: c.name, teacher: head?.teacher || '', n: head?.n || 0, role: teacher ? 'teacher' : 'student', ...(teacher ? {code: c.code} : {}), posts, assignments};
+      return {id: c.id, name: c.name, teacher: head?.teacher || '', n: head?.n || 0, role: teacher ? 'teacher' : 'student', ...(inviter ? {code: c.code} : {}), can_invite: inviter,
+        whispers, live, ...(teacher ? {meet_api: meetApis(env)} : {}), posts, assignments};
     }
     if (!teacher) throw new HttpError(403, 'not_teacher');
     if (mm[2] === 'posts' && m === 'POST') {
@@ -573,7 +711,7 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
     if (!mm[2] && m === 'GET') {
       /* what the teacher sees: each student's units (rating, answers) and how far each assignment is done — only for
          students in this class, and only their Learn practice */
-      const members = await all(`SELECT x.user_id AS id,u.nickname,x.joined_at FROM class_members x LEFT JOIN users u ON u.id=x.user_id WHERE x.class_id=? ORDER BY u.nickname`, c.id);
+      const members = await all(`SELECT x.user_id AS id,u.nickname,x.joined_at,x.can_invite FROM class_members x LEFT JOIN users u ON u.id=x.user_id WHERE x.class_id=? ORDER BY u.nickname`, c.id);
       const assignments = (await all('SELECT id,title,items,due_at,created_at FROM class_assignments WHERE class_id=? ORDER BY id DESC LIMIT 50', c.id)).map(a => ({...a, items: JSON.parse(a.items)}));
       const ids = members.map(x => x.id), q = ids.map(() => '?').join(',');
       const skills = ids.length ? await all(`SELECT user_id,unit,rating,n,right_n,last_at FROM practice_skills WHERE user_id IN (${q})`, ...ids).catch(() => []) : [];
@@ -583,7 +721,7 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       for (const r of done) (doneBy.get(r.user_id) || doneBy.set(r.user_id, new Set()).get(r.user_id)).add(r.item_id);
       return {id: c.id, name: c.name, code: c.code, members: members.map(x => {
         const ks = skills.filter(k => k.user_id === x.id), set = doneBy.get(x.id) || new Set();
-        return {...x, units: ks.map(({user_id, ...k}) => k), answered: ks.reduce((a, k) => a + k.n, 0), lastAt: ks.reduce((a, k) => Math.max(a, k.last_at), 0),
+        return {...x, can_invite: !!x.can_invite, units: ks.map(({user_id, ...k}) => k), answered: ks.reduce((a, k) => a + k.n, 0), lastAt: ks.reduce((a, k) => Math.max(a, k.last_at), 0),
           assignments: Object.fromEntries(assignments.map(a => [a.id, a.items.filter(i => set.has(i)).length]))};
       }), assignments};
     }
@@ -602,6 +740,23 @@ export function createLearnRouter({HttpError, needUser, limit, now, bad, clientI
       /* every assignment shows in the stream; its note (what to do, how) is the post's text */
       await DB.prepare('INSERT INTO class_posts(class_id,author_id,body,assignment_id,created_at) VALUES(?,?,?,?,?)').bind(c.id, me.id, note, r.meta.last_row_id, t).run();
       return {id: r.meta.last_row_id};
+    }
+    /* the invite permission: the owner grants or takes it back; a new class code stops the old one (and its links) */
+    if (mm[3] && m === 'PATCH') {
+      if (typeof body?.can_invite !== 'boolean') bad('bad_permission');
+      await limit(env, 'class-perm:' + me.id, 120, 3600);
+      const r = await DB.prepare('UPDATE class_members SET can_invite=? WHERE class_id=? AND user_id=?').bind(body.can_invite ? 1 : 0, c.id, +mm[3]).run();
+      if (!await one('SELECT 1 AS y FROM class_members WHERE class_id=? AND user_id=?', c.id, +mm[3])) throw new HttpError(404, 'member_not_found');
+      return {ok: true, can_invite: body.can_invite, changed: !!r?.meta?.changes};
+    }
+    if (mm[2] === 'code' && m === 'POST') {
+      await limit(env, 'class-code:' + me.id, 10, 3600);
+      for (let k = 0; k < 5; k++) {
+        const code = newCode();
+        try { await DB.prepare('UPDATE classes SET code=? WHERE id=?').bind(code, c.id).run(); return {code}; }
+        catch (e) { if (!/UNIQUE/i.test(String(e?.message))) throw e; }
+      }
+      throw new HttpError(503, 'try_again');
     }
     if (mm[3] && m === 'DELETE') { await DB.prepare('DELETE FROM class_members WHERE class_id=? AND user_id=?').bind(c.id, +mm[3]).run(); return {ok: true}; }
     throw new HttpError(404, 'not_found');

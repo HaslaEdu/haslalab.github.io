@@ -80,7 +80,7 @@ test('the code alone joins: preview shows name, owner and count; members are lis
   assert.deepEqual(d.members.map(m=>[m.nickname,m.role,m.me]),[['박선생','owner',false],['민지','member',true],['서준','member',false]]);
   assert.ok(!('invites' in d)&&!('requests' in d)&&!('class_code' in d.group),'members do not see the managers\' parts');
   const od=await s.call(`${G}/${g.id}`,'GET',null,owner);
-  for(const m of od.members)assert.deepEqual(Object.keys(m).sort(),['avatar','joined_at','last_active_at','me','nickname','role']);
+  for(const m of od.members)assert.deepEqual(Object.keys(m).sort(),['avatar','can_invite','joined_at','last_active_at','me','nickname','role']);
   assert.equal(od.members[1].last_active_at,s.now(),'the last visit to the shared storage');
   assert.equal(od.group.storage.quota,5*1024*1024);assert.equal(od.group.storage.used,0);
   assert.match(od.group.class_code,/^[A-Z2-9]{6}$/);

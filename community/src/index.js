@@ -587,6 +587,8 @@ async function handle(req, env, url, ctx) {
       env.DB.prepare("UPDATE problem_reports SET user_id=NULL WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM entitlements WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM class_members WHERE user_id=?").bind(me.id),
+      env.DB.prepare("DELETE FROM class_whispers WHERE member_id=? OR leader_id=?").bind(me.id, me.id),
+      env.DB.prepare("DELETE FROM class_meet_states WHERE user_id=?").bind(me.id),
       env.DB.prepare("UPDATE creations SET status='hidden' WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM creation_likes WHERE user_id=?").bind(me.id),
       env.DB.prepare("DELETE FROM creation_solves WHERE user_id=?").bind(me.id),

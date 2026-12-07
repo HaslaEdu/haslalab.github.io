@@ -1245,7 +1245,6 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-share.js?v=6b40f197c3f3"></script>
 <script src="problemset.js?v=06c85ce27c9b"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
-<script src="workshop-class-storage.js?v=d0d7906c2378"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
 <script src="growth.js?v=544987d73915"></script>
@@ -5868,6 +5867,11 @@ function viewClasses(){
   const hq=new URLSearchParams(location.hash.split("?")[1]||"");
   const query=new URLSearchParams({embed:"1",lang:uiLang,theme:document.documentElement.dataset.theme==="dark"?"dark":"light",mode:"class",space:"classes"});
   if(/^\d{1,10}$/.test(hq.get("assignment")||""))query.set("assignment",hq.get("assignment"));
+  /* a class to open, an invite code to join with, and a meeting coming back from Google or Zoom (class-live.js): handed to
+     the frame once, then the address keeps only the class */
+  if(/^\d{1,12}$/.test(hq.get("class")||""))query.set("class",hq.get("class"));
+  for(const k of ["invite","meet","mstate","mcode","meet_error"]){const v=hq.get(k);if(v&&/^[A-Za-z0-9_\-\/.~%]{1,2048}$/.test(v))query.set(k,v);}
+  if(hq.has("mcode")||hq.has("mstate"))try{history.replaceState(null,"","#/classes"+(query.has("class")?"?class="+query.get("class"):""));}catch(e){}
   return `<div class="shell learn-studio learn-practice learn-classes"><div class="phead"><h1>${label}</h1>
     <p class="learn-tool-copy">${ko?"학급과 동아리의 스트림(공지), 과제, 미팅, 구성원을 한곳에서 봅니다. 선생님은 워크샵에서 만든 문제·그림·시뮬레이션을 과제로 낼 수 있습니다.":LX("Your classes and clubs in one place: the stream, classwork, meetings and people. Teachers can set problems, figures and simulations made in the Workshop.")}</p></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>`;
@@ -6107,23 +6111,23 @@ function wsPaint(box,here){
     const kids=D.folders.filter(f=>parent(f)===path),files=D.files.filter(f=>f.folder===path);
     if(!kids.length&&!files.length)return `<p class="ws-empty">${path?T("빈 폴더입니다.","This folder is empty."):T("아직 올린 파일이 없습니다.","No files yet.")}</p>`;
     return `<ul class="ws-list">${kids.map(f=>`<li class="ws-folder"><div class="ws-row"><button type="button" class="ws-name" data-ws-toggle="${esc(f)}" aria-expanded="${wsStore.expanded.has(f)}"><span class="ws-ico" aria-hidden="true">${wsStore.expanded.has(f)?"▾":"▸"}</span>${esc(leaf(f))}</button>
-      ${ed?.path===f?editRow(ed.kind,leaf(f)):`<span class="ws-meta">${T("폴더","Folder")}</span><span class="ws-row-acts"><button type="button" data-class-share="${esc(f)}">${T("공유","Share")}</button><button type="button" data-ws-frename="${esc(f)}">${T("이름 바꾸기","Rename")}</button><button type="button" data-ws-fdel="${esc(f)}">${T("삭제","Delete")}</button></span>`}</div>
+      ${ed?.path===f?editRow(ed.kind,leaf(f)):`<span class="ws-meta">${T("폴더","Folder")}</span><span class="ws-row-acts"><button type="button" data-ws-frename="${esc(f)}">${T("이름 바꾸기","Rename")}</button><button type="button" data-ws-fdel="${esc(f)}">${T("삭제","Delete")}</button></span>`}</div>
       ${wsStore.expanded.has(f)?`<div class="ws-branch"><div class="ws-tools">${folderTools(f)}</div>${editFolder(f)}${render(f)}</div>`:""}</li>`).join("")}
 ${files.map(f=>`<li class="ws-row"><span class="ws-name"><span class="ws-ext">${esc(f.name.split(".").pop().toUpperCase())}</span>${esc(f.name)}</span>
           ${ed?.id===f.id?editRow(ed.kind,ed.kind==="move"?f.folder:f.name.replace(/\.[^.]+$/,"")):`<span class="ws-meta">${wsBytes(f.size)} · ${date(f.updated_at)}</span>
-          <span class="ws-row-acts">${/\.(json|py|c)$/i.test(f.name)?`<button type="button" data-ws-publish="${f.id}">${T("작품 공개","Publish project")}</button>`:""}<button type="button" data-class-share="${f.id}">${T("공유","Share")}</button><button type="button" data-ws-down="${f.id}">${T("내려받기","Download")}</button><button type="button" data-ws-rename="${f.id}">${T("이름 바꾸기","Rename")}</button><button type="button" data-ws-move="${f.id}">${T("옮기기","Move")}</button><button type="button" data-ws-del="${f.id}">${T("삭제","Delete")}</button></span>`}</li>`).join("")}</ul>`;
+          <span class="ws-row-acts">${/\.(json|py|c)$/i.test(f.name)?`<button type="button" data-ws-publish="${f.id}">${T("작품 공개","Publish project")}</button>`:""}<button type="button" data-ws-down="${f.id}">${T("내려받기","Download")}</button><button type="button" data-ws-rename="${f.id}">${T("이름 바꾸기","Rename")}</button><button type="button" data-ws-move="${f.id}">${T("옮기기","Move")}</button><button type="button" data-ws-del="${f.id}">${T("삭제","Delete")}</button></span>`}</li>`).join("")}</ul>`;
   };
   box.innerHTML=`<div class="ws-quota"><div class="ws-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${T("사용한 용량","Space used")}"><span style="width:${pct}%"></span></div>
       <p>${capacity ? esc(capacity)+" · " : ""}${wsBytes(D.used)} / ${wsBytes(D.quota)} ${T("사용","used")} · ${T("파일당 최대 "+wsBytes(maxFile),"Up to "+wsBytes(maxFile)+" per file")}</p>
       ${D.used>D.quota?`<p class="ws-note">${T("현재 용량을 초과했습니다. 기존 파일은 내려받을 수 있으며, 새 파일을 올리려면 용량을 확보해야 합니다.","You are over your storage limit. You can still download your files. Free up space to upload new files.")}</p>`:""}
       ${D.plan==="free"?`<p class="ws-note">${T("구독 중에는 보관함 100 MB를 사용할 수 있습니다.","An active subscription includes 100 MB of storage.")}</p>`:""}</div>
-    <div class="ws-tools"><b>${T("보관함","Storage")}</b><button type="button" class="ws-btn ghost" data-ws-invites>${T("멤버 초대 · 그룹","Invite members · Groups")}</button>${folderTools("")}</div>
+    <div class="ws-tools"><b>${T("보관함","Storage")}</b><a class="ws-btn ghost" href="#/classes">${T("학급·동아리 자료","Class and club materials")}</a>${folderTools("")}</div>
     ${editFolder("")}
     <div class="ws-drop" data-ws-drop>${render("")}
       <p class="ws-hint">${T("파일을 여기로 끌어다 놓아도 됩니다. PDF, 그림(PNG·JPG·WebP·SVG), 한글(HWPX), 워드·엑셀·파워포인트, CSV·TXT·MD·JSON","You can also drop files here. PDF, images (PNG, JPG, WebP, SVG), HWPX, Word, Excel, PowerPoint, CSV, TXT, MD, JSON")}</p>
     </div>
-    <p class="ws-msg" role="status">${esc(wsStore.msg)}</p><section class="ws-class-shares" data-class-shares></section>`;
-  window.HL_WS_CLASS_STORAGE?.({host:box.querySelector("[data-class-shares]"),root:box,api:cmApi,fetchFile:wsFetch,text:T,esc,error:wsErr,files:D.files,folders:D.folders,here,av:cmAv});
+    <p class="ws-msg" role="status">${esc(wsStore.msg)}</p>
+    <p class="ws-note">${T("학급·동아리에 공유하는 자료와 과제는 이제 각 학급·동아리 페이지의 '자료' 탭에 있습니다. 거기서 이 보관함의 파일을 골라 공유합니다.","Materials and assignments shared with a class or club are now in the Materials tab of its own page, where you pick files from this storage to share.")} <a href="#/classes">${T("학급·워크샵","Classes")}</a></p>`;
   const again=()=>{if(here())wsPaint(box,here);};
   const reload=()=>wsLoad(box,here);
   const fail=e=>{wsStore.msg=wsErr(e?.code);again();};
@@ -11654,6 +11658,11 @@ function render(){
     const a=new URLSearchParams(location.hash.split("?")[1]||"").get("assignment");try{history.replaceState(null,"","#/classes"+(/^\d{1,10}$/.test(a||"")?"?assignment="+a:""));}catch(e){}
     html=viewClasses(); active="classes"; }
   else if(first==="classes"){     html=viewClasses(); active="classes"; }
+  else if(first==="workshop"&&second==="storage"&&/[?&](?:group|code|invite)=/.test(location.hash)){
+    /* the class and club shared storage moved to each class's page: old group and invite links open there */
+    const q=new URLSearchParams(location.hash.split("?")[1]||""),g=q.get("group"),c=String(q.get("code")||q.get("invite")||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,9);
+    try{history.replaceState(null,"","#/classes"+(/^\d{1,12}$/.test(g||"")?"?class="+g:c?"?invite="+c:""));}catch(e){}
+    html=viewClasses(); active="classes"; }
   else if(first==="problems"&&new URLSearchParams(location.hash.split("?")[1]||"").get("tab")!=="rank"){
     /* the rated olympiad problems live in Learn's problem list now (practice.js listHome): old links land there */
     const o=new URLSearchParams(location.hash.split("?")[1]||"").get("open");try{history.replaceState(null,"","#/learn/practice?mode=list"+(/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(o||"")?"&open="+o:""));}catch(e){}

@@ -36,8 +36,8 @@ const alice={id:7},bob={id:8};
 test('class storage checks membership on each read and withholds worksheet solutions', async () => {
   const {db, env, call, upload} = setup();
   await ensureLearnSchema(env);
-  db.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY, deleted INTEGER NOT NULL);
-    INSERT INTO users VALUES (7,0), (8,0), (9,0);
+  db.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY, nickname TEXT, deleted INTEGER NOT NULL);
+    INSERT INTO users(id,deleted) VALUES (7,0), (8,0), (9,0);
     INSERT INTO classes VALUES (1,7,'Physics club','ABCDEF',0,NULL);
     INSERT INTO class_members VALUES (1,8,0);`);
   const outside = {id: 9};
@@ -54,6 +54,11 @@ test('class storage checks membership on each read and withholds worksheet solut
   const {file: later} = await upload(alice, 'later.json', JSON.stringify(worksheet), 'Club', mime);
   assert.equal((await call(prefix,'GET',null,outside)).shares.length,0);
   assert.equal((await call(prefix,'GET',null,bob)).shares[0].file_count,1);
+  /* one class's shares, for its 자료 tab */
+  const only = id => new Request('https://x.test'+prefix+'?class_id='+id);
+  assert.equal((await call(prefix,'GET',null,bob,only(1))).shares[0].class_id,1);
+  assert.equal((await call(prefix,'GET',null,bob,only(2))).shares.length,0);
+  await fails(call(prefix,'GET',null,bob,only('x')),'bad_class',400);
   const list = await call(prefix+'/'+id,'GET',null,bob);
   assert.deepEqual(list.files.map(f=>f.id), [file.id]);
   assert.ok(!('folder' in list.files[0]));

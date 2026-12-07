@@ -365,7 +365,7 @@ export function createWorkshopStorageRouter({HttpError, needUser, limit, now, ba
     const DB = env.DB, t = now(), uid = me.id;
     if (p === '/api/workshop/storage/shared' || p.startsWith('/api/workshop/storage/shared/')) {
       if (p === '/api/workshop/storage/shared' && m === 'GET') await touchGroupActivity(env, uid, t);
-      return shared(p, m, body, uid, t, env);
+      return shared(p, m, body, uid, t, env, req);
     }
     if (p === '/api/workshop/storage/groups' || p.startsWith('/api/workshop/storage/groups/')) return groups(p, m, body, uid, t, env, req);
 
