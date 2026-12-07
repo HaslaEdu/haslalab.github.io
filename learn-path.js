@@ -138,6 +138,19 @@
     return s>=1&&s<=5?s+4:null;
   }
 
+  /* Problem-bank ratings use the rated problem list's scale (800-3500). Learner steps sit on the difficulty ledger's
+     scale, 1000+100*step. These anchors are the ones tools/problem-bank/bank-rating-scale.py used to convert the
+     ledger to the list scale, read backwards. */
+  const RATING_KNOTS=[[800,1100],[950,1300],[1100,1420],[1350,1500],[1650,1600],[2000,1700],[2250,1760],[2550,1820],[2850,1880],[3200,1950]];
+  function stepFromRating(rating){
+    const r=Number(rating);
+    if(!Number.isFinite(r))return null;
+    let ledger=RATING_KNOTS.at(-1)[1];
+    if(r<=RATING_KNOTS[0][0])ledger=RATING_KNOTS[0][1];
+    else for(let i=1;i<RATING_KNOTS.length;i++){const [x0,y0]=RATING_KNOTS[i-1],[x1,y1]=RATING_KNOTS[i];if(r<=x1){ledger=y0+(y1-y0)*(r-x0)/(x1-x0);break;}}
+    return Math.max(1,Math.min(10,Math.round((ledger-1000)/100)));
+  }
+
   function bankSubjectOf(areaKey,subtopicKey){
     const area=AREAS.find(item=>item.key===areaKey);
     return area?.subtopics.find(sub=>sub.key===subtopicKey)?.bank||area?.bank||null;
@@ -269,5 +282,5 @@
     if(field==='mechanics'&&/fluid|buoyan|hydrostat|surface tension|viscos|bernoulli|archimedes/.test(t))return 'fluids';
     return RATING_KEYS.has(field)?field:'mechanics';
   }
-  return{VERSION:'learn-path-v1',CURRICULA,CUR_SOURCES,curriculumOf,STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams,RATING_AREAS,ratingAreaOf,ratingAreaName,paperArea};
+  return{VERSION:'learn-path-v1',CURRICULA,CUR_SOURCES,curriculumOf,STAGES,AREAS,SUBTOPICS,stageOf,classifyLabel,classifyLeagueTopic,stepFromCsat,stepFromStars,stepFromRating,bankSubjectOf,REGIONS,trackAllowed,LEVELS,GOALS,guessRegion,startStep,startExams,RATING_AREAS,ratingAreaOf,ratingAreaName,paperArea};
 });

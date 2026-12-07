@@ -38,7 +38,7 @@
       result:'맞힌 문제',of:'/',done:'세션 완료',loading:'문제를 불러오는 중…',failed:'문제를 불러오지 못했습니다.',retry:'다시 시도',
       pdf:'원본 시험지',quit:'← 목록',time:'권장 시간',sec:'초',progress:'해결',skip:'건너뛰기',skipped:'건너뜀',
       tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'레이팅 문제',paperWhole:'이 PDF는 시험지 전체입니다. {code}번 문제를 찾아 푸세요.',paperPartly:'일부만 풀었다',lsOly:'올림피아드 기출 (아카이브)',lsOurs:'하슬라랩 문제',lsContest:'대회',lsAllContests:'모든 대회',lsAll:'전체',lsAllSrc:'모든 출처',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'내 레이팅에 맞춰 골라 푸는 문제입니다. 하슬라랩 문제, 수능·모의고사 계산 문제, 올림피아드 기출, 워크샵에서 공유된 문제를 레이팅과 티어로 모았습니다. 오늘의 추천·복습은 하슬라랩이 따로 골라 주는 문제입니다.',lsMine:'내 레이팅',lsFit:'내 레이팅에 맞는 문제 ({lo}–{hi})',lsFitShort:'맞춤 ({lo}–{hi})',lsWs:'워크샵',lsTier:'티어',lsProb:'문제',lsArea:'분야',lsState:'상태',lsTried:'시도함',lsPrev:'이전',lsNext:'다음',lsPages:'페이지',lsEmpty:'조건에 맞는 문제가 없습니다. 레이팅 범위나 분야를 바꿔 보세요.',lsProblems:'{n}문제',lsBy:'{a} 작성',lsSolvedBy:'{n}명 풂',tier_b:'브론즈',tier_s:'실버',tier_g:'골드',tier_p:'플래티넘',tier_d:'다이아몬드',tier_r:'루비',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
-      bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
+      bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',rating:'레이팅',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
       solvedIt:'풀었어요',missedIt:'못 풀었어요',original:'원문 보기',translated:'번역 보기',noKo:'한국어 번역이 아직 없어 원문을 보여 줍니다.',draft:'하슬라랩 작성 풀이 · 검수 전',refFig:'참고 그림',empty:'이 조건의 문제가 더 없습니다. 난이도나 분야를 바꿔 보세요.',
       contestPick:'대회를 고르면 기출 문제가 하나씩 나옵니다. PDF로 풀고, 풀이를 확인한 뒤 스스로 채점하세요.',paper:'문제',solution:'풀이',noContestSol:'이 문제는 공식 풀이가 없습니다.',problems:'문제',another:'다른 문제',figInPdf:'그림은 아래 원본 PDF에서 볼 수 있습니다.',transcribed:'문제 글은 원본 PDF에서 옮겨 적은 것입니다. 원본과 다르면 PDF를 기준으로 하세요.',noteBank:'문항 출처는 문제마다 표시합니다(교재 · 대학 강의). 한국어 번역과 "하슬라랩 작성" 풀이는 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',noteContest:'각 대회의 공식 문제와 풀이이며, 한국어판은 하슬라랩 번역입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',
       tabReview:'복습',tabFind:'찾기',tabCustom:'세트 만들기',noteCustom:'세트, 복습 목록, 나중에 풀기는 이 기기에 저장됩니다. 정답 기록과 단원 실력은 로그인하면 계정에도 저장됩니다.',
@@ -97,7 +97,7 @@
       result:'Correct',of:'/',done:'Session complete',loading:'Loading problems…',failed:'Could not load the problems.',retry:'Retry',
       pdf:'Original paper',quit:'← Back',time:'Suggested time',sec:'s',progress:'solved',skip:'Skip',skipped:'skipped',
       tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Rated problems',paperWhole:'This PDF is the whole paper. Find problem {code} in it.',paperPartly:'Partly solved',lsOly:'Olympiad papers (archive)',lsOurs:'HaslaLab problems',lsContest:'Contest',lsAllContests:'All contests',lsAll:'All',lsAllSrc:'All sources',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'Problems to pick and solve at your own rating: HaslaLab problems, Korean exam calculation problems, olympiad papers and problem sets shared in the Workshop, with their rating and tier. Today’s picks and review are chosen for you by HaslaLab.',lsMine:'My rating',lsFit:'Problems at my rating ({lo}–{hi})',lsFitShort:'My range ({lo}–{hi})',lsWs:'Workshop',lsTier:'Tier',lsProb:'Problem',lsArea:'Field',lsState:'Status',lsTried:'Tried',lsPrev:'Prev',lsNext:'Next',lsPages:'Pages',lsEmpty:'No problems match. Try another rating range or field.',lsProblems:'{n} problems',lsBy:'by {a}',lsSolvedBy:'solved by {n}',tier_b:'Bronze',tier_s:'Silver',tier_g:'Gold',tier_p:'Platinum',tier_d:'Diamond',tier_r:'Ruby',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
-      bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
+      bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',rating:'Rating',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
       solvedIt:'I solved it',missedIt:'I missed it',original:'Original',translated:'Translation',noKo:'',draft:'HaslaLab draft solution · not yet reviewed',refFig:'Reference figures',empty:'No more problems here. Try another difficulty or field.',
       contestPick:'Pick a competition to get its problems one at a time. Solve from the PDF, check the solution and mark yourself.',paper:'Problem',solution:'Solution',noContestSol:'This problem has no official solution.',problems:'problems',another:'Another problem',figInPdf:'The figures are in the original PDF below.',transcribed:'The text is transcribed from the original paper; if they differ, the PDF is authoritative.',noteBank:'Each problem shows its source (textbook or university course). Translations and HaslaLab draft solutions are under review. Progress is kept on this device and, when you log in, on your account too.',noteContest:'Official problems and solutions of each competition; Korean versions are HaslaLab translations. Progress is kept on this device and, when you log in, on your account too.',
       tabReview:'Review',tabFind:'Search',tabCustom:'Build a set',noteCustom:'Sets, the review queue and saved problems are kept on this device. Answers and unit ratings also go to your account when you log in.',
@@ -145,7 +145,7 @@
   const H=window.HL_PRACTICE_TOOLS;
   /* review, later and recent stay on this device: the account's state (community/src/practice-progress.js) keeps
      only the fields it knows, so they travel in the exported file instead */
-  const fill=v=>{v.solved||={};v.level||={};v.xp||=0;v.days||=[];v.skills||={};v.queue||=[];v.wrong||={};v.bank||={done:{},stars:{}};v.contest||={done:{}};v.review||={};v.later||={};v.recent||={};v.graded||={};v.gradedHist||={};v.streakCfg||={pauses:[]};v.intro||={};v.appeals||={};v.dailyR||={};return v;};
+  const fill=v=>{v.solved||={};v.level||={};v.xp||=0;v.days||=[];v.skills||={};v.queue||=[];v.wrong||={};v.bank||={done:{},stars:{}};v.bank.band||={};v.contest||={done:{}};v.review||={};v.later||={};v.recent||={};v.graded||={};v.gradedHist||={};v.streakCfg||={pauses:[]};v.intro||={};v.appeals||={};v.dailyR||={};return v;};
   let saved=fill(store.read());
   const save=()=>store.write(saved);
   /* the five levels (2026-12): a level saved under the old four moves once (practice-tools.js migrateLevel) */
@@ -551,13 +551,13 @@
     if(s.diag){diagSummary(s);return;}
     clearInterval(paceTick);
     const times=s.times||[],avg=k=>times.reduce((a,x)=>a+x[k],0)/Math.max(1,times.length);
-    $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('done')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('result')} · +${s.xp} XP · ${s.mode==='bank'?'★'.repeat(s.stars):s.fixed?esc(s.label||tr('tabToday')):tr('step')+' '+s.level+' · '+tr(LEVELS[levelOf(s.level)])}${s.skipped?` · ${s.skipped} ${tr('skipped')}`:''} · 🔥 ${streak()}${tr('streak')}</p>
+    $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('done')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('result')} · +${s.xp} XP · ${s.mode==='bank'?tr('rating')+' '+ratingBandLabel(BANK_BANDS[s.band]):s.fixed?esc(s.label||tr('tabToday')):tr('step')+' '+s.level+' · '+tr(LEVELS[levelOf(s.level)])}${s.skipped?` · ${s.skipped} ${tr('skipped')}`:''} · 🔥 ${streak()}${tr('streak')}</p>
       ${times.length?`<p class="pacesum">${tr('avgTime')} <b class="${avg('t')>avg('sug')?'over':''}">${H.clock(avg('t'))}</b> · ${tr('vsSuggested')} ${H.clock(avg('sug'))}</p>`:''}
       <div class="actions"><button type="button" class="primary" id="again">${tr('again')}</button><button type="button" id="units">${tr('units')}</button>${s.n>0?shareBtn('daily',{right:s.right,n:s.n,streak:streak(),xp:s.xp,title:s.label||(P.SUBTOPICS.has(s.unit)?unitName(s.unit):tr('tabToday')),route:'#/learn/practice'}):''}</div></div>`;
     if(s.unit==='today'&&document.documentElement.classList.contains('play')){$('again').onclick=playHome;$('units').onclick=todayHome;$('again').textContent=tr('moreProblems');reportHeight();return;}
     if(s.custom){$('again').onclick=s.again;$('units').onclick=s.back;$('units').textContent=s.backLabel||(s.back===customHome?tr('tabCustom'):tr('tabReview'));reportHeight();return;}
     if(s.assignment){$('again').onclick=classHome;$('units').onclick=classHome;$('again').textContent=tr('tabClass');reportHeight();return;}
-    $('again').onclick=()=>s.fixed?todayHome():s.mode==='bank'?bankStart(s.field,s.stars):s.mode==='track'?trackStart(s.track,s.syl):start(s.unit);$('units').onclick=s.fixed?todayHome:s.mode==='bank'?bankHome:s.mode==='track'?tracksHome:home;reportHeight();
+    $('again').onclick=()=>s.fixed?todayHome():s.mode==='bank'?bankStart(s.field,s.band):s.mode==='track'?trackStart(s.track,s.syl):start(s.unit);$('units').onclick=s.fixed?todayHome:s.mode==='bank'?bankHome:s.mode==='track'?tracksHome:home;reportHeight();
   }
 
 
@@ -567,6 +567,10 @@
   const BANK_FIELDS=[['classical_mechanics','고전역학','Classical mechanics'],['electromagnetism','전자기학','Electromagnetism'],['oscillations_waves','진동과 파동','Oscillations and waves'],
     ['optics','광학','Optics'],['thermodynamics','열역학','Thermodynamics'],['statistical_mechanics','통계역학','Statistical mechanics'],['quantum_mechanics','양자역학','Quantum mechanics'],
     ['special_relativity','특수 상대성','Special relativity'],['general_relativity','일반 상대성','General relativity'],['mathematical_methods','수리물리','Mathematical methods']];
+  /* Rating bands on the rated problem list's scale. A textbook exercise starts near 800; 2000+ is IPhO level. */
+  const BANK_BANDS=[[800,1100],[1100,1400],[1400,1700],[1700,2000],[2000,3600]];
+  const ratingBandLabel=b=>b[1]>=3600?b[0]+'+':b[0]+'–'+b[1];
+  const bankStars=r=>1+[1100,1400,1700,2000].filter(c=>r>=c).length;
   const BANK_AREA={classical_mechanics:'mechanics',electromagnetism:'em',oscillations_waves:'waves',optics:'optics',thermodynamics:'thermal',statistical_mechanics:'thermal',quantum_mechanics:'modern',special_relativity:'modern',general_relativity:'modern',mathematical_methods:'math'};
   function studied(xp){saved.xp+=xp;if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}save();paintStats();}
   function paintTabs(){
@@ -595,21 +599,21 @@
     state.mode='bank';state.session=null;paintTabs();paintStats();tellUnit('');
     const field=state.bankField||BANK_FIELDS[0][0];
     $('app').innerHTML=`<p class="pick">${tr('bankPick')}</p><div class="areas">${BANK_FIELDS.map(([k,ko,en])=>{
-      const st=saved.bank.stars[k]||1;
-      return `<section class="area"><h2>${esc(state.lang==='ko'?ko:tx(en))}</h2><div class="starrow" role="group" aria-label="${tr('stars')}">${[1,2,3,4,5].map(n=>`<button type="button" class="unit star${n===st?' cur':''}" data-field="${k}" data-stars="${n}">${'★'.repeat(n)}<small>${tr('step')} ${P.stepFromStars(n)}</small></button>`).join('')}</div></section>`;}).join('')}</div>`;
-    $('app').querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>bankStart(b.dataset.field,Number(b.dataset.stars)));
+      const cur=saved.bank.band[k]??Math.max(0,(saved.bank.stars[k]||1)-1);
+      return `<section class="area"><h2>${esc(state.lang==='ko'?ko:tx(en))}</h2><div class="starrow" role="group" aria-label="${tr('rating')}">${BANK_BANDS.map((b,n)=>`<button type="button" class="unit star${n===cur?' cur':''}" data-field="${k}" data-band="${n}"><b>${ratingBandLabel(b)}</b><small>${tr('step')} ${P.stepFromRating(b[0])}${P.stepFromRating(b[0])!==P.stepFromRating(Math.min(b[1],3000)-1)?'–'+P.stepFromRating(Math.min(b[1],3000)-1):''}</small></button>`).join('')}</div></section>`;}).join('')}</div>`;
+    $('app').querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>bankStart(b.dataset.field,Number(b.dataset.band)));
     reportHeight();
   }
-  async function bankStart(field,stars){
+  async function bankStart(field,band){
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
-    saved.bank.stars[field]=stars;save();
-    const s=state.session={mode:'bank',field,stars,pool:[],cursor:null,more:true,n:0,right:0,skipped:0,xp:0,seen:new Set()};
-    try{await bankFill(s);}catch(e){failed(()=>bankStart(field,stars));return;}
+    band=BANK_BANDS[band]?band:0;saved.bank.band[field]=band;save();
+    const s=state.session={mode:'bank',field,band,stars:band+1,pool:[],cursor:null,more:true,n:0,right:0,skipped:0,xp:0,seen:new Set()};
+    try{await bankFill(s);}catch(e){failed(()=>bankStart(field,band));return;}
     bankNext();
   }
   async function bankFill(s){
     for(let page=0;page<3&&s.more&&s.pool.length<40;page++){
-      const q=new URLSearchParams({lang:state.lang,limit:'20',collection:'physics',subject:s.field,stars:String(s.stars)});if(s.cursor)q.set('cursor',s.cursor);
+      const q=new URLSearchParams({lang:state.lang,limit:'20',collection:'physics',subject:s.field,rating_min:String(BANK_BANDS[s.band][0]),rating_max:String(BANK_BANDS[s.band][1])});if(s.cursor)q.set('cursor',s.cursor);
       const j=await bankGet('/api/problem-bank/search?'+q);
       s.pool.push(...(j.items||[]).filter(i=>!saved.bank.done[i.id]&&!s.seen.has(i.id)));s.cursor=j.next_cursor||null;s.more=!!(j.has_more&&s.cursor);
     }
@@ -627,8 +631,9 @@
     const v=pickVersion(item),figs=(item.assets||[]).filter(a=>a.role==='figure'&&/^\/api\/problem-bank\/assets\/a_[0-9a-f]{64}$/.test(a.url||''));
     const fig=a=>`<figure><img src="${BANK_API+a.url}" alt="" loading="lazy"></figure>`;
     const label=BANK_FIELDS.find(f=>f[0]===s.field);
+    const rating=Number.isInteger(item.rating)?item.rating:Number.isInteger(pick.rating)?pick.rating:BANK_BANDS[s.band][0],itemStars=bankStars(rating),bankStep=P.stepFromRating(rating);
     $('app').innerHTML=`<div class="session">
-      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(state.lang==='ko'?label[1]:tx(label[2]))}</span><span class="lvl">${'★'.repeat(s.stars)}</span><span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/5)}%"></i></span><span>${s.n}/5</span>${paceHtml({id:pick.id,s:P.stepFromStars(s.stars)})}</div>
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(state.lang==='ko'?label[1]:tx(label[2]))}</span><span class="lvl" title="${tr('rating')}">${rating}</span><span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/5)}%"></i></span><span>${s.n}/5</span>${paceHtml({id:pick.id,s:bankStep})}</div>
       ${v.missing?`<p class="src">${tr('noKo')}</p>`:''}<div class="q" id="qtext">${textHtml(v.main?.text)}</div>
       ${v.alt?`<details class="alt"><summary>${tr('original')}</summary><div class="q" id="qalt">${textHtml(v.alt.text)}</div></details>`:''}
       ${figs.filter(a=>a.placement!=='reference').map(fig).join('')}
@@ -638,8 +643,8 @@
       <div class="foot"><span class="src">${esc(pick.source_title||'')}${item.original_number?' · '+esc(item.original_number):''}</span>
         <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="showSol">${tr('showSol')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s.n>=5?tr('finish'):tr('next')}</button></span></div></div>`;
     typeset($('app'));
-    $('quit').onclick=bankHome;startPace({id:pick.id,s:P.stepFromStars(s.stars)});wireTools(pick,(pick.source_title||'')+(item.original_number?' · '+item.original_number:''));
-    const bankUnit=(BANK_AREA[s.field]||'mechanics')+'/*',bankStep=P.stepFromStars(s.stars);
+    $('quit').onclick=bankHome;startPace({id:pick.id,s:bankStep});wireTools(pick,(pick.source_title||'')+(item.original_number?' · '+item.original_number:''));
+    const bankUnit=(BANK_AREA[s.field]||'mechanics')+'/*';
     $('skip').onclick=()=>{if(s.answered)return;record(pick.id,'bank',bankUnit,bankStep,'skip');s.skipped++;s.n--;bankNext();};
     $('showSol').onclick=async()=>{
       $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
@@ -651,11 +656,11 @@
     };
     const mark=ok=>{if(s.answered)return;s.answered=true;stopPace(pick);
       record(pick.id,'bank',bankUnit,bankStep,ok?'solved':'missed');
-      if(ok){s.right++;const gain=10+5*s.stars;s.xp+=gain;saved.bank.done[pick.id]=1;studied(gain);}else{saved.bank.done[pick.id]=0;studied(2);}
+      if(ok){s.right++;const gain=10+5*itemStars;s.xp+=gain;saved.bank.done[pick.id]=1;studied(gain);}else{saved.bank.done[pick.id]=0;studied(2);}
       ['good','miss','skip'].forEach(id=>$(id).hidden=true);$('next').hidden=false;$('next').focus();
       $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):tr('missedIt')}</p>`;reportHeight();};
     $('good').onclick=()=>mark(true);$('miss').onclick=()=>mark(false);$('next').onclick=bankNext;
-    wireWritten(pick,{source:'bank',mode:'bank',unit:bankUnit,step:bankStep,xpItem:{kind:'bank',stars:s.stars},open:writtenDefault(true),noReview:true,noText:!v.main?.text,
+    wireWritten(pick,{source:'bank',mode:'bank',unit:bankUnit,step:bankStep,xpItem:{kind:'bank',stars:itemStars},open:writtenDefault(true),noReview:true,noText:!v.main?.text,
       gradeItem:()=>({id:String(pick.id),source:'bank',q:v.main?.text||''}),
       answered:()=>s.answered,solve:()=>{saved.bank.done[pick.id]=1;},miss:()=>{saved.bank.done[pick.id]=0;},
       lock:()=>{s.answered=true;['good','miss','skip'].forEach(id=>$(id).hidden=true);$('next').hidden=false;reportHeight();}});

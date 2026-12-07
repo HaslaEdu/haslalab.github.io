@@ -84,7 +84,7 @@ function contextQuestion(f,n){
 }
 function seedFacet(f,id,source,stars=3,collection='physics',subjects=['classical_mechanics']){
   const basis=f.index.prepare("SELECT text_sha256 FROM bank_search_documents WHERE question_id=? AND language='en'").get(id).text_sha256;
-  f.index.prepare('INSERT INTO bank_question_facets VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,source,collection,JSON.stringify(subjects),stars,'provisional','low','["source_level"]','{"prerequisites":1,"integration":1,"mathematics":1,"reasoning":1}',basis,'rubric-v1','{}','now');
+  f.index.prepare('INSERT INTO bank_question_facets VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,source,collection,JSON.stringify(subjects),stars,'provisional','low','["source_level"]','{"prerequisites":1,"integration":1,"mathematics":1,"reasoning":1}',basis,'rubric-v1','{}','now',[0,900,1250,1550,1850,2200][stars]);
 }
 
 test('guests can browse digital statements and must explicitly request any stored solution',async t=>{
@@ -122,6 +122,8 @@ test('cursor browse reaches every canonical row beyond offset300 without duplica
   }
   assert.equal(seen.size,318);
   const filtered=await (await f.call('/search?lang=en&collection=astronomy&stars=2&subject=general_relativity',{user:null})).json();assert.ok(filtered.items.length);assert.ok(filtered.items.every(i=>i.collection==='astronomy'&&i.stars===2&&i.subjects.includes('general_relativity')));
+  const rated=await (await f.call('/search?lang=en&rating_min=1100&rating_max=1400',{user:null})).json();assert.ok(rated.items.length);assert.ok(rated.items.every(i=>i.rating>=1100&&i.rating<1400&&i.difficulty.rating===i.rating));
+  assert.equal((await f.call('/search?lang=en&rating_min=1500&rating_max=1200',{user:null})).status,400);
 });
 test('admitted figure metadata exposes only bounded safe labels and partial-source flags',async t=>{
   const f=fixture(t);

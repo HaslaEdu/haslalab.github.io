@@ -2,7 +2,7 @@
 // existing adapter; this module has no provider credentials or model implementation.
 // The dedicated search database contains canonical statement drafts, not solutions.
 import {BANK_CATALOGUE_SCHEMA,BANK_DISCIPLINES,BANK_SOURCE_KINDS,BANK_PAPER_TYPES,catalogueFields,safeBankCatalogue,sourceKind,encodeSourceCursor,decodeSourceCursor,naturalProblemKey} from './problem-bank-catalogue.js';
-import {BANK_SUBJECTS,BANK_FACETS_SCHEMA,difficultyInfo,starsFromRubric,recommendProblems,BANK_METHOD} from './problem-bank-model.js';
+import {BANK_SUBJECTS,BANK_FACETS_SCHEMA,difficultyInfo,starsFromRubric,recommendProblems,BANK_METHOD,ratingFromStars,RATING_MIN,RATING_MAX} from './problem-bank-model.js';
 import {BANK_SOURCE_ALIASES,BANK_SOURCE_MEMBERS,BANK_RETAINED_SOURCE_QUESTIONS,BANK_QUESTION_ALIASES,BANK_QUESTION_VARIANTS} from './problem-bank-source-aliases.js';
 export const PROBLEM_BANK_SEARCH_SCHEMA = `
 CREATE TABLE IF NOT EXISTS bank_search_documents(
@@ -72,7 +72,7 @@ const presentationFields=join=>join?',p.display_title,p.title_en AS published_ti
 async function facet(env,id){return requestMemo(env,'facet:'+id,async()=>await optionalTable(env,'BANK_SEARCH','bank_question_facets')?await first(binding(env,'BANK_SEARCH'),'SELECT * FROM bank_question_facets WHERE question_id=?',[id]):null);}
 function facetInfo(row,fallbackCollection='physics'){
   const difficulty=difficultyInfo(row);
-  return {stars:difficulty?.stars??null,difficulty,collection:row?.collection||fallbackCollection,...(row?.subjects_json?{subjects:array(row.subjects_json).filter(x=>SUBJECTS.has(x))}:{})};
+  return {stars:difficulty?.stars??null,rating:difficulty?.rating??null,difficulty,collection:row?.collection||fallbackCollection,...(row?.subjects_json?{subjects:array(row.subjects_json).filter(x=>SUBJECTS.has(x))}:{})};
 }
 async function scopedAssets(env,data,user,questionId){
   if(!data.length)return [];
@@ -125,6 +125,9 @@ function options(params) {
   const limit=integer(params.get('limit'),20,30); if(!limit) fail(400,'invalid_pagination');
   const collection=params.get('collection')||null;if(collection&&!BANK_DISCIPLINES.includes(collection))fail(400,'invalid_collection');
   const stars=params.get('stars')?integer(params.get('stars'),null,5):null;if(stars===0)fail(400,'invalid_stars');
+  const ratingMin=params.get('rating_min')?integer(params.get('rating_min'),null,RATING_MAX):null,ratingMax=params.get('rating_max')?integer(params.get('rating_max'),null,RATING_MAX):null;
+  if(ratingMin!==null&&ratingMax!==null&&ratingMin>ratingMax)fail(400,'invalid_rating_range');
+  const rating=params.get('rating')?integer(params.get('rating'),null,RATING_MAX):null;if(rating!==null&&rating<RATING_MIN)fail(400,'invalid_rating');
   const sort=params.get('sort')||'canonical';if(!['canonical','source'].includes(sort))fail(400,'invalid_sort');
   const cursor=params.get('cursor')||null;let sourceCursor=null;if(cursor){if(sort==='source'){try{sourceCursor=decodeSourceCursor(cursor);}catch{fail(400,'invalid_cursor');}}else validId(cursor,QID,'invalid_cursor');}
   const kind=params.get('kind')||null;if(kind&&!BANK_SOURCE_KINDS.includes(kind))fail(400,'invalid_source_kind');
@@ -134,7 +137,7 @@ function options(params) {
   const chapter=params.has('chapter')?params.get('chapter'):null;
   if(chapter!==null&&(!source||chapter.length>240||/[\u0000-\u001f]/.test(chapter)))fail(400,'invalid_chapter');
   const summary=params.get('summary')??'0';if(!['0','1'].includes(summary))fail(400,'invalid_summary');
-  return {lang,source,subject,collection,stars,cursor,sourceCursor,sort,kind,competition,year,type,chapter,summary:summary==='1',limit,offset:integer(params.get('offset'),0,300)};
+  return {lang,source,subject,collection,stars,ratingMin,ratingMax,rating,cursor,sourceCursor,sort,kind,competition,year,type,chapter,summary:summary==='1',limit,offset:integer(params.get('offset'),0,300)};
 }
 const hasArchiveScope=opts=>!!(opts?.kind||opts?.collection);
 // Keep archive membership identical to search membership. Source presentation
@@ -232,7 +235,7 @@ async function locateQuestion(env,id,scope=null) {
       // Locate, admit and load the facet in one search-database read. Group by
       // source before admission so conflicting derived source rows still fail
       // integrity validation instead of being hidden by a scope filter.
-      const fields=facets?',MAX(f.stars) AS stars,MAX(f.difficulty_status) AS difficulty_status,MAX(f.confidence) AS confidence,MAX(f.reason_codes_json) AS reason_codes_json,MAX(f.collection) AS collection,MAX(f.subjects_json) AS subjects_json':'';
+      const fields=facets?',MAX(f.stars) AS stars,MAX(f.rating) AS rating,MAX(f.difficulty_status) AS difficulty_status,MAX(f.confidence) AS confidence,MAX(f.reason_codes_json) AS reason_codes_json,MAX(f.collection) AS collection,MAX(f.subjects_json) AS subjects_json':'';
       matches=await rows(binding(env,'BANK_SEARCH'),`SELECT d.source_id,MAX(CASE WHEN ${where.join(' AND ')} THEN 1 ELSE 0 END) AS archive_admitted${fields} FROM bank_search_documents d ${join} WHERE d.question_id=? GROUP BY d.source_id LIMIT 2`,[...args,id]);
       if(matches.length===1){if(!matches[0].archive_admitted)fail(404,'question_not_found');if(facets)env[REQUEST_CACHE]?.set('facet:'+id,Promise.resolve(matches[0]));}
     }else matches=await rows(binding(env,'BANK_SEARCH'),'SELECT DISTINCT source_id FROM bank_search_documents WHERE question_id=? LIMIT 2',[id]);
@@ -367,12 +370,13 @@ async function search(env,text,opts,{exclude=null}={}) {
   visibleQuestionFilter(where,args);
   if(opts.chapter!==null&&opts.chapter!==undefined){where.push("COALESCE(d.chapter,'')=?");args.push(opts.chapter);}
   if(opts.subject){where.push(`EXISTS(SELECT 1 FROM json_each(${facets?'COALESCE(f.subjects_json,d.subjects_json)':'d.subjects_json'}) sj WHERE sj.value=?)`);args.push(opts.subject);}
-  if(opts.collection||opts.stars){if(!facets)fail(503,'problem_bank_classification_unavailable');if(opts.collection){where.push(catalogue?'COALESCE(c.discipline,f.collection)=?':'f.collection=?');args.push(opts.collection);}if(opts.stars){where.push('f.stars=?');args.push(opts.stars);}}
+  if(opts.collection||opts.stars||opts.ratingMin!=null||opts.ratingMax!=null){if(!facets)fail(503,'problem_bank_classification_unavailable');if(opts.collection){where.push(catalogue?'COALESCE(c.discipline,f.collection)=?':'f.collection=?');args.push(opts.collection);}if(opts.stars){where.push('f.stars=?');args.push(opts.stars);}
+   if(opts.ratingMin!=null){where.push('f.rating>=?');args.push(opts.ratingMin);}if(opts.ratingMax!=null){where.push('f.rating<?');args.push(opts.ratingMax);}}
   if(opts.sourceCursor){where.push(`(${SOURCE_ORDER_SQL}>? OR (${SOURCE_ORDER_SQL}=? AND d.question_id>?))`);args.push(opts.sourceCursor.key,opts.sourceCursor.key,opts.sourceCursor.id);}
   else if(opts.cursor){where.push('d.question_id>?');args.push(opts.cursor);}
   if(exclude){where.push('d.question_id!=?');args.push(exclude);}
   const cap=query?Math.min(430,opts.offset+opts.limit+100):opts.offset+opts.limit+1;
-  let sql=`SELECT d.question_id,d.source_id,d.locator,d.original_number,d.chapter,${facets?'COALESCE(f.subjects_json,d.subjects_json)':'d.subjects_json'} AS subjects_json,d.level,d.language,d.source_title,d.review_status,d.unresolved_source,d.text_sha256,substr(d.text,1,${opts.summary&&!query?500:12000}) AS text${facets?',f.stars,f.difficulty_status,f.confidence,f.reason_codes_json,f.collection':''}${catalogue?',c.source_kind,c.competition,c.year,c.round,c.problem_type,c.problem_code,c.title_en,c.title_ko,c.discipline,'+SOURCE_ORDER_SQL+' AS sort_key':''}`;
+  let sql=`SELECT d.question_id,d.source_id,d.locator,d.original_number,d.chapter,${facets?'COALESCE(f.subjects_json,d.subjects_json)':'d.subjects_json'} AS subjects_json,d.level,d.language,d.source_title,d.review_status,d.unresolved_source,d.text_sha256,substr(d.text,1,${opts.summary&&!query?500:12000}) AS text${facets?',f.stars,f.rating,f.difficulty_status,f.confidence,f.reason_codes_json,f.collection':''}${catalogue?',c.source_kind,c.competition,c.year,c.round,c.problem_type,c.problem_code,c.title_en,c.title_ko,c.discipline,'+SOURCE_ORDER_SQL+' AS sort_key':''}`;
   if(query){sql+=`,bm25(bank_search_fts) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d.id=bank_search_fts.rowid ${join} WHERE bank_search_fts MATCH ? AND `;args.unshift(query);}
   else sql+=`,0 AS fts_rank FROM bank_search_documents d ${join} WHERE `;
   sql+=where.join(' AND ')+(query?' ORDER BY fts_rank,d.question_id':opts.sort==='source'?' ORDER BY sort_key,d.question_id':' ORDER BY d.question_id')+' LIMIT ?';args.push(cap);
@@ -563,7 +567,7 @@ async function reviewDifficulty(req,env,id,user,scope=null){
   if(!await facet(env,id)||!await optionalTable(env,'BANK_REGISTRY','bank_difficulty_reviews'))fail(503,'difficulty_review_unavailable');
   const now=new Date().toISOString(),rubric=JSON.stringify(body.rubric);
   await binding(env,'BANK_REGISTRY').prepare('INSERT INTO bank_difficulty_reviews(question_id,user_id,stars,rubric_json,basis_text_sha256,method_version,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(question_id) DO UPDATE SET user_id=excluded.user_id,stars=excluded.stars,rubric_json=excluded.rubric_json,basis_text_sha256=excluded.basis_text_sha256,method_version=excluded.method_version,updated_at=excluded.updated_at').bind(id,user.id,rated.stars,rubric,basis.text_sha256,BANK_METHOD,now).run();
-  await binding(env,'BANK_SEARCH').prepare("UPDATE bank_question_facets SET stars=?,difficulty_status='reviewed',confidence='high',rubric_json=?,basis_text_sha256=?,method_version=?,updated_at=? WHERE question_id=?").bind(rated.stars,rubric,basis.text_sha256,BANK_METHOD,now,id).run();
+  await binding(env,'BANK_SEARCH').prepare("UPDATE bank_question_facets SET stars=?,rating=?,difficulty_status='reviewed',confidence='high',rubric_json=?,basis_text_sha256=?,method_version=?,updated_at=? WHERE question_id=?").bind(rated.stars,ratingFromStars(rated.stars),rubric,basis.text_sha256,BANK_METHOD,now,id).run();
   env[REQUEST_CACHE]?.delete('facet:'+id);
   return {question_id:id,...facetInfo(await facet(env,id))};
 }
@@ -627,8 +631,9 @@ export async function problemBankRoute(req,env,url,{user,ocr}={}) {
       return json(await search(env,q,opts));
     }
     if(suffix==='/recommendations'){
-      const target=opts.stars??3,pool=await search(env,'',{...opts,stars:null,limit:30,offset:0,cursor:null,sourceCursor:null});
-      return json({items:recommendProblems(pool.items.filter(i=>!i.unresolved_source),{targetStars:target,limit:opts.limit,preferredSubjects:opts.subject?[opts.subject]:[]}),target_stars:target,method:'target_difficulty_and_source_diversity',...PRIVATE});
+      // Draw the pool from a window around the target rating so the ranking is not left with 30 arbitrary questions.
+      const target=opts.rating??ratingFromStars(opts.stars??3),pool=await search(env,'',{...opts,stars:null,ratingMin:Math.max(0,target-250),ratingMax:target+250,limit:30,offset:0,cursor:null,sourceCursor:null});
+      return json({items:recommendProblems(pool.items.filter(i=>!i.unresolved_source),{targetRating:target,limit:opts.limit,preferredSubjects:opts.subject?[opts.subject]:[]}),target_rating:target,target_stars:opts.stars??null,method:'target_rating_and_source_diversity',...PRIVATE});
     }
     const a=suffix.match(/^\/assets\/([^/]+)$/);if(a)return await asset(env,a[1],user);
     const q=suffix.match(/^\/questions\/([^/]+)(?:\/(solutions|recommendations|context|feedback))?$/);
@@ -641,11 +646,11 @@ export async function problemBankRoute(req,env,url,{user,ocr}={}) {
       if(q[2]==='recommendations'){
         const vs=await versions(found.db,'question','question',q[1]);
         const current=await facet(env,q[1]),subjects=current?array(current.subjects_json):array(found.q.subjects_json),subject=opts.subject??subjects.find(x=>SUBJECTS.has(x))??null;
-        const scoped={...opts,stars:null,cursor:null,sourceCursor:null,offset:0,limit:30,subject},nearbyScope={...scoped,collection:opts.collection??current?.collection??null};
+        const scoped={...opts,stars:null,ratingMin:null,ratingMax:null,cursor:null,sourceCursor:null,offset:0,limit:30,subject},nearbyScope={...scoped,collection:opts.collection??current?.collection??null};
         const [related,nearby]=await Promise.all([search(env,(vs.find(v=>v.language===opts.lang)?.text??'').slice(0,600),hasArchiveScope(opts)?nearbyScope:scoped,{exclude:q[1]}),search(env,'',nearbyScope,{exclude:q[1]})]);
         const pool=[...new Map([...related.items,...nearby.items].filter(i=>!i.unresolved_source).map(i=>[i.id,i])).values()];
         const seen=user&&pool.length&&await optionalTable(env,'BANK_REGISTRY','bank_question_feedback')?(await rows(binding(env,'BANK_REGISTRY'),`SELECT question_id FROM bank_question_feedback WHERE user_id=? AND outcome='solved' AND question_id IN (${pool.map(()=>'?').join(',')})`,[user.id,...pool.map(i=>i.id)])).map(r=>r.question_id):[];
-        return json({question_id:q[1],items:recommendProblems(pool,{targetStars:opts.stars??current?.stars??3,limit:opts.limit,seen:[q[1],...seen],preferredSubjects:subjects,previousSource:found.q.source_id}),method:'subject_difficulty_novelty_diversity',...PRIVATE});
+        return json({question_id:q[1],items:recommendProblems(pool,{targetRating:opts.rating??(opts.stars?ratingFromStars(opts.stars):null)??(Number.isInteger(current?.rating)?current.rating:null)??ratingFromStars(current?.stars??3),limit:opts.limit,seen:[q[1],...seen],preferredSubjects:subjects,previousSource:found.q.source_id}),method:'subject_difficulty_novelty_diversity',...PRIVATE});
       }
       const [vs,assets,current,figures,context_links]=await Promise.all([
         versions(found.db,'question','question',q[1]),

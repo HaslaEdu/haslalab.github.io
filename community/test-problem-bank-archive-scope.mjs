@@ -38,7 +38,7 @@ function fixture(t){
       bank.prepare('INSERT INTO bank_question_versions VALUES(?,?,?,?,?,?,?,1,?,?)').run('v_'+sha(id+language),id,language,language==='en'?'original':'translation',value,sha(value),'pending','now','now');
       search.prepare('INSERT INTO bank_search_documents(question_id,source_id,language,text,search_text,text_sha256,subjects_json,locator,original_number,chapter,level,source_title,review_status,unresolved_source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,source.id,language,value,problemBankIndexText(value),sha(value),'["classical_mechanics"]',n,n,null,'undergraduate',source.id,'pending',n==='b1'?1:0);
     }
-    search.prepare('INSERT INTO bank_question_facets VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,source.id,collection,'["classical_mechanics"]',3,'provisional','low','["source_level"]','{"prerequisites":1,"integration":1,"mathematics":1,"reasoning":1}',sha(text),'rubric-v1','{}','now');
+    search.prepare('INSERT INTO bank_question_facets VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,source.id,collection,'["classical_mechanics"]',3,'provisional','low','["source_level"]','{"prerequisites":1,"integration":1,"mathematics":1,"reasoning":1}',sha(text),'rubric-v1','{}','now',1550);
     search.prepare('INSERT INTO bank_question_catalogue VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,source.id,source.kind,source.kind==='contest'?'ipho':null,null,null,'theory',n,'Title '+n,null,collection,source.id+'/'+n,sha(text),sha('meta'),'now');
     return id;
   }

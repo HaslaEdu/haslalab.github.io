@@ -40,9 +40,26 @@ CREATE TABLE IF NOT EXISTS bank_question_facets(
  difficulty_status TEXT NOT NULL CHECK(difficulty_status IN ('provisional','reviewed','community_calibrated')),
  confidence TEXT NOT NULL CHECK(confidence IN ('low','medium','high')),reason_codes_json TEXT NOT NULL CHECK(json_valid(reason_codes_json)),
  rubric_json TEXT NOT NULL CHECK(json_valid(rubric_json)),basis_text_sha256 TEXT NOT NULL,method_version TEXT NOT NULL,
- classification_proof_json TEXT NOT NULL CHECK(json_valid(classification_proof_json)),updated_at TEXT NOT NULL);
+ classification_proof_json TEXT NOT NULL CHECK(json_valid(classification_proof_json)),updated_at TEXT NOT NULL,
+ rating INTEGER CHECK(rating BETWEEN 600 AND 3600));
 CREATE INDEX IF NOT EXISTS bank_facets_filters ON bank_question_facets(collection,stars,question_id);
+CREATE INDEX IF NOT EXISTS bank_facets_rating ON bank_question_facets(collection,rating,question_id);
 `;
+
+// Ratings share the scale of the rated problem list (#/problems): 800 is a routine textbook exercise, 2000-2400 a
+// typical IPhO problem, 2500-2900 Physics Cup. Stars are only a coarse band of the rating.
+export const RATING_MIN=800,RATING_MAX=3500;
+export const STAR_BANDS=[1100,1400,1700,2000];
+const STAR_RATING=[0,900,1250,1550,1850,2200];
+export const starsFromRating=r=>1+STAR_BANDS.filter(c=>r>=c).length;
+export const ratingFromStars=s=>STAR_RATING[s]??null;
+export const validRating=r=>Number.isInteger(r)&&r>=600&&r<=3600;
+export function itemRating(item){
+  const r=item?.rating??item?.difficulty?.rating;
+  return validRating(r)?r:ratingFromStars(item?.stars??item?.difficulty?.stars);
+}
+// Elo chance that a learner rated `ability` solves an item rated `rating`.
+export const eloChance=(ability,rating)=>1/(1+10**((rating-ability)/400));
 
 export function starsFromRubric(rubric){
   if(!rubric||Object.keys(rubric).sort().join(',')!=='integration,mathematics,prerequisites,reasoning')throw Error('invalid_rubric');
@@ -78,14 +95,15 @@ export function estimateDifficulty({text='',chapter='',level='mixed',subjects=[]
   if(ADVANCED.test(prompt))reasoning+=.9;
   if(unresolved_source)reasons.push('reference_context_pending');
   const rubric={prerequisites:prerequisite,integration,mathematics,reasoning:Math.min(4,reasoning)};
-  return {...starsFromRubric(rubric),status:'provisional',confidence:'low',reason_codes:[...new Set(reasons)],rubric,method_version:BANK_METHOD};
+  const st=starsFromRubric(rubric);
+  return {...st,rating:ratingFromStars(st.stars),status:'provisional',confidence:'low',reason_codes:[...new Set(reasons)],rubric,method_version:BANK_METHOD};
 }
 
 export function difficultyInfo(row){
   if(!row||!Number.isInteger(row.stars)||row.stars<1||row.stars>5)return null;
   let reasons=[];try{reasons=JSON.parse(row.reason_codes_json||'[]');}catch{}
   const allowed=new Set(['source_level','calculus','linear_algebra','differential_equations','advanced_mathematics','approximation','concept_integration','nontrivial_reasoning','reference_context_pending']);
-  return {stars:row.stars,status:['provisional','reviewed','community_calibrated'].includes(row.difficulty_status)?row.difficulty_status:'provisional',confidence:['low','medium','high'].includes(row.confidence)?row.confidence:'low',reason_codes:reasons.filter(x=>allowed.has(x)),method_version:BANK_METHOD};
+  return {stars:row.stars,rating:validRating(row.rating)?row.rating:ratingFromStars(row.stars),status:['provisional','reviewed','community_calibrated'].includes(row.difficulty_status)?row.difficulty_status:'provisional',confidence:['low','medium','high'].includes(row.confidence)?row.confidence:'low',reason_codes:reasons.filter(x=>allowed.has(x)),method_version:BANK_METHOD};
 }
 
 export function solveProbability(ability,difficulty){
@@ -99,11 +117,13 @@ export function eloUpdate({ability,difficulty,correct,evidence,studentCount=0,it
   return {ability:ability+.3/Math.sqrt(1+studentCount/20)*error,difficulty:difficulty-.15/Math.sqrt(1+itemCount/30)*error,expected};
 }
 
-export function recommendProblems(items,{targetStars=3,limit=12,seen=[],preferredSubjects=[],previousSource=null}={}){
-  if(!Number.isInteger(targetStars)||targetStars<1||targetStars>5||!Number.isInteger(limit)||limit<1||limit>30)throw Error('invalid_recommendation_options');
+export function recommendProblems(items,{targetStars=3,targetRating=null,limit=12,seen=[],preferredSubjects=[],previousSource=null}={}){
+  if(targetRating===null){if(!Number.isInteger(targetStars)||targetStars<1||targetStars>5)throw Error('invalid_recommendation_options');targetRating=ratingFromStars(targetStars);}
+  if(!validRating(targetRating)||!Number.isInteger(limit)||limit<1||limit>30)throw Error('invalid_recommendation_options');
   const skipped=new Set(seen),preferred=new Set(preferredSubjects),bySource=new Map(),bodyHashes=new Set();
-  const ranked=items.filter(x=>x&&typeof x.id==='string'&&!skipped.has(x.id)&&Number.isInteger(x.stars)&&x.stars>=1&&x.stars<=5).map(item=>{
-    const p=solveProbability(targetStars-3,(item.stars-3)*.9),affinity=(item.subjects||[]).some(s=>preferred.has(s));
+  const ranked=items.filter(x=>x&&typeof x.id==='string'&&!skipped.has(x.id)&&validRating(itemRating(x))).map(item=>{
+    // The target is the rating the learner should solve about 65% of the time.
+    const p=eloChance(targetRating+108,itemRating(item)),affinity=(item.subjects||[]).some(s=>preferred.has(s));
     const score=2*(1-Math.abs(p-.65))+(affinity?.45:0)+(item.source_id!==previousSource?.1:0)+(item.difficulty?.status==='reviewed'?.1:0);
     return {...item,recommendation_score:Number(score.toFixed(6)),recommendation_reason:affinity?'preferred_subject_and_target_difficulty':'target_difficulty_and_diversity'};
   }).sort((a,b)=>b.recommendation_score-a.recommendation_score||a.id.localeCompare(b.id));

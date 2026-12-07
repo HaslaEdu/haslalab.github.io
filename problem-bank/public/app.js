@@ -181,11 +181,14 @@ function signOut(remote=true,reload=true){
   if(reload)showLibrary();
 }
 function params(){const p=new URLSearchParams({lang:state.lang,limit:'20'});if($('query').value.trim())p.set('offset',String(state.offset));else{if(state.cursor)p.set('cursor',state.cursor);if(['source','competition','year'].some(key=>$(key).value))p.set('sort','source');}for(const key of ['subject','source','collection','stars','competition','year','type'])if($(key).value)p.set(key,$(key).value);if(state.kind)p.set('kind',state.kind);return p;}
+// Ratings use the rated problem list's 800-3500 scale; the stars filter selects one of these bands.
+const RATING_BANDS=['800–1100','1100–1400','1400–1700','1700–2000','2000+'];
 function difficultyBadge(item){
-  const n=item.stars??item.difficulty?.stars;if(!Number.isInteger(n)||n<1||n>5)return '';
+  const n=item.stars??item.difficulty?.stars,r=item.rating??item.difficulty?.rating;if(!Number.isInteger(r)&&(!Number.isInteger(n)||n<1||n>5))return '';
+  const shown=Number.isInteger(r)?r:RATING_BANDS[n-1];
   const provisional=!['reviewed','community_calibrated'].includes(item.difficulty?.status);
   const reasons=difficultyReasons(item);
-  return `<span class="difficulty" title="${esc(reasons)}" aria-label="${esc(tr('difficulty'))} ${n}/5${provisional?' · '+esc(tr('provisional')):''}">${'★'.repeat(n)}${'☆'.repeat(5-n)}${provisional?` <small>${esc(tr('provisional'))}</small>`:''}</span>`;
+  return `<span class="difficulty" title="${esc(reasons)}" aria-label="${esc(tr('difficulty'))} ${shown}${provisional?' · '+esc(tr('provisional')):''}">${shown}${provisional?` <small>${esc(tr('provisional'))}</small>`:''}</span>`;
 }
 function difficultyReasons(item){return (Array.isArray(item.difficulty?.reason_codes)?item.difficulty.reason_codes:[]).map(code=>DIFFICULTY_REASONS[code]?.[state.lang==='ko'?0:1]).filter(Boolean).join(' · ');}
 function previewText(text){

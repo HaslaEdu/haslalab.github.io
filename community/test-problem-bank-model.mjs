@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {estimateDifficulty,starsFromRubric,solveProbability,eloUpdate,recommendProblems,difficultyInfo} from './src/problem-bank-model.js';
+import {estimateDifficulty,starsFromRubric,solveProbability,eloUpdate,recommendProblems,difficultyInfo,starsFromRating,ratingFromStars,eloChance} from './src/problem-bank-model.js';
 test('rubric estimates are bounded, explicit and never promoted by source length or missing context',()=>{
  for(const level of ['high_school','olympiad','undergraduate','graduate','mixed'])for(const text of ['Find acceleration.','Derive the self-consistent Green function for a tensor wave equation.']){const r=estimateDifficulty({text,level});assert(r.stars>=1&&r.stars<=5);assert.equal(r.status,'provisional');assert.equal(r.confidence,'low');}
  const a=estimateDifficulty({text:'A mass moves. Find acceleration.',level:'undergraduate'}),b=estimateDifficulty({text:'A mass moves. Find acceleration.\n'.repeat(100),level:'undergraduate',unresolved_source:true});assert.equal(a.stars,b.stars);assert(b.reason_codes.includes('reference_context_pending'));
@@ -32,3 +32,14 @@ test('separate scans of the same published work share one recommendation cap',()
  const items=Array.from({length:12},(_,i)=>({id:'q'+i,source_id:'scan'+i%2,source_title:'Modern Electrodynamics · Andrew Zangwill',stars:3,text_sha256:'different'+i}));
  assert.equal(recommendProblems(items,{limit:12}).length,3);
 });
+
+{ // Ratings use the problem list's scale; stars are coarse bands of it.
+ assert.equal(starsFromRating(800),1);assert.equal(starsFromRating(1100),2);assert.equal(starsFromRating(1699),3);assert.equal(starsFromRating(2000),5);
+ assert.equal(ratingFromStars(3),1550);assert(Math.abs(eloChance(1500,1500)-.5)<1e-12);
+ assert.equal(difficultyInfo({stars:4,rating:1730,difficulty_status:'reviewed',confidence:'high',reason_codes_json:'[]'}).rating,1730);
+ assert.equal(difficultyInfo({stars:2,difficulty_status:'provisional',confidence:'low',reason_codes_json:'[]'}).rating,1250);
+ const items=[900,1300,1500,1700,2300].map((r,i)=>({id:'q'+i,source_id:'s'+i,rating:r,stars:starsFromRating(r)}));
+ assert.equal(recommendProblems(items,{targetRating:1500,limit:1})[0].rating,1500);
+ assert.equal(recommendProblems(items,{targetRating:2300,limit:1})[0].rating,2300);
+ assert.throws(()=>recommendProblems(items,{targetRating:50}));
+}

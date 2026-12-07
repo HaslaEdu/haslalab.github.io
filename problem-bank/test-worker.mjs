@@ -292,7 +292,7 @@ test('frontend text search retains bounded offsets and visibly marks limited res
   request.resolve(Response.json({items:[{id:'q',source_title:'Source',original_number:'1',snippet:'test'}],has_more:true,limited_results:true}));await search;
   assert.equal(b.node('next').disabled,true);assert.ok(b.node('resultLimit').textContent.length>0);
   const badge=b.difficultyBadge({stars:4,difficulty:{status:'provisional',reason_codes:['calculus','<img onerror=steal()>']}});
-  assert.match(badge,/★★★★☆/);assert.match(badge,/잠정/);assert.doesNotMatch(badge,/<img|onerror/);
+  assert.match(badge,/1700–2000/);assert.match(badge,/잠정/);assert.match(b.difficultyBadge({stars:4,rating:1730,difficulty:{status:'reviewed'}}),/>1730</);assert.doesNotMatch(badge,/<img|onerror/);
 });
 
 test('frontend question selection inlines only givens, deduplicates variants and never fetches solutions or feedback',async()=>{
