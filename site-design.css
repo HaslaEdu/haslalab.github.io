@@ -1616,7 +1616,16 @@ html[data-theme="dark"] body.hl-site #acct .acct-in{background:var(--accent);col
 }
 @media(max-width:640px){
   html.hlx-has-tabs body.hl-site #nav{display:none}
+  /* one row on a phone in every language: long words (Iniciar sesión, Se connecter) shorten instead of pushing the tools to a second row */
+  html.hlx-has-tabs body.hl-site .hrow{flex-wrap:nowrap}
   body.hl-site .hrow{padding-bottom:var(--s2);gap:var(--s2)}
+  body.hl-site .mark{min-width:0;flex:0 1 auto}
+  body.hl-site .mark .mk-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.hl-site .mark .mk-t em{display:none}
+  body.hl-site .hd-tools{min-width:0;flex:0 1 auto}
+  body.hl-site #acct{min-width:0}
+  body.hl-site #acct .acct-in{display:inline-block;line-height:calc(var(--tap) - 2px);max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.hl-site #lang-trigger{padding:0 var(--s2)}
   body.hl-site .mark{font-size:20px}
   body.hl-site .hd-tools{gap:var(--s1)}
   body.hl-site #hlxSearch{width:var(--tap);padding:0;justify-content:center}
