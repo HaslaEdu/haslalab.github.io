@@ -74,6 +74,8 @@ main 브랜치에서 tools/i18n/problem-tr/CODEX_PROMPT.md 를 읽고 그대로 
   2. IPhO·APhO의 한국어
   3. 나머지 한국어
 - 목록 다시 만들기: `node tools/seo/paper-language-gaps.mjs`
+- 새 방식(문제별 텍스트): PDF 번역 대신 문제마다 원문·영어·한국어 텍스트와 그림을 만들어 문제 은행에 넣는다.
+  지시서 `tools/archive-text/PROMPT.md`, 묶음 `tools/archive-text/batches/` (p1 영어 없음 → p2 한국어 없음 → p3 나머지).
 
 ```
 docs/codex/WORK-ORDER.md 3번과 docs/codex/paper-language-gaps.csv 를 읽고, 영어가 없는 vntst 문제지들을 지난번 번역 PDF 업로드(_translation_staging) 방식대로 영어로 번역해 올려 줘. 수식·도표·배점은 원문 그대로 두고, main에서 새 브랜치를 만들어 PR을 열어 줘. main에 직접 커밋하지 마.
