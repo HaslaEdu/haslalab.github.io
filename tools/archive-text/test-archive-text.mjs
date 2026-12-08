@@ -11,6 +11,8 @@ import {checkRecord, mathSpans} from './check.mjs';
 import {buildImport, registryStatements, renderText, locatorOf} from './build-import.mjs';
 import {normalizeImport, applyImport} from '../problem-bank/store.mjs';
 import {BANK_REGISTRY_SCHEMA} from '../../community/src/problem-bank-model.js';
+import {PROBLEM_BANK_SEARCH_SCHEMA, problemBankRoute} from '../../community/src/problem-bank.js';
+import {buildSearchSql, ratingFor, splitSql, MAX_SQL_FILE} from './build-search.mjs';
 
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 function png(w, h) {
@@ -93,4 +95,64 @@ test('build makes one contest source, one question per problem and figure regist
     assert.equal(row.parent_asset_id, normalized.questions[0].assets[0].id);
     assert.equal(reg.prepare('SELECT placement FROM bank_asset_display_policy').get().placement, 'inline');
   } finally { reg.close(); }
+});
+
+test('routes and search SQL: canonical ids, en+ko documents, ratings in range, idempotent, and the site lists and reads the source', async () => {
+  const {rec, want} = fixture();
+  const {manifest, questions} = buildImport([rec], new Map([[rec.id, want]]));
+  const normalized = normalizeImport(manifest, questions);
+  const databaseId = '00000000-0000-4000-8000-000000000000';
+  const ratings = {codex: {[rec.id]: {rating: 4200, by: 'codex'}}, list: new Map()};
+  const out = buildSearchSql(normalized, {databaseId, ratings});
+  assert.deepEqual([out.counts.routes, out.counts.search_documents, out.counts.catalogue, out.counts.facets], [1, 4, 2, 2]);
+  for (const f of [...out.routes, ...out.search]) assert.ok(Buffer.byteLength(f) <= MAX_SQL_FILE);
+  assert.ok(![...out.routes, ...out.search].join('\n').match(/\b(?:DELETE|DROP|ALTER)\b/i));
+  assert.equal(ratingFor('none', {codex: {}, list: new Map()}).rating, 1500);
+  assert.deepEqual(ratingFor('x', {codex: {x: {rating: 2100, by: 'gemini'}}, list: new Map([['x', 1050]])}), {rating: 1050, stars: 1, basis: 'problem_list'});
+  assert.deepEqual(splitSql(['a;', 'b;', 'c;'], '-- h\n', 12), ['-- h\na;\nb;\n', '-- h\nc;\n']);
+
+  const registry = new DatabaseSync(':memory:'), search = new DatabaseSync(':memory:');
+  try {
+    await applyImport(registry, normalized);
+    registry.exec(BANK_REGISTRY_SCHEMA);
+    registry.exec('CREATE TABLE bank_solution_routes(solution_id TEXT PRIMARY KEY,question_id TEXT,database_name TEXT); CREATE TABLE bank_context_graph_edges(question_id TEXT,target_question_id TEXT,relation TEXT,metadata_json TEXT,proof_json TEXT,updated_at TEXT);');
+    search.exec(PROBLEM_BANK_SEARCH_SCHEMA);
+    // A production row that is not ours must survive, and a reviewed facet keeps its difficulty.
+    search.prepare("INSERT INTO bank_question_facets VALUES('q_other','src_other','physics','[]',2,'reviewed','high','[]','{}','x','m','{}','t',1200)").run();
+    for (let pass = 0; pass < 2; pass++) { out.routes.forEach(f => registry.exec(f)); out.search.forEach(f => search.exec(f)); }
+    const qids = normalized.questions.map(q => q.id);
+    const route = registry.prepare('SELECT * FROM bank_source_routes').get();
+    assert.equal(route.source_id, normalized.sources[0].id);
+    assert.match(route.source_id, /^src_[a-f0-9]{64}$/);
+    assert.equal(route.database_name, 'haslalab-problem-bank');
+    assert.equal(route.database_id, databaseId);
+    assert.equal(JSON.parse(route.source_json).catalogue.kind, 'contest');
+    assert.equal(JSON.parse(route.source_json).local_path, undefined);
+    const docs = search.prepare('SELECT question_id,source_id,language,locator FROM bank_search_documents ORDER BY question_id,language').all();
+    assert.equal(docs.length, 4);
+    for (const d of docs) assert.equal(d.question_id, 'q_' + sha(d.source_id + '\0' + d.locator));
+    for (const id of qids) assert.deepEqual(docs.filter(d => d.question_id === id).map(d => d.language), ['en', 'ko']);
+    const facets = search.prepare("SELECT * FROM bank_question_facets WHERE question_id!='q_other'").all();
+    assert.equal(facets.length, 2);
+    for (const f of facets) { assert.ok(f.rating >= 800 && f.rating <= 3500); assert.equal(f.rating, 3500); assert.equal(f.stars, 5); assert.equal(f.collection, 'physics'); assert.equal(f.difficulty_status, 'provisional'); assert.equal(f.confidence, 'medium'); }
+    assert.equal(search.prepare("SELECT stars FROM bank_question_facets WHERE question_id='q_other'").get().stars, 2);
+    search.prepare("UPDATE bank_question_facets SET difficulty_status='reviewed',stars=3 WHERE question_id=?").run(qids[0]);
+    out.search.forEach(f => search.exec(f));
+    assert.equal(search.prepare('SELECT stars FROM bank_question_facets WHERE question_id=?').get(qids[0]).stars, 3);
+    const cat = search.prepare('SELECT * FROM bank_question_catalogue ORDER BY sort_key').all();
+    assert.deepEqual(cat.map(c => [c.source_kind, c.competition, c.year, c.problem_type, c.problem_code, c.discipline]), [['contest', 'test', 2020, 'theory', 'T1/1', 'physics'], ['contest', 'test', 2020, 'theory', 'T1/2', 'physics']]);
+    search.exec("INSERT INTO bank_search_fts(bank_search_fts) VALUES('integrity-check')");
+
+    // The Worker's own routes, against these databases, as the site calls them.
+    const d1 = db => ({prepare: sql => ({bind: (...args) => ({first: async () => db.prepare(sql).get(...args) ?? null, all: async () => ({results: db.prepare(sql).all(...args)}), run: async () => db.prepare(sql).run(...args)})})});
+    const env = {BANK_REGISTRY: d1(registry), BANK_SEARCH: d1(search)};
+    const call = async p => { const url = new URL('https://bank.test/api/problem-bank' + p); const r = await problemBankRoute(new Request(url), env, url, {user: null}); assert.equal(r.status, 200, await r.clone().text()); return r.json(); };
+    const listed = await call('/sources?kind=contest&collection=physics&lang=ko');
+    assert.deepEqual(listed.sources.map(s => [s.id, s.kind, s.competition, s.question_count]), [[route.source_id, 'contest', 'test', 2]]);
+    const found = await call('/search?kind=contest&collection=physics&lang=en&sort=source&limit=10');
+    assert.deepEqual(found.items.map(x => x.id), cat.map(c => c.question_id));
+    assert.ok(found.items.every(x => x.rating >= 800 && x.source_kind === 'contest'));
+    const q = await call(`/questions/${qids[0]}?lang=ko&kind=contest&collection=physics`);
+    assert.match(JSON.stringify(q), /구하여라/);
+  } finally { registry.close(); search.close(); }
 });

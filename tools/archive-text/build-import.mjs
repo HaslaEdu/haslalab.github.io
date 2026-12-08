@@ -8,12 +8,16 @@
                                      (origin kind "url", catalogue kind "contest"), one question per problem
      import.sql                      the same, as SQL for the question database (store.mjs writeImportSql)
      registry.sql                    bank_figure_variants + bank_asset_display_policy rows for BANK_REGISTRY
+     routes.sql                      bank_source_routes rows for BANK_REGISTRY: what admits a source to the site
+     search-NNN.sql                  bank_search_documents (en, ko), bank_question_catalogue and bank_question_facets
+                                     rows for BANK_SEARCH (haslalab-problem-bank-search); build-search.mjs
      r2-upload.sh                    wrangler commands putting each figure at figures/<sha256>.png in the
                                      haslalab-problem-library bucket (what problem-bank/worker.mjs serves)
      summary.json                    counts
-   Every file is checked first (check.mjs); any error stops the build. The import is also applied to an in-memory
-   SQLite database to prove it loads. The parent session runs the SQL and the upload, in that order:
-   r2-upload.sh, import.sql (question DB, or via route-import.mjs), registry.sql. */
+   Every file is checked first (check.mjs); any error stops the build. The import, registry, routes and search SQL
+   are also applied (twice, to prove they are idempotent) to in-memory SQLite databases. Every SQL file but import.sql
+   is at most 900 KB. Applying is .github/workflows/archive-text-import.yml's job, in this order:
+   r2-upload.sh, import.sql, registry.sql, routes.sql (haslalab-problem-bank), search-*.sql (haslalab-problem-bank-search). */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -21,11 +25,20 @@ import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {normalizeImport, writeImportSql, applyImport, privateOutput, sqlLiteral, questionId} from '../problem-bank/store.mjs';
 import {BANK_REGISTRY_SCHEMA} from '../../community/src/problem-bank-model.js';
+import {PROBLEM_BANK_SEARCH_SCHEMA} from '../../community/src/problem-bank.js';
+import {buildSearchSql} from './build-search.mjs';
 import {batchIndex, checkFile} from './check.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const sha = v => crypto.createHash('sha256').update(v).digest('hex');
 export const BUCKET = 'haslalab-problem-library';
+/** The wrangler the deploy workflow runs (community/package-lock.json), pinned so r2-upload.sh does not drift. */
+export function wranglerVersion() {
+  const lock = JSON.parse(fs.readFileSync(path.join(HERE, '../../community/package-lock.json'), 'utf8'));
+  const v = lock.packages?.['node_modules/wrangler']?.version;
+  if (!/^\d+\.\d+\.\d+$/.test(v ?? '')) throw Error('wrangler version not found in community/package-lock.json');
+  return v;
+}
 export const FIELD_SUBJECTS = {mechanics: 'classical_mechanics', em: 'electromagnetism', thermal: 'thermodynamics', optics: 'optics',
   modern: 'quantum_mechanics', astro: 'astronomy_astrophysics', waves: 'oscillations_waves'};
 const POINTS = {en: n => `${n} ${n === 1 ? 'point' : 'points'}`, ko: n => `${n}점`, vi: n => `${n} điểm`, ru: n => `${n} балл.`,
@@ -151,20 +164,42 @@ async function main(argv) {
   const db = new DatabaseSync(':memory:');
   try { await applyImport(db, normalized); } finally { db.close(); }
   const statements = registryStatements(normalized, figures);
+  const searchSql = buildSearchSql(normalized);
   const reg = new DatabaseSync(':memory:');
-  try { reg.exec(BANK_REGISTRY_SCHEMA); for (const s of statements) reg.prepare(s.sql).run(...s.params); } finally { reg.close(); }
+  try {
+    reg.exec(BANK_REGISTRY_SCHEMA);
+    for (let pass = 0; pass < 2; pass++) { for (const s of statements) reg.prepare(s.sql).run(...s.params); searchSql.routes.forEach(f => reg.exec(f)); }
+    const n = reg.prepare('SELECT COUNT(*) n FROM bank_source_routes').get().n;
+    if (n !== manifest.sources.length) throw Error(`routes proof: ${n} rows for ${manifest.sources.length} sources`);
+  } finally { reg.close(); }
+  const idx = new DatabaseSync(':memory:');
+  try {
+    idx.exec(PROBLEM_BANK_SEARCH_SCHEMA);
+    for (let pass = 0; pass < 2; pass++) searchSql.search.forEach(f => idx.exec(f));
+    const c = t => idx.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n;
+    if (c('bank_search_documents') !== searchSql.counts.search_documents || c('bank_question_catalogue') !== searchSql.counts.catalogue || c('bank_question_facets') !== searchSql.counts.facets)
+      throw Error('search proof: row counts differ after re-applying');
+    idx.exec("INSERT INTO bank_search_fts(bank_search_fts) VALUES('integrity-check')");
+  } finally { idx.close(); }
 
   const file = async name => privateOutput(path.join(outDir, name));
   fs.writeFileSync(await file('manifest.json'), JSON.stringify(manifest, null, 1));
   fs.writeFileSync(await file('questions.json'), JSON.stringify(questions, null, 1));
   await writeImportSql(normalized, path.join(outDir, 'import.sql'));
   fs.writeFileSync(await file('registry.sql'), '-- archive-text figures for BANK_REGISTRY (haslalab-problem-bank). Apply after import.sql and r2-upload.sh.\n' + BANK_REGISTRY_SCHEMA + '\n' + statements.map(bind).join('\n') + '\n');
-  const uploads = new Map();
+  const numbered = (prefix, list) => list.length === 1 ? [`${prefix}.sql`] : list.map((_, i) => `${prefix}-${String(i + 1).padStart(3, '0')}.sql`);
+  const routeFiles = numbered('routes', searchSql.routes), searchFiles = searchSql.search.map((_, i) => `search-${String(i + 1).padStart(3, '0')}.sql`);
+  // Old numbered files from an earlier, longer build must not be applied with this one.
+  for (const f of fs.readdirSync(outDir)) if (/^(?:routes|search)(?:-\d{3})?\.sql$/.test(f)) fs.unlinkSync(await file(f));
+  for (const [i, name] of routeFiles.entries()) fs.writeFileSync(await file(name), searchSql.routes[i]);
+  for (const [i, name] of searchFiles.entries()) fs.writeFileSync(await file(name), searchSql.search[i]);
+  const uploads = new Map(), wrangler = `npx --yes wrangler@${wranglerVersion()}`;
   for (const x of figures) uploads.set(x.figure.sha256, path.join(HERE, x.figure.file));
   fs.writeFileSync(await file('r2-upload.sh'), '#!/bin/sh\n# Upload archive-text figures to R2 (content-addressed; re-running is harmless).\nset -e\n' +
-    [...uploads].map(([h, p]) => `npx wrangler r2 object put ${BUCKET}/figures/${h}.png --file '${p.replaceAll("'", "'\\''")}' --content-type image/png --remote`).join('\n') + '\n', {mode: 0o755});
+    [...uploads].map(([h, p]) => `${wrangler} r2 object put ${BUCKET}/figures/${h}.png --file '${p.replaceAll("'", "'\\''")}' --content-type image/png --remote`).join('\n') + '\n', {mode: 0o755});
   const summary = {files: files.length, papers: manifest.sources.length, records: byId.size, questions: normalized.questions.length,
     language_versions: normalized.questions.reduce((s, q) => s + q.versions.length, 0), figures: figures.length, figure_uploads: uploads.size,
+    registry_rows: statements.length, ...searchSql.counts, route_files: routeFiles, search_files: searchFiles,
     output: path.resolve(outDir), server_imported: false};
   fs.writeFileSync(await file('summary.json'), JSON.stringify(summary, null, 1));
   console.log(JSON.stringify(summary));

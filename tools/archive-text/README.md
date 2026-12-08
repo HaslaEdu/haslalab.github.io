@@ -46,12 +46,15 @@ tesseract-ocr-vie …`), Node 22. No model API: cleaning, LaTeX and translation 
 node tools/archive-text/build-import.mjs --out PRIVATE_DIR [tools/archive-text/results/<batch>.jsonl …]
 ```
 
-writes `manifest.json`, `questions.json`, `import.sql`, `registry.sql`, `r2-upload.sh` and `summary.json` to
-PRIVATE_DIR (refused inside the checkout). It checks every file first and loads the import into an in-memory SQLite
-database. Applying it is the parent session's job, in this order: `r2-upload.sh` (bucket
-`haslalab-problem-library`), `import.sql` on the question database (or split with
-`tools/problem-bank/route-import.mjs` using `manifest.json`/`questions.json`), then `registry.sql` on
-`haslalab-problem-bank`. Re-running is idempotent; a corrected record replaces the current language versions and
+writes `manifest.json`, `questions.json`, `import.sql`, `registry.sql`, `routes.sql`, `search-NNN.sql`,
+`r2-upload.sh` and `summary.json` to PRIVATE_DIR (refused inside the checkout). It checks every file first and loads
+all the SQL, twice, into in-memory SQLite databases. `routes.sql` (`bank_source_routes`, which admits a source to the
+site) and `search-NNN.sql` (`bank_search_documents` en/ko, `bank_question_catalogue`, `bank_question_facets`; made by
+`build-search.mjs`, at most 900 KB a file) are what make the questions listed and searchable. Facet ratings: the
+archive's Codex rating in `tools/problemset/ratings.json`, else `practice/problemset.json`, else 1500; stars from the
+rating bands. Applying is `.github/workflows/archive-text-import.yml` (manual; `dry_run` by default), in this order:
+`r2-upload.sh` (bucket `haslalab-problem-library`), `import.sql`, `registry.sql` and `routes.sql` on
+`haslalab-problem-bank`, then `search-*.sql` on `haslalab-problem-bank-search`. Re-running is idempotent; a corrected record replaces the current language versions and
 keeps the old ones as inactive history.
 
 ## Running the work
