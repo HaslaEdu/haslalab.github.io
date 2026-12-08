@@ -51,10 +51,11 @@ function list(THEORY,only){
       if(existing.has(id))throw new Error(`Duplicate archive problem ID: ${id}`);
       existing.add(id);
       const paper=booklet.paper||parent.paper;
+      const solution=question.solution===false?'':booklet.solution||parent.f.sol;
       children.push({
         id,c:parent.c,y:parent.y,code,
         title:parent.c==='kphe'?`${question.number}번`:`Question ${question.number}`,
-        f:{paper,sol:booklet.solution||parent.f.sol,ko:parent.f.ko},
+        f:{paper,sol:solution,ko:parent.f.ko},
         paper,whole:true,parentId:parent.id,batch:booklet.batch,question,
       });
     }
