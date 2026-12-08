@@ -201,6 +201,15 @@
   const LEVEL_STEPS={L1:[2,7],L2:[3,7],L3:[5,8],L4:[7,10],L5:[8,9]};
   const DAILY_K_FIRST=48,DAILY_K=20,DAILY_FIRST_N=10;
   const stepR=s=>1000+100*s;
+  /* the shown scale (practice-rating.js listRating has the same anchors; the tests check both): the rated problem list's */
+  const LIST_KNOTS=[[1100,800],[1300,950],[1420,1100],[1500,1350],[1600,1650],[1700,2000],[1760,2250],[1820,2550],[1880,2850],[1950,3200]];
+  function listRating(r){
+    const x=Number(r),K=LIST_KNOTS;if(!Number.isFinite(x))return null;if(x<=K[0][0])return K[0][1];
+    for(let i=1;i<K.length;i++)if(x<=K[i][0])return K[i-1][1]+(K[i][1]-K[i-1][1])*(x-K[i-1][0])/(K[i][0]-K[i-1][0]);
+    const [[x0,y0],[x1,y1]]=K.slice(-2);return Math.min(3500,y1+(y1-y0)*(x-x1)/(x1-x0));
+  }
+  const listDelta=(before,after)=>Math.round(listRating(after)-listRating(before));
+  const shownRating=r=>Math.round(listRating(r));
   const lvKey=level=>LEVEL_STEPS[level]?level:'L1';
   const dailyBounds=level=>{const [lo,hi]=LEVEL_STEPS[lvKey(level)];return [stepR(Math.max(1,lo-1)),stepR(Math.min(10,hi+1))];};
   /* a new learner starts in the middle of the level's steps: "medium" */
@@ -230,7 +239,7 @@
     const [lo,hi]=LEVEL_STEPS[lvKey(level)],r=d&&num(d.r)?d.r:dailyStart(level);
     const f=(r-stepR(lo-0.5))/(stepR(hi+0.5)-stepR(lo-0.5)),band=Math.max(0,Math.min(4,Math.floor(f*5)));
     const words=DAILY_WORDS[lang]||DAILY_WORDS.en,arrow=d?.dir>0?'↑':d?.dir<0?'↓':'';
-    return{band,word:words[band],arrow,step:Math.max(1,Math.min(10,Math.round((r-1000)/100))),text:words[band]+(arrow?' '+arrow:'')};
+    return{band,word:words[band],arrow,step:Math.max(1,Math.min(10,Math.round((r-1000)/100))),rating:shownRating(r),text:words[band]+' '+shownRating(r)+(arrow?' '+arrow:'')};
   }
   /* the next daily problem: near the rating's step, a little spread (the jitter), unseen first, then unsolved, then the
      units asked for first (weak ones) */
@@ -718,7 +727,7 @@
 
   return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,pickRating,unitAlpha,effRating,SOURCES,outcomeOf,selfMarked,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
     PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,MIX_MAX,DEFAULT_MIX,mixTotal,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
-    LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
+    LIST_KNOTS,listRating,listDelta,shownRating,LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,

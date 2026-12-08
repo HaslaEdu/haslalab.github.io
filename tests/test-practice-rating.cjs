@@ -141,3 +141,11 @@ test('settings travel in the backup file and the newer copy wins',()=>{
   assert.deepEqual(T.gradeItem({id:'x',source:'contest',q:'q',unit:'contest/opho',step:7.5}).step,7.5,'a grading carries the unit and prior step');
   assert.equal(T.gradeItem({id:'x',source:'track',q:'q',unit:'drop table',step:3}).unit,undefined);
 });
+
+test('shown ratings: the daily Elo (1000 + 100 step) is shown on the problem-list scale (800–3500), the same map on page and server, monotonic',async()=>{
+  const S=await R();
+  for(let r=900;r<=2300;r+=7){close(T.listRating(r),S.listRating(r));assert.ok(S.listRating(r+7)>=S.listRating(r));}
+  assert.equal(S.listRating(1100),800);assert.equal(S.listRating(1300),950);assert.equal(S.listRating(1700),2000);
+  assert.ok(S.listRating(5000)<=3500);assert.equal(S.listRating(500),800);
+  assert.equal(T.shownRating(1550),1500);assert.equal(S.listDelta(1500,1600),300);assert.equal(T.listDelta(1600,1500),-300);
+});

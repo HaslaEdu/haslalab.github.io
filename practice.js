@@ -183,7 +183,7 @@
       const d=today();if(saved.dailyDay?.d!==d)saved.dailyDay={d,ids:[]};
       if(!saved.dailyDay.ids.includes(item_id)){saved.dailyDay.ids.push(item_id);
         const o=H.outcomeOf(result),rItem=Number.isFinite(cur?.r)?cur.r:H.priorOf(step),nx=H.dailyApplyS(saved.dailyR[extra.level],extra.level,rItem,o.s,o.source,extra.hints,at);
-        saved.dailyR[extra.level]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};state.lastMove={id:item_id,delta:nx.delta,source:o.source};
+        const before=saved.dailyR[extra.level]?.r??H.dailyStart(extra.level);saved.dailyR[extra.level]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};state.lastMove={id:item_id,delta:H.listDelta(before,nx.r),source:o.source};
         const k=saved.skills[unit]||{unit,rating:START,n:0,right_n:0,last_at:at};k.rating=H.unitMove({rating:k.rating,rItem,s:o.s,source:o.source,hints:extra.hints});k.n++;if(o.s>=0.7)k.right_n++;k.last_at=at;saved.skills[unit]=k;unitDone=true;}
     }
     if(extra?.graded||unitDone||selfMark){}
@@ -216,7 +216,7 @@
         if(r.league_today){state.today={...(state.today||{}),...r.league_today};state.todayAt=today();}
         if(r.goal_bonus>0){state.today={...(state.today||{}),earned:true,earned_xp:r.goal_bonus};goalMoment(r.goal_bonus);}
         if(r.daily)dailyMerge(r.daily,true);
-        for(const e of r.events||[])if(state.lastMove?.id===e.item_id&&e.level)state.lastMove={...state.lastMove,delta:e.delta};
+        for(const e of r.events||[])if(state.lastMove?.id===e.item_id&&e.level)state.lastMove={...state.lastMove,delta:Number.isFinite(e.before)&&Number.isFinite(e.after)?H.listDelta(e.before,e.after):Math.round(e.delta)};
         const sent=new Set(batch);saved.queue=saved.queue.filter(a=>!sent.has(a));saved.skills=state.serverOld?H.skillsMerge(saved.skills,r.skills):{...saved.skills,...Object.fromEntries((r.skills||[]).map(k=>[k.unit,k]))};save();
       }
       const r=await api('/api/practice/state','POST',{state:stateOf()});Object.assign(saved,mergeState(stateOf(),r.state));save();state.sync='saved';
@@ -242,7 +242,7 @@
   const dailyNow=()=>saved.dailyR[curLv()]||{r:H.dailyStart(curLv()),n:0,dir:0,at:0};
   /* how the last answer moved the rating, shown after it: "+4.8" */
   const moveText=()=>{const m=state.lastMove,s=state.session;if(!m||!isDaily(s)||s.current?.id!==m.id||!Number.isFinite(m.delta))return '';
-    return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta).toFixed(1);};
+    return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta);};
   const dailyText=()=>`${tr('dLevel')}: ${H.dailyLabel(saved.dailyR[curLv()],curLv(),state.lang==='ko'?'ko':'en').text}${moveText()}`;
   /* the problem relative to the learner: its predicted chance from the level's rating (pulled towards the unit's) and the
      problem's own rating */
@@ -253,7 +253,7 @@
   function dailyChip(item){
     const p=probOf(item);if(p==null)return '';const L=H.probLabel(p,state.lang==='ko'?'ko':'en');
     /* the problem's own rating, on the same scale as the learner's (as Elo sites show it), then the predicted chance */
-    const r=Math.round(Number.isFinite(item.r)?item.r:itemRating(item)),ko=state.lang==='ko';
+    const r=H.shownRating(Number.isFinite(item.r)?item.r:itemRating(item)),ko=state.lang==='ko';
     return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(ko?`문제 레이팅 ${r} · ${tr('dPred')} ${L.pct}%`:`Problem rating ${r} · ${tr('dPred')} ${L.pct}%`)}">${esc(L.word)} <b class="dprob-r">${r}</b> · ${esc(tr('dPred'))} ${L.pct}%</span>`;
   }
   /* a new learner (or a new level) starts at medium */
@@ -2377,8 +2377,8 @@
     const R=j.rating&&j.rating.rated!==false&&Number.isFinite(j.rating.after)?j.rating:null;
     if(R){for(const [lv,d] of Object.entries(R.daily||{}))if(H.LEVEL_STEPS[lv]&&Number.isFinite(d?.rating))saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};
       const k=saved.skills[ctx.unit];if(Number.isFinite(R.unit_after))saved.skills[ctx.unit]={unit:ctx.unit,n:0,right_n:0,...(k||{}),rating:R.unit_after,last_at:Math.floor(Date.now()/1000)};
-      if(isDaily(s)&&R.level)state.lastMove={id:s.current?.id,delta:R.delta,source:'graded'};}
-    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(H.dailyLabel(saved.dailyR[R.level],R.level,state.lang==='ko'?'ko':'en').text)} <b>${R.delta>0?'+':R.delta<0?'−':'±'}${Math.abs(R.delta).toFixed(1)}</b> <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
+      if(isDaily(s)&&R.level)state.lastMove={id:s.current?.id,delta:Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta),source:'graded'};}
+    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(H.dailyLabel(saved.dailyR[R.level],R.level,state.lang==='ko'?'ko':'en').text)} ${(d=>`<b>${d>0?'+':d<0?'−':'±'}${Math.abs(d)}</b>`)(Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta))} <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
     let gain=0,note='';
     if(!was){
       gain=Math.round(H.gradedGain(H.baseXp(ctx.xpItem),band,W.bandSeen)*(isDaily(s)?H.hintMult(s.hints):1));
@@ -2777,12 +2777,12 @@
     let items;
     try{await loadTracks();await loadItemRatings();
       const [tr1,ex,pa,ws]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[]),allPaperItems().catch(()=>[]),wsRated()]);
-      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:Math.round(itemRating(i))})).concat(pa,ws);}
+      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:H.shownRating(itemRating(i))})).concat(pa,ws);}
     catch(e){failed(listHome);return;}
     const F=state.listF||={area:'all',src:'all',c:'all',lv:'fit',sort:'near',hide:false,page:1};
     const areas=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>items.some(i=>rAreaOf(i.u)===k));
     if(F.area!=='all'&&!areas.includes(F.area))F.area='all';   /* a filter saved under the old areas */
-    const mine=Math.round(Math.max(START,...Object.values(saved.skills).map(k=>k.rating)));
+    const mine=H.shownRating(Math.max(START,...Object.values(saved.skills).map(k=>k.rating)));
     const fit=[mine-150,mine+300];
     const contests=[...new Set(items.filter(i=>i.kind==='paper').map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
     const srcs=[['all',tr('lsAllSrc')],['oly',tr('lsOly')],['ours',tr('lsOurs')],['exam',tr('calcName')],...(items.some(i=>i.kind==='ws')?[['ws',tr('lsWs')]]:[]),...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];

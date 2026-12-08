@@ -13,6 +13,23 @@ export const PRIOR_MIN = 1100, PRIOR_MAX = 2000;
    step by the page: 50 points a place, see itemPriorStep in practice-tools.js) */
 export const priorOf = step => { const x = Number(step); return clamp(stepR(clamp(Number.isFinite(x) && step !== null && step !== '' ? x : 3, 1, 10)), PRIOR_MIN, PRIOR_MAX); };
 
+/* ── what learners see: the rated problem list's scale (800-3500; 2000-2400 a typical IPhO problem). The Elo above runs
+   on the step scale, where its K, bounds and chances are tuned; every rating shown is mapped through these anchors (the
+   ones tools/problem-bank/bank-rating-scale.py used to put the textbook problems on the list). The map only stretches
+   the scale: it keeps the order, and a learner and a problem with the same shown rating still meet at 50%. ── */
+export const LIST_KNOTS = Object.freeze([[1100, 800], [1300, 950], [1420, 1100], [1500, 1350], [1600, 1650], [1700, 2000],
+  [1760, 2250], [1820, 2550], [1880, 2850], [1950, 3200]]);
+export function listRating(r) {
+  const x = Number(r), K = LIST_KNOTS;
+  if (!Number.isFinite(x)) return null;
+  if (x <= K[0][0]) return K[0][1];
+  for (let i = 1; i < K.length; i++) if (x <= K[i][0]) return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * (x - K[i - 1][0]) / (K[i][0] - K[i - 1][0]);
+  const [[x0, y0], [x1, y1]] = K.slice(-2);
+  return Math.min(3500, y1 + (y1 - y0) * (x - x1) / (x1 - x0));
+}
+/* a shown change: the difference of the shown ratings, whole points */
+export const listDelta = (before, after) => Math.round(listRating(after) - listRating(before));
+
 /* ── the learner: one rating per study level (practice_daily) and one per unit (practice_skills); selection and the
    predicted chance use the level's, pulled towards the unit's as the unit gathers answers (at most half way) ── */
 export const unitAlpha = n => Math.min(0.5, Math.max(0, Number(n) || 0) / ((Number(n) || 0) + 10));

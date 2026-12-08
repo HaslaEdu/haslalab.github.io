@@ -248,7 +248,7 @@ test('the public learner profile is private by default, opt-in, and shows only l
   const pub = await call(null, 'GET', '/api/growth/profile?nickname=' + nick);
   assert.equal(pub.status, 200);
   assert.deepEqual(Object.keys(pub.data).sort(), ['badges', 'league', 'levels', 'nickname', 'solved', 'streak']);
-  assert.deepEqual(pub.data.levels, [{ level: 'L1', rating: 1235, n: 12 }], 'a level never played is left out');
+  assert.deepEqual(pub.data.levels, [{ level: 'L1', rating: 901, n: 12 }], 'a level never played is left out; Elo 1235 is shown on the list scale (901)');
   assert.equal(pub.data.solved, 2);
   assert.deepEqual(pub.data.streak, { current: 3, best: 3 });
   assert.deepEqual(pub.data.league, { tier: 3, rebirths: 0 });

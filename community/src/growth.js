@@ -14,6 +14,8 @@
    Tables are made at runtime, one statement at a time, like learn-services.js. */
 import { ensureLearnSchema, addBonus, bonusLeft } from './learn-services.js';
 import { activityOf, ratingHistory } from './profile-activity.js';
+/* the daily rating is shown on the rated problem list's scale, as on the practice page */
+import { listRating } from './practice-rating.js';
 
 export const GROWTH_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS teacher_requests (
@@ -128,7 +130,7 @@ export function milestones({solved = 0, best = 0} = {}) {
 export async function learningProfile(env, userId, t) {
   const DB = env.DB, safe = async (fn, fallback) => { try { return await fn(); } catch { return fallback; } };
   const levels = await safe(async () => ((await DB.prepare('SELECT level,rating,n FROM practice_daily WHERE user_id=? ORDER BY level').bind(userId).all()).results || [])
-    .filter(r => LEVEL_KEYS.includes(r.level) && r.n > 0).map(r => ({level: r.level, rating: Math.round(r.rating), n: r.n})), []);
+    .filter(r => LEVEL_KEYS.includes(r.level) && r.n > 0).map(r => ({level: r.level, rating: Math.round(listRating(r.rating)), n: r.n})), []);
   const solved = await safe(async () => (await DB.prepare(`SELECT COUNT(*) AS n FROM (SELECT item_id FROM practice_attempts WHERE user_id=? AND result IN ('right','solved')
     UNION SELECT item_id FROM practice_graded WHERE user_id=? AND band='pass')`).bind(userId, userId).first())?.n || 0,
     await safe(async () => (await DB.prepare(`SELECT COUNT(DISTINCT item_id) AS n FROM practice_attempts WHERE user_id=? AND result IN ('right','solved')`).bind(userId).first())?.n || 0, 0));
