@@ -32,6 +32,12 @@ const POINTS = {en: n => `${n} ${n === 1 ? 'point' : 'points'}`, ko: n => `${n}�
   ja: n => `${n}点`, zh: n => `${n}分`, de: n => `${n} Pkt.`, fr: n => `${n} pt`, es: n => `${n} pts`, pt: n => `${n} pts`, pl: n => `${n} pkt`};
 const FIGURE = {en: 'Figure', ko: '그림', vi: 'Hình', ru: 'Рис.', ja: '図', zh: '图', de: 'Abb.', fr: 'Figure', es: 'Figura', pt: 'Figura', pl: 'Rys.'};
 
+/** The source identity: the paper URL without a cache-busting query (?v=1); the revision pins the bytes. */
+export const originUrl = u => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
+
+/** Catalogue year and round: an integer year, or a session such as "2025-1" (KPhE) split into year 2025, round "1". */
+export const yearRound = y => { const m = String(y).match(/^(\d{4})(?:-(\d+))?$/); return m ? {year: Number(m[1]), ...(m[2] ? {round: m[2]} : {})} : {year: y}; };
+
 export const problemType = code => /^E/i.test(code) ? 'experiment' : 'theory';
 export const locatorOf = (rec, p) => `${problemType(rec.code)}/${rec.code}` + (rec.problems.length > 1 ? `/${p.n}` : '');
 
@@ -57,9 +63,9 @@ export function buildImport(records, index) {
     const r0 = recs[0], want0 = index.get(r0.id) || {};
     const whole = recs.some(r => index.get(r.id)?.whole) || recs.length > 1;
     const subjects = new Set();
-    const origin = {kind: 'url', url: r0.paper, attribution: `${want0.contest_name || r0.contest} ${r0.year}`,
+    const origin = {kind: 'url', url: originUrl(r0.paper), attribution: `${want0.contest_name || r0.contest} ${r0.year}`,
       // No reuse licence is established for competition papers; the paper URL is recorded as the reference.
-      license_identifier: 'LicenseRef-NotEstablished', license_url: r0.paper};
+      license_identifier: 'LicenseRef-NotEstablished', license_url: originUrl(r0.paper)};
     const revision = 'sha256:' + r0.paper_sha256;
     for (const rec of recs) {
       const want = index.get(rec.id) || {};
@@ -68,17 +74,17 @@ export function buildImport(records, index) {
         subj.forEach(s => subjects.add(s));
         const single = rec.problems.length === 1;
         const title = k => p.title?.[k] ?? (single && k === 'en' && want.title && !/^(Day|Part|Published problems)\b/i.test(want.title) ? want.title : undefined);
-        const locator = locatorOf(rec, p);
+        const locator = (recs.length > 1 ? `${rec.year}/` : '') + locatorOf(rec, p); // one PDF for several years (Eötvös historical reports)
         const qid = questionId({origin, revision}, locator);
         const figIds = p.figures || [];
         const assets = figIds.map(id => rec.figures.find(f => f.id === id)).map(f => ({
           asset_id: f.id, role: 'figure', private_object_key: `figures/${f.sha256}.png`, mime_type: 'image/png', sha256: f.sha256,
           spans: [{page: f.page, bbox: f.bbox}]}));
         questions.push({
-          source: {origin: {kind: 'url', url: r0.paper}, revision}, locator, original_number: p.n, kind: 'problem', subjects: subj, level: 'olympiad',
+          source: {origin: {kind: 'url', url: originUrl(r0.paper)}, revision}, locator, original_number: p.n, kind: 'problem', subjects: subj, level: 'olympiad',
           spans: p.spans, review_status: 'pending', source_language: rec.source_language,
           context: {
-            catalogue: {competition: rec.contest, year: rec.year, problem_type: problemType(rec.code), problem_code: single ? rec.code : `${rec.code}/${p.n}`,
+            catalogue: {competition: rec.contest, ...yearRound(rec.year), problem_type: problemType(rec.code), problem_code: single ? rec.code : `${rec.code}/${p.n}`,
               ...(title('en') ? {title_en: title('en')} : {}), ...(title('ko') ? {title_ko: title('ko')} : {}), discipline: 'physics'},
             archive_id: rec.id, format: rec.format, points: p.points ?? null,
             parts: p.blocks.filter(b => b.label != null).map(b => ({label: b.label, points: b.points ?? null})),
@@ -97,7 +103,7 @@ export function buildImport(records, index) {
     const complete = !whole && recs.every(r => r.status === 'complete');
     sources.push({origin, revision, title: whole ? `${want0.contest_name || r0.contest} ${r0.year} (${decodeURIComponent(r0.paper.split('/').pop())})` : `${want0.contest_name || r0.contest} ${r0.year} ${r0.code}`,
       mime_type: 'application/pdf', sha256: r0.paper_sha256, page_count: r0.pages, subjects: [...subjects].sort(), level: 'olympiad',
-      source_language: r0.source_language, catalogue: {kind: 'contest', competition: r0.contest, year: r0.year, problem_type: problemType(r0.code), discipline: 'physics'},
+      source_language: r0.source_language, catalogue: {kind: 'contest', competition: r0.contest, ...yearRound(r0.year), problem_type: problemType(r0.code), discipline: 'physics'},
       ...(complete ? {expected_question_count: recs.reduce((s, r) => s + r.problems.length, 0), extraction_complete: true} : {})});
   }
   return {manifest: {version: 1, sources}, questions: {version: 1, questions}, figures};
