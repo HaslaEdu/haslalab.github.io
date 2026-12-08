@@ -9,6 +9,10 @@ tools/archive-text/figures/<id>/<fig>.png and fills in file, sha256, width and h
     python3 tools/archive-text/crop.py --work WORK --apply tools/archive-text/results/<batch>.jsonl [--id ID]
 
 bbox is [x0, y0, x1, y1] with a top-left origin, as fractions of the page (read them off the grid of pNN.png).
+Zoom or preview (writes WORK/<id>/zoom.png, outside the repository; nothing is recorded):
+    python3 tools/archive-text/crop.py --work WORK --id ID --page 2 --bbox 0.1,0.4,0.9,0.6 --zoom [--dpi 250]
+Use it to read small formulas (subscripts, primes, vector arrows) and to try a figure box before recording it.
+
 The crop is rendered from the PDF at --dpi (default 200) and its white margins are trimmed (Pillow), so a
 slightly generous box is fine. The PDF itself (WORK/<id>/paper.pdf, made by extract.py) is never committed.
 """
@@ -110,15 +114,25 @@ def main():
     ap.add_argument('--fig')
     ap.add_argument('--page', type=int)
     ap.add_argument('--bbox')
-    ap.add_argument('--dpi', type=int, default=200)
+    ap.add_argument('--dpi', type=int)
+    ap.add_argument('--zoom', action='store_true', help='render the box to WORK/<id>/zoom.png only')
     a = ap.parse_args()
     if a.apply:
-        print(json.dumps({'cropped': apply(a.work, a.apply, set(a.id) if a.id else None, a.dpi)}))
+        print(json.dumps({'cropped': apply(a.work, a.apply, set(a.id) if a.id else None, a.dpi or 200)}))
         return
-    if not (a.id and a.fig and a.page and a.bbox):
-        sys.exit('give --apply RESULTS, or --id --fig --page --bbox')
+    if not (a.id and a.page and a.bbox and (a.fig or a.zoom)):
+        sys.exit('give --apply RESULTS, or --id --page --bbox with --fig or --zoom')
     bbox = [float(v) for v in a.bbox.split(',')]
-    print(json.dumps({'id': a.fig, 'page': a.page, 'bbox': bbox, **crop(a.work, a.id[0], a.fig, a.page, bbox, a.dpi)}))
+    if a.zoom:
+        pdf = Path(a.work) / a.id[0] / 'paper.pdf'
+        w, h = page_size(pdf, a.page)
+        sc = (a.dpi or 250) / 72
+        out = Path(a.work) / a.id[0] / 'zoom'
+        subprocess.run(['pdftoppm', '-r', str(a.dpi or 250), '-f', str(a.page), '-l', str(a.page), '-x', str(round(bbox[0] * w * sc)), '-y', str(round(bbox[1] * h * sc)),
+                        '-W', str(round((bbox[2] - bbox[0]) * w * sc)), '-H', str(round((bbox[3] - bbox[1]) * h * sc)), '-png', '-singlefile', str(pdf), str(out)], check=True)
+        print(str(out) + '.png')
+        return
+    print(json.dumps({'id': a.fig, 'page': a.page, 'bbox': bbox, **crop(a.work, a.id[0], a.fig, a.page, bbox, a.dpi or 200)}))
 
 
 if __name__ == '__main__':

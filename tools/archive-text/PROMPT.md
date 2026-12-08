@@ -28,7 +28,9 @@ For every id, `extract.py` makes `$WORK/<id>/`:
 - `figures.json`: candidate figure boxes per page (`[x0, y0, x1, y1]`, fractions of the page). Only a hint.
 - `info.json`: `sha256` and `pages` of the PDF (copy them into the record).
 
-**Look at every page image.** The text file is for wording only; the formulas, symbols, sub-question structure and
+**Look at every page image.** The page images are small; zoom into formula lines with
+`python3 tools/archive-text/crop.py --work $WORK --id <id> --page N --bbox x0,y0,x1,y1 --zoom` (writes
+`$WORK/<id>/zoom.png`, nothing in the repository), and use the same command to try a figure box. The text file is for wording only; the formulas, symbols, sub-question structure and
 figures come from the page images. If tesseract is missing or a page is scanned badly, read the image.
 
 ## 2. Write the record
@@ -83,7 +85,8 @@ order. A record:
   The math must be identical in every language, so it cannot follow each language's typography.
 - **Math is byte-for-byte the same in every language.** Each block's `$…$` and `$$…$$` spans must appear in the same
   order, the same number of times and with identical content in all its languages. Write the original's math first and
-  copy it. Do not put a word that changes by language inside math (`$v_{\mathrm{max}}$` is fine; a Vietnamese word in
+  copy it. The **order** counts too: in Korean (and other verb-final languages) build the sentence so the formulas
+  come in the original's order, e.g. split it or use "…이고, …이다". Do not put a word that changes by language inside math (`$v_{\mathrm{max}}$` is fine; a Vietnamese word in
   `\text{}` is not); keep words outside the dollar signs.
 - Plain text otherwise. Paragraphs are separated by a blank line (`\n\n`), lines inside a list by `\n`. `**bold**` for
   printed headings inside a problem (such as `**Data**`). A simple table can be a Markdown table with the same math in

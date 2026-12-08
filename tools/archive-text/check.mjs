@@ -126,7 +126,7 @@ export function checkRecord(rec, want, {root = HERE, katexCheck = true} = {}) {
     if (!blocks.length) E(`${pat}: blocks are required`);
     let partPoints = 0, anyPartPoints = false;
     for (const [bi, b] of blocks.entries()) {
-      const bat = `${pat} block ${b?.label ?? bi + 1}`;
+      const bat = `${pat} ` + (b?.label != null ? `sub-question ${b.label}` : `block #${bi + 1} (no label)`);
       if (b.label != null && (typeof b.label !== 'string' || !b.label.trim() || b.label.length > 20)) E(`${bat}: label must be the printed sub-question label, or null`);
       if (b.points != null) { if (typeof b.points !== 'number' || b.points < 0) E(`${bat}: points must be a number`); else { partPoints += b.points; anyPartPoints = true; } }
       const text = b?.text;
