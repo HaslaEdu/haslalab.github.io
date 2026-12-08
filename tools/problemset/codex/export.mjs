@@ -23,20 +23,42 @@ const size = Math.max(50, Math.min(300, Number(args[args.indexOf('--size') + 1])
 const ratings = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/problemset/ratings.json'), 'utf8')).items;
 const PDF_BASE = 'https://haslalab-pdf.haslalab.workers.dev/pdf/';
 const url = f => { f = typeof f === 'string' ? f : f && (f.en || Object.values(f)[0]); if (!f) return ''; return /^https?:/.test(f) ? f : /^pdfx\//.test(f) ? PDF_BASE + f.replace(/^pdfx\/(?:([a-z]+)\/)?/, (m, d) => 'l/' + (d ? d + '/' : '')) : PDF_BASE + f; };
-const rows = L.list(window.THEORY).filter(p => ratings[p.id]).map(p => {
-  const F = p.f || {}, r = ratings[p.id].prev || ratings[p.id];   /* the first pass, also after Codex's rating is merged */
-  return { id: p.id, contest: p.c, contest_name: L.NAMES?.[p.c] || L.ABBR[p.c], year: +p.y || p.y, code: p.code, title: p.title.replace(/\s+/g, ' ').trim(),
+const problems = L.list(window.THEORY);
+const compare = (a, b) => a.contest.localeCompare(b.contest) || String(a.year).localeCompare(String(b.year)) || a.code.localeCompare(b.code, 'en', { numeric: true });
+function toRow(p) {
+  const F = p.f || {}, record = p.parentId ? undefined : ratings[p.id], r = record?.prev || record;
+  const row = { id: p.id, contest: p.c, contest_name: L.NAMES?.[p.c] || L.ABBR[p.c], year: +p.y || p.y, code: p.code, title: p.title.replace(/\s+/g, ' ').trim(),
     paper: url(F.papers?.en || F.paper || p.paper), paper_ko: url(F.ko?.paper), solution: url(F.sol), whole: !!p.whole,
-    current: { field: r.field, tags: r.tags, rating: r.rating, src: r.src } };
-}).sort((a, b) => a.contest.localeCompare(b.contest) || String(a.year).localeCompare(String(b.year)) || a.code.localeCompare(b.code, 'en', { numeric: true }));
+    current: r ? { field: r.field, tags: r.tags, rating: r.rating, src: r.src } : null };
+  if (p.parentId) {
+    row.booklet = p.parentId;
+    row.problem_number = p.question.number;
+    if (p.question.pages) row.paper_pages = p.question.pages;
+    if (p.question.solutionPage) row.solution_page = p.question.solutionPage;
+    if (p.question.divisions) row.divisions = p.question.divisions;
+  }
+  return row;
+}
+const rows = problems.filter(p => !p.parentId && ratings[p.id]).map(toRow).sort(compare);
 const dir = path.join(ROOT, 'tools/problemset/codex/batches'), files = new Map(), manifest = { note: 'node tools/problemset/codex/export.mjs', batches: [] };
-for (let i = 0, b = 1; i < rows.length; i += size, b++) {
-  const name = 'batch-' + String(b).padStart(2, '0'), part = rows.slice(i, i + size);
+function addBatch(number, part) {
+  const name = 'batch-' + String(number).padStart(2, '0');
+  if (files.has(name + '.jsonl')) throw new Error(`Archive batch number already in use: ${name}`);
   files.set(name + '.jsonl', part.map(r => JSON.stringify(r)).join('\n') + '\n');
   manifest.batches.push({ name, n: part.length, contests: [...new Set(part.map(r => r.contest))] });
 }
+for (let i = 0, b = 1; i < rows.length; i += size, b++) addBatch(b, rows.slice(i, i + size));
+
+// Numbering for existing results stays independent of the booklet assignments.
+const split = new Map();
+for (const p of problems) {
+  if (!p.parentId) continue;
+  if (!split.has(p.batch)) split.set(p.batch, []);
+  split.get(p.batch).push(toRow(p));
+}
+for (const [number, part] of [...split].sort(([a], [b]) => a - b)) addBatch(number, part.sort(compare));
 files.set('manifest.json', JSON.stringify(manifest, null, 1) + '\n');
 let stale = false;
 for (const [f, t] of files) { const p = path.join(dir, f); if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== t) { stale = true; if (!check) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(p, t); } } }
 if (check) { if (stale) { console.error('archive rating batches out of date: node tools/problemset/codex/export.mjs'); process.exit(1); } console.log('archive rating batches up to date'); }
-else console.log(`${rows.length} problems in ${manifest.batches.length} batches`);
+else console.log(`${problems.filter(p => p.parentId).length + rows.length} entries in ${manifest.batches.length} batches`);

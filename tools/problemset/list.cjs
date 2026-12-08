@@ -22,6 +22,7 @@ const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics O
   bpo:'Benelux Physics Olympiad',fipho:'Finnish Physics Olympiad',eotvos:'Eötvös physics competition (Hungary)',ortvay:'Ortvay competition (Hungary, university)',
   baupc:'Boston Area Undergraduate Physics Competition'};
 const CONTESTS=Object.keys(ABBR);
+const BOOKLETS=require('./booklet-questions.json');
 function list(THEORY,only){
   const out=[];
   for(const c of CONTESTS){
@@ -39,6 +40,24 @@ function list(THEORY,only){
       }
     }
   }
-  return out;
+  const existing=new Set(out.map(p=>p.id));
+  const children=[];
+  for(const parent of out){
+    const booklet=BOOKLETS[parent.id];
+    if(!booklet)continue;
+    for(const question of booklet.questions){
+      const code=`${parent.code}-Q${question.number}`, id=`${parent.c}-${parent.y}-${code}`;
+      if(existing.has(id))throw new Error(`Duplicate archive problem ID: ${id}`);
+      existing.add(id);
+      const paper=booklet.paper||parent.paper;
+      children.push({
+        id,c:parent.c,y:parent.y,code,
+        title:parent.c==='kphe'?`${question.number}번`:`Question ${question.number}`,
+        f:{paper,sol:booklet.solution||parent.f.sol,ko:parent.f.ko},
+        paper,whole:true,parentId:parent.id,batch:booklet.batch,question,
+      });
+    }
+  }
+  return out.concat(children);
 }
 module.exports={ABBR,NAMES,CONTESTS,list};
