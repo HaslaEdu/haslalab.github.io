@@ -3,7 +3,7 @@
 # tools/archive-text/build-import.mjs into $RUNNER_TEMP (never into the checkout), then, unless dry_run, applies it in
 # order: figures to R2, question rows, figure registry and source routes to haslalab-problem-bank, search/catalogue/
 # facet rows to haslalab-problem-bank-search. Every SQL file is an upsert keyed by the archive questions' own ids;
-# re-running is harmless. Uses the existing repository secret CLOUDFLARE_API_TOKEN only and writes no secrets.
+# re-running is harmless. Uses the repository secret CLOUDFLARE_D1_TOKEN when set (a token with D1 Edit and R2 Edit), else CLOUDFLARE_API_TOKEN; writes no secrets.
 name: Archive text import
 
 on:
@@ -44,7 +44,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: bash "$OUT/r2-upload.sh"
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       - name: Questions, figure registry and source routes (haslalab-problem-bank)
         if: ${{ !inputs.dry_run }}
         run: |
@@ -53,7 +53,7 @@ jobs:
             npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --yes --config problem-bank/wrangler.toml --file "$f"
           done
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       - name: Search, catalogue and difficulty rows (haslalab-problem-bank-search)
         if: ${{ !inputs.dry_run }}
         run: |
@@ -62,7 +62,7 @@ jobs:
             npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --yes --config problem-bank/wrangler.toml --file "$f"
           done
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       - name: Summary
         if: ${{ always() }}
         run: cat "$OUT/summary.json" 2>/dev/null || echo "no summary (build failed)"

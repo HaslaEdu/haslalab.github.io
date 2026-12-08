@@ -38,3 +38,12 @@ main 브랜치에서 tools/problemset/codex/CODEX_PROMPT.md 를 읽고 그대로
 PR #726의 rating-design.md 방식 그대로, 로컬에 있는 Carroll & Ostlie "An Introduction to Modern Astrophysics" 원본 PDF를 직접 읽고 연습문제 전부를 1-C 원장 형식(문제 id, step, rating, 판단 근거)으로 평가해 줘. 모델 API는 쓰지 마. 결과는 tools/problem-bank/difficulty-results/ 아래 새 원장 파일 하나로 저장하고, 원본 PDF나 문제 본문은 커밋하지 말고, main에서 새 브랜치(codex/difficulty-ledger-carroll)를 만들어 PR을 열어 줘.
 ```
 같은 문장에서 교재 이름과 브랜치 이름만 Zangwill(`-zangwill`, PR #732에 없는 장만), Zeilik(`-zeilik`), Yale PHYS 200(`-yale200`)으로 바꿔서 보낸다.
+
+## D. 오늘의 문제 번역: 영어·한국어 외 11개 언어 (Codex 클라우드)
+
+영어·한국어는 끝났다. 남은 언어는 ja, zh, es, hi, vi, id, pt, fr, de, ru, bn이고, 언어마다 batch-01~17이 있다(약 6,000문장).
+미리 번역해 두면 사이트가 AI 번역 API를 부르지 않는다. 아래 문장에서 `ja`와 `batch-01`만 바꿔서 보낸다.
+일본어(ja)는 Claude 세션이 batch-01부터 하고 있으니 batch-05부터 보내면 된다.
+```
+main 브랜치에서 tools/i18n/problem-tr/CODEX_PROMPT.md 를 읽고 그대로 따라서 언어 ja, batch-01 을 번역해 줘. 모델 API나 번역 서비스는 쓰지 말고 직접 번역해. 결과는 tools/i18n/problem-tr/results/ja/batch-01.jsonl 에 저장하고 node tools/i18n/problem-tr/import.mjs --check 를 통과시킨 뒤, main에서 새 브랜치(tr/ja-batch-01)를 만들어 그 파일만 커밋하고 PR을 열어 줘. main에 직접 커밋하지 마.
+```
