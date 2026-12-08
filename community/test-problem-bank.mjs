@@ -124,6 +124,7 @@ test('cursor browse reaches every canonical row beyond offset300 without duplica
   const filtered=await (await f.call('/search?lang=en&collection=astronomy&stars=2&subject=general_relativity',{user:null})).json();assert.ok(filtered.items.length);assert.ok(filtered.items.every(i=>i.collection==='astronomy'&&i.stars===2&&i.subjects.includes('general_relativity')));
   const rated=await (await f.call('/search?lang=en&rating_min=1100&rating_max=1400',{user:null})).json();assert.ok(rated.items.length);assert.ok(rated.items.every(i=>i.rating>=1100&&i.rating<1400&&i.difficulty.rating===i.rating));
   assert.equal((await f.call('/search?lang=en&rating_min=1500&rating_max=1200',{user:null})).status,400);
+  assert.equal((await f.call('/search?lang=en&rating_min=2000&rating_max=3600',{user:null})).status,200);
 });
 test('admitted figure metadata exposes only bounded safe labels and partial-source flags',async t=>{
   const f=fixture(t);

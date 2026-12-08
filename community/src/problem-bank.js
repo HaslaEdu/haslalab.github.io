@@ -125,7 +125,8 @@ function options(params) {
   const limit=integer(params.get('limit'),20,30); if(!limit) fail(400,'invalid_pagination');
   const collection=params.get('collection')||null;if(collection&&!BANK_DISCIPLINES.includes(collection))fail(400,'invalid_collection');
   const stars=params.get('stars')?integer(params.get('stars'),null,5):null;if(stars===0)fail(400,'invalid_stars');
-  const ratingMin=params.get('rating_min')?integer(params.get('rating_min'),null,RATING_MAX):null,ratingMax=params.get('rating_max')?integer(params.get('rating_max'),null,RATING_MAX):null;
+  // Ranges may run past the scale's top rating (3500) so an open-ended band like 2000+ can be written as 2000-3600.
+  const ratingMin=params.get('rating_min')?integer(params.get('rating_min'),null,3600):null,ratingMax=params.get('rating_max')?integer(params.get('rating_max'),null,3600):null;
   if(ratingMin!==null&&ratingMax!==null&&ratingMin>ratingMax)fail(400,'invalid_rating_range');
   const rating=params.get('rating')?integer(params.get('rating'),null,RATING_MAX):null;if(rating!==null&&rating<RATING_MIN)fail(400,'invalid_rating');
   const sort=params.get('sort')||'canonical';if(!['canonical','source'].includes(sort))fail(400,'invalid_sort');
