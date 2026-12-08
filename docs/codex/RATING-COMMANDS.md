@@ -1,45 +1,31 @@
 # Codex 레이팅 명령문 (한국 수능·교육청 제외 전체)
 
-2026-12-08 기준으로 남은 레이팅 작업 전부다. 한 줄이 Codex 작업 하나다. 그대로 복사해서 Codex에 붙여 넣는다.
+2026-12-08 오후 기준으로 남은 레이팅 작업 전부다. 한 줄이 Codex 작업 하나다. 그대로 복사해서 Codex에 붙여 넣는다.
 결과가 PR로 올라오면 Claude가 검사하고 가져와서 반영한다.
 
-한국 수능·교육청 문제(오늘의 문제 batch-01~05의 `kr-exam`)는 이번 범위에서 뺐다.
+- 오늘의 문제: batch-16·17까지 모두 반영했다. 남은 것은 범위에서 뺀 한국 수능·교육청(461문제)뿐이다.
+- 올림피아드 아카이브: 5,588문제 중 1,349문제를 반영했다.
+  - 문제지·책자를 문제 하나하나로 나눈 것(batch-101~119, 201~206)이 새로 생겼다. 문제마다 따로 레이팅한다.
 
-## A. 오늘의 문제: 아직 레이팅이 없는 149문제 (Codex 클라우드)
+## A. 아카이브: 일부만 된 묶음 (Codex 클라우드)
 
-batch-12~15에서 레이팅이 없던 문제만 골라 두 묶음으로 다시 나눴다.
-
-| 묶음 | 문제 | 내용 |
-|---|---|---|
-| batch-16 | 89 | AP Physics 2 24, AP C E&M 30, JEE Advanced 35 |
-| batch-17 | 60 | 대학물리 30, USAPhO 30 |
-
+batch-01, 02, 03, 04, 06, 07, 08, 09, 10, 11에 빠진 문제가 있다(2~89문제씩). 아래 문장에서 `batch-06` 세 곳만 바꿔서 묶음마다 보낸다.
 ```
-main 브랜치에서 tools/problem-bank/difficulty-batches/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-16 을 라벨링해 줘. 모델 API는 쓰지 말고 직접 읽고 판단해. 결과는 tools/problem-bank/difficulty-results/batch-16.jsonl 에 저장하고, main에서 새 브랜치(difficulty/batch-16)를 만들어 그 파일만 커밋한 뒤 PR을 열어 줘. main에 직접 커밋하지 마.
-```
-```
-main 브랜치에서 tools/problem-bank/difficulty-batches/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-17 을 라벨링해 줘. 모델 API는 쓰지 말고 직접 읽고 판단해. 결과는 tools/problem-bank/difficulty-results/batch-17.jsonl 에 저장하고, main에서 새 브랜치(difficulty/batch-17)를 만들어 그 파일만 커밋한 뒤 PR을 열어 줘. main에 직접 커밋하지 마.
+main 브랜치에서 tools/problemset/codex/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-06 중 tools/problemset/codex/results/ 아래 어느 파일에도 없는 문제만 평가해 줘. 모델 API는 쓰지 말고 PDF를 직접 읽고 판단해. 결과는 tools/problemset/codex/results/batch-06.run2.jsonl 에 저장하고 node tools/problemset/codex/import.mjs --check 를 통과시킨 뒤, main에서 새 브랜치(archive-rating/batch-06-run2)를 만들어 그 파일만 커밋하고 PR을 열어 줘. main에 직접 커밋하지 마.
 ```
 
-## B. 올림피아드 아카이브: 2,321문제 (Codex 클라우드)
+## B. 아카이브: 아직 안 한 묶음 (Codex 클라우드)
 
-- batch-01은 PR #733과 #736으로 118/150이 들어왔다. 나머지 32문제만 다시 한다.
-- batch-02~16은 아직 아무것도 하지 않았다. 묶음마다 150문제이고, batch-16만 71문제다.
-
-batch-01의 나머지:
+batch-12~16, batch-101~119(책자를 문항별로 나눈 것), batch-201~206(문제지를 문제별로 나눈 것).
+아래 문장에서 `batch-12` 세 곳만 바꿔서 묶음마다 보낸다. 101~ 이후 묶음은 한 줄이 문제지 안의 문제 하나다.
+`paper_pages`에 적힌 쪽만 보고 그 문제 하나의 난이도를 매긴다.
 ```
-main 브랜치에서 tools/problemset/codex/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-01 중 tools/problemset/codex/results/batch-01.jsonl 과 열린 PR #733·#736에 없는 문제만 평가해 줘. 모델 API는 쓰지 말고 PDF를 직접 읽고 판단해. 결과는 tools/problemset/codex/results/batch-01.run3.jsonl 에 저장하고 node tools/problemset/codex/import.mjs --check 를 통과시킨 뒤, main에서 새 브랜치(archive-rating/batch-01-run3)를 만들어 그 파일만 커밋하고 PR을 열어 줘. main에 직접 커밋하지 마.
-```
-
-batch-02~16은 아래 문장에서 `batch-02` 두 곳만 바꿔서 15번 보낸다.
-```
-main 브랜치에서 tools/problemset/codex/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-02 를 평가해 줘. 모델 API는 쓰지 말고 PDF를 직접 읽고 판단해. 결과는 tools/problemset/codex/results/batch-02.jsonl 에 저장하고 node tools/problemset/codex/import.mjs --check 를 통과시킨 뒤, main에서 새 브랜치(archive-rating/batch-02)를 만들어 그 파일만 커밋하고 PR을 열어 줘. main에 직접 커밋하지 마.
+main 브랜치에서 tools/problemset/codex/CODEX_PROMPT.md 를 읽고 그대로 따라서 batch-12 를 평가해 줘. 줄마다 paper_pages가 있으면 그 쪽의 그 문제 하나만 보고 판단해. 모델 API는 쓰지 말고 PDF를 직접 읽고 판단해. 결과는 tools/problemset/codex/results/batch-12.jsonl 에 저장하고 node tools/problemset/codex/import.mjs --check 를 통과시킨 뒤, main에서 새 브랜치(archive-rating/batch-12)를 만들어 그 파일만 커밋하고 PR을 열어 줘. main에 직접 커밋하지 마.
 ```
 
 ## C. 교재·강좌: 아직 자동 점수(rubric-v1)만 있는 1,661문제 (로컬 Codex만)
 
 원본 PDF가 비공개라서 GitHub에 없다. Codex 클라우드에서는 못 하고, PDF가 있는 컴퓨터의 로컬 Codex에서 해야 한다.
-지난번 원장(`item-rating-priors.ndjson`)과 같은 형식으로 올린다.
 
 | 교재 | 문제 |
 |---|---|

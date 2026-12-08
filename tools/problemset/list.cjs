@@ -22,7 +22,8 @@ const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics O
   bpo:'Benelux Physics Olympiad',fipho:'Finnish Physics Olympiad',eotvos:'Eötvös physics competition (Hungary)',ortvay:'Ortvay competition (Hungary, university)',
   baupc:'Boston Area Undergraduate Physics Competition'};
 const CONTESTS=Object.keys(ABBR);
-const BOOKLETS=require('./booklet-questions.json');
+/* booklets split by hand (booklet-questions.json) and papers split by the archive text (text-questions.json, text-questions.mjs) */
+const BOOKLETS={...(()=>{try{return require('./text-questions.json');}catch(e){return {};}})(),...require('./booklet-questions.json')};
 function list(THEORY,only){
   const out=[];
   for(const c of CONTESTS){
