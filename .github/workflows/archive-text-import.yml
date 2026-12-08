@@ -42,9 +42,9 @@ jobs:
           ls -l "$OUT"
       - name: Upload figures to R2
         if: ${{ !inputs.dry_run }}
-        # eight uploads at a time (one wrangler call per figure); each line of the script is one upload
+        # eight uploads at a time (one wrangler call per figure), each tried up to three times; each line of the script is one upload
         run: |
-          grep -v '^#\|^set ' "$OUT/r2-upload.sh" | tr '\n' '\0' | xargs -0 -r -P 8 -n 1 sh -ec
+          grep -v '^#\|^set ' "$OUT/r2-upload.sh" | tr '\n' '\0' | xargs -0 -r -P 8 -n 1 sh -c 'for i in 1 2 3; do sh -ec "$1" && exit 0; echo "retry $i: $1" >&2; sleep 5; done; exit 1' upload
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       - name: Questions, figure registry and source routes (haslalab-problem-bank)
