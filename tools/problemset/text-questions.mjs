@@ -29,16 +29,20 @@ for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'p
     const paper = String(r.paper || '');
     papers.set(r.id, { paper: paper.startsWith(PDF_BASE) ? paper.slice(PDF_BASE.length) : paper, questions });
   }
-const ids = [...papers.keys()].sort();
-let batch = 201, inBatch = 0;
-const out = {};
+/* a paper keeps the batch it was given (Codex may be rating it); new papers fill new batches after the last one */
+const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+const ids = [...papers.keys()].sort(), out = {};
+let batch = Math.max(200, ...Object.values(prev).map(e => e.batch | 0)), inBatch = 150;
+for (const id of ids) if (prev[id]?.batch) { const e = papers.get(id); out[id] = { paper: e.paper, batch: prev[id].batch, questions: e.questions }; }
 for (const id of ids) {
+  if (out[id]) continue;
   const e = papers.get(id);
-  if (inBatch && inBatch + e.questions.length > 150) { batch++; inBatch = 0; }
+  if (inBatch + e.questions.length > 150) { batch++; inBatch = 0; }
   out[id] = { paper: e.paper, batch, questions: e.questions };
   inBatch += e.questions.length;
 }
-const body = JSON.stringify(out, null, 1) + '\n';
+const order = Object.keys(out).sort(), sorted = Object.fromEntries(order.map(id => [id, out[id]]));
+const body = JSON.stringify(sorted, null, 1) + '\n';
 if (process.argv.includes('--check')) {
   if (!fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8') !== body) { console.error('text-questions.json out of date: node tools/problemset/text-questions.mjs'); process.exit(1); }
   console.log('text questions ok', ids.length);
