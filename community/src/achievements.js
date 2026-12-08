@@ -4,6 +4,10 @@
    its own count, never from the page. The rest live only on the device (petting Haneul, the simulators, a fast first try,
    the site language): the page reports them, and only names from DEVICE_ONLY are taken, each paid once. */
 import { giveTenths } from './lab-tokens.js';
+import { listRating } from './practice-rating.js';
+
+/* Grandmaster: a branch at 2500 on the shown scale (the rated problem list's, 800-3500), the top few percent */
+export const GRANDMASTER_SHOWN = 2500;
 
 export const ACH_REWARD = 1;   // tenths of a token
 export const ACH_SCHEMA = [
@@ -77,7 +81,7 @@ export async function serverEarned(env, userId) {
   const posts = p?.n | 0, comments = c?.n | 0, aiAsk = ai?.n | 0;
   add('friendly_neighborhood', posts >= 5 && comments >= 5);
   add('haneuls_buddy', aiAsk >= 10);
-  add('grandmaster', (sk?.r || 0) >= 1e6);
+  add('grandmaster', listRating(sk?.r || 0) >= GRANDMASTER_SHOWN);
   return { earned, posts, comments, aiAsk };
 }
 

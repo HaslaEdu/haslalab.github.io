@@ -94,7 +94,10 @@
           langs:Object.keys(t.langs||{}).length,aiAsk:(()=>{try{return +localStorage.getItem('hlAiAsk')||0;}catch(e){return 0;}})(),
           sims:Object.keys(sim.used||{}).length,extreme:Object.keys(sim.extreme||{}).length,
           rel:sub('modern/special_relativity'),quantum:sub('modern/photon','modern/atoms','modern/matter_waves'),
-          rating:Math.round(rating),
+          rating:Math.round((()=>{const K=[[1100,800],[1300,950],[1420,1100],[1500,1350],[1600,1650],[1700,2000],[1760,2250],[1820,2550],[1880,2850],[1950,3200]];
+            /* shown scale, as practice-tools.js listRating */
+            if(!(rating>0))return 0;if(rating<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(rating<=K[i][0]){const[a,b]=K[i-1],[c,d]=K[i];return b+(rating-a)*(d-b)/(c-a);}
+            const[a,b]=K[K.length-2],[c,d]=K[K.length-1];return Math.min(3500,d+(rating-c)*(d-b)/(c-a));})()),
           poly:done.filter(id=>/^(icho|ioaa|ieso|ibo|iao|ijso|imo|ioi|ilo|igeo|ioi)[-_]/.test(id)).length,
           trinity:['ipho','apho','eupho'].filter(k=>hit(k)).length,
           ipsi:[['ap1','ap2','apcm','apce'],['fma','usapho'],['jeem','jeea']].filter(g=>hit(...g)).length,
@@ -148,7 +151,7 @@
       ['rosetta_stone','stone','rare',r.langs,3,'로제타 스톤','Rosetta Stone','서로 다른 언어 화면 3개에서 각각 1문제 이상 맞히기','Solve a problem in 3 different site languages'],
       ['polymath','books','epic',r.poly,5,'폴리매스','Polymath','화학·천문·지구과학 등 다른 과목 대회 문제 5개 해결','Solve 5 problems from chemistry, astronomy, earth-science and other olympiads'],
       ['giant_quantum_leap','leap','epic',r.leap,1,'자이언트 퀀텀 리프','Giant Quantum Leap','내 레이팅보다 어려운 문제를 힌트 없이 한 번에 맞히기','Solve a problem above your rating first time, without hints'],
-      ['grandmaster','crown','legend',r.rating,1000000,'그랜드마스터','Grandmaster','한 분야에서 레이팅 1,000,000 달성','Reach a rating of 1,000,000 in one branch'],
+      ['grandmaster','crown','legend',r.rating,2500,'그랜드마스터','Grandmaster','한 분야에서 레이팅 2,500 달성','Reach a rating of 2,500 in one branch'],
       ['mad_scientist','beaker','epic',r.sims,50,'매드 사이언티스트','Mad Scientist','가상 실험 시뮬레이션 50종 다뤄 보기','Work with 50 different simulators'],
       ['mind_the_gap','gap','rare',r.precise,1,'마인드 더 갭','Mind the Gap','광학·실험 측정 문제를 오차 1% 안으로 맞히기','Get an optics or lab measurement right within 1 %'],
       ['samraman_sang','trinity','legend',r.trinity,3,'삼라만상','The Holy Trinity','IPhO·APhO·EuPhO 문제를 각각 1개 이상 해결','Solve at least one IPhO, one APhO and one EuPhO problem'],

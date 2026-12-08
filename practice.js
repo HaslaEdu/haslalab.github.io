@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'AI 번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagBody:'분야별로 두 문제씩, 12문제(약 10분)를 풀면 단원별 시작 단계를 정해 드립니다. 건너뛰고 바로 풀어도 됩니다.',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',trAsk:'AI 번역 보기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'역학·유체·파동·전자기·열통계·광학·현대물리를 분야마다 5문제씩 풉니다. 목표 수준의 기준 레이팅에서 시작해 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 실력과 오늘의 문제 난이도가 정해집니다. 건너뛰어도 됩니다.',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'AI translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagBody:'Solve twelve problems, two per area (about 10 minutes), and every unit gets a starting step. You can skip this and start right away.',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',trAsk:'Translate with AI',diagSkip:'Skip to today’s problems',diagBody:'Five problems in each field: mechanics, fluids, waves, E&M, heat and statistics, optics and modern physics. It starts at your goal’s base rating, gets harder when you are right and easier when you are wrong, and sets your rating per field and the difficulty of your daily problems. You can skip it.',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -510,8 +510,7 @@
       chs=item.ch.map(c=>{const t=c.c.filter(b=>b.p).map(b=>segText(b.p)).join(' ');return words(t)?t:'';});   /* a choice that is only math needs no translation */
     if(!paras.length)return;
     const q=$('app').querySelector('.q');q.insertAdjacentHTML('afterend',`<p class="src" id="trnote">${tr('translating')}</p>`);
-    const out=await aiTranslate([...paras,...chs]);
-    if(state.session!==s||s.current!==item||!out.some(Boolean)){if($('trnote')&&s.current===item)$('trnote').textContent='';return;}
+    trWithAsk([...paras,...chs],$('trnote'),out=>{
     const korean={q:q.innerHTML,ch:[...$('app').querySelectorAll('.choice')].map(b=>b.lastElementChild?.innerHTML)};let orig=false;
     const paint=()=>{
       if(orig)q.innerHTML=korean.q;
@@ -521,6 +520,7 @@
       $('trnote').innerHTML=`${tr('aiTranslated')} · <a href="#" id="trtoggle">${orig?tr('showTranslation'):tr('showOriginal')}</a>`;$('trtoggle').onclick=e=>{e.preventDefault();orig=!orig;paint();};reportHeight();
     };
     paint();
+    },()=>state.session===s&&s.current===item&&!!$('trnote'));
   }
   /* 하늘이 on the page around this frame (haneul.js) reacts to answers and the day's goal */
   function haneul(mood){if(embedded)try{window.parent.postMessage({type:'hl-haneul',mood},location.origin);}catch(e){}}
@@ -537,7 +537,7 @@
       if(!s.fixed&&!s.diag){const down=[...s.steps].reverse().find(x=>x<s.level);if(down){s.level=down;note=' · '+tr('down');}}
     }
     if(!s.fixed)saved.level[s.unit]=s.level;
-    record(item.id,s.diag?'diag':'exam',item.u,item.s,ok?'right':'wrong');if(s.diag)diagStep(s,ok);
+    record(item.id,s.diag?'diag':'exam',item.u,item.s,ok?'right':'wrong');if(s.diag)diagStep(s,ok,item);
     if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}
     save();paintStats();
     $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+'①②③④⑤'[item.a-1]}${note}</p>`;
@@ -775,14 +775,12 @@
     if(item&&state.lang!=='ko'){
       const job=state.contestJob=(state.contestJob||0)+1,texts=item.b.filter(b=>b.t).map(b=>b.t);
       $('qtext').insertAdjacentHTML('beforebegin',`<p class="src" id="trnote">${tr('translating')}</p>`);
-      aiTranslate(texts).then(out=>{
-        if(state.contestJob!==job||!$('qtext'))return;
-        if(!out.some(Boolean)){$('trnote').textContent='';return;}
+      trWithAsk(texts,$('trnote'),out=>{
         let orig=false;const map=new Map(texts.map((t,i)=>[t,out[i]||t]));
         const paint=()=>{$('qtext').innerHTML=item.b.map(b=>b.f?`<figure><img src="practice/contest/fig/${encodeURIComponent(b.f)}" width="${b.w}" height="${b.h}" alt="" loading="lazy"></figure>`:textHtml(orig?b.t:map.get(b.t))).join('');typeset($('qtext'));
           $('trnote').innerHTML=`${tr('aiTranslated')} · <a href="#" id="trtoggle">${orig?tr('showTranslation'):tr('showOriginal')}</a>`;$('trtoggle').onclick=e=>{e.preventDefault();orig=!orig;paint();};reportHeight();};
         paint();
-      });
+      },()=>state.contestJob===job&&!!$('qtext')&&!!$('trnote'));
     }
     /* a figure that could not be cut out is described in brackets: point to the paper */
     if(item&&item.b.some(b=>/\[(그림|Figure)[^\]]*\]/.test(b.t||''))&&!item.b.some(b=>b.f))$('qtext').insertAdjacentHTML('beforeend',`<p class="src">${tr('figInPdf')}</p>`);
@@ -1117,8 +1115,10 @@
       }
     }catch(e){}
   }
-  async function aiTranslate(texts){
+  /* the server's AI is asked only when the reader taps "AI 번역" (useApi): a call per visit costs money and is slow */
+  async function aiTranslate(texts,useApi){
     await staticTranslate(state.lang,texts);
+    if(!useApi)return texts.map(t=>trCache.get(state.lang+'\n'+t)||null);
     const to=state.lang,keys=texts.map(t=>to+'\n'+t),need=[...new Set(texts.filter((t,i)=>t&&!trCache.has(keys[i])))];
     for(let i=0;i<need.length;i+=12){
       const part=need.slice(i,i+12);
@@ -1126,6 +1126,16 @@
         if(!r.ok)break;const j=await r.json();part.forEach((t,k)=>trCache.set(to+'\n'+t,j.texts?.[k]||null));}catch(e){break;}
     }
     return texts.map((t,i)=>trCache.get(keys[i])||null);
+  }
+  /* the translations written ahead of time at once; none for this text, a link in the note asks the AI */
+  async function trWithAsk(texts,note,done,alive){
+    let out=await aiTranslate(texts,false);
+    if(!alive())return;
+    if(out.some(Boolean)){done(out);return;}
+    if(!note)return;
+    note.innerHTML=`<a href="#" class="trask">${tr('trAsk')}</a>`;
+    note.querySelector('a').onclick=async e=>{e.preventDefault();note.textContent=tr('translating');out=await aiTranslate(texts,true);if(!alive())return;
+      if(out.some(Boolean))done(out);else note.textContent=tr('failed');};
   }
 
   /* ── exam tracks: AP Physics 1 · 2 · C: Mechanics and JEE Main — original problems in each exam's style, graded at
@@ -1273,12 +1283,12 @@
   }
   async function localizeTrack(item){
     const s=state.session;$('trnote').textContent=tr('translating');
-    const src=[item.q,...(item.choices||[]),...item.hints,item.sol],out=await aiTranslate(src);
-    if(state.session!==s||s.current!==item)return;
-    if(!out[0]){$('trnote').textContent='';return;}
+    const src=[item.q,...(item.choices||[]),...item.hints,item.sol];
+    trWithAsk(src,$('trnote'),out=>{
     const nc=(item.choices||[]).length,nh=item.hints.length,pickT=(i)=>out[i]||src[i];
     s.view={q:pickT(0),choices:(item.choices||[]).map((c,i)=>pickT(1+i)),hints:item.hints.map((h,i)=>pickT(1+nc+i)),sol:pickT(1+nc+nh)};
     paintTexts(item);
+    },()=>state.session===s&&s.current===item&&!!$('trnote'));
   }
   function paintSolution(item){const v=viewOf(item);$('sol').innerHTML=`<section class="solution"><h3>${tr('solution')}</h3>${textHtml(v.sol)}</section>`;typeset($('sol'));}
   function trackAnswer(given,typedOk){
@@ -1301,7 +1311,7 @@
       if(!s.fixed&&!s.diag){const down=[...s.steps].reverse().find(x=>x<s.level);if(down){s.level=down;note=' · '+tr('down');}}
     }
     if(s.levelKey)saved.level[s.levelKey]=s.level;
-    record(item.id,s.diag?'diag':'track',item.u,item.s,result);if(s.diag)diagStep(s,ok);
+    record(item.id,s.diag?'diag':'track',item.u,item.s,result);if(s.diag)diagStep(s,ok,item);
     if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}
     save();paintStats();
     const answerText=s.free?null:item.type==='mc'?'ABCDE'[item.answer]+'. '+(viewOf(item).choices[item.answer]||''):fmtNum(item.answer);
@@ -1344,34 +1354,47 @@
   const chatHtml=m=>`<div class="msg ${m.role}">${m.role==='assistant'?'<b>✦</b> ':''}${textHtml(m.content)}</div>`;
   const leftText=()=>state.plan&&Number.isFinite(state.plan.tutorLeft)?`${tr('tutorLeft')}: ${state.plan.tutorLeft} · ${tr('aiNote')}`:tr('aiNote');
 
-  /* ── placement test: two questions per area — the first at step 4, the second harder or easier after it — and each
-     area's units start at the step found (only units with no answers yet) ── */
-  const DIAG_AREAS=['mechanics','waves','em','thermal','optics','modern'];
+  /* ── placement test: five problems per field (mechanics, fluids, waves, E&M, heat and statistics, optics, modern),
+     starting at the goal's base rating (the study level's middle, practice-tools.js dailyStart). Each answer moves that
+     field's rating Elo-style against the problem's rating with a large K that shrinks (160 → 60), and the next problem is
+     the one nearest the new rating. At the end each field's units start at the step found (only units with no answers
+     yet) and the daily rating of the study level starts at the fields' mean. ── */
+  const DIAG_FIELDS=['mechanics','fluids','waves','em','thermal','optics','modern'],DIAG_N=5,DIAG_K=[160,120,90,70,60];
+  const diagField=it=>it.u==='mechanics/fluids'?'fluids':String(it.u||'').split('/')[0];
+  const diagUnits=f=>f==='fluids'?['mechanics/fluids']:(P.AREAS.find(x=>x.key===f)?.subtopics||[]).map(sub=>f+'/'+sub.key).filter(u=>u!=='mechanics/fluids');
   async function diagStart(){
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(diagStart);return;}
-    const byArea={};for(const it of items)(byArea[it.u.split('/')[0]]||=[]).push(it);
-    const areas=DIAG_AREAS.filter(a=>(byArea[a]||[]).length>=2);
-    state.session={mode:'diag',fixed:true,diag:{areas,byArea,i:0,first:null,res:{}},items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0};
+    const byArea={};for(const it of items)(byArea[diagField(it)]||=[]).push(it);
+    const areas=DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3),lv=studyLevel(),base=H.dailyStart(lv);
+    state.session={mode:'diag',fixed:true,diag:{areas,byArea,i:0,k:0,base,lv,r:base,res:{}},items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0};
     next();
   }
   function pickDiag(s){
     const d=s.diag;if(d.i>=d.areas.length)return null;
-    const target=d.first===null?4:d.first?6:3,pool=d.byArea[d.areas[d.i]].filter(i=>!s.seen.has(i.id));
-    return pool.sort((a,b)=>Math.abs(a.s-target)-Math.abs(b.s-target)+(Math.random()-.5)*.6)[0]||null;
+    const pool=d.byArea[d.areas[d.i]].filter(i=>!s.seen.has(i.id));
+    return pool.sort((a,b)=>Math.abs(a.r-d.r)-Math.abs(b.r-d.r)+(Math.random()-.5)*40)[0]||null;
   }
-  function diagStep(s,ok){
-    const d=s.diag;
-    if(d.first===null){d.first=ok;return;}
-    d.res[d.areas[d.i]]=d.first?(ok?7:5):(ok?4:2);d.first=null;d.i++;
+  function diagStep(s,ok,item){
+    const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400));
+    d.r=Math.max(1100,Math.min(2000,d.r+DIAG_K[d.k]*((ok?1:0)-e)));d.k++;
+    const left=d.byArea[d.areas[d.i]].some(i=>!s.seen.has(i.id));
+    if(d.k>=DIAG_N||!left){d.res[d.areas[d.i]]=Math.round(d.r);d.i++;d.k=0;d.r=d.base;}
   }
   function diagSummary(s){
     const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);
-    for(const [area,step] of Object.entries(d.res)){const a=P.AREAS.find(x=>x.key===area);if(!a)continue;
-      for(const sub of a.subtopics)record('diag-'+area,'diag',area+'/'+sub.key,step,'place');}
-    save();
+    const stepOf=r=>Math.max(1,Math.min(10,Math.round((r-1000)/100)));
+    for(const [f,r] of Object.entries(d.res))for(const unit of diagUnits(f))record('diag-'+f,'diag',unit,stepOf(r),'place');
+    const rs=Object.values(d.res);
+    if(rs.length){const [lo,hi]=H.dailyBounds(d.lv),mean=rs.reduce((x,y)=>x+y,0)/rs.length;
+      const at=Math.floor(Date.now()/1000),r=Math.round(Math.max(lo,Math.min(hi,mean))*10)/10;
+      saved.dailyR[d.lv]={r,n:saved.dailyR[d.lv]?.n|0,dir:0,at};
+      /* the account learns it as a 'place' answer in the placement context (practice-progress.js) */
+      saved.queue.push({item_id:'diag-daily',mode:'diag',unit:'mechanics/kinematics',step:Math.round((r-1000))/100,result:'place',at,ctx:'placement',level:d.lv});}
+    save();scheduleSync();
+    const fname=f=>f==='fluids'?(state.lang==='ko'?'유체':'Fluids'):rAreaName(f);
     $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('diagTitle')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('diagDone')}</p>
-      <table class="diagres">${Object.entries(d.res).map(([a,st])=>`<tr><td>${esc(rAreaName(a))}</td><td>${tr('step')} ${st}</td><td><span class="lv lv${levelOf(st)}">${tr(LEVELS[levelOf(st)])}</span></td></tr>`).join('')}</table>
+      <table class="diagres">${Object.entries(d.res).map(([f,r])=>`<tr><td>${esc(fname(f))}</td><td>${H.shownRating(r)}</td><td><span class="lv lv${levelOf(stepOf(r))}">${tr(LEVELS[levelOf(stepOf(r))])}</span></td></tr>`).join('')}</table>
       <div class="actions"><button type="button" class="primary" id="units">${tr('startToday')}</button></div></div>`;
     $('units').onclick=todayHome;reportHeight();
   }
@@ -1749,6 +1772,9 @@
     const finish=()=>{
       const {stage,...rest}=a,profile={...rest,at:Math.floor(Date.now()/1000)},step=P.startStep(profile);
       saved.profile=profile;saved.studyLevel=stage||H.defaultLevel(profile);dailyEnsure(saved.studyLevel);
+      /* the daily problems follow the goal just chosen: their levels become that one level (the rest of the settings stay) */
+      {const cur=H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({}),v={...cur,levels:[saved.studyLevel],at:Math.floor(Date.now()/1000)};saved.dailyPrefs=v;state.learnerPrefs=null;
+        if(token())api('/api/me/learner/daily','POST',{prefs:v}).then(r=>{if(r?.daily_prefs){state.learnerPrefs=r.daily_prefs;saved.dailyPrefs=r.daily_prefs;save();}}).catch(()=>{});}
       /* every unit with no answers yet starts at that step (the answers that follow move each one on its own) */
       for(const area of P.AREAS)for(const sub of area.subtopics){const unit=area.key+'/'+sub.key,k=saved.skills[unit];
         if(!k||!k.n)record('start-'+area.key,'diag',unit,step,'place');}
@@ -1756,7 +1782,7 @@
       const exams=[tr('lvTitle')+' '+saved.studyLevel.slice(1)+' · '+levelName(saved.studyLevel)];
       $('app').innerHTML=`<div class="session summary onboard"><p class="eyebrow">${tr('obDone')}</p><p class="big">${tr('step')} ${step}</p>
         <p>${tr(LEVELS[levelOf(step)])} · ${esc(exams.join(' · '))}</p><p class="src">${tr('obNext')}</p>
-        <div class="actions"><button type="button" class="primary" id="obToday">${tr('startToday')}</button><button type="button" id="obDiag">${tr('diagStart')}</button></div></div>`;
+        <p class="src">${tr('diagBody')}</p><div class="actions"><button type="button" class="primary" id="obDiag">${tr('diagStart')}</button><button type="button" id="obToday">${tr('diagSkip')}</button></div></div>`;
       $('obToday').onclick=document.documentElement.classList.contains('play')?playHome:todayHome;$('obDiag').onclick=diagStart;reportHeight();
     };
     loadTracks().catch(()=>{}).finally(q);
@@ -1818,7 +1844,7 @@
   }
   /* ── pace: a suggested time from the problem's step and a running clock that turns amber past it; it never stops
      the learner from answering. The time taken goes into the session summary. ── */
-  const setTotal=s=>s.diag?s.diag.areas.length*2:s.total||SESSION;
+  const setTotal=s=>s.diag?s.diag.areas.length*DIAG_N:s.total||SESSION;
   let paceTick=0;
   /* the suggested time; in today's problems the settings' time per problem when one is set */
   const limitOf=()=>{const s=state.session;if(!isDaily(s))return 0;const t=prefsNow().time;return t>0?t*60:0;};

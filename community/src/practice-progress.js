@@ -95,7 +95,7 @@ export const MODES = ['exam', 'bank', 'contest', 'track', 'diag'];
    'hint': a hint was shown (recorded the moment it is shown, so the league knows of it whatever the answer says later);
    'giveup': "I can't solve this" on a daily problem — a miss that also lowers the daily difficulty */
 export const RESULTS = ['right', 'wrong', 'solved', 'missed', 'skip', 'place', 'hint', 'giveup'];
-export const CONTEXTS = ['daily'];
+export const CONTEXTS = ['daily', 'placement'];
 export const STUDY_LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5'];
 export const MAX_HINTS = 5;
 export const UNIT_RE = /^(?:[a-z]+\/[a-z_]+|[a-z]+\/\*|contest\/[a-z]+)$/;
@@ -433,6 +433,14 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
           continue;
         }
         if (a.result === 'skip' || selfMarked(a)) continue;
+        /* the placement test's verdict for a study level's daily difficulty: the rating found (as a step), within the
+           level's bounds; the answers already counted stay counted */
+        if (a.result === 'place' && a.ctx === 'placement') {
+          const [lo, hi] = dailyBounds(a.level), was = daily[a.level];
+          daily[a.level] = { rating: Math.round(Math.max(lo, Math.min(hi, stepRating(a.step))) * 10) / 10, n: was?.n | 0, dir: 0, updated_at: a.at };
+          dailyMoved.add(a.level);
+          continue;
+        }
         if (a.result === 'place') {
           const had = current.get(a.unit);
           if (!had || !had.n) current.set(a.unit, { unit: a.unit, rating: stepRating(a.step), n: 0, right_n: 0, last_at: a.at, placed: true });
