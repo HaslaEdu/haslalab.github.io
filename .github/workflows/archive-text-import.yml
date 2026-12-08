@@ -42,9 +42,13 @@ jobs:
           ls -l "$OUT"
       - name: Check D1 access (read only)
         run: |
+          echo "dedicated D1 token secret set: $HAS_D1_SECRET"
+          # the token's id and status (not its value), to find it in the dashboard's token list
+          curl -s "https://api.cloudflare.com/client/v4/accounts/3bcdf2f586d9d8486b3e473f27515f26/tokens/verify" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | jq -c '{id: .result.id, status: .result.status, success, errors}' || true
           npx --yes "$WRANGLER" whoami || true
           npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --config problem-bank/wrangler.toml --command "SELECT COUNT(*) AS n FROM sqlite_master" || echo "D1 query failed"
         env:
+          HAS_D1_SECRET: ${{ secrets.CLOUDFLARE_D1_TOKEN != '' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       - name: Upload figures to R2
         if: ${{ !inputs.dry_run }}
