@@ -91,14 +91,14 @@ test('daily difficulty: the page\'s numbers are the server\'s',async()=>{
 
 test('daily difficulty: new learners start at medium; right goes up, "I can\'t solve this" goes down; shown gently',()=>{
   assert.equal(T.dailyStart('L1'),1450);assert.equal(T.dailyStart('L4'),1850);
-  const label=T.dailyLabel(null,'L1','ko');assert.equal(label.word,'보통');assert.equal(label.text,'보통','no arrow before any answer');
+  const label=T.dailyLabel(null,'L1','ko');assert.equal(label.word,'보통');assert.equal(label.text,'보통 1194','no arrow before any answer; the rating on the problem-list scale');assert.equal(label.rating,1194);
   assert.equal(T.dailyLabel(null,'L3','en').word,'medium');
   let d=T.dailyApply(null,'L1',4.5,'right',0,100);assert.equal(d.r,1474);assert.equal(d.n,1);assert.equal(d.dir,1);
-  assert.equal(T.dailyLabel(d,'L1','ko').text,'보통 ↑');
+  assert.equal(T.dailyLabel(d,'L1','ko').text,'보통 1269 ↑');
   d=T.dailyApply(d,'L1',4.5,'giveup',0,200);assert.ok(d.r<1474);assert.equal(d.dir,-1);assert.match(T.dailyLabel(d,'L1','ko').text,/↓$/);
   assert.equal(T.dailyApply(d,'L1',4.5,'skip',0,300),d,'a skip changes nothing');
   assert.equal(T.dailyLabel({r:1100},'L1','ko').word,'쉬움');assert.equal(T.dailyLabel({r:1800},'L1','ko').word,'어려움');
-  assert.doesNotMatch(T.dailyLabel(d,'L1','ko').text,/\d/,'no number is shown');
+  assert.match(T.dailyLabel(d,'L1','ko').text,/^보통 \d{3,4} ↓$/,'word, list-scale rating, arrow');
   /* the next problem is picked near the rating */
   const pool=[2,3,4,5,6,7].map(s=>({id:'p'+s,u:'mechanics/energy',s}));
   assert.equal(T.dailyPick(pool,1450,{rand:()=>0.5}).s,4,'1450 is between steps 4 and 5');
