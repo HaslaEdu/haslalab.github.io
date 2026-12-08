@@ -40,6 +40,12 @@ jobs:
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           echo "WRANGLER=wrangler@$(node -p "require('./community/package-lock.json').packages['node_modules/wrangler'].version")" >> "$GITHUB_ENV"
           ls -l "$OUT"
+      - name: Check D1 access (read only)
+        run: |
+          npx --yes "$WRANGLER" whoami || true
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --config problem-bank/wrangler.toml --command "SELECT COUNT(*) AS n FROM sqlite_master" || echo "D1 query failed"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       - name: Upload figures to R2
         if: ${{ !inputs.dry_run }}
         # eight uploads at a time (one wrangler call per figure), each tried up to three times; each line of the script is one upload
