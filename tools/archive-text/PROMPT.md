@@ -76,7 +76,10 @@ order. A record:
 ### Text and LaTeX
 
 - Transcribe the original faithfully: its words, its order, its numbering. Fix only extraction damage (broken lines,
-  hyphenation, lost symbols). Keep printed errors and add a note.
+  hyphenation, lost symbols). Keep printed errors (typos, a wrong constant, a repeated problem number) in the original
+  text and add a note; the translations say what is clearly meant. If a problem number is printed twice, use the
+  position in the paper as `n` and note it. Labels keep the paper's letters, also non-Latin ones (`"2đ"`).
+- Italic or boxed notes ("Cho biết", "Given") become plain paragraphs; `**bold**` only for printed headings.
 - **Every** formula, symbol, variable and number-with-unit goes in LaTeX math: `$R$`, `$\Omega$`, `$v_0$`,
   `$T_1 = 4500\ \mathrm{K}$`, `$2r = 100\ \mathrm{mm}$`, `$\rho = 1.3\ \mathrm{kg/m^3}$`, `$6.02\times 10^{23}$`.
   Display equations go in `$$…$$` on their own line. Units upright with `\mathrm{}`; vectors as the paper prints them
