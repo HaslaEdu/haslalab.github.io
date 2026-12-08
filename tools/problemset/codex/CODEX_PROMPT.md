@@ -14,7 +14,8 @@ The owner tells you a batch, for example `batch-04`.
    - `paper_ko`: the Korean translation, if any
    - `solution`: the official solution, if any
    - `whole`: true when the PDF holds the whole exam; rate only the problem named by `code` and `title`
-   - `current`: the first pass, made by a model from the title and first pages; it is often wrong, so do not anchor on it
+   - `current`: an earlier rating, or null for a newly indexed question; judge independently
+   - `booklet`, `problem_number`, `paper_pages`, `solution_page`, `divisions`: when present, use these fields to locate the printed question within the paper
 2. For every problem, open the paper (and the solution when there is one) and read the whole problem. The PDFs are
    public at `haslalab-pdf.haslalab.workers.dev`. If you cannot open a PDF, judge from the title and what you know of
    the problem, and set `"read":"title"`.

@@ -18,9 +18,11 @@ const rows=[],links={};
    level of today's problems): the same rule as index.html's thyUrl, without its cache versions */
 const PDF_BASE='https://haslalab-pdf.haslalab.workers.dev/pdf/';
 const url=f=>{f=typeof f==='string'?f:f&&(f.en||Object.values(f)[0]);if(!f)return '';return /^https?:/.test(f)?f:/^pdfx\//.test(f)?PDF_BASE+f.replace(/^pdfx\/(?:([a-z]+)\/)?/,(m,d)=>'l/'+(d?d+'/':'')):PDF_BASE+f;};
+const atPage=(link,page)=>link&&page?`${link.split('#')[0]}#page=${page}`:link;
 for(const p of list(window.THEORY)){
   const r=ratings[p.id];if(!r)continue;
-  const F=p.f||{},paper=url(F.papers?.en||F.paper||p.paper),sol=url(F.sol),kp=url(F.ko?.paper),ks=url(F.ko?.sol);
+  const F=p.f||{},paper=atPage(url(F.papers?.en||F.paper||p.paper),p.question?.pages?.[0]),
+    sol=atPage(url(F.sol),p.question?.solutionPage),kp=url(F.ko?.paper),ks=url(F.ko?.sol);
   if(paper||kp)links[p.id]=[paper,sol,p.whole?1:0,kp,ks].map(x=>x===''?0:typeof x==='string'&&x.startsWith(PDF_BASE)?x.slice(PDF_BASE.length):x);   /* paths are under PDF_BASE unless they start with https */
   rows.push([p.id,p.c,+p.y||p.y,p.code,p.title.replace(/\s+/g,' ').trim(),paperArea(r.field,r.tags),r.tags,r.rating,p.f.paper||p.f.papers?1:0]);
 }
