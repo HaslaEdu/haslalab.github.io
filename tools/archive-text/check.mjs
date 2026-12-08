@@ -63,7 +63,7 @@ export function checkRecord(rec, want, {root = HERE, katexCheck = true} = {}) {
   if (!rec || typeof rec !== 'object') return {errors: ['not an object'], warnings, problems: 0};
   if (rec.format !== FORMAT) E(`format must be "${FORMAT}"`);
   for (const k of ['id', 'contest', 'code', 'paper']) if (typeof rec[k] !== 'string' || !rec[k]) E(`missing ${k}`);
-  if (!Number.isInteger(rec.year)) E('missing year');
+  if (!Number.isInteger(rec.year) && !/^\d{4}-\d+$/.test(String(rec.year))) E('missing year'); // an integer, or a session such as "2025-1" (KPhE)
   if (want) {
     for (const k of ['contest', 'year', 'code', 'paper']) if (want[k] !== undefined && rec[k] !== want[k]) E(`${k} ${JSON.stringify(rec[k])} differs from the batch (${JSON.stringify(want[k])})`);
     if (want.expected_problems && Array.isArray(rec.problems) && rec.problems.length !== want.expected_problems)
