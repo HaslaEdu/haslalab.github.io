@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { root, LANGS } = require('./segments.cjs');
+const { root, LANGS, EN_EXAM } = require('./segments.cjs');
 const check = process.argv.includes('--check');
 const bdir = path.join(root, 'tools/i18n/problem-tr/batches'), rdir = path.join(root, 'tools/i18n/problem-tr/results'), out = path.join(root, 'practice/tr');
 const spans = t => String(t).match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) || [];
@@ -46,7 +46,7 @@ if (fs.existsSync(rdir)) for (const lang of fs.readdirSync(rdir).sort()) {
     });
   }
 }
-const need = lang => [...src.values()].filter(s => s.from !== lang).length;
+const need = lang => [...src.values()].filter(s => s.from !== lang && (lang === 'ko' || !EN_EXAM.test(s.id || ''))).length;   /* AP, JEE, F=ma, USAPhO stay English */
 for (const [lang, m] of Object.entries(tr)) console.log(`${lang}: ${m.size} / ${need(lang)} texts`);
 if (errors.length) { console.error(errors.length + ' refused line(s); nothing written:\n' + errors.slice(0, 200).join('\n')); process.exit(1); }
 if (check) process.exit(0);
