@@ -28,8 +28,8 @@
       cl_bad_name:'학급 이름을 입력하세요.',cl_class_limit:'무료로는 학급을 1개까지 만들 수 있습니다.',cl_own_class:'내가 만든 학급입니다.',cl_class_full:'학급 정원이 찼습니다.',cl_bad_post:'게시물은 1~2000자로 써 주세요.',cl_not_member:'이 학급의 학생이 아닙니다.',cl_bad_items:'문제를 고르세요.',cl_bad_due:'마감일을 확인하세요.',cl_rate_limited:'잠시 뒤에 다시 시도하세요.',
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
-      aiTranslated:'AI 번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',trAsk:'AI 번역 보기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'역학·유체·파동·전자기·열통계·광학·현대물리를 분야마다 5문제씩 풉니다. 목표 수준의 기준 레이팅에서 시작해 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 실력과 오늘의 문제 난이도가 정해집니다. 건너뛰어도 됩니다.',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'역학·유체·파동·전자기·열통계·광학·현대물리를 분야마다 5문제씩 풉니다. 목표 수준의 기준 레이팅에서 시작해 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 실력과 오늘의 문제 난이도가 정해집니다. 건너뛰어도 됩니다.',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -87,8 +87,8 @@
       cl_bad_name:'Enter a class name.',cl_class_limit:'A free account can have one class.',cl_own_class:'That is your own class.',cl_class_full:'This class is full.',cl_bad_post:'A post must be 1 to 2,000 characters.',cl_not_member:'You are not in this class.',cl_bad_items:'Pick problems.',cl_bad_due:'Check the due date.',cl_rate_limited:'Try again in a moment.',
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
-      aiTranslated:'AI translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',trAsk:'Translate with AI',diagSkip:'Skip to today’s problems',diagBody:'Five problems in each field: mechanics, fluids, waves, E&M, heat and statistics, optics and modern physics. It starts at your goal’s base rating, gets harder when you are right and easier when you are wrong, and sets your rating per field and the difficulty of your daily problems. You can skip it.',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Five problems in each field: mechanics, fluids, waves, E&M, heat and statistics, optics and modern physics. It starts at your goal’s base rating, gets harder when you are right and easier when you are wrong, and sets your rating per field and the difficulty of your daily problems. You can skip it.',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -1107,35 +1107,24 @@
     try{
       trIndex||=await fetch('practice/tr/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
       if(!trIndex[to]||!crypto?.subtle)return;
-      for(const t of texts){
-        if(!t||trCache.has(to+'\n'+t))continue;
-        const k=await trKey(t),id=to+'/'+k[0];
-        if(!trShards.has(id))trShards.set(id,fetch('practice/tr/'+to+'/'+k[0]+'.json?n='+trIndex[to]).then(r=>r.ok?r.json():{}).catch(()=>({})));
-        const v=(await trShards.get(id))[k];if(v)trCache.set(to+'\n'+t,v);
-      }
+      const todo=[...new Set(texts.filter(t=>t&&!trCache.has(to+'\n'+t)))];   /* all keys and shards at once, not one after another */
+      const keys=await Promise.all(todo.map(trKey));
+      for(const k of keys){const id=to+'/'+k[0];if(!trShards.has(id))trShards.set(id,fetch('practice/tr/'+to+'/'+k[0]+'.json?n='+trIndex[to]).then(r=>r.ok?r.json():{}).catch(()=>({})));}
+      const shards=await Promise.all(keys.map(k=>trShards.get(to+'/'+k[0])));
+      todo.forEach((t,i)=>{const v=shards[i][keys[i]];if(v)trCache.set(to+'\n'+t,v);});
     }catch(e){}
   }
-  /* the server's AI is asked only when the reader taps "AI 번역" (useApi): a call per visit costs money and is slow */
-  async function aiTranslate(texts,useApi){
+  /* no AI call per visit (it cost money and was slow): only what tools/i18n/problem-tr wrote ahead of time */
+  async function aiTranslate(texts){
     await staticTranslate(state.lang,texts);
-    if(!useApi)return texts.map(t=>trCache.get(state.lang+'\n'+t)||null);
-    const to=state.lang,keys=texts.map(t=>to+'\n'+t),need=[...new Set(texts.filter((t,i)=>t&&!trCache.has(keys[i])))];
-    for(let i=0;i<need.length;i+=12){
-      const part=need.slice(i,i+12);
-      try{const r=await fetch(API+'/api/learn/translate',{method:'POST',headers:{'content-type':'application/json',...(token()?{Authorization:'Bearer '+token()}:{})},body:JSON.stringify({to,texts:part})});
-        if(!r.ok)break;const j=await r.json();part.forEach((t,k)=>trCache.set(to+'\n'+t,j.texts?.[k]||null));}catch(e){break;}
-    }
-    return texts.map((t,i)=>trCache.get(keys[i])||null);
+    return texts.map(t=>trCache.get(state.lang+'\n'+t)||null);
   }
-  /* the translations written ahead of time at once; none for this text, a link in the note asks the AI */
+  /* only the translations written ahead of time; none for this text, the original stays and the note goes */
   async function trWithAsk(texts,note,done,alive){
-    let out=await aiTranslate(texts,false);
+    const out=await aiTranslate(texts);
     if(!alive())return;
     if(out.some(Boolean)){done(out);return;}
-    if(!note)return;
-    note.innerHTML=`<a href="#" class="trask">${tr('trAsk')}</a>`;
-    note.querySelector('a').onclick=async e=>{e.preventDefault();note.textContent=tr('translating');out=await aiTranslate(texts,true);if(!alive())return;
-      if(out.some(Boolean))done(out);else note.textContent=tr('failed');};
+    note?.remove();
   }
 
   /* ── exam tracks: AP Physics 1 · 2 · C: Mechanics and JEE Main — original problems in each exam's style, graded at
