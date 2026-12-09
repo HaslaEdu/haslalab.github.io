@@ -1,0 +1,455 @@
+{"k": "abea192d0deb13b96a1f748a4b0365c6", "t": "La Tierra es un sistema magnético muy interesante. Con frecuencia se aproxima la Tierra por un enorme dipolo magnético, por lo que su campo magnético no es uniforme. Debido a esta falta de uniformidad, hay algunas zonas de la magnetosfera en las que quedan atrapadas partículas cargadas. Estas zonas se conocen como cinturones de Van Allen, y las partículas en su interior tienen tres movimientos principales: giro alrededor de cada línea de campo magnético (movimiento de giro), movimiento a lo largo de la línea de campo (movimiento de rebote) y rotación de las líneas alrededor del eje magnético de la Tierra (que se ignora en esta pregunta)."}
+{"k": "fe920f335fa6855c3e48b375bd750919", "t": "(Descripción de la figura: de izquierda a derecha, movimiento de giro, movimiento de rebote y movimiento de deriva)"}
+{"k": "363872831aa499ff0fcc7e8da3b4f0dc", "t": "Debido a los dos primeros movimientos, las partículas recorren una trayectoria helicoidal alrededor de las líneas de campo. Un parámetro clave para definir este movimiento es el ángulo de paso $\\alpha$, dado por la razón entre las componentes de la velocidad perpendicular y paralela a la línea de campo:"}
+{"k": "2a42a7b39847b1c30155253994a6122c", "t": "$$\\tan\\alpha=\\frac{v_\\perp}{v_\\parallel}\\qquad(1)$$"}
+{"k": "562c3cfa4dbe3767ba084e5041c5888c", "t": "1 Trayectoria alrededor de las líneas de campo"}
+{"k": "851e2e24fe24a36fd98534f9259cbd71", "t": "El módulo del momento dipolar magnético de la Tierra es $M_E=8.05\\times10^{22}\\,\\mathrm{A\\,m^2}$. El campo magnético terrestre puede expresarse en coordenadas esféricas en función de la latitud $\\lambda$ y de la distancia $r$ al centro del planeta:"}
+{"k": "fec885a9497174efab502d61054317fa", "t": "$$\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{M_E}{r^3}\\left(-2\\sin\\lambda\\,\\vec u_r+\\cos\\lambda\\,\\vec u_\\lambda\\right)\\qquad(2)$$"}
+{"k": "b8b0d555c7e857a351180c065402e7cc", "t": "donde $u_r$ y $u_\\lambda$ son vectores unitarios en las direcciones radial y polar, respectivamente, con simetría azimutal. Sin embargo, para nuestros fines será útil expresar el módulo del campo a lo largo de una de las líneas de campo. Estas líneas siguen la ecuación $r=r_{Eq}\\cos^2\\lambda$, donde $r_{Eq}$ es la distancia de la línea al centro de la Tierra en el ecuador. Además, la distancia $r_{Eq}$ también puede expresarse en función del parámetro $L=\\frac{r_{Eq}}{R_E}$. Con esta notación, podemos identificar una línea de campo con el parámetro $L$."}
+{"k": "42b56f9b7943a87a8431e95b36ebf8db", "t": "(a) Determine el módulo del campo magnético $B$ a lo largo de una línea de campo en función de las variables $\\lambda$ y $L$. El campo magnético en la superficie de la Tierra en el ecuador es $B_E$. (1.5 puntos)"}
+{"k": "063337f7f6e938e42892c5f95d38fe24", "t": "(b) Calcule la girofrecuencia $\\omega_g$ y el girorradio $r_g$ de la trayectoria de los protones alrededor de una línea de campo en función de $\\alpha$, $\\lambda$, $L$ y de su energía cinética $W$. (2.0 puntos)"}
+{"k": "a194cb94fdf6309f31b580d2c5d691f7", "t": "2 Puntos espejo"}
+{"k": "36d4dbb65bfd2f8752e632530bd13917", "t": "Cuando un protón gira alrededor de una línea de campo, genera un momento magnético que permanece constante a lo largo de su trayectoria. Cuando el protón alcanza cierta latitud $\\lambda_m$, la velocidad paralela se anula y la partícula inicia su trayectoria de vuelta. Esta latitud se conoce como punto espejo."}
+{"k": "996010bf33b10396a052272dc5bed154", "t": "(a) Determine el momento magnético $\\mu$ creado por un protón al girar alrededor de una línea de campo magnético en función de $L$, $W$ y del ángulo de paso de la partícula en el ecuador, $\\alpha_{Eq}$. (0.8 puntos)"}
+{"k": "83cf7afa9d363bb682882e9a70937cd8", "t": "(b) Determine la relación entre la latitud del punto espejo $\\lambda_m$ y $\\alpha_{Eq}$. Calcule su valor numérico cuando $\\alpha_{Eq}=30^\\circ$. (2.0 puntos)"}
+{"k": "134e3f723687a36630ae72359821c0e0", "t": "3 Colisión de partículas"}
+{"k": "9cbea3b83a00506d9708da04313121f7", "t": "Si el punto espejo no está lejos de la superficie de la Tierra, el protón choca con las partículas de la atmósfera. Esta distancia es pequeña frente al radio de la Tierra ($R_E=6400\\,\\mathrm{km}$), por lo que supondremos que las partículas chocan cuando el punto espejo está en la superficie de la Tierra."}
+{"k": "4266ad716dc339a9a5befba49236639c", "t": "(a) Determine el ángulo de paso ecuatorial mínimo $\\alpha_l$, por debajo del cual un protón chocaría con la superficie de la Tierra, en función de $L$. (1.2 puntos)"}
+{"k": "2182d058cae64f2064eb8f8908fcc892", "t": "(b) Determine el tiempo que tarda un protón en completar un ciclo entero del movimiento de rebote entre los puntos espejo, con $\\alpha_{Eq}=30^\\circ$, $W=10.0\\,\\mathrm{MeV}$ y $L=5.0$. (1.2 puntos)"}
+{"k": "2cf8486add6d1b06282ff9e670c223a0", "t": "(c) Calcule la longitud de la trayectoria helicoidal del protón en un ciclo completo, teniendo en cuenta los dos movimientos considerados en este problema. (0.8 puntos)"}
+{"k": "3a1ecb2fafefc594a82b3a96ce895569", "t": "El escape atmosférico térmico es un proceso en el que pequeñas moléculas de gas alcanzan rapideces lo bastante altas como para escapar del campo gravitatorio de la Tierra y llegar al espacio exterior. Las partículas de un gas chocan entre sí debido a su energía térmica. Estos choques aceleran y frenan constantemente las partículas, variando su rapidez de forma continua. Las partículas pueden acelerarse hasta alcanzar la llamada velocidad de escape y abandonar la atmósfera. Este proceso, conocido como escape de Jeans, es crucial para la formación y el mantenimiento, o la evaporación, de la atmósfera de un planeta. Se cree que desempeñó un papel importante en la pérdida de agua de las atmósferas de Venus y Marte, debido a su menor velocidad de escape."}
+{"k": "bbf0be29752cf9be84dbf4b4e76e2196", "t": "En este problema cuantificaremos la dispersión (choques entre partículas de gas) y el ritmo de pérdida de hidrógeno de la atmósfera terrestre. La distribución de velocidades, en módulo y dirección, de las moléculas de un gas de masa $m$ a una temperatura $T$ viene dada por la distribución de Maxwell:"}
+{"k": "c653773e85a9290e12eccdbc36989ea0", "t": "$$f(v)\\,d^3v=\\left(\\frac{m}{2\\pi kT}\\right)^{3/2}\\exp\\!\\left(-\\frac{mv^2}{2kT}\\right)v^2\\sin(\\theta)\\,dv\\,d\\theta\\,d\\phi\\qquad(1)$$"}
+{"k": "b205c35e9106fd55e62ea5147aac260d", "t": "donde $d^3v$ es el diferencial de velocidad. En coordenadas esféricas se expresa como $d^3v=v^2\\sin(\\theta)\\,dv\\,d\\theta\\,d\\phi$."}
+{"k": "cbd45b2fff5e2794a6ab0096fa7a0d0b", "t": "Figura 1: Ilustración esquemática de las coordenadas esféricas"}
+{"k": "b7d42f4f8133658553b78523148baaa3", "t": "Así, a cualquier temperatura siempre puede haber algunas moléculas cuya velocidad sea mayor que la velocidad de escape. Una molécula situada en la parte baja de la atmósfera, en general, no podría escapar al espacio exterior aunque su velocidad fuera mayor que la velocidad límite, porque pronto chocaría con otras moléculas y perdería gran parte de su energía. Para escapar, estas moléculas deben estar a cierta altura en la que la densidad sea tan baja que su probabilidad de choque sea despreciable. La región de la atmósfera en la que se cumple esta condición se llama exosfera, y su límite inferior, que separa la zona densa de la exosfera, se llama exobase. La temperatura en la exobase es aproximadamente $1000\\,\\mathrm{K}$."}
+{"k": "61c8ff7c938ffd27bb827177163d98b5", "t": "1 Altura de la exobase"}
+{"k": "118631f636580bd1e3fe4639ac027c1f", "t": "La exobase se define como la altura por encima de la cual una partícula que se mueve radialmente hacia fuera sufre, en promedio, menos de un choque de retrodispersión. Esto significa que el recorrido libre medio debe ser igual a la altura de escala, que se define como la altura a la que la densidad de la atmósfera, comparada con la de la superficie terrestre ($R_E=6.37\\times10^{6}\\,\\mathrm{m}$), es $\\frac{1}{e}$ veces menor. El recorrido libre medio $\\lambda$ es la distancia media que recorre una partícula en movimiento en un gas (que consideramos ideal) entre dos choques consecutivos, y puede expresarse mediante la siguiente igualdad:"}
+{"k": "52462362cd4a5fdb0442ae85f3da6c14", "t": "$$\\lambda(h)=\\frac{1}{\\sigma\\,n_V(h)},\\qquad(2)$$"}
+{"k": "97d62c5bde428cafeb4cec265a4b934f", "t": "donde $\\sigma$ es la sección eficaz efectiva para el choque átomo de hidrógeno-atmósfera, $\\sigma=2\\times10^{-19}\\,\\mathrm{m^2}$, y $n_V$ es el número de moléculas por unidad de volumen. La densidad de la atmósfera disminuye exponencialmente a partir de una altitud de $250\\,\\mathrm{km}$:"}
+{"k": "7549fbe011de9333ebee071eb79e75fd", "t": "$$P(h)=P_{Ref}\\exp\\!\\left(-\\frac{h-h_{Ref}}{H}\\right),\\qquad(3)$$"}
+{"k": "1878560043bb396107316715a88bafd1", "t": "donde sabemos que a una altitud de $250\\,\\mathrm{km}$ la presión es $21\\,\\mu\\mathrm{Pa}$. $H$ es la altura de escala, y su valor es $H=60\\,\\mathrm{km}$."}
+{"k": "598b425fd5bb33318221db7a9f7626c2", "t": "(a) A la altitud de $250\\,\\mathrm{km}$, determine el recorrido libre medio $\\lambda$ de las partículas de aire. (0.8 puntos)"}
+{"k": "23aafd092b5503d241cf0186d682d4df", "t": "(b) Determine la altura de la exobase $h_{EB}$. (1.2 puntos)"}
+{"k": "427b8835af25a2f0dc614669f2fd86af", "t": "2 Flujo de escape atmosférico"}
+{"k": "a38d8bcfa4fa9a1372078a554d0fbca5", "t": "Las partículas de la exobase con suficiente velocidad hacia fuera escaparán de la atracción gravitatoria."}
+{"k": "5aa80ce073c1acb3d20bf382ab6934f5", "t": "(a) Suponiendo una distribución de Maxwell, determine la probabilidad de que un átomo de hidrógeno tenga en la exobase una velocidad mayor que la velocidad de escape. (2.0 puntos)"}
+{"k": "222ff7ddc61add7e4bf9d748950ab5fb", "t": "(b) Sabiendo que la concentración de átomos de hidrógeno en la exobase es $n_H=10^{11}\\,\\mathrm{m^{-3}}$, determine el flujo de átomos de hidrógeno (número de partículas por unidad de área y por unidad de tiempo) $\\Phi$ que escapará de la atmósfera. Tenga cuidado con las dimensiones. (2.0 puntos)"}
+{"k": "775d9526b963040bde5aeff6f601cc86", "t": "Figura 2: Diagrama que muestra las distintas zonas de la atmósfera. En la exosfera, las partículas con velocidades suficientemente altas pueden abandonar la atmósfera."}
+{"k": "7d048b0a9a63fe201c273cc6aa892b5c", "t": "3 Evaporación de la atmósfera"}
+{"k": "90b7453a7817c94c724ce923ced31037", "t": "El escape atmosférico térmico es uno de los procesos que explican por qué algunos gases están presentes en la atmósfera y otros no. Actualmente, la presión atmosférica es aproximadamente $P_0=10^5\\,\\mathrm{Pa}$ y una fracción $\\chi_H=5.5\\times10^{-5}\\,\\%$ de las moléculas de la atmósfera son moléculas de hidrógeno. Cuando estas moléculas alcanzan cierta altura (menor que $h_{EB}$), se separan en dos átomos debido a la radiación solar. La concentración de átomos de hidrógeno en la exobase puede considerarse constante en el tiempo."}
+{"k": "4be78484f928c742ff6428eaafd06103", "t": "(a) Sabiendo que la masa molar media de la atmósfera es $M_{Atm}=29\\,\\mathrm{g/mol}$, estime el número $N_H$ de átomos de hidrógeno presentes en la atmósfera terrestre. Suponga que la gravedad cerca de la superficie terrestre es $9.5\\,\\mathrm{m/s^2}$. (1 punto)"}
+{"k": "9aa21ce8a7b1dc34a8ff408f8d5c4054", "t": "(b) Halle cuánto tiempo tardaría la mitad de los átomos de hidrógeno en escapar de la atmósfera terrestre. (1.5 puntos)"}
+{"k": "953653dd192a5e33dd7d874ddaace88c", "t": "(c) Halle también este tiempo para los átomos de helio en la Tierra, sabiendo que su concentración en la exobase es $n_{He}=2.5\\times10^{12}\\,\\mathrm{m^{-3}}$. Los átomos de helio constituyen el $5\\times10^{-4}\\,\\%$ de la atmósfera. (1.5 puntos)"}
+{"k": "91355766debc3af70ff255ae8d6442ef", "t": "El escape de Jeans no es el único proceso de escape atmosférico, y también hay otras reacciones en la superficie de la Tierra que pueden producir gases atmosféricos. Aun así, estos cálculos deberían mostrar la diferencia en órdenes de magnitud del escape de distintos gases."}
+{"k": "a57b766c70d2b4a947bc5ada7ea84ddc", "t": "La caracterización del movimiento de un objeto puntual cuando se aplican fuerzas tanto radiales como tangenciales suele ser bastante complicada y requiere herramientas matemáticas avanzadas. Sin embargo, algunos sistemas, como el movimiento de una carga puntual cerca de un dipolo eléctrico, que tiene un campo electrostático muy particular, dan resultados interesantes incluso cuando el momento angular no se conserva. Suponga que pueden despreciarse los efectos relativistas y los efectos de la radiación electromagnética, salvo que se indique lo contrario."}
+{"k": "18650647cc30bac2bac58f2bf29de0e3", "t": "1 Movimiento del dipolo"}
+{"k": "7b1f3be840346611927e26c260cdba59", "t": "Empiece con un caso en el que un pequeño objeto con carga $+Q$ está fijado a la mesa. El centro del dipolo está fijo a una distancia $L$ del objeto cargado (véase la Figura 1). El dipolo consta de dos bolitas idénticas fijadas a una varilla rígida diminuta de longitud $d\\,(d\\ll L)$, de modo que puede ignorarse el momento de inercia de la varilla. Cada una de las bolitas tiene masa $m$, y sus cargas son $+q$ y $-q$. El dipolo puede girar alrededor de su centro en un plano paralelo a la superficie de la mesa lisa."}
+{"k": "5a24a9a9e114bcf37c17a90bbf0213f5", "t": "Figura 1: Representación esquemática del sistema usado en la sección 1.1"}
+{"k": "e4946a650f9e36d71701e3d00c85b3b7", "t": "1. Calcule el periodo de las pequeñas oscilaciones $T$ del dipolo alrededor de su eje de equilibrio estable en el campo electrostático del objeto cargado."}
+{"k": "3dfc5d14b66ca80ded713a249acf1262", "t": "Ahora el dipolo se mueve libremente alrededor del objeto cargado, que sigue fijado a la mesa. El dipolo se lanza con una velocidad inicial $u$, como se muestra en la Figura 2. Los parámetros del sistema se eligen de modo que el periodo de oscilación del dipolo en el campo electrostático del objeto fijo sea lo bastante grande como para suponer que el dipolo está siempre orientado a lo largo de la línea entre el dipolo y el objeto cargado."}
+{"k": "41f20ea36b7e70e93db480537756036f", "t": "2. Determine la magnitud de las componentes tangencial $v_{t1}$ y normal $v_{n1}$ de la velocidad del dipolo en función de $Q,\\,q,\\,m,\\,d,\\,u,\\,L,\\,r$. ($r$ es la distancia del centro del dipolo al objeto cargado.)"}
+{"k": "415d9bdd53ec0041af30e978114e82a3", "t": "Para que el dipolo se acerque al objeto cargado, su velocidad inicial debe ser menor que cierto valor crítico: $u<v_{cr}$."}
+{"k": "3946af3dcd006fd3075bb554e4c6ebd6", "t": "3. Halle esta velocidad inicial crítica $v_{cr}$."}
+{"k": "eebe099ce091ce1de510759e5bc655b8", "t": "4. Dibuje la trayectoria del centro de masa del dipolo para el caso en que el dipolo se lanza con la velocidad inicial crítica $v_{cr}$, considerando un tiempo muy largo (se producen efectos de radiación)."}
+{"k": "084492ba763bc224d9a55eef0bc0b980", "t": "Figura 2: Vista superior del caso en que el dipolo se mueve alrededor del cuerpo cargado fijado. (No está a escala)"}
+{"k": "8f9d58066f82483181625148b966b326", "t": "Suponga que se cumple la condición $u<v_{cr}$ y que los efectos de radiación son muy pequeños."}
+{"k": "f45ace17abd74756afdb2457214fda7c", "t": "5. ¿Qué tiempo $t_1$ se necesita para que la distancia entre el dipolo y el cuerpo cargado se reduzca a la mitad de la distancia original?"}
+{"k": "d151ee194305db6613ed4998b4cb8250", "t": "2 Movimiento alrededor del dipolo fijo"}
+{"k": "872af3687c38021281807eac3411ed93", "t": "En esta parte analizamos una situación en la que el momento angular no se conserva. El sistema es el mismo que en la parte anterior, con la única diferencia de que el dipolo está fijo y el pequeño objeto cargado, de masa $2m$, se mueve alrededor del dipolo. El campo electrostático del dipolo es más fácil de describir en coordenadas polares, definidas por la distancia $r$ al centro del dipolo y el ángulo $\\theta$ medido en sentido antihorario, como se muestra en la Figura 3."}
+{"k": "0dca8a2fb067845b71a66127c2483c24", "t": "Figura 3: El sistema analizado en la Parte 2. (Las direcciones de los vectores $E_n$ y $E_t$ podrían estar mal)"}
+{"k": "0388a05959b5778e4a7eb0066ded56d6", "t": "1. A una distancia $r\\gg d$ del dipolo, determine el potencial electrostático $\\phi$ en función de $\\theta$."}
+{"k": "a5484e82f5c1bef4efb399eb39d2f44e", "t": "2. Halle las componentes del campo eléctrico $E_n$ y $E_\\tau$ en función de $r,\\,\\theta,\\,q,\\,d$."}
+{"k": "d1e8a379bdc14dee2f6991a6dc79b0a5", "t": "3. ¿Qué momento de fuerza, respecto del centro del dipolo, se aplica al objeto en movimiento cuando el objeto está a la distancia $r$ y en el ángulo $\\theta$ respecto del dipolo?"}
+{"k": "04fbdd7034f31c6b756929e7e9492290", "t": "4. Determine la componente tangencial de la velocidad $v_{\\tau2}$ del objeto cargado en función de las coordenadas $r$ y $\\theta$. Sugerencia: $\\frac{d\\theta}{dt}=\\omega$ es la velocidad angular."}
+{"k": "332783fbcdb166af1f5d627163d40af3", "t": "5. Calcule la componente normal de la velocidad $v_{n2}$ del objeto en movimiento."}
+{"k": "5ee6ba9982442d5888b6596112a78c0a", "t": "Ahora es el momento de comparar los resultados con la primera parte."}
+{"k": "e95eb7cf9e038fb587aa91d803dd7396", "t": "6. Halle el tiempo necesario para que la distancia entre el dipolo y el cuerpo cargado se reduzca a $L/2$; llámelo $t_2$."}
+{"k": "3652b7a955526e5204aa42e238861705", "t": "3 Movimiento circular"}
+{"k": "bad3a957d0e55279bd0f97f33f6e14c0", "t": "En esta parte se analiza la peculiaridad del movimiento circular alrededor del dipolo. Inicialmente, el sistema es el mismo que en la Parte 2, salvo que el objeto cargado está unido al centro del dipolo mediante una varilla aislante, ligera y rígida, de longitud $L$. Esta varilla gira fácilmente alrededor del eje perpendicular a la superficie de la mesa. Así, el objeto cargado se mueve alrededor del dipolo en una trayectoria circular de radio $L$."}
+{"k": "e6ae33e511057a3ef731d9982810e06f", "t": "1. ¿Cuáles son las velocidades máxima y mínima del objeto cargado, $v_{\\max}$ y $v_{\\min}$, durante el movimiento circular alrededor del dipolo?"}
+{"k": "33718314609dd6145702eb0077045846", "t": "2. Deduzca una expresión para la fuerza $N$ que ejerce el objeto en movimiento sobre la varilla en función de $m,\\,L,\\,Q,\\,q,\\,d,\\,u$."}
+{"k": "c7978928f893777847aebd909c099c9d", "t": "3. ¿Con qué velocidad inicial $u_c$ debe lanzarse el objeto cargado para que se mueva alrededor del dipolo en una trayectoria circular incluso sin la varilla rígida?"}
+{"k": "85e7acd05fccf5da0f1a6be41866ff34", "t": "4. Dibuje la órbita del objeto cargado en la situación descrita en 3 al cabo de mucho tiempo (los efectos de radiación influyen en el movimiento)."}
+{"k": "8bf8ddfa6df6d9d02511e04d2c38fa39", "t": "Matemáticas útiles: $\\displaystyle\\int\\frac{x\\,dx}{\\sqrt{A-x^2}}=-\\sqrt{A-x^2}+C$, donde $A$ y $C$ son constantes."}
+{"k": "88e390dacb398b0db6e06eb17217a381", "t": "Las aristas de un dodecaedro están hechas de alambre de resistencia eléctrica despreciable; cada alambre incluye un condensador de capacidad $C$; véase la figura. Marquemos un vértice $A$ y sus tres vecinos $B$, $D$ y $E$. Se retiran los tramos de alambre $AB$ y $AD$. ¿Cuál es la capacidad entre los vértices $B$ y $E$?"}
+{"k": "984e73f5660add87144341680d9065e0", "t": "Un anillo homogéneo está en posición horizontal sobre dos rieles paralelos idénticos. El primer riel se mueve paralelamente a sí mismo con rapidez constante $v$; el segundo riel está en reposo. La distancia angular entre los puntos de contacto anillo-riel, vista desde el centro del anillo, es $2\\alpha$ para el primer riel y $2\\beta$ para el segundo; véase la figura. Suponiendo que $\\alpha\\ll1$ y $\\beta=\\pi/3$, halle la rapidez del centro del anillo."}
+{"k": "ee9d355b60e4a060cd918c1fe450a4ed", "t": "(propuesto por Mihkel Kree)"}
+{"k": "2d6eb1fa299ac92a67cecfecec5f15aa", "t": "Introducción. Quienes viven en climas fríos sin duda habrán notado que, al llenar un vaso con agua fría del grifo, se obtiene un vaso de agua turbia (o más bien lechosa). La razón es que la despresurización y el calentamiento del agua hacen que el gas inicialmente disuelto salga de la disolución y forme burbujas diminutas. En este problema calculará el tamaño de una de esas burbujas de gas en el agua."}
+{"k": "bc13685b1aef11bb76ca900c4cc708bf", "t": "Un fotógrafo preparó un montaje formado por un tanque de agua rectangular con paredes de vidrio, un haz láser que entra en el tanque perpendicularmente a una de sus caras y una cámara que mira directamente hacia una cara contigua del tanque. Una burbuja de gas entró en el haz láser y el fotógrafo consiguió tomar cinco fotos de la burbuja mientras desenfocaba continuamente la cámara. El objetivo tenía enfoque interno, de modo que desenfocar significaba cambiar la distancia focal manteniendo fija la posición de la lente; véase la figura. La línea de visión de la cámara a la burbuja era perpendicular al haz láser, y la burbuja estaba completamente dentro del haz."}
+{"k": "ae2d9b04f7f8ee568a6ad28bd4171dcd", "t": "(Descripción de la figura: de arriba abajo, el sensor de la cámara, la lente de la cámara (diámetro $D$) y el tanque de agua. En el tanque está la burbuja dentro del haz láser; la distancia del centro de la lente a la imagen óptica de la burbuja debida a la refracción en el agua es $L$. Se marcan los rayos de la burbuja (1.ª foto), los rayos de la burbuja (5.ª foto) y los rayos de la burbuja (todas las fotos).)"}
+{"k": "90587154a47a417de85f21082ca47562", "t": "En la figura de abajo, las fotos tomadas están colocadas una al lado de otra e indicadas con los números 1-5."}
+{"k": "b9d811b004581101b566732da5eb8b3a", "t": "Tarea: calcule el diámetro de la burbuja de gas."}
+{"k": "2ece64d850986e24249945fd3340d137", "t": "Parámetros: índice de refracción del agua respecto del gas: $n=1.3$; longitud de onda del láser: $\\lambda=488\\,\\mathrm{nm}$; la lente de la cámara puede considerarse una única lente convexa de distancia focal $f=10\\,\\mathrm{cm}$ y diámetro $D=3.6\\,\\mathrm{cm}$ (la variación de la distancia focal debida al desenfoque fue menor del $10\\,\\%$); distancia de la burbuja a la lente: $L=30\\,\\mathrm{cm}$ (más precisamente, es la distancia de la lente a la imagen de la burbuja vista desde el centro de la lente; véase la figura anterior)."}
+{"k": "b7e7711b64feb8aac220a39c51fe6649", "t": "(idea propuesta por Mihkel Heidelberg)"}
+{"k": "ab3a8469dccfec483d598d97b4f53ed5", "t": "Introducción. En comparación con las bombillas ordinarias, los diodos emisores de luz (LED) tienen una eficiencia luminosa muy alta. La razón es que la distribución espectral de energía de las lámparas ordinarias es cercana a la radiación de cuerpo negro, en cuyo caso puede decirse que los fotones están en equilibrio térmico con el cuerpo negro. Entonces, la energía total radiada por un cuerpo negro por unidad de área, de tiempo y de intervalo de frecuencia viene dada por la ley de Planck"}
+{"k": "592d9c6ea9419c48b1b6635723a0318d", "t": "$$I=\\frac{2\\pi h}{c^2}\\,\\frac{\\nu^3}{e^{h\\nu/kT}-1}$$"}
+{"k": "9b91aeb08336f55fef41e05862430a40", "t": "donde $\\nu$ es la frecuencia, $h=6.626\\times10^{-34}\\,\\mathrm{J\\cdot s}$ es la constante de Planck, $c=2.997\\times10^{8}\\,\\mathrm{m/s}$ es la velocidad de la luz, $k=1.38\\times10^{-23}\\,\\mathrm{J\\cdot K^{-1}}$ es la constante de Boltzmann y $T$ es la temperatura; observe que"}
+{"k": "aef930d2dee1ba23a1948b70b2fd7869", "t": "$$\\int_0^\\infty I\\,d\\nu=\\sigma T^4,$$"}
+{"k": "a1063e9743e292419b9cbab4b842dcef", "t": "donde $\\sigma=5.678\\times10^{-8}\\,\\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$ es la constante de Stefan-Boltzmann. Con la radiación de cuerpo negro se desperdicia mucha energía radiando luz no visible. En cambio, los LED pueden construirse de modo que radien casi exclusivamente luz visible."}
+{"k": "f2dfa906e5707a04bd3997d1521d2eb8", "t": "En experimentos recientes (P. Santhanam et al., Thermoelectrically Pumped Light-Emitting Diodes Operating above Unity Efficiency, Phys. Rev. Lett. 108, 097403 (2012)) se ha informado de la construcción de LED con una eficiencia superior al $100\\,\\%$. Aquí la eficiencia se define como el cociente entre la energía luminosa radiada y la energía eléctrica consumida."}
+{"k": "5bbad87392a086c2e18cedcd2f0704a8", "t": "Problema. Basándose en aproximaciones razonables, halle cuál es la máxima eficiencia teóricamente posible de un LED, suponiendo que:"}
+{"k": "f444908450d6fd3afb418da35355027f", "t": "(a) el LED tiene un disipador de calor que se mantiene a la temperatura ambiente $T_0=293\\,\\mathrm{K}$ (mediante un intercambio de calor suficientemente rápido con el medio circundante);"}
+{"k": "da21f7416918f87f913bff3657624244", "t": "(b) el LED emite luz de longitudes de onda menores que $\\lambda_0=700\\,\\mathrm{nm}$;"}
+{"k": "065d81683889d6beed66a300907d4c11", "t": "(b) el área de la superficie de la parte emisora de luz del LED es $S=1\\,\\mathrm{mm^2}$;"}
+{"k": "70c571d0dae431afd99861a3b6353495", "t": "(c) la potencia de emisión luminosa del LED es $P=1\\,\\mu\\mathrm{W}$."}
+{"k": "9a6a559ed462163da61e1ec70e474ea0", "t": "Un carrito parte del reposo y aumenta su rapidez con aceleración constante a lo largo de una vía recta. En comparación con la distancia que recorre en los primeros 2.0 s, ¿cuánto recorre en los primeros 4.0 s?"}
+{"k": "5ab39e36ea0f58faa5b5ffeba4dbee03", "t": "Ocho veces más"}
+{"k": "dd937f8834390ea2db1d121437ac6fc7", "t": "Cuatro veces más"}
+{"k": "eaf2ba80e5a44165ba9bfaa2917a3acb", "t": "Tres veces más"}
+{"k": "98721eb76d9b52026ed56983bdc336c6", "t": "El doble"}
+{"k": "ba02829e2f40167fd07ed1f68229426a", "t": "Para una aceleración constante partiendo del reposo, ¿qué ecuación cinemática relaciona la distancia y el tiempo?"}
+{"k": "06d15b0b7ebbc230065a4611d769e4cf", "t": "La distancia depende del cuadrado del tiempo transcurrido."}
+{"k": "e0f4c9d475cc7f89f8e6cc499cbae261", "t": "Use $\\Delta x=\\tfrac12 a t^2$ y compare $t=4$ con $t=2$."}
+{"k": "79fbec9ddc337e7167d137c6e6d0608e", "t": "Partiendo del reposo, $\\Delta x=\\tfrac12 a t^2$, así que $\\Delta x\\propto t^2$. Duplicar el tiempo de 2.0 s a 4.0 s multiplica la distancia por $2^2=4$. El carrito recorre cuatro veces más."}
+{"k": "93b34673f40e1ce448e5988fabd19e16", "t": "Un automóvil que se mueve a 25 m/s frena con una desaceleración constante de 5.0 m/s$^2$ hasta detenerse. ¿Qué distancia recorre mientras frena? Responda en metros."}
+{"k": "a450abf380e013b72e52790d153c4941", "t": "¿Qué ecuación cinemática relaciona velocidades, aceleración y desplazamiento sin el tiempo?"}
+{"k": "adedf0abbfa87850127cc53656bb5a92", "t": "La rapidez final es cero y la aceleración es opuesta al movimiento."}
+{"k": "76f1eba3fe2db03d95fe9846ed7de29b", "t": "Use $v^2=v_0^2+2a\\Delta x$ con $v=0$."}
+{"k": "16f3bddfb036d97574a3f2db11464da0", "t": "Con $v=0$: $0=v_0^2+2a\\Delta x$, así que $\\Delta x=v_0^2/(2|a|)=25^2/(2\\cdot 5.0)=62.5$ m. La distancia es 62.5 m."}
+{"k": "f2ffaf140d20bf1a21cc80dceefba960", "t": "Se lanza una pelota verticalmente hacia arriba y está momentáneamente en su punto más alto. La resistencia del aire es despreciable. ¿Qué afirmación describe la pelota en ese instante?"}
+{"k": "ce3d4ed769684bb42602b769141b53bc", "t": "Su velocidad es cero y su aceleración es 9.8 m/s$^2$ dirigida hacia abajo."}
+{"k": "4a585fe725036962c95c6118d75caae6", "t": "Su velocidad es cero y su aceleración es 9.8 m/s$^2$ dirigida hacia arriba."}
+{"k": "69aba22d510cd4dbffd1dda8d59be424", "t": "Su velocidad y su aceleración son ambas cero."}
+{"k": "52bf4e02131fa6d61b0e564ecdfdc9de", "t": "Su velocidad es 9.8 m/s hacia abajo y su aceleración es cero."}
+{"k": "acc140f06be0b702e32e94e354344606", "t": "Separe la idea de velocidad de la idea de aceleración."}
+{"k": "44215014db8af8ee1ae8871102c9aa33", "t": "¿Qué fuerza actúa sobre la pelota en cada punto del vuelo?"}
+{"k": "f26538e44c47bf9f9bd012dc23a4994f", "t": "La gravedad es la única fuerza, así que la aceleración es la misma durante todo el vuelo."}
+{"k": "ae405a70b5b5ef45aa7345bc362135ac", "t": "La única fuerza sobre la pelota es la gravedad, así que su aceleración es $g=9.8$ m/s$^2$ hacia abajo en todo instante, incluido el punto más alto. En el punto más alto la velocidad cambia de signo, de hacia arriba a hacia abajo, así que es momentáneamente cero. Velocidad cero no significa aceleración cero."}
+{"k": "c0f84311e24340cd2724a8b88a73de12", "t": "Se lanza una piedra horizontalmente a 12 m/s desde lo alto de un acantilado de 45 m sobre un terreno llano. Ignore la resistencia del aire y use $g=9.8$ m/s$^2$. ¿A qué distancia de la base del acantilado cae? Responda en metros."}
+{"k": "287b2e78b1eec76c6060124d941e0a80", "t": "Trate por separado los movimientos horizontal y vertical."}
+{"k": "28003c3574b8928859037f0c16f61cd1", "t": "El movimiento vertical empieza con velocidad vertical nula y determina el tiempo de vuelo."}
+{"k": "156d5e637518125a804afebe06700da1", "t": "Halle $t$ a partir de $h=\\tfrac12 g t^2$ y luego use $x=v_x t$."}
+{"k": "9836f956b37daaa2298d3b3d45f3a5d0", "t": "En vertical, $h=\\tfrac12 g t^2$ da $t=\\sqrt{2h/g}=\\sqrt{2(45)/9.8}=3.030$ s. En horizontal la rapidez es constante, así que $x=v_x t=12\\times3.030=36.4$ m."}
+{"k": "5b0f303eed52bd3c3f78361cae7e737d", "t": "Un objeto se mueve a lo largo de una recta. Su velocidad cambia a ritmo constante de $+4.0$ m/s en $t=0$ a $-2.0$ m/s en $t=6.0$ s. ¿Cuál es su desplazamiento durante estos 6.0 s?"}
+{"k": "5fb91c550c56015e291e72c6d6ccb877", "t": "6.0 m"}
+{"k": "786fcd35a63815e3c7954c73f92a63a8", "t": "8.0 m"}
+{"k": "8fa112ad61e7be12ad2c70a4b67a8be8", "t": "10 m"}
+{"k": "d9c65ecbccf48c55948ee05e48f430f4", "t": "12 m"}
+{"k": "db6737c67c5d627e339822b8403dcd42", "t": "El desplazamiento es el área con signo bajo la gráfica velocidad-tiempo."}
+{"k": "363cabf8e0ff0562a03454072b649b45", "t": "Halle el instante en que la velocidad pasa por cero."}
+{"k": "78d49bad7e1bf0ed0c70b1a46b44a189", "t": "Reste el área bajo el eje del área sobre el eje, o use la velocidad media."}
+{"k": "ed6b4c2a41a2a5a06c5b9847d13f8af5", "t": "La velocidad disminuye 6.0 m/s en 6.0 s, así que pasa por cero en $t=4.0$ s. El área sobre el eje es $\\tfrac12(4.0)(4.0)=8.0$ m y el área bajo el eje es $\\tfrac12(2.0)(2.0)=2.0$ m. Desplazamiento $=8.0-2.0=6.0$ m (10 m es la distancia total recorrida). Comprobación: velocidad media $=(4.0-2.0)/2=1.0$ m/s por 6.0 s da 6.0 m."}
+{"k": "55465e3ebe6006c0a00b03c289208c7b", "t": "Un automóvil a exceso de velocidad pasa junto a un coche de policía detenido a 20 m/s constantes. En ese instante, el coche de policía arranca desde el reposo y acelera uniformemente a 4.0 m/s$^2$ hasta alcanzar al infractor. ¿A qué distancia del punto de partida lo alcanza? Responda en metros."}
+{"k": "b26e3da2f38ba83cca5b3dcccdc3fd01", "t": "En el momento del alcance, ambos coches han recorrido la misma distancia desde el punto de partida."}
+{"k": "6a77f229e6ef815ba2dc2abfc52591ea", "t": "Escriba una ecuación de posición para cada coche usando el mismo tiempo $t$."}
+{"k": "aa1049cc112ebf58b59f0c19ba756603", "t": "Plantee $20t=\\tfrac12(4.0)t^2$ y resuelva para el $t$ no nulo."}
+{"k": "c5419291ea538055853ed8979ca2c91b", "t": "Infractor: $x=20t$. Coche de policía: $x=\\tfrac12(4.0)t^2$. Igualándolas se obtiene $t=2(20)/4.0=10$ s. Entonces $x=20\\times10=200$ m."}
+{"k": "f94c8f8eb5d188baa3c73b52ec3bd95f", "t": "Una fuerza neta $F$ actúa sobre un carrito de masa $m$ y le da una aceleración $a$. Si se duplica la fuerza neta y también se duplica la masa, ¿cuál es la nueva aceleración?"}
+{"k": "5a4e5d19459e7340883037fecb152876", "t": "Sigue siendo igual a $a$."}
+{"k": "a20669c985a043f9369f86f28512f1f0", "t": "Se cuadruplica a $4a$."}
+{"k": "d5994b1dca7cf4ffa494e52cda957307", "t": "Se duplica a $2a$."}
+{"k": "33f76a4a43c3af307694f11c1fbf020c", "t": "Se reduce a la mitad, $a/2$."}
+{"k": "260f849cd8fd5ec8d84493a4eac9ddd7", "t": "Parta de la segunda ley de Newton, $a=F_{net}/m$."}
+{"k": "cae4e23469042f01ecd1842e0d47ba2d", "t": "Sustituya $2F$ y $2m$."}
+{"k": "751377f1b2341ce3c0c0ca8a5498ba1a", "t": "Escriba $a'=F'/m'$ con $F'=2F$ y $m'=2m$, y compárelo con $a=F/m$."}
+{"k": "b70c0ecd8520c56bb1bd521a4d3b876e", "t": "La segunda ley de Newton da $a=F_{net}/m$. Con $2F$ y $2m$, $a'=2F/(2m)=F/m=a$. La aceleración no cambia."}
+{"k": "419f40f2301c1a15802ddfb5ea8fc7dd", "t": "Un bloque de 4.0 kg sobre un piso horizontal es arrastrado por una fuerza horizontal de 30 N. El coeficiente de rozamiento cinético es 0.25. Use $g=9.8$ m/s$^2$. ¿Cuál es la aceleración del bloque?"}
+{"k": "980329b5d8aafa622daf52bb505c7d14", "t": "5.05 m/s$^2$"}
+{"k": "954c977b728208292a58355a1a27d032", "t": "7.25 m/s$^2$"}
+{"k": "422cc14f6735d463d22e2517bd7e06b8", "t": "7.50 m/s$^2$"}
+{"k": "9109e5c9614643ecf9d86405f0305f63", "t": "9.95 m/s$^2$"}
+{"k": "7e49ad71a143cf9865961331687addbd", "t": "Dibuje un diagrama de cuerpo libre y halle primero la fuerza normal."}
+{"k": "798566be1ce690dd505ec6e6c6596784", "t": "El rozamiento cinético es $\\mu_k N$ y se opone al movimiento."}
+{"k": "d50ce427e2c44e3dce5bb87c171680cc", "t": "Use $F-\\mu_k mg=ma$."}
+{"k": "ab4a2dd269d09bda03376fe0f6a496a4", "t": "Sobre un piso horizontal, $N=mg=39.2$ N, así que el rozamiento es $0.25\\times39.2=9.8$ N y se opone al movimiento. Fuerza neta $=30-9.8=20.2$ N. Entonces $a=20.2/4.0=5.05$ m/s$^2$."}
+{"k": "5adcee0ea7c5a7db27e0a558c737b5a7", "t": "Una persona de 60 kg está de pie sobre una báscula en un ascensor que acelera hacia arriba a 2.0 m/s$^2$. Use $g=9.8$ m/s$^2$. ¿Qué marca la báscula (la fuerza normal)?"}
+{"k": "bbb2c82d456d8c07b2fe7ea931e8ebbc", "t": "120 N"}
+{"k": "d626fc972d7bfcbbe05d72cbb5dea8ab", "t": "468 N"}
+{"k": "3d007ee4f0c318c177e04236b73502be", "t": "588 N"}
+{"k": "838e53a8b9df7c5cd38d1cbe5f8417f5", "t": "708 N"}
+{"k": "e8f46d962d5748b945646aa3f99151b7", "t": "La lectura de la báscula es la fuerza normal sobre la persona."}
+{"k": "e65fad2775491a6969a089bc87dcddbe", "t": "Una aceleración hacia arriba significa que la fuerza neta apunta hacia arriba."}
+{"k": "e4b7e08fe0acfbd9ccecf9136f7ede67", "t": "Aplique $N-mg=ma$ tomando hacia arriba como positivo."}
+{"k": "a2f50933a18669eeba80910791b55155", "t": "Tomando hacia arriba como positivo, $N-mg=ma$, así que $N=m(g+a)=60(9.8+2.0)=708$ N. Es mayor que el peso de 588 N porque la fuerza neta debe apuntar hacia arriba."}
+{"k": "702e2c7489b0e5213d644cfccfe8a542", "t": "Masas de 3.0 kg y 5.0 kg cuelgan de los dos extremos de una cuerda ligera que pasa por una polea sin rozamiento y sin masa. Se sueltan desde el reposo. Use $g=9.8$ m/s$^2$. ¿Cuál es la tensión de la cuerda? Responda en newtons."}
+{"k": "9c6f21cc232c6376d3245f8100e4ad16", "t": "Escriba la segunda ley de Newton para cada masa por separado; comparten la misma magnitud de aceleración y la misma tensión."}
+{"k": "55c0d5581d7806a67c54c507a7617f64", "t": "Sume las dos ecuaciones para eliminar $T$ y hallar $a$."}
+{"k": "105e2859ceeb6a4096a799fe450410e5", "t": "$a=(m_2-m_1)g/(m_1+m_2)$, y luego $T=m_1(g+a)$."}
+{"k": "5fad9b2ad87cd0c66f850dc0eb9285d5", "t": "$a=(5.0-3.0)(9.8)/8.0=2.45$ m/s$^2$. Para la masa más ligera, que sube, $T-m_1g=m_1a$, así que $T=3.0(9.8+2.45)=36.75$ N. Comprobación con la masa más pesada: $5.0(9.8-2.45)=36.75$ N."}
+{"k": "6f015bae7781c5400b415f26b3423320", "t": "Un bloque desliza hacia abajo por un plano inclinado rugoso de ángulo $\\theta$ con rapidez constante. ¿Qué expresión da el coeficiente de rozamiento cinético $\\mu_k$?"}
+{"k": "511aca7d0aaa58e05c547f364983d594", "t": "$1/\\tan\\theta$"}
+{"k": "82aff3476aa7ace4d891c79f83370d9d", "t": "$\\sin\\theta$"}
+{"k": "f0aa32c4a936d245e0433c5b7dd540b2", "t": "$\\tan\\theta$"}
+{"k": "c2931fb6746ec5dfc21ddafdaf321438", "t": "$\\cos\\theta$"}
+{"k": "71a2e7dd0836c9003f67f649d7fe2b34", "t": "Rapidez constante significa fuerza neta nula a lo largo del plano."}
+{"k": "2abaead108709296c982db35fcb51253", "t": "¿Qué componente de la gravedad apunta pendiente abajo y qué la equilibra?"}
+{"k": "0ad1369ae2457b3e11e027f0b1ebbc14", "t": "$mg\\sin\\theta=\\mu_k mg\\cos\\theta$."}
+{"k": "886e438e4994f04105ecd582b4b7b198", "t": "Velocidad constante significa que la fuerza neta es nula. A lo largo del plano, $mg\\sin\\theta=\\mu_k N$, y perpendicularmente a él, $N=mg\\cos\\theta$. Dividiendo se obtiene $\\mu_k=\\tan\\theta$."}
+{"k": "2a58a37dbc4e80bb606b0312f49e722d", "t": "Un bloque de 5.0 kg es arrastrado hacia arriba por un plano inclinado de $37^\\circ$ mediante una fuerza paralela al plano. El coeficiente de rozamiento cinético es 0.30 y el bloque acelera plano arriba a 1.5 m/s$^2$. Use $g=9.8$ m/s$^2$. ¿Cuál es la magnitud de la fuerza de tracción? Responda en newtons."}
+{"k": "f417c01c6adde14fb95ad578a8052253", "t": "Elija ejes paralelo y perpendicular al plano inclinado."}
+{"k": "796a06d3993b139aa876ba56390ce021", "t": "El rozamiento apunta plano abajo porque el bloque sube."}
+{"k": "269a5dd267e9fb0e7b0f6d185550e12c", "t": "$F-mg\\sin\\theta-\\mu_k mg\\cos\\theta=ma$."}
+{"k": "dfb205d032655844d17cdb02af88a178", "t": "Perpendicular: $N=mg\\cos37^\\circ=39.13$ N, así que el rozamiento es $0.30N=11.74$ N. La gravedad a lo largo de la pendiente es $mg\\sin37^\\circ=29.49$ N. A lo largo del plano, $F=ma+mg\\sin\\theta+f_k=7.5+29.49+11.74=48.7$ N."}
+{"k": "7a53b00ede01722889457dec1a525d32", "t": "Un resorte se comprime una distancia $x$ y almacena una energía potencial elástica $U$. Si el mismo resorte se comprime $3x$, ¿cuánta energía almacena?"}
+{"k": "09981729f5386926bcea8626dbab42ca", "t": "$27U$"}
+{"k": "4c4ac1fde5befd211eb8d884b53be385", "t": "$9U$"}
+{"k": "b8aa4cbf046397b4fef7ff6e75c7c2a4", "t": "$6U$"}
+{"k": "8ac4f17b59ad270c8ddf91e40d0e734a", "t": "$3U$"}
+{"k": "07f6449a60b534e77eb1f80d696cfd2b", "t": "Recuerde la fórmula de la energía potencial elástica."}
+{"k": "67e0c2e7730d6c477b3cb4956128893d", "t": "La energía depende del cuadrado de la compresión."}
+{"k": "af5299b0f917b41d82e0cd223a6ff07b", "t": "$U=\\tfrac12 kx^2$."}
+{"k": "b704af94632b7ef01f134e9e222f1920", "t": "La energía potencial elástica es $U=\\tfrac12 kx^2$, así que $U\\propto x^2$. Triplicar la compresión multiplica la energía por $3^2=9$. La energía almacenada es $9U$."}
+{"k": "f2fb73959826ecef4eb63947c6d0e8c4", "t": "Un automóvil de 1200 kg aumenta su rapidez de 10 m/s a 20 m/s. ¿Cuánto trabajo neto se realiza sobre el automóvil?"}
+{"k": "dc657b3142f201a122ba0633b9e95f21", "t": "60 kJ"}
+{"k": "54f7dda7230f8dee90367c11f6a702b3", "t": "180 kJ"}
+{"k": "fb285a891cdb74fbd3d4c0966f624aae", "t": "240 kJ"}
+{"k": "b9e50029a47c10b3212617f4e34c21c0", "t": "360 kJ"}
+{"k": "975928260a5e19f007bfcbbc4ab56aeb", "t": "Use el teorema del trabajo y la energía."}
+{"k": "5a6324298a322e8d206755c069a7fd1b", "t": "El trabajo neto es igual a la variación de energía cinética; eleve al cuadrado cada rapidez antes de restar, no la diferencia de las rapideces."}
+{"k": "03010e97f9f290ca05117a28e88fff10", "t": "$W=\\tfrac12 m(v_f^2-v_i^2)$."}
+{"k": "4f1a425cb83cbf9986fe7071cf62fd35", "t": "Por el teorema del trabajo y la energía, $W_{net}=\\Delta K=\\tfrac12 m(v_f^2-v_i^2)=\\tfrac12(1200)(400-100)=1.8\\times10^5$ J $=180$ kJ. Observe que $\\tfrac12m(\\Delta v)^2$ daría 60 kJ, lo cual es incorrecto porque la energía cinética no es lineal en la rapidez."}
+{"k": "c17a6235cc44b5890091e23039ff8e02", "t": "Se deja caer una pelota desde el reposo desde una altura $H$ y cae libremente. En comparación con su rapidez justo antes de tocar el suelo, ¿cuál es su rapidez cuando está a una altura $H/2$?"}
+{"k": "e1d363a6955e0e85d15b067e17d28dc5", "t": "$1/\\sqrt{2}$ de la rapidez final"}
+{"k": "3fb6ad9b5a642e1c65eb03ccec89f782", "t": "$3/4$ de la rapidez final"}
+{"k": "afbbbc823eab6d4192a3d99e3424b74f", "t": "$1/4$ de la rapidez final"}
+{"k": "b2c3be98b67b287e89ccd50dab828799", "t": "$1/2$ de la rapidez final"}
+{"k": "f41ba13e1d3baad319edd6491a620d02", "t": "Use la conservación de la energía mecánica."}
+{"k": "067cd984bbbe0ebe2f61b64ac34e474b", "t": "A la mitad de la altura, la mitad de la energía potencial inicial se ha convertido en energía cinética."}
+{"k": "7b6909cf16043470ed92dda665e1304f", "t": "$\\tfrac12 mv^2\\propto$ distancia recorrida en la caída."}
+{"k": "2db753606a6dd1cefcfd6660bab5a12f", "t": "La energía cinética ganada es igual a $mg\\,(\\text{distance fallen})$. En $H/2$ la pelota ha caído $H/2$, así que $K=\\tfrac12 mgH$, la mitad de la $K=mgH$ final. Como $K\\propto v^2$, la rapidez es $\\sqrt{1/2}=1/\\sqrt2$ de la rapidez final."}
+{"k": "556058fbd4e5f377574e738c7181223f", "t": "Un estudiante de 70 kg sube una escalera y gana 3.0 m de altura en 5.0 s a ritmo constante. Use $g=9.8$ m/s$^2$. ¿Qué potencia media emplea el estudiante contra la gravedad? Responda en vatios."}
+{"k": "99e7e6a50578f036a9183f6ba8f0abfe", "t": "La potencia es el trabajo (o la variación de energía) dividido entre el tiempo."}
+{"k": "a07bee11867d189baae04728cc0580d8", "t": "El trabajo realizado contra la gravedad es igual al aumento de energía potencial gravitatoria."}
+{"k": "603d6fcd62f645e4cfb896c360d11a52", "t": "$P=mg\\Delta h/\\Delta t$."}
+{"k": "03c2a0c22a8adee0e945fe27986cbedb", "t": "El trabajo contra la gravedad es $mg\\Delta h=70(9.8)(3.0)=2058$ J. La potencia media es $P=W/t=2058/5.0=412$ W."}
+{"k": "9b308f30ff1467d357f519a7322ec58b", "t": "Un bloque desliza sobre un piso horizontal rugoso y se detiene tras recorrer una distancia $d$ cuando se lanza con rapidez $v$. Suponiendo la misma fuerza de rozamiento constante, ¿cuánto deslizará si se lanza con rapidez $2v$?"}
+{"k": "5b99d66e1bc7bc20680151adc9004135", "t": "$2d$"}
+{"k": "0f138f7b7e1ddc8d3336662c81f9bddb", "t": "$\\sqrt{2}\\,d$"}
+{"k": "84f3e7e3260e8d3ea65a4c5fd8f72a45", "t": "$4d$"}
+{"k": "23e06e9a00aa9364de55dcc17b1a4275", "t": "$8d$"}
+{"k": "1ab9f8d36877152fc13e3e7dca3659ae", "t": "El rozamiento elimina la energía cinética del bloque."}
+{"k": "a13e5a2708cf452bb30dc54bdb2cc980", "t": "El trabajo realizado por el rozamiento es la fuerza por la distancia."}
+{"k": "7368e899bfac9c87a1cadd38178fe9f5", "t": "$\\tfrac12 mv^2=f\\,d$, así que $d\\propto v^2$."}
+{"k": "bcfa248a761f98288e5a9bdb3cc2a589", "t": "El trabajo realizado por el rozamiento, $f d$, debe eliminar toda la energía cinética: $f d=\\tfrac12 mv^2$. Así, $d\\propto v^2$. Duplicar la rapidez multiplica la distancia de frenado por 4, lo que da $4d$."}
+{"k": "a3a14ade9ddd480cb2336be5ad7304fb", "t": "Un bloque de 2.0 kg se suelta desde el reposo a una altura de 1.5 m sobre una pista curva sin rozamiento. Abajo atraviesa un tramo horizontal rugoso de 2.0 m de largo (coeficiente de rozamiento cinético 0.40) y luego pasa a una superficie horizontal sin rozamiento, donde choca con un resorte horizontal de constante 800 N/m y lo comprime. Use $g=9.8$ m/s$^2$. ¿Cuál es la compresión máxima del resorte? Responda en metros."}
+{"k": "7f1985b9f4f30dd8a0f25df8d09d57c3", "t": "Use la energía: la energía gravitatoria inicial menos la pérdida por rozamiento es igual a la energía final del resorte."}
+{"k": "eeeef1ced9f9d539c8c287f716331f98", "t": "En la compresión máxima el bloque está momentáneamente en reposo, y el tramo del resorte no tiene rozamiento."}
+{"k": "11756ed0e44b5951d33c6f3524d29983", "t": "$mgh-\\mu mgL=\\tfrac12 kx^2$."}
+{"k": "9935fb511e146060a69ccd1c4866bbde", "t": "Energía inicial $mgh=2.0(9.8)(1.5)=29.40$ J. El rozamiento elimina $\\mu mgL=0.40(2.0)(9.8)(2.0)=15.68$ J. El resto, $13.72$ J, se convierte en $\\tfrac12 kx^2$, así que $x=\\sqrt{2(13.72)/800}=0.185$ m."}
+{"k": "b3e04958faf5de3af95b9c01c9f4c6a9", "t": "Un camión pesado y un automóvil pequeño chocan de frente. Durante el choque, ¿qué afirmación sobre las magnitudes de la fuerza media que cada vehículo ejerce sobre el otro es correcta?"}
+{"k": "181c027371c4b044bd73d191735a3f7d", "t": "Depende de qué vehículo iba más rápido."}
+{"k": "2c6e48802a7b65a753655c84d2653476", "t": "La fuerza sobre el automóvil es mayor."}
+{"k": "f02cda0b1eecf68eabade8267408d19e", "t": "Las fuerzas son de igual magnitud."}
+{"k": "00c57220103ce642aa51ca08197b8dd0", "t": "La fuerza sobre el camión es mayor."}
+{"k": "3a8b4f0e1c40a405ded29ee892accb8c", "t": "Piense en la tercera ley de Newton."}
+{"k": "024eed2e363f3b3613bad69652012064", "t": "Las fuerzas de interacción forman un par de acción y reacción."}
+{"k": "b9a0737de96bbe765b0240b73c5f31f3", "t": "Las aceleraciones son distintas, pero las fuerzas no."}
+{"k": "f24e6f09b124f897fbe7b7b393115c05", "t": "Por la tercera ley de Newton, los dos vehículos se ejercen fuerzas iguales y opuestas en todo instante. El automóvil sufre la mayor aceleración solo porque su masa es menor. Las rapideces y las masas no cambian las magnitudes de las fuerzas."}
+{"k": "2ea866a726b8cffd668ee572a8812755", "t": "Una pelota de 0.15 kg choca con una pared moviéndose horizontalmente a 20 m/s y rebota en sentido contrario a 15 m/s. El contacto dura 5.0 ms. ¿Cuál es la magnitud de la fuerza media de la pared sobre la pelota?"}
+{"k": "48b13a4c9d52ce4c4f9c1df43d4c009a", "t": "150 N"}
+{"k": "fb9f43ca0836a9e473dbda8b48dce12a", "t": "525 N"}
+{"k": "89f43e03e888e379dbe957acf6bbf4c3", "t": "600 N"}
+{"k": "f58bc493419d3b08ec3568d4f727eef0", "t": "1050 N"}
+{"k": "69a00bf2d5055eddbdd061c3dbfe5919", "t": "El impulso es igual a la variación del momento lineal, y el sentido importa."}
+{"k": "4d9c5f38df85b886d3198e6f6af2514c", "t": "La velocidad se invierte, así que las dos rapideces se suman en la variación de velocidad."}
+{"k": "01d4020a955b8ad816089493af8fda52", "t": "$F\\Delta t=m(v_f-v_i)$, con signos opuestos para $v_i$ y $v_f$."}
+{"k": "9998d331f2872e33830665cbd025cbc8", "t": "Tomando como positivo el sentido inicial, $\\Delta p=m(-15-20)=0.15(-35)=-5.25$ kg m/s. La magnitud de la fuerza media es $|\\Delta p|/\\Delta t=5.25/0.0050=1050$ N. Restar las rapideces en lugar de sumarlas da 150 N, lo cual es incorrecto."}
+{"k": "96f8dbc74349f55b8b1d2e087d5de9a3", "t": "Un carrito de 2.0 kg que se mueve a 6.0 m/s choca con un carrito de 4.0 kg en reposo. Quedan unidos. ¿Cuál es su rapidez común justo después del choque?"}
+{"k": "2a8365685db494d68007ad5f620183af", "t": "1.0 m/s"}
+{"k": "1f054e597d685bad953bb74d3f5cba6f", "t": "2.0 m/s"}
+{"k": "8e24553c06d6c49d85b362658bcf9b54", "t": "3.0 m/s"}
+{"k": "8ff5b665309ce71e0afdf7b682e73c77", "t": "4.0 m/s"}
+{"k": "b87b37e39620ef76d5668171f91751ea", "t": "¿Qué magnitud se conserva cuando no actúa ninguna fuerza horizontal externa?"}
+{"k": "729e8a30af74d80b2227eb138c7a2c91", "t": "El momento lineal total antes es igual al momento lineal total después."}
+{"k": "5f9a8cc2be7cffff6acb874b30dcde62", "t": "$m_1v_1=(m_1+m_2)v_f$."}
+{"k": "58039da6d4d40949cc499aca259b0b58", "t": "El momento lineal se conserva: $(2.0)(6.0)=(2.0+4.0)v_f$, así que $v_f=12/6.0=2.0$ m/s. Promediar las dos rapideces (3.0 m/s) no es el procedimiento correcto."}
+{"k": "f5f1812ad2a7a2946077ce8951dc0fcc", "t": "Sobre una pista sin rozamiento, un carrito de 3.0 kg que se mueve a 4.0 m/s choca frontalmente de forma perfectamente elástica con un carrito de 1.0 kg en reposo. ¿Cuál es la rapidez del carrito de 1.0 kg justo después del choque? Responda en m/s."}
+{"k": "1fba4d288ec0486782c97deb605aa0de", "t": "Se conservan tanto el momento lineal como la energía cinética."}
+{"k": "ac1a10b70c1aa7785fb18e69579d3ef7", "t": "En un choque elástico, la rapidez relativa de acercamiento es igual a la rapidez relativa de alejamiento."}
+{"k": "1662fa016c96176c60136330df863844", "t": "Resuelva $m_1v_1=m_1v_{1f}+m_2v_{2f}$ junto con $v_{2f}-v_{1f}=v_1$."}
+{"k": "11c57ce856a4840226fa585a75197cdb", "t": "Momento lineal: $12=3.0v_{1f}+1.0v_{2f}$. Elástico: $v_{2f}-v_{1f}=4.0$. Sustituyendo $v_{1f}=v_{2f}-4.0$ se obtiene $12=3.0v_{2f}-12+v_{2f}$, así que $v_{2f}=24/4=6.0$ m/s. (Entonces $v_{1f}=2.0$ m/s.)"}
+{"k": "a723b94f59b9cef5d7e9aa12600d399e", "t": "Dos bloques de masas $3m$ y $m$ están en reposo sobre una superficie sin rozamiento con un resorte ligero comprimido entre ellos. Al soltar el resorte, los bloques salen despedidos. ¿Cuál es la razón entre la energía cinética del bloque más ligero y la del más pesado?"}
+{"k": "6b86b273ff34fce19d6b804eff5a3f57", "t": "1"}
+{"k": "19581e27de7ced00ff1ce50b2047e7a5", "t": "9"}
+{"k": "4e07408562bedb8b60ce05c1decfe3ad", "t": "3"}
+{"k": "0d7f0e336166042f8cc9e4c20ae427ba", "t": "1/3"}
+{"k": "dbdec658494cd64672490d7235240f17", "t": "¿Cuál es el momento lineal total antes y después?"}
+{"k": "4c226cd72d9d186daf7fe3df7fc2e513", "t": "Los dos bloques terminan con momentos lineales de igual magnitud y sentido opuesto."}
+{"k": "83353ea0901990d85b2dde8099e2d7b3", "t": "Escriba $K=p^2/2m$ para cada bloque."}
+{"k": "b10f40aeecc257e4751d318126648c74", "t": "El momento lineal total es inicialmente cero, así que los bloques tienen momentos de igual magnitud $p$. Como $K=p^2/(2m)$, la energía cinética es inversamente proporcional a la masa. El bloque más ligero ($m$) tiene $K=p^2/2m$ y el más pesado ($3m$) tiene $p^2/6m$, así que la razón es 3."}
+{"k": "2d5fd0eb1a8d663de686ac91dc3207e2", "t": "Una bala de 10 g se dispara horizontalmente contra un bloque de madera de 1.99 kg que cuelga en reposo de cuerdas ligeras, y queda incrustada. El bloque con la bala oscila hasta una altura máxima de 0.20 m sobre su nivel inicial. Use $g=9.8$ m/s$^2$. ¿Cuál era la rapidez de la bala antes del impacto? Responda en m/s."}
+{"k": "6a12115666e7d8f226cb23937b95d960", "t": "Divida el problema en dos etapas: el choque y luego la oscilación."}
+{"k": "abe879dde26d7338431bca6dabafb06c", "t": "En el choque se conserva el momento lineal; en la oscilación se conserva la energía mecánica."}
+{"k": "50b957c29c77c66b51ade342b564e391", "t": "Halle $V=\\sqrt{2gh}$ y luego $m v=(m+M)V$."}
+{"k": "7a863605c0112974b64fa8ecf3547bad", "t": "Oscilación: $V=\\sqrt{2gh}=\\sqrt{2(9.8)(0.20)}=1.980$ m/s justo después del impacto. Choque: $mv=(m+M)V$ con masa total $2.00$ kg, así que $v=(2.00/0.010)1.980=396$ m/s."}
+{"k": "1715c7d470acc3a00bd9759744e9368a", "t": "Se aplica una fuerza de 40 N en el extremo de una llave, a 0.30 m del perno. La fuerza forma un ángulo de $30^\\circ$ con el mango de la llave (medido desde la línea del mango). ¿Cuál es la magnitud del momento de fuerza respecto del perno?"}
+{"k": "7f09c18ced512bbd63c3e89d7dca504f", "t": "6.0 N m"}
+{"k": "1d9d2272cc3dc3544daa8be41a53b373", "t": "10.4 N m"}
+{"k": "4bbf7f1ed74b171da3e1afde2fd2c009", "t": "12 N m"}
+{"k": "42fa7c937f6c0f999737d496f8f6b554", "t": "20 N m"}
+{"k": "288a2a4414faf8b0cc1cc2699dda6495", "t": "El momento de fuerza depende de la componente de la fuerza perpendicular al brazo de palanca."}
+{"k": "4b749cc57832705f0f077ad686b36b17", "t": "El ángulo se mide desde el mango, no desde la perpendicular."}
+{"k": "ead52dbe9e6a3b578e78a0f8bc656499", "t": "$\\tau=rF\\sin\\theta$."}
+{"k": "690433e73d3b6b0a604d6326d84887c0", "t": "El momento de fuerza es $\\tau=rF\\sin\\theta=(0.30)(40)\\sin30^\\circ=12\\times0.50=6.0$ N m. Usar $\\cos30^\\circ$ da 10.4 N m, lo que solo valdría si el ángulo se midiera desde la perpendicular."}
+{"k": "b9ec32aa34a888f7330db48a9fbba090", "t": "Un balancín uniforme está equilibrado sobre un pivote en su centro. Un niño de 40 kg se sienta a 1.5 m del pivote. ¿Dónde debe sentarse un niño de 30 kg en el otro lado para equilibrarlo?"}
+{"k": "2917c76ab9666fe5da721642b89d4d31", "t": "A 1.1 m del pivote"}
+{"k": "ea37d4e00193b86aad6aad44a77dfad0", "t": "A 1.5 m del pivote"}
+{"k": "9854a73420979f2d45451a4b2a2713ce", "t": "A 2.0 m del pivote"}
+{"k": "36e4edd655537219d55b18a27a35db6a", "t": "A 2.7 m del pivote"}
+{"k": "0148af1363bcef3390892d2c437dc50b", "t": "Equilibrio significa que el momento de fuerza neto respecto del pivote es cero."}
+{"k": "92b1a16a6bcb9244f65d8ce4aaa4bcd2", "t": "El momento de fuerza de cada niño es su peso por la distancia."}
+{"k": "01bbe28274f5e3720ca573a655ecd90e", "t": "$m_1 d_1=m_2 d_2$."}
+{"k": "7b854fd243663eb931c07f1cce0d64c0", "t": "Para el equilibrio de rotación, los momentos de fuerza respecto del pivote se anulan: $m_1 g d_1=m_2 g d_2$. Así, $d_2=m_1d_1/m_2=(40)(1.5)/30=2.0$ m. El niño más ligero debe sentarse más lejos del pivote."}
+{"k": "b4e0b78b4f9559314b3f8eb47bc5a04e", "t": "Un disco macizo y un aro delgado tienen la misma masa y el mismo radio. Cada uno puede girar libremente alrededor de su eje central, y a cada uno se le aplica el mismo momento de fuerza neto constante, partiendo del reposo. ¿Qué afirmación es correcta?"}
+{"k": "ca5cedeed7c6b529c931d4814345f208", "t": "El aro tiene mayor aceleración angular porque más parte de su masa está lejos del eje."}
+{"k": "cb0255fda2bbfb9b57d9226c2a74d8e6", "t": "Ambos tienen la misma aceleración angular porque tienen la misma masa y el mismo radio."}
+{"k": "3b8534803306e6c8538daf8913c36b11", "t": "El disco tiene mayor aceleración angular porque su masa es mayor."}
+{"k": "f4d654e9f306cfffc1d7b06aba0e4c68", "t": "El disco tiene mayor aceleración angular porque su momento de inercia es menor."}
+{"k": "712c16505bd8444cef34ad4d3770f981", "t": "Use la forma rotacional de la segunda ley de Newton."}
+{"k": "919fb1297e3ee467c16f200f9811d0eb", "t": "Compare $I=\\tfrac12MR^2$ e $I=MR^2$."}
+{"k": "d5fd7c6c313cba896492375fffd28ecd", "t": "$\\alpha=\\tau_{net}/I$."}
+{"k": "2175203b34c95f22ea2410bdef251455", "t": "La dinámica de rotación da $\\alpha=\\tau_{net}/I$. El disco tiene $I=\\tfrac12MR^2$ y el aro tiene $I=MR^2$, así que, para el mismo momento de fuerza, el disco tiene el doble de aceleración angular. La masa alejada del eje aumenta el momento de inercia y hace más difícil hacerlo girar."}
+{"k": "b418e7a4de0094b9ea187728d5d1f748", "t": "Una viga horizontal uniforme de masa 8.0 kg y longitud 2.0 m está articulada a una pared por un extremo. Del extremo opuesto cuelga una carga de 15 kg. La viga se mantiene horizontal mediante un cable sujeto al extremo opuesto, que forma $30^\\circ$ con la viga y sube hasta la pared. Use $g=9.8$ m/s$^2$. ¿Cuál es la tensión del cable? Responda en newtons."}
+{"k": "df557658381dd81c319acbb2958e3ae2", "t": "Tome momentos respecto de la articulación para que desaparezca la fuerza desconocida de la articulación."}
+{"k": "9b46c82ca0a47d9887a5ae32ad08a96d", "t": "El peso de la viga actúa en su centro; la carga actúa en el extremo opuesto."}
+{"k": "f3c96d8db50b2fb0cad551322f3fa8fc", "t": "$T\\sin30^\\circ\\,L=mg\\,L/2+Mg\\,L$."}
+{"k": "c92c9b6e7fbffc8ba190e81523da1c55", "t": "Respecto de la articulación, la componente perpendicular del cable, $T\\sin30^\\circ$, actúa a una distancia $L$. Igualando momentos: $T\\sin30^\\circ L=(8.0)(9.8)(L/2)+(15)(9.8)L$. $L$ se cancela: $0.50T=(4.0+15)(9.8)=186.2$, así que $T=372$ N."}
+{"k": "7d9cce7cfb130084b1c41e307401c332", "t": "Una rueda acelera su giro bajo un momento de fuerza neto $\\tau_0$ con aceleración angular $\\alpha_0$. Se duplica el momento de fuerza neto y a la vez se añade un anillo de material que triplica el momento de inercia de la rueda. ¿Cuál es la nueva aceleración angular?"}
+{"k": "3382f0fcaed8c6580e653f3e64244020", "t": "$\\tfrac{2}{3}\\alpha_0$"}
+{"k": "b31379f66ac8bf409421bea2388a4e8f", "t": "$\\tfrac{3}{2}\\alpha_0$"}
+{"k": "58183c384f23d0c572c2e7348d8f24e4", "t": "$\\tfrac{1}{6}\\alpha_0$"}
+{"k": "5dc4ad2edd3d0d82d89d76cc59d74557", "t": "$6\\alpha_0$"}
+{"k": "e1d6897a7b1d575d2583da3a1925af84", "t": "Use $\\alpha=\\tau/I$."}
+{"k": "ce0eb1a38ad89431d1a73458816d907f", "t": "El momento de fuerza está en el numerador y el momento de inercia en el denominador."}
+{"k": "a6aae67d5d52587fade4b3d57e831d5f", "t": "Nueva $\\alpha=(2\\tau_0)/(3I_0)$."}
+{"k": "ecc21f1334a65f8c73b60420f3cf3fab", "t": "Como $\\alpha=\\tau_{net}/I$, el nuevo valor es $(2\\tau_0)/(3I_0)=\\tfrac23\\alpha_0$. El momento de fuerza aumenta $\\alpha$ y el momento de inercia la reduce."}
+{"k": "84a5239ca1141bb67d0b3ee53d7828ca", "t": "Una masa de 4.0 kg cuelga de una cuerda ligera enrollada en el borde de una polea con forma de disco macizo de masa 2.0 kg y radio 0.10 m. La polea gira en un eje sin rozamiento que pasa por su centro, y la cuerda no desliza. La masa se suelta desde el reposo. Use $g=9.8$ m/s$^2$. ¿Cuál es la aceleración hacia abajo de la masa? Responda en m/s$^2$."}
+{"k": "53c2a134b6c800483c4393530789d965", "t": "Escriba la segunda ley de Newton para la masa colgante y su forma rotacional para la polea."}
+{"k": "d2d15831294a4dc1d07c3f6045495475", "t": "La tensión de la cuerda proporciona el momento de fuerza, y $a=\\alpha R$."}
+{"k": "2ba004a1c76aaf1c346ea4ddfafad5e2", "t": "$mg-T=ma$ y $TR=\\tfrac12MR^2(a/R)$."}
+{"k": "ed5706928c65c2c4855f0d76507eaded", "t": "Masa: $mg-T=ma$. Polea: $TR=I\\alpha=\\tfrac12MR^2(a/R)$, así que $T=\\tfrac12Ma$. Sumando: $mg=(m+M/2)a$, así que $a=4.0(9.8)/(4.0+1.0)=7.84$ m/s$^2$."}
+{"k": "269152bfe2693d3138176569d5c327d7", "t": "Una patinadora que gira sobre el hielo acerca los brazos al cuerpo. El rozamiento y la resistencia del aire son despreciables. ¿Qué le ocurre a su rapidez angular, y por qué?"}
+{"k": "b8113c1832064577ba97dcd9b58fadf7", "t": "Disminuye, porque su momento angular disminuye."}
+{"k": "0a67a85fae146c0e1ab2a4643cc4f1d1", "t": "Aumenta, porque el momento angular se conserva y su momento de inercia disminuye."}
+{"k": "33ca892715eac09023c68ad86fdaca37", "t": "Aumenta, porque su momento angular aumenta."}
+{"k": "39c8b0290c0c0f4bbe5c9c9df0bf7a30", "t": "No cambia, porque sobre ella no actúa ningún momento de fuerza neto."}
+{"k": "41874367c09801ece31c51307a38dfc6", "t": "¿Hay algún momento de fuerza externo sobre la patinadora?"}
+{"k": "ed6879f34859a45d6683b842ff44d399", "t": "Si el momento de fuerza externo neto es cero, ¿qué magnitud permanece constante?"}
+{"k": "7f25b8ce108c247e1509e471edb711fc", "t": "$L=I\\omega$ permanece constante mientras $I$ cambia."}
+{"k": "aa8666f67e13211f3ecdfeb0fa580ab3", "t": "Con un momento de fuerza externo despreciable, el momento angular $L=I\\omega$ se conserva. Acercar los brazos reduce $I$, así que $\\omega$ debe aumentar. La ausencia de momento de fuerza mantiene constante $L$, no $\\omega$."}
+{"k": "42e97463c8ba08455f781d2238f9eb25", "t": "Un disco macizo de masa 2.0 kg y radio 0.30 m gira alrededor de su eje central a 10 rad/s. ¿Cuál es su energía cinética de rotación? Responda en julios."}
+{"k": "3ca4111889610ab7ab4ca1d44e5e5f8f", "t": "La energía cinética de rotación depende del momento de inercia y de la rapidez angular."}
+{"k": "801a1efba07221864e5690c3406e71b5", "t": "Busque el momento de inercia de un disco macizo respecto de su eje."}
+{"k": "6a7c4cc98e1f7e6661fbafbbd11731cc", "t": "$K=\\tfrac12I\\omega^2$ con $I=\\tfrac12MR^2$."}
+{"k": "3bb7a19cc0e16ea697235ac996c6c3c5", "t": "$I=\\tfrac12MR^2=\\tfrac12(2.0)(0.30)^2=0.090$ kg m$^2$. Entonces $K=\\tfrac12I\\omega^2=\\tfrac12(0.090)(10)^2=4.5$ J."}
+{"k": "ec7e38c288dae35c7dc3cea8933c722f", "t": "Un disco macizo y un aro delgado de igual masa e igual radio se sueltan desde el reposo en lo alto del mismo plano inclinado y ruedan sin deslizar. ¿Qué afirmación sobre sus rapideces al llegar abajo es correcta?"}
+{"k": "d11af316bdce251849704f8213e1ccca", "t": "El disco es más rápido, porque una parte menor de su energía se destina a la rotación."}
+{"k": "e0406650941a42ef389fb524e17c47fb", "t": "El aro es más rápido, porque tiene mayor momento de inercia."}
+{"k": "d8f23f32dab6f2148acab8348ea3378b", "t": "Llegan con la misma rapidez, porque pierden la misma energía potencial gravitatoria."}
+{"k": "7d4f82d353ee06d9dbcaaaf1ed535b40", "t": "El aro es más rápido, porque tiene más energía cinética al llegar abajo."}
+{"k": "6ff0b9717679f615514f93ec1d6e7c94", "t": "Ambos pierden la misma energía potencial gravitatoria."}
+{"k": "5c6aee7e0bb1a8dd9cf66e23b396c8d8", "t": "Esa energía se reparte entre traslación y rotación."}
+{"k": "45f9060fb94cf16b809d3ce5ac331e2d", "t": "El aro necesita una parte mayor para la rotación porque su momento de inercia es mayor."}
+{"k": "53059d052c68dc17c76b78a05daf5317", "t": "Ambos objetos convierten la misma $mgh$ en energía cinética, así que sus energías cinéticas totales son iguales. Al rodar, esta se reparte en $\\tfrac12mv^2+\\tfrac12I\\omega^2$. El aro ($I=MR^2$) destina a la rotación una parte mayor que el disco ($I=\\tfrac12MR^2$), con lo que le queda menos para la traslación, así que el disco se mueve más rápido."}
+{"k": "4424bdc416d5620260dd41a4e3eb993e", "t": "Un cilindro macizo rueda sin deslizar desde el reposo por un plano inclinado, descendiendo una altura vertical de 0.80 m. Use $g=9.8$ m/s$^2$. ¿Cuál es la rapidez de su centro de masa al llegar abajo? Responda en m/s."}
+{"k": "291603fa9ada7cd2576d71aff908987a", "t": "Use la conservación de la energía con energía cinética de traslación y de rotación."}
+{"k": "0467d36f3a4da674bb3fe572914dbada", "t": "Rodar sin deslizar relaciona $\\omega$ y $v$: $\\omega=v/R$."}
+{"k": "82118dba45e45527f2a4fcda505b4a5c", "t": "$mgh=\\tfrac12mv^2+\\tfrac12(\\tfrac12mR^2)(v/R)^2=\\tfrac34mv^2$."}
+{"k": "911ca9cd64c85fc2cccc4a1e00f8b637", "t": "Energía: $mgh=\\tfrac12mv^2+\\tfrac12I\\omega^2$ con $I=\\tfrac12mR^2$ y $\\omega=v/R$, así que $mgh=\\tfrac34mv^2$. Entonces $v=\\sqrt{4gh/3}=\\sqrt{4(9.8)(0.80)/3}=3.23$ m/s."}
+{"k": "0ea2dca730bde366c055fcfa21c1bfde", "t": "Un disco gira libremente alrededor de su eje con rapidez angular $\\omega_0$. Un segundo disco idéntico, inicialmente en reposo, se deja caer sobre el primero de modo que comparten el mismo eje, y terminan girando juntos. ¿Qué le ocurre a la energía cinética de rotación total?"}
+{"k": "f2290177a163fa0ff641e850a3a580af", "t": "Se reduce a la cuarta parte de su valor original."}
+{"k": "404e26e0496168987ac288795334766b", "t": "Se duplica."}
+{"k": "86c0d3945a634bc6627d17ce43a816b9", "t": "No cambia."}
+{"k": "d76444565cf31050a2d7326ac915104c", "t": "Se reduce a la mitad de su valor original."}
+{"k": "4da772c9c657139bf0fd174f92144a6e", "t": "Halle primero la rapidez angular final a partir de la conservación del momento angular."}
+{"k": "5ebf446fda440d5d334a36c465eb4a30", "t": "Luego compare $\\tfrac12I\\omega^2$ antes y después."}
+{"k": "6a356c3c9cdbc4f8b3c7453103a98631", "t": "El $I$ final es $2I$ y la velocidad angular final es $\\omega=\\omega_0/2$."}
+{"k": "65c102cab4f230882d948e85b2c60fb7", "t": "El momento angular se conserva: $I\\omega_0=2I\\omega_f$, así que $\\omega_f=\\omega_0/2$. La energía inicial es $\\tfrac12I\\omega_0^2$. La energía final es $\\tfrac12(2I)(\\omega_0/2)^2=\\tfrac14I\\omega_0^2$, que es la mitad de la original. El resto se disipa por el rozamiento entre los discos."}
+{"k": "1d9034698db483eb16b85edfdfc51616", "t": "Una varilla uniforme de masa 1.2 kg y longitud 0.80 m está articulada por un extremo y se suelta desde el reposo en posición horizontal. Su momento de inercia respecto del pivote es $\\tfrac13ML^2$. Use $g=9.8$ m/s$^2$. ¿Cuál es la rapidez angular de la varilla cuando pasa por la posición vertical? Responda en rad/s."}
+{"k": "f940ccf5159664919183dcc3d4c5c8c7", "t": "Use la conservación de la energía: el centro de masa de la varilla desciende una altura conocida."}
+{"k": "2d01fd89a433b44ddd1ea61f6323e3fb", "t": "El centro de masa está en el punto medio de la varilla, así que desciende $L/2$."}
+{"k": "4e1191159efca74bd7fd64492bb6006f", "t": "$Mg\\,L/2=\\tfrac12\\left(\\tfrac13ML^2\\right)\\omega^2$."}
+{"k": "faacb26fcf6525f3dcff28884779d028", "t": "El centro de masa desciende $L/2$, así que $MgL/2=\\tfrac12(\\tfrac13ML^2)\\omega^2$. La masa se cancela y se obtiene $\\omega^2=3g/L=3(9.8)/0.80=36.75$. Así, $\\omega=6.06$ rad/s."}
+{"k": "f517a13ea3973e783c6f1c4bae35bdc7", "t": "Un bloque oscila unido a un resorte con periodo $T$. Si el bloque se sustituye por otro de masa cuatro veces mayor, ¿cuál es el nuevo periodo?"}
+{"k": "c1d1eb6324fb941d95e011752944e614", "t": "$4T$"}
+{"k": "cd15d3a571b67c26cfa4d135c0beb323", "t": "$T$"}
+{"k": "dcdee34e9de981901d27f722bfec7e87", "t": "$T/2$"}
+{"k": "9e7ed619f09413d17f6d84011aa21fb2", "t": "$2T$"}
+{"k": "5a4ea037fafd8f6666b71a0e8cf49409", "t": "Recuerde la fórmula del periodo de un sistema masa-resorte."}
+{"k": "4ec522f20e84de59aec108e65aa666c2", "t": "El periodo depende de la raíz cuadrada de la masa."}
+{"k": "ee0098cadd18fd9146f60ed1db4a1947", "t": "$T=2\\pi\\sqrt{m/k}$."}
+{"k": "a9ddd6e641e8070a00b077acb81d9ef8", "t": "Para un sistema masa-resorte, $T=2\\pi\\sqrt{m/k}$. Cuadruplicar la masa multiplica el periodo por $\\sqrt4=2$. El nuevo periodo es $2T$."}
+{"k": "ba2f55210df1b6a3c8a922063094752d", "t": "Un bloque de 0.50 kg unido a un resorte de constante 200 N/m oscila horizontalmente sobre una superficie sin rozamiento. ¿Cuál es el periodo de la oscilación?"}
+{"k": "2cc259c6bc737d80957b28f0206b8d94", "t": "0.050 s"}
+{"k": "a186408a89898ace213b30284072424f", "t": "0.314 s"}
+{"k": "d1769e9898715feff19e1106440f4dbc", "t": "3.18 s"}
+{"k": "ee54889e34cff067a82d29c251b94253", "t": "20 s"}
+{"k": "4275d18d169e7d31b36ebe02321d7aea", "t": "El periodo depende tanto de la masa como de la constante del resorte."}
+{"k": "1e48935f3d24cd584df5630b53b1aaed", "t": "Tenga cuidado de distinguir periodo, frecuencia y frecuencia angular."}
+{"k": "3bb2fb6cf60c53cf261760d09e164633", "t": "$T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.50/200}=2\\pi(0.0500)=0.314$ s. El valor 3.18 es la frecuencia en Hz y 20 es la frecuencia angular en rad/s."}
+{"k": "8ce2e95f9e0cdb82fdfde3c426a973cd", "t": "Un bloque oscila horizontalmente unido a un resorte ideal. En el instante en que el bloque está en su desplazamiento máximo respecto del equilibrio, ¿qué afirmación es correcta?"}
+{"k": "620833116b465adca5beed3dae11307d", "t": "La rapidez del bloque es máxima y su aceleración es cero."}
+{"k": "4e7ddb73f9a6ec14841377a73a829568", "t": "La energía cinética del bloque y la energía potencial del resorte son ambas cero."}
+{"k": "c4d80b10ed20674e3f752ad824072f34", "t": "La energía cinética del bloque es máxima y la energía del resorte es cero."}
+{"k": "5c27205bcac0bfd395f5cfcd508e3d33", "t": "La rapidez del bloque es cero y la magnitud de su aceleración es máxima."}
+{"k": "c7a7a1aecefdf998f52620460b0ede4f", "t": "En el punto de retorno el bloque se detiene momentáneamente."}
+{"k": "ff8474596661ad80da7c242361cabb83", "t": "La fuerza recuperadora es proporcional al desplazamiento."}
+{"k": "43178787de81f0b3fb5eeb92bb13f901", "t": "Allí toda la energía es energía potencial del resorte, y $a=-kx/m$ es máxima."}
+{"k": "e25db1e334653a50a37f928bf6d95024", "t": "En el desplazamiento máximo (el punto de retorno) el bloque está momentáneamente en reposo, así que su energía cinética es cero y toda la energía está almacenada en el resorte. La fuerza recuperadora $F=-kx$ es máxima allí, así que la magnitud de la aceleración también es máxima. Las dos energías no pueden ser cero a la vez porque la energía total se conserva."}
+{"k": "0fe7b5bd238c72c1e086a6dd27b9a90e", "t": "Una masa de 0.40 kg cuelga en reposo de un resorte vertical y lo estira 0.049 m respecto de su longitud natural. Luego se tira de ella ligeramente hacia abajo y se suelta para que oscile verticalmente. Use $g=9.8$ m/s$^2$. ¿Cuál es el periodo de oscilación? Responda en segundos."}
+{"k": "1620ef796ddf16042585c42916e641c9", "t": "Use el estiramiento en equilibrio para hallar la constante del resorte."}
+{"k": "ad060880e0d724170d9c2c26b601517b", "t": "En equilibrio, la fuerza del resorte es igual al peso."}
+{"k": "3e329a4b600656674c62e1cda76bf575", "t": "$k=mg/x$, y luego $T=2\\pi\\sqrt{m/k}$."}
+{"k": "d4c60f51a4d6f0713727bb79349ca6fb", "t": "En equilibrio, $kx=mg$, así que $k=0.40(9.8)/0.049=80$ N/m. Entonces $T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{0.40/80}=0.444$ s. (Equivalentemente, $T=2\\pi\\sqrt{x/g}$.)"}
+{"k": "1425be3b49d5069d13a3aed37f208f93", "t": "Un sistema masa-resorte ideal oscila con amplitud $A$. Se vuelve a poner en marcha el sistema con la amplitud duplicada a $2A$ (misma masa y mismo resorte). ¿Qué par describe correctamente el nuevo periodo y la nueva energía mecánica total en comparación con los originales?"}
+{"k": "81e3e5426f7301e9e1f830bb26de4b80", "t": "El periodo no cambia y la energía total se duplica."}
+{"k": "b5ee9c4233f3a470460c7726fb8bef98", "t": "El periodo se duplica y la energía total se duplica."}
+{"k": "e33da7c8e735a616f144b6d1838686e1", "t": "El periodo se duplica y la energía total se cuadruplica."}
+{"k": "861c742b0862962870205a0380f6bdad", "t": "El periodo no cambia y la energía total se cuadruplica."}
+{"k": "66076a6f541fa318a39ee80ca3ff5f81", "t": "¿Depende el periodo de la amplitud en un sistema masa-resorte?"}
+{"k": "dc5798ba5fb8001c16410f1a557201f5", "t": "La energía total es igual a la energía del resorte en el desplazamiento máximo."}
+{"k": "e496eb99c8839b250989622103b664bd", "t": "$E=\\tfrac12kA^2$ y $T=2\\pi\\sqrt{m/k}$."}
+{"k": "c7777f24b0f7c461aa26762a25ce6716", "t": "El periodo $T=2\\pi\\sqrt{m/k}$ no depende de la amplitud. La energía total es $E=\\tfrac12kA^2$, así que duplicar $A$ multiplica $E$ por 4."}
+{"k": "accc05701d9b23a88e81f82445789d81", "t": "Un bloque de 0.25 kg unido a un resorte de constante 100 N/m oscila sobre una superficie sin rozamiento con amplitud 0.080 m. ¿Cuál es la rapidez del bloque cuando está a 0.040 m de la posición de equilibrio? Responda en m/s."}
+{"k": "100d331eef599391e848b9ca66393880", "t": "Use la conservación de la energía mecánica entre el punto de retorno y la posición dada."}
+{"k": "d10202ce7df13b2a044a93c8757ea30a", "t": "La energía total es $\\tfrac12kA^2$; una parte es energía del resorte y otra es energía cinética."}
+{"k": "1edb19fd7c789370b1a48e6b4e7c5a83", "t": "$\\tfrac12kA^2=\\tfrac12kx^2+\\tfrac12mv^2$."}
+{"k": "7a5cd45f803d2eac0996c245de0df189", "t": "Conservación de la energía: $\\tfrac12kA^2=\\tfrac12kx^2+\\tfrac12mv^2$, así que $v=\\sqrt{k(A^2-x^2)/m}=\\sqrt{100(0.0064-0.0016)/0.25}=\\sqrt{1.92}=1.386$ m/s."}
+{"k": "3aed394241ab4896981043bf886b61e1", "t": "Un buceador desciende de 5 m a 10 m bajo la superficie de un lago. ¿Qué afirmación sobre la presión es correcta?"}
+{"k": "c3cf972d0b4f0552e98f1926974aed38", "t": "La presión manométrica se duplica, pero la presión absoluta aumenta menos del doble."}
+{"k": "e580f76d487dc85a70c775e20140a011", "t": "Tanto la presión manométrica como la presión absoluta se duplican."}
+{"k": "ed876a7a0af5d1f06fe980e70348fa9c", "t": "La presión manométrica no cambia y la presión absoluta se duplica."}
+{"k": "e7af044b170abc21418923bef956e22d", "t": "La presión manométrica se duplica y la presión absoluta no cambia."}
+{"k": "738ef95d7ca53f3de5a5a0e8fb859dda", "t": "La presión manométrica es la parte debida solo al agua."}
+{"k": "309a89e6c6c52e66669545c512a88e93", "t": "La presión absoluta incluye la atmósfera situada sobre la superficie."}
+{"k": "5f8e5818942f6c07ec15635c22bc390a", "t": "$P=P_{atm}+\\rho gh$."}
+{"k": "934958e76106294465e1b300bdd9bd0b", "t": "La presión manométrica es $\\rho gh$, que es proporcional a la profundidad y, por tanto, se duplica. La presión absoluta es $P_{atm}+\\rho gh$; el término atmosférico constante no se duplica, así que el total aumenta en un factor menor que 2."}
+{"k": "6a4cdd5612c5f923ce43d232f8c73a47", "t": "En un elevador hidráulico, el pistón pequeño tiene un área de 0.010 m$^2$ y el pistón grande un área de 0.50 m$^2$. Se aplica una fuerza de 200 N al pistón pequeño. ¿Qué fuerza de carga máxima puede soportar el pistón grande? Responda en newtons."}
+{"k": "b6119586e4a10c0372e88e2f46f7f395", "t": "La presión aplicada a un fluido encerrado se transmite por igual."}
+{"k": "491d2d1188050473567ad7cfea27fdf7", "t": "Iguale la presión bajo cada pistón."}
+{"k": "2b7865cda4a283bee2be420a70988d4b", "t": "$F_1/A_1=F_2/A_2$."}
+{"k": "29c90236e58aa077cc1a69d428b9db90", "t": "El principio de Pascal da $F_1/A_1=F_2/A_2$, así que $F_2=F_1(A_2/A_1)=200(0.50/0.010)=10000$ N, es decir, $1.0\\times10^4$ N."}
+{"k": "bb8c64bd30cede2706781ab23448c1c4", "t": "Un bloque uniforme de densidad 800 kg/m$^3$ flota en agua dulce (densidad 1000 kg/m$^3$). ¿Qué fracción del volumen del bloque está bajo la superficie del agua?"}
+{"k": "0e1a3f9422355b9afe6d53b976c5dc9c", "t": "0.20"}
+{"k": "04bd088be6c6f4228903a04eab7817db", "t": "0.64"}
+{"k": "1d464f4ecc27b72a9ec9055c27fd9fb9", "t": "0.80"}
+{"k": "004a9e0878ff83e6b91f50d50dad439d", "t": "1.25"}
+{"k": "615bfdb6ced93c3edbe29c4f0355292a", "t": "Sobre un objeto que flota, el empuje es igual a su peso."}
+{"k": "e3cf44977c426b2c06cfec5ca81461f0", "t": "Compare el peso del bloque con el peso del agua desalojada."}
+{"k": "3ecdb5328f5a2c77e7f916bafbbf7333", "t": "$\\rho_{block}V g=\\rho_{water}V_{sub}g$."}
+{"k": "f0a4fc54a1ae8102f007f07713104a4e", "t": "Para flotar se requiere $F_B=W$: $\\rho_{water}V_{sub}g=\\rho_{block}Vg$. Así, $V_{sub}/V=\\rho_{block}/\\rho_{water}=800/1000=0.80$. Un valor mayor que 1 sería imposible para un objeto que flota."}
+{"k": "d0932217781d62fa7850668995399916", "t": "El agua fluye por una tubería horizontal a 1.5 m/s donde el radio de la tubería es 0.020 m. Luego la tubería se estrecha hasta un radio de 0.010 m. ¿Cuál es la rapidez del agua en el tramo estrecho? Responda en m/s."}
+{"k": "4e51745cfd631db95bd614e830ceb612", "t": "Use la ecuación de continuidad para un fluido incompresible."}
+{"k": "ecfa152f33c3bfd58ffd81b7b19c5c63", "t": "El área de la sección transversal depende del cuadrado del radio."}
+{"k": "b1b20bb4e2c0942694b5106be0b679b6", "t": "$A_1v_1=A_2v_2$ con $A=\\pi r^2$."}
+{"k": "683bd1abe7da92569e7f6364240210fc", "t": "Continuidad: $A_1v_1=A_2v_2$ con $A=\\pi r^2$. Así, $v_2=v_1(r_1/r_2)^2=1.5(2)^2=6.0$ m/s. Reducir el radio a la mitad reduce el área a la cuarta parte y cuadruplica la rapidez."}
+{"k": "743dc753b1db7fc76e306e012a132183", "t": "El agua fluye de forma estacionaria por una tubería horizontal que se estrecha de un tramo ancho a un tramo estrecho. ¿Cómo es la presión en el tramo estrecho comparada con la del tramo ancho, y por qué?"}
+{"k": "3bf6860b0e2efbdba6ab8a49773c3d47", "t": "Es mayor, porque el agua se mueve más rápido."}
+{"k": "7a98d8e273c5f346e31651c72ef223f4", "t": "Es menor, porque el agua, que se mueve más rápido en el tramo estrecho, tiene más energía cinética por unidad de volumen."}
+{"k": "4021cbff348c201496b9f80e3b69c14e", "t": "Es la misma, porque la tubería es horizontal."}
+{"k": "d6c8c1bf7bb7325d1340de98d68edbaa", "t": "Es mayor, porque el mismo fluido se comprime en un área menor."}
+{"k": "6205254b662f281054ba7cc6e0e8624d", "t": "Decida primero dónde se mueve más rápido el agua (continuidad)."}
+{"k": "cd86465a657dc8ee4b7b4399634b5a27", "t": "Aplique la ecuación de Bernoulli a lo largo de la línea de corriente horizontal."}
+{"k": "44c9517831c76513d61b1b538942bf06", "t": "$P+\\tfrac12\\rho v^2$ es constante, así que mayor rapidez significa menor presión."}
+{"k": "2f6fe5b28b9385089ae9da5311e5ddce", "t": "Por continuidad, el agua se mueve más rápido en el tramo estrecho. Para una tubería horizontal, la ecuación de Bernoulli da $P+\\tfrac12\\rho v^2=$ constante, así que donde $v$ es mayor, $P$ es menor. Que la tubería sea horizontal solo significa que el término $\\rho gh$ no cambia; no hace que las presiones sean iguales."}
+{"k": "2402d7d77583d8ae9e6207cbdd29921d", "t": "Un objeto metálico de 2.0 kg cuelga de un dinamómetro. Cuando está completamente sumergido en agua (densidad 1000 kg/m$^3$), el dinamómetro marca 16.8 N. Use $g=9.8$ m/s$^2$. ¿Cuál es la densidad del metal? Responda en kg/m$^3$."}
+{"k": "3d13bb6411fc258d1af0c21d820b7432", "t": "La lectura del dinamómetro disminuye en el valor del empuje."}
+{"k": "2e641462145c7f0960baaa5772978a05", "t": "El empuje le da el volumen de agua desalojada, que es el volumen del objeto."}
+{"k": "4ed3805be5c936b4cfc401359a9b7b57", "t": "$B=\\rho_w V g$, y luego $\\rho=m/V$."}
+{"k": "73f3099d3da24652745442f1c7fef553", "t": "Peso $=2.0(9.8)=19.6$ N, así que el empuje es $B=19.6-16.8=2.8$ N. El volumen es $V=B/(\\rho_wg)=2.8/(1000\\times9.8)=2.857\\times10^{-4}$ m$^3$. Entonces $\\rho=m/V=2.0/2.857\\times10^{-4}=7000$ kg/m$^3$."}
+{"k": "b9990469dafc1751bf7ae3e7fbd80b83", "t": "Una carga puntual de $+3.0\\ \\mu\\text{C}$ y una carga puntual de $-5.0\\ \\mu\\text{C}$ están separadas 0.30 m en el vacío. Usando $k = 8.99\\times10^{9}\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, halle la magnitud de la fuerza eléctrica que cada una ejerce sobre la otra, en newtons."}
+{"k": "ad455f9e81b51f26d00f81482d1d0242", "t": "¿Qué ley da la fuerza entre dos cargas puntuales?"}
+{"k": "b7f98c08f9e2da636710fc3916989618", "t": "Convierta los microculombios a culombios antes de sustituir."}
+{"k": "799ebff2a9413d0808d0c8e7e8c27963", "t": "$F = k|q_1q_2|/r^2$."}
+{"k": "b5b928ff59772e4d6f92d7c79b7e467e", "t": "La ley de Coulomb da $F = k|q_1 q_2|/r^2 = (8.99\\times10^9)(3.0\\times10^{-6})(5.0\\times10^{-6})/(0.30)^2 = 1.498\\ \\text{N}$. La fuerza es atractiva porque las cargas tienen signos opuestos. Por la tercera ley de Newton, cada carga experimenta una fuerza de esta misma magnitud."}
