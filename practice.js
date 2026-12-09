@@ -707,20 +707,50 @@
   /* fixed: a problem of a running set (custom, review): marked within the set, then on to the set's next problem */
   /* one archive problem: its paper drawn with pdf.js, the solution a link, and the learner marks how it went (solved,
      partly, not solved). It counts toward the field's rating (unit '<field>/*') like a competition problem. */
+  /* an archive problem's text: its paper's file (tools/archive-text/site-text.mjs), problem n for `<paper>-Q<n>`, else
+     every problem of the paper; the reader's language when the text has it, else English, else the paper's own */
+  const paperTexts=new Map();
+  /* the archive text's **bold** and *italic*, outside $…$ math */
+  const mdLite=h=>h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(>])\*([^*\s][^*]*?)\*(?=[\s.,;:)!?<]|$)/g,'$1<i>$2</i>')).join('');
+  async function paperText(item){
+    const m=String(item.id).match(/^(.*)-Q([0-9A-Za-z.]+)$/),base=m?m[1]:item.id;
+    if(!paperTexts.has(base))paperTexts.set(base,fetch('practice/paper-text/'+encodeURIComponent(base)+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
+    const d=await paperTexts.get(base);if(!d||!d.problems?.length)return '';
+    const probs=m?d.problems.filter(p=>p.n===m[2]):d.problems;if(!probs.length)return '';
+    const has=l=>probs.every(p=>p.blocks.every(b=>typeof b.text[l]==='string'));
+    const lang=[state.lang,'en',d.src,'ko'].find(has);if(!lang)return '';
+    const fig=id=>{const f=d.figs[id];return f?`<figure><img src="practice/paper-fig/${f.f.split('/').map(encodeURIComponent).join('/')}" width="${f.w}" height="${f.h}" alt="" loading="lazy"></figure>`:'';};
+    return probs.map(p=>{
+      const head=probs.length>1||p.title?`<h3 class="ptitle">${probs.length>1?esc(p.n)+'. ':''}${esc(p.title?.[lang]||p.title?.en||'')}</h3>`:'';
+      return head+p.blocks.map(b=>{
+        const pre=b.label!=null?`<p class="plabel"><b>${esc(b.label)}.</b>${b.points!=null?` (${esc(b.points)})`:''}</p>`:'';
+        return pre+String(b.text[lang]).split(/(\{\{fig:[a-z0-9_-]+\}\})/i).map(x=>{const f=x.match(/^\{\{fig:([a-z0-9_-]+)\}\}$/i);return f?fig(f[1]):x.trim()?mdLite(textHtml(x)):'';}).join('');
+      }).join('');
+    }).join('');
+  }
   function paperShow(item){
     const s=state.session,daily=isDaily(s),ko=state.lang==='ko',pref=ko&&item.paperKo?item.paperKo:item.paper,sol=ko&&item.solKo?item.solKo:item.sol;
     const langs=[[item.paper,'English'],...(item.paperKo?[[item.paperKo,'한국어']]:[])].filter(([u])=>u);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>
-      ${item.whole?`<p class="src">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
+      ${item.whole?`<p class="src pwhole">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
       <div class="langrow">${tr('paper')}: ${langs.map(([u,l])=>`<button type="button" class="${u===pref?'cur':''}" data-pdf="${esc(u)}">${l} PDF</button>`).join('')} <a href="${esc(pref)}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
-      <div id="pdf" class="pdf" role="document" aria-label="${esc(contestLabel(item.c)+' '+item.year+' '+item.code)}"><p class="src">${tr('loading')}</p></div>
+      <div class="q" id="qtext"><p class="src">${tr('loading')}</p></div>
+      <div id="pdf" class="pdf" hidden role="document" aria-label="${esc(contestLabel(item.c)+' '+item.year+' '+item.code)}"><p class="src">${tr('loading')}</p></div>
       <div id="feedback"></div>${toolsHtml({id:item.id,kind:'contest',c:item.c})}
       <div class="foot"><span class="src">${sol?`${tr('solution')}: <a href="${esc(sol)}" target="_blank" rel="noopener">PDF ↗</a>`:tr('noContestSol')}</span>
         <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="part">${tr('paperPartly')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span></div></div>`;
     const pace={id:item.id,s:item.s};startPace(pace);wireTools({id:item.id,kind:'contest',c:item.c},contestLabel(item.c)+' '+item.year+' · '+item.code);
-    showPdf(pref);
-    $('app').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{showPdf(b.dataset.pdf);$('openPdf').href=b.dataset.pdf;$('app').querySelectorAll('[data-pdf]').forEach(x=>x.classList.toggle('cur',x===b));});
+    /* the problem's text and figures (practice/paper-text, from the archive text) instead of the whole paper; the paper
+       is drawn only when there is no text or the reader taps a PDF button */
+    const job=state.paperJob=(state.paperJob||0)+1;
+    paperText(item).then(html=>{
+      if(state.paperJob!==job||!$('qtext'))return;
+      if(html){$('qtext').innerHTML=html;$('app').querySelector('.pwhole')?.remove();typeset($('qtext'));$('app').querySelectorAll('[data-pdf]').forEach(b=>b.classList.remove('cur'));}
+      else{$('qtext').remove();$('pdf').hidden=false;showPdf(pref);}
+      reportHeight();
+    });
+    $('app').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{$('pdf').hidden=false;showPdf(b.dataset.pdf);$('openPdf').href=b.dataset.pdf;$('app').querySelectorAll('[data-pdf]').forEach(x=>x.classList.toggle('cur',x===b));});
     $('quit').onclick=s?s.back||(()=>todayHome()):listHome;
     $('skip').onclick=()=>{if(s?.answered)return;record(item.id,'contest',item.u,item.s,'skip');if(s){s.skipped=(s.skipped||0)+1;s.n--;next();return;}listHome();};
     $('next').onclick=()=>s?next():listHome();
@@ -1199,6 +1229,9 @@
       if(!it||!state.contests.find(c=>c.key===key).problems.some(x=>x.id===it.pdf)){contestShow(key);return;}
       contestShow(key,null,it);return true;
     }
+    /* a rated archive problem (practice/problemset.json): its text and figures, the paper one tap away */
+    const paper=(await allPaperItems().catch(()=>[])).find(i=>i.id===id);
+    if(paper){state.mode='list';state.session=null;paintTabs();paperShow(paper);return true;}
     try{items=await trackItems(key);}catch(e){todayHome();return;}
     const it=items.find(i=>i.id===id);if(!it){tracksHome();return;}
     await trackStart(key,it.syl,{noIntro:true});const s=state.session;if(!s)return;

@@ -125,7 +125,7 @@ test('the top menu: Home, Learn (with practice), Classes & clubs, Workshop, Olym
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
       assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:on==='#/workshop'?['#/classes']:on?[on]:[],hash);
     }
-    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급·동아리','올림피아드','커뮤니티','나']:['Home','Learn','Classes & clubs','Olympiad','Community','Me']);
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급','올림피아드','커뮤니티','나']:['Home','Learn','Classes','Olympiad','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
     assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');
@@ -156,8 +156,8 @@ test('the Learn bar: practice, roadmap, courses, guide, lab, in that order; old 
     for(const hash of ['#/learn/practice','#/learn/practice?item=ap1-q3','#/learn/physics/search','#/ranking']){assert.equal(a.run(`siteSection("learn",${JSON.stringify(hash)})`),'learn',hash);assert.deepEqual(Array.from(bar('learn',hash.split('?')[0])).filter(([,x])=>x).map(([h])=>h),['#/learn/practice'],hash);}
     for(const hash of ['#/workshop/make','#/workshop/create'])assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x),[],'the makers left the Learn bar: '+hash);
     const ws=bar('workshop','#/workshop/storage');
-    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/classes','#/workshop/make','#/workshop/paper','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','학급·동아리','문제 제작','시험지 제작','그림 제작','시뮬레이션 제작','작품 공유','보관함']:['Workshop home','Classes & clubs','Problems','Test papers','Figures','Simulations','Showcase','Storage']);
+    assert.deepEqual(Array.from(ws,([href])=>href),['#/workshop','#/workshop/make','#/workshop/paper','#/workshop/draw','#/workshop/create','#/workshop/share','#/workshop/storage']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("workshop").map(x=>x[1])')),language==='ko'?['워크샵 홈','문제 제작','시험지 제작','그림 제작','시뮬레이션 제작','작품 공유','보관함']:['Workshop home','Problems','Test papers','Figures','Simulations','Showcase','Storage']);
     assert.deepEqual(Array.from(ws).filter(([,x])=>x).map(([h])=>h),['#/workshop/storage']);
     for(const hash of ['#/workshop/share','#/workshop/share/12','#/workshop/share/user/3'])assert.deepEqual(Array.from(bar('workshop',hash)).filter(([,x])=>x).map(([h])=>h),['#/workshop/share'],hash);
   }

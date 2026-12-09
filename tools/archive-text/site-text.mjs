@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+/* The archive text for the site's practice pages, written at publish time (pages.yml, preview.yml), not committed:
+   <site>/practice/paper-text/<paper id>.json  {id, src, problems:[{n, title, blocks:[{label, points, text}]}], figs}
+   <site>/practice/paper-fig/<paper id>/<file>.png  the figures cut from the paper (tools/archive-text/figures)
+   practice.js (paperShow) shows a rated archive problem from these, text and figures only, instead of drawing the
+   whole paper with pdf.js; the PDF stays one tap away. A problem split out of a paper (`<paper id>-Q<n>`) reads its
+   paper's file and takes problem n.
+   Run: node tools/archive-text/site-text.mjs --site <published site directory> */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), RES = path.join(HERE, 'results');
+const at = process.argv.indexOf('--site'), site = at > 0 ? process.argv[at + 1] : null;
+if (!site) { console.error('usage: site-text.mjs --site <dir>'); process.exit(2); }
+const textDir = path.join(site, 'practice/paper-text'), figDir = path.join(site, 'practice/paper-fig');
+const ID = /^[a-z0-9][a-z0-9._-]{0,80}$/i;
+/* later batch files and .runN reruns win for the same paper */
+const recs = new Map();
+for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'pilot.jsonl').sort())
+  for (const line of fs.readFileSync(path.join(RES, f), 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    let r; try { r = JSON.parse(line); } catch { continue; }
+    if (r && ID.test(r.id || '') && Array.isArray(r.problems) && r.problems.length) recs.set(r.id, r);
+  }
+fs.mkdirSync(textDir, { recursive: true });
+let papers = 0, figs = 0;
+for (const [id, r] of recs) {
+  const out = { id, src: r.source_language || 'en', problems: [], figs: {} };
+  for (const fg of r.figures || []) {
+    const from = path.join(HERE, fg.file || ''), name = path.basename(fg.file || '');
+    if (!ID.test(fg.id || '') || !/^[\w.-]+\.png$/.test(name) || !fs.existsSync(from)) continue;
+    fs.mkdirSync(path.join(figDir, id), { recursive: true });
+    fs.copyFileSync(from, path.join(figDir, id, name));
+    out.figs[fg.id] = { f: `${id}/${name}`, w: fg.width | 0, h: fg.height | 0 };
+    figs++;
+  }
+  for (const p of r.problems)
+    out.problems.push({ n: String(p.n ?? ''), title: p.title || null,
+      blocks: (p.blocks || []).map(b => ({ label: b.label ?? null, points: b.points ?? null, text: b.text || {} })) });
+  fs.writeFileSync(path.join(textDir, id + '.json'), JSON.stringify(out));
+  papers++;
+}
+console.log(`paper text: ${papers} papers, ${figs} figures → ${path.relative(process.cwd(), textDir)}`);

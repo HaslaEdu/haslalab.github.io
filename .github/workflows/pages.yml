@@ -48,6 +48,8 @@ jobs:
             /*
             !/tools/
             /tools/seo/
+            /tools/archive-text/
+            !/tools/archive-text/work/
             !/node_modules/
             !/community/
             !/tests/
@@ -69,6 +71,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/site"
           rsync -a --prune-empty-dirs --exclude .git --exclude .github --exclude tools/ --exclude node_modules/ --exclude /community/ --exclude /tests/ --exclude '/pdfx/**.pdf' ./ "$RUNNER_TEMP/site/"
+          # practice's archive problems as text and figures (practice/paper-text, practice/paper-fig), not whole PDFs
+          node tools/archive-text/site-text.mjs --site "$RUNNER_TEMP/site" || echo "::warning::paper text not built; practice falls back to the PDFs"
           du -sh "$RUNNER_TEMP/site"; find "$RUNNER_TEMP/site" -type f | wc -l
       # One artifact name per attempt: a re-run keeps the earlier attempts' artifacts.
       - id: upload
