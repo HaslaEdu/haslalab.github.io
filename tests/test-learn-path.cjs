@@ -107,25 +107,25 @@ test('the search page forwards only a valid topic and difficulty to the search f
   q=new URLSearchParams(src.split('?')[1]);assert.equal(q.get('subject'),null);assert.equal(q.get('stars'),null);
 });
 
-test('the top menu: Home, Learn (with practice), Classes & clubs, Classes & Workshop, Olympiad, Community; the current one is marked',()=>{
+test('the top menu: Home, Learn (with practice), Classes & clubs, Workshop, Olympiad, Community; the current one is marked',()=>{
   const a=app('#/');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     for(const [active,hash,on] of [['home','#/',null],['learn','#/learn/physics','#/learn/practice'],['learn','#/learn/lab','#/learn/practice'],['learn','#/learn/practice','#/learn/practice'],['learn','#/learn/practice?item=ap1-q3','#/learn/practice'],
-      ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['classes','#/classes','#/workshop'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
+      ['learn','#/learn/physics/search','#/learn/practice'],['learn','#/ranking','#/learn/practice'],['classes','#/classes','#/classes'],['comps','#/comps','#/olympiad'],['comps','#/archive/books/phys','#/olympiad'],['comps','#/lab','#/olympiad'],['weekly','#/monthly','#/olympiad'],
       ['olympiad','#/olympiad','#/olympiad'],['workshop','#/workshop','#/workshop'],['workshop','#/workshop/make','#/workshop'],['learn','#/problems?tab=rank','#/learn/practice'],['community','#/community','#/community'],['about','#/about',null],['me','#/me',null]]){
       a.context.location.hash=hash;a.run(`paintPageChrome(${JSON.stringify(active)})`);
       const top=active==='home'?'#/':on;
-      assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/workshop','#/olympiad','#/community'],hash);
+      assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/classes','#/workshop','#/olympiad','#/community'],hash);
       assert.equal((a.nav().match(/class="on"/g)||[]).length,top?1:0,hash);
       if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
-      /* the phone bar: Home, Learn, Classes & Workshop, Olympiad, Community, Me */
+      /* the phone bar: Home, Learn, Classes & clubs, Olympiad, Community, Me; a Workshop page lights Classes & clubs there */
       const phone=a.run('window.HL_SITE_MENU');
-      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/workshop','#/olympiad','#/community','#/me'],hash);
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/classes','#/olympiad','#/community','#/me'],hash);
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
-      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:on?[on]:[],hash);
+      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:on==='#/workshop'?['#/classes']:on?[on]:[],hash);
     }
-    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급·워크샵','올림피아드','커뮤니티','나']:['Home','Learn','Workshop','Olympiad','Community','Me']);
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','학급·동아리','올림피아드','커뮤니티','나']:['Home','Learn','Classes & clubs','Olympiad','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
     assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');

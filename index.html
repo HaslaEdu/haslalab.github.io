@@ -11536,8 +11536,9 @@ function sitePlace(active,hash){
   if(active==="home")return "home";
   if(active==="me")return "me";
   if(active==="community")return "community";
-  /* one place: 학급·워크샵 (the classes and the Workshop's makers share a menu item and a bar) */
-  if(active==="classes"||active==="workshop")return "classes";
+  /* 학급·동아리 and 워크샵 are two menu items; they share the section bar (the classes link is on the Workshop's bar) */
+  if(active==="classes")return "classes";
+  if(active==="workshop")return "workshop";
   if(active==="practice"||active==="learn")return "learn";
   return siteSection(active,hash)||"";
 }
@@ -11562,15 +11563,16 @@ function sectionLinks(section){
     ["#/workshop/share",wsTitle("share"),h=>/^#\/workshop\/share(\/|$)/.test(h)],["#/workshop/storage",wsTitle("storage"),h=>h==="#/workshop/storage"]];
   return [];
 }
-/* the top-menu places, and the five on a phone's bottom bar (홈 · 연습 · 올림피아드 · 커뮤니티 · 나; Learn is home's first link).
+/* the top-menu places (홈 · 학습 · 학급·동아리 · 워크샵 · 올림피아드 · 커뮤니티) and the phone's bottom bar
+   (홈 · 학습 · 학급·동아리 · 올림피아드 · 커뮤니티 · 나; the Workshop is on the classes' section bar).
    The rated olympiad problems (#/problems) are a tab of practice, so the menu marks practice there. */
 function siteMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/workshop","classes",d.navClassWs],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClass],["#/workshop","workshop",d.navWork],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/workshop","classes",d.navClassWsShort],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClass],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11592,7 +11594,7 @@ function paintPageChrome(active){
   nav.setAttribute("aria-label",lang==="ko"?"주요 메뉴":"Main menu");
   nav.innerHTML=siteMenu().map(([href,key,label])=>`<a href="${href}"${key===place?' class="on" aria-current="page"':""}>${label}</a>`).join("");
   /* the phone's bottom bar (site-ux.js draws it from this list) */
-  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place}))};
+  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place||(key==="classes"&&place==="workshop")}))};   /* the phone has no Workshop item: its pages light 학급·동아리 */
   const home=document.getElementById("siteHome");
   if(home){home.setAttribute("aria-label",lang==="ko"?"HaslaLab 홈":"HaslaLab home");if(place==="home")home.setAttribute("aria-current","page");else home.removeAttribute?.("aria-current");}
   const about=document.getElementById("footAbout");if(about)about.textContent=d.navAbout;
