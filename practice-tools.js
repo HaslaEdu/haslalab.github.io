@@ -38,8 +38,10 @@
 
   /* ── suggested time per problem from its step (1–10): 1.5 min for the easiest school items, 8 min for the hardest
      olympiad items. A Korean exam item keeps its own time when it has one. ── */
-  const PACE=[0,90,90,120,150,180,240,300,360,420,480];
-  const paceFor=item=>{const s=Math.max(1,Math.min(10,Math.round(Number(item?.s)||3)));return num(item?.sec)&&item.sec>0?item.sec:PACE[s];};
+  /* seconds by step; a choice question takes three quarters of that (a short one-step problem is a minute or so) */
+  const PACE=[0,45,60,60,75,90,120,150,180,240,300];
+  const paceFor=item=>{if(num(item?.sec)&&item.sec>0)return item.sec;const s=Math.max(1,Math.min(10,Math.round(Number(item?.s)||3)));
+    const mc=item?.type==='mc'||Array.isArray(item?.ch)&&item.ch.length>1;return mc?Math.max(45,Math.round(PACE[s]*0.75/15)*15):PACE[s];};
   const clock=sec=>{sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');};
 
   /* ── custom set: filter the loaded items, then put unsolved and not-recently-seen ones first, shuffled ──

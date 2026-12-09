@@ -1025,7 +1025,9 @@
   function mfPalette(vs){
     const btn=(label,tex,cls)=>`<button type="button" class="mfk${cls?' '+cls:''}" data-tex="${esc(tex)}">${label}</button>`;
     const sym=vs.map(v=>btn(math(MI().texVar(v)),MI().texVar(v),'sym')),ops=MF_OPS.map(([l,t])=>btn(esc(l),t)),gr=MF_GREEK.map(g=>btn(MI().GREEK_CHAR[g]||g,'\\'+g)),tr2=MF_TRIG.map(([l,t])=>btn(esc(l),t));
-    const tabs=[sym,ops,gr,tr2],names=tr('mfTabs'),first=vs.length?0:1;
+    const dig=['7','8','9','4','5','6','1','2','3','0','.'].map(d=>btn(d,d,'dig')).concat([btn('×10ⁿ','\\times10^{#?}'),btn('−','-')]);
+    const touch=matchMedia('(pointer:coarse)').matches;
+    const tabs=[dig,sym,ops,gr,tr2],names=['123',...tr('mfTabs')],first=touch?0:vs.length?1:2;
     return `<div class="keypad mfpal"><div class="mftabs" role="tablist">${names.map((n,i)=>tabs[i].length?`<button type="button" role="tab" class="mftab" data-tab="${i}" aria-selected="${i===first}">${esc(n)}</button>`:'').join('')}
       <button type="button" class="mfk op mfdel" data-cmd="deleteBackward" aria-label="${tr('mfBack')}">⌫</button></div>
       ${tabs.map((t,i)=>t.length?`<div class="mfkeys" role="tabpanel" data-pane="${i}"${i===first?'':' hidden'}>${t.join('')}</div>`:'').join('')}</div>`;
@@ -2875,6 +2877,13 @@
         ${list.length?`<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="ptier">${tr('lsTier')}</th><th class="ptitle">${tr('lsProb')}</th><th class="parea">${tr('lsArea')}</th><th class="psrc">${tr('ls_src')}</th><th class="pstate">${tr('lsState')}</th></tr></thead>
           <tbody>${shown.map(row).join('')}</tbody></table></div>${pager}`:`<p class="pempty">${tr('lsEmpty')}</p>`}`;
       typeset($('app'));
+      /* the titles are the problems' first lines in their source language: swapped for the translation written ahead of time */
+      const want=shown.filter(i=>i.kind!=='paper'&&i.kind!=='ws'),tok=F.tok={};
+      if(want.length&&state.lang!=='en'){const keysOf=i=>i.q?[i.q]:(i.b||[]).filter(b=>b.p).map(b=>segText(b.p)),all=want.flatMap(keysOf);
+        aiTranslate(all).then(out=>{if(F.tok!==tok)return;const m=new Map(all.map((t,k)=>[t,out[k]]));
+          for(const i of want){const parts=keysOf(i).map(t=>m.get(t));if(!parts.length||parts.some(x=>!x))continue;
+            const b=$('app').querySelector(`tr[data-li="${CSS.escape(i.id)}"] td.ptitle button`);if(!b)continue;b.innerHTML=esc(shortTex(parts.join(' '),90));typeset(b);}
+          reportHeight();});}
       const again=()=>{F.page=1;paint();};
       $('app').querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{F.area=b.dataset.la;again();});
       $('app').querySelectorAll('select[data-lf]').forEach(x=>x.onchange=()=>{F[x.dataset.lf]=x.value;again();});

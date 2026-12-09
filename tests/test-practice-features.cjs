@@ -24,8 +24,8 @@ test('review queue: a miss or a hinted answer is due the next day; right answers
 });
 
 test('suggested time: 1.5 min for the easiest step up to 8 min for the hardest; an item’s own time wins',()=>{
-  assert.equal(T.paceFor({s:2}),90);assert.equal(T.paceFor({s:10}),480);assert.equal(T.paceFor({s:7}),300);
-  assert.equal(T.paceFor({s:4,sec:85}),85);assert.equal(T.paceFor({}),120);
+  assert.equal(T.paceFor({s:2}),60);assert.equal(T.paceFor({s:10}),300);assert.equal(T.paceFor({s:7}),150);assert.equal(T.paceFor({s:6,type:'mc'}),90);
+  assert.equal(T.paceFor({s:4,sec:85}),85);assert.equal(T.paceFor({}),60);
   for(let s=2;s<10;s++)assert.ok(T.PACE[s+1]>=T.PACE[s]);
   assert.equal(T.clock(75),'1:15');assert.equal(T.clock(480),'8:00');
 });

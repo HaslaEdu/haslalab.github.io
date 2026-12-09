@@ -164,8 +164,11 @@
     else return null;
     if(unit&&!UNIT.test(unit))return null;
     /* a unit written inside the math ($12\ \mathrm{m/s}$): split it off the end */
-    let body=tex.trim();const tail=/^(.*?)(?:\\[ ,;]|\s)*\\(?:mathrm|text)\{([^{}]*)\}\s*$/.exec(body);
-    if(tail&&/[\d}]\s*(?:\\[ ,;]|\s)*$/.test(tail[1].trim())){body=tail[1];unit=(tail[2]+' '+unit).trim();}
+    let body=tex.trim();const tail=/^(.*?)(?:\\[ ,;]|\s)*\\(?:mathrm|text)\{([^{}]*)\}(\^\{?[-−]?\d+\}?)?\s*$/.exec(body);
+    if(tail&&/[\d}]\s*(?:\\[ ,;]|\s)*$/.test(tail[1].trim())){body=tail[1];unit=(tail[2]+(tail[3]?'^'+tail[3].replace(/[\^{}]/g,'').replace('−','-'):'')+' '+unit).trim();}
+    /* ohms after a number (6\,\Omega) is a unit; e raised to a power is Euler's number */
+    const ohm=/^(.*?[\d}])(?:\\[ ,;]|\s)*\\Omega\s*$/.exec(body);if(ohm){body=ohm[1];unit=('Ω '+unit).trim();}
+    body=body.replace(/(^|[^\\a-zA-Z])e\^\{([^{}]*)\}/g,'$1\\exp\\left($2\\right)').replace(/(^|[^\\a-zA-Z])e\^(-?\d)/g,'$1\\exp\\left($2\\right)');
     let ast;try{ast=parse(fromLatex(body));}catch(e){return null;}
     const vs=[...vars(ast)];
     if(!vs.length){let v;try{v=evaluate(ast,{});}catch(e){return null;}return Number.isFinite(v)?{kind:'num',value:v,unit,tex:body}:null;}
