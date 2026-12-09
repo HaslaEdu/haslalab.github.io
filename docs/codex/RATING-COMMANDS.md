@@ -42,8 +42,8 @@ PR #726의 rating-design.md 방식 그대로, 로컬에 있는 Carroll & Ostlie 
 ## D. 오늘의 문제 번역: 영어·한국어 외 11개 언어 (Codex 클라우드)
 
 영어·한국어·일본어는 끝났다. 남은 언어는 zh, es, hi, vi, id, pt, fr, de, ru, bn이다.
-AP·JEE·F=ma·USAPhO(id가 ap1-, ap2-, apce-, apcm-, jeem-, jeea-, fma-, usapho-)는 영어 시험이라 번역하지 않는다.
-그래서 언어마다 할 묶음은 batch-01~12(batch-12는 wopho 줄만)와 batch-16의 univ 줄뿐이다(약 3,900문장). batch-13·14·15·17은 하지 않는다.
+AP·JEE(id가 ap1-, ap2-, apce-, apcm-, jeem-, jeea-)는 영어 시험이라 번역하지 않는다. F=ma·USAPhO 같은 올림피아드·경시대회는 번역한다.
+그래서 언어마다 batch-13은 하지 않고, batch-12는 wopho 줄, batch-14·15는 fma 줄, batch-16은 univ·usapho 줄, batch-17은 전부 한다.
 미리 번역해 두면 사이트가 AI 번역 API를 부르지 않는다. 아래 문장에서 `ja`와 `batch-01`만 바꿔서 보낸다.
 일본어(ja)는 Claude 세션이 batch-01부터 하고 있으니 batch-05부터 보내면 된다.
 ```

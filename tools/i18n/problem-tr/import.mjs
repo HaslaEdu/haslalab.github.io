@@ -46,7 +46,7 @@ if (fs.existsSync(rdir)) for (const lang of fs.readdirSync(rdir).sort()) {
     });
   }
 }
-const need = lang => [...src.values()].filter(s => s.from !== lang && (lang === 'ko' || !EN_EXAM.test(s.id || ''))).length;   /* AP, JEE, F=ma, USAPhO stay English */
+const need = lang => [...src.values()].filter(s => s.from !== lang && (lang === 'ko' || !EN_EXAM.test(s.id || ''))).length;   /* AP and JEE stay English */
 for (const [lang, m] of Object.entries(tr)) console.log(`${lang}: ${m.size} / ${need(lang)} texts`);
 if (errors.length) { console.error(errors.length + ' refused line(s); nothing written:\n' + errors.slice(0, 200).join('\n')); process.exit(1); }
 if (check) process.exit(0);

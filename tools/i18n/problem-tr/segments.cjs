@@ -32,7 +32,8 @@ function items(){
   }
   return out;
 }
-/* English exams: their problems stay in English, so no other language needs them (Korean was done before this) */
-const EN_EXAM=/^(ap1|ap2|apce|apcm|jeem|jeea|fma|usapho)-/;
+/* English exams (AP, JEE): their problems stay in English, so no other language needs them (Korean was done before
+   this). Olympiads and contests, F=ma and USAPhO included, are translated. */
+const EN_EXAM=/^(ap1|ap2|apce|apcm|jeem|jeea)-/;
 module.exports={root,LANGS,keyOf,items,EN_EXAM};
 if(require.main===module){const I=items();let n=0,c={ko:0,en:0};for(const i of I)for(const s of i.segs){n++;c[i.from]+=s.text.length;}console.log(I.length,'items',n,'segments',c);}

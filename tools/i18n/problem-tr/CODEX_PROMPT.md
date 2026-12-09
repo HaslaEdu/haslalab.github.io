@@ -15,8 +15,9 @@ The owner tells you a **language** and a **batch**, for example `ja` and `batch-
    - `from`: the text's language, `ko` (Korean exams and transcribed competition papers) or `en` (HaslaLab's own problems)
    - `text`: the source text
 2. Skip every line whose `from` is the target language (a Korean text is not translated into Korean).
-   Also skip every line whose `id` starts with `ap1-`, `ap2-`, `apce-`, `apcm-`, `jeem-`, `jeea-`, `fma-` or `usapho-`:
-   AP, JEE, F=ma and USAPhO are English exams (JEE is sat only in India), so their problems stay in English.
+   Also skip every line whose `id` starts with `ap1-`, `ap2-`, `apce-`, `apcm-`, `jeem-` or `jeea-`: AP and JEE are
+   English exams (JEE is sat only in India), so their problems stay in English. Olympiad and contest problems,
+   F=ma (`fma-`) and USAPhO (`usapho-`) included, are translated.
    A batch with only such lines left needs no result file.
 3. Translate every other line into the target language and write the result file (see "Output"), one line per
    translated text, in the batch's order.
