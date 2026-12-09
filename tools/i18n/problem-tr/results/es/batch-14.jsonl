@@ -1,0 +1,487 @@
+{"k": "5b507915fabf85b5993b3ccc82cacdfb", "t": "Una varilla delgada de longitud $L=0.50$ m tiene una carga total $Q=4.0$ nC distribuida uniformemente. Halle la magnitud del campo en un punto del eje de la varilla situado a $d=0.25$ m más allá de uno de sus extremos. Responda en N/C."}
+{"k": "0e719ce3af95358f54af852686502a93", "t": "Divida la varilla en trozos $dq=(Q/L)\\,dx$ y sume sus campos: en el eje todos apuntan en el mismo sentido."}
+{"k": "1f457a4254e1d4593bb6b02269639bb0", "t": "$E=\\int_d^{d+L}\\frac{k(Q/L)\\,dx}{x^2}$."}
+{"k": "e7435aa4a31bcb5f53630e37723dab92", "t": "La integral da $E=\\frac{kQ}{d(d+L)}$."}
+{"k": "06d18e2083b292d6510bb8bf1234889b", "t": "$E=\\frac{kQ}{L}\\int_d^{d+L}\\frac{dx}{x^2}=\\frac{kQ}{d(d+L)}=\\frac{(8.99\\times10^9)(4.0\\times10^{-9})}{(0.25)(0.75)}\\approx192$ N/C."}
+{"k": "f2965c29afc1b878a6d6c5fabc6ef247", "t": "Una esfera aislante maciza de radio $R=0.10$ m tiene una carga $Q=2.0\\ \\mu\\text{C}$ distribuida uniformemente en su volumen. ¿Cuál es la magnitud del campo a $r=0.050$ m del centro? Responda en N/C."}
+{"k": "95f55a8748d34cf7385f3c90fd0d38af", "t": "Use la ley de Gauss con una esfera de radio $r<R$."}
+{"k": "de378c71411554ac4bdbca0c5a570568", "t": "La carga encerrada es $Q(r/R)^3$."}
+{"k": "295437fe2339781d93067fe8161b632a", "t": "Así, $E=kQr/R^3$."}
+{"k": "ed5082daf04425bf9f481b7a83bc8616", "t": "Gauss: $E\\cdot4\\pi r^2=Q(r/R)^3/\\varepsilon_0$, así que $E=kQr/R^3=(8.99\\times10^9)(2.0\\times10^{-6})(0.050)/(0.10)^3\\approx8.99\\times10^5$ N/C."}
+{"k": "23da066ae6610933e0996caf1306947f", "t": "Una línea recta muy larga tiene una carga $\\lambda=5.0$ nC/m. Halle la magnitud del campo a $0.20$ m de la línea. Responda en N/C."}
+{"k": "9cb442f5a8e2ae250ab351802e88d14f", "t": "Tome como superficie gaussiana un cilindro coaxial."}
+{"k": "5533ed08f1a5b95b2b3ad3b0c893e9cd", "t": "$E\\cdot2\\pi rL=\\lambda L/\\varepsilon_0$, así que $E=2k\\lambda/r$."}
+{"k": "b8026104fdadb7cfa33288dad1570429", "t": "$E=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}=\\frac{2k\\lambda}{r}=\\frac{2(8.99\\times10^9)(5.0\\times10^{-9})}{0.20}\\approx450$ N/C."}
+{"k": "4482cbbad870523ed8b772e97f2c2e45", "t": "Una corteza esférica delgada de radio $R$ tiene una carga $Q$ distribuida uniformemente. Se coloca una carga puntual $q$ en el centro de la corteza. ¿Cuál es la magnitud del campo a una distancia $r<R$ del centro?"}
+{"k": "a1735b6b6b6a8169053355fd27c28289", "t": "$\\dfrac{kq}{r^2}$"}
+{"k": "31d4989ebe9c80125c37d48537c653fc", "t": "$\\dfrac{k(Q+q)}{r^2}$"}
+{"k": "04059783893b129d925417c55e95e559", "t": "$0$"}
+{"k": "68a1e29023a7e4277f803984cdf08385", "t": "$\\dfrac{kQ}{R^2}$"}
+{"k": "97c0041338d1a9532b066436b553ca28", "t": "Dibuje una esfera gaussiana de radio $r<R$. ¿Qué cargas hay en su interior?"}
+{"k": "1fd8c1307e73869b7da85cdabd6d5ee7", "t": "La carga de la corteza está fuera de la superficie gaussiana."}
+{"k": "5519da6e4d69b91290cd69507a5ebe8e", "t": "Solo $q$ está dentro de una esfera gaussiana de radio $r<R$, y la corteza por sí sola no produce campo en su interior. Así, $E=kq/r^2$."}
+{"k": "1f47113bac2e1a1d616e47844348f3ff", "t": "Cargas de $+2.0$ nC, $+2.0$ nC, $-2.0$ nC y $+2.0$ nC están en los vértices de un cuadrado de lado $0.20$ m. ¿Cuál es el potencial eléctrico en el centro (con cero en el infinito)? Responda en V."}
+{"k": "e0c57906abccbc838812be5bf7875210", "t": "El potencial es un escalar: sume $kq/r$ para cada carga, con su signo."}
+{"k": "8ac4de3ec19588b9706e133d463a52e5", "t": "Cada vértice está a $a/\\sqrt2$ del centro."}
+{"k": "f91a9bf3d72827ec1e46344fc3b7e201", "t": "Cada vértice está a $r=0.20/\\sqrt2=0.1414$ m. $V=k(2+2-2+2)\\times10^{-9}/r=(8.99\\times10^9)(4.0\\times10^{-9})/0.1414\\approx254$ V."}
+{"k": "6fe1685e31f5b1ebcbfb31431a6ac777", "t": "¿Cuánto trabajo debe realizar un agente externo para traer lentamente una carga de $1.0\\ \\mu\\text{C}$ desde el infinito hasta un punto a $0.30$ m de una carga fija de $6.0\\ \\mu\\text{C}$? Responda en J."}
+{"k": "f0667fb36433928a8578a3ce90dc1aee", "t": "El trabajo es igual a la variación de energía potencial, $W=qV$."}
+{"k": "ce0db6d0a9548c9fa231a60ba37daa1b", "t": "$V=kQ/r$ en el punto final."}
+{"k": "56a9a5ec0437ecc34c9798855ad7ef37", "t": "$W=qkQ/r=(1.0\\times10^{-6})(8.99\\times10^9)(6.0\\times10^{-6})/0.30\\approx0.180$ J."}
+{"k": "52a2bee872ac8de617251f6d2746311a", "t": "En una región, el potencial es $V(x)=3x^2-2x$ (voltios, $x$ en metros). ¿Cuál es la componente $x$ del campo eléctrico en $x=2.0$ m? Responda en V/m (con su signo)."}
+{"k": "340dbcc3ef6a0641719941e23e7e78a6", "t": "$E_x=-\\dfrac{dV}{dx}$."}
+{"k": "33321d41d148a7661de39b1355c341dc", "t": "$\\dfrac{dV}{dx}=6x-2$."}
+{"k": "5df394c8f77d4e42c6dbe1703c742dd9", "t": "$E_x=-(6x-2)=-(12-2)=-10$ V/m: el campo apunta en la dirección $-x$."}
+{"k": "3adbe14025f55202eb49ce78cbb5a400", "t": "Un protón parte del reposo y se acelera mediante una diferencia de potencial de 500 V. ¿Cuál es su rapidez final? Responda en m/s."}
+{"k": "6cae253849fd1587ac98d58023046430", "t": "Energía: $qV=\\tfrac12 mv^2$."}
+{"k": "fda06f4131ba25ddbfe76a3d8fa0755f", "t": "Use $m_p=1.673\\times10^{-27}$ kg y $e=1.602\\times10^{-19}$ C."}
+{"k": "39b275b4506efedac22e70af7f053897", "t": "$v=\\sqrt{2eV/m_p}=\\sqrt{2(1.602\\times10^{-19})(500)/(1.673\\times10^{-27})}\\approx3.09\\times10^5$ m/s."}
+{"k": "32bba8246c0e30dbc850e59ac9a998dc", "t": "Se colocan tres cargas de $+1.0\\ \\mu\\text{C}$ cada una en los vértices de un triángulo equilátero de lado $0.10$ m. ¿Cuál es la energía potencial eléctrica de la configuración? Responda en J."}
+{"k": "3b43e2c80987a2d55e09f04e88cd236f", "t": "Sume $kq_iq_j/r_{ij}$ una vez por cada par."}
+{"k": "d4cbd883f1b2a1ba3be4a9b943cc1a07", "t": "Hay tres pares, todos a la misma distancia."}
+{"k": "27dc8eaad9becf04d99f08a098763df5", "t": "$U=3kq^2/a=3(8.99\\times10^9)(1.0\\times10^{-6})^2/0.10\\approx0.270$ J."}
+{"k": "1fe215834ce4136c5e219cc224445b2c", "t": "Una partícula se mueve a lo largo de una recta con posición $x(t)=2t^3-9t^2+12t+1$ (unidades SI). En el segundo instante en que la partícula está momentáneamente en reposo, ¿cuál es su aceleración?"}
+{"k": "dc628eb55744e702e214e37ef5c26677", "t": "$-6\\ \\text{m/s}^2$"}
+{"k": "e3f4d557a66b37d4ed3bc11e1347bf9a", "t": "$+12\\ \\text{m/s}^2$"}
+{"k": "eeead65430fc8f88ff72330087ffb2a3", "t": "$+6\\ \\text{m/s}^2$"}
+{"k": "f2e6896767b122e5240d84e8630af9b6", "t": "Momentáneamente en reposo significa que la velocidad, la derivada de la posición, es cero."}
+{"k": "f961909cba9aa2a7dbf5080dd709fdc3", "t": "Resuelva $v(t)=0$ para ambos instantes y luego derive de nuevo."}
+{"k": "cc7009f3e2e37ec08c6b9a48d0f70db3", "t": "$v=6t^2-18t+12=6(t-1)(t-2)$, así que el segundo instante es $t=2$ s; evalúe allí $a=dv/dt$."}
+{"k": "70364b326c33cc9e5dd6caaf33b66665", "t": "$v=dx/dt=6t^2-18t+12=6(t-1)(t-2)$, que se anula en $t=1$ s y $t=2$ s. Entonces $a=dv/dt=12t-18$. En $t=2$ s, $a=+6\\ \\text{m/s}^2$ (en $t=1$ s sería $-6$)."}
+{"k": "8b9818c73cff6da4315872809544688d", "t": "Una partícula sobre el eje $x$ tiene una aceleración que depende de la posición, $a=(3\\ \\text{s}^{-2})\\,x$. En $x=1.0$ m tiene velocidad $+2.0$ m/s. Halle su rapidez en $x=3.0$ m. Responda en m/s."}
+{"k": "368cdfdb1e328bac0c38cb2a39c24934", "t": "La aceleración se da en función de $x$, no de $t$; use $a=v\\,dv/dx$."}
+{"k": "b86eac209e69e362f76cc9e0e73896d9", "t": "Integre $v\\,dv=a\\,dx$ desde $x=1$ hasta $x=3$."}
+{"k": "b58177cf2e373f986da8cd686ce8bb83", "t": "$\\tfrac12 v^2-\\tfrac12 v_0^2=\\int_1^3 3x\\,dx$."}
+{"k": "2b3b30b2cd8d2c79f3c9745aebdace01", "t": "De $v\\,dv=a\\,dx=3x\\,dx$: $\\tfrac12v^2=\\tfrac12(2)^2+\\tfrac32(3^2-1^2)=2+12=14$. Así, $v=\\sqrt{28}\\approx5.29$ m/s. La respuesta final es aproximadamente 5.29 m/s."}
+{"k": "be1479b79938f2873b84dd6099fbd94a", "t": "Se lanza un proyectil desde un terreno llano con rapidez $v_0$ y un ángulo $\\theta$ sobre la horizontal, ignorando la resistencia del aire. Resulta que su alcance horizontal $R$ es exactamente cuatro veces su altura máxima $H$. ¿Cuánto vale $\\theta$?"}
+{"k": "00a8d062d2b895b0fb256c34b11ccf17", "t": "$30^\\circ$"}
+{"k": "d9c01779df97bc120cba2d4b017185f0", "t": "$53^\\circ$"}
+{"k": "4930558bac424b7750d0c42bdc08dd73", "t": "$60^\\circ$"}
+{"k": "34949a15666d287c1701c7ba19e22be6", "t": "$45^\\circ$"}
+{"k": "2aff93ca9a72dfb45efc5f8e0cadd5a8", "t": "Escriba $R$ y $H$ en función de $v_0$ y $\\theta$ y tome su cociente."}
+{"k": "b85cb17c38c1ce4c93b5cdc9720dbdf0", "t": "$R=v_0^2\\sin2\\theta/g$ y $H=v_0^2\\sin^2\\theta/(2g)$."}
+{"k": "0e1001b03f0f87cce02cd49d98e22e57", "t": "$R/H=4\\cot\\theta$; iguálelo a 4."}
+{"k": "b6f4fb822bdd39e8a039e5020801288a", "t": "$R=\\dfrac{v_0^2\\sin2\\theta}{g}$, $H=\\dfrac{v_0^2\\sin^2\\theta}{2g}$, así que $R/H=\\dfrac{2\\sin2\\theta}{\\sin^2\\theta}=4\\cot\\theta$. Igualando $R/H=4$ se obtiene $\\cot\\theta=1$, así que $\\theta=45^\\circ$. La opción correcta es la D."}
+{"k": "a62e57104e43daa12bbb35b97d15775e", "t": "Un bloque de 0.50 kg desliza sobre una superficie en la que la única fuerza horizontal es un arrastre $F=-bv$ con $b=0.20$ kg/s. Parte con $v_0=8.0$ m/s. ¿Qué distancia recorre hasta que su rapidez baja a 2.0 m/s? Responda en metros."}
+{"k": "fde1b63bcfa045e3b1c827bcd02dac12", "t": "Elimine el tiempo: escriba $dv/dt=v\\,dv/dx$."}
+{"k": "8947c08c9e69db2d5d5c59ffcaa8be8e", "t": "La segunda ley de Newton da $m\\,v\\,dv/dx=-bv$, así que $dv/dx$ es constante."}
+{"k": "9e4c2d8ccd6cfa4dfeeb069fc5279ad3", "t": "$x=(m/b)(v_0-v)$."}
+{"k": "d6b70ce5966dd92cb00931061b8cc76e", "t": "$m\\,dv/dt=-bv$ y $dv/dt=v\\,dv/dx$ dan $dv/dx=-b/m$. Integrando, $x=\\dfrac{m}{b}(v_0-v)=\\dfrac{0.50}{0.20}(8.0-2.0)=15$ m. La respuesta final es aproximadamente 15 m."}
+{"k": "4b667fc8b10a32708937278c08a71150", "t": "Una partícula que se mueve a lo largo de una recta tiene velocidad $v(t)=3t^2-12t$ en m/s. ¿Qué distancia total recorre entre $t=0$ y $t=5$ s?"}
+{"k": "023c4c7163cabf11a0c4a3beb23e0d1b", "t": "$25$ m"}
+{"k": "aefbca104c0fd364480acea366ce559a", "t": "$39$ m"}
+{"k": "6876a00b5c97144c5c9cc873c6af9229", "t": "$7$ m"}
+{"k": "a01545bf41d38b3941b7893b19a4a827", "t": "$57$ m"}
+{"k": "662400b919875046fec0391c21b639d4", "t": "La distancia y el desplazamiento difieren si la velocidad cambia de signo."}
+{"k": "db64a529acf5fad2a2a1b92a1b99320a", "t": "Halle cuándo $v=0$ e integre $|v|$ por tramos."}
+{"k": "93de98dc76ff24b58eb9f93eb6e54148", "t": "$x(t)-x(0)=t^3-6t^2$; $v<0$ para $0<t<4$ y $v>0$ para $4<t<5$."}
+{"k": "1f085767aa598fee5e00d4887f0851a8", "t": "$\\Delta x(t)=t^3-6t^2$. La velocidad es negativa hasta $t=4$ s: desplazamiento $-32$ m, así que distancia $32$ m. De 4 s a 5 s, $\\Delta x=-25-(-32)=+7$ m. Distancia total $=32+7=39$ m (el desplazamiento neto es solo $-25$ m)."}
+{"k": "ee3402e36488b79fc569a7ae679d684d", "t": "Se dispara un proyectil desde el pie de un plano inclinado liso que se eleva $30^\\circ$ sobre la horizontal. Su rapidez de lanzamiento es 20 m/s a $60^\\circ$ sobre la horizontal, en el plano vertical que contiene la línea de máxima pendiente. Usando $g=9.8$ m/s$^2$ y sin resistencia del aire, halle a qué distancia plano arriba (medida a lo largo de la pendiente) cae. Responda en metros."}
+{"k": "4e89d07c95da2e29b7b76694b1f10792", "t": "Elija ejes paralelo y perpendicular al plano inclinado y descomponga tanto $g$ como la velocidad de lanzamiento."}
+{"k": "5940fdc8f8a0cadba078ec0e33da4566", "t": "Perpendicular a la pendiente: $a_\\perp=-g\\cos30^\\circ$, componente de lanzamiento $v\\sin30^\\circ$. A lo largo de la pendiente: $a_\\parallel=-g\\sin30^\\circ$, componente de lanzamiento $v\\cos30^\\circ$."}
+{"k": "5d18d59c55a42025d671e792f69c8df4", "t": "Tiempo de vuelo $t=2v\\sin30^\\circ/(g\\cos30^\\circ)$, y luego $R=v\\cos30^\\circ\\,t-\\tfrac12 g\\sin30^\\circ\\,t^2$."}
+{"k": "838ce4492cf6d9449324cb8c6606414d", "t": "Respecto de la pendiente, el ángulo de lanzamiento es $30^\\circ$. El movimiento perpendicular da $t=\\dfrac{2v\\sin30^\\circ}{g\\cos30^\\circ}=2.36$ s. A lo largo de la pendiente, $R=v\\cos30^\\circ\\,t-\\tfrac12 g\\sin30^\\circ\\,t^2\\approx27.2$ m."}
+{"k": "b8e63f2e580d5c0862aac8ab7ba08120", "t": "Dos bloques de masa 3.0 kg y 5.0 kg cuelgan de los dos extremos de una cuerda ligera que pasa por una polea sin rozamiento y sin masa (una máquina de Atwood). Tome $g=9.8$ m/s$^2$. ¿Cuál es la tensión de la cuerda mientras los bloques aceleran?"}
+{"k": "4e3926960686ca4edb2a627407e51bf2", "t": "$36.75$ N"}
+{"k": "52f8bea2beb3f19e87b8850be19666af", "t": "$29.4$ N"}
+{"k": "0be87dfbfb4e71ef3daa9665f1c0c907", "t": "$49.0$ N"}
+{"k": "4297f1516681cd9c6184dce9ed135081", "t": "$39.2$ N"}
+{"k": "d26fe8863ad5178b86873db5d95e9957", "t": "Escriba la segunda ley de Newton para cada bloque por separado, con la misma magnitud de aceleración."}
+{"k": "6eb24c6a0f0ac10aa48635d72269cc73", "t": "Halle primero $a$: $a=(m_2-m_1)g/(m_1+m_2)$."}
+{"k": "6ff62eea65355476d9805352a4750584", "t": "$T=\\dfrac{2m_1m_2g}{m_1+m_2}$."}
+{"k": "222a51dbf716633c52d660af662fd629", "t": "$a=\\dfrac{(5-3)(9.8)}{8}=2.45$ m/s$^2$. Para el bloque más ligero, $T-m_1g=m_1a$, así que $T=3.0(9.8+2.45)=36.75$ N. Está entre los dos pesos (29.4 N y 49 N) y no es su promedio."}
+{"k": "4d2f8efe2be3e6a087412d6b5272b801", "t": "Un bloque de 2.0 kg parte del reposo sobre una superficie horizontal sin rozamiento. Sobre él actúa una fuerza horizontal $F(t)=8t-t^2$ (newtons, $t$ en segundos). Halle su rapidez en $t=4.0$ s. Responda en m/s."}
+{"k": "f6ab0c7ec68006541aa4f4f4819e0115", "t": "La fuerza varía con el tiempo, así que la aceleración no es constante."}
+{"k": "61df53a6101a7178baa3220f374c4da5", "t": "Divida entre la masa para obtener $a(t)$ e integre luego respecto del tiempo."}
+{"k": "241054e6e9246746ea1b5ba347038e8f", "t": "$v=\\int_0^4 (4t-\\tfrac12 t^2)\\,dt$."}
+{"k": "56c92e515eb42d985e487bd517738a03", "t": "$a=F/m=4t-\\tfrac12t^2$. $v=\\int_0^4(4t-\\tfrac12t^2)\\,dt=\\left[2t^2-\\tfrac{t^3}{6}\\right]_0^4=32-10.67=21.3$ m/s. (Equivalentemente, impulso $=\\int F\\,dt=42.7$ N s dividido entre 2.0 kg.) La respuesta final es aproximadamente 21.3 m/s."}
+{"k": "12cf564ccefdac686dd413b3c2ed678e", "t": "Un objeto de masa $m$ se suelta desde el reposo en un fluido que ejerce una fuerza de arrastre $-b\\mathbf v$, además de la gravedad. Sea $v_t=mg/b$ su rapidez terminal. ¿Cuál es su rapidez en el instante $t=m/b$ después de soltarlo?"}
+{"k": "ccb078f4e55a2edd03ce203039fd9a11", "t": "$v_t\\,e^{-1}$"}
+{"k": "024befb87df598e1bacaef71dec86b4f", "t": "$v_t\\,(1-e^{-2})$"}
+{"k": "68dd3ad9140e5e5a02aa61e2ffbd949d", "t": "$v_t\\,(1-e)$"}
+{"k": "cdd9149198389f9c8c5c1df809b4030b", "t": "$v_t\\,(1-e^{-1})$"}
+{"k": "085d2fcfc2624b4afb56758fabe19c0c", "t": "Escriba $m\\,dv/dt=mg-bv$ y resuelva esta ecuación de primer orden con $v(0)=0$."}
+{"k": "9e7e590ed04a043431227eb7d277df53", "t": "Separe variables: $dv/(v_t-v)=(b/m)\\,dt$."}
+{"k": "51adb24a95ff6173f596dc52c94ebd47", "t": "$v(t)=v_t\\,(1-e^{-bt/m})$; sustituya $t=m/b$."}
+{"k": "5e94464502e52ed534a40937cbea6348", "t": "$m\\,\\dfrac{dv}{dt}=mg-bv$ da $v(t)=\\dfrac{mg}{b}\\left(1-e^{-bt/m}\\right)=v_t(1-e^{-bt/m})$. En $t=m/b$ el exponente es $-1$, así que $v=v_t(1-1/e)\\approx0.63\\,v_t$. La opción correcta es la D."}
+{"k": "5a22dc6fcae908a1a1d1bd47cc2974d5", "t": "Un bloque desliza hacia abajo por un plano inclinado rugoso de ángulo $30^\\circ$ con coeficiente de rozamiento cinético $0.20$. Tomando $g=9.8$ m/s$^2$, ¿cuál es la magnitud de su aceleración pendiente abajo?"}
+{"k": "ba608b2304f8441388a96453b2c89e2a", "t": "$4.9$ m/s$^2$"}
+{"k": "97cbd54f3d3dcdd2088c88707e7c8613", "t": "$3.2$ m/s$^2$"}
+{"k": "56766e550f83baacfd80f1c821fb0975", "t": "$6.6$ m/s$^2$"}
+{"k": "1525b90c41bc02bdab41ce6442fa9a9c", "t": "$7.5$ m/s$^2$"}
+{"k": "c0c85c85141fb9ea1c3b11612b740802", "t": "El rozamiento se opone al deslizamiento, así que reduce la aceleración."}
+{"k": "cfe1c08490177030e07b20e9234424be", "t": "A lo largo de la pendiente: $ma=mg\\sin\\theta-\\mu mg\\cos\\theta$."}
+{"k": "7913182fe77f41f04e12ff2030bba58d", "t": "$a=g(\\sin30^\\circ-0.20\\cos30^\\circ)$."}
+{"k": "7eecd26806c9bca63c5bce20c30ca950", "t": "Fuerza normal $N=mg\\cos\\theta$, rozamiento $\\mu N$ pendiente arriba. $a=g(\\sin\\theta-\\mu\\cos\\theta)=9.8(0.500-0.2\\times0.866)\\approx3.2$ m/s$^2$. El valor 4.9 ignora el rozamiento; 6.6 suma el rozamiento en lugar de restarlo."}
+{"k": "9327976e44ad8ac0de28fca3f86fe005", "t": "Un bloque de 4.0 kg descansa sobre una mesa horizontal con coeficiente de rozamiento cinético 0.25. Una cuerda ligera va desde él, pasando por una polea sin rozamiento, hasta un bloque de 6.0 kg que cuelga libremente. Tras soltarlos, ¿cuál es la aceleración de los bloques? Use $g=9.8$ m/s$^2$."}
+{"k": "e318f39312e6978151f569f266d1e8ef", "t": "$5.88$ m/s$^2$"}
+{"k": "989d22bc89d8ed200d313c052e5a53ab", "t": "$3.43$ m/s$^2$"}
+{"k": "3a91e2a18af5d9b5276f47d6fab6d5f7", "t": "$4.41$ m/s$^2$"}
+{"k": "81f0c61a9416e51f4bf5f677067f4f12", "t": "El rozamiento actúa solo sobre el bloque de la mesa, con una fuerza normal igual a su propio peso."}
+{"k": "b806dbf6a1070dabfb7a06525811a5d3", "t": "Trate los dos bloques como un solo sistema a lo largo de la cuerda: fuerza neta $=m_2g-\\mu m_1g$."}
+{"k": "c9cd90ab284ec9d84c7a0db110a6fcf0", "t": "$a=(m_2g-\\mu m_1g)/(m_1+m_2)$."}
+{"k": "16625b4fef0b0d5364bbfb045c6b954d", "t": "La fuerza de rozamiento es $\\mu m_1g=0.25(4.0)(9.8)=9.8$ N. La fuerza impulsora neta es $6.0(9.8)-9.8=49$ N sobre una masa total de 10 kg, así que $a=4.9$ m/s$^2$. La opción correcta es la C."}
+{"k": "7507d9e83cf17acbd4890b03aa167c56", "t": "Una cuerda flexible uniforme de 2.0 m de longitud está sobre una mesa horizontal sin rozamiento con una cuarta parte de su longitud colgando por el borde, y se suelta desde el reposo. La cuerda se mantiene en contacto con el borde sin rozamiento. Usando $g=9.8$ m/s$^2$, halle la rapidez de la cuerda en el instante en que su último extremo abandona la mesa. Responda en m/s."}
+{"k": "dd40307ab2d623f7b59f5d7334a1142d", "t": "Solo la parte que cuelga es atraída por la gravedad, pero toda la cuerda acelera."}
+{"k": "85daa3c9fb11297bcade3b64055f693e", "t": "Si cuelga una longitud $x$, $M\\ddot x=(M x/L)\\,g$, así que $\\ddot x=gx/L$."}
+{"k": "722bf709724be5bfea1cf31e08350473", "t": "Use $\\ddot x=v\\,dv/dx$ e integre desde $x=L/4$ hasta $x=L$: $v^2=\\dfrac gL\\left(L^2-x_0^2\\right)$."}
+{"k": "5b7bac1b5f199c734b738523814c937c", "t": "Con una longitud $x$ colgando, $\\ddot x=\\dfrac{g}{L}x$. Entonces $v\\,dv=\\dfrac gL x\\,dx$ da $\\tfrac12v^2=\\dfrac{g}{2L}(L^2-x_0^2)$ con $x_0=L/4$. Así, $v^2=gL\\left(1-\\tfrac1{16}\\right)=9.8(2.0)(0.9375)=18.4$ y $v\\approx4.29$ m/s."}
+{"k": "a85065c7c71728c6f80c670175015722", "t": "Una fuerza $F(x)=3x^2-2x$ (newtons, $x$ en metros) actúa sobre una partícula a lo largo del eje $x$. ¿Cuánto trabajo realiza esta fuerza cuando la partícula se mueve de $x=1.0$ m a $x=3.0$ m?"}
+{"k": "96a2339ef4a2c4a8ab6a2efbe23451f3", "t": "$18$ J"}
+{"k": "dc44ff8ae6deffd95984d3907c91e002", "t": "$22$ J"}
+{"k": "2e5094c6c721fd6de7fd57c166f9cd72", "t": "$42$ J"}
+{"k": "870823611fd6c930461b24e11d639397", "t": "$26$ J"}
+{"k": "2894c4ae9b0fb3a8680f1121c6f672b0", "t": "Para una fuerza que depende de la posición, el trabajo es una integral, no la fuerza por la distancia."}
+{"k": "c9edbb2b78ffea15525bf723099bb0af", "t": "$W=\\int_{x_1}^{x_2}F\\,dx$; integre ambos términos."}
+{"k": "069fbd7e1c0d02926cdbcc95d589e1df", "t": "$W=[x^3-x^2]_1^3$."}
+{"k": "571843a9854936736275babde767aeb5", "t": "$W=\\int_1^3(3x^2-2x)\\,dx=\\left[x^3-x^2\\right]_1^3=(27-9)-(1-1)=18$ J. Usar $F(3)\\times2=42$ J, la suma de extremos $22$ J u omitir el término $-2x$ ($26$ J) son todos errores. La opción correcta es la A."}
+{"k": "6cdac35fe1efac5d0dea64645fcc13cd", "t": "Un bloque de 1.5 kg se lanza a 6.0 m/s sobre un piso rugoso cuyo coeficiente de rozamiento cinético crece con la distancia según $\\mu_k=(0.10\\ \\text{m}^{-1})\\,x$, donde $x$ es la distancia al punto de lanzamiento. Tome $g=9.8$ m/s$^2$. ¿Qué distancia desliza antes de detenerse? Responda en metros."}
+{"k": "6f5d7810c5e72b1347baa79b9827d7e1", "t": "La fuerza de rozamiento no es constante, así que use el teorema del trabajo y la energía con una integral."}
+{"k": "c34550d6c72cb4f8d4438ffa27b5efa3", "t": "Trabajo del rozamiento $=-\\int_0^{d}\\mu_k mg\\,dx$."}
+{"k": "fb0d7a003b49197ab9c2a9774751e0ce", "t": "$\\tfrac12mv_0^2=\\int_0^d 0.10\\,x\\,mg\\,dx=0.05\\,mg\\,d^2$ (la masa se cancela)."}
+{"k": "e15e0fa6a174f1b63712a11ce033367f", "t": "$\\tfrac12mv_0^2=\\int_0^d(0.10x)mg\\,dx=0.05\\,mg\\,d^2$. Así, $d=\\sqrt{\\dfrac{v_0^2}{0.10\\,g}}=\\sqrt{\\dfrac{36}{0.98}}\\approx6.06$ m. La masa se cancela."}
+{"k": "78d07f52610a778ab163d7b3773ce725", "t": "El motor de un automóvil de 1200 kg entrega a las ruedas una potencia mecánica constante de 60 kW. Ignorando la resistencia del aire y la resistencia a la rodadura, ¿cuál es la aceleración del automóvil en el instante en que su rapidez es 20 m/s en una carretera horizontal?"}
+{"k": "5a40aa906e56fafbd40cee9ceed0459d", "t": "$5.0$ m/s$^2$"}
+{"k": "5c9e8b0b2a923139bd33bfa23791d754", "t": "$1.25$ m/s$^2$"}
+{"k": "4947bd19ffcf43c973560e635ada8bd3", "t": "$2.5$ m/s$^2$"}
+{"k": "01006c45ea68127df9cdf3739c61ef40", "t": "$50$ m/s$^2$"}
+{"k": "e6d59f0bf5fe5d76e3bdafd50f03d621", "t": "La potencia relaciona la fuerza con la rapidez."}
+{"k": "900e08c67e85949e8dbb5097b245f1de", "t": "Use $P=Fv$ y luego la segunda ley de Newton."}
+{"k": "4d76db501fe85a4404801aa5b3a7f7f7", "t": "$a=P/(mv)$."}
+{"k": "741ea210932c176cfc512b0887c31c33", "t": "$P=Fv$, así que $F=P/v=60000/20=3000$ N y $a=F/m=3000/1200=2.5$ m/s$^2$. La aceleración disminuye a medida que aumenta la rapidez. La opción correcta es la C."}
+{"k": "ccf6a046946bbb6513b5ef67a693c4c2", "t": "Una partícula de 0.40 kg se mueve a lo largo del eje $x$ bajo una fuerza conservativa con energía potencial $U(x)=x^3-3x$ (julios, $x$ en metros). Se suelta desde el reposo en $x=2.0$ m. ¿Cuál es su rapidez al pasar por el punto de equilibrio en $x=1.0$ m? Responda en m/s."}
+{"k": "5006b8b2598d65019b95e74f79dded8b", "t": "Use la conservación de la energía mecánica con el potencial dado."}
+{"k": "998a7edff05dc3c6d89343c49c4b3494", "t": "$F=-dU/dx$ muestra que la fuerza empuja la partícula hacia $x=1$."}
+{"k": "b2c1e2e5206d0578808bf56a4b6bea94", "t": "$\\tfrac12mv^2=U(2)-U(1)$."}
+{"k": "061db0faa0bad70995c72b18b833e0e1", "t": "$F=-(3x^2-3)$ se anula en $x=1$ y empuja la partícula hacia la izquierda desde $x=2$. Conservación de la energía: $\\tfrac12mv^2=U(2)-U(1)=2-(-2)=4$ J, así que $v=\\sqrt{2(4)/0.40}=\\sqrt{20}\\approx4.47$ m/s. La respuesta final es aproximadamente 4.47 m/s."}
+{"k": "1e8f67732284112c670a7da5597e9a26", "t": "Un resorte no lineal ejerce una fuerza recuperadora de magnitud $F=kx+\\alpha x^3$ cuando se estira una distancia $x$ desde el equilibrio. ¿Cuánto trabajo debe realizarse contra el resorte para estirarlo desde $x=0$ hasta $x=d$?"}
+{"k": "ff24ebfd56005d0a581d42c2af891294", "t": "$\\dfrac12kd^2+\\dfrac14\\alpha d^4$"}
+{"k": "99e8189fe732eff1ff414279555cecd8", "t": "$kd+\\alpha d^3$"}
+{"k": "1158c8636a549bdcaac36c2496a60b8e", "t": "$\\dfrac12kd^2+\\dfrac13\\alpha d^4$"}
+{"k": "bdfcfc1651bd9a6ec7a5b3feabc29d91", "t": "$kd^2+\\dfrac14\\alpha d^4$"}
+{"k": "adaf5f6a08ed82266fcd3c695361d42e", "t": "La fuerza depende de la posición, así que intégrela."}
+{"k": "36161a4ab66e991476cdd86754bc6711", "t": "$W=\\int_0^dF\\,dx$."}
+{"k": "f1d8f9e6e11fe71a9efff3775554a407", "t": "$\\int x\\,dx=x^2/2$ y $\\int x^3\\,dx=x^4/4$."}
+{"k": "d3965c996e42b293d4a12f4b98dceb9c", "t": "$W=\\int_0^d(kx+\\alpha x^3)\\,dx=\\dfrac12kd^2+\\dfrac14\\alpha d^4$. La opción $kd+\\alpha d^3$ es solo la fuerza en $x=d$, no el trabajo. La opción correcta es la A."}
+{"k": "045adb61d2622182f163f3c77b8c5baf", "t": "Un pequeño bloque está en la cima de una semiesfera fija y sin rozamiento de radio 1.5 m y recibe un empujón despreciable, de modo que desliza hacia abajo. Usando $g=9.8$ m/s$^2$, halle su rapidez en el instante en que abandona la superficie de la semiesfera. Responda en m/s."}
+{"k": "75e110a2dd7a86a0728e6f0c3a4369c2", "t": "El bloque se separa cuando la fuerza normal se anula."}
+{"k": "c218c46ef0bf6a43985badd7d3fcb86c", "t": "Combine la conservación de la energía $v^2=2gR(1-\\cos\\theta)$ con la ecuación radial $mg\\cos\\theta-N=mv^2/R$."}
+{"k": "a67e5184a4224d0dc997d3d84defb35e", "t": "Haciendo $N=0$ se obtiene $v^2=gR\\cos\\theta$, que junto con la energía da $\\cos\\theta=2/3$."}
+{"k": "8b374c7e5beb8e9734ef936839858d7c", "t": "Energía: $v^2=2gR(1-\\cos\\theta)$. Radial: $mg\\cos\\theta-N=mv^2/R$, con $N=0$ en la separación, así que $v^2=gR\\cos\\theta$. Igualando se obtiene $\\cos\\theta=2/3$, de donde $v=\\sqrt{gR\\cdot\\tfrac23}=\\sqrt{9.8}\\approx3.13$ m/s."}
+{"k": "41edd01e0290ab0cdabbdf8d2bda7d09", "t": "Un carrito de 8.0 kg que se mueve a 1.5 m/s por una vía es empujado en el sentido del movimiento por una fuerza $F(t)=24t-6t^2$ (newtons) durante $0\\le t\\le4.0$ s. ¿Cuál es su rapidez después del empujón?"}
+{"k": "8baa45254a3afa7b62fa2485755c12bd", "t": "$9.5$ m/s"}
+{"k": "4ab0b71ad6ed456c9731541d8436bbff", "t": "$8.0$ m/s"}
+{"k": "6df0b5ff420fd98273a50e8a7aab211f", "t": "$13.5$ m/s"}
+{"k": "e79082796b9c31f38a529b04c8479192", "t": "$6.5$ m/s"}
+{"k": "efe9b4fde94f4231023ded65fe5acf60", "t": "Use el teorema del impulso y el momento lineal con una integral de la fuerza."}
+{"k": "581dd47085d2030cdfb007198e1542ff", "t": "$J=\\int_0^4F\\,dt$ y $J=m\\,\\Delta v$."}
+{"k": "7ac69a216546416888d445277bf63174", "t": "$J=[12t^2-2t^3]_0^4=64$ N s."}
+{"k": "b2811e6c2fefe0966686115f89e87c8c", "t": "$J=\\int_0^4(24t-6t^2)\\,dt=[12t^2-2t^3]_0^4=192-128=64$ N s. Entonces $\\Delta v=J/m=8.0$ m/s y $v=1.5+8.0=9.5$ m/s. Olvidar la rapidez inicial da 8.0."}
+{"k": "8b91b9db44d1801d445f5e096a88758e", "t": "Cae arena verticalmente sobre una cinta transportadora horizontal a un ritmo constante de 5.0 kg/s. La cinta se mueve con rapidez constante de 2.0 m/s. ¿Qué potencia debe suministrar el motor para mantener la cinta a rapidez constante (además del rozamiento de la propia cinta)? Responda en vatios."}
+{"k": "f16ae019687356a5c88e880a8b77d2bb", "t": "La arena gana momento lineal horizontal, así que la cinta debe ejercer sobre ella una fuerza horizontal."}
+{"k": "0d282c7d33299e960dd1aa0cdb79c02f", "t": "$F=\\dfrac{dp}{dt}=v\\,\\dfrac{dm}{dt}$, ya que $v$ es constante."}
+{"k": "f2656f4e170a09be672442093511a00e", "t": "$P=Fv=v^2\\,dm/dt$."}
+{"k": "fd8bc428e2b31f6aa45b64358fa426fe", "t": "$F=v\\,\\dfrac{dm}{dt}=(2.0)(5.0)=10$ N. $P=Fv=10\\times2.0=20$ W. Solo la mitad ($\\tfrac12v^2\\,dm/dt=10$ W) se convierte en energía cinética de la arena; el resto se disipa al deslizar la arena sobre la cinta."}
+{"k": "61d05f3c9cd84070f3adea7ad4581d3b", "t": "Un bloque de 2.0 kg que se mueve a 3.0 m/s sobre una superficie sin rozamiento choca frontal y elásticamente con un bloque de 1.0 kg en reposo. ¿Cuál es la rapidez del bloque de 1.0 kg justo después del choque?"}
+{"k": "fa6521aa291f75430db7de640d2d9b46", "t": "$1.0$ m/s"}
+{"k": "db48e799a3dab222aecb74cf232acb3d", "t": "$2.0$ m/s"}
+{"k": "66e081de9c3f98dc6761570a0dbb1771", "t": "$3.0$ m/s"}
+{"k": "9e952ff2fcb2c6afc7cb2b2638684f88", "t": "$4.0$ m/s"}
+{"k": "5cf11a2f555f22a7844ad0b9a34785ba", "t": "En un choque elástico se conservan tanto el momento lineal como la energía cinética."}
+{"k": "aa87d162da5290be4395a8bee6277ca4", "t": "Para un blanco en reposo, $v_2'=\\dfrac{2m_1}{m_1+m_2}v_1$."}
+{"k": "b47bc6f3423cb1451e1332c2851b7034", "t": "$v_2'=\\dfrac{2(2.0)}{3.0}(3.0)$."}
+{"k": "21364627ff3b5fd42d2f3bad6e57eaaa", "t": "Momento lineal: $2(3)=2v_1'+v_2'$. Elástico: $v_2'-v_1'=3$. Resolviendo se obtiene $v_1'=1.0$ m/s y $v_2'=4.0$ m/s. El valor 2.0 m/s sería la rapidez común si el choque fuera perfectamente inelástico."}
+{"k": "099ee16f516befb005ece42ff6409d63", "t": "Una varilla delgada de longitud $L$ tiene una densidad lineal de masa $\\lambda(x)=kx$, que crece desde cero en el extremo $x=0$ hasta su valor máximo en $x=L$. ¿Dónde está su centro de masa, medido desde $x=0$?"}
+{"k": "12ee50e2e8883710a1f606d03f03b299", "t": "$\\dfrac L2$"}
+{"k": "e3f35ea7d4eeba712b0cd5c2eed6338f", "t": "$\\dfrac L3$"}
+{"k": "a5e380c62e9b17b895907af82b5ff9bd", "t": "$\\dfrac{2L}{3}$"}
+{"k": "f40d0dc07337a04bfae9197b4dc3ef40", "t": "$\\dfrac{3L}{4}$"}
+{"k": "ccc17916ce8713d7c29c2ddd0cc6d1f6", "t": "Use $x_{cm}=\\frac1M\\int x\\,dm$ con $dm=\\lambda\\,dx$."}
+{"k": "ccf53eb16f92e689a4b517d0055417d3", "t": "$M=\\int_0^L kx\\,dx=kL^2/2$."}
+{"k": "10be8b68df650c74b6976c8c52248906", "t": "$\\int_0^L x(kx)\\,dx=kL^3/3$."}
+{"k": "801a0e02bd7477459ae228ca397e57f4", "t": "$M=\\int_0^L kx\\,dx=\\dfrac{kL^2}{2}$ e $\\int x\\,dm=\\int_0^L kx^2\\,dx=\\dfrac{kL^3}{3}$. Así, $x_{cm}=\\dfrac{kL^3/3}{kL^2/2}=\\dfrac{2L}{3}$. La opción correcta es la C."}
+{"k": "4d188b08201a344261d9d2f53bd8d165", "t": "Un cohete en el espacio profundo, lejos de toda gravedad, tiene una masa inicial de 1000 kg incluido el combustible. Quema combustible a ritmo constante y lo expulsa a 2500 m/s respecto del cohete, hasta que su masa es de 400 kg. Partiendo del reposo, ¿cuál es su rapidez final? Responda en m/s."}
+{"k": "a31f2c4d96ae03bf90e291a9421e5966", "t": "La conservación del momento lineal aplicada en un intervalo de tiempo pequeño da una ecuación diferencial."}
+{"k": "82d9aec4cda578cc222a6db6c6f1ad23", "t": "$m\\,dv=-u\\,dm$ para una rapidez de expulsión $u$ respecto del cohete."}
+{"k": "54edccfdb00599dc5bc7885b7879784c", "t": "$\\Delta v=u\\ln(m_i/m_f)$."}
+{"k": "e22e2da01237d1f87c989022ee05503b", "t": "$m\\,dv=-u\\,dm$ da $\\Delta v=u\\ln\\dfrac{m_i}{m_f}=2500\\ln\\dfrac{1000}{400}=2500(0.9163)\\approx2291$ m/s."}
+{"k": "d5e71eb507f6af89fe5236a942326e38", "t": "Una bola que se mueve con rapidez $v$ golpea a una bola idéntica en reposo en un choque oblicuo perfectamente elástico sobre una superficie sin rozamiento. La primera bola se desvía $30^\\circ$ de su dirección original. ¿Cuál es la rapidez de la segunda bola justo después del choque?"}
+{"k": "7524ab406585554958da2cf590677742", "t": "$0.50\\,v$"}
+{"k": "2647e1a5a5ab926acefe114aeb0e8131", "t": "$0.87\\,v$"}
+{"k": "cb483adc585f3c9bfbab4f29de2c8127", "t": "$0.25\\,v$"}
+{"k": "b77fcd6297ffd0898dc3935169d69e85", "t": "$0.71\\,v$"}
+{"k": "8ef8765cff3d384cdd2435261b3a8668", "t": "Para masas idénticas en un choque elástico con una de ellas en reposo, las velocidades finales son perpendiculares."}
+{"k": "234865d3fa6be28f5c69a3ad182017e3", "t": "Así, la segunda bola se mueve a $60^\\circ$ del otro lado; use las componentes del momento lineal o el triángulo rectángulo de velocidades."}
+{"k": "a040e5cc96fd7f39b844541d1d6e106b", "t": "$v_1'=v\\cos30^\\circ$, $v_2'=v\\sin30^\\circ$."}
+{"k": "10a4910d231d95031fc45d16256500ed", "t": "La conservación del momento lineal da $\\vec v=\\vec v_1'+\\vec v_2'$, y la conservación de la energía da $v^2=v_1'^2+v_2'^2$, así que las velocidades finales son perpendiculares (triángulo rectángulo de hipotenusa $v$). Entonces $v_1'=v\\cos30^\\circ=0.87v$ y $v_2'=v\\sin30^\\circ=0.50v$. La opción correcta es la A."}
+{"k": "855178473666b395b757851eb50a6346", "t": "Una varilla delgada de longitud $L$ y masa total $M$ tiene densidad lineal de masa $\\lambda(x)=kx$, con $x$ medida desde el extremo A. ¿Cuál es su momento de inercia respecto de un eje perpendicular a la varilla que pasa por el extremo A?"}
+{"k": "71f4a0a8c01ce8d4e6429faefd8ad748", "t": "$\\dfrac12ML^2$"}
+{"k": "5a010aa78e35bed75dd0d005afeebdfc", "t": "$\\dfrac13ML^2$"}
+{"k": "56a6369bacc6fd9aec496fd64db3984f", "t": "$\\dfrac14ML^2$"}
+{"k": "ae578ad5d75d2767f572a5aefecd1805", "t": "$\\dfrac23ML^2$"}
+{"k": "f7269cc30194c7fba4c7a96c7f8aa6ed", "t": "Use $I=\\int x^2\\,dm$ con $dm=kx\\,dx$ y halle $k$ a partir de $M$."}
+{"k": "f15d72f81b0bed6a11d23a809649a031", "t": "$M=\\int_0^Lkx\\,dx=kL^2/2$, así que $k=2M/L^2$."}
+{"k": "ddd84333fdd4120cf00c0392f971093c", "t": "$I=\\int_0^Lkx^3\\,dx=kL^4/4$."}
+{"k": "79dc0e3b30f270ab37da3812b0ff2313", "t": "$M=\\int_0^Lkx\\,dx=\\dfrac{kL^2}{2}$, así que $k=\\dfrac{2M}{L^2}$. $I=\\int_0^Lx^2(kx)\\,dx=\\dfrac{kL^4}{4}=\\dfrac{2M}{L^2}\\cdot\\dfrac{L^4}{4}=\\dfrac12ML^2$. Supera el valor de la varilla uniforme, $\\tfrac13ML^2$, porque la masa está concentrada lejos del eje."}
+{"k": "52358c25b9e8e032861974983012a9ac", "t": "Dos bloques de masa 2.0 kg y 3.0 kg cuelgan de una cuerda ligera que pasa por una polea con forma de disco macizo uniforme de masa 4.0 kg y radio 0.10 m. La cuerda no desliza y el eje no tiene rozamiento. Usando $g=9.8$ m/s$^2$, halle la aceleración de los bloques. Responda en m/s$^2$."}
+{"k": "f8800fb8ab53f50f09daa177d61ec864", "t": "Las tensiones a ambos lados de la polea son distintas, porque la polea tiene momento de inercia."}
+{"k": "f20c7a9a06a17e66727876ff89dfd5d8", "t": "Aplique $\\tau=I\\alpha$ a la polea con $\\alpha=a/R$ e $I=\\tfrac12MR^2$."}
+{"k": "60ee136f170277ee8c43959e1805bb86", "t": "$a=\\dfrac{(m_2-m_1)g}{m_1+m_2+M/2}$."}
+{"k": "e6b2ee8fc5642b0055133830569559f1", "t": "Bloques: $m_2g-T_2=m_2a$, $T_1-m_1g=m_1a$. Polea: $(T_2-T_1)R=\\tfrac12MR^2(a/R)$, así que $T_2-T_1=\\tfrac12Ma$. Sumando: $(m_2-m_1)g=(m_1+m_2+\\tfrac M2)a$, lo que da $a=\\dfrac{9.8}{2+3+2}=1.4$ m/s$^2$."}
+{"k": "2fdd79c5bb1a03198e5890073ea2194d", "t": "Un cilindro macizo uniforme rueda sin deslizar hacia abajo por un plano inclinado rugoso de ángulo $\\theta$. ¿Cuál es el coeficiente de rozamiento estático mínimo necesario para evitar el deslizamiento?"}
+{"k": "3449ca9c1700529245a0b0206db73865", "t": "$\\tfrac13\\tan\\theta$"}
+{"k": "43dfae0af5785912b716a532430685d9", "t": "$\\tfrac23\\tan\\theta$"}
+{"k": "07dab657d1ef1793bd274a6ca3279bd8", "t": "$\\tfrac12\\tan\\theta$"}
+{"k": "8c7ac4932e31b9fce4223a0b19c92206", "t": "El rozamiento proporciona el momento de fuerza que hace rodar al cilindro, así que halle la fuerza de rozamiento realmente necesaria."}
+{"k": "e10b1de7d260b22a32999e068c15b31d", "t": "Rodando hacia abajo: $a=\\tfrac23g\\sin\\theta$. Entonces $mg\\sin\\theta-f=ma$."}
+{"k": "7099eb10e7439022468e1c8d82a11909", "t": "$f=\\tfrac13mg\\sin\\theta\\le\\mu_s\\,mg\\cos\\theta$."}
+{"k": "e731374388cf0ffaed62b5b7bda55b15", "t": "Con $I=\\tfrac12mR^2$, $a=\\dfrac{g\\sin\\theta}{1+1/2}=\\tfrac23g\\sin\\theta$. Entonces $f=mg\\sin\\theta-ma=\\tfrac13mg\\sin\\theta$. Rodar sin deslizar requiere $f\\le\\mu_smg\\cos\\theta$, así que $\\mu_s\\ge\\tfrac13\\tan\\theta$."}
+{"k": "068a6dd673a41ef37c705b213062e357", "t": "Una rueda con momento de inercia 0.80 kg m$^2$ parte del reposo. Sobre ella actúa un momento de fuerza neto $\\tau(t)=0.60\\,t$ (N m, $t$ en segundos). ¿Qué ángulo total gira en los primeros 4.0 s? Responda en radianes."}
+{"k": "60bd44c7816eb8855e0942013499d76f", "t": "La aceleración angular es el momento de fuerza dividido entre el momento de inercia, y cambia con el tiempo."}
+{"k": "1e36de41e2471f443bc5170e93d841f0", "t": "Integre $\\alpha$ una vez para obtener $\\omega$, y otra vez para obtener $\\theta$."}
+{"k": "aff097f0b044c6c58836106ac882b3c9", "t": "$\\alpha=0.75t$, $\\omega=0.375t^2$, $\\theta=0.125t^3$."}
+{"k": "2979cbd971c72d3974d8ba5fe5d11287", "t": "$\\alpha=\\tau/I=0.75t$ rad/s$^2$. $\\omega=\\int\\alpha\\,dt=0.375t^2$. $\\theta=\\int\\omega\\,dt=0.125t^3$. En $t=4.0$ s, $\\theta=0.125(64)=8.0$ rad."}
+{"k": "38588984432599c011c49fde8abb6168", "t": "Una partícula de 0.50 kg está en la posición $(4.0,\\,3.0)$ m del plano $xy$, moviéndose con velocidad $(2.0,\\,-1.0)$ m/s. ¿Cuál es su momento angular $L_z$ respecto del origen, en kg m$^2$/s?"}
+{"k": "b97349a2405ca381814288777fb07671", "t": "$-5.0$"}
+{"k": "c2908abd2e557a4e1d9741b8445d9c2e", "t": "$+5.0$"}
+{"k": "4c8f98397c3e9653406374ad1461151b", "t": "$+2.5$"}
+{"k": "232331de35e9544fb6b8ad2e6baccf8c", "t": "$-10.0$"}
+{"k": "fb73ffa2a2c9d3319411851ad7f2d4b5", "t": "El momento angular es $\\vec r\\times m\\vec v$, no un producto escalar."}
+{"k": "105a07a4afe04b452e0d9726c2d4e161", "t": "Para un movimiento en el plano, $L_z=m(xv_y-yv_x)$."}
+{"k": "1f49df0a22d69091fd3a3aa45c9eba13", "t": "$L_z=0.50\\,[(4.0)(-1.0)-(3.0)(2.0)]$."}
+{"k": "7f5241be5270f9244b74ee010ec216cd", "t": "$L_z=m(xv_y-yv_x)=0.50[(4.0)(-1.0)-(3.0)(2.0)]=0.50(-10)=-5.0$ kg m$^2$/s (sentido horario). La opción $+2.5$ proviene de un producto escalar, y $-10$ olvida la masa. La opción correcta es la A."}
+{"k": "752473f7fa1b1b0f9dccc983d5f8f5cf", "t": "Una varilla uniforme de masa 2.0 kg y longitud 1.2 m está articulada por un extremo y se suelta desde el reposo en posición horizontal. Cuando la varilla ha girado hasta $60^\\circ$ por debajo de la horizontal, halle la magnitud de la fuerza total que ejerce el pivote sobre la varilla. Tome $g=9.8$ m/s$^2$. Responda en newtons."}
+{"k": "41b1a8b25edcb6fdf24e0e3e37526770", "t": "En ese ángulo necesita tanto la rapidez angular (por energía) como la aceleración angular (por el momento de fuerza)."}
+{"k": "140bfadc0936f1ce91498d1ff4797df8", "t": "Con $I=\\tfrac13mL^2$: $\\omega^2=3g\\sin\\theta/L$ y $\\alpha=3g\\cos\\theta/(2L)$. El centro de masa describe una circunferencia de radio $L/2$."}
+{"k": "8f4070b25bff07af09d0b3fdc614bd8e", "t": "A lo largo de la varilla (hacia el pivote): $N_\\parallel-mg\\sin\\theta=m\\omega^2L/2$. Perpendicular: $mg\\cos\\theta-N_\\perp=m\\alpha L/2$."}
+{"k": "4856cf81affdf90de4e1a357ae34c459", "t": "Energía: $\\tfrac12(\\tfrac13mL^2)\\omega^2=mg\\tfrac L2\\sin\\theta$, así que $\\omega^2=3g\\sin\\theta/L$. Momento de fuerza: $\\alpha=\\dfrac{3g\\cos\\theta}{2L}$. A lo largo de la varilla: $N_\\parallel=mg\\sin\\theta+m\\omega^2L/2=\\tfrac52mg\\sin\\theta=42.4$ N. Perpendicular: $N_\\perp=mg\\cos\\theta-m\\alpha L/2=\\tfrac14mg\\cos\\theta=2.45$ N. Total $=\\sqrt{42.4^2+2.45^2}\\approx42.5$ N."}
+{"k": "6a392a4a9d380fe80cbdeb178776db9b", "t": "Una esfera maciza rueda sin deslizar desde el reposo por una rampa, descendiendo una altura vertical de 1.4 m. Usando $g=9.8$ m/s$^2$, ¿cuál es la rapidez de su centro al llegar abajo? Responda en m/s."}
+{"k": "23caa3f09db60b322eb93ee5e35fe99c", "t": "La energía se conserva; la energía cinética tiene una parte de traslación y otra de rotación."}
+{"k": "6982153134bb413f05353ac3eeb57367", "t": "$mgh=\\tfrac12mv^2+\\tfrac12I\\omega^2$ con $\\omega=v/R$ e $I=\\tfrac25mR^2$."}
+{"k": "55ad40f59696a2303db199688f0d1ee3", "t": "$v=\\sqrt{\\dfrac{2gh}{1+2/5}}=\\sqrt{\\dfrac{10gh}{7}}$."}
+{"k": "e0e939df7692793b1beffea43f910b74", "t": "$mgh=\\tfrac12mv^2+\\tfrac12\\left(\\tfrac25mR^2\\right)\\left(\\tfrac vR\\right)^2=\\tfrac7{10}mv^2$. Así, $v=\\sqrt{\\dfrac{10gh}{7}}=\\sqrt{\\dfrac{10(9.8)(1.4)}{7}}=\\sqrt{19.6}\\approx4.43$ m/s. La respuesta final es aproximadamente 4.43 m/s."}
+{"k": "04c25cd5bed903cfa4fff6e3166a05be", "t": "Una plataforma giratoria sin rozamiento, de momento de inercia 2.0 kg m$^2$, gira a 3.0 rad/s. Se deja caer sobre ella un trozo de arcilla de 0.50 kg a 0.80 m del eje, que queda pegado. ¿Cuál es después la rapidez angular?"}
+{"k": "9cfd6b8d93c87906262d11e8a3ff86be", "t": "$2.40$ rad/s"}
+{"k": "53336ddee5af5584d2b54bd6fe19dc3c", "t": "$2.50$ rad/s"}
+{"k": "4902169854904446c829db610d0e0011", "t": "$2.59$ rad/s"}
+{"k": "cfc3f64750946ce5938511f73f257953", "t": "$3.57$ rad/s"}
+{"k": "d904b10392f8b696d9725c63a16ac1d1", "t": "Durante el pegado no actúa ningún momento de fuerza externo respecto del eje."}
+{"k": "ce3d69c96dc01ff428a00ceda0397a6f", "t": "Conserve el momento angular: $I\\omega=(I+mr^2)\\omega'$."}
+{"k": "d35d26a0ea3c7ed350a01a7d74c0e873", "t": "$\\omega'=\\dfrac{2.0(3.0)}{2.0+0.50(0.80)^2}$."}
+{"k": "9cfb9cf33a08424cd22dc6b37cb0beef", "t": "Conservación del momento angular: $\\omega'=\\dfrac{I\\omega}{I+mr^2}=\\dfrac{6.0}{2.0+0.50(0.64)}=\\dfrac{6.0}{2.32}\\approx2.59$ rad/s. Usar $mr$ en lugar de $mr^2$ da 2.50. La opción correcta es la C."}
+{"k": "95fe76b5e34dfe648d4777fbbfd1cba3", "t": "Una varilla uniforme (masa 1.2 kg, longitud 0.90 m) cuelga en reposo de un pivote sin rozamiento en su extremo superior. Una bala de 0.020 kg que se mueve horizontalmente a 60 m/s golpea el extremo inferior libre y queda incrustada en él. Trate la bala como una masa puntual. Usando $g=9.8$ m/s$^2$, halle el ángulo máximo que gira la varilla respecto de la vertical. Responda en grados."}
+{"k": "9d385147b385335ef40a7ae8d1cc13fa", "t": "Divida el movimiento en dos etapas: el choque (magnitud conservada respecto del pivote) y la oscilación (magnitud conservada para la varilla y la bala juntas)."}
+{"k": "ab42b5f9f3ad4527613888682c5288ed", "t": "Choque: $m v L=I\\omega$ con $I=\\tfrac13ML^2+mL^2$. Oscilación: la energía cinética se convierte en energía potencial del centro de masa del sistema."}
+{"k": "74de254f2196e43ec04b29eb5d8ee277", "t": "$\\tfrac12I\\omega^2=g\\,(M\\tfrac L2+mL)(1-\\cos\\phi)$."}
+{"k": "5b22a8da65f0edd0a82d04c09a799438", "t": "Momento angular respecto del pivote: $mvL=I\\omega$ con $I=\\tfrac13ML^2+mL^2=0.340$ kg m$^2$, así que $\\omega\\approx3.17$ rad/s y $\\tfrac12I\\omega^2\\approx1.71$ J. Energía: $1.71=g L(\\tfrac M2+m)(1-\\cos\\phi)=5.47(1-\\cos\\phi)$, así que $\\cos\\phi\\approx0.687$ y $\\phi\\approx46.6^\\circ$. La respuesta final es aproximadamente 46.6 grados."}
+{"k": "62a7ea0d0598b2348db29e39898c8ea4", "t": "Un disco delgado de masa $M$ y radio $R$ tiene una densidad superficial de masa $\\sigma(r)=\\sigma_0\\,r/R$, que crece hacia el borde. ¿Cuál es su momento de inercia respecto del eje que pasa por su centro, perpendicular al disco?"}
+{"k": "54ff738ec35efea1781aecc9ee10c33c", "t": "$\\dfrac12MR^2$"}
+{"k": "9cbdb7351edb0a2390b3cacdea2a586c", "t": "$\\dfrac25MR^2$"}
+{"k": "4871765a6a26c7c7189eaa4eca4841c0", "t": "$\\dfrac35MR^2$"}
+{"k": "6547e0946989b20fcfa57dadafc6b89c", "t": "$\\dfrac23MR^2$"}
+{"k": "648260e7f7ffc2dc282c6af00e26fd10", "t": "Use anillos delgados: $dm=\\sigma\\,2\\pi r\\,dr$ y $dI=r^2\\,dm$. Halle primero $M$ en función de $\\sigma_0$."}
+{"k": "bb4340b66c324a450776071677df9cfe", "t": "$M=\\int_0^R\\sigma_0\\frac rR\\,2\\pi r\\,dr=\\tfrac23\\pi\\sigma_0R^2$."}
+{"k": "d617305cf8667c9e2fe7448c3d78e7ce", "t": "$I=\\int_0^R\\frac{2\\pi\\sigma_0}{R}r^4\\,dr=\\tfrac25\\pi\\sigma_0R^4$."}
+{"k": "6cc580318334333e067337276178949c", "t": "$M=\\dfrac{2\\pi\\sigma_0}{R}\\displaystyle\\int_0^Rr^2dr=\\dfrac{2\\pi\\sigma_0R^2}{3}$. $I=\\dfrac{2\\pi\\sigma_0}{R}\\displaystyle\\int_0^Rr^4dr=\\dfrac{2\\pi\\sigma_0R^4}{5}$. Dividiendo, $I/M=\\dfrac{3}{5}R^2$. Es mayor que $\\tfrac12MR^2$ (disco uniforme) porque la masa está desplazada hacia fuera."}
+{"k": "9b643b59d52e62e0a907afcf5acfaa94", "t": "Un volante con momento de inercia 0.50 kg m$^2$ parte del reposo y es impulsado por un momento de fuerza neto constante de 4.0 N m durante 3.0 s. ¿Cuánto trabajo realiza el momento de fuerza en ese tiempo? Responda en julios."}
+{"k": "654b08cbee794ca1f9a94b38f5dbd76b", "t": "El trabajo realizado por el momento de fuerza neto es igual a la variación de energía cinética de rotación."}
+{"k": "c54e35db3f087edb5781999164024bcf", "t": "Halle $\\alpha=\\tau/I$ y luego $\\omega$ al cabo de 3.0 s."}
+{"k": "5e67ab2613b48da4241f763e52012ce1", "t": "$W=\\tfrac12I\\omega^2$ con $\\omega=\\alpha t=24$ rad/s."}
+{"k": "68f426996d64d5323dce675a84ad8c08", "t": "$\\alpha=\\tau/I=8.0$ rad/s$^2$ y $\\omega=\\alpha t=24$ rad/s. $W=\\Delta K=\\tfrac12(0.50)(24)^2=144$ J. Comprobación: $W=\\tau\\theta=4.0\\times\\tfrac12(8.0)(3.0)^2=144$ J."}
+{"k": "c03193ed3dd2c93af7ed3478eec549d6", "t": "Una esfera maciza y un aro delgado de la misma masa y el mismo radio se sueltan desde el reposo a la misma altura de una rampa y ruedan sin deslizar hasta abajo. ¿Cuál es la razón entre la rapidez de la esfera y la del aro al llegar abajo?"}
+{"k": "8297ceb26a247897c6dfe2ea9c6e4fe5", "t": "$1.43$"}
+{"k": "5d6c961a0759c77883d5394c8afcb64d", "t": "$1.20$"}
+{"k": "5cfb15be243d98e28444ea4df2ec3a9c", "t": "$0.84$"}
+{"k": "085b62db8e68ae1dbe300148e253fe10", "t": "$1.41$"}
+{"k": "cf46bf1bddbdfc9b6a5c4bee08a82c8a", "t": "Use la conservación de la energía con el $I=kmR^2$ adecuado para cada forma."}
+{"k": "f3574ef7a93f34eabf9093f96da341a8", "t": "$v^2=\\dfrac{2gh}{1+k}$, con $k=2/5$ para la esfera y $k=1$ para el aro."}
+{"k": "37568f5b5eba604a21c37d33d6f91f7b", "t": "Razón $=\\sqrt{\\dfrac{1+1}{1+2/5}}$."}
+{"k": "1adc1114e47cba60fa1ae10196a8398a", "t": "$v=\\sqrt{\\dfrac{2gh}{1+k}}$. Esfera: $v^2=\\dfrac{10gh}{7}$; aro: $v^2=gh$. La razón de rapideces es $\\sqrt{10/7}\\approx1.20$. El valor 1.43 es la razón de los cuadrados."}
+{"k": "009b3eb8a5520e8a75d4416018a61407", "t": "Un bloque de 0.50 kg sobre una superficie horizontal sin rozamiento está unido a un resorte de constante 200 N/m y oscila. ¿Cuál es el periodo del movimiento?"}
+{"k": "a984d0abba5e5d9b462209833b413ff3", "t": "$0.314$ s"}
+{"k": "27c98c2d2ba885a7a1cd0d62516c8486", "t": "$0.050$ s"}
+{"k": "04593fb4997abb29c77079367d0c1859", "t": "$0.628$ s"}
+{"k": "f9cccadbfe8e9daf9d861c9aae5acf29", "t": "$0.157$ s"}
+{"k": "4b8c3ec5945fd80cd4dd61aca0a00f64", "t": "El periodo depende solo de la masa y de la constante del resorte, no de la amplitud."}
+{"k": "450785ec49f5f35688c13ac087fc8df8", "t": "$\\omega=\\sqrt{k/m}$ y $T=2\\pi/\\omega$."}
+{"k": "0e418be02c45174c10f67c31e0d85cac", "t": "$T=2\\pi\\sqrt{0.50/200}$."}
+{"k": "194700e51bb1d6720edb60bc6c55251b", "t": "$\\omega=\\sqrt{k/m}=\\sqrt{200/0.50}=20$ rad/s y $T=2\\pi/\\omega=0.314$ s. La opción correcta es la A."}
+{"k": "0fc4bde923274b3db7496fefd9fd5388", "t": "Una varilla delgada uniforme de longitud $L$ está articulada por un extremo y oscila como péndulo físico con ángulos pequeños en un campo gravitatorio uniforme $g$. ¿Cuál es su periodo?"}
+{"k": "d9e340c3a72b0a705ae8ac363aef951b", "t": "$2\\pi\\sqrt{\\dfrac{L}{g}}$"}
+{"k": "84d5deb35701b5effa3d8b4c95a8e379", "t": "$2\\pi\\sqrt{\\dfrac{L}{2g}}$"}
+{"k": "61991933cefcce167765bac2cad89c77", "t": "$2\\pi\\sqrt{\\dfrac{2L}{3g}}$"}
+{"k": "e9e7267631d4f80b336ae5da19f6d19b", "t": "$2\\pi\\sqrt{\\dfrac{3L}{2g}}$"}
+{"k": "d79b1e6b79af0f6a6d227fb34c88b850", "t": "Para un péndulo físico, $T=2\\pi\\sqrt{I/(mgd)}$, donde $d$ es la distancia del pivote al centro de masa."}
+{"k": "f82b220224a253413431dc9fe1f51602", "t": "$I=\\tfrac13mL^2$ respecto del extremo y $d=L/2$."}
+{"k": "89eace798e51e27ae1823036c8098cc0", "t": "$I/(mgd)=\\dfrac{mL^2/3}{mgL/2}$."}
+{"k": "c59603bbcbabaeaa9957092397dbc725", "t": "Momento de fuerza para ángulos pequeños: $I\\ddot\\theta=-mg\\tfrac L2\\theta$ con $I=\\tfrac13mL^2$, así que $\\omega^2=\\dfrac{mgL/2}{mL^2/3}=\\dfrac{3g}{2L}$ y $T=2\\pi\\sqrt{\\dfrac{2L}{3g}}$. La opción correcta es la C."}
+{"k": "79681cf3d65d5b6ba16de645d91b7219", "t": "Una masa de 0.40 kg unida a un resorte de constante 50 N/m oscila con amplitud 0.12 m. ¿Cuál es la rapidez de la masa cuando está a 0.060 m del equilibrio? Responda en m/s."}
+{"k": "206a7b8dc6b1f4cf4c6a2d32b4030b86", "t": "Use la conservación de la energía para el resorte y la masa."}
+{"k": "63da0d23539057958732c383d8e5879a", "t": "$\\tfrac12kA^2=\\tfrac12mv^2+\\tfrac12kx^2$."}
+{"k": "e4384502d7bf3eff0a62ec81dbf65a3b", "t": "$v=\\sqrt{\\dfrac km\\,(A^2-x^2)}$."}
+{"k": "0fac4e2ff216da4b708dd2f379cdb77c", "t": "$\\tfrac12kA^2=\\tfrac12mv^2+\\tfrac12kx^2$ da $v=\\sqrt{\\dfrac{k}{m}(A^2-x^2)}=\\sqrt{125(0.0144-0.0036)}=\\sqrt{1.35}\\approx1.16$ m/s. La respuesta final es aproximadamente 1.16 m/s."}
+{"k": "c576062dc4313007ee2390ddd2879710", "t": "Un bloque sobre una mesa sin rozamiento puede conectarse a dos resortes ($k_1=300$ N/m y $k_2=600$ N/m) de dos maneras. En la disposición P, el bloque se une a los resortes de modo que ambos actúan en paralelo (cada uno estirado el mismo desplazamiento). En la disposición S, los resortes se unen uno tras otro en serie, con el bloque al final. ¿Cuál es la razón $f_P/f_S$ entre las frecuencias de oscilación?"}
+{"k": "92f53df6226a41bc3d1496fb770608c8", "t": "$2.12$"}
+{"k": "4a53301adb0fce6088248e72cf27d8e7", "t": "$4.50$"}
+{"k": "5be70717f97f3784130c727372a8b00d", "t": "$1.50$"}
+{"k": "d9ebc57860ee0e46895d513960eb0b2d", "t": "$3.00$"}
+{"k": "0a806bffa1181fde55566c17d8889604", "t": "Halle la constante elástica efectiva de cada disposición."}
+{"k": "06aeddfa9cad01524bc32cf541b5b7cd", "t": "Paralelo: $k_P=k_1+k_2$. Serie: $k_S=\\dfrac{k_1k_2}{k_1+k_2}$."}
+{"k": "20e625b22f0f34397c58d3c1447ab102", "t": "$f\\propto\\sqrt{k}$, así que la razón es $\\sqrt{k_P/k_S}=\\sqrt{900/200}$."}
+{"k": "3b8b8a275c69a2c80b5a4bc2aaaab692", "t": "$k_P=900$ N/m y $k_S=\\dfrac{300\\cdot600}{900}=200$ N/m. Como $f=\\dfrac1{2\\pi}\\sqrt{k/m}$ con la misma masa, $f_P/f_S=\\sqrt{900/200}=\\sqrt{4.5}\\approx2.12$. El valor 4.50 olvida la raíz cuadrada."}
+{"k": "8145109ae87c386f2f7a3aeeddc5e01c", "t": "Una masa cuelga en reposo de un resorte vertical y lo estira 0.098 m. Luego se tira de ella ligeramente hacia abajo y se suelta. Usando $g=9.8$ m/s$^2$, ¿cuál es el periodo de las oscilaciones verticales?"}
+{"k": "305bb65be412dff3f0b48847eaa654cc", "t": "$1.97$ s"}
+{"k": "e733523fffeffc6225757c2470eb39ec", "t": "$0.100$ s"}
+{"k": "fdc5e6e5bf08036a6b29cde18092c785", "t": "En equilibrio, la fuerza del resorte equilibra el peso, lo que da $k/m$ sin conocer ninguna de las dos."}
+{"k": "cb5476650cfee61272e636bdc9baf6d2", "t": "$mg=k\\,\\Delta$, así que $k/m=g/\\Delta$."}
+{"k": "e6684b2c28ee7e491b23a208a7f2ab01", "t": "$T=2\\pi\\sqrt{\\Delta/g}$."}
+{"k": "06d326dc49bc48cdf80c126eff80dd46", "t": "Equilibrio: $k\\Delta=mg$, así que $k/m=g/\\Delta=100$ s$^{-2}$ y $\\omega=10$ rad/s. $T=2\\pi/\\omega=0.628$ s. La opción correcta es la A."}
+{"k": "cc008f55a90124b056adf92a7502eeea", "t": "Un bloque de 0.25 kg unido a un resorte ($k=100$ N/m) se mueve en un medio viscoso con arrastre $-b\\dot x$, $b=0.50$ kg/s. Su amplitud inicial es 8.0 cm. El movimiento es $x=A_0e^{-\\gamma t}\\cos(\\omega' t)$ con $\\gamma=b/2m$ y $\\omega'=\\sqrt{k/m-\\gamma^2}$. ¿Cuál es la envolvente de la amplitud después de exactamente 10 oscilaciones completas (10 periodos de $\\omega'$)? Responda en cm."}
+{"k": "4da5f9d3873ea061f00ad3f479807293", "t": "Halle primero la tasa de amortiguamiento $\\gamma$ y la frecuencia angular amortiguada $\\omega'$."}
+{"k": "ce612995d21999a959a416c1b4761b75", "t": "$\\gamma=b/(2m)=1.0$ s$^{-1}$ y $\\omega'=\\sqrt{400-1}$ rad/s."}
+{"k": "11a29760286c37e6055d3b31f46b532e", "t": "$A=A_0e^{-\\gamma t}$ con $t=10\\cdot2\\pi/\\omega'$."}
+{"k": "4de53e18e7c9ad29319caf3feb4432bf", "t": "$\\gamma=\\dfrac{b}{2m}=1.0$ s$^{-1}$, $\\omega'=\\sqrt{400-1}=19.97$ rad/s, así que diez periodos duran $t=\\dfrac{20\\pi}{\\omega'}=3.146$ s. La amplitud es $A=A_0e^{-\\gamma t}=8.0\\,e^{-3.146}\\approx0.344$ cm. La respuesta final es aproximadamente 0.344 cm."}
+{"k": "426b36b7b7b49050184c5a97a8ee7472", "t": "Se lanza una piedra verticalmente hacia arriba a 20 m/s desde el borde de un acantilado situado 25 m por encima del suelo. Tome $g=10\\ \\text{m/s}^2$. Al bajar, la piedra no toca el acantilado y cae al suelo. ¿Qué distancia total recorre desde que se suelta hasta que cae al suelo?"}
+{"k": "5b9c0e7b2b5256abebe65408f09067b3", "t": "40 m"}
+{"k": "6f8c82319647bac6907223964a384fda", "t": "85 m"}
+{"k": "c14056b81c7993fa13ff320728476ef7", "t": "25 m"}
+{"k": "edffc10a5beb8bdbd02aeb7998810456", "t": "65 m"}
+{"k": "8ab090e2f06d30781be9e7b74f0b3db0", "t": "45 m"}
+{"k": "1afbd9d7c846ce9febe20ab208f5310a", "t": "Divida el movimiento en un tramo de subida y otro de bajada."}
+{"k": "c9b3dc9a731e7b18d90101b86e46e66b", "t": "Halle cuánto sube la piedra por encima del borde del acantilado antes de detenerse."}
+{"k": "31ca7db4bc9a4d5dcc81b8e129f5d5cd", "t": "Distancia = subida + (subida + 25 m)."}
+{"k": "38e82bbf9499fa1369d68f48fbf5fa87", "t": "La subida es $h=v_0^2/2g=400/20=20$ m. Luego la piedra cae $20+25=45$ m hasta el suelo. La longitud total del recorrido es $20+45=65$ m (el desplazamiento sería solo de 25 m hacia abajo, que es un distractor)."}
+{"k": "b31f776b494f605ac0b7a8da15f44033", "t": "Una partícula parte del reposo en $t=0$ y se mueve en línea recta con aceleración $a=ct$, donde $c$ es una constante. Sea $d_1$ la distancia que recorre entre $t=0$ y $t=1$ s, y $d_2$ la distancia entre $t=1$ s y $t=2$ s. ¿Cuánto vale $d_2/d_1$?"}
+{"k": "ef2d127de37b942baad06145e54b0c61", "t": "5"}
+{"k": "7902699be42c8a8e46fbbb4501726517", "t": "7"}
+{"k": "4b227777d4dd1fc61c6f884f48641d02", "t": "4"}
+{"k": "2c624232cdd221771294dfbb310aca00", "t": "8"}
+{"k": "dfaa5800676aac78e09c831d8a05179b", "t": "Integre dos veces la aceleración usando las condiciones iniciales."}
+{"k": "b3b82337a3cd3d22c962c82a243bbc5c", "t": "La posición crece como una potencia de $t$; halle cuál."}
+{"k": "7dffb87ee4f65f66850e66601d30edf1", "t": "Calcule $x(1)$, $x(2)$ y forme $(x(2)-x(1))/x(1)$."}
+{"k": "1de2cfe14e26544f95eb5132bea7c80e", "t": "De $a=ct$ y reposo en $t=0$: $v=ct^2/2$ y $x=ct^3/6$. Entonces $d_1=c/6$ y $d_2=c(8-1)/6=7c/6$. Así, $d_2/d_1=7$. (La respuesta 3 valdría para aceleración constante, y 8 es $x(2)/x(1)$.)"}
+{"k": "651a908954d9ebe14d72ec2744d6ebbf", "t": "Un proyectil se lanza desde un terreno llano y cae al suelo a 60 m de distancia. En su punto más alto está 20 m por encima del suelo. Tome $g=10\\ \\text{m/s}^2$ y desprecie la resistencia del aire. ¿Cuál fue su rapidez de lanzamiento?"}
+{"k": "51d03d2a7c5b22d42c5e8cc9f3e61eea", "t": "25 m/s"}
+{"k": "d0ed14a3252c9764f0967ed499582b21", "t": "35 m/s"}
+{"k": "900ed174ce1e64c0e1a7d8883bade89e", "t": "30 m/s"}
+{"k": "a5b2df1fa3892eb5b9b91dd5f404bd1d", "t": "20 m/s"}
+{"k": "538ab4b3a3b2db2f7a4572de74b11042", "t": "15 m/s"}
+{"k": "42b8fbbc317694c4d1022e8352d3b23c", "t": "La altura máxima fija la rapidez vertical inicial, que a su vez fija el tiempo de vuelo."}
+{"k": "e6ffe6c620f19ebea1d2d742b3aa14ed", "t": "$v_y=\\sqrt{2gH}$, $T=2v_y/g$, $v_x=R/T$, y luego combínelas."}
+{"k": "001cbc3a5002e2763db6cb89f4f349d7", "t": "$v_y=\\sqrt{2\\cdot10\\cdot20}=20$ m/s, así que el tiempo de vuelo es $T=2v_y/g=4$ s. Entonces $v_x=60/4=15$ m/s. La rapidez de lanzamiento es $\\sqrt{15^2+20^2}=25$ m/s."}
+{"k": "e3291659942dacec24d13914d4a5ed8d", "t": "Un bote tiene una rapidez de 5 m/s respecto del agua en reposo. Cruza un río de 120 m de ancho con una corriente uniforme de 3 m/s, y el piloto lo dirige de modo que el bote llega al punto de la orilla opuesta situado justo enfrente del punto de partida. ¿Cuánto dura la travesía?"}
+{"k": "6ddfbe757a3737dad631f65eada86f8f", "t": "15 s"}
+{"k": "beca8ec4907c89415f9c4f42603b3e1a", "t": "60 s"}
+{"k": "1422c6b064e0e207519ca19d568efc63", "t": "30 s"}
+{"k": "8432db07a137e839ad94526bbf3fa4d5", "t": "24 s"}
+{"k": "00422c824fe2e30510e75e1de931df1e", "t": "40 s"}
+{"k": "146a3c929e4365d2ced96e9aee6af692", "t": "¿Qué componente de la velocidad del bote respecto del agua debe anular la corriente?"}
+{"k": "5594f41da7404d2fea1145db0aa219e1", "t": "Parte de los 5 m/s se emplea en anular la corriente de 3 m/s; lo que queda sirve para cruzar el río."}
+{"k": "a10135143d433c2e217612484463544e", "t": "Rapidez de cruce $=\\sqrt{5^2-3^2}$."}
+{"k": "224cd576996462e4baa89821b341c631", "t": "Para cruzar en línea recta, la componente río arriba de la velocidad del bote debe ser igual a 3 m/s. La componente restante, a través del río, es $\\sqrt{5^2-3^2}=4$ m/s. Tiempo $=120/4=30$ s. (24 s es el tiempo si el bote apuntara directamente a la otra orilla y se dejara arrastrar río abajo.)"}
+{"k": "f420fbc5e788cdecd477a502f53817d8", "t": "Se deja caer una piedra desde el reposo desde lo alto de una torre y cae libremente ($g=10\\ \\text{m/s}^2$). Durante los últimos 2.0 s de su caída recorre 60 m. ¿Qué altura tiene la torre?"}
+{"k": "6f63135582a9c51e7d39f540e907b572", "t": "80 m"}
+{"k": "4f458acf18f1f7a43e4f0d743156b838", "t": "60 m"}
+{"k": "15ee1559a43deccad681a4f4b369ac5c", "t": "125 m"}
+{"k": "6c0310bcab30d77e5dc1085afe7969da", "t": "100 m"}
+{"k": "6b9e6f101ac4cb2046d4e35d96e1b267", "t": "Sea $t$ el tiempo total de caída; escriba la distancia recorrida en el tiempo $t$ y en el tiempo $t-2$."}
+{"k": "19d127804790fafd7ba0b2f2d1c67ddf", "t": "La distancia de los últimos 2 s es la diferencia de esas dos expresiones."}
+{"k": "fe02c3e25815c073f566a553aeef2c3b", "t": "$\\tfrac12 g t^2-\\tfrac12 g(t-2)^2=60$."}
+{"k": "db5c2962bac4413cb83a4114ba1363eb", "t": "Con $h=5t^2$, los últimos 2 s dan $5t^2-5(t-2)^2=20t-20=60$, así que $t=4$ s. Entonces $h=5\\cdot16=80$ m."}
+{"k": "4e2155cb271403b53c22b83c16924463", "t": "Se lanza un bloque hacia arriba por un plano inclinado rugoso de ángulo $\\theta$; se detiene momentáneamente y luego desliza de vuelta hasta su punto de partida. El coeficiente de rozamiento cinético es $\\mu=\\tfrac12\\tan\\theta$. ¿Cuál es la razón (tiempo de bajada)/(tiempo de subida)?"}
+{"k": "b71be43b02045b8b4173d0bc2a348d09", "t": "$2$"}
+{"k": "1b65c648e3566876e3af03395e859b3c", "t": "$\\sqrt2$"}
+{"k": "8035778d63572bc78d92d0941246a13e", "t": "$\\sqrt3$"}
+{"k": "4744619e242f97cd64e0c3fa5235121a", "t": "$3$"}
+{"k": "72bc3c1b3553a71d525d8715f4963adf", "t": "$1$"}
+{"k": "8efa59a10baa97e0b6fbeaa12e80cab2", "t": "Ambos trayectos cubren la misma distancia, y cada uno empieza o termina en reposo en el punto de retorno."}
+{"k": "1ecf2818e7b0b1a15fe3ea8b6eb4918e", "t": "Para distancias iguales partiendo del reposo, $t\\propto 1/\\sqrt a$."}
+{"k": "639c5a82750cda748eac506542605f2c", "t": "Subida: $a_u=g(\\sin\\theta+\\mu\\cos\\theta)$; bajada: $a_d=g(\\sin\\theta-\\mu\\cos\\theta)$."}
+{"k": "83d9ed2bd1447462b8689e3a94874502", "t": "Con $\\mu\\cos\\theta=\\tfrac12\\sin\\theta$: $a_u=\\tfrac32 g\\sin\\theta$ y $a_d=\\tfrac12 g\\sin\\theta$. La distancia $d=\\tfrac12 a t^2$ es la misma en ambos sentidos, así que $t_d/t_u=\\sqrt{a_u/a_d}=\\sqrt3$."}
+{"k": "66e05c8291606d06786ed8a113bf4993", "t": "Un bloque de 2 kg está sobre una mesa horizontal y está unido, mediante una cuerda ligera que pasa por una polea ligera y sin rozamiento en el borde de la mesa, a un bloque de 3 kg que cuelga libremente. El coeficiente de rozamiento cinético entre el bloque de 2 kg y la mesa es 0.25. Tome $g=10\\ \\text{m/s}^2$. ¿Cuál es la tensión de la cuerda mientras los bloques se mueven?"}
+{"k": "cba7c2860fc1939d74cc7bf8c1232017", "t": "12 N"}
+{"k": "e72bf95316430b59978caeed99b18c53", "t": "18 N"}
+{"k": "d93f44f2877fdd9e025854da2c74e337", "t": "Escriba la segunda ley de Newton por separado para cada bloque; comparten la misma aceleración y la misma tensión."}
+{"k": "b6a9831ec3555aae72858444acb154e2", "t": "El rozamiento sobre el bloque de la mesa es $\\mu m g$."}
+{"k": "d805495f75c2808be5065ab3900c256e", "t": "$30-T=3a$ y $T-5=2a$."}
+{"k": "06562bb7d62a48081d7fd14eee21c9da", "t": "El rozamiento es $0.25\\cdot2\\cdot10=5$ N. Sumando $30-T=3a$ y $T-5=2a$ se obtiene $25=5a$, así que $a=5$ m/s$^2$ y $T=30-15=15$ N. (12 N sería el resultado sin rozamiento.)"}
+{"k": "3dc1bc88546758d2163d40aae72b13ab", "t": "Un bloque de 1 kg descansa sobre un bloque de 4 kg, que está sobre un piso sin rozamiento. El coeficiente de rozamiento estático entre los dos bloques es 0.50. Se aplica una fuerza horizontal $F$ al bloque de 4 kg. ¿Cuál es el mayor valor de $F$ para el que los bloques se mueven juntos sin deslizar? ($g=10\\ \\text{m/s}^2$)"}
+{"k": "df368f7593ed6775df53634a0727f0c6", "t": "5 N"}
+{"k": "82f27838b3b65de2df842d069fcf1739", "t": "25 N"}
+{"k": "5a92070a38856124acc559a4365e2aa4", "t": "50 N"}
+{"k": "300e445fb21ba1faab70ca0a1e5d0bb0", "t": "Solo el rozamiento estático puede acelerar el bloque de arriba."}
+{"k": "08e30f8d19c7b286a41255e65d78468d", "t": "Halle la mayor aceleración que puede tener el bloque de arriba."}
+{"k": "4659a72465b87177c080c36657c15db6", "t": "Luego aplique $F=(m+M)a_{\\max}$ a todo el sistema."}
+{"k": "4847de11b429b25290881bafbac4471a", "t": "La aceleración máxima del bloque de arriba es $a=\\mu_s g=5$ m/s$^2$. Para que ambos la compartan, $F=(1+4)(5)=25$ N. El valor de 5 N es solo la fuerza de rozamiento máxima, no la fuerza aplicada."}
+{"k": "63b36b632af115cbaef6cbe86f88e537", "t": "Dentro de un ascensor que acelera hacia arriba a $2\\ \\text{m/s}^2$, un bloque de 2 kg cuelga del techo mediante una cuerda, y un bloque de 3 kg cuelga del bloque de 2 kg mediante una segunda cuerda. Tome $g=10\\ \\text{m/s}^2$. ¿Cuál es la tensión de la cuerda inferior (entre los dos bloques)?"}
+{"k": "4ba8125386d797001cca94554160572e", "t": "60 N"}
+{"k": "c36626ba6bb39dafd0edf3c520c200be", "t": "36 N"}
+{"k": "83a539d62ce6bf222cfeacd061e4420d", "t": "¿Qué bloques tiene que acelerar la cuerda inferior?"}
+{"k": "e77f53e2861ccf6fc913502320432899", "t": "De la cuerda inferior solo cuelga el bloque de 3 kg."}
+{"k": "6d46e727ebdbaade943d11064c8a0121", "t": "$T-m g=m a$ con $a=+2$ hacia arriba."}
+{"k": "d2b13382749f9edab2fd9f92b765f760", "t": "Para el bloque de 3 kg: $T-30=3(2)$, así que $T=36$ N. (La cuerda superior soporta $5\\cdot12=60$ N; 30 N sería la tensión sin la aceleración del ascensor.)"}
+{"k": "e010ea50c8f3b9ae8e3fd5833e452103", "t": "Un objeto que cae experimenta un arrastre del aire proporcional al cuadrado de su rapidez, $F=kv^2$. Su rapidez terminal es 40 m/s. ¿Con qué rapidez la magnitud de su aceleración hacia abajo es igual a $g/4$?"}
+{"k": "a7f9377888c69b770a8d19c86d2fe26d", "t": "34.6 m/s"}
+{"k": "e52bf51eec99486c80581a08c1b3161a", "t": "10 m/s"}
+{"k": "b87dac3dfebcd9d54a53c2fbdf21da30", "t": "38 m/s"}
+{"k": "489bfb4080bb8af24b9bac9b174f339c", "t": "A la rapidez terminal, el arrastre es igual al peso; use esto para eliminar $k$."}
+{"k": "f9c6601f98f14a603e4cceb9e76c9c7a", "t": "Escriba $ma=mg-kv^2$ y exprésela usando $v_t$."}
+{"k": "d3a38ca3bf5ace610b7c906197d35aa8", "t": "$a=g\\,(1-v^2/v_t^2)$."}
+{"k": "7ceb3fa4160b5eb04639820044264c01", "t": "Como $kv_t^2=mg$, $a=g(1-v^2/v_t^2)$. Haciendo $a=g/4$ se obtiene $v^2=\\tfrac34 v_t^2$, así que $v=40\\sqrt{3}/2\\approx34.6$ m/s. (30 m/s sería la respuesta para un arrastre proporcional a $v$.)"}
+{"k": "2703ecabd01084cc7a7a78eb0e782e45", "t": "Un bloque de 0.50 kg comprime 0.30 m un resorte ($k=200$ N/m) sobre una mesa horizontal y se suelta. Tras separarse del resorte, atraviesa un tramo rugoso de 1.0 m (coeficiente de rozamiento cinético 0.40) y luego sube por una rampa sin rozamiento. Tome $g=10\\ \\text{m/s}^2$. ¿Qué altura máxima sobre la mesa alcanza?"}
+{"k": "a0ee598117946759c39ce8bcb378d779", "t": "1.8 m"}
+{"k": "571d56e7558b41316710c61b2f0ec5fe", "t": "2.0 m"}
+{"k": "0a88a2009498c104434d984d2b19ee58", "t": "1.0 m"}
+{"k": "a28389bac2d723722f8c246173133377", "t": "0.90 m"}
+{"k": "887b57565cb9452b899ff3e6a7d516d1", "t": "1.4 m"}
+{"k": "50851059667d7c8c4158a091bce125e9", "t": "Use la energía: ¿adónde va la energía almacenada en el resorte?"}
+{"k": "ebbe125ea5da20c8a3b1029def164c21", "t": "El rozamiento elimina $\\mu m g d$ de energía en el tramo rugoso."}
+{"k": "229dc3f29bb977c6e278a9eae47d60ce", "t": "$\\tfrac12 kx^2-\\mu m g d=mgh$."}
+{"k": "03e6c836c28d8501faa70a16e1ba3515", "t": "Energía del resorte $=\\tfrac12(200)(0.3)^2=9$ J. El rozamiento elimina $0.4\\cdot0.5\\cdot10\\cdot1.0=2$ J. Los 7 J restantes se convierten en $mgh=5h$, así que $h=1.4$ m. (1.8 m ignora el rozamiento.)"}
+{"k": "428c6f523947c31ad2658cb0753dd3d9", "t": "El motor de un automóvil de 1000 kg entrega 40 kW constantes a las ruedas motrices. La fuerza resistente total que se opone al movimiento es constante e igual a 1000 N. ¿Cuál es la aceleración del automóvil cuando su rapidez es 10 m/s?"}
+{"k": "b61a0ef4abd7084e2fb9324af053cdde", "t": "3.0 m/s$^2$"}
+{"k": "672ee8f4ce674a9f0b0672c19bb80cce", "t": "1.0 m/s$^2$"}
+{"k": "c04afc90fd18dbd168fe7f5be5e1f07b", "t": "2.0 m/s$^2$"}
+{"k": "514a05577fc0d868a0cd3e3120247584", "t": "4.0 m/s$^2$"}
+{"k": "9431167745bfa45c53a26271fb86f444", "t": "0.4 m/s$^2$"}
+{"k": "83964713c56b36a422412ebe6e5cfae1", "t": "La potencia y la rapidez juntas fijan la fuerza motriz."}
+{"k": "c59745c07cbef8abf5e6d6e4d40ee0ff", "t": "La fuerza neta es la fuerza motriz menos la resistencia."}
+{"k": "757205942265b4253ed31a7aa35fd012", "t": "$F=P/v$, y luego $a=(F-f)/m$."}
+{"k": "bc13d63679b3c2074319eb1726580662", "t": "Fuerza motriz $F=P/v=40000/10=4000$ N. Fuerza neta $=4000-1000=3000$ N, así que $a=3.0$ m/s$^2$. (4.0 m/s$^2$ olvida la resistencia.)"}
+{"k": "66e0bc76d81d3acea8ff5844d72d1359", "t": "Una cadena uniforme de masa 8.0 kg y longitud 2.0 m está sobre una mesa horizontal sin rozamiento con una cuarta parte de su longitud colgando por el borde, sujeta en reposo. ¿Cuánto trabajo se necesita para subir lentamente toda la cadena a la mesa? ($g=10\\ \\text{m/s}^2$)"}
+{"k": "dd93d9166f8f347bc62f2cd2fc417cc9", "t": "40 J"}
+{"k": "4b3cd0f3ca43ef228d323524711ac0d1", "t": "5 J"}
+{"k": "6b23525f990dbf2124c23a9b8f250b5e", "t": "2.5 J"}
+{"k": "b29b87c8f46ff828594774412d53b4f4", "t": "10 J"}
+{"k": "aae717a5ca37d0697da1a99f67cf7bda", "t": "20 J"}
+{"k": "54590187be78a54c689aa303eace88bb", "t": "Solo hay que levantar la parte que cuelga, y distintos trozos suben distancias distintas."}
+{"k": "2dd58f0ab6b51a1ed40b2fae48d396fd", "t": "Trate el trozo que cuelga como una masa puntual situada en su centro."}
+{"k": "9edfdb101228747c9e3506c3621e1038", "t": "El trozo que cuelga tiene masa $M/4$ y su centro está $L/8$ por debajo del borde."}
+{"k": "f53b1cb7fe5feeb2fa5167871299e854", "t": "El trozo que cuelga tiene masa 2 kg y longitud 0.5 m; su centro de masa está 0.25 m por debajo del borde. Subirlo al nivel de la mesa requiere $W=(2)(10)(0.25)=5$ J. (10 J resultaría de levantarlo todo los 0.5 m completos.)"}
+{"k": "70f596a134c93408f2f8cd5129e9ba0c", "t": "La lenteja de un péndulo, de masa $m$, cuelga de una cuerda ligera de longitud $L$. Se suelta desde el reposo con la cuerda formando un ángulo de $60^\\circ$ con la vertical. ¿Cuál es la tensión de la cuerda cuando la lenteja pasa por el punto más bajo?"}
+{"k": "bb4d643141800a85af379005abdc9be3", "t": "$1.5\\,mg$"}
+{"k": "56ae44fcfcf9a4f7a6a42545970ed409", "t": "$2.5\\,mg$"}
+{"k": "7de09a00a6c03141938e216b7b6ec184", "t": "$2mg$"}
+{"k": "9b92e1b2e40bd5948ecf1e83c66c76c7", "t": "$mg$"}
+{"k": "ad9e1cfc6d3275823449a71b1c269e75", "t": "$3mg$"}
+{"k": "8f984f5a0f9ded3e74f7ffacbd984c0e", "t": "La conservación de la energía da la rapidez en el punto más bajo."}
+{"k": "8ac28042ad5a74a7a3e4f02d645a2362", "t": "En el punto más bajo, la fuerza neta hacia arriba proporciona la fuerza centrípeta."}
+{"k": "068285352958dc0a82c1774beb86c956", "t": "$v^2=2gL(1-\\cos60^\\circ)$ y $T-mg=mv^2/L$."}
+{"k": "feb22acab3707217f4c1d1d6742a5d10", "t": "La lenteja desciende $L(1-\\cos60^\\circ)=L/2$, así que $v^2=gL$. En el punto más bajo, $T-mg=mv^2/L=mg$, lo que da $T=2mg$. (3mg es el resultado si se suelta desde la horizontal.)"}
+{"k": "c6bd1d65defae907e84f6ce0faa9bc09", "t": "Un pequeño bloque desliza sin rozamiento desde el reposo por una pista que entra en un rizo circular vertical de radio $R$. Se suelta desde una altura $h$ sobre el punto más bajo del rizo. ¿Para qué valor de $h/R$ la pista empuja al bloque con una fuerza igual a $mg$ cuando el bloque está en lo alto del rizo?"}
+{"k": "b8736b999909049671d0ea075a42b308", "t": "2.5"}
+{"k": "d4735e3a265e16eee03f59718b9b5d03", "t": "2"}
+{"k": "8a199b120cf400d69c300e1dd6eacdc8", "t": "3.5"}
+{"k": "baf0ef6b477522b92f8b04844b13c093", "t": "En lo alto, tanto la gravedad como la fuerza normal apuntan hacia el centro."}
+{"k": "72a44b477d18c7ef4d9594b29c2ec2ed", "t": "Use la conservación de la energía para relacionar la rapidez en lo alto con $h$."}
+{"k": "a3b281101b3ee1f58e41516cfd4c0371", "t": "$N+mg=mv^2/R$ con $v^2=2g(h-2R)$."}
+{"k": "f98e91e3b79255783162ca5ebbf84da4", "t": "En lo alto, $N+mg=mv^2/R$. Con $N=mg$, $v^2=2gR$. La energía da $v^2=2g(h-2R)$, así que $h-2R=R$ y $h=3R$. (2.5 apenas mantendría el contacto, $N=0$.)"}
+{"k": "a2dabe35d8bf9b0d60e12e97804713eb", "t": "Un bloque de masa $m$ que se mueve con rapidez $v$ choca frontal y elásticamente con un bloque en reposo de masa $3m$ sobre una superficie sin rozamiento. ¿Qué fracción de la energía cinética original lleva el bloque de $3m$ después del choque?"}
+{"k": "4f5d1010d013b62737194a73733b546f", "t": "$1/4$"}
+{"k": "889c09a260e3d0781398d1a27d6c8ce9", "t": "$3/4$"}
+{"k": "4526300ede1fee5ea60f6d5663095e93", "t": "$3/8$"}
+{"k": "3f22c2f1206a6016436652a21518d9e9", "t": "$1/2$"}
+{"k": "d6fda9d7d8d45ea0f93e29797b6c1f41", "t": "Use la conservación del momento lineal junto con el hecho de que un choque frontal elástico invierte la velocidad relativa."}
+{"k": "c105ce8dfac91e01e1a018a54bfe9fa8", "t": "Halle la rapidez final del bloque pesado en función de $v$."}
+{"k": "b39ecdfd099bdd790be2aa1e627a14b4", "t": "$v_2=2m\\,v/(m+3m)$."}
+{"k": "4a14f35e2aff3523d6040996dea85162", "t": "Para un choque elástico con un blanco en reposo, $v_2=\\dfrac{2m}{m+3m}v=v/2$. Su energía cinética es $\\tfrac12(3m)(v/2)^2=\\tfrac38 mv^2$, frente a la inicial $\\tfrac12 mv^2$. La fracción es $3/4$."}
