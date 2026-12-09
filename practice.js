@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'역학·유체·파동·전자기·열통계·광학·현대물리를 분야마다 5문제씩 풉니다. 목표 수준의 기준 레이팅에서 시작해 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 실력과 오늘의 문제 난이도가 정해집니다. 건너뛰어도 됩니다.',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Five problems in each field: mechanics, fluids, waves, E&M, heat and statistics, optics and modern physics. It starts at your goal’s base rating, gets harder when you are right and easier when you are wrong, and sets your rating per field and the difficulty of your daily problems. You can skip it.',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -182,8 +182,9 @@
     if(extra?.ctx==='daily'&&H.outcomeOf(result)&&!extra.graded){
       const d=today();if(saved.dailyDay?.d!==d)saved.dailyDay={d,ids:[]};
       if(!saved.dailyDay.ids.includes(item_id)){saved.dailyDay.ids.push(item_id);
-        const o=H.outcomeOf(result),rItem=Number.isFinite(cur?.r)?cur.r:H.priorOf(step),nx=H.dailyApplyS(saved.dailyR[extra.level],extra.level,rItem,o.s,o.source,extra.hints,at);
-        const before=saved.dailyR[extra.level]?.r??H.dailyStart(extra.level);saved.dailyR[extra.level]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};state.lastMove={id:item_id,delta:H.listDelta(before,nx.r),source:o.source};
+        /* the field's rating moves; the level's is the fields' mean (practice-tools.js dailyApplyArea, the server the same) */
+        const o=H.outcomeOf(result),rItem=Number.isFinite(cur?.r)?cur.r:H.priorOf(step),mv=H.dailyApplyArea(saved.dailyR,extra.level,rAreaOf(unit),rItem,o.s,o.source,extra.hints,at);
+        state.lastMove={id:item_id,delta:mv.key?H.listDelta(mv.areaBefore,mv.areaAfter):H.listDelta(mv.before,mv.after),source:o.source};
         const k=saved.skills[unit]||{unit,rating:START,n:0,right_n:0,last_at:at};k.rating=H.unitMove({rating:k.rating,rItem,s:o.s,source:o.source,hints:extra.hints});k.n++;if(o.s>=0.7)k.right_n++;k.last_at=at;saved.skills[unit]=k;unitDone=true;}
     }
     if(extra?.graded||unitDone||selfMark){}
@@ -232,10 +233,15 @@
   /* the server's daily difficulty (practice-progress.js, worked out from the recorded answers) replaces this browser's; on
      opening, a level with more answers here than on the account (some still waiting to be sent) keeps this one */
   function dailyMerge(server,sent){
-    for(const [lv,d] of Object.entries(server||{})){if(!H.LEVEL_STEPS[lv]||!Number.isFinite(d?.rating))continue;
+    for(const [lv,d] of Object.entries(server||{})){if(!dailyKeyOk(lv)||!Number.isFinite(d?.rating))continue;
       const cur=saved.dailyR[lv];if(!sent&&cur&&(cur.n|0)>(d.n|0))continue;
       saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};}
   }
+  const dailyKeyOk=k=>H.DAILY_KEY.test(k)&&!!H.LEVEL_STEPS[k.split('.')[0]];
+  /* the learner's daily rating in a problem's field (the level's when the field has none yet) */
+  const fieldR=(lv,item)=>H.dailyFieldR(saved.dailyR,lv,item?rAreaOf(item.u):null);
+  /* placed at this level: the placement test gave its fields ratings, or daily answers already moved it */
+  const placedAt=lv=>Object.keys(saved.dailyR||{}).some(k=>k.startsWith(lv+'.'))||(saved.dailyR?.[lv]?.n|0)>0;
   const isDaily=s=>!!s&&s.daily===true&&!s.diag;
   /* the level of the problem on screen (today's set can draw from several levels), else the study level */
   const curLv=()=>{const s=state.session;return isDaily(s)&&/^L[1-5]$/.test(s.current?.lv||'')?s.current.lv:isDaily(s)&&s.lv?s.lv:studyLevel();};
@@ -248,7 +254,7 @@
      problem's own rating */
   function probOf(item){
     if(!item)return null;const lv=/^L[1-5]$/.test(item.lv||'')?item.lv:curLv(),r=Number.isFinite(item.r)?item.r:itemRating(item);
-    const rL=(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r;return H.expectedP(H.effRating(rL,saved.skills[item.u]),r);
+    const rL=fieldR(lv,item);return H.expectedP(H.effRating(rL,saved.skills[item.u]),r);
   }
   function dailyChip(item){
     const p=probOf(item);if(p==null)return '';const L=H.probLabel(p,state.lang==='ko'?'ko':'en');
@@ -452,7 +458,7 @@
      one picked near it now (after "I can't solve this" the next problems come easier at once) */
   function pickDaily(s){
     const plan=s.items.find(i=>!s.seen.has(i.id)),lv=plan?.lv||s.lv||studyLevel(),off=H.targetRating(0,H.DIFF_P[prefsNow().diff]);
-    const r=(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r;
+    const r=fieldR(lv,plan);
     if(plan&&(plan.why==='review'||Math.abs((Number.isFinite(plan.r)?plan.r:H.itemPrior(plan))-(H.effRating(r,saved.skills[plan.u])+off))<=125))return plan;
     if(plan)s.seen.add(plan.id);
     const units=s.items.filter(i=>i.why==='weak').map(i=>i.u);
@@ -854,7 +860,7 @@
   const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'||i.kind==='paper'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
   const todayCount=()=>Math.max(1,Math.min(50,H.mixTotal(prefsNow().mix)||dailyGoal()||10));
   function chooseToday(items){
-    const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:lv=>(saved.dailyR[lv]||{r:H.dailyStart(lv)}).r,skills:saved.skills,
+    const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:(lv,i)=>fieldR(lv,i),skills:saved.skills,
       due:dueNow(),once:onceDue(),wrong:saved.wrong,recent:saved.recent,solved:solvedMap(),seed:String(saved.profile?.at||'')+'|'+today(),lang:state.lang,fmt:fmtOf,can:canFmt});
     return{chosen:plan.items,status:unitStatus([...new Set(items.map(i=>i.u))]),notes:plan.notes,pool:plan.pool};
   }
@@ -862,6 +868,11 @@
     /* the first visit: the four level cards, then the first problem (the full questions stay in Settings) */
     if(!saved.profile){quickStart();return;}
     state.mode='today';state.session=null;paintTabs();paintStats();tellUnit('');
+    /* the first daily problems wait for the placement test at this level: each field gets its rating first */
+    if(!placedAt(studyLevel())){
+      $('app').innerHTML=`<section class="session diagcard"><p class="eyebrow">${tr('diagFirst')}</p><h2>${tr('diagTitle')}</h2><p class="src">${tr('diagBody')}</p>
+        <div class="actions"><button type="button" class="primary" id="diagGo">${tr('diagStart')}</button></div></section>`;
+      $('diagGo').onclick=diagStart;reportHeight();return;}
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(todayHome);return;}
     const {chosen,status,notes,pool}=chooseToday(items);
@@ -878,7 +889,8 @@
     /* skills by the physics units everyone uses; older records filed under a contest's name are left out */
     const top=status.filter(x=>x.k&&!String(x.u).startsWith('contest/')).sort((a,b)=>a.r-b.r);
     const answers=Object.values(saved.skills).reduce((n,k)=>n+(k.n||0),0);
-    const placeCard=answers<5&&!saved.diagAt?`<section class="session diagcard"><h2>${tr('diagTitle')}</h2><p class="src">${tr('diagBody')}</p><div class="actions"><button type="button" class="primary" id="diagGo">${tr('diagStart')}</button></div></section>`:'';
+    const lvNow=studyLevel(),fieldsNow=Object.entries(saved.dailyR).filter(([k,d])=>k.startsWith(lvNow+'.')&&Number.isFinite(d?.r)).map(([k,d])=>[k.slice(lvNow.length+1),d.r]);
+    const placeCard=fieldsNow.length?`<p class="src dfields">${tr('diagFields')}: ${fieldsNow.map(([f,r])=>`${esc(rAreaName(f))} <b>${H.shownRating(r)}</b>`).join(' · ')} · <a href="#" id="diagGo">${tr('diagAgain')}</a></p>`:'';
     const due=dueNow().length;
     const dueCard=due?`<button type="button" class="area unit duecard" id="dueGo"><span class="name"><b>${tr('dueCard')}</b><small>${tr('dueToday')} ${due} · ${tr('startReview')}</small></span><span>→</span></button>`:'';
     const lv=studyLevel(),lvCard=`<button type="button" class="area unit levelbar" id="lvGo"><span class="name"><small>${tr('lvTitle')} ${lv.slice(1)} · ${tr('lvCurrent')}</small><b>${esc(levelName(lv))}</b></span><span class="btnlink">${tr('lvChange')}</span></button>`;
@@ -902,7 +914,7 @@
     $('startToday').onclick=()=>startTodaySession(chosen,pool);
     $('dSetBtn').onclick=()=>{state.dSetOpen=!state.dSetOpen;paintDailySettings();};if(state.dSetOpen)paintDailySettings();
     $('sugBank').onclick=()=>{state.bankField=field[0];bankStart(field[0],fieldStars);};
-    if($('diagGo'))$('diagGo').onclick=diagStart;
+    if($('diagGo'))$('diagGo').onclick=e=>{e.preventDefault();diagStart();};
     $('editProfile').onclick=e=>{e.preventDefault();startHome(true);};
     if($('sugContest'))$('sugContest').onclick=()=>{paintTabs();contestShow(contest.key);};
     reportHeight();
@@ -1383,15 +1395,19 @@
      field's rating Elo-style against the problem's rating with a large K that shrinks (160 → 60), and the next problem is
      the one nearest the new rating. At the end each field's units start at the step found (only units with no answers
      yet) and the daily rating of the study level starts at the fields' mean. ── */
-  const DIAG_FIELDS=['mechanics','fluids','waves','em','thermal','optics','modern'],DIAG_N=5,DIAG_K=[160,120,90,70,60];
-  const diagField=it=>it.u==='mechanics/fluids'?'fluids':String(it.u||'').split('/')[0];
-  const diagUnits=f=>f==='fluids'?['mechanics/fluids']:(P.AREAS.find(x=>x.key===f)?.subtopics||[]).map(sub=>f+'/'+sub.key).filter(u=>u!=='mechanics/fluids');
+  /* the fields are the rating fields (learn-path.js RATING_AREAS: mechanics, E&M, thermal and statistical, optics,
+     fluids, quantum, relativity, solid state, nuclear, particle, astro) that the study level's own problems cover: a
+     high-school level has no solid state or astrophysics, so it is not tested on them */
+  const DIAG_FIELDS=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>k!=='experiment'),DIAG_N=5,DIAG_K=[160,120,90,70,60];
+  const diagField=it=>rAreaOf(it.u);
+  const diagUnits=f=>P.AREAS.flatMap(a=>a.subtopics.map(sub=>a.key+'/'+sub.key)).filter(u=>rAreaOf(u)===f);
   async function diagStart(){
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(diagStart);return;}
-    const byArea={};for(const it of items)(byArea[diagField(it)]||=[]).push(it);
+    /* only problems checked on the spot (a choice or a typed answer): a written olympiad problem has no instant verdict */
+    const byArea={};for(const it of items)if(!it.kind||it.kind==='exam'||it.kind==='track')(byArea[diagField(it)]||=[]).push(it);
     const areas=DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3),lv=studyLevel(),base=H.dailyStart(lv);
-    state.session={mode:'diag',fixed:true,diag:{areas,byArea,i:0,k:0,base,lv,r:base,res:{}},items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0};
+    state.session={mode:'diag',label:tr('diagTitle'),fixed:true,diag:{areas,byArea,i:0,k:0,base,lv,r:base,res:{}},items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0};
     next();
   }
   function pickDiag(s){
@@ -1409,14 +1425,15 @@
     const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);
     const stepOf=r=>Math.max(1,Math.min(10,Math.round((r-1000)/100)));
     for(const [f,r] of Object.entries(d.res))for(const unit of diagUnits(f))record('diag-'+f,'diag',unit,stepOf(r),'place');
-    const rs=Object.values(d.res);
-    if(rs.length){const [lo,hi]=H.dailyBounds(d.lv),mean=rs.reduce((x,y)=>x+y,0)/rs.length;
-      const at=Math.floor(Date.now()/1000),r=Math.round(Math.max(lo,Math.min(hi,mean))*10)/10;
-      saved.dailyR[d.lv]={r,n:saved.dailyR[d.lv]?.n|0,dir:0,at};
-      /* the account learns it as a 'place' answer in the placement context (practice-progress.js) */
-      saved.queue.push({item_id:'diag-daily',mode:'diag',unit:'mechanics/kinematics',step:Math.round((r-1000))/100,result:'place',at,ctx:'placement',level:d.lv});}
+    const [lo,hi]=H.dailyBounds(d.lv),at=Math.floor(Date.now()/1000);
+    /* each field starts the daily problems at the rating found for it; the level's rating is their mean. The account
+       learns each as a 'place' answer in the placement context (practice-progress.js, 'diag-daily-<field>') */
+    for(const [f,r0] of Object.entries(d.res)){const r=Math.round(Math.max(lo,Math.min(hi,r0))*10)/10;
+      saved.dailyR[d.lv+'.'+f]={r,n:saved.dailyR[d.lv+'.'+f]?.n|0,dir:0,at};
+      saved.queue.push({item_id:'diag-daily-'+f,mode:'diag',unit:diagUnits(f)[0]||'mechanics/kinematics',step:Math.max(1,Math.min(10,Math.round(r-1000)/100)),result:'place',at,ctx:'placement',level:d.lv});}
+    if(Object.keys(d.res).length)saved.dailyR[d.lv]={r:H.dailyComposite(saved.dailyR,d.lv),n:saved.dailyR[d.lv]?.n|0,dir:0,at};
     save();scheduleSync();
-    const fname=f=>f==='fluids'?(state.lang==='ko'?'유체':'Fluids'):rAreaName(f);
+    const fname=f=>rAreaName(f);
     $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('diagTitle')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('diagDone')}</p>
       <table class="diagres">${Object.entries(d.res).map(([f,r])=>`<tr><td>${esc(fname(f))}</td><td>${H.shownRating(r)}</td><td><span class="lv lv${levelOf(stepOf(r))}">${tr(LEVELS[levelOf(stepOf(r))])}</span></td></tr>`).join('')}</table>
       <div class="actions"><button type="button" class="primary" id="units">${tr('startToday')}</button></div></div>`;
@@ -1806,8 +1823,8 @@
       const exams=[tr('lvTitle')+' '+saved.studyLevel.slice(1)+' · '+levelName(saved.studyLevel)];
       $('app').innerHTML=`<div class="session summary onboard"><p class="eyebrow">${tr('obDone')}</p><p class="big">${tr('step')} ${step}</p>
         <p>${tr(LEVELS[levelOf(step)])} · ${esc(exams.join(' · '))}</p><p class="src">${tr('obNext')}</p>
-        <p class="src">${tr('diagBody')}</p><div class="actions"><button type="button" class="primary" id="obDiag">${tr('diagStart')}</button><button type="button" id="obToday">${tr('diagSkip')}</button></div></div>`;
-      $('obToday').onclick=document.documentElement.classList.contains('play')?playHome:todayHome;$('obDiag').onclick=diagStart;reportHeight();
+        <p class="src">${tr('diagBody')}</p><div class="actions"><button type="button" class="primary" id="obDiag">${tr('diagStart')}</button></div></div>`;
+      $('obDiag').onclick=diagStart;reportHeight();
     };
     loadTracks().catch(()=>{}).finally(q);
   }
@@ -1859,6 +1876,7 @@
   }
   async function playHome(){
     if(!saved.profile){quickStart();return;}
+    if(!placedAt(studyLevel())){todayHome();return;}
     state.mode='today';state.session=null;paintTabs();paintStats();
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(playHome);return;}
@@ -1868,7 +1886,7 @@
   }
   /* ── pace: a suggested time from the problem's step and a running clock that turns amber past it; it never stops
      the learner from answering. The time taken goes into the session summary. ── */
-  const setTotal=s=>s.diag?s.diag.areas.length*DIAG_N:s.total||SESSION;
+  const setTotal=s=>s.diag?s.diag.areas.reduce((n,a)=>n+Math.min(DIAG_N,s.diag.byArea[a].length),0):s.total||SESSION;
   let paceTick=0;
   /* the suggested time; in today's problems the settings' time per problem when one is set */
   const limitOf=()=>{const s=state.session;if(!isDaily(s))return 0;const t=prefsNow().time;return t>0?t*60:0;};
@@ -2425,7 +2443,7 @@
     /* the grading's rating move, worked out on the server (S = points / total): shown here, never applied again */
     if(Number.isInteger(j.attempt_id))W.gradedId=j.attempt_id;
     const R=j.rating&&j.rating.rated!==false&&Number.isFinite(j.rating.after)?j.rating:null;
-    if(R){for(const [lv,d] of Object.entries(R.daily||{}))if(H.LEVEL_STEPS[lv]&&Number.isFinite(d?.rating))saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};
+    if(R){for(const [lv,d] of Object.entries(R.daily||{}))if(dailyKeyOk(lv)&&Number.isFinite(d?.rating))saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};
       const k=saved.skills[ctx.unit];if(Number.isFinite(R.unit_after))saved.skills[ctx.unit]={unit:ctx.unit,n:0,right_n:0,...(k||{}),rating:R.unit_after,last_at:Math.floor(Date.now()/1000)};
       if(isDaily(s)&&R.level)state.lastMove={id:s.current?.id,delta:Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta),source:'graded'};}
     const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(H.dailyLabel(saved.dailyR[R.level],R.level,state.lang==='ko'?'ko':'en').text)} ${(d=>`<b>${d>0?'+':d<0?'−':'±'}${Math.abs(d)}</b>`)(Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta))} <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';

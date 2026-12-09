@@ -301,6 +301,21 @@
     const m=levelMove({rating:cur.r,k:dailyK(cur.n|0),rItem,s,source,hints,bounds:dailyBounds(level)});
     return{r:m.after,n:(cur.n|0)+1,dir:m.after>cur.r?1:m.after<cur.r?-1:0,at:at??Math.floor(Date.now()/1000),delta:m.delta,p:m.e};
   }
+  /* the daily rating by field: a level keeps one entry per field ('L2.em', the fields of learn-path.js RATING_AREAS) and
+     its own entry is their mean (what rankings show); the server (practice-progress.js) moves them the same way */
+  const DAILY_KEY=/^L[1-5](?:\.[a-z]+)?$/;
+  function dailyComposite(m,level){const rs=Object.entries(m||{}).filter(([k,d])=>k.startsWith(level+'.')&&d&&num(d.r)).map(([,d])=>d.r);
+    return rs.length?Math.round(rs.reduce((x,y)=>x+y,0)/rs.length*10)/10:null;}
+  const dailyFieldR=(m,level,area)=>{const f=area&&m?.[level+'.'+area],d=m?.[level];return f&&num(f.r)?f.r:d&&num(d.r)?d.r:dailyStart(level);};
+  /* one outcome moves the field (a field not met yet starts at the level's rating), then the level is the fields' mean */
+  function dailyApplyArea(m,level,area,rItem,s,source,hints,at){
+    const cur=m[level]&&num(m[level].r)?m[level]:{r:dailyStart(level),n:0,dir:0,at:0};
+    if(!area){const nx=dailyApplyS(cur,level,rItem,s,source,hints,at);m[level]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};return{before:cur.r,after:nx.r};}
+    const k=level+'.'+area,fa=m[k]&&num(m[k].r)?m[k]:{r:cur.r,n:0,dir:0,at:0},nx=dailyApplyS(fa,level,rItem,s,source,hints,at);
+    m[k]={r:nx.r,n:nx.n,dir:nx.dir,at:nx.at};const after=dailyComposite(m,level);
+    m[level]={r:after,n:(cur.n|0)+1,dir:after>cur.r?1:after<cur.r?-1:0,at:nx.at};
+    return{before:cur.r,after,key:k,areaBefore:fa.r,areaAfter:nx.r};
+  }
   /* the difficulty preference and the problem rating that gives its chance of success */
   const DIFF_P={easy:0.8,mid:0.7,hard:0.55};
   const targetRating=(rEff,p)=>rEff+400*Math.log10(1/clampN(p,0.05,0.95)-1);
@@ -353,14 +368,14 @@
     const c=ctx||{},P=cleanDailyPrefs(c.prefs)||cleanDailyPrefs({}),mix=P.mix,count=mix?Math.min(50,mixTotal(mix)):Math.max(1,Math.min(50,Math.floor(Number(c.count)||10)));
     const fmt=c.fmt||(i=>i.kind==='contest'?'written':'mc'),itemR=c.itemR||(i=>num(i.r)?i.r:itemPrior(i)),skills=c.skills||{},recent=c.recent||{},solved=c.solved||{},wrong=c.wrong||{};
     const now=c.now??Math.floor(Date.now()/1000),seed=String(c.seed||''),pT=DIFF_P[P.diff];
-    const rL=lv=>num(c.rLevel?.(lv))?c.rLevel(lv):dailyStart(lv||'L1');
+    const rL=(lv,i)=>num(c.rLevel?.(lv,i))?c.rLevel(lv,i):dailyStart(lv||'L1');
     const byId=new Map();for(const i of pool||[])if(i&&!byId.has(i.id))byId.set(i.id,i);
     const all=[...byId.values()];
     /* the filters, loosened one at a time while too few problems are left */
     const skip=new Set(mix?['formats']:[]),notes=[];let cand=filterPool(all,P,fmt,skip);
     for(const step of ['formats','units','sources']){if(cand.length>=count)break;skip.add(step);notes.push(step);cand=filterPool(all,P,fmt,skip);}
     if(cand.length<count&&cand.length<all.length){notes.push('all');cand=all;}
-    const view=i=>{const r=itemR(i),rE=effRating(rL(i.lv),skills[i.u]),p=expectedP(rE,r);return{...i,r,p,rEff:rE};};
+    const view=i=>{const r=itemR(i),rE=effRating(rL(i.lv,i),skills[i.u]),p=expectedP(rE,r);return{...i,r,p,rEff:rE};};
     const chosen=[],taken=new Set();
     /* reviews: due today (a hint's "again tomorrow" among them), then earlier misses; a hint's promise is kept up to half */
     const due=[...new Set([...(c.due||[]),...Object.entries(wrong).sort((a,b)=>a[1]-b[1]).map(([id])=>id)])].filter(id=>byId.has(id));
@@ -369,7 +384,7 @@
     const dueSorted=[...due].sort((a,b)=>(c.once?.has?.(b)?1:0)-(c.once?.has?.(a)?1:0));
     for(const id of dueSorted.slice(0,nRev)){taken.add(id);chosen.push({...view(byId.get(id)),why:'review'});}
     /* weak units: well below the level, or not tried yet */
-    const weak=i=>{const k=skills[i.u];if(!k||!(k.n>0))return i.kind==='contest'?0:0.3;if(k.n<3)return 0;return clampN((rL(i.lv)-k.rating)/200,0,1);};
+    const weak=i=>{const k=skills[i.u];if(!k||!(k.n>0))return i.kind==='contest'?0:0.3;if(k.n<3)return 0;return clampN((rL(i.lv,i)-k.rating)/200,0,1);};
     const base=cand.filter(i=>!taken.has(i.id)&&!wrong[i.id]).map(i=>{const v=view(i),t=targetRating(v.rEff,pT);
       const seen=recent[i.id]&&now-recent[i.id]<14*86400?3:0,done=solved[i.id]?2:0,lang=P.lang==='mine'&&srcLang(i)!=='*'&&srcLang(i)!==c.lang?0.5:0;
       return{v,cost:Math.abs(v.r-t)/100+seen+done-weak(i)+lang+0.6*seedRand(seed,i.id),w:weak(i)};});
@@ -556,7 +571,7 @@
     if(typeof s.studyLevel==='string'&&/^L[1-5]$/.test(s.studyLevel))out.studyLevel=s.studyLevel;
     if(isObj(s.streakCfg)&&Array.isArray(s.streakCfg.pauses))out.streakCfg={pauses:s.streakCfg.pauses.filter(pauseOk).slice(-12)};
     const im=mapOf(s.intro,num);if(im)out.intro=im;
-    const dm=mapOf(s.dailyR,d=>isObj(d)&&num(d.r)&&Number.isInteger(d.n)&&d.n>=0);if(dm){for(const k of Object.keys(dm))if(!LEVEL_STEPS[k])delete dm[k];else{const [lo,hi]=dailyBounds(k);dm[k]={...dm[k],r:Math.max(lo,Math.min(hi,dm[k].r))};}out.dailyR=dm;}
+    const dm=mapOf(s.dailyR,d=>isObj(d)&&num(d.r)&&Number.isInteger(d.n)&&d.n>=0);if(dm){for(const k of Object.keys(dm))if(!DAILY_KEY.test(k)||!LEVEL_STEPS[k.split('.')[0]])delete dm[k];else{const [lo,hi]=dailyBounds(k.split('.')[0]);dm[k]={...dm[k],r:Math.max(lo,Math.min(hi,dm[k].r))};}out.dailyR=dm;}
     const dp=cleanDailyPrefs(s.dailyPrefs);if(dp)out.dailyPrefs=dp;
     if(!Object.keys(out).length)return{ok:false,error:'empty'};
     return{ok:true,state:out};
@@ -733,5 +748,5 @@
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
-    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
+    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
 });

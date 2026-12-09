@@ -146,7 +146,7 @@ test('the daily flow: one problem a screen; skip moves on; "I solved it" is off 
 test('the rating model on the page: one move per answer, a grading binds it, the problem\'s difficulty shown, the settings panel',()=>{
   const js=read('practice.js'),css=read('practice.css');
   /* the move per answer: S from the result against the problem's rating; a self-mark and a bound answer move nothing */
-  assert.match(js,/const o=H\.outcomeOf\(result\),rItem=Number\.isFinite\(cur\?\.r\)\?cur\.r:H\.priorOf\(step\),nx=H\.dailyApplyS\(/);
+  assert.match(js,/const o=H\.outcomeOf\(result\),rItem=Number\.isFinite\(cur\?\.r\)\?cur\.r:H\.priorOf\(step\),mv=H\.dailyApplyArea\(saved\.dailyR,extra\.level,rAreaOf\(unit\)/);
   assert.match(js,/if\(extra\?\.ctx==='daily'&&H\.outcomeOf\(result\)&&!extra\.graded\)/);
   assert.match(js,/const selfMark=H\.selfMarked\(\{result,mode,ctx:extra\?\.ctx,graded:extra\?\.graded\}\);/);assert.match(js,/if\(extra\?\.graded\|\|unitDone\|\|selfMark\)\{\}/,'a self-mark moves no unit rating either');
   assert.match(js,/\.\.\.\(extra\?\.graded\?\{graded:extra\.graded\}:\{\}\)/,'the bound answer tells the server');
