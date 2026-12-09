@@ -1,0 +1,387 @@
+{"k": "2b322434f858c22630e97eb0521c87f7", "t": "Dos pequeñas esferas cargadas se ejercen mutuamente una fuerza eléctrica de magnitud $F$. Se duplica la carga de una de las esferas y se triplica la distancia entre ellas. ¿Cuál es la nueva magnitud de la fuerza?"}
+{"k": "d8cb9bc546b283fe9e4ded89c847c3cc", "t": "$\\frac{2}{3}F$"}
+{"k": "fbc2f75e984a090eeb131d584ab1571b", "t": "$\\frac{4}{9}F$"}
+{"k": "0ee5716679397d9e65a909af1e1d1311", "t": "$\\frac{2}{9}F$"}
+{"k": "2a1200b8da4414e398c0eb6b41421ac3", "t": "$6F$"}
+{"k": "69da65475004be486a9d9cf8e178ef8f", "t": "¿Cómo depende la fuerza de Coulomb de la separación?"}
+{"k": "6c44e873712cea2709fcf355008f986a", "t": "La fuerza es proporcional al producto de las cargas e inversamente proporcional a $r^2$."}
+{"k": "03d7fe567dbee2c8b9d169bdce0fbe1a", "t": "Multiplique por 2 por la carga y por $1/3^2$ por la distancia."}
+{"k": "341a286e256112043315c822ad0036e8", "t": "La fuerza de Coulomb es $F \\propto q_1q_2/r^2$. Duplicar una carga multiplica $F$ por 2, y triplicar $r$ la multiplica por $1/9$. El resultado es $\\tfrac{2}{9}F$. Olvidar elevar al cuadrado la distancia da $\\tfrac23F$."}
+{"k": "ab72c459a357986e9d82a4f71fcb45c2", "t": "Una carga puntual de $+2.0$ nC y una carga puntual de $-2.0$ nC están fijas a 0.40 m de distancia sobre una recta horizontal. Usando $k = 8.99\\times10^{9}\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$, halle la magnitud del campo eléctrico neto en el punto medio entre ellas, en N/C."}
+{"k": "d589b0829703b8f48d6420bc07518fd7", "t": "Dibuje la dirección del campo de cada carga en el punto medio."}
+{"k": "c5ecc361d203f4252cadd63b73367c4a", "t": "¿Los dos campos apuntan en el mismo sentido o se oponen?"}
+{"k": "7e66a2c287d7f6e35953ff53f21cf726", "t": "Ambos apuntan hacia la carga negativa, así que sume $kq/r^2$ dos veces con $r = 0.20$ m."}
+{"k": "f600500402bd31d5b013f78516aa9ddf", "t": "En el punto medio, el campo de $+2.0$ nC apunta alejándose de ella y el campo de $-2.0$ nC apunta hacia ella; ambos apuntan a lo largo de la recta hacia la carga negativa, así que se suman. Cada uno tiene magnitud $kq/r^2 = (8.99\\times10^9)(2.0\\times10^{-9})/(0.20)^2 = 449.5\\ \\text{N/C}$. El campo neto es $2\\times449.5 = 899\\ \\text{N/C}$."}
+{"k": "22445bc5e86d7933dba5b3b146058141", "t": "Un campo eléctrico uniforme apunta en la dirección $+x$. El punto A está en $x = 1\\ \\text{m}$ y el punto B en $x = 3\\ \\text{m}$. ¿Qué afirmación es correcta?"}
+{"k": "7029be35a44e2f998ec12da640878372", "t": "El potencial eléctrico en B es mayor que en A, y una carga negativa que se mueve de A a B gana energía potencial eléctrica."}
+{"k": "3a93a88491eb670b99c98f4a6a36bdba", "t": "El potencial eléctrico en A es mayor que en B, y una carga negativa que se mueve de A a B gana energía potencial eléctrica."}
+{"k": "5104a2a75a59f4a1e42057fe7c71662f", "t": "El potencial eléctrico en A es mayor que en B, y una carga negativa que se mueve de A a B pierde energía potencial eléctrica."}
+{"k": "a03d3b1794176f72a84eb5fe3fa4546e", "t": "Los potenciales en A y B son iguales porque el campo es uniforme."}
+{"k": "f2822b172bfcb0dcb5ba61ebbed794eb", "t": "¿El potencial aumenta o disminuye en la dirección del campo?"}
+{"k": "099cc8b8bb2c04c2fd2048c44cb2e8fa", "t": "Las cargas positivas pierden energía potencial al moverse a lo largo del campo; las negativas hacen lo contrario."}
+{"k": "50d087fac4d868e704931ed962fef83e", "t": "Use $U = qV$ con $q < 0$ y $V_B < V_A$."}
+{"k": "80ac252dbed44b41fc5a20b92e69d56e", "t": "El potencial disminuye en la dirección del campo eléctrico, así que $V_A > V_B$. Para una carga $q$, $\\Delta U = q\\Delta V$. Al moverse de A a B, $\\Delta V < 0$, y con $q < 0$ esto da $\\Delta U > 0$, así que la carga negativa gana energía potencial (el campo realiza trabajo negativo sobre ella)."}
+{"k": "db66c55ae4432d245e367468fc3b800a", "t": "Un condensador de placas paralelas tiene placas de área $0.020\\ \\text{m}^2$ separadas 1.0 mm por vacío. Se carga con una batería de 12 V y luego se desconecta la batería. Las placas se separan lentamente hasta que la separación es 2.0 mm. Usando $\\epsilon_0 = 8.85\\times10^{-12}\\ \\text{F/m}$, halle la energía almacenada en el condensador con la separación final, en nanojulios."}
+{"k": "5c02f05d1196da806f582c3eddc465f0", "t": "¿Qué permanece constante una vez desconectada la batería?"}
+{"k": "eb6658d45d5aec9f66c872fdee40b586", "t": "Halle la $C$ inicial a partir de $\\epsilon_0 A/d$ y luego $Q = CV$."}
+{"k": "ca54358e7b572da067d6ea02d46c2ab9", "t": "Al final, $C = \\epsilon_0 A/d'$ y $U = Q^2/(2C)$."}
+{"k": "37962dbb1894e3b081abc3e56b0c2724", "t": "Inicialmente $C_1 = \\epsilon_0A/d = 1.770\\times10^{-10}\\ \\text{F}$ y $Q = C_1V = 2.124\\times10^{-9}\\ \\text{C}$; la carga permanece fija tras la desconexión. Con $d' = 2.0$ mm la capacidad se reduce a la mitad, $8.850\\times10^{-11}$ F. La energía almacenada es $U = Q^2/(2C') = 2.549\\times10^{-8}\\ \\text{J} = 25.5\\ \\text{nJ}$, el doble de la energía inicial, ya que se realizó trabajo al separar las placas."}
+{"k": "137443cfa71b426816800bfc991a4e64", "t": "Un condensador de placas paralelas permanece conectado a una batería ideal. Luego se inserta una lámina dieléctrica de constante $\\kappa > 1$ que llena el espacio entre las placas. En comparación con la situación anterior, ¿qué les ocurre a la carga $Q$ de las placas, a la diferencia de potencial $\\Delta V$ entre ellas y a la energía almacenada $U$?"}
+{"k": "6dcf0b7f8837bf52da05f9f97fdd2911", "t": "$Q$ aumenta, $\\Delta V$ no cambia y $U$ aumenta."}
+{"k": "f0decdb69264fc77ae92bd135444d9cd", "t": "$Q$ no cambia, $\\Delta V$ disminuye y $U$ disminuye."}
+{"k": "c405959feb5536c44acf1d24bc976680", "t": "$Q$ aumenta, $\\Delta V$ aumenta y $U$ aumenta."}
+{"k": "219d6895292835623176b599710d8af5", "t": "$Q$ disminuye, $\\Delta V$ no cambia y $U$ disminuye."}
+{"k": "166407fa65ff1e49bcc35ca91750f02d", "t": "¿Qué fija $\\Delta V$ cuando la batería permanece conectada?"}
+{"k": "887348184276b4a8d9028a0f30b4187d", "t": "¿Cómo cambia un dieléctrico la capacidad?"}
+{"k": "3fd3b8dc30dc8ad995a7d13c8c2eee90", "t": "$Q = C\\Delta V$ y $U = \\tfrac12 C\\Delta V^2$ con $C \\to \\kappa C$."}
+{"k": "8ea34addb309157afe17731f7a8182bb", "t": "La batería mantiene $\\Delta V$ constante. El dieléctrico multiplica la capacidad por $\\kappa$, así que $Q = C\\Delta V$ aumenta en el factor $\\kappa$ a medida que la batería suministra más carga. La energía $U = \\tfrac12 C\\Delta V^2$ también aumenta en $\\kappa$. El caso con $Q$ fija y $\\Delta V$ decreciente solo se da si la batería está desconectada."}
+{"k": "ef6bb8bf3b9d69ebc8cd06b68635ae23", "t": "Una batería ideal de 12 V se conecta a una resistencia de 4.0 Ω en serie con un par de resistencias en paralelo. El par en paralelo está formado por una resistencia de 6.0 Ω y otra de 12 Ω. ¿Cuál es la corriente que suministra la batería, en amperios?"}
+{"k": "ffdd4d9b1e54374a855804e6ac845184", "t": "Reduzca primero el par en paralelo a una sola resistencia equivalente."}
+{"k": "db1bac43288c4a5902b60ddc0b92c662", "t": "$1/R_p = 1/R_1 + 1/R_2$; luego sume la resistencia en serie."}
+{"k": "a8ed654438bd1441d96839071b2141a9", "t": "$I = \\varepsilon / R_{eq}$."}
+{"k": "6ce35cf23549eb3adf3c4b5562727dfe", "t": "El par en paralelo tiene $1/R_p = 1/6.0 + 1/12 = 1/4.0$, así que $R_p = 4.0\\ \\Omega$. En serie con 4.0 Ω esto da $R_{eq} = 8.0\\ \\Omega$. La corriente de la batería es $I = 12/8.0 = 1.50\\ \\text{A}$."}
+{"k": "0fcb89fa1a5b3937c697c2f476b1fe6e", "t": "Dos bombillas idénticas están conectadas en paralelo a una batería ideal. Luego se desenrosca una de ellas (se retira de su portalámparas). ¿Qué le ocurre a la otra bombilla y a la corriente que suministra la batería?"}
+{"k": "dee3ca2c05eeb70893737ecaa39039ee", "t": "La bombilla restante brilla más, y la corriente de la batería no cambia."}
+{"k": "ca3b35bc7c5f6adb2ec667a8f6d6bebc", "t": "La bombilla restante brilla menos, y la corriente de la batería se reduce a la mitad."}
+{"k": "7e12d48c13e7f4f779c7ad6f02d774fb", "t": "La bombilla restante mantiene el mismo brillo, y la corriente de la batería es la mitad de la que era."}
+{"k": "d96a5420e8a2f5788ba23524ccbb86e9", "t": "La bombilla restante se apaga porque el circuito se interrumpe, y la corriente de la batería cae a cero."}
+{"k": "ad75e0c7692899c438d242d6a4347dd7", "t": "¿Cuál es la diferencia de potencial en cada rama de un circuito en paralelo con una batería ideal?"}
+{"k": "6720a347085f3bed68044fd93f2007da", "t": "¿Depende la corriente de la rama restante de la otra rama?"}
+{"k": "f869ac66de8d004bb19a23926780c401", "t": "La corriente total es la suma de las corrientes de las ramas."}
+{"k": "bc81234ce80a2ad72f83e4ac9ca2483d", "t": "Cada rama en paralelo está conectada directamente a la batería ideal, así que la bombilla restante sigue teniendo una diferencia de potencial $\\varepsilon$ y conduce la misma corriente, por lo que su brillo no cambia. Ahora la batería solo suministra corriente a una rama, así que la corriente total se reduce a la mitad. Solo una conexión en serie haría que la otra bombilla se apagara."}
+{"k": "3c2d59385d94523126d3d57188386937", "t": "Una batería tiene una fem de 9.0 V y una resistencia interna de 0.50 Ω. Se conecta a una única resistencia externa de 4.0 Ω. ¿Cuál es la diferencia de potencial entre los bornes de la batería mientras circula la corriente?"}
+{"k": "e755edce379fafe64a6d675aa17ae1e3", "t": "9.0 V"}
+{"k": "f7f67cb1a13aabc164e4a075f3352682", "t": "8.0 V"}
+{"k": "8aac0e2937d37d4e1f42f6e194afa0a5", "t": "1.0 V"}
+{"k": "52d74a8bf58cded7ebd8f8be8771e8ae", "t": "7.0 V"}
+{"k": "b412d3237696072d13628fdd79900b91", "t": "La resistencia interna está en serie con la resistencia externa."}
+{"k": "aa05c893e6dd992fd68f7999ebb8b70c", "t": "Halle la corriente a partir de la fem y de la resistencia total."}
+{"k": "ed406272c150e9f87c70fefd1684b5b0", "t": "Voltaje en bornes = fem $- Ir$ (o $IR$ en la resistencia externa)."}
+{"k": "a3369ab9d0a3074129d45f7f0190eb97", "t": "La resistencia total es $4.0 + 0.50 = 4.5\\ \\Omega$, así que $I = 9.0/4.5 = 2.0\\ \\text{A}$. El voltaje en bornes es $\\varepsilon - Ir = 9.0 - (2.0)(0.50) = 8.0\\ \\text{V}$, que es igual a $IR = (2.0)(4.0)$. La opción de 9.0 V ignora la resistencia interna, y 1.0 V es solo la caída dentro de la batería."}
+{"k": "6889653af8439ebfeb94d922a5ed6dbc", "t": "Una resistencia R$_1$ de 10 Ω y una resistencia R$_2$ de 30 Ω están conectadas en paralelo a una batería ideal de 12 V. ¿Qué afirmación es correcta?"}
+{"k": "c68d5ad155dddd404a4c9d740a657d02", "t": "R$_1$ conduce el triple de corriente que R$_2$ y disipa el triple de potencia."}
+{"k": "f11d7dc0bb927701e65240ae588f9575", "t": "R$_1$ y R$_2$ conducen la misma corriente, así que R$_2$ disipa más potencia."}
+{"k": "91bcc335d255db47f517afe0ac5a4291", "t": "La diferencia de potencial en R$_2$ es el triple que en R$_1$."}
+{"k": "7b46bab089946358eba6bf34f07875e3", "t": "R$_1$ conduce un tercio de la corriente de R$_2$ y disipa un tercio de la potencia."}
+{"k": "e8f4db4ce56cdeec8b84196763b7ae23", "t": "¿Cuál es la diferencia de potencial en cada elemento de un par en paralelo?"}
+{"k": "0a41f700e5e4614a330068b657175c55", "t": "Calcule cada corriente con $I = V/R$."}
+{"k": "af62af567223f80e56bc98a15dede370", "t": "La potencia es $V^2/R$, así que compare los valores de $1/R$."}
+{"k": "2c3cf1bbb65b247f1e1d0be4179cc87e", "t": "En paralelo, ambas resistencias tienen los 12 V completos. $I_1 = 12/10 = 1.2\\ \\text{A}$ e $I_2 = 12/30 = 0.40\\ \\text{A}$, una razón de 3 a 1. La potencia $P = V^2/R$ da $14.4$ W y $4.8$ W, también una razón de 3 a 1. La resistencia menor conduce más corriente y disipa más potencia."}
+{"k": "bc4c3e02e2f38a4586364edae24fb0b1", "t": "Un condensador de 20 $\\mu$F inicialmente descargado se conecta en serie con una resistencia de 5.0 kΩ, una batería ideal de 12 V y un interruptor cerrado. En el instante en que la diferencia de potencial en el condensador alcanza 8.0 V, ¿cuál es la corriente en el circuito, en miliamperios?"}
+{"k": "0ad2e899ac4fd2b328fb448d7eadd19a", "t": "Aplique la regla de las mallas: la fem de la batería es igual a la suma de las caídas de voltaje."}
+{"k": "6215628f1b8e25bc3cca583b8b2e9125", "t": "El voltaje en la resistencia es lo que queda después de que el condensador toma su parte."}
+{"k": "61a3052932499b7bf80b62d54a0609f8", "t": "$I = (\\varepsilon - V_C)/R$."}
+{"k": "847734455c8b88271286f45c99d6c775", "t": "La regla de las mallas da $\\varepsilon = IR + V_C$. Con $V_C = 8.0$ V, la resistencia tiene $12 - 8.0 = 4.0$ V. La corriente es $I = 4.0/(5.0\\times10^3) = 8.0\\times10^{-4}\\ \\text{A} = 0.80\\ \\text{mA}$. La capacidad no cambia este resultado instantáneo; determina la rapidez con que decae la corriente."}
+{"k": "ed34d2e7ede342e8b9e620e500ef5052", "t": "Una batería ideal está conectada a una combinación en serie de las resistencias R$_1$ y R$_2$. Luego se conecta una tercera resistencia R$_3$ en paralelo con R$_2$ (sus dos extremos se unen a los dos extremos de R$_2$). En comparación con la situación anterior a añadir R$_3$, ¿qué les ocurre a la corriente por la batería y a la corriente por R$_2$?"}
+{"k": "1b7543bbcd29a7fdb9588278efa061b0", "t": "La corriente de la batería aumenta y la corriente por R$_2$ aumenta."}
+{"k": "5f336f0f1d2adeef6b9d7a2953b2b590", "t": "La corriente de la batería disminuye y la corriente por R$_2$ disminuye."}
+{"k": "4044e849e8374fcf1dc77b287aefd74b", "t": "La corriente de la batería no cambia y la corriente por R$_2$ disminuye."}
+{"k": "9fd7fb47078e5975134d26a90b704286", "t": "La corriente de la batería aumenta y la corriente por R$_2$ disminuye."}
+{"k": "4f9b6de6bd74b020215cb574aea4d655", "t": "¿Cómo cambia la resistencia equivalente de esa parte al añadir una rama en paralelo?"}
+{"k": "b8325a734a3f53865b8a47a19163bd47", "t": "Averigüe qué le ocurre a la corriente total y luego al voltaje en R$_1$."}
+{"k": "ad2f07127cf07b67529d7c570b108ad7", "t": "La fem de la batería es fija: $V_1 + V_2 = \\varepsilon$."}
+{"k": "d432288f136d8b4ae9e021e4e8036dfe", "t": "Añadir R$_3$ en paralelo con R$_2$ reduce la resistencia equivalente de esa sección, así que la $R_{eq}$ de todo el circuito disminuye y la corriente de la batería $I = \\varepsilon/R_{eq}$ aumenta. La mayor corriente por R$_1$ aumenta su diferencia de potencial $V_1 = IR_1$. Como $V_1 + V_2 = \\varepsilon$, el voltaje en R$_2$ disminuye, y también la corriente por R$_2$ (la corriente adicional pasa por R$_3$)."}
+{"k": "779df345ccc3c1759763f0e5941304d9", "t": "Un protón ($m = 1.67\\times10^{-27}$ kg, $q = 1.60\\times10^{-19}$ C) se mueve a $2.0\\times10^{6}$ m/s perpendicularmente a un campo magnético uniforme de 0.50 T, de modo que describe una circunferencia. ¿Cuál es el radio de la circunferencia, en centímetros?"}
+{"k": "d315cffb178e149a6dfab379a700e508", "t": "¿Qué fuerza proporciona la fuerza centrípeta?"}
+{"k": "ff1ba58e15ff080f75bdc62a45e12123", "t": "Iguale la fuerza magnética a $mv^2/r$."}
+{"k": "6cd2267233f041b96b00876fcad30d4a", "t": "$qvB = mv^2/r \\Rightarrow r = mv/(qB)$."}
+{"k": "096eb6c506b1e5907dbf0073fb008289", "t": "La fuerza magnética $qvB$ proporciona la fuerza centrípeta $mv^2/r$, lo que da $r = mv/(qB)$. Entonces $r = (1.67\\times10^{-27})(2.0\\times10^6)/\\left[(1.60\\times10^{-19})(0.50)\\right] = 0.0418\\ \\text{m} = 4.18\\ \\text{cm}$."}
+{"k": "f2525f51078e5abe49f76eea2a38d7b4", "t": "Una partícula con carga positiva se mueve en la dirección $+x$ a través de una región con un campo magnético uniforme que apunta en la dirección $+z$. ¿En qué dirección actúa la fuerza magnética sobre la partícula?"}
+{"k": "4f3c2d2cab3a03b82f6dc7d9967d1ab0", "t": "$+y$"}
+{"k": "42e70cb0c279297787da7dd1a384fb5d", "t": "$+z$"}
+{"k": "6b746c6366d8d546f25daae1341dbcd7", "t": "$-y$"}
+{"k": "a72eff7161332e6475c2a29a266f8d5b", "t": "$-x$"}
+{"k": "17d6e1166932ccbecc688647271fbd90", "t": "Use la regla de la mano derecha para $\\vec F = q\\vec v \\times \\vec B$."}
+{"k": "6702872bd85fc811c5e81b319f780f59", "t": "La fuerza es perpendicular tanto a $\\vec v$ como a $\\vec B$."}
+{"k": "5f6731add1c3b898312c30b5a9b7cbcb", "t": "$\\hat x \\times \\hat z = -\\hat y$."}
+{"k": "aa25bba36a5b7863af16d793f77af301", "t": "Para una carga positiva, $\\vec F = q\\vec v\\times\\vec B$. Con $\\vec v$ a lo largo de $+\\hat x$ y $\\vec B$ a lo largo de $+\\hat z$, $\\hat x\\times\\hat z = -\\hat y$. La fuerza es perpendicular a ambos vectores, así que no puede apuntar a lo largo de $x$ ni de $z$, y el signo exige $-y$."}
+{"k": "cf6bc6a85ca1d6ab8b961dc68da0ac95", "t": "Dos alambres largos, rectos y paralelos conducen corrientes iguales $I$ en sentidos opuestos. La fuerza magnética sobre un tramo de uno de los alambres debida al otro tiene magnitud $F$. Ahora se duplican ambas corrientes y también se duplica la separación entre los alambres. ¿Cuál es la nueva fuerza sobre el mismo tramo de alambre, y es atractiva o repulsiva?"}
+{"k": "b8b1cd82307bfe455b3fe0d0b2efb1c7", "t": "Repulsiva, de magnitud $2F$."}
+{"k": "5ee01cb02dcbd95f3f03f978845aecdc", "t": "Atractiva, de magnitud $2F$."}
+{"k": "8b4d8177f4badf2df173d17237deb2b4", "t": "Repulsiva, de magnitud $8F$."}
+{"k": "18f36607b3b5eb0aca3c559178f2ef01", "t": "Repulsiva, de magnitud $F/2$."}
+{"k": "f8d264bab63c5ddcfdeb39f8516d3baa", "t": "¿Las corrientes opuestas se atraen o se repelen?"}
+{"k": "63ffbc78826537107b69605a7b252e5f", "t": "El campo de un alambre es proporcional a $I/d$, y la fuerza sobre el otro es $BI_2L$."}
+{"k": "5836a18af48d509b28259d4ed64d027c", "t": "La fuerza es proporcional a $I_1I_2/d$."}
+{"k": "6f96bd81d6ea8225f07ba3dc981b4afc", "t": "La fuerza por unidad de longitud entre alambres paralelos es $F/L = \\mu_0 I_1I_2/(2\\pi d)$. Duplicar ambas corrientes la multiplica por $2\\times2 = 4$, y duplicar $d$ la multiplica por $1/2$, con un factor neto de 2. Las corrientes antiparalelas se repelen, y esto no cambia, así que la fuerza es repulsiva de magnitud $2F$."}
+{"k": "e4f64c3b1717d4eb7fcadcc1a56bce72", "t": "Una varilla conductora de longitud 0.40 m desliza con rapidez constante de 3.0 m/s sobre dos rieles horizontales paralelos, formando un circuito cerrado con una resistencia total de 0.60 Ω (varilla más rieles). Un campo magnético uniforme de 0.25 T apunta verticalmente hacia abajo a través del circuito. Ignorando el rozamiento, ¿qué magnitud de fuerza externa horizontal, en newtons, debe aplicarse para mantener la varilla en movimiento con rapidez constante?"}
+{"k": "db5a434fc5e30f2155a4f7eee4b1c8c3", "t": "¿Qué fem se induce en una varilla que se mueve en un campo magnético?"}
+{"k": "58bae5ddd65664f55747a9fe43bb2dca", "t": "La corriente inducida experimenta una fuerza magnética que se opone al movimiento."}
+{"k": "d49e0a396659b725b4617d8628f70343", "t": "$\\varepsilon = BLv$, $I = \\varepsilon/R$, $F = BIL$."}
+{"k": "1512aed4d1392bb47529a1b7506842b0", "t": "La fem de movimiento es $\\varepsilon = BLv = (0.25)(0.40)(3.0) = 0.30\\ \\text{V}$, lo que da $I = 0.30/0.60 = 0.50\\ \\text{A}$. La fuerza magnética sobre la varilla es $F = BIL = (0.25)(0.50)(0.40) = 0.050\\ \\text{N}$, opuesta al movimiento (ley de Lenz). Con rapidez constante, la fuerza aplicada debe equilibrarla, así que $F_{ext} = 0.050\\ \\text{N}$."}
+{"k": "ea5cacb3396af3afe9804cc55de5363c", "t": "El polo norte de un imán de barra se acerca en línea recta a una espira circular de alambre en reposo, a lo largo del eje de la espira. ¿Qué describe la corriente inducida en la espira y la fuerza magnética entre la espira y el imán?"}
+{"k": "a65bf0df98b78f7079f44646b108b6d6", "t": "La corriente circula en sentido horario vista desde el lado del imán, y la espira repele al imán."}
+{"k": "4895a8e1b53e0abceaee9d22ee9306ff", "t": "La corriente circula en sentido horario vista desde el lado del imán, y la espira atrae al imán."}
+{"k": "1c1dce420014046f10771a3956219f17", "t": "La corriente circula en sentido antihorario vista desde el lado del imán, y la espira atrae al imán."}
+{"k": "99650f268edf5a8e020cb126c40529d9", "t": "La corriente circula en sentido antihorario vista desde el lado del imán, y la espira repele al imán."}
+{"k": "68c2fe3ec5b6d326526e096be56eb931", "t": "¿El flujo a través de la espira aumenta o disminuye?"}
+{"k": "0cacfce59e7d872723214fb675dbfeeb", "t": "Ley de Lenz: el campo inducido se opone al cambio de flujo."}
+{"k": "fc152dd06fefb43b6ce794096c85020d", "t": "La espira debe comportarse como un polo norte frente al polo norte que se acerca."}
+{"k": "424926dc89d9ac9579abb949660fd43c", "t": "Cuando el polo norte se acerca, aumenta el flujo a través de la espira dirigido hacia ella. Por la ley de Lenz, la corriente inducida produce un campo que se opone a este cambio, así que la cara de la espira orientada hacia el imán se convierte en un polo norte. Un campo que apunta hacia el observador requiere una corriente en sentido antihorario. Dos polos norte enfrentados se repelen, lo que se opone al movimiento del imán, como exige la conservación de la energía."}
+{"k": "5dd0b10346c9a2cce2a38901aa7b528f", "t": "Una espira rectangular de alambre se mueve con velocidad constante a través de una región del espacio en la que hay un campo magnético uniforme perpendicular al plano de la espira. La espira permanece completamente dentro de la región del campo todo el tiempo. ¿Cuál es la fem inducida neta en la espira, y por qué?"}
+{"k": "4b62fb5533bf01a176a0210925ed4162", "t": "No nula, porque la espira se mueve en un campo magnético."}
+{"k": "07dfbbadf5d817a57de866fe807a686c", "t": "Nula, porque el flujo magnético a través de la espira no cambia."}
+{"k": "03722b6df4865b75f5b360fc73bab430", "t": "No nula, porque la fuerza magnética sobre las cargas en movimiento de la espira no es nula."}
+{"k": "bd3f3c2219aab78bbc82a6020f8989cb", "t": "Nula, porque un campo magnético uniforme no ejerce fuerza sobre cargas en movimiento."}
+{"k": "f9774774760d42fd697b20e794a5264a", "t": "Según la ley de Faraday, ¿de qué depende la fem?"}
+{"k": "036a9da9cca607bbdc67cbb4d703b35a", "t": "¿Cambia el flujo $BA\\cos\\theta$ en esta situación?"}
+{"k": "d0f8b49889e5fad46c49d9a3ce53663d", "t": "Las fem de movimiento en lados opuestos de la espira se oponen entre sí."}
+{"k": "5c199cbced6e6ad5d7a660b06b420598", "t": "La ley de Faraday dice que $\\varepsilon = -\\Delta\\Phi/\\Delta t$. Aquí $B$, el área de la espira y el ángulo son constantes, así que $\\Phi$ no cambia y $\\varepsilon = 0$. La fuerza magnética sí actúa sobre las cargas de los lados, produciendo fem de movimiento iguales y opuestas que se anulan en el recorrido de la espira. La última opción es incorrecta porque el campo sí ejerce fuerzas sobre las cargas en movimiento."}
+{"k": "d7f24ca79bc4a609a81db84a6f29df45", "t": "Un rayo de luz en el aire incide sobre una superficie plana de vidrio (índice de refracción 1.50) con un ángulo de incidencia de 40° medido desde la normal. ¿Cuál es el ángulo de refracción en el vidrio?"}
+{"k": "0d0d0641464f4618220023cfc60299c3", "t": "26.7°"}
+{"k": "8586c0c2f57f47674b34e74bb7142b0a", "t": "40°"}
+{"k": "673269a923fb0b227dca102e169f29c2", "t": "74.6°"}
+{"k": "1114da1f75cf1cef03ea52231497bcf6", "t": "25.4°"}
+{"k": "d283352e6daa9c7ce138929aa3d6d833", "t": "¿Qué ley relaciona los ángulos a ambos lados de una interfaz?"}
+{"k": "b490dec4001562c8ec8c7b1fa83d9ca1", "t": "¿El rayo se acerca o se aleja de la normal al entrar en un medio de mayor índice?"}
+{"k": "50ed1949b197a78430832be8b8835ccf", "t": "$n_1\\sin\\theta_1 = n_2\\sin\\theta_2$ con $n_1 = 1.00$."}
+{"k": "616b2dc73c512652206a6f341b388935", "t": "Ley de Snell: $1.00\\sin 40° = 1.50\\sin\\theta_2$, así que $\\sin\\theta_2 = 0.6428/1.50 = 0.4285$ y $\\theta_2 = 25.4°$. El rayo se acerca a la normal en el vidrio, más denso. Dividir el propio ángulo entre 1.5 (26.7°) no es válido porque la ley se aplica a los senos."}
+{"k": "2d811820b013dd34a35386e27ab0fa03", "t": "La luz viaja en un vidrio (índice 1.50) hacia una frontera plana con agua (índice 1.33). ¿Para cuál de los siguientes ángulos de incidencia, medidos en el vidrio desde la normal, sufrirá la luz reflexión total interna en la frontera?"}
+{"k": "391321dbab243d2f3c7d2800e154bbd5", "t": "30°"}
+{"k": "1231d8f698651b38217e89cdb0e8be97", "t": "65°"}
+{"k": "9c8c1022c712b53be1ea0caff633c93e", "t": "45°"}
+{"k": "94486ab0cfa7a6f7f6ce929f268b444f", "t": "58°"}
+{"k": "c6484f12fed5340ef2b52d5b1f738f9d", "t": "La reflexión total interna requiere que la luz pase de un índice mayor a uno menor; ¿es este el caso?"}
+{"k": "8240418b3ff39f4f4b7a9091cdb688f0", "t": "Halle el ángulo crítico, para el que el ángulo de refracción sería 90°."}
+{"k": "80c6ba10892bba1c599acb05fbf3551d", "t": "$\\sin\\theta_c = n_2/n_1 = 1.33/1.50$."}
+{"k": "760d1ce8d3f6101fef9790a5c45ea576", "t": "El paso de vidrio a agua va de índice mayor a menor, así que la reflexión total interna es posible. El ángulo crítico cumple $\\sin\\theta_c = 1.33/1.50 = 0.887$, así que $\\theta_c = 62.5°$. Solo los ángulos de incidencia mayores que este dan reflexión total interna, así que solo 65° cumple; 30°, 45° y 58° son todos menores que $\\theta_c$."}
+{"k": "5c586743e038d3d8bd2a96c12d59e33d", "t": "Se coloca un objeto a 30 cm de una lente delgada convergente de distancia focal 20 cm. ¿A qué distancia de la lente se forma la imagen, en centímetros?"}
+{"k": "4ce098ce8868e0fbc3abf84d191a8d03", "t": "¿Qué ecuación relaciona la distancia al objeto, la distancia a la imagen y la distancia focal?"}
+{"k": "553b17b888662f5cbaa38c07b4164b24", "t": "Use $f$ positiva para una lente convergente y $d_o$ positiva para un objeto real."}
+{"k": "e5f99d5af8daac00d5bc1f1c2042168d", "t": "$1/d_i = 1/f - 1/d_o$."}
+{"k": "82091ff2a6ea10dad629782933b9af20", "t": "La ecuación de las lentes delgadas da $1/d_i = 1/f - 1/d_o = 1/20 - 1/30 = 1/60$ por cm. Así, $d_i = 60\\ \\text{cm}$. Como $d_i > 0$, la imagen es real y está al otro lado de la lente, y $m = -d_i/d_o = -2$ significa que está invertida y tiene el doble de altura que el objeto."}
+{"k": "0737117a6afec90e86653bfdbd358b5a", "t": "Un espejo esférico cóncavo tiene una distancia focal de 15 cm. Se coloca un objeto pequeño 10 cm delante de él. ¿Qué descripción de la imagen es correcta?"}
+{"k": "f34f0e7ba62a8c3eaa3f686a09d7ab34", "t": "Virtual, derecha, situada 30 cm detrás del espejo y de 3.0 veces la altura del objeto."}
+{"k": "b59412d067b7e0ff46594622c2c185fe", "t": "Real, invertida, situada 6.0 cm delante del espejo y de 0.60 veces la altura del objeto."}
+{"k": "43afe796eeba740d932a5b8f065eafe4", "t": "Real, invertida, situada 30 cm delante del espejo y de 3.0 veces la altura del objeto."}
+{"k": "3f1106b31c7edb327958c9c73a3f7478", "t": "No se forma imagen porque los rayos reflejados son paralelos."}
+{"k": "181badf1ef84362dcac5b8edbc67d030", "t": "¿Está el objeto dentro o fuera del foco?"}
+{"k": "211c3bd1d1aa12234c61bd3be494e36b", "t": "Use $1/d_i = 1/f - 1/d_o$ y fíjese en el signo de $d_i$."}
+{"k": "daf3bc908c7a860d63eec9d97d262ea2", "t": "Una $d_i$ negativa significa que la imagen es virtual; $m = -d_i/d_o$."}
+{"k": "64d7a299df09ac99bc1a927263ac50c6", "t": "Con $f = +15$ cm y $d_o = 10$ cm, $1/d_i = 1/15 - 1/10 = -1/30$, así que $d_i = -30$ cm. El signo negativo indica una imagen virtual detrás del espejo. El aumento es $m = -d_i/d_o = +3.0$, así que la imagen es derecha y tres veces mayor. Un objeto situado dentro de la distancia focal de un espejo cóncavo siempre da una imagen virtual aumentada."}
+{"k": "235ffdcbf0ed7106fe3cad9e624fa897", "t": "Una lente delgada divergente tiene una distancia focal de magnitud 10 cm. Se coloca un objeto pequeño a 25 cm de la lente. ¿Qué descripción de la imagen es correcta?"}
+{"k": "dc667d9fdf8e7f535b641d39b7b7a375", "t": "Real, invertida, a 7.1 cm de la lente en el lado opuesto al objeto."}
+{"k": "a6f7938faceeb76f59c54a8559ec1340", "t": "Virtual, derecha, a 16.7 cm de la lente en el mismo lado que el objeto y de 0.67 veces la altura del objeto."}
+{"k": "f38e1b897a25718a8e3a39b8a24c70bb", "t": "Virtual, derecha, a 7.1 cm de la lente en el mismo lado que el objeto y de 0.29 veces la altura del objeto."}
+{"k": "f52f8027e5e8b796b2c4b297bdfb2df4", "t": "Real, invertida, a 16.7 cm de la lente en el lado opuesto al objeto."}
+{"k": "23f4134d7bc9467aa1f2e8011711f222", "t": "¿Cuál es el signo de $f$ para una lente divergente?"}
+{"k": "02c000cd3cf936b6b5304a33a255a249", "t": "Resuelva $1/d_i = 1/f - 1/d_o$ con $f = -10$ cm."}
+{"k": "989d7b49cda7889e5b579d379087e4fc", "t": "Una $d_i$ negativa significa una imagen virtual en el lado del objeto, y $m = -d_i/d_o$."}
+{"k": "5664170d368555626f770c213700e5b7", "t": "Para una lente divergente, $f = -10$ cm, así que $1/d_i = -1/10 - 1/25 = -7/50$ y $d_i = -7.14$ cm. El signo negativo indica una imagen virtual en el mismo lado que el objeto. El aumento es $m = -d_i/d_o = +0.286$, así que la imagen es derecha y reducida. Una lente divergente siempre forma una imagen virtual, derecha y reducida de un objeto real. Las respuestas de 16.7 cm provienen de un error de signo en la ecuación de la lente."}
+{"k": "cdc2f8949681546040b5fd296918e827", "t": "La luz amarilla tiene una longitud de onda de 589 nm en el vacío. Entra en un líquido transparente en el que su rapidez es $2.20\\times10^{8}$ m/s. Usando $c = 3.00\\times10^{8}$ m/s, ¿cuál es la longitud de onda de la luz en el líquido, en nanómetros?"}
+{"k": "cb9ac2fc89b72c14f023d1e71e0bbef9", "t": "¿Qué se conserva cuando la luz atraviesa una frontera: la frecuencia, la longitud de onda o la rapidez?"}
+{"k": "b96c356df512f463ee37b76ee1b08b7d", "t": "Halle el índice de refracción del líquido a partir de la rapidez."}
+{"k": "ded3a33b9441ee6bebd8e02df14818b2", "t": "$\\lambda' = \\lambda/n$ con $n = c/v$."}
+{"k": "db0c058711dde05463dca04b8ba5a773", "t": "El índice de refracción es $n = c/v = 3.00/2.20 = 1.364$. La frecuencia no cambia al atravesar la frontera, así que $\\lambda' = \\lambda/n = 589/1.364 = 432\\ \\text{nm}$. Equivalentemente, $\\lambda' = \\lambda\\,(v/c)$. La longitud de onda es menor en el líquido porque la rapidez es menor."}
+{"k": "6efc903f51213e0d5131339d02e41568", "t": "Un tubo de 0.85 m de largo está cerrado por un extremo y abierto por el otro. La rapidez del sonido en el aire es 340 m/s. ¿Cuál es la frecuencia de la segunda resonancia más baja del tubo?"}
+{"k": "aadaa079fdb0b249b8a3d8a0be77cac9", "t": "150 Hz"}
+{"k": "603f85cf561c15bdd3cfb0dfb4910c31", "t": "300 Hz"}
+{"k": "3261369c4860b476b13e0d6b51e3bf66", "t": "200 Hz"}
+{"k": "28965117d281556e40ce3160e08db662", "t": "400 Hz"}
+{"k": "1b300eb2f2da4203fd7d64f1c651cf14", "t": "Un tubo cerrado por un extremo y abierto por el otro tiene un nodo en el extremo cerrado y un antinodo en el extremo abierto."}
+{"k": "e7606e6d7ce22e1d1eb4dcc36c49e151", "t": "En este tubo solo aparecen armónicos impares."}
+{"k": "ac8ef09a8cf6b56b4271cc317bd11d3c", "t": "$f_n = n v/(4L)$ con $n = 1, 3, 5, \\ldots$"}
+{"k": "3e1ad8e65fb0b5f7c44ce7c4c2959198", "t": "Un tubo cerrado-abierto solo admite armónicos impares, $f_n = nv/(4L)$ con $n = 1, 3, 5,\\ldots$. La fundamental es $f_1 = 340/(4\\times0.85) = 100$ Hz. La segunda resonancia más baja es $n = 3$: $f_3 = 3(100) = 300$ Hz. Los valores de 200 Hz y 400 Hz corresponderían a un tubo abierto por ambos extremos de esta longitud."}
+{"k": "2e363783044479047903ac52f9f0dbfd", "t": "Una sirena que emite una frecuencia constante se mueve directamente hacia un oyente en reposo. ¿Qué afirmación compara correctamente lo que percibe el oyente con el caso de la sirena en reposo?"}
+{"k": "aafa83a264814d6bf87e396ae3fafe6c", "t": "El oyente oye una frecuencia mayor porque el sonido viaja más rápido por el aire."}
+{"k": "a025db4a802680fbba7a325586826150", "t": "El oyente oye la misma frecuencia, pero la longitud de onda es menor."}
+{"k": "c41eb5d89004dfc50e80ca23de7e01a6", "t": "El oyente oye una frecuencia menor, y la longitud de onda es mayor."}
+{"k": "16e4247a5bdc5f7b65bca6913af9d9fb", "t": "El oyente oye una frecuencia mayor; las ondas que le llegan tienen una longitud de onda menor, y la rapidez del sonido en el aire no cambia."}
+{"k": "432f4d5f0246206301146a9e465234f3", "t": "¿Cambia el movimiento de la fuente la rapidez del sonido en el aire?"}
+{"k": "93ecc9cf8baa2c4f2926d433ef8c1a67", "t": "¿Cómo cambia el movimiento la separación entre frentes de onda sucesivos delante de la fuente?"}
+{"k": "2365578a1b4c3f8951804710e48a6163", "t": "Una longitud de onda menor con una rapidez de onda fija significa una frecuencia mayor."}
+{"k": "e7f0bf017af40b0ba18025be2f971c3b", "t": "La rapidez de la onda depende del medio (el aire), así que no cambia. Entre emisiones, la fuente se acerca al oyente, de modo que los frentes de onda sucesivos están más juntos: $\\lambda'$ es menor. Con $v$ fija, $f' = v/\\lambda'$ es mayor. Este es el efecto Doppler para una fuente que se acerca."}
+{"k": "b4307ca67677bfa10c952368c9681632", "t": "Luz monocromática de longitud de onda 550 nm atraviesa dos rendijas estrechas separadas 0.20 mm. El patrón de interferencia se observa en una pantalla a 2.0 m de las rendijas. Usando la aproximación de ángulos pequeños, ¿cuál es la distancia entre franjas brillantes adyacentes, en milímetros?"}
+{"k": "89e4fae7bac58bc5f79149ffce54e069", "t": "¿Qué condición da las franjas brillantes en una doble rendija?"}
+{"k": "e10a9356db03d1c026cbb9c8ea669789", "t": "Las franjas brillantes cumplen $d\\sin\\theta = m\\lambda$; use $\\sin\\theta \\approx y/L$."}
+{"k": "4e8167357faf8465c28e1be16edbd922", "t": "$\\Delta y = \\lambda L/d$."}
+{"k": "1711050643bec755914bf447ab1b8bdc", "t": "Las franjas brillantes aparecen en $d\\sin\\theta = m\\lambda$, y para ángulos pequeños $y_m \\approx m\\lambda L/d$. La separación es $\\Delta y = \\lambda L/d = (550\\times10^{-9})(2.0)/(0.20\\times10^{-3}) = 0.0055\\ \\text{m} = 5.5\\ \\text{mm}$."}
+{"k": "0119372a698b04eac9d6bb2c56c5020c", "t": "En un experimento de doble rendija realizado en el aire, las franjas brillantes de la pantalla están separadas 4.0 mm. Luego se sumerge todo el aparato (rendijas y pantalla) en agua (índice de refracción 1.33) sin cambiar nada más. ¿Aproximadamente qué separación tienen ahora las franjas brillantes?"}
+{"k": "c3b02f5633ebd7ce1a72508b9d580b79", "t": "3.0 mm"}
+{"k": "c176d121264eeb738ad3b2e1e996dc68", "t": "4.0 mm"}
+{"k": "59550ac4b4a1027c73c274ea3293f6ff", "t": "5.3 mm"}
+{"k": "7b253af624783495fbdd985eefcf98cd", "t": "2.3 mm"}
+{"k": "35ff9bcb9eee776d87fdba99948d7e7c", "t": "¿Qué le ocurre a la longitud de onda de la luz en un medio de mayor índice?"}
+{"k": "3343ce7ed054a9f5fa8bcf8acf9d7068", "t": "La separación entre franjas es $\\Delta y = \\lambda L/d$."}
+{"k": "916117faaa8ba701a41b52a8d20fadbd", "t": "$\\lambda_{water} = \\lambda_{air}/n$."}
+{"k": "69f1299c087136f8363469c8c58e59b0", "t": "La separación entre franjas es $\\Delta y = \\lambda L/d$, con $L$ y $d$ sin cambios. En el agua $\\lambda' = \\lambda/n$, así que $\\Delta y' = \\Delta y/n = 4.0/1.33 = 3.0$ mm. Multiplicar por 1.33 da 5.3 mm, y dividir dos veces entre $n$ daría 2.3 mm."}
+{"k": "089228fe66fb914470078a0f966ee7c6", "t": "Luz monocromática atraviesa una sola rendija estrecha y forma un patrón de difracción en una pantalla lejana. ¿Qué cambio haría más ancha la franja brillante central en la pantalla?"}
+{"k": "9bd01c9d48af1981d6e9fd37b23dadca", "t": "Aumentar el ancho de la rendija."}
+{"k": "77a608bcfaff79e53a7047ec15ec5fc7", "t": "Usar luz de longitud de onda más corta."}
+{"k": "55ce6b38cf728c52d315a4e0d0207532", "t": "Estrechar la rendija."}
+{"k": "cd8c54655a9a3cdd27a6938bc8aab1d7", "t": "Aumentar el brillo de la fuente de luz."}
+{"k": "3df8bfc72d5b25b9566092399b9dd5cd", "t": "El máximo central está limitado por las primeras franjas oscuras, en $a\\sin\\theta = \\lambda$."}
+{"k": "d39f66ec825e3a8b4c96215a578bd76b", "t": "¿Cómo cambia $\\theta$ si $a$ disminuye o si $\\lambda$ disminuye?"}
+{"k": "35931e504894c6813a6f6f81add10628", "t": "El brillo cambia la amplitud, no los ángulos de difracción."}
+{"k": "f467d5ec8266c90bb6641e5ff7ca3bc2", "t": "Los primeros mínimos de la difracción por una rendija aparecen en $a\\sin\\theta = \\lambda$, así que $\\sin\\theta = \\lambda/a$. Un ancho de rendija $a$ menor aumenta $\\theta$ y ensancha la franja central. Una rendija más ancha o una longitud de onda más corta la estrechan, y el brillo de la fuente solo cambia la intensidad, no el ancho."}
+{"k": "703da47851d675fabf0a95eed1d2725c", "t": "Una cuerda de 1.20 m de longitud está fija por ambos extremos y tiene una densidad lineal de masa de 0.010 kg/m. Está sometida a una tensión de 160 N. ¿Cuál es la frecuencia de su tercer armónico, en hercios?"}
+{"k": "f3435bf5d3ea05f306b92f25e03c6f4d", "t": "Halle primero la rapidez de la onda en la cuerda."}
+{"k": "192616e2f709a2eda52a45497336f5c2", "t": "Con extremos fijos, $\\lambda_n = 2L/n$ y $f_n = nv/(2L)$."}
+{"k": "1159edd0a31a52807331525d91dff417", "t": "$v = \\sqrt{T/\\mu}$, y luego tome $n = 3$."}
+{"k": "b386d1b0715b045dbd71050e1292cf68", "t": "La rapidez de la onda es $v = \\sqrt{T/\\mu} = \\sqrt{160/0.010} = 126.5\\ \\text{m/s}$. La fundamental de una cuerda fija por ambos extremos es $f_1 = v/(2L) = 126.5/2.40 = 52.7\\ \\text{Hz}$. El tercer armónico es $f_3 = 3f_1 = 158\\ \\text{Hz}$."}
+{"k": "5f614047b50de894dd08ec8af2648dda", "t": "Luz de longitud de onda 400 nm incide sobre una superficie de sodio cuya función de trabajo es 2.30 eV. Usando $h = 6.63\\times10^{-34}$ J·s, $c = 3.00\\times10^{8}$ m/s y $1\\ \\text{eV} = 1.60\\times10^{-19}$ J, ¿cuál es la energía cinética máxima de los fotoelectrones emitidos, en eV?"}
+{"k": "ac5d43213312562db7d0a27a458f705d", "t": "¿Cuánta energía transporta un fotón?"}
+{"k": "7869f9bb0d52f4c2307ee42a31455f8a", "t": "Ecuación fotoeléctrica: $K_{max} = hf - \\phi$."}
+{"k": "0afcad83fb451602f223ad0124a0fedd", "t": "$E = hc/\\lambda$, convertida a eV."}
+{"k": "d27d310d052df11a1e2c64c7cdaa2bfb", "t": "La energía del fotón es $E = hc/\\lambda = (6.63\\times10^{-34})(3.00\\times10^8)/(400\\times10^{-9}) = 4.972\\times10^{-19}\\ \\text{J} = 3.11\\ \\text{eV}$. La ecuación fotoeléctrica da $K_{max} = E - \\phi = 3.11 - 2.30 = 0.81\\ \\text{eV}$."}
+{"k": "b7473ba4e33032577dd04fc55f4a474d", "t": "Luz de frecuencia superior a la frecuencia umbral de una superficie metálica produce fotoelectrones. Se mantiene la misma frecuencia, pero se duplica la intensidad de la luz. ¿Qué ocurre?"}
+{"k": "3c0efe992421e17563cf5d3b6f502296", "t": "La energía cinética máxima de los fotoelectrones no cambia, y el número de fotoelectrones emitidos por segundo se duplica."}
+{"k": "5117ed1d8a310116a530d52bb8b39b62", "t": "La energía cinética máxima de los fotoelectrones se duplica, y el número emitido por segundo no cambia."}
+{"k": "4231e9238c352dc0d5c099dd83cb5864", "t": "La energía cinética máxima y el número emitido por segundo se duplican ambos."}
+{"k": "c8f7f2a613e408fc0428c90912e6d26b", "t": "La energía cinética máxima y el número emitido por segundo no cambian."}
+{"k": "c2657c61ef3c000f4dda36c55e5679a6", "t": "¿Qué determina la energía de cada fotón?"}
+{"k": "74e2e4a8a760cf4697d5f96ca220058f", "t": "La intensidad está relacionada con cuántos fotones llegan por segundo."}
+{"k": "922a0c6eea0efc4923e4093d029a75be", "t": "$K_{max} = hf - \\phi$ no contiene la intensidad."}
+{"k": "1d33114a3816aaad02ac1b31ce20f2b6", "t": "Cada fotón tiene energía $hf$, fijada solo por la frecuencia, así que $K_{max} = hf - \\phi$ no cambia cuando cambia la intensidad. Duplicar la intensidad a frecuencia fija significa el doble de fotones por segundo, y cada fotón arranca como máximo un electrón, así que el número de fotoelectrones por segundo se duplica (para una probabilidad de absorción de fotones dada)."}
+{"k": "95bab5a0dfd85751236fc771a0516959", "t": "Un electrón parte del reposo y se acelera mediante una diferencia de potencial de 150 V. Use $h = 6.63\\times10^{-34}$ J·s, $m_e = 9.11\\times10^{-31}$ kg y $e = 1.60\\times10^{-19}$ C, e ignore los efectos relativistas. ¿Cuál es la longitud de onda de de Broglie del electrón, en nanómetros?"}
+{"k": "5af1cfec4edb38e4f12cae83461de109", "t": "¿De dónde procede la energía cinética del electrón?"}
+{"k": "6e6507c40d526073eef99dd4630ec447", "t": "Relacione el voltaje de aceleración con el momento lineal."}
+{"k": "0156133ca66a56b3f0de9ccfd453945f", "t": "$eV = p^2/(2m)$ y $\\lambda = h/p$."}
+{"k": "1c508eebda662346de0433245aa9f80a", "t": "La energía cinética ganada es $eV = p^2/(2m_e)$, así que $p = \\sqrt{2m_e eV} = \\sqrt{2(9.11\\times10^{-31})(1.60\\times10^{-19})(150)} = 6.613\\times10^{-24}\\ \\text{kg}\\cdot\\text{m/s}$. La longitud de onda de de Broglie es $\\lambda = h/p = (6.63\\times10^{-34})/(6.613\\times10^{-24}) = 1.003\\times10^{-10}\\ \\text{m} = 0.100\\ \\text{nm}$, comparable a las distancias interatómicas."}
+{"k": "4b9f24e797e440ff366c3ff790609a10", "t": "Los niveles de energía del átomo de hidrógeno son $E_n = -13.6\\ \\text{eV}/n^2$. Un electrón pasa del nivel $n = 4$ al nivel $n = 2$. ¿Cuál es la energía del fotón emitido?"}
+{"k": "a22ac2878d4bdfe818450899da0e34ce", "t": "3.40 eV"}
+{"k": "aa7e22615addd18a6e210b7f08fda324", "t": "2.55 eV"}
+{"k": "0f6ad14d36f377025502287db1d93463", "t": "0.85 eV"}
+{"k": "d92f8dd1736522cdfd23ee35faf6401e", "t": "10.2 eV"}
+{"k": "5220840659ca51b6c3c6a608bd65a577", "t": "La energía del fotón es igual a la diferencia de energía entre los dos niveles."}
+{"k": "f65c5d7d212b7a9ec1a00a7db7b89e7b", "t": "Calcule $E_4$ y $E_2$ por separado."}
+{"k": "ef913f6ba05a59bd46c2f12bde1e33e4", "t": "$E_\\gamma = E_4 - E_2 = 13.6(1/4 - 1/16)$ eV."}
+{"k": "fd009ecdeee51dd5d70186f41a62c1b8", "t": "El fotón se lleva la diferencia de energía: $E_\\gamma = E_4 - E_2 = -0.85 - (-3.40) = 2.55\\ \\text{eV}$. La opción de 3.40 eV es solo $|E_2|$ y 0.85 eV es $|E_4|$, mientras que 10.2 eV corresponde a la transición $n = 2 \\to 1$."}
+{"k": "ecef23bac31c8289781997c8e995cfff", "t": "Un isótopo radiactivo tiene un periodo de semidesintegración de 8.0 días. Una muestra contiene inicialmente 2.40 g del isótopo. ¿Cuántos gramos del isótopo quedan al cabo de 20 días?"}
+{"k": "35240b233f8fbc99ea1e507e215d6534", "t": "¿Cuántos periodos de semidesintegración son 20 días?"}
+{"k": "1c7263741f29c8c09f9f47276278febb", "t": "El número de periodos de semidesintegración no tiene por qué ser entero."}
+{"k": "e195e77ce07bf1862cbce84d57d6d324", "t": "$N = N_0\\,(1/2)^{t/T_{1/2}}$."}
+{"k": "863acf1822702be55e0b68b0ece354e0", "t": "El tiempo transcurrido es $t/T_{1/2} = 20/8.0 = 2.5$ periodos de semidesintegración. La masa restante es $N = N_0(1/2)^{2.5} = 2.40(0.1768) = 0.424\\ \\text{g}$. Está entre los 0.60 g que quedan tras 2 periodos y los 0.30 g que quedan tras 3."}
+{"k": "0058c33ef5142d78ce30630a35c3622e", "t": "Un núcleo de uranio-238, ${}^{238}_{92}\\text{U}$, experimenta una desintegración alfa. ¿Qué núcleo se produce?"}
+{"k": "88b6992d110b3e302bb9d1a410fe6fd5", "t": "${}^{234}_{92}\\text{U}$"}
+{"k": "8fa5930006a1b3db9ef811cd50831f71", "t": "${}^{236}_{90}\\text{Th}$"}
+{"k": "68e9acae2a65c928926cca7002c0dee2", "t": "${}^{234}_{90}\\text{Th}$"}
+{"k": "fecb7c73a464e4197471e5f4c42ca86b", "t": "${}^{238}_{90}\\text{Th}$"}
+{"k": "807b643c6082e66dc206ce6f7e310b06", "t": "Una partícula alfa es un núcleo de helio; ¿cuáles son su número másico y su carga?"}
+{"k": "654d5bb765ec2548435ab86e24c78c36", "t": "Conserve tanto el número másico $A$ como el número atómico $Z$."}
+{"k": "bd6cf3b99bad67b07ba4896c431d567e", "t": "El núcleo hijo tiene $A = 238 - 4$ y $Z = 92 - 2$."}
+{"k": "a9e453f0ee3e305770267ea144ef5751", "t": "Una partícula alfa es ${}^{4}_{2}\\text{He}$. La conservación del número de nucleones da $A = 238 - 4 = 234$ y la conservación de la carga da $Z = 92 - 2 = 90$. El elemento 90 es el torio, así que el núcleo hijo es ${}^{234}_{90}\\text{Th}$."}
+{"k": "2b6a523bae157f5fe5a1ecb880c13b6d", "t": "Un recipiente rígido y sellado contiene una cantidad fija de gas ideal a 27 °C. El recipiente se calienta hasta que el gas está a 327 °C. ¿En qué factor cambia la presión del gas?"}
+{"k": "94dfd7b21d01382bd14f1fb6944cc0fe", "t": "Aumenta en un factor de 2."}
+{"k": "9db6fbc287b040f95225bad0602c2e60", "t": "Aumenta en un factor de 12.1."}
+{"k": "e8b3c8e196d1488fd639b3723d63c8ee", "t": "No cambia porque el volumen es constante."}
+{"k": "3a0b7892fe6a24110918289171848c24", "t": "Aumenta en un factor de $\\sqrt{2}$."}
+{"k": "b8ee426b0b5890cfb259b4638da92829", "t": "¿Qué escala de temperatura debe usarse en la ley de los gases ideales?"}
+{"k": "15ea1ab2a5cda2326f0bf131cc79576e", "t": "Para $n$ y $V$ fijos, ¿cómo se relaciona $P$ con $T$?"}
+{"k": "99e39cb548434bfd9491368f52b9f3fd", "t": "Convierta ambas temperaturas a kelvin y luego use $P_2/P_1 = T_2/T_1$."}
+{"k": "0cc162f2aa422c8f07fa89e0c3c546fe", "t": "Con $n$ y $V$ fijos, $P \\propto T$ para un gas ideal, con $T$ en kelvin. $T_1 = 300\\ \\text{K}$ y $T_2 = 600\\ \\text{K}$, así que $P_2/P_1 = 600/300 = 2$. Usar los valores en Celsius (327/27 = 12.1) es el error clásico, y $\\sqrt{2}$ confunde la presión con la rapidez cuadrática media."}
+{"k": "3adec2090e342d35e2fca70f587acc45", "t": "Un gas en un cilindro con un pistón móvil se expande a una presión constante de $2.0\\times10^{5}$ Pa de $0.010\\ \\text{m}^3$ a $0.025\\ \\text{m}^3$ mientras absorbe 5200 J de calor de su entorno. ¿Cuál es la variación de la energía interna del gas, en julios?"}
+{"k": "6358af7c93eccb30ad9c347d9daa37cf", "t": "Halle primero el trabajo realizado por el gas."}
+{"k": "5734f33ed48a015881ca5293422c6abf", "t": "A presión constante, $W = P\\Delta V$ (trabajo realizado por el gas)."}
+{"k": "c9c59b3b96da28c0230ec51beb1d78bd", "t": "Use $\\Delta U = Q - W$ con $Q = +5200$ J absorbidos."}
+{"k": "49c9a901bcfae79db6f0bd34b76581a9", "t": "El trabajo realizado por el gas es $W = P\\Delta V = (2.0\\times10^5)(0.015) = 3000\\ \\text{J}$. La primera ley da $\\Delta U = Q - W = 5200 - 3000 = 2200\\ \\text{J}$. La energía interna del gas aumenta en 2200 J."}
+{"k": "54d6a68b48cd42a502d60ed87fdfdb09", "t": "Una máquina térmica funciona entre focos a 600 K y 300 K. Su rendimiento es el 40% del rendimiento de Carnot para esas temperaturas. En cada ciclo absorbe 5.0 kJ de calor del foco caliente. ¿Cuánto calor, en kJ, cede al foco frío en cada ciclo?"}
+{"k": "65a07f461cf3df0d88f17dfd02a727c5", "t": "Empiece por el rendimiento de Carnot para las dos temperaturas."}
+{"k": "9fda9dd492105d0250f3965f543f0d37", "t": "Rendimiento real = 0.40 veces el valor de Carnot; luego halle el trabajo por ciclo."}
+{"k": "30ea3b6d932f74b59980339acd2f48be", "t": "$Q_c = Q_h - W$ con $W = e\\,Q_h$."}
+{"k": "938154812534c55b6f5840a25480fbab", "t": "El rendimiento de Carnot es $1 - 300/600 = 0.50$, así que el rendimiento de la máquina es $e = 0.40(0.50) = 0.20$. El trabajo por ciclo es $W = eQ_h = 0.20(5.0) = 1.0\\ \\text{kJ}$. La conservación de la energía da $Q_c = Q_h - W = 5.0 - 1.0 = 4.0\\ \\text{kJ}$."}
+{"k": "5031679d6780440b1bdbd6c61c97b1eb", "t": "Muestras de helio (masa molar 4.0 g/mol) y de oxígeno gaseoso (O$_2$, masa molar 32 g/mol) están en equilibrio térmico a la misma temperatura. ¿Qué afirmación es correcta?"}
+{"k": "5e68602fa461726b43550738f9f3a02f", "t": "Las moléculas de helio tienen mayor energía cinética media y mayor rapidez cuadrática media."}
+{"k": "5bf09f1f1896b63a4834c5f32775b9c2", "t": "Las moléculas tienen la misma energía cinética media de traslación, y la rapidez cuadrática media del helio es unas 2.8 veces la del oxígeno."}
+{"k": "37813e076c53a6f896cf45f8796192ae", "t": "Las moléculas tienen la misma energía cinética media de traslación, y la rapidez cuadrática media del helio es 8 veces la del oxígeno."}
+{"k": "e57556b0085f4824800bd32fb15b3506", "t": "Las moléculas tienen la misma rapidez cuadrática media y la misma energía cinética media."}
+{"k": "bc4a3db5734a12cb6e5f57617ac27d09", "t": "¿Qué mide la temperatura de un gas ideal a nivel molecular?"}
+{"k": "0cd0592bad61bf53a55480be5ae42090", "t": "La energía cinética media de traslación es $\\tfrac{3}{2}k_BT$, independiente del gas."}
+{"k": "51676397472327620b52dbcdb9471034", "t": "Como $\\tfrac12 m v_{rms}^2$ es igual, $v_{rms}\\propto 1/\\sqrt{m}$."}
+{"k": "e7782bb92b5292c8a76b6a8c00014700", "t": "La energía cinética media de traslación por molécula es $\\tfrac32 k_BT$, la misma para cualquier gas ideal a la misma $T$. Igualando $\\tfrac12 m_{He}v_{He}^2 = \\tfrac12 m_{O}v_{O}^2$ se obtiene $v_{He}/v_{O} = \\sqrt{m_O/m_{He}} = \\sqrt{8} \\approx 2.8$. El factor 8 es la razón de masas, no la razón de rapideces."}
+{"k": "9f329720e49375c316d38ce5e4140f2b", "t": "Un gas ideal recorre un ciclo en un diagrama PV formado por cuatro tramos rectos: desde A ($1.0\\times10^5$ Pa, $0.010\\ \\text{m}^3$) la presión aumenta a volumen constante hasta B ($3.0\\times10^5$ Pa, $0.010\\ \\text{m}^3$); el gas se expande a presión constante hasta C ($3.0\\times10^5$ Pa, $0.030\\ \\text{m}^3$); la presión disminuye a volumen constante hasta D ($1.0\\times10^5$ Pa, $0.030\\ \\text{m}^3$); el gas se comprime a presión constante de vuelta a A. ¿Qué calor neto, en julios, absorbe el gas por ciclo?"}
+{"k": "65cce5e6afc5b5284343c531ae75ca0c", "t": "¿Cuál es la variación de la energía interna de un gas tras un ciclo completo?"}
+{"k": "a12feb4c117e1efd0f429fbb0ee5fee8", "t": "El calor neto absorbido es igual al trabajo neto realizado cuando $\\Delta U = 0$."}
+{"k": "8f017e3ed2a3b98ed06b270139713205", "t": "El trabajo neto es el área encerrada: $(\\Delta P)(\\Delta V)$ para un rectángulo."}
+{"k": "7351c4d12fc8e49f5ca40bb1c14f4e35", "t": "En un ciclo completo el estado vuelve al inicial, así que $\\Delta U = 0$ y la primera ley da $Q_{net} = W_{net}$. El gas realiza trabajo en la expansión a alta presión de B a C, y se realiza trabajo sobre el gas en la compresión a baja presión de D a A; el trabajo neto es igual al rectángulo encerrado. $W_{net} = (3.0\\times10^5 - 1.0\\times10^5)(0.030-0.010) = 4000\\ \\text{J}$, así que el gas absorbe un neto de 4000 J por ciclo."}
+{"k": "9c2e96fa7efe5b00c4d915e9be2612d3", "t": "Un gas está contenido en un cilindro de paredes térmicamente aislantes con un pistón móvil. Se empuja el pistón rápidamente hacia dentro, comprimiendo el gas. ¿Qué afirmación describe correctamente el proceso?"}
+{"k": "773523759af247c3ca178e6934919494", "t": "La temperatura permanece constante porque el trabajo realizado sobre el gas sale en forma de calor."}
+{"k": "3b8eb19894ff362d367fcf1ce8acd729", "t": "La energía interna disminuye porque el gas realiza trabajo negativo sobre el pistón."}
+{"k": "1c997f007f77345933a612353d2fdb56", "t": "El calor transferido es positivo porque el gas comprimido está más caliente que las paredes, así que $\\Delta U = Q$."}
+{"k": "23176313535e49e9927ec41b19aa8b0d", "t": "El calor transferido es cero y el entorno realiza trabajo positivo sobre el gas, así que la energía interna y la temperatura del gas aumentan."}
+{"k": "f6ceec9e5845d279fd3d8ff064d3c5c1", "t": "¿Qué le dicen las paredes aislantes sobre $Q$?"}
+{"k": "58ece0c5a861f3c1fb2389d992e89fed", "t": "Compresión significa que el pistón realiza trabajo sobre el gas."}
+{"k": "4af3b7c64218ac53c6499a30bd296b00", "t": "Con $Q=0$, $\\Delta U = W_{on}$, y para un gas ideal $U$ depende de $T$."}
+{"k": "89058c2ad2e42af09b3757a015756106", "t": "Paredes aislantes significa $Q = 0$. El pistón realiza trabajo positivo sobre el gas, así que $\\Delta U = Q + W_{on} = W_{on} > 0$. La energía interna de un gas ideal depende solo de la temperatura, así que $T$ aumenta. El caso isotérmico requeriría que saliera calor, lo que el aislamiento impide."}
+{"k": "dce76dd439e70c0f64c32ef9ef4fd40f", "t": "Dos placas paralelas de área $0.020\\ \\text{m}^2$ están separadas $1.0$ mm en el vacío. ¿Cuál es la capacidad? Responda en pF."}
+{"k": "50ba0d9604a9062e01f8fa8428521e75", "t": "$C=\\varepsilon_0A/d$."}
+{"k": "fb085ad905b367d91ef6839bf9b5bc96", "t": "Convierta: $1\\ \\text{pF}=10^{-12}$ F."}
+{"k": "1a64e665fd4b9caa9da6b0c370037f16", "t": "$C=(8.854\\times10^{-12})(0.020)/(1.0\\times10^{-3})=1.77\\times10^{-10}$ F $\\approx177$ pF."}
+{"k": "5d8a62c7f15c556f860dc94ac522bf65", "t": "El condensador del tipo anterior ($A=0.020\\ \\text{m}^2$, $d=1.0$ mm) permanece conectado a una batería de 12 V mientras se introduce una lámina de constante dieléctrica $\\kappa=3.0$ que llena el espacio. ¿Cuál es después la carga de una placa? Responda en nC."}
+{"k": "065ef2d7eef37016e788b0160e9b5b67", "t": "Con la batería conectada, $V$ sigue siendo 12 V."}
+{"k": "00a5c8bdfa932ae67adabe357c93f396", "t": "La capacidad pasa a ser $\\kappa\\varepsilon_0A/d$."}
+{"k": "1ed9ad68e80e7498649c007fec1b25ac", "t": "$C=\\kappa\\varepsilon_0A/d=3(177.1\\ \\text{pF})=531$ pF, así que $Q=CV=531\\times10^{-12}\\times12\\approx6.38$ nC."}
+{"k": "a6859ab1a224e7c614d34e0afbd2c9ed", "t": "Un condensador de $4.0\\ \\mu\\text{F}$ y otro de $6.0\\ \\mu\\text{F}$, ambos descargados, se conectan en serie a una batería de 10 V. ¿Cuál es el voltaje en el condensador de $4.0\\ \\mu\\text{F}$? Responda en V."}
+{"k": "ae88189dc5548a7aef487973d0c5408a", "t": "En serie, ambos condensadores tienen la misma carga."}
+{"k": "f441ff3b78ee123480b38f3d6b4e1385", "t": "$C_{eq}=\\frac{4\\cdot6}{4+6}=2.4\\ \\mu\\text{F}$."}
+{"k": "0bf09c9b901c67246de49f7877a71ec8", "t": "$Q=C_{eq}V=2.4\\ \\mu\\text{F}\\times10\\ \\text{V}=24\\ \\mu\\text{C}$, así que $V_4=Q/C=24/4=6.0$ V."}
+{"k": "4b93c25d775457b808083e055754a48f", "t": "Un condensador esférico tiene una esfera conductora interior de radio $a=0.10$ m y una corteza exterior concéntrica de radio $b=0.20$ m. ¿Cuál es su capacidad? Responda en pF."}
+{"k": "34189ee0aaff5e1b67f554e424f9a98e", "t": "Ponga $+Q$ en la esfera interior y halle $V(a)-V(b)$ a partir del campo entre ellas."}
+{"k": "2d951f70507c777d745bdddcc869f389", "t": "$\\Delta V=kQ\\left(\\frac1a-\\frac1b\\right)$."}
+{"k": "7f861cdbae7934b198d1b803f97ea99b", "t": "$C=\\frac{Q}{\\Delta V}=\\frac{1}{k(1/a-1/b)}=\\frac{ab}{k(b-a)}=\\frac{0.020}{(8.99\\times10^9)(0.10)}\\approx2.22\\times10^{-11}$ F $=22$ pF."}
+{"k": "1f93de869254a1d57376b9e88b2ae56b", "t": "¿Cuánta energía se almacena en un condensador de $50\\ \\mu\\text{F}$ cargado a 200 V? Responda en J."}
+{"k": "99bded73a98e401918b896a7bb02f6e1", "t": "$U=\\tfrac12CV^2$."}
+{"k": "b2de266c0e06591d1c207cd2dd62f357", "t": "$U=\\tfrac12(50\\times10^{-6})(200)^2=1.0$ J."}
+{"k": "3115a17113fdcfbc09970238d0c81e1a", "t": "Un condensador descargado de $500\\ \\mu\\text{F}$ se conecta a través de una resistencia de $2.0\\ \\text{k}\\Omega$ a una batería de 9.0 V en $t=0$. ¿Cuál es el voltaje del condensador en $t=2.0$ s? Responda en V."}
+{"k": "b583591804ac37e9361a47c0753c0845", "t": "La constante de tiempo es $\\tau=RC$."}
+{"k": "e37e1aab4a56868e51c68dff293e65f1", "t": "$V_C(t)=\\mathcal{E}(1-e^{-t/\\tau})$."}
+{"k": "fe9f6992aa5cbc27c5e9d1e7390c1952", "t": "$\\tau=RC=(2000)(5.0\\times10^{-4})=1.0$ s. $V_C=9.0(1-e^{-2})\\approx7.78$ V."}
+{"k": "1d85a1cdcf5a3d9248fe92d4aa1daa22", "t": "Un condensador de $100\\ \\mu\\text{F}$ cargado a 20 V se descarga a través de una resistencia de $50\\ \\text{k}\\Omega$. ¿Cuánto tarda su voltaje en llegar a 5.0 V? Responda en s."}
+{"k": "a18d0d93494fd618a3606b0395950e7d", "t": "$V(t)=V_0e^{-t/RC}$."}
+{"k": "be10392ec1007bcdc9ad867ccddd1e2f", "t": "Resuelva $e^{-t/\\tau}=1/4$."}
+{"k": "b333e937e94dcfd8c2c5d4de2db44a91", "t": "$\\tau=RC=5.0$ s, y $t=\\tau\\ln(20/5)=5.0\\ln4\\approx6.93$ s."}
+{"k": "6973a86ac27ac80c0e50936046073911", "t": "Una batería de fem 12 V y resistencia interna $0.50\\ \\Omega$ alimenta una carga de $5.5\\ \\Omega$. ¿Cuál es el voltaje en bornes? Responda en V."}
+{"k": "7e8afd168605fe13a3d9556dccb634ee", "t": "$I=\\mathcal{E}/(R+r)$."}
+{"k": "cfabcd1d63a7c0e169e2e28e679c2652", "t": "El voltaje en bornes es $\\mathcal{E}-Ir$, o $IR$."}
+{"k": "fa79c8c0c25b44c06f8e50b847f9733f", "t": "$I=12/6.0=2.0$ A, así que $V=IR=2.0\\times5.5=11.0$ V."}
+{"k": "1ce7538f12ff120b670ab2c69b5905a3", "t": "Una resistencia de $6.0\\ \\Omega$ y otra de $3.0\\ \\Omega$ en paralelo se conectan en serie con una resistencia de $4.0\\ \\Omega$ a una fuente de 18 V. ¿Qué corriente circula por la resistencia de $3.0\\ \\Omega$? Responda en A."}
+{"k": "483637e3064a0680be6c84b98d4381fe", "t": "El par en paralelo equivale a $2.0\\ \\Omega$."}
+{"k": "0b0e3c92ecf85623d7c5bb9d74118132", "t": "Corriente total $=18/6=3.0$ A; se reparte en proporción inversa a la resistencia."}
+{"k": "752acb112264475364b8d94aef7cbe0d", "t": "$R=2.0+4.0=6.0\\ \\Omega$, $I=3.0$ A. La rama de $3\\ \\Omega$ toma $\\frac{6}{6+3}$ de ella: $2.0$ A."}
+{"k": "3776ea09a8dc04d81490b2a4c64c7ef9", "t": "Un alambre de cobre ($\\rho=1.7\\times10^{-8}\\ \\Omega\\,\\text{m}$) mide 10 m de largo y tiene un diámetro de 1.0 mm. ¿Cuál es su resistencia? Responda en $\\Omega$."}
+{"k": "7d275dd67f567879aa38b7e0981e8e65", "t": "$R=\\rho L/A$."}
+{"k": "7302d4964797020e76b7c0cc7c604a5d", "t": "$A=\\pi d^2/4$."}
+{"k": "3215181f551d76a21dd6d65ff055d416", "t": "$A=\\pi(1.0\\times10^{-3})^2/4=7.85\\times10^{-7}\\ \\text{m}^2$, $R=(1.7\\times10^{-8})(10)/A\\approx0.22\\ \\Omega$."}
+{"k": "0db331d19a773f0b486a073fa41fd8a1", "t": "Un alambre largo y recto conduce 15 A. ¿Cuál es el campo magnético a $3.0$ cm de él? Responda en $\\mu$T."}
+{"k": "3e42606cfc4033ff1051d557ac189cbb", "t": "Ley de Ampère: $B=\\mu_0I/(2\\pi r)$."}
+{"k": "3a56bde7c45423808acfd04d4633d299", "t": "$B=\\frac{(4\\pi\\times10^{-7})(15)}{2\\pi(0.030)}=1.0\\times10^{-4}$ T $=100\\ \\mu$T."}
+{"k": "f4caa1a202338fda58baf088f85c5cdb", "t": "Un electrón se mueve a $2.0\\times10^6$ m/s perpendicularmente a un campo uniforme de $0.010$ T. ¿Cuál es el radio de su circunferencia? Responda en mm."}
+{"k": "b05531862dd4d911567555fb54002a8a", "t": "La fuerza magnética proporciona la fuerza centrípeta: $evB=mv^2/r$."}
+{"k": "bb21edcf28e2cce70f3470f12e0001f8", "t": "$r=\\frac{m_ev}{eB}=\\frac{(9.109\\times10^{-31})(2.0\\times10^6)}{(1.602\\times10^{-19})(0.010)}\\approx1.14\\times10^{-3}$ m."}
+{"k": "b88714cf6a2b13dbb2942a152f62167e", "t": "Un solenoide largo tiene 2000 vueltas por metro y conduce 3.0 A. ¿Cuál es el campo en su interior? Responda en mT."}
+{"k": "ef177d299889a988073dc57ddbc255f0", "t": "$B=\\mu_0nI$ dentro de un solenoide ideal."}
+{"k": "b309391ebeceb50a722e650b943c967b", "t": "$B=(4\\pi\\times10^{-7})(2000)(3.0)\\approx7.54\\times10^{-3}$ T."}
+{"k": "db0dfcc6e364ee5c382db8a65eb4a690", "t": "Dos alambres largos y paralelos separados $5.0$ cm conducen 10 A y 20 A en el mismo sentido. ¿Qué fuerza actúa sobre un tramo de 1.0 m de cualquiera de los alambres? Responda en N."}
+{"k": "8309ec57006737ce3cd9d5b460c8da54", "t": "El campo de un alambre en la posición del otro es $\\mu_0I_1/(2\\pi d)$."}
+{"k": "05a03a9c2e0f431532a0645335cab22b", "t": "La fuerza sobre una longitud $L$ es $I_2LB$."}
+{"k": "6a0249337a3c14f121459ca98724415c", "t": "$F=\\frac{\\mu_0I_1I_2L}{2\\pi d}=\\frac{(4\\pi\\times10^{-7})(10)(20)(1.0)}{2\\pi(0.050)}=8.0\\times10^{-4}$ N (atractiva)."}
+{"k": "68ba0ee2c70bcd4344e3f1ebee13785f", "t": "Una espira circular de radio $0.10$ m conduce 5.0 A. Use la ley de Biot–Savart para hallar el campo en su centro. Responda en $\\mu$T."}
+{"k": "d5f4b1aa34fe778284cc4b16b8a4ac3c", "t": "Cada elemento $d\\vec l$ es perpendicular a la línea que va al centro, a una distancia $R$."}
+{"k": "dcb7468c91e6973bfc1ff33d7aae6177", "t": "$B=\\frac{\\mu_0I}{4\\pi R^2}\\oint dl=\\frac{\\mu_0I}{2R}$."}
+{"k": "45a90d47d49f050a5ccd783fd9807ad1", "t": "$B=\\frac{\\mu_0I}{2R}=\\frac{(4\\pi\\times10^{-7})(5.0)}{0.20}\\approx3.14\\times10^{-5}$ T."}
+{"k": "1d82f427cc7398125ab21662123ea3fe", "t": "Una varilla conductora de $0.50$ m de largo desliza a $4.0$ m/s constantes sobre rieles sin rozamiento unidos por una resistencia de $2.0\\ \\Omega$, en un campo uniforme $B=0.20$ T perpendicular a los rieles. ¿Qué fuerza debe tirar de la varilla? Responda en N."}
+{"k": "b73fbcf9a603746bb02a350785c35088", "t": "fem $=BLv$, corriente $=BLv/R$."}
+{"k": "65a52d30438f372adf2a08e55f05d41f", "t": "La fuerza magnética sobre la varilla es $ILB$, y a rapidez constante la tracción es igual a ella."}
+{"k": "11e8a3ed71a22415a9aca5523e538d70", "t": "$\\mathcal{E}=BLv=0.40$ V, $I=0.20$ A, $F=ILB=0.20\\times0.50\\times0.20=0.020$ N."}
+{"k": "bd197238a9658312cf37bf5489ca2fa6", "t": "Una bobina de 200 vueltas y área $0.010\\ \\text{m}^2$ está perpendicular a un campo que disminuye uniformemente de 0.50 T a cero en 0.10 s. ¿Cuál es la fem media? Responda en V."}
+{"k": "806880b6733cc91cb1bfd6b2eb640653", "t": "Faraday: $\\mathcal{E}=N\\,\\Delta\\Phi/\\Delta t$."}
+{"k": "3ee5980fb5502902f995a49342f79349", "t": "$\\mathcal{E}=200\\times(0.50\\times0.010)/0.10=10$ V."}
+{"k": "bc8ca07b9a2bf12d2c039aa0c40e3941", "t": "Un inductor de 0.20 H y una resistencia de $10\\ \\Omega$ se conectan en serie a una batería de 5.0 V en $t=0$. ¿Cuál es la corriente en $t=20$ ms? Responda en A."}
+{"k": "4eaa83539221a8750a2464887ecc93bd", "t": "$\\tau=L/R$."}
+{"k": "349c381cb9db6807dbc7b0a37b48dbaa", "t": "$I(t)=\\frac{\\mathcal{E}}{R}(1-e^{-t/\\tau})$."}
+{"k": "0df4d12090bddf50eec2d0bb021dcedd", "t": "$\\tau=0.20/10=0.020$ s, así que $I=0.50(1-e^{-1})\\approx0.316$ A."}
+{"k": "880262b5d77347a4e1092512dd8f8801", "t": "¿Cuánta energía se almacena en un inductor de 0.50 H por el que circulan 4.0 A? Responda en J."}
+{"k": "82da7c94a66e2c1b8b08f2c5174f5362", "t": "$U=\\tfrac12LI^2$."}
+{"k": "f4a922c94b5fb8c05c0828348a1e63c8", "t": "$U=\\tfrac12(0.50)(4.0)^2=4.0$ J."}
+{"k": "67a919aaa3a21914fa40cb7bbc08a9a8", "t": "Un imán de barra, con el polo norte hacia abajo, cae a través de un anillo de cobre horizontal. Visto desde arriba, ¿cuál es la corriente en el anillo mientras el imán se acerca (antes de llegar al anillo)?"}
+{"k": "bbee1cae4247330a545307d1e6620f16", "t": "En sentido antihorario"}
+{"k": "6ccfb22bd4cfa93c6f997223840fa40e", "t": "En sentido horario"}
+{"k": "1b9d0606818bd0420519c4eec8ad2677", "t": "No hay corriente hasta que el imán está dentro del anillo"}
+{"k": "b546d5431d897e0e6c5f7a069207bfbd", "t": "Cambia de sentido muchas veces"}
+{"k": "734ff6c412c745cad882324f99f25efc", "t": "El flujo hacia abajo a través del anillo está aumentando. La corriente inducida se opone a ese cambio."}
+{"k": "76060111785ac62b5d66654fb5e417e3", "t": "El campo inducido debe apuntar hacia arriba a través del anillo; use la regla de la mano derecha."}
+{"k": "c4ef276a30c22e6e545edfba5ddddf32", "t": "El polo norte que se acerca desde arriba aumenta el flujo hacia abajo. Ley de Lenz: el campo inducido apunta hacia arriba, lo que requiere una corriente en sentido antihorario vista desde arriba."}
+{"k": "b881260f7ae6fff00947186513de2984", "t": "Una carga $q_1=+3.0\\ \\mu\\text{C}$ está en $x=0$ y $q_2=-5.0\\ \\mu\\text{C}$ en $x=0.40$ m. ¿Cuál es la magnitud de la fuerza entre ellas? Responda en N."}
+{"k": "c3d47b328b30ad434caae0764cc4a4eb", "t": "Ley de Coulomb: $F=k|q_1q_2|/r^2$ con $k=8.99\\times10^9\\ \\text{N m}^2/\\text{C}^2$."}
+{"k": "f1e050bdf6f7cbc57adcac46f8ed8148", "t": "Aquí $r=0.40$ m, así que $r^2=0.16\\ \\text{m}^2$."}
+{"k": "a3918fb8480d3fdf02b63ccee36e3ba5", "t": "$F=k|q_1q_2|/r^2=(8.99\\times10^9)(3.0\\times10^{-6})(5.0\\times10^{-6})/0.16\\approx0.843$ N (atractiva)."}
