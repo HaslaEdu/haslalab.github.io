@@ -1,0 +1,11 @@
+{
+ "note": "Append-only. Each step is applied in order by tools/problemset/codex/import.mjs after the Codex median; see README.md. Never edit or remove a step that has been merged: add a new one.",
+ "steps": [
+  {
+   "name": "recal-01",
+   "file": "recal-01.json",
+   "date": "2026-12-10",
+   "summary": "Cross-contest recalibration from blind comparisons: per-contest (and IPhO per-era) offsets, then per-problem fixes."
+  }
+ ]
+}
