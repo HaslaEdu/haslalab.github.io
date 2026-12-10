@@ -303,7 +303,7 @@
     }).join('');
   }
   const unitPlace=u=>u.startsWith('contest/')?nameOf(state.contests?.find(c=>'contest/'+c.key===u)?.name)||u.slice(8):unitName(u);
-  const itemPlace=i=>i.kind==='paper'?`${contestLabel(i.c)} ${i.year} · ${i.code}`:i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
+  const itemPlace=i=>i.kind==='bank'?i.src+(i.num?' · '+i.num:''):i.kind==='paper'?`${contestLabel(i.c)} ${i.year} · ${i.code}`:i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
   const unitName=key=>{if(/\/\*$/.test(key)){const a=P.AREAS.find(x=>x.key===key.slice(0,-2));if(a)return areaName(a);if(P.RATING_AREAS?.some(x=>x.key===key.slice(0,-2)))return rAreaName(key.slice(0,-2));}const e=P.SUBTOPICS.get(key);return e?(state.lang==='ko'?e.sub.name.ko:tx(e.sub.name.en)):key;};
   const areaName=a=>state.lang==='ko'?a.name.ko:tx(a.name.en);
   /* the rating areas (learn-path.js): how the rated list and the ratings are grouped */
@@ -483,6 +483,7 @@
     if(item.kind==='track'){showTrack(item);return;}
     if(item.kind==='contest'){contestShow(item.c,null,item);return;}
     if(item.kind==='paper'){paperShow(item);return;}
+    if(item.kind==='bank'){bookShow(item);return;}
     const imageChoices=item.ch.every(c=>!c.c.length),daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       ${sessionHead(s,item)}
@@ -629,7 +630,7 @@
   }
   async function bankFill(s){
     for(let page=0;page<3&&s.more&&s.pool.length<40;page++){
-      const q=new URLSearchParams({lang:state.lang,limit:'20',collection:'physics',subject:s.field,rating_min:String(BANK_BANDS[s.band][0]),rating_max:String(BANK_BANDS[s.band][1])});if(s.cursor)q.set('cursor',s.cursor);
+      const q=new URLSearchParams({lang:bankLang(),limit:'20',collection:'physics',subject:s.field,rating_min:String(BANK_BANDS[s.band][0]),rating_max:String(BANK_BANDS[s.band][1])});if(s.cursor)q.set('cursor',s.cursor);
       const j=await bankGet('/api/problem-bank/search?'+q);
       s.pool.push(...(j.items||[]).filter(i=>!saved.bank.done[i.id]&&!s.seen.has(i.id)));s.cursor=j.next_cursor||null;s.more=!!(j.has_more&&s.cursor);
     }
@@ -643,7 +644,7 @@
     if(!pick){$('app').innerHTML=`<div class="session"><p>${tr('empty')}</p><div class="actions"><button type="button" id="units">${tr('units')}</button></div></div>`;$('units').onclick=bankHome;reportHeight();return;}
     s.seen.add(pick.id);s.n++;s.answered=false;s.current=pick;
     $('app').innerHTML=`<div class="session"><p>${tr('loading')}</p></div>`;
-    let item;try{item=(await bankGet('/api/problem-bank/questions/'+pick.id+'?lang='+state.lang)).question;}catch(e){failed(bankNext);return;}
+    let item;try{item=(await bankGet('/api/problem-bank/questions/'+pick.id+'?lang='+bankLang())).question;}catch(e){failed(bankNext);return;}
     const v=pickVersion(item),figs=(item.assets||[]).filter(a=>a.role==='figure'&&/^\/api\/problem-bank\/assets\/a_[0-9a-f]{64}$/.test(a.url||''));
     const fig=a=>`<figure><img src="${BANK_API+a.url}" alt="" loading="lazy"></figure>`;
     const label=BANK_FIELDS.find(f=>f[0]===s.field);
@@ -664,7 +665,7 @@
     $('skip').onclick=()=>{if(s.answered)return;record(pick.id,'bank',bankUnit,bankStep,'skip');s.skipped++;s.n--;bankNext();};
     $('showSol').onclick=async()=>{
       $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
-      try{const j=await bankGet('/api/problem-bank/questions/'+pick.id+'/solutions?lang='+state.lang);
+      try{const j=await bankGet('/api/problem-bank/questions/'+pick.id+'/solutions?lang='+bankLang());
         const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
         $('sol').innerHTML=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="feedback bad">${tr('noSol')}</p>`;
         typeset($('sol'));}catch(e){$('sol').innerHTML=`<p class="feedback bad">${tr('failed')}</p>`;}
@@ -796,6 +797,46 @@
     $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
+  /* a textbook problem in the daily set (bookItems): its text and figures from the problem bank, the book's solution on
+     request, marked by the learner like a past-paper problem */
+  async function bookShow(item){
+    const s=state.session,daily=isDaily(s);
+    $('app').innerHTML=`<div class="session${daily?' daily':''}"><p>${tr('loading')}</p></div>`;
+    let q;try{q=(await bankGet('/api/problem-bank/questions/'+encodeURIComponent(item.bid)+'?lang='+bankLang())).question;}catch(e){failed(()=>bookShow(item));return;}
+    if(state.session!==s||s?.current?.id!==item.id)return;
+    const v=pickVersion(q),figs=(q.assets||[]).filter(a=>a.role==='figure'&&/^\/api\/problem-bank\/assets\/a_[0-9a-f]{64}$/.test(a.url||''));
+    const fig=a=>`<figure><img src="${BANK_API+a.url}" alt="" loading="lazy"></figure>`,label=item.src+(item.num?' · '+item.num:'');
+    $('app').innerHTML=`<div class="session${daily?' daily':''}">
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(item.src)}</span>${item.num?`<span class="lvl">${esc(item.num)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>
+      <div class="q" id="qtext">${textHtml(v.main?.text)}</div>
+      ${v.alt?`<details class="alt"><summary>${tr('original')}</summary><div class="q">${textHtml(v.alt.text)}</div></details>`:''}
+      ${figs.filter(a=>a.placement!=='reference').map(fig).join('')}
+      ${figs.some(a=>a.placement==='reference')?`<details class="alt"><summary>${tr('refFig')}</summary>${figs.filter(a=>a.placement==='reference').map(fig).join('')}</details>`:''}
+      <div id="sol"></div><div id="feedback"></div>${toolsHtml({id:item.id,kind:'bank'},{noLater:true})}
+      <div class="foot"><span class="src">${esc(label)}</span>
+        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="showSol">${tr('showSol')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="part">${tr('paperPartly')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span></div></div>`;
+    typeset($('app'));
+    const pace={id:item.id,s:item.s};startPace(pace);wireTools({id:item.id,kind:'bank'},label);
+    $('quit').onclick=s?s.back||(()=>todayHome()):listHome;
+    $('skip').onclick=()=>{if(s?.answered)return;record(item.id,'bank',item.u,item.s,'skip');if(s){s.skipped=(s.skipped||0)+1;s.n--;next();return;}listHome();};
+    $('next').onclick=()=>s?next():listHome();
+    $('showSol').onclick=async()=>{
+      $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
+      try{const j=await bankGet('/api/problem-bank/questions/'+encodeURIComponent(item.bid)+'/solutions?lang='+bankLang());
+        const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
+        $('sol').innerHTML=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="feedback bad">${tr('noSol')}</p>`;
+        typeset($('sol'));}catch(e){$('sol').innerHTML=`<p class="feedback bad">${tr('failed')}</p>`;}
+      reportHeight();
+    };
+    const mark=how=>{if(s?.answered)return;if(s)s.answered=true;stopPace(pace);const ok=how==='solved',gain=ok?20+5*item.s:how==='partial'?8+2*item.s:2;
+      if(s){if(ok)s.right++;s.xp+=gain;}noteOutcome(item,ok?'right':'wrong');
+      saved.bank.done[item.bid]=ok?1:0;if(ok)saved.solved[item.id]=item.u;
+      record(item.id,'bank',item.u,item.s,ok?'solved':'missed');studied(gain);if(s?.diag)diagStep(s,ok?1:how==='partial'?0.5:0,item);
+      ['good','part','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;$('next').focus();
+      $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):how==='partial'?'◐ '+tr('paperPartly'):tr('missedIt')}</p>`;reportHeight();};
+    $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
+    reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
+  }
   async function contestShow(key,skipId,fixed){
     const c=state.contests.find(x=>x.key===key);if(!c){contestHome();return;}
     const items=await contestItems(key);
@@ -890,10 +931,10 @@
      "again tomorrow" among them), then problems near the rating that gives the chosen chance of success, within the
      learner's settings, weak units first and a mix of units and formats. The same all day: seeded by learner and day */
   const onceDue=()=>new Set(Object.entries(saved.review).filter(([,r])=>r.once&&r.due<=today()).map(([id])=>id));
-  const fmtOf=i=>i.kind==='contest'||i.kind==='paper'?'written':canType(i)?'short':'mc';
+  const fmtOf=i=>i.kind==='contest'||i.kind==='paper'||i.kind==='bank'?'written':canType(i)?'short':'mc';
   /* the ways a problem can be shown: choices when it has them, typed when its answer can be checked typed, and any
      problem as written working (marked against its answer and solution); a competition problem only as written */
-  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'||i.kind==='paper'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
+  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'||i.kind==='paper'||i.kind==='bank'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
   const todayCount=()=>Math.max(1,Math.min(50,H.mixTotal(prefsNow().mix)||dailyGoal()||10));
   function chooseToday(items){
     const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:(lv,i)=>fieldR(lv,i),skills:saved.skills,
@@ -2810,6 +2851,33 @@
         paper:paperUrl(L[0]),sol:paperUrl(L[1]),whole:!!L[2],paperKo:paperUrl(L[3]),solKo:paperUrl(L[4])};});
   }
   const contestLabel=c=>state.paperContests?.[c]||String(c).toUpperCase();
+  /* textbook problems for the olympiad and university levels (the problem bank's books: 200 Puzzling Physics Problems,
+     Problems and Solutions, A Guide to Physics Problems, Kalda, …), rated on the same scale, so the daily set takes
+     them by rating like the past papers. One page a field, in parallel; a field whose page is mostly done moves on to
+     its next page next time (hlBookCursor). The bank has text in Korean and English only. */
+  const BOOK_FIELD={classical_mechanics:'mechanics',electromagnetism:'em',oscillations_waves:'mechanics',optics:'optics',thermodynamics:'thermal',
+    statistical_mechanics:'thermal',quantum_mechanics:'quantum',special_relativity:'relativity',general_relativity:'relativity'};
+  const bankLang=()=>state.lang==='ko'?'ko':'en';
+  async function bookItems(key,L){
+    state.books||={};if(state.books[key])return state.books[key];
+    const [lo,hi]=H.dailyBounds(key),skip=new Set(L.books?.skip||[]);
+    let cur={};try{cur=JSON.parse(localStorage.getItem('hlBookCursor')||'{}')||{};}catch(e){}
+    const fields=BANK_FIELDS.map(f=>f[0]).filter(f=>BOOK_FIELD[f]&&!skip.has(f));
+    const pages=await Promise.all(fields.map(async f=>{
+      const ck=key+'.'+f,q=new URLSearchParams({lang:bankLang(),limit:'20',collection:'physics',kind:'book',subject:f,rating_min:String(lo-100),rating_max:String(hi+100)});
+      if(cur[ck])q.set('cursor',cur[ck]);
+      let j=await bankGet('/api/problem-bank/search?'+q).catch(()=>null);
+      if(cur[ck]&&!(j?.items||[]).length){delete cur[ck];q.delete('cursor');j=await bankGet('/api/problem-bank/search?'+q).catch(()=>null);}
+      const items=(j?.items||[]).filter(i=>i.source_kind!=='contest'&&Number.isFinite(Number(i.rating)));
+      const done=items.filter(i=>saved.recent['bank:'+i.id]).length;
+      if(items.length&&done>=items.length*0.75&&j.next_cursor)cur[ck]=j.next_cursor;
+      return items.map(i=>{const r=Number(i.rating);
+        return {id:'bank:'+i.id,bid:i.id,kind:'bank',from:'book',field:f,r,base:r,s:ratingStep(r),u:BOOK_FIELD[f]+'/*',
+          src:String(i.source_title||'').split(' · ')[0],num:i.original_number||'',title:String(i.source_title||'')};});
+    }));
+    try{localStorage.setItem('hlBookCursor',JSON.stringify(cur));}catch(e){}
+    return state.books[key]=pages.flat();
+  }
   async function levelItems(key){
     const L=H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())),parts=[];
     if(L.cur)parts.push(schoolItems().then(a=>a.map(i=>({...i,from:'track:cur'}))).catch(()=>[]));
@@ -2817,6 +2885,7 @@
     if(L.calc)parts.push(allExamItems().then(a=>a.map(i=>({...i,from:'calc'}))).catch(()=>[]));
     if(L.trackDaily!==false)for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
     if(L.contests.length)parts.push(allContestItems().then(a=>a.filter(i=>L.contests.includes(i.c))).catch(()=>[]));
+    if(L.books)parts.push(bookItems(key,L).catch(()=>[]));
     return (await Promise.all(parts)).flat();
   }
   const levelName=key=>nameOf(H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())).name);
@@ -2849,7 +2918,7 @@
     return state.setPools[source]=(await Promise.all(parts)).flat();
   }
   const typeable=new Map();
-  const canType=i=>{if(i.kind==='contest'||i.kind==='paper')return false;if(!typeable.has(i.id))typeable.set(i.id,i.kind==='track'?i.type==='num'||!!freeOfTrack(i):!i.ch.every(c=>!c.c.length)&&!!freeOfExam(i));return typeable.get(i.id);};
+  const canType=i=>{if(i.kind==='contest'||i.kind==='paper'||i.kind==='bank')return false;if(!typeable.has(i.id))typeable.set(i.id,i.kind==='track'?i.type==='num'||!!freeOfTrack(i):!i.ch.every(c=>!c.c.length)&&!!freeOfExam(i));return typeable.get(i.id);};
   const hasChoices=i=>i.kind==='track'?i.type==='mc':i.kind!=='contest';
   const solvedMap=()=>({...saved.solved,...Object.fromEntries(Object.entries(saved.contest.done).filter(([,v])=>v===1))});
   const setOpts=()=>{const d={source:'all',units:[],min:1,max:10,count:10,format:'typed',contest:'',yearMin:0,yearMax:0,timer:true};
