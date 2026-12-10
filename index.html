@@ -5981,7 +5981,9 @@ function viewLearnPractice(){
 addEventListener("message",event=>{
   const frame=document.getElementById("learnPracticeFrame");
   if(!fromSameOriginFrame(event,frame))return;
-  if(event.data?.type==="hl-practice-height"&&Number.isFinite(event.data.height))frame.style.height=Math.max(600,Math.min(30000,Math.ceil(event.data.height)))+"px";
+  /* grow at once, shrink late: a loading screen's short height would clamp the scroll and move the next tap's target */
+  if(event.data?.type==="hl-practice-height"&&Number.isFinite(event.data.height)){const h=Math.max(600,Math.min(30000,Math.ceil(event.data.height))),cur=parseFloat(frame.style.height)||0;
+    clearTimeout(frame._shrink);if(h>=cur)frame.style.height=h+"px";else frame._shrink=setTimeout(()=>{frame.style.height=h+"px";},600);}
   if(event.data?.type==="hl-practice-goal")homeGoalMoment(event.data);
   if(event.data?.type==="hl-practice-top"){const top=frame.getBoundingClientRect().top+scrollY-120;if(scrollY>top)scrollTo({top:Math.max(0,top)});}
   if(event.data?.type==="hl-practice-unit"&&typeof event.data.unit==="string"){const u=event.data.unit;if(!u||window.HL_LEARN_PATH?.SUBTOPICS.has(u)){try{history.replaceState(null,"","#/learn/practice"+(u?"?unit="+u:""));}catch(e){}}}

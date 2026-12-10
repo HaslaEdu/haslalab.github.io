@@ -1204,8 +1204,9 @@
     }
     let done=false;
     /* MathLive arrived after the box was drawn: the formula field takes the box's place while nothing is typed yet */
+    let touched=false;box.addEventListener('pointerdown',()=>{touched=true;},{once:true,passive:true});
     if(!mf&&free.kind==='expr'&&!state.noMathLive&&!window.MathfieldElement)ensureMathLive().then(ok=>{
-      if(!ok||done||!box.isConnected||inp.value.trim())return;const t=document.createElement('div');t.innerHTML=answerBox(free);box.replaceWith(t.firstElementChild);wireAnswer(free,onDone);reportHeight();});
+      if(!ok||done||touched||!box.isConnected||inp.value.trim())return;const t=document.createElement('div');t.innerHTML=answerBox(free);box.replaceWith(t.firstElementChild);wireAnswer(free,onDone);reportHeight();});
     function go(){
       if(done)return;let v;try{v=read();}catch(e){pv.innerHTML=`<span class="numerr">${tr(mf?'mfIncomplete':'notYet')}</span>`;reportHeight();return;}
       if(!v)return;
@@ -2066,10 +2067,7 @@
       const x=document.createElement('button');x.type='button';x.className='strike';x.textContent='✕';x.setAttribute('aria-label',tr('strike'));x.setAttribute('aria-pressed','false');x.title=tr('strike');
       const flip=()=>{const on=!b.classList.contains('struck');b.classList.toggle('struck',on);x.setAttribute('aria-pressed',String(on));x.setAttribute('aria-label',tr(on?'unstrike':'strike'));x.title=tr(on?'unstrike':'strike');x.textContent=on?'↺':'✕';};
       x.onclick=flip;w.append(b,x);
-      let timer=0,long=false;
-      b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||b.disabled)return;long=false;clearTimeout(timer);timer=setTimeout(()=>{long=true;flip();try{navigator.vibrate?.(15);}catch(err){}},550);});
-      for(const t of ['pointerup','pointerleave','pointercancel','pointermove'])b.addEventListener(t,e=>{if(t!=='pointermove'||Math.abs(e.movementX)+Math.abs(e.movementY)>6)clearTimeout(timer);});
-      b.addEventListener('click',e=>{if(long){long=false;e.stopImmediatePropagation();e.preventDefault();}},true);
+      /* no long-press strike on touch: a slow tap struck the choice instead of answering (the ✕ button strikes) */
       b.addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse')e.preventDefault();});
     });
   }

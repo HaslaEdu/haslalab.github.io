@@ -78,7 +78,10 @@
     snap(v){this.x=this.target=v;this.v=0;}}
 
   const css=`
-.hn{position:fixed;right:12px;bottom:8px;z-index:61;width:80px;height:100px;padding:0;border:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hn{position:fixed;right:12px;bottom:8px;z-index:61;width:80px;height:100px;padding:0;border:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* only the body takes taps: the box's transparent corners let them through to the page under it */
+.hn::before{content:"";position:absolute;left:16%;right:16%;top:6%;bottom:10%;border-radius:45%;pointer-events:auto}
+.hn.held,.hn.perch{pointer-events:auto}
 .hn-stage{position:absolute;left:0;right:0;bottom:6px;height:92px;transform-origin:50% 100%;will-change:transform}
 .hn-rig{position:absolute;left:50%;bottom:0;height:260px;transform-origin:50% 100%}
 .hn-pose{position:absolute;inset:0;display:none}.hn-pose.on{display:block}
@@ -294,7 +297,7 @@ html.hn-on .hlai-btn{display:none!important}
       if(near&&!open&&mood==='idle'&&!held&&!walk&&!petting&&!flying&&now-lastWave>9000){waveUntil=now+1600;lastWave=now;twinkle();if(Math.random()<0.35)say(pickOne(t().hi),1800);}
       if(!held&&!open&&mood==='idle'&&!walk&&!flying&&!petting&&!dizzy&&now>nextIdle){const c=Math.random(),ml=maxLeft();
         if(c<0.22)hop(70);
-        else if(c<0.62){const to=clamp(home+rnd(-110,-30),ml,0);walk={dir:to<X?-1:1,to,back:home};}
+        else if(c<0.62&&!matchMedia('(pointer:coarse)').matches){const to=clamp(home+rnd(-110,-30),ml,0);walk={dir:to<X?-1:1,to,back:home};}
         else if(c<0.75){waveUntil=now+1300;}
         else if(c<0.88){look={x:cx+rnd(-300,300),y:cy+rnd(-200,40),until:now+1400};}
         else drift();
@@ -341,7 +344,10 @@ html.hn-on .hlai-btn{display:none!important}
         if(mood==='sleep'){mood='idle';}if(first&&(open||Math.random()<0.6))say(pickOne(t().pet),1400,true);ach('pet');kick();}}
     addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY};if(held||press)return;
       if(e.pointerType==='mouse'&&!e.buttons&&overHead(e))rub(e);wake();},{passive:true});
-    addEventListener('pointerdown',e=>{if(el.contains(e.target))return;look={x:e.clientX,y:e.clientY,until:performance.now()+1200};wake();},{passive:true});
+    /* a touch wakes it only after the tap has gone through: content appearing mid-tap makes iOS drop the click */
+    addEventListener('pointerdown',e=>{if(el.contains(e.target))return;look={x:e.clientX,y:e.clientY,until:performance.now()+1200};
+      if(e.pointerType==='mouse')wake();else lastInput=performance.now();},{passive:true});
+    addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'&&!el.contains(e.target))setTimeout(wake,400);},{passive:true});
     addEventListener('keydown',wake,{passive:true});
     let lastScroll=scrollY,lastScrollT=performance.now();
     addEventListener('scroll',()=>{const now=performance.now(),v=Math.abs(scrollY-lastScroll)/Math.max(16,now-lastScrollT)*1000;lastScroll=scrollY;lastScrollT=now;lastInput=now;

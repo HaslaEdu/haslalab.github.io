@@ -1299,7 +1299,7 @@ html[data-theme="dark"] body.hl-site .hm-foot a{color:#cfbdf2}
   body.hl-site .hm-track{animation:none}
 }
 /* the daily goal reached in the practice frame (index.html homeGoalMoment) */
-body.hl-site .hl-goal-moment{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);
+body.hl-site .hl-goal-moment{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);
   padding:12px 18px;border-radius:14px;background:#fff;color:#263247;border:1px solid #1f7a4d;box-shadow:0 14px 34px -14px rgba(0,0,0,.5);font-family:var(--sans);animation:hlGoalIn .35s ease-out}
 body.hl-site .hl-goal-moment svg circle{fill:none;stroke:#1f7a4d;stroke-width:3}
 body.hl-site .hl-goal-moment b{font-size:16px}body.hl-site .hl-goal-moment small{flex-basis:100%;text-align:center;color:#657187;font-size:12.5px}
@@ -2116,3 +2116,6 @@ html[data-theme="dark"] body.hl-site .hm-acts .hm-start.hm-start2{background:tra
 .ck-rw li.off{opacity:.6}.ck-rw li.done{border-color:var(--success)}.ck-rw li.done .ck-pb i{background:var(--success)}
 .ck-ft{margin:12px 0 0;font-size:var(--t-xs);color:var(--muted);text-align:center;line-height:1.6}
 .ck-ft b{font-variant-numeric:tabular-nums;color:var(--text);font-size:var(--t-sm)}
+
+/* no double-tap zoom wait on controls: a quick second tap is a tap */
+a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
