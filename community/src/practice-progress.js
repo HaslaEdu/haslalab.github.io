@@ -3,7 +3,7 @@
    practice page keeps (levels per unit, XP, study days, solved and missed problems) so it follows the member
    across devices. Guests keep the same data in their browser only; nothing here is required to practise. */
 import { leagueFromAttempts } from './league.js';
-import { outcomeOf, selfMarked, shrunk, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
+import { listRating, outcomeOf, selfMarked, shrunk, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
 import { serverPrior } from './item-priors.js';
 export const PRACTICE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS practice_attempts (
@@ -150,7 +150,8 @@ export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [3, 7], L3: [5, 8], L
 export const DAILY_K_FIRST = 48, DAILY_K = 20, DAILY_FIRST_N = 10, DAILY_RATED_PER_DAY = 60;
 const levelKey = level => (LEVEL_STEPS[level] ? level : 'L1');
 export const dailyBounds = level => { const [lo, hi] = LEVEL_STEPS[levelKey(level)]; return [stepRating(Math.max(1, lo - 1)), stepRating(Math.min(10, hi + 1))]; };
-export const dailyStart = level => { const [lo, hi] = LEVEL_STEPS[levelKey(level)]; return stepRating((lo + hi) / 2); };
+/* a new learner starts just below the level's easiest step (practice-tools.js dailyStart, the same) */
+export const dailyStart = level => { const [lo] = LEVEL_STEPS[levelKey(level)]; return stepRating(lo - 0.5); };
 export const dailyK = n => (n < DAILY_FIRST_N ? DAILY_K_FIRST : DAILY_K);
 export const DAILY_RESULTS = ['right', 'solved', 'wrong', 'missed', 'giveup'];
 export function dailyUpdate(rating, n, step, result, hints = 0, level = 'L1') {
@@ -396,12 +397,31 @@ export function mergeState(a, b) {
   };
 }
 
+/* ── the rating ranking by goal: each study level (L1 school … L5 university) ranks its own learners by that level's
+   daily rating, shown on the problem-list scale. A member is listed under one goal only, the one practised most recently
+   (the level row updated last), so the goals never overlap; a few rated answers first (RANK_MIN_N). ── */
+export const RANK_MIN_N = 5;
+const RANK_SQL = `SELECT d.user_id,u.nickname,u.avatar AS av,d.rating,d.n FROM practice_daily d JOIN users u ON u.id=d.user_id
+  WHERE d.level=? AND d.n>=? AND COALESCE(u.deleted,0)=0
+    AND NOT EXISTS (SELECT 1 FROM practice_daily o WHERE o.user_id=d.user_id AND instr(o.level,'.')=0 AND o.level<>d.level AND o.n>0
+      AND (o.updated_at>d.updated_at OR (o.updated_at=d.updated_at AND o.level>d.level)))
+  ORDER BY d.rating DESC,d.n DESC,d.user_id LIMIT 300`;
+export async function goalRanking(env, level, meId = null) {
+  const rows = (await env.DB.prepare(RANK_SQL).bind(level, RANK_MIN_N).all()).results || [];
+  const users = rows.slice(0, 100).map((r, i) => ({ rank: i + 1, nickname: r.nickname, av: r.av || '', rating: Math.round(listRating(r.rating)), n: r.n, me: meId != null && r.user_id === meId }));
+  const at = meId == null ? -1 : rows.findIndex(r => r.user_id === meId);
+  return { level, min_n: RANK_MIN_N, users, mine: at >= 0 ? { rank: at + 1, rating: Math.round(listRating(rows[at].rating)), n: rows[at].n } : null };
+}
+
 export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
   async function skills(env, userId) {
     return (await env.DB.prepare('SELECT unit,rating,n,right_n,last_at FROM practice_skills WHERE user_id=?').bind(userId).all()).results;
   }
   return async function practiceRoute(p, m, body, me, env) {
     if (!p.startsWith('/api/practice/')) return undefined;
+    /* the rating ranking of one goal (study level): public, one list per level */
+    const rk = /^\/api\/practice\/ranking\/(L[1-5])$/.exec(p);
+    if (rk && m === 'GET') { await ensurePracticeSchema(env); return goalRanking(env, rk[1], me?.id ?? null); }
     needUser(me);
     await ensurePracticeSchema(env);
     if (p === '/api/practice/state' && m === 'GET') {

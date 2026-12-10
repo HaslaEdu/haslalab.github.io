@@ -579,7 +579,7 @@ export async function problemBankRoute(req,env,url,{user,ocr}={}) {
     env={...env,[REQUEST_CACHE]:new Map()};
     const suffix=url.pathname.slice(PREFIX.length),opts=options(url.searchParams);
     if(req.method==='POST'&&suffix==='/identify'){
-      if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||'')){if(!user)fail(401,'login_required');if(user.role!=='admin')fail(403,'admin_required');}
+      if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||'')){if(!user)fail(401,'login_required');}
       const input=await identifyInput(req,ocr,opts),{body}=input;
       const params=new URLSearchParams();for(const k of ['lang','subject','source','collection','stars','kind','competition','year','type','limit'])if(body[k]!=null)params.set(k,String(body[k]));
       const preferred=options(params),other=preferred.lang==='ko'?'en':'ko';
@@ -596,7 +596,8 @@ export async function problemBankRoute(req,env,url,{user,ocr}={}) {
     if(req.method==='POST'&&write){validId(write[1],QID);return json(await (write[2]==='feedback'?writeFeedback(req,env,write[1],user,opts):reviewDifficulty(req,env,write[1],user,opts)));}
     if(req.method!=='GET')fail(405,'method_not_allowed');
     if(suffix==='/status'){
-      const enabled=user?.role==='admin'&&typeof ocr==='function';
+      /* photo search: every signed-in member (the OCR route keeps a daily allowance; administrators have none) */
+      const enabled=!!user&&typeof ocr==='function';
       const capabilities={user:user?{id:user.id,role:user.role,nickname:user.nickname??''}:null,access:'public',review_status:'pending',ocr_available:enabled,identification:enabled?'text_or_scan':'supplied_text_only',...PRIVATE};
       if(url.searchParams.has('capabilities')){if(url.searchParams.get('capabilities')!=='1')fail(400,'invalid_capabilities');return json(capabilities);}
       let counts,registered;

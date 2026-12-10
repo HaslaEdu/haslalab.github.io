@@ -104,8 +104,8 @@ test('the recent answers (the weekly set reads them): newest first, own only, no
 /* ── the daily problems' difficulty: one rating per study level, worked out here from the recorded answers ── */
 test('daily difficulty math: medium start, up when right, down when wrong or given up, hints shrink a rise, bigger steps at first',()=>{
   assert.deepEqual(LEVEL_STEPS,{L1:[2,7],L2:[3,7],L3:[5,8],L4:[7,10],L5:[8,9]});
-  assert.equal(dailyStart('L1'),1450);assert.equal(dailyStart('L3'),1650);assert.equal(dailyStart('nope'),1450);
-  const r=dailyStart('L1'),step=4.5;
+  assert.equal(dailyStart('L1'),1150);assert.equal(dailyStart('L3'),1450);assert.equal(dailyStart('L4'),1650);assert.equal(dailyStart('nope'),1150);
+  const r=1450,step=4.5;
   const up=dailyUpdate(r,0,step,'right',0,'L1'),down=dailyUpdate(r,0,step,'wrong',0,'L1');
   assert.equal(up,r+24);assert.equal(down,r-24,'an even problem moves K/2 either way');
   assert.equal(dailyUpdate(r,0,step,'solved',0,'L1'),up,'a passed written answer counts as right');
@@ -123,19 +123,19 @@ test('daily difficulty math: medium start, up when right, down when wrong or giv
 
 test('daily difficulty on the server: worked out from recorded answers, once per problem a day, never taken from the page',async()=>{
   const {env,route,tick,db}=setup();
-  const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:4.5,result,ctx:'daily',level:'L1',...over});
+  const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:1.5,result,ctx:'daily',level:'L1',...over});
   await fails(route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','right',{hints:9})]},me,env),'bad_attempt');
   await fails(route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','right',{ctx:'evil'})]},me,env),'bad_attempt');
   await fails(route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','right',{level:'L9'})]},me,env),'bad_attempt');
-  /* a new learner: the first answer starts from medium */
+  /* a new learner: the first answer starts from the level's start, an even problem */
   let r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','right')]},me,env);
-  assert.deepEqual(r.daily.L1,{rating:1474,n:1,dir:1,updated_at:1_000_000});
+  assert.deepEqual(r.daily.L1,{rating:1174,n:1,dir:1,updated_at:1_000_000});
   /* the same problem again today, a hint, a skip: nothing moves */
   r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','right'),a('ap1-u1-002','hint'),a('ap1-u1-003','skip')]},me,env);
-  assert.equal(r.daily.L1.rating,1474);assert.equal(r.daily.L1.n,1);
+  assert.equal(r.daily.L1.rating,1174);assert.equal(r.daily.L1.n,1);
   /* "I can't solve this" lowers it; the page's own numbers are never read */
   r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-002','giveup',{rating:9999})]},me,env);
-  assert.ok(r.daily.L1.rating<1474);assert.equal(r.daily.L1.dir,-1);
+  assert.ok(r.daily.L1.rating<1174);assert.equal(r.daily.L1.dir,-1);
   await route('/api/practice/state','POST',{state:{dailyR:{L1:{r:2000,n:99}}}},me,env);
   const st=await route('/api/practice/state','GET',{},me,env);
   assert.equal(st.daily.L1.rating,r.daily.L1.rating);assert.equal(st.state.dailyR,undefined,'the state does not carry a rating');
@@ -170,19 +170,19 @@ test('an older practice_attempts table gets the new columns',async()=>{
 /* ── the rating model (docs/daily-practice/rating-model.md): events, self-marks (not rated), problem calibration and its guards ── */
 test('every daily rating move is logged: server time, ratings before and after, problem rating, prediction, S, K, source, hints',async()=>{
   const {env,route,db}=setup();
-  const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:4.5,result,ctx:'daily',level:'L1',at:999_000,...over});
+  const a=(item_id,result,over={})=>({item_id,mode:'track',unit:'mechanics/energy',step:1.5,result,ctx:'daily',level:'L1',at:999_000,...over});
   let r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-001','hint'),a('ap1-u1-001','right',{hints:0})]},me,env);
   const e=db.prepare('SELECT * FROM practice_rating_events').get();
   assert.equal(e.created_at,1_000_000,'the server\'s clock, not the page\'s');
-  assert.deepEqual([e.item_id,e.level,e.unit,e.source,e.hints,e.verified,e.s,e.p,e.r_item,e.r_eff,e.r_level_before,e.k,e.kscale],['ap1-u1-001','L1','mechanics/energy','mc',1,0,1,0.5,1450,1450,1450,48,1]);
-  assert.equal(e.r_level_after,1450+16,'the hint recorded before the answer shrinks the rise');assert.equal(e.delta,16);
+  assert.deepEqual([e.item_id,e.level,e.unit,e.source,e.hints,e.verified,e.s,e.p,e.r_item,e.r_eff,e.r_level_before,e.k,e.kscale],['ap1-u1-001','L1','mechanics/energy','mc',1,0,1,0.5,1150,1150,1150,48,1]);
+  assert.equal(e.r_level_after,1150+16,'the hint recorded before the answer shrinks the rise');assert.equal(e.delta,16);
   assert.deepEqual(r.events.map(x=>[x.item_id,x.delta,x.source]),[['ap1-u1-001',16,'mc']]);
   assert.equal(db.prepare("SELECT level FROM practice_attempts WHERE result='right'").get().level,'L1','the attempt keeps its level');
   /* "I solved it" or "I missed it" without a marking: recorded, no rating event, no level, unit or problem move, no XP */
   const unitBefore=db.prepare("SELECT rating,n FROM practice_skills WHERE user_id=7 AND unit='mechanics/energy'").get();
   r=await route('/api/practice/attempts','POST',{attempts:[a('ap1-u1-002','solved',{mode:'contest',unit:'mechanics/energy'}),a('ap1-u1-003','missed',{mode:'contest',unit:'mechanics/energy'})]},me,env);
   assert.equal(r.events,undefined,'a self-mark is no rating event');assert.equal(r.recorded,2);assert.equal(r.league_xp,0,'and earns no league XP in the daily problems');
-  assert.equal(r.daily.L1.rating,1466);assert.equal(r.daily.L1.n,1,'the level does not move');
+  assert.equal(r.daily.L1.rating,1166);assert.equal(r.daily.L1.n,1,'the level does not move');
   assert.deepEqual(db.prepare("SELECT rating,n FROM practice_skills WHERE user_id=7 AND unit='mechanics/energy'").get(),unitBefore,'nor the unit');
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM practice_item_stats WHERE item_id IN ('ap1-u1-002','ap1-u1-003')").get().n,0,'nor the problem');
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM practice_attempts WHERE result IN ('solved','missed')").get().n,2,'the attempts are kept');
@@ -266,4 +266,22 @@ test('labelled priors are the server\'s: the page\'s step is ignored for a label
     assert.equal(rep.largest[0].id,'lab-1');assert.ok(rep.sources.some(x=>x.src==='step'&&x.items===1));
     assert.equal((await itemPriorReport(env,{minN:100})).items,0);
   }finally{usePriors(NO_PRIORS);}
+});
+
+test('the rating ranking is kept per goal: each member listed once, under the goal practised last, after a few answers',async()=>{
+  const {env,route,db}=setup();
+  db.exec("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,nickname TEXT,avatar TEXT,deleted INTEGER DEFAULT 0)");
+  assert.deepEqual((await route('/api/practice/ranking/L1','GET',{},null,env)).users,[],'public: no account needed, and it makes the tables');
+  db.exec("INSERT INTO users(id,nickname) VALUES(1,'a'),(2,'b'),(3,'c'),(4,'d')");
+  const put=(u,lv,r,n,at)=>db.prepare('INSERT INTO practice_daily(user_id,level,rating,n,dir,updated_at) VALUES(?,?,?,?,0,?)').run(u,lv,r,n,at);
+  put(1,'L4',1900,12,100);put(1,'L4.mechanics',1900,12,100);
+  put(2,'L4',1700,8,50);put(2,'L1',1500,20,200);   /* moved to L1 later: listed under L1 only */
+  put(3,'L4',1800,2,300);                          /* too few answers yet */
+  put(4,'L5',1850,6,10);
+  const l4=await route('/api/practice/ranking/L4','GET',{},me,env);
+  assert.deepEqual(l4.users.map(u=>u.nickname),['a']);assert.equal(l4.users[0].rank,1);assert.equal(l4.users[0].rating,2950,'on the problem-list scale');
+  assert.deepEqual((await route('/api/practice/ranking/L1','GET',{},{id:2},env)).users.map(u=>[u.nickname,u.me]),[['b',true]]);
+  assert.equal((await route('/api/practice/ranking/L1','GET',{},{id:2},env)).mine.rank,1);
+  assert.deepEqual((await route('/api/practice/ranking/L5','GET',{},null,env)).users.map(u=>u.nickname),['d']);
+  await fails(route('/api/practice/ranking/L9','GET',{},null,env),'login_required');
 });

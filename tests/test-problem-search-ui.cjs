@@ -52,12 +52,16 @@ test('guest search is public, bounded and renders untrusted result text without 
   assert.equal(h.document.getElementById('next').disabled,false);
 });
 
-test('photo controls require verified admin plus OCR capability, not a local token or advertised OCR alone',async t=>{
+test('photo controls need a verified signed-in member plus OCR capability, not a local token or advertised OCR alone',async t=>{
   const pending=deferred();
   const h=await harness(t,{token:'fixture-session-token',route:url=>url.pathname.endsWith('/status')?pending.promise:undefined});
-  assert.equal(h.document.getElementById('photoControls').disabled,true);
+  assert.equal(h.document.getElementById('photoControls').disabled,true,'not before the server answers');
   pending.resolve(response({questions:1,user:{role:'user'},ocr_available:true}));await flush();
-  assert.equal(h.document.getElementById('photoControls').disabled,true);
+  assert.equal(h.document.getElementById('photoControls').disabled,false,'a member may search by photo');
+  const guest=await harness(t,{statusData:{questions:1,user:null,ocr_available:true}});
+  assert.equal(guest.document.getElementById('photoControls').disabled,true,'a guest may not');
+  const off=await harness(t,{token:'fixture-session-token',statusData:{questions:1,user:{role:'user'},ocr_available:false}});
+  assert.equal(off.document.getElementById('photoControls').disabled,true,'nor anyone while the server has no OCR');
   const admin=await harness(t,{token:'fixture-admin-token',statusData:{questions:1,user:{role:'admin'},ocr_available:true}});
   assert.equal(admin.document.getElementById('photoControls').disabled,false);
   assert.equal(admin.document.getElementById('photoAccess').hidden,true);

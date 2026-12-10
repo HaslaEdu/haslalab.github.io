@@ -385,7 +385,7 @@ const monthlyCaptureRouter = createMonthlyCaptureRouter({HttpError,needUser,limi
 
 const monthlyExperimentRouter = createMonthlyExperimentRouter({HttpError,needUser,limit,
   ensureContent:ensureWeeklyContent,visibleSql:visibleMonthlySql,scope:env=>env[DB_SCOPE]||env.DB});
-const problemBankOcrRouter=createProblemBankOcrRouter({HttpError,currentUser,needUser});
+const problemBankOcrRouter=createProblemBankOcrRouter({HttpError,currentUser,needUser,limit});
 const aiAssistantRouter=createAiAssistantRouter({HttpError,currentUser,needUser,limit,clientIp,trainAllowed:(env,id)=>aiTrainAllowed(env.DB,id,env[DB_SCOPE]||env.DB)});
 const aiAgentRouter=createAiAgentRouter({HttpError,currentUser,needUser,limit});
 const aiEvalRouter=createAiEvalRouter({HttpError,currentUser});

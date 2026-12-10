@@ -159,7 +159,8 @@ test('administrator rubric review requires the current canonical statement hash 
 test('unrelated paths return null and private auth precedes reading a body or database',async t=>{
   const f=fixture(t);
   assert.equal(await problemBankRoute(new Request('https://x/api/other'),{},new URL('https://x/api/other')),null);
-  for(const [user,status] of [[null,401],[member,403]]){
+  /* a guest is refused before the body; a member may search by photo, and a body that is neither JSON nor a photo form is refused unread */
+  for(const [user,status] of [[null,401],[member,415]]){
     const req=new Proxy(new Request(base+'/identify',{method:'POST',body:'unread'}),{get(target,key){if(['body','text','json','formData','arrayBuffer'].includes(key))throw Error('body accessed before auth');const v=Reflect.get(target,key,target);return typeof v==='function'?v.bind(target):v;}});
     const res=await problemBankRoute(req,f.env,new URL(req.url),{user,ocr:()=>assert.fail('unauthorized OCR')});
     assert.equal(res.status,status);assert.equal(res.headers.get('cache-control'),'private, no-store');

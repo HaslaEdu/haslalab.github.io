@@ -11360,7 +11360,7 @@ function viewAchievements(){
   const ko=lang==="ko",S=window.HL_HOME_SHOW;
   return `<div class="shell"><div class="phead"><h1>${ko?"업적":LX("Achievements")}</h1>
     <div class="sub">${ko?"이 기기와 계정의 기록으로 셉니다. 업적 하나마다 0.1토큰을 드려요(계정당 한 번). 조건을 숨긴 업적도 있어요.":LX("Counted from this device and your account. Each achievement earns 0.1 token, once per account. Some keep their requirement hidden.")}</div></div>
-    <p class="hm-more"><a href="#/problems?tab=rank">${ko?"문제 레이팅 순위":LX("Problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
+    <p class="hm-more"><a href="#/rating">${ko?"목표별 레이팅 순위":LX("Rating ranking by goal")} →</a> · <a href="#/problems?tab=rank">${ko?"기출 레이팅 순위":LX("Olympiad problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
     <section class="hm-ach"><div class="hm-ach-box all">${S?S.achievementsHtml(lang):""}</div></section></div>`;
 }
 /* ── the weekly league's all-time ranking (#/ranking): rebirths, then league, then total league XP (league.js) ── */
@@ -11384,6 +11384,38 @@ async function mountLeagueRanking(generation){
     <p class="lg-rule">${esc(V.rulesLine(lang))}</p>${V.rankingHtml(data,lang,{avatarSrc:k=>cmBase()+"/api/avatar/"+k})}
     ${last>1?`<nav class="lg-pager" aria-label="${ko?"쪽":"Pages"}">${page>1?`<a class="cmbtn" href="#/ranking?page=${page-1}">← ${ko?"이전":"Previous"}</a>`:""}<span>${page} / ${last}</span>${page<last?`<a class="cmbtn" href="#/ranking?page=${page+1}">${ko?"다음":"Next"} →</a>`:""}</nav>`:""}
     <p class="lg-acts" style="margin-top:14px"><a class="lg-btn" href="#/learn/practice?mode=league">${ko?"내 리그 보기":"My league"}</a></p>`;
+}
+/* ── the rating ranking by goal (#/rating?lv=L4): each study level ranks its own learners by that level's daily rating
+   (practice-progress.js goalRanking). A member is listed under the goal practised last, so the goals never overlap. ── */
+const GOAL_RANK=[["L1","고등학교","High school"],["L2","AP","AP"],["L3","경시대회","Competitions"],["L4","올림피아드","Olympiad"],["L5","대학 물리","University physics"]];
+function goalRankLevel(){
+  const q=new URLSearchParams(location.hash.split("?")[1]||""),v=q.get("lv");
+  if(/^L[1-5]$/.test(v||""))return v;
+  try{const s=localStorage.getItem("hlStudyLevel");if(/^L[1-5]$/.test(s||""))return s;}catch(e){}
+  return "L1";
+}
+function viewGoalRanking(){
+  const ko=lang==="ko",lv=goalRankLevel();
+  return `<div class="shell gr-page"><style>.gr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.gr-tabs a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:inherit;text-decoration:none;font-size:14px}.gr-tabs a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}:root[data-theme=dark] .gr-tabs a.on{color:#15121c}
+.gr-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.gr-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}.gr-list li:last-child{border-bottom:0}.gr-list li.me{background:var(--accent-soft)}
+.gr-rk{font-weight:800;text-align:center}.gr-who{display:flex;align-items:center;gap:8px;min-width:0}.gr-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr-n{font-size:13px;color:var(--muted)}.gr-rt{font:800 15px/1 ui-monospace,monospace}.gr-mine{margin:8px 0}</style>
+    <div class="phead"><h1>${ko?"목표별 레이팅 순위":"Rating ranking by goal"}</h1>
+    <p class="learn-tool-copy">${ko?"학습 목표마다 따로 매기는 순위입니다. 오늘의 문제에서 그 목표로 레이팅을 받은 답이 5개 이상이면 올라갑니다. 한 사람은 가장 최근에 푼 목표의 순위에만 나옵니다.":"Each study goal has its own ranking. You appear once you have five rated answers in today's problems at that goal, and only under the goal you practised most recently."}</p></div>
+    <nav class="gr-tabs" aria-label="${ko?"목표":"Goal"}">${GOAL_RANK.map(([k,a,b])=>`<a href="#/rating?lv=${k}" class="${k===lv?"on":""}"${k===lv?' aria-current="page"':""}>${ko?a:LX(b)}</a>`).join("")}</nav>
+    <div id="grBox"><p role="status">${ko?"불러오는 중…":"Loading…"}</p></div>
+    <p class="hm-more"><a href="#/problems?tab=rank">${ko?"올림피아드 기출 레이팅 순위":LX("Olympiad problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p></div>`;
+}
+async function mountGoalRanking(generation){
+  const box=document.getElementById("grBox");if(!box)return;
+  const ko=lang==="ko",lv=goalRankLevel();
+  let data;
+  try{if(cmTok())await cmLoadMe();data=await cmApi("GET","/practice/ranking/"+lv);}
+  catch(e){if(generation===siteRenderSeq)box.innerHTML=`<p class="cmerr" role="alert">${esc(cmErr(e))}</p>`;return;}
+  if(generation!==siteRenderSeq)return;
+  const rows=data.users||[];
+  box.innerHTML=`${data.mine?`<p class="gr-mine">${ko?`내 순위: <b>${data.mine.rank}위</b> · 레이팅 ${data.mine.rating}`:`Your place: <b>${data.mine.rank}</b> · rating ${data.mine.rating}`}</p>`:""}
+    ${rows.length?`<ol class="gr-list">${rows.map(u=>`<li class="${u.me?"me":""}"><span class="gr-rk">${u.rank}</span><span class="gr-who">${typeof cmAv==="function"?cmAv(u.nickname,"gr-av",u.av):""}<b>${esc(u.nickname||"")}</b></span><span class="gr-n">${ko?`${u.n}문제`:`${u.n} rated`}</span><b class="gr-rt">${u.rating}</b></li>`).join("")}</ol>`
+      :`<p class="cmnote">${ko?"아직 이 목표의 순위에 오른 사람이 없습니다.":"No one is ranked at this goal yet."}</p>`}`;
 }
 function cmAccountSecurity(root,{lazy=false}={}){
   if(!root)return;
@@ -11426,6 +11458,7 @@ function setDocTitle(first, second){
   else if(first==="community")   parts.push(d.navComm);
   else if(first==="problems")    parts.push(lang==="ko"?"올림피아드 기출":"Olympiad problems");
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
+  else if(first==="rating")      parts.push(lang==="ko"?"목표별 레이팅 순위":"Rating ranking by goal");
   else if(first==="achievements")parts.push(lang==="ko"?"업적":"Achievements");
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);
@@ -11722,6 +11755,7 @@ function render(){
   else if(first==="community"){   html=viewCommunity(); active="community"; }
   else if(first==="problems"){    html=window.HL_PROBLEMSET?HL_PROBLEMSET.view(problemsetCtx(generation)):`<div class="shell"><p role="alert">${lang==="ko"?"페이지를 불러오지 못했습니다. 새로 고쳐 주세요.":LX("The page could not load. Please reload.")}</p></div>`; active="learn"; }
   else if(first==="ranking"){     html=viewLeagueRanking(); active="learn"; }
+  else if(first==="rating"){      html=viewGoalRanking(); active="learn"; }
   else if(first==="achievements"){html=viewAchievements(); active="me"; setTimeout(hlAchSync,0); }
   else if(first==="hpho"&&second==="phone"&&window.HL_HPHO_PHONE){ html=HL_HPHO_PHONE.view(); active="hpho"; }
   else if(first==="hpho"&&second==="exam"&&window.HL_HPHO_EXAM){ html=HL_HPHO_EXAM.view(); active="weekly"; }
@@ -11768,6 +11802,7 @@ function render(){
   if(active==="community") cmMount();
   if(active==="workshop") mountWorkshop(second,generation);
   if(first==="ranking") mountLeagueRanking(generation);
+  if(first==="rating") mountGoalRanking(generation);
   if(active==="learn"&&first==="learn") mountLearnerPrompt();
   if(active==="comps" && studyMode) xmMount(first==="rupho"&&RUPHO_ARCHIVE?RUPHO_ARCHIVE.route(location.hash).key:first);
   if((active==="weekly"&&first!=="hpho")||first==="lab"||first==="me") arMount();

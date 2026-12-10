@@ -1,9 +1,10 @@
-// Administrator-only photo transcription for the problem archive. This route
-// does not create a monthly submission, store a photo or invoke a grader.
+// Photo transcription for problem search: any signed-in member, a few photos a day (OCR_DAILY), administrators without
+// that cap. This route does not create a monthly submission, store a photo or invoke a grader.
 import { boundedForm } from './monthly-photos.js';
 import { visionJSON } from './vision-provider.js';
 
 export const PROBLEM_BANK_OCR_PATH='/api/problem-bank/ocr';
+export const OCR_DAILY=10;
 const MAX_IMAGE=8*1024*1024,MAX_TEXT=12000;
 function imageType(bytes){
   if(bytes.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n))return 'image/png';
@@ -23,12 +24,12 @@ export async function geminiProblemText(env,bytes,mime,{timeoutMs=60000}={}){
     input:'Transcribe this problem.',images:[{mime_type:mime,data:b64(bytes)}]});
   return {markdown:typeof r?.raw?.text==='string'?r.raw.text:'',model};
 }
-export function createProblemBankOcrRouter({HttpError,currentUser,needUser,parse=geminiProblemText}){
+export function createProblemBankOcrRouter({HttpError,currentUser,needUser,limit=null,parse=geminiProblemText}){
   return async function problemBankOcr(req,env){
     if(req.method!=='POST')throw new HttpError(405,'method_not_allowed');
     // Recheck the real community session before reading even an invalid body.
     const user=needUser(await currentUser(req,env));
-    if(user.role!=='admin')throw new HttpError(403,'admin_required');
+    if(user.role!=='admin'&&typeof limit!=='function')throw new HttpError(403,'admin_required');
     const url=new URL(req.url);
     for(const [key,value]of url.searchParams)if(key!=='mode'||value!=='math'||url.searchParams.getAll(key).length!==1)throw new HttpError(400,'invalid_scan');
     const form=await boundedForm(req,HttpError);
@@ -40,6 +41,8 @@ export function createProblemBankOcrRouter({HttpError,currentUser,needUser,parse
     const bytes=new Uint8Array(await image.arrayBuffer());
     if(bytes.byteLength!==image.size||imageType(bytes)!==image.type)throw new HttpError(400,'invalid_scan');
     if(typeof env.GEMINI_API_KEY!=='string'||!env.GEMINI_API_KEY.trim())throw new HttpError(503,'ocr_unavailable');
+    // a valid photo only: the member's daily allowance is spent just before the one paid request
+    if(user.role!=='admin')await limit(env,'bank-ocr:'+user.id,OCR_DAILY,86400);
     let result;
     try{
       // One explicit photo action makes at most one paid request.

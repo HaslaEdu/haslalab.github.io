@@ -99,9 +99,11 @@ function liveFixture(user=ADMIN,{configured=true}={}){
 }
 
 test('actual community dispatch authenticates the dedicated path before generic body parsing',async()=>{
-  for(const [user,status]of [[null,401],[USER,403]]){
+  /* a guest is turned away before the body is read; a member (photo search is open to members) reaches the image-only
+     form check, which refuses this body without spending the daily allowance or calling a provider */
+  for(const [user,status,unread]of [[null,401,true],[USER,400,false]]){
     const f=liveFixture(user),req=new Request(URL_BASE,{method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{"provider":"deepseek","problem_id":8}'}),response=await community.fetch(req,f.env,{});
-    assert.equal(response.status,status);assert.equal(req.bodyUsed,false);assert.equal(f.sql.length,1);assert.doesNotMatch(await response.text(),/provider_required|problem_id|monthly/);
+    assert.equal(response.status,status);if(unread)assert.equal(req.bodyUsed,false);assert.equal(f.sql.length,1);assert.doesNotMatch(await response.text(),/provider_required|problem_id|monthly/);
   }
 });
 
@@ -123,4 +125,17 @@ test('real bank adapter, actual community dispatch and the Gemini transcriber sh
     assert.equal(response.status,200,JSON.stringify(out));assert.equal(providerCalls,1);assert.deepEqual(upstream,['/api/me',PROBLEM_BANK_OCR_PATH]);assert.equal(out.recognized_text,TEXT);assert.equal(out.ocr_used,true);assert.equal(out.automatic_match_confirmed,false);assert.deepEqual(out.searched_languages,['ko','en']);assert.deepEqual(out.items,[]);
     assert.equal(f.sql.length,1);assert.ok(f.sql.every(query=>/FROM sessions s JOIN users u/.test(query)));assert.ok(bankQueries.every(query=>!/^\s*(?:INSERT|UPDATE|DELETE|CREATE|DROP)/.test(query)));assert.ok(deadlines.includes(80000));assert.match(response.headers.get('Cache-Control'),/private.*no-store/);assert.doesNotMatch(JSON.stringify(out),/provider_required|problem_id|photo_id|synthetic-test-provider-key/);
   }finally{globalThis.fetch=original;AbortSignal.timeout=timeout;}
+});
+
+test('members may read a photo within a daily allowance; administrators are not counted',async()=>{
+  const used=[];let left=1;
+  const limit=async(env,key,max,win)=>{used.push([key,max,win]);if(left--<=0)throw new HttpError(429,'rate_limited');};
+  const make=user=>{const calls={parse:0};return{calls,router:createProblemBankOcrRouter({HttpError,currentUser:async()=>user,needUser,limit,parse:async()=>{calls.parse++;return{markdown:TEXT};}})};};
+  const m=make(USER),env={GEMINI_API_KEY:KEY};
+  const out=await m.router(request(),env);assert.equal(out.text,TEXT);assert.equal(m.calls.parse,1);assert.deepEqual(used[0],['bank-ocr:'+USER.id,10,86400]);
+  await rejects(m.router(request(),env),429,'rate_limited');assert.equal(m.calls.parse,1,'no paid call past the allowance');
+  const a=make(ADMIN),n=used.length;await a.router(request(),env);assert.equal(a.calls.parse,1);assert.equal(used.length,n,'an administrator spends no allowance');
+  /* an invalid photo spends nothing */
+  const bad=new FormData();bad.set('image',new File([new Uint8Array([1,2,3])],'x.png',{type:'image/png'}));
+  await assert.rejects(make(USER).router(request(bad),env));assert.equal(used.length,n);
 });

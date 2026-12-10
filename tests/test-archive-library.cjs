@@ -417,12 +417,19 @@ test('text search keeps the selected chapter when its visible scope is selected'
   const form=h.mount.querySelector('[data-search]');form.elements.q.value='charge';form.dispatchEvent(new h.w.Event('submit',{bubbles:true,cancelable:true}));assert.match(h.navigations.at(-1),/chapter=2/);
 });
 
-test('OCR tab is visible but guest and ordinary accounts cannot submit provider calls',async t=>{
+test('OCR tab is visible but without a signed-in member and the server\'s OCR it cannot submit provider calls',async t=>{
   for(const token of ['', 'synthetic-user']){
     const h=await setup(t,{params:'source='+SID,token,route:u=>u.pathname.endsWith('/status')?response({user:{role:'user'},ocr_available:false}):null});
-    const before=h.calls.length;h.mount.querySelector('[data-search-mode=ocr]').click();assert.equal(h.mount.querySelector('[data-search-pane=ocr]').hidden,false);assert(h.mount.querySelector('[data-photo] fieldset').disabled);assert.match(h.mount.textContent,/관리자만/);
+    const before=h.calls.length;h.mount.querySelector('[data-search-mode=ocr]').click();assert.equal(h.mount.querySelector('[data-search-pane=ocr]').hidden,false);assert(h.mount.querySelector('[data-photo] fieldset').disabled);assert.match(h.mount.textContent,/로그인하면/);
     const file=h.mount.querySelector('[data-photo] input');Object.defineProperty(file,'files',{value:[new h.w.File(['x'],'question.png',{type:'image/png'})]});h.mount.querySelector('[data-photo]').dispatchEvent(new h.w.Event('submit',{bubbles:true,cancelable:true}));await flush();assert.equal(h.calls.length,before);assert.equal(h.calls.some(c=>c.url.pathname.endsWith('/identify')),false);
   }
+});
+
+test('a signed-in member may search by photo when the server offers OCR',async t=>{
+  const h=await setup(t,{params:'source='+SID,token:'synthetic-user',route:u=>u.pathname.endsWith('/status')?response({user:{role:'user'},ocr_available:true}):u.pathname.endsWith('/identify')?response({candidates:[item()],recognized_text:'Recognized test text'}):null});
+  h.mount.querySelector('[data-search-mode=ocr]').click();assert.equal(h.mount.querySelector('[data-photo] fieldset').disabled,false);assert.match(h.mount.textContent,/하루 10장/);
+  const input=h.mount.querySelector('[data-photo] input');Object.defineProperty(input,'files',{value:[new h.w.File(['x'],'question.png',{type:'image/png'})]});h.mount.querySelector('[data-photo]').dispatchEvent(new h.w.Event('submit',{bubbles:true,cancelable:true}));await flush();
+  assert(h.calls.some(c=>c.url.pathname.endsWith('/identify')));
 });
 
 test('admin OCR multipart uses the selected book and the allowed fields without chapter or summary',async t=>{

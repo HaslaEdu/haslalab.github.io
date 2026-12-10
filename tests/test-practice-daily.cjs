@@ -89,16 +89,18 @@ test('daily difficulty: the page\'s numbers are the server\'s',async()=>{
     for(const lv of ['L1','L3'])for(const r of [1100,1450,1700,1900])assert.equal(T.dailyUpdate(r,n,step,result,h,lv),S.dailyUpdate(r,n,step,result,h,lv),[r,n,step,result,h,lv].join());
 });
 
-test('daily difficulty: new learners start at medium; right goes up, "I can\'t solve this" goes down; shown gently',()=>{
-  assert.equal(T.dailyStart('L1'),1450);assert.equal(T.dailyStart('L4'),1850);
-  const label=T.dailyLabel(null,'L1','ko');assert.equal(label.word,'보통');assert.equal(label.text,'보통 1194','no arrow before any answer; the rating on the problem-list scale');assert.equal(label.rating,1194);
-  assert.equal(T.dailyLabel(null,'L3','en').word,'medium');
-  let d=T.dailyApply(null,'L1',4.5,'right',0,100);assert.equal(d.r,1474);assert.equal(d.n,1);assert.equal(d.dir,1);
+test('daily difficulty: new learners start just below the level\'s easiest step; right goes up, "I can\'t solve this" goes down; shown gently',()=>{
+  assert.equal(T.dailyStart('L1'),1150);assert.equal(T.dailyStart('L4'),1650);assert.equal(T.dailyStartOld('L4'),1850);
+  const label=T.dailyLabel(null,'L1','ko');assert.equal(label.word,'쉬움');assert.equal(label.text,'쉬움 838','no arrow before any answer; the rating on the problem-list scale');assert.equal(label.rating,838);
+  assert.equal(T.dailyLabel(null,'L3','en').word,'easy');
+  assert.ok(T.dailyLabel(null,'L4','ko').rating<2000&&T.dailyLabel(null,'L5','ko').rating<2300,'an olympiad or university beginner is not shown near the top');
+  let d=T.dailyApply({r:1450,n:0,dir:0,at:0},'L1',4.5,'right',0,100);assert.equal(d.r,1474);assert.equal(d.n,1);assert.equal(d.dir,1);
   assert.equal(T.dailyLabel(d,'L1','ko').text,'보통 1269 ↑');
   d=T.dailyApply(d,'L1',4.5,'giveup',0,200);assert.ok(d.r<1474);assert.equal(d.dir,-1);assert.match(T.dailyLabel(d,'L1','ko').text,/↓$/);
   assert.equal(T.dailyApply(d,'L1',4.5,'skip',0,300),d,'a skip changes nothing');
   assert.equal(T.dailyLabel({r:1100},'L1','ko').word,'쉬움');assert.equal(T.dailyLabel({r:1800},'L1','ko').word,'어려움');
   assert.match(T.dailyLabel(d,'L1','ko').text,/^보통 \d{3,4} ↓$/,'word, list-scale rating, arrow');
+  d=T.dailyApply(null,'L1',1.5,'right',0,100);assert.equal(d.r,1174,'a new learner\'s first answer starts from dailyStart');
   /* the next problem is picked near the rating */
   const pool=[2,3,4,5,6,7].map(s=>({id:'p'+s,u:'mechanics/energy',s}));
   assert.equal(T.dailyPick(pool,1450,{rand:()=>0.5}).s,4,'1450 is between steps 4 and 5');

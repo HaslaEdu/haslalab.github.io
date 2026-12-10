@@ -214,8 +214,11 @@
   const shownRating=r=>Math.round(listRating(r));
   const lvKey=level=>LEVEL_STEPS[level]?level:'L1';
   const dailyBounds=level=>{const [lo,hi]=LEVEL_STEPS[lvKey(level)];return [stepR(Math.max(1,lo-1)),stepR(Math.min(10,hi+1))];};
-  /* a new learner starts in the middle of the level's steps: "medium" */
-  const dailyStart=level=>{const [lo,hi]=LEVEL_STEPS[lvKey(level)];return stepR((lo+hi)/2);};
+  /* a new learner starts just below the level's easiest step (the placement test and the first answers, with their
+     large K, move it up quickly): starting in the middle showed an olympiad or university beginner as 2700 */
+  const dailyStart=level=>{const [lo]=LEVEL_STEPS[lvKey(level)];return stepR(lo-0.5);};
+  /* the start before: a device that made the level's row at that start and answered nothing yet moves to the new one */
+  const dailyStartOld=level=>{const [lo,hi]=LEVEL_STEPS[lvKey(level)];return stepR((lo+hi)/2);};
   const dailyK=n=>n<DAILY_FIRST_N?DAILY_K_FIRST:DAILY_K;
   const DAILY_RESULTS=['right','solved','wrong','missed','giveup'];
   function dailyUpdate(rating,n,step,result,hints,level){
@@ -744,7 +747,7 @@
 
   return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,pickRating,unitAlpha,effRating,SOURCES,outcomeOf,selfMarked,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
     PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,MIX_MAX,DEFAULT_MIX,mixTotal,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
-    LIST_KNOTS,listRating,listDelta,shownRating,LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
+    LIST_KNOTS,listRating,listDelta,shownRating,LEVEL_STEPS,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyStartOld,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,

@@ -145,7 +145,10 @@
   const H=window.HL_PRACTICE_TOOLS;
   /* review, later and recent stay on this device: the account's state (community/src/practice-progress.js) keeps
      only the fields it knows, so they travel in the exported file instead */
-  const fill=v=>{v.solved||={};v.level||={};v.xp||=0;v.days||=[];v.skills||={};v.queue||=[];v.wrong||={};v.bank||={done:{},stars:{}};v.bank.band||={};v.contest||={done:{}};v.review||={};v.later||={};v.recent||={};v.graded||={};v.gradedHist||={};v.streakCfg||={pauses:[]};v.intro||={};v.appeals||={};v.dailyR||={};return v;};
+  const fill=v=>{v.solved||={};v.level||={};v.xp||=0;v.days||=[];v.skills||={};v.queue||=[];v.wrong||={};v.bank||={done:{},stars:{}};v.bank.band||={};v.contest||={done:{}};v.review||={};v.later||={};v.recent||={};v.graded||={};v.gradedHist||={};v.streakCfg||={pauses:[]};v.intro||={};v.appeals||={};v.dailyR||={};
+    /* a level row made at the old start (the level's middle) with no answers yet moves to the new, lower start */
+    for(const [lv,d] of Object.entries(v.dailyR))if(H.LEVEL_STEPS[lv]&&d&&!(d.n|0)&&d.r===H.dailyStartOld(lv))d.r=H.dailyStart(lv);
+    return v;};
   let saved=fill(store.read());
   const save=()=>store.write(saved);
   /* the five levels (2026-12): a level saved under the old four moves once (practice-tools.js migrateLevel) */
