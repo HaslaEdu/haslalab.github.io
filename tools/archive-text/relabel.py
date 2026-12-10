@@ -131,6 +131,14 @@ def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228):
     return img
 
 
+def shift(x, dy, dx):
+    """x moved by (dy, dx) with zeros coming in (np.roll would wrap the far edge of the crop around)."""
+    out = np.zeros_like(x)
+    H, W = x.shape[:2]
+    out[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] = x[max(-dy, 0):H - max(dy, 0), max(-dx, 0):W - max(dx, 0)]
+    return out
+
+
 def _inpaint(img, boxes, dark, bg, clean):
     a = np.asarray(img).astype(np.float32)
     mask = np.zeros(a.shape[:2], bool)
@@ -160,8 +168,8 @@ def _inpaint(img, boxes, dark, bg, clean):
         k = known.astype(np.float32)
         s = np.zeros_like(a); n = np.zeros_like(k)
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
-            s += np.roll(np.roll(a * k[..., None], dy, 0), dx, 1)
-            n += np.roll(np.roll(k, dy, 0), dx, 1)
+            s += shift(a * k[..., None], dy, dx)
+            n += shift(k, dy, dx)
         new = (~known) & (n > 0)
         a[new] = s[new] / n[new][:, None]
         known = known | new
