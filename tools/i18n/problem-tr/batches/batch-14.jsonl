@@ -1,67 +1,3 @@
-{"k":"5b507915fabf85b5993b3ccc82cacdfb","id":"apce-u8-002","role":"q","from":"en","text":"A thin rod of length $L=0.50$ m carries total charge $Q=4.0$ nC spread uniformly. Find the field magnitude at a point on the rod's axis $d=0.25$ m beyond one end. Answer in N/C."}
-{"k":"0e719ce3af95358f54af852686502a93","id":"apce-u8-002","role":"hint","from":"en","text":"Cut the rod into pieces $dq=(Q/L)\\,dx$ and add their fields: they all point the same way on the axis."}
-{"k":"1f457a4254e1d4593bb6b02269639bb0","id":"apce-u8-002","role":"hint","from":"en","text":"$E=\\int_d^{d+L}\\frac{k(Q/L)\\,dx}{x^2}$."}
-{"k":"e7435aa4a31bcb5f53630e37723dab92","id":"apce-u8-002","role":"hint","from":"en","text":"The integral gives $E=\\frac{kQ}{d(d+L)}$."}
-{"k":"06d18e2083b292d6510bb8bf1234889b","id":"apce-u8-002","role":"solution","from":"en","text":"$E=\\frac{kQ}{L}\\int_d^{d+L}\\frac{dx}{x^2}=\\frac{kQ}{d(d+L)}=\\frac{(8.99\\times10^9)(4.0\\times10^{-9})}{(0.25)(0.75)}\\approx192$ N/C."}
-{"k":"f2965c29afc1b878a6d6c5fabc6ef247","id":"apce-u8-003","role":"q","from":"en","text":"A solid insulating sphere of radius $R=0.10$ m carries $Q=2.0\\ \\mu\\text{C}$ spread uniformly through its volume. What is the field magnitude at $r=0.050$ m from the center? Answer in N/C."}
-{"k":"95f55a8748d34cf7385f3c90fd0d38af","id":"apce-u8-003","role":"hint","from":"en","text":"Use Gauss's law with a sphere of radius $r<R$."}
-{"k":"de378c71411554ac4bdbca0c5a570568","id":"apce-u8-003","role":"hint","from":"en","text":"The enclosed charge is $Q(r/R)^3$."}
-{"k":"295437fe2339781d93067fe8161b632a","id":"apce-u8-003","role":"hint","from":"en","text":"So $E=kQr/R^3$."}
-{"k":"ed5082daf04425bf9f481b7a83bc8616","id":"apce-u8-003","role":"solution","from":"en","text":"Gauss: $E\\cdot4\\pi r^2=Q(r/R)^3/\\varepsilon_0$, so $E=kQr/R^3=(8.99\\times10^9)(2.0\\times10^{-6})(0.050)/(0.10)^3\\approx8.99\\times10^5$ N/C."}
-{"k":"23da066ae6610933e0996caf1306947f","id":"apce-u8-004","role":"q","from":"en","text":"A very long straight line carries charge $\\lambda=5.0$ nC/m. Find the field magnitude $0.20$ m from the line. Answer in N/C."}
-{"k":"9cb442f5a8e2ae250ab351802e88d14f","id":"apce-u8-004","role":"hint","from":"en","text":"Take a coaxial cylinder as the Gaussian surface."}
-{"k":"5533ed08f1a5b95b2b3ad3b0c893e9cd","id":"apce-u8-004","role":"hint","from":"en","text":"$E\\cdot2\\pi rL=\\lambda L/\\varepsilon_0$, so $E=2k\\lambda/r$."}
-{"k":"b8026104fdadb7cfa33288dad1570429","id":"apce-u8-004","role":"solution","from":"en","text":"$E=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}=\\frac{2k\\lambda}{r}=\\frac{2(8.99\\times10^9)(5.0\\times10^{-9})}{0.20}\\approx450$ N/C."}
-{"k":"4482cbbad870523ed8b772e97f2c2e45","id":"apce-u8-005","role":"q","from":"en","text":"A thin spherical shell of radius $R$ carries charge $Q$ spread uniformly. A point charge $q$ is placed at the shell's center. What is the field magnitude at distance $r<R$ from the center?"}
-{"k":"a1735b6b6b6a8169053355fd27c28289","id":"apce-u8-005","role":"choice","from":"en","text":"$\\dfrac{kq}{r^2}$"}
-{"k":"31d4989ebe9c80125c37d48537c653fc","id":"apce-u8-005","role":"choice","from":"en","text":"$\\dfrac{k(Q+q)}{r^2}$"}
-{"k":"04059783893b129d925417c55e95e559","id":"apce-u8-005","role":"choice","from":"en","text":"$0$"}
-{"k":"68a1e29023a7e4277f803984cdf08385","id":"apce-u8-005","role":"choice","from":"en","text":"$\\dfrac{kQ}{R^2}$"}
-{"k":"97c0041338d1a9532b066436b553ca28","id":"apce-u8-005","role":"hint","from":"en","text":"Draw a Gaussian sphere of radius $r<R$. Which charges are inside it?"}
-{"k":"1fd8c1307e73869b7da85cdabd6d5ee7","id":"apce-u8-005","role":"hint","from":"en","text":"The shell's charge lies outside the Gaussian surface."}
-{"k":"5519da6e4d69b91290cd69507a5ebe8e","id":"apce-u8-005","role":"solution","from":"en","text":"Only $q$ is inside a Gaussian sphere of radius $r<R$, and the shell by itself makes no field inside. So $E=kq/r^2$."}
-{"k":"1f47113bac2e1a1d616e47844348f3ff","id":"apce-u9-001","role":"q","from":"en","text":"Charges of $+2.0$ nC, $+2.0$ nC, $-2.0$ nC and $+2.0$ nC sit at the corners of a square of side $0.20$ m. What is the electric potential at the center (zero at infinity)? Answer in V."}
-{"k":"e0c57906abccbc838812be5bf7875210","id":"apce-u9-001","role":"hint","from":"en","text":"Potential is a scalar: add $kq/r$ for each charge, with signs."}
-{"k":"8ac4de3ec19588b9706e133d463a52e5","id":"apce-u9-001","role":"hint","from":"en","text":"Each corner is $a/\\sqrt2$ from the center."}
-{"k":"f91a9bf3d72827ec1e46344fc3b7e201","id":"apce-u9-001","role":"solution","from":"en","text":"Each corner is $r=0.20/\\sqrt2=0.1414$ m away. $V=k(2+2-2+2)\\times10^{-9}/r=(8.99\\times10^9)(4.0\\times10^{-9})/0.1414\\approx254$ V."}
-{"k":"6fe1685e31f5b1ebcbfb31431a6ac777","id":"apce-u9-002","role":"q","from":"en","text":"How much work must an external agent do to bring a $1.0\\ \\mu\\text{C}$ charge slowly from infinity to a point $0.30$ m from a fixed $6.0\\ \\mu\\text{C}$ charge? Answer in J."}
-{"k":"f0667fb36433928a8578a3ce90dc1aee","id":"apce-u9-002","role":"hint","from":"en","text":"The work equals the change in potential energy, $W=qV$."}
-{"k":"ce0db6d0a9548c9fa231a60ba37daa1b","id":"apce-u9-002","role":"hint","from":"en","text":"$V=kQ/r$ at the final point."}
-{"k":"56a9a5ec0437ecc34c9798855ad7ef37","id":"apce-u9-002","role":"solution","from":"en","text":"$W=qkQ/r=(1.0\\times10^{-6})(8.99\\times10^9)(6.0\\times10^{-6})/0.30\\approx0.180$ J."}
-{"k":"52a2bee872ac8de617251f6d2746311a","id":"apce-u9-003","role":"q","from":"en","text":"In a region the potential is $V(x)=3x^2-2x$ (volts, $x$ in metres). What is the $x$-component of the electric field at $x=2.0$ m? Answer in V/m (with its sign)."}
-{"k":"340dbcc3ef6a0641719941e23e7e78a6","id":"apce-u9-003","role":"hint","from":"en","text":"$E_x=-\\dfrac{dV}{dx}$."}
-{"k":"33321d41d148a7661de39b1355c341dc","id":"apce-u9-003","role":"hint","from":"en","text":"$\\dfrac{dV}{dx}=6x-2$."}
-{"k":"5df394c8f77d4e42c6dbe1703c742dd9","id":"apce-u9-003","role":"solution","from":"en","text":"$E_x=-(6x-2)=-(12-2)=-10$ V/m: the field points in the $-x$ direction."}
-{"k":"3adbe14025f55202eb49ce78cbb5a400","id":"apce-u9-004","role":"q","from":"en","text":"A proton starts from rest and is accelerated through a potential difference of 500 V. What is its final speed? Answer in m/s."}
-{"k":"6cae253849fd1587ac98d58023046430","id":"apce-u9-004","role":"hint","from":"en","text":"Energy: $qV=\\tfrac12 mv^2$."}
-{"k":"fda06f4131ba25ddbfe76a3d8fa0755f","id":"apce-u9-004","role":"hint","from":"en","text":"Use $m_p=1.673\\times10^{-27}$ kg and $e=1.602\\times10^{-19}$ C."}
-{"k":"39b275b4506efedac22e70af7f053897","id":"apce-u9-004","role":"solution","from":"en","text":"$v=\\sqrt{2eV/m_p}=\\sqrt{2(1.602\\times10^{-19})(500)/(1.673\\times10^{-27})}\\approx3.09\\times10^5$ m/s."}
-{"k":"32bba8246c0e30dbc850e59ac9a998dc","id":"apce-u9-005","role":"q","from":"en","text":"Three charges of $+1.0\\ \\mu\\text{C}$ each are placed at the corners of an equilateral triangle of side $0.10$ m. What is the electric potential energy of the arrangement? Answer in J."}
-{"k":"3b43e2c80987a2d55e09f04e88cd236f","id":"apce-u9-005","role":"hint","from":"en","text":"Add $kq_iq_j/r_{ij}$ over each pair once."}
-{"k":"d4cbd883f1b2a1ba3be4a9b943cc1a07","id":"apce-u9-005","role":"hint","from":"en","text":"There are three pairs, all at the same distance."}
-{"k":"27dc8eaad9becf04d99f08a098763df5","id":"apce-u9-005","role":"solution","from":"en","text":"$U=3kq^2/a=3(8.99\\times10^9)(1.0\\times10^{-6})^2/0.10\\approx0.270$ J."}
-{"k":"1fe215834ce4136c5e219cc224445b2c","id":"apcm-u1-001","role":"q","from":"en","text":"A particle moves along a line with position $x(t)=2t^3-9t^2+12t+1$ (SI units). At the second instant when the particle is momentarily at rest, what is its acceleration?"}
-{"k":"dc628eb55744e702e214e37ef5c26677","id":"apcm-u1-001","role":"choice","from":"en","text":"$-6\\ \\text{m/s}^2$"}
-{"k":"e3f4d557a66b37d4ed3bc11e1347bf9a","id":"apcm-u1-001","role":"choice","from":"en","text":"$+12\\ \\text{m/s}^2$"}
-{"k":"eeead65430fc8f88ff72330087ffb2a3","id":"apcm-u1-001","role":"choice","from":"en","text":"$+6\\ \\text{m/s}^2$"}
-{"k":"f2e6896767b122e5240d84e8630af9b6","id":"apcm-u1-001","role":"hint","from":"en","text":"Momentarily at rest means the velocity, the derivative of position, is zero."}
-{"k":"f961909cba9aa2a7dbf5080dd709fdc3","id":"apcm-u1-001","role":"hint","from":"en","text":"Solve $v(t)=0$ for both times, then differentiate again."}
-{"k":"cc7009f3e2e37ec08c6b9a48d0f70db3","id":"apcm-u1-001","role":"hint","from":"en","text":"$v=6t^2-18t+12=6(t-1)(t-2)$, so the second time is $t=2$ s; evaluate $a=dv/dt$ there."}
-{"k":"70364b326c33cc9e5dd6caaf33b66665","id":"apcm-u1-001","role":"solution","from":"en","text":"$v=dx/dt=6t^2-18t+12=6(t-1)(t-2)$, zero at $t=1$ s and $t=2$ s. Then $a=dv/dt=12t-18$. At $t=2$ s, $a=+6\\ \\text{m/s}^2$ (at $t=1$ s it would be $-6$)."}
-{"k":"8b9818c73cff6da4315872809544688d","id":"apcm-u1-002","role":"q","from":"en","text":"A particle on the $x$-axis has acceleration that depends on position, $a=(3\\ \\text{s}^{-2})\\,x$. At $x=1.0$ m it has velocity $+2.0$ m/s. Find its speed at $x=3.0$ m. Answer in m/s."}
-{"k":"368cdfdb1e328bac0c38cb2a39c24934","id":"apcm-u1-002","role":"hint","from":"en","text":"Acceleration is given as a function of $x$, not $t$; use $a=v\\,dv/dx$."}
-{"k":"b86eac209e69e362f76cc9e0e73896d9","id":"apcm-u1-002","role":"hint","from":"en","text":"Integrate $v\\,dv=a\\,dx$ from $x=1$ to $x=3$."}
-{"k":"b58177cf2e373f986da8cd686ce8bb83","id":"apcm-u1-002","role":"hint","from":"en","text":"$\\tfrac12 v^2-\\tfrac12 v_0^2=\\int_1^3 3x\\,dx$."}
-{"k":"2b3b30b2cd8d2c79f3c9745aebdace01","id":"apcm-u1-002","role":"solution","from":"en","text":"From $v\\,dv=a\\,dx=3x\\,dx$: $\\tfrac12v^2=\\tfrac12(2)^2+\\tfrac32(3^2-1^2)=2+12=14$. So $v=\\sqrt{28}\\approx5.29$ m/s. The final answer is about 5.29 m/s."}
-{"k":"be1479b79938f2873b84dd6099fbd94a","id":"apcm-u1-003","role":"q","from":"en","text":"A projectile is launched from level ground with speed $v_0$ at angle $\\theta$ above the horizontal, ignoring air resistance. Its horizontal range $R$ turns out to be exactly four times its maximum height $H$. What is $\\theta$?"}
-{"k":"00a8d062d2b895b0fb256c34b11ccf17","id":"apcm-u1-003","role":"choice","from":"en","text":"$30^\\circ$"}
-{"k":"d9c01779df97bc120cba2d4b017185f0","id":"apcm-u1-003","role":"choice","from":"en","text":"$53^\\circ$"}
-{"k":"4930558bac424b7750d0c42bdc08dd73","id":"apcm-u1-003","role":"choice","from":"en","text":"$60^\\circ$"}
-{"k":"34949a15666d287c1701c7ba19e22be6","id":"apcm-u1-003","role":"choice","from":"en","text":"$45^\\circ$"}
-{"k":"2aff93ca9a72dfb45efc5f8e0cadd5a8","id":"apcm-u1-003","role":"hint","from":"en","text":"Write $R$ and $H$ in terms of $v_0$ and $\\theta$ and take the ratio."}
-{"k":"b85cb17c38c1ce4c93b5cdc9720dbdf0","id":"apcm-u1-003","role":"hint","from":"en","text":"$R=v_0^2\\sin2\\theta/g$ and $H=v_0^2\\sin^2\\theta/(2g)$."}
-{"k":"0e1001b03f0f87cce02cd49d98e22e57","id":"apcm-u1-003","role":"hint","from":"en","text":"$R/H=4\\cot\\theta$; set it equal to 4."}
-{"k":"b6f4fb822bdd39e8a039e5020801288a","id":"apcm-u1-003","role":"solution","from":"en","text":"$R=\\dfrac{v_0^2\\sin2\\theta}{g}$, $H=\\dfrac{v_0^2\\sin^2\\theta}{2g}$, so $R/H=\\dfrac{2\\sin2\\theta}{\\sin^2\\theta}=4\\cot\\theta$. Setting $R/H=4$ gives $\\cot\\theta=1$, so $\\theta=45^\\circ$. The correct choice is D."}
 {"k":"a62e57104e43daa12bbb35b97d15775e","id":"apcm-u1-004","role":"q","from":"en","text":"A 0.50 kg block slides on a surface where the only horizontal force is a drag $F=-bv$ with $b=0.20$ kg/s. It starts at $v_0=8.0$ m/s. How far does it travel before its speed has dropped to 2.0 m/s? Answer in meters."}
 {"k":"fde1b63bcfa045e3b1c827bcd02dac12","id":"apcm-u1-004","role":"hint","from":"en","text":"Eliminate time: write $dv/dt=v\\,dv/dx$."}
 {"k":"8947c08c9e69db2d5d5c59ffcaa8be8e","id":"apcm-u1-004","role":"hint","from":"en","text":"Newton's second law gives $m\\,v\\,dv/dx=-bv$, so $dv/dx$ is constant."}
@@ -485,3 +421,70 @@
 {"k":"c105ce8dfac91e01e1a018a54bfe9fa8","id":"fma-u4-001","role":"hint","from":"en","text":"Find the final speed of the heavy block in terms of $v$."}
 {"k":"b39ecdfd099bdd790be2aa1e627a14b4","id":"fma-u4-001","role":"hint","from":"en","text":"$v_2=2m\\,v/(m+3m)$."}
 {"k":"4a14f35e2aff3523d6040996dea85162","id":"fma-u4-001","role":"solution","from":"en","text":"For an elastic collision with a stationary target, $v_2=\\dfrac{2m}{m+3m}v=v/2$. Its kinetic energy is $\\tfrac12(3m)(v/2)^2=\\tfrac38 mv^2$, compared with the initial $\\tfrac12 mv^2$. The fraction is $3/4$."}
+{"k":"1621b53c776ddc638d92c652d5476eef","id":"fma-u4-002","role":"q","from":"en","text":"A 20 g bullet embeds itself in a 1.98 kg wooden block hanging from long light strings. The block-plus-bullet system swings up to a maximum height 0.20 m above its starting position. Take $g=10\\ \\text{m/s}^2$. What was the bullet's speed just before impact?"}
+{"k":"efdb47f7baba58239d0b0e5eddae19fb","id":"fma-u4-002","role":"choice","from":"en","text":"200 m/s"}
+{"k":"cf3ed3ec2989693f7848231be8edd97c","id":"fma-u4-002","role":"choice","from":"en","text":"100 m/s"}
+{"k":"a1ab55e53c90a31b5267107de922d75c","id":"fma-u4-002","role":"choice","from":"en","text":"400 m/s"}
+{"k":"177a472908b57f7f51cf69bea811221b","id":"fma-u4-002","role":"choice","from":"en","text":"198 m/s"}
+{"k":"318461bbe5be6f44ee5d2f568e28ecb2","id":"fma-u4-002","role":"hint","from":"en","text":"Split the problem into a very short collision and a later swing."}
+{"k":"1208adc4f297e59c84d96702c2b783de","id":"fma-u4-002","role":"hint","from":"en","text":"Momentum is conserved in the collision, energy in the swing."}
+{"k":"ac2ccf8643a8789fe85757833f6f6a31","id":"fma-u4-002","role":"hint","from":"en","text":"$v_{\\text{after}}=\\sqrt{2gh}$ and $m v=(m+M)v_{\\text{after}}$."}
+{"k":"ae297088437538784342f8eb2d5fbd25","id":"fma-u4-002","role":"solution","from":"en","text":"After the collision $v'=\\sqrt{2\\cdot10\\cdot0.2}=2$ m/s. Momentum: $0.02\\,v=2.00\\cdot2$, so $v=200$ m/s. (198 m/s comes from using only the block's mass.)"}
+{"k":"c9d3705088527971eb0e193aebaa1718","id":"fma-u4-003","role":"q","from":"en","text":"Sand falls vertically onto a horizontal conveyor belt at a steady rate of 5.0 kg/s. A motor keeps the belt moving at a constant 2.0 m/s. What power must the motor supply (ignore friction in the belt mechanism)?"}
+{"k":"7ad0d54a95c451c9457ae33d1e9008f3","id":"fma-u4-003","role":"choice","from":"en","text":"40 W"}
+{"k":"cb4047bbe68b88162bb885837ac85597","id":"fma-u4-003","role":"choice","from":"en","text":"10 W"}
+{"k":"845d98b98428368ec8d1c7ffdb31538b","id":"fma-u4-003","role":"choice","from":"en","text":"5 W"}
+{"k":"f6de24bde6576fa385902eccb1817a63","id":"fma-u4-003","role":"choice","from":"en","text":"2.5 W"}
+{"k":"0e5892c8460adb9a9a53769c61b44d16","id":"fma-u4-003","role":"hint","from":"en","text":"The sand has no horizontal speed on arrival and must be brought up to the belt speed."}
+{"k":"a3f84b2f07b63481dde2d87ea17beeae","id":"fma-u4-003","role":"hint","from":"en","text":"Use force $=\\mathrm{d}p/\\mathrm{d}t$, and then power $=Fv$."}
+{"k":"12a95f36eb2419bb4e66ad030d5a99b3","id":"fma-u4-003","role":"hint","from":"en","text":"$F=v\\,(\\mathrm{d}m/\\mathrm{d}t)$."}
+{"k":"ab9c2261060f267b6b357604d63dfaaa","id":"fma-u4-003","role":"solution","from":"en","text":"The belt must supply horizontal momentum to the sand at the rate $F=v\\,\\mathrm{d}m/\\mathrm{d}t=2\\cdot5=10$ N. The motor power is $Fv=10\\cdot2=20$ W. Only half of this, 10 W, ends up as kinetic energy of the sand; the rest is dissipated as the sand slips on the belt."}
+{"k":"37c045be7b744ab307e2121b80e02a09","id":"fma-u4-004","role":"q","from":"en","text":"A 2 kg cart moving at 3 m/s in the $+x$ direction collides with, and sticks to, a 1 kg cart moving at 4 m/s in the $+y$ direction on a frictionless horizontal surface. How much kinetic energy is lost in the collision?"}
+{"k":"a2a12916bee99bd00fb7bb0e61931e81","id":"fma-u4-004","role":"choice","from":"en","text":"12.5 J"}
+{"k":"56ee484916e25a66ce2f2ae84531a2cb","id":"fma-u4-004","role":"choice","from":"en","text":"6.0 J"}
+{"k":"1ba470000cde0315550812323c500573","id":"fma-u4-004","role":"choice","from":"en","text":"4.2 J"}
+{"k":"f26dd1df6db7c541afa83f4e5b74c41e","id":"fma-u4-004","role":"choice","from":"en","text":"8.3 J"}
+{"k":"eef67ba71ef803b5dd9ac0e664ab3612","id":"fma-u4-004","role":"choice","from":"en","text":"17 J"}
+{"k":"6d1834f96fd6b98f9280027504618340","id":"fma-u4-004","role":"hint","from":"en","text":"Momentum is a vector; conserve each component."}
+{"k":"a0399857208c508c3a756b0455318e85","id":"fma-u4-004","role":"hint","from":"en","text":"Find the total momentum, then the kinetic energy of the combined carts."}
+{"k":"476c42c00beadb7f13ad690ed593f282","id":"fma-u4-004","role":"hint","from":"en","text":"$K=p^2/2M$ with $p^2=6^2+4^2$."}
+{"k":"a7b8e21a8481012e832005511ef1d57d","id":"fma-u4-004","role":"solution","from":"en","text":"Initial energy $=\\tfrac12(2)(9)+\\tfrac12(1)(16)=17$ J. The total momentum is $(6,4)$ kg m/s, so $K_f=\\dfrac{36+16}{2\\cdot3}=\\dfrac{26}{3}\\approx8.67$ J. The loss is $17-8.67\\approx8.3$ J."}
+{"k":"c2f9f64b3d6e1e8d39ca894253d1ae16","id":"fma-u4-005","role":"q","from":"en","text":"A 0.20 kg ball strikes a smooth vertical wall at 10 m/s, with its velocity making $60^\\circ$ with the normal (perpendicular) to the wall. It rebounds elastically, with its speed unchanged. What is the magnitude of the impulse the wall gives the ball?"}
+{"k":"c2fe99b546e77af9b852838b518e0c37","id":"fma-u4-005","role":"choice","from":"en","text":"1.0 N s"}
+{"k":"36382bd9c7cc3dad4e9cbb6ed28d0832","id":"fma-u4-005","role":"choice","from":"en","text":"2.8 N s"}
+{"k":"88454a0808d25f1e23b752695726c9ae","id":"fma-u4-005","role":"choice","from":"en","text":"4.0 N s"}
+{"k":"b2d699de765e2b2a74a88efed43d9c33","id":"fma-u4-005","role":"choice","from":"en","text":"3.5 N s"}
+{"k":"e05fea702cb3bbcc474c27fc558677ff","id":"fma-u4-005","role":"choice","from":"en","text":"2.0 N s"}
+{"k":"a3349d4c0df1fb82a67111add9525b47","id":"fma-u4-005","role":"hint","from":"en","text":"A smooth wall can exert force only along the normal."}
+{"k":"333ff961e27b612795e235972f1866f6","id":"fma-u4-005","role":"hint","from":"en","text":"Which component of the ball's momentum reverses?"}
+{"k":"a76095523c139917cb36723606247762","id":"fma-u4-005","role":"hint","from":"en","text":"$J=2mv\\cos60^\\circ$."}
+{"k":"8a6aa91eb9af965c0d3da791af0d14e6","id":"fma-u4-005","role":"solution","from":"en","text":"Only the normal component of velocity reverses: $v_n=10\\cos60^\\circ=5$ m/s. The impulse is $J=2mv_n=2(0.2)(5)=2.0$ N s. (4.0 N s would be a head-on bounce; 3.5 N s uses $\\sin60^\\circ$.)"}
+{"k":"95fcba7c1e31ed5cfd11030e43e26576","id":"fma-u5-001","role":"q","from":"en","text":"A solid uniform sphere rolls without slipping down an incline whose slope has $\\sin\\theta=0.60$. Take $g=10\\ \\text{m/s}^2$. What is the acceleration of its center?"}
+{"k":"2eec7c08eaf2adfb122723ddc177e552","id":"fma-u5-001","role":"choice","from":"en","text":"6.0 m/s$^2$"}
+{"k":"58232e10716e8d622bf761b8ab787352","id":"fma-u5-001","role":"choice","from":"en","text":"2.5 m/s$^2$"}
+{"k":"8132c680f5f4bbe6888940a22b4f4ad4","id":"fma-u5-001","role":"choice","from":"en","text":"4.3 m/s$^2$"}
+{"k":"22b199f4b56b2d5d0772ea8640f54bdf","id":"fma-u5-001","role":"hint","from":"en","text":"Both friction and gravity contribute to the equations for translation and rotation."}
+{"k":"0a076f76c04454462c59d184390bbc60","id":"fma-u5-001","role":"hint","from":"en","text":"The rolling condition links $a$ and $\\alpha$."}
+{"k":"fd818e2616981fa35792f03282fa77f6","id":"fma-u5-001","role":"hint","from":"en","text":"$a=\\dfrac{g\\sin\\theta}{1+I/(mR^2)}$ with $I=\\tfrac25 mR^2$."}
+{"k":"758d66b5bd26340be8ca7d2d7296ac96","id":"fma-u5-001","role":"solution","from":"en","text":"For rolling, $a=\\dfrac{g\\sin\\theta}{1+I/mR^2}=\\dfrac{6}{1+2/5}=\\dfrac{30}{7}\\approx4.3$ m/s$^2$. (6.0 is a frictionless slide, 4.0 a solid disk, 3.0 a hoop.)"}
+{"k":"32988e22123e163fb9c649fe1d3e22b6","id":"fma-u5-002","role":"q","from":"en","text":"A frictionless turntable of moment of inertia $20\\ \\text{kg m}^2$ spins freely. A 40 kg person stands on it at 1.0 m from the axis, and the two rotate together. The person then walks slowly to the axis (treat the person as a point mass). What is the ratio (final kinetic energy)/(initial kinetic energy)?"}
+{"k":"e7f6c011776e8db7cd330b54174fd76f","id":"fma-u5-002","role":"choice","from":"en","text":"6"}
+{"k":"1e5bf6726018df79e4cfcdcca5a19d90","id":"fma-u5-002","role":"hint","from":"en","text":"What is conserved when the person walks inward, and what is not?"}
+{"k":"892701a30b969641fba31534266f6a59","id":"fma-u5-002","role":"hint","from":"en","text":"Kinetic energy can be written as $L^2/(2I)$."}
+{"k":"2e6e1da435d704be13848c3dd2999f14","id":"fma-u5-002","role":"hint","from":"en","text":"Initial $I=20+40(1)^2$, final $I=20$."}
+{"k":"a73514d609ccac7748f29fb0b6e4cf43","id":"fma-u5-002","role":"solution","from":"en","text":"Angular momentum is conserved. With $K=L^2/2I$, $K_f/K_i=I_i/I_f=(20+40)/20=3$. The extra energy comes from the work the person does walking inward against the (fictitious) outward push. (9 would result from squaring the ratio of $\\omega$.)"}
+{"k":"4c73be3325f9105d423fda2ff637415c","id":"fma-u5-003","role":"q","from":"en","text":"A uniform rod of mass $m$ and length $L$ is pivoted at one end on a frictionless horizontal pin and held horizontal, then released from rest. Just after release, what is the magnitude of the force the pin exerts on the rod?"}
+{"k":"94655873378e17aa3788925a39769a4f","id":"fma-u5-003","role":"choice","from":"en","text":"$mg/2$"}
+{"k":"4e672bb52a97c68302e43ae577bb91f9","id":"fma-u5-003","role":"choice","from":"en","text":"$mg/4$"}
+{"k":"c7878181171e4e593a1d282cfc78e6fb","id":"fma-u5-003","role":"choice","from":"en","text":"$3mg/4$"}
+{"k":"5ce357af0c39b514ef586a019040fc04","id":"fma-u5-003","role":"hint","from":"en","text":"Find the angular acceleration from the torque about the pin."}
+{"k":"68426f06ea551c4953946c3570bc0d4a","id":"fma-u5-003","role":"hint","from":"en","text":"Then find the linear acceleration of the center of mass and apply Newton's second law."}
+{"k":"e1db7e1ebf0e2f080096414a7d75ece3","id":"fma-u5-003","role":"hint","from":"en","text":"$\\alpha=\\dfrac{mgL/2}{mL^2/3}$, $a_{cm}=\\alpha L/2$."}
+{"k":"582ca2a773ade26fc1dc4e7e0053f782","id":"fma-u5-003","role":"solution","from":"en","text":"About the pin, $\\tau=mg\\,L/2=\\tfrac13mL^2\\alpha$, so $\\alpha=3g/2L$. The center accelerates down at $a=\\alpha L/2=3g/4$. Newton's law: $mg-F=m(3g/4)$, so $F=mg/4$."}
+{"k":"db5fc6095e58d947c7a0be49b955eff3","id":"fma-u5-004","role":"q","from":"en","text":"Blocks of mass 3 kg and 1 kg hang from the two ends of a string that passes over a pulley, a uniform disk of mass 4 kg and radius $R$ that turns on a fixed frictionless axle. The string does not slip on the pulley. Take $g=10\\ \\text{m/s}^2$. What is the magnitude of the blocks' acceleration?"}
+{"k":"e8192b7e055060249235514fc9f5266e","id":"fma-u5-004","role":"choice","from":"en","text":"5.0 m/s$^2$"}
+{"k":"bfeccaeb0cd62e5483b025161b0d50d7","id":"fma-u5-004","role":"choice","from":"en","text":"3.3 m/s$^2$"}
+{"k":"fd14264aa314a708347b95bea87e8e89","id":"fma-u5-004","role":"hint","from":"en","text":"The two string tensions differ, because the pulley has a moment of inertia."}
+{"k":"6fc4a347235de209ac91449d5d13affb","id":"fma-u5-004","role":"hint","from":"en","text":"The pulley's rotational inertia acts like an extra mass $I/R^2$ in the linear equation."}
+{"k":"c1e91db9ea156792394ef53b9c87a8ca","id":"fma-u5-004","role":"hint","from":"en","text":"$(3-1)g=(3+1+I/R^2)a$ with $I=\\tfrac12MR^2$."}
+{"k":"73d1997b4997a1f8b9c788e461084775","id":"fma-u5-004","role":"solution","from":"en","text":"The net driving force is $(3-1)(10)=20$ N. The effective inertia is $3+1+\\tfrac12(4)=6$ kg, so $a=20/6\\approx3.3$ m/s$^2$. (5.0 would be the answer for a massless pulley.)"}
