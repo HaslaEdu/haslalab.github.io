@@ -2081,7 +2081,7 @@ html[data-theme="dark"] body.hl-site .hm-acts .hm-start.hm-start2{background:tra
 .ck-sub{margin:2px 0 0;font-size:var(--t-xs);color:var(--muted)}
 .ck-go{flex:none;min-height:var(--tap);white-space:nowrap}
 .ck-ok{flex:none;font-size:var(--t-sm);font-weight:700;color:var(--success);white-space:nowrap}
-.ck-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 6px}
+.ck-track{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:6px;margin:14px 0 6px}
 .ck-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;min-width:0}
 .ck-dn{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ck-ico{font-size:20px;line-height:1.2}
@@ -2096,6 +2096,13 @@ html[data-theme="dark"] body.hl-site .hm-acts .hm-start.hm-start2{background:tra
 @keyframes ck-glow{50%{box-shadow:0 0 0 7px var(--accent-soft)}}
 @keyframes ck-stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.ck-day.today,.ck-day.pop .ck-stamp{animation:none}}
+.ck-month{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;margin:8px 0 2px}
+.ck-bar{height:8px;border-radius:var(--r-pill);background:var(--h0);overflow:hidden}
+.ck-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--streak));border-radius:inherit}
+.ck-gift{font-size:20px;line-height:1}
+.ck-month.missed .ck-gift{filter:grayscale(1);opacity:.5}
+.ck-month.full .ck-gift{animation:ck-stamp .45s both}
+.ck-mtxt{grid-column:1/-1;font-size:var(--t-xs);color:var(--muted)}
 .ck-note{font-size:13px;color:var(--text);margin:6px 0 8px}
 .ck-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:var(--t-xs);color:var(--muted)}
 .ck-cd{font-variant-numeric:tabular-nums;color:var(--text);font-size:13px}
