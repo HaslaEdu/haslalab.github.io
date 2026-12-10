@@ -275,6 +275,8 @@
     const t=(Array.isArray(tags)?tags:[]).join(' | ').toLowerCase();
     if(field==='astro')return 'astro';
     if((field==='modern'||field==='mechanics')&&/relativ|lorentz transform|four-vector|spacetime/.test(t))return 'relativity';
+    /* a modern-physics problem about frames, light clocks or simultaneity is relativity, not quantum */
+    if(field==='modern'&&/reference frame|inertial frame|accelerat\w* frame|time dilation|length contraction|simultaneity|twin paradox|light clock|equivalence principle|gravitational (?:red|blue)shift|proper time|lorentz factor|lorentz contraction|invariant mass|rest energy|mass-energy|e ?= ?mc|michelson-morley|light cone|world ?line|rapidity|velocity addition/.test(t))return 'relativity';
     if(field==='modern'&&/particle physics|elementary particle|quark|neutrino|lepton|hadron|meson|baryon|muon|pion|kaon|positron|antiparticle|antimatter|standard model|higgs|boson|collider|pair production|annihilation|cherenkov|cosmic ray/.test(t))return 'particle';
     if(field==='modern'&&/nucle|radioactiv|half-life|isotope|fission|fusion|alpha decay|beta decay|gamma ray|neutron|binding energy|mass defect/.test(t))return 'nuclear';
     if(field==='modern')return /solid|semiconductor|crystal|band gap|band structure|lattice|superconduct|phonon|transistor|diode/.test(t)?'solid':'quantum';
