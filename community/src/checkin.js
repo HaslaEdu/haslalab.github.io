@@ -1,8 +1,10 @@
-/* Daily check-in (출석 체크): once per Korean calendar day a signed-in user checks in on the home page and gets a tenth of a
+/* Daily check-in (출석 체크): once per UTC calendar day (the server's clock decides; the day turns at 00:00 UTC for everyone) a signed-in user checks in on the home page and gets a tenth of a
    token; every seventh day in a row adds five tenths more. One row per user and day, so a second check-in the same day pays
    nothing (the insert is the guard). */
 import { giveTenths, tokensOf } from './lab-tokens.js';
-import { dayOf } from './league.js';
+const DAY = 86400;
+export const dayOf = t => new Date(Math.floor(t / DAY) * DAY * 1000).toISOString().slice(0, 10);
+export const nextReset = t => (Math.floor(t / DAY) + 1) * DAY;
 
 export const CHECKIN_REWARD = 1, CHECKIN_WEEK_BONUS = 5, CHECKIN_WEEK = 7;   // tenths of a token
 export const CHECKIN_SCHEMA = [
@@ -28,10 +30,11 @@ export const checkinReward = streak => CHECKIN_REWARD + (streak > 0 && streak % 
 async function status(env, userId, t) {
   const today = dayOf(t), yesterday = dayOf(t - 86400);
   const rows = (await env.DB.prepare('SELECT day,streak FROM user_checkins WHERE user_id=? ORDER BY day DESC LIMIT 31').bind(userId).all()).results || [];
-  const last = rows[0], done = last?.day === today;
-  const streak = last && (last.day === today || last.day === yesterday) ? last.streak : 0;
+  /* rows from before the switch to UTC carry Korean dates, up to one day ahead of the UTC date: such a row counts as today */
+  const last = rows[0], done = !!last && last.day >= today;
+  const streak = last && last.day >= yesterday ? last.streak : 0;
   const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM user_checkins WHERE user_id=?').bind(userId).first())?.n || 0;
-  return { today, done, streak, total, days: rows.map(r => r.day), next: (done ? checkinReward(streak + 1) : checkinReward(streak + 1)) / 10,
+  return { today, done, streak, total, days: rows.map(r => r.day), now: t, resetAt: nextReset(t), next: checkinReward(streak + 1) / 10,
     reward: CHECKIN_REWARD / 10, weekBonus: CHECKIN_WEEK_BONUS / 10, week: CHECKIN_WEEK };
 }
 

@@ -5613,20 +5613,52 @@ function mountHomeProblems(){
     box.innerHTML=list.map(p=>`<li><a href="#/learn/practice?mode=list&open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(p.title)}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
   },()=>{box.closest(".hm-ps")?.remove();});
 }
-/* 출석 체크: once a day (Korean calendar day) a signed-in learner checks in and gets 0.1 token, 0.5 more on every
-   seventh day in a row (community/src/checkin.js) */
+/* 출석 체크: once a day — the UTC day, decided by the server — a signed-in learner checks in and gets 0.1 token, 0.5 more
+   on every seventh day in a row (community/src/checkin.js). Laid out like a game's login-reward board: a seven-day reward
+   track (today's box is the button), a countdown to the next UTC midnight, and a month stamp sheet like a bookstore's
+   attendance calendar. */
+let ckTimer=0;
 async function mountCheckin(){
   const box=document.getElementById("hmCheckin");if(!box||!cmTok())return;
-  const ko=lang==="ko",current=lang;
-  const paint=(r,msg)=>{if(!box.isConnected||lang!==current)return;
-    const filled=r.streak?(r.done?((r.streak-1)%r.week)+1:r.streak%r.week):0,left=r.week-filled;
-    const week=Array.from({length:r.week},(_,i)=>{const on=i<filled;return `<i class="${on?"on":""}" aria-hidden="true">${i===r.week-1?"🎁":on?"✓":""}</i>`;}).join("");
-    box.innerHTML=`<section class="ds-card hm-checkin" aria-labelledby="hmCkH"><div class="ds-card-h"><h2 id="hmCkH">${ko?"출석 체크":LX("Daily check-in")}</h2><span class="hm-ck-n">${ko?`${r.streak}일 연속 · 총 ${r.total}일`:`${r.streak}-day run · ${r.total} days`}</span></div>
-      <div class="hm-ck-week">${week}</div>
-      <p class="hm-ck-note">${msg||(r.done?(ko?`오늘 출석했어요. ${left>0?`${left}일 더 오면 보너스 ${r.weekBonus}토큰`:"내일 또 와요"}`:LX("Checked in today. See you tomorrow.")):(ko?`매일 ${r.reward}토큰, 7일 연속이면 ${r.weekBonus}토큰 더`:LX(`${r.reward} token a day, ${r.weekBonus} more every 7 days in a row`)))}</p>
-      ${r.done?"":`<button type="button" class="ds-btn primary" id="hmCkGo">${ko?`출석하고 ${r.next}토큰 받기`:LX(`Check in · +${r.next} token`)}</button>`}</section>`;
-    const go=document.getElementById("hmCkGo");
-    if(go)go.onclick=async()=>{go.disabled=true;try{const a=await cmApi("POST","/me/checkin",{});paint(a,a.gained?(ko?`+${a.gained}토큰 받았어요. 지금 ${a.tokens}토큰`:LX(`+${a.gained} token. Balance ${a.tokens}`)):"");}catch(e){go.disabled=false;}};
+  const ko=lang==="ko",current=lang,loc=uiLang==="ko"?"ko-KR":uiLang;
+  const pad=n=>String(n).padStart(2,"0");
+  const paint=(r,msg,pop)=>{if(!box.isConnected||lang!==current)return;
+    const W=r.week,filled=r.streak?(r.done?((r.streak-1)%W)+1:r.streak%W):0,left=W-filled;
+    const [y,mo]=r.today.split("-").map(Number),pre=r.today.slice(0,8),got=new Set(r.days);
+    const month=r.days.filter(d=>d.startsWith(pre)).length;
+    const amt=i=>+(r.reward+(i===W-1?r.weekBonus:0)).toFixed(1);
+    const track=Array.from({length:W},(_,i)=>{
+      const st=i<filled?"got":(!r.done&&i===filled)?"today":"later",bonus=i===W-1;
+      const tag=st==="today"?"button":"div",lab=ko?`${i+1}일차`:LX(`Day ${i+1}`);
+      return `<${tag} class="ck-day ${st}${bonus?" bonus":""}${pop&&i===filled-1?" pop":""}"${tag==="button"?` type="button" id="hmCkDay" aria-label="${ko?`출석하고 ${amt(i)}토큰 받기`:LX(`Check in · +${amt(i)} token`)}"`:""}>
+        <span class="ck-dn">${st==="today"?(ko?"오늘":LX("Today")):lab}</span><span class="ck-ico" aria-hidden="true">${bonus?"🎁":"🪙"}</span><span class="ck-amt">+${amt(i)}</span>${st==="got"?`<span class="ck-stamp" aria-hidden="true">✓</span>`:""}</${tag}>`;}).join("");
+    const first=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),dim=new Date(Date.UTC(y,mo,0)).getUTCDate();
+    let wk;try{const f=new Intl.DateTimeFormat(loc,{weekday:"narrow",timeZone:"UTC"});wk=Array.from({length:7},(_,i)=>f.format(new Date(Date.UTC(2024,8,1+i))));}catch(e){wk=["S","M","T","W","T","F","S"];}
+    let mname;try{mname=new Intl.DateTimeFormat(loc,{year:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(y,mo-1,1)));}catch(e){mname=r.today.slice(0,7);}
+    const cells=wk.map(w=>`<b>${esc(w)}</b>`).join("")+"<i></i>".repeat(first)+Array.from({length:dim},(_,i)=>{const d=pre+pad(i+1),on=got.has(d),td=d===r.today;
+      return `<i class="${on?"on":""}${td?" td":""}"${on?` aria-label="${i+1} ✓"`:""}>${i+1}${on?`<u aria-hidden="true">✓</u>`:""}</i>`;}).join("");
+    const resetLocal=new Date(r.resetAt*1000),rl=`${pad(resetLocal.getHours())}:${pad(resetLocal.getMinutes())}`;
+    const note=msg||(r.done?(left>0&&filled<W?(ko?`오늘 출석 완료! ${left}일 더 오면 보너스 ${r.weekBonus}토큰`:LX(`Checked in today. ${left} more days to the bonus.`)):(ko?"오늘 출석 완료! 이번 주 보너스까지 받았어요":LX("Checked in today. Bonus received!")))
+      :(ko?`오늘 칸을 눌러 출석하세요. 매일 ${r.reward}토큰, ${W}일째에는 ${r.weekBonus}토큰 더`:LX(`Tap today's box to check in. ${r.reward} token a day, ${r.weekBonus} more on day ${W}.`)));
+    const calOpen=!!box.querySelector(".ck-cal[open]");
+    box.innerHTML=`<section class="ds-card hm-checkin ck${r.done?" done":""}" aria-labelledby="hmCkH">
+      <div class="ck-top"><div class="ck-flame" aria-hidden="true"><span>🔥</span><b>${r.streak}</b></div>
+        <div class="ck-head"><h2 id="hmCkH">${ko?"출석 체크":LX("Daily check-in")}</h2><p class="ck-sub">${ko?`${r.streak}일 연속 · 이번 달 ${month}일 · 총 ${r.total}일`:LX(`${r.streak}-day streak · ${month} this month · ${r.total} total`)}</p></div>
+        ${r.done?`<span class="ck-ok">✓ ${ko?"출석 완료":LX("Checked in")}</span>`:`<button type="button" class="ds-btn primary ck-go" id="hmCkGo">${ko?`출석하기 +${r.next}`:LX(`Check in · +${r.next} token`)}</button>`}</div>
+      <div class="ck-track">${track}</div>
+      <p class="ck-note" role="status">${esc(note)}</p>
+      <div class="ck-foot"><span>${ko?"다음 출석까지":LX("Next check-in in")} <b class="ck-cd" id="hmCkCd">--:--:--</b></span><span class="ck-utc">${ko?`매일 UTC 00:00(내 시간 ${rl})에 날짜가 바뀌어요`:LX(`The day changes at midnight UTC (${rl} your time)`)}</span></div>
+      <details class="ck-cal"${calOpen?" open":""}><summary>${ko?"이번 달 출석부":LX("This month")} · ${esc(mname)} <span class="ck-mn">${month}/${dim}</span></summary><div class="ck-grid">${cells}</div></details></section>`;
+    const go=async()=>{for(const b of box.querySelectorAll("#hmCkGo,#hmCkDay"))b.disabled=true;
+      try{const a=await cmApi("POST","/me/checkin",{});paint(a,a.gained?(ko?`+${a.gained}토큰 받았어요! 지금 ${a.tokens}토큰`:LX(`+${a.gained} token. Balance ${a.tokens}`)):"",!!a.gained);}
+      catch(e){for(const b of box.querySelectorAll("#hmCkGo,#hmCkDay"))b.disabled=false;}};
+    for(const b of box.querySelectorAll("#hmCkGo,#hmCkDay"))b.onclick=go;
+    const skew=r.now*1000-Date.now();clearInterval(ckTimer);
+    const tick=()=>{const cd=document.getElementById("hmCkCd");if(!cd||!box.isConnected){clearInterval(ckTimer);return;}
+      const ms=r.resetAt*1000-(Date.now()+skew);
+      if(ms<=0){clearInterval(ckTimer);cmApi("GET","/me/checkin").then(x=>paint(x),()=>{});return;}
+      const t=Math.floor(ms/1000);cd.textContent=`${pad(Math.floor(t/3600))}:${pad(Math.floor(t/60)%60)}:${pad(t%60)}`;};
+    tick();ckTimer=setInterval(tick,1000);
   };
   try{paint(await cmApi("GET","/me/checkin"));}catch(e){}
 }
