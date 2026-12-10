@@ -20,6 +20,8 @@ const bdir = path.join(root, 'tools/i18n/problem-tr/batches'), rdir = path.join(
 const spans = t => String(t).match(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g) || [];
 const sameMath = (a, b) => { const x = spans(a), y = spans(b); return x.length === y.length && x.every((s, i) => s === y[i]); };
 const src = new Map(), batchOf = new Map();
+let retired = new Set();
+try { retired = new Set(JSON.parse(fs.readFileSync(path.join(bdir, 'manifest.json'), 'utf8')).retired || []); } catch {}
 for (const f of fs.readdirSync(bdir).filter(f => /^batch-\d+\.jsonl$/.test(f))) {
   const name = f.replace('.jsonl', '');
   for (const l of fs.readFileSync(path.join(bdir, f), 'utf8').split('\n').filter(Boolean)) { const x = JSON.parse(l); src.set(x.k, x); batchOf.set(x.k, name); }
@@ -37,6 +39,7 @@ if (fs.existsSync(rdir)) for (const lang of fs.readdirSync(rdir).sort()) {
       const at = `${lang}/${f}:${i + 1}`;
       let x; try { x = JSON.parse(l); } catch (e) { errors.push(`${at}: not JSON`); return; }
       const s = src.get(x?.k);
+      if (!s && retired.has(x?.k)) return; // the text changed or left the problem set: its old translation is dropped
       if (!s) { errors.push(`${at}: unknown key ${x?.k}`); return; }
       if (batchOf.get(x.k) !== batch) { errors.push(`${at}: key ${x.k} belongs to ${batchOf.get(x.k)}`); return; }
       if (s.from === lang) { errors.push(`${at}: ${x.k} is already ${lang}`); return; }
