@@ -146,12 +146,14 @@ export function updateRatingBy(rating, step, won, k = 32) {
    problems are easier); hints shrink a rise by a third each (three or more: no change) and never turn it into a fall.
    Kept inside the level's steps widened by one. A problem moves the rating once a day, and at most 60 a day. ── */
 /* five levels since 2026-12: high school, AP, competitions, olympiad, university (practice-tools.js STUDY_LEVELS) */
-export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [3, 7], L3: [5, 8], L4: [7, 10], L5: [8, 9] });
+export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [3, 7], L3: [5, 8], L4: [7, 10], L5: [7, 10] });
+/* olympiad and university share a range and differ in where a new learner starts (practice-tools.js LEVEL_START) */
+export const LEVEL_START = Object.freeze({ L1: 1.5, L2: 2.5, L3: 4.5, L4: 6.5, L5: 8 });
 export const DAILY_K_FIRST = 48, DAILY_K = 20, DAILY_FIRST_N = 10, DAILY_RATED_PER_DAY = 60;
 const levelKey = level => (LEVEL_STEPS[level] ? level : 'L1');
 export const dailyBounds = level => { const [lo, hi] = LEVEL_STEPS[levelKey(level)]; return [stepRating(Math.max(1, lo - 1)), stepRating(Math.min(10, hi + 1))]; };
 /* a new learner starts just below the level's easiest step (practice-tools.js dailyStart, the same) */
-export const dailyStart = level => { const [lo] = LEVEL_STEPS[levelKey(level)]; return stepRating(lo - 0.5); };
+export const dailyStart = level => stepRating(LEVEL_START[levelKey(level)]);
 export const dailyK = n => (n < DAILY_FIRST_N ? DAILY_K_FIRST : DAILY_K);
 export const DAILY_RESULTS = ['right', 'solved', 'wrong', 'missed', 'giveup'];
 export function dailyUpdate(rating, n, step, result, hints = 0, level = 'L1') {
