@@ -284,6 +284,8 @@ PROGRAM.lab = {
     function lw(d) { return Math.max(1.6, d * CAM.k * 1.1); }
     function ring(c, r, col, w, n) { var pts = []; n = n || 18; for (var i = 0; i <= n; i++) { var a = i / n * 2 * Math.PI; pts.push([c[0] + r * Math.cos(a), c[1], c[2] + r * Math.sin(a)]); } B3.poly3(pts, col, w || 1.2); }
     var JET = 'rgba(160,215,245,.95)';
+    var drops = [];
+    function slop(p, v, n) { for (var i = 0; i < n; i++) drops.push({ p: p.slice(), v: [v[0] * (0.6 + 0.8 * Math.random()) + (Math.random() - 0.5) * 20, v[1] * (0.6 + 0.8 * Math.random()), v[2] * (0.6 + 0.8 * Math.random()) + (Math.random() - 0.5) * 20] }); }
     function drawJet(L, d, t) {
       if (!L) return;
       B3.poly3(L.pts, JET, lw(d));
@@ -391,7 +393,7 @@ PROGRAM.lab = {
           if (dp) W.pedal[i] = clamp(W.pedal[i] + dp, PED_MIN, PED_MAX); }
         ['beaker', 'bottle1', 'bottle2', 'towel'].forEach(function (nm) { if (b.dragging(nm)) { var mv = b.moved(nm), p = W.pos[nm]; p[0] += mv[0]; p[1] += mv[1];
           if (nm === 'beaker') { var sp = Math.hypot(mv[0], mv[1]) / Math.max(1e-3, real);
-            if (W.beaker > 170 && sp > 30) { var v = Math.min(W.beaker - 150, (sp - 30) * 0.02 * (W.beaker - 150) * real); W.beaker -= v; spill(v, p[0] + mv[0] * 6, p[1] + mv[1] * 6); } } } });
+            if (W.beaker > 170 && sp > 30) { var v = Math.min(W.beaker - 150, (sp - 30) * 0.02 * (W.beaker - 150) * real); W.beaker -= v; spill(v, p[0] + mv[0] * 6, p[1] + mv[1] * 6); slop([p[0], 9.6, p[1]], [mv[0] / real * 0.6, 60, mv[1] / real * 0.6], 2); } } } });
         var tw = W.pos.towel;
         if (b.dragging('towel')) W.puddles.forEach(function (pd) { if (Math.hypot(pd[0] - tw[0], pd[1] - tw[1]) < pd[3] + 5) { var got = Math.min(pd[2], 120 * real); pd[2] -= got; W.wiped += got; W.towelWet = Math.min(1, W.towelWet + got / 400); } });
         W.puddles = W.puddles.filter(function (pd) { return pd[2] > 0.5; });
@@ -484,6 +486,8 @@ PROGRAM.lab = {
           } else { var p = W.pos[nm]; vessel([p[0], 0, p[1]], [0, 1, 0], r, len, Math.min(h, len - 0.4), 'rgba(205,228,240,.22)', 'm:' + nm, !bk);
             if (S.pourSrc === nm) ring([p[0], 0.05, p[1]], r + 1.2, '#4ec9b0', 2.2, 28); }
         });
+        drops = drops.filter(function (d) { d.v[1] -= G * b.dt; d.p[0] += d.v[0] * b.dt; d.p[1] += d.v[1] * b.dt; d.p[2] += d.v[2] * b.dt; return d.p[1] > 0.1; });
+        drops.forEach(function (d) { B3.sphere3(d.p, 0.32, '#9ad6f4', { hi: '#e8f7ff', lo: '#4f93bd' }); });
         /* the towel, the ruler, the stopwatch */
         B3.box3(tw[0] - 5, tw[0] + 5, 0, 0.7, tw[1] - 3.5, tw[1] + 3.5, W.towelWet > 0.3 ? '#b9c6cf' : '#e7e1d4', { id: 'm:towel', top: W.towelWet > 0.3 ? '#c6d3dc' : '#f1ece0' });
         B3.box3(-42, -12, 0, 0.3, 29.5, 32.5, '#e9dcaf', { top: '#efe3b8' });
@@ -516,7 +520,7 @@ PROGRAM.lab = {
         WC.g = g; WC.o = o;
       }
     });
-    window.WC = { W: W, S: S, bench: bench, place: place, geo: geo, baseInfo: baseInfo, sw: sw, hA: hA, consts: { BIN_AREA: BIN_AREA, A_INNER_H: A_INNER_H, A_OUT_Z: A_OUT_Z } };
+    window.WC = { slop: slop, W: W, S: S, bench: bench, place: place, geo: geo, baseInfo: baseInfo, sw: sw, hA: hA, consts: { BIN_AREA: BIN_AREA, A_INNER_H: A_INNER_H, A_OUT_Z: A_OUT_Z } };
     ctx.onLang(function () { bench.renderText(); });
   }
 };
