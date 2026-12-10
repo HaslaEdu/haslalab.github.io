@@ -1,0 +1,144 @@
+{"k":"426b36b7b7b49050184c5a97a8ee7472","t":"Uma pedra é lançada verticalmente para cima a 20 m/s da borda de um penhasco que está 25 m acima do solo. Considere $g=10\\ \\text{m/s}^2$. Na descida, a pedra não bate no penhasco e cai no solo abaixo. Que distância total ela percorre desde o lançamento até tocar o solo?"}
+{"k":"5b9c0e7b2b5256abebe65408f09067b3","t":"40 m"}
+{"k":"6f8c82319647bac6907223964a384fda","t":"85 m"}
+{"k":"c14056b81c7993fa13ff320728476ef7","t":"25 m"}
+{"k":"edffc10a5beb8bdbd02aeb7998810456","t":"65 m"}
+{"k":"8ab090e2f06d30781be9e7b74f0b3db0","t":"45 m"}
+{"k":"1afbd9d7c846ce9febe20ab208f5310a","t":"Divida o movimento em um trecho de subida e um trecho de descida."}
+{"k":"c9b3dc9a731e7b18d90101b86e46e66b","t":"Determine quanto a pedra sobe acima da borda do penhasco antes de parar."}
+{"k":"31ca7db4bc9a4d5dcc81b8e129f5d5cd","t":"Distância = subida + (subida + 25 m)."}
+{"k":"38e82bbf9499fa1369d68f48fbf5fa87","t":"A subida é $h=v_0^2/2g=400/20=20$ m. Depois, a pedra cai $20+25=45$ m até o solo. O comprimento total da trajetória é $20+45=65$ m (o deslocamento seria de apenas 25 m para baixo, o que é um distrator)."}
+{"k":"b31f776b494f605ac0b7a8da15f44033","t":"Uma partícula parte do repouso em $t=0$ e move-se ao longo de uma reta com aceleração $a=ct$, onde $c$ é uma constante. Seja $d_1$ a distância que ela percorre entre $t=0$ e $t=1$ s, e $d_2$ a distância entre $t=1$ s e $t=2$ s. Quanto vale $d_2/d_1$?"}
+{"k":"ef2d127de37b942baad06145e54b0c61","t":"5"}
+{"k":"7902699be42c8a8e46fbbb4501726517","t":"7"}
+{"k":"4b227777d4dd1fc61c6f884f48641d02","t":"4"}
+{"k":"2c624232cdd221771294dfbb310aca00","t":"8"}
+{"k":"dfaa5800676aac78e09c831d8a05179b","t":"Integre a aceleração duas vezes, usando as condições iniciais."}
+{"k":"b3b82337a3cd3d22c962c82a243bbc5c","t":"A posição cresce como uma potência de $t$; descubra qual."}
+{"k":"7dffb87ee4f65f66850e66601d30edf1","t":"Calcule $x(1)$, $x(2)$ e forme $(x(2)-x(1))/x(1)$."}
+{"k":"1de2cfe14e26544f95eb5132bea7c80e","t":"De $a=ct$ e do repouso em $t=0$: $v=ct^2/2$ e $x=ct^3/6$. Então $d_1=c/6$ e $d_2=c(8-1)/6=7c/6$. Logo $d_2/d_1=7$. (A resposta 3 valeria para aceleração constante, e 8 é $x(2)/x(1)$.)"}
+{"k":"651a908954d9ebe14d72ec2744d6ebbf","t":"Um projétil é lançado de um terreno plano e cai no solo a 60 m de distância. No ponto mais alto, está 20 m acima do solo. Considere $g=10\\ \\text{m/s}^2$ e despreze a resistência do ar. Qual era sua velocidade de lançamento?"}
+{"k":"51d03d2a7c5b22d42c5e8cc9f3e61eea","t":"25 m/s"}
+{"k":"d0ed14a3252c9764f0967ed499582b21","t":"35 m/s"}
+{"k":"900ed174ce1e64c0e1a7d8883bade89e","t":"30 m/s"}
+{"k":"a5b2df1fa3892eb5b9b91dd5f404bd1d","t":"20 m/s"}
+{"k":"538ab4b3a3b2db2f7a4572de74b11042","t":"15 m/s"}
+{"k":"42b8fbbc317694c4d1022e8352d3b23c","t":"A altura máxima determina a velocidade vertical inicial, que determina o tempo de voo."}
+{"k":"e6ffe6c620f19ebea1d2d742b3aa14ed","t":"$v_y=\\sqrt{2gH}$, $T=2v_y/g$, $v_x=R/T$; depois combine."}
+{"k":"001cbc3a5002e2763db6cb89f4f349d7","t":"$v_y=\\sqrt{2\\cdot10\\cdot20}=20$ m/s, então o tempo de voo é $T=2v_y/g=4$ s. Então $v_x=60/4=15$ m/s. A velocidade de lançamento é $\\sqrt{15^2+20^2}=25$ m/s."}
+{"k":"e3291659942dacec24d13914d4a5ed8d","t":"Um barco tem velocidade de 5 m/s em relação à água parada. Ele atravessa um rio de 120 m de largura com correnteza uniforme de 3 m/s, e o piloto o conduz de modo que o barco chegue ao ponto da margem oposta exatamente em frente ao ponto de partida. Quanto tempo dura a travessia?"}
+{"k":"6ddfbe757a3737dad631f65eada86f8f","t":"15 s"}
+{"k":"beca8ec4907c89415f9c4f42603b3e1a","t":"60 s"}
+{"k":"1422c6b064e0e207519ca19d568efc63","t":"30 s"}
+{"k":"8432db07a137e839ad94526bbf3fa4d5","t":"24 s"}
+{"k":"00422c824fe2e30510e75e1de931df1e","t":"40 s"}
+{"k":"146a3c929e4365d2ced96e9aee6af692","t":"Que componente da velocidade do barco em relação à água deve anular a correnteza?"}
+{"k":"5594f41da7404d2fea1145db0aa219e1","t":"Parte dos 5 m/s é gasta para anular a correnteza de 3 m/s; o que sobra atravessa o rio."}
+{"k":"a10135143d433c2e217612484463544e","t":"Velocidade de travessia $=\\sqrt{5^2-3^2}$."}
+{"k":"224cd576996462e4baa89821b341c631","t":"Para ir em linha reta para o outro lado, a componente da velocidade do barco rio acima deve ser igual a 3 m/s. A componente restante, perpendicular ao rio, é $\\sqrt{5^2-3^2}=4$ m/s. Tempo $=120/4=30$ s. (24 s é o tempo se o barco apontasse diretamente para a outra margem e fosse arrastado rio abaixo.)"}
+{"k":"f420fbc5e788cdecd477a502f53817d8","t":"Uma pedra é solta do repouso do alto de uma torre e cai livremente ($g=10\\ \\text{m/s}^2$). Durante os últimos 2.0 s de queda, ela percorre 60 m. Qual é a altura da torre?"}
+{"k":"6f63135582a9c51e7d39f540e907b572","t":"80 m"}
+{"k":"4f458acf18f1f7a43e4f0d743156b838","t":"60 m"}
+{"k":"15ee1559a43deccad681a4f4b369ac5c","t":"125 m"}
+{"k":"6c0310bcab30d77e5dc1085afe7969da","t":"100 m"}
+{"k":"6b9e6f101ac4cb2046d4e35d96e1b267","t":"Seja $t$ o tempo total de queda; escreva a distância percorrida no tempo $t$ e no tempo $t-2$."}
+{"k":"19d127804790fafd7ba0b2f2d1c67ddf","t":"A distância dos últimos 2 s é a diferença entre essas duas expressões."}
+{"k":"fe02c3e25815c073f566a553aeef2c3b","t":"$\\tfrac12 g t^2-\\tfrac12 g(t-2)^2=60$."}
+{"k":"db5c2962bac4413cb83a4114ba1363eb","t":"Com $h=5t^2$, os últimos 2 s dão $5t^2-5(t-2)^2=20t-20=60$, então $t=4$ s. Então $h=5\\cdot16=80$ m."}
+{"k":"4e2155cb271403b53c22b83c16924463","t":"Um bloco é lançado para cima num plano inclinado áspero de ângulo $\\theta$, para momentaneamente e depois desliza de volta até o ponto de partida. O coeficiente de atrito cinético é $\\mu=\\tfrac12\\tan\\theta$. Qual é a razão (tempo deslizando para baixo)/(tempo deslizando para cima)?"}
+{"k":"b71be43b02045b8b4173d0bc2a348d09","t":"$2$"}
+{"k":"1b65c648e3566876e3af03395e859b3c","t":"$\\sqrt2$"}
+{"k":"8035778d63572bc78d92d0941246a13e","t":"$\\sqrt3$"}
+{"k":"4744619e242f97cd64e0c3fa5235121a","t":"$3$"}
+{"k":"72bc3c1b3553a71d525d8715f4963adf","t":"$1$"}
+{"k":"8efa59a10baa97e0b6fbeaa12e80cab2","t":"As duas viagens cobrem a mesma distância, e cada uma começa ou termina em repouso no ponto de inversão."}
+{"k":"1ecf2818e7b0b1a15fe3ea8b6eb4918e","t":"Para distâncias iguais a partir do repouso, $t\\propto 1/\\sqrt a$."}
+{"k":"639c5a82750cda748eac506542605f2c","t":"Subida: $a_u=g(\\sin\\theta+\\mu\\cos\\theta)$; descida: $a_d=g(\\sin\\theta-\\mu\\cos\\theta)$."}
+{"k":"83d9ed2bd1447462b8689e3a94874502","t":"Com $\\mu\\cos\\theta=\\tfrac12\\sin\\theta$: $a_u=\\tfrac32 g\\sin\\theta$ e $a_d=\\tfrac12 g\\sin\\theta$. A distância $d=\\tfrac12 a t^2$ é a mesma nos dois sentidos, então $t_d/t_u=\\sqrt{a_u/a_d}=\\sqrt3$."}
+{"k":"66e05c8291606d06786ed8a113bf4993","t":"Um bloco de 2 kg está sobre uma mesa horizontal e ligado, por um fio leve que passa por uma polia leve e sem atrito na borda da mesa, a um bloco de 3 kg pendurado livremente. O coeficiente de atrito cinético entre o bloco de 2 kg e a mesa é 0.25. Considere $g=10\\ \\text{m/s}^2$. Qual é a tração no fio enquanto os blocos se movem?"}
+{"k":"cba7c2860fc1939d74cc7bf8c1232017","t":"12 N"}
+{"k":"e72bf95316430b59978caeed99b18c53","t":"18 N"}
+{"k":"d93f44f2877fdd9e025854da2c74e337","t":"Escreva a segunda lei de Newton separadamente para cada bloco; eles têm a mesma aceleração e a mesma tração."}
+{"k":"b6a9831ec3555aae72858444acb154e2","t":"O atrito sobre o bloco da mesa é $\\mu m g$."}
+{"k":"d805495f75c2808be5065ab3900c256e","t":"$30-T=3a$ e $T-5=2a$."}
+{"k":"06562bb7d62a48081d7fd14eee21c9da","t":"O atrito é $0.25\\cdot2\\cdot10=5$ N. Somando $30-T=3a$ e $T-5=2a$, obtém-se $25=5a$, então $a=5$ m/s$^2$ e $T=30-15=15$ N. (12 N seria o resultado sem atrito.)"}
+{"k":"3dc1bc88546758d2163d40aae72b13ab","t":"Um bloco de 1 kg está sobre um bloco de 4 kg, que repousa num piso sem atrito. O coeficiente de atrito estático entre os dois blocos é 0.50. Uma força horizontal $F$ é aplicada ao bloco de 4 kg. Qual é o maior $F$ para o qual os blocos se movem juntos sem deslizar? ($g=10\\ \\text{m/s}^2$)"}
+{"k":"df368f7593ed6775df53634a0727f0c6","t":"5 N"}
+{"k":"82f27838b3b65de2df842d069fcf1739","t":"25 N"}
+{"k":"5a92070a38856124acc559a4365e2aa4","t":"50 N"}
+{"k":"300e445fb21ba1faab70ca0a1e5d0bb0","t":"Só o atrito estático pode acelerar o bloco de cima."}
+{"k":"08e30f8d19c7b286a41255e65d78468d","t":"Determine a maior aceleração que o bloco de cima pode ter."}
+{"k":"4659a72465b87177c080c36657c15db6","t":"Depois aplique $F=(m+M)a_{\\max}$ ao sistema inteiro."}
+{"k":"4847de11b429b25290881bafbac4471a","t":"A aceleração máxima do bloco de cima é $a=\\mu_s g=5$ m/s$^2$. Para o par compartilhá-la, $F=(1+4)(5)=25$ N. O valor 5 N é apenas a força de atrito máxima, que não é a força aplicada."}
+{"k":"63b36b632af115cbaef6cbe86f88e537","t":"Dentro de um elevador que acelera para cima a $2\\ \\text{m/s}^2$, um bloco de 2 kg está pendurado no teto por um fio, e um bloco de 3 kg está pendurado no bloco de 2 kg por um segundo fio. Considere $g=10\\ \\text{m/s}^2$. Qual é a tração no fio de baixo (entre os dois blocos)?"}
+{"k":"4ba8125386d797001cca94554160572e","t":"60 N"}
+{"k":"c36626ba6bb39dafd0edf3c520c200be","t":"36 N"}
+{"k":"83a539d62ce6bf222cfeacd061e4420d","t":"Que blocos o fio de baixo precisa acelerar?"}
+{"k":"e77f53e2861ccf6fc913502320432899","t":"Só o bloco de 3 kg está pendurado no fio de baixo."}
+{"k":"6d46e727ebdbaade943d11064c8a0121","t":"$T-m g=m a$ com $a=+2$ para cima."}
+{"k":"d2b13382749f9edab2fd9f92b765f760","t":"Para o bloco de 3 kg: $T-30=3(2)$, então $T=36$ N. (O fio de cima suporta $5\\cdot12=60$ N; 30 N seria a tração sem a aceleração do elevador.)"}
+{"k":"e010ea50c8f3b9ae8e3fd5833e452103","t":"Um objeto em queda sofre um arrasto do ar proporcional ao quadrado de sua velocidade, $F=kv^2$. Sua velocidade terminal é 40 m/s. Para que velocidade o módulo de sua aceleração para baixo é igual a $g/4$?"}
+{"k":"a7f9377888c69b770a8d19c86d2fe26d","t":"34.6 m/s"}
+{"k":"e52bf51eec99486c80581a08c1b3161a","t":"10 m/s"}
+{"k":"b87dac3dfebcd9d54a53c2fbdf21da30","t":"38 m/s"}
+{"k":"489bfb4080bb8af24b9bac9b174f339c","t":"Na velocidade terminal, o arrasto é igual ao peso; use isso para eliminar $k$."}
+{"k":"f9c6601f98f14a603e4cceb9e76c9c7a","t":"Escreva $ma=mg-kv^2$ e expresse-a usando $v_t$."}
+{"k":"d3a38ca3bf5ace610b7c906197d35aa8","t":"$a=g\\,(1-v^2/v_t^2)$."}
+{"k":"7ceb3fa4160b5eb04639820044264c01","t":"Como $kv_t^2=mg$, $a=g(1-v^2/v_t^2)$. Fazendo $a=g/4$, obtém-se $v^2=\\tfrac34 v_t^2$, então $v=40\\sqrt{3}/2\\approx34.6$ m/s. (30 m/s seria a resposta para arrasto proporcional a $v$.)"}
+{"k":"2703ecabd01084cc7a7a78eb0e782e45","t":"Um bloco de 0.50 kg comprime uma mola ($k=200$ N/m) em 0.30 m sobre uma mesa horizontal e é solto. Depois de deixar a mola, atravessa um trecho áspero de 1.0 m (coeficiente de atrito cinético 0.40) e então sobe uma rampa sem atrito. Considere $g=10\\ \\text{m/s}^2$. Que altura máxima acima da mesa ele atinge?"}
+{"k":"a0ee598117946759c39ce8bcb378d779","t":"1.8 m"}
+{"k":"571d56e7558b41316710c61b2f0ec5fe","t":"2.0 m"}
+{"k":"0a88a2009498c104434d984d2b19ee58","t":"1.0 m"}
+{"k":"a28389bac2d723722f8c246173133377","t":"0.90 m"}
+{"k":"887b57565cb9452b899ff3e6a7d516d1","t":"1.4 m"}
+{"k":"50851059667d7c8c4158a091bce125e9","t":"Use energia: para onde vai a energia armazenada na mola?"}
+{"k":"ebbe125ea5da20c8a3b1029def164c21","t":"O atrito remove $\\mu m g d$ de energia no trecho áspero."}
+{"k":"229dc3f29bb977c6e278a9eae47d60ce","t":"$\\tfrac12 kx^2-\\mu m g d=mgh$."}
+{"k":"03e6c836c28d8501faa70a16e1ba3515","t":"Energia da mola $=\\tfrac12(200)(0.3)^2=9$ J. O atrito remove $0.4\\cdot0.5\\cdot10\\cdot1.0=2$ J. Os 7 J restantes tornam-se $mgh=5h$, então $h=1.4$ m. (1.8 m ignora o atrito.)"}
+{"k":"428c6f523947c31ad2658cb0753dd3d9","t":"O motor de um carro de 1000 kg fornece 40 kW constantes às rodas motrizes. A força resistiva total que se opõe ao movimento é constante e igual a 1000 N. Qual é a aceleração do carro quando sua velocidade é 10 m/s?"}
+{"k":"b61a0ef4abd7084e2fb9324af053cdde","t":"3.0 m/s$^2$"}
+{"k":"672ee8f4ce674a9f0b0672c19bb80cce","t":"1.0 m/s$^2$"}
+{"k":"c04afc90fd18dbd168fe7f5be5e1f07b","t":"2.0 m/s$^2$"}
+{"k":"514a05577fc0d868a0cd3e3120247584","t":"4.0 m/s$^2$"}
+{"k":"9431167745bfa45c53a26271fb86f444","t":"0.4 m/s$^2$"}
+{"k":"83964713c56b36a422412ebe6e5cfae1","t":"A potência e a velocidade juntas determinam a força motriz."}
+{"k":"c59745c07cbef8abf5e6d6e4d40ee0ff","t":"A força resultante é a força motriz menos a resistência."}
+{"k":"757205942265b4253ed31a7aa35fd012","t":"$F=P/v$, depois $a=(F-f)/m$."}
+{"k":"bc13d63679b3c2074319eb1726580662","t":"Força motriz $F=P/v=40000/10=4000$ N. Força resultante $=4000-1000=3000$ N, então $a=3.0$ m/s$^2$. (4.0 m/s$^2$ esquece a resistência.)"}
+{"k":"66e0bc76d81d3acea8ff5844d72d1359","t":"Uma corrente uniforme de massa 8.0 kg e comprimento 2.0 m está sobre uma mesa horizontal sem atrito, com um quarto de seu comprimento pendurado para fora da borda, mantida em repouso. Quanto trabalho é necessário para puxar lentamente a corrente inteira para cima da mesa? ($g=10\\ \\text{m/s}^2$)"}
+{"k":"dd93d9166f8f347bc62f2cd2fc417cc9","t":"40 J"}
+{"k":"4b3cd0f3ca43ef228d323524711ac0d1","t":"5 J"}
+{"k":"6b23525f990dbf2124c23a9b8f250b5e","t":"2.5 J"}
+{"k":"b29b87c8f46ff828594774412d53b4f4","t":"10 J"}
+{"k":"aae717a5ca37d0697da1a99f67cf7bda","t":"20 J"}
+{"k":"54590187be78a54c689aa303eace88bb","t":"Só a parte pendurada precisa ser levantada, e pedaços diferentes sobem distâncias diferentes."}
+{"k":"2dd58f0ab6b51a1ed40b2fae48d396fd","t":"Trate a parte pendurada como uma massa pontual em seu centro."}
+{"k":"9edfdb101228747c9e3506c3621e1038","t":"A parte pendurada tem massa $M/4$ e seu centro está $L/8$ abaixo da borda."}
+{"k":"f53b1cb7fe5feeb2fa5167871299e854","t":"A parte pendurada tem massa de 2 kg e comprimento de 0.5 m; seu centro de massa está 0.25 m abaixo da borda. Levantá-la até o nível da mesa exige $W=(2)(10)(0.25)=5$ J. (10 J resultaria de levantar tudo pelos 0.5 m inteiros.)"}
+{"k":"70f596a134c93408f2f8cd5129e9ba0c","t":"Um pêndulo de massa $m$ está pendurado num fio leve de comprimento $L$. Ele é solto do repouso com o fio formando um ângulo de $60^\\circ$ com a vertical. Qual é a tração no fio quando a massa passa pelo ponto mais baixo?"}
+{"k":"bb4d643141800a85af379005abdc9be3","t":"$1.5\\,mg$"}
+{"k":"56ae44fcfcf9a4f7a6a42545970ed409","t":"$2.5\\,mg$"}
+{"k":"7de09a00a6c03141938e216b7b6ec184","t":"$2mg$"}
+{"k":"9b92e1b2e40bd5948ecf1e83c66c76c7","t":"$mg$"}
+{"k":"ad9e1cfc6d3275823449a71b1c269e75","t":"$3mg$"}
+{"k":"8f984f5a0f9ded3e74f7ffacbd984c0e","t":"A conservação da energia dá a velocidade no ponto mais baixo."}
+{"k":"8ac28042ad5a74a7a3e4f02d645a2362","t":"No ponto mais baixo, a força resultante para cima fornece a força centrípeta."}
+{"k":"068285352958dc0a82c1774beb86c956","t":"$v^2=2gL(1-\\cos60^\\circ)$ e $T-mg=mv^2/L$."}
+{"k":"feb22acab3707217f4c1d1d6742a5d10","t":"A massa desce $L(1-\\cos60^\\circ)=L/2$, então $v^2=gL$. No ponto mais baixo, $T-mg=mv^2/L=mg$, o que dá $T=2mg$. (3mg é o resultado para soltura a partir da horizontal.)"}
+{"k":"c6bd1d65defae907e84f6ce0faa9bc09","t":"Um pequeno bloco desliza sem atrito, a partir do repouso, por uma pista que leva a um loop circular vertical de raio $R$. Ele é solto de uma altura $h$ acima do ponto mais baixo do loop. Para que valor de $h/R$ a pista empurra o bloco com uma força igual a $mg$ quando o bloco está no topo do loop?"}
+{"k":"b8736b999909049671d0ea075a42b308","t":"2.5"}
+{"k":"d4735e3a265e16eee03f59718b9b5d03","t":"2"}
+{"k":"8a199b120cf400d69c300e1dd6eacdc8","t":"3.5"}
+{"k":"baf0ef6b477522b92f8b04844b13c093","t":"No topo, tanto a gravidade quanto a força normal apontam para o centro."}
+{"k":"72a44b477d18c7ef4d9594b29c2ec2ed","t":"Use a conservação da energia para relacionar a velocidade no topo com $h$."}
+{"k":"a3b281101b3ee1f58e41516cfd4c0371","t":"$N+mg=mv^2/R$ com $v^2=2g(h-2R)$."}
+{"k":"f98e91e3b79255783162ca5ebbf84da4","t":"No topo, $N+mg=mv^2/R$. Com $N=mg$, $v^2=2gR$. A energia dá $v^2=2g(h-2R)$, então $h-2R=R$ e $h=3R$. (2.5 apenas mal manteria o contato, $N=0$.)"}
+{"k":"a2dabe35d8bf9b0d60e12e97804713eb","t":"Um bloco de massa $m$ movendo-se com velocidade $v$ sofre uma colisão elástica frontal com um bloco parado de massa $3m$ numa superfície sem atrito. Que fração da energia cinética original é transportada pelo bloco de $3m$ após a colisão?"}
+{"k":"4f5d1010d013b62737194a73733b546f","t":"$1/4$"}
+{"k":"889c09a260e3d0781398d1a27d6c8ce9","t":"$3/4$"}
+{"k":"4526300ede1fee5ea60f6d5663095e93","t":"$3/8$"}
+{"k":"3f22c2f1206a6016436652a21518d9e9","t":"$1/2$"}
+{"k":"d6fda9d7d8d45ea0f93e29797b6c1f41","t":"Use a conservação do momento linear junto com o fato de que uma colisão elástica frontal inverte a velocidade relativa."}
+{"k":"c105ce8dfac91e01e1a018a54bfe9fa8","t":"Determine a velocidade final do bloco pesado em termos de $v$."}
+{"k":"b39ecdfd099bdd790be2aa1e627a14b4","t":"$v_2=2m\\,v/(m+3m)$."}
+{"k":"4a14f35e2aff3523d6040996dea85162","t":"Numa colisão elástica com um alvo parado, $v_2=\\dfrac{2m}{m+3m}v=v/2$. Sua energia cinética é $\\tfrac12(3m)(v/2)^2=\\tfrac38 mv^2$, comparada com a inicial $\\tfrac12 mv^2$. A fração é $3/4$."}
