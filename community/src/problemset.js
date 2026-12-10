@@ -33,7 +33,7 @@ export function psStep(user, problem, score) {
   return {user: user.rating + ku * (score - expect), adj: Math.max(-ADJ_MAX, Math.min(ADJ_MAX, problem.adj - kp * (score - expect))), expect};
 }
 const round = x => Math.round(x);
-const ID_RE = /^[a-z]{3,10}-\d{4}(?:-\d)?-[A-Za-z0-9]{1,6}$/;
+const ID_RE = /^[a-z]{3,12}-\d{4}(?:-\d)?-[A-Za-z0-9]{1,6}(?:-[A-Za-z0-9]{1,8}){0,2}$/;
 
 export function createProblemsetRouter({needUser, limit, now, bad}) {
   async function userRow(env, id) {
