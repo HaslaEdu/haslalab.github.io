@@ -6,6 +6,10 @@ gh command.  For every file: skipped when the release already holds an asset of 
 its source, checked to be a PDF and uploaded.  A source that fails is reported and left for the next run.
 A file with "converted" (a path under tools/theory/converted/) is a PDF made from a .doc/.docx original (its "url"):
 the committed PDF is uploaded as it is, so the release serves the same bytes ("sha256") that were transcribed.
+
+A file with "convert": "doc" has a Word source (.doc/.docx, e.g. the older CPhO papers on cpho.pku.edu.cn): it is
+downloaded and converted with LibreOffice (soffice --headless --convert-to pdf; the workflow installs it with the
+fonts the conversion used) before the upload.
 """
 import glob
 import json
@@ -37,12 +41,29 @@ def assets(tag, cache={}):
     return cache[tag]
 
 
-def fetch(url, path):
+def convert(url, path):
+    """Download a Word document and convert it to the PDF `path` with LibreOffice."""
+    ext = '.docx' if url.lower().split('?')[0].endswith('.docx') or url.lower().endswith('e=.docx') else '.doc'
+    src = path[:-4] + ext
+    err = fetch(url, src, pdf=False)
+    if err:
+        return err
+    r = subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', os.path.dirname(path), src],
+                       capture_output=True, text=True, timeout=600)
+    os.remove(src)
+    if r.returncode or not os.path.exists(path):
+        return 'conversion failed: ' + (r.stderr or r.stdout).strip()[:160]
+    return None
+
+
+def fetch(url, path, pdf=True):
     for i in range(3):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/pdf,*/*'})
             with urllib.request.urlopen(req, timeout=180) as r, open(path, 'wb') as f:
                 f.write(r.read())
+            if not pdf:
+                return None
             with open(path, 'rb') as f:
                 head = f.read(1024)
             if b'%PDF' not in head:
@@ -83,7 +104,7 @@ def main():
                         done.append(name)
                     continue
                 local = os.path.join(tmp, name)
-                err = fetch(f['url'], local)
+                err = convert(f['url'], local) if f.get('convert') == 'doc' else fetch(f['url'], local)
                 if not err and os.path.getsize(local) > 95e6:
                     err = 'too large'
                 if err:
