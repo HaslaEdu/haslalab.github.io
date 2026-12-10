@@ -1,0 +1,83 @@
+{
+ "comp": "cphoprelim",
+ "prefix": "CPhOP",
+ "abbr": "CPhO R1",
+ "full": {
+  "ko": "중국 물리 올림피아드 (예선)",
+  "en": "Chinese Physics Olympiad (preliminary round)"
+ },
+ "since": 1984,
+ "scope": {
+  "ko": "국가 · 중국 (1차 · 예선)",
+  "en": "National · China (first round)"
+ },
+ "about": "Paper of the first round (预赛, preliminary) of the Chinese Physics Olympiad (全国中学生物理竞赛): multiple choice, fill-in and worked problems. The official site (cpho.pku.edu.cn) gives these papers only as .doc; PDFs from the archive kept by Ye Bangjiao at USTC (staff.ustc.edu.cn), which hold the statements and the reference solutions.",
+ "checked": "2026-12-10",
+ "sources": [
+  "https://cpho.pku.edu.cn/ckzl/qgjssthjd.htm",
+  "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/"
+ ],
+ "officialWebsite": "https://cpho.pku.edu.cn/",
+ "years": [
+  {
+   "y": 2015,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2015_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/32-1.pdf",
+     "bytes": 2638867,
+     "sha256": "6e68ddbd5e5be65c1df97871baecc5d6039cc4ddbc067adaa7086665ef7e4681"
+    }
+   ],
+   "note": "32nd CPhO, first round (2015-09): scanned paper, statements only (USTC, Ye Bangjiao). The official site gives this year only as .doc."
+  },
+  {
+   "y": 2014,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2014_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/31-1.pdf",
+     "bytes": 2199001,
+     "sha256": "f35641871f71f41f349b94d95d00e0995e8cc67643b065438cfc37eba940f51f",
+     "contains_solutions": true
+    },
+    {
+     "file": "CPhOP_2014_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/31-1.pdf",
+     "bytes": 2199001,
+     "sha256": "f35641871f71f41f349b94d95d00e0995e8cc67643b065438cfc37eba940f51f"
+    }
+   ],
+   "note": "31st CPhO, first round (2014-09): the paper (pages 1-8) followed by the reference solutions (pages 9-16) in one file (USTC, Ye Bangjiao). The official site gives this year only as .doc."
+  }
+ ],
+ "missing": [
+  {
+   "y": 2017,
+   "why": "USTC file 34-1.pdf holds only the reference solutions and marking scheme, no statements; official site has .doc only"
+  }
+ ]
+}

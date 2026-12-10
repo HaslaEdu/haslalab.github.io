@@ -1227,7 +1227,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="purpose.js?v=30dfb9bf63f8"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=01398762bab8"></script>
+<script src="site-catalogue.js?v=1974ca55e7af"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -4690,6 +4690,8 @@ const OFFICIAL_WEBSITES={
   baupc:"https://liquids.seas.harvard.edu/oleg/competition/",
   physcup:"https://physicscup.ee/",
   cpho:"https://cpho.pku.edu.cn/",
+  cphoprelim:"https://cpho.pku.edu.cn/",
+  cphosemi:"https://cpho.pku.edu.cn/",
   rupho:"https://vserosolimp.edsoo.ru/physics",
   ruphow:"https://vserosolimp.edsoo.ru/physics",
   ruphox:"https://vserosolimp.edsoo.ru/physics",
@@ -4996,12 +4998,12 @@ const LOGO_FILES = {cmo:"cmo.svg",plancks:"plancks.svg"};
 const ARCHIVE_FLAGS={
   aupho:"au", bpho:"gb", bphoii:"gb", fma:"us", inpho:"in", obf:"br", soif:"br",
   spho:"sg", sphotst:"sg", twpho:"tw", usapho:"us", vntst:"vn", vpho:"vn",
-  azpho:"az", capphysics:"ca", cpho:"cn", dpho:"de", efo:"ee", jeea:"in", jeem:"in", jpho:"jp", onf:"ro", osn:"id", panpho:"hk", physicsbowl:"us", polpho:"pl", swpho:"ch",
+  azpho:"az", capphysics:"ca", cpho:"cn", cphoprelim:"cn", cphosemi:"cn", dpho:"de", efo:"ee", jeea:"in", jeem:"in", jpho:"jp", onf:"ro", osn:"id", panpho:"hk", physicsbowl:"us", polpho:"pl", swpho:"ch",
   rupho:"ru", ruphow:"ru", ruphox:"ru", ruphoy:"ru"
 };
 const LOGO_ORGANIZERS = {
   eotvos:["외트뵈시 물리학회","Roland Eotvos Physical Society"],
-  baupc:["하버드 대학교","Harvard University"],cpho:["중국물리학회","Chinese Physical Society"],
+  baupc:["하버드 대학교","Harvard University"],cpho:["중국물리학회","Chinese Physical Society"],cphoprelim:["중국물리학회","Chinese Physical Society"],cphosemi:["중국물리학회","Chinese Physical Society"],
   usaaao:["미국 천문학 및 천체물리학 기구","USA Astronomy and Astrophysics Organization"],
   kumc:["대한수학회","Korean Mathematical Society"],cmo:["중국수학회","Chinese Mathematical Society"],
   azpho:["아제르바이잔 교육연구원","Institute of Education of Azerbaijan"],
@@ -5173,7 +5175,7 @@ function viewOriginalHome(){
 
 /* competitions the English site does not show (they stay on the Korean site): no card, no count, and a link to one
    goes to the subject's list */
-const EN_HIDDEN=new Set(["cpho"]);
+const EN_HIDDEN=new Set(["cpho","cphoprelim","cphosemi"]);
 const compShown=key=>!(lang==="en"&&EN_HIDDEN.has(key));
 const CONTEST_STAGES={
   vpho:{stage:"selection",key:"vntst",labels:[["전국 예선","National preliminary"],["국가대표 선발전 (VN TST)","Team selection (VN TST)"]]},
@@ -5196,7 +5198,7 @@ function contestStageNav(key,year=""){
 }
 /* the competitions by subject; each subject shows the logo of its leading olympiad */
 const SUBJ=[
-  {k:"phys", ko:"물리", en:"Physics", logo:"ipho", comps:["ipho","apho","eupho","nbpho","ispho","opho","rmph","usapho","gpho","izho","fipho","bpo","oibf","iypt","wopho","physcup","ortvay","eotvos","plancks","baupc","cpho","rupho","kphe","obf","twpho","inpho","fma","bpho","bphoii","vpho","vntst","aupho","efo","onf","azpho","osn","soif","spho","sphotst","panpho","dpho","jpho","polpho","swpho","capphysics","physicsbowl"]},
+  {k:"phys", ko:"물리", en:"Physics", logo:"ipho", comps:["ipho","apho","eupho","nbpho","ispho","opho","rmph","usapho","gpho","izho","fipho","bpo","oibf","iypt","wopho","physcup","ortvay","eotvos","plancks","baupc","cpho","cphosemi","cphoprelim","rupho","kphe","obf","twpho","inpho","fma","bpho","bphoii","vpho","vntst","aupho","efo","onf","azpho","osn","soif","spho","sphotst","panpho","dpho","jpho","polpho","swpho","capphysics","physicsbowl"]},
   {k:"chem", ko:"화학", en:"Chemistry", logo:"icho", comps:["icho","imcho","kmchc","usnco"]},
   {k:"bio", ko:"생물", en:"Biology", logo:"ibo", comps:["ibo","mskbo","usabo"]},
   {k:"earth", ko:"지구과학", en:"Earth science", logo:"ieso", comps:["ieso","useso","ceso","jeso"]},
