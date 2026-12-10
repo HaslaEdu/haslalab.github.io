@@ -171,7 +171,8 @@
       <fieldset class="pp-step" data-step="2"><legend><span data-for="student">${T('어떤 과목을 공부하나요? (여러 개)','Which subjects do you study? (choose any)')}</span><span data-for="teacher" hidden>${T('어떤 과목을 가르치나요? (여러 개)','Which subjects do you teach? (choose any)')}</span></legend>
         <div class="pp-chips pp-subjs">${SUBJECTS.map(p=>chip('checkbox','ppsubj',p,subs.has(p.k),lang)).join('')}</div></fieldset>
       <fieldset class="pp-step" data-step="3"><legend><span data-for="student">${T('무엇을 준비하나요?','What are you preparing for?')}</span><span data-for="teacher" hidden>${T('무엇을 가르치나요?','What do you teach?')}</span></legend>
-        <div class="pp-chips pp-tracks"></div></fieldset>
+        <div class="pp-chips pp-tracks"></div>
+        <p class="pp-sub" data-for="student">${T('고른 목표에 맞춰 오늘의 문제가 나오고, 같은 목표를 고른 사람끼리 레이팅 순위를 겨룹니다. 목표는 나중에 설정 → 학습에서 바꿀 수 있고, 바꾸면 지금 레이팅을 바탕으로 새 목표의 시작 레이팅을 정합니다.','Today\'s problems follow the goal you pick, and you are ranked against others with the same goal. You can change it later in Settings → Learning; your current rating then sets your starting rating at the new goal.')}</p></fieldset>
       <p class="pp-need" role="alert" hidden></p>
       </div>
       <div class="pp-acts"><button type="button" class="pp-skip" data-pp="skip">${T('나중에','Later')}</button><button type="button" class="pp-back" data-pp="back">${T('이전','Back')}</button><button type="submit" class="pp-go">${T('다음','Next')}</button></div>

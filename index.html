@@ -1224,7 +1224,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=84724b6f128c"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=d9ed1fd8a5df"></script>
+<script src="purpose.js?v=cf2420ea507e"></script>
 <script src="league-view.js?v=3cfafbaf396f"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=aa420b8ab925"></script>
@@ -1238,12 +1238,12 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=b61a5f9a39b4"></script>
+<script src="site-ux.js?v=dd379d8349bb"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=266ab3df1319"></script>
-<script src="problemset.js?v=99fca948da4f"></script>
+<script src="problemset.js?v=109838a243a9"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
@@ -11417,7 +11417,7 @@ function viewAchievements(){
   const ko=lang==="ko",S=window.HL_HOME_SHOW;
   return `<div class="shell"><div class="phead"><h1>${ko?"업적":LX("Achievements")}</h1>
     <div class="sub">${ko?"이 기기와 계정의 기록으로 셉니다. 업적 하나마다 0.1토큰을 드려요(계정당 한 번). 조건을 숨긴 업적도 있어요.":LX("Counted from this device and your account. Each achievement earns 0.1 token, once per account. Some keep their requirement hidden.")}</div></div>
-    <p class="hm-more"><a href="#/rating">${ko?"목표별 레이팅 순위":LX("Rating ranking by goal")} →</a> · <a href="#/problems?tab=rank">${ko?"기출 레이팅 순위":LX("Olympiad problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
+    <p class="hm-more"><a href="#/rating">${ko?"레이팅 순위":LX("Rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
     <section class="hm-ach"><div class="hm-ach-box all">${S?S.achievementsHtml(lang):""}</div></section></div>`;
 }
 /* ── the weekly league's all-time ranking (#/ranking): rebirths, then league, then total league XP (league.js) ── */
@@ -11442,25 +11442,23 @@ async function mountLeagueRanking(generation){
     ${last>1?`<nav class="lg-pager" aria-label="${ko?"쪽":"Pages"}">${page>1?`<a class="cmbtn" href="#/ranking?page=${page-1}">← ${ko?"이전":"Previous"}</a>`:""}<span>${page} / ${last}</span>${page<last?`<a class="cmbtn" href="#/ranking?page=${page+1}">${ko?"다음":"Next"} →</a>`:""}</nav>`:""}
     <p class="lg-acts" style="margin-top:14px"><a class="lg-btn" href="#/learn/practice?mode=league">${ko?"내 리그 보기":"My league"}</a></p>`;
 }
-/* ── the rating ranking by goal (#/rating?lv=L4): each study level ranks its own learners by that level's daily rating
-   (practice-progress.js goalRanking). A member is listed under the goal practised last, so the goals never overlap. ── */
+/* ── the rating ranking (#/rating): learners are ranked only against others with the same goal — the goal chosen at
+   sign-up and changed in Settings → Learning (hlStudyLevel) — by that goal's daily rating (practice-progress.js
+   goalRanking). A member is listed under the goal practised last, so the goals never overlap. ── */
 const GOAL_RANK=[["L1","고등학교","High school"],["L2","AP","AP"],["L3","경시대회","Competitions"],["L4","올림피아드","Olympiad"],["L5","대학 물리","University physics"]];
 function goalRankLevel(){
-  const q=new URLSearchParams(location.hash.split("?")[1]||""),v=q.get("lv");
-  if(/^L[1-5]$/.test(v||""))return v;
   try{const s=localStorage.getItem("hlStudyLevel");if(/^L[1-5]$/.test(s||""))return s;}catch(e){}
   return "L1";
 }
 function viewGoalRanking(){
-  const ko=lang==="ko",lv=goalRankLevel();
+  const ko=lang==="ko",lv=goalRankLevel(),g=GOAL_RANK.find(x=>x[0]===lv),goalName=g?(ko?g[1]:LX(g[2])):lv;
   return `<div class="shell gr-page"><style>.gr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.gr-tabs a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:inherit;text-decoration:none;font-size:14px}.gr-tabs a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}:root[data-theme=dark] .gr-tabs a.on{color:#15121c}
 .gr-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.gr-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}.gr-list li:last-child{border-bottom:0}.gr-list li.me{background:var(--accent-soft)}
 .gr-rk{font-weight:800;text-align:center}.gr-who{display:flex;align-items:center;gap:8px;min-width:0}.gr-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr-n{font-size:13px;color:var(--muted)}.gr-rt{font:800 15px/1 ui-monospace,monospace}.gr-mine{margin:8px 0}</style>
-    <div class="phead"><h1>${ko?"목표별 레이팅 순위":"Rating ranking by goal"}</h1>
-    <p class="learn-tool-copy">${ko?"학습 목표마다 따로 매기는 순위입니다. 오늘의 문제에서 그 목표로 레이팅을 받은 답이 5개 이상이면 올라갑니다. 한 사람은 가장 최근에 푼 목표의 순위에만 나옵니다.":"Each study goal has its own ranking. You appear once you have five rated answers in today's problems at that goal, and only under the goal you practised most recently."}</p></div>
-    <nav class="gr-tabs" aria-label="${ko?"목표":"Goal"}">${GOAL_RANK.map(([k,a,b])=>`<a href="#/rating?lv=${k}" class="${k===lv?"on":""}"${k===lv?' aria-current="page"':""}>${ko?a:LX(b)}</a>`).join("")}</nav>
+    <div class="phead"><h1>${ko?"레이팅 순위":LX("Rating ranking")}</h1>
+    <p class="learn-tool-copy">${ko?`같은 목표(<b>${esc(goalName)}</b>)를 고른 사람끼리의 순위입니다. 오늘의 문제에서 레이팅을 받은 답이 5개 이상이면 올라갑니다. 목표는 <a href="#/me/settings?section=learning">설정 → 학습</a>에서 바꿀 수 있어요.`:`${LX("Ranked only against others with the same goal")}: <b>${esc(goalName)}</b>. ${LX("You appear once you have five rated answers in today's problems.")} <a href="#/me/settings?section=learning">${LX("Change your goal in Settings → Learning.")}</a>`}</p></div>
     <div id="grBox"><p role="status">${ko?"불러오는 중…":"Loading…"}</p></div>
-    <p class="hm-more"><a href="#/problems?tab=rank">${ko?"올림피아드 기출 레이팅 순위":LX("Olympiad problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p></div>`;
+    <p class="hm-more"><a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p></div>`;
 }
 async function mountGoalRanking(generation){
   const box=document.getElementById("grBox");if(!box)return;
@@ -11515,7 +11513,7 @@ function setDocTitle(first, second){
   else if(first==="community")   parts.push(d.navComm);
   else if(first==="problems")    parts.push(lang==="ko"?"올림피아드 기출":"Olympiad problems");
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
-  else if(first==="rating")      parts.push(lang==="ko"?"목표별 레이팅 순위":"Rating ranking by goal");
+  else if(first==="rating")      parts.push(lang==="ko"?"레이팅 순위":"Rating ranking");
   else if(first==="achievements")parts.push(lang==="ko"?"업적":"Achievements");
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);

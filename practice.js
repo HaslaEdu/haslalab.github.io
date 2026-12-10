@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',goalPick:'목표',goalPlaced:'수준 찾기 완료',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv}, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',goalPick:'목표',goalPlaced:'수준 찾기 완료',goalNow:'내 목표',goalChange:'설정에서 바꾸기',goalNote:'같은 목표를 고른 사람끼리 레이팅 순위를 겨룹니다',goalCarried:'목표를 바꿔서, 이전 목표의 레이팅을 바탕으로 시작 레이팅을 정했습니다. 처음 10문제는 크게 움직이며 빠르게 맞춰집니다.',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv}, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',goalPick:'Goal',goalPlaced:'Level found',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagResume:'Continue ({n} done)',diagExpQ:'{lv}: how much have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',goalPick:'Goal',goalPlaced:'Level found',goalNow:'Your goal',goalChange:'Change in Settings',goalNote:'You are ranked against others with the same goal',goalCarried:'You changed goal, so your starting rating here comes from your rating at the previous goal. The first ten problems move it in big steps so it settles quickly.',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagResume:'Continue ({n} done)',diagExpQ:'{lv}: how much have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -900,18 +900,39 @@
       due:dueNow(),once:onceDue(),wrong:saved.wrong,recent:saved.recent,solved:solvedMap(),seed:String(saved.profile?.at||'')+'|'+today(),lang:state.lang,fmt:fmtOf,can:canFmt});
     return{chosen:plan.items,status:unitStatus([...new Set(items.map(i=>i.u))]),notes:plan.notes,pool:plan.pool};
   }
-  /* the goal row above today's picks: every level of this curriculum, the current one marked, a tick on the ones whose
-     placement is done. Placement runs once per goal; switching to a goal already placed goes straight to its picks */
+  /* the goal line above today's picks: the goal set at sign-up (Settings → Learning changes it), not a picker here */
   function goalBar(){
-    const cur=studyLevel();
-    return `<nav class="goalbar" aria-label="${esc(tr('goalPick'))}"><span class="glabel">${tr('goalPick')}</span><div class="gchips">${levelsHere().map(L=>`<button type="button" class="gchip" data-goal="${L.key}" aria-pressed="${L.key===cur}">${esc(nameOf(L.name))}${placedAt(L.key)?' <i aria-label="'+esc(tr('goalPlaced'))+'">✓</i>':''}</button>`).join('')}</div></nav>`;
+    const cur=levelsHere().find(L=>L.key===studyLevel());
+    return `<nav class="goalbar goalline" aria-label="${esc(tr('goalNow'))}"><span class="glabel">${tr('goalNow')}</span><b class="gnow">${esc(cur?nameOf(cur.name):studyLevel())}</b><a class="gchange" href="/#/me/settings?section=learning" target="_top">${tr('goalChange')}</a><small class="gnote">${tr('goalNote')}${state.goalCarried?' · '+tr('goalCarried'):''}</small></nav>`;
   }
-  function wireGoalBar(){
-    $('app').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{if(b.dataset.goal===studyLevel())return;saved.studyLevel=b.dataset.goal;dailyEnsure(saved.studyLevel);delete saved.customOpts?.source;save();todayHome();});
+  function wireGoalBar(){}
+  /* a change of goal: when the new goal has no rating of its own yet, it starts from the old goal's ratings (each field's,
+     kept inside the new goal's range) instead of a fresh placement test; the account hears them as placement verdicts */
+  function carryGoal(from,to){
+    if(!from||from===to||placedAt(to)||!H.LEVEL_STEPS[to])return false;
+    const src=Object.entries(saved.dailyR).filter(([k,d])=>k.startsWith(from+'.')&&Number.isFinite(d?.r)).map(([k,d])=>[k.slice(from.length+1),d.r]);
+    const base=saved.dailyR[from];
+    const fields=src.length?src:((base?.n|0)>0&&Number.isFinite(base.r)?DIAG_FIELDS.map(f=>[f,base.r]):[]);
+    if(!fields.length)return false;
+    const [lo,hi]=H.dailyBounds(to),at=Math.floor(Date.now()/1000);
+    for(const [f,r0] of fields){const r=Math.round(Math.max(lo,Math.min(hi,r0))*10)/10;
+      saved.dailyR[to+'.'+f]={r,n:0,dir:0,at};
+      saved.queue.push({item_id:'diag-daily-'+f,mode:'diag',unit:diagUnits(f)[0]||'mechanics/kinematics',step:Math.max(1,Math.min(10,(r-1000)/100)),result:'place',at,ctx:'placement',level:to});}
+    saved.dailyR[to]={r:H.dailyComposite(saved.dailyR,to),n:0,dir:0,at};
+    return true;
   }
+  function setGoal(lv){
+    const from=studyLevel();if(!/^L[1-5]$/.test(lv||'')||lv===from&&saved.studyLevel===lv)return;
+    if(carryGoal(from,lv))state.goalCarried=true;
+    saved.studyLevel=lv;dailyEnsure(lv);delete saved.customOpts?.source;save();scheduleSync();
+    try{localStorage.setItem('hlStudyLevel',lv);localStorage.setItem('hlStudyLevelV','2');}catch(e){}
+  }
+  /* the site's setting (hlStudyLevel, chosen at sign-up and in Settings) is the goal; follow it when it changed */
+  function followSiteGoal(){try{const v=localStorage.getItem('hlStudyLevel')||'';if(/^L[1-5]$/.test(v)&&v!==studyLevel())setGoal(v);}catch(e){}}
   async function todayHome(){
     /* the first visit: the four level cards, then the first problem (the full questions stay in Settings) */
     if(!saved.profile){quickStart();return;}
+    followSiteGoal();
     state.mode='today';state.session=null;paintTabs();paintStats();tellUnit('');
     /* the first daily problems wait for the placement test at this level: each field gets its rating first */
     if(!placedAt(studyLevel())){
@@ -2812,7 +2833,7 @@
     $('app').innerHTML=`<section class="session onboard"><div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${tr('lvTitle')}</span></div>
       <h2>${tr('lvPick')}</h2><p class="src">${tr('lvIntro')}</p><div class="obopts">${levelCards(studyLevel())}</div></section>`;
     $('quit').onclick=todayHome;
-    $('app').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{saved.studyLevel=b.dataset.level;dailyEnsure(saved.studyLevel);delete saved.customOpts?.source;save();todayHome();});
+    $('app').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{setGoal(b.dataset.level);todayHome();});
     reportHeight();
   }
   /* the problems a set can draw from: each source tagged (from) so the filter can tell them apart */
