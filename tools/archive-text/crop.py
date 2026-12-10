@@ -25,12 +25,25 @@ MAX_SIDE = 1800
 
 
 def page_size(pdf, page):
-    out = subprocess.run(['pdfinfo', '-f', str(page), '-l', str(page), str(pdf)], check=True, capture_output=True).stdout.decode('utf-8', 'replace')
+    """Size of the page as pdftoppm renders it: the MediaBox (pdftoppm's default, which may be larger than the
+    CropBox that pdfinfo reports as "size"), turned by /Rotate (90 or 270 degrees swaps the sides)."""
+    out = subprocess.run(['pdfinfo', '-box', '-f', str(page), '-l', str(page), str(pdf)], check=True, capture_output=True).stdout.decode('utf-8', 'replace')
+    size, media, rot = None, None, 0
     for line in out.splitlines():
-        if line.startswith(f'Page') and 'size:' in line:
+        if not line.startswith('Page'):
+            continue
+        if 'size:' in line:
             p = line.split('size:')[1].split()
-            return float(p[0]), float(p[2])
-    raise RuntimeError('page size not found')
+            size = float(p[0]), float(p[2])
+        elif 'MediaBox:' in line:
+            x0, y0, x1, y1 = (float(v) for v in line.split('MediaBox:')[1].split()[:4])
+            media = abs(x1 - x0), abs(y1 - y0)
+        elif 'rot:' in line:
+            rot = int(float(line.split('rot:')[1].split()[0])) % 360
+    size = media or size
+    if size is None:
+        raise RuntimeError('page size not found')
+    return (size[1], size[0]) if rot in (90, 270) else size
 
 
 def trim(path):
