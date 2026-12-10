@@ -1,0 +1,510 @@
+{
+ "_note": "English-label variants (<fig>_en.png, recorded as figures[].variants.en). To redo one: copy <fig>.png to <fig>_en.png, then python3 tools/archive-text/relabel.py tools/archive-text/relabel/cpho-r-002.json --only <id>/<fig>_en, and update variants.en (sha256, size).",
+ "cphosemi-2017-T/fig5a_en": [
+  {
+   "box": [
+    520,
+    1376,
+    760,
+    1440
+   ],
+   "text": "Figure a",
+   "font": "serif"
+  }
+ ],
+ "cphosemi-2017-T/fig5b_en": [
+  {
+   "box": [
+    200,
+    535,
+    380,
+    599
+   ],
+   "text": "Figure b",
+   "font": "serif"
+  }
+ ],
+ "cphosemi-2016-T/fig2_en": [
+  {
+   "box": [
+    0,
+    22,
+    78,
+    212
+   ],
+   "text": "Gauge column",
+   "rot": 90
+  },
+  {
+   "box": [
+    232,
+    18,
+    398,
+    74
+   ],
+   "text": "Filling port"
+  },
+  {
+   "box": [
+    800,
+    10,
+    1030,
+    78
+   ],
+   "text": "Water tank",
+   "bg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "cphosemi-2016-T/fig5a_en": [
+  {
+   "box": [
+    398,
+    8,
+    532,
+    80
+   ],
+   "text": "Cord"
+  },
+  {
+   "box": [
+    700,
+    4,
+    990,
+    64
+   ],
+   "text": "Plastic rod",
+   "align": "right"
+  },
+  {
+   "box": [
+    328,
+    392,
+    592,
+    452
+   ],
+   "text": "Ring electrodes"
+  },
+  {
+   "box": [
+    600,
+    518,
+    790,
+    582
+   ],
+   "text": "Graphene"
+  },
+  {
+   "box": [
+    350,
+    580,
+    480,
+    636
+   ],
+   "text": "Cord"
+  },
+  {
+   "box": [
+    628,
+    748,
+    815,
+    812
+   ],
+   "text": "Plastic rod"
+  },
+  {
+   "box": [
+    380,
+    1038,
+    690,
+    1102
+   ],
+   "text": "Fig. a. Unstretched"
+  }
+ ],
+ "cphosemi-2016-T/fig5b_en": [
+  {
+   "box": [
+    40,
+    298,
+    500,
+    364
+   ],
+   "text": "Fig. b. A gap after stretching"
+  }
+ ],
+ "cphosemi-2016-T/fig6a_en": [
+  {
+   "box": [
+    0,
+    128,
+    102,
+    190
+   ],
+   "text": "Photon",
+   "align": "left",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    6,
+    280,
+    178,
+    342
+   ],
+   "text": "Photo-\ncathode",
+   "align": "left",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    202,
+    222,
+    322,
+    282
+   ],
+   "text": "Electron",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    606,
+    212,
+    875,
+    272
+   ],
+   "text": "n dynodes",
+   "font": "sans-bold",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    1120,
+    22,
+    1245,
+    82
+   ],
+   "text": "Anode",
+   "font": "sans-bold",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    598,
+    640,
+    698,
+    709
+   ],
+   "text": "Fig. a"
+  }
+ ],
+ "cphosemi-2016-T/fig6b_en": [
+  {
+   "box": [
+    138,
+    192,
+    358,
+    314
+   ],
+   "text": "Initial direction\nof emitted\nelectrons",
+   "align": "left",
+   "font": "sans-bold",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    2,
+    372,
+    240,
+    432
+   ],
+   "text": "Dynode i",
+   "align": "left",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    1042,
+    382,
+    1343,
+    446
+   ],
+   "text": "Dynode i+1",
+   "font": "sans-bold",
+   "align": "left",
+   "mode": "inpaint",
+   "dark": 200
+  },
+  {
+   "box": [
+    605,
+    782,
+    720,
+    848
+   ],
+   "text": "Fig. b"
+  }
+ ],
+ "cphosemi-2014-T/fig1_en": [
+  {
+   "box": [
+    436,
+    92,
+    617,
+    246
+   ],
+   "text": "Oscillating\ndrop",
+   "font": "serif",
+   "size": 46
+  }
+ ],
+ "cphosemi-2014-T/fig5_en": [
+  {
+   "box": [
+    30,
+    280,
+    175,
+    355
+   ],
+   "text": "Disc",
+   "font": "serif",
+   "size": 44
+  },
+  {
+   "box": [
+    440,
+    438,
+    660,
+    505
+   ],
+   "text": "Convex lens",
+   "font": "serif",
+   "size": 44
+  },
+  {
+   "box": [
+    770,
+    438,
+    935,
+    505
+   ],
+   "text": "Stop",
+   "font": "serif",
+   "size": 44
+  },
+  {
+   "box": [
+    1000,
+    438,
+    1173,
+    505
+   ],
+   "text": "Screen",
+   "font": "serif",
+   "align": "right",
+   "size": 44
+  }
+ ],
+ "cphosemi-2014-T/fig6_en": [
+  {
+   "box": [
+    320,
+    5,
+    810,
+    75
+   ],
+   "text": "N rotatable metal plates",
+   "font": "serif",
+   "size": 50
+  },
+  {
+   "box": [
+    230,
+    720,
+    745,
+    789
+   ],
+   "text": "N+1 fixed metal plates",
+   "font": "serif",
+   "size": 50
+  }
+ ],
+ "cphosemi-2014-T/fig7_en": [
+  {
+   "box": [
+    1560,
+    120,
+    1800,
+    195
+   ],
+   "text": "Metal plate",
+   "font": "serif",
+   "align": "left",
+   "size": 40
+  },
+  {
+   "box": [
+    1565,
+    410,
+    1800,
+    560
+   ],
+   "text": "Outer\ntungsten\nwires",
+   "font": "serif",
+   "align": "left",
+   "size": 40
+  },
+  {
+   "box": [
+    1540,
+    705,
+    1800,
+    780
+   ],
+   "text": "Metal plate",
+   "font": "serif",
+   "align": "left",
+   "size": 40
+  },
+  {
+   "box": [
+    470,
+    860,
+    640,
+    935
+   ],
+   "text": "Target",
+   "font": "serif",
+   "size": 40
+  },
+  {
+   "box": [
+    570,
+    980,
+    730,
+    1050
+   ],
+   "text": "Support",
+   "font": "serif",
+   "size": 40
+  },
+  {
+   "box": [
+    840,
+    955,
+    1170,
+    1030
+   ],
+   "text": "Inner tungsten wires",
+   "font": "serif",
+   "size": 40
+  }
+ ],
+ "cphoprelim-2014-T/fig2_en": [
+  {
+   "box": [
+    36,
+    16,
+    106,
+    82
+   ],
+   "text": "left",
+   "align": "left",
+   "size": 40
+  },
+  {
+   "box": [
+    850,
+    14,
+    936,
+    84
+   ],
+   "text": "right",
+   "align": "right",
+   "size": 40
+  }
+ ],
+ "cphoprelim-2014-T/fig7_en": [
+  {
+   "box": [
+    30,
+    266,
+    200,
+    314
+   ],
+   "text": "Crossroads",
+   "align": "left"
+  },
+  {
+   "box": [
+    342,
+    252,
+    403,
+    470
+   ],
+   "text": "Waiting zone",
+   "rot": 270,
+   "mode": "inpaint",
+   "dark": 200,
+   "size": 30
+  },
+  {
+   "box": [
+    520,
+    280,
+    660,
+    336
+   ],
+   "text": "Right lane",
+   "mode": "inpaint",
+   "dark": 200,
+   "size": 34
+  },
+  {
+   "box": [
+    326,
+    474,
+    460,
+    530
+   ],
+   "text": "Stop line",
+   "mode": "inpaint",
+   "dark": 200,
+   "size": 32
+  }
+ ],
+ "cphoprelim-2014-T/fig8_en": [
+  {
+   "box": [
+    32,
+    8,
+    100,
+    72
+   ],
+   "text": "left",
+   "align": "left",
+   "size": 40
+  },
+  {
+   "box": [
+    664,
+    4,
+    756,
+    70
+   ],
+   "text": "right",
+   "align": "right",
+   "size": 40
+  }
+ ]
+}
