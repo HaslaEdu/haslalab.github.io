@@ -585,6 +585,10 @@
   /* ── modes: Korean exams (graded), books & university (problem bank, self-marked), competitions (PDF, self-marked) ── */
   const BANK_API='https://haslalab-problem-bank.haslalab.workers.dev';
   const PDF_HOST=/^https:\/\/haslalab-pdf\.haslalab\.workers\.dev\/pdf\//;
+  /* some archive PDFs print each problem with its solution right after it (Eötvös reports, "Combined" translations,
+     papers whose solution link is the same file): never offer those as the problem paper, only behind the solution link */
+  const bareUrl=u=>String(u||'').split('#')[0];
+  const combinedPdf=(u,sols)=>!!u&&(/_TS\.pdf|Combined|HistoricalReport/i.test(bareUrl(u))||(sols||[]).some(x=>x&&bareUrl(x)===bareUrl(u)));
   const BANK_FIELDS=[['classical_mechanics','고전역학','Classical mechanics'],['electromagnetism','전자기학','Electromagnetism'],['oscillations_waves','진동과 파동','Oscillations and waves'],
     ['optics','광학','Optics'],['thermodynamics','열역학','Thermodynamics'],['statistical_mechanics','통계역학','Statistical mechanics'],['quantum_mechanics','양자역학','Quantum mechanics'],
     ['special_relativity','특수 상대성','Special relativity'],['general_relativity','일반 상대성','General relativity'],['mathematical_methods','수리물리','Mathematical methods']];
@@ -767,12 +771,15 @@
     }).join('');
   }
   function paperShow(item){
-    const s=state.session,daily=isDaily(s),ko=state.lang==='ko',pref=ko&&item.paperKo?item.paperKo:item.paper,sol=ko&&item.solKo?item.solKo:item.sol;
-    const langs=[[item.paper,langLabel('en','English')],...(item.paperKo?[[item.paperKo,langLabel('ko','한국어')]]:[])].filter(([u])=>u);
+    const s=state.session,daily=isDaily(s),ko=state.lang==='ko',solUrls=[item.sol,item.solKo].filter(Boolean);
+    /* a paper printed with its solutions is offered only as the solution */
+    const langs=[[item.paper,langLabel('en','English')],...(item.paperKo?[[item.paperKo,langLabel('ko','한국어')]]:[])].filter(([u])=>u&&!combinedPdf(u,solUrls));
+    const pref=(ko&&langs.find(([u])=>u===item.paperKo)||langs[0]||[])[0];
+    const sol=(ko&&item.solKo)||item.sol||(combinedPdf(ko&&item.paperKo||item.paper,solUrls)?(ko&&item.paperKo||item.paper):'');
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>${diagBanner(s)}
       ${item.whole?`<p class="src pwhole">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
-      <div class="langrow">${tr('paper')}: ${langs.map(([u,l])=>`<button type="button" class="${u===pref?'cur':''}" data-pdf="${esc(u)}">${l} PDF</button>`).join('')} <a href="${esc(pref)}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
+      ${pref?`<div class="langrow">${tr('paper')}: ${langs.map(([u,l])=>`<button type="button" class="${u===pref?'cur':''}" data-pdf="${esc(u)}">${l} PDF</button>`).join('')} <a href="${esc(pref)}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>`:''}
       <div class="q" id="qtext"><p class="src">${tr('loading')}</p></div>
       <div id="pdf" class="pdf" hidden role="document" aria-label="${esc(contestLabel(item.c)+' '+item.year+' '+item.code)}"><p class="src">${tr('loading')}</p></div>
       <div id="feedback"></div>${toolsHtml({id:item.id,kind:'contest',c:item.c})}
@@ -785,7 +792,7 @@
     paperText(item).then(html=>{
       if(state.paperJob!==job||!$('qtext'))return;
       if(html){$('qtext').innerHTML=html;$('app').querySelector('.pwhole')?.remove();typeset($('qtext'));$('app').querySelectorAll('[data-pdf]').forEach(b=>b.classList.remove('cur'));}
-      else{$('qtext').remove();$('pdf').hidden=false;showPdf(pref);}
+      else if(pref){$('qtext').remove();$('pdf').hidden=false;showPdf(pref);}else $('qtext').innerHTML=`<p class="src">${tr('failed')}</p>`;
       reportHeight();
     });
     $('app').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{$('pdf').hidden=false;showPdf(b.dataset.pdf);$('openPdf').href=b.dataset.pdf;$('app').querySelectorAll('[data-pdf]').forEach(x=>x.classList.toggle('cur',x===b));});
@@ -858,8 +865,11 @@
     const doneId=item?item.id:p.id,paceItem={id:doneId,s:c.step},tItem={id:doneId,kind:'contest',c:key};
     /* the skill it counts toward: its physics unit (practice/contest-units.json), the contest only for a whole paper */
     const skillUnit=state.contestUnits?.[doneId]||'contest/'+key;
-    const langs=Object.entries(p.papers).filter(([,u])=>safe(u)),pref=langs.find(([l])=>l===state.lang)||langs[0];
-    const sols=Object.entries(p.sols||{}).filter(([,u])=>safe(u));
+    const solsAll=Object.entries(p.sols||{}).filter(([,u])=>safe(u)),solUrls=solsAll.map(([,u])=>u);
+    const all=Object.entries(p.papers).filter(([,u])=>safe(u)),langs=all.filter(([,u])=>!combinedPdf(u,solUrls)),pref=langs.find(([l])=>l===state.lang)||langs[0];
+    if(!item&&!pref){if(s){s.n--;next();}else contestHome();return;}
+    /* a combined paper (problems with their solutions) stays reachable, but only as a solution */
+    const sols=[...solsAll,...all.filter(([l,u])=>combinedPdf(u,solUrls)&&!solsAll.some(([,v])=>bareUrl(v)===bareUrl(u))&&!solsAll.some(([k])=>k===l))];
     /* paper codes read as words: T theory, Ti the invitational round's theory, T1… the first paper; T3 inside a paper is problem 3 */
     const paperName=k=>{const ko=state.lang==='ko',m=String(k||'').match(/^T(\d*)(i?)$/);if(!m)return k;
       const inv=m[2]?(ko?'초청 라운드 ':'Invitational '):'',out=inv+(m[1]?(ko?`이론 ${m[1]}`:`Theory ${m[1]}`):(ko?'이론':'Theory'));return ko?out:tx(out);};
@@ -874,7 +884,7 @@
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(nameOf(c.name))}</span>${daily?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(s.current)}`:''}<span class="lvl">${esc(label)}</span>${title?`<span>${esc(title)}</span>`:''}${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/setTotal(s))}%"></i></span><span>${s.n}/${setTotal(s)}</span>`:''}${paceHtml(paceItem)}</div>${diagBanner(s)}
       ${item?`<div class="q" id="qtext">${body}</div>`:''}
-      <div class="langrow">${tr('paper')}: ${langs.map(([l,u])=>`<button type="button" class="${!item&&l===pref[0]?'cur':''}" data-pdf="${esc(u)}">${L[l]||l} PDF</button>`).join('')} <a href="${esc(pref[1])}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
+      ${pref?`<div class="langrow">${tr('paper')}: ${langs.map(([l,u])=>`<button type="button" class="${!item&&l===pref[0]?'cur':''}" data-pdf="${esc(u)}">${L[l]||l} PDF</button>`).join('')} <a href="${esc(pref[1])}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>`:''}
       <div id="pdf" class="pdf"${item?' hidden':''} role="document" aria-label="${esc(nameOf(c.name))} ${esc(label)}"><p class="src">${tr('loading')}</p></div>
       ${daily?'<div id="hints"></div>':''}<div id="feedback"></div>
       ${toolsHtml(tItem)}
