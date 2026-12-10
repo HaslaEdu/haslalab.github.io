@@ -1214,7 +1214,9 @@
   /* the daily problems' settings: the newer of the account's (GET /api/me/learner) and this browser's */
   /* the set by format: the learner's, else one made from the daily goal (half multiple choice, about a third short
      answer, the rest written), leaving out the formats they unticked before counts existed */
-  const mixFor=(P,n)=>{const g=Math.max(1,Math.min(50,n||10)),w=Math.max(1,Math.round(g*0.2)),sh=Math.round(g*0.3),m={mc:Math.max(0,g-w-sh),short:sh,written:w};
+  /* the default format mix: most choices at school levels; at olympiad and university levels real problems are written
+     ones with a final answer, so mostly written and some short answers, no choices (which only the site's own sets have) */
+  const mixFor=(P,n)=>{const g=Math.max(1,Math.min(50,n||10)),hi=/^L[45]$/.test(studyLevel()),w=hi?Math.max(1,Math.round(g*0.7)):Math.max(1,Math.round(g*0.2)),sh=hi?g-w:Math.round(g*0.3),m={mc:Math.max(0,g-w-sh),short:sh,written:w};
     for(const f of H.PREF_FORMATS)if(!P.formats.includes(f))m[f]=0;return H.mixTotal(m)?m:{...H.DEFAULT_MIX};};
   const prefsNow=()=>{const P=H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({});return P.mix?P:{...P,mix:mixFor(P,dailyGoal())};};
   /* the account's country, else the one this device kept from the first-visit sheet */
@@ -2813,7 +2815,7 @@
     if(L.cur)parts.push(schoolItems().then(a=>a.map(i=>({...i,from:'track:cur'}))).catch(()=>[]));
     if(L.papers==='all'||L.papers?.length)parts.push(allPaperItems().then(a=>a.filter(i=>H.inLevel(i,key))).catch(()=>[]));
     if(L.calc)parts.push(allExamItems().then(a=>a.map(i=>({...i,from:'calc'}))).catch(()=>[]));
-    for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
+    if(L.trackDaily!==false)for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
     if(L.contests.length)parts.push(allContestItems().then(a=>a.filter(i=>L.contests.includes(i.c))).catch(()=>[]));
     return (await Promise.all(parts)).flat();
   }

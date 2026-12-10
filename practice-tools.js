@@ -93,8 +93,10 @@
       has:{ko:['AP Physics 1 · 2','AP Physics C: Mechanics · E&M'],en:['AP Physics 1 and 2','AP Physics C: Mechanics and E&M']},soon:{ko:[],en:[]}},
     {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma'],calc:false,contests:[],papers:['fma','physicsbowl','bpho','capphysics','kphe~b','kphe~c'],bank:false,written:true,
       has:{ko:['F=ma 형식','F=ma · Physics Bowl · BPhO · CAP 기출','한국 물리대회 중급 · 고급과정'],en:['F=ma style','F=ma, Physics Bowl, BPhO and CAP papers','Korean Physics Contest intermediate and advanced']},soon:{ko:[],en:[]}},
-    {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],papers:'all',bank:false,written:true,
-      has:{ko:['USAPhO 형식','하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['USAPhO style','Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
+    /* olympiad: today's problems are real olympiad problems only; the HaslaLab-written USAPhO-style set is far below this
+       level, so it stays under the exams tab (trackDaily:false) */
+    {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],trackDaily:false,calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],papers:'all',bank:false,written:true,
+      has:{ko:['하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
     {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc','eupho','opho','physcup'],papers:['baupc','plancks','ortvay','eupho','opho','nbpho','physcup','kphe~d'],bank:true,written:true,
       has:{ko:['대학 일반물리 형식','EuPhO · OPhO · NBPhO · Physics Cup','한국 물리대회 전문가과정','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','EuPhO, OPhO, NBPhO, Physics Cup','Korean Physics Contest expert course','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
   ];
