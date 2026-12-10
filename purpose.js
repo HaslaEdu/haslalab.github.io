@@ -30,7 +30,7 @@
     {k:'jee',ko:'JEE',en:'JEE',subKo:'JEE Main · Advanced',subEn:'JEE Main and JEE Advanced',links:[
       ['#/learn/practice?track=jeem','JEE Main 연습','JEE Main practice'],['#/learn/practice?track=jeea','JEE Advanced 연습','JEE Advanced practice'],
 ['#/inpho','INPhO 기출','INPhO papers']]},
-    {k:'univ',ko:'대학 물리',en:'University physics',subKo:'일반물리·대학생 대회',subEn:'Intro university physics and student contests',links:[
+    {k:'univ',ko:'전공 물리',en:'Physics major',subKo:'일반물리·대학생 대회',subEn:'Intro university physics and student contests',links:[
       ['#/learn/practice?track=univ','대학 일반물리 연습','Intro university practice'],['#/plancks','PLANCKS 기출','PLANCKS papers'],['#/ortvay','Ortvay 기출','Ortvay papers'],['#/physcup','Physics Cup','Physics Cup']]},
     {k:'school',ko:'고등학교 물리',en:'High-school physics',subKo:'나라별 교육과정에 맞춰',subEn:'Following your country’s curriculum',links:[
       ['#/learn/practice','오늘의 문제','Today’s problems'],['#/learn/practice?mode=tracks','내 교육과정 문제','My curriculum’s problems'],['#/learn/roadmap','로드맵','Roadmap'],['#/learn/guide','개념 노트','Concept notes'],['#/learn/lab','시뮬레이션','Simulations']]},
@@ -83,7 +83,7 @@
   /* the five as the sheet names them: not tied to physics, since the subjects are chosen beside them */
   const TRACK_LABEL={
     school:{ko:'고등학교 물리 (한국 교육과정)',en:'High-school physics (Korean curriculum)',subKo:'통합과학 · 물리학 Ⅰ · Ⅱ, 수능 · 내신 기출',subEn:'Integrated science, Physics I and II, CSAT and school exams'},
-    univ:{ko:'대학물리',en:'University physics',subKo:'일반물리 · 대학생 대회',subEn:'Intro university physics and student contests'},
+    univ:{ko:'전공 물리',en:'Physics major',subKo:'일반물리 · 대학생 대회',subEn:'Intro university physics and student contests'},
     ap:{ko:'AP',en:'AP',subKo:'AP Physics · Chemistry · Biology · Calculus',subEn:'AP Physics, Chemistry, Biology, Calculus'},
     jee:{ko:'JEE',en:'JEE',subKo:'JEE Main · Advanced',subEn:'JEE Main and Advanced'},
     contest:{ko:'경시대회',en:'Contests',subKo:'F=ma · AMC · USNCO · BPhO 1단계 등',subEn:'F=ma, AMC, USNCO, BPhO Round 1 and more'},
@@ -124,7 +124,7 @@
     {k:'L2',ko:'AP',en:'AP',subKo:'AP Physics 1 · 2 · C',subEn:'AP Physics 1, 2 and C'},
     {k:'L3',ko:'경시대회',en:'Competitions',subKo:'F=ma, Physics Bowl, BPhO, CAP, 물리대회 중급·고급',subEn:'F=ma, Physics Bowl, BPhO, CAP, KPhC intermediate and advanced'},
     {k:'L4',ko:'올림피아드',en:'Olympiad',subKo:'IPhO · APhO · USAPhO, 각국 올림피아드와 선발 시험',subEn:'IPhO, APhO, USAPhO, national olympiads and selection tests'},
-    {k:'L5',ko:'대학 물리',en:'University physics',subKo:'EuPhO · OPhO · NBPhO · Physics Cup, 물리대회 전문가, 교재 문제',subEn:'EuPhO, OPhO, NBPhO, Physics Cup, KPhC expert, textbook problems'}];
+    {k:'L5',ko:'전공 물리',en:'Physics major',subKo:'EuPhO · OPhO · NBPhO · Physics Cup, 물리대회 전문가, 교재 문제',subEn:'EuPhO, OPhO, NBPhO, Physics Cup, KPhC expert, textbook problems'}];
   const LEVEL_SET=new Set(LEVELS.map(l=>l.k)),LEVEL_KEY='hlStudyLevel';
   /* a level's usual goals, ticked for the reader when they reach the goals step */
   const LEVEL_GOALS={L1:['school','jee'],L2:['ap'],L3:['contest'],L4:['olympiad'],L5:['univ']};

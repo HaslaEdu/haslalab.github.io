@@ -146,7 +146,7 @@ export function updateRatingBy(rating, step, won, k = 32) {
    problems are easier); hints shrink a rise by a third each (three or more: no change) and never turn it into a fall.
    Kept inside the level's steps widened by one. A problem moves the rating once a day, and at most 60 a day. ── */
 /* five levels since 2026-12: high school, AP, competitions, olympiad, university (practice-tools.js STUDY_LEVELS) */
-export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [3, 7], L3: [5, 8], L4: [7, 10], L5: [7, 10] });
+export const LEVEL_STEPS = Object.freeze({ L1: [2, 7], L2: [3, 7], L3: [5, 8], L4: [6, 9], L5: [7, 10] });
 /* olympiad and university share a range and differ in where a new learner starts (practice-tools.js LEVEL_START) */
 export const LEVEL_START = Object.freeze({ L1: 1.5, L2: 2.5, L3: 4.5, L4: 6.5, L5: 8 });
 export const DAILY_K_FIRST = 48, DAILY_K = 20, DAILY_FIRST_N = 10, DAILY_RATED_PER_DAY = 60;

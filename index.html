@@ -11447,7 +11447,7 @@ async function mountLeagueRanking(generation){
 /* ── the rating ranking (#/rating): learners are ranked only against others with the same goal — the goal chosen at
    sign-up and changed in Settings → Learning (hlStudyLevel) — by that goal's daily rating (practice-progress.js
    goalRanking). A member is listed under the goal practised last, so the goals never overlap. ── */
-const GOAL_RANK=[["L1","고등학교","High school"],["L2","AP","AP"],["L3","경시대회","Competitions"],["L4","올림피아드","Olympiad"],["L5","대학 물리","University physics"]];
+const GOAL_RANK=[["L1","고등학교","High school"],["L2","AP","AP"],["L3","경시대회","Competitions"],["L4","올림피아드","Olympiad"],["L5","전공 물리","Physics major"]];
 function goalRankLevel(){
   try{const s=localStorage.getItem("hlStudyLevel");if(/^L[1-5]$/.test(s||""))return s;}catch(e){}
   return "L1";

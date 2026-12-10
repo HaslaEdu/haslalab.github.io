@@ -19,8 +19,8 @@
     exam:[LV('L2','AP','AP'),['#/learn/practice?mode=tracks&track=apcm',{ko:'AP Physics C: 역학',en:'AP Physics C: Mechanics'}],['#/learn/practice?mode=tracks&track=jeem',{ko:'JEE Main',en:'JEE Main'}]],
     olympiad1:[LV('L3','경시대회','Contests'),['#/learn/practice?mode=tracks&track=fma',{ko:'F=ma 형식',en:'F=ma style'}],LIST('레이팅 문제 목록','Rated problem list')],
     olympiad2:[LV('L4','올림피아드','Olympiad'),['#/learn/practice?mode=tracks&track=usapho',{ko:'USAPhO 형식',en:'USAPhO style'}],LIST('올림피아드 기출 (레이팅순)','Olympiad papers by rating'),['#/comps',{ko:'대회 아카이브',en:'Contest archive'}]],
-    undergrad:[LV('L5','대학 물리','University physics'),['#/learn/practice?mode=bank',{ko:'교재 · 대학 문제',en:'Textbook and university problems'}],['#/learn/compute',{ko:'계산물리',en:'Computational physics'}]],
-    upper:[LV('L5','대학 물리','University physics'),['#/learn/practice?mode=bank',{ko:'교재 · 대학 문제 (★4–5)',en:'Textbook problems (★4–5)'}]]
+    undergrad:[LV('L5','전공 물리','Physics major'),['#/learn/practice?mode=bank',{ko:'교재 · 대학 문제',en:'Textbook and university problems'}],['#/learn/compute',{ko:'계산물리',en:'Computational physics'}]],
+    upper:[LV('L5','전공 물리','Physics major'),['#/learn/practice?mode=bank',{ko:'교재 · 대학 문제 (★4–5)',en:'Textbook problems (★4–5)'}]]
   };
   const STAGE={start:{ko:'처음 배우는 물리',en:'A first physics course'},school:{ko:'고등학교 물리',en:'High-school physics'},exam:{ko:'입시: AP · JEE',en:'Entrance exams: AP, JEE'},
     olympiad1:{ko:'올림피아드 1단계: F=ma · 국내 예선',en:'Olympiad, first round: F=ma and national qualifiers'},olympiad2:{ko:'올림피아드 2단계: USAPhO · APhO · IPhO',en:'Olympiad, final rounds: USAPhO, APhO, IPhO'},
