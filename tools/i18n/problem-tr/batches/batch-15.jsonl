@@ -1,3 +1,70 @@
+{"k":"1621b53c776ddc638d92c652d5476eef","id":"fma-u4-002","role":"q","from":"en","text":"A 20 g bullet embeds itself in a 1.98 kg wooden block hanging from long light strings. The block-plus-bullet system swings up to a maximum height 0.20 m above its starting position. Take $g=10\\ \\text{m/s}^2$. What was the bullet's speed just before impact?"}
+{"k":"efdb47f7baba58239d0b0e5eddae19fb","id":"fma-u4-002","role":"choice","from":"en","text":"200 m/s"}
+{"k":"cf3ed3ec2989693f7848231be8edd97c","id":"fma-u4-002","role":"choice","from":"en","text":"100 m/s"}
+{"k":"a1ab55e53c90a31b5267107de922d75c","id":"fma-u4-002","role":"choice","from":"en","text":"400 m/s"}
+{"k":"177a472908b57f7f51cf69bea811221b","id":"fma-u4-002","role":"choice","from":"en","text":"198 m/s"}
+{"k":"318461bbe5be6f44ee5d2f568e28ecb2","id":"fma-u4-002","role":"hint","from":"en","text":"Split the problem into a very short collision and a later swing."}
+{"k":"1208adc4f297e59c84d96702c2b783de","id":"fma-u4-002","role":"hint","from":"en","text":"Momentum is conserved in the collision, energy in the swing."}
+{"k":"ac2ccf8643a8789fe85757833f6f6a31","id":"fma-u4-002","role":"hint","from":"en","text":"$v_{\\text{after}}=\\sqrt{2gh}$ and $m v=(m+M)v_{\\text{after}}$."}
+{"k":"ae297088437538784342f8eb2d5fbd25","id":"fma-u4-002","role":"solution","from":"en","text":"After the collision $v'=\\sqrt{2\\cdot10\\cdot0.2}=2$ m/s. Momentum: $0.02\\,v=2.00\\cdot2$, so $v=200$ m/s. (198 m/s comes from using only the block's mass.)"}
+{"k":"c9d3705088527971eb0e193aebaa1718","id":"fma-u4-003","role":"q","from":"en","text":"Sand falls vertically onto a horizontal conveyor belt at a steady rate of 5.0 kg/s. A motor keeps the belt moving at a constant 2.0 m/s. What power must the motor supply (ignore friction in the belt mechanism)?"}
+{"k":"7ad0d54a95c451c9457ae33d1e9008f3","id":"fma-u4-003","role":"choice","from":"en","text":"40 W"}
+{"k":"cb4047bbe68b88162bb885837ac85597","id":"fma-u4-003","role":"choice","from":"en","text":"10 W"}
+{"k":"845d98b98428368ec8d1c7ffdb31538b","id":"fma-u4-003","role":"choice","from":"en","text":"5 W"}
+{"k":"f6de24bde6576fa385902eccb1817a63","id":"fma-u4-003","role":"choice","from":"en","text":"2.5 W"}
+{"k":"0e5892c8460adb9a9a53769c61b44d16","id":"fma-u4-003","role":"hint","from":"en","text":"The sand has no horizontal speed on arrival and must be brought up to the belt speed."}
+{"k":"a3f84b2f07b63481dde2d87ea17beeae","id":"fma-u4-003","role":"hint","from":"en","text":"Use force $=\\mathrm{d}p/\\mathrm{d}t$, and then power $=Fv$."}
+{"k":"12a95f36eb2419bb4e66ad030d5a99b3","id":"fma-u4-003","role":"hint","from":"en","text":"$F=v\\,(\\mathrm{d}m/\\mathrm{d}t)$."}
+{"k":"ab9c2261060f267b6b357604d63dfaaa","id":"fma-u4-003","role":"solution","from":"en","text":"The belt must supply horizontal momentum to the sand at the rate $F=v\\,\\mathrm{d}m/\\mathrm{d}t=2\\cdot5=10$ N. The motor power is $Fv=10\\cdot2=20$ W. Only half of this, 10 W, ends up as kinetic energy of the sand; the rest is dissipated as the sand slips on the belt."}
+{"k":"37c045be7b744ab307e2121b80e02a09","id":"fma-u4-004","role":"q","from":"en","text":"A 2 kg cart moving at 3 m/s in the $+x$ direction collides with, and sticks to, a 1 kg cart moving at 4 m/s in the $+y$ direction on a frictionless horizontal surface. How much kinetic energy is lost in the collision?"}
+{"k":"a2a12916bee99bd00fb7bb0e61931e81","id":"fma-u4-004","role":"choice","from":"en","text":"12.5 J"}
+{"k":"56ee484916e25a66ce2f2ae84531a2cb","id":"fma-u4-004","role":"choice","from":"en","text":"6.0 J"}
+{"k":"1ba470000cde0315550812323c500573","id":"fma-u4-004","role":"choice","from":"en","text":"4.2 J"}
+{"k":"f26dd1df6db7c541afa83f4e5b74c41e","id":"fma-u4-004","role":"choice","from":"en","text":"8.3 J"}
+{"k":"eef67ba71ef803b5dd9ac0e664ab3612","id":"fma-u4-004","role":"choice","from":"en","text":"17 J"}
+{"k":"6d1834f96fd6b98f9280027504618340","id":"fma-u4-004","role":"hint","from":"en","text":"Momentum is a vector; conserve each component."}
+{"k":"a0399857208c508c3a756b0455318e85","id":"fma-u4-004","role":"hint","from":"en","text":"Find the total momentum, then the kinetic energy of the combined carts."}
+{"k":"476c42c00beadb7f13ad690ed593f282","id":"fma-u4-004","role":"hint","from":"en","text":"$K=p^2/2M$ with $p^2=6^2+4^2$."}
+{"k":"a7b8e21a8481012e832005511ef1d57d","id":"fma-u4-004","role":"solution","from":"en","text":"Initial energy $=\\tfrac12(2)(9)+\\tfrac12(1)(16)=17$ J. The total momentum is $(6,4)$ kg m/s, so $K_f=\\dfrac{36+16}{2\\cdot3}=\\dfrac{26}{3}\\approx8.67$ J. The loss is $17-8.67\\approx8.3$ J."}
+{"k":"c2f9f64b3d6e1e8d39ca894253d1ae16","id":"fma-u4-005","role":"q","from":"en","text":"A 0.20 kg ball strikes a smooth vertical wall at 10 m/s, with its velocity making $60^\\circ$ with the normal (perpendicular) to the wall. It rebounds elastically, with its speed unchanged. What is the magnitude of the impulse the wall gives the ball?"}
+{"k":"c2fe99b546e77af9b852838b518e0c37","id":"fma-u4-005","role":"choice","from":"en","text":"1.0 N s"}
+{"k":"36382bd9c7cc3dad4e9cbb6ed28d0832","id":"fma-u4-005","role":"choice","from":"en","text":"2.8 N s"}
+{"k":"88454a0808d25f1e23b752695726c9ae","id":"fma-u4-005","role":"choice","from":"en","text":"4.0 N s"}
+{"k":"b2d699de765e2b2a74a88efed43d9c33","id":"fma-u4-005","role":"choice","from":"en","text":"3.5 N s"}
+{"k":"e05fea702cb3bbcc474c27fc558677ff","id":"fma-u4-005","role":"choice","from":"en","text":"2.0 N s"}
+{"k":"a3349d4c0df1fb82a67111add9525b47","id":"fma-u4-005","role":"hint","from":"en","text":"A smooth wall can exert force only along the normal."}
+{"k":"333ff961e27b612795e235972f1866f6","id":"fma-u4-005","role":"hint","from":"en","text":"Which component of the ball's momentum reverses?"}
+{"k":"a76095523c139917cb36723606247762","id":"fma-u4-005","role":"hint","from":"en","text":"$J=2mv\\cos60^\\circ$."}
+{"k":"8a6aa91eb9af965c0d3da791af0d14e6","id":"fma-u4-005","role":"solution","from":"en","text":"Only the normal component of velocity reverses: $v_n=10\\cos60^\\circ=5$ m/s. The impulse is $J=2mv_n=2(0.2)(5)=2.0$ N s. (4.0 N s would be a head-on bounce; 3.5 N s uses $\\sin60^\\circ$.)"}
+{"k":"95fcba7c1e31ed5cfd11030e43e26576","id":"fma-u5-001","role":"q","from":"en","text":"A solid uniform sphere rolls without slipping down an incline whose slope has $\\sin\\theta=0.60$. Take $g=10\\ \\text{m/s}^2$. What is the acceleration of its center?"}
+{"k":"2eec7c08eaf2adfb122723ddc177e552","id":"fma-u5-001","role":"choice","from":"en","text":"6.0 m/s$^2$"}
+{"k":"58232e10716e8d622bf761b8ab787352","id":"fma-u5-001","role":"choice","from":"en","text":"2.5 m/s$^2$"}
+{"k":"8132c680f5f4bbe6888940a22b4f4ad4","id":"fma-u5-001","role":"choice","from":"en","text":"4.3 m/s$^2$"}
+{"k":"22b199f4b56b2d5d0772ea8640f54bdf","id":"fma-u5-001","role":"hint","from":"en","text":"Both friction and gravity contribute to the equations for translation and rotation."}
+{"k":"0a076f76c04454462c59d184390bbc60","id":"fma-u5-001","role":"hint","from":"en","text":"The rolling condition links $a$ and $\\alpha$."}
+{"k":"fd818e2616981fa35792f03282fa77f6","id":"fma-u5-001","role":"hint","from":"en","text":"$a=\\dfrac{g\\sin\\theta}{1+I/(mR^2)}$ with $I=\\tfrac25 mR^2$."}
+{"k":"758d66b5bd26340be8ca7d2d7296ac96","id":"fma-u5-001","role":"solution","from":"en","text":"For rolling, $a=\\dfrac{g\\sin\\theta}{1+I/mR^2}=\\dfrac{6}{1+2/5}=\\dfrac{30}{7}\\approx4.3$ m/s$^2$. (6.0 is a frictionless slide, 4.0 a solid disk, 3.0 a hoop.)"}
+{"k":"32988e22123e163fb9c649fe1d3e22b6","id":"fma-u5-002","role":"q","from":"en","text":"A frictionless turntable of moment of inertia $20\\ \\text{kg m}^2$ spins freely. A 40 kg person stands on it at 1.0 m from the axis, and the two rotate together. The person then walks slowly to the axis (treat the person as a point mass). What is the ratio (final kinetic energy)/(initial kinetic energy)?"}
+{"k":"e7f6c011776e8db7cd330b54174fd76f","id":"fma-u5-002","role":"choice","from":"en","text":"6"}
+{"k":"1e5bf6726018df79e4cfcdcca5a19d90","id":"fma-u5-002","role":"hint","from":"en","text":"What is conserved when the person walks inward, and what is not?"}
+{"k":"892701a30b969641fba31534266f6a59","id":"fma-u5-002","role":"hint","from":"en","text":"Kinetic energy can be written as $L^2/(2I)$."}
+{"k":"2e6e1da435d704be13848c3dd2999f14","id":"fma-u5-002","role":"hint","from":"en","text":"Initial $I=20+40(1)^2$, final $I=20$."}
+{"k":"a73514d609ccac7748f29fb0b6e4cf43","id":"fma-u5-002","role":"solution","from":"en","text":"Angular momentum is conserved. With $K=L^2/2I$, $K_f/K_i=I_i/I_f=(20+40)/20=3$. The extra energy comes from the work the person does walking inward against the (fictitious) outward push. (9 would result from squaring the ratio of $\\omega$.)"}
+{"k":"4c73be3325f9105d423fda2ff637415c","id":"fma-u5-003","role":"q","from":"en","text":"A uniform rod of mass $m$ and length $L$ is pivoted at one end on a frictionless horizontal pin and held horizontal, then released from rest. Just after release, what is the magnitude of the force the pin exerts on the rod?"}
+{"k":"94655873378e17aa3788925a39769a4f","id":"fma-u5-003","role":"choice","from":"en","text":"$mg/2$"}
+{"k":"4e672bb52a97c68302e43ae577bb91f9","id":"fma-u5-003","role":"choice","from":"en","text":"$mg/4$"}
+{"k":"c7878181171e4e593a1d282cfc78e6fb","id":"fma-u5-003","role":"choice","from":"en","text":"$3mg/4$"}
+{"k":"5ce357af0c39b514ef586a019040fc04","id":"fma-u5-003","role":"hint","from":"en","text":"Find the angular acceleration from the torque about the pin."}
+{"k":"68426f06ea551c4953946c3570bc0d4a","id":"fma-u5-003","role":"hint","from":"en","text":"Then find the linear acceleration of the center of mass and apply Newton's second law."}
+{"k":"e1db7e1ebf0e2f080096414a7d75ece3","id":"fma-u5-003","role":"hint","from":"en","text":"$\\alpha=\\dfrac{mgL/2}{mL^2/3}$, $a_{cm}=\\alpha L/2$."}
+{"k":"582ca2a773ade26fc1dc4e7e0053f782","id":"fma-u5-003","role":"solution","from":"en","text":"About the pin, $\\tau=mg\\,L/2=\\tfrac13mL^2\\alpha$, so $\\alpha=3g/2L$. The center accelerates down at $a=\\alpha L/2=3g/4$. Newton's law: $mg-F=m(3g/4)$, so $F=mg/4$."}
+{"k":"db5fc6095e58d947c7a0be49b955eff3","id":"fma-u5-004","role":"q","from":"en","text":"Blocks of mass 3 kg and 1 kg hang from the two ends of a string that passes over a pulley, a uniform disk of mass 4 kg and radius $R$ that turns on a fixed frictionless axle. The string does not slip on the pulley. Take $g=10\\ \\text{m/s}^2$. What is the magnitude of the blocks' acceleration?"}
+{"k":"e8192b7e055060249235514fc9f5266e","id":"fma-u5-004","role":"choice","from":"en","text":"5.0 m/s$^2$"}
+{"k":"bfeccaeb0cd62e5483b025161b0d50d7","id":"fma-u5-004","role":"choice","from":"en","text":"3.3 m/s$^2$"}
+{"k":"fd14264aa314a708347b95bea87e8e89","id":"fma-u5-004","role":"hint","from":"en","text":"The two string tensions differ, because the pulley has a moment of inertia."}
+{"k":"6fc4a347235de209ac91449d5d13affb","id":"fma-u5-004","role":"hint","from":"en","text":"The pulley's rotational inertia acts like an extra mass $I/R^2$ in the linear equation."}
+{"k":"c1e91db9ea156792394ef53b9c87a8ca","id":"fma-u5-004","role":"hint","from":"en","text":"$(3-1)g=(3+1+I/R^2)a$ with $I=\\tfrac12MR^2$."}
+{"k":"73d1997b4997a1f8b9c788e461084775","id":"fma-u5-004","role":"solution","from":"en","text":"The net driving force is $(3-1)(10)=20$ N. The effective inertia is $3+1+\\tfrac12(4)=6$ kg, so $a=20/6\\approx3.3$ m/s$^2$. (5.0 would be the answer for a massless pulley.)"}
 {"k":"97d2de59b16861653e0b7a003fb817e4","id":"fma-u5-005","role":"q","from":"en","text":"A solid uniform sphere slides at 7.0 m/s along a smooth floor with no spin, then enters a rough region where friction eventually makes it roll without slipping. What is its center-of-mass speed once it rolls without slipping?"}
 {"k":"5b10275133e6c25eb5c19ae77d6d8b25","id":"fma-u5-005","role":"choice","from":"en","text":"3.5 m/s"}
 {"k":"2d761fa9b8aee79ce3385e24141ba312","id":"fma-u5-005","role":"choice","from":"en","text":"6.0 m/s"}
@@ -509,75 +576,3 @@
 {"k":"a327e665ad3db865972a4b2af98854f9","id":"jeem-u2-001","role":"hint","from":"en","text":"Find when $v=0$ and split the motion there."}
 {"k":"62e4ed426fe7e85e6535be2ec76f8507","id":"jeem-u2-001","role":"hint","from":"en","text":"$v=3t^2-12t+9$ vanishes at $t=1$ s and $t=3$ s; add $|\\Delta x|$ for each interval."}
 {"k":"0c4fe25a1b8d21ac0ffc37290944a0f3","id":"jeem-u2-001","role":"solution","from":"en","text":"$v=3(t-1)(t-3)$, so the particle reverses at $t=1$ and $t=3$ s. $x(0)=0$, $x(1)=4$, $x(3)=0$, $x(4)=4$. Distance $=4+4+4=12$ m."}
-{"k":"dc01cada638b77ffe2fafdcadf8783d2","id":"jeem-u2-002","role":"q","from":"en","text":"A stone is dropped from the top of a $60$ m tower at the same instant another stone is thrown vertically upward from the ground at $30$ m/s. Take $g=10$ m/s$^2$. At what height above the ground do the stones meet? Answer as an integer in metres."}
-{"k":"894611d2725edddf1c14fa86868e4d21","id":"jeem-u2-002","role":"hint","from":"en","text":"Relative motion: both have the same acceleration, so their relative speed is constant."}
-{"k":"2f4a7b950a7f39a5e413486c8b7762e4","id":"jeem-u2-002","role":"hint","from":"en","text":"Relative speed $=30$ m/s, initial separation $=60$ m."}
-{"k":"ff34c84affc08949b21b5d293b2ed42f","id":"jeem-u2-002","role":"hint","from":"en","text":"Meeting time $t=60/30$; compute the height of the dropped stone then."}
-{"k":"8ee4a79ad18e1cc2eaebb8bd5b3d2f40","id":"jeem-u2-002","role":"solution","from":"en","text":"Relative acceleration is zero, so they meet when $t=60/30=2$ s. The dropped stone has fallen $\\tfrac12(10)(2^2)=20$ m, so the height above ground is $60-20=40$ m."}
-{"k":"32964eae03cf40b7fbd05ac41ddaf42b","id":"jeem-u2-003","role":"q","from":"en","text":"A boat can move at $5$ m/s in still water. It must cross a river $200$ m wide flowing at $3$ m/s and land at the point directly opposite its starting point. How long does the crossing take?"}
-{"k":"4e44d7b8e84b50e3f2231212a49010c6","id":"jeem-u2-003","role":"choice","from":"en","text":"50 s"}
-{"k":"9e20dd5c4e49f0dee4b2e6769b1eef65","id":"jeem-u2-003","role":"choice","from":"en","text":"66.7 s"}
-{"k":"249184c23b03a29e4124fb69f49251ab","id":"jeem-u2-003","role":"choice","from":"en","text":"25 s"}
-{"k":"671f5eae16f80e0d843c1f9e2a99e133","id":"jeem-u2-003","role":"hint","from":"en","text":"To land directly opposite, the boat must cancel the river's drift."}
-{"k":"970d8ec8c49dc9fdce0b0a8f48ebbdfd","id":"jeem-u2-003","role":"hint","from":"en","text":"The boat heads upstream so that its velocity component along the bank is $3$ m/s upstream."}
-{"k":"3e0d51bc1f53b4061e2498e758b77b23","id":"jeem-u2-003","role":"hint","from":"en","text":"Effective cross-stream speed is $\\sqrt{5^2-3^2}$."}
-{"k":"0e4652ead2497e045b78c3182a2d57f5","id":"jeem-u2-003","role":"solution","from":"en","text":"Heading upstream at angle with $5\\sin\\theta=3$, the cross-stream speed is $5\\cos\\theta=\\sqrt{25-9}=4$ m/s. Time $=200/4=50$ s."}
-{"k":"376c0c223a3f889d7a31983be52c613a","id":"jeem-u20-001","role":"q","from":"en","text":"A vernier caliper has $10$ vernier divisions equal to $9$ main scale divisions, with $1$ main scale division $=1$ mm. When the jaws are closed the zero of the vernier is $0.3$ mm to the right of the main-scale zero (the $3$rd vernier line coincides). Measuring a rod, the main scale reading is $24$ mm and the $6$th vernier division coincides. The corrected length is:"}
-{"k":"9db80d710d837c5cae79b361046958d4","id":"jeem-u20-001","role":"choice","from":"en","text":"24.9 mm"}
-{"k":"f2cb78462d87600cb0adfbf431d65479","id":"jeem-u20-001","role":"choice","from":"en","text":"24.6 mm"}
-{"k":"b2c0ce564b1c9ff4a25f4182a7451495","id":"jeem-u20-001","role":"choice","from":"en","text":"24.3 mm"}
-{"k":"ea008ef81ff790a03996214bb8bf6ca1","id":"jeem-u20-001","role":"choice","from":"en","text":"23.7 mm"}
-{"k":"dcb1f6dbd57baeb40118e7a8425f5fd2","id":"jeem-u20-001","role":"hint","from":"en","text":"Least count $=1$ MSD $-1$ VSD $=0.1$ mm."}
-{"k":"210b7fa96982773910dde0f54a0c5e8c","id":"jeem-u20-001","role":"hint","from":"en","text":"Observed reading $=24+6\\times0.1$."}
-{"k":"df9d6cd967184b1ec1436f4ec7479c56","id":"jeem-u20-001","role":"hint","from":"en","text":"Subtract the positive zero error."}
-{"k":"f2b46c91a251d33d63c6b270438292f8","id":"jeem-u20-001","role":"solution","from":"en","text":"Least count $=1-0.9=0.1$ mm. Observed $=24+0.6=24.6$ mm. Zero error is $+0.3$ mm, so corrected $=24.6-0.3=24.3$ mm."}
-{"k":"9a7f2a8daf1d2d4727a8a84c75c07a49","id":"jeem-u20-002","role":"q","from":"en","text":"In a metre bridge a resistance $R$ is in the left gap and a known $14\\,\\Omega$ resistor in the right gap. The balance point is $30$ cm from the left end. The value of $R$ is:"}
-{"k":"e79d97cbb522cff16d1228c3ee38b0d1","id":"jeem-u20-002","role":"choice","from":"en","text":"$4.2\\,\\Omega$"}
-{"k":"ee5025e0363211b10ab74d5dae3feff8","id":"jeem-u20-002","role":"choice","from":"en","text":"$6\\,\\Omega$"}
-{"k":"d5e81f99244ea4359dac45ba57f9a8f2","id":"jeem-u20-002","role":"choice","from":"en","text":"$10\\,\\Omega$"}
-{"k":"3ecc67486e3c81934baaab19e198d497","id":"jeem-u20-002","role":"choice","from":"en","text":"$32.7\\,\\Omega$"}
-{"k":"f2af0e327ead043eb0ce5ebdb2b31ff6","id":"jeem-u20-002","role":"hint","from":"en","text":"At balance $R/S=\\ell/(100-\\ell)$, with $\\ell$ measured from the end near $R$."}
-{"k":"b4f3f645f7eb756476dd981cd3ec5891","id":"jeem-u20-002","role":"hint","from":"en","text":"$\\ell=30$ cm, $100-\\ell=70$ cm."}
-{"k":"0f0b99803a64780719702acbeb0782b2","id":"jeem-u20-002","role":"hint","from":"en","text":"$R=14\\times30/70$."}
-{"k":"99186aa6e823c5e844faa1422c44f64d","id":"jeem-u20-002","role":"solution","from":"en","text":"$\\dfrac{R}{14}=\\dfrac{30}{70}\\Rightarrow R=6\\,\\Omega$."}
-{"k":"b60a082a1747a232b996810839d64e28","id":"jeem-u20-003","role":"q","from":"en","text":"In an experiment to find $g$ using $g=4\\pi^{2}L/T^{2}$, the length is measured as $L=100$ cm with a least count of $1$ cm, and the time for $20$ oscillations is $40$ s with a stopwatch least count of $0.2$ s. Find the maximum percentage error in $g$. Answer as an integer (percent)."}
-{"k":"27f36fa5e2c41c83a6d7aed6dba356eb","id":"jeem-u20-003","role":"hint","from":"en","text":"Max error: add fractional errors weighted by powers."}
-{"k":"39c3560d6acbc93a34153e8dc3f9d96e","id":"jeem-u20-003","role":"hint","from":"en","text":"$\\Delta g/g=\\Delta L/L+2\\,\\Delta T/T$."}
-{"k":"c4d3b8c9d6976d82f94da1e186dc37d5","id":"jeem-u20-003","role":"hint","from":"en","text":"$\\Delta T/T$ equals the fractional error in the total time, $0.2/40$."}
-{"k":"b0d38de07554e59fdfc099628fef3d19","id":"jeem-u20-003","role":"solution","from":"en","text":"$\\dfrac{\\Delta L}{L}=\\dfrac1{100}=1\\%$. $\\dfrac{\\Delta T}{T}=\\dfrac{0.2}{40}=0.5\\%$. $\\dfrac{\\Delta g}{g}=1+2(0.5)=2\\%$."}
-{"k":"b8aad3259e8d712788e4789408db3d6b","id":"jeem-u3-001","role":"q","from":"en","text":"Masses $3$ kg and $5$ kg are connected by a light string passing over a smooth, light, fixed pulley. They are released from rest. Take $g=10$ m/s$^2$. The tension in the string is:"}
-{"k":"ef3bff1b83828a60fe95893fa54184c3","id":"jeem-u3-001","role":"choice","from":"en","text":"40 N"}
-{"k":"6aded260892f7db72c734fd7473063d8","id":"jeem-u3-001","role":"choice","from":"en","text":"37.5 N"}
-{"k":"03529c99a98a3cd4e5831bff0f9ea408","id":"jeem-u3-001","role":"hint","from":"en","text":"Write Newton's second law separately for each mass."}
-{"k":"3411509bd26244b61846886629ffd346","id":"jeem-u3-001","role":"hint","from":"en","text":"The acceleration is $a=\\dfrac{(5-3)g}{5+3}$."}
-{"k":"50fc6ef72a10b9b403012e41b7ee5255","id":"jeem-u3-001","role":"hint","from":"en","text":"$T=m_1(g+a)$ for the lighter mass."}
-{"k":"a130451957269140d3853cd2cf51840c","id":"jeem-u3-001","role":"solution","from":"en","text":"$a=\\dfrac{(5-3)(10)}{8}=2.5$ m/s$^2$. For the 3 kg mass, $T-30=3(2.5)\\Rightarrow T=37.5$ N."}
-{"k":"9a02bfc533a6911835d20c287d4a3611","id":"jeem-u3-002","role":"q","from":"en","text":"A $4$ kg block slides down a rough plane inclined at $30^\\circ$ to the horizontal. The coefficient of kinetic friction is $\\mu=\\dfrac{1}{2\\sqrt3}$. Take $g=10$ m/s$^2$. The acceleration of the block is:"}
-{"k":"b186c9cbb89cd3b166daa86f5015c526","id":"jeem-u3-002","role":"choice","from":"en","text":"$5$ m/s$^2$"}
-{"k":"488f2cbb89f98248742b4c373be60f83","id":"jeem-u3-002","role":"choice","from":"en","text":"$3.75$ m/s$^2$"}
-{"k":"2c0ad85df77958f15dffe965ef013bb6","id":"jeem-u3-002","role":"hint","from":"en","text":"Resolve weight along and perpendicular to the plane."}
-{"k":"323068ed55efe368cbb2bc1d1cf952e1","id":"jeem-u3-002","role":"hint","from":"en","text":"$a=g(\\sin\\theta-\\mu\\cos\\theta)$; the mass cancels."}
-{"k":"7115840e6077d895ec15a2c80ba80c94","id":"jeem-u3-002","role":"hint","from":"en","text":"$\\mu\\cos30^\\circ=\\dfrac{1}{2\\sqrt3}\\cdot\\dfrac{\\sqrt3}{2}$."}
-{"k":"cfcea212451fdefef7409be9a4b08fb7","id":"jeem-u3-002","role":"solution","from":"en","text":"$a=g(\\sin30^\\circ-\\mu\\cos30^\\circ)=10\\left(\\tfrac12-\\tfrac14\\right)=2.5$ m/s$^2$."}
-{"k":"ee2386ae86821d47e73226bab45fb9b3","id":"jeem-u3-003","role":"q","from":"en","text":"Two blocks of masses $2$ kg and $3$ kg lie in contact on a rough horizontal floor (coefficient of kinetic friction $0.1$ for both). A horizontal force of $20$ N pushes the $2$ kg block, which in turn pushes the $3$ kg block. Take $g=10$ m/s$^2$. Find the contact force between the blocks. Answer as an integer in newtons."}
-{"k":"e482e82c9d9ea4865b88f073ef684565","id":"jeem-u3-003","role":"hint","from":"en","text":"Treat both blocks as one system to find the common acceleration."}
-{"k":"15785ddad810a437e93f3b0e2af5d0f0","id":"jeem-u3-003","role":"hint","from":"en","text":"$a=\\dfrac{F-\\mu(m_1+m_2)g}{m_1+m_2}$."}
-{"k":"85ce00e06989ddc55b87ca191b0b1b2f","id":"jeem-u3-003","role":"hint","from":"en","text":"The contact force is the net push needed on the $3$ kg block: $N=m_2a+\\mu m_2g$."}
-{"k":"4cf624a9a8ae9847bf8670d504a6b6d6","id":"jeem-u3-003","role":"solution","from":"en","text":"$a=\\dfrac{20-0.1(5)(10)}{5}=3$ m/s$^2$. For the 3 kg block: $N-0.1(3)(10)=3(3)$, so $N=9+3=12$ N."}
-{"k":"b9cc6dd6832204f8657268032afecef0","id":"jeem-u4-001","role":"q","from":"en","text":"A particle is moved along the $x$-axis by a force $F=(6x^{2}-4x)$ N, where $x$ is in metres. The work done by the force from $x=1$ m to $x=3$ m is:"}
-{"k":"d6ccd8a9ee937fe1b23051e775be8f25","id":"jeem-u4-001","role":"choice","from":"en","text":"24 J"}
-{"k":"83f51744991a3e7fecf781eaa4aa95d3","id":"jeem-u4-001","role":"choice","from":"en","text":"36 J"}
-{"k":"e924562f3e5fea583b0ae5b7c9889d1d","id":"jeem-u4-001","role":"choice","from":"en","text":"48 J"}
-{"k":"3bec2aecb5bb7bc6389ec5519bc019f2","id":"jeem-u4-001","role":"choice","from":"en","text":"60 J"}
-{"k":"9efb6bd4d79eb6ccf076f217d7de97c4","id":"jeem-u4-001","role":"hint","from":"en","text":"Work by a variable force is $\\int F\\,dx$."}
-{"k":"ccfe3f93bd9dc6deb03c99203ed98c36","id":"jeem-u4-001","role":"hint","from":"en","text":"Antiderivative: $2x^3-2x^2$."}
-{"k":"3e235524a2cdc02fb2e8133797852bae","id":"jeem-u4-001","role":"hint","from":"en","text":"Evaluate between $x=1$ and $x=3$."}
-{"k":"2aa7b6d0880a78a8069787e692cff875","id":"jeem-u4-001","role":"solution","from":"en","text":"$W=\\int_1^3(6x^2-4x)\\,dx=[2x^3-2x^2]_1^3=(54-18)-(2-2)=36$ J."}
-{"k":"92e39f6df313a0a09433283b76b7fd47","id":"jeem-u4-002","role":"q","from":"en","text":"A ball dropped from rest from a height of $5$ m on a hard floor rebounds to a height of $3.2$ m. The coefficient of restitution between the ball and the floor is:"}
-{"k":"9c9e5b4a9207b3c014ac5ebe6b6ff68d","id":"jeem-u4-002","role":"choice","from":"en","text":"0.36"}
-{"k":"1e9d7c27c8bbc8ddf0055c93e064a62f","id":"jeem-u4-002","role":"choice","from":"en","text":"0.8"}
-{"k":"b4af4e0d40391d3a00179d935c63b7e1","id":"jeem-u4-002","role":"choice","from":"en","text":"0.6"}
-{"k":"71cd59e6f064fea36d57555d66cc4db0","id":"jeem-u4-002","role":"hint","from":"en","text":"The speed just before and after impact follow from energy conservation."}
-{"k":"5b37baf84b6b8b6e30c6792551b90d54","id":"jeem-u4-002","role":"hint","from":"en","text":"$e=v_{after}/v_{before}$, with $v=\\sqrt{2gh}$."}
-{"k":"8bfc2a96915661a08516410b676d7509","id":"jeem-u4-002","role":"hint","from":"en","text":"$e=\\sqrt{h'/h}$."}
-{"k":"a584f991ee3fb82ba1914e5af0b04f46","id":"jeem-u4-002","role":"solution","from":"en","text":"$v_{before}=\\sqrt{2g(5)}$, $v_{after}=\\sqrt{2g(3.2)}$, so $e=\\sqrt{3.2/5}=\\sqrt{0.64}=0.8$."}
