@@ -9,16 +9,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const RES = path.join(ROOT, 'tools/archive-text/results'), OUT = path.join(HERE, 'text-questions.json');
 const BOOKLETS = JSON.parse(fs.readFileSync(path.join(HERE, 'booklet-questions.json'), 'utf8'));
+/* astronomy olympiads keep their own hand-picked list (astro-questions.json, list.cjs ASTRO): not split here */
+const { ASTRO } = createRequire(import.meta.url)('./list.cjs');
 const PDF_BASE = 'https://haslalab-pdf.haslalab.workers.dev/pdf/';
 const papers = new Map();
 for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'pilot.jsonl').sort())
   for (const line of fs.readFileSync(path.join(RES, f), 'utf8').split('\n')) {
     if (!line.trim()) continue;
     const r = JSON.parse(line), probs = r.problems || [];
-    if (probs.length < 2 || BOOKLETS[r.id] || papers.has(r.id)) continue;
+    if (probs.length < 2 || BOOKLETS[r.id] || ASTRO.has(r.contest) || papers.has(r.id)) continue;
     const seen = new Set(), questions = [];
     for (const p of probs) {
       const n = String(p.n ?? '').trim();
