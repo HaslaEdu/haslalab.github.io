@@ -26,7 +26,7 @@
   else root.HL_WEEKLY_SET=api;
 })(typeof globalThis==='object'?globalThis:this,function(root){
   'use strict';
-  const POOL_V="1f54a1d6f267";   /* practice/weekly-pool.json's digest, stamped by tools/build-site-catalogue.cjs */
+  const POOL_V="1615a24c087e";   /* practice/weekly-pool.json's digest, stamped by tools/build-site-catalogue.cjs */
   const POOL_URL='practice/weekly-pool.json?v='+POOL_V;
   const LP=()=>root.HL_LEARN_PATH||(typeof require==='function'?require('./learn-path.js'):null);
 
