@@ -90,6 +90,7 @@ PROGRAM.lab = {
     var KV = 26.8, XV = 0.535, CD_HOLE = 0.8, CD_B5 = 0.733, SIGMA = 72;
     var H_STOP4 = SIGMA / (G * 0.2), H_STOP5 = SIGMA / (G * 0.25);
     var WALL = 0.5, A_INNER_H = 15.1, A_OUT_Z = 1.0, B_INNER_H = 15.2, B_HOLE_Z = 0.7;
+    var SL = { prev: null, vel: [0, 0], s: [0, 0], v: [0, 0] };
     var BOTTLE_CAP = 2000, BEAKER_CAP = 250, PUMP_RATE = 150, PUMP_STROKE = 0.55;
     var BIN = { x0: -2, x1: 50, z0: -15, z1: 15, h: 16, wall: 0.6, floor: 0.6 };
     var BI = { x0: BIN.x0 + BIN.wall, x1: BIN.x1 - BIN.wall, z0: BIN.z0 + BIN.wall, z1: BIN.z1 - BIN.wall };
@@ -182,7 +183,13 @@ PROGRAM.lab = {
             if (p[1] <= T.water) { p[1] = T.water; return { to: k, p: p, pts: pts }; } continue; }
           if (Math.abs(p[0] - c[0]) < 5.5 && Math.abs(p[2] - c[2]) < 5.5 && p[1] < T.rim && p[1] > c[1]) { hit = k; break; }
         }
-        if (hit) return { to: below(p), p: p, pts: pts, solid: true };
+        if (hit) { /* the jet meets a wall and runs down its face: inside the tank if it came from over the opening, else outside */
+          var H = g.tanks[hit], hc = H.c, ins = Math.abs(prev[0] - hc[0]) < 5 && Math.abs(prev[2] - hc[2]) < 5;
+          if (ins) { var wi = [clamp(p[0], hc[0] - 4.9, hc[0] + 4.9), p[1], clamp(p[2], hc[2] - 4.9, hc[2] + 4.9)], wb = [wi[0], H.water, wi[2]];
+            pts[pts.length - 1] = wi; pts.push(wb); return { to: hit, p: wb, pts: pts }; }
+          var dx = prev[0] - hc[0], dz = prev[2] - hc[2], wo = Math.abs(dx) - 5.5 > Math.abs(dz) - 5.5 ? [hc[0] + Math.sign(dx) * 5.6, p[1], p[2]] : [p[0], p[1], hc[2] + Math.sign(dz) * 5.6];
+          pts[pts.length - 1] = wo; var sub = trace(g, wo, [0, 0, 0], hit);
+          return { to: sub.to, p: sub.p, pts: pts.concat(sub.pts.slice(1)), solid: sub.solid }; }
         for (var j = 0; j < g.solids.length; j++) { var s = g.solids[j];
           if (p[0] > s[0] && p[0] < s[1] && p[1] > s[2] && p[1] < s[3] && p[2] > s[4] && p[2] < s[5]) { if (prev[1] >= s[3]) p[1] = s[3]; return { to: below(p), p: p, pts: pts, solid: true }; } }
         var inO = inR(p, BIN), pO = inR(prev, BIN), inI = inR(p, BI), pI = inR(prev, BI);
@@ -344,18 +351,39 @@ PROGRAM.lab = {
       if (b.clicked('c:scaleA') && (S.pourSrc || (S.pumpStep > 0 && S.pumpStep < 3))) return 'tankA';
       return null;
     }
-    /* the siphon pump: a 40 cm rigid tube stood in the source, the squeeze bulb on its top, a 1 m soft hose from the bulb */
-    var RIGID = 40, HOSE = 100, BULB = 7;
+    /* the siphon pump: a 40 cm rigid intake tube stood in the source with a short elbow at its top, then the 1 m soft hose
+       to the other vessel, with the red squeeze bulb in the hose about 12 cm past the elbow */
+    var RIGID = 40, HOSE = 100, BULB = 10, BULB_AT = 12;
+    function bez(P0, P1, P2, P3, n) { var o = []; for (var i = 0; i <= n; i++) { var u = i / n, a = (1 - u) * (1 - u) * (1 - u), b2 = 3 * u * (1 - u) * (1 - u), c = 3 * u * u * (1 - u), d = u * u * u;
+      o.push([0, 1, 2].map(function (k) { return a * P0[k] + b2 * P1[k] + c * P2[k] + d * P3[k]; })); } return o; }
+    function arcLen(pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); return L; }
     function pumpGeo(g, src, dst) {
       var ms = mouth(src, g), md = dst ? mouth(dst, g) : [ms[0] - 25, 0, ms[2] + 25], bot, T;
       if (src === 'bin') bot = [clamp(md[0], BI.x0 + 3, BI.x1 - 3), BIN.floor + 0.3, clamp(md[2], BI.z0 + 3, BI.z1 - 3)];
       else if (src === 'tankA' || src === 'tankB') { T = g.tanks[src]; bot = [T.c[0] + clamp(md[0] - T.c[0], -3.5, 3.5), T.floor + 0.3, T.c[2] + clamp(md[2] - T.c[2], -3.5, 3.5)]; }
       else { var p = W.pos[src]; bot = [p[0], src === 'beaker' ? 0.6 : 1, p[1]]; }
-      var hx = md[0] - bot[0], hz = md[2] - bot[2], hl = Math.hypot(hx, hz) || 1, lean = src.indexOf('bottle') === 0 ? 0.02 : 0.06;
-      var dir = nrm([hx / hl * lean, 1, hz / hl * lean]), at = function (p, s) { return [p[0] + dir[0] * s, p[1] + dir[1] * s, p[2] + dir[2] * s]; };
-      var top = at(bot, RIGID), be = at(top, BULB);
-      var hin = dst === 'bin' ? [clamp(be[0], BI.x0 + 3, BI.x1 - 3), BIN.h + 2, clamp(be[2], BI.z0 + 3, BI.z1 - 3)] : [md[0], md[1] + 2, md[2]];
-      return { bot: bot, dir: dir, top: top, be: be, hin: hin, len: Math.hypot(hin[0] - be[0], hin[1] - be[1], hin[2] - be[2]) * 1.12 + 6 };
+      var hx = md[0] - bot[0], hz = md[2] - bot[2], hl = Math.hypot(hx, hz) || 1, hd = [hx / hl, 0, hz / hl];
+      var dir = [0, 1, 0], top = [bot[0], bot[1] + RIGID, bot[2]];
+      var elb = bez(top, [top[0], top[1] + 2.2, top[2]], [top[0] + hd[0] * 1.2, top[1] + 3, top[2] + hd[2] * 1.2], [top[0] + hd[0] * 3, top[1] + 2.6, top[2] + hd[2] * 3], 6);
+      var E = elb[elb.length - 1], H;
+      if (!dst) H = [E[0] - 10, 0.5, E[2] + 12];
+      else if (dst === 'bin') H = [clamp(md[0] - hd[0] * 4, BI.x0 + 3, BI.x1 - 3), BIN.h - 3, clamp(md[2] - hd[2] * 4, BI.z0 + 3, BI.z1 - 3)];
+      else H = [md[0], md[1] - 4, md[2]];
+      var L = Math.hypot(H[0] - E[0], H[1] - E[1], H[2] - E[2]), drop = Math.max(0, E[1] - H[1]);
+      var hose = bez(E, [E[0] + hd[0] * (6 + L * 0.3), E[1] - 1 - L * 0.12, E[2] + hd[2] * (6 + L * 0.3)], [H[0], H[1] + 8 + Math.min(drop, L) * 0.35, H[2]], H, 48);
+      hose.forEach(function (q) { q[1] = Math.max(0.5, q[1]); });
+      return { bot: bot, dir: dir, top: top, elb: elb, hose: hose, hin: H, len: arcLen(hose) + 3 };
+    }
+    /* a smooth squeeze bulb laid along a path: slices from arc length s0 to s0 + BULB */
+    function hoseWithBulb(pts, s0, sq, HC, idB, idH) {
+      var cum = [0]; for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]));
+      var at = function (s) { for (var j = 1; j < pts.length; j++) if (cum[j] >= s) { var f = (s - cum[j - 1]) / Math.max(1e-6, cum[j] - cum[j - 1]); return [0, 1, 2].map(function (k) { return pts[j - 1][k] + (pts[j][k] - pts[j - 1][k]) * f; }); } return pts[pts.length - 1].slice(); };
+      var s1 = s0 + BULB, a1 = [], a2 = [];
+      pts.forEach(function (q, j) { if (cum[j] <= s0) a1.push(q); if (cum[j] >= s1) a2.push(q); });
+      a1.push(at(s0)); a2.unshift(at(s1));
+      if (a1.length > 1) B3.poly3(a1, HC, 5, { id: idH }); if (a2.length > 1) B3.poly3(a2, HC, 5, { id: idH });
+      var N = 26; for (var q = 0; q < N; q++) { var u0 = q / N, u1 = (q + 1) / N, um = (u0 + u1) / 2, r = 0.55 + (2.2 * sq - 0.55) * Math.sqrt(Math.max(0, 1 - Math.pow(2 * um - 1, 2)));
+        B3.cylAB(at(s0 + BULB * u0), at(s0 + BULB * u1), r, '#c8442e', { id: idB, seg: 20, caps: false }); }
     }
     var names = { tankA: ['탱크 A', 'tank A'], tankB: ['탱크 B', 'tank B'], bin: ['수집 용기', 'the container'], beaker: ['비커', 'the beaker'], bottle1: ['물병 ①', 'bottle 1'], bottle2: ['물병 ②', 'bottle 2'] };
     function nmKo(c) { return names[c][0]; } function nmEn(c) { return names[c][1]; }
@@ -412,8 +440,23 @@ PROGRAM.lab = {
         for (i = 0; i < 4; i++) { var pn = 'ped' + i, dp = b.wheel(pn) * 0.02 - b.screenMoved(pn)[1] * 0.02;
           if (dp) W.pedal[i] = clamp(W.pedal[i] + dp, PED_MIN, PED_MAX); }
         ['beaker', 'bottle1', 'bottle2', 'towel'].forEach(function (nm) { if (b.dragging(nm)) { var mv = b.moved(nm), p = W.pos[nm]; p[0] += mv[0]; p[1] += mv[1];
-          if (nm === 'beaker') { var sp = Math.hypot(mv[0], mv[1]) / Math.max(1e-3, real);
-            if (W.beaker > 170 && sp > 30) { var v = Math.min(W.beaker - 150, (sp - 30) * 0.02 * (W.beaker - 150) * real); W.beaker -= v; spill(v, p[0] + mv[0] * 6, p[1] + mv[1] * 6); slop([p[0], 9.6, p[1]], [mv[0] / real * 0.6, 60, mv[1] / real * 0.6], 2); } } } });
+        } });
+        /* sloshing in the beaker: the surface slope follows -a/g through a lightly damped first mode
+           (omega^2 = 1.84 g/R tanh(1.84 h/R), R = 3.15 cm), and water leaves over the rim where the surface reaches it */
+        (function () { var p = W.pos.beaker, dt = Math.min(real, 0.05);
+          if (!SL.prev || W.pour && W.pour[0] === 'beaker') { SL.prev = p.slice(); SL.vel = [0, 0]; SL.s = [0, 0]; SL.v = [0, 0]; return; }
+          if (dt <= 0) return;
+          var vel = [(p[0] - SL.prev[0]) / dt, (p[1] - SL.prev[1]) / dt]; vel = [SL.vel[0] + (vel[0] - SL.vel[0]) * 0.5, SL.vel[1] + (vel[1] - SL.vel[1]) * 0.5];
+          var acc = [(vel[0] - SL.vel[0]) / dt, (vel[1] - SL.vel[1]) / dt]; SL.prev = p.slice(); SL.vel = vel;
+          var hh = Math.max(0.3, W.beaker / 32.2), om = Math.sqrt(1.84 * G / 3.15 * Math.tanh(1.84 * hh / 3.15)), ze = 0.06, n = 10, h = dt / n;
+          for (var it = 0; it < n; it++) for (var ax = 0; ax < 2; ax++) { var eq = clamp(-acc[ax] / G, -1.5, 1.5);
+            SL.v[ax] += (-om * om * (SL.s[ax] - eq) - 2 * ze * om * SL.v[ax]) * h; SL.s[ax] += SL.v[ax] * h; }
+          var sm = Math.hypot(SL.s[0], SL.s[1]); if (sm > 1.4) { SL.s[0] *= 1.4 / sm; SL.s[1] *= 1.4 / sm; sm = 1.4; }
+          var over = 0.3 + hh + sm * 3.15 - 9.5;
+          if (over > 0 && W.beaker > 0 && sm > 0.01) { var d = [SL.s[0] / sm, SL.s[1] / sm], v = Math.min(W.beaker, 45 * over * dt);
+            W.beaker -= v; spill(v, p[0] + d[0] * 6, p[1] + d[1] * 6);
+            if (Math.random() < 0.6) slop([p[0] + d[0] * 3.4, 9.6, p[1] + d[1] * 3.4], [d[0] * 40 + vel[0] * 0.5, 35, d[1] * 40 + vel[1] * 0.5], 1); }
+        })();
         var tw = W.pos.towel;
         if (b.dragging('towel')) W.puddles.forEach(function (pd) { if (Math.hypot(pd[0] - tw[0], pd[1] - tw[1]) < pd[3] + 5) { var got = Math.min(pd[2], 120 * real); pd[2] -= got; W.wiped += got; W.towelWet = Math.min(1, W.towelWet + got / 400); } });
         W.puddles = W.puddles.filter(function (pd) { return pd[2] > 0.5; });
@@ -505,7 +548,16 @@ PROGRAM.lab = {
             var lip = [mo[0], mo[1] + 2.5, mo[2]], base = [lip[0] - ax[0] * Lt, lip[1] - ax[1] * Lt, lip[2] - ax[2] * Lt];
             var tip = vessel(base, ax, r, len, Math.min(h, len) * 0.6, 'rgba(205,228,240,.22)', 'm:' + nm, !bk);
             if (v > 0.5) B3.line3(tip, [tip[0], surfY(W.pour[1], g), tip[2]], JET, lw(bk ? 0.9 : 1.1));
-          } else { var p = W.pos[nm]; vessel([p[0], 0, p[1]], [0, 1, 0], r, len, Math.min(h, len - 0.4), 'rgba(205,228,240,.22)', 'm:' + nm, !bk);
+          } else { var p = W.pos[nm], sl = bk ? Math.hypot(SL.s[0], SL.s[1]) : 0;
+            vessel([p[0], 0, p[1]], [0, 1, 0], r, len, bk && sl > 0.005 ? 0 : Math.min(h, len - 0.4), 'rgba(205,228,240,.22)', 'm:' + nm, !bk);
+            if (bk && sl > 0.005 && h > 0.05) { /* tilted, sloshing surface */
+              var rw = r - 0.25, yc = 0.3 + Math.min(h, len - 0.6), lo = Math.max(0.35, yc - sl * rw), N = 28, top = [], ring2 = [], wc = 'rgba(60,150,210,.5)';
+              if (lo > 0.35) B3.cylAB([p[0], 0.3, p[1]], [p[0], lo, p[1]], rw, wc, { seg: 22, caps: false });
+              for (var q = 0; q < N; q++) { var an = q / N * Math.PI * 2, cx = Math.cos(an), cz = Math.sin(an);
+                top.push([p[0] + rw * cx, clamp(yc + SL.s[0] * rw * cx + SL.s[1] * rw * cz, 0.35, len), p[1] + rw * cz]); ring2.push([p[0] + rw * cx, lo, p[1] + rw * cz]); }
+              B3.face(top.slice().reverse(), { fill: 'rgba(120,195,235,.6)' });
+              for (q = 0; q < N; q++) { var q2 = (q + 1) % N; if (top[q][1] - lo > 0.02 || top[q2][1] - lo > 0.02) B3.face([ring2[q], ring2[q2], top[q2], top[q]], { fill: wc }); }
+            }
             if (S.pourSrc === nm) ring([p[0], 0.05, p[1]], r + 1.2, '#4ec9b0', 2.2, 28); }
         });
         drops = drops.filter(function (d) { d.v[1] -= G * b.dt; d.p[0] += d.v[0] * b.dt; d.p[1] += d.v[1] * b.dt; d.p[2] += d.v[2] * b.dt; return d.p[1] > 0.1; });
@@ -517,21 +569,21 @@ PROGRAM.lab = {
         B3.stopwatch(b, 'sw', HOME.sw, sw);
         /* the siphon pump: red bellows on the desk, a straight tube into one vessel, the soft hose to the other */
         var pp = HOME.pump, ph = W.pump.on ? Math.max(0, Math.sin(Math.PI * (W.t % PUMP_STROKE) / PUMP_STROKE)) : 0, sq = 1 - 0.3 * ph, HC = 'rgba(205,225,235,.9)';
-        function bulb(a, d, id) { for (var q = 0; q < 6; q++) B3.cylAB([a[0] + d[0] * q * BULB / 6, a[1] + d[1] * q * BULB / 6, a[2] + d[2] * q * BULB / 6],
-          [a[0] + d[0] * (q + 1) * BULB / 6, a[1] + d[1] * (q + 1) * BULB / 6, a[2] + d[2] * (q + 1) * BULB / 6], (q === 0 || q === 5 ? 1.0 : q % 2 ? 2.2 : 1.9) * (q === 0 || q === 5 ? 1 : sq), '#c8442e', { id: id, seg: 16, cap: '#d8573f' }); }
+        var TUBE = 'rgba(225,238,244,.8)';
         if (W.pump.src) {
           var PG = pumpGeo(g, W.pump.src, W.pump.dst);
-          B3.cylAB(PG.bot, PG.top, 0.45, 'rgba(225,238,244,.75)', { id: 'c:tube', seg: 10 });
-          bulb(PG.top, PG.dir, 'c:pump');
-          if (W.pump.dst) { B3.cable(PG.be, PG.hin, HC, 8, 5); var hend = [PG.hin[0], PG.hin[1] - 5, PG.hin[2]]; B3.line3(PG.hin, hend, HC, 5);
-            if (W.pump.on && ph > 0.2 && vol(W.pump.src) > 0) B3.line3(hend, [hend[0], surfY(W.pump.dst, g), hend[2]], JET, lw(0.5)); }
-          else B3.cable(PG.be, [PG.be[0] - 12, 0.5, PG.be[2] + 14], HC, 6, 5);
+          B3.cylAB(PG.bot, PG.top, 0.5, TUBE, { id: 'c:tube', seg: 12 });
+          for (k = 1; k < PG.elb.length; k++) B3.cylAB(PG.elb[k - 1], PG.elb[k], 0.5, TUBE, { id: 'c:tube', seg: 12, caps: false });
+          hoseWithBulb(PG.hose, BULB_AT, sq, HC, 'c:pump', 'c:pump');
+          if (W.pump.dst && W.pump.on && ph > 0.2 && vol(W.pump.src) > 0) { var hend = PG.hin; B3.line3(hend, [hend[0], surfY(W.pump.dst, g), hend[2]], JET, lw(0.5)); }
           if (S.pumpStep === 2) ring([PG.top[0], PG.top[1], PG.top[2]], 3.2, '#4ec9b0', 2.2, 28);
         } else {
-          B3.cylAB([pp[0], 0.45, -26], [pp[0], 0.45, 14], 0.45, 'rgba(225,238,244,.75)', { id: 'c:pump', seg: 10 });
-          bulb([pp[0], 2.3, 14], [0, 0, 1], 'c:pump');
-          for (k = 0; k < 3; k++) ring([pp[0] + 4, 0.5 + k * 0.5, 27], 3.4, HC, 4, 24);
-          B3.line3([pp[0], 2.3, 21], [pp[0] + 1, 0.6, 26], HC, 4);
+          /* put away: the tube lying on the desk, the hose with its bulb running on in a loose loop */
+          var t0 = [pp[0], 0.5, -26], t1 = [pp[0], 0.5, 14];
+          B3.cylAB(t0, t1, 0.5, TUBE, { id: 'c:pump', seg: 12 });
+          var ip = [t1, [pp[0], 0.5, 16], [pp[0], 2.2, 17], [pp[0], 2.2, 27], [pp[0], 0.5, 28.5]];
+          for (k = 0; k <= 60; k++) { var an = Math.PI - k / 60 * Math.PI * 2 * 1.5; ip.push([pp[0] + 3.5 + 3.5 * Math.cos(an), 0.5 + k * 0.012, 28.5 + 3.5 * Math.sin(an)]); }
+          hoseWithBulb(ip, 4, 1, HC, 'c:pump', 'c:pump');
           if (S.pumpStep === 1) ring([pp[0], 0.05, 17], 4.5, '#4ec9b0', 2.2, 28);
         }
         /* places for a part that is held or chosen */
