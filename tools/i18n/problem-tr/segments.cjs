@@ -3,7 +3,7 @@
    key: the first 32 hex digits of SHA-256 of the source text. Used by export.mjs and import.mjs. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {root,dailyPool}=require('../../problem-bank/daily-pool.cjs');
-const LANGS=['ko','en','es','fr','de','pt','ru','ja','zh','vi','id','hi','bn'];
+const LANGS=['ko','en','es','fr','de','pt','ru','ja','zh','vi','id','hi','bn','ar'];
 const keyOf=t=>crypto.createHash('sha256').update(t,'utf8').digest('hex').slice(0,32);
 const segText=p=>(p||[]).map(x=>x.m!==undefined?'$'+x.m+'$':(x.t||'')).join('');
 const words=t=>/[^\s\d.,()+\-=]/.test(t.replace(/\$[^$]*\$/g,''));

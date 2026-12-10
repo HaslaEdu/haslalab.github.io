@@ -25,7 +25,7 @@ The owner tells you a **language** and a **batch**, for example `ja` and `batch-
 5. At the end, say how many texts you translated and list any you left out.
 
 Languages: `ko` Korean, `en` English, `es` Spanish, `fr` French, `de` German, `pt` Portuguese (Brazil), `ru` Russian,
-`ja` Japanese, `zh` Simplified Chinese, `vi` Vietnamese, `id` Indonesian, `hi` Hindi, `bn` Bengali.
+`ja` Japanese, `zh` Simplified Chinese, `vi` Vietnamese, `id` Indonesian, `hi` Hindi, `bn` Bengali, `ar` Arabic (Modern Standard Arabic; keep math and Latin symbols left-to-right as they are).
 
 ## Competition problems: use the original paper
 
