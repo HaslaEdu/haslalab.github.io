@@ -12,10 +12,13 @@ The spec maps "<archive id>/<fig>" to a list of edits on figures/<id>/<fig>.png 
 Each box is filled with its background colour and the text is drawn in it, sized to the box height. With
 "mode": "inpaint" only the text pixels (dark, unsaturated) are removed and filled from their surroundings, so a
 label lying over a drawing or a grid does not cut it; the new text then gets a thin halo. A box with "text": ""
-only erases. Run it after crop.py (a new crop overwrites the edits), then record the new hashes:
+only erases. "text" may also be {lang: text, ...}: the figure is then drawn once per site language (other than the
+paper's source language) from the untouched <fig>.png into <fig>_<lang>.png and recorded as figures[].variants[lang];
+a language missing from the dict takes the "en" text, and CJK, Devanagari, Bengali and Arabic get Noto fonts
+(apt-get install fonts-noto-cjk fonts-noto-core). The site shows the reader's language, else English, else the original. Run it after crop.py (a new crop overwrites the edits), then record the new hashes:
     python3 tools/archive-text/crop.py ... is not needed again; relabel.py rewrites sha256/width/height itself.
 """
-import argparse, hashlib, json, sys
+import argparse, copy, hashlib, json, sys
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -26,6 +29,47 @@ BASE = ROOT / 'tools/archive-text'
 FONTS = {'sans': '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
          'sans-bold': '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
          'serif': '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'}
+# scripts Liberation lacks (apt-get install fonts-noto-cjk fonts-noto-core): (file, ttc index) per language
+NOTO = '/usr/share/fonts/truetype/noto/'
+CJK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+CJK_BOLD = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+LANG_FONTS = {'ja': (CJK, 0), 'ko': (CJK, 1), 'zh': (CJK, 2),
+              'hi': (NOTO + 'NotoSansDevanagari-Regular.ttf', 0), 'bn': (NOTO + 'NotoSansBengali-Regular.ttf', 0),
+              'ar': ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 0)}  # DejaVu: Arabic and Latin in one font
+LATIN = NOTO + 'NotoSans-Regular.ttf'  # for the Latin letters (z, 4a) the Devanagari and Bengali fonts lack
+_CMAPS = {}
+
+
+def runs(font, text):
+    """Split text into (piece, font) runs: characters the font lacks go to Noto Sans."""
+    path = font.path
+    if path not in _CMAPS:
+        from fontTools.ttLib import TTFont
+        _CMAPS[path] = set(TTFont(path, fontNumber=getattr(font, 'index', 0) or 0).getBestCmap())
+    cmap, out = _CMAPS[path], []
+    for ch in text:
+        f = font if ord(ch) in cmap or ch == ' ' else ImageFont.truetype(LATIN, font.size)
+        if out and out[-1][1].path == f.path:
+            out[-1][0] += ch
+        else:
+            out.append([ch, f])
+    return out
+
+
+def text_len(font, text):
+    return sum(f.getlength(t) for t, f in runs(font, text)) if font.path in (LANG_FONTS['hi'][0], LANG_FONTS['bn'][0]) else font.getlength(text)
+# the site's languages: a figure whose spec gives "text" as {lang: text} gets <fig>_<lang>.png for each of them
+SITE_LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'pt', 'fr', 'de', 'ru', 'vi', 'id', 'hi', 'bn', 'ar']
+
+
+def load_font(e, size):
+    lang = e.get('_lang')
+    if lang in LANG_FONTS:
+        path, idx = LANG_FONTS[lang]
+        if e.get('font') == 'sans-bold' and path == CJK and Path(CJK_BOLD).exists():
+            path = CJK_BOLD
+        return ImageFont.truetype(path, size, index=idx)
+    return ImageFont.truetype(FONTS[e.get('font', 'sans')], size)
 
 
 def ring_colour(img, box):
@@ -136,12 +180,11 @@ def draw_text(img, e, bg):
     rot = e.get('rot', 0)
     bw, bh = (x1 - x0, y1 - y0) if rot == 0 else (y1 - y0, x1 - x0)
     lines = text.split('\n')
-    path = FONTS[e.get('font', 'sans')]
     size = e.get('size') or e.get('_auto') or max(6, int(bh / len(lines) / 1.3))
     size = int(size * e.get('scale', 1.0))
     while True:
-        font = ImageFont.truetype(path, size)
-        widths = [font.getlength(l) for l in lines]
+        font = load_font(e, size)
+        widths = [text_len(font, l) for l in lines]
         if max(widths) <= bw * e.get('overflow', 1.0) or size <= 6:
             break
         size -= 1
@@ -156,8 +199,16 @@ def draw_text(img, e, bg):
     for i, (l, w) in enumerate(zip(lines, widths)):
         lx = {'left': 0, 'center': (tw - w) / 2, 'right': tw - w}[align]
         halo = e.get('halo', 3 if e.get('mode') == 'inpaint' else 0)
-        d.text((lx + 2 + halo, i * lh + (lh - (asc + desc)) / 2 + 1 + halo), l, font=font, fill=colour + (255,),
-               stroke_width=halo, stroke_fill=bg + (255,))
+        if e.get('_lang') in LANG_FONTS:  # Noto's tall line box: centre the ink itself
+            bb = font.getbbox(l or ' ')
+            ty = i * lh + (lh - (bb[1] + bb[3])) / 2 + halo
+        else:
+            ty = i * lh + (lh - (asc + desc)) / 2 + 1 + halo
+        x = lx + 2 + halo
+        for t, f in (runs(font, l) if font.path in (LANG_FONTS['hi'][0], LANG_FONTS['bn'][0]) else [(l, font)]):
+            d.text((x, ty + font.getmetrics()[0]), t, font=f, anchor='ls', fill=colour + (255,),
+                   stroke_width=halo, stroke_fill=bg + (255,))
+            x += f.getlength(t)
     if rot:
         layer = layer.rotate(rot, expand=True)
     W, H = layer.size
@@ -215,25 +266,92 @@ def update_results(keys):
             res.write_text('\n'.join(out) + '\n', encoding='utf-8')
 
 
+def lang_edits(edits, lang):
+    """The edits for one language: a {lang: text} text takes that language (else English, else nothing drawn)."""
+    out = []
+    for e in edits:
+        e = copy.deepcopy(e)
+        if isinstance(e.get('text'), dict):
+            t = e['text']
+            e['text'] = t.get(lang, t.get('en', ''))
+        e['_lang'] = lang
+        out.append(e)
+    return out
+
+
+def spec_langs(edits, src):
+    """Languages a spec entry is drawn in: every site language when it has a {lang: text} text, except the source."""
+    if not any(isinstance(e.get('text'), dict) for e in edits):
+        return None
+    given = set().union(*(e['text'].keys() for e in edits if isinstance(e.get('text'), dict)))
+    return [l for l in SITE_LANGS if l != src and (l in given or 'en' in given)]
+
+
+def source_langs():
+    out = {}
+    for res in sorted((BASE / 'results').glob('*.jsonl')):
+        for line in res.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                out[rec['id']] = rec.get('source_language') or 'en'
+    return out
+
+
+def update_variants(made):
+    """made: {"<id>/<fig>": [lang, ...]} -> figures[].variants[lang] = {file, sha256, width, height}"""
+    for res in sorted((BASE / 'results').glob('*.jsonl')):
+        lines, changed = res.read_text(encoding='utf-8').splitlines(), False
+        out = []
+        for line in lines:
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            for f in rec.get('figures', []):
+                langs = made.get(f"{rec['id']}/{f['id']}")
+                if not langs:
+                    continue
+                stem = Path(f['file']).with_suffix('')
+                v = f.setdefault('variants', {})
+                for lang in langs:
+                    rel = f'{stem}_{lang}.png'
+                    p = BASE / rel
+                    w, h = Image.open(p).size
+                    v[lang] = {'file': rel, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'width': w, 'height': h}
+                changed = True
+            out.append(json.dumps(rec, ensure_ascii=False))
+        if changed:
+            res.write_text('\n'.join(out) + '\n', encoding='utf-8')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('spec')
     ap.add_argument('--only', nargs='*')
+    ap.add_argument('--lang', nargs='*', help='multilingual entries: draw only these languages')
     ap.add_argument('--preview', help='write edited copies here instead of changing the figures')
     a = ap.parse_args()
     spec = json.loads(Path(a.spec).read_text(encoding='utf-8'))
     keys = [k for k in spec if not k.startswith('_') and (not a.only or k in a.only or k.split('/')[0] in a.only)]
+    srcs, plain, made = None, [], {}
     for k in keys:
         src = BASE / 'figures' / f'{k}.png'
         if a.preview:
-            out = Path(a.preview) / f"{k.replace('/', '__')}.png"
-            out.parent.mkdir(parents=True, exist_ok=True)
-        else:
-            out = src
+            Path(a.preview).mkdir(parents=True, exist_ok=True)
+        if any(isinstance(e.get('text'), dict) for e in spec[k]):
+            srcs = srcs or source_langs()
+            langs = [l for l in spec_langs(spec[k], srcs.get(k.split('/')[0], 'en')) if not a.lang or l in a.lang]
+            for lang in langs:
+                out = (Path(a.preview) / f"{k.replace('/', '__')}_{lang}.png") if a.preview else src.with_name(f'{src.stem}_{lang}.png')
+                relabel(src, lang_edits(spec[k], lang), out)
+            made[k] = langs
+            continue
+        out = (Path(a.preview) / f"{k.replace('/', '__')}.png") if a.preview else src
         relabel(src, spec[k], out)
+        plain.append(k)
     if not a.preview:
-        update_results(set(keys))
-    print(json.dumps({'relabelled': len(keys)}))
+        update_results(set(plain))
+        update_variants(made)
+    print(json.dumps({'relabelled': len(plain), 'multilingual': {k: len(v) for k, v in made.items()}}))
 
 
 if __name__ == '__main__':

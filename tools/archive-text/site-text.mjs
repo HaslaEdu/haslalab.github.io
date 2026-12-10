@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* The archive text for the site's practice pages, written at publish time (pages.yml, preview.yml), not committed:
    <site>/practice/paper-text/<paper id>.json  {id, src, problems:[{n, title, blocks:[{label, points, text}]}], figs}
-   <site>/practice/paper-fig/<paper id>/<file>.png  the figures cut from the paper (tools/archive-text/figures)
+   <site>/practice/paper-fig/<paper id>/<file>.png  the figures cut from the paper (tools/archive-text/figures), and
+     <file>_<lang>.png for a figure whose labels were redrawn in that language (figs[id].v = {lang: file})
    practice.js (paperShow) shows a rated archive problem from these, text and figures only, instead of drawing the
    whole paper with pdf.js; the PDF stays one tap away. A problem split out of a paper (`<paper id>-Q<n>`) reads its
    paper's file and takes problem n.
@@ -35,6 +36,13 @@ for (const [id, r] of recs) {
     fs.copyFileSync(from, path.join(figDir, id, name));
     out.figs[fg.id] = { f: `${id}/${name}`, w: fg.width | 0, h: fg.height | 0 };
     figs++;
+    /* the same figure with its labels in another language (relabel.py): {lang: file}, the reader's language wins */
+    for (const [lang, v] of Object.entries(fg.variants || {})) {
+      const vf = path.join(HERE, v?.file || ''), vn = path.basename(v?.file || '');
+      if (!/^[a-z]{2}$/.test(lang) || !/^[\w.-]+\.png$/.test(vn) || !fs.existsSync(vf)) continue;
+      fs.copyFileSync(vf, path.join(figDir, id, vn));
+      (out.figs[fg.id].v ||= {})[lang] = `${id}/${vn}`;
+    }
   }
   for (const p of r.problems)
     out.problems.push({ n: String(p.n ?? ''), title: p.title || null,

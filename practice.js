@@ -735,7 +735,9 @@
     const probs=m?d.problems.filter(p=>p.n===m[2]):d.problems;if(!probs.length)return '';
     const has=l=>probs.every(p=>p.blocks.every(b=>typeof b.text[l]==='string'));
     const lang=[state.lang,'en',d.src,'ko'].find(has);if(!lang)return '';
-    const fig=id=>{const f=d.figs[id];return f?`<figure><img src="practice/paper-fig/${f.f.split('/').map(encodeURIComponent).join('/')}" width="${f.w}" height="${f.h}" alt="" loading="lazy"></figure>`:'';};
+    /* a figure redrawn with its labels in the reader's language, else in English when the paper's own language isn't theirs */
+    const figFile=f=>f.v?.[state.lang]||(state.lang!==d.src&&f.v?.en)||f.f;
+    const fig=id=>{const f=d.figs[id];return f?`<figure><img src="practice/paper-fig/${figFile(f).split('/').map(encodeURIComponent).join('/')}" width="${f.w}" height="${f.h}" alt="" loading="lazy"></figure>`:'';};
     return probs.map(p=>{
       const head=probs.length>1||p.title?`<h3 class="ptitle">${probs.length>1?esc(p.n)+'. ':''}${esc(p.title?.[lang]||p.title?.en||'')}</h3>`:'';
       return head+p.blocks.map(b=>{
