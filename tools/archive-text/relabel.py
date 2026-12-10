@@ -9,6 +9,7 @@ The spec maps "<archive id>/<fig>" to a list of edits on figures/<id>/<fig>.png 
    "color": [r,g,b] (optional; default: the darkest ink in the box), "font": "sans|sans-bold|serif",
    "erase": [[x0,y0,x1,y1], ...] (optional extra areas to clear, e.g. a two-line label),
    "mode": "box|inpaint", "dark": <0-255, inpaint only: pixels darker than this are text>, "halo": <px>,
+   "lines": [[x0, y0, x1, y1, width], ...] (optional: straight lines an erase removed, redrawn in "color"),
    "sat": <inpaint only: text pixels are less saturated than this, default 60; 256 also takes coloured text>}
 Each box is filled with its background colour and the text is drawn in it, sized to the box height. With
 "mode": "inpaint" only the text pixels (dark, unsaturated) are removed and filled from their surroundings, so a
@@ -240,6 +241,9 @@ def relabel(path, edits, out):
             e['_color'] = tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg)
             img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228), e.get('sat', 60))
     d = ImageDraw.Draw(img)
+    for e, bg in plan:  # lines the erase had to take with it (e.g. under a watermark), drawn back before the text
+        for x0, y0, x1, y1, w in e.get('lines', []):
+            d.line([x0, y0, x1, y1], fill=tuple(e.get('color') or (0, 0, 0)), width=int(w))
     for e, bg in plan:
         if e.get('mode') != 'inpaint':
             for b in [e['box']] + e.get('erase', []):
