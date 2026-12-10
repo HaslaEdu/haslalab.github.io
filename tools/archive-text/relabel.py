@@ -197,7 +197,8 @@ def draw_text(img, e, bg):
     colour = e.get('_color') or (tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg))
     align = e.get('align', 'center')
     for i, (l, w) in enumerate(zip(lines, widths)):
-        lx = {'left': 0, 'center': (tw - w) / 2, 'right': tw - w}[align]
+        free = tw - 4 - 2 * halo - w  # the text starts at lx + 2 + halo: keep it (and its halo) inside the layer
+        lx = {'left': 0, 'center': free / 2, 'right': free}[align]
         halo = e.get('halo', 3 if e.get('mode') == 'inpaint' else 0)
         if e.get('_lang') in LANG_FONTS:  # Noto's tall line box: centre the ink itself
             bb = font.getbbox(l or ' ')
