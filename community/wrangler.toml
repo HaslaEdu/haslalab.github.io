@@ -58,6 +58,10 @@ AUTH_MAIL_FROM = "noreply@haslaedu.kr"
 OAUTH_REDIRECT_ORIGIN = "https://haslaedu.kr"
 # google, naver, kakao: their consoles list https://haslaedu.kr/api/oauth/<provider>/callback (checked 2026-11-11)
 OAUTH_REDIRECT_PROVIDERS = "google,naver,kakao"
+# Class/club meetings made by the Google Calendar API (class-live.js): on once the owner enabled the Calendar API and
+# listed <workers.dev>/api/learn/meet/callback/google in the sign-in OAuth client (done 2026-12-10). Zoom is on when its
+# secrets ZOOM_CLIENT_ID / ZOOM_CLIENT_SECRET are present.
+CLASS_MEET_GOOGLE = "1"
 ALLOWED_ORIGINS = "https://haslalab.org,https://www.haslalab.org,https://haslaedu.github.io,http://localhost:8765,https://haslaedu.kr,https://www.haslaedu.kr,https://physleague.kr,https://www.physleague.kr,https://haslaedu.haslalab.workers.dev"
 # Production choices are fixed in vision-provider.js; keep the private model bench aligned.
 GEMINI_MODEL = "gemini-3.5-flash-lite"

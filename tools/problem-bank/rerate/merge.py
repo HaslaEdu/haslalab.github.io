@@ -41,15 +41,18 @@ with open(path, 'w', encoding='utf-8') as f:
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-groups = collections.defaultdict(list)
-for k in rows:
-    groups[data[k][1]].append(k)
+# the rating column is what the site reads; stars on the site's bands (1 <1100, 2 <1400, 3 <1700, 4 <2000, 5)
+site_stars = lambda r: 1 + sum(r >= c for c in (1100, 1400, 1700, 2000))
+ids = sorted(rows)
 n = 0
-for s, ids in sorted(groups.items()):
-    for i in range(0, len(ids), 700):
-        n += 1
-        open(os.path.join(out, f'{n:03d}.sql'), 'w').write(
-            f"UPDATE bank_question_facets SET stars={s},difficulty_status='reviewed',confidence='medium',"
-            f"method_version='claude-rerate-v1',updated_at='{now}' WHERE question_id IN ("
-            + ','.join("'" + k + "'" for k in ids[i:i + 700]) + ");")
+for i in range(0, len(ids), 400):
+    n += 1
+    ch = ids[i:i + 400]
+    open(os.path.join(out, f'{n:03d}.sql'), 'w').write(
+        "UPDATE bank_question_facets SET rating=CASE question_id "
+        + ' '.join(f"WHEN '{k}' THEN {int(rows[k]['rating'])}" for k in ch)
+        + " END,stars=CASE question_id "
+        + ' '.join(f"WHEN '{k}' THEN {site_stars(int(rows[k]['rating']))}" for k in ch)
+        + f" END,difficulty_status='reviewed',confidence='medium',method_version='claude-rerate-v1',updated_at='{now}'"
+        + " WHERE question_id IN (" + ','.join("'" + k + "'" for k in ch) + ");")
 print(len(rows), 'rerated;', len(data), 'total;', n, 'SQL files;', dict(collections.Counter(data[k][1] for k in rows)))

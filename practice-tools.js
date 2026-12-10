@@ -93,9 +93,11 @@
       has:{ko:['AP Physics 1 · 2','AP Physics C: Mechanics · E&M'],en:['AP Physics 1 and 2','AP Physics C: Mechanics and E&M']},soon:{ko:[],en:[]}},
     {key:'L3',name:{ko:'경시대회',en:'Competitions'},tracks:['fma'],calc:false,contests:[],papers:['fma','physicsbowl','bpho','capphysics','kphe~b','kphe~c'],bank:false,written:true,
       has:{ko:['F=ma 형식','F=ma · Physics Bowl · BPhO · CAP 기출','한국 물리대회 중급 · 고급과정'],en:['F=ma style','F=ma, Physics Bowl, BPhO and CAP papers','Korean Physics Contest intermediate and advanced']},soon:{ko:[],en:[]}},
-    {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],calc:false,contests:['opho','wopho','physcup','eupho','eotvos'],papers:'all',bank:false,written:true,
-      has:{ko:['USAPhO 형식','하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['USAPhO style','Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
-    {key:'L5',name:{ko:'대학 물리',en:'University physics'},tracks:['univ'],calc:false,contests:['baupc','eupho','opho','physcup'],papers:['baupc','plancks','ortvay','eupho','opho','nbpho','physcup','kphe~d'],bank:true,written:true,
+    /* olympiad: the same pool as physics major (every competition paper and every textbook in the bank), a little lower on
+       the rating scale (LEVEL_STEPS); the HaslaLab-written USAPhO-style set stays under the exams tab (trackDaily:false) */
+    {key:'L4',name:{ko:'올림피아드',en:'Olympiad'},tracks:['usapho'],trackDaily:false,books:{skip:[]},calc:false,contests:['eotvos','opho','wopho','baupc','physcup','eupho'],papers:'all',bank:false,written:true,
+      has:{ko:['하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO','각국 국가 올림피아드와 대표 선발 시험(TST)'],en:['Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO','National olympiads and team selection tests of many countries']},soon:{ko:[],en:[]}},
+    {key:'L5',name:{ko:'전공 물리',en:'Physics major'},tracks:['univ'],books:{skip:[]},calc:false,contests:['eotvos','opho','wopho','baupc','physcup','eupho'],papers:'all',bank:true,written:true,
       has:{ko:['대학 일반물리 형식','EuPhO · OPhO · NBPhO · Physics Cup','한국 물리대회 전문가과정','BAUPC · PLANCKS · Ortvay','교재 · 대학 강의 문제'],en:['University physics style','EuPhO, OPhO, NBPhO, Physics Cup','Korean Physics Contest expert course','BAUPC, PLANCKS, Ortvay','Textbook and university course problems']},soon:{ko:[],en:[]}}
   ];
   /* high school differs by country: Korea (or no country yet) the Korean exams; India JEE; anywhere else the school-level
@@ -129,6 +131,7 @@
     if(f==='calc')return L.calc;
     if(f==='contest')return L.contests.includes(item.c);
     if(f==='bank')return L.bank;
+    if(f==='book')return !!L.books;
     /* 'c~x': one course of a contest, by the letter ending its paper code (한국 물리대회 T1a 초급 … T1d 전문가) */
     if(f==='paper'){if(L.papers==='all')return true;const t=/^T\d([a-d])$/.exec(item.code||'');return (L.papers||[]).includes(item.c)||!!t&&(L.papers||[]).includes(item.c+'~'+t[1]);}
     return false;
@@ -201,7 +204,7 @@
      The rating math is community/src/practice-progress.js dailyUpdate (the server recomputes it from the recorded
      answers and its value wins for members; the tests check the two give the same numbers). ── */
   /* olympiad and university share one range; only where a new learner starts differs (university higher) */
-  const LEVEL_STEPS={L1:[2,7],L2:[3,7],L3:[5,8],L4:[7,10],L5:[7,10]};
+  const LEVEL_STEPS={L1:[2,7],L2:[3,7],L3:[5,8],L4:[6,9],L5:[7,10]};
   const LEVEL_START={L1:1.5,L2:2.5,L3:4.5,L4:6.5,L5:8};
   /* starts used before, in steps: a row made at one of them with no answers yet moves to the current start */
   const LEVEL_START_OLD={L1:[4.5],L2:[5],L3:[6.5],L4:[8.5],L5:[8.5,7.5]};
@@ -271,6 +274,8 @@
      (problem 1 −0.5, 2 ±0, 3 +0.5, 4 and later +1); the problem bank's stars sit at step stars + 3 */
   function itemPriorStep(item){
     if(!item)return 3;
+    /* a textbook problem in the daily set carries its rating (r): its step is that rating on the step scale */
+    if(item.kind==='bank'&&num(Number(item.r)))return clampN((Number(item.r)-1000)/100,1,10);
     if(item.kind==='bank'&&num(Number(item.stars)))return clampN(Number(item.stars),1,5)+3;
     const s=clampN(Number(item.s)||3,1,10);
     if(item.kind==='contest'){const m=/(\d+)/.exec(String(item.key||item.id||'').split('~').pop()||'');if(m)return clampN(s+0.5*clampN(Number(m[1])-2,-1,2),1,10);}

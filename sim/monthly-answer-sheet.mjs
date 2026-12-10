@@ -71,7 +71,10 @@ async function mount() {
   const q=new URLSearchParams(location.search),id=Number(q.get('id')),lang=q.get('lang')==='en'?'en':'ko',t=copy[lang];
   document.documentElement.lang=lang;
   const back=document.getElementById('back'),button=document.getElementById('print'),message=document.getElementById('message');
-  back.textContent=t.back;back.href='../?lang='+lang+'#/monthly/p/'+id;button.textContent=t.print;document.getElementById('help').textContent=t.help;
+  /* another reader language came as tl (the sheet is drawn in English and ../site-i18n.js swaps its text): back to the site in it */
+  const tl=q.get('tl'),home=lang==='en'&&/^[a-z]{2}$/.test(tl||'')&&tl!=='ko'?tl:lang;
+  if(lang==='en')document.querySelector?.('nav.tools')?.setAttribute('aria-label','Answer sheet tools');
+  back.textContent=t.back;back.href='../?lang='+home+'#/monthly/p/'+id;button.textContent=t.print;document.getElementById('help').textContent=t.help;
   try {
     if(!Number.isInteger(id)||id<1)throw Error('Unknown problem');
     const response=await fetch('https://haslalab-community-edge.haslalab.workers.dev/api/problems/'+id+'?lang='+lang,{cache:'no-store'});

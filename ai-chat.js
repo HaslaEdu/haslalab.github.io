@@ -17,6 +17,8 @@
   const token = () => { try { return localStorage.getItem('hlCmTok') || ''; } catch { return ''; } };
   // the page's language: the <html lang> the site sets when the language is switched, else the address (?lang=en)
   const ko = () => { const l = document.documentElement.lang; return l === 'ko' ? true : l ? false : !/[?&]lang=(?!ko\b)/.test(location.search); };
+  // a further language (site-i18n.js active): the English labels it cannot reach itself (a textarea's placeholder) from its dictionary
+  const tl = s => { const I = window.HL_I18N, a = I && I.active; return a && a !== 'ko' && a !== 'en' && !ko() ? (I.t(s) || s) : s; };
   const T = {
     ko: {open: 'AI에게 묻기', title: 'AI 하늘', hint: '문제 위치, 풀이 설명, 커뮤니티 글, 웹 정보를 물어보세요.', ph: '질문을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)',
       send: '보내기', newChat: '새 채팅', chats: '저장된 채팅', noChats: '아직 저장된 채팅이 없어요.', delChat: '채팅 삭제', list: '채팅 목록', savedHere: '이 기기에 저장됩니다', clear: '대화 지우기', close: '닫기', style: {haneul: '말투: 하늘이', default: '말투: 존댓말', community: '말투: 커뮤'}, styleHint: '답변 말투 바꾸기', login: '로그인한 회원만 쓸 수 있습니다.', loginGo: '로그인하기', wait: '생각하는 중…', sources: '관련 링크',
@@ -452,7 +454,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     const b = box.querySelector('[data-a=work]'), W = t().work, page = workshopPage();
     if (!page) work = false;
     b.hidden = !page; b.setAttribute('aria-pressed', String(work)); b.textContent = work ? W.on : W.off; b.title = W.hint;
-    input.placeholder = work ? W.ph : t().ph;
+    input.placeholder = tl(work ? W.ph : t().ph);
     const pb = box.querySelector('[data-a=pic]'); pb.hidden = work; pb.setAttribute('aria-label', t().pic); pb.title = t().pic;
     if (work && pics.length) { pics = []; paintPics(); }
     if (work) picMenu(false);
@@ -726,12 +728,13 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     for (const el of box.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
     const sb = box.querySelector('[data-a=style]'); sb.textContent = T.style[style]; sb.title = T.styleHint;
     box.querySelector('[data-a=clear]').textContent = T.clear;
-    box.querySelector('[data-a=side]').setAttribute('aria-label', T.list); box.querySelector('.hlai-side').setAttribute('aria-label', T.chats); paintList();
+    box.querySelector('[data-a=side]').setAttribute('aria-label', T.list); box.querySelector('[data-a=side]').title = T.list; box.querySelector('.hlai-side').setAttribute('aria-label', T.chats); paintList();
     box.querySelector('[data-a=close]').setAttribute('aria-label', T.close);
-    input.placeholder = T.ph; paintWork();
+    input.placeholder = tl(T.ph); paintWork();
     if (box.classList.contains('on') && !busy) paint();
   }
   let shown = ko();
   new MutationObserver(() => { if (ko() !== shown) { shown = ko(); relabel(); } }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  if (window.HL_I18N && window.HL_I18N.ready) window.HL_I18N.ready.then(ok => { if (ok) relabel(); });
   document.body.append(btn, box);
 })();

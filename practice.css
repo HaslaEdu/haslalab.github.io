@@ -224,7 +224,7 @@ button.stat.goal[aria-expanded=true]{border-color:var(--accent)}button.stat.goal
 .dlvline{margin:-4px 0 8px}.dlvline .tag{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .hintcost{margin:4px 0 0;color:var(--amber)}
 .dunrated{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--amber-bg);color:var(--amber);font-size:14px}.dunrated .src{color:inherit;opacity:.85}
-.flash{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.18);transition:opacity .45s,transform .45s;max-width:calc(100vw - 32px)}
+.flash{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.18);transition:opacity .45s,transform .45s;max-width:calc(100vw - 32px)}
 .flash.out{opacity:0;transform:translate(-50%,10px)}
 @media (prefers-reduced-motion:reduce){.session.daily{animation:none}.flash{transition:none}}
 /* handing in the working: this device's ways first, the rest under "other ways"; the phone hand-off's QR */
@@ -550,3 +550,7 @@ div.ptable{overflow-x:auto;margin:10px 0}div.ptable table{border-collapse:collap
 .gchip{border:1px solid var(--line,#d6d6d6);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer;min-height:36px}
 .gchip[aria-pressed="true"]{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff}
 .gchip i{font-style:normal;margin-left:2px;opacity:.85}
+.goalline{gap:6px 10px}.goalline .glabel{color:var(--muted,#566176);font-weight:600}.goalline .gnow{font-size:1rem}.goalline .gchange{font-size:.85rem;min-height:32px;display:inline-flex;align-items:center}.goalline .gnote{flex-basis:100%;color:var(--muted,#566176);font-size:.8rem}
+
+/* no double-tap zoom wait on controls: a quick second tap is a tap */
+a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}

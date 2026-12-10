@@ -1068,7 +1068,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=49333882427a">
+<link rel="stylesheet" href="site-design.css?v=08d2cf692f8e">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
@@ -1224,26 +1224,26 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
 <script src="learn-path.js?v=84724b6f128c"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=d9ed1fd8a5df"></script>
-<script src="league-view.js?v=3cfafbaf396f"></script>
+<script src="purpose.js?v=503d48f1ccf9"></script>
+<script src="league-view.js?v=a43caea822ef"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=aa420b8ab925"></script>
+<script src="site-catalogue.js?v=c3c3fea6d7cb"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
 <script src="hpho.js?v=ea67208eda3b"></script>
-<script src="guides.js?v=dfc6745d979a"></script>
+<script src="guides.js?v=3a5ffe3eef7d"></script>
 <script src="weekly-set.js?v=ed7b549b5b19"></script>
 <script src="guide.js?v=1947e3e8f9d5"></script>
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=b61a5f9a39b4"></script>
+<script src="site-ux.js?v=dd379d8349bb"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=266ab3df1319"></script>
-<script src="problemset.js?v=0af0f0313a2d"></script>
+<script src="problemset.js?v=74a3d6c43851"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
@@ -1263,8 +1263,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=e50e18256597"></script>
-<script src="haneul.js?v=e963e984d900"></script>
+<script src="ai-chat.js?v=c5e439d0e041"></script>
+<script src="haneul.js?v=d81c596ff1ce"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
 "use strict";
@@ -5609,62 +5609,85 @@ function homeProblemsBlock(){
 function mountHomeProblems(){
   const box=document.getElementById("hmPs");if(!box||!window.HL_PROBLEMSET)return;
   const P=HL_PROBLEMSET,ko=lang==="ko";
+  /* a Korean paper's "12번" reads "Problem 12" on the other pages (and is translated from there) */
+  const psTitle=t=>!ko&&/^\d+번$/.test(t)?"Problem "+parseInt(t,10):t;
   P.pick(5).then(list=>{if(!box.isConnected)return;
-    box.innerHTML=list.map(p=>`<li><a href="#/learn/practice?mode=list&open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(p.title)}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
+    box.innerHTML=list.map(p=>`<li><a href="#/learn/practice?mode=list&open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(psTitle(p.title))}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
   },()=>{box.closest(".hm-ps")?.remove();});
 }
 /* 출석 체크: once a day — the UTC day, decided by the server — a signed-in learner checks in; every third day in a row pays
-   0.1 token and a full month 0.3 more (community/src/checkin.js). Laid out like a game's login-reward board: a six-day
-   reward track (today's box is the button), the month's progress to the full-month gift, a countdown to the next UTC
-   midnight, and a month stamp sheet like a bookstore's attendance calendar. */
+   0.1 token and a full month 0.3 more (community/src/checkin.js). The home card is small (this week's days and one button);
+   the button opens the attendance sheet in a dialog, laid out like a bookstore's attendance page: the month calendar with a
+   stamp on each day, the totals, the two rewards with their progress, and the countdown to the next UTC midnight. Drawn
+   with CSS and inline SVG only, so it looks the same on every device. */
 let ckTimer=0;
+const CK_CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CK_CLOSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 async function mountCheckin(){
   const box=document.getElementById("hmCheckin");if(!box||!cmTok())return;
   const ko=lang==="ko",current=lang,loc=uiLang==="ko"?"ko-KR":uiLang;
-  const pad=n=>String(n).padStart(2,"0");
-  const paint=(r,msg,pop)=>{if(!box.isConnected||lang!==current)return;
-    const C=r.cycle,W=2*C,filled=r.streak?(r.done?((r.streak-1)%W)+1:r.streak%W):0,left=C-(r.streak%C);
+  const pad=n=>String(n).padStart(2,"0"),T=(k,e)=>ko?k:LX(e);
+  let r=null,dlg=null;
+  const isoAdd=(day,k)=>new Date(Date.parse(day+"T00:00:00Z")+k*864e5).toISOString().slice(0,10);
+  const cycleLeft=()=>r.cycle-(r.streak%r.cycle);
+  const fmt=(o,d)=>{try{return new Intl.DateTimeFormat(loc,{...o,timeZone:"UTC"}).format(d);}catch(e){return "";}};
+  function card(){
+    const got=new Set(r.days);
+    const week=Array.from({length:7},(_,i)=>{const d=isoAdd(r.today,i-6),on=got.has(d),td=d===r.today;
+      return `<li class="${on?"on":""}${td?" td":""}"><span class="ck-wd">${esc(fmt({weekday:"narrow"},new Date(d+"T00:00:00Z")))}</span><span class="ck-dot">${on?CK_CHECK:""}</span></li>`;}).join("");
+    box.innerHTML=`<section class="ds-card hm-checkin ckh" aria-labelledby="hmCkH"><div class="ds-card-h"><h2 id="hmCkH">${T("출석 체크","Daily check-in")}</h2><span class="ckh-st">${ko?`${r.streak}일 연속`:LX(`${r.streak}-day streak`)}</span></div>
+      <ol class="ckh-week">${week}</ol>
+      <p class="ckh-msg">${r.done?(ko?`오늘 출석 완료 · 다음 보상까지 ${cycleLeft()}일`:LX(`Checked in today · next reward in ${cycleLeft()} days`)):T("오늘은 아직 출석 전이에요","Not checked in yet today")}</p>
+      <button type="button" class="ds-btn ${r.done?"secondary":"primary"} ckh-go" id="hmCkOpen">${r.done?T("출석부 보기","Attendance sheet"):T("출석하러 가기","Go to check-in")}</button></section>`;
+    document.getElementById("hmCkOpen").onclick=openSheet;
+  }
+  function sheet(msg,pop){
     const [y,mo]=r.today.split("-").map(Number),pre=r.today.slice(0,8),got=new Set(r.days);
-    const month=r.month,dnum=+r.today.slice(8),missed=month<dnum-(r.done?0:1);
-    const paid=i=>(i+1)%C===0,amt=i=>paid(i)?r.reward:0;
-    const track=Array.from({length:W},(_,i)=>{
-      const st=i<filled?"got":(!r.done&&i===filled)?"today":"later",bonus=paid(i);
-      const tag=st==="today"?"button":"div",lab=ko?`${i+1}일차`:LX(`Day ${i+1}`);
-      return `<${tag} class="ck-day ${st}${bonus?" bonus":""}${pop&&i===filled-1?" pop":""}"${tag==="button"?` type="button" id="hmCkDay" aria-label="${ko?"출석하기":LX("Check in")}"`:""}>
-        <span class="ck-dn">${st==="today"?(ko?"오늘":LX("Today")):lab}</span><span class="ck-ico" aria-hidden="true">${bonus?"🪙":"⭐"}</span><span class="ck-amt">${bonus?`+${amt(i)}`:"&nbsp;"}</span>${st==="got"?`<span class="ck-stamp" aria-hidden="true">✓</span>`:""}</${tag}>`;}).join("");
-    const first=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),dim=new Date(Date.UTC(y,mo,0)).getUTCDate();
-    let wk;try{const f=new Intl.DateTimeFormat(loc,{weekday:"narrow",timeZone:"UTC"});wk=Array.from({length:7},(_,i)=>f.format(new Date(Date.UTC(2024,8,1+i))));}catch(e){wk=["S","M","T","W","T","F","S"];}
-    let mname;try{mname=new Intl.DateTimeFormat(loc,{year:"numeric",month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(y,mo-1,1)));}catch(e){mname=r.today.slice(0,7);}
-    const cells=wk.map(w=>`<b>${esc(w)}</b>`).join("")+"<i></i>".repeat(first)+Array.from({length:dim},(_,i)=>{const d=pre+pad(i+1),on=got.has(d),td=d===r.today;
-      return `<i class="${on?"on":""}${td?" td":""}"${on?` aria-label="${i+1} ✓"`:""}>${i+1}${on?`<u aria-hidden="true">✓</u>`:""}</i>`;}).join("");
+    const first=new Date(Date.UTC(y,mo-1,1)).getUTCDay(),dim=r.monthDays,dnum=+r.today.slice(8),missed=r.month<dnum-(r.done?0:1);
+    const wk=Array.from({length:7},(_,i)=>`<b class="${i===0?"sun":i===6?"sat":""}">${esc(fmt({weekday:"short"},new Date(Date.UTC(2024,8,1+i))))}</b>`).join("");
+    const cells=wk+"<i class=\"pad\"></i>".repeat(first)+Array.from({length:dim},(_,i)=>{const d=pre+pad(i+1),on=got.has(d),td=d===r.today,fut=d>r.today,dow=(first+i)%7;
+      return `<i class="${on?"on":""}${td?" td":""}${fut?" fut":""}${dow===0?" sun":dow===6?" sat":""}${on&&td&&pop?" pop":""}"><span class="ck-n">${i+1}</span>${on?`<span class="ck-stamp" aria-label="${T("출석","present")}">${ko?"출석":CK_CHECK}</span>`:""}</i>`;}).join("");
+    const cyc=r.streak%r.cycle||(r.done&&r.streak?r.cycle:0);
+    const bar=(n,of)=>`<span class="ck-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${n}"><i style="width:${Math.round(100*n/of)}%"></i></span>`;
     const resetLocal=new Date(r.resetAt*1000),rl=`${pad(resetLocal.getHours())}:${pad(resetLocal.getMinutes())}`;
-    const note=msg||(r.done?(ko?`오늘 출석 완료! ${left}일 더 오면 ${r.reward}토큰`:LX(`Checked in today. ${left} more days to the next ${r.reward} token.`))
-      :(ko?`오늘 칸을 눌러 출석하세요. ${C}일 연속마다 ${r.reward}토큰, 한 달 개근하면 ${r.monthBonus}토큰 더`:LX(`Tap today's box to check in. ${r.reward} token every ${C} days in a row, ${r.monthBonus} more for a full month.`)));
-    const monthLine=r.fullMonth?(ko?`이번 달 개근 달성! +${r.monthBonus}토큰`:LX(`Full month done! +${r.monthBonus} token`))
-      :missed?(ko?"이번 달은 빠진 날이 있어요. 다음 달 개근에 도전하세요":LX("You missed a day this month. Try for a full month next month."))
-      :(ko?`이번 달 개근 ${month}/${r.monthDays}일 · 채우면 +${r.monthBonus}토큰`:LX(`Full month: ${month} of ${r.monthDays} days · +${r.monthBonus} token`));
-    const calOpen=!!box.querySelector(".ck-cal[open]");
-    box.innerHTML=`<section class="ds-card hm-checkin ck${r.done?" done":""}" aria-labelledby="hmCkH">
-      <div class="ck-top"><div class="ck-flame" aria-hidden="true"><span>🔥</span><b>${r.streak}</b></div>
-        <div class="ck-head"><h2 id="hmCkH">${ko?"출석 체크":LX("Daily check-in")}</h2><p class="ck-sub">${ko?`${r.streak}일 연속 · 이번 달 ${month}일 · 총 ${r.total}일`:LX(`${r.streak}-day streak · ${month} this month · ${r.total} total`)}</p></div>
-        ${r.done?`<span class="ck-ok">✓ ${ko?"출석 완료":LX("Checked in")}</span>`:`<button type="button" class="ds-btn primary ck-go" id="hmCkGo">${r.next?(ko?`출석하기 +${r.next}`:LX(`Check in · +${r.next} token`)):(ko?"출석하기":LX("Check in"))}</button>`}</div>
-      <div class="ck-track" style="--n:${W}">${track}</div>
-      <div class="ck-month${r.fullMonth?" full":missed?" missed":""}"><span class="ck-bar" aria-hidden="true"><i style="width:${Math.round(100*month/r.monthDays)}%"></i></span><span class="ck-gift" aria-hidden="true">🎁</span><span class="ck-mtxt">${esc(monthLine)}</span></div>
-      <p class="ck-note" role="status">${esc(note)}</p>
-      <div class="ck-foot"><span>${ko?"다음 출석까지":LX("Next check-in in")} <b class="ck-cd" id="hmCkCd">--:--:--</b></span><span class="ck-utc">${ko?`매일 UTC 00:00(내 시간 ${rl})에 날짜가 바뀌어요`:LX(`The day changes at midnight UTC (${rl} your time)`)}</span></div>
-      <details class="ck-cal"${calOpen?" open":""}><summary>${ko?"이번 달 출석부":LX("This month")} · ${esc(mname)} <span class="ck-mn">${month}/${dim}</span></summary><div class="ck-grid">${cells}</div></details></section>`;
-    const go=async()=>{for(const b of box.querySelectorAll("#hmCkGo,#hmCkDay"))b.disabled=true;
-      try{const a=await cmApi("POST","/me/checkin",{});paint(a,a.gained?(ko?`+${a.gained}토큰 받았어요! 지금 ${a.tokens}토큰`:LX(`+${a.gained} token. Balance ${a.tokens}`)):"",!!a.gained);}
-      catch(e){for(const b of box.querySelectorAll("#hmCkGo,#hmCkDay"))b.disabled=false;}};
-    for(const b of box.querySelectorAll("#hmCkGo,#hmCkDay"))b.onclick=go;
+    return `<div class="ck-sh">
+      <div class="ck-hd"><div><p class="ck-ey">${T("출석 체크","Daily check-in")}</p><h2 id="ckDlgH">${esc(fmt({year:"numeric",month:"long"},new Date(Date.UTC(y,mo-1,1)))||r.today.slice(0,7))}</h2></div>
+        <button type="button" class="ck-x" data-ck-close aria-label="${T("닫기","Close")}">${CK_CLOSE}</button></div>
+      <dl class="ck-stats"><div><dt>${T("연속","Streak")}</dt><dd>${ko?`${r.streak}일`:LX(`${r.streak} days`)}</dd></div><div><dt>${T("이번 달","This month")}</dt><dd>${ko?`${r.month}일`:LX(`${r.month} days`)}</dd></div><div><dt>${T("누적","Total")}</dt><dd>${ko?`${r.total}일`:LX(`${r.total} days`)}</dd></div></dl>
+      <div class="ck-cal">${cells}</div>
+      <button type="button" class="ds-btn primary ck-do" id="ckDo"${r.done?" disabled":""}>${r.done?T("오늘 출석 완료","Checked in today"):r.next?(ko?`출석하기 · ${r.next}토큰`:LX(`Check in · +${r.next} token`)):T("출석하기","Check in")}</button>
+      <p class="ck-msg" role="status">${esc(msg||"")}</p>
+      <h3 class="ck-rh">${T("출석 혜택","Rewards")}</h3>
+      <ul class="ck-rw">
+        <li><span class="ck-rt">${ko?`${r.cycle}일 연속 출석`:LX(`${r.cycle} days in a row`)}</span><span class="ck-ra">${ko?`${r.reward}토큰`:LX(`+${r.reward} token`)}</span>${bar(cyc,r.cycle)}<span class="ck-rn">${cyc}/${r.cycle}</span></li>
+        <li class="${missed?"off":""}${r.fullMonth?" done":""}"><span class="ck-rt">${T("이번 달 개근","Every day this month")}</span><span class="ck-ra">${ko?`${r.monthBonus}토큰`:LX(`+${r.monthBonus} token`)}</span>${bar(r.month,dim)}<span class="ck-rn">${missed?T("이번 달은 빠진 날이 있어요","Missed a day this month"):`${r.month}/${dim}`}</span></li></ul>
+      <p class="ck-ft">${T("다음 출석까지","Next check-in in")} <b id="ckCd">--:--:--</b><br>${ko?`매일 UTC 00:00(내 시간 ${rl})에 날짜가 바뀌어요`:LX(`The day changes at midnight UTC (${rl} your time)`)}</p></div>`;
+  }
+  function paintSheet(msg,pop){
+    if(!dlg)return;dlg.innerHTML=sheet(msg,pop);
+    dlg.querySelector("[data-ck-close]").onclick=()=>dlg.close();
+    const go=dlg.querySelector("#ckDo");if(go&&!r.done)go.onclick=async()=>{go.disabled=true;
+      try{const a=await cmApi("POST","/me/checkin",{});r=a;card();
+        paintSheet(a.gained?(ko?`${a.gained}토큰을 받았어요. 지금 ${a.tokens}토큰`:LX(`+${a.gained} token. Balance ${a.tokens}`)):T("출석했어요","Checked in."),true);}
+      catch(e){go.disabled=false;const m=dlg.querySelector(".ck-msg");if(m)m.textContent=cmErr(e);}};
     const skew=r.now*1000-Date.now();clearInterval(ckTimer);
-    const tick=()=>{const cd=document.getElementById("hmCkCd");if(!cd||!box.isConnected){clearInterval(ckTimer);return;}
+    const tick=()=>{const cd=dlg?.querySelector("#ckCd");if(!cd||!dlg.open){clearInterval(ckTimer);return;}
       const ms=r.resetAt*1000-(Date.now()+skew);
-      if(ms<=0){clearInterval(ckTimer);cmApi("GET","/me/checkin").then(x=>paint(x),()=>{});return;}
+      if(ms<=0){clearInterval(ckTimer);cmApi("GET","/me/checkin").then(x=>{r=x;card();paintSheet();},()=>{});return;}
       const t=Math.floor(ms/1000);cd.textContent=`${pad(Math.floor(t/3600))}:${pad(Math.floor(t/60)%60)}:${pad(t%60)}`;};
     tick();ckTimer=setInterval(tick,1000);
-  };
-  try{paint(await cmApi("GET","/me/checkin"));}catch(e){}
+  }
+  function openSheet(){
+    dlg=document.getElementById("ckDlg");
+    if(!dlg){dlg=document.createElement("dialog");dlg.id="ckDlg";dlg.className="ck-dlg";dlg.setAttribute("aria-labelledby","ckDlgH");document.body.appendChild(dlg);
+      dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});dlg.addEventListener("close",()=>clearInterval(ckTimer));}
+    if(!dlg.open){if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");}
+    paintSheet();
+    dlg.querySelector("#ckDo:not([disabled])")?.focus();
+  }
+  try{r=await cmApi("GET","/me/checkin");}catch(e){return;}
+  if(!box.isConnected||lang!==current)return;
+  card();
 }
 function mountHome(){
   const box=document.querySelector('[data-home]');if(!box)return;const ko0=lang==="ko";
@@ -5960,7 +5983,9 @@ function viewLearnPractice(){
 addEventListener("message",event=>{
   const frame=document.getElementById("learnPracticeFrame");
   if(!fromSameOriginFrame(event,frame))return;
-  if(event.data?.type==="hl-practice-height"&&Number.isFinite(event.data.height))frame.style.height=Math.max(600,Math.min(30000,Math.ceil(event.data.height)))+"px";
+  /* grow at once, shrink late: a loading screen's short height would clamp the scroll and move the next tap's target */
+  if(event.data?.type==="hl-practice-height"&&Number.isFinite(event.data.height)){const h=Math.max(600,Math.min(30000,Math.ceil(event.data.height))),cur=parseFloat(frame.style.height)||0;
+    clearTimeout(frame._shrink);if(h>=cur)frame.style.height=h+"px";else frame._shrink=setTimeout(()=>{frame.style.height=h+"px";},600);}
   if(event.data?.type==="hl-practice-goal")homeGoalMoment(event.data);
   if(event.data?.type==="hl-practice-top"){const top=frame.getBoundingClientRect().top+scrollY-120;if(scrollY>top)scrollTo({top:Math.max(0,top)});}
   if(event.data?.type==="hl-practice-unit"&&typeof event.data.unit==="string"){const u=event.data.unit;if(!u||window.HL_LEARN_PATH?.SUBTOPICS.has(u)){try{history.replaceState(null,"","#/learn/practice"+(u?"?unit="+u:""));}catch(e){}}}
@@ -11396,7 +11421,7 @@ function viewAchievements(){
   const ko=lang==="ko",S=window.HL_HOME_SHOW;
   return `<div class="shell"><div class="phead"><h1>${ko?"업적":LX("Achievements")}</h1>
     <div class="sub">${ko?"이 기기와 계정의 기록으로 셉니다. 업적 하나마다 0.1토큰을 드려요(계정당 한 번). 조건을 숨긴 업적도 있어요.":LX("Counted from this device and your account. Each achievement earns 0.1 token, once per account. Some keep their requirement hidden.")}</div></div>
-    <p class="hm-more"><a href="#/rating">${ko?"목표별 레이팅 순위":LX("Rating ranking by goal")} →</a> · <a href="#/problems?tab=rank">${ko?"기출 레이팅 순위":LX("Olympiad problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
+    <p class="hm-more"><a href="#/rating">${ko?"레이팅 순위":LX("Rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p>
     <section class="hm-ach"><div class="hm-ach-box all">${S?S.achievementsHtml(lang):""}</div></section></div>`;
 }
 /* ── the weekly league's all-time ranking (#/ranking): rebirths, then league, then total league XP (league.js) ── */
@@ -11421,25 +11446,23 @@ async function mountLeagueRanking(generation){
     ${last>1?`<nav class="lg-pager" aria-label="${ko?"쪽":"Pages"}">${page>1?`<a class="cmbtn" href="#/ranking?page=${page-1}">← ${ko?"이전":"Previous"}</a>`:""}<span>${page} / ${last}</span>${page<last?`<a class="cmbtn" href="#/ranking?page=${page+1}">${ko?"다음":"Next"} →</a>`:""}</nav>`:""}
     <p class="lg-acts" style="margin-top:14px"><a class="lg-btn" href="#/learn/practice?mode=league">${ko?"내 리그 보기":"My league"}</a></p>`;
 }
-/* ── the rating ranking by goal (#/rating?lv=L4): each study level ranks its own learners by that level's daily rating
-   (practice-progress.js goalRanking). A member is listed under the goal practised last, so the goals never overlap. ── */
-const GOAL_RANK=[["L1","고등학교","High school"],["L2","AP","AP"],["L3","경시대회","Competitions"],["L4","올림피아드","Olympiad"],["L5","대학 물리","University physics"]];
+/* ── the rating ranking (#/rating): learners are ranked only against others with the same goal — the goal chosen at
+   sign-up and changed in Settings → Learning (hlStudyLevel) — by that goal's daily rating (practice-progress.js
+   goalRanking). A member is listed under the goal practised last, so the goals never overlap. ── */
+const GOAL_RANK=[["L1","고등학교","High school"],["L2","AP","AP"],["L3","경시대회","Competitions"],["L4","올림피아드","Olympiad"],["L5","전공 물리","Physics major"]];
 function goalRankLevel(){
-  const q=new URLSearchParams(location.hash.split("?")[1]||""),v=q.get("lv");
-  if(/^L[1-5]$/.test(v||""))return v;
   try{const s=localStorage.getItem("hlStudyLevel");if(/^L[1-5]$/.test(s||""))return s;}catch(e){}
   return "L1";
 }
 function viewGoalRanking(){
-  const ko=lang==="ko",lv=goalRankLevel();
+  const ko=lang==="ko",lv=goalRankLevel(),g=GOAL_RANK.find(x=>x[0]===lv),goalName=g?(ko?g[1]:LX(g[2])):lv;
   return `<div class="shell gr-page"><style>.gr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.gr-tabs a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:inherit;text-decoration:none;font-size:14px}.gr-tabs a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}:root[data-theme=dark] .gr-tabs a.on{color:#15121c}
 .gr-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.gr-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}.gr-list li:last-child{border-bottom:0}.gr-list li.me{background:var(--accent-soft)}
 .gr-rk{font-weight:800;text-align:center}.gr-who{display:flex;align-items:center;gap:8px;min-width:0}.gr-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr-n{font-size:13px;color:var(--muted)}.gr-rt{font:800 15px/1 ui-monospace,monospace}.gr-mine{margin:8px 0}</style>
-    <div class="phead"><h1>${ko?"목표별 레이팅 순위":"Rating ranking by goal"}</h1>
-    <p class="learn-tool-copy">${ko?"학습 목표마다 따로 매기는 순위입니다. 오늘의 문제에서 그 목표로 레이팅을 받은 답이 5개 이상이면 올라갑니다. 한 사람은 가장 최근에 푼 목표의 순위에만 나옵니다.":"Each study goal has its own ranking. You appear once you have five rated answers in today's problems at that goal, and only under the goal you practised most recently."}</p></div>
-    <nav class="gr-tabs" aria-label="${ko?"목표":"Goal"}">${GOAL_RANK.map(([k,a,b])=>`<a href="#/rating?lv=${k}" class="${k===lv?"on":""}"${k===lv?' aria-current="page"':""}>${ko?a:LX(b)}</a>`).join("")}</nav>
+    <div class="phead"><h1>${ko?"레이팅 순위":LX("Rating ranking")}</h1>
+    <p class="learn-tool-copy">${ko?`같은 목표(<b>${esc(goalName)}</b>)를 고른 사람끼리의 순위입니다. 오늘의 문제에서 레이팅을 받은 답이 5개 이상이면 올라갑니다. 목표는 <a href="#/me/settings?section=learning">설정 → 학습</a>에서 바꿀 수 있어요.`:`${LX("Ranked only against others with the same goal")}: <b>${esc(goalName)}</b>. ${LX("You appear once you have five rated answers in today's problems.")} <a href="#/me/settings?section=learning">${LX("Change your goal in Settings → Learning.")}</a>`}</p></div>
     <div id="grBox"><p role="status">${ko?"불러오는 중…":"Loading…"}</p></div>
-    <p class="hm-more"><a href="#/problems?tab=rank">${ko?"올림피아드 기출 레이팅 순위":LX("Olympiad problem rating ranking")} →</a> · <a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p></div>`;
+    <p class="hm-more"><a href="#/ranking">${ko?"리그 순위":LX("League ranking")} →</a></p></div>`;
 }
 async function mountGoalRanking(generation){
   const box=document.getElementById("grBox");if(!box)return;
@@ -11494,7 +11517,7 @@ function setDocTitle(first, second){
   else if(first==="community")   parts.push(d.navComm);
   else if(first==="problems")    parts.push(lang==="ko"?"올림피아드 기출":"Olympiad problems");
   else if(first==="ranking")     parts.push(lang==="ko"?"리그 최종 순위":"League ranking");
-  else if(first==="rating")      parts.push(lang==="ko"?"목표별 레이팅 순위":"Rating ranking by goal");
+  else if(first==="rating")      parts.push(lang==="ko"?"레이팅 순위":"Rating ranking");
   else if(first==="achievements")parts.push(lang==="ko"?"업적":"Achievements");
   else if(first==="me")          parts.push(second==="settings"?CMT[lang].settings:CMT[lang].account);
   else if(first==="login"||first==="signup") parts.push(CMT[lang][first]);

@@ -55,7 +55,7 @@
       <div class="ps-me" id="psMe" aria-live="polite"></div>
       <div class="ps-tabs" role="tablist">
         <a href="#/learn/practice?mode=list" role="tab" aria-selected="${tab==='list'}" class="${tab==='list'?'on':''}">${T('문제 목록','Problem list')}</a>
-        <a href="#/problems?tab=rank" role="tab" aria-selected="${tab==='rank'}" class="${tab==='rank'?'on':''}">${T('레이팅 순위','Rating ranking')}</a></div>
+        <a href="#/rating">${T('레이팅 순위','Rating ranking')} →</a></div>
       <div id="psBody"><p class="ps-note" role="status">${T('문제를 불러오는 중…','Loading problems…')}</p></div>
     </div>`;
   }
@@ -171,7 +171,9 @@
     C.api('GET','/problemset/stats').then(r=>{stats=r.problems||{};mcIds=r.mc||{};if(Array.isArray(r.mc_no_key))noKey=r.mc_no_key;for(const p of data.items){p.r=stats[p.id]?.[3]||p.base;}if(C.here()&&tab==='list')paintList();},()=>{});
     if(!C.here())return;
     meBox.innerHTML=meHtml();
-    if(tab==='rank'){
+    /* the one rating ranking is #/rating (learners with the same goal); the old tab address goes there */
+    if(tab==='rank'){location.replace('#/rating');return;}
+    if(false){
       body.innerHTML=`<p class="ps-note" role="status">${T('불러오는 중…','Loading…')}</p>`;
       try{const r=await C.api('GET','/problemset/leaderboard');if(C.here())body.innerHTML=rankHtml(r.users||[]);}catch(e){if(C.here())body.innerHTML=`<p class="ps-note" role="alert">${T('순위를 불러오지 못했습니다.','The ranking could not load.')}</p>`;}
       return;

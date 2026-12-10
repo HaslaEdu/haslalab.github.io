@@ -620,12 +620,10 @@
    },
    "has": {
     "ko": [
-     "USAPhO 형식",
      "하슬라랩 아카이브의 모든 물리 올림피아드: IPhO · APhO · EuPhO · NBPhO",
      "각국 국가 올림피아드와 대표 선발 시험(TST)"
     ],
     "en": [
-     "USAPhO style",
      "Every physics olympiad in the HaslaLab archive: IPhO, APhO, EuPhO, NBPhO",
      "National olympiads and team selection tests of many countries"
     ]
@@ -846,6 +844,10 @@
    "calc": 0,
    "contests": [
     {
+     "key": "eotvos",
+     "n": 136
+    },
+    {
      "key": "opho",
      "n": 276
     },
@@ -854,16 +856,16 @@
      "n": 36
     },
     {
+     "key": "baupc",
+     "n": 60
+    },
+    {
      "key": "physcup",
      "n": 61
     },
     {
      "key": "eupho",
      "n": 30
-    },
-    {
-     "key": "eotvos",
-     "n": 136
     }
    ],
    "bank": false,
@@ -875,8 +877,8 @@
   {
    "key": "L5",
    "name": {
-    "ko": "대학 물리",
-    "en": "University physics"
+    "ko": "전공 물리",
+    "en": "Physics major"
    },
    "has": {
     "ko": [
@@ -1091,20 +1093,28 @@
    "calc": 0,
    "contests": [
     {
-     "key": "baupc",
-     "n": 60
-    },
-    {
-     "key": "eupho",
-     "n": 30
+     "key": "eotvos",
+     "n": 136
     },
     {
      "key": "opho",
      "n": 276
     },
     {
+     "key": "wopho",
+     "n": 36
+    },
+    {
+     "key": "baupc",
+     "n": 60
+    },
+    {
      "key": "physcup",
      "n": 61
+    },
+    {
+     "key": "eupho",
+     "n": 30
     }
    ],
    "bank": true,

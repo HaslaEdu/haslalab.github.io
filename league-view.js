@@ -15,13 +15,25 @@
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ko=lang=>lang==='ko';
   const tierIndex=t=>Math.max(0,Math.min(MASTER,Number.isInteger(t)?t:TIERS.findIndex(x=>x[0]===t)));
-  const tierName=(t,lang)=>TIERS[tierIndex(t)][ko(lang)?1:2];
+  /* in a further language (site-i18n.js active), the tier from the dictionary as "Gold (league tier)": the word "Gold"
+     alone is translated as a medal */
+  const otherLang=()=>{const I=typeof window==='object'&&window.HL_I18N,a=I&&I.active;return a&&a!=='ko'&&a!=='en'?I:null;};
+  const tierName=(t,lang)=>{const x=TIERS[tierIndex(t)];if(ko(lang))return x[1];
+    const I=otherLang();if(I){const k=x[2]+' (league tier)',v=I.t(k);if(v&&v!==k)return v;}return x[2];};
   const rebirthText=(n,lang)=>n>0?(ko(lang)?`${n}환생`:`Rebirth ${n}`):'';
   /* the badge: a small gem in the tier's colour, the tier's name and, once reborn, the count */
   function badge(tier,rebirths,lang,{big=false}={}){
-    const i=tierIndex(tier),[key,,,colour]=TIERS[i],rb=rebirthText(rebirths|0,lang);
+    const i=tierIndex(tier),[key,,,colour]=TIERS[i],rb=rebirthText(rebirths|0,lang),I=!ko(lang)&&otherLang();
+    /* in a further language the name is kept from the page's own word swap (translate="no"), and if the dictionary was not
+       loaded yet it is filled in once it is */
+    if(I){const name=tierName(i,lang);if(name===TIERS[i][2])fillLater(I);
+      return `<span class="lg-badge lg-${key}${big?' lg-big':''}" style="--lg:${colour}"><i aria-hidden="true"></i><span data-lg-tier="${i}" translate="no" title="${esc(name+(rb?' · '+I.t(rb):''))}">${esc(name)}</span>${rb?`<b>${esc(rb)}</b>`:''}</span>`;}
     return `<span class="lg-badge lg-${key}${big?' lg-big':''}" style="--lg:${colour}" title="${esc(tierName(i,lang)+(rb?' · '+rb:''))}"><i aria-hidden="true"></i>${esc(tierName(i,lang))}${rb?`<b>${esc(rb)}</b>`:''}</span>`;
   }
+  let filling=false;
+  function fillLater(I){if(filling||!I.ready||typeof document!=='object')return;filling=true;
+    I.ready.then(()=>{filling=false;for(const el of document.querySelectorAll('[data-lg-tier]')){const v=tierName(+el.dataset.lgTier,'en');el.textContent=v;
+      el.title=v+(el.title.includes(' · ')?el.title.slice(el.title.indexOf(' · ')):'');}});}
   const daysLeftText=(n,lang)=>ko(lang)?`${n}일 남음`:n===1?'1 day left':`${n} days left`;
   const ZONE_TEXT={ko:{up:'승급',down:'강등',reborn:'환생',stay:''},en:{up:'Up',down:'Down',reborn:'Rebirth',stay:''}};
   const zoneText=(z,lang)=>ZONE_TEXT[ko(lang)?'ko':'en'][z]||'';

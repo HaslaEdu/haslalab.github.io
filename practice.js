@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',goalPick:'목표',goalPlaced:'수준 찾기 완료',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv}, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',goalPick:'목표',goalPlaced:'수준 찾기 완료',goalNow:'내 목표',goalChange:'설정에서 바꾸기',goalNote:'같은 목표를 고른 사람끼리 레이팅 순위를 겨룹니다',goalCarried:'목표를 바꿔서, 이전 목표의 레이팅을 바탕으로 시작 레이팅을 정했습니다. 처음 10문제는 크게 움직이며 빠르게 맞춰집니다.',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv}, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',goalPick:'Goal',goalPlaced:'Level found',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagResume:'Continue ({n} done)',diagExpQ:'{lv}: how much have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',goalPick:'Goal',goalPlaced:'Level found',goalNow:'Your goal',goalChange:'Change in Settings',goalNote:'You are ranked against others with the same goal',goalCarried:'You changed goal, so your starting rating here comes from your rating at the previous goal. The first ten problems move it in big steps so it settles quickly.',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagResume:'Continue ({n} done)',diagExpQ:'{lv}: how much have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -137,6 +137,8 @@
   window.HL_PAGE_COPY=copy;   /* the strings, for the translation catalogue (tools/i18n) */
   const tx=en=>state.lang==='en'||state.lang==='ko'?en:(I18N().t?.(en,state.lang)??en);
   const tr=k=>copy[state.lang]?.[k]??tx(copy.en[k]);
+  /* a language's name in the reader's language (Korean and English pages keep the names as written: 한국어, English, Magyar) */
+  const langLabel=(code,own)=>{if(state.lang==='ko'||state.lang==='en')return own;try{return new Intl.DisplayNames([state.lang],{type:'language'}).of(code)||own;}catch(e){return own;}};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const store={
     read(){try{return JSON.parse(localStorage.getItem('hlPractice')||'{}')||{};}catch(e){return {};}},
@@ -259,7 +261,9 @@
   /* how the last answer moved the rating, shown after it: "+4.8" */
   const moveText=()=>{const m=state.lastMove,s=state.session;if(!m||!isDaily(s)||s.current?.id!==m.id||!Number.isFinite(m.delta))return '';
     return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta);};
-  const dailyText=()=>`${tr('dLevel')}: ${H.dailyLabel(saved.dailyR[curLv()],curLv(),state.lang==='ko'?'ko':'en').text}${moveText()}`;
+  /* the daily difficulty as words and a rating; the English words (easy, medium …) are looked up for the other languages */
+  const dLabelText=(d,lv)=>{const x=H.dailyLabel(d,lv,state.lang==='ko'?'ko':'en');return state.lang==='ko'||state.lang==='en'?x.text:tx(x.word)+' '+x.rating+(x.arrow?' '+x.arrow:'');};
+  const dailyText=()=>`${tr('dLevel')}: ${dLabelText(saved.dailyR[curLv()],curLv())}${moveText()}`;
   /* the problem relative to the learner: its predicted chance from the level's rating (pulled towards the unit's) and the
      problem's own rating */
   function probOf(item){
@@ -270,7 +274,7 @@
     const p=probOf(item);if(p==null)return '';const L=H.probLabel(p,state.lang==='ko'?'ko':'en');
     /* the problem's own rating, on the same scale as the learner's (as Elo sites show it), then the predicted chance */
     const r=H.shownRating(Number.isFinite(item.r)?item.r:itemRating(item)),ko=state.lang==='ko';
-    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(ko?`문제 레이팅 ${r} · ${tr('dPred')} ${L.pct}%`:`Problem rating ${r} · ${tr('dPred')} ${L.pct}%`)}">${esc(L.word)} <b class="dprob-r">${r}</b> · ${esc(tr('dPred'))} ${L.pct}%</span>`;
+    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(ko?`문제 레이팅 ${r} · ${tr('dPred')} ${L.pct}%`:`${tx('Problem rating')} ${r} · ${tr('dPred')} ${L.pct}%`)}">${esc(tx(L.word))} <b class="dprob-r">${r}</b> · ${esc(tr('dPred'))} ${L.pct}%</span>`;
   }
   /* a new learner (or a new level) starts at medium */
   function dailyEnsure(level){if(!saved.dailyR[level]){saved.dailyR[level]={r:H.dailyStart(level),n:0,dir:0,at:Math.floor(Date.now()/1000)};}}
@@ -303,7 +307,7 @@
     }).join('');
   }
   const unitPlace=u=>u.startsWith('contest/')?nameOf(state.contests?.find(c=>'contest/'+c.key===u)?.name)||u.slice(8):unitName(u);
-  const itemPlace=i=>i.kind==='paper'?`${contestLabel(i.c)} ${i.year} · ${i.code}`:i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
+  const itemPlace=i=>i.kind==='bank'?i.src+(i.num?' · '+i.num:''):i.kind==='paper'?`${contestLabel(i.c)} ${i.year} · ${i.code}`:i.kind==='contest'?unitPlace(i.u)+(i.year?' '+i.year:''):unitName(i.u);
   const unitName=key=>{if(/\/\*$/.test(key)){const a=P.AREAS.find(x=>x.key===key.slice(0,-2));if(a)return areaName(a);if(P.RATING_AREAS?.some(x=>x.key===key.slice(0,-2)))return rAreaName(key.slice(0,-2));}const e=P.SUBTOPICS.get(key);return e?(state.lang==='ko'?e.sub.name.ko:tx(e.sub.name.en)):key;};
   const areaName=a=>state.lang==='ko'?a.name.ko:tx(a.name.en);
   /* the rating areas (learn-path.js): how the rated list and the ratings are grouped */
@@ -483,6 +487,7 @@
     if(item.kind==='track'){showTrack(item);return;}
     if(item.kind==='contest'){contestShow(item.c,null,item);return;}
     if(item.kind==='paper'){paperShow(item);return;}
+    if(item.kind==='bank'){bookShow(item);return;}
     const imageChoices=item.ch.every(c=>!c.c.length),daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       ${sessionHead(s,item)}
@@ -629,7 +634,7 @@
   }
   async function bankFill(s){
     for(let page=0;page<3&&s.more&&s.pool.length<40;page++){
-      const q=new URLSearchParams({lang:state.lang,limit:'20',collection:'physics',subject:s.field,rating_min:String(BANK_BANDS[s.band][0]),rating_max:String(BANK_BANDS[s.band][1])});if(s.cursor)q.set('cursor',s.cursor);
+      const q=new URLSearchParams({lang:bankLang(),limit:'20',collection:'physics',subject:s.field,rating_min:String(BANK_BANDS[s.band][0]),rating_max:String(BANK_BANDS[s.band][1])});if(s.cursor)q.set('cursor',s.cursor);
       const j=await bankGet('/api/problem-bank/search?'+q);
       s.pool.push(...(j.items||[]).filter(i=>!saved.bank.done[i.id]&&!s.seen.has(i.id)));s.cursor=j.next_cursor||null;s.more=!!(j.has_more&&s.cursor);
     }
@@ -643,7 +648,7 @@
     if(!pick){$('app').innerHTML=`<div class="session"><p>${tr('empty')}</p><div class="actions"><button type="button" id="units">${tr('units')}</button></div></div>`;$('units').onclick=bankHome;reportHeight();return;}
     s.seen.add(pick.id);s.n++;s.answered=false;s.current=pick;
     $('app').innerHTML=`<div class="session"><p>${tr('loading')}</p></div>`;
-    let item;try{item=(await bankGet('/api/problem-bank/questions/'+pick.id+'?lang='+state.lang)).question;}catch(e){failed(bankNext);return;}
+    let item;try{item=(await bankGet('/api/problem-bank/questions/'+pick.id+'?lang='+bankLang())).question;}catch(e){failed(bankNext);return;}
     const v=pickVersion(item),figs=(item.assets||[]).filter(a=>a.role==='figure'&&/^\/api\/problem-bank\/assets\/a_[0-9a-f]{64}$/.test(a.url||''));
     const fig=a=>`<figure><img src="${BANK_API+a.url}" alt="" loading="lazy"></figure>`;
     const label=BANK_FIELDS.find(f=>f[0]===s.field);
@@ -664,7 +669,7 @@
     $('skip').onclick=()=>{if(s.answered)return;record(pick.id,'bank',bankUnit,bankStep,'skip');s.skipped++;s.n--;bankNext();};
     $('showSol').onclick=async()=>{
       $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
-      try{const j=await bankGet('/api/problem-bank/questions/'+pick.id+'/solutions?lang='+state.lang);
+      try{const j=await bankGet('/api/problem-bank/questions/'+pick.id+'/solutions?lang='+bankLang());
         const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
         $('sol').innerHTML=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="feedback bad">${tr('noSol')}</p>`;
         typeset($('sol'));}catch(e){$('sol').innerHTML=`<p class="feedback bad">${tr('failed')}</p>`;}
@@ -774,7 +779,7 @@
   }
   function paperShow(item){
     const s=state.session,daily=isDaily(s),ko=state.lang==='ko',pref=ko&&item.paperKo?item.paperKo:item.paper,sol=ko&&item.solKo?item.solKo:item.sol;
-    const langs=[[item.paper,'English'],...(item.paperKo?[[item.paperKo,'한국어']]:[])].filter(([u])=>u);
+    const langs=[[item.paper,langLabel('en','English')],...(item.paperKo?[[item.paperKo,langLabel('ko','한국어')]]:[])].filter(([u])=>u);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>${diagBanner(s)}
       ${item.whole?`<p class="src pwhole">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
@@ -824,10 +829,50 @@
     $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
+  /* a textbook problem in the daily set (bookItems): its text and figures from the problem bank, the book's solution on
+     request, marked by the learner like a past-paper problem */
+  async function bookShow(item){
+    const s=state.session,daily=isDaily(s);
+    $('app').innerHTML=`<div class="session${daily?' daily':''}"><p>${tr('loading')}</p></div>`;
+    let q;try{q=(await bankGet('/api/problem-bank/questions/'+encodeURIComponent(item.bid)+'?lang='+bankLang())).question;}catch(e){failed(()=>bookShow(item));return;}
+    if(state.session!==s||s?.current?.id!==item.id)return;
+    const v=pickVersion(q),figs=(q.assets||[]).filter(a=>a.role==='figure'&&/^\/api\/problem-bank\/assets\/a_[0-9a-f]{64}$/.test(a.url||''));
+    const fig=a=>`<figure><img src="${BANK_API+a.url}" alt="" loading="lazy"></figure>`,label=item.src+(item.num?' · '+item.num:'');
+    $('app').innerHTML=`<div class="session${daily?' daily':''}">
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(item.src)}</span>${item.num?`<span class="lvl">${esc(item.num)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>
+      <div class="q" id="qtext">${textHtml(v.main?.text)}</div>
+      ${v.alt?`<details class="alt"><summary>${tr('original')}</summary><div class="q">${textHtml(v.alt.text)}</div></details>`:''}
+      ${figs.filter(a=>a.placement!=='reference').map(fig).join('')}
+      ${figs.some(a=>a.placement==='reference')?`<details class="alt"><summary>${tr('refFig')}</summary>${figs.filter(a=>a.placement==='reference').map(fig).join('')}</details>`:''}
+      <div id="sol"></div><div id="feedback"></div>${toolsHtml({id:item.id,kind:'bank'},{noLater:true})}
+      <div class="foot"><span class="src">${esc(label)}</span>
+        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="showSol">${tr('showSol')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="part">${tr('paperPartly')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span></div></div>`;
+    typeset($('app'));
+    const pace={id:item.id,s:item.s};startPace(pace);wireTools({id:item.id,kind:'bank'},label);
+    $('quit').onclick=s?s.back||(()=>todayHome()):listHome;
+    $('skip').onclick=()=>{if(s?.answered)return;record(item.id,'bank',item.u,item.s,'skip');if(s){s.skipped=(s.skipped||0)+1;s.n--;next();return;}listHome();};
+    $('next').onclick=()=>s?next():listHome();
+    $('showSol').onclick=async()=>{
+      $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
+      try{const j=await bankGet('/api/problem-bank/questions/'+encodeURIComponent(item.bid)+'/solutions?lang='+bankLang());
+        const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
+        $('sol').innerHTML=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="feedback bad">${tr('noSol')}</p>`;
+        typeset($('sol'));}catch(e){$('sol').innerHTML=`<p class="feedback bad">${tr('failed')}</p>`;}
+      reportHeight();
+    };
+    const mark=how=>{if(s?.answered)return;if(s)s.answered=true;stopPace(pace);const ok=how==='solved',gain=ok?20+5*item.s:how==='partial'?8+2*item.s:2;
+      if(s){if(ok)s.right++;s.xp+=gain;}noteOutcome(item,ok?'right':'wrong');
+      saved.bank.done[item.bid]=ok?1:0;if(ok)saved.solved[item.id]=item.u;
+      record(item.id,'bank',item.u,item.s,ok?'solved':'missed');studied(gain);if(s?.diag)diagStep(s,ok?1:how==='partial'?0.5:0,item);
+      ['good','part','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;$('next').focus();
+      $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):how==='partial'?'◐ '+tr('paperPartly'):tr('missedIt')}</p>`;reportHeight();};
+    $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
+    reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
+  }
   async function contestShow(key,skipId,fixed){
     const c=state.contests.find(x=>x.key===key);if(!c){contestHome();return;}
     const items=await contestItems(key);
-    const L={ko:'한국어',en:'English',hu:'Magyar'},safe=u=>PDF_HOST.test(u||'')?u:'';
+    const L={ko:langLabel('ko','한국어'),en:langLabel('en','English'),hu:langLabel('hu','Magyar')},safe=u=>PDF_HOST.test(u||'')?u:'';
     const s=fixed?state.session:null;
     let item=null,p;
     if(fixed){item=fixed;p=c.problems.find(x=>x.id===item.pdf);if(!p){next();return;}}
@@ -845,8 +890,8 @@
     const sols=Object.entries(p.sols||{}).filter(([,u])=>safe(u));
     /* paper codes read as words: T theory, Ti the invitational round's theory, T1… the first paper; T3 inside a paper is problem 3 */
     const paperName=k=>{const ko=state.lang==='ko',m=String(k||'').match(/^T(\d*)(i?)$/);if(!m)return k;
-      const inv=m[2]?(ko?'초청 라운드 ':'Invitational '):'';return inv+(m[1]?(ko?`이론 ${m[1]}`:`Theory ${m[1]}`):(ko?'이론':'Theory'));};
-    const probName=k=>{const m=String(k||'').match(/^T?(\d+)$/);return m?(state.lang==='ko'?`${m[1]}번`:`Problem ${m[1]}`):k;};
+      const inv=m[2]?(ko?'초청 라운드 ':'Invitational '):'',out=inv+(m[1]?(ko?`이론 ${m[1]}`:`Theory ${m[1]}`):(ko?'이론':'Theory'));return ko?out:tx(out);};
+    const probName=k=>{const m=String(k||'').match(/^T?(\d+)$/);return m?(state.lang==='ko'?`${m[1]}번`:tx(`Problem ${m[1]}`)):k;};
     const label=item?`${item.year} · ${paperName(p.key)}${item.key&&item.key!==p.key?' · '+probName(item.key):''}`:`${p.year} · ${paperName(p.key)}`;
     const title=item?.title||p.title||'';
     const blocksHtml=bs=>bs.map(b=>b.f?`<figure><img src="practice/contest/fig/${encodeURIComponent(b.f)}" width="${b.w}" height="${b.h}" alt="" loading="lazy"></figure>`:textHtml(b.t)).join('');
@@ -918,28 +963,49 @@
      "again tomorrow" among them), then problems near the rating that gives the chosen chance of success, within the
      learner's settings, weak units first and a mix of units and formats. The same all day: seeded by learner and day */
   const onceDue=()=>new Set(Object.entries(saved.review).filter(([,r])=>r.once&&r.due<=today()).map(([id])=>id));
-  const fmtOf=i=>i.kind==='contest'||i.kind==='paper'?'written':canType(i)?'short':'mc';
+  const fmtOf=i=>i.kind==='contest'||i.kind==='paper'||i.kind==='bank'?'written':canType(i)?'short':'mc';
   /* the ways a problem can be shown: choices when it has them, typed when its answer can be checked typed, and any
      problem as written working (marked against its answer and solution); a competition problem only as written */
-  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'||i.kind==='paper'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
+  const canFmt=(i,f)=>f==='written'?true:i.kind==='contest'||i.kind==='paper'||i.kind==='bank'?false:f==='mc'?hasChoices(i):f==='short'?canType(i):false;
   const todayCount=()=>Math.max(1,Math.min(50,H.mixTotal(prefsNow().mix)||dailyGoal()||10));
   function chooseToday(items){
     const plan=H.dailyPlan(items,{prefs:prefsNow(),count:todayCount(),rLevel:(lv,i)=>fieldR(lv,i),skills:saved.skills,
       due:dueNow(),once:onceDue(),wrong:saved.wrong,recent:saved.recent,solved:solvedMap(),seed:String(saved.profile?.at||'')+'|'+today(),lang:state.lang,fmt:fmtOf,can:canFmt});
     return{chosen:plan.items,status:unitStatus([...new Set(items.map(i=>i.u))]),notes:plan.notes,pool:plan.pool};
   }
-  /* the goal row above today's picks: every level of this curriculum, the current one marked, a tick on the ones whose
-     placement is done. Placement runs once per goal; switching to a goal already placed goes straight to its picks */
+  /* the goal line above today's picks: the goal set at sign-up (Settings → Learning changes it), not a picker here */
   function goalBar(){
-    const cur=studyLevel();
-    return `<nav class="goalbar" aria-label="${esc(tr('goalPick'))}"><span class="glabel">${tr('goalPick')}</span><div class="gchips">${levelsHere().map(L=>`<button type="button" class="gchip" data-goal="${L.key}" aria-pressed="${L.key===cur}">${esc(nameOf(L.name))}${placedAt(L.key)?' <i aria-label="'+esc(tr('goalPlaced'))+'">✓</i>':''}</button>`).join('')}</div></nav>`;
+    const cur=levelsHere().find(L=>L.key===studyLevel());
+    return `<nav class="goalbar goalline" aria-label="${esc(tr('goalNow'))}"><span class="glabel">${tr('goalNow')}</span><b class="gnow">${esc(cur?nameOf(cur.name):studyLevel())}</b><a class="gchange" href="/#/me/settings?section=learning" target="_top">${tr('goalChange')}</a><small class="gnote">${tr('goalNote')}${state.goalCarried?' · '+tr('goalCarried'):''}</small></nav>`;
   }
-  function wireGoalBar(){
-    $('app').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{if(b.dataset.goal===studyLevel())return;saved.studyLevel=b.dataset.goal;dailyEnsure(saved.studyLevel);delete saved.customOpts?.source;save();todayHome();});
+  function wireGoalBar(){}
+  /* a change of goal: when the new goal has no rating of its own yet, it starts from the old goal's ratings (each field's,
+     kept inside the new goal's range) instead of a fresh placement test; the account hears them as placement verdicts */
+  function carryGoal(from,to){
+    if(!from||from===to||placedAt(to)||!H.LEVEL_STEPS[to])return false;
+    const src=Object.entries(saved.dailyR).filter(([k,d])=>k.startsWith(from+'.')&&Number.isFinite(d?.r)).map(([k,d])=>[k.slice(from.length+1),d.r]);
+    const base=saved.dailyR[from];
+    const fields=src.length?src:((base?.n|0)>0&&Number.isFinite(base.r)?DIAG_FIELDS.map(f=>[f,base.r]):[]);
+    if(!fields.length)return false;
+    const [lo,hi]=H.dailyBounds(to),at=Math.floor(Date.now()/1000);
+    for(const [f,r0] of fields){const r=Math.round(Math.max(lo,Math.min(hi,r0))*10)/10;
+      saved.dailyR[to+'.'+f]={r,n:0,dir:0,at};
+      saved.queue.push({item_id:'diag-daily-'+f,mode:'diag',unit:diagUnits(f)[0]||'mechanics/kinematics',step:Math.max(1,Math.min(10,(r-1000)/100)),result:'place',at,ctx:'placement',level:to});}
+    saved.dailyR[to]={r:H.dailyComposite(saved.dailyR,to),n:0,dir:0,at};
+    return true;
   }
+  function setGoal(lv){
+    const from=studyLevel();if(!/^L[1-5]$/.test(lv||'')||lv===from&&saved.studyLevel===lv)return;
+    if(carryGoal(from,lv))state.goalCarried=true;
+    saved.studyLevel=lv;dailyEnsure(lv);delete saved.customOpts?.source;save();scheduleSync();
+    try{localStorage.setItem('hlStudyLevel',lv);localStorage.setItem('hlStudyLevelV','2');}catch(e){}
+  }
+  /* the site's setting (hlStudyLevel, chosen at sign-up and in Settings) is the goal; follow it when it changed */
+  function followSiteGoal(){try{const v=localStorage.getItem('hlStudyLevel')||'';if(/^L[1-5]$/.test(v)&&v!==studyLevel())setGoal(v);}catch(e){}}
   async function todayHome(){
     /* the first visit: the four level cards, then the first problem (the full questions stay in Settings) */
     if(!saved.profile){quickStart();return;}
+    followSiteGoal();
     state.mode='today';state.session=null;paintTabs();paintStats();tellUnit('');
     /* the first daily problems wait for the placement test at this level: each field gets its rating first */
     if(!placedAt(studyLevel())){
@@ -973,7 +1039,7 @@
         ${notes.length?`<p class="src dnote" id="dNote">${tr('dLoosened')}: ${notes.map(n=>tr('dL_'+n)).join(', ')}</p>`:''}
         <p class="src">${Object.entries(counts).map(([k,n])=>`${why[k]} ${n}`).join(' · ')}${weakUnits.length?` · ${tr('focus')}: ${weakUnits.map(u=>esc(unitPlace(u))).join(', ')}`:''}</p>
         <p class="dmixline">${esc(mixLine(prefsNow().mix))}</p>
-        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span>${i.dfmt?` <span class="dfmt f-${i.dfmt}">${tr('dFmtTag_'+i.dfmt)}</span>`:''} ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(L.word)} · ${L.pct}%</small></li>`;}).join('')}</ol>
+        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span>${i.dfmt?` <span class="dfmt f-${i.dfmt}">${tr('dFmtTag_'+i.dfmt)}</span>`:''} ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(tx(L.word))} · ${L.pct}%</small></li>`;}).join('')}</ol>
         <div class="actions"><button type="button" class="primary" id="startToday"${chosen.length?'':' disabled'}>${tr('startToday')}</button>${window.HL_SHARE?HL_SHARE.embedButton('daily',state.lang,'mini'):''}</div>
       </section>
       <div class="areas suggest">
@@ -1170,8 +1236,9 @@
     }
     let done=false;
     /* MathLive arrived after the box was drawn: the formula field takes the box's place while nothing is typed yet */
+    let touched=false;box.addEventListener('pointerdown',()=>{touched=true;},{once:true,passive:true});
     if(!mf&&free.kind==='expr'&&!state.noMathLive&&!window.MathfieldElement)ensureMathLive().then(ok=>{
-      if(!ok||done||!box.isConnected||inp.value.trim())return;const t=document.createElement('div');t.innerHTML=answerBox(free);box.replaceWith(t.firstElementChild);wireAnswer(free,onDone);reportHeight();});
+      if(!ok||done||touched||!box.isConnected||inp.value.trim())return;const t=document.createElement('div');t.innerHTML=answerBox(free);box.replaceWith(t.firstElementChild);wireAnswer(free,onDone);reportHeight();});
     function go(){
       if(done)return;let v;try{v=read();}catch(e){pv.innerHTML=`<span class="numerr">${tr(mf?'mfIncomplete':'notYet')}</span>`;reportHeight();return;}
       if(!v)return;
@@ -1221,7 +1288,9 @@
   /* the daily problems' settings: the newer of the account's (GET /api/me/learner) and this browser's */
   /* the set by format: the learner's, else one made from the daily goal (half multiple choice, about a third short
      answer, the rest written), leaving out the formats they unticked before counts existed */
-  const mixFor=(P,n)=>{const g=Math.max(1,Math.min(50,n||10)),w=Math.max(1,Math.round(g*0.2)),sh=Math.round(g*0.3),m={mc:Math.max(0,g-w-sh),short:sh,written:w};
+  /* the default format mix: most choices at school levels; at olympiad and university levels real problems are written
+     ones with a final answer, so mostly written and some short answers, no choices (which only the site's own sets have) */
+  const mixFor=(P,n)=>{const g=Math.max(1,Math.min(50,n||10)),hi=/^L[45]$/.test(studyLevel()),w=hi?Math.max(1,Math.round(g*0.7)):Math.max(1,Math.round(g*0.2)),sh=hi?g-w:Math.round(g*0.3),m={mc:Math.max(0,g-w-sh),short:sh,written:w};
     for(const f of H.PREF_FORMATS)if(!P.formats.includes(f))m[f]=0;return H.mixTotal(m)?m:{...H.DEFAULT_MIX};};
   const prefsNow=()=>{const P=H.newerPrefs(saved.dailyPrefs,state.learnerPrefs)||H.cleanDailyPrefs({});return P.mix?P:{...P,mix:mixFor(P,dailyGoal())};};
   /* the account's country, else the one this device kept from the first-visit sheet */
@@ -1276,14 +1345,16 @@
     for(const x of C.sections)for(const u of x.units)sec.set(u,x.key);
     const items=base.filter(i=>sec.has(i.u)).map(i=>({...i,syl:sec.get(i.u)}));
     const syl=C.sections.map(x=>({key:x.key,name:x.name,ids:items.filter(i=>i.syl===x.key).map(i=>i.id)})).filter(x=>x.ids.length).map(x=>({...x,n:x.ids.length}));
-    const t={key:'cur',cur:true,name:C.name,blurb:{ko:`${C.sub.ko}. 이 교육과정 범위의 단원만 모은 하슬라랩 연습 문제입니다(실제 기출은 아닙니다).`,en:`${C.sub.en}. HaslaLab practice problems from the units this syllabus covers (not past papers).`},syl,n:items.length,ids:items.map(i=>i.id)};
+    const t={key:'cur',cur:true,name:C.name,blurb:{ko:`${C.sub.ko}. 이 교육과정 범위의 단원만 모은 하슬라랩 연습 문제입니다(실제 기출은 아닙니다).`,en:`${C.sub.en}. HaslaLab practice problems from the units this syllabus covers (not past papers).`,
+      /* another language: the syllabus line and the sentence are looked up one by one */
+      get tl(){return tx(C.sub.en)+({zh:'。',ja:'。',hi:'। ',bn:'। '}[state.lang]||'. ')+tx('HaslaLab practice problems from the units this syllabus covers (not past papers).');}},syl,n:items.length,ids:items.map(i=>i.id)};
     state.trackData||={};state.trackData.cur=items;state.cur={code:C.code,t};return t;
   }
   /* the study levels offered here: JEE (L2) only in India */
   const regionNow=()=>countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region||(state.lang==='ko'?'kr':'global');
   const levelsHere=()=>H.STUDY_LEVELS.map(L=>H.levelFor(L,countryOf(),P.curriculumOf?.(countryOf())));
   async function allTrackItems(){return (await Promise.all((await loadTracks()).map(t=>trackItems(t.key)))).flat();}
-  const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:tx(o.en||'')):'';
+  const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:state.lang!=='en'&&o.tl?o.tl:tx(o.en||'')):'';
   const sylName=(t,key)=>nameOf(t.syl.find(u=>u.key===key)?.name)||key;
   async function tracksHome(){
     state.mode='tracks';state.session=null;paintTabs();paintStats();tellUnit('');
@@ -1301,7 +1372,7 @@
     /* a country with its own syllabus: that first, AP with the other exams */
     if(cur)for(const k of R.exam)mine.delete(k);
     const first=[...(cur?[cur]:[]),...tracks.filter(t=>mine.has(t.key))],rest=tracks.filter(t=>!mine.has(t.key));
-    $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(cur?nameOf(cur.name):pickName(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
+    $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(cur?nameOf(cur.name):nameOf(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
       ${rest.length?`<details class="alt otherexams"${first.length?'':' open'}><summary>${tr('otherExams')}</summary><div class="areas">${rest.map(card).join('')}</div></details>`:''}`;
     $('app').querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>trackStart(b.dataset.track,b.dataset.syl));
     reportHeight();
@@ -2030,10 +2101,7 @@
       const x=document.createElement('button');x.type='button';x.className='strike';x.textContent='✕';x.setAttribute('aria-label',tr('strike'));x.setAttribute('aria-pressed','false');x.title=tr('strike');
       const flip=()=>{const on=!b.classList.contains('struck');b.classList.toggle('struck',on);x.setAttribute('aria-pressed',String(on));x.setAttribute('aria-label',tr(on?'unstrike':'strike'));x.title=tr(on?'unstrike':'strike');x.textContent=on?'↺':'✕';};
       x.onclick=flip;w.append(b,x);
-      let timer=0,long=false;
-      b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||b.disabled)return;long=false;clearTimeout(timer);timer=setTimeout(()=>{long=true;flip();try{navigator.vibrate?.(15);}catch(err){}},550);});
-      for(const t of ['pointerup','pointerleave','pointercancel','pointermove'])b.addEventListener(t,e=>{if(t!=='pointermove'||Math.abs(e.movementX)+Math.abs(e.movementY)>6)clearTimeout(timer);});
-      b.addEventListener('click',e=>{if(long){long=false;e.stopImmediatePropagation();e.preventDefault();}},true);
+      /* no long-press strike on touch: a slow tap struck the choice instead of answering (the ✕ button strikes) */
       b.addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse')e.preventDefault();});
     });
   }
@@ -2569,7 +2637,7 @@
     if(R){for(const [lv,d] of Object.entries(R.daily||{}))if(dailyKeyOk(lv)&&Number.isFinite(d?.rating))saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};
       const k=saved.skills[ctx.unit];if(Number.isFinite(R.unit_after))saved.skills[ctx.unit]={unit:ctx.unit,n:0,right_n:0,...(k||{}),rating:R.unit_after,last_at:Math.floor(Date.now()/1000)};
       if(isDaily(s)&&R.level)state.lastMove={id:s.current?.id,delta:Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta),source:'graded'};}
-    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(H.dailyLabel(saved.dailyR[R.level],R.level,state.lang==='ko'?'ko':'en').text)} ${(d=>`<b>${d>0?'+':d<0?'−':'±'}${Math.abs(d)}</b>`)(Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta))} <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
+    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(dLabelText(saved.dailyR[R.level],R.level))} ${(d=>`<b>${d>0?'+':d<0?'−':'±'}${Math.abs(d)}</b>`)(Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta))} <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
     let gain=0,note='';
     if(!was){
       gain=Math.round(H.gradedGain(H.baseXp(ctx.xpItem),band,W.bandSeen)*(isDaily(s)?H.hintMult(s.hints):1));
@@ -2815,13 +2883,41 @@
         paper:paperUrl(L[0]),sol:paperUrl(L[1]),whole:!!L[2],paperKo:paperUrl(L[3]),solKo:paperUrl(L[4])};});
   }
   const contestLabel=c=>state.paperContests?.[c]||String(c).toUpperCase();
+  /* textbook problems for the olympiad and university levels (the problem bank's books: 200 Puzzling Physics Problems,
+     Problems and Solutions, A Guide to Physics Problems, Kalda, …), rated on the same scale, so the daily set takes
+     them by rating like the past papers. One page a field, in parallel; a field whose page is mostly done moves on to
+     its next page next time (hlBookCursor). The bank has text in Korean and English only. */
+  const BOOK_FIELD={classical_mechanics:'mechanics',electromagnetism:'em',oscillations_waves:'mechanics',optics:'optics',thermodynamics:'thermal',
+    statistical_mechanics:'thermal',quantum_mechanics:'quantum',special_relativity:'relativity',general_relativity:'relativity'};
+  const bankLang=()=>state.lang==='ko'?'ko':'en';
+  async function bookItems(key,L){
+    state.books||={};if(state.books[key])return state.books[key];
+    const [lo,hi]=H.dailyBounds(key),skip=new Set(L.books?.skip||[]);
+    let cur={};try{cur=JSON.parse(localStorage.getItem('hlBookCursor')||'{}')||{};}catch(e){}
+    const fields=BANK_FIELDS.map(f=>f[0]).filter(f=>BOOK_FIELD[f]&&!skip.has(f));
+    const pages=await Promise.all(fields.map(async f=>{
+      const ck=key+'.'+f,q=new URLSearchParams({lang:bankLang(),limit:'20',collection:'physics',kind:'book',subject:f,rating_min:String(lo-100),rating_max:String(hi+100)});
+      if(cur[ck])q.set('cursor',cur[ck]);
+      let j=await bankGet('/api/problem-bank/search?'+q).catch(()=>null);
+      if(cur[ck]&&!(j?.items||[]).length){delete cur[ck];q.delete('cursor');j=await bankGet('/api/problem-bank/search?'+q).catch(()=>null);}
+      const items=(j?.items||[]).filter(i=>i.source_kind!=='contest'&&Number.isFinite(Number(i.rating)));
+      const done=items.filter(i=>saved.recent['bank:'+i.id]).length;
+      if(items.length&&done>=items.length*0.75&&j.next_cursor)cur[ck]=j.next_cursor;
+      return items.map(i=>{const r=Number(i.rating);
+        return {id:'bank:'+i.id,bid:i.id,kind:'bank',from:'book',field:f,r,base:r,s:ratingStep(r),u:BOOK_FIELD[f]+'/*',
+          src:String(i.source_title||'').split(' · ')[0],num:i.original_number||'',title:String(i.source_title||'')};});
+    }));
+    try{localStorage.setItem('hlBookCursor',JSON.stringify(cur));}catch(e){}
+    return state.books[key]=pages.flat();
+  }
   async function levelItems(key){
     const L=H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())),parts=[];
     if(L.cur)parts.push(schoolItems().then(a=>a.map(i=>({...i,from:'track:cur'}))).catch(()=>[]));
     if(L.papers==='all'||L.papers?.length)parts.push(allPaperItems().then(a=>a.filter(i=>H.inLevel(i,key))).catch(()=>[]));
     if(L.calc)parts.push(allExamItems().then(a=>a.map(i=>({...i,from:'calc'}))).catch(()=>[]));
-    for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
+    if(L.trackDaily!==false)for(const k of L.tracks)parts.push(trackItems(k).then(a=>a.map(i=>({...i,from:'track:'+k}))).catch(()=>[]));
     if(L.contests.length)parts.push(allContestItems().then(a=>a.filter(i=>L.contests.includes(i.c))).catch(()=>[]));
+    if(L.books)parts.push(bookItems(key,L).catch(()=>[]));
     return (await Promise.all(parts)).flat();
   }
   const levelName=key=>nameOf(H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())).name);
@@ -2830,17 +2926,22 @@
     if(await curTrack().catch(()=>null))return state.trackData.cur;
     return (await Promise.all(['ap1','ap2'].map(k=>trackItems(k).catch(()=>[])))).flat();
   }
+  /* a level's sources, each translated on its own; a country's syllabus line is a template around the syllabus name */
+  const hasTx=h=>{const m=/^Practice problems in the (.+) syllabus$/.exec(h);return m?tx('Practice problems in the {name} syllabus').replace('{name}',tx(m[1])):tx(h);};
   function levelCards(cur){
     /* each level lists what it holds today; sources still being added are not shown */
-    return levelsHere().map((L,n)=>{const has=L.has[state.lang]||L.has.en;
-      return `<button type="button" class="unit lvcard${L.key===cur?' cur':''}" data-level="${L.key}" aria-pressed="${L.key===cur}"><span class="lvno">${n+1}</span><span class="name"><b>${esc(nameOf(L.name))}</b><small>${tr('lvHas')}: ${has.map(esc).join(' · ')}</small>${L.bank?`<small>${tr('lvBankNote')}</small>`:''}</span></button>`;}).join('');
+    return levelsHere().map((L,n)=>`<button type="button" class="unit lvcard${L.key===cur?' cur':''}" data-level="${L.key}" aria-pressed="${L.key===cur}"><span class="lvno">${n+1}</span><span class="name">${lvCardName(L)}</span></button>`).join('');
   }
+  const lvCardName=L=>{const has=L.has[state.lang]||L.has.en;return `<b>${esc(nameOf(L.name))}</b><small>${tr('lvHas')}: ${has.map(h=>esc(hasTx(h))).join(' · ')}</small>${L.bank?`<small>${tr('lvBankNote')}</small>`:''}`;};
+  /* the cards can be drawn before the translation dictionary has loaded: redraw their text (not the buttons) once it has */
+  I18N().ready?.then(ok=>{if(!ok)return;const by=Object.fromEntries(levelsHere().map(L=>[L.key,L]));
+    document.querySelectorAll('#app .lvcard[data-level]').forEach(b=>{const L=by[b.dataset.level],n=L&&b.querySelector('.name');if(n)n.innerHTML=lvCardName(L);});});
   function levelHome(){
     state.mode='level';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<section class="session onboard"><div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${tr('lvTitle')}</span></div>
       <h2>${tr('lvPick')}</h2><p class="src">${tr('lvIntro')}</p><div class="obopts">${levelCards(studyLevel())}</div></section>`;
     $('quit').onclick=todayHome;
-    $('app').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{saved.studyLevel=b.dataset.level;dailyEnsure(saved.studyLevel);delete saved.customOpts?.source;save();todayHome();});
+    $('app').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{setGoal(b.dataset.level);todayHome();});
     reportHeight();
   }
   /* the problems a set can draw from: each source tagged (from) so the filter can tell them apart */
@@ -2854,7 +2955,7 @@
     return state.setPools[source]=(await Promise.all(parts)).flat();
   }
   const typeable=new Map();
-  const canType=i=>{if(i.kind==='contest'||i.kind==='paper')return false;if(!typeable.has(i.id))typeable.set(i.id,i.kind==='track'?i.type==='num'||!!freeOfTrack(i):!i.ch.every(c=>!c.c.length)&&!!freeOfExam(i));return typeable.get(i.id);};
+  const canType=i=>{if(i.kind==='contest'||i.kind==='paper'||i.kind==='bank')return false;if(!typeable.has(i.id))typeable.set(i.id,i.kind==='track'?i.type==='num'||!!freeOfTrack(i):!i.ch.every(c=>!c.c.length)&&!!freeOfExam(i));return typeable.get(i.id);};
   const hasChoices=i=>i.kind==='track'?i.type==='mc':i.kind!=='contest';
   const solvedMap=()=>({...saved.solved,...Object.fromEntries(Object.entries(saved.contest.done).filter(([,v])=>v===1))});
   const setOpts=()=>{const d={source:'all',units:[],min:1,max:10,count:10,format:'typed',contest:'',yearMin:0,yearMax:0,timer:true};
@@ -2941,7 +3042,10 @@
   const RTIERS=[{k:'b'},{k:'s'},{k:'g'},{k:'p'},{k:'d'},{k:'r'}],RROMAN=['','I','II','III','IV','V'];
   function rTierOf(r){r=Math.round(r)||0;const i=r<1200?0:Math.min(5,Math.floor((r-1200)/300)+1),base=900+300*i;
     return {k:RTIERS[i].k,i,sub:5-Math.max(0,Math.min(4,Math.floor((r-base)/60)))};}
-  const rTierName=r=>{const t=rTierOf(r);return tr('tier_'+t.k)+' '+RROMAN[t.sub];};
+  /* a tier with its step ("Gold IV") or its range ("Silver 1200–1499"): Korean from copy.ko, any other language as one
+     whole English phrase (the single word "Gold" alone would read as a medal) */
+  const rTierText=(k,rest)=>state.lang==='ko'?tr('tier_'+k)+rest:tx(copy.en['tier_'+k]+rest);
+  const rTierName=r=>{const t=rTierOf(r);return rTierText(t.k,' '+RROMAN[t.sub]);};
   const rTierBadge=(r,big)=>{const t=rTierOf(r),s=big?34:20;
     return `<svg class="tgem t-${t.k}" width="${s}" height="${s}" viewBox="0 0 20 20" role="img" aria-label="${esc(rTierName(r))}"><path d="M10 1 18 5.5v9L10 19 2 14.5v-9z" fill="currentColor"/><path d="M10 1 18 5.5 10 10 2 5.5z" fill="#fff" opacity=".25"/><text x="10" y="14.2" text-anchor="middle" font-size="${t.sub>=3?7:8.5}" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${RROMAN[t.sub]}</text></svg>`;};
   const rband=r=>'t-'+rTierOf(r).k;
@@ -3022,7 +3126,7 @@
         <div class="pmine">${rTierBadge(mine,true)}<div><span class="src">${tr('lsMine')}</span><b class="t-${mt.k}">${mine}</b> <span class="ptiername t-${mt.k}">${esc(rTierName(mine))}</span></div>
           <button type="button" class="pfit" data-lv="fit" aria-pressed="${F.lv==='fit'}">${tr('lsFit').replace('{lo}',fit[0]).replace('{hi}',fit[1])}</button></div>
         <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(rAreaName(a))}</button>`).join('')}</div>
-        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],tr('tier_'+t.k)+(k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
+        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],rTierText(t.k,k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
           <label class="lshide"><input type="checkbox" data-lf="hide"${F.hide?' checked':''}> ${tr('lsHide')}</label><span class="src">${tr('lsCount').replace('{n}',list.length)}</span></div></section>
         ${list.length?`<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="ptier">${tr('lsTier')}</th><th class="ptitle">${tr('lsProb')}</th><th class="parea">${tr('lsArea')}</th><th class="psrc">${tr('ls_src')}</th><th class="pstate">${tr('lsState')}</th></tr></thead>
           <tbody>${shown.map(row).join('')}</tbody></table></div>${pager}`:`<p class="pempty">${tr('lsEmpty')}</p>`}`;
