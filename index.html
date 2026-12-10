@@ -1071,7 +1071,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <link rel="stylesheet" href="site-design.css?v=7a98696f7a98">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
-<link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
+<link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
 </head>
 <body class="hl-site">
 
@@ -5299,7 +5299,7 @@ function viewArchiveDigital(route){
   const name=route.resolveLegacy?(ko?"아카이브":"Archive"):book?(ko?"교재를 고르세요":"Choose a book"):school?(ko?"학교를 고르세요":"Choose a school"):UI[lang].hComps;
   const eyebrow=book?(ko?"수록 교재":"Covered books"):school?(ko?"수록 학교":"Covered schools"):UI[lang].ebComps;
   const description=book?(ko?"분야와 교재를 고르고, 문항과 풀이를 여세요.":"Pick a field and a book, then open its problems and solutions."):school?(ko?"분야와 학교를 고르고, 강의 자료와 문항을 여세요.":"Pick a field and a school, then open its course materials and problems."):UI[lang].pComps;
-  const privateLink=book&&route.sub==="phys"&&!privateBooks?`<p data-archive-private-entry hidden><a href="#/archive/books/phys?view=private-textbooks">${ko?"내 비공개 교재":"My private textbooks"}</a></p>`:"";
+  const privateLink=book&&route.sub==="phys"&&!privateBooks?`<p data-archive-private-entry hidden><a href="#/archive/books/phys?view=private-textbooks">${ko?"회원 전용 교재":"Members-only textbooks"}</a></p>`:"";
   const hideIntro=reading||privateBooks;
   return `<div class="shell${reading?' archive-reading':''}" data-archive-kind="${route.kind}">${archiveCategories(route.category,route.sub)}<div class="phead"${hideIntro?' hidden':''}>${route.resolveLegacy?"":`<p class="eyebrow">${eyebrow}</p>`}<h1>${name}</h1>${route.resolveLegacy?"":`<div class="sub">${description}</div>`}${privateLink}</div>${route.resolveLegacy?"":archiveSubjects(route.category,route.sub).replace('<nav ','<nav '+(reading?'hidden ':''))}<div id="archiveNative"><p class="archive-loading" role="status">${ko?"자료를 불러오는 중…":"Loading archive…"}</p></div></div>${adFitBanner("primary")}`;
 }
@@ -5319,7 +5319,7 @@ function updateArchiveReadingChrome(route){const node=document.getElementById('a
   try{ mountHaslaAdFitSides(); }catch(e){}}
 function loadArchiveModule(){
   if(window.HL_ARCHIVE_NATIVE)return Promise.resolve(window.HL_ARCHIVE_NATIVE);
-  if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=c0550edf71f9"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=68513d2479c3"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
+  if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=ad9219b22bba"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=68513d2479c3"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
   return archiveModulePromise;
 }
 /* the equation editor (math-editor.js): loaded the first time an answer box needs its "수식 입력" button */
@@ -5350,7 +5350,7 @@ function mountArchiveNative(route,generation){
     headers:{Authorization:"Bearer "+archiveToken},credentials:"omit",cache:"no-store",signal:typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function"?AbortSignal.timeout(5000):undefined
   }).then(response=>response.ok?response.json():null).then(data=>archiveToken===cmTok()&&Array.isArray(data?.books)?data.books:[]).catch(()=>[]):Promise.resolve([]);
   privateList.then(books=>{if(privateEntry?.isConnected)privateEntry.hidden=!books.length;});
-  const modulePromise=privateBooks?import("./archive-private-textbooks.js?v=469d156968ce"):loadArchiveModule();
+  const modulePromise=privateBooks?import("./archive-private-textbooks.js?v=21a7a1877c58"):loadArchiveModule();
   Promise.all([modulePromise,privateList]).then(([module,privateBooksForAccount])=>{
     if(!current())return;
     archiveMountState={key:archiveMountKey(route),container};

@@ -7,7 +7,7 @@ const bearer=req=>/^Bearer [A-Za-z0-9_-]{20,200}$/.test(req.headers.get('Authori
 const sessionToken=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{20,200}$/.test(value);
 class AuthError extends Error {constructor(code){super(code);this.code=code;}}
 const publicUser=value=>value&&typeof value==='object'&&!Array.isArray(value)&&Number.isSafeInteger(value.id)&&value.id>0&&typeof value.role==='string'
-  ?{id:value.id,role:value.role,username:typeof value.username==='string'?value.username.slice(0,100):'',nickname:typeof value.nickname==='string'?value.nickname.slice(0,100):''}:null;
+  ?{id:value.id,role:value.role,username:typeof value.username==='string'?value.username.slice(0,100):'',nickname:typeof value.nickname==='string'?value.nickname.slice(0,100):'',...(value.username_required===true||value.consent_required===true?{pending:true}:{})}:null;
 const safeHeaders=req=>{
   const h=new Headers();
   for(const name of ['Authorization','Content-Type','CF-Connecting-IP']) if(req.headers.has(name))h.set(name,req.headers.get(name));
