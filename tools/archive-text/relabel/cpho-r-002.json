@@ -1,5 +1,5 @@
 {
- "_note": "English-label variants (<fig>_en.png, recorded as figures[].variants.en). To redo one: copy <fig>.png to <fig>_en.png, then python3 tools/archive-text/relabel.py tools/archive-text/relabel/cpho-r-002.json --only <id>/<fig>_en, and update variants.en (sha256, size).",
+ "_note": "English-label variants (<fig>_en.png, recorded as figures[].variants.en). To redo one: copy <fig>.png to <fig>_en.png, then python3 tools/archive-text/relabel.py tools/archive-text/relabel/cpho-r-002.json --only <id>/<fig>_en, and update variants.en (sha256, size). Figures that later got a full multilingual spec (relabel/<group>.json) are removed from this file: re-running it would edit their new _en.png.",
  "cphosemi-2017-T/fig5a_en": [
   {
    "box": [
@@ -407,103 +407,6 @@
    ],
    "text": "Inner tungsten wires",
    "font": "serif",
-   "size": 40
-  }
- ],
- "cphoprelim-2014-T/fig2_en": [
-  {
-   "box": [
-    36,
-    16,
-    106,
-    82
-   ],
-   "text": "left",
-   "align": "left",
-   "size": 40
-  },
-  {
-   "box": [
-    850,
-    14,
-    936,
-    84
-   ],
-   "text": "right",
-   "align": "right",
-   "size": 40
-  }
- ],
- "cphoprelim-2014-T/fig7_en": [
-  {
-   "box": [
-    30,
-    266,
-    200,
-    314
-   ],
-   "text": "Crossroads",
-   "align": "left"
-  },
-  {
-   "box": [
-    342,
-    252,
-    403,
-    470
-   ],
-   "text": "Waiting zone",
-   "rot": 270,
-   "mode": "inpaint",
-   "dark": 200,
-   "size": 30
-  },
-  {
-   "box": [
-    520,
-    280,
-    660,
-    336
-   ],
-   "text": "Right lane",
-   "mode": "inpaint",
-   "dark": 200,
-   "size": 34
-  },
-  {
-   "box": [
-    326,
-    474,
-    460,
-    530
-   ],
-   "text": "Stop line",
-   "mode": "inpaint",
-   "dark": 200,
-   "size": 32
-  }
- ],
- "cphoprelim-2014-T/fig8_en": [
-  {
-   "box": [
-    32,
-    8,
-    100,
-    72
-   ],
-   "text": "left",
-   "align": "left",
-   "size": 40
-  },
-  {
-   "box": [
-    664,
-    4,
-    756,
-    70
-   ],
-   "text": "right",
-   "align": "right",
    "size": 40
   }
  ]
