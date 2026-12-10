@@ -1,0 +1,208 @@
+{"k":"1621b53c776ddc638d92c652d5476eef","t":"Uma bala de 20 g se aloja num bloco de madeira de 1.98 kg pendurado por fios longos e leves. O sistema bloco + bala sobe até uma altura máxima de 0.20 m acima da posição inicial. Considere $g=10\\ \\text{m/s}^2$. Qual era a velocidade da bala imediatamente antes do impacto?"}
+{"k":"efdb47f7baba58239d0b0e5eddae19fb","t":"200 m/s"}
+{"k":"cf3ed3ec2989693f7848231be8edd97c","t":"100 m/s"}
+{"k":"a1ab55e53c90a31b5267107de922d75c","t":"400 m/s"}
+{"k":"177a472908b57f7f51cf69bea811221b","t":"198 m/s"}
+{"k":"318461bbe5be6f44ee5d2f568e28ecb2","t":"Divida o problema numa colisão muito curta e numa oscilação posterior."}
+{"k":"1208adc4f297e59c84d96702c2b783de","t":"O momento linear se conserva na colisão, e a energia na oscilação."}
+{"k":"ac2ccf8643a8789fe85757833f6f6a31","t":"$v_{\\text{after}}=\\sqrt{2gh}$ e $m v=(m+M)v_{\\text{after}}$."}
+{"k":"ae297088437538784342f8eb2d5fbd25","t":"Após a colisão, $v'=\\sqrt{2\\cdot10\\cdot0.2}=2$ m/s. Momento linear: $0.02\\,v=2.00\\cdot2$, então $v=200$ m/s. (198 m/s vem de usar apenas a massa do bloco.)"}
+{"k":"c9d3705088527971eb0e193aebaa1718","t":"Areia cai verticalmente sobre uma esteira transportadora horizontal a uma taxa constante de 5.0 kg/s. Um motor mantém a esteira movendo-se a 2.0 m/s constantes. Que potência o motor deve fornecer (despreze o atrito no mecanismo da esteira)?"}
+{"k":"7ad0d54a95c451c9457ae33d1e9008f3","t":"40 W"}
+{"k":"cb4047bbe68b88162bb885837ac85597","t":"10 W"}
+{"k":"845d98b98428368ec8d1c7ffdb31538b","t":"5 W"}
+{"k":"f6de24bde6576fa385902eccb1817a63","t":"2.5 W"}
+{"k":"0e5892c8460adb9a9a53769c61b44d16","t":"A areia não tem velocidade horizontal ao chegar e precisa ser levada até a velocidade da esteira."}
+{"k":"a3f84b2f07b63481dde2d87ea17beeae","t":"Use força $=\\mathrm{d}p/\\mathrm{d}t$ e, depois, potência $=Fv$."}
+{"k":"12a95f36eb2419bb4e66ad030d5a99b3","t":"$F=v\\,(\\mathrm{d}m/\\mathrm{d}t)$."}
+{"k":"ab9c2261060f267b6b357604d63dfaaa","t":"A esteira deve fornecer momento linear horizontal à areia à taxa $F=v\\,\\mathrm{d}m/\\mathrm{d}t=2\\cdot5=10$ N. A potência do motor é $Fv=10\\cdot2=20$ W. Só metade disso, 10 W, acaba como energia cinética da areia; o resto é dissipado enquanto a areia escorrega na esteira."}
+{"k":"37c045be7b744ab307e2121b80e02a09","t":"Um carrinho de 2 kg que se move a 3 m/s no sentido $+x$ colide com um carrinho de 1 kg que se move a 4 m/s no sentido $+y$, ficando grudado nele, numa superfície horizontal sem atrito. Quanta energia cinética é perdida na colisão?"}
+{"k":"a2a12916bee99bd00fb7bb0e61931e81","t":"12.5 J"}
+{"k":"56ee484916e25a66ce2f2ae84531a2cb","t":"6.0 J"}
+{"k":"1ba470000cde0315550812323c500573","t":"4.2 J"}
+{"k":"f26dd1df6db7c541afa83f4e5b74c41e","t":"8.3 J"}
+{"k":"eef67ba71ef803b5dd9ac0e664ab3612","t":"17 J"}
+{"k":"6d1834f96fd6b98f9280027504618340","t":"O momento linear é um vetor; conserve cada componente."}
+{"k":"a0399857208c508c3a756b0455318e85","t":"Determine o momento linear total e, depois, a energia cinética dos carrinhos unidos."}
+{"k":"476c42c00beadb7f13ad690ed593f282","t":"$K=p^2/2M$ com $p^2=6^2+4^2$."}
+{"k":"a7b8e21a8481012e832005511ef1d57d","t":"Energia inicial $=\\tfrac12(2)(9)+\\tfrac12(1)(16)=17$ J. O momento linear total é $(6,4)$ kg m/s, então $K_f=\\dfrac{36+16}{2\\cdot3}=\\dfrac{26}{3}\\approx8.67$ J. A perda é $17-8.67\\approx8.3$ J."}
+{"k":"c2f9f64b3d6e1e8d39ca894253d1ae16","t":"Uma bola de 0.20 kg atinge uma parede vertical lisa a 10 m/s, com a velocidade formando $60^\\circ$ com a normal (perpendicular) à parede. Ela ricocheteia elasticamente, com a velocidade inalterada em módulo. Qual é o módulo do impulso que a parede dá à bola?"}
+{"k":"c2fe99b546e77af9b852838b518e0c37","t":"1.0 N s"}
+{"k":"36382bd9c7cc3dad4e9cbb6ed28d0832","t":"2.8 N s"}
+{"k":"88454a0808d25f1e23b752695726c9ae","t":"4.0 N s"}
+{"k":"b2d699de765e2b2a74a88efed43d9c33","t":"3.5 N s"}
+{"k":"e05fea702cb3bbcc474c27fc558677ff","t":"2.0 N s"}
+{"k":"a3349d4c0df1fb82a67111add9525b47","t":"Uma parede lisa só pode exercer força ao longo da normal."}
+{"k":"333ff961e27b612795e235972f1866f6","t":"Que componente do momento linear da bola se inverte?"}
+{"k":"a76095523c139917cb36723606247762","t":"$J=2mv\\cos60^\\circ$."}
+{"k":"8a6aa91eb9af965c0d3da791af0d14e6","t":"Só a componente normal da velocidade se inverte: $v_n=10\\cos60^\\circ=5$ m/s. O impulso é $J=2mv_n=2(0.2)(5)=2.0$ N s. (4.0 N s seria um ricochete frontal; 3.5 N s usa $\\sin60^\\circ$.)"}
+{"k":"95fcba7c1e31ed5cfd11030e43e26576","t":"Uma esfera maciça uniforme rola sem deslizar por um plano inclinado cuja inclinação tem $\\sin\\theta=0.60$. Considere $g=10\\ \\text{m/s}^2$. Qual é a aceleração de seu centro?"}
+{"k":"2eec7c08eaf2adfb122723ddc177e552","t":"6.0 m/s$^2$"}
+{"k":"58232e10716e8d622bf761b8ab787352","t":"2.5 m/s$^2$"}
+{"k":"8132c680f5f4bbe6888940a22b4f4ad4","t":"4.3 m/s$^2$"}
+{"k":"22b199f4b56b2d5d0772ea8640f54bdf","t":"Tanto o atrito quanto a gravidade entram nas equações de translação e de rotação."}
+{"k":"0a076f76c04454462c59d184390bbc60","t":"A condição de rolamento relaciona $a$ e $\\alpha$."}
+{"k":"fd818e2616981fa35792f03282fa77f6","t":"$a=\\dfrac{g\\sin\\theta}{1+I/(mR^2)}$ com $I=\\tfrac25 mR^2$."}
+{"k":"758d66b5bd26340be8ca7d2d7296ac96","t":"Para o rolamento, $a=\\dfrac{g\\sin\\theta}{1+I/mR^2}=\\dfrac{6}{1+2/5}=\\dfrac{30}{7}\\approx4.3$ m/s$^2$. (6.0 é um deslizamento sem atrito, 4.0 um disco maciço, 3.0 um aro.)"}
+{"k":"32988e22123e163fb9c649fe1d3e22b6","t":"Uma plataforma giratória sem atrito, de momento de inércia $20\\ \\text{kg m}^2$, gira livremente. Uma pessoa de 40 kg está sobre ela a 1.0 m do eixo, e as duas giram juntas. A pessoa então caminha lentamente até o eixo (trate a pessoa como uma massa pontual). Qual é a razão (energia cinética final)/(energia cinética inicial)?"}
+{"k":"e7f6c011776e8db7cd330b54174fd76f","t":"6"}
+{"k":"1e5bf6726018df79e4cfcdcca5a19d90","t":"O que se conserva quando a pessoa caminha para dentro, e o que não se conserva?"}
+{"k":"892701a30b969641fba31534266f6a59","t":"A energia cinética pode ser escrita como $L^2/(2I)$."}
+{"k":"2e6e1da435d704be13848c3dd2999f14","t":"Inicial $I=20+40(1)^2$, final $I=20$."}
+{"k":"a73514d609ccac7748f29fb0b6e4cf43","t":"O momento angular se conserva. Com $K=L^2/2I$, $K_f/K_i=I_i/I_f=(20+40)/20=3$. A energia extra vem do trabalho que a pessoa realiza ao caminhar para dentro contra o empurrão (fictício) para fora. (9 resultaria de elevar ao quadrado a razão de $\\omega$.)"}
+{"k":"4c73be3325f9105d423fda2ff637415c","t":"Uma barra uniforme de massa $m$ e comprimento $L$ está articulada numa extremidade a um pino horizontal sem atrito e é mantida na horizontal; em seguida, é solta do repouso. Logo após ser solta, qual é o módulo da força que o pino exerce sobre a barra?"}
+{"k":"94655873378e17aa3788925a39769a4f","t":"$mg/2$"}
+{"k":"4e672bb52a97c68302e43ae577bb91f9","t":"$mg/4$"}
+{"k":"c7878181171e4e593a1d282cfc78e6fb","t":"$3mg/4$"}
+{"k":"5ce357af0c39b514ef586a019040fc04","t":"Determine a aceleração angular a partir do torque em relação ao pino."}
+{"k":"68426f06ea551c4953946c3570bc0d4a","t":"Depois determine a aceleração linear do centro de massa e aplique a segunda lei de Newton."}
+{"k":"e1db7e1ebf0e2f080096414a7d75ece3","t":"$\\alpha=\\dfrac{mgL/2}{mL^2/3}$, $a_{cm}=\\alpha L/2$."}
+{"k":"582ca2a773ade26fc1dc4e7e0053f782","t":"Em relação ao pino, $\\tau=mg\\,L/2=\\tfrac13mL^2\\alpha$, então $\\alpha=3g/2L$. O centro acelera para baixo com $a=\\alpha L/2=3g/4$. Lei de Newton: $mg-F=m(3g/4)$, então $F=mg/4$."}
+{"k":"db5fc6095e58d947c7a0be49b955eff3","t":"Blocos de 3 kg e 1 kg estão pendurados nas duas extremidades de um fio que passa por uma polia, um disco uniforme de massa 4 kg e raio $R$ que gira num eixo fixo sem atrito. O fio não escorrega na polia. Considere $g=10\\ \\text{m/s}^2$. Qual é o módulo da aceleração dos blocos?"}
+{"k":"e8192b7e055060249235514fc9f5266e","t":"5.0 m/s$^2$"}
+{"k":"bfeccaeb0cd62e5483b025161b0d50d7","t":"3.3 m/s$^2$"}
+{"k":"fd14264aa314a708347b95bea87e8e89","t":"As duas trações no fio são diferentes, porque a polia tem momento de inércia."}
+{"k":"6fc4a347235de209ac91449d5d13affb","t":"A inércia rotacional da polia age como uma massa extra $I/R^2$ na equação linear."}
+{"k":"c1e91db9ea156792394ef53b9c87a8ca","t":"$(3-1)g=(3+1+I/R^2)a$ com $I=\\tfrac12MR^2$."}
+{"k":"73d1997b4997a1f8b9c788e461084775","t":"A força motriz resultante é $(3-1)(10)=20$ N. A inércia efetiva é $3+1+\\tfrac12(4)=6$ kg, então $a=20/6\\approx3.3$ m/s$^2$. (5.0 seria a resposta para uma polia sem massa.)"}
+{"k":"97d2de59b16861653e0b7a003fb817e4","t":"Uma esfera maciça uniforme desliza a 7.0 m/s num piso liso, sem girar, e então entra numa região áspera onde o atrito acaba fazendo-a rolar sem deslizar. Qual é a velocidade de seu centro de massa quando ela rola sem deslizar?"}
+{"k":"5b10275133e6c25eb5c19ae77d6d8b25","t":"3.5 m/s"}
+{"k":"2d761fa9b8aee79ce3385e24141ba312","t":"6.0 m/s"}
+{"k":"abae3a250e39cf871f43a81004a0cd8a","t":"4.7 m/s"}
+{"k":"460ec545461d44ba20deb384dcd08cb7","t":"5.0 m/s"}
+{"k":"a3d42c3f34bdb5ea637f1502017f82f9","t":"7.0 m/s"}
+{"k":"03e39ea8c8493199b9d38286b78e67c5","t":"Que ponto é um bom eixo, de modo que o atrito não exerça torque em relação a ele?"}
+{"k":"5a8ed994abb8ec066e939913d9bd2203","t":"Conserve o momento angular em relação a um ponto do piso sob a linha de movimento do centro."}
+{"k":"1e7f8bd34123983713609c5975680b89","t":"$mv_0R=(mR^2+\\tfrac25mR^2)\\,\\omega$ e $v=\\omega R$."}
+{"k":"0c06f29a6ae48af0a478152b9954fe32","t":"O atrito atua no ponto de contato, então o momento angular em relação ao piso se conserva: $mv_0R=mvR+\\tfrac25mR^2(v/R)$. Assim, $v=v_0/(1+2/5)=\\tfrac57v_0=5.0$ m/s. (4.7 m/s é o resultado para um cilindro maciço, $\\tfrac23v_0$.)"}
+{"k":"e910a2dea67a1faa44d0bd5005932761","t":"Um satélite está numa órbita circular de raio $4R$ em torno de um planeta de raio $R$. Qual é a razão entre sua velocidade orbital e a velocidade de escape da superfície do planeta?"}
+{"k":"aa7e2976e09233890d08736c1dc609e4","t":"$1/\\sqrt8$"}
+{"k":"c68d3933472d93504eb12eaec43b1c04","t":"$1/\\sqrt2$"}
+{"k":"44f54e238103bf3c01acab7862b991e2","t":"$1/8$"}
+{"k":"783a21de007c67603fdbf56c918faf59","t":"Escreva a velocidade orbital e a velocidade de escape em termos de $GM$ e do raio correspondente."}
+{"k":"c5e14962443aad0ead7241cccbf84ca6","t":"Velocidade orbital: a gravidade fornece a força centrípeta."}
+{"k":"06e39be2fc71fdfc6000fbfc80a3d167","t":"$v_{orb}=\\sqrt{GM/4R}$, $v_{esc}=\\sqrt{2GM/R}$."}
+{"k":"f1efb9faef40740c8ad723c4df0837b6","t":"$v_{orb}^2=GM/(4R)$ e $v_{esc}^2=2GM/R$, então $v_{orb}^2/v_{esc}^2=1/8$ e a razão é $1/\\sqrt8\\approx0.35$."}
+{"k":"2d041deeb96b8abaf2f43976aa9aacc6","t":"Um cometa orbita o Sol com maior aproximação a 0.5 UA e maior distância a 7.5 UA. Tomando a órbita da Terra (1 UA, 1 ano) como referência, qual é o período do cometa?"}
+{"k":"e1149ad61a127f21c48c5f06fabe89ba","t":"16 anos"}
+{"k":"f10fb8933db17cd394e0c13ca7b11b54","t":"20.5 anos"}
+{"k":"caccf90781d467b1dcfc0945dd7d4c34","t":"8 anos"}
+{"k":"7dab2372ff909b063d57bf1e7ac4212c","t":"2 anos"}
+{"k":"cfd73a0bc46c7ae5aca20434334cb1ed","t":"4 anos"}
+{"k":"9952b6697d3cf2a9fbf0abf114cd14b6","t":"A terceira lei de Kepler usa o semieixo maior da elipse."}
+{"k":"61bb03b12e901de27e2cd6311d49c383","t":"Determine o semieixo maior a partir das duas distâncias extremas."}
+{"k":"f21bca50be6826ffe1f4de41c06aabba","t":"$T^2=a^3$ em anos e UA."}
+{"k":"39a4b62b00ee17205345802cf5b4295a","t":"O semieixo maior é $a=(0.5+7.5)/2=4$ UA. Terceira lei de Kepler: $T^2=a^3=64$, então $T=8$ anos. (20.5 anos usa a distância do afélio no lugar de $a$.)"}
+{"k":"b86c02588b5d6544c17f82d63a85666f","t":"Um satélite de massa $m$ está numa órbita circular logo acima da superfície de um planeta de raio $R$ e gravidade superficial $g$ (tome o raio da órbita como $R$). Motores o levam a uma órbita circular de raio $3R$. Qual é a energia total mínima que os motores devem fornecer, em unidades de $mgR$?"}
+{"k":"a6f6807a835625abdf53f526f045f3b7","t":"$2/3$"}
+{"k":"323b8a0aa53aff6bb80fdd51367532df","t":"$1/3$"}
+{"k":"583d9843f4cce63b6c19ab7846a63d46","t":"$1/6$"}
+{"k":"eed2f0087db458d811f330ad5a5f0bcb","t":"Compare as energias mecânicas totais das duas órbitas circulares."}
+{"k":"b7afd0296340c42cdbb3ef830568984c","t":"A energia total numa órbita circular é $-GMm/2r$."}
+{"k":"8369f4b26c6fc7d200cb7fb7a0fc763f","t":"$GM=gR^2$."}
+{"k":"c434ceed7d6711a1759d63c9ec9122c4","t":"$E=-GMm/2r$, então $\\Delta E=\\dfrac{GMm}{2}\\left(\\dfrac1R-\\dfrac1{3R}\\right)=\\dfrac{GMm}{3R}=\\dfrac13mgR$. (2/3 seria apenas a variação da energia potencial.)"}
+{"k":"92352bbf2296a530cfe247a867615c7b","t":"Um planeta esférico uniforme de raio $R$ tem gravidade superficial $g$. Um túnel reto é escavado passando pelo seu centro (despreze a rotação e o atrito). Um objeto é solto do repouso numa extremidade do túnel. Quanto tempo leva para chegar ao centro?"}
+{"k":"2e3eac965da15d28e8eecc26bfec215b","t":"$\\dfrac{\\pi}{4}\\sqrt{R/g}$"}
+{"k":"b73522e3ead5cf03940114423f9065f0","t":"$2\\pi\\sqrt{R/g}$"}
+{"k":"7d3bf963a6a5a3e4691f04b9388c4f39","t":"$\\sqrt{2R/g}$"}
+{"k":"527eae58b793908fe6bc3ed41bf8675e","t":"$\\pi\\sqrt{R/g}$"}
+{"k":"ff9ac0c56a98a33531fee68c5b73da3d","t":"$\\dfrac{\\pi}{2}\\sqrt{R/g}$"}
+{"k":"8e21cd33b64c34abe3487be8cafa9e3e","t":"Dentro de uma esfera uniforme, só a massa a um raio menor atrai você."}
+{"k":"39f184091bf45b5dc7edd5ecc0850db7","t":"O que isso implica para a força gravitacional em função da distância ao centro?"}
+{"k":"361e023caafb591a98750d06a79acf2e","t":"$g(r)=gr/R$, uma força restauradora linear, portanto MHS."}
+{"k":"978fb92d49c74fd0bd7a6419aca15a6c","t":"Dentro de uma esfera uniforme, $g(r)=g\\,r/R$, dirigida para o centro, então o movimento é um MHS com $\\omega^2=g/R$. O período é $2\\pi\\sqrt{R/g}$, e chegar ao centro leva um quarto de período, $\\tfrac\\pi2\\sqrt{R/g}$. (Queda livre com $g$ constante daria $\\sqrt{2R/g}$, que é menor.)"}
+{"k":"f9c2b043c30afe0c36d5144e7b28b497","t":"Duas estrelas idênticas, cada uma de massa $M$, movem-se em órbitas circulares em torno do centro comum, separadas por uma distância $d$. Um pequeno planeta orbita uma única estrela de massa $M$ num círculo de raio $d$. Qual é a razão (período do sistema binário)/(período do planeta)?"}
+{"k":"4fb232010320772c0eba0d6dc9570827","t":"Cada estrela é atraída pela outra, à distância $d$, mas se move num círculo de raio menor."}
+{"k":"d788bb83775327f56eb0b350ca312081","t":"O raio da órbita de cada estrela é $d/2$."}
+{"k":"f6299b024c5c1ab7130a9c0afbd1e38b","t":"$M\\,(4\\pi^2/T^2)(d/2)=GM^2/d^2$."}
+{"k":"1c0d98e2299a4947a24b93c05e95d6bc","t":"Para uma estrela: $M\\omega^2(d/2)=GM^2/d^2$, então $\\omega^2=2GM/d^3$ e $T_b=2\\pi\\sqrt{d^3/2GM}$. O planeta tem $T_p=2\\pi\\sqrt{d^3/GM}$. Portanto $T_b/T_p=1/\\sqrt2$."}
+{"k":"ba987364f0bff8bf1494200210ac24e2","t":"Um bloco de 0.50 kg numa superfície horizontal sem atrito está preso a uma mola de constante 50 N/m e oscila com amplitude de 0.10 m. Qual é sua velocidade quando está a 0.060 m da posição de equilíbrio?"}
+{"k":"8232db331907767d2b60fd36b29dd21a","t":"0.80 m/s"}
+{"k":"18c8fbbe56a4c0fedbefefcd74a24cd4","t":"0.60 m/s"}
+{"k":"f8ec17735efd40031886b4ab6aaa5674","t":"0.48 m/s"}
+{"k":"f8fd25cfb4125bddcb0b9240c87bc138","t":"1.2 m/s"}
+{"k":"4db94b21a8df837774900b6ddbc3efac","t":"Use a conservação da energia, ou $v=\\omega\\sqrt{A^2-x^2}$."}
+{"k":"f0ff0fc135d2c2ed7a77557eeac6d9bd","t":"Determine primeiro $\\omega=\\sqrt{k/m}$."}
+{"k":"1c815da7b2dec739bc68a2432522ccfe","t":"$\\omega=10$ rad/s."}
+{"k":"457ee7c2b0689d505ae01192ab301acf","t":"$\\omega=\\sqrt{50/0.5}=10$ rad/s. Então $v=\\omega\\sqrt{A^2-x^2}=10\\sqrt{0.01-0.0036}=10(0.08)=0.80$ m/s. (1.0 m/s é a velocidade máxima $\\omega A$; 0.60 m/s é $\\omega x$.)"}
+{"k":"b8995435d41bc37b499dc68ba78be7b2","t":"Um pêndulo simples tem período $T_0$ quando seu suporte está em repouso. Ele é então pendurado num carrinho que acelera horizontalmente com $a=\\tfrac34g$. Para pequenas oscilações em torno do novo equilíbrio, qual é o período em termos de $T_0$?"}
+{"k":"437df031cfa7af2f8a25000180756a98","t":"$0.89\\,T_0$"}
+{"k":"d718eb83f804b2de71932b50a6b6c10a","t":"$0.64\\,T_0$"}
+{"k":"9256862636dc9b330736618a65416203","t":"$0.71\\,T_0$"}
+{"k":"76da0e00ad9801c0617a87e6afca1cd3","t":"$0.80\\,T_0$"}
+{"k":"25e191cab2c5cea57f291615ba108bc5","t":"$1.12\\,T_0$"}
+{"k":"6de41216ddaa6b6350886560d67598cb","t":"No referencial do carrinho, há uma força extra, fictícia."}
+{"k":"8b1201fccdfa9fe2432d27cb7d03e814","t":"Combine-a com a gravidade para obter uma aceleração gravitacional efetiva."}
+{"k":"1714cba320353deca0a3438b52ca7b49","t":"$g_{\\text{eff}}=\\sqrt{g^2+a^2}$ e $T\\propto g_{\\text{eff}}^{-1/2}$."}
+{"k":"fd147044a81cbf4d3c8bc3c425f4f5da","t":"No referencial do carrinho, $g_{\\text{eff}}=\\sqrt{g^2+(0.75g)^2}=1.25g$. Como $T\\propto1/\\sqrt{g_{\\text{eff}}}$, $T=T_0/\\sqrt{1.25}\\approx0.89\\,T_0$. (0.80 esqueceria a raiz quadrada.)"}
+{"k":"12c8bf0accd06ee974f9aca34c3ecddc","t":"Um bloco numa superfície horizontal sem atrito está preso a uma parede por uma mola de constante $k$ e oscila com período $T$. A mola é substituída por duas molas, de constantes $k$ e $3k$, ligadas uma após a outra (em série), com o mesmo bloco preso. Qual é o novo período?"}
+{"k":"678bf1b6f040da948da234db17dd69d4","t":"$1.33\\,T$"}
+{"k":"f5411d1c3023b79bbd8033c9301b0cca","t":"$0.87\\,T$"}
+{"k":"4e803b38563de8fdc82154e0a75d41d3","t":"$1.15\\,T$"}
+{"k":"c48d2a10b7924414512bca79fda13df0","t":"$0.50\\,T$"}
+{"k":"1d56b75c04431ff531dad83a9dfc19fe","t":"$2.0\\,T$"}
+{"k":"83829d69deb2657024502a9e233192d5","t":"Molas em série são mais macias que qualquer uma das molas sozinha."}
+{"k":"07adc7bf57c0a4bca7839930395a06fb","t":"Determine a constante elástica efetiva da combinação."}
+{"k":"4727f4993ee5f78e7543a9388a96c6ce","t":"$1/k_{\\text{eff}}=1/k+1/3k$."}
+{"k":"47fa22f5d7ef7bb54f7550631174bb06","t":"A combinação em série tem $k_{\\text{eff}}=\\dfrac{k\\cdot3k}{k+3k}=\\dfrac34k$. Como $T\\propto1/\\sqrt{k}$, o novo período é $T\\sqrt{4/3}\\approx1.15\\,T$. (0.50 T seria a combinação em paralelo, $4k$.)"}
+{"k":"126322b5f0f7ef1b0dd76658e6abec9c","t":"Uma plataforma plana horizontal oscila horizontalmente em movimento harmônico simples com período $\\pi/5$ s. Um pequeno bloco está apoiado sobre ela, com coeficiente de atrito estático 0.40 entre eles. Considere $g=10\\ \\text{m/s}^2$. Qual é a maior amplitude para a qual o bloco não desliza?"}
+{"k":"b0f3b99187db8e1a27fa8a2f5aa64b46","t":"0.020 m"}
+{"k":"330a7ceed74fa70c9a9e0ddae6ec83de","t":"0.10 m"}
+{"k":"c0ab15f2342c03a04daa006351268eb0","t":"0.40 m"}
+{"k":"b6a347a0e68a693ea7952d0758701956","t":"0.0040 m"}
+{"k":"b302bf241e78016bc8dd08cd65e5c4a6","t":"0.040 m"}
+{"k":"0d6b1947b7e2a4f50261c2e300919658","t":"O bloco precisa de uma aceleração máxima fornecida pelo atrito."}
+{"k":"d9492e292c9ca8c2df9bd26aa0020119","t":"A aceleração máxima da plataforma é $\\omega^2A$."}
+{"k":"fa2f0142423de08b8fe75b2590d013bc","t":"$\\omega^2A\\le\\mu_s g$, com $\\omega=2\\pi/T$."}
+{"k":"896d43dd721355aa8c94417c10ef7d7b","t":"$\\omega=2\\pi/(\\pi/5)=10$ rad/s. O deslizamento começa quando $\\omega^2A=\\mu_s g$, isto é, $A=\\dfrac{0.4\\cdot10}{100}=0.040$ m."}
+{"k":"705a14c9c0ded66127326a30106cef21","t":"Uma partícula oscila em movimento harmônico simples com amplitude $A$ e período $T$. Ela parte do repouso no deslocamento máximo, $x=A$. Quanto tempo leva para chegar pela primeira vez a $x=A/2$, o ponto a meio caminho entre esse extremo e a posição de equilíbrio?"}
+{"k":"14d9fb78e0d0d9644dca71ba3ffc5146","t":"$T/3$"}
+{"k":"e1ae58e32c69f9c8fed9916fb7ff4a3e","t":"$T/8$"}
+{"k":"6fb4738abed48a4ef85176c86677d134","t":"$T/6$"}
+{"k":"13ebb3dd93424d80fabb2a27bb122a0b","t":"$T/12$"}
+{"k":"5e0c0b49255ce65c9a81b45928120a21","t":"$T/4$"}
+{"k":"87e151eb4195a4a9e432badac648c303","t":"Pense no MHS como a projeção de um movimento circular uniforme."}
+{"k":"90d4d5314c8a98ff646f1568ea84a1bf","t":"Partindo de $x=A$, $x(t)=A\\cos\\omega t$."}
+{"k":"1797e34c81081b2e5285ee53f9af9185","t":"Resolva $\\cos\\omega t=\\tfrac12$ pela primeira vez."}
+{"k":"e9ae01c211aa17aacd60b5313a74fa7b","t":"Com $x=A\\cos\\omega t$, a condição $x=A/2$ dá $\\omega t=\\pi/3$, então $t=\\dfrac{\\pi/3}{2\\pi/T}=T/6$. (T/4 é o tempo para chegar ao próprio equilíbrio, e o movimento é mais lento perto dos extremos do que perto do meio.)"}
+{"k":"9bcd7dff3e5bbe7bbcd84bb07797a1c9","t":"Uma escada uniforme de massa 20 kg está apoiada numa parede vertical lisa, com o pé sobre um piso áspero. A escada forma um ângulo $\\theta$ com o piso, com $\\tan\\theta=2$. Considere $g=10\\ \\text{m/s}^2$. Que força de atrito o piso deve exercer sobre a escada para impedir que ela escorregue?"}
+{"k":"b6e5a694df3f0cb59a3d1a50419b6bde","t":"200 N"}
+{"k":"90c4354a0e625e1af40a94488ae14df0","t":"75 N"}
+{"k":"23c06b3bb3296daa3a068be87428838b","t":"100 N"}
+{"k":"c2c045ac925fc231131b72edda19b131","t":"Tome os torques em relação ao pé da escada para determinar a força da parede."}
+{"k":"d13ff4c6dacdaa799668eac1aab1b60b","t":"Depois aplique o equilíbrio das forças horizontais."}
+{"k":"fc2a608c411bd6a4b1c46008a8c5a0f4","t":"Força da parede: $N_w\\,L\\sin\\theta=mg\\,(L/2)\\cos\\theta$."}
+{"k":"05edc904e4e909cd0c7ce3a2b0f08cf8","t":"Torques em relação ao pé: $N_wL\\sin\\theta=mg\\tfrac L2\\cos\\theta$, então $N_w=\\dfrac{mg}{2\\tan\\theta}=\\dfrac{200}{4}=50$ N. A parede é lisa, então o equilíbrio horizontal exige atrito $f=N_w=50$ N."}
+{"k":"863bbe8a30610f9e41be0632789825ed","t":"Um bloco uniforme de densidade $0.88\\ \\text{g/cm}^3$ flutua em repouso na fronteira entre uma camada de óleo (densidade $0.80\\ \\text{g/cm}^3$) que está sobre água (densidade $1.00\\ \\text{g/cm}^3$). O bloco é espesso o bastante para ficar parcialmente em cada líquido. Que fração de seu volume está na água?"}
+{"k":"f88afaea4207e3bdbf9381c1649835a1","t":"0.50"}
+{"k":"9e812e813ab439de91dbfbaa420fe556","t":"0.40"}
+{"k":"90e683111c8a35ea92f86870185d5350","t":"0.60"}
+{"k":"e2819fbe22224ae04f453ed6e908e2f6","t":"0.88"}
+{"k":"1c71171d812fb2d50e64bbfd0090bb77","t":"O empuxo é a soma dos pesos do óleo deslocado e da água deslocada."}
+{"k":"fcf8d092cb19b6b65586062b0e15f203","t":"Seja $f$ a fração na água e escreva um balanço de forças por unidade de volume."}
+{"k":"a6398a5be28ee97d412bee732ddfd8e4","t":"$0.88=1.00f+0.80(1-f)$."}
+{"k":"d524f4cc504b67a019980d118c68eb81","t":"Equilíbrio: $\\rho_{b}=\\rho_wf+\\rho_o(1-f)$, isto é, $0.88=0.80+0.20f$. Portanto $f=0.40$."}
+{"k":"7de1c07d617ca04e70ae8fd91cb920f8","t":"Um tanque alto é mantido cheio de água até uma profundidade de 1.0 m acima do solo. Faz-se um pequeno furo em sua lateral a uma altura de 0.40 m acima do solo. Desprezando a viscosidade, a que distância (horizontal) da base do tanque o jato atinge o solo?"}
+{"k":"d7baeca61c4c43acee00593a14d74083","t":"1.2 m"}
+{"k":"9a541bfcab1653aeff57695007031027","t":"0.80 m"}
+{"k":"1d08bfe407250ac52929bb8205aefb63","t":"0.69 m"}
+{"k":"f1bd60404d270ffbc2c98f55369eb487","t":"0.98 m"}
+{"k":"5e76ef1f860fcc3dbfd048dbe2e48d5c","t":"0.49 m"}
+{"k":"db6d342731154e96361fb28eaca48462","t":"Determine a velocidade de saída pela equação de Bernoulli (o resultado de Torricelli)."}
+{"k":"682ec46d2cd439ffb514400a6b2bef15","t":"Depois trate o jato como um projétil lançado horizontalmente de 0.40 m."}
+{"k":"e6c8c047446f50af1f9f442f4cc5f4ca","t":"$v=\\sqrt{2g\\,d}$ com $d=0.60$ m, e $t=\\sqrt{2(0.40)/g}$."}
+{"k":"06e103cdf966f805693a65cff2f86ece","t":"O furo está 0.60 m abaixo da superfície, então $v=\\sqrt{2g(0.6)}$. O tempo de queda a partir de 0.40 m é $t=\\sqrt{2(0.4)/g}$. Alcance $=vt=2\\sqrt{0.6\\cdot0.4}\\approx0.98$ m. (O $g$ se cancela, então o resultado não depende de seu valor.)"}
+{"k":"042b0c575f5acf634d9e62ac5356942a","t":"Estime a velocidade terminal de uma gota de chuva de raio 1.0 mm. Modele o arrasto como $F=\\tfrac12\\rho_{\\text{air}}Av^2$, com $A$ a área da seção transversal da gota, $\\rho_{\\text{air}}=1.2\\ \\text{kg/m}^3$, $\\rho_{\\text{water}}=1000\\ \\text{kg/m}^3$ e $g=10\\ \\text{m/s}^2$. Qual é o valor mais próximo?"}
+{"k":"143db4bb2013589ded93eadccd86fbaa","t":"47 m/s"}
+{"k":"15913dc0503007963f1397ab058a69f5","t":"0.47 m/s"}
+{"k":"8d0ce96bd38a74d0c117f7b035cd2938","t":"Na velocidade terminal, o peso é igual ao arrasto."}
+{"k":"5c259e0f045cb31a89f24b3422d27cb7","t":"Escreva a massa usando o volume da gota e a área como $\\pi r^2$."}
+{"k":"00f63b8c2ec42c6ca5945ab0e82ca803","t":"$\\tfrac43\\pi r^3\\rho_wg=\\tfrac12\\rho_a\\pi r^2v^2$."}
+{"k":"568429824304dce632ea272f9ad626e4","t":"Igualando o peso ao arrasto: $\\tfrac43\\pi r^3\\rho_wg=\\tfrac12\\rho_a\\pi r^2v^2$, então $v^2=\\dfrac{8\\rho_w g\\,r}{3\\rho_a}=\\dfrac{8(1000)(10)(10^{-3})}{3(1.2)}\\approx22$ e $v\\approx4.7$ m/s."}
+{"k":"abeffbaf19a858cdc672c050ae2619f7","t":"Uma viga horizontal uniforme de peso 200 N e comprimento 4.0 m está apoiada em dois suportes: um na extremidade esquerda e outro a 3.0 m da extremidade esquerda (a 1.0 m da extremidade direita). Uma carga é pendurada na extremidade direita. Qual é a maior carga para a qual a viga não se levanta do suporte esquerdo?"}
+{"k":"6d1a5c47411b11ad9a2d66a3e01e9750","t":"300 N"}
+{"k":"adef3207319d8866a78972e12279d378","t":"400 N"}
+{"k":"56298c6c6aec23873ab0146ac7ec7917","t":"No ponto de tombamento, a força do suporte esquerdo é zero."}
+{"k":"0323ccc1f143f3b28287b83177859763","t":"Tome os torques em relação ao suporte da direita."}
+{"k":"deb004afc0fc10f7790f1bfd3485b014","t":"O peso da viga atua 1.0 m à esquerda do suporte da direita, e a carga 1.0 m à direita."}
+{"k":"1e1015e82b4bb6a0117942dc3a9d3fe1","t":"Quando a viga está prestes a se levantar do suporte esquerdo, as únicas forças são o suporte em 3.0 m, o peso da viga (em 2.0 m) e a carga $w$ (em 4.0 m). Torques em relação ao suporte: $200(1.0)=w(1.0)$, então $w=200$ N."}
