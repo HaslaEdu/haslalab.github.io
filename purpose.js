@@ -137,7 +137,7 @@
   /* the language a country's readers most likely want; the reader confirms it */
   const COUNTRY_LANG={KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
     FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',
-    VN:'vi',ID:'id',IN:'en',BD:'bn'};
+    VN:'vi',ID:'id',IN:'en',BD:'bn',SA:'ar',AE:'ar',EG:'ar',JO:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',MA:'ar',DZ:'ar',TN:'ar',IQ:'ar',LB:'ar'};
   const langFor=cc=>COUNTRY_LANG[cc]||'en';
 
   /* after sign-up: a sheet over the page, one question at a time. 1 language and country (shown in English to

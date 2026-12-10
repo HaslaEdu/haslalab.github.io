@@ -17,12 +17,12 @@
     {code:'es',name:'Español',en:'Spanish'},{code:'fr',name:'Français',en:'French'},{code:'de',name:'Deutsch',en:'German'},
     {code:'pt',name:'Português',en:'Portuguese (Brazil)'},{code:'ru',name:'Русский',en:'Russian'},{code:'ja',name:'日本語',en:'Japanese'},
     {code:'zh',name:'简体中文',en:'Chinese (Simplified)'},{code:'vi',name:'Tiếng Việt',en:'Vietnamese'},{code:'id',name:'Bahasa Indonesia',en:'Indonesian'},
-    {code:'hi',name:'हिन्दी',en:'Hindi'},{code:'bn',name:'বাংলা',en:'Bengali'}];
+    {code:'hi',name:'हिन्दी',en:'Hindi'},{code:'bn',name:'বাংলা',en:'Bengali'},{code:'ar',name:'العربية',en:'Arabic'}];
   const CODES=LANGS.map(l=>l.code),isLang=c=>CODES.includes(c),OWN=c=>c==='ko'||c==='en';
 
   /* the flags: flags/lang/<code>.svg, from flag-icons (MIT, flags/lang/LICENSE-flag-icons.txt), served from this site.
      All are 4:3, so every flag gets the same box (CSS .lflag) and the full design, coats of arms included. */
-  const FLAG_OF={ko:'kr',en:'gb',es:'es',fr:'fr',de:'de',pt:'br',ru:'ru',ja:'jp',zh:'cn',vi:'vn',id:'id',hi:'in',bn:'bd'};
+  const FLAG_OF={ko:'kr',en:'gb',es:'es',fr:'fr',de:'de',pt:'br',ru:'ru',ja:'jp',zh:'cn',vi:'vn',id:'id',hi:'in',bn:'bd',ar:'sa'};
   const flagBase=(()=>{try{const src=typeof document!=='undefined'&&document.currentScript?.src;return src?new URL('.',src).href:'';}catch(e){return '';}})();
   const flagSvg=(code,cls='lflag')=>FLAG_OF[code]?`<img class="${cls}" data-flag="${code}" src="${flagBase}flags/lang/${code}.svg" width="20" height="15" alt="" decoding="async">`:'';
 
@@ -92,7 +92,7 @@
   /* start translating the page (and whatever is drawn into it later) into lang; Korean and English need nothing */
   async function start(lang,where){
     if(OWN(lang)||!isLang(lang)){readyResolve&&readyResolve(false);return false;}
-    active=lang;document.documentElement.classList.add('i18n-wait');
+    active=lang;document.documentElement.classList.add('i18n-wait');if(lang==='ar'){document.documentElement.dir='rtl';document.documentElement.lang='ar';}
     const unhide=setTimeout(()=>document.documentElement.classList.remove('i18n-wait'),2500);
     try{dict=await load(lang);}catch(e){dict=null;}
     clearTimeout(unhide);document.documentElement.classList.remove('i18n-wait');
