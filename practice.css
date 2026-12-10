@@ -531,3 +531,12 @@ td.parea,td.psrc{font-size:13px;color:var(--muted);overflow:hidden;text-overflow
   .ptable th.pstate{font-size:0}.ptable th.pstate::after{content:"✓";font-size:12.5px}
 }
 .shead .lsr{margin-left:4px}
+
+.diagnow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line,#d5dbe6);border-radius:12px;background:var(--surface-alt,#f5f3f8)}
+.diagnow .dfield{font-size:20px;font-weight:800;color:var(--accent,#5b47a0)}
+.diagnow .dcount{font-size:13px;color:var(--muted,#657187)}
+.diagnow .dsteps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;flex-basis:100%}
+.diagnow .dsteps li{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line,#d5dbe6);color:var(--muted,#657187)}
+.diagnow .dsteps li.done{background:var(--accent-soft,#ebe5f4);color:inherit}
+.diagnow .dsteps li.now{background:var(--accent,#5b47a0);border-color:var(--accent,#5b47a0);color:#fff;font-weight:700}
+:root[data-theme=dark] .diagnow .dsteps li.now{color:#1b1825}

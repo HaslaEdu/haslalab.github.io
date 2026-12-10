@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -1047,18 +1047,18 @@
   function answerBox(free){
     const ml=free.kind==='expr'&&!!window.MathfieldElement&&!state.noMathLive;
     if(free.kind==='num')return `<div class="ansbox num" id="ansbox">
-      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" placeholder="${tr('typeNumber')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${esc(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
+      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" placeholder="${tr('typeNumber')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${unitHtml(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
       <div class="anspreview" id="anspreview" aria-live="polite"></div><div class="keypad" hidden></div><p class="src ansnote">${tr('numHelp')}</p></div>`;
     if(ml){const vs=free.vars||[];
       return `<div class="ansbox mf" id="ansbox">
         ${vs.length?`<p class="anscond"><b>${tr('mfCond')}</b> ${vs.map(v=>math(MI().texVar(v)+'>0')).join(', ')} <span class="src">(${tr('mfPos')})</span></p>`:''}
-        <div class="ansline"><math-field id="ans" math-virtual-keyboard-policy="manual" aria-label="${tr('answer')}" placeholder="\\text{${esc(tr('mfPh'))}}"></math-field>${free.unit?`<span class="unitlbl">${esc(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
+        <div class="ansline"><math-field id="ans" math-virtual-keyboard-policy="manual" aria-label="${tr('answer')}" placeholder="\\text{${esc(tr('mfPh'))}}"></math-field>${free.unit?`<span class="unitlbl">${unitHtml(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
         <div class="anspreview" id="anspreview" aria-live="polite"></div>${mfPalette(vs)}<p class="src ansnote">${tr('mfHelp')}</p></div>`;}
     ensureMathLive();
     const vs=free.kind==='expr'?free.vars:[],show=v=>{const[n,s]=v.split('_');return (MI().GREEK_CHAR[n]||n)+(s?`<sub>${esc(s)}</sub>`:'');};
     const ins=v=>{const[n,s]=v.split('_');return (MI().GREEK_CHAR[n]||n)+(s?'_'+s:'');};
     return `<div class="ansbox" id="ansbox">
-      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"${matchMedia('(pointer:coarse)').matches?' inputmode="none"':''} placeholder="${tr(free.kind==='num'?'typeNumber':'typeFormula')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${esc(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
+      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"${matchMedia('(pointer:coarse)').matches?' inputmode="none"':''} placeholder="${tr(free.kind==='num'?'typeNumber':'typeFormula')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${unitHtml(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
       <div class="anspreview" id="anspreview" aria-live="polite"></div>
       <div class="keypad" role="group" aria-label="${tr('keypad')}">${vs.length?`<div class="keyrow vars">${vs.map(v=>`<button type="button" data-k="${esc(ins(v))}">${show(v)}</button>`).join('')}</div>`:''}
         ${KEYS.map(r=>`<div class="keyrow">${r.map(k=>`<button type="button" data-k="${k}"${/[⌫←→]/.test(k)?' class="op"':''}>${k==='frac'?'a⁄b':k}</button>`).join('')}</div>`).join('')}</div>
@@ -1107,7 +1107,10 @@
     }
     $('ansgo').onclick=go;
   }
-  const freeAnswerTex=free=>`${math(free.tex)}${free.unit?' '+esc(free.unit):''}`;
+  /* a unit as it is printed: m/s^2 → m/s², kg*m → kg·m, \\Omega → Ω (plain HTML, so it shows before KaTeX loads) */
+  const SUPS={'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},UNIT_SYM={Omega:'Ω',mu:'μ',circ:'°',degree:'°',AA:'Å',hbar:'ℏ',cdot:'·',times:'×',pi:'π',epsilon:'ε',varepsilon:'ε',lambda:'λ'};
+  const unitHtml=u=>esc(String(u||'').replace(/\\text\{([^}]*)\}|\\mathrm\{([^}]*)\}/g,(m,a,b)=>a??b).replace(/\\([A-Za-z]+)\s*/g,(m,k)=>UNIT_SYM[k]||k).replace(/\s*\*\s*/g,'·')).replace(/\^(?:\{\s*([^}]*?)\s*\}|([−-]?[0-9]+))/g,(m,a,b)=>{const e=(a??b).replace(/−/g,'-');return /^-?[0-9]+$/.test(e)?[...e].map(c=>SUPS[c]).join(''):'^('+e+')';});
+  const freeAnswerTex=free=>`${math(free.tex)}${free.unit?' '+unitHtml(free.unit):''}`;
 
   /* ── levels: a unit's step reads as a level name; all XP together gives a tier, like a competitive-programming judge ── */
   const LEVELS=['lvBeginner','lvFamiliar','lvProficient','lvMaster'];
@@ -1117,6 +1120,11 @@
   function sessionHead(s,item){
     const name=s.diag?tr('diagTitle'):s.assignment?s.label:s.fixed?(s.label||tr('tabToday'))+' · '+unitName(item.u):s.mode==='track'?s.label:unitName(s.unit);
     const total=setTotal(s);
+    /* the placement test names the field being measured, and shows every field with the ones done and the one now */
+    if(s.diag){const d=s.diag,f=d.areas[Math.min(d.i,d.areas.length-1)];
+      return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span><span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>
+      <div class="diagnow"><span class="dfield">${esc(rAreaName(f))}</span><span class="dcount">${tr('diagFieldN').replace('{a}',d.i+1).replace('{b}',d.areas.length).replace('{k}',d.k+1).replace('{n}',DIAG_N)}</span>
+      <ol class="dsteps">${d.areas.map((a,j)=>`<li class="${j<d.i?'done':j===d.i?'now':''}">${j<d.i?'✓ ':''}${esc(rAreaName(a))}</li>`).join('')}</ol></div>`;}
     return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span>${isDaily(s)?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(item)}`:`<span class="lvl">${tr('step')} ${item.s}</span>`}<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>`;
   }
 
@@ -1271,7 +1279,7 @@
       <div class="q" id="qtext">${textHtml(item.q)}</div><p class="src" id="trnote"></p>
       ${s.free?answerBox(s.free)+`<button type="button" class="linkbtn" id="showch">${tr('showChoices')}</button>`:''}
       ${item.type==='mc'?`<div class="choices" role="group"${s.free?' hidden':''}>${item.choices.map((c,i)=>`<button type="button" class="choice" data-i="${i}"><span class="no">${L[i]}</span><span class="ct">${esc(c)}</span></button>`).join('')}</div>`
-        :s.free?'':`<form class="numrow" id="numf"><input id="num" inputmode="decimal" autocomplete="off" placeholder="${tr('numPh')}" aria-label="${tr('numPh')}"><span class="unitlbl">${esc(item.answer.unit||'')}</span><button type="submit" class="primary">${tr('check')}</button><span class="numerr" id="numerr"></span></form>`}
+        :s.free?'':`<form class="numrow" id="numf"><input id="num" inputmode="decimal" autocomplete="off" placeholder="${tr('numPh')}" aria-label="${tr('numPh')}"><span class="unitlbl">${unitHtml(item.answer.unit||'')}</span><button type="submit" class="primary">${tr('check')}</button><span class="numerr" id="numerr"></span></form>`}
       <div id="hints"></div><div id="feedback"></div><div id="sol"></div><div id="tutor"></div><div id="disc"></div>
       ${toolsHtml(item)}
       <div class="foot"><span class="src">${esc(s.fixed?unitName(item.u):s.label)} · ${tr('byHasla')} · <a href="#" id="discuss">${tr('discuss')}</a></span>
@@ -1351,7 +1359,7 @@
     if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}
     save();paintStats();
     const answerText=s.free?null:item.type==='mc'?'ABCDE'[item.answer]+'. '+(viewOf(item).choices[item.answer]||''):fmtNum(item.answer);
-    $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+(s.free?freeAnswerTex(s.free):esc(answerText))}${note}${ok&&s.hints?' · '+tr('withHints'):''}</p>`;
+    $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+(s.free?freeAnswerTex(s.free):item.type==='mc'?esc(answerText):`${esc(String(item.answer.value))} ${unitHtml(item.answer.unit||'')}`)}${note}${ok&&s.hints?' · '+tr('withHints'):''}</p>`;
     typeset($('feedback'));if(!s.diag)paintSolution(item);
     ready(ok);$('skip').hidden=true;$('hint').hidden=true;$('next').focus();reportHeight();
   }

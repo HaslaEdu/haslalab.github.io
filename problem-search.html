@@ -26,7 +26,8 @@
   <section class="search-panel" aria-label="문제 검색" data-label="title">
     <form id="searchForm" role="search">
       <label class="query-label" for="query" data-i18n="query">문제 문장 · 수식 · 문항 번호</label>
-      <textarea id="query" name="q" rows="3" maxlength="12000" aria-describedby="queryHelp" placeholder="예: 질량 m인 물체, 전기장, angular momentum"></textarea>
+      <textarea id="query" name="q" rows="1" enterkeyhint="search" maxlength="12000" aria-describedby="queryHelp" placeholder="예: 질량 m인 물체, 전기장, angular momentum"></textarea>
+      <div id="chips" class="chips" role="group"></div>
       <p id="queryHelp" class="hint" data-i18n="queryHelp">일반 검색 600자 · 문장·수식 검색 12,000자. 문장 검색은 사진 인식을 호출하지 않습니다.</p>
       <div class="filters">
         <label><span data-i18n="collection">문제 모음</span><select id="collection"><option value="" data-i18n="allCollections">물리·천문 전체</option><option value="physics" data-i18n="physics">물리학</option><option value="astronomy" data-i18n="astronomy">천문학</option></select></label>

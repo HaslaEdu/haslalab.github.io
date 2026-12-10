@@ -6240,6 +6240,7 @@ function syncLearnSearch(){
 addEventListener('message',event=>{
   const frame=document.getElementById('learnSearchFrame');
   if(!fromSameOriginFrame(event,frame))return;
+  if(event.data?.type==='hl-problem-search-scroll'&&Number.isFinite(event.data.y)){const top=frame.getBoundingClientRect().top+scrollY+event.data.y-70;if(top<scrollY||top>scrollY+innerHeight*0.5)window.scrollTo({top,behavior:'smooth'});return;}
   if(event.data?.type==='hl-problem-search-height'&&Number.isFinite(event.data.height))frame.style.height=Math.max(600,Math.min(30000,Math.ceil(event.data.height)))+'px';
 });
 if(typeof MutationObserver==='function')new MutationObserver(syncLearnSearch).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
