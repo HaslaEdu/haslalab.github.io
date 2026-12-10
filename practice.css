@@ -64,7 +64,7 @@ details.alt{margin:8px 0;font-size:14px}details.alt summary{cursor:pointer;color
 .ansline{display:flex;gap:8px;align-items:center}.ansline input{flex:1;min-width:0;font:inherit;font-size:1.05rem;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
 .ansline input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}.ansline .unitlbl{color:var(--muted);white-space:nowrap}
 .anspreview{min-height:30px;margin:8px 2px 2px;font-size:1.1rem}.ansbox.right .ansline input{border-color:var(--ok);background:var(--ok-bg)}.ansbox.wrong .ansline input{border-color:var(--bad);background:var(--bad-bg)}
-.keypad{display:grid;gap:6px;margin-top:8px}.keyrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keyrow.vars{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}
+.keypad{display:grid;gap:6px;margin-top:8px}.numpad .keyrow{grid-template-columns:repeat(4,1fr)}.numpad button{min-height:48px}.keyrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keyrow.vars{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}
 .keypad button{padding:10px 0;font-size:1.05rem;border-radius:10px;background:var(--surface);touch-action:manipulation}.keypad button:active{background:var(--accent-soft)}
 .keypad .op{color:var(--muted)}.keyrow.vars button{color:var(--accent);font-style:italic;font-family:"Times New Roman",serif;font-size:1.15rem}
 .ansnote{margin:8px 2px 0}.linkbtn{background:none;border:0;padding:6px 2px;color:var(--accent);font-size:13px;text-decoration:underline}
