@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv} 물리, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagResume:'Continue ({n} done)',diagExpQ:'How much {lv} physics have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -871,8 +871,8 @@
     /* the first daily problems wait for the placement test at this level: each field gets its rating first */
     if(!placedAt(studyLevel())){
       $('app').innerHTML=`<section class="session diagcard"><p class="eyebrow">${tr('diagFirst')}</p><h2>${tr('diagTitle')}</h2><p class="src">${tr('diagBody')}</p>
-        <div class="actions"><button type="button" class="primary" id="diagGo">${tr('diagStart')}</button></div></section>`;
-      $('diagGo').onclick=diagStart;reportHeight();return;}
+        <div class="actions"><button type="button" class="primary" id="diagGo">${diagSaved(studyLevel())?tr('diagResume').replace('{n}',diagSaved(studyLevel()).n):tr('diagStart')}</button></div></section>`;
+      $('diagGo').onclick=()=>diagStart();reportHeight();return;}
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(todayHome);return;}
     const {chosen,status,notes,pool}=chooseToday(items);
@@ -914,7 +914,7 @@
     $('startToday').onclick=()=>startTodaySession(chosen,pool);
     $('dSetBtn').onclick=()=>{state.dSetOpen=!state.dSetOpen;paintDailySettings();};if(state.dSetOpen)paintDailySettings();
     $('sugBank').onclick=()=>{state.bankField=field[0];bankStart(field[0],fieldStars);};
-    if($('diagGo'))$('diagGo').onclick=e=>{e.preventDefault();diagStart();};
+    if($('diagGo'))$('diagGo').onclick=e=>{e.preventDefault();delete saved.diagProg;diagStart();};
     $('editProfile').onclick=e=>{e.preventDefault();startHome(true);};
     if($('sugContest'))$('sugContest').onclick=()=>{paintTabs();contestShow(contest.key);};
     reportHeight();
@@ -1409,13 +1409,31 @@
   const DIAG_FIELDS=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>k!=='experiment'),DIAG_N=5,DIAG_K=[160,120,90,70,60];
   const diagField=it=>rAreaOf(it.u);
   const diagUnits=f=>P.AREAS.flatMap(a=>a.subtopics.map(sub=>a.key+'/'+sub.key)).filter(u=>rAreaOf(u)===f);
-  async function diagStart(){
+  /* where to begin: like a language app, the learner says how much physics they have done at this level, and every
+     field starts from that rating (the problems then move it). An unfinished test resumes where it stopped. */
+  const DIAG_EXP=[['diagExp0',-200],['diagExp1',-75],['diagExp2',75],['diagExp3',225]];
+  const diagSaved=lv=>{const g=saved.diagProg;return g&&g.lv===lv&&Date.now()/1000-(g.at|0)<14*86400&&Array.isArray(g.seen)?g:null;};
+  function diagIntro(){
+    const lv=studyLevel(),g=diagSaved(lv);
+    if(g){diagStart({resume:g});return;}
+    state.mode='today';state.session=null;paintTabs();
+    $('app').innerHTML=`<section class="session diagcard"><p class="eyebrow">${tr('diagTitle')}</p><h2>${tr('diagExpQ').replace('{lv}',esc(levelName(lv)))}</h2><p class="src">${tr('diagExpNote')}</p>
+      <div class="obopts">${DIAG_EXP.map(([k],n)=>`<button type="button" class="unit" data-exp="${n}"><span class="name"><b>${tr(k)}</b><small>${tr(k+'s')}</small></span></button>`).join('')}</div></section>`;
+    $('app').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{saved.diagExp=+b.dataset.exp;save();diagStart({exp:+b.dataset.exp});});
+    reportHeight();
+  }
+  const diagKeep=s=>{const d=s.diag;saved.diagProg={lv:d.lv,base:d.base,areas:d.areas,i:d.i,k:d.k,r:d.r,res:d.res,seen:[...s.seen].slice(-200),n:s.n,right:s.right,at:Math.floor(Date.now()/1000)};save();};
+  async function diagStart(opt={}){
+    if(!opt.resume&&opt.exp===undefined){diagIntro();return;}
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
-    let items;try{items=await startPool();}catch(e){failed(diagStart);return;}
+    let items;try{items=await startPool();}catch(e){failed(()=>diagStart(opt));return;}
     /* only problems checked on the spot (a choice or a typed answer): a written olympiad problem has no instant verdict */
     const byArea={};for(const it of items)if(!it.kind||it.kind==='exam'||it.kind==='track')(byArea[diagField(it)]||=[]).push(it);
-    const areas=DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3),lv=studyLevel(),base=H.dailyStart(lv);
-    state.session={mode:'diag',label:tr('diagTitle'),fixed:true,diag:{areas,byArea,i:0,k:0,base,lv,r:base,res:{}},items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0};
+    const lv=studyLevel(),[lo,hi]=H.dailyBounds(lv),g=opt.resume;
+    const base=g?g.base:Math.round(Math.max(lo+50,Math.min(hi-50,H.dailyStart(lv)+(DIAG_EXP[opt.exp]||[0,0])[1])));
+    const areas=g?g.areas.filter(a=>(byArea[a]||[]).length):DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3);
+    state.session={mode:'diag',label:tr('diagTitle'),fixed:true,diag:{areas,byArea,i:g?Math.min(g.i,areas.length):0,k:g?g.k:0,base,lv,r:g?g.r:base,res:g?{...g.res}:{}},items,steps:[],level:0,n:g?g.n:0,right:g?g.right:0,run:0,seen:new Set(g?g.seen:[]),current:null,answered:false,xp:0};
+    if(!g)diagKeep(state.session);
     next();
   }
   function pickDiag(s){
@@ -1428,9 +1446,10 @@
     d.r=Math.max(1100,Math.min(2000,d.r+DIAG_K[d.k]*((ok?1:0)-e)));d.k++;
     const left=d.byArea[d.areas[d.i]].some(i=>!s.seen.has(i.id));
     if(d.k>=DIAG_N||!left){d.res[d.areas[d.i]]=Math.round(d.r);d.i++;d.k=0;d.r=d.base;}
+    diagKeep(s);
   }
   function diagSummary(s){
-    const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);
+    const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);delete saved.diagProg;
     const stepOf=r=>Math.max(1,Math.min(10,Math.round((r-1000)/100)));
     for(const [f,r] of Object.entries(d.res))for(const unit of diagUnits(f))record('diag-'+f,'diag',unit,stepOf(r),'place');
     const [lo,hi]=H.dailyBounds(d.lv),at=Math.floor(Date.now()/1000);
@@ -1832,7 +1851,7 @@
       $('app').innerHTML=`<div class="session summary onboard"><p class="eyebrow">${tr('obDone')}</p><p class="big">${tr('step')} ${step}</p>
         <p>${tr(LEVELS[levelOf(step)])} · ${esc(exams.join(' · '))}</p><p class="src">${tr('obNext')}</p>
         <p class="src">${tr('diagBody')}</p><div class="actions"><button type="button" class="primary" id="obDiag">${tr('diagStart')}</button></div></div>`;
-      $('obDiag').onclick=diagStart;reportHeight();
+      $('obDiag').onclick=()=>diagStart();reportHeight();
     };
     loadTracks().catch(()=>{}).finally(q);
   }
