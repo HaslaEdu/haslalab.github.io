@@ -351,9 +351,9 @@ PROGRAM.lab = {
       if (b.clicked('c:scaleA') && (S.pourSrc || (S.pumpStep > 0 && S.pumpStep < 3))) return 'tankA';
       return null;
     }
-    /* the siphon pump: a 40 cm rigid intake tube stood in the source with a short elbow at its top, then the 1 m soft hose
-       to the other vessel, with the red squeeze bulb in the hose about 12 cm past the elbow */
-    var RIGID = 40, HOSE = 100, BULB = 10, BULB_AT = 12;
+    /* the siphon pump as in the kit photo: a straight 40 cm rigid tube, a white T fitting at its top with the red accordion
+       bellows standing on it, and the 1 m clear corrugated hose leaving the side of the T */
+    var RIGID = 40, HOSE = 100, BELLOWS = 7;
     function bez(P0, P1, P2, P3, n) { var o = []; for (var i = 0; i <= n; i++) { var u = i / n, a = (1 - u) * (1 - u) * (1 - u), b2 = 3 * u * (1 - u) * (1 - u), c = 3 * u * u * (1 - u), d = u * u * u;
       o.push([0, 1, 2].map(function (k) { return a * P0[k] + b2 * P1[k] + c * P2[k] + d * P3[k]; })); } return o; }
     function arcLen(pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); return L; }
@@ -363,27 +363,28 @@ PROGRAM.lab = {
       else if (src === 'tankA' || src === 'tankB') { T = g.tanks[src]; bot = [T.c[0] + clamp(md[0] - T.c[0], -3.5, 3.5), T.floor + 0.3, T.c[2] + clamp(md[2] - T.c[2], -3.5, 3.5)]; }
       else { var p = W.pos[src]; bot = [p[0], src === 'beaker' ? 0.6 : 1, p[1]]; }
       var hx = md[0] - bot[0], hz = md[2] - bot[2], hl = Math.hypot(hx, hz) || 1, hd = [hx / hl, 0, hz / hl];
-      var dir = [0, 1, 0], top = [bot[0], bot[1] + RIGID, bot[2]];
-      var elb = bez(top, [top[0], top[1] + 2.2, top[2]], [top[0] + hd[0] * 1.2, top[1] + 3, top[2] + hd[2] * 1.2], [top[0] + hd[0] * 3, top[1] + 2.6, top[2] + hd[2] * 3], 6);
-      var E = elb[elb.length - 1], H;
-      if (!dst) H = [E[0] - 10, 0.5, E[2] + 12];
+      var top = [bot[0], bot[1] + RIGID, bot[2]], tc = [top[0], top[1] + 1.3, top[2]], E = [tc[0] + hd[0] * 2.4, tc[1], tc[2] + hd[2] * 2.4], H;
+      if (!dst) H = [E[0] - 10, 0.6, E[2] + 12];
       else if (dst === 'bin') H = [clamp(md[0] - hd[0] * 4, BI.x0 + 3, BI.x1 - 3), BIN.h - 3, clamp(md[2] - hd[2] * 4, BI.z0 + 3, BI.z1 - 3)];
       else H = [md[0], md[1] - 4, md[2]];
       var L = Math.hypot(H[0] - E[0], H[1] - E[1], H[2] - E[2]), drop = Math.max(0, E[1] - H[1]);
-      var hose = bez(E, [E[0] + hd[0] * (6 + L * 0.3), E[1] - 1 - L * 0.12, E[2] + hd[2] * (6 + L * 0.3)], [H[0], H[1] + 8 + Math.min(drop, L) * 0.35, H[2]], H, 48);
-      hose.forEach(function (q) { q[1] = Math.max(0.5, q[1]); });
-      return { bot: bot, dir: dir, top: top, elb: elb, hose: hose, hin: H, len: arcLen(hose) + 3 };
+      var hose = bez(E, [E[0] + hd[0] * (5 + L * 0.3), E[1] - 2 - L * 0.12, E[2] + hd[2] * (5 + L * 0.3)], [H[0], H[1] + 8 + Math.min(drop, L) * 0.35, H[2]], H, 60);
+      hose.forEach(function (q) { q[1] = Math.max(0.7, q[1]); });
+      return { bot: bot, top: top, tc: tc, hd: hd, E: E, hose: hose, hin: H, len: arcLen(hose) };
     }
-    /* a smooth squeeze bulb laid along a path: slices from arc length s0 to s0 + BULB */
-    function hoseWithBulb(pts, s0, sq, HC, idB, idH) {
-      var cum = [0]; for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]));
-      var at = function (s) { for (var j = 1; j < pts.length; j++) if (cum[j] >= s) { var f = (s - cum[j - 1]) / Math.max(1e-6, cum[j] - cum[j - 1]); return [0, 1, 2].map(function (k) { return pts[j - 1][k] + (pts[j][k] - pts[j - 1][k]) * f; }); } return pts[pts.length - 1].slice(); };
-      var s1 = s0 + BULB, a1 = [], a2 = [];
-      pts.forEach(function (q, j) { if (cum[j] <= s0) a1.push(q); if (cum[j] >= s1) a2.push(q); });
-      a1.push(at(s0)); a2.unshift(at(s1));
-      if (a1.length > 1) B3.poly3(a1, HC, 5, { id: idH }); if (a2.length > 1) B3.poly3(a2, HC, 5, { id: idH });
-      var N = 26; for (var q = 0; q < N; q++) { var u0 = q / N, u1 = (q + 1) / N, um = (u0 + u1) / 2, r = 0.55 + (2.2 * sq - 0.55) * Math.sqrt(Math.max(0, 1 - Math.pow(2 * um - 1, 2)));
-        B3.cylAB(at(s0 + BULB * u0), at(s0 + BULB * u1), r, '#c8442e', { id: idB, seg: 20, caps: false }); }
+    /* clear corrugated hose: short slices of alternating radius */
+    function corrHose(pts, id) { for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], c = pts[i], n = Math.max(1, Math.round(Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]) / 0.7));
+      for (var j = 0; j < n; j++) { var u0 = j / n, u1 = (j + 1) / n, P = function (u) { return [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, a[2] + (c[2] - a[2]) * u]; };
+        B3.cylAB(P(u0), P(u1), (i + j) % 2 ? 0.7 : 0.62, 'rgba(228,238,243,.7)', { id: id, seg: 10 }); } } }
+    /* the white T fitting and the red bellows; ax = bellows axis, sd = side spout direction, sq = squeeze (1 = open) */
+    function pumpHead(tc, ax, sd, sq, id) {
+      var P = function (o, d, s) { return [o[0] + d[0] * s, o[1] + d[1] * s, o[2] + d[2] * s]; }, WH = '#eef1f2';
+      B3.cylAB(P(tc, ax, -1.4), P(tc, ax, 1.2), 0.95, WH, { id: id, seg: 16 });
+      B3.cylAB(tc, P(tc, sd, 2.4), 0.75, WH, { id: id, seg: 14 });
+      var base = P(tc, ax, 1.2), len = BELLOWS * sq, N = 12;
+      for (var q = 0; q < N; q++) { var u0 = q / N, u1 = (q + 1) / N, env = q < 1 ? 0.75 : q > N - 3 ? (q === N - 1 ? 0.55 : 0.85) : 1;
+        B3.cylAB(P(base, ax, len * u0), P(base, ax, len * u1), (q % 2 ? 2.15 : 1.75) * env, q % 2 ? '#d8402a' : '#b3321f', { id: id, seg: 20, cap: q % 2 ? '#d8402a' : '#b3321f' }); }
     }
     var names = { tankA: ['탱크 A', 'tank A'], tankB: ['탱크 B', 'tank B'], bin: ['수집 용기', 'the container'], beaker: ['비커', 'the beaker'], bottle1: ['물병 ①', 'bottle 1'], bottle2: ['물병 ②', 'bottle 2'] };
     function nmKo(c) { return names[c][0]; } function nmEn(c) { return names[c][1]; }
@@ -569,22 +570,23 @@ PROGRAM.lab = {
         B3.stopwatch(b, 'sw', HOME.sw, sw);
         /* the siphon pump: red bellows on the desk, a straight tube into one vessel, the soft hose to the other */
         var pp = HOME.pump, ph = W.pump.on ? Math.max(0, Math.sin(Math.PI * (W.t % PUMP_STROKE) / PUMP_STROKE)) : 0, sq = 1 - 0.3 * ph, HC = 'rgba(205,225,235,.9)';
-        var TUBE = 'rgba(225,238,244,.8)';
+        var TUBE = 'rgba(236,240,242,.92)';
         if (W.pump.src) {
           var PG = pumpGeo(g, W.pump.src, W.pump.dst);
-          B3.cylAB(PG.bot, PG.top, 0.5, TUBE, { id: 'c:tube', seg: 12 });
-          for (k = 1; k < PG.elb.length; k++) B3.cylAB(PG.elb[k - 1], PG.elb[k], 0.5, TUBE, { id: 'c:tube', seg: 12, caps: false });
-          hoseWithBulb(PG.hose, BULB_AT, sq, HC, 'c:pump', 'c:pump');
+          B3.cylAB(PG.bot, PG.top, 0.55, TUBE, { id: 'c:tube', seg: 12 });
+          pumpHead(PG.tc, [0, 1, 0], PG.hd, sq, 'c:pump');
+          corrHose(PG.hose, 'c:pump');
           if (W.pump.dst && W.pump.on && ph > 0.2 && vol(W.pump.src) > 0) { var hend = PG.hin; B3.line3(hend, [hend[0], surfY(W.pump.dst, g), hend[2]], JET, lw(0.5)); }
-          if (S.pumpStep === 2) ring([PG.top[0], PG.top[1], PG.top[2]], 3.2, '#4ec9b0', 2.2, 28);
+          if (S.pumpStep === 2) ring([PG.tc[0], PG.tc[1], PG.tc[2]], 3.4, '#4ec9b0', 2.2, 28);
         } else {
-          /* put away: the tube lying on the desk, the hose with its bulb running on in a loose loop */
-          var t0 = [pp[0], 0.5, -26], t1 = [pp[0], 0.5, 14];
-          B3.cylAB(t0, t1, 0.5, TUBE, { id: 'c:pump', seg: 12 });
-          var ip = [t1, [pp[0], 0.5, 16], [pp[0], 2.2, 17], [pp[0], 2.2, 27], [pp[0], 0.5, 28.5]];
-          for (k = 0; k <= 60; k++) { var an = Math.PI - k / 60 * Math.PI * 2 * 1.5; ip.push([pp[0] + 3.5 + 3.5 * Math.cos(an), 0.5 + k * 0.012, 28.5 + 3.5 * Math.sin(an)]); }
-          hoseWithBulb(ip, 4, 1, HC, 'c:pump', 'c:pump');
-          if (S.pumpStep === 1) ring([pp[0], 0.05, 17], 4.5, '#4ec9b0', 2.2, 28);
+          /* put away as in the kit photo: tube lying on the desk, bellows at its end, the corrugated hose curving back beside it */
+          var t0 = [pp[0], 0.6, -24], t1 = [pp[0], 0.6, 13], tcI = [pp[0], 2.2, 14.4];
+          B3.cylAB(t0, t1, 0.55, TUBE, { id: 'c:pump', seg: 12 });
+          B3.cylAB(t1, [pp[0], 2.2, 13.6], 0.55, TUBE, { id: 'c:pump', seg: 12 });
+          pumpHead(tcI, [0, 0, 1], [1, 0, 0], 1, 'c:pump');
+          var hp = bez([pp[0] + 2.4, 2.2, 14.4], [pp[0] + 6, 0.8, 15], [pp[0] + 4.5, 0.8, 0], [pp[0] + 4, 0.8, -24], 40);
+          corrHose(hp, 'c:pump');
+          if (S.pumpStep === 1) ring([pp[0], 0.05, 14], 4.5, '#4ec9b0', 2.2, 28);
         }
         /* places for a part that is held or chosen */
         var gn = S.carry ? S.carry.name : S.sel;
