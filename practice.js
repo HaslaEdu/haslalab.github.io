@@ -1524,9 +1524,14 @@
     const d=s.diag;if(d.i>=d.areas.length)return null;
     const pool=d.byArea[d.areas[d.i]].filter(i=>!s.seen.has(i.id));
     if(!pool.length){d.res[d.areas[d.i]]??=Math.round(d.r);d.i++;d.k=0;d.r=d.base;diagKeep(s);return pickDiag(s);}
-    /* near the current rating; a quick (auto-checked) problem is preferred over a long written one of about the same rating */
-    const cost=i=>Math.abs(i.r-d.r)-((!i.kind||i.kind==='exam'||i.kind==='track')?80:0)+(Math.random()-.5)*40;
-    return pool.map(i=>[cost(i),i]).sort((a,b)=>a[0]-b[0])[0][1];
+    /* a random problem near the current rating, inside the range of the level the learner chose (not the same fixed order
+       for everyone): the window widens until it holds a few problems; quick (auto-checked) ones go first when there are some */
+    const [lo,hi]=H.dailyBounds(d.lv),inLv=pool.filter(i=>i.r>=lo-100&&i.r<=hi+100),from=inLv.length?inLv:pool;
+    const quick=i=>!i.kind||i.kind==='exam'||i.kind==='track';
+    let near=null;for(const w of [100,175,275,400]){const n=from.filter(i=>Math.abs(i.r-d.r)<=w);if(n.length>=4){near=n;break;}}
+    near||=[...from].sort((a,b)=>Math.abs(a.r-d.r)-Math.abs(b.r-d.r)).slice(0,4);
+    const q=near.filter(quick);if(q.length>=2)near=q;
+    return near[Math.floor(Math.random()*near.length)];
   }
   function diagStep(s,ok,item){
     const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400)),sc=typeof ok==='number'?ok:ok?1:0;
