@@ -17,9 +17,10 @@ const PUBLIC_FEYNMAN = {
 };
 const COPY = {
   ko: {
-    heading: '내 비공개 교재', home: '← 교재 아카이브', loading: '자료를 불러오는 중…',
-    login: '로그인', loginNeeded: '교재를 보려면 승인된 계정으로 로그인하세요.',
-    denied: '이 계정에는 비공개 교재 열람 권한이 없습니다.',
+    heading: '회원 전용 교재', membersOnly: '회원 전용', home: '← 교재 아카이브', loading: '자료를 불러오는 중…',
+    login: '로그인', loginNeeded: '회원 전용 교재입니다. 로그인하면 문제, 번역과 풀이를 볼 수 있습니다.',
+    denied: '아이디 설정과 약관 동의를 마치면 회원 전용 교재를 볼 수 있습니다.',
+    pdfOwnerOnly: '원본 PDF 전체는 운영자만 열 수 있습니다.',
     failed: '교재를 열지 못했습니다.', retry: '다시 시도', book: '교재', allBooks: '교재를 선택하세요',
     count: '문제', koreanCount: '한국어', find: '문제 번호 또는 장 이름', search: '찾기',
     empty: '검색 결과가 없습니다.', contents: '목차', pageContents: '현재 페이지 목차', allProblems: '전체 문항', unchaptered: '장 미분류', previous: '이전', next: '다음', back: '← 문제 목록',
@@ -38,12 +39,13 @@ const COPY = {
     workbook: '파인만 별책 연습문제집', workbookContents: '목차', workbookAnswers: '정답·해설',
     workbookSearch: '문항 번호 또는 장 제목', workbookOriginal: '영어 원본 스캔',
     workbookKorean: '한국어 문항', workbookDraft: '스캔 OCR을 바탕으로 한 번역 초안입니다. 수식·그림은 영어 원본에서 확인하세요.',
-    onlineEdition: 'Caltech 공식 온라인판 열기', lectureLogin: 'Drive 원본 PDF는 승인된 계정으로 열 수 있습니다.',
+    onlineEdition: 'Caltech 공식 온라인판 열기', lectureLogin: '로그인한 회원은 장 목차와 별책 연습문제를 볼 수 있습니다.',
   },
   en: {
-    heading: 'My private textbooks', home: '← Book archive', loading: 'Loading…',
-    login: 'Sign in', loginNeeded: 'Sign in with an approved account to view the textbooks.',
-    denied: 'Your account does not have access to the private textbooks.',
+    heading: 'Members-only textbooks', membersOnly: 'Members only', home: '← Book archive', loading: 'Loading…',
+    login: 'Sign in', loginNeeded: 'These textbooks are for members. Sign in to read the problems, translations and solutions.',
+    denied: 'Finish choosing a username and accepting the terms to read the members-only textbooks.',
+    pdfOwnerOnly: 'Only the site owner can open the complete original PDFs.',
     failed: 'Could not open the textbooks.', retry: 'Retry', book: 'Book', allBooks: 'Choose a book',
     count: 'problems', koreanCount: 'Korean', find: 'Problem number or chapter', search: 'Find',
     empty: 'No matching problems.', contents: 'Contents', pageContents: 'Contents on this page', allProblems: 'All problems', unchaptered: 'Unassigned', previous: 'Previous', next: 'Next', back: '← Problem list',
@@ -63,7 +65,7 @@ const COPY = {
     workbook: 'Exercises for the Feynman Lectures on Physics', workbookContents: 'Contents', workbookAnswers: 'Answers and solutions',
     workbookSearch: 'Problem number or chapter title', workbookOriginal: 'Original English scan',
     workbookKorean: 'Korean exercises', workbookDraft: 'Draft translated from scan OCR. Check the English scan for equations and figures.',
-    onlineEdition: 'Open the official Caltech edition', lectureLogin: 'Sign in with an approved account to open the Drive PDFs.',
+    onlineEdition: 'Open the official Caltech edition', lectureLogin: 'Signed-in members can browse the chapter lists and the exercise workbook.',
   },
 };
 
@@ -87,9 +89,11 @@ export function mountPrivateTextbooks(container, options) {
   root.dataset.theme = options.theme;
   const header = atom('header');
   const title = atom('h2', words.heading);
+  const badge = atom('span', words.membersOnly);
+  badge.className = 'al-members-only';
   const home = atom('a', words.home);
   home.href = '#/archive/books/phys';
-  header.append(title, home);
+  header.append(title, badge, home);
   const content = atom('div');
   const notice = atom('p');
   notice.setAttribute('role', 'status');
@@ -107,6 +111,8 @@ export function mountPrivateTextbooks(container, options) {
   });
   let state = initialState();
   let books = [];
+  // The Worker reports 'owner' only to the accounts that may open whole PDFs.
+  let access = 'member';
   let disposed = false;
   let epoch = 0;
   let imageUrl;
@@ -306,7 +312,9 @@ export function mountPrivateTextbooks(container, options) {
     frame.className = 'al-private-pdf';
     preview.append(previewStatus, open, frame);
     open.hidden = frame.hidden = true;
+    const canOpenPdf = access === 'owner';
     async function showPdf(page) {
+      if (!canOpenPdf) return;
       previewStatus.textContent = words.loading;
       try {
         if (!imageUrl) {
@@ -330,7 +338,9 @@ export function mountPrivateTextbooks(container, options) {
     search.type = 'search';
     search.maxLength = 160;
     find.append(search);
-    controls.append(find, button(words.openPdf, () => showPdf(1)));
+    controls.append(find);
+    if (canOpenPdf) controls.append(button(words.openPdf, () => showPdf(1)));
+    else previewStatus.textContent = words.pdfOwnerOnly;
     const chapters = atom('ul');
     chapters.className = 'al-private-book-list';
     const empty = atom('p', words.noChapters);
@@ -341,7 +351,8 @@ export function mountPrivateTextbooks(container, options) {
       chapters.replaceChildren(...matches.map(chapter => {
         const item = atom('li');
         const title = (chapter.supplement ? words.supplement + ' · ' : '') + chapter.number + '. ' + chapter.title;
-        item.append(button(title, () => showPdf(chapter.page)), atom('small', words.page + ' ' + chapter.page));
+        item.append(canOpenPdf ? button(title, () => showPdf(chapter.page)) : atom('span', title),
+                    atom('small', words.page + ' ' + chapter.page));
         return item;
       }));
       empty.hidden = matches.length > 0;
@@ -470,6 +481,10 @@ export function mountPrivateTextbooks(container, options) {
     async function showPage(page) {
       const part = workbook.parts.findIndex(row => row.start <= page && page <= row.end);
       if (part < 0 || !current(run)) return;
+      if (access !== 'owner') {
+        previewStatus.textContent = words.pdfOwnerOnly;
+        return;
+      }
       previewStatus.textContent = words.loading;
       try {
         if (part !== loadedPart || !imageUrl) {
@@ -743,7 +758,11 @@ export function mountPrivateTextbooks(container, options) {
       return;
     }
     try {
-      if (!books.length) books = (await get(API + '/books', run)).books;
+      if (!books.length) {
+        const catalogue = await get(API + '/books', run);
+        access = catalogue.access === 'owner' ? 'owner' : 'member';
+        books = catalogue.books;
+      }
       const book = books.find(book => book.id === state.book);
       if (!book) {
         if (state.book === 'feynman') {
@@ -776,6 +795,7 @@ export function mountPrivateTextbooks(container, options) {
     if (next === observedToken || disposed) return;
     observedToken = next;
     books = [];
+    access = 'member';
     state = initialState();
     refresh();
   }

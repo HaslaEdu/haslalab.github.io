@@ -18,7 +18,7 @@ const problem = {ordinal: 1, number: '1.1', label: 'Sample', chapter: 'Chapter 1
 const flush = () => new Promise(done => setImmediate(done));
 
 async function setup(t, {initialToken = 'private-test-token', status = 200, withKorean = true, feynman = false,
-                         exercises = false, multiChapter = false} = {}) {
+                         exercises = false, multiChapter = false, access = 'owner'} = {}) {
   const dom = new JSDOM('<main></main>', {
     url: 'https://haslalab.org/' + PATH, runScripts: 'outside-only',
   });
@@ -32,7 +32,7 @@ async function setup(t, {initialToken = 'private-test-token', status = 200, with
     const url = new URL(address);
     calls.push({url, options});
     if (status !== 200) return {status, ok: false};
-    if (url.pathname === API) return {ok: true, json: async () => ({books: [BOOK, FEYNMAN]})};
+    if (url.pathname === API) return {ok: true, json: async () => ({access, books: [BOOK, FEYNMAN]})};
     if (url.pathname === API + '/feynman/workbook') return {ok: true, json: async () => ({
       count: 3, korean_count: 1, chapters: [{number: 1, title: 'Atoms', volume: 1, problems: [6, 8]},
         {number: 2, title: 'Heat', volume: 2, problems: [15]}],
@@ -132,7 +132,8 @@ test('unsigned or denied sessions have no private text and only available langua
   assert.equal(guest.calls.length, 0);
   assert.match(guest.root.textContent, /로그인/);
   const denied = await setup(t, {status: 403});
-  assert.match(denied.root.textContent, /열람 권한이 없습니다/);
+  assert.match(denied.root.textContent, /약관 동의를 마치면/);
+  assert.match(guest.root.textContent, /회원 전용 교재입니다/);
   assert.doesNotMatch(denied.root.textContent, /Private synthetic book/);
   const pending = await setup(t, {withKorean: false});
   await pending.click(BOOK.title);
@@ -221,4 +222,33 @@ test('private question lists can select a chapter from the same table-of-content
   const results = demo.root.querySelector('.al-private-chapters .al-source-main');
   assert.match(results.textContent, /2\.1 · Sample/);
   assert.doesNotMatch(results.textContent, /1\.1 · Sample/);
+});
+
+test('members read the books under a members-only label without whole-PDF controls', async t => {
+  const demo = await setup(t, {feynman: true, access: 'member'});
+  assert.equal(demo.root.querySelector('.al-members-only').textContent, '회원 전용');
+  await demo.click('Volume 2');
+  assert.match(demo.root.textContent, /1\. Chapter in volume 2/);
+  assert.match(demo.root.textContent, /원본 PDF 전체는 운영자만 열 수 있습니다/);
+  assert.ok(![...demo.root.querySelectorAll('button')].some(b => b.textContent === '원본 PDF 열기' ||
+    b.textContent === '1. Chapter in volume 2'));
+  assert.ok(demo.calls.every(call => !call.url.pathname.endsWith('/pdf')));
+  const reader = await setup(t, {access: 'member'});
+  assert.equal(reader.root.querySelector('h2').textContent, '회원 전용 교재');
+  await reader.click(BOOK.title);
+  await reader.click('1.1 · Sample');
+  assert.equal(reader.root.querySelector('.al-private-prose').textContent, '질량이 $m$인 물체');
+});
+
+test('members get the workbook statements but not its scanned PDF parts', async t => {
+  const demo = await setup(t, {feynman: true, exercises: true, access: 'member'});
+  const workbook = demo.root.querySelector('.al-feynman-workbook');
+  const search = workbook.querySelector('input[type=search]');
+  search.value = '2.1';
+  search.dispatchEvent(new search.ownerDocument.defaultView.Event('input'));
+  await demo.click('2.1');
+  assert.match(workbook.textContent, /원본 PDF 전체는 운영자만 열 수 있습니다/);
+  assert.ok(demo.calls.every(call => !call.url.pathname.includes('/parts/')));
+  await demo.click('한국어');
+  assert.match(workbook.textContent, /온도 \$T\$를 구하라/);
 });

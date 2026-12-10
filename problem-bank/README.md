@@ -39,13 +39,34 @@ Export the current canonical routed statement bodies privately, verifying actual
 
 R2 object keys use `sources/<sha256>.pdf` or `figures/<sha256>.png|svg`. Admit a figure only after source/question/parent-asset identity, exact crop bounds, givens-only visual approval and full remote SHA readback. Raster crops retain original labels; they are not falsely described as vector redraws. SVG extraction must reject scripts, events, external references and off-crop hidden text. Keep the bucket's public development URL disabled. This bucket is separate from temporary student answer scans.
 
-## Owner-only textbook intake viewer
+## Members-only textbook viewer
 
-Archive → Books → Physics has a separate owner-only reader at
+Archive → Books → Physics has a separate members-only reader at
 `#/archive/books/phys?view=private-textbooks`. It uses the existing Community
 session and the problem bank Worker's private textbook routes. The regular
-D1 source registry, public search, study recommendations, and public figure
-endpoints do not read these materials.
+D1 source registry, public search, study recommendations, sitemaps, SEO pages
+and public figure endpoints do not read these materials.
+
+Access rule:
+
+- Logged-out requests get `401` before any private object is read.
+- Every verified member (a Community session whose account has a username and
+  has accepted the current terms) reads the book list, problem lists, English
+  and Korean statements, translations and solutions, and the per-question
+  images needed to read a problem (`question_crop`, `figure` and
+  `context_figure` media).
+  Accounts still choosing a username or accepting the terms get `403`.
+- Whole source pages (`source_page`, `english_page` media) and whole PDFs
+  (`/books/feynman/volumes/<n>/pdf`) stay owner-only: a server-confirmed
+  `admin` whose ID is in `BANK_TEXTBOOK_OWNER_IDS`. Members get `403` for
+  them, and the question payload omits those media entries.
+- The book list reports `access: "owner"` or `"member"`, so the front end only
+  offers PDF controls to the owner.
+- Every response is `Cache-Control: private, no-store` and
+  `X-Robots-Tag: noindex, nofollow, noarchive`.
+
+The Archive → Books card grid labels these books 회원 전용 / Members only, and
+shows visitors a sign-in prompt that names no book.
 
 Build the reader package locally from an existing private intake snapshot:
 
@@ -78,13 +99,15 @@ request; original PDFs and archive ZIPs are never linked.
 
 Deployment requires the main archive page and `problem-bank` Worker code.
 Configure `BANK_TEXTBOOK_RELEASE` with the verified release digest and
-`BANK_TEXTBOOK_OWNER_IDS` with the approved account IDs reported by the
-server's authenticated `/auth/me` endpoint. The API requires both the
-server-confirmed `admin` role and an explicit allowlist match. An empty
-allowlist or missing release keeps the feature unavailable. Owner IDs and
-release state belong in the Worker configuration, outside public Git. Verify
-owner access, anonymous and ordinary-member denial, a bilingual problem, and
-an original image before reporting release availability.
+`BANK_TEXTBOOK_OWNER_IDS` with the owner account IDs reported by the
+server's authenticated `/auth/me` endpoint. Whole PDFs and whole source pages
+require both the server-confirmed `admin` role and an allowlist match; an
+empty allowlist leaves them closed to everyone while members still read the
+books. A missing or malformed release keeps the whole feature unavailable.
+Owner IDs and release state belong in the Worker configuration, outside
+public Git. Verify anonymous denial, member reading of a bilingual problem and
+its question crop, member denial of a whole page and a PDF, and owner access
+to both before reporting release availability.
 
 ## Contest catalogue and reader
 
