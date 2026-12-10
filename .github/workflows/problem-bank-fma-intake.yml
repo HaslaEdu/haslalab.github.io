@@ -1,0 +1,33 @@
+name: F=ma private problem-bank intake
+
+on:
+  push:
+    branches: [codex/daily-practice-handoff]
+    paths: [".github/workflows/problem-bank-fma-intake.yml", "tools/problem-bank/fma-intake/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: problem-bank-fma-intake
+  cancel-in-progress: true
+
+jobs:
+  originals:
+    if: github.repository == 'HaslaEdu/haslalab.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/problem-bank/fma-intake
+          sparse-checkout-cone-mode: false
+      - name: Download and verify existing release PDFs
+        run: |
+          umask 077
+          python3 tools/problem-bank/fma-intake/sync-originals.py download "$RUNNER_TEMP/fma-originals"
+      - name: Store PDFs in private R2 and verify readback
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.HASLALAB_PROBLEM_BANK_IMPORT_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 tools/problem-bank/fma-intake/sync-originals.py upload "$RUNNER_TEMP/fma-originals"
