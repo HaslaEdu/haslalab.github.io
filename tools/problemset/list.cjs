@@ -6,7 +6,8 @@ const ABBR={ipho:'IPhO',apho:'APhO',eupho:'EuPhO',nbpho:'NBPhO',opho:'OPhO',phys
   wopho:'WoPhO',gpho:'GPhO',ispho:'ISPhO',rmph:'RMPh',plancks:'PLANCKS',izho:'IZhO',inpho:'INPhO',oibf:'OIbF',
   usapho:'USAPhO',fma:'F=ma',physicsbowl:'Physics Bowl',cpho:'CPhO',cphosemi:'CPhO R2',cphoprelim:'CPhO R1',jpho:'JPhO',kphe:'KPhE',twpho:'TWPhO',panpho:'PanPhO',vpho:'VPhO',vntst:'VN TST',
   spho:'SPhO',sphotst:'SPhO TST',aupho:'AuPhO',bpho:'BPhO R1',bphoii:'BPhO R2',dpho:'DPhO',polpho:'PolPhO',swpho:'SwPhO',efo:'EstPhO',
-  obf:'OBF',soif:'SOIF',onf:'ONF',osn:'OSN',azpho:'AzPhO',capphysics:'CAP Physics',rupho:'RusPhO',bpo:'BPO',fipho:'FIPhO',eotvos:'Eötvös',ortvay:'Ortvay',baupc:'BAUPC'};
+  obf:'OBF',soif:'SOIF',onf:'ONF',osn:'OSN',azpho:'AzPhO',capphysics:'CAP Physics',rupho:'RusPhO',bpo:'BPO',fipho:'FIPhO',eotvos:'Eötvös',ortvay:'Ortvay',baupc:'BAUPC',
+  ioaa:'IOAA',ioaajr:'IOAA Jr',iao:'IAO',apao:'APAO',owao:'OWAO',usaaao:'USAAAO'};
 const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics Olympiad',eupho:'European Physics Olympiad',
   nbpho:'Nordic-Baltic Physics Olympiad',opho:'Online Physics Olympiad',physcup:'Physics Cup (Jaan Kalda)',ruphox:'All-Russian Physics Olympiad, final round',
   ruphoy:'Russian olympiad (Moscow / regional round, grades 9-11)',ruphow:'Russian olympiad (Leningrad / St Petersburg)',wopho:'World Physics Olympiad',
@@ -20,16 +21,25 @@ const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics O
   soif:'Brazilian IPhO team selection (SOIF)',onf:'Argentine national physics olympiad (ONF)',osn:'Indonesian national science olympiad, physics (OSN)',
   azpho:'Azerbaijan Physics Olympiad',capphysics:'Canadian Association of Physicists high-school prize exam',rupho:'All-Russian Physics Olympiad',
   bpo:'Benelux Physics Olympiad',fipho:'Finnish Physics Olympiad',eotvos:'Eötvös physics competition (Hungary)',ortvay:'Ortvay competition (Hungary, university)',
-  baupc:'Boston Area Undergraduate Physics Competition'};
+  baupc:'Boston Area Undergraduate Physics Competition',
+  ioaa:'International Olympiad on Astronomy and Astrophysics',ioaajr:'Junior International Olympiad on Astronomy and Astrophysics',
+  iao:'International Astronomy Olympiad',apao:'Asian-Pacific Astronomy Olympiad',owao:'Open World Astronomy Olympiad',
+  usaaao:'USA Astronomy and Astrophysics Olympiad'};
 const CONTESTS=Object.keys(ABBR);
+/* astronomy olympiads: only their astrophysics problems (orbits, stars, radiation, cosmology, telescopes with physics)
+   are listed, one row per problem of a theory paper (`<paper>-Q<n>`), chosen by hand in astro-questions.json
+   ({paper id: {paper, solution, batch, questions: [{number, title, pages, solutionPage}]}}); sky charts, observation and
+   pure data reduction stay out. Their catalogue titles and whole papers are not rows. */
+const ASTRO=new Set(['ioaa','ioaajr','iao','apao','owao','usaaao']);
+const ASTRO_QUESTIONS=require('./astro-questions.json');
 /* booklets split by hand (booklet-questions.json) and papers split by the archive text (text-questions.json, text-questions.mjs) */
-const BOOKLETS={...(()=>{try{return require('./text-questions.json');}catch(e){return {};}})(),...require('./booklet-questions.json')};
+const BOOKLETS={...(()=>{try{return require('./text-questions.json');}catch(e){return {};}})(),...require('./booklet-questions.json'),...ASTRO_QUESTIONS};
 function list(THEORY,only){
   const out=[];
   for(const c of CONTESTS){
     if(only&&!only.includes(c))continue;
     for(const [y,v] of Object.entries(THEORY[c]||{})){
-      const probs=v.p||[];
+      const probs=ASTRO.has(c)?[]:v.p||[];
       if(probs.length)for(const [code,title] of probs){
         const f=v.f?.[code]||v.f?.T||{};
         out.push({id:`${c}-${y}-${code}`,c,y,code,title:String(title),f,paper:f.papers?.en||f.paper||'',whole:!v.f?.[code]&&!!v.f?.T});
@@ -44,7 +54,7 @@ function list(THEORY,only){
   const existing=new Set(out.map(p=>p.id));
   const children=[];
   for(const parent of out){
-    const booklet=BOOKLETS[parent.id];
+    const booklet=ASTRO.has(parent.c)?ASTRO_QUESTIONS[parent.id]:BOOKLETS[parent.id];
     if(!booklet)continue;
     for(const question of booklet.questions){
       const code=`${parent.code}-Q${question.number}`, id=`${parent.c}-${parent.y}-${code}`;
@@ -54,7 +64,7 @@ function list(THEORY,only){
       const solution=question.solution===false?'':booklet.solution||parent.f.sol;
       children.push({
         id,c:parent.c,y:parent.y,code,
-        title:parent.c==='kphe'?`${question.number}번`:`Question ${question.number}`,
+        title:question.title||(parent.c==='kphe'?`${question.number}번`:`Question ${question.number}`),
         f:{paper,sol:solution,ko:parent.f.ko},
         paper,whole:true,parentId:parent.id,batch:booklet.batch,question,
       });
@@ -62,4 +72,4 @@ function list(THEORY,only){
   }
   return out.concat(children);
 }
-module.exports={ABBR,NAMES,CONTESTS,list};
+module.exports={ABBR,NAMES,CONTESTS,ASTRO,list};
