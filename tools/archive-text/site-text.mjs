@@ -24,6 +24,8 @@ for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'p
   }
 fs.mkdirSync(textDir, { recursive: true });
 let papers = 0, figs = 0;
+/* practice/paper-text/index.json: {paper id: [problem numbers]}, so the page offers only the problems it can show as text */
+const index = {};
 for (const [id, r] of recs) {
   const out = { id, src: r.source_language || 'en', problems: [], figs: {} };
   for (const fg of r.figures || []) {
@@ -38,6 +40,8 @@ for (const [id, r] of recs) {
     out.problems.push({ n: String(p.n ?? ''), title: p.title || null,
       blocks: (p.blocks || []).map(b => ({ label: b.label ?? null, points: b.points ?? null, text: b.text || {} })) });
   fs.writeFileSync(path.join(textDir, id + '.json'), JSON.stringify(out));
+  index[id] = out.problems.map(p => p.n);
   papers++;
 }
+fs.writeFileSync(path.join(textDir, 'index.json'), JSON.stringify(index));
 console.log(`paper text: ${papers} papers, ${figs} figures → ${path.relative(process.cwd(), textDir)}`);
