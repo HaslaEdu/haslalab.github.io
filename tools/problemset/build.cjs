@@ -21,6 +21,8 @@ const url=f=>{f=typeof f==='string'?f:f&&(f.en||Object.values(f)[0]);if(!f)retur
 const atPage=(link,page)=>link&&page?`${link.split('#')[0]}#page=${page}`:link;
 for(const p of list(window.THEORY)){
   const r=ratings[p.id];if(!r)continue;
+  /* a problem the organisers struck from the contest (OPhO's "(removed from the test)") is not rated or listed */
+  if(/removed from the (?:test|contest|exam)/i.test(p.title||'')||(r.tags||[]).includes('removed'))continue;
   const F=p.f||{},paper=atPage(url(F.papers?.en||F.paper||p.paper),p.question?.pages?.[0]),
     sol=atPage(url(F.sol),p.question?.solutionPage),kp=url(F.ko?.paper),ks=url(F.ko?.sol);
   if(paper||kp)links[p.id]=[paper,sol,p.whole?1:0,kp,ks].map(x=>x===''?0:typeof x==='string'&&x.startsWith(PDF_BASE)?x.slice(PDF_BASE.length):x);   /* paths are under PDF_BASE unless they start with https */
