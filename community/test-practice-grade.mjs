@@ -361,18 +361,22 @@ test('a daily written answer: one rating move from its grading (S = 6/10), "I so
   /* graded again the same day: recorded, no move */
   const g2=await route('/api/learn/grade','POST',{...body({item:{unit:'mechanics/kinematics',step:1.5}}),ctx:'daily'},me);
   assert.equal(g2.rating?.rated,false);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_rating_events').get().n,1);
-  /* the appeal raises it to 9/10: the level is replayed with S = 0.9, the unit takes the difference */
+  /* the appeal raises it to 9/10 but the final answer is still wrong (the grading's flag): S is capped at 0.7 */
   const a=await route('/api/learn/grade/appeal','POST',{attempt_id:g.attempt_id},me);
   const c=await route(`/api/learn/grade/appeals/${a.id}`,'PATCH',{status:'changed',score:9},staff);
-  assert.equal(c.rating.changed,true);assert.equal(c.rating.daily.rating,1169.2,'+48 × (0.9 − 0.5)');
-  assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1169.2);
+  assert.equal(c.s,0.7);assert.equal(c.rating.changed,true);assert.equal(c.rating.daily.rating,1159.6,'+48 × (0.7 − 0.5)');
+  /* staff also correct the flag: every final answer right, 9/10 → a pass, S = 1 */
+  const c2=await route(`/api/learn/grade/appeals/${a.id}`,'PATCH',{status:'changed',score:9,final_ok:true},staff);
+  assert.equal(c2.s,1);assert.equal(c2.rating.daily.rating,1174,'+48 × (1 − 0.5)');
+  assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1174);
+  assert.equal(db.prepare('SELECT band,final_ok,s FROM practice_graded WHERE id=?').get(g.attempt_id).band,'pass');
   const ev2=db.prepare('SELECT * FROM practice_rating_events').get();
-  assert.equal(ev2.s,0.9);assert.equal(ev2.s_orig,0.6);assert.equal(ev2.replayed_at,1_800_000_000);assert.equal(ev2.r_level_after,1169.2);
+  assert.equal(ev2.s,1);assert.equal(ev2.s_orig,0.6);assert.equal(ev2.replayed_at,1_800_000_000);assert.equal(ev2.r_level_after,1174);
   const unit2=db.prepare("SELECT rating FROM practice_skills WHERE unit='mechanics/kinematics'").get().rating;
   assert.ok(Math.abs(unit2-(unit.rating+(ev2.r_unit_after-ev.r_unit_after)))<0.051);assert.ok(unit2>unit.rating);
-  /* the same score again: nothing changes */
+  /* the same score and flags again: nothing changes */
   const again=await route(`/api/learn/grade/appeals/${a.id}`,'PATCH',{status:'changed',score:9},staff);
-  assert.equal(again.rating.changed,false);assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1169.2);
+  assert.equal(again.rating.changed,false);assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1174);
 });
 
 test('a written answer outside the daily problems moves only its unit, once, bound to its grading',async()=>{
@@ -502,4 +506,63 @@ test('the annotations column is added to a database from before it, once',async(
   await ensureGradeSchema({DB:mk()});await ensureGradeSchema({DB:mk()});
   const row=db.prepare('SELECT * FROM practice_graded_detail WHERE attempt_id=1').get();
   assert.equal(row.annotations,null,'an old grading has no notes and still reads');assert.equal(JSON.parse(row.items)[0].got,1);
+});
+
+/* ── the outcome S of a written grading (gradeS): pass 1, slip-only 0.85, else the fraction capped at 0.7 ── */
+test('gradeS: a pass, a slip, a wrong method, and the flags the grader is asked for', async () => {
+  const {gradeS, bandOfS, gradeFlags, SLIP_S, CAP_S} = await import('./src/practice-grade.js');
+  assert.deepEqual(gradeS(0.9, true, false), {s: 1, verdict: 'pass'});
+  assert.deepEqual(gradeS(0.7, true, false), {s: 1, verdict: 'pass'});
+  assert.equal(gradeS(0.69, true, false).s, 0.69, 'below 70 % is never a pass, final answer or not');
+  assert.deepEqual(gradeS(0.9, false, true), {s: SLIP_S, verdict: 'slip'});
+  assert.equal(gradeS(0.6, false, true).s, 0.6, 'a slip under 70 % is the fraction');
+  assert.equal(gradeS(0.95, false, false).s, CAP_S, 'a wrong final answer that is no slip is capped');
+  assert.ok(gradeS(1, true).s > gradeS(1, false, true).s && gradeS(1, false, true).s > gradeS(1, false, false).s);
+  assert.equal(bandOfS(1), 'pass');assert.equal(bandOfS(0.85), 'partial');assert.equal(bandOfS(0.7), 'partial');assert.equal(bandOfS(0.39), 'retry');
+  /* a flag the model left out: read from the rubric's final items */
+  const res = {fraction: 0.8, items: [{kind: 'setup', got: 4, max: 4}, {kind: 'final', got: 4, max: 4}]};
+  assert.equal(gradeFlags({}, res).finalOk, true);
+  assert.equal(gradeFlags({final_ok: false, slip_only: true}, res).slipOnly, true);
+  assert.equal(gradeFlags({final_ok: true, slip_only: true}, res).slipOnly, false, 'no slip when the final answer is right');
+  for (const sch of [GRADE_RESPONSE, MARK_RESPONSE]) for (const f of ['final_ok', 'slip_only']) { assert.equal(sch.properties[f].type, 'boolean'); assert.ok(sch.required.includes(f)); }
+  for (const pol of [gradePolicy('ko'), markPolicy('en')]) assert.match(pol, /"final_ok"[\s\S]*"slip_only"/);
+});
+
+test('a slip-only grading rates S = 0.85 and shows as partial; a clean pass rates 1', async () => {
+  const slip = () => ({transcript: '$v=\\sqrt{2gh}=9.0$', legible: true, final_ok: false, slip_only: true,
+    items: [{id: 'a', got: 3, note: 'ok'}, {id: 'b', got: 3, note: 'ok'}, {id: 'c', got: 2, note: 'arithmetic slip'}], feedback: 'Check the arithmetic.'});
+  const {route, db} = setup({vision: slip});
+  const g = await route('/api/learn/grade', 'POST', body({item: {unit: 'mechanics/kinematics', step: 1.5}}), me);
+  assert.equal(g.fraction, 0.8);assert.equal(g.s, 0.85);assert.equal(g.verdict, 'slip');assert.equal(g.band, 'partial');
+  assert.equal(g.rating.s, 0.85);
+  assert.deepEqual({...db.prepare('SELECT final_ok,slip_only,s,band FROM practice_graded').get()}, {final_ok: 0, slip_only: 1, s: 0.85, band: 'partial'});
+  assert.equal(db.prepare("SELECT result FROM practice_attempts").get().result, 'right', 'a slip keeps the method: counted right');
+  const pass = setup({vision: () => ({...slip(), final_ok: true, slip_only: false})});
+  const g2 = await pass.route('/api/learn/grade', 'POST', body({item: {unit: 'mechanics/kinematics', step: 1.5}}), me);
+  assert.equal(g2.s, 1);assert.equal(g2.band, 'pass');
+});
+
+test('a list problem graded as a competition problem moves the 기출 레이팅 once, from the level start; an appeal replays it', async () => {
+  const PS = (await import('../practice/problemset.json', {with: {type: 'json'}})).default;
+  const {psStart} = await import('./src/problemset.js');
+  const id = PS.items.find(r => r[1] === 'ipho')[0];
+  const ok = () => ({transcript: 'work', legible: true, final_ok: true, slip_only: false, items: [{id: 'a', got: 3, note: ''}, {id: 'b', got: 3, note: ''}, {id: 'c', got: 4, note: ''}], feedback: 'Good.'});
+  const {route, db} = setup({vision: ok});
+  const g = await route('/api/learn/grade', 'POST', {...body({item: {id, source: 'contest', unit: 'mechanics/*', step: 8}}), level: 'L3'}, me);
+  assert.equal(g.problemset.counted, true);assert.equal(g.problemset.start, psStart('L3'));assert.equal(g.problemset.s, 1);
+  assert.ok(g.problemset.rating > psStart('L3'));
+  const ev = db.prepare('SELECT * FROM ps_events').get();
+  assert.equal(ev.source, 'graded');assert.equal(ev.graded_id, g.attempt_id);
+  /* graded again: recorded, nothing moves */
+  const g2 = await route('/api/learn/grade', 'POST', {...body({item: {id, source: 'contest', unit: 'mechanics/*', step: 8}}), level: 'L3'}, me);
+  assert.equal(g2.problemset.counted, false);assert.equal(g2.problemset.rating, g.problemset.rating);
+  /* an appeal down to 3/10: the list rating takes the difference */
+  const a = await route('/api/learn/grade/appeal', 'POST', {attempt_id: g.attempt_id}, me);
+  const c = await route(`/api/learn/grade/appeals/${a.id}`, 'PATCH', {status: 'changed', score: 3}, staff);
+  assert.equal(c.s, 0.3);assert.equal(c.problemset.changed, true);assert.ok(c.problemset.delta < 0);
+  assert.ok(db.prepare('SELECT rating FROM ps_users WHERE user_id=7').get().rating < g.problemset.rating);
+  /* the same problem as a track item (not 'contest') does not touch the list */
+  const other = setup({vision: ok});
+  const g3 = await other.route('/api/learn/grade', 'POST', body({item: {id, source: 'track', unit: 'mechanics/kinematics', step: 3}}), me);
+  assert.equal(g3.problemset, undefined);
 });
