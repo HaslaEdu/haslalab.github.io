@@ -9,6 +9,8 @@ The spec maps "<archive id>/<fig>" to a list of edits on figures/<id>/<fig>.png 
    "color": [r,g,b] (optional; default: the darkest ink in the box), "font": "sans|sans-bold|serif",
    "erase": [[x0,y0,x1,y1], ...] (optional extra areas to clear, e.g. a two-line label),
    "mode": "box|inpaint", "dark": <0-255, inpaint only: pixels darker than this are text>, "halo": <px>,
+   "lines": [[x0, y0, x1, y1, width], ...] (optional: straight lines an erase removed, redrawn in "color"),
+   "sat": <inpaint only: text pixels are less saturated than this, default 60; 256 also takes coloured text>,
    "keep": [[x0,y0,x1,y1,w], ...] (inpaint only: line segments of the drawing through the label, half-width w, left untouched)}
 Each box is filled with its background colour and the text is drawn in it, sized to the box height. With
 "mode": "inpaint" only the text pixels (dark, unsaturated) are removed and filled from their surroundings, so a
@@ -122,33 +124,25 @@ def auto_size(img, box, bg, rot, nlines):
     return max(8, int(h / 0.88))
 
 
-def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228, keep=()):
+def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228, sat_max=60, keep=()):
     m = 12
     X0 = max(0, min(int(b[0]) for b in boxes) - m); Y0 = max(0, min(int(b[1]) for b in boxes) - m)
     X1 = min(img.width, max(int(b[2]) for b in boxes) + m); Y1 = min(img.height, max(int(b[3]) for b in boxes) + m)
-    part = _inpaint(img.crop((X0, Y0, X1, Y1)), [[b[0] - X0, b[1] - Y0, b[2] - X0, b[3] - Y0] for b in boxes], dark, bg, clean,
+    part = _inpaint(img.crop((X0, Y0, X1, Y1)), [[b[0] - X0, b[1] - Y0, b[2] - X0, b[3] - Y0] for b in boxes], dark, bg, clean, sat_max,
                     [[k[0] - X0, k[1] - Y0, k[2] - X0, k[3] - Y0, k[4]] for k in keep])
     img = img.copy()
     img.paste(part, (X0, Y0))
     return img
 
 
-def shift(x, dy, dx):
-    """x moved by (dy, dx) with zeros coming in (np.roll would wrap the far edge of the crop around)."""
-    out = np.zeros_like(x)
-    H, W = x.shape[:2]
-    out[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] = x[max(-dy, 0):H - max(dy, 0), max(-dx, 0):W - max(dx, 0)]
-    return out
-
-
-def _inpaint(img, boxes, dark, bg, clean, keep=()):
+def _inpaint(img, boxes, dark, bg, clean, sat_max=60, keep=()):
     a = np.asarray(img).astype(np.float32)
     mask = np.zeros(a.shape[:2], bool)
     lum = a.mean(axis=2)
     sat = a.max(axis=2) - a.min(axis=2)
     for b in boxes:
         x0, y0, x1, y1 = [int(v) for v in b]
-        mask[y0:y1, x0:x1] = (lum[y0:y1, x0:x1] < dark) & (sat[y0:y1, x0:x1] < 60)
+        mask[y0:y1, x0:x1] = (lum[y0:y1, x0:x1] < dark) & (sat[y0:y1, x0:x1] < sat_max)
     inbox = np.zeros_like(mask)
     for b in boxes:
         x0, y0, x1, y1 = [int(v) for v in b]
@@ -170,24 +164,28 @@ def _inpaint(img, boxes, dark, bg, clean, keep=()):
         t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
         near |= np.hypot(xx - x0 - t * dx, yy - y0 - t * dy) <= w
     mask &= ~near
-    known = ~mask
+    # one unknown pixel around the crop: np.roll wraps, and a box at the image edge must not fill from the far side
+    a = np.pad(a, ((1, 1), (1, 1), (0, 0))); mask = np.pad(mask, 1); inbox = np.pad(inbox, 1); near = np.pad(near, 1)
+    border = np.zeros_like(mask)
+    border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
+    known = ~mask & ~border
     a[mask] = 0
     for _ in range(400):
-        if known.all():
+        if (known | border).all():
             break
         k = known.astype(np.float32)
         s = np.zeros_like(a); n = np.zeros_like(k)
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
-            s += shift(a * k[..., None], dy, dx)
-            n += shift(k, dy, dx)
-        new = (~known) & (n > 0)
+            s += np.roll(np.roll(a * k[..., None], dy, 0), dx, 1)
+            n += np.roll(np.roll(k, dy, 0), dx, 1)
+        new = (~known) & (n > 0) & ~border
         a[new] = s[new] / n[new][:, None]
         known = known | new
     # light-grey smudges left by the fill (not lines, which are darker or coloured) go to the background
     lum2 = a.mean(axis=2); sat2 = a.max(axis=2) - a.min(axis=2)
     smudge = inbox & (lum2 > clean) & (sat2 < 40) & ~near
     a[smudge] = bg
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    return Image.fromarray(np.clip(a[1:-1, 1:-1], 0, 255).astype(np.uint8))
 
 
 def draw_text(img, e, bg):
@@ -215,8 +213,7 @@ def draw_text(img, e, bg):
     colour = e.get('_color') or (tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg))
     align = e.get('align', 'center')
     for i, (l, w) in enumerate(zip(lines, widths)):
-        free = tw - 4 - 2 * halo - w  # the text starts at lx + 2 + halo: keep it (and its halo) inside the layer
-        lx = {'left': 0, 'center': free / 2, 'right': free}[align]
+        lx = {'left': 0, 'center': (tw - w) / 2, 'right': tw - w - 4 - 2 * halo}[align]
         halo = e.get('halo', 3 if e.get('mode') == 'inpaint' else 0)
         if e.get('_lang') in LANG_FONTS:  # Noto's tall line box: centre the ink itself
             bb = font.getbbox(l or ' ')
@@ -252,8 +249,11 @@ def relabel(path, edits, out):
     for e, bg in plan:
         if e.get('mode') == 'inpaint':
             e['_color'] = tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg)
-            img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228), e.get('keep', ()))
+            img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228), e.get('sat', 60), e.get('keep', ()))
     d = ImageDraw.Draw(img)
+    for e, bg in plan:  # lines the erase had to take with it (e.g. under a watermark), drawn back before the text
+        for x0, y0, x1, y1, w in e.get('lines', []):
+            d.line([x0, y0, x1, y1], fill=tuple(e.get('color') or (0, 0, 0)), width=int(w))
     for e, bg in plan:
         if e.get('mode') != 'inpaint':
             for b in [e['box']] + e.get('erase', []):
