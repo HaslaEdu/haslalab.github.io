@@ -4,7 +4,7 @@
 'use strict';
 const ABBR={ipho:'IPhO',apho:'APhO',eupho:'EuPhO',nbpho:'NBPhO',opho:'OPhO',physcup:'Physics Cup',ruphox:'RusPhO Final',ruphoy:'Moscow PhO',ruphow:'St Petersburg PhO',
   wopho:'WoPhO',gpho:'GPhO',ispho:'ISPhO',rmph:'RMPh',plancks:'PLANCKS',izho:'IZhO',inpho:'INPhO',oibf:'OIbF',
-  usapho:'USAPhO',fma:'F=ma',physicsbowl:'Physics Bowl',cpho:'CPhO',jpho:'JPhO',kphe:'KPhE',twpho:'TWPhO',panpho:'PanPhO',vpho:'VPhO',vntst:'VN TST',
+  usapho:'USAPhO',fma:'F=ma',physicsbowl:'Physics Bowl',cpho:'CPhO',cphosemi:'CPhO R2',cphoprelim:'CPhO R1',jpho:'JPhO',kphe:'KPhE',twpho:'TWPhO',panpho:'PanPhO',vpho:'VPhO',vntst:'VN TST',
   spho:'SPhO',sphotst:'SPhO TST',aupho:'AuPhO',bpho:'BPhO R1',bphoii:'BPhO R2',dpho:'DPhO',polpho:'PolPhO',swpho:'SwPhO',efo:'EstPhO',
   obf:'OBF',soif:'SOIF',onf:'ONF',osn:'OSN',azpho:'AzPhO',capphysics:'CAP Physics',rupho:'RusPhO',bpo:'BPO',fipho:'FIPhO',eotvos:'Eötvös',ortvay:'Ortvay',baupc:'BAUPC'};
 const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics Olympiad',eupho:'European Physics Olympiad',
@@ -12,7 +12,7 @@ const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics O
   ruphoy:'Russian olympiad (Moscow / regional round, grades 9-11)',ruphow:'Russian olympiad (Leningrad / St Petersburg)',wopho:'World Physics Olympiad',
   gpho:'Gulf Physics Olympiad',ispho:'International Science Physics Olympiad',rmph:'Romanian Master of Physics',plancks:'PLANCKS (university students)',
   izho:'International Zhautykov Olympiad',inpho:'Indian National Physics Olympiad',oibf:'Ibero-American Physics Olympiad',
-  usapho:'US Physics Olympiad (USAPhO)',fma:'US F=ma exam (first round of the US olympiad)',physicsbowl:'AAPT Physics Bowl',cpho:'Chinese Physics Olympiad (national final)',
+  usapho:'US Physics Olympiad (USAPhO)',fma:'US F=ma exam (first round of the US olympiad)',physicsbowl:'AAPT Physics Bowl',cpho:'Chinese Physics Olympiad (national final)',cphosemi:'Chinese Physics Olympiad (semifinal, second round)',cphoprelim:'Chinese Physics Olympiad (preliminary round)',
   jpho:'Japan Physics Olympiad',kphe:'Korean Physics Olympiad',twpho:'Taiwan Physics Olympiad',panpho:'Pan Pearl River Delta Physics Olympiad',
   vpho:'Vietnam national physics olympiad',vntst:'Vietnam IPhO team selection test',spho:'Singapore Physics Olympiad',sphotst:'Singapore IPhO team selection test',
   aupho:'Australian Science Olympiad (physics)',bpho:'British Physics Olympiad, Round 1',bphoii:'British Physics Olympiad, Round 2',dpho:'German Physics Olympiad (IPhO selection)',

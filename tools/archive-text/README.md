@@ -13,6 +13,7 @@ used as they are.
 | `batches/` | Work batches. `pilot.jsonl`; `p1-NNN` papers without English (TST and national olympiads); `p2-NNN` papers without Korean; `p3-NNN` the rest. Made by `make-batches.mjs`. |
 | `extract.py` | Downloads a batch's PDFs into a work directory outside Git; rough text per page (pdftotext, tesseract for scans), page images with a coordinate grid, candidate figure boxes. |
 | `crop.py` | Cuts figures by page + normalized bbox (pdftoppm, margins trimmed) into `figures/<id>/<fig>.png` and records their hash and size in the result file. |
+| `relabel.py` | Replaces foreign-language words inside cropped figures with English (`relabel/<set>.json`: pixel boxes and text) and records the new hashes. Run it again after any re-crop. |
 | `check.mjs --check` | Validates result files: problem count, required languages, identical math spans across languages, KaTeX, figure files and references, page boxes. |
 | `build-import.mjs` | Results → private import files (see below). Writes files only. |
 | `results/<batch>.jsonl` | One record per archive problem (committed). |

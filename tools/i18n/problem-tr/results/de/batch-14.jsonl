@@ -1,0 +1,144 @@
+{"k":"426b36b7b7b49050184c5a97a8ee7472","t":"Ein Stein wird vom Rand einer Klippe, 25 m über dem Boden darunter, mit 20 m/s senkrecht nach oben geworfen. Verwende $g=10\\ \\text{m/s}^2$. Der Stein verfehlt auf dem Weg nach unten die Klippe und landet auf dem Boden darunter. Welche Gesamtstrecke legt er vom Abwurf bis zur Landung zurück?"}
+{"k":"5b9c0e7b2b5256abebe65408f09067b3","t":"40 m"}
+{"k":"6f8c82319647bac6907223964a384fda","t":"85 m"}
+{"k":"c14056b81c7993fa13ff320728476ef7","t":"25 m"}
+{"k":"edffc10a5beb8bdbd02aeb7998810456","t":"65 m"}
+{"k":"8ab090e2f06d30781be9e7b74f0b3db0","t":"45 m"}
+{"k":"1afbd9d7c846ce9febe20ab208f5310a","t":"Zerlege die Bewegung in einen Abschnitt nach oben und einen nach unten."}
+{"k":"c9b3dc9a731e7b18d90101b86e46e66b","t":"Bestimme, wie hoch der Stein über den Klippenrand steigt, bevor er anhält."}
+{"k":"31ca7db4bc9a4d5dcc81b8e129f5d5cd","t":"Strecke = Steighöhe + (Steighöhe + 25 m)."}
+{"k":"38e82bbf9499fa1369d68f48fbf5fa87","t":"Die Steighöhe beträgt $h=v_0^2/2g=400/20=20$ m. Danach fällt der Stein $20+25=45$ m bis zum Boden. Die gesamte Weglänge beträgt $20+45=65$ m (die Verschiebung betrüge nur 25 m nach unten; das ist ein Ablenker)."}
+{"k":"b31f776b494f605ac0b7a8da15f44033","t":"Ein Teilchen startet bei $t=0$ aus der Ruhe und bewegt sich geradlinig mit der Beschleunigung $a=ct$, wobei $c$ eine Konstante ist. Sei $d_1$ die Strecke, die es zwischen $t=0$ und $t=1$ s zurücklegt, und $d_2$ die Strecke zwischen $t=1$ s und $t=2$ s. Wie groß ist $d_2/d_1$?"}
+{"k":"ef2d127de37b942baad06145e54b0c61","t":"5"}
+{"k":"7902699be42c8a8e46fbbb4501726517","t":"7"}
+{"k":"4b227777d4dd1fc61c6f884f48641d02","t":"4"}
+{"k":"2c624232cdd221771294dfbb310aca00","t":"8"}
+{"k":"dfaa5800676aac78e09c831d8a05179b","t":"Integriere die Beschleunigung zweimal und verwende dabei die Anfangsbedingungen."}
+{"k":"b3b82337a3cd3d22c962c82a243bbc5c","t":"Der Ort wächst wie eine Potenz von $t$; bestimme, welche Potenz."}
+{"k":"7dffb87ee4f65f66850e66601d30edf1","t":"Berechne $x(1)$, $x(2)$ und bilde $(x(2)-x(1))/x(1)$."}
+{"k":"1de2cfe14e26544f95eb5132bea7c80e","t":"Aus $a=ct$ und der Ruhe bei $t=0$ folgt $v=ct^2/2$ und $x=ct^3/6$. Dann ist $d_1=c/6$ und $d_2=c(8-1)/6=7c/6$. Also $d_2/d_1=7$. (Die Antwort 3 gälte für konstante Beschleunigung, und 8 ist $x(2)/x(1)$.)"}
+{"k":"651a908954d9ebe14d72ec2744d6ebbf","t":"Ein Geschoss wird von ebenem Boden abgeschossen und landet 60 m entfernt wieder auf dem Boden. Am höchsten Punkt ist es 20 m über dem Boden. Verwende $g=10\\ \\text{m/s}^2$ und vernachlässige den Luftwiderstand. Wie groß war die Abschussgeschwindigkeit?"}
+{"k":"51d03d2a7c5b22d42c5e8cc9f3e61eea","t":"25 m/s"}
+{"k":"d0ed14a3252c9764f0967ed499582b21","t":"35 m/s"}
+{"k":"900ed174ce1e64c0e1a7d8883bade89e","t":"30 m/s"}
+{"k":"a5b2df1fa3892eb5b9b91dd5f404bd1d","t":"20 m/s"}
+{"k":"538ab4b3a3b2db2f7a4572de74b11042","t":"15 m/s"}
+{"k":"42b8fbbc317694c4d1022e8352d3b23c","t":"Die maximale Höhe legt die anfängliche vertikale Geschwindigkeit fest, und diese die Flugzeit."}
+{"k":"e6ffe6c620f19ebea1d2d742b3aa14ed","t":"$v_y=\\sqrt{2gH}$, $T=2v_y/g$, $v_x=R/T$, dann kombinieren."}
+{"k":"001cbc3a5002e2763db6cb89f4f349d7","t":"$v_y=\\sqrt{2\\cdot10\\cdot20}=20$ m/s, also beträgt die Flugzeit $T=2v_y/g=4$ s. Dann $v_x=60/4=15$ m/s. Die Abschussgeschwindigkeit beträgt $\\sqrt{15^2+20^2}=25$ m/s."}
+{"k":"e3291659942dacec24d13914d4a5ed8d","t":"Ein Boot hat relativ zu ruhendem Wasser die Geschwindigkeit 5 m/s. Es überquert einen 120 m breiten Fluss mit einer gleichmäßigen Strömung von 3 m/s, und der Steuermann lenkt so, dass das Boot am gegenüberliegenden Ufer genau gegenüber dem Startpunkt anlegt. Wie lange dauert die Überfahrt?"}
+{"k":"6ddfbe757a3737dad631f65eada86f8f","t":"15 s"}
+{"k":"beca8ec4907c89415f9c4f42603b3e1a","t":"60 s"}
+{"k":"1422c6b064e0e207519ca19d568efc63","t":"30 s"}
+{"k":"8432db07a137e839ad94526bbf3fa4d5","t":"24 s"}
+{"k":"00422c824fe2e30510e75e1de931df1e","t":"40 s"}
+{"k":"146a3c929e4365d2ced96e9aee6af692","t":"Welche Komponente der Bootsgeschwindigkeit relativ zum Wasser muss die Strömung aufheben?"}
+{"k":"5594f41da7404d2fea1145db0aa219e1","t":"Ein Teil der 5 m/s wird gebraucht, um die Strömung von 3 m/s aufzuheben; der Rest dient zur Überquerung des Flusses."}
+{"k":"a10135143d433c2e217612484463544e","t":"Querungsgeschwindigkeit $=\\sqrt{5^2-3^2}$."}
+{"k":"224cd576996462e4baa89821b341c631","t":"Um geradewegs hinüberzufahren, muss die stromaufwärts gerichtete Komponente der Bootsgeschwindigkeit 3 m/s betragen. Die verbleibende Komponente quer zum Fluss beträgt $\\sqrt{5^2-3^2}=4$ m/s. Zeit $=120/4=30$ s. (24 s wäre die Zeit, wenn das Boot genau quer ausgerichtet wäre und stromabwärts abtreiben würde.)"}
+{"k":"f420fbc5e788cdecd477a502f53817d8","t":"Ein Stein wird von der Spitze eines Turms aus der Ruhe fallen gelassen und fällt frei ($g=10\\ \\text{m/s}^2$). In den letzten 2.0 s seines Falls legt er 60 m zurück. Wie hoch ist der Turm?"}
+{"k":"6f63135582a9c51e7d39f540e907b572","t":"80 m"}
+{"k":"4f458acf18f1f7a43e4f0d743156b838","t":"60 m"}
+{"k":"15ee1559a43deccad681a4f4b369ac5c","t":"125 m"}
+{"k":"6c0310bcab30d77e5dc1085afe7969da","t":"100 m"}
+{"k":"6b9e6f101ac4cb2046d4e35d96e1b267","t":"Sei $t$ die gesamte Fallzeit; schreibe die Fallstrecke in der Zeit $t$ und in der Zeit $t-2$ auf."}
+{"k":"19d127804790fafd7ba0b2f2d1c67ddf","t":"Die Strecke der letzten 2 s ist die Differenz dieser beiden Ausdrücke."}
+{"k":"fe02c3e25815c073f566a553aeef2c3b","t":"$\\tfrac12 g t^2-\\tfrac12 g(t-2)^2=60$."}
+{"k":"db5c2962bac4413cb83a4114ba1363eb","t":"Mit $h=5t^2$ ergeben die letzten 2 s $5t^2-5(t-2)^2=20t-20=60$, also $t=4$ s. Dann $h=5\\cdot16=80$ m."}
+{"k":"4e2155cb271403b53c22b83c16924463","t":"Ein Block wird eine raue schiefe Ebene mit dem Neigungswinkel $\\theta$ hinaufgestoßen, kommt kurz zur Ruhe und gleitet dann zu seinem Ausgangspunkt zurück. Der Gleitreibungskoeffizient ist $\\mu=\\tfrac12\\tan\\theta$. Wie groß ist das Verhältnis (Zeit für das Hinabgleiten)/(Zeit für das Hinaufgleiten)?"}
+{"k":"b71be43b02045b8b4173d0bc2a348d09","t":"$2$"}
+{"k":"1b65c648e3566876e3af03395e859b3c","t":"$\\sqrt2$"}
+{"k":"8035778d63572bc78d92d0941246a13e","t":"$\\sqrt3$"}
+{"k":"4744619e242f97cd64e0c3fa5235121a","t":"$3$"}
+{"k":"72bc3c1b3553a71d525d8715f4963adf","t":"$1$"}
+{"k":"8efa59a10baa97e0b6fbeaa12e80cab2","t":"Beide Wege sind gleich lang, und jeder beginnt oder endet im Umkehrpunkt in Ruhe."}
+{"k":"1ecf2818e7b0b1a15fe3ea8b6eb4918e","t":"Für gleiche Strecken aus der Ruhe gilt $t\\propto 1/\\sqrt a$."}
+{"k":"639c5a82750cda748eac506542605f2c","t":"Hinauf: $a_u=g(\\sin\\theta+\\mu\\cos\\theta)$; hinab: $a_d=g(\\sin\\theta-\\mu\\cos\\theta)$."}
+{"k":"83d9ed2bd1447462b8689e3a94874502","t":"Mit $\\mu\\cos\\theta=\\tfrac12\\sin\\theta$: $a_u=\\tfrac32 g\\sin\\theta$ und $a_d=\\tfrac12 g\\sin\\theta$. Die Strecke $d=\\tfrac12 a t^2$ ist in beiden Richtungen gleich, also $t_d/t_u=\\sqrt{a_u/a_d}=\\sqrt3$."}
+{"k":"66e05c8291606d06786ed8a113bf4993","t":"Ein 2-kg-Block liegt auf einem waagerechten Tisch und ist durch eine leichte Schnur über eine leichte, reibungsfreie Rolle an der Tischkante mit einem frei hängenden 3-kg-Block verbunden. Der Gleitreibungskoeffizient zwischen dem 2-kg-Block und dem Tisch beträgt 0.25. Verwende $g=10\\ \\text{m/s}^2$. Wie groß ist die Schnurkraft, während sich die Blöcke bewegen?"}
+{"k":"cba7c2860fc1939d74cc7bf8c1232017","t":"12 N"}
+{"k":"e72bf95316430b59978caeed99b18c53","t":"18 N"}
+{"k":"d93f44f2877fdd9e025854da2c74e337","t":"Stelle das zweite Newtonsche Gesetz für jeden Block getrennt auf; sie haben dieselbe Beschleunigung und dieselbe Schnurkraft."}
+{"k":"b6a9831ec3555aae72858444acb154e2","t":"Die Reibung auf den Block auf dem Tisch beträgt $\\mu m g$."}
+{"k":"d805495f75c2808be5065ab3900c256e","t":"$30-T=3a$ und $T-5=2a$."}
+{"k":"06562bb7d62a48081d7fd14eee21c9da","t":"Die Reibung beträgt $0.25\\cdot2\\cdot10=5$ N. Addition von $30-T=3a$ und $T-5=2a$ ergibt $25=5a$, also $a=5$ m/s$^2$ und $T=30-15=15$ N. (12 N wäre das Ergebnis ohne Reibung.)"}
+{"k":"3dc1bc88546758d2163d40aae72b13ab","t":"Ein 1-kg-Block liegt auf einem 4-kg-Block, der sich auf einem reibungsfreien Boden befindet. Der Haftreibungskoeffizient zwischen den beiden Blöcken beträgt 0.50. Auf den 4-kg-Block wirkt eine waagerechte Kraft $F$. Wie groß darf $F$ höchstens sein, damit sich die Blöcke gemeinsam ohne Rutschen bewegen? ($g=10\\ \\text{m/s}^2$)"}
+{"k":"df368f7593ed6775df53634a0727f0c6","t":"5 N"}
+{"k":"82f27838b3b65de2df842d069fcf1739","t":"25 N"}
+{"k":"5a92070a38856124acc559a4365e2aa4","t":"50 N"}
+{"k":"300e445fb21ba1faab70ca0a1e5d0bb0","t":"Nur die Haftreibung kann den oberen Block beschleunigen."}
+{"k":"08e30f8d19c7b286a41255e65d78468d","t":"Bestimme die größte Beschleunigung, die der obere Block haben kann."}
+{"k":"4659a72465b87177c080c36657c15db6","t":"Wende dann $F=(m+M)a_{\\max}$ auf das Gesamtsystem an."}
+{"k":"4847de11b429b25290881bafbac4471a","t":"Die maximale Beschleunigung des oberen Blocks beträgt $a=\\mu_s g=5$ m/s$^2$. Damit beide Blöcke sie gemeinsam haben, gilt $F=(1+4)(5)=25$ N. Der Wert 5 N ist nur die maximale Reibungskraft, nicht die angreifende Kraft."}
+{"k":"63b36b632af115cbaef6cbe86f88e537","t":"In einem Aufzug, der mit $2\\ \\text{m/s}^2$ nach oben beschleunigt, hängt ein 2-kg-Block an einer Schnur an der Decke, und ein 3-kg-Block hängt an einer zweiten Schnur am 2-kg-Block. Verwende $g=10\\ \\text{m/s}^2$. Wie groß ist die Kraft in der unteren Schnur (zwischen den beiden Blöcken)?"}
+{"k":"4ba8125386d797001cca94554160572e","t":"60 N"}
+{"k":"c36626ba6bb39dafd0edf3c520c200be","t":"36 N"}
+{"k":"83a539d62ce6bf222cfeacd061e4420d","t":"Welche Blöcke muss die untere Schnur beschleunigen?"}
+{"k":"e77f53e2861ccf6fc913502320432899","t":"An der unteren Schnur hängt nur der 3-kg-Block."}
+{"k":"6d46e727ebdbaade943d11064c8a0121","t":"$T-m g=m a$ mit $a=+2$ nach oben."}
+{"k":"d2b13382749f9edab2fd9f92b765f760","t":"Für den 3-kg-Block: $T-30=3(2)$, also $T=36$ N. (Die obere Schnur trägt $5\\cdot12=60$ N; 30 N wäre die Schnurkraft ohne die Beschleunigung des Aufzugs.)"}
+{"k":"e010ea50c8f3b9ae8e3fd5833e452103","t":"Ein fallender Körper erfährt einen Luftwiderstand, der proportional zum Quadrat seiner Geschwindigkeit ist, $F=kv^2$. Seine Endgeschwindigkeit beträgt 40 m/s. Bei welcher Geschwindigkeit ist der Betrag seiner nach unten gerichteten Beschleunigung gleich $g/4$?"}
+{"k":"a7f9377888c69b770a8d19c86d2fe26d","t":"34.6 m/s"}
+{"k":"e52bf51eec99486c80581a08c1b3161a","t":"10 m/s"}
+{"k":"b87dac3dfebcd9d54a53c2fbdf21da30","t":"38 m/s"}
+{"k":"489bfb4080bb8af24b9bac9b174f339c","t":"Bei der Endgeschwindigkeit ist der Luftwiderstand gleich der Gewichtskraft; damit lässt sich $k$ eliminieren."}
+{"k":"f9c6601f98f14a603e4cceb9e76c9c7a","t":"Schreibe $ma=mg-kv^2$ auf und drücke es mithilfe von $v_t$ aus."}
+{"k":"d3a38ca3bf5ace610b7c906197d35aa8","t":"$a=g\\,(1-v^2/v_t^2)$."}
+{"k":"7ceb3fa4160b5eb04639820044264c01","t":"Da $kv_t^2=mg$, gilt $a=g(1-v^2/v_t^2)$. Setzt man $a=g/4$, ergibt sich $v^2=\\tfrac34 v_t^2$, also $v=40\\sqrt{3}/2\\approx34.6$ m/s. (30 m/s wäre die Antwort für einen zu $v$ proportionalen Luftwiderstand.)"}
+{"k":"2703ecabd01084cc7a7a78eb0e782e45","t":"Ein 0.50-kg-Block drückt auf einem waagerechten Tisch eine Feder ($k=200$ N/m) um 0.30 m zusammen und wird losgelassen. Nachdem er die Feder verlassen hat, überquert er eine raue Strecke von 1.0 m (Gleitreibungskoeffizient 0.40) und gleitet dann eine reibungsfreie Rampe hinauf. Verwende $g=10\\ \\text{m/s}^2$. Welche maximale Höhe über dem Tisch erreicht er?"}
+{"k":"a0ee598117946759c39ce8bcb378d779","t":"1.8 m"}
+{"k":"571d56e7558b41316710c61b2f0ec5fe","t":"2.0 m"}
+{"k":"0a88a2009498c104434d984d2b19ee58","t":"1.0 m"}
+{"k":"a28389bac2d723722f8c246173133377","t":"0.90 m"}
+{"k":"887b57565cb9452b899ff3e6a7d516d1","t":"1.4 m"}
+{"k":"50851059667d7c8c4158a091bce125e9","t":"Verwende die Energie: Wohin geht die gespeicherte Federenergie?"}
+{"k":"ebbe125ea5da20c8a3b1029def164c21","t":"Die Reibung entzieht auf der rauen Strecke $\\mu m g d$ an Energie."}
+{"k":"229dc3f29bb977c6e278a9eae47d60ce","t":"$\\tfrac12 kx^2-\\mu m g d=mgh$."}
+{"k":"03e6c836c28d8501faa70a16e1ba3515","t":"Federenergie $=\\tfrac12(200)(0.3)^2=9$ J. Die Reibung entzieht $0.4\\cdot0.5\\cdot10\\cdot1.0=2$ J. Die restlichen 7 J werden zu $mgh=5h$, also $h=1.4$ m. (1.8 m vernachlässigt die Reibung.)"}
+{"k":"428c6f523947c31ad2658cb0753dd3d9","t":"Der Motor eines 1000-kg-Autos liefert eine konstante Leistung von 40 kW an die Antriebsräder. Die gesamte der Bewegung entgegenwirkende Widerstandskraft beträgt konstant 1000 N. Wie groß ist die Beschleunigung des Autos bei einer Geschwindigkeit von 10 m/s?"}
+{"k":"b61a0ef4abd7084e2fb9324af053cdde","t":"3.0 m/s$^2$"}
+{"k":"672ee8f4ce674a9f0b0672c19bb80cce","t":"1.0 m/s$^2$"}
+{"k":"c04afc90fd18dbd168fe7f5be5e1f07b","t":"2.0 m/s$^2$"}
+{"k":"514a05577fc0d868a0cd3e3120247584","t":"4.0 m/s$^2$"}
+{"k":"9431167745bfa45c53a26271fb86f444","t":"0.4 m/s$^2$"}
+{"k":"83964713c56b36a422412ebe6e5cfae1","t":"Leistung und Geschwindigkeit legen zusammen die Antriebskraft fest."}
+{"k":"c59745c07cbef8abf5e6d6e4d40ee0ff","t":"Die resultierende Kraft ist die Antriebskraft minus der Widerstandskraft."}
+{"k":"757205942265b4253ed31a7aa35fd012","t":"$F=P/v$, dann $a=(F-f)/m$."}
+{"k":"bc13d63679b3c2074319eb1726580662","t":"Antriebskraft $F=P/v=40000/10=4000$ N. Resultierende Kraft $=4000-1000=3000$ N, also $a=3.0$ m/s$^2$. (4.0 m/s$^2$ vergisst den Widerstand.)"}
+{"k":"66e0bc76d81d3acea8ff5844d72d1359","t":"Eine homogene Kette der Masse 8.0 kg und der Länge 2.0 m liegt auf einem reibungsfreien waagerechten Tisch, wobei ein Viertel ihrer Länge über die Kante hängt; sie wird in Ruhe gehalten. Wie viel Arbeit ist nötig, um die Kette langsam vollständig auf den Tisch zu ziehen? ($g=10\\ \\text{m/s}^2$)"}
+{"k":"dd93d9166f8f347bc62f2cd2fc417cc9","t":"40 J"}
+{"k":"4b3cd0f3ca43ef228d323524711ac0d1","t":"5 J"}
+{"k":"6b23525f990dbf2124c23a9b8f250b5e","t":"2.5 J"}
+{"k":"b29b87c8f46ff828594774412d53b4f4","t":"10 J"}
+{"k":"aae717a5ca37d0697da1a99f67cf7bda","t":"20 J"}
+{"k":"54590187be78a54c689aa303eace88bb","t":"Nur der hängende Teil muss angehoben werden, und verschiedene Stücke werden unterschiedlich weit angehoben."}
+{"k":"2dd58f0ab6b51a1ed40b2fae48d396fd","t":"Behandle das hängende Stück als Punktmasse in seinem Schwerpunkt."}
+{"k":"9edfdb101228747c9e3506c3621e1038","t":"Das hängende Stück hat die Masse $M/4$, und sein Schwerpunkt liegt $L/8$ unter der Kante."}
+{"k":"f53b1cb7fe5feeb2fa5167871299e854","t":"Das hängende Stück hat die Masse 2 kg und die Länge 0.5 m; sein Schwerpunkt liegt 0.25 m unter der Kante. Um es auf Tischhöhe anzuheben, sind $W=(2)(10)(0.25)=5$ J nötig. (10 J ergäben sich, wenn man das ganze Stück um volle 0.5 m anheben würde.)"}
+{"k":"70f596a134c93408f2f8cd5129e9ba0c","t":"Ein Pendelkörper der Masse $m$ hängt an einer leichten Schnur der Länge $L$. Er wird aus der Ruhe losgelassen, während die Schnur mit der Vertikalen den Winkel $60^\\circ$ bildet. Wie groß ist die Schnurkraft, wenn der Körper den tiefsten Punkt durchläuft?"}
+{"k":"bb4d643141800a85af379005abdc9be3","t":"$1.5\\,mg$"}
+{"k":"56ae44fcfcf9a4f7a6a42545970ed409","t":"$2.5\\,mg$"}
+{"k":"7de09a00a6c03141938e216b7b6ec184","t":"$2mg$"}
+{"k":"9b92e1b2e40bd5948ecf1e83c66c76c7","t":"$mg$"}
+{"k":"ad9e1cfc6d3275823449a71b1c269e75","t":"$3mg$"}
+{"k":"8f984f5a0f9ded3e74f7ffacbd984c0e","t":"Die Energieerhaltung liefert die Geschwindigkeit am tiefsten Punkt."}
+{"k":"8ac28042ad5a74a7a3e4f02d645a2362","t":"Am tiefsten Punkt liefert die nach oben gerichtete resultierende Kraft die Zentripetalkraft."}
+{"k":"068285352958dc0a82c1774beb86c956","t":"$v^2=2gL(1-\\cos60^\\circ)$ und $T-mg=mv^2/L$."}
+{"k":"feb22acab3707217f4c1d1d6742a5d10","t":"Der Körper sinkt um $L(1-\\cos60^\\circ)=L/2$, also $v^2=gL$. Am tiefsten Punkt gilt $T-mg=mv^2/L=mg$, was $T=2mg$ ergibt. (3mg ist das Ergebnis beim Loslassen aus der Waagerechten.)"}
+{"k":"c6bd1d65defae907e84f6ce0faa9bc09","t":"Ein kleiner Block gleitet reibungsfrei aus der Ruhe eine Bahn hinab und in einen senkrechten kreisförmigen Looping mit dem Radius $R$. Er wird in der Höhe $h$ über dem tiefsten Punkt des Loopings losgelassen. Für welchen Wert von $h/R$ drückt die Bahn am höchsten Punkt des Loopings mit einer Kraft gleich $mg$ auf den Block?"}
+{"k":"b8736b999909049671d0ea075a42b308","t":"2.5"}
+{"k":"d4735e3a265e16eee03f59718b9b5d03","t":"2"}
+{"k":"8a199b120cf400d69c300e1dd6eacdc8","t":"3.5"}
+{"k":"baf0ef6b477522b92f8b04844b13c093","t":"Am höchsten Punkt zeigen Schwerkraft und Normalkraft beide zum Mittelpunkt."}
+{"k":"72a44b477d18c7ef4d9594b29c2ec2ed","t":"Verwende die Energieerhaltung, um die Geschwindigkeit am höchsten Punkt mit $h$ zu verknüpfen."}
+{"k":"a3b281101b3ee1f58e41516cfd4c0371","t":"$N+mg=mv^2/R$ mit $v^2=2g(h-2R)$."}
+{"k":"f98e91e3b79255783162ca5ebbf84da4","t":"Am höchsten Punkt gilt $N+mg=mv^2/R$. Mit $N=mg$ folgt $v^2=2gR$. Die Energie liefert $v^2=2g(h-2R)$, also $h-2R=R$ und $h=3R$. (2.5 würde den Kontakt gerade noch aufrechterhalten, $N=0$.)"}
+{"k":"a2dabe35d8bf9b0d60e12e97804713eb","t":"Ein Block der Masse $m$ mit der Geschwindigkeit $v$ stößt auf einer reibungsfreien Fläche zentral und elastisch mit einem ruhenden Block der Masse $3m$ zusammen. Welcher Bruchteil der ursprünglichen kinetischen Energie entfällt nach dem Stoß auf den $3m$-Block?"}
+{"k":"4f5d1010d013b62737194a73733b546f","t":"$1/4$"}
+{"k":"889c09a260e3d0781398d1a27d6c8ce9","t":"$3/4$"}
+{"k":"4526300ede1fee5ea60f6d5663095e93","t":"$3/8$"}
+{"k":"3f22c2f1206a6016436652a21518d9e9","t":"$1/2$"}
+{"k":"d6fda9d7d8d45ea0f93e29797b6c1f41","t":"Verwende die Impulserhaltung zusammen mit der Tatsache, dass ein zentraler elastischer Stoß die Relativgeschwindigkeit umkehrt."}
+{"k":"c105ce8dfac91e01e1a018a54bfe9fa8","t":"Bestimme die Endgeschwindigkeit des schweren Blocks in Abhängigkeit von $v$."}
+{"k":"b39ecdfd099bdd790be2aa1e627a14b4","t":"$v_2=2m\\,v/(m+3m)$."}
+{"k":"4a14f35e2aff3523d6040996dea85162","t":"Bei einem elastischen Stoß mit einem ruhenden Ziel gilt $v_2=\\dfrac{2m}{m+3m}v=v/2$. Seine kinetische Energie beträgt $\\tfrac12(3m)(v/2)^2=\\tfrac38 mv^2$, verglichen mit anfangs $\\tfrac12 mv^2$. Der Bruchteil ist $3/4$."}
