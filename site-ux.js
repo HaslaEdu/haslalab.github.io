@@ -184,7 +184,7 @@
     const tools = document.getElementById("hdTools"), search = document.getElementById("hlxSearch"); if (!tools || !search) return;
     let w = document.getElementById("hlxRank");
     const ko = (document.documentElement.lang || "ko").startsWith("ko");
-    const items = [["#/rating", ko ? "목표별 레이팅 순위" : "Rating ranking by goal"], ["#/problems?tab=rank", ko ? "기출 레이팅 순위" : "Olympiad problem rating ranking"], ["#/ranking", ko ? "리그 순위" : "League ranking"], ["#/achievements", ko ? "업적 모음" : "Achievements"]];
+    const items = [["#/rating", ko ? "레이팅 순위" : "Rating ranking"], ["#/ranking", ko ? "리그 순위" : "League ranking"], ["#/achievements", ko ? "업적 모음" : "Achievements"]];
     if (!w) {
       w = document.createElement("div"); w.id = "hlxRank"; search.after(w);
       w.addEventListener("click", e => {
