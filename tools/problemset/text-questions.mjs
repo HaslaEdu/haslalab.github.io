@@ -3,7 +3,9 @@
    with the pages they sit on) → tools/problemset/text-questions.json, in booklet-questions.json's form. list.cjs adds a
    question row for each (`<code>-Q<n>`) so each problem gets its own rating; booklet-questions.json wins where both have
    a paper. Rating batches start at 201, 150 questions each (export.mjs writes them).
-   Run: node tools/problemset/text-questions.mjs [--check] */
+   --from N starts the batches of new papers at N (or after the last batch ≥ N), e.g. --from 301 so that sessions working
+   in parallel do not take the same numbers.
+   Run: node tools/problemset/text-questions.mjs [--from N] [--check] */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +34,8 @@ for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'p
 /* a paper keeps the batch it was given (Codex may be rating it); new papers fill new batches after the last one */
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
 const ids = [...papers.keys()].sort(), out = {};
-let batch = Math.max(200, ...Object.values(prev).map(e => e.batch | 0)), inBatch = 150;
+const fromArg = process.argv.indexOf('--from'), FROM = fromArg > 0 ? Number(process.argv[fromArg + 1]) : 0;
+let batch = FROM ? Math.max(FROM - 1, ...Object.values(prev).map(e => e.batch | 0).filter(b => b >= FROM)) : Math.max(200, ...Object.values(prev).map(e => e.batch | 0)), inBatch = 150;
 for (const id of ids) if (prev[id]?.batch) { const e = papers.get(id); out[id] = { paper: e.paper, batch: prev[id].batch, questions: e.questions }; }
 for (const id of ids) {
   if (out[id]) continue;
@@ -46,4 +49,4 @@ const body = JSON.stringify(sorted, null, 1) + '\n';
 if (process.argv.includes('--check')) {
   if (!fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8') !== body) { console.error('text-questions.json out of date: node tools/problemset/text-questions.mjs'); process.exit(1); }
   console.log('text questions ok', ids.length);
-} else { fs.writeFileSync(OUT, body); console.log(ids.length, 'papers,', ids.reduce((n, id) => n + out[id].questions.length, 0), 'questions, batches 201-' + batch); }
+} else { fs.writeFileSync(OUT, body); console.log(ids.length, 'papers,', ids.reduce((n, id) => n + out[id].questions.length, 0), 'questions, last batch ' + batch); }
