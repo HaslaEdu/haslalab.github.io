@@ -11,7 +11,7 @@
   "ko": "국가 · 중국 (1차 · 예선)",
   "en": "National · China (first round)"
  },
- "about": "Paper of the first round (预赛, preliminary) of the Chinese Physics Olympiad (全国中学生物理竞赛): multiple choice, fill-in and worked problems. The official site (cpho.pku.edu.cn) gives these papers only as .doc; PDFs from the archive kept by Ye Bangjiao at USTC (staff.ustc.edu.cn), which hold the statements and the reference solutions.",
+ "about": "Paper of the first round (预赛, preliminary) of the Chinese Physics Olympiad (全国中学生物理竞赛): multiple choice, fill-in and worked problems. The official site (cpho.pku.edu.cn) gives the papers of 2010 and 2014-2018 only as .doc/.docx; those of 2010 and 2016-2018 are converted to PDF with LibreOffice (tools/theory/converted/). Other years are PDFs from the archive kept by Ye Bangjiao at USTC (staff.ustc.edu.cn), most with the reference solutions.",
  "checked": "2026-12-10",
  "sources": [
   "https://cpho.pku.edu.cn/ckzl/qgjssthjd.htm",
@@ -19,6 +19,106 @@
  ],
  "officialWebsite": "https://cpho.pku.edu.cn/",
  "years": [
+  {
+   "y": 2018,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "https://cpho.pku.edu.cn/info/1053/1134.htm",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2018_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pM46v7M8Q7LRvZL64GYnmQ7M4NsLRL_8M7rfUz-snzAVnmL0gihFp2hmCIa0M1ysnSyZoShVLlC8LRGYM4fVUm-in7UbnmGsolnVMzCanz6FM7r2MNCbMRQFozVfLRGJQ2hmo4O4MS8Pgtn0C4OevI6E_dMsp2X46YhXptQ0g47aMzL0Lz74Mkbw62F8c&oid=1654472262&tid=1053&nid=1134&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2018_T_ZH.pdf",
+     "bytes": 697036,
+     "sha256": "a6b7a314c9629147ad1a1313d4663b80ef0c16453660b4ae35c4b0e19e22a362"
+    },
+    {
+     "file": "CPhOP_2018_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pozUvsUmWfLmT7U6ll4oznVMzMRo7-_sU4Gbnm6fUNrkMmv0gihFp2hmCIa0L1ybL1h2nSybLRUZU4-bUzUYU4LYnz7PLR9ZU4UaLNnknmWFLzNZLNW2nlnFoRQfLRGJQ2hmo4O4MS8Ygtn0C4OevI6E_dMsp2X46YhXptQ0g47aMzL0Lz74Mkbw62F8c&oid=1654472262&tid=1053&nid=1134&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2018_TS.pdf",
+     "bytes": 1395719,
+     "sha256": "f7b91f20ac671e38e58ebf79097faae0fdc0f2af22377fd3028dacbe80fed85f"
+    }
+   ],
+   "note": "35th CPhO, first round (2018-09): the official paper and reference solutions (cpho.pku.edu.cn), given there as .doc; PDFs converted with LibreOffice."
+  },
+  {
+   "y": 2017,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "https://cpho.pku.edu.cn/info/1053/1135.htm",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2017_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=poRCvioRGbLmQ7M6zUbUmV2Ml74Uz6_2LzNaM4AfnlVRoRN0gihFp2hmCIa0UYh2USyan1hRoRCYL49iL4ARL7-an7QkLlCaLRLsoRvbo7WFUmQ7nlr2MzWFMRlZL4CJQ2hm_ROeL4UxLSbNpDMZo4xPQsXZvs6OqjMsgDTJQty0LzGiLYyPLzLigtA8pUFcc&oid=1654472262&tid=1053&nid=1135&e=.docx",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2017_T_ZH.pdf",
+     "bytes": 585958,
+     "sha256": "61ef673201284c3d56827a3a60ab15d82e921da06e955c4460fcc6b59daa842d"
+    },
+    {
+     "file": "CPhOP_2017_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pL4AvRM8C4LzUbn6m78nRv8LmL8LzQ_kU8MfnmGaLz9aL8U0gihFp2hmCIa0oky8MYyPn1hVoR9DLz62n778MNUZn7l4M7VVnmCaL4T7oRQFUzlinmlYnNnFM8UDLRGJQ2hmo4O4Mk8Ygtn0C4OevI6E_dMsp2X46YhXptQ0g47aMzL0Lz74MSbw62F8c&oid=1654472262&tid=1053&nid=1135&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2017_TS.pdf",
+     "bytes": 1903528,
+     "sha256": "a0e321a9c4ec58b6b3b68be39601a207d9e49a0a172e94a108d0566f81d4283d"
+    }
+   ],
+   "note": "34th CPhO, first round (2017-09): the official paper (.docx) and reference solutions (.doc) from cpho.pku.edu.cn; PDFs converted with LibreOffice."
+  },
+  {
+   "y": 2016,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "https://cpho.pku.edu.cn/info/1053/1136.htm",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2016_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pnR7vDUm7bMzV2o6z-Pnm67nll8ol7_ZnlMfM8W2Lm9iozN0gihFp2hmCIa0nkyDLkyDU1ysMzv4Uzl4U4-PM4T2LRlPozv4MlLDLzM2M4fFMmQRnRA2MzVFLzWVMRGagtn0C4OeL4LxLSbNpDLeosVj_jA46DP/vsv0qIbtpYyPLRl4g47PL4CJqdFnx&oid=1654472262&tid=1053&nid=1136&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2016_T_ZH.pdf",
+     "contains_solutions": true,
+     "bytes": 2954508,
+     "sha256": "ddebb93844107028ac46e49ebd1bfd4a9ae8bcf957fcb2d3130fd138d3c11c44"
+    },
+    {
+     "file": "CPhOP_2016_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pnR7vDUm7bMzV2o6z-Pnm67nll8ol7_ZnlMfM8W2Lm9iozN0gihFp2hmCIa0nkyDLkyDU1ysMzv4Uzl4U4-PM4T2LRlPozv4MlLDLzM2M4fFMmQRnRA2MzVFLzWVMRGagtn0C4OeL4LxLSbNpDLeosVj_jA46DP/vsv0qIbtpYyPLRl4g47PL4CJqdFnx&oid=1654472262&tid=1053&nid=1136&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2016_T_ZH.pdf",
+     "bytes": 2954508,
+     "sha256": "ddebb93844107028ac46e49ebd1bfd4a9ae8bcf957fcb2d3130fd138d3c11c44"
+    }
+   ],
+   "note": "33rd CPhO, first round (2016-09): the official paper (pages 1-5) followed by the reference answers (pages 5-14) in one .doc (cpho.pku.edu.cn), converted with LibreOffice; labels kept in Word text boxes inside some drawings are lost in the conversion."
+  },
   {
    "y": 2015,
    "host": {
@@ -72,12 +172,655 @@
     }
    ],
    "note": "31st CPhO, first round (2014-09): the paper (pages 1-8) followed by the reference solutions (pages 9-16) in one file (USTC, Ye Bangjiao). The official site gives this year only as .doc."
+  },
+  {
+   "y": 2012,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2012_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/29-1.pdf",
+     "contains_solutions": true,
+     "bytes": 3646544,
+     "sha256": "f7f7f4a4313c2b5f6172707584430450a16c06475b66446909a38392a3d0e771"
+    },
+    {
+     "file": "CPhOP_2012_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/29-1.pdf",
+     "bytes": 3646544,
+     "sha256": "f7f7f4a4313c2b5f6172707584430450a16c06475b66446909a38392a3d0e771"
+    }
+   ],
+   "note": "29th CPhO, first round (2012): the paper (pages 1-6) followed by the reference solutions (pages 7-12) in one file (USTC, Ye Bangjiao); scanned."
+  },
+  {
+   "y": 2011,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2011_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/28-1.pdf",
+     "contains_solutions": true,
+     "bytes": 1086961,
+     "sha256": "1b89630adfb432780c37d015963f8b8d8b7d12d576d8d2969c5ccd4571560d85"
+    },
+    {
+     "file": "CPhOP_2011_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/28-1.pdf",
+     "bytes": 1086961,
+     "sha256": "1b89630adfb432780c37d015963f8b8d8b7d12d576d8d2969c5ccd4571560d85"
+    }
+   ],
+   "note": "28th CPhO, first round (2011): the paper (pages 1-6) followed by the reference solutions (pages 7-13) in one file (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2010,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "https://cpho.pku.edu.cn/info/1053/1142.htm",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2010_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pLNrvRUN74UmU8U6zv8MRCiM4QVUm7_Yol-4nRGbMmNPn7l0gihFp2hmCIa0USyaoSy4nkyiozA7M7CPLmlao7lPLzQ2nzM2nzA2oR67MmMFUl7iL8QfU4AFMRn7UzGagtn0C4OeLmvxLSbNpDLeosVj_jA46DP/vsv0qIbtpYyPLRl4g47PMR-JqdFnx&oid=1654472262&tid=1053&nid=1142&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2010_T_ZH.pdf",
+     "bytes": 986749,
+     "sha256": "13d1d3b6596bc73b697057271ecbf40e40880a171d029cc8c33ea7eb7f6ac9e7"
+    },
+    {
+     "file": "CPhOP_2010_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=pnmUvbL4l8L7lPn6mrVM4f2MlL8Umr_kMNM7MRQRL8nkMlU0gihFp2hmCIa0MSyZUShRMShkL8QfMlVkLNCPUmvDU4Qko77aUml4Ll-Yn7WFUzT7LzN4UzAFLzAfLmGagtn0C4OeLmvxL1bNpDLeosVj_jA46DP/vsv0qIbtpYyPLRl4g47PMR-JqdFnx&oid=1654472262&tid=1053&nid=1142&e=.doc",
+     "converted": "tools/theory/converted/cphoprelim/CPhOP_2010_TS.pdf",
+     "bytes": 1310916,
+     "sha256": "06cf716ba034628d73ae073c08030bb41e43244d04996af5d9c4fc1bdb326ce4"
+    }
+   ],
+   "note": "27th CPhO, first round (2010-09): the official paper and reference solutions (cpho.pku.edu.cn), given there as .doc; PDFs converted with LibreOffice (in the paper, characters set in the Symbol font are mapped to Unicode first, via .odt)."
+  },
+  {
+   "y": 2009,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2009_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/26-1.pdf",
+     "contains_solutions": true,
+     "bytes": 1732667,
+     "sha256": "af2b59f78d6339e32b40b418b0e16df8ac1ea099316221aea814f2b94880c921"
+    },
+    {
+     "file": "CPhOP_2009_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/26-1.pdf",
+     "bytes": 1732667,
+     "sha256": "af2b59f78d6339e32b40b418b0e16df8ac1ea099316221aea814f2b94880c921"
+    }
+   ],
+   "note": "26th CPhO, first round (2009): the paper (pages 1-5) followed by the reference solutions (pages 6-15) in one file (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2008,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2008_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/25-1.pdf",
+     "contains_solutions": true,
+     "bytes": 678887,
+     "sha256": "bd040d1f4d9b763ffd4e14a384befdd74ac9dbb83b67af0bada76dc72964c725"
+    },
+    {
+     "file": "CPhOP_2008_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/25-1.pdf",
+     "bytes": 678887,
+     "sha256": "bd040d1f4d9b763ffd4e14a384befdd74ac9dbb83b67af0bada76dc72964c725"
+    }
+   ],
+   "note": "25th CPhO, first round (2008): the paper (pages 1-4) followed by the reference solutions (pages 5-10) in one file (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2007,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2007_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/24-1.pdf",
+     "bytes": 511468,
+     "sha256": "553a44a79c361f170ec4b44ae7c52ffec811a88653e7ca0a8ced03b14340360f"
+    }
+   ],
+   "note": "24th CPhO, first round (2007): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2006,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2006_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/23-1.pdf",
+     "contains_solutions": true,
+     "bytes": 658389,
+     "sha256": "9a3f1c3c6d67e6ff545de962279618c294fb412ca172c1a16285738e09b5ad63"
+    },
+    {
+     "file": "CPhOP_2006_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/23-1.pdf",
+     "bytes": 658389,
+     "sha256": "9a3f1c3c6d67e6ff545de962279618c294fb412ca172c1a16285738e09b5ad63"
+    }
+   ],
+   "note": "23rd CPhO, first round (2006): the paper (pages 1-3) followed by the reference solutions (pages 4-6) in one file (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2005,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2005_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/22-1.pdf",
+     "contains_solutions": true,
+     "bytes": 2599533,
+     "sha256": "654fcfd05f412ab8848421fa57485b18eeed704692a72ce9e7b5459186518360"
+    },
+    {
+     "file": "CPhOP_2005_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/22-1.pdf",
+     "bytes": 2599533,
+     "sha256": "654fcfd05f412ab8848421fa57485b18eeed704692a72ce9e7b5459186518360"
+    }
+   ],
+   "note": "22nd CPhO, first round (2005): the paper (pages 1-3) followed by the reference solutions (pages 4-10) in one file (USTC, Ye Bangjiao); pages 4-10 scanned."
+  },
+  {
+   "y": 2004,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2004_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/21-1.pdf",
+     "contains_solutions": true,
+     "bytes": 341947,
+     "sha256": "4701f1c0fa0abd9cc052a17ad3c8a5c98f6b6c0221c751d263b07efe4bfa5257"
+    },
+    {
+     "file": "CPhOP_2004_TS.pdf",
+     "part": "T",
+     "kind": "solution",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/21-1.pdf",
+     "bytes": 341947,
+     "sha256": "4701f1c0fa0abd9cc052a17ad3c8a5c98f6b6c0221c751d263b07efe4bfa5257"
+    }
+   ],
+   "note": "21st CPhO, first round (2004): the paper (pages 1-6) followed by the reference solutions (pages 7-16) in one file (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2003,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2003_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/20-1.pdf",
+     "bytes": 159760,
+     "sha256": "ef3ea30e0e6894ef274f1d3a0d1df0380e17419986a8d95a5a211ad88c9c22c0"
+    }
+   ],
+   "note": "20th CPhO, first round (2003): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2001,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2001_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/18-1.pdf",
+     "bytes": 484328,
+     "sha256": "9b6bbc3cfcd260cf4efd18c9f05b004471debd51a3c09b1ebd09787e57e16d08"
+    }
+   ],
+   "note": "18th CPhO, first round (2001): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 2000,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_2000_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/17-1.pdf",
+     "bytes": 347867,
+     "sha256": "a77386b9b85aff8b7bafb86e580082fa01e9aade6db44880b2b936bd3410fac8"
+    }
+   ],
+   "note": "17th CPhO, first round (2000): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1999,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1999_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/16-1.pdf",
+     "bytes": 225702,
+     "sha256": "914a3cce65e2bdc2938eaf0820bc9da9dce5b783fdeed480bbb04a5033e8af4d"
+    }
+   ],
+   "note": "16th CPhO, first round (1999): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1998,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1998_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/15-1.pdf",
+     "bytes": 494941,
+     "sha256": "fd3ccfebacd144ac83e408dd41bb1738908d9dd13c8adb5f825d88e38eadcd3c"
+    }
+   ],
+   "note": "15th CPhO, first round (1998): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1997,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1997_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/14-1.pdf",
+     "bytes": 301066,
+     "sha256": "843ef5735af41e4496481d18773b546d64468c38ead6b7ea7b9794fd3ee9a734"
+    }
+   ],
+   "note": "14th CPhO, first round (1997): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1992,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1992_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/9-1.pdf",
+     "bytes": 217236,
+     "sha256": "fb03b810d1937b87681896980a370f8df75ab09c8f5bca832467b2e3689628c2"
+    }
+   ],
+   "note": "9th CPhO, first round (1992): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1990,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1990_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/7-1.pdf",
+     "bytes": 162626,
+     "sha256": "de8dc95e91132372f4ed4f8f405274ce0e798af6178f8b5f60f08fb17a6c2cc6"
+    }
+   ],
+   "note": "7th CPhO, first round (1990): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1989,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1989_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/6-1.pdf",
+     "bytes": 140523,
+     "sha256": "73872a229057c3b27431bef0ea369386980020dfcf6f08cdbd399dde3eac68a8"
+    }
+   ],
+   "note": "6th CPhO, first round (1989): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1988,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1988_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/5-1.pdf",
+     "bytes": 175788,
+     "sha256": "200e92086239894d689d9bcfd4a834146c8c1469a1f3e120872ba82d9b21896c"
+    }
+   ],
+   "note": "5th CPhO, first round (1988): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1987,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1987_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/4-1.pdf",
+     "bytes": 167242,
+     "sha256": "e672584560620702ad4e7c388c962e9feebe8b4511ab7e85bc9a82a835b987d4"
+    }
+   ],
+   "note": "4th CPhO, first round (1987): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1986,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1986_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/3-1.pdf",
+     "bytes": 140480,
+     "sha256": "34550304164452b7ad89ce4cadce5f4060b9658b425341fb693b18feb0b901ac"
+    }
+   ],
+   "note": "3rd CPhO, first round (1986): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1985,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1985_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/2-1.pdf",
+     "bytes": 150271,
+     "sha256": "59beba340a233076fa453370a68575e807748e2c770299e15d0d85d43abe056a"
+    }
+   ],
+   "note": "2nd CPhO, first round (1985): the paper, statements only (USTC, Ye Bangjiao)."
+  },
+  {
+   "y": 1984,
+   "host": {
+    "ko": "중국",
+    "en": "China"
+   },
+   "cc": "cn",
+   "source_page": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/",
+   "problems": [],
+   "files": [
+    {
+     "file": "CPhOP_1984_T_ZH.pdf",
+     "part": "T",
+     "kind": "paper",
+     "lang": "ZH",
+     "url": "http://staff.ustc.edu.cn/~bjye/ye/nationalphys/1-1.pdf",
+     "bytes": 153660,
+     "sha256": "c1c5a9ada7aca0a689ba8d86bd97484687a5dca8ce410dba7ba50529f8e7847c"
+    }
+   ],
+   "note": "1st CPhO, first round (1984): the paper, statements only (USTC, Ye Bangjiao)."
   }
  ],
  "missing": [
   {
-   "y": 2017,
-   "why": "USTC file 34-1.pdf holds only the reference solutions and marking scheme, no statements; official site has .doc only"
+   "y": 2026,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2025,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2024,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2023,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2022,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2021,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2020,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2019,
+   "why": "no paper found: the official site (cpho.pku.edu.cn) has no first-round paper after 2018, and no official or university PDF was found (only commercial study-material sites)"
+  },
+  {
+   "y": 2013,
+   "why": "the official site links the 30th first round to www2.phy.pku.edu.cn (30-1.doc), a host that no longer resolves; the USTC copy (30-1.pdf) returns 404"
+  },
+  {
+   "y": 2002,
+   "why": "19th CPhO: neither the official site nor the USTC archive has the first-round paper"
+  },
+  {
+   "y": 1996,
+   "why": "13th CPhO: neither the official site nor the USTC archive has the first-round paper"
+  },
+  {
+   "y": 1995,
+   "why": "12th CPhO: neither the official site nor the USTC archive has the first-round paper"
+  },
+  {
+   "y": 1994,
+   "why": "11th CPhO: neither the official site nor the USTC archive has the first-round paper"
+  },
+  {
+   "y": 1993,
+   "why": "10th CPhO: neither the official site nor the USTC archive has the first-round paper"
+  },
+  {
+   "y": 1991,
+   "why": "8th CPhO: the USTC file 8-1.pdf returns 404; not on the official site"
   }
  ]
 }

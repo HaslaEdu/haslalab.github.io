@@ -4,10 +4,13 @@
 Run by .github/workflows/theory-pdfs.yml with GH_TOKEN set (the workflow's own token, contents: write); it needs the
 gh command.  For every file: skipped when the release already holds an asset of that name; otherwise downloaded from
 its source, checked to be a PDF and uploaded.  A source that fails is reported and left for the next run.
+A file with "converted" (a path under tools/theory/converted/) is a PDF made from a .doc/.docx original (its "url"):
+the committed PDF is uploaded as it is, so the release serves the same bytes ("sha256") that were transcribed.
 """
 import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -67,6 +70,17 @@ def main():
                     continue
                 if name in assets(tag):
                     skipped += 1
+                    continue
+                if f.get('converted'):
+                    local = os.path.join(tmp, name)   # the asset takes the file's name; one PDF may serve as paper and solution
+                    shutil.copyfile(os.path.join(ROOT, f['converted']), local)
+                    r = gh('release', 'upload', tag, local, check=False)
+                    os.remove(local)
+                    if r.returncode:
+                        failed.append((name, f['converted'], 'upload: ' + r.stderr.strip()[:160]))
+                    else:
+                        assets(tag).add(name)
+                        done.append(name)
                     continue
                 local = os.path.join(tmp, name)
                 err = fetch(f['url'], local)
