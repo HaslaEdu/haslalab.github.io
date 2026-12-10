@@ -133,11 +133,15 @@ const arIsMonth = value => /^\d{4}-(?:0[1-9]|1[0-2])$/.test(value || "");
 const arIsPeriod = value => arIsMonth(value) || /^\d{4}-W\d{2}$/.test(value || "");
 const arPeriodId = value => typeof value === "string" ? value : value?.period || value?.month || value?.week || "";
 const arPeriodQuery = value => arIsPeriod(value) ? "&" + (arIsMonth(value) ? "month=" : "week=") + encodeURIComponent(value) : "";
+/* text the page translator cannot reach (a textarea's placeholder), in the reader's language */
+const arLx = s => lang === "en" && typeof LX === "function" ? LX(s) : s;
 function arPeriodLabel(value) {
   const period = arPeriodId(value);
   if (!arIsMonth(period)) return period;
   const [year, month] = period.split("-").map(Number);
-  return lang === "ko" ? `${year}년 ${month}월` : new Intl.DateTimeFormat("en", {year: "numeric", month: "long", timeZone: "Asia/Seoul"}).format(new Date(Date.UTC(year, month - 1, 1)));
+  /* another reader language (zh, ja, …) gets the month in its own words; the English page stays "November 2026" */
+  const locale = lang === "en" && typeof uiLang === "string" && /^[a-z]{2}$/.test(uiLang) && uiLang !== "ko" ? uiLang : "en";
+  return lang === "ko" ? `${year}년 ${month}월` : new Intl.DateTimeFormat(locale, {year: "numeric", month: "long", timeZone: "Asia/Seoul"}).format(new Date(Date.UTC(year, month - 1, 1)));
 }
 function arDate(s) { const D = new Date((s + 9 * 3600) * 1000); return (D.getUTCMonth() + 1) + "." + D.getUTCDate(); }
 function arDeadline(s) {
@@ -788,7 +792,7 @@ function arBindMonthlyCapture(root,p,alive,{scanId=null,onChange=()=>{},onBusy=(
 }
 function arMonthlyAnswerHtml(p, ocrOn) {
   const T = arT(), S = arSheetT(), signed = !!cm.me, attempts = p.attempts, exhausted = attempts?.remaining === 0;
-  return `<h3>${S.h}</h3><div class="arsheet-top"><a class="cmbtn sm" href="sim/monthly-answer-sheet.html?id=${p.id}&lang=${lang}" target="_blank" rel="noopener">${S.print} ↗</a>
+  return `<h3>${S.h}</h3><div class="arsheet-top"><a class="cmbtn sm" href="sim/monthly-answer-sheet.html?id=${p.id}&lang=${lang}${lang==="en"&&typeof uiLang==="string"&&/^[a-z]{2}$/.test(uiLang)&&uiLang!=="en"&&uiLang!=="ko"?"&tl="+uiLang:""}" target="_blank" rel="noopener">${S.print} ↗</a>
       <b class="artries" id="arSheetAttempts">${Number.isInteger(attempts?.remaining) ? S.remaining(attempts.remaining) : S.total}</b></div>
     <p class="arnote">${S.help}</p><p class="arnote">${S.used} ${S.bestOnly}</p>
     <p class="arnote">${S.release(p.closes_at ? arDeadline(p.closes_at + 1) : "")}</p><p class="arnote">${S.authorship}</p><p class="arnote">${S.retained}</p>
@@ -800,9 +804,9 @@ function arMonthlyAnswerHtml(p, ocrOn) {
       <div class="arsheet-typed">
       ${p.answerSheet.parts.map(part => `<fieldset class="aranswer-part" data-sheet-part="${esc(part.id)}" ${!signed || exhausted ? "disabled" : ""}>
         <legend>${esc(arSheetPartLabel(part))}<span>${part.points}${T.pts}</span></legend>
-        <label>${S.answer}<textarea data-sheet-answer="${esc(part.id)}" rows="2" maxlength="4000" placeholder="${esc(S.answerHint)}"></textarea></label>
+        <label>${S.answer}<textarea data-sheet-answer="${esc(part.id)}" rows="2" maxlength="4000" placeholder="${esc(arLx(S.answerHint))}"></textarea></label>
         <div class="arsheet-preview" data-sheet-answer-preview="${esc(part.id)}" aria-label="${S.preview}"></div>
-        <label>${S.working}<textarea data-sheet-working="${esc(part.id)}" rows="6" maxlength="16000" placeholder="${esc(S.workingHint)}"></textarea></label>
+        <label>${S.working}<textarea data-sheet-working="${esc(part.id)}" rows="6" maxlength="16000" placeholder="${esc(arLx(S.workingHint))}"></textarea></label>
         <div class="arsheet-preview" data-sheet-working-preview="${esc(part.id)}" aria-label="${S.preview}"></div>
       </fieldset>`).join("")}
       </div>
@@ -935,7 +939,9 @@ function arBindMonthlyAnswer(root, p, alive, ocrOn) {
 }
 function arMonthlyExperimentHtml(p) {
   if(p.answerSheet?.key!=="pressure-wave-experiment-v1")return `<div class="arstmt" id="arStmt">${arPublishedText(p.body)}</div>`;
-  const en=lang==="en",src=`sim/monthly-pressure-wave/index.html?embed=1&id=${Number(p.id)}&lang=${en?"en":"ko"}&view=cmd`;
+  /* a reader language other than Korean or English goes along as tl: the frame is drawn in English and site-i18n.js swaps its text */
+  const en=lang==="en",ui=typeof uiLang==="string"?uiLang:lang,tl=en&&ui!=="ko"&&ui!=="en"&&/^[a-z]{2}$/.test(ui)?"&tl="+ui:"";
+  const src=`sim/monthly-pressure-wave/index.html?embed=1&id=${Number(p.id)}&lang=${en?"en":"ko"}${tl}&view=cmd`;
   return `<div class="ar-experiment" data-mode="problem">
     <div class="ar-experiment-toolbar" role="group" aria-label="${en?"Problem and apparatus view":"문제와 실험 화면"}">
       <button type="button" class="cmbtn sm" data-experiment-mode="problem" aria-pressed="true" aria-controls="arStmt">${en?"Problem":"문제"}</button>
@@ -995,7 +1001,7 @@ async function arProblem(root, alive, id,preloaded) {
   const p = j.problem, now = Math.floor(Date.now() / 1000), ocrOn = j.health && j.health.ocr;
   if(j.vision||j.health?.vision)p.vision=j.vision||j.health.vision;
   root.innerHTML = `
-    <div class="arcrumb"><a href="#/monthly/${esc(arPeriodId(p))}">← ${T.weekH} ${esc(arPeriodLabel(p))}</a></div>
+    <div class="arcrumb"><a href="#/monthly/${esc(arPeriodId(p))}">← <span>${T.weekH}</span> ${esc(arPeriodLabel(p))}</a></div>
     <div class="arprob">
       <div class="arph"><span class="arno">${p.no}</span><div><h1>${esc(p.title)}</h1>
         <div class="armeta">${arProblemKindBadge(p)}<span>${arSubject(p.subject)}</span>${arLevel(p.level)}<span>${esc(tierName(p.level))}</span>
@@ -1017,7 +1023,7 @@ async function arProblem(root, alive, id,preloaded) {
           </div>
           <div class="arshot" hidden><img alt=""></div>
           <p class="arinfo" hidden></p>
-          <textarea name="a" rows="12" maxlength="12000" placeholder="${T.essayPh}"></textarea>
+          <textarea name="a" rows="12" maxlength="12000" placeholder="${esc(arLx(T.essayPh))}"></textarea>
           <div class="arprevh">${T.preview}</div><div class="arprev" id="arPrev"></div>
           <button class="cmbtn pri" type="submit">${T.submit}</button></form>`}`}
       <div id="arOut"></div>

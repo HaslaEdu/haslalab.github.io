@@ -2,6 +2,11 @@
 const $=id=>document.getElementById(id),screen=$('screen'),q=new URLSearchParams(location.search);
 const lang=q.get('lang')==='en'?'en':'ko';
 const embedded=q.get('embed')==='1';
+/* a reader language other than Korean or English (?lang=en&tl=zh): the page is drawn in English and ../../site-i18n.js
+   swaps its text; the terminal's own lines (pre, which the swapper leaves alone) go through T */
+const I18N=window.HL_I18N,tl=q.get('tl')||'',translating=lang==='en'&&!!I18N?.isLang?.(tl)&&tl!=='ko'&&tl!=='en';
+if(translating)await Promise.race([I18N.ready,new Promise(r=>setTimeout(r,3000))]);
+const T=s=>translating?I18N.t(s,tl):s;
 let problemId=Number(q.get('id')),inside=false,revision=0,sessionId=null,busy=false;
 let accountChanged=false;
 const validProblemId=()=>Number.isSafeInteger(problemId)&&problemId>0;
@@ -11,7 +16,7 @@ let apiBase='https://haslalab-community-edge.haslalab.workers.dev';
 try{apiBase=(localStorage.getItem('hlCmApi')||apiBase).replace(/\/+$/,'');}catch{}
 if(apiBase==='https://haslalab-community.haslalab.workers.dev')apiBase='https://haslalab-community-edge.haslalab.workers.dev';
 const ownerToken=(()=>{try{return localStorage.getItem('hlCmTok')||'';}catch{return '';}})();
-const message={ko:{busy:'장치에 연결하는 중…',login:'계측하려면 하슬라랩에 로그인하세요.',changed:'다른 창에서 측정 기록이 바뀌었습니다. 기록을 다시 불러왔습니다. 명령어를 확인한 뒤 실행하세요.',network:'연결을 확인한 뒤 같은 명령어를 다시 실행하세요.',retry:'미완료 요청이 있습니다. 같은 명령어를 다시 입력하면 중복 측정 없이 결과를 확인합니다.'},en:{busy:'Connecting to the apparatus…',login:'Sign in to HaslaLab to use the apparatus.',changed:'The measurements changed in another tab. Records have been refreshed. Review them before running the command again.',network:'Check the connection and retry the same command.',retry:'A request is pending. Repeat the same command to retrieve its result without another measurement.'}}[lang];
+const message=Object.fromEntries(Object.entries({ko:{busy:'장치에 연결하는 중…',login:'계측하려면 하슬라랩에 로그인하세요.',changed:'다른 창에서 측정 기록이 바뀌었습니다. 기록을 다시 불러왔습니다. 명령어를 확인한 뒤 실행하세요.',network:'연결을 확인한 뒤 같은 명령어를 다시 실행하세요.',retry:'미완료 요청이 있습니다. 같은 명령어를 다시 입력하면 중복 측정 없이 결과를 확인합니다.'},en:{busy:'Connecting to the apparatus…',login:'Sign in to HaslaLab to use the apparatus.',changed:'The measurements changed in another tab. Records have been refreshed. Review them before running the command again.',network:'Check the connection and retry the same command.',retry:'A request is pending. Repeat the same command to retrieve its result without another measurement.'}}[lang]).map(([k,v])=>[k,T(v)]));
 function line(value,kind=''){const n=document.createElement('pre');n.className='entry '+kind;n.textContent=value;screen.append(n);fullLog.push(value);screen.scrollTop=screen.scrollHeight;}
 function setPrompt(){ $('prompt').textContent=inside?'waterhammer> ':'student@haslalab:~/experiment$ ';}
 function math(el,text){
@@ -38,15 +43,17 @@ function commandState(){
  $('command').disabled=busy||blocked;
  if(embedded){$('downloadCsv').disabled=blocked;$('downloadAllCsv').disabled=blocked;}
 }
+/* the page is written in Korean; in English every label is set here, the frame's and the standalone viewer's alike */
+if(lang==='en'){
+ $('embeddedLogin').textContent='Sign in';$('command').setAttribute('aria-label','Experiment command');
+ $('terminal').setAttribute('aria-label','Experiment command terminal');$('screen').setAttribute('aria-label','Experiment log');
+ $('theme').setAttribute('aria-label','Switch colour mode');document.querySelector?.('header nav')?.setAttribute('aria-label','Experiment views');
+ $('clear').textContent='Clear screen';$('saveLog').textContent='Save log';$('downloadCsv').textContent='Latest trace CSV';$('downloadAllCsv').textContent='All records CSV';
+}
 if(embedded){
  document.documentElement.lang=lang;
  $('embeddedLogin').href='../../?lang='+lang+'#/login';
  $('embeddedLogin').onclick=()=>{try{sessionStorage.setItem('hlCmBack','#/monthly/p/'+problemId);}catch{}};
- if(lang==='en'){
-  $('embeddedLogin').textContent='Sign in';$('command').setAttribute('aria-label','Experiment command');
-  $('terminal').setAttribute('aria-label','Experiment command terminal');$('screen').setAttribute('aria-label','Experiment log');
-  $('clear').textContent='Clear screen';$('saveLog').textContent='Save log';$('downloadCsv').textContent='Latest trace CSV';$('downloadAllCsv').textContent='All records CSV';
- }
  window.addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin)return;
   if(event.data?.type==='haslalab-experiment-theme'&&['dark','light'].includes(event.data.theme))document.body.dataset.theme=event.data.theme;
@@ -56,7 +63,7 @@ if(embedded){
   let token;try{token=localStorage.getItem('hlCmTok')||'';}catch{return;}
   if(token===ownerToken)return;
   accountChanged=true;inside=false;pending=null;setPrompt();commandState();
-  embeddedNotice(lang==='ko'?'로그인 정보가 바뀌었습니다. 문제 페이지를 새로고침하세요.':'Your sign-in changed. Reload the problem page.');
+  embeddedNotice(lang==='ko'?'로그인 정보가 바뀌었습니다. 문제 페이지를 새로고침하세요.':T('Your sign-in changed. Reload the problem page.'));
  });
 }
 function plot(trace){
@@ -91,7 +98,7 @@ async function accept(command){
  const input=command.trim();if(!input||busy||embedded&&(!validProblemId()||!ownerToken||accountChanged))return;commandHistory.push(input);historyIndex=commandHistory.length;
  line($('prompt').textContent+input,'typed');
  if(input==='clear'){screen.replaceChildren();return;}
- if(!inside){if(input==='ls')line('waterhammer');else if(['./waterhammer','waterhammer','waterhammer.exe'].includes(input)){try{busy=true;if(embedded)commandState();if(await restore()){inside=true;setPrompt();embeddedNotice('');line('Water-hammer laboratory\nL = 120.0 m | sensors S0-S7 | 0.10 ms sampling\nhelp');}}catch(error){line(error.code==='login_required'?message.login:message.network,'error');if(embedded&&error.code==='login_required')embeddedNotice(message.login,true);else if(embedded&&error.code==='account_changed'){accountChanged=true;embeddedNotice(lang==='ko'?'로그인 정보가 바뀌었습니다. 문제 페이지를 새로고침하세요.':'Your sign-in changed. Reload the problem page.');}}finally{busy=false;if(embedded)commandState();}}else if(input==='help')line('ls\n./waterhammer\nclear');else line(input+': command not found','error');return;}
+ if(!inside){if(input==='ls')line('waterhammer');else if(['./waterhammer','waterhammer','waterhammer.exe'].includes(input)){try{busy=true;if(embedded)commandState();if(await restore()){inside=true;setPrompt();embeddedNotice('');line(T('Water-hammer laboratory')+'\nL = 120.0 m | sensors S0-S7 | 0.10 ms sampling\nhelp');}}catch(error){line(error.code==='login_required'?message.login:message.network,'error');if(embedded&&error.code==='login_required')embeddedNotice(message.login,true);else if(embedded&&error.code==='account_changed'){accountChanged=true;embeddedNotice(lang==='ko'?'로그인 정보가 바뀌었습니다. 문제 페이지를 새로고침하세요.':T('Your sign-in changed. Reload the problem page.'));}}finally{busy=false;if(embedded)commandState();}}else if(input==='help')line('ls\n./waterhammer\nclear');else line(input+': command not found','error');return;}
  if(['exit','quit'].includes(input)){inside=false;setPrompt();return;}
  if(pending&&pending.command!==input){line(message.retry,'notice');return;}
  pending ||= {command:input,revision,request_id:crypto.randomUUID()};
@@ -99,17 +106,17 @@ async function accept(command){
  try{const data=await api('POST',`/problems/${problemId}/experiment`,pending);pending=null;revision=data.revision;sessionId=data.session_id;const r=data.result;
   if(r.clear)screen.replaceChildren();else line(r.text,r.ok?'':'error');if(r.trace)plot(r.trace);if(r.csv)download(r.csv,r.filename,'text/csv;charset=utf-8');
   $('status').textContent=lang==='ko'?'측정 기록이 계정에 저장됩니다.':'Measurements are saved to your account.';
- }catch(error){if(error.code==='experiment_changed'){pending=null;await restore();line(message.changed,'notice');}else if(error.code==='account_changed'){pending=null;line(lang==='ko'?'로그인 정보가 바뀌었습니다. 페이지를 새로고침한 뒤 장치를 다시 여세요.':'Your sign-in changed. Reload this page and reopen the apparatus.','error');}else if(error.code==='login_required'){pending=null;line(message.login,'error');}else if(error.code==='experiment_command_limit'){pending=null;line(lang==='ko'?'명령 기록 한도에 도달했습니다. 저장한 측정 자료로 답안을 작성하세요.':'The command-history limit has been reached. Use your saved measurements to complete the answer sheet.','error');}else if(error.code&&error.status<500&&![408,429].includes(error.status)&&!['TypeError','NetworkError'].includes(error.code)){pending=null;line(error.message||error.code,'error');}else line(message.network+' '+message.retry,'error');}
+ }catch(error){if(error.code==='experiment_changed'){pending=null;await restore();line(message.changed,'notice');}else if(error.code==='account_changed'){pending=null;line(lang==='ko'?'로그인 정보가 바뀌었습니다. 페이지를 새로고침한 뒤 장치를 다시 여세요.':T('Your sign-in changed. Reload this page and reopen the apparatus.'),'error');}else if(error.code==='login_required'){pending=null;line(message.login,'error');}else if(error.code==='experiment_command_limit'){pending=null;line(lang==='ko'?'명령 기록 한도에 도달했습니다. 저장한 측정 자료로 답안을 작성하세요.':T('The command-history limit has been reached. Use your saved measurements to complete the answer sheet.'),'error');}else if(error.code&&error.status<500&&![408,429].includes(error.status)&&!['TypeError','NetworkError'].includes(error.code)){pending=null;line(error.message||error.code,'error');}else line(message.network+' '+message.retry,'error');}
  finally{busy=false;commandState();$('command').focus();}
 }
 $('bar').onsubmit=e=>{e.preventDefault();const input=$('command').value;$('command').value='';void accept(input);};
 $('command').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.max(0,Math.min(commandHistory.length,historyIndex+(e.key==='ArrowUp'?-1:1)));$('command').value=commandHistory[historyIndex]||'';}if(e.ctrlKey&&e.key.toLowerCase()==='c'){e.preventDefault();if(!busy){inside=false;setPrompt();$('command').value='';line('^C');}}};
 $('clear').onclick=()=>{screen.replaceChildren();$('command').focus();};$('saveLog').onclick=()=>download(fullLog.join('\n\n'),'waterhammer-log.txt');
 $('downloadCsv').onclick=()=>{if(inside)void accept('export');else line(message.login,'notice');};$('downloadAllCsv').onclick=()=>{if(inside)void accept('export all');else line(message.login,'notice');};
-line('HaslaLab Experimental Laboratory\n\n./waterhammer');
+line(T('HaslaLab Experimental Laboratory')+'\n\n./waterhammer');
 if(embedded){
  mode(true,false);
- if(!validProblemId())embeddedNotice(lang==='ko'?'실험 정보를 확인할 수 없습니다. 월별 문제에서 장치를 다시 여세요.':'The experiment could not be identified. Reopen the apparatus from the monthly problem.');
+ if(!validProblemId())embeddedNotice(lang==='ko'?'실험 정보를 확인할 수 없습니다. 월별 문제에서 장치를 다시 여세요.':T('The experiment could not be identified. Reopen the apparatus from the monthly problem.'));
  else if(!ownerToken)embeddedNotice(message.login,true);
  else await accept('./waterhammer');
  commandState();

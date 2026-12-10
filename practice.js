@@ -137,6 +137,8 @@
   window.HL_PAGE_COPY=copy;   /* the strings, for the translation catalogue (tools/i18n) */
   const tx=en=>state.lang==='en'||state.lang==='ko'?en:(I18N().t?.(en,state.lang)??en);
   const tr=k=>copy[state.lang]?.[k]??tx(copy.en[k]);
+  /* a language's name in the reader's language (Korean and English pages keep the names as written: 한국어, English, Magyar) */
+  const langLabel=(code,own)=>{if(state.lang==='ko'||state.lang==='en')return own;try{return new Intl.DisplayNames([state.lang],{type:'language'}).of(code)||own;}catch(e){return own;}};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const store={
     read(){try{return JSON.parse(localStorage.getItem('hlPractice')||'{}')||{};}catch(e){return {};}},
@@ -259,7 +261,9 @@
   /* how the last answer moved the rating, shown after it: "+4.8" */
   const moveText=()=>{const m=state.lastMove,s=state.session;if(!m||!isDaily(s)||s.current?.id!==m.id||!Number.isFinite(m.delta))return '';
     return ' '+(m.delta>0?'+':m.delta<0?'−':'±')+Math.abs(m.delta);};
-  const dailyText=()=>`${tr('dLevel')}: ${H.dailyLabel(saved.dailyR[curLv()],curLv(),state.lang==='ko'?'ko':'en').text}${moveText()}`;
+  /* the daily difficulty as words and a rating; the English words (easy, medium …) are looked up for the other languages */
+  const dLabelText=(d,lv)=>{const x=H.dailyLabel(d,lv,state.lang==='ko'?'ko':'en');return state.lang==='ko'||state.lang==='en'?x.text:tx(x.word)+' '+x.rating+(x.arrow?' '+x.arrow:'');};
+  const dailyText=()=>`${tr('dLevel')}: ${dLabelText(saved.dailyR[curLv()],curLv())}${moveText()}`;
   /* the problem relative to the learner: its predicted chance from the level's rating (pulled towards the unit's) and the
      problem's own rating */
   function probOf(item){
@@ -270,7 +274,7 @@
     const p=probOf(item);if(p==null)return '';const L=H.probLabel(p,state.lang==='ko'?'ko':'en');
     /* the problem's own rating, on the same scale as the learner's (as Elo sites show it), then the predicted chance */
     const r=H.shownRating(Number.isFinite(item.r)?item.r:itemRating(item)),ko=state.lang==='ko';
-    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(ko?`문제 레이팅 ${r} · ${tr('dPred')} ${L.pct}%`:`Problem rating ${r} · ${tr('dPred')} ${L.pct}%`)}">${esc(L.word)} <b class="dprob-r">${r}</b> · ${esc(tr('dPred'))} ${L.pct}%</span>`;
+    return `<span class="lvl dprob d-${L.band}" id="dprob" title="${esc(ko?`문제 레이팅 ${r} · ${tr('dPred')} ${L.pct}%`:`${tx('Problem rating')} ${r} · ${tr('dPred')} ${L.pct}%`)}">${esc(tx(L.word))} <b class="dprob-r">${r}</b> · ${esc(tr('dPred'))} ${L.pct}%</span>`;
   }
   /* a new learner (or a new level) starts at medium */
   function dailyEnsure(level){if(!saved.dailyR[level]){saved.dailyR[level]={r:H.dailyStart(level),n:0,dir:0,at:Math.floor(Date.now()/1000)};}}
@@ -764,7 +768,7 @@
   }
   function paperShow(item){
     const s=state.session,daily=isDaily(s),ko=state.lang==='ko',pref=ko&&item.paperKo?item.paperKo:item.paper,sol=ko&&item.solKo?item.solKo:item.sol;
-    const langs=[[item.paper,'English'],...(item.paperKo?[[item.paperKo,'한국어']]:[])].filter(([u])=>u);
+    const langs=[[item.paper,langLabel('en','English')],...(item.paperKo?[[item.paperKo,langLabel('ko','한국어')]]:[])].filter(([u])=>u);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
       <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>${diagBanner(s)}
       ${item.whole?`<p class="src pwhole">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
@@ -840,7 +844,7 @@
   async function contestShow(key,skipId,fixed){
     const c=state.contests.find(x=>x.key===key);if(!c){contestHome();return;}
     const items=await contestItems(key);
-    const L={ko:'한국어',en:'English',hu:'Magyar'},safe=u=>PDF_HOST.test(u||'')?u:'';
+    const L={ko:langLabel('ko','한국어'),en:langLabel('en','English'),hu:langLabel('hu','Magyar')},safe=u=>PDF_HOST.test(u||'')?u:'';
     const s=fixed?state.session:null;
     let item=null,p;
     if(fixed){item=fixed;p=c.problems.find(x=>x.id===item.pdf);if(!p){next();return;}}
@@ -858,8 +862,8 @@
     const sols=Object.entries(p.sols||{}).filter(([,u])=>safe(u));
     /* paper codes read as words: T theory, Ti the invitational round's theory, T1… the first paper; T3 inside a paper is problem 3 */
     const paperName=k=>{const ko=state.lang==='ko',m=String(k||'').match(/^T(\d*)(i?)$/);if(!m)return k;
-      const inv=m[2]?(ko?'초청 라운드 ':'Invitational '):'';return inv+(m[1]?(ko?`이론 ${m[1]}`:`Theory ${m[1]}`):(ko?'이론':'Theory'));};
-    const probName=k=>{const m=String(k||'').match(/^T?(\d+)$/);return m?(state.lang==='ko'?`${m[1]}번`:`Problem ${m[1]}`):k;};
+      const inv=m[2]?(ko?'초청 라운드 ':'Invitational '):'',out=inv+(m[1]?(ko?`이론 ${m[1]}`:`Theory ${m[1]}`):(ko?'이론':'Theory'));return ko?out:tx(out);};
+    const probName=k=>{const m=String(k||'').match(/^T?(\d+)$/);return m?(state.lang==='ko'?`${m[1]}번`:tx(`Problem ${m[1]}`)):k;};
     const label=item?`${item.year} · ${paperName(p.key)}${item.key&&item.key!==p.key?' · '+probName(item.key):''}`:`${p.year} · ${paperName(p.key)}`;
     const title=item?.title||p.title||'';
     const blocksHtml=bs=>bs.map(b=>b.f?`<figure><img src="practice/contest/fig/${encodeURIComponent(b.f)}" width="${b.w}" height="${b.h}" alt="" loading="lazy"></figure>`:textHtml(b.t)).join('');
@@ -1007,7 +1011,7 @@
         ${notes.length?`<p class="src dnote" id="dNote">${tr('dLoosened')}: ${notes.map(n=>tr('dL_'+n)).join(', ')}</p>`:''}
         <p class="src">${Object.entries(counts).map(([k,n])=>`${why[k]} ${n}`).join(' · ')}${weakUnits.length?` · ${tr('focus')}: ${weakUnits.map(u=>esc(unitPlace(u))).join(', ')}`:''}</p>
         <p class="dmixline">${esc(mixLine(prefsNow().mix))}</p>
-        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span>${i.dfmt?` <span class="dfmt f-${i.dfmt}">${tr('dFmtTag_'+i.dfmt)}</span>`:''} ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(L.word)} · ${L.pct}%</small></li>`;}).join('')}</ol>
+        <ol class="todaylist">${chosen.map(i=>{const L=H.probLabel(probOf(i),state.lang==='ko'?'ko':'en');return `<li><span class="tag ${i.why}">${why[i.why]}</span>${i.dfmt?` <span class="dfmt f-${i.dfmt}">${tr('dFmtTag_'+i.dfmt)}</span>`:''} ${esc(itemPlace(i))} <small class="dprob d-${L.band}">${esc(tx(L.word))} · ${L.pct}%</small></li>`;}).join('')}</ol>
         <div class="actions"><button type="button" class="primary" id="startToday"${chosen.length?'':' disabled'}>${tr('startToday')}</button>${window.HL_SHARE?HL_SHARE.embedButton('daily',state.lang,'mini'):''}</div>
       </section>
       <div class="areas suggest">
@@ -1338,7 +1342,7 @@
     /* a country with its own syllabus: that first, AP with the other exams */
     if(cur)for(const k of R.exam)mine.delete(k);
     const first=[...(cur?[cur]:[]),...tracks.filter(t=>mine.has(t.key))],rest=tracks.filter(t=>!mine.has(t.key));
-    $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(cur?nameOf(cur.name):pickName(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
+    $('app').innerHTML=`<p class="pick">${tr('trackPick')}</p>${first.length?`<h3 class="trackhead">${tr('myExams')} · ${esc(cur?nameOf(cur.name):nameOf(R.name))}</h3><div class="areas">${first.map(card).join('')}</div>`:''}
       ${rest.length?`<details class="alt otherexams"${first.length?'':' open'}><summary>${tr('otherExams')}</summary><div class="areas">${rest.map(card).join('')}</div></details>`:''}`;
     $('app').querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>trackStart(b.dataset.track,b.dataset.syl));
     reportHeight();
@@ -2603,7 +2607,7 @@
     if(R){for(const [lv,d] of Object.entries(R.daily||{}))if(dailyKeyOk(lv)&&Number.isFinite(d?.rating))saved.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};
       const k=saved.skills[ctx.unit];if(Number.isFinite(R.unit_after))saved.skills[ctx.unit]={unit:ctx.unit,n:0,right_n:0,...(k||{}),rating:R.unit_after,last_at:Math.floor(Date.now()/1000)};
       if(isDaily(s)&&R.level)state.lastMove={id:s.current?.id,delta:Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta),source:'graded'};}
-    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(H.dailyLabel(saved.dailyR[R.level],R.level,state.lang==='ko'?'ko':'en').text)} ${(d=>`<b>${d>0?'+':d<0?'−':'±'}${Math.abs(d)}</b>`)(Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta))} <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
+    const rateLine=R&&R.level?`<p class="wrate" id="wRate">${esc(tr('dLevel'))}: ${esc(dLabelText(saved.dailyR[R.level],R.level))} ${(d=>`<b>${d>0?'+':d<0?'−':'±'}${Math.abs(d)}</b>`)(Number.isFinite(R.before)&&Number.isFinite(R.after)?H.listDelta(R.before,R.after):Math.round(R.delta))} <small>${esc(tr('dPred'))} ${Math.round(100*R.p)}% → ${esc(tr('dGot'))} ${Math.round(100*R.s)}%</small></p>`:'';
     let gain=0,note='';
     if(!was){
       gain=Math.round(H.gradedGain(H.baseXp(ctx.xpItem),band,W.bandSeen)*(isDaily(s)?H.hintMult(s.hints):1));
@@ -2892,11 +2896,16 @@
     if(await curTrack().catch(()=>null))return state.trackData.cur;
     return (await Promise.all(['ap1','ap2'].map(k=>trackItems(k).catch(()=>[])))).flat();
   }
+  /* a level's sources, each translated on its own; a country's syllabus line is a template around the syllabus name */
+  const hasTx=h=>{const m=/^Practice problems in the (.+) syllabus$/.exec(h);return m?tx('Practice problems in the {name} syllabus').replace('{name}',tx(m[1])):tx(h);};
   function levelCards(cur){
     /* each level lists what it holds today; sources still being added are not shown */
-    return levelsHere().map((L,n)=>{const has=L.has[state.lang]||L.has.en;
-      return `<button type="button" class="unit lvcard${L.key===cur?' cur':''}" data-level="${L.key}" aria-pressed="${L.key===cur}"><span class="lvno">${n+1}</span><span class="name"><b>${esc(nameOf(L.name))}</b><small>${tr('lvHas')}: ${has.map(esc).join(' · ')}</small>${L.bank?`<small>${tr('lvBankNote')}</small>`:''}</span></button>`;}).join('');
+    return levelsHere().map((L,n)=>`<button type="button" class="unit lvcard${L.key===cur?' cur':''}" data-level="${L.key}" aria-pressed="${L.key===cur}"><span class="lvno">${n+1}</span><span class="name">${lvCardName(L)}</span></button>`).join('');
   }
+  const lvCardName=L=>{const has=L.has[state.lang]||L.has.en;return `<b>${esc(nameOf(L.name))}</b><small>${tr('lvHas')}: ${has.map(h=>esc(hasTx(h))).join(' · ')}</small>${L.bank?`<small>${tr('lvBankNote')}</small>`:''}`;};
+  /* the cards can be drawn before the translation dictionary has loaded: redraw their text (not the buttons) once it has */
+  I18N().ready?.then(ok=>{if(!ok)return;const by=Object.fromEntries(levelsHere().map(L=>[L.key,L]));
+    document.querySelectorAll('#app .lvcard[data-level]').forEach(b=>{const L=by[b.dataset.level],n=L&&b.querySelector('.name');if(n)n.innerHTML=lvCardName(L);});});
   function levelHome(){
     state.mode='level';state.session=null;paintTabs();paintStats();tellUnit('');
     $('app').innerHTML=`<section class="session onboard"><div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${tr('lvTitle')}</span></div>
