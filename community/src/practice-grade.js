@@ -384,19 +384,31 @@ export const editAllowed = (read, edited) => addedTokens(read, edited) <= Math.m
 
 /* one written-answer grading: a tenth of a token */
 export const GRADE_COST = 1;
+/* the placement test (내 수준 찾기) grades written answers free: up to PLACEMENT_FREE a month, then the usual cost */
+export const PLACEMENT_FREE = 60;
+const placementBucket = t => 'm' + utcDay(t).slice(0, 7);
+async function payGrade(env, userId, itemId, t, placement, HttpError) {
+  if (placement && await takeOne(env, userId, 'grade-placement', placementBucket(t), PLACEMENT_FREE) != null) return 'free';
+  if (!await spendTenths(env, userId, GRADE_COST, 'grade', itemId, t)) throw new HttpError(402, 'grade_limit');
+  return 'paid';
+}
+async function refundGrade(env, userId, itemId, t, paid) {
+  if (paid === 'free') await giveBack(env, userId, 'grade-placement', placementBucket(t));
+  else await giveTenths(env, userId, GRADE_COST, 'grade_refund', itemId, t);
+}
 export function createGradeRouter({HttpError, needUser, limit, now, bad, clientIp, isStaff = u => u?.role === 'admin', vision = readPages, schemes = PRACTICE_SCHEMES}) {
   /* step 'read' for one learner: one of today's markings is taken (given back on a failure on our side, and on an
      unreadable page only UNREADABLE_REFUNDS times a day); the transcript is kept an hour for step 'grade' */
-  async function readFor(env, userId, item, pages, lang, t) {
+  async function readFor(env, userId, item, pages, lang, t, placement = false) {
     const DB = env.DB, provider = gradeProvider(env);
     if (!provider) throw new HttpError(503, 'ai_unavailable');
     await limit(env, 'grade-flood:' + userId, 6, 60);
     const h = await rubricKey(item);
     const day = utcDay(t);
     /* a grading costs GRADE_COST tenths of a token (the exam tokens), given back on a failure on our side */
-    if (!await spendTenths(env, userId, GRADE_COST, 'grade', item.id, t)) throw new HttpError(402, 'grade_limit');
+    const paid = await payGrade(env, userId, item.id, t, placement, HttpError);
     const fail = async (status, code) => {
-      if (code !== 'unreadable' || await takeOne(env, userId, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null) await giveTenths(env, userId, GRADE_COST, 'grade_refund', item.id, t);
+      if (code !== 'unreadable' || await takeOne(env, userId, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null) await refundGrade(env, userId, item.id, t, paid);
       throw new HttpError(status, code);
     };
     const tokens = await tokensOf(env, userId), left = Math.floor(tokens * 10 / GRADE_COST + 1e-9);
@@ -438,7 +450,8 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
       }
       const level = LEVELS.includes(body.level) ? body.level : null, lang = LANGS.includes(body.lang) ? body.lang : 'en';
       /* step 'read': the pages → a transcript the learner checks (the phone hand-off below reads the same way) */
-      if (step === 'read') return readFor(env, me.id, item, pages, lang, t);
+      const placement = body.ctx === 'placement';
+      if (step === 'read') return readFor(env, me.id, item, pages, lang, t, placement);
       const provider = gradeProvider(env);
       if (!provider) throw new HttpError(503, 'ai_unavailable');
       await limit(env, 'grade-flood:' + me.id, 6, 60);
@@ -453,14 +466,13 @@ export function createGradeRouter({HttpError, needUser, limit, now, bad, clientI
         if (read.graded_at) throw new HttpError(409, 'read_used');
         if (!editAllowed(read.transcript, edited)) throw new HttpError(422, 'transcript_changed');
       } else {
-        if (!await spendTenths(env, me.id, GRADE_COST, 'grade', item.id, t)) throw new HttpError(402, 'grade_limit');
-        took = true;
+        took = await payGrade(env, me.id, item.id, t, placement, HttpError);
       }
       /* a failure on our side is always given back; an unreadable page (the learner's side, after a paid model call) only
          UNREADABLE_REFUNDS times a day, so blank pages cannot buy unlimited free model calls. Step 'grade' took nothing:
          its read stays good for another try within the hour */
       const fail = async (status, code) => {
-        if (step !== 'grade' && (code !== 'unreadable' || await takeOne(env, me.id, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null)) await giveTenths(env, me.id, GRADE_COST, 'grade_refund', item.id, t);
+        if (step !== 'grade' && (code !== 'unreadable' || await takeOne(env, me.id, 'grade-unreadable', day, UNREADABLE_REFUNDS) != null)) await refundGrade(env, me.id, item.id, t, took);
         throw new HttpError(status, code);
       };
       const tokens = await tokensOf(env, me.id), left = Math.floor(tokens * 10 / GRADE_COST + 1e-9);
