@@ -61,7 +61,7 @@ test('outcomes: partial credit, hints shrink only a rise, a give-up falls at lea
     assert.equal(P.dailyUpdate(1450,n,step,result,h,'L1'),S.levelMove({rating:1450,k:P.dailyK(n),rItem:S.stepR(step),s:result==='right'?1:0,source,hints:h,bounds:P.dailyBounds('L1')}).after);
   assert.deepEqual(S.outcomeOf('right'),{source:'mc',s:1});assert.deepEqual(S.outcomeOf('giveup'),{source:'giveup',s:0});assert.equal(S.outcomeOf('hint'),null);assert.equal(S.outcomeOf('skip'),null);
   /* the page's level state */
-  const d=T.dailyApplyS(null,'L1',1450,0.6,'graded',0,9);assert.equal(d.r,1454.8);assert.equal(d.dir,1);assert.equal(d.n,1);assert.equal(d.delta,4.8);
+  const d=T.dailyApplyS({r:1450,n:0,dir:0,at:0},'L1',1450,0.6,'graded',0,9);assert.equal(d.r,1454.8);assert.equal(d.dir,1);assert.equal(d.n,1);assert.equal(d.delta,4.8);
 });
 
 test('the problem\'s difficulty: small K, pulled to the prior until about 20 answers, hints soften an easy-making win',async()=>{

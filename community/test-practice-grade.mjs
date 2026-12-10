@@ -341,17 +341,17 @@ test('a daily written answer: one rating move from its grading (S = 6/10), "I so
   const {route,db,env}=setup({vision:six});
   const {createPracticeRouter}=await import('./src/practice-progress.js');
   const practice=createPracticeRouter({HttpError:H,bad,now:()=>1_800_000_000,needUser:u=>u,limit:async()=>{}});
-  const g=await route('/api/learn/grade','POST',{...body({item:{unit:'mechanics/kinematics',step:4.5}}),ctx:'daily'},me);
+  const g=await route('/api/learn/grade','POST',{...body({item:{unit:'mechanics/kinematics',step:1.5}}),ctx:'daily'},me);
   assert.equal(g.score,6);
   assert.deepEqual({level:g.rating.level,source:g.rating.source,s:g.rating.s,p:g.rating.p,before:g.rating.before,after:g.rating.after,delta:g.rating.delta},
-    {level:'L1',source:'graded',s:0.6,p:0.5,before:1450,after:1454.8,delta:4.8},'+48 × (0.6 − 0.5)');
+    {level:'L1',source:'graded',s:0.6,p:0.5,before:1150,after:1154.8,delta:4.8},'+48 × (0.6 − 0.5)');
   const ev=db.prepare('SELECT * FROM practice_rating_events').get();
   assert.equal(ev.graded_id,g.attempt_id);assert.equal(ev.verified,1);assert.equal(ev.s_orig,0.6);
-  assert.deepEqual({...db.prepare("SELECT rating,n FROM practice_daily WHERE user_id=7 AND level='L1'").get()},{rating:1454.8,n:1});
+  assert.deepEqual({...db.prepare("SELECT rating,n FROM practice_daily WHERE user_id=7 AND level='L1'").get()},{rating:1154.8,n:1});
   /* the page then settles the problem, bound to the grading: recorded, no second move */
-  const pa=x=>practice('/api/practice/attempts','POST',{attempts:[{item_id:'ap1-u1-001',mode:'track',unit:'mechanics/kinematics',step:4.5,ctx:'daily',level:'L1',...x}]},me,env);
+  const pa=x=>practice('/api/practice/attempts','POST',{attempts:[{item_id:'ap1-u1-001',mode:'track',unit:'mechanics/kinematics',step:1.5,ctx:'daily',level:'L1',...x}]},me,env);
   let r=await pa({result:'missed',graded:g.attempt_id});
-  assert.equal(r.daily.L1.rating,1454.8);assert.equal(r.daily.L1.n,1);
+  assert.equal(r.daily.L1.rating,1154.8);assert.equal(r.daily.L1.n,1);
   const unit=db.prepare("SELECT rating,n FROM practice_skills WHERE unit='mechanics/kinematics'").get();
   assert.equal(unit.n,1,'the unit moved once too');
   /* an older page that does not bind it: the problem has moved the level today already */
@@ -359,20 +359,20 @@ test('a daily written answer: one rating move from its grading (S = 6/10), "I so
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_rating_events').get().n,1);
   db.prepare("UPDATE practice_skills SET rating=?,n=1 WHERE unit='mechanics/kinematics'").run(unit.rating);
   /* graded again the same day: recorded, no move */
-  const g2=await route('/api/learn/grade','POST',{...body({item:{unit:'mechanics/kinematics',step:4.5}}),ctx:'daily'},me);
+  const g2=await route('/api/learn/grade','POST',{...body({item:{unit:'mechanics/kinematics',step:1.5}}),ctx:'daily'},me);
   assert.equal(g2.rating?.rated,false);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM practice_rating_events').get().n,1);
   /* the appeal raises it to 9/10: the level is replayed with S = 0.9, the unit takes the difference */
   const a=await route('/api/learn/grade/appeal','POST',{attempt_id:g.attempt_id},me);
   const c=await route(`/api/learn/grade/appeals/${a.id}`,'PATCH',{status:'changed',score:9},staff);
-  assert.equal(c.rating.changed,true);assert.equal(c.rating.daily.rating,1469.2,'+48 × (0.9 − 0.5)');
-  assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1469.2);
+  assert.equal(c.rating.changed,true);assert.equal(c.rating.daily.rating,1169.2,'+48 × (0.9 − 0.5)');
+  assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1169.2);
   const ev2=db.prepare('SELECT * FROM practice_rating_events').get();
-  assert.equal(ev2.s,0.9);assert.equal(ev2.s_orig,0.6);assert.equal(ev2.replayed_at,1_800_000_000);assert.equal(ev2.r_level_after,1469.2);
+  assert.equal(ev2.s,0.9);assert.equal(ev2.s_orig,0.6);assert.equal(ev2.replayed_at,1_800_000_000);assert.equal(ev2.r_level_after,1169.2);
   const unit2=db.prepare("SELECT rating FROM practice_skills WHERE unit='mechanics/kinematics'").get().rating;
   assert.ok(Math.abs(unit2-(unit.rating+(ev2.r_unit_after-ev.r_unit_after)))<0.051);assert.ok(unit2>unit.rating);
   /* the same score again: nothing changes */
   const again=await route(`/api/learn/grade/appeals/${a.id}`,'PATCH',{status:'changed',score:9},staff);
-  assert.equal(again.rating.changed,false);assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1469.2);
+  assert.equal(again.rating.changed,false);assert.equal(db.prepare("SELECT rating FROM practice_daily WHERE level='L1'").get().rating,1169.2);
 });
 
 test('a written answer outside the daily problems moves only its unit, once, bound to its grading',async()=>{
