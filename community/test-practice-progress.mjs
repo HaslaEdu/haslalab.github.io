@@ -103,7 +103,7 @@ test('the recent answers (the weekly set reads them): newest first, own only, no
 
 /* ── the daily problems' difficulty: one rating per study level, worked out here from the recorded answers ── */
 test('daily difficulty math: medium start, up when right, down when wrong or given up, hints shrink a rise, bigger steps at first',()=>{
-  assert.deepEqual(LEVEL_STEPS,{L1:[2,7],L2:[3,7],L3:[5,8],L4:[7,10],L5:[7,10]});
+  assert.deepEqual(LEVEL_STEPS,{L1:[2,7],L2:[3,7],L3:[5,8],L4:[6,9],L5:[7,10]});
   assert.equal(dailyStart('L1'),1150);assert.equal(dailyStart('L3'),1450);assert.equal(dailyStart('L4'),1650);assert.equal(dailyStart('nope'),1150);
   const r=1450,step=4.5;
   const up=dailyUpdate(r,0,step,'right',0,'L1'),down=dailyUpdate(r,0,step,'wrong',0,'L1');
