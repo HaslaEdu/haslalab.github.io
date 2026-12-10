@@ -31,11 +31,16 @@ multiple of 100.
 | Rating | Typical problem |
 |---|---|
 | 800–1100 | routine textbook problem; national first round; easy F=ma |
-| 1200–1500 | national olympiad, early parts easy |
-| 1600–1900 | strong national final; easy IPhO or APhO problem |
-| 2000–2400 | typical IPhO, APhO or EuPhO problem |
-| 2500–2900 | hard IPhO problem; typical Physics Cup or hard EuPhO problem |
-| 3000–3500 | among the hardest olympiad problems ever set |
+| 1200–1500 | national olympiad, early parts easy; typical IPhO problem of the 1960s–80s |
+| 1500–1800 | strong national final; typical IPhO problem of 1990–2006; easy recent IPhO or APhO problem |
+| 1900–2100 | typical recent (2007–) IPhO, APhO or EuPhO problem; CPhO final is usually a little above a typical recent IPhO |
+| 2200–2600 | hard recent IPhO or EuPhO problem; hard CPhO final problem; typical Physics Cup problem |
+| 2700–3000 | hardest Physics Cup and CPhO final problems |
+| 3100–3500 | among the hardest olympiad problems ever set |
+
+The anchors were recalibrated in December 2026 from blind cross-contest comparisons
+(`tools/problemset/codex/recalibration/README.md`): recent IPhO problems sit around 1900, not 2000–2400; APhO and EuPhO
+problems sit with recent IPhO problems, not above them; old IPhO problems sit well below recent ones.
 
 - Use the official medal statistics or mark distributions when you know them.
 - Long problems whose first parts are routine sit below their hardest part.
@@ -60,4 +65,5 @@ multiple of 100.
 `read` is `paper+solution`, `paper` or `title`. Check the file with `node tools/problemset/codex/import.mjs --check`;
 it must list no refused lines. Then create a branch from `main` (for example `archive-rating/batch-04`), commit only
 that file, and open a pull request titled `Archive rating batch-04`. Do not commit to `main`. To redo a batch, write
-`<batch>.run2.jsonl`; a problem with several runs gets the median.
+`<batch>.run2.jsonl`; a problem with several runs gets the median. Batches up to 301 were rated on the old scale
+and are moved by `recalibration/` (`max_batch`); new batches use the table above as it stands.
