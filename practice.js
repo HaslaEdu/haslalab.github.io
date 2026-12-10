@@ -17,7 +17,7 @@
       wSend:'채점 받기',wReading:'읽는 중',wGrading:'채점 중',wLogin:'채점은 로그인해야 쓸 수 있습니다. 하루 10번까지 무료입니다.',wSoon:'채점 서버 준비 중입니다. 풀이는 이 화면에 남아 있으니 잠시 뒤에 다시 보내 주세요.',
       wLimit:'토큰이 부족합니다. 서술형 채점은 1번에 0.1토큰입니다. 토큰을 충전하거나 업적으로 모을 수 있습니다.',wUnreadable:'글씨를 읽지 못했습니다. 밝은 곳에서 다시 찍어 주세요. 횟수는 줄지 않았습니다.',wFail:'지금은 채점할 수 없습니다. 잠시 뒤에 다시 시도하세요. 횟수는 줄지 않았습니다.',wBad:'보낸 내용을 확인하세요.',
       wLeft:'채점 1회 0.1토큰 · 남은 채점',wFreeDiag:'수준 찾기 채점은 무료',ctxPrev:'앞 문제({n})의 공통 정보',wTranscript:'읽은 내용',wAiNote:'AI 채점이라 틀릴 수 있습니다. 이상하면 문제 신고로 알려 주세요.',wRubric:'채점 기준',wPoints:'점수',
-      bandPass:'통과',bandPartial:'부분 점수',bandRetry:'다시 풀기',wRetry:'다시 풀기',wMoveOn:'넘어가기',wLast:'지난 채점',wNoText:'이 문제는 글로 옮겨 적지 않아 풀이 채점을 쓸 수 없습니다.',wUnitUp:'이 단원의 단계가 올랐습니다',wPassNote:'통과입니다. 다음 문제로 갑니다.',wPartialNote:'부분 점수입니다. 복습 목록에 넣었습니다.',wRetryNote:'힌트를 보고 다시 풀어 보세요.',wRetryPlain:'풀이를 고쳐서 다시 보내 보세요.',wOpen:'✎ 풀이 제출',
+      bandPass:'통과',bandPartial:'부분 점수',bandRetry:'다시 풀기',wRetry:'다시 풀기',wMoveOn:'넘어가기',wLast:'지난 채점',wNoText:'이 문제는 글로 옮겨 적지 않아 풀이 채점을 쓸 수 없습니다.',wUnitUp:'이 단원의 단계가 올랐습니다',wPassNote:'통과입니다. 다음 문제로 갑니다.',wPartialNote:'부분 점수입니다. 복습 목록에 넣었습니다.',wRetryNote:'힌트를 보고 다시 풀어 보세요.',wRetryPlain:'풀이를 고쳐서 다시 보내 보세요.',wOpen:'✎ 풀이 제출',wOpenOpt:'✎ 풀이도 채점받기 (선택)',
       rSentOk:'신고를 보냈습니다. 고치면 "내 신고"에서 상태가 바뀝니다.',rQueued:'지금은 보낼 수 없어 이 기기에 두었습니다. 연결되면 자동으로 다시 보냅니다.',rLimit:'오늘은 신고를 더 보낼 수 없습니다. 내일 다시 보내 주세요.',rStatus_open:'접수',rStatus_fixed:'고침',rStatus_rejected:'반려',rStatus_pending:'보내는 중',
       moreProblems:'10문제 더',mfPh:'답을 식으로 입력하세요',mfCond:'조건',mfPos:'모든 문자는 양수입니다',mfTabs:['문제 기호','연산','그리스 문자','삼각·로그'],mfBack:'지우기',mfHelp:'키보드로 바로 써도 됩니다: sqrt → √, / → 분수, ^ → 지수, _ → 아래 첨자. 곱하기 기호는 생략해도 됩니다.',numHelp:'숫자만 입력합니다. 10의 거듭제곱은 3.0e8처럼 e로 씁니다.',mfIncomplete:'아직 빈칸이 있거나 읽을 수 없는 식입니다',typeNumber:'숫자로 답하세요 (예: 12.5, 3e8)',typeFormula:'식으로 답하세요 (예: 2*sqrt(gL))',answer:'답',keypad:'수식 키패드',typeHelp:'곱하기는 생략해도 됩니다(2mg). 거듭제곱은 ^, 분수는 a⁄b, 10의 거듭제곱은 ×10ⁿ.',notYet:'식을 끝까지 입력하세요',onlyNumber:'숫자만 입력하세요',unknownVar:'이 문제에 없는 문자',showChoices:'보기 보기 (힌트로 셉니다)',ob_region:'어디에서 공부하나요?',ob_level:'지금 어느 단계인가요?',ob_goal:'무엇을 위해 공부하나요?',ob_oly:'올림피아드는 어디까지 해 봤나요?',ob_daily:'하루 목표를 정하세요',
       obKr:'AP Physics, 한국 시험 계산 문제, 올림피아드',obIn:'JEE Main · Advanced',obUs:'AP Physics, F=ma · USAPhO',obGlobal:'AP Physics와 국제 올림피아드 준비',
@@ -76,7 +76,7 @@
       wSend:'Mark my working',wReading:'Reading',wGrading:'Marking',wLogin:'Marking needs an account. Ten markings a day are free.',wSoon:'The marking server is not ready yet. Your working stays here; send it again a little later.',
       wLimit:'Not enough tokens. A written-answer marking costs 0.1 token; top up or earn some from achievements.',wUnreadable:'The writing could not be read. Take the photo again in better light. This did not use a marking.',wFail:'Marking is not available right now. Try again in a moment. This did not use a marking.',wBad:'Check what you sent.',
       wLeft:'0.1 token a marking · markings left',wFreeDiag:'Marking is free while finding your level',ctxPrev:'Shared set-up from {n}',wTranscript:'What was read',wAiNote:'AI marking can be wrong. If something looks off, report the problem.',wRubric:'Rubric',wPoints:'Points',
-      bandPass:'Pass',bandPartial:'Partial credit',bandRetry:'Try again',wRetry:'Try again',wMoveOn:'Move on',wLast:'Last marked',wNoText:'This problem is only in the PDF, so it cannot be marked from your working.',wUnitUp:'Up one step in this unit',wPassNote:'Passed. On to the next problem.',wPartialNote:'Partial credit. It is in your review queue.',wRetryNote:'Look at the hint and try again.',wRetryPlain:'Fix your working and send it again.',wOpen:'✎ Show your working',
+      bandPass:'Pass',bandPartial:'Partial credit',bandRetry:'Try again',wRetry:'Try again',wMoveOn:'Move on',wLast:'Last marked',wNoText:'This problem is only in the PDF, so it cannot be marked from your working.',wUnitUp:'Up one step in this unit',wPassNote:'Passed. On to the next problem.',wPartialNote:'Partial credit. It is in your review queue.',wRetryNote:'Look at the hint and try again.',wRetryPlain:'Fix your working and send it again.',wOpen:'✎ Show your working',wOpenOpt:'✎ Also grade my working (optional)',
       rSentOk:'Report sent. When it is fixed, the status changes under My reports.',rQueued:'Could not send it now, so it is kept on this device and sent again when you are online.',rLimit:'No more reports today. Send it again tomorrow.',rStatus_open:'received',rStatus_fixed:'fixed',rStatus_rejected:'declined',rStatus_pending:'sending',
       moreProblems:'Ten more',mfPh:'Type the answer as a formula',mfCond:'Conditions',mfPos:'every symbol is positive',mfTabs:['This problem','Operations','Greek','Trig · log'],mfBack:'Delete',mfHelp:'You can type straight in: sqrt → √, / → fraction, ^ → power, _ → subscript. You can leave out ×.',numHelp:'Numbers only. Write powers of ten with e, as in 3.0e8.',mfIncomplete:'There is still an empty box, or the formula cannot be read',typeNumber:'Type a number (e.g. 12.5, 3e8)',typeFormula:'Type a formula (e.g. 2*sqrt(gL))',answer:'Answer',keypad:'Math keypad',typeHelp:'You can leave out ×: 2mg works. ^ for powers, a⁄b for a fraction, ×10ⁿ for powers of ten.',notYet:'Finish the expression',onlyNumber:'Numbers only',unknownVar:'Not in this problem',showChoices:'Show the choices (counts as a hint)',ob_region:'Where do you study?',ob_level:'Where are you now?',ob_goal:'What are you studying for?',ob_oly:'How far have you got in olympiads?',ob_daily:'Pick a daily goal',
       obKr:'AP Physics, calculation problems from Korean exams, olympiads',obIn:'JEE Main and Advanced',obUs:'AP Physics, F=ma and the USAPhO',obGlobal:'AP Physics and international olympiad prep',
@@ -146,8 +146,8 @@
   /* review, later and recent stay on this device: the account's state (community/src/practice-progress.js) keeps
      only the fields it knows, so they travel in the exported file instead */
   const fill=v=>{v.solved||={};v.level||={};v.xp||=0;v.days||=[];v.skills||={};v.queue||=[];v.wrong||={};v.bank||={done:{},stars:{}};v.bank.band||={};v.contest||={done:{}};v.review||={};v.later||={};v.recent||={};v.graded||={};v.gradedHist||={};v.streakCfg||={pauses:[]};v.intro||={};v.appeals||={};v.dailyR||={};
-    /* a level row made at the old start (the level's middle) with no answers yet moves to the new, lower start */
-    for(const [lv,d] of Object.entries(v.dailyR))if(H.LEVEL_STEPS[lv]&&d&&!(d.n|0)&&d.r===H.dailyStartOld(lv))d.r=H.dailyStart(lv);
+    /* a level row made at an old start with no answers yet moves to the current start (practice-tools.js LEVEL_START) */
+    for(const [lv,d] of Object.entries(v.dailyR))if(H.LEVEL_STEPS[lv]&&d&&!(d.n|0)&&H.dailyStartsOld(lv).includes(d.r))d.r=H.dailyStart(lv);
     return v;};
   let saved=fill(store.read());
   const save=()=>store.write(saved);
@@ -508,7 +508,7 @@
     }
     $('next').onclick=next;
     const right=item.ch.find(c=>c.n===item.a);
-    wireWritten(item,{source:'exam',mode:'exam',unit:item.u,step:item.s,xpItem:{kind:'exam',s:item.s},open:want==='written'||writtenDefault(false),
+    wireWritten(item,{source:'exam',mode:'exam',unit:item.u,step:item.s,xpItem:{kind:'exam',s:item.s},open:want==='written',optional:true,
       gradeItem:()=>({id:item.id,source:'exam',q:item.b.map(b=>b.p?segText(b.p):b.mb!==undefined?'$$'+b.mb+'$$':b.f?(state.lang==='ko'?'[그림]':'[figure]'):'').filter(Boolean).join('\n\n'),
         answer:right?'①②③④⑤'[item.a-1]+' '+choiceText(right):'',choices:item.ch.map(c=>'①②③④⑤'[c.n-1]+' '+(choiceText(c)||(state.lang==='ko'?'[그림]':'[figure]')))}),
       answered:()=>s.answered,solve:()=>{saved.solved[item.id]=item.u;delete saved.wrong[item.id];},miss:()=>{saved.wrong[item.id]=Math.floor(Date.now()/1000);},
@@ -1062,6 +1062,8 @@
   }
   const KEYS=[['7','8','9','÷','⌫'],['4','5','6','×','('],['1','2','3','−',')'],['0','.','π','+','^'],['√','×10ⁿ','frac','←','→']];
   const KEY_IN={'÷':'/','×':'*','−':'-','√':'sqrt(','×10ⁿ':'*10^(','π':'π','frac':')/('};
+  /* a number answer's keys: ×10ⁿ writes the e of 3e8 */
+  const NUM_KEYS=[['7','8','9','⌫'],['4','5','6','←'],['1','2','3','→'],['0','.','−','e']];
   /* the formula box: MathLive (vendor/mathlive, MIT) shows the answer as it is written, fractions and roots in place; a
      palette in tabs (this problem's symbols, operations, greek letters, trig and logs) inserts with the empty boxes to
      fill; the conditions say what the symbols may be (the checker tries positive values). A number keeps a plain box
@@ -1089,9 +1091,11 @@
   }
   function answerBox(free){
     const ml=free.kind==='expr'&&!!window.MathfieldElement&&!state.noMathLive;
-    if(free.kind==='num')return `<div class="ansbox num" id="ansbox">
-      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" placeholder="${tr('typeNumber')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${unitHtml(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
-      <div class="anspreview" id="anspreview" aria-live="polite"></div><div class="keypad" hidden></div><p class="src ansnote">${tr('numHelp')}</p></div>`;
+    /* a phone or a tablet gets the page's own number keys: the system keyboard does not always open inside the embedded page */
+    if(free.kind==='num'){const touch=matchMedia('(pointer:coarse)').matches;
+      return `<div class="ansbox num" id="ansbox">
+      <div class="ansline"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${touch?'none':'decimal'}" placeholder="${tr('typeNumber')}" aria-label="${tr('answer')}">${free.unit?`<span class="unitlbl">${unitHtml(free.unit)}</span>`:''}<button type="button" class="primary" id="ansgo">${tr('check')}</button></div>
+      <div class="anspreview" id="anspreview" aria-live="polite"></div><div class="keypad numpad" role="group" aria-label="${tr('keypad')}"${touch?'':' hidden'}>${NUM_KEYS.map(r=>`<div class="keyrow">${r.map(k=>`<button type="button" data-k="${k}"${/[⌫←→]/.test(k)?' class="op"':''}>${k==='e'?'×10ⁿ':k}</button>`).join('')}</div>`).join('')}</div><p class="src ansnote">${tr('numHelp')}</p></div>`;}
     if(ml){const vs=free.vars||[];
       return `<div class="ansbox mf" id="ansbox">
         ${vs.length?`<p class="anscond"><b>${tr('mfCond')}</b> ${vs.map(v=>math(MI().texVar(v)+'>0')).join(', ')} <span class="src">(${tr('mfPos')})</span></p>`:''}
@@ -1113,6 +1117,9 @@
     const read=()=>mf?MI().fromLatex(inp.getValue('latex-unstyled')||''):inp.value.trim();
     if(mf){
       try{inp.menuItems=[];inp.inlineShortcuts={...inp.inlineShortcuts,pi:'\\pi',sqrt:'\\sqrt{#?}'};}catch(e){}
+      /* MathLive's own keyboard would open at the bottom of the embedded page, out of sight: the palette below is the keypad */
+      try{inp.mathVirtualKeyboardPolicy='manual';}catch(e){}
+      inp.addEventListener('focusin',()=>{try{window.mathVirtualKeyboard?.hide();}catch(e){}});
       box.querySelectorAll('.mftab').forEach(t=>t.onclick=()=>{box.querySelectorAll('.mftab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
         box.querySelectorAll('.mfkeys').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.tab);reportHeight();});
       box.querySelectorAll('[data-tex]').forEach(b=>b.onclick=()=>{inp.insert(b.dataset.tex,{selectionMode:'placeholder',focus:true,format:'latex'});pv.innerHTML='';});
@@ -1347,7 +1354,7 @@
     if(daily)wireDaily(s,item,()=>{});
     if(want==='written'){asWritten(s,item);if(!token()||state.plan?.gradeLeft===0)dailyUnrated(s,item);}
     $('discuss').onclick=e=>{e.preventDefault();discuss(item);};
-    wireWritten(item,{source:'track',mode:'track',unit:item.u,step:item.s,xpItem:{kind:'track',s:item.s},open:want==='written'||writtenDefault(item.type!=='mc'),
+    wireWritten(item,{source:'track',mode:'track',unit:item.u,step:item.s,xpItem:{kind:'track',s:item.s},open:want==='written'||(item.type!=='mc'&&writtenDefault(true)),optional:item.type==='mc',
       gradeItem:()=>({id:item.id,source:'track',q:item.q,answer:item.type==='mc'?'ABCDE'[item.answer]+'. '+item.choices[item.answer]:fmtNum(item.answer),sol:item.sol,choices:item.type==='mc'?item.choices:undefined}),
       answered:()=>s.answered,solve:()=>{saved.solved[item.id]=item.u;delete saved.wrong[item.id];},miss:()=>{saved.wrong[item.id]=Math.floor(Date.now()/1000);},
       /* a daily problem's hints cost XP: they are the learner's choice, never opened for them */
@@ -1489,9 +1496,14 @@
     const d=s.diag;if(d.i>=d.areas.length)return null;
     const pool=d.byArea[d.areas[d.i]].filter(i=>!s.seen.has(i.id));
     if(!pool.length){d.res[d.areas[d.i]]??=Math.round(d.r);d.i++;d.k=0;d.r=d.base;diagKeep(s);return pickDiag(s);}
-    /* near the current rating; a quick (auto-checked) problem is preferred over a long written one of about the same rating */
-    const cost=i=>Math.abs(i.r-d.r)-((!i.kind||i.kind==='exam'||i.kind==='track')?80:0)+(Math.random()-.5)*40;
-    return pool.map(i=>[cost(i),i]).sort((a,b)=>a[0]-b[0])[0][1];
+    /* a random problem near the current rating, inside the range of the level the learner chose (not the same fixed order
+       for everyone): the window widens until it holds a few problems; quick (auto-checked) ones go first when there are some */
+    const [lo,hi]=H.dailyBounds(d.lv),inLv=pool.filter(i=>i.r>=lo-100&&i.r<=hi+100),from=inLv.length?inLv:pool;
+    const quick=i=>!i.kind||i.kind==='exam'||i.kind==='track';
+    let near=null;for(const w of [100,175,275,400]){const n=from.filter(i=>Math.abs(i.r-d.r)<=w);if(n.length>=4){near=n;break;}}
+    near||=[...from].sort((a,b)=>Math.abs(a.r-d.r)-Math.abs(b.r-d.r)).slice(0,4);
+    const q=near.filter(quick);if(q.length>=2)near=q;
+    return near[Math.floor(Math.random()*near.length)];
   }
   function diagStep(s,ok,item){
     const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400)),sc=typeof ok==='number'?ok:ok?1:0;
@@ -2125,6 +2137,8 @@
     /* the grading carries the problem's unit and step, so it can be the answer's one rating move */
     const gi=ctx.gradeItem;if(gi&&!gi.withUnit){ctx.gradeItem=()=>({...gi(),unit:ctx.unit,step:gradeStepOf(item,ctx)});ctx.gradeItem.withUnit=true;}
     Object.assign(W,{item,ctx,pages:[],sub:null,padState:null,busy:false,bandSeen:null,locked:false,penSeen:false,read:null,draftHeld:false,handoff:null,gradedId:null});
+    /* a choice problem is answered by its choices: the working is an option, offered on the button */
+    if(ctx.optional)btn.textContent=tr('wOpenOpt');
     btn.onclick=()=>$('written').innerHTML?closeWritten():openWritten();
     if(ctx.open)openWritten();
     if(ctx.noText)return;
