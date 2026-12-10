@@ -10,7 +10,8 @@ The spec maps "<archive id>/<fig>" to a list of edits on figures/<id>/<fig>.png 
    "erase": [[x0,y0,x1,y1], ...] (optional extra areas to clear, e.g. a two-line label),
    "mode": "box|inpaint", "dark": <0-255, inpaint only: pixels darker than this are text>, "halo": <px>,
    "lines": [[x0, y0, x1, y1, width], ...] (optional: straight lines an erase removed, redrawn in "color"),
-   "sat": <inpaint only: text pixels are less saturated than this, default 60; 256 also takes coloured text>}
+   "sat": <inpaint only: text pixels are less saturated than this, default 60; 256 also takes coloured text>,
+   "keep": [[x0,y0,x1,y1,w], ...] (inpaint only: line segments of the drawing through the label, half-width w, left untouched)}
 Each box is filled with its background colour and the text is drawn in it, sized to the box height. With
 "mode": "inpaint" only the text pixels (dark, unsaturated) are removed and filled from their surroundings, so a
 label lying over a drawing or a grid does not cut it; the new text then gets a thin halo. A box with "text": ""
@@ -123,17 +124,18 @@ def auto_size(img, box, bg, rot, nlines):
     return max(8, int(h / 0.88))
 
 
-def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228, sat_max=60):
+def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228, sat_max=60, keep=()):
     m = 12
     X0 = max(0, min(int(b[0]) for b in boxes) - m); Y0 = max(0, min(int(b[1]) for b in boxes) - m)
     X1 = min(img.width, max(int(b[2]) for b in boxes) + m); Y1 = min(img.height, max(int(b[3]) for b in boxes) + m)
-    part = _inpaint(img.crop((X0, Y0, X1, Y1)), [[b[0] - X0, b[1] - Y0, b[2] - X0, b[3] - Y0] for b in boxes], dark, bg, clean, sat_max)
+    part = _inpaint(img.crop((X0, Y0, X1, Y1)), [[b[0] - X0, b[1] - Y0, b[2] - X0, b[3] - Y0] for b in boxes], dark, bg, clean, sat_max,
+                    [[k[0] - X0, k[1] - Y0, k[2] - X0, k[3] - Y0, k[4]] for k in keep])
     img = img.copy()
     img.paste(part, (X0, Y0))
     return img
 
 
-def _inpaint(img, boxes, dark, bg, clean, sat_max=60):
+def _inpaint(img, boxes, dark, bg, clean, sat_max=60, keep=()):
     a = np.asarray(img).astype(np.float32)
     mask = np.zeros(a.shape[:2], bool)
     lum = a.mean(axis=2)
@@ -154,8 +156,16 @@ def _inpaint(img, boxes, dark, bg, clean, sat_max=60):
     for _ in range(8):
         mask = grow(mask) & (lum < 240) & inbox
     mask = grow(mask) & inbox
+    # "keep": [[x0, y0, x1, y1, w], ...] drawing lines through the label (segment, half-width w) stay untouched
+    near = np.zeros_like(mask)
+    yy, xx = np.mgrid[0:mask.shape[0], 0:mask.shape[1]]
+    for x0, y0, x1, y1, w in keep:
+        dx, dy = x1 - x0, y1 - y0
+        t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
+        near |= np.hypot(xx - x0 - t * dx, yy - y0 - t * dy) <= w
+    mask &= ~near
     # one unknown pixel around the crop: np.roll wraps, and a box at the image edge must not fill from the far side
-    a = np.pad(a, ((1, 1), (1, 1), (0, 0))); mask = np.pad(mask, 1); inbox = np.pad(inbox, 1)
+    a = np.pad(a, ((1, 1), (1, 1), (0, 0))); mask = np.pad(mask, 1); inbox = np.pad(inbox, 1); near = np.pad(near, 1)
     border = np.zeros_like(mask)
     border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
     known = ~mask & ~border
@@ -173,7 +183,7 @@ def _inpaint(img, boxes, dark, bg, clean, sat_max=60):
         known = known | new
     # light-grey smudges left by the fill (not lines, which are darker or coloured) go to the background
     lum2 = a.mean(axis=2); sat2 = a.max(axis=2) - a.min(axis=2)
-    smudge = inbox & (lum2 > clean) & (sat2 < 40)
+    smudge = inbox & (lum2 > clean) & (sat2 < 40) & ~near
     a[smudge] = bg
     return Image.fromarray(np.clip(a[1:-1, 1:-1], 0, 255).astype(np.uint8))
 
@@ -239,7 +249,7 @@ def relabel(path, edits, out):
     for e, bg in plan:
         if e.get('mode') == 'inpaint':
             e['_color'] = tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg)
-            img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228), e.get('sat', 60))
+            img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228), e.get('sat', 60), e.get('keep', ()))
     d = ImageDraw.Draw(img)
     for e, bg in plan:  # lines the erase had to take with it (e.g. under a watermark), drawn back before the text
         for x0, y0, x1, y1, w in e.get('lines', []):
