@@ -390,7 +390,9 @@ export function mergeState(a, b) {
     solved: obj(A.solved, B.solved, x => x),
     wrong: obj(A.wrong, B.wrong, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)),
     bank: { done: obj(A.bank?.done, B.bank?.done, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)), stars: obj(A.bank?.stars, B.bank?.stars, (x, y) => y ?? x) },
-    contest: { done: obj(A.contest?.done, B.contest?.done, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)) }
+    contest: { done: obj(A.contest?.done, B.contest?.done, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)) },
+    /* an admin reset of this account's progress: devices that have not seen it yet are not merged back in */
+    ...(Number(A.resetAt) || Number(B.resetAt) ? { resetAt: Math.max(Number(A.resetAt) || 0, Number(B.resetAt) || 0) } : {})
   };
 }
 
@@ -421,7 +423,10 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
       await limit(env, 'practice-state:' + me.id, 120, 3600);
       const row = await env.DB.prepare('SELECT state FROM practice_state WHERE user_id=?').bind(me.id).first();
       let old = {}; try { old = row ? JSON.parse(row.state) : {}; } catch (e) { old = {}; }
-      const merged = mergeState(old, body.state), out = JSON.stringify(merged);
+      /* a device still holding progress from before a reset: its copy is dropped, and it wipes itself on reading the state */
+      if ((Number(old.resetAt) || 0) > (Number(body.state.resetSeen) || 0)) return { state: old };
+      const { resetSeen, ...sent } = body.state;
+      const merged = mergeState(old, sent), out = JSON.stringify(merged);
       if (out.length > MAX_STATE) bad('bad_state');
       await env.DB.prepare('INSERT INTO practice_state(user_id,state,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at').bind(me.id, out, now()).run();
       return { state: merged };

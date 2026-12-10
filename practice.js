@@ -198,7 +198,7 @@
   }
   /* the merge rule lives in practice-tools.js (accountMerge), where the tests check a first sign-in carries a guest's progress over */
   const mergeState=H.accountMerge;
-  const stateOf=()=>({profile:saved.profile,xp:saved.xp,days:saved.days,level:saved.level,solved:saved.solved,wrong:saved.wrong,bank:saved.bank,contest:saved.contest});
+  const stateOf=()=>({resetSeen:saved.resetSeen|0,profile:saved.profile,xp:saved.xp,days:saved.days,level:saved.level,solved:saved.solved,wrong:saved.wrong,bank:saved.bank,contest:saved.contest});
   async function api(path,method='GET',body){
     const r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+token(),...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
     if(!r.ok)throw new Error('api '+r.status);return r.json();
@@ -220,14 +220,21 @@
         for(const e of r.events||[])if(state.lastMove?.id===e.item_id&&e.level)state.lastMove={...state.lastMove,delta:Number.isFinite(e.before)&&Number.isFinite(e.after)?H.listDelta(e.before,e.after):Math.round(e.delta)};
         const sent=new Set(batch);saved.queue=saved.queue.filter(a=>!sent.has(a));saved.skills=state.serverOld?H.skillsMerge(saved.skills,r.skills):{...saved.skills,...Object.fromEntries((r.skills||[]).map(k=>[k.unit,k]))};save();
       }
-      const r=await api('/api/practice/state','POST',{state:stateOf()});Object.assign(saved,mergeState(stateOf(),r.state));save();state.sync='saved';
+      const r=await api('/api/practice/state','POST',{state:stateOf()});if(resetIfAsked(r.state)){syncing=false;paintStats();return;}Object.assign(saved,mergeState(stateOf(),r.state));save();state.sync='saved';
     }catch(e){state.sync='error';setTimeout(scheduleSync,30000);}
     syncing=false;paintStats();
+  }
+  /* the account's progress was reset (by an admin, on request): this device drops its own copy of the progress, keeping
+     the settings (level, goal, country), so it is not merged back */
+  function resetIfAsked(st){
+    const R=Number(st?.resetAt)||0;if(R<=(saved.resetSeen|0))return false;
+    for(const k of ['xp','days','level','solved','wrong','skills','bank','contest','review','later','recent','goalDay','diagAt','diagProg','diagExp','graded','gradedHist','dailyR','queue'])delete saved[k];
+    fill(saved);saved.resetSeen=R;save();return true;
   }
   /* on opening: the account's state and ratings join this device's, then anything queued here is sent */
   async function pull(){
     if(!token())return;
-    try{const r=await api('/api/practice/state');Object.assign(saved,mergeState(stateOf(),r.state));saved.skills=H.skillsMerge(saved.skills,r.skills);if(r.daily)dailyMerge(r.daily,false);save();state.sync='saved';}catch(e){state.sync='error';}
+    try{const r=await api('/api/practice/state');resetIfAsked(r.state);Object.assign(saved,mergeState(stateOf(),r.state));saved.skills=H.skillsMerge(saved.skills,r.skills);if(r.daily)dailyMerge(r.daily,false);save();state.sync='saved';}catch(e){state.sync='error';}
     paintStats();scheduleSync();
   }
   /* the server's daily difficulty (practice-progress.js, worked out from the recorded answers) replaces this browser's; on
@@ -738,7 +745,7 @@
     const s=state.session,daily=isDaily(s),ko=state.lang==='ko',pref=ko&&item.paperKo?item.paperKo:item.paper,sol=ko&&item.solKo?item.solKo:item.sol;
     const langs=[[item.paper,'English'],...(item.paperKo?[[item.paperKo,'한국어']]:[])].filter(([u])=>u);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
-      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(contestLabel(item.c))}</span><span class="lvl">${esc(item.year+' · '+item.code)}</span>${item.title?`<span>${esc(item.title)}</span>`:''}<span class="lsr ${rband(item.r)}">${item.r}</span>${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*s.n/Math.max(1,setTotal(s)))}%"></i></span><span class="count">${s.n}/${setTotal(s)}</span>`:''}</div>${diagBanner(s)}
       ${item.whole?`<p class="src pwhole">${tr('paperWhole').replace('{code}',esc(item.code))}</p>`:''}
       <div class="langrow">${tr('paper')}: ${langs.map(([u,l])=>`<button type="button" class="${u===pref?'cur':''}" data-pdf="${esc(u)}">${l} PDF</button>`).join('')} <a href="${esc(pref)}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
       <div class="q" id="qtext"><p class="src">${tr('loading')}</p></div>
@@ -763,7 +770,7 @@
     const mark=how=>{if(s?.answered)return;if(s)s.answered=true;stopPace(pace);const ok=how==='solved',gain=ok?20+5*item.s:how==='partial'?8+2*item.s:2;
       if(s){if(ok)s.right++;s.xp+=gain;}noteOutcome(item,ok?'right':'wrong');
       saved.contest.done[item.id]=ok?1:0;if(ok)saved.solved[item.id]=item.u;
-      record(item.id,'contest',item.u,item.s,ok?'solved':'missed');studied(gain);
+      record(item.id,'contest',item.u,item.s,ok?'solved':'missed');studied(gain);if(s?.diag)diagStep(s,ok?1:how==='partial'?0.5:0,item);
       ['good','part','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;$('next').focus();
       $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):how==='partial'?'◐ '+tr('paperPartly'):tr('missedIt')}</p>`;reportHeight();};
     $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
@@ -793,7 +800,7 @@
     const body=item?item.b.map(b=>b.f?`<figure><img src="practice/contest/fig/${encodeURIComponent(b.f)}" width="${b.w}" height="${b.h}" alt="" loading="lazy"></figure>`:textHtml(b.t)).join(''):'';
     const daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
-      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(nameOf(c.name))}</span>${daily?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(s.current)}`:''}<span class="lvl">${esc(label)}</span>${title?`<span>${esc(title)}</span>`:''}${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/setTotal(s))}%"></i></span><span>${s.n}/${setTotal(s)}</span>`:''}${paceHtml(paceItem)}</div>
+      <div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${s?esc(s.label||tr('tabToday'))+' · ':''}${esc(nameOf(c.name))}</span>${daily?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(s.current)}`:''}<span class="lvl">${esc(label)}</span>${title?`<span>${esc(title)}</span>`:''}${s?`<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/setTotal(s))}%"></i></span><span>${s.n}/${setTotal(s)}</span>`:''}${paceHtml(paceItem)}</div>${diagBanner(s)}
       ${item?`<div class="q" id="qtext">${body}</div>`:''}
       <div class="langrow">${tr('paper')}: ${langs.map(([l,u])=>`<button type="button" class="${!item&&l===pref[0]?'cur':''}" data-pdf="${esc(u)}">${L[l]||l} PDF</button>`).join('')} <a href="${esc(pref[1])}" target="_blank" rel="noopener" id="openPdf">PDF ↗</a></div>
       <div id="pdf" class="pdf"${item?' hidden':''} role="document" aria-label="${esc(nameOf(c.name))} ${esc(label)}"><p class="src">${tr('loading')}</p></div>
@@ -827,7 +834,7 @@
     $('next').onclick=()=>s?next():contestShow(key,doneId);
     const mark=ok=>{if(W.locked&&W.item===tItem)return;W.locked=true;if(s){if(s.answered)return;s.answered=true;if(ok){s.right++;s.xp+=20+5*c.step;}}
       stopPace(paceItem);noteOutcome({id:doneId,kind:'contest',c:key},ok?'right':'wrong');
-      saved.contest.done[doneId]=ok?1:0;record(doneId,'contest',skillUnit,c.step,ok?'solved':'missed');studied(ok?20+5*c.step:2);['good','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});ready(ok);
+      saved.contest.done[doneId]=ok?1:0;record(doneId,'contest',skillUnit,c.step,ok?'solved':'missed');if(s?.diag)diagStep(s,ok,item);studied(ok?20+5*c.step:2);['good','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});ready(ok);
       $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):tr('missedIt')}</p>`;reportHeight();};
     if($('good')){$('good').onclick=()=>mark(true);$('miss').onclick=()=>mark(false);}
     /* a daily competition problem is marked from the working; where it cannot be (no account, or no markings left
@@ -1117,14 +1124,16 @@
   const levelOf=step=>step<=2?0:step<=4?1:step<=6?2:3;
   const TIERS=[[0,'Bronze'],[500,'Silver'],[2000,'Gold'],[6000,'Platinum'],[15000,'Diamond'],[40000,'Ruby']];
   const tierOf=xp=>[...TIERS].reverse().find(t=>xp>=t[0]);
+  function diagBanner(s){
+    const d=s?.diag;if(!d)return '';const f=d.areas[Math.min(d.i,d.areas.length-1)];
+    return `<div class="diagnow"><span class="dfield">${esc(rAreaName(f))}</span><span class="dcount">${tr('diagFieldN').replace('{a}',d.i+1).replace('{b}',d.areas.length).replace('{k}',d.k+1).replace('{n}',DIAG_N)}</span>
+      <ol class="dsteps">${d.areas.map((a,j)=>`<li class="${j<d.i?'done':j===d.i?'now':''}">${j<d.i?'✓ ':''}${esc(rAreaName(a))}</li>`).join('')}</ol></div>`;
+  }
   function sessionHead(s,item){
     const name=s.diag?tr('diagTitle'):s.assignment?s.label:s.fixed?(s.label||tr('tabToday'))+' · '+unitName(item.u):s.mode==='track'?s.label:unitName(s.unit);
     const total=setTotal(s);
     /* the placement test names the field being measured, and shows every field with the ones done and the one now */
-    if(s.diag){const d=s.diag,f=d.areas[Math.min(d.i,d.areas.length-1)];
-      return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span><span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>
-      <div class="diagnow"><span class="dfield">${esc(rAreaName(f))}</span><span class="dcount">${tr('diagFieldN').replace('{a}',d.i+1).replace('{b}',d.areas.length).replace('{k}',d.k+1).replace('{n}',DIAG_N)}</span>
-      <ol class="dsteps">${d.areas.map((a,j)=>`<li class="${j<d.i?'done':j===d.i?'now':''}">${j<d.i?'✓ ':''}${esc(rAreaName(a))}</li>`).join('')}</ol></div>`;}
+    if(s.diag)return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span><span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>${diagBanner(s)}`;
     return `<div class="shead"><button type="button" class="back" id="quit">${tr('quit')}</button><span class="unitname">${esc(name)}</span>${isDaily(s)?`<span class="lvl dlv" id="dlv">${esc(dailyText())}</span>${dailyChip(item)}`:`<span class="lvl">${tr('step')} ${item.s}</span>`}<span class="progress" aria-hidden="true"><i style="width:${Math.round(100*(s.n-1)/total)}%"></i></span><span>${s.n}/${total}</span>${paceHtml(item)}</div>`;
   }
 
@@ -1406,7 +1415,7 @@
   /* the fields are the rating fields (learn-path.js RATING_AREAS: mechanics, E&M, thermal and statistical, optics,
      fluids, quantum, relativity, solid state, nuclear, particle, astro) that the study level's own problems cover: a
      high-school level has no solid state or astrophysics, so it is not tested on them */
-  const DIAG_FIELDS=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>k!=='experiment'),DIAG_N=5,DIAG_K=[160,120,90,70,60];
+  const DIAG_FIELDS=(P.RATING_AREAS||[]).map(a=>a.key),DIAG_N=5,DIAG_K=[160,120,90,70,60];
   const diagField=it=>rAreaOf(it.u);
   const diagUnits=f=>P.AREAS.flatMap(a=>a.subtopics.map(sub=>a.key+'/'+sub.key)).filter(u=>rAreaOf(u)===f);
   /* where to begin: like a language app, the learner says how much physics they have done at this level, and every
@@ -1428,7 +1437,10 @@
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;try{items=await startPool();}catch(e){failed(()=>diagStart(opt));return;}
     /* only problems checked on the spot (a choice or a typed answer): a written olympiad problem has no instant verdict */
-    const byArea={};for(const it of items)if(!it.kind||it.kind==='exam'||it.kind==='track')(byArea[diagField(it)]||=[]).push(it);
+    /* problems checked on the spot (a choice or a typed answer) first; olympiad and university levels have few of those,
+       so their contest and past-paper problems count too, marked by the learner (solved / partly / not) */
+    const quick=it=>!it.kind||it.kind==='exam'||it.kind==='track';
+    const byArea={};for(const it of items)if(quick(it)||(it.kind==='paper'||it.kind==='contest')&&!it.whole)(byArea[diagField(it)]||=[]).push(it);
     const lv=studyLevel(),[lo,hi]=H.dailyBounds(lv),g=opt.resume;
     const base=g?g.base:Math.round(Math.max(lo+50,Math.min(hi-50,H.dailyStart(lv)+(DIAG_EXP[opt.exp]||[0,0])[1])));
     const areas=g?g.areas.filter(a=>(byArea[a]||[]).length):DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3);
@@ -1439,11 +1451,15 @@
   function pickDiag(s){
     const d=s.diag;if(d.i>=d.areas.length)return null;
     const pool=d.byArea[d.areas[d.i]].filter(i=>!s.seen.has(i.id));
-    return pool.sort((a,b)=>Math.abs(a.r-d.r)-Math.abs(b.r-d.r)+(Math.random()-.5)*40)[0]||null;
+    if(!pool.length){d.res[d.areas[d.i]]??=Math.round(d.r);d.i++;d.k=0;d.r=d.base;diagKeep(s);return pickDiag(s);}
+    /* near the current rating; a quick (auto-checked) problem is preferred over a long written one of about the same rating */
+    const cost=i=>Math.abs(i.r-d.r)-((!i.kind||i.kind==='exam'||i.kind==='track')?80:0)+(Math.random()-.5)*40;
+    return pool.map(i=>[cost(i),i]).sort((a,b)=>a[0]-b[0])[0][1];
   }
   function diagStep(s,ok,item){
-    const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400));
-    d.r=Math.max(1100,Math.min(2000,d.r+DIAG_K[d.k]*((ok?1:0)-e)));d.k++;
+    const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400)),sc=typeof ok==='number'?ok:ok?1:0;
+    const [lo,hi]=H.dailyBounds(d.lv);
+    d.r=Math.max(Math.min(1100,lo),Math.min(Math.max(2000,hi),d.r+DIAG_K[d.k]*(sc-e)));d.k++;
     const left=d.byArea[d.areas[d.i]].some(i=>!s.seen.has(i.id));
     if(d.k>=DIAG_N||!left){d.res[d.areas[d.i]]=Math.round(d.r);d.i++;d.k=0;d.r=d.base;}
     diagKeep(s);
