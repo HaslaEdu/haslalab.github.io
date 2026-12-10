@@ -542,3 +542,5 @@ td.parea,td.psrc{font-size:13px;color:var(--muted);overflow:hidden;text-overflow
 :root[data-theme=dark] .diagnow .dsteps li.now{color:#1b1825}
 
 .ptable{overflow-x:auto;margin:10px 0}.ptable table{border-collapse:collapse;font-size:14px}.ptable th,.ptable td{border:1px solid var(--line,#d5dbe6);padding:5px 10px;text-align:center;white-space:nowrap}.ptable thead th{background:var(--surface-alt,#f5f3f8)}
+.qctx{border:1px solid var(--line,#ddd);border-radius:10px;padding:.4rem .8rem;margin:0 0 .8rem;background:var(--soft,rgba(127,127,127,.06))}
+.qctx>summary{cursor:pointer;font-weight:600;font-size:.92em;opacity:.85}
