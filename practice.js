@@ -1317,14 +1317,16 @@
     for(const x of C.sections)for(const u of x.units)sec.set(u,x.key);
     const items=base.filter(i=>sec.has(i.u)).map(i=>({...i,syl:sec.get(i.u)}));
     const syl=C.sections.map(x=>({key:x.key,name:x.name,ids:items.filter(i=>i.syl===x.key).map(i=>i.id)})).filter(x=>x.ids.length).map(x=>({...x,n:x.ids.length}));
-    const t={key:'cur',cur:true,name:C.name,blurb:{ko:`${C.sub.ko}. 이 교육과정 범위의 단원만 모은 하슬라랩 연습 문제입니다(실제 기출은 아닙니다).`,en:`${C.sub.en}. HaslaLab practice problems from the units this syllabus covers (not past papers).`},syl,n:items.length,ids:items.map(i=>i.id)};
+    const t={key:'cur',cur:true,name:C.name,blurb:{ko:`${C.sub.ko}. 이 교육과정 범위의 단원만 모은 하슬라랩 연습 문제입니다(실제 기출은 아닙니다).`,en:`${C.sub.en}. HaslaLab practice problems from the units this syllabus covers (not past papers).`,
+      /* another language: the syllabus line and the sentence are looked up one by one */
+      get tl(){return tx(C.sub.en)+({zh:'。',ja:'。',hi:'। ',bn:'। '}[state.lang]||'. ')+tx('HaslaLab practice problems from the units this syllabus covers (not past papers).');}},syl,n:items.length,ids:items.map(i=>i.id)};
     state.trackData||={};state.trackData.cur=items;state.cur={code:C.code,t};return t;
   }
   /* the study levels offered here: JEE (L2) only in India */
   const regionNow=()=>countryOf()?P.guessRegion(state.lang,'',countryOf()):saved.profile?.region||(state.lang==='ko'?'kr':'global');
   const levelsHere=()=>H.STUDY_LEVELS.map(L=>H.levelFor(L,countryOf(),P.curriculumOf?.(countryOf())));
   async function allTrackItems(){return (await Promise.all((await loadTracks()).map(t=>trackItems(t.key)))).flat();}
-  const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:tx(o.en||'')):'';
+  const nameOf=o=>o?(state.lang==='ko'?o.ko||o.en:state.lang!=='en'&&o.tl?o.tl:tx(o.en||'')):'';
   const sylName=(t,key)=>nameOf(t.syl.find(u=>u.key===key)?.name)||key;
   async function tracksHome(){
     state.mode='tracks';state.session=null;paintTabs();paintStats();tellUnit('');
@@ -3012,7 +3014,10 @@
   const RTIERS=[{k:'b'},{k:'s'},{k:'g'},{k:'p'},{k:'d'},{k:'r'}],RROMAN=['','I','II','III','IV','V'];
   function rTierOf(r){r=Math.round(r)||0;const i=r<1200?0:Math.min(5,Math.floor((r-1200)/300)+1),base=900+300*i;
     return {k:RTIERS[i].k,i,sub:5-Math.max(0,Math.min(4,Math.floor((r-base)/60)))};}
-  const rTierName=r=>{const t=rTierOf(r);return tr('tier_'+t.k)+' '+RROMAN[t.sub];};
+  /* a tier with its step ("Gold IV") or its range ("Silver 1200–1499"): Korean from copy.ko, any other language as one
+     whole English phrase (the single word "Gold" alone would read as a medal) */
+  const rTierText=(k,rest)=>state.lang==='ko'?tr('tier_'+k)+rest:tx(copy.en['tier_'+k]+rest);
+  const rTierName=r=>{const t=rTierOf(r);return rTierText(t.k,' '+RROMAN[t.sub]);};
   const rTierBadge=(r,big)=>{const t=rTierOf(r),s=big?34:20;
     return `<svg class="tgem t-${t.k}" width="${s}" height="${s}" viewBox="0 0 20 20" role="img" aria-label="${esc(rTierName(r))}"><path d="M10 1 18 5.5v9L10 19 2 14.5v-9z" fill="currentColor"/><path d="M10 1 18 5.5 10 10 2 5.5z" fill="#fff" opacity=".25"/><text x="10" y="14.2" text-anchor="middle" font-size="${t.sub>=3?7:8.5}" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${RROMAN[t.sub]}</text></svg>`;};
   const rband=r=>'t-'+rTierOf(r).k;
@@ -3093,7 +3098,7 @@
         <div class="pmine">${rTierBadge(mine,true)}<div><span class="src">${tr('lsMine')}</span><b class="t-${mt.k}">${mine}</b> <span class="ptiername t-${mt.k}">${esc(rTierName(mine))}</span></div>
           <button type="button" class="pfit" data-lv="fit" aria-pressed="${F.lv==='fit'}">${tr('lsFit').replace('{lo}',fit[0]).replace('{hi}',fit[1])}</button></div>
         <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(rAreaName(a))}</button>`).join('')}</div>
-        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],tr('tier_'+t.k)+(k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
+        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],rTierText(t.k,k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
           <label class="lshide"><input type="checkbox" data-lf="hide"${F.hide?' checked':''}> ${tr('lsHide')}</label><span class="src">${tr('lsCount').replace('{n}',list.length)}</span></div></section>
         ${list.length?`<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="ptier">${tr('lsTier')}</th><th class="ptitle">${tr('lsProb')}</th><th class="parea">${tr('lsArea')}</th><th class="psrc">${tr('ls_src')}</th><th class="pstate">${tr('lsState')}</th></tr></thead>
           <tbody>${shown.map(row).join('')}</tbody></table></div>${pager}`:`<p class="pempty">${tr('lsEmpty')}</p>`}`;

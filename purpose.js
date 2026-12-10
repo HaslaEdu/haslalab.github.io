@@ -92,7 +92,11 @@
   const countryName=(cc,lang)=>{try{return new Intl.DisplayNames([lang],{type:'region'}).of(cc)||cc;}catch(e){return cc;}};
   const schoolLabel=country=>{const C=country!=='KR'&&curriculumOf(country),L=C?{ko:C.name.ko,en:C.name.en,subKo:C.sub.ko,subEn:C.sub.en}:TRACK_LABEL.school,cc=C?country:'KR';
     /* under the name, whose curriculum it follows, so the reader sees it is their own */
-    return {...L,subKo:`${countryName(cc,'ko')} 교육과정에 맞춤 · ${L.subKo}`,subEn:`${countryName(cc,'en')}’s curriculum · ${L.subEn}`};};
+    /* a further language (site-i18n.js active): the country in that language and each part from its dictionary, since the
+       joined line is not in it */
+    const I=typeof window==='object'&&window.HL_I18N,tl=I&&I.active&&I.active!=='ko'&&I.active!=='en'?I.active:'';
+    const subEn=tl?`${I.t('{name}’s curriculum',tl).replace('{name}',countryName(cc,tl))} · ${I.t(L.subEn,tl)}`:`${countryName(cc,'en')}’s curriculum · ${L.subEn}`;
+    return {...L,subKo:`${countryName(cc,'ko')} 교육과정에 맞춤 · ${L.subKo}`,subEn};};
   const TRACK_GOALS=(country,lang)=>{const cc=country||(lang==='ko'?'KR':'');
     return tracksFor(cc,lang).map(k=>({k,...(k==='school'?schoolLabel(cc):TRACK_LABEL[k])}));};
   const trackOf=list=>TRACKS.find(k=>list.includes(k))||'';

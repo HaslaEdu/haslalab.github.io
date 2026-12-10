@@ -5609,8 +5609,10 @@ function homeProblemsBlock(){
 function mountHomeProblems(){
   const box=document.getElementById("hmPs");if(!box||!window.HL_PROBLEMSET)return;
   const P=HL_PROBLEMSET,ko=lang==="ko";
+  /* a Korean paper's "12번" reads "Problem 12" on the other pages (and is translated from there) */
+  const psTitle=t=>!ko&&/^\d+번$/.test(t)?"Problem "+parseInt(t,10):t;
   P.pick(5).then(list=>{if(!box.isConnected)return;
-    box.innerHTML=list.map(p=>`<li><a href="#/learn/practice?mode=list&open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(p.title)}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
+    box.innerHTML=list.map(p=>`<li><a href="#/learn/practice?mode=list&open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(psTitle(p.title))}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
   },()=>{box.closest(".hm-ps")?.remove();});
 }
 /* 출석 체크: once a day — the UTC day, decided by the server — a signed-in learner checks in; every third day in a row pays

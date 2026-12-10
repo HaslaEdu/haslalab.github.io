@@ -28,6 +28,9 @@
   const POSES=['walk','wave','jump','sleep'];
   const ROOT=(()=>{try{return new URL('.',document.currentScript?.src||location.href).href;}catch(e){return '';}})();
   const lang=()=>(document.documentElement.lang||'ko').startsWith('ko')?'ko':'en';
+  /* a line with the name in it, in a further language (site-i18n.js active): the dictionary holds it with "Haneul", and the
+     name the reader chose goes in its place */
+  const tl=(en,n)=>{const I=window.HL_I18N,a=I&&I.active;let v=en;if(a&&a!=='ko'&&a!=='en'){const w=I.t(en);if(w)v=w;}return v.split('Haneul').join(n);};
   const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기`,hello:n=>`안녕! 나는 ${n}야. 막히는 문제는 나를 눌러서 물어봐. 꾹 누르면 옮길 수도 있어.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
       sad:['괜찮아, 풀이를 같이 보자.','아깝다! 다시 해 보자.','틀려야 늘어!'],cheer:['오늘 목표 달성!','대단해!'],wake:'앗, 깜빡 졸았네.',hold:['어디로 갈까?','살살 다뤄 줘!','어디 가는 거야?'],high:'우와, 높다!',hi:['뭐 도와줄 거 있어?','물어볼 거 있으면 눌러 줘!'],
       pet:['헤헤','좋아~','간지러워!'],dizzy:'어지러워…',back:'다시 왔구나!',yawn:'하아암…',whoa:'으앗, 빠르다!',
@@ -35,7 +38,7 @@
       skinH:'내 캐릭터로 바꾸기',skinHelp:'그림을 올리면 하늘이 대신 그 캐릭터가 같은 동작으로 움직입니다. 기본 그림 하나만 올려도 되고, 동작마다 따로 올릴 수도 있습니다. 밝은 단색 배경은 자동으로 지웁니다. 이 기기에만 저장됩니다.',
       nameH:'이름과 AI 말투',nameHelp:'마스코트와 AI 대화창이 이 이름을 씁니다. 말투는 AI 하늘의 답변 말투입니다.',toneL:'AI 말투',tones:{haneul:'하늘이 말투',default:'존댓말',community:'커뮤 말투'},
       poses:{walk:'기본',wave:'인사',jump:'기쁨 (점프)',sleep:'잠'},nameL:'이름',cut:'배경 지우기',save:'적용',reset:'기본 하늘이로',saved:'바꿨습니다.',needBase:'기본 그림을 먼저 올려 주세요.',tooBig:'그림이 너무 큽니다.',bad:'그림을 읽지 못했습니다.'},
-    en:{name:'Haneul',open:n=>`Ask ${n}`,hello:n=>`Hi! I’m ${n}. Stuck on a problem? Tap me and ask. Press and hold to move me.`,happy:['Correct!','Nice!','That’s it!','Great work!'],
+    en:{name:'Haneul',open:n=>tl('Ask Haneul',n),hello:n=>tl('Hi! I’m Haneul. Stuck on a problem? Tap me and ask. Press and hold to move me.',n),happy:['Correct!','Nice!','That’s it!','Great work!'],
       sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',hold:['Where to?','Gently!','Where are we going?'],high:'Whoa, high up!',hi:['Need a hand?','Tap me if you have a question!'],
       pet:['Hehe','Nice~','That tickles!'],dizzy:'So dizzy…',back:'You’re back!',yawn:'Yaawn…',whoa:'Whoa, fast!',
       setH:'Haneul',setHelp:'The mascot in the corner. Tap it to talk to Haneul AI, press and hold to move it, double-tap to send it back to the corner, rub its head to pet it. Rubbing never opens the chat.',setOn:'Show Haneul',setFx:'Sparkles and droplets',home:'Back to the corner',
@@ -142,7 +145,7 @@ html.hn-on .hlai-btn{display:none!important}
     const poseEl={},partEl={},eyeG={},blush={};
     for(const p of POSES){poseEl[p]=el.querySelector(`.hn-pose[data-pose="${p}"]`);partEl[p]={};
       poseEl[p].querySelectorAll('[data-part]').forEach(n=>partEl[p][n.dataset.part]=n);eyeG[p]=poseEl[p].querySelector('.hn-eye-g');blush[p]=poseEl[p].querySelector('.hn-blush');}
-    const label=()=>{el.setAttribute('aria-label',t().open(nameOf()));el.title=nameOf();};label();
+    const label=()=>{el.setAttribute('aria-label',t().open(nameOf()));el.title=nameOf();};label();window.HL_I18N?.ready?.then(label);
     const still=reduce();
 
     /* own pictures, if any: the whole picture moves instead of the parts */
