@@ -8,7 +8,8 @@ The spec maps "<archive id>/<fig>" to a list of edits on figures/<id>/<fig>.png 
    "size": <px, optional>, "bg": [r,g,b] (optional; default: the colour around the box),
    "color": [r,g,b] (optional; default: the darkest ink in the box), "font": "sans|sans-bold|serif",
    "erase": [[x0,y0,x1,y1], ...] (optional extra areas to clear, e.g. a two-line label),
-   "mode": "box|inpaint", "dark": <0-255, inpaint only: pixels darker than this are text>, "halo": <px>}
+   "mode": "box|inpaint", "dark": <0-255, inpaint only: pixels darker than this are text>, "halo": <px>,
+   "sat": <inpaint only: text pixels are less saturated than this, default 60; 256 also takes coloured text>}
 Each box is filled with its background colour and the text is drawn in it, sized to the box height. With
 "mode": "inpaint" only the text pixels (dark, unsaturated) are removed and filled from their surroundings, so a
 label lying over a drawing or a grid does not cut it; the new text then gets a thin halo. A box with "text": ""
@@ -121,24 +122,24 @@ def auto_size(img, box, bg, rot, nlines):
     return max(8, int(h / 0.88))
 
 
-def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228):
+def inpaint(img, boxes, dark, bg=(255, 255, 255), clean=228, sat_max=60):
     m = 12
     X0 = max(0, min(int(b[0]) for b in boxes) - m); Y0 = max(0, min(int(b[1]) for b in boxes) - m)
     X1 = min(img.width, max(int(b[2]) for b in boxes) + m); Y1 = min(img.height, max(int(b[3]) for b in boxes) + m)
-    part = _inpaint(img.crop((X0, Y0, X1, Y1)), [[b[0] - X0, b[1] - Y0, b[2] - X0, b[3] - Y0] for b in boxes], dark, bg, clean)
+    part = _inpaint(img.crop((X0, Y0, X1, Y1)), [[b[0] - X0, b[1] - Y0, b[2] - X0, b[3] - Y0] for b in boxes], dark, bg, clean, sat_max)
     img = img.copy()
     img.paste(part, (X0, Y0))
     return img
 
 
-def _inpaint(img, boxes, dark, bg, clean):
+def _inpaint(img, boxes, dark, bg, clean, sat_max=60):
     a = np.asarray(img).astype(np.float32)
     mask = np.zeros(a.shape[:2], bool)
     lum = a.mean(axis=2)
     sat = a.max(axis=2) - a.min(axis=2)
     for b in boxes:
         x0, y0, x1, y1 = [int(v) for v in b]
-        mask[y0:y1, x0:x1] = (lum[y0:y1, x0:x1] < dark) & (sat[y0:y1, x0:x1] < 60)
+        mask[y0:y1, x0:x1] = (lum[y0:y1, x0:x1] < dark) & (sat[y0:y1, x0:x1] < sat_max)
     inbox = np.zeros_like(mask)
     for b in boxes:
         x0, y0, x1, y1 = [int(v) for v in b]
@@ -237,7 +238,7 @@ def relabel(path, edits, out):
     for e, bg in plan:
         if e.get('mode') == 'inpaint':
             e['_color'] = tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg)
-            img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228))
+            img = inpaint(img, [e['box']] + e.get('erase', []), e.get('dark', 210), bg, e.get('clean', 228), e.get('sat', 60))
     d = ImageDraw.Draw(img)
     for e, bg in plan:
         if e.get('mode') != 'inpaint':
