@@ -152,24 +152,28 @@ def _inpaint(img, boxes, dark, bg, clean):
     for _ in range(8):
         mask = grow(mask) & (lum < 240) & inbox
     mask = grow(mask) & inbox
-    known = ~mask
+    # one unknown pixel around the crop: np.roll wraps, and a box at the image edge must not fill from the far side
+    a = np.pad(a, ((1, 1), (1, 1), (0, 0))); mask = np.pad(mask, 1); inbox = np.pad(inbox, 1)
+    border = np.zeros_like(mask)
+    border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
+    known = ~mask & ~border
     a[mask] = 0
     for _ in range(400):
-        if known.all():
+        if (known | border).all():
             break
         k = known.astype(np.float32)
         s = np.zeros_like(a); n = np.zeros_like(k)
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
             s += np.roll(np.roll(a * k[..., None], dy, 0), dx, 1)
             n += np.roll(np.roll(k, dy, 0), dx, 1)
-        new = (~known) & (n > 0)
+        new = (~known) & (n > 0) & ~border
         a[new] = s[new] / n[new][:, None]
         known = known | new
     # light-grey smudges left by the fill (not lines, which are darker or coloured) go to the background
     lum2 = a.mean(axis=2); sat2 = a.max(axis=2) - a.min(axis=2)
     smudge = inbox & (lum2 > clean) & (sat2 < 40)
     a[smudge] = bg
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    return Image.fromarray(np.clip(a[1:-1, 1:-1], 0, 255).astype(np.uint8))
 
 
 def draw_text(img, e, bg):
@@ -197,7 +201,7 @@ def draw_text(img, e, bg):
     colour = e.get('_color') or (tuple(e['color']) if e.get('color') else ink_colour(img, e['box'], bg))
     align = e.get('align', 'center')
     for i, (l, w) in enumerate(zip(lines, widths)):
-        lx = {'left': 0, 'center': (tw - w) / 2, 'right': tw - w}[align]
+        lx = {'left': 0, 'center': (tw - w) / 2, 'right': tw - w - 4 - 2 * halo}[align]
         halo = e.get('halo', 3 if e.get('mode') == 'inpaint' else 0)
         if e.get('_lang') in LANG_FONTS:  # Noto's tall line box: centre the ink itself
             bb = font.getbbox(l or ' ')
