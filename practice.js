@@ -203,7 +203,7 @@
   }
   /* the merge rule lives in practice-tools.js (accountMerge), where the tests check a first sign-in carries a guest's progress over */
   const mergeState=H.accountMerge;
-  const stateOf=()=>({resetSeen:saved.resetSeen|0,profile:saved.profile,xp:saved.xp,days:saved.days,level:saved.level,solved:saved.solved,wrong:saved.wrong,bank:saved.bank,contest:saved.contest});
+  const stateOf=()=>({resetSeen:saved.resetSeen|0,profile:saved.profile,xp:saved.xp,days:saved.days,level:saved.level,solved:saved.solved,wrong:saved.wrong,bank:saved.bank,contest:saved.contest,diagProg:saved.diagProg});
   async function api(path,method='GET',body){
     const r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+token(),...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
     if(!r.ok)throw new Error('api '+r.status);return r.json();
@@ -239,7 +239,9 @@
   /* on opening: the account's state and ratings join this device's, then anything queued here is sent */
   async function pull(){
     if(!token())return;
-    try{const r=await api('/api/practice/state');resetIfAsked(r.state);Object.assign(saved,mergeState(stateOf(),r.state));saved.skills=H.skillsMerge(saved.skills,r.skills);if(r.daily)dailyMerge(r.daily,false);save();state.sync='saved';}catch(e){state.sync='error';}
+    try{const r=await api('/api/practice/state');resetIfAsked(r.state);Object.assign(saved,mergeState(stateOf(),r.state));saved.skills=H.skillsMerge(saved.skills,r.skills);if(r.daily)dailyMerge(r.daily,false);save();state.sync='saved';
+      /* the placement card on screen learns what the account holds (progress from another day or device) */
+      if(state.mode==='today'&&!state.session&&$('diagGo'))todayHome();}catch(e){state.sync='error';}
     paintStats();scheduleSync();
   }
   /* the server's daily difficulty (practice-progress.js, worked out from the recorded answers) replaces this browser's; on
@@ -1545,7 +1547,7 @@
   /* where to begin: like a language app, the learner says how much physics they have done at this level, and every
      field starts from that rating (the problems then move it). An unfinished test resumes where it stopped. */
   const DIAG_EXP=[['diagExp0',-200],['diagExp1',-75],['diagExp2',75],['diagExp3',225]];
-  const diagSaved=lv=>{const g=saved.diagProg;return g&&g.lv===lv&&Date.now()/1000-(g.at|0)<14*86400&&Array.isArray(g.seen)?g:null;};
+  const diagSaved=lv=>{const g=saved.diagProg;return g&&!g.done&&g.lv===lv&&Date.now()/1000-(g.at|0)<30*86400&&Array.isArray(g.seen)&&Array.isArray(g.areas)&&g.areas.length?g:null;};
   function diagIntro(){
     const lv=studyLevel(),g=diagSaved(lv);
     if(g){diagStart({resume:g});return;}
@@ -1555,7 +1557,7 @@
     $('app').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{saved.diagExp=+b.dataset.exp;save();diagStart({exp:+b.dataset.exp});});
     reportHeight();
   }
-  const diagKeep=s=>{const d=s.diag;saved.diagProg={lv:d.lv,base:d.base,areas:d.areas,i:d.i,k:d.k,r:d.r,res:d.res,seen:[...s.seen].slice(-200),n:s.n,right:s.right,at:Math.floor(Date.now()/1000)};save();};
+  const diagKeep=s=>{const d=s.diag;saved.diagProg={lv:d.lv,base:d.base,areas:d.areas,i:d.i,k:d.k,r:d.r,res:d.res,seen:[...s.seen].slice(-200),n:s.n,right:s.right,at:Math.floor(Date.now()/1000)};save();scheduleSync();};
   async function diagStart(opt={}){
     if(placedAt(studyLevel())){todayHome();return;}
     if(!opt.resume&&opt.exp===undefined){diagIntro();return;}
@@ -1568,14 +1570,14 @@
     const byArea={};for(const it of items)if(quick(it)||it.kind==='contest'&&!it.whole)(byArea[diagField(it)]||=[]).push(it);
     const lv=studyLevel(),[lo,hi]=H.dailyBounds(lv),g=opt.resume;
     const base=g?g.base:Math.round(Math.max(lo+50,Math.min(hi-50,H.dailyStart(lv)+(DIAG_EXP[opt.exp]||[0,0])[1])));
-    const areas=g?g.areas.filter(a=>(byArea[a]||[]).length):DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3);
+    const areas=g?g.areas:DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3);
     state.session={mode:'diag',label:tr('diagTitle'),fixed:true,diag:{areas,byArea,i:g?Math.min(g.i,areas.length):0,k:g?g.k:0,base,lv,r:g?g.r:base,res:g?{...g.res}:{}},items,steps:[],level:0,n:g?g.n:0,right:g?g.right:0,run:0,seen:new Set(g?g.seen:[]),current:null,answered:false,xp:0};
     if(!g)diagKeep(state.session);
     next();
   }
   function pickDiag(s){
     const d=s.diag;if(d.i>=d.areas.length)return null;
-    const pool=d.byArea[d.areas[d.i]].filter(i=>!s.seen.has(i.id));
+    const pool=(d.byArea[d.areas[d.i]]||[]).filter(i=>!s.seen.has(i.id));
     if(!pool.length){d.res[d.areas[d.i]]??=Math.round(d.r);d.i++;d.k=0;d.r=d.base;diagKeep(s);return pickDiag(s);}
     /* a random problem near the current rating, inside the range of the level the learner chose (not the same fixed order
        for everyone): the window widens until it holds a few problems; quick (auto-checked) ones go first when there are some */
@@ -1590,12 +1592,12 @@
     const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400)),sc=typeof ok==='number'?ok:ok?1:0;
     const [lo,hi]=H.dailyBounds(d.lv);
     d.r=Math.max(Math.min(1100,lo),Math.min(Math.max(2000,hi),d.r+DIAG_K[d.k]*(sc-e)));d.k++;
-    const left=d.byArea[d.areas[d.i]].some(i=>!s.seen.has(i.id));
+    const left=(d.byArea[d.areas[d.i]]||[]).some(i=>!s.seen.has(i.id));
     if(d.k>=DIAG_N||!left){d.res[d.areas[d.i]]=Math.round(d.r);d.i++;d.k=0;d.r=d.base;}
     diagKeep(s);
   }
   function diagSummary(s){
-    const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);delete saved.diagProg;
+    const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);saved.diagProg={lv:d.lv,done:1,at:saved.diagAt};
     const stepOf=r=>Math.max(1,Math.min(10,Math.round((r-1000)/100)));
     for(const [f,r] of Object.entries(d.res))for(const unit of diagUnits(f))record('diag-'+f,'diag',unit,stepOf(r),'place');
     const [lo,hi]=H.dailyBounds(d.lv),at=Math.floor(Date.now()/1000);

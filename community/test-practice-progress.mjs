@@ -285,3 +285,13 @@ test('the rating ranking is kept per goal: each member listed once, under the go
   assert.deepEqual((await route('/api/practice/ranking/L5','GET',{},null,env)).users.map(u=>u.nickname),['d']);
   await fails(route('/api/practice/ranking/L9','GET',{},null,env),'login_required');
 });
+
+test('placement progress travels with the account: the newer copy wins and the end mark is kept', () => {
+  const mid = { lv: 'L2', base: 1300, areas: ['mechanics', 'em'], i: 1, k: 2, r: 1350, res: { mechanics: 1400 }, seen: ['a1', 'b2'], n: 7, right: 4, at: 100 };
+  assert.deepEqual(mergeState({}, { diagProg: mid }).diagProg, mid);
+  assert.deepEqual(mergeState({ diagProg: mid }, {}).diagProg, mid, 'a device without it does not drop the account copy');
+  const done = { lv: 'L2', done: 1, at: 200 };
+  assert.deepEqual(mergeState({ diagProg: done }, { diagProg: mid }).diagProg, done, 'a finished test is not brought back by an older copy');
+  assert.deepEqual(mergeState({ diagProg: mid }, { diagProg: { ...mid, n: 9, at: 150 } }).diagProg.n, 9);
+  assert.equal(mergeState({}, { diagProg: { lv: 'L9', at: 1 } }).diagProg, undefined);
+});

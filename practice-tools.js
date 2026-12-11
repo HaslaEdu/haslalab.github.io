@@ -746,7 +746,9 @@
     const A=a||{},B=b||{},obj=(x,y,f)=>{const o={...(x||{})};for(const[k,v]of Object.entries(y||{}))o[k]=own(o,k)?f(o[k],v):v;return o;},mx=(x,y)=>Math.max(Number(x)||0,Number(y)||0);
     const newer=(x,y)=>(Number(y?.at)||0)>(Number(x?.at)||0)?y:x||y;
     return{profile:newer(A.profile,B.profile),xp:mx(A.xp,B.xp),days:[...new Set([...(A.days||[]),...(B.days||[])])].sort().slice(-400),level:obj(A.level,B.level,mx),solved:obj(A.solved,B.solved,x=>x),wrong:obj(A.wrong,B.wrong,mx),
-      bank:{done:obj(A.bank?.done,B.bank?.done,mx),stars:obj(A.bank?.stars,B.bank?.stars,(x,y)=>y??x)},contest:{done:obj(A.contest?.done,B.contest?.done,mx)}};
+      bank:{done:obj(A.bank?.done,B.bank?.done,mx),stars:obj(A.bank?.stars,B.bank?.stars,(x,y)=>y??x)},contest:{done:obj(A.contest?.done,B.contest?.done,mx)},
+      /* the placement test part-way through (or its end mark): the newer one wins, so it carries over days and devices */
+      ...(A.diagProg||B.diagProg?{diagProg:(Number(B.diagProg?.at)||0)>(Number(A.diagProg?.at)||0)?B.diagProg:A.diagProg||B.diagProg}:{})};
   }
   /* the account's ratings join this browser's: the one with more answers behind it wins */
   function skillsMerge(local,server){
