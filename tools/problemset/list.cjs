@@ -6,7 +6,8 @@ const ABBR={ipho:'IPhO',apho:'APhO',eupho:'EuPhO',nbpho:'NBPhO',opho:'OPhO',phys
   wopho:'WoPhO',gpho:'GPhO',ispho:'ISPhO',rmph:'RMPh',plancks:'PLANCKS',izho:'IZhO',inpho:'INPhO',oibf:'OIbF',
   usapho:'USAPhO',fma:'F=ma',physicsbowl:'Physics Bowl',cpho:'CPhO',cphosemi:'CPhO R2',cphoprelim:'CPhO R1',jpho:'JPhO',kphe:'KPhE',twpho:'TWPhO',panpho:'PanPhO',vpho:'VPhO',vntst:'VN TST',
   spho:'SPhO',sphotst:'SPhO TST',aupho:'AuPhO',bpho:'BPhO R1',bphoii:'BPhO R2',dpho:'DPhO',polpho:'PolPhO',swpho:'SwPhO',efo:'EstPhO',
-  obf:'OBF',soif:'SOIF',onf:'ONF',osn:'OSN',azpho:'AzPhO',capphysics:'CAP Physics',rupho:'RusPhO',bpo:'BPO',fipho:'FIPhO',eotvos:'Eötvös',ortvay:'Ortvay',baupc:'BAUPC'};
+  obf:'OBF',soif:'SOIF',onf:'ONF',osn:'OSN',azpho:'AzPhO',capphysics:'CAP Physics',rupho:'RusPhO',bpo:'BPO',fipho:'FIPhO',eotvos:'Eötvös',ortvay:'Ortvay',baupc:'BAUPC',
+  jeem:'JEE Main',jeea:'JEE Advanced'};
 const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics Olympiad',eupho:'European Physics Olympiad',
   nbpho:'Nordic-Baltic Physics Olympiad',opho:'Online Physics Olympiad',physcup:'Physics Cup (Jaan Kalda)',ruphox:'All-Russian Physics Olympiad, final round',
   ruphoy:'Russian olympiad (Moscow / regional round, grades 9-11)',ruphow:'Russian olympiad (Leningrad / St Petersburg)',wopho:'World Physics Olympiad',
@@ -20,8 +21,11 @@ const NAMES={ipho:'International Physics Olympiad',apho:'Asian-Pacific Physics O
   soif:'Brazilian IPhO team selection (SOIF)',onf:'Argentine national physics olympiad (ONF)',osn:'Indonesian national science olympiad, physics (OSN)',
   azpho:'Azerbaijan Physics Olympiad',capphysics:'Canadian Association of Physicists high-school prize exam',rupho:'All-Russian Physics Olympiad',
   bpo:'Benelux Physics Olympiad',fipho:'Finnish Physics Olympiad',eotvos:'Eötvös physics competition (Hungary)',ortvay:'Ortvay competition (Hungary, university)',
-  baupc:'Boston Area Undergraduate Physics Competition'};
+  baupc:'Boston Area Undergraduate Physics Competition',jeem:'Joint Entrance Examination (Main), India',jeea:'Joint Entrance Examination (Advanced), India'};
 const CONTESTS=Object.keys(ABBR);
+/* whole exams of which only the physics questions are listed: a paper row only stands for its questions
+   (tools/archive-text/jee.py, text-questions.json) and is never rated as a whole */
+const SPLIT_ONLY=new Set(['jeem','jeea']);
 /* booklets split by hand (booklet-questions.json) and papers split by the archive text (text-questions.json, text-questions.mjs) */
 const BOOKLETS={...(()=>{try{return require('./text-questions.json');}catch(e){return {};}})(),...require('./booklet-questions.json')};
 function list(THEORY,only){
@@ -37,7 +41,7 @@ function list(THEORY,only){
       else for(const [code,f] of Object.entries(v.f||{})){
         if(!/^T/.test(code)||!(f.paper||f.papers))continue;
         const t=f.title?.en||(code==='T'?'Theory paper':'Theory '+code.slice(1));
-        out.push({id:`${c}-${y}-${code}`,c,y,code,title:t,f,paper:f.papers?.en||f.paper||'',whole:false,isPaper:true});
+        out.push({id:`${c}-${y}-${code}`,c,y,code,title:t,f,paper:f.papers?.en||f.paper||'',whole:false,isPaper:true,...(SPLIT_ONLY.has(c)?{splitOnly:true}:{})});
       }
     }
   }
@@ -62,4 +66,4 @@ function list(THEORY,only){
   }
   return out.concat(children);
 }
-module.exports={ABBR,NAMES,CONTESTS,list};
+module.exports={ABBR,NAMES,CONTESTS,SPLIT_ONLY,list};

@@ -28,7 +28,7 @@ global.window = {};
 for (const f of fs.readdirSync(path.join(ROOT, 'catalogue'))) if (f.startsWith('theory-')) eval(fs.readFileSync(path.join(ROOT, 'catalogue', f), 'utf8'));
 const THEORY = window.THEORY;
 
-const list = L.list(THEORY, only).filter(p => !p.parentId).map(p => ({...p, paper: /^pdfx\//.test(p.paper) ? '' : p.paper}));
+const list = L.list(THEORY, only).filter(p => !p.parentId && !p.splitOnly).map(p => ({...p, paper: /^pdfx\//.test(p.paper) ? '' : p.paper}));
 const done = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {model: MODEL, items: {}};
 
 const SYSTEM = `You rate physics olympiad theory problems for a problem list like a competitive-programming problemset.

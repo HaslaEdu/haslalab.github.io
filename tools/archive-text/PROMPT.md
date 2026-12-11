@@ -129,6 +129,50 @@ order. A record:
 
   Open each PNG and check that it shows the whole figure and nothing of the body text. Fix the bbox and run it again.
 
+## JEE papers (batches `jee-NNN`)
+
+JEE Main (`jeem`) and JEE Advanced (`jeea`) papers are whole exams (physics, chemistry, mathematics); only the
+**physics** questions are transcribed. Their batches are made by `jee.py` from the official papers only (NTA for JEE
+Main, jeeadv.ac.in for JEE Advanced; `jee-sources.json` lists what exists and what was left out). A batch line is one
+paper or shift and adds:
+
+- `section_pages` [first, last]: the physics pages (`extract.py` renders only these, one page either side). `null`:
+  the PDF has no text layer; find the physics section on the page images and say where in `notes`.
+- `numbers`: the printed physics question numbers, in order. The record has one problem per question, `n` = that
+  number, in that order (`check.mjs` refuses any other numbering). `null`: number them as printed.
+- `answers`: the official answer key, read from the key PDF by `jee.py` (never by you). Copy `answers[n]` into the
+  problem's `answer` exactly as it is. Do not solve the questions and do not write an answer the line does not have.
+  Answers never go into the text.
+- `questions` (JEE Main): the NTA question and option IDs. An NTA paper prints every question twice, English and
+  then Hindi: transcribe the English printing (its page box is the span) and leave the Hindi out. Its options are
+  printed with option IDs (`6034213146.`) instead of letters; label them `"1"` to `"4"` in printed order (the order of
+  `option_ids`), which is what `answers` refers to. JEE Advanced keeps its printed `(A)`–`(D)`.
+
+Per question:
+
+```json
+{"n":"26","spans":[{"page":20,"bbox":[0.05,0.1,0.95,0.42]}],"figures":[],
+ "blocks":[{"label":null,"points":null,"text":{"en":"A uniform ring of mass $m$ …","ko":"질량이 $m$인 균일한 고리가 …"}}],
+ "choices":[{"label":"1","text":{"en":"$\\frac{1}{2}mv^2$","ko":"$\\frac{1}{2}mv^2$"}}, …],
+ "answer":{"kind":"choice","key":"6034213147","accepted":[["2"]]},
+ "rating":{"rating":1050,"field":"mechanics","tags":["rotational dynamics","work-energy"],"why":"One energy balance, but the rim's moment of inertia must be recognised."}}
+```
+
+- `choices`: every option of a multiple-choice question, in printed order, with its printed label; text in every
+  language with the same math, like a block. An option that is a picture is a figure (`fig26a` …) and its text is
+  the marker alone (`{{fig:fig26a}}`). Numerical-answer questions have no choices. List-I/List-II matching: the lists as
+  a Markdown table (or a figure when they are drawings), then the four printed choices.
+- Leave out the section instructions and marking schemes ("Full Marks: +3 …"), question IDs, and the answer lines
+  printed in a key paper.
+- `rating`: the question's starting difficulty on the problem list's scale (800–3500, a multiple of 10; see
+  `tools/problem-bank/bank-rating-scale.py`): about 850–950 for a one-formula JEE Main question, 1000–1150 for a typical
+  one, 1200–1400 for a long or tricky one; JEE Advanced about 1250–1400 for its easiest, 1500–1700 typical, up to
+  about 2000 for its hardest. Rate by reading the question (and the official answer) yourself, like the archive's
+  ratings (`tools/problemset/ratings.json`): `field` one of mechanics, em, thermal, optics, waves, modern, astro;
+  1–3 lower-case topic `tags`; one sentence `why`. `tools/problemset/text-ratings.mjs` copies them into the problem
+  list (`<paper id>-Q<n>`).
+- `source_language` `en`, `languages` `["en","ko"]`. Korean in the usual exam style (…은 얼마인가?, …을 구하여라.).
+
 ## 3. Check
 
 ```

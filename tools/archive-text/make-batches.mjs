@@ -60,7 +60,8 @@ function line(x) {
 
 fs.mkdirSync(OUT, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'pilot.jsonl'), items.filter(x => pilot.has(x.id)).map(line).map(({phase, ...x}) => JSON.stringify(x)).join('\n') + '\n');
-const lines = items.filter(x => !pilot.has(x.id)).map(line).filter(x => x.paper);
+// JEE papers (jeem, jeea) have their own batches (jee.py: physics section only, jee-NNN).
+const lines = items.filter(x => !pilot.has(x.id) && !['jeem', 'jeea'].includes(x.contest)).map(line).filter(x => x.paper);
 const skipped = items.filter(x => !pilot.has(x.id)).length - lines.length;
 const key = x => [x.contest, String(x.year).padStart(4, '0'), x.paper].join('/');
 lines.sort((a, b) => a.phase - b.phase || key(a).localeCompare(key(b)) || a.code.localeCompare(b.code, 'en', {numeric: true}));
