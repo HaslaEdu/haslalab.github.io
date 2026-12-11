@@ -44,6 +44,7 @@ import { createWorkshopStorageRouter, workshopForgetUser } from './workshop-stor
 import { createWorkshopConnectorsRouter, workshopConnectorsForgetUser } from './workshop-connectors.js';
 import { createWorkshopSceneRouter } from './workshop-scene.js';
 import { createProblemPhotoRouter } from './workshop-problem-photo.js';
+import { createPaperTemplateRouter } from './workshop-paper-template.js';
 import { createWorkshopCodeAiRouter } from './workshop-code-ai.js';
 import { createWorkshopAiRouter, workshopAiForgetUser } from './workshop-ai.js';
 import { createGradeRouter, ensureGradeSchema } from './practice-grade.js';
@@ -308,6 +309,7 @@ const workshopStorageRouter = createWorkshopStorageRouter({HttpError, needUser, 
 const workshopConnectorsRouter = createWorkshopConnectorsRouter({HttpError, needUser, limit, now, bad});
 const workshopSceneRouter = createWorkshopSceneRouter({HttpError, needUser, limit, now, bad});
 const problemPhotoRouter = createProblemPhotoRouter({HttpError, needUser, limit, now, bad});
+const paperTemplateRouter = createPaperTemplateRouter({HttpError, needUser, limit, now, bad});
 const workshopCodeAiRouter = createWorkshopCodeAiRouter({HttpError, needUser, limit, now, bad});
 const workshopAiRouter = createWorkshopAiRouter({HttpError, needUser, limit, now, bad});
 const galleryRouter = createGalleryRouter({HttpError, needUser, limit, now, text, bad, invalidate: env => invalidatePublicReads(env)});
@@ -975,6 +977,8 @@ async function handle(req, env, url, ctx) {
   if (workshopScene !== undefined) return workshopScene;
   const problemPhoto = await problemPhotoRouter(p, m, body, me, req, env);
   if (problemPhoto !== undefined) return problemPhoto;
+  const paperTemplate = await paperTemplateRouter(p, m, body, me, req, env);
+  if (paperTemplate !== undefined) return paperTemplate;
   const workshopCodeAi = await workshopCodeAiRouter(p, m, body, me, req, env);
   if (workshopCodeAi !== undefined) return workshopCodeAi;
   const workshopAi = await workshopAiRouter(p, m, body, me, req, env);

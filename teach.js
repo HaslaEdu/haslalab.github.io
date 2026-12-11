@@ -13,7 +13,16 @@
    draft; a signed-in teacher saves it into HaslaLab storage (보관함, folder "시험지", kind 'paper'), and once it has a
    file there every change is saved back into that same file (PUT …/files/:id/content, community/src/workshop-storage.js);
    "이 문제만 저장" keeps one problem in the folder "문제" (kind 'problem'), and "보관함에서 열기" opens either. There is no
-   PDF file pipeline: printing goes through the browser's print dialog, so a PDF is not saved into storage from here. */
+   PDF file pipeline: printing goes through the browser's print dialog, so a PDF is not saved into storage from here.
+   문제은행에서 불러오기 (exam-bank.js) searches the public problem bank Worker by text, collection, subject, source, stars
+   and language, previews a problem with its figures, and puts it into the paper with one tap as one of its own problems
+   (its cited source, its figures as data URLs, the stored solution when asked for, the points chosen in the picker). Its
+   other tabs are the members-only textbooks (only what the Worker returns for the signed-in member; such a problem is
+   marked origin.members and is left out of 작품 공유) and the member's own saved problems.
+   양식 (exam-template.js): a template made from a photo or a PDF page of an existing paper — measured here from the
+   pixels and read by POST /api/workshop/paper-template-from-image (community/src/workshop-paper-template.js, the photo
+   reader's provider and quota) — shown for the teacher to check, saved as a JSON file in storage (folder "시험지 양식",
+   kind 'file') and on this device; the paper carries a copy and prints in it (its @page size, margins and footer). */
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id),params=new URL(location.href).searchParams;
@@ -71,6 +80,64 @@
       live:'Shared in the gallery.',draft:'A remixed problem set. Sharing publishes this remix.',stopAsk:'Stop sharing? It leaves the gallery.',stopped:'No longer shared.',
       loading:'Loading the shared problem set…',loaded:t=>`Opened “${t}” from the gallery as a new paper. Your previous paper stays in Storage as saved.`,
       ask:'This paper is not saved. Opening the shared problem set as a new paper replaces it. Open it?',kept:'Kept the current paper.',notSet:'This project is not a problem set.',failed:'Could not load the shared problem set.'};
+  /* 문제은행에서 불러오기: the problem bank (exam-bank.js), the members-only textbooks and the member's own problems */
+  const BK=ko?{open:'문제은행에서 불러오기',mine:'내 보관함 문제',title:'문제은행에서 불러오기',tabBank:'문제은행',tabBooks:'회원 전용 교재',tabMine:'내 문제',
+      q:'검색어',qPh:'문장, 수식, 문항 번호',go:'검색',collection:'모음',allCol:'물리·천문 전체',physics:'물리학',astronomy:'천문학',subject:'분야',allSub:'전체 분야',
+      source:'출처',allSrc:'전체 출처',stars:'난이도',allStars:'전체',lang:'언어',pts:'배점',withSol:'해설이 있으면 함께 넣기',prev:'이전',next:'다음',
+      insert:'넣기',inserted:'넣음',preview:'미리보기',back:'목록으로',loading:'불러오는 중…',empty:'맞는 문제가 없습니다.',pick:'문제를 누르면 미리 봅니다.',
+      adding:'넣는 중…',added:n=>`시험지에 넣었습니다. (${n}번)`,noText:'이 언어의 문장이 없어 다른 언어로 넣습니다.',figFail:'그림 일부를 가져오지 못했습니다.',
+      bank:'문제은행',members:'회원 전용',star:n=>`★${n}`,provisional:'잠정',source2:'출처',noLang:'이 문제에는 읽을 수 있는 문장이 없습니다.',
+      booksLogin:'회원 전용 교재는 로그인한 회원만 볼 수 있습니다.',booksMember:'회원 가입을 마치면(아이디 정하기·약관 동의) 회원 전용 교재를 볼 수 있습니다.',
+      booksDown:'회원 전용 교재를 지금 불러올 수 없습니다.',booksNote:'회원 전용 교재의 문제는 내 시험지에만 넣을 수 있고, 작품 공유에는 올라가지 않습니다.',
+      bookSearch:'번호·장 검색',chapter:'장',count:n=>`${n}문항`,page:(a,b)=>`${a} / ${b}쪽`,
+      mineLogin:'보관함의 문제를 넣으려면 로그인하세요.',mineNone:'보관함에 저장한 문제가 없습니다.',
+      err:{network:'문제은행에 연결하지 못했습니다.',rate_limited:'잠시 뒤에 다시 시도해 주세요.',invalid_search_query:'검색어를 줄여 주세요.',problem_bank_unavailable:'문제은행을 지금 쓸 수 없습니다.'},
+      shareSkip:n=>`회원 전용 교재 문제 ${n}개는 공유에서 빠집니다.`}
+    :{open:'Add from the problem bank',mine:'My saved problems',title:'Add from the problem bank',tabBank:'Problem bank',tabBooks:'Members-only books',tabMine:'My problems',
+      q:'Search',qPh:'text, formula or problem number',go:'Search',collection:'Collection',allCol:'Physics and astronomy',physics:'Physics',astronomy:'Astronomy',subject:'Subject',allSub:'All subjects',
+      source:'Source',allSrc:'All sources',stars:'Difficulty',allStars:'All',lang:'Language',pts:'Points',withSol:'Add the solution when there is one',prev:'Previous',next:'Next',
+      insert:'Add',inserted:'Added',preview:'Preview',back:'Back to the list',loading:'Loading…',empty:'No problems match.',pick:'Tap a problem to preview it.',
+      adding:'Adding…',added:n=>`Added to the paper as No. ${n}.`,noText:'No text in this language; added in the other one.',figFail:'Some figures could not be fetched.',
+      bank:'Problem bank',members:'Members only',star:n=>`★${n}`,provisional:'provisional',source2:'Source',noLang:'This problem has no readable text.',
+      booksLogin:'Members-only books are for signed-in members.',booksMember:'Finish signing up (choose a username and accept the terms) to read the members-only books.',
+      booksDown:'The members-only books cannot be loaded right now.',booksNote:'Problems from members-only books go into your own papers only; they are never shared in the gallery.',
+      bookSearch:'Search numbers or chapters',chapter:'Chapter',count:n=>`${n} problems`,page:(a,b)=>`Page ${a} of ${b}`,
+      mineLogin:'Log in to add problems from your Storage.',mineNone:'No problems saved in Storage.',
+      err:{network:'Could not reach the problem bank.',rate_limited:'Try again in a moment.',invalid_search_query:'Shorten the search.',problem_bank_unavailable:'The problem bank is not available right now.'},
+      shareSkip:n=>`${n} problem${n===1?'':'s'} from members-only books ${n===1?'is':'are'} left out of the share.`};
+  /* 양식: exam templates (exam-template.js) made from a photo or a PDF page of an existing paper */
+  const TP=ko?{label:'양식',basic:'기본 양식',current:n=>`이 시험지의 양식 (${n})`,photo:'사진으로 양식 만들기',edit:'양식 고치기',newOne:'새 양식',preview:'양식으로 미리보기',
+      dlgPhoto:'사진으로 양식 만들기',dlgEdit:'양식 고치기',how:'기존 시험지를 찍거나 스캔한 사진·PDF를 올리면 용지, 여백, 머리글, 단, 번호와 배점 표기, 답란, 바닥글을 읽어 양식으로 만듭니다. 학생 이름이나 답은 읽지 않습니다.',
+      pickFile:'사진·PDF 고르기',camera:'사진 찍기',pdfPage:'PDF 쪽',reading:'사진을 읽는 중입니다. 20초쯤 걸립니다.',measured:'사진에서 여백과 단을 쟀습니다.',
+      aiDone:'AI가 머리글과 표기를 읽었습니다.',aiSkip:'AI 분석 없이 사진에서 잰 것만 넣었습니다. 머리글과 표기를 확인해 주세요.',aiLogin:'로그인하면 AI가 머리글과 표기도 읽어 줍니다.',
+      unsure:'확실히 읽지 못한 항목이 있습니다. 노란 칸을 확인하고 고쳐 주세요.',sure:'읽은 양식을 확인하고 필요하면 고친 뒤 저장하세요.',checkMark:'확인 필요',
+      name:'양식 이름',namePh:'예: 하슬라고 기말고사',paper:'용지',orient:'방향',portrait:'세로',landscape:'가로',margins:'여백 (mm)',top:'위',right:'오른쪽',bottom:'아래',left:'왼쪽',
+      columns:'단',one:'1단',two:'2단',rule:'단 사이 세로줄',header:'머리글',hstyle:{box:'테두리 상자',lines:'위아래 줄',plain:'줄 하나'},school:'학교 · 학원',title:'시험 제목',subtitle:'부제 (학년 · 과목)',
+      fields:'학생 기입란',time:'시간 표시',total:'총점 표시',numbering:'문항 번호',points:'배점 표기',wrap:{square:'[3점]',round:'(3점)',plain:'3점',none:'표시 안 함'},unit:'단위',
+      place:{after:'번호 뒤',end:'문제 끝'},choices:'선택지 기호',space:'풀이 칸',spaces:{none:'없음',blank:'빈 칸',box:'네모 칸',lines:'줄 칸'},spaceMm:'높이 (mm)',footer:'바닥글',
+      pages:{dash:'- 1 -',slash:'1 / 4',plain:'1',none:'쪽 번호 없음'},footText:'바닥글 글자',font:'글꼴',fonts:{sans:'고딕',serif:'명조'},size:'글자 크기 (pt)',
+      save:'저장하고 이 시험지에 쓰기',useOnly:'이 시험지에만 쓰기',saved:n=>`보관함 ‘${n}’에 양식을 저장했습니다.`,savedLocal:'이 기기에 양식을 저장했습니다. 로그인하면 보관함에 저장됩니다.',
+      folder:'시험지 양식',sample:'예시 문제',sampleQ:['질량 $m$인 물체가 높이 $h$에서 떨어질 때 바닥에 닿기 직전의 속력은?','그림과 같이 저항 $R$ 두 개를 병렬로 연결했을 때 합성 저항을 구하시오.','파장이 $\\lambda$인 빛이 이중 슬릿을 지날 때 무늬 간격을 설명하시오.'],
+      sampleCh:['$\\sqrt{gh}$','$\\sqrt{2gh}$','$2gh$','$gh$','$\\frac{gh}{2}$'],using:d=>`양식: ${d}`,printNote:'인쇄 창에서 용지 크기를 양식과 같게, 배율은 100%로 두세요.',close:'닫기',
+      err:{scene_limit:'오늘 사진으로 읽을 수 있는 20번을 다 썼습니다.',not_exam:'사진에서 시험지를 찾지 못했습니다.',bad_photo:'이 사진은 쓸 수 없습니다.',photo_failed:'AI가 사진을 읽지 못했습니다.',
+        bad_image:'JPEG, PNG, WebP 사진이나 PDF만 됩니다.',image_too_large:'사진이 너무 큽니다.',ai_unavailable:'AI를 지금 쓸 수 없습니다.',rate_limited:'잠시 뒤에 다시 시도해 주세요.',
+        read:'이 파일을 열 수 없습니다.',pdf:'PDF를 열지 못했습니다.',not_found:'AI 양식 분석을 아직 쓸 수 없습니다.'}}
+    :{label:'Template',basic:'Standard',current:n=>`This paper's template (${n})`,photo:'Template from a photo',edit:'Edit template',newOne:'New template',preview:'Preview in the template',
+      dlgPhoto:'Template from a photo',dlgEdit:'Edit template',how:'Upload a photo, scan or PDF page of an existing paper and its sheet, margins, header, columns, numbering, points, answer space and footer become a template. Students\' names and answers are not read.',
+      pickFile:'Choose a photo or PDF',camera:'Take a photo',pdfPage:'PDF page',reading:'Reading the photo. This takes about 20 seconds.',measured:'Measured the margins and columns from the photo.',
+      aiDone:'The AI read the header and the notation.',aiSkip:'Only what could be measured from the photo is filled in. Check the header and the notation.',aiLogin:'Log in and the AI reads the header and the notation too.',
+      unsure:'Some items could not be read for certain. Check the highlighted fields and fix them.',sure:'Check the template read from the photo, fix what you need and save it.',checkMark:'check',
+      name:'Template name',namePh:'e.g. Hasla High finals',paper:'Paper',orient:'Orientation',portrait:'Portrait',landscape:'Landscape',margins:'Margins (mm)',top:'Top',right:'Right',bottom:'Bottom',left:'Left',
+      columns:'Columns',one:'One',two:'Two',rule:'Rule between columns',header:'Header',hstyle:{box:'Box',lines:'Rules above and below',plain:'One rule'},school:'School',title:'Exam title',subtitle:'Subtitle (grade, subject)',
+      fields:'Student fields',time:'Show the time',total:'Show the total',numbering:'Numbering',points:'Points',wrap:{square:'[3 pts]',round:'(3 pts)',plain:'3 pts',none:'Not shown'},unit:'Unit',
+      place:{after:'After the number',end:'At the end'},choices:'Choice marks',space:'Answer space',spaces:{none:'None',blank:'Blank',box:'Box',lines:'Lines'},spaceMm:'Height (mm)',footer:'Footer',
+      pages:{dash:'- 1 -',slash:'1 / 4',plain:'1',none:'No page numbers'},footText:'Footer text',font:'Font',fonts:{sans:'Sans-serif',serif:'Serif'},size:'Text size (pt)',
+      save:'Save and use on this paper',useOnly:'Use on this paper only',saved:n=>`Saved the template to Storage as “${n}”.`,savedLocal:'Saved the template on this device. Log in to keep it in Storage.',
+      folder:'Test templates',sample:'Sample problem',sampleQ:['An object of mass $m$ falls from height $h$. Find its speed just before it lands.','Two resistors $R$ are joined in parallel as shown. Find the equivalent resistance.','Light of wavelength $\\lambda$ passes a double slit. Explain the fringe spacing.'],
+      sampleCh:['$\\sqrt{gh}$','$\\sqrt{2gh}$','$2gh$','$gh$','$\\frac{gh}{2}$'],using:d=>`Template: ${d}`,printNote:'In the print dialog, pick the template\'s paper size and 100% scale.',close:'Close',
+      err:{scene_limit:'You have used today\'s 20 photo reads.',not_exam:'No exam paper was found in the photo.',bad_photo:'This photo cannot be used.',photo_failed:'The AI could not read the photo.',
+        bad_image:'Only JPEG, PNG, WebP photos or a PDF.',image_too_large:'The photo is too large.',ai_unavailable:'The AI is not available right now.',rate_limited:'Try again in a moment.',
+        read:'This file cannot be opened.',pdf:'The PDF could not be opened.',not_found:'AI template reading is not available yet.'}};
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const API=(()=>{let o='';try{o=localStorage.getItem('hlCmApi')||'';}catch(e){}return(/^https:\/\/[a-z0-9-]+\.haslalab\.workers\.dev\/?$/.test(o)?o:'https://haslalab-community-edge.haslalab.workers.dev').replace(/\/+$/,'');})();
   const token=()=>{try{const v=localStorage.getItem('hlCmTok')||'';return /^[A-Za-z0-9_-]{20,4096}$/.test(v)?v:'';}catch(e){return '';}};
@@ -137,13 +204,22 @@
 
   /* ── the paper, kept in this browser ── */
   const KEY='hlTeachPaper';
-  const blank=()=>({title:'',school:'',info:'',minutes:'',note:'',two:true,key:true,sol:false,space:false,bp:false,items:[]});
+  const blank=()=>({title:'',school:'',info:'',minutes:'',note:'',two:true,key:true,sol:false,space:false,bp:false,items:[],template:null,templateRef:null});
+  /* the template a paper carries (exam-template.js clean), and the storage file it came from */
+  const tplOf=p=>p?.template&&typeof p.template==='object'&&window.HL_EXAM_TEMPLATE?window.HL_EXAM_TEMPLATE.clean(p.template):null;
+  const tplRefOf=r=>r&&typeof r==='object'&&typeof r.id==='string'&&/^[A-Za-z0-9:_-]{1,80}$/.test(r.id)?{id:r.id,name:String(r.name||'').slice(0,80)}:null;
   let paper=(()=>{try{const p=JSON.parse(localStorage.getItem(KEY)||'null');return p&&Array.isArray(p.items)?{...blank(),...p}:blank();}catch(e){return blank();}})();
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(paper));}catch(e){}cloudSoon();};
   /* a figure from the figure editor (draw.js): an SVG data URL, its size and the scene it was drawn from. Only an
      SVG of a sane size is shown; as an <img> it cannot run anything */
   const figOf=own=>{const f=own?.fig;return f&&typeof f.src==='string'&&f.src.length<400000&&/^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(f.src)?{src:f.src,w:Math.max(40,Math.min(2000,+f.w||800)),h:Math.max(20,Math.min(3000,+f.h||400))}:null;};
-  const figHtml=own=>{const f=figOf(own);return f?`<figure class="dfig"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${T.fig}"></figure>`:'';};
+  /* a problem from the bank may bring more than one figure: the first in own.fig, the others in own.figs */
+  const figsOf=own=>[figOf(own),...(Array.isArray(own?.figs)?own.figs:[]).slice(0,5).map(f=>figOf({fig:f}))].filter(Boolean);
+  const figHtml=own=>figsOf(own).map(f=>`<figure class="dfig"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${T.fig}"></figure>`).join('');
+  /* where a problem of the paper came from: the problem bank, a members-only textbook (never shared), or the member */
+  const EB=()=>window.HL_EXAM_BANK,ET=()=>window.HL_EXAM_TEMPLATE;
+  const membersOnly=x=>!!x?.own?.origin?.members;
+  const originTag=own=>own?.origin?.kind==='textbook'?BK.members:own?.origin?.kind==='bank'?BK.bank:T.own;
   /* the editor writes the paper while this page may be open in another tab */
   addEventListener('storage',e=>{if(e.key!==KEY)return;try{const p=JSON.parse(e.newValue||'null');if(p&&Array.isArray(p.items)){paper={...blank(),...p};cloudSoon();if(state.tab==='paper')paintPaper();}}catch(x){}});
   const TT=()=>window.HL_TEACH_TOOLS;
@@ -295,11 +371,13 @@
   async function paintBank(){
     const box=$('bankPanel');
     const units=state.src==='kr'?AREAS.flatMap(a=>[...(P()?.SUBTOPICS||new Map()).keys()].filter(k=>k.startsWith(a+'/'))):[...new Set(state.list.map(i=>i.unit))];
-    box.innerHTML=`<h2>${T.bank}</h2><div class="filt">
+    box.innerHTML=`<h2>${T.bank}</h2>${PART==='paper'?`<div class="row pbrow"><button type="button" class="primary" id="pbOpen">${BK.open}</button><button type="button" id="pbMine">${BK.mine}</button></div>`:''}<div class="filt">
       <label class="wide">${T.source}<select id="fSrc">${SOURCES.map(([k,n])=>`<option value="${k}"${k===state.src?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
       <label>${T.unit}<select id="fUnit"><option value="">${T.all}</option>${units.map(u=>`<option value="${esc(u)}"${u===state.unit?' selected':''}>${esc(unitName(u))}</option>`).join('')}</select></label>
       <label>${T.level}<select id="fLevel"><option value="">${T.all}</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option${String(n)===state.level?' selected':''}>${n}</option>`).join('')}</select></label>
       <label class="wide">${T.search}<input id="fQ" value="${esc(state.q)}" placeholder="${T.searchPh}"></label></div><div class="items" id="items"><p class="empty">${T.loading}</p></div>`;
+    if($('pbOpen'))$('pbOpen').onclick=()=>bankPicker('bank');
+    if($('pbMine'))$('pbMine').onclick=()=>bankPicker('mine');
     $('fSrc').onchange=e=>{state.src=e.target.value;state.unit='';state.shown=30;loadList();};
     $('fUnit').onchange=e=>{state.unit=e.target.value;state.shown=30;state.src==='kr'?loadList():paintItems();};
     $('fLevel').onchange=e=>{state.level=e.target.value;state.shown=30;paintItems();};
@@ -346,8 +424,9 @@
       <div class="paper-meta"><label class="wide">${T.pTitle}<input data-f="title" value="${esc(paper.title)}"></label>
         <label>${T.pSchool}<input data-f="school" value="${esc(paper.school)}"></label><label>${T.pInfo}<input data-f="info" value="${esc(paper.info)}"></label>
         <label>${T.pMin}<input data-f="minutes" inputmode="numeric" value="${esc(paper.minutes)}"></label><label>${T.pNote}<input data-f="note" value="${esc(paper.note)}"></label></div>
-      <div class="opts">${[['two',T.two],['key',T.key],['sol',T.sol],['space',T.space],['bp',T.bp.attach]].map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${paper[k]?' checked':''}>${n}</label>`).join('')}</div>
-      <div class="plist">${items.length?items.map((x,i)=>`<div class="pitem" data-i="${i}"><span class="n">${i+1}</span><span class="t">${figOf(x.own)?`<img class="fthumb" src="${figOf(x.own).src}" alt="">`:''}${esc(label(x))}${x.own?`<span class="own">${T.own}</span>`:''}</span>
+      <div class="opts">${[['two',T.two],['key',T.key],['sol',T.sol],['space',T.space],['bp',T.bp.attach]].filter(([k])=>!(tplOf(paper)&&(k==='two'||k==='space'))).map(([k,n])=>`<label><input type="checkbox" data-o="${k}"${paper[k]?' checked':''}>${n}</label>`).join('')}</div>
+      <div class="tprow" id="tpRow"></div>
+      <div class="plist">${items.length?items.map((x,i)=>`<div class="pitem" data-i="${i}"><span class="n">${i+1}</span><span class="t">${figOf(x.own)?`<img class="fthumb" src="${figOf(x.own).src}" alt="">`:''}${x.own?.origin?`<span class="own from-${x.own.origin.kind}">${esc(originTag(x.own))}</span> `:''}${esc(label(x))}${x.own&&!x.own.origin?`<span class="own">${esc(originTag(x.own))}</span>`:''}</span>
         <input data-pts value="${esc(x.pts)}" inputmode="decimal" aria-label="${T.pts}"><span class="acts">${x.own?`<button type="button" data-edit>${ko?'고치기':'Edit'}</button><button type="button" data-one title="${X.saveOne}">${X.saveOne}</button>`:''}${x.own?`<button type="button" data-fig>${figOf(x.own) ? (ko?'그림 바꾸기':'Replace figure') : (ko?'그림 불러오기':'Import figure')}</button>`:''}<button type="button" data-up title="${T.up}">↑</button><button type="button" data-down title="${T.down}">↓</button><button type="button" data-compute>${ko?"시뮬레이션으로 제작":"Make a simulation"}</button><button type="button" data-del title="${T.del}">✕</button></span>
         <span class="pbp"><input data-bpu list="bpUnits" maxlength="40" value="${esc(bpOf(x,x.item).unit)}" placeholder="${T.bp.unit}" aria-label="${T.bp.unit}"><select data-bpl aria-label="${T.bp.level}">${LEVELS.map(l=>`<option value="${l}"${bpOf(x,x.item).level===l?' selected':''}>${T.bp.levels[l]}</option>`).join('')}</select></span></div>`).join(''):`<p class="empty">${T.empty}</p>`}</div>
       ${items.length?`<details class="bpbox" id="bpBox"${paper.bp?' open':''}><summary>${T.bp.title}</summary><p class="note">${T.bp.note}</p><div id="bpTable"></div></details>`:''}
@@ -371,7 +450,7 @@
       const bpSet=()=>{paper.items[i].bp={unit:el.querySelector('[data-bpu]').value.trim().slice(0,40),level:el.querySelector('[data-bpl]').value};save();paintBlueprint(items);};
       el.querySelector('[data-bpu]').onchange=bpSet;el.querySelector('[data-bpl]').onchange=bpSet;
     });
-    paintBlueprint(items);paintShare();
+    paintBlueprint(items);paintShare();paintTemplateRow();
     $('stFigure').onclick=()=>importWorkshopFigure(null);
     $('print').onclick=()=>printPaper(items);
     $('clear').onclick=()=>{if(confirm(T.clearAsk)){paper=blank();save();paintPaper();paintItems();}};
@@ -444,13 +523,17 @@
   }
   /* what a saved file may bring back: plain fields of the shapes this page writes, nothing else */
   const cleanOwn=o=>{if(!o||typeof o!=='object')return null;const s=(v,n)=>typeof v==='string'?v.slice(0,n):'';
-    const out={q:s(o.q,4000),answer:s(o.answer,400),unit:s(o.unit,24),sol:s(o.sol,4000)};
+    const out={q:s(o.q,12000),answer:s(o.answer,400),unit:s(o.unit,24),sol:s(o.sol,12000)};
     if(Array.isArray(o.choices)){out.choices=o.choices.filter(c=>typeof c==='string').slice(0,5).map(c=>c.slice(0,400));out.correct=Number.isInteger(o.correct)&&o.correct>=0&&o.correct<out.choices.length?o.correct:0;}
     if(Array.isArray(o.rubric))out.rubric=o.rubric.slice(0,8).filter(r=>r&&typeof r.desc==='string').map(r=>({desc:r.desc.slice(0,300),pts:+r.pts||0}));
     if(Array.isArray(o.parts)&&o.parts.length)out.parts=o.parts.slice(0,8).filter(x=>x&&typeof x==='object').map(x=>({q:s(x.q,1000),answer:s(x.answer,400),unit:s(x.unit,24),tol:Math.max(0,Math.min(20,+x.tol||0)),pts:Math.max(0,Math.min(100,+x.pts||0))}));
     if(['easy','medium','hard','olympiad'].includes(o.level))out.level=o.level;
     if(o.source&&typeof o.source==='object'&&['own','cited','permitted'].includes(o.source.kind))out.source={kind:o.source.kind,text:s(o.source.text,200)};
     const f=figOf(o);if(f)out.fig={...f,...(o.fig.scene&&typeof o.fig.scene==='object'?{scene:o.fig.scene}:{})};
+    if(Array.isArray(o.figs)){const fs=o.figs.slice(0,5).map(x=>figOf({fig:x})).filter(Boolean);if(fs.length)out.figs=fs;}
+    const og=o.origin;
+    if(og&&og.kind==='bank'&&/^q_[a-f0-9]{64}$/.test(og.id||''))out.origin={kind:'bank',id:og.id,lang:og.lang==='en'?'en':'ko'};
+    else if(og&&og.kind==='textbook'&&/^[a-z][a-z0-9-]{0,31}$/.test(og.book||'')&&Number.isInteger(og.ordinal)&&og.ordinal>0)out.origin={kind:'textbook',book:og.book,ordinal:og.ordinal,members:true,lang:og.lang==='en'?'en':'ko'};
     /* a problem from the writer (teach-write.js): its parts, sub-parts, hints, rating and the rest come back through the
        writer's own cleaning */
     const W=window.HL_TEACH_WRITE;if(W&&(o.title||o.hints||Number.isInteger(o.rating)||o.topic||(o.parts||[]).some(x=>x&&(x.kind||x.label)))){const w=W.toOwn(W.fromOwn(o));for(const k of ['parts','title','hints','rating','topic','rights','fig'])if(w[k]!=null)out[k]=k==='fig'&&out.fig?{...out.fig,alt:w.fig.alt}:w[k];}
@@ -482,7 +565,8 @@
             if(paper.items.length&&paper.store?.id!==f.id&&!confirm(X.replaceAsk))return;
             const p=d.paper,str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
             paper={...blank(),title:str(p.title,120),school:str(p.school,120),info:str(p.info,120),minutes:str(p.minutes,120),note:str(p.note,120),
-              ...Object.fromEntries(['two','key','sol','space','bp'].map(k=>[k,!!p[k]])),items:p.items.slice(0,200).map(cleanItem).filter(Boolean),store:{id:f.id,name:f.name,folder:f.folder,at:f.updated_at}};
+              ...Object.fromEntries(['two','key','sol','space','bp'].map(k=>[k,!!p[k]])),items:p.items.slice(0,200).map(cleanItem).filter(Boolean),store:{id:f.id,name:f.name,folder:f.folder,at:f.updated_at},
+              template:tplOf(p),templateRef:p.template?tplRefOf(p.templateRef):null};
             try{localStorage.setItem(KEY,JSON.stringify(paper));}catch(e){}
             dlg.close();state.tab='paper';shell();
           }else{
@@ -508,7 +592,8 @@
     if(!token()){row.innerHTML=`<span class="note">${esc(SH.login)}</span>`;return;}
     const sh=paper.share,live=!!(sh?.id&&sh.published);
     row.innerHTML=live?`<button type="button" id="shView" class="primary">${SH.view}</button><button type="button" id="shUpd">${SH.update}</button><button type="button" id="shStop">${SH.stop}</button><span class="note" id="shMsg" role="status"></span>`
-      :`<button type="button" id="shGo"${paper.items.length?'':' disabled'}>${SH.share}</button><span class="note" id="shMsg" role="status">${sh?.id||sh?.remixOf?esc(SH.draft):''}</span>`;
+      :`<button type="button" id="shGo"${paper.items.some(x=>!membersOnly(x))?'':' disabled'}>${SH.share}</button><span class="note" id="shMsg" role="status">${sh?.id||sh?.remixOf?esc(SH.draft):''}</span>`;
+    const skip=paper.items.filter(membersOnly).length;if(skip)row.insertAdjacentHTML('beforeend',`<span class="note">${esc(BK.shareSkip(skip))}</span>`);
     if(note){$('shMsg').className='note '+(cls||'');$('shMsg').textContent=note;}
     if($('shGo'))$('shGo').onclick=()=>shareDialog();
     if($('shUpd'))$('shUpd').onclick=()=>shareDialog();
@@ -527,7 +612,7 @@
     W.mount(box,{ko,esc,LX:t=>t,M:window.HL_MATH,textHtml,typeset,edit,
       pickFigure:cb=>{let local;try{local=JSON.parse(localStorage.getItem('hlDrawScene')||'null');}catch(e){}const P=window.HL_WORKSHOP_PROJECTS;P.pickFigure(P.client({base:API,token}),{local,height,allowIllustrations:true,onPick:cb});},
       addToPaper:(own,key,pts,bp)=>{const at=key?paper.items.findIndex(x=>x.key===key):-1;
-        if(at>=0){paper.items[at].own=own;}else{key='own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);paper.items.push({key,pts,own,...(bp?.unit?{bp:{unit:bp.unit.slice(0,40),level:'apply'}}:{})});}
+        if(at>=0){const prev=paper.items[at].own||{};paper.items[at].own={...own,...(prev.origin?{origin:prev.origin}:{}),...(prev.figs&&!own.figs?{figs:prev.figs}:{})};}else{key='own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);paper.items.push({key,pts,own,...(bp?.unit?{bp:{unit:bp.unit.slice(0,40),level:'apply'}}:{})});}
         save();paintItems();return key;},
       saveToStorage:(own,out)=>saveProblem({key:'own:1',pts:3,own},out),
       shareOne:(own,say,opts)=>shareOne(own,say,opts),height,
@@ -551,9 +636,9 @@
       onDone:r=>{const id=r.id||sharedId;if(r.unpublished){opts.onShared?.(null);return;}if(id){opts.onShared?.(id);say(ko?'공유했어요. 작품 공유에서 누구나 풀 수 있어요.':'Shared. Anyone can solve it in the Showcase.','ok');HS().open(id);}},errText:e=>T.err[e.code]||'',height});
   }
   /* what is shared: the paper's own fields, never its storage reference or the share record itself */
-  const sharePayload=()=>SM().paperPayload(paper,lang);
+  const sharePayload=()=>SM().paperPayload({...paper,items:paper.items.filter(x=>!membersOnly(x))},lang);
   async function shareDialog(){
-    const items=await Promise.all(paper.items.map(async p=>({...p,item:p.own?null:await itemOf(p.key).catch(()=>null)})));
+    const items=await Promise.all(paper.items.filter(p=>!membersOnly(p)).map(async p=>({...p,item:p.own?null:await itemOf(p.key).catch(()=>null)})));
     const sh=paper.share||{},mine=Number.isInteger(sh.id)?sh.id:null;
     const values=sh.meta?{...sh.meta}:{title:paper.title||T.paper,description:paper.note||'',topic:SM().topicGuess(items.map(x=>x.item?.unit))};
     const thumbnail=SM().paperThumb({title:paper.title,items:items.map(x=>({own:x.own,text:x.item?.q}))},lang);
@@ -578,6 +663,422 @@
     paper={...blank(),title:np.title||p.title||'',info:np.info,minutes:np.minutes,items:np.items.map(cleanItem).filter(Boolean),
       share:p.mine?{id,from:id,published:p.status==='public',meta}:{from:id,remixOf:id,meta:{...meta,title:((ko?'리믹스: ':'Remix: ')+p.title).slice(0,80)}}};
     save();state.tab='paper';shell();say(SH.loaded(p.title));
+  }
+
+  /* ── 문제은행에서 불러오기 (exam-bank.js): the public problem bank, the members-only textbooks the server lets this member
+     read, and the member's own saved problems; one tap puts a problem into the paper as one of its own problems, with its
+     cited source, its figures (as data URLs), the stored solution when asked for, and the points chosen in the picker ── */
+  let bankClient=null;
+  const bankApi=()=>bankClient||(bankClient=EB().client({token}));
+  const PB={tab:'bank',q:'',collection:'',subject:'',source:'',stars:'',lang,pts:3,withSol:true,items:[],page:0,cursors:[null],hasMore:false,sel:null,sources:null,
+    book:null,bookPage:1,bookQ:'',job:0,qcache:new Map(),rows:new Map(),figs:new Map()};
+  const bankErr=e=>BK.err[e?.code]||(e?.status===429?BK.err.rate_limited:BK.err.network);
+  const pbSay=(t,cls)=>{const m=$('pbMsg');if(m){m.className='note '+(cls||'');m.textContent=t||'';}};
+  const starsOf=i=>{const n=i?.stars??i?.difficulty?.stars;return Number.isInteger(n)&&n>=1&&n<=5?BK.star(n):'';};
+  const subjectName=k=>EB()?.SUBJECTS[k]?.[ko?0:1]||'';
+  /* a snippet cut off inside a formula: drop the unclosed part so the rest still renders (as problem-search.js does) */
+  function closedMath(t){const s=String(t||'');let i=0,open=-1,d='';while(i<s.length){if(s[i]==='\\'&&s[i+1]==='$'){i+=2;continue;}if(s.startsWith('$$',i)){if(d==='$$'){d='';open=-1;}else if(!d){d='$$';open=i;}i+=2;continue;}if(s[i]==='$'){if(d==='$'){d='';open=-1;}else if(!d){d='$';open=i;}}i++;}return open>=0?s.slice(0,open).trimEnd()+' …':s;}
+  /* a picture from the bank → the paper's figure: a data URL under FIG_MAX characters, shrunk on a canvas when larger */
+  const readAsDataUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>no(new Error('read'));r.readAsDataURL(b);});
+  const loadImg=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('read'));im.src=src;});
+  const FIG_MAX=260000;
+  async function blobToFig(blob){
+    const src=await readAsDataUrl(blob);
+    if(!/^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(src))throw new Error('read');
+    const im=await loadImg(src),w0=im.naturalWidth||640,h0=im.naturalHeight||400;
+    if(src.length<=FIG_MAX)return {src,w:w0,h:h0};
+    let scale=Math.min(1,1400/Math.max(w0,h0)),q=0.85;
+    for(let k=0;k<10;k++){
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w0*scale));c.height=Math.max(1,Math.round(h0*scale));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      const out=c.toDataURL('image/jpeg',q);if(out.length<=FIG_MAX)return {src:out,w:c.width,h:c.height};
+      if(q>0.6)q-=0.12;else scale*=0.8;
+    }
+    throw new Error('read');
+  }
+  const figData=(url,kind)=>{if(!PB.figs.has(url))PB.figs.set(url,(kind==='media'?bankApi().media(url):bankApi().figure(url)).then(blobToFig).catch(e=>{PB.figs.delete(url);throw e;}));return PB.figs.get(url);};
+  const figTag=(f,alt)=>`<figure><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(alt||T.fig)}"></figure>`;
+  const newKey=()=>'own:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  function addOwnToPaper(own,unit){
+    paper.items.push({key:newKey(),pts:PB.pts,own,...(unit?{bp:{unit:String(unit).slice(0,40),level:'understand'}}:{})});
+    save();if(state.tab==='paper')paintPaper();
+  }
+  const markAdded=sel=>document.querySelectorAll(sel).forEach(b=>{b.disabled=true;b.textContent=BK.inserted;});
+
+  async function bankPicker(tab){
+    if(!EB())return;
+    let dlg=$('pbDlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='pbDlg';dlg.className='stdlg pbdlg';document.body.append(dlg);}
+    if(tab&&tab!==PB.tab){PB.tab=tab;PB.sel=null;}
+    dlg.innerHTML=`<div class="dlg-head"><h2>${BK.title}</h2><button type="button" data-x aria-label="${X.close}">✕</button></div>
+      <div class="seg" role="tablist">${[['bank',BK.tabBank],['books',BK.tabBooks],['mine',BK.tabMine]].map(([k,n])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===PB.tab}" class="${k===PB.tab?'on':''}">${n}</button>`).join('')}</div>
+      <div class="pb-opts"><label>${BK.pts}<input id="pbPts" inputmode="decimal" value="${esc(PB.pts)}"></label>${PB.tab==='bank'?`<label class="ck"><input type="checkbox" id="pbSol"${PB.withSol?' checked':''}>${BK.withSol}</label>`:''}</div>
+      <div id="pbBody"></div><p class="note" id="pbMsg" role="status" aria-live="polite"></p>`;
+    dlg.querySelector('[data-x]').onclick=()=>dlg.close();
+    dlg.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>bankPicker(b.dataset.k));
+    $('pbPts').onchange=e=>{PB.pts=Math.max(0,Math.min(100,parseFloat(e.target.value)||0));e.target.value=PB.pts;};
+    if($('pbSol'))$('pbSol').onchange=e=>{PB.withSol=e.target.checked;};
+    if(!dlg.open)dlg.showModal();
+    if(PB.tab==='bank')paintBankTab();else if(PB.tab==='books')paintBooksTab();else paintMineTab();
+  }
+  const splitHtml=()=>`<div class="pb-split${PB.sel?' show-detail':''}"><div class="pb-list" id="pbList"><p class="empty">${BK.loading}</p></div><div class="pb-detail" id="pbDetail"><p class="empty">${BK.pick}</p></div></div>
+    <div class="row pb-pager"><button type="button" id="pbPrev">${BK.prev}</button><span class="note" id="pbPage"></span><button type="button" id="pbNext">${BK.next}</button></div>`;
+  const showList=()=>{PB.sel=null;document.querySelector('.pb-split')?.classList.remove('show-detail');document.querySelectorAll('.pb-card.on').forEach(c=>c.classList.remove('on'));};
+  function sourceOptions(){return `<option value="">${BK.allSrc}</option>`+(PB.sources||[]).map(x=>`<option value="${esc(x.id)}"${PB.source===x.id?' selected':''}>${esc(x.title)}</option>`).join('');}
+  function paintBankTab(){
+    const body=$('pbBody'),sel=(id,v,opts)=>`<select id="${id}">${opts.map(([k,n])=>`<option value="${esc(k)}"${String(v)===String(k)?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+    body.innerHTML=`<form class="pb-filt" id="pbForm"><label class="wide">${BK.q}<span class="pb-q"><input id="pbQ" type="search" maxlength="600" value="${esc(PB.q)}" placeholder="${esc(BK.qPh)}"><button type="submit" class="primary">${BK.go}</button></span></label>
+      <label>${BK.collection}${sel('pbCol',PB.collection,[['',BK.allCol],['physics',BK.physics],['astronomy',BK.astronomy]])}</label>
+      <label>${BK.subject}${sel('pbSub',PB.subject,[['',BK.allSub],...Object.keys(EB().SUBJECTS).map(k=>[k,subjectName(k)])])}</label>
+      <label>${BK.source}<select id="pbSrc">${sourceOptions()}</select></label>
+      <label>${BK.stars}${sel('pbStars',PB.stars,[['',BK.allStars],...[1,2,3,4,5].map(n=>[n,'★'.repeat(n)])])}</label>
+      <label>${BK.lang}${sel('pbLang',PB.lang,[['ko','한국어'],['en','English']])}</label></form>${splitHtml()}`;
+    $('pbForm').onsubmit=e=>{e.preventDefault();PB.q=$('pbQ').value.trim();showList();bankSearch(true);};
+    for(const [id,k] of [['pbCol','collection'],['pbSub','subject'],['pbSrc','source'],['pbStars','stars'],['pbLang','lang']])$(id).onchange=e=>{PB[k]=e.target.value;showList();bankSearch(true);};
+    $('pbPrev').onclick=()=>{if(PB.page>0){PB.page--;showList();bankSearch(false);}};
+    $('pbNext').onclick=()=>{if(PB.hasMore){PB.page++;showList();bankSearch(false);}};
+    if(!PB.sources){PB.sources=[];bankApi().sources({lang}).then(r=>{
+      PB.sources=(r.sources||[]).filter(x=>/^src_[a-f0-9]{64}$/.test(x?.id||'')).map(x=>({id:x.id,title:String((ko?x.published_title_ko:x.published_title_en)||x.title||x.id).slice(0,120)})).sort((a,b)=>a.title.localeCompare(b.title));
+      const s=$('pbSrc');if(s)s.innerHTML=sourceOptions();}).catch(()=>{PB.sources=null;});}
+    if(PB.items.length){paintBankList();if(PB.sel)bankPreview(PB.sel);}else bankSearch(true);
+  }
+  async function bankSearch(reset){
+    if(reset){PB.page=0;PB.cursors=[null];}
+    const job=++PB.job,list=$('pbList');if(list)list.innerHTML=`<p class="empty">${BK.loading}</p>`;pbSay('');
+    try{
+      const r=await bankApi().search({lang:PB.lang,q:PB.q,collection:PB.collection,subject:PB.subject,source:PB.source,stars:PB.stars,limit:20,offset:PB.page*20,cursor:PB.cursors[PB.page]});
+      if(job!==PB.job)return;
+      PB.items=(Array.isArray(r.items)?r.items:[]).filter(i=>/^q_[a-f0-9]{64}$/.test(i?.id||'')).slice(0,20);
+      if(!PB.q&&/^q_[a-f0-9]{64}$|^sc_/.test(r.next_cursor||''))PB.cursors[PB.page+1]=r.next_cursor;
+      PB.hasMore=r.has_more===true&&(PB.q?PB.page<14:!!PB.cursors[PB.page+1]);
+      paintBankList();
+    }catch(e){if(job===PB.job&&$('pbList')){$('pbList').innerHTML=`<p class="bad">${esc(bankErr(e))}</p>`;$('pbNext').disabled=true;}}
+  }
+  function paintBankList(){
+    const box=$('pbList');if(!box)return;
+    const inPaper=new Set(paper.items.map(x=>x.own?.origin?.id).filter(Boolean));
+    box.innerHTML=PB.items.length?PB.items.map(i=>`<div class="pb-card${PB.sel===i.id?' on':''}" data-id="${i.id}"><button type="button" class="pb-open" data-open>
+        <b>${esc(String(i.source_title||'').slice(0,160))}</b><span class="pb-meta">${esc([String(i.original_number||i.locator||'').slice(0,60),...(Array.isArray(i.subjects)?i.subjects:[]).map(subjectName).filter(Boolean),starsOf(i)].filter(Boolean).join(' · '))}</span>
+        <span class="pb-snip">${esc(closedMath(String(i.snippet||'').slice(0,360)))}</span></button>
+        <span class="acts"><button type="button" data-add="${i.id}"${inPaper.has(i.id)?' disabled':''}>${inPaper.has(i.id)?BK.inserted:BK.insert}</button></span></div>`).join(''):`<p class="empty">${BK.empty}</p>`;
+    typeset(box);
+    box.querySelectorAll('.pb-card').forEach(el=>{const id=el.dataset.id;el.querySelector('[data-open]').onclick=()=>bankPreview(id);el.querySelector('[data-add]').onclick=e=>insertBank(id,e.currentTarget);});
+    $('pbPage').textContent=PB.items.length?String(PB.page+1):'';$('pbPrev').disabled=PB.page===0;$('pbNext').disabled=!PB.hasMore;
+  }
+  function bankQuestion(id){
+    const k=id+':'+PB.lang;
+    if(!PB.qcache.has(k))PB.qcache.set(k,bankApi().question(id,PB.lang).then(r=>{if(r?.question?.id!==id)throw Object.assign(new Error('bad'),{code:'problem_bank_unavailable'});return r.question;}).catch(e=>{PB.qcache.delete(k);throw e;}));
+    return PB.qcache.get(k);
+  }
+  async function bankPreview(id){
+    PB.sel=id;document.querySelector('.pb-split')?.classList.add('show-detail');
+    document.querySelectorAll('.pb-card').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
+    const box=$('pbDetail');if(!box)return;box.innerHTML=`<p class="empty">${BK.loading}</p>`;
+    try{
+      const q=await bankQuestion(id);if(PB.sel!==id)return;
+      const v=EB().pickVersion(q,PB.lang),added=paper.items.some(x=>x.own?.origin?.id===id);
+      box.innerHTML=`<div class="row pb-dhead"><button type="button" class="pb-back" data-back>← ${BK.back}</button><button type="button" class="primary" data-add="${id}"${added?' disabled':''}>${added?BK.inserted:BK.insert}</button></div>
+        <p class="pb-src"><b>${esc(EB().sourceText(q,PB.lang))}</b>${starsOf(q)?` <span class="chk">${esc(starsOf(q))}</span>`:''}</p>
+        ${v?(v.language!==PB.lang?`<p class="note">${BK.noText}</p>`:'')+`<div class="pb-text">${textHtml(v.text)}</div>`:`<p class="note">${BK.noLang}</p>`}<div class="pb-figs" id="pbFigs"></div>`;
+      box.querySelector('[data-back]').onclick=showList;
+      box.querySelector('[data-add]').onclick=e=>insertBank(id,e.currentTarget);
+      typeset(box);
+      for(const f of EB().figureList(q))figData(f.url,'bank').then(fig=>{if(PB.sel===id&&$('pbFigs'))$('pbFigs').insertAdjacentHTML('beforeend',figTag(fig,f.figure_label));}).catch(()=>{});
+    }catch(e){if(PB.sel===id)box.innerHTML=`<p class="bad">${esc(bankErr(e))}</p>`;}
+  }
+  async function insertBank(id,btn){
+    if(btn){btn.disabled=true;btn.textContent=BK.adding;}
+    try{
+      const q=await bankQuestion(id);
+      let sol=null;if(PB.withSol){try{sol=EB().pickSolution(await bankApi().solutions(id,PB.lang),PB.lang);}catch(e){}}
+      let failed=0;const figs=[];for(const f of EB().figureList(q)){try{figs.push(await figData(f.url,'bank'));}catch(e){failed++;}}
+      const own=EB().fromBank(q,{lang:PB.lang,sol,figs});if(!own)throw Object.assign(new Error('no text'),{code:'no_text'});
+      addOwnToPaper(own,subjectName((q.subjects||[])[0])||'');
+      markAdded(`[data-add="${id}"]`);
+      pbSay([BK.added(paper.items.length),own.origin.lang!==PB.lang?BK.noText:'',failed?BK.figFail:''].filter(Boolean).join(' '),'ok');
+    }catch(e){if(btn){btn.disabled=false;btn.textContent=BK.insert;}pbSay(e.code==='no_text'?BK.noLang:bankErr(e),'bad');}
+  }
+  /* the members-only textbooks: only what the server returns for this member; a refusal names no book */
+  async function paintBooksTab(){
+    const body=$('pbBody');
+    if(!token()){body.innerHTML=`<p class="note">${BK.booksLogin} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;return;}
+    body.innerHTML=`<p class="empty">${BK.loading}</p>`;
+    let r;try{r=await bankApi().books();}catch(e){if(PB.tab==='books')body.innerHTML=`<p class="note">${esc(e.status===401?BK.booksLogin:e.status===403?BK.booksMember:BK.booksDown)}</p>`;return;}
+    if(PB.tab!=='books')return;
+    const books=(Array.isArray(r.books)?r.books:[]).filter(b=>/^[a-z][a-z0-9-]{0,31}$/.test(b?.id||'')&&b.kind!=='lectures'&&Number.isInteger(b.count));
+    if(!books.some(b=>b.id===PB.book))PB.book=null;
+    body.innerHTML=`<p class="note">${BK.booksNote}</p><div class="pb-books">${books.map(b=>`<button type="button" data-b="${esc(b.id)}" class="${PB.book===b.id?'on':''}"><b>${esc(String(b.title||b.id).slice(0,160))}</b><span>${esc(BK.count(b.count))}</span></button>`).join('')||`<p class="empty">${BK.empty}</p>`}</div><div id="pbBook"></div>`;
+    body.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{PB.book=b.dataset.b;PB.bookPage=1;PB.bookQ='';PB.sel=null;body.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===b));paintBook();});
+    if(PB.book)paintBook();
+  }
+  function bookRow(book,ordinal){
+    const k=book+':'+ordinal;
+    if(!PB.rows.has(k))PB.rows.set(k,bankApi().bookQuestion(book,ordinal).then(r=>{if(r?.ordinal!==ordinal||r?.book?.id!==book)throw Object.assign(new Error('bad'),{code:'problem_bank_unavailable'});return r;}).catch(e=>{PB.rows.delete(k);throw e;}));
+    return PB.rows.get(k);
+  }
+  async function paintBook(){
+    const box=$('pbBook');if(!box)return;const book=PB.book,job=++PB.job;
+    box.innerHTML=`<form class="pb-bq" id="pbBookForm"><input type="search" id="pbBookQ" maxlength="160" value="${esc(PB.bookQ)}" placeholder="${esc(BK.bookSearch)}" aria-label="${esc(BK.bookSearch)}"><button type="submit">${BK.go}</button></form>${splitHtml()}`;
+    $('pbBookForm').onsubmit=e=>{e.preventDefault();PB.bookQ=$('pbBookQ').value.trim();PB.bookPage=1;PB.sel=null;paintBook();};
+    $('pbPrev').disabled=$('pbNext').disabled=true;
+    let r;try{r=await bankApi().bookItems(book,{page:PB.bookPage,q:PB.bookQ});}
+    catch(e){if(job===PB.job&&$('pbList'))$('pbList').innerHTML=`<p class="${e.status===404?'empty':'bad'}">${esc(e.status===404?BK.empty:e.status===401?BK.booksLogin:e.status===403?BK.booksMember:BK.booksDown)}</p>`;return;}
+    if(job!==PB.job)return;
+    const items=(Array.isArray(r.items)?r.items:[]).filter(i=>Number.isInteger(i?.ordinal)),page=r.page||1,pages=r.pages||1;
+    const inPaper=new Set(paper.items.map(x=>x.own?.origin).filter(o=>o?.kind==='textbook'&&o.book===book).map(o=>o.ordinal));
+    $('pbList').innerHTML=items.length?items.map(i=>`<div class="pb-card${PB.sel===i.ordinal?' on':''}" data-o="${i.ordinal}"><button type="button" class="pb-open" data-open><b>${esc(String(i.number||i.label||'#'+i.ordinal).slice(0,100))}</b>
+        <span class="pb-meta">${esc([i.label&&i.label!==i.number?i.label:'',i.chapter,i.has_korean?'한/EN':''].filter(Boolean).join(' · ').slice(0,240))}</span></button>
+        <span class="acts"><button type="button" data-add="${book}:${i.ordinal}"${inPaper.has(i.ordinal)?' disabled':''}>${inPaper.has(i.ordinal)?BK.inserted:BK.insert}</button></span></div>`).join(''):`<p class="empty">${BK.empty}</p>`;
+    $('pbList').querySelectorAll('.pb-card').forEach(el=>{const o=+el.dataset.o;el.querySelector('[data-open]').onclick=()=>bookPreview(book,o);el.querySelector('[data-add]').onclick=e=>insertBook(book,o,e.currentTarget);});
+    $('pbPage').textContent=BK.page(page,pages);$('pbPrev').disabled=page<=1;$('pbNext').disabled=page>=pages;
+    $('pbPrev').onclick=()=>{PB.bookPage=Math.max(1,page-1);PB.sel=null;paintBook();};$('pbNext').onclick=()=>{PB.bookPage=page+1;PB.sel=null;paintBook();};
+  }
+  const rowText=row=>{const v=PB.lang==='en'?(row.en?.text?row.en:row.ko):(row.ko?.text?row.ko:row.en);return v?.text?{text:v.text,language:v===row.en?'en':'ko'}:null;};
+  async function bookPreview(book,ordinal){
+    PB.sel=ordinal;document.querySelector('.pb-split')?.classList.add('show-detail');
+    document.querySelectorAll('.pb-card').forEach(c=>c.classList.toggle('on',+c.dataset.o===ordinal));
+    const box=$('pbDetail');if(!box)return;box.innerHTML=`<p class="empty">${BK.loading}</p>`;
+    try{
+      const row=await bookRow(book,ordinal);if(PB.sel!==ordinal||PB.book!==book)return;
+      const v=rowText(row),added=paper.items.some(x=>x.own?.origin?.kind==='textbook'&&x.own.origin.book===book&&x.own.origin.ordinal===ordinal);
+      box.innerHTML=`<div class="row pb-dhead"><button type="button" class="pb-back" data-back>← ${BK.back}</button><button type="button" class="primary" data-add="${book}:${ordinal}"${added?' disabled':''}>${added?BK.inserted:BK.insert}</button></div>
+        <p class="pb-src"><b>${esc(String(row.book?.title||'').slice(0,160))} ${esc(String(row.number||'').slice(0,60))}</b> <span class="chk">${BK.members}</span></p>
+        ${v?(v.language!==PB.lang?`<p class="note">${BK.noText}</p>`:'')+`<div class="pb-text">${textHtml(v.text)}</div>`:''}<div class="pb-figs" id="pbFigs"></div>`;
+      box.querySelector('[data-back]').onclick=showList;
+      box.querySelector('[data-add]').onclick=e=>insertBook(book,ordinal,e.currentTarget);
+      typeset(box);
+      for(const m of EB().textbookMedia(row,!!v))figData(m.url,'media').then(fig=>{if(PB.sel===ordinal&&$('pbFigs'))$('pbFigs').insertAdjacentHTML('beforeend',figTag(fig,m.label));}).catch(()=>{});
+    }catch(e){if(PB.sel===ordinal)box.innerHTML=`<p class="bad">${esc(e.status===403?BK.booksMember:e.status===401?BK.booksLogin:BK.booksDown)}</p>`;}
+  }
+  async function insertBook(book,ordinal,btn){
+    if(btn){btn.disabled=true;btn.textContent=BK.adding;}
+    try{
+      const row=await bookRow(book,ordinal),v=rowText(row);
+      let failed=0;const figs=[];for(const m of EB().textbookMedia(row,!!v)){try{figs.push(await figData(m.url,'media'));}catch(e){failed++;}}
+      const own=EB().fromTextbook(row,{lang:PB.lang,figs});if(!own)throw Object.assign(new Error('no text'),{code:'no_text'});
+      addOwnToPaper(own,String(row.chapter||'').slice(0,40));
+      markAdded(`[data-add="${book}:${ordinal}"]`);
+      pbSay([BK.added(paper.items.length),v&&v.language!==PB.lang?BK.noText:'',failed?BK.figFail:''].filter(Boolean).join(' '),'ok');
+    }catch(e){if(btn){btn.disabled=false;btn.textContent=BK.insert;}pbSay(e.code==='no_text'?BK.noLang:e.status===403?BK.booksMember:e.status===401?BK.booksLogin:BK.booksDown,'bad');}
+  }
+  /* the member's own problems in storage (the folder "문제", or drafts of the writer) */
+  async function paintMineTab(){
+    const body=$('pbBody');
+    if(!token()){body.innerHTML=`<p class="note">${BK.mineLogin} <a class="btn" href="/#/login" target="_top">${T.loginBtn}</a></p>`;return;}
+    body.innerHTML=`<div class="dlg-list"><p class="note">${T.loading}</p></div>`;
+    let files;try{files=(await api('/api/workshop/storage?kind=problem')).files||[];}catch(e){body.innerHTML=`<p class="bad">${esc(storeErr(e))}</p>`;return;}
+    if(PB.tab!=='mine')return;
+    const list=body.querySelector('.dlg-list');
+    list.innerHTML=files.length?files.map(f=>`<button type="button" class="dlg-file" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span>${esc(f.folder||'/')} · ${timeText(f.updated_at*1000)}</span></button>`).join(''):`<p class="empty">${BK.mineNone}</p>`;
+    list.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
+      b.disabled=true;
+      try{
+        const d=await getDoc(b.dataset.id);
+        let it=d?.format==='haslalab-problem'&&d.item?.own?cleanItem({...d.item,key:'own:x'}):null;
+        if(!it&&d?.format==='haslalab-problem'&&d.draft&&typeof d.draft==='object'&&W()){const own=cleanOwn(W().toOwn(W().normalize(d.draft)));if(own)it={key:'own:x',pts:PB.pts,own};}
+        if(!it)throw Object.assign(new Error('bad'),{code:'bad_file'});
+        paper.items.push({...it,key:newKey()});save();if(state.tab==='paper')paintPaper();
+        pbSay(BK.added(paper.items.length),'ok');
+      }catch(e){pbSay(e.code==='bad_file'||e instanceof SyntaxError?X.badFile:storeErr(e),'bad');}
+      finally{b.disabled=false;}
+    });
+  }
+
+  /* ── 양식 (exam-template.js): templates made from a photo or a PDF page of an existing paper, kept in the member's
+     storage (kind 'file' in the folder TP.folder) and on this device; the paper carries a copy of its template, so it
+     prints the same wherever it is opened. The photo is measured here and read by the Worker
+     (POST /api/workshop/paper-template-from-image); the teacher checks what was read before it is saved. ── */
+  const TPL_LOCAL='hlTeachTemplates',TPL_FOLDERS=['시험지 양식','Test templates'];
+  const tplState={list:null,loading:false};
+  const localTemplates=()=>{try{const a=JSON.parse(localStorage.getItem(TPL_LOCAL)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&/^[A-Za-z0-9:_-]{1,80}$/.test(x.id)&&x.template&&typeof x.template==='object').slice(0,30):[];}catch(e){return [];}};
+  const saveLocalTemplate=(id,t)=>{const a=localTemplates().filter(x=>x.id!==id);a.unshift({id,name:t.name,template:t});try{localStorage.setItem(TPL_LOCAL,JSON.stringify(a.slice(0,30)));}catch(e){}};
+  async function loadTemplates(){
+    const local=localTemplates().map(x=>({id:x.id,name:String(x.name||x.template.name||'').slice(0,60)}));
+    let cloud=[];
+    if(token()){try{cloud=((await api('/api/workshop/storage?kind=file')).files||[]).filter(f=>TPL_FOLDERS.includes(f.folder)&&/\.json$/i.test(f.name||'')).map(f=>({id:String(f.id),name:String(f.name).replace(/\.json$/i,'').slice(0,60)}));}catch(e){}}
+    const seen=new Set(cloud.map(x=>x.id));
+    tplState.list=[...cloud,...local.filter(x=>!seen.has(x.id)&&(/^local:/.test(x.id)||!token()))];
+    paintTemplateRow();
+  }
+  async function fetchTemplate(id){
+    const l=localTemplates().find(x=>x.id===id);
+    if(/^local:/.test(id)){if(!l)throw Object.assign(new Error('not found'),{code:'not_found'});return ET().clean(l.template);}
+    try{const d=await getDoc(id);if(!ET().isTemplate(d))throw Object.assign(new Error('bad'),{code:'bad_file'});const t=ET().clean(d);saveLocalTemplate(id,t);return t;}
+    catch(e){if(l&&e.code!=='bad_file')return ET().clean(l.template);throw e;}
+  }
+  function paintTemplateRow(){
+    const row=$('tpRow');if(!row)return;
+    if(!ET()){row.innerHTML='';return;}
+    if(tplState.list===null&&!tplState.loading){tplState.loading=true;loadTemplates().finally(()=>{tplState.loading=false;});}
+    const t=tplOf(paper),ref=tplRefOf(paper.templateRef),list=tplState.list||[];
+    const cur=t?(ref&&list.some(x=>x.id===ref.id)?ref.id:'paper'):'';
+    row.innerHTML=`<label class="tpsel">${TP.label}<select id="tpSel"><option value="">${TP.basic}</option>${cur==='paper'?`<option value="paper" selected>${esc(TP.current(t.name||ET().describe(t,lang)))}</option>`:''}${list.map(x=>`<option value="${esc(x.id)}"${x.id===cur?' selected':''}>${esc(x.name||x.id)}</option>`).join('')}</select></label>
+      <span class="tpbtns"><button type="button" id="tpPhoto">${TP.photo}</button><button type="button" id="tpEdit">${t?TP.edit:TP.newOne}</button>${t?`<button type="button" id="tpPrev">${TP.preview}</button>`:''}</span>
+      ${t?`<p class="note tpdesc">${esc(TP.using(ET().describe(t,lang)))}</p>`:''}`;
+    $('tpSel').onchange=async e=>{
+      const v=e.target.value;if(v==='paper')return;
+      if(!v){paper.template=null;paper.templateRef=null;save();paintPaper();return;}
+      try{const tt=await fetchTemplate(v);paper.template=tt;paper.templateRef={id:v,name:tt.name};save();paintPaper();}
+      catch(err){const s=$('stStatus');if(s)s.innerHTML=`<span class="bad">${esc(err.code==='bad_file'?X.badFile:storeErr(err))}</span>`;paintTemplateRow();}
+    };
+    $('tpPhoto').onclick=()=>templateDialog({photo:true});
+    $('tpEdit').onclick=()=>templateDialog({template:t||ET().blank(lang),ref:t?ref:null});
+    if($('tpPrev'))$('tpPrev').onclick=()=>previewPaper();
+  }
+  /* the problems of the paper as the template renderer takes them (safe HTML, as the standard print makes them) */
+  function tplItems(items){
+    return items.map(x=>{const own=x.own,it=x.item,choices=own?(own.choices||[]).map(esc):it?.choices||[];
+      return {qHtml:own?textHtml(own.q||'')+figHtml(own):it?it.qHtml:'',choices,pts:x.pts,mc:choices.length>0};});
+  }
+  const sampleItems=()=>TP.sampleQ.map((q,i)=>({qHtml:textHtml(q),choices:i===0?TP.sampleCh.map(esc):[],pts:i+3,mc:i===0}));
+  const pageLabel=t=>t.footer.page==='dash'?'- 1 -':t.footer.page==='slash'?'1 / 1':t.footer.page==='plain'?'1':'';
+  /* a sheet of the template on screen, scaled to the box: the same CSS as the print, scoped to the box */
+  function paintSheet(box,t,p,items){
+    const r=ET().render(t,p,items,lang),[w,h]=r.size,m=t.margins,pxW=w*96/25.4;
+    box.innerHTML=`<style>${r.css('#'+box.id+' .tp-page')}</style><div class="tp-page" style="width:${w}mm;min-height:${h}mm;padding:${m.top}mm ${m.right}mm ${m.bottom}mm ${m.left}mm">${r.html}
+      <div class="tp-pagefoot" style="bottom:${Math.max(2,m.bottom/2-3)}mm"><span>${esc(t.footer.text)}</span><span>${esc(pageLabel(t))}</span><span></span></div></div>`;
+    typeset(box);
+    const fit=()=>{const page=box.querySelector('.tp-page');if(!page)return;const s=Math.min(1,(box.clientWidth||pxW)/pxW);page.style.transform=`scale(${s})`;box.style.height=Math.ceil(page.offsetHeight*s)+'px';};
+    fit();requestAnimationFrame(fit);
+  }
+  async function previewPaper(){
+    const t=tplOf(paper);if(!t)return;
+    const items=await Promise.all(paper.items.map(async p=>({...p,item:p.own?null:await itemOf(p.key)})));
+    let dlg=$('tpView');if(!dlg){dlg=document.createElement('dialog');dlg.id='tpView';dlg.className='stdlg tpview';document.body.append(dlg);}
+    dlg.innerHTML=`<div class="dlg-head"><h2>${TP.preview}</h2><button type="button" data-x aria-label="${X.close}">✕</button></div>
+      <p class="note">${esc(TP.using(ET().describe(t,lang)))} · ${TP.printNote}</p><div class="tp-sheet" id="tpViewSheet"></div>
+      <div class="row"><button type="button" class="primary" id="tpViewPrint"${items.length?'':' disabled'}>${T.print}</button><button type="button" data-x>${TP.close}</button></div>`;
+    dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>dlg.close());
+    $('tpViewPrint').onclick=()=>{dlg.close();printPaper(items);};
+    if(!dlg.open)dlg.showModal();
+    paintSheet($('tpViewSheet'),t,paper,items.length?tplItems(items):sampleItems());
+  }
+  /* reading a page: an image (shrunk to IMG_SIDE) or a page of a PDF (pdf.js from cdnjs, as practice.js loads it) */
+  const IMG_SIDE=1800,PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  let pdfjs=null;
+  const loadPdfjs=()=>pdfjs||=new Promise((ok,fail)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
+    sc.onload=()=>{if(!window.pdfjsLib){pdfjs=null;return fail(new Error('pdf'));}window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(window.pdfjsLib);};sc.onerror=()=>{pdfjs=null;fail(new Error('pdf'));};document.head.append(sc);});
+  async function canvasOfImage(file){
+    const viaImg=()=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('read'));im.src=String(fr.result);};fr.onerror=()=>no(new Error('read'));fr.readAsDataURL(file);});
+    const img=window.createImageBitmap?await createImageBitmap(file,{imageOrientation:'from-image'}).catch(viaImg):await viaImg();
+    const w0=img.width||img.naturalWidth,h0=img.height||img.naturalHeight;if(!w0||!h0)throw new Error('read');
+    const s=Math.min(1,IMG_SIDE/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.round(w0*s);c.height=Math.round(h0*s);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return c;
+  }
+  async function canvasOfPdfPage(doc,n){
+    const page=await doc.getPage(n),v0=page.getViewport({scale:1}),v=page.getViewport({scale:Math.min(4,IMG_SIDE/Math.max(v0.width,v0.height))});
+    const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await page.render({canvasContext:g,viewport:v}).promise;return c;
+  }
+  function grayOf(c,side){
+    const s=Math.min(1,side/Math.max(c.width,c.height)),w=Math.max(1,Math.round(c.width*s)),h=Math.max(1,Math.round(c.height*s));
+    const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(c,0,0,w,h);
+    const d=g.getImageData(0,0,w,h).data,out=new Uint8Array(w*h);for(let i=0,j=0;j<out.length;i+=4,j++)out[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
+    return {data:out,w,h};
+  }
+  function canvasJpeg(c){
+    let s=Math.min(1,PHOTO_SIDE/Math.max(c.width,c.height)),q=0.86;
+    for(let k=0;k<8;k++){const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*s));o.height=Math.max(1,Math.round(c.height*s));
+      const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.drawImage(c,0,0,o.width,o.height);
+      const out=o.toDataURL('image/jpeg',q);if(out.length*3/4<=PHOTO_BYTES)return out;if(q>0.6)q-=0.12;else s*=0.8;}
+    throw Object.assign(new Error('read'),{code:'read'});
+  }
+  /* the template form: every field of exam-template.js, the uncertain groups marked until the teacher touches them */
+  function tplFormHtml(t,unsure){
+    const E=ET(),u=k=>unsure.has(k)?' unsure':'',mark=k=>unsure.has(k)?` <span class="tp-check">${TP.checkMark}</span>`:'';
+    const sel=(p,v,opts)=>`<select data-p="${p}">${opts.map(([k,n])=>`<option value="${esc(k)}"${String(v)===String(k)?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+    const inp=(p,v,extra='')=>`<input data-p="${p}" value="${esc(v)}"${extra}>`;
+    const ck=(p,v,n)=>`<label class="ck"><input type="checkbox" data-p="${p}"${v?' checked':''}>${esc(n)}</label>`;
+    const F=E.FIELD_NAMES[ko?'ko':'en'];
+    return `<label class="wide">${TP.name}${inp('name',t.name,` maxlength="60" placeholder="${esc(TP.namePh)}"`)}</label>
+      <fieldset class="tpf${u('paper')}" data-g="paper"><legend>${TP.paper}${mark('paper')}</legend>${sel('paper',t.paper,Object.keys(E.PAPERS).map(k=>[k,k+' ('+E.PAPERS[k].join('×')+' mm)']))}${sel('orientation',t.orientation,[['portrait',TP.portrait],['landscape',TP.landscape]])}</fieldset>
+      <fieldset class="tpf${u('margins')}" data-g="margins"><legend>${TP.margins}${mark('margins')}</legend><span class="tp4">${['top','right','bottom','left'].map(k=>`<label>${TP[k]}${inp('margins.'+k,t.margins[k],' inputmode="decimal"')}</label>`).join('')}</span></fieldset>
+      <fieldset class="tpf${u('columns')}" data-g="columns"><legend>${TP.columns}${mark('columns')}</legend>${sel('columns',t.columns,[[1,TP.one],[2,TP.two]])}${ck('rule',t.rule,TP.rule)}</fieldset>
+      <fieldset class="tpf wide${u('header')}" data-g="header"><legend>${TP.header}${mark('header')}</legend>${sel('header.style',t.header.style,E.HEADER_STYLES.map(k=>[k,TP.hstyle[k]]))}
+        <label>${TP.school}${inp('header.school',t.header.school,' maxlength="80"')}</label><label>${TP.title}${inp('header.title',t.header.title,' maxlength="120"')}</label><label>${TP.subtitle}${inp('header.subtitle',t.header.subtitle,' maxlength="120"')}</label>
+        <span class="tp-fieldset" role="group" aria-label="${esc(TP.fields)}"><b>${TP.fields}</b>${E.FIELDS.map(f=>`<label class="ck"><input type="checkbox" data-field="${f}"${t.header.fields.includes(f)?' checked':''}>${esc(F[f])}</label>`).join('')}</span>
+        ${ck('header.time',t.header.time,TP.time)}${ck('header.total',t.header.total,TP.total)}</fieldset>
+      <fieldset class="tpf${u('numbering')}" data-g="numbering"><legend>${TP.numbering}${mark('numbering')}</legend>${sel('numbering',t.numbering,E.NUMBERING.map(k=>[k,E.numberLabel(k,1)]))}</fieldset>
+      <fieldset class="tpf${u('points')}" data-g="points"><legend>${TP.points}${mark('points')}</legend>${sel('points.wrap',t.points.wrap,E.POINT_WRAPS.map(k=>[k,TP.wrap[k]]))}${sel('points.unit',t.points.unit,E.POINT_UNITS.map(k=>[k,k]))}${sel('points.place',t.points.place,[['after',TP.place.after],['end',TP.place.end]])}</fieldset>
+      <fieldset class="tpf${u('choices')}" data-g="choices"><legend>${TP.choices}${mark('choices')}</legend>${sel('choices',t.choices,E.CHOICES.map(k=>[k,[0,1,2].map(i=>E.choiceMark(k,i)).join(' ')]))}</fieldset>
+      <fieldset class="tpf${u('space')}" data-g="space"><legend>${TP.space}${mark('space')}</legend>${sel('space',t.space,E.SPACES.map(k=>[k,TP.spaces[k]]))}<label>${TP.spaceMm}${inp('spaceMm',t.spaceMm,' inputmode="decimal"')}</label></fieldset>
+      <fieldset class="tpf${u('footer')}" data-g="footer"><legend>${TP.footer}${mark('footer')}</legend>${sel('footer.page',t.footer.page,E.PAGE_NUMBERS.map(k=>[k,TP.pages[k]]))}<label>${TP.footText}${inp('footer.text',t.footer.text,' maxlength="120"')}</label></fieldset>
+      <fieldset class="tpf" data-g="font"><legend>${TP.font}</legend>${sel('font',t.font,[['sans',TP.fonts.sans],['serif',TP.fonts.serif]])}<label>${TP.size}${inp('size',t.size,' inputmode="decimal"')}</label></fieldset>`;
+  }
+  function tplFromForm(form,base){
+    const t=JSON.parse(JSON.stringify(base));
+    form.querySelectorAll('[data-p]').forEach(el=>{const path=el.dataset.p.split('.');let o=t;for(const k of path.slice(0,-1))o=o[k]=o[k]&&typeof o[k]==='object'?o[k]:{};
+      const k=path.at(-1);o[k]=el.type==='checkbox'?el.checked:/^(columns|size|spaceMm)$/.test(k)||path[0]==='margins'?Number(el.value):el.value;});
+    t.header.fields=[...form.querySelectorAll('[data-field]')].filter(x=>x.checked).map(x=>x.dataset.field);
+    return ET().clean(t);
+  }
+  async function templateDialog({photo=false,template=null,ref=null}={}){
+    if(!ET())return;
+    let dlg=$('tpDlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='tpDlg';dlg.className='stdlg tpdlg';document.body.append(dlg);}
+    const st={t:ET().clean(template||ET().blank(lang)),unsure:new Set(),ref:ref||null,pdf:null,job:0};
+    if(!st.t.name&&ref)st.t.name=ref.name;
+    dlg.innerHTML=`<div class="dlg-head"><h2>${photo?TP.dlgPhoto:TP.dlgEdit}</h2><button type="button" data-x aria-label="${X.close}">✕</button></div>
+      ${photo?`<section class="tp-in"><p class="note">${TP.how}</p><div class="row"><label class="btnlike primary" id="tpFileL"><input type="file" id="tpFile" accept="image/*,application/pdf,.pdf" hidden>${TP.pickFile}</label>
+        <label class="btnlike"><input type="file" id="tpCam" accept="image/*" capture="environment" hidden>${TP.camera}</label>
+        <label class="tp-pdfpage" id="tpPdfL" hidden>${TP.pdfPage} <select id="tpPdfPage"></select></label></div>${token()?'':`<p class="note">${TP.aiLogin}</p>`}<img id="tpThumb" class="tp-thumb" alt="" hidden></section>`:''}
+      <p class="note" id="tpMsg" role="status" aria-live="polite"></p>
+      <div class="tp-grid"><form id="tpForm" class="tp-form" novalidate></form><div class="tp-prev"><div class="tp-sheet" id="tpSheet"></div></div></div>
+      <div class="row tp-acts"><button type="button" class="primary" id="tpSave">${TP.save}</button><button type="button" id="tpUse">${TP.useOnly}</button><button type="button" data-x>${TP.close}</button></div>`;
+    const say=(t,cls)=>{const m=$('tpMsg');m.className='note '+(cls||'');m.textContent=t||'';};
+    const form=$('tpForm');
+    const paintForm=()=>{form.innerHTML=tplFormHtml(st.t,st.unsure);};
+    const paintPrev=()=>paintSheet($('tpSheet'),st.t,{title:'',school:'',info:'',minutes:'50',note:''},sampleItems());
+    form.oninput=form.onchange=e=>{const g=e.target.closest('[data-g]');if(g&&st.unsure.delete(g.dataset.g)){g.classList.remove('unsure');g.querySelector('.tp-check')?.remove();}
+      st.t=tplFromForm(form,st.t);paintPrev();};
+    form.onsubmit=e=>e.preventDefault();
+    dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>dlg.close());
+    paintForm();if(!dlg.open)dlg.showModal();paintPrev();
+    if(photo){
+      const analyse=async c=>{
+        const job=++st.job,th=$('tpThumb');th.src=c.toDataURL('image/jpeg',0.6);th.hidden=false;
+        const g=grayOf(c,1000),local=ET().analyze(g.data,g.w,g.h);
+        let read=null,note=TP.measured;
+        if(token()){
+          say(TP.reading);
+          try{const r=await api('/api/workshop/paper-template-from-image','POST',{image:canvasJpeg(c),lang});
+            read=ET().fromRead({...(r.template||{}),unsure:r.unsure||[]});note=TP.aiDone+(Number.isFinite(r.left)?' '+IM.left(r.left):'');}
+          catch(e){note=TP.aiSkip+' ('+(TP.err[e.code]||(e.status===404?TP.err.not_found:TP.err.photo_failed))+')';}
+        }else note=TP.measured+' '+TP.aiLogin;
+        if(job!==st.job||!dlg.open)return;
+        const m=ET().merge(local,read,{...ET().blank(lang),name:st.t.name});
+        st.t=m.template;st.unsure=new Set(m.unsure);
+        if(!st.t.name)st.t.name=(st.t.header.school||st.t.header.title||'').slice(0,60);
+        paintForm();paintPrev();say(note+' '+(st.unsure.size?TP.unsure:TP.sure),st.unsure.size?'warn':'ok');
+      };
+      const usePdfPage=async n=>{say(TP.reading);try{await analyse(await canvasOfPdfPage(st.pdf,n));}catch(e){say(TP.err.pdf,'bad');}};
+      const onFile=async f=>{
+        if(!f)return;
+        if(f.type==='application/pdf'||/\.pdf$/i.test(f.name||'')){
+          say(TP.reading);
+          try{const lib=await loadPdfjs();st.pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;}catch(e){say(TP.err.pdf,'bad');return;}
+          const n=Math.min(st.pdf.numPages||1,50);$('tpPdfPage').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('tpPdfL').hidden=n<2;
+          await usePdfPage(1);
+        }else if(/^image\//.test(f.type||'')){
+          st.pdf=null;$('tpPdfL').hidden=true;say(TP.reading);
+          try{await analyse(await canvasOfImage(f));}catch(e){say(TP.err.read,'bad');}
+        }else say(TP.err.bad_image,'bad');
+      };
+      for(const id of ['tpFile','tpCam'])$(id).onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';onFile(f);};
+      $('tpPdfPage').onchange=e=>{if(st.pdf)usePdfPage(+e.target.value||1);};
+    }
+    $('tpUse').onclick=()=>{paper.template=tplFromForm(form,st.t);paper.templateRef=null;save();dlg.close();paintPaper();};
+    $('tpSave').onclick=async()=>{
+      const t=tplFromForm(form,st.t);if(!t.name)t.name=(t.header.school||t.header.title||TP.folder).slice(0,60);
+      const btn=$('tpSave');btn.disabled=true;
+      let id;
+      try{
+        if(token()){
+          const f=await putDoc({id:st.ref?.id&&!/^local:/.test(st.ref.id)?st.ref.id:null,name:safeName(t.name),folder:TP.folder,kind:'file',data:t});
+          id=String(f.id);saveLocalTemplate(id,t);say(TP.saved((f.folder?f.folder+'/':'')+f.name),'ok');
+        }else{id=st.ref?.id&&/^local:/.test(st.ref.id)?st.ref.id:'local:'+Date.now().toString(36);saveLocalTemplate(id,t);say(TP.savedLocal,'ok');}
+      }catch(e){say(storeErr(e),'bad');btn.disabled=false;return;}
+      paper.template=t;paper.templateRef={id,name:t.name};save();tplState.list=null;
+      setTimeout(()=>{dlg.close();paintPaper();},token()?600:900);
+    };
   }
 
   /* ── figures drawn from a scene (the AI's, a photo's): the figure editor's own renderer ── */
@@ -621,23 +1122,35 @@
   function paintBlueprint(items){const box=$('bpTable');if(box){box.innerHTML=blueprintHtml(items);height();}}
 
   function printPaper(items){
-    const out=$('paperPrint'),pt=n=>`${n}${ko?'점':' pts'}`;
+    const out=$('paperPrint'),pt=n=>`${n}${ko?'점':' pts'}`,t=tplOf(paper);
     const qHtml=x=>x.own?textHtml(x.own.q||'')+figHtml(x.own):x.item?x.item.qHtml:'';
     const chs=x=>{const list=x.own?(x.own.choices||[]).map(esc):x.item?.choices||[],mark=x.own?'①②③④⑤':x.item?.mark||'①②③④⑤';
       return list.length?`<div class="pp-ch">${list.map((c,n)=>`<span>${mark[n]}${mark==='ABCDE'?'.':''} ${c}</span>`).join('')}</div>`:'';};
     const ans=x=>x.own?(x.own.choices?.length?'①②③④⑤'[x.own.correct]+' '+esc(x.own.choices[x.own.correct]):esc(x.own.answer+(x.own.unit?' '+x.own.unit:''))):x.item?esc(x.item.answer):'';
     const sol=x=>x.own?(x.own.sol||'')+(x.own.rubric?.length?'\n\n'+x.own.rubric.map(r=>`${r.desc} (${pt(r.pts)})`).join('\n'):''):x.item?.sol||'';
     const total=items.reduce((a,x)=>a+(+x.pts||0),0);
-    const srcs=[...new Set(items.filter(x=>x.item&&x.item.by).map(x=>x.item.src))];
-    out.innerHTML=`<div class="pp-head"><div class="pp-sub"><span>${esc(paper.school)}</span><span>${esc(paper.info)}</span></div>
+    /* the sources to name: the practice exams', and those of problems from the problem bank and the textbooks */
+    const srcs=[...new Set([...items.filter(x=>x.item&&x.item.by).map(x=>x.item.src),...items.filter(x=>x.own?.origin&&x.own.source?.text).map(x=>x.own.source.text)])];
+    const keyHtml=paper.key?`<div class="pp-key"><h2>${esc(paper.title||T.paper)} · ${T.keyTitle}</h2><table>${items.map((x,i)=>`<tr><td style="width:3em">${t?esc(ET().numberLabel(t.numbering,i+1)):i+1}</td><td>${ans(x)}</td>${paper.sol?`<td>${textHtml(sol(x))}</td>`:''}</tr>`).join('')}</table>
+        ${srcs.length?`<p class="pp-src">${T.src}: ${srcs.map(esc).join(', ')}</p>`:''}</div>`:'';
+    const bpHtml=paper.bp?`<div class="pp-bp"><h2>${esc(paper.title||T.paper)} · ${T.bp.title}</h2>${blueprintHtml(items)}</div>`:'';
+    let style=$('tpPrintStyle');
+    if(t){
+      /* a template: its own page size, margins, header, columns, notation and footer (exam-template.js render) */
+      const r=ET().render(t,paper,tplItems(items),lang,{keyHtml:keyHtml||(srcs.length?`<p class="pp-src">${T.src}: ${srcs.map(esc).join(', ')}</p>`:''),bpHtml});
+      out.className='tpl';out.innerHTML=r.html;
+      if(!style){style=document.createElement('style');style.id='tpPrintStyle';document.head.append(style);}
+      style.textContent='@media print{'+r.pageCss+'\n'+r.css('#paperPrint.tpl')+'}';
+    }else{
+      out.className='';if(style)style.textContent='';
+      out.innerHTML=`<div class="pp-head"><div class="pp-sub"><span>${esc(paper.school)}</span><span>${esc(paper.info)}</span></div>
         <div class="pp-title">${esc(paper.title||T.paper)}</div>
         <div class="pp-sub"><span>${paper.minutes?esc(paper.minutes)+(ko?'분':' min'):''}</span><span>${T.total} ${pt(total)}</span></div>
         <div class="pp-id"><b>${T.number}</b><span></span><b>${T.name}</b><span></span></div></div>
       ${paper.note?`<div class="pp-note">${esc(paper.note)}</div>`:''}
       <div class="pp-body${paper.two?' two':''}">${items.map((x,i)=>`<div class="pp-q"><p><span class="no">${i+1}.</span> <span class="pts">[${pt(x.pts)}]</span></p>${qHtml(x)}${chs(x)}${paper.space&&!(x.own?.choices?.length||x.item?.choices?.length)?'<div class="pp-space"></div>':''}</div>`).join('')}</div>
-      ${paper.key?`<div class="pp-key"><h2>${esc(paper.title||T.paper)} · ${T.keyTitle}</h2><table>${items.map((x,i)=>`<tr><td style="width:3em">${i+1}</td><td>${ans(x)}</td>${paper.sol?`<td>${textHtml(sol(x))}</td>`:''}</tr>`).join('')}</table>
-        ${srcs.length?`<p class="pp-src">${T.src}: ${srcs.map(esc).join(', ')}</p>`:''}</div>`:''}
-      ${paper.bp?`<div class="pp-bp"><h2>${esc(paper.title||T.paper)} · ${T.bp.title}</h2>${blueprintHtml(items)}</div>`:''}`;
+      ${keyHtml||(srcs.length?`<p class="pp-src">${T.src}: ${srcs.map(esc).join(', ')}</p>`:'')}${bpHtml}`;
+    }
     typeset(out);
     const imgs=[...out.querySelectorAll('img')];
     Promise.all(imgs.map(im=>im.complete?0:new Promise(r=>{im.loading='eager';im.onload=im.onerror=r;}))).then(()=>window.print());

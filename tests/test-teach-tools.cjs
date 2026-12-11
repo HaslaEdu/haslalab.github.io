@@ -51,6 +51,8 @@ test('the blueprint counts items and points by unit and level, with row and colu
 test('teach.html loads the tools before teach.js, keeps its CSP, and the catalogue stamps them',()=>{
   const html=read('teach.html');
   assert.ok(html.indexOf('src="teach-tools.js?v=')>html.indexOf('src="math-input.js?v=')&&html.indexOf('src="teach-tools.js?v=')<html.indexOf('src="teach.js?v='));
-  assert.match(html,/script-src 'self';/);assert.doesNotMatch(html,/<script>(?!\s*<\/script>)/,'no inline script');
+  /* scripts from this site only, and pdf.js from cdnjs (loaded on demand to read a PDF page for a template, as practice.html does) */
+  assert.match(html,/script-src 'self' https:\/\/cdnjs\.cloudflare\.com; worker-src https:\/\/cdnjs\.cloudflare\.com blob:;/);
+  assert.equal((html.match(/https:\/\/cdnjs\.cloudflare\.com/g)||[]).length,2,'cdnjs in script-src and worker-src only');assert.doesNotMatch(html,/<script>(?!\s*<\/script>)/,'no inline script');
   assert.match(read('tools/build-site-catalogue.cjs'),/'teach-tools\.js'/);
 });
