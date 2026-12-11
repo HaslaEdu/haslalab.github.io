@@ -288,7 +288,7 @@ const canEdit = (u, ownerId) => u && (u.id === ownerId || u.role === "admin");
 const pickTag = (t, u) => (TAGS.includes(t) && (t !== "notice" || u.role === "admin")) ? t : "gen";
 const omrRouter = createOmrRouter({HttpError, needUser, limit, now});
 const practiceRouter = createPracticeRouter({HttpError, needUser, limit, now, bad});
-const problemsetRouter = createProblemsetRouter({needUser, limit, now, bad});
+const problemsetRouter = createProblemsetRouter({needUser, limit, now, bad, HttpError, isStaff: u => isAdmin(u)});
 const learnerRouter = createLearnerRouter({HttpError, needUser, limit, now, bad});
 const achievementRouter = createAchievementRouter({HttpError, needUser, limit, now});
 const checkinRouter = createCheckinRouter({HttpError, needUser, limit, now});

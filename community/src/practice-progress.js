@@ -235,7 +235,7 @@ function rateOne(DB, cx, userId, ev, daily, skills, t) {
   }
   const uAfter = unitMove({ rating: u.rating, rItem, s: ev.s, source: ev.source, hints: ev.hints });
   const { placed, ...uRest } = u;
-  skills.set(ev.unit, { ...uRest, rating: uAfter, n: u.n + 1, right_n: u.right_n + (ev.s >= 0.7 ? 1 : 0), last_at: Math.max(u.last_at || 0, at) });
+  skills.set(ev.unit, { ...uRest, rating: uAfter, n: u.n + 1, right_n: u.right_n + (ev.s >= RIGHT_S - 1e-9 ? 1 : 0), last_at: Math.max(u.last_at || 0, at) });
   /* the problem learns only from first answers of learners with some history, a few a day each, and not from made-up runs */
   let counted = 0, w = 0;
   if (d && st && !cx.answered.has(ev.item_id) && d.n >= ITEM_MIN_USER_N && cx.counted < ITEM_USER_DAY_CAP && !anomalous(cx.recent)) {
@@ -276,13 +276,16 @@ async function dailyRows(env, userId) {
    Only checked outcomes count: a grading is recorded as right or wrong; a self-mark ("solved"/"missed" with no grading)
    and the page's follow-up of a grading ("solved"/"missed" bound to it) rate nothing */
 export const RATED_RESULTS = ['right', 'wrong', 'giveup'];
+/* a graded answer counts as right (the attempt's result, the unit's right count) from a slip's S up: the method was right */
+export const RIGHT_S = 0.85;
 async function ratedToday(env, userId, t) {
   return (await env.DB.prepare(`SELECT item_id FROM practice_attempts WHERE user_id=? AND ctx='daily' AND created_at>=? AND result IN (${marks(RATED_RESULTS.length)})`)
     .bind(userId, t - 86400, ...RATED_RESULTS).all()).results.map(r => r.item_id);
 }
 
 /* a written answer graded on the server (practice-grade.js): the one rating move for it, bound to the grading's id.
-   S = points / total; a daily answer also moves the level and the problem. The page's later "I solved it" for the same
+   S is practice-grade.js gradeS (a pass 1, a slip-only wrong final answer 0.85, else the rubric fraction capped at
+   0.7); a daily answer also moves the level and the problem. The page's later "I solved it" for the same
    grading carries {graded: id} and moves nothing. g: {item:{id, source, unit, step}, level, daily, gradedId, s, hints, t} */
 export async function rateGraded(env, userId, g) {
   if (!MODES.includes(g.item?.source) || !UNIT_RE.test(g.item?.unit || '') || !(g.item.step >= 1 && g.item.step <= 10)) return null;
@@ -293,7 +296,7 @@ export async function rateGraded(env, userId, g) {
   let rated = !level;
   if (level) { const today = await ratedToday(env, userId, t); rated = !today.includes(item.id) && today.length < DAILY_RATED_PER_DAY; }
   const attempt = DB.prepare('INSERT INTO practice_attempts(user_id,item_id,mode,unit,step,result,created_at,hints,ctx,level,graded_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(userId, item.id, item.source, item.unit, item.step, s >= 0.7 ? 'right' : 'wrong', t, hints, level ? 'daily' : null, level, g.gradedId);
+    .bind(userId, item.id, item.source, item.unit, item.step, s >= RIGHT_S - 1e-9 ? 'right' : 'wrong', t, hints, level ? 'daily' : null, level, g.gradedId);
   /* the same problem graded again today: recorded, no second move */
   if (!rated) { await DB.batch([attempt]); return { rated: false }; }
   const cx = await eventContext(env, userId, [item.id], t), daily = await dailyRows(env, userId);

@@ -2021,6 +2021,12 @@ html[data-theme="dark"] body.hl-site{--r0:#a3abb8;--r1:#6fcf8e;--r2:#5fd2cf;--r3
 .ps-marks button.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
 .ps-marks .ps-clear{border-style:dashed;color:var(--muted)}
 .ps-msg{font-size:13px;margin:8px 0 0;min-height:1em;font-weight:600}
+.ps-rate{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;margin:0 0 10px;display:grid;gap:8px}
+.ps-rate>b{font-size:13.5px}.ps-rate .ps-note{margin:0}.ps-rate .btn{justify-self:start}
+.ps-done{font-size:13px;margin:0;font-weight:600}
+.ps-marks .ps-giveup{border-color:var(--bad,#c0392b);color:var(--bad,#c0392b)}.ps-marks small{font-size:12.5px;color:var(--muted)}
+.ps-ans input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;width:min(22em,100%);letter-spacing:.08em}
+.ps-check span{font-weight:500;color:var(--muted)}
 .ps-more{margin:12px auto 0;display:block}
 .ps-rank{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .ps-rank li{display:grid;grid-template-columns:40px minmax(0,1fr) 90px 80px 60px;gap:10px;align-items:center;padding:10px 14px}

@@ -805,7 +805,8 @@
     const pace={id:item.id,s:item.s,kind:'paper',c:item.c,code:item.code,r:item.r},tItem={id:item.id,kind:'contest',c:item.c};startPace(pace);wireTools(tItem,contestLabel(item.c)+' '+item.year+' · '+item.code);
     /* the result comes from the marked working (or "I can't solve this"), never from a button pressed before any marking */
     let qText='';
-    wireWritten(tItem,{source:'contest',mode:'contest',unit:item.u,step:item.s,xpItem:{kind:'contest',s:item.s},open:false,
+    /* the rated list's "답안 채점받기" (problemset.js) opens here with the working already open */
+    wireWritten(tItem,{source:'contest',mode:'contest',unit:item.u,step:item.s,xpItem:{kind:'contest',s:item.s},open:params.get('write')==='1'&&params.get('open')===item.id,
       gradeItem:()=>({id:item.id,source:'contest',q:(item.title?item.title+'\n\n':'')+(qText||`${contestLabel(item.c)} ${item.year} ${item.code}`)}),
       answered:()=>s?s.answered:W.locked,solve:()=>{saved.contest.done[item.id]=1;saved.solved[item.id]=item.u;},miss:()=>{saved.contest.done[item.id]=0;},
       lock:ok=>{if(s)s.answered=true;W.locked=true;stopPace(pace);['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});if(s?.diag)diagStep(s,ok?1:W.bandSeen==='partial'?0.5:0,item);ready(ok);reportHeight();}});
