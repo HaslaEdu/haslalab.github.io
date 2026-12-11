@@ -6,7 +6,9 @@
 
    A line: {"id","field","tags":[1-3],"rating":800-3500 (multiple of 100),"why","read":"paper"|"paper+solution"|"title"}.
    Refused: unknown id, id of another batch, field not in the list, rating out of range, no tags. Any refused line stops
-   the import. A problem with several runs gets the median rating. Merged items keep the first pass under "prev". */
+   the import. A problem with several runs gets the median rating. Merged items keep the first pass under "prev".
+   tools/problemset/codex/fields.jsonl ({"id","field","was","why"}, one line a problem) corrects a field by review and wins
+   over every run. */
 import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..');
@@ -35,7 +37,15 @@ if (fs.existsSync(rdir)) for (const f of fs.readdirSync(rdir).filter(f => /^batc
     got.get(x.id).push({ field: x.field, tags, rating: r, why: String(x.why || '').slice(0, 300), read: String(x.read || '') });
   });
 }
-console.log(`${got.size} / ${batchOf.size} archive problems rated by Codex`);
+const FPATH = path.join(ROOT, 'tools/problemset/codex/fields.jsonl'), fixes = new Map();
+if (fs.existsSync(FPATH)) fs.readFileSync(FPATH, 'utf8').split('\n').forEach((l, i) => {
+  if (!l.trim()) return;
+  let x; try { x = JSON.parse(l); } catch (e) { errors.push(`fields.jsonl:${i + 1}: not JSON`); return; }
+  if (!batchOf.has(x.id)) errors.push(`fields.jsonl:${i + 1}: unknown id ${x.id}`);
+  else if (!FIELDS.includes(x.field)) errors.push(`fields.jsonl:${i + 1}: field ${x.field}`);
+  else fixes.set(x.id, x.field);
+});
+console.log(`${got.size} / ${batchOf.size} archive problems rated by Codex; ${fixes.size} fields corrected by review`);
 if (errors.length) { console.error(errors.length + ' refused line(s); nothing written:\n' + errors.slice(0, 200).join('\n')); process.exit(1); }
 if (check) process.exit(0);
 for (const [id, runs] of got) {
@@ -43,6 +53,7 @@ for (const [id, runs] of got) {
   const prev = R.items[id]?.prev || (R.items[id] && R.items[id].by !== 'codex' ? { field: R.items[id].field, tags: R.items[id].tags, rating: R.items[id].rating, src: R.items[id].src, model: R.model } : undefined);
   R.items[id] = { field: last.field, tags: last.tags, rating: med, why: last.why, src: last.read.startsWith('paper') ? 'paper' : 'title', by: 'codex', ...(prev ? { prev } : {}) };
 }
+for (const [id, field] of fixes) if (R.items[id]) R.items[id].field = field;
 R.items = Object.fromEntries(Object.entries(R.items).sort());
 fs.writeFileSync(RPATH, JSON.stringify(R, null, 0).replace(/\},"/g, '},\n"'));
 console.log('merged into tools/problemset/ratings.json; next: node tools/problemset/build.cjs');
