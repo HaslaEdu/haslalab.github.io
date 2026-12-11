@@ -107,17 +107,21 @@ export async function buildImport(pack, receipts, ledgers, {media = null, timest
       }
       if (!versions.some(v => v.language === 'en')) {
         // the catalogue needs an English basis; a Korean-only row (one 퍼펙트물리 item) stays out until translated
-        books[book.id].no_english = (books[book.id].no_english ?? 0) + 1; continue;
+        (books[book.id].held ??= []).push(row.locator); continue;
       }
-      const pages = [...new Set((row.media || []).map(m => m.page).filter(p => Number.isSafeInteger(p) && p > 0))].sort((a, b) => a - b);
-      if (!pages.length) fail('No source page for ' + book.id + ' ' + row.locator);
+      // Spans cite this source's own pages: crops and page images. english_page media belong to a separately archived
+      // translation (Guo Pei) and figure pages to the figure edition (Savchenko), so neither is a page of this PDF.
+      // A row whose pages all fall outside the receipted PDF is held back and listed rather than given a made-up span.
+      const pages = [...new Set((row.media || []).filter(m => m.kind === 'question_crop' || m.kind === 'source_page')
+        .map(m => m.page).filter(p => Number.isSafeInteger(p) && p > 0 && p <= source.page_count))].sort((a, b) => a - b);
+      if (!pages.length) { (books[book.id].held ??= []).push(row.locator); continue; }
       const spans = pages.slice(0, 100).map(page => ({page, bbox: [0, 0, 1, 1]}));
       const assets = [];
       if (media) for (const m of row.media || []) {
         if (m.kind !== 'figure' && m.kind !== 'context_figure') continue;
         const bytes = await mediaBytes(media, m);
         assets.push({asset_id: 'pack-media-' + m.id, role: 'figure', mime_type: 'image/webp', sha256: m.sha256,
-          inline_base64: bytes.toString('base64'), byte_length: bytes.length, spans: [{page: m.page ?? pages[0], bbox: [0, 0, 1, 1]}]});
+          inline_base64: bytes.toString('base64'), byte_length: bytes.length, spans: [{page: pages[0], bbox: [0, 0, 1, 1]}]});
       }
       books[book.id].figures += assets.length;
       books[book.id].english += versions.some(v => v.language === 'en');

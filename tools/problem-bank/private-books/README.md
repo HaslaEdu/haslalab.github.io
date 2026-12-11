@@ -30,20 +30,39 @@ keyed by book and locator (chapter/number, `~k` for a repeated number; `locators
 survive pack corrections and do not depend on the source receipts. They contain no book text.
 `python3 tools/problem-bank/private-books/check.py` checks them.
 
-## Owner's import (after review; nothing here writes to D1 or R2)
+## Owner's import (nothing here writes to D1 or R2; the workflow does, when the owner runs it)
 
-1. Copy the viewer release (manifest, `<book>/index.json`, `<book>/<n>.json`, from the release and its
-   `inherit_from`) to a private folder. Optionally copy `media/<pack_sha256>.bin` for the figure packs (Savchenko).
-2. Write the private `SOURCES.json` from the intake's `verified-sources.json` (Drive ID and revision, or URL origin;
-   PDF SHA-256; page count; subjects; level). A book left out is skipped and listed in the report.
-3. `node tools/problem-bank/private-books/build-import.mjs --pack PACK --sources SOURCES.json --out OUT --release SHA [--media MEDIA]`
-4. Apply in this order:
-   1. `OUT/search-members.sql` to `haslalab-problem-bank-search` first. It creates `bank_source_visibility` and hides
-      the sources before any document exists, then adds catalogue rows and the rated facets.
-   2. The question import: `import-manifest.json` / `import-questions.json` through `route-import.mjs` and the usual
-      copy receipts and registry SQL.
-   3. `OUT/registry-members.sql` to the registry (display titles, figure policies).
-   4. `search-documents.jsonl` through `build-search-index.mjs`.
-   The Worker needs no new secret or variable; `keep_vars` stays on.
-5. Check: anonymous `GET /api/problem-bank/search?kind=book&collection=physics` shows none of the new sources; a
-   member's does; `/status` differs by the imported count.
+The workflow **Private books import** (`.github/workflows/private-books-import.yml`, manual) does everything on the
+runner from the private bucket, read only. Nothing is uploaded or staged by hand, and no book text reaches the
+checkout, the logs or an artifact.
+
+1. Run it with `dry_run` on (the default) and the release to import. It fetches the pack, the intake receipts and the
+   figure media packs (`fetch-intake.py`, every object checked against its digest), builds (`build-import.mjs`) and
+   stages (`stage.mjs`). It prints per-book counts, the held and skipped books, `import_questions_sha256` and the
+   SHA-256 of every apply file.
+2. Run it again with `dry_run` off and `confirm_questions` set to the count the dry run printed. It applies:
+   1. `1-search/00-members.sql` to `haslalab-problem-bank-search`: the `bank_source_visibility` rows first, so the
+      sources are hidden from guests before any document exists, then catalogue rows and the rated facets. The run
+      stops here if the visibility rows are not there.
+   2. `2-registry/10-<book>.sql` (one transaction per book), `20-routes.sql` (`source_json` carries
+      `visibility: "members"`) and `30-members.sql` (display titles, figure policies) to `haslalab-problem-bank`.
+      Every source is routed to the registry database itself, so no cross-database copy is involved.
+   3. `3-search/batch-*.sql` (the search documents) to `haslalab-problem-bank-search`.
+   Then it compares per-source counts (questions, versions, figures, documents, rated facets, visibility) with the
+   staged ones and fails on any difference. Every file is an upsert, so a re-run is harmless.
+
+The same steps run locally:
+`python3 -I fetch-intake.py --release SHA --out DIR`, then
+`node build-import.mjs --pack DIR/pack --sources DIR/SOURCES.json --media DIR/media --out OUT --release SHA`, then
+`node stage.mjs OUT`; apply `OUT/apply` in the numbered order.
+
+Receipts: `fetch-intake.py` takes each book's Drive ID, PDF SHA-256, byte length and key from the intake's
+`verified-sources.json`. It reads the page count from the PDF itself and uses `revision: "sha256:<pdf sha>"`. A book
+with no receipt is skipped. To add one later (Halliday and 퍼펙트물리 have none yet), upload its PDF to
+`sources/<sha256>.pdf` and add its receipt, in the same format, to `textbook-intake/2026-11-21/verified-sources-extra.json`.
+Ratings for both books are already in `ratings/`.
+
+Held back by the converter, listed in `report.json` / `summary.json`:
+- rows with no English text (the catalogue needs an English basis);
+- rows whose crop/page references all fall outside the receipted PDF. Six Guo Pei rows (8.04, 8.06, 8.10, 8.11,
+  8.13, 8.19) point to pages 479–498 of a 478-page scan.

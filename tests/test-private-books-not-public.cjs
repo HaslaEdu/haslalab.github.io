@@ -24,3 +24,13 @@ test('the committed rating ledgers carry ratings only, no statement text',()=>{
     }
   }
 });
+
+test('the import workflow hides the sources before loading anything and takes inputs only through env', () => {
+  const y = read('.github/workflows/private-books-import.yml');
+  const at = s => { const i = y.indexOf(s); assert.ok(i > 0, s); return i; };
+  assert.ok(at('1-search/*.sql') < at('2-registry/*.sql') && at('2-registry/*.sql') < at('3-search/*.sql'), 'visibility, then questions, then documents');
+  assert.ok(at('bank_source_visibility') < at('2-registry/*.sql'), 'the visibility rows are checked before any question is loaded');
+  assert.match(y, /default: true/, 'dry run by default');
+  for (const line of y.split('\n').filter(l => /\$\{\{\s*inputs\./.test(l))) assert.match(line, /^\s+(?:[A-Z_]+:|if:)/, 'inputs reach scripts through env only: ' + line.trim());
+  assert.doesNotMatch(y, /upload-artifact|cache@/, 'no book text leaves the runner');
+});
