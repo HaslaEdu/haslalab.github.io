@@ -134,12 +134,44 @@ test('unknown or unapproved figure IDs never reach R2 or authenticate the guest'
   }
 });
 
-test('role-invariant source/search/figure GET reads never await authentication, even with a stale bearer',async()=>{
-  const f=fixture({figureRow:figureRecord()});f.env.COMMUNITY.fetch=async()=>assert.fail('invariant public reads must not authenticate');
+test('anonymous source/search reads and every figure read never await authentication',async()=>{
+  const f=fixture({figureRow:figureRecord()});f.env.COMMUNITY.fetch=async()=>assert.fail('anonymous public reads must not authenticate');
   for(const path of ['/api/problem-bank/sources','/api/problem-bank/search','/api/problem-bank/figures/'+FID]){
-    const res=await f.call(path);assert.equal(res.status,200,path);
+    const res=await f.call(path,{token:null});assert.equal(res.status,200,path);
   }
-  assert.equal(f.calls.community.length,0);assert.equal(f.calls.figureReads,1);
+  const figure=await f.call('/api/problem-bank/figures/'+FID);assert.equal(figure.status,200,'a bearer does not make a figure read authenticate');
+  assert.equal(f.calls.community.length,0);assert.equal(f.calls.figureReads,2);
+});
+
+test('source/search reads with a bearer authenticate it (members may see more) and a stale bearer reads as a guest',async()=>{
+  for(const meStatus of [401,503]){
+    const f=fixture({meStatus});
+    for(const path of ['/api/problem-bank/sources','/api/problem-bank/search']){
+      const res=await f.call(path);assert.equal(res.status,200,path+' '+meStatus);
+    }
+    assert.equal(f.calls.community.length,2);
+  }
+  const broken=fixture();broken.env.COMMUNITY.fetch=async()=>{throw Error('transport');};
+  assert.equal((await broken.call('/api/problem-bank/search')).status,200,'auth transport failure still serves the public read');
+});
+
+test('members-only textbooks: the Worker admits verified members only, using the private textbook member check',async()=>{
+  const searches=async(user,{token=TOKEN,meStatus=200}={})=>{
+    const f=fixture({user,meStatus}),prepare=f.env.BANK_SEARCH.prepare;
+    // the search database has the members-only table; record what each search query filters
+    const db={prepare(sql){const inner=prepare(sql);return {bind(...args){const bound=inner.bind(...args);return {...bound,async all(){
+      if(sql.includes('sqlite_master'))return {results:[{name:'bank_source_visibility'}]};return bound.all();}};}};}};
+    f.env.BANK_REGISTRY=db;f.env.BANK2=db;f.env.BANK3=db;f.env.BANK_SEARCH=db;
+    const res=await f.call('/api/problem-bank/search?lang=en',{token});assert.equal(res.status,200);
+    return f.calls.db.filter(sql=>/FROM bank_search_documents d/.test(sql));
+  };
+  const hides=sqls=>sqls.length>0&&sqls.every(sql=>sql.includes('NOT EXISTS(SELECT 1 FROM bank_source_visibility'));
+  assert.ok(hides(await searches(null,{token:null})),'anonymous');
+  assert.ok(hides(await searches(USER,{meStatus:401})),'expired session');
+  assert.ok(hides(await searches({...USER,username_required:true})),'sign-up not finished (pending)');
+  assert.ok(hides(await searches({...USER,consent_required:true})),'consent pending');
+  const member=await searches(USER);assert.ok(member.length&&!hides(member),'verified member');
+  const admin=await searches(ADMIN);assert.ok(admin.length&&!hides(admin),'administrator');
 });
 
 test('capability-only bank status authenticates the current bearer but never queries D1',async()=>{

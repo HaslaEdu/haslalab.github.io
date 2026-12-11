@@ -150,6 +150,9 @@ export function normalizeImport(manifest,questionFile={version:1,questions:[]},{
       if(source.origin.archive_member&&source.origin.archive_member.member_sha256!==source.sha256)fail('Archive member SHA-256 must identify the actual source PDF');
     }
     if(raw.catalogue!=null)source.catalogue=normalizeBankCatalogue(raw.catalogue,{source:true});
+    // 'members': a members-only textbook. It is stored in the registry's source_json, which the bank API reads as
+    // the authority: only verified members see the source and its questions (community/src/problem-bank.js).
+    if(raw.visibility!=null)source.visibility=choice(raw.visibility,['members'],'source.visibility');
     if(raw.extraction_complete!=null&&typeof raw.extraction_complete!=='boolean')fail('extraction_complete: expected boolean');
     if(source.extraction_complete&&source.expected_question_count==null)fail('Complete extraction requires expected_question_count');
     if(sourceMap.has(id)&&JSON.stringify(sourceMap.get(id))!==JSON.stringify(source))fail('Conflicting duplicate source revision');sourceMap.set(id,source);

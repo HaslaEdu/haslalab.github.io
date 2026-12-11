@@ -633,7 +633,9 @@
     const vs=item.versions||[],ko=vs.find(v=>v.language==='ko'),orig=vs.find(v=>v.role==='original')||vs[0];
     return state.lang==='ko'&&ko?{main:ko,alt:orig!==ko?orig:null}:{main:orig||ko,alt:null,missing:state.lang==='ko'&&!ko};
   }
-  async function bankGet(path){const r=await fetch(BANK_API+path,{headers:{accept:'application/json'}});if(!r.ok)throw new Error('bank '+r.status);return r.json();}
+  /* a signed-in learner's session goes with every bank read: verified members also get the members-only textbooks
+     (problem-bank/private-textbooks.mjs), which the bank never shows to anyone else */
+  async function bankGet(path){const t=token(),r=await fetch(BANK_API+path,{headers:{accept:'application/json',...(t?{Authorization:'Bearer '+t}:{})},credentials:'omit'});if(!r.ok)throw new Error('bank '+r.status);return r.json();}
 
   function bankHome(){
     state.mode='bank';state.session=null;paintTabs();paintStats();tellUnit('');
@@ -2904,7 +2906,8 @@
     statistical_mechanics:'thermal',quantum_mechanics:'quantum',special_relativity:'relativity',general_relativity:'relativity'};
   const bankLang=()=>state.lang==='ko'?'ko':'en';
   async function bookItems(key,L){
-    state.books||={};if(state.books[key])return state.books[key];
+    /* cached per level and per session: signing in or out changes which books the bank returns */
+    const ck0=key+(token()?':member':'');state.books||={};if(state.books[ck0])return state.books[ck0];
     const [lo,hi]=H.dailyBounds(key),skip=new Set(L.books?.skip||[]);
     let cur={};try{cur=JSON.parse(localStorage.getItem('hlBookCursor')||'{}')||{};}catch(e){}
     const fields=BANK_FIELDS.map(f=>f[0]).filter(f=>BOOK_FIELD[f]&&!skip.has(f));
@@ -2921,7 +2924,7 @@
           src:String(i.source_title||'').split(' · ')[0],num:i.original_number||'',title:String(i.source_title||'')};});
     }));
     try{localStorage.setItem('hlBookCursor',JSON.stringify(cur));}catch(e){}
-    return state.books[key]=pages.flat();
+    return state.books[ck0]=pages.flat();
   }
   async function levelItems(key){
     const L=H.levelFor(H.levelInfo(key),countryOf(),P.curriculumOf?.(countryOf())),parts=[];
