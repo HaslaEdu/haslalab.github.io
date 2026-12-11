@@ -139,6 +139,17 @@
   const tr=k=>copy[state.lang]?.[k]??tx(copy.en[k]);
   /* a language's name in the reader's language (Korean and English pages keep the names as written: 한국어, English, Magyar) */
   const langLabel=(code,own)=>{if(state.lang==='ko'||state.lang==='en')return own;try{return new Intl.DisplayNames([state.lang],{type:'language'}).of(code)||own;}catch(e){return own;}};
+  /* the language a problem paper is printed in, read from its file name (…_EN.pdf, …_EST_2025_26.pdf, Estonian
+     'ülesanded'): a paper whose name says nothing is called the original, never guessed to be English */
+  const PAPER_LANG={EN:'en',ENG:'en',KO:'ko',KOR:'ko',HU:'hu',HUN:'hu',ET:'et',EST:'et',RU:'ru',RUS:'ru',DE:'de',FI:'fi',FIN:'fi',FR:'fr',ES:'es',ZH:'zh',CN:'zh',JA:'ja',JP:'ja',PL:'pl',UK:'uk',UA:'uk',LV:'lv',LT:'lt',CS:'cs',SK:'sk',RO:'ro',BG:'bg',TR:'tr',ID:'id',VI:'vi',PT:'pt',IT:'it',SV:'sv'};
+  const PAPER_LANG_NAME={en:'English',ko:'한국어',hu:'Magyar',et:'Eesti',ru:'Русский',de:'Deutsch',fi:'Suomi',fr:'Français',es:'Español',zh:'中文',ja:'日本語',pl:'Polski',uk:'Українська',lv:'Latviešu',lt:'Lietuvių',cs:'Čeština',sk:'Slovenčina',ro:'Română',bg:'Български',tr:'Türkçe',id:'Bahasa Indonesia',vi:'Tiếng Việt',pt:'Português',it:'Italiano',sv:'Svenska'};
+  function paperLangOf(u){
+    let f=String(u||'').split('#')[0].split('?')[0].split('/').pop()||'';try{f=decodeURIComponent(f);}catch(e){}
+    if(/ülesanded|küsimused|lahendused/i.test(f))return 'et';
+    const m=f.replace(/\.pdf$/i,'').split(/[_\-\s.]+/).reverse().find(t=>PAPER_LANG[t]&&t===t.toUpperCase());
+    return m?PAPER_LANG[m]:'';
+  }
+  const paperLangLabel=u=>{const c=paperLangOf(u);return c?langLabel(c,PAPER_LANG_NAME[c]||c.toUpperCase()):(state.lang==='ko'?'원문':'Original');};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const store={
     read(){try{return JSON.parse(localStorage.getItem('hlPractice')||'{}')||{};}catch(e){return {};}},
@@ -775,7 +786,7 @@
   function paperShow(item){
     const s=state.session,daily=isDaily(s),ko=state.lang==='ko',solUrls=[item.sol,item.solKo].filter(Boolean);
     /* a paper printed with its solutions is offered only as the solution */
-    const langs=[[item.paper,langLabel('en','English')],...(item.paperKo?[[item.paperKo,langLabel('ko','한국어')]]:[])].filter(([u])=>u&&!combinedPdf(u,solUrls));
+    const langs=[[item.paper,paperLangLabel(item.paper)],...(item.paperKo?[[item.paperKo,langLabel('ko','한국어')]]:[])].filter(([u])=>u&&!combinedPdf(u,solUrls));
     const pref=(ko&&langs.find(([u])=>u===item.paperKo)||langs[0]||[])[0];
     const sol=(ko&&item.solKo)||item.sol||(combinedPdf(ko&&item.paperKo||item.paper,solUrls)?(ko&&item.paperKo||item.paper):'');
     $('app').innerHTML=`<div class="session${daily?' daily':''}">
