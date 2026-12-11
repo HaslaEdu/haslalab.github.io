@@ -797,14 +797,20 @@
       <div id="pdf" class="pdf" hidden role="document" aria-label="${esc(contestLabel(item.c)+' '+item.year+' '+item.code)}"><p class="src">${tr('loading')}</p></div>
       <div id="feedback"></div>${toolsHtml({id:item.id,kind:'contest',c:item.c})}
       <div class="foot"><span class="src">${sol?`${tr('solution')}: <a href="${esc(sol)}" target="_blank" rel="noopener">PDF ↗</a>`:tr('noContestSol')}</span>
-        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="part">${tr('paperPartly')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span></div></div>`;
-    const pace={id:item.id,s:item.s};startPace(pace);wireTools({id:item.id,kind:'contest',c:item.c},contestLabel(item.c)+' '+item.year+' · '+item.code);
+        ${daily?dailyFoot():`<span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="giveup">${tr('giveUp')}</button><button type="button" class="primary" id="next" disabled title="${esc(tr('dWait'))}">${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span>`}</div></div>`;
+    const pace={id:item.id,s:item.s},tItem={id:item.id,kind:'contest',c:item.c};startPace(pace);wireTools(tItem,contestLabel(item.c)+' '+item.year+' · '+item.code);
+    /* the result comes from the marked working (or "I can't solve this"), never from a button pressed before any marking */
+    let qText='';
+    wireWritten(tItem,{source:'contest',mode:'contest',unit:item.u,step:item.s,xpItem:{kind:'contest',s:item.s},open:false,
+      gradeItem:()=>({id:item.id,source:'contest',q:(item.title?item.title+'\n\n':'')+(qText||`${contestLabel(item.c)} ${item.year} ${item.code}`)}),
+      answered:()=>s?s.answered:W.locked,solve:()=>{saved.contest.done[item.id]=1;saved.solved[item.id]=item.u;},miss:()=>{saved.contest.done[item.id]=0;},
+      lock:ok=>{if(s)s.answered=true;W.locked=true;stopPace(pace);['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});if(s?.diag)diagStep(s,ok?1:W.bandSeen==='partial'?0.5:0,item);ready(ok);reportHeight();}});
     /* the problem's text and figures (practice/paper-text, from the archive text) instead of the whole paper; the paper
        is drawn only when there is no text or the reader taps a PDF button */
     const job=state.paperJob=(state.paperJob||0)+1;
     paperText(item).then(html=>{
       if(state.paperJob!==job||!$('qtext'))return;
-      if(html){$('qtext').innerHTML=html;$('app').querySelector('.pwhole')?.remove();typeset($('qtext'));$('app').querySelectorAll('[data-pdf]').forEach(b=>b.classList.remove('cur'));}
+      if(html){$('qtext').innerHTML=html;qText=($('qtext').innerText||'').trim().slice(0,6000);$('app').querySelector('.pwhole')?.remove();typeset($('qtext'));$('app').querySelectorAll('[data-pdf]').forEach(b=>b.classList.remove('cur'));}
       else if(pref){$('qtext').remove();$('pdf').hidden=false;showPdf(pref);}else $('qtext').innerHTML=`<p class="src">${tr('failed')}</p>`;
       reportHeight();
     });
@@ -812,13 +818,11 @@
     $('quit').onclick=s?s.back||(()=>todayHome()):listHome;
     $('skip').onclick=()=>{if(s?.answered)return;record(item.id,'contest',item.u,item.s,'skip');if(s){s.skipped=(s.skipped||0)+1;s.n--;next();return;}listHome();};
     $('next').onclick=()=>s?next():listHome();
-    const mark=how=>{if(s?.answered)return;if(s)s.answered=true;stopPace(pace);const ok=how==='solved',gain=ok?20+5*item.s:how==='partial'?8+2*item.s:2;
-      if(s){if(ok)s.right++;s.xp+=gain;}noteOutcome(item,ok?'right':'wrong');
-      saved.contest.done[item.id]=ok?1:0;if(ok)saved.solved[item.id]=item.u;
-      record(item.id,'contest',item.u,item.s,ok?'solved':'missed');studied(gain);if(s?.diag)diagStep(s,ok?1:how==='partial'?0.5:0,item);
-      ['good','part','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;$('next').focus();
-      $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):how==='partial'?'◐ '+tr('paperPartly'):tr('missedIt')}</p>`;reportHeight();};
-    $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
+    if(daily){wireDaily(s,item,()=>{});if(!token()||state.plan?.gradeLeft===0)dailyUnrated(s,item);}
+    else $('giveup').onclick=()=>{if(s?.answered||W.locked)return;if(s)s.answered=true;W.locked=true;stopPace(pace);
+      noteOutcome(item,'wrong');saved.contest.done[item.id]=0;record(item.id,'contest',item.u,item.s,'giveup');if(s?.diag)diagStep(s,0,item);save();
+      ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});
+      $('feedback').innerHTML=`<p class="feedback bad">${tr('giveUp')}${sol?` · <a href="${esc(sol)}" target="_blank" rel="noopener">${tr('solution')} PDF ↗</a>`:''}</p>`;ready(false);$('next').focus();reportHeight();};
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
   /* a textbook problem in the daily set (bookItems): its text and figures from the problem bank, the book's solution on
@@ -902,12 +906,12 @@
       ${daily?'<div id="hints"></div>':''}<div id="feedback"></div>
       ${toolsHtml(tItem)}
       <div class="foot"><span class="src">${sols.length?`${tr('solution')}: `+sols.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${L[l]||l} ↗</a>`).join(' · '):tr('noContestSol')}${item?' · '+tr('transcribed'):''}</span>
-        ${daily?dailyFoot():`<span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span>`}</div></div>`;
+        ${daily?dailyFoot():item?`<span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="giveup">${tr('giveUp')}</button><button type="button" class="primary" id="next" disabled title="${esc(tr('dWait'))}">${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span>`:`<span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span>`}</div></div>`;
     startPace(paceItem);wireTools(tItem,nameOf(c.name)+' · '+label);
     wireWritten(tItem,{source:'contest',mode:'contest',unit:skillUnit,step:c.step,xpItem:{kind:'contest',s:c.step},open:!!item&&writtenDefault(true),noText:!item,
       gradeItem:()=>({id:doneId,source:'contest',q:(title?title+'\n\n':'')+[...(ctxItem?ctxItem.b:[]),...item.b].filter(b=>b.t).map(b=>b.t).join('\n\n')}),
       answered:()=>s?s.answered:W.locked,solve:()=>{saved.contest.done[doneId]=1;},miss:()=>{saved.contest.done[doneId]=0;},
-      lock:ok=>{if(s)s.answered=true;W.locked=true;['good','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});if(s?.diag)diagStep(s,ok?1:W.bandSeen==='partial'?0.5:0,item);ready(ok);reportHeight();}});
+      lock:ok=>{if(s)s.answered=true;W.locked=true;['good','miss','skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});if(s?.diag)diagStep(s,ok?1:W.bandSeen==='partial'?0.5:0,item);ready(ok);reportHeight();}});
     if(item)typeset($('qtext'));
     /* the transcriptions are Korean: other readers get an AI translation, with the Korean one tap away */
     if(item&&state.lang!=='ko'){
@@ -937,6 +941,11 @@
     /* a daily competition problem is marked from the working; where it cannot be (no account, or no markings left
        today) the learner reads the solution and moves on: no rating, no XP (docs/daily-practice/rating-model.md §3) */
     if(daily){wireDaily(s,item,()=>{});if(!token()||state.plan?.gradeLeft===0)dailyUnrated(s,item);}
+    /* a transcribed problem outside the daily set: marked from the working, or given up (its solution shown) */
+    else if($('giveup'))$('giveup').onclick=()=>{if(s?.answered||W.locked)return;if(s)s.answered=true;W.locked=true;stopPace(paceItem);
+      noteOutcome({id:doneId,kind:'contest',c:key},'wrong');saved.contest.done[doneId]=0;record(doneId,'contest',skillUnit,c.step,'giveup');if(s?.diag)diagStep(s,0,item);save();
+      ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});
+      $('feedback').innerHTML=`<p class="feedback bad">${tr('giveUp')}${sols.length?' · '+sols.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('solution')} ${L[l]||l} ↗</a>`).join(' · '):''}</p>`;ready(false);$('next').focus();reportHeight();};
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
 
