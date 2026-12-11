@@ -156,3 +156,70 @@ test('routes and search SQL: canonical ids, en+ko documents, ratings in range, i
     assert.match(JSON.stringify(q), /구하여라/);
   } finally { registry.close(); search.close(); }
 });
+
+function jeeFixture() {
+  const rating = {rating: 1050, field: 'mechanics', tags: ['work-energy'], why: 'One energy balance with a rolling constraint.'};
+  const choice = (label, m) => ({label, text: {en: `$${m}$`, ko: `$${m}$`}});
+  const rec = {format: 'archive-text-v1', id: 'jeem-2025-T12', contest: 'jeem', year: 2025, code: 'T12', paper: 'https://nta.ac.in/Download/ExamPaper/Paper_X.pdf',
+    paper_sha256: 'c'.repeat(64), pages: 66, source_language: 'en', languages: ['en', 'ko'], status: 'complete', notes: '',
+    problems: [
+      {n: '26', spans: [{page: 20, bbox: [0, 0, 1, 0.5]}], blocks: [{label: null, points: null, text: {en: 'Find the speed $v$.', ko: '속력 $v$는 얼마인가?'}}],
+        choices: [choice('1', 'v = 1'), choice('2', 'v = 2'), choice('3', 'v = 3'), choice('4', 'v = 4')],
+        answer: {kind: 'choice', key: '6034213147', accepted: [['2']]}, rating},
+      {n: '27', spans: [{page: 21, bbox: [0, 0, 1, 0.5]}], blocks: [{label: null, points: null, text: {en: 'Find $x$ in $\\mathrm{cm}$.', ko: '$x$를 $\\mathrm{cm}$ 단위로 구하여라.'}}],
+        answer: {kind: 'numeric', key: '25', accepted: [{value: 25}]}, rating: {...rating, rating: 1200}}],
+    figures: []};
+  const want = {id: rec.id, contest: 'jeem', contest_name: 'JEE Main', year: 2025, code: 'T12', round: 'Apr 2 · Shift 1', paper: rec.paper, need: ['en', 'ko'],
+    whole: true, section: 'physics', level: 'high_school', section_pages: [20, 41], numbers: ['26', '27'], expected_problems: 2,
+    answers: {26: rec.problems[0].answer, 27: rec.problems[1].answer}, answer_key: 'https://cdnbbsr.s3waas.gov.in/key.pdf'};
+  return {rec, want};
+}
+
+test('a JEE record: printed numbers, choices, the official answer and a rating are checked', () => {
+  const {rec, want} = jeeFixture();
+  assert.deepEqual(checkRecord(rec, want, {katexCheck: false}).errors, []);
+  const cases = [
+    [rec => { rec.problems[0].answer = {kind: 'choice', key: 'x', accepted: [['3']]}; }, /official key/],
+    [rec => { rec.problems[0].choices[1].text.ko = '$v = 5$'; }, /choice \(2\): ko math differs/],
+    [rec => { rec.problems[0].choices.pop(); rec.problems[0].answer.accepted = [['4']]; }, /official key|not a choice label/],
+    [rec => { delete rec.problems[1].rating; }, /rating/],
+    [rec => { rec.problems[1].rating.rating = 1234; }, /multiple of 10/],
+    [rec => { rec.problems[1].n = '28'; }, /differ from the paper's/],
+    [rec => { rec.problems[1].spans[0].page = 50; }, /outside the physics section/],
+  ];
+  for (const [mutate, message] of cases) {
+    const {rec, want} = jeeFixture();
+    mutate(rec);
+    assert.match(checkRecord(rec, want, {katexCheck: false}).errors.join('\n'), message);
+  }
+});
+
+test('a JEE paper becomes bank questions with competition, year, round, number, choices and the official answer', async () => {
+  const {rec, want} = jeeFixture();
+  const {manifest, questions} = buildImport([rec], new Map([[rec.id, want]]));
+  const src = manifest.sources[0];
+  assert.equal(src.title, 'JEE Main 2025 Apr 2 · Shift 1 (Physics)');
+  assert.equal(src.level, 'high_school');
+  assert.equal(src.expected_question_count, undefined); // the PDF also holds chemistry and mathematics
+  assert.deepEqual(src.catalogue, {kind: 'contest', competition: 'jeem', year: 2025, round: 'Apr 2 · Shift 1', problem_type: 'theory', discipline: 'physics'});
+  const [q1, q2] = questions.questions;
+  assert.equal(q1.original_number, '26');
+  assert.equal(q1.locator, 'theory/T12/26');
+  assert.deepEqual(q1.context.catalogue, {competition: 'jeem', year: 2025, round: 'Apr 2 · Shift 1', problem_type: 'theory', problem_code: 'T12/26', discipline: 'physics'});
+  assert.deepEqual(q1.context.answer, {kind: 'choice', key: '6034213147', accepted: [['2']], source: want.answer_key});
+  assert.deepEqual(q1.context.choices, ['1', '2', '3', '4']);
+  assert.equal(q1.context.problem_list_id, 'jeem-2025-T12-Q26');
+  assert.deepEqual(q1.subjects, ['classical_mechanics']);
+  assert.match(q1.versions.find(v => v.language === 'en').text, /^Find the speed \$v\$\.\n\n\(1\) \$v = 1\$\n\(2\) \$v = 2\$/);
+  assert.doesNotMatch(JSON.stringify(q1.versions), /6034213147/);
+  assert.deepEqual(q2.context.answer.accepted, [{value: 25}]);
+  const normalized = normalizeImport(manifest, questions);
+  assert.equal(normalized.questions[0].context.catalogue.round, 'Apr 2 · Shift 1');
+  const db = new DatabaseSync(':memory:');
+  try { await applyImport(db, normalized); assert.equal(db.prepare('SELECT COUNT(*) n FROM bank_questions').get().n, 2); } finally { db.close(); }
+  const list = new Map([['jeem-2025-T12-Q26', 1050], ['jeem-2025-T12', 1800]]);
+  assert.equal(ratingFor('jeem-2025-T12', {codex: {}, list}, 'jeem-2025-T12-Q26').rating, 1050);
+  assert.equal(ratingFor('jeem-2025-T12', {codex: {}, list}, 'jeem-2025-T12-Q99').rating, 1800);
+  const out = buildSearchSql(normalized, {databaseId: '00000000-0000-4000-8000-000000000000', ratings: {codex: {}, list}});
+  assert.equal(out.counts.facets, 2);
+});

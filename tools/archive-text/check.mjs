@@ -49,6 +49,27 @@ function katexErrors(math) {
   catch (e) { return e.message.replace(/\s+/g, ' ').slice(0, 160); }
 }
 
+/** The problem list's rating areas and scale (tools/problemset/ratings.json, tools/problem-bank/bank-rating-scale.py). */
+export const RATING_FIELDS = ['mechanics', 'em', 'thermal', 'optics', 'waves', 'modern', 'astro'];
+function checkRating(r, at, E) {
+  if (!r || typeof r !== 'object') return E(`${at}: {rating, field, tags, why} is required (the problem list's 800-3500 scale)`);
+  if (!Number.isInteger(r.rating) || r.rating < 800 || r.rating > 3500 || r.rating % 10) E(`${at}: rating must be a multiple of 10 in 800..3500`);
+  if (!RATING_FIELDS.includes(r.field)) E(`${at}: field must be one of ${RATING_FIELDS.join(', ')}`);
+  if (!Array.isArray(r.tags) || !r.tags.length || r.tags.length > 3 || !r.tags.every(t => typeof t === 'string' && t.trim() && t === t.toLowerCase())) E(`${at}: tags must be 1-3 lower-case topic words`);
+  if (typeof r.why !== 'string' || r.why.trim().length < 10) E(`${at}: why (one sentence on what makes it easy or hard) is required`);
+}
+/** An answer from an official key: {kind: "choice", accepted: [[labels]]}, {kind: "numeric", accepted: [{value} | {min, max}]}, {kind: "dropped"}. */
+function checkAnswer(a, labels, at, E) {
+  if (!a || typeof a !== 'object') return E(`${at}: must be an object`);
+  if (a.kind === 'choice') {
+    if (!Array.isArray(a.accepted) || !a.accepted.length || !a.accepted.every(x => Array.isArray(x) && x.length && x.every(l => typeof l === 'string'))) E(`${at}: choice answers list the accepted label sets`);
+    else if (labels.length) for (const l of a.accepted.flat()) if (!labels.includes(l)) E(`${at}: ${l} is not a choice label`);
+    if (!labels.length) E(`${at}: a choice answer needs the problem's choices`);
+  } else if (a.kind === 'numeric') {
+    if (!Array.isArray(a.accepted) || !a.accepted.length || !a.accepted.every(x => Number.isFinite(x?.value) || (Number.isFinite(x?.min) && Number.isFinite(x?.max) && x.min <= x.max))) E(`${at}: numeric answers list {value} or {min, max}`);
+  } else if (a.kind !== 'dropped') E(`${at}: kind must be choice, numeric or dropped`);
+}
+
 function checkBox(at, x, pages, errors) {
   if (!Number.isInteger(x?.page) || x.page < 1 || (pages && x.page > pages)) errors.push(`${at}: page ${x?.page} outside 1..${pages}`);
   const b = x?.bbox;
@@ -119,15 +140,29 @@ export function checkRecord(rec, want, {root = HERE, katexCheck = true} = {}) {
     if (p.title != null && (typeof p.title !== 'object' || !Object.keys(p.title).every(l => langs.includes(l)))) E(`${pat}: title must be {lang: text} in the record's languages`);
     if (p.title && need.some(l => !p.title[l])) E(`${pat}: title needs ${need.join(', ')}`);
     if (!Array.isArray(p.spans) || !p.spans.length) E(`${pat}: spans (pages and boxes of the statement) are required`);
-    else p.spans.forEach((s, i) => checkBox(`${pat} spans[${i}]`, s, rec.pages, errors));
+    else {
+      p.spans.forEach((s, i) => checkBox(`${pat} spans[${i}]`, s, rec.pages, errors));
+      const sec = want?.section_pages;
+      if (sec) for (const s of p.spans) if (s.page < sec[0] || s.page > sec[1]) E(`${pat}: span page ${s.page} is outside the ${want.section} section (pages ${sec.join('-')})`);
+    }
     const pfigs = Array.isArray(p.figures) ? p.figures : [];
     for (const id of pfigs) { if (!figs.has(id)) E(`${pat}: figure ${id} is not in figures`); used.add(id); }
     const blocks = Array.isArray(p.blocks) ? p.blocks : [];
     if (!blocks.length) E(`${pat}: blocks are required`);
+    // Choices (multiple-choice options, printed labels kept) are checked like blocks: every language, same math, same figures.
+    const choices = p.choices == null ? [] : Array.isArray(p.choices) ? p.choices : (E(`${pat}: choices must be a list`), []);
+    const labels = choices.map(c => c?.label);
+    for (const [ci, c] of choices.entries()) if (typeof c?.label !== 'string' || !/^[A-Za-z0-9]{1,4}$/.test(c.label) || labels.indexOf(c.label) !== ci) E(`${pat}: choice #${ci + 1} needs its printed label ("A", "1"), once`);
+    if (p.answer != null) checkAnswer(p.answer, labels, `${pat} answer`, E);
+    const key = want?.answers?.[p.n];
+    if (key && JSON.stringify(p.answer) !== JSON.stringify(key)) E(`${pat}: answer must be the official key's, as in the batch line (${JSON.stringify(key)})`);
+    if (want?.answers && !key && p.answer != null) E(`${pat}: the batch has no official answer for this question: leave answer out`);
+    if (want?.section) checkRating(p.rating, `${pat} rating`, E);
+    else if (p.rating != null) checkRating(p.rating, `${pat} rating`, E);
     let partPoints = 0, anyPartPoints = false;
-    for (const [bi, b] of blocks.entries()) {
-      const bat = `${pat} ` + (b?.label != null ? `sub-question ${b.label}` : `block #${bi + 1} (no label)`);
-      if (b.label != null && (typeof b.label !== 'string' || !b.label.trim() || b.label.length > 20)) E(`${bat}: label must be the printed sub-question label, or null`);
+    for (const [bi, b] of [...blocks, ...choices.map(c => ({...c, choice: true}))].entries()) {
+      const bat = `${pat} ` + (b.choice ? `choice (${b.label})` : b?.label != null ? `sub-question ${b.label}` : `block #${bi + 1} (no label)`);
+      if (!b.choice && b.label != null && (typeof b.label !== 'string' || !b.label.trim() || b.label.length > 20)) E(`${bat}: label must be the printed sub-question label, or null`);
       if (b.points != null) { if (typeof b.points !== 'number' || b.points < 0) E(`${bat}: points must be a number`); else { partPoints += b.points; anyPartPoints = true; } }
       const text = b?.text;
       if (!text || typeof text !== 'object') { E(`${bat}: text {lang: …} missing`); continue; }
@@ -156,6 +191,7 @@ export function checkRecord(rec, want, {root = HERE, katexCheck = true} = {}) {
     if (anyPartPoints && typeof p.points === 'number' && Math.abs(partPoints - p.points) > 1e-6) W(`${pat}: sub-question points add up to ${partPoints}, problem points ${p.points}`);
   }
   for (const id of figs.keys()) if (!used.has(id)) E(`figure ${id} is not used by any problem`);
+  if (want?.numbers && JSON.stringify(problems.map(p => p.n)) !== JSON.stringify(want.numbers)) E(`problem numbers ${problems.map(p => p.n).join(',')} differ from the paper's (${want.numbers.join(',')})`);
   if (problems.length && !mathCount) W('no $…$ math in the whole record: formulas should be LaTeX');
   return {errors, warnings, problems: problems.length, math: mathCount, figures: figs.size};
 }

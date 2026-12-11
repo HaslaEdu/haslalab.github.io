@@ -16,6 +16,7 @@ used as they are.
 | `relabel.py` | Replaces foreign-language words inside cropped figures (`relabel/<set>.json`: pixel boxes and text) and records the new hashes. A `{lang: text}` text draws `<fig>_<lang>.png` for every site language, recorded as `figures[].variants`; the practice page shows the reader's language, else English. Needs `apt-get install fonts-noto-cjk fonts-noto-core`. Run it again after any re-crop. |
 | `check.mjs --check` | Validates result files: problem count, required languages, identical math spans across languages, KaTeX, figure files and references, page boxes. |
 | `build-import.mjs` | Results → private import files (see below). Writes files only. |
+| `jee.py`, `jee-sources.json` | JEE Main and JEE Advanced: the official papers and answer keys (`inventory`: what exists and is reachable) and their physics-only batches `jee-NNN` (`batches`: one paper or shift a line, with the physics pages, the question numbers and the official answers read from the key). See PROMPT.md, "JEE papers". |
 | `results/<batch>.jsonl` | One record per archive problem (committed). |
 | `figures/<id>/*.png` | Cropped figures (committed, like the daily problems' figures). Source PDFs are never committed. |
 
@@ -38,6 +39,13 @@ tesseract-ocr-vie …`), Node 22. No model API: cleaning, LaTeX and translation 
   `context.points`, `context.archive_id`, transcription notes; `unresolved_source` for partial records.
 - **Versions**: one per language; the paper's language is `original`, the others `translation`; all `pending`. The
   text is the blocks in order, sub-questions as `**1a.** (2 points) …`, figure markers as `[Figure 1a]`.
+- **JEE** (batch lines with `section`): the source is the whole exam PDF (`whole`), titled `JEE Main 2025 Apr 2 · Shift 1
+  (Physics)`; `level` `high_school`; catalogue `round` = the shift or paper (`Apr 2 · Shift 1`, `Paper 1`),
+  `problem_code` `T12/26` (paper code / printed question number), `original_number` the printed number. A question's
+  printed choices follow its text (`(1) …`, `(A) …`) and `context.choices` lists their labels; the official key's answer
+  is `context.answer` (`{kind, accepted, key, source}`), never part of the text. Its rating is the problem list's row
+  `<paper id>-Q<n>` (`context.problem_list_id`), written by the transcriber (`rating` in the record,
+  `tools/problemset/text-ratings.mjs`).
 - **Assets**: each figure is a `figure` asset with key `figures/<sha256>.png` and its page box; `assets_complete`.
 - **Registry**: per figure a `bank_asset_display_policy` row (`inline`, or `blocked` when it shows an answer) and, for
   givens-only figures, a `bank_figure_variants` row pointing at `figures/<sha256>.png`, which
