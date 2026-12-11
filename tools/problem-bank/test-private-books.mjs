@@ -82,3 +82,24 @@ test('rating batches carry the locator the ledgers are keyed by', async t => {
   assert.equal(batch.name, 'russian-01');
   assert.deepEqual(batch.lines.map(l => l.locator), ['-/1', '-/1~2']);
 });
+
+test('the import workflow reads wrangler --json output even with a banner or warnings before it', async () => {
+  const {wranglerJson, wranglerRows, compareCounts} = await import('./private-books/verify-counts.mjs');
+  const rows = [{source_id: 'src_a', questions: 2, versions: 4, figures: 1, visibility: 'members'}];
+  const body = JSON.stringify([{results: rows, success: true, meta: {duration: 1}}], null, 2);
+  for (const noise of ['', ' ⛅️ wrangler 4.42.0\n───────────────────\n', '▲ [WARNING] Processing wrangler.toml configuration:\n\n    - "unsafe" fields are experimental\n\n',
+    '🌀 Executing on remote database haslalab-problem-bank (c2aacdf3):\n🌀 To execute on your local development database, remove the --remote flag.\n'])
+    assert.deepEqual(wranglerRows(noise + body + '\n'), rows, JSON.stringify(noise));
+  assert.throws(() => wranglerJson('🚣 Executed 1 queries in 0.2ms\n'), /no JSON/);
+  assert.throws(() => wranglerRows(JSON.stringify([{success: false, results: []}])), /failed query/);
+  assert.throws(() => wranglerRows('[warning] something [1]\n'), /no JSON/, 'a bracket inside a log line is not the result');
+
+  const summary = {expected: {src_a: {questions: 2, versions: 4, figures: 1, documents: 4, rated: 2}}};
+  const search = [{source_id: 'src_a', questions: 2, documents: 4, rated: 2, hidden: 1}];
+  assert.deepEqual(compareCounts(summary, rows, search), []);
+  assert.deepEqual(compareCounts(summary, rows, [{...search[0], hidden: 0}]), [{source_id: 'src_a', field: 'search.hidden', want: 1, got: 0}]);
+  assert.deepEqual(compareCounts(summary, [{...rows[0], visibility: null}], search), [{source_id: 'src_a', field: 'registry.visibility', want: 'members', got: null}]);
+  assert.deepEqual(compareCounts(summary, [], search), [{source_id: 'src_a', missing: 'registry'}]);
+  assert.deepEqual(compareCounts(summary, rows, [...search, {source_id: 'src_b'}]), [{source_id: 'src_b', unexpected: true}]);
+  assert.deepEqual(compareCounts({}, [], []), [{missing: 'summary.expected'}]);
+});

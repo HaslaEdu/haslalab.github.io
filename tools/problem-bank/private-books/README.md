@@ -51,6 +51,10 @@ checkout, the logs or an artifact.
    Then it compares per-source counts (questions, versions, figures, documents, rated facets, visibility) with the
    staged ones and fails on any difference. Every file is an upsert, so a re-run is harmless.
 
+To re-check an import without applying anything, run it with `verify_only` on (and `dry_run` either way). It runs only
+the read-only count check. The checks parse wrangler's `--json` output with `verify-counts.mjs`, which tolerates the
+banner and warnings wrangler can print before the JSON, and run their SELECTs through `--command`.
+
 The same steps run locally:
 `python3 -I fetch-intake.py --release SHA --out DIR`, then
 `node build-import.mjs --pack DIR/pack --sources DIR/SOURCES.json --media DIR/media --out OUT --release SHA`, then

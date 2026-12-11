@@ -8,7 +8,7 @@
 #   2. haslalab-problem-bank: one transaction per book (questions, versions, figures), routes, titles and figure policies
 #   3. haslalab-problem-bank-search: the search documents
 # and checks the counts per source against the staged ones. Every file is an upsert keyed by the books' own ids, so a
-# re-run is harmless. Uses CLOUDFLARE_D1_TOKEN when set (D1 Edit, R2 Read), else CLOUDFLARE_API_TOKEN; writes no secrets.
+# re-run is harmless. verify_only applies nothing and runs only the read-only count check. Uses CLOUDFLARE_D1_TOKEN when set (D1 Edit, R2 Read), else CLOUDFLARE_API_TOKEN; writes no secrets.
 name: Private books import
 
 on:
@@ -22,6 +22,10 @@ on:
         description: "Viewer release (manifest SHA-256) to import"
         type: string
         default: 4d85a1e9b57f7fb89f90e424812aca3267747e417c7744acf11e86f91654ce57
+      verify_only:
+        description: "Apply nothing; only check the counts per source already in D1 (read only)"
+        type: boolean
+        default: false
       confirm_questions:
         description: "For a real run: the question count the dry run printed"
         type: string
@@ -73,45 +77,42 @@ jobs:
         env:
           INPUT_RELEASE: ${{ inputs.release }}
       - name: Confirm the count
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
         run: |
           staged=$(jq .questions "$APPLY/summary.json")
           if [ "$staged" != "$CONFIRM" ]; then echo "confirm_questions ($CONFIRM) is not the staged count ($staged)"; exit 1; fi
         env:
           CONFIRM: ${{ inputs.confirm_questions }}
       - name: "1. Hide the sources, then catalogue and facets (haslalab-problem-bank-search)"
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
         run: |
           for f in "$APPLY"/1-search/*.sql; do echo "== $(basename "$f")"
             npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --yes --config problem-bank/wrangler.toml --file "$f" > /dev/null
           done
-          hidden=$(npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --json --config problem-bank/wrangler.toml \
-            --command "SELECT count(*) AS n FROM bank_source_visibility" | jq '.[0].results[0].n')
-          echo "members-only sources hidden: $hidden"
-          [ "$hidden" -ge "$(jq .sources "$APPLY/summary.json")" ] || { echo "visibility rows missing; stopping before any question is loaded"; exit 1; }
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --json --config problem-bank/wrangler.toml \
+            --command "SELECT count(*) AS n FROM bank_source_visibility" > "$RUNNER_TEMP/hidden.json" 2> "$RUNNER_TEMP/hidden.err"
+          node tools/problem-bank/private-books/verify-counts.mjs hidden "$RUNNER_TEMP/hidden.json" "$(jq .sources "$APPLY/summary.json")" \
+            || { cat "$RUNNER_TEMP/hidden.err"; echo "stopping before any question is loaded"; exit 1; }
       - name: "2. Questions, routes, titles and figure policies (haslalab-problem-bank)"
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
         run: |
           for f in "$APPLY"/2-registry/*.sql; do echo "== $(basename "$f")"
             for i in 1 2 3; do npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --yes --config problem-bank/wrangler.toml --file "$f" > /dev/null && break
               [ $i -eq 3 ] && exit 1; echo "retry $i"; sleep 10; done
           done
       - name: "3. Search documents (haslalab-problem-bank-search)"
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
         run: |
           for f in "$APPLY"/3-search/*.sql; do echo "== $(basename "$f")"
             for i in 1 2 3; do npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --yes --config problem-bank/wrangler.toml --file "$f" > /dev/null && break
               [ $i -eq 3 ] && exit 1; echo "retry $i"; sleep 10; done
           done
       - name: Check the counts per source
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run || inputs.verify_only }}
+        # SELECTs go through --command: a remote --file runs as an import, which prints progress and returns no rows
         run: |
-          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --json --config problem-bank/wrangler.toml --file "$APPLY/verify/registry.sql" > "$RUNNER_TEMP/registry.json"
-          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --json --config problem-bank/wrangler.toml --file "$APPLY/verify/search.sql" > "$RUNNER_TEMP/search.json"
-          jq -n --slurpfile s "$APPLY/summary.json" --slurpfile r "$RUNNER_TEMP/registry.json" --slurpfile d "$RUNNER_TEMP/search.json" '
-            ($s[0].expected) as $e
-            | [ ($r[0][0].results[] | . as $x | {source_id, ok: ($x.questions == $e[$x.source_id].questions and $x.versions == $e[$x.source_id].versions
-                  and $x.figures == $e[$x.source_id].figures and $x.visibility == "members")}),
-                ($d[0][0].results[] | . as $x | {source_id, ok: ($x.questions == $e[$x.source_id].questions and $x.documents == $e[$x.source_id].documents
-                  and $x.rated == $e[$x.source_id].rated and $x.hidden == 1)}) ]
-            | (if (length == 2 * ($e | length)) and all(.ok) then "all sources match" else error("count mismatch: \(map(select(.ok | not)))") end)'
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --json --config problem-bank/wrangler.toml \
+            --command "$(cat "$APPLY/verify/registry.sql")" > "$RUNNER_TEMP/registry.json" 2> "$RUNNER_TEMP/registry.err" || { cat "$RUNNER_TEMP/registry.err"; exit 1; }
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --json --config problem-bank/wrangler.toml \
+            --command "$(cat "$APPLY/verify/search.sql")" > "$RUNNER_TEMP/search.json" 2> "$RUNNER_TEMP/search.err" || { cat "$RUNNER_TEMP/search.err"; exit 1; }
+          node tools/problem-bank/private-books/verify-counts.mjs counts "$APPLY/summary.json" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/search.json"

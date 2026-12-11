@@ -33,4 +33,7 @@ test('the import workflow hides the sources before loading anything and takes in
   assert.match(y, /default: true/, 'dry run by default');
   for (const line of y.split('\n').filter(l => /\$\{\{\s*inputs\./.test(l))) assert.match(line, /^\s+(?:[A-Z_]+:|if:)/, 'inputs reach scripts through env only: ' + line.trim());
   assert.doesNotMatch(y, /upload-artifact|cache@/, 'no book text leaves the runner');
+  for (const line of y.split('\n').filter(l => /verify\/(?:registry|search)\.sql/.test(l))) assert.doesNotMatch(line, /--file/, 'verify SELECTs run through --command: ' + line.trim());
+  for (const step of y.split('      - name: ').filter(b => /d1 execute[^\n]*--file/.test(b))) assert.match(step, /if: \$\{\{ !inputs\.dry_run && !inputs\.verify_only \}\}/, 'every write is skipped in a dry run and in verify_only: ' + step.split('\n')[0]);
+  assert.match(y, /verify-counts\.mjs hidden/);assert.match(y, /verify-counts\.mjs counts/);
 });
