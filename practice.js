@@ -625,7 +625,9 @@
     $('note').textContent=tr(state.mode==='bank'?'noteBank':state.mode==='contest'?'noteContest':state.mode==='exam'?'noteUnits':state.mode==='custom'||state.mode==='review'?'noteCustom':'noteTracks');
   }
   /* bank text: paragraphs with $…$ and $$…$$ left to KaTeX auto-render */
-  function textHtml(t){return esc(t||'').split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');}
+  /* an answer blank (\_\_\_\_ or ____ in a transcription) is drawn as a line to write on, in text and in formulas */
+  const blanks=h=>h.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/).map((x,i)=>i%2?x.replace(/(?:\\_){2,}/g,'\\underline{\\hspace{2.5em}}'):x.replace(/(?:\\_){2,}|_{3,}/g,'<span class="blank" role="img" aria-label="___"></span>')).join('');
+  function textHtml(t){return blanks(esc(t||'')).split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');}
   function typeset(el){try{window.renderMathInElement?.(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}}
   function pickVersion(item){
     const vs=item.versions||[],ko=vs.find(v=>v.language==='ko'),orig=vs.find(v=>v.role==='original')||vs[0];
