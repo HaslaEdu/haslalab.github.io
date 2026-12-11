@@ -12,6 +12,11 @@
 (function(){
   var m = /^\/pdf\/([A-Za-z]+_[A-Za-z0-9._-]+\.pdf)$/.exec(location.pathname);
   if (m) location.replace("https://haslalab-pdf.haslalab.workers.dev/pdf/" + m[1]);
+  /* A year whose experiments share one simulator (IPhO 2021, 2020, 2014, 2010 …) has sim/<contest><year>_web.html
+     and no sim/<contest><year>_E1_web.html.  A link that names the experiment (sim/ipho2021_E1_web.html) goes to the
+     shared simulator, with its query kept.  The shared page never matches this rule, so a missing one is a plain 404. */
+  var s = /^\/sim\/([a-z]+\d{4})_E\d+_web\.html$/.exec(location.pathname);
+  if (s) location.replace("/sim/" + s[1] + "_web.html" + location.search + location.hash);
 })();
 </script>
 <style>
