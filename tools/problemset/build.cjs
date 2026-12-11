@@ -14,12 +14,21 @@ global.window={};
 for(const f of fs.readdirSync(path.join(ROOT,'catalogue')))if(f.startsWith('theory-'))eval(fs.readFileSync(path.join(ROOT,'catalogue',f),'utf8'));
 const ratings=JSON.parse(fs.readFileSync(path.join(__dirname,'ratings.json'),'utf8')).items;
 const rows=[],links={};
+/* papers that hold the same questions as other papers of the year, listed once under those */
+const SAME_AS={'vpho-2026-T3':'vpho-2026-T1 and T2 (the official PDF with both days)'};
 /* where each problem's paper and solution are (practice/archive-links.json, for practice's problem list and the olympiad
    level of today's problems): the same rule as index.html's thyUrl, without its cache versions */
 const PDF_BASE='https://haslalab-pdf.haslalab.workers.dev/pdf/';
 const url=f=>{f=typeof f==='string'?f:f&&(f.en||Object.values(f)[0]);if(!f)return '';return /^https?:/.test(f)?f:/^pdfx\//.test(f)?PDF_BASE+f.replace(/^pdfx\/(?:([a-z]+)\/)?/,(m,d)=>'l/'+(d?d+'/':'')):PDF_BASE+f;};
 const atPage=(link,page)=>link&&page?`${link.split('#')[0]}#page=${page}`:link;
-for(const p of list(window.THEORY)){
+const all=list(window.THEORY),split=new Set(all.filter(p=>p.parentId).map(p=>p.parentId)),ids=new Set(all.map(p=>p.id));
+for(const p of all){
+  /* a paper or problem split into its questions (list.cjs's children) is listed only as those questions, each with its
+     own rating; the whole-paper row would count the same problems twice under one rating */
+  if(split.has(p.id))continue;
+  /* a question the catalogue already lists as its own problem (PLANCKS T-Q3 = T3, with its own translation) */
+  if(p.parentId&&ids.has(p.parentId+String(p.question.number)))continue;
+  if(SAME_AS[p.parentId||p.id])continue;
   const r=ratings[p.id];if(!r)continue;
   /* a problem the organisers struck from the contest (OPhO's "(removed from the test)") is not rated or listed */
   if(/removed from the (?:test|contest|exam)/i.test(p.title||'')||(r.tags||[]).includes('removed'))continue;
