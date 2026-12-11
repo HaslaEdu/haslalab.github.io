@@ -492,6 +492,9 @@ button.big:active,button.big2:active,.wchip:active{transform:scale(.96)}
 .lshead h2{margin:0 0 4px;font-size:1.15rem}.lsareas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .lsareas button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:inherit}
 .lsareas button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lskeep{margin:10px 0 0;font-size:13px}.lskeep summary{cursor:pointer;font-weight:600}.lskeep p{margin:6px 0}
+.lskeepbtns{display:flex;flex-wrap:wrap;gap:6px}.lskeepbtns button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:inherit}
+.lskeepbtns button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
 .lstools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.lstools select{padding:5px 8px;border-radius:8px}.lshide{font-size:13px;display:flex;gap:4px;align-items:center}
 /* tier colours (own badges; the hues follow the usual bronze … ruby ladder) */
 .t-b{--tc:#ad5600}.t-s{--tc:#4f6e8c}.t-g{--tc:#d98e00}.t-p{--tc:#1fb98a}.t-d{--tc:#00a2e2}.t-r{--tc:#e6005a}

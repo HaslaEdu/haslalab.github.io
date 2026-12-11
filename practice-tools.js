@@ -40,7 +40,20 @@
      olympiad items. A Korean exam item keeps its own time when it has one. ── */
   /* seconds by step; a choice question takes three quarters of that (a short one-step problem is a minute or so) */
   const PACE=[0,45,60,60,75,90,120,150,180,240,300];
-  const paceFor=item=>{if(num(item?.sec)&&item.sec>0)return item.sec;const s=Math.max(1,Math.min(10,Math.round(Number(item?.s)||3)));
+  /* the long theory papers (one problem is an hour of a five-hour paper): a whole problem gets an hour, give or take a
+     quarter by its rating; their past papers can also be kept back for a mock exam (KEEP_CONTESTS) */
+  const LONG_CONTESTS=['ipho','apho','izho','gpho','ispho'],HARD_CONTESTS=['eupho','physcup'],KEEP_CONTESTS=LONG_CONTESTS;
+  const longWhole=item=>item?.kind==='paper'&&LONG_CONTESTS.includes(item.c)&&/^T\d+$/i.test(String(item.code||''));
+  /* minutes by rating, between these points: a quick school item two minutes, an EuPhO or Physics Cup problem most of an hour */
+  const PACE_R=[[0,1.5],[800,2],[1200,4],[1600,8],[2000,15],[2400,30],[2800,45],[3200,60]];
+  const paceByRating=r=>{r=Math.max(0,Number(r)||0);let k=1;while(k<PACE_R.length-1&&r>PACE_R[k][0])k++;const [r0,m0]=PACE_R[k-1],[r1,m1]=PACE_R[k];
+    const m=r>=r1?m1:m0+(m1-m0)*(r-r0)/(r1-r0);return Math.round(m*60/30)*30;};
+  const paceFor=item=>{if(num(item?.sec)&&item.sec>0)return item.sec;
+    if(longWhole(item)){const r=Number(item.r)||2300;return Math.round(Math.max(45,Math.min(75,60+(r-2300)/20)))*60;}
+    /* short but hard (EuPhO, Physics Cup): half as long again, never under 45 minutes */
+    if(item?.kind==='paper'&&HARD_CONTESTS.includes(item.c)&&/^T\d+$/i.test(String(item.code||'')))return Math.max(45*60,Math.round(paceByRating(item.r||2400)*1.5/60)*60);
+    if((item?.kind==='paper'||item?.kind==='bank')&&Number.isFinite(Number(item.r))&&Number(item.r)>0)return paceByRating(item.r);
+    const s=Math.max(1,Math.min(10,Math.round(Number(item?.s)||3)));
     const mc=item?.type==='mc'||Array.isArray(item?.ch)&&item.ch.length>1;return mc?Math.max(45,Math.round(PACE[s]*0.75/15)*15):PACE[s];};
   const clock=sec=>{sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');};
 
@@ -763,5 +776,5 @@
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
-    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
+    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,paceByRating,longWhole,LONG_CONTESTS,KEEP_CONTESTS,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
 });
