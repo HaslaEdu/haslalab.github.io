@@ -893,3 +893,34 @@ test('traveling waves accept a custom profile and keep the built-in sine default
   assert.equal(invalid.ok, false);
   assert.equal(invalid.errors[0].code, 'bad_expr');
 });
+
+/* an angle mark that follows what it measures: the simple pendulum's θ between the downward vertical and the string,
+   the projectile's θ between the horizontal and v₀ at the launch point, the vectors' angles from the horizontal */
+test('angle marks follow the string, the launch velocity and the vectors, when values change and on every frame of a run',async()=>{
+  const {S,P,R}=await load();
+  const arcOf=(sc,poses)=>{const svg=R.renderSVG(sc,{width:600,view:sc.view,...(poses?{poses}:{})});return svg;};
+  const pend=S.validateScene(S.template('pendulum')).scene,th=pend.objects.find(o=>o.id==='th'),pv=pend.objects.find(o=>o.id==='pv');
+  assert.equal(th.follow,'s1');
+  const g0=S.arcGeom(pend,th);near(g0.to-g0.from,25,1e-3,'template angle');assert.equal(g0.from,-90);assert.equal(g0.x,pv.x);assert.equal(g0.y,pv.y);
+  /* the bob moved to the other side at 40°: the mark spans from the string to the vertical, not the long way round */
+  const b1=pend.objects.find(o=>o.id==='b1'),L=Math.hypot(b1.x-pv.x,b1.y-pv.y),a=40*Math.PI/180;
+  b1.x=pv.x-L*Math.sin(a);b1.y=pv.y-L*Math.cos(a);
+  const g1=S.arcGeom(pend,th);near(g1.from,-130,1e-9,'from');near(g1.to,-90,1e-9,'to');
+  /* during a run the poses decide, and the drawn arc and its θ label move with them */
+  const sim=P.buildSim(pend),frames=[];
+  for(const t of [0,0.3,0.6]){sim.advanceTo(t);const poses=sim.poses(),p=poses.get('b1'),g=S.arcGeom(pend,th,poses);
+    const want=Math.atan2(Math.abs(p.x-pv.x),pv.y-p.y)*180/Math.PI;near(g.to-g.from,want,1e-6,'angle at t='+t);
+    frames.push(arcOf(sim.applyTo(pend),poses));}
+  assert.equal(new Set(frames).size,3,'the drawing changes from frame to frame');
+  /* the label sits on the bisector of the marked angle, between the vertical and the string */
+  const mid=(g1.from+g1.to)/2;assert.ok(mid<-90&&mid>-130);
+  /* the projectile: the angle of v₀ from the horizontal, kept at the launch point while the ball flies */
+  const proj=S.validateScene(S.template('projectile')).scene,pa=proj.objects.find(o=>o.id==='th'),ball=proj.objects.find(o=>o.id==='b1');
+  ball.vx=5;ball.vy=8.66;const gp=S.arcGeom(proj,pa);near(gp.to,60,1e-3,'launch angle');assert.equal(gp.from,0);
+  const ps=P.buildSim(proj);ps.advanceTo(0.5);const fly=S.arcGeom(ps.applyTo(proj),pa,ps.poses());assert.equal(fly.x,pa.x);assert.equal(fly.y,pa.y);near(fly.to,60,1e-3,'launch angle in flight');
+  /* the vectors: α follows A */
+  const vs=S.validateScene(S.template('vectors')).scene,va=vs.objects.find(o=>o.id==='va');va.y2=2.2;
+  near(S.arcGeom(vs,vs.objects.find(o=>o.id==='th')).to,45,1e-6,'α follows A');
+  /* a mark that follows nothing keeps its own values */
+  const plain={...th,follow:''};assert.deepEqual(S.arcGeom(pend,plain),{x:th.x,y:th.y,from:th.from,to:th.to,followed:false});
+});

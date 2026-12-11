@@ -256,7 +256,11 @@ export const FIELDS = {
   /* general marks */
   label: {x: X, y: Y, text: txt('', 240), size: num(16, 8, 48), box: bool(false), rot: ROT, color: COLOR, ...TEXT_STYLE},
   dim: {x1: X, y1: Y, x2: X, y2: Y, offset: num(0.15, -10, 10), text: txt('', 40)},
-  arc: {x: X, y: Y, r: num(0.3, 0.02, 20), from: num(0, -360, 360), to: num(30, -360, 360), text: txt('', 24), arrow: bool(false), color: COLOR, pattern: pick('solid', PATTERNS)},
+  /* follow: the angle is measured, every time the figure is drawn (and on every frame of a run), from a string or rod
+     (from the downward vertical at its pivot to the string), a body (from the horizontal to its initial velocity, at its
+     start) or a vector or line (from the horizontal at its tail); x, y, from and to are then only kept as a fallback */
+  arc: {x: X, y: Y, r: num(0.3, 0.02, 20), from: num(0, -360, 360), to: num(30, -360, 360), text: txt('', 24), arrow: bool(false), color: COLOR, pattern: pick('solid', PATTERNS),
+    follow: ref(['string', 'rod', 'vector', 'line', ...BODY_TYPES])},
   axes: {x: X, y: Y, lx: num(1, 0, 100), ly: num(1, 0, 100), xlabel: txt('x', 12), ylabel: txt('y', 12)},
   line: {x1: X, y1: Y, x2: X, y2: Y, pattern: pick('dashed', PATTERNS), heads: pick('none', ['none', 'end', 'start', 'both', 'mid']), color: COLOR},
   vector: {...SEG, on: ref(BODY_TYPES), vectorFrame: pick('world', ['world', 'body']), label: L(), width: num(1.6, 0.3, 6), head: pick('auto', ['auto', 'filled', 'open', 'stealth', 'none'])},
@@ -772,6 +776,37 @@ export function bodyPose(scene, b, depth = 0) {
   }
   return {x: b.x, y: b.y, angle: b.type === 'block' ? (b.rot || 0) * Math.PI / 180 : 0};
 }
+/** an angle mark's centre and its start and end angles (degrees, anticlockwise from +x). With `follow` they come from
+ *  what it follows, at the poses given (a run's frame) or as drawn: a string or rod from the downward vertical at its
+ *  pivot to the string, a body from the horizontal to its initial velocity (at its start), a vector or line from the
+ *  horizontal at its tail. The mark spans the smaller angle between the two sides, so its label (on the bisector) sits between them. */
+export function arcGeom(scene, o, poses) {
+  const keep = {x: o.x, y: o.y, from: o.from, to: o.to, followed: false};
+  const t = o.follow && scene.objects.find(x => x.id === o.follow);
+  if (!t) return keep;
+  const deg = (dy, dx) => Math.atan2(dy, dx) * 180 / Math.PI;
+  const span = (c, ref, ang) => {
+    let d = ang - ref; while (d > 180) d -= 360; while (d <= -180) d += 360;
+    return d >= 0 ? {x: c.x, y: c.y, from: ref, to: ref + d, followed: true} : {x: c.x, y: c.y, from: ref + d, to: ref, followed: true};
+  };
+  if (t.type === 'string' || t.type === 'rod') {
+    const ends = [t.a, t.b].map(id => scene.objects.find(x => x.id === id));
+    const P = ends.find(e => e && !isBody(e)), b = ends.find(isBody);
+    if (!P || !b) return keep;
+    const p = poses?.get?.(b.id) || bodyPose(scene, b);
+    if (Math.hypot(p.x - P.x, p.y - P.y) < 1e-9) return keep;
+    return span(P, -90, deg(p.y - P.y, p.x - P.x));
+  }
+  if (isBody(t)) {
+    /* the launch angle stays where the body started: during a run (poses given) the scene has the body where it is
+       now, so the mark keeps its stored centre, which the editor sets to the body's start on every change */
+    if (!t.vx && !t.vy) return keep;
+    return span(poses ? keep : bodyPose(scene, t), t.vx < 0 ? 180 : 0, deg(t.vy, t.vx));
+  }
+  const [a, b] = t.type === 'vector' ? vectorPoints(scene, t, poses) : [{x: t.x1, y: t.y1}, {x: t.x2, y: t.y2}];
+  if (Math.hypot(b.x - a.x, b.y - a.y) < 1e-9) return keep;
+  return span(a, b.x < a.x ? 180 : 0, deg(b.y - a.y, b.x - a.x));
+}
 /* Attached vector endpoints are offsets from the body's centre, in world or body axes. */
 export function vectorTransform(scene, o, poses) {
   const body = o.on && scene.objects.find(x => x.id === o.on);
@@ -1013,12 +1048,12 @@ function mechTemplate(key, name) {
     {id: 'b1', type: 'ball', x: +(1.5 + L * Math.sin(a)).toFixed(4), y: +(2.4 - L * Math.cos(a)).toFixed(4), r: 0.08, mass: 0.5, label: 'm'},
     {id: 's1', type: 'string', a: 'pv', b: 'b1', label: 'L'},
     {id: 'ln', type: 'line', x1: 1.5, y1: 2.4, x2: 1.5, y2: 0.7, pattern: 'dashed'},
-    {id: 'th', type: 'arc', x: 1.5, y: 2.4, r: 0.35, from: -90, to: -65, text: '\\theta'}
+    {id: 'th', type: 'arc', x: 1.5, y: 2.4, r: 0.35, from: -90, to: -65, text: '\\theta', follow: 's1'}
   ], {x: 0.6, y: 0.55, w: 1.8, h: 2.05}); }
   if (key === 'projectile') { const v = 10, a = rad(45); return T(name, [
     {id: 'gnd', type: 'floor', x: -0.2, y: 0, w: 11.6},
     {id: 'b1', type: 'ball', x: 0.3, y: 0.1, r: 0.1, mass: 0.2, vx: +(v * Math.cos(a)).toFixed(4), vy: +(v * Math.sin(a)).toFixed(4), showV: true, vLabel: 'v_0', trail: true},
-    {id: 'th', type: 'arc', x: 0.3, y: 0.1, r: 0.55, from: 0, to: 45, text: '\\theta'},
+    {id: 'th', type: 'arc', x: 0.3, y: 0.1, r: 0.55, from: 0, to: 45, text: '\\theta', follow: 'b1'},
     {id: 'ax', type: 'axes', x: 0.3, y: 0.1, lx: 10.8, ly: 3.2, xlabel: 'x', ylabel: 'y'}
   ], {x: -0.5, y: -0.6, w: 12, h: 4.2}); }
   /* a conical pendulum: the string's conical mode draws the orbit as an ellipse in an oblique view, the vertical axis,
@@ -1166,8 +1201,8 @@ const NEW_TEMPLATES = {
     {id: 'vb', type: 'vector', x1: 2.2, y1: 0.6, x2: 3, y2: 2.1, label: '\\vec{B}'},
     {id: 'vs', type: 'vector', x1: 0, y1: 0, x2: 3, y2: 2.1, width: 2.2, label: '\\vec{A}+\\vec{B}'},
     {id: 'gl', type: 'line', x1: 0, y1: 0, x2: 3.2, y2: 0, pattern: 'dotted'},
-    {id: 'th', type: 'arc', x: 0, y: 0, r: 0.6, from: 0, to: 15.3, text: '\\alpha'},
-    {id: 'ph', type: 'arc', x: 0, y: 0, r: 0.95, from: 0, to: 35, text: '\\phi', arrow: true}]],
+    {id: 'th', type: 'arc', x: 0, y: 0, r: 0.6, from: 0, to: 15.3, text: '\\alpha', follow: 'va'},
+    {id: 'ph', type: 'arc', x: 0, y: 0, r: 0.95, from: 0, to: 35, text: '\\phi', arrow: true, follow: 'vs'}]],
   annotated: ['general', '영역 · 점 · 치수 표시', 'Regions, points and dimensions', 0.1, {x: -0.4, y: -0.6, w: 4.6, h: 3}, [
     {id: 'rg', type: 'region', x: 0.2, y: 0.2, w: 2.2, h: 1.6, shape: 'ellipse', fill: 'gray', label: 'V'},
     {id: 'rh', type: 'region', x: 2.8, y: 0.3, w: 1, h: 1.4, shape: 'rect', fill: 'hatch', pattern: 'solid', label: ''},

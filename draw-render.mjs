@@ -13,9 +13,9 @@
    vector notation (an arrow over the letter, or bold). The presets follow the conventions of university problem
    sets, olympiad papers and JEE papers as drawn from general knowledge of how such figures look; nothing is traced
    or copied from them. */
-import {isBody, isRound, bodyPose, vectorPoints, surfaceFrame, inclineCorners, attachPoint, anchorPoint, stringPath, vec, objectExtent, compileExpr, boundExpr, bezierPoints, rotCentre, INERTIA, GEO_TYPES, computeGeometry, geoExtent, geoLinePoint, polyArea, CONE_TILT, curveVar, isPhysShape, nnLayers, nnWeights} from './draw-scene.mjs?v=6fd828e25ba4';
+import {isBody, isRound, bodyPose, arcGeom, vectorPoints, surfaceFrame, inclineCorners, attachPoint, anchorPoint, stringPath, vec, objectExtent, compileExpr, boundExpr, bezierPoints, rotCentre, INERTIA, GEO_TYPES, computeGeometry, geoExtent, geoLinePoint, polyArea, CONE_TILT, curveVar, isPhysShape, nnLayers, nnWeights} from './draw-scene.mjs?v=c3e4c57056ac';
 import {funcFeatures, derivative, integrate, jointEnds, fieldLines, equipotentials, chargePath, circuitNodes, splitWires, elementPath, processPoints, gasCycle, traceRay, principalRays, opticImage, prismCorners,
-  slitIntensity, slitRange, fringeSpacing, wellModel, qpotModel, levelModel, clockTicks, lorentzGamma, bridgeJockey, motionalEMF} from './draw-physics.mjs?v=b7e62851099c';
+  slitIntensity, slitRange, fringeSpacing, wellModel, qpotModel, levelModel, clockTicks, lorentzGamma, bridgeJockey, motionalEMF} from './draw-physics.mjs?v=8bf00baa3b47';
 /* the types drawn turned by a transform about their centre (a block and a plank turn their own corners) */
 const ROT_WRAP = new Set(['transformer', 'solenoid', 'magnet', 'cylinder', 'lens', 'mirror', 'screen', 'eye', 'source', 'label', 'region', 'rect', 'ellipse']);
 /* the drawing tools' stroke colours (draw-scene.mjs COLORS) and the light tints their fill 'tint' uses */
@@ -1470,10 +1470,14 @@ export function renderSVG(scene, opts = {}) {
         s += hit(`M${f(a2.x)},${f(a2.y)}L${f(b2.x)},${f(b2.y)}`);
       }
     } else if (T === 'arc') {
-      const c = screen(o), r = o.r * S, t0 = o.from * Math.PI / 180, t1 = o.to * Math.PI / 180;
+      /* an angle mark that follows a string, a body's velocity or a vector is measured afresh on every draw and frame */
+      const ag = arcGeom(scene, o, opts.poses), c = screen(ag), r = o.r * S, t0 = ag.from * Math.PI / 180, t1 = ag.to * Math.PI / 180;
       const p0 = {x: c.x + r * Math.cos(t0), y: c.y - r * Math.sin(t0)}, p1 = {x: c.x + r * Math.cos(t1), y: c.y - r * Math.sin(t1)};
       let sw = t1 - t0; while (sw < 0) sw += 2 * Math.PI; while (sw >= 2 * Math.PI) sw -= 2 * Math.PI;
-      const mid = (t0 + sw / 2), tm = {x: c.x + (r + 13) * Math.cos(mid), y: c.y - (r + 13) * Math.sin(mid)};
+      /* the label on the bisector, beyond the arc; for a narrow angle a little further out, where the two sides are far
+         enough apart for it (at most 40 px further) */
+      const mid = (t0 + sw / 2), rl = Math.min(r + 40, Math.max(r + 13, 11 / Math.max(Math.sin(Math.min(sw / 2, Math.PI / 2)), 1e-3)));
+      const tm = {x: c.x + rl * Math.cos(mid), y: c.y - rl * Math.sin(mid)};
       const d = `M${f(p0.x)},${f(p0.y)}A${f(r)},${f(r)} 0 ${sw > Math.PI ? 1 : 0} 0 ${f(p1.x)},${f(p1.y)}`;
       const ac = COLOR_HEX[o.color] || ink;
       s = `<path d="${d}" fill="none" stroke="${ac}" stroke-width="${f(hair * 1.2 * (o.text ? 1 : 1.25))}"${dash(o.pattern)}/>${o.arrow ? head(p1, -Math.sin(t1), -Math.cos(t1), {len: HL * 0.8, color: ac})[0] : ''}${o.text ? lbl(o.text, tm.x, tm.y, 15) : ''}${hit(d)}`;
@@ -1610,7 +1614,7 @@ export function renderSVG(scene, opts = {}) {
       if (polyBox && b) out.push(hd('ps', {x: X(b.x + b.w) + 5, y: Y(b.y) + 5}, ' data-scale="1"'));
       if (o.type === 'bezier') for (const k of [1, 2]) { const a = screen({x: o['x' + k], y: o['y' + k]}), c = screen({x: o['cx' + k], y: o['cy' + k]}); out.push(`<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(c.x)}" y2="${f(c.y)}" stroke="#3b6fd8" stroke-width="1" stroke-dasharray="3 2" pointer-events="none"/>` + hd('c' + k, c, ' data-ctrl="1"')); }
       if (['rect', 'ellipse', 'region', 'qpot', 'graph', 'panel'].includes(o.type) && !o.rot) out.push(hd('wh', screen({x: o.x + o.w, y: o.y + o.h})));
-      if (o.type === 'arc') { const t = o.to * Math.PI / 180; out.push(hd('r', screen({x: o.x + o.r * Math.cos(t), y: o.y + o.r * Math.sin(t)}))); }
+      if (o.type === 'arc') { const ag = arcGeom(scene, o, opts.poses), t = ag.to * Math.PI / 180; out.push(hd('r', screen({x: ag.x + o.r * Math.cos(t), y: ag.y + o.r * Math.sin(t)}))); }
       /* the turning handle above a turnable object */
       if ((('rot' in o && !(isBody(o) && o.on)) || polyBox) && b) { const cx = X(b.x + b.w / 2), top = Y(b.y + b.h) - 5; out.push(`<line x1="${f(cx)}" y1="${f(top)}" x2="${f(cx)}" y2="${f(top - 22)}" stroke="#3b6fd8" stroke-width="1.2" pointer-events="none"/><circle data-rot="1" cx="${f(cx)}" cy="${f(top - 26)}" r="7" fill="#fff" stroke="#3b6fd8" stroke-width="1.6" class="handle rot"/><path d="M${f(cx - 3.5)},${f(top - 28)}a3.6,3.6 0 1 1 1,3" fill="none" stroke="#3b6fd8" stroke-width="1.1" pointer-events="none"/>`); }
     }
@@ -1954,6 +1958,7 @@ export function objectBox(scene, o, poses, opts2 = {}) {
   switch (o.type) {
     case 'string': case 'rod': case 'spring': { const A = byId.get(o.a), B = byId.get(o.b); if (!A || !B) return null; const pa = isBody(A) ? (poses?.get?.(A.id) || bodyPose(scene, A)) : A, pb = isBody(B) ? (poses?.get?.(B.id) || bodyPose(scene, B)) : B; return box([pa, pb, ...((o.over || []).map(id => byId.get(id)).filter(Boolean))]); }
     case 'vector': return box(vectorPoints(scene, o, poses));
+    case 'arc': { const g = arcGeom(scene, o, poses); return {x: g.x - o.r, y: g.y - o.r, w: 2 * o.r, h: 2 * o.r}; }
     case 'force': { const b = byId.get(o.on); if (!b) return null; const p = poses?.get?.(b.id) || bodyPose(scene, b), th = o.angle * Math.PI / 180; return box([p, {x: p.x + Math.cos(th) * o.len, y: p.y + Math.sin(th) * o.len}]); }
     case 'curve': case 'cycle': { const g = byId.get(o.graph); return g ? objectExtent(g) : null; }
     case 'worldline': { const g = byId.get(o.diagram); return g ? objectExtent(g) : null; }

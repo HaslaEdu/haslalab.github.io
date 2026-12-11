@@ -5,11 +5,11 @@
    localStorage 'hlTeachPaper'; the figure is an SVG data URL with its scene), into the member's storage
    (/api/workshop/storage) or into this browser. "Start from a photo" sends one photo to /api/workshop/scene-from-image
    (community/src/workshop-scene.js) and opens what comes back for checking. */
-import {geoIntersect, validateScene, defaults, template, TEMPLATE_KEYS, TEMPLATE_NAMES, TEMPLATE_DOMAIN, FIELDS, DOMAINS, STYLE_KEYS, isBody, isRound, bodyPose, vectorPoints, vectorTransform, surfaceFrame, sceneBounds, vec, blankScene, MAX_OBJECTS, createHistory, rotCentre, ROTATABLE, COLORS, FILLS, parseParams, paramsText, simplifyPath,
-  GEO_TYPES, PHYS_SHAPES, PHYS_FIELDS, computeGeometry, isPhysShape, sceneSig, docFor, docEdited, docSaved, docState, keepDraft, dropDraft, freeSpot, nextForce, TEXT_FONTS, SURFACE_TYPES} from './draw-scene.mjs?v=6fd828e25ba4';
-import {buildSim, solveCircuit, computedInfo, splitWires} from './draw-physics.mjs?v=b7e62851099c';
-import {createInkController, toSceneObjects, candidatesFromScene, rasteriseStrokes, mathRequestBody, MATH_PATH, createPointerArbiter, catmullRom, smoothFreehand, polyToStroke} from './draw-ink.mjs?v=558db03b0e70';
-import {renderSVG, texSVG, PLACEHOLDER, POLY_HANDLES, STYLES, STYLE_TABLE, objectBox, printScale, COLOR_HEX, labelScaleFor, labelStyle, FONT_FAMILY} from './draw-render.mjs?v=ba9359899d73';
+import {geoIntersect, arcGeom, validateScene, defaults, template, TEMPLATE_KEYS, TEMPLATE_NAMES, TEMPLATE_DOMAIN, FIELDS, DOMAINS, STYLE_KEYS, isBody, isRound, bodyPose, vectorPoints, vectorTransform, surfaceFrame, sceneBounds, vec, blankScene, MAX_OBJECTS, createHistory, rotCentre, ROTATABLE, COLORS, FILLS, parseParams, paramsText, simplifyPath,
+  GEO_TYPES, PHYS_SHAPES, PHYS_FIELDS, computeGeometry, isPhysShape, sceneSig, docFor, docEdited, docSaved, docState, keepDraft, dropDraft, freeSpot, nextForce, TEXT_FONTS, SURFACE_TYPES} from './draw-scene.mjs?v=c3e4c57056ac';
+import {buildSim, solveCircuit, computedInfo, splitWires} from './draw-physics.mjs?v=8bf00baa3b47';
+import {createInkController, toSceneObjects, candidatesFromScene, rasteriseStrokes, mathRequestBody, MATH_PATH, createPointerArbiter, catmullRom, smoothFreehand, polyToStroke} from './draw-ink.mjs?v=35bec9e1f8fc';
+import {renderSVG, texSVG, PLACEHOLDER, POLY_HANDLES, STYLES, STYLE_TABLE, objectBox, printScale, COLOR_HEX, labelScaleFor, labelStyle, FONT_FAMILY} from './draw-render.mjs?v=3125e1e054e4';
 
 const $ = id => document.getElementById(id), params = new URL(location.href).searchParams;
 const embedded = params.get('embed') === '1' && window.parent !== window;
@@ -29,7 +29,7 @@ const T = ko ? {
   scene: '그림', sceneTitle: '그림 이름', g: '중력 가속도 g (m/s²)', gridSize: '격자 간격 (m)', objects: '그림에 있는 것', noSel: '그림에서 물체를 누르면 값을 고칠 수 있습니다.',
   fields: {x: 'x (m)', y: 'y (m)', w: '너비 (m)', h: '높이 (m)', r: '반지름 (m)', mass: '질량 (kg)', label: '이름표', on: '놓인 면', at: '면 위 위치 (m)', vx: '처음 속도 vx (m/s)', vy: '처음 속도 vy (m/s)', showV: '속도 화살표', vLabel: '속도 이름표', trail: '지나간 길 표시',
     mu: '마찰 계수 μ', hatch: '빗금', side: '단단한 쪽', angle: '각도 (°)', length: '빗면 길이 (m)', flip: '왼쪽으로 오르게', angleLabel: '각 이름표', mount: '붙은 곳', a: '한쪽 끝', b: '다른 끝', over: '지나는 도르래', mode: '운동', k: '용수철 상수 k (N/m)', L0: '자연 길이 (m)', coils: '감은 수',
-    F: '힘의 크기 (N)', len: '화살표 길이 (m)', text: '글', size: '글자 크기', x1: 'x₁', y1: 'y₁', x2: 'x₂', y2: 'y₂', offset: '띄우기 (m)', from: '시작 각 (°)', to: '끝 각 (°)', lx: 'x축 길이', ly: 'y축 길이', xlabel: 'x축 이름', ylabel: 'y축 이름', dash: '점선'},
+    F: '힘의 크기 (N)', len: '화살표 길이 (m)', text: '글', size: '글자 크기', x1: 'x₁', y1: 'y₁', x2: 'x₂', y2: 'y₂', offset: '띄우기 (m)', from: '시작 각 (°)', to: '끝 각 (°)', follow: '따라 재는 것 (줄·속도·벡터)', lx: 'x축 길이', ly: 'y축 길이', xlabel: 'x축 이름', ylabel: 'y축 이름', dash: '점선'},
   enums: {left: '왼쪽', right: '오른쪽', normal: '보통', conical: '원뿔 진자'}, none: '(없음)',
   texHint: 'm_1, v_0^2, \\theta, \\vec{F}, \\dot{x}, \\frac{a}{b}, \\hbar 처럼 TeX로 쓰거나 Ω 단추로 기호를 넣으세요. 아래 미리보기가 그림에 들어가는 모양입니다.',
   out: '내보내기', svg: 'SVG 내려받기', png: 'PNG 내려받기 (2배)',
@@ -55,7 +55,7 @@ const T = ko ? {
   scene: 'Figure', sceneTitle: 'Name', g: 'Gravity g (m/s²)', gridSize: 'Grid step (m)', objects: 'In the figure', noSel: 'Click an object in the figure to edit its values.',
   fields: {x: 'x (m)', y: 'y (m)', w: 'Width (m)', h: 'Height (m)', r: 'Radius (m)', mass: 'Mass (kg)', label: 'Label', on: 'Rests on', at: 'Position on it (m)', vx: 'Initial vx (m/s)', vy: 'Initial vy (m/s)', showV: 'Velocity arrow', vLabel: 'Velocity label', trail: 'Show its path',
     mu: 'Friction μ', hatch: 'Hatching', side: 'Solid side', angle: 'Angle (°)', length: 'Slope length (m)', flip: 'Rises to the left', angleLabel: 'Angle label', mount: 'Fixed to', a: 'One end', b: 'Other end', over: 'Over pulleys', mode: 'Motion', k: 'Spring constant k (N/m)', L0: 'Natural length (m)', coils: 'Coils',
-    F: 'Magnitude (N)', len: 'Arrow length (m)', text: 'Text', size: 'Size', x1: 'x₁', y1: 'y₁', x2: 'x₂', y2: 'y₂', offset: 'Offset (m)', from: 'From (°)', to: 'To (°)', lx: 'x-axis length', ly: 'y-axis length', xlabel: 'x label', ylabel: 'y label', dash: 'Dashed'},
+    F: 'Magnitude (N)', len: 'Arrow length (m)', text: 'Text', size: 'Size', x1: 'x₁', y1: 'y₁', x2: 'x₂', y2: 'y₂', offset: 'Offset (m)', from: 'From (°)', to: 'To (°)', follow: 'Measured from (string, velocity, vector)', lx: 'x-axis length', ly: 'y-axis length', xlabel: 'x label', ylabel: 'y label', dash: 'Dashed'},
   enums: {left: 'Left', right: 'Right', normal: 'Normal', conical: 'Conical pendulum'}, none: '(none)',
   texHint: 'Write TeX such as m_1, v_0^2, \\theta, \\vec{F}, \\dot{x}, \\frac{a}{b}, \\hbar, or insert symbols with the Ω button. The preview is how the figure will show it.',
   out: 'Export', svg: 'Download SVG', png: 'Download PNG (2×)',
@@ -516,9 +516,15 @@ function toggleSelection(id) {
 }
 /* every change goes through here: checked, its circuit's junctions made explicit, kept for undo (one step), saved in
    this browser; one more edit of the document */
+/* an angle mark that follows a string, a body's velocity or a vector keeps its stored centre and angles at what it
+   shows, so the panel reads the current angle and the mark stays put if what it follows is deleted */
+function syncArcs(scene) {
+  for (const o of scene.objects) if (o.type === 'arc' && o.follow) { const g = arcGeom(scene, o); if (g.followed) Object.assign(o, {x: r4(g.x), y: r4(g.y), from: r4(g.from), to: r4(g.to)}); }
+}
 function commit(next, {keepSel = false, before = null} = {}) {
   const r = validateScene(next);
   if (!r.ok) { flash(`<span class="bad">${esc(plainErrors(r.errors, next))}</span>`); return false; }
+  syncArcs(r.scene);
   const j = joinCircuit(r.scene);
   st.hist.record(before || JSON.stringify(st.scene));
   st.scene = j.scene; if (!keepSel) setSel(selIds(), st.sel);
@@ -827,6 +833,7 @@ function removeIds(scene, ids) {
       if (o.type === 'vector' && gone.has(o.on)) setVectorAttachment(st.scene, o, '', o.vectorFrame);
       if (isBody(o) && o.on && gone.has(o.on)) { const p = bodyPose({...scene, objects: [...scene.objects, ...st.scene.objects.filter(x => x.id === o.on)]}, o); o.on = ''; o.x = r4(p.x); o.y = r4(p.y); }
       if (o.type === 'pulley' && gone.has(o.mount)) o.mount = '';
+      if (o.type === 'arc' && gone.has(o.follow)) o.follow = '';
       if ((o.type === 'curve' || o.type === 'cycle') && gone.has(o.graph)) gone.add(o.id);
       if (o.type === 'worldline' && gone.has(o.diagram)) gone.add(o.id);
       if (o.type === 'joint' && (gone.has(o.a) || (o.b && gone.has(o.b)))) gone.add(o.id);
@@ -1650,7 +1657,7 @@ function dragTo(d, p, dx, dy) {
     if (h[0] === 'p' && o.type === 'poly') { const i = +h.slice(1), prev = o.pts[i - 1] || o.pts[i + 1], q = snapPt(p, {from: prev && {x: prev[0], y: prev[1]}, shift: !!d.shift && !!prev, exclude: o.id}); o.pts[i] = [q.x, q.y]; return; }
     if (h === 'c1' || h === 'c2') { const k = h[1], q = snapPt(p, {from: {x: o['x' + k], y: o['y' + k]}, shift: !!d.shift, exclude: o.id}); o['cx' + k] = q.x; o['cy' + k] = q.y; return; }
     if (h === 'wh') { const q = snapPt(p, {exclude: o.id}), m = Math.max(0.05, st.scene.grid * 0.5); o.w = r4(Math.max(m, q.x - o.x)); o.h = r4(Math.max(m, q.y - o.y)); if (d.shift && (o.type === 'rect' || o.type === 'ellipse')) o.w = o.h = Math.max(o.w, o.h); return; }
-    if (h === 'r') { const q = snapPt(p, {exclude: o.id}); o.r = r4(Math.max(0.02, Math.hypot(q.x - o.x, q.y - o.y))); o.to = deg(o, q); return; }
+    if (h === 'r') { const q = snapPt(p, {exclude: o.id}), ag = arcGeom(st.scene, o); o.r = r4(Math.max(0.02, Math.hypot(q.x - ag.x, q.y - ag.y))); if (!ag.followed) o.to = deg(o, q); return; }
     return;
   }
   /* a friction region slides along its surface */
