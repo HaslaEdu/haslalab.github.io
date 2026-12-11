@@ -21,6 +21,7 @@ CREATE TRIGGER IF NOT EXISTS bank_search_ad AFTER DELETE ON bank_search_document
 CREATE TRIGGER IF NOT EXISTS bank_search_au AFTER UPDATE ON bank_search_documents BEGIN
  INSERT INTO bank_search_fts(bank_search_fts,rowid,search_text) VALUES('delete',old.id,old.search_text);
  INSERT INTO bank_search_fts(rowid,search_text) VALUES(new.id,new.search_text); END;
+CREATE TABLE IF NOT EXISTS bank_source_visibility(source_id TEXT PRIMARY KEY,visibility TEXT NOT NULL CHECK(visibility IN ('members')),updated_at TEXT NOT NULL);
 ${BANK_FACETS_SCHEMA}
 ${BANK_CATALOGUE_SCHEMA}`;
 
@@ -31,6 +32,18 @@ const SUBJECTS = new Set(BANK_SUBJECTS);
 const DATABASES = {'haslalab-problem-bank':'BANK_REGISTRY','haslalab-problem-bank-02':'BANK2','haslalab-problem-bank-03':'BANK3'};
 const PRIVATE = {visibility:'public',publication_ready:false,independent_scientific_review:'pending'};
 const REQUEST_CACHE=Symbol('bankRequestCache');
+// Members-only sources (the private textbooks) carry visibility 'members' in their registry source_json, which is the
+// authority, and a row in the search database's bank_source_visibility, which lets SQL drop them before pagination.
+// Only a request the Worker marks as coming from a verified member (problem-bank/private-textbooks.mjs) sees them;
+// every other request gets them neither in search, listings and counts nor by id (404, as if absent).
+const MEMBER=Symbol('bankMember'),MEMBERS_ONLY='members';
+const memberRequest=env=>env[MEMBER]===true;
+const sourceVisibility=s=>s?.visibility===MEMBERS_ONLY?MEMBERS_ONLY:'public';
+const routeVisible=(env,route)=>memberRequest(env)||sourceVisibility(parse(route?.source_json))!==MEMBERS_ONLY;
+async function memberFilter(env,where,args,alias='d'){
+  if(memberRequest(env)||!await optionalTable(env,'BANK_SEARCH','bank_source_visibility'))return;
+  where.push(`NOT EXISTS(SELECT 1 FROM bank_source_visibility mv WHERE mv.source_id=${alias}.source_id)`);
+}
 const JSON_HEADERS = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 const MAX_ASSET = 4 * 1024 * 1024, MAX_BODY = 20000, MAX_SCAN = 8 * 1024 * 1024;
 const CONTEXT_DEPTH = 2, CONTEXT_NODES = 8;
@@ -155,12 +168,12 @@ async function archiveScopeFilter(env,opts) {
 }
 async function archiveSourceCounts(env,opts,registered=null) {
   const {join,where,args}=await archiveScopeFilter(env,opts);
-  visibleQuestionFilter(where,args);
+  visibleQuestionFilter(where,args);await memberFilter(env,where,args);
   const counts=await rows(binding(env,'BANK_SEARCH'),`SELECT d.source_id,count(DISTINCT d.question_id) AS question_count,count(*) AS language_bodies,count(DISTINCT CASE WHEN d.unresolved_source=1 THEN d.question_id END) AS unresolved_questions FROM bank_search_documents d ${join} WHERE ${where.join(' AND ')} GROUP BY d.source_id ORDER BY d.source_id LIMIT 20001`,args);
   // Admission comes from the registry, never a retained or unrouted shard copy.
-  const routes=await(registered??rows(binding(env,'BANK_REGISTRY'),'SELECT source_id,database_name FROM bank_source_routes ORDER BY source_id LIMIT 20001'));
+  const routes=await(registered??rows(binding(env,'BANK_REGISTRY'),'SELECT source_id,database_name,source_json FROM bank_source_routes ORDER BY source_id LIMIT 20001'));
   if(counts.length>20000||routes.length>20000)fail(503,'problem_bank_sources_unavailable');
-  const admitted=new Set(routes.filter(r=>SID.test(r.source_id??'')&&DATABASES[r.database_name]).map(r=>r.source_id));
+  const admitted=new Set(routes.filter(r=>SID.test(r.source_id??'')&&DATABASES[r.database_name]&&routeVisible(env,r)).map(r=>r.source_id));
   const grouped=new Map();
   for(const row of counts){const id=canonicalSource(row.source_id);if(!admitted.has(row.source_id)||!admitted.has(id))continue;const total=grouped.get(id)??{source_id:id,question_count:0,language_bodies:0,unresolved_questions:0};for(const key of ['question_count','language_bodies','unresolved_questions'])total[key]+=row[key];grouped.set(id,total);}
   return [...grouped.values()].sort((a,b)=>a.source_id.localeCompare(b.source_id));
@@ -180,7 +193,7 @@ async function sourceContents(env,id,opts){
   if(opts.source&&opts.source!==id)fail(400,'source_scope_mismatch');
   const [{route},{join,where,args}]=await Promise.all([sourceRoute(env,id),archiveScopeFilter(env,opts)]);
   const members=await requestMemo(env,'source-members:'+id,async()=>[id]);
-  sourceSelection(where,args,id,'d',members);visibleQuestionFilter(where,args);where.push('d.language=?');args.push(opts.lang);
+  sourceSelection(where,args,id,'d',members);visibleQuestionFilter(where,args);await memberFilter(env,where,args);where.push('d.language=?');args.push(opts.lang);
   const groups=await rows(binding(env,'BANK_SEARCH'),`SELECT COALESCE(d.chapter,'') AS chapter,count(DISTINCT d.question_id) AS question_count FROM bank_search_documents d ${join} WHERE ${where.join(' AND ')} GROUP BY COALESCE(d.chapter,'') LIMIT 2001`,args);
   if(groups.length>2000)fail(503,'problem_bank_contents_unavailable');
   if(!groups.length)fail(404,'source_not_found');
@@ -209,7 +222,7 @@ function sourceInfo(route) {
   const s=parse(route.source_json); const id=route.source_id,c=safeBankCatalogue(s.catalogue);
   return {id,...(BANK_SOURCE_MEMBERS[id]?{aliases:BANK_SOURCE_MEMBERS[id].filter(member=>member!==id)}:{}),kind:sourceKind(s),...catalogueFields(c,{kind:sourceKind(s)}),title:safeString(route.display_title)??safeString(s.title)??'Source',published_title_en:safeString(route.published_title_en),published_title_ko:safeString(route.published_title_ko),primary_author:safeString(route.primary_author),edition_label:safeString(route.edition_label),collection:c.discipline||route.library_collection||'physics',page_count:s.page_count,subjects:array(s.subjects??s.subjects_json).filter(x=>SUBJECTS.has(x)),level:s.level,
     source_language:s.source_language,expected_question_count:s.expected_question_count??null,extraction_complete:s.extraction_complete===true,
-    license_identifier:safeString(s.origin?.license_identifier,240),...PRIVATE};
+    license_identifier:safeString(s.origin?.license_identifier,240),...PRIVATE,visibility:sourceVisibility(s)};
 }
 function questionCatalogue(q,route){
  const source=parse(route.source_json),parent=safeBankCatalogue(source.catalogue),child=safeBankCatalogue(parse(q.context_json).catalogue);
@@ -220,8 +233,9 @@ async function sourceRoute(env,sourceId) {
     const join=await presentationJoin(env);
     const members=sourceMembers(sourceId),selected=members.length>1?await rows(binding(env,'BANK_REGISTRY'),`SELECT r.source_id,r.source_json,r.database_name${presentationFields(join)} FROM bank_source_routes r ${join} WHERE r.source_id IN (${members.map(()=>'?').join(',')})`,members):[await first(binding(env,'BANK_REGISTRY'),`SELECT r.source_id,r.source_json,r.database_name${presentationFields(join)} FROM bank_source_routes r ${join} WHERE r.source_id=?`,[sourceId])].filter(Boolean);
     const route=selected.find(row=>row.source_id===sourceId);
-    if(!route) fail(404,'source_not_found');
-    const admitted=selected.filter(row=>DATABASES[row.database_name]);
+    // A members-only source is absent for everyone else: the same 404 as an unknown source.
+    if(!route||!routeVisible(env,route)) fail(404,'source_not_found');
+    const admitted=selected.filter(row=>DATABASES[row.database_name]&&routeVisible(env,row));
     env[REQUEST_CACHE]?.set('source-members:'+canonicalSource(sourceId),Promise.resolve(admitted.map(row=>row.source_id)));
     for(const row of admitted)env[REQUEST_CACHE]?.set('metadata-row:'+row.source_id,Promise.resolve(row));
     return {route,db:routeDb(env,route.database_name)};
@@ -368,7 +382,7 @@ async function search(env,text,opts,{exclude=null}={}) {
    for(const [value,column] of [[opts.kind,'source_kind'],[opts.competition,'competition'],[opts.year,'year'],[opts.type,'problem_type']])if(value!==null&&value!==undefined){where.push('c.'+column+'=?');args.push(value);}
   }
   if(opts.source){let members=sourceMembers(opts.source);if(members.length>1){await sourceRoute(env,opts.source);members=await requestMemo(env,'source-members:'+opts.source,async()=>[opts.source]);}sourceSelection(where,args,opts.source,'d',members);}
-  visibleQuestionFilter(where,args);
+  visibleQuestionFilter(where,args);await memberFilter(env,where,args);
   if(opts.chapter!==null&&opts.chapter!==undefined){where.push("COALESCE(d.chapter,'')=?");args.push(opts.chapter);}
   if(opts.subject){where.push(`EXISTS(SELECT 1 FROM json_each(${facets?'COALESCE(f.subjects_json,d.subjects_json)':'d.subjects_json'}) sj WHERE sj.value=?)`);args.push(opts.subject);}
   if(opts.collection||opts.stars||opts.ratingMin!=null||opts.ratingMax!=null){if(!facets)fail(503,'problem_bank_classification_unavailable');if(opts.collection){where.push(catalogue?'COALESCE(c.discipline,f.collection)=?':'f.collection=?');args.push(opts.collection);}if(opts.stars){where.push('f.stars=?');args.push(opts.stars);}
@@ -395,9 +409,9 @@ async function search(env,text,opts,{exclude=null}={}) {
     const ids=sources.slice(start,start+80);
     const cached=ids.filter(id=>env[REQUEST_CACHE]?.has('metadata-row:'+id)),missing=ids.filter(id=>!env[REQUEST_CACHE]?.has('metadata-row:'+id));
     const found=[...await Promise.all(cached.map(id=>env[REQUEST_CACHE].get('metadata-row:'+id))),...(missing.length?await rows(binding(env,'BANK_REGISTRY'),`SELECT r.source_id,r.database_name,r.source_json${sourceJoin?',p.display_title':''} FROM bank_source_routes r ${sourceJoin} WHERE r.source_id IN (${missing.map(()=>'?').join(',')})`,missing):[])];
-    for(const row of found) if(DATABASES[row.database_name]){admitted.add(row.source_id);sourceMetadata.set(row.source_id,sourceInfo(row));const title=safeString(row.display_title);if(title!==null)titles.set(row.source_id,title);}
+    for(const row of found) if(DATABASES[row.database_name]&&routeVisible(env,row)){admitted.add(row.source_id);sourceMetadata.set(row.source_id,sourceInfo(row));const title=safeString(row.display_title);if(title!==null)titles.set(row.source_id,title);}
   }
-  const valid=scored.filter(x=>admitted.has(x.source_id)&&admitted.has(x.display_source_id)).map(x=>{const source=sourceMetadata.get(x.display_source_id);return {...x,source_title:titles.get(x.display_source_id)??safeString(x.source_title)??'Source',source_kind:x.source_kind??source.kind,competition:x.competition??source.competition,year:x.year??source.year,round:x.round??source.round,problem_type:x.problem_type??source.problem_type,discipline:x.discipline??x.collection??source.collection,collection:x.discipline??x.collection??source.collection};});
+  const valid=scored.filter(x=>admitted.has(x.source_id)&&admitted.has(x.display_source_id)).map(x=>{const source=sourceMetadata.get(x.display_source_id);return {...x,source_title:titles.get(x.display_source_id)??safeString(x.source_title)??'Source',source_kind:x.source_kind??source.kind,competition:x.competition??source.competition,year:x.year??source.year,round:x.round??source.round,problem_type:x.problem_type??source.problem_type,discipline:x.discipline??x.collection??source.collection,collection:x.discipline??x.collection??source.collection,visibility:sourceMetadata.get(x.source_id).visibility===MEMBERS_ONLY?MEMBERS_ONLY:source.visibility};});
   const items=valid.slice(opts.offset,opts.offset+opts.limit),has_more=valid.length>opts.offset+opts.limit;
   return {items,limit:opts.limit,offset:opts.offset,has_more,next_cursor:!query&&has_more&&items.length?(opts.sort==='source'?encodeSourceCursor(candidates.find(c=>c.question_id===items.at(-1).id)?.sort_key??items.at(-1).id,items.at(-1).id):items.at(-1).id):null,limited_results:!!query&&candidates.length===cap,method:query?'bounded_text_similarity':'canonical_cursor_browse',...PRIVATE};
 }
@@ -573,10 +587,12 @@ async function reviewDifficulty(req,env,id,user,scope=null){
   return {question_id:id,...facetInfo(await facet(env,id))};
 }
 
-export async function problemBankRoute(req,env,url,{user,ocr}={}) {
+// `member` is the Worker's verified-member decision for this request (never inferred here from `user`); it admits
+// members-only sources. Callers that omit it, such as other Workers' service calls, see public sources only.
+export async function problemBankRoute(req,env,url,{user,ocr,member=false}={}) {
   if(!(url.pathname===PREFIX||url.pathname.startsWith(PREFIX+'/')))return null;
   try {
-    env={...env,[REQUEST_CACHE]:new Map()};
+    env={...env,[REQUEST_CACHE]:new Map(),[MEMBER]:member===true};
     const suffix=url.pathname.slice(PREFIX.length),opts=options(url.searchParams);
     if(req.method==='POST'&&suffix==='/identify'){
       if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||'')){if(!user)fail(401,'login_required');}
@@ -606,12 +622,12 @@ export async function problemBankRoute(req,env,url,{user,ocr}={}) {
         counts=sources.reduce((total,s)=>({questions:total.questions+s.question_count,language_bodies:total.language_bodies+s.language_bodies,sources_with_documents:total.sources_with_documents+1,unresolved_questions:total.unresolved_questions+s.unresolved_questions}),{questions:0,language_bodies:0,sources_with_documents:0,unresolved_questions:0});
         registered={sources_registered:sources.length};
       }else{
-        const where=[],args=[];visibleQuestionFilter(where,args);
-        const aliases=Object.keys(BANK_SOURCE_ALIASES);
+        const where=[],args=[];visibleQuestionFilter(where,args);await memberFilter(env,where,args);
+        const aliases=Object.keys(BANK_SOURCE_ALIASES),hidden=memberRequest(env)?'':"COALESCE(json_extract(source_json,'$.visibility'),'')!='members'";
         const searchDb=binding(env,'BANK_SEARCH'),registryDb=binding(env,'BANK_REGISTRY');
         [counts,registered]=await Promise.all([
           first(searchDb,`SELECT count(DISTINCT d.question_id) AS questions,count(*) AS language_bodies,count(DISTINCT ${aliases.length?'CASE '+aliases.map(()=>"WHEN d.source_id=? THEN ?").join(' ')+' ELSE d.source_id END':'d.source_id'}) AS sources_with_documents,count(DISTINCT CASE WHEN d.unresolved_source=1 THEN d.question_id END) AS unresolved_questions FROM bank_search_documents d${where.length?' WHERE '+where.join(' AND '):''}`,[...aliases.flatMap(id=>[id,canonicalSource(id)]),...args]),
-          first(registryDb,`SELECT count(*) AS sources_registered FROM bank_source_routes${aliases.length?' WHERE source_id NOT IN ('+aliases.map(()=>'?').join(',')+')':''}`,aliases)
+          first(registryDb,`SELECT count(*) AS sources_registered FROM bank_source_routes${aliases.length||hidden?' WHERE '+[aliases.length?'source_id NOT IN ('+aliases.map(()=>'?').join(',')+')':'',hidden].filter(Boolean).join(' AND '):''}`,aliases)
         ]);
       }
       return json({...counts,...registered,...capabilities});
@@ -624,7 +640,7 @@ export async function problemBankRoute(req,env,url,{user,ocr}={}) {
       if(after){where.push('r.source_id>?');args.push(after);}if(aliases.length){where.push(`r.source_id NOT IN (${aliases.map(()=>'?').join(',')})`);args.push(...aliases);}args.push(limit+1);
       const data=await rows(binding(env,'BANK_REGISTRY'),`SELECT r.source_id,r.source_json,r.database_name${presentationFields(join)} FROM bank_source_routes r ${join} ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY r.source_id LIMIT ?`,args);
       const page=data.slice(0,limit),has_more=data.length>limit;
-      return json({sources:page.filter(r=>DATABASES[r.database_name]).map(sourceInfo),has_more,next_cursor:has_more?page.at(-1).source_id:null,...PRIVATE});
+      return json({sources:page.filter(r=>DATABASES[r.database_name]&&routeVisible(env,r)).map(sourceInfo),has_more,next_cursor:has_more?page.at(-1).source_id:null,...PRIVATE});
     }
     const contents=suffix.match(/^\/sources\/([^/]+)\/contents$/);
     if(contents)return json(await sourceContents(env,contents[1],opts));

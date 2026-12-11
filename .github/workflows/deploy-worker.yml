@@ -118,7 +118,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       # the problem-bank Worker (textbook search, ratings, recommendations) bundles community/src/problem-bank*.js
-      - run: node --test test-problem-bank.mjs test-problem-bank-model.mjs test-problem-bank-archive-scope.mjs ../problem-bank/test-worker.mjs ../problem-bank/test-public-ui.mjs
+      - run: node --test test-problem-bank.mjs test-problem-bank-model.mjs test-problem-bank-archive-scope.mjs test-problem-bank-members.mjs ../problem-bank/test-worker.mjs ../problem-bank/test-public-ui.mjs
       - run: python3 ../tools/worker-secrets-guard.py haslalab-problem-bank
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
