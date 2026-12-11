@@ -1347,8 +1347,11 @@ html[data-theme="dark"] body.hl-site .oly-go{background:#7d63b8}html[data-theme=
 @media(max-width:720px){body.hl-site .oly-cards{grid-template-columns:1fr;gap:12px}}
 /* 학급·워크샵 home (#/workshop): the Olympiad home's cover and cards; the cover shows off the figure maker */
 body.hl-site .ws-home .ws-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 16px}
-body.hl-site .ws-figbox{display:block;background:#fff;border:1px solid var(--grid-bold);border-radius:12px;padding:10px;color:#2E3945}
-body.hl-site .ws-fig{display:block;width:100%;height:auto}
+body.hl-site .ws-figbox{display:block;box-sizing:border-box;min-width:0;max-width:100%;overflow:hidden;background:#fff;border:1px solid var(--grid-bold);border-radius:12px;padding:clamp(8px,2.5vw,18px);color:#2E3945}
+/* the figure scales to the card's width at its own aspect ratio (width/height attributes plus aspect-ratio, so a browser
+   that ignores height:auto on an SVG cannot give it a fixed height and crop it); max-width keeps it modest on wide screens */
+body.hl-site .ws-fig{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:336/168;margin:0 auto;overflow:hidden}
+body.hl-site .ws-fig .d{fill:currentColor;stroke:none}
 body.hl-site .ws-fig :is(.g,.w,.t,.r,.f){fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 body.hl-site .ws-fig .w{fill:rgba(92,67,143,.08)}body.hl-site .ws-fig .g{stroke-width:2.5}body.hl-site .ws-fig .r{stroke-width:1.6}
 body.hl-site .ws-fig .b{fill:#efe9f8;stroke:#5c438f;stroke-width:2}
