@@ -1,5 +1,5 @@
 import {problemBankRoute} from '../community/src/problem-bank.js';
-import {isPrivateTextbookRoute,privateTextbookRoute} from './private-textbooks.mjs';
+import {isPrivateTextbookRoute,privateTextbookRoute,isVerifiedMember} from './private-textbooks.mjs';
 
 const PRIVATE = {'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 const json=(data,status=200)=>Response.json(data,{status,headers:PRIVATE});
@@ -132,16 +132,23 @@ export const worker={async fetch(request,env){
     else if(url.pathname.startsWith('/api/')){
       const pdf=url.pathname.match(/^\/api\/problem-bank\/sources\/(src_[a-f0-9]{64})\/pdf$/),fig=url.pathname.match(/^\/api\/problem-bank\/figures\/(f_[a-f0-9]{64})$/);
       const restricted=!!pdf||request.method==='POST'&&(/\/(?:feedback|difficulty-review)$/.test(url.pathname)||url.pathname==='/api/problem-bank/identify'&&!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''));let user=null;
-      // These projections are identical for every role. In particular a public
-      // figure has already passed the registry's givens-only approval gate.
+      // For anonymous readers these projections are identical. In particular a
+      // public figure has already passed the registry's givens-only approval gate.
+      // A request that carries a session token may be a verified member, who also
+      // sees the members-only textbooks, so it is authenticated like any other
+      // read; if the session cannot be confirmed it is served as anonymous.
       // Authenticate personalized reads and private/raw assets on every request
       // so permission changes and logout still take effect immediately.
       const invariantRead=request.method==='GET'&&(!!fig||/^\/api\/problem-bank\/(?:sources|search)$/.test(url.pathname)||/^\/api\/problem-bank\/sources\/src_[a-f0-9]{64}\/contents$/.test(url.pathname));
       if(!invariantRead)try{user=await currentUser(request,env);}catch(error){if(restricted)throw error;}
+      else if(!fig&&bearer(request))try{user=await currentUser(request,env);}catch{user=null;}
       if(pdf&&request.method==='GET'&&user?.role!=='admin')response=json({error:user?'admin_required':'login_required'},user?403:401);
       else{
-        response=pdf&&request.method==='GET'?await sourcePdf(request,env,pdf[1]):fig&&request.method==='GET'?await figure(env,fig[1]):await problemBankRoute(request,env,url,{user,ocr:ocrAdapter(env)});
+        const member=isVerifiedMember(user);
+        response=pdf&&request.method==='GET'?await sourcePdf(request,env,pdf[1]):fig&&request.method==='GET'?await figure(env,fig[1]):await problemBankRoute(request,env,url,{user,ocr:ocrAdapter(env),member});
         response??=json({error:'not_found'},404);
+        // A member's answer can hold members-only textbook questions: never index or share it.
+        if(member){response=new Response(response.body,response);response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');response.headers.set('Vary','Authorization');}
       }
     }else if(['GET','HEAD'].includes(request.method)&&env.ASSETS?.fetch)response=await env.ASSETS.fetch(request);
     else response=json({error:'not_found'},404);

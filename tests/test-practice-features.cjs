@@ -26,6 +26,12 @@ test('review queue: a miss or a hinted answer is due the next day; right answers
 test('suggested time: 1.5 min for the easiest step up to 8 min for the hardest; an item’s own time wins',()=>{
   assert.equal(T.paceFor({s:2}),60);assert.equal(T.paceFor({s:10}),300);assert.equal(T.paceFor({s:7}),150);assert.equal(T.paceFor({s:6,type:'mc'}),90);
   assert.equal(T.paceFor({s:4,sec:85}),85);assert.equal(T.paceFor({}),60);
+  /* a whole IPhO-style theory problem is an hour, a quarter up or down by its rating; EuPhO and Physics Cup never under 45 minutes */
+  assert.equal(T.paceFor({kind:'paper',c:'ipho',code:'T1',r:2300}),3600);assert.equal(T.paceFor({kind:'paper',c:'apho',code:'T2',r:3000}),4500);
+  assert.equal(T.paceFor({kind:'paper',c:'izho',code:'T3',r:1500}),2700);assert.ok(T.paceFor({kind:'paper',c:'physcup',code:'T1',r:2000})>=2700);
+  assert.ok(T.paceFor({kind:'paper',c:'efo',code:'T1-Q1',r:800})<=180);assert.ok(T.paceFor({kind:'paper',c:'ipho',code:'T1-Q2',r:2400})<3600);
+  assert.ok(T.paceByRating(2800)>T.paceByRating(2000)&&T.paceByRating(2000)>T.paceByRating(1200));
+  assert.deepEqual(T.KEEP_CONTESTS,['ipho','apho','izho','gpho','ispho']);
   for(let s=2;s<10;s++)assert.ok(T.PACE[s+1]>=T.PACE[s]);
   assert.equal(T.clock(75),'1:15');assert.equal(T.clock(480),'8:00');
 });

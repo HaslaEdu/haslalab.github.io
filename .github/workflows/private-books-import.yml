@@ -1,0 +1,118 @@
+# Loads the members-only textbooks into the problem bank (tools/problem-bank/private-books/README.md). Manual only.
+# Everything is rebuilt on the runner from the private R2 bucket, read only: the viewer release, the intake's source
+# receipts (verified-sources.json; PDFs are read for their page counts) and the figure media packs, each checked
+# against its digest. Book text never enters the checkout, the logs or an artifact: the files live in $RUNNER_TEMP.
+# The dry run builds, stages and prints counts and digests. A real run also needs confirm_questions equal to the
+# staged question count, then applies in the README's order:
+#   1. haslalab-problem-bank-search: visibility rows (sources hidden from guests before anything exists), catalogue, facets
+#   2. haslalab-problem-bank: one transaction per book (questions, versions, figures), routes, titles and figure policies
+#   3. haslalab-problem-bank-search: the search documents
+# and checks the counts per source against the staged ones. Every file is an upsert keyed by the books' own ids, so a
+# re-run is harmless. verify_only applies nothing and runs only the read-only count check. Uses CLOUDFLARE_D1_TOKEN when set (D1 Edit, R2 Read), else CLOUDFLARE_API_TOKEN; writes no secrets.
+name: Private books import
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only fetch, build and print counts; change nothing on Cloudflare"
+        type: boolean
+        default: true
+      release:
+        description: "Viewer release (manifest SHA-256) to import"
+        type: string
+        default: 4d85a1e9b57f7fb89f90e424812aca3267747e417c7744acf11e86f91654ce57
+      verify_only:
+        description: "Apply nothing; only check the counts per source already in D1 (read only)"
+        type: boolean
+        default: false
+      confirm_questions:
+        description: "For a real run: the question count the dry run printed"
+        type: string
+        default: ""
+
+concurrency:
+  group: private-books-import
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix community
+      - run: python -m pip install --quiet pymupdf
+      - run: node --test tools/problem-bank/test-private-books.mjs community/test-problem-bank-members.mjs
+      - run: python tools/problem-bank/private-books/check.py > /dev/null
+      - name: Fetch the private intake (R2, read only)
+        run: |
+          case "$INPUT_RELEASE" in *[!0-9a-f]*|"") echo "release must be a SHA-256"; exit 1;; esac
+          [ ${#INPUT_RELEASE} -eq 64 ] || { echo "release must be a SHA-256"; exit 1; }
+          python -I tools/problem-bank/private-books/fetch-intake.py --release "$INPUT_RELEASE" --out "$RUNNER_TEMP/intake"
+        env:
+          INPUT_RELEASE: ${{ inputs.release }}
+      - name: Build and stage
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          node tools/problem-bank/private-books/build-import.mjs --pack "$RUNNER_TEMP/intake/pack" --sources "$RUNNER_TEMP/intake/SOURCES.json" \
+            --media "$RUNNER_TEMP/intake/media" --out "$OUT" --release "$INPUT_RELEASE" > /dev/null
+          node tools/problem-bank/private-books/stage.mjs "$OUT" > /dev/null
+          echo "APPLY=$OUT/apply" >> "$GITHUB_ENV"
+          echo "WRANGLER=wrangler@$(node -p "require('./community/package-lock.json').packages['node_modules/wrangler'].version")" >> "$GITHUB_ENV"
+          jq '{release, sources, questions, rated, figures, search_documents, skipped, import_questions_sha256,
+               books: (.books | map_values({imported, rated, figures, held: (.held | length)}))}' "$OUT/apply/summary.json"
+          jq -r '.files | to_entries[] | "\(.value)  \(.key)"' "$OUT/apply/summary.json"
+        env:
+          INPUT_RELEASE: ${{ inputs.release }}
+      - name: Confirm the count
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
+        run: |
+          staged=$(jq .questions "$APPLY/summary.json")
+          if [ "$staged" != "$CONFIRM" ]; then echo "confirm_questions ($CONFIRM) is not the staged count ($staged)"; exit 1; fi
+        env:
+          CONFIRM: ${{ inputs.confirm_questions }}
+      - name: "1. Hide the sources, then catalogue and facets (haslalab-problem-bank-search)"
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
+        run: |
+          for f in "$APPLY"/1-search/*.sql; do echo "== $(basename "$f")"
+            npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --yes --config problem-bank/wrangler.toml --file "$f" > /dev/null
+          done
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --json --config problem-bank/wrangler.toml \
+            --command "SELECT count(*) AS n FROM bank_source_visibility" > "$RUNNER_TEMP/hidden.json" 2> "$RUNNER_TEMP/hidden.err"
+          node tools/problem-bank/private-books/verify-counts.mjs hidden "$RUNNER_TEMP/hidden.json" "$(jq .sources "$APPLY/summary.json")" \
+            || { cat "$RUNNER_TEMP/hidden.err"; echo "stopping before any question is loaded"; exit 1; }
+      - name: "2. Questions, routes, titles and figure policies (haslalab-problem-bank)"
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
+        run: |
+          for f in "$APPLY"/2-registry/*.sql; do echo "== $(basename "$f")"
+            for i in 1 2 3; do npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --yes --config problem-bank/wrangler.toml --file "$f" > /dev/null && break
+              [ $i -eq 3 ] && exit 1; echo "retry $i"; sleep 10; done
+          done
+      - name: "3. Search documents (haslalab-problem-bank-search)"
+        if: ${{ !inputs.dry_run && !inputs.verify_only }}
+        run: |
+          for f in "$APPLY"/3-search/*.sql; do echo "== $(basename "$f")"
+            for i in 1 2 3; do npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --yes --config problem-bank/wrangler.toml --file "$f" > /dev/null && break
+              [ $i -eq 3 ] && exit 1; echo "retry $i"; sleep 10; done
+          done
+      - name: Check the counts per source
+        if: ${{ !inputs.dry_run || inputs.verify_only }}
+        # SELECTs go through --command: a remote --file runs as an import, which prints progress and returns no rows
+        run: |
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank --remote --json --config problem-bank/wrangler.toml \
+            --command "$(cat "$APPLY/verify/registry.sql")" > "$RUNNER_TEMP/registry.json" 2> "$RUNNER_TEMP/registry.err" || { cat "$RUNNER_TEMP/registry.err"; exit 1; }
+          npx --yes "$WRANGLER" d1 execute haslalab-problem-bank-search --remote --json --config problem-bank/wrangler.toml \
+            --command "$(cat "$APPLY/verify/search.sql")" > "$RUNNER_TEMP/search.json" 2> "$RUNNER_TEMP/search.err" || { cat "$RUNNER_TEMP/search.err"; exit 1; }
+          node tools/problem-bank/private-books/verify-counts.mjs counts "$APPLY/summary.json" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/search.json"

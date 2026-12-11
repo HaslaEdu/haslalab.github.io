@@ -54,15 +54,21 @@ export const yearRound = y => { const m = String(y).match(/^(\d{4})(?:-(\d+))?$/
 export const problemType = code => /^E/i.test(code) ? 'experiment' : 'theory';
 export const locatorOf = (rec, p) => `${problemType(rec.code)}/${rec.code}` + (rec.problems.length > 1 ? `/${p.n}` : '');
 
-/** One language's text of a problem: blocks in order, sub-question labels in bold, points, figure markers as captions. */
+/** One language's text of a problem: blocks in order, sub-question labels in bold, points, figure markers as captions;
+    then the choices of a multiple-choice question, one a line with their printed labels: "(A) …". */
 export function renderText(rec, p, lang) {
   const figs = new Map((rec.figures || []).map(f => [f.id, f]));
-  return p.blocks.map(b => {
-    let t = b.text[lang].replace(/\{\{fig:([a-z0-9_-]+)\}\}/g, (_, id) => `[${figs.get(id)?.label?.[lang] ?? FIGURE[lang] ?? 'Figure'}]`);
+  const fig = t => t.replace(/\{\{fig:([a-z0-9_-]+)\}\}/g, (_, id) => `[${figs.get(id)?.label?.[lang] ?? FIGURE[lang] ?? 'Figure'}]`);
+  const body = p.blocks.map(b => {
+    let t = fig(b.text[lang]);
     if (b.label != null) t = `**${b.label}.** ` + (b.points != null ? `(${(POINTS[lang] ?? (n => `${n} pt`))(b.points)}) ` : '') + t;
     return t;
-  }).join('\n\n');
+  });
+  if (p.choices?.length) body.push(p.choices.map(c => `(${c.label}) ${fig(c.text[lang])}`).join('\n'));
+  return body.join('\n\n');
 }
+/** The problem list's id of one question of a multi-question paper (tools/problemset/list.cjs, text-questions.mjs). */
+export const problemListId = (rec, p) => rec.problems.length > 1 ? `${rec.id}-Q${p.n}` : rec.id;
 
 export function buildImport(records, index) {
   const papers = new Map();
@@ -76,14 +82,15 @@ export function buildImport(records, index) {
     const r0 = recs[0], want0 = index.get(r0.id) || {};
     const whole = recs.some(r => index.get(r.id)?.whole) || recs.length > 1;
     const subjects = new Set();
-    const origin = {kind: 'url', url: originUrl(r0.paper), attribution: `${want0.contest_name || r0.contest} ${r0.year}`,
+    const level = want0.level || 'olympiad', section = want0.section; // JEE: level high_school, physics section of a whole exam
+    const origin = {kind: 'url', url: originUrl(r0.paper), attribution: `${want0.contest_name || r0.contest} ${r0.year}` + (want0.round ? ` ${want0.round}` : ''),
       // No reuse licence is established for competition papers; the paper URL is recorded as the reference.
       license_identifier: 'LicenseRef-NotEstablished', license_url: originUrl(r0.paper)};
     const revision = 'sha256:' + r0.paper_sha256;
     for (const rec of recs) {
       const want = index.get(rec.id) || {};
       for (const p of rec.problems) {
-        const subj = p.subjects?.length ? p.subjects : [FIELD_SUBJECTS[want.field] || 'mixed'];
+        const subj = p.subjects?.length ? p.subjects : [FIELD_SUBJECTS[p.rating?.field] || FIELD_SUBJECTS[want.field] || 'mixed'];
         subj.forEach(s => subjects.add(s));
         const single = rec.problems.length === 1;
         const title = k => p.title?.[k] ?? (single && k === 'en' && want.title && !/^(Day|Part|Published problems)\b/i.test(want.title) ? want.title : undefined);
@@ -94,12 +101,16 @@ export function buildImport(records, index) {
           asset_id: f.id, role: 'figure', private_object_key: `figures/${f.sha256}.png`, mime_type: 'image/png', sha256: f.sha256,
           spans: [{page: f.page, bbox: f.bbox}]}));
         questions.push({
-          source: {origin: {kind: 'url', url: originUrl(r0.paper)}, revision}, locator, original_number: p.n, kind: 'problem', subjects: subj, level: 'olympiad',
+          source: {origin: {kind: 'url', url: originUrl(r0.paper)}, revision}, locator, original_number: p.n, kind: 'problem', subjects: subj, level,
           spans: p.spans, review_status: 'pending', source_language: rec.source_language,
           context: {
-            catalogue: {competition: rec.contest, ...yearRound(rec.year), problem_type: problemType(rec.code), problem_code: single ? rec.code : `${rec.code}/${p.n}`,
+            catalogue: {competition: rec.contest, ...yearRound(rec.year), ...(want.round ? {round: want.round} : {}), problem_type: problemType(rec.code), problem_code: single ? rec.code : `${rec.code}/${p.n}`,
               ...(title('en') ? {title_en: title('en')} : {}), ...(title('ko') ? {title_ko: title('ko')} : {}), discipline: 'physics'},
-            archive_id: rec.id, format: rec.format, points: p.points ?? null,
+            archive_id: rec.id, problem_list_id: problemListId(rec, p), format: rec.format, points: p.points ?? null,
+            ...(section ? {paper_section: section} : {}),
+            ...(p.choices?.length ? {choices: p.choices.map(c => c.label)} : {}),
+            // The official answer key's answer (JEE): kept with the question, never put into its text.
+            ...(p.answer ? {answer: {...p.answer, source: want.answer_key ?? null}} : {}),
             parts: p.blocks.filter(b => b.label != null).map(b => ({label: b.label, points: b.points ?? null})),
             ...(rec.notes ? {transcription_notes: rec.notes.slice(0, 2000)} : {}),
             ...(rec.status === 'partial' ? {unresolved_source: true} : {}),
@@ -114,9 +125,10 @@ export function buildImport(records, index) {
       }
     }
     const complete = !whole && recs.every(r => r.status === 'complete');
-    sources.push({origin, revision, title: whole ? `${want0.contest_name || r0.contest} ${r0.year} (${decodeURIComponent(r0.paper.split('/').pop())})` : `${want0.contest_name || r0.contest} ${r0.year} ${r0.code}`,
-      mime_type: 'application/pdf', sha256: r0.paper_sha256, page_count: r0.pages, subjects: [...subjects].sort(), level: 'olympiad',
-      source_language: r0.source_language, catalogue: {kind: 'contest', competition: r0.contest, ...yearRound(r0.year), problem_type: problemType(r0.code), discipline: 'physics'},
+    const name = `${want0.contest_name || r0.contest} ${r0.year}`;
+    sources.push({origin, revision, title: section ? `${name} ${want0.round || r0.code} (${section[0].toUpperCase() + section.slice(1)})` : whole ? `${name} (${decodeURIComponent(r0.paper.split('/').pop())})` : `${name} ${r0.code}`,
+      mime_type: 'application/pdf', sha256: r0.paper_sha256, page_count: r0.pages, subjects: [...subjects].sort(), level,
+      source_language: r0.source_language, catalogue: {kind: 'contest', competition: r0.contest, ...yearRound(r0.year), ...(want0.round ? {round: want0.round} : {}), problem_type: problemType(r0.code), discipline: 'physics'},
       ...(complete ? {expected_question_count: recs.reduce((s, r) => s + r.problems.length, 0), extraction_complete: true} : {})});
   }
   return {manifest: {version: 1, sources}, questions: {version: 1, questions}, figures};

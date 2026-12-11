@@ -114,11 +114,14 @@ function privVersion(value) {
 }
 
 export const isPrivateTextbookRoute = pathname => pathname === ROUTE || pathname.startsWith(ROUTE + '/');
+// A verified member: a server-confirmed session (worker.mjs currentUser via /api/me) that has finished sign-up
+// (no pending username or consent). The private textbook viewer and the members-only bank questions share this check.
+export const isVerifiedMember = user => Boolean(user && Number.isSafeInteger(user.id) && user.id > 0 && !user.pending);
 
 export async function privateTextbookRoute(request, env, url, user) {
   if (request.method !== 'GET') return status('not_found', 404);
   if (!user) return status('login_required', 401);
-  if (user.pending) return status('membership_required', 403);
+  if (!isVerifiedMember(user)) return status('membership_required', 403);
   const owners = String(env.BANK_TEXTBOOK_OWNER_IDS || '').split(',').map(id => id.trim()).filter(Boolean);
   const owner = user.role === 'admin' && owners.includes(String(user.id));
   const visible = item => owner || MEMBER_MEDIA.has(item.kind);

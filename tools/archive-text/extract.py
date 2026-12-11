@@ -13,6 +13,9 @@ Git checkout: source PDFs are never committed) and writes, next to it:
   pNN.png       page image with a labelled 10 % grid, to read off figure boxes (normalized 0..1 coordinates)
   figures.json  candidate figure boxes per page (ink regions that are not body text). Only a hint.
 
+A batch line with "section_pages": [first, last] (a whole exam of which one section is wanted, such as JEE physics)
+gets only those pages, and one page either side.
+
 No model API is called. Tools: pdftotext, pdftoppm, pdfinfo (poppler), optional tesseract, Pillow and numpy.
 """
 import argparse, hashlib, json, os, shutil, subprocess, sys, urllib.request
@@ -190,7 +193,12 @@ def extract(item, work, dpi_view=100, force_ocr=False):
     lang = TESS.get(item.get('paper_language'), 'eng') + ('+eng' if item.get('paper_language') not in (None, 'en') else '')
     texts, ocr_pages, candidates = [], [], {}
     tmp = out / '_tmp'
+    # A whole exam of which only one section is wanted (JEE: physics): only that section's pages, one page either side.
+    sec = item.get('section_pages')
+    wanted = range(max(1, sec[0] - 1), min(len(sizes), sec[1] + 1) + 1) if sec else range(1, len(sizes) + 1)
     for page, size in enumerate(sizes, 1):
+        if page not in wanted:
+            continue
         text = run('pdftotext', '-layout', '-f', str(page), '-l', str(page), str(pdf), '-').stdout.decode('utf-8', 'replace')
         gray = render(pdf, page, 150, tmp, gray=True)
         words = word_boxes(pdf, page, size)

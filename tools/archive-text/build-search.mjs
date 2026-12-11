@@ -43,8 +43,10 @@ export function loadRatings() {
   const list = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'practice/problemset.json'), 'utf8')).items.map(i => [i[0], i[7]]));
   return {codex, list};
 }
-export function ratingFor(archiveId, {codex = {}, list = new Map()} = {}) {
+export function ratingFor(archiveId, {codex = {}, list = new Map()} = {}, problemListId = null) {
   const ok = r => Number.isFinite(r) && r > 0;
+  // One question of a multi-question paper (JEE, booklets) has its own row: <archive id>-Q<n>.
+  if (problemListId && problemListId !== archiveId && (codex[problemListId] || list.has(problemListId))) archiveId = problemListId;
   const c = codex[archiveId], l = list.get(archiveId);
   const [raw, basis] = c?.by === 'codex' && ok(c.rating) ? [c.rating, 'codex'] : ok(l) ? [l, 'problem_list'] : [DEFAULT_RATING, 'default'];
   const rating = Math.round(Math.min(RATING_MAX, Math.max(RATING_MIN, raw)));
@@ -75,7 +77,7 @@ export function searchRecords(normalized, {ratings = loadRatings(), timestamp = 
         source_title: s.title, review_status: v.review_status, unresolved_source: q.context.unresolved_source === true}));
     }
     const en = q.versions.find(x => x.language === 'en');
-    const {rating, stars, basis} = ratingFor(q.context.archive_id, ratings);
+    const {rating, stars, basis} = ratingFor(q.context.archive_id, ratings, q.context.problem_list_id);
     const est = estimateDifficulty({text: en.text, level: q.level, subjects: q.subjects, unresolved_source: q.context.unresolved_source === true});
     facets.push([q.id, q.source_id, 'physics', JSON.stringify(q.subjects), stars, 'provisional', basis === 'codex' ? 'medium' : 'low',
       JSON.stringify(est.reason_codes), JSON.stringify(est.rubric), en.text_sha256, FACET_METHOD,
