@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.haslalab.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; worker-src https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.haslalab.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>교사용 · HaslaLab</title>
 <link rel="icon" href="logo/brand/haslalab-light.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/katex/katex.min.css?v=c7c428bc728d">
 <link rel="stylesheet" href="create.css?v=cdfc83ab16a2">
-<link rel="stylesheet" href="teach.css?v=2b963fcca7a5">
+<link rel="stylesheet" href="teach.css?v=ebbab8117e2c">
 <link rel="stylesheet" href="teach-write.css?v=5181d9956fab">
 <script defer src="vendor/katex/katex.min.js?v=dc84b296ec3e"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js?v=9cb8dacfc086"></script>
@@ -23,7 +23,9 @@
 <script defer src="math-editor.js?v=bd55ac24fd82"></script>
 <script defer src="workshop-agent.js?v=1c202a0ca650"></script>
 <script defer src="teach-write.js?v=0d8d362ace06"></script>
-<script defer src="teach.js?v=71854739e03e"></script>
+<script defer src="exam-template.js?v=0d7acd6b2e31"></script>
+<script defer src="exam-bank.js?v=881d1ff0933c"></script>
+<script defer src="teach.js?v=3d8b3d74b283"></script>
 </head>
 <body>
 <main id="app" aria-live="polite"></main>

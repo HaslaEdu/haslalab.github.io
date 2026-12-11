@@ -25,7 +25,7 @@
      pen and finger   createPointerArbiter({fingerMode, palmMs, palmPx}) → which pointer does what (see below) · penButton(ev)
      maths            rasteriseStrokes(strokes, {maxSize, maxBytes}) → Promise<{dataUrl, width, height, bytes}>
                       strokesInLasso(strokes, lasso) · polyToStroke(obj) · mathRequestBody(dataUrl, hint) */
-import {defaults, bodyPose, isBody, simplifyPath, ANCHOR_TYPES, BODY_TYPES} from './draw-scene.mjs?v=6fd828e25ba4';
+import {defaults, bodyPose, isBody, simplifyPath, ANCHOR_TYPES, BODY_TYPES} from './draw-scene.mjs?v=c3e4c57056ac';
 
 export const INK_VERSION = 1;
 export const MATH_PATH = '/api/workshop/ai/math';

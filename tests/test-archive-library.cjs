@@ -521,9 +521,30 @@ test('private textbooks share the standard card hierarchy, image class and count
   const h=await setup(t,{token:'owner',options:{privateBooks:[{id:'halliday',count:3946,cover_webp:'UklGR'+'A'.repeat(100)}]}});
   const cards=h.mount.querySelectorAll('.al-book-card');
   assert.equal(cards.length,2);
-  assert.equal(cards[0].querySelector('.chead .abbr').textContent,'Halliday');
+  assert.equal(cards[0].querySelector('.chead .abbr').firstChild.textContent,'Halliday');
+  assert.equal(cards[0].querySelector('.chead .abbr .al-card-topic').textContent,'회원 전용');
   assert.equal(cards[0].querySelector('img').className,'clogo al-card-cover');
   assert.ok(cards[0].querySelector('.full').textContent.includes('Fundamentals of Physics'));
   assert.equal(cards[0].querySelectorAll('dl div').length,cards[1].querySelectorAll('dl div').length);
   assert.equal(cards[0].querySelector('[data-card-questions]').textContent,'3946');
+});
+
+test('visitors get a members-only sign-in prompt without any private book; members see labelled cards',async t=>{
+  const logins=[];
+  const guest=await setup(t,{options:{onLogin:back=>logins.push(back)}});
+  const prompt=guest.mount.querySelector('[data-members-prompt]');
+  assert.ok(prompt);
+  assert.match(prompt.textContent,/회원 전용 교재/);
+  assert.match(prompt.textContent,/로그인하면/);
+  assert.doesNotMatch(guest.mount.textContent,/Halliday|Savchenko|Irodov/);
+  prompt.querySelector('button[data-members-login]').click();
+  assert.equal(logins.length,1);
+  assert.equal(guest.mount.querySelector('[data-source-list] a').getAttribute('href'),'#/archive/books/phys?source='+SID);
+  const astronomy=await setup(t,{options:{collection:'astronomy'}});
+  assert.equal(astronomy.mount.querySelector('[data-members-prompt]'),null);
+  const member=await setup(t,{token:'member',options:{privateBooks:[{id:'halliday',count:3946},{id:'savchenko',count:1800}]}});
+  assert.equal(member.mount.querySelector('[data-members-prompt]'),null);
+  const cards=[...member.mount.querySelectorAll('a[href*="view=private-textbooks"]')];
+  assert.equal(cards.length,2);
+  for(const card of cards)assert.equal(card.querySelector('.al-card-topic').textContent,'회원 전용');
 });

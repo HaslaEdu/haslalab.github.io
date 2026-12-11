@@ -383,6 +383,24 @@ function profileOf(p) {
   if (!p || typeof p !== 'object' || Object.entries(PROFILE).some(([k, ok]) => !ok.includes(p[k]))) return undefined;
   return {region: p.region, level: p.level, goal: p.goal, oly: Math.max(0, Math.min(2, p.oly | 0)), daily: [5, 10, 15, 20].includes(p.daily) ? p.daily : 10, at: Math.floor(Number(p.at) || 0)};
 }
+/* the placement test part-way through (practice.js diagKeep), or its end mark ({lv, done, at}): it travels with the account so
+   a learner who stops and comes back the next day, or on another device, carries on where they were. The newer one wins */
+const DIAG_ID = /^[\w.:~/-]{1,120}$/;
+export function diagOf(g) {
+  if (!g || typeof g !== 'object' || !/^L[1-5]$/.test(g.lv) || !(Number(g.at) > 0)) return undefined;
+  const at = Math.floor(Number(g.at));
+  if (g.done) return { lv: g.lv, done: 1, at };
+  const num = (v, lo, hi) => Number.isFinite(Number(v)) ? Math.max(lo, Math.min(hi, Number(v))) : undefined;
+  const areas = Array.isArray(g.areas) ? g.areas.filter(a => typeof a === 'string' && DIAG_ID.test(a)).slice(0, 20) : [];
+  const res = {};
+  for (const [k, v] of Object.entries(g.res && typeof g.res === 'object' ? g.res : {}).slice(0, 20)) if (DIAG_ID.test(k) && Number.isFinite(Number(v))) res[k] = Math.round(Number(v));
+  const base = num(g.base, 0, 4000), r = num(g.r, 0, 4000);
+  if (!areas.length || base === undefined || r === undefined) return undefined;
+  return { lv: g.lv, base, areas, i: num(g.i, 0, 20) | 0, k: num(g.k, 0, 20) | 0, r, res,
+    seen: Array.isArray(g.seen) ? g.seen.filter(x => typeof x === 'string' && DIAG_ID.test(x)).slice(-200) : [],
+    n: num(g.n, 0, 1000) | 0, right: num(g.right, 0, 1000) | 0, at };
+}
+const newerDiag = (a, b) => { const x = diagOf(a), y = diagOf(b); return !x ? y : !y ? x : y.at > x.at ? y : x; };
 const newerProfile = (a, b) => (profileOf(b) && (Number(b.at) || 0) > (Number(a?.at) || 0)) || !profileOf(a) ? b : a;
 /* the browser's state and the account's are merged so neither device loses progress */
 export function mergeState(a, b) {
@@ -397,6 +415,7 @@ export function mergeState(a, b) {
     wrong: obj(A.wrong, B.wrong, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)),
     bank: { done: obj(A.bank?.done, B.bank?.done, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)), stars: obj(A.bank?.stars, B.bank?.stars, (x, y) => y ?? x) },
     contest: { done: obj(A.contest?.done, B.contest?.done, (x, y) => Math.max(Number(x) || 0, Number(y) || 0)) },
+    ...(newerDiag(A.diagProg, B.diagProg) ? { diagProg: newerDiag(A.diagProg, B.diagProg) } : {}),
     /* an admin reset of this account's progress: devices that have not seen it yet are not merged back in */
     ...(Number(A.resetAt) || Number(B.resetAt) ? { resetAt: Math.max(Number(A.resetAt) || 0, Number(B.resetAt) || 0) } : {})
   };

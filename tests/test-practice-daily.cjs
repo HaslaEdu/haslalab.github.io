@@ -120,7 +120,7 @@ test('the daily flow: one problem a screen; skip moves on; "I solved it" is off 
   const js=read('practice.js'),css=read('practice.css');
   /* the footer of every daily problem */
   assert.match(js,/<button type="button" id="skip">\$\{tr\('skip'\)\}<\/button><button type="button" id="hint">💡 \$\{tr\('hint'\)\}<\/button><button type="button" id="giveup">\$\{tr\('giveUp'\)\}<\/button><button type="button" class="primary" id="next" disabled title="\$\{esc\(tr\('dWait'\)\)\}">\$\{tr\('solvedIt'\)\}<\/button>/,'"I solved it" starts disabled');
-  assert.equal((js.match(/dailyFoot\(/g)||[]).length,4,'exam, track and competition problems use it (and its definition)');
+  assert.equal((js.match(/dailyFoot\(/g)||[]).length,5,'exam, track, competition and archive-paper problems use it (and its definition)');
   assert.match(js,/function ready\(ok\)\{\s*const b=\$\('next'\);if\(!b\)return;b\.hidden=false;b\.disabled=false;/,'checked: it opens');
   for(const place of ['ready(ok);$(\'skip\').hidden=true;$(\'next\').focus();','ready(ok);$(\'skip\').hidden=true;$(\'hint\').hidden=true;$(\'next\').focus();'])assert.ok(js.includes(place),place);
   assert.doesNotMatch(js,/\$\('next'\)\.hidden=false;\$\('skip'\)\.hidden=true;\$\('next'\)\.focus\(\)/,'no path shows next before the check');
@@ -177,4 +177,12 @@ test('the rating model on the page: one move per answer, a grading binds it, the
   for(const k of ['dSet','dSetNote','dSetLevels','dSetSources','dSetUnits','dSetFormats','dSetDiff','dSetReview','dSetCount','dSetTime','dSetLang','dFmt_mc','dFmt_short','dFmt_written','dDiff_easy','dDiff_mid','dDiff_hard','dDiffNote','dLoosened','dPred','dMoveOn','dUnrated','dUnratedWhy','dTimeUp','dSrc_calc'])
     assert.match(js,new RegExp(k+":'[^']+'[\\s\\S]*"+k+":'[^']+'"),k+' in both languages');
   assert.match(css,/\.dset\{/);assert.match(css,/\.dprob\.d-hard\{/);assert.match(css,/@media\(max-width:600px\)\{\.dset\{/);
+});
+
+test('outside the daily set, a past-paper problem is not marked by buttons pressed before any grading',()=>{
+  const js=fs.readFileSync(path.join(__dirname,'..','practice.js'),'utf8');
+  const paper=js.slice(js.indexOf('function paperShow('),js.indexOf('async function bookShow('));
+  assert.doesNotMatch(paper,/id="good"|id="part"|id="miss"/,'no solved / partly / not-solved buttons');
+  assert.match(paper,/wireWritten\(tItem/,'the submit button marks the working');
+  assert.match(paper,/id="next" disabled/,'next waits for the marking or "I can’t solve this"');
 });

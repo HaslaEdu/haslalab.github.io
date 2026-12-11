@@ -7,6 +7,10 @@ const LIST_SIZE = 24;
 const MAX_JSON = 6 * 1024 * 1024;
 const MAX_IMAGE = 2 * 1024 * 1024;
 const MAX_PDF = 32 * 1024 * 1024;
+// Members read statements, translations and solutions plus the per-question
+// images needed to read them. Whole source pages and whole PDFs stay with the
+// owner accounts in BANK_TEXTBOOK_OWNER_IDS.
+const MEMBER_MEDIA = new Set(['question_crop', 'figure', 'context_figure']);
 const HEADERS = {
   'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff',
@@ -114,8 +118,10 @@ export const isPrivateTextbookRoute = pathname => pathname === ROUTE || pathname
 export async function privateTextbookRoute(request, env, url, user) {
   if (request.method !== 'GET') return status('not_found', 404);
   if (!user) return status('login_required', 401);
-  const owners = String(env.BANK_TEXTBOOK_OWNER_IDS || '').split(',').map(id => id.trim());
-  if (user.role !== 'admin' || !owners.includes(String(user.id))) return status('private_textbook_access_required', 403);
+  if (user.pending) return status('membership_required', 403);
+  const owners = String(env.BANK_TEXTBOOK_OWNER_IDS || '').split(',').map(id => id.trim()).filter(Boolean);
+  const owner = user.role === 'admin' && owners.includes(String(user.id));
+  const visible = item => owner || MEMBER_MEDIA.has(item.kind);
   const release = String(env.BANK_TEXTBOOK_RELEASE || '');
   if (!HEX.test(release) || !env.LIBRARY?.get) return status('private_textbooks_unavailable', 503);
 
@@ -132,6 +138,7 @@ export async function privateTextbookRoute(request, env, url, user) {
   if (!integer(page, 1, 5000) || search.length > 160 || /[\x00-\x1f\x7f]/.test(search)) {
     return status('invalid_textbook_query', 400);
   }
+  if (selectedVolume?.[2] && !owner) return status('private_textbook_owner_required', 403);
 
   const base = PREFIX + '/releases/' + release;
   try {
@@ -152,7 +159,7 @@ export async function privateTextbookRoute(request, env, url, user) {
         throw Error('textbook_integrity');
       }
     }
-    if (list) return json({books: books.map(publicBook)});
+    if (list) return json({access: owner ? 'owner' : 'member', books: books.map(publicBook)});
     const book = books.find(item => item.id === (selectedVolume ? 'feynman' : match[1]));
     if (!book) return status('not_found', 404);
     if (book.kind === 'lectures') {
@@ -201,12 +208,13 @@ export async function privateTextbookRoute(request, env, url, user) {
         book: publicBook(book), ordinal, number: text(row.number, 100), label: text(row.label, 140),
         chapter: text(row.chapter, 160), kind: text(row.kind, 40),
         en: privVersion(row.en), ko: privVersion(row.ko),
-        media: row.media.map(item => mediaView(item, url.pathname)),
+        media: row.media.filter(visible).map(item => mediaView(item, url.pathname)),
         ...(credit ? {credit} : {}),
       });
     }
     const asset = row.media.find(item => item.id === index(match[3]));
     if (!asset) return status('not_found', 404);
+    if (!visible(asset)) return status('private_textbook_owner_required', 403);
     if (!HEX.test(asset.pack_sha256) || !HEX.test(asset.sha256) ||
         !integer(asset.pack_size, 12, 1024 * 1024 * 1024) ||
         !integer(asset.offset, 0, asset.pack_size - 1) ||

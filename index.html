@@ -1068,10 +1068,10 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=08d2cf692f8e">
+<link rel="stylesheet" href="site-design.css?v=d8dec187405e">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
-<link rel="stylesheet" href="archive-library.css?v=683c26677e9c">
+<link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
 </head>
 <body class="hl-site">
 
@@ -5299,7 +5299,7 @@ function viewArchiveDigital(route){
   const name=route.resolveLegacy?(ko?"아카이브":"Archive"):book?(ko?"교재를 고르세요":"Choose a book"):school?(ko?"학교를 고르세요":"Choose a school"):UI[lang].hComps;
   const eyebrow=book?(ko?"수록 교재":"Covered books"):school?(ko?"수록 학교":"Covered schools"):UI[lang].ebComps;
   const description=book?(ko?"분야와 교재를 고르고, 문항과 풀이를 여세요.":"Pick a field and a book, then open its problems and solutions."):school?(ko?"분야와 학교를 고르고, 강의 자료와 문항을 여세요.":"Pick a field and a school, then open its course materials and problems."):UI[lang].pComps;
-  const privateLink=book&&route.sub==="phys"&&!privateBooks?`<p data-archive-private-entry hidden><a href="#/archive/books/phys?view=private-textbooks">${ko?"내 비공개 교재":"My private textbooks"}</a></p>`:"";
+  const privateLink=book&&route.sub==="phys"&&!privateBooks?`<p data-archive-private-entry hidden><a href="#/archive/books/phys?view=private-textbooks">${ko?"회원 전용 교재":"Members-only textbooks"}</a></p>`:"";
   const hideIntro=reading||privateBooks;
   return `<div class="shell${reading?' archive-reading':''}" data-archive-kind="${route.kind}">${archiveCategories(route.category,route.sub)}<div class="phead"${hideIntro?' hidden':''}>${route.resolveLegacy?"":`<p class="eyebrow">${eyebrow}</p>`}<h1>${name}</h1>${route.resolveLegacy?"":`<div class="sub">${description}</div>`}${privateLink}</div>${route.resolveLegacy?"":archiveSubjects(route.category,route.sub).replace('<nav ','<nav '+(reading?'hidden ':''))}<div id="archiveNative"><p class="archive-loading" role="status">${ko?"자료를 불러오는 중…":"Loading archive…"}</p></div></div>${adFitBanner("primary")}`;
 }
@@ -5319,7 +5319,7 @@ function updateArchiveReadingChrome(route){const node=document.getElementById('a
   try{ mountHaslaAdFitSides(); }catch(e){}}
 function loadArchiveModule(){
   if(window.HL_ARCHIVE_NATIVE)return Promise.resolve(window.HL_ARCHIVE_NATIVE);
-  if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=c0550edf71f9"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=68513d2479c3"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
+  if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=ad9219b22bba"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=68513d2479c3"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
   return archiveModulePromise;
 }
 /* the equation editor (math-editor.js): loaded the first time an answer box needs its "수식 입력" button */
@@ -5350,7 +5350,7 @@ function mountArchiveNative(route,generation){
     headers:{Authorization:"Bearer "+archiveToken},credentials:"omit",cache:"no-store",signal:typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function"?AbortSignal.timeout(5000):undefined
   }).then(response=>response.ok?response.json():null).then(data=>archiveToken===cmTok()&&Array.isArray(data?.books)?data.books:[]).catch(()=>[]):Promise.resolve([]);
   privateList.then(books=>{if(privateEntry?.isConnected)privateEntry.hidden=!books.length;});
-  const modulePromise=privateBooks?import("./archive-private-textbooks.js?v=469d156968ce"):loadArchiveModule();
+  const modulePromise=privateBooks?import("./archive-private-textbooks.js?v=21a7a1877c58"):loadArchiveModule();
   Promise.all([modulePromise,privateList]).then(([module,privateBooksForAccount])=>{
     if(!current())return;
     archiveMountState={key:archiveMountKey(route),container};
@@ -6043,7 +6043,7 @@ addEventListener("message",event=>{
 
 /* Figures and simulations (#/workshop/draw, draw.html): a mechanics figure drawn by value, printed on a test or run as a
    simulation; the frame reports its height like the problem maker's. */
-const DRAW_FRAME_VERSION="d467f8612c93";
+const DRAW_FRAME_VERSION="14dc471cf989";
 function viewWorkshopDraw(){
   const label=wsTitle("draw");
   const query=new URLSearchParams({embed:"1",lang:uiLang==="ko"?"ko":"en",theme:document.documentElement.dataset.theme==="dark"?"dark":"light",v:DRAW_FRAME_VERSION});
@@ -6072,12 +6072,25 @@ function viewWorkshop(){
   const list=items=>`<ul>${items.map(t=>`<li>${t}</li>`).join("")}</ul>`;
   const row=(href,name,line)=>`<li><a href="${href}"><span>${name}<small>${line}</small></span><b class="oly-dday">${ko?"열기":LX("Open")}</b></a></li>`;
   /* laid out like the Olympiad home: a cover that shows off the figure maker, then cards (classes, making, sharing) */
-  const fig=`<svg class="ws-fig" viewBox="0 0 360 220" role="img" aria-label="${ko?"빗면 위 물체와 도르래 그림 예시":LX("Example figure: a block on an incline with a pulley")}">
-    <path d="M30 190 H330" class="g"/><path d="M40 190 L250 190 L250 70 Z" class="w"/><path d="M60 190 A22 22 0 0 0 58 180" class="t"/><text x="70" y="182" class="l">θ</text>
-    <g transform="rotate(-29.7 150 133)"><rect x="128" y="104" width="46" height="30" rx="3" class="b"/><text x="151" y="124" class="l c">m</text></g>
-    <circle cx="262" cy="62" r="13" class="w"/><path d="M174 104 L252 58" class="r"/><path d="M275 62 V128" class="r"/><rect x="262" y="128" width="26" height="30" rx="3" class="b"/><text x="275" y="148" class="l c">M</text>
-    <path d="M152 116 V166" class="f"/><path d="M146 158 L152 168 L158 158" class="f"/><text x="160" y="172" class="l s">mg</text>
-    <path d="M150 112 L120 60" class="f n"/><path d="M118 70 L119 58 L128 64" class="f n"/><text x="100" y="58" class="l s">N</text></svg>`;
+  /* the cover figure, laid out by physics: N along the incline's outward normal from the middle of the contact face, mg
+     straight down from the block's centre, the rope parallel to the incline from the block's upper face to the top of the
+     pulley (tangent to it) and straight down to M; θ's arc between the floor and the incline with the label on its bisector.
+     The viewBox is the drawing's own extent plus a margin, so nothing reaches the card's edge at any width. */
+  const fig=`<svg class="ws-fig" viewBox="12 32 336 168" width="336" height="168" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${ko?"빗면 위 물체와 도르래 그림 예시":LX("Example figure: a block on an incline with a pulley")}">
+    <path d="M24 186 H336" class="g"/>
+    <path d="M44 186 L250 186 L250 68 Z" class="w"/>
+    <path d="M78 186 A34 34 0 0 0 73.5 169.1" class="t"/>
+    <text x="89.4" y="178.9" class="l c">θ</text>
+    <path d="M250 68 L259 59.4" class="r"/>
+    <g transform="rotate(-29.80 133.7 117.3)"><rect x="108.7" y="102.3" width="50" height="30" rx="3" class="b"/></g>
+    <text x="145.9" y="115.4" class="l c">m</text>
+    <circle cx="259" cy="59.4" r="12" class="w"/><circle cx="259" cy="59.4" r="2" class="d"/>
+    <path d="M155.4 104.9 L253 49 A12 12 0 0 1 271 59.4 V124" class="r"/>
+    <rect x="258" y="124" width="26" height="30" rx="3" class="b"/><text x="271" y="144" class="l c">M</text>
+    <path d="M133.7 117.3 V167.3" class="f"/><path d="M127.7 157.3 L133.7 167.3 L139.7 157.3" class="f"/>
+    <text x="142.7" y="165.3" class="l s">mg</text>
+    <path d="M141.2 130.3 L109.4 74.8" class="f n"/><path d="M119.6 80.5 L109.4 74.8 L109.1 86.5" class="f n"/>
+    <text x="103.4" y="69.4" class="l s c">N</text></svg>`;
   return `<div class="shell hl-home oly-home ws ws-home"><div class="phead"><h1>${UI[lang].navClassWs}</h1>
       <p class="learn-tool-copy">${ko?"학급·동아리를 운영하고, 수업과 동아리 활동에 쓸 문제·시험지·그림·시뮬레이션을 만드는 곳입니다.":LX("Run your classes and clubs, and make problems, tests, figures and simulations for them.")}</p></div>
     <section class="hl-home-cover ws-cover"><a class="ws-figbox" href="#/workshop/draw">${fig}</a><div class="hl-cover-info">

@@ -58,7 +58,9 @@ function setup(user = {id: 19, role: 'admin'}, overrides = {}) {
   return {call, calls, data};
 }
 
-test('private books, details and media all authenticate before any object reads', async () => {
+const MEMBER = {id: 20, role: 'user'};
+
+test('logged-out visitors and unfinished accounts get nothing and reach no private object', async () => {
   for (const path of [ROOT, ROOT + '/goldstein', ROOT + '/goldstein/questions/1',
                       ROOT + '/goldstein/questions/1/media/1', ROOT + '/feynman/volumes/1',
                       ROOT + '/feynman/volumes/1/pdf']) {
@@ -66,12 +68,64 @@ test('private books, details and media all authenticate before any object reads'
     const noToken = await guest.call(path, null);
     assert.equal(noToken.status, 401);
     assert.equal(noToken.headers.get('cache-control'), 'private, no-store');
+    assert.equal(noToken.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
     assert.equal(guest.calls.length, 0);
-    for (const account of [{id: 19, role: 'user'}, {id: 20, role: 'admin'}]) {
-      const member = setup(account);
-      assert.equal((await member.call(path)).status, 403);
-      assert.equal(member.calls.length, 0);
+    for (const account of [{...MEMBER, username_required: true}, {...MEMBER, consent_required: true}]) {
+      const pending = setup(account);
+      assert.equal((await pending.call(path)).status, 403);
+      assert.equal(pending.calls.length, 0);
     }
+  }
+});
+
+test('any verified member reads books, statements and translations but not whole pages or PDFs', async () => {
+  const crop = Buffer.from('RIFF0123WEBPquestion-crop');
+  const cropped = Buffer.concat([OBJ, crop]);
+  const memberRow = {...row, media: [
+    {...row.media[0], pack_sha256: hash(cropped), pack_size: cropped.length},
+    {id: 2, page: 7, kind: 'question_crop', pack_sha256: hash(cropped), pack_size: cropped.length,
+     offset: OBJ.length, length: crop.length, sha256: hash(crop)},
+    {id: 3, page: 2, kind: 'english_page', pack_sha256: hash(cropped), pack_size: cropped.length,
+     offset: 4, length: IMG.length, sha256: hash(IMG)},
+  ]};
+  const memberBatch = bytes([memberRow]);
+  const fixture = JSON.parse(manifest);
+  fixture.books[0].batches = [hash(memberBatch)];
+  const raw = bytes(fixture), release = hash(raw), base = PREFIX + '/releases/' + release;
+  for (const account of [MEMBER, {id: 21, role: 'admin'}, {id: 19, role: 'user'}]) {
+    const state = setup(account, {BANK_TEXTBOOK_RELEASE: release});
+    state.data.set(base + '/manifest.json', raw);
+    state.data.set(base + '/goldstein/index.json', directory);
+    state.data.set(base + '/goldstein/batches/0.json', memberBatch);
+    state.data.set(PREFIX + '/media/' + hash(cropped) + '.bin', cropped);
+    const books = await state.call(ROOT);
+    assert.equal(books.status, 200);
+    assert.equal(books.headers.get('cache-control'), 'private, no-store');
+    assert.equal(books.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
+    const catalogue = await books.json();
+    assert.equal(catalogue.access, 'member');
+    assert.deepEqual(catalogue.books.map(book => book.id), ['goldstein']);
+    assert.equal((await (await state.call(ROOT + '/goldstein?q=1.1')).json()).items[0].ordinal, 1);
+    const detail = await (await state.call(ROOT + '/goldstein/questions/1')).json();
+    assert.deepEqual(detail.en, row.en);
+    assert.deepEqual(detail.ko, row.ko);
+    assert.deepEqual(detail.media.map(item => [item.id, item.kind]), [[2, 'question_crop']]);
+    const image = await state.call(detail.media[0].url);
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get('cache-control'), 'private, no-store');
+    assert.deepEqual(Buffer.from(await image.arrayBuffer()), crop);
+    for (const id of [1, 3]) {
+      const before = state.calls.filter(key => key.includes('/media/')).length;
+      const page = await state.call(ROOT + '/goldstein/questions/1/media/' + id);
+      assert.equal(page.status, 403);
+      assert.equal(page.headers.get('cache-control'), 'private, no-store');
+      assert.equal(state.calls.filter(key => key.includes('/media/')).length, before);
+    }
+    const reads = state.calls.length;
+    const pdf = await state.call(ROOT + '/feynman/volumes/1/pdf');
+    assert.equal(pdf.status, 403);
+    assert.equal((await pdf.json()).error, 'private_textbook_owner_required');
+    assert.equal(state.calls.length, reads);
   }
 });
 
@@ -107,11 +161,14 @@ test('Feynman is one catalogue entry with separate verified volumes and PDFs', a
   assert.equal((await state.call(detail + '/pdf')).status, 503);
 });
 
-test('the private release is disabled without an explicit owner and verified manifest digest', async () => {
+test('members still read without an owner list; a malformed release disables the viewer', async () => {
   const owner = {id: 19, role: 'admin'};
   const absent = setup(owner, {BANK_TEXTBOOK_OWNER_IDS: ''});
-  assert.equal((await absent.call(ROOT)).status, 403);
-  assert.equal(absent.calls.length, 0);
+  const listing = await absent.call(ROOT);
+  assert.equal(listing.status, 200);
+  assert.equal((await listing.json()).access, 'member');
+  assert.equal((await absent.call(ROOT + '/goldstein/questions/1/media/1')).status, 403);
+  assert.equal((await absent.call(ROOT + '/feynman/volumes/1/pdf')).status, 403);
   const disabled = setup(owner, {BANK_TEXTBOOK_RELEASE: '../../malformed'});
   assert.equal((await disabled.call(ROOT)).status, 503);
   assert.equal(disabled.calls.length, 0);
@@ -128,11 +185,13 @@ test('invalid object selectors and path traversal do not reach private storage',
   }
 });
 
-test('owner can browse, filter and fetch privately selected bilingual text and verified image slices', async () => {
+test('the owner also gets whole source pages when browsing privately selected bilingual text and verified image slices', async () => {
   const state = setup();
   const books = await state.call(ROOT);
   assert.equal(books.status, 200);
-  assert.equal((await books.json()).books[0].count, 1);
+  const catalogue = await books.json();
+  assert.equal(catalogue.access, 'owner');
+  assert.equal(catalogue.books[0].count, 1);
   assert.equal(books.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
   const list = await state.call(ROOT + '/goldstein?q=1.1&page=1');
   assert.equal((await list.json()).items[0].ordinal, 1);

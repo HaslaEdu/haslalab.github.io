@@ -554,3 +554,6 @@ div.ptable{overflow-x:auto;margin:10px 0}div.ptable table{border-collapse:collap
 
 /* no double-tap zoom wait on controls: a quick second tap is a tap */
 a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
+
+/* an answer blank in a transcribed problem: a line to write on */
+.blank{display:inline-block;width:3em;height:1em;border-bottom:1.5px solid currentColor;vertical-align:-.15em;margin:0 .2em}
