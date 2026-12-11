@@ -3102,7 +3102,8 @@
     /* my rating: the study level's (the mean of its fields); each problem is matched against my rating in its own field */
     const mine=H.shownRating((saved.dailyR[lvNow]||{r:H.dailyStart(lvNow)}).r);
     const fit=[mine-150,mine+300],mineOf=i=>H.shownRating(fieldR(lvNow,i));
-    const contests=[...new Set(items.filter(i=>i.kind==='paper').map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
+    const isJee=i=>i.kind==='paper'&&(i.c==='jeem'||i.c==='jeea');
+    const contests=[...new Set(items.filter(i=>i.kind==='paper'&&!isJee(i)).map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
     const srcs=[...(goalIds.size?[['goal',tr('lsGoal')]]:[]),['all',tr('lsAllSrc')],['oly',tr('lsOly')],['ours',tr('lsOurs')],['exam',tr('calcName')],...(items.some(i=>i.kind==='ws')?[['ws',tr('lsWs')]]:[]),...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
     const isSolved=i=>i.kind==='ws'?i.ws.mine==='solved':!!(saved.solved[i.id]||saved.contest.done[i.id]===1);
     const isTried=i=>i.kind==='ws'?i.ws.mine==='tried':!!(saved.wrong[i.id]||saved.contest.done[i.id]===0);
@@ -3111,7 +3112,7 @@
       if(F.src==='goal'&&!goalIds.size)F.src='all';
       const band=({a:[0,1199],b:[1200,1499],c:[1500,1799],d:[1800,2099],e:[2100,2399],f:[2400,9999]}[F.lv]||[0,9999]);
       const inBand=i=>{if(F.lv!=='fit')return i.r>=band[0]&&i.r<=band[1];const m=mineOf(i);return i.r>=m-150&&i.r<=m+300;};
-      const srcOk=i=>F.src==='all'||(F.src==='goal'?goalIds.has(i.id):false)||(F.src==='oly'?i.kind==='paper'&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':F.src==='ws'?i.kind==='ws':i.track===F.src.slice(2));
+      const srcOk=i=>F.src==='all'||(F.src==='goal'?goalIds.has(i.id):false)||(F.src==='oly'?i.kind==='paper'&&!isJee(i)&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam'||isJee(i):F.src==='ws'?i.kind==='ws':i.track===F.src.slice(2));
       let list=items.filter(i=>(F.area==='all'||rAreaOf(i.u)===F.area)&&srcOk(i)&&inBand(i)&&(!F.hide||!isSolved(i))&&(!isKept(i)||F.c===i.c&&F.src==='oly'));
       const by={near:(a,b)=>(isSolved(a)-isSolved(b))||Math.abs(a.r-mineOf(a)-100)-Math.abs(b.r-mineOf(b)-100),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
       list.sort(by[F.sort]||by.near);
