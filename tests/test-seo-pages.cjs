@@ -167,6 +167,16 @@ test('the 404 page stays out of the index', () => {
   for (const f of ['sitemap.xml', 'sitemap-learn.xml', 'sitemap-olympiad.xml']) assert.doesNotMatch(read(f), /404\.html/);
 });
 
+test('the 404 page sends an experiment link of a shared-simulator year to that simulator', () => {
+  const js = read('404.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const go = (pathname, search = '') => { let to = null; new Function('location', js)({ pathname, search, hash: '', replace: u => { to = u; } }); return to; };
+  assert.ok(fs.existsSync(path.join(root, 'sim/ipho2021_web.html')) && !fs.existsSync(path.join(root, 'sim/ipho2021_E1_web.html')));
+  assert.equal(go('/sim/ipho2021_E1_web.html', '?lang=en'), '/sim/ipho2021_web.html?lang=en');
+  assert.equal(go('/sim/ipho2021_E2_web.html'), '/sim/ipho2021_web.html');
+  assert.equal(go('/sim/ipho2021_web.html'), null, 'the shared page itself is never sent on, so a missing one cannot loop');
+  assert.equal(go('/pdf/IPhO_2021_E1_EN.pdf'), 'https://haslalab-pdf.haslalab.workers.dev/pdf/IPhO_2021_E1_EN.pdf');
+});
+
 test('the problem pages name the six competitions as the archive does', () => {
   const out = JSON.parse(run(['--input-type=module', '-e', `import {CONTEST_ABBR} from './tools/seo/build-problem-pages.mjs';
 import {loadArchive} from './tools/seo/archive.mjs';
