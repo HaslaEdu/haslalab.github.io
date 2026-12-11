@@ -286,7 +286,7 @@ def batch_line(row, work):
         if qs:
             numbers = list(qs)
             ps = [p for q in qs.values() for p in q['pages']]
-            span = (min(ps), max(ps))
+            span = (min(ps), min(max(ps) + 1, len(texts)))  # the last question's text can run onto the next page
             questions = {n: {'qid': q['qid'], 'type': q['type'], 'option_ids': q['option_ids']} for n, q in qs.items()}
             if row.get('key') and row.get('key_reachable', True):
                 blocks = nta_key(pages_text(fetch(row['key'], Path(work) / '_keys' / (hashlib.sha1(row['key'].encode()).hexdigest() + '.pdf'))))
