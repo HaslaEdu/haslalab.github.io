@@ -47,3 +47,9 @@ if(process.argv.includes('--check')){
   if(!fs.existsSync(OUT)||fs.readFileSync(OUT,'utf8')!==body+'\n'){console.error('practice/problemset.json is out of date: node tools/problemset/build.cjs');process.exit(1);}
   console.log('problemset ok',rows.length);
 }else{fs.writeFileSync(OUT,body+'\n');fs.writeFileSync(LINKS,linksBody+'\n');console.log(rows.length,'problems');}
+/* each problem's starting time from its paper's official length (paper-time.mjs), kept in step with the list */
+import('./paper-time.mjs').then(({paperTimes})=>{
+  const PT=path.join(ROOT,'practice/paper-time.json'),ptBody=JSON.stringify({version:1,sec:paperTimes(rows)})+'\n';
+  if(process.argv.includes('--check')){if(!fs.existsSync(PT)||fs.readFileSync(PT,'utf8')!==ptBody){console.error('practice/paper-time.json is out of date: node tools/problemset/build.cjs');process.exit(1);}}
+  else fs.writeFileSync(PT,ptBody);
+});

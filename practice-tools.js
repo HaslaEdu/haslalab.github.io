@@ -55,6 +55,10 @@
     if((item?.kind==='paper'||item?.kind==='bank')&&Number.isFinite(Number(item.r))&&Number(item.r)>0)return paceByRating(item.r);
     const s=Math.max(1,Math.min(10,Math.round(Number(item?.s)||3)));
     const mc=item?.type==='mc'||Array.isArray(item?.ch)&&item.ch.length>1;return mc?Math.max(45,Math.round(PACE[s]*0.75/15)*15):PACE[s];};
+  /* the starting time and learners' suggested time (practice-obs.js: their geometric mean with a margin, from n solves),
+     blended in log space; the start counts as five solves */
+  const blendPace=(start,obs,n)=>{start=Number(start)||0;obs=Number(obs)||0;n=Math.max(0,Number(n)||0);if(!(obs>0)||!n)return start;if(!(start>0))return obs;
+    return Math.round(Math.exp((5*Math.log(start)+n*Math.log(obs))/(5+n))/30)*30;};
   const clock=sec=>{sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');};
 
   /* ── custom set: filter the loaded items, then put unsolved and not-recently-seen ones first, shuffled ──
@@ -776,5 +780,5 @@
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
-    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,paceByRating,longWhole,LONG_CONTESTS,KEEP_CONTESTS,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
+    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,blendPace,paceByRating,longWhole,LONG_CONTESTS,KEEP_CONTESTS,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
 });

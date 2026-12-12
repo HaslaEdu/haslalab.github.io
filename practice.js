@@ -209,7 +209,9 @@
     /* the daily goal counts problems got right (or marked solved), each once a day, as the server's league does */
     if(result==='right'||result==='solved'){const d=today();if(saved.goalDay?.d!==d||!Array.isArray(saved.goalDay.ids))saved.goalDay={d,n:saved.goalDay?.d===d?saved.goalDay.n|0:0,ids:[]};
       if(!saved.goalDay.ids.includes(item_id)){const before=goalNow();saved.goalDay.ids.push(item_id);saved.goalDay.n++;goalCrossed(before);}}
-    saved.queue.push({item_id,mode,unit,step,result,at,...(extra?.hints?{hints:Math.min(5,extra.hints)}:{}),...(extra?.ctx?{ctx:extra.ctx,level:extra.level}:{}),...(extra?.graded?{graded:extra.graded}:{})});if(saved.queue.length>500)saved.queue=saved.queue.slice(-500);
+    /* how long the problem was open (practice-obs.js learns past-paper and textbook times from first solves) */
+    const sec=state.pace?.id===item_id&&!['hint','place'].includes(result)?Math.min(86400,Math.max(0,Math.round((Date.now()-state.pace.t0)/1000))):null;
+    saved.queue.push({item_id,mode,unit,step,result,at,...(sec!=null?{sec}:{}),...(extra?.hints?{hints:Math.min(5,extra.hints)}:{}),...(extra?.ctx?{ctx:extra.ctx,level:extra.level}:{}),...(extra?.graded?{graded:extra.graded}:{})});if(saved.queue.length>500)saved.queue=saved.queue.slice(-500);
     save();if(result==='hint')sync();else scheduleSync();
   }
   /* the merge rule lives in practice-tools.js (accountMerge), where the tests check a first sign-in carries a guest's progress over */
@@ -2050,7 +2052,7 @@
   async function loadItemRatings(){
     await loadItemPriors();
     if(!token()||state.itemRAt>Date.now()-600000)return;
-    try{const r=await api('/api/practice/items');if(r&&typeof r.items==='object')state.itemR=r.items;state.itemRAt=Date.now();}catch(e){state.itemRAt=Date.now();}
+    try{const r=await api('/api/practice/items');if(r&&typeof r.items==='object')state.itemR=r.items;if(r&&typeof r.obs==='object')state.obs=r.obs;state.itemRAt=Date.now();}catch(e){state.itemRAt=Date.now();}
   }
   /* the home page's own problem: today's set starts at once, one problem after another, no list in between */
   function startTodaySession(chosen,pool){dailyEnsure(studyLevel());for(const lv of new Set(chosen.map(i=>i.lv).filter(Boolean)))dailyEnsure(lv);state.lastMove=null;
@@ -2099,7 +2101,11 @@
     const t=((p.end||Date.now())-p.t0)/1000;$('pacet').textContent=H.clock(t);el.classList.toggle('over',t>p.sug);
     if(p.limit&&!p.end&&!p.warned&&t>p.sug){p.warned=true;flash(tr('dTimeUp'));}
   }
-  function startPace(item){clearInterval(paceTick);state.pace={id:item.id,t0:Date.now(),sug:paceOf(item),limit:!!limitOf()};paintPace();if($('pace'))paceTick=setInterval(paintPace,1000);}
+  /* the starting time: the official paper's share (practice/paper-time.json) or the rating's; blended with learners' own
+     solving times once the server has a few (GET /api/practice/items obs) */
+  const timed=item=>{if(!item)return item;const o=state.obs?.[item.id],base=Number.isFinite(item.sec)&&item.sec>0?item.sec:state.paperSec?.[item.id]||0;
+    const start=base||H.paceFor(item);return {...item,sec:Array.isArray(o)&&o[2]>0?H.blendPace(start,o[2],o[3]):start};};
+  function startPace(item){clearInterval(paceTick);state.pace={id:item.id,t0:Date.now(),sug:paceOf(timed(item)),limit:!!limitOf()};paintPace();if($('pace'))paceTick=setInterval(paintPace,1000);}
   /* stops the clock for this item and adds the time to the running set */
   function stopPace(item){
     const p=state.pace;if(!p||p.id!==item.id||p.end)return;p.end=Date.now();clearInterval(paceTick);paintPace();
@@ -2886,8 +2892,9 @@
   const isKept=i=>i?.kind==='paper'&&keptBack().has(i.c);
   async function allPaperItems(){
     if(state.papers)return state.papers;
-    const [ps,ln,tx]=await Promise.all([fetch('practice/problemset.json').then(r=>r.json()),fetch('practice/archive-links.json').then(r=>r.json()),
-      fetch('practice/paper-text/index.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+    const [ps,ln,tx,pt]=await Promise.all([fetch('practice/problemset.json').then(r=>r.json()),fetch('practice/archive-links.json').then(r=>r.json()),
+      fetch('practice/paper-text/index.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('practice/paper-time.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+    state.paperSec=pt&&typeof pt.sec==='object'?pt.sec:{};
     state.paperContests=ps.contests;
     state.paperRated=new Map(ps.items.map(([id,,,code,,,,r])=>[id,{code,r}]));
     /* only the problems written out as text (practice/paper-text, tools/archive-text): one still only in its PDF waits
@@ -3100,8 +3107,10 @@
     $('app').innerHTML=`<p>${tr('loading')}</p>`;
     let items;
     try{await loadTracks();await loadItemRatings();
-      const [tr1,ex,pa,ws,bk]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[]),allPaperItems().catch(()=>[]),wsRated(),allBookIndex().catch(()=>[])]);
-      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:H.shownRating(itemRating(i))})).concat(pa,ws,bk.map(i=>({...i,r:H.shownRating(itemRating(i))})));}
+      const [tr1,ex,pa0,ws,bk0]=await Promise.all([allTrackItems().catch(()=>[]),allExamItems().catch(()=>[]),allPaperItems().catch(()=>[]),wsRated(),allBookIndex().catch(()=>[]),loadItemRatings().catch(()=>{})]);
+      /* past papers and textbook rows are on the list's own scale; learners' answers correct them (practice-obs.js) */
+      const obsR=i=>{const o=state.obs?.[i.id];return Array.isArray(o)&&o[1]>0?{...i,r:o[0],s:ratingStep(o[0])}:i;},pa=pa0.map(obsR),bk=bk0.map(obsR);
+      const seen=new Set();items=[...tr1.filter(i=>i.track!=='cur'),...ex.map(i=>({...i,kind:'exam'}))].filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>({...i,r:H.shownRating(itemRating(i))})).concat(pa,ws,bk);}
     catch(e){failed(listHome);return;}
     const F=state.listF||={area:'all',src:'goal',c:'all',lv:'fit',sort:'near',hide:false,page:1};
     /* «내 목표»: the problems of the study level picked in the settings (its exams, tracks and contests) */

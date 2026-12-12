@@ -5,6 +5,7 @@
 import { leagueFromAttempts } from './league.js';
 import { listRating, outcomeOf, selfMarked, shrunk, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
 import { serverPrior } from './item-priors.js';
+import { OBS_SCHEMA, obsStatements, obsItems } from './practice-obs.js';
 export const PRACTICE_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS practice_attempts (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -87,7 +88,7 @@ export const PRACTICE_SCHEMA = [
 ];
 /* columns added to practice_attempts after it first shipped: hints seen on the problem, where it was answered ('daily'),
    the study level of a daily answer, and the grading a written answer's attempt belongs to */
-const ATTEMPT_COLUMNS = [['hints', 'INTEGER NOT NULL DEFAULT 0'], ['ctx', 'TEXT'], ['level', 'TEXT'], ['graded_id', 'INTEGER']];
+const ATTEMPT_COLUMNS = [['hints', 'INTEGER NOT NULL DEFAULT 0'], ['ctx', 'TEXT'], ['level', 'TEXT'], ['graded_id', 'INTEGER'], ['sec', 'INTEGER']];
 /* columns added to practice_item_stats once its prior became server-owned: the prior's pseudo-count and its source */
 const ITEM_COLUMNS = [['shrink', 'REAL'], ['prior_src', 'TEXT']];
 /* columns added to practice_rating_events with the per-field ratings: the field moved and its rating before and after */
@@ -171,7 +172,7 @@ const ready = new WeakSet();
 export async function ensurePracticeSchema(env) {
   if (ready.has(env.DB)) return;
   /* one statement at a time: an index is prepared only after its table exists */
-  for (const sql of PRACTICE_SCHEMA) await env.DB.prepare(sql).run();
+  for (const sql of [...PRACTICE_SCHEMA, ...OBS_SCHEMA]) await env.DB.prepare(sql).run();
   for (const [table, columns] of [['practice_attempts', ATTEMPT_COLUMNS], ['practice_item_stats', ITEM_COLUMNS], ['practice_rating_events', EVENT_COLUMNS]]) {
     const have = new Set(((await env.DB.prepare(`PRAGMA table_info(${table})`).all()).results || []).map(c => c.name));
     for (const [name, type] of columns) if (!have.has(name)) {
@@ -486,9 +487,13 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
         if (a.ctx != null && !CONTEXTS.includes(a.ctx)) bad('bad_attempt');
         if (a.level != null && !STUDY_LEVELS.includes(a.level)) bad('bad_attempt');
         if (a.graded != null && !(Number.isInteger(a.graded) && a.graded > 0)) bad('bad_attempt');
-        return { item_id: a.item_id, mode: a.mode, unit: a.unit, step, result: a.result, at, hints: a.hints || 0, ctx: a.ctx || null, level: a.ctx ? a.level || 'L1' : null, graded: a.graded || null };
+        /* optional: how long the problem was open before this answer, in seconds (practice-obs.js times) */
+        if (a.sec != null && !(Number.isInteger(a.sec) && a.sec >= 0 && a.sec <= 86400)) bad('bad_attempt');
+        return { item_id: a.item_id, mode: a.mode, unit: a.unit, step, result: a.result, at, hints: a.hints || 0, ctx: a.ctx || null, level: a.ctx ? a.level || 'L1' : null, graded: a.graded || null, sec: a.sec ?? null };
       });
       const current = new Map((await skills(env, me.id)).map(s => [s.unit, s]));
+      /* past-paper and textbook problems learn from first answers against the field ratings as they were before this batch */
+      const obs = await obsStatements(env, me.id, clean, new Map([...current].map(([k, v]) => [k, { rating: v.rating, n: v.n }])), t);
       /* what the server already has for these problems over the last day: daily answers that moved the rating (a problem
          moves it once a day; at most DAILY_RATED_PER_DAY a day), and the hints shown */
       const dayAgo = t - 86400, DB = env.DB;
@@ -504,8 +509,8 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
       const cx = clean.some(rateable) ? await eventContext(env, me.id, clean.filter(rateable).map(a => a.item_id), t) : null;
       const statements = [];
       for (const a of clean) {
-        statements.push(DB.prepare('INSERT INTO practice_attempts(user_id,item_id,mode,unit,step,result,created_at,hints,ctx,level,graded_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)')
-          .bind(me.id, a.item_id, a.mode, a.unit, a.step, a.result, a.at, a.hints, a.ctx, a.level, a.graded));
+        statements.push(DB.prepare('INSERT INTO practice_attempts(user_id,item_id,mode,unit,step,result,created_at,hints,ctx,level,graded_id,sec) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)')
+          .bind(me.id, a.item_id, a.mode, a.unit, a.step, a.result, a.at, a.hints, a.ctx, a.level, a.graded, a.sec));
         /* hints however the answer reports them: at least those recorded for the problem over the last day, this batch included */
         if (a.result === 'hint') { seen.set(a.item_id, (seen.get(a.item_id) || 0) + 1); continue; }
         a.hints = Math.min(MAX_HINTS, Math.max(a.hints, seen.get(a.item_id) || 0));
@@ -549,6 +554,7 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
       for (const s of current.values()) if (clean.some(a => a.unit === s.unit && !a.graded && !selfMarked(a) && !['skip', 'hint'].includes(a.result) && (a.result !== 'place' || s.placed)))
         statements.push(skillWrite(DB, me.id, s));
       for (const level of dailyMoved) for (const k of levelKeys(daily, level)) statements.push(dailyWrite(DB, me.id, k, daily[k]));
+      statements.push(...obs);
       await DB.batch(statements);
       /* weekly league XP from these recorded attempts (league.js attemptXp): right ones, and outside the daily problems
          self-marked solved ones at half; less for hints, capped per day; an answer bound to a grading was paid by the grading */
@@ -561,7 +567,8 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
     if (p === '/api/practice/items' && m === 'GET') {
       await limit(env, 'practice-items:' + me.id, 60, 3600);
       const rows = (await env.DB.prepare('SELECT item_id,rating,n FROM practice_item_stats WHERE n>0 ORDER BY last_at DESC LIMIT 5000').all()).results || [];
-      return { items: Object.fromEntries(rows.map(r => [r.item_id, [r.rating, Math.round(r.n * 100) / 100]])) };
+      /* obs: past-paper and textbook problems, on the list's scale, with the suggested time (practice-obs.js) */
+      return { items: Object.fromEntries(rows.map(r => [r.item_id, [r.rating, Math.round(r.n * 100) / 100]])), obs: await obsItems(env) };
     }
     /* the member's own rating moves, newest first: what was predicted and what happened */
     if (p === '/api/practice/rating-events' && m === 'GET') {

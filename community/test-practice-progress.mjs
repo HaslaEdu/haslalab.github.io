@@ -4,6 +4,8 @@ import {DatabaseSync} from 'node:sqlite';
 import {createPracticeRouter, updateRating, ratingStep, stepRating, mergeState, START, dailyUpdate, dailyStart, dailyBounds, dailyK, LEVEL_STEPS, DAILY_RATED_PER_DAY} from './src/practice-progress.js';
 import {itemPriorReport} from './src/practice-progress.js';
 import {usePriors} from './src/item-priors.js';
+import {usePriorsForTest} from './src/practice-obs.js';
+usePriorsForTest(new Map());
 /* these tests count on the step formula: no labelled priors unless a test sets its own */
 const NO_PRIORS={v:'none',n:0,p:{}};usePriors(NO_PRIORS);
 
