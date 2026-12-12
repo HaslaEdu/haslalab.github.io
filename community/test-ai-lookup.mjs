@@ -82,8 +82,7 @@ test('lookup by id or link, by contest-year-problem and by Korean exam number', 
   assert.match(r.hits[0].paper, /^https:\/\/haslalab-pdf\.haslalab\.workers\.dev\/pdf\/IPhO_2019_T1/);
   assert.match(r.hits[0].solutionPdf, /^https:\/\/haslalab-pdf\.haslalab\.workers\.dev\/pdf\//);
   r = await lookupProblems({text: 'USAPhO 2021 A3 풀이 알려줘'});
-  assert.equal(r.hits[0].id, 'usapho-2021-T');
-  assert.match(r.hits[0].note, /A3 is inside this paper/);
+  assert.equal(r.hits[0].id, 'usapho-2021-T-QA3', 'the paper is split into its questions; A3 is one of them');
   r = await lookupProblems({text: 'IPhO 2026 언제 열려?'});
   assert.equal(r.explicit, false, 'a contest and year alone is a paper, not a named problem');
   assert.equal(r.from, 'paper');

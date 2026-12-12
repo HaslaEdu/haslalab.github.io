@@ -214,6 +214,8 @@ function archiveRef(text, comp) {
   const codes = pc.codes.map(c => c.toLowerCase());
   let hits = [];
   for (const c of codes) { hits = all.filter(r => r.code.toLowerCase() === c); if (hits.length) break; }
+  /* a paper split into questions: «USAPhO 2021 A3» is its question T-QA3 */
+  if (!hits.length) for (const c of codes) { hits = all.filter(r => r.code.toLowerCase().endsWith('-q' + c)); if (hits.length) break; }
   if (!hits.length) hits = all.filter(r => codes.some(c => r.code.toLowerCase().startsWith(c) && /^[a-d]$/.test(r.code.toLowerCase().slice(c.length))));
   /* «USAPhO 2021 A3»: the site keeps that year as one paper; the problem is a part of it */
   if (!hits.length) hits = all.filter(r => r.whole || r.code === 'T' || /^[A-Z]?$/.test(r.code)).map(r => ({...r, note: `${pc.label} is inside this paper`}));
