@@ -35,8 +35,10 @@ function list(THEORY,only){
     for(const [y,v] of Object.entries(THEORY[c]||{})){
       const probs=v.p||[];
       if(probs.length)for(const [code,title] of probs){
-        const f=v.f?.[code]||v.f?.T||{};
-        out.push({id:`${c}-${y}-${code}`,c,y,code,title:String(title),f,paper:f.papers?.en||f.paper||'',whole:!v.f?.[code]&&!!v.f?.T});
+        /* a numbered problem of a lettered paper (OPhO's invitational Ti1, Ti2 … in its paper Ti) is in that paper, not the open one */
+        const part=String(code).replace(/\d+$/,''),own=v.f?.[code]||(part&&part!==code?v.f?.[part]:null);
+        const f=own||v.f?.T||{};
+        out.push({id:`${c}-${y}-${code}`,c,y,code,title:String(title),f,paper:f.papers?.en||f.paper||'',whole:!v.f?.[code]&&!!(own||v.f?.T)});
       }
       else for(const [code,f] of Object.entries(v.f||{})){
         if(!/^T/.test(code)||!(f.paper||f.papers))continue;
