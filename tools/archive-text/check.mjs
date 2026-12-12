@@ -30,7 +30,9 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 export function batchIndex(dir = path.join(HERE, 'batches')) {
   const map = new Map();
   if (!fs.existsSync(dir)) return map;
-  for (const f of fs.readdirSync(dir).filter(f => /\.jsonl$/.test(f))) {
+  // fix-* batches re-list ids an older batch could not finish; read them last so they win.
+  const files = fs.readdirSync(dir).filter(f => /\.jsonl$/.test(f)).sort((a, b) => (a.startsWith('fix-') - b.startsWith('fix-')) || (a < b ? -1 : a > b ? 1 : 0));
+  for (const f of files) {
     const batch = f.replace(/\.jsonl$/, '');
     fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach(l => {
       if (!l.trim()) return;
