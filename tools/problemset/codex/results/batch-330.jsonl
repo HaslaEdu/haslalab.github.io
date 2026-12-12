@@ -1,0 +1,147 @@
+{"id": "eotvos-2000-T-Q1", "field": "mechanics", "tags": ["rope", "friction-free contact", "statics"], "rating": 1800, "why": "Requires the rope's tension profile on a smooth cylinder and the condition that the normal force stays non-negative around the whole wrap.", "read": "paper"}
+{"id": "eotvos-2000-T-Q2", "field": "thermal", "tags": ["vapor pressure", "phase equilibrium"], "rating": 1600, "why": "Short but subtle: the pressure is fixed by saturation at the coldest point once the air is expelled.", "read": "paper"}
+{"id": "eotvos-2000-T-Q3", "field": "optics", "tags": ["diffraction grating", "interference"], "rating": 1800, "why": "Must treat alternating slit widths as a superposition of two gratings and sketch the missing and weak orders in both limits.", "read": "paper"}
+{"id": "eotvos-2004-T-Q1", "field": "mechanics", "tags": ["elasticity", "beam bending"], "rating": 1700, "why": "Qualitative bending-moment reasoning for a curved wire under two mountings, with no formula handed over.", "read": "paper"}
+{"id": "eotvos-2004-T-Q2", "field": "thermal", "tags": ["ideal gas", "vapor pressure"], "rating": 1800, "why": "Combines escaping air, water vapour partial pressure from a table and the final half-filled tube in a non-routine estimate.", "read": "paper"}
+{"id": "eotvos-2004-T-Q3", "field": "em", "tags": ["magnetic field", "two-body motion"], "rating": 2100, "why": "Two interacting electrons in a magnetic field: finding constant-separation motion and the one-kick case needs centre-of-mass separation and careful drift analysis.", "read": "paper"}
+{"id": "eotvos-2018-T-Q1", "field": "mechanics", "tags": ["rotating fluid", "surface tension"], "rating": 2100, "why": "Rotating zero-g fluid gives a radial pressure gradient; balancing it with surface tension to find an elongated bubble's dimensions is non-standard.", "read": "paper"}
+{"id": "eotvos-2018-T-Q2", "field": "thermal", "tags": ["internal energy", "gas mixture"], "rating": 1500, "why": "Semi-permeable walls mean the monatomic gas leaves as it is heated; bookkeeping of moles and heat is the only trap.", "read": "paper"}
+{"id": "eotvos-2018-T-Q3", "field": "em", "tags": ["induction", "rolling"], "rating": 2000, "why": "Induced azimuthal E field acts on an off-axis charged cylinder; torque versus force balance with rolling gives a ratio-dependent direction.", "read": "paper"}
+{"id": "eotvos-2019-T-Q1", "field": "thermal", "tags": ["heat conduction", "adiabatic piston"], "rating": 1900, "why": "Equilibrium state plus a time-dependent volume from a first-order differential equation coupling heat flow and pressure balance.", "read": "paper"}
+{"id": "eotvos-2019-T-Q2", "field": "em", "tags": ["induction", "resistor network"], "rating": 1900, "why": "Must find emfs in each cube face from the field components and solve the wire network by symmetry and superposition.", "read": "paper"}
+{"id": "eotvos-2019-T-Q3", "field": "waves", "tags": ["string waves", "reflection", "damping"], "rating": 1700, "why": "Standard travelling wave and power, then an impedance-matching boundary condition for the damped end.", "read": "paper"}
+{"id": "eotvos-2024-T-Q1", "field": "mechanics", "tags": ["elastic energy", "instability", "manometer"], "rating": 2000, "why": "Pressure from the given elastic energy is non-monotonic in radius, so the observed behaviour must be read as passing the pressure maximum.", "read": "paper"}
+{"id": "eotvos-2024-T-Q2", "field": "em", "tags": ["eddy currents", "magnetic damping"], "rating": 2000, "why": "Sketching the induced current pattern in a spinning tube and deriving the exponential spin-down from the resulting torque.", "read": "paper"}
+{"id": "eotvos-2024-T-Q3", "field": "optics", "tags": ["thin lenses", "image formation"], "rating": 1700, "why": "Lens arrangement giving unit magnification with an erect image, then explaining the hidden region qualitatively.", "read": "paper"}
+{"id": "fma-1997-T-Q1", "field": "mechanics", "tags": ["newton's laws", "tension"], "rating": 900, "why": "Routine chain of blocks with and without friction.", "read": "paper"}
+{"id": "fma-1997-T-Q2", "field": "mechanics", "tags": ["incline", "projectile"], "rating": 1000, "why": "Two-step incline-plus-projectile calculation with given numbers.", "read": "paper"}
+{"id": "fma-1997-T-Q3", "field": "mechanics", "tags": ["rigid body", "collisions", "friction"], "rating": 1300, "why": "Bounce with spin converted to translation needs angular momentum about the contact point and an energy factor.", "read": "paper"}
+{"id": "fma-1997-T-Q4", "field": "mechanics", "tags": ["orbit", "perturbation"], "rating": 1300, "why": "Guided first-order expansion of a perturbed circular orbit to estimate Mercury's precession.", "read": "paper"}
+{"id": "fma-1998-T-Q1", "field": "mechanics", "tags": ["rotation", "projectile"], "rating": 1100, "why": "Tangential launch of a chip and conservation of angular momentum of the disc, all short steps.", "read": "paper"}
+{"id": "fma-1998-T-Q2", "field": "mechanics", "tags": ["spring", "friction"], "rating": 1200, "why": "Energy with friction for maximum stretch plus period of a two-mass spring system.", "read": "paper"}
+{"id": "fma-1998-T-Q3", "field": "mechanics", "tags": ["pendulum", "energy", "tension"], "rating": 1400, "why": "Two-bead rigid pendulum: energy with constrained speeds, then tension in each segment as a function of angle to find the break point.", "read": "paper"}
+{"id": "fma-1998-T-Q4", "field": "mechanics", "tags": ["orbit", "kepler's laws"], "rating": 1200, "why": "Kepler's third law and a small-change differential for a geosynchronous satellite's drift.", "read": "paper"}
+{"id": "fma-1999-T-Q1", "field": "mechanics", "tags": ["projectile", "non-inertial frame"], "rating": 1100, "why": "Projectile in a uniformly accelerating train treated in the train frame.", "read": "paper"}
+{"id": "fma-1999-T-Q2", "field": "mechanics", "tags": ["loop", "rolling"], "rating": 1100, "why": "Normal force in a loop for a sliding block and a rolling sphere via energy.", "read": "paper"}
+{"id": "fma-1999-T-Q3", "field": "mechanics", "tags": ["elastic collision", "pendulum"], "rating": 1200, "why": "Equal rebound heights fix the mass ratio; second collision is qualitative.", "read": "paper"}
+{"id": "fma-1999-T-Q4", "field": "mechanics", "tags": ["rigid body", "non-inertial frame"], "rating": 1400, "why": "Door swinging shut under the car's acceleration needs a pseudo-force energy argument for a rotating rod.", "read": "paper"}
+{"id": "fma-2000-T-Q1", "field": "mechanics", "tags": ["projectile", "rotation"], "rating": 1000, "why": "Uniform angular acceleration and a projectile with given numbers.", "read": "paper"}
+{"id": "fma-2000-T-Q2", "field": "mechanics", "tags": ["non-inertial frame", "friction"], "rating": 1300, "why": "String angle in an accelerating cart on an incline gives acceleration and friction coefficient.", "read": "paper"}
+{"id": "fma-2000-T-Q3", "field": "mechanics", "tags": ["rigid body", "inelastic collision"], "rating": 1100, "why": "Rod pendulum energy, angular momentum in the collision, then the swing angle.", "read": "paper"}
+{"id": "fma-2000-T-Q4", "field": "mechanics", "tags": ["pendulum", "tension", "constraint"], "rating": 1300, "why": "String wrapping round a peg: energy gives tension as a function of height, then the peg's force components.", "read": "paper"}
+{"id": "fma-2001-T-Q1", "field": "mechanics", "tags": ["angular momentum", "central force"], "rating": 1300, "why": "Pulled string with constant radial speed: angular momentum conservation gives v(r), v(t), force and work.", "read": "paper"}
+{"id": "fma-2001-T-Q2", "field": "mechanics", "tags": ["gravitation", "simple harmonic motion"], "rating": 1300, "why": "Linearising gravity between two asteroids to get SHM of a probe, and its speed at the centre.", "read": "paper"}
+{"id": "fma-2001-T-Q3", "field": "mechanics", "tags": ["friction", "kinematics"], "rating": 1100, "why": "Vertical bead with constant friction: piecewise kinematics and total path length.", "read": "paper"}
+{"id": "fma-2001-T-Q4", "field": "mechanics", "tags": ["projectile", "elastic collision"], "rating": 1300, "why": "Two projectiles meeting at the apex, then a 2D elastic collision of equal masses.", "read": "paper"}
+{"id": "fma-2002-T-Q1", "field": "mechanics", "tags": ["rocket", "variable gravity"], "rating": 1300, "why": "Energy balance for a powered landing with constant and with inverse-square gravity.", "read": "paper"}
+{"id": "fma-2002-T-Q2", "field": "waves", "tags": ["oscillation", "period"], "rating": 1100, "why": "Piecewise constant force gives uniformly accelerated segments for the period.", "read": "paper"}
+{"id": "fma-2002-T-Q3", "field": "mechanics", "tags": ["relative motion", "friction"], "rating": 1300, "why": "Relative displacement of a projectile and a glider on an incline with and without friction.", "read": "paper"}
+{"id": "fma-2002-T-Q4", "field": "mechanics", "tags": ["statics", "tipping", "friction"], "rating": 1300, "why": "Tipping condition fixes the friction coefficient, then the no-slide angle range.", "read": "paper"}
+{"id": "fma-2003-T-Q1", "field": "mechanics", "tags": ["friction", "work"], "rating": 1100, "why": "Position-dependent friction work from a graph and the stopping distance.", "read": "paper"}
+{"id": "fma-2003-T-Q2", "field": "mechanics", "tags": ["kinematics", "free fall"], "rating": 1100, "why": "Two cannonballs meeting with a velocity ratio condition, algebraic kinematics.", "read": "paper"}
+{"id": "fma-2003-T-Q3", "field": "mechanics", "tags": ["moment of inertia", "rolling"], "rating": 1200, "why": "Parallel-axis bookkeeping for a disk with holes, rolling and physical pendulum.", "read": "paper"}
+{"id": "fma-2003-T-Q4", "field": "mechanics", "tags": ["rolling", "friction"], "rating": 1300, "why": "Cylinder on a moving belt: angular momentum about the contact line gives the final speed for different shapes.", "read": "paper"}
+{"id": "fma-2004-T-Q1", "field": "mechanics", "tags": ["kinematics", "graphs"], "rating": 900, "why": "Reading an a-t graph to v-t and finding the return time.", "read": "paper"}
+{"id": "fma-2004-T-Q2", "field": "astro", "tags": ["binary motion", "exoplanets"], "rating": 1000, "why": "Stellar wobble speed from centre-of-mass orbit and a numerical detection limit.", "read": "paper"}
+{"id": "fma-2004-T-Q3", "field": "mechanics", "tags": ["statics", "non-inertial frame"], "rating": 1300, "why": "Board leaning in an accelerating truck: friction and tipping limits in both directions.", "read": "paper"}
+{"id": "fma-2004-T-Q4", "field": "mechanics", "tags": ["rigid body", "elastic collision"], "rating": 1400, "why": "Elastic collision with a free dumbbell using linear momentum, angular momentum and energy together.", "read": "paper"}
+{"id": "fma-2005-T-Q1", "field": "mechanics", "tags": ["projectile", "explosion"], "rating": 1100, "why": "Cliff projectile then explosion at the apex with momentum conservation.", "read": "paper"}
+{"id": "fma-2005-T-Q2", "field": "mechanics", "tags": ["gravitation", "angular momentum"], "rating": 1200, "why": "Energy and angular momentum for grazing incidence on a planet.", "read": "paper"}
+{"id": "fma-2005-T-Q3", "field": "mechanics", "tags": ["spring", "friction"], "rating": 1200, "why": "Damped-by-friction spring oscillation tracked half-cycle by half-cycle until it sticks.", "read": "paper"}
+{"id": "fma-2005-T-Q4", "field": "mechanics", "tags": ["rotation", "work"], "rating": 1200, "why": "Free disk pulled by a cord: translation and rotation from the same force and the work in one turn.", "read": "paper"}
+{"id": "fma-2006-T-Q1", "field": "mechanics", "tags": ["circular motion", "kinematics"], "rating": 1300, "why": "Car with constant jerk on a circle; the angle condition between a and v gives the angle swept.", "read": "paper"}
+{"id": "fma-2006-T-Q2", "field": "mechanics", "tags": ["elastic collision", "loop"], "rating": 1200, "why": "Elastic collision followed by a just-complete loop, energy and momentum chained.", "read": "paper"}
+{"id": "fma-2006-T-Q3", "field": "waves", "tags": ["oscillation", "rigid body"], "rating": 1100, "why": "Translational and rotational modes of a rod on two springs give the period ratio.", "read": "paper"}
+{"id": "fma-2006-T-Q4", "field": "mechanics", "tags": ["tides", "roche limit"], "rating": 1300, "why": "Normal force on a tidally locked asteroid with centrifugal and tidal terms expanded to first order.", "read": "paper"}
+{"id": "fma-2007-T-Q1", "field": "mechanics", "tags": ["kinematics"], "rating": 800, "why": "Set y component to zero in a given position vector.", "read": "paper"}
+{"id": "fma-2007-T-Q2", "field": "mechanics", "tags": ["kinematics", "graphs"], "rating": 800, "why": "Slope of a v-t graph.", "read": "paper"}
+{"id": "fma-2007-T-Q3", "field": "mechanics", "tags": ["kinematics"], "rating": 800, "why": "Average velocity from a quadratic x(t).", "read": "paper"}
+{"id": "fma-2007-T-Q4", "field": "mechanics", "tags": ["free fall"], "rating": 800, "why": "Odd-number ratio of distances in successive seconds.", "read": "paper"}
+{"id": "fma-2007-T-Q5", "field": "mechanics", "tags": ["friction", "newton's laws"], "rating": 800, "why": "Conceptual: static friction accelerates the crate.", "read": "paper"}
+{"id": "fma-2007-T-Q6", "field": "mechanics", "tags": ["kinematics"], "rating": 800, "why": "Integrate a given velocity.", "read": "paper"}
+{"id": "fma-2007-T-Q7", "field": "mechanics", "tags": ["kinetic energy"], "rating": 800, "why": "Kinetic energy scales with v squared.", "read": "paper"}
+{"id": "fma-2007-T-Q8", "field": "mechanics", "tags": ["gravitation", "potential energy"], "rating": 800, "why": "Potential energy scales as 1/r.", "read": "paper"}
+{"id": "fma-2007-T-Q9", "field": "mechanics", "tags": ["centre of mass", "momentum"], "rating": 1000, "why": "No horizontal external force so the centre of mass moves only vertically, a common trap.", "read": "paper"}
+{"id": "fma-2007-T-Q10", "field": "mechanics", "tags": ["torque", "moment of inertia"], "rating": 900, "why": "Equal angular accelerations from torques on wheels of different radii.", "read": "paper"}
+{"id": "fma-2007-T-Q11", "field": "mechanics", "tags": ["rotation", "kinetic energy"], "rating": 1000, "why": "Same torque, different moments of inertia: kinetic energy after a fixed time scales as 1/I.", "read": "paper"}
+{"id": "fma-2007-T-Q12", "field": "mechanics", "tags": ["statics", "torque"], "rating": 900, "why": "Balance torques of a rock and a uniform stick.", "read": "paper"}
+{"id": "fma-2007-T-Q13", "field": "mechanics", "tags": ["elastic collision", "graphs"], "rating": 900, "why": "Equal masses exchange momentum; pick the graph.", "read": "paper"}
+{"id": "fma-2007-T-Q14", "field": "mechanics", "tags": ["friction", "rolling"], "rating": 900, "why": "Driven wheels get forward friction, free wheels backward.", "read": "paper"}
+{"id": "fma-2007-T-Q15", "field": "mechanics", "tags": ["pulley", "rotation"], "rating": 900, "why": "Disk pulley with a hanging mass, one equation set.", "read": "paper"}
+{"id": "fma-2007-T-Q16", "field": "mechanics", "tags": ["collisions", "momentum"], "rating": 1000, "why": "Momentum conservation in the brief collision with given velocities.", "read": "paper"}
+{"id": "fma-2007-T-Q17", "field": "mechanics", "tags": ["projectile", "acceleration components"], "rating": 1100, "why": "Tangential versus normal components of g along a projectile path, with a time check.", "read": "paper"}
+{"id": "fma-2007-T-Q18", "field": "mechanics", "tags": ["friction", "energy"], "rating": 1000, "why": "Energy balance on a frictional incline after a frictionless drop.", "read": "paper"}
+{"id": "fma-2007-T-Q19", "field": "mechanics", "tags": ["nonlinear spring", "energy"], "rating": 1100, "why": "Energy with an x-squared spring force on an incline pulley setup.", "read": "paper"}
+{"id": "fma-2007-T-Q20", "field": "mechanics", "tags": ["kinetic energy", "collisions"], "rating": 900, "why": "Repeated halving of kinetic energy and the speed factor.", "read": "paper"}
+{"id": "fma-2007-T-Q21", "field": "mechanics", "tags": ["moment of inertia", "scaling"], "rating": 900, "why": "Moment of inertia scales as R^5 at fixed density.", "read": "paper"}
+{"id": "fma-2007-T-Q22", "field": "mechanics", "tags": ["work", "momentum"], "rating": 1000, "why": "Same work, different masses: momentum scales as sqrt(m).", "read": "paper"}
+{"id": "fma-2007-T-Q23", "field": "mechanics", "tags": ["circular motion", "normal force"], "rating": 900, "why": "Normal force at the equator reduced by the centripetal term.", "read": "paper"}
+{"id": "fma-2007-T-Q24", "field": "mechanics", "tags": ["projectile", "constant force"], "rating": 1000, "why": "Total force along the launch line returns the ball to the start.", "read": "paper"}
+{"id": "fma-2007-T-Q25", "field": "waves", "tags": ["buoyancy", "oscillation"], "rating": 1000, "why": "Buoyant restoring force gives the bobbing period.", "read": "paper"}
+{"id": "fma-2007-T-Q26", "field": "mechanics", "tags": ["friction", "kinematics"], "rating": 900, "why": "Acceleration from distance and time gives the friction coefficient.", "read": "paper"}
+{"id": "fma-2007-T-Q27", "field": "mechanics", "tags": ["angular momentum", "rotating frame"], "rating": 1100, "why": "Moving astronauts to the hub changes the spin rate via angular momentum.", "read": "paper"}
+{"id": "fma-2007-T-Q28", "field": "mechanics", "tags": ["statics", "friction", "tipping"], "rating": 1200, "why": "Torque balance about the centre of mass for a braking bike with skidding wheels.", "read": "paper"}
+{"id": "fma-2007-T-Q29", "field": "mechanics", "tags": ["statics", "tipping"], "rating": 1100, "why": "Front-wheel lift condition for deceleration.", "read": "paper"}
+{"id": "fma-2007-T-Q30", "field": "mechanics", "tags": ["statics", "friction"], "rating": 1300, "why": "Unequal friction coefficients require solving the normal forces with the tipping condition.", "read": "paper"}
+{"id": "fma-2007-T-Q31", "field": "mechanics", "tags": ["moment of inertia"], "rating": 900, "why": "Rod moment of inertia gives L/d directly.", "read": "paper"}
+{"id": "fma-2007-T-Q32", "field": "waves", "tags": ["physical pendulum"], "rating": 1100, "why": "Parallel axis theorem for a physical pendulum frequency.", "read": "paper"}
+{"id": "fma-2007-T-Q33", "field": "waves", "tags": ["physical pendulum", "optimisation"], "rating": 1200, "why": "Maximising the physical pendulum frequency over pivot position.", "read": "paper"}
+{"id": "fma-2007-T-Q34", "field": "mechanics", "tags": ["angular momentum", "constraint"], "rating": 1300, "why": "Rope wrapping round a fixed cylinder: speed is conserved but angular momentum is not, a classic trap.", "read": "paper"}
+{"id": "fma-2007-T-Q35", "field": "mechanics", "tags": ["kinetic energy", "constraint"], "rating": 1000, "why": "Tension does no work, so the speed is unchanged.", "read": "paper"}
+{"id": "fma-2007-T-Q36", "field": "mechanics", "tags": ["tension", "circular motion"], "rating": 1200, "why": "Breaking condition with constant speed gives the remaining rope length.", "read": "paper"}
+{"id": "fma-2007-T-Q37", "field": "mechanics", "tags": ["collisions", "spring"], "rating": 1300, "why": "Compare inelastic and elastic collisions against a breaking cord to fix the speed ratio.", "read": "paper"}
+{"id": "fma-2007-T-Q38", "field": "mechanics", "tags": ["collisions", "energy"], "rating": 1200, "why": "Energy bookkeeping after an elastic collision and cord breaking.", "read": "paper"}
+{"id": "fma-2008-T1-Q1", "field": "mechanics", "tags": ["kinematics"], "rating": 800, "why": "One-step constant-acceleration formula.", "read": "paper"}
+{"id": "fma-2008-T1-Q2", "field": "mechanics", "tags": ["vectors", "displacement"], "rating": 800, "why": "Space diagonal of a cube.", "read": "paper"}
+{"id": "fma-2008-T1-Q3", "field": "mechanics", "tags": ["kinematics", "graphs"], "rating": 800, "why": "Slope of an x-t graph.", "read": "paper"}
+{"id": "fma-2008-T1-Q4", "field": "mechanics", "tags": ["kinematics", "graphs"], "rating": 800, "why": "Area under a v-t graph.", "read": "paper"}
+{"id": "fma-2008-T1-Q5", "field": "mechanics", "tags": ["kinematics", "graphs"], "rating": 800, "why": "Match v-t slopes to an a-t graph.", "read": "paper"}
+{"id": "fma-2008-T1-Q6", "field": "mechanics", "tags": ["projectile"], "rating": 800, "why": "Range scales with sin 2θ.", "read": "paper"}
+{"id": "fma-2008-T1-Q7", "field": "mechanics", "tags": ["momentum", "inelastic collision"], "rating": 800, "why": "One-line momentum conservation.", "read": "paper"}
+{"id": "fma-2008-T1-Q8", "field": "mechanics", "tags": ["circular motion", "friction"], "rating": 900, "why": "Wall friction must support the rider's weight.", "read": "paper"}
+{"id": "fma-2008-T1-Q9", "field": "mechanics", "tags": ["momentum conservation"], "rating": 900, "why": "Pick the correct component equations.", "read": "paper"}
+{"id": "fma-2008-T1-Q10", "field": "mechanics", "tags": ["data analysis", "newton's laws"], "rating": 1000, "why": "Slope of force versus acceleration data gives mass.", "read": "paper"}
+{"id": "fma-2008-T1-Q11", "field": "mechanics", "tags": ["data analysis", "friction"], "rating": 1100, "why": "Intercept of force versus acceleration data gives the friction coefficient.", "read": "paper"}
+{"id": "fma-2008-T1-Q12", "field": "mechanics", "tags": ["parallel axis theorem"], "rating": 900, "why": "Kinetic energy scales with moment of inertia about the new axis.", "read": "paper"}
+{"id": "fma-2008-T1-Q13", "field": "waves", "tags": ["simple harmonic motion"], "rating": 900, "why": "Amplitude scales as 1/sqrt(k) for fixed initial speed.", "read": "paper"}
+{"id": "fma-2008-T1-Q14", "field": "mechanics", "tags": ["angular momentum", "energy"], "rating": 1000, "why": "Fixed angular momentum makes energy proportional to angular velocity.", "read": "paper"}
+{"id": "fma-2008-T1-Q15", "field": "mechanics", "tags": ["statics", "tipping"], "rating": 1100, "why": "Torque balance about a table leg for the tipping threshold.", "read": "paper"}
+{"id": "fma-2008-T1-Q16", "field": "mechanics", "tags": ["spring", "newton's laws"], "rating": 900, "why": "Write the acceleration of a mass on a vertical spring.", "read": "paper"}
+{"id": "fma-2008-T1-Q17", "field": "mechanics", "tags": ["non-inertial frame", "spring"], "rating": 900, "why": "Extra spring extension from the box's acceleration.", "read": "paper"}
+{"id": "fma-2008-T1-Q18", "field": "mechanics", "tags": ["gravitation", "scaling"], "rating": 1100, "why": "Potential at the centre of a ring scales as mass over radius, so the speed is unchanged.", "read": "paper"}
+{"id": "fma-2008-T1-Q19", "field": "mechanics", "tags": ["power", "kinematics"], "rating": 1100, "why": "Constant power gives v proportional to sqrt(t), hence a scaling for acceleration.", "read": "paper"}
+{"id": "fma-2008-T1-Q20", "field": "mechanics", "tags": ["elasticity", "dimensional analysis"], "rating": 1000, "why": "Eliminate implausible beam-deflection formulas by limiting cases.", "read": "paper"}
+{"id": "fma-2008-T1-Q21", "field": "mechanics", "tags": ["momentum", "decay"], "rating": 1000, "why": "Two-body decays fix speeds, three-body ones do not.", "read": "paper"}
+{"id": "fma-2008-T1-Q22", "field": "mechanics", "tags": ["inelastic collision", "loop"], "rating": 900, "why": "Momentum in the collision then the loop condition.", "read": "paper"}
+{"id": "fma-2008-T1-Q23", "field": "mechanics", "tags": ["gravitation", "scaling"], "rating": 1000, "why": "At equal density only the surface-orbit period is size independent.", "read": "paper"}
+{"id": "fma-2008-T1-Q24", "field": "mechanics", "tags": ["collisions", "series"], "rating": 1000, "why": "Geometric series of bounce times.", "read": "paper"}
+{"id": "fma-2008-T1-Q25", "field": "mechanics", "tags": ["orbit", "kepler's laws"], "rating": 1200, "why": "Energy and angular momentum give the perihelion of the slower satellite.", "read": "paper"}
+{"id": "fma-2008-T2-Q1", "field": "em", "tags": ["electrostatics", "simple harmonic motion"], "rating": 1200, "why": "Field inside a uniformly charged sphere gives SHM: energy and a quarter period.", "read": "paper"}
+{"id": "fma-2008-T2-Q2", "field": "mechanics", "tags": ["rolling", "impulse", "friction"], "rating": 1300, "why": "Impulse above centre gives spin; friction brings it to rolling, find the final speed and the no-slip height.", "read": "paper"}
+{"id": "fma-2008-T2-Q3", "field": "mechanics", "tags": ["friction", "circular motion"], "rating": 1500, "why": "Wall normal force from centripetal motion makes friction energy-dependent, leading to an exponential decay in angle.", "read": "paper"}
+{"id": "fma-2008-T2-Q4", "field": "mechanics", "tags": ["constraint", "normal force"], "rating": 1600, "why": "Beads on a hoop: maximise the upward pull of the beads over angle to keep the hoop down.", "read": "paper"}
+{"id": "fma-2009-T1-Q1", "field": "mechanics", "tags": ["impulse", "pressure"], "rating": 800, "why": "Average force from momentum change over a contact area.", "read": "paper"}
+{"id": "fma-2009-T1-Q2", "field": "mechanics", "tags": ["elastic collisions"], "rating": 1000, "why": "Equal-mass elastic collisions exchange velocities; track the centre block.", "read": "paper"}
+{"id": "fma-2009-T1-Q3", "field": "mechanics", "tags": ["inelastic collisions"], "rating": 1100, "why": "Order of perfectly inelastic collisions decides where the merged blocks end up.", "read": "paper"}
+{"id": "fma-2009-T1-Q4", "field": "mechanics", "tags": ["newton's laws"], "rating": 800, "why": "Normal force in an accelerating rocket.", "read": "paper"}
+{"id": "fma-2009-T1-Q5", "field": "mechanics", "tags": ["angular momentum", "orbits"], "rating": 900, "why": "Compare angular momenta of orbits from a figure.", "read": "paper"}
+{"id": "fma-2009-T1-Q6", "field": "mechanics", "tags": ["energy", "projectile"], "rating": 900, "why": "Speed at a height depends only on energy, not angle.", "read": "paper"}
+{"id": "fma-2009-T1-Q7", "field": "mechanics", "tags": ["kinematics"], "rating": 800, "why": "One-step constant-acceleration formula.", "read": "paper"}
+{"id": "fma-2009-T1-Q8", "field": "mechanics", "tags": ["rotation", "graphs"], "rating": 800, "why": "Slope of an angular velocity graph.", "read": "paper"}
+{"id": "fma-2009-T1-Q9", "field": "mechanics", "tags": ["rotation", "graphs"], "rating": 900, "why": "Net angle from the area under an angular velocity graph.", "read": "paper"}
+{"id": "fma-2009-T1-Q10", "field": "mechanics", "tags": ["free fall", "relative motion"], "rating": 800, "why": "Relative velocity of two apples is constant.", "read": "paper"}
+{"id": "fma-2009-T1-Q11", "field": "mechanics", "tags": ["work-energy theorem"], "rating": 900, "why": "Work from velocity change read off an acceleration graph.", "read": "paper"}
+{"id": "fma-2009-T1-Q12", "field": "mechanics", "tags": ["work", "energy"], "rating": 900, "why": "Work to lift Robin is about mgh.", "read": "paper"}
+{"id": "fma-2009-T1-Q13", "field": "mechanics", "tags": ["torque", "statics"], "rating": 900, "why": "Balance condition and identifying the largest torque.", "read": "paper"}
+{"id": "fma-2009-T1-Q14", "field": "mechanics", "tags": ["conservation laws"], "rating": 1000, "why": "Which quantity survives an embedded-bullet collision with a hanging block over the whole interval.", "read": "paper"}
+{"id": "fma-2009-T1-Q15", "field": "mechanics", "tags": ["friction", "newton's laws"], "rating": 900, "why": "Constant-speed drag with an angled pull.", "read": "paper"}
+{"id": "fma-2009-T1-Q16", "field": "waves", "tags": ["two-body oscillation"], "rating": 1000, "why": "Reduced mass sets the frequency of two masses on a spring.", "read": "paper"}
+{"id": "fma-2009-T1-Q17", "field": "mechanics", "tags": ["units", "measurement"], "rating": 1000, "why": "Which quantities are fixed by a kilogram and a frequency standard alone.", "read": "paper"}
+{"id": "fma-2009-T1-Q18", "field": "waves", "tags": ["pendulum", "period"], "rating": 1000, "why": "Half periods with the full and shortened pendulum lengths.", "read": "paper"}
+{"id": "fma-2009-T1-Q19", "field": "mechanics", "tags": ["projectile"], "rating": 900, "why": "Maximum height at 45 degrees is a quarter of the range.", "read": "paper"}
+{"id": "fma-2009-T1-Q20", "field": "mechanics", "tags": ["inelastic collision"], "rating": 900, "why": "Vector momentum conservation in 2D.", "read": "paper"}
+{"id": "fma-2009-T1-Q21", "field": "mechanics", "tags": ["gravitation", "potential energy"], "rating": 800, "why": "Mutual potential energy of two masses.", "read": "paper"}
+{"id": "fma-2009-T1-Q22", "field": "mechanics", "tags": ["binary stars", "kepler's laws"], "rating": 1100, "why": "Two-body orbit period with reduced geometry.", "read": "paper"}
+{"id": "fma-2009-T1-Q23", "field": "waves", "tags": ["simple harmonic motion", "power"], "rating": 1100, "why": "Power F·v peaks at an eighth of the period.", "read": "paper"}
+{"id": "fma-2009-T1-Q24", "field": "mechanics", "tags": ["statics", "tipping", "friction"], "rating": 1100, "why": "Compare tipping and sliding angles on an incline.", "read": "paper"}
+{"id": "fma-2009-T1-Q25", "field": "mechanics", "tags": ["angular impulse", "friction"], "rating": 1200, "why": "Equal and opposite friction impulses stop both discs, so angular momentum to radius ratio must match.", "read": "paper"}
