@@ -757,7 +757,8 @@
      every problem of the paper; the reader's language when the text has it, else English, else the paper's own */
   const paperTexts=new Map();
   /* the archive text's **bold** and *italic*, outside $…$ math */
-  const mdLite=h=>h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(>])\*([^*\s][^*]*?)\*(?=[\s.,;:)!?<]|$)/g,'$1<i>$2</i>')).join('');
+  /* bold may hold inline math (**(2) Motion in a field $\vec B$**); italics only in plain text */
+  const mdLite=h=>h.replace(/\*\*((?:\$[^$]*\$|[^*$])+?)\*\*/g,'<b>$1</b>').split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/(^|[\s(>])\*([^*\s][^*]*?)\*(?=[\s.,;:)!?<]|$)/g,'$1<i>$2</i>')).join('');
   async function paperText(item,dir='paper-text'){
     const m=String(item.id).match(/^(.*)-Q([0-9A-Za-z.]+)$/),base=m?m[1]:item.id,key=dir+'/'+base;
     if(!paperTexts.has(key))paperTexts.set(key,fetch('practice/'+dir+'/'+encodeURIComponent(base)+'.json').then(r=>r.ok?r.json():null).catch(()=>null));

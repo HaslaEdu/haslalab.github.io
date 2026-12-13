@@ -16,7 +16,7 @@ if (!files.length) files = fs.readdirSync(RES).filter(f => f.endsWith('.jsonl'))
 const index = batchIndex(path.join(HERE, 'batches'));
 let bad = 0, recs = 0, probs = 0;
 for (const f of files) {
-  const batch = path.basename(f).split('.')[0], seen = new Set();
+  const batch = path.basename(f).split('.')[0].replace(/-b$/, ''), seen = new Set();   /* <batch>-b.jsonl: a second file for the same batch */
   fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
     if (!l.trim()) return;
     let rec; try { rec = JSON.parse(l); } catch { console.log(`ERROR ${batch}:${i + 1}: not JSON`); bad++; return; }

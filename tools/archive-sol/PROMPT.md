@@ -76,6 +76,26 @@ order. The record has the shape of an archive-text record with `"format":"archiv
 - Translation: same register as the statements. Korean solutions in the usual style (…이다, …이므로, …를 얻는다).
   Do not add steps, explanations or corrections; keep printed errors in the original and add a note.
 
+### Cases the pilot met
+
+- **A sub-question with no printed solution:** keep the record `complete`, add a block for that label saying so
+  (`"No solution is printed for this part."` / `"이 소문항의 풀이는 실려 있지 않다."`) and a note.
+- **Labels:** use the statement record's labels. If the solution prints another label (`h)` for the statement's
+  `(g)`), use the statement's and say so in `notes`. Sub-parts the statement keeps under one label stay in that
+  label's block. An alternative solution printed after the main one goes in a last block with `label: null`,
+  starting `**Alternative solution**` / `**다른 풀이**`.
+- **Missing fonts:** run `pdffonts <pdf>` (the PDF is in `$WORK/<id>/`) and watch `pdftoppm`'s warnings. When a font is
+  not embedded, symbols such as `+ − · = ½` can vanish from both the page images and the text. Restore one only where
+  the derivation allows a single reading, and list every restored place in `notes`; if a step cannot be read, write
+  `[illegible]` and mark the record `partial`.
+- **Marks:** points printed beside a step go after it, outside math, as `[0.5 pt]` / `[0.5점]`. Printed equation
+  numbers go in the display math as `\tag{3}`.
+- **Punctuation and math:** the math must be identical in every language, so leave a sentence's full stop or comma
+  out of display math (`$$…$$`) and out of the end of inline math; put it in the text after it.
+- **Figures:** a figure without a printed caption has no `label`. Re-run `crop.py --apply` after every edit of the
+  results file: rewriting the file drops the `file`, `sha256`, `width` and `height` it filled in.
+- Install nothing into the repository folder (no `pip download` or `.whl` files there); use a temp directory.
+
 ## 3. Check
 
 ```
