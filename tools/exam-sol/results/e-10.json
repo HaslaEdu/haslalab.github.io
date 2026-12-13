@@ -1,0 +1,268 @@
+{
+ "kr-kice-mock_evaluation-2021-06-g3-physics2-03": {
+  "hints": [
+   "열량을 열의 일당량으로 줄($\\mathrm{J}$) 단위로 바꾸자.",
+   "열역학 제1 법칙 $Q=\\Delta U+W$를 쓰자."
+  ],
+  "sol": "기체가 흡수한 열량은 $Q=25\\,\\mathrm{cal}\\times4.2\\,\\mathrm{J/cal}=105\\,\\mathrm{J}$이다.\n\n열역학 제1 법칙 $Q=\\Delta U+W$에서 기체가 한 일이 $W=42\\,\\mathrm{J}$이므로\n$$\\Delta U=105\\,\\mathrm{J}-42\\,\\mathrm{J}=63\\,\\mathrm{J}$$\n이다.\n\n정답은 ③이다."
+ },
+ "kr-kice-mock_evaluation-2022-06-g3-physics2-04": {
+  "hints": [
+   "추가 등속으로 낙하하므로 감소한 중력 퍼텐셜 에너지 $Mgh$가 모두 액체의 열로 바뀐다.",
+   "액체가 받은 열량 $cm\\Delta T$를 $\\mathrm{cal}$로 구한 뒤 $\\mathrm{J}$로 바꾸자."
+  ],
+  "sol": "액체가 받은 열량은 $Q=cm\\Delta T=1\\,\\mathrm{cal/g\\cdot℃}\\times500\\,\\mathrm{g}\\times0.1\\,\\mathrm{℃}=50\\,\\mathrm{cal}$이고, 이는 $50\\times4.2=210\\,\\mathrm{J}$이다.\n\n추의 중력 퍼텐셜 에너지 감소량이 모두 열로 바뀌므로\n$$M\\times10\\,\\mathrm{m/s^2}\\times1\\,\\mathrm{m}=210\\,\\mathrm{J}$$\n이고, $M=21\\,\\mathrm{kg}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2024-06-g3-physics2-03": {
+  "hints": [
+   "힘이 한 일 $W=Fs$를 구하고 열의 일당량으로 $\\mathrm{cal}$ 단위로 바꾸자.",
+   "$Q=cm\\Delta T$에서 비열 $c$를 구하자."
+  ],
+  "sol": "힘이 한 일은 $W=210\\,\\mathrm{N}\\times0.2\\,\\mathrm{m}=42\\,\\mathrm{J}$이고, 이는 $\\frac{42}{4.2}=10\\,\\mathrm{cal}$이다.\n\n이 열이 모두 액체의 온도 변화에 사용되므로 $Q=cm\\Delta T$에서\n$$10\\,\\mathrm{cal}=c\\times0.1\\,\\mathrm{kg}\\times0.1\\,\\mathrm{℃}$$\n이고, $c=1000\\,\\mathrm{cal/kg\\cdot℃}$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2020-03-g3-physics1-06": {
+  "hints": [
+   "등압 팽창에서는 $PV=nRT$에서 부피가 커지면 온도도 올라간다.",
+   "단열 팽창에서는 열 출입 없이 기체가 일을 하므로 내부 에너지가 줄어든다."
+  ],
+  "sol": "등압 팽창: 압력이 일정할 때 부피가 증가하면 $PV=nRT$에 따라 온도가 증가하므로 $T_1>T_0$이다.\n\n단열 팽창: $Q=0$이고 기체가 외부에 일을 하므로($W>0$) $\\Delta U=-W<0$이다. 내부 에너지가 감소하므로 온도가 낮아져 $T_2<T_0$이다.\n\n따라서 $T_1>T_0>T_2$이다.\n\n정답은 ④이다."
+ },
+ "kr-sen-education_office-2020-03-g3-physics1-12": {
+  "hints": [
+   "열기관이 고열원에서 흡수한 열은 한 일과 방출한 열의 합이다.",
+   "열효율은 (한 일)/(흡수한 열)이다."
+  ],
+  "sol": "에너지 보존에 의해 열기관이 고열원에서 흡수한 열량은 $Q_1=W+Q$이다.\n\n열효율은 흡수한 열에 대한 한 일의 비율이므로\n$$e=\\frac{W}{Q_1}=\\frac{W}{Q+W}$$\n이다.\n\n정답은 ③이다."
+ },
+ "kr-goe-education_office-2025-05-g3-physics1-05": {
+  "hints": [
+   "부피가 증가하는 A→B, B→C에서는 열을 흡수하고, 부피가 감소하는 C→D, D→A에서는 열을 방출한다.",
+   "한 번 순환할 때 기체가 한 일은 (흡수한 열)−(방출한 열)이다."
+  ],
+  "sol": "A→B(등압 팽창)는 온도가 올라가므로 열을 흡수하고, B→C(등온 팽창)도 열을 흡수한다. C→D(등압 압축)와 D→A(등온 압축)는 열을 방출한다.\n\n흡수한 열량은 $3Q+2Q=5Q$, 방출한 열량은 $3Q+Q=4Q$이다. 한 번 순환하는 동안 내부 에너지 변화량은 0이므로 기체가 한 일은 $5Q-4Q=Q$이다.\n\n따라서 열효율은 $\\frac{Q}{5Q}=\\frac{1}{5}$이다.\n\n정답은 ②이다."
+ },
+ "kr-goe-education_office-2026-05-g3-physics2-06": {
+  "hints": [
+   "추가 등속으로 낙하하므로 추의 중력 퍼텐셜 에너지 감소량이 모두 액체가 흡수한 열이 된다.",
+   "줄 단위의 에너지를 열의 일당량 $4.2\\,\\mathrm{J/cal}$로 나누자."
+  ],
+  "sol": "추의 중력 퍼텐셜 에너지 감소량은\n$$mgh=14\\,\\mathrm{kg}\\times10\\,\\mathrm{m/s^2}\\times0.9\\,\\mathrm{m}=126\\,\\mathrm{J}$$\n이다.\n\n이 에너지가 모두 액체가 흡수한 열이 되므로 $Q=\\frac{126\\,\\mathrm{J}}{4.2\\,\\mathrm{J/cal}}=30\\,\\mathrm{cal}$이다.\n\n정답은 ①이다."
+ },
+ "kr-ice-education_office-2020-07-g3-physics1-08": {
+  "hints": [
+   "에너지 보존에서 $Q_1=W+Q_2$이다. A의 경우에서 열효율을 먼저 구하자.",
+   "열효율이 같으므로 B에서 $Q_1=\\frac{W}{e}$이다."
+  ],
+  "sol": "A에서 $W=Q_1-Q_2=200\\,\\mathrm{kJ}-150\\,\\mathrm{kJ}=50\\,\\mathrm{kJ}$이므로 ㉠$=50\\,\\mathrm{kJ}$이고, 열효율은 $e=\\frac{50}{200}=\\frac{1}{4}$이다.\n\nB에서도 열효율이 $\\frac{1}{4}$이므로 $Q_1=\\frac{W}{e}=\\frac{30\\,\\mathrm{kJ}}{1/4}=120\\,\\mathrm{kJ}$, 곧 ㉡$=120\\,\\mathrm{kJ}$이다.\n\n따라서 ㉠ : ㉡ $=50:120=5:12$이다.\n\n정답은 ②이다."
+ },
+ "kr-goe-education_office-2022-04-g3-physics2-05": {
+  "hints": [
+   "압력이 일정한 과정에서 기체가 한 일은 $W=P\\Delta V$이다.",
+   "열역학 제1 법칙 $Q=\\Delta U+W$를 쓰고, 단위를 $\\mathrm{cal}$로 맞추자."
+  ],
+  "sol": "A→B는 압력이 $210\\,\\mathrm{N/m^2}$로 일정하고 부피가 $0.1\\,\\mathrm{m^3}$에서 $0.3\\,\\mathrm{m^3}$로 증가하므로 기체가 한 일은\n$$W=210\\times0.2=42\\,\\mathrm{J}$$\n이다.\n\n열역학 제1 법칙에서 $\\Delta U=Q-W=105\\,\\mathrm{J}-42\\,\\mathrm{J}=63\\,\\mathrm{J}$이다.\n\n$63\\,\\mathrm{J}\\div4.2\\,\\mathrm{J/cal}=15\\,\\mathrm{cal}$이다.\n\n정답은 ③이다."
+ },
+ "kr-kice-mock_evaluation-2025-06-g3-physics1-10": {
+  "hints": [
+   "부피가 늘어나는 과정은 기체가 한 일, 줄어드는 과정은 받은 일이다. 한 번 순환할 때 한 일과 열효율로 흡수한 열을 구하자.",
+   "등온 과정은 $\\Delta U=0$, 단열 과정은 $Q=0$이다. 한 순환에서 내부 에너지 변화량의 합은 0이다."
+  ],
+  "sol": "부피가 증가하는 A→B, B→C에서 기체는 각각 $140\\,\\mathrm{J}$, $400\\,\\mathrm{J}$의 일을 하고, C→D, D→A에서는 각각 $240\\,\\mathrm{J}$, $150\\,\\mathrm{J}$의 일을 받는다. 한 번 순환할 때 한 일은 $140+400-240-150=150\\,\\mathrm{J}$이다.\n\n열효율이 $0.2$이므로 흡수한 열량은 $\\frac{150}{0.2}=750\\,\\mathrm{J}$이다. 열은 A→B와 B→C에서 흡수하고, B→C는 등온 과정이므로 흡수한 열은 $400\\,\\mathrm{J}$이다. 따라서 A→B에서 흡수한 열은 $350\\,\\mathrm{J}$이고, $\\Delta U_{\\mathrm{AB}}=350-140=210\\,\\mathrm{J}$이다.\n\nD→A는 단열 과정이므로 $\\Delta U_{\\mathrm{DA}}=+150\\,\\mathrm{J}$이다. 한 번 순환할 때 내부 에너지 변화량의 합은 0이므로\n$$\\Delta U_{\\mathrm{CD}}=-(210+0+150)=-360\\,\\mathrm{J}$$\n이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2025-06-g3-physics2-09": {
+  "hints": [
+   "힘-거리 그래프 아래 넓이가 힘이 한 일이다.",
+   "한 일이 모두 액체의 열로 바뀌므로 $W=cm\\Delta T$이다."
+  ],
+  "sol": "(나)에서 힘이 한 일은 그래프 아래 넓이이므로\n$$W=300\\,\\mathrm{N}\\times2\\,\\mathrm{m}+100\\,\\mathrm{N}\\times2\\,\\mathrm{m}=800\\,\\mathrm{J}$$\n이다.\n\n이 일이 모두 액체의 온도 변화에 사용되므로 $800\\,\\mathrm{J}=4000\\,\\mathrm{J/kg\\cdot℃}\\times m\\times0.4\\,\\mathrm{℃}$이고, $m=0.5\\,\\mathrm{kg}$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2020-10-g3-physics1-17": {
+  "hints": [
+   "A→B는 부피가 일정하므로 흡수한 열이 모두 내부 에너지 증가에 쓰이고, B→C는 온도가 일정하므로 흡수한 열이 모두 일로 바뀐다.",
+   "B와 C의 온도가 같으므로 C→A의 내부 에너지 변화량은 A→B의 것과 크기가 같다."
+  ],
+  "sol": "① A→B에서 부피가 일정하고 압력이 증가하므로 온도는 증가한다. 옳지 않다.\n\n② B→C는 등온 과정이므로 $\\Delta U=0$이고, 기체가 한 일은 $Q_2$와 같다. 옳지 않다.\n\n③ A→B에서 $W=0$이므로 $\\Delta U_{\\mathrm{AB}}=Q_1$이다. B와 C의 온도가 같으므로 C→A에서 내부 에너지 감소량은 $\\Delta U_{\\mathrm{AB}}=Q_1$이다. 옳다.\n\n④ C→A에서 열을 방출하므로 $Q_1+Q_2=W+Q_{\\text{방출}}$이고 $Q_1+Q_2>W$이다. 옳지 않다.\n\n⑤ 흡수한 열은 $Q_1+Q_2$이므로 열효율은 $\\frac{W}{Q_1+Q_2}$이다. 옳지 않다.\n\n정답은 ③이다."
+ },
+ "kr-kice-mock_evaluation-2026-09-g3-physics1-14": {
+  "hints": [
+   "압력-절대 온도 그래프에서 원점을 지나는 직선은 부피가 일정한 과정이다. 각 상태의 부피를 $V_0$으로 나타내자.",
+   "A→B의 흡수 열량에서 $nRT_0=P_0V_0$이고 단원자 기체임을 확인한 뒤, 열을 흡수하는 과정과 한 일을 구하자."
+  ],
+  "sol": "A($P_0$, $T_0$, $V_0$)에서 $nRT_0=P_0V_0$이다. A→B는 부피가 일정하고 온도가 $T_0$ 증가하며 흡수한 열이 $\\frac{3}{2}P_0V_0=\\frac{3}{2}nRT_0$이므로 단원자 분자 이상 기체이다.\n\nB($2P_0$, $2T_0$)의 부피는 $V_0$, C($2P_0$, $3T_0$)의 부피는 $\\frac{3}{2}V_0$이다. C→D는 부피가 일정하므로 D의 부피도 $\\frac{3}{2}V_0$이고 온도는 $\\frac{3}{2}T_0$이다.\n\nB→C(등압 팽창)에서 흡수한 열은 $\\frac{5}{2}nR\\,T_0=\\frac{5}{2}P_0V_0$이고 한 일은 $2P_0\\cdot\\frac{1}{2}V_0=P_0V_0$이다. C→D, D→A에서는 온도가 내려가므로 열을 방출하고, D→A(등압 압축)에서 받은 일은 $P_0\\cdot\\frac{1}{2}V_0=\\frac{1}{2}P_0V_0$이다.\n\n한 번 순환할 때 한 일은 $P_0V_0-\\frac{1}{2}P_0V_0=\\frac{1}{2}P_0V_0$, 흡수한 열은 $\\frac{3}{2}P_0V_0+\\frac{5}{2}P_0V_0=4P_0V_0$이므로 열효율은 $\\frac{1}{8}$이다.\n\n정답은 ①이다."
+ },
+ "kr-goe-education_office-2020-04-g3-physics1-03": {
+  "hints": [
+   "이웃한 마루 사이 거리가 파장이다.",
+   "$t_0$ 동안 파동의 앞부분이 이동한 거리로 속력을 구하고 $f=\\frac{v}{\\lambda}$를 쓰자."
+  ],
+  "sol": "그래프에서 이웃한 마루 사이 거리가 $d$이므로 파장은 $\\lambda=d$이다.\n\n$t=0$일 때 파동의 앞부분은 $x=2d$에 있고, $t=t_0$일 때는 $x=3d$에 있으므로 $t_0$ 동안 파동은 $d$만큼 진행하였다. 따라서 속력은 $v=\\frac{d}{t_0}$이다.\n\n진동수는 $f=\\frac{v}{\\lambda}=\\frac{1}{t_0}$이다.\n\n정답은 ②이다."
+ },
+ "kr-ice-education_office-2026-07-g3-physics2-13": {
+  "hints": [
+   "음원이 다가올 때 $f=\\frac{V}{V-v_s}f_0$, 멀어질 때 $f=\\frac{V}{V+v_s}f_0$이다.",
+   "두 진동수의 비를 세워 $v$를 $V$로 나타내자."
+  ],
+  "sol": "(가)에서 음원이 속력 $4v$로 다가오므로 $f_{(가)}=\\frac{V}{V-4v}f_0$이다.\n\n(나)에서 음원이 속력 $v$로 멀어지므로 $f_{(나)}=\\frac{V}{V+v}f_0$이다.\n\n$$\\frac{f_{(가)}}{f_{(나)}}=\\frac{V+v}{V-4v}=2\\ \\Rightarrow\\ V+v=2V-8v$$\n이므로 $v=\\frac{1}{9}V$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-mock_evaluation-2022-09-g3-physics2-05": {
+  "hints": [
+   "음원은 한 주기 $\\frac{1}{f}$ 동안 $v_{\\mathrm{s}}\\cdot\\frac{1}{f}$만큼 측정기 쪽으로 이동한다.",
+   "측정기에서 측정한 진동수는 $f'=\\frac{v}{\\lambda'}$이다."
+  ],
+  "sol": "음원은 한 주기 $T=\\frac{1}{f}$ 동안 측정기를 향해 $\\frac{v_{\\mathrm{s}}}{f}$만큼 이동하므로, 앞쪽으로 퍼지는 파면 사이 간격은 그만큼 줄어든다. 따라서 $\\lambda'=\\lambda-\\frac{v_{\\mathrm{s}}}{f}$이고, A는 $\\frac{v_{\\mathrm{s}}}{f}$이다.\n\n$\\lambda=\\frac{v}{f}$이므로 $\\lambda'=\\frac{v-v_{\\mathrm{s}}}{f}$이고, 측정한 진동수는\n$$f'=\\frac{v}{\\lambda'}=\\left(\\frac{v}{v-v_{\\mathrm{s}}}\\right)f$$\n이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2025-09-g3-physics1-05": {
+  "hints": [
+   "변위-시간 그래프에서 한 번 진동하는 데 걸린 시간이 주기이다.",
+   "속력이 같으면 $\\lambda=vT$이므로 파장은 주기에 비례한다."
+  ],
+  "sol": "(가)에서 A의 주기는 $2\\,\\mathrm{s}$, (나)에서 B의 주기는 $3\\,\\mathrm{s}$이다.\n\n두 파동의 속력이 같으므로 $\\lambda=vT$에서 파장은 주기에 비례한다.\n$$\\frac{\\lambda_{\\mathrm{A}}}{\\lambda_{\\mathrm{B}}}=\\frac{2\\,\\mathrm{s}}{3\\,\\mathrm{s}}=\\frac{2}{3}$$\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2020-03-g3-physics1-16": {
+  "hints": [
+   "(나)에서 P의 진동 주기를 읽자. 주기(진동수)는 매질이 바뀌어도 같다.",
+   "(가)에서 매질 B의 파장을 읽어 $v=\\frac{\\lambda}{T}$를 쓰자."
+  ],
+  "sol": "(나)에서 P는 $0.2\\,\\mathrm{s}$마다 같은 진동을 반복하므로 주기는 $T=0.2\\,\\mathrm{s}$이다. 파동의 진동수는 매질이 바뀌어도 변하지 않으므로 B에서도 주기는 $0.2\\,\\mathrm{s}$이다.\n\n(가)에서 B의 파장은 $x=3\\,\\mathrm{cm}$부터 $7\\,\\mathrm{cm}$까지 한 파장이므로 $\\lambda_{\\mathrm{B}}=4\\,\\mathrm{cm}$이다.\n\nB에서 파동의 속력은 $v=\\frac{4\\,\\mathrm{cm}}{0.2\\,\\mathrm{s}}=20\\,\\mathrm{cm/s}$이다.\n\n정답은 ④이다."
+ },
+ "kr-sen-education_office-2020-10-g3-physics1-03": {
+  "hints": [
+   "p의 변위가 $2\\,\\mathrm{cm}$가 되려면 두 파동의 마루가 동시에 p에 도달해야 한다.",
+   "p에서 같은 거리만큼 떨어진 두 파동의 마루를 찾고, 그 거리를 $5$초로 나누어 속력을 구하자."
+  ],
+  "sol": "모눈 한 칸은 $1\\,\\mathrm{cm}$이고, 두 파동의 파장은 $4\\,\\mathrm{cm}$이다. 변위의 크기가 $2\\,\\mathrm{cm}$가 되려면 진폭이 $1\\,\\mathrm{cm}$인 두 파동의 마루(또는 골)가 동시에 p에 와야 한다.\n\np로부터 왼쪽 파동의 가장 가까운 마루와 오른쪽 파동의 가장 가까운 마루는 모두 $5\\,\\mathrm{cm}$ 떨어져 있다. 두 파동의 속력이 같으므로 이 마루들이 동시에 p에 도달하며, 그보다 먼저 두 파동의 같은 변위가 겹치는 경우는 없다.\n\n따라서 파동은 $5$초 동안 $5\\,\\mathrm{cm}$ 진행하므로 속력은 $1\\,\\mathrm{cm/s}$이고, 진동수는\n$$f=\\frac{v}{\\lambda}=\\frac{1\\,\\mathrm{cm/s}}{4\\,\\mathrm{cm}}=\\frac{1}{4}\\,\\mathrm{Hz}$$\n이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2021-12-g3-physics2-09": {
+  "hints": [
+   "B 쪽으로는 음원이 다가오고, A 쪽으로는 음원이 멀어진다.",
+   "$f_{\\mathrm{B}}-f_{\\mathrm{A}}$를 식으로 세우고 $\\frac{v}{V}=x$로 놓아 이차방정식을 풀자."
+  ],
+  "sol": "S는 B를 향해 움직이므로\n$$f_{\\mathrm{B}}=\\frac{V}{V-v}f_0,\\qquad f_{\\mathrm{A}}=\\frac{V}{V+v}f_0$$\n이다.\n\n$$f_{\\mathrm{B}}-f_{\\mathrm{A}}=\\frac{2Vv}{V^2-v^2}f_0=\\frac{5}{12}f_0$$\n이므로 $x=\\frac{v}{V}$라 하면 $24x=5-5x^2$, 곧 $5x^2+24x-5=0$이다. $(5x-1)(x+5)=0$에서 $x=\\frac{1}{5}$이다.\n\n따라서 $v=\\frac{1}{5}V$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2024-11-g3-physics1-06": {
+  "hints": [
+   "그래프에서 P, Q의 파장을 읽고, 진동수로 속력을 구하자. 두 파동은 언제 $x=5\\,\\mathrm{m}$에 도달할까?",
+   "$t$초 뒤 $x=5\\,\\mathrm{m}$의 변위는 P는 $t=0$일 때 $x=5-vt$의 변위, Q는 $x=5+vt$의 변위와 같다."
+  ],
+  "sol": "그래프에서 P, Q의 파장은 모두 $2\\,\\mathrm{m}$이고 진동수는 $0.25\\,\\mathrm{Hz}$이므로 속력은 $0.5\\,\\mathrm{m/s}$이다. P의 앞부분($x=4\\,\\mathrm{m}$)과 Q의 앞부분($x=6\\,\\mathrm{m}$)은 모두 $t=2$초에 $x=5\\,\\mathrm{m}$에 도달한다.\n\n$s=0.5t$라 하면 $2\\le t\\le6$에서 $1\\le s\\le3$이다. $x=5\\,\\mathrm{m}$에서의 변위는 P는 $t=0$일 때 $x=5-s$의 변위, Q는 $x=5+s$의 변위와 같다.\n\n그래프에서 $2\\le x\\le4$의 P는 $y_{\\mathrm{P}}=-2A\\sin\\pi(x-2)$, $6\\le x\\le8$의 Q는 $y_{\\mathrm{Q}}=-A\\sin\\pi(x-6)$이다. 따라서\n$$y=-2A\\sin\\pi(3-s)-A\\sin\\pi(s-1)=-2A\\sin\\pi s+A\\sin\\pi s=-A\\sin\\pi s$$\n이다.\n\n$1\\le s\\le3$에서 $-A\\sin\\pi s$의 최댓값은 $A$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2021-09-g3-physics2-15": {
+  "hints": [
+   "(가)에서 A는 측정기에 다가오고 B는 멀어진다. (나)에서는 B도 다가온다.",
+   "두 경우의 진동수 비를 각각 식으로 세워 $v_{\\mathrm{A}}$, $v_{\\mathrm{B}}$를 음속 $V$로 나타내자."
+  ],
+  "sol": "음속을 $V$라 하자. (가)에서 A는 다가오고 B는 멀어지므로\n$$f_{\\mathrm{A}}=\\frac{V}{V-v_{\\mathrm{A}}}f_0,\\qquad f_{\\mathrm{B}}=\\frac{V}{V+v_{\\mathrm{B}}}2f_0$$\n이다. $f_{\\mathrm{A}}=f_{\\mathrm{B}}$이므로 $V+v_{\\mathrm{B}}=2(V-v_{\\mathrm{A}})$, 곧 $v_{\\mathrm{B}}=V-2v_{\\mathrm{A}}$이다.\n\n(나)에서 B도 다가오므로 $f_{\\mathrm{B}}=\\frac{V}{V-v_{\\mathrm{B}}}2f_0$이다. $f_{\\mathrm{A}}:f_{\\mathrm{B}}=3:4$이므로 $4(V-v_{\\mathrm{B}})=6(V-v_{\\mathrm{A}})$, 곧 $3v_{\\mathrm{A}}-2v_{\\mathrm{B}}=V$이다.\n\n두 식에서 $7v_{\\mathrm{A}}=3V$이므로 $v_{\\mathrm{A}}=\\frac{3}{7}V$, $v_{\\mathrm{B}}=\\frac{1}{7}V$이고, $v_{\\mathrm{A}}:v_{\\mathrm{B}}=3:1$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2023-08-g3-physics2-13": {
+  "hints": [
+   "p에서 음원은 측정기에 다가오고, q에서는 측정기에서 멀어진다.",
+   "$f_1:f_2$로 q에서의 속력을 구한 뒤, 구간 S에서 $v_2^2-v_1^2=2ad$를 쓰자."
+  ],
+  "sol": "p에서 음원은 속력 $\\frac{v}{10}$로 측정기에 다가오므로 $f_1=\\frac{v}{v-\\frac{v}{10}}f_0=\\frac{10}{9}f_0$이다.\n\nq에서 음원의 속력을 $u$라 하면 측정기에서 멀어지므로 $f_2=\\frac{v}{v+u}f_0$이다. $f_2=\\frac{3}{4}f_1=\\frac{5}{6}f_0$이므로 $v+u=\\frac{6}{5}v$, $u=\\frac{v}{5}$이다.\n\n구간 S에서 속력이 $\\frac{v}{10}$에서 $\\frac{v}{5}$로 증가하므로\n$$\\left(\\frac{v}{5}\\right)^2-\\left(\\frac{v}{10}\\right)^2=2ad\\ \\Rightarrow\\ a=\\frac{3v^2}{200d}$$\n이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2020-10-g3-physics2-14": {
+  "hints": [
+   "(나)에서 A가 측정한 음파의 주기를 읽어 진동수를 구하자.",
+   "A에서 진동수가 커졌으므로 음원은 A 쪽으로 다가오고 B에서 멀어진다."
+  ],
+  "sol": "(나)에서 A가 측정한 음파의 주기는 $0.5\\times10^{-3}\\,\\mathrm{s}$이므로 진동수는 $2000\\,\\mathrm{Hz}$이다. 이는 $1500\\,\\mathrm{Hz}$보다 크므로 음원은 A를 향해 운동한다.\n\n음속을 $V$, 음원의 속력을 $u$라 하면 $2000=\\frac{V}{V-u}\\times1500$이므로 $u=\\frac{V}{4}$이다.\n\n음원은 B에서 멀어지므로 B에서 측정한 진동수는\n$$f_{\\mathrm{B}}=\\frac{V}{V+\\frac{V}{4}}\\times1500\\,\\mathrm{Hz}=1200\\,\\mathrm{Hz}$$\n이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2023-10-g3-physics1-06": {
+  "hints": [
+   "P에서 파장을 읽고, $0.2$초 동안 마루가 어느 방향으로 얼마나 이동했는지 보자.",
+   "주기는 P와 Q에서 같고, $T=\\frac{\\lambda}{v}$이다."
+  ],
+  "sol": "P에서 $0$초일 때 마루는 $x=2\\,\\mathrm{m}$, 골은 $x=0$에 있으므로 P에서의 파장은 $4\\,\\mathrm{m}$이다(①). 진폭은 $A$이다(②).\n\n$0.2$초 동안 P에서 파동은 $5\\,\\mathrm{m/s}\\times0.2\\,\\mathrm{s}=1\\,\\mathrm{m}$ 진행하고, 마루가 $x=2\\,\\mathrm{m}$에서 $x=1\\,\\mathrm{m}$로 이동했으므로 파동은 $-x$방향으로 진행한다(④).\n\n주기는 $T=\\frac{4\\,\\mathrm{m}}{5\\,\\mathrm{m/s}}=0.8\\,\\mathrm{s}$이다(③ 옳음).\n\nQ에서 파장은 $6\\,\\mathrm{m}$이고 주기는 같으므로 속력은 $\\frac{6}{0.8}=7.5\\,\\mathrm{m/s}$이다(⑤).\n\n정답은 ③이다."
+ },
+ "kr-ice-education_office-2025-07-g3-physics2-15": {
+  "hints": [
+   "$0\\sim4t_0$ 동안 측정한 진동수가 $\\frac{5}{4}f_0$으로 일정하므로 S는 일정한 속력으로 다가온다.",
+   "$4t_0$ 이후 진동수가 $f_0$보다 작으므로 S는 같은 속력 $v$로 멀어진다."
+  ],
+  "sol": "$0\\sim4t_0$ 동안 측정한 진동수는 $\\frac{5}{4}f_0$으로 $f_0$보다 크고 일정하므로 S는 일정한 속력 $v$로 측정기에 다가온다.\n$$\\frac{V}{V-v}f_0=\\frac{5}{4}f_0\\ \\Rightarrow\\ v=\\frac{1}{5}V$$\n\n$4t_0$ 이후 측정한 진동수 $f$는 일정하고 $f_0$보다 작으므로, S는 측정기를 통과하지 않고 방향을 바꾸어 일정한 속력으로 멀어진다. $6t_0$일 때 속력도 $v$이므로\n$$f=\\frac{V}{V+\\frac{1}{5}V}f_0=\\frac{5}{6}f_0$$\n이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2022-11-g3-physics2-19": {
+  "hints": [
+   "(나)의 기울기로 A, C의 속력을 B의 속력과 하나의 미지수로 나타내자. A, B는 측정기에 다가오고 C는 멀어진다.",
+   "B의 진동수 $\\frac{10}{9}f_0$에서 B의 속력을 음속으로 구하자."
+  ],
+  "sol": "음속을 $V$, A, B, C의 속력을 $v_{\\mathrm{A}}$, $v_{\\mathrm{B}}$, $v_{\\mathrm{C}}$라 하자. A, B는 측정기에 다가오고 C는 멀어진다.\n\n(나)에서 A, B 사이 거리는 2초 동안 $3d$ 줄고, B, C 사이 거리는 $2d$ 늘어나므로 $k=\\frac{d}{1\\,\\mathrm{s}}$라 하면 $v_{\\mathrm{A}}=v_{\\mathrm{B}}+\\frac{3}{2}k$, $v_{\\mathrm{C}}=v_{\\mathrm{B}}+k$이다.\n\nB: $\\frac{V}{V-v_{\\mathrm{B}}}f_0=\\frac{10}{9}f_0$이므로 $v_{\\mathrm{B}}=\\frac{V}{10}$이다. $V=10$으로 놓으면 $v_{\\mathrm{B}}=1$이다.\n\n$f_1=\\frac{10}{9-\\frac{3}{2}k}f_0$, C의 진동수 $\\frac{10}{11+k}f_0=\\frac{3}{4}f_1$이므로 $4\\left(9-\\frac{3}{2}k\\right)=3(11+k)$, $k=\\frac{1}{3}$이다.\n\n따라서 $f_1=\\frac{10}{9-\\frac{1}{2}}f_0=\\frac{20}{17}f_0$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2023-11-g3-physics2-10": {
+  "hints": [
+   "(나)의 기울기에서 $3t_0$일 때는 멀어지는 속력, $7t_0$일 때는 다가오는 속력을 읽고 비를 구하자.",
+   "멀어질 때 $\\frac{V}{V+u}f_0$, 다가올 때 $\\frac{V}{V-u}f_0$를 쓰자."
+  ],
+  "sol": "(나)에서 $0\\sim6t_0$ 동안 음원은 $6t_0$에 $3d$만큼 멀어지므로 속력은 $u=\\frac{d}{2t_0}$이고, $6t_0$ 이후에는 $2t_0$에 $3d$만큼 다가오므로 속력은 $3u$이다.\n\n음속을 $V$라 하면\n$$f_1=\\frac{V}{V+u}f_0,\\qquad \\frac{25}{21}f_1=\\frac{V}{V-3u}f_0$$\n이다.\n\n두 식을 나누면 $\\frac{V+u}{V-3u}=\\frac{25}{21}$이므로 $21V+21u=25V-75u$, $u=\\frac{V}{24}$이다.\n\n따라서 $\\frac{f_1}{f_0}=\\frac{V}{V+\\frac{V}{24}}=\\frac{24}{25}$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-csat-2024-11-g3-physics2-10": {
+  "hints": [
+   "(나)에서 A는 일정하게 다가오고, B는 $2t_0$까지 멀어지다가 이후 다가온다. 기울기로 각 속력을 B의 처음 속력 $u$로 나타내자.",
+   "$t_0$일 때 두 진동수가 같다는 조건에서 $u$를 음속으로 구하자."
+  ],
+  "sol": "(나)에서 A는 $4t_0$ 동안 $3s_0$만큼 다가오므로 속력은 $\\frac{3s_0}{4t_0}$이다. B는 $0\\sim2t_0$ 동안 속력 $u=\\frac{s_0}{t_0}$로 멀어지고, $2t_0$ 이후 속력 $\\frac{u}{2}$로 다가온다. 따라서 A의 속력은 $\\frac{3}{4}u$이다.\n\n$t_0$일 때 진동수가 같으므로 음속을 $V$라 하면\n$$\\frac{V}{V-\\frac{3}{4}u}f_0=\\frac{V}{V+u}\\cdot\\frac{4}{3}f_0\\ \\Rightarrow\\ 3V+3u=4V-3u$$\n이고, $u=\\frac{V}{6}$이다. $f_1=\\frac{V}{V-\\frac{V}{8}}f_0=\\frac{8}{7}f_0$이다.\n\n$3t_0$일 때 B는 속력 $\\frac{V}{12}$로 다가오므로 $f_2=\\frac{V}{V-\\frac{V}{12}}\\cdot\\frac{4}{3}f_0=\\frac{16}{11}f_0$이다.\n\n따라서 $\\frac{f_2}{f_1}=\\frac{16}{11}\\cdot\\frac{7}{8}=\\frac{14}{11}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2025-11-g3-physics2-12": {
+  "hints": [
+   "B는 두 경우 모두 S에서 속력 $v_{\\mathrm{B}}$로 멀어지므로 $f_{\\mathrm{B}}$가 같다. A는 (가)에서 다가오고 (나)에서 멀어진다.",
+   "A에 대한 두 식을 나누면 $f_{\\mathrm{B}}$가 소거되어 $v_{\\mathrm{A}}$를 구할 수 있다."
+  ],
+  "sol": "B는 S에서 속력 $v_{\\mathrm{B}}$로 멀어지므로 $f_{\\mathrm{B}}=\\frac{V}{V+v_{\\mathrm{B}}}f_0$이다.\n\nA는 (가)에서 속력 $v_{\\mathrm{A}}$로 다가오고, (나)에서 속력 $3v_{\\mathrm{A}}$로 멀어지므로\n$$\\frac{V}{V-v_{\\mathrm{A}}}f_0=\\frac{5}{4}f_{\\mathrm{B}},\\qquad \\frac{V}{V+3v_{\\mathrm{A}}}f_0=\\frac{5}{7}f_{\\mathrm{B}}$$\n이다.\n\n두 식을 나누면 $\\frac{V+3v_{\\mathrm{A}}}{V-v_{\\mathrm{A}}}=\\frac{7}{4}$이므로 $v_{\\mathrm{A}}=\\frac{3}{19}V$이고, 첫 식에서 $\\frac{19}{16}f_0=\\frac{5}{4}f_{\\mathrm{B}}$, 곧 $f_{\\mathrm{B}}=\\frac{19}{20}f_0$이다.\n\n$\\frac{V}{V+v_{\\mathrm{B}}}=\\frac{19}{20}$이므로 $v_{\\mathrm{B}}=\\frac{1}{19}V$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-mock_evaluation-2025-09-g3-physics2-09": {
+  "hints": [
+   "S는 A에 다가가고 B에서 멀어진다. A의 측정값으로 S의 속력을 음속으로 나타내자.",
+   "멀어지는 음원의 진동수는 $\\frac{V}{V+u}f_0$이다."
+  ],
+  "sol": "음속을 $V$, S의 속력을 $u$라 하자. S는 A를 향해 움직이므로\n$$\\frac{V}{V-u}f_0=\\frac{9}{8}f_0\\ \\Rightarrow\\ u=\\frac{V}{9}$$\n이다.\n\nS는 B에서 멀어지므로 B가 측정한 진동수는\n$$\\frac{V}{V+\\frac{V}{9}}f_0=\\frac{9}{10}f_0$$\n이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2022-10-g3-physics1-14": {
+  "hints": [
+   "Ⅱ에서 파동의 앞부분이 6초 동안 이동한 거리로 Ⅱ에서의 속력을 구하자.",
+   "진동수는 두 매질에서 같다. 각 매질의 파장을 그래프에서 읽자."
+  ],
+  "sol": "0초일 때 Ⅱ에서 파동의 앞부분은 $x=10\\,\\mathrm{m}$, 6초일 때는 $x=16\\,\\mathrm{m}$에 있으므로 Ⅱ에서 속력은 $\\frac{6\\,\\mathrm{m}}{6\\,\\mathrm{s}}=1\\,\\mathrm{m/s}$이다.\n\nⅡ에서 파장은 $8\\,\\mathrm{m}$이므로 진동수는 $\\frac{1}{8}\\,\\mathrm{Hz}$이다.\n\n진동수는 매질이 바뀌어도 같고, Ⅰ에서 파장은 $4\\,\\mathrm{m}$이므로 Ⅰ에서 속력은\n$$v=4\\,\\mathrm{m}\\times\\frac{1}{8}\\,\\mathrm{Hz}=\\frac{1}{2}\\,\\mathrm{m/s}$$\n이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2024-10-g3-physics2-10": {
+  "hints": [
+   "$4t_0$일 때 음원은 정지해 있으므로 측정한 진동수는 음원의 진동수와 같다.",
+   "$t_0$(멀어짐)과 $7t_0$(다가옴)의 속력을 그래프 기울기로 구해 두 식을 세우자."
+  ],
+  "sol": "음원의 진동수를 $f_s$, 음속을 $V$라 하자. (나)에서 $0\\sim2t_0$ 동안 음원은 속력 $u=\\frac{d}{t_0}$로 멀어지고, $2t_0\\sim6t_0$ 동안 정지해 있으며, $6t_0$ 이후 속력 $\\frac{3d}{2t_0}=\\frac{3}{2}u$로 다가온다.\n\n$$3f=\\frac{V}{V+u}f_s,\\qquad 4f=\\frac{V}{V-\\frac{3}{2}u}f_s$$\n두 식을 나누면 $\\frac{4}{3}=\\frac{V+u}{V-\\frac{3}{2}u}$이므로 $V=9u$이다. 따라서 $f_s=3f\\cdot\\frac{10u}{9u}=\\frac{10}{3}f$이다.\n\n$4t_0$일 때 음원은 정지해 있으므로 측정한 진동수는 $\\frac{10}{3}f$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2025-10-g3-physics2-09": {
+  "hints": [
+   "P, Q의 기울기로 $t_0$과 $4t_0$일 때 각 음원이 다가오는지 멀어지는지, 그 속력이 얼마인지 정리하자.",
+   "$4t_0$일 때 A의 진동수가 $t_0$일 때보다 커졌다. 이를 만족하는 그래프가 A이다."
+  ],
+  "sol": "$w=\\frac{d}{t_0}$라 하자. P는 $0\\sim2t_0$ 동안 속력 $\\frac{w}{2}$로 다가오고 이후 속력 $\\frac{w}{3}$로 멀어진다. Q는 $0\\sim2t_0$ 동안 속력 $\\frac{w}{2}$로 멀어지고 이후 속력 $\\frac{w}{3}$로 다가온다.\n\nA의 진동수는 $t_0$일 때보다 $4t_0$일 때 크므로 A는 Q이고, B는 P이다. 음속을 $V$라 하면\n$$f_0=\\frac{V}{V+\\frac{w}{2}}f_{\\mathrm{A}},\\qquad \\frac{4}{3}f_0=\\frac{V}{V-\\frac{w}{3}}f_{\\mathrm{A}}$$\n이므로 $\\frac{4}{3}=\\frac{V+\\frac{w}{2}}{V-\\frac{w}{3}}$, $w=\\frac{6}{17}V$이다. 따라서 $f_{\\mathrm{A}}=\\frac{20}{17}f_0$이다.\n\nB는 $t_0$일 때 속력 $\\frac{3}{17}V$로 다가오므로 $f_0=\\frac{V}{V-\\frac{3}{17}V}f_{\\mathrm{B}}=\\frac{17}{14}f_{\\mathrm{B}}$, $f_{\\mathrm{B}}=\\frac{14}{17}f_0$이다.\n\n따라서 $\\frac{f_{\\mathrm{B}}}{f_{\\mathrm{A}}}=\\frac{14}{20}=\\frac{7}{10}$이다.\n\n정답은 ②이다."
+ },
+ "kr-ice-education_office-2023-07-g3-physics2-13": {
+  "hints": [
+   "C는 p에서 $+x$ 방향, q에서 $-y$ 방향에 있다. 실이 끊어진 뒤 A, B가 C에 다가가는지 멀어지는지 판단하자.",
+   "$f_{\\mathrm{A}}-f_{\\mathrm{B}}$를 $\\frac{v}{V}=x$에 대한 이차방정식으로 정리하자."
+  ],
+  "sol": "그림에서 C는 p에서 $+x$ 방향, q에서 $-y$ 방향에 있다. 실이 끊어진 뒤 A는 $+x$ 방향으로 운동하므로 C에 다가가고, B는 $+y$ 방향으로 운동하므로 C에서 멀어진다. 두 음원의 운동 방향은 C와 잇는 직선과 나란하다.\n\n음속을 $V$라 하면\n$$f_{\\mathrm{A}}-f_{\\mathrm{B}}=\\left(\\frac{V}{V-v}-\\frac{V}{V+v}\\right)f_0=\\frac{2Vv}{V^2-v^2}f_0=\\frac{20}{99}f_0$$\n이다.\n\n$x=\\frac{v}{V}$라 하면 $\\frac{2x}{1-x^2}=\\frac{20}{99}$, $10x^2+99x-10=0$, $(10x-1)(x+10)=0$에서 $x=\\frac{1}{10}$이다. 따라서 음속은 $10v$이다.\n\n정답은 ①이다."
+ },
+ "kr-ice-education_office-2024-07-g3-physics2-15": {
+  "hints": [
+   "A는 측정기에 다가오고 B는 측정기에서 멀어진다.",
+   "$f_{\\mathrm{A}}-f_{\\mathrm{B}}$를 $\\frac{v_0}{V}=x$에 대한 식으로 세우자."
+  ],
+  "sol": "A는 측정기를 향해, B는 측정기에서 멀어지는 방향으로 운동하므로\n$$f_{\\mathrm{A}}=\\frac{V}{V-v_0}f_0,\\qquad f_{\\mathrm{B}}=\\frac{V}{V+v_0}f_0$$\n이다.\n\n$$f_{\\mathrm{A}}-f_{\\mathrm{B}}=\\frac{2Vv_0}{V^2-v_0^2}f_0=\\frac{4}{3}f_0$$\n에서 $x=\\frac{v_0}{V}$라 하면 $6x=4-4x^2$, $2x^2+3x-2=0$, $(2x-1)(x+2)=0$이므로 $x=\\frac{1}{2}$이다.\n\n따라서 $v_0=\\frac{1}{2}V$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2021-10-g3-physics2-10": {
+  "hints": [
+   "추의 중력 퍼텐셜 에너지는 최저점에서 최소이다. 최저점을 지나는 시간 간격은 주기의 절반이다.",
+   "실이 끊어진 $5t$에 추는 최저점에서 수평으로 운동하므로 $t$ 동안 낙하한 높이가 최저점의 높이이다."
+  ],
+  "sol": "(나)에서 $E_{\\mathrm{p}}$는 $t$, $3t$, $5t$일 때 최소($E_0$)이므로 추는 이때 최저점을 지난다. 최저점을 지나는 시간 간격 $2t$는 주기의 절반이므로 단진자의 주기는\n$$4t=2\\pi\\sqrt{\\frac{L}{g}}\\ \\Rightarrow\\ t^2=\\frac{\\pi^2L}{4g}$$\n이다.\n\n$5t$일 때 실이 끊어지면 추는 최저점에서 수평 방향으로 운동하므로 연직 방향으로는 자유 낙하하여 $6t$일 때 수평면에 도달한다. 최저점의 높이는 $h=\\frac{1}{2}gt^2=\\frac{\\pi^2L}{8}$이다.\n\n따라서 $E_0=wh=\\frac{\\pi^2wL}{8}$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2022-10-g3-physics2-13": {
+  "hints": [
+   "측정기는 A 앞쪽(A가 다가옴), B 뒤쪽(B가 멀어짐)에 있다. 다가오는 음원 앞에서 파장은 $\\frac{V-v_s}{f_0}$, 멀어지는 음원 뒤에서는 $\\frac{V+v_s}{f_0}$이다.",
+   "두 파장의 비로 음속을 $v$로 나타내자."
+  ],
+  "sol": "음속을 $V$라 하자. A는 측정기를 향해 $2v$로, B는 측정기에서 멀어지는 방향으로 $v$로 운동하므로 측정한 파장은\n$$2\\lambda=\\frac{V-2v}{f_0},\\qquad 3\\lambda=\\frac{V+v}{f_0}$$\n이다.\n\n두 식에서 $3(V-2v)=2(V+v)$이므로 $V=8v$이고, $\\lambda=\\frac{6v}{2f_0}=\\frac{3v}{f_0}$이다.\n\nB의 진동수는 $f=\\frac{V}{3\\lambda}=\\frac{8v}{9v/f_0}=\\frac{8}{9}f_0$이다.\n\n정답은 ①이다."
+ }
+}
