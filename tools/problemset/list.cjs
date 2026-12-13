@@ -28,6 +28,8 @@ const CONTESTS=Object.keys(ABBR);
 const SPLIT_ONLY=new Set(['jeem','jeea']);
 /* booklets split by hand (booklet-questions.json) and papers split by the archive text (text-questions.json, text-questions.mjs) */
 const BOOKLETS={...(()=>{try{return require('./text-questions.json');}catch(e){return {};}})(),...require('./booklet-questions.json')};
+/* an invitational split over several papers: which paper holds each problem (OPhO 2025: Ti1-3 in T1i, Ti4 in T2i) */
+const SPLIT_PAPER={'opho-2025':{Ti1:'T1i',Ti2:'T1i',Ti3:'T1i',Ti4:'T2i'}};
 function list(THEORY,only){
   const out=[];
   for(const c of CONTESTS){
@@ -36,7 +38,7 @@ function list(THEORY,only){
       const probs=v.p||[];
       if(probs.length)for(const [code,title] of probs){
         /* a numbered problem of a lettered paper (OPhO's invitational Ti1, Ti2 … in its paper Ti) is in that paper, not the open one */
-        const part=String(code).replace(/\d+$/,''),own=v.f?.[code]||(part&&part!==code?v.f?.[part]:null);
+        const part=String(code).replace(/\d+$/,''),own=v.f?.[code]||(part&&part!==code?v.f?.[part]:null)||v.f?.[SPLIT_PAPER[`${c}-${y}`]?.[code]];
         const f=own||v.f?.T||{};
         out.push({id:`${c}-${y}-${code}`,c,y,code,title:String(title),f,paper:f.papers?.en||f.paper||'',whole:!v.f?.[code]&&!!(own||v.f?.T)});
       }
