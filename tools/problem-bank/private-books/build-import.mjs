@@ -89,7 +89,7 @@ async function mediaBytes(folder, m) {
 }
 
 // pack + receipts + ledgers -> the import, without touching disk
-export async function buildImport(pack, receipts, ledgers, {media = null, timestamp = new Date().toISOString()} = {}) {
+export async function buildImport(pack, receipts, ledgers, {media = null, fixes = {}, timestamp = new Date().toISOString()} = {}) {
   if (receipts?.version !== 1 || !receipts.books || typeof receipts.books !== 'object') fail('SOURCES must be {version:1, books:{…}}');
   const sources = [], questions = [], skipped = [], books = {};
   for (const book of pack.books) {
@@ -106,7 +106,11 @@ export async function buildImport(pack, receipts, ledgers, {media = null, timest
     sources.push(source);
     const id = sourceId(source);
     books[book.id] = {source_id: id, questions: book.count, rated: 0, unrated: 0, figures: 0, english: 0, korean: 0};
-    for (const row of book.rows) {
+    for (const original of book.rows) {
+      // a text fix replaces a placeholder statement with one typed from the scan (intake text-fixes.json, private)
+      const fix = fixes[book.id + '\0' + original.locator], row = fix
+        ? {...original, en: fix.en ? {text: fix.en, review_status: 'pending'} : original.en, ko: fix.ko ? {text: fix.ko, review_status: 'pending'} : original.ko}
+        : original;
       const rating = ledgers.get(book.id + '\0' + row.locator), versions = [];
       for (const lang of ['en', 'ko']) {
         const body = row[lang]?.text?.trim();
@@ -187,7 +191,10 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
   const args = process.argv.slice(2), flag = name => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
   const packDir = flag('--pack'), sourcesFile = flag('--sources'), out = flag('--out'), release = flag('--release'), media = flag('--media');
   if (!packDir || !sourcesFile || !out || args.length) fail('usage: build-import.mjs --pack PACK --sources SOURCES.json --out OUT [--release SHA] [--media FOLDER]');
-  const result = await buildImport(await readPack(packDir, {release}), JSON.parse(await readFile(sourcesFile, 'utf8')), await readLedgers(), {media});
+  // optional text fixes, fetched by fetch-intake.py next to the pack: {"rows": [{book, locator, en, ko}]}
+  const fixFile = path.join(path.dirname(path.resolve(packDir)), 'text-fixes.json'), fixes = {};
+  try { for (const f of JSON.parse(await readFile(fixFile, 'utf8')).rows) fixes[f.book + '\0' + f.locator] = f; } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const result = await buildImport(await readPack(packDir, {release}), JSON.parse(await readFile(sourcesFile, 'utf8')), await readLedgers(), {media, fixes});
   const first = await privateOutput(path.join(out, 'import-manifest.json'));
   await mkdir(path.dirname(first), {recursive: true});
   const write = (name, body) => writeFile(path.join(path.dirname(first), name), body, {mode: 0o600});

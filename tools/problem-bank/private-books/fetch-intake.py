@@ -131,6 +131,10 @@ def main():
                           'private_object_key': s['key']}
     json.dump({'version': 1, 'books': books}, open(os.path.join(out, 'SOURCES.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
+    # text fixes: statements typed from the scan for rows the pack has only as a placeholder (private, never in git)
+    fixes = r2.get(INTAKE + 'text-fixes.json', missing_ok=True)
+    if fixes is not None:
+        open(os.path.join(out, 'text-fixes.json'), 'wb').write(fixes)
     print(json.dumps({'release': args.release, 'pack_objects': len(jobs) + 1, 'media_packs': len(packs),
                       'receipts': sorted(books), 'no_receipt': [b for b in BOOKS if b not in books]}))
 
