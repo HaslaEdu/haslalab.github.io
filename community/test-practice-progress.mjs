@@ -297,3 +297,18 @@ test('placement progress travels with the account: the newer copy wins and the e
   assert.deepEqual(mergeState({ diagProg: mid }, { diagProg: { ...mid, n: 9, at: 150 } }).diagProg.n, 9);
   assert.equal(mergeState({}, { diagProg: { lv: 'L9', at: 1 } }).diagProg, undefined);
 });
+
+test('difficulty votes: only after trying the problem, one per member, counted as easier / about right / harder',async()=>{
+  const {env,route}=setup();
+  await fails(route('/api/practice/vote','POST',{item_id:'kr-1',vote:1},me,env),'not_tried');
+  await route('/api/practice/attempts','POST',{attempts:[{item_id:'kr-1',mode:'exam',unit:'mechanics/energy',step:4,result:'wrong'}]},me,env);
+  await route('/api/practice/attempts','POST',{attempts:[{item_id:'kr-1',mode:'exam',unit:'mechanics/energy',step:4,result:'right'}]},other,env);
+  await fails(route('/api/practice/vote','POST',{item_id:'kr-1',vote:2},me,env),'bad_vote');
+  let r=await route('/api/practice/vote','POST',{item_id:'kr-1',vote:1},me,env);
+  assert.deepEqual(r.votes['kr-1'],[0,0,1]);assert.equal(r.mine['kr-1'],1);
+  r=await route('/api/practice/vote','POST',{item_id:'kr-1',vote:-1},me,env);
+  assert.deepEqual(r.votes['kr-1'],[1,0,0],'a second vote replaces the first');
+  await route('/api/practice/vote','POST',{item_id:'kr-1',vote:0},other,env);
+  r=await route('/api/practice/votes','POST',{ids:['kr-1','kr-9','bad id']},other,env);
+  assert.deepEqual(r.votes,{'kr-1':[1,1,0]});assert.deepEqual(r.mine,{'kr-1':0});
+});

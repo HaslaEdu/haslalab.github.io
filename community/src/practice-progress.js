@@ -84,8 +84,28 @@ export const PRACTICE_SCHEMA = [
      replayed_at INTEGER)`,
   `CREATE INDEX IF NOT EXISTS practice_rating_events_user ON practice_rating_events(user_id, id DESC)`,
   `CREATE INDEX IF NOT EXISTS practice_rating_events_item ON practice_rating_events(item_id)`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS practice_rating_events_graded ON practice_rating_events(graded_id)`
+  `CREATE UNIQUE INDEX IF NOT EXISTS practice_rating_events_graded ON practice_rating_events(graded_id)`,
+  /* how hard a problem felt, from members who tried it (-1 easier than its rating, 0 about right, 1 harder): shown
+     beside the rating; it does not move any rating */
+  `CREATE TABLE IF NOT EXISTS practice_item_votes (
+     item_id TEXT NOT NULL,
+     user_id INTEGER NOT NULL,
+     vote INTEGER NOT NULL,
+     created_at INTEGER NOT NULL,
+     PRIMARY KEY (item_id, user_id))`
 ];
+export const VOTE_ID = /^[A-Za-z0-9][A-Za-z0-9~._-]{0,99}$/;
+/* the vote counts of some problems, [easier, about right, harder], and this member's own vote */
+export async function itemVotes(DB, ids, userId) {
+  if (!ids.length) return { votes: {}, mine: {} };
+  const marks = ids.map(() => '?').join(',');
+  const rows = (await DB.prepare(`SELECT item_id,vote,COUNT(*) AS n FROM practice_item_votes WHERE item_id IN (${marks}) GROUP BY item_id,vote`).bind(...ids).all()).results || [];
+  const votes = {};
+  for (const r of rows) { const v = votes[r.item_id] ||= [0, 0, 0]; if (r.vote >= -1 && r.vote <= 1) v[r.vote + 1] = r.n; }
+  const mine = {};
+  if (userId) for (const r of (await DB.prepare(`SELECT item_id,vote FROM practice_item_votes WHERE user_id=? AND item_id IN (${marks})`).bind(userId, ...ids).all()).results || []) mine[r.item_id] = r.vote;
+  return { votes, mine };
+}
 /* columns added to practice_attempts after it first shipped: hints seen on the problem, where it was answered ('daily'),
    the study level of a daily answer, and the grading a written answer's attempt belongs to */
 const ATTEMPT_COLUMNS = [['hints', 'INTEGER NOT NULL DEFAULT 0'], ['ctx', 'TEXT'], ['level', 'TEXT'], ['graded_id', 'INTEGER'], ['sec', 'INTEGER']];
@@ -446,6 +466,23 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
     if (rk && m === 'GET') { await ensurePracticeSchema(env); return goalRanking(env, rk[1], me?.id ?? null); }
     needUser(me);
     await ensurePracticeSchema(env);
+    /* difficulty votes: POST /votes {ids: [...]} (at most 50) reads them; POST /vote {item_id, vote: -1|0|1} once the
+       member has tried the problem */
+    if (p === '/api/practice/votes' && m === 'POST') {
+      await limit(env, 'practice-votes:' + me.id, 600, 3600);
+      const ids = [...new Set((Array.isArray(body?.ids) ? body.ids : []).map(String).filter(id => VOTE_ID.test(id)))].slice(0, 50);
+      return itemVotes(env.DB, ids, me.id);
+    }
+    if (p === '/api/practice/vote' && m === 'POST') {
+      await limit(env, 'practice-vote:' + me.id, 300, 3600);
+      const id = String(body?.item_id || ''), vote = Number(body?.vote);
+      if (!VOTE_ID.test(id) || ![-1, 0, 1].includes(vote)) bad('bad_vote');
+      const tried = await env.DB.prepare("SELECT 1 FROM practice_attempts WHERE user_id=? AND item_id=? AND result NOT IN ('skip','place','hint') LIMIT 1").bind(me.id, id).first();
+      if (!tried) throw new HttpError(403, 'not_tried');
+      await env.DB.prepare('INSERT INTO practice_item_votes (item_id,user_id,vote,created_at) VALUES (?,?,?,?) ON CONFLICT(item_id,user_id) DO UPDATE SET vote=excluded.vote,created_at=excluded.created_at')
+        .bind(id, me.id, vote, now()).run();
+      return itemVotes(env.DB, [id], me.id);
+    }
     if (p === '/api/practice/state' && m === 'GET') {
       const row = await env.DB.prepare('SELECT state FROM practice_state WHERE user_id=?').bind(me.id).first();
       let state = {}; try { state = row ? JSON.parse(row.state) : {}; } catch (e) { state = {}; }
