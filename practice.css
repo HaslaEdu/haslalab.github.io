@@ -560,3 +560,7 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 
 /* an answer blank in a transcribed problem: a line to write on */
 .blank{display:inline-block;width:3em;height:1em;border-bottom:1.5px solid currentColor;vertical-align:-.15em;margin:0 .2em}
+/* the solution shown in the page after "I can't solve this" */
+.solbox{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--surface)}
+.solbox h3{margin:0 0 8px;font-size:1rem}
+.solbox .pdf canvas{display:block;margin:0 0 8px}

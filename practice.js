@@ -37,7 +37,7 @@
       right:'정답입니다.',wrong:'오답입니다. 정답은',up:'단계가 올랐습니다',down:'한 단계 쉬운 문제로 갑니다',
       result:'맞힌 문제',of:'/',done:'세션 완료',loading:'문제를 불러오는 중…',failed:'문제를 불러오지 못했습니다.',retry:'다시 시도',
       pdf:'원본 시험지',quit:'← 목록',time:'권장 시간',sec:'초',progress:'해결',skip:'건너뛰기',skipped:'건너뜀',
-      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'레이팅 문제',paperWhole:'이 PDF는 시험지 전체입니다. {code}번 문제를 찾아 푸세요.',paperPartly:'일부만 풀었다',lsOly:'올림피아드 기출 (아카이브)',lsOurs:'하슬라랩 문제',lsBook:'교재 (PNS · Guide · Puzzling · Kalda …)',lsContest:'대회',lsAllContests:'모든 대회',lsAll:'전체',lsAllSrc:'모든 출처',lsGoal:'내 목표',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',keepTitle:'실전용으로 아껴둘 기출',keepIntro:'시험 전에 실전처럼 풀고 싶은 대회는 끄세요. 끈 대회 문제는 오늘의 추천과 이 목록에 나오지 않습니다. 출처에서 그 대회를 고르면 언제든 볼 수 있습니다.',keepOn:'켜짐',keepOff:'꺼짐 (아껴두는 중)',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'내 레이팅에 맞춰 골라 푸는 문제입니다. 하슬라랩 문제, 수능·모의고사 계산 문제, 올림피아드 기출, 워크샵에서 공유된 문제를 레이팅과 티어로 모았습니다. 오늘의 추천·복습은 하슬라랩이 따로 골라 주는 문제입니다.',lsMine:'내 레이팅',lsFit:'내 레이팅에 맞는 문제 ({lo}–{hi})',lsFitShort:'맞춤 ({lo}–{hi})',lsWs:'워크샵',lsTier:'티어',lsProb:'문제',lsArea:'분야',lsState:'상태',lsTried:'시도함',lsPrev:'이전',lsNext:'다음',lsPages:'페이지',lsEmpty:'조건에 맞는 문제가 없습니다. 레이팅 범위나 분야를 바꿔 보세요.',lsProblems:'{n}문제',lsBy:'{a} 작성',lsSolvedBy:'{n}명 풂',tier_b:'브론즈',tier_s:'실버',tier_g:'골드',tier_p:'플래티넘',tier_d:'다이아몬드',tier_r:'루비',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
+      tabUnits:'단원별',calcName:'계산 문제 (한국 시험 기출)',noteUnits:'단원마다 하슬라랩 창작 문제(AP · F=ma · USAPhO 형식)와 한국 시험 기출 계산 문제(출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청 · 웹·앱 배포 허가 범위 안에서 제공)를 함께 풉니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',synced:'계정에 저장됨',tabToday:'오늘의 추천·복습',tabList:'레이팅 문제',paperWhole:'이 PDF는 시험지 전체입니다. {code}번 문제를 찾아 푸세요.',paperPartly:'일부만 풀었다',lsOly:'올림피아드 기출 (국제·국가)',lsOurs:'하슬라랩 문제 전체',lsBook:'교재 전체',lsGPast:'기출 문제',lsGBook:'교재',lsGOurs:'하슬라랩 문제 (시험 대비)',lsGEtc:'그 밖',lsJee:'JEE 기출 (인도)',lsKexam:'수능·모의고사 기출 (한국)',lsAllBooks:'모든 교재',lsGPast:'기출 문제',lsGBook:'교재',lsGOurs:'하슬라랩 문제 (시험 대비)',lsGEtc:'그 밖',lsJee:'JEE 기출 (인도)',lsKexam:'수능·모의고사 기출 (한국)',lsAllBooks:'모든 교재',lsContest:'대회',lsAllContests:'모든 대회',lsAll:'전체',lsAllSrc:'모든 출처',lsGoal:'내 목표',lsAnyR:'모든 레이팅',lsNear:'내 레이팅에 맞게',lsEasy:'쉬운 순',lsHard:'어려운 순',lsHide:'푼 문제 숨기기',keepTitle:'실전용으로 아껴둘 기출',keepIntro:'시험 전에 실전처럼 풀고 싶은 대회는 끄세요. 끈 대회 문제는 오늘의 추천과 이 목록에 나오지 않습니다. 출처에서 그 대회를 고르면 언제든 볼 수 있습니다.',keepOn:'켜짐',keepOff:'꺼짐 (아껴두는 중)',lsCount:'{n}문제',lsSolved:'풂',lsMore:'더 보기 ({n}문제 남음)',ls_src:'출처',ls_c:'대회',ls_bk:'교재',ls_lv:'레이팅',ls_sort:'정렬',lsIntro:'내 레이팅에 맞춰 골라 푸는 문제입니다. 하슬라랩 문제, 수능·모의고사 계산 문제, 올림피아드 기출, 워크샵에서 공유된 문제를 레이팅과 티어로 모았습니다. 오늘의 추천·복습은 하슬라랩이 따로 골라 주는 문제입니다.',lsMine:'내 레이팅',lsFit:'내 레이팅에 맞는 문제 ({lo}–{hi})',lsFitShort:'맞춤 ({lo}–{hi})',lsWs:'워크샵',lsTier:'티어',lsProb:'문제',lsArea:'분야',lsState:'상태',lsTried:'시도함',lsPrev:'이전',lsNext:'다음',lsPages:'페이지',lsEmpty:'조건에 맞는 문제가 없습니다. 레이팅 범위나 분야를 바꿔 보세요.',lsProblems:'{n}문제',lsBy:'{a} 작성',lsSolvedBy:'{n}명 풂',tier_b:'브론즈',tier_s:'실버',tier_g:'골드',tier_p:'플래티넘',tier_d:'다이아몬드',tier_r:'루비',todayTitle:'오늘의 문제',whyReview:'복습',whyWeak:'약한 단원',whyStretch:'도전',whyNew:'새 단원',focus:'집중 단원',startToday:'시작하기',mySkills:'단원별 실력',unit:'단원',accuracy:'정답률',noSkills:'단원별 실력은 그 단원 문제를 풀면 기록됩니다. 많이 풀수록 추천이 잘 맞습니다.',syncFailed:'저장 실패 · 다시 시도합니다',loginToSave:'로그인하면 기록이 계정에 저장됩니다 →',tabBank:'교재 · 대학 문제',tabContest:'대회 기출',tabMock:'모의고사',
       bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',rating:'레이팅',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
       solvedIt:'풀었어요',missedIt:'못 풀었어요',original:'원문 보기',translated:'번역 보기',noKo:'한국어 번역이 아직 없어 원문을 보여 줍니다.',draft:'하슬라랩 작성 풀이 · 검수 전',refFig:'참고 그림',empty:'이 조건의 문제가 더 없습니다. 난이도나 분야를 바꿔 보세요.',
       contestPick:'대회를 고르면 기출 문제가 하나씩 나옵니다. PDF로 풀고, 풀이를 확인한 뒤 스스로 채점하세요.',paper:'문제',solution:'풀이',noContestSol:'이 문제는 공식 풀이가 없습니다.',problems:'문제',another:'다른 문제',figInPdf:'그림은 아래 원본 PDF에서 볼 수 있습니다.',transcribed:'문제 글은 원본 PDF에서 옮겨 적은 것입니다. 원본과 다르면 PDF를 기준으로 하세요.',noteBank:'문항 출처는 문제마다 표시합니다(교재 · 대학 강의). 한국어 번역과 "하슬라랩 작성" 풀이는 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',noteContest:'각 대회의 공식 문제와 풀이이며, 한국어판은 하슬라랩 번역입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',
@@ -96,7 +96,7 @@
       right:'Correct.',wrong:'Incorrect. The answer is',up:'Up one step',down:'Back one step',
       result:'Correct',of:'/',done:'Session complete',loading:'Loading problems…',failed:'Could not load the problems.',retry:'Retry',
       pdf:'Original paper',quit:'← Back',time:'Suggested time',sec:'s',progress:'solved',skip:'Skip',skipped:'skipped',
-      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Rated problems',paperWhole:'This PDF is the whole paper. Find problem {code} in it.',paperPartly:'Partly solved',lsOly:'Olympiad papers (archive)',lsOurs:'HaslaLab problems',lsBook:'Textbooks (PNS · Guide · Puzzling · Kalda …)',lsContest:'Contest',lsAllContests:'All contests',lsAll:'All',lsAllSrc:'All sources',lsGoal:'My goal',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',keepTitle:'Past papers to keep for later',keepIntro:'Switch off a contest whose papers you want to sit as a mock before the real one. Its problems then stay out of today’s set and this list; pick the contest under the source to see them any time.',keepOn:'on',keepOff:'off (kept back)',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'Problems to pick and solve at your own rating: HaslaLab problems, Korean exam calculation problems, olympiad papers and problem sets shared in the Workshop, with their rating and tier. Today’s picks and review are chosen for you by HaslaLab.',lsMine:'My rating',lsFit:'Problems at my rating ({lo}–{hi})',lsFitShort:'My range ({lo}–{hi})',lsWs:'Workshop',lsTier:'Tier',lsProb:'Problem',lsArea:'Field',lsState:'Status',lsTried:'Tried',lsPrev:'Prev',lsNext:'Next',lsPages:'Pages',lsEmpty:'No problems match. Try another rating range or field.',lsProblems:'{n} problems',lsBy:'by {a}',lsSolvedBy:'solved by {n}',tier_b:'Bronze',tier_s:'Silver',tier_g:'Gold',tier_p:'Platinum',tier_d:'Diamond',tier_r:'Ruby',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
+      tabUnits:'By unit',calcName:'Calculation problems from Korean exams',noteUnits:'Each unit mixes HaslaLab’s original problems (in the style of AP, F=ma and the USAPhO) with calculation problems from Korean school exams (Korea Institute for Curriculum and Evaluation and the Seoul, Gyeonggi and Incheon education offices, shared within the permitted web and app use; shown in English as an AI translation). Progress is kept on this device and, when you log in, on your account too.',synced:'Saved to your account',tabToday:'Today & review',tabList:'Rated problems',paperWhole:'This PDF is the whole paper. Find problem {code} in it.',paperPartly:'Partly solved',lsOly:'Olympiad past papers (international · national)',lsOurs:'All HaslaLab problems',lsBook:'All textbooks',lsGPast:'Past papers',lsGBook:'Textbooks',lsGOurs:'HaslaLab problems (exam prep)',lsGEtc:'Other',lsJee:'JEE past papers (India)',lsKexam:'Korean CSAT · mock exam past papers',lsAllBooks:'All textbooks',lsContest:'Contest',lsAllContests:'All contests',lsAll:'All',lsAllSrc:'All sources',lsGoal:'My goal',lsAnyR:'Any rating',lsNear:'Near my rating',lsEasy:'Easiest first',lsHard:'Hardest first',lsHide:'Hide solved',keepTitle:'Past papers to keep for later',keepIntro:'Switch off a contest whose papers you want to sit as a mock before the real one. Its problems then stay out of today’s set and this list; pick the contest under the source to see them any time.',keepOn:'on',keepOff:'off (kept back)',lsCount:'{n} problems',lsSolved:'Solved',lsMore:'Show more ({n} left)',ls_src:'Source',ls_c:'Contest',ls_bk:'Textbook',ls_lv:'Rating',ls_sort:'Sort',lsIntro:'Problems to pick and solve at your own rating: HaslaLab problems, Korean exam calculation problems, olympiad papers and problem sets shared in the Workshop, with their rating and tier. Today’s picks and review are chosen for you by HaslaLab.',lsMine:'My rating',lsFit:'Problems at my rating ({lo}–{hi})',lsFitShort:'My range ({lo}–{hi})',lsWs:'Workshop',lsTier:'Tier',lsProb:'Problem',lsArea:'Field',lsState:'Status',lsTried:'Tried',lsPrev:'Prev',lsNext:'Next',lsPages:'Pages',lsEmpty:'No problems match. Try another rating range or field.',lsProblems:'{n} problems',lsBy:'by {a}',lsSolvedBy:'solved by {n}',tier_b:'Bronze',tier_s:'Silver',tier_g:'Gold',tier_p:'Platinum',tier_d:'Diamond',tier_r:'Ruby',todayTitle:'Today’s problems',whyReview:'review',whyWeak:'weak unit',whyStretch:'stretch',whyNew:'new unit',focus:'focus',startToday:'Start',mySkills:'Your units',unit:'Unit',accuracy:'Correct',noSkills:'A unit gets a rating once you solve problems in it. The more you solve, the better the picks fit.',syncFailed:'Not saved · retrying',loginToSave:'Log in to keep your progress on your account →',tabBank:'Books & university',tabContest:'Competition problems',tabMock:'Mock exams',
       bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',rating:'Rating',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
       solvedIt:'I solved it',missedIt:'I missed it',original:'Original',translated:'Translation',noKo:'',draft:'HaslaLab draft solution · not yet reviewed',refFig:'Reference figures',empty:'No more problems here. Try another difficulty or field.',
       contestPick:'Pick a competition to get its problems one at a time. Solve from the PDF, check the solution and mark yourself.',paper:'Problem',solution:'Solution',noContestSol:'This problem has no official solution.',problems:'problems',another:'Another problem',figInPdf:'The figures are in the original PDF below.',transcribed:'The text is transcribed from the original paper; if they differ, the PDF is authoritative.',noteBank:'Each problem shows its source (textbook or university course). Translations and HaslaLab draft solutions are under review. Progress is kept on this device and, when you log in, on your account too.',noteContest:'Official problems and solutions of each competition; Korean versions are HaslaLab translations. Progress is kept on this device and, when you log in, on your account too.',
@@ -727,10 +727,10 @@
   const loadPdfjs=()=>pdfjs||=new Promise((ok,fail)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
     sc.onload=()=>{if(!window.pdfjsLib){pdfjs=null;return fail(Error('pdfjs'));}window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(window.pdfjsLib);};sc.onerror=()=>{pdfjs=null;fail(Error('pdfjs'));};document.head.append(sc);});
   let pdfJob=0;
-  async function showPdf(url){
-    const box=$('pdf');if(!box||!PDF_HOST.test(url))return;const job=++pdfJob;box.innerHTML=`<p class="src">${tr('loading')}</p>`;
+  async function showPdf(url,boxId='pdf'){
+    const box=$(boxId);if(!box||!PDF_HOST.test(url))return;const job=++pdfJob;box.innerHTML=`<p class="src">${tr('loading')}</p>`;
     try{
-      const lib=await loadPdfjs(),doc=await lib.getDocument({url,isEvalSupported:false}).promise;if(job!==pdfJob)return;
+      const lib=await loadPdfjs(),doc=await lib.getDocument({url,isEvalSupported:false}).promise;if(job!==pdfJob&&boxId==='pdf')return;
       box.innerHTML='';const width=Math.min(box.clientWidth||800,1000),dpr=Math.min(devicePixelRatio||1,2);
       for(let i=1;i<=Math.min(doc.numPages,16);i++){
         const page=await doc.getPage(i);if(job!==pdfJob)return;
@@ -756,16 +756,16 @@
   const paperTexts=new Map();
   /* the archive text's **bold** and *italic*, outside $…$ math */
   const mdLite=h=>h.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/).map((x,i)=>i%2?x:x.replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(>])\*([^*\s][^*]*?)\*(?=[\s.,;:)!?<]|$)/g,'$1<i>$2</i>')).join('');
-  async function paperText(item){
-    const m=String(item.id).match(/^(.*)-Q([0-9A-Za-z.]+)$/),base=m?m[1]:item.id;
-    if(!paperTexts.has(base))paperTexts.set(base,fetch('practice/paper-text/'+encodeURIComponent(base)+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
-    const d=await paperTexts.get(base);if(!d||!d.problems?.length)return '';
+  async function paperText(item,dir='paper-text'){
+    const m=String(item.id).match(/^(.*)-Q([0-9A-Za-z.]+)$/),base=m?m[1]:item.id,key=dir+'/'+base;
+    if(!paperTexts.has(key))paperTexts.set(key,fetch('practice/'+dir+'/'+encodeURIComponent(base)+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
+    const d=await paperTexts.get(key);if(!d||!d.problems?.length)return '';
     const probs=m?d.problems.filter(p=>p.n===m[2]):d.problems;if(!probs.length)return '';
     const has=l=>probs.every(p=>p.blocks.every(b=>typeof b.text[l]==='string'));
     const lang=[state.lang,'en',d.src,'ko'].find(has);if(!lang)return '';
     /* a figure redrawn with its labels in the reader's language, else in English when the paper's own language isn't theirs */
     const figFile=f=>f.v?.[state.lang]||(state.lang!==d.src&&f.v?.en)||f.f;
-    const fig=id=>{const f=d.figs[id];return f?`<figure><img src="practice/paper-fig/${figFile(f).split('/').map(encodeURIComponent).join('/')}" width="${f.w}" height="${f.h}" alt="" loading="lazy"></figure>`:'';};
+    const fig=id=>{const f=d.figs?.[id];return f?`<figure><img src="practice/${dir==='paper-text'?'paper-fig':'paper-sol-fig'}/${figFile(f).split('/').map(encodeURIComponent).join('/')}" width="${f.w}" height="${f.h}" alt="" loading="lazy"></figure>`:'';};
     return probs.map(p=>{
       const head=probs.length>1||p.title?`<h3 class="ptitle">${probs.length>1?esc(p.n)+'. ':''}${esc(p.title?.[lang]||p.title?.en||'')}</h3>`:'';
       return head+p.blocks.map(b=>{
@@ -788,6 +788,25 @@
       }
       return mdLite(textHtml(par));
     }).join('');
+  }
+  /* "I can't solve this": the solution in the page, in the reader's language. The solution's text
+     (practice/paper-sol/<paper>.json, the same layout as paper-text) when it is written out, else the solution PDF in
+     the reader's language drawn here; the working box goes away (there is nothing left to hand in) */
+  async function showSolution(item,pdfs){
+    for(const id of ['writeBtn','written'])if($(id))$(id).hidden=true;
+    const box=$('feedback');if(!box)return;
+    box.innerHTML=`<p class="feedback bad">${tr('giveUp')}</p><section class="solbox" aria-label="${esc(tr('solution'))}"><h3>${esc(tr('solution'))}</h3><div class="q" id="soltext"><p class="src">${tr('loading')}</p></div><div id="solpdf" class="pdf" hidden></div></section>`;
+    reportHeight();
+    const html=item.id?await paperText(item,'paper-sol').catch(()=>''):'';
+    if(!$('soltext'))return;
+    if(html){$('soltext').innerHTML=html;typeset($('soltext'));reportHeight();return;}
+    const pick=(pdfs||[]).find(([l])=>l===state.lang)||(pdfs||[]).find(([l])=>l==='en')||(pdfs||[])[0];
+    if(!pick){$('soltext').innerHTML=`<p class="src">${tr('noContestSol')}</p>`;reportHeight();return;}
+    $('soltext').innerHTML=(pdfs.length>1?`<div class="langrow">${pdfs.map(([l,u])=>`<button type="button" class="${u===pick[1]?'cur':''}" data-solpdf="${esc(u)}">${esc(langLabel(l,PAPER_LANG_NAME[l]||String(l).toUpperCase()))}</button>`).join('')}</div>`:'')
+      +`<p class="src"><a href="${esc(pick[1])}" target="_blank" rel="noopener" id="solOpen">PDF ↗</a></p>`;
+    $('solpdf').hidden=false;showPdf(pick[1],'solpdf');
+    $('soltext').querySelectorAll('[data-solpdf]').forEach(b=>b.onclick=()=>{showPdf(b.dataset.solpdf,'solpdf');$('solOpen').href=b.dataset.solpdf;$('soltext').querySelectorAll('[data-solpdf]').forEach(x=>x.classList.toggle('cur',x===b));});
+    reportHeight();
   }
   function paperShow(item){
     const s=state.session,daily=isDaily(s),ko=state.lang==='ko',solUrls=[item.sol,item.solKo].filter(Boolean);
@@ -828,7 +847,7 @@
     else $('giveup').onclick=()=>{if(s?.answered||W.locked)return;if(s)s.answered=true;W.locked=true;stopPace(pace);
       noteOutcome(item,'wrong');saved.contest.done[item.id]=0;record(item.id,'contest',item.u,item.s,'giveup');if(s?.diag)diagStep(s,0,item);save();
       ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});
-      $('feedback').innerHTML=`<p class="feedback bad">${tr('giveUp')}${sol?` · <a href="${esc(sol)}" target="_blank" rel="noopener">${tr('solution')} PDF ↗</a>`:''}</p>`;ready(false);$('next').focus();reportHeight();};
+      ready(false);showSolution(item,[[paperLangOf(item.sol)||'en',item.sol],['ko',item.solKo]].concat(!item.sol&&!item.solKo&&sol?[['en',sol]]:[]).filter(([,u])=>u&&PDF_HOST.test(u)));$('next').focus();reportHeight();};
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
   /* a textbook problem in the daily set (bookItems): its text and figures from the problem bank, the book's solution on
@@ -953,7 +972,7 @@
     else if($('giveup'))$('giveup').onclick=()=>{if(s?.answered||W.locked)return;if(s)s.answered=true;W.locked=true;stopPace(paceItem);
       noteOutcome({id:doneId,kind:'contest',c:key},'wrong');saved.contest.done[doneId]=0;record(doneId,'contest',skillUnit,c.step,'giveup');if(s?.diag)diagStep(s,0,item);save();
       ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});
-      $('feedback').innerHTML=`<p class="feedback bad">${tr('giveUp')}${sols.length?' · '+sols.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('solution')} ${L[l]||l} ↗</a>`).join(' · '):''}</p>`;ready(false);$('next').focus();reportHeight();};
+      ready(false);showSolution({id:''},sols);$('next').focus();reportHeight();};
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
 
@@ -3122,21 +3141,31 @@
     const fit=[mine-150,mine+300],mineOf=i=>H.shownRating(fieldR(lvNow,i));
     const isJee=i=>i.kind==='paper'&&(i.c==='jeem'||i.c==='jeea');
     const contests=[...new Set(items.filter(i=>i.kind==='paper'&&!isJee(i)).map(i=>i.c))].sort((a,b)=>contestLabel(a).localeCompare(contestLabel(b)));
-    const srcs=[...(goalIds.size?[['goal',tr('lsGoal')]]:[]),['all',tr('lsAllSrc')],['oly',tr('lsOly')],...(items.some(i=>i.kind==='bank')?[['book',tr('lsBook')]]:[]),['ours',tr('lsOurs')],['exam',tr('calcName')],...(items.some(i=>i.kind==='ws')?[['ws',tr('lsWs')]]:[]),...(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key)).map(t=>['t:'+t.key,nameOf(t.name)])];
+    /* sources in groups: past papers (olympiads, JEE, Korean exams), textbooks (one book at a time), HaslaLab's own
+       problems by the exam they prepare for, and the Workshop */
+    const books=[...new Set(items.filter(i=>i.kind==='bank').map(i=>i.src))].sort((a,b)=>a.localeCompare(b));
+    const tracksIn=(state.tracks||[]).filter(t=>t.key!=='cur'&&items.some(i=>i.track===t.key));
+    const srcs=[...(goalIds.size?[['goal',tr('lsGoal')]]:[]),['all',tr('lsAllSrc')],
+      {g:tr('lsGPast'),o:[['oly',tr('lsOly')],...(items.some(isJee)?[['jee',tr('lsJee')]]:[]),...(items.some(i=>i.kind==='exam')?[['exam',tr('lsKexam')]]:[])]},
+      ...(books.length?[{g:tr('lsGBook'),o:[['book',tr('lsBook')]]}]:[]),
+      {g:tr('lsGOurs'),o:[['ours',tr('lsOurs')],...tracksIn.map(t=>['t:'+t.key,nameOf(t.name)])]},
+      ...(items.some(i=>i.kind==='ws')?[{g:tr('lsGEtc'),o:[['ws',tr('lsWs')]]}]:[])];
     const isSolved=i=>i.kind==='ws'?i.ws.mine==='solved':!!(saved.solved[i.id]||saved.contest.done[i.id]===1);
     const isTried=i=>i.kind==='ws'?i.ws.mine==='tried':!!(saved.wrong[i.id]||saved.contest.done[i.id]===0);
     const PER=50;
     const paint=()=>{
       if(F.src==='goal'&&!goalIds.size)F.src='all';
+      if(!srcs.flatMap(o=>Array.isArray(o)?[o]:o.o).some(([v])=>v===F.src))F.src='all';
       const band=({a:[0,1199],b:[1200,1499],c:[1500,1799],d:[1800,2099],e:[2100,2399],f:[2400,9999]}[F.lv]||[0,9999]);
       const inBand=i=>{if(F.lv!=='fit')return i.r>=band[0]&&i.r<=band[1];const m=mineOf(i);return i.r>=m-150&&i.r<=m+300;};
-      const srcOk=i=>F.src==='all'||(F.src==='goal'?goalIds.has(i.id):false)||(F.src==='oly'?i.kind==='paper'&&!isJee(i)&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam'||isJee(i):F.src==='ws'?i.kind==='ws':F.src==='book'?i.kind==='bank':i.track===F.src.slice(2));
+      const srcOk=i=>F.src==='all'||(F.src==='goal'?goalIds.has(i.id):false)||(F.src==='oly'?i.kind==='paper'&&!isJee(i)&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':F.src==='jee'?isJee(i):F.src==='ws'?i.kind==='ws':F.src==='book'?i.kind==='bank'&&(!F.bk||F.bk==='all'||i.src===F.bk):i.track===F.src.slice(2));
       let list=items.filter(i=>(F.area==='all'||rAreaOf(i.u)===F.area)&&srcOk(i)&&inBand(i)&&(!F.hide||!isSolved(i))&&(!isKept(i)||F.c===i.c&&F.src==='oly'));
       const by={near:(a,b)=>(isSolved(a)-isSolved(b))||Math.abs(a.r-mineOf(a)-100)-Math.abs(b.r-mineOf(b)-100),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
       list.sort(by[F.sort]||by.near);
       const pages=Math.max(1,Math.ceil(list.length/PER));F.page=Math.min(Math.max(1,F.page||1),pages);
       const shown=list.slice((F.page-1)*PER,F.page*PER);
-      const sel=(k,opts)=>`<select data-lf="${k}" aria-label="${tr('ls_'+k)}">${opts.map(([v,l])=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+      const opt=([v,l])=>`<option value="${esc(v)}"${F[k0]===v?' selected':''}>${esc(l)}</option>`;let k0='';
+      const sel=(k,opts)=>{k0=k;return `<select data-lf="${k}" aria-label="${tr('ls_'+k)}">${opts.map(o=>Array.isArray(o)?opt(o):`<optgroup label="${esc(o.g)}">${o.o.map(opt).join('')}</optgroup>`).join('')}</select>`;};
       const mt=rTierOf(mine);
       const row=i=>{
         const t=rTierOf(i.r),done=isSolved(i),tried=!done&&isTried(i);
@@ -3162,7 +3191,7 @@
         <div class="pmine">${rTierBadge(mine,true)}<div><span class="src">${tr('lsMine')}</span><b class="t-${mt.k}">${mine}</b> <span class="ptiername t-${mt.k}">${esc(rTierName(mine))}</span></div>
           <button type="button" class="pfit" data-lv="fit" aria-pressed="${F.lv==='fit'}">${tr('lsFit').replace('{lo}',fit[0]).replace('{hi}',fit[1])}</button></div>
         <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(rAreaName(a))}</button>`).join('')}</div>
-        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],rTierText(t.k,k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
+        <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${F.src==='book'?sel('bk',[['all',tr('lsAllBooks')],...books.map(b=>[b,b])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],rTierText(t.k,k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
           <label class="lshide"><input type="checkbox" data-lf="hide"${F.hide?' checked':''}> ${tr('lsHide')}</label><span class="src">${tr('lsCount').replace('{n}',list.length)}</span></div>
         <details class="lskeep"${keptBack().size?' open':''}><summary>${tr('keepTitle')}${keptBack().size?` <small>(${keptBack().size})</small>`:''}</summary><p class="src">${tr('keepIntro')}</p>
           <div class="lskeepbtns" role="group">${H.KEEP_CONTESTS.filter(c=>contests.includes(c)).map(c=>{const on=!keptBack().has(c);return `<button type="button" data-keep="${esc(c)}" aria-pressed="${on}">${esc(contestLabel(c))} · ${on?tr('keepOn'):tr('keepOff')}</button>`;}).join('')}</div></details></section>
