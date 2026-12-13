@@ -31,7 +31,8 @@ for (const [id, r] of recs) {
   if (!own) continue;
   const sol = url(own[1]), solKo = url(own[4]);
   if (!sol && !solKo) continue;
-  const pick = sol || solKo, lang = langOf(pick) || (pick === solKo ? 'ko' : r.source_language || 'en');
+  // efo file names use LV for lõppvoor (final round), not Latvian
+  const pick = sol || solKo, lang = (r.contest === 'efo' && langOf(pick) === 'lv' ? 'et' : langOf(pick)) || (pick === solKo ? 'ko' : r.source_language || 'en');
   lines.push({id, contest: r.contest, year: r.year, code: r.code, paper: pick, paper_language: lang,
     need: [...new Set([lang, 'en', 'ko'])], refs: sol && solKo && solKo !== sol ? {ko: solKo} : {},
     problem_paper: r.paper, numbers: r.problems.map(p => String(p.n)), whole_pdf: !!own[2] || Object.keys(links).some(k => k !== id && !k.startsWith(id + '-Q') && url(links[k][1]) === pick)});
