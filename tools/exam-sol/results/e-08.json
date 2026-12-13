@@ -1,0 +1,331 @@
+{
+ "kr-goe-education_office-2021-04-g3-physics2-20": {
+  "hints": [
+   "q에서 물체는 수평면과 $30^\\circ$ 위로 발사된다. r에서 운동 방향이 $60^\\circ$ 아래라는 조건으로 q에서의 속력을 구하자.",
+   "p에서 q까지 빗면 길이는 $\\frac{2L}{\\cos30^\\circ}$이다. 가속도를 구한 뒤 $F-mg\\sin30^\\circ=ma$를 쓰자."
+  ],
+  "sol": "q에서의 속력을 $u$라 하면 수평 성분 $\\frac{\\sqrt{3}}{2}u$, 연직 성분 $\\frac{1}{2}u$이다. r에서 연직 속도는 아래로 $\\sqrt{3}\\times\\frac{\\sqrt{3}}{2}u=\\frac{3}{2}u$이므로 걸린 시간은 $t=\\frac{\\frac{1}{2}u+\\frac{3}{2}u}{g}=\\frac{2u}{g}$이다.\n\n수평 이동 거리 $L=\\frac{\\sqrt{3}}{2}u\\cdot\\frac{2u}{g}$에서 $u^2=\\frac{gL}{\\sqrt{3}}$이다.\n\np에서 q까지 거리는 $\\frac{2L}{\\cos30^\\circ}=\\frac{4L}{\\sqrt{3}}$이므로 가속도는 $a=\\frac{u^2}{2\\cdot\\frac{4L}{\\sqrt{3}}}=\\frac{g}{8}$이다.\n\n$F-mg\\sin30^\\circ=ma$에서 $F=\\frac{1}{2}mg+\\frac{1}{8}mg=\\frac{5}{8}mg$이다.\n\n정답은 ①이다."
+ },
+ "kr-goe-education_office-2022-04-g3-physics1-10": {
+  "hints": [
+   "A의 질량을 $m_{\\mathrm{A}}$로 두고 (가), (나)의 가속도를 각각 식으로 쓰자. 크기가 같다는 조건에서 $F$와 $m_{\\mathrm{A}}$의 관계가 나온다.",
+   "실이 B를 당기는 힘은 (가)에서 $F-ma$, (나)에서 $ma$이다."
+  ],
+  "sol": "A의 질량을 $m_{\\mathrm{A}}$라 하자. (가)의 가속도는 $\\frac{F-m_{\\mathrm{A}}g}{m_{\\mathrm{A}}+m}$, (나)의 가속도는 $\\frac{m_{\\mathrm{A}}g}{m_{\\mathrm{A}}+m}$이고 크기가 같으므로 $F=2m_{\\mathrm{A}}g$이다.\n\n가속도를 $a$라 하면 실이 B를 당기는 힘은 (가)에서 $F-ma$, (나)에서 $ma$이다. $F-ma=2ma$이므로 $F=3ma$이다.\n\n$3m\\cdot\\frac{m_{\\mathrm{A}}g}{m_{\\mathrm{A}}+m}=2m_{\\mathrm{A}}g$에서 $m_{\\mathrm{A}}=\\frac{1}{2}m$이고, $F=2m_{\\mathrm{A}}g=mg$이다.\n\n정답은 ①이다."
+ },
+ "kr-goe-education_office-2022-04-g3-physics1-20": {
+  "hints": [
+   "B는 q에서 r까지 $h$만큼 더 올라가 멈추므로 q에서의 속력을 $h$로 나타낼 수 있다.",
+   "분리 직후 운동량 크기가 같으므로 운동 에너지는 질량에 반비례한다. A의 손실은 A의 처음 운동 에너지 전부이다."
+  ],
+  "sol": "q에서 B의 속력을 $v$라 하면 $\\frac{1}{2}mv^2=mgh$이다. p에서 속력은 $3v$이므로 p → q에서 운동 에너지 감소량은 $\\frac{1}{2}m(9v^2-v^2)=4mv^2=8mgh$이다.\n\n이것이 중력 퍼텐셜 에너지 증가량의 3배이므로 증가량은 $\\frac{8}{3}mgh$이고, $E_{\\mathrm{B}}=8mgh-\\frac{8}{3}mgh=\\frac{16}{3}mgh$이다.\n\n분리 직후 B의 운동 에너지는 p에서의 역학적 에너지와 같으므로 $\\frac{9}{2}mv^2+7mgh=16mgh$이다. 운동량의 크기가 같으므로 A의 운동 에너지는 그 절반인 $8mgh$이고, A는 마찰 구간에서 정지하므로 $E_{\\mathrm{A}}=8mgh$이다.\n\n따라서 $\\frac{E_{\\mathrm{A}}}{E_{\\mathrm{B}}}=\\frac{8}{16/3}=\\frac{3}{2}$이다.\n\n정답은 ②이다."
+ },
+ "kr-goe-education_office-2022-04-g3-physics2-20": {
+  "hints": [
+   "마찰이 없는 곳에서는 역학적 에너지가 보존되므로 Ⅰ의 시작 속력과 Ⅱ의 끝 속력을 높이로 구할 수 있다. Ⅰ의 끝 속력과 Ⅱ의 시작 속력은 같다.",
+   "같은 거리 $d$를 이동하므로 $d=\\frac{v_1+v_2}{2}t$를 두 구간에 적용하자. 알짜힘은 운동 에너지 변화량을 $d$로 나눈 값이다."
+  ],
+  "sol": "$k=\\sqrt{gh}$라 하자. Ⅰ의 시작점(높이 $4h$)에서 속력은 $\\sqrt{8}k$, Ⅱ의 끝점(높이 $3h$)에서 속력은 $\\sqrt{2}k$이다(이후 높이 $4h$에서 정지). Ⅰ의 끝과 Ⅱ의 시작은 높이가 같으므로 속력 $u$가 같다.\n\n이동 거리가 같으므로 $\\frac{2\\sqrt{2}k+u}{2}\\cdot7=\\frac{u+\\sqrt{2}k}{2}\\cdot9$이고, $u=\\frac{5\\sqrt{2}}{2}k$, 즉 $u^2=\\frac{25}{2}k^2$이다.\n\n알짜힘이 한 일은 운동 에너지 변화량이므로 $F_1d=\\frac{1}{2}m\\left(\\frac{25}{2}-8\\right)k^2$, $F_2d=\\frac{1}{2}m\\left(\\frac{25}{2}-2\\right)k^2$이다.\n\n따라서 $\\frac{F_1}{F_2}=\\frac{9/2}{21/2}=\\frac{3}{7}$이다.\n\n정답은 ②이다."
+ },
+ "kr-goe-education_office-2023-05-g3-physics1-13": {
+  "hints": [
+   "그래프의 기울기는 상대 속력이다. $t=1\\,\\mathrm{s}$에 A와 B가, $t=4\\,\\mathrm{s}$에 B와 C가 충돌한다.",
+   "각 구간에서 A, B, C의 속도를 구한 뒤 두 충돌에 운동량 보존을 적용하자."
+  ],
+  "sol": "$t<1\\,\\mathrm{s}$에서 B와 C 사이 거리가 일정하므로 C의 속도는 $1\\,\\mathrm{m/s}$이고, A와 C 사이 거리가 $1\\,\\mathrm{m/s}$로 줄므로 A의 속도는 $2\\,\\mathrm{m/s}$이다.\n\n$1\\,\\mathrm{s}$에 A와 B가 충돌한 뒤, B와 C 사이 거리는 $\\frac{4}{3}\\,\\mathrm{m/s}$로 줄므로 B는 $\\frac{7}{3}\\,\\mathrm{m/s}$, A와 C 사이 거리는 $\\frac{1}{3}\\,\\mathrm{m/s}$로 줄므로 A는 $\\frac{4}{3}\\,\\mathrm{m/s}$이다. $m_{\\mathrm{A}}(2)+m_{\\mathrm{B}}(1)=m_{\\mathrm{A}}\\left(\\frac{4}{3}\\right)+m_{\\mathrm{B}}\\left(\\frac{7}{3}\\right)$에서 $m_{\\mathrm{A}}=2m_{\\mathrm{B}}$이다.\n\n$4\\,\\mathrm{s}$ 이후 B와 C는 함께 운동하고 A와 C 사이 거리가 일정하므로 속도는 $\\frac{4}{3}\\,\\mathrm{m/s}$이다. $m_{\\mathrm{B}}\\left(\\frac{7}{3}\\right)+m_{\\mathrm{C}}(1)=(m_{\\mathrm{B}}+m_{\\mathrm{C}})\\frac{4}{3}$에서 $m_{\\mathrm{C}}=3m_{\\mathrm{B}}$이다.\n\n따라서 $\\frac{m_{\\mathrm{C}}}{m_{\\mathrm{A}}}=\\frac{3}{2}$이다.\n\n정답은 ①이다."
+ },
+ "kr-goe-education_office-2023-05-g3-physics1-20": {
+  "hints": [
+   "(가)와 (나)에서 마찰 손실 $W$가 같다. 용수철 에너지는 $2d$ 압축일 때가 $d$ 압축일 때의 4배이다.",
+   "(나)에서 마찰 구간을 등속도로 내려가므로 손실은 마찰 구간의 높이 차에 해당하는 중력 퍼텐셜 에너지이다."
+  ],
+  "sol": "$d$ 압축일 때 탄성 퍼텐셜 에너지를 $S$라 하면 $2d$ 압축일 때 $4S$이다. 마찰 손실을 $W$라 하자.\n\n(가): $4S=mgh+W$, (나): $S=mgh-W$이다. 두 식에서 $W=\\frac{3}{5}mgh$이다.\n\n(나)에서 등속도이므로 마찰 구간의 높이 차는 $\\frac{W}{mg}=\\frac{3}{5}h$이다. (가)에서 마찰 구간에서 감소한 운동 에너지는 $mg\\cdot\\frac{3}{5}h+W=\\frac{6}{5}mgh$이고 이것이 p의 중력 퍼텐셜 에너지의 6배이므로 p의 높이는 $\\frac{h}{5}$이다.\n\n마찰 구간 꼭대기의 높이는 $\\frac{h}{5}+\\frac{3}{5}h=\\frac{4}{5}h$이다. (나)에서 그곳까지 운동 에너지는 $mg\\left(h-\\frac{4}{5}h\\right)$이고 마찰 구간에서는 등속도이므로 p에서 운동 에너지는 $\\frac{1}{5}mgh$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-goe-education_office-2023-05-g3-physics2-20": {
+  "hints": [
+   "오른쪽 끝의 실은 막대를 위로만 당길 수 있고, 장력은 0부터 B의 무게 $2mg$까지 가능하다.",
+   "$x$가 최소이면 왼쪽 받침대, 최대이면 오른쪽 받침대를 축으로 넘어가려 한다. 각 경우 실의 장력을 어떻게 잡아야 할지 생각하자."
+  ],
+  "sol": "막대의 왼쪽 끝을 원점으로 하면 받침대는 $3L$, $5L$, A는 $6L$, 실은 $8L$, 막대의 무게중심은 $4L$이다.\n\n$x$가 최소일 때는 오른쪽 받침대의 힘이 0이 되며, 실의 장력은 왼쪽으로 기울게 하므로 0이다. $3L$에 대한 돌림힘: $4mg(3L-x)=3mg(L)+mg(3L)$에서 $x=\\frac{3}{2}L$이다.\n\n$x$가 최대일 때는 왼쪽 받침대의 힘이 0이며, 실의 장력이 최대 $2mg$일 때 가장 멀리 놓을 수 있다. $5L$에 대한 돌림힘: $4mg(x-5L)+mg(L)=3mg(L)+2mg(3L)$에서 $x=7L$이다.\n\n차는 $7L-\\frac{3}{2}L=\\frac{11}{2}L$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-goe-education_office-2024-05-g3-physics1-20": {
+  "hints": [
+   "분리 직후 속력은 운동량 보존으로 A가 B의 2배이다. 같은 마찰력이므로 감속도는 A가 B의 2배이다.",
+   "같은 시간, 같은 평균 속력 조건으로 A의 Ⅰ 진입 속력과 B의 Ⅲ 진입 속력을 $v$로 나타내자."
+  ],
+  "sol": "Ⅰ에서 A의 진입 속력을 $v_{\\mathrm{A}}$, Ⅲ에서 B의 진입 속력을 $v_{\\mathrm{B}}$라 하자. 같은 마찰력이므로 감속도는 A가 B의 2배이다. 평균 속력이 같으므로 $\\frac{v_{\\mathrm{A}}}{2}=\\frac{v_{\\mathrm{B}}+v}{2}$, 같은 시간 동안 속도 변화량은 $v_{\\mathrm{A}}=2(v_{\\mathrm{B}}-v)$이다. 따라서 $v_{\\mathrm{B}}=3v$, $v_{\\mathrm{A}}=4v$이다.\n\n분리 직후 B의 속력을 $u$라 하면 A는 $2u$이다. A: $16v^2=4u^2+6gh$이다.\n\nB는 Ⅱ를 등속도로 지나므로 Ⅱ의 손실은 $2mgh$이다. B: $\\frac{1}{2}(2m)(9v^2)=\\frac{1}{2}(2m)u^2+2mg(3h)-2mgh$, 즉 $9v^2=u^2+4gh$이다.\n\n두 식에서 $16v^2=36v^2-16gh+6gh$이므로 $gh=2v^2$이다. 따라서 Ⅱ에서 B의 역학적 에너지 감소량은 $2mgh=4mv^2$이다.\n\n정답은 ④이다."
+ },
+ "kr-goe-education_office-2024-05-g3-physics2-14": {
+  "hints": [
+   "실의 장력은 A의 무게 $1\\,\\mathrm{N}$이고, B에서는 빗면을 따라 꼭짓점 쪽(아래 안쪽)으로 작용한다.",
+   "수직항력은 원뿔면에 수직이다. 연직 방향 평형으로 수직항력을 구하고 수평 성분의 합을 구심력으로 놓자."
+  ],
+  "sol": "A가 정지해 있으므로 장력은 $T=0.1\\times10=1\\,\\mathrm{N}$이다. B에서 실은 원뿔면을 따라 수평면과 $30^\\circ$ 아래 안쪽으로 당긴다.\n\n수직항력 $N$은 원뿔면에 수직이므로 연직선과 $30^\\circ$를 이루며 위 안쪽을 향한다. 연직: $N\\cos30^\\circ=0.2\\times10+T\\sin30^\\circ=2.5\\,\\mathrm{N}$이므로 $N=\\frac{5}{\\sqrt{3}}\\,\\mathrm{N}$이다.\n\n수평(구심력): $N\\sin30^\\circ+T\\cos30^\\circ=\\frac{5}{2\\sqrt{3}}+\\frac{\\sqrt{3}}{2}=\\frac{4}{\\sqrt{3}}\\,\\mathrm{N}$이다.\n\n$\\frac{4}{\\sqrt{3}}=\\frac{0.2\\times2^2}{r}$에서 $r=\\frac{\\sqrt{3}}{5}\\,\\mathrm{m}$이다.\n\n정답은 ②이다."
+ },
+ "kr-goe-education_office-2025-05-g3-physics1-16": {
+  "hints": [
+   "(가)는 정지 상태이므로 p의 장력은 A의 무게이다. (나)에서 장력이 $\\frac{1}{4}$이 되므로 A의 가속도를 구할 수 있다.",
+   "(나)에서 A–B, C–D가 각각 따로 운동한다. 빗면 성분을 $mg\\sin\\theta$로 두고 두 운동 방정식과 (가)의 평형식을 세우자."
+  ],
+  "sol": "(가)에서 p의 장력은 $m_{\\mathrm{A}}g$이고 (나)에서는 $\\frac{1}{4}m_{\\mathrm{A}}g$이므로, (나)에서 A의 가속도는 $\\frac{3}{4}g$이다. B, C, D의 가속도 크기도 $\\frac{3}{4}g$이다.\n\n$s=\\sin\\theta$라 하면 (나)에서 A, B: $m_{\\mathrm{A}}g+3mgs=\\frac{3}{4}g(m_{\\mathrm{A}}+3m)$, C, D: $m_{\\mathrm{D}}g-mgs=\\frac{3}{4}g(m_{\\mathrm{D}}+m)$이다. 정리하면 $m_{\\mathrm{A}}=9m-12ms$, $m_{\\mathrm{D}}=3m+4ms$이다.\n\n(가)에서 정지해 있으므로 $m_{\\mathrm{D}}=m_{\\mathrm{A}}+4ms$이다. 대입하면 $3m+4ms=m_{\\mathrm{A}}+4ms$에서 $m_{\\mathrm{A}}=3m$이다(이때 $s=\\frac{1}{2}$).\n\n정답은 ①이다."
+ },
+ "kr-goe-education_office-2025-05-g3-physics2-12": {
+  "hints": [
+   "실이 연직선과 이루는 각을 $\\phi$라 하면 회전 반지름은 $l\\sin\\phi$이다. 수평 방향 식에서 장력을 바로 구할 수 있다.",
+   "장력의 연직 성분은 $mg$와 같다. 이것으로 $\\cos\\phi$를 구하자."
+  ],
+  "sol": "$\\omega=\\frac{2\\pi}{\\pi\\sqrt{l/g}}=2\\sqrt{\\frac{g}{l}}$이므로 $\\omega^2=\\frac{4g}{l}$이다.\n\n장력을 $T$, 실이 연직선과 이루는 각을 $\\phi$라 하면 $T\\sin\\phi=m\\omega^2(l\\sin\\phi)$이므로 $T=m\\omega^2l=4mg$이다.\n\n연직 방향: $T\\cos\\phi=mg$에서 $\\cos\\phi=\\frac{1}{4}$, $\\sin\\phi=\\frac{\\sqrt{15}}{4}$이다.\n\n구심력은 $T\\sin\\phi=4mg\\cdot\\frac{\\sqrt{15}}{4}=\\sqrt{15}mg$이다.\n\n정답은 ②이다."
+ },
+ "kr-goe-education_office-2026-05-g3-physics1-18": {
+  "hints": [
+   "그래프에서 $2t_0$에 A와 B, $5t_0$에 B와 C가 충돌한다. 각 구간의 기울기로 상대 속도를 읽자.",
+   "$2t_0$~$5t_0$에서 A와 C의 거리가 일정하므로 A의 속도는 C와 같다. B의 속도는 C의 3배이다."
+  ],
+  "sol": "B의 처음 속력을 $u$라 하면 A는 $3u$이다. $0$~$2t_0$에서 $3u-v_{\\mathrm{C}}=\\frac{d}{t_0}$이다.\n\n$2t_0$의 충돌 후 A의 속도는 $v_{\\mathrm{C}}$, B의 속도는 $3v_{\\mathrm{C}}$이다. 운동량 보존: $2m(3u)+m(-u)=2mv_{\\mathrm{C}}+m(3v_{\\mathrm{C}})$에서 $v_{\\mathrm{C}}=u$이다. 따라서 $u=\\frac{d}{2t_0}$이다.\n\n$5t_0$ 이후 A와 C 사이 거리가 $\\frac{d}{2t_0}$로 증가하므로 C의 속도는 $u+u=2u$이다. B와 C의 충돌: $m(3u)+m(u)=mv_{\\mathrm{B}}+m(2u)$에서 $v_{\\mathrm{B}}=2u=\\frac{d}{t_0}$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-goe-education_office-2026-05-g3-physics2-16": {
+  "hints": [
+   "p에서의 운동 에너지는 출발점과의 높이 차로 구할 수 있고, q에서는 그 2배이다.",
+   "Ⅰ에서는 $F$가 양의 일을, Ⅱ에서는 $2F$가 음의 일을 한다. 일-에너지 관계를 두 구간에 쓰자."
+  ],
+  "sol": "p에서 운동 에너지는 $mg(4h-h)=3mgh$, q에서는 $6mgh$이다.\n\np → q: $3mgh+FL_{\\mathrm{Ⅰ}}-mg(2h)=6mgh$이므로 $FL_{\\mathrm{Ⅰ}}=5mgh$이다.\n\nq에서 높이 $h$인 Ⅱ로 내려오면 운동 에너지는 $6mgh+2mgh=8mgh$이고, Ⅱ에서 $2FL_{\\mathrm{Ⅱ}}=8mgh$이므로 $FL_{\\mathrm{Ⅱ}}=4mgh$이다.\n\n따라서 $\\frac{L_{\\mathrm{Ⅰ}}}{L_{\\mathrm{Ⅱ}}}=\\frac{5}{4}$이다.\n\n정답은 ④이다."
+ },
+ "kr-goe-education_office-2026-05-g3-physics2-19": {
+  "hints": [
+   "A는 같은 높이 $h$인 r로 돌아오므로 걸린 시간은 $T=\\frac{2v_{\\mathrm{A}}\\sin30^\\circ}{g}$이다.",
+   "수평 거리의 합과 B의 연직 변위 $h$로 두 속력을 구한 뒤, B가 최고점에 이르는 시간에 A의 높이를 계산하자."
+  ],
+  "sol": "A, B의 처음 속력을 $v_{\\mathrm{A}}$, $v_{\\mathrm{B}}$라 하면 r까지 걸린 시간은 $T=\\frac{v_{\\mathrm{A}}}{g}$이다. 수평 거리의 합: $\\frac{\\sqrt{3}}{2}(v_{\\mathrm{A}}+v_{\\mathrm{B}})T=4\\sqrt{3}h$, 즉 $v_{\\mathrm{A}}(v_{\\mathrm{A}}+v_{\\mathrm{B}})=8gh$이다.\n\nB의 연직 변위: $h=\\frac{v_{\\mathrm{B}}}{2}T-\\frac{1}{2}gT^2$, 즉 $v_{\\mathrm{A}}(v_{\\mathrm{B}}-v_{\\mathrm{A}})=2gh$이다. 두 식에서 $v_{\\mathrm{B}}=\\frac{5}{3}v_{\\mathrm{A}}$, $v_{\\mathrm{A}}^2=3gh$이다.\n\nB가 최고점에 도달하는 시간은 $t=\\frac{v_{\\mathrm{B}}}{2g}=\\frac{5v_{\\mathrm{A}}}{6g}$이다. 이때 A는 p보다 $$\\frac{v_{\\mathrm{A}}}{2}t-\\frac{1}{2}gt^2=\\frac{v_{\\mathrm{A}}^2}{g}\\left(\\frac{5}{12}-\\frac{25}{72}\\right)=\\frac{5}{72}\\cdot3h=\\frac{5}{24}h$$ 높다.\n\n따라서 A의 높이는 $h+\\frac{5}{24}h=\\frac{29}{24}h$이다.\n\n정답은 ④이다."
+ },
+ "kr-ice-education_office-2020-07-g3-physics2-18": {
+  "hints": [
+   "마찰이 없으므로 C에는 중력, 빗면의 수직항력(빗면에 수직), B가 미는 힘(빗면에 나란)만 작용한다. 빗면의 기울기는 $\\tan\\theta=\\frac{1}{2}$이다.",
+   "$x$가 커지면 C는 B의 위 모서리를 넘어 뒤로 넘어가려 한다. B가 미는 힘의 작용점은 빗면에서 최대 $L$ 높이까지이다."
+  ],
+  "sol": "빗면의 경사각을 $\\theta$라 하면 $\\tan\\theta=\\frac{d}{2d}=\\frac{1}{2}$이다. C에는 중력 $Mg$, 빗면의 수직항력 $N=Mg\\cos\\theta$, B가 빗면 위쪽으로 미는 힘 $P=Mg\\sin\\theta$가 작용한다.\n\nC의 아래쪽(B 쪽) 모서리를 기준으로, 수직항력의 작용점이 그 모서리에서 $s$, $P$의 작용점이 빗면에서 높이 $h'$라 하면 돌림힘 평형은 $$Mg\\cos\\theta\\cdot s=Mg\\sin\\theta\\cdot h'+Mg\\cos\\theta\\cdot\\frac{L}{2}-Mg\\sin\\theta\\cdot\\frac{x}{2}$$ 이므로 $s=\\frac{h'}{2}+\\frac{L}{2}-\\frac{x}{4}$이다.\n\n평형이려면 $s\\ge0$이어야 하고, $h'$는 최대 $L$(B의 높이)이다. 따라서 $\\frac{L}{2}+\\frac{L}{2}-\\frac{x}{4}\\ge0$에서 $x\\le4L$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-ice-education_office-2021-07-g3-physics1-07": {
+  "hints": [
+   "A는 2초와 4초에 같은 위치 q에 있다. 등가속도 운동에서 이는 3초에 방향을 바꾼다는 뜻이다.",
+   "가속도를 구한 뒤, B의 운동 방정식으로 장력을 구하자."
+  ],
+  "sol": "A는 2초와 4초에 q를 지나므로 3초에 속도가 0이다. 처음 속도를 $v_0$, 가속도 크기를 $a$라 하면 $v_0=3a$이다.\n\n0초에서 2초까지 $8=v_0(2)-\\frac{1}{2}a(2)^2=6a-2a=4a$이므로 $a=2\\,\\mathrm{m/s^2}$이다.\n\nA의 가속도는 빗면 아래 방향이므로 실로 연결된 B의 가속도는 연직 위 방향으로 $2\\,\\mathrm{m/s^2}$이다. B에서 $T-20=2\\times2$이므로 $T=24\\,\\mathrm{N}$이다.\n\n정답은 ③이다."
+ },
+ "kr-ice-education_office-2021-07-g3-physics1-20": {
+  "hints": [
+   "위쪽 물체는 움직도르래에 매달려 있어 A가 늘어난 힘 $kL$의 2배로 떠받쳐진다. 두 물체의 힘의 평형으로 $kL$과 $mg$의 관계를 구하자.",
+   "실이 끊어진 뒤 아래 물체는 B에 의해 단진동한다. 평형점과 진폭을 생각하자."
+  ],
+  "sol": "용수철 상수를 $k$, 물체의 질량을 $m$이라 하자. 아래 물체: 실의 장력은 $T=mg+kL$(B가 늘어나 아래로 당김)이다.\n\n위 물체는 움직도르래에 매달려 있으므로 $2kL=mg+T=2mg+kL$이고, $kL=2mg$이다.\n\n실이 끊어지면 아래 물체만 B에 의해 운동한다. 평형점은 B가 $\\frac{mg}{k}=\\frac{L}{2}$ 압축된 곳이고, 처음 위치(B가 $L$ 늘어남)에서 정지 상태로 출발하므로 진폭은 $\\frac{3}{2}L$이다.\n\n최대 압축량은 $x=\\frac{L}{2}+\\frac{3}{2}L=2L$이다. (에너지로 확인: $\\frac{1}{2}kL^2+mg(L+x)=\\frac{1}{2}kx^2$에서도 $x=2L$이다.)\n\n정답은 ③이다."
+ },
+ "kr-ice-education_office-2022-07-g3-physics1-03": {
+  "hints": [
+   "p에서 q까지 정지 상태에서 3초 동안 $6\\,\\mathrm{m}$를 갔으므로 가속도와 q에서의 속력을 알 수 있다.",
+   "실이 끊어진 뒤 A는 올라갔다가 q를 같은 속력으로 다시 내려온다. 그때부터 1초 동안 $6\\,\\mathrm{m}$를 간다."
+  ],
+  "sol": "p → q: $6=\\frac{1}{2}a_1(3)^2$에서 $a_1=\\frac{4}{3}\\,\\mathrm{m/s^2}$이고, q에서 속력은 $4\\,\\mathrm{m/s}$이다.\n\n실이 끊어진 뒤 A는 가속도 $g\\sin\\theta$로 올라갔다가 q를 $4\\,\\mathrm{m/s}$로 내려온다. q → p: $6=4(1)+\\frac{1}{2}a_2(1)^2$에서 $a_2=g\\sin\\theta=4\\,\\mathrm{m/s^2}$이다.\n\n실이 연결된 동안: $(m_{\\mathrm{A}}+m_{\\mathrm{B}})\\frac{4}{3}=10m_{\\mathrm{B}}-4m_{\\mathrm{A}}$이므로 $\\frac{16}{3}m_{\\mathrm{A}}=\\frac{26}{3}m_{\\mathrm{B}}$이다.\n\n따라서 $\\frac{m_{\\mathrm{A}}}{m_{\\mathrm{B}}}=\\frac{13}{8}$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-ice-education_office-2023-07-g3-physics1-20": {
+  "hints": [
+   "B의 평균 속력으로 R, S에서 B의 속력을 구하자. R에서 S까지 가속도가 같으므로 A의 R에서의 속력도 구할 수 있다.",
+   "두 차가 S에 동시에 도달하므로 걸린 시간의 차를 이용해 P → R 구간의 가속도를 구하자."
+  ],
+  "sol": "B는 P에서 정지 상태로 출발하여 평균 속력 $3.5v$이므로 R에서 $7v$, R → S 평균 $6v$이므로 S에서 $5v$이다. R → S의 시간은 $\\frac{L}{6v}$, 가속도는 $-\\frac{12v^2}{L}$이다.\n\nA도 R → S에서 같은 가속도이므로 $v_{\\mathrm{R}}^2=v^2+24v^2$, $v_{\\mathrm{R}}=5v$이고, 걸린 시간은 $\\frac{L}{3v}$이다.\n\n앞 구간의 가속도를 $a$라 하면 B: $7v=at_{\\mathrm{B}}$, A: $5v-3v=at_{\\mathrm{A}}$이다. 동시에 도달하므로 $t_{\\mathrm{B}}+\\frac{L}{6v}=t_{\\mathrm{A}}+\\frac{L}{3v}$, 즉 $a(t_{\\mathrm{B}}-t_{\\mathrm{A}})=5v=a\\frac{L}{6v}$이고 $a=\\frac{30v^2}{L}$이다.\n\n$\\overline{\\mathrm{PR}}=\\frac{49v^2}{2a}=\\frac{49}{60}L$, $\\overline{\\mathrm{QR}}=\\frac{25v^2-9v^2}{2a}=\\frac{16}{60}L$이므로 $\\overline{\\mathrm{PQ}}=\\frac{33}{60}L=\\frac{11}{20}L$이다.\n\n정답은 ①이다."
+ },
+ "kr-ice-education_office-2024-07-g3-physics2-04": {
+  "hints": [
+   "A는 B를 향해 발사되고 B는 동시에 떨어진다. 두 물체 모두 가속도가 $g$이므로 A는 처음 겨눈 직선에서 B와 같은 거리만큼 아래로 처진다.",
+   "만나는 점 r는 q 바로 아래이다. p와 q의 수평 거리를 $X$라 하면 $h$를 $X$로 나타낼 수 있다."
+  ],
+  "sol": "두 물체의 가속도가 같으므로 A는 B를 향한 직선에서 B가 낙하한 만큼 처지고, 두 물체는 q의 연직 아래인 r에서 만난다.\n\np와 q의 수평 거리를 $X$라 하면 q는 p보다 $X\\tan30^\\circ$ 높고, r는 빗면을 따라 p보다 $X\\tan30^\\circ$ 낮다. 따라서 $h=\\frac{2X}{\\sqrt{3}}$, $X=\\frac{\\sqrt{3}}{2}h$이다.\n\n만날 때까지 시간은 B의 낙하에서 $h=\\frac{1}{2}gt^2$, $t=\\sqrt{\\frac{2h}{g}}$이다. A의 수평 운동: $X=v_0\\cos30^\\circ\\cdot t$이므로 $v_0=\\frac{h}{t}=\\sqrt{\\frac{gh}{2}}$이다.\n\n정답은 ①이다."
+ },
+ "kr-ice-education_office-2024-07-g3-physics2-19": {
+  "hints": [
+   "A는 받침대 하나로 떠받쳐진다. A에 작용하는 힘은 무게와 C가 누르는 힘뿐이므로 받침대에 대한 돌림힘으로 C가 누르는 힘을 구하자.",
+   "C의 무게를 더하면 B가 C를 누르는 힘을 알 수 있다. 이어서 실에 대한 B의 돌림힘 평형을 세우자."
+  ],
+  "sol": "B의 왼쪽 끝을 원점으로 하면 D는 $d$, 실은 $3d$, 받침대는 $4d$, C는 $6d$에 있고, B의 중심은 $4d$, A는 $-d$부터 $7d$까지라 중심이 $3d$이다.\n\nA: 받침대($4d$)에 대한 돌림힘에서 $Mg(d)=N(2d)$이므로 C가 A를 누르는 힘은 $N=\\frac{Mg}{2}$이다. C에서 B가 C를 누르는 힘은 $N-2mg=\\frac{Mg}{2}-2mg$이고, C는 B를 같은 크기로 떠받친다.\n\nB: 실($3d$)에 대한 돌림힘 평형: $$mg(2d)+\\left(\\frac{Mg}{2}-2mg\\right)(3d)=Mg(d)$$ 이므로 $\\frac{1}{2}M=4m$, $M=8m$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-ice-education_office-2025-07-g3-physics1-18": {
+  "hints": [
+   "두 차가 같은 시간 $T$에 R에 도달한다. B는 정지에서 가속, A는 감속이며 가속도 크기가 같다.",
+   "두 변위 식을 세워 $v_0T$와 $aT^2$를 $L$로 나타내자."
+  ],
+  "sol": "걸린 시간을 $T$, 가속도 크기를 $a$라 하면 B: $L=\\frac{1}{2}aT^2$, A: $3L=v_0T-\\frac{1}{2}aT^2$이므로 $v_0T=4L$, $aT^2=2L$이다.\n\n$v_{\\mathrm{R}}=v_0-aT=\\frac{4L}{T}-\\frac{2L}{T}=\\frac{2L}{T}$이다.\n\n$v_{\\mathrm{Q}}^2=v_0^2-2a(2L)=\\frac{16L^2}{T^2}-\\frac{8L^2}{T^2}=\\frac{8L^2}{T^2}$이므로 $v_{\\mathrm{Q}}=\\frac{2\\sqrt{2}L}{T}$이다.\n\n따라서 $\\frac{v_{\\mathrm{Q}}}{v_{\\mathrm{R}}}=\\sqrt{2}$이다.\n\n정답은 ②이다."
+ },
+ "kr-ice-education_office-2025-07-g3-physics1-20": {
+  "hints": [
+   "충돌 후 운동 에너지 $E$, $3E$를 이용해 충돌 직전 A의 운동 에너지를 구하자(탄성 충돌, 질량비 $1:3$).",
+   "A는 충돌 전후로 Ⅰ을 한 번씩, B는 Ⅱ를 한 번 지난다. $mgh$를 미지수로 두고 세 에너지 식을 세우자."
+  ],
+  "sol": "A의 질량을 $m$이라 하자. 탄성 충돌이고 B가 A의 3배이므로 충돌 후 A, B의 속력은 충돌 전 A 속력의 $\\frac{1}{2}$로 같다. 따라서 충돌 직전 A의 운동 에너지는 $E+3E=4E$이다.\n\n충돌 전: $mg(4h)-E_0=mgh+4E$, 즉 $3mgh=4E+E_0$이다.\n\n충돌 후 A: $E+mgh-E_0=mgh_p$, B: $3E+3mgh-E_0=3mg(2h_p)$이다. 두 식에서 $3E+3mgh-E_0=6(E+mgh-E_0)$, 즉 $3mgh=5E_0-3E$이다.\n\n$4E+E_0=5E_0-3E$에서 $7E=4E_0$이므로 $\\frac{E}{E_0}=\\frac{4}{7}$이다.\n\n정답은 ③이다."
+ },
+ "kr-ice-education_office-2025-07-g3-physics2-20": {
+  "hints": [
+   "A는 $x$ 변위 0으로 q에 도달하므로 q에서 A의 속도의 $x$성분은 $+3v_0$이다. 속력 $5v_0$에서 $y$성분이 정해진다.",
+   "B의 속도는 A와 수직이고 B는 직선 운동을 하므로 p에서 q로 향하는 방향과 B의 속도 방향이 같다."
+  ],
+  "sol": "걸린 시간을 $T$라 하자. A의 $x$변위가 0이므로 q에서 $v_x=+3v_0$, 속력이 $5v_0$이므로 $v_y=4v_0$이다. 따라서 $a_{\\mathrm{A}}=\\frac{\\sqrt{(6v_0)^2+(4v_0)^2}}{T}=\\frac{2\\sqrt{13}v_0}{T}$이고, q의 $y$좌표는 $\\frac{4v_0}{2}T=2v_0T$이다.\n\nB의 q에서의 속도는 A의 속도 $(3v_0,4v_0)$에 수직이므로 $(-4v_0,3v_0)$ 방향이다. B는 직선 운동하므로 p는 q에서 이 방향의 반대쪽에 있고, $\\overline{\\mathrm{pq}}=\\frac{5}{3}\\times2v_0T=\\frac{10}{3}v_0T$이다.\n\nB의 처음 속력을 $u$라 하면 $\\frac{u+5v_0}{2}T=\\frac{10}{3}v_0T$에서 $u=\\frac{5}{3}v_0$이고, $a_{\\mathrm{B}}=\\frac{5v_0-\\frac{5}{3}v_0}{T}=\\frac{10v_0}{3T}$이다.\n\n따라서 $\\frac{a_{\\mathrm{A}}}{a_{\\mathrm{B}}}=\\frac{2\\sqrt{13}}{10/3}=\\frac{3\\sqrt{13}}{5}$이다.\n\n정답은 ④이다."
+ },
+ "kr-ice-education_office-2026-07-g3-physics2-12": {
+  "hints": [
+   "B, C를 연결한 실은 막대를 아래로만 당기며, 장력은 각각 최대 $mg$, $3mg$이다.",
+   "$x$가 최소이면 받침대 왼쪽 모서리, 최대이면 오른쪽 모서리를 축으로 넘어가려 한다. 각 경우 어느 실의 장력이 최대가 되어야 하는지 보자."
+  ],
+  "sol": "막대의 왼쪽 끝을 원점으로 하면 B는 $3L$, 받침대는 $5L$~$6L$, C는 $10L$, 막대의 무게중심은 $5L$이다.\n\n$x$가 최소일 때: 왼쪽 모서리($5L$)를 축으로 왼쪽으로 기울려 하므로 B의 장력은 0, C의 장력은 최대 $3mg$이다. $4mg(5L-x)=3mg(5L)$에서 $x_1=\\frac{5}{4}L$이다.\n\n$x$가 최대일 때: 오른쪽 모서리($6L$)를 축으로 오른쪽으로 기울려 하므로 C의 장력은 0, B의 장력은 최대 $mg$이다. $4mg(x-6L)=2mg(L)+mg(3L)$에서 $x_2=\\frac{29}{4}L$이다.\n\n따라서 $x_2-x_1=6L$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-kice-csat-2021-12-g3-physics1-20": {
+  "hints": [
+   "(가)에서 A, B, C 전체가 정지해 있다. (나)까지 A는 $0.05\\,\\mathrm{m}$ 내려가고 B는 같은 거리만큼 올라간다.",
+   "역학적 에너지 보존으로 A와 B의 운동 에너지 합을 구하고, 같은 속력이므로 질량비로 나누자."
+  ],
+  "sol": "(나)까지 용수철의 늘어난 길이가 $0.1\\,\\mathrm{m}$에서 $0.05\\,\\mathrm{m}$로 줄었으므로 A는 $0.05\\,\\mathrm{m}$ 내려가고 B는 $0.05\\,\\mathrm{m}$ 올라갔다.\n\n탄성 퍼텐셜 에너지는 $\\frac{1}{2}(200)(0.1)^2=1\\,\\mathrm{J}$에서 $\\frac{1}{2}(200)(0.05)^2=0.25\\,\\mathrm{J}$이 되어 $0.75\\,\\mathrm{J}$ 감소한다. 중력 퍼텐셜 에너지는 A에서 $1\\,\\mathrm{J}$ 감소, B에서 $1.5\\,\\mathrm{J}$ 증가하므로 순 증가량은 $0.5\\,\\mathrm{J}$이다.\n\nA, B의 운동 에너지 합은 $0.75-0.5=0.25\\,\\mathrm{J}$이고, 속력이 같으므로 A의 운동 에너지는 $\\frac{2}{5}\\times0.25=0.1\\,\\mathrm{J}$이다.\n\n따라서 $\\frac{0.1}{0.25}=\\frac{2}{5}$배이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2021-12-g3-physics2-20": {
+  "hints": [
+   "두 공의 처음 속도 성분을 구하자: A는 $(39,52)\\,\\mathrm{m/s}$, B는 $(60,25)\\,\\mathrm{m/s}$이다.",
+   "Q까지 수평 거리와 연직 변위가 같다. 각각의 비행 시간을 수평 거리로 나타내 연직 변위를 같게 놓자."
+  ],
+  "sol": "A의 속도 성분은 $(39,52)\\,\\mathrm{m/s}$, B는 $(60,25)\\,\\mathrm{m/s}$이다. P에서 Q까지 수평 거리를 $X$라 하면 비행 시간은 $t_{\\mathrm{A}}=\\frac{X}{39}$, $t_{\\mathrm{B}}=\\frac{X}{60}$이다.\n\n연직 변위가 같으므로 $52t_{\\mathrm{A}}-5t_{\\mathrm{A}}^2=25t_{\\mathrm{B}}-5t_{\\mathrm{B}}^2$, 즉 $\\frac{4}{3}X-\\frac{5X^2}{1521}=\\frac{5}{12}X-\\frac{5X^2}{3600}$이다.\n\n정리하면 $X=\\frac{3380}{7}\\,\\mathrm{m}$이고 $t_{\\mathrm{A}}=\\frac{260}{21}\\,\\mathrm{s}$, $t_{\\mathrm{B}}=\\frac{169}{21}\\,\\mathrm{s}$이다.\n\n두 공이 Q에서 만나므로 시간차는 $t=t_{\\mathrm{A}}-t_{\\mathrm{B}}=\\frac{91}{21}=\\frac{13}{3}\\,\\mathrm{s}$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2022-11-g3-physics1-20": {
+  "hints": [
+   "B의 충돌 전후 속력을 높이 $9h$, $h$로 구하고 운동량 보존으로 충돌 후 A의 속력을 구하자.",
+   "A는 마찰 구간을 내려갈 때 등속도이므로 한 번 지날 때 손실은 $2mgh$이다. 용수철 에너지는 $2d$일 때가 $d$일 때의 4배이다."
+  ],
+  "sol": "충돌 직전 속력을 $v$라 하면 $\\frac{1}{2}mv^2=9mgh$이고, 충돌 후 B의 속력은 $\\frac{v}{3}$(높이 $h$)이다. 운동량 보존: $mv-2mv=mv_{\\mathrm{A}}'+2m\\frac{v}{3}$에서 $v_{\\mathrm{A}}'=-\\frac{5}{3}v$이다.\n\n충돌 후 A의 운동 에너지는 $\\frac{25}{9}\\times9mgh=25mgh$이다. 마찰 구간의 손실은 한 번에 $2mgh$이다.\n\n$d$ 압축 에너지를 $S$라 하면 처음: $S+mgh_{\\mathrm{A}}-2mgh=9mgh$, 나중: $25mgh-2mgh-mgh_{\\mathrm{A}}=4S$이다.\n\n첫 식에서 $S=11mgh-mgh_{\\mathrm{A}}$를 대입하면 $23mgh-mgh_{\\mathrm{A}}=44mgh-4mgh_{\\mathrm{A}}$이므로 $h_{\\mathrm{A}}=7h$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-csat-2023-11-g3-physics1-20": {
+  "hints": [
+   "t는 q와 높이가 같고 t에서 정지하므로, 마찰 구간에서 손실된 에너지는 q에서의 운동 에너지 $mgh$와 같다. 마찰 구간의 높이 차도 $h$이다.",
+   "마찰 구간을 지나는 시간과 r→s 시간이 같다는 조건을 평균 속력으로 쓰자."
+  ],
+  "sol": "q에서 속력은 $v_q=\\sqrt{2gh}$이다. t의 높이가 q와 같고 t에서 정지하므로 마찰 손실은 $mgh$이고, 등속도이므로 마찰 구간의 높이 차도 $h$이다. 마찰 구간의 길이는 $\\frac{h}{\\sin\\alpha}$이며 $g\\sin\\alpha=3a$이다.\n\n오른쪽 빗면에서는 $g\\sin\\beta=2a$이다. r와 t의 높이 차를 $H$라 하면 $v_r=\\sqrt{2gH}$, $v_s=\\sqrt{2g(H-h)}$이다.\n\n시간이 같으므로 $\\frac{hg/(3a)}{\\sqrt{2gh}}=\\frac{hg/(2a)}{(v_r+v_s)/2}$, 즉 $v_r+v_s=3\\sqrt{2gh}$이다. 따라서 $\\sqrt{H}+\\sqrt{H-h}=3\\sqrt{h}$이고 $H=\\frac{25}{9}h$이다.\n\nt와 s의 높이 차는 $H-h=\\frac{16}{9}h$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-csat-2023-11-g3-physics2-19": {
+  "hints": [
+   "B의 빗면 꼭대기 높이는 $2d$이다. B의 포물선 운동(수평 $2\\sqrt{3}d$)으로 꼭대기에서의 속력을 구하면 $v$도 정해진다.",
+   "A, B의 전체 시간이 같다. A의 낙하 시간은 수평 거리 $3d$와 $v$로 구할 수 있다."
+  ],
+  "sol": "B: 꼭대기(높이 $2d$)에서 속력을 $u$라 하면 수평 $2\\sqrt{3}d=\\frac{\\sqrt{3}}{2}ut_2$에서 $t_2=\\frac{4d}{u}$, 연직 $-2d=\\frac{u}{2}t_2-\\frac{1}{2}gt_2^2$에서 $u^2=2gd$이다. 빗면에서 $u^2=4v^2-4gd$이므로 $v^2=\\frac{3}{2}gd$이다.\n\nB의 전체 시간: 빗면 $\\frac{2v-u}{g/2}=2(\\sqrt{6}-\\sqrt{2})\\sqrt{\\frac{d}{g}}$, 포물선 $t_2=2\\sqrt{2}\\sqrt{\\frac{d}{g}}$이므로 합은 $2\\sqrt{6}\\sqrt{\\frac{d}{g}}$이다.\n\nA의 포물선 운동 시간은 $\\frac{3d}{v}=\\sqrt{6}\\sqrt{\\frac{d}{g}}$이므로 등속도 구간 시간은 $\\frac{L}{v}=\\sqrt{6}\\sqrt{\\frac{d}{g}}$이다.\n\n따라서 $L=\\sqrt{6}\\sqrt{\\frac{d}{g}}\\cdot\\sqrt{\\frac{3}{2}gd}=3d$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2023-11-g3-physics2-20": {
+  "hints": [
+   "원뿔 진자에서 $v^2=gr\\tan\\phi$이다. 실의 길이와 반지름에서 $\\tan\\phi$를 구하자.",
+   "두 물체는 같은 시간 동안 떨어진다. 수평면의 한 점에 도달하려면 축으로부터의 수평 거리가 같아야 한다."
+  ],
+  "sol": "A: 실 $10l$, 반지름 $6l$이므로 연직 길이 $8l$, $v_{\\mathrm{A}}^2=g(6l)\\frac{6}{8}=\\frac{9}{2}gl$이다. B: 실 $5l$, 반지름 $4l$이므로 연직 길이 $3l$, $v_{\\mathrm{B}}^2=g(4l)\\frac{4}{3}=\\frac{16}{3}gl$이다.\n\n같은 높이에서 동시에 떨어지므로 낙하 시간 $t$가 같다. 속도가 반지름에 수직이므로 착지점의 축으로부터 수평 거리는 $\\sqrt{r^2+v^2t^2}$이다.\n\n$36l^2+\\frac{9}{2}glt^2=16l^2+\\frac{16}{3}glt^2$에서 $t^2=\\frac{24l}{g}$이다.\n\nO의 높이는 $\\frac{1}{2}gt^2=12l$이다.\n\n정답은 ③이다."
+ },
+ "kr-kice-csat-2024-11-g3-physics1-19": {
+  "hints": [
+   "B는 같은 거리 $L$을 $T/3$, $2T/3$ 동안 간다. 두 구간의 평균 속력은 각 구간 중간 시각의 속도이다.",
+   "B의 가속도를 구한 뒤 A의 가속도($\\frac{2}{3}$배)와 이동 거리 $3L$로 $v_{\\mathrm{A}}$를 구하자."
+  ],
+  "sol": "두 차가 걸린 시간을 $T$라 하면 B는 Q → R에 $\\frac{T}{3}$, R → S에 $\\frac{2T}{3}$가 걸린다. 평균 속력은 $\\frac{3L}{T}$, $\\frac{3L}{2T}$이고 각각 $t=\\frac{T}{6}$, $\\frac{2T}{3}$일 때의 속도이므로 B의 가속도는 $-\\frac{3L/(2T)}{T/2}=-\\frac{3L}{T^2}$이다.\n\n$v_{\\mathrm{B}}=\\frac{3L}{T}+\\frac{3L}{T^2}\\cdot\\frac{T}{6}=\\frac{7L}{2T}$이다.\n\nA의 가속도는 $-\\frac{2L}{T^2}$이므로 $3L=v_{\\mathrm{A}}T-\\frac{1}{2}\\cdot\\frac{2L}{T^2}T^2$에서 $v_{\\mathrm{A}}=\\frac{4L}{T}$이다.\n\n따라서 $\\frac{v_{\\mathrm{A}}}{v_{\\mathrm{B}}}=\\frac{4}{7/2}=\\frac{8}{7}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2024-11-g3-physics1-20": {
+  "hints": [
+   "정지한 $2m$에 $m$이 탄성 충돌하면 A는 $-\\frac{1}{3}$, B는 $\\frac{2}{3}$의 속도 비율을 갖는다. 운동 에너지 비는 $1:8$이다.",
+   "마찰 손실을 $W$로 두고 B의 에너지 식에서 $W$를 구하자."
+  ],
+  "sol": "충돌 직전 A의 운동 에너지를 $K$라 하면 탄성 충돌 후 A는 $\\frac{K}{9}$, B는 $\\frac{8K}{9}$를 갖는다. Ⅰ, Ⅱ에서 한 번 지날 때 손실을 $W$라 하자.\n\n충돌 전: $K=9mgh-W$이다. B: $\\frac{8K}{9}-W=2mg\\cdot\\frac{7}{2}h=7mgh$이다.\n\n대입하면 $8mgh-\\frac{8}{9}W-W=7mgh$이므로 $W=\\frac{9}{17}mgh$, $K=\\frac{144}{17}mgh$이다.\n\nA: $\\frac{K}{9}-W=mgH$에서 $\\frac{16}{17}mgh-\\frac{9}{17}mgh=mgH$이므로 $H=\\frac{7}{17}h$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2025-11-g3-physics2-20": {
+  "hints": [
+   "(나)에서 $L_x$, $L_y$가 시간에 대해 직선이므로 A와 B의 상대 속도가 일정하다. 즉 두 물체의 가속도가 같다.",
+   "그래프의 기울기로 $v_1$, $v_2$를 $t_1$로 나타내고, A의 $y$ 운동에서 가속도를 구하자."
+  ],
+  "sol": "$L_x$, $L_y$가 직선이므로 A, B의 가속도는 같다. 기울기에서 $v_1=\\frac{d}{t_1}$, $v_2=\\frac{2d}{t_1}$이다.\n\nA의 $y$ 운동: $0=2d+\\frac{1}{2}a_yt_1^2$이므로 $a_yt_1=-\\frac{4d}{t_1}$이고, $t_1$에서 A의 속도 $y$성분 크기는 $\\frac{4d}{t_1}$이다.\n\n$x$성분 크기는 그 $\\frac{9}{4}$배인 $\\frac{9d}{t_1}$이므로 $v_1+a_xt_1=\\frac{9d}{t_1}$, $a_xt_1^2=8d$이다.\n\n$x_1=v_1t_1+\\frac{1}{2}a_xt_1^2=d+4d=5d$이다. (B로 확인: $x=d+4d=5d$, $y=2d-2d=0$이다.)\n\n정답은 ①이다."
+ },
+ "kr-kice-csat-2026-11-g3-physics2-17": {
+  "hints": [
+   "영역 Ⅰ에서 p는 $y$속도가 0인 점이므로 q까지 걸린 시간은 p까지의 2배이다. p와 q의 $x$좌표가 같다는 것으로 $x$방향 가속도를 구하자.",
+   "영역 Ⅱ에서도 r까지와 r 이후의 시간이 같다. s에서 속도의 $y$성분은 $\\frac{v}{2}$, $x$성분은 $\\frac{v}{2\\tan\\theta}$이다."
+  ],
+  "sol": "Ⅰ: 처음 속도는 $\\left(\\frac{\\sqrt{3}}{2}v,\\frac{1}{2}v\\right)$이다. p까지 시간을 $t_p$라 하면 q까지는 $2t_p$이고, $x(t_p)=x(2t_p)=L$이므로 $x$속도는 $1.5t_p$에 0이다. 이로부터 $L=\\frac{2}{3}\\cdot\\frac{\\sqrt{3}}{2}vt_p$이고, q에서 속도는 $\\left(-\\frac{\\sqrt{3}}{6}v,-\\frac{1}{2}v\\right)$이다.\n\nⅡ: r는 $y$속도가 0인 점이므로 q → r와 r → s의 시간 $T$가 같고, s에서 $v_y=\\frac{v}{2}$, $v_x=\\frac{v}{2\\tan\\theta}=\\sqrt{3}v$이다.\n\nq에서 s까지 $x$변위 $3L=\\frac{-\\frac{\\sqrt{3}}{6}v+\\sqrt{3}v}{2}(2T)=\\frac{5\\sqrt{3}}{6}vT$이므로 $T=\\frac{6\\sqrt{3}L}{5v}$이다.\n\nr와 $x$축 사이의 거리는 $\\frac{1}{2}\\cdot\\frac{v}{2}\\cdot T=\\frac{vT}{4}=\\frac{3\\sqrt{3}}{10}L$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-csat-2026-11-g3-physics2-19": {
+  "hints": [
+   "Ⅰ, Ⅱ에서 힘의 크기가 같으므로 가속도의 크기가 같다. 시간 비는 곧 속도 변화량의 비이다.",
+   "Ⅰ에 들어갈 때 속력은 $\\sqrt{4gh}$이다. Ⅰ을 나올 때 속력 $u$로 Ⅱ의 진입 속력을 나타내고 조건식을 세우자."
+  ],
+  "sol": "Ⅰ 진입 속력을 $v_0=\\sqrt{4gh}$, Ⅰ을 나올 때 속력을 $u$라 하자. 높이 $3h$인 Ⅱ에 들어갈 때 속력 $w$는 $w^2=u^2-6gh=u^2-\\frac{3}{2}v_0^2$이다.\n\n가속도 크기가 같으므로 $w=\\sqrt{3}(u-v_0)$이다. 따라서 $u^2-\\frac{3}{2}v_0^2=3(u-v_0)^2$, 즉 $(2u-3v_0)^2=0$이고 $u=\\frac{3}{2}v_0$, $w=\\frac{\\sqrt{3}}{2}v_0$이다.\n\n$E_{\\mathrm{Ⅰ}}=\\frac{1}{2}m(u^2-v_0^2)=\\frac{5}{8}mv_0^2$, $E_{\\mathrm{Ⅱ}}=\\frac{1}{2}mw^2=\\frac{3}{8}mv_0^2$이다.\n\n따라서 $\\frac{E_{\\mathrm{Ⅰ}}}{E_{\\mathrm{Ⅱ}}}=\\frac{5}{3}$이다.\n\n정답은 ③이다."
+ },
+ "kr-kice-mock_evaluation-2021-06-g3-physics2-19": {
+  "hints": [
+   "빗면 꼭대기에서 물체는 수평면과 $30^\\circ$ 위로 발사된다. 수평 거리 $\\sqrt{3}l$, 낙하 높이 $\\frac{l}{2}$로 그 속력을 구하자.",
+   "마찰이 없으므로 역학적 에너지 보존으로 $v$를 구하자."
+  ],
+  "sol": "꼭대기에서의 속력을 $u$라 하면 수평 성분 $\\frac{\\sqrt{3}}{2}u$이므로 $t=\\frac{\\sqrt{3}l}{\\frac{\\sqrt{3}}{2}u}=\\frac{2l}{u}$이다.\n\n연직: $-\\frac{l}{2}=\\frac{u}{2}\\cdot\\frac{2l}{u}-\\frac{1}{2}g\\frac{4l^2}{u^2}$이므로 $u^2=\\frac{4}{3}gl$이다.\n\n$v^2=u^2+2g\\cdot\\frac{l}{2}=\\frac{4}{3}gl+gl=\\frac{7}{3}gl$이므로 $v=\\sqrt{\\frac{7gl}{3}}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2022-06-g3-physics2-19": {
+  "hints": [
+   "A, B의 가속도가 같으므로 상대 속도가 일정하다. A는 p를, B는 O를 향하므로 상대 속도의 크기는 $v+V$이다.",
+   "A가 q에서 $x$축에 수직으로 운동하므로 q에서 속도의 $x$성분은 0이다. 이로써 걸린 시간을 구하자."
+  ],
+  "sol": "두 물체의 가속도가 같으므로 B에 대한 A의 상대 속도는 O → p 방향으로 크기 $v+V$로 일정하다. 처음 거리는 $\\overline{\\mathrm{Op}}=5d$이므로 $(v+V)T=5d$이다.\n\nA의 처음 속도의 $x$성분은 $\\frac{4}{5}v$이고 q에서 0이므로, $x$방향 평균 속도는 $\\frac{2}{5}v$이다. $\\frac{8}{5}d=\\frac{2}{5}vT$에서 $T=\\frac{4d}{v}$이다.\n\n$(v+V)\\frac{4d}{v}=5d$에서 $V=\\frac{v}{4}$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-mock_evaluation-2022-09-g3-physics1-20": {
+  "hints": [
+   "충돌 후 B는 높이 $4h$까지 올라가므로 충돌 후 속력을 알고, 충돌 전 속력은 그 절반이다. A는 $\\frac{h}{4}$까지 올라간다(마찰 구간 아래).",
+   "운동량 보존으로 충돌 전 A의 속력을 구한 뒤, A가 마찰 구간에서 $3mg\\cdot\\frac{3}{4}h$를 잃었음을 이용하자."
+  ],
+  "sol": "충돌 후 B의 속력은 $\\sqrt{8gh}$, 충돌 전은 $\\sqrt{2gh}$이므로 $h_{\\mathrm{B}}=h$이다. 충돌 후 A의 속력은 $\\sqrt{\\frac{gh}{2}}$이다.\n\nA의 운동 방향을 $+$로 하면 $3mv_{\\mathrm{A}}-2m\\sqrt{2gh}=-3m\\sqrt{\\frac{gh}{2}}+2m\\sqrt{8gh}$이므로 $v_{\\mathrm{A}}=\\frac{3}{\\sqrt{2}}\\sqrt{gh}$, $v_{\\mathrm{A}}^2=\\frac{9}{2}gh$이다.\n\nA는 마찰 구간에서 등속도이므로 손실은 $3mg\\cdot\\frac{3}{4}h$이다. $3mgh_{\\mathrm{A}}-\\frac{9}{4}mgh=\\frac{1}{2}(3m)\\frac{9}{2}gh$에서 $h_{\\mathrm{A}}=3h$이다.\n\n따라서 $\\frac{h_{\\mathrm{B}}}{h_{\\mathrm{A}}}=\\frac{1}{3}$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2022-09-g3-physics2-19": {
+  "hints": [
+   "(나)에서 s 밖의 가속도는 $a=\\frac{v}{t_0}$이고, s의 길이는 $2vt_0$이다. B는 s에서 $2v$로 등속도이므로 s 앞에서 $2v$까지 가속한다.",
+   "s 아래쪽 구간은 A가 $3t_0$~$4t_0$에 지난 거리와 같다. B가 이 구간을 지나 r에 도달할 때의 속력을 구하자."
+  ],
+  "sol": "(나)에서 가속도는 $a=\\frac{v}{t_0}$이고, s의 길이는 $2vt_0$, s 아래에서 r까지는 $\\frac{v+2v}{2}t_0=\\frac{3}{2}vt_0$이다.\n\nB: q에서 s까지 $\\frac{(2v)^2}{2a}=2vt_0$, s를 지나 $2vt_0$, 이후 $\\frac{3}{2}vt_0$를 가속하므로 r에서 속력은 $v_r^2=(2v)^2+2a\\cdot\\frac{3}{2}vt_0=7v^2$이다.\n\n$E_1=\\frac{1}{2}m(7v^2)=\\frac{7}{2}mv^2$이다. s 밖에서 가속도가 $g\\sin\\theta=a$이므로, q에서 r까지 경로 길이 $\\frac{11}{2}vt_0$에 대해 $E_2=ma\\cdot\\frac{11}{2}vt_0=\\frac{11}{2}mv^2$이다.\n\n따라서 $\\frac{E_1}{E_2}=\\frac{7}{11}$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2023-06-g3-physics1-19": {
+  "hints": [
+   "분리 순간 A와 B의 속력이 같으므로 두 운동 에너지의 비는 질량비이다. P의 최대 탄성 에너지는 분리 후 A의 운동 에너지이다.",
+   "B는 마찰 구간을 등속도로 내려가므로 손실은 $2m_{\\mathrm{B}}gh$이다. Q의 압축 $\\sqrt{2}d$에 해당하는 탄성 에너지도 $d$ 기준으로 나타내자."
+  ],
+  "sol": "$d$ 압축 에너지를 $S$라 하면 P의 처음 에너지는 $4S$, Q의 최대 에너지는 $2S$이다. 분리 순간 A, B의 운동 에너지를 $K_{\\mathrm{A}}$, $K_{\\mathrm{B}}$라 하면 $K_{\\mathrm{A}}+K_{\\mathrm{B}}=4S$이다.\n\n분리 후 P의 최대 탄성 에너지는 $K_{\\mathrm{A}}$이고, 이것이 B의 마찰 손실 $2m_{\\mathrm{B}}gh$와 같다.\n\nB: $K_{\\mathrm{B}}+m_{\\mathrm{B}}gh-2m_{\\mathrm{B}}gh=2S$이므로 $K_{\\mathrm{B}}-\\frac{K_{\\mathrm{A}}}{2}=\\frac{K_{\\mathrm{A}}+K_{\\mathrm{B}}}{2}$, 즉 $K_{\\mathrm{B}}=2K_{\\mathrm{A}}$이다.\n\n속력이 같으므로 $\\frac{m_{\\mathrm{B}}}{m_{\\mathrm{A}}}=\\frac{K_{\\mathrm{B}}}{K_{\\mathrm{A}}}=2$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2023-06-g3-physics2-19": {
+  "hints": [
+   "A 양 끝의 실의 방향은 고정되어 있으므로, 수평 성분이 같다는 조건에서 두 실의 연직 성분 비가 항상 $3:1$이다.",
+   "A의 평형에서 A와 B를 잇는 두 실의 장력 관계를 구하고, p가 있을 때와 없을 때 B의 평형을 각각 세우자."
+  ],
+  "sol": "A 왼쪽 실(연직선과 $30^\\circ$)과 오른쪽 실($60^\\circ$)의 수평 성분이 같으므로 연직 성분의 비는 $3:1$이다. 이를 $3k$, $k$라 하자. A와 B를 잇는 실(A의 $L$, $6L$ 위치)의 장력을 $S_1$, $S_2$라 하면, A의 힘과 돌림힘 평형에서 $4k=mg+S_1+S_2$, $8k=4mg+S_1+6S_2$이므로 $S_1=2mg+4S_2$이다.\n\nB의 왼쪽 끝을 원점으로 하면 두 실은 $2L$, $7L$, B의 중심은 $4L$이다. p가 끊어졌을 때: $S_1+S_2=3mg$이므로 $S_2=\\frac{1}{5}mg$, $S_1=\\frac{14}{5}mg$이다. 돌림힘: $\\frac{14}{5}mg(2L)+\\frac{1}{5}mg(7L)=mg(4L)+2mgx$에서 $x=\\frac{3}{2}L$이다.\n\np가 있을 때: $S_1+S_2=7mg$이므로 $S_2=mg$, $S_1=6mg$이다. 돌림힘: $6mg(2L)+mg(7L)=mg(4L)+2mg\\cdot\\frac{3}{2}L+4mgy$에서 $y=3L$이다.\n\n따라서 $x+y=\\frac{9}{2}L$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2023-06-g3-physics2-20": {
+  "hints": [
+   "고리는 회전하지 않고 평행 이동하므로 A, B는 같은 속도와 가속도를 갖는다. 처음에 A는 B보다 $L$만큼 왼쪽, $L$만큼 위에 있다.",
+   "표의 네 조건으로 $x$, $y$ 방향 등가속도 식을 각각 세워 $a_x$, $a_y$를 구하자."
+  ],
+  "sol": "p를 $x=-D$라 하자. $t=0$에 B는 $x=-D$, A는 $x=-D-L$이고, A는 B보다 $L$ 위에 있다. 처음 속도는 $(v_0,0)$, 가속도를 $(a_x,a_y)$라 하자.\n\n$x$: $2t_0$에 A가 $x=-D$이므로 $L=2v_0t_0+2a_xt_0^2$, $3t_0$와 $4t_0$ 조건에서 $D=3v_0t_0+\\frac{9}{2}a_xt_0^2$, $D+L=4v_0t_0+8a_xt_0^2$이다. 이로부터 $a_x=\\frac{2v_0}{3t_0}$, $L=\\frac{10}{3}v_0t_0$이다.\n\n$y$: B의 처음 $y$좌표를 $y_0$라 하면 $y_0+L+2a_yt_0^2=0$, $y_0+\\frac{9}{2}a_yt_0^2=0$이므로 $L=\\frac{5}{2}a_yt_0^2$, $a_y=\\frac{4v_0}{3t_0}$이다.\n\n$t=3t_0$에서 속도는 $v_x=v_0+2v_0=3v_0$, $v_y=4v_0$이므로 속력은 $5v_0$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-kice-mock_evaluation-2023-08-g3-physics1-20": {
+  "hints": [
+   "실이 끊어진 뒤 가속도로 두 빗면의 $g\\sin\\theta$를 알 수 있다: A쪽 $3a$, B쪽 $2a$. 끊어지기 전 가속도는 $\\frac{2m\\cdot2a-m\\cdot3a}{3m}$이다.",
+   "A가 p→q로 간 거리만큼 B도 r에서 내려갔다. 이후 A가 수평면에 닿을 때와 B가 s에 이를 때의 운동 에너지를 각각 구하자."
+  ],
+  "sol": "A쪽 빗면은 $g\\sin\\alpha=3a$, B쪽은 $g\\sin\\beta=2a$이다. 실이 끊어지기 전 가속도는 $\\frac{4ma-3ma}{3m}=\\frac{a}{3}$이다. 이동 거리는 $\\frac{h_2-h_1}{\\sin\\alpha}$이므로, $\\Delta=h_2-h_1$이라 하면 끊어질 때 속력은 $u^2=2\\cdot\\frac{a}{3}\\cdot\\frac{g\\Delta}{3a}=\\frac{2}{9}g\\Delta$이다.\n\n이때 B는 r에서 높이 $\\frac{2}{3}\\Delta$만큼 내려가 있으므로 s까지 남은 높이는 $\\frac{1}{3}\\Delta$이다.\n\nA가 수평면에 닿기 직전: $\\frac{1}{2}mu^2+mgh_2$. 마찰 구간에서 B: $\\frac{1}{2}(2m)u^2+2mg\\cdot\\frac{\\Delta}{3}$. 조건에서 $\\frac{1}{9}mg\\Delta+mgh_2=2\\left(\\frac{2}{9}mg\\Delta+\\frac{2}{3}mg\\Delta\\right)=\\frac{16}{9}mg\\Delta$이다.\n\n$h_2=\\frac{5}{3}\\Delta=\\frac{5}{3}(h_2-h_1)$에서 $\\frac{h_2}{h_1}=\\frac{5}{2}$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-kice-mock_evaluation-2023-08-g3-physics2-20": {
+  "hints": [
+   "p에서 두 속도가 수직이고 속력이 $v$이다. 등가속도 구간에서 같은 시간 동안 같은 $x$거리 $L$을 지나므로 $x$성분 평균이 같다.",
+   "A의 나중 속도를 $(v\\cos\\alpha,-v\\sin\\alpha)$, B를 $(v\\sin\\alpha,v\\cos\\alpha)$로 두고 $\\alpha$를 구한 뒤 A의 $y$변위를 더하자."
+  ],
+  "sol": "p에서 A의 속도를 $(v\\cos\\alpha,-v\\sin\\alpha)$, B의 속도를 $(v\\sin\\alpha,v\\cos\\alpha)$라 하자. 등가속도 구간의 시간 $T$가 같으므로 $\\frac{1}{2}+\\cos\\alpha=\\frac{\\sqrt{3}}{2}+\\sin\\alpha$이고, $\\alpha=30^\\circ$이다. 따라서 $T=\\frac{2L}{v(\\frac{1}{2}+\\frac{\\sqrt{3}}{2})}=\\frac{4L}{(1+\\sqrt{3})v}$이다.\n\nA의 $y$변위: 첫 구간 $\\frac{\\sqrt{3}v}{2}\\cdot\\frac{2L}{v}=\\sqrt{3}L$, 둘째 구간 $\\frac{\\frac{\\sqrt{3}}{2}v-\\frac{1}{2}v}{2}T=\\frac{\\sqrt{3}-1}{\\sqrt{3}+1}L=(2-\\sqrt{3})L$, 셋째 구간 $-L\\tan30^\\circ=-\\frac{L}{\\sqrt{3}}$이다.\n\n따라서 $d=\\sqrt{3}L+(2-\\sqrt{3})L-\\frac{\\sqrt{3}}{3}L=\\left(2-\\frac{\\sqrt{3}}{3}\\right)L$이다. (B로 계산해도 $-\\frac{L}{\\sqrt{3}}+(2-\\sqrt{3})L+\\sqrt{3}L$로 같다.)\n\n정답은 ⑤이다."
+ },
+ "kr-kice-mock_evaluation-2024-06-g3-physics2-20": {
+  "hints": [
+   "q에서 물체는 $45^\\circ$ 위로 발사되므로 속도의 수평·연직 성분이 같다. 수평 $3h$, 낙하 $h$로 그 크기를 구하자.",
+   "p에서 q까지는 역학적 에너지가 보존되므로 $E_0=E+mgh$이다."
+  ],
+  "sol": "q에서 속도 성분을 $w$(수평=연직)라 하면 $t=\\frac{3h}{w}$이고, $-h=wt-\\frac{1}{2}gt^2=3h-\\frac{9gh^2}{2w^2}$에서 $w^2=\\frac{9}{8}gh$이다.\n\n$E=\\frac{1}{2}m(2w^2)=mw^2=\\frac{9}{8}mgh$이다.\n\n$E_0=E+mgh=\\frac{17}{8}mgh$이므로 $E=\\frac{9}{17}E_0$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2024-09-g3-physics1-17": {
+  "hints": [
+   "A와 C, B와 D의 충돌을 생각하자. A와 C가 충돌 후 모두 정지하므로 두 운동량의 크기가 같다.",
+   "A, B의 운동량 크기도 같다(용수철로 분리). C의 운동 에너지가 B의 2배라는 조건으로 B의 질량과 속력을 구하자."
+  ],
+  "sol": "A와 C가 충돌 후 정지하므로 A의 운동량 크기는 C와 같은 $2mv$이다. 용수철로 분리되었으므로 B의 운동량 크기도 $2mv$이다.\n\nC의 운동 에너지는 $\\frac{1}{2}m(2v)^2=2mv^2$이므로 B의 운동 에너지는 $mv^2=\\frac{(2mv)^2}{2m_{\\mathrm{B}}}$이고, $m_{\\mathrm{B}}=2m$, B의 속력은 $v$이다.\n\nB와 D의 충돌(B의 방향을 $+$): $2m(v)-m_{\\mathrm{D}}v=(2m+m_{\\mathrm{D}})\\frac{v}{3}$이므로 $6m-3m_{\\mathrm{D}}=2m+m_{\\mathrm{D}}$, $m_{\\mathrm{D}}=m$이다.\n\n정답은 ②이다."
+ }
+}
