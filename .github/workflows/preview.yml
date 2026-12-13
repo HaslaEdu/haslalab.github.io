@@ -44,6 +44,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/preview/site"
           rsync -a --prune-empty-dirs --exclude .git --exclude .github --exclude tools/ --exclude node_modules/ --include /community/ --include '/community/weekly/***' --exclude '/community/*' --exclude /tests/ --exclude '/pdfx/**.pdf' ./ "$RUNNER_TEMP/preview/site/"
           node tools/archive-text/site-text.mjs --site "$RUNNER_TEMP/preview/site" || echo "::warning::paper text not built"
+          node tools/archive-text/site-text.mjs --sol --site "$RUNNER_TEMP/preview/site" || echo "::warning::paper solutions not built; practice falls back to the solution PDFs"
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > "$RUNNER_TEMP/preview/site/_headers"
           rm -f "$RUNNER_TEMP/preview/site/CNAME" "$RUNNER_TEMP/preview/site/wrangler.toml"
           cat > "$RUNNER_TEMP/preview/wrangler.toml" <<'EOF'

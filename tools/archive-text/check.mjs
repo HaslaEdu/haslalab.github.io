@@ -80,11 +80,11 @@ function checkBox(at, x, pages, errors) {
 }
 
 /** Checks one record. Returns {errors, warnings, problems}. `want` is its batch line, if known. */
-export function checkRecord(rec, want, {root = HERE, katexCheck = true} = {}) {
+export function checkRecord(rec, want, {root = HERE, katexCheck = true, format = FORMAT} = {}) {
   const errors = [], warnings = [], at0 = rec?.id || '?';
   const E = m => errors.push(`${at0}: ${m}`), W = m => warnings.push(`${at0}: ${m}`);
   if (!rec || typeof rec !== 'object') return {errors: ['not an object'], warnings, problems: 0};
-  if (rec.format !== FORMAT) E(`format must be "${FORMAT}"`);
+  if (rec.format !== format) E(`format must be "${format}"`);
   for (const k of ['id', 'contest', 'code', 'paper']) if (typeof rec[k] !== 'string' || !rec[k]) E(`missing ${k}`);
   if (!Number.isInteger(rec.year) && !/^\d{4}-\d+$/.test(String(rec.year))) E('missing year'); // an integer, or a session such as "2025-1" (KPhE)
   if (want) {

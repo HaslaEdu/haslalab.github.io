@@ -10,10 +10,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-const HERE = path.dirname(fileURLToPath(import.meta.url)), RES = path.join(HERE, 'results');
+/* --sol: the official solutions (tools/archive-sol, archive-sol-v1) the same way, into practice/paper-sol and
+   practice/paper-sol-fig; practice.js shows them after "I can't solve this" */
+const SOL = process.argv.includes('--sol');
+const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), SOL ? '../archive-sol' : ''), RES = path.join(HERE, 'results');
 const at = process.argv.indexOf('--site'), site = at > 0 ? process.argv[at + 1] : null;
-if (!site) { console.error('usage: site-text.mjs --site <dir>'); process.exit(2); }
-const textDir = path.join(site, 'practice/paper-text'), figDir = path.join(site, 'practice/paper-fig');
+if (!site) { console.error('usage: site-text.mjs --site <dir> [--sol]'); process.exit(2); }
+const textDir = path.join(site, SOL ? 'practice/paper-sol' : 'practice/paper-text'), figDir = path.join(site, SOL ? 'practice/paper-sol-fig' : 'practice/paper-fig');
 const ID = /^[a-z0-9][a-z0-9._-]{0,80}$/i;
 /* later batch files and .runN reruns win for the same paper */
 const recs = new Map();
@@ -24,6 +27,7 @@ for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'p
     if (r && ID.test(r.id || '') && Array.isArray(r.problems) && r.problems.length) recs.set(r.id, r);
   }
 fs.mkdirSync(textDir, { recursive: true });
+if (!fs.existsSync(RES)) fs.mkdirSync(RES, { recursive: true });
 let papers = 0, figs = 0;
 /* practice/paper-text/index.json: {paper id: [problem numbers]}, so the page offers only the problems it can show as text */
 const index = {};
@@ -52,4 +56,4 @@ for (const [id, r] of recs) {
   papers++;
 }
 fs.writeFileSync(path.join(textDir, 'index.json'), JSON.stringify(index));
-console.log(`paper text: ${papers} papers, ${figs} figures → ${path.relative(process.cwd(), textDir)}`);
+console.log(`${SOL ? 'paper solutions' : 'paper text'}: ${papers} papers, ${figs} figures → ${path.relative(process.cwd(), textDir)}`);

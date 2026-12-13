@@ -20,7 +20,10 @@ import argparse, hashlib, json, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FIG_DIR = ROOT / 'tools/archive-text/figures'
+import os
+# ARCHIVE_DIR=tools/archive-sol crops the solutions' figures into tools/archive-sol/figures instead
+BASE_DIR = ROOT / os.environ.get('ARCHIVE_DIR', 'tools/archive-text')
+FIG_DIR = BASE_DIR / 'figures'
 MAX_SIDE = 1800
 
 
@@ -97,7 +100,7 @@ def crop(work, archive_id, fig, page, bbox, dpi=200):
     trim(out)
     data = out.read_bytes()
     width, height = png_size(out)
-    return {'file': out.relative_to(ROOT / 'tools/archive-text').as_posix(), 'sha256': hashlib.sha256(data).hexdigest(),
+    return {'file': out.relative_to(BASE_DIR).as_posix(), 'sha256': hashlib.sha256(data).hexdigest(),
             'width': width, 'height': height, 'bytes': len(data)}
 
 
