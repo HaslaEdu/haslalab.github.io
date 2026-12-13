@@ -27,6 +27,13 @@ import {normalizeImport, sqlLiteral, privateOutput, sourceId, questionId} from '
 import {catalogueRecords, catalogueSql} from '../catalogue.mjs';
 import {readPack} from './pack.mjs';
 
+// Pack rows whose source_page holds the English edition's page number instead of this PDF's page. Read off the scan
+// (printed page = PDF page + 9 in chapter 8) and consistent with the neighbouring rows (8.05 -> 360, 8.07 -> 362 ...).
+const PAGE_FIX = {
+  'guopei\0-/8.04': [359], 'guopei\0-/8.06': [361], 'guopei\0-/8.10': [365],
+  'guopei\0-/8.11': [366], 'guopei\0-/8.13': [367], 'guopei\0-/8.19': [374],
+};
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const sha = x => createHash('sha256').update(x).digest('hex');
 const fail = message => { throw Error(message); };
@@ -112,7 +119,7 @@ export async function buildImport(pack, receipts, ledgers, {media = null, timest
       // Spans cite this source's own pages: crops and page images. english_page media belong to a separately archived
       // translation (Guo Pei) and figure pages to the figure edition (Savchenko), so neither is a page of this PDF.
       // A row whose pages all fall outside the receipted PDF is held back and listed rather than given a made-up span.
-      const pages = [...new Set((row.media || []).filter(m => m.kind === 'question_crop' || m.kind === 'source_page')
+      const pages = PAGE_FIX[book.id + '\0' + row.locator] ?? [...new Set((row.media || []).filter(m => m.kind === 'question_crop' || m.kind === 'source_page')
         .map(m => m.page).filter(p => Number.isSafeInteger(p) && p > 0 && p <= source.page_count))].sort((a, b) => a - b);
       if (!pages.length) { (books[book.id].held ??= []).push(row.locator); continue; }
       const spans = pages.slice(0, 100).map(page => ({page, bbox: [0, 0, 1, 1]}));
