@@ -41,7 +41,7 @@
       bankPick:'분야와 난이도를 고르면 교재와 대학 강의 문제를 하나씩 풉니다. 풀이를 확인하고 스스로 채점하세요.',stars:'난이도',rating:'레이팅',showSol:'풀이 보기',noSol:'아직 등록된 풀이가 없습니다. 커뮤니티 질문 · 답변 갤러리나 AI에게 물어보세요.',
       solvedIt:'풀었어요',missedIt:'못 풀었어요',original:'원문 보기',translated:'번역 보기',noKo:'한국어 번역이 아직 없어 원문을 보여 줍니다.',draft:'하슬라랩 작성 풀이 · 검수 전',refFig:'참고 그림',empty:'이 조건의 문제가 더 없습니다. 난이도나 분야를 바꿔 보세요.',
       contestPick:'대회를 고르면 기출 문제가 하나씩 나옵니다. PDF로 풀고, 풀이를 확인한 뒤 스스로 채점하세요.',paper:'문제',solution:'풀이',noContestSol:'이 문제는 공식 풀이가 없습니다.',problems:'문제',another:'다른 문제',figInPdf:'그림은 아래 원본 PDF에서 볼 수 있습니다.',transcribed:'문제 글은 원본 PDF에서 옮겨 적은 것입니다. 원본과 다르면 PDF를 기준으로 하세요.',noteBank:'문항 출처는 문제마다 표시합니다(교재 · 대학 강의). 한국어 번역과 "하슬라랩 작성" 풀이는 검수 중입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',noteContest:'각 대회의 공식 문제와 풀이이며, 한국어판은 하슬라랩 번역입니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장되어 다른 기기에서 이어집니다.',
-      tabReview:'복습',tabFind:'찾기',tabCustom:'세트 만들기',noteCustom:'세트, 복습 목록, 나중에 풀기는 이 기기에 저장됩니다. 정답 기록과 단원 실력은 로그인하면 계정에도 저장됩니다.',
+      vcTitle:'가상 대회',vcIntro:'한 해의 문제를 실제 대회 시간 안에 한 번에 풉니다.',vcYear:'연도',vcStart:'시작',vcConfirm:'{name}: {n}문제, 제한 시간 {t}. 시작하면 시계가 멈추지 않습니다. 시작할까요?',vcLeft:'남은 시간',vcEnd:'끝내기',vcEndAsk:'가상 대회를 지금 끝낼까요?',vcOver:'시간이 끝났습니다',tabReview:'복습',tabFind:'찾기',tabCustom:'세트 만들기',noteCustom:'세트, 복습 목록, 나중에 풀기는 이 기기에 저장됩니다. 정답 기록과 단원 실력은 로그인하면 계정에도 저장됩니다.',
       customIntro:'풀 문제의 출처, 주제, 난이도, 개수를 직접 정합니다. 조건에 맞는 문제 가운데 아직 풀지 않았고 최근에 보지 않은 문제가 먼저 나옵니다.',cSource:'문제 출처',cAll:'모든 문제',cCalc:'한국 학교 시험 기출',cContest:'대회 기출',cTopics:'주제',cAllTopics:'전체',cPickUnits:'단원별로 고르기',cDiff:'난이도 (단계)',cCount:'문제 수',cFormat:'답하는 방식',cChoice:'보기 고르기',cTyped:'직접 입력',cFormatNote:'직접 입력은 답이 숫자나 식인 문제만 남깁니다.',cCompetition:'대회',cAnyContest:'모든 대회',cYears:'연도',cTimer:'풀이 시간 재기',cMatch:'조건에 맞는 문제',cStartSet:'세트 시작',cNoMatch:'조건에 맞는 문제가 없습니다. 조건을 넓혀 보세요.',cContestNote:'대회 문제는 단원 구분이 없어 주제를 고르면 빠집니다. 풀이를 확인하고 스스로 채점합니다.',customName:'내 세트',weeklyName:'이번 주 추천 세트',
       reviewIntro:'틀린 문제와 힌트를 보고서야 맞힌 문제는 1일, 3일, 7일, 21일 뒤에 다시 나옵니다. 복습에서 맞히면 다음 간격으로 넘어가고, 틀리면 1일부터 다시 시작합니다.',dueToday:'오늘 복습',inQueue:'복습 대기',startReview:'복습 시작',noDue:'오늘 복습할 문제가 없습니다.',nextDue:'다음 복습',dueCard:'오늘 복습할 문제가 있습니다',
       laterTitle:'나중에 풀기',later:'나중에 풀기',laterOn:'저장됨',noLater:'저장한 문제가 없습니다. 문제 아래의 "나중에 풀기"를 누르면 여기에 모입니다.',startLater:'저장한 문제 풀기',removeLater:'빼기',
@@ -100,7 +100,7 @@
       bankPick:'Pick a field and a difficulty to work through textbook and university course problems one at a time. Check the solution and mark yourself.',stars:'Difficulty',rating:'Rating',showSol:'Show solution',noSol:'No solution yet. Ask in the community Q&A gallery, or ask the AI.',
       solvedIt:'I solved it',missedIt:'I missed it',original:'Original',translated:'Translation',noKo:'',draft:'HaslaLab draft solution · not yet reviewed',refFig:'Reference figures',empty:'No more problems here. Try another difficulty or field.',
       contestPick:'Pick a competition to get its problems one at a time. Solve from the PDF, check the solution and mark yourself.',paper:'Problem',solution:'Solution',noContestSol:'This problem has no official solution.',problems:'problems',another:'Another problem',figInPdf:'The figures are in the original PDF below.',transcribed:'The text is transcribed from the original paper; if they differ, the PDF is authoritative.',noteBank:'Each problem shows its source (textbook or university course). Translations and HaslaLab draft solutions are under review. Progress is kept on this device and, when you log in, on your account too.',noteContest:'Official problems and solutions of each competition; Korean versions are HaslaLab translations. Progress is kept on this device and, when you log in, on your account too.',
-      tabReview:'Review',tabFind:'Search',tabCustom:'Build a set',noteCustom:'Sets, the review queue and saved problems are kept on this device. Answers and unit ratings also go to your account when you log in.',
+      vcTitle:'Virtual contest',vcIntro:'Sit one year’s papers in one go, against the real contest time.',vcYear:'Year',vcStart:'Start',vcConfirm:'{name}: {n} problems, {t} in all. The clock does not stop once it starts. Start now?',vcLeft:'Time left',vcEnd:'Finish',vcEndAsk:'Finish the virtual contest now?',vcOver:'Time is up',tabReview:'Review',tabFind:'Search',tabCustom:'Build a set',noteCustom:'Sets, the review queue and saved problems are kept on this device. Answers and unit ratings also go to your account when you log in.',
       customIntro:'Choose the source, topics, difficulty and number of problems yourself. Among the problems that match, ones you have not solved or seen lately come first.',cSource:'Source',cAll:'Everything',cCalc:'Korean school exams',cContest:'Competition problems',cTopics:'Topics',cAllTopics:'All',cPickUnits:'Pick single units',cDiff:'Difficulty (step)',cCount:'Problems',cFormat:'Answer by',cChoice:'Picking a choice',cTyped:'Typing it',cFormatNote:'Typing keeps only problems whose answer is a number or a formula.',cCompetition:'Competition',cAnyContest:'All competitions',cYears:'Years',cTimer:'Time each problem',cMatch:'Problems that match',cStartSet:'Start the set',cNoMatch:'Nothing matches. Widen the filters.',cContestNote:'Competition problems have no unit, so picking topics leaves them out. You check the solution and mark them yourself.',customName:'My set',weeklyName:"This week's set",
       reviewIntro:'Problems you missed, or got right only with hints, come back after 1, 3, 7 and 21 days. A right answer on review moves a problem to the next gap; a miss starts it again at 1 day.',dueToday:'Due today',inQueue:'In the queue',startReview:'Start review',noDue:'Nothing is due today.',nextDue:'Next review',dueCard:'Problems are due for review today',
       laterTitle:'Saved for later',later:'Save for later',laterOn:'Saved',noLater:'Nothing saved yet. Tap "Save for later" under a problem to keep it here.',startLater:'Solve saved problems',removeLater:'Remove',
@@ -524,7 +524,7 @@
       const ch=$('app').querySelector('.choices');ch.hidden=true;
       ch.insertAdjacentHTML('afterend',answerBox(free)+`<button type="button" class="linkbtn" id="showch"${daily?' hidden':''}>${tr('showChoices')}</button>`);
       $('showch').onclick=()=>{if(!$('ansbox'))return;ch.hidden=false;$('ansbox').remove();$('showch').remove();s.usedChoices=true;reportHeight();};
-      wireAnswer(free,ok=>{answer(ok?item.a:0);$('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+freeAnswerTex(free)}</p>`;$('showch')?.remove();reportHeight();});
+      wireAnswer(free,ok=>{answer(ok?item.a:0);$('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+freeAnswerTex(free)}</p>`+examSolHtml(item,!ok);typeset($('feedback'));$('showch')?.remove();reportHeight();});
     }
     $('next').onclick=next;
     const right=item.ch.find(c=>c.n===item.a);
@@ -576,16 +576,18 @@
     record(item.id,s.diag?'diag':'exam',item.u,item.s,ok?'right':'wrong');if(s.diag)diagStep(s,ok,item);
     if(!saved.days.includes(today())){saved.days.push(today());saved.days=saved.days.slice(-400);}
     save();paintStats();
-    $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+'①②③④⑤'[item.a-1]}${note}</p>`;
-    ready(ok);$('skip').hidden=true;$('next').focus();reportHeight();
+    $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?tr('right'):tr('wrong')+' '+'①②③④⑤'[item.a-1]}${note}</p>`+examSolHtml(item,!ok);
+    typeset($('feedback'));ready(ok);$('skip').hidden=true;$('next').focus();reportHeight();
   }
+  /* the worked solution of a Korean exam item (tools/exam-sol), shown once it is answered: open after a miss, folded after a right answer */
+  const examSolHtml=(item,open)=>typeof item.sol==='string'&&item.sol?`<details class="solution examsol"${open?' open':''}><summary>${tr('solution')}</summary>${textHtml(item.sol)}</details>`:'';
   /* share cards (share-card.js): only the numbers of a result and a title; the nickname only if the learner ticks it.
      Inside the site the dialog opens on the page around this frame */
   const shareBtn=(kind,input)=>window.HL_SHARE?HL_SHARE.button(kind,input,state.lang,'mini'):'';
   function summary(){
     const s=state.session;
     if(s.diag){diagSummary(s);return;}
-    clearInterval(paceTick);
+    clearInterval(paceTick);if(s.deadline){s.vcDone=true;$('vclock')?.remove();clearInterval(vcTimer);}
     const times=s.times||[],avg=k=>times.reduce((a,x)=>a+x[k],0)/Math.max(1,times.length);
     $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('done')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('result')} · +${s.xp} XP · ${s.mode==='bank'?tr('rating')+' '+ratingBandLabel(BANK_BANDS[s.band]):s.fixed?esc(s.label||tr('tabToday')):tr('step')+' '+s.level+' · '+tr(LEVELS[levelOf(s.level)])}${s.skipped?` · ${s.skipped} ${tr('skipped')}`:''} · 🔥 ${streak()}${tr('streak')}</p>
       ${times.length?`<p class="pacesum">${tr('avgTime')} <b class="${avg('t')>avg('sug')?'over':''}">${H.clock(avg('t'))}</b> · ${tr('vsSuggested')} ${H.clock(avg('sug'))}</p>`:''}
@@ -2871,9 +2873,42 @@
     return `<ul class="plainlist">${rows.slice(0,20).map(r=>`<li><span class="name">${esc(r.t)}<small>${esc(r.id)} · ${tr(REASONS.includes(r.reason)?r.reason:'rOther')}${r.note?' · '+esc(String(r.note).slice(0,80)):''} · ${day(r.at)}</small></span><span class="tag rst-${esc(r.status)}">${tr('rStatus_'+(['open','fixed','rejected','pending'].includes(r.status)?r.status:'open'))}</span></li>`).join('')}</ul>`;
   }
   /* ── one set of fixed problems run through the usual session (custom sets, review, saved problems) ── */
+  /* ── a virtual contest: one year's papers of a competition in one sitting, against the official time (the papers'
+     shares in practice/paper-time.json, one hour for a paper without one). The clock keeps running between problems and
+     ends the set when it runs out; marking stays the learner's own, as in the list ── */
+  const vcSecs=list=>list.reduce((a,i)=>a+(state.paperSec?.[i.id]||3600),0);
+  function vcHtml(papers){
+    const years=[...new Set(papers.map(i=>String(i.year)))].sort((a,b)=>b.localeCompare(a));
+    if(!years.length)return '';
+    return `<div class="vcbox"><b>${tr('vcTitle')}</b> <span class="src">${tr('vcIntro')}</span> <select id="vcYear" aria-label="${tr('vcYear')}">${years.map(y=>`<option>${esc(y)}</option>`).join('')}</select> <button type="button" class="primary" id="vcGo">${tr('vcStart')}</button></div>`;
+  }
+  async function virtualContest(papers){
+    if(!papers.length)return;
+    if(!state.paperSec){try{const j=await fetch('practice/paper-time.json').then(r=>r.ok?r.json():null);state.paperSec=j?.sec||{};}catch(e){state.paperSec={};}}
+    const list=[...papers].sort((a,b)=>String(a.code).localeCompare(String(b.code),undefined,{numeric:true})),secs=vcSecs(list);
+    const name=`${contestLabel(list[0].c)} ${list[0].year}`;
+    if(!confirm(tr('vcConfirm').replace('{name}',name).replace('{n}',list.length).replace('{t}',H.clock(secs))))return;
+    runSet({items:list,label:name+' · '+tr('vcTitle'),back:listHome,backLabel:tr('tabList'),again:listHome,timer:false,deadline:Date.now()+secs*1000,vc:{name,secs}});
+    vcTick();
+  }
+  let vcTimer=0;
+  function vcTick(){
+    clearInterval(vcTimer);
+    const paint=()=>{
+      const s=state.session;let el=$('vclock');
+      if(!s?.deadline||s.vcDone){el?.remove();clearInterval(vcTimer);return;}
+      if(!el){el=document.createElement('div');el.id='vclock';el.className='vclock';el.setAttribute('role','timer');document.body.append(el);}
+      const left=Math.max(0,(s.deadline-Date.now())/1000);
+      el.innerHTML=`${esc(s.vc?.name||'')} · ${tr('vcLeft')} <b>${H.clock(left)}</b> <button type="button" id="vcEnd">${tr('vcEnd')}</button>`;
+      el.classList.toggle('low',left<600);
+      $('vcEnd').onclick=()=>{if(confirm(tr('vcEndAsk'))){s.vcDone=true;el.remove();clearInterval(vcTimer);summary();}};
+      if(left<=0){s.vcDone=true;el.remove();clearInterval(vcTimer);flash(tr('vcOver'));summary();}
+    };
+    paint();vcTimer=setInterval(paint,1000);
+  }
   function runSet(o){
     if(!o.items.length){o.back();return;}
-    state.session={mode:'custom',unit:'custom',fixed:true,custom:true,label:o.label,back:o.back,backLabel:o.backLabel,again:o.again,timer:o.timer!==false,format:o.format,total:o.items.length,items:o.items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0,times:[]};
+    state.session={mode:'custom',unit:'custom',fixed:true,custom:true,label:o.label,back:o.back,backLabel:o.backLabel,again:o.again,timer:o.timer!==false,format:o.format,deadline:o.deadline||0,vc:o.vc||null,total:o.items.length,items:o.items,steps:[],level:0,n:0,right:0,run:0,seen:new Set(),current:null,answered:false,xp:0,times:[]};
     next();
   }
   /* this week's set from the Olympiad home (weekly-set.js setHref): ?mode=set&ids=a,b,… — each id must be a problem in
@@ -3193,6 +3228,7 @@
         <div class="lsareas" role="group">${['all',...areas].map(a=>`<button type="button" data-la="${a}" aria-pressed="${F.area===a}">${a==='all'?tr('lsAll'):esc(rAreaName(a))}</button>`).join('')}</div>
         <div class="lstools">${sel('src',srcs)}${F.src==='oly'?sel('c',[['all',tr('lsAllContests')],...contests.map(c=>[c,contestLabel(c)])]):''}${F.src==='book'?sel('bk',[['all',tr('lsAllBooks')],...books.map(b=>[b,b])]):''}${sel('lv',[['fit',tr('lsFitShort').replace('{lo}',fit[0]).replace('{hi}',fit[1])],['all',tr('lsAnyR')],...RTIERS.map((t,k)=>[['a','b','c','d','e','f'][k],rTierText(t.k,k===0?' ~1199':k===5?' 2400+':` ${1200+300*(k-1)}–${1499+300*(k-1)}`)])])}${sel('sort',[['near',tr('lsNear')],['easy',tr('lsEasy')],['hard',tr('lsHard')]])}
           <label class="lshide"><input type="checkbox" data-lf="hide"${F.hide?' checked':''}> ${tr('lsHide')}</label><span class="src">${tr('lsCount').replace('{n}',list.length)}</span></div>
+        ${F.src==='oly'&&F.c!=='all'?vcHtml(items.filter(i=>i.kind==='paper'&&i.c===F.c)):''}
         <details class="lskeep"${keptBack().size?' open':''}><summary>${tr('keepTitle')}${keptBack().size?` <small>(${keptBack().size})</small>`:''}</summary><p class="src">${tr('keepIntro')}</p>
           <div class="lskeepbtns" role="group">${H.KEEP_CONTESTS.filter(c=>contests.includes(c)).map(c=>{const on=!keptBack().has(c);return `<button type="button" data-keep="${esc(c)}" aria-pressed="${on}">${esc(contestLabel(c))} · ${on?tr('keepOn'):tr('keepOff')}</button>`;}).join('')}</div></details></section>
         ${list.length?`<div class="ptable-wrap"><table class="ptable"><thead><tr><th class="ptier">${tr('lsTier')}</th><th class="ptitle">${tr('lsProb')}</th><th class="parea">${tr('lsArea')}</th><th class="psrc">${tr('ls_src')}</th><th class="pstate">${tr('lsState')}</th></tr></thead>
@@ -3209,6 +3245,7 @@
       $('app').querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{F.area=b.dataset.la;again();});
       $('app').querySelectorAll('select[data-lf]').forEach(x=>x.onchange=()=>{F[x.dataset.lf]=x.value;again();});
       $('app').querySelector('input[data-lf=hide]').onchange=e=>{F.hide=e.target.checked;again();};
+      if($('vcGo'))$('vcGo').onclick=()=>virtualContest(items.filter(i=>i.kind==='paper'&&i.c===F.c&&String(i.year)===$('vcYear').value));
       $('app').querySelector('[data-lv]').onclick=()=>{F.lv=F.lv==='fit'?'all':'fit';again();};
       $('app').querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{const k=keptBack(),c=b.dataset.keep;k.has(c)?k.delete(c):k.add(c);saved.keepPapers=[...k];save();again();});
       $('app').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{F.page=+b.dataset.pg;paint();$('app').querySelector('.ptable-wrap')?.scrollIntoView?.({block:'start'});if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);});

@@ -564,3 +564,7 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 .solbox{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--surface)}
 .solbox h3{margin:0 0 8px;font-size:1rem}
 .solbox .pdf canvas{display:block;margin:0 0 8px}
+.examsol summary{cursor:pointer;font-weight:600;font-size:.95rem}.examsol[open] summary{margin-bottom:6px}
+.vcbox{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vclock{position:fixed;top:8px;right:8px;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.vclock.low b{color:var(--bad,#c62828)}.vclock button{margin-left:6px;font-size:.8rem}

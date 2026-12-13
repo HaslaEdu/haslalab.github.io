@@ -19,3 +19,6 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff;fo
 .why{margin-top:10px!important;font-size:14px}.more{display:inline-block;margin-top:10px;color:var(--accent);font-size:14px}
 .note{font-size:11.5px;color:var(--muted);margin-top:14px}.note a{color:inherit}
 @media(max-width:820px){.stage{grid-template-columns:1fr}#cv{height:280px}main{padding:18px 14px 30px}#sim{padding:14px}}
+.phet{margin-top:24px}.phet h2{font-size:1.1rem}.phetlist{display:flex;flex-wrap:wrap;gap:6px}.phetlist details{width:100%}.phetlist details button{margin:4px 6px 0 0}
+.phetlist button[aria-pressed=true]{outline:2px solid var(--s1,#1565c0)}
+.phetframe{margin-top:10px;position:relative;width:100%;aspect-ratio:834/504;border:1px solid var(--line);border-radius:8px;overflow:hidden}.phetframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

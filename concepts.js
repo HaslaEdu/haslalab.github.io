@@ -180,10 +180,34 @@
         why:L('가운데에서 두 전하가 만드는 전기장은 크기가 같고 방향이 반대라 상쇄됩니다. q₁ = q₂로 맞추고 "가운데 점의 전기장"을 보세요.','At the midpoint the two fields are equal and opposite, so they cancel. Set q₁ = q₂ and read the midpoint field.')}}
   ];
 
+  /* ── PhET Interactive Simulations (University of Colorado Boulder, CC BY 4.0), embedded as published: school-level
+     simulations beside ours, loaded only when picked ── */
+  const PHET=[
+    ['projectile-motion','mechanics/kinematics',L('포물선 운동','Projectile motion')],['forces-and-motion-basics','mechanics/newton',L('힘과 운동','Forces and motion')],
+    ['collision-lab','mechanics/momentum',L('충돌 실험실','Collision lab')],['energy-skate-park-basics','mechanics/energy',L('에너지 스케이트 공원','Energy skate park')],
+    ['masses-and-springs','waves/shm',L('질량과 용수철','Masses and springs')],['pendulum-lab','waves/shm',L('진자 실험실','Pendulum lab')],
+    ['gravity-and-orbits','mechanics/gravitation',L('중력과 궤도','Gravity and orbits')],['coulombs-law','em/electrostatics',L('쿨롱 법칙','Coulomb’s law')],
+    ['charges-and-fields','em/electrostatics',L('전하와 전기장','Charges and fields')],['capacitor-lab-basics','em/capacitors',L('축전기 실험실','Capacitor lab')],
+    ['ohms-law','em/dc_circuits',L('옴의 법칙','Ohm’s law')],['circuit-construction-kit-dc','em/dc_circuits',L('직류 회로 만들기','Circuit construction kit')],
+    ['magnet-and-compass','em/magnetic_field',L('자석과 나침반','Magnet and compass')],['faradays-law','em/induction',L('패러데이 법칙','Faraday’s law')],
+    ['wave-on-a-string','waves/wave_motion',L('줄의 파동','Wave on a string')],['waves-intro','waves/sound',L('파동 입문','Waves intro')],
+    ['wave-interference','optics/interference',L('파동 간섭','Wave interference')],['bending-light','optics/lenses',L('빛의 굴절','Bending light')],
+    ['geometric-optics','optics/lenses',L('기하 광학','Geometric optics')],['gas-properties','thermal/first_law',L('기체의 성질','Gas properties')],
+    ['rutherford-scattering','modern/nuclear',L('러더퍼드 산란','Rutherford scattering')],['models-of-the-hydrogen-atom','modern/photon',L('수소 원자 모형','Models of the hydrogen atom')]];
+  const phetUrl=slug=>`https://phet.colorado.edu/sims/html/${slug}/latest/${slug}_all.html?locale=${state.lang==='ko'?'ko':'en'}`;
+  function phetBox(){
+    const box=$('phet');if(!box)return;const unit=state.sim?.unit||'',area=unit.split('/')[0];
+    const near=PHET.filter(p=>p[1]===unit),same=PHET.filter(p=>p[1]!==unit&&p[1].split('/')[0]===area),rest=PHET.filter(p=>p[1].split('/')[0]!==area);
+    const btn=p=>`<button type="button" data-phet="${p[0]}"${p[0]===state.phet?' aria-pressed="true"':''}>${esc(tr(p[2]))}</button>`;
+    box.innerHTML=`<h2>${t('phetTitle')}</h2><p class="intro">${t('phetIntro')}</p><div class="phetlist">${[...near,...same].map(btn).join('')}${rest.length?`<details><summary>${t('phetMore')}</summary>${rest.map(btn).join('')}</details>`:''}</div>
+      ${state.phet?`<div class="phetframe"><iframe src="${esc(phetUrl(state.phet))}" title="${esc(tr(PHET.find(p=>p[0]===state.phet)[2]))} — PhET" allow="fullscreen" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe></div><p class="note"><a href="${esc(phetUrl(state.phet))}" target="_blank" rel="noopener">${t('phetOpen')}</a></p>`:''}
+      <p class="note">${t('phetCredit')}</p>`;
+    box.querySelectorAll('[data-phet]').forEach(b=>b.onclick=()=>{state.phet=state.phet===b.dataset.phet?'':b.dataset.phet;phetBox();reportHeight();});
+  }
   /* ── page ── */
-  const copy={ko:{title:'개념 시뮬레이션',play:'재생',pause:'일시 정지',reset:'처음부터',check:'확인 문제',right:'정답입니다.',wrong:'다시 생각해 보세요.',practice:'이 단원 문제 풀기 →',all:'올림피아드 실험 시뮬레이터 →',
+  const copy={ko:{title:'개념 시뮬레이션',play:'재생',pause:'일시 정지',reset:'처음부터',check:'확인 문제',right:'정답입니다.',wrong:'다시 생각해 보세요.',practice:'이 단원 문제 풀기 →',phetTitle:'PhET 시뮬레이션',phetIntro:'콜로라도대학교의 PhET 시뮬레이션을 이 단원에 맞춰 골랐습니다. 눌러서 바로 해 보세요.',phetMore:'다른 단원',phetOpen:'새 창에서 열기 ↗',phetCredit:'PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0 (phet.colorado.edu)',all:'올림피아드 실험 시뮬레이터 →',
       note:'움직임은 모두 운동 방정식을 수치 적분해 계산합니다. 값을 바꾸면 처음부터 다시 시작합니다.'},
-    en:{title:'Concept simulations',play:'Play',pause:'Pause',reset:'Restart',check:'Check yourself',right:'Correct.',wrong:'Think again.',practice:'Practise this unit →',all:'Olympiad experiment simulators →',
+    en:{title:'Concept simulations',play:'Play',pause:'Pause',reset:'Restart',check:'Check yourself',right:'Correct.',wrong:'Think again.',practice:'Practise this unit →',phetTitle:'PhET simulations',phetIntro:'PhET simulations from the University of Colorado Boulder, picked for this unit. Tap one to try it here.',phetMore:'Other units',phetOpen:'Open in a new window ↗',phetCredit:'PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0 (phet.colorado.edu)',all:'Olympiad experiment simulators →',
       note:'Every motion is computed by integrating its equations. Changing a value restarts the run.'}};
   window.HL_PAGE_COPY=copy;   /* the strings, for the translation catalogue (tools/i18n) */
   const t=k=>copy[state.lang]?.[k]??tx(copy.en[k]);
@@ -212,7 +236,7 @@
       $('why').hidden=false;$('why').textContent=(ok?t('right')+' ':t('wrong')+' ')+(ok?tr(sim.quiz.why):'');reportHeight();
     }));
     $('toPractice').onclick=e=>{e.preventDefault();if(embedded)window.parent.postMessage({type:'hl-concepts-practice',unit:sim.unit},location.origin);else location.href='practice.html?unit='+encodeURIComponent(sim.unit);};
-    restart();reportHeight();
+    restart();phetBox();reportHeight();
   }
   function restart(){state.s=state.sim.init(state.p);state.graph=[];state.running=true;if($('play'))$('play').textContent=t('pause');}
   function size(cv){const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return[g,w,h];}

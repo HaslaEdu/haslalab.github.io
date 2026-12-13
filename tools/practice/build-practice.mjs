@@ -61,6 +61,8 @@ for(const r of rows){
 }
 const counts={};
 for(const [,u,s] of index){(counts[u]||={})[s]=(counts[u][s]||0)+1;}
+/* hints and worked solutions written for these items (tools/exam-sol) */
+const {apply:applySolutions}=await import('../exam-sol/merge.mjs');console.log('solutions',applySolutions(byArea));
 for(const [area,items] of Object.entries(byArea)){items.sort((a,b)=>a.s-b.s||a.id.localeCompare(b.id));fs.writeFileSync(path.join(out,'data',area+'.json'),JSON.stringify({version:1,area,items}));}
 fs.writeFileSync(path.join(out,'index.json'),JSON.stringify({version:1,taxonomy:P.VERSION,total:index.length,counts,attribution:'문항 출처: 한국교육과정평가원, 서울특별시교육청, 경기도교육청, 인천광역시교육청. 웹·앱 배포 허가 범위 안에서 제공합니다.'}));
 console.log('items',index.length,'skipped',skipped.length,'(not calculation '+skipped.filter(x=>x[1]==='not a calculation').length+')',Object.fromEntries(Object.entries(byArea).map(([a,i])=>[a,i.length])));
