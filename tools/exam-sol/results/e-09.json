@@ -1,0 +1,331 @@
+{
+ "kr-kice-mock_evaluation-2024-09-g3-physics1-20": {
+  "hints": [
+   "평균 속력 조건으로 b→c 구간에 걸린 시간을 a→b 구간 시간 $T$로 나타내 보자.",
+   "등가속도 운동의 변위 식 $s=vt+\\frac{1}{2}at^2$을 두 구간 끝점에 적용해 $v$, $a$, $T$의 관계를 구하자."
+  ],
+  "sol": "a→b, c→d에 걸린 시간을 $T$, b→c에 걸린 시간을 $t$라 하자. a와 d 사이의 평균 속력은 $\\frac{10L}{2T+t}$, b와 c 사이의 평균 속력은 $\\frac{6L}{t}$이고 두 값이 같으므로 $10t=12T+6t$, 즉 $t=3T$이다.\n\n따라서 a에서 출발한 뒤 $T$, $4T$, $5T$일 때 각각 b, c, d를 지난다. 등가속도 운동의 변위 식을 적용하면\n$$vT+\\frac{1}{2}aT^2=L,\\qquad 4vT+8aT^2=7L$$\n이다. 첫 식에 4를 곱해 빼면 $6aT^2=3L$이므로 $aT^2=\\frac{L}{2}$, $vT=\\frac{3L}{4}$이다. ($5T$일 때 변위 $5vT+\\frac{25}{2}aT^2=10L$로 맞다.)\n\n$T=\\frac{3L}{4v}$이므로 $a=\\frac{L}{2T^2}=\\frac{L}{2}\\cdot\\frac{16v^2}{9L^2}=\\frac{8v^2}{9L}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2024-09-g3-physics2-20": {
+  "hints": [
+   "마찰 없는 경사각 $30^\\circ$ 빗면에서 A의 가속도는 $\\frac{g}{2}$이다. 빗면 끝에서의 속도와 포물선 운동 시간을 먼저 구하자.",
+   "A가 p까지 내려간 전체 높이와 전체 시간을 구하면, B의 연직 운동 식에서 $v_0$을 얻는다."
+  ],
+  "sol": "A는 빗면에서 가속도 $\\frac{g}{2}$로 거리 $L$을 이동하므로 걸린 시간은 $t_1=\\sqrt{\\frac{2L}{g/2}}=2\\sqrt{\\frac{L}{g}}$이고, 빗면 끝에서 속력은 $u=\\frac{g}{2}t_1=\\sqrt{gL}$이다. 이때 속도의 수평 성분은 $\\frac{\\sqrt{3}}{2}\\sqrt{gL}$, 연직 아래 성분은 $\\frac{1}{2}\\sqrt{gL}$이다.\n\n포물선 운동 구간의 수평 이동 거리가 $\\sqrt{3}L$이므로 걸린 시간은 $t_2=\\frac{\\sqrt{3}L}{\\frac{\\sqrt{3}}{2}\\sqrt{gL}}=2\\sqrt{\\frac{L}{g}}$이다. 이 동안 낙하 높이는 $\\frac{1}{2}\\sqrt{gL}\\,t_2+\\frac{1}{2}gt_2^2=L+2L=3L$이다.\n\n따라서 A의 처음 높이는 빗면 구간의 $\\frac{L}{2}$를 더해 $H=\\frac{7L}{2}$이고, 전체 시간은 $T=t_1+t_2=4\\sqrt{\\frac{L}{g}}$이다.\n\nB는 같은 높이에서 시간 $T$ 동안 $H$만큼 내려가므로\n$$-\\frac{7L}{2}=v_0T-\\frac{1}{2}gT^2=4v_0\\sqrt{\\frac{L}{g}}-8L$$\n이고, $v_0=\\frac{9}{8}\\sqrt{gL}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-mock_evaluation-2026-06-g3-physics1-16": {
+  "hints": [
+   "두 경우 모두 움직이는 전체 질량 $M+m_{\\mathrm{A}}+m_{\\mathrm{B}}$는 같다. 같은 거리를 가는 시간 비로 가속도 비, 곧 매단 추의 질량비를 구하자.",
+   "A가 수레 위에 있을 때 A의 역학적 에너지 변화량은 운동 에너지 증가량이고, 실에 매달렸을 때는 장력이 한 일이다."
+  ],
+  "sol": "전체 질량을 $S=M+m_{\\mathrm{A}}+m_{\\mathrm{B}}$, 출발선과 기준선 사이 거리를 $d$라 하자. B를 매달 때 가속도는 $a_1=\\frac{m_{\\mathrm{B}}g}{S}$, A를 매달 때 $a_2=\\frac{m_{\\mathrm{A}}g}{S}$이다. 같은 거리를 가는 시간이 $t_0$, $3t_0$이므로 $a_1=9a_2$, 곧 $m_{\\mathrm{B}}=9m_{\\mathrm{A}}$이다.\n\nA가 수레 위에 있을 때 A의 역학적 에너지 변화량은 운동 에너지 증가량 $m_{\\mathrm{A}}a_1d=9E_0$이므로 $m_{\\mathrm{A}}a_2d=E_0$이다.\n\nA가 실에 매달려 있을 때 역학적 에너지 감소량은 장력이 한 일의 크기 $m_{\\mathrm{A}}(g-a_2)d=11E_0$이다. 따라서 $m_{\\mathrm{A}}gd=12E_0$, 즉 $g=12a_2$이다.\n\n$a_2=\\frac{m_{\\mathrm{A}}g}{S}$에서 $S=12m_{\\mathrm{A}}$이고, $M=12m_{\\mathrm{A}}-m_{\\mathrm{A}}-9m_{\\mathrm{A}}=2m_{\\mathrm{A}}$이다. 따라서 $\\frac{M}{m_{\\mathrm{B}}}=\\frac{2}{9}$이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2026-09-g3-physics1-19": {
+  "hints": [
+   "(나)에서 B가 멈출 때까지 걸린 시간 동안 B와 C의 이동 거리를 각각 처음 속도와 가속도로 나타내면 두 가속도의 비를 얻는다.",
+   "(가)의 운동 방정식에 B의 빗면 방향 중력 성분, C의 빗면 방향 중력 성분을 (나)의 가속도로 나타내 넣어 보자."
+  ],
+  "sol": "실이 끊어진 순간 속력을 $v$, (나)에서 A와 B의 가속도 크기를 $a'$, C의 가속도 크기를 $a_{\\mathrm{C}}$, B가 멈출 때까지 걸린 시간을 $t$라 하자. B는 $3d=\\frac{1}{2}vt$이므로 $vt=6d$이다. C는 $10d=vt+\\frac{1}{2}a_{\\mathrm{C}}t^2$이므로 $\\frac{1}{2}a_{\\mathrm{C}}t^2=4d$이고, $\\frac{1}{2}a't^2=vt-3d=3d$이다. 따라서 $a_{\\mathrm{C}}=\\frac{4}{3}a'$이다.\n\n(가)에서의 가속도를 $a$라 하면 $a_{\\mathrm{C}}=8a$이므로 $a'=6a$이다. B에 작용하는 중력의 빗면 방향 성분을 $F_{\\mathrm{B}}$, C의 것을 $F_{\\mathrm{C}}$라 하면 (나)에서\n$$F_{\\mathrm{C}}=M\\cdot 8a,\\qquad mg+F_{\\mathrm{B}}=5m\\cdot 6a=30ma$$\n이다.\n\n(가)에서 $(M+5m)a=F_{\\mathrm{C}}-(mg+F_{\\mathrm{B}})=8Ma-30ma$이므로 $7M=35m$, $M=5m$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-mock_evaluation-2027-06-g3-physics2-20": {
+  "hints": [
+   "R의 높이와 R에서 A의 속력·방향을 구하자. R에서 속도는 원의 접선 방향, 곧 수평면과 $60^\\circ$ 방향이다.",
+   "A가 T까지 가는 시간과 T의 높이를 알면, 같은 시간 동안 B가 그 높이에 도달하도록 B의 처음 속도 성분을 정할 수 있다."
+  ],
+  "sol": "R은 O에서 연직선과 $60^\\circ$를 이루므로 Q로부터의 높이는 $l-l\\cos60^\\circ=\\frac{l}{2}$이다. P에서 R까지 $\\frac{l}{2}$만큼 내려가므로 R에서 A의 속력은 $v=\\sqrt{gl}$이고, 속도는 수평면과 $60^\\circ$ 방향이다. 수평·연직 성분은 $\\frac{1}{2}\\sqrt{gl}$, $\\frac{\\sqrt{3}}{2}\\sqrt{gl}$이다.\n\nA가 R에서 T까지 걸린 시간은 $t=\\frac{\\sqrt{3}}{2}\\sqrt{\\frac{l}{g}}$이고, T의 높이는 $\\frac{l}{2}+\\frac{(\\sqrt{3}/2)^2gl}{2g}=\\frac{7l}{8}$이다. 또 $\\frac{1}{2}gt^2=\\frac{3l}{8}$이다.\n\nB의 처음 속도의 연직 성분을 $u_y$라 하면 $u_yt-\\frac{1}{2}gt^2=\\frac{7l}{8}$에서 $u_yt=\\frac{5l}{4}$, $u_y=\\frac{5}{2\\sqrt{3}}\\sqrt{gl}$이다. 발사각이 $60^\\circ$이므로 수평 성분은 $u_x=\\frac{u_y}{\\sqrt{3}}=\\frac{5}{6}\\sqrt{gl}$이다.\n\nT에서 B의 연직 속도는 $u_y-gt=\\left(\\frac{5}{2\\sqrt{3}}-\\frac{\\sqrt{3}}{2}\\right)\\sqrt{gl}=\\frac{1}{\\sqrt{3}}\\sqrt{gl}$이다. 따라서 운동 에너지는\n$$\\frac{1}{2}m\\left(\\frac{25}{36}+\\frac{1}{3}\\right)gl=\\frac{37}{72}mgl$$\n이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2020-10-g3-physics1-20": {
+  "hints": [
+   "실이 끊어지기 전 등속도 운동이므로 두 물체에 작용하는 힘이 평형을 이룬다. 이로부터 B가 받는 마찰력을 빗면 방향 중력 성분으로 나타내자.",
+   "실이 끊어진 뒤 A, B의 가속도를 구하고, P에서 Q까지 빗면을 따라 이동한 거리가 같다는 조건을 쓰자."
+  ],
+  "sol": "빗면 방향 중력 성분을 A는 $mg\\sin\\theta$, B는 $5mg\\sin\\theta$라 하자. 실이 끊어지기 전 등속도 운동하므로 장력은 $mg\\sin\\theta$이고, B가 받는 마찰력은 $f=5mg\\sin\\theta-mg\\sin\\theta=4mg\\sin\\theta$이다.\n\n실이 끊어진 뒤 $g\\sin\\theta=a$라 하면, A는 빗면 아래 방향으로 가속도 $a$로 운동하고(처음에는 위로 올라가다 되돌아옴), B는 빗면 아래 방향으로 가속도 $\\frac{5ma-4ma}{5m}=\\frac{a}{5}$로 운동한다.\n\n두 빗면의 기울기가 같으므로 P에서 Q까지 빗면을 따라 이동한 거리 $s$도 같다. 걸린 시간을 $t$라 하면\n$$s=-vt+\\frac{1}{2}at^2=vt+\\frac{1}{10}at^2$$\n이므로 $at=5v$이고, $s=vt+\\frac{1}{2}vt=\\frac{3}{2}vt$이다.\n\nB의 역학적 에너지 감소량은 마찰력이 한 일의 크기이므로\n$$fs=4ma\\cdot\\frac{3}{2}vt=6mv(at)=30mv^2$$\n이다.\n\n정답은 ⑤이다."
+ },
+ "kr-sen-education_office-2021-10-g3-physics1-18": {
+  "hints": [
+   "A와 B는 같은 빗면에서 같은 가속도로 운동한다. A가 p에서 q까지 걸린 시간과 q에서 r까지 걸린 시간의 비를 먼저 구하자.",
+   "정지에서 출발한 등가속도 운동에서 이동 거리는 시간의 제곱에 비례한다."
+  ],
+  "sol": "A, B의 가속도를 $a$라 하고, A가 p에서 q까지 걸린 시간을 $t_0$이라 하자. A는 정지 상태에서 출발하므로 $4d=\\frac{1}{2}at_0^2=\\frac{1}{2}v_{\\mathrm{A}}t_0$이다.\n\np에서 r까지 $9d$를 가는 데 걸린 시간은 이동 거리가 시간의 제곱에 비례하므로 $\\frac{3}{2}t_0$이다. 따라서 A가 q에서 r까지 가는 데 걸린 시간은 $\\frac{t_0}{2}$이다.\n\nB는 같은 시간 $\\frac{t_0}{2}$ 동안 p에서 r까지 $9d$를 이동하므로\n$$9d=v_{\\mathrm{B}}\\cdot\\frac{t_0}{2}+\\frac{1}{2}a\\left(\\frac{t_0}{2}\\right)^2=\\frac{1}{2}v_{\\mathrm{B}}t_0+d$$\n이다. 따라서 $v_{\\mathrm{B}}t_0=16d$이고, $v_{\\mathrm{A}}t_0=8d$이므로 $\\frac{v_{\\mathrm{A}}}{v_{\\mathrm{B}}}=\\frac{1}{2}$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2021-10-g3-physics1-20": {
+  "hints": [
+   "압축할 때 탄성 퍼텐셜 에너지 증가량이 중력 퍼텐셜 에너지 증가량의 3배라는 조건으로 용수철 상수 $k$를 구하자.",
+   "B는 용수철이 원래 길이가 되는 순간 A와 분리된다. 그때까지는 A, B 전체의 역학적 에너지 보존을 쓰자."
+  ],
+  "sol": "용수철은 $6d$만큼 압축되었으므로 $\\frac{1}{2}k(6d)^2=3\\cdot mg(6d)$에서 $k=\\frac{mg}{d}$이고, 저장된 탄성 퍼텐셜 에너지는 $18mgd$이다.\n\nA, B는 함께 내려가다가 용수철이 원래 길이(길이 $8d$)가 되는 순간 분리된다. 이 순간 이후에는 용수철이 A를 위로 당겨 A의 가속도가 $g$보다 작아지기 때문이다. 이때까지 A, B 전체에 대해\n$$18mgd+2mg(6d)=\\frac{1}{2}(2m)v^2$$\n이므로 A의 운동 에너지는 $\\frac{1}{2}mv^2=15mgd$이다.\n\n이후 A가 $d$만큼 더 내려가 용수철 길이가 $9d$가 될 때, 용수철은 $d$만큼 늘어나므로\n$$E_k=15mgd+mgd-\\frac{1}{2}kd^2=16mgd-\\frac{1}{2}mgd=\\frac{31}{2}mgd$$\n이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2021-10-g3-physics2-18": {
+  "hints": [
+   "C는 대칭이므로 양쪽 실에 각각 $4mg$의 장력이 걸린다. A는 겹친 부분에서 B로부터 위 방향 힘 $N$을 받는다.",
+   "A와 물체를 한 덩어리, B를 다른 덩어리로 보고 각각 돌림힘 평형을 세우자. $N$의 작용점은 겹친 구간 안에서만 움직일 수 있다."
+  ],
+  "sol": "A의 왼쪽 끝을 원점으로 하면 A는 $0\\sim10L$, 물체는 $8L\\sim10L$, B는 $8L\\sim18L$에 있고, A의 천장 실은 $7L$, B의 천장 실은 $12L$, C를 매단 실은 $L$(A)과 $11L$(B)에 있다. C의 무게중심은 두 실의 가운데이므로 각 실의 장력은 $4mg$이다.\n\nB가 A를 떠받치는 힘을 $N$, 작용점을 $x$($8L\\le x\\le10L$)라 하자. B에 대해 $12L$을 회전축으로 하면\n$$8mg\\cdot L-4mg\\cdot L=N(12L-x)$$\n이다. A와 물체에 대해 $7L$을 회전축으로 하면\n$$Mg\\cdot2L=4mg\\cdot6L+8mg\\cdot2L+N(x-7L)$$\n이다.\n\n$u=\\frac{x-7L}{L}$이라 하면 $1\\le u\\le3$이고, 두 식에서 $\\frac{2M-40m}{4m}=\\frac{u}{5-u}$이다. 오른쪽은 $\\frac{1}{4}$부터 $\\frac{3}{2}$까지 변하므로 $2M-40m$은 $m$부터 $6m$까지, 곧 $M$은 $\\frac{41}{2}m$부터 $23m$까지이다.\n\n따라서 최댓값과 최솟값의 차이는 $\\frac{5}{2}m$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2021-10-g3-physics2-20": {
+  "hints": [
+   "빗면에 수직으로 충돌하므로 충돌 직전 속도는 수평 아래 $30^\\circ$ 방향이다. 처음 속도의 수평 성분 $u_x$와 $g$의 관계를 구하자.",
+   "충돌 지점 높이는 $\\sqrt{3}L$이다. 튕겨 나온 속도도 빗면에 수직(수평 위 $30^\\circ$)이므로 두 번째 포물선 운동의 시간을 높이 조건으로 구하자."
+  ],
+  "sol": "빗면이 수평면과 $60^\\circ$를 이루므로 충돌 지점은 빗면 아래 끝에서 수평으로 $L$ 떨어져 있고 높이는 $\\sqrt{3}L$이다.\n\n처음 속도의 수평 성분을 $u_x$라 하면 연직 성분은 $\\sqrt{3}u_x$이다. 빗면에 수직으로 충돌하므로 충돌 직전 속도는 수평 아래 $30^\\circ$ 방향, 곧 연직 성분이 $-\\frac{u_x}{\\sqrt{3}}$이다. $t_1=\\frac{3L}{u_x}$이므로 $\\sqrt{3}u_x+\\frac{u_x}{\\sqrt{3}}=gt_1$에서 $\\frac{4u_x}{\\sqrt{3}}=\\frac{3gL}{u_x}$, 곧 $u_x^2=\\frac{3\\sqrt{3}gL}{4}$이고\n$$t_1^2=\\frac{9L^2}{u_x^2}=\\frac{12L}{\\sqrt{3}g}$$\n이다.\n\n튕겨 나온 속력을 $w$라 하면 속도는 수평 위 $30^\\circ$ 방향이므로 수평 성분 $\\frac{\\sqrt{3}}{2}w$, 연직 성분 $\\frac{1}{2}w$이다. 수평으로 $2L$ 이동하므로 $\\frac{1}{2}wt_2=\\frac{2L}{\\sqrt{3}}$이고, 높이 $\\sqrt{3}L$만큼 내려가므로\n$$-\\sqrt{3}L=\\frac{2L}{\\sqrt{3}}-\\frac{1}{2}gt_2^2,\\qquad t_2^2=\\frac{10L}{\\sqrt{3}g}$$\n이다.\n\n따라서 $\\frac{t_2^2}{t_1^2}=\\frac{10}{12}=\\frac{5}{6}$, $\\frac{t_2}{t_1}=\\frac{\\sqrt{30}}{6}$이다.\n\n정답은 ④이다."
+ },
+ "kr-sen-education_office-2022-03-g3-physics1-15": {
+  "hints": [
+   "그래프의 기울기로 세 구간의 가속도를 읽자. 3초 이후에는 C만 따로 운동하므로 C의 빗면 방향 중력 성분을 바로 구할 수 있다.",
+   "2~3초 구간(A 없이 B, C)과 0~2초 구간(A, B, C)의 운동 방정식을 세워 B의 질량과 B의 빗면 방향 가속도를 구하자."
+  ],
+  "sol": "그래프에서 C의 가속도는 $0\\sim2$초에 $2\\,\\mathrm{m/s^2}$(증가), $2\\sim3$초에 $1\\,\\mathrm{m/s^2}$(감소), $3\\sim4$초에 $3\\,\\mathrm{m/s^2}$(감소)이다. 전체는 A 쪽으로 움직이므로 C는 빗면을 올라가고 B는 빗면을 내려간다.\n\nB, C에 작용하는 중력의 빗면 방향 성분을 각각 $F_{\\mathrm{B}}$, $F_{\\mathrm{C}}$, B의 질량을 $m_{\\mathrm{B}}$라 하자(단위는 $\\mathrm{kg}$, $\\mathrm{N}$, $g=10\\,\\mathrm{m/s^2}$).\n\n$3\\sim4$초: C만 운동하므로 $F_{\\mathrm{C}}=2m\\times3=6m$이다.\n\n$2\\sim3$초: $F_{\\mathrm{C}}-F_{\\mathrm{B}}=(2m+m_{\\mathrm{B}})\\times1$이므로 $F_{\\mathrm{B}}=4m-m_{\\mathrm{B}}$이다.\n\n$0\\sim2$초: $10m+F_{\\mathrm{B}}-F_{\\mathrm{C}}=(3m+m_{\\mathrm{B}})\\times2$이므로 $8m-m_{\\mathrm{B}}=6m+2m_{\\mathrm{B}}$, $m_{\\mathrm{B}}=\\frac{2}{3}m$이다. 따라서 $F_{\\mathrm{B}}=\\frac{10}{3}m$이고, B만 운동할 때 가속도는 $\\frac{F_{\\mathrm{B}}}{m_{\\mathrm{B}}}=5\\,\\mathrm{m/s^2}$이다.\n\n3초일 때 B는 빗면 아래로 $3\\,\\mathrm{m/s}$로 운동하고 이후 $5\\,\\mathrm{m/s^2}$로 가속하므로 4초일 때 속력은 $8\\,\\mathrm{m/s}$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-sen-education_office-2022-10-g3-physics1-13": {
+  "hints": [
+   "같은 거리를 가는 시간이 $4$초, $2$초이므로 가속도는 B일 때가 A일 때의 4배이다.",
+   "두 경우의 운동 방정식에서 빗면 방향 중력 성분($g\\sin\\theta$)을 구한 뒤, 추에 대한 운동 방정식으로 장력을 구하자."
+  ],
+  "sol": "같은 거리를 이동하는 데 걸린 시간이 $4$초, $2$초이므로 가속도는 $a_{\\mathrm{B}}=4a_{\\mathrm{A}}$이다. 빗면 방향 중력 성분을 질량 $1\\,\\mathrm{kg}$당 $g\\sin\\theta=s$라 하면\n$$a_{\\mathrm{A}}=\\frac{3s-g}{4},\\qquad a_{\\mathrm{B}}=\\frac{9s-g}{10}$$\n이다.\n\n$\\frac{9s-g}{10}=3s-g$에서 $s=\\frac{3}{7}g$이고, $a_{\\mathrm{A}}=\\frac{g}{14}$, $a_{\\mathrm{B}}=\\frac{2g}{7}$이다.\n\n추는 위로 가속되므로 실의 장력은 $T=1\\times(g+a)$이다. $T_{\\mathrm{A}}=\\frac{15}{14}g$, $T_{\\mathrm{B}}=\\frac{9}{7}g=\\frac{18}{14}g$이므로 $T_{\\mathrm{A}}:T_{\\mathrm{B}}=5:6$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-sen-education_office-2022-10-g3-physics1-20": {
+  "hints": [
+   "A에 대해 충돌 전후 에너지 보존과 속력 비(4배)를 쓰면 $\\frac{1}{2}kd^2$을 $mgh$로 나타낼 수 있다.",
+   "마찰 구간을 내려갈 때 등속도이므로 손실 에너지는 $mgh$이다. 충돌 직전 두 물체의 속도를 구해 운동량 보존을 쓰자."
+  ],
+  "sol": "$K=\\frac{1}{2}kd^2$이라 하자. 충돌 직전 A의 운동 에너지는 $K-2mgh$이고, 충돌 직후 A는 되돌아가 P를 $\\frac{d}{2}$만큼 압축하므로 충돌 직후 운동 에너지는 $\\frac{K}{4}-2mgh$이다. 속력이 4배이므로 운동 에너지는 16배이다.\n$$K-2mgh=16\\left(\\frac{K}{4}-2mgh\\right)\\ \\Rightarrow\\ K=10mgh$$\n따라서 충돌 직전 A의 운동 에너지는 $8mgh$, $v_{\\mathrm{A}}^2=8gh$이고, 충돌 직후 속력은 $\\frac{v_{\\mathrm{A}}}{4}$이다.\n\n마찰 구간을 내려갈 때 등속도이므로 손실 에너지는 $mgh$이고, 올라갈 때도 $mgh$이다. B는 Q에서 $\\frac{1}{2}(2k)d^2=20mgh$를 받으므로 충돌 직전 운동 에너지는 $20mgh-mgh-3mgh=16mgh$, 속력은 $\\sqrt{32gh}=2v_{\\mathrm{A}}$이다.\n\n운동량 보존: $2mv_{\\mathrm{A}}-m(2v_{\\mathrm{A}})=0=-2m\\frac{v_{\\mathrm{A}}}{4}+mv_{\\mathrm{B}}'$이므로 $v_{\\mathrm{B}}'=\\frac{v_{\\mathrm{A}}}{2}$이고, 충돌 직후 B의 운동 에너지는 $\\frac{1}{2}m\\frac{8gh}{4}=mgh$이다.\n\nB가 수평면으로 내려오면 $mgh+3mgh-mgh=3mgh=\\frac{1}{2}(2k)x^2$이다. $kd^2=20mgh$이므로 $\\frac{x^2}{d^2}=\\frac{3}{20}$, $\\frac{x}{d}=\\sqrt{\\frac{3}{20}}$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-sen-education_office-2023-03-g3-physics1-20": {
+  "hints": [
+   "마찰 구간을 올라갈 때와 내려갈 때 가속도의 크기를 중력의 빗면 성분과 마찰력으로 나타내 보자.",
+   "두 과정에서 손실된 역학적 에너지의 합이 p와 q의 높이차에 해당하는 퍼텐셜 에너지와 같다."
+  ],
+  "sol": "마찰 구간의 경사각을 $\\theta$, 마찰력의 크기를 $f$라 하자. (가)에서는 올라가며 감속하므로 $3a=g\\sin\\theta+\\frac{f}{m}$, (나)에서는 내려가며 감속하므로 $a=\\frac{f}{m}-g\\sin\\theta$이다. 따라서 $g\\sin\\theta=a$, $\\frac{f}{m}=2a$이고 $f=2mg\\sin\\theta$이다.\n\n마찰 구간의 길이를 $s$라 하면 $s\\sin\\theta=h_2$이므로 한 번 지날 때 손실된 역학적 에너지는 $W=fs=2mgh_2$이다.\n\nA는 p에서 정지 상태로 출발해 q에서 정지하므로, (가)와 (나)에서 손실된 역학적 에너지의 합은 p와 q의 중력 퍼텐셜 에너지 차와 같다.\n$$2W=mgh_1\\ \\Rightarrow\\ 4mgh_2=mgh_1$$\n따라서 $\\frac{h_2}{h_1}=\\frac{1}{4}$이다.\n\n정답은 ④이다."
+ },
+ "kr-sen-education_office-2023-10-g3-physics2-11": {
+  "hints": [
+   "마찰이 없는 p→q 구간에서 가속도는 $g\\sin30^\\circ=\\frac{g}{2}$이다. 속력 변화와 거리로 $v^2$과 $gL$의 관계를 구하자.",
+   "q→r 구간에서 가속도는 $\\frac{g}{2}-\\frac{F}{m}$이다. 같은 방식으로 식을 세우자."
+  ],
+  "sol": "p→q 구간($L$): 가속도 $\\frac{g}{2}$이므로 $(3v)^2-(2v)^2=2\\cdot\\frac{g}{2}\\cdot L$, 곧 $5v^2=gL$이다.\n\nq→r 구간($2L$): 가속도는 $\\frac{g}{2}-\\frac{F}{m}$이므로\n$$(4v)^2-(3v)^2=2\\left(\\frac{g}{2}-\\frac{F}{m}\\right)(2L),\\qquad 7v^2=2gL-\\frac{4FL}{m}$$\n이다.\n\n$v^2=\\frac{gL}{5}$을 넣으면 $\\frac{7}{5}gL=2gL-\\frac{4FL}{m}$이므로 $F=\\frac{3}{20}mg$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2024-03-g3-physics1-09": {
+  "hints": [
+   "등가속도 운동에서 한 구간의 평균 속도는 양 끝 속도의 평균이다. a→b, c→d에 걸린 시간을 같은 $T$로 놓자.",
+   "b, c의 속력을 $v$, $4v$와 가속도·$T$로 나타내 보자."
+  ],
+  "sol": "가속도를 $\\alpha$, a→b와 c→d에 걸린 시간을 $T$라 하자. $v_{\\mathrm{b}}=v+\\alpha T$, $v_{\\mathrm{c}}=4v-\\alpha T$이다.\n\n평균 속도로 거리를 나타내면\n$$L=\\frac{v+v_{\\mathrm{b}}}{2}T=\\frac{2v+\\alpha T}{2}T,\\qquad 3L=\\frac{v_{\\mathrm{c}}+4v}{2}T=\\frac{8v-\\alpha T}{2}T$$\n이므로 $3(2v+\\alpha T)=8v-\\alpha T$, 곧 $\\alpha T=\\frac{v}{2}$이다. 따라서 $v_{\\mathrm{b}}=\\frac{3}{2}v$, $v_{\\mathrm{c}}=\\frac{7}{2}v$, $L=\\frac{5}{4}vT$이다.\n\nb→c 구간에서\n$$x=\\frac{v_{\\mathrm{c}}^2-v_{\\mathrm{b}}^2}{2\\alpha}=\\frac{10v^2}{2\\alpha}=10vT=8L$$\n이다.\n\n정답은 ④이다."
+ },
+ "kr-sen-education_office-2024-03-g3-physics1-14": {
+  "hints": [
+   "정지 상태에서는 A, B의 무게가 C, D의 빗면 방향 중력 성분의 합과 같다.",
+   "p를 끊은 뒤 전체의 가속도와 D에 대한 운동 방정식으로 C, D의 질량과 D의 빗면 방향 중력 성분을 구하자."
+  ],
+  "sol": "C, D의 질량을 $M$, 빗면 방향 중력 성분을 각각 $F_{\\mathrm{C}}$, $F_{\\mathrm{D}}$라 하자. 정지해 있으므로 $F_{\\mathrm{C}}+F_{\\mathrm{D}}=3mg$이다.\n\np를 끊으면 B, C, D가 함께 가속도 $\\frac{2}{9}g$로 운동한다.\n$$F_{\\mathrm{C}}+F_{\\mathrm{D}}-mg=(m+2M)\\cdot\\frac{2}{9}g\\ \\Rightarrow\\ 2mg=(m+2M)\\frac{2}{9}g$$\n이므로 $M=4m$이다.\n\nD에 대해 $F_{\\mathrm{D}}-\\frac{10}{9}mg=4m\\cdot\\frac{2}{9}g$이므로 $F_{\\mathrm{D}}=2mg$이다.\n\nr을 끊으면 D에는 빗면 방향 중력 성분만 작용하므로 가속도는 $\\frac{2mg}{4m}=\\frac{1}{2}g$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2024-10-g3-physics1-20": {
+  "hints": [
+   "정지 상태의 힘의 평형과 장력 비 조건으로 A의 빗면 방향 중력 성분을 구하자.",
+   "p가 끊어진 뒤 A와 B의 가속도 비로 B의 질량을 구하고, B가 O에서 되돌아오는 시간을 O를 지날 때의 속력으로 나타내 보자."
+  ],
+  "sol": "r이 C를 당기는 힘을 $T$라 하면 q의 장력은 $\\frac{3}{2}T$이고, C의 평형에서 $\\frac{3}{2}T=mg+T$이므로 $T=2mg$, q의 장력은 $3mg$이다. B의 평형에서 p의 장력도 $3mg$이므로 A의 빗면 방향 중력 성분은 $3mg$이다(A의 가속도는 단독일 때 $\\frac{g}{2}$).\n\np가 끊어진 뒤 A의 가속도는 $\\frac{g}{2}$이고, B와 C는 $\\frac{mg}{m_{\\mathrm{B}}+m}$의 가속도로 B를 O 쪽으로 되돌린다. A가 B의 2배이므로 $\\frac{mg}{m_{\\mathrm{B}}+m}=\\frac{g}{4}$, $m_{\\mathrm{B}}=3m$이다.\n\nr을 끊은 뒤 p가 끊어질 때까지 가속도는 $\\frac{3mg-mg}{6m+3m+m}=\\frac{g}{5}$이다. p가 끊어질 때 속력을 $V$라 하면 그때까지 걸린 시간은 $\\frac{5V}{g}$이다.\n\n이후 B는 가속도 크기 $\\frac{g}{4}$로 감속했다가 O로 되돌아오므로 걸린 시간은 $\\frac{2V}{g/4}=\\frac{8V}{g}$이다. 따라서 $t_0=\\frac{13V}{g}$이고, C의 속력은 B와 같으므로 $V=\\frac{1}{13}gt_0$이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2024-10-g3-physics2-18": {
+  "hints": [
+   "p에서 q까지 일-에너지 정리로 p, q 사이 거리를 구하면 빗면의 경사와 가속도를 알 수 있다.",
+   "Ⅱ에서 걸린 시간과 길이, r에서의 속력으로 Ⅱ에 들어갈 때의 속력을 구하자(평균 속도 이용)."
+  ],
+  "sol": "p, q 사이 거리를 $s$라 하면 $mgs-mgd=mgd$이므로 $s=2d$이고, 경사각은 $30^\\circ$이다. 물체의 가속도는 $\\frac{mg-\\frac{1}{2}mg}{m}=\\frac{g}{2}$이므로 $2d=\\frac{1}{2}\\cdot\\frac{g}{2}t^2$에서 p→q 시간은 $t=2\\sqrt{\\frac{2d}{g}}$이다.\n\nq와 수평 구간의 높이는 같으므로 Ⅰ에 들어갈 때 속력은 $v_0=\\sqrt{2gd}$이다. Ⅰ, Ⅱ의 길이는 $d$이고, Ⅱ에서 걸린 시간은 $\\frac{t}{2}=\\sqrt{\\frac{2d}{g}}$이다.\n\nr에서 속력은 $v_r=\\sqrt{\\frac{gd}{8}}=\\frac{1}{4}\\sqrt{2gd}$이다. Ⅱ에 들어갈 때 속력을 $v_2$라 하면\n$$\\frac{v_2+v_r}{2}\\sqrt{\\frac{2d}{g}}=d\\ \\Rightarrow\\ v_2+v_r=\\sqrt{2gd},\\quad v_2=\\frac{3}{4}\\sqrt{2gd}$$\n이고, Ⅱ에 들어갈 때 운동 에너지는 $\\frac{9}{16}mgd$이다.\n\n$F_1d=mgd-\\frac{9}{16}mgd=\\frac{7}{16}mgd$, $F_2d=\\frac{9}{16}mgd-\\frac{1}{16}mgd=\\frac{1}{2}mgd$이므로 $\\frac{F_1}{F_2}=\\frac{7}{8}$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2024-10-g3-physics2-20": {
+  "hints": [
+   "$t_0$ 전에는 B가 정지해 있으므로 $V$는 A의 속도이다. 그래프에서 A의 처음 속도 성분과 $gt_0$을 읽자.",
+   "$t_0$ 이후 $V_x=-v_0$이므로 B의 수평 속도는 $4v_0$이다. A, B가 p에 도달하는 시각이 같다는 조건으로 $t_0$과 $g$를 구하자."
+  ],
+  "sol": "$t_0$ 전에는 B가 던져지기 전이므로 $V$는 A의 속도이다. A의 처음 속도 성분은 $(3v_0, 3v_0)$이고, $t_0$일 때 연직 성분이 $2v_0$이므로 $gt_0=v_0$이다.\n\n$t_0$에 B를 던진 뒤 $V_x=-v_0$이므로 B의 수평 속도는 $4v_0$이다. A는 $x=2d$까지 $6d$를 가므로 p에 도달하는 시각은 $T=\\frac{2d}{v_0}$이고, B는 $2d$를 가는 데 $\\frac{d}{2v_0}$가 걸리므로 $t_0=\\frac{2d}{v_0}-\\frac{d}{2v_0}=\\frac{3d}{2v_0}$, $g=\\frac{2v_0^2}{3d}$이다.\n\np의 높이는 $3v_0T-\\frac{1}{2}gT^2=6d-\\frac{4}{3}d=\\frac{14}{3}d$이다.\n\nB의 처음 연직 속도를 $u_y$라 하면, $\\tau=\\frac{d}{2v_0}$ 동안 $\\frac{14}{3}d-d=\\frac{11}{3}d$만큼 올라가야 한다.\n$$u_y\\frac{d}{2v_0}-\\frac{1}{2}g\\tau^2=u_y\\frac{d}{2v_0}-\\frac{d}{12}=\\frac{11}{3}d\\ \\Rightarrow\\ u_y=\\frac{15}{2}v_0$$\n따라서 $\\tan\\theta=\\frac{15v_0/2}{4v_0}=\\frac{15}{8}$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2025-03-g3-physics1-20": {
+  "hints": [
+   "(가)에서 q의 운동 에너지는 최고점까지 올라가는 높이 $5h$로 정해진다. p에서의 운동 에너지는 속력 비로 구하자.",
+   "마찰 구간에서 손실된 역학적 에너지는 (가), (나)에서 같다."
+  ],
+  "sol": "(가)에서 q를 지난 뒤 마찰이 없으므로 q에서 운동 에너지는 $5mgh$이다. p에서 속력이 q에서의 $\\frac{3}{2}$배이므로 p에서 운동 에너지는 $\\frac{9}{4}\\cdot5mgh=\\frac{45}{4}mgh$이다.\n\n마찰 구간에서 손실된 역학적 에너지는\n$$W=\\frac{45}{4}mgh-5mgh-4mgh=\\frac{9}{4}mgh$$\n이다.\n\n(나)에서 최고점에서 q까지 내려오면 운동 에너지는 $5mgh$이고, q에서 p까지 $4h$를 내려오며 $W$를 잃으므로 p에서 운동 에너지는\n$$5mgh+4mgh-\\frac{9}{4}mgh=\\frac{27}{4}mgh$$\n이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2025-10-g3-physics1-16": {
+  "hints": [
+   "p에서 B의 속력이 A의 2배이고 같은 가속도로 출발했으므로, A가 p에 도달한 시각은 B의 절반이다.",
+   "Ⅰ에서 두 물체의 이동 거리 차이가 $2L$임을 이용해 $a$를 $L$로 나타내자."
+  ],
+  "sol": "B는 4초일 때 p를 지나므로 p에서 속력은 $8a$이고, 출발점에서 p까지 거리는 $\\frac{1}{2}(2a)(4)^2=16a$이다.\n\nA는 p에서 속력이 $4a$이므로 2초일 때 p를 지나고, 출발점에서 p까지 거리는 $\\frac{1}{2}(2a)(2)^2=4a$이다. 두 물체 사이 처음 거리가 $2L$이므로 $16a-4a=2L$, $a=\\frac{L}{6}$이다.\n\n6초일 때 p로부터의 거리는 A가 $4a\\cdot4+\\frac{1}{2}a\\cdot4^2=24a$, B가 $8a\\cdot2+\\frac{1}{2}a\\cdot2^2=18a$이다.\n\n따라서 A와 B 사이 거리는 $6a=L$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2025-10-g3-physics1-20": {
+  "hints": [
+   "C의 왼쪽 벽이 A와 충돌한 뒤 가벼운 C는 되튀어 나온다. 그다음 B를 미는 것은 어느 벽일지 생각해 보자.",
+   "$t_3$ 이후 B, $t_1$ 이후 C의 속도가 일정하다. 더 이상 충돌이 없으려면 마지막에 세 물체의 속도는 어떤 관계여야 할까?"
+  ],
+  "sol": "C는 오른쪽으로 운동하므로 먼저 C의 왼쪽 벽이 A와 충돌하고, 질량이 작은 C는 되튀어 왼쪽으로 운동한다. 이후 C의 오른쪽 벽이 $t_1$에 B와 충돌해 B는 왼쪽으로 $5v$로 운동하고, $t_3$에 오른쪽으로 운동하던 A와 B가 충돌한다.\n\n$t_1$ 이후 C는 더 이상 충돌하지 않고, $t_3$ 이후 B의 속력도 $4v$로 일정하다. A와 B가 C의 두 벽 사이에서 C와도, 서로도 다시 충돌하지 않으려면 세 물체의 나중 속도가 모두 같아야 하므로 A, B, C는 모두 오른쪽으로 $4v$로 운동한다.\n\n전체 운동량 보존($1\\times5=5\\,\\mathrm{kg\\cdot m/s}$)에서 $(5+4+1)\\times4v=5$이므로 $v=\\frac{1}{8}\\,\\mathrm{m/s}$이고, C의 나중 속도는 $\\frac{1}{2}\\,\\mathrm{m/s}$이다.\n\n$t_1$의 C와 B 충돌에서 충돌 전 C의 속도를 $u$라 하면 $u=\\frac{1}{2}+4\\times\\left(-\\frac{5}{8}\\right)=-2\\,\\mathrm{m/s}$이다.\n\n처음 C와 A의 충돌에서 $5=1\\times(-2)+5v_{\\mathrm{A}}$이므로 $v_{\\mathrm{A}}=\\frac{7}{5}\\,\\mathrm{m/s}$이다. A는 $t_3$까지 이 속력으로 운동하므로 $t_2$일 때 A의 속력은 $\\frac{7}{5}\\,\\mathrm{m/s}$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2025-10-g3-physics2-17": {
+  "hints": [
+   "A의 수평 속도는 $\\frac{\\sqrt{3}}{2}v_{\\mathrm{A}}$이다. 수평 이동 거리로 비행 시간을, 연직 변위 $-d$로 $v_{\\mathrm{A}}^2$과 $gd$의 관계를 구하자.",
+   "q의 높이는 A의 최고점 높이와 같다. 같은 시간 동안 B가 q에서 수평면까지 내려오는 조건을 쓰자."
+  ],
+  "sol": "A의 속도 성분은 수평 $\\frac{\\sqrt{3}}{2}v_{\\mathrm{A}}$, 연직 $\\frac{1}{2}v_{\\mathrm{A}}$이다. 수평 이동 거리가 $2\\sqrt{3}d$이므로 걸린 시간은 $T=\\frac{4d}{v_{\\mathrm{A}}}$이다.\n\nA의 연직 변위는 $-d=\\frac{1}{2}v_{\\mathrm{A}}T-\\frac{1}{2}gT^2=2d-\\frac{1}{2}gT^2$이므로 $\\frac{1}{2}gT^2=3d$, 곧 $v_{\\mathrm{A}}^2=\\frac{8}{3}gd$이다.\n\nA의 최고점은 p보다 $\\frac{(v_{\\mathrm{A}}/2)^2}{2g}=\\frac{d}{3}$ 높으므로 q의 높이는 $\\frac{4}{3}d$이다.\n\nB는 같은 시간 $T$ 동안 $\\frac{4}{3}d$만큼 내려가므로\n$$-\\frac{4}{3}d=v_{\\mathrm{B}}T-3d\\ \\Rightarrow\\ v_{\\mathrm{B}}T=\\frac{5}{3}d$$\n이다. $T=\\frac{4d}{v_{\\mathrm{A}}}$이므로 $\\frac{v_{\\mathrm{B}}}{v_{\\mathrm{A}}}=\\frac{5}{12}$이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2026-03-g3-physics1-18": {
+  "hints": [
+   "Ⅰ, Ⅱ는 모두 수평 구간이므로 받은 충격량은 운동량 변화량이다. Ⅰ을 지난 직후 속력과 Ⅱ에 들어갈 때 속력의 관계를 높이 $h$로 나타내자.",
+   "충격량이 같다는 조건과 역학적 에너지 보존 식 두 개로 두 미지 속력을 구하자."
+  ],
+  "sol": "$s=\\sqrt{2gh}$라 하자. p에서 속력은 $\\sqrt{2g\\cdot4h}=2s$이고 q에서 속력은 $s$이다.\n\nⅠ을 지난 직후 속력을 $u$, Ⅱ에 들어갈 때 속력을 $w$라 하면, 높이 $h$를 올라가므로 $u^2-w^2=2gh=s^2$이다.\n\nⅠ, Ⅱ에서 받은 충격량(운동량 변화량)의 크기가 같으므로 $m(2s-u)=m(w-s)$, 곧 $u+w=3s$이다. 따라서 $u-w=\\frac{s}{3}$이고, $u=\\frac{5}{3}s$, $w=\\frac{4}{3}s$이다.\n\n$$E_1=\\frac{1}{2}m\\left(4-\\frac{25}{9}\\right)s^2=\\frac{11}{9}\\cdot\\frac{1}{2}ms^2,\\qquad E_2=\\frac{1}{2}m\\left(\\frac{16}{9}-1\\right)s^2=\\frac{7}{9}\\cdot\\frac{1}{2}ms^2$$\n따라서 $\\frac{E_2}{E_1}=\\frac{7}{11}$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-csat-2025-11-g3-physics2-07": {
+  "hints": [
+   "등가속도 운동하는 우주선 안의 저울은 가속도에 비례하는 힘을 측정한다(관성력, 등가 원리).",
+   "각 구간에서 $F$의 크기로 가속도를 판단하고, $F=0$이면 등속도 운동이다."
+  ],
+  "sol": "텅 빈 우주 공간이므로 저울이 사람을 떠받치는 힘은 우주선의 가속도에 의한 것이다. 사람의 질량을 $m$이라 하면 $F=ma$이고, 힘의 방향이 운동 방향($+y$)과 같으므로 우주선은 $+y$방향으로 가속된다.\n\n$0\\sim t_1$: $F$가 일정한 양의 값이므로 속도가 일정하게 증가한다.\n\n$t_1\\sim t_2$: $F$가 더 크므로 속도가 더 가파르게 증가한다.\n\n$t_2\\sim t_3$: $F=0$이므로 가속도가 0이고 속도가 일정하다.\n\n따라서 $v$-$t$ 그래프는 완만히 증가, 더 가파르게 증가, 일정의 순서이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2022-10-g3-physics2-08": {
+  "hints": [
+   "정지 전압이 0이 되는 파장이 문턱 파장이다. 그래프에서 X, Y의 문턱 파장을 읽자.",
+   "$eV_s=\\frac{hc}{\\lambda}-\\frac{hc}{\\lambda_0}$를 파장 $\\lambda_0$인 빛에 적용하자."
+  ],
+  "sol": "그래프에서 X, Y의 문턱 파장은 각각 $2\\lambda_0$, $4\\lambda_0$이므로 일함수는 $W_{\\mathrm{X}}=\\frac{hc}{2\\lambda_0}$, $W_{\\mathrm{Y}}=\\frac{hc}{4\\lambda_0}$이다.\n\n파장이 $\\lambda_0$인 빛을 비출 때\n$$eV_{\\mathrm{X}}=\\frac{hc}{\\lambda_0}-\\frac{hc}{2\\lambda_0}=\\frac{hc}{2\\lambda_0},\\qquad eV_{\\mathrm{Y}}=\\frac{hc}{\\lambda_0}-\\frac{hc}{4\\lambda_0}=\\frac{3hc}{4\\lambda_0}$$\n이다.\n\n따라서 $\\frac{V_{\\mathrm{Y}}}{V_{\\mathrm{X}}}=\\frac{3}{2}$이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2023-03-g3-physics1-06": {
+  "hints": [
+   "핵반응 전후 질량수의 합과 양성자수(전하량)의 합은 보존된다.",
+   "방출 에너지가 클수록 질량 결손이 크다($E=\\Delta mc^2$)."
+  ],
+  "sol": "(가)에서 질량수 보존: $233+1=A_{\\mathrm{X}}+94+3$이므로 $A_{\\mathrm{X}}=137$이고, 양성자수 보존: $92=Z_{\\mathrm{X}}+38$이므로 $Z_{\\mathrm{X}}=54$이다. 따라서 ①은 옳다.\n\n(나)에서 $1+Z_{\\mathrm{Y}}=2$, $2+A_{\\mathrm{Y}}=4+1$이므로 Y는 $^3_1\\mathrm{H}$이고 질량수는 3으로 $^2_1\\mathrm{H}$와 다르다(②). (나)는 가벼운 원자핵이 합쳐지는 핵융합 반응이다(③).\n\n$^{233}_{92}\\mathrm{U}$의 중성자수는 $233-92=141$이다(④). 방출 에너지가 (가)에서 $200\\,\\mathrm{MeV}$로 (나)의 $17.6\\,\\mathrm{MeV}$보다 크므로 질량 결손도 (가)에서가 크다(⑤).\n\n정답은 ①이다."
+ },
+ "kr-kice-mock_evaluation-2023-08-g3-physics2-08": {
+  "hints": [
+   "전기장이 $+x$방향이면 전자(전하 $-e$)가 받는 힘은 $-x$방향이다. 전자는 감속하다가 멈춘다.",
+   "광전자의 최대 운동 에너지는 전기력이 한 일의 크기 $eEL$과 같다."
+  ],
+  "sol": "전기장의 방향이 $+x$방향이므로 전하량이 $-e$인 광전자는 $-x$방향으로 크기 $eE$인 힘을 받아 감속한다.\n\n광전자가 거리 $L$만큼 진행한 뒤 멈추므로 최대 운동 에너지는 전기력이 한 일의 크기와 같다.\n$$E_{k,\\max}=eEL$$\n\n광전 효과 식 $E_{k,\\max}=hf-W$에서 일함수는 $W=hf-eEL$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2020-10-g3-physics2-10": {
+  "hints": [
+   "광전류가 0이 되는 전압의 크기가 정지 전압이다. 그래프에서 진동수 $f$, $2f$일 때 정지 전압을 읽자.",
+   "$eV_s=hf-W$를 두 진동수에 대해 세워 연립하자."
+  ],
+  "sol": "그래프에서 진동수 $f$일 때 정지 전압은 $3V_0$, $2f$일 때 $7V_0$이다.\n\n광전 효과 식 $eV_s=hf-W$에서\n$$3eV_0=hf-W,\\qquad 7eV_0=2hf-W$$\n이다.\n\n두 식을 빼면 $hf=4eV_0$이고, $W=hf-3eV_0=eV_0$이다.\n\n정답은 ①이다."
+ },
+ "kr-kice-mock_evaluation-2026-09-g3-physics2-11": {
+  "hints": [
+   "물질파 파장은 $\\lambda=\\frac{h}{\\sqrt{2mE_k}}$이므로 운동 에너지의 제곱근에 반비례한다.",
+   "A에서 방출된 광전자의 최대 운동 에너지는 $h(3f_{\\mathrm{A}}-f_{\\mathrm{A}})$이다."
+  ],
+  "sol": "물질파 파장은 $\\lambda=\\frac{h}{\\sqrt{2mE_k}}$이므로 $\\frac{\\lambda_{\\mathrm{B}}}{\\lambda_{\\mathrm{A}}}=\\sqrt{\\frac{E_{\\mathrm{A}}}{E_{\\mathrm{B}}}}=\\sqrt{2}$, 곧 $E_{\\mathrm{A}}=2E_{\\mathrm{B}}$이다.\n\n진동수가 $3f_{\\mathrm{A}}$인 빛을 비추면\n$$E_{\\mathrm{A}}=h(3f_{\\mathrm{A}}-f_{\\mathrm{A}})=2hf_{\\mathrm{A}},\\qquad E_{\\mathrm{B}}=h(3f_{\\mathrm{A}}-f_{\\mathrm{B}})$$\n이다.\n\n$E_{\\mathrm{B}}=hf_{\\mathrm{A}}$이므로 $3f_{\\mathrm{A}}-f_{\\mathrm{B}}=f_{\\mathrm{A}}$, $\\frac{f_{\\mathrm{B}}}{f_{\\mathrm{A}}}=2$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2026-03-g3-physics1-08": {
+  "hints": [
+   "B의 관성계에서는 p, 광원, q가 모두 왼쪽으로 운동하고, 운동 방향의 길이는 수축된다.",
+   "광원→p는 빛이 멀어지는 거울을 쫓아가고, p→광원은 다가오는 광원을 만난다. q 쪽 경로는 비스듬해져 길어진다."
+  ],
+  "sol": "A의 관성계에서 광원과 p, 광원과 q 사이 거리는 $L=ct_0$이다. B의 관성계에서 p, 광원, q는 속력 $v$($\\beta=\\frac{v}{c}$)로 왼쪽(p 쪽)으로 운동하고, 광원과 p 사이 거리는 $\\frac{L}{\\gamma}$로 수축된다.\n\n광원→p: p가 빛과 같은 방향으로 멀어지므로 $t_1=\\frac{L/\\gamma}{c-v}$이다. p→광원: 광원이 빛 쪽으로 다가오므로 $t_2=\\frac{L/\\gamma}{c+v}$이다. 따라서 $t_2<t_0<t_1$이다.\n\n광원↔q: 운동 방향에 수직이므로 시간 팽창에 의해 $t_3=t_4=\\gamma t_0>t_0$이다.\n\n$\\frac{t_1}{t_3}=\\frac{\\sqrt{1-\\beta^2}/(1-\\beta)}{1/\\sqrt{1-\\beta^2}}=1+\\beta>1$이므로 $t_3<t_1$이다. ①, ②, ④, ⑤는 위 관계와 맞지 않는다.\n\n정답은 ③이다."
+ },
+ "kr-ice-education_office-2025-07-g3-physics1-17": {
+  "hints": [
+   "가속도-시간 그래프 아래 넓이가 속도 변화량이다. $4t_0$일 때 A, B의 속력을 구하자.",
+   "물질파 파장은 운동량 $p=mv$에 반비례한다."
+  ],
+  "sol": "$4t_0$일 때 속력은 그래프 아래 넓이로 구한다.\n$$v_{\\mathrm{A}}=3a_0(2t_0)+5a_0(2t_0)=16a_0t_0,\\qquad v_{\\mathrm{B}}=3a_0(2t_0)+2a_0(2t_0)=10a_0t_0$$\n\nA의 질량을 $m$이라 하면 B는 $2m$이므로 운동량은 $p_{\\mathrm{A}}=16ma_0t_0$, $p_{\\mathrm{B}}=20ma_0t_0$이다.\n\n$\\lambda=\\frac{h}{p}$이므로 $\\frac{\\lambda_{\\mathrm{A}}}{\\lambda_{\\mathrm{B}}}=\\frac{p_{\\mathrm{B}}}{p_{\\mathrm{A}}}=\\frac{20}{16}=\\frac{5}{4}$이다.\n\n정답은 ③이다."
+ },
+ "kr-kice-mock_evaluation-2025-06-g3-physics1-13": {
+  "hints": [
+   "운동 에너지 $E_k=\\frac{1}{2}pv$이므로 운동량은 $p=\\frac{2E_k}{v}$이다.",
+   "물질파 파장은 운동량에 반비례한다."
+  ],
+  "sol": "운동 에너지와 속력으로 운동량을 구하면 $p=\\frac{2E_k}{v}$이다.\n$$p_{\\mathrm{A}}=\\frac{2(2E_0)}{v_0}=\\frac{4E_0}{v_0},\\quad p_{\\mathrm{B}}=\\frac{2E_0}{v_0},\\quad p_{\\mathrm{C}}=\\frac{2E_0}{2v_0}=\\frac{E_0}{v_0}$$\n\n물질파 파장 $\\lambda=\\frac{h}{p}$는 운동량에 반비례하므로 $\\lambda_{\\mathrm{C}}>\\lambda_{\\mathrm{B}}>\\lambda_{\\mathrm{A}}$이다.\n\n정답은 ⑤이다."
+ },
+ "kr-sen-education_office-2023-03-g3-physics1-13": {
+  "hints": [
+   "A의 관성계에서 r에서 s까지 빛이 가는 동안 s는 빛 쪽으로 다가온다. r와 s 사이 거리는 $ct_0$보다 클까 작을까?",
+   "B의 관성계에서 r와 s 사이 거리는 고유 길이이므로 A의 관성계에서 잰 길이보다 길다."
+  ],
+  "sol": "① 빛의 속력은 관성계와 관계없이 $c$이다. 옳지 않다.\n\n② A의 관성계에서 빛은 우주선 운동 방향과 반대로 진행하고, s는 빛 쪽으로 $0.5c$로 다가온다. $t_0$ 동안 빛이 $ct_0$, s가 $0.5ct_0$ 이동하므로 r와 s 사이 거리는 $1.5ct_0$으로 $ct_0$보다 크다. 옳지 않다.\n\n③ B의 관성계에서 p와 q는 운동하므로 길이가 수축되어 $ct_0$보다 작다. 옳지 않다.\n\n④ B의 관성계에서는 운동하는 A의 시간이 느리게 간다. 옳지 않다.\n\n⑤ B의 관성계에서 r와 s 사이 거리는 고유 길이로 $1.5ct_0$보다 크고, 빛은 속력 $c$로 진행하므로 걸린 시간은 $1.5t_0$보다 커서 $t_0$보다 크다. 옳다.\n\n정답은 ⑤이다."
+ },
+ "kr-sen-education_office-2022-03-g3-physics1-18": {
+  "hints": [
+   "A의 관성계에서 광원과 p, q 사이 거리는 $2ct_1$, $ct_1$이다. 운동 방향($x$)의 길이만 수축된다.",
+   "B의 관성계에서 q로 가는 빛은 비스듬히 진행하므로 시간이 팽창된다."
+  ],
+  "sol": "A의 관성계에서 광원과 p, q 사이 거리는 각각 $2ct_1$, $ct_1$이다.\n\n① 광원→q 경로는 운동 방향에 수직이므로 B의 관성계에서 빛은 비스듬히 진행하고 $t_2=\\gamma t_1>t_1$이다. 옳지 않다.\n\n② A의 관성계에서 광원과 p 사이 거리는 $2ct_1$이다. 옳지 않다.\n\n③ B의 관성계에서 p는 $+x$방향으로 운동해 $-x$방향으로 가는 빛에 다가오므로, 광원과 p 사이 거리를 $L'$이라 하면 $L'=(c+v)t_2>ct_2$이다. 옳지 않다.\n\n④ 광원과 q 사이 거리는 운동 방향에 수직이므로 수축되지 않아 $ct_1$이고, $t_1<t_2$이므로 $ct_2$보다 작다. 옳다.\n\n⑤ B가 측정할 때 느리게 가는 것은 운동하는 A의 시간이다. 옳지 않다.\n\n정답은 ④이다."
+ },
+ "kr-ice-education_office-2023-07-g3-physics2-15": {
+  "hints": [
+   "O에서 $m$번째 밝은 무늬의 위치는 $m\\frac{L\\lambda}{d}$, $m$번째 어두운 무늬의 위치는 $\\left(m-\\frac{1}{2}\\right)\\frac{L\\lambda}{d}$이다.",
+   "두 실험에서 P의 위치(경로차)는 같다."
+  ],
+  "sol": "슬릿 간격을 $d$, 슬릿과 스크린 사이 거리를 $L$이라 하면 O에서 P까지 거리 $x$에 대해 경로차는 $\\frac{dx}{L}$이고, 두 실험에서 P는 같은 지점이므로 경로차도 같다.\n\nⅠ에서 P는 세 번째 어두운 무늬이므로 경로차는 $\\frac{5}{2}\\lambda_{\\mathrm{A}}$이다. Ⅱ에서 P는 두 번째 밝은 무늬이므로 경로차는 $2\\lambda_{\\mathrm{B}}$이다.\n\n$$\\frac{5}{2}\\times440\\,\\mathrm{nm}=2\\lambda_{\\mathrm{B}}\\ \\Rightarrow\\ \\lambda_{\\mathrm{B}}=550\\,\\mathrm{nm}$$\n\n정답은 ③이다."
+ },
+ "kr-kice-csat-2026-11-g3-physics2-05": {
+  "hints": [
+   "P에서 두 슬릿까지의 경로차는 파장과 관계없이 일정하다.",
+   "첫 번째 밝은 무늬는 경로차 $\\lambda$, 두 번째 어두운 무늬는 경로차 $\\frac{3}{2}\\lambda$인 곳이다."
+  ],
+  "sol": "P에서 두 슬릿까지의 경로차를 $\\Delta$라 하면, 이는 슬릿과 스크린의 배치로 정해지므로 (가), (나)에서 같다.\n\n(가)에서 P는 O로부터 첫 번째 밝은 무늬이므로 $\\Delta=\\lambda_1$이다. (나)에서 P는 O로부터 두 번째 어두운 무늬이므로 $\\Delta=\\frac{3}{2}\\lambda_2$이다.\n\n$\\lambda_1=\\frac{3}{2}\\lambda_2$이므로 $\\frac{\\lambda_2}{\\lambda_1}=\\frac{2}{3}$이다.\n\n정답은 ②이다."
+ },
+ "kr-sen-education_office-2024-10-g3-physics2-14": {
+  "hints": [
+   "이웃한 밝은 무늬 간격은 $\\Delta x=\\frac{L\\lambda}{d}$이다.",
+   "그래프에서 $\\lambda_1$ 곡선의 점 $(d_1, a)$와 $\\lambda_2$ 곡선의 점 $\\left(\\frac{16}{9}d_1, \\frac{3}{4}a\\right)$을 이용하자."
+  ],
+  "sol": "이중 슬릿에서 이웃한 밝은 무늬 간격은 $\\Delta x=\\frac{L\\lambda}{d}$이다.\n\n(가)와 그래프에서 $\\lambda_1$, $d_1$일 때 $a=\\frac{L\\lambda_1}{d_1}$이다.\n\n그래프에서 $\\lambda_2$일 때 $d=\\frac{16}{9}d_1$에서 $\\Delta x=\\frac{3}{4}a$이므로\n$$\\frac{3}{4}a=\\frac{L\\lambda_2}{\\frac{16}{9}d_1}\\ \\Rightarrow\\ \\lambda_2=\\frac{3}{4}\\cdot\\frac{16}{9}\\cdot\\frac{ad_1}{L}=\\frac{4}{3}\\lambda_1$$\n이다.\n\n정답은 ③이다."
+ },
+ "kr-sen-education_office-2025-10-g3-physics2-12": {
+  "hints": [
+   "렌즈 방정식 $\\frac{1}{a}+\\frac{1}{b}=\\frac{1}{f}$에 실상까지의 거리 $b=3f$를 넣자.",
+   "배율은 $\\frac{b}{a}$이고, 상의 크기는 물체 크기에 배율을 곱한 것이다."
+  ],
+  "sol": "실상이 렌즈로부터 $3f$ 떨어져 있으므로 렌즈 방정식에서\n$$\\frac{1}{a}+\\frac{1}{3f}=\\frac{1}{f}\\ \\Rightarrow\\ a=\\frac{3}{2}f$$\n이다.\n\n배율은 $\\frac{3f}{\\frac{3}{2}f}=2$이므로 $h=2H$, 곧 $H=\\frac{h}{2}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2022-11-g3-physics2-14": {
+  "hints": [
+   "배율은 (상까지 거리)/(물체까지 거리)이므로 $h_1=\\frac{b}{a}h$, $h_2=\\frac{a}{b}h$이다.",
+   "$\\frac{b}{a}=r$로 놓고 $h_1-h_2$ 조건에서 $r$을 구한 뒤 렌즈 방정식에 넣자."
+  ],
+  "sol": "(가)의 배율은 $\\frac{b}{a}$, (나)의 배율은 $\\frac{a}{b}$이므로 $h_1=\\frac{b}{a}h$, $h_2=\\frac{a}{b}h$이다.\n\n$r=\\frac{b}{a}$라 하면 $r-\\frac{1}{r}=\\frac{5}{6}$이므로 $6r^2-5r-6=0$, $(2r-3)(3r+2)=0$에서 $r=\\frac{3}{2}$이다. 곧 $b=\\frac{3}{2}a$이다.\n\n렌즈 방정식에서\n$$\\frac{1}{f}=\\frac{1}{a}+\\frac{1}{b}=\\frac{1}{a}+\\frac{2}{3a}=\\frac{5}{3a}$$\n이므로 $f=\\frac{3}{5}a$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2023-11-g3-physics2-03": {
+  "hints": [
+   "이웃한 밝은 무늬 간격은 $\\Delta x=\\frac{L\\lambda}{d}$이다. 세 실험에서 $\\frac{L\\lambda}{d}$가 같아야 한다.",
+   "단위는 일관되게 쓰면 되므로 Ⅰ의 값을 기준으로 비교하자."
+  ],
+  "sol": "이웃한 밝은 무늬 간격은 $\\Delta x=\\frac{L\\lambda}{d}$이고, 세 실험에서 같다.\n\nⅠ: $\\frac{1.0\\times600}{0.20}=3000$ (단위: $\\mathrm{m\\cdot nm/mm}$)\n\nⅡ: $\\frac{2.0\\times600}{㉠}=3000$이므로 ㉠$=0.40\\,\\mathrm{mm}$이다.\n\nⅢ: $\\frac{3.0\\times㉡}{0.50}=3000$이므로 ㉡$=500\\,\\mathrm{nm}$이다.\n\n정답은 ④이다."
+ },
+ "kr-kice-csat-2025-11-g3-physics2-04": {
+  "hints": [
+   "O로부터 거리 $x$인 점의 경로차는 $\\frac{dx}{L}$이다. $L$이 바뀌면 같은 점 P의 경로차도 바뀐다.",
+   "세 번째 밝은 무늬는 경로차 $3\\lambda$, 두 번째 어두운 무늬는 경로차 $\\frac{3}{2}\\lambda$인 곳이다."
+  ],
+  "sol": "O로부터 P까지 거리를 $x$, 슬릿 간격을 $d$라 하면 P에서의 경로차는 $\\frac{dx}{L}$이다.\n\n$L=1\\,\\mathrm{m}$일 때 P는 세 번째 밝은 무늬이므로 $\\frac{dx}{1\\,\\mathrm{m}}=3\\lambda$이다.\n\n$L=L_x$일 때 P는 두 번째 어두운 무늬이므로 $\\frac{dx}{L_x}=\\frac{3}{2}\\lambda$이다.\n\n두 식을 나누면 $L_x=2\\,\\mathrm{m}$이다.\n\n정답은 ④이다."
+ },
+ "kr-sen-education_office-2021-10-g3-physics2-04": {
+  "hints": [
+   "$\\overline{\\mathrm{S_1P}}=\\overline{\\mathrm{QP}}$이므로 $\\overline{\\mathrm{S_2Q}}$는 P에서 두 슬릿까지의 경로차이다.",
+   "세 번째 어두운 무늬의 경로차는 $\\frac{5}{2}\\lambda$이고, $\\Delta x=\\frac{L\\lambda}{d}$이다."
+  ],
+  "sol": "$\\overline{\\mathrm{S_1P}}=\\overline{\\mathrm{QP}}$이므로 $\\overline{\\mathrm{S_2Q}}=\\overline{\\mathrm{S_2P}}-\\overline{\\mathrm{S_1P}}$, 곧 P에서 두 빛의 경로차이다.\n\nP는 O로부터 세 번째 어두운 무늬이므로 경로차는 $\\frac{5}{2}\\lambda$이다.\n\n이웃한 밝은 무늬 간격이 $\\Delta x=\\frac{L\\lambda}{d}$이므로 $\\lambda=\\frac{d\\Delta x}{L}$이고,\n$$\\overline{\\mathrm{S_2Q}}=\\frac{5}{2}\\lambda=\\frac{5d}{2L}\\Delta x$$\n이다.\n\n정답은 ②이다."
+ },
+ "kr-kice-csat-2026-11-g3-physics1-06": {
+  "hints": [
+   "두 파원의 위상이 반대이므로 경로차가 반파장의 홀수 배인 곳에서 보강 간섭이 일어난다.",
+   "그림에서 P, Q가 각 파원의 몇 번째 마루·골 위에 있는지 읽어 두 지점의 경로차를 구하자."
+  ],
+  "sol": "두 파원의 위상이 반대이므로 경로차가 $\\left(n+\\frac{1}{2}\\right)\\lambda$인 곳에서 보강 간섭, 경로차가 $n\\lambda$인 곳에서 상쇄 간섭이 일어난다.\n\n그림에서 P는 $\\mathrm{S_1}$으로부터 $\\lambda$, $\\mathrm{S_2}$로부터 $3\\lambda$ 떨어진 곳(골과 마루가 만나는 곳)이므로 경로차 $\\overline{\\mathrm{S_1P}}-\\overline{\\mathrm{S_2P}}=-2\\lambda$이다.\n\nQ는 $\\mathrm{S_1}$으로부터 $\\frac{7}{2}\\lambda$, $\\mathrm{S_2}$로부터 $\\frac{3}{2}\\lambda$ 떨어진 곳이므로 경로차는 $+2\\lambda$이다.\n\nP에서 Q로 가면서 경로차가 $-2\\lambda$에서 $2\\lambda$까지 연속적으로 변하므로, 경로차가 $-\\frac{3}{2}\\lambda$, $-\\frac{1}{2}\\lambda$, $\\frac{1}{2}\\lambda$, $\\frac{3}{2}\\lambda$인 4개의 지점에서 보강 간섭이 일어난다.\n\n정답은 ②이다."
+ },
+ "kr-kice-mock_evaluation-2021-09-g3-physics2-16": {
+  "hints": [
+   "볼록 렌즈의 배율은 실상일 때 $\\frac{f}{x-f}$, 허상일 때 $\\frac{f}{f-x}$이다.",
+   "$x=10\\,\\mathrm{cm}$, $20\\,\\mathrm{cm}$일 때 상의 크기가 같으므로 배율이 같다."
+  ],
+  "sol": "렌즈 방정식에서 배율은 실상일 때 $\\frac{f}{x-f}$, 허상일 때 $\\frac{f}{f-x}$이다.\n\n$x=10\\,\\mathrm{cm}$(허상)와 $x=20\\,\\mathrm{cm}$(실상)에서 상의 크기가 $6\\,\\mathrm{cm}$로 같으므로\n$$\\frac{f}{f-10}=\\frac{f}{20-f}\\ \\Rightarrow\\ f=15\\,\\mathrm{cm}$$\n이다. 이때 배율은 $\\frac{15}{5}=3$이므로 물체의 크기는 $2\\,\\mathrm{cm}$이다.\n\n$x=30\\,\\mathrm{cm}$일 때 배율은 $\\frac{15}{30-15}=1$이므로 상의 크기 ㉠은 $2\\,\\mathrm{cm}$이다.\n\n정답은 ①이다."
+ },
+ "kr-sen-education_office-2023-10-g3-physics2-15": {
+  "hints": [
+   "(가)는 렌즈 반대편에 생긴 도립 실상, (나)는 물체 쪽에 생긴 정립 허상이다.",
+   "배율이 2이므로 상까지 거리는 $2a$이다. 허상이면 렌즈 방정식에서 상 거리를 음수로 쓰자."
+  ],
+  "sol": "두 경우 모두 배율이 2이므로 렌즈에서 상까지 거리는 $2a$이다.\n\n(가)는 도립 실상이므로\n$$\\frac{1}{a}+\\frac{1}{2a}=\\frac{1}{f_{\\mathrm{A}}}\\ \\Rightarrow\\ f_{\\mathrm{A}}=\\frac{2}{3}a$$\n이다.\n\n(나)는 정립 허상이므로\n$$\\frac{1}{a}-\\frac{1}{2a}=\\frac{1}{f_{\\mathrm{B}}}\\ \\Rightarrow\\ f_{\\mathrm{B}}=2a$$\n이다.\n\n따라서 $\\frac{f_{\\mathrm{A}}}{f_{\\mathrm{B}}}=\\frac{1}{3}$이다.\n\n정답은 ①이다."
+ }
+}
