@@ -3,7 +3,10 @@
    tools/exam-sol/results/*.json as {"<item id>": {"hints": ["…"], "sol": "…"}} (Korean, math in $…$).
    node tools/exam-sol/merge.mjs --check   checks the results
    node tools/exam-sol/merge.mjs           checks, then writes hints and sol into practice/data/*.json
-   tools/practice/build-practice.mjs calls apply() too, so a rebuild keeps them. */
+   tools/practice/build-practice.mjs calls apply() too, so a rebuild keeps them.
+   tools/exam-sol/fixes.json corrects items whose text the PDF extraction garbled, checked against the PDF by hand:
+   {"<item id>": {"b": [blocks], "ch": [choices], "note": "what was wrong"}} replaces b and/or ch whole. Figures
+   re-cropped from the PDF live in tools/exam-sol/fig/ and are copied over practice/fig/ under the same name. */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -36,8 +39,32 @@ export function check(item, v) {
   }
   return e;
 }
+export function loadFixes() {
+  const f = path.join(HERE, 'fixes.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+}
+export function checkFix(it, fx) {
+  const e = [];
+  if (fx.b !== undefined && (!Array.isArray(fx.b) || !fx.b.length)) e.push('fix b must be a non-empty array');
+  if (fx.ch !== undefined && (!Array.isArray(fx.ch) || fx.ch.length !== (it.ch || []).length)) e.push('fix ch must keep the number of choices');
+  const figs = [...JSON.stringify([fx.b, fx.ch]).matchAll(/"f":"([^"]+)"/g)].map(m => m[1]);
+  for (const f of figs) if (!fs.existsSync(path.join(HERE, 'fig', f)) && !fs.existsSync(path.join(ROOT, 'practice/fig', f))) e.push(`figure ${f} missing`);
+  if (typeof fx.note !== 'string' || !fx.note.trim()) e.push('fix needs a note');
+  return e;
+}
+export function applyFixes(itemsByArea, fixes = loadFixes(), figDir = path.join(ROOT, 'practice/fig')) {
+  let n = 0;
+  for (const items of Object.values(itemsByArea)) for (const it of items) {
+    const fx = fixes[it.id]; if (!fx || checkFix(it, fx).length) continue;
+    if (fx.b) it.b = fx.b; if (fx.ch) it.ch = fx.ch; n++;
+  }
+  const own = path.join(HERE, 'fig');
+  if (fs.existsSync(own)) for (const f of fs.readdirSync(own).filter(f => f.endsWith('.webp'))) fs.copyFileSync(path.join(own, f), path.join(figDir, f));
+  return n;
+}
 export function apply(itemsByArea, all = load()) {
   let n = 0;
+  applyFixes(itemsByArea);
   for (const items of Object.values(itemsByArea)) for (const it of items) {
     const v = all[it.id]; if (!v || check(it, v).length) continue;
     it.hints = v.hints; it.sol = v.sol; n++;
@@ -53,6 +80,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const it = byId.get(id);
     const e = it ? check(it, v) : ['not an exam item'];
     for (const x of e) console.log(`ERROR ${v.file} ${id}: ${x}`);
+    bad += e.length;
+  }
+  for (const [id, fx] of Object.entries(loadFixes())) {
+    const it = byId.get(id), e = it ? checkFix(it, fx) : ['not an exam item'];
+    for (const x of e) console.log(`ERROR fixes.json ${id}: ${x}`);
     bad += e.length;
   }
   console.log(`${Object.keys(all).length} of ${byId.size} items have a solution, ${bad} errors`);
