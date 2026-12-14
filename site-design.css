@@ -653,12 +653,11 @@ html[data-theme="dark"] body.hl-site .hlx-done{color:#6fcf97}
   #hlxTabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
   #hlxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   #hlxTabs a[aria-current="page"]{color:var(--hlx-acc);font-weight:600}
-  html.hlx-has-tabs #hlxTabs{align-items:end}
-  #hlxTabs .hlx-cam{color:var(--graphite);gap:1px}
-  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:46px;height:46px;margin-top:-24px;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 0 0 4px var(--hlx-card),0 3px 10px rgba(0,0,0,.16)}
+  #hlxTabs .hlx-cam{align-self:center;padding:0}
+  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
   #hlxTabs .hlx-cam svg{width:23px;height:23px;stroke-width:1.9}
   #hlxTabs .hlx-cam:active i{transform:scale(.94)}
-  #hlxTabs .hlx-cam span{font:10.5px var(--sans);line-height:normal}
+  #hlxTabs .hlx-cam span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   html.hlx-has-tabs body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   html.hlx-has-tabs .hlai-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 }
