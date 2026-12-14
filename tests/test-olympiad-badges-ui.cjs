@@ -38,7 +38,7 @@ test('the settings section lists only the competitions the server offers and let
   await B.mountSettings(el,()=>true);
   assert.deepEqual(calls[0],['GET','/badges/mine',undefined]);
   assert.match(el.innerHTML,/올림피아드 배지/);
-  assert.match(el.innerHTML,/<option value="ipho">IPhO · 국제물리올림피아드<\/option>/);
+  assert.match(el.innerHTML,/<option value="ipho">IPhO<\/option>/); // initials only, except OPhO, WoPhO and Physics Cup
   assert.match(el.innerHTML,/<option value="ieso">/);
   assert.doesNotMatch(el.innerHTML,/usapho|kpho|tst/i,'no national or selection contest');
   assert.match(el.innerHTML,/name="hlOlyWear" value="7" checked/);

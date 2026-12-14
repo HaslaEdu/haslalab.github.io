@@ -12,6 +12,37 @@
   if (!C || typeof C.isNativePlatform !== "function" || !C.isNativePlatform()) return;
   var P = C.Plugins || {}, App = P.App, Browser = P.Browser, LN = P.LocalNotifications;
   document.documentElement.classList.add("in-app");
+
+  /* ── the loading screen: it takes over from the native splash (same purple, same mark) with a light circling the mark,
+     as HaslaEdu's 하슬라논술 shows a light running along its loading line, and fades once the first screen is drawn
+     (at least 1.2 s, so it reads as a moment and not a flicker). Once per app launch. ── */
+  var boot = null, bootAt = Date.now(), bootSeen = false;
+  try { bootSeen = sessionStorage.getItem("hlAppBooted") === "1"; sessionStorage.setItem("hlAppBooted", "1"); } catch (e) {}
+  if (!bootSeen && document.body) {
+    var bs = document.createElement("style"); bs.id = "appBootCss";
+    bs.textContent = ".app-boot{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);transition:opacity .35s ease}"
+      + ".app-boot.out{opacity:0;pointer-events:none}"
+      + ".ab-mark{position:relative;width:150px;height:150px;display:grid;place-items:center}"
+      + ".ab-mark img{width:112px;height:112px;position:relative;z-index:2;animation:abBreath 2.4s ease-in-out infinite}"
+      + ".ab-halo{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(157,132,224,.38) 0%,rgba(157,132,224,0) 68%);animation:abBreath 2.4s ease-in-out infinite}"
+      + ".ab-orbit{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(157,132,224,.55) 80%,#cfe6ff 94%,#fff 97%,rgba(255,255,255,0) 100%);"
+      + "-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));"
+      + "filter:drop-shadow(0 0 6px rgba(207,230,255,.9)) drop-shadow(0 0 14px rgba(157,132,224,.7));animation:abSpin 1.25s linear infinite}"
+      + ".ab-name{margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;letter-spacing:.01em;color:transparent;background:linear-gradient(90deg,#b9addf 0%,#b9addf 40%,#fff 50%,#b9addf 60%,#b9addf 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:abShine 1.8s ease-in-out infinite}"
+      + "@keyframes abSpin{to{transform:rotate(360deg)}}@keyframes abBreath{50%{transform:scale(1.04)}}@keyframes abShine{from{background-position:100% 0}to{background-position:0 0}}"
+      + "@media (prefers-reduced-motion:reduce){.app-boot *{animation:none!important}}";
+    document.head.append(bs);
+    boot = document.createElement("div"); boot.className = "app-boot"; boot.setAttribute("role", "status"); boot.setAttribute("aria-label", "HaslaLab");
+    boot.innerHTML = '<div class="ab-mark"><span class="ab-halo"></span><span class="ab-orbit"></span><img src="logo/brand/haslalab-mark.png" alt=""></div><p class="ab-name">HaslaLab</p>';
+    document.body.append(boot);
+    /* the native splash can go as soon as this, its continuation, is on screen */
+    setTimeout(function () { var S = (C.Plugins || {}).SplashScreen; if (S) S.hide({ fadeOutDuration: 0 }).catch(function () {}); }, 60);
+    setTimeout(bootDone, 6000);   /* never longer than this */
+  }
+  function bootDone() {
+    if (!boot) return; var b = boot; boot = null;
+    setTimeout(function () { b.classList.add("out"); setTimeout(function () { b.remove(); var c = document.getElementById("appBootCss"); if (c) c.remove(); }, 400); }, Math.max(0, 1200 - (Date.now() - bootAt)));
+  }
   var ko = function () { var l = (document.documentElement.lang || navigator.language || "").toLowerCase(); return l.indexOf("ko") === 0; };
   var b64u = function (bytes) { var s = ""; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
   var rand = function (n) { return b64u(crypto.getRandomValues(new Uint8Array(n))); };
@@ -187,6 +218,6 @@
   function startBack() { return false; }
   /* the native splash stays until the first screen is drawn (capacitor.config.json shows it at most 3 s) */
   var splashDone = false;
-  function hideSplash() { if (splashDone || !P.SplashScreen) return; splashDone = true; setTimeout(function () { P.SplashScreen.hide({ fadeOutDuration: 250 }).catch(function () {}); }, 150); }
+  function hideSplash() { bootDone(); if (splashDone || !P.SplashScreen) return; splashDone = true; setTimeout(function () { P.SplashScreen.hide({ fadeOutDuration: 250 }).catch(function () {}); }, 150); }
   window.HL_APP.showStart = showStart; window.HL_APP.hideStart = hideStart; window.HL_APP.authChrome = authChrome; window.HL_APP.ready = hideSplash; window.HL_APP.startBack = startBack;
 })();

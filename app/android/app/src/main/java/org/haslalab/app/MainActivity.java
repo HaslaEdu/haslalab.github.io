@@ -35,7 +35,13 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         final Bridge b = getBridge();
-        if (b != null) b.setWebViewClient(new Client(b));
+        if (b != null) {
+            b.setWebViewClient(new Client(b));
+            /* a large system font size still enlarges the text, but at most by 15 %: beyond that the screens were laid
+               out for a phone and their rows ran past its edge */
+            android.webkit.WebSettings ws = b.getWebView().getSettings();
+            ws.setTextZoom(Math.min(ws.getTextZoom(), 115));
+        }
     }
 
     private boolean inApp(String path) {

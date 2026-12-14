@@ -56,13 +56,16 @@ for d, k in DENS.items():
 import numpy as np
 px = np.asarray(logo.crop((36, 36, 476, 476))).astype(np.float64) / 255.0
 rgb, a0 = px[..., :3], px[..., 3]
-alpha = np.clip((1.0 - rgb).max(axis=2) / 0.92, 0, 1) * a0
-safe = np.where(alpha > 1e-3, alpha, 1)
-col = 1.0 - (1.0 - rgb) / safe[..., None]
+# a pixel is the mark's once it differs from white at all (its pastel colours stay as they are, fully opaque); only the
+# few edge pixels in between fade
+alpha = np.clip(((1.0 - rgb).max(axis=2) - 0.025) / 0.09, 0, 1) * a0
+col = rgb
 # the tile's faint shading (nearly white) is dropped, the ring, the dot and the H kept
-alpha = np.where(alpha < 0.10, 0.0, alpha)
 bare = Image.fromarray((np.dstack([np.clip(col, 0, 1), alpha]) * 255).round().astype(np.uint8), 'RGBA')
-SPLASH_BG = (250, 250, 253, 255)   # #FAFAFD, values/splash_colors.xml
+SPLASH_BG = (31, 24, 53, 255)   # #1F1835, values/splash_colors.xml; the app's loading screen (app-bridge.js) goes on from it
+ICON_BG = (250, 250, 253, 255)   # #FAFAFD, the launcher icon's background
+# the bare mark for the web loading screen
+bare.resize((256, 256), Image.LANCZOS).save(os.path.join(ROOT, '../logo/brand/haslalab-mark.png'))
 for folder in os.listdir(RES):
     p = os.path.join(RES, folder, 'splash.png')
     if os.path.exists(p):
@@ -88,7 +91,7 @@ for d, k in DENS.items():
         f = ImageFont.truetype(font_serif, int(26 * k))
         dr = ImageDraw.Draw(br)
         tw = dr.textlength('HaslaLab', font=f)
-        dr.text(((bw - tw) / 2, bh * 0.28), 'HaslaLab', font=f, fill=(74, 56, 128, 255))
+        dr.text(((bw - tw) / 2, bh * 0.28), 'HaslaLab', font=f, fill=(230, 224, 250, 255))
     br.save(os.path.join(dd, 'splash_brand.png'))
 # the launcher icon: the same bare mark inside the adaptive icon's safe zone on the light background
 for d, k in DENS.items():
@@ -100,7 +103,7 @@ for d, k in DENS.items():
     fg.save(os.path.join(out, 'ic_launcher_foreground.png'))
     # phones older than Android 8 take the square and the round icon as they are
     s_ = int(48 * k)
-    sq = Image.new('RGBA', (s_, s_), SPLASH_BG)
+    sq = Image.new('RGBA', (s_, s_), ICON_BG)
     m = bare.resize((int(s_ * 0.8),) * 2, Image.LANCZOS)
     sq.alpha_composite(m, ((s_ - m.size[0]) // 2,) * 2)
     sq.convert('RGB').save(os.path.join(out, 'ic_launcher.png'))
