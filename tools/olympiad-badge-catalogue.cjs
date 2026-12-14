@@ -5,8 +5,8 @@
    (site-catalogue.js), and a curated key the catalogue no longer has stops the build. */
 'use strict';
 /* archive competitions, physics first, then the other subjects */
-/* open-entry contests anyone can enter (OPhO, WoPhO, Physics Cup) are not badges */
-const INTERNATIONAL=['ipho','apho','eupho','nbpho','ispho','rmph','gpho','fipho','bpo','oibf','izho','plancks','ortvay','iypt',
+/* open-entry contests anyone can enter (OPhO, WoPhO, Physics Cup, Ortvay) are not badges */
+const INTERNATIONAL=['ipho','apho','eupho','nbpho','ispho','rmph','gpho','fipho','bpo','oibf','izho','plancks','iypt',
   'ijso','icho','imcho','ibo','ieso','ioaa','ioaajr','iao','apao','owao','imo','ioi'];
 /* international olympiads the site names (achievements.js) without an archive card */
 const EXTRA=[
