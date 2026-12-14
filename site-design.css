@@ -2150,3 +2150,12 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 /* a notice's text takes the room left by its close button, never the other way round */
 .ds-banner>p{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .ds-banner>.ds-icon-btn{flex:none}
+/* community on a phone: the board's name and blurb take the full width, its buttons go on the line below */
+@media (max-width:560px){
+  body.hl-site .cmbh{flex-wrap:wrap}
+  body.hl-site .cmbh>div:first-child{flex:1 1 100%;min-width:0}
+  body.hl-site .cmbh .sp{display:none}
+  body.hl-site .cmbar2 .sp{display:none}
+  body.hl-site .cmbar2 .cm-rl{flex:1 1 40%;min-width:0}
+  body.hl-site .cmbar2 .cm-rl .cmsel{max-width:none;width:100%;min-width:0}
+}

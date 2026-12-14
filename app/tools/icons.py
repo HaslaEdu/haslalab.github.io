@@ -63,7 +63,7 @@ col = rgb
 # the tile's faint shading (nearly white) is dropped, the ring, the dot and the H kept
 bare = Image.fromarray((np.dstack([np.clip(col, 0, 1), alpha]) * 255).round().astype(np.uint8), 'RGBA')
 SPLASH_BG = (31, 24, 53, 255)   # #1F1835, values/splash_colors.xml; the app's loading screen (app-bridge.js) goes on from it
-ICON_BG = (250, 250, 253, 255)   # #FAFAFD, the launcher icon's background
+ICON_BG = SPLASH_BG   # the launcher icon sits on the loading screen's purple, so whatever launch screen the phone draws from it matches
 # the bare mark for the web loading screen
 bare.resize((256, 256), Image.LANCZOS).save(os.path.join(ROOT, '../logo/brand/haslalab-mark.png'))
 for folder in os.listdir(RES):
@@ -93,7 +93,7 @@ for d, k in DENS.items():
         tw = dr.textlength('HaslaLab', font=f)
         dr.text(((bw - tw) / 2, bh * 0.28), 'HaslaLab', font=f, fill=(230, 224, 250, 255))
     br.save(os.path.join(dd, 'splash_brand.png'))
-# the launcher icon: the same bare mark inside the adaptive icon's safe zone on the light background
+# the launcher icon: the same bare mark inside the adaptive icon's safe zone on the purple background
 for d, k in DENS.items():
     out = os.path.join(RES, 'mipmap-' + d)
     f = int(108 * k)
