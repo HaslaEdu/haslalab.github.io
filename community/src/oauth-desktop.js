@@ -27,7 +27,10 @@ export function createDesktopOAuth({HttpError,now,limit,sha256,b64u,providers,ne
     if(!providers(env).includes(provider))fail('oauth_off');
     const trustedWeb=webFlow&&redirect.protocol==='https:'&&(env.ALLOWED_ORIGINS||'').split(',').map(value=>value.trim()).includes(redirect.origin)&&redirect.pathname==='/'&&!redirect.port;
     const trustedDesktop=!webFlow&&redirect.protocol==='http:'&&redirect.hostname==='127.0.0.1'&&redirect.port&&+redirect.port>=1024&&redirect.pathname==='/oauth/callback';
-    if(!/^[A-Za-z0-9_-]{43}$/.test(challenge)||!/^[A-Za-z0-9_-]{43,128}$/.test(state)||!(trustedWeb||trustedDesktop)||redirect.search||redirect.hash||redirect.username||redirect.password)fail('bad_desktop_request');
+    /* the HaslaLab phone and tablet app (app/): the provider's page opens in the system browser and comes back on the
+       app's own scheme, as the desktop app's loopback does */
+    const trustedApp=!webFlow&&redirect.href==='org.haslalab.app://oauth/callback';
+    if(!/^[A-Za-z0-9_-]{43}$/.test(challenge)||!/^[A-Za-z0-9_-]{43,128}$/.test(state)||!(trustedWeb||trustedDesktop||trustedApp)||redirect.search||redirect.hash||redirect.username||redirect.password)fail('bad_desktop_request');
     let linkUser=null;
     if(body.ticket){const hash=await sha256('t:'+String(body.ticket)),ticket=await env.DB.prepare('DELETE FROM oauth_codes WHERE code_hash=? AND fresh=-1 RETURNING user_id,created_at').bind(hash).first();if(!ticket||ticket.created_at<now()-120)fail('bad_code');linkUser=ticket.user_id}
     const intent=b64u(crypto.getRandomValues(new Uint8Array(32)));

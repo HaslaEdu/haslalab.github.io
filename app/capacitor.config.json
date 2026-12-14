@@ -1,0 +1,21 @@
+{
+  "appId": "org.haslalab.app",
+  "appName": "HaslaLab",
+  "webDir": "www",
+  "server": {
+    "url": "https://haslalab.org/?app=android",
+    "errorPath": "offline.html",
+    "allowNavigation": ["haslalab.org", "*.haslalab.org", "haslalab-pdf.haslalab.workers.dev"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "appendUserAgent": "HaslaLabApp/1"
+  },
+  "ios": {
+    "appendUserAgent": "HaslaLabApp/1"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#ffffff", "showSpinner": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_haslalab", "iconColor": "#5c438f" }
+  }
+}

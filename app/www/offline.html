@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HaslaLab</title>
+<style>
+:root{--bg:#f7f5fb;--ink:#1d1830;--sub:#5d5670;--accent:#5c438f;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16121d;--ink:#efeaf8;--sub:#b3abc4;--accent:#bca0ed;--on:#16121d}}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+main{max-width:360px}
+h1{font-size:22px;margin:0 0 8px}
+p{color:var(--sub);margin:0 0 24px}
+button{min-height:52px;padding:0 28px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font:600 17px inherit;font-family:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">인터넷에 연결되어 있지 않아요</h1>
+  <p id="s">연결되면 오늘의 연습을 이어서 풀 수 있어요.</p>
+  <button type="button" id="r">다시 시도</button>
+</main>
+<script>
+(function(){
+  var en=!/^ko\b/i.test(navigator.language||'');
+  if(en){document.documentElement.lang='en';document.getElementById('t').textContent='You are offline';
+    document.getElementById('s').textContent='Connect to the internet to carry on with today’s practice.';document.getElementById('r').textContent='Try again';}
+  var go=function(){location.href='https://haslalab.org/?app=android';};
+  document.getElementById('r').onclick=go;
+  window.addEventListener('online',go);
+})();
+</script>
+</body>
+</html>

@@ -116,6 +116,10 @@ test('desktop handoff accepts only fixed loopback callbacks and proof-bound, one
   const start=await s.api('POST','/oauth/desktop/start',body);assert.equal(start.status,200);assert.equal(start.data.expires_in,300);const authorize=new URL(start.data.authorize_url);assert.equal(authorize.origin,gateway);assert.equal(authorize.pathname,'/api/oauth/google/start');assert.deepEqual([...authorize.searchParams.keys()],['desktop']);
   const finish=await s.oauth(authorize.href,'desktop-new');assert.equal(finish.origin,'http://127.0.0.1:43210');assert.equal(finish.pathname,'/oauth/callback');assert.equal(finish.hash,'');assert.equal(finish.searchParams.get('state'),state);assert.deepEqual([...finish.searchParams.keys()],['state','code']);
   assert.equal((await s.get(authorize.href)).status,400);
+  /* the phone app's own scheme: exactly org.haslalab.app://oauth/callback, the code in the query */
+  for(const redirect_uri of ['org.haslalab.app://oauth/other','org.haslalab.app://evil/callback','org.haslalab.app://oauth/callback?x=1','com.evil.app://oauth/callback'])assert.equal((await s.api('POST','/oauth/desktop/start',{...body,redirect_uri})).data.error,'bad_desktop_request');
+  const appStart=await s.api('POST','/oauth/desktop/start',{...body,redirect_uri:'org.haslalab.app://oauth/callback'});assert.equal(appStart.status,200);
+  const appFinish=await s.oauth(appStart.data.authorize_url,'desktop-app');assert.equal(appFinish.protocol,'org.haslalab.app:');assert.equal(appFinish.searchParams.get('state'),state);assert.ok(appFinish.searchParams.get('code'));
   const code=finish.searchParams.get('code');assert.equal((await s.api('POST','/oauth/redeem',{code})).data.error,'bad_code');
   assert.equal((await s.api('POST','/oauth/desktop/exchange',{code,code_verifier:'w'.repeat(64),state})).data.error,'bad_code');
   assert.equal((await s.api('POST','/oauth/desktop/exchange',{code,code_verifier:verifier,state:'q'.repeat(43)})).data.error,'bad_code');

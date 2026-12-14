@@ -317,6 +317,9 @@ function arOauthNonce() {
   return n;
 }
 function arOauthStart(p, ticket) {
+  /* inside the phone app (app-bridge.js) the provider's page opens in the system browser instead */
+  const app = typeof window !== "undefined" ? window.HL_APP : null;
+  if (app && app.oauth) { app.oauth(p, ticket).catch((e) => cmToast(cmErr(e))); return; }
   try { if (!sessionStorage.getItem("hlCmBack")) sessionStorage.setItem("hlCmBack", "#/"); } catch (e) {}
   const n = arOauthNonce();
   location.href = cmBase() + "/api/oauth/" + p + "/start?return=" + encodeURIComponent(location.origin + location.pathname) + (ticket ? "&ticket=" + encodeURIComponent(ticket) : "") + (n ? "&nonce=" + encodeURIComponent(n) : "");
