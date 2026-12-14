@@ -80,9 +80,7 @@ html[data-theme="dark"] .hl-oly-set .hl-oly-st[data-s="approved"]{color:#7fd39b}
     try{d=await cmApi('GET','/badges/mine');}catch(e){if(alive())el.innerHTML=`<h3>${tx('올림피아드 배지','Olympiad badge')}</h3><p class="set-help">${H(err(e))}</p>`;return;}
     if(!alive())return;
     const comps=d.competitions||[],approved=d.badges.filter(b=>b.status==='approved'),thisYear=new Date().getFullYear();
-    /* the initials alone; the full name only where the initials say little (OPhO, WoPhO) or are the name (Physics Cup) */
-    const FULL=new Set(['OPhO','WoPhO']);
-    const name=c=>/physics\s*cup/i.test(c.abbr||'')?(c.abbr):FULL.has(c.abbr)?`${c.abbr} · ${ko()?c.ko:c.en}`:c.abbr;
+    const name=c=>c.abbr;
     const options=comps.map(c=>`<option value="${H(c.key)}">${H(name(c))}</option>`).join('');
     const row=b=>`<li data-id="${b.id}">${chip({...b,result:b.result||undefined})}<span>${H(label(b))}</span>
       <span class="hl-oly-st" data-s="${H(b.status)}">${H(pick(STATUS[b.status]))}</span>${b.worn?`<small>${tx('달고 있음','Wearing')}</small>`:''}
