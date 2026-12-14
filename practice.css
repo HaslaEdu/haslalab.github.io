@@ -587,3 +587,4 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 /* a solution HaslaLab wrote where the official one has none (practice.js solByUs) */
 .q .byus{margin:12px 0 6px;padding:4px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:4px}
 .diagres .drd,.dsteps small{color:var(--muted,#667);font-size:.85em;font-weight:400}
+.imeta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:-6px 0 12px;font-size:12px;color:var(--muted)}.imeta .it{color:var(--ink);font-weight:600}.imeta small{opacity:.8}

@@ -3,7 +3,7 @@
    practice page keeps (levels per unit, XP, study days, solved and missed problems) so it follows the member
    across devices. Guests keep the same data in their browser only; nothing here is required to practise. */
 import { leagueFromAttempts } from './league.js';
-import { listRating, outcomeOf, selfMarked, shrunk, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
+import { listRating, timeCredit, paceByRating, outcomeOf, selfMarked, shrunk, levelMove, unitMove, itemMove, effRating, expected, anomalous, replayLevel, SOURCES, ITEM_K, ITEM_SPAN, ITEM_SHRINK, ITEM_MIN_USER_N, ITEM_USER_DAY_CAP } from './practice-rating.js';
 import { serverPrior } from './item-priors.js';
 import { OBS_SCHEMA, obsStatements, obsItems } from './practice-obs.js';
 export const PRACTICE_SCHEMA = [
@@ -261,9 +261,9 @@ function rateOne(DB, cx, userId, ev, daily, skills, t) {
   let counted = 0, w = 0;
   if (d && st && !cx.answered.has(ev.item_id) && d.n >= ITEM_MIN_USER_N && cx.counted < ITEM_USER_DAY_CAP && !anomalous(cx.recent)) {
     counted = 1; w = src.w; cx.counted++;
-    const next = itemMove(st, { p, s: ev.s, w, hints: ev.hints });
+    const sItem = timeCredit(ev.s, ev.sec, paceByRating(rItem)), next = itemMove(st, { p, s: sItem, w, hints: ev.hints });
     statements.push(DB.prepare('UPDATE practice_item_stats SET raw=MAX(prior-?,MIN(prior+?,raw+?)),n=n+?,users=users+1,sum_s=sum_s+?,sum_p=sum_p+?,last_at=? WHERE item_id=?')
-      .bind(ITEM_SPAN, ITEM_SPAN, next.raw - st.raw, w, ev.s, p, t, ev.item_id),
+      .bind(ITEM_SPAN, ITEM_SPAN, next.raw - st.raw, w, sItem, p, t, ev.item_id),
       DB.prepare('UPDATE practice_item_stats SET rating=ROUND((prior+n/(n+COALESCE(shrink,?))*(raw-prior))*10)/10 WHERE item_id=?').bind(ITEM_SHRINK, ev.item_id));
     cx.stats.set(ev.item_id, next);
   }
@@ -564,7 +564,7 @@ export function createPracticeRouter({ HttpError, needUser, limit, now, bad }) {
         if (rateable(a) && !rated.has(a.item_id) && ratedN < DAILY_RATED_PER_DAY) {
           rated.add(a.item_id); ratedN++;
           const o = outcomeOf(a.result);
-          const r = rateOne(DB, cx, me.id, { item_id: a.item_id, unit: a.unit, step: a.step, level: a.level, source: o.source, s: o.s, hints: a.hints, at: a.at }, daily, current, t);
+          const r = rateOne(DB, cx, me.id, { item_id: a.item_id, unit: a.unit, step: a.step, level: a.level, source: o.source, s: o.s, hints: a.hints, at: a.at, sec: a.sec }, daily, current, t);
           statements.push(...r.statements); events.push(r.event); dailyMoved.add(a.level);
           continue;
         }

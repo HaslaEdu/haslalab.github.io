@@ -149,3 +149,13 @@ test('shown ratings: the daily Elo (1000 + 100 step) is shown on the problem-lis
   assert.ok(S.listRating(5000)<=3500);assert.equal(S.listRating(500),800);
   assert.equal(T.shownRating(1550),1500);assert.equal(S.listDelta(1500,1600),300);assert.equal(T.listDelta(1600,1500),-300);
 });
+
+test('time: a slow right answer counts a little less for the problem only', async () => {
+  const S = await import('../community/src/practice-rating.js');
+  assert.equal(S.paceByRating(1600), 480);
+  assert.equal(S.timeCredit(1, 900, 480), 1, 'under twice the time: full');
+  assert.equal(S.timeCredit(1, 480 * 3, 480), 0.9);
+  assert.equal(S.timeCredit(1, 480 * 10, 480), 0.8, 'never under 0.8');
+  assert.equal(S.timeCredit(0, 4800, 480), 0, 'a wrong answer stays 0');
+  assert.equal(S.timeCredit(1, null, 480), 1, 'no time recorded: full');
+});

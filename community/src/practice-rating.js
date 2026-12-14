@@ -86,6 +86,22 @@ export const shrinkOf = spread => {
 };
 const shrinkK = k => (Number.isFinite(Number(k)) && Number(k) > 0 && k !== null ? Number(k) : ITEM_SHRINK);
 export const shrunk = (prior, raw, n, k) => round1(prior + (n / (n + shrinkK(k))) * (raw - prior));
+/* time: a right answer that took much longer than the problem's suggested time (the same minutes-by-rating table as the
+   page, practice-tools.js paceByRating) counts a little less for the problem: up to twice the time, full; then 0.1 less
+   for each further multiple, never under 0.8. Only the problem's difficulty uses this, not the learner's rating */
+export const PACE_R = Object.freeze([[0, 1.5], [800, 2], [1200, 4], [1600, 8], [2000, 15], [2400, 30], [2800, 45], [3200, 60]]);
+export const paceByRating = r => {
+  r = Math.max(0, Number(r) || 0); let k = 1; while (k < PACE_R.length - 1 && r > PACE_R[k][0]) k++;
+  const [r0, m0] = PACE_R[k - 1], [r1, m1] = PACE_R[k], m = r >= r1 ? m1 : m0 + (m1 - m0) * (r - r0) / (r1 - r0);
+  return Math.round(m * 60 / 30) * 30;
+};
+export const TIME_FULL = 2, TIME_STEP = 0.1, TIME_FLOOR = 0.8;
+export function timeCredit(s, sec, pace) {
+  const S = clamp(Number(s) || 0, 0, 1), t = Number(sec), q = Number(pace);
+  if (S < 1 || !(t > 0) || !(q > 0)) return S;
+  const x = t / q;
+  return x <= TIME_FULL ? S : Math.round(Math.max(TIME_FLOOR, 1 - TIME_STEP * (x - TIME_FULL)) * 1e4) / 1e4;
+}
 export function itemMove(stats, { p, s, w, hints = 0 }) {
   const st = stats && Number.isFinite(stats.prior) ? stats : { prior: PRIOR_MIN, raw: PRIOR_MIN, n: 0, users: 0, sum_s: 0, sum_p: 0 };
   const S = clamp(Number(s) || 0, 0, 1);
