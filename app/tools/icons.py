@@ -62,6 +62,12 @@ alpha = np.clip(((1.0 - rgb).max(axis=2) - 0.025) / 0.09, 0, 1) * a0
 col = rgb
 # the tile's faint shading (nearly white) is dropped, the ring, the dot and the H kept
 bare = Image.fromarray((np.dstack([np.clip(col, 0, 1), alpha]) * 255).round().astype(np.uint8), 'RGBA')
+# the tile's corners leave a few faint specks: everything beyond the ring and its dot is cleared
+_bw, _bh = bare.size
+_yy, _xx = np.mgrid[0:_bh, 0:_bw]
+_far = np.hypot(_xx - (_bw - 1) / 2, _yy - (_bh - 1) / 2) > 0.56 * min(_bw, _bh)
+_ba = np.array(bare); _ba[..., 3][_far] = 0
+bare = Image.fromarray(_ba, 'RGBA')
 SPLASH_BG = (31, 24, 53, 255)   # #1F1835, values/splash_colors.xml; the app's loading screen (app-bridge.js) goes on from it
 ICON_BG = SPLASH_BG   # the launcher icon sits on the loading screen's purple, so whatever launch screen the phone draws from it matches
 # the bare mark for the web loading screen

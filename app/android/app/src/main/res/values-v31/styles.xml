@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12+ draws the launch screen itself from these platform attributes: the bare mark on the purple screen
-         and the name at the bottom (app/tools/icons.py), as HaslaEdu's 하슬라논술 app does -->
+    <!-- Android 12+ draws the launch screen itself from these platform attributes: the bare mark (150 dp) alone in the
+         middle of the purple screen (app/tools/icons.py): the app's loading screen (app-bridge.js) starts from this very frame -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
         <item name="windowSplashScreenBackground">@color/splash_background</item>
@@ -9,7 +9,6 @@
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
         <item name="android:windowSplashScreenBackground">@color/splash_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_brand</item>
         <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background</item>
         <item name="android:windowBackground">@color/splash_background</item>
     </style>

@@ -22,17 +22,21 @@
   try { bootSeen = sessionStorage.getItem("hlAppBooted") === "1"; sessionStorage.setItem("hlAppBooted", "1"); } catch (e) {}
   if (!bootSeen && document.body) {
     var bs = document.createElement("style"); bs.id = "appBootCss";
-    bs.textContent = ".app-boot{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);transition:opacity .35s ease}"
+    /* its first frame is the system's launch screen exactly (values-v31/styles.xml): the plain #1F1835 and the 150 dp
+       mark in the middle; the light, the glow, the name and the gradient then come in around the mark, which stays put */
+    bs.textContent = ".app-boot{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#1f1835;transition:opacity .35s ease}"
+      + ".app-boot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);opacity:0;animation:abIn .8s .1s ease forwards}"
       + ".app-boot.out{opacity:0;pointer-events:none}"
       + ".ab-mark{position:relative;width:150px;height:150px;display:grid;place-items:center}"
-      + ".ab-mark img{width:112px;height:112px;position:relative;z-index:2;animation:abBreath 2.4s ease-in-out infinite}"
-      + ".ab-halo{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(157,132,224,.38) 0%,rgba(157,132,224,0) 68%);animation:abBreath 2.4s ease-in-out infinite}"
-      + ".ab-orbit{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(157,132,224,.55) 80%,#cfe6ff 94%,#fff 97%,rgba(255,255,255,0) 100%);"
+      + ".ab-mark img{width:150px;height:150px;position:relative;z-index:2;animation:abBreath 2.4s .6s ease-in-out infinite}"
+      + ".ab-halo{position:absolute;inset:-6px;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(157,132,224,.38) 0%,rgba(157,132,224,0) 68%);animation:abBreath 2.4s ease-in-out infinite,abIn .5s .15s ease forwards}"
+      + ".ab-orbit{position:absolute;inset:-14px;opacity:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(157,132,224,.55) 80%,#cfe6ff 94%,#fff 97%,rgba(255,255,255,0) 100%);"
       + "-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));"
-      + "filter:drop-shadow(0 0 6px rgba(207,230,255,.9)) drop-shadow(0 0 14px rgba(157,132,224,.7));animation:abSpin 1.25s linear infinite}"
-      + ".ab-name{margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;letter-spacing:.01em;color:transparent;background:linear-gradient(90deg,#b9addf 0%,#b9addf 40%,#fff 50%,#b9addf 60%,#b9addf 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:abShine 1.8s ease-in-out infinite}"
-      + "@keyframes abSpin{to{transform:rotate(360deg)}}@keyframes abBreath{50%{transform:scale(1.04)}}@keyframes abShine{from{background-position:100% 0}to{background-position:0 0}}"
-      + "@media (prefers-reduced-motion:reduce){.app-boot *{animation:none!important}}";
+      + "filter:drop-shadow(0 0 6px rgba(207,230,255,.9)) drop-shadow(0 0 14px rgba(157,132,224,.7));animation:abSpin 1.25s linear infinite,abIn .5s .15s ease forwards}"
+      + ".ab-mark{position:absolute;left:50%;top:50%;margin:-75px 0 0 -75px}"
+      + ".ab-name{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;opacity:0;margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;letter-spacing:.01em;color:transparent;background:linear-gradient(90deg,#b9addf 0%,#b9addf 40%,#fff 50%,#b9addf 60%,#b9addf 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:abShine 1.8s ease-in-out infinite,abIn .5s .3s ease forwards}"
+      + "@keyframes abIn{to{opacity:1}}@keyframes abSpin{to{transform:rotate(360deg)}}@keyframes abBreath{50%{transform:scale(1.04)}}@keyframes abShine{from{background-position:100% 0}to{background-position:0 0}}"
+      + "@media (prefers-reduced-motion:reduce){.app-boot *,.app-boot::before{animation:none!important;opacity:1!important}}";
     document.head.append(bs);
     boot = document.createElement("div"); boot.className = "app-boot"; boot.setAttribute("role", "status"); boot.setAttribute("aria-label", "HaslaLab");
     boot.innerHTML = '<div class="ab-mark"><span class="ab-halo"></span><span class="ab-orbit"></span><img src="logo/brand/haslalab-mark.png" alt=""></div><p class="ab-name">HaslaLab</p>';
