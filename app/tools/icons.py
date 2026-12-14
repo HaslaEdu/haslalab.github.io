@@ -51,29 +51,63 @@ for d, k in DENS.items():
     os.makedirs(dd, exist_ok=True)
     st.save(os.path.join(dd, 'ic_stat_haslalab.png'))
 
-# the splash: the round mark (its white disc, cut on its own circle so no corner of the tile shows) on the app's purple,
-# the same colour the start screen (app-bridge.js) begins with
-SPLASH_BG = (31, 24, 53, 255)
-disc = mark.copy()
-disc.putalpha(Image.composite(mark.getchannel('A'), Image.new('L', mark.size, 0), mask))
+# the bare mark: the ring and the H with the white tile taken out (white turned to transparency), as HaslaEdu's
+# 하슬라논술 app shows its mark on a plain light screen
+import numpy as np
+px = np.asarray(logo.crop((36, 36, 476, 476))).astype(np.float64) / 255.0
+rgb, a0 = px[..., :3], px[..., 3]
+alpha = np.clip((1.0 - rgb).max(axis=2) / 0.92, 0, 1) * a0
+safe = np.where(alpha > 1e-3, alpha, 1)
+col = 1.0 - (1.0 - rgb) / safe[..., None]
+# the tile's faint shading (nearly white) is dropped, the ring, the dot and the H kept
+alpha = np.where(alpha < 0.10, 0.0, alpha)
+bare = Image.fromarray((np.dstack([np.clip(col, 0, 1), alpha]) * 255).round().astype(np.uint8), 'RGBA')
+SPLASH_BG = (250, 250, 253, 255)   # #FAFAFD, values/splash_colors.xml
 for folder in os.listdir(RES):
     p = os.path.join(RES, folder, 'splash.png')
     if os.path.exists(p):
         w, h = Image.open(p).size
         im = Image.new('RGBA', (w, h), SPLASH_BG)
-        m = disc.resize((int(min(w, h) / 3),) * 2, Image.LANCZOS)
+        m = bare.resize((int(min(w, h) * 0.26),) * 2, Image.LANCZOS)
         im.alpha_composite(m, ((w - m.size[0]) // 2, (h - m.size[1]) // 2))
         im.convert('RGB').save(p)
-# Android 12 and later draw their own splash from windowSplashScreenAnimatedIcon: a 288 dp canvas whose middle 192 dp
-# circle shows, so the 180 dp disc sits wholly inside it
+# Android 12+: windowSplashScreenAnimatedIcon on a 288 dp canvas whose middle 192 dp circle shows; the mark is 150 dp,
+# well inside it. The branding image (200 x 80 dp) is the name at the bottom of the screen.
+font_serif = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
 for d, k in DENS.items():
     c = int(288 * k)
     im = Image.new('RGBA', (c, c), (0, 0, 0, 0))
-    m = disc.resize((int(180 * k),) * 2, Image.LANCZOS)
+    m = bare.resize((int(150 * k),) * 2, Image.LANCZOS)
     im.alpha_composite(m, ((c - m.size[0]) // 2,) * 2)
     dd = os.path.join(RES, 'drawable-' + d)
     os.makedirs(dd, exist_ok=True)
     im.save(os.path.join(dd, 'splash_icon.png'))
+    bw, bh = int(200 * k), int(80 * k)
+    br = Image.new('RGBA', (bw, bh), (0, 0, 0, 0))
+    if os.path.exists(font_serif):
+        f = ImageFont.truetype(font_serif, int(26 * k))
+        dr = ImageDraw.Draw(br)
+        tw = dr.textlength('HaslaLab', font=f)
+        dr.text(((bw - tw) / 2, bh * 0.28), 'HaslaLab', font=f, fill=(74, 56, 128, 255))
+    br.save(os.path.join(dd, 'splash_brand.png'))
+# the launcher icon: the same bare mark inside the adaptive icon's safe zone on the light background
+for d, k in DENS.items():
+    out = os.path.join(RES, 'mipmap-' + d)
+    f = int(108 * k)
+    fg = Image.new('RGBA', (f, f), (0, 0, 0, 0))
+    m = bare.resize((int(f * 0.58),) * 2, Image.LANCZOS)
+    fg.alpha_composite(m, ((f - m.size[0]) // 2,) * 2)
+    fg.save(os.path.join(out, 'ic_launcher_foreground.png'))
+    # phones older than Android 8 take the square and the round icon as they are
+    s_ = int(48 * k)
+    sq = Image.new('RGBA', (s_, s_), SPLASH_BG)
+    m = bare.resize((int(s_ * 0.8),) * 2, Image.LANCZOS)
+    sq.alpha_composite(m, ((s_ - m.size[0]) // 2,) * 2)
+    sq.convert('RGB').save(os.path.join(out, 'ic_launcher.png'))
+    rm = Image.new('L', (s_, s_), 0)
+    ImageDraw.Draw(rm).ellipse((0, 0, s_ - 1, s_ - 1), fill=255)
+    sq.putalpha(rm)
+    sq.save(os.path.join(out, 'ic_launcher_round.png'))
 
 # store images: the 512 icon and the 1024x500 feature graphic
 store = os.path.join(ROOT, 'store')
