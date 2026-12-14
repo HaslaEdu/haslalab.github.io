@@ -101,10 +101,9 @@
   /* asked once the page has settled, not over the first screen */
   setTimeout(remind, 4000);
 
-  /* ── the start screen: what a signed-out app opens on (index.html appGate), laid out as language apps do it. First
-     Haneul says hello over two buttons, "Get started" and "I already have an account"; either opens the sign-in step
-     with the providers (Kakao and NAVER for readers in Korea only, index.html hlIsKorea), the one used last on this
-     phone marked, and the username form for those without a social account ── */
+  /* ── the start screen: what a signed-out app opens on (index.html appGate). The logo and one line over the sign-in
+     buttons (Kakao and NAVER for readers in Korea only, index.html hlIsKorea; the one used last on this phone first and
+     marked), then username sign-in, sign-up and the terms ── */
   var LAST = "hlAppLastProvider";
   var PROV = {
     kakao: { ko: "카카오로 계속하기", en: "Continue with Kakao" },
@@ -119,36 +118,23 @@
   function tr(ko, en) { var l = L(); if (l === "ko") return ko; if (l === "en") return en; try { return (window.HL_I18N && window.HL_I18N.t(en, l)) || en; } catch (e) { return en; } }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function korea() { try { return typeof hlIsKorea === "function" ? hlIsKorea() : L() === "ko"; } catch (e) { return L() === "ko"; } }
-  var CSS = ":root{--as-bg:#fff;--as-ink:#1d1b26;--as-sub:#6b6880;--as-line:#e6e3ef;--as-acc:#5c438f;--as-acc-d:#3f2d66;--as-card:#fff;--as-bub:#f4f1fb}"
-    + "@media (prefers-color-scheme:dark){:root{--as-bg:#17141f;--as-ink:#f1eefa;--as-sub:#a9a3c2;--as-line:#353047;--as-acc:#9d84e0;--as-acc-d:#6b54b0;--as-card:#211d2d;--as-bub:#2a2440}}"
-    + ".app-start{position:fixed;inset:0;z-index:2147483000;background:var(--as-bg);color:var(--as-ink);font-family:var(--sans,system-ui,sans-serif);overflow:hidden}"
+  var CSS = ":root{--as-ink:#fff;--as-sub:#d8d0f2;--as-line:rgba(255,255,255,.22);--as-acc:#fff;--as-card:#fff}"
+    + ".app-start{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);color:var(--as-ink);font-family:var(--sans,system-ui,sans-serif);overflow:hidden}"
     + ".app-start .as-pane{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 24px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}"
-    + ".app-start .as-auth{transform:translateX(100%);opacity:0;visibility:hidden}.app-start.auth .as-auth{transform:none;opacity:1;visibility:visible}.app-start.auth .as-hello{transform:translateX(-30%);opacity:0}"
-    + ".as-brand{display:flex;align-items:center;justify-content:center;gap:8px;font:700 18px var(--serif,Georgia,serif);color:var(--as-acc)}.as-brand img{width:28px;height:28px;border-radius:50%}"
-    + ".as-logo{width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(60,40,110,.18);display:grid;place-items:center;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both}.as-logo img{width:100px;height:100px;border-radius:50%}"
+    + ".as-logo{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);display:grid;place-items:center;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both}.as-logo img{width:94px;height:94px;border-radius:50%}"
     + ".app-start .as-name{margin:14px 0 0;font-family:var(--serif,Georgia,serif);font-size:36px;line-height:1.1;font-weight:700;color:var(--as-ink);animation:asUp .45s .15s ease both}"
     + ".app-start .as-tag{margin:0;font-size:17px;color:var(--as-sub);animation:asUp .45s .25s ease both}"
+    + ".as-links{display:flex;justify-content:center;gap:22px;margin-top:16px}.as-links a{color:#e6e0fa;font-size:15px;text-decoration:none;padding:6px 2px}"
     + ".as-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:330px}"
-    + ".as-bub{position:relative;max-width:300px;background:var(--as-bub);border:2px solid var(--as-line);border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.45;font-weight:600;animation:asUp .45s .35s ease both}"
-    + ".as-bub:after{content:'';position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--as-bub);border-right:2px solid var(--as-line);border-bottom:2px solid var(--as-line);transform:rotate(45deg)}"
-    + ".as-buddy{width:150px;height:auto;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both,asBob 3s 1s ease-in-out infinite}"
     + ".as-hero h1{font-size:24px;line-height:1.35;font-weight:800;margin:4px 0 0;white-space:pre-line;letter-spacing:-.02em;animation:asUp .45s .2s ease both}"
     + ".as-hero p{margin:0;font-size:15px;line-height:1.5;color:var(--as-sub);max-width:320px;animation:asUp .45s .28s ease both}"
     + ".as-foot{display:grid;gap:12px;width:100%;max-width:420px;margin:0 auto;animation:asUp .45s .4s ease both}"
-    + ".as-cta{min-height:54px;border-radius:16px;font:800 16px var(--sans,system-ui,sans-serif);letter-spacing:.02em;cursor:pointer;border:0;transition:transform .08s,box-shadow .08s}"
-    + ".as-cta:active{transform:translateY(4px);box-shadow:none!important}"
-    + ".as-pri{background:var(--as-acc);color:#fff;box-shadow:0 4px 0 var(--as-acc-d)}.as-sec{background:var(--as-card);color:var(--as-acc);border:2px solid var(--as-line);box-shadow:0 4px 0 var(--as-line)}"
-    + ".as-top{display:flex;align-items:center;gap:8px;min-height:44px}.as-backb{width:44px;height:44px;border:0;background:none;color:var(--as-sub);font-size:26px;cursor:pointer;border-radius:50%}"
-    + ".as-auth h2{font-size:26px;font-weight:800;margin:18px 0 24px;letter-spacing:-.02em}.as-auth .as-lead{margin:0 0 26px;color:var(--as-sub);font-size:15px;line-height:1.5}"
     + ".as-btns{display:grid;gap:10px}"
     + ".as-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;border:0;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer;width:100%}"
     + ".as-ic{display:inline-flex;width:20px;height:20px}.as-ic:empty{display:none}.as-btn svg{width:20px;height:20px}"
-    + ".as-kakao{background:#FEE500;color:#191919}.as-naver{background:#03C75A;color:#fff}.as-google{background:var(--as-card);color:var(--as-ink);border:1.5px solid var(--as-line)}.as-github{background:#24292f;color:#fff}.as-discord{background:#5865F2;color:#fff}"
+    + ".as-kakao{background:#FEE500;color:#191919}.as-naver{background:#03C75A;color:#fff}.as-google{background:#fff;color:#1f1f1f}.as-github{background:#24292f;color:#fff}.as-discord{background:#5865F2;color:#fff}"
     + ".as-last{position:absolute;right:12px;top:-14px;background:#111;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px}"
     + ".as-last:after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#111}"
-    + ".as-or{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--as-sub);font-size:13px}.as-or:before,.as-or:after{content:'';flex:1;height:1px;background:var(--as-line)}"
-    + ".as-id{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:1.5px solid var(--as-line);color:var(--as-ink);text-decoration:none;font-weight:700;font-size:15px}"
-    + ".as-swap{margin:auto 0 0;padding-top:22px;text-align:center;color:var(--as-sub);font-size:14px}.as-swap button{border:0;background:none;color:var(--as-acc);font:700 14px var(--sans,system-ui,sans-serif);cursor:pointer;padding:6px}"
     + ".as-legal{margin:14px 0 0;text-align:center;font-size:11.5px;line-height:1.55;color:var(--as-sub)}.as-legal a{color:inherit}"
     + "@keyframes asPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes asUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes asBob{50%{transform:translateY(-6px)}}"
     + "@media (prefers-reduced-motion:reduce){.app-start *{animation:none!important;transition:none!important}}"
@@ -180,43 +166,25 @@
         oauth(p).catch(function (e) { b.disabled = false; try { cmToast(cmErr(e)); } catch (x) {} }); };
     });
   }
-  /* the sign-in step for someone new ("signup") or coming back ("login") */
-  function step(mode) {
-    if (!box) return; var up = mode === "signup";
-    box.dataset.mode = mode;
-    box.querySelector(".as-auth h2").textContent = up ? tr("회원가입", "Create account") : tr("로그인", "Sign in");
-    var id = box.querySelector(".as-id"); id.textContent = up ? tr("아이디로 가입하기", "Sign up with a username") : tr("아이디로 로그인", "Sign in with username"); id.setAttribute("href", up ? "#/signup" : "#/login");
-    box.querySelector(".as-swap span").textContent = up ? tr("이미 계정이 있나요?", "Already have an account?") : tr("처음이신가요?", "New here?");
-    box.querySelector(".as-swap button").textContent = up ? tr("로그인", "Sign in") : tr("가입하기", "Sign up");
-    box.querySelector(".as-legal").hidden = !up;
-    drawButtons();
-    box.classList.add("auth");
-    if (typeof hlKoreaCheck === "function") hlKoreaCheck().then(function () { if (box && box.classList.contains("auth")) drawButtons(); }, function () {});
-  }
-  function hello() { if (box) box.classList.remove("auth"); }
   function showStart() {
     ensureCss(); document.documentElement.classList.add("app-start-on");
     if (box && box.isConnected && box.dataset.lang === L()) { hideSplash(); return; }
     if (box) box.remove();
     box = document.createElement("div"); box.className = "app-start"; box.dataset.lang = L(); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "HaslaLab");
-    box.innerHTML = '<section class="as-pane as-hello"><div class="as-hero"><div class="as-logo"><img src="logo/brand/haslalab-light.png" alt=""></div>'
+    box.innerHTML = '<section class="as-pane"><div class="as-hero"><div class="as-logo"><img src="logo/brand/haslalab-light.png" alt=""></div>'
       + '<p class="as-name">HaslaLab</p><p class="as-tag">' + esc(tr("매일 10문제, 물리 실력", "Ten problems a day")) + "</p></div>"
-      + '<div class="as-foot"><button type="button" class="as-cta as-pri" data-step="signup">' + esc(tr("시작하기", "GET STARTED")) + "</button>"
-      + '<button type="button" class="as-cta as-sec" data-step="login">' + esc(tr("이미 계정이 있어요", "I ALREADY HAVE AN ACCOUNT")) + "</button></div></section>"
-      + '<section class="as-pane as-auth" aria-live="polite"><div class="as-top"><button type="button" class="as-backb" data-hello aria-label="' + esc(tr("뒤로", "Back")) + '">‹</button></div>'
-      + '<h2></h2><div class="as-btns"></div><div class="as-or">' + esc(tr("또는", "or")) + '</div><a class="as-id" href="#/login"></a>'
-      + '<p class="as-swap"><span></span> <button type="button" data-swap></button></p>'
-      + '<p class="as-legal">' + esc(tr("계속하면 아래 약관에 동의합니다.", "By continuing you agree to these terms.")) + '<br><a href="terms.html">' + esc(tr("이용약관", "Terms")) + '</a> · <a href="privacy.html">' + esc(tr("개인정보 처리방침", "Privacy Policy")) + "</a></p></section>";
-    box.querySelectorAll("[data-step]").forEach(function (b) { b.onclick = function () { step(b.dataset.step); }; });
-    box.querySelector("[data-hello]").onclick = hello;
-    box.querySelector("[data-swap]").onclick = function () { step(box.dataset.mode === "signup" ? "login" : "signup"); };
+      + '<div class="as-foot"><div class="as-btns"></div>'
+      + '<div class="as-links"><a href="#/login">' + esc(tr("아이디로 로그인", "Sign in with username")) + '</a><a href="#/signup">' + esc(tr("회원가입", "Create account")) + "</a></div>"
+      + '<p class="as-legal">' + esc(tr("계속하면 아래 약관에 동의합니다.", "By continuing you agree to these terms.")) + '<br><a href="terms.html">' + esc(tr("이용약관", "Terms")) + '</a> · <a href="privacy.html">' + esc(tr("개인정보 처리방침", "Privacy Policy")) + "</a></p></div></section>";
+    drawButtons();
+    if (typeof hlKoreaCheck === "function") hlKoreaCheck().then(function () { if (box) drawButtons(); }, function () {});
     document.body.append(box);
     hideSplash();
   }
   function hideStart() { document.documentElement.classList.remove("app-start-on"); if (box) { box.remove(); box = null; } }
   function authChrome(on) { if (on) ensureCss(); document.documentElement.classList.toggle("app-auth", !!on); }
   /* Android's back button on the sign-in step goes back to the hello screen */
-  function startBack() { if (box && box.classList.contains("auth")) { hello(); return true; } return false; }
+  function startBack() { return false; }
   /* the native splash stays until the first screen is drawn (capacitor.config.json shows it at most 3 s) */
   var splashDone = false;
   function hideSplash() { if (splashDone || !P.SplashScreen) return; splashDone = true; setTimeout(function () { P.SplashScreen.hide({ fadeOutDuration: 250 }).catch(function () {}); }, 150); }
