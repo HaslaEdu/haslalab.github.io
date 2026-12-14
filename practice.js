@@ -613,7 +613,7 @@
   /* some archive PDFs print each problem with its solution right after it (Eötvös reports, "Combined" translations,
      papers whose solution link is the same file): never offer those as the problem paper, only behind the solution link */
   const bareUrl=u=>String(u||'').split('#')[0];
-  const combinedPdf=(u,sols)=>!!u&&(/_TS\.pdf|Combined|HistoricalReport/i.test(bareUrl(u))||(sols||[]).some(x=>x&&bareUrl(x)===bareUrl(u)));
+  const combinedPdf=(u,sols)=>!!u&&(/_TS\.pdf|Combined/i.test(bareUrl(u))||(sols||[]).some(x=>x&&bareUrl(x)===bareUrl(u)));
   const BANK_FIELDS=[['classical_mechanics','고전역학','Classical mechanics'],['electromagnetism','전자기학','Electromagnetism'],['oscillations_waves','진동과 파동','Oscillations and waves'],
     ['optics','광학','Optics'],['thermodynamics','열역학','Thermodynamics'],['statistical_mechanics','통계역학','Statistical mechanics'],['quantum_mechanics','양자역학','Quantum mechanics'],
     ['special_relativity','특수 상대성','Special relativity'],['general_relativity','일반 상대성','General relativity'],['mathematical_methods','수리물리','Mathematical methods']];

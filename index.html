@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=dcbd59e86706">
+<link rel="stylesheet" href="site-design.css?v=00ad06596e55">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1268,6 +1268,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="ai-chat.js?v=690190747e8d"></script>
 <script src="haneul.js?v=d81c596ff1ce"></script>
 <script src="scan.js?v=630379c3dfdc"></script>
+<script src="study-room.js?v=9f342b232583"></script>
+<script src="inbox-ui.js?v=bf95bd87476b"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
 "use strict";
@@ -5102,7 +5104,9 @@ const instaLink=(url=INSTAGRAM,handle="hasla_edu",label=true)=>`<a class="sns-ig
 /* ads run on the Korean and the English site alike; only the label is in the page's language */
 /* a member whose plan has no ads (GET /api/learn/plan: Plus, a teacher or a school seat) sees none. The answer is kept for a
    day so a page opens without waiting; a signed-out visitor always sees ads. */
-const hlNoAds=()=>{ try{ const v=JSON.parse(localStorage.getItem("hlPlanNoAds")||"null"); return !!(v&&v.until>Date.now()&&localStorage.getItem("hlCmTok")); }catch(e){ return false; } };
+/* ads are switched off for now (the owner took them down); set HL_ADS_OFF to false to bring them back */
+const HL_ADS_OFF=true;
+const hlNoAds=()=>{ if(HL_ADS_OFF) return true; try{ const v=JSON.parse(localStorage.getItem("hlPlanNoAds")||"null"); return !!(v&&v.until>Date.now()&&localStorage.getItem("hlCmTok")); }catch(e){ return false; } };
 (function refreshPlan(){
   let token="",base="https://haslalab-community-edge.haslalab.workers.dev";
   try{ token=localStorage.getItem("hlCmTok")||""; const o=localStorage.getItem("hlCmApi")||""; if(/^https:\/\/[a-z0-9-]+\.haslalab\.workers\.dev\/?$/.test(o)) base=o.replace(/\/+$/,""); }catch(e){}
@@ -5570,12 +5574,17 @@ function homeReturning(){
   const p=homePractice();return !!token||!!(p&&Array.isArray(p.days)&&p.days.length);
 }
 function viewHome(){return homeReturning()?viewHomeReturning():viewHomeFirst();}
+/* the study timer and groups (study-room.js) */
+function studyCtx(){return {lang,api:(m,p,b)=>cmApi(m,p,b),signedIn:!!cmTok(),esc};}
+/* home on a phone or tablet: the study card with 하늘이 at its desk (a desktop hides it, site-design.css) */
+function homeStudy(){return window.HL_STUDY?HL_STUDY.homeCard(studyCtx()):"";}
 function viewHomeFirst(){
   const ko=lang==="ko",A=archiveTotals(),C=PRACTICE_COUNTS,S=window.HL_HOME_SHOW,d=UI[lang];
   const people=[{...d.person,photo:"logo/mingyu-song.jpg"},...(d.team||[]).map(p=>({...p,photo:String(p.photo||"").replace(/^\//,""),line:p.education||""}))];
   const path=(href,title,line)=>`<li><a class="hm-path" href="${href}"><b>${title}</b><span>${line}</span><i aria-hidden="true">→</i></a></li>`;
   const n=v=>`<b class="hm-n">${nfmt(v)}</b>`;
   return `<div class="shell hm hm-first" data-home="first">
+    ${homeStudy()}
     <section class="hm-hero" aria-labelledby="hmTitle">
       <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
       <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
@@ -5638,6 +5647,7 @@ function viewHomeReturning(){
   const recent=typeof olyRecent==="function"?olyRecent(3):[];
   return `<div class="shell hm hm-back" data-home="returning">
     <h1 id="hmTitle" class="hm-hello">${nick?(ko?`${esc(nick)}님, 이어서 풀어요`:`${LX("Welcome back")}, ${esc(nick)}`):(ko?"이어서 풀어요":LX("Pick up where you left off"))}</h1>
+    ${homeStudy()}
     ${homeAskBar()}
     <div class="hm-grid">
       <div class="hm-col">
@@ -5754,7 +5764,8 @@ async function mountCheckin(){
   card();
 }
 function mountHome(){
-  const box=document.querySelector('[data-home]');if(!box)return;const ko0=lang==="ko";
+  const box=document.querySelector('[data-home]');if(!box)return;
+  if(window.HL_STUDY&&box.querySelector('.ss-home'))HL_STUDY.mountHome(studyCtx());const ko0=lang==="ko";
   const tourBtn=box.querySelector("[data-tour]");if(tourBtn)tourBtn.onclick=()=>window.HL_TOUR?.start(true);
   const how=box.querySelector("[data-hm-how]");
   if(how)how.onclick=()=>{const h=document.getElementById("hmHowH");if(!h)return;h.scrollIntoView?.({behavior:matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"auto":"smooth",block:"start"});h.focus?.({preventScroll:true});};
@@ -11944,6 +11955,7 @@ function render(){
     const a=new URLSearchParams(location.hash.split("?")[1]||"").get("assignment");try{history.replaceState(null,"","#/classes"+(/^\d{1,10}$/.test(a||"")?"?assignment="+a:""));}catch(e){}
     html=viewClasses(); active="classes"; }
   else if(first==="classes"){     html=viewClasses(); active="classes"; }
+  else if(first==="study"&&window.HL_STUDY){ html=HL_STUDY.view(second,studyCtx()); active="study"; }
   else if(first==="workshop"&&second==="storage"&&/[?&](?:group|code|invite)=/.test(location.hash)){
     /* the class and club shared storage moved to each class's page: old group and invite links open there */
     const q=new URLSearchParams(location.hash.split("?")[1]||""),g=q.get("group"),c=String(q.get("code")||q.get("invite")||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,9);
@@ -12004,6 +12016,7 @@ function render(){
   if(searchFrame)searchFrame.addEventListener('load',syncLearnSearch,{once:true});
   if(active==="olympiad"){ startHero(); mountOlympiadHome(); }
   if(active==="home") mountHome();
+  if(first==="study"&&window.HL_STUDY) HL_STUDY.mount(second,studyCtx());
   if(active==="community") cmMount();
   if(active==="workshop") mountWorkshop(second,generation);
   if(first==="ranking") mountLeagueRanking(generation);
@@ -12030,6 +12043,8 @@ addEventListener("hashchange",event=>{
 });
 addEventListener("storage",e=>{if(e.key==="hlCmTok"||e.key==="hlCmApi"){cmInvalidate();cm.me=null;cm.meChecked=false;cm.meScope="";cmMeP=null;cmBootstrapP=null;cmOverviewP=null;cmHealthP=null;if(document.querySelector("#learnStudioFrame,#learnSearchFrame,#learnDrawFrame,#learnCreateFrame")){if(typeof arChip==="function")arChip();else cmAccountChip();}else render();}});
 initSiteDesign();
+/* the bell and the token count in the header (inbox-ui.js) */
+if(window.HL_INBOX)setTimeout(()=>HL_INBOX.init({api:(m,p,b)=>cmApi(m,p,b),signedIn:()=>!!cmTok(),lang:()=>lang}),0);
 render();
 </script>
 </body>

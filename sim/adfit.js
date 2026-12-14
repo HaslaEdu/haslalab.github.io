@@ -1,4 +1,6 @@
 (() => {
+  /* ads are switched off for now (index.html HL_ADS_OFF); remove this line to bring them back */
+  if (true) return;
   /* exam mode (exam.html loads the simulators with exam=1) and embeds on other sites (embed.html loads them with
      embed=1): the bench stays clear */
   const mode = new URLSearchParams(location.search);
