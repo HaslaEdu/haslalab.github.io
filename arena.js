@@ -1142,7 +1142,7 @@ const ME_ICON = {back: '<svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="tru
 /* the tabs shared by the profile and the settings */
 function meTabs(current) {
   const M = meT();
-  return `<div role="navigation" class="ds-tabs me-tabs" aria-label="${M.profile} · ${M.settings}"><a href="#/me"${current === "me" ? ' aria-current="page"' : ""}>${M.profile}</a><a href="#/me/settings"${current === "settings" ? ' aria-current="page"' : ""}>${M.settings}</a></div>`;
+  return `<div role="navigation" class="ds-tabs me-tabs" aria-label="${M.profile} · ${M.settings}"><a href="#/me"${current === "me" ? ' aria-current="page"' : ""}>${M.profile}</a><a href="#/me/settings"${current === "settings" ? ' aria-current="page"' : ""}>${M.settings}</a><a href="#/classes">${lang === "en" ? "Classes" : "학급·동아리"}</a></div>`;
 }
 function meHead(j, compact) {
   const M = meT(), me = cm.me, joined = me.created_at ? cmFull(me.created_at).slice(0, 10) : "";

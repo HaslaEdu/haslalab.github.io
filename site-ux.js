@@ -214,7 +214,7 @@
   });
 
   /* ── phones: the main menu as a bar at the bottom ── */
-  const ICONS = { "#/learn/practice": '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v4.5c3 2 7 2 10 0V10"/><path d="M21 8v5"/>', "#/me": '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>', "#/": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/>', "#/olympiad": '<circle cx="12" cy="14.5" r="5"/><path d="M8.5 4l2.5 5.5M15.5 4L13 9.5M12 12.5v4"/>', "#/comps": '<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
+  const ICONS = { "#/learn/practice": '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "#/me": '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>', "#/": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/>', "#/olympiad": '<circle cx="12" cy="14.5" r="5"/><path d="M8.5 4l2.5 5.5M15.5 4L13 9.5M12 12.5v4"/>', "#/comps": '<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
     "#/learn": '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v4.5c3 2 7 2 10 0V10"/>', "#/monthly": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M9 3v4M15 3v4"/>',
     "#/workshop": '<path d="M14.5 5.5a3.5 3.5 0 0 0 4.4 4.4l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.6-8.6"/><path d="M6 6l3 3"/>',
     "#/problems": '<path d="M5 6h14M5 12h14M5 18h9"/><path d="M17 16l1.5 1.5L21 15"/>',
