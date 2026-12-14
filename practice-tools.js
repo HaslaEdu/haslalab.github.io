@@ -774,11 +774,22 @@
     return out;
   }
 
+  /* CLASS sets (practice/class-sets.json, tools/problemset/class-sets.mjs): a class's problems in order, how many are
+     solved (saved.solved, or a past paper marked solved in saved.contest.done), whether all are (the class badge), and
+     what «start / continue» runs: the unsolved ones in order, or the whole class again once it is complete */
+  const classIds=c=>(c&&Array.isArray(c.items)?c.items:[]).map(x=>Array.isArray(x)?x[0]:x).filter(x=>typeof x==='string'&&x);
+  function classProgress(c,solved,done){
+    const ids=classIds(c),ok=id=>!!(solved&&solved[id])||!!(done&&done[id]===1),left=ids.filter(id=>!ok(id));
+    return{n:ids.length-left.length,total:ids.length,complete:ids.length>0&&!left.length,left};
+  }
+  const classRun=(c,solved,done)=>{const p=classProgress(c,solved,done);return p.complete?classIds(c):p.left;};
+  const classesEarned=(sets,solved,done)=>(Array.isArray(sets?.classes)?sets.classes:[]).filter(c=>classProgress(c,solved,done).complete).map(c=>c.n);
+
   return{expectedP,PRIOR_MIN,PRIOR_MAX,priorOf,itemPriorStep,itemPrior,pickRating,unitAlpha,effRating,SOURCES,outcomeOf,selfMarked,hintShrink,levelMove,UNIT_K,unitMove,dailyApplyS,DIFF_P,targetRating,diffBand,probLabel,
     PREF_LEVELS,PREF_FORMATS,PREF_DIFFS,PREF_LANGS,MIX_MAX,DEFAULT_MIX,mixTotal,cleanDailyPrefs,newerPrefs,sourceKey,srcLang,hash32,seedRand,dailyPlan,
     LIST_KNOTS,listRating,listDelta,shownRating,LEVEL_STEPS,LEVEL_START,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyStartOld,dailyStartsOld,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
     UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
-    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,blendPace,paceByRating,longWhole,LONG_CONTESTS,KEEP_CONTESTS,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
+    STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,classIds,classProgress,classRun,classesEarned,blendPace,paceByRating,longWhole,LONG_CONTESTS,KEEP_CONTESTS,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
 });
