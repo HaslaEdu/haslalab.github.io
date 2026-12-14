@@ -140,19 +140,20 @@ test('the top menu: Home, Learn (with practice), Classes & clubs, Workshop, Olym
   assert.match(read('arena.js'),/box\.className = "acct"; l\.after\(box\)/);
 });
 
-test('the Learn bar: practice, roadmap, courses, guide, lab, in that order; old routes mark where they now live; practice pages show it too',()=>{
+test('the Learn bar: today, the goal picked at sign-up (or a chip asking for one), classes for everyone, then the materials; old routes mark where they now live',()=>{
   const a=app('#/');
   const bar=(section,hash)=>{a.context.location.hash=hash;return a.run(`sectionLinks(${JSON.stringify(section)}).map(([href,label,current])=>[href,current(${JSON.stringify(hash)})])`);};
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
-    const learn=bar('learn','#/learn/roadmap');
-    assert.deepEqual(Array.from(learn,([href])=>href),['#/learn/practice','#/learn/roadmap','#/learn/courses','#/learn/guide','#/learn/lab']);
-    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['연습','로드맵','강좌','개념 노트','시뮬레이션']:['Practice','Roadmap','Courses','Concept notes','Simulations']);
-    assert.ok(Array.from(a.run('sectionLinks("learn").map(x=>x[3])')).every(line=>line&&line.length<90),'each item has one short line');
-    for(const [hash,on] of [['#/learn/physics','#/learn/roadmap'],['#/learn/roadmap','#/learn/roadmap'],['#/learn/courses','#/learn/courses'],['#/learn/guide/mechanics','#/learn/guide'],
-      ['#/learn/lab','#/learn/lab'],['#/learn/concepts','#/learn/lab'],['#/learn/compute','#/learn/lab']])
+    a.run(`window.HL_PURPOSE={TRACKS:['school','univ','ap','jee','contest','olympiad'],read:()=>[],GOALS:[{k:'ap',ko:'AP 물리',en:'AP Physics',subKo:'AP',subEn:'AP',links:[]}]}`);
+    assert.deepEqual(Array.from(bar('learn','#/learn/roadmap'),([href])=>href),['#/learn/practice','#/me/settings?section=learning','#/classes','#/learn'],'no goal yet: a chip asks for one');
+    a.run(`window.HL_PURPOSE.read=()=>['student','ap']`);
+    assert.deepEqual(Array.from(bar('learn','#/learn/roadmap'),([href])=>href),['#/learn/practice','#/learn/goal/ap','#/classes','#/learn']);
+    assert.deepEqual(Array.from(a.run('sectionLinks("learn").map(x=>x[1])')),language==='ko'?['오늘의 문제','AP','학급','자료']:['Today','AP','Classes','Materials']);
+    for(const [hash,on] of [['#/learn/physics','#/learn'],['#/learn/roadmap','#/learn'],['#/learn/courses','#/learn'],['#/learn/guide/mechanics','#/learn'],
+      ['#/learn/lab','#/learn'],['#/learn/concepts','#/learn'],['#/learn/goal/ap','#/learn/goal/ap'],['#/classes','#/classes']])
       assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x).map(([h])=>h),[on],hash);
-    /* today's problems, problem search and the league ranking are Practice, the first item of the Learn bar (the rated olympiad problems are Olympiad) */
+    /* today's problems, problem search and the league ranking are the first item */
     for(const hash of ['#/learn/practice','#/learn/practice?item=ap1-q3','#/learn/physics/search','#/ranking']){assert.equal(a.run(`siteSection("learn",${JSON.stringify(hash)})`),'learn',hash);assert.deepEqual(Array.from(bar('learn',hash.split('?')[0])).filter(([,x])=>x).map(([h])=>h),['#/learn/practice'],hash);}
     for(const hash of ['#/workshop/make','#/workshop/create'])assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x),[],'the makers left the Learn bar: '+hash);
     const ws=bar('workshop','#/workshop/storage');

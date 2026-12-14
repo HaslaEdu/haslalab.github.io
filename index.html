@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=8e81ec85d8dd">
+<link rel="stylesheet" href="site-design.css?v=c3beb8ac8d70">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1269,7 +1269,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="haneul.js?v=d81c596ff1ce"></script>
 <script src="scan.js?v=630379c3dfdc"></script>
 <script src="study-room.js?v=9f342b232583"></script>
-<script src="inbox-ui.js?v=b6fa74754f0f"></script>
+<script src="inbox-ui.js?v=cb80d9e0d8ab"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
 "use strict";
@@ -5876,6 +5876,28 @@ function mountHomeStrip(){
 }
 
 /* Learn (#/learn): the five parts of the bar with one line each, then the rest of the section. */
+/* the goal picked at sign-up or in Settings (purpose.js): one of school, univ, ap, jee, contest, olympiad */
+function learnGoal(){try{const P=window.HL_PURPOSE;if(!P)return "";const v=P.read();return P.TRACKS.find(k=>v.includes(k))||"";}catch(e){return "";}}
+function learnGoalInfo(k){
+  const ko=lang==="ko",P=window.HL_PURPOSE,g=P&&P.GOALS.find(x=>x.k===k);if(!g)return null;
+  const short={olympiad:ko?"올림피아드":LX("Olympiad"),contest:ko?"경시대회":LX("Contests"),ap:"AP",jee:"JEE",univ:ko?"전공 물리":LX("Physics major"),school:ko?"학교 물리":LX("School physics")}[k]||g.en;
+  return {k,short,name:ko?g.ko:g.en,sub:ko?g.subKo:g.subEn,links:g.links};
+}
+/* #/learn/goal/<goal>: the places for that goal, as cards. AP puts the courses the learner takes first. */
+function viewLearnGoal(k){
+  const ko=lang==="ko",g=learnGoalInfo(k);
+  if(!g)return `<div class="shell"><div class="phead"><h1>${ko?"목표":LX("Goal")}</h1><p>${ko?"이 목표는 없습니다.":LX("No such goal.")} <a href="#/learn">${UI[lang].navLearn}</a></p></div></div>`;
+  let links=g.links.slice();
+  if(k==="ap"&&window.HL_PURPOSE?.readAp){const mine=HL_PURPOSE.readAp();if(mine.length){const has=l=>mine.some(c=>l[0].endsWith("track="+c));links=[...links.filter(has),...links.filter(l=>!has(l))];}}
+  const mineAp=k==="ap"&&window.HL_PURPOSE?.readAp?HL_PURPOSE.readAp():[];
+  const est={ap:1,jee:1,school:1,contest:1,olympiad:1}[k];
+  return `<div class="shell lg"><div class="phead"><p class="eyebrow">${ko?"내 목표":LX("My goal")}</p><h1>${esc(g.name)}</h1>
+      <p class="learn-tool-copy">${esc(g.sub)} · <a href="#/me/settings?section=learning">${ko?"목표 바꾸기":LX("Change goal")}</a></p></div>
+    <ul class="lg-cards">${links.map(([href,tk,te])=>{const mine=mineAp.some(c=>href.endsWith("track="+c));
+      return `<li><a class="lg-card${mine?" mine":""}" href="${esc(href)}"><b>${esc(ko?tk:te)}</b>${mine?`<span class="lg-tag">${ko?"내 과목":LX("Mine")}</span>`:""}<i aria-hidden="true">→</i></a></li>`;}).join("")}</ul>
+    ${est?`<p class="lg-more"><a href="#/me">${ko?"목표 기준 예상 점수와 단원별 실력 보기":LX("See your estimated score and skills by topic")} →</a></p>`:""}
+  </div>`;
+}
 function viewLearnHome(){
   const ko=lang==="ko",parts=learnParts();
   const more=[[archiveHref("books","phys"),ko?"교재":LX("Books"),ko?"공개 교재와 학교 자료":LX("Open textbooks and school materials")],
@@ -11675,6 +11697,7 @@ function setDocTitle(first, second){
   else if(["monthly","weekly","rank"].includes(first)) parts.push(d.navWeekly);
   else if(first==="lab")         parts.push(lang==="ko"?"실전 모드":"Exam mode");
   else if(first==="learn"&&second==="sky") parts.push(cm.me?.role==="admin"?(lang==="ko"?"학습 — 천문 관측 (베타)":"Learn — Sky observation (beta)"):(lang==="ko"?"학습 — 천문 관측":"Learn — Sky observation"));
+  else if(first==="learn"&&second==="goal") parts.push(`${d.navLearn} \u2014 ${learnGoalInfo(location.hash.split("?")[0].split("/")[3])?.name||""}`);
   else if(first==="learn"&&second==="concepts") parts.push(lang==="ko"?"학습 — 개념 시뮬레이션":"Learn — Concept simulations");
   else if(first==="learn"&&["practice","roadmap","guide","courses","lab"].includes(second)) parts.push(`${d.navLearn} \u2014 ${second==="roadmap"&&roadmapTab()==="units"?(lang==="ko"?"단원 지도":"Unit map"):learnPart(second).name}`);
   else if(first==="workshop")    parts.push(second&&WORKSHOP_TITLES[second]?`${d.navWork} \u2014 ${WORKSHOP_TITLES[second][lang]}`:d.navWork);
@@ -11790,7 +11813,7 @@ let siteRenderSeq=0;
    and the phone's Me tab. About, HaslaEdu and the theme switch are in the footer. */
 const PRACTICE_ROUTE=h=>/^#\/(learn\/practice|learn\/physics\/search|ranking)(?:[/?]|$)/.test(h);
 function siteSection(active,hash){
-  if(active==="learn"||active==="practice")return "learn";
+  if(active==="learn"||active==="practice"||active==="classes")return "learn";
   if(active==="workshop")return "workshop";   /* 학급·동아리 is its own menu item, without the Workshop's bar */
   if(["olympiad","comps","weekly","hpho"].includes(active))return "olympiad";
   return null;
@@ -11810,12 +11833,16 @@ function sectionLinks(section){
   const ko=lang==="ko";
   /* the Learn bar: four parts of learnParts(), each with its one line as a tooltip; the old unit map and the lab's
      parts mark the item they now live under. Today's problems and problem search are under Practice. */
+  /* the Learn bar: today's problems, the goal picked at sign-up (its own page of places: AP's courses, JEE's papers,
+     the olympiad's archive and calendar…), the classes (for everyone) and the study materials (roadmap, notes, courses,
+     simulations). With no goal picked yet the second chip asks for one. */
   if(section==="learn"){
-    const on={roadmap:h=>/^#\/learn\/(roadmap|physics)$/.test(h),guide:h=>/^#\/learn\/guide(\/|$)/.test(h),courses:h=>h==="#/learn/courses",
-      lab:h=>/^#\/learn\/(lab|concepts|compute)$/.test(h)};
-    /* practice leads the bar: today's problems, the exams, review, the rated olympiad problems, search and the league */
-    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 추천·복습, 시험별 문제, 레이팅 문제, 리그":LX("Today and review, exams, rated problems, league")];
-    return [practice,...["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line])];
+    const goal=learnGoal(),g=goal&&learnGoalInfo(goal);
+    const practice=["#/learn/practice",ko?"오늘의 문제":LX("Today"),h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 추천·복습, 시험별 문제, 레이팅 문제, 리그":LX("Today and review, exams, rated problems, league")];
+    const goalChip=g?["#/learn/goal/"+goal,g.short,h=>h.startsWith("#/learn/goal/"),g.sub]:["#/me/settings?section=learning",ko?"목표 고르기":LX("Pick a goal"),h=>false,""];
+    const classes=["#/classes",UI[lang].navClassShort||UI[lang].navClass,h=>/^#\/classes\b/.test(h),ko?"내 학급의 과제와 공지":LX("Your classes' assignments and posts")];
+    const materials=["#/learn",ko?"자료":LX("Materials"),h=>/^#\/learn(\/(roadmap|physics|guide|courses|lab|concepts|compute|subjects|sky)(\/.*)?)?$/.test(h)&&!/^#\/learn\/physics\/search/.test(h),ko?"로드맵, 개념 노트, 강좌, 시뮬레이션":LX("Roadmap, concept notes, courses, simulations")];
+    return [practice,goalChip,classes,materials];
   }
   if(section==="olympiad")return [["#/olympiad",ko?"올림피아드 홈":LX("Home"),h=>h==="#/olympiad"],["#/archive/contests",UI[lang].navComps,h=>/^#\/(comps|archive)\b/.test(h)||!!DATA[h.slice(2).split("/")[0]]],["#/olympiad/schedule",ko?"일정":LX("Calendar"),h=>h==="#/olympiad/schedule"],
     ["#/monthly",UI[lang].navWeekly,h=>/^#\/(monthly|weekly|rank)\b/.test(h)],["#/hpho","HPhO",h=>/^#\/hpho\b/.test(h)]];
@@ -11986,7 +12013,7 @@ function render(){
     /* the rated olympiad problems live in Learn's problem list now (practice.js listHome): old links land there */
     const o=new URLSearchParams(location.hash.split("?")[1]||"").get("open");try{history.replaceState(null,"","#/learn/practice?mode=list"+(/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(o||"")?"&open="+o:""));}catch(e){}
     html=viewLearnPractice(); active="learn"; }
-  else if(first==="learn"){       html=!second?viewLearnHome():second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
+  else if(first==="learn"){       html=!second?viewLearnHome():second==="goal"?viewLearnGoal(third):second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
   else if(first==="workshop"){    html=second==="make"?viewWorkshopMake():second==="paper"?viewWorkshopMake("paper"):second==="draw"?viewWorkshopDraw():second==="create"?viewWorkshopCreate():second==="share"?viewWorkshopShare():second==="storage"?viewWorkshopStorage():viewWorkshop(); active="workshop"; }
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }
