@@ -72,3 +72,13 @@ test('inbox: comments, replies and tokens, new until read',async()=>{
   r=await box('GET','/api/me/inbox',A);assert.equal(r.unread,0);assert.equal(r.items.length,3);
   assert.equal((await box('GET','/api/me/inbox',B)).items.length,2,'comments on b\'s post');assert.equal((await box('GET','/api/me/inbox',C)).items.length,0,'only the member\'s own');
 });
+test('inbox: site notices and earned achievements',async()=>{
+  const {db,clock,box}=setup(),t=clock.t;
+  db.exec(`CREATE TABLE posts(id INTEGER PRIMARY KEY,board TEXT,tag TEXT,user_id INTEGER,title TEXT,body TEXT,created_at INTEGER);
+    CREATE TABLE user_achievements(user_id INTEGER,ach_id TEXT,earned_at INTEGER);
+    INSERT INTO posts VALUES(1,'free','notice',9,'점검 안내','x',${t-50}),(2,'free','gen',9,'보통 글','x',${t-40});
+    INSERT INTO user_achievements VALUES(1,'rank1',${t-30}),(2,'rank2',${t-30});`);
+  const r=await box('GET','/api/me/inbox',A);
+  assert.deepEqual(r.items.map(x=>x.kind),['achievement','notice']);
+  assert.equal(r.items[0].ach_id,'rank1');assert.equal(r.items[1].title,'점검 안내');
+});

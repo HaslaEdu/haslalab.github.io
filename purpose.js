@@ -80,6 +80,21 @@
      reader work as with any form; the goals show once a role is picked, worded for that role */
   const chip=(type,name,p,on,lang)=>`
       <label class="pp-chip"><input type="${type}" name="${name}" value="${p.k}"${on?' checked':''}><span><b>${esc(tx(lang,p.ko,p.en))}</b><small>${esc(tx(lang,p.subKo,p.subEn))}</small></span></label>`;
+  /* AP: which course the reader takes (Physics 1, 2, C: Mechanics, C: E&M; any of them). Asked under the goals once AP is
+     picked; today's problems then come from those tracks only (practice-tools.js levelFor reads hlApCourse). */
+  const AP_COURSES=[{k:'ap1',ko:'AP Physics 1',en:'AP Physics 1',subKo:'대수 기반 역학',subEn:'Algebra-based mechanics'},
+    {k:'ap2',ko:'AP Physics 2',en:'AP Physics 2',subKo:'유체 · 열 · 전자기 · 광학 · 현대',subEn:'Fluids, thermo, E&M, optics, modern'},
+    {k:'apcm',ko:'AP Physics C: 역학',en:'AP Physics C: Mechanics',subKo:'미적분 기반 역학',subEn:'Calculus-based mechanics'},
+    {k:'apce',ko:'AP Physics C: 전자기',en:'AP Physics C: E&M',subKo:'미적분 기반 전자기',subEn:'Calculus-based electricity and magnetism'}];
+  const AP_KEY='hlApCourse',AP_SET=new Set(AP_COURSES.map(c=>c.k));
+  function readAp(){try{const v=JSON.parse(localStorage.getItem(AP_KEY)||'[]');return Array.isArray(v)?v.filter(k=>AP_SET.has(k)):[];}catch(e){return [];}}
+  function writeAp(list){const v=[...new Set((list||[]).filter(k=>AP_SET.has(k)))];try{if(v.length)localStorage.setItem(AP_KEY,JSON.stringify(v));else localStorage.removeItem(AP_KEY);}catch(e){}return v;}
+  const apIn=box=>[...box.querySelectorAll('input[name=ppap]:checked')].map(i=>i.value);
+  const apHtml=(lang,show)=>{const on=new Set(readAp());
+    return `<div class="pp-ap"${show?'':' hidden'}><p class="pp-ap-q">${esc(tx(lang,'어떤 AP 물리를 준비하나요? (여러 개)','Which AP Physics course? (choose any)'))}</p>
+      <div class="pp-chips">${AP_COURSES.map(c=>chip('checkbox','ppap',c,on.has(c.k),lang)).join('')}</div></div>`;};
+  /* the AP row shows while AP is the goal picked */
+  const apToggle=box=>{const ap=box.querySelector('.pp-ap');if(ap)ap.hidden=box.querySelector('input[name=purpose]:checked')?.value!=='ap';};
   /* the five as the sheet names them: not tied to physics, since the subjects are chosen beside them */
   const TRACK_LABEL={
     school:{ko:'고등학교 물리 (한국 교육과정)',en:'High-school physics (Korean curriculum)',subKo:'통합과학 · 물리학 Ⅰ · Ⅱ, 수능 · 내신 기출',subEn:'Integrated science, Physics I and II, CSAT and school exams'},
@@ -107,9 +122,10 @@
       <fieldset class="pp-step"><legend>${esc(tx(lang,'과목 (여러 개)','Subjects (choose any)'))}</legend>
       <div class="pp-chips pp-subjs">${SUBJECTS.map(p=>chip('checkbox','ppsubj',p,subs.has(p.k),lang)).join('')}</div></fieldset>
       <fieldset class="pp-step"><legend><span data-for="student"${role==='teacher'?' hidden':''}>${esc(tx(lang,'무엇을 준비하나요?','What are you preparing for?'))}</span><span data-for="teacher"${role==='teacher'?'':' hidden'}>${esc(tx(lang,'무엇을 가르치나요?','What do you teach?'))}</span></legend>
-      <div class="pp-chips">${TRACK_GOALS(countryNow(),lang).map(p=>chip('radio','purpose',p,p.k===track,lang)).join('')}</div></fieldset>`;
+      <div class="pp-chips">${TRACK_GOALS(countryNow(),lang).map(p=>chip('radio','purpose',p,p.k===track,lang)).join('')}</div>${apHtml(lang,track==='ap')}</fieldset>`;
   }
   function wireChips(box){
+    box.addEventListener('change',e=>{if(e.target.name==='purpose')apToggle(box);});
     box.querySelectorAll('input[name=pprole]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)box.querySelectorAll('[data-for]').forEach(x=>{x.hidden=x.dataset.for!==r.value;});}));
     const goals=box.querySelector('.pp-goals');if(!goals)return;
     box.querySelectorAll('input[name=pprole]').forEach(r=>r.addEventListener('change',()=>{if(!goals||!r.checked)return;goals.hidden=false;
@@ -176,6 +192,7 @@
         <div class="pp-chips pp-subjs">${SUBJECTS.map(p=>chip('checkbox','ppsubj',p,subs.has(p.k),lang)).join('')}</div></fieldset>
       <fieldset class="pp-step" data-step="3"><legend><span data-for="student">${T('무엇을 준비하나요?','What are you preparing for?')}</span><span data-for="teacher" hidden>${T('무엇을 가르치나요?','What do you teach?')}</span></legend>
         <div class="pp-chips pp-tracks"></div>
+        ${apHtml(lang,false)}
         <p class="pp-sub" data-for="student">${T('고른 목표에 맞춰 오늘의 문제가 나오고, 같은 목표를 고른 사람끼리 레이팅 순위를 겨룹니다. 목표는 나중에 설정 → 학습에서 바꿀 수 있고, 바꾸면 지금 레이팅을 바탕으로 새 목표의 시작 레이팅을 정합니다.','Today\'s problems follow the goal you pick, and you are ranked against others with the same goal. You can change it later in Settings → Learning; your current rating then sets your starting rating at the new goal.')}</p></fieldset>
       <p class="pp-need" role="alert" hidden></p>
       </div>
@@ -197,7 +214,7 @@
       box.querySelector('.pp-lead').hidden=step>first;
       /* the goals follow the country chosen in the first step */
       if(step===LAST){const tb=box.querySelector('.pp-tracks'),was=tb.querySelector('input:checked')?.value||track;
-        tb.innerHTML=TRACK_GOALS(countryNow(),lang).map(p=>chip('radio','purpose',p,p.k===was,lang)).join('');}
+        tb.innerHTML=TRACK_GOALS(countryNow(),lang).map(p=>chip('radio','purpose',p,p.k===was,lang)).join('');apToggle(box);}
       need.hidden=true;try{localStorage.setItem(STEP_KEY,String(step));}catch(e){}
       setTimeout(()=>{const x=box.querySelector(`.pp-step[data-step="${step}"] input:checked`)||box.querySelector(`.pp-step[data-step="${step}"] input,.pp-step[data-step="${step}"] select`);x&&x.focus();},0);
     }
@@ -215,10 +232,12 @@
       if(step===2){if(!box.querySelector('input[name=ppsubj]:checked'))return missing(tx(lang,'과목을 하나 이상 골라 주세요.','Please pick at least one subject.'));step=3;paint();return;}
       const t=box.querySelector('input[name=purpose]:checked')?.value;
       if(!t)return missing(tx(lang,'하나를 골라 주세요. 오늘의 문제가 이 수준에서 나옵니다.','Please pick one. Today’s problems come from it.'));
-      writeLevel(TRACK_LEVEL[t]);
+      if(t==='ap'&&!apIn(box).length)return missing(tx(lang,'AP 과목을 하나 이상 골라 주세요.','Please pick at least one AP course.'));
+      writeLevel(TRACK_LEVEL[t]);if(t==='ap')writeAp(apIn(box));
       const list=write(chosenIn(form));applySubjects(list);try{localStorage.removeItem(STEP_KEY);}catch(x){}
       close();onSave&&onSave(list,{level:readLevel()});
     };
+    form.addEventListener('change',e=>{if(e.target.name==='purpose')apToggle(box);});
     /* the country suggests a language (only until the reader picks one themselves) */
     let langTouched=false;box.querySelectorAll('input[name=pplang]').forEach(r=>r.addEventListener('change',()=>{langTouched=true;}));
     form.addEventListener('change',e=>{if(langTouched||!e.target.matches('select,[name=country]'))return;const c=readCountry()?.country;const want=c&&langFor(c);
@@ -250,11 +269,11 @@
   function wireSettings(form,lang,onSave){
     if(!form)return;wireChips(form);
     form.onsubmit=async e=>{e.preventDefault();const out=form.querySelector('.cmerr');out.classList.remove('set-ok');out.textContent='';
-      const list=write(chosenIn(form));applySubjects(list);const t=trackOf(list);if(t)writeLevel(TRACK_LEVEL[t]);
+      const list=write(chosenIn(form));applySubjects(list);const t=trackOf(list);if(t)writeLevel(TRACK_LEVEL[t]);if(t==='ap')writeAp(apIn(form));
       try{if(onSave)await onSave(list);out.classList.add('set-ok');out.textContent=tx(lang,'저장했습니다.','Saved.');}catch(er){out.textContent=String(er&&er.message||er);}};
   }
 
-  const api={PURPOSES:P,ROLES,GOALS,SUBJECTS,TRACKS,tracksFor,TRACK_GOALS,TRACK_LEVEL,subjectsOf,countryKept,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
+  const api={AP_COURSES,readAp,writeAp,PURPOSES:P,ROLES,GOALS,SUBJECTS,TRACKS,tracksFor,TRACK_GOALS,TRACK_LEVEL,subjectsOf,countryKept,LEVELS,LEVEL_GOALS,COUNTRY_LANG,langFor,readLevel,writeLevel,KEYS,clean,read,write,asked,markAsked,chipsHtml,chosenIn,openWelcome,homeHtml,askRowHtml,settingsHtml,wireSettings};
   if(typeof window!=='undefined')window.HL_PURPOSE=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

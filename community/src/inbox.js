@@ -4,6 +4,7 @@
    What is "new" is what came after the member last opened the list (inbox_reads).
    Routes (signed in):
      GET  /api/me/inbox       → {tokens, unread, read_at, items:[{kind,at,...}]}
+     kinds: comment, reply, class, assignment, notice (site notices), achievement, token
      POST /api/me/inbox/read  → {ok:true, read_at} */
 import { tokensOf } from './lab-tokens.js';
 
@@ -47,7 +48,7 @@ export function createInboxRouter({ HttpError, needUser, now }) {
     const from = t - INBOX_DAYS * 86400;
     const readRow = await env.DB.prepare('SELECT read_at FROM inbox_reads WHERE user_id=?').bind(me.id).first();
     const readAt = readRow ? readRow.read_at : from;
-    const [comments, replies, classes, ledger] = await Promise.all([
+    const [comments, replies, classes, ledger, notices, achs] = await Promise.all([
       rows(env, `SELECT c.created_at AS at,c.post_id,p.board,p.title,substr(c.body,1,120) AS body,u.nickname
         FROM comments c JOIN posts p ON p.id=c.post_id JOIN users u ON u.id=c.user_id
         WHERE p.user_id=? AND c.user_id<>? AND c.created_at>? ORDER BY c.id DESC LIMIT 30`, me.id, me.id, from),
@@ -58,11 +59,15 @@ export function createInboxRouter({ HttpError, needUser, now }) {
         FROM class_posts cp JOIN class_members cm ON cm.class_id=cp.class_id AND cm.user_id=? JOIN classes cl ON cl.id=cp.class_id
         WHERE cp.author_id<>? AND cp.created_at>? ORDER BY cp.id DESC LIMIT 20`, me.id, me.id, from),
       rows(env, `SELECT created_at AS at,delta,reason FROM lab_ledger WHERE user_id=? AND created_at>? ORDER BY id DESC LIMIT 30`, me.id, from),
+      rows(env, `SELECT id,created_at AS at,board,title FROM posts WHERE tag='notice' AND created_at>? ORDER BY id DESC LIMIT 10`, from),
+      rows(env, `SELECT ach_id,earned_at AS at FROM user_achievements WHERE user_id=? AND earned_at>? ORDER BY earned_at DESC LIMIT 20`, me.id, from),
     ]);
     const lists = [
       comments.map(r => ({ kind: 'comment', at: r.at, post_id: r.post_id, board: r.board, title: snip(r.title, 60), text: snip(r.body), who: r.nickname || '' })),
       replies.map(r => ({ kind: 'reply', at: r.at, post_id: r.post_id, board: r.board, title: snip(r.title, 60), text: snip(r.body), who: r.nickname || '' })),
       classes.map(r => ({ kind: r.assignment_id ? 'assignment' : 'class', at: r.at, class_id: r.class_id, title: snip(r.name, 60), text: snip(r.body) })),
+      notices.map(r => ({ kind: 'notice', at: r.at, post_id: r.id, board: r.board, title: snip(r.title, 80) })),
+      achs.map(r => ({ kind: 'achievement', at: r.at, ach_id: String(r.ach_id || '').slice(0, 40) })),
       ledger.map(r => ({ kind: 'token', at: r.at, delta: Math.round((Number(r.delta) || 0) * 10) / 10, reason: String(r.reason || '').slice(0, 24) })),
     ];
     const { items, unread } = mergeItems(lists, readAt);

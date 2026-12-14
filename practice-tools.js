@@ -120,7 +120,12 @@
   /* high school differs by country: Korea (or no country yet) the Korean exams; India JEE; anywhere else the school-level
      problems (AP 1, 2, C) inside that country's syllabus (learn-path.js CURRICULA; cur = its name), or AP 1 and 2 where
      the site has no syllabus for it. practice.js levelItems loads them as the virtual track 'cur'. */
+  /* AP: the courses the reader picked (purpose.js, hlApCourse); none picked → all four */
+  const AP_NAMES={ap1:['AP Physics 1','AP Physics 1'],ap2:['AP Physics 2','AP Physics 2'],apcm:['AP Physics C: 역학','AP Physics C: Mechanics'],apce:['AP Physics C: 전자기','AP Physics C: E&M']};
+  const apCourses=()=>{try{const v=JSON.parse(localStorage.getItem('hlApCourse')||'[]');return Array.isArray(v)?v.filter(k=>AP_NAMES[k]):[];}catch(e){return [];}};
   const levelFor=(L,country,cur)=>{
+    if(L.key==='L2'){const ap=typeof localStorage!=='undefined'?apCourses():[];if(!ap.length)return L;
+      return {...L,tracks:L.tracks.filter(k=>ap.includes(k)),has:{ko:[ap.map(k=>AP_NAMES[k][0]).join(' · ')],en:[ap.map(k=>AP_NAMES[k][1]).join(', ')]}};}
     if(L.key!=='L1'||!country||country==='KR')return L;
     if(country==='IN'&&L.tracksIn)return {...L,name:L.nameIn||L.name,tracks:L.tracksIn,calc:L.calcIn,has:L.hasIn||L.has};
     const n=cur?.name;
