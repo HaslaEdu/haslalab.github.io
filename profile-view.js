@@ -150,6 +150,7 @@
   const goalKind=(level,country)=>level==='L2'?'ap':level==='L1'&&(country==='KR'||!country)?'csat':level==='L3'?'contest':level==='L4'?'olympiad':null;
   const bandOf=(b,r)=>{let v=b[0][1];for(const [lo,x] of b)if(r>=lo)v=x;return v;};
   function goalEstimate(map,level,country,lang){
+    if(level==='L1'&&country==='IN')return jeeEstimate(map);
     const kind=goalKind(level,country),g=kind&&GOAL_BANDS[kind];if(!g)return null;
     const sums=(map||[]).map(a=>a.sum).filter(Boolean),n=(map||[]).reduce((t,a)=>t+a.rows.reduce((u,r)=>u+(Number(r.k?.n)||0),0),0);
     if(!sums.length)return null;
@@ -160,7 +161,57 @@
     const a=g[L](lo),b=g[L](hi);
     return{kind,r,rd:d,n,mid,text:a===b?a:kind==='csat'?(L==='ko'?`물리학Ⅰ ${hi}~${lo}등급`:`CSAT Physics I grade ${hi}–${lo}`):kind==='ap'?(L==='ko'?`AP ${lo}~${hi}점`:`AP score ${lo}–${hi}`):`${a} ~ ${b}`};
   }
+  /* ── JEE Main physics: 25 questions, +4 / −1, out of 100. Each topic's share of the paper (a reading of recent papers,
+     scaled to 25) meets the learner's rating for that topic (or its branch's, or the whole map's, each less sure) and a
+     spread of question difficulty; a question is answered when that is worth it (4p − (1 − p) > 0) and skipped otherwise.
+     The range takes in both the rating's ± and the luck of 25 questions. Percentile and rank are not shown: NTA reads them
+     per shift and from all three subjects. ── */
+  const JEE_SHARE={'mechanics/kinematics':1,'mechanics/newton':1,'mechanics/energy':1,'mechanics/momentum':1,'mechanics/circular':0.5,'mechanics/gravitation':1,
+    'mechanics/statics':0.5,'mechanics/rigid_body':2,'mechanics/fluids':1,'waves/shm':1,'waves/wave_motion':1,'optics/refraction':1,'optics/lenses':1,'optics/interference':1,
+    'em/electrostatics':1.5,'em/capacitors':1,'em/dc_circuits':1.5,'em/magnetic_field':1,'em/lorentz':0.5,'em/induction':1,'em/ac_circuits':0.5,'em/em_waves':0.5,
+    'em/magnetic_materials':0.5,'thermal/ideal_gas':0.5,'thermal/first_law':1,'thermal/heat_transfer':0.5,'thermal/kinetic_theory':1,
+    'modern/photon':1,'modern/matter_waves':0.5,'modern/atoms':1,'modern/nuclear':1,'modern/solids':1,'experiment/uncertainty':1};
+  const JEE_Q=25,JEE_MIX=[[1400,0.3],[1550,0.45],[1700,0.25]];
+  const jeeQ=r=>{let m=0,v=0;for(const [d,w] of JEE_MIX){const p=1/(1+10**((d-r)/400)),ev=5*p-1;if(ev>0){m+=w*ev;v+=w*25*p*(1-p);}}return{m,v};};
+  function jeeEstimate(map){
+    const areas=new Map((map||[]).map(a=>[a.key,a])),all=(map||[]).map(a=>a.sum).filter(Boolean);
+    const n=(map||[]).reduce((t,a)=>t+a.rows.reduce((u,r)=>u+(Number(r.k?.n)||0),0),0);
+    if(!all.length)return null;
+    let w=0,sum=0;for(const x of all){w+=x.measured;sum+=x.measured*x.rating;}const overall=sum/w;
+    const total=Object.values(JEE_SHARE).reduce((a,b)=>a+b,0),topics=[];
+    for(const [unit,share] of Object.entries(JEE_SHARE)){
+      const [ak]=unit.split('/'),a=areas.get(ak),row=a?.rows.find(r=>r.unit===unit);
+      let r,rd,known=true;
+      if(row?.k&&(Number(row.k.n)||0)>0){r=Number(row.k.rating);rd=row.rd;}
+      else if(a?.sum){r=a.sum.rating;rd=Math.min(RD_MAX,a.sum.rd+80);known=false;}
+      else{r=overall;rd=RD_MAX;known=false;}
+      topics.push({unit,name:row?.name||unit,q:share*JEE_Q/total,r,rd,known});
+    }
+    const at=dr=>{let m=0,v=0;for(const t of topics){const x=jeeQ(t.r+dr*t.rd);m+=t.q*x.m;v+=t.q*x.v;}return{m,v};};
+    const mid=at(0),lo=at(-1),hi=at(1),clamp=x=>Math.max(0,Math.min(100,Math.round(x)));
+    const cover=topics.filter(t=>t.known).reduce((a,t)=>a+t.q,0)/JEE_Q;
+    /* where the marks are: a topic's share × what 100 more rating there would add */
+    const gains=topics.map(t=>({...t,gain:t.q*(jeeQ(t.r+100).m-jeeQ(t.r).m)})).sort((a,b)=>b.gain-a.gain).slice(0,3);
+    /* one standard deviation each way: the rating's and the paper's luck, put together. Moving every topic by its ± at once
+       is the worst case; the topics' errors are partly their own, so half of that half-gap is taken */
+    const sd=Math.sqrt(((hi.m-lo.m)/4)**2+mid.v);
+    return{kind:'jee',n,mid:clamp(mid.m),lo:clamp(mid.m-sd),hi:clamp(mid.m+sd),cover,sure:cover>=0.5&&n>=40,gains};
+  }
+  function jeeHtml(est,lang){
+    const ko=lang!=='en',nm=v=>typeof v==='object'?(v[ko?'ko':'en']||v.ko):v;
+    if(!est)return '';
+    if(est.n<10)return `<p class="pv-goal">${ko?'JEE Main 물리 예상':'JEE Main Physics'}: <span>${ko?`측정 중 · ${10-est.n}문제 더 풀면 보여 드려요`:`Measuring · ${10-est.n} more answers to show it`}</span></p>`;
+    const pct=x=>Math.round(x*100);
+    return `<div class="pv-jee"><p class="pv-jee-h">${ko?'JEE Main 물리 예상 점수':'JEE Main Physics, estimated'}</p>
+      <p class="pv-jee-n"><b>${est.lo}–${est.hi}</b><span>/ 100</span>${est.sure?'':`<em>${ko?'아직 불확실':'low confidence'}</em>`}</p>
+      <p class="pv-jee-mid">${ko?`가장 가능성 높은 점수 ${est.mid}점 · 출제 비중의 ${pct(est.cover)}%를 직접 측정했어요`:`Most likely ${est.mid} · ${pct(est.cover)}% of the paper's weight measured directly`}</p>
+      <div class="pv-jee-bar" aria-hidden="true"><i style="left:${est.lo}%;width:${Math.max(1,est.hi-est.lo)}%"></i><b style="left:${est.mid}%"></b></div>
+      <p class="pv-jee-g">${ko?'점수 올리기 좋은 단원':'Where the marks are'}</p>
+      <ul class="pv-jee-list">${est.gains.map(g=>`<li><a href="#/learn/practice?unit=${encodeURIComponent(g.unit)}"><span>${esc(nm(g.name))}${g.known?'':` <small>${ko?'아직 모름':'not measured'}</small>`}</span><b>+${g.gain.toFixed(1)}${ko?'점':''}</b></a></li>`).join('')}</ul>
+      <p class="pv-note">${ko?'25문항, 맞으면 +4 · 틀리면 −1, 자신 없는 문제는 비운다고 보고 계산했어요. 오른쪽 숫자는 그 단원 레이팅이 100 오를 때 늘어나는 점수예요. 백분위와 등수는 응시 회차와 세 과목 합계로 정해져서 여기서는 보여 드리지 않아요.':'25 questions, +4 / −1, skipping the ones not worth a guess. The number on the right is what 100 more rating in that topic adds. Percentile and rank depend on your shift and all three subjects, so they are not shown here.'}</p></div>`;
+  }
   function goalHtml(est,lang){
+    if(est&&est.kind==='jee')return jeeHtml(est,lang);
     if(!est)return '';const ko=lang!=='en';
     const body=est.text?`<b>${esc(est.text)}</b> <small>${ko?'추정':'estimate'}</small>`:`<span>${ko?`측정 중 · ${10-est.n}문제 더 풀면 보여 드려요`:`Measuring · ${10-est.n} more answers to show it`}</span>`;
     return `<p class="pv-goal">${ko?'목표 기준 예상':'On your goal'}: ${body}</p>`;
@@ -253,5 +304,5 @@
     return{streak,counts,binary,skills};
   }
 
-  return{skillRD,skillStage,skillMap,skillMapHtml,goalTarget,goalEstimate,goalHtml,GOAL_BANDS,addDays,weekOf,kstDay,streaks,grid,LEVEL,heatmapSvg,ratingSvg,skillRows,skillsHtml,badges,badgesHtml,mergePractice,localPractice,todayHtml,activityHtml,mountMe};
+  return{skillRD,skillStage,skillMap,skillMapHtml,goalTarget,goalEstimate,goalHtml,GOAL_BANDS,jeeEstimate,JEE_SHARE,addDays,weekOf,kstDay,streaks,grid,LEVEL,heatmapSvg,ratingSvg,skillRows,skillsHtml,badges,badgesHtml,mergePractice,localPractice,todayHtml,activityHtml,mountMe};
 });
