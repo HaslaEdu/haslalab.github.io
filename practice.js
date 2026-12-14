@@ -771,7 +771,9 @@
     const m=String(item.id).match(/^(.*)-Q([0-9A-Za-z.]+)$/),base=m?m[1]:item.id,key=dir+'/'+base;
     if(!paperTexts.has(key))paperTexts.set(key,fetch('practice/'+dir+'/'+encodeURIComponent(base)+'.json').then(r=>r.ok?r.json():null).catch(()=>null));
     const d=await paperTexts.get(key);if(!d||!d.problems?.length)return '';
-    const probs=m?d.problems.filter(p=>p.n===m[2]):d.problems;if(!probs.length)return '';
+    /* problem n, or "9.1" for 1 where the paper numbers its problems by grade (rupho: 9.1 … 11.5) */
+    let probs=m?d.problems.filter(p=>p.n===m[2]):d.problems;
+    if(m&&!probs.length)probs=d.problems.filter(p=>String(p.n).split('.').pop()===m[2]);if(!probs.length)return '';
     const has=l=>probs.every(p=>p.blocks.every(b=>typeof b.text[l]==='string'));
     const lang=[state.lang,'en',d.src,'ko'].find(has);if(!lang)return '';
     /* a figure redrawn with its labels in the reader's language, else in English when the paper's own language isn't theirs */
@@ -805,6 +807,19 @@
   /* "I can't solve this": the solution in the page, in the reader's language. The solution's text
      (practice/paper-sol/<paper>.json, the same layout as paper-text) when it is written out, else the solution PDF in
      the reader's language drawn here; the working box goes away (there is nothing left to hand in) */
+  /* a transcribed competition problem (practice/contest/<key>.json: its paper pdf and number key) to its solution's text:
+     the solutions are filed per paper (baupc-1995-T, problem 1), per problem (opho-2022-2, physcup-2012-T1) or per
+     round (opho-2025-Ti1 for the paper opho-2025-T1i); practice/paper-sol/index.json lists each file's problems */
+  let solIndex=null;
+  async function contestSolId(pdf,key){
+    solIndex||=fetch('practice/paper-sol/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+    const idx=await solIndex,k=String(key??''),bare=x=>String(x).replace(/^[TP]/,'').replace(/^0+(?=.)/,''),nk=bare(k);
+    if(!pdf||!idx)return '';
+    for(const f of [pdf,pdf+k,pdf.replace(/-T$/,'-')+k,pdf.replace(/-T(\d*)i$/,'-Ti')+nk,pdf+nk]){
+      const ns=idx[f];if(!Array.isArray(ns)||!ns.length)continue;
+      const n=ns.find(n=>n===k||bare(n)===nk)??(ns.length===1?ns[0]:null);if(n!=null)return f+'-Q'+n;}
+    return '';
+  }
   async function showSolution(item,pdfs){
     for(const id of ['writeBtn','written'])if($(id))$(id).hidden=true;
     const box=$('feedback');if(!box)return;
@@ -985,7 +1000,7 @@
     else if($('giveup'))$('giveup').onclick=()=>{if(s?.answered||W.locked)return;if(s)s.answered=true;W.locked=true;stopPace(paceItem);
       noteOutcome({id:doneId,kind:'contest',c:key},'wrong');saved.contest.done[doneId]=0;record(doneId,'contest',skillUnit,c.step,'giveup');if(s?.diag)diagStep(s,0,item);save();
       ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});
-      ready(false);showSolution({id:''},sols);$('next').focus();reportHeight();};
+      ready(false);contestSolId(item?.pdf,item?.key).catch(()=>'').then(id=>showSolution({id},sols));$('next').focus();reportHeight();};
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
 
