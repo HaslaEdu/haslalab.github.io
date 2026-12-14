@@ -6,7 +6,12 @@ import android.os.Bundle;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
+import android.view.View;
 import androidx.activity.EdgeToEdge;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
@@ -34,6 +39,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        keepOutOfSystemBars();
         final Bridge b = getBridge();
         if (b != null) {
             b.setWebViewClient(new Client(b));
@@ -42,6 +48,24 @@ public class MainActivity extends BridgeActivity {
             android.webkit.WebSettings ws = b.getWebView().getSettings();
             ws.setTextZoom(Math.min(ws.getTextZoom(), 115));
         }
+    }
+
+    /* The screens are laid out between the status bar and the navigation bar, whatever the phone (the WebView does not
+       report those bars to the page on every Android version, so the page cannot keep its menu clear of them itself).
+       The bars sit on the app's dark purple, with light icons; with the keyboard up, the screen ends above it.
+       Capacitor's own handling is off (capacitor.config.json, SystemBars.insetsHandling "disable"). */
+    private void keepOutOfSystemBars() {
+        getWindow().getDecorView().setBackgroundColor(0xFF1F1835);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(false);
+        View content = findViewById(android.R.id.content);
+        ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(content);
     }
 
     private boolean inApp(String path) {

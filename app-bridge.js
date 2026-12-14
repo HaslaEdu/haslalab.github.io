@@ -12,6 +12,8 @@
   if (!C || typeof C.isNativePlatform !== "function" || !C.isNativePlatform()) return;
   var P = C.Plugins || {}, App = P.App, Browser = P.Browser, LN = P.LocalNotifications;
   document.documentElement.classList.add("in-app");
+  /* a phone screen never scrolls sideways: a row that is still too wide is cut at the edge, not the whole screen shifted */
+  (function () { var st = document.createElement("style"); st.textContent = "html.in-app,html.in-app body{overflow-x:clip;max-width:100vw}"; (document.head || document.documentElement).appendChild(st); })();
 
   /* ── the loading screen: it takes over from the native splash (same purple, same mark) with a light circling the mark,
      as HaslaEdu's 하슬라논술 shows a light running along its loading line, and fades once the first screen is drawn
