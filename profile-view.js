@@ -139,6 +139,32 @@
     }
     return out.sort((a,b)=>(b.sum?b.sum.measured:0)-(a.sum?a.sum.measured:0));
   }
+  /* ── the goal's score, estimated from the topic ratings: a rough reading of the rating on the goal's own scale (AP 1–5,
+     수능 물리학Ⅰ 등급, contest and olympiad bands). Bands are on the unit rating scale (1000 + 100·step) and are a guess,
+     not a published conversion; the ± range is read on both ends and both are shown when they differ ── */
+  const GOAL_BANDS={
+    ap:{ko:v=>`AP ${v}점`,en:v=>`AP score ${v}`,b:[[0,1],[1350,2],[1450,3],[1550,4],[1650,5]]},
+    csat:{ko:v=>`물리학Ⅰ ${v}등급`,en:v=>`CSAT Physics I grade ${v}`,b:[[0,9],[1300,8],[1350,7],[1400,6],[1450,5],[1500,4],[1550,3],[1600,2],[1650,1]]},
+    contest:{ko:v=>['F=ma 기준선 아래','F=ma 기준선 근처','USAPhO 진출 수준','USAPhO 상위권'][v],en:v=>['Below the F=ma cut','Near the F=ma cut','USAPhO qualifier level','USAPhO top level'][v],b:[[0,0],[1550,1],[1650,2],[1750,3]]},
+    olympiad:{ko:v=>['국가 1차 수준','국가 선발 최종 수준','IPhO 장려 수준','IPhO 동메달 수준','IPhO 은메달 수준','IPhO 금메달 수준'][v],en:v=>['National first round','National team selection','IPhO honourable mention','IPhO bronze','IPhO silver','IPhO gold'][v],b:[[0,0],[1650,1],[1750,2],[1820,3],[1870,4],[1920,5]]}};
+  const goalKind=(level,country)=>level==='L2'?'ap':level==='L1'&&(country==='KR'||!country)?'csat':level==='L3'?'contest':level==='L4'?'olympiad':null;
+  const bandOf=(b,r)=>{let v=b[0][1];for(const [lo,x] of b)if(r>=lo)v=x;return v;};
+  function goalEstimate(map,level,country,lang){
+    const kind=goalKind(level,country),g=kind&&GOAL_BANDS[kind];if(!g)return null;
+    const sums=(map||[]).map(a=>a.sum).filter(Boolean),n=(map||[]).reduce((t,a)=>t+a.rows.reduce((u,r)=>u+(Number(r.k?.n)||0),0),0);
+    if(!sums.length)return null;
+    let w=0,sum=0,rd=0;for(const x of sums){const wi=x.measured;w+=wi;sum+=wi*x.rating;rd+=wi*x.rd;}
+    const r=Math.round(sum/w),d=Math.round(rd/w),L=lang==='en'?'en':'ko';
+    if(n<10)return{kind,r,rd:d,n,text:null};
+    const lo=bandOf(g.b,r-d),hi=bandOf(g.b,r+d),mid=bandOf(g.b,r);
+    const a=g[L](lo),b=g[L](hi);
+    return{kind,r,rd:d,n,mid,text:a===b?a:kind==='csat'?(L==='ko'?`물리학Ⅰ ${hi}~${lo}등급`:`CSAT Physics I grade ${hi}–${lo}`):kind==='ap'?(L==='ko'?`AP ${lo}~${hi}점`:`AP score ${lo}–${hi}`):`${a} ~ ${b}`};
+  }
+  function goalHtml(est,lang){
+    if(!est)return '';const ko=lang!=='en';
+    const body=est.text?`<b>${esc(est.text)}</b> <small>${ko?'추정':'estimate'}</small>`:`<span>${ko?`측정 중 · ${10-est.n}문제 더 풀면 보여 드려요`:`Measuring · ${10-est.n} more answers to show it`}</span>`;
+    return `<p class="pv-goal">${ko?'목표 기준 예상':'On your goal'}: ${body}</p>`;
+  }
   function skillMapHtml(map,lang){
     const ko=lang!=='en',nm=v=>typeof v==='object'?(v[ko?'ko':'en']||v.ko):v,S=STAGES[ko?'ko':'en'];
     if(!map.length)return '';
@@ -219,12 +245,13 @@
     let level='L4';try{level=storage?.getItem?.('hlStudyLevel')||level;}catch(e){}
     try{const w=typeof window!=='undefined'&&window.HL_PURPOSE;if(w)level=w.readLevel()||level;}catch(e){}
     const map=skillMap(state?.skills||practice.skills,paths,{level});
-    put('meSkills',map.some(a=>a.sum)?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'주제별 실력':'Skills by topic'}</h2><a href="#/learn/roadmap">${ko?'로드맵':'Roadmap'}</a></div><p class="pv-note">${ko?'± 범위는 아직 확실하지 않은 정도입니다. 많이 풀수록 줄어들고, 오래 안 풀면 다시 늘어납니다. 단계는 고른 목표 기준입니다.':'± is how unsure the rating still is: it narrows as you answer and widens after weeks away. Stages are measured against your goal.'}</p>${skillMapHtml(map,lang)}</section>`:skills.length?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'단원별 실력':'Skills by unit'}</h2></div>${skillsHtml(skills,lang)}</section>`:'');
+    let country='';try{country=storage?.getItem?.('hlCountry')||'';}catch(e){}
+    put('meSkills',map.some(a=>a.sum)?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'주제별 실력':'Skills by topic'}</h2><a href="#/learn/roadmap">${ko?'로드맵':'Roadmap'}</a></div>${goalHtml(goalEstimate(map,level,country,lang),lang)}<p class="pv-note">${ko?'± 범위는 아직 확실하지 않은 정도입니다. 많이 풀수록 줄어들고, 오래 안 풀면 다시 늘어납니다. 단계는 고른 목표 기준입니다.':'± is how unsure the rating still is: it narrows as you answer and widens after weeks away. Stages are measured against your goal.'}</p>${skillMapHtml(map,lang)}</section>`:skills.length?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'단원별 실력':'Skills by unit'}</h2></div>${skillsHtml(skills,lang)}</section>`:'');
     put('meBadges',`<section class="ds-card" aria-labelledby="pvBgH"><div class="ds-card-h"><h2 id="pvBgH">${ko?'배지':'Badges'}</h2></div>${badgesHtml(badges({best:streak.best,solved,monthly,league,leagueName},lang),lang)}</section>`);
     /* the rating graph goes in the rating card, when the server has the history */
     if(activity&&Array.isArray(activity.rating_history))put('meRatingGraph',ratingSvg(activity.rating_history,overview?.stats?.tierAt,tierName,lang));
     return{streak,counts,binary,skills};
   }
 
-  return{skillRD,skillStage,skillMap,skillMapHtml,goalTarget,addDays,weekOf,kstDay,streaks,grid,LEVEL,heatmapSvg,ratingSvg,skillRows,skillsHtml,badges,badgesHtml,mergePractice,localPractice,todayHtml,activityHtml,mountMe};
+  return{skillRD,skillStage,skillMap,skillMapHtml,goalTarget,goalEstimate,goalHtml,GOAL_BANDS,addDays,weekOf,kstDay,streaks,grid,LEVEL,heatmapSvg,ratingSvg,skillRows,skillsHtml,badges,badgesHtml,mergePractice,localPractice,todayHtml,activityHtml,mountMe};
 });
