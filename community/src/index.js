@@ -34,6 +34,7 @@ import { createPracticeRouter, ensurePracticeSchema, itemPriorReport } from './p
 import { createLearnerRouter, ensureLearnerSchema, learnerDeletion, listLearnerCountries } from './learner-profile.js';
 import { createAchievementRouter, ensureAchSchema } from './achievements.js';
 import { createCheckinRouter, ensureCheckinSchema, checkinDeletion } from './checkin.js';
+import { createAiChatsRouter, ensureAiChatsSchema, aiChatsDeletion } from './ai-chats.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
 import { createCommunityTranslate, postLang } from './community-translate.js';
@@ -292,6 +293,7 @@ const problemsetRouter = createProblemsetRouter({needUser, limit, now, bad});
 const learnerRouter = createLearnerRouter({HttpError, needUser, limit, now, bad});
 const achievementRouter = createAchievementRouter({HttpError, needUser, limit, now});
 const checkinRouter = createCheckinRouter({HttpError, needUser, limit, now});
+const aiChatsRouter = createAiChatsRouter({HttpError, needUser, limit, now});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
 const communityTranslate = createCommunityTranslate({HttpError, limit, now, bad, clientIp});
@@ -586,8 +588,10 @@ async function handle(req, env, url, ctx) {
     await ensureBadgeSchema(env);
     await ensureAchSchema(env);
     await ensureCheckinSchema(env);
+    await ensureAiChatsSchema(env);
     await env.DB.batch([
       ...checkinDeletion(env, me.id),
+      ...aiChatsDeletion(env, me.id),
       learnerDeletion(env, me.id),
       env.DB.prepare("DELETE FROM user_achievements WHERE user_id=?").bind(me.id),
       ...growthDeletion(env, me.id),
@@ -935,6 +939,8 @@ async function handle(req, env, url, ctx) {
   if (learner !== undefined) return learner;
   const checkin = await checkinRouter(p, m, body, me, env);
   if (checkin !== undefined) return checkin;
+  const aiChats = await aiChatsRouter(p, m, body, me, env, url);
+  if (aiChats !== undefined) return aiChats;
   const ach = await achievementRouter(p, m, body, me, req, env);
   if (ach !== undefined) return ach;
   const league = await leagueRouter(p, m, body, me, req, env, url);

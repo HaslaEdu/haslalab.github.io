@@ -1265,7 +1265,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=ef3268559874"></script>
+<script src="ai-chat.js?v=690190747e8d"></script>
 <script src="haneul.js?v=d81c596ff1ce"></script>
 <script src="scan.js?v=630379c3dfdc"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
@@ -5532,6 +5532,38 @@ const learnPart=key=>learnParts().find(p=>p.key===key);
    - returning (signed in, or practice days on this device): today's streak and goal with one button, the things to
      do that apply, and the newest papers. The signed-in parts are filled after the first paint (mountHome). */
 const homeToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+/* app and website show the same progress: on opening (and when the app comes back to the front) a signed-in learner's
+   practice progress on the account joins this device's copy (localStorage hlPractice), with the same merge rule practice.js
+   uses (practice-tools.js accountMerge, loaded here on demand), so Home, Me and the problem lists agree before the
+   practice page is opened. A reset asked on the account is left to practice.js, which drops this device's copy. */
+let practicePullAt=0;
+function loadPracticeTools(){
+  if(window.HL_PRACTICE_TOOLS)return Promise.resolve(window.HL_PRACTICE_TOOLS);
+  return new Promise((ok,no)=>{const s=document.createElement("script");s.src="practice-tools.js?v=6fb6d5768511";s.onload=()=>window.HL_PRACTICE_TOOLS?ok(window.HL_PRACTICE_TOOLS):no(new Error("tools"));s.onerror=no;document.head.append(s);});
+}
+async function pullPracticeFromAccount(force){
+  let tok="";try{tok=typeof cmTok==="function"?cmTok()||"":"";}catch(e){}
+  if(!tok||(!force&&Date.now()-practicePullAt<60000))return;
+  if(/^#\/learn\/(practice|physics)/.test(location.hash))return;   /* practice.js is open and keeps its own copy */
+  practicePullAt=Date.now();
+  try{
+    const [r,H]=await Promise.all([cmApi("GET","/practice/state"),loadPracticeTools()]);
+    if(!r||!r.state||typeof H.accountMerge!=="function")return;
+    const local=homePractice()||{};
+    if((Number(r.state.resetAt)||0)>(local.resetSeen|0))return;
+    const merged={...local,...H.accountMerge(local,r.state)};
+    if(typeof H.skillsMerge==="function"&&Array.isArray(r.skills))merged.skills=H.skillsMerge(local.skills,r.skills);
+    if(r.daily&&typeof r.daily==="object"){merged.dailyR={...(local.dailyR||{})};
+      for(const [lv,d] of Object.entries(r.daily)){if(!(H.DAILY_KEY instanceof RegExp)||!H.DAILY_KEY.test(lv)||!Number.isFinite(d?.rating))continue;
+        const cur=merged.dailyR[lv];if(cur&&(cur.n|0)>(d.n|0))continue;merged.dailyR[lv]={r:d.rating,n:d.n|0,dir:d.dir|0,at:d.updated_at|0};}}
+    localStorage.setItem("hlPractice",JSON.stringify(merged));
+    dispatchEvent(new CustomEvent("hl-practice-synced"));
+  }catch(e){}
+}
+if(typeof document.addEventListener==="function"){
+  setTimeout(()=>pullPracticeFromAccount(true),1200);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullPracticeFromAccount(false);});
+}
 function homePractice(){try{const v=JSON.parse(localStorage.getItem("hlPractice")||"null");return v&&typeof v==="object"?v:null;}catch(e){return null;}}
 function homeReturning(){
   let token="";try{token=typeof cmTok==="function"?cmTok()||"":"";}catch(e){}

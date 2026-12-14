@@ -97,16 +97,62 @@
   };
   const save = () => {
     history = history.slice(-MAX_TURNS);
-    if (!history.length) { if (cur) { chats = chats.filter(c => c.id !== cur); cur = ''; } store(); paintList(); return; }
+    if (!history.length) { if (cur) { cloudDel(cur); chats = chats.filter(c => c.id !== cur); cur = ''; } store(); paintList(); return; }
     if (!cur) cur = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     const c = {id: cur, at: Date.now(), messages: history};
     chats = [c, ...chats.filter(x => x.id !== cur)].slice(0, MAX_CHATS);
-    store(); paintList();
+    store(); paintList(); cloudPush(cur);
   };
   /* switching chats: no keyboard on a touch screen (the reader reads first); on a computer the box takes the typing */
   function openChat(id) { if (busy) return; const c = chats.find(x => x.id === id); cur = c ? id : ''; history = c ? c.messages.slice() : []; store(); paint(); paintList(); if (narrow()) side(false); if (touchy()) input.blur(); else input.focus(); }
   const touchy = () => { try { return matchMedia('(pointer:coarse)').matches || !matchMedia('(hover:hover)').matches; } catch { return false; } };
-  function delChat(id) { if (busy) return; chats = chats.filter(x => x.id !== id); if (id === cur) { cur = ''; history = []; paint(); } store(); paintList(); }
+  function delChat(id) { if (busy) return; cloudDel(id); chats = chats.filter(x => x.id !== id); if (id === cur) { cur = ''; history = []; paint(); } store(); paintList(); }
+  /* the chats follow the account (community ai-chats.js), so the app and the website list the same ones: on opening and
+     when the panel opens, the account's chats join this device's (the newer copy of a chat wins, a chat deleted elsewhere
+     goes), and each change here is sent. Only the text goes up: a photo stays on the device that took it, the other
+     devices show the «사진» marker. */
+  const CHAT_ID = /^c[a-z0-9]{4,30}$/, cloudWait = new Map();
+  let cloudAt = 0;
+  const fromCloud = (list, old) => (Array.isArray(list) ? list : []).filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').map((m, i) => {
+    const x = {...m};
+    if (m.role === 'user') { const o = old && old[i]; x.photos = o && o.content === m.content && Array.isArray(o.photos) ? o.photos : Array.from({length: Math.min(3, m.photos | 0)}, () => ''); if (!x.photos.length) delete x.photos; }
+    return x;
+  }).slice(-MAX_TURNS);
+  function cloudPush(id) {
+    if (!token() || !CHAT_ID.test(id || '')) return;
+    clearTimeout(cloudWait.get(id));
+    cloudWait.set(id, setTimeout(() => {
+      cloudWait.delete(id);
+      const c = chats.find(x => x.id === id); if (!c || !c.messages.length) return;
+      authed('POST', '/api/me/ai-chats/' + id, {at: c.at || Date.now(), messages: c.messages}).catch(() => {});
+    }, 1200));
+  }
+  function cloudDel(id) {
+    if (!token() || !CHAT_ID.test(id || '')) return;
+    clearTimeout(cloudWait.get(id)); cloudWait.delete(id);
+    authed('DELETE', '/api/me/ai-chats/' + id + '?at=' + Date.now()).catch(() => {});
+  }
+  async function cloudPull(force) {
+    if (!token() || busy || (!force && Date.now() - cloudAt < 20000)) return;
+    cloudAt = Date.now();
+    let r; try { r = await authed('GET', '/api/me/ai-chats'); } catch { return; }
+    if (busy || !r || !Array.isArray(r.chats)) return;
+    const dead = new Map((r.deleted || []).filter(d => d && CHAT_ID.test(d.id)).map(d => [d.id, +d.at || 0]));
+    const gone = c => dead.has(c.id) && dead.get(c.id) >= (c.at || 0);
+    chats = chats.filter(c => !gone(c));
+    const there = new Map();
+    for (const sc of r.chats) {
+      if (!sc || !CHAT_ID.test(sc.id) || !Array.isArray(sc.messages)) continue;
+      there.set(sc.id, +sc.at || 0);
+      const mine = chats.find(c => c.id === sc.id);
+      if (!mine) { const messages = fromCloud(sc.messages, null); if (messages.length) chats.push({id: sc.id, at: +sc.at || 0, messages}); }
+      else if ((+sc.at || 0) > (mine.at || 0)) { mine.messages = fromCloud(sc.messages, mine.messages); mine.at = +sc.at || 0; }
+    }
+    for (const c of chats) if (!there.has(c.id) || (c.at || 0) > there.get(c.id)) cloudPush(c.id);
+    chats.sort((a, b) => (b.at || 0) - (a.at || 0)); chats = chats.slice(0, MAX_CHATS);
+    if (cur) { const c = chats.find(x => x.id === cur); if (!c) { cur = ''; history = []; } else history = c.messages.slice(); }
+    store(); paintList(); if (box && box.classList.contains('on')) paint();
+  }
   const narrow = () => matchMedia('(max-width:720px)').matches;
   function side(on) { box.classList.toggle('side', on); try { localStorage.setItem('hlAiSide', on ? '1' : '0'); } catch {} }
   function paintList() {
@@ -659,7 +705,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   const vv = window.visualViewport, keyboard = () => { if (!vv) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); box.style.setProperty('--hlai-kb', (kb > 60 ? kb : 0) + 'px'); };
   function toggle(on) { box.classList.toggle('on', on); btn.style.display = on ? 'none' : '';
     if (vv) for (const ev of ['resize', 'scroll']) on ? vv.addEventListener(ev, keyboard) : vv.removeEventListener(ev, keyboard);
-    if (on) { work = workshopPage(); paintWork(); keyboard(); paint(); readTrain(); input.focus(); } else box.style.removeProperty('--hlai-kb'); }
+    if (on) { work = workshopPage(); paintWork(); keyboard(); paint(); readTrain(); cloudPull(false); input.focus(); } else box.style.removeProperty('--hlai-kb'); }
 
   const sheet = document.createElement('style'); sheet.textContent = css; document.head.appendChild(sheet);
   const btn = document.createElement('button');
@@ -723,6 +769,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
   /* Settings changed the tone or the name */
   addEventListener('hl-haneul-change', () => { style = readTone(); relabel(); });
   addEventListener('storage', e => { if (e.key === 'hlCmTok' && box.classList.contains('on')) { paint(); readTrain(); } });
+  addEventListener('storage', e => { if (e.key === 'hlCmTok' && e.newValue) cloudPull(true); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) cloudPull(false); });
+  setTimeout(() => cloudPull(true), 1500);
   /* the site switches language without a reload (setLang sets <html lang>): every fixed label follows */
   function relabel() {
     const T = t();
