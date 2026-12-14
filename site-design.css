@@ -653,14 +653,24 @@ html[data-theme="dark"] body.hl-site .hlx-done{color:#6fcf97}
   #hlxTabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
   #hlxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   #hlxTabs a[aria-current="page"]{color:var(--hlx-acc);font-weight:600}
-  #hlxTabs .hlx-cam{position:relative;align-self:end;color:var(--graphite)}
-  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:54px;height:54px;margin:-26px auto 0;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);border:3px solid var(--hlx-card)}
-  #hlxTabs .hlx-cam svg{width:25px;height:25px;stroke-width:1.9}
+  html.hlx-has-tabs #hlxTabs{align-items:end}
+  #hlxTabs .hlx-cam{color:var(--graphite);gap:1px}
+  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:46px;height:46px;margin-top:-24px;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 0 0 4px var(--hlx-card),0 3px 10px rgba(0,0,0,.16)}
+  #hlxTabs .hlx-cam svg{width:23px;height:23px;stroke-width:1.9}
   #hlxTabs .hlx-cam:active i{transform:scale(.94)}
-  #hlxTabs .hlx-cam span{margin-top:-4px}
+  #hlxTabs .hlx-cam span{font:10.5px var(--sans);line-height:normal}
   html.hlx-has-tabs body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   html.hlx-has-tabs .hlai-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 }
+/* the first visit to Learn: a card under the Learn bar */
+.lg-intro{position:fixed;z-index:80;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:16px 18px 12px;border-radius:14px;background:var(--hlx-card);color:var(--ink);border:1px solid var(--grid-bold);box-shadow:0 18px 44px -16px rgba(10,15,40,.45);font:14px/1.5 var(--sans)}
+.lg-intro h2{margin:0 0 8px;font:700 16px/1.3 var(--sans)}
+.lg-intro ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lg-intro li{display:grid;grid-template-columns:5.5em 1fr;gap:8px;align-items:baseline}
+.lg-intro li b{color:var(--hlx-acc);font-weight:700}.lg-intro li span{color:var(--graphite)}
+.lg-intro-foot{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0}
+.lg-intro-foot a{color:var(--graphite);font-size:13px}
+.lg-intro-foot button{border:0;border-radius:9px;padding:8px 16px;background:var(--hlx-acc);color:#fff;font:600 13.5px var(--sans);cursor:pointer}
 @media print{#hlxTabs,#hlxSearch,.hlx-dim{display:none!important}}
 
 /* monthly photographed answers: each sent page as in exam/contest grading, the photo beside its recognized text, and an

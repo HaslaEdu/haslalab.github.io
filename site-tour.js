@@ -1,6 +1,6 @@
 /* The first-visit guide: the first time someone opens the site on a device, a few cards point at where things are, each
    with a hand-drawn arrow and a spotlight on the thing it points at. On a computer or a tablet it points at the top menu;
-   on a phone at the bottom tabs (Workshop lives under "나" there). The last card points at Haneul. It runs once per
+   on a phone at the bottom tabs (Learn, the camera, Community, Me). The last card points at Haneul. It runs once per
    device (localStorage hlTourDone, set as soon as it opens), can be skipped at any point (button, Esc or a click outside), and can be run again
    from the home page ("처음이라면 둘러보기"). Steps whose target is not on the page are left out. */
 (function(){
@@ -14,26 +14,30 @@
   const T=()=>ko()?{
       next:'다음',done:'시작하기',skip:'건너뛰기',of:(i,n)=>`${i} / ${n}`,
       practice:['연습','매일 내 레벨에 맞는 문제가 나옵니다. 답을 내면 바로 채점해요.'],
-      learn:['학습','무엇을 어떤 순서로 공부할지 로드맵과 개념 노트, 시뮬레이션이 있어요.'],
+      learnTab:['학습','오늘의 문제, 처음 고른 목표(AP·JEE·올림피아드 등)에 맞춘 문제와 자료, 선생님의 학급 과제가 여기 모여 있어요.'],
+      scan:['사진','모르는 문제를 찍으면 비슷한 문제와 풀이를 찾아 주고, 하늘이가 해설도 해 줘요.'],
+      learn:['학습','처음 고른 목표(AP·JEE·올림피아드 등)에 맞춘 문제와 자료, 학급, 로드맵과 개념 노트가 있어요.'],
       olympiad:['올림피아드','대회 일정과 기출, 월별 문제는 여기에 있어요.'],
       workshop:['워크샵','선생님이라면 여기서 시험지와 학급 과제를 만들 수 있어요.'],
       community:['커뮤니티','풀이를 묻고, 나누고, 함께 공부하는 곳이에요.'],
-      me:['나','내 기록과 설정이 있어요. 휴대폰에서는 워크샵도 여기에 있어요.'],
+      me:['나','내 기록과 설정, 목표 바꾸기가 있어요.'],
       search:['검색','문제, 대회, 페이지를 바로 찾아요.'],
       haneul:['하늘이','막히는 문제가 있으면 하늘이를 눌러 물어보세요. 꾹 누르면 옮길 수 있고, 머리를 문지르면 좋아해요.']
     }:{
       next:'Next',done:'Get started',skip:'Skip',of:(i,n)=>`${i} / ${n}`,
       practice:['Practice','Problems at your level every day, graded the moment you answer.'],
-      learn:['Learn','The roadmap, concept notes and simulations: what to study, in what order.'],
+      learnTab:['Learn','Today\'s problems, problems and materials for the goal you picked (AP, JEE, olympiad...), and your teacher\'s class work.'],
+      scan:['Photo','Snap a problem to find similar ones with solutions, or ask Haneul to explain it.'],
+      learn:['Learn','Problems and materials for your goal (AP, JEE, olympiad...), your classes, the roadmap and concept notes.'],
       olympiad:['Olympiad','Competition calendar, past papers and the monthly problem.'],
       workshop:['Workshop','Teachers make papers and class assignments here.'],
       community:['Community','Ask about a solution, share one, study together.'],
-      me:['Me','Your record and settings. On a phone the Workshop is here too.'],
+      me:['Me','Your record, settings, and where you change your goal.'],
       search:['Search','Find a problem, a competition or a page.'],
       haneul:['Haneul','Stuck? Tap Haneul and ask. Press and hold to move it; rub its head and it is pleased.']};
   function steps(){
     const P=phone(),tab=h=>document.querySelector(`#hlxTabs a[href="${h}"]`),top=h=>document.querySelector(`#nav a[href="${h}"]`);
-    const list=P?[['practice',tab('#/learn/practice')],['learn',tab('#/learn')],['olympiad',tab('#/olympiad')],['community',tab('#/community')],['me',tab('#/me')],['search',document.getElementById('hlxSearch')],['haneul',document.querySelector('.hn')]]
+    const list=P?[['learnTab',tab('#/learn/practice')],['scan',document.querySelector('#hlxTabs .hlx-cam')],['community',tab('#/community')],['me',tab('#/me')],['haneul',document.querySelector('.hn')]]
       :[['practice',top('#/learn/practice')],['learn',top('#/learn')],['olympiad',top('#/olympiad')],['workshop',top('#/workshop')],['community',top('#/community')],['search',document.getElementById('hlxSearch')],['haneul',document.querySelector('.hn')]];
     return list.filter(([,el])=>visible(el));
   }

@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=770c9deab639">
+<link rel="stylesheet" href="site-design.css?v=28d85bc7ee3a">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1270,7 +1270,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="scan.js?v=630379c3dfdc"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=cb80d9e0d8ab"></script>
-<script src="site-tour.js?v=abee40c78ec4"></script>
+<script src="site-tour.js?v=858b80f14108"></script>
 <script>
 "use strict";
 
@@ -11879,6 +11879,29 @@ function paintSectionBar(section){
   /* on a phone the bar scrolls sideways: bring the current item into view */
   const row=bar.firstElementChild,cur=bar.querySelector?.('[aria-current="page"]');
   if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,cur.offsetLeft-row.offsetLeft-(row.clientWidth-cur.offsetWidth)/2);
+  if(section==="learn"&&links.length)learnIntro(bar);
+}
+/* the first time someone opens Learn on this device: a card under the Learn bar says how it is divided — today's
+   problems, the goal they chose at sign-up (AP, JEE, olympiad...) with its own problems and materials, and the classes
+   from their teachers. Once closed (or after a page change) it does not come back (localStorage hlLearnIntro). */
+function learnIntro(bar){
+  if(typeof document.createElement!=="function"||!document.body||document.getElementById("lgIntro"))return;
+  try{if(localStorage.getItem("hlLearnIntro")==="1")return;localStorage.setItem("hlLearnIntro","1");}catch(e){return;}
+  const ko=lang==="ko",g=learnGoalInfo(learnGoal());
+  const goalLine=g?(ko?`처음에 고른 목표 <b>${esc(g.name)}</b>에 맞춘 문제와 자료가 따로 모여 있어요. AP는 고른 과목부터 보여드려요.`:`Problems and materials for the goal you picked, <b>${esc(g.name)}</b>, are gathered in one place. For AP, your courses come first.`)
+    :(ko?"AP·JEE·올림피아드·경시대회 중 목표를 고르면, 그 목표에 맞춘 문제와 자료만 모아서 보여드려요.":"Pick a goal (AP, JEE, olympiad, contests) and the problems and materials for it are gathered in one place.");
+  const box=document.createElement("div");box.id="lgIntro";box.className="lg-intro";box.setAttribute("role","dialog");box.setAttribute("aria-label",ko?"학습 안내":"About Learn");
+  box.innerHTML=`<h2>${ko?"학습은 이렇게 나뉘어 있어요":"How Learn is laid out"}</h2><ol>
+    <li><b>${ko?"오늘의 문제":"Today"}</b><span>${ko?"매일 내 레벨에 맞는 문제가 나와요.":"Problems at your level, every day."}</span></li>
+    <li><b>${g?esc(g.short):(ko?"내 목표":"Your goal")}</b><span>${goalLine}</span></li>
+    <li><b>${ko?"학급":"Classes"}</b><span>${ko?"선생님이 낸 과제와 공지를 보고, 코드로 학급에 들어갈 수 있어요.":"Assignments and notices from your teacher; join a class with its code."}</span></li>
+    <li><b>${ko?"자료":"Materials"}</b><span>${ko?"로드맵, 개념 노트, 시뮬레이션이 있어요.":"The roadmap, concept notes and simulations."}</span></li></ol>
+    <p class="lg-intro-foot"><a href="#/me/settings?section=learning">${ko?"목표 바꾸기":"Change goal"}</a><button type="button">${ko?"알겠어요":"Got it"}</button></p>`;
+  document.body.append(box);
+  const place=()=>{try{const r=bar.getBoundingClientRect();box.style.top=Math.max(8,r.bottom+8)+"px";}catch(e){}};place();
+  const close=()=>{box.remove();removeEventListener("hashchange",close);removeEventListener("resize",place);};
+  box.querySelector("button").onclick=close;box.querySelector("a").addEventListener("click",close);
+  addEventListener("hashchange",close);addEventListener("resize",place);
 }
 function paintPageChrome(active){
   const d=UI[lang],hash=location.hash||"#/",section=siteSection(active,hash),place=sitePlace(active,hash);
