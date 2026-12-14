@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:1fr}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=393720711e20">
+<link rel="stylesheet" href="site-design.css?v=d0b0f4a53a4e">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1227,7 +1227,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=503d48f1ccf9"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=1d1048eed3fb"></script>
+<script src="app-bridge.js?v=a1d27c009ac8"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=7714cacc421a"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
@@ -11721,7 +11721,7 @@ function siteMenu(){
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClassShort||d.navClass],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navPractice],["#/classes","classes",d.navClassShort||d.navClass],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11762,18 +11762,26 @@ function paintPageChrome(active){
   if(support)support.textContent=lang==="en"?LX("Support"):"후원과 참여";
 }
 
-/* the phone app (app-bridge.js) starts at sign-in, as other apps do: before an account is on this device only the
-   sign-in, sign-up and policy pages open, and the reader lands on today's practice once signed in */
+/* the phone app (app-bridge.js) starts as other apps do: signed out, it shows its start screen (#/start) with the sign-in
+   buttons, and the username form and sign-up open on their own without the site's menus; signed in, it goes on to
+   today's practice. Signing out comes back to the start screen. */
+const APP_AUTH=/^#\/(login|signup|oauth|forgot|reset|verify)\b/;
 function appGate(){
   let app=false;try{app=!!window.Capacitor?.isNativePlatform?.();}catch(e){}
-  if(!app||cmTok())return false;
-  if(/^#\/(login|signup|oauth|privacy|terms|forgot|reset|verify)\b/.test(location.hash))return false;
-  try{const b=location.hash&&location.hash!=="#/"?location.hash:"#/learn/practice";sessionStorage.setItem("hlCmBack",b);}catch(e){}
-  try{history.replaceState(null,"","#/login");}catch(e){location.hash="#/login";return true;}
-  return false;
+  const A=app&&window.HL_APP;if(!A)return false;
+  const h=location.hash;
+  if(cmTok()){A.authChrome?.(false);A.hideStart?.();
+    if(h==="#/start"||!h||h==="#"){try{history.replaceState(null,"","#/learn/practice");}catch(e){}}
+    A.ready?.();return false;}
+  if(APP_AUTH.test(h)){A.hideStart?.();A.authChrome?.(true);A.ready?.();return false;}
+  A.authChrome?.(false);
+  try{sessionStorage.setItem("hlCmBack",/^#\/learn\//.test(h)?h:"#/learn/practice");}catch(e){}
+  if(h!=="#/start"){try{history.replaceState(null,"","#/start");}catch(e){}}
+  A.showStart?.();
+  return true;
 }
 function render(){
-  appGate();
+  if(appGate())return;
   const generation=++siteRenderSeq;
   const archiveRedirect=window.HL_ARCHIVE?.legacy(location.hash);
   if(archiveRedirect){

@@ -650,6 +650,7 @@ html[data-theme="dark"] body.hl-site .hlx-done{color:#6fcf97}
   html.hlx-has-tabs #hlxTabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--hlx-card);border-top:1px solid var(--grid-bold);
     padding:5px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-right,0px))}
   #hlxTabs a,#hlxTabs button{display:grid;justify-items:center;gap:1px;padding:4px 0;font:10.5px var(--sans);color:var(--graphite);text-decoration:none;white-space:nowrap;border:0;background:none;cursor:pointer;min-width:0}
+  #hlxTabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
   #hlxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   #hlxTabs a[aria-current="page"]{color:var(--hlx-acc);font-weight:600}
   html.hlx-has-tabs body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}

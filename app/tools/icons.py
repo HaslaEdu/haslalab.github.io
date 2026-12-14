@@ -51,15 +51,29 @@ for d, k in DENS.items():
     os.makedirs(dd, exist_ok=True)
     st.save(os.path.join(dd, 'ic_stat_haslalab.png'))
 
-# splash screens: the mark on white, a third of the short side
+# the splash: the round mark (its white disc, cut on its own circle so no corner of the tile shows) on the app's purple,
+# the same colour the start screen (app-bridge.js) begins with
+SPLASH_BG = (31, 24, 53, 255)
+disc = mark.copy()
+disc.putalpha(Image.composite(mark.getchannel('A'), Image.new('L', mark.size, 0), mask))
 for folder in os.listdir(RES):
     p = os.path.join(RES, folder, 'splash.png')
     if os.path.exists(p):
         w, h = Image.open(p).size
-        im = Image.new('RGBA', (w, h), (255, 255, 255, 255))
-        m = mark.resize((int(min(w, h) / 3),) * 2, Image.LANCZOS)
+        im = Image.new('RGBA', (w, h), SPLASH_BG)
+        m = disc.resize((int(min(w, h) / 3),) * 2, Image.LANCZOS)
         im.alpha_composite(m, ((w - m.size[0]) // 2, (h - m.size[1]) // 2))
         im.convert('RGB').save(p)
+# Android 12 and later draw their own splash from windowSplashScreenAnimatedIcon: a 288 dp canvas whose middle 192 dp
+# circle shows, so the 180 dp disc sits wholly inside it
+for d, k in DENS.items():
+    c = int(288 * k)
+    im = Image.new('RGBA', (c, c), (0, 0, 0, 0))
+    m = disc.resize((int(180 * k),) * 2, Image.LANCZOS)
+    im.alpha_composite(m, ((c - m.size[0]) // 2,) * 2)
+    dd = os.path.join(RES, 'drawable-' + d)
+    os.makedirs(dd, exist_ok=True)
+    im.save(os.path.join(dd, 'splash_icon.png'))
 
 # store images: the 512 icon and the 1024x500 feature graphic
 store = os.path.join(ROOT, 'store')
