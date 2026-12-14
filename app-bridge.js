@@ -43,7 +43,9 @@
     App.getLaunchUrl && App.getLaunchUrl().then(function (r) { if (r && r.url) back(r.url); }).catch(function () {});
     /* ── the back button ── */
     App.addListener("backButton", function (e) {
-      var home = !location.hash || location.hash === "#/" || location.hash === "#";
+      if (window.HL_APP.startBack && window.HL_APP.startBack()) return;
+      if (document.documentElement.classList.contains("app-auth")) { location.hash = "#/start"; return; }
+      var home = !location.hash || location.hash === "#/" || location.hash === "#" || location.hash === "#/start" || location.hash === "#/learn/practice";
       if (e && e.canGoBack && !home) history.back(); else App.exitApp();
     });
     App.addListener("resume", function () { remind(); });
@@ -99,39 +101,55 @@
   /* asked once the page has settled, not over the first screen */
   setTimeout(remind, 4000);
 
-  /* ── the start screen: what a signed-out app opens on (index.html appGate), as other apps do. The brand, a line on
-     what the app is for and the sign-in buttons; the provider used last on this phone is marked ── */
+  /* ── the start screen: what a signed-out app opens on (index.html appGate), laid out as language apps do it. First
+     Haneul says hello over two buttons, "Get started" and "I already have an account"; either opens the sign-in step
+     with the providers (Kakao and NAVER for readers in Korea only, index.html hlIsKorea), the one used last on this
+     phone marked, and the username form for those without a social account ── */
   var LAST = "hlAppLastProvider";
   var PROV = {
     kakao: { ko: "카카오로 계속하기", en: "Continue with Kakao" },
     naver: { ko: "네이버로 계속하기", en: "Continue with NAVER" },
-    google: { ko: "구글로 계속하기", en: "Continue with Google" },
-    github: { ko: "GitHub으로 계속하기", en: "Continue with GitHub" },
+    google: { ko: "Google로 계속하기", en: "Continue with Google" },
+    github: { ko: "GitHub로 계속하기", en: "Continue with GitHub" },
     discord: { ko: "Discord로 계속하기", en: "Continue with Discord" }
   };
+  var ICON = {"google": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/></svg>", "kakao": "<svg viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path fill=\"#000\" d=\"M9 1.5C4.306 1.5.5 4.46.5 8.112c0 2.3 1.512 4.328 3.803 5.509l-.968 3.547c-.086.313.272.563.546.382l4.225-2.787c.294.028.592.042.894.042 4.694 0 8.5-2.96 8.5-6.693C17.5 4.46 13.694 1.5 9 1.5z\"/></svg>", "naver": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845z\"/></svg>", "github": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>", "discord": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z\"/></svg>"};
+  function icon(p) { return ICON[p] || ""; }
   function L() { try { return typeof uiLang === "string" ? uiLang : "en"; } catch (e) { return "en"; } }
   function tr(ko, en) { var l = L(); if (l === "ko") return ko; if (l === "en") return en; try { return (window.HL_I18N && window.HL_I18N.t(en, l)) || en; } catch (e) { return en; } }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var CSS = ".app-start{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);color:#fff;"
-    + "font-family:var(--sans,system-ui,sans-serif);padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto}"
-    + ".app-start .as-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;min-height:300px}"
-    + ".app-start .as-logo{width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);display:grid;place-items:center;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both}"
-    + ".app-start .as-logo img{width:86px;height:86px;border-radius:50%}"
-    + ".app-start .as-name{font:700 30px/1.1 var(--serif,Georgia,serif);letter-spacing:-.01em;margin:0;animation:asUp .5s .15s ease both}"
-    + ".app-start h1{font-size:25px;line-height:1.35;font-weight:800;margin:6px 0 0;white-space:pre-line;letter-spacing:-.02em;animation:asUp .5s .25s ease both}"
-    + ".app-start .as-sub{margin:0;font-size:15px;line-height:1.5;color:#d8d0f2;max-width:320px;animation:asUp .5s .32s ease both}"
-    + ".app-start .as-btns{display:grid;gap:10px;width:100%;max-width:420px;margin:0 auto;animation:asUp .5s .42s ease both}"
-    + ".app-start .as-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;border:0;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer;width:100%}"
-    + ".app-start .as-ic{display:inline-flex;width:20px;height:20px}.app-start .as-ic:empty{display:none}.app-start .as-btn svg{width:20px;height:20px}"
-    + ".as-kakao{background:#FEE500;color:#191919}.as-naver{background:#03C75A;color:#fff}.as-google{background:#fff;color:#1f1f1f}.as-github{background:#24292f;color:#fff;box-shadow:inset 0 0 0 1px #4a4f57}.as-discord{background:#5865F2;color:#fff}"
-    + ".app-start .as-last{position:absolute;right:12px;top:-14px;background:#111;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px}"
-    + ".app-start .as-last:after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#111}"
-    + ".app-start .as-links{display:flex;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap}"
-    + ".app-start .as-links a{color:#e6e0fa;font-size:15px;text-decoration:none;padding:6px 2px}"
-    + ".app-start .as-legal{margin:14px 0 0;text-align:center;font-size:11.5px;line-height:1.5;color:#a99fcc}.app-start .as-legal a{color:inherit}"
-    + "@keyframes asPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes asUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"
-    + "@media (prefers-reduced-motion:reduce){.app-start *{animation:none!important}}"
-    /* the sign-in and sign-up pages inside the app: just the form, with a way back to the start screen */
+  function korea() { try { return typeof hlIsKorea === "function" ? hlIsKorea() : L() === "ko"; } catch (e) { return L() === "ko"; } }
+  var CSS = ":root{--as-bg:#fff;--as-ink:#1d1b26;--as-sub:#6b6880;--as-line:#e6e3ef;--as-acc:#5c438f;--as-acc-d:#3f2d66;--as-card:#fff;--as-bub:#f4f1fb}"
+    + "@media (prefers-color-scheme:dark){:root{--as-bg:#17141f;--as-ink:#f1eefa;--as-sub:#a9a3c2;--as-line:#353047;--as-acc:#9d84e0;--as-acc-d:#6b54b0;--as-card:#211d2d;--as-bub:#2a2440}}"
+    + ".app-start{position:fixed;inset:0;z-index:2147483000;background:var(--as-bg);color:var(--as-ink);font-family:var(--sans,system-ui,sans-serif);overflow:hidden}"
+    + ".app-start .as-pane{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 24px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}"
+    + ".app-start .as-auth{transform:translateX(100%);opacity:0;visibility:hidden}.app-start.auth .as-auth{transform:none;opacity:1;visibility:visible}.app-start.auth .as-hello{transform:translateX(-30%);opacity:0}"
+    + ".as-brand{display:flex;align-items:center;justify-content:center;gap:8px;font:700 18px var(--serif,Georgia,serif);color:var(--as-acc)}.as-brand img{width:28px;height:28px;border-radius:50%}"
+    + ".as-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:330px}"
+    + ".as-bub{position:relative;max-width:300px;background:var(--as-bub);border:2px solid var(--as-line);border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.45;font-weight:600;animation:asUp .45s .35s ease both}"
+    + ".as-bub:after{content:'';position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--as-bub);border-right:2px solid var(--as-line);border-bottom:2px solid var(--as-line);transform:rotate(45deg)}"
+    + ".as-buddy{width:150px;height:auto;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both,asBob 3s 1s ease-in-out infinite}"
+    + ".as-hero h1{font-size:24px;line-height:1.35;font-weight:800;margin:4px 0 0;white-space:pre-line;letter-spacing:-.02em;animation:asUp .45s .2s ease both}"
+    + ".as-hero p{margin:0;font-size:15px;line-height:1.5;color:var(--as-sub);max-width:320px;animation:asUp .45s .28s ease both}"
+    + ".as-foot{display:grid;gap:12px;width:100%;max-width:420px;margin:0 auto;animation:asUp .45s .4s ease both}"
+    + ".as-cta{min-height:54px;border-radius:16px;font:800 16px var(--sans,system-ui,sans-serif);letter-spacing:.02em;cursor:pointer;border:0;transition:transform .08s,box-shadow .08s}"
+    + ".as-cta:active{transform:translateY(4px);box-shadow:none!important}"
+    + ".as-pri{background:var(--as-acc);color:#fff;box-shadow:0 4px 0 var(--as-acc-d)}.as-sec{background:var(--as-card);color:var(--as-acc);border:2px solid var(--as-line);box-shadow:0 4px 0 var(--as-line)}"
+    + ".as-top{display:flex;align-items:center;gap:8px;min-height:44px}.as-backb{width:44px;height:44px;border:0;background:none;color:var(--as-sub);font-size:26px;cursor:pointer;border-radius:50%}"
+    + ".as-auth h2{font-size:24px;font-weight:800;margin:18px 0 6px;letter-spacing:-.02em}.as-auth .as-lead{margin:0 0 26px;color:var(--as-sub);font-size:15px;line-height:1.5}"
+    + ".as-btns{display:grid;gap:10px}"
+    + ".as-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;border:0;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer;width:100%}"
+    + ".as-ic{display:inline-flex;width:20px;height:20px}.as-ic:empty{display:none}.as-btn svg{width:20px;height:20px}"
+    + ".as-kakao{background:#FEE500;color:#191919}.as-naver{background:#03C75A;color:#fff}.as-google{background:var(--as-card);color:var(--as-ink);border:1.5px solid var(--as-line)}.as-github{background:#24292f;color:#fff}.as-discord{background:#5865F2;color:#fff}"
+    + ".as-last{position:absolute;right:12px;top:-14px;background:#111;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px}"
+    + ".as-last:after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#111}"
+    + ".as-or{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--as-sub);font-size:13px}.as-or:before,.as-or:after{content:'';flex:1;height:1px;background:var(--as-line)}"
+    + ".as-id{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:1.5px solid var(--as-line);color:var(--as-ink);text-decoration:none;font-weight:700;font-size:15px}"
+    + ".as-swap{margin:auto 0 0;padding-top:22px;text-align:center;color:var(--as-sub);font-size:14px}.as-swap button{border:0;background:none;color:var(--as-acc);font:700 14px var(--sans,system-ui,sans-serif);cursor:pointer;padding:6px}"
+    + ".as-legal{margin:14px 0 0;text-align:center;font-size:11.5px;line-height:1.55;color:var(--as-sub)}.as-legal a{color:inherit}"
+    + "@keyframes asPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}@keyframes asUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes asBob{50%{transform:translateY(-6px)}}"
+    + "@media (prefers-reduced-motion:reduce){.app-start *{animation:none!important;transition:none!important}}"
+    /* the username sign-in and sign-up pages inside the app: just the form, with a way back to the start screen */
     + "html.app-auth header,html.app-auth #hlxTabs,html.app-auth footer,html.app-auth .hn,html.app-auth .hn-bub,html.app-start-on .hn,html.app-start-on .hn-bub{display:none!important}"
     + "html.app-auth main#view{padding-top:calc(env(safe-area-inset-top) + 56px)}"
     + ".app-back{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:80;width:44px;height:44px;border-radius:50%;border:0;background:var(--hlx-card,rgba(127,127,127,.15));color:inherit;font-size:22px;display:none;cursor:pointer}"
@@ -140,41 +158,69 @@
   function ensureCss() { if (document.getElementById("appStartCss")) return; var st = document.createElement("style"); st.id = "appStartCss"; st.textContent = CSS; document.head.append(st);
     var b = document.createElement("button"); b.type = "button"; b.className = "app-back"; b.setAttribute("aria-label", tr("처음 화면", "Back")); b.textContent = "←";
     b.onclick = function () { location.hash = "#/start"; }; document.body.append(b); }
-  function providers() { var l = L(); var list = l === "ko" ? ["kakao", "naver", "google"] : ["google", "github", "discord"];
-    var last = ""; try { last = localStorage.getItem(LAST) || ""; } catch (e) {}
-    if (last && list.indexOf(last) < 0 && PROV[last]) list.push(last);
-    return { list: list, last: last }; }
-  /* the providers' marks (the same as arena.js OAUTH_ICON, which loads only with the sign-in pages) */
-  var ICON = {"google": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/></svg>", "kakao": "<svg viewBox=\"0 0 18 18\" aria-hidden=\"true\"><path fill=\"#000\" d=\"M9 1.5C4.306 1.5.5 4.46.5 8.112c0 2.3 1.512 4.328 3.803 5.509l-.968 3.547c-.086.313.272.563.546.382l4.225-2.787c.294.028.592.042.894.042 4.694 0 8.5-2.96 8.5-6.693C17.5 4.46 13.694 1.5 9 1.5z\"/></svg>", "naver": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845z\"/></svg>", "github": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>", "discord": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z\"/></svg>"};
-  function icon(p) { return ICON[p] || ""; }
-  function showStart() {
-    ensureCss(); document.documentElement.classList.add("app-start-on");
-    if (box && box.isConnected && box.dataset.lang === L()) return;
-    if (box) box.remove();
-    box = document.createElement("div"); box.className = "app-start"; box.dataset.lang = L(); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "HaslaLab");
-    var pv = providers(), lang2 = L();
-    box.innerHTML = '<div class="as-top"><div class="as-logo"><img src="logo/brand/haslalab-light.png" alt=""></div><p class="as-name">HaslaLab</p>'
-      + "<h1>" + esc(tr("하루 10문제로\n쌓아 가는 물리 실력", "Ten problems a day.\nReal progress in physics.")) + "</h1>"
-      + '<p class="as-sub">' + esc(tr("내신·수능, AP부터 올림피아드까지 나에게 맞춘 매일 연습과 채점", "Daily practice and grading made for you, from school physics and AP to olympiads.")) + "</p></div>"
-      + '<div class="as-btns">' + pv.list.map(function (p) {
-        return '<button type="button" class="as-btn as-' + p + '" data-p="' + p + '"><i class="as-ic" data-ic="' + p + '"></i><span>' + esc(lang2 === "ko" ? PROV[p].ko : tr(PROV[p].ko, PROV[p].en)) + "</span>"
-          + (p === pv.last ? '<span class="as-last">' + esc(tr("마지막 로그인", "Last used")) + "</span>" : "") + "</button>";
-      }).join("") + '<div class="as-links"><a href="#/login" data-go>' + esc(tr("아이디로 로그인", "Sign in with username")) + '</a><a href="#/signup" data-go>' + esc(tr("회원가입", "Create account")) + "</a></div>"
-      + '<p class="as-legal">' + esc(tr("계속하면 아래 약관에 동의하게 됩니다.", "By continuing you agree to these terms.")) + '<br><a href="terms.html">' + esc(tr("이용약관", "Terms")) + '</a> · <a href="privacy.html">' + esc(tr("개인정보 처리방침", "Privacy Policy")) + "</a></p></div>";
-    box.querySelectorAll("[data-p]").forEach(function (b) {
+  function providers() {
+    var list = korea() ? ["kakao", "naver", "google"] : ["google", "github", "discord"], last = "";
+    try { last = localStorage.getItem(LAST) || ""; } catch (e) {}
+    if (list.indexOf(last) > 0) { list.splice(list.indexOf(last), 1); list.unshift(last); }   /* the one used last comes first */
+    return { list: list, last: last };
+  }
+  function provLabel(p) { return L() === "ko" ? PROV[p].ko : tr(PROV[p].ko, PROV[p].en); }
+  function drawButtons() {
+    if (!box) return; var pv = providers(), at = box.querySelector(".as-btns");
+    at.innerHTML = pv.list.map(function (p) {
+      return '<button type="button" class="as-btn as-' + p + '" data-p="' + p + '"><i class="as-ic">' + icon(p) + "</i><span>" + esc(provLabel(p)) + "</span>"
+        + (p === pv.last ? '<span class="as-last">' + esc(tr("마지막 로그인", "Last used")) + "</span>" : "") + "</button>";
+    }).join("");
+    at.querySelectorAll("[data-p]").forEach(function (b) {
       b.onclick = function () { var p = b.dataset.p; try { localStorage.setItem(LAST, p); sessionStorage.setItem("hlCmBack", "#/learn/practice"); } catch (e) {}
         b.disabled = true; setTimeout(function () { b.disabled = false; }, 2500);
         oauth(p).catch(function (e) { b.disabled = false; try { cmToast(cmErr(e)); } catch (x) {} }); };
     });
+  }
+  /* the sign-in step for someone new ("signup") or coming back ("login") */
+  function step(mode) {
+    if (!box) return; var up = mode === "signup";
+    box.dataset.mode = mode;
+    box.querySelector(".as-auth h2").textContent = up ? tr("계정을 만들어 시작해요", "Create your account") : tr("다시 만나서 반가워요", "Welcome back");
+    box.querySelector(".as-auth .as-lead").textContent = up ? tr("진도와 연속 기록이 계정에 저장돼서 웹과 앱 어디서든 이어서 풀 수 있어요.", "Your progress and streak are kept with your account, on the web and in the app.")
+      : tr("쓰던 계정으로 로그인하면 웹에서 하던 연습을 그대로 이어 가요.", "Sign in with the account you use and pick up where you left off.");
+    var id = box.querySelector(".as-id"); id.textContent = up ? tr("아이디로 가입하기", "Sign up with a username") : tr("아이디로 로그인", "Sign in with username"); id.setAttribute("href", up ? "#/signup" : "#/login");
+    box.querySelector(".as-swap span").textContent = up ? tr("이미 계정이 있나요?", "Already have an account?") : tr("처음이신가요?", "New here?");
+    box.querySelector(".as-swap button").textContent = up ? tr("로그인", "Sign in") : tr("가입하기", "Sign up");
+    box.querySelector(".as-legal").hidden = !up;
+    drawButtons();
+    box.classList.add("auth");
+    if (typeof hlKoreaCheck === "function") hlKoreaCheck().then(function () { if (box && box.classList.contains("auth")) drawButtons(); }, function () {});
+  }
+  function hello() { if (box) box.classList.remove("auth"); }
+  function showStart() {
+    ensureCss(); document.documentElement.classList.add("app-start-on");
+    if (box && box.isConnected && box.dataset.lang === L()) { hideSplash(); return; }
+    if (box) box.remove();
+    box = document.createElement("div"); box.className = "app-start"; box.dataset.lang = L(); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "HaslaLab");
+    box.innerHTML = '<section class="as-pane as-hello"><div class="as-brand"><img src="logo/brand/haslalab-light.png" alt="">HaslaLab</div>'
+      + '<div class="as-hero"><div class="as-bub">' + esc(tr("안녕! 나는 하늘이야. 매일 10문제씩 같이 풀어 보자!", "Hi, I’m Haneul! Let’s solve ten problems together every day.")) + "</div>"
+      + '<img class="as-buddy" src="logo/haneul/wave.webp" alt="">'
+      + "<h1>" + esc(tr("하루 10문제로\n쌓아 가는 물리 실력", "Ten problems a day.\nReal progress in physics.")) + "</h1>"
+      + "<p>" + esc(tr("내신·수능, AP부터 올림피아드까지 나에게 맞춘 매일 연습과 채점", "Daily practice and grading made for you, from school physics and AP to olympiads.")) + "</p></div>"
+      + '<div class="as-foot"><button type="button" class="as-cta as-pri" data-step="signup">' + esc(tr("시작하기", "GET STARTED")) + "</button>"
+      + '<button type="button" class="as-cta as-sec" data-step="login">' + esc(tr("이미 계정이 있어요", "I ALREADY HAVE AN ACCOUNT")) + "</button></div></section>"
+      + '<section class="as-pane as-auth" aria-live="polite"><div class="as-top"><button type="button" class="as-backb" data-hello aria-label="' + esc(tr("뒤로", "Back")) + '">‹</button></div>'
+      + '<h2></h2><p class="as-lead"></p><div class="as-btns"></div><div class="as-or">' + esc(tr("또는", "or")) + '</div><a class="as-id" href="#/login"></a>'
+      + '<p class="as-swap"><span></span> <button type="button" data-swap></button></p>'
+      + '<p class="as-legal">' + esc(tr("계속하면 HaslaLab 이용약관에 동의하고 개인정보 처리방침을 확인한 것으로 봅니다.", "By continuing you agree to HaslaLab’s Terms and acknowledge the Privacy Policy.")) + '<br><a href="terms.html">' + esc(tr("이용약관", "Terms")) + '</a> · <a href="privacy.html">' + esc(tr("개인정보 처리방침", "Privacy Policy")) + "</a></p></section>";
+    box.querySelectorAll("[data-step]").forEach(function (b) { b.onclick = function () { step(b.dataset.step); }; });
+    box.querySelector("[data-hello]").onclick = hello;
+    box.querySelector("[data-swap]").onclick = function () { step(box.dataset.mode === "signup" ? "login" : "signup"); };
     document.body.append(box);
-    fillIcons();
     hideSplash();
   }
-  function fillIcons() { if (!box) return; box.querySelectorAll("[data-ic]").forEach(function (i) { if (!i.innerHTML) i.innerHTML = icon(i.dataset.ic); }); }
   function hideStart() { document.documentElement.classList.remove("app-start-on"); if (box) { box.remove(); box = null; } }
   function authChrome(on) { if (on) ensureCss(); document.documentElement.classList.toggle("app-auth", !!on); }
+  /* Android's back button on the sign-in step goes back to the hello screen */
+  function startBack() { if (box && box.classList.contains("auth")) { hello(); return true; } return false; }
   /* the native splash stays until the first screen is drawn (capacitor.config.json shows it at most 3 s) */
   var splashDone = false;
   function hideSplash() { if (splashDone || !P.SplashScreen) return; splashDone = true; setTimeout(function () { P.SplashScreen.hide({ fadeOutDuration: 250 }).catch(function () {}); }, 150); }
-  window.HL_APP.showStart = showStart; window.HL_APP.hideStart = hideStart; window.HL_APP.authChrome = authChrome; window.HL_APP.ready = hideSplash;
+  window.HL_APP.showStart = showStart; window.HL_APP.hideStart = hideStart; window.HL_APP.authChrome = authChrome; window.HL_APP.ready = hideSplash; window.HL_APP.startBack = startBack;
 })();

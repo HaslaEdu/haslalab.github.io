@@ -1227,9 +1227,9 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=503d48f1ccf9"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=a1d27c009ac8"></script>
+<script src="app-bridge.js?v=f2d5a1858d79"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=7714cacc421a"></script>
+<script src="site-catalogue.js?v=d8b2d8b85558"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -10989,6 +10989,21 @@ function cmAuthDone(r){
 /* the consent boxes, one markup for sign-up, the social username step and the dialog below. The age box appears only
    where the server says the request comes from Korea: there is no guardian-consent flow, so under-14s cannot join. */
 let cmConsentInfoP=null;
+/* Kakao and NAVER sign-in are offered to readers in Korea only: the country chosen on this device (the welcome sheet or
+   the account) decides; without one, a Korean phone or page language, the Seoul time zone or a request the server sees
+   coming from Korea (/consent/info) counts as Korea */
+function hlIsKorea(){
+  try{const c=localStorage.getItem("hlCountry")||"";if(/^[A-Z]{2}$/.test(c))return c==="KR";}catch(e){}
+  let ip="";try{ip=sessionStorage.getItem("hlIpCountry")||"";}catch(e){}
+  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+  const l=String((typeof navigator==="object"&&navigator.language)||"").toLowerCase();
+  return ip==="KR"||tz==="Asia/Seoul"||l.startsWith("ko")||(typeof uiLang==="string"&&uiLang==="ko");
+}
+/* the same once the server has said where the request comes from (waits at most 1.5 s) */
+function hlKoreaCheck(){
+  const seen=cmConsentInfo().then(i=>{if(/^[A-Z]{2}$/.test(i?.country||""))try{sessionStorage.setItem("hlIpCountry",i.country);}catch(e){}},()=>{});
+  return Promise.race([seen,new Promise(r=>setTimeout(r,1500))]).then(()=>hlIsKorea());
+}
 function cmConsentInfo(){return cmConsentInfoP||(cmConsentInfoP=cmApi("GET","/consent/info").catch(()=>{cmConsentInfoP=null;return{age_required:true};}));}
 function cmConsentHtml(){const C=CMT[lang].consent;return `<fieldset class="cmconsent"><legend>${C.h}</legend>
   <label class="chk"><input type="checkbox" name="cTerms"> <span>${C.terms}</span></label>
