@@ -653,6 +653,11 @@ html[data-theme="dark"] body.hl-site .hlx-done{color:#6fcf97}
   #hlxTabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
   #hlxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   #hlxTabs a[aria-current="page"]{color:var(--hlx-acc);font-weight:600}
+  #hlxTabs .hlx-cam{position:relative;align-self:end;color:var(--graphite)}
+  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:54px;height:54px;margin:-26px auto 0;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);border:3px solid var(--hlx-card)}
+  #hlxTabs .hlx-cam svg{width:25px;height:25px;stroke-width:1.9}
+  #hlxTabs .hlx-cam:active i{transform:scale(.94)}
+  #hlxTabs .hlx-cam span{margin-top:-4px}
   html.hlx-has-tabs body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   html.hlx-has-tabs .hlai-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 }

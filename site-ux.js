@@ -229,8 +229,10 @@
     const menu = window.HL_SITE_MENU, items = menu && Array.isArray(menu.items) ? menu.items
       : [...nav.querySelectorAll("a")].map(a => ({ href: a.getAttribute("href"), label: a.textContent.trim(), on: a.classList.contains("on") }));
     bar.setAttribute("aria-label", (menu && menu.label) || nav.getAttribute("aria-label") || "menu");
-    bar.innerHTML = items.map(({ href: h, label, on }) =>
-      `<a href="${esc(h)}"${on ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[h] || '<circle cx="12" cy="12" r="7"/>'}</svg><span>${esc(label)}</span></a>`).join("");
+    /* the "scan" item is the big round camera button in the middle: it opens the photo search (index.html handles data-hm-ask) */
+    bar.innerHTML = items.map(({ href: h, key, label, on }) => key === "scan"
+      ? `<button type="button" class="hlx-cam" data-hm-ask="scan" aria-label="${esc(label)}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5h6l1.6 2.3H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 19.8H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 6.8h3.4z"/><circle cx="12" cy="13" r="3.6"/></svg></i><span>${esc(label)}</span></button>`
+      : `<a href="${esc(h)}"${on ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[h] || '<circle cx="12" cy="12" r="7"/>'}</svg><span>${esc(label)}</span></a>`).join("");
     const exam = /^#\/lab\b|\/(exam|review)(\/|$)/.test(location.hash);
     document.documentElement.classList.toggle("hlx-has-tabs", !exam);
   }

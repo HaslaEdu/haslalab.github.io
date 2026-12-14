@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=c3beb8ac8d70">
+<link rel="stylesheet" href="site-design.css?v=770c9deab639">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1240,7 +1240,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=dd379d8349bb"></script>
+<script src="site-ux.js?v=1ffa4241ee30"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
@@ -11862,11 +11862,10 @@ function siteMenu(){
   return [["#/","home",d.navHome],["#/learn/practice","learn",d.navLearn],["#/classes","classes",d.navClass],["#/workshop","workshop",d.navWork],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm]];
 }
 function sitePhoneMenu(){
-  const d=UI[lang];
-  /* five places: Home, Practice, the olympiad, Community and Me. Classes live in Me (and on Home, when the learner has
-     classwork); a teacher's third place is Classes instead of the olympiad. Asking 하늘 and the camera search are on Home. */
-  let teacher=false;try{teacher=!!window.HL_PURPOSE&&HL_PURPOSE.read().includes("teacher");}catch(e){}
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navPractice],teacher?["#/classes","classes",d.navClassShort||d.navClass]:["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  const d=UI[lang],ko=lang==="ko";
+  /* five places: Home, Learn, a big camera button in the middle (photo search), Community and Me. Classes, the olympiad
+     and the workshop sit inside Learn (its section chips), so their pages light Learn. */
+  return [["#/","home",d.navHome],["#/learn/practice","learn",ko?"학습":"Learn"],["#scan","scan",ko?"사진":"Photo"],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11888,7 +11887,7 @@ function paintPageChrome(active){
   nav.setAttribute("aria-label",lang==="ko"?"주요 메뉴":"Main menu");
   nav.innerHTML=siteMenu().map(([href,key,label])=>`<a href="${href}"${key===place?' class="on" aria-current="page"':""}>${label}</a>`).join("");
   /* the phone's bottom bar (site-ux.js draws it from this list) */
-  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place||(key==="classes"&&place==="workshop")||(key==="me"&&(place==="classes"||place==="workshop")&&!sitePhoneMenu().some(m=>m[1]==="classes"))}))};   /* the phone has no Workshop item: its pages light 학급, or 나 where Classes is not a tab */
+  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place||(key==="learn"&&["classes","workshop","olympiad","comps","weekly"].includes(place))}))};   /* classes, workshop and olympiad pages live under Learn on the phone */
   const home=document.getElementById("siteHome");
   if(home){home.setAttribute("aria-label",lang==="ko"?"HaslaLab 홈":"HaslaLab home");if(place==="home")home.setAttribute("aria-current","page");else home.removeAttribute?.("aria-current");}
   const about=document.getElementById("footAbout");if(about)about.textContent=d.navAbout;
