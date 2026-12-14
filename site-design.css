@@ -2173,3 +2173,16 @@ body.hl-site .hm-ask-row>*{display:flex;flex-direction:column;align-items:center
 body.hl-site .hm-ask-row svg{color:var(--hlx-acc,#5c438f);width:26px;height:26px}
 body.hl-site .hm-ask :is(button,a):focus-visible{outline:3px solid var(--hlx-acc,#5c438f);outline-offset:2px}
 html.hlsc-on body{overflow:hidden}
+
+/* the skill map on Me (profile-view.js skillMapHtml): an area per row, opened to its topics */
+body.hl-site .pv-area{border-top:1px solid var(--line)}
+body.hl-site .pv-area:first-of-type{border-top:0}
+body.hl-site .pv-area>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:12px 2px;cursor:pointer;list-style:none}
+body.hl-site .pv-area>summary::-webkit-details-marker{display:none}
+body.hl-site .pv-area>summary::before{content:"▸";color:var(--muted);margin-right:2px}
+body.hl-site .pv-area[open]>summary::before{content:"▾"}
+body.hl-site .pv-area-n{font-weight:600;flex:1 1 auto}
+body.hl-site .pv-area-s{color:var(--muted);font-size:var(--t-sm)}
+body.hl-site .pv-unknown .ds-row-main{opacity:.6}
+body.hl-site .pv-try{font-size:var(--t-sm);white-space:nowrap}
+body.hl-site .pv-note{margin:0 0 6px;color:var(--muted);font-size:var(--t-sm);line-height:1.5}

@@ -97,6 +97,60 @@
       <span class="pv-skill" role="img" aria-label="${esc(`${L[levelOf(r.step)]} · ${ko?'단계':'step'} ${r.step}/10`)}"><span class="pv-steps">${[0,1,2,3].map(i=>`<i class="${i<=levelOf(r.step)?'on':''}"></i>`).join('')}</span><b>${L[levelOf(r.step)]}</b></span></li>`).join('')}</ul>`;
   }
 
+  /* ── the skill map: every topic of the learner's subjects, its rating with how sure it is (±), and a stage measured
+     against the learner's own goal, so an AP learner and an olympiad learner read the same rating differently.
+     How sure: a Glicko-like spread that narrows with each answer and widens again with weeks away (practice data
+     has the count and the last answer, nothing more is assumed). An area is the topics joined, each weighted by how
+     sure it is. A topic not tried yet says so instead of showing a number. ── */
+  const RD_MAX=350,RD_MIN=50,RD_WEEK=20;
+  function skillRD(k,nowSec){
+    const n=Math.max(0,Number(k?.n)||0),base=Math.max(RD_MIN,RD_MAX/Math.sqrt(1+0.5*n));
+    const last=Number(k?.last_at)||0,t=last>1e12?last/1000:last,weeks=t&&nowSec>t?(nowSec-t)/604800:0;
+    return Math.round(Math.min(RD_MAX,Math.sqrt(base*base+RD_WEEK*RD_WEEK*weeks)));
+  }
+  /* the goal's top step (practice-tools.js LEVEL_STEPS: L1 school … L5 university) as a unit rating (1000 + 100·step) */
+  const GOAL_TOP={L1:7,L2:7,L3:8,L4:9,L5:10};
+  const goalTarget=level=>1000+100*(GOAL_TOP[level]||8);
+  const STAGES={ko:['측정 중','시작','익숙','능숙','숙달'],en:['Measuring','Starting','Familiar','Proficient','Mastered']};
+  function skillStage(k,target,rd){
+    if(!k||(Number(k.n)||0)<3)return 0;
+    const r=Number(k.rating)||0;
+    if(r>=target&&rd<=150)return 4;
+    if(r>=target-200)return 3;
+    if(r>=target-400)return 2;
+    return 1;
+  }
+  function joinArea(rows){
+    const known=rows.filter(r=>r.k&&(Number(r.k.n)||0)>0);
+    if(!known.length)return null;
+    let w=0,sum=0;for(const r of known){const wi=1/(r.rd*r.rd);w+=wi;sum+=wi*r.k.rating;}
+    return{rating:Math.round(sum/w),rd:Math.round(1/Math.sqrt(w)),measured:known.length};
+  }
+  function skillMap(skills,paths,{level='L4',subjects=null,nowSec=Date.now()/1000}={}){
+    if(!paths||!Array.isArray(paths.AREAS))return[];
+    const by=new Map((Array.isArray(skills)?skills:Object.values(skills||{})).filter(k=>k&&typeof k.unit==='string'&&Number.isFinite(Number(k.rating))).map(k=>[k.unit,k]));
+    const target=goalTarget(level),want=Array.isArray(subjects)&&subjects.length?new Set(subjects):null;
+    const out=[];
+    for(const area of paths.AREAS){
+      const rows=area.subtopics.map(sub=>{const unit=area.key+'/'+sub.key,k=by.get(unit)||null,rd=k?skillRD(k,nowSec):RD_MAX;return{unit,name:sub.name,k,rd,stage:skillStage(k,target,rd)};});
+      const any=rows.some(r=>r.k);
+      if(!any&&want&&!want.has(area.key))continue;
+      out.push({key:area.key,name:area.name,rows,sum:joinArea(rows),target});
+    }
+    return out.sort((a,b)=>(b.sum?b.sum.measured:0)-(a.sum?a.sum.measured:0));
+  }
+  function skillMapHtml(map,lang){
+    const ko=lang!=='en',nm=v=>typeof v==='object'?(v[ko?'ko':'en']||v.ko):v,S=STAGES[ko?'ko':'en'];
+    if(!map.length)return '';
+    const bar=st=>`<span class="pv-steps">${[1,2,3,4].map(i=>`<i class="${st>=i?'on':''}"></i>`).join('')}</span>`;
+    const row=r=>r.k&&(Number(r.k.n)||0)>0
+      ?`<li class="ds-row"><span class="ds-row-main"><span>${esc(nm(r.name))}</span><small>${Math.round(r.k.rating)} ±${r.rd} · ${ko?`${r.k.n}문제`:`${r.k.n} answered`}</small></span><span class="pv-skill" role="img" aria-label="${esc(S[r.stage])}">${bar(r.stage)}<b>${esc(S[r.stage])}</b></span></li>`
+      :`<li class="ds-row pv-unknown"><span class="ds-row-main"><span>${esc(nm(r.name))}</span><small>${ko?'아직 모름':'Not measured yet'}</small></span><a class="pv-try" href="#/learn/practice?unit=${encodeURIComponent(r.unit)}">${ko?'풀어 보기':'Try it'}</a></li>`;
+    return map.map((a,i)=>{const sm=a.sum;
+      const head=`<span class="pv-area-n">${esc(nm(a.name))}</span><span class="pv-area-s">${sm?`${sm.rating} ±${sm.rd} · ${ko?`${a.rows.length}개 주제 중 ${sm.measured}개 측정`:`${sm.measured} of ${a.rows.length} topics measured`}`:(ko?'아직 모름':'Not measured yet')}</span>`;
+      return `<details class="pv-area"${i<2&&sm?' open':''}><summary>${head}</summary><ul class="ds-list pv-skills">${a.rows.map(row).join('')}</ul></details>`;}).join('');
+  }
+
   /* ── badges: only records the member has reached ── */
   const top=(list,v)=>list.filter(x=>v>=x).pop();
   function badges({best=0,solved=0,monthly=0,league=null,leagueName=null},lang){
@@ -162,12 +216,15 @@
     const put=(id,html)=>{const box=el.querySelector('#'+id);if(box)box.innerHTML=html;};
     put('meToday',todayHtml({streak,goal,league,leagueName,lang}));
     put('meHeat',activityHtml({counts,today:heatToday,binary,streak,lang}));
-    put('meSkills',skills.length?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'단원별 실력':'Skills by unit'}</h2><a href="#/learn/roadmap">${ko?'로드맵에서 보기':'See the roadmap'}</a></div>${skillsHtml(skills,lang)}</section>`:'');
+    let level='L4';try{level=storage?.getItem?.('hlStudyLevel')||level;}catch(e){}
+    try{const w=typeof window!=='undefined'&&window.HL_PURPOSE;if(w)level=w.readLevel()||level;}catch(e){}
+    const map=skillMap(state?.skills||practice.skills,paths,{level});
+    put('meSkills',map.some(a=>a.sum)?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'주제별 실력':'Skills by topic'}</h2><a href="#/learn/roadmap">${ko?'로드맵':'Roadmap'}</a></div><p class="pv-note">${ko?'± 범위는 아직 확실하지 않은 정도입니다. 많이 풀수록 줄어들고, 오래 안 풀면 다시 늘어납니다. 단계는 고른 목표 기준입니다.':'± is how unsure the rating still is: it narrows as you answer and widens after weeks away. Stages are measured against your goal.'}</p>${skillMapHtml(map,lang)}</section>`:skills.length?`<section class="ds-card" aria-labelledby="pvSkH"><div class="ds-card-h"><h2 id="pvSkH">${ko?'단원별 실력':'Skills by unit'}</h2></div>${skillsHtml(skills,lang)}</section>`:'');
     put('meBadges',`<section class="ds-card" aria-labelledby="pvBgH"><div class="ds-card-h"><h2 id="pvBgH">${ko?'배지':'Badges'}</h2></div>${badgesHtml(badges({best:streak.best,solved,monthly,league,leagueName},lang),lang)}</section>`);
     /* the rating graph goes in the rating card, when the server has the history */
     if(activity&&Array.isArray(activity.rating_history))put('meRatingGraph',ratingSvg(activity.rating_history,overview?.stats?.tierAt,tierName,lang));
     return{streak,counts,binary,skills};
   }
 
-  return{addDays,weekOf,kstDay,streaks,grid,LEVEL,heatmapSvg,ratingSvg,skillRows,skillsHtml,badges,badgesHtml,mergePractice,localPractice,todayHtml,activityHtml,mountMe};
+  return{skillRD,skillStage,skillMap,skillMapHtml,goalTarget,addDays,weekOf,kstDay,streaks,grid,LEVEL,heatmapSvg,ratingSvg,skillRows,skillsHtml,badges,badgesHtml,mergePractice,localPractice,todayHtml,activityHtml,mountMe};
 });
