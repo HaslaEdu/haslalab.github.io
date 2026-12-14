@@ -26,7 +26,7 @@ button{min-height:52px;padding:0 28px;border:0;border-radius:12px;background:var
   var en=!/^ko\b/i.test(navigator.language||'');
   if(en){document.documentElement.lang='en';document.getElementById('t').textContent='You are offline';
     document.getElementById('s').textContent='Connect to the internet to carry on with today’s practice.';document.getElementById('r').textContent='Try again';}
-  var go=function(){location.href='https://haslalab.org/?app=android';};
+  var go=function(){location.href='/';};
   document.getElementById('r').onclick=go;
   window.addEventListener('online',go);
 })();

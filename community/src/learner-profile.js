@@ -47,7 +47,7 @@ export async function ensureLearnerSchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of LEARNER_SCHEMA) await env.DB.prepare(sql).run();
   const have = new Set(((await env.DB.prepare('PRAGMA table_info(learner_profile)').all()).results || []).map(c => c.name));
-  for (const column of ['daily_prefs', 'purposes', 'role', 'school', 'school_public']) if (!have.has(column)) {
+  for (const column of ['daily_prefs', 'purposes', 'role', 'school', 'school_public', 'ui_lang']) if (!have.has(column)) {
     try { await env.DB.prepare(`ALTER TABLE learner_profile ADD COLUMN ${column} ${column === 'school_public' ? 'INTEGER DEFAULT 0' : 'TEXT'}`).run(); }
     catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
   }
@@ -64,6 +64,8 @@ export function cleanIdentity(data, bad) {
   if (raw.length > 60) bad('bad_school');
   return { role, school: raw || null, school_public: !!data?.school_public && !!raw };
 }
+/* the site's languages (site-i18n.js): the one the member reads in, kept with the account so the web and the app agree */
+export const UI_LANGS = Object.freeze(['ko', 'en', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'vi', 'id', 'hi', 'bn', 'ar']);
 export const isCountry = c => typeof c === 'string' && COUNTRY_SET.has(c);
 /* the two fields as the page sends them; anything else is refused with the field's own error code */
 export function cleanLearner(body, bad) {
@@ -90,11 +92,11 @@ export async function listLearnerCountries(env, {query = '', before = 0} = {}) {
 
 export async function readLearner(env, userId) {
   await ensureLearnerSchema(env);
-  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs,purposes,role,school,school_public FROM learner_profile WHERE user_id=?').bind(userId).first();
+  const row = await env.DB.prepare('SELECT country,daily_goal,updated_at,daily_prefs,purposes,role,school,school_public,ui_lang FROM learner_profile WHERE user_id=?').bind(userId).first();
   const purposes = row?.purposes ? (() => { try { return cleanPurposes(JSON.parse(row.purposes)); } catch { return null; } })() : null;
   return row ? { country: row.country, daily_goal: row.daily_goal, updated_at: row.updated_at, daily_prefs: prefsOf(row.daily_prefs), purposes,
-      role: PROFILE_ROLES.includes(row.role) ? row.role : null, school: row.school || null, school_public: !!row.school_public }
-    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null, purposes: null, role: null, school: null, school_public: false };
+      role: PROFILE_ROLES.includes(row.role) ? row.role : null, school: row.school || null, school_public: !!row.school_public, ui_lang: UI_LANGS.includes(row.ui_lang) ? row.ui_lang : null }
+    : { country: null, daily_goal: null, updated_at: null, daily_prefs: null, purposes: null, role: null, school: null, school_public: false, ui_lang: null };
 }
 
 /* account deletion (index.js DELETE /api/me) adds this to its batch */
@@ -144,6 +146,20 @@ export function createLearnerRouter({ HttpError, needUser, limit, now, bad }) {
       await env.DB.prepare('INSERT INTO learner_profile(user_id,role,school,school_public,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,school=excluded.school,school_public=excluded.school_public')
         .bind(me.id, id.role, id.school, id.school_public ? 1 : 0, t).run();
       return id;
+    }
+    /* the language the member reads in (settings, or the first choice on a new device): kept with the account */
+    if (p === '/api/me/learner/lang') {
+      needUser(me);
+      if (m !== 'PUT' && m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      let data = body;
+      if (m === 'PUT' && (!data || !Object.keys(data).length) && req?.json) data = await req.json().catch(() => null);
+      const lang = typeof data?.lang === 'string' ? data.lang.trim().toLowerCase() : '';
+      if (!UI_LANGS.includes(lang)) bad('bad_lang');
+      await limit(env, 'learner-lang:' + me.id, PURPOSE_SAVES_PER_DAY, 86400);
+      await ensureLearnerSchema(env);
+      await env.DB.prepare('INSERT INTO learner_profile(user_id,ui_lang,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET ui_lang=excluded.ui_lang')
+        .bind(me.id, lang, now()).run();
+      return { ui_lang: lang };
     }
     /* the country alone: account information, asked once on the first visit and carried into the account at sign-up */
     if (p === '/api/me/learner/country') {

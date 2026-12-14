@@ -324,6 +324,15 @@ function arOauthStart(p, ticket) {
   const n = arOauthNonce();
   location.href = cmBase() + "/api/oauth/" + p + "/start?return=" + encodeURIComponent(location.origin + location.pathname) + (ticket ? "&ticket=" + encodeURIComponent(ticket) : "") + (n ? "&nonce=" + encodeURIComponent(n) : "");
 }
+/* Settings → Learning: the language the site (and the app) reads in, kept with the account (index.html setLang) */
+function arLangSetting(box) {
+  if (!box) return;
+  const L = (typeof window !== "undefined" && window.HL_I18N?.LANGS) || [{code: "ko", name: "한국어"}, {code: "en", name: "English"}];
+  const cur = typeof uiLang === "string" ? uiLang : lang;
+  box.innerHTML = `<h3>${lang === "en" ? "Language" : "사용 언어"}</h3><p class="set-help">${lang === "en" ? "The language of the site and the app on every device you sign in on." : "로그인한 모든 기기의 사이트와 앱에 같은 언어가 적용됩니다."}</p>
+    <select id="setLangSel" aria-label="${lang === "en" ? "Language" : "사용 언어"}">${L.map((l) => `<option value="${l.code}"${l.code === cur ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select>`;
+  box.querySelector("#setLangSel").onchange = (e) => { if (typeof setLang === "function") setLang(e.target.value); };
+}
 /* the three buttons at the top of the sign-in and sign-up cards */
 async function arOauth(root) {
   const card = root.querySelector(".cmauth .card"), form = card && card.querySelector("form"); if (!form) return;
@@ -351,7 +360,7 @@ async function arOauthBack(root) {
   try { sessionStorage.removeItem(AR_OAUTH_NONCE); } catch (e) {}
   try {
     const r = await cmApi("POST", "/oauth/redeem", {code: q.get("c")});
-    cmTok(r.token); cm.me = r.user; cm.meChecked = true; arChip();
+    cmTok(r.token); cm.me = r.user; cm.meChecked = true; arChip(); if (typeof cmLangSync === "function") cmLangSync();
     if(r.user?.username_required){location.hash='#/me';return;}
     if (q.get("linked")) { try { sessionStorage.removeItem("hlCmBack"); } catch (e) {} cmToast(T.linked); location.hash = "#/me"; return; }
     /* a new social account answers the two sign-up questions (country, daily goal) before going on */
@@ -1213,7 +1222,7 @@ async function arSettings(root, alive, overview) {
       <div class="set-item" id="cmIdentity"></div>
       <div class="set-item" id="hlgProfile"></div>
       <div class="set-item" id="hlOlyBadge"></div>`,
-    learning: () => `<div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
+    learning: () => `<div class="set-item" id="setLang"></div><div class="set-item" id="ppPurpose"></div><div class="set-item" id="cmLearning" data-learning></div><div class="set-item" id="hlgTeacher"></div><div class="set-item" id="hnSetting"></div>`,
     login: () => `
       <div class="set-item"><h3>${M.linkedH}</h3><div id="arIds" class="arids"></div></div>
       <div class="set-item"><h3>HaslaEdu</h3><p class="set-help">${M.eduHelp}</p><p class="me-btns"><a class="ds-btn secondary sm" href="https://haslaedu.kr/" target="_blank" rel="noopener">${M.eduOpen} ↗</a></p></div>
@@ -1256,6 +1265,7 @@ async function arSettings(root, alive, overview) {
     const oly = root.querySelector("#hlOlyBadge"); if (window.HL_OLYBADGE) HL_OLYBADGE.mountSettings(oly, alive); else oly?.remove?.();
   }
   if (sec === "learning") {
+    arLangSetting(root.querySelector("#setLang"));
     if (typeof cmPurposeSettings === "function") cmPurposeSettings(root.querySelector("#ppPurpose"), alive);
     if (window.HL_HANEUL) HL_HANEUL.wireSettings(root.querySelector("#hnSetting")); else root.querySelector("#hnSetting")?.remove?.();
     if (typeof cmLearningSettings === "function") cmLearningSettings(root.querySelector("#cmLearning"), alive);

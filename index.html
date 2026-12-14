@@ -215,6 +215,7 @@ nav a:hover,nav a.on{color:var(--ink);border-color:var(--laser)}
 .lang button:hover{background:#F1F5F9;color:var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--rail);color:#fff}
 .lang-picker{position:relative}
+.in-app .lang-picker{display:none!important}
 .lang-picker summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:23px;padding:1px 7px;white-space:nowrap;cursor:pointer;list-style:none;font-size:11.5px;font-weight:600}
 .lang-picker summary::-webkit-details-marker{display:none}
 .lang-picker summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
@@ -1213,7 +1214,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
         &nbsp;·&nbsp; <a href="mailto:mgsnew88@naver.com">mgsnew88@naver.com</a>
         &nbsp;·&nbsp; <a href="#/teachers" id="footTeachers">선생님께</a> &nbsp;·&nbsp; <a href="#/support" id="footSupport">후원과 참여</a>
         &nbsp;·&nbsp; <button id="siteTheme" class="foot-theme" type="button" aria-pressed="false">다크 모드</button>
-        &nbsp;·&nbsp; <a href="#/" id="footTop"></a></span>
+        &nbsp;·&nbsp; <a href="#" id="footTop" role="button"></a></span>
 </div></footer>
 
 <script src="sim/result-comparison.js?v=b189a5d97ba5"></script>
@@ -1228,7 +1229,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="league-view.js?v=a43caea822ef"></script>
 <script src="app-bridge.js?v=1d1048eed3fb"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=a69f7a686dcc"></script>
+<script src="site-catalogue.js?v=7714cacc421a"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -4915,7 +4916,10 @@ const UI_LANGS = window.HL_I18N?.CODES || ["ko","en"];
 const savedLang=(()=>{try{return localStorage.getItem("hlLang")||"";}catch(e){return "";}})();
 const returning=(()=>{try{return localStorage.getItem("hlPurposeAsked")==="1"||!!localStorage.getItem("hlPractice");}catch(e){return false;}})();
 let uiLang = new URLSearchParams(location.search).get("lang");
-if(!UI_LANGS.includes(uiLang)) uiLang = UI_LANGS.includes(savedLang)?savedLang:returning?"ko":"en";
+/* in the phone app the first language is the phone's own (when the site has it); after that it is the account's,
+   changed only in Settings */
+const appLang=(()=>{try{if(!window.Capacitor?.isNativePlatform?.())return "";const n=(navigator.language||"").toLowerCase(),c=n.split("-")[0];return UI_LANGS.find(x=>x.toLowerCase()===n)||UI_LANGS.find(x=>x.toLowerCase()===c)||UI_LANGS.find(x=>x.toLowerCase().split("-")[0]===c)||"";}catch(e){return "";}})();
+if(!UI_LANGS.includes(uiLang)) uiLang = UI_LANGS.includes(savedLang)?savedLang:appLang||(returning?"ko":"en");
 let lang = uiLang==="ko" ? "ko" : "en";
 document.documentElement.lang=uiLang;
 if(uiLang!=="ko"&&uiLang!=="en")window.HL_I18N?.start(uiLang);
@@ -4938,9 +4942,11 @@ function paintLang(){
   for(const c of UI_LANGS)document.getElementById("lang-"+c)?.setAttribute("aria-pressed", uiLang===c);
 }
 
-function setLang(next){
+function setLang(next,fromAccount){
   next = UI_LANGS.includes(next) ? next : "ko";
   try{localStorage.setItem("hlLang",next);}catch(e){}
+  /* a signed-in member's choice is kept with the account, so the web and the app read in the same language */
+  if(!fromAccount&&typeof cmSaveLang==="function")cmSaveLang(next);
   /* into or out of a translated language: load the page again, so nothing translated before is left behind */
   if(next!==uiLang&&((next!=="ko"&&next!=="en")||(uiLang!=="ko"&&uiLang!=="en"))){
     try{const u=new URL(location);u.searchParams.set("lang",next);location.replace(u.href);return;}catch(e){}
@@ -11000,7 +11006,24 @@ function cmConsentWire(box){
 }
 /* an account without consent to the current terms (one from before them, or after a new version) is asked as soon as
    it is known to be signed in; the server refuses grading until then. A social sign-up agrees on its username step. */
+/* the reading language and the account: the account's choice wins on a new device or in the app; an account without
+   one takes this device's (community/src/learner-profile.js ui_lang) */
+function cmSaveLang(l){if(cmTok())cmApi("PUT","/me/learner/lang",{lang:l}).catch(()=>{});}
+let cmLangScope="";
+/* the account's language, read once per signed-in account and a moment after the page has settled (it is never part of
+   the first requests a page makes) */
+let cmLangTimer=0;
+function cmLangSync(){
+  if(cmLangTimer||!cmTok()||typeof cmIdentityScope!=="function"||typeof setTimeout!=="function")return;
+  cmLangTimer=setTimeout(()=>{cmLangTimer=0;cmLangSyncNow();},2500);
+}
+function cmLangSyncNow(){
+  const scope=cmIdentityScope();if(!cmTok()||cmLangScope===scope)return;cmLangScope=scope;
+  cmLearner(true).then(v=>{if(!v||cmIdentityScope()!==scope)return;
+    if(v.ui_lang&&v.ui_lang!==uiLang)setLang(v.ui_lang,true);else if(!v.ui_lang)cmSaveLang(uiLang);},()=>{cmLangScope="";});
+}
 function cmConsentGate(){
+  cmLangSync();
   const me=cm.me;if(me?.consent_required!==true||me.username_required||typeof document!=="object"||document.getElementById("cmConsentDlg"))return;
   const T=CMT[lang],C=T.consent,ov=document.createElement("div");ov.className="cm cmcrop";ov.id="cmConsentDlg";
   ov.innerHTML=`<form class="box" role="dialog" aria-modal="true" aria-labelledby="cmConsentH"><h3 id="cmConsentH">${C.dlgH}</h3><p>${C.dlgP}</p>${cmConsentHtml()}<span class="cmerr"></span>
@@ -11725,7 +11748,12 @@ function paintPageChrome(active){
   if(home){home.setAttribute("aria-label",lang==="ko"?"HaslaLab 홈":"HaslaLab home");if(place==="home")home.setAttribute("aria-current","page");else home.removeAttribute?.("aria-current");}
   const about=document.getElementById("footAbout");if(about)about.textContent=d.navAbout;
   document.getElementById("footL").textContent=d.footL;
-  document.getElementById("footTop").textContent=d.footTop;
+  {const top=document.getElementById("footTop");top.textContent=d.footTop;
+    /* scrolls this page back up and stays on it (the link once pointed at the home page) */
+    if(!top.dataset.on){top.dataset.on="1";top.setAttribute("href","#");top.setAttribute("role","button");
+      top.addEventListener("click",e=>{e.preventDefault();const s=document.scrollingElement||document.documentElement;
+        const still=matchMedia("(prefers-reduced-motion: reduce)").matches;scrollTo({top:0,behavior:still?"auto":"smooth"});
+        if(s.scrollTop>0&&still)s.scrollTop=0;document.querySelector("main,#app,[role=main]")?.focus?.({preventScroll:true});});}}
   const terms=document.getElementById("footTerms"),privacy=document.getElementById("footPrivacy");
   if(terms){terms.textContent=lang==="en"?"Terms":"이용약관";terms.href="terms.html"+(lang==="en"?"#en":"");}
   if(privacy){privacy.innerHTML=lang==="en"?"<b>Privacy</b>":"<b>개인정보 처리방침</b>";privacy.href="privacy.html"+(lang==="en"?"#en":"");}
@@ -11734,7 +11762,18 @@ function paintPageChrome(active){
   if(support)support.textContent=lang==="en"?LX("Support"):"후원과 참여";
 }
 
+/* the phone app (app-bridge.js) starts at sign-in, as other apps do: before an account is on this device only the
+   sign-in, sign-up and policy pages open, and the reader lands on today's practice once signed in */
+function appGate(){
+  let app=false;try{app=!!window.Capacitor?.isNativePlatform?.();}catch(e){}
+  if(!app||cmTok())return false;
+  if(/^#\/(login|signup|oauth|privacy|terms|forgot|reset|verify)\b/.test(location.hash))return false;
+  try{const b=location.hash&&location.hash!=="#/"?location.hash:"#/learn/practice";sessionStorage.setItem("hlCmBack",b);}catch(e){}
+  try{history.replaceState(null,"","#/login");}catch(e){location.hash="#/login";return true;}
+  return false;
+}
 function render(){
+  appGate();
   const generation=++siteRenderSeq;
   const archiveRedirect=window.HL_ARCHIVE?.legacy(location.hash);
   if(archiveRedirect){

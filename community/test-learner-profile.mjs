@@ -56,7 +56,7 @@ test('read and save need an account; a PUT body is read from the request; saves 
   const {route,env}=setup();
   await fails(route('/api/me/learner','GET',{},null),'login_required');
   await fails(route('/api/me/learner','PUT',{},null),'login_required');
-  assert.deepEqual(await route('/api/me/learner','GET',{},me),{country:null,daily_goal:null,updated_at:null,daily_prefs:null,purposes:null,role:null,school:null,school_public:false});
+  assert.deepEqual(await route('/api/me/learner','GET',{},me),{country:null,daily_goal:null,updated_at:null,daily_prefs:null,purposes:null,role:null,school:null,school_public:false,ui_lang:null});
   const req=body=>({json:async()=>body});
   const saved=await route('/api/me/learner','PUT',{},me,req({country:'IN',daily_goal:20}));
   assert.equal(saved.country,'IN');assert.equal(saved.daily_goal,20);
@@ -131,4 +131,15 @@ test('role and school: optional, known roles only, school kept private unless sh
   let r=await route('/api/me/learner','GET',{},me);assert.equal(r.role,'professor');assert.equal(r.school,'KAIST b');assert.equal(r.school_public,true);
   assert.deepEqual(await route('/api/me/learner/identity','PUT',{role:'',school:'',school_public:true},me),{role:null,school:null,school_public:false},'no school, nothing to show');
   r=await route('/api/me/learner','GET',{},me);assert.equal(r.role,null);assert.equal(r.school_public,false);
+});
+
+test('the reading language is kept with the account: one of the site languages, read back with the profile', async()=>{
+  const {route}=setup();
+  await fails(route('/api/me/learner/lang','PUT',{lang:'ko'},null),'login_required');
+  for(const lang of ['', 'xx', 'KO-kr', 42])await fails(route('/api/me/learner/lang','PUT',{lang},me),'bad_lang');
+  assert.equal((await route('/api/me/learner','GET',{},me)).ui_lang,null,'nothing chosen yet');
+  assert.deepEqual(await route('/api/me/learner/lang','PUT',{lang:'JA'},me),{ui_lang:'ja'});
+  assert.equal((await route('/api/me/learner','GET',{},me)).ui_lang,'ja');
+  await route('/api/me/learner','PUT',{country:'KR',daily_goal:10},me);
+  assert.equal((await route('/api/me/learner','GET',{},me)).ui_lang,'ja','the country and goal leave it alone');
 });

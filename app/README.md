@@ -12,11 +12,19 @@ What the app adds to the site (`../app-bridge.js`, loaded by `index.html`, does 
   reminder is skipped once the daily goal is met. They are set again whenever the app opens.
 - **Back button**: Android's back button goes back in the page and leaves the app from the home page.
 - **Other sites**: links to other sites open in the system browser.
-- **Offline**: without a connection the app shows `www/offline.html` and reloads when the connection comes back.
+- **Runs the site's code itself**: the pages, scripts, styles, icons and small data files are copied into the app
+  (`tools/bundle.mjs`, into `www/`, which is not committed). The app keeps the address https://haslalab.org, so sign-in,
+  the community API and saved progress work as on the web. Data files are fetched fresh when online, falling back to the
+  copy inside the app; anything not inside the app (archive texts, PDFs, simulators) comes from haslalab.org
+  (`MainActivity.java`). A change to the site's code reaches app users with the next app update.
+- **Sign-in first**: the app opens on the sign-in page until an account is signed in, then goes to today's practice.
+- **Language**: the first language is the phone's (when the site has it); after sign-in it is the account's language,
+  and it is changed only in Settings → Learning (the header language menu is hidden in the app).
+- **Offline**: without a connection, pages that need the network show `offline.html` with a retry button.
 
 ## Building
 
-GitHub Actions builds the app: `.github/workflows/android-app.yml`, on every push to `main` that changes `app/`, or by
+GitHub Actions builds the app: `.github/workflows/android-app.yml`, on every push to `main` that changes `app/` or the site's code, or by
 hand (Actions → Android app → Run workflow). The run's artifact holds:
 
 - `app-release.aab`: the App Bundle for Google Play (signed once the upload key is set, below)
@@ -25,7 +33,7 @@ hand (Actions → Android app → Run workflow). The run's artifact holds:
 To build locally you need Node 24, JDK 21 and the Android SDK:
 
 ```
-cd app && npm ci && npx cap sync android && cd android && ./gradlew bundleRelease
+cd app && npm ci && node tools/bundle.mjs && npx cap sync android && cd android && ./gradlew bundleRelease
 ```
 
 Icons, splash screens and store images come from `../logo/brand/haslalab-light.png`: run `npm run icons` after

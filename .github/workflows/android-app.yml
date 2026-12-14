@@ -1,4 +1,6 @@
 # The HaslaLab Android app (app/, Capacitor): an App Bundle for Google Play and an APK to install by hand.
+# The site's own pages, scripts and small data files are copied into the app (app/tools/bundle.mjs), so the app runs
+# its screens itself; the large archive files still come from haslalab.org.
 # Signed with the upload key when the repository has these secrets (app/README.md says how to make them):
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 # Without them the bundle is unsigned and only the debug APK can be installed.
@@ -6,7 +8,7 @@ name: Android app
 on:
   push:
     branches: [main]
-    paths: ["app/**", ".github/workflows/android-app.yml"]
+    paths: ["app/**", ".github/workflows/android-app.yml", "*.html", "*.js", "*.css", "i18n/**", "practice/*.json"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +27,20 @@ jobs:
         with:
           sparse-checkout: |
             app
+            i18n
+            vendor
+            logo
+            flags
+            data
+            catalogue
+            sky
+            guide
+            weekly
+            go
+            archive-media
+            ai
+            schemes
+            practice
           sparse-checkout-cone-mode: true
       - uses: actions/setup-node@v4
         with:
@@ -34,6 +50,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci --no-audit --no-fund
+      - run: node tools/bundle.mjs
       - run: npx cap sync android
       - name: Upload key
         id: key
