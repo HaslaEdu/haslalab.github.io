@@ -569,3 +569,5 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 .vclock{position:fixed;top:8px;right:8px;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .vclock.low b{color:var(--bad,#c62828)}.vclock button{margin-left:6px;font-size:.8rem}
 .dvote{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.dvote b{font-weight:600;margin-left:2px}.dvote [aria-pressed=true]{outline:2px solid var(--accent)}
+/* a solution HaslaLab wrote where the official one has none (practice.js solByUs) */
+.q .byus{margin:12px 0 6px;padding:4px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:4px}

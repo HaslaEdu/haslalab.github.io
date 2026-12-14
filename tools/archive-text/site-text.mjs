@@ -26,6 +26,21 @@ for (const f of fs.readdirSync(RES).filter(f => f.endsWith('.jsonl') && f !== 'p
     let r; try { r = JSON.parse(line); } catch { continue; }
     if (r && ID.test(r.id || '') && Array.isArray(r.problems) && r.problems.length) recs.set(r.id, r);
   }
+/* --sol: solutions HaslaLab wrote where the official one prints none or breaks off (tools/archive-sol/authored/*.jsonl,
+   {id, n, mode: "replace" | "append", blocks}); "replace" swaps the problem's blocks, "append" adds after them.
+   Their blocks carry by: "haslalab" and practice.js labels them as not official */
+if (SOL) {
+  const AUTH = path.join(HERE, 'authored');
+  for (const f of fs.existsSync(AUTH) ? fs.readdirSync(AUTH).filter(f => f.endsWith('.jsonl')).sort() : [])
+    for (const line of fs.readFileSync(path.join(AUTH, f), 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      let a; try { a = JSON.parse(line); } catch { continue; }
+      const r = recs.get(a?.id), p = r?.problems.find(p => String(p.n) === String(a.n));
+      if (!p || !Array.isArray(a.blocks) || !a.blocks.length) { console.warn(`authored: no problem ${a?.id} ${a?.n}`); continue; }
+      const mine = a.blocks.map(b => ({ ...b, by: 'haslalab' }));
+      p.blocks = a.mode === 'replace' ? mine : [...(p.blocks || []), ...mine];
+    }
+}
 fs.mkdirSync(textDir, { recursive: true });
 if (!fs.existsSync(RES)) fs.mkdirSync(RES, { recursive: true });
 let papers = 0, figs = 0;
@@ -50,7 +65,7 @@ for (const [id, r] of recs) {
   }
   for (const p of r.problems)
     out.problems.push({ n: String(p.n ?? ''), title: p.title || null,
-      blocks: (p.blocks || []).map(b => ({ label: b.label ?? null, points: b.points ?? null, text: b.text || {} })) });
+      blocks: (p.blocks || []).map(b => ({ label: b.label ?? null, points: b.points ?? null, text: b.text || {}, ...(b.by ? { by: b.by } : {}) })) });
   fs.writeFileSync(path.join(textDir, id + '.json'), JSON.stringify(out));
   index[id] = out.problems.map(p => p.n);
   papers++;
