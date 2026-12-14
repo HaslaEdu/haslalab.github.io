@@ -103,5 +103,5 @@
   renderChips();
   if(/^[1-5]$/.test(launch.searchParams.get('stars')||'')&&[...$('stars').options].some(option=>option.value===launch.searchParams.get('stars')))$('stars').value=launch.searchParams.get('stars');
   {const asked=launch.searchParams.get('q');if(asked&&asked.length<=200&&!asked.includes('\0'))$('query').value=asked;}
-  bootstrap();search(true);reportHeight();
+  bootstrap();search(true).then(()=>{const id=launch.searchParams.get('open')||'';if(/^q_[a-f0-9]{64}$/.test(id)){loadDetail(id);showDetail();}});reportHeight();
 })();

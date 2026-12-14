@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=49cd253e6a4f">
+<link rel="stylesheet" href="site-design.css?v=06f772f2253d">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1240,12 +1240,12 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=dd379d8349bb"></script>
+<script src="site-ux.js?v=2cb63ea4a0da"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=266ab3df1319"></script>
-<script src="problemset.js?v=109838a243a9"></script>
+<script src="problemset.js?v=746084567847"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
@@ -1265,8 +1265,9 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=c5e439d0e041"></script>
+<script src="ai-chat.js?v=ef3268559874"></script>
 <script src="haneul.js?v=d81c596ff1ce"></script>
+<script src="scan.js?v=630379c3dfdc"></script>
 <script src="site-tour.js?v=abee40c78ec4"></script>
 <script>
 "use strict";
@@ -5546,6 +5547,7 @@ function viewHomeFirst(){
     <section class="hm-hero" aria-labelledby="hmTitle">
       <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
       <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
+      ${homeAskBar()}
       <p class="hm-facts" data-hm-facts>${ko?`연습 문제 ${n(C.total)}개, 대회 ${n(A.comps)}곳의 기출, 가상 실험 ${n(A.live)}개`:`${n(C.total)} ${LX("practice problems")}, ${n(A.comps)} ${LX("competitions archived")}, ${n(A.live)} ${LX("virtual experiments")}`}</p>
       <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"오늘의 연습 시작":LX("Start today's practice")}</a><a class="hm-start hm-start2" href="#/learn/practice?mode=list">${ko?"문제 고르기":LX("Pick a problem")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
     </section>
@@ -5580,11 +5582,31 @@ function homeTodoRows(practice){
   const ko=lang==="ko",today=homeToday(),due=Object.values(practice?.review||{}).filter(r=>r&&r.due<=today).length;
   return due?[`<li><a class="ds-row" href="#/learn/practice?mode=review"><span class="ds-row-main"><b>${ko?"복습":LX("Review")}</b><span>${ko?"다시 풀 차례인 문제":LX("Problems due again")}</span></span><span class="ds-row-end"><b>${due}</b> ${ko?"문제":LX("problems")}</span></a></li>`]:[];
 }
+/* home: the ask bar — tap the bar to ask 하늘 (ai-chat.js), the camera to snap a problem (scan.js: find it and its
+   solution, or have 하늘 explain it) */
+function homeAskBar(){
+  const ko=lang==="ko";
+  const cam='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg>';
+  const chat='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/></svg>';
+  return `<section class="hm-ask" aria-label="${ko?"질문하고 찾기":LX("Ask and find")}">
+    <button type="button" class="hm-ask-q" data-hm-ask="chat">${chat}<span>${ko?"모르는 문제, 하늘에게 물어보세요":LX("Stuck on a problem? Ask Haneul")}</span></button>
+    <button type="button" class="hm-ask-cam" data-hm-ask="scan" aria-label="${ko?"사진으로 문제 찾기":LX("Find a problem by photo")}">${cam}</button>
+    <div class="hm-ask-row"><button type="button" data-hm-ask="scan">${cam}<span>${ko?"찍어서 풀이 찾기":LX("Snap to find solutions")}</span></button><button type="button" data-hm-ask="explain">${chat}<span>${ko?"찍어서 하늘 해설":LX("Snap for Haneul’s help")}</span></button><a href="#/learn/physics/search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2L19 19"/></svg><span>${ko?"글로 문제 검색":LX("Search by text")}</span></a></div>
+  </section>`;
+}
+if(typeof document.addEventListener==="function")document.addEventListener("click",e=>{
+  const b=e.target.closest?.("[data-hm-ask]");if(!b)return;
+  const k=b.dataset.hmAsk;
+  if(k==="chat")dispatchEvent(new CustomEvent("hl-ai-open",{detail:{}}));
+  else if(window.HL_SCAN)HL_SCAN.open(k==="explain"?"explain":"find");
+  else location.hash="#/learn/physics/search";
+});
 function viewHomeReturning(){
   const ko=lang==="ko",practice=homePractice(),nick=cm.me?.nickname||"",todo=homeTodoRows(practice);
   const recent=typeof olyRecent==="function"?olyRecent(3):[];
   return `<div class="shell hm hm-back" data-home="returning">
     <h1 id="hmTitle" class="hm-hello">${nick?(ko?`${esc(nick)}님, 이어서 풀어요`:`${LX("Welcome back")}, ${esc(nick)}`):(ko?"이어서 풀어요":LX("Pick up where you left off"))}</h1>
+    ${homeAskBar()}
     <div class="hm-grid">
       <div class="hm-col">
         <div id="hmCheckin"></div>
@@ -5608,8 +5630,12 @@ function viewHomeReturning(){
 function homeProblemsBlock(){
   if(!window.HL_PROBLEMSET)return "";
   const ko=lang==="ko";
-  return `<section class="hm-block hm-ps" aria-labelledby="hmPsH"><h2 id="hmPsH">${ko?"내 레이팅에 맞는 올림피아드 문제":LX("Olympiad problems at your rating")}</h2>
-    <p class="hm-block-sub" id="hmPsSub">${ko?"기출마다 분야와 난이도 레이팅을 붙였습니다. 풀고 결과를 표시하면 레이팅이 바뀝니다.":LX("Every past problem has a field and a difficulty rating. Solve one, mark the result and your rating moves.")}</p>
+  /* the heading names the goals the problems are picked for (problemset.js goalFilter) */
+  const G={olympiad:["물리올림피아드","physics olympiad"],contest:["경시대회","contest"],ap:["AP 물리","AP Physics"],school:["학교 물리","school physics"],univ:["전공 물리","physics major"],jee:["JEE","JEE"]};
+  const names=(HL_PROBLEMSET.goals?HL_PROBLEMSET.goals():["olympiad"]).map(k=>G[k]?.[ko?0:1]).filter(Boolean);
+  const goal=names.join(ko?"·":", ");
+  return `<section class="hm-block hm-ps" aria-labelledby="hmPsH"><h2 id="hmPsH">${ko?`${esc(goal)} 목표에 맞는 문제`:LX(`Problems for your goal: ${goal}`)}</h2>
+    <p class="hm-block-sub" id="hmPsSub">${ko?"고른 목표의 기출 가운데 내 레이팅에 가까운 문제입니다. 목표는 설정에서 바꿀 수 있어요.":LX("Past problems for the goal you chose, near your rating. Change the goal in Settings.")}</p>
     <ol class="hm-ps-list" id="hmPs"></ol><p class="hm-more"><a href="#/learn/practice?mode=list">${ko?"문제 전체 보기":LX("See all problems")} →</a></p></section>`;
 }
 function mountHomeProblems(){
@@ -6331,6 +6357,7 @@ function viewLearnSearch(){
   if(/^[a-z_]{2,40}$/.test(asked.get('subject')||''))query.set('subject',asked.get('subject'));
   if(/^[1-5]$/.test(asked.get('stars')||''))query.set('stars',asked.get('stars'));
   {const q=(asked.get('q')||'').trim();if(q&&q.length<=200)query.set('q',q);}
+  if(/^q_[a-f0-9]{64}$/.test(asked.get('open')||''))query.set('open',asked.get('open'));
   return `<div class="shell learn-studio learn-search"><div class="phead">${learnSearchHeading()}</div><iframe id="learnSearchFrame" class="learn-studio-frame" src="problem-search.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
 }
 function syncLearnSearch(){
@@ -11736,7 +11763,21 @@ function siteMenu(){
 }
 function sitePhoneMenu(){
   const d=UI[lang];
-  return [["#/","home",d.navHome],["#/learn/practice","learn",d.navPractice],["#/classes","classes",d.navClassShort||d.navClass],["#/olympiad","olympiad",d.navOly],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  /* four places, as learning apps have them: Home, Learn (practice, classes and the olympiad, switched at the top of
+     the screen: learnSwitch), Community and Me. Asking 하늘 and the camera search are on Home (homeActions). */
+  return [["#/","home",d.navHome],["#/learn/practice","study",lang==="ko"?"학습":LX("Learn")],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+}
+const STUDY_PLACES=["learn","classes","workshop","olympiad"];
+/* the phone's switch between the three parts of Learn, under the header (shown only with the bottom bar: site-design.css) */
+function paintLearnSwitch(place){
+  const header=document.querySelector("header");if(!header||typeof document.createElement!=="function")return;
+  let sw=document.getElementById("learnSwitch");
+  if(!STUDY_PLACES.includes(place)){if(sw)sw.hidden=true;return;}
+  if(!sw){sw=document.createElement("nav");sw.id="learnSwitch";sw.className="learn-switch";header.append(sw);}
+  const d=UI[lang],cur=place==="workshop"?"classes":place;
+  sw.hidden=false;sw.setAttribute("aria-label",lang==="ko"?"학습":"Learn");
+  sw.innerHTML=[["#/learn/practice","learn",d.navPractice],["#/classes","classes",d.navClassShort||d.navClass],["#/olympiad","olympiad",d.navOly]]
+    .map(([h,k,l])=>`<a href="${h}"${k===cur?' aria-current="page"':""}>${esc(l)}</a>`).join("");
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
@@ -11758,7 +11799,8 @@ function paintPageChrome(active){
   nav.setAttribute("aria-label",lang==="ko"?"주요 메뉴":"Main menu");
   nav.innerHTML=siteMenu().map(([href,key,label])=>`<a href="${href}"${key===place?' class="on" aria-current="page"':""}>${label}</a>`).join("");
   /* the phone's bottom bar (site-ux.js draws it from this list) */
-  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place||(key==="classes"&&place==="workshop")}))};   /* the phone has no Workshop item: its pages light 학급·동아리 */
+  window.HL_SITE_MENU={label:lang==="ko"?"주요 메뉴":"Main menu",items:sitePhoneMenu().map(([href,key,label])=>({href,key,label,on:key===place||(key==="study"&&STUDY_PLACES.includes(place))}))};
+  paintLearnSwitch(place);   /* the phone has no Workshop item: its pages light 학급·동아리 */
   const home=document.getElementById("siteHome");
   if(home){home.setAttribute("aria-label",lang==="ko"?"HaslaLab 홈":"HaslaLab home");if(place==="home")home.setAttribute("aria-current","page");else home.removeAttribute?.("aria-current");}
   const about=document.getElementById("footAbout");if(about)about.textContent=d.navAbout;

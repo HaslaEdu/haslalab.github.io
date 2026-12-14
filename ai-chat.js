@@ -715,6 +715,9 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     if (!box.classList.contains('on')) toggle(true);
     const text = e && e.detail && typeof e.detail.text === 'string' ? e.detail.text.slice(0, 500) : '';
     if (text && !input.value.trim()) input.value = text;
+    /* the camera (scan.js) hands over the photo of the problem */
+    const files = e && e.detail && Array.isArray(e.detail.files) ? e.detail.files.filter(f => f instanceof Blob) : [];
+    if (files.length) addPics(files);
     input.focus();
   });
   /* Settings changed the tone or the name */

@@ -25,10 +25,26 @@
   /* the same step as the server, for a guest's marks kept in the browser */
   function step(u,p,s){const e=1/(1+10**((p-u.rating)/400)),k=u.n<15?48:u.n<40?32:20;return u.rating+k*(s-e);}
 
+  const indian=()=>{try{return localStorage.getItem('hlCountry')==='IN';}catch(e){return false;}};
+  /* the papers each goal (purpose.js) practises with: contest prep the high-school contests, a physics major the student
+     contests, JEE its own papers (India only), the olympiad every olympiad; AP and school use the contest set as the
+     nearest step up. No goal chosen: the olympiads. */
+  const GOAL_CONTESTS={contest:['fma','physicsbowl','bpho','cphoprelim','kphe'],ap:['fma','physicsbowl','bpho'],school:['fma','physicsbowl','bpho','kphe'],
+    univ:['plancks','ortvay','baupc','physcup','capphysics'],jee:['jeem','jeea','inpho']};
+  const NOT_OLY=new Set(['fma','physicsbowl','bpho','cphoprelim','kphe','plancks','ortvay','baupc','capphysics','jeem','jeea']);
+  function goals(){try{const v=JSON.parse(localStorage.getItem('hlPurposes')||'[]');return Array.isArray(v)?v.filter(k=>typeof k==='string'):[];}catch(e){return [];}}
+  function goalFilter(list){
+    const g=list.filter(k=>k==='olympiad'||GOAL_CONTESTS[k]);if(!g.length)g.push('olympiad');
+    const sets=g.map(k=>k==='olympiad'?(c=>!NOT_OLY.has(c)):(c=>GOAL_CONTESTS[k].includes(c)));
+    return {goals:g,test:c=>sets.some(f=>f(c))};
+  }
   function load(){
     if(data)return Promise.resolve(data);
     if(!dataP)dataP=fetch('practice/problemset.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(j=>{
-      data={contests:j.contests,items:j.items.map(([id,c,y,code,title,field,tags,r,paper])=>({id,c,y,code,title,field,tags:tags||[],base:r,r,paper:!!paper}))};
+      /* JEE papers are for learners in India only (the country kept on this device, hlCountry) */
+      const jeeOk=indian(),jee=c=>c==='jeem'||c==='jeea';
+      data={contests:Object.fromEntries(Object.entries(j.contests).filter(([c])=>jeeOk||!jee(c))),
+        items:j.items.filter(([,c])=>jeeOk||!jee(c)).map(([id,c,y,code,title,field,tags,r,paper])=>({id,c,y,code,title,field,tags:tags||[],base:r,r,paper:!!paper}))};
       data.byId=new Map(data.items.map(p=>[p.id,p]));return data;}).catch(e=>{dataP=null;throw e;});
     return dataP;
   }
@@ -207,5 +223,10 @@
   window.HL_PROBLEMSET={view,mount,load,band,tier,items:()=>data?data.items:null,
     contestName:c=>data?.contests[c]||c,fieldName:(f,ko)=>{const a=AREAS.find(x=>x[0]===f);return a?a[ko?1:2]:f;},
     /* home: a few unmarked problems near the visitor's rating */
-    async pick(n=5){await load();const t=myRating()+100;return data.items.filter(p=>!markOf(p.id)&&p.paper).sort((a,b)=>Math.abs(a.r-t)-Math.abs(b.r-t)).slice(0,40).sort(()=>Math.random()-.5).slice(0,n);}};
+    /* problems near my rating among the papers my goals practise with (goalFilter); with too few there, any paper */
+    async pick(n=5){await load();const t=myRating()+100,G=goalFilter(goals());
+      const near=list=>list.sort((a,b)=>Math.abs(a.r-t)-Math.abs(b.r-t)).slice(0,40).sort(()=>Math.random()-.5).slice(0,n);
+      const open=data.items.filter(p=>!markOf(p.id)&&p.paper),mine=open.filter(p=>G.test(p.c));
+      return near(mine.length>=n?mine:open);},
+    goals:()=>goalFilter(goals()).goals};
 })();
