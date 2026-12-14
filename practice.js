@@ -695,29 +695,19 @@
       <div id="sol"></div><div id="feedback"></div>
       ${toolsHtml(pick,{noLater:true})}
       <div class="foot"><span class="src">${esc(pick.source_title||'')}${item.original_number?' · '+esc(item.original_number):''}</span>
-        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="showSol">${tr('showSol')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s.n>=5?tr('finish'):tr('next')}</button></span></div></div>`;
+        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="giveup">${tr('giveUp')}</button><button type="button" class="primary" id="next" hidden>${s.n>=5?tr('finish'):tr('next')}</button></span></div></div>`;
     typeset($('app'));
     $('quit').onclick=bankHome;startPace({id:pick.id,s:bankStep});wireTools(pick,(pick.source_title||'')+(item.original_number?' · '+item.original_number:''));
     const bankUnit=(BANK_AREA[s.field]||'mechanics')+'/*';
     $('skip').onclick=()=>{if(s.answered)return;record(pick.id,'bank',bankUnit,bankStep,'skip');s.skipped++;s.n--;bankNext();};
-    $('showSol').onclick=async()=>{
-      $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
-      try{const j=await bankGet('/api/problem-bank/questions/'+pick.id+'/solutions?lang='+bankLang());
-        const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
-        $('sol').innerHTML=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="feedback bad">${tr('noSol')}</p>`;
-        typeset($('sol'));}catch(e){$('sol').innerHTML=`<p class="feedback bad">${tr('failed')}</p>`;}
-      reportHeight();
-    };
-    const mark=ok=>{if(s.answered)return;s.answered=true;stopPace(pick);
-      record(pick.id,'bank',bankUnit,bankStep,ok?'solved':'missed');
-      if(ok){s.right++;const gain=10+5*itemStars;s.xp+=gain;saved.bank.done[pick.id]=1;studied(gain);}else{saved.bank.done[pick.id]=0;studied(2);}
-      ['good','miss','skip'].forEach(id=>$(id).hidden=true);$('next').hidden=false;$('next').focus();
-      $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):tr('missedIt')}</p>`;reportHeight();};
-    $('good').onclick=()=>mark(true);$('miss').onclick=()=>mark(false);$('next').onclick=bankNext;
+    $('next').onclick=bankNext;
+    $('giveup').onclick=()=>{if(s.answered)return;s.answered=true;W.locked=true;stopPace(pick);
+      record(pick.id,'bank',bankUnit,bankStep,'giveup');saved.bank.done[pick.id]=0;studied(2);save();
+      ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;showBankSolution(pick.id);$('next').focus();reportHeight();};
     wireWritten(pick,{source:'bank',mode:'bank',unit:bankUnit,step:bankStep,xpItem:{kind:'bank',stars:itemStars},open:writtenDefault(true),noReview:true,noText:!v.main?.text,
       gradeItem:()=>({id:String(pick.id),source:'bank',q:v.main?.text||''}),
       answered:()=>s.answered,solve:()=>{saved.bank.done[pick.id]=1;},miss:()=>{saved.bank.done[pick.id]=0;},
-      lock:()=>{s.answered=true;['good','miss','skip'].forEach(id=>$(id).hidden=true);$('next').hidden=false;reportHeight();}});
+      lock:()=>{s.answered=true;['giveup','skip'].forEach(id=>$(id).hidden=true);$('next').hidden=false;reportHeight();}});
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
 
@@ -880,6 +870,18 @@
   }
   /* a textbook problem in the daily set (bookItems): its text and figures from the problem bank, the book's solution on
      request, marked by the learner like a past-paper problem */
+  /* "I can't solve this" on a problem-bank problem: its solution in the reader's language, the working box gone */
+  async function showBankSolution(bid){
+    for(const id of ['writeBtn','written'])if($(id))$(id).hidden=true;
+    const box=$('feedback');if(!box)return;
+    box.innerHTML=`<p class="feedback bad">${tr('giveUp')}</p><div id="banksol"><p class="src">${tr('loading')}</p></div>`;reportHeight();
+    let html;
+    try{const j=await bankGet('/api/problem-bank/questions/'+encodeURIComponent(bid)+'/solutions?lang='+bankLang());
+      const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
+      html=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="src">${tr('noSol')}</p>`;}
+    catch(e){html=`<p class="feedback bad">${tr('failed')}</p>`;}
+    if(!$('banksol'))return;$('banksol').innerHTML=html;typeset($('banksol'));reportHeight();
+  }
   async function bookShow(item){
     const s=state.session,daily=isDaily(s);
     $('app').innerHTML=`<div class="session${daily?' daily':''}"><p>${tr('loading')}</p></div>`;
@@ -895,27 +897,23 @@
       ${figs.some(a=>a.placement==='reference')?`<details class="alt"><summary>${tr('refFig')}</summary>${figs.filter(a=>a.placement==='reference').map(fig).join('')}</details>`:''}
       <div id="sol"></div><div id="feedback"></div>${toolsHtml({id:item.id,kind:'bank'},{noLater:true})}
       <div class="foot"><span class="src">${esc(label)}</span>
-        <span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="showSol">${tr('showSol')}</button><button type="button" class="primary" id="good">${tr('solvedIt')}</button><button type="button" id="part">${tr('paperPartly')}</button><button type="button" id="miss">${tr('missedIt')}</button><button type="button" class="primary" id="next" hidden>${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span></div></div>`;
+        ${daily?dailyFoot():`<span class="footbtns"><button type="button" id="skip">${tr('skip')}</button><button type="button" id="giveup">${tr('giveUp')}</button><button type="button" class="primary" id="next" disabled title="${esc(tr('dWait'))}">${s?s.n>=setTotal(s)?tr('finish'):tr('next'):tr('another')}</button></span>`}</div></div>`;
     typeset($('app'));
     const pace={id:item.id,s:item.s,kind:'bank',r:item.r};startPace(pace);wireTools({id:item.id,kind:'bank'},label);
     $('quit').onclick=s?s.back||(()=>todayHome()):listHome;
     $('skip').onclick=()=>{if(s?.answered)return;record(item.id,'bank',item.u,item.s,'skip');if(s){s.skipped=(s.skipped||0)+1;s.n--;next();return;}listHome();};
     $('next').onclick=()=>s?next():listHome();
-    $('showSol').onclick=async()=>{
-      $('showSol').disabled=true;$('sol').innerHTML=`<p class="src">${tr('loading')}</p>`;
-      try{const j=await bankGet('/api/problem-bank/questions/'+encodeURIComponent(item.bid)+'/solutions?lang='+bankLang());
-        const sols=(j.solutions||[]).map(x=>({x,v:pickVersion(x).main})).filter(o=>o.v?.text);
-        $('sol').innerHTML=sols.length?sols.map(({x,v})=>`<section class="solution"><h3>${tr('solution')}${x.authorship==='haslalab_original_draft'?` <small>${tr('draft')}</small>`:''}</h3>${textHtml(v.text)}</section>`).join(''):`<p class="feedback bad">${tr('noSol')}</p>`;
-        typeset($('sol'));}catch(e){$('sol').innerHTML=`<p class="feedback bad">${tr('failed')}</p>`;}
-      reportHeight();
-    };
-    const mark=how=>{if(s?.answered)return;if(s)s.answered=true;stopPace(pace);const ok=how==='solved',gain=ok?20+5*item.s:how==='partial'?8+2*item.s:2;
-      if(s){if(ok)s.right++;s.xp+=gain;}noteOutcome(item,ok?'right':'wrong');
-      saved.bank.done[item.bid]=ok?1:0;if(ok)saved.solved[item.id]=item.u;
-      record(item.id,'bank',item.u,item.s,ok?'solved':'missed');studied(gain);if(s?.diag)diagStep(s,ok?1:how==='partial'?0.5:0,item);
-      ['good','part','miss','skip'].forEach(id=>{if($(id))$(id).hidden=true;});$('next').hidden=false;$('next').focus();
-      $('feedback').innerHTML=`<p class="feedback ${ok?'ok':'bad'}">${ok?'✓ '+tr('solvedIt'):how==='partial'?'◐ '+tr('paperPartly'):tr('missedIt')}</p>`;reportHeight();};
-    $('good').onclick=()=>mark('solved');$('part').onclick=()=>mark('partial');$('miss').onclick=()=>mark('unsolved');
+    /* marked from the handed-in working, or "I can't solve this" (the book's solution, in the reader's language); no
+       self-marking buttons */
+    const bItem={id:item.id,kind:'bank'};
+    wireWritten(bItem,{source:'bank',mode:'bank',unit:item.u,step:item.s,xpItem:{kind:'contest',s:item.s},open:false,noText:!v.main?.text,
+      gradeItem:()=>({id:String(item.bid),source:'bank',q:v.main?.text||''}),
+      answered:()=>s?s.answered:W.locked,solve:()=>{saved.bank.done[item.bid]=1;saved.solved[item.id]=item.u;},miss:()=>{saved.bank.done[item.bid]=0;},
+      lock:ok=>{if(s)s.answered=true;W.locked=true;stopPace(pace);['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});if(s?.diag)diagStep(s,ok?1:W.bandSeen==='partial'?0.5:0,item);ready(ok);reportHeight();}});
+    if(daily){wireDaily(s,item,()=>{});if(!token()||state.plan?.gradeLeft===0)dailyUnrated(s,item);}
+    else $('giveup').onclick=()=>{if(s?.answered||W.locked)return;if(s)s.answered=true;W.locked=true;stopPace(pace);
+      noteOutcome(item,'wrong');saved.bank.done[item.bid]=0;record(item.id,'bank',item.u,item.s,'giveup');if(s?.diag)diagStep(s,0,item);save();
+      ['skip','giveup'].forEach(id=>{if($(id))$(id).hidden=true;});ready(false);showBankSolution(item.bid);$('next').focus();reportHeight();};
     reportHeight();if(embedded)window.parent.postMessage({type:'hl-practice-top'},location.origin);
   }
   async function contestShow(key,skipId,fixed){
@@ -3237,6 +3235,11 @@
     const F=state.listF||={area:'all',src:'goal',c:'all',lv:'fit',sort:'near',hide:false,page:1};
     /* «내 목표»: the problems of the study level picked in the settings (its exams, tracks and contests) */
     const lvNow=studyLevel(),goalIds=new Set((await levelItems(lvNow).catch(()=>[])).map(i=>i.id));
+    /* a problem for my goal: one of the level's own sources, or a textbook problem in the level's fields and range; these
+       come first in every source and every order */
+    const LvG=H.levelFor(H.levelInfo(lvNow),countryOf(),P.curriculumOf?.(countryOf())),[gLo,gHi]=LvG.books?H.dailyBounds(lvNow):[0,0],gSkip=new Set(LvG.books?.skip||[]);
+    const isGoal=i=>goalIds.has(i.id)||(!!LvG.books&&i.kind==='bank'&&!gSkip.has(i.field)&&i.r>=gLo-100&&i.r<=gHi+100);
+    if(items.some(isGoal))items.filter(isGoal).forEach(i=>goalIds.add(i.id));
     const areas=(P.RATING_AREAS||[]).map(a=>a.key).filter(k=>items.some(i=>rAreaOf(i.u)===k));
     if(F.area!=='all'&&!areas.includes(F.area))F.area='all';   /* a filter saved under the old areas */
     /* my rating: the study level's (the mean of its fields); each problem is matched against my rating in its own field */
@@ -3264,7 +3267,7 @@
       const srcOk=i=>F.src==='all'||(F.src==='goal'?goalIds.has(i.id):false)||(F.src==='oly'?i.kind==='paper'&&!isJee(i)&&(F.c==='all'||i.c===F.c):F.src==='ours'?i.kind==='track':F.src==='exam'?i.kind==='exam':F.src==='jee'?isJee(i):F.src==='ws'?i.kind==='ws':F.src==='book'?i.kind==='bank'&&(!F.bk||F.bk==='all'||i.src===F.bk):i.track===F.src.slice(2));
       let list=items.filter(i=>(F.area==='all'||rAreaOf(i.u)===F.area)&&srcOk(i)&&inBand(i)&&(!F.hide||!isSolved(i))&&(!isKept(i)||F.c===i.c&&F.src==='oly'));
       const by={near:(a,b)=>(isSolved(a)-isSolved(b))||Math.abs(a.r-mineOf(a)-100)-Math.abs(b.r-mineOf(b)-100),easy:(a,b)=>a.r-b.r,hard:(a,b)=>b.r-a.r};
-      list.sort(by[F.sort]||by.near);
+      const sortBy=by[F.sort]||by.near;list.sort((a,b)=>(goalIds.has(b.id)-goalIds.has(a.id))||sortBy(a,b));
       const pages=Math.max(1,Math.ceil(list.length/PER));F.page=Math.min(Math.max(1,F.page||1),pages);
       const shown=list.slice((F.page-1)*PER,F.page*PER);
       const opt=([v,l])=>`<option value="${esc(v)}"${F[k0]===v?' selected':''}>${esc(l)}</option>`;let k0='';

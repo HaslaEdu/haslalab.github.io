@@ -120,7 +120,7 @@ test('the daily flow: one problem a screen; skip moves on; "I solved it" is off 
   const js=read('practice.js'),css=read('practice.css');
   /* the footer of every daily problem */
   assert.match(js,/<button type="button" id="skip">\$\{tr\('skip'\)\}<\/button><button type="button" id="hint">💡 \$\{tr\('hint'\)\}<\/button><button type="button" id="giveup">\$\{tr\('giveUp'\)\}<\/button><button type="button" class="primary" id="next" disabled title="\$\{esc\(tr\('dWait'\)\)\}">\$\{tr\('solvedIt'\)\}<\/button>/,'"I solved it" starts disabled');
-  assert.equal((js.match(/dailyFoot\(/g)||[]).length,5,'exam, track, competition and archive-paper problems use it (and its definition)');
+  assert.equal((js.match(/dailyFoot\(/g)||[]).length,6,'exam, track, competition, archive-paper and textbook problems use it (and its definition)');
   assert.match(js,/function ready\(ok\)\{\s*const b=\$\('next'\);if\(!b\)return;b\.hidden=false;b\.disabled=false;/,'checked: it opens');
   for(const place of ['ready(ok);$(\'skip\').hidden=true;$(\'next\').focus();','ready(ok);$(\'skip\').hidden=true;$(\'hint\').hidden=true;$(\'next\').focus();'])assert.ok(js.includes(place),place);
   assert.doesNotMatch(js,/\$\('next'\)\.hidden=false;\$\('skip'\)\.hidden=true;\$\('next'\)\.focus\(\)/,'no path shows next before the check');

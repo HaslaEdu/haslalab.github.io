@@ -62,7 +62,7 @@ test('physics publishes only its internal studio while other subjects keep place
       assert.ok(html.includes(a.run(`LEARN[${JSON.stringify(key)}].name[lang]`)));
     }
   }
-  assert.equal(a.run('UI.ko.navLearn'),'학습');assert.equal(a.run('UI.en.navLearn'),'Learn');
+  assert.equal(a.run('UI.ko.navLearn'),'연습·학습');assert.equal(a.run('UI.en.navLearn'),'Practice & Learn');
 });
 
 test('IPhO 2019 E1 exposes the new browser URL and bilingual original documents without staged download links',()=>{

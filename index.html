@@ -1304,7 +1304,7 @@ const pdfxUrl = p => String(p).replace(PDFX_RE, (m, sub, name) => PDF_BASE + "l/
 /* ── copy ── */
 const UI={
 ko:{
-  navHome:"홈", navPractice:"연습", navClass:"학급·동아리", navClassShort:"학급", navClassWs:"학급·워크샵", navClassWsShort:"학급·워크샵", navMe:"나", navOlyShort:"대회", navComps:"아카이브", navLearn:"학습", navOly:"올림피아드", navAbout:"소개", navComm:"커뮤니티", navWork:"워크샵", navWeekly:"월별문제",
+  navHome:"홈", navPractice:"연습", navClass:"학급·동아리", navClassShort:"학급", navClassWs:"학급·워크샵", navClassWsShort:"학급·워크샵", navMe:"나", navOlyShort:"대회", navComps:"아카이브", navLearn:"연습·학습", navOly:"올림피아드", navAbout:"소개", navComm:"커뮤니티", navWork:"워크샵", navWeekly:"월별문제",
   hOly:"올림피아드", olyLede:"국제 · 국가 물리올림피아드 기출, 실험 시뮬레이터, 월별 문제와 모의고사를 모았습니다.",
   ebLearn:"학습", hLearn:"학습", learnSoon:"준비중",
   lGuides:"교재 · 학습 가이드", lBasics:"기초 실험 및 관측", lOwn:"HaslaLab", lFound:"공개 자료",
@@ -1373,7 +1373,7 @@ ko:{
   footL:"HaslaLab · MinGyuSong · HaslaEdu", footTop:"맨 위로 ↑"
 },
 en:{
-  navHome:"Home", navPractice:"Practice", navClass:"Classes & clubs", navClassShort:"Classes", navClassWs:"Classes & Workshop", navClassWsShort:"Workshop", navMe:"Me", navOlyShort:"Olympiad", navComps:"Archive", navLearn:"Learn", navOly:"Olympiad", navAbout:"About", navComm:"Community", navWork:"Workshop", navWeekly:"Monthly",
+  navHome:"Home", navPractice:"Practice", navClass:"Classes & clubs", navClassShort:"Classes", navClassWs:"Classes & Workshop", navClassWsShort:"Workshop", navMe:"Me", navOlyShort:"Olympiad", navComps:"Archive", navLearn:"Practice & Learn", navOly:"Olympiad", navAbout:"About", navComm:"Community", navWork:"Workshop", navWeekly:"Monthly",
   hOly:"Olympiad", olyLede:"International and national olympiad papers, experiment simulators, monthly problems and mock exams.",
   ebLearn:"Learn", hLearn:"Learn", learnSoon:"Coming soon",
   lGuides:"Textbooks · study guides", lBasics:"Basic experiments and observation", lOwn:"HaslaLab", lFound:"Published elsewhere",
@@ -5428,9 +5428,7 @@ const LEARN={
   LR("g","free","https://openstax.org/details/books/physics","Physics (고등학교)","Physics (high school)","OpenStax","OpenStax",
     "고등학교 수준의 무료 물리 교재입니다. IJSO 범위의 물리를 다룹니다.","A free high-school physics textbook covering the physics in the IJSO syllabus."),
   LR("g","free","https://openstax.org/details/books/chemistry-atoms-first-2e","Chemistry: Atoms First 2e","Chemistry: Atoms First 2e","OpenStax","OpenStax",
-    "원자 구조부터 시작하는 무료 화학 교재입니다.","A free chemistry textbook that starts from atomic structure."),
-  LR("b","free","https://phet.colorado.edu/","PhET 시뮬레이션","PhET Interactive Simulations","콜로라도대학교","University of Colorado Boulder",
-    "물리 · 화학 · 생물의 기본 실험을 브라우저에서 해 볼 수 있는 무료 시뮬레이션 모음입니다.","Free browser simulations of basic experiments in physics, chemistry and biology.")]},
+    "원자 구조부터 시작하는 무료 화학 교재입니다.","A free chemistry textbook that starts from atomic structure.")]},
  astronomy:{name:{ko:"천문",en:"Astronomy"},abbr:"Astro",comps:"IOAA · IOAA Jr · IAO · APAO · OWAO",obs:true,items:[
   LR("g","official","https://ioaastrophysics.org/resources/ioaa-syllabus","IOAA 출제 범위","IOAA Syllabus","국제천문및천체물리올림피아드","International Olympiad on Astronomy and Astrophysics",
     "이론 · 자료 분석 · 관측의 공식 출제 범위입니다. 맨눈 관측, 성도와 목록 사용, 등급 추정, 망원경 다루기가 들어 있습니다.","The official syllabus for theory, data analysis and observation, including naked-eye work, star maps and catalogues, magnitude estimation and telescopes."),
@@ -5542,10 +5540,11 @@ function viewHomeFirst(){
       <h1 id="hmTitle" class="hm-lede">${ko?"내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요":LX("Physics problems at your level,<br>starting today")}</h1>
       <p class="hm-sub">${ko?"답을 내면 바로 채점합니다. 막히면 하늘이에게 물어보세요. 가입하지 않아도 됩니다.":LX("Every answer is graded at once. Stuck? Ask Haneul. No account needed.")}</p>
       <p class="hm-facts" data-hm-facts>${ko?`연습 문제 ${n(C.total)}개, 대회 ${n(A.comps)}곳의 기출, 가상 실험 ${n(A.live)}개`:`${n(C.total)} ${LX("practice problems")}, ${n(A.comps)} ${LX("competitions archived")}, ${n(A.live)} ${LX("virtual experiments")}`}</p>
-      <p class="hm-acts"><a class="hm-start" href="#/learn/practice?mode=list">${ko?"문제 고르기":LX("Pick a problem")}</a><a class="hm-start hm-start2" href="#/learn/practice">${ko?"오늘의 연습":LX("Today's practice")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
+      <p class="hm-acts"><a class="hm-start" href="#/learn/practice">${ko?"오늘의 연습 시작":LX("Start today's practice")}</a><a class="hm-start hm-start2" href="#/learn/practice?mode=list">${ko?"문제 고르기":LX("Pick a problem")}</a><button type="button" class="hm-tour-btn" data-tour>${ko?"처음이라면 둘러보기":LX("New here? Take a tour")}</button></p>
     </section>
     <section class="hm-start-where" aria-labelledby="hmWhereH"><h2 id="hmWhereH">${ko?"어디서 시작할까요":LX("Where to start")}</h2>
       <ul class="hm-paths">
+        ${path("#/learn/practice",ko?"매일 연습":LX("Daily practice"),ko?"하루 10문제, 내 목표와 레벨에 맞춰 나오고 바로 채점합니다. 연속 기록과 리그로 이어 가세요":LX("Ten problems a day for your goal and level, graded at once. Keep your streak and climb the league"))}
         ${path("#/learn",UI[lang].navLearn,ko?"로드맵, 개념 노트, 강좌, 시뮬레이션":LX("Roadmap, concept notes, courses, simulations"))}
         ${path("#/olympiad",UI[lang].navOly,ko?"대회 일정과 기출, 월별 문제":LX("Calendar, past papers, the monthly problem"))}
         ${path("#/workshop",UI[lang].navWork,ko?"선생님: 시험지 만들기, 학급 과제, 동아리":LX("For teachers: papers, class assignments, clubs"))}
