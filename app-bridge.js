@@ -125,6 +125,9 @@
     + ".app-start .as-pane{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 24px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}"
     + ".app-start .as-auth{transform:translateX(100%);opacity:0;visibility:hidden}.app-start.auth .as-auth{transform:none;opacity:1;visibility:visible}.app-start.auth .as-hello{transform:translateX(-30%);opacity:0}"
     + ".as-brand{display:flex;align-items:center;justify-content:center;gap:8px;font:700 18px var(--serif,Georgia,serif);color:var(--as-acc)}.as-brand img{width:28px;height:28px;border-radius:50%}"
+    + ".as-logo{width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(60,40,110,.18);display:grid;place-items:center;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both}.as-logo img{width:100px;height:100px;border-radius:50%}"
+    + ".app-start .as-name{margin:14px 0 0;font-family:var(--serif,Georgia,serif);font-size:36px;line-height:1.1;font-weight:700;color:var(--as-ink);animation:asUp .45s .15s ease both}"
+    + ".app-start .as-tag{margin:0;font-size:17px;color:var(--as-sub);animation:asUp .45s .25s ease both}"
     + ".as-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:330px}"
     + ".as-bub{position:relative;max-width:300px;background:var(--as-bub);border:2px solid var(--as-line);border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.45;font-weight:600;animation:asUp .45s .35s ease both}"
     + ".as-bub:after{content:'';position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--as-bub);border-right:2px solid var(--as-line);border-bottom:2px solid var(--as-line);transform:rotate(45deg)}"
@@ -136,7 +139,7 @@
     + ".as-cta:active{transform:translateY(4px);box-shadow:none!important}"
     + ".as-pri{background:var(--as-acc);color:#fff;box-shadow:0 4px 0 var(--as-acc-d)}.as-sec{background:var(--as-card);color:var(--as-acc);border:2px solid var(--as-line);box-shadow:0 4px 0 var(--as-line)}"
     + ".as-top{display:flex;align-items:center;gap:8px;min-height:44px}.as-backb{width:44px;height:44px;border:0;background:none;color:var(--as-sub);font-size:26px;cursor:pointer;border-radius:50%}"
-    + ".as-auth h2{font-size:24px;font-weight:800;margin:18px 0 6px;letter-spacing:-.02em}.as-auth .as-lead{margin:0 0 26px;color:var(--as-sub);font-size:15px;line-height:1.5}"
+    + ".as-auth h2{font-size:26px;font-weight:800;margin:18px 0 24px;letter-spacing:-.02em}.as-auth .as-lead{margin:0 0 26px;color:var(--as-sub);font-size:15px;line-height:1.5}"
     + ".as-btns{display:grid;gap:10px}"
     + ".as-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;border:0;font:700 16px var(--sans,system-ui,sans-serif);cursor:pointer;width:100%}"
     + ".as-ic{display:inline-flex;width:20px;height:20px}.as-ic:empty{display:none}.as-btn svg{width:20px;height:20px}"
@@ -181,9 +184,7 @@
   function step(mode) {
     if (!box) return; var up = mode === "signup";
     box.dataset.mode = mode;
-    box.querySelector(".as-auth h2").textContent = up ? tr("계정을 만들어 시작해요", "Create your account") : tr("다시 만나서 반가워요", "Welcome back");
-    box.querySelector(".as-auth .as-lead").textContent = up ? tr("진도와 연속 기록이 계정에 저장돼서 웹과 앱 어디서든 이어서 풀 수 있어요.", "Your progress and streak are kept with your account, on the web and in the app.")
-      : tr("쓰던 계정으로 로그인하면 웹에서 하던 연습을 그대로 이어 가요.", "Sign in with the account you use and pick up where you left off.");
+    box.querySelector(".as-auth h2").textContent = up ? tr("회원가입", "Create account") : tr("로그인", "Sign in");
     var id = box.querySelector(".as-id"); id.textContent = up ? tr("아이디로 가입하기", "Sign up with a username") : tr("아이디로 로그인", "Sign in with username"); id.setAttribute("href", up ? "#/signup" : "#/login");
     box.querySelector(".as-swap span").textContent = up ? tr("이미 계정이 있나요?", "Already have an account?") : tr("처음이신가요?", "New here?");
     box.querySelector(".as-swap button").textContent = up ? tr("로그인", "Sign in") : tr("가입하기", "Sign up");
@@ -198,17 +199,14 @@
     if (box && box.isConnected && box.dataset.lang === L()) { hideSplash(); return; }
     if (box) box.remove();
     box = document.createElement("div"); box.className = "app-start"; box.dataset.lang = L(); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "HaslaLab");
-    box.innerHTML = '<section class="as-pane as-hello"><div class="as-brand"><img src="logo/brand/haslalab-light.png" alt="">HaslaLab</div>'
-      + '<div class="as-hero"><div class="as-bub">' + esc(tr("안녕! 나는 하늘이야. 매일 10문제씩 같이 풀어 보자!", "Hi, I’m Haneul! Let’s solve ten problems together every day.")) + "</div>"
-      + '<img class="as-buddy" src="logo/haneul/wave.webp" alt="">'
-      + "<h1>" + esc(tr("하루 10문제로\n쌓아 가는 물리 실력", "Ten problems a day.\nReal progress in physics.")) + "</h1>"
-      + "<p>" + esc(tr("내신·수능, AP부터 올림피아드까지 나에게 맞춘 매일 연습과 채점", "Daily practice and grading made for you, from school physics and AP to olympiads.")) + "</p></div>"
+    box.innerHTML = '<section class="as-pane as-hello"><div class="as-hero"><div class="as-logo"><img src="logo/brand/haslalab-light.png" alt=""></div>'
+      + '<p class="as-name">HaslaLab</p><p class="as-tag">' + esc(tr("매일 10문제, 물리 실력", "Ten problems a day")) + "</p></div>"
       + '<div class="as-foot"><button type="button" class="as-cta as-pri" data-step="signup">' + esc(tr("시작하기", "GET STARTED")) + "</button>"
       + '<button type="button" class="as-cta as-sec" data-step="login">' + esc(tr("이미 계정이 있어요", "I ALREADY HAVE AN ACCOUNT")) + "</button></div></section>"
       + '<section class="as-pane as-auth" aria-live="polite"><div class="as-top"><button type="button" class="as-backb" data-hello aria-label="' + esc(tr("뒤로", "Back")) + '">‹</button></div>'
-      + '<h2></h2><p class="as-lead"></p><div class="as-btns"></div><div class="as-or">' + esc(tr("또는", "or")) + '</div><a class="as-id" href="#/login"></a>'
+      + '<h2></h2><div class="as-btns"></div><div class="as-or">' + esc(tr("또는", "or")) + '</div><a class="as-id" href="#/login"></a>'
       + '<p class="as-swap"><span></span> <button type="button" data-swap></button></p>'
-      + '<p class="as-legal">' + esc(tr("계속하면 HaslaLab 이용약관에 동의하고 개인정보 처리방침을 확인한 것으로 봅니다.", "By continuing you agree to HaslaLab’s Terms and acknowledge the Privacy Policy.")) + '<br><a href="terms.html">' + esc(tr("이용약관", "Terms")) + '</a> · <a href="privacy.html">' + esc(tr("개인정보 처리방침", "Privacy Policy")) + "</a></p></section>";
+      + '<p class="as-legal">' + esc(tr("계속하면 아래 약관에 동의합니다.", "By continuing you agree to these terms.")) + '<br><a href="terms.html">' + esc(tr("이용약관", "Terms")) + '</a> · <a href="privacy.html">' + esc(tr("개인정보 처리방침", "Privacy Policy")) + "</a></p></section>";
     box.querySelectorAll("[data-step]").forEach(function (b) { b.onclick = function () { step(b.dataset.step); }; });
     box.querySelector("[data-hello]").onclick = hello;
     box.querySelector("[data-swap]").onclick = function () { step(box.dataset.mode === "signup" ? "login" : "signup"); };
