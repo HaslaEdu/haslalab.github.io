@@ -413,7 +413,15 @@ export function diagOf(g) {
   const res = {};
   for (const [k, v] of Object.entries(g.res && typeof g.res === 'object' ? g.res : {}).slice(0, 20)) if (DIAG_ID.test(k) && Number.isFinite(Number(v))) res[k] = Math.round(Number(v));
   const base = num(g.base, 0, 4000), r = num(g.r, 0, 4000);
-  if (!areas.length || base === undefined || r === undefined) return undefined;
+  /* the adaptive test (practice-tools.js diagInit): each field's rating, spread and count */
+  const st = {};
+  if (g.st && typeof g.st === 'object') for (const a of areas) { const v = g.st[a];
+    if (v && typeof v === 'object' && num(v.r, 0, 4000) !== undefined) st[a] = { r: Math.round(num(v.r, 0, 4000) * 10) / 10, rd: Math.round(num(v.rd, 40, 400) ?? 300), n: num(v.n, 0, 50) | 0 }; }
+  const adaptive = Object.keys(st).length > 0;
+  if (!areas.length || base === undefined || (r === undefined && !adaptive)) return undefined;
+  if (adaptive) return { lv: g.lv, base, areas, st, total: num(g.total, 0, 100) | 0, area: typeof g.area === 'string' && areas.includes(g.area) ? g.area : null,
+    seen: Array.isArray(g.seen) ? g.seen.filter(x => typeof x === 'string' && DIAG_ID.test(x)).slice(-200) : [],
+    n: num(g.n, 0, 1000) | 0, right: num(g.right, 0, 1000) | 0, at };
   return { lv: g.lv, base, areas, i: num(g.i, 0, 20) | 0, k: num(g.k, 0, 20) | 0, r, res,
     seen: Array.isArray(g.seen) ? g.seen.filter(x => typeof x === 'string' && DIAG_ID.test(x)).slice(-200) : [],
     n: num(g.n, 0, 1000) | 0, right: num(g.right, 0, 1000) | 0, at };

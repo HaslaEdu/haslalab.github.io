@@ -757,6 +757,43 @@
   const guideHref=unit=>'/#/learn/guide/'+String(unit||'');
   const simHref=sim=>'/#/learn/concepts?sim='+encodeURIComponent(sim);
 
+  /* ── the placement test, adaptive (like a language app's 20-question level test): every field of the level keeps a
+     rating and a spread (how unsure it still is, Glicko-1 with the problem's rating taken as known). Each next problem
+     comes from the field that is least sure, near its rating; a field not reached yet starts from the mean of the
+     fields measured so far (general ability carries over). It stops after DIAG_MAX problems, or once every field is
+     sure enough (spread ≤ DIAG_RD_STOP) after at least DIAG_MIN. A field stays open for at most DIAG_AREA_MAX. ── */
+  const DIAG_MAX=20,DIAG_MIN=8,DIAG_RD0=300,DIAG_RD_STOP=110,DIAG_AREA_MAX=6,DIAG_Q=Math.LN10/400;
+  function diagInit(areas,base){
+    const st={};for(const a of areas||[])st[a]={r:base,rd:DIAG_RD0,n:0};
+    return{st,total:0};
+  }
+  function diagNextArea(d,open){
+    let best=null;
+    for(const [a,v] of Object.entries(d.st)){
+      if(v.n>=DIAG_AREA_MAX||(open&&!open(a)))continue;
+      if(!best||v.rd>d.st[best].rd+1e-9)best=a;
+    }
+    return best;
+  }
+  function diagUpdate(d,area,itemR,score,bounds){
+    const v=d.st[area];if(!v)return d;
+    const ir=Number.isFinite(itemR)?itemR:v.r,e=1/(1+10**((ir-v.r)/400)),sc=Math.max(0,Math.min(1,Number(score)||0));
+    const inv=1/(v.rd*v.rd)+DIAG_Q*DIAG_Q*e*(1-e);
+    let r=v.r+DIAG_Q/inv*(sc-e);
+    if(bounds)r=Math.max(bounds[0],Math.min(bounds[1],r));
+    v.r=r;v.rd=Math.max(40,1/Math.sqrt(inv));v.n++;d.total++;
+    /* the fields not reached yet start from what the measured ones show */
+    const seen=Object.values(d.st).filter(x=>x.n>0);
+    if(seen.length){const m=seen.reduce((t,x)=>t+x.r,0)/seen.length;for(const x of Object.values(d.st))if(!x.n)x.r=m;}
+    return d;
+  }
+  function diagDone(d,open){
+    if(d.total>=DIAG_MAX)return true;
+    const live=Object.entries(d.st).filter(([a,v])=>v.n<DIAG_AREA_MAX&&(!open||open(a)));
+    if(!live.length)return true;
+    return d.total>=DIAG_MIN&&live.every(([,v])=>v.rd<=DIAG_RD_STOP);
+  }
+
   /* ── the account's state and this browser's, merged so neither loses progress (the server's practice-progress.js
      mergeState is the same rule). Used on every sign-in, including the first one, when the account is still empty ── */
   function accountMerge(a,b){
@@ -790,6 +827,6 @@
     LIST_KNOTS,listRating,listDelta,shownRating,LEVEL_STEPS,LEVEL_START,DAILY_K_FIRST,DAILY_K,DAILY_FIRST_N,DAILY_RESULTS,dailyBounds,dailyStart,dailyStartOld,dailyStartsOld,dailyK,dailyUpdate,dailyApply,dailyLabel,dailyPick,HINT_STEP,HINT_FLOOR,hintMult,firstStep,hintList,deviceKind,SUBMIT_OPTIONS,submitOptions,SUBMIT_STATES,submitStart,submitNext,submitCan,submitLabel,ANN_KINDS,gradeView,mathRanges,markSegments,HANDOFF_RE,handoffLink,
     PAUSE_DAYS,PAUSE_GAP,weekOf,activePause,streakInfo,pauseAllowed,pauseStart,pauseStop,
     DRAFT_POINTS,DRAFT_KEEP,DRAFT_DAYS,DRAFT_LOCAL_BYTES,compactStrokes,draftOf,draftEmpty,draftOk,pruneDrafts,localDraft,
-    UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,
+    UNIT_CARDS,unitCard,guideHref,simHref,accountMerge,skillsMerge,DIAG_MAX,DIAG_MIN,DIAG_RD0,DIAG_RD_STOP,DIAG_AREA_MAX,diagInit,diagNextArea,diagUpdate,diagDone,
     STUDY_LEVELS,levelInfo,levelFor,migrateLevel,inLevel,defaultLevel,BANDS,BAND_MULT,bandOf,baseXp,gradedXp,gradedGain,moveOn,UNIT_WINDOW,UNIT_UP,pushGraded,PAGE_SIDE,PAGE_BYTES,MAX_PAGES,fitSize,dataUrlBytes,ENCODE_STEPS,pageOk,gradeItem,REVIEW_DAYS,addDays,reviewUpdate,dueIds,PACE,paceFor,classIds,classProgress,classRun,classesEarned,blendPace,paceByRating,longWhole,LONG_CONTESTS,KEEP_CONTESTS,clock,DAILY_KEY,dailyComposite,dailyFieldR,dailyApplyArea,matchSet,buildSet,APP,VERSION,FIELDS,exportOf,validateBackup,mergeBackup,meetLinkOf};
 });

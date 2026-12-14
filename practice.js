@@ -29,7 +29,7 @@
       tabTracks:'시험별',tabPs:'올림피아드 기출',trackPick:'시험과 단원을 고르면 그 시험 형식의 문제 10개를 풉니다. 하슬라랩이 직접 만든 문제입니다.',mixed:'전체 섞어서',numPh:'답 (숫자)',check:'확인',notNumber:'숫자로 입력하세요 (예: 3.2, 1.5e3, 2×10^4)',hint:'힌트',tutor:'AI 튜터',discuss:'이 문제 토론',seeDiscuss:'이 문제의 질문 보기',newDiscuss:'질문 올리기',byHasla:'하슬라랩 창작 문제',
       tutorLogin:'AI 튜터는 로그인하면 하루 5번까지 무료로 쓸 수 있습니다.',login:'로그인',tutorPh:'어디서 막혔는지 적어 보세요',tutorSend:'묻기',thinking:'생각하는 중…',tutorLimit:'오늘 무료 질문을 모두 썼습니다. 내일 다시 쓸 수 있습니다.',tutorFail:'지금은 답할 수 없습니다. 잠시 뒤에 다시 시도하세요.',tutorLeft:'오늘 남은 질문',aiNote:'AI가 만든 답변이라 틀릴 수 있습니다.',
       aiTranslated:'번역',showOriginal:'원문 보기',showTranslation:'번역 보기',translating:'번역하는 중…',withHints:'힌트 사용',
-      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에, 내 수준 교육과정에 있는 분야(역학·전자기·열통계·유체·광학·양자 등)마다 5문제씩 풉니다. 맞히면 어려워지고 틀리면 쉬워지며, 끝나면 분야별 레이팅이 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',goalPick:'목표',goalPlaced:'수준 찾기 완료',goalNow:'내 목표',goalChange:'설정에서 바꾸기',goalNote:'같은 목표를 고른 사람끼리 레이팅 순위를 겨룹니다',goalCarried:'목표를 바꿔서, 이전 목표의 레이팅을 바탕으로 시작 레이팅을 정했습니다. 처음 10문제는 크게 움직이며 빠르게 맞춰집니다.',diagFieldN:'분야 {a}/{b} · {k}/{n}번째 문제',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv}, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
+      diagTitle:'내 수준 찾기',diagSkip:'건너뛰고 오늘의 문제로',diagBody:'오늘의 문제를 풀기 전에 최대 20문제를 풉니다. 매번 아직 가장 불확실한 분야(역학·전자기·열통계·광학 등)에서 내 수준 근처 문제가 나오고, 분야마다 충분히 확실해지면 일찍 끝납니다. 끝나면 분야별 레이팅과 ± 범위가 정해집니다. 오늘의 문제는 분야마다 그 레이팅에 맞춰 나오고, 랭킹에는 분야별 레이팅의 평균이 들어갑니다.',diagFirst:'처음이니 분야별 실력부터 봅니다',diagFields:'분야별 레이팅',diagAgain:'다시 측정',goalPick:'목표',goalPlaced:'수준 찾기 완료',goalNow:'내 목표',goalChange:'설정에서 바꾸기',goalNote:'같은 목표를 고른 사람끼리 레이팅 순위를 겨룹니다',goalCarried:'목표를 바꿔서, 이전 목표의 레이팅을 바탕으로 시작 레이팅을 정했습니다. 처음 10문제는 크게 움직이며 빠르게 맞춰집니다.',diagFieldN:'{k}번째 문제 · 최대 {n}문제',diagGuess:'추정',diagRdNote:'± 범위는 아직 확실하지 않은 정도입니다. 문제를 더 풀수록 줄어듭니다. 「추정」은 그 분야 문제를 아직 풀지 않아 다른 분야 결과로 짐작한 값입니다.',diagResume:'이어서 풀기 ({n}문제 풂)',diagExpQ:'{lv}, 어느 정도 해 봤나요?',diagExpNote:'고른 정도에서 시작해 맞히면 어려워지고 틀리면 쉬워집니다. 진행은 이 기기에 저장되어 중간에 나가도 이어서 풀 수 있습니다.',diagExp0:'처음 배워요',diagExp0s:'개념부터 차근차근',diagExp1:'배우는 중이에요',diagExp1s:'기본 문제는 풀 수 있어요',diagExp2:'꽤 잘해요',diagExp2s:'시험 문제를 대부분 풀어요',diagExp3:'심화까지 해 봤어요',diagExp3s:'어려운 문제·대회 문제도 풀어요',diagStart:'수준 찾기 시작',diagDone:'분야별 시작 단계를 정했습니다. 오늘의 추천은 이제 이 단계에서 나옵니다.',
       lvBeginner:'입문',lvFamiliar:'익숙',lvProficient:'능숙',lvMaster:'마스터',tier:'XP 등급',
       noteTracks:'AP 문제는 하슬라랩이 AP 시험 형식에 맞춰 직접 만든 창작 문제입니다. AP와 Advanced Placement는 College Board의 상표이며, 하슬라랩은 College Board와 관계가 없습니다. 기록은 이 기기에 저장되고, 로그인하면 계정에도 저장됩니다.',
       title:'문제 풀기',streak:'일 연속',xp:'XP',solved:'문제 해결',pick:'단원을 고르면 내 단계에 맞는 문제 10개를 풉니다.',
@@ -88,7 +88,7 @@
       tabTracks:'By exam',tabPs:'Olympiad problems',trackPick:'Pick an exam and a unit to solve ten problems in that exam’s style. Every problem is written by HaslaLab.',mixed:'All units mixed',numPh:'Answer (number)',check:'Check',notNumber:'Enter a number (e.g. 3.2, 1.5e3, 2×10^4)',hint:'Hint',tutor:'AI tutor',discuss:'Discuss',seeDiscuss:'Questions about this problem',newDiscuss:'Ask about it',byHasla:'Original problem by HaslaLab',
       tutorLogin:'Log in to use the AI tutor: five free questions a day.',login:'Log in',tutorPh:'Where are you stuck?',tutorSend:'Ask',thinking:'Thinking…',tutorLimit:'Today’s free questions are used up. More tomorrow.',tutorFail:'The tutor cannot answer right now. Try again in a moment.',tutorLeft:'Questions left today',aiNote:'AI answers can be wrong.',
       aiTranslated:'Translation',showOriginal:'Show original',showTranslation:'Show translation',translating:'Translating…',withHints:'with hints',
-      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: five problems in each field of your level’s curriculum (mechanics, E&M, thermal and statistical, fluids, optics, quantum and so on). They get harder when you are right and easier when you are wrong, and set a rating for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',goalPick:'Goal',goalPlaced:'Level found',goalNow:'Your goal',goalChange:'Change in Settings',goalNote:'You are ranked against others with the same goal',goalCarried:'You changed goal, so your starting rating here comes from your rating at the previous goal. The first ten problems move it in big steps so it settles quickly.',diagFieldN:'Field {a} of {b} · problem {k} of {n}',diagResume:'Continue ({n} done)',diagExpQ:'{lv}: how much have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
+      diagTitle:'Find your level',diagSkip:'Skip to today’s problems',diagBody:'Before the daily problems: up to 20 problems. Each comes from the field you are least sure in so far (mechanics, E&M, thermal, optics and so on), near your level, and the test ends early once every field is sure enough. It sets a rating with a ± range for each field. Daily problems then come at each field’s rating, and the ranking uses the mean of your field ratings.',diagFirst:'First, your level in each field',diagFields:'Field ratings',diagAgain:'Retake',goalPick:'Goal',goalPlaced:'Level found',goalNow:'Your goal',goalChange:'Change in Settings',goalNote:'You are ranked against others with the same goal',goalCarried:'You changed goal, so your starting rating here comes from your rating at the previous goal. The first ten problems move it in big steps so it settles quickly.',diagFieldN:'Problem {k} · up to {n}',diagGuess:'estimated',diagRdNote:'± is how unsure the rating still is; it narrows as you answer more. “Estimated” means that field had no problem yet and was guessed from the others.',diagResume:'Continue ({n} done)',diagExpQ:'{lv}: how much have you done?',diagExpNote:'You start at the level you pick; right answers make it harder, wrong ones easier. Progress is kept on this device, so you can stop and come back.',diagExp0:'I’m just starting',diagExp0s:'Concepts first, step by step',diagExp1:'I’m learning it',diagExp1s:'I can do the basic problems',diagExp2:'I’m fairly good',diagExp2s:'I solve most exam problems',diagExp3:'I’ve gone beyond',diagExp3s:'Hard and competition problems too',diagStart:'Find my level',diagDone:'Your starting steps are set. Today’s picks now come from those steps.',
       lvBeginner:'Beginner',lvFamiliar:'Familiar',lvProficient:'Proficient',lvMaster:'Master',tier:'XP tier',
       noteTracks:'AP problems are original problems written by HaslaLab in the AP exam’s style. AP and Advanced Placement are trademarks of College Board; HaslaLab is not affiliated with College Board. Progress is kept on this device and, when you log in, on your account too.',
       title:'Practice',streak:'day streak',xp:'XP',solved:'solved',pick:'Pick a unit to solve ten problems at your step.',
@@ -1322,9 +1322,9 @@
   const TIERS=[[0,'Bronze'],[500,'Silver'],[2000,'Gold'],[6000,'Platinum'],[15000,'Diamond'],[40000,'Ruby']];
   const tierOf=xp=>[...TIERS].reverse().find(t=>xp>=t[0]);
   function diagBanner(s){
-    const d=s?.diag;if(!d)return '';const f=d.areas[Math.min(d.i,d.areas.length-1)];
-    return `<div class="diagnow"><span class="dfield">${esc(rAreaName(f))}</span><span class="dcount">${tr('diagFieldN').replace('{a}',d.i+1).replace('{b}',d.areas.length).replace('{k}',d.k+1).replace('{n}',DIAG_N)}</span>
-      <ol class="dsteps">${d.areas.map((a,j)=>`<li class="${j<d.i?'done':j===d.i?'now':''}">${j<d.i?'✓ ':''}${esc(rAreaName(a))}</li>`).join('')}</ol></div>`;
+    const d=s?.diag;if(!d)return '';const f=d.area||d.areas[0];
+    return `<div class="diagnow"><span class="dfield">${esc(rAreaName(f))}</span><span class="dcount">${tr('diagFieldN').replace('{k}',d.total+1).replace('{n}',H.DIAG_MAX)}</span>
+      <ol class="dsteps">${d.areas.map(a=>{const v=d.st[a];return `<li class="${a===f?'now':v.n?'done':''}">${esc(rAreaName(a))}${v.n?` <small>±${Math.round(v.rd)}</small>`:''}</li>`;}).join('')}</ol></div>`;
   }
   function sessionHead(s,item){
     const name=s.diag?tr('diagTitle'):s.assignment?s.label:s.fixed?(s.label||tr('tabToday'))+' · '+unitName(item.u):s.mode==='track'?s.label:unitName(s.unit);
@@ -1616,13 +1616,13 @@
   /* the fields are the rating fields (learn-path.js RATING_AREAS: mechanics, E&M, thermal and statistical, optics,
      fluids, quantum, relativity, solid state, nuclear, particle, astro) that the study level's own problems cover: a
      high-school level has no solid state or astrophysics, so it is not tested on them */
-  const DIAG_FIELDS=(P.RATING_AREAS||[]).map(a=>a.key),DIAG_N=5,DIAG_K=[160,120,90,70,60];
+  const DIAG_FIELDS=(P.RATING_AREAS||[]).map(a=>a.key);
   const diagField=it=>rAreaOf(it.u);
   const diagUnits=f=>P.AREAS.flatMap(a=>a.subtopics.map(sub=>a.key+'/'+sub.key)).filter(u=>rAreaOf(u)===f);
   /* where to begin: like a language app, the learner says how much physics they have done at this level, and every
      field starts from that rating (the problems then move it). An unfinished test resumes where it stopped. */
   const DIAG_EXP=[['diagExp0',-200],['diagExp1',-75],['diagExp2',75],['diagExp3',225]];
-  const diagSaved=lv=>{const g=saved.diagProg;return g&&!g.done&&g.lv===lv&&Date.now()/1000-(g.at|0)<30*86400&&Array.isArray(g.seen)&&Array.isArray(g.areas)&&g.areas.length?g:null;};
+  const diagSaved=lv=>{const g=saved.diagProg;return g&&!g.done&&g.lv===lv&&Date.now()/1000-(g.at|0)<30*86400&&Array.isArray(g.seen)&&Array.isArray(g.areas)&&g.areas.length&&g.st&&typeof g.st==='object'?g:null;};
   function diagIntro(){
     const lv=studyLevel(),g=diagSaved(lv);
     if(g){diagStart({resume:g});return;}
@@ -1632,7 +1632,7 @@
     $('app').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{saved.diagExp=+b.dataset.exp;save();diagStart({exp:+b.dataset.exp});});
     reportHeight();
   }
-  const diagKeep=s=>{const d=s.diag;saved.diagProg={lv:d.lv,base:d.base,areas:d.areas,i:d.i,k:d.k,r:d.r,res:d.res,seen:[...s.seen].slice(-200),n:s.n,right:s.right,at:Math.floor(Date.now()/1000)};save();scheduleSync();};
+  const diagKeep=s=>{const d=s.diag;saved.diagProg={lv:d.lv,base:d.base,areas:d.areas,st:d.st,total:d.total,area:d.area||null,seen:[...s.seen].slice(-200),n:s.n,right:s.right,at:Math.floor(Date.now()/1000)};save();scheduleSync();};
   async function diagStart(opt={}){
     if(placedAt(studyLevel())){todayHome();return;}
     if(!opt.resume&&opt.exp===undefined){diagIntro();return;}
@@ -1646,33 +1646,34 @@
     const lv=studyLevel(),[lo,hi]=H.dailyBounds(lv),g=opt.resume;
     const base=g?g.base:Math.round(Math.max(lo+50,Math.min(hi-50,H.dailyStart(lv)+(DIAG_EXP[opt.exp]||[0,0])[1])));
     const areas=g?g.areas:DIAG_FIELDS.filter(a=>(byArea[a]||[]).length>=3);
-    state.session={mode:'diag',label:tr('diagTitle'),fixed:true,diag:{areas,byArea,i:g?Math.min(g.i,areas.length):0,k:g?g.k:0,base,lv,r:g?g.r:base,res:g?{...g.res}:{}},items,steps:[],level:0,n:g?g.n:0,right:g?g.right:0,run:0,seen:new Set(g?g.seen:[]),current:null,answered:false,xp:0};
+    const fresh=H.diagInit(areas,base),st=g?Object.fromEntries(areas.map(a=>[a,g.st[a]&&Number.isFinite(g.st[a].r)?{r:+g.st[a].r,rd:+g.st[a].rd||H.DIAG_RD0,n:g.st[a].n|0}:fresh.st[a]])):fresh.st;
+    state.session={mode:'diag',label:tr('diagTitle'),fixed:true,diag:{areas,byArea,base,lv,st,total:g?g.total|0:0,area:null},items,steps:[],level:0,n:g?g.n:0,right:g?g.right:0,run:0,seen:new Set(g?g.seen:[]),current:null,answered:false,xp:0};
     if(!g)diagKeep(state.session);
     next();
   }
+  /* the next field is the one least sure so far (practice-tools.js diagNextArea), the problem a random one near its rating */
   function pickDiag(s){
-    const d=s.diag;if(d.i>=d.areas.length)return null;
-    const pool=(d.byArea[d.areas[d.i]]||[]).filter(i=>!s.seen.has(i.id));
-    if(!pool.length){d.res[d.areas[d.i]]??=Math.round(d.r);d.i++;d.k=0;d.r=d.base;diagKeep(s);return pickDiag(s);}
-    /* a random problem near the current rating, inside the range of the level the learner chose (not the same fixed order
-       for everyone): the window widens until it holds a few problems; quick (auto-checked) ones go first when there are some */
+    const d=s.diag,open=a=>(d.byArea[a]||[]).some(i=>!s.seen.has(i.id));
+    if(H.diagDone(d,open))return null;
+    const area=H.diagNextArea(d,open);if(!area)return null;
+    d.area=area;
+    const pool=d.byArea[area].filter(i=>!s.seen.has(i.id)),r=d.st[area].r;
     const [lo,hi]=H.dailyBounds(d.lv),inLv=pool.filter(i=>i.r>=lo-100&&i.r<=hi+100),from=inLv.length?inLv:pool;
     const quick=i=>!i.kind||i.kind==='exam'||i.kind==='track';
-    let near=null;for(const w of [100,175,275,400]){const n=from.filter(i=>Math.abs(i.r-d.r)<=w);if(n.length>=4){near=n;break;}}
-    near||=[...from].sort((a,b)=>Math.abs(a.r-d.r)-Math.abs(b.r-d.r)).slice(0,4);
+    let near=null;for(const w of [100,175,275,400]){const n=from.filter(i=>Math.abs(i.r-r)<=w);if(n.length>=4){near=n;break;}}
+    near||=[...from].sort((a,b)=>Math.abs(a.r-r)-Math.abs(b.r-r)).slice(0,4);
     const q=near.filter(quick);if(q.length>=2)near=q;
     return near[Math.floor(Math.random()*near.length)];
   }
   function diagStep(s,ok,item){
-    const d=s.diag,ir=Number(item?.r)||d.r,e=1/(1+10**((ir-d.r)/400)),sc=typeof ok==='number'?ok:ok?1:0;
-    const [lo,hi]=H.dailyBounds(d.lv);
-    d.r=Math.max(Math.min(1100,lo),Math.min(Math.max(2000,hi),d.r+DIAG_K[d.k]*(sc-e)));d.k++;
-    const left=(d.byArea[d.areas[d.i]]||[]).some(i=>!s.seen.has(i.id));
-    if(d.k>=DIAG_N||!left){d.res[d.areas[d.i]]=Math.round(d.r);d.i++;d.k=0;d.r=d.base;}
+    const d=s.diag,area=d.area&&d.st[d.area]?d.area:diagField(item);if(!d.st[area])return;
+    const sc=typeof ok==='number'?ok:ok?1:0,[lo,hi]=H.dailyBounds(d.lv);
+    H.diagUpdate(d,area,Number(item?.r),sc,[Math.min(1100,lo),Math.max(2000,hi)]);
     diagKeep(s);
   }
   function diagSummary(s){
     const d=s.diag;saved.diagAt=Math.floor(Date.now()/1000);saved.diagProg={lv:d.lv,done:1,at:saved.diagAt};
+    d.res=Object.fromEntries(Object.entries(d.st).map(([f,v])=>[f,Math.round(v.r)]));
     const stepOf=r=>Math.max(1,Math.min(10,Math.round((r-1000)/100)));
     for(const [f,r] of Object.entries(d.res))for(const unit of diagUnits(f))record('diag-'+f,'diag',unit,stepOf(r),'place');
     const [lo,hi]=H.dailyBounds(d.lv),at=Math.floor(Date.now()/1000);
@@ -1685,7 +1686,7 @@
     save();scheduleSync();
     const fname=f=>rAreaName(f);
     $('app').innerHTML=`<div class="session summary"><p class="eyebrow">${tr('diagTitle')}</p><p class="big">${s.right}${tr('of')}${s.n}</p><p>${tr('diagDone')}</p>
-      <table class="diagres">${Object.entries(d.res).map(([f,r])=>`<tr><td>${esc(fname(f))}</td><td>${H.shownRating(r)}</td><td><span class="lv lv${levelOf(stepOf(r))}">${tr(LEVELS[levelOf(stepOf(r))])}</span></td></tr>`).join('')}</table>
+      <table class="diagres">${Object.entries(d.res).map(([f,r])=>{const v=d.st[f];return `<tr><td>${esc(fname(f))}</td><td>${H.shownRating(r)}<small class="drd"> ±${Math.round(v.rd)}</small>${v.n?'':`<small class="drd"> · ${tr('diagGuess')}</small>`}</td><td><span class="lv lv${levelOf(stepOf(r))}">${tr(LEVELS[levelOf(stepOf(r))])}</span></td></tr>`;}).join('')}</table><p class="src">${tr('diagRdNote')}</p>
       <div class="actions"><button type="button" class="primary" id="units">${tr('startToday')}</button></div></div>`;
     $('units').onclick=todayHome;reportHeight();
   }
@@ -2136,7 +2137,7 @@
   }
   /* ── pace: a suggested time from the problem's step and a running clock that turns amber past it; it never stops
      the learner from answering. The time taken goes into the session summary. ── */
-  const setTotal=s=>s.diag?s.diag.areas.reduce((n,a)=>n+Math.min(DIAG_N,s.diag.byArea[a].length),0):s.total||SESSION;
+  const setTotal=s=>s.diag?Math.min(H.DIAG_MAX,s.diag.areas.reduce((n,a)=>n+Math.min(H.DIAG_AREA_MAX,s.diag.byArea[a].length),0)):s.total||SESSION;
   let paceTick=0;
   /* the suggested time; in today's problems the settings' time per problem when one is set */
   const limitOf=()=>{const s=state.session;if(!isDaily(s))return 0;const t=prefsNow().time;return t>0?t*60:0;};

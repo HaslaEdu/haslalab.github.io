@@ -586,3 +586,4 @@ a,button,summary,label,[role=button],[role=tab]{touch-action:manipulation}
 .dvote{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}.dvote b{font-weight:600;margin-left:2px}.dvote [aria-pressed=true]{outline:2px solid var(--accent)}
 /* a solution HaslaLab wrote where the official one has none (practice.js solByUs) */
 .q .byus{margin:12px 0 6px;padding:4px 10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:4px}
+.diagres .drd,.dsteps small{color:var(--muted,#667);font-size:.85em;font-weight:400}

@@ -5539,7 +5539,7 @@ const homeToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getM
 let practicePullAt=0;
 function loadPracticeTools(){
   if(window.HL_PRACTICE_TOOLS)return Promise.resolve(window.HL_PRACTICE_TOOLS);
-  return new Promise((ok,no)=>{const s=document.createElement("script");s.src="practice-tools.js?v=6fb6d5768511";s.onload=()=>window.HL_PRACTICE_TOOLS?ok(window.HL_PRACTICE_TOOLS):no(new Error("tools"));s.onerror=no;document.head.append(s);});
+  return new Promise((ok,no)=>{const s=document.createElement("script");s.src="practice-tools.js?v=9fd60919d6c8";s.onload=()=>window.HL_PRACTICE_TOOLS?ok(window.HL_PRACTICE_TOOLS):no(new Error("tools"));s.onerror=no;document.head.append(s);});
 }
 async function pullPracticeFromAccount(force){
   let tok="";try{tok=typeof cmTok==="function"?cmTok()||"":"";}catch(e){}
