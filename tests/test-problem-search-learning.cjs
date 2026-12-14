@@ -48,9 +48,9 @@ test('search height bridge rejects other frames, origins and malformed heights; 
   a.context.location.hash='#/learn/physics';a.run('render()');assert.equal(a.nodes.has('learnSearchFrame'),false);
 });
 
-test('problem search lives under Practice: the tab row of the practice frame ends with it, and the top menu marks Practice there',()=>{
+test('the practice frame has no search link (search is in the header), and the search page still marks Practice in the top menu',()=>{
   const fs=require('node:fs'),path=require('node:path'),read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-  assert.match(read('practice.html'),/<div class="tabbar" id="tabbar"><div class="tabs" id="tabs" role="tablist"><\/div><a class="tabfind" id="tabFind" href="\/#\/learn\/physics\/search" target="_top">찾기<\/a><\/div>/);
+  assert.match(read('practice.html'),/<div class="tabbar" id="tabbar"><div class="tabs" id="tabs" role="tablist"><\/div><\/div>/);assert.doesNotMatch(read('practice.html'),/id="tabFind"/);
   const js=read('practice.js');assert.match(js,/tabFind:'찾기'/);assert.match(js,/tabFind:'Search'/);
   /* the tabs, kept simple: today with review, by exam, the problem list, league */
   assert.match(js,/\[\['today',tr\('tabToday'\)[^\]]*\],\['tracks',tr\('tabTracks'\)\],\['list',tr\('tabList'\)\],\['league',tr\('tabLeague'\)\]\]/);

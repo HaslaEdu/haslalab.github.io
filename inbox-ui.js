@@ -37,6 +37,7 @@
   const localRead=()=>{try{return Number(localStorage.getItem(READ_KEY))||0;}catch(e){return 0;}};
   const bellSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6L5 15.5v1h14v-1l-1.5-2.9V9A5.5 5.5 0 0 0 12 3.5z"/><path d="M9.8 18.5a2.3 2.3 0 0 0 4.4 0"/></svg>';
   const boltSvg='<svg class="hlib-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/></svg>';
+  const trophySvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>';
   const backSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   const docSvg='<svg class="hlib-doc" viewBox="0 0 48 56" aria-hidden="true"><path d="M4 2h40v38L30 54H4z"/><path d="M30 54V40h14"/></svg>';
 
@@ -56,7 +57,8 @@
     const tools=document.getElementById('hdTools');if(!tools)return null;
     let box=document.getElementById('hlInbox');
     if(!box){box=document.createElement('div');box.id='hlInbox';box.className='hlib';tools.prepend(box);
-      box.innerHTML=`<a class="hlib-tok" href="#" data-ib="tok" hidden>${boltSvg}<b data-ib-n>0</b></a><button type="button" class="hlib-bell" data-ib="bell">${bellSvg}<i class="hlib-dot" hidden></i></button>`;
+      /* the trophy: achievements, on a phone (a tablet or a computer has them under the rankings button) */
+      box.innerHTML=`<a class="hlib-ach" href="#/achievements" aria-label="${C&&C.lang()==='en'?'Achievements':'업적'}">${trophySvg}</a><a class="hlib-tok" href="#" data-ib="tok" hidden>${boltSvg}<b data-ib-n>0</b></a><button type="button" class="hlib-bell" data-ib="bell">${bellSvg}<i class="hlib-dot" hidden></i></button>`;
       box.addEventListener('click',e=>{const b=e.target.closest('[data-ib]');if(!b)return;e.preventDefault();open(b.dataset.ib==='tok'?'tok':'bell');});}
     box.querySelector('[data-ib=tok]').setAttribute('aria-label',L().tokens);
     return box;

@@ -284,13 +284,13 @@ test('the home strip: real problems from every level, short excerpts with whole 
   assert.match(read('site-design.css'),/\.hm-strip:hover,\.hm-strip:focus-within,\.hm-strip\.hm-paused\) \.hm-track\{animation-play-state:paused\}/);
 });
 
-test('the Learn page lists the six parts with one line each, then books and other subjects; the teacher page moved to the Workshop',()=>{
+test('the Learn page lists the five parts (search is in the header, not a part) with one line each, then books and other subjects; the teacher page moved to the Workshop',()=>{
   const a=app('#/learn');
   for(const language of ['ko','en']){
     a.run(`lang=${JSON.stringify(language)}`);
     const html=a.run('viewLearnHome()'),hrefs=links(html);
     const parts=[...html.matchAll(/<ol class="ll-parts">([\s\S]*?)<\/ol>/g)][0][1];
-    assert.deepEqual(links(parts),['#/learn/practice','#/learn/roadmap','#/learn/guide','#/learn/courses','#/learn/physics/search','#/learn/lab']);
+    assert.deepEqual(links(parts),['#/learn/practice','#/learn/roadmap','#/learn/guide','#/learn/courses','#/learn/lab']);
     for(const href of ['#/archive/books/phys','#/learn/subjects'])assert.ok(hrefs.includes(href),href);
     assert.ok(!hrefs.some(h=>/^#\/(learn\/teach|learn\/create|workshop)/.test(h)),'no making tools in Learn');
     assert.equal((html.match(/class="hm-go"/g)||[]).length,1);
