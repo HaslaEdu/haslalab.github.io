@@ -1,7 +1,7 @@
 /* Camera search, laid out as the photo-search apps students already know: point the phone at a problem, take the
    picture, and the one problem nearest the middle is cut out on its own (the box can still be moved); then
-   - 풀이 검색: the problem is read — by the problem bank's reader (problem-bank /identify, signed in) or, when that is not
-     available, in this browser (Tesseract.js, Korean + English) — and the matching problems are listed with how alike
+   - 풀이 검색 (signed in): the problem is read on the server only — problem-bank /identify → community OCR → Gemini — and
+     the photo is kept (scan-samples.js: 90 days; a year for training only when the member switches it on); the matching problems are listed with how alike
      they are (유사도: character 3-gram overlap of the text read and the problem's text, computed here); one opens on the
      search page with its solution. While it searches, a short waiting screen with an ad slot (a HaslaLab card while ads
      are off) and a progress bar.
@@ -10,13 +10,12 @@
      olympiad medalists answer, their badges beside their names; or the question goes to 하늘.
    A full-screen layer, not a page: window.HL_SCAN.open(mode) opens it (Home's camera button, the tab bar's camera), the
    back button or ✕ closes it. The live camera needs getUserMedia (the app asks for the camera permission); without it the
-   phone's own camera opens through a file input. The picture stays on the device until a search or a question is sent.
+   phone's own camera opens through a file input. The picture leaves the device only when a search or a question is sent.
    What the photo-search apps publish about their own pipeline is little (detect → OCR → search): the auto-crop here is a
    plain projection-profile cut of text lines into blocks, which needs no model. */
 (() => {
   'use strict';
   const API = 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/identify';
-  const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
   const MAX_SIDE = 2000, MIN_CROP = 48, WAIT_MIN = 2200;
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
   /* the site's language (site-i18n.js: ko en es fr de pt ru ja zh vi id hi bn ar). The problem bank keeps Korean and
@@ -24,14 +23,12 @@
      asker's own language. */
   const siteLang = () => (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
   const bankLang = () => ko() ? 'ko' : 'en';
-  /* Tesseract's model for each site language, read together with English (formulas and units are Latin) */
-  const TESS_LANG = {ko: 'kor', ja: 'jpn', zh: 'chi_sim', ru: 'rus', es: 'spa', fr: 'fra', de: 'deu', pt: 'por', vi: 'vie', id: 'ind', hi: 'hin', bn: 'ben', ar: 'ara'};
   const langName = code => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], {type: 'language'}).of(code) || code; } catch (e) { return code; } };
   const T = {
     ko: {close: '닫기', find: '풀이 찾기', explain: 'AI 해설', tipFind: '문제 하나가 가운데 오도록 찍어 주세요', tipExplain: '모르는 문제를 찍으면 하늘이 설명해요',
       gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기', camWait: '카메라 켜는 중…',
       crop: '한 문제만 잘라주세요', cropHelp: '모서리를 끌어 범위를 맞춰요', retake: '다시 찍기', go: '검색하기', goAi: '하늘에게 묻기',
-      prep: '풀이 준비 중', reading: '문제를 읽는 중', reading2: '이 기기에서 문제를 읽는 중', searching: '비슷한 문제를 찾는 중',
+      prep: '풀이 준비 중', reading: '문제를 읽는 중', searching: '비슷한 문제를 찾는 중',
       ad: '광고', house: '추천', count: n => `${n}개의 유사 문제가 검색되었어요`, none: '같거나 비슷한 문제를 찾지 못했어요.',
       tabFind: '풀이 검색', tabAi: 'AI 해설', similar: '비슷한 문제', same: '같은 문제', sim: '유사도', open: '풀이 보기',
       askQ: '찾는 문제가 없나요?', askQ2: '선생님에게 직접 물어보세요!', askBadge: '올림피아드 메달리스트·선생님 뱃지가 있는 분들이 답해요', askBtn: '질문하기',
@@ -39,13 +36,13 @@
       qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qTo: '{lang} 튜터 {who}님에게 질문을 배정했어요. 답이 달리면 알려드려요.', qPool: '{lang} 튜터 질문함에 올렸어요. 먼저 본 선생님이 답해요.', qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
       qTitleDefault: '사진 질문', qRead: '사진에서 읽은 내용', login: '로그인하면 질문을 올릴 수 있어요.', loginBtn: '로그인',
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
-      aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
+      aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
     en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
       crop: 'Crop just one problem', cropHelp: 'Drag the corners to fit it', retake: 'Retake', go: 'Search', goAi: 'Ask Haneul',
-      prep: 'Getting solutions ready', reading: 'Reading the problem', reading2: 'Reading the problem on this device', searching: 'Looking for similar problems',
+      prep: 'Getting solutions ready', reading: 'Reading the problem', searching: 'Looking for similar problems',
       ad: 'Ad', house: 'For you', count: n => `${n} similar problem${n === 1 ? '' : 's'} found`, none: 'No matching or similar problem was found.',
       tabFind: 'Solutions', tabAi: 'AI help', similar: 'Similar problem', same: 'Same problem', sim: 'Match', open: 'See solution',
       askQ: 'Not the one?', askQ2: 'Ask a teacher directly!', askBadge: 'Olympiad medalists and teachers with a badge answer', askBtn: 'Ask',
@@ -53,7 +50,7 @@
       qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qTo: 'Assigned to {who}, a tutor who reads {lang}. You will be notified when they answer.', qPool: 'Posted to the {lang} tutors\' question list. The first tutor to see it will answer.', qFail: 'The question could not be posted. Please try again in a moment.',
       qTitleDefault: 'Photo question', qRead: 'Text read from the photo', login: 'Sign in to post a question.', loginBtn: 'Sign in',
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
-      aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', fail: 'The search did not work. Please try again in a moment.',
+      aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
@@ -134,6 +131,7 @@
 .hlsc-ask p{margin:0;font-size:15px;color:#333}.hlsc-ask p b{display:block;font-size:18px;color:#111;margin-top:2px}
 .hlsc-ask small{grid-column:1/-1;color:#666;font-size:13.5px;line-height:1.45;display:flex;gap:6px;align-items:center}
 .hlsc-ask small svg{width:16px;height:16px;flex:none;fill:none;stroke:#5d43b0;stroke-width:2}
+.hlsc-keep{margin:10px 16px 0;color:#bbb;font-size:12.5px;line-height:1.5;text-align:center}.hlsc-keep small{display:block}.hlsc-keep label{display:inline-flex;gap:6px;align-items:center;margin-top:4px;color:#ddd}
 .hlsc-item{display:block;color:inherit;text-decoration:none;padding:0;overflow:hidden}
 .hlsc-item .txt{padding:16px 18px 6px;font-size:15px;line-height:1.6;color:#222;max-height:9.6em;overflow:hidden;overflow-wrap:anywhere;-webkit-mask:linear-gradient(#000 70%,transparent)}
 .hlsc-item .meta{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid #f0f0f2;font-size:15px}
@@ -166,7 +164,7 @@
     ai: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>'
   };
 
-  let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null;
+  let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
 
   function build() {
     if (root) return;
@@ -300,7 +298,13 @@
   function cropView() {
     dark();
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img" alt=""><div class="hlsc-crop" aria-label="${esc(t().cropHelp)}"><i></i><i></i><i></i><i></i><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b><p class="hlsc-pill">${esc(t().crop)}</p></div></div>
-      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button>`;
+      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button>
+      ${mode === 'find' && token() ? `<div class="hlsc-keep"><small>${esc(t().keepNote)}</small><label><input type="checkbox" class="hlsc-train"> ${esc(t().trainLabel)}</label></div>` : ''}`;
+    const tr = root.querySelector('.hlsc-train');
+    if (tr && typeof cmApi === 'function') {
+      (trainP ||= cmApi('GET', '/scan/consent').then(r => !!(r && r.train), () => false)).then(v => { tr.checked = v; });
+      tr.addEventListener('change', () => { const v = tr.checked; trainP = Promise.resolve(v); cmApi('POST', '/scan/consent', {train: v}).catch(() => { tr.checked = !v; trainP = null; }); });
+    }
     const img = root.querySelector('.hlsc-img'), box = root.querySelector('.hlsc-crop'), stage = root.querySelector('.hlsc-stage');
     img.src = photo.toDataURL('image/jpeg', 0.85);
     const place = () => {
@@ -352,7 +356,8 @@
     return null;
   }
 
-  /* 3. reading the photo: the problem bank's reader first (signed in), then this browser's (Tesseract.js) */
+  /* 3. reading the photo: on the server only (the problem bank's identify → community OCR → Gemini); a member's
+     photo is also kept (community/src/scan-samples.js): the whole picture, the cut-out box, the transcript and results */
   async function serverRead(blob) {
     if (!token()) return {err: 'nologin'};
     const body = new FormData(); body.set('lang', bankLang()); body.set('limit', '8'); body.set('image', new File([blob], 'problem.jpg', {type: 'image/jpeg'}));
@@ -365,31 +370,6 @@
       return {err: r.status === 429 && !/ocr_rate/.test(String(data.error || '')) ? 'limit' : 'fail'};
     } catch (e) { return {err: 'fail'}; }
   }
-  let tessP = null, tessWorker = null;
-  function tesseract() {
-    if (window.Tesseract) return Promise.resolve(window.Tesseract);
-    return tessP ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = TESS; s.async = true; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.Tesseract); s.onerror = () => { tessP = null; no(new Error('tesseract')); }; document.head.append(s); });
-  }
-  async function localRead(canvas) {
-    const Tess = await tesseract();
-    const want = TESS_LANG[siteLang()];
-    if (tessWorker && tessWorker.lang !== want) { try { await tessWorker.terminate(); } catch (e) {} tessWorker = null; }
-    if (!tessWorker) { tessWorker = await Tess.createWorker(want ? [want, 'eng'] : ['eng']); tessWorker.lang = want; }
-    /* larger, grey and stretched in contrast: small print in a phone photo reads better so */
-    const s = Math.max(1, Math.min(2.2, 1600 / canvas.width)), c = document.createElement('canvas');
-    c.width = Math.round(canvas.width * s); c.height = Math.round(canvas.height * s);
-    const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.35)'; g.drawImage(canvas, 0, 0, c.width, c.height);
-    const r = await tessWorker.recognize(c);
-    return String(r?.data?.text || '').replace(/[ \t]+/g, ' ').trim();
-  }
-  async function textSearch(text) {
-    const h = {'Content-Type': 'application/json'}; if (token()) h.Authorization = 'Bearer ' + token();
-    const r = await fetch(API, {method: 'POST', headers: h, body: JSON.stringify({text: text.slice(0, 12000), lang: bankLang(), limit: 8}), credentials: 'omit', cache: 'no-store'});
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(String(data.error || r.status));
-    return data;
-  }
-
   /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
   function grams(s) {
@@ -422,23 +402,32 @@
     if (step) { const s = root.querySelector('.hlsc-step'); if (s) s.textContent = step; }
   }
 
+  async function saveSample() {
+    if (typeof cmApi !== 'function' || !token() || !photo) return null;
+    try {
+      const s = Math.min(1, 1600 / Math.max(photo.width, photo.height)), c = document.createElement('canvas');
+      c.width = Math.round(photo.width * s); c.height = Math.round(photo.height * s); c.getContext('2d').drawImage(photo, 0, 0, c.width, c.height);
+      const blob = await toBlob(c, 0.82); if (!blob) return null;
+      const f = new FormData(); f.set('image', new File([blob], 'photo.jpg', {type: 'image/jpeg'}));
+      const k = crop || {x: 0, y: 0, w: 1, h: 1};
+      f.set('meta', JSON.stringify({crop: {x: k.x, y: k.y, w: k.w, h: k.h}, lang: siteLang()}));
+      const r = await cmApi('POST', '/scan/samples', f); return r && r.id || null;
+    } catch (e) { return null; }
+  }
+  const noteSample = (idP, data) => Promise.resolve(idP).then(id => id && cmApi('PATCH', `/scan/samples/${id}`, data)).catch(() => {});
+
   async function find() {
     const canvas = croppedCanvas(), blob = await toBlob(canvas); if (!blob) return;
     const job = busy = {}, started = Date.now();
     waitView(); progress(12, t().reading);
     let creep = setInterval(() => { const b = root.querySelector('.hlsc-prog i'); if (!b) return; const w = parseFloat(b.style.width) || 0; if (w < 82) b.style.width = (w + (82 - w) * 0.06) + '%'; }, 400);
     let data = null, text = '', err = '';
-    const srv = await serverRead(blob);
+    if (!token()) err = 'login';
+    const sample = err ? null : saveSample();
+    const srv = err ? {} : await serverRead(blob);
     if (job !== busy) return clearInterval(creep);
-    if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); }
-    else if (srv.err === 'limit') err = 'limit';
-    else {
-      progress(30, t().reading2);
-      try { text = await localRead(canvas); } catch (e) { text = ''; }
-      if (job !== busy) return clearInterval(creep);
-      if (text.replace(/\s/g, '').length < 6) err = 'unread';
-      else { progress(70, t().searching); try { data = await textSearch(text); } catch (e) { err = 'fail'; } }
-    }
+    if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); if (!text.replace(/\s/g, '')) err = 'unread'; }
+    else if (!err) err = srv.err === 'limit' ? 'limit' : 'fail';
     if (job !== busy) return clearInterval(creep);
     const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     clearInterval(creep);
@@ -446,7 +435,8 @@
     const items = data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
     for (const x of items) x.sim = Math.round(Math.min(0.99, similarity(text, x.snippet || x.text || '')) * 100);
     items.sort((a, b) => b.sim - a.sim);
-    last = {canvas, blob, text, items, err, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
+    if (sample) noteSample(sample, {ocr_text: text, ocr_model: 'gemini', results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
+    last = {canvas, blob, text, items, err, sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
     resultView();
   }
 
@@ -456,13 +446,13 @@
     const L = last, q = L.text.replace(/\s+/g, ' ').trim().slice(0, 180);
     const link = id => `#/learn/physics/search?${new URLSearchParams({q, open: id})}`;
     const askCard = `<div class="hlsc-card hlsc-ask"><p>${esc(t().askQ)}<b>${esc(t().askQ2)}</b></p><button type="button" class="hlsc-btn pri" data-a="ask">${esc(t().askBtn)}</button><small>${I.badge}${esc(t().askBadge)}</small></div>`;
-    const found = L.items.map(x => `<a class="hlsc-card hlsc-item" href="${esc(link(x.id))}" data-a="leave"><div class="txt">${esc(String(x.snippet || '').slice(0, 600))}</div>
+    const found = L.items.map(x => `<a class="hlsc-card hlsc-item" href="${esc(link(x.id))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(String(x.snippet || '').slice(0, 600))}</div>
       <div class="src">${esc([String(x.source_title || '').slice(0, 80), x.original_number || x.locator || ''].filter(Boolean).join(' · '))}</div>
       <div class="meta"><b>${esc(x.sim >= 85 ? t().same : t().similar)}</b><span class="bar"></span><span>${esc(t().sim)} ${x.sim}%</span><span class="go">${esc(t().open)} ›</span></div></a>`).join('');
-    const msg = L.err === 'limit' ? t().limit : L.err === 'unread' ? t().unread : L.err ? t().fail : '';
+    const msg = L.err === 'limit' ? t().limit : L.err === 'unread' ? t().unreadSrv : L.err === 'login' ? t().loginFind : L.err ? t().fail : '';
     const body = L.tab === 'ai'
       ? `<div class="hlsc-card hlsc-ai"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().aiHead)}</b><p>${esc(t().aiText)}</p><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().aiBtn)}</button></div>`
-      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>`}${askCard}${found}`;
+      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>${L.err === 'login' ? `<a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none;margin:0 0 14px">${esc(t().loginBtn)}</a>` : ''}` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>`}${askCard}${found}`;
     root.innerHTML = `<div class="hlsc-head">${closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
       <div class="hlsc-res"><button type="button" class="hlsc-shotimg" data-a="expand" aria-label="${esc(t().expand)}"><img src="${L.img}" alt=""><i>${I.exp}</i></button>
       <div class="hlsc-tabs" role="tablist"><button type="button" role="tab" data-tab="find" aria-selected="${L.tab === 'find'}">${esc(t().tabFind)}</button><button type="button" role="tab" data-tab="ai" aria-selected="${L.tab === 'ai'}">${esc(t().tabAi)}</button></div>
@@ -531,7 +521,7 @@
     else if (act === 'ask') askSheet();
     else if (act === 'askTeacher') teacherForm();
     else if (act === 'expand') a.classList.toggle('open');
-    else if (act === 'leave') close(true);
+    else if (act === 'leave') { if (a.dataset.id && last && last.sample) noteSample(last.sample, {chosen: a.dataset.id}); close(true); }
   }
 
   function open(m) {

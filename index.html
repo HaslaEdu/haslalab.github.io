@@ -1273,7 +1273,7 @@ var b=document.createElement("div");b.className="app-boot";b.setAttribute("role"
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=ecdc7b6f101b"></script>
-<script src="scan.js?v=7f23408a3309"></script>
+<script src="scan.js?v=2ae0a44e8d69"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=93cca8c67ce6"></script>
 <script src="site-tour.js?v=48bb22d431d9"></script>
@@ -10418,10 +10418,10 @@ async function cmApi(method, path, body,options={}){
   const forcePrimary=readRequest?.forcePrimary||options.forcePrimary===true;
   let responsePath=path;
   const send=async(cache={})=>{
-    const h={},raw=body instanceof Blob;
+    const h={},form=typeof FormData!=="undefined"&&body instanceof FormData,raw=body instanceof Blob||form;
     const checkpoint=readState?.transport?.(readRequest),bypassCache=forcePrimary||checkpoint?.forcePrimary||cache.bypassCache&&!(cache.familyRefresh&&!cache.forceFresh&&checkpoint?.canUseReplica);
     if(bypassCache)h["Cache-Control"]="no-cache";
-    if(body)h["Content-Type"]=raw?body.type:"application/json";
+    if(body&&!form)h["Content-Type"]=raw?body.type:"application/json";
     if(t&&!policy.public)h.Authorization="Bearer "+t;
     let r,checkpointRequest=readRequest;
     try{

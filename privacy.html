@@ -48,6 +48,7 @@
   <li><b>HPhO 참가 정보(접수한 회원만)</b> <span class="muted">(2026-11-09 추가)</span>: HPhO는 거주 국가와 관계없이 만 14세 이상만 접수할 수 있습니다. 국가, 과정(중·고·대학 등), 출생 연도, 수험번호, 보호자 동의 여부(만 19세 미만), 규정·감독 동의 일시, 감독관 AI 학습 활용 동의 여부(선택)</li>
   <li><b>HPhO 감독 기록(응시한 회원만)</b> <span class="muted">(2026-11-09 추가)</span>: 시험 시작·종료 시각, 시험 창 이탈·화면 잠금·연결 끊김 등 감독 이벤트, 시험 중 무작위 간격과 이상 상황이 감지된 순간에 찍은 <b>웹캠 사진(얼굴)과 화면 사진</b>. 영상은 계속 녹화해 보내지 않으며, 얼굴·휴대폰·말소리 감지는 응시자 컴퓨터 안에서 처리합니다. 실행 중인 프로그램 목록은 수집하지 않습니다.</li>
   <li><b>AI 하늘 대화(선택)</b>: 회원가입 때(또는 내 정보·AI 채팅창에서) "AI 하늘 대화 학습 활용"에 선택 동의한 경우에만, 보낸 메시지와 그 앞 대화 일부, AI의 답, 답변 평가(👍/👎). 로그인하지 않은 방문자의 질문은 저장하지 않으며, 하루 이용 횟수 제한에만 IP 주소를 씁니다(아래 요청 횟수 제한 기록).</li>
+  <li><b>사진 검색 사진</b> <span class="muted">(2026-12-15 추가)</span>: 로그인한 회원이 사진 검색으로 보낸 사진(전체 사진과 잘라낸 범위), 사진에서 읽은 글자, 검색된 문제와 그중 열어 본 문제. 사진에 찍힌 이름·학교 등도 함께 저장될 수 있으니 찍기 전에 가려 주세요.</li>
   <li><b>방문 통계</b> <span class="muted">(2026-11-10 추가)</span>: 사이트를 열면 그날(한국 시간)의 접속 국가·지역(시·도 단위)별 방문 수 합계에 하나를 더합니다. 국가와 지역은 Cloudflare가 접속 주소로 판단한 값이며, 합계만 남기고 누가 방문했는지 알 수 있는 정보(IP 주소, 계정, 기기 식별값)는 저장하지 않습니다. 같은 날 다시 연 것을 한 번만 세기 위해 이용자 브라우저의 저장소(localStorage)에 마지막으로 센 날짜만 기억합니다. 과도한 요청을 막는 데에는 아래 요청 횟수 제한 기록을 씁니다.</li>
 </ul>
 <p class="muted">로그인 상태는 이용자 브라우저의 저장소(localStorage)에 보관되는 로그인 토큰으로 유지합니다. 광고나 행태 분석용 쿠키는 쓰지 않습니다.</p>
@@ -59,6 +60,7 @@
   <li>토큰 결제와 그 기록, 환불 등 결제 관련 처리</li>
   <li>커뮤니티 운영과 문의 응대</li>
   <li><b>AI 채점 개선(모델 학습)</b>: 이용자가 별도로 선택 동의한 경우에만, 그 이용자의 답안과 채점 결과를 채점 품질 개선에 씁니다. 하슬라랩의 채점 모델과 AI 하늘의 채점·첨삭 학습이 여기에 포함됩니다. AI 하늘 학습에는 답안 사진이 아니라 판독한 답안 텍스트만 쓰며, 그 안에 적힌 이름·학교·수험번호·연락처는 지우고 씁니다. <span class="muted">(2026-11-08 변경)</span></li>
+  <li><b>사진 검색 품질 점검과 AI 학습</b> <span class="muted">(2026-12-15 추가)</span>: 사진 검색 사진은 사진 읽기(Google Gemini)와 검색 결과가 맞았는지 점검해 검색을 고치는 데 씁니다. 사진 검색 화면의 "AI 학습에도 써도 좋아요"를 켠 회원의 사진만 하슬라랩의 사진 읽기·문제 자르기·검색 모델 학습에 씁니다. 켜지 않아도 사진 검색은 그대로 쓸 수 있습니다.</li>
   <li><b>HPhO 운영</b> <span class="muted">(2026-11-09 추가)</span>: 접수와 수험번호 발급, 시험 진행, 부정행위 방지와 그 검토(감독 사진은 사람이 검토하며, 검토를 돕기 위해 AI 감독관(Google Gemini)이 분석할 수 있습니다), 채점과 결과 발표</li>
   <li><b>HPhO 감독관 AI 개선(선택)</b> <span class="muted">(2026-11-09 추가)</span>: 접수할 때 "감독관 AI 학습 활용"에 따로 동의한 경우에만 그 응시자의 감독 기록을 HaslaEdu 감독관 AI의 학습에 씁니다. 만 19세 미만은 보호자도 이 학습 활용에 동의했음을 따로 확인받으며, 확인이 없으면 학습에 쓰지 않습니다. 동의하지 않아도 응시와 참가비에는 아무 차이가 없습니다.</li>
   <li><b>방문 통계</b> <span class="muted">(2026-11-10 추가)</span>: 국가·지역별 이용 현황을 파악해 서비스를 운영하고 개선합니다.</li>
@@ -69,6 +71,7 @@
 <ul>
   <li><b>계정 정보, 답안과 응시 기록, 동의 기록</b>: 회원 탈퇴(계정 삭제)할 때까지. 답안 사진은 운영 설정에 따라 그 전에 자동으로 지워질 수 있으며, 판독·채점 결과는 탈퇴할 때까지 남습니다.</li>
   <li><b>학습용 사본(선택 동의한 경우만)</b>: 만든 날부터 최대 1년. 1년이 지나면 자동으로 지우고, 동의를 철회하면 즉시 지웁니다.</li>
+  <li><b>사진 검색 사진</b> <span class="muted">(2026-12-15 추가)</span>: 찍은 날부터 90일. AI 학습 활용을 켠 뒤 찍은 사진은 최대 1년이며, 끄면 그때부터 학습에 쓰지 않고 90일이 지난 사진은 지웁니다. 탈퇴하면 즉시 지웁니다.</li>
   <li><b>백업</b>: 장애에 대비해 데이터베이스 사본을 매주 Google Drive에 백업하며, 각 백업은 최대 8주 동안 보관합니다. 따라서 삭제된 정보도 백업 사본에는 최대 8주 남을 수 있습니다. 답안 사진의 백업 사본은 서비스가 원본 사진을 지울 때 함께 지웁니다.</li>
   <li><b>요청 횟수 제한 기록(IP 주소)</b>: 단기간(최대 2일) 쓴 뒤 자동으로 지웁니다.</li>
   <li><b>가입을 마치지 않은 이메일 주소와 인증 코드(해시 값)</b>: 코드가 만료되면(10분) 자동으로 지웁니다. 가입을 마치면 코드는 바로 지우고, 이메일 주소는 계정 정보로 남습니다.</li>
@@ -93,6 +96,7 @@
 <thead><tr><th>이전받는 자(국가)</th><th>이전 항목</th><th>목적</th><th>이전 시기·방법</th><th>보유·이용 기간</th></tr></thead>
 <tbody>
 <tr><td><b>Google LLC</b> (미국)<br><a href="https://policies.google.com/privacy" rel="noopener">개인정보 문의</a></td><td>답안 사진·파일과 채점 기준</td><td>Gemini로 답안 사진 판독(읽기)·채점</td><td>답안을 제출해 채점을 신청할 때, 암호화된 연결로 전송</td><td>요청을 처리하는 동안. 처리 결과만 서비스에 돌려받으며, 그 밖의 보관은 Google의 API 이용 약관에 따름</td></tr>
+<tr><td><b>Google LLC</b> (미국) — Gemini <span class="muted">(2026-12-15 추가)</span></td><td>사진 검색으로 보낸 사진(잘라낸 부분)</td><td>사진 속 문제의 글자 읽기</td><td>검색할 때, 암호화된 연결로 전송</td><td>업체의 처리 방침에 따름(하슬라랩은 위 보유 기간만큼 보관)</td></tr>
 <tr><td><b>Google LLC</b> (미국) — Gemini <span class="muted">(2026-11-09 추가)</span></td><td>HPhO 감독 사진(웹캠의 얼굴 사진과 화면 사진)과 그 사진이 찍힌 이유(감독 이벤트)</td><td>AI 감독관: 부정행위 검토를 돕는 분석</td><td>시험이 끝난 뒤 검토할 때, 암호화된 연결로 전송</td><td>요청을 처리하는 동안. 분석 결과만 서비스에 돌려받습니다</td></tr>
 <tr><td><b>Google LLC</b> (미국) — Google Drive</td><td>데이터베이스 백업 사본(위 1의 항목)</td><td>장애 대비 백업</td><td>매주 1회, 암호화된 연결로 전송</td><td>각 백업 최대 8주</td></tr>
 <tr><td><b>Google LLC</b> (미국) — Vertex AI</td><td>학습 활용에 동의한 이용자의 답안 판독 내용과 채점 결과</td><td>AI 채점 모델 조정(튜닝)</td><td>학습을 실행할 때, 암호화된 연결로 전송. <b>학습 활용에 동의한 경우에만</b></td><td>학습 작업 기간. 학습용 사본은 최대 1년</td></tr>
@@ -118,6 +122,7 @@
   <li><b>삭제(탈퇴)</b>: 내 정보의 ‘계정 삭제’로 언제든 탈퇴하고 정보를 지울 수 있습니다.</li>
   <li><b>HPhO 감독관 AI 학습 동의 철회</b> <span class="muted">(2026-11-09 추가)</span>: 대회 전에는 HPhO 접수 수정에서, 그 뒤에는 아래 연락처로 언제든 철회할 수 있습니다. 철회해도 응시와 결과에는 영향이 없습니다.</li>
   <li><b>학습 활용 동의 철회</b>: 내 정보의 ‘AI 채점 개선(학습) 활용’에서 언제든 철회할 수 있으며, 철회하면 모아 둔 학습용 사본을 즉시 지웁니다. 철회해도 채점은 그대로 이용할 수 있습니다.</li>
+  <li><b>사진 검색 AI 학습 철회</b> <span class="muted">(2026-12-15 추가)</span>: 사진 검색 화면에서 "AI 학습에도 써도 좋아요"를 끄면 됩니다. 사진 삭제를 원하면 아래 연락처로 요청해 주세요.</li>
   <li>그 밖의 열람·정정·삭제·처리정지 요구는 아래 연락처로 할 수 있으며, 지체 없이 처리합니다.</li>
 </ul>
 
@@ -139,6 +144,7 @@
   <li><b>What we collect</b>: your username, display name and password hash; for a password account, the email address you verify with a mailed code at sign-up (used only to confirm the sign-up and to recover the account; the code is kept only as a hash, and an unfinished sign-up's address and code are deleted when the code expires after 10 minutes); optionally a social-login provider identifier, a recovery email you verify (social accounts) and a profile picture; your answers (photos, files, typed work), what was read from them and the grading results; payment records (card details are handled by Paddle, not us); your consent record; IP addresses kept briefly for rate limiting. We collect no real name, phone number or ID.</li>
   <li><b>Why</b>: to read and grade your answers and show the results, to run your account, to process payments, and, <b>only if you opt in</b>, to improve the AI grading.</li>
   <li><b>Haneul AI</b>: each question's route, time and usage (not its text) is kept 90 days. Your chats are kept <b>only if you opt in to "Haneul AI chats for training"</b> (at sign-up, on your profile or under the chat): an admin reviews them to improve the assistant; unreviewed chats are deleted after a year, and withdrawing or deleting your account deletes them at once. Visitors who are not logged in can ask twice a day; their questions are not stored, and only the IP address is used to count them. Questions that need a web search are sent as search terms to Brave Software, Inc. (USA) or AlphaAI Technologies Inc. (Tavily, USA). To train Haneul AI, the approved chats of members who opted in (question and answer text only, no account details) are sent to RunPod, Inc. (USA) for the training run and deleted with its server afterwards (from 8 November 2026 also the transcribed answers, with name, school, candidate number and contact details removed, and the grading results of members who gave the grading-training consent; photos are not used); the trained model file is kept at CoreWeave, Inc. (Weights &amp; Biases, USA), which also answers questions to Haneul AI while a trained chat model is in use.</li>
+  <li><b>Photo search</b> (added 15 December 2026): when a signed-in member searches with a photo, the whole photo and the cut-out box, the text read from it, the problems found and the one opened are kept for 90 days to check and improve the search. The cut-out part is read by Google Gemini (Google LLC, USA). Only if you switch on "Also use my photos to train the AI" on the photo search screen are your later photos used to train HaslaLab's reading, cropping and search models, and then kept up to a year; switching it off stops that at once. Deleting your account deletes them. Names or schools in a photo are kept with it, so cover them before taking the picture.</li>
   <li><b>How long</b>: until you delete your account. Training copies are kept at most 1 year and only with your consent; you can withdraw at any time, which deletes them. Weekly database backups on Google Drive are kept up to 8 weeks; photo copies in backups are removed when the site deletes the photos. Rate-limit records are kept up to 2 days.</li>
   <li><b>Deletion</b>: deleting your account permanently removes your data from the server.</li>
   <li><b>Processors and transfers abroad</b> (Korean PIPA art. 28-8(1)(3)), all over encrypted connections when you submit answers or use the service: Google LLC, USA (Gemini reads the answer photos; Google Drive backups; Vertex AI tuning only with your training consent); DeepSeek, China (grading, from the answer photos and their transcription; from 8 November 2026 also Haneul AI's problem solving, from the question and the earlier turns, without account details, until Haneul AI's own solver is in use); OpenAI, USA (grading review, from the answer photos, their transcription and the first grading); Mathpix, USA (re-reading a page whose numerical answer needs checking); Cloudflare, Inc., USA and worldwide (servers, database, photo storage, sign-up and recovery emails); Paddle.com Market Ltd, UK (payments).</li>

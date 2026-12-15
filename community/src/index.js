@@ -38,6 +38,7 @@ import { createAiChatsRouter, ensureAiChatsSchema, aiChatsDeletion } from './ai-
 import { createStudyRouter, studyDeletion, ensureStudySchema } from './study.js';
 import { createInboxRouter, inboxDeletion, ensureInboxSchema } from './inbox.js';
 import { createTutorRouter, tutorDeletion, ensureTutorSchema } from './tutor-questions.js';
+import { createScanRouter, scanForgetUser, scanPurge } from './scan-samples.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
 import { createCommunityTranslate, postLang } from './community-translate.js';
@@ -300,6 +301,7 @@ const aiChatsRouter = createAiChatsRouter({HttpError, needUser, limit, now});
 const studyRouter = createStudyRouter({HttpError, needUser, limit, now});
 const inboxRouter = createInboxRouter({HttpError, needUser, now});
 const tutorRouter = createTutorRouter({HttpError, needUser, now, limit});
+const scanRouter = createScanRouter({HttpError, needUser, now, limit});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
 const communityTranslate = createCommunityTranslate({HttpError, limit, now, bad, clientIp});
@@ -581,6 +583,8 @@ async function handle(req, env, url, ctx) {
     await forgetMember(env.DB, me.id);
     // HPhO entries, seats and phones, and the proctoring photos, recordings and answer pages kept in R2 (files first)
     const hphoRows = await hphoForgetUser(env.DB, env.HPHO_SNAPS || env.LAB_PAGES, me.id);
+    // the camera search's photos in R2 and their rows (scan-samples.js)
+    await scanForgetUser(env, me.id);
     // the Workshop storage: the member's files in R2 and their rows (workshop-storage.js)
     await workshopForgetUser(env, me.id);
     // the storage connectors: the Google token is revoked at Google, both links and any flow in progress go (workshop-connectors.js)
@@ -985,6 +989,8 @@ async function handle(req, env, url, ctx) {
   if (inbox !== undefined) return inbox;
   const tutor = await tutorRouter(p, m, body, me, env);
   if (tutor !== undefined) return tutor;
+  const scan = await scanRouter(p, m, body, me, req, env);
+  if (scan !== undefined) return scan;
   const ach = await achievementRouter(p, m, body, me, req, env);
   if (ach !== undefined) return ach;
   const league = await leagueRouter(p, m, body, me, req, env, url);
@@ -1139,6 +1145,8 @@ export default {
       .then(()=>settleMonthlyRewards(env.DB,{timestamp:Math.floor((event.scheduledTime??Date.now())/1000),key:env.DB}))
       .then(result=>{if(result.published.length)invalidatePublicReads(env);}),labSweepJobs(env)];
     if(Math.floor((event.scheduledTime??Date.now())/60000)%15===0)work.push(labPurge(env),purgeVisionPhotos(env),
+      /* the camera search's photos: 90 days, a year for training copies (scan-samples.js) */
+      scanPurge(env,Math.floor((event.scheduledTime??Date.now())/1000)).catch(e=>console.error('scan-purge',String(e?.message||e).slice(0,200))),
       /* HPhO: a day after an exam's upload closed, only the flagged seats keep their recordings (hpho-exam.js) */
       hphoRetainTick(env,{now:event.scheduledTime??Date.now(),scope:e=>e[DB_SCOPE]||e.DB}).catch(e=>console.error('hpho-retain',String(e?.message||e).slice(0,200))),
       /* HPhO: the day-before mail with the environment test link */
