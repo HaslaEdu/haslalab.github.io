@@ -4,7 +4,9 @@ import { boundedForm } from './monthly-photos.js';
 import { visionJSON } from './vision-provider.js';
 
 export const PROBLEM_BANK_OCR_PATH='/api/problem-bank/ocr';
-export const OCR_DAILY=10;
+/* photo readings a member may start a day, shared with the camera search's problem finder (scan-samples.js /scan/locate):
+   one key, 'bank-ocr:<id>', so a member's photos cost at most this many paid requests a day */
+export const OCR_DAILY=7;
 const MAX_IMAGE=8*1024*1024,MAX_TEXT=12000;
 function imageType(bytes){
   if(bytes.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n))return 'image/png';

@@ -38,7 +38,7 @@
       qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qTo: '{lang} 튜터 {who}님에게 질문을 배정했어요. 답이 달리면 알려드려요.', qPool: '{lang} 튜터 질문함에 올렸어요. 먼저 본 선생님이 답해요.', qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
       qTitleDefault: '사진 질문', qRead: '사진에서 읽은 내용', login: '로그인하면 질문을 올릴 수 있어요.', loginBtn: '로그인',
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
-      aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
+      aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '사진 검색은 하루 7번까지예요. 오늘 몫을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
       locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
@@ -53,7 +53,7 @@
       qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qTo: 'Assigned to {who}, a tutor who reads {lang}. You will be notified when they answer.', qPool: 'Posted to the {lang} tutors\' question list. The first tutor to see it will answer.', qFail: 'The question could not be posted. Please try again in a moment.',
       qTitleDefault: 'Photo question', qRead: 'Text read from the photo', login: 'Sign in to post a question.', loginBtn: 'Sign in',
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
-      aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
+      aiAsk: 'Please solve this problem and explain it step by step.', limit: 'Photo search is limited to 7 a day, and you have used today’s. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
       locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
@@ -180,7 +180,7 @@
 
   let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
   /* what the server's reader found on this photo: [{box, label, text}] (null while it reads or when it could not), and the kept sample's id */
-  let probs = null, locJob = null, sampleP = null, multi = null;
+  let probs = null, locJob = null, sampleP = null, multi = null, locLimited = false;
 
   function build() {
     if (root) return;
@@ -264,7 +264,7 @@
     const s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    photo = c; probs = null; sampleP = null; multi = null;
+    photo = c; probs = null; sampleP = null; multi = null; locLimited = false;
     try { crop = autoCrop(c, focusY); } catch (e) { crop = null; }
     cropView();
     locate(focusY);
@@ -283,12 +283,14 @@
       const k = crop || {x: 0, y: 0, w: 1, h: 1};
       f.set('meta', JSON.stringify({crop: {x: k.x, y: k.y, w: k.w, h: k.h}, lang: siteLang()}));
       return cmApi('POST', '/scan/locate', f);
-    })().catch(() => null);
+    })().catch(e => e && e.status === 429 ? {limited: true} : null);
     sampleP = p.then(r => r && r.id || null);
     setLocating(true);
     p.then(r => {
       if (job !== locJob || photo !== shot) return;
       setLocating(false);
+      /* today's photo searches are used up: the search says so instead of reading the photo again */
+      if (r && r.limited) { locLimited = true; return; }
       const list = r && Array.isArray(r.problems) ? r.problems.filter(x => x && x.box && typeof x.text === 'string') : [];
       if (!list.length) return;
       probs = list;
@@ -542,7 +544,7 @@
     let data = null, text = '', err = '';
     if (!token()) err = 'login';
     const sample = err ? null : saveSample(), known = crop && crop.text;
-    const srv = err ? {} : known ? await textSearch(known) : await serverRead(blob);
+    const srv = err ? {} : known ? await textSearch(known) : locLimited ? {err: 'limit'} : await serverRead(blob);
     if (job !== busy) return clearInterval(creep);
     if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); if (!text.replace(/\s/g, '')) err = 'unread'; }
     else if (!err) err = srv.err === 'limit' ? 'limit' : 'fail';

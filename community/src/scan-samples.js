@@ -15,9 +15,10 @@
                                        (problems is null when the reader is off or failed: the phone then cuts by hand) */
 import { TERMS_VERSION, TRAIN_KEEP_SEC, ensureConsentSchema } from './consent.js';
 import { visionJSON } from './vision-provider.js';
+import { OCR_DAILY } from './problem-bank-ocr.js';
 
 export const SERVICE_KEEP_SEC = 90 * 86400;
-export const SCAN_IMAGE_MAX = 3 * 1024 * 1024, SCAN_DAILY = 200, LOCATE_DAILY = 60;
+export const SCAN_IMAGE_MAX = 3 * 1024 * 1024, SCAN_DAILY = 200;
 const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
 const LOCATE_SCHEMA = { type: 'object', properties: { problems: { type: 'array', items: { type: 'object', properties: {
   box_2d: { type: 'array', items: { type: 'integer' } }, label: { type: 'string' }, text: { type: 'string' } }, required: ['box_2d', 'text'] } } }, required: ['problems'] };
@@ -155,10 +156,11 @@ export function createScanRouter({ HttpError, needUser, now, limit, locate = gem
         .bind(me.id, key, mime, buf.length, crop ? JSON.stringify(crop) : null, cleanLang(meta.lang), train ? 1 : 0, t).run();
       const id = res.meta.last_row_id;
       if (p !== '/api/scan/locate') return { id, train };
-      /* the reader: a few dozen photos a day each; off or failing, the phone cuts the problem by hand */
+      /* the reader: OCR_DAILY (7) photos a day per member, counted with the photo reading itself (problem-bank-ocr.js);
+         over it the answer is 429 'daily_limit'; off or failing, the phone cuts the problem by hand */
       let problems = null;
       if (typeof env.GEMINI_API_KEY === 'string' && env.GEMINI_API_KEY.trim()) {
-        await limit(env, 'scan-locate:' + me.id, LOCATE_DAILY, 86400);
+        if (me.role !== 'admin') await limit(env, 'bank-ocr:' + me.id, OCR_DAILY, 86400);
         try { problems = await locate(env, buf, mime); } catch (e) { problems = null; }
       }
       if (problems?.length) await env.DB.prepare('UPDATE scan_samples SET ocr_text=?, ocr_model=? WHERE id=?')

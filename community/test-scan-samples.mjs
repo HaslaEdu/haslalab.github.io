@@ -121,3 +121,15 @@ test('locate keeps the photo like /samples and gives problems only from the read
   assert.equal(p[1].box.y + p[1].box.h, 1, 'clamped to the photo');
   assert.equal(cleanProblems('x'), null);
 });
+
+test('a member finds problems in at most 7 photos a day, counted with the photo reading', async () => {
+  const h = fixture(); h.env.GEMINI_API_KEY = 'test';
+  const realFetch = globalThis.fetch; globalThis.fetch = async () => new Response('{}', { status: 500 });
+  try {
+    for (let i = 0; i < 7; i++) assert.equal((await h.req('/scan/locate', 'POST', form(), 'a')).status, 200);
+    const over = await h.req('/scan/locate', 'POST', form(), 'a');
+    assert.equal(over.status, 429);
+    assert.equal(h.sql.prepare("SELECT n FROM ratelimits WHERE k='bank-ocr:1'").get().n, 7, 'the same allowance as the photo reading');
+    assert.equal((await h.req('/scan/locate', 'POST', form(), 'b')).status, 200, 'per member');
+  } finally { globalThis.fetch = realFetch; }
+});

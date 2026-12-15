@@ -132,7 +132,7 @@ test('members may read a photo within a daily allowance; administrators are not 
   const limit=async(env,key,max,win)=>{used.push([key,max,win]);if(left--<=0)throw new HttpError(429,'rate_limited');};
   const make=user=>{const calls={parse:0};return{calls,router:createProblemBankOcrRouter({HttpError,currentUser:async()=>user,needUser,limit,parse:async()=>{calls.parse++;return{markdown:TEXT};}})};};
   const m=make(USER),env={GEMINI_API_KEY:KEY};
-  const out=await m.router(request(),env);assert.equal(out.text,TEXT);assert.equal(m.calls.parse,1);assert.deepEqual(used[0],['bank-ocr:'+USER.id,10,86400]);
+  const out=await m.router(request(),env);assert.equal(out.text,TEXT);assert.equal(m.calls.parse,1);assert.deepEqual(used[0],['bank-ocr:'+USER.id,7,86400]);
   await rejects(m.router(request(),env),429,'rate_limited');assert.equal(m.calls.parse,1,'no paid call past the allowance');
   const a=make(ADMIN),n=used.length;await a.router(request(),env);assert.equal(a.calls.parse,1);assert.equal(used.length,n,'an administrator spends no allowance');
   /* an invalid photo spends nothing */
