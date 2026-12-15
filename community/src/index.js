@@ -37,6 +37,7 @@ import { createCheckinRouter, ensureCheckinSchema, checkinDeletion } from './che
 import { createAiChatsRouter, ensureAiChatsSchema, aiChatsDeletion } from './ai-chats.js';
 import { createStudyRouter, studyDeletion, ensureStudySchema } from './study.js';
 import { createInboxRouter, inboxDeletion, ensureInboxSchema } from './inbox.js';
+import { createTutorRouter, tutorDeletion, ensureTutorSchema } from './tutor-questions.js';
 import { createLeagueRouter, ensureLeagueSchema, leagueDeletion, closeLeagueWeeks } from './league.js';
 import { createLearnRouter, ensureLearnSchema } from './learn-services.js';
 import { createCommunityTranslate, postLang } from './community-translate.js';
@@ -298,6 +299,7 @@ const checkinRouter = createCheckinRouter({HttpError, needUser, limit, now});
 const aiChatsRouter = createAiChatsRouter({HttpError, needUser, limit, now});
 const studyRouter = createStudyRouter({HttpError, needUser, limit, now});
 const inboxRouter = createInboxRouter({HttpError, needUser, now});
+const tutorRouter = createTutorRouter({HttpError, needUser, now, limit});
 const leagueRouter = createLeagueRouter({HttpError, needUser, now, bad});
 const learnRouter = createLearnRouter({HttpError, needUser, limit, now, bad, clientIp});
 const communityTranslate = createCommunityTranslate({HttpError, limit, now, bad, clientIp});
@@ -599,6 +601,7 @@ async function handle(req, env, url, ctx) {
     // teacher requests, the public profile switch, invites and invite bonuses (growth.js)
     await ensureGrowthSchema(env);
     await ensureBadgeSchema(env);
+    await ensureTutorSchema(env);
     await ensureAchSchema(env);
     await ensureCheckinSchema(env);
     await ensureAiChatsSchema(env);
@@ -609,6 +612,7 @@ async function handle(req, env, url, ctx) {
       ...aiChatsDeletion(env, me.id),
       ...studyDeletion(env, me.id),
       ...inboxDeletion(env, me.id),
+      ...tutorDeletion(env, me.id),
       learnerDeletion(env, me.id),
       env.DB.prepare("DELETE FROM user_achievements WHERE user_id=?").bind(me.id),
       ...growthDeletion(env, me.id),
@@ -860,6 +864,7 @@ async function handle(req, env, url, ctx) {
         env.DB.prepare("DELETE FROM posts WHERE id=?").bind(id),
       ]);
       try { await env.DB.prepare("DELETE FROM post_photos WHERE post_id=?").bind(id).run(); } catch (e) {}
+      try { await env.DB.prepare("DELETE FROM tutor_assign WHERE post_id=?").bind(id).run(); } catch (e) {}
       return { ok: true };
     }
   }
@@ -978,6 +983,8 @@ async function handle(req, env, url, ctx) {
   if (study !== undefined) return study;
   const inbox = await inboxRouter(p, m, body, me, env);
   if (inbox !== undefined) return inbox;
+  const tutor = await tutorRouter(p, m, body, me, env);
+  if (tutor !== undefined) return tutor;
   const ach = await achievementRouter(p, m, body, me, req, env);
   if (ach !== undefined) return ach;
   const league = await leagueRouter(p, m, body, me, req, env, url);

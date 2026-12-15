@@ -927,7 +927,7 @@ img.cmav{object-fit:cover;background:var(--cm-soft,#eee)}
 .cmconsent legend{font-size:12px;font-weight:700;color:#4b5563;padding:0 4px}
 .cmconsent label.chk{display:flex;flex-direction:row;align-items:flex-start;gap:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45}
 .cmconsent label.chk input{margin-top:3px;width:auto;flex:none}
-.cmq-photo{margin:0 0 14px}.cmq-photo img{display:block;max-width:100%;max-height:70vh;border-radius:10px;border:1px solid var(--grid-fine)}
+.cmtu-tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--grid-fine);margin-right:4px}.cmtu-tag.mine{background:var(--accent,#2b6cff);color:#fff;border-color:transparent}.cmq-photo{margin:0 0 14px}.cmq-photo img{display:block;max-width:100%;max-height:70vh;border-radius:10px;border:1px solid var(--grid-fine)}
 .cmconsent label.cmall{padding-bottom:8px;border-bottom:1px solid var(--cm-line);font-size:14px}
 .cmconsent [hidden]{display:none}
 .cmconsent a{color:var(--cm-acc);font-weight:600}
@@ -1273,9 +1273,9 @@ var b=document.createElement("div");b.className="app-boot";b.setAttribute("role"
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=ecdc7b6f101b"></script>
-<script src="scan.js?v=9a909c2a3364"></script>
+<script src="scan.js?v=2fc8bdf1680f"></script>
 <script src="study-room.js?v=9f342b232583"></script>
-<script src="inbox-ui.js?v=cb80d9e0d8ab"></script>
+<script src="inbox-ui.js?v=93cca8c67ce6"></script>
 <script src="site-tour.js?v=48bb22d431d9"></script>
 <script>
 "use strict";
@@ -10706,6 +10706,26 @@ function cmRailHtml(active){
     ${ch("galleries",T.allGal,"▦")}${ch("new-gallery",T.newGal,"＋")}
     ${me}`;
 }
+/* tutors (verified teachers and olympiad medalists): the photo questions in their reading language, the ones assigned
+   to them first (community/src/tutor-questions.js); the camera search's 질문하기 assigns them */
+function cmTutorQueue(force){
+  if(!cm.me||!cmTok())return Promise.resolve(null);
+  if(!force&&cm.tq&&cm.tq.uid===cm.me.id&&Date.now()-(cm.tqAt||0)<60000)return Promise.resolve(cm.tq);
+  return cmApi("GET","/tutor/queue").then(r=>{cm.tq={...r,uid:cm.me.id};cm.tqAt=Date.now();return cm.tq;},()=>null);
+}
+const CMTU={ko:{h:"받은 사진 질문",sub:"내 언어로 올라온 사진 질문이에요. 나에게 배정된 질문이 먼저 보여요.",mine:"나에게 배정",open:"열린 질문",done:"답변함",none:"아직 받은 질문이 없어요.",no:"선생님 인증이나 올림피아드 메달 뱃지가 있는 회원이 받는 질문함이에요.",n:"{n}개 대기",lang:{ko:"한국어",en:"영어"}},
+  en:{h:"Photo questions for you",sub:"Photo questions in your language. The ones assigned to you come first.",mine:"Assigned to you",open:"Open",done:"Answered",none:"No questions yet.",no:"This list is for verified teachers and members with an olympiad medal badge.",n:"{n} waiting",lang:{ko:"Korean",en:"English"}}};
+async function cmTutor(root,alive=()=>true){
+  const L=CMTU[lang]||CMTU.en;
+  root.innerHTML=`<div class="cmpanel"><p class="cmempty">…</p></div>`;
+  const q=await cmTutorQueue(true); if(!alive())return;
+  if(!q||!q.tutor){root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 8px">${L.h}</h2><p class="cmempty">${L.no}</p></div>`;return;}
+  const rows=q.items.map(x=>`<li style="padding:12px 4px;border-bottom:1px solid var(--grid-fine)"><a href="#/community/post/${+x.post_id}" style="display:block;text-decoration:none;color:inherit">
+    <span class="cmtu-tag${x.mine?" mine":""}">${x.answered?L.done:x.mine?L.mine:L.open}</span> <b>${esc(x.title)}</b>
+    <small style="display:block;opacity:.7;margin-top:4px">${cmTime(x.at)} · 💬 ${x.n_comments|0}</small></a></li>`).join("");
+  root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 4px">${L.h} <small style="font-weight:500;opacity:.7">· ${esc(L.lang[q.lang]||q.lang)}</small></h2><p style="margin:0 0 10px;opacity:.75">${L.sub}</p>
+    ${rows?`<ul style="list-style:none;margin:0;padding:0">${rows}</ul>`:`<p class="cmempty">${L.none}</p>`}</div>`;
+}
 async function cmRight(where,alive=()=>true){
   const el=document.getElementById("cmRight"); if(!el) return;
   const T=CMT[lang], B=cm.boards||{}, isB=cmIsBoard(where);
@@ -10714,6 +10734,8 @@ async function cmRight(where,alive=()=>true){
     <div class="cmside"><h3>${T.aboutH}</h3><div class="in">${cmIsGallery(where)?esc(cm.galleries?.[where]?.intro||cmBoardName(where))+(cm.galleries?.[where]?`<br><small>${T.galOwner} · ${esc(cm.galleries[where].owner)}</small>`:""):(cmIsNational(where)?(lang==="ko"?`${esc(cmCountryName(where.slice(2)))} 회원끼리 이야기하는 곳입니다. 계정에 같은 나라를 정한 회원만 보고 쓸 수 있고, 자동 번역 없이 쓴 그대로 보입니다.`:`A place for members from ${esc(cmCountryName(where.slice(2)))}. Only members whose account country matches can read and write here, and posts are shown as written, without translation.`):(T.boardDesc[where]||T.boardDesc.all))}
       <div class="stat"><div><b>${tot.n}</b><span>${T.stPosts}</span></div><div><b>${tot.today}</b><span>${T.stToday}</span></div></div></div></div>
     <div class="cmside"><h3>${T.hotH}</h3><div class="in hot" id="cmHot">…</div></div>`;
+  cmTutorQueue().then(q=>{ if(!q||!q.tutor||!alive()||!el.isConnected)return; const L=CMTU[lang]||CMTU.en, n=q.items.filter(x=>!x.answered).length;
+    const box=document.createElement("div");box.className="cmside";box.innerHTML=`<h3>${L.h}</h3><div class="in"><a href="#/community/tutor">${esc(L.n.replace("{n}",n))} ›</a></div>`;el.prepend(box); });
   /* the gallery's manager (or an administrator) edits its introduction or closes it */
   const g=cmIsGallery(where)&&cm.galleries?.[where];
   if(g&&cm.me&&(cm.me.nickname===g.owner||cm.me.role==="admin")){
@@ -10778,7 +10800,7 @@ async function cmMount(){
   const paintRail=()=>{if(!alive())return;const rail=document.getElementById("cmRail");if(rail)rail.innerHTML=cmRailHtml(where||a);cmWire(document.querySelector(".cm"));};
   paintRail();
   Promise.allSettled([identity,settings,boards,galleries,national]).then(()=>{if(!alive())return;paintRail();const count=document.querySelectorAll("#cmRight .stat b"),B=cm.boards||{},isBoard=cmIsBoard(where);const total=isBoard?(B[where]||{n:0,today:0}):Object.values(B).reduce((a,b)=>({n:a.n+(b.n||0),today:a.today+(b.today||0)}),{n:0,today:0});if(count[0])count[0].textContent=total.n;if(count[1])count[1].textContent=total.today;});
-  if(["write","edit","login","signup","account","new-gallery"].includes(a))await identity;
+  if(["write","edit","login","signup","account","new-gallery","tutor"].includes(a))await identity;
   if(cmIsNational(a))await national;
   if(cmIsNational(a)&&!cm.me){ if(alive()) root.innerHTML=`<div class="cmpanel"><p class="cmempty">${lang==="ko"?"국가별 커뮤니티는 로그인한 같은 나라 회원만 볼 수 있어요.":"A country's community is for signed-in members from that country."} <a href="#/community/login">${T.login}</a></p></div>`; paintRail(); return; }
   if(cmIsGallery(a)||a==="galleries")await galleries;
@@ -10793,6 +10815,7 @@ async function cmMount(){
     else if(a==="signup")               content=cmSignup(root);
     else if(a==="account")              content=cmAccount(root,alive);
     else if(a==="galleries")            content=cmGalleries(root);
+    else if(a==="tutor")                content=cmTutor(root,alive);
     else if(a==="new-gallery")          content=cmNewGallery(root);
     else                                content=cmList(root,{where,page:Math.max(1,parseInt(b)||1),tag:q.get("tag")||"",sort:q.get("sort")||"",q:q.get("q")||"",field:q.get("field")||""},alive);
     const right=document.getElementById("cmRight");

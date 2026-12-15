@@ -27,8 +27,8 @@
       ad: '광고', house: '추천', count: n => `${n}개의 유사 문제가 검색되었어요`, none: '같거나 비슷한 문제를 찾지 못했어요.',
       tabFind: '풀이 검색', tabAi: 'AI 해설', similar: '비슷한 문제', same: '같은 문제', sim: '유사도', open: '풀이 보기',
       askQ: '찾는 문제가 없나요?', askQ2: '선생님에게 직접 물어보세요!', askBadge: '올림피아드 메달리스트·선생님 뱃지가 있는 분들이 답해요', askBtn: '질문하기',
-      askWho: '누구에게 물어볼까요?', askTeacher: '선생님·메달리스트에게', askTeacherSub: '커뮤니티 질문 게시판에 사진과 함께 올라가요', askAiNow: '하늘(AI)에게', askAiSub: '바로 단계별로 설명해 줘요',
-      qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
+      askWho: '누구에게 물어볼까요?', askTeacher: '선생님·메달리스트에게', askTeacherSub: '같은 언어를 쓰는 선생님·메달리스트에게 배정돼요', askAiNow: '하늘(AI)에게', askAiSub: '바로 단계별로 설명해 줘요',
+      qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qTo: '{lang} 튜터 {who}님에게 질문을 배정했어요. 답이 달리면 알려드려요.', qPool: '{lang} 튜터 질문함에 올렸어요. 먼저 본 선생님이 답해요.', langName: {ko: '한국어', en: '영어'}, qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
       qTitleDefault: '사진 질문', qRead: '사진에서 읽은 내용', login: '로그인하면 질문을 올릴 수 있어요.', loginBtn: '로그인',
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
@@ -41,8 +41,8 @@
       ad: 'Ad', house: 'For you', count: n => `${n} similar problem${n === 1 ? '' : 's'} found`, none: 'No matching or similar problem was found.',
       tabFind: 'Solutions', tabAi: 'AI help', similar: 'Similar problem', same: 'Same problem', sim: 'Match', open: 'See solution',
       askQ: 'Not the one?', askQ2: 'Ask a teacher directly!', askBadge: 'Olympiad medalists and teachers with a badge answer', askBtn: 'Ask',
-      askWho: 'Who should answer?', askTeacher: 'Teachers and medalists', askTeacherSub: 'Posted with the photo on the community Q&A board', askAiNow: 'Haneul (AI)', askAiSub: 'Explains it step by step right away',
-      qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qFail: 'The question could not be posted. Please try again in a moment.',
+      askWho: 'Who should answer?', askTeacher: 'Teachers and medalists', askTeacherSub: 'Assigned to a teacher or medalist who reads your language', askAiNow: 'Haneul (AI)', askAiSub: 'Explains it step by step right away',
+      qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qTo: 'Assigned to {who}, a tutor who reads {lang}. You will be notified when they answer.', qPool: 'Posted to the {lang} tutors\' question list. The first tutor to see it will answer.', langName: {ko: 'Korean', en: 'English'}, qFail: 'The question could not be posted. Please try again in a moment.',
       qTitleDefault: 'Photo question', qRead: 'Text read from the photo', login: 'Sign in to post a question.', loginBtn: 'Sign in',
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', fail: 'The search did not work. Please try again in a moment.',
@@ -485,10 +485,14 @@
     const body = [note, read ? `[${t().qRead}]\n${read}` : ''].filter(Boolean).join('\n\n') || t().qTitleDefault;
     try {
       if (typeof cmApi !== 'function') throw new Error('api');
-      const r = await cmApi('POST', '/posts', {board: 'qna', title: f.title.value.trim().slice(0, 100) || t().qTitleDefault, body: body.slice(0, 5000)});
+      const r = await cmApi('POST', '/posts', {board: 'qna', title: f.title.value.trim().slice(0, 100) || t().qTitleDefault, body: body.slice(0, 5000), lang: ko() ? 'ko' : 'en'});
       const blob = await smallBlob(last.canvas);
       if (blob && r && r.id) await cmApi('PUT', `/posts/${r.id}/photo`, blob).catch(() => {});
-      try { cmToast(t().qSent); } catch (x) {}
+      /* a tutor who reads the asker's language (community/src/tutor-questions.js) */
+      const to = r && r.id ? await cmApi('POST', '/tutor/ask', {post_id: r.id}).catch(() => null) : null;
+      const ln = to && (t().langName[to.lang] || to.lang);
+      const msg = !to ? t().qSent : to.tutor ? t().qTo.replace('{lang}', ln).replace('{who}', to.tutor.nickname) : t().qPool.replace('{lang}', ln);
+      try { cmToast(msg); } catch (x) {}
       close(true); location.hash = `#/community/post/${r.id}`;
     } catch (x) { btn.disabled = false; try { cmToast(typeof cmErr === 'function' ? cmErr(x) : t().qFail); } catch (y) { alert(t().qFail); } }
   }

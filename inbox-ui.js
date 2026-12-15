@@ -11,7 +11,7 @@
   if(typeof window==='undefined'||window.HL_INBOX)return;
   const T={
     ko:{bell:'알림',tokens:'내 토큰',none:'알림이 없습니다.',guest:'로그인하면 공지, 댓글, 학급 소식도 여기에 와요.',loginGo:'로그인',close:'닫기',back:'뒤로',
-      comment:'{who}님이 내 글에 댓글을 남겼어요',reply:'{who}님이 내 댓글에 답글을 남겼어요',class:'{title} 학급에 새 글',assignment:'{title} 학급에 새 과제',
+      comment:'{who}님이 내 글에 댓글을 남겼어요',tutor:'새 사진 질문이 배정됐어요',reply:'{who}님이 내 댓글에 답글을 남겼어요',class:'{title} 학급에 새 글',assignment:'{title} 학급에 새 과제',
       notice:'공지',achievement:'업적 달성: {title}',streak:'연속 {n}일 기록이 오늘 끊겨요',streakSub:'자정 전에 한 문제만 풀면 이어져요.',
       tokIn:'토큰 +{n}',tokOut:'토큰 {n}',tabs:['받기','쓰기','내역'],go:'가기',noHist:'최근 30일 동안 토큰 내역이 없어요.',
       earn:[['매일 출석 체크','3일 연속마다 +0.1, 한 달 개근이면 +0.3 더','0.1','#/','flame'],['업적 달성','업적 하나마다, 계정당 한 번','0.1','#/achievements','medal'],['월별문제 상위권','달마다 상위권에게','+','#/olympiad','trophy']],
@@ -20,7 +20,7 @@
       reasons:{checkin:'출석 보상',achievement:'업적 보상',grade:'서술형 채점',start:'실전 모드 응시',refund:'환불',grant:'지급',purchase:'구매',ad:'광고 보상',cancel:'취소',monthly:'월별문제 보상',invite:'초대 보상'},
       ago:{now:'방금',m:'분 전',h:'시간 전',d:'일 전'},err:'불러오지 못했어요. 잠시 후 다시 열어 주세요.'},
     en:{bell:'Notifications',tokens:'My tokens',none:'No notifications.',guest:'Sign in to get notices, comments and class news here too.',loginGo:'Sign in',close:'Close',back:'Back',
-      comment:'{who} commented on your post',reply:'{who} replied to your comment',class:'New post in {title}',assignment:'New assignment in {title}',
+      comment:'{who} commented on your post',tutor:'A photo question was assigned to you',reply:'{who} replied to your comment',class:'New post in {title}',assignment:'New assignment in {title}',
       notice:'Notice',achievement:'Achievement: {title}',streak:'Your {n}-day streak ends today',streakSub:'Solve one problem before midnight to keep it.',
       tokIn:'+{n} token',tokOut:'{n} token',tabs:['Earn','Spend','History'],go:'Go',noHist:'No token activity in the last 30 days.',
       earn:[['Daily check-in','+0.1 every third day in a row, +0.3 for a full month','0.1','#/','flame'],['Achievements','Each one, once per account','0.1','#/achievements','medal'],['Monthly problem','Top places each month','+','#/olympiad','trophy']],
@@ -93,6 +93,7 @@
   function itemHtml(x){
     const t=L();let text='',sub='',href='',icon='',cls='';
     if(x.kind==='comment'||x.kind==='reply'){text=t[x.kind].replace('{who}',esc(x.who||'?'));sub=(x.title?x.title+' · ':'')+(x.text||'');href='#/community/post/'+x.post_id;icon=badge('chat');}
+    else if(x.kind==='tutor'){text=esc(t.tutor);sub=x.title||'';href='#/community/post/'+x.post_id;icon=badge('chat');}
     else if(x.kind==='class'||x.kind==='assignment'){text=t[x.kind].replace('{title}',esc(x.title));sub=x.text||'';href='#/classes?class='+x.class_id;icon=badge(x.kind==='assignment'?'clip':'cap');}
     else if(x.kind==='notice'){text=`<span class="hlib-tag">${esc(t.notice)}</span> ${esc(x.title)}`;href='#/community/post/'+x.post_id;icon=badge('megaphone');}
     else if(x.kind==='achievement'){const nm=x.title||(C.achTitle&&C.achTitle(x.ach_id))||x.ach_id;text=t.achievement.replace('{title}',esc(nm));href='#/achievements';icon=badge('medal');}
