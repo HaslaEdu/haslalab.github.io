@@ -927,6 +927,7 @@ img.cmav{object-fit:cover;background:var(--cm-soft,#eee)}
 .cmconsent legend{font-size:12px;font-weight:700;color:#4b5563;padding:0 4px}
 .cmconsent label.chk{display:flex;flex-direction:row;align-items:flex-start;gap:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45}
 .cmconsent label.chk input{margin-top:3px;width:auto;flex:none}
+.cmconsent label.cmall{padding-bottom:8px;border-bottom:1px solid var(--cm-line);font-size:14px}
 .cmconsent [hidden]{display:none}
 .cmconsent a{color:var(--cm-acc);font-weight:600}
 .cmconsent .cmai{font-size:12px;color:var(--graphite);line-height:1.5}
@@ -1265,7 +1266,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-class-shares{margin:22px 0}.ws-class-shares h2{margin:0 0 8px}.ws-share-item{border:1px solid var(--rule,#d5dbe6);padding:10px 14px;border-radius:10px;margin:8px 0}.ws-share-item summary{cursor:pointer}.ws-share-item small{margin-inline-start:8px;color:var(--muted)}.ws-share-instructions{white-space:pre-wrap;overflow-wrap:anywhere}.ws-share-item ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
-<script src="ai-chat.js?v=7e7d677e1ade"></script>
+<script src="ai-chat.js?v=4430cd1454c3"></script>
 <script src="haneul.js?v=0f0a070cf9df"></script>
 <script src="scan.js?v=530007ac4c3e"></script>
 <script src="study-room.js?v=9f342b232583"></script>
@@ -11167,6 +11168,7 @@ function hlKoreaCheck(){
 }
 function cmConsentInfo(){return cmConsentInfoP||(cmConsentInfoP=cmApi("GET","/consent/info").catch(()=>{cmConsentInfoP=null;return{age_required:true};}));}
 function cmConsentHtml(){const C=CMT[lang].consent;return `<fieldset class="cmconsent"><legend>${C.h}</legend>
+  <label class="chk cmall"><input type="checkbox" name="cAll"> <b>${lang==="ko"?"전체 동의 (선택 항목 포함)":"Agree to all (including optional)"}</b></label>
   <label class="chk"><input type="checkbox" name="cTerms"> <span>${C.terms}</span></label>
   <label class="chk"><input type="checkbox" name="cPrivacy"> <span>${C.privacy}</span></label>
   <label class="chk" data-age hidden><input type="checkbox" name="cAge"> <span>${C.age}</span></label>
@@ -11177,6 +11179,10 @@ function cmConsentHtml(){const C=CMT[lang].consent;return `<fieldset class="cmco
 function cmConsentWire(box){
   let age=false;const row=box.querySelector("[data-age]"),on=n=>!!box.querySelector(`[name=${n}]`)?.checked;
   cmConsentInfo().then(i=>{age=!!i.age_required;if(row)row.hidden=!age;});
+  /* "agree to all" ticks every box shown, the optional ones too; it stays ticked only while every shown box is */
+  const all=box.querySelector("[name=cAll]"),boxes=()=>[...box.querySelectorAll('input[type=checkbox]:not([name=cAll])')].filter(x=>!x.closest("[hidden]"));
+  if(all&&all.addEventListener){all.addEventListener("change",()=>boxes().forEach(x=>{x.checked=all.checked;}));
+    boxes().forEach(x=>x.addEventListener("change",()=>{all.checked=boxes().every(y=>y.checked);}));}
   return()=>{if(!on("cTerms")||!on("cPrivacy"))throw{code:"consent_required"};if(age&&!on("cAge"))throw{code:"age_required"};
     return{terms:true,privacy:true,age14:on("cAge"),train:on("cTrain"),aiTrain:on("cAiTrain")};};
 }

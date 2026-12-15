@@ -214,6 +214,8 @@ html[data-theme="dark"] .hlai-side{background:rgba(255,255,255,.03)}html[data-th
   html.hlai-full,html.hlai-full body{overflow:hidden}
 }
 .hlai *{box-sizing:border-box;margin:0}
+/* the tone and the AI-chat consent live in Settings; the chat does not show them */
+.hlai [data-a=style],.hlai .hlai-train{display:none!important}
 .hlai-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--grid-bold,#B4CADC)}
 .hlai-h b{flex:1;font-size:15px}
 .hlai-h button{border:0;background:none;color:var(--graphite,#5C6B7A);cursor:pointer;font:12px var(--sans,sans-serif);padding:4px 6px}
@@ -399,7 +401,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     if (!token()) { train = null; return showTrain(); }
     try { const st = await authed('GET', '/api/me/consent'); train = st.consent_required ? null : st.ai_train_ok === true; } catch { train = null; }
     showTrain();
-    if (train === false) askOnce();
+    /* the consent is asked at sign-up and changed in Settings → account, not in the chat */
   }
   /* asked once per browser of a member who has not agreed; declining changes nothing (the AI stays open to them) */
   function askOnce() {
