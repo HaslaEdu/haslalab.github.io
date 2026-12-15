@@ -128,7 +128,9 @@
         var at = new Date(); at.setDate(at.getDate() + i); at.setHours(19, 0, 0, 0);
         if (at <= new Date() || (i === 0 && met)) continue;
         var k = ko(), keep = i === 0 && s > 0;
-        list.push({ id: 100 + i, schedule: { at: at, allowWhileIdle: true }, smallIcon: "ic_stat_haslalab",
+        /* isExactNotification false: an evening reminder needs no exact alarm, and asking for one (the plugin's default)
+           sent the member to Android's "Alarms & reminders" settings right after they allowed notifications */
+        list.push({ id: 100 + i, schedule: { at: at, allowWhileIdle: true }, isExactNotification: false, smallIcon: "ic_stat_haslalab",
           title: k ? (keep ? s + "일 연속 기록을 이어 가세요" : "오늘의 물리 연습") : (keep ? "Keep your " + s + "-day streak" : "Today’s physics practice"),
           body: k ? "오늘의 문제 10개가 기다리고 있어요. 5분이면 시작할 수 있어요." : "Ten problems are waiting for you. Five minutes is enough to start.",
           extra: { href: "#/learn/practice" } });

@@ -151,6 +151,9 @@ html[data-theme="dark"] .tour-card{background:#241f2f;color:#ebe8f5}html[data-th
     if(document.getElementById('ppSheet')||document.querySelector('dialog[open]')){setTimeout(()=>auto(tries),700);return;}
     /* the app's start screen and sign-in pages (app-bridge.js) come first too */
     const de=document.documentElement;if(de.classList.contains('app-start-on')||de.classList.contains('app-auth'))return;
+    /* signed in: the account's language comes first (index.html cmLangSyncNow), at most about 6 s */
+    let tok='';try{tok=localStorage.getItem('hlCmTok')||'';}catch(e){}
+    if(tok&&!window.hlLangSynced&&(tries||0)<48){setTimeout(()=>auto((tries||0)+1),250);return;}
     start(false);
   }
   window.HL_TOUR={start,end,steps};

@@ -100,7 +100,8 @@
             const[a,b]=K[K.length-2],[c,d]=K[K.length-1];return Math.min(3500,d+(rating-c)*(d-b)/(c-a));})()),
           poly:done.filter(id=>/^(icho|ioaa|ieso|ibo|iao|ijso|imo|ioi|ilo|igeo|ioi)[-_]/.test(id)).length,
           trinity:['ipho','apho','eupho'].filter(k=>hit(k)).length,
-          ipsi:[['ap1','ap2','apcm','apce'],['fma','usapho'],['jeem','jeea']].filter(g=>hit(...g)).length,
+          /* JEE is India's own exam: it counts (and is named) there only */
+          ipsi:[['ap1','ap2','apcm','apce'],['fma','usapho'],...((()=>{try{return localStorage.getItem('hlCountry')==='IN';}catch(e){return false;}})()?[['jeem','jeea']]:[])].filter(g=>hit(...g)).length,
           posts:srv.posts|0,comments:srv.comments|0,server:new Set(Array.isArray(srv.earned)?srv.earned:[])};
       })(),
       country:(()=>{try{return localStorage.getItem('hlCountry')||'';}catch(e){return '';}})()};
@@ -155,7 +156,8 @@
       ['mad_scientist','beaker','epic',r.sims,50,'매드 사이언티스트','Mad Scientist','가상 실험 시뮬레이션 50종 다뤄 보기','Work with 50 different simulators'],
       ['mind_the_gap','gap','rare',r.precise,1,'마인드 더 갭','Mind the Gap','광학·실험 측정 문제를 오차 1% 안으로 맞히기','Get an optics or lab measurement right within 1 %'],
       ['samraman_sang','trinity','legend',r.trinity,3,'삼라만상','The Holy Trinity','IPhO·APhO·EuPhO 문제를 각각 1개 이상 해결','Solve at least one IPhO, one APhO and one EuPhO problem'],
-      ['ipsi_master','grad','rare',r.ipsi,3,'입시마스터','All-rounder','AP Physics·F=ma·JEE 문제를 각각 1개 이상 맞히기','Get at least one AP Physics, F=ma and JEE problem right'],
+      ...(r.country==='IN'?[['ipsi_master','grad','rare',r.ipsi,3,'입시마스터','All-rounder','AP Physics·F=ma·JEE 문제를 각각 1개 이상 맞히기','Get at least one AP Physics, F=ma and JEE problem right']]
+        :[['ipsi_master','grad','rare',r.ipsi,2,'입시마스터','All-rounder','AP Physics·F=ma 문제를 각각 1개 이상 맞히기','Get at least one AP Physics and one F=ma problem right']]),
       ['sandbox_easter_eggs','egg','epic',r.extreme,3,'샌드박스의 비밀','Sandbox Easter Eggs','시뮬레이터 3곳에서 변수를 끝까지 밀어 보기','Push a setting to its very limit in 3 simulators',1],
       ['pet','hand','rare',r.pet,1,'쓰담쓰담','Head pats','하늘이 머리 쓰다듬기','Pet Haneul’s head',1],
       ['throw','throw','epic',r.throw,1,'포물선 운동','Projectile motion','하늘이를 꾹 눌러 던지기','Hold Haneul and throw it',1],

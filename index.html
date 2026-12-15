@@ -356,6 +356,8 @@ section{padding:58px 0}
 .lp-topics a:hover,.lp-topics a:focus-visible{border-color:var(--ink)}
 .lp-from{font-size:10.5px;color:var(--graphite)}
 .section-nav{border-top:1px solid var(--grid-bold)}
+/* a section with no menu: the bar takes no room (a header with space under its row looked lopsided) */
+.section-nav[hidden]{display:none!important}
 .section-nav .shell{display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:0}
 .section-nav .shell::-webkit-scrollbar{display:none}
 .section-nav a{flex:none;padding:9px 12px;font-size:13px;color:var(--graphite);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
@@ -1228,11 +1230,11 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="paper-languages.js?v=62c8dca6b7d1"></script>
 <script src="site-i18n.js?v=e341aa70a939"></script>
 <script src="site-runtime.js?v=70c2f47fdc85"></script>
-<script src="learn-path.js?v=84724b6f128c"></script>
+<script src="learn-path.js?v=08de98018dfe"></script>
 <script src="learner-form.js?v=ba694710b076"></script>
-<script src="purpose.js?v=b0f0a2eb2dc0"></script>
+<script src="purpose.js?v=49bb57d3db3a"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=73f17e3d51e5"></script>
+<script src="app-bridge.js?v=a1d165a23c64"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=f72d5a54ddd1"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
@@ -1257,7 +1259,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="growth.js?v=544987d73915"></script>
 <script src="olympiad-badges.js?v=fc04b53100e8"></script>
 <script src="profile-view.js?v=ab4f92e81204"></script>
-<script src="home-show.js?v=949fd7391137"></script>
+<script src="home-show.js?v=60cbf9dad198"></script>
 <style>
 .ws-group-panel{background:var(--paper,#fff);border:1px solid var(--rule,#d5dbe6);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
 .ws-group-panel summary{cursor:pointer;font-weight:600}
@@ -1272,10 +1274,10 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=47083a152f1e"></script>
-<script src="scan.js?v=b97f796f16ec"></script>
+<script src="scan.js?v=bcb9d8b21186"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=9ff2f02d9ddd"></script>
-<script src="site-tour.js?v=48bb22d431d9"></script>
+<script src="site-tour.js?v=20af51ad9183"></script>
 <script>
 "use strict";
 
@@ -4926,7 +4928,12 @@ const returning=(()=>{try{return localStorage.getItem("hlPurposeAsked")==="1"||!
 let uiLang = new URLSearchParams(location.search).get("lang");
 /* in the phone app the first language is the phone's own (when the site has it); after that it is the account's,
    changed only in Settings */
-const appLang=(()=>{try{if(!window.Capacitor?.isNativePlatform?.())return "";const n=(navigator.language||"").toLowerCase(),c=n.split("-")[0];return UI_LANGS.find(x=>x.toLowerCase()===n)||UI_LANGS.find(x=>x.toLowerCase()===c)||UI_LANGS.find(x=>x.toLowerCase().split("-")[0]===c)||"";}catch(e){return "";}})();
+/* the app is known by its web view's user agent as well (window.Capacitor can arrive a moment late on a first launch); each
+   of the phone's languages is tried in order, and a phone set to Seoul time reads Korean when none matches */
+const appLang=(()=>{try{if(!window.Capacitor?.isNativePlatform?.()&&!/HaslaLabApp/.test(navigator.userAgent||""))return "";
+  for(const raw of [...(navigator.languages||[]),navigator.language||""]){const n=String(raw).toLowerCase(),c=n.split("-")[0];if(!c)continue;
+    const hit=UI_LANGS.find(x=>x.toLowerCase()===n)||UI_LANGS.find(x=>x.toLowerCase()===c)||UI_LANGS.find(x=>x.toLowerCase().split("-")[0]===c);if(hit)return hit;}
+  return Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Seoul"?"ko":"";}catch(e){return "";}})();
 if(!UI_LANGS.includes(uiLang)) uiLang = UI_LANGS.includes(savedLang)?savedLang:appLang||(returning?"ko":"en");
 let lang = uiLang==="ko" ? "ko" : "en";
 document.documentElement.lang=uiLang;
@@ -11229,12 +11236,15 @@ let cmLangScope="";
 let cmLangTimer=0;
 function cmLangSync(){
   if(cmLangTimer||!cmTok()||typeof cmIdentityScope!=="function"||typeof setTimeout!=="function")return;
-  cmLangTimer=setTimeout(()=>{cmLangTimer=0;cmLangSyncNow();},2500);
+  /* a device with no language of its own yet (a new install, a first sign-in) takes the account's at once */
+  let own="";try{own=localStorage.getItem("hlLang")||"";}catch(e){}
+  cmLangTimer=setTimeout(()=>{cmLangTimer=0;cmLangSyncNow();},own?2500:0);
 }
 function cmLangSyncNow(){
   const scope=cmIdentityScope();if(!cmTok()||cmLangScope===scope)return;cmLangScope=scope;
-  cmLearner(true).then(v=>{if(!v||cmIdentityScope()!==scope)return;
-    if(v.ui_lang&&v.ui_lang!==uiLang)setLang(v.ui_lang,true);else if(!v.ui_lang)cmSaveLang(uiLang);},()=>{cmLangScope="";});
+  /* window.hlLangSynced: the first-visit guide (site-tour.js) waits for it, so it does not open in the wrong language */
+  cmLearner(true).then(v=>{if(!v||cmIdentityScope()!==scope){window.hlLangSynced=true;return;}
+    if(v.ui_lang&&v.ui_lang!==uiLang)setLang(v.ui_lang,true);else if(!v.ui_lang)cmSaveLang(uiLang);window.hlLangSynced=true;},()=>{cmLangScope="";window.hlLangSynced=true;});
 }
 function cmConsentGate(){
   cmLangSync();
@@ -11981,7 +11991,7 @@ function learnIntro(bar){
   try{if(localStorage.getItem("hlLearnIntro")==="1")return;localStorage.setItem("hlLearnIntro","1");}catch(e){return;}
   const ko=lang==="ko",g=learnGoalInfo(learnGoal());
   const goalLine=g?(ko?`처음에 고른 목표 <b>${esc(g.name)}</b>에 맞춘 문제와 자료가 따로 모여 있어요. AP는 고른 과목부터 보여드려요.`:`Problems and materials for the goal you picked, <b>${esc(g.name)}</b>, are gathered in one place. For AP, your courses come first.`)
-    :(ko?"AP·JEE·올림피아드·경시대회 중 목표를 고르면, 그 목표에 맞춘 문제와 자료만 모아서 보여드려요.":"Pick a goal (AP, JEE, olympiad, contests) and the problems and materials for it are gathered in one place.");
+    :(()=>{const jee=cmKeptCountry()==="IN";return ko?`AP·${jee?"JEE·":""}올림피아드·경시대회 중 목표를 고르면, 그 목표에 맞춘 문제와 자료만 모아서 보여드려요.`:`Pick a goal (AP, ${jee?"JEE, ":""}olympiad, contests) and the problems and materials for it are gathered in one place.`;})();
   const box=document.createElement("div");box.id="lgIntro";box.className="lg-intro";box.setAttribute("role","dialog");box.setAttribute("aria-label",ko?"학습 안내":"About Learn");
   box.innerHTML=`<h2>${ko?"학습은 이렇게 나뉘어 있어요":"How Learn is laid out"}</h2><ol>
     <li><b>${ko?"오늘의 문제":"Today"}</b><span>${ko?"매일 내 레벨에 맞는 문제가 나와요.":"Problems at your level, every day."}</span></li>

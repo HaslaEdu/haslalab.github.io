@@ -18,7 +18,7 @@
 (() => {
   'use strict';
   const API = 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/identify';
-  const MAX_SIDE = 2000, MIN_CROP = 48, WAIT_MIN = 2200;
+  const MAX_SIDE = 2600, MIN_CROP = 48, WAIT_MIN = 2200;
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
   /* the site's language (site-i18n.js: ko en es fr de pt ru ja zh vi id hi bn ar). The problem bank keeps Korean and
      English texts, so its search runs in Korean for Korean and in English otherwise; a question to a tutor keeps the
@@ -40,7 +40,7 @@
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '사진 검색은 하루 7번까지예요. 오늘 몫을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
-      locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
+      nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
     en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
@@ -55,7 +55,7 @@
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'Photo search is limited to 7 a day, and you have used today’s. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
-      locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
+      nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
@@ -93,6 +93,7 @@
 .hlsc-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 28px 18px}
 .hlsc-gal{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;justify-self:start}
 .hlsc-gal svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.hlsc-native{border:0;justify-self:end;color:#fff;font:inherit;grid-template-rows:auto auto;gap:1px;width:58px;height:54px}.hlsc-native svg{width:22px;height:22px}.hlsc-native small{font-size:10.5px;line-height:1;opacity:.9}
 .hlsc-gal input,.hlsc-cap{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .hlsc-shot{width:76px;height:76px;border-radius:50%;border:5px solid rgba(255,255,255,.45);background:#fff;background-clip:padding-box;cursor:pointer}
 .hlsc-shot:active{transform:scale(.94)}
@@ -180,7 +181,7 @@
 
   let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
   /* what the server's reader found on this photo: [{box, label, text}] (null while it reads or when it could not), and the kept sample's id */
-  let probs = null, locJob = null, sampleP = null, multi = null, locLimited = false;
+  let probs = null, locJob = null, sampleP = null, multi = null, locLimited = false, capturing = false;
 
   function build() {
     if (root) return;
@@ -204,7 +205,7 @@
       <div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="hlsc-pill">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>
       ${seg()}
       <div class="hlsc-bar"><label class="hlsc-gal" aria-label="${esc(t().gallery)}">${I.gal}<input type="file" accept="image/*"></label>
-      <button type="button" class="hlsc-shot" data-a="shoot" aria-label="${esc(t().shoot)}"></button><span></span></div>
+      <button type="button" class="hlsc-shot" data-a="shoot" aria-label="${esc(t().shoot)}"></button><button type="button" class="hlsc-gal hlsc-native" data-a="capture" aria-label="${esc(t().nativeCam)}">${I.cam}<small>${esc(t().nativeShort)}</small></button></div>
       <input class="hlsc-cap" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">`;
     const video = root.querySelector('video');
     /* Android's web view draws a grey "play" picture until the first frame: the video stays hidden (black stage, a small
@@ -215,14 +216,36 @@
     const noCam = () => { if (!root.querySelector('.hlsc-stage')) return; root.querySelector('.hlsc-stage').innerHTML = `<div class="hlsc-nocam"><p>${esc(t().noCam)}</p><button type="button" class="hlsc-btn pri" data-a="capture">${esc(t().takePhoto)}</button></div>`; };
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noCam(); return; }
     /* the sharpest stream the camera gives (4K where it can), focusing on its own; the shot itself is a full still */
-    navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 3840}, height: {ideal: 2160}}, audio: false})
+    if (!camId) try { camId = localStorage.getItem('hlScanCam') || ''; } catch (e) {}
+    navigator.mediaDevices.getUserMedia({video: {...(camId ? {deviceId: {exact: camId}} : {facingMode: {ideal: 'environment'}}), width: {ideal: 3840}, height: {ideal: 2160}}, audio: false})
       .then(s => {
         if (root.hidden || !video.isConnected) { s.getTracks().forEach(x => x.stop()); return; }
         stream = s; video.srcObject = s; video.play().catch(() => {});
         const tr = s.getVideoTracks()[0];
         try { const cap = tr.getCapabilities ? tr.getCapabilities() : {}; if ((cap.focusMode || []).includes('continuous')) tr.applyConstraints({advanced: [{focusMode: 'continuous'}]}).catch(() => {}); } catch (e) {}
+        mainCamera(tr).then(id => { if (id && stream === s && !root.hidden) { camId = id; try { localStorage.setItem('hlScanCam', id); } catch (e) {} cameraView(); } });
       })
-      .catch(noCam);
+      .catch(() => { if (camId) { camId = ''; try { localStorage.removeItem('hlScanCam'); } catch (e) {} cameraView(); } else noCam(); });
+  }
+  /* the phone's main back camera. A phone with several back lenses lists them all, and the one the web view takes for
+     "environment" is often the ultra-wide, which has no autofocus: up close the page came out soft, much worse than the
+     phone's own camera app. Android names them "camera2 N, facing back"; the main one is the lowest number that can
+     focus. Returns its id when it is not the one already open (checked once; the choice is kept on the device). */
+  let camId = '';
+  async function mainCamera(track) {
+    try {
+      if (camId || !navigator.mediaDevices.enumerateDevices) return '';
+      const cur = track.getSettings ? track.getSettings().deviceId : '';
+      const back = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && /back|rear|environment|후면/i.test(d.label));
+      if (back.length < 2) return '';
+      const num = d => { const m = /camera2?\s*(\d+)/i.exec(d.label); return m ? +m[1] : 99; };
+      back.sort((a, b) => num(a) - num(b));
+      /* the open one focuses and is the first listed: keep it */
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (back[0].deviceId === cur) return '';
+      if (cur && (caps.focusMode || []).includes('continuous') && num(back.find(d => d.deviceId === cur) || {label: ''}) === num(back[0])) return '';
+      return back[0].deviceId || '';
+    } catch (e) { return ''; }
   }
   function stopCam() { if (stream) { stream.getTracks().forEach(x => x.stop()); stream = null; } }
   /* what the screen shows of a picture (the stage is object-fit: cover), as a canvas at most MAX_SIDE */
@@ -234,7 +257,7 @@
   }
   async function shoot() {
     const v = root.querySelector('video');
-    if (!v || !stream || !v.videoWidth) { root.querySelector('.hlsc-cap')?.click(); return; }
+    if (!v || !stream || !v.videoWidth) { capturing = true; root.querySelector('.hlsc-cap')?.click(); return; }
     const sw = v.clientWidth, sh = v.clientHeight;
     root.querySelector('.hlsc-shot')?.setAttribute('disabled', '');
     /* a full-resolution still from the camera (sharper than a video frame) where the phone offers one, else the frame */
@@ -255,7 +278,7 @@
 
   /* 2. the problem nearest the middle, cut out on its own (auto-crop), then fitted by hand if need be */
   async function usePhoto(src, focusY = 0.5) {
-    stopCam();
+    stopCam(); capturing = false;
     let bmp = src;
     if (!(src instanceof HTMLCanvasElement)) {
       try { bmp = window.createImageBitmap ? await createImageBitmap(src, {imageOrientation: 'from-image'}) : await viaImg(src); }
@@ -276,7 +299,7 @@
     if (!token() || typeof cmApi !== 'function' || !photo) return;
     const job = locJob = {}, shot = photo;
     const p = (async () => {
-      const s = Math.min(1, 1600 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
+      const s = Math.min(1, 2048 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
       c.width = Math.round(shot.width * s); c.height = Math.round(shot.height * s); c.getContext('2d').drawImage(shot, 0, 0, c.width, c.height);
       const blob = await toBlob(c, 0.85); if (!blob) return null;
       const f = new FormData(); f.set('image', new File([blob], 'photo.jpg', {type: 'image/jpeg'}));
@@ -665,7 +688,7 @@
     if (act === 'unsheet') { if (e.target === a || a.tagName === 'BUTTON') root.querySelector('.hlsc-sheetbg')?.remove(); return; }
     if (act === 'close') close();
     else if (act === 'shoot') shoot();
-    else if (act === 'capture') root.querySelector('.hlsc-cap')?.click();
+    else if (act === 'capture') { capturing = true; stopCam(); root.querySelector('.hlsc-cap')?.click(); }
     else if (act === 'retake' || act === 'again') { last = null; multi = null; probs = null; locJob = null; cameraView(); }
     else if (act === 'go') mode === 'find' ? find() : explain();
     else if (act === 'all') findAll();
@@ -694,6 +717,13 @@
   }
   addEventListener('popstate', () => { if (root && !root.hidden) { pushed = false; close(true); } });
   addEventListener('hashchange', () => { if (root && !root.hidden) { pushed = false; close(true); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); else if (root && !root.hidden && root.querySelector('video')) cameraView(); });
+  /* back from the phone's camera app: its photo arrives as a change event on the file input, so the screen is left as it
+     is for a moment (redrawing it would drop that input); with no photo, the live camera comes back */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopCam(); return; }
+    if (!root || root.hidden || !root.querySelector('video')) return;
+    if (capturing) { setTimeout(() => { if (capturing && !photo && root.querySelector('video')) { capturing = false; cameraView(); } }, 1500); return; }
+    cameraView();
+  });
   window.HL_SCAN = {open, close, isOpen: () => !!root && !root.hidden, autoCrop, similarity};
 })();
