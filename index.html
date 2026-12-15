@@ -1070,12 +1070,16 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=b21b75b6e1d0">
+<link rel="stylesheet" href="site-design.css?v=acf60cd41e0f">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
 </head>
 <body class="hl-site">
+<script>/* the app (its web view says HaslaLabApp): the loading screen drawn before anything else loads, so the launch screen runs straight into it (app-bridge.js takes it over) */
+(function(){if(!/HaslaLabApp/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("hlAppBooted")==="1")return;sessionStorage.setItem("hlAppBooted","1");}catch(e){}
+var s=document.createElement("style");s.id="appBootCss";s.textContent=".app-boot{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#1f1835;transition:opacity .35s ease}.app-boot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);opacity:0;animation:abIn .8s .1s ease forwards}.app-boot.out{opacity:0;pointer-events:none}.ab-mark{position:relative;width:150px;height:150px;display:grid;place-items:center}.ab-mark img{width:150px;height:150px;position:relative;z-index:2;animation:abBreath 2.4s .6s ease-in-out infinite}.ab-halo{position:absolute;inset:-6px;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(157,132,224,.38) 0%,rgba(157,132,224,0) 68%);animation:abBreath 2.4s ease-in-out infinite,abIn .5s .15s ease forwards}.ab-orbit{position:absolute;inset:-14px;opacity:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(157,132,224,.55) 80%,#cfe6ff 94%,#fff 97%,rgba(255,255,255,0) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 6px rgba(207,230,255,.9)) drop-shadow(0 0 14px rgba(157,132,224,.7));animation:abSpin 1.25s linear infinite,abIn .5s .15s ease forwards}.ab-mark{position:absolute;left:50%;top:50%;margin:-75px 0 0 -75px}.ab-name{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;opacity:0;margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;letter-spacing:.01em;color:transparent;background:linear-gradient(90deg,#b9addf 0%,#b9addf 40%,#fff 50%,#b9addf 60%,#b9addf 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:abShine 1.8s ease-in-out infinite,abIn .5s .3s ease forwards}@keyframes abIn{to{opacity:1}}@keyframes abSpin{to{transform:rotate(360deg)}}@keyframes abBreath{50%{transform:scale(1.04)}}@keyframes abShine{from{background-position:100% 0}to{background-position:0 0}}@media (prefers-reduced-motion:reduce){.app-boot *,.app-boot::before{animation:none!important;opacity:1!important}}";document.head.appendChild(s);
+var b=document.createElement("div");b.className="app-boot";b.setAttribute("role","status");b.setAttribute("aria-label","HaslaLab");b.innerHTML="<div class=\"ab-mark\"><span class=\"ab-halo\"></span><span class=\"ab-orbit\"></span><img src=\"logo/brand/haslalab-mark.png\" alt=\"\"></div><p class=\"ab-name\">HaslaLab</p>";document.body.appendChild(b);window.__hlBoot=b;window.__hlBootAt=Date.now();})();</script>
 
 <!-- ══════════ FLAG SPRITES ══════════
   태극기 — 대한민국 국기법 시행령 규격
@@ -1228,7 +1232,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=b0f0a2eb2dc0"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=97fda1fa99a0"></script>
+<script src="app-bridge.js?v=4320e970351e"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=f72d5a54ddd1"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
@@ -1246,7 +1250,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=266ab3df1319"></script>
-<script src="problemset.js?v=746084567847"></script>
+<script src="problemset.js?v=45cb20020d87"></script>
 <script src="workshop-publish-source.js?v=67091036105a"></script>
 <script src="site-config.js?v=059f082b6558"></script>
 <script src="share-card.js?v=61f3fbcc2915"></script>
@@ -1267,7 +1271,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
-<script src="haneul.js?v=43b746cba456"></script>
+<script src="haneul.js?v=ecdc7b6f101b"></script>
 <script src="scan.js?v=530007ac4c3e"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=cb80d9e0d8ab"></script>
@@ -5707,7 +5711,10 @@ function mountHomeProblems(){
   const P=HL_PROBLEMSET,ko=lang==="ko";
   /* a Korean paper's "12번" reads "Problem 12" on the other pages (and is translated from there) */
   const psTitle=t=>!ko&&/^\d+번$/.test(t)?"Problem "+parseInt(t,10):t;
-  P.pick(5).then(list=>{if(!box.isConnected)return;
+  P.pick(5,typeof cmTok==="function"&&cmTok()?cmApi:null).then(list=>{if(!box.isConnected)return;
+    const me=P.rating?.(),sub=document.getElementById("hmPsSub");
+    if(me&&sub)sub.textContent=ko?`내 레이팅 ${me.r}${me.n?"":" (아직 푼 문제가 없어 시작값)"} 기준으로, 조금 쉬운 문제부터 조금 어려운 문제까지 골랐어요. 숫자는 문제 난이도 레이팅이에요.`
+      :LX(`Picked around your rating ${me.r}${me.n?"":" (the starting value, as you have not marked a problem yet)"}, from a little easier to a little harder. The number is each problem's difficulty rating.`);
     box.innerHTML=list.map(p=>`<li><a href="#/learn/practice?mode=list&open=${encodeURIComponent(p.id)}"><span class="hm-ps-t">${esc(psTitle(p.title))}</span><span class="hm-ps-s">${esc(P.contestName(p.c))} ${esc(p.y)} · ${esc(P.fieldName(p.field,ko))}</span><b class="ps-r ${P.band(p.r)}">${p.r}</b></a></li>`).join("");
   },()=>{box.closest(".hm-ps")?.remove();});
 }
@@ -6141,7 +6148,7 @@ function viewLearnPractice(){
   if(hq.get("mode")==="class"&&/^\d{1,10}$/.test(hq.get("assignment")||""))query.set("assignment",hq.get("assignment"));
   /* a problem's own link: one short line above the problem instead of the page's introduction, so on a phone the
      problem starts in the first screen */
-  if(query.has("item"))return `<div class="shell learn-studio learn-practice learn-practice-item"><div class="phead lp-item-head"><h1 class="ds-sr">${label}</h1><a class="lp-item-back" href="#/learn/practice">${ko?"← 오늘의 문제로":LX("← Today's problems")}</a></div>
+  if(query.has("item")||query.has("open"))return `<div class="shell learn-studio learn-practice learn-practice-item"><div class="phead lp-item-head"><h1 class="ds-sr">${label}</h1><a class="lp-item-back" href="#/learn/practice">${ko?"← 오늘의 문제로":LX("← Today's problems")}</a></div>
     <iframe id="learnPracticeFrame" class="learn-studio-frame" src="practice.html?${query}" title="${label}" referrerpolicy="same-origin"></iframe></div>${adFitBanner("primary")}`;
   return `<div class="shell learn-studio learn-practice"><div class="phead"><p class="eyebrow">${UI[lang].navPractice}</p><h1>${label}</h1>
     <p class="learn-tool-copy">${learnPart("practice").line} ${ko?"복습할 문제는 오늘의 추천 아래에 함께 나옵니다. 시험별 문제, 내 레이팅에 맞춰 골라 푸는 레이팅 문제, 리그는 아래 탭에 있습니다. 어려운 문제는 건너뛰어도 됩니다.":LX("Problems due for review sit under today's set. The tabs below hold practice by exam, rated problems to pick at your own rating, and the league. Skip any problem you like.")}</p></div>
@@ -11946,6 +11953,7 @@ function paintSectionBar(section){
    from their teachers. Once closed (or after a page change) it does not come back (localStorage hlLearnIntro). */
 function learnIntro(bar){
   if(typeof document.createElement!=="function"||!document.body||document.getElementById("lgIntro"))return;
+  if(/[?&](?:open|item)=/.test(location.hash))return;   /* not over a problem someone tapped to open */
   try{if(localStorage.getItem("hlLearnIntro")==="1")return;localStorage.setItem("hlLearnIntro","1");}catch(e){return;}
   const ko=lang==="ko",g=learnGoalInfo(learnGoal());
   const goalLine=g?(ko?`처음에 고른 목표 <b>${esc(g.name)}</b>에 맞춘 문제와 자료가 따로 모여 있어요. AP는 고른 과목부터 보여드려요.`:`Problems and materials for the goal you picked, <b>${esc(g.name)}</b>, are gathered in one place. For AP, your courses come first.`)

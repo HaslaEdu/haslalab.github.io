@@ -20,7 +20,8 @@
      (at least 1.2 s, so it reads as a moment and not a flicker). Once per app launch. ── */
   var boot = null, bootAt = Date.now(), bootSeen = false;
   try { bootSeen = sessionStorage.getItem("hlAppBooted") === "1"; sessionStorage.setItem("hlAppBooted", "1"); } catch (e) {}
-  if (!bootSeen && document.body) {
+  if (window.__hlBoot) { boot = window.__hlBoot; bootAt = window.__hlBootAt || bootAt; setTimeout(function () { var S = (C.Plugins || {}).SplashScreen; if (S) S.hide({ fadeOutDuration: 0 }).catch(function () {}); }, 60); setTimeout(function () { bootDone(true); }, 6000); }
+  else if (!bootSeen && document.body) {
     var bs = document.createElement("style"); bs.id = "appBootCss";
     /* its first frame is the system's launch screen exactly (values-v31/styles.xml): the plain #1F1835 and the 150 dp
        mark in the middle; the light, the glow, the name and the gradient then come in around the mark, which stays put */
@@ -43,10 +44,14 @@
     document.body.append(boot);
     /* the native splash can go as soon as this, its continuation, is on screen */
     setTimeout(function () { var S = (C.Plugins || {}).SplashScreen; if (S) S.hide({ fadeOutDuration: 0 }).catch(function () {}); }, 60);
-    setTimeout(bootDone, 6000);   /* never longer than this */
+    setTimeout(function () { bootDone(true); }, 6000);   /* never longer than this */
   }
-  function bootDone() {
-    if (!boot) return; var b = boot; boot = null;
+  /* the loading screen stays until the first screen has something on it (at most 6 s), so no bare dark page shows between */
+  function drawn() { var v = document.getElementById("view"); return !v || v.scrollHeight > 240 || document.querySelector(".app-start"); }
+  function bootDone(force) {
+    if (!boot) return;
+    if (force !== true && !drawn() && Date.now() - bootAt < 6000) { setTimeout(function () { bootDone(); }, 120); return; }
+    var b = boot; boot = null;
     setTimeout(function () { b.classList.add("out"); setTimeout(function () { b.remove(); var c = document.getElementById("appBootCss"); if (c) c.remove(); }, 400); }, Math.max(0, 1200 - (Date.now() - bootAt)));
   }
   var ko = function () { var l = (document.documentElement.lang || navigator.language || "").toLowerCase(); return l.indexOf("ko") === 0; };

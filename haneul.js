@@ -167,7 +167,9 @@ html.hn-on .hlai-btn{display:none!important}
     /* own pictures, if any: the whole picture moves instead of the parts */
     let pics={},skin=false;
     function reload(){skin=!!readSkin();pics=sprites();el.classList.toggle('skin',skin);for(const u of Object.values(pics)){const i=new Image();i.src=u;}label();shownPose='';show();}
-    let scale=92/260;const measure=()=>{scale=(stage.clientHeight||92)/260;};
+    let scale=92/260;const measure=()=>{const h=stage.clientHeight;if(h)scale=h/260;};
+    /* sized while hidden (the app's start screen) it would keep the desktop size: measure again whenever the stage changes size */
+    try{new ResizeObserver(()=>{measure();kick();}).observe(stage);}catch(e){}
 
     /* every moving thing is a spring: the body's squash (sx, sy) and lean (rot), the head's lag (hr, hy), each limb, the
        eyes' look (ex, ey) and lids (lid) */

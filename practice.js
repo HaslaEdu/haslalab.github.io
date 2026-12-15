@@ -3476,6 +3476,9 @@
       openItem(item).then(ok=>{if(!ok)unfocus();},unfocus);}
     else if(mode==='bank')bankHome();else if(mode==='contest')contestHome();else if(mode==='tracks'||track)track&&/^[a-z0-9]{2,8}$/.test(track)?trackStart(track,params.get('syl')||''):tracksHome();
     else if(mode==='play'){document.documentElement.classList.add('play');playHome();}
-    else if(mode==='diag')diagStart();else if(mode==='start')startHome(!!saved.profile);else if(mode==='class')classHome();else if(mode==='league')leagueHome();else if(mode==='review')reviewHome();else if(mode==='list'&&params.get('open'))allPaperItems().then(a=>{const it=a.find(i=>i.id===params.get('open'));if(it)paperShow(it);else listHome();}).catch(()=>listHome());else if(mode==='list')listHome();else if(mode==='set')idSet(params.get('ids'));else if(mode==='custom'){presetCustom(params.get('level'),unit);customHome();}else if(unit&&P.SUBTOPICS.has(unit))start(unit);else if(mode==='exam')home();else todayHome();};
+    else if(mode==='diag')diagStart();else if(mode==='start')startHome(!!saved.profile);else if(mode==='class')classHome();else if(mode==='league')leagueHome();else if(mode==='review')reviewHome();else if(mode==='list'&&params.get('open')){/* one problem from home: shown alone at the top, as a problem's own link is */document.documentElement.classList.add('focus-item');
+      const unfocus=()=>{document.documentElement.classList.remove('focus-item');setTimeout(reportHeight,0);};
+      document.addEventListener('click',e=>{if(e.target.closest('#app .back,#tabs [data-mode]'))unfocus();});
+      allPaperItems().then(a=>{const it=a.find(i=>i.id===params.get('open'));if(it)paperShow(it);else{unfocus();listHome();}}).catch(()=>{unfocus();listHome();});}else if(mode==='list')listHome();else if(mode==='set')idSet(params.get('ids'));else if(mode==='custom'){presetCustom(params.get('level'),unit);customHome();}else if(unit&&P.SUBTOPICS.has(unit))start(unit);else if(mode==='exam')home();else todayHome();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

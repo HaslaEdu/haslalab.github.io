@@ -224,9 +224,21 @@
     contestName:c=>data?.contests[c]||c,fieldName:(f,ko)=>{const a=AREAS.find(x=>x[0]===f);return a?a[ko?1:2]:f;},
     /* home: a few unmarked problems near the visitor's rating */
     /* problems near my rating among the papers my goals practise with (goalFilter); with too few there, any paper */
-    async pick(n=5){await load();const t=myRating()+100,G=goalFilter(goals());
-      const near=list=>list.sort((a,b)=>Math.abs(a.r-t)-Math.abs(b.r-t)).slice(0,40).sort(()=>Math.random()-.5).slice(0,n);
+    /* api (index.html cmApi, signed in): my rating on the account and the problems' current ratings, as the list shows them */
+    async pick(n=5,api){await load();
+      if(api){await Promise.all([me?0:api('GET','/problemset/me').then(r=>{if(r&&Number.isFinite(+r.rating)){r.marks=r.marks||{};me=r;}},()=>{}),
+        Object.keys(stats).length?0:api('GET','/problemset/stats').then(r=>{stats=r.problems||{};for(const p of data.items)p.r=stats[p.id]?.[3]||p.base;},()=>{})]);}
+      const t=myRating()+100,G=goalFilter(goals());
+      /* a ladder around my rating (one a step easier, then up to three steps harder), not n problems of the same rating:
+         ratings come in steps of 100, so the n nearest would all read the same number */
+      const near=list=>{const steps=[-100,0,100,200,300,-200,400],out=[],used=new Set();
+        for(const d of steps){if(out.length>=n)break;const want=Math.round((t+d)/100)*100,pool=list.filter(p=>p.r===want&&!used.has(p.id));
+          if(pool.length){const p=pool[Math.floor(Math.random()*pool.length)];used.add(p.id);out.push(p);}}
+        if(out.length<n)list.filter(p=>!used.has(p.id)).sort((a,b)=>Math.abs(a.r-t)-Math.abs(b.r-t)).slice(0,n-out.length).forEach(p=>out.push(p));
+        return out.sort((a,b)=>a.r-b.r);};
       const open=data.items.filter(p=>!markOf(p.id)&&p.paper),mine=open.filter(p=>G.test(p.c));
       return near(mine.length>=n?mine:open);},
-    goals:()=>goalFilter(goals()).goals};
+    goals:()=>goalFilter(goals()).goals,
+    /* my rating and how many problems it rests on (none yet: the starting 1200) */
+    rating:()=>({r:Math.round(myRating()),n:me?me.n|0:local().n})};
 })();
