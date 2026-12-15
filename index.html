@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=b79ba46830e9">
+<link rel="stylesheet" href="site-design.css?v=f68baf47cb61">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -11851,8 +11851,11 @@ let siteRenderSeq=0;
    Learn, Olympiad and the Workshop each have a bar under the header; the Workshop is reached from Home, the footer
    and the phone's Me tab. About, HaslaEdu and the theme switch are in the footer. */
 const PRACTICE_ROUTE=h=>/^#\/(learn\/practice|learn\/physics\/search|ranking)(?:[/?]|$)/.test(h);
+/* a phone-width screen: the Learn bar there carries the goal and the classes (the bottom bar has no Classes or Olympiad);
+   a computer or tablet keeps the top menu's own places and the earlier Learn bar */
+function sitePhone(){try{return typeof matchMedia==="function"&&matchMedia("(max-width: 640px)").matches;}catch(e){return false;}}
 function siteSection(active,hash){
-  if(active==="learn"||active==="practice"||active==="classes")return "learn";
+  if(active==="learn"||active==="practice"||(active==="classes"&&sitePhone()))return "learn";
   if(active==="workshop")return "workshop";   /* 학급·동아리 is its own menu item, without the Workshop's bar */
   if(["olympiad","comps","weekly","hpho"].includes(active))return "olympiad";
   return null;
@@ -11875,6 +11878,13 @@ function sectionLinks(section){
   /* the Learn bar: today's problems, the goal picked at sign-up (its own page of places: AP's courses, JEE's papers,
      the olympiad's archive and calendar…), the classes (for everyone) and the study materials (roadmap, notes, courses,
      simulations). With no goal picked yet the second chip asks for one. */
+  if(section==="learn"&&!sitePhone()){
+    const on={roadmap:h=>/^#\/learn\/(roadmap|physics)$/.test(h),guide:h=>/^#\/learn\/guide(\/|$)/.test(h),courses:h=>h==="#/learn/courses",
+      lab:h=>/^#\/learn\/(lab|concepts|compute)$/.test(h)};
+    /* practice leads the bar: today's problems, the exams, review, the rated olympiad problems and the league */
+    const practice=["#/learn/practice",UI[lang].navPractice,h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 추천·복습, 시험별 문제, 레이팅 문제, 리그":LX("Today and review, exams, rated problems, league")];
+    return [practice,...["roadmap","courses","guide","lab"].map(learnPart).map(p=>[p.href,p.name,on[p.key],p.line])];
+  }
   if(section==="learn"){
     const goal=learnGoal(),g=goal&&learnGoalInfo(goal);
     const practice=["#/learn/practice",ko?"오늘의 문제":LX("Today"),h=>PRACTICE_ROUTE(h)||h==="#/problems",ko?"오늘의 추천·복습, 시험별 문제, 레이팅 문제, 리그":LX("Today and review, exams, rated problems, league")];
@@ -11918,7 +11928,7 @@ function paintSectionBar(section){
   /* on a phone the bar scrolls sideways: bring the current item into view */
   const row=bar.firstElementChild,cur=bar.querySelector?.('[aria-current="page"]');
   if(row&&cur&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,cur.offsetLeft-row.offsetLeft-(row.clientWidth-cur.offsetWidth)/2);
-  if(section==="learn"&&links.length)learnIntro(bar);
+  if(section==="learn"&&links.length&&sitePhone())learnIntro(bar);
 }
 /* the first time someone opens Learn on this device: a card under the Learn bar says how it is divided — today's
    problems, the goal they chose at sign-up (AP, JEE, olympiad...) with its own problems and materials, and the classes
