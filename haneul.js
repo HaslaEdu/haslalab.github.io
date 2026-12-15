@@ -31,14 +31,14 @@
   /* a line with the name in it, in a further language (site-i18n.js active): the dictionary holds it with "Haneul", and the
      name the reader chose goes in its place */
   const tl=(en,n)=>{const I=window.HL_I18N,a=I&&I.active;let v=en;if(a&&a!=='ko'&&a!=='en'){const w=I.t(en);if(w)v=w;}return v.split('Haneul').join(n);};
-  const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기`,hello:n=>`안녕! 나는 ${n}야. 막히는 문제는 나를 눌러서 물어봐. 꾹 누르면 옮길 수도 있어.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
+  const TXT={ko:{name:'하늘이',open:n=>`${n}에게 물어보기`,hello:n=>`안녕, 나는 ${n}야! 막히면 나를 눌러 물어봐.`,happy:['정답!','좋았어!','바로 그거야!','훌륭해!'],
       sad:['괜찮아, 풀이를 같이 보자.','아깝다! 다시 해 보자.','틀려야 늘어!'],cheer:['오늘 목표 달성!','대단해!'],wake:'앗, 깜빡 졸았네.',hold:['어디로 갈까?','살살 다뤄 줘!','어디 가는 거야?'],high:'우와, 높다!',hi:['뭐 도와줄 거 있어?','물어볼 거 있으면 눌러 줘!'],
       pet:['헤헤','좋아~','간지러워!'],dizzy:'어지러워…',back:'다시 왔구나!',yawn:'하아암…',whoa:'으앗, 빠르다!',
       setH:'하늘이',setHelp:'화면 구석의 마스코트입니다. 한 번 누르면 AI 하늘과 대화하고, 꾹 누른 채 움직이면 옮기고, 두 번 누르면 원래 자리로 돌아가고, 머리를 문지르면 좋아합니다. 문지르는 동안에는 대화창이 열리지 않습니다.',setOn:'하늘이 보이기',setFx:'반짝이·물방울 효과',home:'원래 자리로',
       skinH:'내 캐릭터로 바꾸기',skinHelp:'그림을 올리면 하늘이 대신 그 캐릭터가 같은 동작으로 움직입니다. 기본 그림 하나만 올려도 되고, 동작마다 따로 올릴 수도 있습니다. 밝은 단색 배경은 자동으로 지웁니다. 이 기기에만 저장됩니다.',
       nameH:'이름과 AI 말투',nameHelp:'마스코트와 AI 대화창이 이 이름을 씁니다. 말투는 AI 하늘의 답변 말투입니다.',toneL:'AI 말투',tones:{haneul:'하늘이 말투',default:'존댓말',community:'커뮤 말투'},
       poses:{walk:'기본',wave:'인사',jump:'기쁨 (점프)',sleep:'잠'},nameL:'이름',cut:'배경 지우기',save:'적용',reset:'기본 하늘이로',saved:'바꿨습니다.',needBase:'기본 그림을 먼저 올려 주세요.',tooBig:'그림이 너무 큽니다.',bad:'그림을 읽지 못했습니다.'},
-    en:{name:'Haneul',open:n=>tl('Ask Haneul',n),hello:n=>tl('Hi! I’m Haneul. Stuck on a problem? Tap me and ask. Press and hold to move me.',n),happy:['Correct!','Nice!','That’s it!','Great work!'],
+    en:{name:'Haneul',open:n=>tl('Ask Haneul',n),hello:n=>tl('Hi, I’m Haneul! Stuck? Tap me and ask.',n),happy:['Correct!','Nice!','That’s it!','Great work!'],
       sad:['It’s okay, let’s read the solution.','So close! Try again.','Mistakes are how you learn!'],cheer:['Daily goal done!','Amazing!'],wake:'Oh, I dozed off.',hold:['Where to?','Gently!','Where are we going?'],high:'Whoa, high up!',hi:['Need a hand?','Tap me if you have a question!'],
       pet:['Hehe','Nice~','That tickles!'],dizzy:'So dizzy…',back:'You’re back!',yawn:'Yaawn…',whoa:'Whoa, fast!',
       setH:'Haneul',setHelp:'The mascot in the corner. Tap it to talk to Haneul AI, press and hold to move it, double-tap to send it back to the corner, rub its head to pet it. Rubbing never opens the chat.',setOn:'Show Haneul',setFx:'Sparkles and droplets',home:'Back to the corner',
@@ -111,12 +111,18 @@
 .hn-rail{display:none;position:absolute;left:0;right:0;top:calc(70% - 19px);height:22px;pointer-events:none}.hn.perch .hn-rail{display:block}.hn.perch [data-part=armL],.hn.perch [data-part=armR]{visibility:hidden}
 /* on a phone the chat fills the screen, so Haneul does not sit on its edge */
 @media(max-width:640px){.hn.perch{display:none!important}}
-.hn-bub{position:fixed;z-index:64;max-width:min(240px,70vw);padding:9px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#1d2a48;box-shadow:0 6px 24px rgba(20,30,60,.18);border:1.5px solid #1d2a48;
-  font:500 13.5px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;opacity:0;transform:translateY(6px) scale(.96);transform-origin:100% 100%;transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
-.hn-bub.left{border-radius:14px 14px 14px 4px;transform-origin:0 100%}
-.hn-bub b{display:block;font-size:12px;color:#3f7fc6}
+/* the speech bubble: small and round, with a curved tail pointing down at Haneul (to the right, or to the left when
+   Haneul stands on the left), like a comic's speech balloon; the name is only for screen readers */
+.hn-bub{position:fixed;z-index:64;max-width:min(190px,62vw);padding:8px 13px;border-radius:20px;background:#fff;color:#1d2a48;box-shadow:0 4px 14px rgba(20,30,60,.13);border:1.5px solid #1d2a48;
+  font:500 13px/1.42 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;opacity:0;transform:translateY(6px) scale(.92);transform-origin:85% 100%;transition:opacity .18s,transform .24s cubic-bezier(.3,1.6,.6,1);pointer-events:none}
+.hn-bub::before,.hn-bub::after{content:"";position:absolute;bottom:-10px;right:22px;width:14px;height:12px;background:#1d2a48;clip-path:polygon(0 0,100% 0,100% 100%)}
+.hn-bub::after{bottom:-7px;right:24px;width:10px;height:9px;background:#fff}
+.hn-bub.left{transform-origin:15% 100%}
+.hn-bub.left::before{right:auto;left:22px;clip-path:polygon(0 0,100% 0,0 100%)}.hn-bub.left::after{right:auto;left:24px;clip-path:polygon(0 0,100% 0,0 100%)}
+.hn-bub b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){.hn-bub{max-width:min(170px,58vw);font-size:12.5px;padding:7px 12px}}
 .hn-bub.on{opacity:1;transform:none}
-html[data-theme="dark"] .hn-bub{background:#22283a;color:#e9ecf5;border-color:#8fc9ef}
+html[data-theme="dark"] .hn-bub{background:#22283a;color:#e9ecf5;border-color:#8fc9ef}html[data-theme="dark"] .hn-bub::before{background:#8fc9ef}html[data-theme="dark"] .hn-bub::after{background:#22283a}
 html.hn-on .hlai-btn{display:none!important}
 .hn-skin{display:grid;gap:10px;margin-top:14px}
 .hn-skin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
@@ -201,7 +207,7 @@ html.hn-on .hlai-btn{display:none!important}
       place();bub.classList.add('on');clearTimeout(bubTimer);bubTimer=setTimeout(()=>bub.classList.remove('on'),ms||3200);}
     function place(){const r=el.getBoundingClientRect(),left=r.left+r.width/2<innerWidth*0.45;bub.classList.toggle('left',left);
       if(left){bub.style.left=Math.max(8,r.left+r.width*0.3)+'px';bub.style.right='auto';}else{bub.style.right=Math.max(8,innerWidth-r.right+r.width*0.3)+'px';bub.style.left='auto';}
-      bub.style.bottom=Math.max(8,innerHeight-r.top+2)+'px';}
+      bub.style.bottom=Math.max(8,innerHeight-r.top+10)+'px';}
 
     /* ── effects ── */
     function emit(k,o){if(still||fxOff()||parts.length>40)return;const i=document.createElement('img');i.src=fxSrc(k);i.alt='';i.draggable=false;layer.append(i);
