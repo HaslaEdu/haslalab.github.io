@@ -121,9 +121,9 @@ test('the top menu: Home, Learn (with practice), Classes & clubs, Workshop, Olym
       if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
       /* the phone bar: Home, Learn, the camera, Community, Me; classes, workshop and olympiad pages light Learn */
       const phone=a.run('window.HL_SITE_MENU');
-      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#scan','#/community','#/me'],hash);
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/menu','#scan','#/community','#/me'],hash);
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
-      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:active==='about'?[]:active==='community'?['#/community']:['#/learn/practice'],hash);
+      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:active==='about'?[]:active==='community'?['#/community']:['#/learn/menu'],hash);
     }
     assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','사진','커뮤니티','나']:['Home','Learn','Photo','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');

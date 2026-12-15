@@ -1069,7 +1069,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=35a216ff1a18">
+<link rel="stylesheet" href="site-design.css?v=b79ba46830e9">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1240,7 +1240,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-proctor.js?v=c8b93c4e12fb"></script>
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
-<script src="site-ux.js?v=1ffa4241ee30"></script>
+<script src="site-ux.js?v=09d1ec2c66df"></script>
 <script src="account-ui.js?v=c917e0f1296e"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
@@ -1270,7 +1270,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="scan.js?v=630379c3dfdc"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=cb80d9e0d8ab"></script>
-<script src="site-tour.js?v=858b80f14108"></script>
+<script src="site-tour.js?v=36f208d6c40b"></script>
 <script>
 "use strict";
 
@@ -5884,6 +5884,45 @@ function learnGoalInfo(k){
   return {k,short,name:ko?g.ko:g.en,sub:ko?g.subKo:g.subEn,links:g.links};
 }
 /* #/learn/goal/<goal>: the places for that goal, as cards. AP puts the courses the learner takes first. */
+/* #/learn/menu: the phone's Learn tab. Every way to study on one page, in groups of two-wide cards: studying alone
+   (today's problems, the goal picked at sign-up, the problem list), studying with others (classes, study groups),
+   lectures and materials, and the tools (photo search, asking Haneul). */
+function viewLearnMenu(){
+  const ko=lang==="ko",goal=learnGoal(),g=goal&&learnGoalInfo(goal);
+  const I={
+    today:'<path d="M7 3v3M17 3v3"/><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 13.5l2.6 2.5L16 10.5"/>',
+    goal:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+    list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.3" fill="currentColor"/><circle cx="4.8" cy="12" r="1.3" fill="currentColor"/><circle cx="4.8" cy="17.5" r="1.3" fill="currentColor"/>',
+    classes:'<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3.3 2.4 7.7 2.4 11 0v-5"/>',
+    group:'<circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M2.8 19.5c.7-3.4 3-5.3 5.7-5.3s5 1.9 5.7 5.3M14.6 14.5c.6-.3 1.2-.4 1.9-.4 2.3 0 4 1.6 4.6 5.4"/>',
+    lecture:'<rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M10 8.3v5.4l4.6-2.7z" fill="currentColor"/><path d="M8 20.5h8"/>',
+    notes:'<path d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4M8.5 12h7M8.5 15.5h7"/>',
+    road:'<path d="M5 20.5c0-6 14-4 14-10 0-3-2.5-5-6-5"/><circle cx="5" cy="20.5" r="1.4" fill="currentColor"/><path d="M11 3.5l2.2 2-2.2 2"/>',
+    sim:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',
+    cam:'<path d="M9 4.5h6l1.6 2.3H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 19.8H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 6.8h3.4z"/><circle cx="12" cy="13" r="3.6"/>',
+    book:'<path d="M4 5.5c2.7-1 5.3-1 8 .8 2.7-1.8 5.3-1.8 8-.8v13c-2.7-1-5.3-1-8 .8-2.7-1.8-5.3-1.8-8-.8z"/><path d="M12 6.3v13"/>',
+    ask:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.3M12 14.6h.01"/>'};
+  const card=([k,c,href,name,line,attr])=>`<${href?`a href="${href}"`:`button type="button" ${attr}`} class="lm-card"><i class="lm-ic lm-${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg></i><b>${name}</b>${line?`<small>${line}</small>`:""}</${href?"a":"button"}>`;
+  const sec=(h,items)=>`<section class="lm-sec"><h2>${h}</h2><div class="lm-grid">${items.map(card).join("")}</div></section>`;
+  return `<div class="shell lm-page"><h1 class="lm-h">${ko?"학습":LX("Learn")}</h1>
+  ${sec(ko?"혼자 공부":LX("On your own"),[
+    ["today","violet","#/learn/practice",ko?"일일 문제":LX("Daily problems"),ko?"오늘 내 레벨 10문제":LX("10 at your level today")],
+    ["goal","orange",g?"#/learn/goal/"+goal:"#/me/settings?section=learning",g?esc(g.short):(ko?"목표 고르기":LX("Pick a goal")),g?(ko?"내 목표 맞춤":LX("For your goal")):(ko?"AP·JEE·올림피아드…":LX("AP, JEE, olympiad…"))],
+    ["list","blue","#/learn/practice?mode=list",ko?"문제 목록":LX("Problem list"),ko?"레이팅별로 골라 풀기":LX("Pick by rating")],
+    ["road","teal","#/learn/roadmap",ko?"로드맵":LX("Roadmap"),ko?"무엇을 어떤 순서로":LX("What, in what order")]])}
+  ${sec(ko?"함께 공부":LX("Together"),[
+    ["classes","green","#/classes",UI[lang].navClassShort||UI[lang].navClass,ko?"과제와 공지":LX("Assignments, notices")],
+    ["group","pink","#/study",ko?"스터디 그룹":LX("Study groups"),ko?"타이머와 친구 공부 시간":LX("Timer, friends' study time")]])}
+  ${sec(ko?"강의·자료":LX("Lectures & materials"),[
+    ["lecture","red","#/learn/courses",ko?"강의":LX("Lectures"),ko?"레벨별 단원 순서대로":LX("Units in order, by level")],
+    ["notes","amber","#/learn/guide",ko?"개념 노트":LX("Concept notes"),ko?"유도와 예제":LX("Derivations, examples")],
+    ["sim","indigo","#/learn/lab",ko?"시뮬레이션":LX("Simulations"),ko?"돌려 보며 이해":LX("Run it to see it")],
+    ["book","teal",archiveHref("books","phys"),ko?"교재":LX("Books"),ko?"공개 교재와 학교 자료":LX("Open textbooks")]])}
+  ${sec(ko?"도구":LX("Tools"),[
+    ["cam","violet","",ko?"사진으로 찾기":LX("Find by photo"),ko?"찍으면 비슷한 문제·풀이":LX("Snap for similar problems"),'data-hm-ask="scan"'],
+    ["ask","blue","",ko?"하늘에게 묻기":LX("Ask Haneul"),ko?"막히는 문제 질문":LX("Ask when stuck"),'data-hm-ask="chat"']])}
+  </div>`;
+}
 function viewLearnGoal(k){
   const ko=lang==="ko",g=learnGoalInfo(k);
   if(!g)return `<div class="shell"><div class="phead"><h1>${ko?"목표":LX("Goal")}</h1><p>${ko?"이 목표는 없습니다.":LX("No such goal.")} <a href="#/learn">${UI[lang].navLearn}</a></p></div></div>`;
@@ -11865,14 +11904,14 @@ function sitePhoneMenu(){
   const d=UI[lang],ko=lang==="ko";
   /* five places: Home, Learn, a big camera button in the middle (photo search), Community and Me. Classes, the olympiad
      and the workshop sit inside Learn (its section chips), so their pages light Learn. */
-  return [["#/","home",d.navHome],["#/learn/practice","learn",ko?"학습":"Learn"],["#scan","scan",ko?"사진":"Photo"],["#/community","community",d.navComm],["#/me","me",d.navMe]];
+  return [["#/","home",d.navHome],["#/learn/menu","learn",ko?"학습":"Learn"],["#scan","scan",ko?"사진":"Photo"],["#/community","community",d.navComm],["#/me","me",d.navMe]];
 }
 function paintSectionBar(section){
   let bar=document.getElementById("sectionNav");
   const header=document.querySelector("header");
   if(!bar&&header&&typeof document.createElement==="function"){bar=document.createElement("nav");bar.id="sectionNav";bar.className="section-nav";header.append(bar);}
   if(!bar)return;
-  const hash=location.hash.split("?")[0],links=sectionLinks(section);
+  const hash=location.hash.split("?")[0],links=hash==="#/learn/menu"?[]:sectionLinks(section);
   bar.hidden=!links.length;
   bar.setAttribute("aria-label",section==="learn"?(lang==="ko"?"학습 메뉴":"Learn menu"):section==="workshop"?(lang==="ko"?"학급·워크샵 메뉴":"Classes & Workshop menu"):(lang==="ko"?"올림피아드 메뉴":"Olympiad menu"));
   bar.innerHTML=links.length?`<div class="shell">${links.map(([href,label,current,line])=>`<a href="${href}"${current(hash)?' aria-current="page"':""}${line?` title="${esc(line)}"`:""}>${label}</a>`).join("")}</div>`:"";
@@ -12035,7 +12074,7 @@ function render(){
     /* the rated olympiad problems live in Learn's problem list now (practice.js listHome): old links land there */
     const o=new URLSearchParams(location.hash.split("?")[1]||"").get("open");try{history.replaceState(null,"","#/learn/practice?mode=list"+(/^[a-z0-9]+-[A-Za-z0-9~._-]{1,60}$/.test(o||"")?"&open="+o:""));}catch(e){}
     html=viewLearnPractice(); active="learn"; }
-  else if(first==="learn"){       html=!second?viewLearnHome():second==="goal"?viewLearnGoal(third):second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
+  else if(first==="learn"){       html=!second?viewLearnHome():second==="menu"?viewLearnMenu():second==="goal"?viewLearnGoal(third):second==="subjects"?viewLearn():second==="lab"?viewLearnLab():second==="sky"?viewLearnSky():second==="courses"&&window.HL_GUIDES?HL_GUIDES.coursesView():second==="guide"&&window.HL_GUIDE?HL_GUIDE.view():second==="concepts"?viewLearnConcepts():second==="practice"?viewLearnPractice():second==="compute"?viewLearnCompute():second==="roadmap"?viewLearnRoadmap(roadmapAlias):second==="physics"&&third==="search"?viewLearnSearch():second==="physics"&&third==="studio"?viewLearnStudio():viewLearnSubject(second); active="learn"; }
   else if(first==="workshop"){    html=second==="make"?viewWorkshopMake():second==="paper"?viewWorkshopMake("paper"):second==="draw"?viewWorkshopDraw():second==="create"?viewWorkshopCreate():second==="share"?viewWorkshopShare():second==="storage"?viewWorkshopStorage():viewWorkshop(); active="workshop"; }
   else if(first==="archive"){     html=archiveUsesNative(archiveRoute)?viewArchiveDigital(archiveRoute):viewComps(archiveRoute?.sub||second,Infinity,archiveRoute?.params.get("scope")||"");active="comps"; }
   else if(first==="comps"){       html=viewComps(second);  active="comps"; }

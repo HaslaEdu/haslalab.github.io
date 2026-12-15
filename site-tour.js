@@ -37,7 +37,7 @@
       haneul:['Haneul','Stuck? Tap Haneul and ask. Press and hold to move it; rub its head and it is pleased.']};
   function steps(){
     const P=phone(),tab=h=>document.querySelector(`#hlxTabs a[href="${h}"]`),top=h=>document.querySelector(`#nav a[href="${h}"]`);
-    const list=P?[['learnTab',tab('#/learn/practice')],['scan',document.querySelector('#hlxTabs .hlx-cam')],['community',tab('#/community')],['me',tab('#/me')],['haneul',document.querySelector('.hn')]]
+    const list=P?[['learnTab',tab('#/learn/menu')],['scan',document.querySelector('#hlxTabs .hlx-cam')],['community',tab('#/community')],['me',tab('#/me')],['haneul',document.querySelector('.hn')]]
       :[['practice',top('#/learn/practice')],['learn',top('#/learn')],['olympiad',top('#/olympiad')],['workshop',top('#/workshop')],['community',top('#/community')],['search',document.getElementById('hlxSearch')],['haneul',document.querySelector('.hn')]];
     return list.filter(([,el])=>visible(el));
   }
