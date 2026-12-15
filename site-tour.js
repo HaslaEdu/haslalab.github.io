@@ -145,8 +145,12 @@ html[data-theme="dark"] .tour-card{background:#241f2f;color:#ebe8f5}html[data-th
     if(!ready||(!document.querySelector('.hn')&&(tries||0)<12)){if((tries||0)<24)setTimeout(()=>auto((tries||0)+1),250);return;}
     /* an open dialog (the sign-up questions, purpose.js) comes first; the guide waits for it */
     if(document.getElementById('ppSheet')||document.querySelector('dialog[open]')){setTimeout(()=>auto(tries),700);return;}
+    /* the app's start screen and sign-in pages (app-bridge.js) come first too */
+    const de=document.documentElement;if(de.classList.contains('app-start-on')||de.classList.contains('app-auth'))return;
     start(false);
   }
   window.HL_TOUR={start,end,steps};
+  /* also when someone arrives on home later, e.g. the phone app after signing in */
+  addEventListener('hashchange',()=>{if(!state&&((location.hash||'#/')==='#/'))setTimeout(()=>auto(0),900);});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(auto,1400));else setTimeout(auto,1400);
 })();

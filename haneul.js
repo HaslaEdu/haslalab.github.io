@@ -100,7 +100,8 @@
 .hn.held{cursor:grabbing;z-index:63}
 .hn.perch{right:auto;bottom:auto;z-index:62;clip-path:inset(-80px -80px 30% -80px)}.hn.perch .hn-shadow{display:none}
 .hn-rail{display:none;position:absolute;left:0;right:0;top:calc(70% - 19px);height:22px;pointer-events:none}.hn.perch .hn-rail{display:block}.hn.perch [data-part=armL],.hn.perch [data-part=armR]{visibility:hidden}
-@media(max-width:640px){html.hn-on .hlai.on{top:calc(92px + env(safe-area-inset-top,0px))}}
+/* on a phone the chat fills the screen, so Haneul does not sit on its edge */
+@media(max-width:640px){.hn.perch{display:none!important}}
 .hn-bub{position:fixed;z-index:64;max-width:min(240px,70vw);padding:9px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#1d2a48;box-shadow:0 6px 24px rgba(20,30,60,.18);border:1.5px solid #1d2a48;
   font:500 13.5px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;opacity:0;transform:translateY(6px) scale(.96);transform-origin:100% 100%;transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
 .hn-bub.left{border-radius:14px 14px 14px 4px;transform-origin:0 100%}
@@ -116,7 +117,7 @@ html.hn-on .hlai-btn{display:none!important}
 .hn-skin-slot:focus-within{outline:2px solid #5B42AE;outline-offset:2px}
 .hn-skin-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hn-skin-row input[type=text]{min-height:36px;padding:0 10px;border:1px solid var(--line,#d5dbe6);border-radius:8px;font:inherit;background:transparent;color:inherit}
-@media(max-width:640px){.hn{width:62px;height:78px;right:6px}.hn-stage{height:72px}html.hlx-has-tabs .hn{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:640px){.hn{width:48px;height:60px;right:4px}.hn-stage{height:54px}.hn-shadow{width:34px;margin-left:-17px}html.hlx-has-tabs .hn{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
 @media print{.hn,.hn-bub,.hn-fxl{display:none!important}}`;
 
   /* the effects: pieces cut from the same drawings, each its own picture, flying in a layer of their own */

@@ -198,7 +198,7 @@
         + (p === pv.last ? '<span class="as-last">' + esc(tr("마지막 로그인", "Last used")) + "</span>" : "") + "</button>";
     }).join("");
     at.querySelectorAll("[data-p]").forEach(function (b) {
-      b.onclick = function () { var p = b.dataset.p; try { localStorage.setItem(LAST, p); sessionStorage.setItem("hlCmBack", "#/learn/practice"); } catch (e) {}
+      b.onclick = function () { var p = b.dataset.p; try { localStorage.setItem(LAST, p); sessionStorage.setItem("hlCmBack", "#/"); } catch (e) {}
         b.disabled = true; setTimeout(function () { b.disabled = false; }, 2500);
         oauth(p).catch(function (e) { b.disabled = false; try { cmToast(cmErr(e)); } catch (x) {} }); };
     });

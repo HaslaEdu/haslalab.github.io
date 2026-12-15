@@ -12,13 +12,13 @@
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
   const T = {
     ko: {close: '닫기', find: '문제·풀이 찾기', explain: '하늘 해설', tipFind: '문제 하나가 화면에 들어오게 찍어 주세요', tipExplain: '모르는 문제를 찍으면 하늘이 풀이를 설명해요',
-      gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기',
+      gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기', camWait: '카메라 켜는 중…',
       crop: '문제 부분만 남기세요', cropHelp: '모서리를 끌어 범위를 맞춰요', retake: '다시 찍기', go: '이 부분으로 찾기', goAi: '하늘에게 보내기',
       reading: '사진을 읽고 비슷한 문제를 찾는 중…', read: '읽은 내용', results: '찾은 문제', none: '같거나 비슷한 문제를 찾지 못했어요.',
       askAi: '하늘에게 풀이 묻기', login: '사진 검색은 로그인하면 쓸 수 있어요.', loginBtn: '로그인', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.',
       fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.', aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', again: '다른 문제 찍기', open: '풀이 보기'},
     en: {close: 'Close', find: 'Find problem & solution', explain: 'Haneul explains', tipFind: 'Fit one problem on the screen', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
-      gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo',
+      gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
       crop: 'Keep just the problem', cropHelp: 'Drag the corners to fit it', retake: 'Retake', go: 'Search this part', goAi: 'Send to Haneul',
       reading: 'Reading the photo and looking for similar problems…', read: 'What was read', results: 'Problems found', none: 'No matching or similar problem was found.',
       askAi: 'Ask Haneul for a solution', login: 'Sign in to search with a photo.', loginBtn: 'Sign in', limit: 'You have used today’s photo searches. They come back tomorrow.',
@@ -38,6 +38,10 @@
 .hlsc-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
 .hlsc-stage video,.hlsc-stage .hlsc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hlsc-stage .hlsc-img{object-fit:contain}
+.hlsc-stage video{opacity:0;transition:opacity .15s}.hlsc-stage video.on{opacity:1}
+.hlsc-wait{position:absolute;left:0;right:0;top:46%;margin:0;display:flex;justify-content:center;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:14px}
+.hlsc-wait i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:hlsc-spin .8s linear infinite}
+@keyframes hlsc-spin{to{transform:rotate(360deg)}}
 .hlsc-guide{position:absolute;left:8%;right:8%;top:18%;bottom:24%;pointer-events:none}
 .hlsc-guide i{position:absolute;width:30px;height:30px;border:3px solid #fff;border-radius:4px;opacity:.9}
 .hlsc-guide i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hlsc-guide i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
@@ -96,13 +100,18 @@
   function cameraView() {
     stopCam(); photo = null; crop = null;
     root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
-    root.innerHTML = `${top()}<div class="hlsc-stage"><video playsinline muted autoplay></video><div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    root.innerHTML = `${top()}<div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p><div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p class="hlsc-tip">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>
       <div class="hlsc-modes" role="group"><button type="button" data-m="find" aria-pressed="${mode === 'find'}">${esc(t().find)}</button><button type="button" data-m="explain" aria-pressed="${mode === 'explain'}">${esc(t().explain)}</button></div>
       <div class="hlsc-bar"><label class="hlsc-gal" aria-label="${esc(t().gallery)}">${I.gal}<input type="file" accept="image/*"></label>
       <button type="button" class="hlsc-shot" data-a="shoot" aria-label="${esc(t().shoot)}">${mode === 'find' ? I.find : I.ai}</button><span></span></div>
       <input class="hlsc-cap" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">`;
     const video = root.querySelector('video');
+    /* Android's web view draws a grey "play" picture until the first frame: the video stays hidden (black stage, a small
+       "camera starting" line) until it plays, and if no frame comes in 5 s the phone's own camera is offered */
+    const shown = () => { video.classList.add('on'); root.querySelector('.hlsc-wait')?.remove(); };
+    video.addEventListener('playing', shown, {once: true}); video.addEventListener('loadeddata', shown, {once: true});
+    setTimeout(() => { if (video.isConnected && !video.classList.contains('on')) { const w = root.querySelector('.hlsc-wait'); if (w) w.innerHTML = `<button type="button" class="hlsc-btn pri" data-a="capture">${esc(t().takePhoto)}</button>`; } }, 5000);
     const noCam = () => { if (!root.querySelector('.hlsc-stage')) return; root.querySelector('.hlsc-stage').innerHTML = `<div class="hlsc-nocam"><p>${esc(t().noCam)}</p><button type="button" class="hlsc-btn pri" data-a="capture">${esc(t().takePhoto)}</button></div>`; };
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noCam(); return; }
     navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false})

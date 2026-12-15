@@ -17,7 +17,7 @@ What the app adds to the site (`../app-bridge.js`, loaded by `index.html`, does 
   the community API and saved progress work as on the web. Data files are fetched fresh when online, falling back to the
   copy inside the app; anything not inside the app (archive texts, PDFs, simulators) comes from haslalab.org
   (`MainActivity.java`). A change to the site's code reaches app users with the next app update.
-- **Sign-in first**: the app opens on the sign-in page until an account is signed in, then goes to today's practice.
+- **Sign-in first**: the app opens on the sign-in page until an account is signed in, then goes to home, where the first-visit guide shows what is where.
 - **Language**: the first language is the phone's (when the site has it); after sign-in it is the account's language,
   and it is changed only in Settings → Learning (the header language menu is hidden in the app).
 - **Offline**: without a connection, pages that need the network show `offline.html` with a retry button.

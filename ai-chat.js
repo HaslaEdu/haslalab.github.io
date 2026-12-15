@@ -205,9 +205,13 @@ html[data-theme="dark"] .hlai-side{background:rgba(255,255,255,.03)}html[data-th
    sized by top and bottom, not by 100vh, which on a phone counts the space under the browser's toolbars; the
    keyboard, when open, lifts it (--hlai-kb, from visualViewport) */
 @media(max-width:640px){
-  .hlai{left:8px;right:8px;width:auto;top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px) + var(--hlai-kb,0px));height:auto!important;max-height:none}
-  .hlai .hlai-f textarea{height:62px}
-  html.hlx-has-tabs .hlai{bottom:calc(72px + env(safe-area-inset-bottom,0px));bottom:max(calc(72px + env(safe-area-inset-bottom,0px)),calc(8px + var(--hlai-kb,0px)))}
+  /* on a phone the chat is a full screen of its own, over the menus (like a chat app): edge to edge, the header below
+     the status bar, the box above the keyboard */
+  .hlai,html.hlx-has-tabs .hlai{left:0;right:0;top:0;bottom:var(--hlai-kb,0px);width:auto;height:auto!important;max-height:none;border:0;border-radius:0;box-shadow:none;z-index:90}
+  .hlai-h{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .hlai .hlai-f{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .hlai .hlai-f textarea{height:52px}
+  html.hlai-full,html.hlai-full body{overflow:hidden}
 }
 .hlai *{box-sizing:border-box;margin:0}
 .hlai-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--grid-bold,#B4CADC)}
