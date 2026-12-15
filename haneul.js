@@ -109,8 +109,9 @@
 @keyframes hn-think-dots{0%{background-size:8px 8px,0 0,0 0}33%{background-size:8px 8px,8px 8px,0 0}66%{background-size:8px 8px,8px 8px,8px 8px}}
 @media(prefers-reduced-motion:reduce){.hn.perch.think .hn-stage,.hn.perch.think [data-part=head],.hn.perch.think::after{animation:none}}
 .hn-rail{display:none;position:absolute;left:0;right:0;top:calc(70% - 19px);height:22px;pointer-events:none}.hn.perch .hn-rail{display:block}.hn.perch [data-part=armL],.hn.perch [data-part=armR]{visibility:hidden}
-/* on a phone the chat fills the screen, so Haneul does not sit on its edge */
-@media(max-width:640px){.hn.perch{display:none!important}}
+/* on a phone the chat fills the screen: Haneul leans on the top edge of the message box instead (right side, over the
+   send button), and the conversation keeps room under its last message so nothing hides behind Haneul */
+@media(max-width:640px){.hlai.hn-perched .hlai-log{padding-bottom:84px}.hlai.hn-perched .hlai-note{padding-right:60px}.hn.perch{z-index:91}}
 /* the speech bubble: small and round, with a curved tail pointing down at Haneul (to the right, or to the left when
    Haneul stands on the left), like a comic's speech balloon; the name is only for screen readers */
 .hn-bub{position:fixed;z-index:64;max-width:min(190px,62vw);padding:8px 13px;border-radius:20px;background:#fff;color:#1d2a48;box-shadow:0 4px 14px rgba(20,30,60,.13);border:1.5px solid #1d2a48;
@@ -427,7 +428,11 @@ html.hn-on .hlai-btn{display:none!important}
     function perch(){if(!open||!box)return;const r=box.getBoundingClientRect();if(!r.width)return;
       /* between the title and the buttons, leaning on the top edge like a railing: the body below the edge is hidden
          behind the panel (clip-path in .hn.perch), the arms rest on the edge */
-      const m=box.querySelector('.hlai-main')?.getBoundingClientRect()||r,L=Math.round(m.left+Math.max(60,m.width*0.4))+'px',T=Math.round(r.top-(el.offsetHeight||100)*PERCH_EDGE)+'px';
+      const f=innerWidth<=640?box.querySelector('.hlai-f'):null,fr=f&&f.getBoundingClientRect(),w=el.offsetWidth||80;
+      box.classList.toggle('hn-perched',!!(fr&&fr.width));
+      let L,T;
+      if(fr&&fr.width){L=Math.round(fr.right-w-10)+'px';T=Math.round(fr.top-(el.offsetHeight||100)*PERCH_EDGE)+'px';}
+      else{const m=box.querySelector('.hlai-main')?.getBoundingClientRect()||r;L=Math.round(m.left+Math.max(60,m.width*0.4))+'px';T=Math.round(r.top-(el.offsetHeight||100)*PERCH_EDGE)+'px';}
       if(el.style.left!==L)el.style.left=L;if(el.style.top!==T)el.style.top=T;}
     /* the panel moves without changing size (the keyboard on a tablet lifts it, the side list widens it, the page
        zooms): every frame while it is open, Haneul follows its edge, so it never sits over the header */

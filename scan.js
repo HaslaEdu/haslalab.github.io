@@ -11,8 +11,10 @@
    A full-screen layer, not a page: window.HL_SCAN.open(mode) opens it (Home's camera button, the tab bar's camera), the
    back button or ✕ closes it. The live camera needs getUserMedia (the app asks for the camera permission); without it the
    phone's own camera opens through a file input. The picture leaves the device only when a search or a question is sent.
-   What the photo-search apps publish about their own pipeline is little (detect → OCR → search): the auto-crop here is a
-   plain projection-profile cut of text lines into blocks, which needs no model. */
+   Signed in, the photo goes to the server's reader at once (community /scan/locate, Gemini): it returns every problem's
+   box and text, the one nearest the middle is picked, the others can be tapped, and 여러 문제 찾기 searches them all by
+   their text. Until it answers (or without sign-in) the box is a plain projection-profile cut of text lines on the phone.
+   The shot is the camera's full still (ImageCapture) where the phone offers one, else a 4K video frame. */
 (() => {
   'use strict';
   const API = 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/identify';
@@ -38,6 +40,7 @@
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
+      locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
     en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
@@ -52,6 +55,7 @@
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
+      locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
@@ -98,6 +102,16 @@
 .hlsc-crop b[data-h=nw]{left:0;top:0}.hlsc-crop b[data-h=ne]{left:100%;top:0}.hlsc-crop b[data-h=sw]{left:0;top:100%}.hlsc-crop b[data-h=se]{left:100%;top:100%}
 .hlsc-crop .hlsc-pill{top:calc(100% + 18px)}
 .hlsc-big{display:block;width:calc(100% - 32px);margin:10px 16px 18px;min-height:56px;border:0;border-radius:14px;background:#fff;color:#111;font-size:18px;font-weight:700;cursor:pointer}
+.hlsc-all{display:block;width:calc(100% - 32px);margin:-8px 16px 16px;min-height:48px;border:1.5px solid rgba(255,255,255,.7);border-radius:14px;background:transparent;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.hlsc-all[hidden],.hlsc-pill[hidden]{display:none}
+.hlsc-pb{position:absolute;border:2px dashed rgba(255,255,255,.75);background:rgba(255,255,255,.06);border-radius:6px;padding:0;cursor:pointer;z-index:2}
+.hlsc-pb span{position:absolute;left:-2px;top:-2px;padding:2px 7px;border-radius:6px 0 6px 0;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700}
+.hlsc-crop .hlsc-pill.busy::before{content:"";display:inline-block;width:12px;height:12px;margin:0 8px -1px 0;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:hlscspin .8s linear infinite}
+@keyframes hlscspin{to{transform:rotate(360deg)}}
+.hlsc-mp{margin:0 0 18px}.hlsc-mph{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;padding:0 16px}.hlsc-mph b{font-size:16px}
+.hlsc-mp .hlsc-shotimg{margin:0 0 10px}
+.hlsc-mp>.hlsc-n{padding:0 16px}
+.hlsc-link{border:0;background:none;color:#3b5bdb;font-size:14.5px;font-weight:600;cursor:pointer;padding:6px 0}
 .hlsc-btn{min-height:48px;border-radius:12px;border:1px solid #d9d9de;background:#fff;color:#111;font-size:16px;font-weight:600;cursor:pointer;padding:8px 16px}
 .hlsc-btn.pri{background:#5d43b0;border-color:#5d43b0;color:#fff}
 /* the waiting screen */
@@ -165,6 +179,8 @@
   };
 
   let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
+  /* what the server's reader found on this photo: [{box, label, text}] (null while it reads or when it could not), and the kept sample's id */
+  let probs = null, locJob = null, sampleP = null, multi = null;
 
   function build() {
     if (root) return;
@@ -182,7 +198,7 @@
 
   /* 1. the camera */
   function cameraView() {
-    stopCam(); photo = null; crop = null; dark();
+    stopCam(); photo = null; crop = null; probs = null; locJob = null; sampleP = null; dark();
     root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p>
       <div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="hlsc-pill">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>
@@ -198,20 +214,41 @@
     setTimeout(() => { if (video.isConnected && !video.classList.contains('on')) { const w = root.querySelector('.hlsc-wait'); if (w) w.innerHTML = `<button type="button" class="hlsc-btn pri" data-a="capture">${esc(t().takePhoto)}</button>`; } }, 5000);
     const noCam = () => { if (!root.querySelector('.hlsc-stage')) return; root.querySelector('.hlsc-stage').innerHTML = `<div class="hlsc-nocam"><p>${esc(t().noCam)}</p><button type="button" class="hlsc-btn pri" data-a="capture">${esc(t().takePhoto)}</button></div>`; };
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noCam(); return; }
-    navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false})
-      .then(s => { if (root.hidden || !video.isConnected) { s.getTracks().forEach(x => x.stop()); return; } stream = s; video.srcObject = s; video.play().catch(() => {}); })
+    /* the sharpest stream the camera gives (4K where it can), focusing on its own; the shot itself is a full still */
+    navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 3840}, height: {ideal: 2160}}, audio: false})
+      .then(s => {
+        if (root.hidden || !video.isConnected) { s.getTracks().forEach(x => x.stop()); return; }
+        stream = s; video.srcObject = s; video.play().catch(() => {});
+        const tr = s.getVideoTracks()[0];
+        try { const cap = tr.getCapabilities ? tr.getCapabilities() : {}; if ((cap.focusMode || []).includes('continuous')) tr.applyConstraints({advanced: [{focusMode: 'continuous'}]}).catch(() => {}); } catch (e) {}
+      })
       .catch(noCam);
   }
   function stopCam() { if (stream) { stream.getTracks().forEach(x => x.stop()); stream = null; } }
-  function shoot() {
+  /* what the screen shows of a picture (the stage is object-fit: cover), as a canvas at most MAX_SIDE */
+  function coverCut(src, vw, vh, sw, sh) {
+    const k = Math.max(sw / vw, sh / vh), cw = sw / k, ch = sh / k, cx = (vw - cw) / 2, cy = (vh - ch) / 2, s = Math.min(1, MAX_SIDE / Math.max(cw, ch));
+    const c = document.createElement('canvas'); c.width = Math.round(cw * s); c.height = Math.round(ch * s);
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, cx, cy, cw, ch, 0, 0, c.width, c.height);
+    return c;
+  }
+  async function shoot() {
     const v = root.querySelector('video');
     if (!v || !stream || !v.videoWidth) { root.querySelector('.hlsc-cap')?.click(); return; }
-    /* what the screen shows (object-fit: cover crops the camera's picture to the stage) */
-    const sw = v.clientWidth, sh = v.clientHeight, vw = v.videoWidth, vh = v.videoHeight, k = Math.max(sw / vw, sh / vh);
-    const cw = sw / k, ch = sh / k, cx = (vw - cw) / 2, cy = (vh - ch) / 2, s = Math.min(1, MAX_SIDE / Math.max(cw, ch));
-    const c = document.createElement('canvas'); c.width = Math.round(cw * s); c.height = Math.round(ch * s);
-    c.getContext('2d').drawImage(v, cx, cy, cw, ch, 0, 0, c.width, c.height);
+    const sw = v.clientWidth, sh = v.clientHeight;
+    root.querySelector('.hlsc-shot')?.setAttribute('disabled', '');
+    /* a full-resolution still from the camera (sharper than a video frame) where the phone offers one, else the frame */
+    let c = null;
+    const track = stream.getVideoTracks()[0];
+    if (window.ImageCapture && track) {
+      try {
+        const blob = await Promise.race([new ImageCapture(track).takePhoto(), sleep(4000).then(() => null)]);
+        if (blob) { const bmp = await createImageBitmap(blob); c = coverCut(bmp, bmp.width, bmp.height, sw, sh); }
+      } catch (e) { c = null; }
+    }
+    if (!c && v.videoWidth) c = coverCut(v, v.videoWidth, v.videoHeight, sw, sh);
     stopCam();
+    if (!c) { cameraView(); return; }
     /* the guide box sat at 30–56 % of the screen's height: the problem there is the one cut out */
     usePhoto(c, 0.43);
   }
@@ -227,9 +264,69 @@
     const s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    photo = c;
+    photo = c; probs = null; sampleP = null; multi = null;
     try { crop = autoCrop(c, focusY); } catch (e) { crop = null; }
     cropView();
+    locate(focusY);
+  }
+  /* the server's reader (scan-samples.js /scan/locate): the photo is kept as a sample and Gemini returns every
+     problem's box and text. The box nearest the middle is picked unless the member already moved it; the others are
+     drawn as outlines to tap. Without sign-in or when it fails, the box cut on the phone stays. */
+  function locate(focusY) {
+    if (!token() || typeof cmApi !== 'function' || !photo) return;
+    const job = locJob = {}, shot = photo;
+    const p = (async () => {
+      const s = Math.min(1, 1600 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
+      c.width = Math.round(shot.width * s); c.height = Math.round(shot.height * s); c.getContext('2d').drawImage(shot, 0, 0, c.width, c.height);
+      const blob = await toBlob(c, 0.85); if (!blob) return null;
+      const f = new FormData(); f.set('image', new File([blob], 'photo.jpg', {type: 'image/jpeg'}));
+      const k = crop || {x: 0, y: 0, w: 1, h: 1};
+      f.set('meta', JSON.stringify({crop: {x: k.x, y: k.y, w: k.w, h: k.h}, lang: siteLang()}));
+      return cmApi('POST', '/scan/locate', f);
+    })().catch(() => null);
+    sampleP = p.then(r => r && r.id || null);
+    setLocating(true);
+    p.then(r => {
+      if (job !== locJob || photo !== shot) return;
+      setLocating(false);
+      const list = r && Array.isArray(r.problems) ? r.problems.filter(x => x && x.box && typeof x.text === 'string') : [];
+      if (!list.length) return;
+      probs = list;
+      if (!crop || !crop.moved) {
+        const fy = focusY, d = b => fy < b.y ? b.y - fy : fy > b.y + b.h ? fy - b.y - b.h : 0;
+        pick([...list].sort((a, b) => d(a.box) - d(b.box))[0]);
+      } else drawProbs();
+    });
+  }
+  function setLocating(on) {
+    const pill = root && root.querySelector('.hlsc-crop .hlsc-pill'); if (!pill) return;
+    pill.textContent = on ? t().locating : t().crop;
+    pill.classList.toggle('busy', on);
+    /* with several problems found, their outlines and the 여러 문제 찾기 button say it: the hint would cover one */
+    pill.hidden = !on && !!probs && probs.length > 1;
+  }
+  function pick(pb) {
+    if (!pb) return;
+    crop = {...pb.box, view: crop && crop.view, text: pb.text, label: pb.label};
+    drawProbs(); placeCrop && placeCrop();
+  }
+  let placeCrop = null;
+  /* the other problems' outlines on the photo (tap one to pick it) and the 여러 문제 찾기 button */
+  function drawProbs() {
+    const stage = root.querySelector('.hlsc-stage'); if (!stage || !photo) return;
+    stage.querySelectorAll('.hlsc-pb').forEach(x => x.remove());
+    const v = crop && crop.view; if (!v || !probs) return;
+    probs.forEach((pb, i) => {
+      const same = crop.text === pb.text; if (same) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hlsc-pb'; b.dataset.a = 'pick'; b.dataset.i = i;
+      b.setAttribute('aria-label', t().problemN(pb.label || i + 1));
+      Object.assign(b.style, {left: v.px + pb.box.x * v.pw + 'px', top: v.py + pb.box.y * v.ph + 'px', width: pb.box.w * v.pw + 'px', height: pb.box.h * v.ph + 'px'});
+      b.innerHTML = `<span>${esc(pb.label || i + 1)}</span>`;
+      stage.insertBefore(b, stage.querySelector('.hlsc-crop'));
+    });
+    const all = root.querySelector('.hlsc-all');
+    if (all) { all.hidden = !(mode === 'find' && probs.length > 1); all.textContent = t().findAll(probs.length); }
+    setLocating(false);
   }
   function viaImg(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error('image')); }; im.src = u; }); }
 
@@ -237,7 +334,7 @@
      rows with ink grouped into lines, lines into blocks wherever the gap is clearly wider than the usual line spacing
      (the space between two problems), and the block's columns trimmed to its ink. Returns the box as fractions. */
   function autoCrop(canvas, focusY) {
-    const W = 480, H = Math.max(1, Math.round(canvas.height * W / canvas.width));
+    const W = 720, H = Math.max(1, Math.round(canvas.height * W / canvas.width));
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(canvas, 0, 0, W, H);
     const px = g.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
@@ -265,7 +362,8 @@
     }
     const real = lines.filter(l => l.b - l.t >= 3);
     if (real.length < 1) return null;
-    const hs = real.map(l => l.b - l.t).sort((a, b) => a - b), lineH = hs[hs.length >> 1];
+    /* a line of text is short: bands taller than 4 % of the photo (keyboards, figures, hands) do not set the line height */
+    const hs0 = real.map(l => l.b - l.t).sort((a, b) => a - b), hs = hs0.filter(v => v <= H * 0.04), lineH = (hs.length ? hs : hs0)[(hs.length ? hs : hs0).length >> 1];
     const gaps = real.slice(1).map((l, i) => l.t - real[i].b), gs = [...gaps].sort((a, b) => a - b), gapM = gs.length ? gs[gs.length >> 1] : lineH;
     const split = Math.max(lineH * 1.1, gapM * 1.6);
     /* a band much taller than a line is a figure or handwriting between the problems: it ends a block and is not part of one */
@@ -298,7 +396,7 @@
   function cropView() {
     dark();
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img" alt=""><div class="hlsc-crop" aria-label="${esc(t().cropHelp)}"><i></i><i></i><i></i><i></i><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b><p class="hlsc-pill">${esc(t().crop)}</p></div></div>
-      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button>
+      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button><button type="button" class="hlsc-all" data-a="all" hidden></button>
       ${mode === 'find' && token() ? `<div class="hlsc-keep"><small>${esc(t().keepNote)}</small><label><input type="checkbox" class="hlsc-train"> ${esc(t().trainLabel)}</label></div>` : ''}`;
     const tr = root.querySelector('.hlsc-train');
     if (tr && typeof cmApi === 'function') {
@@ -318,7 +416,9 @@
       /* the hint sits under the box, or above it when the box reaches the bottom */
       const pill = box.querySelector('.hlsc-pill'); if (pill) pill.style.top = (py + (crop.y + crop.h) * ph + 60 > H) ? '-52px' : '';
     };
-    img.onload = place; requestAnimationFrame(place);
+    placeCrop = () => { place(); drawProbs(); };
+    img.onload = placeCrop; requestAnimationFrame(placeCrop);
+    if (locJob && !probs) setLocating(true); else if (probs) setLocating(false);
     let drag = null;
     box.addEventListener('pointerdown', e => {
       e.preventDefault(); box.setPointerCapture(e.pointerId); box.classList.add('drag');
@@ -334,11 +434,13 @@
         if (drag.h.includes('n')) { const ny = Math.min(y + h - m, Math.max(0, y + dy)); h += y - ny; y = ny; }
         if (drag.h.includes('s')) h = Math.min(1 - y, Math.max(m, h + dy));
       }
+      /* moved by hand: the box no longer is the problem the reader found, so its text is read again */
+      if (x !== c.x || y !== c.y || w !== c.w || h !== c.h) { delete crop.text; crop.moved = true; }
       Object.assign(crop, {x, y, w, h}); place();
     });
     const end = () => { drag = null; box.classList.remove('drag'); };
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-    addEventListener('resize', place, {once: true});
+    addEventListener('resize', placeCrop, {once: true});
   }
   function croppedCanvas() {
     const c = crop || {x: 0, y: 0, w: 1, h: 1}, sx = Math.round(c.x * photo.width), sy = Math.round(c.y * photo.height);
@@ -370,6 +472,21 @@
       return {err: r.status === 429 && !/ocr_rate/.test(String(data.error || '')) ? 'limit' : 'fail'};
     } catch (e) { return {err: 'fail'}; }
   }
+  /* a problem the reader already transcribed: searched by its text (no second reading, no photo allowance spent) */
+  async function textSearch(text) {
+    try {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+      const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: text.slice(0, 3000), lang: bankLang(), limit: 8}), credentials: 'omit', cache: 'no-store', signal: ac.signal});
+      clearTimeout(to);
+      const data = await r.json().catch(() => ({}));
+      return r.ok ? {data: {...data, recognized_text: text}} : {err: 'fail'};
+    } catch (e) { return {err: 'fail'}; }
+  }
+  const matches = (data, text) => {
+    const items = data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
+    for (const x of items) x.sim = Math.round(Math.min(0.99, similarity(text, x.snippet || x.text || '')) * 100);
+    return items.sort((a, b) => b.sim - a.sim);
+  };
   /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
   function grams(s) {
@@ -403,6 +520,7 @@
   }
 
   async function saveSample() {
+    if (sampleP) { const id = await sampleP; if (id) return id; }
     if (typeof cmApi !== 'function' || !token() || !photo) return null;
     try {
       const s = Math.min(1, 1600 / Math.max(photo.width, photo.height)), c = document.createElement('canvas');
@@ -423,8 +541,8 @@
     let creep = setInterval(() => { const b = root.querySelector('.hlsc-prog i'); if (!b) return; const w = parseFloat(b.style.width) || 0; if (w < 82) b.style.width = (w + (82 - w) * 0.06) + '%'; }, 400);
     let data = null, text = '', err = '';
     if (!token()) err = 'login';
-    const sample = err ? null : saveSample();
-    const srv = err ? {} : await serverRead(blob);
+    const sample = err ? null : saveSample(), known = crop && crop.text;
+    const srv = err ? {} : known ? await textSearch(known) : await serverRead(blob);
     if (job !== busy) return clearInterval(creep);
     if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); if (!text.replace(/\s/g, '')) err = 'unread'; }
     else if (!err) err = srv.err === 'limit' ? 'limit' : 'fail';
@@ -432,12 +550,43 @@
     const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     clearInterval(creep);
     if (job !== busy || root.hidden) return;
-    const items = data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
-    for (const x of items) x.sim = Math.round(Math.min(0.99, similarity(text, x.snippet || x.text || '')) * 100);
-    items.sort((a, b) => b.sim - a.sim);
-    if (sample) noteSample(sample, {ocr_text: text, ocr_model: 'gemini', results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
+    const items = matches(data, text);
+    if (sample) noteSample(sample, {...(known ? {} : {ocr_text: text, ocr_model: 'gemini'}), results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
     last = {canvas, blob, text, items, err, sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
     resultView();
+  }
+
+  /* 4b. 여러 문제 찾기: every problem the reader found, each searched by its text at once; one list with a section
+     per problem (its cut-out, its best matches); 자세히 opens that problem's full result */
+  function cutOf(box) {
+    const sx = Math.round(box.x * photo.width), sy = Math.round(box.y * photo.height), sw = Math.max(1, Math.round(box.w * photo.width)), sh = Math.max(1, Math.round(box.h * photo.height));
+    const c = document.createElement('canvas'); c.width = sw; c.height = sh; c.getContext('2d').drawImage(photo, sx, sy, sw, sh, 0, 0, sw, sh); return c;
+  }
+  async function findAll() {
+    if (!probs || !probs.length) return;
+    const job = busy = {}, started = Date.now(), list = probs.slice(0, 8);
+    waitView(); progress(20, t().searching);
+    const sample = saveSample();
+    let done = 0;
+    const res = await Promise.all(list.map(pb => textSearch(pb.text).then(r => { done++; progress(20 + 70 * done / list.length); return r; })));
+    const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
+    if (job !== busy || root.hidden) return;
+    multi = list.map((pb, i) => {
+      const canvas = cutOf(pb.box), items = res[i].data ? matches(res[i].data, pb.text) : [];
+      return {canvas, text: pb.text, label: pb.label || String(i + 1), items, err: res[i].err || '', sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
+    });
+    noteSample(sample, {results: multi.flatMap(m => m.items.slice(0, 3)).map(x => ({id: x.id, sim: x.sim / 100}))});
+    multiView();
+  }
+  function multiView() {
+    root.classList.add('light'); last = null;
+    const secs = multi.map((m, i) => `<section class="hlsc-mp"><div class="hlsc-mph"><b>${esc(t().problemN(m.label))}</b><button type="button" class="hlsc-link" data-a="one" data-i="${i}">${esc(t().more)} ›</button></div>
+      <button type="button" class="hlsc-shotimg" data-a="one" data-i="${i}"><img src="${m.img}" alt=""></button>
+      ${m.items.length ? m.items.slice(0, 2).map(x => `<a class="hlsc-card hlsc-item" href="#/learn/physics/search?${esc(new URLSearchParams({q: m.text.replace(/\s+/g, ' ').trim().slice(0, 180), open: x.id}))}" data-a="leave" data-id="${esc(x.id)}"><div class="txt">${esc(String(x.snippet || '').slice(0, 300))}</div>
+        <div class="meta"><b>${esc(x.sim >= 85 ? t().same : t().similar)}</b><span>${esc(t().sim)} ${x.sim}%</span><span class="go">${esc(t().open)} ›</span></div></a>`).join('') : `<p class="hlsc-n">${esc(m.err ? t().fail : t().noneShort)}</p>`}</section>`).join('');
+    root.innerHTML = `<div class="hlsc-head">${closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
+      <div class="hlsc-res"><p class="hlsc-n">${esc(t().allHead(multi.length))}</p>${secs}</div>`;
+    if (typeof archiveMath === 'function') try { archiveMath(root.querySelector('.hlsc-res')); } catch (e) {}
   }
 
   /* 5. the results: the cut-out problem on top, 풀이 검색 and AI 해설 tabs, the question card and the matches */
@@ -453,7 +602,7 @@
     const body = L.tab === 'ai'
       ? `<div class="hlsc-card hlsc-ai"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().aiHead)}</b><p>${esc(t().aiText)}</p><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().aiBtn)}</button></div>`
       : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>${L.err === 'login' ? `<a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none;margin:0 0 14px">${esc(t().loginBtn)}</a>` : ''}` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>`}${askCard}${found}`;
-    root.innerHTML = `<div class="hlsc-head">${closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
+    root.innerHTML = `<div class="hlsc-head">${multi ? `<button type="button" class="hlsc-ic" data-a="list" aria-label="${esc(t().allHead(multi.length))}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>` : closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
       <div class="hlsc-res"><button type="button" class="hlsc-shotimg" data-a="expand" aria-label="${esc(t().expand)}"><img src="${L.img}" alt=""><i>${I.exp}</i></button>
       <div class="hlsc-tabs" role="tablist"><button type="button" role="tab" data-tab="find" aria-selected="${L.tab === 'find'}">${esc(t().tabFind)}</button><button type="button" role="tab" data-tab="ai" aria-selected="${L.tab === 'ai'}">${esc(t().tabAi)}</button></div>
       ${body}</div>`;
@@ -515,8 +664,12 @@
     if (act === 'close') close();
     else if (act === 'shoot') shoot();
     else if (act === 'capture') root.querySelector('.hlsc-cap')?.click();
-    else if (act === 'retake' || act === 'again') { last = null; cameraView(); }
+    else if (act === 'retake' || act === 'again') { last = null; multi = null; probs = null; locJob = null; cameraView(); }
     else if (act === 'go') mode === 'find' ? find() : explain();
+    else if (act === 'all') findAll();
+    else if (act === 'pick') pick(probs && probs[+a.dataset.i]);
+    else if (act === 'one') { last = multi && multi[+a.dataset.i]; if (last) resultView(); }
+    else if (act === 'list') { if (multi) multiView(); }
     else if (act === 'ai') explain(last && last.blob);
     else if (act === 'ask') askSheet();
     else if (act === 'askTeacher') teacherForm();
@@ -533,7 +686,7 @@
   }
   function close(leaving) {
     if (!root || root.hidden) return;
-    stopCam(); busy = null; root.hidden = true; root.innerHTML = ''; photo = null; crop = null; root.classList.remove('light');
+    stopCam(); busy = null; root.hidden = true; root.innerHTML = ''; photo = null; crop = null; probs = null; multi = null; locJob = null; sampleP = null; root.classList.remove('light');
     document.documentElement.classList.remove('hlsc-on');
     if (pushed) { pushed = false; if (!leaving) { try { history.back(); } catch (e) {} } }
   }

@@ -15,7 +15,7 @@ function setup(){
   const opts={HttpError:H,needUser:u=>{if(!u)throw new H(401,'login_required');return u;},limit:async()=>{},now:()=>clock.t};
   const study=createStudyRouter(opts),inbox=createInboxRouter(opts);
   const call=(m,path,body,me)=>study(path,m,body||{},me,env);
-  const box=(m,path,me)=>inbox(path,m,{},me,env);
+  const box=(m,path,me,body={})=>inbox(path,m,body,me,env);
   return {db,clock,call,box};
 }
 const A={id:1},B={id:2},C={id:3};
@@ -66,11 +66,33 @@ test('inbox: comments, replies and tokens, new until read',async()=>{
     INSERT INTO lab_ledger VALUES(1,1,0.1,'achievement',${t-100});`);
   await assert.rejects(box('GET','/api/me/inbox',null),{status:401});
   let r=await box('GET','/api/me/inbox',A);
-  assert.equal(r.tokens,2.5);assert.deepEqual(r.items.map(x=>x.kind),['token','reply','comment']);assert.equal(r.unread,3);
+  assert.equal(r.tokens,2.5);assert.deepEqual(r.items.map(x=>x.kind),['token','reply','comment']);assert.equal(r.unread,2,'token history is not a notification');
   assert.equal(r.items[1].who,'c');assert.equal(r.items[0].delta,0.1);
   await box('POST','/api/me/inbox/read',A);clock.t+=10;
   r=await box('GET','/api/me/inbox',A);assert.equal(r.unread,0);assert.equal(r.items.length,3);
   assert.equal((await box('GET','/api/me/inbox',B)).items.length,2,'comments on b\'s post');assert.equal((await box('GET','/api/me/inbox',C)).items.length,0,'only the member\'s own');
+});
+test('inbox: one notification hidden, then all cleared; token history stays',async()=>{
+  const {db,clock,box}=setup(),t=clock.t;
+  db.exec(`CREATE TABLE posts(id INTEGER PRIMARY KEY,board TEXT,tag TEXT,user_id INTEGER,title TEXT,body TEXT,created_at INTEGER);
+    CREATE TABLE user_achievements(user_id INTEGER,ach_id TEXT,earned_at INTEGER);
+    CREATE TABLE lab_ledger(id INTEGER PRIMARY KEY,user_id INTEGER,delta REAL,reason TEXT,created_at INTEGER);
+    INSERT INTO posts VALUES(1,'free','notice',9,'점검 안내','x',${t-50});
+    INSERT INTO user_achievements VALUES(1,'rank1',${t-30}),(1,'rank2',${t-20});
+    INSERT INTO lab_ledger VALUES(1,1,0.1,'achievement',${t-10});`);
+  let r=await box('GET','/api/me/inbox',A);
+  assert.deepEqual(r.items.map(x=>x.kind),['token','achievement','achievement','notice']);
+  const key=r.items.find(x=>x.ach_id==='rank2').key;
+  await assert.rejects(box('POST','/api/me/inbox/hide',A,{keys:[]}),{status:400});
+  await box('POST','/api/me/inbox/hide',A,{keys:[key]});
+  r=await box('GET','/api/me/inbox',A);
+  assert.deepEqual(r.items.map(x=>x.ach_id||x.kind),['token','rank1','notice']);
+  assert.equal((await box('GET','/api/me/inbox',B)).items.length,1,'another member still sees the notice');
+  clock.t+=5;await box('POST','/api/me/inbox/clear',A);
+  r=await box('GET','/api/me/inbox',A);
+  assert.deepEqual(r.items.map(x=>x.kind),['token'],'token history stays');assert.equal(r.unread,0);
+  db.exec(`INSERT INTO user_achievements VALUES(1,'rank3',${clock.t+10})`);clock.t+=20;
+  r=await box('GET','/api/me/inbox',A);assert.deepEqual(r.items.filter(x=>x.kind!=='token').map(x=>x.ach_id),['rank3'],'later ones still come');
 });
 test('inbox: site notices and earned achievements',async()=>{
   const {db,clock,box}=setup(),t=clock.t;

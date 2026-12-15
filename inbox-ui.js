@@ -3,7 +3,10 @@
    achievements, comments on the member's posts and replies, class posts and assignments — and what this device knows
    by itself (ctx.local(): a streak about to break tonight, achievements earned here). Guests get the device's ones.
    Tokens (⚡N, signed in): the balance, ways to earn, what tokens are spent on, and the history.
-   The bell carries a dot while something is new; opening the notifications marks them read.
+   The bell carries a dot while something is new; opening the notifications marks them read. The list filters by kind,
+   and each notification can be deleted (× on the row), or all at once (모두 지우기): the account's through
+   POST /api/me/inbox/hide and /clear, this device's in localStorage.
+   ctx.api is the community's cmApi, which adds the /api prefix itself.
    index.html calls HL_INBOX.init({api, signedIn, lang, local, achTitle}) once; the header refreshes on page changes,
    on return to the tab and every few minutes. */
 (function(){
@@ -18,7 +21,7 @@
       spend:[['서술형 답안 채점','한 번에','0.1','','clip'],['실전 모드 응시','시험마다 안내된 만큼','·','','doc']],
       guestTok:'로그인하면 토큰을 모으고 쓸 수 있어요.',
       reasons:{checkin:'출석 보상',achievement:'업적 보상',grade:'서술형 채점',start:'실전 모드 응시',refund:'환불',grant:'지급',purchase:'구매',ad:'광고 보상',cancel:'취소',monthly:'월별문제 보상',invite:'초대 보상'},
-      ago:{now:'방금',m:'분 전',h:'시간 전',d:'일 전'},err:'불러오지 못했어요. 잠시 후 다시 열어 주세요.'},
+      ago:{now:'방금',m:'분 전',h:'시간 전',d:'일 전'},err:'불러오지 못했어요. 잠시 후 다시 열어 주세요.',loading:'불러오는 중…',retry:'다시 시도',del:'삭제',clearAll:'모두 지우기',clearAsk:'알림을 모두 지울까요?',filters:{all:'전체',talk:'댓글',class:'학급',ach:'업적',notice:'공지'},noneHere:'이 종류의 알림이 없어요.'},
     en:{bell:'Notifications',tokens:'My tokens',none:'No notifications.',guest:'Sign in to get notices, comments and class news here too.',loginGo:'Sign in',close:'Close',back:'Back',
       comment:'{who} commented on your post',tutor:'A photo question was assigned to you',reply:'{who} replied to your comment',class:'New post in {title}',assignment:'New assignment in {title}',
       notice:'Notice',achievement:'Achievement: {title}',streak:'Your {n}-day streak ends today',streakSub:'Solve one problem before midnight to keep it.',
@@ -27,9 +30,14 @@
       spend:[['Written-answer grading','Each time','0.1','','clip'],['Timed exam','As shown for each exam','·','','doc']],
       guestTok:'Sign in to earn and spend tokens.',
       reasons:{checkin:'Check-in',achievement:'Achievement',grade:'Written grading',start:'Timed exam',refund:'Refund',grant:'Granted',purchase:'Purchase',ad:'Ad reward',cancel:'Cancelled',monthly:'Monthly problem',invite:'Invite'},
-      ago:{now:'just now',m:' min ago',h:' h ago',d:' d ago'},err:'Could not load. Please try again in a moment.'}};
+      ago:{now:'just now',m:' min ago',h:' h ago',d:' d ago'},err:'Could not load. Please try again in a moment.',loading:'Loading…',retry:'Try again',del:'Delete',clearAll:'Clear all',clearAsk:'Clear all notifications?',filters:{all:'All',talk:'Comments',class:'Classes',ach:'Achievements',notice:'Notices'},noneHere:'Nothing of this kind.'}};
   const READ_KEY='hlInboxRead';
-  let C=null,data=null,busy=null,lastAt=0;
+  let C=null,data=null,busy=null,lastAt=0,failed=false,filter='all';
+  const HIDE_KEY='hlInboxHidden',CLEAR_KEY='hlInboxCleared';
+  const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+  const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  const localKey=x=>`l:${x.kind}:${x.ach_id||x.n||''}:${x.at}`;
+  const KINDS={talk:['comment','reply','tutor'],class:['class','assignment'],ach:['achievement'],notice:['notice']};
   const L=()=>T[C&&C.lang()==='en'?'en':'ko'];
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const fmtTok=v=>{const n=Math.round((Number(v)||0)*10)/10;return Number.isInteger(n)?String(n):n.toFixed(1);};
@@ -57,7 +65,8 @@
   /* this device's own notifications, merged with the account's (an achievement the account already lists is not repeated) */
   function localItems(){
     let v=[];try{v=(C.local&&C.local())||[];}catch(e){v=[];}
-    const read=localRead();return v.filter(x=>x&&Number.isFinite(x.at)).map(x=>({...x,local:true,new:x.at>read}));
+    const read=localRead(),hid=new Set(lsGet(HIDE_KEY,[])),cleared=Number(lsGet(CLEAR_KEY,0))||0;
+    return v.filter(x=>x&&Number.isFinite(x.at)&&x.at>cleared).map(x=>({...x,local:true,key:localKey(x),new:x.at>read})).filter(x=>!hid.has(x.key));
   }
   function notes(){
     const loc=localItems(),srv=(data?.items||[]).filter(x=>x.kind!=='token');
@@ -87,7 +96,7 @@
     if(!C.signedIn()){data=null;paintHead();return;}
     if(!force&&Date.now()-lastAt<60000){paintHead();return;}
     if(busy)return busy;
-    busy=C.api('GET','/api/me/inbox').then(r=>{data=r;lastAt=Date.now();paintHead();return r;},()=>{paintHead();return null;}).finally(()=>{busy=null;});
+    busy=C.api('GET','/me/inbox').then(r=>{data=r;failed=false;lastAt=Date.now();paintHead();return r;},()=>{failed=true;paintHead();return null;}).finally(()=>{busy=null;});
     return busy;
   }
   function itemHtml(x){
@@ -100,21 +109,41 @@
     else if(x.kind==='streak'){text=esc(t.streak.replace('{n}',x.n|0));sub=t.streakSub;href='#/learn/practice';icon=badge('flame');cls=' warn';}
     else if(x.kind==='token'){const n=Number(x.delta)||0;text=esc((n>=0?t.tokIn:t.tokOut).replace('{n}',fmtTok(n)));sub=t.reasons[x.reason]||x.reason;icon=badge('bolt');}
     const inner=`${icon}<span class="hlib-tx"><b>${text}</b>${sub?`<small>${esc(sub)}</small>`:''}<time>${esc(ago(x.at))}</time></span>`;
-    return `<li class="${x.new?'new':''}${cls}">${href?`<a href="${href}" data-ib-close>${inner}</a>`:`<div>${inner}</div>`}</li>`;
+    const del=x.key&&x.kind!=='token'?`<button type="button" class="hlib-del" data-ib-del="${esc(x.key)}" aria-label="${esc(L().del)}">×</button>`:'';
+    return `<li class="${x.new?'new':''}${cls}">${href?`<a href="${href}" data-ib-close>${inner}</a>`:`<div>${inner}</div>`}${del}</li>`;
   }
   function page(){
     let dlg=document.getElementById('hlInboxDlg');
     if(!dlg){dlg=document.createElement('dialog');dlg.id='hlInboxDlg';dlg.className='hlib-dlg';document.body.append(dlg);
-      dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-ib-close]')){dlg.close();return;}
+      dlg.addEventListener('click',e=>{
+        const d=e.target.closest('[data-ib-del]');if(d){e.preventDefault();e.stopPropagation();removeItems([d.dataset.ibDel]);paintBell(dlg);paintHead();return;}
+        const f=e.target.closest('[data-ib-filter]');if(f){filter=f.dataset.ibFilter;paintBell(dlg);return;}
+        if(e.target.closest('[data-ib-clear]')){if(confirm(L().clearAsk)){removeItems(null);filter='all';paintBell(dlg);paintHead();}return;}
+        if(e.target.closest('[data-ib-retry]')){refresh(true).then(()=>paintBell(dlg));paintBell(dlg);return;}
+        if(e.target===dlg||e.target.closest('[data-ib-close]')){dlg.close();return;}
         const tb=e.target.closest('[data-ib-tab]');if(tb){dlg.dataset.tab=tb.dataset.ibTab;paintTok(dlg);}});}
     return dlg;
   }
   const top=title=>`<header class="hlib-top"><button type="button" class="hlib-back" data-ib-close aria-label="${esc(L().back)}">${backSvg}</button><h2>${esc(title)}</h2><span></span></header>`;
   function paintBell(dlg){
-    const t=L(),list=notes();
+    const t=L(),all=notes(),list=filter==='all'?all:all.filter(x=>(KINDS[filter]||[]).includes(x.kind));
     const guest=C.signedIn()?'':`<p class="hlib-guest">${esc(t.guest)} <a href="#/login" data-ib-close>${esc(t.loginGo)} →</a></p>`;
-    const err=C.signedIn()&&!data?`<p class="hlib-guest">${esc(t.err)}</p>`:'';
-    dlg.innerHTML=top(t.bell)+`<div class="hlib-body">${guest}${err}${list.length?`<ul class="hlib-list">${list.map(itemHtml).join('')}</ul>`:`<div class="hlib-none">${docSvg}<p>${esc(t.none)}</p></div>`}</div>`;
+    const state=!C.signedIn()||data?'':failed&&!busy?`<p class="hlib-guest">${esc(t.err)} <button type="button" class="hlib-link" data-ib-retry>${esc(t.retry)}</button></p>`:`<p class="hlib-guest">${esc(t.loading)}</p>`;
+    const chips=Object.entries(t.filters).map(([k,n])=>`<button type="button" data-ib-filter="${k}" aria-pressed="${k===filter}">${esc(n)}</button>`).join('');
+    const tools=all.length?`<div class="hlib-tools"><div class="hlib-chips">${chips}</div><button type="button" class="hlib-link" data-ib-clear>${esc(t.clearAll)}</button></div>`:'';
+    const right=`<span></span>`;
+    dlg.innerHTML=top(t.bell).replace('<span></span></header>',right+'</header>')+`<div class="hlib-body">${guest}${state}${tools}${list.length?`<ul class="hlib-list">${list.map(itemHtml).join('')}</ul>`:`<div class="hlib-none">${docSvg}<p>${esc(all.length?t.noneHere:t.none)}</p></div>`}</div>`;
+  }
+  /* delete one (or, with keys = null, all): the account's on the server, this device's here */
+  function removeItems(keys){
+    const now=Math.floor(Date.now()/1000);
+    if(keys===null){lsSet(CLEAR_KEY,now);lsSet(HIDE_KEY,[]);
+      if(data)data.items=data.items.filter(x=>x.kind==='token');
+      if(C.signedIn())return C.api('POST','/me/inbox/clear',{}).catch(()=>{});return Promise.resolve();}
+    const srv=keys.filter(k=>!k.startsWith('l:')),loc=keys.filter(k=>k.startsWith('l:'));
+    if(loc.length)lsSet(HIDE_KEY,[...new Set([...lsGet(HIDE_KEY,[]),...loc])].slice(-200));
+    if(data)data.items=data.items.filter(x=>!keys.includes(x.key));
+    return srv.length&&C.signedIn()?C.api('POST','/me/inbox/hide',{keys:srv}).catch(()=>{}):Promise.resolve();
   }
   function paintTok(dlg){
     const t=L(),tab=dlg.dataset.tab||'earn';
@@ -136,7 +165,7 @@
     if(which==='bell'){try{localStorage.setItem(READ_KEY,String(Math.floor(Date.now()/1000)));}catch(e){}}
     const done=()=>{if(which==='bell'&&data)data.items.forEach(x=>{if(x.kind!=='token')x.new=false;});paintHead();};
     if(C.signedIn())refresh(true).then(()=>{if(dlg.open&&dlg.dataset.view===which)paint();
-      if(which==='bell'&&data?.unread)C.api('POST','/api/me/inbox/read',{}).then(()=>{if(data)data.unread=0;done();},()=>{});else done();});
+      if(which==='bell'&&data?.unread)C.api('POST','/me/inbox/read',{}).then(()=>{if(data)data.unread=0;done();},()=>{});else done();});
     else done();
   }
   function init(ctx){

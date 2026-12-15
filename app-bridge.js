@@ -163,7 +163,7 @@
   var CSS = ":root{--as-ink:#fff;--as-sub:#d8d0f2;--as-line:rgba(255,255,255,.22);--as-acc:#fff;--as-card:#fff}"
     + ".app-start{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);color:var(--as-ink);font-family:var(--sans,system-ui,sans-serif);overflow:hidden}"
     + ".app-start .as-pane{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 24px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}"
-    + ".as-logo{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);display:grid;place-items:center;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both}.as-logo img{width:94px;height:94px;border-radius:50%}"
+    + ".as-logo{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;animation:asPop .6s cubic-bezier(.2,1.4,.4,1) both}.as-logo img{display:block;width:100%;height:100%;transform:scale(1.04)}"
     + ".app-start .as-name{margin:14px 0 0;font-family:var(--serif,Georgia,serif);font-size:36px;line-height:1.1;font-weight:700;color:var(--as-ink);animation:asUp .45s .15s ease both}"
     + ".app-start .as-tag{margin:0;font-size:17px;color:var(--as-sub);animation:asUp .45s .25s ease both}"
     + ".as-links{display:flex;justify-content:center;gap:22px;margin-top:16px}.as-links a{color:#e6e0fa;font-size:15px;text-decoration:none;padding:6px 2px}"

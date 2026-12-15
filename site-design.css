@@ -2270,6 +2270,13 @@ html.in-app #lang-picker{display:none!important}   /* the website keeps it; the 
 html[data-theme=dark] .hlib-ic{filter:saturate(.9) brightness(.9)}.hlib-tx{display:grid;gap:3px;min-width:0;flex:1}.hlib-tx b{font-weight:600;font-size:15px;line-height:1.4}
 .hlib-tx small{color:var(--ds-muted,#777);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hlib-tx time{color:var(--ds-muted,#888);font-size:12px}
 .hlib-tag{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--accent,#5b3fd1);color:#fff;font-size:11.5px;vertical-align:1px}
+.hlib-tools{display:flex;align-items:center;gap:8px;padding:4px 16px 10px}.hlib-chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.hlib-chips::-webkit-scrollbar{display:none}
+.hlib-chips button{flex:none;border:1px solid var(--ds-line,#e2e0ea);background:none;color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}
+.hlib-chips button[aria-pressed=true]{background:var(--accent,#5b3fd1);border-color:transparent;color:#fff}
+.hlib-link{flex:none;border:0;background:none;color:var(--accent,#5b3fd1);font:inherit;font-size:13px;font-weight:600;padding:6px 4px;cursor:pointer}
+.hlib-list li{position:relative}.hlib-list li>a,.hlib-list li>div{padding-right:48px!important}
+.hlib-del{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--ds-muted,#999);font-size:20px;line-height:1;cursor:pointer}
+.hlib-del:hover{background:var(--ds-soft,#f1f0f5)}
 .hlib-guest{margin:6px 20px 10px;padding:12px 14px;border-radius:12px;background:var(--ds-soft,#f1f0f5);font-size:13.5px;line-height:1.55;color:var(--ds-muted,#666)}
 .hlib-none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--ds-muted,#888);font-size:15px;padding:40px 24px;text-align:center}
 .hlib-none p{margin:0;line-height:1.6}.hlib-doc{width:48px;height:48px;color:var(--ds-line,#dedde5)}

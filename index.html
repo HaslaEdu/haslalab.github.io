@@ -2,6 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* the app (its web view says HaslaLabApp): the loading screen drawn before anything else loads, so the launch screen runs straight into it (app-bridge.js takes it over). It sits first in <head>, before the style sheets: a first launch after install (cold web view, nothing cached) drew nothing until they had all loaded, and the bare window showed black */
+(function(){if(!/HaslaLabApp/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("hlAppBooted")==="1")return;sessionStorage.setItem("hlAppBooted","1");}catch(e){}
+var s=document.createElement("style");s.id="appBootCss";s.textContent=".app-boot{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#1f1835;transition:opacity .35s ease}.app-boot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);opacity:0;animation:abIn .8s .1s ease forwards}.app-boot.out{opacity:0;pointer-events:none}.ab-mark{position:relative;width:150px;height:150px;display:grid;place-items:center}.ab-mark img{width:150px;height:150px;position:relative;z-index:2;animation:abBreath 2.4s .6s ease-in-out infinite}.ab-halo{position:absolute;inset:-6px;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(157,132,224,.38) 0%,rgba(157,132,224,0) 68%);animation:abBreath 2.4s ease-in-out infinite,abIn .5s .15s ease forwards}.ab-orbit{position:absolute;inset:-14px;opacity:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(157,132,224,.55) 80%,#cfe6ff 94%,#fff 97%,rgba(255,255,255,0) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 6px rgba(207,230,255,.9)) drop-shadow(0 0 14px rgba(157,132,224,.7));animation:abSpin 1.25s linear infinite,abIn .5s .15s ease forwards}.ab-mark{position:absolute;left:50%;top:50%;margin:-75px 0 0 -75px}.ab-name{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;opacity:0;margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;letter-spacing:.01em;color:transparent;background:linear-gradient(90deg,#b9addf 0%,#b9addf 40%,#fff 50%,#b9addf 60%,#b9addf 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:abShine 1.8s ease-in-out infinite,abIn .5s .3s ease forwards}@keyframes abIn{to{opacity:1}}@keyframes abSpin{to{transform:rotate(360deg)}}@keyframes abBreath{50%{transform:scale(1.04)}}@keyframes abShine{from{background-position:100% 0}to{background-position:0 0}}@media (prefers-reduced-motion:reduce){.app-boot *,.app-boot::before{animation:none!important;opacity:1!important}}";document.head.appendChild(s);
+var b=document.createElement("div");b.className="app-boot";b.setAttribute("role","status");b.setAttribute("aria-label","HaslaLab");b.innerHTML="<div class=\"ab-mark\"><span class=\"ab-halo\"></span><span class=\"ab-orbit\"></span><img src=\"logo/brand/haslalab-mark.png\" alt=\"\"></div><p class=\"ab-name\">HaslaLab</p>";(document.body||document.documentElement).appendChild(b);window.__hlBoot=b;window.__hlBootAt=Date.now();})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://haslalab-community-edge.haslalab.workers.dev" crossorigin>
 <script id="hlEarlyApi">
@@ -1071,17 +1075,12 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=acf60cd41e0f">
+<link rel="stylesheet" href="site-design.css?v=7ff59fc904d6">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
 </head>
 <body class="hl-site">
-<script>/* the app (its web view says HaslaLabApp): the loading screen drawn before anything else loads, so the launch screen runs straight into it (app-bridge.js takes it over) */
-(function(){if(!/HaslaLabApp/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("hlAppBooted")==="1")return;sessionStorage.setItem("hlAppBooted","1");}catch(e){}
-var s=document.createElement("style");s.id="appBootCss";s.textContent=".app-boot{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#1f1835;transition:opacity .35s ease}.app-boot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#1f1835 0%,#2b2150 55%,#3a2c6b 100%);opacity:0;animation:abIn .8s .1s ease forwards}.app-boot.out{opacity:0;pointer-events:none}.ab-mark{position:relative;width:150px;height:150px;display:grid;place-items:center}.ab-mark img{width:150px;height:150px;position:relative;z-index:2;animation:abBreath 2.4s .6s ease-in-out infinite}.ab-halo{position:absolute;inset:-6px;opacity:0;border-radius:50%;background:radial-gradient(circle,rgba(157,132,224,.38) 0%,rgba(157,132,224,0) 68%);animation:abBreath 2.4s ease-in-out infinite,abIn .5s .15s ease forwards}.ab-orbit{position:absolute;inset:-14px;opacity:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(157,132,224,.55) 80%,#cfe6ff 94%,#fff 97%,rgba(255,255,255,0) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 6px rgba(207,230,255,.9)) drop-shadow(0 0 14px rgba(157,132,224,.7));animation:abSpin 1.25s linear infinite,abIn .5s .15s ease forwards}.ab-mark{position:absolute;left:50%;top:50%;margin:-75px 0 0 -75px}.ab-name{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;opacity:0;margin:0;font:700 26px/1 Georgia,'Times New Roman',serif;letter-spacing:.01em;color:transparent;background:linear-gradient(90deg,#b9addf 0%,#b9addf 40%,#fff 50%,#b9addf 60%,#b9addf 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:abShine 1.8s ease-in-out infinite,abIn .5s .3s ease forwards}@keyframes abIn{to{opacity:1}}@keyframes abSpin{to{transform:rotate(360deg)}}@keyframes abBreath{50%{transform:scale(1.04)}}@keyframes abShine{from{background-position:100% 0}to{background-position:0 0}}@media (prefers-reduced-motion:reduce){.app-boot *,.app-boot::before{animation:none!important;opacity:1!important}}";document.head.appendChild(s);
-var b=document.createElement("div");b.className="app-boot";b.setAttribute("role","status");b.setAttribute("aria-label","HaslaLab");b.innerHTML="<div class=\"ab-mark\"><span class=\"ab-halo\"></span><span class=\"ab-orbit\"></span><img src=\"logo/brand/haslalab-mark.png\" alt=\"\"></div><p class=\"ab-name\">HaslaLab</p>";document.body.appendChild(b);window.__hlBoot=b;window.__hlBootAt=Date.now();})();</script>
-
 <!-- ══════════ FLAG SPRITES ══════════
   태극기 — 대한민국 국기법 시행령 규격
     깃면 3:2 · 태극 지름 = 깃면 너비 ÷ 2 · 경계 곡선은 좌상~우하 대각선 위
@@ -1233,7 +1232,7 @@ var b=document.createElement("div");b.className="app-boot";b.setAttribute("role"
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=b0f0a2eb2dc0"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=4320e970351e"></script>
+<script src="app-bridge.js?v=73f17e3d51e5"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=f72d5a54ddd1"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
@@ -1272,10 +1271,10 @@ var b=document.createElement("div");b.className="app-boot";b.setAttribute("role"
 .ws-share-dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--rule,#d5dbe6);border-radius:14px;color:var(--ink);background:var(--paper,#fff);padding:20px}.ws-share-dialog::backdrop{background:#17203675}.ws-share-dialog form,.ws-share-dialog label{display:grid;gap:8px}.ws-share-dialog label[hidden]{display:none}.ws-share-dialog h2,.ws-share-dialog p{margin:0}.ws-student-paper{width:min(760px,calc(100% - 24px))}.ws-student-paper li{margin:8px 0}.ws-student-paper p{white-space:pre-wrap}.ws-student-paper img{max-width:100%;height:auto;display:block}.ws-share-dialog :is(select,input,textarea){width:100%;font:inherit;color:inherit;padding:7px 8px;border:1px solid var(--rule,#d5dbe6);border-radius:7px;background:var(--paper,#fff)}
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
-<script src="haneul.js?v=ecdc7b6f101b"></script>
-<script src="scan.js?v=2ae0a44e8d69"></script>
+<script src="haneul.js?v=47083a152f1e"></script>
+<script src="scan.js?v=4c497ff01c6e"></script>
 <script src="study-room.js?v=9f342b232583"></script>
-<script src="inbox-ui.js?v=93cca8c67ce6"></script>
+<script src="inbox-ui.js?v=9ff2f02d9ddd"></script>
 <script src="site-tour.js?v=48bb22d431d9"></script>
 <script>
 "use strict";

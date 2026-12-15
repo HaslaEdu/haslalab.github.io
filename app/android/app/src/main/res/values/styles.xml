@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- the app's purple behind the web view until its first frame (a first launch after install is slow): never a black window -->
+        <item name="android:windowBackground">@color/splash_background</item>
     </style>
 
 

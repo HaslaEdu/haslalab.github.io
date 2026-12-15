@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import worker from './src/index.js';
-import { scanPurge, SERVICE_KEEP_SEC } from './src/scan-samples.js';
+import { scanPurge, SERVICE_KEEP_SEC, cleanProblems } from './src/scan-samples.js';
 import { TERMS_VERSION, TRAIN_KEEP_SEC } from './src/consent.js';
 
 function fixture() {
@@ -99,4 +99,25 @@ test('the sweep keeps service copies 90 days and training copies a year; deletin
   const del = await h.req('/me', 'DELETE', null, 'a');
   assert.equal(del.status, 200, await del.clone().text());
   assert.equal(h.files.size, 0); assert.equal(h.sql.prepare('SELECT COUNT(*) AS n FROM scan_samples').get().n, 0);
+});
+
+test('locate keeps the photo like /samples and gives problems only from the reader; boxes are cleaned', async () => {
+  const h = fixture();
+  assert.equal((await h.req('/scan/locate', 'POST', form())).status, 401);
+  const r = await h.req('/scan/locate', 'POST', form(), 'a');
+  assert.equal(r.status, 200, await r.clone().text());
+  const out = await r.json();
+  assert.equal(out.problems, null, 'no reader key: the phone cuts by hand');
+  assert.ok(out.id); assert.equal(h.files.size, 1);
+  const p = cleanProblems([
+    { box_2d: [400, 100, 520, 900], label: '4.37', text: 'Find the potential inside the sphere.' },
+    { box_2d: [10, 10, 12, 12], text: 'tiny box' },
+    { box_2d: [100, 100, 300], text: 'three numbers' },
+    { box_2d: [600, 50, 1400, 950], text: 'past the edge' },
+    { box_2d: [700, 100, 800, 900], text: ' a ' },
+  ]);
+  assert.equal(p.length, 2);
+  assert.deepEqual(p[0].box, { x: 0.1, y: 0.4, w: 0.8, h: 0.12 }); assert.equal(p[0].label, '4.37');
+  assert.equal(p[1].box.y + p[1].box.h, 1, 'clamped to the photo');
+  assert.equal(cleanProblems('x'), null);
 });
