@@ -99,6 +99,15 @@
 .hn:focus-visible{outline:2px solid #5B42AE;outline-offset:2px;border-radius:16px}
 .hn.held{cursor:grabbing;z-index:63}
 .hn.perch{right:auto;bottom:auto;z-index:62;clip-path:inset(-80px -80px 30% -80px)}.hn.perch .hn-shadow{display:none}
+.hn.perch.think .hn-stage{animation:hn-think-bob 1.6s ease-in-out infinite}
+.hn.perch.think [data-part=head]{animation:hn-think-tilt 2.4s ease-in-out infinite}
+.hn.perch.think::after{content:"";position:absolute;left:58%;top:-26px;width:34px;height:22px;border-radius:12px;background:#fff;border:1.5px solid #1d2a48;
+  background-image:radial-gradient(circle,#1d2a48 2.2px,transparent 2.6px),radial-gradient(circle,#1d2a48 2.2px,transparent 2.6px),radial-gradient(circle,#1d2a48 2.2px,transparent 2.6px);
+  background-repeat:no-repeat;background-size:8px 8px;background-position:5px 6px,12px 6px,19px 6px;animation:hn-think-dots 1.2s steps(1) infinite}
+@keyframes hn-think-bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes hn-think-tilt{0%,100%{rotate:0deg}30%{rotate:-7deg}70%{rotate:5deg}}
+@keyframes hn-think-dots{0%{background-size:8px 8px,0 0,0 0}33%{background-size:8px 8px,8px 8px,0 0}66%{background-size:8px 8px,8px 8px,8px 8px}}
+@media(prefers-reduced-motion:reduce){.hn.perch.think .hn-stage,.hn.perch.think [data-part=head],.hn.perch.think::after{animation:none}}
 .hn-rail{display:none;position:absolute;left:0;right:0;top:calc(70% - 19px);height:22px;pointer-events:none}.hn.perch .hn-rail{display:block}.hn.perch [data-part=armL],.hn.perch [data-part=armR]{visibility:hidden}
 /* on a phone the chat fills the screen, so Haneul does not sit on its edge */
 @media(max-width:640px){.hn.perch{display:none!important}}
@@ -423,6 +432,8 @@ html.hn-on .hlai-btn{display:none!important}
     new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
     addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='hl-haneul')return;react(e.data.mood);});
+    /* the chat is writing an answer: perched on the chat, Haneul tilts its head, bobs and shows a thought bubble */
+    addEventListener('hl-ai-busy',e=>{el.classList.toggle('think',!!e.detail?.on);});
     function react(m){lastInput=performance.now();if(m!=='walk')walk=null;
       if(m==='happy'){setMood('happy',1700);hop(170);burst(10);if(Math.random()<0.5)say(pickOne(t().happy),1600);}
       else if(m==='sad'){setMood('sad',2400);nextSweat=0;S.sy.v-=2;say(pickOne(t().sad),2400);}

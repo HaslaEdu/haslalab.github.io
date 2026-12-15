@@ -334,6 +334,8 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     return out;
   }
   let box, log, input, sendBtn, busy = false;
+  /* while an answer is being written, Haneul (haneul.js) shows that it is thinking */
+  const thinking = on => { try { dispatchEvent(new CustomEvent('hl-ai-busy', {detail: {on: !!on}})); } catch {} };
 
   function bubble(role, text, sources, msg) {
     const d = document.createElement('div');
@@ -547,7 +549,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     input.value = '';
     history.push({role: 'user', content: q.slice(0, 2000)});
     save(); paint();
-    busy = true; sendBtn.disabled = true; stopWork = false;
+    busy = true; sendBtn.disabled = true; stopWork = false; thinking(true);
     const run = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), snaps = [], steps = [], says = [];
     const msg = {role: 'assistant', content: '', work: {run, kind: agent.kind, lines: [], live: true}};
     const live = bubble('a', W.plan, null, msg);
@@ -583,7 +585,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     msg.content = [...says, end].filter(Boolean).join('\n\n') || W.done;
     if (msg.work.lines.length && snaps.length) runs.set(run, snaps);
     history.push(msg); save(); paint();
-    busy = false; sendBtn.disabled = false; input.focus();
+    busy = false; sendBtn.disabled = false; input.focus(); thinking(false);
   }
   /* ── photos ────────────────────────────────────────────────────────────────────────────────────────────────
      Each picture is drawn on a canvas at most PIC_SIDE px on its long side and saved as WebP (JPEG where the browser
@@ -674,7 +676,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
     const mine = {role: 'user', content: q.slice(0, 4000), ...(sending.length ? {photos: sending.map(p => p.thumb)} : {})};
     history.push(mine);
     save(); paint();
-    busy = true; sendBtn.disabled = true;
+    busy = true; sendBtn.disabled = true; thinking(true);
     const live = bubble('a', t().wait);
     let text = '', final = null, failed = null, timer = 0;
     const draw = () => { timer = 0; live.innerHTML = rich(text.replace(/^\s+/, '')); log.scrollTop = log.scrollHeight; };
@@ -705,7 +707,7 @@ html[data-theme="dark"] .hlai-m.a{background:rgba(255,255,255,.07)}
       history.pop(); save();
       /* the photos come back to the input, so they can be sent again */
       if (sending.length && !pics.length) { pics = sending; if (!input.value) input.value = q === t().picAsk ? '' : q; }
-    } finally { busy = false; paintPics(); input.focus(); }
+    } finally { busy = false; paintPics(); input.focus(); thinking(false); }
   }
   /* the on-screen keyboard: how much of the bottom of the window it covers, so the input stays above it */
   const vv = window.visualViewport, keyboard = () => { if (!vv) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); box.style.setProperty('--hlai-kb', (kb > 60 ? kb : 0) + 'px'); };
