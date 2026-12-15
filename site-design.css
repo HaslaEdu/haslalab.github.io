@@ -653,11 +653,11 @@ html[data-theme="dark"] body.hl-site .hlx-done{color:#6fcf97}
   #hlxTabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
   #hlxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   #hlxTabs a[aria-current="page"]{color:var(--hlx-acc);font-weight:600}
-  #hlxTabs .hlx-cam{align-self:center;padding:0}
-  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16)}
-  #hlxTabs .hlx-cam svg{width:23px;height:23px;stroke-width:1.9}
+  #hlxTabs .hlx-cam{gap:1px}
+  #hlxTabs .hlx-cam i{display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--hlx-acc);color:#fff;box-shadow:0 0 0 3px var(--hlx-card),0 2px 8px rgba(0,0,0,.16)}
+  #hlxTabs .hlx-cam svg{width:22px;height:22px;stroke-width:1.9}
   #hlxTabs .hlx-cam:active i{transform:scale(.94)}
-  #hlxTabs .hlx-cam span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #hlxTabs .hlx-cam span{font:inherit}
   html.hlx-has-tabs body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   html.hlx-has-tabs .hlai-btn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 }
@@ -1797,7 +1797,7 @@ body.hl-site .pp-settings .pp-chips{margin:var(--s2) 0}
 body.hl-site .mark .mk-t{display:inline-flex;flex-direction:column;line-height:1}
 body.hl-site .mark .mk-t em{display:block;margin:3px 0 0;padding:0;font:600 8.5px/1 var(--sans);font-style:normal;letter-spacing:.14em;color:var(--muted)}
 @media(max-width:640px){body.hl-site .mark .mk-t em{font-size:8px;letter-spacing:.12em}
-  html.hlx-has-tabs #hlxTabs a{font-size:10px}}
+  html.hlx-has-tabs #hlxTabs a,html.hlx-has-tabs #hlxTabs button{font-size:10px}}
 body.hl-site .set-nav .set-about{margin-top:var(--s3);opacity:.92}body.hl-site .set-nav .set-about .ds-row span{font-size:var(--t-sm)}
 body.hl-site .pp-step{margin:0 0 var(--s4);padding:0;border:0;min-width:0}
 body.hl-site .pp-step legend{margin-bottom:var(--s2);padding:0;font-weight:650;font-size:var(--t-sm)}
