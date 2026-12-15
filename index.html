@@ -1273,7 +1273,7 @@ var b=document.createElement("div");b.className="app-boot";b.setAttribute("role"
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=ecdc7b6f101b"></script>
-<script src="scan.js?v=2fc8bdf1680f"></script>
+<script src="scan.js?v=7f23408a3309"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=93cca8c67ce6"></script>
 <script src="site-tour.js?v=48bb22d431d9"></script>
@@ -10713,17 +10713,18 @@ function cmTutorQueue(force){
   if(!force&&cm.tq&&cm.tq.uid===cm.me.id&&Date.now()-(cm.tqAt||0)<60000)return Promise.resolve(cm.tq);
   return cmApi("GET","/tutor/queue").then(r=>{cm.tq={...r,uid:cm.me.id};cm.tqAt=Date.now();return cm.tq;},()=>null);
 }
-const CMTU={ko:{h:"받은 사진 질문",sub:"내 언어로 올라온 사진 질문이에요. 나에게 배정된 질문이 먼저 보여요.",mine:"나에게 배정",open:"열린 질문",done:"답변함",none:"아직 받은 질문이 없어요.",no:"선생님 인증이나 올림피아드 메달 뱃지가 있는 회원이 받는 질문함이에요.",n:"{n}개 대기",lang:{ko:"한국어",en:"영어"}},
-  en:{h:"Photo questions for you",sub:"Photo questions in your language. The ones assigned to you come first.",mine:"Assigned to you",open:"Open",done:"Answered",none:"No questions yet.",no:"This list is for verified teachers and members with an olympiad medal badge.",n:"{n} waiting",lang:{ko:"Korean",en:"English"}}};
+const CMTU={ko:{h:"받은 사진 질문",sub:"내가 읽는 언어(설정한 언어와 내 나라 언어)로 올라온 사진 질문이에요. 나에게 배정된 질문이 먼저 보여요.",mine:"나에게 배정",open:"열린 질문",done:"답변함",none:"아직 받은 질문이 없어요.",no:"선생님 인증이나 올림피아드 메달 뱃지가 있는 회원이 받는 질문함이에요.",n:"{n}개 대기"},
+  en:{h:"Photo questions for you",sub:"Photo questions in the languages you read (your site language and your country's). The ones assigned to you come first.",mine:"Assigned to you",open:"Open",done:"Answered",none:"No questions yet.",no:"This list is for verified teachers and members with an olympiad medal badge.",n:"{n} waiting"}};
+const cmLangName=c=>{try{return new Intl.DisplayNames([document.documentElement.lang||"en"],{type:"language"}).of(c)||c;}catch(e){return c;}};
 async function cmTutor(root,alive=()=>true){
   const L=CMTU[lang]||CMTU.en;
   root.innerHTML=`<div class="cmpanel"><p class="cmempty">…</p></div>`;
   const q=await cmTutorQueue(true); if(!alive())return;
   if(!q||!q.tutor){root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 8px">${L.h}</h2><p class="cmempty">${L.no}</p></div>`;return;}
   const rows=q.items.map(x=>`<li style="padding:12px 4px;border-bottom:1px solid var(--grid-fine)"><a href="#/community/post/${+x.post_id}" style="display:block;text-decoration:none;color:inherit">
-    <span class="cmtu-tag${x.mine?" mine":""}">${x.answered?L.done:x.mine?L.mine:L.open}</span> <b>${esc(x.title)}</b>
+    <span class="cmtu-tag${x.mine?" mine":""}">${x.answered?L.done:x.mine?L.mine:L.open}</span>${(q.langs||[]).length>1&&x.lang?`<span class="cmtu-tag">${esc(cmLangName(x.lang))}</span>`:""} <b>${esc(x.title)}</b>
     <small style="display:block;opacity:.7;margin-top:4px">${cmTime(x.at)} · 💬 ${x.n_comments|0}</small></a></li>`).join("");
-  root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 4px">${L.h} <small style="font-weight:500;opacity:.7">· ${esc(L.lang[q.lang]||q.lang)}</small></h2><p style="margin:0 0 10px;opacity:.75">${L.sub}</p>
+  root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 4px">${L.h} <small style="font-weight:500;opacity:.7">· ${esc((q.langs||[q.lang]).map(cmLangName).join(", "))}</small></h2><p style="margin:0 0 10px;opacity:.75">${L.sub}</p>
     ${rows?`<ul style="list-style:none;margin:0;padding:0">${rows}</ul>`:`<p class="cmempty">${L.none}</p>`}</div>`;
 }
 async function cmRight(where,alive=()=>true){

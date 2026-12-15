@@ -1,13 +1,14 @@
 /* Photo questions for tutors (the camera search's 질문하기 → 선생님·메달리스트). A tutor is a member with an active
    'teacher' entitlement (growth.js, verified teacher) or an approved olympiad medal (olympiad-badges.js: gold, silver
-   or bronze). A question goes to a tutor who reads the asker's language: the post's language (posts.lang) against the
-   tutor's reading language (learner_profile.ui_lang, or ko for a Korean account and en for another country when the
-   member never chose one). Among those, the one with the fewest questions in the last 7 days; ties at random.
+   or bronze). A question goes to a tutor who reads the asker's language: the post's language (posts.lang, any of the
+   site's languages) against the tutor's languages: the one they read the site in (learner_profile.ui_lang) and the
+   main language of their country (the same table as purpose.js on the site), English when neither is known.
+   Among those, the one with the fewest questions in the last 7 days; ties at random.
    With nobody in that language the question waits in the language's open list, which every tutor of that language
    sees; a question nobody answered in a day goes to the open list too.
    Routes (signed in):
      POST /api/tutor/ask {post_id}  → {lang, tutor:{nickname}|null, tutors}   (the asker, once per Q&A post)
-     GET  /api/tutor/queue          → {tutor:false} | {tutor:true, lang, items:[{post_id,title,at,mine,n_comments,photo}]}
+     GET  /api/tutor/queue          → {tutor:false} | {tutor:true, lang, langs, items:[{post_id,title,at,lang,mine,n_comments,answered}]}
    The tutor's inbox (inbox.js) shows the questions assigned to them. */
 export const TUTOR_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS tutor_assign (
@@ -31,16 +32,22 @@ export const tutorDeletion = (env, userId) => [
   env.DB.prepare('DELETE FROM tutor_assign WHERE asker_id=?').bind(userId),
   env.DB.prepare('UPDATE tutor_assign SET tutor_id=NULL WHERE tutor_id=?').bind(userId),
 ];
-/* the language a member reads in: the one they chose, else ko for a Korean account, else en */
-export function readerLang(row) {
-  const l = String(row?.ui_lang || '').toLowerCase();
-  if (l) return l;
-  const c = String(row?.country || '').toUpperCase();
-  return c === 'KR' || !c ? 'ko' : 'en';
+/* a country's main language among the site's (purpose.js COUNTRY_LANG); English elsewhere */
+export const COUNTRY_LANG = Object.freeze({KR:'ko',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',VE:'es',EC:'es',GT:'es',CU:'es',BO:'es',DO:'es',HN:'es',PY:'es',SV:'es',NI:'es',CR:'es',PA:'es',UY:'es',
+  FR:'fr',BE:'fr',SN:'fr',CI:'fr',DE:'de',AT:'de',CH:'de',LI:'de',BR:'pt',PT:'pt',AO:'pt',MZ:'pt',RU:'ru',BY:'ru',KZ:'ru',KG:'ru',JP:'ja',CN:'zh',SG:'en',TW:'zh',HK:'zh',MO:'zh',
+  VN:'vi',ID:'id',IN:'en',BD:'bn',SA:'ar',AE:'ar',EG:'ar',JO:'ar',QA:'ar',KW:'ar',BH:'ar',OM:'ar',MA:'ar',DZ:'ar',TN:'ar',IQ:'ar',LB:'ar'});
+/* the languages a member reads: the site language they chose and their country's; English when neither is known */
+export function readerLangs(row) {
+  const out = new Set(), l = String(row?.ui_lang || '').toLowerCase().split('-')[0], c = String(row?.country || '').toUpperCase();
+  if (l) out.add(l);
+  if (c) out.add(COUNTRY_LANG[c] || 'en');
+  if (!out.size) out.add('en');
+  return [...out];
 }
+export const readerLang = row => readerLangs(row)[0];
 /* the tutor to ask: same language, fewest recent questions, ties by the random number given (0 ≤ rnd < 1) */
 export function pickTutor(tutors, lang, askerId, rnd = Math.random()) {
-  const same = tutors.filter(x => x.id !== askerId && readerLang(x) === lang);
+  const same = tutors.filter(x => x.id !== askerId && readerLangs(x).includes(lang));
   if (!same.length) return null;
   const least = Math.min(...same.map(x => x.load | 0));
   const tied = same.filter(x => (x.load | 0) === least);
@@ -93,7 +100,7 @@ export function createTutorRouter({ HttpError, needUser, now, limit }) {
       if (post.user_id !== me.id) throw new HttpError(403, 'forbidden');
       if (post.board !== 'qna') bad('bad_board');
       const lang = String(post.lang || 'ko');
-      const list = await tutors(env, t), same = list.filter(x => x.id !== me.id && readerLang(x) === lang).length;
+      const list = await tutors(env, t), same = list.filter(x => x.id !== me.id && readerLangs(x).includes(lang)).length;
       const had = await env.DB.prepare('SELECT ta.tutor_id,u.nickname FROM tutor_assign ta LEFT JOIN users u ON u.id=ta.tutor_id WHERE ta.post_id=?').bind(id).first();
       if (had) return { lang, tutor: had.nickname ? { nickname: had.nickname } : null, tutors: same };
       await limit(env, 'tutor-ask:' + me.id, ASKS_PER_DAY, 86400);
@@ -105,14 +112,14 @@ export function createTutorRouter({ HttpError, needUser, now, limit }) {
     if (m !== 'GET') throw new HttpError(405, 'method_not_allowed');
     const mine = await isTutor(env, me.id, t);
     if (!mine) return { tutor: false };
-    const lang = readerLang(mine);
-    const items = await all(env, `SELECT ta.post_id,ta.assigned_at AS at,ta.tutor_id,p.title,p.n_comments,
+    const langs = readerLangs(mine), marks = langs.map(() => '?').join(',');
+    const items = await all(env, `SELECT ta.post_id,ta.assigned_at AS at,ta.tutor_id,ta.lang,p.title,p.n_comments,
         EXISTS(SELECT 1 FROM comments c WHERE c.post_id=p.id AND c.user_id=?) AS answered
       FROM tutor_assign ta JOIN posts p ON p.id=ta.post_id
-      WHERE ta.lang=? AND ta.asker_id<>? AND (ta.tutor_id=? OR ta.tutor_id IS NULL OR ta.assigned_at<?)
+      WHERE (ta.tutor_id=? OR (ta.lang IN (${marks}) AND (ta.tutor_id IS NULL OR ta.assigned_at<?))) AND ta.asker_id<>?
       ORDER BY (ta.tutor_id=?) DESC, (p.n_comments=0) DESC, ta.post_id DESC LIMIT ?`,
-      me.id, lang, me.id, me.id, t - OPEN_AFTER, me.id, QUEUE_MAX) || [];
-    return { tutor: true, lang, items: items.map(x => ({ post_id: x.post_id, title: String(x.title || '').slice(0, 100), at: x.at,
+      me.id, me.id, ...langs, t - OPEN_AFTER, me.id, me.id, QUEUE_MAX) || [];
+    return { tutor: true, lang: langs[0], langs, items: items.map(x => ({ post_id: x.post_id, title: String(x.title || '').slice(0, 100), at: x.at, lang: x.lang,
       mine: x.tutor_id === me.id, n_comments: x.n_comments | 0, answered: !!x.answered })) };
   };
 }

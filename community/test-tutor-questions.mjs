@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import worker from './src/index.js';
-import { readerLang, pickTutor } from './src/tutor-questions.js';
+import { readerLang, readerLangs, pickTutor } from './src/tutor-questions.js';
 
 function fixture() {
   const sql = new DatabaseSync(':memory:');
@@ -59,11 +59,12 @@ const ask = async (h, who, title, body, lang) => {
   return { id: post.id, status: res.status, out: await res.json() };
 };
 
-test('the reading language: chosen, else ko for Korea and no country, else en', () => {
-  assert.equal(readerLang({ ui_lang: 'en', country: 'KR' }), 'en');
-  assert.equal(readerLang({ country: 'KR' }), 'ko');
-  assert.equal(readerLang({ country: 'US' }), 'en');
-  assert.equal(readerLang({}), 'ko');
+test('a tutor reads the language they chose and their country\'s; English when neither is known', () => {
+  assert.deepEqual(readerLangs({ ui_lang: 'en', country: 'KR' }), ['en', 'ko']);
+  assert.deepEqual(readerLangs({ country: 'JP' }), ['ja']);
+  assert.deepEqual(readerLangs({ ui_lang: 'es', country: 'MX' }), ['es']);
+  assert.deepEqual(readerLangs({ country: 'NG' }), ['en']);
+  assert.equal(readerLang({}), 'en');
   const ts = [{ id: 1, ui_lang: 'ko', load: 0 }, { id: 2, ui_lang: 'ko', load: 3 }, { id: 3, ui_lang: 'en', load: 0 }, { id: 4, ui_lang: 'ko', load: 0 }];
   assert.equal(pickTutor(ts, 'ko', 1, 0).id, 4, 'not the asker, fewest questions');
   assert.equal(pickTutor(ts, 'en', 1, 0.9).id, 3);
@@ -109,7 +110,19 @@ test('only the asker, only Q&A, and a language with no tutor waits in the open l
   h.sql.prepare("INSERT INTO entitlements(user_id,kind,starts_at,ends_at,source,created_at) VALUES(2,'teacher',?,NULL,'admin',?)").run(h.at - 10, h.at);
   const queue = await (await h.req('/tutor/queue', 'GET', null, 'b')).json();
   assert.deepEqual(queue.items.map(x => [x.post_id, x.mine]), [[ko.id, false]]);
+  // a Japanese question: none of the tutors reads Japanese, so it waits; a Japanese-reading tutor then sees it
+  const ja = await ask(h, 'a', '運動量の質問', 'この衝突でなぜ運動量が保存されるのですか', 'ja');
+  assert.equal(ja.out.lang, 'ja'); assert.equal(ja.out.tutor, null);
+  assert.ok(!(await (await h.req('/tutor/queue', 'GET', null, 'b')).json()).items.some(x => x.post_id === ja.id));
+  h.sql.exec("UPDATE learner_profile SET ui_lang='ja' WHERE user_id=2");
+  const jq = await (await h.req('/tutor/queue', 'GET', null, 'b')).json();
+  assert.deepEqual(jq.langs, ['ja', 'ko']); assert.ok(jq.items.some(x => x.post_id === ja.id && x.lang === 'ja'));
+  // a Spanish question goes to the tutor in Mexico
+  h.sql.exec("INSERT INTO learner_profile(user_id,country) VALUES(5,'MX')");
+  h.sql.exec("UPDATE olympiad_badges SET status='approved' WHERE user_id=5");
+  const es = await ask(h, 'a', 'Pregunta de momento', '¿Por qué se conserva el momento en este choque?', 'es');
+  assert.equal(es.out.lang, 'es'); assert.equal(es.out.tutor?.nickname, 'Member 5');
   // deleting the post removes the question
   assert.equal((await h.req(`/posts/${ko.id}`, 'DELETE', null, 'a')).status, 200);
-  assert.deepEqual((await (await h.req('/tutor/queue', 'GET', null, 'b')).json()).items, []);
+  assert.ok(!(await (await h.req('/tutor/queue', 'GET', null, 'b')).json()).items.some(x => x.post_id === ko.id));
 });

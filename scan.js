@@ -19,6 +19,14 @@
   const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
   const MAX_SIDE = 2000, MIN_CROP = 48, WAIT_MIN = 2200;
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
+  /* the site's language (site-i18n.js: ko en es fr de pt ru ja zh vi id hi bn ar). The problem bank keeps Korean and
+     English texts, so its search runs in Korean for Korean and in English otherwise; a question to a tutor keeps the
+     asker's own language. */
+  const siteLang = () => (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  const bankLang = () => ko() ? 'ko' : 'en';
+  /* Tesseract's model for each site language, read together with English (formulas and units are Latin) */
+  const TESS_LANG = {ko: 'kor', ja: 'jpn', zh: 'chi_sim', ru: 'rus', es: 'spa', fr: 'fra', de: 'deu', pt: 'por', vi: 'vie', id: 'ind', hi: 'hin', bn: 'ben', ar: 'ara'};
+  const langName = code => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], {type: 'language'}).of(code) || code; } catch (e) { return code; } };
   const T = {
     ko: {close: '닫기', find: '풀이 찾기', explain: 'AI 해설', tipFind: '문제 하나가 가운데 오도록 찍어 주세요', tipExplain: '모르는 문제를 찍으면 하늘이 설명해요',
       gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기', camWait: '카메라 켜는 중…',
@@ -28,7 +36,7 @@
       tabFind: '풀이 검색', tabAi: 'AI 해설', similar: '비슷한 문제', same: '같은 문제', sim: '유사도', open: '풀이 보기',
       askQ: '찾는 문제가 없나요?', askQ2: '선생님에게 직접 물어보세요!', askBadge: '올림피아드 메달리스트·선생님 뱃지가 있는 분들이 답해요', askBtn: '질문하기',
       askWho: '누구에게 물어볼까요?', askTeacher: '선생님·메달리스트에게', askTeacherSub: '같은 언어를 쓰는 선생님·메달리스트에게 배정돼요', askAiNow: '하늘(AI)에게', askAiSub: '바로 단계별로 설명해 줘요',
-      qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qTo: '{lang} 튜터 {who}님에게 질문을 배정했어요. 답이 달리면 알려드려요.', qPool: '{lang} 튜터 질문함에 올렸어요. 먼저 본 선생님이 답해요.', langName: {ko: '한국어', en: '영어'}, qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
+      qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qTo: '{lang} 튜터 {who}님에게 질문을 배정했어요. 답이 달리면 알려드려요.', qPool: '{lang} 튜터 질문함에 올렸어요. 먼저 본 선생님이 답해요.', qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
       qTitleDefault: '사진 질문', qRead: '사진에서 읽은 내용', login: '로그인하면 질문을 올릴 수 있어요.', loginBtn: '로그인',
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
@@ -42,7 +50,7 @@
       tabFind: 'Solutions', tabAi: 'AI help', similar: 'Similar problem', same: 'Same problem', sim: 'Match', open: 'See solution',
       askQ: 'Not the one?', askQ2: 'Ask a teacher directly!', askBadge: 'Olympiad medalists and teachers with a badge answer', askBtn: 'Ask',
       askWho: 'Who should answer?', askTeacher: 'Teachers and medalists', askTeacherSub: 'Assigned to a teacher or medalist who reads your language', askAiNow: 'Haneul (AI)', askAiSub: 'Explains it step by step right away',
-      qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qTo: 'Assigned to {who}, a tutor who reads {lang}. You will be notified when they answer.', qPool: 'Posted to the {lang} tutors\' question list. The first tutor to see it will answer.', langName: {ko: 'Korean', en: 'English'}, qFail: 'The question could not be posted. Please try again in a moment.',
+      qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qTo: 'Assigned to {who}, a tutor who reads {lang}. You will be notified when they answer.', qPool: 'Posted to the {lang} tutors\' question list. The first tutor to see it will answer.', qFail: 'The question could not be posted. Please try again in a moment.',
       qTitleDefault: 'Photo question', qRead: 'Text read from the photo', login: 'Sign in to post a question.', loginBtn: 'Sign in',
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', fail: 'The search did not work. Please try again in a moment.',
@@ -347,7 +355,7 @@
   /* 3. reading the photo: the problem bank's reader first (signed in), then this browser's (Tesseract.js) */
   async function serverRead(blob) {
     if (!token()) return {err: 'nologin'};
-    const body = new FormData(); body.set('lang', ko() ? 'ko' : 'en'); body.set('limit', '8'); body.set('image', new File([blob], 'problem.jpg', {type: 'image/jpeg'}));
+    const body = new FormData(); body.set('lang', bankLang()); body.set('limit', '8'); body.set('image', new File([blob], 'problem.jpg', {type: 'image/jpeg'}));
     try {
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
       const r = await fetch(API, {method: 'POST', headers: {Authorization: 'Bearer ' + token()}, body, credentials: 'omit', cache: 'no-store', signal: ac.signal});
@@ -364,7 +372,9 @@
   }
   async function localRead(canvas) {
     const Tess = await tesseract();
-    if (!tessWorker) tessWorker = await Tess.createWorker(ko() ? ['kor', 'eng'] : ['eng']);
+    const want = TESS_LANG[siteLang()];
+    if (tessWorker && tessWorker.lang !== want) { try { await tessWorker.terminate(); } catch (e) {} tessWorker = null; }
+    if (!tessWorker) { tessWorker = await Tess.createWorker(want ? [want, 'eng'] : ['eng']); tessWorker.lang = want; }
     /* larger, grey and stretched in contrast: small print in a phone photo reads better so */
     const s = Math.max(1, Math.min(2.2, 1600 / canvas.width)), c = document.createElement('canvas');
     c.width = Math.round(canvas.width * s); c.height = Math.round(canvas.height * s);
@@ -374,16 +384,16 @@
   }
   async function textSearch(text) {
     const h = {'Content-Type': 'application/json'}; if (token()) h.Authorization = 'Bearer ' + token();
-    const r = await fetch(API, {method: 'POST', headers: h, body: JSON.stringify({text: text.slice(0, 12000), lang: ko() ? 'ko' : 'en', limit: 8}), credentials: 'omit', cache: 'no-store'});
+    const r = await fetch(API, {method: 'POST', headers: h, body: JSON.stringify({text: text.slice(0, 12000), lang: bankLang(), limit: 8}), credentials: 'omit', cache: 'no-store'});
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(String(data.error || r.status));
     return data;
   }
 
-  /* how alike two texts are: character 3-grams (letters, digits and Hangul only, so OCR's stray symbols and LaTeX
+  /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
   function grams(s) {
-    const n = String(s || '').toLowerCase().replace(/\\[a-z]+/g, ' ').replace(/[^0-9a-z가-힣]+/g, '');
+    const n = String(s || '').toLowerCase().replace(/\\[a-z]+/g, ' ').replace(/[^\p{L}\p{N}]+/gu, '');
     const m = new Map(); for (let i = 0; i + 3 <= n.length; i++) { const k = n.slice(i, i + 3); m.set(k, (m.get(k) || 0) + 1); }
     return m;
   }
@@ -485,12 +495,12 @@
     const body = [note, read ? `[${t().qRead}]\n${read}` : ''].filter(Boolean).join('\n\n') || t().qTitleDefault;
     try {
       if (typeof cmApi !== 'function') throw new Error('api');
-      const r = await cmApi('POST', '/posts', {board: 'qna', title: f.title.value.trim().slice(0, 100) || t().qTitleDefault, body: body.slice(0, 5000), lang: ko() ? 'ko' : 'en'});
+      const r = await cmApi('POST', '/posts', {board: 'qna', title: f.title.value.trim().slice(0, 100) || t().qTitleDefault, body: body.slice(0, 5000), lang: siteLang()});
       const blob = await smallBlob(last.canvas);
       if (blob && r && r.id) await cmApi('PUT', `/posts/${r.id}/photo`, blob).catch(() => {});
       /* a tutor who reads the asker's language (community/src/tutor-questions.js) */
       const to = r && r.id ? await cmApi('POST', '/tutor/ask', {post_id: r.id}).catch(() => null) : null;
-      const ln = to && (t().langName[to.lang] || to.lang);
+      const ln = to && langName(to.lang);
       const msg = !to ? t().qSent : to.tutor ? t().qTo.replace('{lang}', ln).replace('{who}', to.tutor.nickname) : t().qPool.replace('{lang}', ln);
       try { cmToast(msg); } catch (x) {}
       close(true); location.hash = `#/community/post/${r.id}`;
