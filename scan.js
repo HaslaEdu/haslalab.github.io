@@ -40,7 +40,7 @@
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '사진 검색은 하루 7번까지예요. 오늘 몫을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
-      nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
+      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
     en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
@@ -55,7 +55,7 @@
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'Photo search is limited to 7 a day, and you have used today’s. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
-      nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
+      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
@@ -198,8 +198,32 @@
   const dark = () => root.classList.remove('light');
 
   /* 1. the camera */
+  /* the app's own camera (app/android ScanCameraActivity through HlCameraPlugin): the phone's camera pipeline, as sharp
+     as its camera app; the web camera below is for the website and for an app without it */
+  let nativeFailed = false;
+  function nativeCam() {
+    try {
+      const C = window.Capacitor;
+      if (nativeFailed || !C || !C.isNativePlatform || !C.isNativePlatform() || !C.isPluginAvailable || !C.isPluginAvailable('HlCamera')) return null;
+      return C.Plugins.HlCamera || (C.registerPlugin && C.registerPlugin('HlCamera'));
+    } catch (e) { return null; }
+  }
+  function nativeView(nc) {
+    root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
+    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p></div>`;
+    const fail = () => { nativeFailed = true; if (!root.hidden) cameraView(); };
+    nc.capture({hint: mode === 'find' ? t().tipFind : t().tipExplain, labels: [t().close, t().gallery, t().light, t().shoot]}).then(r => {
+      if (root.hidden) return;
+      if (r && r.path) {
+        fetch(window.Capacitor.convertFileSrc(r.path)).then(x => { if (!x.ok) throw new Error('read'); return x.blob(); })
+          .then(b => usePhoto(b, typeof r.focusY === 'number' ? r.focusY : 0.43)).catch(fail);
+      } else if (r && r.error) fail();
+      else close();
+    }, fail);
+  }
   function cameraView() {
     stopCam(); photo = null; crop = null; probs = null; locJob = null; sampleP = null; dark();
+    const nc = nativeCam(); if (nc) { nativeView(nc); return; }
     root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p>
       <div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="hlsc-pill">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>

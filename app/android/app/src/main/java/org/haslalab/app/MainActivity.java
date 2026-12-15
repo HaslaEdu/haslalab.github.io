@@ -37,6 +37,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        /* the photo search's native camera (HlCameraPlugin, ScanCameraActivity) */
+        registerPlugin(HlCameraPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         keepOutOfSystemBars();

@@ -32,6 +32,13 @@
 
         </activity>
 
+        <!-- the photo search's camera (HlCameraPlugin): the phone's own camera pipeline, portrait -->
+        <activity
+            android:name=".ScanCameraActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
