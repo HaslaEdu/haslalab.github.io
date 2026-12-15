@@ -2230,7 +2230,7 @@ body.hl-site .pv-note{margin:0 0 6px;color:var(--muted);font-size:var(--t-sm);li
 .pv-goal{margin:4px 0 10px;font-size:14px}.pv-goal b{color:var(--accent,#5b3fd1)}.pv-goal small{margin-left:4px;font-size:11px;opacity:.7}
 
 /* ── header: no language picker (Settings → Learning keeps the language), the bell and the token count (inbox-ui.js) ── */
-#lang-picker{display:none!important}
+html.in-app #lang-picker{display:none!important}   /* the website keeps it; the app sets the language in Settings */
 .hlib{display:flex;align-items:center;gap:6px;margin-right:4px}
 .hlib-tok,.hlib-bell{display:inline-flex;align-items:center;gap:4px;height:32px;border-radius:16px;border:0;background:var(--ds-soft,#f1f0f5);color:var(--ds-ink,#222);font:600 13px/1 inherit;text-decoration:none;cursor:pointer;position:relative}
 .hlib-tok{padding:0 11px 0 8px}.hlib-bell{width:32px;justify-content:center;padding:0}

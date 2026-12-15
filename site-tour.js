@@ -17,6 +17,7 @@
       learnTab:['학습','오늘의 문제, 처음 고른 목표(AP·JEE·올림피아드 등)에 맞춘 문제와 자료, 선생님의 학급 과제가 여기 모여 있어요.'],
       scan:['사진','모르는 문제를 찍으면 비슷한 문제와 풀이를 찾아 주고, 하늘이가 해설도 해 줘요.'],
       learn:['학습','처음 고른 목표(AP·JEE·올림피아드 등)에 맞춘 문제와 자료, 학급, 로드맵과 개념 노트가 있어요.'],
+      classes:['학급','선생님이 낸 과제와 공지를 보고, 코드로 학급에 들어가요.'],
       olympiad:['올림피아드','대회 일정과 기출, 월별 문제는 여기에 있어요.'],
       workshop:['워크샵','선생님이라면 여기서 시험지와 학급 과제를 만들 수 있어요.'],
       community:['커뮤니티','풀이를 묻고, 나누고, 함께 공부하는 곳이에요.'],
@@ -29,6 +30,7 @@
       learnTab:['Learn','Today\'s problems, problems and materials for the goal you picked (AP, JEE, olympiad...), and your teacher\'s class work.'],
       scan:['Photo','Snap a problem to find similar ones with solutions, or ask Haneul to explain it.'],
       learn:['Learn','Problems and materials for your goal (AP, JEE, olympiad...), your classes, the roadmap and concept notes.'],
+      classes:['Classes','Assignments and notices from your teacher; join a class with its code.'],
       olympiad:['Olympiad','Competition calendar, past papers and the monthly problem.'],
       workshop:['Workshop','Teachers make papers and class assignments here.'],
       community:['Community','Ask about a solution, share one, study together.'],
@@ -37,7 +39,9 @@
       haneul:['Haneul','Stuck? Tap Haneul and ask. Press and hold to move it; rub its head and it is pleased.']};
   function steps(){
     const P=phone(),tab=h=>document.querySelector(`#hlxTabs a[href="${h}"]`),top=h=>document.querySelector(`#nav a[href="${h}"]`);
-    const list=P?[['learnTab',tab('#/learn/menu')],['scan',document.querySelector('#hlxTabs .hlx-cam')],['community',tab('#/community')],['me',tab('#/me')],['haneul',document.querySelector('.hn')]]
+    const app=!!document.querySelector('#hlxTabs a[href="#/learn/menu"]');
+    const list=P&&!app?[['practice',tab('#/learn/practice')],['classes',tab('#/classes')],['olympiad',tab('#/olympiad')],['community',tab('#/community')],['me',tab('#/me')],['haneul',document.querySelector('.hn')]]
+      :P?[['learnTab',tab('#/learn/menu')],['scan',document.querySelector('#hlxTabs .hlx-cam')],['community',tab('#/community')],['me',tab('#/me')],['haneul',document.querySelector('.hn')]]
       :[['practice',top('#/learn/practice')],['learn',top('#/learn')],['olympiad',top('#/olympiad')],['workshop',top('#/workshop')],['community',top('#/community')],['search',document.getElementById('hlxSearch')],['haneul',document.querySelector('.hn')]];
     return list.filter(([,el])=>visible(el));
   }

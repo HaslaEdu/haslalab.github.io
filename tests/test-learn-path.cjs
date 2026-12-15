@@ -119,13 +119,14 @@ test('the top menu: Home, Learn (with practice), Classes & clubs, Workshop, Olym
       assert.deepEqual(links(a.nav()),['#/','#/learn/practice','#/classes','#/workshop','#/olympiad','#/community'],hash);
       assert.equal((a.nav().match(/class="on"/g)||[]).length,top?1:0,hash);
       if(on)assert.match(a.nav(),new RegExp(`href="${on.replace(/[/?]/g,'\\$&')}" class="on" aria-current="page"`),hash);
-      /* the phone bar: Home, Learn, the camera, Community, Me; classes, workshop and olympiad pages light Learn */
+      /* the website's phone bar: Home, Practice, Classes, Olympiad, Community, Me; a Workshop page lights Classes there
+         (the phone app has its own bar: Home, Learn, the camera, Community, Me) */
       const phone=a.run('window.HL_SITE_MENU');
-      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/menu','#scan','#/community','#/me'],hash);
+      assert.deepEqual(Array.from(phone.items,x=>x.href),['#/','#/learn/practice','#/classes','#/olympiad','#/community','#/me'],hash);
       const cur=Array.from(phone.items).filter(x=>x.on).map(x=>x.href);
-      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:active==='about'?[]:active==='community'?['#/community']:['#/learn/menu'],hash);
+      assert.deepEqual(cur,active==='home'?['#/']:active==='me'?['#/me']:on==='#/workshop'?['#/classes']:on?[on]:[],hash);
     }
-    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','학습','사진','커뮤니티','나']:['Home','Learn','Photo','Community','Me']);
+    assert.deepEqual(Array.from(a.run('window.HL_SITE_MENU.items'),x=>x.label),language==='ko'?['홈','연습','학급','올림피아드','커뮤니티','나']:['Home','Practice','Classes','Olympiad','Community','Me']);
     assert.equal(a.run('UI[lang].navOly'),language==='ko'?'올림피아드':'Olympiad');
     assert.equal(a.run('UI[lang].navPractice'),language==='ko'?'연습':'Practice');
     assert.equal(a.run('UI[lang].navWork'),language==='ko'?'워크샵':'Workshop');
@@ -153,7 +154,7 @@ test('the Learn bar: on a computer practice, roadmap, courses, guide, lab; on a 
       assert.deepEqual(Array.from(bar('learn',hash)).filter(([,x])=>x).map(([h])=>h),[on],hash);
     assert.equal(a.run('siteSection("classes","#/classes")'),null,'a computer keeps Classes its own place');
     a.context.matchMedia=()=>({matches:true});
-    assert.equal(a.run('siteSection("classes","#/classes")'),'learn');
+    assert.equal(a.run('siteSection("classes","#/classes")'),null,'the website on a phone has a Classes tab of its own');
     a.run(`window.HL_PURPOSE={TRACKS:['school','univ','ap','jee','contest','olympiad'],read:()=>[],GOALS:[{k:'ap',ko:'AP 물리',en:'AP Physics',subKo:'AP',subEn:'AP',links:[]}]}`);
     assert.deepEqual(Array.from(bar('learn','#/learn/roadmap'),([href])=>href),['#/learn/practice','#/me/settings?section=learning','#/classes','#/learn'],'no goal yet: a chip asks for one');
     a.run(`window.HL_PURPOSE.read=()=>['student','ap']`);
