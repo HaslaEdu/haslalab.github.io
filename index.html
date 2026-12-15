@@ -927,6 +927,7 @@ img.cmav{object-fit:cover;background:var(--cm-soft,#eee)}
 .cmconsent legend{font-size:12px;font-weight:700;color:#4b5563;padding:0 4px}
 .cmconsent label.chk{display:flex;flex-direction:row;align-items:flex-start;gap:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45}
 .cmconsent label.chk input{margin-top:3px;width:auto;flex:none}
+.cmq-photo{margin:0 0 14px}.cmq-photo img{display:block;max-width:100%;max-height:70vh;border-radius:10px;border:1px solid var(--grid-fine)}
 .cmconsent label.cmall{padding-bottom:8px;border-bottom:1px solid var(--cm-line);font-size:14px}
 .cmconsent [hidden]{display:none}
 .cmconsent a{color:var(--cm-acc);font-weight:600}
@@ -1272,7 +1273,7 @@ var b=document.createElement("div");b.className="app-boot";b.setAttribute("role"
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=ecdc7b6f101b"></script>
-<script src="scan.js?v=530007ac4c3e"></script>
+<script src="scan.js?v=9a909c2a3364"></script>
 <script src="study-room.js?v=9f342b232583"></script>
 <script src="inbox-ui.js?v=cb80d9e0d8ab"></script>
 <script src="site-tour.js?v=48bb22d431d9"></script>
@@ -10975,7 +10976,7 @@ async function cmPost(root, id, alive){
       <div class="cmpm">${cmAv(p.gone?"?":p.nickname,"",p.gone?null:p.av)}<b>${cmName(p)}</b><span>${cmFull(p.created_at)}${p.updated_at?" · "+T.edited:""}</span>
         <span class="sp"></span><span>${T.views} ${p.views}</span><span>${T.cols.r} ${cmScore(p)}</span><span id="cmPostCount">${T.comments} ${j.comments.length}</span></div>
       <p class="cm-trbar" id="cmTrBar" hidden></p>
-      <div class="cmtext" id="cmPostText">${cmFmt(p.body)}</div>
+      ${p.photo?`<figure class="cmq-photo"><img src="${esc(cmBase())}/api/posts/${+id}/photo" alt="${lang==="ko"?"질문 사진":"Question photo"}" loading="lazy"></figure>`:""}<div class="cmtext" id="cmPostText">${cmFmt(p.body)}</div>
       <div class="cmrec">
         <button class="up ${my===1?"on":""}" type="button" id="cmUp"><b>${p.n_likes||0}</b><span>▲ ${T.up}</span></button>
         ${cm.v>=2?`<button class="dn ${my===-1?"on":""}" type="button" id="cmDn"><b>${p.n_dislikes||0}</b><span>▼ ${T.down}</span></button>`:""}

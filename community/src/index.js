@@ -399,6 +399,15 @@ const aiAgentRouter=createAiAgentRouter({HttpError,currentUser,needUser,limit});
 const aiEvalRouter=createAiEvalRouter({HttpError,currentUser});
 const aiTrainRouter=createAiTrainRouter({HttpError,currentUser});
 
+/* photo questions (the camera search's 질문하기): one picture per Q&A post, kept beside it in D1 */
+const POST_PHOTO_MAX = 900 * 1024;
+let postPhotosReady = false;
+async function ensurePostPhotos(db) {
+  if (postPhotosReady) return;
+  await db.prepare("CREATE TABLE IF NOT EXISTS post_photos(post_id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, mime TEXT NOT NULL, data BLOB NOT NULL, created_at INTEGER NOT NULL)").run();
+  postPhotosReady = true;
+}
+
 /* ── routes ─────────────────────────────────────────────────── */
 async function handle(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "");
@@ -773,6 +782,20 @@ async function handle(req, env, url, ctx) {
       .bind(board, tag, tag === 'notice' || body.lang == null ? pickLang(body.lang) : postLang(body.lang, title, content), me.id, title, content, now()).run();   /* notices keep their mailbox's language */
     return { id: res.meta.last_row_id };
   }
+  /* the photo of a question asked from the camera search: once, by the post's author, on a Q&A post */
+  if ((r = /^\/api\/posts\/(\d+)\/photo$/.exec(p)) && m === "PUT") {
+    needUser(me);
+    const id = +r[1], post = await env.DB.prepare("SELECT user_id,board FROM posts WHERE id=?").bind(id).first();
+    if (!post) throw new HttpError(404, "not_found");
+    if (post.user_id !== me.id) throw new HttpError(403, "forbidden");
+    if (post.board !== "qna") bad("bad_board");
+    await limit(env, "qphoto:" + me.id, 20, 86400);
+    const buf = new Uint8Array(await req.arrayBuffer()), mime = imageType(buf);
+    if (!mime || buf.length > POST_PHOTO_MAX) bad("bad_image");
+    await ensurePostPhotos(env.DB);
+    await env.DB.prepare("INSERT OR REPLACE INTO post_photos(post_id,user_id,mime,data,created_at) VALUES(?,?,?,?,?)").bind(id, me.id, mime, buf, now()).run();
+    return { ok: true };
+  }
   if ((r = /^\/api\/posts\/(\d+)\/pin$/.exec(p)) && m === "PATCH") {
     needUser(me);
     if (me.role !== "admin") throw new HttpError(403, "forbidden");
@@ -811,6 +834,7 @@ async function handle(req, env, url, ctx) {
       for (const c of comments) { c.mine = canEdit(me, c.user_id); delete c.user_id; }
       post.mine = canEdit(me, post.user_id) && (post.tag !== "notice" || me.role === "admin");
       if (post.tag === "notice") post.pinned = await noticeIsPinned(env.DB, id);
+      if (post.board === "qna") { try { post.photo = !!(await env.DB.prepare("SELECT 1 AS x FROM post_photos WHERE post_id=?").bind(id).first()); } catch (e) { post.photo = false; } }
       delete post.user_id;
       return { post, comments, liked, my: liked ? 1 : disliked ? -1 : 0, user: me ? pubUser(me) : null, api_version: 5 };
     }
@@ -835,6 +859,7 @@ async function handle(req, env, url, ctx) {
         env.DB.prepare("DELETE FROM dislikes WHERE post_id=?").bind(id),
         env.DB.prepare("DELETE FROM posts WHERE id=?").bind(id),
       ]);
+      try { await env.DB.prepare("DELETE FROM post_photos WHERE post_id=?").bind(id).run(); } catch (e) {}
       return { ok: true };
     }
   }
@@ -1139,6 +1164,13 @@ const worker = {
       if (!row) return new Response(null, { status: 404, headers: { "Cache-Control": "public, max-age=300" } });
       // a key is never reused, so the picture behind it can be cached for good
       return new Response(new Uint8Array(row.data), { headers: { "Content-Type": row.mime, "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" } });
+    }
+    /* a photo question's picture (the camera search's 질문하기): public, as the post it belongs to */
+    if (req.method === "GET" && (av = /^\/api\/posts\/(\d+)\/photo$/.exec(url.pathname))) {
+      let row = null; try { row = await env.DB.prepare("SELECT mime,data FROM post_photos WHERE post_id=?").bind(+av[1]).first(); } catch (e) {}
+      if (!row) return new Response(null, { status: 404, headers: { ...cors, "Cache-Control": "public, max-age=60" } });
+      return new Response(new Uint8Array(row.data), { headers: { ...cors, "Content-Type": row.mime, "Cache-Control": "public, max-age=3600",
         "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" } });
     }
     if (req.method === "GET" && (av = /^\/api\/lab\/pages\/(\d+)\/img$/.exec(url.pathname))) return labImage(req, env, +av[1], cors);

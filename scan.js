@@ -1,40 +1,67 @@
-/* Camera search: point the phone at a problem, take the picture, keep the part with the problem, then
-   - 문제·풀이 찾기: the problem bank reads the photo (problem-bank /identify, the same service as the search page's photo
-     search: signed in, 10 photos a day) and lists the matching problems; one opens on the search page with its solution
-   - 하늘 해설: the photo goes to the AI chat (ai-chat.js) with a request for a step-by-step explanation.
-   A full-screen layer, not a page: window.HL_SCAN.open(mode) opens it (Home's camera button, the tab bar's search), the
+/* Camera search, laid out as the photo-search apps students already know: point the phone at a problem, take the
+   picture, and the one problem nearest the middle is cut out on its own (the box can still be moved); then
+   - 풀이 검색: the problem is read — by the problem bank's reader (problem-bank /identify, signed in) or, when that is not
+     available, in this browser (Tesseract.js, Korean + English) — and the matching problems are listed with how alike
+     they are (유사도: character 3-gram overlap of the text read and the problem's text, computed here); one opens on the
+     search page with its solution. While it searches, a short waiting screen with an ad slot (a HaslaLab card while ads
+     are off) and a progress bar.
+   - AI 해설: the photo goes to 하늘 (ai-chat.js) with a request for a step-by-step explanation.
+   - 질문하기: the photo and a short note become a Q&A post in the community (#/community/qna), where teachers and
+     olympiad medalists answer, their badges beside their names; or the question goes to 하늘.
+   A full-screen layer, not a page: window.HL_SCAN.open(mode) opens it (Home's camera button, the tab bar's camera), the
    back button or ✕ closes it. The live camera needs getUserMedia (the app asks for the camera permission); without it the
-   phone's own camera opens through a file input. The picture stays on the device until a search is asked for. */
+   phone's own camera opens through a file input. The picture stays on the device until a search or a question is sent.
+   What the photo-search apps publish about their own pipeline is little (detect → OCR → search): the auto-crop here is a
+   plain projection-profile cut of text lines into blocks, which needs no model. */
 (() => {
   'use strict';
   const API = 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/identify';
-  const MAX_SIDE = 2000, MIN_CROP = 48;
+  const TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  const MAX_SIDE = 2000, MIN_CROP = 48, WAIT_MIN = 2200;
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
   const T = {
-    ko: {close: '닫기', find: '문제·풀이 찾기', explain: '하늘 해설', tipFind: '문제 하나가 화면에 들어오게 찍어 주세요', tipExplain: '모르는 문제를 찍으면 하늘이 풀이를 설명해요',
+    ko: {close: '닫기', find: '풀이 찾기', explain: 'AI 해설', tipFind: '문제 하나가 가운데 오도록 찍어 주세요', tipExplain: '모르는 문제를 찍으면 하늘이 설명해요',
       gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기', camWait: '카메라 켜는 중…',
-      crop: '문제 부분만 남기세요', cropHelp: '모서리를 끌어 범위를 맞춰요', retake: '다시 찍기', go: '이 부분으로 찾기', goAi: '하늘에게 보내기',
-      reading: '사진을 읽고 비슷한 문제를 찾는 중…', read: '읽은 내용', results: '찾은 문제', none: '같거나 비슷한 문제를 찾지 못했어요.',
-      askAi: '하늘에게 풀이 묻기', login: '사진 검색은 로그인하면 쓸 수 있어요.', loginBtn: '로그인', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.',
-      fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.', aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', again: '다른 문제 찍기', open: '풀이 보기'},
-    en: {close: 'Close', find: 'Find problem & solution', explain: 'Haneul explains', tipFind: 'Fit one problem on the screen', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
+      crop: '한 문제만 잘라주세요', cropHelp: '모서리를 끌어 범위를 맞춰요', retake: '다시 찍기', go: '검색하기', goAi: '하늘에게 묻기',
+      prep: '풀이 준비 중', reading: '문제를 읽는 중', reading2: '이 기기에서 문제를 읽는 중', searching: '비슷한 문제를 찾는 중',
+      ad: '광고', house: '추천', count: n => `${n}개의 유사 문제가 검색되었어요`, none: '같거나 비슷한 문제를 찾지 못했어요.',
+      tabFind: '풀이 검색', tabAi: 'AI 해설', similar: '비슷한 문제', same: '같은 문제', sim: '유사도', open: '풀이 보기',
+      askQ: '찾는 문제가 없나요?', askQ2: '선생님에게 직접 물어보세요!', askBadge: '올림피아드 메달리스트·선생님 뱃지가 있는 분들이 답해요', askBtn: '질문하기',
+      askWho: '누구에게 물어볼까요?', askTeacher: '선생님·메달리스트에게', askTeacherSub: '커뮤니티 질문 게시판에 사진과 함께 올라가요', askAiNow: '하늘(AI)에게', askAiSub: '바로 단계별로 설명해 줘요',
+      qTitle: '제목', qBody: '어디서 막혔는지 적어 주세요 (선택)', qSend: '질문 올리기', qSent: '질문을 올렸어요. 답이 달리면 알림으로 알려드려요.', qFail: '질문을 올리지 못했어요. 잠시 뒤 다시 해 주세요.',
+      qTitleDefault: '사진 질문', qRead: '사진에서 읽은 내용', login: '로그인하면 질문을 올릴 수 있어요.', loginBtn: '로그인',
+      aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
+      aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '오늘 쓸 수 있는 사진 검색을 다 썼어요. 내일 다시 쓸 수 있어요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
+      unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
+      houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
+    en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
-      crop: 'Keep just the problem', cropHelp: 'Drag the corners to fit it', retake: 'Retake', go: 'Search this part', goAi: 'Send to Haneul',
-      reading: 'Reading the photo and looking for similar problems…', read: 'What was read', results: 'Problems found', none: 'No matching or similar problem was found.',
-      askAi: 'Ask Haneul for a solution', login: 'Sign in to search with a photo.', loginBtn: 'Sign in', limit: 'You have used today’s photo searches. They come back tomorrow.',
-      fail: 'The search did not work. Please try again in a moment.', aiAsk: 'Please solve this problem and explain it step by step.', again: 'Snap another', open: 'See solution'}
+      crop: 'Crop just one problem', cropHelp: 'Drag the corners to fit it', retake: 'Retake', go: 'Search', goAi: 'Ask Haneul',
+      prep: 'Getting solutions ready', reading: 'Reading the problem', reading2: 'Reading the problem on this device', searching: 'Looking for similar problems',
+      ad: 'Ad', house: 'For you', count: n => `${n} similar problem${n === 1 ? '' : 's'} found`, none: 'No matching or similar problem was found.',
+      tabFind: 'Solutions', tabAi: 'AI help', similar: 'Similar problem', same: 'Same problem', sim: 'Match', open: 'See solution',
+      askQ: 'Not the one?', askQ2: 'Ask a teacher directly!', askBadge: 'Olympiad medalists and teachers with a badge answer', askBtn: 'Ask',
+      askWho: 'Who should answer?', askTeacher: 'Teachers and medalists', askTeacherSub: 'Posted with the photo on the community Q&A board', askAiNow: 'Haneul (AI)', askAiSub: 'Explains it step by step right away',
+      qTitle: 'Title', qBody: 'Where are you stuck? (optional)', qSend: 'Post question', qSent: 'Your question is up. You will be notified when someone answers.', qFail: 'The question could not be posted. Please try again in a moment.',
+      qTitleDefault: 'Photo question', qRead: 'Text read from the photo', login: 'Sign in to post a question.', loginBtn: 'Sign in',
+      aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
+      aiAsk: 'Please solve this problem and explain it step by step.', limit: 'You have used today’s photo searches. They come back tomorrow.', fail: 'The search did not work. Please try again in a moment.',
+      unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
+      houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const token = () => { try { const v = localStorage.getItem('hlCmTok') || ''; return v.length <= 4096 && !/[\s\x00-\x1f]/.test(v) ? v : ''; } catch (e) { return ''; } };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   const CSS = `
-.hlsc{position:fixed;inset:0;z-index:2147482000;background:#0d0b14;color:#fff;font-family:var(--sans,system-ui,sans-serif);display:flex;flex-direction:column;
+.hlsc{position:fixed;inset:0;z-index:2147482000;background:#000;color:#fff;font-family:var(--sans,system-ui,sans-serif);display:flex;flex-direction:column;
   padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);overscroll-behavior:contain}
 .hlsc[hidden]{display:none}
-.hlsc-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;min-height:52px}
-.hlsc-ic{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
-.hlsc-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hlsc button{font-family:inherit}
+.hlsc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;min-height:56px}
+.hlsc-ic{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.hlsc-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hlsc-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
 .hlsc-stage video,.hlsc-stage .hlsc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hlsc-stage .hlsc-img{object-fit:contain}
@@ -42,48 +69,96 @@
 .hlsc-wait{position:absolute;left:0;right:0;top:46%;margin:0;display:flex;justify-content:center;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-size:14px}
 .hlsc-wait i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:hlsc-spin .8s linear infinite}
 @keyframes hlsc-spin{to{transform:rotate(360deg)}}
-.hlsc-guide{position:absolute;left:8%;right:8%;top:18%;bottom:24%;pointer-events:none}
-.hlsc-guide i{position:absolute;width:30px;height:30px;border:3px solid #fff;border-radius:4px;opacity:.9}
-.hlsc-guide i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hlsc-guide i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.hlsc-guide i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.hlsc-guide i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.hlsc-tip{position:absolute;left:16px;right:16px;top:14px;margin:0;padding:10px 14px;border-radius:14px;background:rgba(20,16,34,.62);backdrop-filter:blur(6px);text-align:center;font-size:15px;line-height:1.4}
-.hlsc-nocam{position:absolute;inset:0;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font-size:15px;line-height:1.5;color:#ddd6f3}
-.hlsc-modes{display:flex;justify-content:center;gap:6px;padding:12px 12px 4px}
-.hlsc-modes button{border:0;background:none;color:rgba(255,255,255,.6);font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer}
-.hlsc-modes button[aria-pressed="true"]{color:#fff;background:rgba(157,132,224,.32)}
-.hlsc-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 24px 18px}
-.hlsc-gal{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;cursor:pointer;justify-self:start}
+.hlsc-guide{position:absolute;left:7%;right:7%;top:30%;height:26%;pointer-events:none;border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
+.hlsc-guide i,.hlsc-crop i{position:absolute;width:26px;height:26px;border:4px solid #fff;pointer-events:none}
+.hlsc-guide i:nth-child(1),.hlsc-crop i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.hlsc-guide i:nth-child(2),.hlsc-crop i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.hlsc-guide i:nth-child(3),.hlsc-crop i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.hlsc-guide i:nth-child(4),.hlsc-crop i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.hlsc-pill{position:absolute;left:50%;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:none}
+.hlsc-guide+.hlsc-pill{top:calc(56% + 16px)}
+.hlsc-nocam{position:absolute;inset:0;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;font-size:15px;line-height:1.5;color:#ddd}
+.hlsc-seg{display:flex;margin:12px 16px 4px;padding:4px;border-radius:999px;background:#3a3a3e}
+.hlsc-seg button{flex:1;border:0;background:none;color:#9a9aa0;font-weight:700;font-size:16px;padding:12px 8px;border-radius:999px;cursor:pointer}
+.hlsc-seg button[aria-pressed="true"]{background:#000;color:#fff}
+.hlsc-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 28px 18px}
+.hlsc-gal{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;justify-self:start}
 .hlsc-gal svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
 .hlsc-gal input,.hlsc-cap{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.hlsc-shot{width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:#9d84e0;box-shadow:inset 0 0 0 4px #0d0b14;cursor:pointer;display:grid;place-items:center}
-.hlsc-shot svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.hlsc-shot{width:76px;height:76px;border-radius:50%;border:5px solid rgba(255,255,255,.45);background:#fff;background-clip:padding-box;cursor:pointer}
 .hlsc-shot:active{transform:scale(.94)}
-.hlsc-crop{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);touch-action:none}
-.hlsc-crop b{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4);touch-action:none}
+.hlsc-crop{position:absolute;border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);touch-action:none;transition:left .25s,top .25s,width .25s,height .25s}
+.hlsc-crop.drag{transition:none}
+.hlsc-crop b{position:absolute;width:44px;height:44px;margin:-22px;touch-action:none}
 .hlsc-crop b[data-h=nw]{left:0;top:0}.hlsc-crop b[data-h=ne]{left:100%;top:0}.hlsc-crop b[data-h=sw]{left:0;top:100%}.hlsc-crop b[data-h=se]{left:100%;top:100%}
-.hlsc-acts{display:flex;gap:10px;padding:12px 16px 18px}
-.hlsc-btn{flex:1;min-height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;padding:8px 12px}
-.hlsc-btn.pri{background:#9d84e0;border-color:#9d84e0;color:#140f24}
-.hlsc-sheet{flex:1;min-height:0;overflow-y:auto;background:var(--paper,#fff);color:var(--ink,#1d1a2b);border-radius:18px 18px 0 0;padding:18px 16px 24px}
-.hlsc-sheet h2{margin:0 0 10px;font-size:18px}
-.hlsc-sheet .hlsc-read{margin:0 0 16px;padding:10px 12px;border-radius:12px;background:var(--hlx-card,#f4f2fa);font-size:14px;line-height:1.5;max-height:7.5em;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
-.hlsc-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
-.hlsc-list a{display:block;padding:12px 14px;border-radius:14px;border:1px solid var(--grid-bold,#ddd);color:inherit;text-decoration:none}
-.hlsc-list b{display:block;font-size:15px}.hlsc-list small{display:block;color:var(--graphite,#666);font-size:13px;margin:2px 0 6px}
-.hlsc-list p{margin:0;font-size:14px;line-height:1.45;color:var(--graphite,#555);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.hlsc-msg{margin:24px 0;text-align:center;line-height:1.5;color:var(--graphite,#555)}
-.hlsc-spin{width:44px;height:44px;margin:30px auto 14px;border-radius:50%;border:4px solid rgba(157,132,224,.25);border-top-color:#9d84e0;animation:hlscSpin 1s linear infinite}
-@keyframes hlscSpin{to{transform:rotate(360deg)}}
-.hlsc-sheet .hlsc-acts{padding:0}.hlsc-sheet .hlsc-btn{color:inherit;border-color:var(--grid-bold,#ccc)}.hlsc-sheet .hlsc-btn.pri{color:#140f24}
+.hlsc-crop .hlsc-pill{top:calc(100% + 18px)}
+.hlsc-big{display:block;width:calc(100% - 32px);margin:10px 16px 18px;min-height:56px;border:0;border-radius:14px;background:#fff;color:#111;font-size:18px;font-weight:700;cursor:pointer}
+.hlsc-btn{min-height:48px;border-radius:12px;border:1px solid #d9d9de;background:#fff;color:#111;font-size:16px;font-weight:600;cursor:pointer;padding:8px 16px}
+.hlsc-btn.pri{background:#5d43b0;border-color:#5d43b0;color:#fff}
+/* the waiting screen */
+.hlsc.light{background:#f5f5f7;color:#16151a}
+.hlsc-wt{flex:1;display:flex;flex-direction:column;justify-content:space-between;background:#fff;padding:24px 20px 30px}
+.hlsc-ad{position:relative;flex:1;display:grid;place-items:center;min-height:240px}
+.hlsc-ad>small{position:absolute;right:0;top:0;padding:3px 8px;border-radius:999px;background:#eee;color:#888;font-size:12px}
+.hlsc-house{display:grid;justify-items:center;gap:12px;text-align:center;max-width:320px}
+.hlsc-house img{width:96px;height:96px;border-radius:24px}
+.hlsc-house b{font-size:24px;line-height:1.3}.hlsc-house p{margin:0;color:#555;font-size:16px;line-height:1.5}
+.hlsc-house a{margin-top:6px;padding:14px 28px;border-radius:14px;background:#111;color:#fff;font-weight:700;text-decoration:none}
+.hlsc-prog{position:relative;height:60px;border-radius:14px;background:#eee;overflow:hidden}
+.hlsc-prog i{position:absolute;inset:0 auto 0 0;width:8%;background:#a3a3a8;transition:width .5s ease}
+.hlsc-prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:600;color:#222}
+.hlsc-step{margin:12px 0 0;text-align:center;color:#888;font-size:14px}
+/* the results */
+.hlsc-head{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff}
+.hlsc-head .grow{flex:1}
+.hlsc-res{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hlsc-shotimg{position:relative;background:#e9e9ee;border:0;padding:0;width:100%;display:block;cursor:zoom-in}
+.hlsc-shotimg img{display:block;width:100%;max-height:150px;object-fit:cover;object-position:top}
+.hlsc-shotimg.open img{max-height:none;object-fit:contain}
+.hlsc-shotimg i{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:10px;background:rgba(30,30,34,.85);display:grid;place-items:center}
+.hlsc-shotimg i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.hlsc-tabs{display:flex;margin:16px;padding:5px;border-radius:999px;background:#e8e8ec}
+.hlsc-tabs button{flex:1;border:0;border-radius:999px;background:none;padding:13px 8px;font-size:17px;font-weight:700;color:#777;cursor:pointer}
+.hlsc-tabs button[aria-selected="true"]{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hlsc-n{margin:4px 20px 14px;color:#888;font-size:16px}
+.hlsc-card{margin:0 16px 14px;padding:18px;border-radius:16px;background:#fff}
+.hlsc-ask{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.hlsc-ask p{margin:0;font-size:15px;color:#333}.hlsc-ask p b{display:block;font-size:18px;color:#111;margin-top:2px}
+.hlsc-ask small{grid-column:1/-1;color:#666;font-size:13.5px;line-height:1.45;display:flex;gap:6px;align-items:center}
+.hlsc-ask small svg{width:16px;height:16px;flex:none;fill:none;stroke:#5d43b0;stroke-width:2}
+.hlsc-item{display:block;color:inherit;text-decoration:none;padding:0;overflow:hidden}
+.hlsc-item .txt{padding:16px 18px 6px;font-size:15px;line-height:1.6;color:#222;max-height:9.6em;overflow:hidden;overflow-wrap:anywhere;-webkit-mask:linear-gradient(#000 70%,transparent)}
+.hlsc-item .meta{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid #f0f0f2;font-size:15px}
+.hlsc-item .meta b{font-weight:700}.hlsc-item .meta .bar{width:1px;height:14px;background:#ccc}
+.hlsc-item .meta .go{margin-left:auto;color:#5d43b0;font-weight:700;white-space:nowrap}
+.hlsc-item .src{padding:0 18px 4px;color:#777;font-size:13px}
+.hlsc-msg{margin:20px;text-align:center;line-height:1.55;color:#555}
+.hlsc-ai{text-align:center;display:grid;gap:12px;justify-items:center;padding:26px 18px}
+.hlsc-ai img{width:84px;height:84px}
+.hlsc-ai b{font-size:19px}.hlsc-ai p{margin:0;color:#555;line-height:1.55}
+.hlsc-sheetbg{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:2}
+.hlsc-sheet{width:100%;background:#fff;color:#111;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0));max-height:88%;overflow-y:auto}
+.hlsc-sheet h2{margin:0 0 14px;font-size:19px}
+.hlsc-opt{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:16px;margin:0 0 10px;border:1px solid #e4e4e8;border-radius:14px;background:#fff;color:inherit;cursor:pointer}
+.hlsc-opt svg{width:28px;height:28px;flex:none;fill:none;stroke:#5d43b0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hlsc-opt b{display:block;font-size:16px}.hlsc-opt small{color:#666;font-size:13.5px}
+.hlsc-sheet label{display:block;font-size:14px;color:#555;margin:0 0 6px}
+.hlsc-sheet input,.hlsc-sheet textarea{width:100%;box-sizing:border-box;border:1px solid #d9d9de;border-radius:12px;padding:12px;font:16px/1.45 inherit;font-family:inherit;margin:0 0 12px;background:#fff;color:#111}
+.hlsc-sheet textarea{min-height:96px;resize:vertical}
+.hlsc-sheet .row{display:flex;gap:10px}.hlsc-sheet .row>*{flex:1}
+@media(prefers-color-scheme:dark){html[data-theme="dark"] .hlsc.light{background:#121016;color:#eee}}
 `;
   const I = {
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    cam: '<svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg>',
     gal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg>',
-    find: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5"/><path d="M15.2 15.2L19 19"/></svg>',
-    ai: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/></svg>'
+    exp: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>',
+    badge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>',
+    teacher: '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/></svg>',
+    ai: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>'
   };
 
-  let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false;
+  let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null;
 
   function build() {
     if (root) return;
@@ -93,18 +168,21 @@
     document.body.append(root);
     root.addEventListener('click', onClick);
     root.addEventListener('change', e => { if (e.target.matches('input[type=file]')) { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) usePhoto(f); } });
+    root.addEventListener('submit', onSubmit);
   }
-  const top = () => `<div class="hlsc-top"><button type="button" class="hlsc-ic" data-a="close" aria-label="${esc(t().close)}">${I.x}</button><span></span></div>`;
+  const closeBtn = () => `<button type="button" class="hlsc-ic" data-a="close" aria-label="${esc(t().close)}">${I.x}</button>`;
+  const seg = () => `<div class="hlsc-seg" role="group"><button type="button" data-m="find" aria-pressed="${mode === 'find'}">${esc(t().find)}</button><button type="button" data-m="explain" aria-pressed="${mode === 'explain'}">${esc(t().explain)}</button></div>`;
+  const dark = () => root.classList.remove('light');
 
   /* 1. the camera */
   function cameraView() {
-    stopCam(); photo = null; crop = null;
+    stopCam(); photo = null; crop = null; dark();
     root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
-    root.innerHTML = `${top()}<div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p><div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <p class="hlsc-tip">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>
-      <div class="hlsc-modes" role="group"><button type="button" data-m="find" aria-pressed="${mode === 'find'}">${esc(t().find)}</button><button type="button" data-m="explain" aria-pressed="${mode === 'explain'}">${esc(t().explain)}</button></div>
+    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p>
+      <div class="hlsc-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="hlsc-pill">${esc(mode === 'find' ? t().tipFind : t().tipExplain)}</p></div>
+      ${seg()}
       <div class="hlsc-bar"><label class="hlsc-gal" aria-label="${esc(t().gallery)}">${I.gal}<input type="file" accept="image/*"></label>
-      <button type="button" class="hlsc-shot" data-a="shoot" aria-label="${esc(t().shoot)}">${mode === 'find' ? I.find : I.ai}</button><span></span></div>
+      <button type="button" class="hlsc-shot" data-a="shoot" aria-label="${esc(t().shoot)}"></button><span></span></div>
       <input class="hlsc-cap" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">`;
     const video = root.querySelector('video');
     /* Android's web view draws a grey "play" picture until the first frame: the video stays hidden (black stage, a small
@@ -128,41 +206,110 @@
     const c = document.createElement('canvas'); c.width = Math.round(cw * s); c.height = Math.round(ch * s);
     c.getContext('2d').drawImage(v, cx, cy, cw, ch, 0, 0, c.width, c.height);
     stopCam();
-    c.toBlob(b => b && usePhoto(b), 'image/jpeg', 0.92);
+    /* the guide box sat at 30–56 % of the screen's height: the problem there is the one cut out */
+    usePhoto(c, 0.43);
   }
 
-  /* 2. keep the part with the problem */
-  async function usePhoto(file) {
+  /* 2. the problem nearest the middle, cut out on its own (auto-crop), then fitted by hand if need be */
+  async function usePhoto(src, focusY = 0.5) {
     stopCam();
-    let bmp;
-    try { bmp = window.createImageBitmap ? await createImageBitmap(file, {imageOrientation: 'from-image'}) : await viaImg(file); }
-    catch (e) { try { bmp = await viaImg(file); } catch (_) { return; } }
+    let bmp = src;
+    if (!(src instanceof HTMLCanvasElement)) {
+      try { bmp = window.createImageBitmap ? await createImageBitmap(src, {imageOrientation: 'from-image'}) : await viaImg(src); }
+      catch (e) { try { bmp = await viaImg(src); } catch (_) { return; } }
+    }
     const s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
     photo = c;
+    try { crop = autoCrop(c, focusY); } catch (e) { crop = null; }
     cropView();
   }
   function viaImg(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error('image')); }; im.src = u; }); }
+
+  /* the text block around focusY: ink found against the local brightness (so shadows and paper colour do not count),
+     rows with ink grouped into lines, lines into blocks wherever the gap is clearly wider than the usual line spacing
+     (the space between two problems), and the block's columns trimmed to its ink. Returns the box as fractions. */
+  function autoCrop(canvas, focusY) {
+    const W = 480, H = Math.max(1, Math.round(canvas.height * W / canvas.width));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(canvas, 0, 0, W, H);
+    const px = g.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) gray[i] = px[i * 4] * 0.299 + px[i * 4 + 1] * 0.587 + px[i * 4 + 2] * 0.114;
+    /* integral image for the local mean in a 21 × 21 window */
+    const S = new Float64Array((W + 1) * (H + 1));
+    for (let y = 0; y < H; y++) { let row = 0; for (let x = 0; x < W; x++) { row += gray[y * W + x]; S[(y + 1) * (W + 1) + x + 1] = S[y * (W + 1) + x + 1] + row; } }
+    const R = 10, ink = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) {
+      const y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1);
+      for (let x = 0; x < W; x++) {
+        const x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1), n = (x1 - x0) * (y1 - y0);
+        const m = (S[y1 * (W + 1) + x1] - S[y0 * (W + 1) + x1] - S[y1 * (W + 1) + x0] + S[y0 * (W + 1) + x0]) / n;
+        if (gray[y * W + x] < m - 14 && gray[y * W + x] < 200) ink[y * W + x] = 1;
+      }
+    }
+    /* the side margins (often the desk or the next page) are left out of the row count */
+    const mx0 = Math.round(W * 0.04), mx1 = Math.round(W * 0.96), rows = new Float32Array(H);
+    for (let y = 0; y < H; y++) { let n = 0; for (let x = mx0; x < mx1; x++) n += ink[y * W + x]; rows[y] = n; }
+    const on = Math.max(3, W * 0.012), lines = [];
+    for (let y = 0; y < H; y++) {
+      if (rows[y] < on) continue;
+      const l = lines[lines.length - 1];
+      if (l && y - l.b <= 2) l.b = y; else lines.push({t: y, b: y});
+    }
+    const real = lines.filter(l => l.b - l.t >= 3);
+    if (real.length < 1) return null;
+    const hs = real.map(l => l.b - l.t).sort((a, b) => a - b), lineH = hs[hs.length >> 1];
+    const gaps = real.slice(1).map((l, i) => l.t - real[i].b), gs = [...gaps].sort((a, b) => a - b), gapM = gs.length ? gs[gs.length >> 1] : lineH;
+    const split = Math.max(lineH * 1.1, gapM * 1.6);
+    /* a band much taller than a line is a figure or handwriting between the problems: it ends a block and is not part of one */
+    const blocks = []; let cur = null;
+    real.forEach((l, i) => {
+      if (l.b - l.t > lineH * 2.5) { cur = null; return; }
+      if (!cur || gaps[i - 1] > split) { cur = {t: l.t, b: l.b, n: 1}; blocks.push(cur); } else { cur.b = l.b; cur.n++; }
+    });
+    const fy = focusY * H;
+    const blk = blocks.filter(b => b.b - b.t > lineH * 0.8).sort((a, b) => dist(a) - dist(b))[0];
+    function dist(b) { return fy < b.t ? b.t - fy : fy > b.b ? fy - b.b : 0; }
+    if (!blk) return null;
+    /* columns with ink inside the block; a wide empty gap (two columns of a page) splits them, the side nearest the middle kept */
+    const cols = new Float32Array(W);
+    for (let y = blk.t; y <= blk.b; y++) for (let x = 0; x < W; x++) cols[x] += ink[y * W + x];
+    const segs = []; let sg = null;
+    for (let x = 0; x < W; x++) {
+      if (cols[x] < 1) continue;
+      if (sg && x - sg.r <= W * 0.06) sg.r = x; else { sg = {l: x, r: x}; segs.push(sg); }
+    }
+    const big = segs.filter(s => s.r - s.l > W * 0.08);
+    const pick = (big.length ? big : segs).sort((a, b) => Math.abs((a.l + a.r) / 2 - W / 2) - Math.abs((b.l + b.r) / 2 - W / 2))[0];
+    if (!pick) return null;
+    const pad = 0.025, x = Math.max(0, pick.l / W - pad), y = Math.max(0, blk.t / H - pad * W / H);
+    const w = Math.min(1 - x, (pick.r - pick.l) / W + pad * 2), h = Math.min(1 - y, (blk.b - blk.t) / H + pad * 2 * W / H);
+    if (w < 0.15 || h < 0.03) return null;
+    return {x, y, w, h};
+  }
+
   function cropView() {
-    root.innerHTML = `${top()}<div class="hlsc-stage"><img class="hlsc-img" alt=""><div class="hlsc-crop" aria-label="${esc(t().cropHelp)}"><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b></div>
-      <p class="hlsc-tip">${esc(t().crop)}</p></div>
-      <div class="hlsc-acts"><button type="button" class="hlsc-btn" data-a="retake">${esc(t().retake)}</button><button type="button" class="hlsc-btn pri" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button></div>`;
+    dark();
+    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img" alt=""><div class="hlsc-crop" aria-label="${esc(t().cropHelp)}"><i></i><i></i><i></i><i></i><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b><p class="hlsc-pill">${esc(t().crop)}</p></div></div>
+      ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button>`;
     const img = root.querySelector('.hlsc-img'), box = root.querySelector('.hlsc-crop'), stage = root.querySelector('.hlsc-stage');
     img.src = photo.toDataURL('image/jpeg', 0.85);
     const place = () => {
       /* the picture's rectangle on the stage (object-fit: contain) */
       const W = stage.clientWidth, H = stage.clientHeight, k = Math.min(W / photo.width, H / photo.height);
       const pw = photo.width * k, ph = photo.height * k, px = (W - pw) / 2, py = (H - ph) / 2;
-      if (!crop) crop = {x: .06, y: .14, w: .88, h: .62};
+      if (!crop) crop = {x: .06, y: .3, w: .88, h: .26};
       crop.view = {px, py, pw, ph};
       box.style.left = px + crop.x * pw + 'px'; box.style.top = py + crop.y * ph + 'px';
       box.style.width = crop.w * pw + 'px'; box.style.height = crop.h * ph + 'px';
+      /* the hint sits under the box, or above it when the box reaches the bottom */
+      const pill = box.querySelector('.hlsc-pill'); if (pill) pill.style.top = (py + (crop.y + crop.h) * ph + 60 > H) ? '-52px' : '';
     };
     img.onload = place; requestAnimationFrame(place);
     let drag = null;
     box.addEventListener('pointerdown', e => {
-      e.preventDefault(); box.setPointerCapture(e.pointerId);
+      e.preventDefault(); box.setPointerCapture(e.pointerId); box.classList.add('drag');
       drag = {h: e.target.dataset.h || 'move', x: e.clientX, y: e.clientY, c: {...crop}};
     });
     box.addEventListener('pointermove', e => {
@@ -177,70 +324,204 @@
       }
       Object.assign(crop, {x, y, w, h}); place();
     });
-    const end = () => { drag = null; };
+    const end = () => { drag = null; box.classList.remove('drag'); };
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
     addEventListener('resize', place, {once: true});
   }
-  function cropped() {
+  function croppedCanvas() {
     const c = crop || {x: 0, y: 0, w: 1, h: 1}, sx = Math.round(c.x * photo.width), sy = Math.round(c.y * photo.height);
     const sw = Math.max(1, Math.round(c.w * photo.width)), sh = Math.max(1, Math.round(c.h * photo.height));
     const out = document.createElement('canvas'); out.width = sw; out.height = sh;
     out.getContext('2d').drawImage(photo, sx, sy, sw, sh, 0, 0, sw, sh);
-    return new Promise(ok => out.toBlob(b => ok(b), 'image/jpeg', 0.9));
+    return out;
+  }
+  const toBlob = (canvas, q = 0.9) => new Promise(ok => canvas.toBlob(b => ok(b), 'image/jpeg', q));
+  /* a photo for a post: at most 1400 px and under the server's 900 KB */
+  async function smallBlob(canvas) {
+    const s = Math.min(1, 1400 / Math.max(canvas.width, canvas.height)), c = document.createElement('canvas');
+    c.width = Math.round(canvas.width * s); c.height = Math.round(canvas.height * s); c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+    for (const q of [0.85, 0.7, 0.55]) { const b = await toBlob(c, q); if (b && b.size < 880 * 1024) return b; }
+    return null;
   }
 
-  /* 3a. find it in the problem bank */
-  async function find() {
-    const blob = await cropped(); if (!blob) return;
-    if (!token()) { sheet(`<p class="hlsc-msg">${esc(t().login)}</p><div class="hlsc-acts"><button type="button" class="hlsc-btn" data-a="retake">${esc(t().retake)}</button><a class="hlsc-btn pri" href="#/login" data-a="login" style="display:grid;place-items:center;text-decoration:none">${esc(t().loginBtn)}</a></div>`); return; }
-    sheet(`<div class="hlsc-spin" aria-hidden="true"></div><p class="hlsc-msg" role="status">${esc(t().reading)}</p>`);
-    const job = busy = {};
+  /* 3. reading the photo: the problem bank's reader first (signed in), then this browser's (Tesseract.js) */
+  async function serverRead(blob) {
+    if (!token()) return {err: 'nologin'};
     const body = new FormData(); body.set('lang', ko() ? 'ko' : 'en'); body.set('limit', '8'); body.set('image', new File([blob], 'problem.jpg', {type: 'image/jpeg'}));
-    let data = null, err = '';
     try {
-      const r = await fetch(API, {method: 'POST', headers: {Authorization: 'Bearer ' + token()}, body, credentials: 'omit', cache: 'no-store'});
-      data = await r.json().catch(() => ({}));
-      if (!r.ok) err = r.status === 401 ? 'login' : r.status === 429 || /limit|quota/.test(String(data.error || '')) ? 'limit' : 'fail';
-    } catch (e) { err = 'fail'; }
-    if (job !== busy || root.hidden) return;
-    if (err) { sheet(`<p class="hlsc-msg">${esc(err === 'login' ? t().login : err === 'limit' ? t().limit : t().fail)}</p>${aiActs()}`); return; }
-    const items = (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8);
-    const read = String(data.recognized_text || '').slice(0, 600);
-    const q = read.replace(/\s+/g, ' ').trim().slice(0, 180);
-    const link = id => `#/learn/physics/search?${new URLSearchParams({q, open: id})}`;
-    sheet(`${read ? `<h2>${esc(t().read)}</h2><p class="hlsc-read">${esc(read)}</p>` : ''}
-      ${items.length ? `<h2>${esc(t().results)}</h2><ol class="hlsc-list">${items.map(x => `<li><a href="${esc(link(x.id))}" data-a="leave"><b>${esc(String(x.source_title || '').slice(0, 120))}</b><small>${esc([x.original_number, x.locator].filter(Boolean)[0] || '')}</small><p>${esc(String(x.snippet || '').replace(/\$+/g, '').slice(0, 300))}</p></a></li>`).join('')}</ol>`
-        : `<p class="hlsc-msg">${esc(t().none)}</p>`}
-      ${aiActs()}`);
-    lastBlob = blob;
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
+      const r = await fetch(API, {method: 'POST', headers: {Authorization: 'Bearer ' + token()}, body, credentials: 'omit', cache: 'no-store', signal: ac.signal});
+      clearTimeout(to);
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) return {data};
+      return {err: r.status === 429 && !/ocr_rate/.test(String(data.error || '')) ? 'limit' : 'fail'};
+    } catch (e) { return {err: 'fail'}; }
   }
-  let lastBlob = null;
-  const aiActs = () => `<div class="hlsc-acts"><button type="button" class="hlsc-btn" data-a="again">${esc(t().again)}</button><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().askAi)}</button></div>`;
-  function sheet(html) { root.innerHTML = `${top()}<div class="hlsc-sheet">${html}</div>`; }
+  let tessP = null, tessWorker = null;
+  function tesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    return tessP ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = TESS; s.async = true; s.crossOrigin = 'anonymous'; s.onload = () => ok(window.Tesseract); s.onerror = () => { tessP = null; no(new Error('tesseract')); }; document.head.append(s); });
+  }
+  async function localRead(canvas) {
+    const Tess = await tesseract();
+    if (!tessWorker) tessWorker = await Tess.createWorker(ko() ? ['kor', 'eng'] : ['eng']);
+    /* larger, grey and stretched in contrast: small print in a phone photo reads better so */
+    const s = Math.max(1, Math.min(2.2, 1600 / canvas.width)), c = document.createElement('canvas');
+    c.width = Math.round(canvas.width * s); c.height = Math.round(canvas.height * s);
+    const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.35)'; g.drawImage(canvas, 0, 0, c.width, c.height);
+    const r = await tessWorker.recognize(c);
+    return String(r?.data?.text || '').replace(/[ \t]+/g, ' ').trim();
+  }
+  async function textSearch(text) {
+    const h = {'Content-Type': 'application/json'}; if (token()) h.Authorization = 'Bearer ' + token();
+    const r = await fetch(API, {method: 'POST', headers: h, body: JSON.stringify({text: text.slice(0, 12000), lang: ko() ? 'ko' : 'en', limit: 8}), credentials: 'omit', cache: 'no-store'});
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(String(data.error || r.status));
+    return data;
+  }
+
+  /* how alike two texts are: character 3-grams (letters, digits and Hangul only, so OCR's stray symbols and LaTeX
+     markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
+  function grams(s) {
+    const n = String(s || '').toLowerCase().replace(/\\[a-z]+/g, ' ').replace(/[^0-9a-z가-힣]+/g, '');
+    const m = new Map(); for (let i = 0; i + 3 <= n.length; i++) { const k = n.slice(i, i + 3); m.set(k, (m.get(k) || 0) + 1); }
+    return m;
+  }
+  function similarity(a, b) {
+    const A = grams(a), B = grams(b); if (!A.size || !B.size) return 0;
+    let dot = 0, na = 0, nb = 0, shared = 0;
+    for (const [k, v] of A) { na += v * v; const w = B.get(k); if (w) { dot += v * w; shared += Math.min(v, w); } }
+    for (const v of B.values()) nb += v * v;
+    const sa = [...A.values()].reduce((x, y) => x + y, 0), sb = [...B.values()].reduce((x, y) => x + y, 0);
+    return Math.max(dot / Math.sqrt(na * nb), shared / Math.min(sa, sb) * 0.92);
+  }
+
+  /* 4. the waiting screen: an ad slot (a HaslaLab card while ads are off) and the progress bar */
+  function waitView() {
+    root.classList.add('light');
+    const ads = typeof hlNoAds === 'function' && !hlNoAds() && typeof mountHaslaAdFit === 'function';
+    root.innerHTML = `<div class="hlsc-top" style="background:#fff;color:#111">${closeBtn()}<span></span></div><div class="hlsc-wt">
+      <div class="hlsc-ad">${ads ? `<small>${esc(t().ad)}</small><aside class="adfit-banner adfit-banner--secondary" aria-label="${esc(t().ad)}" style="margin:0"><div class="adfit-banner-slot haslalab-adfit-slot" data-ad-placement="secondary"></div></aside>`
+        : `<small>${esc(t().house)}</small><div class="hlsc-house"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().houseT)}</b><p>${esc(t().houseB)}</p><a href="#/learn/practice" data-a="leave">${esc(t().houseGo)}</a></div>`}</div>
+      <div><div class="hlsc-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><span>${esc(t().prep)}</span></div><p class="hlsc-step" aria-live="polite">${esc(t().reading)}</p></div></div>`;
+    if (ads) try { mountHaslaAdFit(); } catch (e) {}
+  }
+  function progress(p, step) {
+    const bar = root.querySelector('.hlsc-prog i'); if (bar) bar.style.width = Math.round(p) + '%';
+    root.querySelector('.hlsc-prog')?.setAttribute('aria-valuenow', String(Math.round(p)));
+    if (step) { const s = root.querySelector('.hlsc-step'); if (s) s.textContent = step; }
+  }
+
+  async function find() {
+    const canvas = croppedCanvas(), blob = await toBlob(canvas); if (!blob) return;
+    const job = busy = {}, started = Date.now();
+    waitView(); progress(12, t().reading);
+    let creep = setInterval(() => { const b = root.querySelector('.hlsc-prog i'); if (!b) return; const w = parseFloat(b.style.width) || 0; if (w < 82) b.style.width = (w + (82 - w) * 0.06) + '%'; }, 400);
+    let data = null, text = '', err = '';
+    const srv = await serverRead(blob);
+    if (job !== busy) return clearInterval(creep);
+    if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); }
+    else if (srv.err === 'limit') err = 'limit';
+    else {
+      progress(30, t().reading2);
+      try { text = await localRead(canvas); } catch (e) { text = ''; }
+      if (job !== busy) return clearInterval(creep);
+      if (text.replace(/\s/g, '').length < 6) err = 'unread';
+      else { progress(70, t().searching); try { data = await textSearch(text); } catch (e) { err = 'fail'; } }
+    }
+    if (job !== busy) return clearInterval(creep);
+    const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
+    clearInterval(creep);
+    if (job !== busy || root.hidden) return;
+    const items = data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
+    for (const x of items) x.sim = Math.round(Math.min(0.99, similarity(text, x.snippet || x.text || '')) * 100);
+    items.sort((a, b) => b.sim - a.sim);
+    last = {canvas, blob, text, items, err, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
+    resultView();
+  }
+
+  /* 5. the results: the cut-out problem on top, 풀이 검색 and AI 해설 tabs, the question card and the matches */
+  function resultView() {
+    root.classList.add('light');
+    const L = last, q = L.text.replace(/\s+/g, ' ').trim().slice(0, 180);
+    const link = id => `#/learn/physics/search?${new URLSearchParams({q, open: id})}`;
+    const askCard = `<div class="hlsc-card hlsc-ask"><p>${esc(t().askQ)}<b>${esc(t().askQ2)}</b></p><button type="button" class="hlsc-btn pri" data-a="ask">${esc(t().askBtn)}</button><small>${I.badge}${esc(t().askBadge)}</small></div>`;
+    const found = L.items.map(x => `<a class="hlsc-card hlsc-item" href="${esc(link(x.id))}" data-a="leave"><div class="txt">${esc(String(x.snippet || '').slice(0, 600))}</div>
+      <div class="src">${esc([String(x.source_title || '').slice(0, 80), x.original_number || x.locator || ''].filter(Boolean).join(' · '))}</div>
+      <div class="meta"><b>${esc(x.sim >= 85 ? t().same : t().similar)}</b><span class="bar"></span><span>${esc(t().sim)} ${x.sim}%</span><span class="go">${esc(t().open)} ›</span></div></a>`).join('');
+    const msg = L.err === 'limit' ? t().limit : L.err === 'unread' ? t().unread : L.err ? t().fail : '';
+    const body = L.tab === 'ai'
+      ? `<div class="hlsc-card hlsc-ai"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().aiHead)}</b><p>${esc(t().aiText)}</p><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().aiBtn)}</button></div>`
+      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>`}${askCard}${found}`;
+    root.innerHTML = `<div class="hlsc-head">${closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
+      <div class="hlsc-res"><button type="button" class="hlsc-shotimg" data-a="expand" aria-label="${esc(t().expand)}"><img src="${L.img}" alt=""><i>${I.exp}</i></button>
+      <div class="hlsc-tabs" role="tablist"><button type="button" role="tab" data-tab="find" aria-selected="${L.tab === 'find'}">${esc(t().tabFind)}</button><button type="button" role="tab" data-tab="ai" aria-selected="${L.tab === 'ai'}">${esc(t().tabAi)}</button></div>
+      ${body}</div>`;
+    const res = root.querySelector('.hlsc-res');
+    if (L.items.length && typeof archiveMath === 'function') try { archiveMath(res); } catch (e) {}
+  }
+
+  /* 6. 질문하기: to the teachers and medalists (a Q&A post with the photo) or to 하늘 */
+  function askSheet() {
+    const bg = document.createElement('div'); bg.className = 'hlsc-sheetbg'; bg.dataset.a = 'unsheet';
+    bg.innerHTML = `<div class="hlsc-sheet" role="dialog" aria-label="${esc(t().askWho)}"><h2>${esc(t().askWho)}</h2>
+      <button type="button" class="hlsc-opt" data-a="askTeacher">${I.teacher}<span><b>${esc(t().askTeacher)}</b><small>${esc(t().askTeacherSub)}</small></span></button>
+      <button type="button" class="hlsc-opt" data-a="ai">${I.ai}<span><b>${esc(t().askAiNow)}</b><small>${esc(t().askAiSub)}</small></span></button></div>`;
+    root.append(bg);
+  }
+  function teacherForm() {
+    const sh = root.querySelector('.hlsc-sheet'); if (!sh) return;
+    if (!token()) { sh.innerHTML = `<h2>${esc(t().askTeacher)}</h2><p class="hlsc-msg" style="margin:8px 0 16px">${esc(t().login)}</p><div class="row"><a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none">${esc(t().loginBtn)}</a></div>`; return; }
+    const head = last.text.replace(/\s+/g, ' ').trim().slice(0, 40);
+    sh.innerHTML = `<h2>${esc(t().askTeacher)}</h2><form class="hlsc-q"><label for="hlscT">${esc(t().qTitle)}</label><input id="hlscT" name="title" maxlength="100" required value="${esc(t().qTitleDefault + (head ? ': ' + head : ''))}">
+      <label for="hlscB">${esc(t().qBody)}</label><textarea id="hlscB" name="body" maxlength="2000"></textarea>
+      <div class="row"><button type="button" class="hlsc-btn" data-a="unsheet">${esc(t().close)}</button><button type="submit" class="hlsc-btn pri">${esc(t().qSend)}</button></div></form>`;
+  }
+  async function onSubmit(e) {
+    const f = e.target.closest('form.hlsc-q'); if (!f) return;
+    e.preventDefault();
+    const btn = f.querySelector('[type=submit]'); btn.disabled = true;
+    const read = last.text.trim().slice(0, 1500), note = f.body.value.trim();
+    const body = [note, read ? `[${t().qRead}]\n${read}` : ''].filter(Boolean).join('\n\n') || t().qTitleDefault;
+    try {
+      if (typeof cmApi !== 'function') throw new Error('api');
+      const r = await cmApi('POST', '/posts', {board: 'qna', title: f.title.value.trim().slice(0, 100) || t().qTitleDefault, body: body.slice(0, 5000)});
+      const blob = await smallBlob(last.canvas);
+      if (blob && r && r.id) await cmApi('PUT', `/posts/${r.id}/photo`, blob).catch(() => {});
+      try { cmToast(t().qSent); } catch (x) {}
+      close(true); location.hash = `#/community/post/${r.id}`;
+    } catch (x) { btn.disabled = false; try { cmToast(typeof cmErr === 'function' ? cmErr(x) : t().qFail); } catch (y) { alert(t().qFail); } }
+  }
 
   /* 3b. hand it to 하늘 */
   async function explain(blob) {
-    blob = blob || await cropped(); if (!blob) return;
+    blob = blob || await toBlob(croppedCanvas()); if (!blob) return;
     const file = new File([blob], 'problem.jpg', {type: 'image/jpeg'});
     close();
     dispatchEvent(new CustomEvent('hl-ai-open', {detail: {text: t().aiAsk, files: [file]}}));
   }
 
   async function onClick(e) {
-    const m = e.target.closest('[data-m]'); if (m) { mode = m.dataset.m; cameraView(); return; }
+    const m = e.target.closest('[data-m]');
+    if (m) { mode = m.dataset.m; if (photo) cropView(); else cameraView(); return; }
+    const tb = e.target.closest('[data-tab]'); if (tb && last) { last.tab = tb.dataset.tab; resultView(); return; }
     const a = e.target.closest('[data-a]'); if (!a) return;
     const act = a.dataset.a;
+    if (act === 'unsheet') { if (e.target === a || a.tagName === 'BUTTON') root.querySelector('.hlsc-sheetbg')?.remove(); return; }
     if (act === 'close') close();
     else if (act === 'shoot') shoot();
     else if (act === 'capture') root.querySelector('.hlsc-cap')?.click();
-    else if (act === 'retake' || act === 'again') cameraView();
+    else if (act === 'retake' || act === 'again') { last = null; cameraView(); }
     else if (act === 'go') mode === 'find' ? find() : explain();
-    else if (act === 'ai') explain(lastBlob);
-    else if (act === 'leave' || act === 'login') { close(true); }
+    else if (act === 'ai') explain(last && last.blob);
+    else if (act === 'ask') askSheet();
+    else if (act === 'askTeacher') teacherForm();
+    else if (act === 'expand') a.classList.toggle('open');
+    else if (act === 'leave') close(true);
   }
 
   function open(m) {
-    build(); mode = m === 'explain' ? 'explain' : 'find'; lastBlob = null;
+    build(); mode = m === 'explain' ? 'explain' : 'find'; last = null;
     root.hidden = false; document.documentElement.classList.add('hlsc-on');
     /* the back button closes the camera first */
     if (!pushed) { try { history.pushState({hlScan: 1}, ''); pushed = true; } catch (e) {} }
@@ -248,12 +529,12 @@
   }
   function close(leaving) {
     if (!root || root.hidden) return;
-    stopCam(); busy = null; root.hidden = true; root.innerHTML = ''; photo = null; crop = null;
+    stopCam(); busy = null; root.hidden = true; root.innerHTML = ''; photo = null; crop = null; root.classList.remove('light');
     document.documentElement.classList.remove('hlsc-on');
     if (pushed) { pushed = false; if (!leaving) { try { history.back(); } catch (e) {} } }
   }
   addEventListener('popstate', () => { if (root && !root.hidden) { pushed = false; close(true); } });
   addEventListener('hashchange', () => { if (root && !root.hidden) { pushed = false; close(true); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); else if (root && !root.hidden && root.querySelector('video')) cameraView(); });
-  window.HL_SCAN = {open, close, isOpen: () => !!root && !root.hidden};
+  window.HL_SCAN = {open, close, isOpen: () => !!root && !root.hidden, autoCrop, similarity};
 })();
