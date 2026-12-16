@@ -1077,7 +1077,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=7ff59fc904d6">
+<link rel="stylesheet" href="site-design.css?v=ea53afed5670">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1236,7 +1236,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="league-view.js?v=a43caea822ef"></script>
 <script src="app-bridge.js?v=a1d165a23c64"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
-<script src="site-catalogue.js?v=f72d5a54ddd1"></script>
+<script src="site-catalogue.js?v=1bba91b16662"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
 <script src="site-design.js?v=0b57fcb9e4b3"></script>
@@ -1274,8 +1274,8 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 </style>
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=47083a152f1e"></script>
-<script src="scan.js?v=14fadd094858"></script>
-<script src="study-room.js?v=9f342b232583"></script>
+<script src="scan.js?v=f9bde3a30953"></script>
+<script src="study-room.js?v=4bedf94f65c3"></script>
 <script src="inbox-ui.js?v=9ff2f02d9ddd"></script>
 <script src="site-tour.js?v=20af51ad9183"></script>
 <script>
@@ -5921,9 +5921,8 @@ function viewLearnMenu(){
   const sec=(h,items)=>`<section class="lm-sec"><h2>${h}</h2><div class="lm-grid">${items.map(card).join("")}</div></section>`;
   return `<div class="shell lm-page"><h1 class="lm-h">${ko?"학습":LX("Learn")}</h1>
   ${sec(ko?"혼자 공부":LX("On your own"),[
-    ["today","violet","#/learn/practice",ko?"일일 문제":LX("Daily problems"),ko?"오늘 내 레벨 10문제":LX("10 at your level today")],
-    ["goal","orange",g?"#/learn/goal/"+goal:"#/me/settings?section=learning",g?esc(g.short):(ko?"목표 고르기":LX("Pick a goal")),g?(ko?"내 목표 맞춤":LX("For your goal")):(ko?"AP·JEE·올림피아드…":LX("AP, JEE, olympiad…"))],
-    ["list","blue","#/learn/practice?mode=list",ko?"문제 목록":LX("Problem list"),ko?"레이팅별로 골라 풀기":LX("Pick by rating")],
+    ["today","violet","#/learn/practice",ko?"문제 풀기":LX("Solve problems"),ko?"오늘의 문제와 문제 목록":LX("Today's set and the full list")],
+    ["goal","orange",g?(goal==="olympiad"?"#/olympiad":"#/learn/goal/"+goal):"#/me/settings?section=learning",g?esc(g.short):(ko?"목표 고르기":LX("Pick a goal")),g?(goal==="olympiad"?(ko?"기출·일정·월별문제":LX("Papers, calendar, monthly")):(ko?"내 목표 맞춤":LX("For your goal"))):(ko?"AP·"+(cmKeptCountry()==="IN"?"JEE·":"")+"올림피아드…":LX("AP, olympiad…"))],
     ["road","teal","#/learn/roadmap",ko?"로드맵":LX("Roadmap"),ko?"무엇을 어떤 순서로":LX("What, in what order")]])}
   ${sec(ko?"함께 공부":LX("Together"),[
     ["classes","green","#/classes",UI[lang].navClassShort||UI[lang].navClass,ko?"과제와 공지":LX("Assignments, notices")],
@@ -10267,6 +10266,8 @@ const CMT = {
     consent:{h:"약관 동의", terms:'[필수] <a href="terms.html" target="_blank" rel="noopener">이용약관</a> 동의', privacy:'[필수] <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용</a> 동의',
       age:"[필수] 만 14세 이상입니다.", train:"[선택] 내 답안과 채점 결과를 AI 채점 개선(학습)에 최대 1년 활용하는 데 동의합니다. (언제든 철회 가능)",
       aiTrain:"[선택] AI 하늘과 나눈 대화를 AI 답변 개선(관리자 검토·학습)에 활용하는 데 동의합니다. (언제든 철회 가능)",
+      scanTrain:"[선택] 사진 검색에 찍은 사진을 AI 학습(문제 인식 개선)에 활용하는 데 동의합니다. 사진은 검색 품질 확인용으로 90일, 학습용은 1년 보관합니다. (설정에서 언제든 철회 가능)",
+      scanTrainH:"사진 검색 사진 AI 학습 활용", scanTrainHelp:"사진 검색에 찍은 사진은 검색 품질을 살피려고 90일 보관합니다. 동의하면 이후 찍는 사진을 문제 인식 AI 학습에도 쓰고 1년 보관합니다. 철회하면 이미 남은 사진도 학습에 쓰지 않습니다.",
       aiTrainH:"AI 하늘 대화 학습 활용", aiTrainHelp:"동의하면 이후 AI 하늘과 나눈 대화를 관리자가 검토해 AI 답변 개선과 학습에 씁니다. 검토되지 않은 대화는 1년 뒤 지우며, 철회하면 남아 있던 대화도 바로 지웁니다.",
       aiTrainGiven:"동의했습니다. 이후 대화부터 적용됩니다.", aiTrainWithdrawn:"철회했습니다. 남아 있던 대화도 지웠습니다.",
       ai:"HaslaLab의 채점은 AI가 하는 참고용 결과이며 실제 대회 점수와 다를 수 있습니다.",
@@ -10343,6 +10344,8 @@ const CMT = {
     consent:{h:"Agreements", terms:'[Required] I agree to the <a href="terms.html#en" target="_blank" rel="noopener">Terms of Service</a>', privacy:'[Required] I agree to the <a href="privacy.html#en" target="_blank" rel="noopener">collection and use of personal data</a>',
       age:"[Required] I am 14 or older.", train:"[Optional] My answers and grading results may be used to improve the AI grading (training) for up to 1 year. (You can withdraw at any time.)",
       aiTrain:"[Optional] My chats with Haneul AI may be used to improve its answers (admin review and training). (You can withdraw at any time.)",
+      scanTrain:"[Optional] Photos taken for photo search may be used to train the AI that finds problems. Photos are kept 90 days to check search quality, a year when used for training. (You can withdraw in Settings at any time.)",
+      scanTrainH:"Photo search photos for training", scanTrainHelp:"Photos taken for photo search are kept 90 days to check search quality. If you agree, later photos are also used to train the problem-finding AI and kept a year. Withdrawing stops the use of the photos already kept.",
       aiTrainH:"Haneul AI chats for training", aiTrainHelp:"If you agree, an admin reviews your later chats with Haneul AI and uses them to improve and train it. Chats not reviewed are deleted after a year; withdrawing deletes the kept chats at once.",
       aiTrainGiven:"Agreed. It applies from your next chats.", aiTrainWithdrawn:"Withdrawn. The kept chats were deleted.",
       ai:"HaslaLab's grading is done by AI for reference only and may differ from an official competition score.",
@@ -11213,6 +11216,7 @@ function cmConsentHtml(){const C=CMT[lang].consent;return `<fieldset class="cmco
   <label class="chk" data-age hidden><input type="checkbox" name="cAge"> <span>${C.age}</span></label>
   <label class="chk"><input type="checkbox" name="cTrain"> <span>${C.train}</span></label>
   <label class="chk"><input type="checkbox" name="cAiTrain"> <span>${C.aiTrain}</span></label>
+  <label class="chk"><input type="checkbox" name="cScanTrain"> <span>${C.scanTrain}</span></label>
   <small class="cmai">${C.ai}</small></fieldset>`;}
 /* returns read(): the body's consent field, or throws {code} for what is missing (the server checks the same) */
 function cmConsentWire(box){
@@ -11223,7 +11227,7 @@ function cmConsentWire(box){
   if(all&&all.addEventListener){all.addEventListener("change",()=>boxes().forEach(x=>{x.checked=all.checked;}));
     boxes().forEach(x=>x.addEventListener("change",()=>{all.checked=boxes().every(y=>y.checked);}));}
   return()=>{if(!on("cTerms")||!on("cPrivacy"))throw{code:"consent_required"};if(age&&!on("cAge"))throw{code:"age_required"};
-    return{terms:true,privacy:true,age14:on("cAge"),train:on("cTrain"),aiTrain:on("cAiTrain")};};
+    return{terms:true,privacy:true,age14:on("cAge"),train:on("cTrain"),aiTrain:on("cAiTrain"),scanTrain:on("cScanTrain")};};
 }
 /* an account without consent to the current terms (one from before them, or after a new version) is asked as soon as
    it is known to be signed in; the server refuses grading until then. A social sign-up agrees on its username step. */
@@ -11275,6 +11279,19 @@ async function cmTrainToggle(box,known){
     <p class="set-links"><a href="terms.html${lang==="en"?"#en":""}" target="_blank" rel="noopener">${C.policies.split(" · ")[0]}</a> · <a href="privacy.html${lang==="en"?"#en":""}" target="_blank" rel="noopener">${C.policies.split(" · ")[1]}</a></p>`;
     box.querySelector("[data-train]").onclick=async()=>{
       try{const r=await cmApi("POST","/me/consent/train",{train:!on});on=r.train_ok===true;if(cm.me)cm.me.train_ok=on;draw(on?C.trainGiven:C.trainWithdrawn);}
+      catch(e){box.querySelector(".cmerr").textContent=cmErr(e);}
+    };};
+  draw();
+}
+/* the optional photo-search box (scan-samples.js), on the privacy settings */
+async function cmScanTrainToggle(box){
+  if(!box||!cm.me)return;
+  const C=CMT[lang].consent;let on=false;
+  try{const st=await cmApi("GET","/me/consent");if(st.consent_required){box.hidden=true;return;}const r=await cmApi("GET","/scan/consent");on=r&&r.train===true;}catch(e){box.hidden=true;return;}
+  const draw=msg=>{box.innerHTML=`<h3>${C.scanTrainH}</h3><p class="set-help">${C.scanTrainHelp}</p>
+    <div class="set-toggle"><b>${on?C.trainOn:C.trainOff}</b><button class="ds-btn secondary sm" type="button" data-scan-train>${on?C.trainWithdraw:C.trainGive}</button></div><span class="cmerr${msg?" set-ok":""}" role="status">${msg||""}</span>`;
+    box.querySelector("[data-scan-train]").onclick=async()=>{
+      try{const r=await cmApi("POST","/scan/consent",{train:!on});on=r.train===true;draw(on?C.trainGiven:C.trainWithdrawn);}
       catch(e){box.querySelector(".cmerr").textContent=cmErr(e);}
     };};
   draw();
@@ -11973,7 +11990,9 @@ function paintSectionBar(section){
   const header=document.querySelector("header");
   if(!bar&&header&&typeof document.createElement==="function"){bar=document.createElement("nav");bar.id="sectionNav";bar.className="section-nav";header.append(bar);}
   if(!bar)return;
-  const hash=location.hash.split("?")[0],links=hash==="#/learn/menu"?[]:sectionLinks(section);
+  const hash=location.hash.split("?")[0];
+  /* in the app the Learn tab (#/learn/menu) is the hub and the bottom bar goes back to it: its pages carry no second bar */
+  const links=hash==="#/learn/menu"||(section==="learn"&&siteInApp()&&sitePhone())?[]:sectionLinks(section);
   bar.hidden=!links.length;
   bar.setAttribute("aria-label",section==="learn"?(lang==="ko"?"학습 메뉴":"Learn menu"):section==="workshop"?(lang==="ko"?"학급·워크샵 메뉴":"Classes & Workshop menu"):(lang==="ko"?"올림피아드 메뉴":"Olympiad menu"));
   bar.innerHTML=links.length?`<div class="shell">${links.map(([href,label,current,line])=>`<a href="${href}"${current(hash)?' aria-current="page"':""}${line?` title="${esc(line)}"`:""}>${label}</a>`).join("")}</div>`:"";

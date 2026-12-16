@@ -9,7 +9,7 @@ const app = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const site = path.dirname(app), out = path.join(app, 'www');
 const EXT = /\.(html|js|mjs|css|json|svg|png|jpg|jpeg|webp|gif|ico|webmanifest|woff2?|ttf|txt|xml)$/i;
 /* folders the screens use; everything else on the site comes over the network */
-const DIRS = ['i18n', 'vendor', 'logo', 'flags', 'data', 'catalogue', 'sky', 'guide', 'weekly', 'go', 'archive-media', 'ai', 'schemes', 'practice'];
+const DIRS = ['i18n', 'vendor', 'logo', 'flags', 'data', 'catalogue', 'sky', 'guide', 'weekly', 'go', 'archive-media', 'ai', 'schemes', 'practice', 'sim/labscan'];
 const SKIP = new Set(['practice/tr', 'practice/paper-text', 'practice/paper-sol', 'practice/paper-fig', 'practice/paper-sol-fig']);
 const LIMIT = 2 * 1024 * 1024;   /* a single file above this stays on the network */
 

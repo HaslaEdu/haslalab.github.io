@@ -40,7 +40,7 @@
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '사진 검색은 하루 7번까지예요. 오늘 몫을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
-      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
+      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', tidying: '종이를 반듯하게 펴는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
     en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
@@ -55,7 +55,7 @@
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'Photo search is limited to 7 a day, and you have used today’s. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
-      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
+      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', tidying: 'Straightening the page…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
@@ -179,6 +179,7 @@
     ai: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H11l-4.5 3.5v-3.5H5z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg>'
   };
 
+  let shotJob = null;
   let root = null, mode = 'find', stream = null, photo = null, crop = null, busy = null, pushed = false, last = null, trainP = null;
   /* what the server's reader found on this photo: [{box, label, text}] (null while it reads or when it could not), and the kept sample's id */
   let probs = null, locJob = null, sampleP = null, multi = null, locLimited = false, capturing = false;
@@ -222,7 +223,7 @@
     }, fail);
   }
   function cameraView() {
-    stopCam(); photo = null; crop = null; probs = null; locJob = null; sampleP = null; dark();
+    stopCam(); photo = null; crop = null; probs = null; locJob = null; sampleP = null; shotJob = null; dark();
     const nc = nativeCam(); if (nc) { nativeView(nc); return; }
     root.setAttribute('aria-label', mode === 'find' ? t().find : t().explain);
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().camWait)}</p>
@@ -301,8 +302,50 @@
   }
 
   /* 2. the problem nearest the middle, cut out on its own (auto-crop), then fitted by hand if need be */
+  /* 1b. the page cut out and flattened before anything reads it, with the scanner of the olympiad answer sheets
+     (sim/labscan/scanner.js: the paper's four edges found on the phone, the perspective undone from the full photo,
+     uneven light and shadow evened out in its colour mode, so figures keep their colours). When no page is found for
+     certain, the whole photo is only evened out. Nothing leaves the phone for this. */
+  let scannerP = null;
+  const scanner = () => scannerP ||= import(new URL('sim/labscan/scanner.js?v=83f84d19686e', document.baseURI).href).catch(e => { scannerP = null; throw e; });
+  async function cleanPage(src, focusY) {
+    const S = await scanner();
+    if (!S.canProcess || !S.canProcess()) return null;
+    let file = src;
+    if (src instanceof HTMLCanvasElement) file = await toBlob(src, 0.95);
+    if (!file) return null;
+    const r = await Promise.race([S.processShot(file, {mode: 'color', pageFormat: 'auto'}), sleep(12000).then(() => null)]);
+    if (r && r.blob && r.warpApplied && r.cornersReliable !== false && r.corners && r.baseH) {
+      /* where the guide's line falls on the flattened page */
+      const ys = r.corners.map(q => q.y / r.baseH), top = Math.min(...ys), bot = Math.max(...ys);
+      return {blob: r.blob, focusY: bot - top > 0.05 ? Math.min(1, Math.max(0, (focusY - top) / (bot - top))) : focusY};
+    }
+    /* the page's edges not certain (one runs off the photo, a hand covers a corner): no flattening, which would bend
+       the text if a corner is wrong, but the photo is cut to the paper the scanner saw (the keyboard, the desk around
+       it go) and evened out; with no paper found at all, the whole photo is only evened out */
+    const bmp = await S.loadBitmap(file);
+    try {
+      let c = S.toCanvas(bmp, MAX_SIDE);
+      if (r && r.corners && r.baseW && r.baseH && (r.autoScore || 0) >= 0.5) {
+        const xs = r.corners.map(q => q.x / r.baseW), ys = r.corners.map(q => q.y / r.baseH);
+        const x0 = Math.max(0, Math.min(...xs) - 0.01), x1 = Math.min(1, Math.max(...xs) + 0.01), y0 = Math.max(0, Math.min(...ys) - 0.01), y1 = Math.min(1, Math.max(...ys) + 0.01);
+        if ((x1 - x0) * (y1 - y0) > 0.25 && (x1 - x0) * (y1 - y0) < 0.97) {
+          const cut = document.createElement('canvas'); cut.width = Math.round((x1 - x0) * c.width); cut.height = Math.round((y1 - y0) * c.height);
+          cut.getContext('2d').drawImage(c, x0 * c.width, y0 * c.height, cut.width, cut.height, 0, 0, cut.width, cut.height);
+          c = cut; focusY = Math.min(1, Math.max(0, (focusY - y0) / (y1 - y0)));
+        }
+      }
+      return {canvas: S.enhance(c, 'color'), focusY};
+    }
+    finally { try { bmp.close && bmp.close(); } catch (e) {} }
+  }
   async function usePhoto(src, focusY = 0.5) {
     stopCam(); capturing = false;
+    const shot = shotJob = {};
+    root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><p class="hlsc-wait" aria-live="polite"><i></i>${esc(t().tidying)}</p></div>`;
+    try { const c = await cleanPage(src, focusY); if (shot !== shotJob || root.hidden) return; if (c) { src = c.canvas || c.blob; focusY = c.focusY; } }
+    catch (e) { /* the scanner could not load or failed: the photo as taken */ }
+    if (shot !== shotJob || root.hidden) return;
     let bmp = src;
     if (!(src instanceof HTMLCanvasElement)) {
       try { bmp = window.createImageBitmap ? await createImageBitmap(src, {imageOrientation: 'from-image'}) : await viaImg(src); }
@@ -446,12 +489,8 @@
     dark();
     root.innerHTML = `<div class="hlsc-top">${closeBtn()}<span></span></div><div class="hlsc-stage"><img class="hlsc-img" alt=""><div class="hlsc-crop" aria-label="${esc(t().cropHelp)}"><i></i><i></i><i></i><i></i><b data-h="nw"></b><b data-h="ne"></b><b data-h="sw"></b><b data-h="se"></b><p class="hlsc-pill">${esc(t().crop)}</p></div></div>
       ${seg()}<button type="button" class="hlsc-big" data-a="go">${esc(mode === 'find' ? t().go : t().goAi)}</button><button type="button" class="hlsc-all" data-a="all" hidden></button>
-      ${mode === 'find' && token() ? `<div class="hlsc-keep"><small>${esc(t().keepNote)}</small><label><input type="checkbox" class="hlsc-train"> ${esc(t().trainLabel)}</label></div>` : ''}`;
-    const tr = root.querySelector('.hlsc-train');
-    if (tr && typeof cmApi === 'function') {
-      (trainP ||= cmApi('GET', '/scan/consent').then(r => !!(r && r.train), () => false)).then(v => { tr.checked = v; });
-      tr.addEventListener('change', () => { const v = tr.checked; trainP = Promise.resolve(v); cmApi('POST', '/scan/consent', {train: v}).catch(() => { tr.checked = !v; trainP = null; }); });
-    }
+`;
+    /* keeping the photo and its use for training are agreed at sign-up (전체 동의) and changed in Settings → Privacy */
     const img = root.querySelector('.hlsc-img'), box = root.querySelector('.hlsc-crop'), stage = root.querySelector('.hlsc-stage');
     img.src = photo.toDataURL('image/jpeg', 0.85);
     const place = () => {

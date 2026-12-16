@@ -104,3 +104,25 @@ test('inbox: site notices and earned achievements',async()=>{
   assert.deepEqual(r.items.map(x=>x.kind),['achievement','notice']);
   assert.equal(r.items[0].ach_id,'rank1');assert.equal(r.items[1].title,'점검 안내');
 });
+test('groups by profile: school and goal groups join themselves, leave on change, and "전체" shows everyone in my groups',async()=>{
+  const {db,call,clock}=setup();
+  db.exec(`CREATE TABLE learner_profile(user_id INTEGER PRIMARY KEY,country TEXT,purposes TEXT,school TEXT);
+    INSERT INTO learner_profile VALUES(1,'KR','["student","olympiad"]','현암고등학교'),(2,'KR','["student","olympiad"]','현암 고등학교'),(3,'US','["student","ap"]',NULL);`);
+  let a=await call('GET','/api/study/me',null,A);
+  assert.deepEqual(a.groups.map(g=>g.auto).sort(),['goal','school']);
+  assert.ok(a.groups.every(g=>g.code===null));
+  await call('GET','/api/study/me',null,B);await call('GET','/api/study/me',null,C);
+  a=await call('GET','/api/study/me',null,A);
+  assert.equal(a.groups.find(g=>g.auto==='school').members,2,'the same school however it is spaced');
+  assert.equal(a.groups.find(g=>g.auto==='goal').name,'goal:olympiad:KR');
+  await call('POST','/api/study/state',{state:'study'},B);clock.t+=300;
+  const all=await call('GET','/api/study/groups/all',null,A);
+  assert.deepEqual(all.members.map(m=>m.id),[2,1]);assert.equal(all.members[0].today_sec,300);
+  const sid=a.groups.find(g=>g.auto==='school').id;
+  await assert.rejects(call('POST','/api/study/groups/'+sid+'/leave',null,A),{status:409});
+  db.exec(`UPDATE learner_profile SET school=NULL WHERE user_id=1`);
+  a=await call('GET','/api/study/me',null,A);
+  assert.deepEqual(a.groups.map(g=>g.auto),['goal']);
+  for(let i=0;i<10;i++)await call('POST','/api/study/groups',{name:'g'+i},A);
+  await assert.rejects(call('POST','/api/study/groups',{name:'x'},A),{status:409});
+});

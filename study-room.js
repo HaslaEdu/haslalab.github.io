@@ -16,7 +16,7 @@
       code:'초대 코드',copy:'코드 복사',copied:'복사했어요',share:'공유',leave:'그룹 나가기',leaveAsk:'이 그룹에서 나갈까요?',back:'← 스터디',
       me:'나',owner:'방장',err:'잠시 후 다시 해 주세요.',errCode:'코드를 다시 확인해 주세요.',errMany:'그룹은 10개까지 들어갈 수 있어요.',errFull:'이 그룹은 정원(50명)이 찼어요.',
       device:'이 기기에만 저장 중',title:'스터디',sceneStudy:'하늘이가 책상에서 공부하고 있어요',sceneRest:'하늘이가 책상에 엎드려 쉬고 있어요',sceneOff:'하늘이가 책상 앞에서 기다리고 있어요',
-      invite:'하슬라랩 스터디 그룹에 같이 해요. 초대 코드: '},
+      invite:'하슬라랩 스터디 그룹에 같이 해요. 초대 코드: ',newG:'새 그룹',autoNote:'학교와 목표가 같은 사람끼리는 코드 없이 자동으로 같은 그룹이 돼요. 학교는 설정 → 프로필에서 적을 수 있어요. 친구끼리 따로 모이고 싶을 때만 그룹을 만들어 코드를 보내세요.',lone:'아직 혼자예요. 친구에게 코드를 보내 보세요.',loneAll:'학교를 설정 → 프로필에 적으면 같은 학교 친구들과 자동으로 같은 그룹이 돼요.'},
     en:{study:'Studying',rest:'On a break',off:'Not started',start:'Start studying',again:'Back to it',pause:'Break',stop:'Stop',today:'Today',
       groups:'My study groups',groupsH:'My study groups',none:'No groups yet. Make one for you and your friends, or join with a code you were given.',
       make:'Make a group',makePh:'Group name',join:'Join with a code',joinPh:'6-letter invite code',members:' members',studyingN:' studying now',
@@ -24,7 +24,7 @@
       code:'Invite code',copy:'Copy code',copied:'Copied',share:'Share',leave:'Leave group',leaveAsk:'Leave this group?',back:'← Study',
       me:'me',owner:'host',err:'Please try again in a moment.',errCode:'Check the code and try again.',errMany:'You can be in up to 10 groups.',errFull:'This group is full (50).',
       device:'Saved on this device',title:'Study',sceneStudy:'Haneul studying at its desk',sceneRest:'Haneul resting its head on the desk',sceneOff:'Haneul waiting at its desk',
-      invite:'Study with me on HaslaLab. Invite code: '}};
+      invite:'Study with me on HaslaLab. Invite code: ',newG:'New group',autoNote:'People with the same school or the same goal are grouped together on their own, with no code. Add your school in Settings → Profile. Make a group only for friends who want their own.',lone:'Just you so far. Send a friend the code.',loneAll:'Add your school in Settings → Profile and you are grouped with classmates on their own.'}};
   const tr=(c,k)=>(T[c.lang==='en'?'en':'ko'])[k];
   const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const nowS=()=>Math.floor(Date.now()/1000);
@@ -51,47 +51,22 @@
   const shown=s=>{if(!s)return 0;let v=s.base;if(s.state==='study'){v+=Math.max(0,(Date.now()-s.at)/1000);}return Math.floor(v);};
   const clock=sec=>{sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');};
 
-  /* ── 하늘이 at its desk: the cut-out head and body of the mascot (logo/haneul/rig) behind a drawn desk, a lamp that is
-     on while studying, a pencil that writes, and eyes looking at the book; on a break the head rests and zZ rise ── */
+  /* ── 하늘이 at its desk: six drawn poses (logo/haneul/study): writing, reading, taking notes and, after three hours
+     today, fired up; dozing on a break; waiting before the start. A member's pose while studying stays the same
+     (picked by their id) so the grid does not shuffle. ── */
   const ROOT=(()=>{try{return new URL('.',document.currentScript?.src||location.href).href;}catch(e){return '';}})();
-  function scene(state,c){
+  const POSE_V='20261216';
+  function pose(state,sec,id){
+    if(state==='rest')return 'rest';
+    if(state!=='study')return 'idle';
+    if((sec||0)>=3*3600)return 'focus';
+    return id==null?'study':['study','read','note'][Math.abs(Number(id)||0)%3];
+  }
+  const poseSrc=k=>`${ROOT}logo/haneul/study/${k}.webp?v=${POSE_V}`;
+  function scene(state,c,sec){
     const st=state==='study'?'study':state==='rest'?'rest':'off';
     const label=tr(c,st==='study'?'sceneStudy':st==='rest'?'sceneRest':'sceneOff');
-    const img=n=>`${ROOT}logo/haneul/rig/${n}.webp?v=20261206d`;
-    const eyes=st==='rest'
-      ?'<path class="ss-lid" d="M54 104q9 7 18 0M106 104q9 7 18 0"/>'
-      :`<g class="ss-eyes"><circle cx="63" cy="${st==='study'?104:98}" r="8.4"/><circle cx="115" cy="${st==='study'?104:98}" r="8.4"/></g>`;
-    return `<figure class="ss-scene ss-${st}" role="img" aria-label="${escH(label)}">
-<svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <ellipse cx="176" cy="232" rx="140" ry="12" class="ss-shadow"/>
-  <g class="ss-light"><path d="M80 92 L58 206 L176 206 L104 84 Z"/></g>
-  <g class="ss-lamp">
-    <ellipse cx="46" cy="204" rx="24" ry="6" class="ss-wood2"/>
-    <path d="M46 202 L34 132 L78 80" class="ss-arm"/>
-    <circle cx="34" cy="132" r="5" class="ss-wood2"/>
-    <path d="M62 66 q26 -10 44 16 l-6 8 q-24 -14 -46 -6 z" class="ss-shade"/>
-    <ellipse cx="80" cy="86" rx="12" ry="4" transform="rotate(22 80 86)" class="ss-bulb"/>
-  </g>
-  <g class="ss-hasla" transform="translate(110 22) scale(.78)">
-    <g class="ss-body">
-      <image href="${img('walk-torso')}" xlink:href="${img('walk-torso')}" x="52.9" y="150.1" width="116" height="82"/>
-      <g class="ss-head">
-        <image href="${img('walk-head')}" xlink:href="${img('walk-head')}" x="0.7" y="0.7" width="195" height="165"/>
-        ${eyes}
-      </g>
-    </g>
-  </g>
-  <g class="ss-desk">
-    <path d="M60 176 H318 L330 206 H48 Z" class="ss-wood"/>
-    <path d="M48 206 H330 V214 H48 Z" class="ss-wood2"/>
-    <path d="M128 172 l46 -6 l46 6 l-4 16 l-42 -5 l-42 5 z" class="ss-book"/>
-    <path d="M174 166 v17" class="ss-spine"/>
-    <g class="ss-pencil"><rect x="200" y="148" width="5" height="30" rx="2" transform="rotate(32 202 163)"/></g>
-    <g class="ss-cup"><path d="M272 150 h26 l-3 32 h-20 z"/><rect x="279" y="128" width="4" height="24" rx="2" class="ss-p1"/><rect x="286" y="132" width="4" height="20" rx="2" class="ss-p2"/></g>
-    <path d="M236 186 l22 -3 l3 8 l-22 3 z" class="ss-note"/>
-  </g>
-  <g class="ss-zz"><text x="248" y="70">z</text><text x="262" y="52">Z</text></g>
-</svg></figure>`;
+    return `<figure class="ss-scene ss-${st}"><img src="${poseSrc(pose(st,sec))}" alt="${escH(label)}" width="440" height="310" decoding="async"></figure>`;
   }
 
   /* ── the timer card ── */
@@ -120,7 +95,7 @@
   const startTick=()=>{if(!tick)tick=setInterval(paintTimes,1000);};
   function repaint(c){
     document.querySelectorAll('[data-ss-card]').forEach(box=>{box.innerHTML=cardHtml(c,box.dataset.ssCard==='home');});
-    document.querySelectorAll('[data-ss-scene]').forEach(box=>{box.innerHTML=scene((snap||{}).state,c);});
+    document.querySelectorAll('[data-ss-scene]').forEach(box=>{const st=(snap||{}).state,html=scene(st,c,shown(snap));if(box.dataset.pose!==st+pose(st,shown(snap))){box.dataset.pose=st+pose(st,shown(snap));box.innerHTML=html;}});
     startTick();
   }
   async function act(next,c){
@@ -164,50 +139,64 @@
   /* ── home: the card, 하늘이 and the way to the groups (phones and tablets; the page hides it on a desktop) ── */
   function homeCard(c){
     return `<section class="ss-home" aria-label="${escH(tr(c,'title'))}"><div data-ss-card="home">${cardHtml(c,true)}</div>
-      <div class="ss-stage" data-ss-scene>${scene((snap||fromRow(readLocal())).state,c)}</div>
+      <div class="ss-stage" data-ss-scene>${scene((snap||fromRow(readLocal())).state,c,shown(snap||fromRow(readLocal())))}</div>
       <a class="ss-go" href="#/study">${escH(tr(c,'groups'))}<span aria-hidden="true">›</span></a></section>`;
   }
   function mountHome(c){wire(c);load(c);startTick();}
 
-  /* ── #/study and #/study/<id> ── */
+  /* ── #/study and #/study/<id>: the timer, 하늘이 at its desk, then the groups as chips — 전체 (everyone in my
+     groups), my school and my goal's group (joined by themselves from the profile), the groups made with friends, and
+     + 새 그룹 (make one, or join one with a friend's code) — and the chosen group as a grid of desks, most time first. ── */
+  const GOAL={ko:{olympiad:'올림피아드',contest:'경시대회',ap:'AP',jee:'JEE',univ:'전공 물리',school:'학교 물리'},en:{olympiad:'Olympiad',contest:'Contests',ap:'AP',jee:'JEE',univ:'Physics major',school:'School physics'}};
+  function groupLabel(g,c){
+    const en=c.lang==='en';
+    if(g.auto==='all')return en?'All':'전체';
+    if(g.auto==='goal'){const [,k,cc]=String(g.name||'').split(':');let land='';
+      try{if(cc)land=new Intl.DisplayNames([en?'en':'ko'],{type:'region'}).of(cc)||cc;}catch(e){land=cc||'';}
+      return (GOAL[en?'en':'ko'][k]||k)+(land?' · '+land:'');}
+    return g.name||'';
+  }
   function view(sub,c){
-    const id=/^\d+$/.test(sub||'')?sub:'';
-    if(id)return `<div class="shell ss-page"><p class="ss-back"><a href="#/study">${escH(tr(c,'back'))}</a></p><div id="ssGroup" aria-busy="true"><p class="ss-wait">…</p></div><p class="ss-msg" data-ss-msg hidden role="alert"></p></div>`;
     const params=new URLSearchParams(location.hash.split('?')[1]||''),code=(params.get('code')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,6);
-    return `<div class="shell ss-page"><h1 class="ss-h">${escH(tr(c,'title'))}</h1>
+    const local=snap||fromRow(readLocal());
+    return `<div class="shell ss-page"><h1 class="ss-h">${escH(tr(c,'groupsH'))}</h1>
       <div data-ss-card="page">${cardHtml(c,false)}</div>
-      <div class="ss-stage" data-ss-scene>${scene((snap||fromRow(readLocal())).state,c)}</div>
-      <section class="ss-groups" aria-labelledby="ssGH"><h2 id="ssGH">${escH(tr(c,'groupsH'))}</h2>
-      ${c.signedIn?`<ul class="ss-glist" id="ssGList"><li class="ss-wait">…</li></ul>
+      <div class="ss-stage" data-ss-scene>${scene(local.state,c,shown(local))}</div>
+      ${c.signedIn?`<nav class="ss-chips" id="ssChips" aria-label="${escH(tr(c,'groupsH'))}"></nav>
+        <div class="ss-new" id="ssNew"${code?'':' hidden'}>
         <form class="ss-form" data-ss-form="join"><label class="sr-only" for="ssJoin">${escH(tr(c,'join'))}</label><input id="ssJoin" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="${escH(tr(c,'joinPh'))}" value="${escH(code)}"><button type="submit">${escH(tr(c,'join'))}</button></form>
-        <form class="ss-form" data-ss-form="make"><label class="sr-only" for="ssMake">${escH(tr(c,'make'))}</label><input id="ssMake" maxlength="30" autocomplete="off" placeholder="${escH(tr(c,'makePh'))}"><button type="submit">${escH(tr(c,'make'))}</button></form>`
+        <form class="ss-form" data-ss-form="make"><label class="sr-only" for="ssMake">${escH(tr(c,'make'))}</label><input id="ssMake" maxlength="30" autocomplete="off" placeholder="${escH(tr(c,'makePh'))}"><button type="submit">${escH(tr(c,'make'))}</button></form>
+        <p class="ss-note">${escH(tr(c,'autoNote'))}</p></div>
+        <div id="ssGroup" aria-busy="true"><p class="ss-wait">…</p></div>`
       :`<p class="ss-note">${escH(tr(c,'login'))} <a href="#/login?next=${encodeURIComponent('#/study'+(code?'?code='+code:''))}">${escH(tr(c,'loginGo'))} →</a></p>`}
-      <p class="ss-msg" data-ss-msg hidden role="alert"></p></section></div>`;
+      <p class="ss-msg" data-ss-msg hidden role="alert"></p></div>`;
   }
   const avatar=m=>m.av&&/^(https:|data:image\/)/.test(m.av)?`<img src="${escH(m.av)}" alt="" width="36" height="36" loading="lazy">`:`<span>${escH((m.nickname||'?').slice(0,1))}</span>`;
   let groupTimer=0;
   async function mount(sub,c){
     wire(c);clearInterval(groupTimer);
-    const id=/^\d+$/.test(sub||'')?sub:'';
-    if(!id){
-      const r=await load(c);const box=document.getElementById('ssGList');if(!box)return;
-      const gs=r?.groups||[];
-      box.innerHTML=gs.length?gs.map(g=>`<li><a class="ss-grow" href="#/study/${g.id}"><b>${escH(g.name)}</b><span>${g.members}${escH(tr(c,'members'))}${g.studying?` · <em>${g.studying}${escH(tr(c,'studyingN'))}</em>`:''}</span><i aria-hidden="true">›</i></a></li>`).join('')
-        :`<li class="ss-empty">${escH(tr(c,'none'))}</li>`;
-      return;
-    }
-    if(!c.signedIn){location.hash='#/study';return;}
+    const r=await load(c);
+    if(!c.signedIn)return;
+    const chips=document.getElementById('ssChips');if(!chips)return;
+    const gs=r?.groups||[],want=/^\d+$/.test(sub||'')?sub:'all';
+    chips.innerHTML=[{id:'all',auto:'all'},...gs].map(g=>`<a class="ss-gchip${String(g.id)===want?' on':''}" href="#/study${g.id==='all'?'':'/'+g.id}"${String(g.id)===want?' aria-current="page"':''}>${escH(groupLabel(g,c))}${g.studying?` <em>${g.studying}</em>`:''}</a>`).join('')
+      +`<button type="button" class="ss-gchip ss-plus" data-ss-new>+ ${escH(tr(c,'newG'))}</button>`;
+    chips.querySelector('[data-ss-new]').onclick=()=>{const n=document.getElementById('ssNew');if(n){n.hidden=!n.hidden;if(!n.hidden)n.querySelector('#ssMake')?.focus();}};
+    const cur=chips.querySelector('.on');if(cur&&chips.scrollWidth>chips.clientWidth)chips.scrollLeft=Math.max(0,cur.offsetLeft-24);
     const paint=async()=>{
       const box=document.getElementById('ssGroup');if(!box){clearInterval(groupTimer);return;}
-      let r;try{r=await c.api('GET','/api/study/groups/'+id);}catch(e){box.innerHTML=`<p class="ss-note">${escH(tr(c,'errCode'))}</p>`;clearInterval(groupTimer);return;}
-      const at=Date.now();
+      let g;try{g=await c.api('GET','/api/study/groups/'+want);}catch(e){box.innerHTML=`<p class="ss-note">${escH(tr(c,'errCode'))}</p>`;clearInterval(groupTimer);return;}
+      const at=Date.now(),medal=['gold','silver','bronze'];
       box.removeAttribute('aria-busy');
-      box.innerHTML=`<h1 class="ss-h">${escH(r.group.name)}</h1>
-        <p class="ss-code">${escH(tr(c,'code'))} <b>${escH(r.group.code)}</b> <button type="button" data-ss-copy="${escH(r.group.code)}">${escH(tr(c,'copy'))}</button>${navigator.share?` <button type="button" data-ss-copy="${escH(r.group.code)}" data-share="1">${escH(tr(c,'share'))}</button>`:''}</p>
-        <ol class="ss-members">${r.members.map((m,i)=>`<li class="ss-m ss-${m.state}${m.me?' ss-mine':''}"><span class="ss-rank">${i+1}</span><span class="ss-av">${avatar(m)}</span>
-          <span class="ss-mn"><b>${escH(m.nickname||'#'+m.id)}${m.me?` <small>(${escH(tr(c,'me'))})</small>`:''}${m.owner?` <small class="ss-own">${escH(tr(c,'owner'))}</small>`:''}</b><span class="ss-chip"><i></i>${escH(tr(c,m.state))}</span></span>
-          <b class="ss-mt"${m.state==='study'?` data-ss-live data-base="${m.today_sec}" data-at="${at}"`:''}>${clock(m.today_sec)}</b></li>`).join('')}</ol>
-        <p><button type="button" class="ss-leave" data-ss-leave="${escH(r.group.id)}">${escH(tr(c,'leave'))}</button></p>`;
+      const lone=g.members.length<2;
+      box.innerHTML=`<ol class="ss-grid">${g.members.map((m,i)=>{const p=pose(m.state,m.today_sec,m.id),top=m.today_sec>0&&i<3?medal[i]:'';
+          return `<li class="ss-d ss-${m.state}${m.me?' ss-mine':''}">${top?`<i class="ss-medal ss-${top}" aria-label="${i+1}"></i>`:''}
+          <img src="${poseSrc(p)}" alt="" width="440" height="310" loading="lazy" decoding="async">
+          <b class="ss-dn">${escH(m.nickname||'#'+m.id)}${m.me?` <small>(${escH(tr(c,'me'))})</small>`:''}</b>
+          <b class="ss-dt"${m.state==='study'?` data-ss-live data-base="${m.today_sec}" data-at="${at}"`:''}>${clock(m.today_sec)}</b></li>`;}).join('')}</ol>
+        ${lone?`<p class="ss-note">${escH(tr(c,g.group.auto==='all'?'loneAll':'lone'))}</p>`:''}
+        ${g.group.code?`<p class="ss-code">${escH(tr(c,'code'))} <b>${escH(g.group.code)}</b> <button type="button" data-ss-copy="${escH(g.group.code)}">${escH(tr(c,'copy'))}</button>${navigator.share?` <button type="button" data-ss-copy="${escH(g.group.code)}" data-share="1">${escH(tr(c,'share'))}</button>`:''}</p>
+        <p><button type="button" class="ss-leave" data-ss-leave="${escH(g.group.id)}">${escH(tr(c,'leave'))}</button></p>`:''}`;
       startTick();
     };
     await paint();groupTimer=setInterval(paint,30000);

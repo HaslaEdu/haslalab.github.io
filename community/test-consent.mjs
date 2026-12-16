@@ -54,9 +54,9 @@ test('the validator takes only literal true for terms and privacy, and asks the 
   assert.throws(()=>readConsent([true],null,fail),{code:'consent_required'});
   assert.throws(()=>readConsent({terms:true,privacy:true},'KR',fail),{code:'age_required'});
   assert.throws(()=>readConsent({terms:true,privacy:true,age14:'yes'},'KR',fail),{code:'age_required'});
-  assert.deepEqual(readConsent({terms:true,privacy:true},'US',fail),{age14:false,train:false,aiTrain:false,country:'US'});
-  assert.deepEqual(readConsent({terms:true,privacy:true,age14:true,train:true},'KR',fail),{age14:true,train:true,aiTrain:false,country:'KR'});
-  assert.deepEqual(readConsent({terms:true,privacy:true,aiTrain:true},'US',fail),{age14:false,train:false,aiTrain:true,country:'US'});
+  assert.deepEqual(readConsent({terms:true,privacy:true},'US',fail),{age14:false,train:false,aiTrain:false,scanTrain:false,country:'US'});
+  assert.deepEqual(readConsent({terms:true,privacy:true,age14:true,train:true},'KR',fail),{age14:true,train:true,aiTrain:false,scanTrain:false,country:'KR'});
+  assert.deepEqual(readConsent({terms:true,privacy:true,aiTrain:true},'US',fail),{age14:false,train:false,aiTrain:true,scanTrain:false,country:'US'});
   assert.deepEqual(consentInfo({cf:{country:'KR'}}),{version:TERMS_VERSION,country:'KR',age_required:true});
   assert.deepEqual(consentInfo({}),{version:TERMS_VERSION,country:null,age_required:false});
   assert.deepEqual(consentOf(null),{consent_required:true,train_ok:false});

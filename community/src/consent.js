@@ -29,7 +29,7 @@ export function readConsent(value,country,fail,declared=null){
  const c=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
  if(c.terms!==true||c.privacy!==true)fail('consent_required');
  if((ageRequired(country)||ageRequired(declared))&&c.age14!==true)fail('age_required');
- return {age14:c.age14===true,train:c.train===true,aiTrain:c.aiTrain===true,country:country||null};
+ return {age14:c.age14===true,train:c.train===true,aiTrain:c.aiTrain===true,scanTrain:c.scanTrain===true,country:country||null};
 }
 /* one upsert; train_at / ai_train_at are the times of the last decision on each optional box (given or withdrawn) */
 export function consentStatement(db,userId,consent,t){
@@ -41,7 +41,12 @@ export function consentStatement(db,userId,consent,t){
   ai_train_at=CASE WHEN excluded.ai_train_ok=user_consents.ai_train_ok THEN user_consents.ai_train_at ELSE excluded.ai_train_at END`)
   .bind(userId,TERMS_VERSION,consent.age14?1:0,consent.train?1:0,consent.country||null,t,t,consent.aiTrain?1:0,t);
 }
-export async function recordConsent(db,userId,consent,t,scope=db){await ensureConsentSchema(db,scope);await consentStatement(db,userId,consent,t).run()}
+export async function recordConsent(db,userId,consent,t,scope=db){await ensureConsentSchema(db,scope);await consentStatement(db,userId,consent,t).run();
+ /* the photo-search box (scan-samples.js user_consents.scan_train_ok), asked with the others at sign-up */
+ if(typeof consent.scanTrain==='boolean'){
+  try{await db.prepare('ALTER TABLE user_consents ADD COLUMN scan_train_ok INTEGER NOT NULL DEFAULT 0').run()}catch{/* already there */}
+  await db.prepare('UPDATE user_consents SET scan_train_ok=? WHERE user_id=?').bind(consent.scanTrain?1:0,userId).run();
+ }}
 const shape=row=>({consent_required:row?.terms_version!==TERMS_VERSION,train_ok:row?.terms_version===TERMS_VERSION&&row.train_ok===1});
 const aiShape=row=>row?.terms_version===TERMS_VERSION&&row.ai_train_ok===1;
 export async function consentStatus(db,userId,scope=db){

@@ -1230,7 +1230,7 @@ async function arSettings(root, alive, overview) {
       <div class="set-item" id="arSecurity"></div>
       <div class="set-item" data-sessions><h3>${M.devicesH}</h3><p class="set-help">${M.devicesHelp}</p>
         <p class="me-btns"><button type="button" class="ds-btn secondary sm" id="cmLogoutOthers">${M.logoutOthers}</button><button type="button" class="ds-btn ghost sm" id="arLogout">${M.signOut}</button></p><p class="set-help" id="cmLogoutOthersMsg" role="status"></p></div>`,
-    privacy: () => `<div class="set-item" id="arTrain"></div><div class="set-item" id="cmAiTrain"></div>`,
+    privacy: () => `<div class="set-item" id="arTrain"></div><div class="set-item" id="cmAiTrain"></div><div class="set-item" id="cmScanTrain"></div>`,
     plan: () => `
       <div class="set-item" id="arLabMe"><h3>${M.tokensH}</h3>${row(`<span>${M.tokens}</span><small>${M.tokenCost}</small>`, `<span class="me-num"><b>${overview.tokens ?? 0}</b></span>`)}
         ${overview.active ? row(`<span>${M.active}</span><small>${esc(overview.active.comp.toUpperCase())} ${overview.active.year}</small>`, `<a class="ds-btn ghost sm" href="#/lab">${LBT[lang === "en" ? "en" : "ko"].resume}</a>`) : ""}
@@ -1293,6 +1293,7 @@ async function arSettings(root, alive, overview) {
     /* the optional training consents (index.html); an older cached page without them just drops the rows */
     const train = root.querySelector("#arTrain"); if (typeof cmTrainToggle === "function") cmTrainToggle(train, overview.user || {}); else train?.remove?.();
     const ai = root.querySelector("#cmAiTrain"); if (typeof cmAiTrainToggle === "function") cmAiTrainToggle(ai); else ai?.remove?.();
+    const sc = root.querySelector("#cmScanTrain"); if (typeof cmScanTrainToggle === "function") cmScanTrainToggle(sc); else sc?.remove?.();
   }
   if (sec === "plan") {
     if (!(ar.health || overview.health || {}).lab) root.querySelector("#arLabMe")?.remove?.();
