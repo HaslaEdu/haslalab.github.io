@@ -18,7 +18,7 @@
 (() => {
   'use strict';
   const API = 'https://haslalab-problem-bank.haslalab.workers.dev/api/problem-bank/identify';
-  const MAX_SIDE = 2600, MIN_CROP = 48, WAIT_MIN = 2200;
+  const MAX_SIDE = 2600, MIN_CROP = 48, WAIT_MIN = 2200, MIN_SIM = 30;
   const ko = () => (document.documentElement.lang || 'ko').toLowerCase().startsWith('ko');
   /* the site's language (site-i18n.js: ko en es fr de pt ru ja zh vi id hi bn ar). The problem bank keeps Korean and
      English texts, so its search runs in Korean for Korean and in English otherwise; a question to a tutor keeps the
@@ -31,7 +31,7 @@
       gallery: '앨범에서 고르기', shoot: '찍기', noCam: '카메라를 열 수 없어요. 아래 버튼으로 사진을 찍거나 골라 주세요.', takePhoto: '사진 찍기', camWait: '카메라 켜는 중…',
       crop: '한 문제만 잘라주세요', cropHelp: '모서리를 끌어 범위를 맞춰요', retake: '다시 찍기', go: '검색하기', goAi: '하늘에게 묻기',
       prep: '풀이 준비 중', reading: '문제를 읽는 중', searching: '비슷한 문제를 찾는 중',
-      ad: '광고', house: '추천', count: n => `${n}개의 유사 문제가 검색되었어요`, none: '같거나 비슷한 문제를 찾지 못했어요.',
+      ad: '광고', house: '추천', count: n => `${n}개의 유사 문제가 검색되었어요`, none: '문제집에 같거나 비슷한 문제가 없어요. AI 해설에서 바로 풀이를 볼 수 있어요.',
       tabFind: '풀이 검색', tabAi: 'AI 해설', similar: '비슷한 문제', same: '같은 문제', sim: '유사도', open: '풀이 보기',
       askQ: '찾는 문제가 없나요?', askQ2: '선생님에게 직접 물어보세요!', askBadge: '올림피아드 메달리스트·선생님 뱃지가 있는 분들이 답해요', askBtn: '질문하기',
       askWho: '누구에게 물어볼까요?', askTeacher: '선생님·메달리스트에게', askTeacherSub: '같은 언어를 쓰는 선생님·메달리스트에게 배정돼요', askAiNow: '하늘(AI)에게', askAiSub: '바로 단계별로 설명해 줘요',
@@ -46,7 +46,7 @@
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
       crop: 'Crop just one problem', cropHelp: 'Drag the corners to fit it', retake: 'Retake', go: 'Search', goAi: 'Ask Haneul',
       prep: 'Getting solutions ready', reading: 'Reading the problem', searching: 'Looking for similar problems',
-      ad: 'Ad', house: 'For you', count: n => `${n} similar problem${n === 1 ? '' : 's'} found`, none: 'No matching or similar problem was found.',
+      ad: 'Ad', house: 'For you', count: n => `${n} similar problem${n === 1 ? '' : 's'} found`, none: 'This problem and anything close to it are not in the bank yet. AI help can solve it for you now.',
       tabFind: 'Solutions', tabAi: 'AI help', similar: 'Similar problem', same: 'Same problem', sim: 'Match', open: 'See solution',
       askQ: 'Not the one?', askQ2: 'Ask a teacher directly!', askBadge: 'Olympiad medalists and teachers with a badge answer', askBtn: 'Ask',
       askWho: 'Who should answer?', askTeacher: 'Teachers and medalists', askTeacherSub: 'Assigned to a teacher or medalist who reads your language', askAiNow: 'Haneul (AI)', askAiSub: 'Explains it step by step right away',
@@ -314,11 +314,16 @@
     let file = src;
     if (src instanceof HTMLCanvasElement) file = await toBlob(src, 0.95);
     if (!file) return null;
-    const r = await Promise.race([S.processShot(file, {mode: 'color', pageFormat: 'auto'}), sleep(12000).then(() => null)]);
+    /* flattened only (original colours, 300 dpi so small print stays sharp); the scanner's own colour mode evens the
+       light by the local average, which greys out dense text, so the page is evened out here by its paper instead */
+    const r = await Promise.race([S.processShot(file, {mode: 'original', pageFormat: 'auto', dpi: 300}), sleep(12000).then(() => null)]);
     if (r && r.blob && r.warpApplied && r.cornersReliable !== false && r.corners && r.baseH) {
       /* where the guide's line falls on the flattened page */
       const ys = r.corners.map(q => q.y / r.baseH), top = Math.min(...ys), bot = Math.max(...ys);
-      return {blob: r.blob, focusY: bot - top > 0.05 ? Math.min(1, Math.max(0, (focusY - top) / (bot - top))) : focusY};
+      const fy = bot - top > 0.05 ? Math.min(1, Math.max(0, (focusY - top) / (bot - top))) : focusY;
+      const wb = await S.loadBitmap(r.blob);
+      try { return {canvas: paperTidy(S.toCanvas(wb, MAX_SIDE)), focusY: fy}; }
+      finally { try { wb.close && wb.close(); } catch (e) {} }
     }
     /* the page's edges not certain (one runs off the photo, a hand covers a corner): no flattening, which would bend
        the text if a corner is wrong, but the photo is cut to the paper the scanner saw (the keyboard, the desk around
@@ -335,9 +340,54 @@
           c = cut; focusY = Math.min(1, Math.max(0, (focusY - y0) / (y1 - y0)));
         }
       }
-      return {canvas: S.enhance(c, 'color'), focusY};
+      return {canvas: paperTidy(c), focusY};
     }
     finally { try { bmp.close && bmp.close(); } catch (e) {} }
+  }
+  /* the paper made white and the print dark, without greying dense text: the paper's brightness is taken from the
+     brightest pixels around each spot (ink is never the brightest), smoothed, and divided out; a gentle curve then
+     deepens the ink. Shadows and a yellow lamp go, figures keep their colours. */
+  function paperTidy(c) {
+    const W = c.width, H = c.height; if (!W || !H) return c;
+    const cell = Math.max(4, Math.round(Math.max(W, H) / 160)), sw = Math.ceil(W / cell), sh = Math.ceil(H / cell);
+    const sm = document.createElement('canvas'); sm.width = sw; sm.height = sh;
+    const sx = sm.getContext('2d', {willReadFrequently: true});
+    /* each small cell keeps its brightest pixel: a max over the cell, taken from the full picture in strips */
+    const ctx = c.getContext('2d', {willReadFrequently: true});
+    const mx = new Float32Array(sw * sh);
+    for (let y0 = 0; y0 < H; y0 += cell * 16) {
+      const hh = Math.min(cell * 16, H - y0), d = ctx.getImageData(0, y0, W, hh).data;
+      for (let y = 0; y < hh; y++) for (let x = 0; x < W; x++) {
+        const o = (y * W + x) * 4, g = 0.3 * d[o] + 0.59 * d[o + 1] + 0.11 * d[o + 2], k = (((y0 + y) / cell) | 0) * sw + ((x / cell) | 0);
+        if (g > mx[k]) mx[k] = g;
+      }
+    }
+    /* a cell inside a figure or a thick formula has no paper: the paper around it stands in (max over 2 cells) */
+    const bg = new Float32Array(sw * sh);
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      let m = 0; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const yy = y + j, xx = x + i; if (yy >= 0 && yy < sh && xx >= 0 && xx < sw && mx[yy * sw + xx] > m) m = mx[yy * sw + xx]; }
+      bg[y * sw + x] = m;
+    }
+    const im = sx.createImageData(sw, sh);
+    for (let i = 0; i < sw * sh; i++) { const v = Math.max(60, bg[i]); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    sx.putImageData(im, 0, 0);
+    /* smoothed and stretched back to the picture's size */
+    const big = document.createElement('canvas'); big.width = W; big.height = H;
+    const bx = big.getContext('2d', {willReadFrequently: true}); bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high';
+    try { bx.filter = `blur(${Math.max(2, cell)}px)`; } catch (e) {}
+    bx.drawImage(sm, 0, 0, W, H);
+    const out = document.createElement('canvas'); out.width = W; out.height = H;
+    const ox = out.getContext('2d');
+    const lut = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) lut[v] = Math.round(255 * Math.pow(Math.min(1, v / 250), 1.45));
+    for (let y0 = 0; y0 < H; y0 += 256) {
+      const hh = Math.min(256, H - y0), d = ctx.getImageData(0, y0, W, hh), b = bx.getImageData(0, y0, W, hh).data, p = d.data;
+      for (let i = 0; i < p.length; i += 4) {
+        const k = 245 / Math.max(60, b[i]);
+        p[i] = lut[Math.min(255, p[i] * k) | 0]; p[i + 1] = lut[Math.min(255, p[i + 1] * k) | 0]; p[i + 2] = lut[Math.min(255, p[i + 2] * k) | 0];
+      }
+      ox.putImageData(d, 0, y0);
+    }
+    return out;
   }
   async function usePhoto(src, focusY = 0.5) {
     stopCam(); capturing = false;
@@ -366,7 +416,7 @@
     if (!token() || typeof cmApi !== 'function' || !photo) return;
     const job = locJob = {}, shot = photo;
     const p = (async () => {
-      const s = Math.min(1, 2048 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
+      const s = Math.min(1, 2400 / Math.max(shot.width, shot.height)), c = document.createElement('canvas');
       c.width = Math.round(shot.width * s); c.height = Math.round(shot.height * s); c.getContext('2d').drawImage(shot, 0, 0, c.width, c.height);
       const blob = await toBlob(c, 0.85); if (!blob) return null;
       const f = new FormData(); f.set('image', new File([blob], 'photo.jpg', {type: 'image/jpeg'}));
@@ -573,7 +623,10 @@
   const matches = (data, text) => {
     const items = data ? (Array.isArray(data.items) ? data.items : Array.isArray(data.candidates) ? data.candidates : []).filter(x => /^q_[a-f0-9]{64}$/.test(x && x.id)).slice(0, 8) : [];
     for (const x of items) x.sim = Math.round(Math.min(0.99, similarity(text, x.snippet || x.text || '')) * 100);
-    return items.sort((a, b) => b.sim - a.sim);
+    /* the bank always answers with its nearest few, even for a problem it does not have (a textbook's 문제 4.37 came
+       back as "Fig. 4.37" of another book, a rope on a floor, Earth's rotation, all under 5 %); the same problem reads
+       57–92 % and a closely related one 45–60 %, so under MIN_SIM nothing is shown and the page says none was found */
+    return items.filter(x => x.sim >= MIN_SIM).sort((a, b) => b.sim - a.sim);
   };
   /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */

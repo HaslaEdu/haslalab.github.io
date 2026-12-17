@@ -55,7 +55,7 @@
      today, fired up; dozing on a break; waiting before the start. A member's pose while studying stays the same
      (picked by their id) so the grid does not shuffle. ── */
   const ROOT=(()=>{try{return new URL('.',document.currentScript?.src||location.href).href;}catch(e){return '';}})();
-  const POSE_V='20261216';
+  const POSE_V='20261217';
   function pose(state,sec,id){
     if(state==='rest')return 'rest';
     if(state!=='study')return 'idle';
