@@ -133,3 +133,35 @@ test('a member finds problems in at most 7 photos a day, counted with the photo 
     assert.equal((await h.req('/scan/locate', 'POST', form(), 'b')).status, 200, 'per member');
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('history and the note: my searches only, the read text, feedback and saved; a saved one keeps its text past 90 days', async () => {
+  const h = fixture();
+  const id = (await (await h.req('/scan/samples', 'POST', form(), 'a')).json()).id;
+  const other = (await (await h.req('/scan/samples', 'POST', form(), 'b')).json()).id;
+  h.sql.prepare("UPDATE scan_samples SET ocr_model='gemini-locate', ocr_text=? WHERE id=?").run(JSON.stringify([{ box: {}, label: '2.40', text: '전하를 띠지 않은 도체 속에 점전하 q가 있다.' }, { box: {}, label: '2.41', text: 'other' }]), id);
+  assert.equal((await h.req('/scan/samples/' + id, 'PATCH', { results: [{ id: 'q_a', sim: 0.9 }], feedback: 'right', label: '2.40' }, 'a')).status, 200);
+  assert.equal((await h.req('/scan/samples/' + id, 'PATCH', { feedback: 'maybe' }, 'a')).status, 400, 'right, wrong or null only');
+  let list = await (await h.req('/scan/history', 'GET', null, 'a')).json();
+  assert.equal(list.items.length, 1); assert.equal(list.admin, false);
+  assert.deepEqual({ ...list.items[0], at: 0 }, { id, at: 0, label: '2.40', text: '전하를 띠지 않은 도체 속에 점전하 q가 있다.', chosen: null, top: { id: 'q_a', sim: 0.9 }, feedback: 'right', saved: false, image: true });
+  assert.equal((await (await h.req('/scan/history?saved=1', 'GET', null, 'a')).json()).items.length, 0);
+  assert.equal((await h.req('/scan/samples/' + id + '/image', 'GET', null, 'a')).status, 200);
+  assert.equal((await h.req('/scan/samples/' + id + '/image', 'GET', null, 'b')).status, 404, 'not someone else\'s photo');
+  assert.equal((await h.req('/scan/samples/' + other + '/image', 'GET', null, 'a')).status, 404);
+  assert.equal((await h.req('/scan/misses', 'GET', null, 'a')).status, 403, 'admins only');
+  await h.req('/scan/samples/' + id, 'PATCH', { saved: true }, 'a');
+  assert.equal((await (await h.req('/scan/history?saved=1', 'GET', null, 'a')).json()).items.length, 1);
+  /* past 90 days: the photo goes, the saved row stays as text */
+  h.sql.prepare('UPDATE scan_samples SET created_at=created_at-? ').run(SERVICE_KEEP_SEC + 10);
+  await scanPurge(h.env, h.at);
+  const row = h.sql.prepare('SELECT r2_key, saved FROM scan_samples WHERE id=?').get(id);
+  assert.equal(row.r2_key, ''); assert.equal(row.saved, 1);
+  assert.equal(h.sql.prepare('SELECT count(*) n FROM scan_samples WHERE id=?').get(other).n, 0, 'an unsaved one goes whole');
+  list = await (await h.req('/scan/history?saved=1', 'GET', null, 'a')).json();
+  assert.equal(list.items[0].image, false);
+  assert.equal((await h.req('/scan/samples/' + id + '/image', 'GET', null, 'a')).status, 404);
+});
+
+test('a reader that says it could not read gives no problem', () => {
+  assert.deepEqual(cleanProblems([{ box_2d: [200, 250, 830, 860], text: 'The image is too blurry to read the text or identify the problem number.' }]), []);
+});

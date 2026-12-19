@@ -120,12 +120,37 @@ function words(text) {
 }
 // Share this exact helper with the importer so numeric factors and Greek symbols match.
 export function problemBankIndexText(text) { return [...words(text),...numbers(text).map(numberToken)].join(' '); }
-function features(text) {
-  const numeric=numbers(text), terms=[...new Set([...numeric.map(numberToken),...words(text)])].slice(0,24);
-  return {numeric,words:[...new Set(words(text))].slice(0,80),terms};
+/* A searched text, as a photo or a typed question gives it, is not a bank statement: it opens with the book's own
+   number ("문제 4.37", "Problem 2.40"), it cites figures ("그림 2.45"), its Korean words carry particles ("전위를",
+   "중심에") and a Korean textbook's translation picks other words than the bank's (전위/퍼텐셜, 공/구). Measured on
+   members' photos of Griffiths, the bank's own 4.37 was the first full-text hit, yet the old score (numbers ×12,
+   every word alike) put English problems that merely held the value 4.37 above it. So the query's number is read
+   apart as a label, figure numbers are dropped, particles are cut, common textbook synonyms are added, and words
+   count by how telling they are. */
+const KO_PARTICLE=/(?:에서의|에서는|에서도|으로서|으로는|으로|에서|에게|에는|에도|까지|부터|이다|이며|이고|이고|하고|와의|과의|에의|의|을|를|이|가|은|는|에|와|과|도|로|만|인|적)$/;
+const KO_SKIP=new Set('의 가 이 을 를 은 는 에 와 과 도 로 만 인 꼭 늘 난 문제 그림 예제 연습 구하라 구하여라 구하시오 구하세요 구하라 보여라 보이시오 있다 있는 있을 한다 하라 하여라 이 그 저 것 수 때 다음 같이 같은 위 아래 및 또는'.split(' '));
+const KO_SYN={전위:['퍼텐셜'],퍼텐셜:['전위'],공:['구'],구:['공'],유전상수:['유전율','유전'],유전율:['유전상수'],전기장:['장'],자기장:['자장'],자장:['자기장'],알짜:['합'],용수철:['스프링'],스프링:['용수철'],도르래:['활차'],가속도:['가속'],운동량:['모멘텀'],일률:['출력'],마찰력:['마찰'],장력:['줄의']};
+const QUERY_LABEL=/^\s*(?:\[|\()?\s*(?:문제|예제|연습\s*문제|problem|prob\.?|exercise|ex\.?|question|q)?\s*(\d{1,3}(?:[.\-–]\d{1,3}){0,2})\s*(?:\]|\))?[.:)]?\s+/i;
+const FIGURE_REF=/(?:그림|fig(?:ure)?\.?|표|table|예제|example|식|eq(?:uation)?\.?)\s*\(?\s*\d{1,3}(?:[.\-–]\d{1,3}){0,2}\)?/gi;
+const labelKey=v=>String(v??'').normalize('NFKC').replace(/[–-]/g,'.').replace(/[^\d.]/g,'').replace(/^\.+|\.+$/g,'');
+function queryLabel(text){const m=String(text).normalize('NFKC').match(QUERY_LABEL);return m?labelKey(m[1]):'';}
+/* a two-letter word loses only a particle that cannot end a noun (높이, 효과, 회로, 증가 stay whole) */
+function koStem(w){if(!/[가-힣]/.test(w))return w;let x=w;for(let i=0;i<2&&x.length>2&&KO_PARTICLE.test(x);i++)x=x.replace(KO_PARTICLE,'');if(x.length===2&&/[을를은는에의]$/.test(x))x=x.slice(0,1);return x;}
+/* how much a query word says: one Latin letter (a variable) or a Korean particle little, a long word much */
+const wordWeight=w=>/[가-힣]/.test(w)?(w.length>=2?1:0.35):/^\d/.test(w)?0.5:w.length>=4?1:w.length===3?0.7:0.2;
+function features(text,label='') {
+  const raw=String(text),lab=labelKey(label)||queryLabel(raw);
+  const body=raw.normalize('NFKC').replace(QUERY_LABEL,' ').replace(FIGURE_REF,' ');
+  const numeric=numbers(body);
+  const ws=[];for(const w of words(body)){const st=koStem(w);if(KO_SKIP.has(st)||KO_SKIP.has(w))continue;ws.push(st);for(const y of KO_SYN[st]??[])ws.push(y);}
+  const uniq=[...new Set(ws)];
+  /* the full-text query keeps the telling words first: Korean and longer words before single letters */
+  const ranked=[...uniq].sort((a,b)=>wordWeight(b)-wordWeight(a));
+  const terms=[...new Set([...(lab?numbers(lab).slice(0,1).map(numberToken):[]),...numeric.slice(0,6).map(numberToken),...ranked])].slice(0,28);
+  return {numeric,words:uniq.slice(0,80),terms,label:lab};
 }
 const hangulPrefix = term => /[가-힣]{2}/.test(term);
-function ftsQuery(text) { return features(text).terms.map(x=>'"'+x.replaceAll('"','""')+'"'+(hangulPrefix(x)?'*':'')).join(' OR '); }
+function ftsQuery(text,label='') { return features(text,label).terms.map(x=>'"'+x.replaceAll('"','""')+'"'+(hangulPrefix(x)?'*':'')).join(' OR '); }
 function integer(value,fallback,max) {
   if(value==null||value==='') return fallback;
   if(!/^\d{1,6}$/.test(String(value))) fail(400,'invalid_pagination');
@@ -372,8 +397,8 @@ async function questionContext(env,id,lang,{depth,limit},user,scope=null) {
     unavailable_links:graph.unavailable,depth_limit:depth,context_limit:limit,...PRIVATE};
 }
 
-async function search(env,text,opts,{exclude=null}={}) {
-  const db=binding(env,'BANK_SEARCH'),query=ftsQuery(text),args=[],where=['d.language=?']; args.push(opts.lang);
+async function search(env,text,opts,{exclude=null,label=''}={}) {
+  const db=binding(env,'BANK_SEARCH'),query=ftsQuery(text,label),args=[],where=['d.language=?']; args.push(opts.lang);
   if(query&&opts.cursor)fail(400,'invalid_cursor');
   if(opts.cursor&&opts.offset)fail(400,'invalid_pagination');
   const [facets,catalogue]=await Promise.all([optionalTable(env,'BANK_SEARCH','bank_question_facets'),optionalTable(env,'BANK_SEARCH','bank_question_catalogue')]);
@@ -395,12 +420,18 @@ async function search(env,text,opts,{exclude=null}={}) {
   if(query){sql+=`,bm25(bank_search_fts) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d.id=bank_search_fts.rowid ${join} WHERE bank_search_fts MATCH ? AND `;args.unshift(query);}
   else sql+=`,0 AS fts_rank FROM bank_search_documents d ${join} WHERE `;
   sql+=where.join(' AND ')+(query?' ORDER BY fts_rank,d.question_id':opts.sort==='source'?' ORDER BY sort_key,d.question_id':' ORDER BY d.question_id')+' LIMIT ?';args.push(cap);
-  const candidates=await rows(db,sql,args),f=features(text);
+  const candidates=await rows(db,sql,args),f=features(text,label);
+  /* the score: the full-text rank (BM25 already weighs rare words), the share of the query's telling words the
+     statement holds, the share of its values (only when it has some to compare), and the book's own number when the
+     photo printed one. Values count at most as much as words: a lone 4.37 no longer outranks a statement match. */
+  const best=Math.min(-1e-9,...candidates.map(x=>Number(x.fts_rank||0))),wTotal=f.words.reduce((a,t)=>a+wordWeight(t),0);
   const scored=candidates.map(x=>{
-    const w=new Set(words(x.text)),n=new Set(numbers(x.text));
-    const nm=f.numeric.filter(t=>n.has(t)).length,wm=f.words.filter(t=>w.has(t)||(hangulPrefix(t)&&[...w].some(word=>word.startsWith(t)))).length;
-    const score=query?Number((12*(f.numeric.length?nm/f.numeric.length:0)+nm+5*(f.words.length?wm/f.words.length:0)+Math.min(1,Math.max(0,-Number(x.fts_rank||0)))).toFixed(6)):0;
-    return {id:x.question_id,source_id:x.source_id,display_source_id:canonicalSource(x.source_id),...variantInfo(x.question_id,opts.lang),source_title:x.source_title,locator:x.locator,original_number:x.original_number,chapter:x.chapter,subjects:array(x.subjects_json),level:x.level,language:x.language,snippet:x.text.slice(0,360),score,matched_numeric_factors:nm,review_status:x.review_status,unresolved_source:!!x.unresolved_source,text_sha256:x.text_sha256,...facetInfo(x),...catalogueFields({kind:x.source_kind,competition:x.competition,year:x.year,round:x.round,problem_type:x.problem_type,problem_code:x.problem_code,title_en:x.title_en,title_ko:x.title_ko,discipline:x.discipline}),...PRIVATE};
+    const ws=[...new Set(words(x.text))],w=new Set(ws),n=new Set(numbers(x.text));
+    const nm=f.numeric.filter(t=>n.has(t)).length;
+    let wm=0;for(const t of f.words)if(w.has(t)||(hangulPrefix(t)&&ws.some(word=>word.startsWith(t))))wm+=wordWeight(t);
+    const labelMatch=!!f.label&&labelKey(x.original_number)===f.label;
+    const score=query?Number((4*Math.max(0,Math.min(1,Number(x.fts_rank||0)/best))+7*(wTotal?wm/wTotal:0)+(f.numeric.length?Math.min(4,1.5*Math.min(3,f.numeric.length))*nm/f.numeric.length:0)+(labelMatch?6:0)).toFixed(6)):0;
+    return {id:x.question_id,source_id:x.source_id,display_source_id:canonicalSource(x.source_id),...variantInfo(x.question_id,opts.lang),source_title:x.source_title,locator:x.locator,original_number:x.original_number,chapter:x.chapter,subjects:array(x.subjects_json),level:x.level,language:x.language,snippet:x.text.slice(0,360),score,matched_numeric_factors:nm,label_match:labelMatch,review_status:x.review_status,unresolved_source:!!x.unresolved_source,text_sha256:x.text_sha256,...facetInfo(x),...catalogueFields({kind:x.source_kind,competition:x.competition,year:x.year,round:x.round,problem_type:x.problem_type,problem_code:x.problem_code,title_en:x.title_en,title_ko:x.title_ko,discipline:x.discipline}),...PRIVATE};
   });if(query)scored.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
   // Search rows are derived data. Only current registry routes admit results.
   const sources=[...new Set(scored.flatMap(x=>[x.source_id,canonicalSource(x.source_id)]))];
@@ -441,7 +472,8 @@ async function identifyInput(req,ocr,scope=null) {
   const type=req.headers.get('content-type')??'';
   if(/^application\/json(?:\s*;|\s*$)/i.test(type)) {
     const body=identifyBodyScope(await boundedJson(req),scope);
-    if(Object.keys(body).some(k=>!['text','lang','subject','source','collection','stars','kind','competition','year','type','limit'].includes(k)))fail(400,'text_identification_only');
+    if(Object.keys(body).some(k=>!['text','label','lang','subject','source','collection','stars','kind','competition','year','type','limit'].includes(k)))fail(400,'text_identification_only');
+    if(body.label!=null&&(typeof body.label!=='string'||body.label.length>24))fail(400,'invalid_identification_text');
     if(typeof body.text!=='string'||body.text.trim().length<5||body.text.length>12000||body.text.includes('\0'))fail(400,'invalid_identification_text');
     return {body,text:body.text,ocr_used:false};
   }
@@ -598,10 +630,16 @@ export async function problemBankRoute(req,env,url,{user,ocr,member=false}={}) {
       if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')||'')){if(!user)fail(401,'login_required');}
       const input=await identifyInput(req,ocr,opts),{body}=input;
       const params=new URLSearchParams();for(const k of ['lang','subject','source','collection','stars','kind','competition','year','type','limit'])if(body[k]!=null)params.set(k,String(body[k]));
-      const preferred=options(params),other=preferred.lang==='ko'?'en':'ko';
-      const results=await Promise.all([search(env,input.text,preferred),search(env,input.text,{...preferred,lang:other})]);
+      const preferred=options(params),other=preferred.lang==='ko'?'en':'ko',label=typeof body.label==='string'?body.label.slice(0,24):'';
+      const results=await Promise.all([search(env,input.text,preferred,{label}),search(env,input.text,{...preferred,lang:other},{label})]);
+      /* a Korean photo matched against the English statements shares only symbols and values with them: the side
+         whose script the text is written in is trusted, the other is kept for a statement the bank has in one
+         language only, at a discount */
+      const hangul=(input.text.match(/[가-힣]/g)||[]).length,latin=(input.text.replace(/\$[^$]*\$/g,' ').match(/[a-z]/gi)||[]).length;
+      const textLang=hangul>latin*0.5?'ko':'en';
       const combined=new Map();
-      for(const result of results)for(const item of result.items){
+      for(const result of results)for(const raw of result.items){
+        const item=raw.language===textLang?raw:{...raw,score:Number((raw.score*0.55).toFixed(6))};
         const old=combined.get(item.id);
         if(!old||item.score>old.score||(item.score===old.score&&item.language===preferred.lang))combined.set(item.id,item);
       }

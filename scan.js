@@ -40,7 +40,7 @@
       aiHead: '하늘이 이 문제를 풀어 줄게요', aiText: '사진을 하늘에게 보내면 풀이 과정을 단계별로 설명해요. 막힌 부분을 이어서 물어볼 수도 있어요.', aiBtn: 'AI 해설 받기',
       aiAsk: '이 문제를 단계별로 풀어서 설명해 줘.', limit: '사진 검색은 하루 7번까지예요. 오늘 몫을 다 썼어요. 내일 다시 쓸 수 있어요.', loginFind: '사진 검색은 로그인하면 쓸 수 있어요.', keepNote: '찍은 사진은 검색 품질을 살피려고 90일 보관해요.', trainLabel: 'AI 학습에도 써도 좋아요 (선택, 1년 보관)', unreadSrv: '글자를 읽지 못했어요. 문제가 잘 보이게 다시 찍어 주세요.', fail: '찾지 못했어요. 잠시 뒤 다시 해 주세요.',
       unread: '사진에서 글자를 읽지 못했어요. 문제가 화면에 크게, 밝게 들어오게 다시 찍어 주세요.', expand: '사진 크게 보기',
-      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', tidying: '종이를 반듯하게 펴는 중…', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
+      light: '플래시', nativeCam: '휴대폰 카메라 앱으로 찍기 (가장 선명해요)', nativeShort: '폰 카메라', locating: '문제 찾는 중…', tidying: '종이를 반듯하게 펴는 중…', toAi: 'AI 해설 바로 보기', fbQ: '찾던 문제가 맞나요?', fbYes: '맞아요', fbNo: '아니에요', fbThanks: '알려주셔서 고마워요', save: '오답노트에 저장', saved: '저장됨 ✓', notes: '오답노트 보기', found: n => `문제 ${n}개를 찾았어요 · 눌러서 고르기`, findAll: n => `여러 문제 찾기 (${n})`, allHead: n => `문제 ${n}개 검색 결과`, problemN: n => `문제 ${n}`, more: '자세히', noneShort: '비슷한 문제 없음',
       houseT: '매일 10문제, 물리 실력', houseB: '오늘의 문제를 풀고 연속 기록을 이어 가세요.', houseGo: '오늘의 문제'},
     en: {close: 'Close', find: 'Find solution', explain: 'AI help', tipFind: 'Put one problem in the middle', tipExplain: 'Snap a problem you are stuck on and Haneul explains it',
       gallery: 'Choose from photos', shoot: 'Take photo', noCam: 'The camera could not open. Take or choose a photo with the button below.', takePhoto: 'Take a photo', camWait: 'Starting the camera…',
@@ -55,7 +55,7 @@
       aiHead: 'Haneul can solve this with you', aiText: 'Send the photo to Haneul for a step-by-step explanation, then ask about the part you are stuck on.', aiBtn: 'Get AI help',
       aiAsk: 'Please solve this problem and explain it step by step.', limit: 'Photo search is limited to 7 a day, and you have used today’s. They come back tomorrow.', loginFind: 'Sign in to use photo search.', keepNote: 'Photos are kept for 90 days to check search quality.', trainLabel: 'Also use my photos to train the AI (optional, kept a year)', unreadSrv: 'The text could not be read. Please take the photo again with the problem in clear view.', fail: 'The search did not work. Please try again in a moment.',
       unread: 'No text could be read from the photo. Retake it with the problem large and well lit.', expand: 'Show the photo larger',
-      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', tidying: 'Straightening the page…', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
+      light: 'Light', nativeCam: 'Take it with the phone’s camera app (sharpest)', nativeShort: 'Phone cam', locating: 'Finding the problems…', tidying: 'Straightening the page…', toAi: 'See AI help now', fbQ: 'Is this the problem you wanted?', fbYes: 'Yes', fbNo: 'No', fbThanks: 'Thanks for telling us', save: 'Save to my notes', saved: 'Saved ✓', notes: 'Open my notes', found: n => `${n} problems found · tap one to pick it`, findAll: n => `Search all problems (${n})`, allHead: n => `Results for ${n} problems`, problemN: n => `Problem ${n}`, more: 'Details', noneShort: 'No similar problem',
       houseT: 'Ten problems a day', houseB: 'Solve today’s set and keep your streak.', houseGo: 'Today’s problems'}
   };
   const t = () => T[ko() ? 'ko' : 'en'];
@@ -141,6 +141,9 @@
 .hlsc-tabs button{flex:1;border:0;border-radius:999px;background:none;padding:13px 8px;font-size:17px;font-weight:700;color:#777;cursor:pointer}
 .hlsc-tabs button[aria-selected="true"]{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .hlsc-n{margin:4px 20px 14px;color:#888;font-size:16px}
+.hlsc-toai{display:block;width:calc(100% - 40px);margin:0 20px 16px}
+.hlsc-fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 20px 28px;padding:14px 16px;border-radius:16px;background:#f4f5f7;color:#333;font-size:15px}.hlsc-fb>span{flex:1 1 100%;font-weight:600}
+.hlsc-chip{border:1px solid #d5d8de;background:#fff;color:#222;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}.hlsc-chip[aria-pressed=true]{background:#111;color:#fff;border-color:#111}.hlsc-save{margin-left:auto}.hlsc-notes{flex:1 1 100%;text-align:right;font-size:14px;font-weight:600;color:#2563eb}
 .hlsc-card{margin:0 16px 14px;padding:18px;border-radius:16px;background:#fff}
 .hlsc-ask{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
 .hlsc-ask p{margin:0;font-size:15px;color:#333}.hlsc-ask p b{display:block;font-size:18px;color:#111;margin-top:2px}
@@ -433,11 +436,24 @@
       if (r && r.limited) { locLimited = true; return; }
       const list = r && Array.isArray(r.problems) ? r.problems.filter(x => x && x.box && typeof x.text === 'string') : [];
       if (!list.length) return;
-      probs = list;
+      probs = grow(list);
       if (!crop || !crop.moved) {
         const fy = focusY, d = b => fy < b.y ? b.y - fy : fy > b.y + b.h ? fy - b.y - b.h : 0;
         pick([...list].sort((a, b) => d(a.box) - d(b.box))[0]);
       } else drawProbs();
+    });
+  }
+  /* a reader's box that holds only the problem's first line (a long statement in a box one line high, as the small
+     model drew them) is grown down to where the next problem starts, or by the lines its text needs */
+  function grow(list) {
+    const byY = [...list].sort((a, b) => a.box.y - b.box.y);
+    return list.map(pb => {
+      const b = pb.box, chars = String(pb.text || '').replace(/\$[^$]*\$/g, 'xxxx').length;
+      const lines = Math.max(1, Math.ceil(chars / Math.max(20, b.w * 90))), want = Math.min(0.45, lines * 0.03 + 0.01);
+      if (b.h >= want * 0.8) return pb;
+      const next = byY.find(o => o !== pb && o.box.y > b.y + b.h * 0.5 && o.box.x < b.x + b.w && o.box.x + o.box.w > b.x);
+      const bottom = Math.min(1, next ? Math.max(b.y + b.h, next.box.y - 0.004) : b.y + want, b.y + want * 1.6);
+      return {...pb, box: {...b, h: Math.max(b.h, bottom - b.y)}};
     });
   }
   function setLocating(on) {
@@ -611,10 +627,13 @@
     } catch (e) { return {err: 'fail'}; }
   }
   /* a problem the reader already transcribed: searched by its text (no second reading, no photo allowance spent) */
-  async function textSearch(text) {
+  /* signed in, the search also sees the members-only textbooks (Halliday, Savchenko, …: a quarter of the Korean
+     statements), and the book's own number the reader printed (4.37) is sent apart so the bank can match it */
+  async function textSearch(text, label) {
     try {
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
-      const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text: text.slice(0, 3000), lang: bankLang(), limit: 8}), credentials: 'omit', cache: 'no-store', signal: ac.signal});
+      const headers = {'Content-Type': 'application/json'}; if (token()) headers.Authorization = 'Bearer ' + token();
+      const r = await fetch(API, {method: 'POST', headers, body: JSON.stringify({text: text.slice(0, 3000), lang: bankLang(), limit: 8, ...(label ? {label: String(label).slice(0, 24)} : {})}), credentials: 'omit', cache: 'no-store', signal: ac.signal});
       clearTimeout(to);
       const data = await r.json().catch(() => ({}));
       return r.ok ? {data: {...data, recognized_text: text}} : {err: 'fail'};
@@ -626,7 +645,10 @@
     /* the bank always answers with its nearest few, even for a problem it does not have (a textbook's 문제 4.37 came
        back as "Fig. 4.37" of another book, a rope on a floor, Earth's rotation, all under 5 %); the same problem reads
        57–92 % and a closely related one 45–60 %, so under MIN_SIM nothing is shown and the page says none was found */
-    return items.filter(x => x.sim >= MIN_SIM).sort((a, b) => b.sim - a.sim);
+    /* the same book number with a statement that agrees in part (a textbook's own translation words it otherwise than
+       the bank's: 공/구, 전위/퍼텐셜) is the same problem */
+    for (const x of items) if (x.label_match && x.sim >= 12) x.sim = Math.max(x.sim, 86);
+    return items.filter(x => x.sim >= MIN_SIM).sort((a, b) => b.sim - a.sim || (b.score || 0) - (a.score || 0));
   };
   /* how alike two texts are: character 3-grams (letters of any script and digits only, so OCR's stray symbols and LaTeX
      markup weigh little), the larger of the cosine and the share of the shorter text found in the longer */
@@ -683,7 +705,7 @@
     let data = null, text = '', err = '';
     if (!token()) err = 'login';
     const sample = err ? null : saveSample(), known = crop && crop.text;
-    const srv = err ? {} : known ? await textSearch(known) : locLimited ? {err: 'limit'} : await serverRead(blob);
+    const srv = err ? {} : known ? await textSearch(known, crop.label) : locLimited ? {err: 'limit'} : await serverRead(blob);
     if (job !== busy) return clearInterval(creep);
     if (srv.data) { data = srv.data; text = String(data.recognized_text || ''); if (!text.replace(/\s/g, '')) err = 'unread'; }
     else if (!err) err = srv.err === 'limit' ? 'limit' : 'fail';
@@ -692,7 +714,7 @@
     clearInterval(creep);
     if (job !== busy || root.hidden) return;
     const items = matches(data, text);
-    if (sample) noteSample(sample, {...(known ? {} : {ocr_text: text, ocr_model: 'gemini'}), results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
+    if (sample) noteSample(sample, {...(known ? {} : {ocr_text: text, ocr_model: 'gemini'}), ...(crop && crop.label ? {label: crop.label} : {}), results: items.map(x => ({id: x.id, sim: x.sim / 100}))});
     last = {canvas, blob, text, items, err, sample, tab: 'find', img: canvas.toDataURL('image/jpeg', 0.8)};
     resultView();
   }
@@ -709,7 +731,7 @@
     waitView(); progress(20, t().searching);
     const sample = saveSample();
     let done = 0;
-    const res = await Promise.all(list.map(pb => textSearch(pb.text).then(r => { done++; progress(20 + 70 * done / list.length); return r; })));
+    const res = await Promise.all(list.map(pb => textSearch(pb.text, pb.label).then(r => { done++; progress(20 + 70 * done / list.length); return r; })));
     const wait = WAIT_MIN - (Date.now() - started); progress(100); if (wait > 0) await sleep(wait);
     if (job !== busy || root.hidden) return;
     multi = list.map((pb, i) => {
@@ -742,13 +764,23 @@
     const msg = L.err === 'limit' ? t().limit : L.err === 'unread' ? t().unreadSrv : L.err === 'login' ? t().loginFind : L.err ? t().fail : '';
     const body = L.tab === 'ai'
       ? `<div class="hlsc-card hlsc-ai"><img src="logo/brand/haslalab-mark.png" alt=""><b>${esc(t().aiHead)}</b><p>${esc(t().aiText)}</p><button type="button" class="hlsc-btn pri" data-a="ai">${esc(t().aiBtn)}</button></div>`
-      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>${L.err === 'login' ? `<a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none;margin:0 0 14px">${esc(t().loginBtn)}</a>` : ''}` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>`}${askCard}${found}`;
+      : `${msg ? `<p class="hlsc-msg">${esc(msg)}</p>${L.err === 'login' ? `<a class="hlsc-btn pri" href="#/login" data-a="leave" style="display:grid;place-items:center;text-decoration:none;margin:0 0 14px">${esc(t().loginBtn)}</a>` : ''}` : `<p class="hlsc-n">${esc(L.items.length ? t().count(L.items.length) : t().none)}</p>${L.items.length ? '' : `<button type="button" class="hlsc-btn pri hlsc-toai" data-tab="ai">${esc(t().toAi)}</button>`}`}${askCard}${found}${L.sample && !L.err ? feedbackBar(L) : ''}`;
     root.innerHTML = `<div class="hlsc-head">${multi ? `<button type="button" class="hlsc-ic" data-a="list" aria-label="${esc(t().allHead(multi.length))}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>` : closeBtn()}<button type="button" class="hlsc-ic" data-a="again" aria-label="${esc(t().retake)}">${I.cam}</button><span class="grow"></span></div>
       <div class="hlsc-res"><button type="button" class="hlsc-shotimg" data-a="expand" aria-label="${esc(t().expand)}"><img src="${L.img}" alt=""><i>${I.exp}</i></button>
       <div class="hlsc-tabs" role="tablist"><button type="button" role="tab" data-tab="find" aria-selected="${L.tab === 'find'}">${esc(t().tabFind)}</button><button type="button" role="tab" data-tab="ai" aria-selected="${L.tab === 'ai'}">${esc(t().tabAi)}</button></div>
       ${body}</div>`;
     const res = root.querySelector('.hlsc-res');
     if (L.items.length && typeof archiveMath === 'function') try { archiveMath(res); } catch (e) {}
+  }
+
+  /* did the search find it: 네 / 아니요 under the results (kept with the photo, so the bank's matching can be
+     measured), and 저장 keeps the problem in 내 사진 검색 › 저장한 문제 (오답노트) */
+  function feedbackBar(L) {
+    const fb = L.feedback;
+    return `<div class="hlsc-fb" role="group" aria-label="${esc(t().fbQ)}"><span>${esc(fb ? t().fbThanks : t().fbQ)}</span>
+      <button type="button" class="hlsc-chip" data-a="fb" data-v="right" aria-pressed="${fb === 'right'}">${esc(t().fbYes)}</button>
+      <button type="button" class="hlsc-chip" data-a="fb" data-v="wrong" aria-pressed="${fb === 'wrong'}">${esc(t().fbNo)}</button>
+      <button type="button" class="hlsc-chip hlsc-save" data-a="save" aria-pressed="${!!L.saved}">${esc(L.saved ? t().saved : t().save)}</button>${L.saved ? `<a class="hlsc-notes" href="#/scan/saved" data-a="leave">${esc(t().notes)} ›</a>` : ''}</div>`;
   }
 
   /* 6. 질문하기: to the teachers and medalists (a Q&A post with the photo) or to 하늘 */
@@ -815,6 +847,8 @@
     else if (act === 'ask') askSheet();
     else if (act === 'askTeacher') teacherForm();
     else if (act === 'expand') a.classList.toggle('open');
+    else if (act === 'fb' && last && last.sample) { const v = a.dataset.v; last.feedback = last.feedback === v ? null : v; noteSample(last.sample, {feedback: last.feedback}); resultView(); }
+    else if (act === 'save' && last && last.sample) { last.saved = !last.saved; noteSample(last.sample, {saved: last.saved, ...(last.items[0] && !last.chosen ? {chosen: last.items[0].id} : {})}); resultView(); }
     else if (act === 'leave') { if (a.dataset.id && last && last.sample) noteSample(last.sample, {chosen: a.dataset.id}); close(true); }
   }
 

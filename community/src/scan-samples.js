@@ -12,7 +12,14 @@
      POST  /api/scan/consent {train}   → {train}
      POST  /api/scan/locate            the same upload as /samples (kept the same way), and Gemini finds every problem
                                        on the page: → {id, train, problems:[{box:{x,y,w,h} (0–1), label, text}] | null}
-                                       (problems is null when the reader is off or failed: the phone then cuts by hand) */
+                                       (problems is null when the reader is off or failed: the phone then cuts by hand)
+     GET   /api/scan/history[?saved=1]  my searches, newest first (60): {items:[{id, at, label, text, chosen, top, feedback,
+                                       saved, image}]}: the 내 사진 검색 page and its 저장한 문제 (오답노트) tab
+     GET   /api/scan/samples/:id/image  my own photo (until the 90 days are over)
+     PATCH /api/scan/samples/:id       also {feedback: 'right'|'wrong'|null, saved: bool}: whether the search found
+                                       the problem (the bar under the results), and the problem kept in the note.
+   A saved search outlives the 90 days as text only: the photo still goes at 90 days, the transcript and the problem
+   the member kept stay until they remove it or delete the account. */
 import { TERMS_VERSION, TRAIN_KEEP_SEC, ensureConsentSchema } from './consent.js';
 import { visionJSON } from './vision-provider.js';
 import { OCR_DAILY } from './problem-bank-ocr.js';
@@ -44,6 +51,8 @@ export function cleanProblems(list) {
     if (x1 - x0 < 0.05 || y1 - y0 < 0.02) continue;
     const text = String(p?.text || '').slice(0, 4000);
     if (text.replace(/\s/g, '').length < 5) continue;
+    /* a reader that could not read says so in the text field: that is no problem to search */
+    if (/\b(?:too blurry|cannot (?:be )?read|unable to read|not legible|illegible|no (?:problem|text) (?:is )?visible)\b/i.test(text) && text.length < 200) continue;
     out.push({ box: { x: unit(x0), y: unit(y0), w: unit(x1 - x0), h: unit(y1 - y0) }, label: String(p?.label || '').slice(0, 24), text });
   }
   return out;
@@ -73,6 +82,11 @@ export async function ensureScanSchema(env) {
   await ensureConsentSchema(env.DB);
   try { await env.DB.prepare('ALTER TABLE user_consents ADD COLUMN scan_train_ok INTEGER NOT NULL DEFAULT 0').run(); }
   catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+  for (const col of ['feedback TEXT', 'saved INTEGER NOT NULL DEFAULT 0', 'label TEXT']) {
+    try { await env.DB.prepare('ALTER TABLE scan_samples ADD COLUMN ' + col).run(); }
+    catch (e) { if (!/duplicate column/i.test(String(e?.message || e))) throw e; }
+  }
+  try { await env.DB.prepare('CREATE INDEX IF NOT EXISTS scan_samples_user ON scan_samples(user_id, id)').run(); } catch (e) {}
   ready.add(env.DB);
 }
 function imageType(b) {
@@ -91,6 +105,16 @@ export function cleanResults(list) {
   if (!Array.isArray(list)) return null;
   return list.slice(0, 20).map(x => ({ id: String(x?.id ?? '').slice(0, 80), sim: unit(x?.sim) ?? 0 })).filter(x => x.id);
 }
+/* one row of 내 사진 검색: the problem's text (the reader's list holds every problem on the page; the one searched is
+   the one whose results were kept, else the first), its best match, and whether the photo is still there */
+export function historyItem(row) {
+  let text = String(row.ocr_text || ''), label = row.label || '';
+  if (row.ocr_model === 'gemini-locate' || text.startsWith('[')) {
+    try { const list = JSON.parse(text); const pick = Array.isArray(list) ? (list.find(x => label && x.label === label) || list[0]) : null; text = pick ? String(pick.text || '') : ''; label = label || (pick && pick.label) || ''; } catch (e) { text = ''; }
+  }
+  let top = null; try { const res = JSON.parse(row.results || 'null'); if (Array.isArray(res) && res.length) top = res[0]; } catch (e) {}
+  return { id: row.id, at: row.created_at, label: String(label).slice(0, 24), text: text.slice(0, 400), chosen: row.chosen || null, top, feedback: row.feedback || null, saved: row.saved === 1, image: !!row.r2_key };
+}
 const cleanLang = l => typeof l === 'string' && /^[a-z]{2,3}$/.test(l) ? l : null;
 
 export async function scanTrainOn(env, userId) {
@@ -104,15 +128,25 @@ async function dropKeys(env, keys) {
 export async function scanForgetUser(env, userId) {
   await ensureScanSchema(env);
   const rows = (await env.DB.prepare('SELECT r2_key FROM scan_samples WHERE user_id=?').bind(userId).all()).results || [];
-  await dropKeys(env, rows.map(r => r.r2_key));
+  await dropKeys(env, rows.map(r => r.r2_key).filter(Boolean));
   await env.DB.prepare('DELETE FROM scan_samples WHERE user_id=?').bind(userId).run();
 }
 /* the 15-minute sweep: service copies after 90 days, training copies after a year */
 export async function scanPurge(env, t) {
   await ensureScanSchema(env);
-  const old = (await env.DB.prepare('SELECT id,r2_key FROM scan_samples WHERE (train=0 AND created_at<?) OR created_at<? LIMIT 500')
+  /* a saved search (오답노트) keeps its text: only its photo goes */
+  const kept = (await env.DB.prepare("SELECT id,r2_key FROM scan_samples WHERE saved=1 AND r2_key!='' AND ((train=0 AND created_at<?) OR created_at<?) LIMIT 500")
     .bind(t - SERVICE_KEEP_SEC, t - TRAIN_KEEP_SEC).all()).results || [];
-  if (!old.length) return 0;
+  if (kept.length) {
+    await dropKeys(env, kept.map(r => r.r2_key));
+    for (let i = 0; i < kept.length; i += 90) {
+      const ids = kept.slice(i, i + 90).map(r => r.id);
+      await env.DB.prepare(`UPDATE scan_samples SET r2_key='', train=0 WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).run();
+    }
+  }
+  const old = (await env.DB.prepare('SELECT id,r2_key FROM scan_samples WHERE saved=0 AND ((train=0 AND created_at<?) OR created_at<?) LIMIT 500')
+    .bind(t - SERVICE_KEEP_SEC, t - TRAIN_KEEP_SEC).all()).results || [];
+  if (!old.length) return kept.length;
   await dropKeys(env, old.map(r => r.r2_key));
   for (let i = 0; i < old.length; i += 90) {
     const ids = old.slice(i, i + 90).map(r => r.id);
@@ -170,6 +204,29 @@ export function createScanRouter({ HttpError, needUser, now, limit, locate = gem
         .bind(JSON.stringify(problems).slice(0, 12000), 'gemini-locate', id).run();
       return { id, train, problems };
     }
+    if (p === '/api/scan/history' && m === 'GET') {
+      needUser(me); await ensureScanSchema(env);
+      const saved = /[?&]saved=1(?:&|$)/.test(req.url || '');
+      const rows = (await env.DB.prepare(`SELECT id,created_at,ocr_text,ocr_model,results,chosen,feedback,saved,label,r2_key FROM scan_samples WHERE user_id=?${saved ? ' AND saved=1' : " AND (results IS NOT NULL OR chosen IS NOT NULL OR saved=1)"} ORDER BY id DESC LIMIT 60`).bind(me.id).all()).results || [];
+      return { items: rows.map(historyItem), admin: me.role === 'admin' };
+    }
+    /* admins: the searches that found nothing near (best under 30 %) or that the member marked wrong, newest first,
+       to see which books members photograph that the bank does not hold yet */
+    if (p === '/api/scan/misses' && m === 'GET') {
+      needUser(me); if (me.role !== 'admin') throw new HttpError(403, 'admin_required'); await ensureScanSchema(env);
+      const rows = (await env.DB.prepare(`SELECT id,created_at,ocr_text,ocr_model,results,chosen,feedback,saved,label,r2_key FROM scan_samples
+        WHERE feedback='wrong' OR (results IS NOT NULL AND feedback IS NOT 'right' AND COALESCE(json_extract(results,'$[0].sim'),0)<0.3) ORDER BY id DESC LIMIT 100`).all()).results || [];
+      return { items: rows.map(historyItem), admin: true };
+    }
+    if ((r = /^\/api\/scan\/samples\/(\d+)\/image$/.exec(p)) && m === 'GET') {
+      needUser(me); await ensureScanSchema(env);
+      const row = await env.DB.prepare('SELECT user_id,r2_key,mime,crop FROM scan_samples WHERE id=?').bind(+r[1]).first();
+      /* the member's own photo; admins also see the misses' photos, the search-quality check privacy.html names */
+      if (!row || (row.user_id !== me.id && me.role !== 'admin')) throw new HttpError(404, 'not_found');
+      const obj = row.r2_key && env.LAB_PAGES ? await env.LAB_PAGES.get(row.r2_key) : null;
+      if (!obj) throw new HttpError(404, 'image_gone');
+      return new Response(obj.body, { headers: { 'Content-Type': row.mime || 'image/jpeg', 'Cache-Control': 'private, max-age=3600', 'X-Scan-Crop': row.crop || '' } });
+    }
     if ((r = /^\/api\/scan\/samples\/(\d+)$/.exec(p)) && m === 'PATCH') {
       needUser(me); await ensureScanSchema(env);
       const id = +r[1], row = await env.DB.prepare('SELECT user_id FROM scan_samples WHERE id=?').bind(id).first();
@@ -181,6 +238,9 @@ export function createScanRouter({ HttpError, needUser, now, limit, locate = gem
       const results = cleanResults(body?.results);
       if (results) { sets.push('results=?'); args.push(JSON.stringify(results)); }
       if (typeof body?.chosen === 'string' || body?.chosen === null) { sets.push('chosen=?'); args.push(body.chosen ? body.chosen.slice(0, 80) : null); }
+      if (body?.feedback === null || ['right', 'wrong'].includes(body?.feedback)) { sets.push('feedback=?'); args.push(body.feedback); }
+      if (typeof body?.saved === 'boolean') { sets.push('saved=?'); args.push(body.saved ? 1 : 0); }
+      if (typeof body?.label === 'string') { sets.push('label=?'); args.push(body.label.slice(0, 24)); }
       if (!sets.length) bad('nothing_to_save');
       await env.DB.prepare(`UPDATE scan_samples SET ${sets.join(',')} WHERE id=?`).bind(...args, id).run();
       return { ok: true };

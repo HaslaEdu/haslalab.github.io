@@ -474,3 +474,20 @@ test('question disclosure excludes solution-derived editorial hints until soluti
  const f=fixture(t),hint='Synthetic solution method: optimize the tangent path.';f.b2.prepare('UPDATE bank_question_context SET context_json=? WHERE question_id=?').run(JSON.stringify({unresolved_source:true,topics:['mechanics'],scientific_review_notes:[hint,'D:/private/secret'],review_notes:[hint],coverage_notes:[hint],statement_notes:['Synthetic input unit is unspecified.','D:/private/secret']}),Q1);
  for(const user of [null,member,admin]){const response=await f.call('/questions/'+Q1,{user}),body=await response.json();assert.doesNotMatch(JSON.stringify(body),/optimize the tangent path|D:\/private/);assert.deepEqual(body.question.context.statement_notes,['Synthetic input unit is unspecified.']);assert.equal(body.question.context.unresolved_source,true);const explicit=await (await f.call('/questions/'+Q1+'/solutions',{user})).json();assert.deepEqual(explicit.question_review.scientific_review_notes,[hint]);assert.doesNotMatch(JSON.stringify(explicit),/D:\/private/);}
 });
+
+test('a textbook photo finds its own problem: the book number is a label, particles and synonyms are bridged, numbers no longer outrank words',async t=>{
+  const f=fixture(t);
+  const set=(id,lang,text,num)=>f.index.prepare('UPDATE bank_search_documents SET text=?,search_text=?,original_number=? WHERE question_id=? AND language=?').run(text,problemBankIndexText(text)+(num?' zznum'+num.replace('.','')+'em2':''),num||'x',id,lang);
+  set(Q3,'ko','점 쌍극자 $\\mathbf p$가 반지름 $R$, 유전 상수 $\\epsilon_r$인 선형 유전체 구의 중심에 묻혀 있다. 구 안팎의 퍼텐셜을 구하여라.','4.37');
+  set(Q1,'ko','질량 4.37 kg인 물체가 경사면을 내려간다. 가속도를 구하라.','');
+  set(Q2,'en','A block of mass 4.37 kg slides on a rough incline. Find r and p.','');
+  const ask=async body=>(await (await f.call('/identify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang:'ko',...body})})).json());
+  const text='문제 4.37 선형 유전체 공(반지름 R, 유전상수 ε)의 중심에 점 쌍극자 p가 있다. 이 공 안팎에서의 전위를 구하라.';
+  let r=await ask({text});
+  assert.equal(r.items[0].id,Q3,'the bank\'s own 4.37, worded otherwise, comes first');
+  assert.equal(r.items[0].label_match,true);
+  assert.ok(!r.items.slice(1).some(x=>x.label_match),'a statement that merely holds the value 4.37 is no label match');
+  r=await ask({text:text.replace('문제 4.37 ',''),label:'4.37'});
+  assert.equal(r.items[0].id,Q3,'the number the reader gave apart counts the same');
+  assert.equal((await f.call('/identify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,label:{}})})).status,400);
+});
