@@ -491,5 +491,7 @@ test('a textbook photo finds its own problem: the book number is a label, partic
   assert.equal(r.items[0].id,Q3,'the number the reader gave apart counts the same');
   r=await ask({text:'문제 4.37 질량 가속도 경사면',limit:10});
   assert.ok(r.items.some(x=>x.id===Q3&&x.label_match),'the problem with that number joins even when its words do not match');
+  r=await ask({text:'문제 4.37',limit:5});
+  assert.equal(r.items[0].id,Q3,'the number alone finds the book\'s own problem');
   assert.equal((await f.call('/identify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,label:{}})})).status,400);
 });

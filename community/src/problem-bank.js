@@ -130,7 +130,7 @@ export function problemBankIndexText(text) { return [...words(text),...numbers(t
 const KO_PARTICLE=/(?:에서의|에서는|에서도|으로서|으로는|으로|에서|에게|에는|에도|까지|부터|이다|이며|이고|이고|하고|와의|과의|에의|의|을|를|이|가|은|는|에|와|과|도|로|만|인|적)$/;
 const KO_SKIP=new Set('의 가 이 을 를 은 는 에 와 과 도 로 만 인 꼭 늘 난 문제 그림 예제 연습 구하라 구하여라 구하시오 구하세요 구하라 보여라 보이시오 있다 있는 있을 한다 하라 하여라 이 그 저 것 수 때 다음 같이 같은 위 아래 및 또는'.split(' '));
 const KO_SYN={전위:['퍼텐셜'],퍼텐셜:['전위'],공:['구'],구:['공'],유전상수:['유전율','유전'],유전율:['유전상수'],전기장:['장'],자기장:['자장'],자장:['자기장'],알짜:['합'],용수철:['스프링'],스프링:['용수철'],도르래:['활차'],가속도:['가속'],운동량:['모멘텀'],일률:['출력'],마찰력:['마찰'],장력:['줄의']};
-const QUERY_LABEL=/^\s*(?:\[|\()?\s*(?:문제|예제|연습\s*문제|problem|prob\.?|exercise|ex\.?|question|q)?\s*(\d{1,3}(?:[.\-–]\d{1,3}){0,2})\s*(?:\]|\))?[.:)]?\s+/i;
+const QUERY_LABEL=/^\s*(?:\[|\()?\s*(?:문제|예제|연습\s*문제|problem|prob\.?|exercise|ex\.?|question|q)?\s*(\d{1,3}(?:[.\-–]\d{1,3}){0,2})\s*(?:\]|\))?[.:)]?(?:\s+|$)/i;
 const FIGURE_REF=/(?:그림|fig(?:ure)?\.?|표|table|예제|example|식|eq(?:uation)?\.?)\s*\(?\s*\d{1,3}(?:[.\-–]\d{1,3}){0,2}\)?/gi;
 const labelKey=v=>String(v??'').normalize('NFKC').replace(/[–-]/g,'.').replace(/[^\d.]/g,'').replace(/^\.+|\.+$/g,'');
 function queryLabel(text){const m=String(text).normalize('NFKC').match(QUERY_LABEL);return m?labelKey(m[1]):'';}
