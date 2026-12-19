@@ -421,6 +421,14 @@ async function search(env,text,opts,{exclude=null,label=''}={}) {
   else sql+=`,0 AS fts_rank FROM bank_search_documents d ${join} WHERE `;
   sql+=where.join(' AND ')+(query?' ORDER BY fts_rank,d.question_id':opts.sort==='source'?' ORDER BY sort_key,d.question_id':' ORDER BY d.question_id')+' LIMIT ?';args.push(cap);
   const candidates=await rows(db,sql,args),f=features(text,label);
+  /* the book's own number printed on the photo: those problems join the pool even when the full-text list is crowded
+     by statements that merely mention the number (index bank_search_number) */
+  if(query&&f.label&&!opts.offset){
+    const have=new Set(candidates.map(x=>x.question_id)),nums=[f.label,'P'+f.label,f.label.replace(/\./g,'-')];
+    const lsql=sql.replace(/,bm25\(bank_search_fts\) AS fts_rank FROM bank_search_fts JOIN bank_search_documents d ON d\.id=bank_search_fts\.rowid /,',0 AS fts_rank FROM bank_search_documents d ')
+      .replace('bank_search_fts MATCH ? AND ','').replace(/ ORDER BY fts_rank,d\.question_id LIMIT \?$/,` AND d.original_number IN (?,?,?) LIMIT 40`);
+    if(lsql!==sql)for(const x of await rows(db,lsql,[...args.slice(1,-1),...nums]))if(!have.has(x.question_id)){have.add(x.question_id);candidates.push(x);}
+  }
   /* the score: the full-text rank (BM25 already weighs rare words), the share of the query's telling words the
      statement holds, the share of its values (only when it has some to compare), and the book's own number when the
      photo printed one. Values count at most as much as words: a lone 4.37 no longer outranks a statement match. */

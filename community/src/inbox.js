@@ -5,7 +5,9 @@
    Routes (signed in):
      GET  /api/me/inbox       → {tokens, unread, read_at, items:[{kind,at,...}]}
      kinds: comment, reply, class, assignment, notice (site notices), achievement, token,
-           tutor (a photo question assigned to the member as a tutor, tutor-questions.js)
+           tutor (a photo question assigned to the member as a tutor, tutor-questions.js),
+           nudge (a study-group member's 콕 찌르기, study.js), study (a member of a group made with friends started studying;
+           the groups everyone joins by school or goal are left out, they are too big for this)
      POST /api/me/inbox/read  → {ok:true, read_at}
      POST /api/me/inbox/hide {keys:[…]}  → {ok:true}   one notification gone for good (each item carries its key)
      POST /api/me/inbox/clear            → {ok:true, cleared_at}   every notification up to now gone (token history stays) */
@@ -34,7 +36,7 @@ export async function ensureInboxSchema(env) {
 export const inboxDeletion = (env, userId) => [env.DB.prepare('DELETE FROM inbox_reads WHERE user_id=?').bind(userId),
   env.DB.prepare('DELETE FROM inbox_hidden WHERE user_id=?').bind(userId)];
 /* a notification's own name: its kind, what it points at and when (the list is computed, so this is how one is named) */
-export const itemKey = x => `${x.kind}:${x.post_id ?? x.class_id ?? x.ach_id ?? x.reason ?? ''}:${x.at}`;
+export const itemKey = x => `${x.kind}:${x.post_id ?? x.class_id ?? x.ach_id ?? x.reason ?? x.user_id ?? ''}:${x.at}`;
 
 const snip = (s, n = 80) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 /* a query that may meet a table an older database does not have yet: no rows instead of an error */
@@ -79,7 +81,7 @@ export function createInboxRouter({ HttpError, needUser, now }) {
     const readRow = await env.DB.prepare('SELECT read_at,cleared_at FROM inbox_reads WHERE user_id=?').bind(me.id).first();
     const readAt = readRow ? readRow.read_at : from;
     const hidden = new Set((await env.DB.prepare('SELECT item_key FROM inbox_hidden WHERE user_id=?').bind(me.id).all()).results?.map(r => r.item_key) || []);
-    const [comments, replies, classes, ledger, notices, achs, asked] = await Promise.all([
+    const [comments, replies, classes, ledger, notices, achs, asked, nudges, studying] = await Promise.all([
       rows(env, `SELECT c.created_at AS at,c.post_id,p.board,p.title,substr(c.body,1,120) AS body,u.nickname
         FROM comments c JOIN posts p ON p.id=c.post_id JOIN users u ON u.id=c.user_id
         WHERE p.user_id=? AND c.user_id<>? AND c.created_at>? ORDER BY c.id DESC LIMIT 30`, me.id, me.id, from),
@@ -94,6 +96,13 @@ export function createInboxRouter({ HttpError, needUser, now }) {
       rows(env, `SELECT ach_id,earned_at AS at FROM user_achievements WHERE user_id=? AND earned_at>? ORDER BY earned_at DESC LIMIT 20`, me.id, from),
       rows(env, `SELECT ta.assigned_at AS at,ta.post_id,ta.lang,p.title FROM tutor_assign ta JOIN posts p ON p.id=ta.post_id
         WHERE ta.tutor_id=? AND ta.assigned_at>? ORDER BY ta.post_id DESC LIMIT 20`, me.id, from),
+      rows(env, `SELECT n.at,n.from_id,u.nickname FROM study_nudges n JOIN users u ON u.id=n.from_id
+        WHERE n.to_id=? AND n.at>? AND COALESCE(u.deleted,0)=0 ORDER BY n.at DESC LIMIT 20`, me.id, from),
+      rows(env, `SELECT s.since AS at,s.user_id,u.nickname FROM study_state s JOIN users u ON u.id=s.user_id
+        WHERE s.state='study' AND s.since>? AND s.user_id<>? AND COALESCE(u.deleted,0)=0 AND s.user_id IN (
+          SELECT b.user_id FROM study_group_members a JOIN study_group_members b ON b.group_id=a.group_id
+          JOIN study_groups g ON g.id=a.group_id WHERE a.user_id=? AND g.auto_key IS NULL)
+        ORDER BY s.since DESC LIMIT 10`, t - 6 * 3600, me.id, me.id),
     ]);
     const lists = [
       comments.map(r => ({ kind: 'comment', at: r.at, post_id: r.post_id, board: r.board, title: snip(r.title, 60), text: snip(r.body), who: r.nickname || '' })),
@@ -101,6 +110,8 @@ export function createInboxRouter({ HttpError, needUser, now }) {
       classes.map(r => ({ kind: r.assignment_id ? 'assignment' : 'class', at: r.at, class_id: r.class_id, title: snip(r.name, 60), text: snip(r.body) })),
       notices.map(r => ({ kind: 'notice', at: r.at, post_id: r.id, board: r.board, title: snip(r.title, 80) })),
       asked.map(r => ({ kind: 'tutor', at: r.at, post_id: r.post_id, lang: String(r.lang || ''), title: snip(r.title, 60) })),
+      nudges.map(r => ({ kind: 'nudge', at: r.at, user_id: r.from_id, who: r.nickname || '' })),
+      studying.map(r => ({ kind: 'study', at: r.at, user_id: r.user_id, who: r.nickname || '' })),
       achs.map(r => ({ kind: 'achievement', at: r.at, ach_id: String(r.ach_id || '').slice(0, 40) })),
       ledger.map(r => ({ kind: 'token', at: r.at, delta: Math.round((Number(r.delta) || 0) * 10) / 10, reason: String(r.reason || '').slice(0, 24) })),
     ];

@@ -11,7 +11,7 @@ on:
     paths: ["app/**", ".github/workflows/android-app.yml", "*.html", "*.js", "*.css", "i18n/**", "practice/*.json"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write   # the release "app-latest" that the app's update notice reads (app-bridge.js)
 concurrency:
   group: android-app
   cancel-in-progress: true
@@ -81,3 +81,16 @@ jobs:
             app/android/app/build/outputs/bundle/release/*.aab
             app/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Publish the APK for the app's update notice
+        if: github.ref == 'refs/heads/main'
+        working-directory: app/android/app/build/outputs/apk/debug
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.run_number }}
+        run: |
+          cp app-debug.apk HaslaLab.apk
+          if ! gh release view app-latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create app-latest -R "$GITHUB_REPOSITORY" --prerelease --title "HaslaLab app build $N" --notes "build $N"
+          fi
+          gh release upload app-latest HaslaLab.apk --clobber -R "$GITHUB_REPOSITORY"
+          gh release edit app-latest -R "$GITHUB_REPOSITORY" --title "HaslaLab app build $N" --notes "build $N"

@@ -2393,3 +2393,14 @@ html[data-theme=dark] .ss-d.ss-study .ss-dt{color:#5fe39b}
 .sl-text{margin:4px 0 8px;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sl-acts{display:flex;gap:12px;align-items:center;font-size:14px}.sl-acts a{font-weight:600}.sl-star{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:#f59e0b;cursor:pointer;padding:2px 6px}
 .sl-note{color:var(--muted,#6b7280);margin:18px 0}.sl-keep{color:var(--muted,#6b7280);font-size:12.5px;margin:18px 0 8px}
+
+/* study: today's goal, today / this week, nudge, the pose crossfade */
+.ss-goal{display:block;width:min(180px,46vw);height:6px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}.ss-goal i{display:block;height:100%;background:#7ef0b2;border-radius:4px;transition:width .6s}.ss-goal.done i{background:#ffc93c}
+.ss-goaltx{font-size:12px;opacity:.85}
+.ss-goals{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.ss-goals>span{flex:none;font-weight:600;font-size:14px}
+.ss-goalchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ss-goalchips::-webkit-scrollbar{display:none}.ss-goalchips .ss-gchip{padding:7px 12px;font-size:13px}
+.ss-by{display:flex;gap:4px;margin:6px 0 2px;padding:3px;border-radius:12px;background:var(--ds-soft,#f1f0f5);width:max-content}
+.ss-by button{border:0;background:transparent;color:inherit;padding:7px 14px;border-radius:9px;font:600 13.5px/1 inherit;cursor:pointer}.ss-by button[aria-selected=true]{background:var(--ds-bg,#fff);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ss-poke{margin-top:4px;border:1px solid var(--ds-line,#ddd);background:transparent;color:inherit;border-radius:14px;padding:4px 10px;font:600 12px/1.2 inherit;cursor:pointer}.ss-poke.done,.ss-poke:disabled{opacity:.5;cursor:default}
+.ss-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2a2430;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}.ss-toast.on{opacity:1;transform:translate(-50%,0)}
+.ss-scene{display:grid}.ss-scene img{grid-area:1/1;transition:opacity .5s ease}.ss-scene img.ss-fade{opacity:0}.ss-scene img.ss-fade.in{opacity:1}.ss-scene img.out{opacity:0}

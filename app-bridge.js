@@ -115,7 +115,7 @@
     if (!LN) return;
     try {
       var off = false; try { off = localStorage.getItem("hlAppRemind") === "off"; } catch (e) {}
-      var pend = await LN.getPending(); var ids = (pend.notifications || []).filter(function (n) { return n.id >= 100 && n.id < 120; }).map(function (n) { return { id: n.id }; });
+      var pend = await LN.getPending(); var ids = (pend.notifications || []).filter(function (n) { return n.id >= 100 && n.id < 140; }).map(function (n) { return { id: n.id }; });
       if (ids.length) await LN.cancel({ notifications: ids });
       if (off) return;
       var perm = await LN.checkPermissions();
@@ -135,9 +135,71 @@
           body: k ? "오늘의 문제 10개가 기다리고 있어요. 5분이면 시작할 수 있어요." : "Ten problems are waiting for you. Five minutes is enough to start.",
           extra: { href: "#/learn/practice" } });
       }
+      /* study goal: 8:30 pm, today only while the goal is not met yet (study-room.js keeps hlStudyToday) */
+      var st = {}; try { st = JSON.parse(localStorage.getItem("hlStudyToday") || "{}") || {}; } catch (e) {}
+      var goal = Number(st.goal) || 0; try { if (!goal) goal = Number(localStorage.getItem("hlStudyGoal")) || 0; } catch (e) {}
+      if (goal) {
+        var kd = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10), done = st.day === kd ? Number(st.sec) || 0 : 0;
+        var hm = function (sec) { var m = Math.floor(sec / 60); return k0 ? (m >= 60 ? Math.floor(m / 60) + "시간" + (m % 60 ? " " + m % 60 + "분" : "") : m + "분") : (m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : "") : m + " min"); };
+        var k0 = ko();
+        for (var j = 0; j < 7; j++) {
+          var at2 = new Date(); at2.setDate(at2.getDate() + j); at2.setHours(20, 30, 0, 0);
+          if (at2 <= new Date() || (j === 0 && (done >= goal * 60 || st.state === "study"))) continue;
+          var left = j === 0 && done > 0;
+          list.push({ id: 120 + j, schedule: { at: at2, allowWhileIdle: true }, isExactNotification: false, smallIcon: "ic_stat_haslalab",
+            title: k0 ? "오늘 목표 " + hm(goal * 60) : "Today’s goal: " + hm(goal * 60),
+            body: left ? (k0 ? hm(done) + " 했어요. " + hm(goal * 60 - done) + " 남았어요." : hm(done) + " done, " + hm(goal * 60 - done) + " to go.")
+              : (k0 ? "하늘이가 책상에서 기다리고 있어요. 공부 시작을 눌러 보세요." : "Haneul is waiting at the desk. Tap start when you are ready."),
+            extra: { href: "#/study" } });
+        }
+      }
+      /* the streak ends at midnight: one last call at 10 pm when today has nothing yet */
+      if (s > 0 && (p.days || []).indexOf(today) < 0) {
+        var late = new Date(); late.setHours(22, 0, 0, 0);
+        if (late > new Date()) list.push({ id: 130, schedule: { at: late, allowWhileIdle: true }, isExactNotification: false, smallIcon: "ic_stat_haslalab",
+          title: ko() ? s + "일 연속 기록이 오늘 끊겨요" : "Your " + s + "-day streak ends tonight",
+          body: ko() ? "자정 전에 한 문제만 풀면 이어져요." : "Solve one problem before midnight to keep it.", extra: { href: "#/learn/practice" } });
+      }
       if (list.length) await LN.schedule({ notifications: list });
     } catch (e) {}
   }
+  /* leaving the app is when today's numbers are freshest */
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") remind(); });
+
+  /* ── a newer app build: CI puts each build's APK on the release "app-latest" (.github/workflows/android-app.yml,
+     named "build <run number>", the same number as the app's versionCode). Checked twice a day at most; a bar offers
+     the download, and closing it hides that build. ── */
+  var UPD = "hlAppUpd";
+  async function checkUpdate() {
+    if (!App || !App.getInfo || !window.fetch) return;
+    try {
+      var memo = {}; try { memo = JSON.parse(localStorage.getItem(UPD) || "{}") || {}; } catch (e) {}
+      var info = await App.getInfo(), mine = Number(info && info.build) || 0;
+      if (!mine) return;
+      var rel = memo.rel;
+      if (!rel || Date.now() - (memo.at || 0) > 12 * 3600000) {
+        var r = await fetch("https://api.github.com/repos/HaslaEdu/haslalab.github.io/releases/tags/app-latest", { headers: { Accept: "application/vnd.github+json" } });
+        if (!r.ok) return;
+        var j = await r.json(), mm = /build\s+(\d+)/i.exec((j.name || "") + " " + (j.body || ""));
+        var apk = (j.assets || []).filter(function (x) { return /\.apk$/i.test(x.name || ""); })[0];
+        rel = mm && apk ? { build: Number(mm[1]), url: apk.browser_download_url } : null;
+        memo = { at: Date.now(), rel: rel, skip: memo.skip }; try { localStorage.setItem(UPD, JSON.stringify(memo)); } catch (e) {}
+      }
+      if (!rel || rel.build <= mine || memo.skip === rel.build || !/^https:\/\/github\.com\//.test(rel.url)) return;
+      if (document.getElementById("hlUpd")) return;
+      var bar = document.createElement("div"); bar.id = "hlUpd"; bar.setAttribute("role", "status");
+      bar.innerHTML = '<span>' + esc(tr("새 버전의 앱이 나왔어요", "A new version of the app is out")) + '</span><button type="button" data-u="go">' + esc(tr("받기", "Get it")) + '</button><button type="button" data-u="x" aria-label="' + esc(tr("닫기", "Close")) + '">×</button>';
+      var css = document.createElement("style"); css.textContent = "#hlUpd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#2a2430;color:#fff;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)}#hlUpd span{flex:1}#hlUpd button{border:0;border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer;background:#ffc93c;color:#2a2430}#hlUpd button[data-u=x]{background:transparent;color:#fff;font-size:20px;padding:4px 8px}";
+      document.head.append(css); document.body.append(bar);
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-u]"); if (!b) return;
+        if (b.dataset.u === "go") { if (Browser && Browser.open) Browser.open({ url: rel.url }).catch(function () {}); else location.href = rel.url; }
+        else { memo.skip = rel.build; try { localStorage.setItem(UPD, JSON.stringify(memo)); } catch (x) {} }
+        bar.remove();
+      });
+    } catch (e) {}
+  }
+  setTimeout(checkUpdate, 6000);
   if (LN) LN.addListener("localNotificationActionPerformed", function (e) {
     var h = e && e.notification && e.notification.extra && e.notification.extra.href;
     if (h && /^#\/[a-z/]+$/.test(h)) location.hash = h;

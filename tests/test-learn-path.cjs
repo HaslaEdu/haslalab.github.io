@@ -195,16 +195,17 @@ test('the home page, first visit: one h1, a button to the rated problems and one
     assert.doesNotMatch(html,/<iframe|practice\.html/,'today\'s problem is not embedded');
     assert.equal((html.match(/class="hm-start"/g)||[]).length,1,'one primary button');
     assert.doesNotMatch(html,/ds-btn primary/,'and no other');
-    assert.match(html,/<a class="hm-start" href="#\/learn\/practice\?mode=list">/);
-    assert.match(html,/<a class="hm-start hm-start2" href="#\/learn\/practice">/);
-    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*문제 고르기[\s\S]*오늘의 연습/:/Physics problems at your level[\s\S]*No account needed[\s\S]*Pick a problem[\s\S]*Today's practice/);
+    /* today's practice is the main button, picking a problem from the rated list the second one */
+    assert.match(html,/<a class="hm-start" href="#\/learn\/practice">/);
+    assert.match(html,/<a class="hm-start hm-start2" href="#\/learn\/practice\?mode=list">/);
+    assert.match(html,language==='ko'?/내 레벨에 맞는 물리 문제,<br>오늘 바로 풀어 보세요[\s\S]*가입하지 않아도 됩니다[\s\S]*오늘의 연습[\s\S]*문제 고르기/:/Physics problems at your level[\s\S]*No account needed[\s\S]*Start today's practice[\s\S]*Pick a problem/);
     assert.match(html,/<button type="button" class="hm-tour-btn" data-tour>/,'the tour is a button, never a route');
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
     /* the numbers are the site's own, in one line of text */
     const facts=/<p class="hm-facts"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1];
     for(const n of [counts.total,A.comps,a.run('window.HL_CATALOGUE.totals.live')])assert.ok(facts.includes(a.run(`nfmt(${n})`)),String(n));
     const paths=/<ul class="hm-paths">([\s\S]*?)<\/ul>/.exec(html)[1];
-    assert.deepEqual(links(paths),['#/learn','#/olympiad','#/workshop','https://haslaedu.kr/']);
+    assert.deepEqual(links(paths),['#/learn/practice','#/learn','#/olympiad','#/workshop','https://haslaedu.kr/']);
     /* no running experiment here (the Olympiad home has it), no label pills above headings, no row of big numbers */
     assert.doesNotMatch(html,/id="deflect"|hm-eyebrow|hm-kicker|hm-nums|hm-screen/);
     /* the rated problems, filled in after mounting; the showcase stage is gone */
@@ -220,13 +221,14 @@ test('the home page, first visit: one h1, a button to the rated problems and one
     assert.doesNotMatch(html,/hmStrip|hm-how|hm-dos|hm-teach|hm-sec\b|hm-go|hm-grid"|hm-top|hm-door"/,'the old showcase sections are gone');
     /* the catalogue grows as papers are added; English hides the Korean-only CPhO */
     const listed=a.run('window.HL_CATALOGUE.totals.comps');assert.ok(listed>=56);
-    assert.equal(A.comps,language==='en'?listed-1:listed);
+    if(language==='en'){const hidden=a.run('[...EN_HIDDEN].filter(k=>window.HL_CATALOGUE.competitions[k]).length');assert.ok(hidden>=1);assert.equal(A.comps,listed-hidden);}
+    else assert.equal(A.comps,listed);
     assert.doesNotMatch(html,PLAIN);assert.doesNotMatch(html,/homeLatest/);
     for(const view of ['viewLearnHome()','viewLearnLab()','viewWorkshop()','viewWorkshopStorage()'])assert.doesNotMatch(a.run(view),PLAIN,view);
   }
   assert.deepEqual(Runtime.routeNeeds('#/'),[]);
   /* the first-visit guide: loaded on the site, once per device, the phone's tabs or the top menu, skippable */
-  assert.match(read('index.html'),/<script src="haneul\.js\?v=[^"]+"><\/script>\n<script src="site-tour\.js\?v=[^"]+"><\/script>/);
+  assert.match(read('index.html'),/<script src="haneul\.js\?v=[^"]+"><\/script>(?:\n<script src="[\w-]+\.js\?v=[^"]+"><\/script>)*\n<script src="site-tour\.js\?v=[^"]+"><\/script>/);
   const tour=read('site-tour.js');
   assert.match(tour,/hlTourDone/);assert.match(tour,/#hlxTabs a\[href=/);assert.match(tour,/#nav a\[href=/);assert.match(tour,/Escape/);assert.match(tour,/prefers-reduced-motion: reduce/);
   assert.match(tour,/getElementById\('ppSheet'\)/,'the purpose question comes first');

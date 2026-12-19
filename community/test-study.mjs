@@ -126,3 +126,35 @@ test('groups by profile: school and goal groups join themselves, leave on change
   for(let i=0;i<10;i++)await call('POST','/api/study/groups',{name:'g'+i},A);
   await assert.rejects(call('POST','/api/study/groups',{name:'x'},A),{status:409});
 });
+test('weekly time, today’s goal, 콕 찌르기 and the inbox items for nudges and friends who started',async()=>{
+  const {call,clock,box}=setup();
+  const g=(await call('POST','/api/study/groups',{name:'주간'},A)).group;
+  await call('POST','/api/study/groups/join',{code:g.code},B);
+  /* Monday 10:00: A studies an hour; Tuesday: half an hour, still running */
+  await call('POST','/api/study/state',{state:'study'},A);clock.t+=3600;await call('POST','/api/study/state',{state:'off'},A);
+  clock.t+=86400;await call('POST','/api/study/state',{state:'study'},A);clock.t+=1800;
+  let me=await call('GET','/api/study/me',null,A);assert.equal(me.today_sec,1800);assert.equal(me.week_sec,5400);
+  let r=await call('GET','/api/study/groups/'+g.id,null,B);const a=r.members.find(x=>x.id===1);assert.equal(a.week_sec,5400);
+  await call('POST','/api/study/state',{state:'off'},A);
+  /* a study stretch over midnight banks the part before midnight into its own day */
+  clock.t=Date.parse('2026-12-16T23:00:00+09:00')/1000;await call('POST','/api/study/state',{state:'off'},A);
+  await call('POST','/api/study/state',{state:'study'},A);clock.t+=7200;await call('POST','/api/study/state',{state:'off'},A);
+  me=await call('GET','/api/study/me',null,A);assert.equal(me.today_sec,3600);assert.equal(me.week_sec,5400+3600+3600);
+  /* the next Monday starts a new week */
+  clock.t=Date.parse('2026-12-21T09:00:00+09:00')/1000;me=await call('GET','/api/study/me',null,A);assert.equal(me.week_sec,0);
+  /* goal */
+  await assert.rejects(call('POST','/api/study/goal',{min:2000},A),{status:400});
+  me=await call('POST','/api/study/goal',{min:120},A);assert.equal(me.goal_min,120);
+  me=await call('POST','/api/study/goal',{min:90},C);assert.equal(me.goal_min,90);assert.equal(me.state,'off');
+  /* nudge: only people in a shared group, once per 3 hours */
+  await assert.rejects(call('POST','/api/study/nudge',{to:3},A),{status:404});
+  await assert.rejects(call('POST','/api/study/nudge',{to:1},A),{status:400});
+  assert.deepEqual(await call('POST','/api/study/nudge',{to:2},A),{ok:true});
+  await assert.rejects(call('POST','/api/study/nudge',{to:2},A),{status:429});
+  clock.t+=3*3600+1;await call('POST','/api/study/nudge',{to:2},A);
+  await call('POST','/api/study/state',{state:'study'},A);clock.t+=60;
+  const ib=await box('GET','/api/me/inbox',B);
+  assert.equal(ib.items.filter(x=>x.kind==='nudge').length,2);assert.equal(ib.items.find(x=>x.kind==='nudge').who,'a');
+  const st=ib.items.find(x=>x.kind==='study');assert.equal(st.who,'a');assert.equal(st.user_id,1);
+  assert.equal((await box('GET','/api/me/inbox',C)).items.filter(x=>x.kind==='study'||x.kind==='nudge').length,0);
+});

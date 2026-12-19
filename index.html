@@ -220,6 +220,7 @@ nav a:hover,nav a.on{color:var(--ink);border-color:var(--laser)}
 .lang button[aria-pressed="true"]{background:var(--rail);color:#fff}
 .lang-picker{position:relative}
 .in-app .lang-picker{display:none!important}
+.lang-picker[hidden]{display:none!important}@media (max-width:640px){.lang-picker{display:none!important}}
 .lang-picker summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:23px;padding:1px 7px;white-space:nowrap;cursor:pointer;list-style:none;font-size:11.5px;font-weight:600}
 .lang-picker summary::-webkit-details-marker{display:none}
 .lang-picker summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
@@ -1077,7 +1078,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:700px){.ar #arModelExamFields{grid-template-columns:minmax(0,1fr)}}
 .ar .arq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ar .arq input{padding:5px 8px;border:1px solid var(--cm-line);border-radius:6px}
 </style>
-<link rel="stylesheet" href="site-design.css?v=f6050956279e">
+<link rel="stylesheet" href="site-design.css?v=39de339af7c0">
 <link rel="stylesheet" href="guide.css?v=006ffc6c54a4">
 <link rel="stylesheet" href="account-security.css?v=e5cfbf05017c">
 <link rel="stylesheet" href="archive-library.css?v=769f72ae718e">
@@ -1234,12 +1235,12 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="learner-form.js?v=ba694710b076"></script>
 <script src="purpose.js?v=49bb57d3db3a"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
-<script src="app-bridge.js?v=a1d165a23c64"></script>
+<script src="app-bridge.js?v=ab7faaabb14c"></script>
 <script src="archive-navigation.js?v=10d33500b414"></script>
 <script src="site-catalogue.js?v=1bba91b16662"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
-<script src="site-design.js?v=0b57fcb9e4b3"></script>
+<script src="site-design.js?v=64f9be064799"></script>
 <script src="hpho.js?v=ea67208eda3b"></script>
 <script src="guides.js?v=3a5ffe3eef7d"></script>
 <script src="weekly-set.js?v=ed7b549b5b19"></script>
@@ -1275,9 +1276,9 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=47083a152f1e"></script>
 <script src="scan.js?v=3ade27ec263b"></script>
-<script src="study-room.js?v=af5acd592cc4"></script>
+<script src="study-room.js?v=1cb24de3b2ae"></script>
 <script src="scan-history.js?v=244bf1f650e0"></script>
-<script src="inbox-ui.js?v=9ff2f02d9ddd"></script>
+<script src="inbox-ui.js?v=3e332390033a"></script>
 <script src="site-tour.js?v=20af51ad9183"></script>
 <script>
 "use strict";
@@ -5710,7 +5711,7 @@ function homeProblemsBlock(){
   const ko=lang==="ko";
   /* the heading names the goals the problems are picked for (problemset.js goalFilter) */
   const G={olympiad:["물리올림피아드","physics olympiad"],contest:["경시대회","contest"],ap:["AP 물리","AP Physics"],school:["학교 물리","school physics"],univ:["전공 물리","physics major"],jee:["JEE","JEE"]};
-  const names=(HL_PROBLEMSET.goals?HL_PROBLEMSET.goals():["olympiad"]).map(k=>G[k]?.[ko?0:1]).filter(Boolean);
+  const names=(window.HL_PROBLEMSET.goals?window.HL_PROBLEMSET.goals():["olympiad"]).map(k=>G[k]?.[ko?0:1]).filter(Boolean);
   const goal=names.join(ko?"·":", ");
   return `<section class="hm-block hm-ps" aria-labelledby="hmPsH"><h2 id="hmPsH">${ko?`${esc(goal)} 목표에 맞는 문제`:LX(`Problems for your goal: ${goal}`)}</h2>
     <p class="hm-block-sub" id="hmPsSub">${ko?"고른 목표의 기출 가운데 내 레이팅에 가까운 문제입니다. 목표는 설정에서 바꿀 수 있어요.":LX("Past problems for the goal you chose, near your rating. Change the goal in Settings.")}</p>
@@ -12142,6 +12143,9 @@ function render(){
   }
 
   let html, active;
+  /* the header's language picker is for visitors on a computer: a phone's header keeps profile, bell, tokens and
+     achievements only, and a member changes language in Settings → 사용 언어 (kept with the account) */
+  try{const lp=document.getElementById("lang-picker");if(lp)lp.hidden=!!cmTok();}catch(e){}
   if(skyApp&&!(first==="learn"&&second==="sky")){skyApp.destroy();skyApp=null;}
   if(first==="about"){            html=viewAbout();  active="about"; }
   else if(first==="olympiad"){    html=second==="schedule"&&window.HL_GUIDES?HL_GUIDES.scheduleView():viewOlympiad(); active="olympiad"; }

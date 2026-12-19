@@ -11,6 +11,10 @@
      POST /api/study/groups/<id>/leave  → {ok:true} (the owner leaving hands the group to the longest member; the last
                                           member leaving deletes it)
      GET  /api/study/groups/all         → the same shape as a group: everyone in any of my groups, and me ("전체")
+     POST /api/study/goal {min}         → today's goal in minutes (0 = none, at most 16 hours); the same shape as /me
+     POST /api/study/nudge {to}         → {ok:true} 콕 찌르기: a member who shares a group with me gets a notification in
+                                          their inbox (inbox.js, kind 'nudge'); once per person every 3 hours
+   Members carry week_sec too: this week's time (Monday to now, Korean days), from the banked days (study_days) and today.
    Groups that join themselves (auto_key): nobody types a code for them. GET /api/study/me puts the member in the group of
    their school (the school in their profile) and in the group of their goal in their country (learner_profile purposes
    and country), and takes them out when the profile changes. Those groups have no code, cannot be left by hand and do not
@@ -36,12 +40,26 @@ export const STUDY_SCHEMA = [
      joined_at INTEGER NOT NULL,
      PRIMARY KEY (group_id, user_id))`,
   `CREATE INDEX IF NOT EXISTS study_group_members_user ON study_group_members(user_id)`,
+  /* each day's banked seconds, kept for the weekly ranking (today's live time comes from study_state) */
+  `CREATE TABLE IF NOT EXISTS study_days (
+     user_id INTEGER NOT NULL,
+     day TEXT NOT NULL,
+     sec INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (user_id, day))`,
+  `CREATE TABLE IF NOT EXISTS study_nudges (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     from_id INTEGER NOT NULL,
+     to_id INTEGER NOT NULL,
+     at INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS study_nudges_to ON study_nudges(to_id, at)`,
 ];
+export const NUDGE_GAP = 3 * 3600, GOAL_MAX = 16 * 60;
 const ready = new WeakSet();
 export async function ensureStudySchema(env) {
   if (ready.has(env.DB)) return;
   for (const sql of STUDY_SCHEMA) await env.DB.prepare(sql).run();
   try { await env.DB.prepare('ALTER TABLE study_groups ADD COLUMN auto_key TEXT').run(); } catch { /* already there */ }
+  try { await env.DB.prepare('ALTER TABLE study_state ADD COLUMN goal_min INTEGER NOT NULL DEFAULT 0').run(); } catch { /* already there */ }
   await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS study_groups_auto ON study_groups(auto_key)').run();
   ready.add(env.DB);
 }
@@ -78,6 +96,8 @@ export async function syncAutoGroups(env, userId, t) {
 }
 export const studyDeletion = (env, userId) => [
   env.DB.prepare('DELETE FROM study_state WHERE user_id=?').bind(userId),
+  env.DB.prepare('DELETE FROM study_days WHERE user_id=?').bind(userId),
+  env.DB.prepare('DELETE FROM study_nudges WHERE from_id=? OR to_id=?').bind(userId, userId),
   env.DB.prepare('DELETE FROM study_group_members WHERE user_id=?').bind(userId),
 ];
 
@@ -107,6 +127,21 @@ export function moveState(row, next, t) {
   if (cur.state === 'study') day_sec = todaySec(cur, t);
   return { state: next, since: t, day: today, day_sec: Math.min(24 * 3600, day_sec), updated_at: t };
 }
+/* the seconds a row had banked in its own day, counting a study stretch up to that day's midnight (or the cap) */
+export function rowDaySec(row) {
+  if (!row || !row.day) return 0;
+  let s = Number(row.day_sec) || 0;
+  if (row.state === 'study') {
+    const since = Number(row.since) || 0, end = Date.parse(row.day + 'T00:00:00+09:00') / 1000 + 86400;
+    s += Math.max(0, Math.min(end, since + STUDY_CAP) - since);
+  }
+  return Math.min(86400, s);
+}
+/* the Monday (Korean day) of the week of t */
+export function weekStart(t) {
+  const d = new Date((t + 9 * 3600) * 1000), back = (d.getUTCDay() + 6) % 7;
+  return new Date(d.getTime() - back * 86400000).toISOString().slice(0, 10);
+}
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const studyCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => CODE_CHARS[b % CODE_CHARS.length]).join('');
 export const cleanName = v => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, STUDY_NAME_MAX) : '');
@@ -115,17 +150,19 @@ const autoKind = k => !k ? null : String(k).startsWith('school:') ? 'school' : '
 const customCount = (env, userId) => env.DB.prepare('SELECT COUNT(*) n FROM study_group_members m JOIN study_groups g ON g.id=m.group_id WHERE m.user_id=? AND g.auto_key IS NULL').bind(userId).first();
 export function createStudyRouter({ HttpError, needUser, limit, now }) {
   async function meView(env, me, t) {
-    const row = await env.DB.prepare('SELECT state,since,day,day_sec FROM study_state WHERE user_id=?').bind(me.id).first();
+    const row = await env.DB.prepare('SELECT state,since,day,day_sec,goal_min FROM study_state WHERE user_id=?').bind(me.id).first();
     try { await syncAutoGroups(env, me.id, t); } catch (e) { console.warn('study auto groups', e?.message || e); }
     const groups = (await env.DB.prepare(`SELECT g.id,g.name,g.code,g.owner_id,g.auto_key,
         (SELECT COUNT(*) FROM study_group_members x WHERE x.group_id=g.id) AS members,
         (SELECT COUNT(*) FROM study_group_members x JOIN study_state s ON s.user_id=x.user_id WHERE x.group_id=g.id AND s.state='study' AND s.since>?) AS studying
       FROM study_group_members m JOIN study_groups g ON g.id=m.group_id WHERE m.user_id=? ORDER BY g.auto_key IS NULL, g.auto_key, m.joined_at`).bind(t - STUDY_CAP, me.id).all()).results || [];
-    return { state: liveState(row, t), since: row ? row.since : null, today_sec: todaySec(row, t), now: t,
+    const wk = await env.DB.prepare('SELECT COALESCE(SUM(sec),0) s FROM study_days WHERE user_id=? AND day>=? AND day<?').bind(me.id, weekStart(t), kstDay(t)).first();
+    const today = todaySec(row, t);
+    return { state: liveState(row, t), since: row ? row.since : null, today_sec: today, week_sec: (Number(wk?.s) || 0) + today, goal_min: Number(row?.goal_min) || 0, now: t,
       groups: groups.map(g => ({ id: g.id, name: g.name, code: g.auto_key ? null : g.code, owner: !g.auto_key && g.owner_id === me.id, auto: autoKind(g.auto_key), members: g.members, studying: g.studying })) };
   }
   return async function studyRoute(p, m, body, me, env) {
-    if (p !== '/api/study/me' && p !== '/api/study/state' && !p.startsWith('/api/study/groups')) return undefined;
+    if (!['/api/study/me', '/api/study/state', '/api/study/goal', '/api/study/nudge'].includes(p) && !p.startsWith('/api/study/groups')) return undefined;
     needUser(me);
     await ensureStudySchema(env);
     const t = now();
@@ -143,7 +180,33 @@ export function createStudyRouter({ HttpError, needUser, limit, now }) {
       await env.DB.prepare(`INSERT INTO study_state(user_id,state,since,day,day_sec,updated_at) VALUES(?,?,?,?,?,?)
         ON CONFLICT(user_id) DO UPDATE SET state=excluded.state,since=excluded.since,day=excluded.day,day_sec=excluded.day_sec,updated_at=excluded.updated_at`)
         .bind(me.id, n.state, n.since, n.day, n.day_sec, t).run();
+      /* bank the days for the weekly ranking: the day that ended (when the last change was on an earlier day) and today */
+      const days = [env.DB.prepare('INSERT INTO study_days(user_id,day,sec) VALUES(?,?,?) ON CONFLICT(user_id,day) DO UPDATE SET sec=MAX(sec,excluded.sec)').bind(me.id, n.day, n.day_sec)];
+      if (row && row.day && row.day !== n.day) days.push(env.DB.prepare('INSERT INTO study_days(user_id,day,sec) VALUES(?,?,?) ON CONFLICT(user_id,day) DO UPDATE SET sec=MAX(sec,excluded.sec)').bind(me.id, row.day, rowDaySec(row)));
+      await env.DB.batch(days);
       return meView(env, me, t);
+    }
+    if (p === '/api/study/goal') {
+      if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      const min = Number(body?.min);
+      if (!Number.isInteger(min) || min < 0 || min > GOAL_MAX) throw new HttpError(400, 'bad_goal');
+      await env.DB.prepare(`INSERT INTO study_state(user_id,state,since,day,day_sec,updated_at,goal_min) VALUES(?,'off',?,?,0,?,?)
+        ON CONFLICT(user_id) DO UPDATE SET goal_min=excluded.goal_min`).bind(me.id, t, kstDay(t), t, min).run();
+      return meView(env, me, t);
+    }
+    if (p === '/api/study/nudge') {
+      if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
+      const to = Number(body?.to);
+      if (!Number.isInteger(to) || to <= 0 || to === me.id) throw new HttpError(400, 'bad_member');
+      const shared = await env.DB.prepare(`SELECT 1 ok FROM study_group_members a JOIN study_group_members b ON a.group_id=b.group_id
+        JOIN users u ON u.id=b.user_id WHERE a.user_id=? AND b.user_id=? AND COALESCE(u.deleted,0)=0 LIMIT 1`).bind(me.id, to).first();
+      if (!shared) throw new HttpError(404, 'no_member');
+      const last = await env.DB.prepare('SELECT at FROM study_nudges WHERE from_id=? AND to_id=? ORDER BY at DESC LIMIT 1').bind(me.id, to).first();
+      if (last && t - last.at < NUDGE_GAP) throw new HttpError(429, 'nudged_recently');
+      await limit(env, 'study-nudge:' + me.id, 40, 86400);
+      await env.DB.prepare('INSERT INTO study_nudges(from_id,to_id,at) VALUES(?,?,?)').bind(me.id, to, t).run();
+      await env.DB.prepare('DELETE FROM study_nudges WHERE at<?').bind(t - 31 * 86400).run();
+      return { ok: true };
     }
     if (p === '/api/study/groups') {
       if (m !== 'POST') throw new HttpError(405, 'method_not_allowed');
@@ -179,12 +242,15 @@ export function createStudyRouter({ HttpError, needUser, limit, now }) {
       return { group: g };
     }
     const order = `ORDER BY (s.state='study' AND s.since>?) DESC, CASE WHEN s.day=? THEN s.day_sec ELSE 0 END DESC LIMIT ?`;
-    const people = rows => rows.map(r => ({ id: r.id, nickname: r.nickname || '', av: r.av || null, state: liveState(r.state ? r : null, t),
-      since: r.since || null, today_sec: todaySec(r.state ? r : null, t), me: r.id === me.id, owner: !!r.owner }))
+    const wkFrom = weekStart(t), wkTo = kstDay(t);
+    const weekSql = `(SELECT COALESCE(SUM(d.sec),0) FROM study_days d WHERE d.user_id=u.id AND d.day>='${wkFrom}' AND d.day<'${wkTo}') AS wk`;
+    const people = rows => rows.map(r => { const today = todaySec(r.state ? r : null, t);
+      return { id: r.id, nickname: r.nickname || '', av: r.av || null, state: liveState(r.state ? r : null, t),
+        since: r.since || null, today_sec: today, week_sec: (Number(r.wk) || 0) + today, me: r.id === me.id, owner: !!r.owner }; })
       .sort((a, b) => (b.state === 'study') - (a.state === 'study') || b.today_sec - a.today_sec);
     if (p === '/api/study/groups/all') {
       if (m !== 'GET') throw new HttpError(405, 'method_not_allowed');
-      const rows = (await env.DB.prepare(`SELECT u.id,u.nickname,u.avatar AS av,s.state,s.since,s.day,s.day_sec,0 AS owner FROM users u LEFT JOIN study_state s ON s.user_id=u.id
+      const rows = (await env.DB.prepare(`SELECT u.id,u.nickname,u.avatar AS av,s.state,s.since,s.day,s.day_sec,0 AS owner,${weekSql} FROM users u LEFT JOIN study_state s ON s.user_id=u.id
           WHERE COALESCE(u.deleted,0)=0 AND (u.id=? OR u.id IN (SELECT x.user_id FROM study_group_members x WHERE x.group_id IN (SELECT group_id FROM study_group_members WHERE user_id=?)))
           ${order}`).bind(me.id, me.id, t - STUDY_CAP, kstDay(t), 60).all()).results || [];
       return { group: { id: 'all', name: '', code: null, owner: false, auto: 'all' }, members: people(rows), now: t };
@@ -207,7 +273,7 @@ export function createStudyRouter({ HttpError, needUser, limit, now }) {
     if (m !== 'GET') throw new HttpError(405, 'method_not_allowed');
     const g = await env.DB.prepare('SELECT id,name,code,owner_id,auto_key FROM study_groups WHERE id=?').bind(id).first();
     if (!g) throw new HttpError(404, 'no_group');
-    const rows = (await env.DB.prepare(`SELECT u.id,u.nickname,u.avatar AS av,s.state,s.since,s.day,s.day_sec,(u.id=?) AS owner
+    const rows = (await env.DB.prepare(`SELECT u.id,u.nickname,u.avatar AS av,s.state,s.since,s.day,s.day_sec,(u.id=?) AS owner,${weekSql}
         FROM study_group_members m JOIN users u ON u.id=m.user_id LEFT JOIN study_state s ON s.user_id=m.user_id
         WHERE m.group_id=? AND COALESCE(u.deleted,0)=0 ${order}`).bind(g.auto_key ? -1 : g.owner_id, id, t - STUDY_CAP, kstDay(t), 60).all()).results || [];
     return { group: { id: g.id, name: g.name, code: g.auto_key ? null : g.code, owner: !g.auto_key && g.owner_id === me.id, auto: autoKind(g.auto_key) }, members: people(rows), now: t };

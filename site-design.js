@@ -261,7 +261,7 @@ function mountOlympiadHome(){
     if(h&&Array.isArray(h.rounds)){
       const st=window.HL_HPHO?.roundStatus,r=st?h.rounds.find(x=>st(x)!=="finished"&&st(x)!=="rehearsal"):null;
       if(!r)hpho=row("#/hpho",O.hpho,O.hphoNone,"");
-      else{const s=st(r),t=Date.now()/1000,start=Math.min(...(r.tracks?.length?r.tracks:[r]).map(k=>k.start_at));
+      else{const s=st(r),t=Number(h.now)||Number(m?.now)||Date.now()/1000,start=Math.min(...(r.tracks?.length?r.tracks:[r]).map(k=>k.start_at));
         hpho=row("#/hpho",esc(r.title?.[current]||r.title?.en||r.title?.ko||O.hpho),`${O.hphoState[s]||""}${s==="open"?` · ${O.regClose} ${esc(kst(r.reg_close))}`:""}`,start>t?O.days(daysTo(start,t)):"");}
     }
     now.innerHTML=`<ul class="oly-list">${monthly}${hpho}</ul>`;

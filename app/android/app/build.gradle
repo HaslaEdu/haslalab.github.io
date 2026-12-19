@@ -36,6 +36,11 @@ android {
         }
     }
     buildTypes {
+        /* the APK members install by hand is signed with the upload key too when CI has it, so each new build
+           installs over the last one (a fresh debug key on every runner would not) */
+        debug {
+            if (ks) signingConfig signingConfigs.release
+        }
         release {
             if (ks) signingConfig signingConfigs.release
             minifyEnabled true
