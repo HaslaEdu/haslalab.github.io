@@ -246,7 +246,7 @@
           <img src="${poseSrc(p)}" alt="" width="440" height="310" loading="lazy" decoding="async">
           <b class="ss-dn">${escH(m.nickname||'#'+m.id)}${m.me?` <small>(${escH(tr(c,'me'))})</small>`:''}</b>
           <b class="ss-dt"${m.state==='study'?` data-ss-live data-base="${val(m)}" data-at="${at}"`:''}>${clock(val(m))}</b>
-          ${!m.me&&m.state!=='study'?`<button type="button" class="ss-poke" data-ss-poke="${escH(m.id)}" data-who="${escH(m.nickname||'')}" title="${escH(tr(c,'pokeT'))}">👉 ${escH(tr(c,'poke'))}</button>`:''}</li>`;}).join('')}</ol>
+          ${!m.me&&m.state!=='study'?`<button type="button" class="ss-poke" data-ss-poke="${escH(m.id)}" data-who="${escH(m.nickname||'')}" title="${escH(tr(c,'pokeT'))}">${escH(tr(c,'poke'))}</button>`:''}</li>`;}).join('')}</ol>
         ${lone?`<p class="ss-note">${escH(tr(c,g.group.auto==='all'?'loneAll':'lone'))}</p>`:''}
         ${g.group.code?`<p class="ss-code">${escH(tr(c,'code'))} <b>${escH(g.group.code)}</b> <button type="button" data-ss-copy="${escH(g.group.code)}">${escH(tr(c,'copy'))}</button>${navigator.share?` <button type="button" data-ss-copy="${escH(g.group.code)}" data-share="1">${escH(tr(c,'share'))}</button>`:''}</p>
         <p><button type="button" class="ss-leave" data-ss-leave="${escH(g.group.id)}">${escH(tr(c,'leave'))}</button></p>`:''}`;

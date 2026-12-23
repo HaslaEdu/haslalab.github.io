@@ -7,8 +7,8 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 test('the site page drops the introduction for a problem link and keeps a way back',()=>{
   const html=read('index.html');
   const fn=html.slice(html.indexOf('function viewLearnPractice('),html.indexOf('function viewLearnPractice(')+4000);
-  assert.match(fn,/if\(query\.has\("item"\)\)return `<div class="shell learn-studio learn-practice learn-practice-item">/);
-  const item=fn.slice(fn.indexOf('if(query.has("item"))'),fn.indexOf('return `<div class="shell learn-studio learn-practice">'));
+  assert.match(fn,/if\(query\.has\("item"\)(?:\|\|query\.has\("open"\))?\)return `<div class="shell learn-studio learn-practice learn-practice-item">/);
+  const item=fn.slice(fn.indexOf('if(query.has("item")'),fn.indexOf('return `<div class="shell learn-studio learn-practice">'));
   assert.doesNotMatch(item,/learn-tool-copy/,'no introduction above the problem');
   assert.match(item,/<h1 class="ds-sr">/,'the page still has its heading for screen readers');
   assert.match(item,/href="#\/learn\/practice"/,'one link back to the practice home');

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* The archive text for the site's practice pages, written at publish time (pages.yml, preview.yml), not committed:
-   <site>/practice/paper-text/<paper id>.json  {id, src, problems:[{n, title, blocks:[{label, points, text}]}], figs}
+   <site>/practice/paper-text/<paper id>.json  {id, src, problems:[{n, title, blocks:[{label, points, text}], choices?, answer?}], figs}
    <site>/practice/paper-fig/<paper id>/<file>.png  the figures cut from the paper (tools/archive-text/figures), and
      <file>_<lang>.png for a figure whose labels were redrawn in that language (figs[id].v = {lang: file})
    practice.js (paperShow) shows a rated archive problem from these, text and figures only, instead of drawing the
@@ -65,7 +65,11 @@ for (const [id, r] of recs) {
   }
   for (const p of r.problems)
     out.problems.push({ n: String(p.n ?? ''), title: p.title || null,
-      blocks: (p.blocks || []).map(b => ({ label: b.label ?? null, points: b.points ?? null, text: b.text || {}, ...(b.by ? { by: b.by } : {}) })) });
+      blocks: (p.blocks || []).map(b => ({ label: b.label ?? null, points: b.points ?? null, text: b.text || {}, ...(b.by ? { by: b.by } : {}) })),
+      /* a multiple-choice problem's options ({label, text}), and the official key's answer where there is one (JEE:
+         {kind: choice, accepted: [[labels]]} or {kind: numeric, accepted: [{value} | {min, max}]}), so the page can check it */
+      ...(!SOL && Array.isArray(p.choices) && p.choices.length ? { choices: p.choices.map(c => ({ label: String(c.label ?? ''), text: c.text || {} })) } : {}),
+      ...(!SOL && p.answer && ['choice', 'numeric', 'dropped'].includes(p.answer.kind) ? { answer: { kind: p.answer.kind, ...(p.answer.accepted ? { accepted: p.answer.accepted } : {}) } } : {}) });
   fs.writeFileSync(path.join(textDir, id + '.json'), JSON.stringify(out));
   index[id] = out.problems.map(p => p.n);
   papers++;

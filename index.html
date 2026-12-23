@@ -1236,7 +1236,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="purpose.js?v=49bb57d3db3a"></script>
 <script src="league-view.js?v=a43caea822ef"></script>
 <script src="app-bridge.js?v=ab7faaabb14c"></script>
-<script src="archive-navigation.js?v=10d33500b414"></script>
+<script src="archive-navigation.js?v=f7a4f914fa55"></script>
 <script src="site-catalogue.js?v=1bba91b16662"></script>
 <script src="rupho-archive.js?v=b1638eae9a5f"></script>
 <script src="logo/variants.js?v=e43cec5305aa"></script>
@@ -1249,7 +1249,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="hpho-phone.js?v=3a6015cc1217"></script>
 <script src="hpho-exam.js?v=a4e790f96370"></script>
 <script src="site-ux.js?v=09d1ec2c66df"></script>
-<script src="account-ui.js?v=c917e0f1296e"></script>
+<script src="account-ui.js?v=28e8511ba02b"></script>
 <script src="workshop-connectors.js?v=d1f83e98ed6a"></script>
 <script src="share-publish.js?v=c4278342f87e"></script>
 <script src="workshop-share.js?v=266ab3df1319"></script>
@@ -1276,7 +1276,7 @@ html[data-theme="dark"] .ar .arfigure img{filter:invert(.88) hue-rotate(180deg)}
 <script src="ai-chat.js?v=691cd0596198"></script>
 <script src="haneul.js?v=47083a152f1e"></script>
 <script src="scan.js?v=3ade27ec263b"></script>
-<script src="study-room.js?v=1cb24de3b2ae"></script>
+<script src="study-room.js?v=215adaf66c8a"></script>
 <script src="scan-history.js?v=244bf1f650e0"></script>
 <script src="inbox-ui.js?v=3e332390033a"></script>
 <script src="site-tour.js?v=20af51ad9183"></script>
@@ -5345,7 +5345,7 @@ function updateArchiveReadingChrome(route){const node=document.getElementById('a
   try{ mountHaslaAdFitSides(); }catch(e){}}
 function loadArchiveModule(){
   if(window.HL_ARCHIVE_NATIVE)return Promise.resolve(window.HL_ARCHIVE_NATIVE);
-  if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=ad9219b22bba"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=68513d2479c3"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
+  if(!archiveModulePromise)archiveModulePromise=Promise.all([import("./archive-library.js?v=ad9219b22bba"),import("./archive-book-media.js?v=763f45138054"),import("./archive-school-media.js?v=96cbe9c991a4"),import("./archive-reference-media.js?v=aebf173d879f")]).then(([reader,books,schools,references])=>({...reader,bookMedia:books.ARCHIVE_BOOK_MEDIA,schoolMedia:schools.ARCHIVE_SCHOOL_MEDIA,bookReferences:references.ARCHIVE_BOOK_REFERENCES})).catch(e=>{archiveModulePromise=null;throw e;});
   return archiveModulePromise;
 }
 /* the equation editor (math-editor.js): loaded the first time an answer box needs its "수식 입력" button */
@@ -10737,7 +10737,7 @@ async function cmTutor(root,alive=()=>true){
   if(!q||!q.tutor){root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 8px">${L.h}</h2><p class="cmempty">${L.no}</p></div>`;return;}
   const rows=q.items.map(x=>`<li style="padding:12px 4px;border-bottom:1px solid var(--grid-fine)"><a href="#/community/post/${+x.post_id}" style="display:block;text-decoration:none;color:inherit">
     <span class="cmtu-tag${x.mine?" mine":""}">${x.answered?L.done:x.mine?L.mine:L.open}</span>${(q.langs||[]).length>1&&x.lang?`<span class="cmtu-tag">${esc(cmLangName(x.lang))}</span>`:""} <b>${esc(x.title)}</b>
-    <small style="display:block;opacity:.7;margin-top:4px">${cmTime(x.at)} · 💬 ${x.n_comments|0}</small></a></li>`).join("");
+    <small style="display:block;opacity:.7;margin-top:4px">${cmTime(x.at)} · ${lang==="ko"?"댓글":LX("Comments")} ${x.n_comments|0}</small></a></li>`).join("");
   root.innerHTML=`<div class="cmpanel"><h2 style="margin:0 0 4px">${L.h} <small style="font-weight:500;opacity:.7">· ${esc((q.langs||[q.lang]).map(cmLangName).join(", "))}</small></h2><p style="margin:0 0 10px;opacity:.75">${L.sub}</p>
     ${rows?`<ul style="list-style:none;margin:0;padding:0">${rows}</ul>`:`<p class="cmempty">${L.none}</p>`}</div>`;
 }

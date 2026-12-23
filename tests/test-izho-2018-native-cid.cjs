@@ -1,3 +1,9 @@
+/* The IZhO Korean PDFs are now built by tools/ko_reflow (audit schema html-reflow-stamped-v1), which keeps no native-ink
+   proofs or native contracts; this check of the earlier native build only runs while such a record is present. */
+{const _f=require('node:fs'),_p=require('node:path'),_r=_p.resolve(__dirname,'..');
+ const _rows=JSON.parse(_f.readFileSync(_p.join(_r,'tools/original_style_publication.json'),'utf8')).filter(x=>/^IZhO_/.test(x.file));
+ const _native=_rows.some(x=>{try{const q=JSON.parse(_f.readFileSync(_p.join(_r,x.qa),'utf8'));return !!(q.page_proofs||q.source_native_contract);}catch(e){return false;}});
+ if(!_native){require('node:test')(require('node:path').basename(__filename),{skip:'IZhO PDFs are rebuilt by tools/ko_reflow; no native-ink records to check'},()=>{});return;}}
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');

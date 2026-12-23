@@ -47,7 +47,19 @@ function addBatch(number, part) {
   files.set(name + '.jsonl', part.map(r => JSON.stringify(r)).join('\n') + '\n');
   manifest.batches.push({ name, n: part.length, contests: [...new Set(part.map(r => r.contest))] });
 }
-for (let i = 0, b = 1; i < rows.length; i += size, b++) addBatch(b, rows.slice(i, i + size));
+/* A problem keeps the batch it was first given, so ratings already done still match their batch when a contest is added:
+   only problems in no batch yet go into new batches, numbered after the last one. */
+const placed = new Map();
+if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) {
+  const m = /^batch-(\d+)\.jsonl$/.exec(f); if (!m) continue;
+  for (const line of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) { if (!line.trim()) continue; const r = JSON.parse(line); if (!r.booklet) placed.set(r.id, +m[1]); }
+}
+const kept = new Map(), fresh = [];
+for (const r of rows) { const n = placed.get(r.id); if (n) { if (!kept.has(n)) kept.set(n, []); kept.get(n).push(r); } else fresh.push(r); }
+for (const [n, part] of [...kept].sort(([a], [b]) => a - b)) addBatch(n, part);
+const bookletNumbers = problems.filter(p => p.parentId).map(p => +p.batch || 0);
+let next = Math.max(0, ...placed.values(), ...bookletNumbers) + 1;
+for (let i = 0; i < fresh.length; i += size) addBatch(next++, fresh.slice(i, i + size));
 
 // Numbering for existing results stays independent of the booklet assignments.
 const split = new Map();
