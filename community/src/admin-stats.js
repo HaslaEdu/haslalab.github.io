@@ -75,6 +75,26 @@ export async function adminStats(db, { days = 30, now = Math.floor(Date.now() / 
   const anyGraded = await one(db, `SELECT COUNT(*) n FROM (
       SELECT user_id FROM lab_sessions WHERE status='graded' UNION SELECT user_id FROM submissions WHERE status='graded') g
     WHERE ${people("g.user_id")}`);
+  /* the learning funnel: of the people who signed up on HaslaLab, how many found their level (the placement test),
+     solved a real problem after it, came back on a second day, and practised in the last 7 days. A "real" answer is
+     any practice record outside the placement test. Weekly cohorts by sign-up week (Monday, Korean time). */
+  const [funnel, cohorts] = await Promise.all([
+    one(db, `WITH lab AS (SELECT u.id FROM users u JOIN account_signup_sources s ON s.user_id=u.id
+          WHERE s.source='lab' AND u.deleted=0 AND u.role<>'admin' AND u.created_at>=?),
+        a AS (SELECT user_id, SUM(mode='diag') diag, SUM(mode<>'diag' AND result<>'place') real,
+          COUNT(DISTINCT CASE WHEN mode<>'diag' AND result<>'place' THEN ${day("created_at")} END) real_days,
+          MAX(CASE WHEN mode<>'diag' AND result<>'place' THEN created_at END) last_real
+          FROM practice_attempts GROUP BY user_id)
+      SELECT COUNT(*) signed, SUM(COALESCE(a.diag,0)>0) placed, SUM(COALESCE(a.real,0)>0) first_real,
+        SUM(COALESCE(a.real_days,0)>=2) second_day, SUM(COALESCE(a.real,0)>=10) ten, SUM(COALESCE(a.last_real,0)>=?) active_7d
+      FROM lab LEFT JOIN a ON a.user_id=lab.id`, since, d7),
+    rows(db, `WITH lab AS (SELECT u.id, date(u.created_at,'unixepoch',${KST},'weekday 1','-7 days') wk FROM users u
+          JOIN account_signup_sources s ON s.user_id=u.id WHERE s.source='lab' AND u.deleted=0 AND u.role<>'admin' AND u.created_at>=?),
+        a AS (SELECT user_id, SUM(mode<>'diag' AND result<>'place') real,
+          COUNT(DISTINCT CASE WHEN mode<>'diag' AND result<>'place' THEN ${day("created_at")} END) real_days FROM practice_attempts GROUP BY user_id)
+      SELECT wk, COUNT(*) signed, SUM(COALESCE(a.real,0)>0) first_real, SUM(COALESCE(a.real_days,0)>=2) second_day
+      FROM lab LEFT JOIN a ON a.user_id=lab.id GROUP BY wk ORDER BY wk DESC LIMIT 12`, since),
+  ]);
   const num = v => Number(v) || 0;
   const series = new Map();
   for (let i = days - 1; i >= 0; i--) { const d = new Date((now + 9 * 3600 - i * 86400) * 1000).toISOString().slice(0, 10); series.set(d, { day: d, visitors: 0, views: 0, signups: 0, signup_lab: 0, signup_nonsul: 0, signup_unknown: 0, lab: 0, monthly: 0, ai: 0 }); }
@@ -105,6 +125,9 @@ export async function adminStats(db, { days = 30, now = Math.floor(Date.now() / 
       countries: num(visitTotals.countries),
       by_country: visitCountries.map(r => ({ country: r.country, views: num(r.views), visitors: num(r.visitors) })),
       by_region: visitRegions.map(r => ({ country: r.country, region: r.region, views: num(r.views), visitors: num(r.visitors) })) },
+    funnel: { signed: num(funnel.signed), placed: num(funnel.placed), first_real: num(funnel.first_real), second_day: num(funnel.second_day),
+      ten: num(funnel.ten), active_7d: num(funnel.active_7d),
+      weeks: cohorts.map(r => ({ week: r.wk, signed: num(r.signed), first_real: num(r.first_real), second_day: num(r.second_day) })) },
     pay: pay.map(r => ({ status: r.status, currency: r.currency, orders: num(r.n), amount: num(r.amount) })),
     series: [...series.values()],
   };

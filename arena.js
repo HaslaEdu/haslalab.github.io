@@ -1454,8 +1454,12 @@ function arShopLists(c) {
   }
   return out;
 }
+/* Paddle's sandbox (a test_ client token) takes only test cards: a member would fill in a real card and be refused,
+   so the sandbox checkout is shown to admins alone, for testing, until the live token is in place */
+const arShopFor = (c) => c && c.paddle && c.paddle.env === "sandbox" && (typeof cm === "undefined" || cm.me?.role !== "admin") ? {...c, paddle: null} : c;
 function arShopHtml(c, parts) {
   const L = lbt();
+  c = arShopFor(c);
   if (!c || (!c.pay && !c.paddle && !c.ads)) return "";
   const lists = arShopLists(c), cur = lists[0];
   const row = (x, p) => `<button type="button" class="arpk" ${x.attr}="${esc(p.id)}" aria-pressed="${p.id === x.sel}">
@@ -1481,6 +1485,7 @@ function arLoad(src, test) {
 }
 let arAd = null, arPaddle = {ready: false, order: null, loaded: false, done: null};                                                                  // the rewarded ad being shown: {slot, nonce, granted}
 function arShopWire(root, c) {
+  c = arShopFor(c);
   const L = lbt(), msg = (t) => { const m = document.querySelector("#lbShopMsg"); if (m) m.textContent = t; };
   const lists = arShopLists(c || {}), pay = root.querySelector("#lbPay");
   let cur = lists[0];
@@ -2010,6 +2015,21 @@ async function arAdminStats(root, alive, days) {
         const s = d.signup_sources[key] || {};
         return tile(label, n(s.period), `${per} · ${L.today} ${n(s.today)} · ${L.active} ${n(s.active)}`);
       }).join("")}</div><p class="arempty">${en ? "Older accounts without a recorded sign-up source are listed as unknown." : "가입 경로 기록이 없는 기존 계정은 확인 불가로 표시합니다."}</p></div>` : ""}
+    ${d.funnel ? (() => { const f = d.funnel, paid = (d.pay || []).filter((x) => x.status === "paid" || x.status === "done").reduce((a, x) => a + x.orders, 0);
+      const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+      const step = (label, val, base, hint) => `<div class="arstat-tile arfun"><span>${label}</span><b>${n(val)}</b><small>${base == null ? hint : pct(val, base) + " · " + hint}</small></div>`;
+      return `<div class="arpanel"><h3>${en ? "Weekly growth metrics" : "주간 핵심 지표"}</h3>
+        <p class="arempty" style="margin:0 0 8px">${en ? `HaslaLab sign-ups in the ${per.toLowerCase()}, followed through. Admin accounts excluded.` : `${per} 하슬라랩 가입자를 끝까지 따라간 수치입니다. 관리자 계정은 뺐습니다.`}</p>
+        <div class="arstat-grid">
+          ${step(en ? "1. Visitors" : "1. 방문", v.visitors, null, `${L.today} ${n(v.visitors_today)}`)}
+          ${step(en ? "2. Sign-ups (HaslaLab)" : "2. 가입 (하슬라랩)", f.signed, v.visitors, en ? "of visitors" : "방문 대비")}
+          ${step(en ? "3. First real problem" : "3. 첫 실제 문제 풀이", f.first_real, f.signed, en ? `of sign-ups · placement ${n(f.placed)}` : `가입 대비 · 수준 찾기만 ${n(f.placed)}`)}
+          ${step(en ? "4. Came back (2+ days)" : "4. 재방문 (2일 이상)", f.second_day, f.signed, en ? `of sign-ups · active 7d ${n(f.active_7d)}` : `가입 대비 · 최근 7일 활동 ${n(f.active_7d)}`)}
+          ${step(en ? "5. Paid" : "5. 결제 완료", paid, f.signed, en ? "of sign-ups" : "가입 대비")}
+        </div>
+        ${f.weeks.length ? `<table class="arstat-t"><thead><tr><th>${en ? "Sign-up week" : "가입 주"}</th><th class="r">${en ? "Sign-ups" : "가입"}</th><th class="r">${en ? "First real problem" : "첫 문제"}</th><th class="r">${en ? "2+ days" : "2일+"}</th></tr></thead>
+          <tbody>${f.weeks.map((w) => `<tr><td>${esc(w.week)}</td><td class="r">${n(w.signed)}</td><td class="r">${n(w.first_real)} <small style="opacity:.6">${pct(w.first_real, w.signed)}</small></td><td class="r">${n(w.second_day)} <small style="opacity:.6">${pct(w.second_day, w.signed)}</small></td></tr>`).join("")}</tbody></table>` : ""}
+      </div>`; })() : ""}
     <div class="arstat-grid">
       ${tile(L.visitors, n(v.visitors), `${L.today} ${n(v.visitors_today)} · ${L.views} ${n(v.views)} · ${L.countriesN.replace("%d", n(v.countries))}`)}
       ${tile(L.people, n(u.people) + (en ? "" : L.of), `${L.today} +${n(u.new_today)} · ${L.d7} +${n(u.new_7d)}`)}
