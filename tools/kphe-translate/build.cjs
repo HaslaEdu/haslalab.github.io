@@ -172,13 +172,15 @@ function paperHtml(rec, lang) {
     return `${head}<section class="pr"><div class="n">${esc(String(p.n))}.</div><div class="b">${parts.join('\n')}</div></section>`;
   }).join('\n');
   const hasPanels = rec.problems.some(p => p.blocks.some((b, i) => /\((가|나|다|라)\)|\\text\{(가|나|다|라)\}/.test(blockText(rec, p, i, lang) || '')));
-  return `<!doctype html><html lang="${lang}" dir="${L.dir || 'ltr'}"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${L.htmlLang || lang}" dir="${L.dir || 'ltr'}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${url(KATEX + '/katex.min.css')}">
 <style>
 @font-face{font-family:"HL Sans";src:url("${url(FONTS + '/NotoSans-Regular.ttf')}");font-weight:400}
 @font-face{font-family:"HL Sans";src:url("${url(FONTS + '/NotoSans-Bold.ttf')}");font-weight:700}
 @font-face{font-family:"HL KR";src:url("${url(FONTS + '/NotoSansKR-Regular.ttf')}");font-weight:400}
 @font-face{font-family:"HL KR";src:url("${url(FONTS + '/NotoSansKR-Bold.ttf')}");font-weight:700}
+${(L.faces || []).map(([family, file, weight]) => `@font-face{font-family:"${family}";src:url("${url(file.startsWith('/') ? file : path.join(__dirname, 'fonts', file))}");font-weight:${weight}}`).join('\n')}
+.katex{direction:ltr;unicode-bidi:isolate}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:10.2pt;line-height:1.5;color:#111}

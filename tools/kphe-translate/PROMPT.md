@@ -36,3 +36,12 @@ Source files for translators (one per paper, `{"<n>": [{"ko": …, "en": …}, �
 
 must report every paper clean (same figures, maths, choices, letters and panels per block as the English text,
 no Korean words left outside maths and glosses). Then `node tools/kphe-translate/build.cjs --lang <lang>`.
+
+## Review (second pass)
+
+A reviewer reads every block of a translation beside the Korean original (and the English) and corrects, in
+place, anything that changes the physics or the question: a dropped clause or condition (the "(단, …)"
+parentheses), a reversed comparison or negation, a wrong quantity, direction, sign or unit, a statement that is
+true in one version and false in the other, a term that means something else in the target language's physics
+textbooks, a missing or extra sentence. Style alone is not changed. The check must stay clean afterwards (it also
+compares the numbers in the running text: "twice" and "2 kali" agree).

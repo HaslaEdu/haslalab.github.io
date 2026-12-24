@@ -15,6 +15,25 @@ const maths = t => (t.match(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g) || []).map(m => m.r
 const marks = t => (t.match(/[①②③④⑤⑥⑦⑧⑨⑩]/g) || []).join('');
 const letters = t => (t.match(/(?<![가-힣])[ㄱ-ㅊ](?![가-힣])/g) || []).sort().join('');
 const panels = t => (t.match(/\((?:가|나|다|라|마|바)\)/g) || []).sort().join('');
+/* numbers in the running text (outside maths and figure markers, decimal comma read as a point) */
+const NUMWORDS = {
+  en: { twice: 2, double: 2, doubles: 2, doubled: 2, doubling: 2, triple: 3, triples: 3, tripled: 3, quadruple: 4, two: 2, three: 3, four: 4 },
+  es: { doble: 2, duplica: 2, duplicar: 2, dos: 2, triple: 3, triplica: 3, tres: 3, cuatro: 4, cuádruple: 4 },
+  pt: { dobro: 2, dobra: 2, duplica: 2, dois: 2, duas: 2, triplo: 3, triplica: 3, três: 3, quatro: 4, quádruplo: 4 },
+  id: { dua: 2, tiga: 3, empat: 4 },
+};
+const words = (t, lang) => { const m = NUMWORDS[lang] || {}; return (t.toLowerCase().match(/[a-záéíóúâêôãõç]+/g) || []).filter(w => m[w]).map(w => String(m[w])); };
+/* compare with number words read as digits on both sides: "twice" and "2 kali" agree */
+const numbersMatch = (en, t, lang) => {
+  const a = numbers(en).split(' ').filter(Boolean), b = numbers(t).split(' ').filter(Boolean);
+  if (a.join(' ') === b.join(' ')) return true;
+  const A = a.concat(words(en, 'en')).sort(), B = b.concat(words(t, lang)).sort();
+  // every digit on one side is accounted for on the other, words included
+  const covers = (x, y) => { const c = {}; y.forEach(v => c[v] = (c[v] || 0) + 1); return x.every(v => c[v]-- > 0); };
+  return covers(a, B) && covers(b, A);
+};
+const numbers = t => (t.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\{\{fig:[^}]*\}\}|\[\d+\s*[-–~]\s*\d+\]/g, ' ')
+  .replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
 
 function checkLang(lang) {
   const errs = [];
@@ -35,6 +54,10 @@ function checkLang(lang) {
         for (const [name, fn] of [['figures', figs], ['math', maths], ['choices', marks], ['statement letters', letters], ['panels', panels]]) {
           if (fn(en) !== fn(t)) { errs.push(`${rec.id} #${p.n}.${i}: ${name} differ: en «${fn(en).slice(0, 160)}» vs «${fn(t).slice(0, 160)}»`); ok = false; }
         }
+        /* choices that are only statement letters (② ㄱ, ㄷ) must match the English line for line */
+        const letterChoices = x => (x.match(/[①-⑩][^\n①-⑩]*/g) || []).filter(c => /^[①-⑩]\s*[ㄱ-ㅎ ,，、]+\s*$/.test(c)).map(c => c.replace(/[\s,，、]/g, '')).join('|');
+        if (letterChoices(en) !== letterChoices(t)) { errs.push(`${rec.id} #${p.n}.${i}: letter choices differ: en «${letterChoices(en)}» vs «${letterChoices(t)}»`); ok = false; }
+        if (!numbersMatch(en, t, lang)) { errs.push(`${rec.id} #${p.n}.${i}: numbers differ: en «${numbers(en)}» vs «${numbers(t)}»`); ok = false; }
         if (/[가-힣]{2,}/.test(t.replace(/<보기>/g, '').replace(/\\text\{[^}]*\}/g, '').replace(/\[[^\]]*\]/g, '')) && !/[가-힣]{2,}/.test(en.replace(/\\text\{[^}]*\}/g, '').replace(/\[[^\]]*\]/g, '')))
           { errs.push(`${rec.id} #${p.n}.${i}: Korean words left`); ok = false; }
       });
