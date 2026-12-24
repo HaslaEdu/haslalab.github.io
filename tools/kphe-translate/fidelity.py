@@ -154,11 +154,11 @@ def check_translation(rec, lang):
         nums = []
         for pg in doc:
             spans = [(sp['bbox'][1], sp['text'].strip('. ')) for b in pg.get_text('dict')['blocks'] for l in b.get('lines', [])
-                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r'\.?[A-Z]{0,2}\d+\.?', sp['text'].strip())]
+                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r'\.?(?:[A-Z]{1,2}\d*|\d+)\.?', sp['text'].strip())]
             nums += [t for _, t in sorted(spans)]
         text_nums = '\n'.join(n + '.' for n in nums)
     for p in rec['problems']:
-        m = re.compile(r'(?m)^%s\.\s*$' % re.escape(str(p['n']))).search(text_nums if lang == 'ar' else text, pos)
+        m = re.compile(r'(?m)^%s\.(?:\s*$| )' % re.escape(str(p['n']))).search(text_nums if lang == 'ar' else text, pos)
         if not m:
             issues.append('problem %s not found in order' % p['n'])
         else:
