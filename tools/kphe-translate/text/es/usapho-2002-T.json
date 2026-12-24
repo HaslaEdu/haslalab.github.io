@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Un alambre de longitud $\\ell$, radio $r_1$ y resistividad $\\rho$ está enrollado apretadamente en una sola capa en forma de solenoide de sección transversal circular de radio $r_2$. Suponga que se trata de un solenoide ideal. Se aplica una tensión continua $V$ entre los extremos del solenoide.",
+  "¿Cuál es el módulo del campo magnético dentro del solenoide?",
+  "¿Cuál es la autoinductancia del solenoide?",
+  "Si la fuente de tensión continua se sustituye por una fuente de corriente alterna de tensión eficaz $V_{\\mathrm{rms}}$ y frecuencia $f$, ¿cuál es la corriente eficaz $I_{\\mathrm{rms}}$ que circula por el solenoide?"
+ ],
+ "A2": [
+  "Una partícula se desintegra en dos fotones, y se observa que ambos tienen frecuencia $f$; uno se mueve formando un ángulo $\\theta$ por encima del semieje $x$ positivo y el otro formando un ángulo $\\theta$ por debajo del semieje $x$ positivo. Vea el diagrama adjunto. La energía y el módulo de la cantidad de movimiento de una partícula relativista de masa $m$ y rapidez $v$ son:\n{{fig:figa2}}\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$",
+  "Halle la velocidad de la partícula original.",
+  "Halle la masa en reposo de la partícula original.",
+  "¿Cuáles son las frecuencias de los fotones de la desintegración en el sistema de referencia en reposo de la partícula? ¿Cuáles son sus direcciones de propagación en ese sistema en reposo?"
+ ],
+ "A3": [
+  "Los cuantos fundamentales de longitud, tiempo y masa son la longitud de Planck $\\lambda_{\\mathrm{P}}$, el tiempo de Planck $t_{\\mathrm{P}}$ y la masa de Planck $m_{\\mathrm{P}}$. Utilice el hecho de que dependen solo de la constante de gravitación de Newton $G$, de la constante de Planck $h$ y de la velocidad de la luz en el vacío $c$, y de ninguna otra constante, para deducir expresiones para ellos y luego calcule sus valores numéricos."
+ ],
+ "A4": [
+  "Una varilla de $0.75$ m tiene una densidad lineal de masa uniforme $\\lambda$. A uno de los extremos de la varilla se une una pequeña masa $m$ de volumen despreciable. La varilla con la masa unida se coloca en un recipiente con un fluido desconocido y, tras oscilar brevemente, queda en reposo en su posición de equilibrio. En el equilibrio flota verticalmente (con el extremo de la masa $m$ hacia abajo) con $2/3$ de su longitud sumergidos. Si la varilla estuviera totalmente sumergida, desplazaría $7.5\\times 10^{-4}\\ \\mathrm{kg}$ de fluido.",
+  "¿Cuál es el valor máximo que puede tener la masa $m$?",
+  "¿Cuál es el valor mínimo que puede tener la masa $m$?",
+  "Esboce una gráfica que muestre los valores de $\\lambda$ en función de $m$."
+ ],
+ "B1": [
+  "{{fig:figb1}}\n\nUn aro semicircular delgado de radio $R$ y masa $m$ se balancea de un lado a otro sin deslizar sobre una superficie rugosa. El centro de masa de este aro se encuentra a una distancia $2R/\\pi$ por debajo de su centro de curvatura cuando está en su posición de equilibrio. Vea los diagramas de arriba.",
+  "¿Cuál es el momento de inercia del aro semicircular respecto a su centro de masa?",
+  "Halle $T_{\\mathrm{no\\ slip}}$, el periodo de oscilación para oscilaciones de pequeña amplitud. Desprecie todos los términos de orden superior al primero en el ángulo de oscilación $\\theta$.",
+  "Ahora el aro oscila sobre una superficie sin rozamiento con un periodo de oscilación $T_{\\mathrm{slip}}$. Desprecie todos los términos de orden superior al primero en el ángulo de oscilación $\\theta$. Halle el cociente entre $T_{\\mathrm{slip}}$ y $T_{\\mathrm{no\\ slip}}$."
+ ],
+ "B2": [
+  "{{fig:figb2a}}\n{{fig:figb2b}}\n\nUna carga total $+Q$ está distribuida uniformemente en todo el volumen de una esfera de radio $R$. Se extrae la carga de un hueco esférico de radio $R/2$ centrado en el punto $z = R/2$ del eje z, y se concentra en una carga puntual $q$ que se coloca en el centro del hueco. Vea la Fig. B1-1 de arriba.",
+  "Halle la carga $q$ en función de $Q$.",
+  "Halle el campo eléctrico en todos los puntos del eje $x$.",
+  "Ahora se retira la carga $q$, quedando la distribución de carga que se ve en la Fig. B2-2 de arriba. Halle el campo eléctrico en todos los puntos del eje $z$.",
+  "Halle el potencial electrostático en un punto arbitrario $x$, $y$, $z$ fuera de la esfera de radio $R$, como se muestra en la Fig. B2-2 de arriba. Suponga que el potencial se anula a distancia infinita de las cargas.",
+  "Muy lejos de la distribución de carga, el potencial electrostático puede escribirse de la forma siguiente\n$$V = k\\left[\\frac{a}{r} + \\frac{\\vec b\\cdot\\vec r}{r^3} + \\dots\\right]$$\ndonde $r$ es la distancia al origen situado en el centro de la esfera grande. Usando su resultado del apartado d) anterior, determine la constante $a$ y el vector constante $\\vec b$. ($\\vec b$ se llama momento dipolar eléctrico.)",
+  "Interprete $a$ y $\\vec b$ en términos de un conjunto de cargas discretas y sus posiciones."
+ ]
+}

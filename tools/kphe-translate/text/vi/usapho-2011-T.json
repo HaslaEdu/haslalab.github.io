@@ -1,0 +1,47 @@
+{
+ "A1": [
+  "*Hiện tượng phát quang âm (sonoluminescence) đơn bọt* xảy ra khi sóng âm làm một bọt khí lơ lửng trong chất lỏng co sụp lại, khiến khí bị nhốt bên trong tăng nhiệt độ đủ để phát ra ánh sáng. Thực tế bọt khí trải qua một loạt các lần giãn nở và co sụp do sự biến thiên áp suất của sóng âm gây ra.\n\nBây giờ ta xét một mô hình đơn giản hóa của một bọt khí phát quang âm. Giả sử ban đầu bọt khí ở áp suất khí quyển $P_0 = 101\\ \\mathrm{kPa}$. Khi áp suất trong chất lỏng bao quanh bọt khí giảm, bọt khí giãn nở đẳng nhiệt đến bán kính $36.0\\ \\mu\\mathrm{m}$. Khi áp suất tăng trở lại, bọt khí co sụp đến bán kính $4.50\\ \\mu\\mathrm{m}$ nhanh đến mức không có nhiệt nào thoát ra được. Giữa lần co sụp và lần giãn nở tiếp theo, bọt khí được làm lạnh đẳng tích (thể tích không đổi) trở về áp suất và nhiệt độ ban đầu. Đối với một bọt khí chứa khí đơn nguyên tử, lơ lửng trong nước ở $T = 293\\ \\mathrm{K}$, hãy tìm",
+  "số mol khí trong bọt,",
+  "áp suất sau khi giãn nở,",
+  "áp suất sau khi co sụp,",
+  "nhiệt độ sau khi co sụp, và",
+  "tổng công thực hiện lên bọt khí trong toàn bộ quá trình.",
+  "Các thông tin sau có thể hữu ích: đối với khí đơn nguyên tử, nhiệt dung đẳng tích là $C_V = 3R/2$ và tỉ số giữa nhiệt dung đẳng áp và nhiệt dung đẳng tích là $\\gamma = 5/3$."
+ ],
+ "A2": [
+  "Một thanh mảnh đồng chất chiều dài $L$ và khối lượng $M = 0.258\\ \\mathrm{kg}$ được treo tại một điểm cách khối tâm của nó một khoảng $R$. Khi đầu thanh được kéo lệch một chút rồi thả ra, nó dao động điều hòa. Chu kỳ dao động $T$ được đo bằng một đồng hồ điện tử. Số liệu sau ghi lại chu kỳ theo $R$. Giá trị $g$ tại chỗ là bao nhiêu? Đừng giả sử nó là giá trị chuẩn $9.8\\ \\mathrm{m/s^2}$. Chiều dài $L$ của thanh là bao nhiêu? Không cần ước tính sai số của giá trị nào trong hai giá trị này. Mômen quán tính của thanh đối với khối tâm của nó là $(1/12)ML^2$.\n\n| $R$ ($\\mathrm{m}$) | $T$ ($\\mathrm{s}$) | $R$ ($\\mathrm{m}$) | $T$ ($\\mathrm{s}$) |\n|---|---|---|---|\n| $0.050$ | $3.842$ | $0.211$ | $2.074$ |\n| $0.075$ | $3.164$ | $0.302$ | $1.905$ |\n| $0.102$ | $2.747$ | $0.387$ | $1.855$ |\n| $0.156$ | $2.301$ | $0.451$ | $1.853$ |\n| $0.198$ | $2.115$ | $0.588$ | $1.900$ |\n\nBạn *phải* trình bày lời giải để được điểm tối đa. Nếu dùng phương pháp đồ thị thì phải vẽ đồ thị; nếu dùng phương pháp hồi quy tuyến tính thì phải trình bày tất cả các công thức và các bước tính toán liên quan dùng để thu được kết quả."
+ ],
+ "A3": [
+  "Một bóng đèn có dây tóc hình trụ đặc chiều dài $L$ và bán kính $a$, tiêu thụ công suất $P$. Bạn cần thiết kế một bóng đèn mới, dùng dây tóc hình trụ bằng cùng vật liệu, hoạt động ở cùng hiệu điện thế và phát ra cùng phổ ánh sáng, nhưng tiêu thụ công suất $nP$. Chiều dài và bán kính của dây tóc mới là bao nhiêu? Giả sử nhiệt độ của dây tóc gần như đồng đều trên tiết diện của nó; dây tóc không phát sáng từ hai đầu; và sự mất năng lượng do đối lưu là rất nhỏ."
+ ],
+ "A4": [
+  "Trong bài toán này, ta xét một mô hình đơn giản hóa của bức xạ điện từ bên trong một hộp lập phương cạnh $L$. Trong mô hình này, điện trường phụ thuộc vào không gian theo\n\n$$E(x, y, z) = E_0 \\sin(k_x x)\\sin(k_y y)\\sin(k_z z)$$\n\ntrong đó một góc của hộp nằm tại gốc tọa độ và các cạnh hộp song song với các trục $x$, $y$ và $z$. Gọi $h$ là hằng số Planck, $k_B$ là hằng số Boltzmann và $c$ là tốc độ ánh sáng.",
+  "Điện trường phải bằng không tại mọi điểm trên các mặt của hộp. Điều này áp đặt điều kiện gì lên $k_x$, $k_y$ và $k_z$? (Giả sử bất kỳ đại lượng nào trong số này cũng có thể âm, và kể cả các trường hợp một hoặc nhiều $k_i$ bằng không, mặc dù điều này làm $E$ bằng không.)",
+  "Trong mô hình, mỗi giá trị cho phép của bộ ba $(k_x, k_y, k_z)$ ứng với một trạng thái lượng tử. Các trạng thái này có thể được hình dung trong một *không gian trạng thái*, là một không gian ba chiều quy ước có các trục ứng với $k_x$, $k_y$ và $k_z$. Có bao nhiêu trạng thái chiếm một thể tích $s$ của không gian trạng thái, nếu $s$ đủ lớn để có thể bỏ qua tính gián đoạn của các trạng thái?",
+  "Đến lượt mình, mỗi trạng thái lượng tử có thể bị *chiếm* bởi các photon có tần số $\\omega = 2\\pi f = c|\\mathbf{k}|$, trong đó\n\n$$|\\mathbf{k}| = \\sqrt{{k_x}^2 + {k_y}^2 + {k_z}^2}$$\n\nGiả sử mọi trạng thái có năng lượng photon không quá $k_B T$ đều bị chiếm bởi đúng một photon, và không có trạng thái nào khác bị chiếm. Vùng trong không gian trạng thái ứng với các trạng thái bị chiếm có hình dạng gì?",
+  "Như một phép gần đúng cuối cùng, giả sử mỗi trạng thái bị chiếm chứa đúng một photon. Tổng năng lượng của các photon trong hộp là bao nhiêu, theo $h$, $k_B$, $c$, $T$ và thể tích $V$ của hộp? Một lần nữa, giả sử nhiệt độ đủ cao để có một số rất lớn các trạng thái bị chiếm. (*Gợi ý*: chia không gian trạng thái thành các vùng mỏng ứng với các photon có cùng năng lượng.)",
+  "Lưu ý rằng mặc dù nhiều chi tiết của mô hình này rất không chính xác, kết quả cuối cùng vẫn đúng, chỉ sai khác một thừa số bằng số."
+ ],
+ "B1": [
+  "Một đường dây tải điện xoay chiều truyền tải điện năng bằng dạng sóng hình sin có tần số $60\\ \\mathrm{Hz}$. Tải nhận được hiệu điện thế hiệu dụng $500\\ \\mathrm{kV}$ và cần công suất trung bình $1000\\ \\mathrm{MW}$. Trong bài toán này, chỉ xét dây cáp mang dòng điện theo một trong hai chiều, và bỏ qua các hiệu ứng do điện dung hoặc độ tự cảm giữa dây cáp và mặt đất.",
+  "Giả sử tải của đường dây tải điện là một khu dân cư hoạt động như một điện trở thuần.",
+  "Cường độ dòng điện hiệu dụng trong dây cáp là bao nhiêu?",
+  "Dây cáp có đường kính $3\\ \\mathrm{cm}$, dài $500\\ \\mathrm{km}$, và làm bằng nhôm có điện trở suất $2.8\\times 10^{-8}\\ \\Omega\\cdot\\mathrm{m}$. Công suất hao phí trên dây là bao nhiêu?",
+  "Một người chủ trang trại ở địa phương nghĩ rằng có thể lấy điện năng từ dây cáp bằng hiện tượng cảm ứng điện từ. Người đó làm một khung dây hình chữ nhật chiều dài $a$ và chiều rộng $b < a$, gồm $N$ vòng dây. Một cạnh của khung được đặt trên mặt đất; dây tải điện thẳng và chạy song song với mặt đất ở độ cao $h > a$. Viết dòng điện trong dây là $I = I_0 \\sin\\omega t$, và giả sử dây dẫn về ở rất xa.",
+  "Xác định biểu thức độ lớn của từ trường tại khoảng cách $r$ tính từ dây cáp tải điện theo $I$, $r$ và các hằng số cơ bản.",
+  "Khung dây nên được đặt ở đâu, và định hướng như thế nào, để suất điện động cảm ứng trong khung là lớn nhất?",
+  "Giả sử khung được đặt theo cách này, xác định biểu thức suất điện động cảm ứng trong khung (theo thời gian) theo một số hoặc tất cả các đại lượng $I_0$, $h$, $a$, $b$, $N$, $\\omega$, $t$ và các hằng số cơ bản.",
+  "Giả sử $a = 5\\ \\mathrm{m}$, $b = 2\\ \\mathrm{m}$ và $h = 100\\ \\mathrm{m}$. Người chủ trang trại cần bao nhiêu vòng dây $N$ để tạo ra suất điện động hiệu dụng $120\\ \\mathrm{V}$?",
+  "Tải ở cuối đường dây tải điện thay đổi, bao gồm thêm một nhà máy sản xuất có một số lượng lớn động cơ điện. Trong khi công suất tiêu thụ trung bình vẫn giữ nguyên, tải bây giờ hoạt động như một điện trở mắc song song với một cuộn cảm $0.25\\ \\mathrm{H}$.",
+  "Công suất hao phí trên dây cáp tải điện tăng, giảm hay không đổi? (Không cần tính cụ thể giá trị mới, nhưng cần trình bày một số lập luận để bảo vệ câu trả lời.)",
+  "Công ty điện lực muốn làm cho tải hoạt động như ban đầu bằng cách lắp một tụ điện mắc song song với tải. Điện dung của tụ điện phải bằng bao nhiêu?"
+ ],
+ "B2": [
+  "Một hạt bị buộc chuyển động trên mặt trong của một cái bát hình parabol không ma sát có tiết diện theo phương trình $z = kr^2$. Hạt bắt đầu ở độ cao $z_0$ so với đáy bát với vận tốc nằm ngang $v_0$ dọc theo bề mặt bát. Gia tốc trọng trường là $g$.\n\n{{fig:figb2}}",
+  "Với một giá trị cụ thể của vận tốc nằm ngang $v_0$, mà ta gọi là $v_h$, hạt chuyển động trên một đường tròn nằm ngang. $v_h$ bằng bao nhiêu theo $g$, $z_0$ và/hoặc $k$?",
+  "Giả sử bây giờ vận tốc nằm ngang ban đầu là $v_0 > v_h$. Độ cao cực đại mà hạt đạt được là bao nhiêu, theo $v_0$, $z_0$, $g$ và/hoặc $k$?",
+  "Giả sử bây giờ hạt bắt đầu ở độ cao $z_0$ so với đáy bát với vận tốc ban đầu $v_0 = 0$.",
+  "Giả sử $z_0$ đủ nhỏ để có thể coi chuyển động gần đúng là dao động điều hòa, tìm chu kỳ chuyển động theo một số hoặc tất cả các đại lượng: khối lượng của hạt $m$, $g$, $z_0$ và/hoặc $k$.",
+  "Giả sử $z_0$ không nhỏ, chu kỳ thực tế của chuyển động sẽ lớn hơn, nhỏ hơn hay bằng chu kỳ tính theo gần đúng dao động điều hòa ở trên? (Không cần tính cụ thể giá trị mới, nhưng cần trình bày một số lập luận để bảo vệ câu trả lời.)"
+ ]
+}

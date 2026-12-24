@@ -1,0 +1,52 @@
+{
+ "A1": [
+  "{{fig:figa1}}\n\nMỗi điện trở trong bảy điện trở của mạng điện trên đều có cùng điện trở $R$.",
+  "Nếu một nguồn điện lí tưởng có suất điện động $\\mathcal{E}$ và không có điện trở trong được mắc vào hai điểm được đánh dấu A và B, thì cường độ dòng điện $I_j$ chạy qua điện trở $R_j$ (điện trở thứ $j^{\\mathrm{th}}$) là bao nhiêu (đối với từng điện trở trong bảy điện trở)?",
+  "Có thể dùng một điện trở tương đương bằng bao nhiêu để thay thế mạng điện sao cho dòng điện chạy ra từ nguồn vẫn như cũ?",
+  "Nếu điện trở được đánh dấu $R_4$ bị tháo ra và thay bằng một tụ điện có điện dung $C$, thì điện tích trên tụ điện sẽ là bao nhiêu sau khi mạch đã được nối với nguồn trong một thời gian rất dài?"
+ ],
+ "A2": [
+  "Một lượng nước có khối lượng $0.0360\\ \\mathrm{kg}$ và nhiệt độ $100^\\circ\\mathrm{C}$ được cho vào một bình kín có thể tích $2.00\\ \\mathrm{m^3}$ chứa không khí ở áp suất $1.00\\times 10^5\\ \\mathrm{Pa}$ và nhiệt độ $500\\ \\mathrm{K}$. Giả sử cả không khí và hơi nước đều có thể coi là khí lí tưởng và toàn bộ lượng nước đều hóa hơi. Nhiệt độ và áp suất cuối cùng bên trong bình là bao nhiêu?\n\nThông tin có thể hữu ích:\n\n| Nhiệt dung mol | Không khí | Hơi nước |\n| --- | --- | --- |\n| $C_V$ (đẳng tích) | $20.8\\ \\mathrm{J/(mol\\cdot K)}$ | $27.9\\ \\mathrm{J/(mol\\cdot K)}$ |\n| $C_P$ (đẳng áp) | $29.1\\ \\mathrm{J/(mol\\cdot K)}$ | $36.2\\ \\mathrm{J/(mol\\cdot K)}$ |\n\n$L_V$ (Nhiệt hóa hơi riêng) $= 2.26\\times 10^6\\ \\mathrm{J/kg}$\nKhối lượng mol của nước $= 18.0\\ \\mathrm{g/mol}$"
+ ],
+ "A3": [
+  "Một sóng phẳng truyền theo chiều dương của trục $z$ có thể được mô tả bằng hàm sóng sau: $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, trong đó $A$ (biên độ) và $\\phi$ là các hằng số, $k = \\frac{2\\pi}{\\lambda}$, $\\omega = 2\\pi f$, $f$ là tần số, và $\\lambda$ là bước sóng. Thừa số $(kz - \\omega t + \\phi)$ được gọi là pha của sóng. Hệ thức sau có thể hữu ích:\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$\n{{fig:figa3a}}\n\nMột nguồn điểm $S$ phát bức xạ điện từ đơn sắc có bước sóng $\\lambda$ được đặt cách một khoảng $d/2$ phía trên một mặt phản xạ hoàn toàn, được biểu diễn bằng đường nằm ngang liền nét trong sơ đồ trên. Một hệ vân giao thoa được tạo ra trên màn đặt cách nguồn một khoảng $L$, $L \\gg d$. Điểm $y = 0$, tại giao điểm của màn và mặt phản xạ, được biểu diễn bằng dấu X trong sơ đồ, là một cực tiểu giao thoa. Điểm X nằm trên bề mặt của vật liệu.",
+  "Vân sáng thứ nhất nằm cách điểm X một khoảng $y_b$ về phía trên. Hãy tìm $y_b$.",
+  "{{fig:figa3b}}\n\nMặt phản xạ được thay bằng một vật liệu không phản xạ mà cho ánh sáng truyền qua không suy giảm biên độ. Vật liệu có chiết suất $n$. Một nguồn được đặt cách mặt phân cách không khí–vật liệu một khoảng $d/2$ về phía trên. Nguồn kia được đặt chìm trong vật liệu, cách mặt phân cách một khoảng $d/2$ về phía dưới. Hai nguồn cùng pha, kết hợp, phát bức xạ điện từ có cùng bước sóng đơn sắc $\\lambda$ trong chân không, và đều nằm cách màn một khoảng $L$, $L \\gg d$. Giả sử biên độ sóng $A$ do riêng mỗi nguồn gây ra tại điểm X là như nhau và sóng từ nguồn phía dưới truyền hoàn toàn trong vật liệu.",
+  "Hàm sóng tổng hợp tại điểm X theo thời gian là gì?",
+  "Gọi $I_0$ là cường độ cực đại tới điểm X, đạt được khi $n = 1$. Hãy rút ra biểu thức cho cường độ trung bình theo thời gian của bức xạ điện từ tại điểm X theo $n$, $I_0$, $L$ và $\\lambda$."
+ ],
+ "A4": [
+  "Cũng giống như trường tĩnh điện, trường hấp dẫn tuân theo định luật Gauss. Một trong những lập luận ủng hộ sự tồn tại của vật chất tối trong vũ trụ là quan sát cho thấy vận tốc của các ngôi sao quay quanh ở xa tâm thiên hà gần như không đổi. Điều này đòi hỏi một phân bố khối lượng đối xứng cầu mà các ngôi sao nhìn thấy được không có. Gọi khối lượng riêng của thiên hà là $\\rho(r) = Ar^n$, trong đó $A$ là một hằng số, $r$ là khoảng cách đến tâm thiên hà, và số mũ $n$ chưa được xác định.",
+  "Hãy chứng tỏ rằng tổng khối lượng $M$ bên trong một mặt cầu bán kính $R$ là $M(R) = CR^{n+3}$ và tìm hằng số $C$ theo các biến đã cho và các hằng số đã biết.",
+  "Bạn có thể dùng $M(R) = CR^{n+3}$, với C không cần cụ thể, cho các phần còn lại của bài này.",
+  "Hãy tìm độ lớn lực hấp dẫn tác dụng lên một ngôi sao có khối lượng $m$ chuyển động trên quỹ đạo tròn bán kính $R$ quanh tâm thiên hà này.",
+  "Hãy tìm vận tốc quỹ đạo $v$ của ngôi sao này.",
+  "Quan sát cho thấy $v$ không đổi đòi hỏi số mũ $n$ bằng bao nhiêu?",
+  "Nếu khối lượng riêng là $\\rho(r) \\approx 0$ với $r > R$, một giả thiết hợp lí dựa trên phân bố các ngôi sao nhìn thấy được đã quan sát, thì vận tốc quỹ đạo của một ngôi sao với $r > R$ sẽ là bao nhiêu? Gọi $M_0$ = tổng khối lượng của thiên hà."
+ ],
+ "B1": [
+  "Một đoạn dây được uốn thành một vòng tròn bán kính $b$ mang điện tích tổng cộng $Q$ phân bố đều quanh vòng. Vòng nằm trong mặt phẳng $x$-$y$ và có tâm tại gốc tọa độ như sơ đồ kèm theo. $\\hat i$, $\\hat j$ và $\\hat k$ lần lượt là các vectơ đơn vị theo các phương $x$, $y$ và $z$. Giả sử điện thế bằng không ở vô cùng.\n{{fig:figb1}}",
+  "Hãy tìm điện trường tại một điểm bất kì trên trục $z$.",
+  "Hãy tìm điện thế tại một điểm bất kì trên trục $z$.",
+  "Một điện tích điểm có khối lượng $m$ và điện tích $-q$ được đặt tại $z = z_0$ với $z_0 \\ll b$ và được thả không vận tốc đầu tại $t = 0$. Bỏ qua mọi hiệu ứng do bức xạ.",
+  "Hãy tìm thế năng của hệ theo $z$, vị trí của điện tích. Khai triển hàm thế năng này quanh gốc tọa độ với $|z| \\le z_0$. Chỉ giữ lại các số hạng đến bậc khác không thấp nhất theo $z$.",
+  "Hãy tìm tốc độ của điện tích khi nó đi qua gốc tọa độ.",
+  "Hãy tìm vận tốc của điện tích theo thời gian.",
+  "Điện tích điểm được lấy đi và vòng được cho quay quanh trục $z$ với tốc độ góc $\\vec\\omega = \\omega\\hat k$. Bỏ qua mọi hiệu ứng do bức xạ.",
+  "Hãy tìm cảm ứng từ do vòng quay gây ra tại một điểm bất kì dọc theo trục $z$.",
+  "Một điện tích điểm thứ hai có khối lượng $m$ và điện tích $-q$ được đặt tại $z = z_0$ với $z_0 \\ll b$ và được thả không vận tốc đầu. Lực từ tác dụng lên điện tích khi nó đi qua gốc tọa độ là bao nhiêu?"
+ ],
+ "B2": [
+  "{{fig:figb2}}\n\nMột khối có mật độ đồng đều, chiều dài $L$ và chiều cao $h$, $h \\ll L$, bắt đầu chuyển động từ trạng thái nghỉ ở đỉnh một ngọn đồi có độ cao $H$ như sơ đồ kèm theo. Ngọn đồi không có ma sát và ở chân đồi có một mặt phẳng không ma sát dài hơn $L$. Tiếp theo là một mặt phẳng nằm ngang có ma sát. Hệ số ma sát giữa khối và mặt phẳng có ma sát là $\\mu$. Mép trước của khối tiếp xúc với mặt có ma sát khi phần còn lại của khối nằm trên mặt phẳng không ma sát.\n\nHãy biểu diễn các đáp số của phần (a) theo $\\mu$, $L$ và $g$.",
+  "Nếu ngọn đồi có một độ cao tới hạn nào đó, $H_{crit}$, thì khối dừng lại đúng vào lúc toàn bộ khối nằm trên mặt có ma sát. (Đây là lúc mép trước đã đi được một quãng đường $L$ trên mặt có ma sát).",
+  "Hãy tìm độ cao tới hạn $H_{crit}$.",
+  "Nếu ngọn đồi có độ cao tới hạn tìm được ở phần (i), thời gian kể từ lúc mép trước của khối gặp ma sát cho đến khi khối dừng lại là bao nhiêu?",
+  "Hãy biểu diễn các đáp số của các phần (b) và (c) theo $H$, $\\mu$, $L$ và $g$.",
+  "Nếu ngọn đồi có độ cao $H < H_{crit}$:",
+  "Hãy tìm quãng đường mà mép trước của khối đi được trên mặt có ma sát trước khi khối dừng lại.",
+  "Hãy tìm thời gian kể từ lúc mép trước của khối gặp ma sát cho đến khi khối dừng lại.",
+  "Nếu ngọn đồi có độ cao $H > H_{crit}$:",
+  "Hãy tìm quãng đường mà mép trước của khối đi được trên mặt có ma sát trước khi khối dừng lại.",
+  "Hãy tìm thời gian kể từ lúc mép trước của khối gặp ma sát cho đến khi khối dừng lại."
+ ]
+}

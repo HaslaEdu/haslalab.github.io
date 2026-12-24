@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Ein Draht der Länge $\\ell$, mit dem Radius $r_1$ und dem spezifischen Widerstand $\\rho$ ist dicht in einer einzigen Lage zu einer Spule (Solenoid) mit kreisförmigem Querschnitt vom Radius $r_2$ gewickelt. Nimm an, dass es sich um eine ideale Spule handelt. An die Enden der Spule wird eine Gleichspannung $V$ angelegt.",
+  "Wie groß ist der Betrag der magnetischen Flussdichte im Inneren der Spule?",
+  "Wie groß ist die Eigeninduktivität der Spule?",
+  "Wie groß ist der Effektivwert $I_{\\mathrm{rms}}$ der Stromstärke durch die Spule, wenn die Gleichspannungsquelle durch eine Wechselspannungsquelle mit dem Effektivwert der Spannung $V_{\\mathrm{rms}}$ und der Frequenz $f$ ersetzt wird?"
+ ],
+ "A2": [
+  "Ein Teilchen zerfällt in zwei Photonen, die beide mit der Frequenz $f$ beobachtet werden; eines bewegt sich unter dem Winkel $\\theta$ oberhalb der positiven $x$-Achse, das andere unter dem Winkel $\\theta$ unterhalb der positiven $x$-Achse. Siehe die beigefügte Abbildung. Energie und Impulsbetrag eines relativistischen Teilchens der Masse $m$ und der Geschwindigkeit $v$ sind:\n{{fig:figa2}}\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$",
+  "Bestimme die Geschwindigkeit des ursprünglichen Teilchens.",
+  "Bestimme die Ruhemasse des ursprünglichen Teilchens.",
+  "Welche Frequenzen haben die Zerfallsphotonen im Ruhesystem des Teilchens? In welche Richtungen bewegen sie sich in diesem Ruhesystem?"
+ ],
+ "A3": [
+  "Fundamentale Quanten von Länge, Zeit und Masse sind die Planck-Länge $\\lambda_{\\mathrm{P}}$, die Planck-Zeit $t_{\\mathrm{P}}$ und die Planck-Masse $m_{\\mathrm{P}}$. Nutze die Tatsache, dass sie nur von der Newtonschen Gravitationskonstante $G$, dem Planckschen Wirkungsquantum $h$ und der Lichtgeschwindigkeit im Vakuum $c$ und von keiner anderen Konstanten abhängen, um Ausdrücke für sie herzuleiten, und berechne dann ihre Zahlenwerte."
+ ],
+ "A4": [
+  "Ein $0.75$ m langer Stab hat eine homogene Längendichte (Masse pro Länge) $\\lambda$. An einem Ende des Stabes ist eine kleine Masse $m$ mit vernachlässigbarem Volumen befestigt. Der Stab mit der befestigten Masse wird in einen Behälter mit einer unbekannten Flüssigkeit gesetzt und kommt nach kurzem Schwingen in seiner Gleichgewichtslage zur Ruhe. Im Gleichgewicht schwimmt er senkrecht (das Ende mit der Masse $m$ unten), wobei $2/3$ seiner Länge eingetaucht sind. Wäre der Stab vollständig eingetaucht, würde er $7.5\\times 10^{-4}\\ \\mathrm{kg}$ Flüssigkeit verdrängen.",
+  "Welchen maximalen Wert kann die Masse $m$ haben?",
+  "Welchen minimalen Wert kann die Masse $m$ haben?",
+  "Skizziere ein Diagramm, das die Werte von $\\lambda$ in Abhängigkeit von $m$ zeigt."
+ ],
+ "B1": [
+  "{{fig:figb1}}\n\nEin dünner halbkreisförmiger Reifen mit dem Radius $R$ und der Masse $m$ schaukelt ohne zu rutschen auf einer rauen Fläche hin und her. Der Schwerpunkt dieses Reifens liegt in der Gleichgewichtslage im Abstand $2R/\\pi$ unterhalb seines Krümmungsmittelpunkts. Siehe die Abbildungen oben.",
+  "Wie groß ist das Trägheitsmoment des halbkreisförmigen Reifens bezüglich seines Schwerpunkts?",
+  "Bestimme die Schwingungsdauer $T_{\\mathrm{no\\ slip}}$ für Schwingungen kleiner Amplitude. Vernachlässige alle Terme höherer als erster Ordnung im Schwingungswinkel $\\theta$.",
+  "Der Reifen schwingt nun auf einer reibungsfreien Fläche mit der Schwingungsdauer $T_{\\mathrm{slip}}$. Vernachlässige alle Terme höherer als erster Ordnung im Schwingungswinkel $\\theta$. Bestimme das Verhältnis von $T_{\\mathrm{slip}}$ zu $T_{\\mathrm{no\\ slip}}$."
+ ],
+ "B2": [
+  "{{fig:figb2a}}\n{{fig:figb2b}}\n\nEine Gesamtladung $+Q$ ist gleichmäßig über eine Kugel mit dem Radius $R$ verteilt. Aus einem kugelförmigen Hohlraum mit dem Radius $R/2$, dessen Mittelpunkt im Punkt $z = R/2$ der z-Achse liegt, wird die Ladung entfernt und zu einer Punktladung $q$ zusammengefasst, die in den Mittelpunkt des Hohlraums gesetzt wird. Siehe Abb. B1-1 oben.",
+  "Bestimme die Ladung $q$ in Abhängigkeit von $Q$.",
+  "Bestimme die elektrische Feldstärke in allen Punkten entlang der $x$-Achse.",
+  "Die Ladung $q$ wird nun entfernt, sodass die in Abb. B2-2 oben gezeigte Ladungsverteilung übrig bleibt. Bestimme die elektrische Feldstärke in allen Punkten entlang der $z$-Achse.",
+  "Bestimme das elektrostatische Potential in einem beliebigen Punkt $x$, $y$, $z$ außerhalb der Kugel mit dem Radius $R$, wie in Abb. B2-2 oben gezeigt. Nimm an, dass das Potential in unendlicher Entfernung von den Ladungen verschwindet.",
+  "Sehr weit von der Ladungsverteilung entfernt lässt sich das elektrostatische Potential in der folgenden Form schreiben:\n$$V = k\\left[\\frac{a}{r} + \\frac{\\vec b\\cdot\\vec r}{r^3} + \\dots\\right]$$\nwobei $r$ der Abstand vom Ursprung im Mittelpunkt der großen Kugel ist. Bestimme mithilfe deines Ergebnisses aus Teil d) oben die Konstante $a$ und den konstanten Vektor $\\vec b$. ($\\vec b$ heißt elektrisches Dipolmoment.)",
+  "Deute $a$ und $\\vec b$ mithilfe einer Anordnung einzelner Punktladungen und ihrer Positionen."
+ ]
+}

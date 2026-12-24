@@ -1,0 +1,40 @@
+{
+ "A1": [
+  "Una partícula subatómica recién descubierta, el *mesón S*, tiene masa $M$. En reposo, vive exactamente $\\tau = 3\\times 10^{-8}$ segundos antes de desintegrarse en dos partículas idénticas llamadas *mesones P* (¿peones?), cada una de masa $\\alpha M$.",
+  "En un sistema de referencia en el que el mesón S está en reposo, determine\ni. la energía cinética,\nii. la cantidad de movimiento y\niii. la velocidad\nde cada mesón P en función de $M$, $\\alpha$, la velocidad de la luz $c$ y las constantes numéricas que sean necesarias.",
+  "En un sistema de referencia en el que el mesón S recorre $9$ metros entre su creación y su desintegración, determine\ni. la velocidad y\nii. la energía cinética del mesón S.\nEscriba las respuestas en función de $M$, la velocidad de la luz $c$ y las constantes numéricas que sean necesarias."
+ ],
+ "A2": [
+  "Un gas ideal (pero no necesariamente monoatómico perfecto) recorre el siguiente ciclo.\n- El gas parte de la presión $P_0$, el volumen $V_0$ y la temperatura $T_0$.\n- El gas se calienta a volumen constante hasta una presión $\\alpha P_0$, donde $\\alpha > 1$.\n- A continuación se deja que el gas se expanda adiabáticamente (sin transferencia de calor hacia el gas ni desde él) hasta la presión $P_0$\n- El gas se enfría a presión constante hasta volver al estado original.\n\nLa constante adiabática $\\gamma$ se define en función del calor específico a presión constante $C_p$ y del calor específico a volumen constante $C_v$ mediante el cociente $\\gamma = C_p/C_v$.",
+  "Determine el rendimiento de este ciclo en función de $\\alpha$ y de la constante adiabática $\\gamma$. Como recordatorio, el rendimiento se define como el cociente entre el trabajo obtenido y el calor absorbido.",
+  "Un técnico de laboratorio mide la temperatura y la presión del gas durante el proceso adiabático. Los resultados, en función de $T_0$ y $P_0$, son\n\n| Presión | unidades de $P_0$ | $1.21$ | $1.41$ | $1.59$ | $1.73$ | $2.14$ |\n|---|---|---|---|---|---|---|\n| Temperatura | unidades de $T_0$ | $2.11$ | $2.21$ | $2.28$ | $2.34$ | $2.49$ |\n\nRepresente con estos datos una gráfica adecuada que pueda usarse para determinar la constante adiabática.",
+  "¿Cuánto vale $\\gamma$ para este gas?"
+ ],
+ "A3": [
+  "*Este problema está inspirado en la Olimpiada de Física de la provincia de Guangdong de 2008*\n\nDos cilindros huecos concéntricos infinitamente largos tienen radios $a$ y $4a$. Ambos cilindros son aislantes; el cilindro interior tiene una carga por unidad de longitud distribuida uniformemente $+\\lambda$; el cilindro exterior tiene una carga por unidad de longitud distribuida uniformemente $-\\lambda$.\n\nUn cilindro dieléctrico infinitamente largo, de permitividad $\\epsilon = \\kappa\\epsilon_0$ (donde $\\kappa$ es la constante dieléctrica), radio interior $2a$ y radio exterior $3a$, también es concéntrico con los cilindros aislantes. El cilindro dieléctrico gira alrededor de su eje con una velocidad angular $\\omega \\ll c/a$, donde $c$ es la velocidad de la luz. Suponga que la permeabilidad del cilindro dieléctrico y del espacio entre los cilindros es la del vacío, $\\mu_0$.\n\n{{fig:figa3}}",
+  "Determine el campo eléctrico en todas las regiones.",
+  "Determine el campo magnético en todas las regiones."
+ ],
+ "A4": [
+  "A dos masas $m$ separadas una distancia $l$ se les dan velocidades iniciales $v_0$, como se muestra en el diagrama. Las masas interactúan solo mediante la gravitación universal.\n\n{{fig:figa4}}",
+  "¿En qué condiciones acabarán chocando las masas?",
+  "¿En qué condiciones describirán las masas órbitas circulares de diámetro $l$?",
+  "¿En qué condiciones describirán las masas órbitas cerradas?",
+  "¿Cuál es la distancia mínima que alcanzan las masas a lo largo de su trayectoria?"
+ ],
+ "B1": [
+  "Una partícula de masa $m$ se mueve bajo una fuerza similar a la de un resorte ideal, salvo que la fuerza repele a la partícula del origen:\n\n$$F = +m\\alpha^2 x$$\n\nEn el movimiento armónico simple, la posición de la partícula en función del tiempo puede escribirse\n\n$$x(t) = A\\cos\\omega t + B\\sin\\omega t$$\n\nAnálogamente, en el caso presente tenemos\n\n$$x(t) = A\\,f_1(t) + B\\,f_2(t)$$\n\npara ciertas funciones adecuadas $f_1$ y $f_2$.",
+  "$f_1(t)$ y $f_2(t)$ pueden elegirse de la forma $e^{rt}$. ¿Cuáles son los dos valores adecuados de $r$?",
+  "Suponga que la partícula parte de la posición $x(0) = x_0$ con velocidad $v(0) = 0$. ¿Cuánto vale $x(t)$?",
+  "Una segunda partícula, idéntica, parte de la posición $x(0) = 0$ con velocidad $v(0) = v_0$. La segunda partícula se acerca cada vez más a la primera a medida que pasa el tiempo. ¿Cuánto vale $v_0$?"
+ ],
+ "B2": [
+  "En este problema, suponga la existencia de una partícula hipotética conocida como *monopolo magnético*. Tal partícula tendría una \"carga magnética\" $q_m$ y, por analogía con una partícula cargada eléctricamente, produciría un campo magnético radial de módulo\n\n$$B = \\frac{\\mu_0}{4\\pi}\\frac{q_m}{r^2}$$\n\ny estaría sometida a una fuerza (en ausencia de campos eléctricos)\n\n$$F = q_m B$$\n\nUn monopolo magnético de masa $m$ y carga magnética $q_m$ está obligado a moverse por un carril vertical en forma de U, no magnético, aislante y sin rozamiento. En la parte inferior del carril hay una espira de alambre cuyo radio $b$ es mucho menor que la anchura de la \"U\" del carril. Por tanto, el tramo del carril cercano a la espira puede aproximarse como una línea recta larga. El alambre que forma la espira tiene radio $a \\ll b$ y resistividad $\\rho$. El monopolo se suelta desde el reposo a una altura $H$ sobre la parte inferior del carril.\n\nDesprecie la autoinductancia de la espira y suponga que el monopolo atraviesa la espira muchas veces antes de quedar en reposo.",
+  "Suponga que el monopolo está a una distancia $x$ del centro de la espira. ¿Cuál es el flujo magnético $\\phi_B$ a través de la espira?",
+  "Suponga además que el monopolo se mueve con velocidad $v$. ¿Cuál es la fem $\\mathcal{E}$ en la espira?",
+  "Halle la variación de rapidez $\\Delta v$ del monopolo en una pasada a través de la espira.",
+  "¿Cuántas veces atraviesa el monopolo la espira antes de quedar en reposo?",
+  "**Enfoque alternativo:** Puede optar, en cambio, por hallar las respuestas anteriores salvo una constante multiplicativa adimensional (como $\\frac{2}{3}$ o $\\pi^2$). Si solo sigue este enfoque, podrá obtener hasta el $60\\%$ de la puntuación posible en cada parte de esta pregunta.",
+  "Puede serle útil la integral\n\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{(1+u^2)^3}\\,du = \\frac{3\\pi}{8}$$\n\no la integral\n\n$$\\int_0^{\\pi}\\sin^4\\theta\\,d\\theta = \\frac{3\\pi}{8}$$"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "A1": [
+  "Hãy cầm cây bút chì của bạn nằm ngang ở đầu mút của nó. Để giữ nó đứng yên, bạn sẽ phải tác dụng một tổ hợp lực lên mặt dưới và mặt trên của nó. Các lực này có thể được xem như sự chồng chất của một hợp lực hướng lên và một cặp lực ngược chiều nhau. Hợp lực hướng lên đảm bảo các lực tác dụng lên bút chì cân bằng, còn cặp lực ngược chiều tạo ra một mômen, gọi là mômen uốn, đảm bảo các mômen tác dụng lên bút chì cân bằng. Vì mômen uốn sinh ra từ một cặp lực ngược chiều nên nó không phụ thuộc vào việc chọn gốc.",
+  "Xét một thanh có chiều dài $\\ell$ và khối lượng trên một đơn vị chiều dài $\\lambda$. Bạn phải tác dụng một mômen uốn bằng bao nhiêu để giữ thanh nằm ngang tại đầu mút của nó?",
+  "Cũng như mỗi đoạn của một sợi dây tác dụng lực căng lên các đoạn lân cận khi cân bằng, mỗi đoạn của một thanh rắn cũng tác dụng một mômen uốn lên các đoạn lân cận. Đối với các thanh mảnh chịu tải nặng, mômen uốn này có thể là yếu tố giới hạn làm chúng gãy.\n\n{{fig:figa1}}\n\nGiả sử một thanh được đỡ ở cả hai đầu để nó tạo thành một cây cầu, như hình bên trái ở trên. Giả sử các gối đỡ là đơn giản, nên chúng chỉ tạo ra một lực hướng lên mà không tạo ra mômen uốn. Ở trạng thái cân bằng, mômen uốn sẽ xuất hiện trên khắp thanh. Độ lớn của mômen uốn lớn nhất mà thanh có thể chịu tại một điểm bất kì mà không bị gãy là $M_0$, và chiều dài của thanh là $\\ell$. Cây cầu chịu tải phân bố đều với khối lượng trên một đơn vị chiều dài là $\\lambda$ (kể cả khối lượng của chính nó).",
+  "Hãy tìm giá trị lớn nhất có thể của $\\lambda$ trước khi cây cầu bị sập.",
+  "Bây giờ giả sử một gối đỡ vẫn ở đầu trái, còn gối kia cách đầu trái một khoảng $d > \\ell/2$, như hình bên phải ở trên. Ở trạng thái cân bằng tĩnh, hãy tìm mômen uốn $M(x_0)$ tại khoảng cách $x_0 < d$ tính từ đầu trái.",
+  "Hãy tìm giá trị của $d$ làm cực đại tải $\\lambda$ mà cây cầu có thể chịu trước khi bị sập."
+ ],
+ "A2": [
+  "Một giọt kim loại lỏng có khối lượng riêng không đổi và sức căng bề mặt không đổi $\\sigma$, làm cho nó có dạng một quả cầu bán kính $R$. (Trong toàn bộ bài này, bạn có thể bỏ qua trọng lực.) Một sợi dây mảnh được cắm vào giọt và nối với một nguồn dòng điện tích điện chậm cho giọt. Có một giá trị tới hạn của điện tích, $Q_0$, làm giọt tách đôi. Mỗi nửa nhận một nửa tổng điện tích, $Q_0/2$, và một nửa khối lượng của giọt ban đầu. \"Nửa bị bắn ra\" bị đẩy ra rất xa nửa kia, nửa này vẫn tiếp xúc với sợi dây.",
+  "Để đơn giản, giả sử giọt tách ra ngay khi trạng thái cuối (sau khi giọt đã tách đôi và hai nửa đã cách xa nhau) có tổng năng lượng thấp hơn năng lượng của trạng thái ban đầu chỉ có một giọt. Giá trị của $Q_0$ là bao nhiêu? Cho đáp số dưới dạng một hằng số không thứ nguyên $A$ nhân với một tích các lũy thừa của $\\sigma$, $R$ và hằng số điện (độ điện thẩm của chân không) $\\epsilon_0$, và cho giá trị bằng số của $A$ với ba chữ số có nghĩa.",
+  "Khi nguồn dòng tiếp tục đưa thêm điện tích vào giọt, nó tiếp tục tách đôi nhiều lần. Điện tích $q_n$ trên giọt bị bắn ra thứ $n^{\\mathrm{th}}$ là bao nhiêu? Cho đáp số theo $Q_0$.",
+  "Trong giới hạn toàn bộ khối lượng ban đầu của giọt đã bị bắn ra, tổng công do nguồn dòng thực hiện là bao nhiêu? Cho đáp số dưới dạng một hằng số không thứ nguyên $B$ nhân với một tích các lũy thừa của $\\sigma$, $R$ và $\\epsilon_0$, và cho giá trị bằng số của $B$ với ba chữ số có nghĩa."
+ ],
+ "A3": [
+  "Trong quang hình học, tụ quang (caustic) là một đường cong sáng xuất hiện khi nhiều tia sáng tới được hội tụ theo cùng một hướng ló. Ví dụ nổi tiếng nhất về tụ quang là cầu vồng, xuất hiện khi ánh sáng tương tác với các giọt nước hình cầu. Xét một giọt chất lỏng hình cầu bán kính $r$ có chiết suất $1 < n < 2$, lơ lửng trong không khí có chiết suất $1$.",
+  "Xét một tia sáng đi vào giọt với tham số va chạm $b$, phản xạ một lần trên mặt trong của giọt, rồi ló ra, như hình bên trái dưới đây. Cho các đáp số theo tham số va chạm không thứ nguyên $x = b/r$. (Gợi ý: bốn góc được đánh dấu bằng nhau.)\n\n{{fig:figa3}}",
+  "Hãy tìm góc lệch của tia sáng ở lần khúc xạ thứ nhất.",
+  "Hãy tìm góc lệch của tia sáng ở lần phản xạ.",
+  "Hãy tìm góc lệch của tia sáng ở lần khúc xạ thứ hai.",
+  "Tổng của ba đại lượng này là góc lệch toàn phần $\\phi(x)$. (Ánh sáng cũng có thể phản xạ bên trong nhiều hơn một lần, hoặc hoàn toàn không đi vào, nhưng để đơn giản ta sẽ bỏ qua các đường đi khác này.)",
+  "Tiếp theo, ta xét khi nào tụ quang hình thành nói chung. Giả sử giọt được chiếu sáng đều bằng các tia sáng song song có cường độ $I_0$, và nằm ở tâm một màn hình cầu bán kính $R \\gg r$, như hình bên phải ở trên. Xét ánh sáng đi vào gần tham số va chạm không thứ nguyên $x_0$, và ló ra gần góc $\\phi_0 = \\phi(x_0)$.",
+  "Công suất tới giọt ở $x_0 \\leq x \\leq x_0 + dx$ là bao nhiêu?",
+  "Diện tích trên màn được chiếu sáng bởi các tia ló, ở $\\phi_0 \\leq \\phi \\leq \\phi_0 + d\\phi$, là bao nhiêu?",
+  "Tụ quang xuất hiện khi cường độ ánh sáng trên màn phân kì (tiến tới vô cùng). Giả sử $\\phi_0 \\neq 0$ và $\\phi_0 \\neq \\pi$. Trong điều kiện nào thì ánh sáng tới tại $x_0$ dẫn đến một tụ quang tại $\\phi_0$? Biểu diễn đáp số dưới dạng một điều kiện đối với hàm $\\phi(x)$.",
+  "Hãy tìm góc $\\phi_0$ của cầu vồng theo $n$. (Gợi ý: đạo hàm của $\\arcsin(x)$ là $1/\\sqrt{1 - x^2}$.)",
+  "Đối với nước, chiết suất đối với ánh sáng đỏ là $1.331$, và chiết suất đối với ánh sáng lam là $1.340$. Hãy tìm bề rộng góc của cầu vồng trên màn và cho đáp số bằng độ.",
+  "Hào quang (glory) là một hiện tượng quang học liên quan đến ánh sáng bị tán xạ thẳng ngược trở lại, tại $\\phi = \\pi$, tạo ra một quầng sáng biểu kiến quanh bóng đầu của người quan sát. Với những giá trị nào của $n$ thì có tụ quang tại $\\phi = \\pi$? Hào quang từ các giọt nước có thể được giải thích bằng tụ quang hay không?"
+ ],
+ "B1": [
+  "Định luật khí lí tưởng phát biểu rằng $PV_m = RT$, trong đó $V_m = V/n$ là thể tích của một mol khí. Tuy nhiên, mọi khí thực đều có những sai lệch so với định luật khí lí tưởng, được mô tả bởi khai triển virial,\n\n$$PV_m = RT\\left(1 + \\frac{B(T)}{V_m} + \\frac{C(T)}{V_m^2} + \\ldots\\right).$$\n\nĐối với các khí có mật độ thấp, các số hạng bậc cao không đáng kể, nên trong bài này ta sẽ bỏ qua tất cả các số hạng phụ thuộc nhiệt độ trong ngoặc đơn trừ $B(T)/V_m$. Bảng dưới đây cho các phép đo $B$ của khí nitơ ($N_2$) ở áp suất khí quyển, $P = 1.01\\times 10^{5}\\ \\mathrm{Pa}$.\n\n| $T$ ($\\mathrm{K}$) | $B$ ($\\mathrm{cm^3/mol}$) |\n|---|---|\n| $100$ | $-160$ |\n| $200$ | $-35$ |\n| $300$ | $-4.2$ |\n| $400$ | $9.0$ |\n| $500$ | $16.9$ |\n| $600$ | $21.3$ |",
+  "Theo định luật khí lí tưởng, giá trị của $V_m$ ở các nhiệt độ $100\\ \\mathrm{K}$, $300\\ \\mathrm{K}$ và $600\\ \\mathrm{K}$ là bao nhiêu? Cho đáp số theo đơn vị SI.",
+  "Nếu tính đến $B(T)$ thì $V_m$ ở các nhiệt độ này thay đổi bao nhiêu phần trăm?",
+  "Năm 1910, van der Waals được trao giải Nobel vì đã xây dựng phương trình\n\n$$\\left(P + \\frac{a}{V_m^2}\\right)(V_m - b) = RT$$\n\nmô tả chính xác nhiều khí thực. Theo phương trình này, $B(T)$ có dạng như thế nào? Bạn có thể giả sử $b \\ll V_m$.",
+  "Sử dụng dữ liệu ở trên, hãy rút ra các giá trị của $a$ và $b$. Cho đáp số theo đơn vị SI.",
+  "Trong bài này, ta đã bỏ qua các số hạng của khai triển virial sau $B(T)$; đây là phép gần đúng tốt chừng nào bản thân hiệu chỉnh thể tích do $B(T)$ còn nhỏ. Giả sử phương trình van der Waals nghiệm đúng, hãy ước lượng bằng số khoảng nhiệt độ trong đó hiệu chỉnh thể tích do $B(T)$ không vượt quá $10\\%$, đối với khí nitơ ở áp suất khí quyển."
+ ],
+ "B2": [
+  "Một vòng tròn tích điện đều bán kính $d$ có điện tích tổng cộng $Q$ và được giữ cố định. Một điện tích điểm $-q$ có khối lượng $m$ được đặt tại tâm của nó. Cả $Q$ và $q$ đều dương. Do đó, nếu điện tích điểm được truyền một vận tốc nhỏ dọc theo trục đối xứng của vòng, nó sẽ dao động quanh tâm vòng.",
+  "Hãy tìm chu kì $T$ của dao động.",
+  "Trong phần còn lại của bài, ta sẽ xét tình huống này trong một hệ quy chiếu mà vòng chuyển động dọc theo trục đối xứng của nó với tốc độ không đổi $v$, có thể so sánh được với tốc độ ánh sáng $c$. Trong hệ quy chiếu này, vòng và điện tích điểm có điện tích $Q'$ và $q'$, và điện tích điểm vẫn dao động quanh tâm vòng.",
+  "Chu kì $T'$ của dao động của điện tích điểm trong hệ quy chiếu này là bao nhiêu?",
+  "Khi điện tích ở cách tâm vòng một khoảng nhỏ $\\Delta x$, hãy tìm lực hồi phục theo $q'$, $Q'$, $v$, $d$, $\\Delta x$ và các hằng số cơ bản.",
+  "Giả sử lực hồi phục có dạng $F = -k\\,\\Delta x$. Hãy tìm chu kì của dao động thu được theo $k$, $m$, $v$ và các hằng số cơ bản.",
+  "Giả sử điện tích biến đổi giữa các hệ quy chiếu theo $Q' = \\gamma^n Q$ và $q' = \\gamma^n q$. Bằng cách kết hợp các đáp số của phần (c) và (d), và so sánh với phần (b), hãy tìm giá trị của $n$.",
+  "Để giải bài này, bạn sẽ cần các kết quả sau đây của thuyết tương đối:\n- Hệ số Lorentz được định nghĩa là $\\gamma = 1/\\sqrt{1 - v^2/c^2}$.\n- Động lượng của một hạt là $\\mathbf{p} = \\gamma m\\mathbf{v}$, và $m$ như nhau trong mọi hệ quy chiếu.\n- Lực điện từ tác dụng lên một điện tích $q$ là $\\mathbf{F} = d\\mathbf{p}/dt = q(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})$.\n- Điện trường của một điện tích $q$ tại gốc tọa độ chuyển động với vận tốc không đổi $\\mathbf{v}$ hướng xuyên tâm, có độ lớn\n$$E = \\frac{q}{4\\pi\\epsilon_0 r^2}\\frac{1 - v^2/c^2}{(1 - (v^2/c^2)\\sin^2\\theta)^{3/2}}$$\ntrong đó $\\theta$ là góc giữa $\\mathbf{r}$ và $\\mathbf{v}$."
+ ],
+ "B3": [
+  "Động năng $E$, động lượng $p$ và vận tốc $v$ của một hạt chuyển động một chiều thỏa mãn\n\n$$F = \\frac{dp}{dt} = \\frac{dE}{dx}, \\qquad v = \\frac{dE}{dp}$$\n\ntrong đó $F$ là ngoại lực. Đối với một hạt tự do, động lượng và năng lượng liên hệ với nhau bởi $E = p^2/2m$. Tuy nhiên, khi một electron chuyển động bên trong kim loại, tương tác của nó với mạng tinh thể gồm các ion dương dẫn đến một mối liên hệ khác giữa động lượng và năng lượng. Mọi đẳng thức trên vẫn đúng, nhưng bây giờ giả sử\n\n$$E(p) = V(1 - \\cos(pb))$$\n\ntrong đó $V$ và $b$ là các hằng số phụ thuộc vào kim loại. Kết quả này về bản chất có nguồn gốc cơ học lượng tử, và như ta sẽ thấy, nó dẫn đến một số hành vi khá kì lạ.",
+  "Trước hết, ta khảo sát chuyển động của electron nói chung.",
+  "Hãy tìm vận tốc theo $p$.",
+  "Khối lượng hiệu dụng $m_*$ của electron được định nghĩa sao cho nó thỏa mãn $F = m_* a$. Hãy tìm khối lượng hiệu dụng theo $p$.",
+  "Bây giờ giả sử một thanh kim loại dài vô hạn, đặt dọc theo trục $x$, chứa các electron dẫn có điện tích $-e$, ban đầu có động lượng bằng không. Tại thời điểm $t = 0$, một điện trường $\\mathbf{E} = E_0\\hat{\\mathbf{x}}$ được bật lên và tác dụng lên mọi electron trong thanh. Bỏ qua tương tác giữa các electron với nhau.",
+  "Đối với một electron bắt đầu tại $x = 0$ lúc $t = 0$, hãy tìm vị trí $x(t)$ của nó.",
+  "Nếu số electron dẫn trong một đơn vị thể tích là $n$, và tiết diện của thanh là $A$, hãy tìm cường độ dòng điện trung bình trong thanh trong một thời gian dài.",
+  "Bây giờ giả sử cứ sau mỗi khoảng thời gian $\\tau$, mỗi electron lại va chạm với mạng tinh thể, làm động lượng của nó trở về không. Trong giới hạn va chạm thường xuyên, $eE_0 b\\tau \\ll 1$, hãy tìm cường độ dòng điện trung bình trong thanh trong một thời gian dài.",
+  "Nếu có thể điều chỉnh $\\tau$ tùy ý, hãy ước lượng cường độ dòng điện trung bình lớn nhất có thể trong thanh, sai khác một hằng số không thứ nguyên."
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "A1": [
+  "Ein neu entdecktes subatomares Teilchen, das *S-Meson*, hat die Masse $M$. In Ruhe lebt es genau $\\tau = 3\\times 10^{-8}$ Sekunden, bevor es in zwei gleiche Teilchen namens *P-Mesonen* (Peonen?) zerfällt, die jeweils die Masse $\\alpha M$ haben.",
+  "Bestimme in einem Bezugssystem, in dem das S-Meson ruht,\ni. die kinetische Energie,\nii. den Impuls und\niii. die Geschwindigkeit\njedes P-Mesons in Abhängigkeit von $M$, $\\alpha$, der Lichtgeschwindigkeit $c$ und Zahlenkonstanten.",
+  "Bestimme in einem Bezugssystem, in dem das S-Meson zwischen Erzeugung und Zerfall $9$ Meter zurücklegt,\ni. die Geschwindigkeit und\nii. die kinetische Energie des S-Mesons.\nGib die Ergebnisse in Abhängigkeit von $M$, der Lichtgeschwindigkeit $c$ und Zahlenkonstanten an."
+ ],
+ "A2": [
+  "Ein ideales (aber nicht notwendigerweise einatomiges) Gas durchläuft den folgenden Kreisprozess.\n- Das Gas startet beim Druck $P_0$, dem Volumen $V_0$ und der Temperatur $T_0$.\n- Das Gas wird bei konstantem Volumen auf den Druck $\\alpha P_0$ erwärmt, wobei $\\alpha > 1$ ist.\n- Dann lässt man das Gas adiabatisch (ohne Wärmeaustausch mit dem Gas) auf den Druck $P_0$ expandieren\n- Das Gas wird bei konstantem Druck in den Ausgangszustand zurück abgekühlt.\n\nDer Adiabatenexponent $\\gamma$ ist über die spezifische Wärmekapazität bei konstantem Druck $C_p$ und die spezifische Wärmekapazität bei konstantem Volumen $C_v$ durch das Verhältnis $\\gamma = C_p/C_v$ definiert.",
+  "Bestimme den Wirkungsgrad dieses Kreisprozesses in Abhängigkeit von $\\alpha$ und dem Adiabatenexponenten $\\gamma$. Zur Erinnerung: Der Wirkungsgrad ist als Verhältnis der abgegebenen Arbeit zur zugeführten Wärme definiert.",
+  "Eine Laborkraft misst Temperatur und Druck des Gases während des adiabatischen Prozesses. Die Ergebnisse in Einheiten von $T_0$ und $P_0$ sind\n\n| Druck | Einheiten von $P_0$ | $1.21$ | $1.41$ | $1.59$ | $1.73$ | $2.14$ |\n|---|---|---|---|---|---|---|\n| Temperatur | Einheiten von $T_0$ | $2.11$ | $2.21$ | $2.28$ | $2.34$ | $2.49$ |\n\nZeichne aus diesen Daten ein geeignetes Diagramm, mit dem sich der Adiabatenexponent bestimmen lässt.",
+  "Wie groß ist $\\gamma$ für dieses Gas?"
+ ],
+ "A3": [
+  "*Diese Aufgabe ist von der Physikolympiade der Provinz Guangdong 2008 inspiriert*\n\nZwei unendlich lange, konzentrische Hohlzylinder haben die Radien $a$ und $4a$. Beide Zylinder sind Isolatoren; der innere Zylinder trägt eine gleichmäßig verteilte Ladung pro Länge von $+\\lambda$, der äußere Zylinder eine gleichmäßig verteilte Ladung pro Länge von $-\\lambda$.\n\nEin unendlich langer dielektrischer Zylinder mit der Permittivität $\\epsilon = \\kappa\\epsilon_0$ (wobei $\\kappa$ die Dielektrizitätszahl ist), dem Innenradius $2a$ und dem Außenradius $3a$ ist ebenfalls konzentrisch zu den isolierenden Zylindern. Der dielektrische Zylinder rotiert mit der Winkelgeschwindigkeit $\\omega \\ll c/a$ um seine Achse, wobei $c$ die Lichtgeschwindigkeit ist. Nimm an, dass die Permeabilität des dielektrischen Zylinders und des Raums zwischen den Zylindern die des Vakuums ist, $\\mu_0$.\n\n{{fig:figa3}}",
+  "Bestimme die elektrische Feldstärke in allen Bereichen.",
+  "Bestimme die magnetische Flussdichte in allen Bereichen."
+ ],
+ "A4": [
+  "Zwei Massen $m$ im Abstand $l$ erhalten Anfangsgeschwindigkeiten $v_0$, wie in der Abbildung gezeigt. Die Massen wechselwirken nur über die allgemeine Gravitation.\n\n{{fig:figa4}}",
+  "Unter welchen Bedingungen stoßen die Massen schließlich zusammen?",
+  "Unter welchen Bedingungen bewegen sich die Massen auf Kreisbahnen mit dem Durchmesser $l$?",
+  "Unter welchen Bedingungen bewegen sich die Massen auf geschlossenen Bahnen?",
+  "Wie groß ist der kleinste Abstand, den die Massen auf ihrer Bahn voneinander erreichen?"
+ ],
+ "B1": [
+  "Ein Teilchen der Masse $m$ bewegt sich unter einer Kraft, die der einer idealen Feder ähnelt, außer dass die Kraft das Teilchen vom Ursprung abstößt:\n\n$$F = +m\\alpha^2 x$$\n\nBei einer harmonischen Schwingung lässt sich der Ort des Teilchens als Funktion der Zeit schreiben als\n\n$$x(t) = A\\cos\\omega t + B\\sin\\omega t$$\n\nEbenso gilt im vorliegenden Fall\n\n$$x(t) = A\\,f_1(t) + B\\,f_2(t)$$\n\nmit geeigneten Funktionen $f_1$ und $f_2$.",
+  "$f_1(t)$ und $f_2(t)$ können so gewählt werden, dass sie die Form $e^{rt}$ haben. Welches sind die beiden geeigneten Werte von $r$?",
+  "Nimm an, dass das Teilchen am Ort $x(0) = x_0$ mit der Geschwindigkeit $v(0) = 0$ startet. Wie lautet $x(t)$?",
+  "Ein zweites, gleiches Teilchen startet am Ort $x(0) = 0$ mit der Geschwindigkeit $v(0) = v_0$. Das zweite Teilchen kommt dem ersten Teilchen im Lauf der Zeit immer näher. Wie groß ist $v_0$?"
+ ],
+ "B2": [
+  "Nimm für diese Aufgabe die Existenz eines hypothetischen Teilchens an, das als *magnetischer Monopol* bezeichnet wird. Ein solches Teilchen hätte eine „magnetische Ladung“ $q_m$ und würde analog zu einem elektrisch geladenen Teilchen ein radial gerichtetes Magnetfeld mit dem Betrag\n\n$$B = \\frac{\\mu_0}{4\\pi}\\frac{q_m}{r^2}$$\n\nerzeugen und (bei Abwesenheit elektrischer Felder) eine Kraft\n\n$$F = q_m B$$\n\nerfahren.\n\nEin magnetischer Monopol der Masse $m$ und der magnetischen Ladung $q_m$ kann sich nur auf einer senkrechten, nichtmagnetischen, isolierenden, reibungsfreien U-förmigen Bahn bewegen. Am tiefsten Punkt der Bahn befindet sich eine Drahtschleife, deren Radius $b$ viel kleiner als die Breite des „U“ der Bahn ist. Der Abschnitt der Bahn nahe der Schleife kann daher als lange gerade Linie angenähert werden. Der Draht, aus dem die Schleife besteht, hat den Radius $a \\ll b$ und den spezifischen Widerstand $\\rho$. Der Monopol wird in der Höhe $H$ über dem tiefsten Punkt der Bahn aus der Ruhe losgelassen.\n\nVernachlässige die Selbstinduktivität der Schleife und nimm an, dass der Monopol die Schleife viele Male durchläuft, bevor er zur Ruhe kommt.",
+  "Der Monopol befinde sich im Abstand $x$ vom Mittelpunkt der Schleife. Wie groß ist der magnetische Fluss $\\phi_B$ durch die Schleife?",
+  "Nimm zusätzlich an, dass sich der Monopol mit der Geschwindigkeit $v$ bewegt. Wie groß ist die induzierte Spannung $\\mathcal{E}$ in der Schleife?",
+  "Bestimme die Geschwindigkeitsänderung $\\Delta v$ des Monopols bei einem Durchgang durch die Schleife.",
+  "Wie oft durchläuft der Monopol die Schleife, bevor er zur Ruhe kommt?",
+  "**Alternativer Ansatz:** Du kannst die obigen Ergebnisse stattdessen auch nur bis auf einen dimensionslosen Faktor (wie $\\frac{2}{3}$ oder $\\pi^2$) bestimmen. Wenn du nur diesen Ansatz wählst, kannst du für jeden Teil dieser Aufgabe bis zu $60\\%$ der möglichen Punktzahl erreichen.",
+  "Möglicherweise hilft dir das Integral\n\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{(1+u^2)^3}\\,du = \\frac{3\\pi}{8}$$\n\noder das Integral\n\n$$\\int_0^{\\pi}\\sin^4\\theta\\,d\\theta = \\frac{3\\pi}{8}$$"
+ ]
+}

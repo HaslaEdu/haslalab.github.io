@@ -1,0 +1,32 @@
+{
+ "A1": [
+  "Um cilindro oco tem comprimento $l$, raio $r$ e espessura $d$, onde $l \\gg r \\gg d$, e é feito de um material de resistividade $\\rho$. Uma corrente variável no tempo $I$ percorre o cilindro na direção tangencial. Suponha que a corrente está sempre distribuída uniformemente ao longo do comprimento do cilindro. O cilindro está fixo, de modo que não pode se mover; suponha que não há campos magnéticos gerados externamente durante o tempo considerado nos problemas abaixo.\n\n{{fig:figa1}}",
+  "Qual é a intensidade do campo magnético $B$ no interior do cilindro em termos de $I$, das dimensões do cilindro e de constantes fundamentais?",
+  "Relacione a fem $\\mathcal{E}$ desenvolvida ao longo da circunferência do cilindro com a taxa de variação da corrente $\\frac{dI}{dt}$, as dimensões do cilindro e constantes fundamentais.",
+  "Relacione $\\mathcal{E}$ com a corrente $I$, a resistividade $\\rho$ e as dimensões do cilindro.",
+  "A corrente em $t = 0$ é $I_0$. Qual é a corrente $I(t)$ para $t > 0$?"
+ ],
+ "A2": [
+  "Uma mistura de ${}^{32}\\mathrm{P}$ e ${}^{35}\\mathrm{S}$ (dois emissores beta muito usados em pesquisa bioquímica) é colocada ao lado de um detector e deixada decair, o que resulta nos dados abaixo. O detector tem a mesma sensibilidade às partículas beta emitidas por cada isótopo, e ambos os isótopos decaem em núcleos-filhos estáveis.\n\nVocê deve analisar os dados graficamente. Não são exigidas estimativas de erro.\n\n| Dia | Atividade | Dia | Atividade | Dia | Atividade |\n|---|---|---|---|---|---|\n| $0$ | $64557$ | $40$ | $12441$ | $200$ | $1121$ |\n| $5$ | $51714$ | $60$ | $6385$ | $250$ | $673$ |\n| $10$ | $41444$ | $80$ | $3855$ | $300$ | $467$ |\n| $20$ | $27020$ | $100$ | $2734$ | | |\n| $30$ | $18003$ | $150$ | $1626$ | | |",
+  "Determine a meia-vida de cada isótopo. O ${}^{35}\\mathrm{S}$ tem meia-vida significativamente mais longa que a do ${}^{32}\\mathrm{P}$.",
+  "Determine a razão entre o número de átomos de ${}^{32}\\mathrm{P}$ e o número de átomos de ${}^{35}\\mathrm{S}$ na amostra original."
+ ],
+ "A3": [
+  "Duas estrelas, cada uma de massa $M$ e separadas por uma distância $d$, orbitam em torno de seu centro de massa. Um planetoide de massa $m$ ($m \\ll M$) move-se ao longo do eixo desse sistema, perpendicular ao plano orbital.\n\n{{fig:figa3}}\n\nSeja $T_p$ o período do movimento harmônico simples do planetoide para pequenos deslocamentos a partir do centro de massa ao longo do eixo $z$, e seja $T_s$ o período do movimento das duas estrelas. Determine a razão $T_p/T_s$.\n\nEste problema foi adaptado de um problema de French em *Newtonian Mechanics*."
+ ],
+ "A4": [
+  "Um canhão de batata dispara uma batata horizontalmente ao longo de um cilindro aberto em uma das extremidades, de área de seção transversal $A$. Quando o canhão é disparado, a batata está em repouso, o volume entre o fundo do cilindro e a batata é $V_0$ e a pressão do gás nesse volume é $P_0$. A pressão atmosférica é $P_{\\mathrm{atm}}$, onde $P_0 > P_{\\mathrm{atm}}$. O gás no cilindro é diatômico; isso significa que $C_{\\mathrm{v}} = 5R/2$ e $C_{\\mathrm{p}} = 7R/2$. A batata percorre o cilindro rápido o suficiente para que nenhum calor seja transferido ao gás. O atrito entre a batata e o cano é desprezível e nenhum gás escapa ao redor da batata.\n\n{{fig:figa4}}\n\nOs parâmetros $P_0$, $P_{\\mathrm{atm}}$, $V_0$ e $A$ são fixos, mas o comprimento total $L$ do cano pode ser variado.",
+  "Qual é a energia cinética máxima $E_{\\mathrm{max}}$ com que a batata pode sair do cano? Expresse sua resposta em termos de $P_0$, $P_{\\mathrm{atm}}$ e $V_0$.",
+  "Qual é o comprimento $L$ nesse caso? Expresse sua resposta em termos de $P_0$, $P_{\\mathrm{atm}}$, $V_0$ e $A$."
+ ],
+ "B1": [
+  "Uma bola de boliche e uma bola de golfe são soltas juntas sobre uma superfície plana a partir de uma altura $h$. A bola de boliche tem massa muito maior que a da bola de golfe, e ambas têm raios muito menores que $h$. A bola de boliche colide com a superfície e, imediatamente depois, com a bola de golfe; as bolas são soltas de modo que todo o movimento é vertical antes da segunda colisão, e a bola de golfe atinge a bola de boliche em um ponto que forma um ângulo $\\alpha$ com o ponto mais alto desta, como mostrado no diagrama. Todas as colisões são perfeitamente elásticas, e não há atrito superficial entre a bola de boliche e a bola de golfe.\n\n{{fig:figb1}}\n\nApós a colisão, a bola de golfe se move sem resistência do ar e cai a uma distância $l$. A altura $h$ é fixa, mas $\\alpha$ pode ser variado. Qual é o maior valor possível de $l$, e para que ângulo $\\alpha$ ele é atingido?\n\nVocê pode apresentar seus resultados em forma decimal, mas lembre-se de que não é permitido usar as funções gráficas ou algébricas da sua calculadora."
+ ],
+ "B2": [
+  "Um *dipolo elétrico* consiste em duas cargas de mesmo módulo $q$ e sinais opostos, mantidas rigidamente separadas por uma distância $d$. O *momento de dipolo* é definido por $p = qd$.\n\nConsidere agora dois dipolos elétricos idênticos, orientados em sentidos opostos, separados por uma distância $r$, como mostrado no diagrama.\n\n{{fig:figb2}}",
+  "Ao considerar a interação entre os dipolos, é conveniente escolher o zero da energia potencial de modo que a energia potencial seja nula quando os dipolos estão muito afastados um do outro. Usando essa convenção, escreva uma expressão exata para a energia potencial dessa configuração em termos de $q$, $d$, $r$ e de constantes fundamentais.",
+  "Suponha que $d \\ll r$. Dê uma aproximação da sua expressão para a energia potencial na menor ordem em $d$. Reescreva essa aproximação em termos apenas de $p$, $r$ e de constantes fundamentais.",
+  "Qual é a força (módulo, direção e sentido) que um dipolo exerce sobre o outro? Continue supondo que $d \\ll r$ e expresse novamente seu resultado em termos apenas de $p$, $r$ e de constantes fundamentais.",
+  "Qual é o campo elétrico nas proximidades do dipolo B produzido pelo dipolo A? Continue supondo que $d \\ll r$ e expresse seu resultado em termos apenas de $p$, $r$ e de constantes fundamentais."
+ ]
+}

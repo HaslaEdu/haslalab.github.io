@@ -1,0 +1,32 @@
+{
+ "A1": [
+  "Ein Hohlzylinder hat die Länge $l$, den Radius $r$ und die Wandstärke $d$, wobei $l \\gg r \\gg d$, und besteht aus einem Material mit dem spezifischen Widerstand $\\rho$. Ein zeitlich veränderlicher Strom $I$ fließt in tangentialer Richtung durch den Zylinder. Nehmen Sie an, dass der Strom stets gleichmäßig über die Länge des Zylinders verteilt ist. Der Zylinder ist fest, sodass er sich nicht bewegen kann; nehmen Sie an, dass während der in den folgenden Aufgaben betrachteten Zeit keine von außen erzeugten Magnetfelder vorhanden sind.\n\n{{fig:figa1}}",
+  "Wie groß ist die magnetische Flussdichte $B$ im Inneren des Zylinders, ausgedrückt durch $I$, die Abmessungen des Zylinders und Naturkonstanten?",
+  "Stellen Sie einen Zusammenhang zwischen der entlang des Zylinderumfangs entstehenden Induktionsspannung (EMK) $\\mathcal{E}$ und der Änderungsrate des Stroms $\\frac{dI}{dt}$, den Abmessungen des Zylinders und Naturkonstanten her.",
+  "Stellen Sie einen Zusammenhang zwischen $\\mathcal{E}$ und dem Strom $I$, dem spezifischen Widerstand $\\rho$ und den Abmessungen des Zylinders her.",
+  "Der Strom bei $t = 0$ ist $I_0$. Wie groß ist der Strom $I(t)$ für $t > 0$?"
+ ],
+ "A2": [
+  "Eine Mischung aus ${}^{32}\\mathrm{P}$ und ${}^{35}\\mathrm{S}$ (zwei in der biochemischen Forschung weit verbreitete Betastrahler) wird neben einen Detektor gestellt und zerfällt, wobei sich die folgenden Daten ergeben. Der Detektor ist für die von beiden Isotopen ausgesandten Betateilchen gleich empfindlich, und beide Isotope zerfallen in stabile Tochterkerne.\n\nSie sollten die Daten grafisch auswerten. Fehlerabschätzungen sind nicht erforderlich.\n\n| Tag | Aktivität | Tag | Aktivität | Tag | Aktivität |\n|---|---|---|---|---|---|\n| $0$ | $64557$ | $40$ | $12441$ | $200$ | $1121$ |\n| $5$ | $51714$ | $60$ | $6385$ | $250$ | $673$ |\n| $10$ | $41444$ | $80$ | $3855$ | $300$ | $467$ |\n| $20$ | $27020$ | $100$ | $2734$ | | |\n| $30$ | $18003$ | $150$ | $1626$ | | |",
+  "Bestimmen Sie die Halbwertszeit jedes Isotops. ${}^{35}\\mathrm{S}$ hat eine deutlich längere Halbwertszeit als ${}^{32}\\mathrm{P}$.",
+  "Bestimmen Sie das Verhältnis der Anzahl der ${}^{32}\\mathrm{P}$-Atome zur Anzahl der ${}^{35}\\mathrm{S}$-Atome in der ursprünglichen Probe."
+ ],
+ "A3": [
+  "Zwei Sterne, jeder mit der Masse $M$, im Abstand $d$ voneinander, umkreisen ihren gemeinsamen Schwerpunkt. Ein Planetoid der Masse $m$ ($m \\ll M$) bewegt sich entlang der Achse dieses Systems senkrecht zur Bahnebene.\n\n{{fig:figa3}}\n\nEs sei $T_p$ die Periode der harmonischen Schwingung des Planetoiden bei kleinen Auslenkungen aus dem Schwerpunkt entlang der $z$-Achse, und $T_s$ sei die Umlaufdauer der beiden Sterne. Bestimmen Sie das Verhältnis $T_p/T_s$.\n\nDiese Aufgabe wurde nach einer Aufgabe von French in *Newtonian Mechanics* gestaltet."
+ ],
+ "A4": [
+  "Eine Kartoffelkanone schießt eine Kartoffel horizontal durch einen einseitig offenen Zylinder mit der Querschnittsfläche $A$. Beim Abfeuern ruht das Kartoffelgeschoss, das Volumen zwischen dem Ende des Zylinders und der Kartoffel ist $V_0$, und der Druck des Gases in diesem Volumen ist $P_0$. Der Atmosphärendruck ist $P_{\\mathrm{atm}}$, wobei $P_0 > P_{\\mathrm{atm}}$. Das Gas im Zylinder ist zweiatomig; das bedeutet $C_{\\mathrm{v}} = 5R/2$ und $C_{\\mathrm{p}} = 7R/2$. Die Kartoffel bewegt sich so schnell durch den Zylinder, dass keine Wärme auf das Gas übertragen wird. Die Reibung zwischen Kartoffel und Lauf ist vernachlässigbar, und es entweicht kein Gas an der Kartoffel vorbei.\n\n{{fig:figa4}}\n\nDie Parameter $P_0$, $P_{\\mathrm{atm}}$, $V_0$ und $A$ sind fest, aber die Gesamtlänge $L$ des Laufs kann verändert werden.",
+  "Mit welcher maximalen kinetischen Energie $E_{\\mathrm{max}}$ kann die Kartoffel den Lauf verlassen? Geben Sie Ihre Antwort durch $P_0$, $P_{\\mathrm{atm}}$ und $V_0$ an.",
+  "Wie groß ist in diesem Fall die Länge $L$? Geben Sie Ihre Antwort durch $P_0$, $P_{\\mathrm{atm}}$, $V_0$ und $A$ an."
+ ],
+ "B1": [
+  "Eine Bowlingkugel und ein Golfball werden zusammen aus der Höhe $h$ auf eine ebene Fläche fallen gelassen. Die Bowlingkugel ist viel schwerer als der Golfball, und beide haben Radien, die viel kleiner als $h$ sind. Die Bowlingkugel stößt mit der Fläche zusammen und unmittelbar danach mit dem Golfball; die Kugeln werden so fallen gelassen, dass vor dem zweiten Stoß alle Bewegungen senkrecht verlaufen, und der Golfball trifft die Bowlingkugel unter einem Winkel $\\alpha$ von ihrem höchsten Punkt aus gemessen, wie im Diagramm gezeigt. Alle Stöße sind vollkommen elastisch, und zwischen Bowlingkugel und Golfball gibt es keine Oberflächenreibung.\n\n{{fig:figb1}}\n\nNach dem Stoß fliegt der Golfball ohne Luftwiderstand und landet in der Entfernung $l$. Die Höhe $h$ ist fest, aber $\\alpha$ kann verändert werden. Wie groß ist der maximal mögliche Wert von $l$, und bei welchem Winkel $\\alpha$ wird er erreicht?\n\nSie dürfen Ihre Ergebnisse als Dezimalzahlen angeben, denken Sie aber daran, dass Sie keine Grafik- oder Algebrafunktionen Ihres Taschenrechners verwenden dürfen."
+ ],
+ "B2": [
+  "Ein *elektrischer Dipol* besteht aus zwei Ladungen gleichen Betrags $q$ und entgegengesetzten Vorzeichens, die starr im Abstand $d$ voneinander gehalten werden. Das *Dipolmoment* ist definiert durch $p = qd$.\n\nBetrachten Sie nun zwei identische, entgegengesetzt ausgerichtete elektrische Dipole im Abstand $r$ voneinander, wie im Diagramm gezeigt.\n\n{{fig:figb2}}",
+  "Bei der Betrachtung der Wechselwirkung zwischen den Dipolen ist es zweckmäßig, den Nullpunkt der potentiellen Energie so zu wählen, dass die potentielle Energie null ist, wenn die Dipole sehr weit voneinander entfernt sind. Geben Sie mit dieser Konvention einen exakten Ausdruck für die potentielle Energie dieser Anordnung an, ausgedrückt durch $q$, $d$, $r$ und Naturkonstanten.",
+  "Nehmen Sie $d \\ll r$ an. Geben Sie eine Näherung Ihres Ausdrucks für die potentielle Energie in niedrigster Ordnung in $d$ an. Schreiben Sie diese Näherung nur durch $p$, $r$ und Naturkonstanten.",
+  "Welche Kraft (Betrag und Richtung) übt ein Dipol auf den anderen aus? Behalten Sie die Annahme $d \\ll r$ bei und geben Sie Ihr Ergebnis wieder nur durch $p$, $r$ und Naturkonstanten an.",
+  "Wie groß ist das von Dipol A erzeugte elektrische Feld in der Nähe von Dipol B? Behalten Sie die Annahme $d \\ll r$ bei und geben Sie Ihr Ergebnis nur durch $p$, $r$ und Naturkonstanten an."
+ ]
+}

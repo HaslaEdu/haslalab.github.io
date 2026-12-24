@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Un fil de longueur $\\ell$, de rayon $r_1$ et de résistivité $\\rho$ est enroulé en spires jointives, sur une seule couche, de manière à former un solénoïde de section circulaire de rayon $r_2$. On suppose que le solénoïde est idéal. Une tension continue $V$ est appliquée entre les extrémités du solénoïde.",
+  "Quelle est la norme du champ magnétique à l'intérieur du solénoïde ?",
+  "Quelle est l'inductance propre du solénoïde ?",
+  "Si l'on remplace la source de tension continue par une source alternative de tension efficace $V_{\\mathrm{rms}}$ et de fréquence $f$, quelle est l'intensité efficace $I_{\\mathrm{rms}}$ du courant dans le solénoïde ?"
+ ],
+ "A2": [
+  "Une particule se désintègre en deux photons, dont on observe qu'ils ont tous deux la fréquence $f$, l'un se déplaçant selon un angle $\\theta$ au-dessus de l'axe des $x$ positifs et l'autre selon un angle $\\theta$ au-dessous de l'axe des $x$ positifs. Voir le schéma ci-joint. L'énergie et la norme de la quantité de mouvement d'une particule relativiste de masse $m$ et de vitesse $v$ sont :\n{{fig:figa2}}\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$",
+  "Trouver la vitesse de la particule initiale.",
+  "Trouver la masse au repos de la particule initiale.",
+  "Quelles sont les fréquences des photons de désintégration dans le référentiel propre de la particule ? Quelles sont leurs directions de propagation dans ce référentiel propre ?"
+ ],
+ "A3": [
+  "Les quanta fondamentaux de longueur, de temps et de masse sont la longueur de Planck $\\lambda_{\\mathrm{P}}$, le temps de Planck $t_{\\mathrm{P}}$ et la masse de Planck $m_{\\mathrm{P}}$. En utilisant le fait qu'ils ne dépendent que de la constante de gravitation de Newton $G$, de la constante de Planck $h$ et de la vitesse de la lumière dans le vide $c$, et d'aucune autre constante, établir leurs expressions puis calculer leurs valeurs numériques."
+ ],
+ "A4": [
+  "Une tige de $0.75$ m a une masse linéique uniforme $\\lambda$. Une petite masse $m$ de volume négligeable est fixée à une extrémité de la tige. La tige munie de cette masse est placée dans un récipient contenant un fluide inconnu et, après avoir brièvement oscillé, s'immobilise dans sa position d'équilibre. À l'équilibre, elle flotte verticalement (extrémité portant la masse $m$ vers le bas), avec $2/3$ de sa longueur immergés. Si la tige était entièrement immergée, elle déplacerait $7.5\\times 10^{-4}\\ \\mathrm{kg}$ de fluide.",
+  "Quelle est la valeur maximale que peut avoir la masse $m$ ?",
+  "Quelle est la valeur minimale que peut avoir la masse $m$ ?",
+  "Esquisser un graphique représentant les valeurs de $\\lambda$ en fonction de $m$."
+ ],
+ "B1": [
+  "{{fig:figb1}}\n\nUn mince cerceau demi-circulaire de rayon $R$ et de masse $m$ oscille d'avant en arrière en roulant sans glisser sur une surface rugueuse. Le centre de masse de ce cerceau se trouve à une distance $2R/\\pi$ au-dessous de son centre de courbure lorsqu'il est dans sa position d'équilibre. Voir les schémas ci-dessus.",
+  "Quel est le moment d'inertie du cerceau demi-circulaire par rapport à son centre de masse ?",
+  "Trouver $T_{\\mathrm{no\\ slip}}$, la période des oscillations de faible amplitude. Négliger tous les termes d'ordre supérieur à un en l'angle d'oscillation $\\theta$.",
+  "Le cerceau oscille maintenant sur une surface sans frottement, avec une période d'oscillation $T_{\\mathrm{slip}}$. Négliger tous les termes d'ordre supérieur à un en l'angle d'oscillation $\\theta$. Trouver le rapport de $T_{\\mathrm{slip}}$ à $T_{\\mathrm{no\\ slip}}$."
+ ],
+ "B2": [
+  "{{fig:figb2a}}\n{{fig:figb2b}}\n\nUne charge totale $+Q$ est répartie uniformément dans le volume d'une sphère de rayon $R$. On retire la charge contenue dans une cavité sphérique de rayon $R/2$ centrée au point $z = R/2$ de l'axe z, et on la concentre en une charge ponctuelle $q$ placée au centre de la cavité. Voir la Fig. B1-1 ci-dessus.",
+  "Trouver la charge $q$ en fonction de $Q$.",
+  "Trouver le champ électrique en tout point de l'axe des $x$.",
+  "On retire maintenant la charge $q$, ce qui laisse la distribution de charges représentée sur la Fig. B2-2 ci-dessus. Trouver le champ électrique en tout point de l'axe des $z$.",
+  "Trouver le potentiel électrostatique en un point quelconque $x$, $y$, $z$ extérieur à la sphère de rayon $R$ représentée sur la Fig. B2-2 ci-dessus. On suppose que le potentiel est nul à une distance infinie des charges.",
+  "Très loin de la distribution de charges, le potentiel électrostatique peut s'écrire sous la forme suivante\n$$V = k\\left[\\frac{a}{r} + \\frac{\\vec b\\cdot\\vec r}{r^3} + \\dots\\right]$$\noù $r$ est la distance à l'origine, située au centre de la grande sphère. En utilisant votre résultat de la partie d) ci-dessus, déterminer la constante $a$ et le vecteur constant $\\vec b$. ($\\vec b$ est appelé moment dipolaire électrique.)",
+  "Interpréter $a$ et $\\vec b$ en termes d'un ensemble de charges ponctuelles et de leurs positions."
+ ]
+}

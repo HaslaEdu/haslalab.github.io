@@ -1,0 +1,9 @@
+{
+ "T1": [
+  "Khi một chùm laser cường độ lớn chiếu vào một tấm bán trong suốt, ánh sáng truyền qua có thể tự hội tụ tại một điểm phía sau tấm do vật liệu bị nung nóng không đồng đều. Hiệu ứng này, gọi là hiệu ứng thấu kính nhiệt, được quan sát thấy ở các vật liệu có chiết suất tăng theo nhiệt độ, đặc trưng bởi hệ số nhiệt quang dương $\\gamma = \\frac{dn}{dT}$.\n\nMột đĩa bán trong suốt có bán kính $a = 15.0\\ \\mathrm{mm}$, độ dày $b = 0.2\\ \\mathrm{mm}$ và hệ số hấp thụ quang học $A = 0.1$ được làm bằng vật liệu có độ dẫn nhiệt $k = 0.3\\ \\mathrm{W\\,m^{-1}\\,K^{-1}}$ và hệ số nhiệt quang $\\gamma = 2.5\\cdot 10^{-4}\\ \\mathrm{K^{-1}}$. Vành ngoài của đĩa tiếp xúc nhiệt với một giá đỡ kim loại hình tròn (không vẽ trên hình) được giữ ở nhiệt độ không đổi $T_{\\mathrm{h}} = 20^\\circ\\mathrm{C}$. Một chùm laser song song bán kính $\\sigma = 0.5\\ \\mathrm{mm}$ và công suất $P_{\\mathrm{L}} = 20\\ \\mathrm{mW}$ chiếu vuông góc vào tâm đĩa. Cường độ phân bố đều trên tiết diện của chùm.\n{{fig:fig1}}",
+  "Vẽ phác đồ thị định tính của phân bố nhiệt độ $T(r)$, trong đó $r$ là khoảng cách đến trục của chùm. Chỉ rõ trên đồ thị vùng được chiếu sáng $0 \\le r \\le \\sigma$ và vùng bên ngoài $\\sigma \\le r \\le a$.",
+  "Ở lân cận tâm đĩa, phân bố nhiệt độ có thể được biểu diễn bằng hàm bậc hai $T(r) = T_{\\mathrm{c}} + mr^2$. Tính các tham số $T_{\\mathrm{c}}$ và $m$.",
+  "Chứng tỏ rằng chùm sáng hội tụ tại một điểm và tìm khoảng cách $f$ từ điểm này đến đĩa. Nếu không tìm được $T_c$ và $m$ ở phần b), bạn có thể dùng chúng như các tham số trong đáp số cuối cùng.",
+  "Không xét sự giãn nở nhiệt của đĩa. Bỏ qua bức xạ nhiệt và sự trao đổi nhiệt giữa đĩa và không khí xung quanh. Giả sử chiết suất của không khí là $n_{\\mathrm{air}} = 1$."
+ ]
+}

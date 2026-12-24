@@ -1,0 +1,43 @@
+{
+ "A1": [
+  "Một vệ tinh khối lượng $m$ chuyển động trên quỹ đạo tròn bán kính $r$ quanh một ngôi sao khối lượng $M$.",
+  "Độ lớn động lượng $p$ của vệ tinh là bao nhiêu? Biểu diễn đáp số theo các đại lượng đã cho và các hằng số.",
+  "Trong các Phần b, c và d, bạn cần biểu diễn vectơ xung lượng $\\vec I$ theo vectơ động lượng ban đầu $\\vec p$ của vệ tinh.",
+  "Ta muốn truyền cho vệ tinh một xung lượng duy nhất có độ lớn nhỏ nhất có thể, làm cho nó thoát khỏi ngôi sao. Cần xung lượng $\\vec I_e$ bằng bao nhiêu?",
+  "Ta muốn truyền cho vệ tinh một xung lượng duy nhất có độ lớn nhỏ nhất có thể, làm cho nó lao vào ngôi sao. Cần xung lượng $\\vec I_{C0}$ bằng bao nhiêu nếu bỏ qua bán kính của ngôi sao?",
+  "Giả sử ngôi sao có bán kính $R$. Bây giờ cần xung lượng $\\vec I_{CR}$ bằng bao nhiêu để làm vệ tinh lao vào ngôi sao? Đáp số của bạn cũng cần chứa tỉ số $r/R$."
+ ],
+ "A2": [
+  "Tất cả các ô được đánh số đều biểu diễn điện trở. Mỗi điện trở có giá trị $R$.\n{{fig:figa2}}",
+  "Điện trở tương đương giữa hai điểm A và C là bao nhiêu?",
+  "Điện trở tương đương giữa hai điểm A và B là bao nhiêu?"
+ ],
+ "A3": [
+  "{{fig:figa3a}}\n{{fig:figa3b}}\n\nMột tấm dẫn điện trải rộng vô hạn theo các phương $x$ và $y$ và có độ dày $L$ theo phương $z$ như trên Hình a ở trên. Tấm có tâm tại $z = 0$ và mang mật độ dòng điện đều $\\vec J = J\\hat i$, trong đó $\\hat i$, $\\hat j$ và $\\hat k$ lần lượt là các vectơ đơn vị theo các phương $x$, $y$ và $z$.",
+  "Tìm từ trường $\\vec B$ tại mọi điểm.",
+  "Một khung dây hình vuông cạnh $a$ được đặt ở khoảng cách $b$ phía trên tấm (như trên Hình b ở trên). Khung có vectơ pháp tuyến đơn vị $\\hat n = \\cos\\theta\\hat i + \\sin\\theta\\hat j$ và có dòng điện $I$ chạy qua. (Hình b biểu diễn trường hợp đặc biệt $\\theta = 0$.) Hợp lực và mômen lực tổng hợp tác dụng lên khung theo $\\theta$ là bao nhiêu?",
+  "Bây giờ ngắt dòng điện $I$ khỏi khung dây mô tả ở trên, và mật độ dòng điện trong tấm $\\vec J = J\\hat i$ được giảm về không trong thời gian $T$. Dây dùng để làm khung có điện trở trên một đơn vị chiều dài là $S$. Có bao nhiêu điện tích chạy qua mỗi tiết diện của dây khung do sự giảm mật độ dòng điện?"
+ ],
+ "A4": [
+  "Một khí lý tưởng có nhiệt dung mol đẳng áp $C_P = 41.9\\ \\mathrm{J/(mol\\cdot K)}$ và nhiệt dung mol đẳng tích $C_V = 33.5\\ \\mathrm{J/(mol\\cdot K)}$. Một mẫu $0.100$ mol khí này thực hiện chu trình kèm theo. Quá trình $1\\to2$ là đẳng áp (áp suất không đổi), $2\\to3$ là đoạn nhiệt (không có nhiệt đi vào hay đi ra), và $3\\to1$ là đẳng nhiệt (nhiệt độ không đổi).\n$T_1 = 300\\ \\mathrm{K}$, $T_2 = 400\\ \\mathrm{K}$\n$V_1 = 0.0118\\ \\mathrm{m^3}$, $V_2 = 0.0157\\ \\mathrm{m^3}$\n{{fig:figa4}}",
+  "Tìm công do khí thực hiện trong mỗi quá trình ($W_{1\\to2}$, $W_{2\\to3}$ và $W_{3\\to1}$).",
+  "Hiệu suất của chu trình này là bao nhiêu?"
+ ],
+ "B1": [
+  "Trong cơ học cổ điển, động năng $K$, động lượng $p$ và khối lượng $m$ của một hạt liên hệ với nhau bởi $K = \\frac{p^2}{2m}$. Hãy thiết lập mối liên hệ giữa năng lượng toàn phần $E$, động lượng $p$ và khối lượng $m$ của một hạt trong thuyết tương đối hẹp.\n\nGợi ý: Biểu diễn $E^2$ theo $p^2$. Ngoài $m$, biểu thức cũng có thể chứa $c$.",
+  "Các biểu thức tương đối tính của năng lượng toàn phần $E$ và động lượng $p$ của một hạt khối lượng $m$ chuyển động với tốc độ $v$ là\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$\nHạt A (khối lượng $1000\\ \\mathrm{MeV}/c^2$) đứng yên tại tâm của một đầu dò gamma hình cầu, đầu dò này bao quanh hoàn toàn hạt A trừ một lỗ nhỏ. Ta gia tốc hạt B (khối lượng $500\\ \\mathrm{MeV}/c^2$) đến năng lượng toàn phần $700\\ \\mathrm{MeV}$, cho nó đi qua lỗ về phía hạt A. Khi hai hạt va chạm, một hạt duy nhất ở trạng thái kích thích có khối lượng chưa biết, $\\mathrm{C^*}$, được tạo thành. $\\mathrm{C^*}$ nhanh chóng phân rã về trạng thái không kích thích C (khối lượng $1300\\ \\mathrm{MeV}/c^2$), phát ra một tia gamma duy nhất.",
+  "Tìm khối lượng của $\\mathrm{C^*}$.",
+  "Nếu tia gamma được phát ra theo hướng thẳng ra xa lỗ, đầu dò ghi được năng lượng bằng bao nhiêu?",
+  "Thí nghiệm được lặp lại, và đầu dò ghi được năng lượng $300\\ \\mathrm{MeV}$. Hạt C và tia gamma bay ra theo các góc nào? Giả sử $\\mathrm{C^*}$ phân rã tại tâm đầu dò. Quy ước góc $0$ là hướng thẳng ra xa lỗ, và góc $\\pi$ là hướng thẳng về phía lỗ."
+ ],
+ "B2": [
+  "Một bình hình cầu bán kính $R$ chứa đầy một chất lỏng nhẹ, không nén được, mang mật độ điện tích đều $\\rho$. Một điểm bên trong bình được mô tả bởi $\\vec r = r\\hat r = x\\hat i + y\\hat j + z\\hat k$, trong đó gốc tọa độ ở tâm bình và $\\hat r$, $\\hat i$, $\\hat j$ và $\\hat k$ lần lượt là các vectơ đơn vị theo phương bán kính, phương $x$, $y$ và $z$.",
+  "Tìm điện trường tĩnh bên trong bình.",
+  "Một lượng nhỏ chất lỏng được thay bằng một quả cầu nhỏ không tích điện có khối lượng riêng $\\delta$ lớn hơn rất, rất nhiều so với khối lượng riêng của chất lỏng. Không có trường hấp dẫn. Bỏ qua sự mất năng lượng do lực cản, và bỏ qua mọi từ trường do chất lỏng chuyển động tạo ra. Giả sử tại thời điểm $t = 0$ quả cầu được thả từ trạng thái nghỉ tại $\\vec r_0 = x_0\\hat i$, $x_0 < R$. $\\vec r(t)$ bằng bao nhiêu?",
+  "Làm lại Phần b, nếu có một trường hấp dẫn đều $\\vec g = g\\hat i$. Giả sử $g$ đủ nhỏ để quả cầu không chạm vào thành bình.",
+  "Trường hấp dẫn bên ngoài được loại bỏ, và quả cầu lại được đặt tại $\\vec r_0 = x_0\\hat i$. Tuy nhiên, bây giờ ta cho quả cầu bắt đầu chuyển động với một vận tốc khác không $\\vec v_0 = v_0\\hat j$.",
+  "Quỹ đạo của quả cầu là gì (trước khi nó chạm thành bình, nếu có)? Tức là, mối liên hệ không phụ thuộc thời gian giữa tọa độ $x$ và $y$ của quả cầu là gì? Hãy nêu tên của quỹ đạo này, ví dụ đường thẳng, parabol, đường xoắn ốc…",
+  "Quả cầu có thể tránh chạm vào thành bình không? Nếu có, cần (những) điều kiện gì, nếu có, đối với $x_0$ và $v_0$?",
+  "Nếu bạn trả lời “có”, quỹ đạo của quả cầu có tuần hoàn khi nó tránh được thành bình không, và nếu có thì chu kỳ là bao nhiêu? Nếu bạn trả lời “không”, thời gian tối đa có thể trôi qua trước khi nó chạm thành bình là bao nhiêu?"
+ ]
+}

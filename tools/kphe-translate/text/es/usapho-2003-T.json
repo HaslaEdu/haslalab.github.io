@@ -1,0 +1,43 @@
+{
+ "A1": [
+  "Un satélite de masa $m$ describe una órbita circular de radio $r$ alrededor de una estrella de masa $M$.",
+  "¿Cuál es el módulo del momento lineal $p$ del satélite? Exprese su respuesta en función de las magnitudes dadas y de constantes.",
+  "En los apartados b, c y d debe expresar el vector impulso $\\vec I$ en función del vector momento lineal original del satélite $\\vec p$.",
+  "Queremos dar al satélite un único impulso del menor módulo posible que haga que escape de la estrella. ¿Qué impulso $\\vec I_e$ es necesario?",
+  "Queremos dar al satélite un único impulso del menor módulo posible que haga que choque contra la estrella. ¿Qué impulso $\\vec I_{C0}$ es necesario si se desprecia el radio de la estrella?",
+  "Suponga que la estrella tiene radio $R$. ¿Qué impulso $\\vec I_{CR}$ es necesario ahora para que el satélite choque contra la estrella? Su respuesta debe incluir también la razón $r/R$."
+ ],
+ "A2": [
+  "Todas las cajas numeradas representan resistencias. Cada una tiene resistencia $R$.\n{{fig:figa2}}",
+  "¿Cuál es la resistencia equivalente entre los puntos A y C?",
+  "¿Cuál es la resistencia equivalente entre los puntos A y B?"
+ ],
+ "A3": [
+  "{{fig:figa3a}}\n{{fig:figa3b}}\n\nUna placa conductora tiene extensión infinita en las direcciones $x$ e $y$ y espesor $L$ en la dirección $z$, como se muestra en la figura a de arriba. La placa está centrada en $z = 0$ y transporta una densidad de corriente uniforme $\\vec J = J\\hat i$, donde $\\hat i$, $\\hat j$ y $\\hat k$ son vectores unitarios en las direcciones $x$, $y$ y $z$, respectivamente.",
+  "Encuentre el campo magnético $\\vec B$ en todos los puntos.",
+  "Se coloca una espira cuadrada de alambre de lado $a$ a una distancia $b$ por encima de la placa (como se muestra en la figura b de arriba). La espira tiene vector normal unitario $\\hat n = \\cos\\theta\\hat i + \\sin\\theta\\hat j$ y por ella circula una corriente aplicada $I$. (La figura b representa el caso particular $\\theta = 0$.) ¿Cuáles son la fuerza neta y el momento neto sobre la espira en función de $\\theta$?",
+  "Ahora se suprime la corriente aplicada $I$ de la espira descrita arriba y la densidad de corriente en la placa $\\vec J = J\\hat i$ se reduce a cero a lo largo de un tiempo $T$. El alambre con el que está construida la espira tiene una resistencia por unidad de longitud $S$. ¿Cuánta carga atraviesa cada sección transversal del alambre de la espira debido a la reducción de la densidad de corriente?"
+ ],
+ "A4": [
+  "Un gas ideal tiene una capacidad calorífica molar a presión constante $C_P = 41.9\\ \\mathrm{J/(mol\\cdot K)}$ y una capacidad calorífica molar a volumen constante $C_V = 33.5\\ \\mathrm{J/(mol\\cdot K)}$. Una muestra de $0.100$-mol de este gas recorre el ciclo adjunto. El proceso $1\\to2$ es isobárico (presión constante), $2\\to3$ es adiabático (no entra ni sale calor) y $3\\to1$ es isotérmico (temperatura constante).\n$T_1 = 300\\ \\mathrm{K}$, $T_2 = 400\\ \\mathrm{K}$\n$V_1 = 0.0118\\ \\mathrm{m^3}$, $V_2 = 0.0157\\ \\mathrm{m^3}$\n{{fig:figa4}}",
+  "Encuentre el trabajo realizado por el gas en cada proceso ($W_{1\\to2}$, $W_{2\\to3}$ y $W_{3\\to1}$).",
+  "¿Cuál es el rendimiento de este ciclo?"
+ ],
+ "B1": [
+  "En mecánica clásica, la energía cinética $K$, el momento lineal $p$ y la masa $m$ de una partícula están relacionados por $K = \\frac{p^2}{2m}$. Deduzca la relación entre la energía total $E$, el momento lineal $p$ y la masa $m$ de una partícula en relatividad especial.\n\nPista: Exprese $E^2$ en función de $p^2$. Además de $m$, la expresión también puede incluir $c$.",
+  "Las expresiones relativistas de la energía total $E$ y del momento lineal $p$ de una partícula de masa $m$ que se mueve con rapidez $v$ son\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$\nLa partícula A (masa $1000\\ \\mathrm{MeV}/c^2$) está en reposo en el centro de un detector esférico de rayos gamma, que la rodea por completo salvo por un pequeño orificio. Aceleramos la partícula B (masa $500\\ \\mathrm{MeV}/c^2$) hasta una energía total de $700\\ \\mathrm{MeV}$ y la enviamos a través del orificio hacia la partícula A. Cuando las partículas chocan, se produce una única partícula excitada de masa desconocida, $\\mathrm{C^*}$. $\\mathrm{C^*}$ se desexcita rápidamente a su estado no excitado, C (masa $1300\\ \\mathrm{MeV}/c^2$), emitiendo un único rayo gamma.",
+  "Encuentre la masa de $\\mathrm{C^*}$.",
+  "Si el rayo gamma se emite en sentido directamente opuesto al orificio, ¿qué energía registra el detector?",
+  "Se repite el experimento y el detector registra una energía de $300\\ \\mathrm{MeV}$. ¿Con qué ángulos salieron la partícula C y el rayo gamma? Suponga que $\\mathrm{C^*}$ se desintegra en el centro del detector. Tome el ángulo $0$ como la dirección que se aleja directamente del orificio, y el ángulo $\\pi$ como la dirección que apunta directamente hacia el orificio."
+ ],
+ "B2": [
+  "Un recipiente esférico de radio $R$ está lleno de un fluido ligero e incompresible con densidad de carga uniforme $\\rho$. Describimos un punto dentro del recipiente mediante $\\vec r = r\\hat r = x\\hat i + y\\hat j + z\\hat k$, donde el origen está en el centro del recipiente y $\\hat r$, $\\hat i$, $\\hat j$ y $\\hat k$ son vectores unitarios en las direcciones radial, $x$, $y$ y $z$, respectivamente.",
+  "Encuentre el campo electrostático dentro del recipiente.",
+  "Una pequeña cantidad de fluido se sustituye por una pequeña bola sin carga de densidad de masa $\\delta$, muchísimo mayor que la densidad del fluido. No hay campo gravitatorio. Ignore la pérdida de energía por arrastre e ignore cualquier campo magnético creado por el fluido en movimiento. Suponga que en el instante $t = 0$ la bola se suelta desde el reposo en $\\vec r_0 = x_0\\hat i$, $x_0 < R$. ¿Cuánto vale $\\vec r(t)$?",
+  "Repita el apartado b si hay un campo gravitatorio uniforme $\\vec g = g\\hat i$. Suponga que $g$ es lo bastante pequeño para que la bola no choque con la pared del recipiente.",
+  "Se elimina el campo gravitatorio externo y la bola se coloca de nuevo en $\\vec r_0 = x_0\\hat i$. Ahora, sin embargo, la bola parte con una velocidad no nula $\\vec v_0 = v_0\\hat j$.",
+  "¿Cuál es la trayectoria de la bola (antes de chocar con la pared, si llega a hacerlo)? Es decir, ¿cuál es la relación, independiente del tiempo, entre las coordenadas $x$ e $y$ de la bola? Dé el nombre de esta trayectoria, p. ej., línea recta, parábola, espiral…",
+  "¿Es posible que la bola no llegue a tocar la pared del recipiente? En caso afirmativo, ¿qué condición o condiciones, si las hay, deben cumplir $x_0$ y $v_0$?",
+  "Si respondió “sí”, ¿es periódica la órbita de la bola cuando no toca la pared y, en tal caso, cuál es el período? Si respondió “no”, ¿cuál es el tiempo máximo que puede transcurrir antes de que choque con la pared?"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "A1": [
+  "*Lấy cảm hứng từ: http://www.wired.com/wiredscience/2012/04/a-leaning-motorcycle-on-a-vertical-wall/*\n\nMột người đi xe đạp một bánh có tổng chiều cao $h$ chạy quanh một đường tròn bán kính $R$ trong khi nghiêng vào phía trong một góc $\\theta$ so với phương thẳng đứng. Gia tốc trọng trường là $g$.",
+  "Giả sử $h \\ll R$. Người đi xe đạp một bánh phải duy trì tốc độ góc $\\omega$ bằng bao nhiêu?",
+  "Bây giờ mô hình hóa người đi xe đạp một bánh như một thanh đồng chất dài $h$, trong đó $h$ nhỏ hơn $R$ nhưng không phải là không đáng kể. Mô hình chính xác hơn này đưa vào một hiệu chỉnh cho kết quả trước. Biểu thức mới của tốc độ góc $\\omega$ là gì? Giả sử thanh luôn nằm trong mặt phẳng tạo bởi phương thẳng đứng và phương bán kính, và $R$ được đo từ tâm đường tròn đến điểm tiếp xúc với mặt đất."
+ ],
+ "A2": [
+  "Một máy điều hòa không khí trong phòng được mô hình hóa như một động cơ nhiệt chạy ngược: một nhiệt lượng $Q_L$ được hấp thụ từ căn phòng ở nhiệt độ $T_L$ vào các ống làm lạnh chứa một chất khí công tác; khí này được nén đoạn nhiệt đến nhiệt độ $T_H$; khí được nén đẳng nhiệt trong một ống xoắn *bên ngoài* ngôi nhà, tỏa ra một nhiệt lượng $Q_H$; khí giãn nở đoạn nhiệt trở về nhiệt độ $T_L$; và chu trình lặp lại. Một năng lượng $W$ được cung cấp cho hệ trong mỗi chu trình thông qua một máy bơm điện. Mô hình này mô tả máy điều hòa có hiệu suất tốt nhất có thể.\n\n{{fig:figa2}}\n\nGiả sử nhiệt độ không khí bên ngoài là $T_H$ và nhiệt độ không khí bên trong là $T_L$. Máy điều hòa tiêu thụ công suất điện $P$. Giả sử không khí đủ khô để không có sự ngưng tụ hơi nước trong các ống làm lạnh của máy điều hòa. Ở áp suất khí quyển bình thường, nước sôi ở $373\\ \\mathrm{K}$ và đóng băng ở $273\\ \\mathrm{K}$.",
+  "Thiết lập biểu thức tốc độ lấy nhiệt cực đại ra khỏi căn phòng theo các nhiệt độ không khí $T_H$, $T_L$ và công suất tiêu thụ $P$ của máy điều hòa. Lời giải của bạn phải đề cập đến các biến thiên entropy xảy ra trong chu trình Carnot để được điểm tối đa cho phần này.",
+  "Căn phòng được cách nhiệt, nhưng nhiệt vẫn truyền vào phòng với tốc độ $R = k\\Delta T$, trong đó $\\Delta T$ là hiệu nhiệt độ giữa bên trong và bên ngoài căn phòng và $k$ là một hằng số. Tìm nhiệt độ thấp nhất có thể của căn phòng theo $T_H$, $k$ và $P$.",
+  "Một căn phòng điển hình có giá trị $k = 173\\ \\mathrm{W/^\\circ C}$. Nếu nhiệt độ bên ngoài là $40^\\circ\\mathrm{C}$, máy điều hòa phải có công suất tối thiểu bằng bao nhiêu để hạ nhiệt độ bên trong xuống $25^\\circ\\mathrm{C}$?"
+ ],
+ "A3": [
+  "Khi nghiên cứu các bài toán trong thuyết tương đối hẹp, đại lượng thường quan trọng nhất là khoảng bất biến $\\Delta s$ giữa hai sự kiện, trong đó $\\Delta s$ được định nghĩa bởi\n\n$$(\\Delta s)^2 = (c\\Delta t)^2 - \\left[(\\Delta x)^2 + (\\Delta y)^2 + (\\Delta z)^2\\right]$$\n\nvới $c = 3\\times 10^{8}\\ \\mathrm{m/s}$ là tốc độ ánh sáng.¹\n\n¹ Chúng ta dùng quy ước mà Einstein đã dùng",
+  "Xét chuyển động của một vật được ném với tốc độ ban đầu $v_0$ theo góc $\\theta_0$ phía trên phương ngang. Giả sử gia tốc rơi tự do $g$ không đổi trong suốt chuyển động của vật.",
+  "Thiết lập biểu thức khoảng bất biến của vật theo thời gian $t$ tính từ lúc ném, giả sử vật được ném tại $t = 0$. Biểu diễn đáp số theo một số hoặc tất cả các đại lượng $\\theta_0$, $v_0$, $c$, $g$ và $t$.",
+  "Bán kính cong của quỹ đạo một vật có thể được ước tính bằng cách giả sử quỹ đạo là một phần của đường tròn, xác định khoảng cách giữa hai điểm đầu mút, và đo độ cao lớn nhất so với đường thẳng nối hai điểm đầu mút. Giả sử ta hiểu \"khoảng cách\" theo nghĩa \"khoảng bất biến\" như định nghĩa ở trên, tìm bán kính cong của quỹ đạo vật theo một số hoặc tất cả các đại lượng $\\theta_0$, $v_0$, $c$ và $g$. Giả sử vật rơi xuống ở cùng độ cao với điểm ném, và giả sử chuyển động *không* phải là tương đối tính, tức là $v_0 \\ll c$, và có thể bỏ qua các số hạng chứa $v/c$ so với các số hạng không chứa nó.",
+  "Một con tàu vũ trụ ở xa mọi khối lượng hấp dẫn đang tăng tốc theo chiều dương trục $x$ với gia tốc không đổi $g$, đo bởi một người ở *bên trong* tàu. Phi hành gia Fred ở đầu bên phải của tàu chĩa một bút laser về phía một người ngoài hành tinh ở đầu bên trái của tàu. Hai người cách nhau một khoảng $d$ sao cho $dg \\ll c^2$; có thể bỏ qua các số hạng dạng $(dg/c^2)^2$.",
+  "Vẽ phác đồ thị chuyển động của cả Fred và người ngoài hành tinh trên giản đồ không–thời gian cho sẵn trong tờ trả lời. Đồ thị *không* cần vẽ đúng tỉ lệ. Lưu ý rằng $t$ và $x$ được đổi chỗ so với đồ thị thông thường. Giả sử tàu có vận tốc $v = 0$ tại thời điểm $t = 0$ và nằm tại vị trí $x = 0$. Chỉ rõ mọi đường tiệm cận và hệ số góc của các đường tiệm cận đó.",
+  "Nếu tần số của bút laser do Fred đo được là $f_1$, hãy xác định tần số của bút laser mà người ngoài hành tinh quan sát được. Có thể giả sử hợp lý rằng $f_1 \\gg c/d$."
+ ],
+ "A4": [
+  "Một điện tích điểm dương $q$ nằm bên trong một vỏ cầu dẫn điện rỗng trung hòa. Vỏ có bán kính trong $a$ và bán kính ngoài $b$; $b - a$ không phải là không đáng kể. Tâm của vỏ nằm tại gốc tọa độ.\n\n{{fig:figa4}}",
+  "Giả sử điện tích điểm $q$ nằm tại gốc tọa độ, ở chính tâm của vỏ.",
+  "Xác định độ lớn điện trường bên ngoài vỏ dẫn điện tại $x = b$.",
+  "Vẽ phác đồ thị độ lớn điện trường dọc theo trục $x$ trên tờ trả lời cho sẵn.",
+  "Xác định điện thế tại $x = a$.",
+  "Vẽ phác đồ thị điện thế dọc theo trục $x$ trên tờ trả lời cho sẵn.",
+  "Giả sử bây giờ điện tích điểm $q$ nằm trên trục $x$ tại điểm $x = 2a/3$.",
+  "Xác định độ lớn điện trường bên ngoài vỏ dẫn điện tại $x = b$.",
+  "Vẽ phác đồ thị độ lớn điện trường dọc theo trục $x$ trên tờ trả lời cho sẵn.",
+  "Xác định điện thế tại $x = a$.",
+  "Vẽ phác đồ thị điện thế dọc theo trục $x$ trên tờ trả lời cho sẵn.",
+  "Vẽ phác hình biểu diễn các đường sức điện (nếu có) ở bên trong khoang, trong lớp vỏ và bên ngoài vỏ dẫn điện trên tờ trả lời cho sẵn. Bạn cần vẽ ít nhất tám đường sức trong mỗi vùng riêng biệt có điện trường khác không."
+ ],
+ "B1": [
+  "Một khối khối lượng $M$ được khoan một lỗ xuyên qua sao cho một quả cầu khối lượng $m$ có thể đi vào theo phương ngang rồi đi qua khối và ra ngoài theo phương thẳng đứng hướng lên. Quả cầu và khối nằm trên một mặt phẳng không ma sát; khối ban đầu đứng yên.\n\n{{fig:figb1}}",
+  "Xét tình huống quả cầu đang chuyển động theo phương ngang với tốc độ $v_0$. Quả cầu đi vào khối và bị bắn ra từ đỉnh khối. Giả sử không có mất mát do ma sát khi quả cầu đi qua khối, và quả cầu lên đến độ cao lớn hơn rất nhiều so với kích thước của khối. Sau đó quả cầu rơi trở về độ cao của khối, đi vào lỗ ở đỉnh rồi bị bắn ra từ lỗ bên hông. Xác định thời gian $t$ để quả cầu trở về vị trí xảy ra va chạm ban đầu theo tỉ số khối lượng $\\beta = M/m$, tốc độ $v_0$ và gia tốc rơi tự do $g$.",
+  "Bây giờ xét đến ma sát. Quả cầu có mômen quán tính $I = \\frac{2}{5}mr^2$ và ban đầu không quay. Khi đi vào lỗ trong khối, nó cọ xát vào một mặt sao cho khi bị bắn ra phía trên, quả cầu lăn không trượt. Quả cầu lên đến độ cao bao nhiêu so với khối?"
+ ],
+ "B2": [
+  "Trong các phần a và b của bài toán này, giả sử các vận tốc $v$ rất nhỏ so với tốc độ ánh sáng $c$, và do đó bỏ qua sự co độ dài hay sự giãn thời gian tương đối tính.",
+  "Một tấm phẳng vô hạn tích điện đều có mật độ điện tích mặt $\\sigma$ và có độ dày vô cùng nhỏ. Tấm nằm trong mặt phẳng $xy$.",
+  "Giả sử tấm đứng yên, xác định điện trường $\\vec{\\mathbf{E}}$ (độ lớn và hướng) ở phía trên và phía dưới tấm.",
+  "Giả sử tấm chuyển động với vận tốc $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{x}}$ (song song với tấm), xác định điện trường $\\vec{\\mathbf{E}}$ (độ lớn và hướng) ở phía trên và phía dưới tấm.",
+  "Giả sử tấm chuyển động với vận tốc $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{x}}$, xác định từ trường $\\vec{\\mathbf{B}}$ (độ lớn và hướng) ở phía trên và phía dưới tấm.",
+  "Giả sử tấm chuyển động với vận tốc $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$ (vuông góc với tấm), xác định điện trường $\\vec{\\mathbf{E}}$ (độ lớn và hướng) ở phía trên và phía dưới tấm.",
+  "Giả sử tấm chuyển động với vận tốc $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$, xác định từ trường $\\vec{\\mathbf{B}}$ (độ lớn và hướng) ở phía trên và phía dưới tấm.",
+  "Trong một vùng nào đó chỉ tồn tại điện trường $\\vec{\\mathbf{E}} = E_x \\hat{\\mathbf{x}} + E_y \\hat{\\mathbf{y}} + E_z \\hat{\\mathbf{z}}$ (và không có từ trường) đo bởi một người quan sát đứng yên. Điện trường và từ trường $\\vec{\\mathbf{E}}'$ và $\\vec{\\mathbf{B}}'$ đo bởi những người quan sát chuyển động có thể được xác định hoàn toàn từ giá trị tại chỗ của $\\vec{\\mathbf{E}}$, bất kể cấu hình điện tích nào đã tạo ra nó.",
+  "Điện trường $\\vec{\\mathbf{E}}'$ đo bởi một người quan sát chuyển động với vận tốc $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$ là bao nhiêu?",
+  "Từ trường $\\vec{\\mathbf{B}}'$ đo bởi một người quan sát chuyển động với vận tốc $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$ là bao nhiêu?",
+  "Một dây dẫn dài vô hạn nằm trên trục $z$ gồm các điện tích dương có mật độ điện tích dài $\\lambda$ đứng yên, và các điện tích âm có mật độ điện tích dài $-\\lambda$ chuyển động với tốc độ $v$ theo phương $z$.",
+  "Xác định điện trường $\\vec{\\mathbf{E}}$ (độ lớn và hướng) tại các điểm bên ngoài dây.",
+  "Xác định từ trường $\\vec{\\mathbf{B}}$ (độ lớn và hướng) tại các điểm bên ngoài dây.",
+  "Bây giờ xét một người quan sát chuyển động với tốc độ $v$ song song với trục $z$ sao cho các điện tích âm có vẻ như đứng yên. Có một sự đối xứng giữa điện trường và từ trường sao cho một biến thể của đáp số phần b có thể áp dụng cho từ trường trong phần này. Bạn sẽ cần thay hằng số nhân bằng một hằng số có thứ nguyên đúng và đổi dấu. Dùng điều này để tìm và mô tả điện trường do người quan sát chuyển động đo được, và nhận xét về kết quả của bạn. (Một số hiểu biết về thuyết tương đối hẹp có thể giúp bạn kiểm tra hướng của kết quả, nhưng không cần thiết để có được đáp số đúng.)"
+ ]
+}

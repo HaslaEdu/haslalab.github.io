@@ -1,0 +1,9 @@
+{
+ "T2": [
+  "Un resistor está hecho de un material que experimenta una transición de fase, de modo que su resistencia toma uno de dos valores: $R_1$ si su temperatura es menor que $T_c$, y $R_2 > R_1$ si la temperatura es mayor que $T_c$.\\n\\n{{fig:fig2}}",
+  "Este resistor se conecta a una fuente de tensión a través de una bobina de inductancia $L$. Resulta que si la tensión aplicada $V$ está entre dos valores críticos, $V_1 < V < V_2$, la temperatura del resistor empieza a oscilar. Suponga que (i) el flujo de calor $P$ del resistor al medio ambiente viene dado por $P = \\alpha(T - T_0)$, donde $\\alpha$ es una constante, $T$ denota la temperatura del resistor y $T_0$ es la temperatura ambiente; (ii) el tamaño geométrico del resistor es tan pequeño que alcanza el equilibrio térmico mucho más rápido que el tiempo característico $L/R_2$.",
+  "Exprese $V_1$ y $V_2$ en función de los demás parámetros definidos arriba.",
+  "Suponiendo que $V_1 < V < V_2$, esboce cualitativamente cómo depende la temperatura del resistor $T$ del tiempo $t$, y halle el cociente $(T_{\\max} - T_0)/(T_{\\min} - T_0)$, donde $T_{\\max}$ y $T_{\\min}$ denotan los valores máximo y mínimo de $T$, respectivamente.",
+  "Halle el periodo de las oscilaciones si $V = \\sqrt{V_1V_2}$ y $R_2 = 16R_1$."
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "A1": [
+  "*Terinspirasi oleh: http://www.wired.com/wiredscience/2012/04/a-leaning-motorcycle-on-a-vertical-wall/*\n\nSeorang pengendara sepeda roda satu dengan tinggi total $h$ mengelilingi lintasan lingkaran berjari-jari $R$ sambil condong ke dalam dengan sudut $\\theta$ terhadap vertikal. Percepatan gravitasi adalah $g$.",
+  "Misalkan $h \\ll R$. Kecepatan sudut $\\omega$ berapakah yang harus dipertahankan pengendara?",
+  "Sekarang modelkan pengendara sebagai batang homogen sepanjang $h$, dengan $h$ lebih kecil daripada $R$ tetapi tidak dapat diabaikan. Model yang diperhalus ini memberikan koreksi terhadap hasil sebelumnya. Bagaimanakah rumus baru untuk kecepatan sudut $\\omega$? Anggaplah batang tetap berada pada bidang yang dibentuk oleh arah vertikal dan arah radial, dan $R$ diukur dari pusat lingkaran ke titik kontak dengan tanah."
+ ],
+ "A2": [
+  "Sebuah pendingin ruangan (AC) dimodelkan sebagai mesin kalor yang bekerja terbalik: sejumlah kalor $Q_L$ diserap dari ruangan bersuhu $T_L$ ke dalam kumparan pendingin yang berisi gas kerja; gas ini dimampatkan secara adiabatik hingga bersuhu $T_H$; gas dimampatkan secara isotermal dalam kumparan di *luar* rumah, sambil melepaskan sejumlah kalor $Q_H$; gas memuai secara adiabatik kembali ke suhu $T_L$; dan siklus berulang. Sejumlah energi $W$ dimasukkan ke dalam sistem setiap siklus melalui sebuah pompa listrik. Model ini menggambarkan pendingin ruangan dengan efisiensi terbaik yang mungkin.\n\n{{fig:figa2}}\n\nAnggaplah suhu udara luar adalah $T_H$ dan suhu udara dalam adalah $T_L$. Unit pendingin ruangan mengonsumsi daya listrik $P$. Anggaplah udara cukup kering sehingga tidak terjadi pengembunan air di dalam kumparan pendingin. Air mendidih pada $373\\ \\mathrm{K}$ dan membeku pada $273\\ \\mathrm{K}$ pada tekanan atmosfer normal.",
+  "Turunkan rumus laju maksimum kalor yang dikeluarkan dari ruangan dinyatakan dalam suhu udara $T_H$, $T_L$, dan daya yang dikonsumsi pendingin ruangan $P$. Penurunan Anda harus merujuk pada perubahan entropi yang terjadi dalam siklus Carnot agar mendapat nilai penuh untuk bagian ini.",
+  "Ruangan diisolasi, tetapi kalor tetap masuk ke dalam ruangan dengan laju $R = k\\Delta T$, dengan $\\Delta T$ beda suhu antara bagian dalam dan bagian luar ruangan dan $k$ suatu konstanta. Tentukan suhu ruangan terendah yang mungkin dinyatakan dalam $T_H$, $k$, dan $P$.",
+  "Sebuah ruangan biasa memiliki nilai $k = 173\\ \\mathrm{W/^\\circ C}$. Jika suhu luar $40^\\circ\\mathrm{C}$, berapakah daya minimum yang harus dimiliki pendingin ruangan untuk menurunkan suhu dalam ruangan hingga $25^\\circ\\mathrm{C}$?"
+ ],
+ "A3": [
+  "Dalam mempelajari soal-soal relativitas khusus, besaran yang sering paling penting adalah jarak invarian $\\Delta s$ antara dua peristiwa, dengan $\\Delta s$ didefinisikan oleh\n\n$$(\\Delta s)^2 = (c\\Delta t)^2 - \\left[(\\Delta x)^2 + (\\Delta y)^2 + (\\Delta z)^2\\right]$$\n\ndengan $c = 3\\times 10^{8}\\ \\mathrm{m/s}$ kelajuan cahaya.¹\n\n¹ Kami menggunakan konvensi yang digunakan oleh Einstein",
+  "Tinjau gerak sebuah proyektil yang diluncurkan dengan kelajuan awal $v_0$ pada sudut $\\theta_0$ di atas horizontal. Anggaplah $g$, percepatan jatuh bebas, konstan selama gerak proyektil.",
+  "Turunkan rumus jarak invarian proyektil sebagai fungsi waktu $t$ yang diukur sejak peluncuran, dengan menganggap proyektil diluncurkan pada $t = 0$. Nyatakan jawaban Anda sebagai fungsi dari sebagian atau semua dari $\\theta_0$, $v_0$, $c$, $g$, dan $t$.",
+  "Jari-jari kelengkungan lintasan suatu benda dapat diperkirakan dengan menganggap lintasan tersebut merupakan bagian dari lingkaran, menentukan jarak antara kedua titik ujung, dan mengukur ketinggian maksimum di atas garis lurus yang menghubungkan kedua titik ujung. Dengan menganggap yang dimaksud adalah \"jarak invarian\" sebagaimana didefinisikan di atas, tentukan jari-jari kelengkungan lintasan proyektil sebagai fungsi dari sebagian atau semua dari $\\theta_0$, $v_0$, $c$, dan $g$. Anggaplah proyektil mendarat pada ketinggian yang sama dengan tempat peluncurannya, dan anggaplah geraknya *tidak* relativistik, sehingga $v_0 \\ll c$, dan Anda dapat mengabaikan suku-suku yang mengandung $v/c$ dibandingkan dengan suku-suku yang tidak mengandungnya.",
+  "Sebuah kapal roket yang jauh dari massa gravitasi apa pun dipercepat ke arah $x$ positif dengan laju konstan $g$, menurut pengukuran seseorang di *dalam* kapal. Antariksawan Fred di ujung kanan roket mengarahkan penunjuk laser ke seorang alien di ujung kiri roket. Keduanya terpisah sejauh $d$ sedemikian rupa sehingga $dg \\ll c^2$; Anda dapat dengan aman mengabaikan suku-suku berbentuk $(dg/c^2)^2$.",
+  "Sketsalah grafik gerak Fred dan alien pada diagram ruang-waktu yang disediakan di lembar jawaban. Grafik *tidak* dimaksudkan untuk digambar sesuai skala. Perhatikan bahwa $t$ dan $x$ tertukar dibandingkan grafik yang lazim. Anggaplah roket memiliki kecepatan $v = 0$ pada saat $t = 0$ dan berada di posisi $x = 0$. Tunjukkan dengan jelas asimtot-asimtot (jika ada) beserta kemiringannya.",
+  "Jika frekuensi penunjuk laser menurut pengukuran Fred adalah $f_1$, tentukan frekuensi penunjuk laser yang diamati oleh alien. Wajar untuk menganggap $f_1 \\gg c/d$."
+ ],
+ "A4": [
+  "Sebuah muatan titik positif $q$ terletak di dalam sebuah kulit bola konduktor berongga yang netral. Kulit tersebut memiliki jari-jari dalam $a$ dan jari-jari luar $b$; $b - a$ tidak dapat diabaikan. Pusat kulit berada di titik asal.\n\n{{fig:figa4}}",
+  "Anggaplah muatan titik $q$ terletak di titik asal, tepat di pusat kulit.",
+  "Tentukan besar medan listrik di luar kulit konduktor pada $x = b$.",
+  "Sketsalah grafik besar medan listrik di sepanjang sumbu $x$ pada lembar jawaban yang disediakan.",
+  "Tentukan potensial listrik pada $x = a$.",
+  "Sketsalah grafik potensial listrik di sepanjang sumbu $x$ pada lembar jawaban yang disediakan.",
+  "Anggaplah muatan titik $q$ sekarang terletak pada sumbu $x$ di titik $x = 2a/3$.",
+  "Tentukan besar medan listrik di luar kulit konduktor pada $x = b$.",
+  "Sketsalah grafik besar medan listrik di sepanjang sumbu $x$ pada lembar jawaban yang disediakan.",
+  "Tentukan potensial listrik pada $x = a$.",
+  "Sketsalah grafik potensial listrik di sepanjang sumbu $x$ pada lembar jawaban yang disediakan.",
+  "Sketsalah gambar yang menunjukkan garis-garis medan listrik (jika ada) di bagian dalam rongga, di dalam bahan kulit, dan di luar kulit konduktor pada lembar jawaban yang disediakan. Anda harus menunjukkan sedikitnya delapan garis medan di setiap daerah berbeda yang medannya tidak nol."
+ ],
+ "B1": [
+  "Sebuah balok bermassa $M$ memiliki lubang yang dibor menembusnya sehingga sebuah bola bermassa $m$ dapat masuk secara horizontal, lalu melewati balok dan keluar vertikal ke atas. Bola dan balok berada di atas permukaan licin; balok mula-mula diam.\n\n{{fig:figb1}}",
+  "Tinjau skenario ketika bola bergerak horizontal dengan kelajuan $v_0$. Bola memasuki balok dan terlontar keluar dari bagian atas balok. Anggaplah tidak ada kehilangan akibat gesekan ketika bola melewati balok, dan bola naik hingga ketinggian yang jauh lebih besar daripada ukuran balok. Bola kemudian kembali ke ketinggian balok, masuk ke lubang atas, lalu terlontar keluar dari lubang samping. Tentukan waktu $t$ yang diperlukan bola untuk kembali ke posisi tempat tumbukan semula terjadi, dinyatakan dalam perbandingan massa $\\beta = M/m$, kelajuan $v_0$, dan percepatan jatuh bebas $g$.",
+  "Sekarang perhitungkan gesekan. Bola memiliki momen inersia $I = \\frac{2}{5}mr^2$ dan mula-mula tidak berputar. Ketika memasuki lubang pada balok, bola bergesekan dengan satu permukaan sehingga ketika terlontar ke atas bola menggelinding tanpa selip. Sampai ketinggian berapa bola naik di atas balok?"
+ ],
+ "B2": [
+  "Pada bagian a dan b soal ini anggaplah kecepatan $v$ jauh lebih kecil daripada kelajuan cahaya $c$, sehingga abaikan kontraksi panjang relativistik maupun dilatasi waktu.",
+  "Sebuah lembaran homogen tak berhingga memiliki rapat muatan permukaan $\\sigma$ dan ketebalan infinitesimal. Lembaran terletak pada bidang $xy$.",
+  "Dengan menganggap lembaran diam, tentukan medan listrik $\\vec{\\mathbf{E}}$ (besar dan arah) di atas dan di bawah lembaran.",
+  "Dengan menganggap lembaran bergerak dengan kecepatan $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{x}}$ (sejajar lembaran), tentukan medan listrik $\\vec{\\mathbf{E}}$ (besar dan arah) di atas dan di bawah lembaran.",
+  "Dengan menganggap lembaran bergerak dengan kecepatan $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{x}}$, tentukan medan magnet $\\vec{\\mathbf{B}}$ (besar dan arah) di atas dan di bawah lembaran.",
+  "Dengan menganggap lembaran bergerak dengan kecepatan $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$ (tegak lurus lembaran), tentukan medan listrik $\\vec{\\mathbf{E}}$ (besar dan arah) di atas dan di bawah lembaran.",
+  "Dengan menganggap lembaran bergerak dengan kecepatan $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$, tentukan medan magnet $\\vec{\\mathbf{B}}$ (besar dan arah) di atas dan di bawah lembaran.",
+  "Di suatu daerah hanya terdapat medan listrik $\\vec{\\mathbf{E}} = E_x \\hat{\\mathbf{x}} + E_y \\hat{\\mathbf{y}} + E_z \\hat{\\mathbf{z}}$ (dan tidak ada medan magnet) menurut pengukuran pengamat yang diam. Medan listrik dan medan magnet $\\vec{\\mathbf{E}}'$ dan $\\vec{\\mathbf{B}}'$ menurut pengukuran pengamat yang bergerak dapat ditentukan sepenuhnya dari nilai lokal $\\vec{\\mathbf{E}}$, apa pun konfigurasi muatan yang mungkin menghasilkannya.",
+  "Berapakah medan listrik teramati $\\vec{\\mathbf{E}}'$ menurut pengukuran pengamat yang bergerak dengan kecepatan $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$?",
+  "Berapakah medan magnet teramati $\\vec{\\mathbf{B}}'$ menurut pengukuran pengamat yang bergerak dengan kecepatan $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$?",
+  "Sebuah kawat yang panjangnya tak berhingga pada sumbu $z$ tersusun dari muatan-muatan positif dengan rapat muatan linear $\\lambda$ yang diam, dan muatan-muatan negatif dengan rapat muatan linear $-\\lambda$ yang bergerak dengan kelajuan $v$ ke arah $z$.",
+  "Tentukan medan listrik $\\vec{\\mathbf{E}}$ (besar dan arah) di titik-titik di luar kawat.",
+  "Tentukan medan magnet $\\vec{\\mathbf{B}}$ (besar dan arah) di titik-titik di luar kawat.",
+  "Sekarang tinjau seorang pengamat yang bergerak dengan kelajuan $v$ sejajar sumbu $z$ sehingga muatan-muatan negatif tampak diam. Terdapat simetri antara medan listrik dan medan magnet sedemikian rupa sehingga variasi dari jawaban Anda untuk bagian b dapat diterapkan pada medan magnet di bagian ini. Anda perlu mengganti konstanta pengalinya dengan sesuatu yang dimensinya benar dan membalik tandanya. Gunakan fakta ini untuk menentukan dan menjelaskan medan listrik yang diukur oleh pengamat yang bergerak, dan berikan komentar tentang hasil Anda. (Sedikit pemahaman tentang relativitas khusus dapat membantu Anda memeriksa arah hasil Anda, tetapi tidak diperlukan untuk memperoleh jawaban yang benar.)"
+ ]
+}

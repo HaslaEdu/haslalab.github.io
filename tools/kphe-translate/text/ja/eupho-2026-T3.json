@@ -1,0 +1,8 @@
+{
+ "T3": [
+  "圧力 $p_0 = 100\\ \\mathrm{kPa}$ のもとで、固体の $\\mathrm{CO_2}$（ドライアイス）は $T_s = -78.5\\ ^\\circ\\mathrm{C}$ で昇華する（固体から気体の状態に変わる）。その飽和蒸気圧はクラウジウス・クラペイロンの式に従う：\n\n$$\\frac{\\mathrm{d}p_{\\mathrm{sat}}}{\\mathrm{d}T} = \\frac{\\mu\\lambda p_{\\mathrm{sat}}}{RT^2},$$\n\nここで、昇華熱は $\\lambda = 600\\ \\mathrm{kJ/kg}$、モル質量は $\\mu = 0.044\\ \\mathrm{kg/mol}$、気体定数は $R = 8.3\\ \\mathrm{J/(mol\\cdot K)}$ である。$\\mathrm{CO_2}$ 気体の熱伝導率は $\\kappa = 10\\ \\mathrm{mW/(m\\cdot K)}$、粘性率は $\\eta = 10\\ \\mathrm{\\mu Pa\\cdot s}$ である。ドライアイスの密度は $\\rho = 1500\\ \\mathrm{kg/m^3}$、重力加速度は $g = 10\\ \\mathrm{m/s^2}$ である。\n{{fig:fig3}}\n\n半径 $r = 10\\ \\mathrm{mm}$ のパックは、厚さ $h = 1\\ \\mathrm{mm}$ のドライアイスの円板と、その上に載せた質量 $M = 0.01\\ \\mathrm{kg}$ の金属円板からなる。パックの初期温度は $T_s$、周囲の圧力は $p_0$ である。\n\nパックを、一定の温度 $T = T_s + \\Delta T$ に保たれた水平な金属板の上に置き、水平方向の初速度 $v = 10\\ \\mathrm{mm/s}$ を与える。非常に長い時間が経った後、金属円板の水平方向の変位 $L$ を測定する。",
+  "$\\Delta T$ が十分小さいとき、$L$ は無視できるほど小さく、$\\Delta T$ によらない。しかし、$\\Delta T$ が臨界値 $\\Delta T_c$ に達すると、関数 $L(\\Delta T)$ は増加し始める。$\\Delta T_c$ を見積もれ。",
+  "関数 $L(\\Delta T)$ の最大値 $L_{\\max}$ を見積もれ。",
+  "$\\mathrm{CO_2}$ 気体は理想気体として扱え。パックはどの瞬間も傾かず、すべての面は完全になめらかであり、金属、ドライアイス、気体の熱伝導率は $\\kappa_{\\mathrm{metal}} \\gg \\kappa_{\\mathrm{ice}} \\gg \\kappa$ を満たすと仮定せよ。"
+ ]
+}

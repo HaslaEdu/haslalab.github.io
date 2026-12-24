@@ -1,0 +1,57 @@
+{
+ "A1": [
+  "*Inspirado em: http://www.wired.com/wiredscience/2012/04/a-leaning-motorcycle-on-a-vertical-wall/*\n\nUm monociclista de altura total $h$ percorre uma pista circular de raio $R$ inclinado para dentro, formando um ângulo $\\theta$ com a vertical. A aceleração da gravidade é $g$.",
+  "Suponha que $h \\ll R$. Que velocidade angular $\\omega$ o monociclista deve manter?",
+  "Agora modele o monociclista como uma barra homogênea de comprimento $h$, onde $h$ é menor que $R$, mas não desprezível. Esse modelo refinado introduz uma correção no resultado anterior. Qual é a nova expressão para a velocidade angular $\\omega$? Suponha que a barra permaneça no plano formado pelas direções vertical e radial e que $R$ seja medido do centro da circunferência até o ponto de contato com o chão."
+ ],
+ "A2": [
+  "Um aparelho de ar-condicionado de ambiente é modelado como uma máquina térmica funcionando ao contrário: uma quantidade de calor $Q_L$ é absorvida do ambiente, à temperatura $T_L$, pelas serpentinas de resfriamento que contêm um gás de trabalho; esse gás é comprimido adiabaticamente até uma temperatura $T_H$; o gás é comprimido isotermicamente em uma serpentina *fora* da casa, liberando uma quantidade de calor $Q_H$; o gás se expande adiabaticamente de volta à temperatura $T_L$; e o ciclo se repete. Uma quantidade de energia $W$ é fornecida ao sistema a cada ciclo por meio de uma bomba elétrica. Esse modelo descreve o ar-condicionado com a melhor eficiência possível.\n\n{{fig:figa2}}\n\nSuponha que a temperatura do ar externo seja $T_H$ e a temperatura do ar interno seja $T_L$. A unidade de ar-condicionado consome potência elétrica $P$. Suponha que o ar seja seco o suficiente para que não ocorra condensação de água nas serpentinas de resfriamento do ar-condicionado. À pressão atmosférica normal, a água ferve a $373\\ \\mathrm{K}$ e congela a $273\\ \\mathrm{K}$.",
+  "Deduza uma expressão para a taxa máxima com que o calor é retirado do ambiente, em função das temperaturas do ar $T_H$ e $T_L$ e da potência consumida pelo ar-condicionado $P$. Para receber a pontuação completa neste item, sua dedução deve se referir às variações de entropia que ocorrem em um ciclo de Carnot.",
+  "O ambiente é isolado, mas ainda assim o calor entra nele a uma taxa $R = k\\Delta T$, onde $\\Delta T$ é a diferença de temperatura entre o interior e o exterior do ambiente e $k$ é uma constante. Encontre a menor temperatura possível do ambiente em função de $T_H$, $k$ e $P$.",
+  "Um ambiente típico tem $k = 173\\ \\mathrm{W/^\\circ C}$. Se a temperatura externa for $40^\\circ\\mathrm{C}$, que potência mínima o ar-condicionado deve ter para baixar a temperatura interna até $25^\\circ\\mathrm{C}$?"
+ ],
+ "A3": [
+  "Ao estudar problemas de relatividade especial, frequentemente a grandeza mais importante é a distância invariante $\\Delta s$ entre dois eventos, onde $\\Delta s$ é definida por\n\n$$(\\Delta s)^2 = (c\\Delta t)^2 - \\left[(\\Delta x)^2 + (\\Delta y)^2 + (\\Delta z)^2\\right]$$\n\nonde $c = 3\\times 10^{8}\\ \\mathrm{m/s}$ é a velocidade da luz.¹\n\n¹ Estamos usando a convenção usada por Einstein",
+  "Considere o movimento de um projétil lançado com velocidade inicial $v_0$ a um ângulo $\\theta_0$ acima da horizontal. Suponha que $g$, a aceleração da queda livre, seja constante durante o movimento do projétil.",
+  "Deduza uma expressão para a distância invariante do projétil em função do tempo $t$ medido a partir do lançamento, supondo que ele seja lançado em $t = 0$. Expresse sua resposta em função de qualquer uma ou de todas as grandezas $\\theta_0$, $v_0$, $c$, $g$ e $t$.",
+  "O raio de curvatura da trajetória de um objeto pode ser estimado supondo-se que a trajetória seja parte de uma circunferência, determinando-se a distância entre as extremidades e medindo-se a altura máxima acima da reta que liga as extremidades. Entendendo “distância” como a “distância invariante” definida acima, encontre o raio de curvatura da trajetória do projétil em função de qualquer uma ou de todas as grandezas $\\theta_0$, $v_0$, $c$ e $g$. Suponha que o projétil caia no mesmo nível de onde foi lançado e que o movimento *não* seja relativístico, de modo que $v_0 \\ll c$ e você pode desprezar os termos com $v/c$ em comparação com os termos sem esse fator.",
+  "Uma nave-foguete, longe de qualquer massa gravitacional, acelera no sentido positivo de $x$ a uma taxa constante $g$, conforme medido por alguém *dentro* da nave. O astronauta Fred, na extremidade direita do foguete, aponta um apontador laser para um alienígena na extremidade esquerda do foguete. Os dois estão separados por uma distância $d$ tal que $dg \\ll c^2$; você pode ignorar com segurança os termos da forma $(dg/c^2)^2$.",
+  "Esboce um gráfico do movimento de Fred e do alienígena no diagrama de espaço-tempo fornecido na folha de respostas. O gráfico *não* precisa estar em escala. Observe que $t$ e $x$ estão trocados em relação a um gráfico tradicional. Suponha que o foguete tenha velocidade $v = 0$ no instante $t = 0$ e esteja na posição $x = 0$. Indique claramente quaisquer assíntotas e as inclinações dessas assíntotas.",
+  "Se a frequência do apontador laser medida por Fred for $f_1$, determine a frequência do apontador laser observada pelo alienígena. É razoável supor que $f_1 \\gg c/d$."
+ ],
+ "A4": [
+  "Uma carga puntiforme positiva $q$ está localizada dentro de uma casca esférica condutora oca e neutra. A casca tem raio interno $a$ e raio externo $b$; $b - a$ não é desprezível. A casca está centrada na origem.\n\n{{fig:figa4}}",
+  "Suponha que a carga puntiforme $q$ esteja localizada na origem, exatamente no centro da casca.",
+  "Determine o módulo do campo elétrico fora da casca condutora em $x = b$.",
+  "Esboce na folha de respostas fornecida um gráfico do módulo do campo elétrico ao longo do eixo $x$.",
+  "Determine o potencial elétrico em $x = a$.",
+  "Esboce na folha de respostas fornecida um gráfico do potencial elétrico ao longo do eixo $x$.",
+  "Suponha que a carga puntiforme $q$ esteja agora localizada no eixo $x$, no ponto $x = 2a/3$.",
+  "Determine o módulo do campo elétrico fora da casca condutora em $x = b$.",
+  "Esboce na folha de respostas fornecida um gráfico do módulo do campo elétrico ao longo do eixo $x$.",
+  "Determine o potencial elétrico em $x = a$.",
+  "Esboce na folha de respostas fornecida um gráfico do potencial elétrico ao longo do eixo $x$.",
+  "Esboce na folha de respostas fornecida uma figura mostrando as linhas de campo elétrico (se houver) na cavidade, no interior do material e fora da casca condutora. Você deve mostrar pelo menos oito linhas de campo em cada região distinta que tenha campo não nulo."
+ ],
+ "B1": [
+  "Um bloco de massa $M$ tem um furo que o atravessa, de modo que uma bola de massa $m$ pode entrar horizontalmente, atravessar o bloco e sair verticalmente para cima. A bola e o bloco estão sobre uma superfície sem atrito; o bloco está inicialmente em repouso.\n\n{{fig:figb1}}",
+  "Considere a situação em que a bola se move horizontalmente com velocidade $v_0$. A bola entra no bloco e é ejetada pelo topo do bloco. Suponha que não haja perdas por atrito enquanto a bola atravessa o bloco e que a bola suba até uma altura muito maior que as dimensões do bloco. A bola então volta ao nível do bloco, onde entra pelo furo de cima e é ejetada pelo furo lateral. Determine o tempo $t$ para a bola voltar à posição onde ocorreu a colisão original, em função da razão de massas $\\beta = M/m$, da velocidade $v_0$ e da aceleração da queda livre $g$.",
+  "Considere agora o atrito. A bola tem momento de inércia $I = \\frac{2}{5}mr^2$ e inicialmente não está girando. Quando entra no furo do bloco, ela se atrita contra uma superfície, de modo que, ao ser ejetada para cima, a bola está rolando sem deslizar. Até que altura acima do bloco a bola sobe?"
+ ],
+ "B2": [
+  "Nos itens a e b deste problema, suponha que as velocidades $v$ sejam muito menores que a velocidade da luz $c$ e, portanto, ignore a contração relativística dos comprimentos e a dilatação do tempo.",
+  "Uma placa uniforme infinita tem densidade superficial de carga $\\sigma$ e espessura infinitesimal. A placa está no plano $xy$.",
+  "Supondo que a placa esteja em repouso, determine o campo elétrico $\\vec{\\mathbf{E}}$ (módulo e direção) acima e abaixo da placa.",
+  "Supondo que a placa se mova com velocidade $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{x}}$ (paralela à placa), determine o campo elétrico $\\vec{\\mathbf{E}}$ (módulo e direção) acima e abaixo da placa.",
+  "Supondo que a placa se mova com velocidade $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{x}}$, determine o campo magnético $\\vec{\\mathbf{B}}$ (módulo e direção) acima e abaixo da placa.",
+  "Supondo que a placa se mova com velocidade $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$ (perpendicular à placa), determine o campo elétrico $\\vec{\\mathbf{E}}$ (módulo e direção) acima e abaixo da placa.",
+  "Supondo que a placa se mova com velocidade $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$, determine o campo magnético $\\vec{\\mathbf{B}}$ (módulo e direção) acima e abaixo da placa.",
+  "Em uma certa região existe apenas um campo elétrico $\\vec{\\mathbf{E}} = E_x \\hat{\\mathbf{x}} + E_y \\hat{\\mathbf{y}} + E_z \\hat{\\mathbf{z}}$ (e nenhum campo magnético), conforme medido por um observador em repouso. Os campos elétrico e magnético $\\vec{\\mathbf{E}}'$ e $\\vec{\\mathbf{B}}'$ medidos por observadores em movimento podem ser determinados inteiramente a partir do valor local de $\\vec{\\mathbf{E}}$, independentemente da configuração de cargas que o tenha produzido.",
+  "Qual seria o campo elétrico $\\vec{\\mathbf{E}}'$ medido por um observador que se move com velocidade $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$?",
+  "Qual seria o campo magnético $\\vec{\\mathbf{B}}'$ medido por um observador que se move com velocidade $\\vec{\\mathbf{v}} = v\\hat{\\mathbf{z}}$?",
+  "Um fio infinitamente longo sobre o eixo $z$ é composto de cargas positivas com densidade linear de carga $\\lambda$, que estão em repouso, e de cargas negativas com densidade linear de carga $-\\lambda$, que se movem com velocidade $v$ no sentido de $z$.",
+  "Determine o campo elétrico $\\vec{\\mathbf{E}}$ (módulo e direção) em pontos fora do fio.",
+  "Determine o campo magnético $\\vec{\\mathbf{B}}$ (módulo e direção) em pontos fora do fio.",
+  "Considere agora um observador que se move com velocidade $v$ paralelamente ao eixo $z$, de modo que as cargas negativas parecem estar em repouso. Há uma simetria entre os campos elétrico e magnético tal que uma variação da sua resposta ao item b pode ser aplicada ao campo magnético nesta parte. Você precisará trocar a constante multiplicativa por algo dimensionalmente correto e inverter o sinal. Use esse fato para encontrar e descrever o campo elétrico medido pelo observador em movimento e comente seu resultado. (Alguma familiaridade com a relatividade especial pode ajudar a verificar a direção do seu resultado, mas não é necessária para obter a resposta correta.)"
+ ]
+}

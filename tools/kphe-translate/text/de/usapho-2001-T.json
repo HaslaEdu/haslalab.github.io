@@ -1,0 +1,48 @@
+{
+ "A1": [
+  "Eine kleine Kugel mit dem Durchmesser $d$ und der Masse $m$ liegt oben auf einer großen Kugel mit dem Durchmesser $D$ und der Masse $M$ ($M > m$), die anfangs so gehalten wird, dass ihre Unterseite sich in der Höhe $H$ über dem Boden befindet. Siehe Diagramm rechts. Die Kugeln werden aus der Ruhe losgelassen. Nehmen Sie an, dass alle Stöße vollkommen elastisch sind und entlang einer senkrechten Linie erfolgen. Wie hoch steigt die kleine Kugel nach ihrem ersten Aufprall über ihre Anfangsposition? Geben Sie Ihre Antwort durch die im Diagramm angegebenen Größen an.\n{{fig:figa1}}"
+ ],
+ "A2": [
+  "Die Punktladungen $q_1$, $q_2$ und $Q$ befinden sich an drei Ecken eines Rechtecks mit den Seiten $r_1$ und $r_2$, wie im Diagramm rechts gezeigt.\n{{fig:figa2}}",
+  "Geben Sie einen allgemeinen Ausdruck für das elektrostatische Feld im Punkt an, der im Diagramm mit X markiert ist. Definieren Sie alle Größen, die Sie einführen.",
+  "Für welche Werte von $q_1$ und $q_2$ (ausgedrückt durch $r_1$, $r_2$ und $Q$) verschwindet das Feld in X?",
+  "Geben Sie einen allgemeinen Ausdruck für das elektrostatische Potential in X an und werten Sie ihn für die in Teil b gefundenen Ladungen aus. Nehmen Sie an, dass das Potential in unendlicher Entfernung von den Ladungen verschwindet.",
+  "Wie groß ist die gesamte von der elektrischen Kraft verrichtete Arbeit, wenn eine vierte Ladung $q_4$ aus dem Unendlichen zu dem mit X markierten Punkt bewegt wird? Nehmen Sie an, dass $q_1$ und $q_2$ die in Teil b gefundenen Ladungen sind."
+ ],
+ "A3": [
+  "Eine ebene Welle, die sich in positiver $z$-Richtung ausbreitet, kann durch folgende Wellenfunktion beschrieben werden: $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, wobei $A$ (die Amplitude) und $\\phi$ Konstanten sind, $k = \\frac{2\\pi}{\\lambda}$ und $\\omega = 2\\pi f$. Der Ausdruck $(kz - \\omega t + \\phi)$ heißt Phase der Welle.",
+  "Zwei Quellen $\\mathrm{S_1}$ und $\\mathrm{S_2}$ erzeugen identische ebene Wellen, die sich in dieselbe Richtung ausbreiten. Die Quellen schwingen in Phase, und die Wellen haben dieselbe Amplitude, Frequenz und Wellenlänge. Quelle $\\mathrm{S_1}$ befindet sich im Abstand $z_1$ vom Punkt P und Quelle $\\mathrm{S_2}$ im Abstand $z_2$ vom Punkt P. Wie lautet die Wellenfunktion der resultierenden Welle im Punkt P? Die folgende Beziehung kann nützlich sein:\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$",
+  "Für welche Werte von $\\Delta z = |z_1 - z_2|$ ist die Amplitude der resultierenden fortschreitenden Welle null?",
+  "Für welche Werte von $\\Delta z = |z_1 - z_2|$ ist die Amplitude der resultierenden fortschreitenden Welle maximal?",
+  "Eine ebene Schallwelle fällt senkrecht auf eine beschichtete Oberfläche, wie rechts gezeigt. An Fläche 1 wird die Welle sowohl durchgelassen als auch reflektiert. Die reflektierte und die durchgelassene Welle haben gleiche Amplituden. Der gesamte Anteil der Welle, der Fläche 2 erreicht, wird reflektiert. Nehmen Sie an, dass die Welle bei der Reflexion an keiner der beiden Flächen einen Phasensprung erfährt. In Luft hat die Welle die Frequenz $f$, die Wellenlänge $\\lambda$ und die Geschwindigkeit $v_{\\mathrm{so}} = 340\\ \\mathrm{m/s}$. In dem Material der Dicke $t = 0.200\\ \\mathrm{m}$ hat die Welle die Geschwindigkeit $v_{\\mathrm{sm}} = 1020\\ \\mathrm{m/s}$.\n{{fig:figa3}}",
+  "Wie groß sind Frequenz und Wellenlänge des Schalls im Material, ausgedrückt durch $f$ und $\\lambda$ (Frequenz und Wellenlänge in Luft)?",
+  "Geben Sie alle Frequenzen kleiner als $10{,}000\\ \\mathrm{Hz}$ an, bei denen die Intensität des reflektierten Schalls minimal ist."
+ ],
+ "A4": [
+  "Der Sonnenradius beträgt $6.96\\times 10^8\\ \\mathrm{m}$. Die Sonne hat eine Oberflächentemperatur von $5.80\\times 10^3\\ \\mathrm{K}$ und ist $1.50\\times 10^{11}\\ \\mathrm{m}$ von der Erde entfernt. Nehmen Sie an, dass die Sonne ein idealer Absorber/Strahler (schwarzer Körper) ist. Angenommen, diese thermische Energie stammt aus der folgenden Gruppe von Kernreaktionen:\n$${}^1_1\\mathrm{H} + {}^1_1\\mathrm{H} \\to {}^2_1\\mathrm{H} + e^+ + \\nu$$\n$${}^1_1\\mathrm{H} + {}^1_1\\mathrm{H} \\to {}^2_1\\mathrm{H} + e^+ + \\nu$$\n$${}^1_1\\mathrm{H} + {}^2_1\\mathrm{H} \\to {}^3_2\\mathrm{He} + \\gamma$$\n$${}^1_1\\mathrm{H} + {}^2_1\\mathrm{H} \\to {}^3_2\\mathrm{He} + \\gamma$$\n$${}^3_2\\mathrm{He} + {}^3_2\\mathrm{He} \\to {}^4_2\\mathrm{He} + {}^1_1\\mathrm{H} + {}^1_1\\mathrm{H}$$\nwobei $e^+$ ein Positron, $\\nu$ ein Neutrino und $\\gamma$ einen Gammastrahl bezeichnet. Diese Gruppe von Reaktionen setzt eine thermische Energie von $26.2\\ \\mathrm{MeV}$ frei. Nehmen Sie an, dass sich die Leistungserzeugung und die Temperatur der Sonne in jeder Tiefe zeitlich nicht ändern. Bestimmen Sie die Intensität (Anzahl pro Sekunde und Quadratmeter) der Sonnenneutrinos am Ort der Erde und die Anzahl der Sonnenneutrinos im Körper eines erwachsenen Menschen. Nehmen Sie an, dass der Körper eines erwachsenen Menschen ein Volumen von $8.00\\times 10^{-2}\\ \\mathrm{m^3}$ hat und dass sich Neutrinos mit Lichtgeschwindigkeit bewegen."
+ ],
+ "B1": [
+  "Ein Kugelkondensator besteht aus zwei konzentrischen leitenden Kugelschalen, die durch Luft getrennt sind. Die innere Schale hat den Radius $a$ und die Ladung $+Q$. Die äußere Schale hat den Radius $b$ und die Ladung $-Q$.\n{{fig:figb1a}}",
+  "Wie groß ist das Feld im Bereich zwischen den Schalen ($b > r > a$)?",
+  "Wie groß ist die Potentialdifferenz zwischen den Schalen?",
+  "Wie groß ist die Kapazität des Systems?",
+  "Wie viel Energie ist im Feld zwischen den Schalen gespeichert?",
+  "Nachdem der Kondensator die Ladung $Q$ erhalten hat, wird er von der Batterie getrennt, und ein lineares, homogenes, isotropes Isoliermaterial mit der Dielektrizitätszahl $K$ wird so eingebracht, dass es das Volumen zwischen den Schalen vollständig ausfüllt, ohne sie zu entladen. Die Wirkung eines solchen Dielektrikums besteht darin, die elektrische Feldkonstante des Vakuums mit $K$ zu multiplizieren.\n\nDrücken Sie Ihre Antworten auf die folgenden Teile, wo immer möglich, durch Ihre Antworten auf die Teile (a), (b), (c) und (d) aus.",
+  "Bestimmen Sie in diesem Fall das Feld, die Potentialdifferenz, die Kapazität und die gespeicherte Energie.",
+  "Wie groß ist die gesamte Oberflächenladung, die auf der inneren Oberfläche ($r = a$) des Dielektrikums influenziert wird?",
+  "Bestimmen Sie das Feld, die Potentialdifferenz, die Kapazität, die gespeicherte Energie, die Ladung auf dem Kondensator und die gesamte auf der inneren Oberfläche ($r = a$) des Dielektrikums influenzierte Oberflächenladung, wenn der Kondensator beim Einbringen des Dielektrikums mit der Batterie verbunden bleibt.",
+  "Bestimmen Sie die Kapazität, wenn statt eines einzigen Dielektrikums zwei verschiedene lineare, homogene, isotrope Dielektrika zwischen die Schalen gebracht werden. Dielektrikum 1 füllt die obere Hälfte und hat die Dielektrizitätszahl $K_1$. Dielektrikum 2 füllt die untere Hälfte und hat die Dielektrizitätszahl $K_2$.\n{{fig:figb1b}}"
+ ],
+ "B2": [
+  "(In dieser Aufgabe werden Zylinderkoordinaten verwendet, und $\\hat{\\mathrm{u}}_r$, $\\hat{\\mathrm{u}}_\\theta$ und $\\hat{\\mathrm{u}}_z$ bezeichnen die Einheitsvektoren in $r$-, $\\theta$- bzw. $z$-Richtung. Die Koordinaten bilden ein rechtshändiges Orthogonalsystem, z. B. $\\hat{\\mathrm{u}}_r\\times\\hat{\\mathrm{u}}_\\theta = \\hat{\\mathrm{u}}_z$.) Ein Teilchen mit der Ladung $q$ und der Masse $m$ kann sich nur in der $xy$-Ebene bewegen, mit einer Geschwindigkeit, die sich als $\\vec v = v_r\\hat{\\mathrm{u}}_r + r\\omega\\hat{\\mathrm{u}}_\\theta$ schreiben lässt. Das Teilchen ruht anfangs im Abstand $r_o$ vom Ursprung. Auf das Teilchen wirken zwei Kräfte. Die eine rührt von einem homogenen Magnetfeld $\\vec B = B_o\\hat{\\mathrm{u}}_z$ her. Die andere Kraft und die zugehörige potentielle Energie sind:\n$$\\vec F = \\frac{-2k}{r^3}\\hat{\\mathrm{u}}_r$$\nund\n$$U(r) = -\\frac{k}{r^2},$$\nwobei $k$ eine Konstante und $r$ der Abstand vom Ursprung ist. Das Teilchen beschreibt eine Bahn, deren Radius periodisch zwischen dem Anfangsradius $r_o$ und einem minimalen Radius $r_{\\mathrm{min}}$ schwankt. Geben Sie Ihre Antworten durch $q$, $m$, $v_r$, $r$, $\\omega$, $B_o$, $k$, $r_o$, $r_{\\mathrm{min}}$ und die Einheitsvektoren an.",
+  "Welche magnetische Kraft wirkt auf das Teilchen?",
+  "Wie viel Arbeit verrichtet diese magnetische Kraft?",
+  "Leiten Sie mithilfe des Arbeitssatzes (Energiesatzes) eine Gleichung her, die die Variablen $v_r$, $r$ und $\\omega$ mit den Anfangsparametern verknüpft",
+  "Wie groß ist das resultierende Drehmoment auf das Teilchen?",
+  "Wie groß ist der Drehimpuls des Teilchens, ausgedrückt durch $q$, $B_o$, $r$ und $r_o$, bis auf einen beliebigen konstanten Vektor?",
+  "Wie groß ist die Winkelgeschwindigkeit $\\omega$ des Teilchens, ausgedrückt durch $m$, $q$, $B_o$, $r$ und $r_o$?",
+  "Bestimmen Sie mithilfe Ihrer Ergebnisse aus (c) und (f) $r_{\\mathrm{min}}$, den kleinsten Abstand des Teilchens vom Ursprung.",
+  "Bestimmen Sie den Bereich von $B_o$, für den das Teilchen den Ursprung nicht erreicht.",
+  "Bestimmen Sie $\\omega$ für große Magnetfelder $B_o$ bei jedem der beiden Grenzradien $r = r_o$ und $r = r_{\\mathrm{min}}$. Geben Sie Ihre Antwort in niedrigster nichtverschwindender Ordnung in $\\frac{1}{B_o}$ an."
+ ]
+}

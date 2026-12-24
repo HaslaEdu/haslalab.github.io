@@ -1,0 +1,24 @@
+{
+ "1": [
+  "Un ensemble de $N$ blocs identiques, chacun de masse $m$, sont reliés par des cordes inextensibles de masse négligeable. Les blocs sont sur une surface horizontale. Une force extérieure $F_o$ agit sur le Bloc 1, en tirant horizontalement vers la droite. Quelle est la tension de la corde reliant le Bloc $n$ au Bloc $n+1$, si :\n{{fig:fig1}}",
+  "Il n'y a pas de frottement entre les blocs et la surface ?",
+  "Le coefficient de frottement cinétique entre chaque bloc et la surface est $\\mu_k$ ? ($F_o$ est assez grande pour accélérer les blocs malgré le frottement.)"
+ ],
+ "2": [
+  "Une boîte de clous commence à glisser, à partir du repos, sur le toit d'une maison. Le toit fait un angle de $30^\\circ$ au-dessus de l'horizontale. Le coefficient de frottement de glissement est $\\mu_k = 1/4$. La boîte quitte le bord du toit avec une vitesse de $3.5\\ \\mathrm{m/s}$. Quelle est la distance $L$ parcourue par la boîte sur le toit avant de tomber ? Utiliser $g = 9.8\\ \\mathrm{m/s^2}$ (qui vaut aussi $= 9.8\\ \\mathrm{N/kg}$).",
+  "Le parterre de fleurs s'étend à partir du mur de la maison et a une largeur de $2.0\\ \\mathrm{m}$. Le bord du toit est à $3.0\\ \\mathrm{m}$ au-dessus du sol. La boîte de clous atterrit-elle dans les fleurs ? Justifier la réponse par un calcul qui montre où la boîte atterrit. Négliger la résistance de l'air.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Un ballon de basket de masse $M$, de rayon $R$ et de moment d'inertie $I$ par rapport à son centre de masse (CM) est mis en rotation à la vitesse angulaire $\\omega_o$ autour d'un axe horizontal passant par son CM. Le CM est initialement au repos et situé à la hauteur $h$ au-dessus du sol. On lâche le ballon pendant qu'il tourne, et il entre ensuite en collision avec le sol. Négliger la résistance de l'air.\n{{fig:fig3}}",
+  "Soit $K_1$ l'énergie cinétique du ballon juste avant qu'il heurte le sol. Exprimer $K_1$ en fonction des paramètres donnés et des constantes nécessaires.",
+  "Immédiatement après le premier rebond, le ballon ne tourne plus, et son énergie cinétique vaut $\\beta K_1$, où $\\beta < 1$ est un facteur connu. Quelles sont les composantes horizontale et verticale de la vitesse du ballon immédiatement après le premier rebond ?"
+ ],
+ "4": [
+  "Considérons la force gravitationnelle $F$ exercée par le Soleil sur une planète lorsque cette force comporte une petite perturbation $\\Gamma$ qui s'écarte de la loi de la gravitation de Newton,\n$$F = (1 + \\Gamma)\\left(\\frac{GMm}{R^2}\\right)$$\noù $M$ est la masse du Soleil, $m$ la masse de la planète, $G$ la constante de Newton, $R$ la distance entre le centre du Soleil et le centre de la planète, et on prend $\\Gamma$ constante $\\ll 1$. (Par exemple, la relativité générale fournit une telle perturbation.) On assimile l'orbite à un cercle.",
+  "Montrer que la période de la planète est $T \\approx T_o\\left(1 - \\frac{1}{2}\\Gamma\\right)$, où $T_o$ serait la période de la planète en l'absence de perturbation.",
+  "En une révolution, une planète soumise à la force purement newtonienne parcourrait l'angle $2\\pi$. Mais avec la perturbation, pendant la même durée, la planète parcourt un angle supplémentaire $\\delta$. Calculer $\\delta$ en fonction de $\\Gamma$.",
+  "La théorie de la relativité générale apporte la perturbation $\\Gamma = 6v^2/c^2$ à la loi de la gravitation de Newton, où $v$ est la vitesse de la planète par rapport au Soleil et $c$ la vitesse de la lumière. L'angle de précession $\\delta$ de la partie (b) peut être approché par $\\delta \\approx (6\\pi/c^2)(GM/R)$. Démontrer cette affirmation, $\\delta \\approx (6\\pi/c^2)(GM/R)$, en utilisant le résultat de la partie (b) et la perturbation donnée.",
+  "En utilisant le résultat $\\delta \\approx (6\\pi/c^2)(GM/R)$ et les données ci-dessous, calculer la valeur numérique de $\\delta$ pour la planète Mercure. Exprimer la réponse en secondes d'arc par siècle. C'est la prédiction de notre modèle simple pour la contribution de la relativité générale à la précession de l'orbite de Mercure.\n\nDonnées :\nPériode de l'orbite de Mercure $= 88$ jours\nRayon de l'orbite de Mercure $= 5.8\\times 10^{10}\\ \\mathrm{m}$\n$G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nMasse du Soleil $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\n$c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\n$3600'' = 1$ degré.\n\n[Problème adapté de A.P. French, Newtonian Mechanics, Norton & Co., NY, 1971.]",
+  "Approximations éventuellement utiles (de la page de couverture) :\n$(1 + x)^n \\approx 1 + nx$ pour $|x| \\ll 1$\n$\\cos\\theta \\approx 1 - \\theta^2/2!$ pour $\\theta \\ll 1$\n$\\sin\\theta \\approx \\theta$ pour $\\theta \\ll 1$"
+ ]
+}

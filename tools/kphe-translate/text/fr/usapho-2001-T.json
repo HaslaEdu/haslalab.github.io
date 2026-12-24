@@ -1,0 +1,48 @@
+{
+ "A1": [
+  "Une petite balle de diamètre $d$ et de masse $m$ repose sur une grosse balle de diamètre $D$ et de masse $M$ ($M > m$), maintenue initialement de sorte que son point le plus bas se trouve à une hauteur $H$ au-dessus du sol. Voir le schéma à droite. Les balles sont lâchées sans vitesse initiale. On suppose que toutes les collisions sont parfaitement élastiques et se produisent selon une verticale. Jusqu'à quelle hauteur au-dessus de sa position initiale la petite balle remonte-t-elle après son premier rebond ? Exprimez votre réponse en fonction des grandeurs données sur le schéma.\n{{fig:figa1}}"
+ ],
+ "A2": [
+  "Des charges ponctuelles $q_1$, $q_2$ et $Q$ sont placées en trois sommets d'un rectangle de dimensions $r_1$ sur $r_2$, comme le montre le schéma à droite.\n{{fig:figa2}}",
+  "Écrivez une expression générale du champ électrostatique au point marqué X sur le schéma. Définissez toutes les grandeurs que vous introduisez.",
+  "Pour quelles valeurs de $q_1$ et $q_2$ (exprimées en fonction de $r_1$, $r_2$ et $Q$) le champ en X s'annule-t-il ?",
+  "Écrivez une expression générale du potentiel électrostatique en X et évaluez-la pour les charges trouvées dans la partie b. On suppose que le potentiel est nul à une distance infinie des charges.",
+  "Quel est le travail total effectué par la force électrique lorsqu'une quatrième charge $q_4$ est amenée de l'infini jusqu'au point marqué X ? On suppose que $q_1$ et $q_2$ sont les charges trouvées dans la partie b."
+ ],
+ "A3": [
+  "Une onde plane se propageant dans le sens des $z$ positifs peut être décrite par la fonction d'onde suivante : $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, où $A$ (l'amplitude) et $\\phi$ sont des constantes, $k = \\frac{2\\pi}{\\lambda}$ et $\\omega = 2\\pi f$. Le facteur $(kz - \\omega t + \\phi)$ est appelé la phase de l'onde.",
+  "Deux sources, $\\mathrm{S_1}$ et $\\mathrm{S_2}$, produisent des ondes planes identiques se propageant dans la même direction. Les sources fonctionnent en phase et les ondes ont la même amplitude, la même fréquence et la même longueur d'onde. La source $\\mathrm{S_1}$ est située à une distance $z_1$ du point P et la source $\\mathrm{S_2}$ à une distance $z_2$ du point P. Quelle est la fonction d'onde de l'onde résultante au point P ? La relation suivante peut être utile :\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$",
+  "Pour quelles valeurs de $\\Delta z = |z_1 - z_2|$ l'amplitude de l'onde progressive résultante est-elle nulle ?",
+  "Pour quelles valeurs de $\\Delta z = |z_1 - z_2|$ l'amplitude de l'onde progressive résultante est-elle maximale ?",
+  "Une onde sonore plane arrive en incidence normale sur une surface revêtue d'une couche, comme le montre la figure à droite. Sur la surface 1, l'onde est à la fois transmise et réfléchie. Les ondes réfléchie et transmise ont des amplitudes égales. Toute l'onde qui atteint la surface 2 est réfléchie. On suppose que l'onde ne subit pas de déphasage lors de la réflexion sur l'une ou l'autre surface. Dans l'air, l'onde a une fréquence $f$, une longueur d'onde $\\lambda$ et une vitesse $v_{\\mathrm{so}} = 340\\ \\mathrm{m/s}$. Dans le matériau d'épaisseur $t = 0.200\\ \\mathrm{m}$, l'onde a une vitesse $v_{\\mathrm{sm}} = 1020\\ \\mathrm{m/s}$.\n{{fig:figa3}}",
+  "En fonction de $f$ et $\\lambda$ (la fréquence et la longueur d'onde dans l'air), quelles sont la fréquence et la longueur d'onde du son dans le matériau ?",
+  "Donnez toutes les fréquences inférieures à $10{,}000\\ \\mathrm{Hz}$ pour lesquelles l'intensité du son réfléchi est minimale."
+ ],
+ "A4": [
+  "Le rayon solaire est $6.96\\times 10^8\\ \\mathrm{m}$. Le Soleil a une température de surface de $5.80\\times 10^3\\ \\mathrm{K}$ et se trouve à $1.50\\times 10^{11}\\ \\mathrm{m}$ de la Terre. On suppose que le Soleil est un absorbeur/émetteur parfait (corps noir). On suppose que cette énergie thermique provient de l'ensemble de réactions nucléaires suivant :\n$${}^1_1\\mathrm{H} + {}^1_1\\mathrm{H} \\to {}^2_1\\mathrm{H} + e^+ + \\nu$$\n$${}^1_1\\mathrm{H} + {}^1_1\\mathrm{H} \\to {}^2_1\\mathrm{H} + e^+ + \\nu$$\n$${}^1_1\\mathrm{H} + {}^2_1\\mathrm{H} \\to {}^3_2\\mathrm{He} + \\gamma$$\n$${}^1_1\\mathrm{H} + {}^2_1\\mathrm{H} \\to {}^3_2\\mathrm{He} + \\gamma$$\n$${}^3_2\\mathrm{He} + {}^3_2\\mathrm{He} \\to {}^4_2\\mathrm{He} + {}^1_1\\mathrm{H} + {}^1_1\\mathrm{H}$$\noù $e^+$ représente un positon, $\\nu$ un neutrino et $\\gamma$ un rayon gamma. Cet ensemble de réactions libère une énergie thermique de $26.2\\ \\mathrm{MeV}$. On suppose que la puissance produite par le Soleil et sa température à toute profondeur ne varient pas au cours du temps. Déterminez l'intensité (nombre par seconde et par mètre carré) des neutrinos solaires à l'emplacement de la Terre ainsi que le nombre de neutrinos solaires présents dans le corps d'un être humain adulte. On suppose que le corps d'un adulte a un volume de $8.00\\times 10^{-2}\\ \\mathrm{m^3}$ et que les neutrinos se déplacent à la vitesse de la lumière."
+ ],
+ "B1": [
+  "Un condensateur sphérique est constitué de deux coquilles sphériques conductrices concentriques séparées par de l'air. La coquille intérieure a un rayon $a$ et une charge $+Q$. La coquille extérieure a un rayon $b$ et une charge $-Q$.\n{{fig:figb1a}}",
+  "Quel est le champ dans la région située entre les coquilles ($b > r > a$) ?",
+  "Quelle est la différence de potentiel entre les coquilles ?",
+  "Quelle est la capacité du système ?",
+  "Quelle énergie est stockée dans le champ entre les coquilles ?",
+  "Une fois que le condensateur a acquis une charge $Q$, on le déconnecte de la pile et on introduit un matériau isolant linéaire, homogène et isotrope, de permittivité relative $K$, qui remplit entièrement le volume entre les coquilles sans les décharger. L'effet d'un tel diélectrique est de multiplier la permittivité du vide par $K$.\n\nDans la mesure du possible, exprimez vos réponses aux parties suivantes en fonction de vos réponses aux parties (a), (b), (c) et (d).",
+  "Déterminez le champ, la différence de potentiel, la capacité et l'énergie stockée dans ce cas.",
+  "Quelle est la charge surfacique totale induite sur la surface intérieure ($r = a$) du diélectrique ?",
+  "Déterminez le champ, la différence de potentiel, la capacité, l'énergie stockée, la charge du condensateur et la charge surfacique totale induite sur la surface intérieure ($r = a$) du diélectrique si le condensateur reste connecté à la pile pendant l'introduction du matériau diélectrique.",
+  "Déterminez la capacité si, au lieu d'un seul diélectrique, on introduit entre les coquilles deux diélectriques différents, linéaires, homogènes et isotropes. Le diélectrique 1 remplit la moitié supérieure et a une permittivité relative $K_1$. Le diélectrique 2 remplit la moitié inférieure et a une permittivité relative $K_2$.\n{{fig:figb1b}}"
+ ],
+ "B2": [
+  "(Ce problème utilise les coordonnées cylindriques ; $\\hat{\\mathrm{u}}_r$, $\\hat{\\mathrm{u}}_\\theta$ et $\\hat{\\mathrm{u}}_z$ représentent les vecteurs unitaires selon les directions $r$, $\\theta$ et $z$ respectivement. Les coordonnées forment un système orthogonal direct, par exemple $\\hat{\\mathrm{u}}_r\\times\\hat{\\mathrm{u}}_\\theta = \\hat{\\mathrm{u}}_z$.) Une particule de charge $q$ et de masse $m$ est contrainte de se déplacer dans le plan $xy$ avec une vitesse qui peut s'écrire $\\vec v = v_r\\hat{\\mathrm{u}}_r + r\\omega\\hat{\\mathrm{u}}_\\theta$. La particule est initialement au repos, à une distance $r_o$ de l'origine. Deux forces agissent sur la particule. L'une est due à la présence d'un champ magnétique uniforme donné par $\\vec B = B_o\\hat{\\mathrm{u}}_z$. L'autre force et l'énergie potentielle correspondante sont :\n$$\\vec F = \\frac{-2k}{r^3}\\hat{\\mathrm{u}}_r$$\net\n$$U(r) = -\\frac{k}{r^2},$$\noù $k$ est une constante et $r$ la distance à l'origine. La particule décrit une trajectoire dont la distance à l'origine varie périodiquement entre son rayon initial $r_o$ et un rayon minimal $r_{\\mathrm{min}}$. Exprimez vos réponses en fonction de $q$, $m$, $v_r$, $r$, $\\omega$, $B_o$, $k$, $r_o$, $r_{\\mathrm{min}}$ et des vecteurs unitaires.",
+  "Quelle est la force magnétique qui s'exerce sur la particule ?",
+  "Quel travail cette force magnétique effectue-t-elle ?",
+  "Utilisez le théorème de l'énergie cinétique pour établir une équation reliant les variables $v_r$, $r$ et $\\omega$ aux paramètres initiaux",
+  "Quel est le moment résultant (couple) qui s'exerce sur la particule ?",
+  "Quel est le moment cinétique de la particule en fonction de $q$, $B_o$, $r$ et $r_o$, à un vecteur constant arbitraire près ?",
+  "Quelle est la vitesse angulaire $\\omega$ de la particule en fonction de $m$, $q$, $B_o$, $r$ et $r_o$ ?",
+  "À l'aide de vos résultats de (c) et (f), déterminez $r_{\\mathrm{min}}$, la distance minimale d'approche de la particule à l'origine.",
+  "Déterminez l'intervalle des valeurs de $B_o$ pour lesquelles la particule n'atteint pas l'origine.",
+  "Déterminez $\\omega$ pour de grands champs magnétiques $B_o$ en chacun des rayons limites $r = r_o$ et $r = r_{\\mathrm{min}}$. Donnez votre réponse au plus bas ordre non nul en $\\frac{1}{B_o}$."
+ ]
+}

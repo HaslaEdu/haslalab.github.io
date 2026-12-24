@@ -1,0 +1,32 @@
+{
+ "A1": [
+  "Un cilindro hueco tiene longitud $l$, radio $r$ y espesor $d$, con $l \\gg r \\gg d$, y está hecho de un material de resistividad $\\rho$. Por el cilindro circula una corriente variable con el tiempo $I$ en dirección tangencial. Suponga que la corriente está siempre distribuida uniformemente a lo largo de la longitud del cilindro. El cilindro está fijo de modo que no puede moverse; suponga que no hay campos magnéticos generados externamente durante el tiempo considerado en los problemas siguientes.\n\n{{fig:figa1}}",
+  "¿Cuál es la intensidad del campo magnético $B$ dentro del cilindro en función de $I$, de las dimensiones del cilindro y de constantes fundamentales?",
+  "Relacione la fem $\\mathcal{E}$ que se genera a lo largo de la circunferencia del cilindro con el ritmo de cambio de la corriente $\\frac{dI}{dt}$, las dimensiones del cilindro y constantes fundamentales.",
+  "Relacione $\\mathcal{E}$ con la corriente $I$, la resistividad $\\rho$ y las dimensiones del cilindro.",
+  "La corriente en $t = 0$ es $I_0$. ¿Cuál es la corriente $I(t)$ para $t > 0$?"
+ ],
+ "A2": [
+  "Una mezcla de ${}^{32}\\mathrm{P}$ y ${}^{35}\\mathrm{S}$ (dos emisores beta muy usados en investigación bioquímica) se coloca junto a un detector y se deja decaer, obteniéndose los datos siguientes. El detector tiene la misma sensibilidad para las partículas beta emitidas por cada isótopo, y ambos isótopos decaen en núcleos hijos estables.\n\nDebe analizar los datos gráficamente. No se requieren estimaciones de errores.\n\n| Día | Actividad | Día | Actividad | Día | Actividad |\n|---|---|---|---|---|---|\n| $0$ | $64557$ | $40$ | $12441$ | $200$ | $1121$ |\n| $5$ | $51714$ | $60$ | $6385$ | $250$ | $673$ |\n| $10$ | $41444$ | $80$ | $3855$ | $300$ | $467$ |\n| $20$ | $27020$ | $100$ | $2734$ | | |\n| $30$ | $18003$ | $150$ | $1626$ | | |",
+  "Determine el período de semidesintegración de cada isótopo. El ${}^{35}\\mathrm{S}$ tiene un período de semidesintegración considerablemente más largo que el ${}^{32}\\mathrm{P}$.",
+  "Determine la razón entre el número de átomos de ${}^{32}\\mathrm{P}$ y el número de átomos de ${}^{35}\\mathrm{S}$ en la muestra original."
+ ],
+ "A3": [
+  "Dos estrellas, cada una de masa $M$ y separadas una distancia $d$, orbitan alrededor de su centro de masa. Un planetoide de masa $m$ ($m \\ll M$) se mueve a lo largo del eje de este sistema, perpendicular al plano orbital.\n\n{{fig:figa3}}\n\nSea $T_p$ el período del movimiento armónico simple del planetoide para pequeños desplazamientos respecto al centro de masa a lo largo del eje $z$, y sea $T_s$ el período del movimiento de las dos estrellas. Determine la razón $T_p/T_s$.\n\nEste problema se adaptó de un problema de French en *Newtonian Mechanics*."
+ ],
+ "A4": [
+  "Una pistola de patatas dispara una patata horizontalmente a lo largo de un cilindro abierto por un extremo, de sección transversal $A$. Cuando se dispara la pistola, el proyectil de patata está en reposo, el volumen entre el extremo cerrado del cilindro y la patata es $V_0$, y la presión del gas en este volumen es $P_0$. La presión atmosférica es $P_{\\mathrm{atm}}$, donde $P_0 > P_{\\mathrm{atm}}$. El gas del cilindro es diatómico; esto significa que $C_{\\mathrm{v}} = 5R/2$ y $C_{\\mathrm{p}} = 7R/2$. La patata recorre el cilindro con la rapidez suficiente para que no se transfiera calor al gas. El rozamiento entre la patata y el cañón es despreciable y no se escapa gas alrededor de la patata.\n\n{{fig:figa4}}\n\nLos parámetros $P_0$, $P_{\\mathrm{atm}}$, $V_0$ y $A$ son fijos, pero la longitud total $L$ del cañón puede variarse.",
+  "¿Cuál es la energía cinética máxima $E_{\\mathrm{max}}$ con la que la patata puede salir del cañón? Exprese su respuesta en función de $P_0$, $P_{\\mathrm{atm}}$ y $V_0$.",
+  "¿Cuál es la longitud $L$ en este caso? Exprese su respuesta en función de $P_0$, $P_{\\mathrm{atm}}$, $V_0$ y $A$."
+ ],
+ "B1": [
+  "Se dejan caer juntas una bola de bolos y una pelota de golf sobre una superficie plana desde una altura $h$. La bola de bolos tiene mucha más masa que la pelota de golf, y ambas tienen radios mucho menores que $h$. La bola de bolos choca con la superficie e inmediatamente después con la pelota de golf; las pelotas se dejan caer de modo que todo el movimiento es vertical antes del segundo choque, y la pelota de golf golpea la bola de bolos en un punto que forma un ángulo $\\alpha$ con su punto más alto, como se muestra en el diagrama. Todos los choques son perfectamente elásticos y no hay rozamiento superficial entre la bola de bolos y la pelota de golf.\n\n{{fig:figb1}}\n\nDespués del choque, la pelota de golf se mueve sin resistencia del aire y cae a una distancia $l$. La altura $h$ es fija, pero $\\alpha$ puede variarse. ¿Cuál es el valor máximo posible de $l$ y con qué ángulo $\\alpha$ se consigue?\n\nPuede presentar sus resultados en forma decimal, pero recuerde que no se le permite usar las funciones gráficas o algebraicas de su calculadora."
+ ],
+ "B2": [
+  "Un *dipolo eléctrico* consta de dos cargas de igual magnitud $q$ y signo opuesto, mantenidas rígidamente separadas una distancia $d$. El *momento dipolar* se define como $p = qd$.\n\nConsidere ahora dos dipolos eléctricos idénticos, con orientaciones opuestas, separados una distancia $r$, como se muestra en el diagrama.\n\n{{fig:figb2}}",
+  "Al considerar la interacción entre los dipolos, conviene elegir el cero de energía potencial de modo que la energía potencial sea nula cuando los dipolos están muy alejados entre sí. Usando este convenio, escriba una expresión exacta de la energía potencial de esta configuración en función de $q$, $d$, $r$ y constantes fundamentales.",
+  "Suponga que $d \\ll r$. Dé una aproximación de su expresión de la energía potencial al menor orden en $d$. Reescriba esta aproximación solo en función de $p$, $r$ y constantes fundamentales.",
+  "¿Cuál es la fuerza (magnitud y dirección) que ejerce un dipolo sobre el otro? Siga suponiendo que $d \\ll r$, y exprese de nuevo su resultado solo en función de $p$, $r$ y constantes fundamentales.",
+  "¿Cuál es el campo eléctrico cerca del dipolo B producido por el dipolo A? Siga suponiendo que $d \\ll r$ y exprese su resultado solo en función de $p$, $r$ y constantes fundamentales."
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "A1": [
+  "Ein Satellit der Masse $m$ bewegt sich auf einer Kreisbahn mit dem Radius $r$ um einen Stern der Masse $M$.",
+  "Wie groß ist der Betrag des Impulses $p$ des Satelliten? Geben Sie Ihre Antwort in Abhängigkeit von den gegebenen Größen und Konstanten an.",
+  "In den Teilen b, c und d sollen Sie den Kraftstoßvektor $\\vec I$ in Abhängigkeit vom ursprünglichen Impulsvektor $\\vec p$ des Satelliten angeben.",
+  "Wir wollen dem Satelliten einen einzigen Kraftstoß mit möglichst kleinem Betrag erteilen, sodass er dem Stern entkommt. Welcher Kraftstoß $\\vec I_e$ ist nötig?",
+  "Wir wollen dem Satelliten einen einzigen Kraftstoß mit möglichst kleinem Betrag erteilen, sodass er auf den Stern stürzt. Welcher Kraftstoß $\\vec I_{C0}$ ist nötig, wenn Sie den Radius des Sterns vernachlässigen?",
+  "Nehmen Sie an, dass der Stern den Radius $R$ hat. Welcher Kraftstoß $\\vec I_{CR}$ ist nun nötig, damit der Satellit auf den Stern stürzt? Ihre Antwort sollte auch das Verhältnis $r/R$ enthalten."
+ ],
+ "A2": [
+  "Alle nummerierten Kästchen stellen Widerstände dar. Jeder hat den Widerstand $R$.\n{{fig:figa2}}",
+  "Wie groß ist der Ersatzwiderstand zwischen den Punkten A und C?",
+  "Wie groß ist der Ersatzwiderstand zwischen den Punkten A und B?"
+ ],
+ "A3": [
+  "{{fig:figa3a}}\n{{fig:figa3b}}\n\nEine leitende Platte ist in $x$- und $y$-Richtung unendlich ausgedehnt und hat in $z$-Richtung die Dicke $L$, wie in Abbildung a oben gezeigt. Die Platte liegt symmetrisch zu $z = 0$ und führt eine homogene Stromdichte $\\vec J = J\\hat i$, wobei $\\hat i$, $\\hat j$ und $\\hat k$ die Einheitsvektoren in $x$-, $y$- bzw. $z$-Richtung sind.",
+  "Bestimmen Sie das Magnetfeld $\\vec B$ in allen Punkten.",
+  "Eine quadratische Drahtschleife mit der Seitenlänge $a$ befindet sich im Abstand $b$ über der Platte (wie in Abbildung b oben gezeigt). Die Schleife hat den Normaleneinheitsvektor $\\hat n = \\cos\\theta\\hat i + \\sin\\theta\\hat j$ und führt den eingeprägten Strom $I$. (Abbildung b zeigt den Spezialfall $\\theta = 0$.) Wie groß sind die resultierende Kraft und das resultierende Drehmoment auf die Schleife als Funktion von $\\theta$?",
+  "Der eingeprägte Strom $I$ wird nun aus der oben beschriebenen Schleife entfernt, und die Stromdichte in der Platte $\\vec J = J\\hat i$ wird während der Zeit $T$ auf null verringert. Der Draht, aus dem die Schleife besteht, hat den Widerstand pro Länge $S$. Wie viel Ladung fließt aufgrund der Verringerung der Stromdichte durch jeden Querschnitt des Schleifendrahtes?"
+ ],
+ "A4": [
+  "Ein ideales Gas hat die molare Wärmekapazität bei konstantem Druck $C_P = 41.9\\ \\mathrm{J/(mol\\cdot K)}$ und die molare Wärmekapazität bei konstantem Volumen $C_V = 33.5\\ \\mathrm{J/(mol\\cdot K)}$. Eine Probe von $0.100$ Mol dieses Gases durchläuft den abgebildeten Kreisprozess. Der Prozess $1\\to2$ ist isobar (konstanter Druck), $2\\to3$ ist adiabatisch (keine Wärme wird zu- oder abgeführt), und $3\\to1$ ist isotherm (konstante Temperatur).\n$T_1 = 300\\ \\mathrm{K}$, $T_2 = 400\\ \\mathrm{K}$\n$V_1 = 0.0118\\ \\mathrm{m^3}$, $V_2 = 0.0157\\ \\mathrm{m^3}$\n{{fig:figa4}}",
+  "Bestimmen Sie die vom Gas in jedem Teilprozess verrichtete Arbeit ($W_{1\\to2}$, $W_{2\\to3}$ und $W_{3\\to1}$).",
+  "Wie groß ist der Wirkungsgrad dieses Kreisprozesses?"
+ ],
+ "B1": [
+  "In der klassischen Mechanik hängen die kinetische Energie $K$, der Impuls $p$ und die Masse $m$ eines Teilchens über $K = \\frac{p^2}{2m}$ zusammen. Leiten Sie den Zusammenhang zwischen der Gesamtenergie $E$, dem Impuls $p$ und der Masse $m$ eines Teilchens in der speziellen Relativitätstheorie her.\n\nHinweis: Drücken Sie $E^2$ durch $p^2$ aus. Neben $m$ darf der Ausdruck auch $c$ enthalten.",
+  "Die relativistischen Ausdrücke für die Gesamtenergie $E$ und den Impuls $p$ eines Teilchens der Masse $m$, das sich mit der Geschwindigkeit $v$ bewegt, lauten\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$\nTeilchen A (Masse $1000\\ \\mathrm{MeV}/c^2$) ruht im Mittelpunkt eines kugelförmigen Gammadetektors, der es bis auf ein kleines Loch vollständig umgibt. Wir beschleunigen Teilchen B (Masse $500\\ \\mathrm{MeV}/c^2$) auf eine Gesamtenergie von $700\\ \\mathrm{MeV}$ und schicken es durch das Loch auf Teilchen A zu. Beim Zusammenstoß der Teilchen entsteht ein einzelnes angeregtes Teilchen unbekannter Masse, $\\mathrm{C^*}$. $\\mathrm{C^*}$ zerfällt rasch in seinen nicht angeregten Zustand C (Masse $1300\\ \\mathrm{MeV}/c^2$) und sendet dabei ein einzelnes Gammaquant aus.",
+  "Bestimmen Sie die Masse von $\\mathrm{C^*}$.",
+  "Welche Energie registriert der Detektor, wenn das Gammaquant genau vom Loch weg ausgesandt wird?",
+  "Das Experiment wird wiederholt, und der Detektor registriert eine Energie von $300\\ \\mathrm{MeV}$. Unter welchen Winkeln traten Teilchen C und das Gammaquant aus? Nehmen Sie an, dass $\\mathrm{C^*}$ im Mittelpunkt des Detektors zerfällt. Der Winkel $0$ zeige genau vom Loch weg und der Winkel $\\pi$ genau zum Loch hin."
+ ],
+ "B2": [
+  "Ein kugelförmiger Behälter mit dem Radius $R$ ist mit einer leichten, inkompressiblen Flüssigkeit gefüllt, die eine homogene Ladungsdichte $\\rho$ trägt. Ein Punkt im Behälter werde durch $\\vec r = r\\hat r = x\\hat i + y\\hat j + z\\hat k$ beschrieben, wobei der Ursprung im Mittelpunkt des Behälters liegt und $\\hat r$, $\\hat i$, $\\hat j$ und $\\hat k$ die Einheitsvektoren in radialer, $x$-, $y$- bzw. $z$-Richtung sind.",
+  "Bestimmen Sie das elektrostatische Feld im Inneren des Behälters.",
+  "Eine kleine Menge der Flüssigkeit wird durch eine kleine, ungeladene Kugel ersetzt, deren Dichte $\\delta$ sehr, sehr viel größer als die Dichte der Flüssigkeit ist. Es ist kein Gravitationsfeld vorhanden. Vernachlässigen Sie Energieverluste durch Reibung und alle Magnetfelder, die von der sich bewegenden Flüssigkeit erzeugt werden. Nehmen Sie an, dass die Kugel zum Zeitpunkt $t = 0$ bei $\\vec r_0 = x_0\\hat i$, $x_0 < R$, aus der Ruhe losgelassen wird. Wie lautet $\\vec r(t)$?",
+  "Wiederholen Sie Teil b für den Fall, dass ein homogenes Gravitationsfeld $\\vec g = g\\hat i$ vorhanden ist. Nehmen Sie an, dass $g$ so klein ist, dass die Kugel nicht gegen die Wand des Behälters stößt.",
+  "Das äußere Gravitationsfeld wird entfernt, und die Kugel wird wieder bei $\\vec r_0 = x_0\\hat i$ platziert. Jetzt starten wir die Kugel jedoch mit einer von null verschiedenen Geschwindigkeit $\\vec v_0 = v_0\\hat j$.",
+  "Wie lautet die Bahn der Kugel (bevor sie gegen die Wand stößt, falls sie das tut)? Das heißt: Wie lautet der zeitunabhängige Zusammenhang zwischen der $x$- und der $y$-Koordinate der Kugel? Geben Sie den Namen dieser Bahnkurve an, z. B. Gerade, Parabel, Spirale …",
+  "Ist es möglich, dass die Kugel die Wand des Behälters nicht berührt? Wenn ja, welche Bedingung(en) müssen gegebenenfalls für $x_0$ und $v_0$ erfüllt sein?",
+  "Falls Sie mit „ja“ geantwortet haben: Ist die Bahn der Kugel periodisch, wenn sie die Wand nicht berührt, und wenn ja, wie groß ist die Periodendauer? Falls Sie mit „nein“ geantwortet haben: Wie viel Zeit kann höchstens vergehen, bis sie gegen die Wand stößt?"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "A1": [
+  "Uma partícula subatômica recém-descoberta, o *méson S*, tem massa $M$. Quando em repouso, ele vive exatamente $\\tau = 3\\times 10^{-8}$ segundos antes de decair em duas partículas idênticas chamadas *mésons P* (peões?), cada uma com massa $\\alpha M$.",
+  "Em um referencial no qual o méson S está em repouso, determine\ni. a energia cinética,\nii. o momento linear e\niii. a velocidade\nde cada partícula méson P em termos de $M$, $\\alpha$, da velocidade da luz $c$ e de constantes numéricas.",
+  "Em um referencial no qual o méson S percorre $9$ metros entre sua criação e seu decaimento, determine\ni. a velocidade e\nii. a energia cinética do méson S.\nEscreva as respostas em termos de $M$, da velocidade da luz $c$ e de constantes numéricas."
+ ],
+ "A2": [
+  "Um gás ideal (mas não necessariamente monoatômico perfeito) passa pelo seguinte ciclo.\n- O gás começa à pressão $P_0$, volume $V_0$ e temperatura $T_0$.\n- O gás é aquecido a volume constante até uma pressão $\\alpha P_0$, onde $\\alpha > 1$.\n- Em seguida, deixa-se o gás expandir adiabaticamente (nenhum calor é transferido para o gás ou dele) até a pressão $P_0$\n- O gás é resfriado a pressão constante até voltar ao estado original.\n\nA constante adiabática $\\gamma$ é definida em termos do calor específico a pressão constante $C_p$ e do calor específico a volume constante $C_v$ pela razão $\\gamma = C_p/C_v$.",
+  "Determine o rendimento deste ciclo em termos de $\\alpha$ e da constante adiabática $\\gamma$. Lembrando: o rendimento é definido como a razão entre o trabalho fornecido e o calor recebido.",
+  "Um técnico de laboratório faz medições da temperatura e da pressão do gás durante o processo adiabático. Os resultados, em termos de $T_0$ e $P_0$, são\n\n| Pressão | unidades de $P_0$ | $1.21$ | $1.41$ | $1.59$ | $1.73$ | $2.14$ |\n|---|---|---|---|---|---|---|\n| Temperatura | unidades de $T_0$ | $2.11$ | $2.21$ | $2.28$ | $2.34$ | $2.49$ |\n\nTrace, a partir desses dados, um gráfico adequado que possa ser usado para determinar a constante adiabática.",
+  "Quanto vale $\\gamma$ para esse gás?"
+ ],
+ "A3": [
+  "*Este problema foi inspirado na Olimpíada de Física da Província de Guangdong de 2008*\n\nDois cilindros ocos concêntricos infinitamente longos têm raios $a$ e $4a$. Ambos os cilindros são isolantes; o cilindro interno tem carga por unidade de comprimento $+\\lambda$ distribuída uniformemente; o cilindro externo tem carga por unidade de comprimento $-\\lambda$ distribuída uniformemente.\n\nUm cilindro dielétrico infinitamente longo, de permissividade $\\epsilon = \\kappa\\epsilon_0$ (onde $\\kappa$ é a constante dielétrica), raio interno $2a$ e raio externo $3a$, também é concêntrico com os cilindros isolantes. O cilindro dielétrico gira em torno de seu eixo com velocidade angular $\\omega \\ll c/a$, onde $c$ é a velocidade da luz. Suponha que a permeabilidade do cilindro dielétrico e do espaço entre os cilindros seja a do vácuo, $\\mu_0$.\n\n{{fig:figa3}}",
+  "Determine o campo elétrico em todas as regiões.",
+  "Determine o campo magnético em todas as regiões."
+ ],
+ "A4": [
+  "Duas massas $m$ separadas por uma distância $l$ recebem velocidades iniciais $v_0$, como mostrado no diagrama. As massas interagem apenas pela gravitação universal.\n\n{{fig:figa4}}",
+  "Em que condições as massas acabarão colidindo?",
+  "Em que condições as massas descreverão órbitas circulares de diâmetro $l$?",
+  "Em que condições as massas descreverão órbitas fechadas?",
+  "Qual é a distância mínima atingida entre as massas ao longo de suas trajetórias?"
+ ],
+ "B1": [
+  "Uma partícula de massa $m$ move-se sob a ação de uma força semelhante à de uma mola ideal, exceto que a força repele a partícula da origem:\n\n$$F = +m\\alpha^2 x$$\n\nNo movimento harmônico simples, a posição da partícula em função do tempo pode ser escrita como\n\n$$x(t) = A\\cos\\omega t + B\\sin\\omega t$$\n\nDo mesmo modo, no presente caso temos\n\n$$x(t) = A\\,f_1(t) + B\\,f_2(t)$$\n\npara funções $f_1$ e $f_2$ apropriadas.",
+  "$f_1(t)$ e $f_2(t)$ podem ser escolhidas na forma $e^{rt}$. Quais são os dois valores apropriados de $r$?",
+  "Suponha que a partícula comece na posição $x(0) = x_0$ e com velocidade $v(0) = 0$. Quanto vale $x(t)$?",
+  "Uma segunda partícula, idêntica, começa na posição $x(0) = 0$ com velocidade $v(0) = v_0$. A segunda partícula fica cada vez mais próxima da primeira partícula à medida que o tempo passa. Quanto vale $v_0$?"
+ ],
+ "B2": [
+  "Neste problema, suponha a existência de uma partícula hipotética conhecida como *monopolo magnético*. Tal partícula teria uma \"carga magnética\" $q_m$ e, em analogia com uma partícula eletricamente carregada, produziria um campo magnético radial de módulo\n\n$$B = \\frac{\\mu_0}{4\\pi}\\frac{q_m}{r^2}$$\n\ne estaria sujeita a uma força (na ausência de campos elétricos)\n\n$$F = q_m B$$\n\nUm monopolo magnético de massa $m$ e carga magnética $q_m$ é obrigado a se mover em um trilho vertical em forma de U, não magnético, isolante e sem atrito. No fundo do trilho há uma espira de fio cujo raio $b$ é muito menor que a largura do \"U\" do trilho. O trecho do trilho perto da espira pode, portanto, ser aproximado por uma longa linha reta. O fio que forma a espira tem raio $a \\ll b$ e resistividade $\\rho$. O monopolo é solto a partir do repouso a uma altura $H$ acima do fundo do trilho.\n\nDespreze a autoindutância da espira e suponha que o monopolo passe pela espira muitas vezes antes de parar.",
+  "Suponha que o monopolo esteja a uma distância $x$ do centro da espira. Qual é o fluxo magnético $\\phi_B$ através da espira?",
+  "Suponha, além disso, que o monopolo esteja se movendo com velocidade $v$. Qual é a fem $\\mathcal{E}$ na espira?",
+  "Encontre a variação de velocidade $\\Delta v$ do monopolo em uma passagem pela espira.",
+  "Quantas vezes o monopolo passa pela espira antes de parar?",
+  "**Abordagem alternativa:** Em vez disso, você pode optar por encontrar as respostas acima a menos de uma constante multiplicativa adimensional (como $\\frac{2}{3}$ ou $\\pi^2$). Se fizer apenas esta abordagem, você poderá obter até $60\\%$ da pontuação possível em cada item desta questão.",
+  "Talvez seja útil usar a integral\n\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{(1+u^2)^3}\\,du = \\frac{3\\pi}{8}$$\n\nou a integral\n\n$$\\int_0^{\\pi}\\sin^4\\theta\\,d\\theta = \\frac{3\\pi}{8}$$"
+ ]
+}

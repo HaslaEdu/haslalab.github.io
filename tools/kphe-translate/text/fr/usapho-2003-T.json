@@ -1,0 +1,43 @@
+{
+ "A1": [
+  "Un satellite de masse $m$ est sur une orbite circulaire de rayon $r$ autour d'une étoile de masse $M$.",
+  "Quelle est la norme de la quantité de mouvement $p$ du satellite ? Exprimez votre réponse en fonction des grandeurs données et de constantes.",
+  "Dans les parties b, c et d, vous devez exprimer le vecteur impulsion $\\vec I$ en fonction du vecteur quantité de mouvement initial $\\vec p$ du satellite.",
+  "Nous voulons donner au satellite une seule impulsion, de norme la plus petite possible, qui lui permette de s'échapper de l'étoile. Quelle impulsion $\\vec I_e$ est nécessaire ?",
+  "Nous voulons donner au satellite une seule impulsion, de norme la plus petite possible, qui le fasse s'écraser sur l'étoile. Quelle impulsion $\\vec I_{C0}$ est nécessaire si l'on néglige le rayon de l'étoile ?",
+  "Supposons que l'étoile ait un rayon $R$. Quelle impulsion $\\vec I_{CR}$ est alors nécessaire pour que le satellite s'écrase sur l'étoile ? Votre réponse doit aussi faire intervenir le rapport $r/R$."
+ ],
+ "A2": [
+  "Toutes les cases numérotées représentent des résistances. Chacune a une résistance $R$.\n{{fig:figa2}}",
+  "Quelle est la résistance équivalente entre les points A et C ?",
+  "Quelle est la résistance équivalente entre les points A et B ?"
+ ],
+ "A3": [
+  "{{fig:figa3a}}\n{{fig:figa3b}}\n\nUne plaque conductrice a une extension infinie dans les directions $x$ et $y$ et une épaisseur $L$ dans la direction $z$, comme le montre la figure a ci-dessus. La plaque est centrée en $z = 0$ et parcourue par une densité de courant uniforme $\\vec J = J\\hat i$, où $\\hat i$, $\\hat j$ et $\\hat k$ sont les vecteurs unitaires des directions $x$, $y$ et $z$ respectivement.",
+  "Trouvez le champ magnétique $\\vec B$ en tout point.",
+  "Une spire carrée de côté $a$ est placée à une distance $b$ au-dessus de la plaque (comme le montre la figure b ci-dessus). La spire a pour vecteur normal unitaire $\\hat n = \\cos\\theta\\hat i + \\sin\\theta\\hat j$ et est parcourue par un courant imposé $I$. (La figure b représente le cas particulier $\\theta = 0$.) Quelles sont la force résultante et le moment résultant sur la spire en fonction de $\\theta$ ?",
+  "On supprime maintenant le courant imposé $I$ dans la spire décrite ci-dessus, et la densité de courant dans la plaque $\\vec J = J\\hat i$ est ramenée à zéro en une durée $T$. Le fil utilisé pour construire la spire a une résistance par unité de longueur $S$. Quelle charge traverse chaque section du fil de la spire du fait de la diminution de la densité de courant ?"
+ ],
+ "A4": [
+  "Un gaz parfait a une capacité thermique molaire à pression constante $C_P = 41.9\\ \\mathrm{J/(mol\\cdot K)}$ et une capacité thermique molaire à volume constant $C_V = 33.5\\ \\mathrm{J/(mol\\cdot K)}$. Un échantillon de $0.100$ mole de ce gaz parcourt le cycle ci-contre. La transformation $1\\to2$ est isobare (pression constante), $2\\to3$ est adiabatique (aucune chaleur n'entre ni ne sort), et $3\\to1$ est isotherme (température constante).\n$T_1 = 300\\ \\mathrm{K}$, $T_2 = 400\\ \\mathrm{K}$\n$V_1 = 0.0118\\ \\mathrm{m^3}$, $V_2 = 0.0157\\ \\mathrm{m^3}$\n{{fig:figa4}}",
+  "Trouvez le travail fourni par le gaz au cours de chaque transformation ($W_{1\\to2}$, $W_{2\\to3}$ et $W_{3\\to1}$).",
+  "Quel est le rendement de ce cycle ?"
+ ],
+ "B1": [
+  "En mécanique classique, l'énergie cinétique $K$, la quantité de mouvement $p$ et la masse $m$ d'une particule sont reliées par $K = \\frac{p^2}{2m}$. Établissez la relation entre l'énergie totale $E$, la quantité de mouvement $p$ et la masse $m$ d'une particule en relativité restreinte.\n\nIndication : exprimez $E^2$ en fonction de $p^2$. Outre $m$, l'expression peut aussi contenir $c$.",
+  "Les expressions relativistes de l'énergie totale $E$ et de la quantité de mouvement $p$ d'une particule de masse $m$ se déplaçant à la vitesse $v$ sont\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$\nLa particule A (masse $1000\\ \\mathrm{MeV}/c^2$) est au repos au centre d'un détecteur gamma sphérique, qui l'entoure complètement à l'exception d'un petit trou. Nous accélérons la particule B (masse $500\\ \\mathrm{MeV}/c^2$) jusqu'à une énergie totale de $700\\ \\mathrm{MeV}$ et l'envoyons à travers le trou vers la particule A. Lors de la collision des particules, une seule particule excitée de masse inconnue, $\\mathrm{C^*}$, est produite. $\\mathrm{C^*}$ se désexcite rapidement vers son état non excité, C (masse $1300\\ \\mathrm{MeV}/c^2$), en émettant un unique rayon gamma.",
+  "Trouvez la masse de $\\mathrm{C^*}$.",
+  "Si le gamma est émis directement à l'opposé du trou, quelle énergie le détecteur enregistre-t-il ?",
+  "On répète l'expérience, et le détecteur enregistre une énergie de $300\\ \\mathrm{MeV}$. Sous quels angles la particule C et le gamma sont-ils sortis ? On suppose que $\\mathrm{C^*}$ se désintègre au centre du détecteur. Un angle de $0$ correspond à la direction opposée au trou, et un angle de $\\pi$ à la direction du trou."
+ ],
+ "B2": [
+  "Un récipient sphérique de rayon $R$ est rempli d'un fluide léger et incompressible portant une densité de charge uniforme $\\rho$. Un point à l'intérieur du récipient est repéré par $\\vec r = r\\hat r = x\\hat i + y\\hat j + z\\hat k$, où l'origine est au centre du récipient et $\\hat r$, $\\hat i$, $\\hat j$ et $\\hat k$ sont les vecteurs unitaires des directions radiale, $x$, $y$ et $z$ respectivement.",
+  "Trouvez le champ électrostatique à l'intérieur du récipient.",
+  "Une petite quantité de fluide est remplacée par une petite boule non chargée de masse volumique $\\delta$ très, très supérieure à celle du fluide. Il n'y a pas de champ de pesanteur. Ignorez les pertes d'énergie dues à la traînée, ainsi que tout champ magnétique créé par le fluide en mouvement. Supposons qu'à l'instant $t = 0$ la boule soit lâchée sans vitesse en $\\vec r_0 = x_0\\hat i$, $x_0 < R$. Que vaut $\\vec r(t)$ ?",
+  "Reprenez la partie b s'il existe un champ de pesanteur uniforme $\\vec g = g\\hat i$. On suppose que $g$ est assez petit pour que la boule ne heurte pas la paroi du récipient.",
+  "On supprime le champ de pesanteur extérieur, et la boule est de nouveau placée en $\\vec r_0 = x_0\\hat i$. Cette fois, cependant, on lance la boule avec une vitesse non nulle $\\vec v_0 = v_0\\hat j$.",
+  "Quelle est la trajectoire de la boule (avant qu'elle ne heurte la paroi, si elle la heurte) ? Autrement dit, quelle est la relation indépendante du temps entre les coordonnées $x$ et $y$ de la boule ? Donnez le nom de cette trajectoire, par exemple droite, parabole, spirale…",
+  "Est-il possible que la boule évite la paroi du récipient ? Si oui, quelle(s) condition(s) éventuelle(s) $x_0$ et $v_0$ doivent-ils vérifier ?",
+  "Si vous avez répondu « oui », l'orbite de la boule est-elle périodique lorsqu'elle évite la paroi, et si oui, quelle est la période ? Si vous avez répondu « non », quelle est la durée maximale qui peut s'écouler avant qu'elle ne heurte la paroi ?"
+ ]
+}

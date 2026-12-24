@@ -18,8 +18,26 @@ NAMES = {'EN': 'English', 'ES': 'Spanish', 'PT': 'Portuguese', 'ID': 'Indonesian
          'DE': 'German', 'RU': 'Russian', 'JA': 'Japanese', 'ZH': 'Chinese', 'HI': 'Hindi', 'BN': 'Bengali', 'AR': 'Arabic'}
 
 
-def main():
-    for manifest in ('kphe.json', 'kphc.json'):
+SOURCE = {'KO': 'Korean', 'EN': 'English', 'RU': 'Russian'}
+
+# translations the organisers published themselves: linked where they are, and HaslaLab's own is not listed for them
+# (eupho.ee/eupho2020_translations/, eupho.ee/eupho-2025-translations/; the 2020 Chinese is Traditional Chinese)
+EUPHO = 'https://eupho.ee/wp-content/uploads/'
+OFFICIAL = {
+    ('eupho', 2020): {'ES': EUPHO + '2020/07/EuPhO2020_Theory__Spanish.pdf', 'PT': EUPHO + '2020/07/EuPhO2020_Theory__Portugese.pdf',
+                      'ID': EUPHO + '2020/07/EuPhO2020_Theory__Indonesian.pdf', 'FR': EUPHO + '2020/07/EuPhO2020_Theory__French.pdf',
+                      'DE': EUPHO + '2020/07/EuPhO2020_Theory__German.pdf', 'RU': EUPHO + '2020/07/EuPhO2020_Theory__Russian.pdf',
+                      'JA': EUPHO + '2020/08/EuPhO_2020_Theory_Japanese_final.pdf', 'ZH': EUPHO + '2020/07/EuPhO2020_Theory__Chinese.pdf',
+                      'AR': EUPHO + '2020/07/EuPhO2020_Theory__Arabic.pdf'},
+    ('eupho', 2025): {'AR': EUPHO + '2025/06/EuPhO_2025_Theory_for_translation__Arabic_-1.pdf'},
+}
+
+
+def main(contests=None):
+    """kphe (default: kphe.json + kphc.json, Korean originals) or other contests by name (python3 register.py usapho fma):
+    their originals are the manifest's own papers, the translations pdfx/<contest>/<name>_<LANG>.pdf."""
+    jobs = [(m, 'pdfx/kphe/', 'KO') for m in ('kphe.json', 'kphc.json')] if not contests else [(c + '.json', 'pdfx/%s/' % c, None) for c in contests]
+    for manifest, folder, only in jobs:
         path = os.path.join(ROOT, 'tools', 'theory', manifest)
         data = json.load(open(path, encoding='utf-8'))
         added = 0
@@ -27,11 +45,21 @@ def main():
             year['files'] = [f for f in year['files'] if not f.get('beside_original')]
             extra = []
             for f in year['files']:
-                if f.get('kind') != 'paper' or not f['file'].endswith('_KO.pdf'):
+                m = re.search(r'_([A-Z]{2})\.pdf$', f['file'])
+                if f.get('kind') != 'paper' or not m or (only and m.group(1) != only):
                     continue
+                source = m.group(1)
+                official = OFFICIAL.get((manifest[:-5], year['y']), {})
                 for language in NAMES:
-                    name = f['file'][:-len('_KO.pdf')] + '_' + language + '.pdf'
-                    local = 'pdfx/kphe/' + name
+                    if language == source:
+                        continue
+                    name = f['file'][:-len('_XX.pdf')] + '_' + language + '.pdf'
+                    if language in official:
+                        extra.append({'file': name, 'part': f['part'], 'kind': 'paper', 'lang': language, 'url': official[language],
+                                      'direct': True, 'source_type': 'official_translation', 'beside_original': True,
+                                      'note': 'Official %s translation published by the organisers.' % NAMES[language]})
+                        continue
+                    local = folder + name
                     full = os.path.join(ROOT, local)
                     if not os.path.exists(full):
                         continue
@@ -41,7 +69,7 @@ def main():
                         'source_type': 'unofficial_translation', 'beside_original': True,
                         'translated_from': f['file'],
                         'note': 'Unofficial %s translation by HaslaLab, typeset from the checked transcription; '
-                                'the Korean original is authoritative.' % NAMES[language],
+                                'the %s original is authoritative.' % (NAMES[language], SOURCE.get(source, source)),
                         'pages': len(pymupdf.open(full)), 'bytes': len(blob),
                         'sha256': hashlib.sha256(blob).hexdigest()})
             year['files'] += extra
@@ -51,4 +79,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(sys.argv[1:] or None)

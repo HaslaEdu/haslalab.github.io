@@ -1,0 +1,24 @@
+{
+ "1": [
+  "Um conjunto de $N$ blocos idênticos, cada um de massa $m$, está ligado por cordas inextensíveis de massa desprezível. Os blocos estão sobre uma superfície horizontal. Uma força externa $F_o$ atua no Bloco 1, puxando-o horizontalmente para a direita. Qual é a tração na corda que liga o Bloco $n$ ao Bloco $n+1$, se:\n{{fig:fig1}}",
+  "Não houver atrito entre os blocos e a superfície?",
+  "O coeficiente de atrito cinético entre cada bloco e a superfície for $\\mu_k$? ($F_o$ é grande o suficiente para acelerar os blocos apesar do atrito.)"
+ ],
+ "2": [
+  "Uma caixa de pregos começa a deslizar, a partir do repouso, sobre o telhado de uma casa. O telhado forma um ângulo de $30^\\circ$ acima da horizontal. O coeficiente de atrito de deslizamento é $\\mu_k = 1/4$. A caixa sai pela borda do telhado com velocidade de $3.5\\ \\mathrm{m/s}$. Qual é a distância $L$ que a caixa desliza sobre o telhado antes de cair? Use $g = 9.8\\ \\mathrm{m/s^2}$ (que também $= 9.8\\ \\mathrm{N/kg}$).",
+  "O canteiro de flores se estende a partir da lateral da casa e tem $2.0\\ \\mathrm{m}$ de largura. A borda do telhado está $3.0\\ \\mathrm{m}$ acima do solo. A caixa de pregos cai sobre as flores? Justifique sua resposta com um cálculo que mostre onde a caixa cai. Despreze a resistência do ar.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Uma bola de basquete de massa $M$, raio $R$ e momento de inércia $I$ em relação ao seu centro de massa (CM) é posta para girar com velocidade angular $\\omega_o$ em torno de um eixo horizontal que passa pelo seu CM. O CM está inicialmente em repouso, a uma altura $h$ acima do chão. A bola é solta enquanto gira e, em seguida, colide com o chão. Despreze a resistência do ar.\n{{fig:fig3}}",
+  "Seja $K_1$ a energia cinética da bola imediatamente antes de colidir com o chão. Escreva $K_1$ em função dos parâmetros dados e das constantes necessárias.",
+  "Imediatamente após o primeiro quique, a bola já não está girando, e sua energia cinética é $\\beta K_1$, onde $\\beta < 1$ é um fator conhecido. Quais são as componentes horizontal e vertical da velocidade da bola imediatamente após o primeiro quique?"
+ ],
+ "4": [
+  "Considere a força gravitacional $F$ exercida pelo Sol sobre um planeta, quando essa força inclui uma pequena perturbação $\\Gamma$ que produz um desvio em relação à lei da gravitação de Newton,\n$$F = (1 + \\Gamma)\\left(\\frac{GMm}{R^2}\\right)$$\nonde $M$ é a massa do Sol, $m$ é a massa do planeta, $G$ é a constante de Newton, $R$ é a distância entre o centro do Sol e o centro do planeta, e tomamos $\\Gamma$ como uma constante $\\ll 1$. (Por exemplo, a relatividade geral fornece uma perturbação desse tipo.) Aproxime a órbita como circular.",
+  "Mostre que o período do planeta é $T \\approx T_o\\left(1 - \\frac{1}{2}\\Gamma\\right)$, onde $T_o$ seria o período do planeta se não houvesse perturbação.",
+  "Em uma revolução, um planeta sujeito à força puramente newtoniana percorreria o ângulo $2\\pi$. Mas, com a perturbação, no mesmo intervalo de tempo o planeta percorre um ângulo adicional $\\delta$. Calcule $\\delta$ em função de $\\Gamma$.",
+  "A teoria da relatividade geral contribui com a perturbação $\\Gamma = 6v^2/c^2$ para a lei da gravitação de Newton, onde $v$ é a velocidade do planeta em relação ao Sol e $c$ é a velocidade da luz. O ângulo de precessão $\\delta$ do item (b) pode ser aproximado por $\\delta \\approx (6\\pi/c^2)(GM/R)$. Demonstre essa afirmação de que $\\delta \\approx (6\\pi/c^2)(GM/R)$, usando seu resultado do item (b) e a perturbação dada.",
+  "Usando o resultado $\\delta \\approx (6\\pi/c^2)(GM/R)$ e os dados abaixo, calcule o valor numérico de $\\delta$ para o planeta Mercúrio. Expresse sua resposta em segundos de arco por século. Esta é a previsão do nosso modelo simples para a contribuição da relatividade geral à precessão da órbita de Mercúrio.\n\nDados:\nPeríodo da órbita de Mercúrio $= 88$ dias\nRaio da órbita de Mercúrio $= 5.8\\times 10^{10}\\ \\mathrm{m}$\n$G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nMassa do Sol $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\n$c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\n$3600'' = 1$ grau.\n\n[Problema adaptado de A.P. French, Newtonian Mechanics, Norton & Co., NY, 1971.]",
+  "Aproximações possivelmente úteis (da folha de rosto):\n$(1 + x)^n \\approx 1 + nx$ para $|x| \\ll 1$\n$\\cos\\theta \\approx 1 - \\theta^2/2!$ para $\\theta \\ll 1$\n$\\sin\\theta \\approx \\theta$ para $\\theta \\ll 1$"
+ ]
+}

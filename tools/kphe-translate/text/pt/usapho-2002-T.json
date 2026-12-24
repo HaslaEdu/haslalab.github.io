@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Um fio de comprimento $\\ell$, raio $r_1$ e resistividade $\\rho$ é enrolado bem apertado, em uma única camada, na forma de um solenoide de seção transversal circular de raio $r_2$. Suponha que se trate de um solenoide ideal. Uma tensão contínua $V$ é aplicada entre as extremidades do solenoide.",
+  "Qual é o módulo do campo magnético dentro do solenoide?",
+  "Qual é a autoindutância do solenoide?",
+  "Se a fonte de tensão contínua for substituída por uma fonte alternada de tensão eficaz $V_{\\mathrm{rms}}$ e frequência $f$, qual é a corrente eficaz $I_{\\mathrm{rms}}$ no solenoide?"
+ ],
+ "A2": [
+  "Uma partícula decai em dois fótons, observando-se que ambos têm frequência $f$, um movendo-se a um ângulo $\\theta$ acima do semieixo $x$ positivo e o outro a um ângulo $\\theta$ abaixo do semieixo $x$ positivo. Veja o diagrama ao lado. A energia e o módulo do momento linear de uma partícula relativística de massa $m$ e velocidade $v$ são:\n{{fig:figa2}}\n$$E = \\frac{mc^2}{\\sqrt{1 - (v/c)^2}} \\qquad p = \\frac{mv}{\\sqrt{1 - (v/c)^2}}$$",
+  "Encontre a velocidade da partícula original.",
+  "Encontre a massa de repouso da partícula original.",
+  "Quais são as frequências dos fótons do decaimento no referencial de repouso da partícula? Quais são suas direções de propagação nesse referencial de repouso?"
+ ],
+ "A3": [
+  "Os quanta fundamentais de comprimento, tempo e massa são o comprimento de Planck $\\lambda_{\\mathrm{P}}$, o tempo de Planck $t_{\\mathrm{P}}$ e a massa de Planck $m_{\\mathrm{P}}$. Use o fato de que eles dependem apenas da constante gravitacional de Newton $G$, da constante de Planck $h$ e da velocidade da luz no vácuo $c$, e de nenhuma outra constante, para deduzir expressões para eles e, em seguida, calcule seus valores numéricos."
+ ],
+ "A4": [
+  "Uma barra de $0.75$ m tem densidade linear de massa uniforme $\\lambda$. Uma pequena massa $m$, de volume desprezível, está presa a uma das extremidades da barra. A barra com a massa presa é colocada em um recipiente com um fluido desconhecido e, após oscilar brevemente, fica em repouso em sua posição de equilíbrio. No equilíbrio, ela flutua na vertical (com a extremidade da massa $m$ para baixo), com $2/3$ de seu comprimento submersos. Se a barra estivesse totalmente submersa, deslocaria $7.5\\times 10^{-4}\\ \\mathrm{kg}$ de fluido.",
+  "Qual é o valor máximo que a massa $m$ pode ter?",
+  "Qual é o valor mínimo que a massa $m$ pode ter?",
+  "Esboce um gráfico que mostre os valores de $\\lambda$ em função de $m$."
+ ],
+ "B1": [
+  "{{fig:figb1}}\n\nUm aro semicircular fino de raio $R$ e massa $m$ balança para a frente e para trás, sem deslizar, sobre uma superfície áspera. O centro de massa desse aro fica a uma distância $2R/\\pi$ abaixo de seu centro de curvatura quando ele está em sua posição de equilíbrio. Veja os diagramas acima.",
+  "Qual é o momento de inércia do aro semicircular em relação ao seu centro de massa?",
+  "Encontre $T_{\\mathrm{no\\ slip}}$, o período de oscilação para oscilações de pequena amplitude. Despreze todos os termos de ordem superior à primeira no ângulo de oscilação $\\theta$.",
+  "O aro passa agora a oscilar sobre uma superfície sem atrito, com período de oscilação $T_{\\mathrm{slip}}$. Despreze todos os termos de ordem superior à primeira no ângulo de oscilação $\\theta$. Encontre a razão entre $T_{\\mathrm{slip}}$ e $T_{\\mathrm{no\\ slip}}$."
+ ],
+ "B2": [
+  "{{fig:figb2a}}\n{{fig:figb2b}}\n\nUma carga total $+Q$ está distribuída uniformemente em todo o volume de uma esfera de raio $R$. Retira-se a carga de um furo esférico de raio $R/2$, centrado no ponto $z = R/2$ do eixo z, e ela é concentrada em uma carga pontual $q$, que é colocada no centro do furo. Veja a Fig. B1-1 acima.",
+  "Encontre a carga $q$ em termos de $Q$.",
+  "Encontre o campo elétrico em todos os pontos ao longo do eixo $x$.",
+  "A carga $q$ é agora removida, restando a distribuição de carga vista na Fig. B2-2 acima. Encontre o campo elétrico em todos os pontos ao longo do eixo $z$.",
+  "Encontre o potencial eletrostático em um ponto arbitrário $x$, $y$, $z$ fora da esfera de raio $R$, como mostrado na Fig. B2-2 acima. Suponha que o potencial se anule a uma distância infinita das cargas.",
+  "Muito longe da distribuição de carga, o potencial eletrostático pode ser escrito na seguinte forma\n$$V = k\\left[\\frac{a}{r} + \\frac{\\vec b\\cdot\\vec r}{r^3} + \\dots\\right]$$\nonde $r$ é a distância à origem, situada no centro da esfera grande. Usando seu resultado do item d) acima, determine a constante $a$ e o vetor constante $\\vec b$. ($\\vec b$ é chamado de momento de dipolo elétrico.)",
+  "Interprete $a$ e $\\vec b$ em termos de um conjunto de cargas discretas e de suas posições."
+ ]
+}

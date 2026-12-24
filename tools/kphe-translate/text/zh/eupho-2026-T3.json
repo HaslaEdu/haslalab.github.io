@@ -1,0 +1,8 @@
+{
+ "T3": [
+  "在压强$p_0 = 100\\ \\mathrm{kPa}$下，固态$\\mathrm{CO_2}$（干冰）在$T_s = -78.5\\ ^\\circ\\mathrm{C}$时升华（由固态变为气态）。其饱和蒸气压遵循克劳修斯–克拉珀龙关系：\n\n$$\\frac{\\mathrm{d}p_{\\mathrm{sat}}}{\\mathrm{d}T} = \\frac{\\mu\\lambda p_{\\mathrm{sat}}}{RT^2},$$\n\n其中升华潜热为$\\lambda = 600\\ \\mathrm{kJ/kg}$，摩尔质量为$\\mu = 0.044\\ \\mathrm{kg/mol}$，气体常量为$R = 8.3\\ \\mathrm{J/(mol\\cdot K)}$。$\\mathrm{CO_2}$气体的热导率为$\\kappa = 10\\ \\mathrm{mW/(m\\cdot K)}$，其动力黏度为$\\eta = 10\\ \\mathrm{\\mu Pa\\cdot s}$。干冰的密度为$\\rho = 1500\\ \\mathrm{kg/m^3}$，重力加速度为$g = 10\\ \\mathrm{m/s^2}$。\n{{fig:fig3}}\n\n一个半径为$r = 10\\ \\mathrm{mm}$的冰球由一块厚度为$h = 1\\ \\mathrm{mm}$的干冰圆盘和放在其上面的一块质量为$M = 0.01\\ \\mathrm{kg}$的金属圆盘组成。冰球的初始温度为$T_s$，环境压强为$p_0$。\n\n将冰球放在一块保持恒定温度$T = T_s + \\Delta T$的水平金属板上，并给它一个初始水平速度$v = 10\\ \\mathrm{mm/s}$。经过很长时间后，测量金属圆盘的水平位移$L$。",
+  "当$\\Delta T$足够小时，$L$可以忽略且与$\\Delta T$无关。然而，当$\\Delta T$达到某个临界值$\\Delta T_c$时，函数$L(\\Delta T)$开始增大。估算$\\Delta T_c$。",
+  "估算函数$L(\\Delta T)$的最大值$L_{\\max}$。",
+  "将$\\mathrm{CO_2}$气体视为理想气体。假设冰球在任何时刻都不倾斜，所有表面都完全光滑，且金属、干冰和气体的热导率满足$\\kappa_{\\mathrm{metal}} \\gg \\kappa_{\\mathrm{ice}} \\gg \\kappa$。"
+ ]
+}

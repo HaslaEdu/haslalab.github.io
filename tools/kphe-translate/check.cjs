@@ -17,7 +17,11 @@ const letters = t => (t.match(/(?<![가-힣])[ㄱ-ㅊ](?![가-힣])/g) || []).so
 const panels = t => (t.match(/\((?:가|나|다|라|마|바)\)/g) || []).sort().join('');
 /* numbers in the running text (outside maths and figure markers, decimal comma read as a point) */
 const NUMWORDS = {
-  en: { twice: 2, double: 2, doubles: 2, doubled: 2, doubling: 2, triple: 3, triples: 3, tripled: 3, quadruple: 4, two: 2, three: 3, four: 4 },
+  en: { twice: 2, double: 2, doubles: 2, doubled: 2, doubling: 2, triple: 3, triples: 3, tripled: 3, quadruple: 4, two: 2, three: 3, four: 4,
+        // spelled-out numbers, ordinals and months, which a translation may write in digits (一月1日 → 1月1日, "ten times" → 10倍)
+        one: 1, once: 1, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, twenty: 20, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, million: 1000000, hundred: 100, thousand: 1000,
+        first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, century: 100,
+        january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 },
   es: { doble: 2, duplica: 2, duplicar: 2, dos: 2, triple: 3, triplica: 3, tres: 3, cuatro: 4, cuádruple: 4 },
   pt: { dobro: 2, dobra: 2, duplica: 2, dois: 2, duas: 2, triplo: 3, triplica: 3, três: 3, quatro: 4, quádruplo: 4 },
   id: { dua: 2, tiga: 3, empat: 4 },
@@ -72,13 +76,17 @@ function dump(dir) {
   fs.mkdirSync(dir, { recursive: true });
   for (const rec of records()) {
     const out = {};
-    for (const p of rec.problems) out[p.n] = p.blocks.map(b => ({ ko: b.text.ko, en: b.text.en }));
+    // the Korean is the authority for kphe; for the other contests the English (or the original language, when the
+    // transcription carries it) is what the translator reads
+    for (const p of rec.problems) out[p.n] = p.blocks.map(b => rec.contest === 'kphe' ? { ko: b.text.ko, en: b.text.en }
+      : Object.assign({ en: b.text.en }, rec.source_language && rec.source_language !== 'en' ? { [rec.source_language]: b.text[rec.source_language] } : {}));
     fs.writeFileSync(path.join(dir, rec.id + '.json'), JSON.stringify(out, null, 1));
   }
 }
 
 if (require.main === module) {
-  const langs = process.argv.slice(2).length ? process.argv.slice(2) : fs.existsSync(TEXT) ? fs.readdirSync(TEXT) : [];
+  const args = process.argv.slice(2).filter((x, i, all) => x !== '--contest' && all[i - 1] !== '--contest');
+  const langs = args.length ? args : fs.existsSync(TEXT) ? fs.readdirSync(TEXT) : [];
   let bad = 0;
   for (const lang of langs) {
     const r = checkLang(lang);

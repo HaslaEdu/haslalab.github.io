@@ -1,0 +1,9 @@
+{
+ "T2": [
+  "Une résistance est faite d'un matériau qui subit une transition de phase, de sorte que sa résistance prend l'une de deux valeurs : $R_1$ si sa température est inférieure à $T_c$, et $R_2 > R_1$ si sa température est supérieure à $T_c$.\\n\\n{{fig:fig2}}",
+  "Cette résistance est reliée à une source de tension par l'intermédiaire d'une bobine d'inductance $L$. Il s'avère que si la tension appliquée $V$ est comprise entre deux valeurs critiques, $V_1 < V < V_2$, la température de la résistance se met à osciller. On suppose que (i) le flux thermique $P$ de la résistance vers le milieu ambiant est donné par $P = \\alpha(T - T_0)$, où $\\alpha$ est une constante, $T$ désigne la température de la résistance et $T_0$ la température ambiante ; (ii) la taille de la résistance est si petite qu'elle atteint l'équilibre thermique beaucoup plus vite que le temps caractéristique $L/R_2$.",
+  "Exprimer $V_1$ et $V_2$ en fonction des autres paramètres définis ci-dessus.",
+  "En supposant que $V_1 < V < V_2$, représenter qualitativement l'évolution de la température $T$ de la résistance en fonction du temps $t$, et trouver le rapport $(T_{\\max} - T_0)/(T_{\\min} - T_0)$, où $T_{\\max}$ et $T_{\\min}$ désignent respectivement les valeurs maximale et minimale de $T$.",
+  "Trouver la période des oscillations si $V = \\sqrt{V_1V_2}$ et $R_2 = 16R_1$."
+ ]
+}

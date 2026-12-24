@@ -1,0 +1,47 @@
+{
+ "A1": [
+  "*Sonoluminesensi gelembung tunggal* terjadi ketika gelombang bunyi menyebabkan sebuah gelembung yang melayang di dalam fluida runtuh sedemikian rupa sehingga suhu gas yang terperangkap di dalamnya naik cukup tinggi untuk memancarkan cahaya. Gelembung sebenarnya mengalami serangkaian pemuaian dan keruntuhan yang disebabkan oleh variasi tekanan gelombang bunyi.\n\nSekarang kita tinjau model sederhana sebuah gelembung yang mengalami sonoluminesensi. Anggaplah gelembung mula-mula bertekanan atmosfer $P_0 = 101\\ \\mathrm{kPa}$. Ketika tekanan fluida di sekitar gelembung diturunkan, gelembung memuai secara isotermal hingga berjari-jari $36.0\\ \\mu\\mathrm{m}$. Ketika tekanan naik kembali, gelembung runtuh hingga berjari-jari $4.50\\ \\mu\\mathrm{m}$ begitu cepat sehingga tidak ada kalor yang dapat keluar. Di antara keruntuhan dan pemuaian berikutnya, gelembung mengalami pendinginan isokhorik (volume tetap) kembali ke tekanan dan suhu semula. Untuk gelembung berisi gas monoatomik yang melayang di dalam air bersuhu $T = 293\\ \\mathrm{K}$, tentukan",
+  "jumlah mol gas di dalam gelembung,",
+  "tekanan setelah pemuaian,",
+  "tekanan setelah keruntuhan,",
+  "suhu setelah keruntuhan, dan",
+  "usaha total yang dilakukan pada gelembung selama seluruh proses.",
+  "Informasi berikut mungkin berguna: kapasitas kalor jenis pada volume tetap adalah $C_V = 3R/2$ dan perbandingan kalor jenis pada tekanan tetap terhadap kalor jenis pada volume tetap adalah $\\gamma = 5/3$ untuk gas monoatomik."
+ ],
+ "A2": [
+  "Sebuah batang tipis homogen dengan panjang $L$ dan massa $M = 0.258\\ \\mathrm{kg}$ digantung pada sebuah titik yang berjarak $R$ dari pusat massanya. Ketika ujung batang disimpangkan sedikit lalu dilepaskan, batang melakukan osilasi harmonik sederhana. Periode osilasi, $T$, diukur menggunakan pewaktu elektronik. Data berikut dicatat untuk periode sebagai fungsi $R$. Berapakah nilai lokal $g$? Jangan menganggap nilainya sama dengan nilai baku $9.8\\ \\mathrm{m/s^2}$. Berapakah panjang batang, $L$? Tidak diperlukan perkiraan galat untuk kedua nilai tersebut. Momen inersia batang terhadap pusat massanya adalah $(1/12)ML^2$.\n\n| $R$ ($\\mathrm{m}$) | $T$ ($\\mathrm{s}$) | $R$ ($\\mathrm{m}$) | $T$ ($\\mathrm{s}$) |\n|---|---|---|---|\n| $0.050$ | $3.842$ | $0.211$ | $2.074$ |\n| $0.075$ | $3.164$ | $0.302$ | $1.905$ |\n| $0.102$ | $2.747$ | $0.387$ | $1.855$ |\n| $0.156$ | $2.301$ | $0.451$ | $1.853$ |\n| $0.198$ | $2.115$ | $0.588$ | $1.900$ |\n\nAnda *harus* menunjukkan cara pengerjaan Anda untuk memperoleh nilai penuh. Jika Anda menggunakan teknik grafis, Anda harus menggambar grafiknya; jika Anda menggunakan teknik regresi linear, Anda harus menunjukkan semua rumus dan perhitungan terkait yang digunakan untuk memperoleh hasil Anda."
+ ],
+ "A3": [
+  "Sebuah bola lampu memiliki filamen pejal berbentuk silinder dengan panjang $L$ dan jari-jari $a$, dan mengonsumsi daya $P$. Anda diminta merancang bola lampu baru, menggunakan filamen silinder dari bahan yang sama, bekerja pada tegangan yang sama, dan memancarkan spektrum cahaya yang sama, yang akan mengonsumsi daya $nP$. Berapakah panjang dan jari-jari filamen yang baru? Anggaplah suhu filamen kira-kira seragam di seluruh penampangnya; filamen tidak memancarkan cahaya dari ujung-ujungnya; dan kehilangan energi akibat konveksi sangat kecil."
+ ],
+ "A4": [
+  "Dalam soal ini kita meninjau model sederhana radiasi elektromagnetik di dalam sebuah kotak kubus dengan panjang sisi $L$. Dalam model ini, medan listrik memiliki ketergantungan ruang\n\n$$E(x, y, z) = E_0 \\sin(k_x x)\\sin(k_y y)\\sin(k_z z)$$\n\ndengan salah satu sudut kotak terletak di titik asal dan kotak sejajar dengan sumbu $x$, $y$, dan $z$. Misalkan $h$ adalah tetapan Planck, $k_B$ tetapan Boltzmann, dan $c$ kelajuan cahaya.",
+  "Medan listrik harus nol di semua tempat pada sisi-sisi kotak. Syarat apa yang ditimbulkannya pada $k_x$, $k_y$, dan $k_z$? (Anggaplah masing-masing besaran ini boleh bernilai negatif, dan sertakan kasus ketika satu atau lebih $k_i$ bernilai nol, walaupun hal ini menyebabkan $E$ bernilai nol.)",
+  "Dalam model ini, setiap nilai tripel $(k_x, k_y, k_z)$ yang diperbolehkan bersesuaian dengan satu keadaan kuantum. Keadaan-keadaan ini dapat digambarkan dalam *ruang keadaan*, yaitu ruang tiga dimensi khayal dengan sumbu-sumbu yang bersesuaian dengan $k_x$, $k_y$, dan $k_z$. Berapa banyak keadaan yang menempati volume $s$ ruang keadaan, jika $s$ cukup besar sehingga kediskretan keadaan-keadaan dapat diabaikan?",
+  "Selanjutnya, setiap keadaan kuantum dapat *ditempati* oleh foton dengan frekuensi $\\omega = 2\\pi f = c|\\mathbf{k}|$, dengan\n\n$$|\\mathbf{k}| = \\sqrt{{k_x}^2 + {k_y}^2 + {k_z}^2}$$\n\nAnggaplah setiap keadaan dengan energi foton paling besar $k_B T$ ditempati oleh tepat satu foton, dan tidak ada keadaan lain yang ditempati. Bagaimanakah bentuk daerah dalam ruang keadaan yang bersesuaian dengan keadaan-keadaan yang ditempati?",
+  "Sebagai pendekatan terakhir, anggaplah setiap keadaan yang ditempati berisi tepat satu foton. Berapakah energi total foton-foton di dalam kotak, dinyatakan dalam $h$, $k_B$, $c$, $T$, dan volume kotak $V$? Sekali lagi, anggaplah suhu cukup tinggi sehingga terdapat sangat banyak keadaan yang ditempati. (*Petunjuk*: bagilah ruang keadaan menjadi daerah-daerah tipis yang bersesuaian dengan foton-foton berenergi sama.)",
+  "Perhatikan bahwa meskipun banyak rincian model ini sangat tidak akurat, hasil akhirnya benar kecuali untuk suatu faktor numerik."
+ ],
+ "B1": [
+  "Sebuah kabel saluran listrik AC mentransmisikan daya listrik menggunakan bentuk gelombang sinusoidal dengan frekuensi $60\\ \\mathrm{Hz}$. Beban menerima tegangan RMS $500\\ \\mathrm{kV}$ dan memerlukan daya rata-rata $1000\\ \\mathrm{MW}$. Untuk soal ini, tinjau hanya kabel yang mengalirkan arus pada salah satu dari dua arah, dan abaikan efek akibat kapasitansi atau induktansi antara kabel dan tanah.",
+  "Misalkan beban pada kabel saluran listrik adalah daerah permukiman yang berperilaku seperti resistor murni.",
+  "Berapakah arus RMS yang dialirkan dalam kabel?",
+  "Kabel memiliki diameter $3\\ \\mathrm{cm}$, panjang $500\\ \\mathrm{km}$, dan terbuat dari aluminium dengan resistivitas $2.8\\times 10^{-8}\\ \\Omega\\cdot\\mathrm{m}$. Berapa besar daya yang hilang dalam kawat?",
+  "Seorang peternak setempat berpikir bahwa ia mungkin dapat mengambil daya listrik dari kabel menggunakan induksi elektromagnetik. Peternak itu membuat simpal persegi panjang dengan panjang $a$ dan lebar $b < a$, yang terdiri atas $N$ lilitan kawat. Salah satu sisi simpal akan diletakkan di tanah; kawat saluran lurus dan membentang sejajar tanah pada ketinggian $h > a$. Tuliskan arus dalam kawat sebagai $I = I_0 \\sin\\omega t$, dan anggaplah kawat balik berada jauh.",
+  "Tentukan rumus besar medan magnet pada jarak $r$ dari kabel saluran listrik dinyatakan dalam $I$, $r$, dan konstanta-konstanta dasar.",
+  "Di mana simpal harus diletakkan, dan bagaimana orientasinya, agar ggl induksi dalam simpal maksimum?",
+  "Dengan menganggap simpal diletakkan dengan cara ini, tentukan rumus ggl yang terinduksi dalam simpal (sebagai fungsi waktu) dinyatakan dalam sebagian atau semua dari $I_0$, $h$, $a$, $b$, $N$, $\\omega$, $t$, dan konstanta-konstanta dasar.",
+  "Misalkan $a = 5\\ \\mathrm{m}$, $b = 2\\ \\mathrm{m}$, dan $h = 100\\ \\mathrm{m}$. Berapa jumlah lilitan kawat $N$ yang diperlukan peternak untuk membangkitkan ggl RMS sebesar $120\\ \\mathrm{V}$?",
+  "Beban di ujung kabel saluran listrik berubah sehingga mencakup sebuah pabrik dengan banyak motor listrik. Meskipun daya rata-rata yang dikonsumsi tetap sama, beban sekarang berperilaku seperti resistor yang dipasang paralel dengan induktor $0.25\\ \\mathrm{H}$.",
+  "Apakah daya yang hilang dalam kabel saluran listrik bertambah, berkurang, atau tetap sama? (Anda tidak perlu menghitung nilai barunya secara eksplisit, tetapi Anda harus menunjukkan sebagian pengerjaan untuk mendukung jawaban Anda.)",
+  "Perusahaan listrik ingin membuat beban berperilaku seperti semula dengan memasang sebuah kapasitor secara paralel dengan beban. Berapakah kapasitansinya?"
+ ],
+ "B2": [
+  "Sebuah partikel dibatasi bergerak pada permukaan dalam sebuah mangkuk parabola licin yang penampangnya memiliki persamaan $z = kr^2$. Partikel mula-mula berada pada ketinggian $z_0$ di atas dasar mangkuk dengan kecepatan horizontal $v_0$ di sepanjang permukaan mangkuk. Percepatan gravitasi adalah $g$.\n\n{{fig:figb2}}",
+  "Untuk suatu nilai kecepatan horizontal $v_0$ tertentu, yang akan kita namakan $v_h$, partikel bergerak pada lingkaran horizontal. Berapakah $v_h$ dinyatakan dalam $g$, $z_0$, dan/atau $k$?",
+  "Misalkan kecepatan horizontal awal sekarang $v_0 > v_h$. Berapakah ketinggian maksimum yang dicapai partikel, dinyatakan dalam $v_0$, $z_0$, $g$, dan/atau $k$?",
+  "Misalkan partikel sekarang mula-mula berada pada ketinggian $z_0$ di atas dasar mangkuk dengan kecepatan awal $v_0 = 0$.",
+  "Dengan menganggap $z_0$ cukup kecil sehingga gerak dapat didekati sebagai gerak harmonik sederhana, tentukan periode gerak dinyatakan dalam sebagian atau semua dari massa partikel $m$, $g$, $z_0$, dan/atau $k$.",
+  "Dengan menganggap $z_0$ tidak kecil, apakah periode gerak yang sebenarnya akan lebih besar daripada, lebih kecil daripada, atau sama dengan pendekatan harmonik sederhana Anda di atas? (Anda tidak perlu menghitung nilai barunya secara eksplisit, tetapi Anda harus menunjukkan sebagian pengerjaan untuk mendukung jawaban Anda.)"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "1": [
+  "Sekumpulan $N$ balok identik, masing-masing bermassa $m$, dihubungkan oleh tali tak dapat mulur yang massanya dapat diabaikan. Balok-balok berada di atas permukaan horizontal. Sebuah gaya luar $F_o$ bekerja pada Balok 1, menarik secara horizontal ke kanan. Berapakah tegangan tali yang menghubungkan Balok $n$ dengan Balok $n+1$, jika:\n{{fig:fig1}}",
+  "Tidak ada gesekan antara balok-balok dan permukaan?",
+  "Koefisien gesekan kinetis antara setiap balok dan permukaan adalah $\\mu_k$? ($F_o$ cukup besar untuk mempercepat balok-balok meskipun ada gesekan.)"
+ ],
+ "2": [
+  "Sebuah kotak paku mulai meluncur dari keadaan diam di atap sebuah rumah. Atap membentuk sudut $30^\\circ$ di atas horizontal. Koefisien gesekan luncur adalah $\\mu_k = 1/4$. Kotak meluncur lepas dari tepi atap dengan kelajuan $3.5\\ \\mathrm{m/s}$. Berapakah jarak $L$ yang ditempuh kotak di atap sebelum jatuh? Gunakan $g = 9.8\\ \\mathrm{m/s^2}$ (yang juga $= 9.8\\ \\mathrm{N/kg}$).",
+  "Petak bunga membentang dari sisi rumah dan lebarnya $2.0\\ \\mathrm{m}$. Tepi atap berada $3.0\\ \\mathrm{m}$ di atas tanah. Apakah kotak paku mendarat di petak bunga? Jelaskan jawaban Anda dengan perhitungan yang menunjukkan di mana kotak mendarat. Abaikan hambatan udara.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Sebuah bola basket bermassa $M$, berjari-jari $R$, dan bermomen inersia $I$ terhadap pusat massanya (PM) dibuat berputar dengan kecepatan sudut $\\omega_o$ terhadap sumbu horizontal yang melalui PM-nya. PM mula-mula diam dan berada pada ketinggian $h$ di atas lantai. Bola basket dijatuhkan sambil berputar, lalu bertumbukan dengan lantai. Abaikan hambatan udara.\n{{fig:fig3}}",
+  "Misalkan $K_1$ adalah energi kinetik bola basket sesaat sebelum bertumbukan dengan lantai. Tuliskan $K_1$ dalam parameter-parameter yang diberikan dan konstanta-konstanta yang diperlukan.",
+  "Segera setelah pantulan pertama, bola basket tidak lagi berputar, dan energi kinetiknya adalah $\\beta K_1$, dengan $\\beta < 1$ adalah faktor yang diketahui. Berapakah komponen horizontal dan vertikal kecepatan bola basket segera setelah pantulan pertama?"
+ ],
+ "4": [
+  "Tinjau gaya gravitasi $F$ pada sebuah planet akibat Matahari ketika gaya tersebut mencakup suatu gangguan (perturbasi) kecil $\\Gamma$ yang menyebabkan penyimpangan dari hukum gravitasi Newton,\n$$F = (1 + \\Gamma)\\left(\\frac{GMm}{R^2}\\right)$$\ndengan $M$ adalah massa Matahari, $m$ adalah massa planet, $G$ adalah konstanta Newton, $R$ adalah jarak antara pusat Matahari dan pusat planet, dan kita anggap $\\Gamma$ suatu konstanta $\\ll 1$. (Sebagai contoh, relativitas umum memberikan gangguan semacam itu.) Hampiri orbit sebagai lingkaran.",
+  "Tunjukkan bahwa periode planet adalah $T \\approx T_o\\left(1 - \\frac{1}{2}\\Gamma\\right)$, dengan $T_o$ adalah periode planet seandainya tidak ada gangguan.",
+  "Dalam satu kali revolusi, planet yang bergerak di bawah gaya Newton murni akan menempuh sudut $2\\pi$. Tetapi dengan adanya gangguan, dalam selang waktu yang sama planet menempuh sudut tambahan $\\delta$. Hitung $\\delta$ dalam $\\Gamma$.",
+  "Teori relativitas umum menyumbangkan gangguan $\\Gamma = 6v^2/c^2$ pada hukum gravitasi Newton, dengan $v$ adalah kelajuan planet relatif terhadap Matahari, dan $c$ adalah kelajuan cahaya. Sudut presesi $\\delta$ pada bagian (b) dapat dihampiri sebagai $\\delta \\approx (6\\pi/c^2)(GM/R)$. Buktikan klaim bahwa $\\delta \\approx (6\\pi/c^2)(GM/R)$ ini dengan menggunakan hasil Anda pada bagian (b) dan gangguan yang diberikan.",
+  "Dengan menggunakan hasil $\\delta \\approx (6\\pi/c^2)(GM/R)$ dan data di bawah ini, hitung nilai numerik $\\delta$ untuk planet Merkurius. Nyatakan jawaban Anda dalam detik busur per abad. Ini adalah prediksi model sederhana kita mengenai sumbangan relativitas umum terhadap presesi orbit Merkurius.\n\nData:\nPeriode orbit Merkurius $= 88$ hari\nJari-jari orbit Merkurius $= 5.8\\times 10^{10}\\ \\mathrm{m}$\n$G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nMassa Matahari $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\n$c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\n$3600'' = 1$ derajat.\n\n[Soal ini diadaptasi dari A.P. French, Newtonian Mechanics, Norton & Co., NY, 1971.]",
+  "Hampiran yang mungkin berguna (dari halaman sampul):\n$(1 + x)^n \\approx 1 + nx$ untuk $|x| \\ll 1$\n$\\cos\\theta \\approx 1 - \\theta^2/2!$ untuk $\\theta \\ll 1$\n$\\sin\\theta \\approx \\theta$ untuk $\\theta \\ll 1$"
+ ]
+}

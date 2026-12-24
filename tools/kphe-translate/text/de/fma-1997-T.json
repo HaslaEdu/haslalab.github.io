@@ -1,0 +1,24 @@
+{
+ "1": [
+  "Eine Reihe von $N$ gleichen Klötzen, jeder mit der Masse $m$, ist durch undehnbare Seile vernachlässigbarer Masse verbunden. Die Klötze liegen auf einer horizontalen Fläche. Eine äußere Kraft $F_o$ wirkt auf Klotz 1 und zieht ihn horizontal nach rechts. Wie groß ist die Seilkraft in dem Seil, das Klotz $n$ mit Klotz $n+1$ verbindet, wenn:\n{{fig:fig1}}",
+  "es keine Reibung zwischen den Klötzen und der Fläche gibt?",
+  "der Gleitreibungskoeffizient zwischen jedem Klotz und der Fläche $\\mu_k$ ist? ($F_o$ ist groß genug, um die Klötze trotz der Reibung zu beschleunigen.)"
+ ],
+ "2": [
+  "Eine Kiste Nägel beginnt aus der Ruhe auf dem Dach eines Hauses zu rutschen. Das Dach ist um $30^\\circ$ gegen die Horizontale geneigt. Der Gleitreibungskoeffizient ist $\\mu_k = 1/4$. Die Kiste rutscht mit einer Geschwindigkeit von $3.5\\ \\mathrm{m/s}$ über die Dachkante. Welche Strecke $L$ rutscht die Kiste auf dem Dach, bevor sie herunterfällt? Verwenden Sie $g = 9.8\\ \\mathrm{m/s^2}$ (was auch $= 9.8\\ \\mathrm{N/kg}$ ist).",
+  "Das Blumenbeet schließt an die Hauswand an und ist $2.0\\ \\mathrm{m}$ breit. Die Dachkante befindet sich $3.0\\ \\mathrm{m}$ über dem Boden. Landet die Kiste Nägel in den Blumen? Begründen Sie Ihre Antwort mit einer Rechnung, die zeigt, wo die Kiste landet. Vernachlässigen Sie den Luftwiderstand.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Ein Basketball mit der Masse $M$, dem Radius $R$ und dem Trägheitsmoment $I$ bezüglich seines Schwerpunkts (CM) wird mit der Winkelgeschwindigkeit $\\omega_o$ um eine horizontale Achse durch seinen CM in Rotation versetzt. Der CM ist anfangs in Ruhe und befindet sich in der Höhe $h$ über dem Boden. Der Basketball wird rotierend fallen gelassen und stößt anschließend auf den Boden. Vernachlässigen Sie den Luftwiderstand.\n{{fig:fig3}}",
+  "Es sei $K_1$ die kinetische Energie des Basketballs unmittelbar bevor er auf den Boden stößt. Drücken Sie $K_1$ durch die gegebenen Parameter und eventuell benötigte Konstanten aus.",
+  "Unmittelbar nach dem ersten Aufprall rotiert der Basketball nicht mehr, und seine kinetische Energie beträgt $\\beta K_1$, wobei $\\beta < 1$ ein bekannter Faktor ist. Wie groß sind die horizontale und die vertikale Komponente der Geschwindigkeit des Basketballs unmittelbar nach dem ersten Aufprall?"
+ ],
+ "4": [
+  "Betrachten Sie die Gravitationskraft $F$ der Sonne auf einen Planeten, wobei diese Kraft eine kleine Störung $\\Gamma$ enthält, die eine Abweichung vom Newtonschen Gravitationsgesetz bewirkt,\n$$F = (1 + \\Gamma)\\left(\\frac{GMm}{R^2}\\right)$$\nwobei $M$ die Masse der Sonne, $m$ die Masse des Planeten, $G$ die Newtonsche Gravitationskonstante und $R$ der Abstand zwischen dem Mittelpunkt der Sonne und dem Mittelpunkt des Planeten ist; $\\Gamma$ sei eine Konstante $\\ll 1$. (Die allgemeine Relativitätstheorie liefert zum Beispiel eine solche Störung.) Nähern Sie die Bahn als Kreisbahn an.",
+  "Zeigen Sie, dass die Umlaufzeit des Planeten $T \\approx T_o\\left(1 - \\frac{1}{2}\\Gamma\\right)$ ist, wobei $T_o$ die Umlaufzeit des Planeten ohne Störung wäre.",
+  "Bei einem Umlauf würde ein Planet, der sich unter der rein Newtonschen Kraft bewegt, den Winkel $2\\pi$ überstreichen. Mit der Störung überstreicht der Planet jedoch in derselben Zeit einen zusätzlichen Winkel $\\delta$. Berechnen Sie $\\delta$ in Abhängigkeit von $\\Gamma$.",
+  "Die allgemeine Relativitätstheorie liefert die Störung $\\Gamma = 6v^2/c^2$ zum Newtonschen Gravitationsgesetz, wobei $v$ die Geschwindigkeit des Planeten relativ zur Sonne und $c$ die Lichtgeschwindigkeit ist. Der Präzessionswinkel $\\delta$ aus Teil (b) lässt sich als $\\delta \\approx (6\\pi/c^2)(GM/R)$ annähern. Weisen Sie diese Behauptung $\\delta \\approx (6\\pi/c^2)(GM/R)$ nach, indem Sie Ihr Ergebnis aus Teil (b) und die gegebene Störung verwenden.",
+  "Berechnen Sie mit dem Ergebnis $\\delta \\approx (6\\pi/c^2)(GM/R)$ und den untenstehenden Daten den Zahlenwert von $\\delta$ für den Planeten Merkur. Geben Sie Ihre Antwort in Bogensekunden pro Jahrhundert an. Dies ist die Vorhersage unseres einfachen Modells für den Beitrag der allgemeinen Relativitätstheorie zur Präzession der Merkurbahn.\n\nDaten:\nUmlaufzeit des Merkur $= 88$ Tage\nBahnradius des Merkur $= 5.8\\times 10^{10}\\ \\mathrm{m}$\n$G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nMasse der Sonne $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\n$c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\n$3600'' = 1$ Grad.\n\n[Diese Aufgabe wurde übernommen aus A.P. French, Newtonian Mechanics, Norton & Co., NY, 1971.]",
+  "Möglicherweise nützliche Näherungen (vom Deckblatt):\n$(1 + x)^n \\approx 1 + nx$ für $|x| \\ll 1$\n$\\cos\\theta \\approx 1 - \\theta^2/2!$ für $\\theta \\ll 1$\n$\\sin\\theta \\approx \\theta$ für $\\theta \\ll 1$"
+ ]
+}

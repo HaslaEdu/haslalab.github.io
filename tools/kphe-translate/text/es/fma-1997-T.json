@@ -1,0 +1,24 @@
+{
+ "1": [
+  "Un conjunto de $N$ bloques idénticos, cada uno de masa $m$, están unidos por cuerdas inextensibles de masa despreciable. Los bloques están sobre una superficie horizontal. Una fuerza externa $F_o$ actúa sobre el Bloque 1, tirando horizontalmente hacia la derecha. ¿Cuál es la tensión en la cuerda que une el Bloque $n$ con el Bloque $n+1$, si:\n{{fig:fig1}}",
+  "no hay rozamiento entre los bloques y la superficie?",
+  "el coeficiente de rozamiento cinético entre cada bloque y la superficie es $\\mu_k$? ($F_o$ es lo bastante grande como para acelerar los bloques a pesar del rozamiento.)"
+ ],
+ "2": [
+  "Una caja de clavos empieza a deslizarse desde el reposo sobre el tejado de una casa. El tejado forma un ángulo de $30^\\circ$ sobre la horizontal. El coeficiente de rozamiento de deslizamiento es $\\mu_k = 1/4$. La caja sale por el borde del tejado con una rapidez de $3.5\\ \\mathrm{m/s}$. ¿Cuál es la distancia $L$ que se desliza la caja sobre el tejado antes de caer? Use $g = 9.8\\ \\mathrm{m/s^2}$ (que también $= 9.8\\ \\mathrm{N/kg}$).",
+  "El parterre de flores se extiende desde la pared de la casa y tiene $2.0\\ \\mathrm{m}$ de ancho. El borde del tejado está a $3.0\\ \\mathrm{m}$ sobre el suelo. ¿Cae la caja de clavos en las flores? Justifique su respuesta con un cálculo que muestre dónde cae la caja. Desprecie la resistencia del aire.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Un balón de baloncesto de masa $M$, radio $R$ y momento de inercia $I$ respecto de su centro de masas (CM) se pone a girar con velocidad angular $\\omega_o$ alrededor de un eje horizontal que pasa por su CM. El CM está inicialmente en reposo y situado a una altura $h$ sobre el suelo. Se deja caer el balón mientras gira, y a continuación choca con el suelo. Desprecie la resistencia del aire.\n{{fig:fig3}}",
+  "Sea $K_1$ la energía cinética del balón justo antes de chocar con el suelo. Escriba $K_1$ en función de los parámetros dados y de las constantes necesarias.",
+  "Inmediatamente después del primer bote, el balón ya no gira, y su energía cinética es $\\beta K_1$, donde $\\beta < 1$ es un factor conocido. ¿Cuáles son las componentes horizontal y vertical de la velocidad del balón inmediatamente después del primer bote?"
+ ],
+ "4": [
+  "Considere la fuerza gravitatoria $F$ que ejerce el Sol sobre un planeta cuando esa fuerza incluye una pequeña perturbación $\\Gamma$ que supone una desviación de la ley de gravitación de Newton,\n$$F = (1 + \\Gamma)\\left(\\frac{GMm}{R^2}\\right)$$\ndonde $M$ es la masa del Sol, $m$ es la masa del planeta, $G$ es la constante de Newton, $R$ es la distancia entre el centro del Sol y el centro del planeta, y tomamos $\\Gamma$ como una constante $\\ll 1$. (Por ejemplo, la relatividad general proporciona una perturbación de este tipo.) Aproxime la órbita como circular.",
+  "Demuestre que el periodo del planeta es $T \\approx T_o\\left(1 - \\frac{1}{2}\\Gamma\\right)$, donde $T_o$ sería el periodo del planeta si no hubiera perturbación.",
+  "En una revolución, un planeta que se mueve bajo la fuerza puramente newtoniana recorrería el ángulo $2\\pi$. Pero con la perturbación, en el mismo tiempo el planeta recorre un ángulo adicional $\\delta$. Calcule $\\delta$ en función de $\\Gamma$.",
+  "La teoría general de la relatividad aporta la perturbación $\\Gamma = 6v^2/c^2$ a la ley de gravitación de Newton, donde $v$ es la rapidez del planeta respecto del Sol y $c$ es la velocidad de la luz. El ángulo de precesión $\\delta$ del apartado (b) puede aproximarse como $\\delta \\approx (6\\pi/c^2)(GM/R)$. Demuestre esta afirmación, $\\delta \\approx (6\\pi/c^2)(GM/R)$, usando su resultado del apartado (b) y la perturbación dada.",
+  "Usando el resultado $\\delta \\approx (6\\pi/c^2)(GM/R)$ y los datos siguientes, calcule el valor numérico de $\\delta$ para el planeta Mercurio. Exprese su respuesta en segundos de arco por siglo. Esta es la predicción de nuestro modelo sencillo de la contribución de la relatividad general a la precesión de la órbita de Mercurio.\n\nDatos:\nPeriodo de la órbita de Mercurio $= 88$ días\nRadio de la órbita de Mercurio $= 5.8\\times 10^{10}\\ \\mathrm{m}$\n$G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nMasa del Sol $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\n$c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\n$3600'' = 1$ grado.\n\n[Problema adaptado de A.P. French, Newtonian Mechanics, Norton & Co., NY, 1971.]",
+  "Aproximaciones posiblemente útiles (de la portada):\n$(1 + x)^n \\approx 1 + nx$ para $|x| \\ll 1$\n$\\cos\\theta \\approx 1 - \\theta^2/2!$ para $\\theta \\ll 1$\n$\\sin\\theta \\approx \\theta$ para $\\theta \\ll 1$"
+ ]
+}

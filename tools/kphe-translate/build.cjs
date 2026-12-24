@@ -29,14 +29,16 @@ const url = p => 'file://' + p;
 
 const LANGS = require('./langs.cjs');
 
-/* the papers: the archive-text records of kphe */
-function records() {
+/* which contest: kphe (default) or any contest transcribed in tools/archive-text (--contest usapho, or CONTEST=…) */
+const contestArg = () => { const a = process.argv.indexOf('--contest'); return a >= 0 ? process.argv[a + 1] : process.env.CONTEST || 'kphe'; };
+/* the papers: the archive-text records of the contest */
+function records(contest = contestArg()) {
   const out = [];
   for (const f of fs.readdirSync(RESULTS).filter(f => f.endsWith('.jsonl')).sort())
     for (const line of fs.readFileSync(path.join(RESULTS, f), 'utf8').split('\n')) {
       if (!line.trim()) continue;
       const r = JSON.parse(line);
-      if (r.contest === 'kphe') out.push(r);
+      if (r.contest === contest) out.push(r);
     }
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -48,6 +50,7 @@ function overlay(rec, lang) {
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
 }
 function blockText(rec, p, i, lang) {
+  rec = p._rec || rec;
   const t = p.blocks[i].text || {};
   if (t[lang]) return t[lang];
   const o = overlay(rec, lang);
@@ -58,11 +61,32 @@ function complete(rec, lang) {
   return true;
 }
 
-const pdfName = rec => path.basename(new URL(rec.paper).pathname);   // KPhE_2026_T2a_KO.pdf
-const outName = (rec, lang) => pdfName(rec).replace(/_KO\.pdf$/, '_' + lang.toUpperCase() + '.pdf');
+/* the original's name in the site's manifest (tools/theory/<contest>.json), e.g. KPhE_2026_T2a_KO.pdf, FMA_2013_T_EN.pdf;
+   the transcription may record the organiser's own URL instead */
+const manifestPaper = (() => { const cache = {}; return rec => {
+  const m = cache[rec.contest] || (cache[rec.contest] = (() => { const f = path.join(ROOT, 'tools/theory', rec.contest + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { years: [] }; })());
+  const y = m.years.find(y => y.y === rec.year);
+  const f = y && y.files.find(f => f.kind === 'paper' && f.part === rec.code && !f.beside_original && /_[A-Z]{2}\.pdf$/.test(f.file));
+  return f && f.file; }; })();
+const pdfName = rec => /_[A-Z]{2}\.pdf$/.test(path.basename(new URL(rec.paper).pathname)) ? path.basename(new URL(rec.paper).pathname) : manifestPaper(rec);
+const outName = (rec, lang) => pdfName(rec).replace(/_[A-Z]{2}\.pdf$/, '_' + lang.toUpperCase() + '.pdf');
+const outDir = rec => rec.contest === 'kphe' ? 'pdfx/kphe' : 'pdfx/' + rec.contest;
+/* problems published together in one original (EuPhO 2024–: theory problems 1–3 in EuPhO_<y>_T_EN.pdf) are translated
+   as separate records but printed as one paper, like the original; each problem keeps its own record (overlay, figures) */
+function merged(recs) {
+  const groups = new Map();
+  for (const r of recs) { const k = outDir(r) + '/' + outName(r, 'xx'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  return [...groups.values()].map(g => g.length === 1 ? g[0] : Object.assign({}, g[0], { id: g.map(r => r.id).join('+'), code: 'T',
+    problems: g.flatMap(r => r.problems.map(p => Object.assign({}, p, { _rec: r }))) }));
+}
+/* the contests' names as their papers print them */
+const CONTEST_NAMES = { usapho: 'USAPhO', fma: 'F = ma', eupho: 'EuPhO', ipho: 'IPhO', apho: 'APhO', nbpho: 'NBPhO', bpho: 'BPhO',
+  bphoii: 'BPhO Round 2', opho: 'OPhO', physcup: 'Physics Cup', inpho: 'INPhO', plancks: 'PLANCKS', wopho: 'WoPhO', panpho: 'PanPhO',
+  cpho: 'CPhO', jpho: 'JPhO', rmph: 'RMPh', capphysics: 'CAP Physics', physicsbowl: 'PhysicsBowl', baupc: 'BAUPC', gpho: 'GPhO' };
 
 /* the paper's title in the language */
 function title(rec, L) {
+  if (rec.contest !== 'kphe') return { comp: CONTEST_NAMES[rec.contest] || rec.contest.toUpperCase(), line: rec.code && rec.code !== 'T' ? rec.code : '', year: String(rec.year) };
   const m = /^kphe-(\d{4})(?:-\d)?-(T(\d)?)([a-d])?$/.exec(rec.id);
   const year = m[1], round = m[3], level = m[4];
   if (+year >= 2023) return { comp: L.league, line: L.round(round) + (level ? ' · ' + L.levels[level] : ''), year };
@@ -118,8 +142,10 @@ function figureHtml(rec, id, lang) {
 function pngSize(f) { const b = fs.readFileSync(f); return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }; }
 
 const CHOICE = /^[①②③④⑤⑥⑦⑧⑨⑩]/;
+// some transcriptions carry a written-out "\n" for a line break: outside $…$ it can only be one (\nu, \neq live in maths)
+const realBreaks = t => t.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g).map((x, i) => i % 2 ? x : x.replace(/\\n/g, '\n')).join('');
 function blockHtml(rec, text, lang) {
-  const lines = text.split('\n'), out = [];
+  const lines = realBreaks(text).split('\n'), out = [];
   let para = [], table = [];
   const flushPara = () => { if (para.length) out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; };
   const flushTable = () => {
@@ -166,10 +192,10 @@ function paperHtml(rec, lang) {
       if (i === 0 && /^\s*\[\d+\s*[-–~]\s*\d+\]/.test(key)) {
         if (key === shared) return '';
         shared = key;
-        head = `<section class="sh">${blockHtml(rec, clean(text, rec, lang, L), lang)}</section>`;
+        head = `<section class="sh">${blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L), lang)}</section>`;
         return '';
       }
-      return blockHtml(rec, clean(text, rec, lang, L), lang);
+      return blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L), lang);
     });
     if (!/^\s*\[\d+\s*[-–~]\s*\d+\]/.test(p.blocks[0].text.en)) shared = null;
     return `${head}<section class="pr"><div class="n">${esc(String(p.n))}.</div><div class="b">${parts.join('\n')}</div></section>`;
@@ -208,7 +234,7 @@ figure img{max-width:100%;max-height:105mm;object-fit:contain}
 <script src="${url(KATEX + '/katex.min.js')}"></script><script src="${url(KATEX + '/contrib/auto-render.min.js')}"></script>
 </head><body>
 <div class="cover"><div class="c">${esc(T.comp)} · ${T.year}</div><h1>${esc(T.line || T.comp)}</h1><div class="l">${esc(L.name)} · ${esc(L.unofficial)}</div>
-<div class="note">${esc(L.note)}${hasPanels ? ' ' + esc(L.panels) : ''}</div></div>
+<div class="note">${esc(rec.contest === 'kphe' ? L.note : L.noteEn)}${hasPanels && rec.contest === 'kphe' ? ' ' + esc(L.panels) : ''}</div></div>
 ${probs}
 <script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#c00'});</script>
 </body></html>`;
@@ -217,7 +243,7 @@ ${probs}
 async function main() {
   const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
   const langs = (opt('--lang', 'en')).split(','), ids = args.filter((a, i) => args[i - 1] === '--id'), check = args.includes('--check');
-  const recs = records().filter(r => !ids.length || ids.includes(r.id));
+  const recs = merged(records().filter(r => !ids.length || ids.includes(r.id)));
   for (const lang of langs) if (!LANGS[lang]) throw new Error('no strings for ' + lang);
   if (check) { for (const lang of langs) console.log(lang, recs.filter(r => complete(r, lang)).length + '/' + recs.length); return; }
   const browser = await chromium.launch();
@@ -236,7 +262,8 @@ async function main() {
       for (const img of await p.$$eval('img', xs => xs.filter(x => !x.complete || !x.naturalWidth).map(x => x.src))) errors.push('image not loaded: ' + img);
       if (errors.length) throw new Error(rec.id + ' ' + lang + ': ' + errors.join('; '));
       if (bad.length) console.log('  math errors', rec.id, lang, bad);
-      const out = path.join(ROOT, 'pdfx/kphe', outName(rec, lang));
+      fs.mkdirSync(path.join(ROOT, outDir(rec)), { recursive: true });
+      const out = path.join(ROOT, outDir(rec), outName(rec, lang));
       const foot = `${T.comp} ${T.year}${T.line ? ' · ' + T.line : ''} · ${L.name} (${L.unofficial})`;
       await p.pdf({ path: out, format: 'A4', printBackground: true, displayHeaderFooter: true,
         headerTemplate: '<div></div>',
@@ -255,4 +282,4 @@ async function main() {
   return built;
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { records, complete, outName, paperHtml, clean };
+module.exports = { records, merged, complete, outName, outDir, paperHtml, clean, contestArg };

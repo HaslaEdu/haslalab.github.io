@@ -1,0 +1,52 @@
+{
+ "A1": [
+  "{{fig:figa1}}\n\nJeder der sieben Widerstände im obigen Netzwerk hat denselben Widerstandswert $R$.",
+  "Wenn eine ideale Batterie mit der Quellenspannung $\\mathcal{E}$ ohne Innenwiderstand an die mit A und B bezeichneten Punkte angeschlossen wird, wie groß ist dann die Stromstärke $I_j$ im $j^{\\mathrm{th}}$ Widerstand $R_j$ (für jeden der sieben Widerstände)?",
+  "Durch welchen Ersatzwiderstand könnte das Netzwerk ersetzt werden, sodass derselbe Strom aus der Batterie fließt?",
+  "Welche Ladung hätte der Kondensator, wenn der mit $R_4$ bezeichnete Widerstand entfernt und durch einen Kondensator der Kapazität $C$ ersetzt würde, nachdem der Stromkreis sehr lange an die Batterie angeschlossen war?"
+ ],
+ "A2": [
+  "Eine Wasserprobe der Masse $0.0360\\ \\mathrm{kg}$ mit der Temperatur $100^\\circ\\mathrm{C}$ wird in einen geschlossenen Behälter mit dem Volumen $2.00\\ \\mathrm{m^3}$ gegeben, der Luft beim Druck $1.00\\times 10^5\\ \\mathrm{Pa}$ und der Temperatur $500\\ \\mathrm{K}$ enthält. Nimm an, dass sowohl Luft als auch Wasserdampf als ideale Gase behandelt werden können und dass das gesamte Wasser verdampft. Wie groß sind die Endtemperatur und der Enddruck im Behälter?\n\nMöglicherweise nützliche Angaben:\n\n| Molare Wärmekapazitäten | Luft | Wasserdampf |\n| --- | --- | --- |\n| $C_V$ (bei konstantem Volumen) | $20.8\\ \\mathrm{J/(mol\\cdot K)}$ | $27.9\\ \\mathrm{J/(mol\\cdot K)}$ |\n| $C_P$ (bei konstantem Druck) | $29.1\\ \\mathrm{J/(mol\\cdot K)}$ | $36.2\\ \\mathrm{J/(mol\\cdot K)}$ |\n\n$L_V$ (spezifische Verdampfungswärme) $= 2.26\\times 10^6\\ \\mathrm{J/kg}$\nMolare Masse von Wasser $= 18.0\\ \\mathrm{g/mol}$"
+ ],
+ "A3": [
+  "Eine ebene Welle, die sich in positiver $z$-Richtung ausbreitet, lässt sich durch die folgende Wellenfunktion beschreiben: $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, wobei $A$ (die Amplitude) und $\\phi$ Konstanten sind, $k = \\frac{2\\pi}{\\lambda}$, $\\omega = 2\\pi f$, $f$ die Frequenz und $\\lambda$ die Wellenlänge ist. Der Ausdruck $(kz - \\omega t + \\phi)$ heißt Phase der Welle. Die folgende Beziehung kann nützlich sein:\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$\n{{fig:figa3a}}\n\nEine punktförmige Quelle $S$ monochromatischer elektromagnetischer Strahlung der Wellenlänge $\\lambda$ befindet sich im Abstand $d/2$ über einer vollständig reflektierenden Fläche, die in der obigen Abbildung durch die durchgezogene waagerechte Linie dargestellt ist. Auf dem Schirm im Abstand $L$ von der Quelle, $L \\gg d$, entsteht ein Interferenzmuster. Der Punkt $y = 0$ am Schnittpunkt von Schirm und reflektierender Fläche, in der Abbildung durch ein X dargestellt, ist ein Interferenzminimum. Der Punkt X liegt auf der Oberfläche des Materials.",
+  "Der erste helle Streifen liegt im Abstand $y_b$ über dem Punkt X. Bestimme $y_b$.",
+  "{{fig:figa3b}}\n\nDie reflektierende Fläche wird durch ein Material ersetzt, das nicht reflektiert, sondern ohne Amplitudenverlust durchlässt. Das Material hat die Brechzahl $n$. Eine Quelle befindet sich im Abstand $d/2$ über der Grenzfläche zwischen Luft und Material. Die andere Quelle ist im Abstand $d/2$ unter der Grenzfläche in das Material eingebettet. Die beiden Quellen sind in Phase und kohärent, senden elektromagnetische Strahlung derselben monochromatischen Vakuumwellenlänge $\\lambda$ aus und befinden sich beide im Abstand $L$ von einem Schirm, $L \\gg d$. Nimm an, dass die Wellenamplitude $A$ jeder einzelnen Quelle im Punkt X gleich ist und dass die Welle der unteren Quelle vollständig im Material verläuft.",
+  "Wie lautet die resultierende Wellenfunktion im Punkt X als Funktion der Zeit?",
+  "Es bezeichne $I_0$ die maximale Intensität, die den Punkt X erreicht; sie tritt bei $n = 1$ auf. Leite einen Ausdruck für die zeitlich gemittelte Intensität der elektromagnetischen Strahlung im Punkt X in Abhängigkeit von $n$, $I_0$, $L$ und $\\lambda$ her."
+ ],
+ "A4": [
+  "Genau wie elektrostatische Felder gehorchen auch Gravitationsfelder dem Gaußschen Gesetz. Eines der Argumente für Dunkle Materie im Universum ist die Beobachtung, dass die Geschwindigkeit von Sternen, die weit vom Zentrum der Galaxie entfernt kreisen, annähernd konstant ist. Dies erfordert eine kugelsymmetrische Massenverteilung, die die sichtbaren Sterne nicht haben. Die Massendichte der Galaxie sei $\\rho(r) = Ar^n$, wobei $A$ eine Konstante ist, $r$ der Abstand vom Zentrum der Galaxie und der Exponent $n$ noch unbestimmt ist.",
+  "Zeige, dass die von einer Kugel mit dem Radius $R$ eingeschlossene Gesamtmasse $M$ gleich $M(R) = CR^{n+3}$ ist, und bestimme die Konstante $C$ in Abhängigkeit von den gegebenen Variablen und bekannten Konstanten.",
+  "Für die übrigen Teile dieser Aufgabe kannst du $M(R) = CR^{n+3}$ mit nicht näher bestimmtem C verwenden.",
+  "Bestimme den Betrag der Gravitationskraft auf einen Stern der Masse $m$, der sich auf einer Kreisbahn mit dem Radius $R$ um das Zentrum dieser Galaxie bewegt.",
+  "Bestimme die Bahngeschwindigkeit $v$ dieses Sterns.",
+  "Welcher Exponent $n$ ist nötig, damit $v$ wie beobachtet konstant ist?",
+  "Wie groß wäre die Bahngeschwindigkeit eines Sterns mit $r > R$, wenn die Massendichte für $r > R$ gleich $\\rho(r) \\approx 0$ wäre, was aufgrund der beobachteten Verteilung der sichtbaren Sterne eine vernünftige Annahme ist? Es sei $M_0$ = die Gesamtmasse der Galaxie."
+ ],
+ "B1": [
+  "Ein Stück Draht wird zu einem Ring mit dem Radius $b$ geformt, der die Gesamtladung $Q$ trägt, die gleichmäßig über den Ring verteilt ist. Der Ring liegt in der $x$-$y$-Ebene mit dem Mittelpunkt im Ursprung, wie in der beigefügten Abbildung gezeigt. $\\hat i$, $\\hat j$ und $\\hat k$ sind Einheitsvektoren in $x$-, $y$- bzw. $z$-Richtung. Nimm an, dass das Potential im Unendlichen verschwindet.\n{{fig:figb1}}",
+  "Bestimme die Feldstärke in einem beliebigen Punkt auf der $z$-Achse.",
+  "Bestimme das Potential in einem beliebigen Punkt auf der $z$-Achse.",
+  "Eine Punktladung mit der Masse $m$ und der Ladung $-q$ wird bei $z = z_0$ mit $z_0 \\ll b$ platziert und zur Zeit $t = 0$ aus der Ruhe losgelassen. Vernachlässige alle Effekte durch Abstrahlung.",
+  "Bestimme die potentielle Energie des Systems in Abhängigkeit von $z$, der Position der Ladung. Entwickle diese Funktion der potentiellen Energie für $|z| \\le z_0$ um den Ursprung. Behalte nur Terme der niedrigsten von null verschiedenen Ordnung in $z$.",
+  "Bestimme die Geschwindigkeit der Ladung, wenn sie den Ursprung durchläuft.",
+  "Bestimme die Geschwindigkeit der Ladung als Funktion der Zeit.",
+  "Die Punktladung wird entfernt, und der Ring wird mit der Winkelgeschwindigkeit $\\vec\\omega = \\omega\\hat k$ in Drehung um die $z$-Achse versetzt. Vernachlässige alle Effekte durch Abstrahlung.",
+  "Bestimme die magnetische Flussdichte des rotierenden Rings in einem beliebigen Punkt entlang der $z$-Achse.",
+  "Eine zweite Punktladung mit der Masse $m$ und der Ladung $-q$ wird bei $z = z_0$ mit $z_0 \\ll b$ platziert und aus der Ruhe losgelassen. Wie groß ist die magnetische Kraft auf die Ladung, wenn sie den Ursprung durchläuft?"
+ ],
+ "B2": [
+  "{{fig:figb2}}\n\nEin Klotz homogener Dichte mit der Länge $L$ und der Höhe $h$, $h \\ll L$, startet aus der Ruhe oben auf einem Hügel der Höhe $H$, wie in der beigefügten Abbildung gezeigt. Der Hügel ist reibungsfrei, und am Fuß des Hügels befindet sich eine ebene reibungsfreie Fläche, die länger als $L$ ist. Danach folgt eine ebene waagerechte Fläche mit Reibung. Die Reibungszahl zwischen dem Klotz und der ebenen Fläche mit Reibung ist $\\mu$. Die Vorderkante des Klotzes kommt mit der Fläche mit Reibung in Kontakt, während sich der Rest des Klotzes auf einer ebenen reibungsfreien Fläche befindet.\n\nDrücke deine Antworten zu Teil (a) durch $\\mu$, $L$ und $g$ aus.",
+  "Wenn der Hügel eine bestimmte kritische Höhe $H_{crit}$ hat, kommt der Klotz genau in dem Augenblick zum Stillstand, in dem sich der gesamte Klotz auf der Fläche mit Reibung befindet. (Das ist der Augenblick, in dem die Vorderkante eine Strecke $L$ auf der Fläche mit Reibung zurückgelegt hat.)",
+  "Bestimme die kritische Höhe $H_{crit}$.",
+  "Wie viel Zeit vergeht von dem Augenblick, in dem die Vorderkante des Klotzes auf Reibung trifft, bis der Klotz zum Stillstand kommt, wenn der Hügel die in Teil (i) bestimmte kritische Höhe hat?",
+  "Drücke deine Antworten zu den Teilen (b) und (c) durch $H$, $\\mu$, $L$ und $g$ aus.",
+  "Wenn der Hügel die Höhe $H < H_{crit}$ hat:",
+  "Bestimme die Strecke, die die Vorderkante des Klotzes auf der Fläche mit Reibung zurücklegt, bevor er zum Stillstand kommt.",
+  "Bestimme die Zeit von dem Augenblick, in dem die Vorderkante des Klotzes auf Reibung trifft, bis der Klotz zum Stillstand kommt.",
+  "Wenn der Hügel die Höhe $H > H_{crit}$ hat:",
+  "Bestimme die Strecke, die die Vorderkante des Klotzes auf der Fläche mit Reibung zurücklegt, bevor er zum Stillstand kommt.",
+  "Bestimme die Zeit von dem Augenblick, in dem die Vorderkante des Klotzes auf Reibung trifft, bis der Klotz zum Stillstand kommt."
+ ]
+}

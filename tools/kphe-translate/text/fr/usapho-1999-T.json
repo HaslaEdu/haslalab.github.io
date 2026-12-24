@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Une petite caisse de poids $5.0\\ \\mathrm{N}$ est lâchée sans vitesse à une hauteur de $2.0\\ \\mathrm{m}$ sur un plan incliné lisse. La caisse glisse le long du plan, puis sur un sol lisse de $1.50$ m, jusqu'à un plan rugueux où se trouve un ressort. La base du ressort est située à une hauteur de $0.50\\ \\mathrm{m}$. La raideur du ressort est $20\\ \\mathrm{N/m}$. Le coefficient de frottement cinétique entre le plan rugueux et la caisse est $1/\\sqrt3$ et le coefficient de frottement statique est $1/\\sqrt2$.\n{{fig:figa1}}",
+  "Quelle est la hauteur maximale atteinte par la caisse sur le plan incliné de droite ?",
+  "Où la caisse s'immobilise-t-elle définitivement ? Combien de fois la caisse monte-t-elle sur le plan rugueux ?"
+ ],
+ "A2": [
+  "On suppose que le potentiel électrique est nul à l'infini. Une charge $q$ est placée sur l'axe x en $x = b$. Une charge supplémentaire est placée ailleurs sur l'axe x de sorte que tous les points situés à une distance $c$ de l'origine aient un potentiel électrique total nul. Quelle est cette charge supplémentaire et où est-elle placée ? Exprimez votre réponse en fonction de $q$, $c$ et $b$.\n{{fig:figa2}}"
+ ],
+ "A3": [
+  "**Fentes triples de Young** Une lumière cohérente de longueur d'onde $\\lambda$ traverse trois fentes infiniment fines espacées de $d$. Elle produit une figure d'interférence sur un écran situé à une grande distance $D \\gg d$. (La figure ci-dessus a été déformée pour tenir dans la page.) On suppose que la lumière traversant les trois fentes est en phase au niveau des fentes. On suppose de plus qu'une onde passant par n'importe quelle fente a une amplitude $A$ en tout point $P$ de l'écran.\n{{fig:figa3}}",
+  "Quel est le déphasage entre ondes voisines arrivant au point $P$, en fonction de $\\theta$ ?",
+  "Écrivez une fonction d'onde pour chacune des trois ondes arrivant au point P. Précisez quelle onde est laquelle en utilisant les indices « t », « m » et « b » pour désigner respectivement l'onde passant par la fente du haut, du milieu et du bas. Définissez toutes les grandeurs que vous introduisez.",
+  "Quelle est l'amplitude de l'onde résultante au point P ?",
+  "Écrivez une expression de l'intensité sur l'écran en fonction de l'angle $\\theta$. Soit $I_o$ l'intensité en $\\theta = 0$.",
+  "Quelle est la position du premier minimum, c'est-à-dire quel est le plus petit angle pour lequel l'intensité est nulle ?"
+ ],
+ "A4": [
+  "On construit la masse d'un pendule en prenant un anneau circulaire mince, de masse volumique uniforme, de masse $M$ et de rayon $R$, et en y fixant selon un diamètre une tige mince rectiligne, de masse volumique uniforme, de masse $m$ et de longueur $2R$, comme le montre le schéma. Le pendule est suspendu dans un plan vertical à un pivot sans frottement qui peut être fixé à l'anneau en n'importe quel point. Le pivot permet au pendule d'osciller soit dans son propre plan, soit dans le plan perpendiculaire à celui-ci. On suppose que l'amplitude angulaire est petite.\n{{fig:figa4}}",
+  "Quelles configurations d'oscillation donnent la période maximale ?",
+  "Quelles configurations d'oscillation donnent la période minimale ?",
+  "Trouvez le rapport entre la période maximale et la période minimale."
+ ],
+ "B1": [
+  "Considérons deux tiges homogènes, chacune de masse $M$ et de longueur $L$, articulées ensemble pour former un « V » renversé dont l'angle peut varier. Les tiges sont lâchées sans vitesse lorsque leur angle $\\theta$ avec l'horizontale vaut $45^\\circ$. Toutes les articulations sont sans frottement et de masse négligeable.\n{{fig:figb1a}}\n\nCas 1 : l'extrémité gauche est également articulée en un point fixe en bas. L'extrémité droite du dispositif glisse sans frottement sur la surface horizontale.\n\nCas 2 : les deux extrémités peuvent glisser sans frottement le long de la surface.\n{{fig:figb1b}}\n\n**(Les sous-parties de ce problème peuvent être traitées dans n'importe quel ordre.)**",
+  "Trouvez la force verticale vers le haut $F_N$ que la surface horizontale exerce sur l'extrémité droite des tiges du cas 1 juste après le lâcher, lorsque $\\theta = 45^\\circ$.",
+  "Reprenez la partie (a) pour le cas 2.",
+  "Trouvez la vitesse angulaire des tiges du cas 1 en fonction de $\\theta$. $0 < \\theta < 45^\\circ$",
+  "Reprenez la partie (c) pour la configuration du cas 2."
+ ],
+ "B2": [
+  "Considérons le modèle suivant de l'effet des courants de Foucault. Une roue rigide, représentée sur le schéma à droite, est constituée de dix résistances identiques, chacune de résistance $R$. Cinq des résistances sont régulièrement réparties sur une circonférence de rayon $r_o$. Les cinq autres forment les rayons de la roue, avec un angle de $72^\\circ = 2\\pi/5$ radians entre rayons voisins. On suppose que les résistances ont une épaisseur négligeable et suivent la courbure de la circonférence. La roue tourne autour d'un axe fixe à travers un champ magnétique uniforme $\\boldsymbol{B}$ en forme de secteur circulaire. Les côtés du secteur ont une longueur $r_o$ et l'angle du secteur est de $72^\\circ$. Le sommet du secteur coïncide avec l'axe de la roue en rotation. Le moment d'inertie de la roue par rapport à son centre de masse est $I_o$. À l'instant $t$, la vitesse angulaire de la roue est $\\omega(t)$.\n{{fig:figb2}}",
+  "Dessinez un schéma de la roue indiquant le sens et l'intensité du courant électrique dans chacune des dix résistances. Exprimez tous les courants sur le schéma comme des multiples du plus petit courant $I$. Que vaut $I$ ?",
+  "Trouvez la puissance totale dissipée par effet Joule dans la roue.",
+  "Trouvez l'accélération angulaire de la roue et indiquez son sens.",
+  "Supposons maintenant qu'il y ait neuf secteurs égaux de $40^\\circ = 2\\pi/9$ radian et dix-huit résistances identiques, chacune de résistance R. Neuf résistances sont sur les rayons et neuf sur la circonférence entre chaque paire de rayons. L'angle du secteur de champ magnétique est également réduit à $40^\\circ$. Reprenez la partie (a) pour ce cas à dix-huit résistances."
+ ]
+}

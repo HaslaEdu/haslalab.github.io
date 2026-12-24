@@ -1,0 +1,52 @@
+{
+ "A1": [
+  "{{fig:figa1}}\n\nCada una de las siete resistencias de la red de arriba tiene la misma resistencia $R$.",
+  "Si se conecta entre los puntos marcados A y B una batería ideal de fem $\\mathcal{E}$ sin resistencia interna, ¿cuál es la corriente $I_j$ que circula por la $j^{\\mathrm{th}}$ resistencia $R_j$ (para cada una de las siete resistencias)?",
+  "¿Qué resistencia equivalente podría usarse para sustituir la red de modo que la batería suministrara la misma corriente?",
+  "Si se retirara la resistencia marcada $R_4$ y se sustituyera por un condensador de capacidad $C$, ¿cuál sería la carga del condensador después de que el circuito hubiera estado conectado a la batería durante muchísimo tiempo?"
+ ],
+ "A2": [
+  "Se introduce una muestra de agua de masa $0.0360\\ \\mathrm{kg}$ y temperatura $100^\\circ\\mathrm{C}$ en un recipiente cerrado de volumen $2.00\\ \\mathrm{m^3}$ que contiene aire a una presión de $1.00\\times 10^5\\ \\mathrm{Pa}$ y a una temperatura de $500\\ \\mathrm{K}$. Suponga que tanto el aire como el vapor pueden tratarse como gases ideales y que toda el agua se vaporiza. ¿Cuáles son la temperatura y la presión finales dentro del recipiente?\n\nInformación posiblemente útil:\n\n| Capacidades caloríficas molares | Aire | Vapor |\n| --- | --- | --- |\n| $C_V$ (a volumen constante) | $20.8\\ \\mathrm{J/(mol\\cdot K)}$ | $27.9\\ \\mathrm{J/(mol\\cdot K)}$ |\n| $C_P$ (a presión constante) | $29.1\\ \\mathrm{J/(mol\\cdot K)}$ | $36.2\\ \\mathrm{J/(mol\\cdot K)}$ |\n\n$L_V$ (calor latente de vaporización) $= 2.26\\times 10^6\\ \\mathrm{J/kg}$\nMasa molar del agua $= 18.0\\ \\mathrm{g/mol}$"
+ ],
+ "A3": [
+  "Una onda plana que se propaga en el sentido positivo del eje $z$ puede describirse mediante la siguiente función de onda: $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, donde $A$ (la amplitud) y $\\phi$ son constantes, $k = \\frac{2\\pi}{\\lambda}$, $\\omega = 2\\pi f$, $f$ es la frecuencia y $\\lambda$ es la longitud de onda. El factor $(kz - \\omega t + \\phi)$ se llama fase de la onda. Puede ser útil la siguiente relación:\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$\n{{fig:figa3a}}\n\nUna fuente puntual $S$ de radiación electromagnética monocromática de longitud de onda $\\lambda$ está situada a una distancia $d/2$ por encima de una superficie perfectamente reflectante, representada por la línea horizontal continua del diagrama de arriba. Se forma un patrón de interferencia en la pantalla, situada a una distancia $L$ de la fuente, $L \\gg d$. El punto $y = 0$, en la intersección de la pantalla con la superficie reflectante, representado por una X en el diagrama, es un mínimo de interferencia. El punto X está sobre la superficie del material.",
+  "La primera franja brillante está situada a una distancia $y_b$ por encima del punto X. Halle $y_b$.",
+  "{{fig:figa3b}}\n\nLa superficie reflectante se sustituye por un material que no refleja, sino que transmite sin pérdida de amplitud. El material tiene índice de refracción $n$. Una fuente se coloca a una distancia $d/2$ por encima de la interfaz aire-material. La otra fuente está incrustada en el material a una distancia $d/2$ por debajo de la interfaz. Las dos fuentes están en fase, son coherentes, emiten radiación electromagnética de la misma longitud de onda monocromática $\\lambda$ en el vacío y están ambas situadas a una distancia $L$ de una pantalla, $L \\gg d$. Suponga que la amplitud de onda $A$ debida a cada fuente por separado es la misma en el punto X y que la onda de la fuente inferior se propaga íntegramente en el material.",
+  "¿Cuál es la función de onda resultante en el punto X en función del tiempo?",
+  "Sea $I_0$ la intensidad máxima que llega al punto X, que se da cuando $n = 1$. Deduzca una expresión para la intensidad promediada en el tiempo de la radiación electromagnética en el punto X en función de $n$, $I_0$, $L$ y $\\lambda$."
+ ],
+ "A4": [
+  "Al igual que los campos electrostáticos, los campos gravitatorios cumplen la ley de Gauss. Uno de los argumentos a favor de la materia oscura en el universo es la observación de que la velocidad de las estrellas que orbitan lejos del centro de la galaxia es aproximadamente constante. Esto requiere una distribución de masa con simetría esférica que las estrellas visibles no tienen. Sea la densidad de masa de la galaxia $\\rho(r) = Ar^n$, donde $A$ es una constante, $r$ es la distancia al centro de la galaxia y el exponente $n$ aún está por determinar.",
+  "Demuestre que la masa total $M$ encerrada por una esfera de radio $R$ es $M(R) = CR^{n+3}$ y halle la constante $C$ en función de las variables dadas y de constantes conocidas.",
+  "Puede usar $M(R) = CR^{n+3}$, con C sin especificar, en el resto de los apartados de este problema.",
+  "Halle el módulo de la fuerza gravitatoria sobre una estrella de masa $m$ que describe una órbita circular de radio $R$ alrededor del centro de esta galaxia.",
+  "Halle la velocidad orbital $v$ de esta estrella.",
+  "¿Qué exponente $n$ exige la observación de que $v$ es constante?",
+  "Si la densidad de masa fuera $\\rho(r) \\approx 0$ para $r > R$, una hipótesis razonable basada en la distribución observada de estrellas visibles, ¿cuál sería la velocidad orbital de una estrella con $r > R$? Sea $M_0$ = la masa total de la galaxia."
+ ],
+ "B1": [
+  "Un trozo de alambre se dobla formando un anillo de radio $b$ con una carga total $Q$ distribuida uniformemente a lo largo del anillo. El anillo está en el plano $x$-$y$ y centrado en el origen, como se muestra en el diagrama adjunto. $\\hat i$, $\\hat j$ y $\\hat k$ son los vectores unitarios en las direcciones $x$, $y$ y $z$, respectivamente. Suponga que el potencial se anula en el infinito.\n{{fig:figb1}}",
+  "Halle el campo en cualquier punto del eje $z$.",
+  "Halle el potencial en cualquier punto del eje $z$.",
+  "Una carga puntual de masa $m$ y carga $-q$ se coloca en $z = z_0$, donde $z_0 \\ll b$, y se suelta desde el reposo en $t = 0$. Desprecie cualquier efecto debido a la radiación.",
+  "Halle la energía potencial del sistema en función de $z$, la posición de la carga. Desarrolle esta función energía potencial en torno al origen para $|z| \\le z_0$. Conserve solo los términos de menor orden no nulo en $z$.",
+  "Halle la rapidez de la carga cuando pasa por el origen.",
+  "Halle la velocidad de la carga en función del tiempo.",
+  "Se retira la carga puntual y se pone el anillo a girar alrededor del eje $z$ con velocidad angular $\\vec\\omega = \\omega\\hat k$. Desprecie cualquier efecto debido a la radiación.",
+  "Halle el campo magnético debido al anillo en rotación en cualquier punto del eje $z$.",
+  "Una segunda carga puntual de masa $m$ y carga $-q$ se coloca en $z = z_0$, donde $z_0 \\ll b$, y se suelta desde el reposo. ¿Cuál es la fuerza magnética sobre la carga cuando pasa por el origen?"
+ ],
+ "B2": [
+  "{{fig:figb2}}\n\nUn bloque de densidad uniforme, longitud $L$ y altura $h$, $h \\ll L$, parte del reposo en lo alto de una colina de altura $H$, como se muestra en el diagrama adjunto. La colina no tiene rozamiento y al pie de la colina hay una superficie plana sin rozamiento de longitud mayor que $L$. A continuación hay una superficie plana horizontal con rozamiento. El coeficiente de rozamiento entre el bloque y la superficie plana con rozamiento es $\\mu$. El borde delantero del bloque entra en contacto con la superficie con rozamiento cuando el resto del bloque está sobre una superficie plana sin rozamiento.\n\nExprese sus respuestas al apartado (a) en función de $\\mu$, $L$ y $g$.",
+  "Si la colina tiene cierta altura crítica, $H_{crit}$, el bloque se detiene en el instante en que todo el bloque se encuentra sobre la superficie con rozamiento. (Es el instante en que el borde delantero ha recorrido una distancia $L$ sobre la superficie con rozamiento.)",
+  "Halle la altura crítica $H_{crit}$.",
+  "Si la colina tiene la altura crítica hallada en el apartado (i), ¿cuánto tiempo transcurre desde el instante en que el borde delantero del bloque encuentra rozamiento hasta que el bloque se detiene?",
+  "Exprese sus respuestas a los apartados (b) y (c) en función de $H$, $\\mu$, $L$ y $g$.",
+  "Si la colina tiene una altura $H < H_{crit}$:",
+  "Halle la distancia que recorre el borde delantero del bloque sobre la superficie con rozamiento antes de que el bloque se detenga.",
+  "Halle el tiempo que transcurre desde el instante en que el borde delantero del bloque encuentra rozamiento hasta que el bloque se detiene.",
+  "Si la colina tiene una altura $H > H_{crit}$:",
+  "Halle la distancia que recorre el borde delantero del bloque sobre la superficie con rozamiento antes de que el bloque se detenga.",
+  "Halle el tiempo que transcurre desde el instante en que el borde delantero del bloque encuentra rozamiento hasta que el bloque se detiene."
+ ]
+}

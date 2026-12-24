@@ -1,0 +1,40 @@
+{
+ "A1": [
+  "Một hạt hạ nguyên tử mới được phát hiện, *meson S*, có khối lượng $M$. Khi đứng yên, nó sống đúng $\\tau = 3\\times 10^{-8}$ giây trước khi phân rã thành hai hạt giống hệt nhau gọi là *meson P* (peon?), mỗi hạt có khối lượng $\\alpha M$.",
+  "Trong hệ quy chiếu mà meson S đứng yên, hãy xác định\ni. động năng,\nii. động lượng, và\niii. vận tốc\ncủa mỗi hạt meson P theo $M$, $\\alpha$, tốc độ ánh sáng $c$, và các hằng số bằng số cần thiết.",
+  "Trong hệ quy chiếu mà meson S đi được $9$ mét từ lúc được tạo ra đến lúc phân rã, hãy xác định\ni. vận tốc và\nii. động năng của meson S.\nViết các đáp số theo $M$, tốc độ ánh sáng $c$, và các hằng số bằng số cần thiết."
+ ],
+ "A2": [
+  "Một khí lí tưởng (nhưng không nhất thiết là khí đơn nguyên tử hoàn hảo) thực hiện chu trình sau.\n- Khí bắt đầu ở áp suất $P_0$, thể tích $V_0$ và nhiệt độ $T_0$.\n- Khí được nung nóng đẳng tích đến áp suất $\\alpha P_0$, với $\\alpha > 1$.\n- Sau đó khí được để giãn nở đoạn nhiệt (không có nhiệt truyền vào hay ra khỏi khí) đến áp suất $P_0$\n- Khí được làm lạnh đẳng áp trở về trạng thái ban đầu.\n\nHằng số đoạn nhiệt $\\gamma$ được định nghĩa theo nhiệt dung riêng đẳng áp $C_p$ và nhiệt dung riêng đẳng tích $C_v$ bằng tỉ số $\\gamma = C_p/C_v$.",
+  "Hãy xác định hiệu suất của chu trình này theo $\\alpha$ và hằng số đoạn nhiệt $\\gamma$. Xin nhắc lại, hiệu suất được định nghĩa là tỉ số giữa công sinh ra và nhiệt lượng nhận vào.",
+  "Một nhân viên phòng thí nghiệm đo nhiệt độ và áp suất của khí trong quá trình đoạn nhiệt. Kết quả, tính theo $T_0$ và $P_0$, là\n\n| Áp suất | đơn vị $P_0$ | $1.21$ | $1.41$ | $1.59$ | $1.73$ | $2.14$ |\n|---|---|---|---|---|---|---|\n| Nhiệt độ | đơn vị $T_0$ | $2.11$ | $2.21$ | $2.28$ | $2.34$ | $2.49$ |\n\nHãy vẽ một đồ thị thích hợp từ dữ liệu này để có thể dùng nó xác định hằng số đoạn nhiệt.",
+  "$\\gamma$ của khí này bằng bao nhiêu?"
+ ],
+ "A3": [
+  "*Bài này được lấy cảm hứng từ Olympic Vật lí tỉnh Quảng Đông năm 2008*\n\nHai hình trụ rỗng đồng trục dài vô hạn có bán kính $a$ và $4a$. Cả hai hình trụ đều là chất cách điện; hình trụ trong mang điện tích phân bố đều với mật độ điện tích dài $+\\lambda$; hình trụ ngoài mang điện tích phân bố đều với mật độ điện tích dài $-\\lambda$.\n\nMột hình trụ điện môi dài vô hạn, có hằng số điện môi tuyệt đối $\\epsilon = \\kappa\\epsilon_0$ (trong đó $\\kappa$ là hằng số điện môi), bán kính trong $2a$ và bán kính ngoài $3a$, cũng đồng trục với các hình trụ cách điện. Hình trụ điện môi đang quay quanh trục của nó với tốc độ góc $\\omega \\ll c/a$, trong đó $c$ là tốc độ ánh sáng. Giả sử độ từ thẩm của hình trụ điện môi và của khoảng không gian giữa các hình trụ bằng độ từ thẩm của chân không, $\\mu_0$.\n\n{{fig:figa3}}",
+  "Hãy xác định điện trường trong mọi miền.",
+  "Hãy xác định cảm ứng từ trong mọi miền."
+ ],
+ "A4": [
+  "Hai vật có khối lượng $m$ cách nhau một khoảng $l$ được truyền các vận tốc ban đầu $v_0$ như sơ đồ. Các vật chỉ tương tác với nhau qua lực hấp dẫn vạn vật.\n\n{{fig:figa4}}",
+  "Trong điều kiện nào thì cuối cùng hai vật sẽ va chạm nhau?",
+  "Trong điều kiện nào thì hai vật sẽ chuyển động trên các quỹ đạo tròn có đường kính $l$?",
+  "Trong điều kiện nào thì hai vật sẽ chuyển động trên các quỹ đạo khép kín?",
+  "Khoảng cách nhỏ nhất giữa hai vật đạt được trên quỹ đạo của chúng là bao nhiêu?"
+ ],
+ "B1": [
+  "Một hạt có khối lượng $m$ chuyển động dưới tác dụng của một lực tương tự lực của một lò xo lí tưởng, chỉ khác là lực này đẩy hạt ra xa gốc tọa độ:\n\n$$F = +m\\alpha^2 x$$\n\nTrong dao động điều hòa, vị trí của hạt theo thời gian có thể được viết là\n\n$$x(t) = A\\cos\\omega t + B\\sin\\omega t$$\n\nTương tự, trong trường hợp này ta có\n\n$$x(t) = A\\,f_1(t) + B\\,f_2(t)$$\n\nvới các hàm thích hợp $f_1$ và $f_2$ nào đó.",
+  "$f_1(t)$ và $f_2(t)$ có thể được chọn có dạng $e^{rt}$. Hai giá trị thích hợp của $r$ là gì?",
+  "Giả sử hạt bắt đầu tại vị trí $x(0) = x_0$ với vận tốc $v(0) = 0$. $x(t)$ là gì?",
+  "Một hạt thứ hai giống hệt bắt đầu tại vị trí $x(0) = 0$ với vận tốc $v(0) = v_0$. Hạt thứ hai ngày càng tiến lại gần hạt thứ nhất theo thời gian. $v_0$ bằng bao nhiêu?"
+ ],
+ "B2": [
+  "Trong bài này, giả sử tồn tại một hạt giả thuyết gọi là *đơn cực từ*. Một hạt như vậy sẽ có \"điện tích từ\" $q_m$, và tương tự như một hạt mang điện, nó sẽ tạo ra một từ trường hướng xuyên tâm có độ lớn\n\n$$B = \\frac{\\mu_0}{4\\pi}\\frac{q_m}{r^2}$$\n\nvà chịu tác dụng của một lực (khi không có điện trường)\n\n$$F = q_m B$$\n\nMột đơn cực từ có khối lượng $m$ và điện tích từ $q_m$ bị buộc chuyển động trên một đường ray hình chữ U thẳng đứng, không nhiễm từ, cách điện, không ma sát. Ở đáy đường ray có một vòng dây có bán kính $b$ nhỏ hơn rất nhiều so với bề rộng của chữ \"U\" của đường ray. Do đó đoạn đường ray gần vòng dây có thể coi gần đúng là một đường thẳng dài. Dây làm vòng có bán kính $a \\ll b$ và điện trở suất $\\rho$. Đơn cực từ được thả không vận tốc đầu từ độ cao $H$ so với đáy đường ray.\n\nBỏ qua độ tự cảm của vòng dây, và giả sử đơn cực từ đi qua vòng dây nhiều lần trước khi dừng lại.",
+  "Giả sử đơn cực từ ở cách tâm vòng dây một khoảng $x$. Từ thông $\\phi_B$ qua vòng dây là bao nhiêu?",
+  "Giả sử thêm rằng đơn cực từ đang chuyển động với vận tốc $v$. Suất điện động $\\mathcal{E}$ trong vòng dây là bao nhiêu?",
+  "Hãy tìm độ biến thiên tốc độ $\\Delta v$ của đơn cực từ trong một lần đi qua vòng dây.",
+  "Đơn cực từ đi qua vòng dây bao nhiêu lần trước khi dừng lại?",
+  "**Cách tiếp cận khác:** Thay vào đó, bạn có thể chọn tìm các đáp số trên chính xác đến một hằng số nhân không thứ nguyên (như $\\frac{2}{3}$ hoặc $\\pi^2$). Nếu bạn chỉ làm theo cách này, bạn có thể đạt tối đa $60\\%$ số điểm có thể của mỗi phần của câu hỏi này.",
+  "Bạn có thể cần dùng tích phân\n\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{(1+u^2)^3}\\,du = \\frac{3\\pi}{8}$$\n\nhoặc tích phân\n\n$$\\int_0^{\\pi}\\sin^4\\theta\\,d\\theta = \\frac{3\\pi}{8}$$"
+ ]
+}

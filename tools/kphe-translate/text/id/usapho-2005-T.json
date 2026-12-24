@@ -1,0 +1,52 @@
+{
+ "A1": [
+  "{{fig:figa1}}\n\nMasing-masing dari ketujuh resistor pada rangkaian di atas memiliki hambatan yang sama, yaitu $R$.",
+  "Jika sebuah baterai ideal dengan ggl $\\mathcal{E}$ dan tanpa hambatan dalam dihubungkan pada titik-titik berlabel A dan B, berapakah arus $I_j$ yang mengalir pada resistor ke-$j^{\\mathrm{th}}$, yaitu $R_j$ (untuk masing-masing dari ketujuh resistor)?",
+  "Resistor ekuivalen apakah yang dapat digunakan untuk menggantikan rangkaian tersebut sehingga arus yang sama mengalir dari baterai?",
+  "Jika resistor berlabel $R_4$ dilepas dan diganti dengan sebuah kapasitor berkapasitas $C$, berapakah muatan pada kapasitor setelah rangkaian dihubungkan ke baterai selama waktu yang sangat lama?"
+ ],
+ "A2": [
+  "Sejumlah air bermassa $0.0360\\ \\mathrm{kg}$ bersuhu $100^\\circ\\mathrm{C}$ dimasukkan ke dalam wadah tertutup bervolume $2.00\\ \\mathrm{m^3}$ yang berisi udara bertekanan $1.00\\times 10^5\\ \\mathrm{Pa}$ dan bersuhu $500\\ \\mathrm{K}$. Anggaplah udara maupun uap air dapat diperlakukan sebagai gas ideal dan seluruh air menguap. Berapakah suhu dan tekanan akhir di dalam wadah?\n\nInformasi yang mungkin berguna:\n\n| Kapasitas Kalor Molar | Udara | Uap air |\n| --- | --- | --- |\n| $C_V$ (pada volume tetap) | $20.8\\ \\mathrm{J/(mol\\cdot K)}$ | $27.9\\ \\mathrm{J/(mol\\cdot K)}$ |\n| $C_P$ (pada tekanan tetap) | $29.1\\ \\mathrm{J/(mol\\cdot K)}$ | $36.2\\ \\mathrm{J/(mol\\cdot K)}$ |\n\n$L_V$ (Kalor laten penguapan) $= 2.26\\times 10^6\\ \\mathrm{J/kg}$\nMassa molar air $= 18.0\\ \\mathrm{g/mol}$"
+ ],
+ "A3": [
+  "Gelombang bidang yang merambat dalam arah $z$ positif dapat dideskripsikan oleh fungsi gelombang berikut: $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, dengan $A$ (amplitudo) dan $\\phi$ adalah konstanta, $k = \\frac{2\\pi}{\\lambda}$, $\\omega = 2\\pi f$, $f$ adalah frekuensi, dan $\\lambda$ adalah panjang gelombang. Faktor $(kz - \\omega t + \\phi)$ disebut fase gelombang. Hubungan berikut mungkin berguna:\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$\n{{fig:figa3a}}\n\nSebuah sumber titik $S$ radiasi elektromagnetik monokromatik dengan panjang gelombang $\\lambda$ terletak sejauh $d/2$ di atas permukaan pemantul sempurna yang digambarkan oleh garis horizontal tegas pada diagram di atas. Pola interferensi terbentuk pada layar yang berjarak $L$ dari sumber, $L \\gg d$. Titik $y = 0$, pada perpotongan layar dan permukaan pemantul, yang digambarkan dengan X pada diagram, merupakan minimum interferensi. Titik X berada pada permukaan bahan.",
+  "Pita terang pertama terletak pada jarak $y_b$ di atas titik X. Tentukan $y_b$.",
+  "{{fig:figa3b}}\n\nPermukaan pemantul diganti dengan suatu bahan yang tidak memantulkan tetapi meneruskan gelombang tanpa kehilangan amplitudo. Bahan tersebut memiliki indeks bias $n$. Satu sumber diletakkan sejauh $d/2$ di atas bidang batas udara-bahan. Sumber lainnya tertanam di dalam bahan sejauh $d/2$ di bawah bidang batas. Kedua sumber sefase, koheren, memancarkan radiasi elektromagnetik dengan panjang gelombang monokromatik yang sama $\\lambda$ dalam vakum, dan keduanya terletak sejauh $L$ dari layar, $L \\gg d$. Anggaplah amplitudo gelombang $A$ dari masing-masing sumber secara terpisah sama di titik X dan gelombang dari sumber bawah seluruhnya merambat di dalam bahan.",
+  "Berapakah fungsi gelombang resultan di titik X sebagai fungsi waktu?",
+  "Misalkan $I_0$ menyatakan intensitas maksimum yang mencapai titik X, yang terjadi ketika $n = 1$. Turunkan ungkapan untuk intensitas rata-rata terhadap waktu dari radiasi elektromagnetik di titik X sebagai fungsi $n$, $I_0$, $L$, dan $\\lambda$."
+ ],
+ "A4": [
+  "Sama seperti medan elektrostatik, medan gravitasi mematuhi Hukum Gauss. Salah satu argumen tentang adanya materi gelap di alam semesta adalah pengamatan bahwa kecepatan bintang-bintang yang mengorbit jauh dari pusat galaksi kira-kira konstan. Hal ini memerlukan distribusi massa yang simetris bola, yang tidak dimiliki oleh bintang-bintang yang tampak. Misalkan massa jenis galaksi adalah $\\rho(r) = Ar^n$ dengan $A$ suatu konstanta, $r$ adalah jarak dari pusat galaksi, dan pangkat $n$ belum ditentukan.",
+  "Tunjukkan bahwa massa total $M$ yang dilingkupi oleh bola berjari-jari $R$ adalah $M(R) = CR^{n+3}$ dan tentukan konstanta $C$ dalam variabel-variabel yang diberikan dan konstanta-konstanta yang diketahui.",
+  "Anda boleh menggunakan $M(R) = CR^{n+3}$, dengan C tidak ditentukan, untuk bagian-bagian selanjutnya dari soal ini.",
+  "Tentukan besar gaya gravitasi pada sebuah bintang bermassa $m$ yang memiliki orbit lingkaran berjari-jari $R$ mengelilingi pusat galaksi ini.",
+  "Tentukan kecepatan orbit $v$ bintang ini.",
+  "Pangkat $n$ berapakah yang diperlukan oleh pengamatan bahwa $v$ konstan?",
+  "Jika massa jenis $\\rho(r) \\approx 0$ untuk $r > R$, suatu asumsi yang wajar berdasarkan distribusi bintang tampak yang teramati, berapakah kecepatan orbit sebuah bintang dengan $r > R$? Misalkan $M_0$ = massa total galaksi."
+ ],
+ "B1": [
+  "Seutas kawat dibentuk menjadi sebuah cincin berjari-jari $b$ dengan muatan total $Q$ yang terdistribusi merata di sepanjang cincin. Cincin terletak pada bidang $x$-$y$ dan berpusat di titik asal seperti ditunjukkan pada diagram yang menyertainya. $\\hat i$, $\\hat j$, dan $\\hat k$ berturut-turut adalah vektor satuan dalam arah $x$, $y$, dan $z$. Anggaplah potensial bernilai nol di tak hingga.\n{{fig:figb1}}",
+  "Tentukan medan di sembarang titik pada sumbu $z$.",
+  "Tentukan potensial di sembarang titik pada sumbu $z$.",
+  "Sebuah muatan titik bermassa $m$ dan bermuatan $-q$ diletakkan di $z = z_0$ dengan $z_0 \\ll b$ dan dilepaskan dari keadaan diam pada $t = 0$. Abaikan semua efek akibat radiasi.",
+  "Tentukan energi potensial sistem sebagai fungsi $z$, yaitu posisi muatan. Ekspansikan fungsi energi potensial ini di sekitar titik asal untuk $|z| \\le z_0$. Pertahankan hanya suku-suku hingga orde tak nol terendah dalam $z$.",
+  "Tentukan kelajuan muatan ketika melewati titik asal.",
+  "Tentukan kecepatan muatan sebagai fungsi waktu.",
+  "Muatan titik diambil dan cincin diputar terhadap sumbu $z$ dengan kecepatan sudut $\\vec\\omega = \\omega\\hat k$. Abaikan semua efek akibat radiasi.",
+  "Tentukan medan magnet akibat cincin yang berputar di sembarang titik di sepanjang sumbu $z$.",
+  "Sebuah muatan titik kedua bermassa $m$ dan bermuatan $-q$ diletakkan di $z = z_0$ dengan $z_0 \\ll b$ dan dilepaskan dari keadaan diam. Berapakah gaya magnet pada muatan tersebut ketika melewati titik asal?"
+ ],
+ "B2": [
+  "{{fig:figb2}}\n\nSebuah balok dengan kerapatan seragam, panjang $L$, dan tinggi $h$, $h \\ll L$, mulai dari keadaan diam di puncak sebuah bukit setinggi $H$ seperti ditunjukkan pada diagram yang menyertainya. Bukit tersebut licin dan di kaki bukit terdapat permukaan datar licin yang lebih panjang daripada $L$. Setelah itu, terdapat permukaan horizontal datar yang memiliki gesekan. Koefisien gesekan antara balok dan permukaan datar bergesekan adalah $\\mu$. Tepi depan balok mulai bersentuhan dengan permukaan bergesekan ketika bagian balok lainnya masih berada di permukaan datar licin.\n\nNyatakan jawaban Anda untuk bagian (a) dalam $\\mu$, $L$, dan $g$.",
+  "Jika bukit memiliki ketinggian kritis tertentu, $H_{crit}$, balok berhenti tepat pada saat seluruh balok berada di permukaan bergesekan. (Ini adalah saat tepi depan telah menempuh jarak $L$ di atas permukaan bergesekan.)",
+  "Tentukan ketinggian kritis $H_{crit}$.",
+  "Jika bukit memiliki ketinggian kritis yang diperoleh pada bagian (i), berapakah waktu sejak tepi depan balok mulai mengalami gesekan hingga balok berhenti?",
+  "Nyatakan jawaban Anda untuk bagian (b) dan (c) dalam $H$, $\\mu$, $L$, dan $g$.",
+  "Jika bukit memiliki ketinggian $H < H_{crit}$:",
+  "Tentukan jarak yang ditempuh tepi depan balok di atas permukaan bergesekan sebelum balok berhenti.",
+  "Tentukan waktu sejak tepi depan balok mulai mengalami gesekan hingga balok berhenti.",
+  "Jika bukit memiliki ketinggian $H > H_{crit}$:",
+  "Tentukan jarak yang ditempuh tepi depan balok di atas permukaan bergesekan sebelum balok berhenti.",
+  "Tentukan waktu sejak tepi depan balok mulai mengalami gesekan hingga balok berhenti."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Una pequeña caja de peso $5.0\\ \\mathrm{N}$ se suelta desde el reposo a una altura de $2.0\\ \\mathrm{m}$ sobre un plano inclinado liso. La caja se desliza por el plano y atraviesa un suelo liso de $1.50$-m hasta un plano rugoso donde hay un resorte. La base del resorte está a una altura de $0.50\\ \\mathrm{m}$. La constante del resorte es $20\\ \\mathrm{N/m}$. El coeficiente de rozamiento cinético entre el plano rugoso y la caja es $1/\\sqrt3$ y el coeficiente de rozamiento estático es $1/\\sqrt2$.\n{{fig:figa1}}",
+  "¿Cuál es la altura máxima que alcanza la caja en el plano inclinado de la derecha?",
+  "¿Dónde se detiene definitivamente la caja? ¿Cuántas veces sube la caja por el plano rugoso?"
+ ],
+ "A2": [
+  "Suponga que el potencial eléctrico es cero en el infinito. Una carga $q$ está situada en el eje x en $x = b$. Se coloca una carga adicional en otro punto del eje x de modo que todos los puntos situados a una distancia $c$ del origen tengan potencial eléctrico total nulo. ¿Cuál es esa carga adicional y dónde está situada? Exprese su respuesta en función de $q$, $c$ y $b$.\n{{fig:figa2}}"
+ ],
+ "A3": [
+  "**Triple rendija de Young** Luz coherente de longitud de onda $\\lambda$ atraviesa tres rendijas infinitesimalmente estrechas con separación $d$. Produce un patrón de interferencia en una pantalla situada a una gran distancia $D \\gg d$. (La figura de arriba se ha deformado para que quepa en la página.) Suponga que la luz que atraviesa las tres rendijas está en fase en la posición de las rendijas. Suponga además que una onda que atraviesa cualquier rendija tiene amplitud $A$ en cualquier punto $P$ de la pantalla.\n{{fig:figa3}}",
+  "¿Cuál es el desfase entre ondas adyacentes que llegan al punto $P$ en función de $\\theta$?",
+  "Escriba una función de onda para cada una de las tres ondas que llegan al punto P. Especifique cuál es cada onda usando los subíndices “t”, “m” y “b” para denotar la onda que atraviesa la rendija superior, la central y la inferior, respectivamente. Defina cualquier magnitud que introduzca.",
+  "¿Cuál es la amplitud de la onda resultante en el punto P?",
+  "Escriba una expresión para la intensidad en la pantalla en función del ángulo $\\theta$. Sea $I_o$ la intensidad en $\\theta = 0$.",
+  "¿Cuál es la posición del primer mínimo, es decir, cuál es el menor ángulo para el que la intensidad es cero?"
+ ],
+ "A4": [
+  "Se construye la masa de un péndulo tomando un anillo circular delgado, de densidad uniforme, de masa $M$ y radio $R$, y fijando a lo largo de su diámetro una varilla recta y delgada, de densidad uniforme, de masa $m$ y longitud $2R$, como se muestra en el diagrama. El péndulo cuelga en un plano vertical de un pivote sin rozamiento que puede fijarse al anillo en cualquier punto. El pivote permite que la masa oscile tanto en el plano de la propia masa como en el plano perpendicular a ella. Suponga que la amplitud angular es pequeña.\n{{fig:figa4}}",
+  "¿Qué configuraciones de oscilación dan el período máximo?",
+  "¿Qué configuraciones de oscilación dan el período mínimo?",
+  "Encuentre la razón entre el período máximo y el período mínimo."
+ ],
+ "B1": [
+  "Considere dos varillas homogéneas, cada una de masa $M$ y longitud $L$, unidas por una bisagra formando una “V” invertida cuyo ángulo puede variar. Las varillas se sueltan desde el reposo cuando su ángulo $\\theta$ con la horizontal es $45^\\circ$. Todas las bisagras carecen de rozamiento y tienen masa despreciable.\n{{fig:figb1a}}\n\nCaso 1: El extremo izquierdo está además articulado en un punto fijo de la base. El extremo derecho de la configuración se desliza sobre la superficie horizontal sin rozamiento.\n\nCaso 2: Ambos extremos pueden deslizarse sin rozamiento sobre la superficie.\n{{fig:figb1b}}\n\n**(Los apartados de este problema pueden resolverse en cualquier orden.)**",
+  "Encuentre la fuerza hacia arriba $F_N$ que ejerce la superficie horizontal sobre el lado derecho de las varillas del caso 1 justo después de soltarlas, cuando $\\theta = 45^\\circ$.",
+  "Repita el apartado (a) para el caso 2.",
+  "Encuentre la velocidad angular de las varillas del caso 1 en función de $\\theta$. $0 < \\theta < 45^\\circ$",
+  "Repita el apartado (c) para la configuración del caso 2."
+ ],
+ "B2": [
+  "Considere el siguiente modelo del efecto de las corrientes de Foucault. Una rueda rígida, mostrada en el diagrama de la derecha, consta de diez resistencias idénticas, cada una de resistencia $R$. Cinco de las resistencias están igualmente espaciadas a lo largo de una circunferencia de radio $r_o$. Las otras cinco forman los radios de la rueda, con un ángulo de $72^\\circ = 2\\pi/5$ radianes entre radios adyacentes. Suponga que las resistencias tienen grosor despreciable y siguen la curvatura de la circunferencia. La rueda gira alrededor de un eje fijo a través de un campo magnético uniforme $\\boldsymbol{B}$ con forma de sector circular. Los lados del sector tienen longitud $r_o$ y el ángulo del sector es $72^\\circ$. El vértice del sector coincide con el eje de la rueda que gira. El momento de inercia de la rueda respecto a su centro de masa es $I_o$. En el instante $t$, la velocidad angular de la rueda es $\\omega(t)$.\n{{fig:figb2}}",
+  "Dibuje un diagrama de la rueda que muestre el sentido y el valor de la corriente eléctrica en cada una de las diez resistencias. Exprese todas las corrientes del diagrama como múltiplos de la corriente más pequeña $I$. ¿Cuánto vale $I$?",
+  "Encuentre la potencia total disipada por efecto Joule en la rueda.",
+  "Encuentre la aceleración angular de la rueda e indique su sentido.",
+  "Suponga ahora que hay nueve sectores iguales de $40^\\circ = 2\\pi/9$ radianes y dieciocho resistencias idénticas, cada una de resistencia R. Nueve resistencias están en los radios y nueve en la circunferencia, entre cada par de radios. El ángulo del sector de campo magnético también se reduce a $40^\\circ$. Repita el apartado (a) para este caso de dieciocho resistencias."
+ ]
+}

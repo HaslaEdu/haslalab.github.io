@@ -1,0 +1,52 @@
+{
+ "A1": [
+  "{{fig:figa1}}\n\nChacune des sept résistances du réseau ci-dessus a la même résistance $R$.",
+  "Si l'on branche entre les points notés A et B une batterie idéale de force électromotrice $\\mathcal{E}$, sans résistance interne, quelle est l'intensité $I_j$ du courant qui traverse la $j^{\\mathrm{th}}$ résistance $R_j$ (pour chacune des sept résistances) ?",
+  "Quelle résistance équivalente pourrait remplacer le réseau de sorte que la batterie débite le même courant ?",
+  "Si l'on retirait la résistance notée $R_4$ et qu'on la remplaçait par un condensateur de capacité $C$, quelle serait la charge du condensateur après que le circuit a été relié à la batterie pendant un temps très long ?"
+ ],
+ "A2": [
+  "Un échantillon d'eau de masse $0.0360\\ \\mathrm{kg}$ et de température $100^\\circ\\mathrm{C}$ est introduit dans un récipient fermé de volume $2.00\\ \\mathrm{m^3}$ contenant de l'air à la pression $1.00\\times 10^5\\ \\mathrm{Pa}$ et à la température $500\\ \\mathrm{K}$. On suppose que l'air et la vapeur d'eau peuvent être traités comme des gaz parfaits et que toute l'eau se vaporise. Quelles sont la température et la pression finales à l'intérieur du récipient ?\n\nInformations éventuellement utiles :\n\n| Capacités thermiques molaires | Air | Vapeur d'eau |\n| --- | --- | --- |\n| $C_V$ (à volume constant) | $20.8\\ \\mathrm{J/(mol\\cdot K)}$ | $27.9\\ \\mathrm{J/(mol\\cdot K)}$ |\n| $C_P$ (à pression constante) | $29.1\\ \\mathrm{J/(mol\\cdot K)}$ | $36.2\\ \\mathrm{J/(mol\\cdot K)}$ |\n\n$L_V$ (chaleur latente de vaporisation) $= 2.26\\times 10^6\\ \\mathrm{J/kg}$\nMasse molaire de l'eau $= 18.0\\ \\mathrm{g/mol}$"
+ ],
+ "A3": [
+  "Une onde plane se propageant dans le sens des $z$ positifs peut être décrite par la fonction d'onde suivante : $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, où $A$ (l'amplitude) et $\\phi$ sont des constantes, $k = \\frac{2\\pi}{\\lambda}$, $\\omega = 2\\pi f$, $f$ est la fréquence et $\\lambda$ la longueur d'onde. Le facteur $(kz - \\omega t + \\phi)$ est appelé phase de l'onde. La relation suivante peut être utile :\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$\n{{fig:figa3a}}\n\nUne source ponctuelle $S$ de rayonnement électromagnétique monochromatique de longueur d'onde $\\lambda$ est située à une distance $d/2$ au-dessus d'une surface parfaitement réfléchissante, représentée par la ligne horizontale continue sur le schéma ci-dessus. Une figure d'interférence se forme sur l'écran situé à une distance $L$ de la source, $L \\gg d$. Le point $y = 0$, à l'intersection de l'écran et de la surface réfléchissante, représenté par un X sur le schéma, est un minimum d'interférence. Le point X se trouve à la surface du matériau.",
+  "La première frange brillante se trouve à une distance $y_b$ au-dessus du point X. Trouver $y_b$.",
+  "{{fig:figa3b}}\n\nOn remplace la surface réfléchissante par un matériau qui ne réfléchit pas mais transmet sans perte d'amplitude. Le matériau a un indice de réfraction $n$. Une source est placée à une distance $d/2$ au-dessus de l'interface air-matériau. L'autre source est noyée dans le matériau, à une distance $d/2$ au-dessous de l'interface. Les deux sources sont en phase, cohérentes, émettent un rayonnement électromagnétique de même longueur d'onde monochromatique $\\lambda$ dans le vide, et sont toutes deux situées à une distance $L$ d'un écran, $L \\gg d$. On suppose que l'amplitude $A$ de l'onde due à chaque source prise séparément est la même au point X et que l'onde issue de la source inférieure se propage entièrement dans le matériau.",
+  "Quelle est la fonction d'onde résultante au point X en fonction du temps ?",
+  "Soit $I_0$ l'intensité maximale parvenant au point X, obtenue lorsque $n = 1$. Établir l'expression de l'intensité moyenne dans le temps du rayonnement électromagnétique au point X en fonction de $n$, $I_0$, $L$ et $\\lambda$."
+ ],
+ "A4": [
+  "Tout comme les champs électrostatiques, les champs gravitationnels obéissent au théorème de Gauss. L'un des arguments en faveur de la matière noire dans l'Univers est l'observation que la vitesse des étoiles en orbite loin du centre de la galaxie est approximativement constante. Cela exige une distribution de masse à symétrie sphérique, que les étoiles visibles ne présentent pas. Soit $\\rho(r) = Ar^n$ la masse volumique de la galaxie, où $A$ est une constante, $r$ la distance au centre de la galaxie, et l'exposant $n$ reste à déterminer.",
+  "Montrer que la masse totale $M$ contenue dans une sphère de rayon $R$ est $M(R) = CR^{n+3}$ et trouver la constante $C$ en fonction des variables données et de constantes connues.",
+  "Vous pouvez utiliser $M(R) = CR^{n+3}$, avec C non précisée, pour les autres parties de ce problème.",
+  "Trouver la norme de la force gravitationnelle s'exerçant sur une étoile de masse $m$ qui décrit une orbite circulaire de rayon $R$ autour du centre de cette galaxie.",
+  "Trouver la vitesse orbitale $v$ de cette étoile.",
+  "Quel exposant $n$ l'observation d'une vitesse $v$ constante impose-t-elle ?",
+  "Si la masse volumique était $\\rho(r) \\approx 0$ pour $r > R$, hypothèse raisonnable compte tenu de la distribution observée des étoiles visibles, quelle serait la vitesse orbitale d'une étoile telle que $r > R$ ? On note $M_0$ = la masse totale de la galaxie."
+ ],
+ "B1": [
+  "Un morceau de fil est mis en forme d'anneau de rayon $b$, portant une charge totale $Q$ répartie uniformément le long de l'anneau. L'anneau est dans le plan $x$-$y$ et centré sur l'origine, comme le montre le schéma ci-joint. $\\hat i$, $\\hat j$ et $\\hat k$ sont les vecteurs unitaires des directions $x$, $y$ et $z$ respectivement. On suppose que le potentiel est nul à l'infini.\n{{fig:figb1}}",
+  "Trouver le champ en tout point de l'axe $z$.",
+  "Trouver le potentiel en tout point de l'axe $z$.",
+  "Une charge ponctuelle de masse $m$ et de charge $-q$ est placée en $z = z_0$, où $z_0 \\ll b$, et lâchée sans vitesse initiale à $t = 0$. On néglige tout effet dû au rayonnement.",
+  "Trouver l'énergie potentielle du système en fonction de $z$, la position de la charge. Faire un développement de cette énergie potentielle autour de l'origine pour $|z| \\le z_0$. Ne conserver que les termes de plus bas ordre non nul en $z$.",
+  "Trouver la vitesse de la charge lorsqu'elle passe par l'origine.",
+  "Trouver la vitesse de la charge en fonction du temps.",
+  "On retire la charge ponctuelle et on met l'anneau en rotation autour de l'axe $z$ avec la vitesse angulaire $\\vec\\omega = \\omega\\hat k$. On néglige tout effet dû au rayonnement.",
+  "Trouver le champ magnétique créé par l'anneau en rotation en tout point de l'axe $z$.",
+  "Une seconde charge ponctuelle de masse $m$ et de charge $-q$ est placée en $z = z_0$, où $z_0 \\ll b$, et lâchée sans vitesse initiale. Quelle est la force magnétique exercée sur la charge lorsqu'elle passe par l'origine ?"
+ ],
+ "B2": [
+  "{{fig:figb2}}\n\nUn bloc de masse volumique uniforme, de longueur $L$ et de hauteur $h$, $h \\ll L$, part du repos au sommet d'une colline de hauteur $H$, comme le montre le schéma ci-joint. La colline est sans frottement et, au pied de la colline, se trouve une surface plane sans frottement plus longue que $L$. Vient ensuite une surface plane horizontale avec frottement. Le coefficient de frottement entre le bloc et la surface plane avec frottement est $\\mu$. L'avant du bloc entre en contact avec la surface avec frottement alors que le reste du bloc se trouve sur une surface plane sans frottement.\n\nExprimer les réponses à la partie (a) en fonction de $\\mu$, $L$ et $g$.",
+  "Si la colline a une certaine hauteur critique $H_{crit}$, le bloc s'arrête à l'instant où le bloc tout entier se trouve sur la surface avec frottement. (C'est l'instant où l'avant du bloc a parcouru une distance $L$ sur la surface avec frottement.)",
+  "Trouver la hauteur critique $H_{crit}$.",
+  "Si la colline a la hauteur critique trouvée à la partie (i), quelle est la durée écoulée entre l'instant où l'avant du bloc rencontre le frottement et l'arrêt du bloc ?",
+  "Exprimer les réponses aux parties (b) et (c) en fonction de $H$, $\\mu$, $L$ et $g$.",
+  "Si la colline a une hauteur $H < H_{crit}$ :",
+  "Trouver la distance parcourue par l'avant du bloc sur la surface avec frottement avant que le bloc ne s'arrête.",
+  "Trouver la durée écoulée entre l'instant où l'avant du bloc rencontre le frottement et l'arrêt du bloc.",
+  "Si la colline a une hauteur $H > H_{crit}$ :",
+  "Trouver la distance parcourue par l'avant du bloc sur la surface avec frottement avant que le bloc ne s'arrête.",
+  "Trouver la durée écoulée entre l'instant où l'avant du bloc rencontre le frottement et l'arrêt du bloc."
+ ]
+}

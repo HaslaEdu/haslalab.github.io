@@ -1,0 +1,51 @@
+{
+ "A1": [
+  "Hai khối $A$ và $B$ có cùng khối lượng nằm trên một mặt phẳng nghiêng cố định hợp với phương ngang một góc $30^\\circ$. Tại thời điểm $t = 0$, $A$ ở phía trên $B$ một khoảng $\\ell = 5\\ \\mathrm{cm}$ dọc theo mặt phẳng nghiêng, và cả hai khối đều đứng yên. Giả sử hệ số ma sát nghỉ và ma sát trượt giữa các khối và mặt phẳng nghiêng là\n\n$$\\mu_A = \\frac{\\sqrt{3}}{6}, \\qquad \\mu_B = \\frac{\\sqrt{3}}{3},$$\n\nvà các khối va chạm hoàn toàn đàn hồi. Gọi $v_A(t)$ và $v_B(t)$ là tốc độ của các khối khi chuyển động xuống dọc mặt phẳng nghiêng. Trong bài toán này, dùng $g = 10\\ \\mathrm{m/s^2}$, giả sử cả hai khối luôn ở trên mặt phẳng nghiêng trong suốt thời gian, và bỏ qua kích thước của các khối.",
+  "Vẽ đồ thị các hàm $v_A(t)$ và $v_B(t)$ với $t$ từ $0$ đến $1$ giây trên tờ giấy làm bài được cung cấp, lần lượt bằng nét liền và nét đứt. Đánh dấu các thời điểm xảy ra va chạm.",
+  "Tìm biểu thức của tổng quãng đường khối $A$ đã đi được tính từ vị trí ban đầu của nó ngay sau va chạm thứ $n^{\\mathrm{th}}$, theo $\\ell$ và $n$.",
+  "Bây giờ giả sử hệ số ma sát của khối $B$ thay vào đó là $\\mu_B = \\sqrt{3}/2$, trong khi $\\mu_A = \\sqrt{3}/6$ vẫn giữ nguyên.",
+  "Một lần nữa, vẽ đồ thị các hàm $v_A(t)$ và $v_B(t)$ với $t$ từ $0$ đến $1$ giây trên tờ giấy làm bài được cung cấp, lần lượt bằng nét liền và nét đứt. Đánh dấu các thời điểm xảy ra va chạm.",
+  "Tại thời điểm $t = 1\\ \\mathrm{s}$, khối $A$ đã đi được bao xa so với vị trí ban đầu của nó?"
+ ],
+ "A2": [
+  "Trong bài toán này, chúng ta sẽ khảo sát một mô hình nhiệt động lực học đơn giản cho sự chuyển hóa năng lượng Mặt Trời thành gió. Xét một hành tinh bán kính $R$, và giả sử nó quay sao cho cùng một mặt luôn hướng về Mặt Trời. Mặt sáng hướng về Mặt Trời có nhiệt độ đồng đều không đổi $T_1$, còn mặt tối có nhiệt độ đồng đều không đổi $T_2$. Bán kính quỹ đạo của hành tinh là $R_0$, Mặt Trời có nhiệt độ $T_s$, và bán kính Mặt Trời là $R_s$. Giả sử không gian vũ trụ có nhiệt độ bằng không, và coi mọi vật đều là vật đen lí tưởng.\n\n¹ Câu hỏi này lấy cảm hứng từ De Vos, Alexis, and Guust Flater, American Journal of Physics 59.8 (1991): 751-754.",
+  "Tìm công suất bức xạ Mặt Trời $P$ mà mặt sáng của hành tinh nhận được. (Gợi ý: định luật Stefan-Boltzmann phát biểu rằng công suất phát ra bởi một vật đen có diện tích $A$ là $\\sigma AT^4$.)",
+  "Để giữ cho cả $T_1$ và $T_2$ không đổi, nhiệt phải liên tục được truyền từ mặt sáng sang mặt tối. Bằng cách coi hai bán cầu là hai nguồn nhiệt của một động cơ nhiệt thuận nghịch, có thể thu được công từ sự chênh lệch nhiệt độ này, công này xuất hiện dưới dạng công suất gió. Để đơn giản, ta giả sử toàn bộ công suất này được các cối xay gió thu nhận và tích trữ ngay lập tức.",
+  "Tỉ số nhiệt độ cân bằng $T_2/T_1$ phụ thuộc vào tốc độ truyền nhiệt giữa hai bán cầu. Tìm giá trị nhỏ nhất và lớn nhất có thể của $T_2/T_1$. Trong mỗi trường hợp, công suất gió $P_w$ tạo ra là bao nhiêu?",
+  "Tìm công suất gió $P_w$ theo $P$ và tỉ số nhiệt độ $T_2/T_1$.",
+  "Ước lượng giá trị lớn nhất có thể của $P_w$ dưới dạng một phần của $P$, với một chữ số có nghĩa. Giải thích ngắn gọn cách bạn thu được ước lượng này."
+ ],
+ "A3": [
+  "Hai bản phẳng song song lớn có diện tích $A$ được đặt tại $x = 0$ và $x = d \\ll \\sqrt{A}$ trong một môi trường bán dẫn. Bản tại $x = 0$ được nối đất, và bản tại $x = d$ ở điện thế cố định $-V_0$, trong đó $V_0 > 0$. Các hạt mang điện tích dương $q$ chuyển động giữa hai bản. Có thể bỏ qua mọi hiệu ứng điện môi của môi trường.",
+  "Với $V_0$ lớn, vận tốc của các điện tích dương được xác định bởi một lực cản mạnh, sao cho\n\n$$v = \\mu E$$\n\ntrong đó $E$ là điện trường tại chỗ và $\\mu$ là độ linh động của điện tích.",
+  "Ở trạng thái dừng, giữa hai bản có một mật độ điện tích khác không nhưng không phụ thuộc thời gian. Gọi mật độ điện tích tại vị trí $x$ là $\\rho(x)$. Dùng định luật bảo toàn điện tích để tìm một hệ thức giữa $\\rho(x)$, $v(x)$ và các đạo hàm của chúng.",
+  "Gọi $V(x)$ là điện thế tại $x$. Tìm một biểu thức liên hệ $\\rho(x)$, $V(x)$ và các đạo hàm của chúng. (Gợi ý: bắt đầu bằng cách dùng định luật Gauss để liên hệ mật độ điện tích $\\rho(x)$ với đạo hàm của điện trường $E(x)$.)",
+  "Giả sử ở trạng thái dừng, các điều kiện đã được thiết lập sao cho $V(x)$ tỉ lệ với $x^b$, trong đó $b$ là một số mũ bạn phải tìm, và cường độ dòng điện khác không. Tìm biểu thức của cường độ dòng điện theo $V_0$ và các tham số đã cho khác.",
+  "Với $V_0$ nhỏ, các điện tích dương chuyển động do khuếch tán. Dòng điện do khuếch tán được cho bởi định luật Fick,\n\n$$I = -AD\\frac{\\mathrm{d}\\rho}{\\mathrm{d}x}.$$\n\nỞ đây, $D$ là hằng số khuếch tán, có thể giả sử được mô tả bởi hệ thức Einstein\n\n$$D = \\frac{\\mu k_B T}{q},$$\n\ntrong đó $T$ là nhiệt độ của hệ.",
+  "Giả sử ở trạng thái dừng, các điều kiện đã được thiết lập sao cho có một dòng điện ổn định khác không chạy qua, và điện thế lại thỏa mãn $V(x) \\propto x^{b'}$, trong đó $b'$ là một số mũ khác mà bạn phải tìm. Tìm biểu thức của cường độ dòng điện theo $V_0$ và các tham số đã cho khác.",
+  "Ở hiệu điện thế $V_0$ vào khoảng bao nhiêu thì hệ chuyển từ chế độ này sang chế độ hiệu điện thế cao của phần trước?"
+ ],
+ "B1": [
+  "{{fig:figb1}}\n\nThành của một tế bào thần kinh được làm từ một màng đàn hồi, màng này chống lại sự nén giống như một lò xo. Nó có độ cứng hiệu dụng $k$ và độ dày cân bằng $d_0$. Giả sử màng có diện tích $A$ rất lớn và độ cong không đáng kể.\n\nTế bào thần kinh có các \"bơm ion\" có thể chuyển các ion qua màng. Ở trạng thái tích điện thu được, điện tích ion dương và âm được sắp xếp đều lần lượt dọc theo mặt ngoài và mặt trong của màng. Hằng số điện môi tuyệt đối (độ điện thẩm) của màng là $\\epsilon$.\n\n² Câu hỏi này lấy cảm hứng từ Partenskii and Jordan, Physical Review E 80, 011112 (2009).",
+  "Giả sử sau khi các bơm ion thực hiện một lượng công nào đó, điện tích trên mặt ngoài và mặt trong lần lượt là $Q$ và $-Q$. Độ dày $d$ của màng là bao nhiêu?",
+  "Tìm biểu thức của hiệu điện thế $V$ giữa mặt ngoài và mặt trong của màng theo $Q$ và các tham số đã cho khác.",
+  "Giả sử các bơm ion được bật lần đầu ở trạng thái chưa tích điện, và màng được tích điện rất chậm (chuẩn tĩnh). Các bơm chỉ tắt khi hiệu điện thế qua màng trở nên lớn hơn một giá trị xác định $V_{\\mathrm{th}}$. Độ cứng $k$ phải lớn đến mức nào để các bơm ion tắt trước khi màng bị sụp?",
+  "Các bơm ion thực hiện công bằng bao nhiêu trong mỗi tình huống sau? Biểu diễn đáp số theo $k$ và $d_0$.\ni. $k$ lớn hơn một lượng vô cùng nhỏ so với giá trị tìm được ở phần (c).\nii. $k$ nhỏ hơn một lượng vô cùng nhỏ so với giá trị tìm được ở phần (c).\n\nGiả sử trong mỗi trường hợp độ dày màng $d$ không thể trở thành âm."
+ ],
+ "B2": [
+  "Các nhà khoa học gần đây đã phát hiện một ngôi sao mới, MAR-Kappa. Ngôi sao này gần như là một vật đen hoàn hảo, và phổ ánh sáng đo được của nó được biểu diễn dưới đây.\n\n{{fig:figb2}}\n\nTổng cường độ ánh sáng đo được từ MAR-Kappa là $I = 1.12\\times 10^{-8}\\ \\mathrm{W/m^2}$. Khối lượng của MAR-Kappa được ước tính là $3.5\\times 10^{30}\\ \\mathrm{kg}$. Nó đứng yên so với Mặt Trời. Bạn có thể thấy định luật Stefan-Boltzmann hữu ích, định luật này phát biểu rằng công suất phát ra bởi một vật đen có diện tích $A$ là $\\sigma AT^4$.",
+  "Phổ bước sóng $\\lambda$ phát ra từ một vật đen chỉ phụ thuộc vào $h$, $c$, $k_B$, $\\lambda$ và $T$. Biết rằng Mặt Trời có nhiệt độ bề mặt $5778\\ \\mathrm{K}$ và cực đại phát xạ tại $500\\ \\mathrm{nm}$, nhiệt độ bề mặt xấp xỉ của MAR-Kappa là bao nhiêu?",
+  "Các \"vạch\" trong phổ là do các nguyên tử trong ngôi sao hấp thụ những bước sóng xác định của ánh sáng phát ra. Một nguyên nhân góp phần vào độ rộng của các vạch phổ là hiệu ứng Doppler gắn với chuyển động nhiệt của các nguyên tử trong ngôi sao. Vạch phổ tại $\\lambda = 389\\ \\mathrm{nm}$ là do heli. Ước lượng, chính xác đến bậc độ lớn, độ mở rộng nhiệt $\\Delta\\lambda$ của vạch này. Khối lượng của một nguyên tử heli là $6.65\\times 10^{-27}\\ \\mathrm{kg}$.",
+  "Trong suốt một năm, MAR-Kappa có vẻ dao động giữa hai vị trí trên nền bầu trời đêm, hai vị trí này cách nhau một khoảng cách góc $1.6\\times 10^{-6}\\ \\mathrm{rad}$. MAR-Kappa ở cách xa bao nhiêu? Giả sử MAR-Kappa nằm trong cùng mặt phẳng với quỹ đạo của Trái Đất, quỹ đạo này là đường tròn bán kính $1.5\\times 10^{11}\\ \\mathrm{m}$.",
+  "Bán kính của MAR-Kappa là bao nhiêu?",
+  "Trong một khoảng thời gian, bạn quan sát thấy cường độ của ngôi sao giảm tuần hoàn từ $I$ xuống $(1 - 10^{-5})I$ rồi tăng trở lại $I$, với chu kì $t$. Một cách giải thích khả dĩ cho quan sát này là có một ngoại hành tinh đang quay quanh ngôi sao và che khuất ánh sáng của ngôi sao trong một khoảng thời gian.",
+  "Ước lượng bán kính của ngoại hành tinh, giả sử nó ở gần ngôi sao hơn rất nhiều so với gần Trái Đất.",
+  "Giả sử ngoại hành tinh là một vật đen có nhiệt độ đồng đều, chuyển động trên quỹ đạo tròn quanh ngôi sao. $t$ phải bằng bao nhiêu để hành tinh có nhiệt độ $250\\ \\mathrm{K}$? (Nếu điều này đúng, và hành tinh có một bầu khí quyển thích hợp, nhiệt độ sẽ tăng đủ để duy trì sự sống.)"
+ ],
+ "B3": [
+  "Một hạt cườm được đặt trên một thanh ray nằm ngang, dọc theo đó nó có thể trượt không ma sát. Hạt cườm được gắn vào đầu một thanh cứng không khối lượng có chiều dài $R$. Một quả cầu được gắn vào đầu kia. Cả hạt cườm và quả cầu đều có khối lượng $M$. Ban đầu hệ đứng yên, với quả cầu ở ngay phía trên hạt cườm. Sau đó quả cầu được đẩy một cú vô cùng nhỏ, *song song* với thanh ray.\n\n{{fig:figb3a}}\n\nGiả sử thanh và quả cầu được thiết kế theo cách nào đó (không được thể hiện rõ trên hình) sao cho chúng có thể đi qua thanh ray mà không va vào nó. Nói cách khác, thanh ray chỉ ràng buộc chuyển động của hạt cườm. Hai trạng thái tiếp theo của hệ được biểu diễn dưới đây.\n\n{{fig:figb3b}}",
+  "Tìm biểu thức của lực trong thanh khi thanh nằm ngang, như trong hình bên trái ở trên, và cho biết đó là lực kéo hay lực nén.",
+  "Tìm biểu thức của lực trong thanh khi quả cầu ở ngay phía dưới hạt cườm, như trong hình bên phải ở trên, và cho biết đó là lực kéo hay lực nén.",
+  "Gọi $\\theta$ là góc mà thanh hợp với phương thẳng đứng, sao cho thanh bắt đầu tại $\\theta = 0$. Tìm vận tốc góc $\\omega = d\\theta/dt$ như một hàm của $\\theta$."
+ ]
+}

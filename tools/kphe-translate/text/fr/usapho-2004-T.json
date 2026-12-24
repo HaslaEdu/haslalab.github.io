@@ -1,0 +1,45 @@
+{
+ "A1": [
+  "Les condensateurs du circuit schématisé à droite sont initialement déchargés.\n{{fig:figa1}}",
+  "Quel est le courant dans chaque résistance immédiatement après la fermeture de l'interrupteur noté S ?",
+  "Au bout d'un temps très long, les condensateurs sont complètement chargés.",
+  "Quel est alors le courant dans chaque résistance ?",
+  "Quelle est la charge de chaque condensateur ?"
+ ],
+ "A2": [
+  "Une montgolfière de masse volumique moyenne $1.20\\ \\mathrm{kg/m^3}$ est en équilibre à une altitude de $1.00\\ \\mathrm{km}$ au-dessus du niveau de la mer. Une rafale de vent pousse la montgolfière jusqu'à une altitude de $1.10\\ \\mathrm{km}$ au-dessus du niveau de la mer et l'y laisse au repos.",
+  "Combien de temps faut-il à la montgolfière pour revenir à sa position d'équilibre ?",
+  "À quelle vitesse se déplace-t-elle lorsqu'elle passe par l'équilibre ?",
+  "On suppose que : la masse volumique de l'atmosphère est une fonction affine de l'altitude.\nLe volume et la masse volumique moyenne de la montgolfière sont constants.\nLes variations du champ de pesanteur avec l'altitude sont négligeables.\nLa masse volumique de l'air au niveau de la mer est $1.29\\ \\mathrm{kg/m^3}$.\nLa traînée est négligeable."
+ ],
+ "A3": [
+  "Les sources sonores $\\mathrm{S_1}$ et $\\mathrm{S_2}$ sont situées respectivement en $+x_0$ et $-x_0$. Les sources émettent des sons de même phase et de même amplitude. La fréquence peut varier de $175\\ \\mathrm{Hz}$ à $625\\ \\mathrm{Hz}$, mais les deux haut-parleurs ont la même fréquence. Prenez $340\\ \\mathrm{m/s}$ pour la vitesse du son dans l'air et $x_0 = 0.850\\ \\mathrm{m}$.\n{{fig:figa3}}",
+  "Pour quelle(s) fréquence(s) de l'intervalle ci-dessus l'intensité sonore entendue est-elle minimale en tout point de l'axe x tel que $x > x_0$ ?",
+  "Considérons ensuite la région de l'axe $x$ comprise entre les deux sources sonores $\\mathrm{S_1}$ et $\\mathrm{S_2}$. En supposant que l'amplitude $A$ ne diminue pas avec la distance à la source, écrivez une équation donnant la fonction d'onde sonore résultante sous la forme $\\Psi(x,t) = 2A\\psi(x)\\phi(t)$, où $\\psi$ et $\\phi$ sont des fonctions de $x$ et de $t$ respectivement. L'équation peut aussi dépendre de la longueur d'onde $\\lambda$ et de la fréquence $f$ des ondes sonores, et doit être valable en tout point de l'axe $x$ tel que $-x_0 < x < +x_0$.",
+  "Pour la ou les fréquences trouvées à la partie (a), en quels points entre $x = -0.85\\ \\mathrm{m}$ et $x = +0.85\\ \\mathrm{m}$ l'intensité sonore est-elle minimale ?"
+ ],
+ "A4": [
+  "Une balle est lancée de sorte qu'elle frappe une rampe immobile puis rebondit en remontant la rampe. Immédiatement avant la première collision entre la balle et la rampe, la balle a une vitesse $v_o$ horizontale, comme le montre le schéma ci-contre. On suppose que toutes les collisions sont parfaitement élastiques, qu'il n'y a pas de frottement entre la rampe et la balle, et que la résistance de l'air est négligeable. À l'instant où la balle subit sa $N+1$-ième collision avec la rampe, la balle se déplace perpendiculairement à la rampe. Exprimez vos réponses en fonction de $N$, $v_o$ et $g$.\n{{fig:figa4}}",
+  "Trouvez l'angle que fait la rampe avec l'horizontale.",
+  "Quelle est la distance, mesurée le long de la rampe, entre le point où se produit la première collision et le point où se produit la $N+1$-ième collision ?"
+ ],
+ "B1": [
+  "En 1913, Niels Bohr établit pour la première fois une formule donnant les niveaux d'énergie de l'atome d'hydrogène. Il postula que l'unique électron gravitait autour d'un proton très massif sous l'effet de la force électrostatique, et que les orbites circulaires de l'électron avaient un moment cinétique quantifié\n$$L = n\\hbar = n\\frac{h}{2\\pi}$$\noù $n = 1, 2, 3, \\dots$ et $h$ est la constante de Planck. Ces postulats conduisent à des valeurs discrètes de l'énergie totale $E_n$ de l'électron. Établissez ces niveaux d'énergie du modèle de Bohr. Exprimez votre réponse en fonction de la constante de Coulomb $k$, de la masse de l'électron $m$, de la charge de l'électron $e$, de $\\hbar$ et de $n$. Si le calcul est correct, votre réponse doit donner numériquement\n$$E_n = -\\frac{2.18\\times 10^{-18}\\ \\mathrm{J}}{n^2} = -\\frac{13.6\\ \\mathrm{eV}}{n^2}.$$",
+  "Dans une expérience moderne hypothétique, des électrons sont accélérés à partir du repos sous une tension $V$ et envoyés dans un nuage d'hydrogène atomique froid (figure 1-1). Une série de plaques percées de trous alignés sélectionne un faisceau d'électrons diffusés se déplaçant perpendiculairement aux plaques. Immédiatement après la dernière plaque, les électrons pénètrent dans un champ magnétique uniforme $B$ perpendiculaire au faisceau ; leur trajectoire s'incurve et ils frappent un film fixé sur la dernière plaque.\n{{fig:figb1a}}\n{{fig:figb1b}}\n\nLorsque le film est développé, on observe une série de taches (figure 1-2). On mesure les distances entre le trou et les deux taches les plus éloignées. Vous pouvez supposer que le film est assez grand pour avoir intercepté tous les électrons, c'est-à-dire qu'il n'y a pas de taches plus éloignées du trou que celles représentées. Le nombre de taches représentées n'est pas nécessairement exact.\n\nFaites l'approximation que la masse de l'atome d'hydrogène est très supérieure à celle de l'électron. On suppose que chaque électron n'est diffusé que par un seul atome, initialement dans l'état fondamental (état de plus basse énergie) et de vitesse thermique négligeable.\n\nDéterminez :",
+  "La norme du champ magnétique $B$.",
+  "La valeur de la tension d'accélération $V$.",
+  "Le nombre total de taches sur le film."
+ ],
+ "B2": [
+  "Un très long solénoïde a un rayon $b$, $n$ spires par unité de longueur, et est parcouru par un courant $I$, comme le montre la vue en coupe ci-contre. Le solénoïde est solidement fixé et ne peut pas tourner.\n{{fig:figb2}}",
+  "Quel est le champ magnétique $\\vec B$ à l'intérieur du solénoïde, loin de ses extrémités ?",
+  "Quelle est la densité d'énergie magnétique $u_{\\mathrm{B}}$ stockée dans le solénoïde ?",
+  "Il y a deux longues coques cylindriques de longueur $h$ et de masse $m$, coaxiales au solénoïde : l'une, à l'intérieur du solénoïde, de rayon $a$, porte une charge $+Q$ uniformément répartie sur sa surface ; l'autre, à l'extérieur du solénoïde, de rayon $c$, porte une charge $-Q$. $h \\gg c$. Notez $r$ la distance à l'axe des cylindres. Les cylindres peuvent tourner librement autour de leur axe.",
+  "Quel est le champ électrique $\\vec E$ entre les coques cylindriques, loin de leurs extrémités ?",
+  "Quelle est la densité d'énergie électrique $u_{\\mathrm{E}}$ stockée entre les coques ?",
+  "Le courant dans le solénoïde est progressivement réduit de $I$ à zéro à un taux constant $\\Delta I/\\Delta t$. Les coques cylindriques commencent à tourner. On suppose que le champ magnétique créé par les coques cylindriques en rotation est négligeable.",
+  "Calculez le gain de moment cinétique de chaque cylindre par rapport à son axe lorsque le courant dans le solénoïde est réduit de $I$ à zéro.",
+  "Outre l'énergie, les champs peuvent aussi stocker de la quantité de mouvement et du moment cinétique. La densité de quantité de mouvement stockée dans les champs électromagnétiques est\n$$\\varepsilon_0\\vec E\\times\\vec B.$$\nCalculez la variation du moment cinétique des champs électromagnétiques par rapport à l'axe des cylindres lorsque le courant dans le solénoïde est réduit de $I$ à zéro.",
+  "{Inspiré d'un problème de *Introduction to Electrodynamics*, 3e éd., de David J. Griffiths (Prentice Hall, Upper Saddle River, New Jersey, 1999), page 359.}"
+ ]
+}

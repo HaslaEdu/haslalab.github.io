@@ -1,0 +1,24 @@
+{
+ "1": [
+  "Một tập hợp gồm $N$ khối giống hệt nhau, mỗi khối có khối lượng $m$, được nối với nhau bằng các sợi dây không dãn có khối lượng không đáng kể. Các khối nằm trên một mặt phẳng nằm ngang. Một ngoại lực $F_o$ tác dụng lên Khối 1, kéo theo phương ngang sang phải. Lực căng của sợi dây nối Khối $n$ với Khối $n+1$ là bao nhiêu, nếu:\n{{fig:fig1}}",
+  "Không có ma sát giữa các khối và mặt phẳng?",
+  "Hệ số ma sát trượt giữa mỗi khối và mặt phẳng là $\\mu_k$? ($F_o$ đủ lớn để làm các khối chuyển động có gia tốc bất chấp ma sát.)"
+ ],
+ "2": [
+  "Một hộp đinh bắt đầu trượt từ trạng thái nghỉ trên mái một ngôi nhà. Mái nhà nghiêng một góc $30^\\circ$ so với phương ngang. Hệ số ma sát trượt là $\\mu_k = 1/4$. Hộp trượt khỏi mép mái với tốc độ $3.5\\ \\mathrm{m/s}$. Quãng đường $L$ mà hộp trượt trên mái trước khi rơi xuống là bao nhiêu? Dùng $g = 9.8\\ \\mathrm{m/s^2}$ (cũng $= 9.8\\ \\mathrm{N/kg}$).",
+  "Bồn hoa kéo dài từ chân tường nhà ra và rộng $2.0\\ \\mathrm{m}$. Mép mái cao $3.0\\ \\mathrm{m}$ so với mặt đất. Hộp đinh có rơi vào bồn hoa không? Hãy giải thích câu trả lời bằng một phép tính cho thấy hộp rơi xuống ở đâu. Bỏ qua sức cản không khí.\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Một quả bóng rổ có khối lượng $M$, bán kính $R$ và mômen quán tính $I$ đối với khối tâm (CM) của nó được làm quay với vận tốc góc $\\omega_o$ quanh một trục nằm ngang đi qua CM. Ban đầu CM đứng yên và ở độ cao $h$ so với sàn. Quả bóng được thả rơi trong khi đang quay, và sau đó va chạm với sàn. Bỏ qua sức cản không khí.\n{{fig:fig3}}",
+  "Gọi $K_1$ là động năng của quả bóng ngay trước khi va chạm với sàn. Viết $K_1$ theo các tham số đã cho và các hằng số cần thiết.",
+  "Ngay sau lần nảy đầu tiên, quả bóng không còn quay nữa, và động năng của nó là $\\beta K_1$, trong đó $\\beta < 1$ là một hệ số đã biết. Các thành phần nằm ngang và thẳng đứng của vận tốc quả bóng ngay sau lần nảy đầu tiên là bao nhiêu?"
+ ],
+ "4": [
+  "Xét lực hấp dẫn $F$ do Mặt Trời tác dụng lên một hành tinh khi lực đó có thêm một nhiễu loạn nhỏ $\\Gamma$ làm lệch khỏi định luật vạn vật hấp dẫn của Newton,\n$$F = (1 + \\Gamma)\\left(\\frac{GMm}{R^2}\\right)$$\ntrong đó $M$ là khối lượng Mặt Trời, $m$ là khối lượng hành tinh, $G$ là hằng số hấp dẫn Newton, $R$ là khoảng cách giữa tâm Mặt Trời và tâm hành tinh, và ta coi $\\Gamma$ là một hằng số $\\ll 1$. (Ví dụ, thuyết tương đối rộng cho một nhiễu loạn như vậy.) Coi gần đúng quỹ đạo là tròn.",
+  "Chứng minh rằng chu kì của hành tinh là $T \\approx T_o\\left(1 - \\frac{1}{2}\\Gamma\\right)$, trong đó $T_o$ là chu kì của hành tinh nếu không có nhiễu loạn.",
+  "Trong một vòng quay, một hành tinh chuyển động dưới tác dụng của lực thuần túy Newton sẽ quét qua góc $2\\pi$. Nhưng khi có nhiễu loạn, trong cùng khoảng thời gian đó hành tinh quét thêm một góc $\\delta$. Tính $\\delta$ theo $\\Gamma$.",
+  "Thuyết tương đối rộng đóng góp nhiễu loạn $\\Gamma = 6v^2/c^2$ vào định luật vạn vật hấp dẫn của Newton, trong đó $v$ là tốc độ của hành tinh đối với Mặt Trời, và $c$ là tốc độ ánh sáng. Góc tiến động $\\delta$ ở phần (b) có thể được tính gần đúng là $\\delta \\approx (6\\pi/c^2)(GM/R)$. Hãy chứng minh khẳng định $\\delta \\approx (6\\pi/c^2)(GM/R)$ này bằng cách dùng kết quả của phần (b) và nhiễu loạn đã cho.",
+  "Dùng kết quả $\\delta \\approx (6\\pi/c^2)(GM/R)$ và các số liệu dưới đây, tính giá trị bằng số của $\\delta$ đối với Sao Thủy. Biểu diễn đáp số theo giây cung trên một thế kỉ. Đây là dự đoán của mô hình đơn giản của chúng ta về đóng góp của thuyết tương đối rộng vào sự tiến động của quỹ đạo Sao Thủy.\n\nSố liệu:\nChu kì quỹ đạo của Sao Thủy $= 88$ ngày\nBán kính quỹ đạo của Sao Thủy $= 5.8\\times 10^{10}\\ \\mathrm{m}$\n$G = 6.7\\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$\nKhối lượng Mặt Trời $= 2.0\\times 10^{30}\\ \\mathrm{kg}$\n$c = 3.0\\times 10^{8}\\ \\mathrm{m/s}$\n$3600'' = 1$ độ.\n\n[Bài này được phỏng theo A.P. French, Newtonian Mechanics, Norton & Co., NY, 1971.]",
+  "Các phép gần đúng có thể hữu ích (từ trang bìa):\n$(1 + x)^n \\approx 1 + nx$ với $|x| \\ll 1$\n$\\cos\\theta \\approx 1 - \\theta^2/2!$ với $\\theta \\ll 1$\n$\\sin\\theta \\approx \\theta$ với $\\theta \\ll 1$"
+ ]
+}

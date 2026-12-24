@@ -1,0 +1,40 @@
+{
+ "A1": [
+  "Une particule subatomique récemment découverte, le *méson S*, a une masse $M$. Au repos, elle vit exactement $\\tau = 3\\times 10^{-8}$ secondes avant de se désintégrer en deux particules identiques appelées *mésons P* (des « péons » ?), ayant chacune une masse $\\alpha M$.",
+  "Dans un référentiel où le méson S est au repos, déterminer\ni. l'énergie cinétique,\nii. la quantité de mouvement et\niii. la vitesse\nde chaque méson P en fonction de $M$, $\\alpha$, de la vitesse de la lumière $c$ et de constantes numériques.",
+  "Dans un référentiel où le méson S parcourt $9$ mètres entre sa création et sa désintégration, déterminer\ni. la vitesse et\nii. l'énergie cinétique du méson S.\nExprimer les réponses en fonction de $M$, de la vitesse de la lumière $c$ et de constantes numériques."
+ ],
+ "A2": [
+  "Un gaz parfait (mais pas nécessairement monoatomique) décrit le cycle suivant.\n- Le gaz part de la pression $P_0$, du volume $V_0$ et de la température $T_0$.\n- Le gaz est chauffé à volume constant jusqu'à une pression $\\alpha P_0$, où $\\alpha > 1$.\n- On laisse ensuite le gaz se détendre adiabatiquement (aucun transfert thermique vers le gaz ou depuis le gaz) jusqu'à la pression $P_0$\n- Le gaz est refroidi à pression constante jusqu'à revenir à l'état initial.\n\nLa constante adiabatique $\\gamma$ est définie à partir de la capacité thermique à pression constante $C_p$ et de la capacité thermique à volume constant $C_v$ par le rapport $\\gamma = C_p/C_v$.",
+  "Déterminer le rendement de ce cycle en fonction de $\\alpha$ et de la constante adiabatique $\\gamma$. Pour rappel, le rendement est défini comme le rapport du travail fourni à la chaleur reçue.",
+  "Un technicien de laboratoire mesure la température et la pression du gaz au cours de la transformation adiabatique. Les résultats, exprimés en fonction de $T_0$ et $P_0$, sont\n\n| Pression | en unités de $P_0$ | $1.21$ | $1.41$ | $1.59$ | $1.73$ | $2.14$ |\n|---|---|---|---|---|---|---|\n| Température | en unités de $T_0$ | $2.11$ | $2.21$ | $2.28$ | $2.34$ | $2.49$ |\n\nTracer, à partir de ces données, un graphique approprié permettant de déterminer la constante adiabatique.",
+  "Que vaut $\\gamma$ pour ce gaz ?"
+ ],
+ "A3": [
+  "*Ce problème est inspiré de l'Olympiade de physique 2008 de la province du Guangdong*\n\nDeux cylindres creux concentriques infiniment longs ont pour rayons $a$ et $4a$. Les deux cylindres sont isolants ; le cylindre intérieur porte une charge linéique uniformément répartie $+\\lambda$ ; le cylindre extérieur porte une charge linéique uniformément répartie $-\\lambda$.\n\nUn cylindre diélectrique infiniment long, de permittivité $\\epsilon = \\kappa\\epsilon_0$ (où $\\kappa$ est la constante diélectrique), de rayon intérieur $2a$ et de rayon extérieur $3a$, est également concentrique avec les cylindres isolants. Le cylindre diélectrique tourne autour de son axe à la vitesse angulaire $\\omega \\ll c/a$, où $c$ est la vitesse de la lumière. On suppose que la perméabilité du cylindre diélectrique et de l'espace entre les cylindres est celle du vide, $\\mu_0$.\n\n{{fig:figa3}}",
+  "Déterminer le champ électrique dans toutes les régions.",
+  "Déterminer le champ magnétique dans toutes les régions."
+ ],
+ "A4": [
+  "Deux masses $m$ séparées d'une distance $l$ reçoivent des vitesses initiales $v_0$ comme le montre le schéma. Les masses n'interagissent que par la gravitation universelle.\n\n{{fig:figa4}}",
+  "À quelles conditions les masses finiront-elles par entrer en collision ?",
+  "À quelles conditions les masses décriront-elles des orbites circulaires de diamètre $l$ ?",
+  "À quelles conditions les masses décriront-elles des orbites fermées ?",
+  "Quelle est la distance minimale atteinte entre les masses au cours de leur trajectoire ?"
+ ],
+ "B1": [
+  "Une particule de masse $m$ se déplace sous l'action d'une force semblable à celle d'un ressort idéal, à ceci près que la force repousse la particule loin de l'origine :\n\n$$F = +m\\alpha^2 x$$\n\nDans un mouvement harmonique simple, la position de la particule en fonction du temps peut s'écrire\n\n$$x(t) = A\\cos\\omega t + B\\sin\\omega t$$\n\nDe même, dans le cas présent, on a\n\n$$x(t) = A\\,f_1(t) + B\\,f_2(t)$$\n\npour des fonctions $f_1$ et $f_2$ appropriées.",
+  "On peut choisir $f_1(t)$ et $f_2(t)$ de la forme $e^{rt}$. Quelles sont les deux valeurs appropriées de $r$ ?",
+  "On suppose que la particule part de la position $x(0) = x_0$ avec la vitesse $v(0) = 0$. Que vaut $x(t)$ ?",
+  "Une seconde particule, identique, part de la position $x(0) = 0$ avec la vitesse $v(0) = v_0$. La seconde particule se rapproche de plus en plus de la première au fil du temps. Que vaut $v_0$ ?"
+ ],
+ "B2": [
+  "Dans ce problème, on suppose l'existence d'une particule hypothétique appelée *monopôle magnétique*. Une telle particule aurait une « charge magnétique » $q_m$ et, par analogie avec une particule électriquement chargée, créerait un champ magnétique radial de norme\n\n$$B = \\frac{\\mu_0}{4\\pi}\\frac{q_m}{r^2}$$\n\net serait soumise à une force (en l'absence de champ électrique)\n\n$$F = q_m B$$\n\nUn monopôle magnétique de masse $m$ et de charge magnétique $q_m$ est contraint de se déplacer sur un rail en U vertical, non magnétique, isolant et sans frottement. Au bas du rail se trouve une spire de fil dont le rayon $b$ est beaucoup plus petit que la largeur du « U » du rail. La portion de rail proche de la spire peut donc être assimilée à une longue ligne droite. Le fil qui constitue la spire a un rayon $a \\ll b$ et une résistivité $\\rho$. Le monopôle est lâché sans vitesse initiale à une hauteur $H$ au-dessus du bas du rail.\n\nOn néglige l'inductance propre de la spire, et on suppose que le monopôle traverse la spire de nombreuses fois avant de s'arrêter.",
+  "On suppose que le monopôle se trouve à une distance $x$ du centre de la spire. Quel est le flux magnétique $\\phi_B$ à travers la spire ?",
+  "On suppose de plus que le monopôle se déplace à la vitesse $v$. Quelle est la force électromotrice $\\mathcal{E}$ dans la spire ?",
+  "Trouver la variation de vitesse $\\Delta v$ du monopôle lors d'une traversée de la spire.",
+  "Combien de fois le monopôle traverse-t-il la spire avant de s'arrêter ?",
+  "**Approche alternative :** vous pouvez, à la place, choisir de trouver les réponses ci-dessus à une constante multiplicative sans dimension près (comme $\\frac{2}{3}$ ou $\\pi^2$). Si vous ne suivez que cette approche, vous pourrez obtenir jusqu'à $60\\%$ des points attribués à chaque partie de cette question.",
+  "Vous pourriez avoir besoin de l'intégrale\n\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{(1+u^2)^3}\\,du = \\frac{3\\pi}{8}$$\n\nou de l'intégrale\n\n$$\\int_0^{\\pi}\\sin^4\\theta\\,d\\theta = \\frac{3\\pi}{8}$$"
+ ]
+}

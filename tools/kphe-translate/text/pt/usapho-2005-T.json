@@ -1,0 +1,52 @@
+{
+ "A1": [
+  "{{fig:figa1}}\n\nCada um dos sete resistores da rede acima tem a mesma resistência $R$.",
+  "Se uma bateria ideal de fem $\\mathcal{E}$, sem resistência interna, for ligada entre os pontos identificados como A e B, qual é a corrente $I_j$ que passa pelo $j^{\\mathrm{th}}$ resistor $R_j$ (para cada um dos sete resistores)?",
+  "Que resistor equivalente poderia substituir a rede de modo que a bateria fornecesse a mesma corrente?",
+  "Se o resistor identificado como $R_4$ fosse retirado e substituído por um capacitor de capacitância $C$, qual seria a carga no capacitor depois de o circuito ter ficado ligado à bateria por muito tempo?"
+ ],
+ "A2": [
+  "Uma amostra de água de massa $0.0360\\ \\mathrm{kg}$ e temperatura $100^\\circ\\mathrm{C}$ é introduzida em um recipiente fechado de volume $2.00\\ \\mathrm{m^3}$ que contém ar à pressão de $1.00\\times 10^5\\ \\mathrm{Pa}$ e à temperatura de $500\\ \\mathrm{K}$. Suponha que tanto o ar quanto o vapor possam ser tratados como gases ideais e que toda a água se vaporize. Quais são a temperatura e a pressão finais dentro do recipiente?\n\nInformações possivelmente úteis:\n\n| Capacidades térmicas molares | Ar | Vapor |\n| --- | --- | --- |\n| $C_V$ (a volume constante) | $20.8\\ \\mathrm{J/(mol\\cdot K)}$ | $27.9\\ \\mathrm{J/(mol\\cdot K)}$ |\n| $C_P$ (a pressão constante) | $29.1\\ \\mathrm{J/(mol\\cdot K)}$ | $36.2\\ \\mathrm{J/(mol\\cdot K)}$ |\n\n$L_V$ (calor latente de vaporização) $= 2.26\\times 10^6\\ \\mathrm{J/kg}$\nMassa molar da água $= 18.0\\ \\mathrm{g/mol}$"
+ ],
+ "A3": [
+  "Uma onda plana que se propaga no sentido positivo de $z$ pode ser descrita pela seguinte função de onda: $\\psi(z,t) = A\\sin(kz - \\omega t + \\phi)$, onde $A$ (a amplitude) e $\\phi$ são constantes, $k = \\frac{2\\pi}{\\lambda}$, $\\omega = 2\\pi f$, $f$ é a frequência e $\\lambda$ é o comprimento de onda. O fator $(kz - \\omega t + \\phi)$ é chamado de fase da onda. A seguinte relação pode ser útil:\n$$\\sin\\alpha + \\sin\\beta = 2\\cos\\left[\\tfrac12(\\alpha - \\beta)\\right]\\sin\\left[\\tfrac12(\\alpha + \\beta)\\right].$$\n{{fig:figa3a}}\n\nUma fonte pontual $S$ de radiação eletromagnética monocromática de comprimento de onda $\\lambda$ está situada a uma distância $d/2$ acima de uma superfície perfeitamente refletora, representada pela linha horizontal contínua no diagrama acima. Forma-se uma figura de interferência em uma tela situada a uma distância $L$ da fonte, $L \\gg d$. O ponto $y = 0$, na interseção da tela com a superfície refletora, representado por um X no diagrama, é um mínimo de interferência. O ponto X está na superfície do material.",
+  "A primeira franja clara está situada a uma distância $y_b$ acima do ponto X. Encontre $y_b$.",
+  "{{fig:figa3b}}\n\nA superfície refletora é substituída por um material que não reflete, mas transmite sem perda de amplitude. O material tem índice de refração $n$. Uma fonte é colocada a uma distância $d/2$ acima da interface ar-material. A outra fonte está embutida no material a uma distância $d/2$ abaixo da interface. As duas fontes estão em fase, são coerentes, emitem radiação eletromagnética de mesmo comprimento de onda monocromático $\\lambda$ no vácuo e estão ambas a uma distância $L$ de uma tela, $L \\gg d$. Suponha que a amplitude de onda $A$ devida a cada fonte individualmente seja a mesma no ponto X e que a onda da fonte inferior se propague inteiramente no material.",
+  "Qual é a função de onda resultante no ponto X em função do tempo?",
+  "Seja $I_0$ a intensidade máxima que chega ao ponto X, que ocorre quando $n = 1$. Deduza uma expressão para a intensidade média temporal da radiação eletromagnética no ponto X em função de $n$, $I_0$, $L$ e $\\lambda$."
+ ],
+ "A4": [
+  "Assim como os campos eletrostáticos, os campos gravitacionais obedecem à lei de Gauss. Um dos argumentos a favor da matéria escura no universo é a observação de que a velocidade das estrelas que orbitam longe do centro da galáxia é aproximadamente constante. Isso requer uma distribuição de massa com simetria esférica, que as estrelas visíveis não têm. Seja $\\rho(r) = Ar^n$ a densidade de massa da galáxia, onde $A$ é uma constante, $r$ é a distância ao centro da galáxia e a potência $n$ ainda não foi determinada.",
+  "Mostre que a massa total $M$ contida em uma esfera de raio $R$ é $M(R) = CR^{n+3}$ e encontre a constante $C$ em termos das variáveis dadas e de constantes conhecidas.",
+  "Você pode usar $M(R) = CR^{n+3}$, com C não especificada, nos itens restantes deste problema.",
+  "Encontre o módulo da força gravitacional sobre uma estrela de massa $m$ que descreve uma órbita circular de raio $R$ em torno do centro dessa galáxia.",
+  "Encontre a velocidade orbital $v$ dessa estrela.",
+  "Que potência $n$ é exigida pela observação de que $v$ é constante?",
+  "Se a densidade de massa fosse $\\rho(r) \\approx 0$ para $r > R$, uma hipótese razoável com base na distribuição observada das estrelas visíveis, qual seria a velocidade orbital de uma estrela com $r > R$? Seja $M_0$ = a massa total da galáxia."
+ ],
+ "B1": [
+  "Um pedaço de fio é moldado na forma de um anel de raio $b$ com carga total $Q$ distribuída uniformemente ao longo do anel. O anel está no plano $x$-$y$, centrado na origem, como mostrado no diagrama ao lado. $\\hat i$, $\\hat j$ e $\\hat k$ são vetores unitários nas direções $x$, $y$ e $z$, respectivamente. Suponha que o potencial se anule no infinito.\n{{fig:figb1}}",
+  "Encontre o campo em qualquer ponto do eixo $z$.",
+  "Encontre o potencial em qualquer ponto do eixo $z$.",
+  "Uma carga pontual de massa $m$ e carga $-q$ é colocada em $z = z_0$, onde $z_0 \\ll b$, e solta a partir do repouso em $t = 0$. Despreze quaisquer efeitos devidos à radiação.",
+  "Encontre a energia potencial do sistema em função de $z$, a posição da carga. Desenvolva essa função energia potencial em série em torno da origem para $|z| \\le z_0$. Mantenha apenas os termos da menor ordem não nula em $z$.",
+  "Encontre a velocidade da carga quando ela passa pela origem.",
+  "Encontre a velocidade da carga em função do tempo.",
+  "A carga pontual é removida e o anel é posto a girar em torno do eixo $z$ com velocidade angular $\\vec\\omega = \\omega\\hat k$. Despreze quaisquer efeitos devidos à radiação.",
+  "Encontre o campo magnético devido ao anel em rotação em qualquer ponto ao longo do eixo $z$.",
+  "Uma segunda carga pontual, de massa $m$ e carga $-q$, é colocada em $z = z_0$, onde $z_0 \\ll b$, e solta a partir do repouso. Qual é a força magnética sobre a carga quando ela passa pela origem?"
+ ],
+ "B2": [
+  "{{fig:figb2}}\n\nUm bloco de densidade uniforme, comprimento $L$ e altura $h$, $h \\ll L$, parte do repouso do topo de uma colina de altura $H$, como mostrado no diagrama ao lado. A colina não tem atrito, e há uma superfície plana sem atrito ao pé da colina, mais longa que $L$. Em seguida, há uma superfície plana horizontal com atrito. O coeficiente de atrito entre o bloco e a superfície plana com atrito é $\\mu$. A borda dianteira do bloco entra em contato com a superfície com atrito quando o restante do bloco está sobre uma superfície plana sem atrito.\n\nExpresse suas respostas ao item (a) em termos de $\\mu$, $L$ e $g$.",
+  "Se a colina tiver uma certa altura crítica, $H_{crit}$, o bloco para no instante em que o bloco inteiro está sobre a superfície com atrito. (Este é o instante em que a borda dianteira percorreu uma distância $L$ sobre a superfície com atrito.)",
+  "Encontre a altura crítica $H_{crit}$.",
+  "Se a colina tiver a altura crítica encontrada no item (i), qual é o tempo decorrido desde o instante em que a borda dianteira do bloco encontra o atrito até o bloco parar?",
+  "Expresse suas respostas aos itens (b) e (c) em termos de $H$, $\\mu$, $L$ e $g$.",
+  "Se a colina tiver uma altura $H < H_{crit}$:",
+  "Encontre a distância que a borda dianteira do bloco percorre sobre a superfície com atrito antes de o bloco parar.",
+  "Encontre o tempo decorrido desde o instante em que a borda dianteira do bloco encontra o atrito até o bloco parar.",
+  "Se a colina tiver uma altura $H > H_{crit}$:",
+  "Encontre a distância que a borda dianteira do bloco percorre sobre a superfície com atrito antes de o bloco parar.",
+  "Encontre o tempo decorrido desde o instante em que a borda dianteira do bloco encontra o atrito até o bloco parar."
+ ]
+}

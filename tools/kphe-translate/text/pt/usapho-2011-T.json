@@ -1,0 +1,47 @@
+{
+ "A1": [
+  "A *sonoluminescência de bolha única* ocorre quando ondas sonoras fazem uma bolha suspensa em um fluido colapsar, de modo que o gás aprisionado em seu interior aumenta de temperatura o suficiente para emitir luz. Na verdade, a bolha passa por uma série de expansões e colapsos causados pelas variações de pressão da onda sonora.\n\nConsideramos agora um modelo simplificado de uma bolha em sonoluminescência. Suponha que a bolha esteja inicialmente à pressão atmosférica $P_0 = 101\\ \\mathrm{kPa}$. Quando a pressão no fluido ao redor da bolha diminui, a bolha se expande isotermicamente até um raio de $36.0\\ \\mu\\mathrm{m}$. Quando a pressão aumenta novamente, a bolha colapsa até um raio de $4.50\\ \\mu\\mathrm{m}$ tão rapidamente que nenhum calor consegue escapar. Entre o colapso e a expansão seguinte, a bolha sofre um resfriamento isocórico (a volume constante) até voltar à pressão e à temperatura originais. Para uma bolha que contém um gás monoatômico, suspensa em água a $T = 293\\ \\mathrm{K}$, encontre",
+  "o número de mols de gás na bolha,",
+  "a pressão após a expansão,",
+  "a pressão após o colapso,",
+  "a temperatura após o colapso e",
+  "o trabalho total realizado sobre a bolha durante todo o processo.",
+  "Pode ser útil saber que, para um gás monoatômico, a capacidade térmica molar a volume constante é $C_V = 3R/2$ e a razão entre os calores específicos a pressão constante e a volume constante é $\\gamma = 5/3$."
+ ],
+ "A2": [
+  "Uma barra fina e homogênea de comprimento $L$ e massa $M = 0.258\\ \\mathrm{kg}$ está suspensa por um ponto situado a uma distância $R$ de seu centro de massa. Quando a extremidade da barra é ligeiramente deslocada e solta, ela executa uma oscilação harmônica simples. O período $T$ da oscilação é cronometrado com um temporizador eletrônico. Os seguintes dados são registrados para o período em função de $R$. Qual é o valor local de $g$? Não suponha que seja o valor padrão de $9.8\\ \\mathrm{m/s^2}$. Qual é o comprimento $L$ da barra? Não é necessário estimar o erro de nenhum dos valores. O momento de inércia de uma barra em relação ao seu centro de massa é $(1/12)ML^2$.\n\n| $R$ ($\\mathrm{m}$) | $T$ ($\\mathrm{s}$) | $R$ ($\\mathrm{m}$) | $T$ ($\\mathrm{s}$) |\n|---|---|---|---|\n| $0.050$ | $3.842$ | $0.211$ | $2.074$ |\n| $0.075$ | $3.164$ | $0.302$ | $1.905$ |\n| $0.102$ | $2.747$ | $0.387$ | $1.855$ |\n| $0.156$ | $2.301$ | $0.451$ | $1.853$ |\n| $0.198$ | $2.115$ | $0.588$ | $1.900$ |\n\nVocê *deve* mostrar seu trabalho para obter a pontuação completa. Se usar técnicas gráficas, deve traçar o gráfico; se usar técnicas de regressão linear, deve mostrar todas as fórmulas e os cálculos correspondentes usados para obter seu resultado."
+ ],
+ "A3": [
+  "Uma lâmpada tem um filamento cilíndrico maciço de comprimento $L$ e raio $a$ e consome uma potência $P$. Você deve projetar uma nova lâmpada, usando um filamento cilíndrico do mesmo material, operando na mesma tensão e emitindo o mesmo espectro de luz, que consumirá uma potência $nP$. Quais são o comprimento e o raio do novo filamento? Suponha que a temperatura do filamento seja aproximadamente uniforme em sua seção transversal, que o filamento não emita luz pelas extremidades e que a perda de energia por convecção seja mínima."
+ ],
+ "A4": [
+  "Neste problema, consideramos um modelo simplificado da radiação eletromagnética dentro de uma caixa cúbica de aresta $L$. Nesse modelo, o campo elétrico tem a dependência espacial\n\n$$E(x, y, z) = E_0 \\sin(k_x x)\\sin(k_y y)\\sin(k_z z)$$\n\nonde um vértice da caixa está na origem e a caixa está alinhada com os eixos $x$, $y$ e $z$. Seja $h$ a constante de Planck, $k_B$ a constante de Boltzmann e $c$ a velocidade da luz.",
+  "O campo elétrico deve ser nulo em todos os pontos das faces da caixa. Que condição isso impõe a $k_x$, $k_y$ e $k_z$? (Suponha que qualquer um deles possa ser negativo e inclua os casos em que um ou mais dos $k_i$ são nulos, embora isso faça $E$ ser nulo.)",
+  "No modelo, cada valor permitido da tripla $(k_x, k_y, k_z)$ corresponde a um estado quântico. Esses estados podem ser visualizados em um *espaço de estados*, que é um espaço tridimensional abstrato com eixos correspondentes a $k_x$, $k_y$ e $k_z$. Quantos estados ocupam um volume $s$ do espaço de estados, se $s$ for grande o suficiente para que o caráter discreto dos estados possa ser ignorado?",
+  "Cada estado quântico, por sua vez, pode ser *ocupado* por fótons de frequência $\\omega = 2\\pi f = c|\\mathbf{k}|$, onde\n\n$$|\\mathbf{k}| = \\sqrt{{k_x}^2 + {k_y}^2 + {k_z}^2}$$\n\nSuponha que cada estado com energia de fóton no máximo igual a $k_B T$ seja ocupado por exatamente um fóton e que nenhum outro estado seja ocupado. Qual é a forma da região do espaço de estados correspondente aos estados ocupados?",
+  "Como aproximação final, suponha que cada estado ocupado contenha exatamente um fóton. Qual é a energia total dos fótons na caixa, em função de $h$, $k_B$, $c$, $T$ e do volume da caixa $V$? Novamente, suponha que a temperatura seja alta o suficiente para que haja um número muito grande de estados ocupados. (*Dica*: divida o espaço de estados em regiões finas correspondentes a fótons de mesma energia.)",
+  "Observe que, embora muitos detalhes deste modelo sejam extremamente imprecisos, o resultado final está correto, exceto por um fator numérico."
+ ],
+ "B1": [
+  "Um cabo de uma linha de transmissão de corrente alternada transmite energia elétrica usando uma forma de onda senoidal de frequência $60\\ \\mathrm{Hz}$. A carga recebe uma tensão eficaz (RMS) de $500\\ \\mathrm{kV}$ e requer $1000\\ \\mathrm{MW}$ de potência média. Neste problema, considere apenas o cabo que conduz a corrente em um dos dois sentidos e ignore os efeitos de capacitância ou indutância entre o cabo e o solo.",
+  "Suponha que a carga da linha de transmissão seja uma área residencial que se comporta como um resistor puro.",
+  "Qual é a corrente eficaz no cabo?",
+  "O cabo tem diâmetro de $3\\ \\mathrm{cm}$, comprimento de $500\\ \\mathrm{km}$ e é feito de alumínio com resistividade $2.8\\times 10^{-8}\\ \\Omega\\cdot\\mathrm{m}$. Quanta potência é perdida no fio?",
+  "Um fazendeiro da região acha que talvez consiga extrair energia elétrica do cabo usando indução eletromagnética. O fazendeiro constrói uma espira retangular de comprimento $a$ e largura $b < a$, formada por $N$ voltas de fio. Um lado da espira deve ser colocado no chão; o fio da linha é retilíneo e corre paralelo ao chão a uma altura $h > a$. Escreva a corrente no fio como $I = I_0 \\sin\\omega t$ e suponha que o fio de retorno esteja muito distante.",
+  "Determine uma expressão para o módulo do campo magnético a uma distância $r$ do cabo da linha de transmissão em função de $I$, $r$ e de constantes fundamentais.",
+  "Onde a espira deve ser colocada, e como deve ser orientada, para maximizar a fem induzida na espira?",
+  "Supondo que a espira seja colocada dessa forma, determine uma expressão para a fem induzida na espira (em função do tempo) em termos de qualquer uma ou de todas as grandezas $I_0$, $h$, $a$, $b$, $N$, $\\omega$, $t$ e de constantes fundamentais.",
+  "Suponha que $a = 5\\ \\mathrm{m}$, $b = 2\\ \\mathrm{m}$ e $h = 100\\ \\mathrm{m}$. Quantas voltas de fio $N$ o fazendeiro precisa para gerar uma fem eficaz de $120\\ \\mathrm{V}$?",
+  "A carga no final da linha de transmissão muda e passa a incluir uma fábrica com um grande número de motores elétricos. Embora a potência média consumida continue a mesma, a carga agora se comporta como um resistor em paralelo com um indutor de $0.25\\ \\mathrm{H}$.",
+  "A potência perdida no cabo da linha de transmissão aumenta, diminui ou permanece a mesma? (Não é necessário calcular explicitamente o novo valor, mas você deve mostrar algum cálculo para justificar sua resposta.)",
+  "A companhia de energia deseja que a carga volte a se comportar como originalmente, instalando um capacitor em paralelo com a carga. Qual deve ser sua capacitância?"
+ ],
+ "B2": [
+  "Uma partícula está obrigada a se mover sobre a superfície interna de uma tigela parabólica sem atrito, cuja seção transversal tem equação $z = kr^2$. A partícula parte de uma altura $z_0$ acima do fundo da tigela, com uma velocidade horizontal $v_0$ ao longo da superfície da tigela. A aceleração da gravidade é $g$.\n\n{{fig:figb2}}",
+  "Para um valor particular da velocidade horizontal $v_0$, que chamaremos de $v_h$, a partícula se move em uma circunferência horizontal. Quanto vale $v_h$ em função de $g$, $z_0$ e/ou $k$?",
+  "Suponha agora que a velocidade horizontal inicial seja $v_0 > v_h$. Qual é a altura máxima atingida pela partícula, em função de $v_0$, $z_0$, $g$ e/ou $k$?",
+  "Suponha agora que a partícula parta de uma altura $z_0$ acima do fundo da tigela com velocidade inicial $v_0 = 0$.",
+  "Supondo que $z_0$ seja pequeno o suficiente para que o movimento possa ser aproximado como harmônico simples, encontre o período do movimento em função de qualquer uma ou de todas as grandezas: massa da partícula $m$, $g$, $z_0$ e/ou $k$.",
+  "Supondo que $z_0$ não seja pequeno, o período real do movimento será maior, menor ou igual ao da sua aproximação harmônica simples acima? (Não é necessário calcular explicitamente o novo valor, mas você deve mostrar algum cálculo para justificar sua resposta.)"
+ ]
+}

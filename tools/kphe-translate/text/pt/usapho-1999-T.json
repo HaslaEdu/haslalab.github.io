@@ -1,0 +1,38 @@
+{
+ "A1": [
+  "Uma pequena caixa de peso $5.0\\ \\mathrm{N}$ é solta do repouso a uma altura de $2.0\\ \\mathrm{m}$ em um plano inclinado liso. A caixa desliza plano abaixo e atravessa um piso liso de $1.50$-m até um plano áspero onde há uma mola. A base da mola está a uma altura de $0.50\\ \\mathrm{m}$. A constante elástica é $20\\ \\mathrm{N/m}$. O coeficiente de atrito cinético entre o plano áspero e a caixa é $1/\\sqrt3$, e o coeficiente de atrito estático é $1/\\sqrt2$.\n{{fig:figa1}}",
+  "Qual é a altura máxima que a caixa atinge no plano inclinado da direita?",
+  "Onde a caixa para definitivamente? Quantas vezes a caixa sobe o plano áspero?"
+ ],
+ "A2": [
+  "Suponha que o potencial elétrico seja zero no infinito. Uma carga $q$ está localizada no eixo x em $x = b$. Uma carga adicional é colocada em outro ponto do eixo x, de modo que todos os pontos a uma distância $c$ da origem tenham potencial elétrico total nulo. Qual é essa carga adicional e onde ela está localizada? Expresse sua resposta em função de $q$, $c$ e $b$.\n{{fig:figa2}}"
+ ],
+ "A3": [
+  "**Fenda tripla de Young** Luz coerente de comprimento de onda $\\lambda$ passa por três fendas infinitesimalmente estreitas, com espaçamento $d$. Ela produz uma figura de interferência em uma tela a uma grande distância $D \\gg d$. (A figura acima foi distorcida para caber na página.) Suponha que a luz que passa pelas três fendas esteja em fase na posição das fendas. Suponha ainda que uma onda que passa por qualquer fenda tenha amplitude $A$ em qualquer ponto $P$ da tela.\n{{fig:figa3}}",
+  "Qual é a diferença de fase entre ondas adjacentes que chegam ao ponto $P$, em função de $\\theta$?",
+  "Escreva uma função de onda para cada uma das três ondas que chegam ao ponto P. Especifique qual onda é qual usando os índices “t”, “m” e “b” para denotar a onda que passa pela fenda de cima, do meio e de baixo, respectivamente. Defina todas as grandezas que você introduzir.",
+  "Qual é a amplitude da onda resultante no ponto P?",
+  "Escreva uma expressão para a intensidade na tela em função do ângulo $\\theta$. Seja $I_o$ a intensidade em $\\theta = 0$.",
+  "Qual é a posição do primeiro mínimo, isto é, qual é o menor ângulo em que a intensidade é zero?"
+ ],
+ "A4": [
+  "O peso de um pêndulo é construído tomando-se um anel circular fino, de densidade uniforme, de massa $M$ e raio $R$, e fixando-se ao longo de seu diâmetro uma haste reta e fina, de densidade uniforme, de massa $m$ e comprimento $2R$, como mostrado no diagrama. O pêndulo pende em um plano vertical a partir de um pivô sem atrito que pode ser preso ao anel em qualquer ponto. O pivô permite que o peso oscile tanto no plano do próprio peso quanto no plano perpendicular a ele. Suponha que a amplitude angular seja pequena.\n{{fig:figa4}}",
+  "Que configurações de oscilação dão o período máximo?",
+  "Que configurações de oscilação dão o período mínimo?",
+  "Encontre a razão entre o período máximo e o período mínimo."
+ ],
+ "B1": [
+  "Considere duas barras homogêneas, cada uma de massa $M$ e comprimento $L$, articuladas entre si de modo a formar um “V” invertido cujo ângulo pode variar. As barras são soltas do repouso quando seu ângulo $\\theta$ com a horizontal é $45^\\circ$. Todas as articulações são sem atrito e têm massa desprezível.\n{{fig:figb1a}}\n\nCaso 1: A extremidade esquerda também está articulada a um ponto fixo embaixo. A extremidade direita da configuração desliza sobre a superfície horizontal sem atrito.\n\nCaso 2: Ambas as extremidades podem deslizar sem atrito ao longo da superfície.\n{{fig:figb1b}}\n\n**(Os itens deste problema podem ser resolvidos em qualquer ordem.)**",
+  "Encontre a força para cima $F_N$ que a superfície horizontal exerce sobre o lado direito das barras do Caso 1 logo após serem soltas, quando $\\theta = 45^\\circ$.",
+  "Repita o item (a) para o Caso 2.",
+  "Encontre a velocidade angular das barras do Caso 1 em função de $\\theta$. $0 < \\theta < 45^\\circ$",
+  "Repita o item (c) para a configuração do Caso 2."
+ ],
+ "B2": [
+  "Considere o seguinte modelo do efeito das correntes parasitas (correntes de Foucault). Uma roda rígida, mostrada no diagrama à direita, é formada por dez resistores idênticos, cada um com resistência $R$. Cinco dos resistores estão igualmente espaçados ao longo de uma circunferência de raio $r_o$. Os outros cinco resistores formam os raios da roda, com um ângulo de $72^\\circ = 2\\pi/5$ radianos entre raios adjacentes. Suponha que os resistores tenham espessura desprezível e acompanhem a curvatura da circunferência. A roda gira em torno de um eixo fixo, passando por um campo magnético uniforme $\\boldsymbol{B}$ com a forma de um setor circular. Os lados do setor têm comprimento $r_o$ e o ângulo do setor é $72^\\circ$. O vértice do setor coincide com o eixo da roda em rotação. O momento de inércia da roda em relação ao seu centro de massa é $I_o$. No instante $t$, a velocidade angular da roda é $\\omega(t)$.\n{{fig:figb2}}",
+  "Desenhe um diagrama da roda que mostre o sentido e a intensidade da corrente elétrica em cada um dos dez resistores. Expresse todas as correntes no diagrama como múltiplos da menor corrente $I$. Quanto vale $I$?",
+  "Encontre a potência total dissipada por efeito Joule na roda.",
+  "Encontre a aceleração angular da roda e indique seu sentido.",
+  "Suponha agora que haja nove setores iguais de $40^\\circ = 2\\pi/9$ radianos e dezoito resistores idênticos, cada um com resistência R. Nove resistores estão nos raios e nove estão na circunferência, entre cada par de raios. O ângulo do setor do campo magnético também é reduzido para $40^\\circ$. Repita o item (a) para este caso de dezoito resistores."
+ ]
+}

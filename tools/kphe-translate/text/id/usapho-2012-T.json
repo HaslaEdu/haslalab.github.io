@@ -1,0 +1,40 @@
+{
+ "A1": [
+  "Sebuah partikel subatom yang baru ditemukan, *meson S*, bermassa $M$. Dalam keadaan diam, partikel ini hidup selama tepat $\\tau = 3\\times 10^{-8}$ detik sebelum meluruh menjadi dua partikel identik yang disebut *meson P* (peon?) yang masing-masing bermassa $\\alpha M$.",
+  "Dalam kerangka acuan tempat meson S diam, tentukan\ni. energi kinetik,\nii. momentum, dan\niii. kecepatan\nsetiap partikel meson P dalam $M$, $\\alpha$, kelajuan cahaya $c$, dan konstanta-konstanta numerik.",
+  "Dalam kerangka acuan tempat meson S menempuh $9$ meter antara saat terbentuk dan saat meluruh, tentukan\ni. kecepatan dan\nii. energi kinetik meson S.\nTuliskan jawaban dalam $M$, kelajuan cahaya $c$, dan konstanta-konstanta numerik."
+ ],
+ "A2": [
+  "Sebuah gas ideal (tetapi belum tentu gas monoatomik sempurna) menjalani siklus berikut.\n- Gas mula-mula bertekanan $P_0$, bervolume $V_0$, dan bersuhu $T_0$.\n- Gas dipanaskan pada volume tetap hingga tekanan $\\alpha P_0$, dengan $\\alpha > 1$.\n- Gas kemudian dibiarkan memuai secara adiabatik (tidak ada kalor yang dipindahkan ke atau dari gas) hingga tekanan $P_0$\n- Gas didinginkan pada tekanan tetap kembali ke keadaan semula.\n\nKonstanta adiabatik $\\gamma$ didefinisikan dalam kalor jenis pada tekanan tetap $C_p$ dan kalor jenis pada volume tetap $C_v$ sebagai perbandingan $\\gamma = C_p/C_v$.",
+  "Tentukan efisiensi siklus ini dalam $\\alpha$ dan konstanta adiabatik $\\gamma$. Sebagai pengingat, efisiensi didefinisikan sebagai perbandingan usaha yang dihasilkan terhadap kalor yang masuk.",
+  "Seorang petugas laboratorium mengukur suhu dan tekanan gas selama proses adiabatik. Hasilnya, dalam $T_0$ dan $P_0$, adalah\n\n| Tekanan | satuan $P_0$ | $1.21$ | $1.41$ | $1.59$ | $1.73$ | $2.14$ |\n|---|---|---|---|---|---|---|\n| Suhu | satuan $T_0$ | $2.11$ | $2.21$ | $2.28$ | $2.34$ | $2.49$ |\n\nBuatlah grafik yang sesuai dari data ini yang dapat digunakan untuk menentukan konstanta adiabatik.",
+  "Berapakah $\\gamma$ untuk gas ini?"
+ ],
+ "A3": [
+  "*Soal ini terinspirasi dari Olimpiade Fisika Provinsi Guangdong 2008*\n\nDua silinder berongga konsentris yang panjangnya tak hingga memiliki jari-jari $a$ dan $4a$. Kedua silinder adalah isolator; silinder dalam memiliki muatan per satuan panjang $+\\lambda$ yang terdistribusi merata; silinder luar memiliki muatan per satuan panjang $-\\lambda$ yang terdistribusi merata.\n\nSebuah silinder dielektrik yang panjangnya tak hingga, dengan permitivitas $\\epsilon = \\kappa\\epsilon_0$ (dengan $\\kappa$ adalah konstanta dielektrik), jari-jari dalam $2a$, dan jari-jari luar $3a$, juga konsentris dengan silinder-silinder isolator. Silinder dielektrik berotasi terhadap sumbunya dengan kecepatan sudut $\\omega \\ll c/a$, dengan $c$ adalah kelajuan cahaya. Anggaplah permeabilitas silinder dielektrik dan ruang di antara silinder-silinder sama dengan permeabilitas ruang hampa, $\\mu_0$.\n\n{{fig:figa3}}",
+  "Tentukan medan listrik untuk semua daerah.",
+  "Tentukan medan magnet untuk semua daerah."
+ ],
+ "A4": [
+  "Dua massa $m$ yang terpisah sejauh $l$ diberi kecepatan awal $v_0$ seperti ditunjukkan pada diagram. Kedua massa hanya berinteraksi melalui gravitasi universal.\n\n{{fig:figa4}}",
+  "Dalam kondisi apa kedua massa pada akhirnya akan bertumbukan?",
+  "Dalam kondisi apa kedua massa akan mengikuti orbit lingkaran berdiameter $l$?",
+  "Dalam kondisi apa kedua massa akan mengikuti orbit tertutup?",
+  "Berapakah jarak minimum yang dicapai antara kedua massa di sepanjang lintasannya?"
+ ],
+ "B1": [
+  "Sebuah partikel bermassa $m$ bergerak di bawah pengaruh gaya yang mirip dengan gaya pegas ideal, kecuali bahwa gaya tersebut menolak partikel menjauhi titik asal:\n\n$$F = +m\\alpha^2 x$$\n\nPada gerak harmonik sederhana, posisi partikel sebagai fungsi waktu dapat dituliskan\n\n$$x(t) = A\\cos\\omega t + B\\sin\\omega t$$\n\nDemikian pula, dalam kasus ini kita memiliki\n\n$$x(t) = A\\,f_1(t) + B\\,f_2(t)$$\n\nuntuk fungsi-fungsi $f_1$ dan $f_2$ yang sesuai.",
+  "$f_1(t)$ dan $f_2(t)$ dapat dipilih berbentuk $e^{rt}$. Berapakah dua nilai $r$ yang sesuai?",
+  "Misalkan partikel mula-mula berada di posisi $x(0) = x_0$ dengan kecepatan $v(0) = 0$. Berapakah $x(t)$?",
+  "Sebuah partikel kedua yang identik mula-mula berada di posisi $x(0) = 0$ dengan kecepatan $v(0) = v_0$. Partikel kedua makin lama makin dekat dengan partikel pertama seiring berjalannya waktu. Berapakah $v_0$?"
+ ],
+ "B2": [
+  "Untuk soal ini, anggaplah ada sebuah partikel hipotetis yang dikenal sebagai *monopol magnet*. Partikel semacam itu akan memiliki \"muatan magnet\" $q_m$, dan, sebagai analogi dengan partikel bermuatan listrik, akan menghasilkan medan magnet berarah radial dengan besar\n\n$$B = \\frac{\\mu_0}{4\\pi}\\frac{q_m}{r^2}$$\n\ndan akan mengalami gaya (tanpa adanya medan listrik)\n\n$$F = q_m B$$\n\nSebuah monopol magnet bermassa $m$ dan bermuatan magnet $q_m$ dibatasi bergerak pada lintasan berbentuk U yang vertikal, nonmagnetik, isolator, dan tanpa gesekan. Di dasar lintasan terdapat sebuah simpal (loop) kawat yang jari-jarinya $b$ jauh lebih kecil daripada lebar \"U\" lintasan. Dengan demikian, bagian lintasan di dekat simpal dapat didekati sebagai garis lurus yang panjang. Kawat pembentuk simpal memiliki jari-jari $a \\ll b$ dan hambatan jenis $\\rho$. Monopol dilepaskan dari keadaan diam pada ketinggian $H$ di atas dasar lintasan.\n\nAbaikan induktansi diri simpal, dan anggaplah monopol melewati simpal berkali-kali sebelum berhenti.",
+  "Misalkan monopol berada pada jarak $x$ dari pusat simpal. Berapakah fluks magnet $\\phi_B$ yang melalui simpal?",
+  "Misalkan pula bahwa monopol bergerak dengan kecepatan $v$. Berapakah ggl $\\mathcal{E}$ pada simpal?",
+  "Tentukan perubahan kelajuan $\\Delta v$ monopol pada satu kali lintasan melalui simpal.",
+  "Berapa kali monopol melewati simpal sebelum berhenti?",
+  "**Pendekatan Alternatif:** Sebagai gantinya, Anda boleh memilih untuk menentukan jawaban-jawaban di atas hingga suatu konstanta pengali tak berdimensi (seperti $\\frac{2}{3}$ atau $\\pi^2$). Jika Anda hanya menggunakan pendekatan ini, Anda dapat memperoleh hingga $60\\%$ dari skor yang mungkin untuk setiap bagian soal ini.",
+  "Anda mungkin ingin menggunakan integral\n\n$$\\int_{-\\infty}^{\\infty}\\frac{1}{(1+u^2)^3}\\,du = \\frac{3\\pi}{8}$$\n\natau integral\n\n$$\\int_0^{\\pi}\\sin^4\\theta\\,d\\theta = \\frac{3\\pi}{8}$$"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "A1": [
+  "Giả sử bạn thả rơi thẳng đứng một khối có khối lượng $m$ xuống một mặt dốc cố định có góc nghiêng $\\theta$ với hệ số ma sát nghỉ và ma sát trượt là $\\mu$. Khối được thả sao cho nó không quay sau khi va chạm với mặt dốc. Trong toàn bộ bài này, giả sử thời gian va chạm là không đáng kể.",
+  "Giả sử tốc độ của khối ngay trước khi chạm mặt dốc là $v$ và khối trượt xuống dốc ngay sau va chạm. Tốc độ của khối ngay sau va chạm là bao nhiêu?",
+  "Giá trị nhỏ nhất của $\\mu$ là bao nhiêu để tốc độ của khối ngay sau va chạm bằng $0$?",
+  "Bây giờ giả sử bạn thả rơi thẳng đứng một quả cầu có khối lượng $m$, bán kính $R$ và mômen quán tính $\\beta mR^2$ xuống cùng mặt dốc cố định đó sao cho nó tới mặt dốc với tốc độ $v$.",
+  "Giả sử quả cầu ngay lập tức bắt đầu lăn không trượt. Tốc độ mới của quả cầu trong trường hợp này là bao nhiêu?",
+  "Hệ số ma sát nhỏ nhất là bao nhiêu để quả cầu lăn không trượt ngay sau va chạm?"
+ ],
+ "A2": [
+  "**Trong bài này, các đáp án dạng đồ thị phải được vẽ trên các đồ thị có sẵn trong phiếu trả lời. Phần lập luận hỗ trợ phải được viết trên các tờ trả lời trắng. Đồ thị sai mà không có lập luận hỗ trợ sẽ không được điểm thành phần.**\n\nCường độ dòng điện $I$ theo điện áp $V$ của một linh kiện điện nào đó là\n\n$$I = I_0 e^{-qV_0/k_BT}\\left(e^{qV/k_BT} - 1\\right)$$\n\ntrong đó $q$ là độ lớn điện tích của electron, $k_B$ là hằng số Boltzmann, và $T$ là nhiệt độ tuyệt đối. $I_0$ và $V_0$ là các hằng số dương khác không. Trong toàn bộ bài này, giả sử nhiệt độ thấp $k_BT \\ll qV_0$.",
+  "Trên phiếu trả lời, hãy phác họa đồ thị cường độ dòng điện theo điện áp đối với nhiệt độ thấp $k_BT \\ll qV_0$, chỉ rõ mọi dáng điệu tiệm cận.",
+  "Dưới đây là kí hiệu sơ đồ của linh kiện. Điện áp dương có nghĩa là điện thế ở phía bên trái của linh kiện cao hơn phía bên phải. Đối với linh kiện này, $I_0 = 25\\ \\mu\\mathrm{A}$ và $V_0 = 1.0\\ \\mathrm{V}$.\n\n{{fig:figa2a}}\n\nDưới đây là một mạch điện gồm các linh kiện này. Điện áp cấp cho mạch có dạng hình sin, $V_{AB} = V_A - V_B = V_s\\sin\\omega t$, và cũng được vẽ trên phiếu trả lời. Điện trở là $R = 5.0\\ \\Omega$ và $V_s = 5.0\\ \\mathrm{V}$.\n\n{{fig:figa2b}}",
+  "Hãy phác họa hiệu điện thế $V_{CD} = V_C - V_D$ theo thời gian trên phiếu trả lời. Để thuận tiện, $V_{AB}$ được vẽ bằng màu xám nhạt. Giả sử $V_{AB}$ đã được cấp trong một thời gian dài.",
+  "Một tụ điện được mắc vào mạch như hình dưới. Điện dung là $C = 50\\ \\mathrm{mF}$.\n\n{{fig:figa2c}}",
+  "Hãy phác họa hiệu điện thế mới $V_{CD} = V_C - V_D$ theo thời gian trên phiếu trả lời. Để thuận tiện, $V_{AB}$ được vẽ bằng màu xám nhạt. Giả sử $V_{AB}$ đã được cấp trong một thời gian dài."
+ ],
+ "A3": [
+  "Một hệ chân không gồm một buồng có thể tích $V$ nối với một bơm chân không là một xi lanh có pít-tông chuyển động sang trái và sang phải. Thể tích nhỏ nhất trong xi lanh bơm là $V_0$, và thể tích lớn nhất trong xi lanh là $V_0 + \\Delta V$. Bạn nên giả sử $\\Delta V \\ll V$.\n\n{{fig:figa3}}\n\nXi lanh có hai van. Van nạp mở khi áp suất bên trong xi lanh thấp hơn áp suất trong buồng, nhưng đóng lại khi pít-tông chuyển động sang phải. Van xả mở khi áp suất bên trong xi lanh lớn hơn áp suất khí quyển $P_a$, và đóng lại khi pít-tông chuyển động sang trái. Một động cơ làm pít-tông chuyển động qua lại. Pít-tông chuyển động với tốc độ sao cho nhiệt không được dẫn vào hay ra khỏi khí chứa trong xi lanh trong chu trình bơm. Một chu trình hoàn chỉnh mất thời gian $\\Delta t$. Bạn nên giả sử $\\Delta t$ là một đại lượng rất nhỏ, nhưng $\\Delta V/\\Delta t = R$ là hữu hạn. Khí trong buồng là khí lí tưởng đơn nguyên tử và luôn ở nhiệt độ cố định $T_a$.\n\nBắt đầu với giả thiết $V_0 = 0$ và hệ không bị rò rỉ.",
+  "Tại $t = 0$ áp suất bên trong buồng là $P_a$. Hãy tìm phương trình cho áp suất tại một thời điểm sau đó $t$.",
+  "Hãy tìm biểu thức cho nhiệt độ của khí khi nó được xả từ xi lanh bơm ra khí quyển. Đáp số của bạn có thể phụ thuộc vào thời gian.",
+  "Trong phần còn lại của bài này $0 < V_0 < \\Delta V \\ll V$.",
+  "Hãy tìm biểu thức cho áp suất nhỏ nhất có thể đạt được trong buồng, $P_{\\mathrm{min}}$."
+ ],
+ "B1": [
+  "Điện thế tại tâm của một khối lập phương có mật độ điện tích đều $\\rho$ và cạnh $a$ là\n\n$$\\Phi \\approx \\frac{0.1894\\rho a^2}{\\epsilon_0}.$$\n\nBạn không cần chứng minh điều này.¹\n\nTrong toàn bộ bài này, mọi hằng số bằng số tính được phải được viết với ba chữ số có nghĩa.\n\n¹ Xem https://arxiv.org/pdf/chem-ph/9508002.pdf để biết thêm chi tiết nếu bạn quan tâm.",
+  "Điện thế tại một đỉnh của cùng khối lập phương đó là bao nhiêu? Viết đáp số theo $\\rho$, $a$, $\\epsilon_0$ và các hằng số bằng số cần thiết.",
+  "Điện thế tại đỉnh của một hình chóp có đáy vuông cạnh $a$, chiều cao $a/2$ và mật độ điện tích đều $\\rho$ là bao nhiêu? Viết đáp số theo $\\rho$, $a$, $\\epsilon_0$ và các hằng số bằng số cần thiết.",
+  "Điện thế do một tấm phẳng hình vuông cạnh $a$ có mật độ điện tích mặt đều $\\sigma$ gây ra tại điểm ở độ cao $a/2$ phía trên tâm của nó là bao nhiêu? Viết đáp số theo $\\sigma$, $a$, $\\epsilon_0$ và các hằng số bằng số cần thiết.",
+  "Gọi $E(z)$ là điện trường tại độ cao $z$ phía trên tâm một hình vuông có mật độ điện tích $\\sigma$ và cạnh $a$. Nếu điện thế tại tâm hình vuông xấp xỉ bằng $\\frac{0.281a\\sigma}{\\epsilon_0}$, hãy ước lượng $E(a/2)$ bằng cách giả sử $E(z)$ tuyến tính theo $z$ với $0 < z < a/2$. Viết đáp số theo $\\sigma$, $a$, $\\epsilon_0$ và các hằng số bằng số cần thiết."
+ ],
+ "B2": [
+  "Trong bài này, hãy dùng mô hình hạt của photon: chúng truyền theo đường thẳng và tuân theo định luật phản xạ, nhưng chịu sự chi phối của nguyên lí bất định lượng tử. Bạn có thể dùng các phép gần đúng góc nhỏ trong toàn bộ bài.\n\nMột photon có bước sóng $\\lambda$ đã đi từ một ngôi sao xa đến gương của một kính thiên văn, gương có tiết diện tròn bán kính $R$ và tiêu cự $f \\gg R$. Đường đi của photon gần như trùng với trục của gương, nhưng có một độ bất định nhỏ $\\Delta\\theta$. Photon phản xạ trên gương và đi đến một đầu thu, tại đó nó bị hấp thụ bởi một điểm ảnh (pixel) cụ thể trên một cảm biến CCD (thiết bị tích điện kép).\n\nGiả sử gương kính thiên văn được chế tạo sao cho các photon đến song song với nhau đều được hội tụ vào cùng một pixel trên CCD, bất kể chúng chạm gương ở đâu. Khi đó mọi diện tích tiết diện nhỏ của gương đều có xác suất như nhau chứa điểm phản xạ của một photon.",
+  "Hãy tìm độ lệch chuẩn $\\Delta r$ của phân bố của $r$, khoảng cách từ tâm gương kính thiên văn đến điểm phản xạ của photon.",
+  "Hãy dùng nguyên lí bất định, $\\Delta r\\Delta p_r \\geq \\hbar/2$, để đặt một giới hạn cho độ chính xác mà ta có thể biết góc của photon so với trục kính thiên văn. Cho đáp số theo $R$ và $\\lambda$. Nếu bạn không giải được phần a, bạn cũng có thể cho đáp số theo $\\Delta r$.",
+  "Giả sử ta muốn chế tạo một kính thiên văn có thể cho biết với xác suất cao một photon mà nó thu được từ sao Alpha Centauri A đến từ nửa bên trái hay nửa bên phải của ngôi sao. Kính thiên văn phải lớn cỡ bao nhiêu để làm được điều này? Alpha Centauri A cách Trái Đất khoảng $4\\times 10^{16}\\ \\mathrm{m}$ và có bán kính khoảng $7\\times 10^{8}\\ \\mathrm{m}$. Giả sử ánh sáng nhìn thấy có $\\lambda = 500\\ \\mathrm{nm}$."
+ ],
+ "B3": [
+  "Áp suất bức xạ từ Mặt Trời là nguyên nhân quét sạch các hạt nhỏ khỏi vùng trong của Hệ Mặt Trời.",
+  "Lực bức xạ tác dụng lên một hạt hình cầu bán kính $r$ được cho bởi\n\n$$F = PQ\\pi r^2$$\n\ntrong đó $P$ là áp suất bức xạ và $Q$ là một hệ số phẩm chất không thứ nguyên phụ thuộc vào kích thước tương đối giữa hạt $r$ và bước sóng ánh sáng $\\lambda$. Trong toàn bộ bài này, giả sử Mặt Trời phát ra một bước sóng duy nhất $\\lambda_{\\mathrm{max}}$; trừ khi được yêu cầu khác, hãy để đáp số dưới dạng các biến kí hiệu.",
+  "Biết tổng công suất bức xạ của Mặt Trời là $L_\\odot$, hãy tìm biểu thức cho áp suất bức xạ ở khoảng cách $R$ tính từ Mặt Trời.",
+  "Giả sử hạt có khối lượng riêng $\\rho$, hãy rút ra biểu thức cho tỉ số $\\frac{F_{radiation}}{F_{gravity}}$ theo $L_\\odot$, khối lượng Mặt Trời $M_\\odot$, $\\rho$, bán kính hạt $r$, và hệ số phẩm chất $Q$.",
+  "Hệ số phẩm chất được cho bởi một trong các trường hợp sau\n- Nếu $r \\ll \\lambda$, $Q \\sim (r/\\lambda)^2$\n- Nếu $r \\sim \\lambda$, $Q \\sim 1$.\n- Nếu $r \\gg \\lambda$, $Q = 1$\n\nXét ba kích thước hạt có thể có, loại nào dễ bị áp suất bức xạ Mặt Trời thổi bay nhất?",
+  "Hiệu ứng **Poynting–Robertson** là một cơ chế khác quét sạch Hệ Mặt Trời. (Trong phần này, bạn có thể bỏ qua hiệu ứng ở phần (a).)",
+  "Giả sử một hạt chuyển động trên quỹ đạo tròn quanh Mặt Trời. Hãy tìm tốc độ $v$ của hạt theo $M_\\odot$, khoảng cách đến Mặt Trời $R$, và các hằng số cơ bản khác.",
+  "Vì hạt đang chuyển động nên lực bức xạ *không* hướng thẳng ra xa Mặt Trời. Hãy tìm mômen lực $\\tau$ tác dụng lên hạt do áp suất bức xạ. Bạn có thể giả sử $v \\ll c$.",
+  "Vì $\\tau = dL/dt$ nên mômen động lượng $L$ của hạt thay đổi theo thời gian. Do đó, hãy lập một phương trình vi phân để tìm $dR/dt$, tốc độ thay đổi vị trí theo phương bán kính của hạt. Bạn có thể giả sử quỹ đạo luôn gần như tròn.",
+  "Hãy lập biểu thức cho thời gian cần thiết để loại bỏ các hạt có kích thước $r \\approx 1\\ \\mathrm{cm}$ và khối lượng riêng $\\rho \\approx 1000\\ \\mathrm{kg/m^3}$ ban đầu chuyển động trên các quỹ đạo tròn ở khoảng cách $R = R_{earth}$, và dùng các số liệu dưới đây để đơn giản hóa biểu thức.",
+  "Một số hằng số hữu ích\n\n$$M_\\odot = 1.989\\times 10^{30}\\ \\mathrm{kg}$$\n\n$$L_\\odot = 3.828\\times 10^{26}\\ \\mathrm{W}$$\n\n$$R_{earth} = 1.5\\times 10^{11}\\ \\mathrm{m}$$\n\n$$\\lambda_{\\mathrm{max}} = 500\\ \\mathrm{nm}$$"
+ ]
+}

@@ -33,9 +33,13 @@ SCRIPT = {'ja': r'[\u3040-\u30ff\u4e00-\u9fff]', 'zh': r'[\u4e00-\u9fff]', 'hi':
           'bn': r'[\u0980-\u09ff]', 'ar': r'[\u0600-\u06ff]'}
 
 
-def records():
+def records(contest='kphe'):
+    # each record with the path of its translated PDF per language (pdfx/<dir>/<name>_<LANG>.pdf)
     out = subprocess.check_output(['node', '-e', "const b=require('./tools/kphe-translate/build.cjs');"
-                                   "console.log(JSON.stringify(b.records()))"], cwd=ROOT)
+                                   "const L=require('./tools/kphe-translate/langs.cjs');"
+                                   "console.log(JSON.stringify(b.merged(b.records()).map(r=>Object.assign(r,{_out:Object.fromEntries("
+                                   "Object.keys(L).map(l=>[l,b.outDir(r)+'/'+b.outName(r,l)]))}))))"],
+                                  cwd=ROOT, env=dict(os.environ, CONTEST=contest))
     return json.loads(out)
 
 
@@ -128,8 +132,9 @@ def check_original(rec):
 
 def expected(rec, lang):
     html = subprocess.check_output(['node', '-e', "const b=require('./tools/kphe-translate/build.cjs');"
-                                    "const r=b.records().find(r=>r.id===process.argv[1]);"
-                                    "process.stdout.write(b.paperHtml(r,process.argv[2]))", rec['id'], lang], cwd=ROOT).decode()
+                                    "const r=b.merged(b.records()).find(r=>r.id===process.argv[1]);"
+                                    "process.stdout.write(b.paperHtml(r,process.argv[2]))", rec['id'], lang], cwd=ROOT,
+                                   env=dict(os.environ, CONTEST=rec['contest'])).decode()
     body = html.split('<body>', 1)[1]
     imgs = body.count('<img ')
     text = re.sub(r'<[^>]+>', ' ', body)
@@ -137,8 +142,8 @@ def expected(rec, lang):
 
 
 def check_translation(rec, lang):
-    name = os.path.basename(rec['paper']).replace('_KO.pdf', '_%s.pdf' % lang.upper())
-    path = os.path.join(ROOT, 'pdfx/kphe', name)
+    name = os.path.basename(rec['_out'][lang])
+    path = os.path.join(ROOT, rec['_out'][lang])
     if not os.path.exists(path):
         return ['missing ' + name]
     doc = pymupdf.open(path)
@@ -149,7 +154,7 @@ def check_translation(rec, lang):
         nums = []
         for pg in doc:
             spans = [(sp['bbox'][1], sp['text'].strip('. ')) for b in pg.get_text('dict')['blocks'] for l in b.get('lines', [])
-                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r'\.?\d+\.?', sp['text'].strip())]
+                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r'\.?[A-Z]{0,2}\d+\.?', sp['text'].strip())]
             nums += [t for _, t in sorted(spans)]
         text_nums = '\n'.join(n + '.' for n in nums)
     for p in rec['problems']:
@@ -188,12 +193,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', default='en,es,pt,id')
     ap.add_argument('--json')
+    ap.add_argument('--contest', default='kphe', help='kphe (original and translations) or another contest (translations only)')
     a = ap.parse_args()
     langs = [x for x in a.lang.split(',') if x]
     report, bad = {}, 0
     covs = []
-    for rec in records():
-        rows, issues = check_original(rec)
+    for rec in records(a.contest):
+        rows, issues = check_original(rec) if a.contest == 'kphe' else ([], [])
         covs += [r['coverage'] for r in rows if r['coverage'] is not None]
         entry = {'original': {'problems': rows, 'issues': issues}, 'translations': {}}
         for lang in langs:
@@ -204,8 +210,11 @@ def main():
         print('%-18s %s' % (rec['id'], 'ok' if not flat else ''))
         for i in flat:
             print('    ' + i)
-    print('\n%d problems compared with the original; median coverage %.3f, lowest %.3f; %d issues'
-          % (len(covs), sorted(covs)[len(covs) // 2], min(covs), bad))
+    if covs:
+        print('\n%d problems compared with the original; median coverage %.3f, lowest %.3f; %d issues'
+              % (len(covs), sorted(covs)[len(covs) // 2], min(covs), bad))
+    else:
+        print('\n%d papers, %d issues' % (len(report), bad))
     if a.json:
         json.dump(report, open(a.json, 'w'), ensure_ascii=False, indent=1)
     sys.exit(1 if bad else 0)

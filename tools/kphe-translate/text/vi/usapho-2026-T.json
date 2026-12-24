@@ -1,0 +1,64 @@
+{
+ "A1": [
+  "Một robot được trang bị một con mắt có một thấu kính mỏng điều chỉnh được gắn ở phía trước. Một cảm biến phẳng nhỏ giống võng mạc được gắn trên trục chính ở phía sau mắt. Khoảng cách từ thấu kính đến cảm biến là\\n\\n$$s' = 10.0\\ \\mathrm{cm}.$$\\n\\nKhẩu độ tròn của thấu kính (đồng tử) có đường kính\\n\\n$$d = 5.00\\ \\mathrm{mm}.$$\\n\\n{{fig:figa1}}\\n\\nBằng cách điều chỉnh thấu kính bên trong, robot có thể nhìn rõ nét các vật có khoảng cách nằm trong khoảng\\n\\n$$1.00\\ \\mathrm{m} \\le s \\le 10.0\\ \\mathrm{m}.$$\\n\\nTrong bài này, coi mọi thấu kính đều là thấu kính mỏng.",
+  "Hãy tìm cả khoảng tiêu cự $f$ và khoảng độ tụ $P$ mà thấu kính bên trong có thể điều chỉnh được.",
+  "Robot cần được điều chỉnh cho hai chức năng mới:\\n\\n- quan sát các ngôi sao (vật ở vô cực),\\n- đọc tài liệu in ở khoảng cách $25.0\\ \\mathrm{cm}$.\\n\\nĐể làm điều này, một thấu kính sửa mỏng được đặt ngay trước mắt. Bỏ qua khoảng cách giữa thấu kính sửa này và thấu kính mắt.",
+  "Hãy tìm khoảng độ tụ $P$ của thấu kính sửa cho phép robot quan sát các ngôi sao.",
+  "Một thấu kính sửa duy nhất có thể cho phép robot vừa quan sát các ngôi sao vừa đọc ở khoảng cách $25.0\\ \\mathrm{cm}$ hay không? Giải thích câu trả lời của bạn.",
+  "Hãy ước lượng độ phân giải in tối đa bị giới hạn bởi nhiễu xạ (tính bằng số điểm trên inch, dpi) khi nhìn một trang giấy ở khoảng cách $25.0\\ \\mathrm{cm}$. Dùng ánh sáng có bước sóng\\n\\n$$\\lambda = 550\\ \\mathrm{nm}.$$",
+  "Khi quan sát một thiên thể, thấu kính mắt được điều chỉnh sao cho ảnh hiện trên cảm biến. Tổng công suất quang học mà đồng tử thu được là $P_0$. Do nhiễu xạ ở đồng tử, ảnh là một vết sáng trung tâm (đĩa Airy).",
+  "Hãy ước lượng cường độ sáng tại cảm biến theo $P_0$, $\\lambda$ và các tham số của mắt.",
+  "Cường độ sáng thay đổi bao nhiêu lần nếu, trong khi quan sát cùng một vật, đường kính đồng tử giảm từ $5.0\\ \\mathrm{mm}$ xuống $2.0\\ \\mathrm{mm}$?"
+ ],
+ "A2": [
+  "Trong thuyết tương đối rộng, các hạt khi không có ngoại lực chuyển động \\\"thẳng\\\" trong không-thời gian cong. Trong bài này, ta sẽ phân tích một tương tự cơ học cổ điển của ý tưởng này.\\n\\nGiả sử một chất điểm khối lượng $m$ bị buộc chuyển động trên bề mặt của một mặt nón vô hạn, cố định, không ma sát, có nửa góc ở đỉnh $\\alpha$. Bỏ qua trọng lực trong toàn bộ bài này, và giả sử lực duy nhất tác dụng lên chất điểm là phản lực pháp tuyến của mặt nón. Gọi đỉnh của mặt nón là $O$.\\n\\nTại thời điểm $t = 0$, chất điểm ở điểm $A$, cách $O$ một khoảng $r_0$, và vận tốc của nó có độ lớn $v$ và vuông góc với vectơ độ dời $\\overrightarrow{OA}$ (tức là tiếp xúc với mặt nón).",
+  "Hãy tìm phản lực pháp tuyến tại thời điểm $t = 0$.",
+  "Tại một thời điểm sau đó, chất điểm ở điểm $B$, cách $O$ một khoảng $r_1$. Hãy tìm góc $\\psi$ mà vectơ vận tốc của nó hợp với vectơ độ dời $\\overrightarrow{OB}$.",
+  "Chất điểm tới điểm $B$ vào thời điểm $t$ nào?",
+  "Sau một thời gian dài, hãy tìm tổng số vòng mà chất điểm quay quanh trục của mặt nón."
+ ],
+ "A3": [
+  "Các luồng khí bốc lên mãnh liệt và các xoáy tạo nên những cơn dông dữ dội phát sinh từ sự bất ổn định của khí quyển. Bỏ qua ảnh hưởng của hơi ẩm, và mô hình hóa khí quyển như một khí lí tưởng có khối lượng mol $\\mu$. Gọi $C_P$ và $C_V$ lần lượt là nhiệt dung mol đẳng áp và đẳng tích, với $C_P = C_V + R$. Gia tốc trọng trường là $g$.\\n\\n**Phần A: Luồng khí bốc lên**",
+  "Hãy rút ra mối liên hệ giữa áp suất khí quyển và độ cao, $\\frac{dP}{dz}$, theo khối lượng riêng của khí quyển $\\rho$.",
+  "Một khối khí bị đẩy nhanh lên trên trong luồng khí bốc lên của cơn dông, không trao đổi nhiệt với môi trường xung quanh. Giả sử khối khí luôn cân bằng áp suất với khí quyển xung quanh khi nó bay lên. Sử dụng kết quả ở phần (a) và nguyên lí thứ nhất của nhiệt động lực học, hãy rút ra tốc độ thay đổi nhiệt độ của khối khí theo độ cao, $\\Gamma_p \\equiv -\\frac{dT_p}{dz}$.",
+  "Khí quyển phía trước cơn dông có phân bố nhiệt độ môi trường $T_{env}(z)$ với gradien giảm nhiệt độ $\\Gamma_{env} \\equiv -\\frac{dT_{env}}{dz}$ và nhiệt độ bề mặt $T_{env}(0) = T_0$. Một khối khí cân bằng tại $z = 0$ bị dịch chuyển lên trên một đoạn $\\delta z$. Hãy xác định:",
+  "Điều kiện đối với $\\Gamma_{\\mathrm{env}}$ để khí quyển bất ổn định, và",
+  "Tần số dao động của khối khí khi khí quyển ổn định.",
+  "**Phần B: Xoáy**\\n\\nTrong phần này, coi khí quyển là đẳng nhiệt với khối lượng riêng đồng đều $\\rho_0$ và áp suất môi trường $P_\\infty$.",
+  "Một cơn lốc xoáy có thể được mô hình hóa như một xoáy Rankine: quay như vật rắn $v = \\Omega r$ với $r < R$ và dòng chảy không xoáy $v = \\Omega R^2/r$ với $r > R$, với $P \\to P_\\infty$ khi $r \\to \\infty$. Sử dụng cân bằng lực theo phương bán kính đối với một khối khí nhỏ chuyển động trên một quỹ đạo tròn, hãy rút ra gradien áp suất theo phương bán kính và tìm độ hụt áp suất ở tâm $\\Delta P = P_\\infty - P(0)$.",
+  "Sử dụng lập luận dịch chuyển tương tự như ở A(c), hãy rút ra điều kiện đối với lưu số $\\gamma(r) \\equiv rv(r)$ để một chất lưu quay là ổn định. Áp dụng kết quả của bạn cho xoáy Rankine."
+ ],
+ "B1": [
+  "Các ngôi sao nóng phát ra một lượng khổng lồ photon tử ngoại. Các photon này ion hóa khí hiđrô trung hòa xung quanh, tạo ra một bong bóng hiđrô bị ion hóa gọi là quả cầu Strömgren.\\n\\nXét một ngôi sao ở tâm một đám mây hiđrô đồng đều có khối lượng riêng $\\rho_H$. Ngôi sao phát ra các photon ion hóa với tốc độ không đổi $Q_*$ (photon/s). Giả sử vùng bị ion hóa ở trạng thái dừng, trong đó tổng tốc độ ion hóa bằng tổng tốc độ tái hợp.\\n\\nBên trong quả cầu, tốc độ tái hợp trên một đơn vị thể tích $R$ là:\\n\\n$$R = n_p n_e \\alpha$$\\n\\ntrong đó $\\alpha$ là hệ số tốc độ tái hợp thể tích toàn phần và $n_p$ và $n_e$ lần lượt là mật độ số proton và electron, được định nghĩa là\\n\\n$$n \\equiv \\frac{\\rho}{m}$$\\n\\ntrong đó $m$ là khối lượng hạt và $\\rho$ là khối lượng riêng của loại hạt đó.",
+  "Giả sử khí bên trong quả cầu bị ion hóa hoàn toàn và chỉ gồm hiđrô. Hãy rút ra biểu thức cho bán kính Strömgren $r_s$ theo $Q_*$, $\\alpha$, mật độ số hiđrô $n_H$ và các hằng số cơ bản.",
+  "Khi ngôi sao mới bắt đầu phát bức xạ, một mặt đầu sóng ion hóa quét ra ngoài qua khí xung quanh khi vùng bị ion hóa giãn nở. Trong giai đoạn đầu này, giả sử khí ban đầu đứng yên, mặt đầu sóng là một mặt gián đoạn mỏng, và có thể bỏ qua sự tái hợp phía sau mặt đầu sóng.",
+  "Gọi $s$ là tốc độ của mặt đầu sóng đi vào hiđrô trung hòa có mật độ số $n_H$. Gọi $J$ là thông lượng photon ion hóa tới mặt đầu sóng (số photon trên một đơn vị diện tích trong một đơn vị thời gian).",
+  "Hãy rút ra tốc độ giãn nở $s$ theo $J$ và $n_H$.",
+  "Hãy tìm bán kính $r(t)$ của mặt đầu sóng ion hóa theo thời gian. Cho $r(0) = 0$.",
+  "Bên trong quả cầu, khí nóng ($T_{in} \\approx 10^4\\ \\mathrm{K}$), còn khí trung hòa bên ngoài lạnh ($T_{out} \\approx 100\\ \\mathrm{K}$). Ban đầu, mật độ số hiđrô ở hai bên tương đương nhau:\\n\\n$$n_{H,in} \\approx n_{H,out}.$$\\n\\nGiả sử khí là khí lí tưởng, vùng bị ion hóa vẫn bị ion hóa hoàn toàn khi giãn nở, và cân bằng ion hóa được duy trì.",
+  "Hãy tính tỉ số giữa áp suất bên trong $P_{in}$ và áp suất bên ngoài $P_{out}$.",
+  "Đến một lúc nào đó bong bóng sẽ ngừng giãn nở. Hãy tìm bán kính cuối cùng $r$ theo $r_s$ và tỉ số nhiệt độ $(T_{in}/T_{out})$.",
+  "Ở quy mô lớn hơn, các đám thiên hà chứa đầy khí nóng ($T \\approx 10^7\\ \\mathrm{K}$) ở trạng thái cân bằng thủy tĩnh, trong đó lực hấp dẫn được cân bằng bởi áp suất khí:\\n\\n$$\\frac{dP}{dr} = -\\rho\\frac{d\\Phi}{dr},$$\\n\\ntrong đó $\\Phi$ là thế hấp dẫn trên một đơn vị khối lượng. Giả sử khí là khí lí tưởng và gần như đẳng nhiệt.",
+  "Nếu thế hấp dẫn thỏa mãn\\n\\n$$\\frac{d\\Phi}{dr} = \\frac{v_c^2}{r}$$\\n\\ntrong đó $v_c$ là hằng số, hãy chứng tỏ rằng khối lượng riêng của khí tuân theo một quy luật lũy thừa\\n\\n$$\\rho(r) \\propto r^{-\\beta}.$$\\n\\nHãy tìm $\\beta$ theo $v_c$, $T$ và các hằng số cơ bản.",
+  "Khí bị nguội đi do phát ra các photon tia X qua bức xạ tự do–tự do (bức xạ hãm) với tốc độ trên một đơn vị thể tích\\n\\n$$\\Lambda \\propto n_e^2\\sqrt{T}.$$",
+  "Nếu thời gian nguội thay đổi theo $t_{cool} \\propto T^a\\rho_e^b$, hãy tìm $a$ và $b$.",
+  "Hãy biểu diễn $t_{cool}$ theo $r$ và xác định dáng điệu của nó khi $r \\to 0$ và $r \\to \\infty$.",
+  "Từ các quan sát tia X phát sáng mạnh, ta biết rằng khí ở tâm các đám thiên hà là nóng. Điều này có phù hợp với dự đoán của mô hình này không? Hãy giải thích ngắn gọn tại sao có hoặc tại sao không."
+ ],
+ "B2": [
+  "Bạn đang nghiên cứu chuyển động của các hạt mang điện bị giới hạn trong mặt phẳng $xy$. Hạt $\\alpha$, có điện tích $+1\\ \\mathrm{C}$, được giữ cố định tại gốc tọa độ.\\n\\nĐối với chuyển động dưới tác dụng của một lực xuyên tâm tỉ lệ nghịch với bình phương khoảng cách, các quỹ đạo là các đường conic với hạt cố định ở một tiêu điểm. Trong tọa độ cực:\\n\\n- Đối với tương tác hút (elip),\\n$$r = \\frac{r_0}{1 + e\\cos\\phi}, \\qquad e < 1.$$\\n- Đối với tương tác đẩy (hypebol),\\n$$r = \\frac{r_0}{e\\cos\\phi - 1}, \\qquad e > 1.$$\\n\\nBạn có một máy ảnh chụp ba ảnh nhanh của một hạt đang chuyển động tại các khoảng thời gian bằng nhau.",
+  "Một hạt $\\beta$, có điện tích $-1\\ \\mathrm{C}$, chuyển động dưới tác dụng của lực tĩnh điện của hạt $\\alpha$. Trong ba ảnh nhanh liên tiếp, các vị trí của nó là\\n\\n$$(0, -5\\ \\mathrm{m}), \\quad (3\\ \\mathrm{m}, 0), \\quad (0, 5\\ \\mathrm{m}).$$\\n\\nGiả sử chuyển động chỉ do tương tác Coulomb với $\\alpha$ chi phối, hãy xác định khoảng cách lớn nhất từ gốc tọa độ mà hạt $\\beta$ đạt tới.",
+  "Bây giờ hạt $\\beta$ được thay bằng hạt $\\gamma$, có điện tích $+2\\ \\mathrm{C}$ và chuyển động tự do trong mặt phẳng. Trong ba ảnh nhanh liên tiếp, các vị trí của nó là\\n\\n$$(3\\ \\mathrm{m}, -4\\ \\mathrm{m}), \\quad (2\\ \\mathrm{m}, 0), \\quad (3\\ \\mathrm{m}, 4\\ \\mathrm{m}).$$\\n\\nGiả sử chuyển động chỉ do tương tác Coulomb với $\\alpha$ chi phối, hãy xác định góc $\\theta$ (đo từ chiều dương trục $x$) của vận tốc của hạt $\\gamma$ sau một thời gian rất dài.",
+  "Một họ các hạt, mỗi hạt giống hệt hạt $\\gamma$ (tức là mỗi hạt có điện tích $+2\\ \\mathrm{C}$), tiến đến từ vô cực trong mặt phẳng $xy$. Mọi hạt đều có cùng tốc độ $v_\\infty$ ở xa gốc tọa độ và chuyển động dọc theo các đường thẳng song song với hướng tiệm cận ban đầu của hạt $\\gamma$ ở phần (2). Các hạt được bắn vào lần lượt từng hạt một, nên chúng không tương tác với nhau.\\n\\nVới mỗi quỹ đạo, định nghĩa tham số va chạm $B$ là khoảng cách vuông góc giữa đường thẳng ban đầu của hạt và gốc tọa độ.\\n\\nKhi một hạt đi qua gần tâm tán xạ, hướng của nó thay đổi do lực đẩy Coulomb. Gọi $\\alpha$ là góc lệch toàn phần của quỹ đạo, tức là góc giữa hướng tiệm cận đi tới và hướng tiệm cận đi ra.",
+  "Sử dụng dạng conic của quỹ đạo, hãy rút ra công thức cho $B(\\alpha)$.",
+  "Sử dụng kết quả của phần (2), hãy biểu diễn $B(\\alpha)$ theo $r_0$."
+ ],
+ "B3": [
+  "Trong các hệ điện xoay chiều, hệ số phẩm chất $Q$ có thể được định nghĩa là\\n\\n$Q = 2\\pi \\times$ (năng lượng tích trữ cực đại) / (năng lượng mất đi trong mỗi chu kì).",
+  "Một mạch điện gồm một cuộn cảm có độ tự cảm $L$ và điện trở $R$, mang dòng điện\\n\\n$$I(t) = I_0\\cos(\\omega t).$$\\n\\nSử dụng định nghĩa theo năng lượng của $Q$, hãy biểu diễn $Q$ theo $\\omega$, $L$ và $R$.",
+  "Một ống dây dài có độ tự cảm $L$ được làm bằng dây siêu dẫn và được quấn sát quanh một vỏ trụ dẫn điện mỏng có bán kính $a$, độ dày $t \\ll a$, độ dẫn điện $\\sigma$, và chiều dài $\\ell$. Bỏ qua hiệu ứng ở hai đầu và hiệu ứng bề mặt (hiệu ứng skin).\\n\\nDòng điện trong ống dây là\\n\\n$$I(t) = I_0\\cos(\\omega t).$$\\n\\nSử dụng định nghĩa của $Q$, hãy xác định $Q$ theo $\\omega$, $\\sigma$, $t$, $a$ và $L$.",
+  "Sử dụng kết quả của phần (1), hãy xác định điện trở hiệu dụng của hệ.",
+  "Bây giờ giả sử ống dây được mắc nối tiếp với một điện trở ngoài $R$. Hãy xác định hệ số phẩm chất toàn phần của hệ khi có mặt hình trụ dẫn điện.",
+  "Hãy so sánh sự phụ thuộc vào tần số của hệ số phẩm chất $Q$ đối với:\\n\\n- một mạch $RL$ gồm một cuộn cảm lí tưởng $L$ mắc nối tiếp với một điện trở $R$,\\n- cùng mạch đó khi có hình trụ dẫn điện được lồng vào.\\n\\nHãy giải thích về mặt vật lí tại sao dáng điệu lại khác nhau."
+ ]
+}
