@@ -1,0 +1,243 @@
+/* Typeset HaslaLab's unofficial translations of the Korean physics papers (KPhE / KPhC, Korean-only originals) as
+ * A4 PDFs, from the transcriptions in tools/archive-text/results (format archive-text-v1: each problem's blocks
+ * with the text in several languages) and the figure crops in tools/archive-text/figures/<id>/ (figN.png, and
+ * figN_<lang>.png where the figure's Korean labels were relettered).
+ *
+ *     node tools/kphe-translate/build.cjs [--lang en] [--id kphe-2026-T2a ...] [--check]
+ *
+ * Writes pdfx/kphe/<original name with _<LANG> for _KO>.pdf. --check only reports which papers have a complete
+ * text in the language. A paper is built only when every block has a text in that language.
+ *
+ * Mathematics ($…$, $$…$$) is typeset by the vendored KaTeX; the fonts are the Noto families in tools/ko/fonts
+ * (Korean kept only where a figure keeps its Korean labels), so the build is reproducible offline.
+ *
+ * Clean-ups for a reader of the translation, applied here so the transcription stays as checked:
+ *   - the statement letters ㄱ ㄴ ㄷ … become A B C … (in a statement list and in the choices alike)
+ *   - <보기> becomes the language's word for "options"
+ *   - a few Korean words left inside \text{} (렌즈, 공기, 처음, …) are translated, and the "(처음 = initial)" glosses
+ *     that explained them are dropped
+ *   - a "[Figure: 한국어 = English …]" gloss is dropped when the figure has a relettered copy in the language
+ * Panel labels (가) (나) (다) are kept, because the figures print them; the first page says how to read them. */
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '../..');
+const RESULTS = path.join(ROOT, 'tools/archive-text/results');
+const FIGS = path.join(ROOT, 'tools/archive-text/figures');
+const FONTS = path.join(ROOT, 'tools/ko/fonts');
+const KATEX = path.join(ROOT, 'vendor/katex');
+const url = p => 'file://' + p;
+
+const LANGS = require('./langs.cjs');
+
+/* the papers: the archive-text records of kphe */
+function records() {
+  const out = [];
+  for (const f of fs.readdirSync(RESULTS).filter(f => f.endsWith('.jsonl')).sort())
+    for (const line of fs.readFileSync(path.join(RESULTS, f), 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const r = JSON.parse(line);
+      if (r.contest === 'kphe') out.push(r);
+    }
+  return out.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/* overlay translations (tools/kphe-translate/text/<lang>/<id>.json: {"<problem n>": ["block text", …]}) for the
+   languages the transcription does not carry */
+function overlay(rec, lang) {
+  const f = path.join(__dirname, 'text', lang, rec.id + '.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+function blockText(rec, p, i, lang) {
+  const t = p.blocks[i].text || {};
+  if (t[lang]) return t[lang];
+  const o = overlay(rec, lang);
+  return o && o[p.n] && typeof o[p.n][i] === 'string' ? o[p.n][i] : null;
+}
+function complete(rec, lang) {
+  for (const p of rec.problems) for (let i = 0; i < p.blocks.length; i++) if (!blockText(rec, p, i, lang)) return false;
+  return true;
+}
+
+const pdfName = rec => path.basename(new URL(rec.paper).pathname);   // KPhE_2026_T2a_KO.pdf
+const outName = (rec, lang) => pdfName(rec).replace(/_KO\.pdf$/, '_' + lang.toUpperCase() + '.pdf');
+
+/* the paper's title in the language */
+function title(rec, L) {
+  const m = /^kphe-(\d{4})(?:-\d)?-(T(\d)?)([a-d])?$/.exec(rec.id);
+  const year = m[1], round = m[3], level = m[4];
+  if (+year >= 2023) return { comp: L.league, line: L.round(round) + (level ? ' · ' + L.levels[level] : ''), year };
+  if (year === '2015') return { comp: L.kphc, line: L.period2015(round), year };
+  if (year === '2022') return { comp: L.kphc, line: L.period(round), year };
+  return { comp: L.kphc, line: '', year };
+}
+
+const JAMO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ', LATIN = 'ABCDEFGHIJ';
+const WORDS = { 렌즈: 'lens', 공기: 'air', 물: 'water', 수은: 'mercury', 처음: 'initial', 나중: 'final', 전: 'before', 후: 'after' };
+
+function clean(text, rec, lang, L) {
+  let t = text;
+  // statement letters
+  t = t.replace(/[ㄱ-ㅊ]/g, c => JAMO.includes(c) ? LATIN[JAMO.indexOf(c)] : c);
+  // <보기>
+  t = t.replace(/<보기>/g, '<' + L.options + '>');
+  // Korean words inside \text{…}
+  t = t.replace(/\\text\{([가-힣]+)\}/g, (all, w) => WORDS[w] && lang !== 'ko' ? '\\text{' + (L.words?.[w] || WORDS[w]) + '}' : all);
+  // the glosses that explained them: "(처음 = initial, 나중 = final)", "(물 = water.)"
+  t = t.replace(/\s*\((?:[가-힣]+ = [^,()]+?(?:, |; )?)+\.?\)/g, '');
+  // a figure gloss, when the figure is relettered in the language
+  t = t.replace(/\n?[ \t]*\[(?:Figure|Fig\.)[^\]]*[가-힣][^\]]*\]/g, m => {
+    const prev = t.slice(0, t.indexOf(m));
+    const fig = [...prev.matchAll(/\{\{fig:([\w-]+)\}\}/g)].pop();
+    return fig && fs.existsSync(path.join(FIGS, rec.id, fig[1] + '_' + lang + '.png')) ? '' : m;
+  });
+  return t;
+}
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* text with $…$ math, **bold**, | tables |, line breaks, {{fig:…}} figures, into HTML */
+function inline(s) {
+  // protect math, escape the rest
+  const parts = s.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g);
+  return parts.map((x, i) => i % 2 ? esc(x) : esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')).join('');
+}
+function figureHtml(rec, id, lang) {
+  const own = path.join(FIGS, rec.id, id + '_' + lang + '.png'), base = path.join(FIGS, rec.id, id + '.png');
+  const f = fs.existsSync(own) ? own : base;
+  if (!fs.existsSync(f)) throw new Error(rec.id + ': figure missing ' + id);
+  const { width } = pngSize(f);
+  return `<figure><img src="${url(f)}" style="width:${Math.min(170, width * 0.127).toFixed(1)}mm"></figure>`;
+}
+function pngSize(f) { const b = fs.readFileSync(f); return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }; }
+
+const CHOICE = /^[①②③④⑤⑥⑦⑧⑨⑩]/;
+function blockHtml(rec, text, lang) {
+  const lines = text.split('\n'), out = [];
+  let para = [], table = [];
+  const flushPara = () => { if (para.length) out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; };
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(r => !/^\|?\s*:?-{3,}/.test(r)).map(r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+    out.push('<table class="tb">' + rows.map((r, i) => '<tr>' + r.map(c => (i ? '<td>' : '<th>') + inline(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>');
+    table = [];
+  };
+  let choices = [];
+  const flushChoices = () => {
+    if (!choices.length) return;
+    // choices may share a line: "① a ② b"
+    const items = choices.join(' ').split(/(?=[①②③④⑤⑥⑦⑧⑨⑩])/).map(x => x.trim()).filter(Boolean);
+    const longest = Math.max(...items.map(x => x.replace(/\$[^$]*\$/g, 'xxxx').length));
+    const cols = longest <= 14 ? Math.min(5, items.length) : longest <= 34 ? 2 : 1;
+    out.push(`<div class="ch" style="grid-template-columns:repeat(${cols},1fr)">` + items.map(x => '<div>' + inline(x) + '</div>').join('') + '</div>');
+    choices = [];
+  };
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    const fig = /^\s*\{\{fig:([\w-]+)\}\}\s*$/.exec(line);
+    if (fig) { flushPara(); flushTable(); flushChoices(); out.push(figureHtml(rec, fig[1], lang)); continue; }
+    if (/^\s*\|/.test(line)) { flushPara(); flushChoices(); table.push(line.trim()); continue; }
+    flushTable();
+    if (CHOICE.test(line.trim())) { flushPara(); choices.push(line.trim()); continue; }
+    flushChoices();
+    if (!line.trim()) { flushPara(); continue; }
+    if (/^\$\$/.test(line.trim()) && /\$\$$/.test(line.trim())) { flushPara(); out.push('<div class="dm">' + esc(line.trim()) + '</div>'); continue; }
+    para.push(line);
+  }
+  flushPara(); flushTable(); flushChoices();
+  return out.join('\n');
+}
+
+function paperHtml(rec, lang) {
+  const L = LANGS[lang], T = title(rec, L);
+  /* a stem shared by several problems ("[7-9] …") is repeated in each problem's transcription: print it once,
+     above the first of them */
+  let shared = null;
+  const probs = rec.problems.map(p => {
+    let head = '';
+    const parts = p.blocks.map((b, i) => {
+      const text = blockText(rec, p, i, lang);
+      if (i === 0 && /^\s*\[\d+\s*[-–~]\s*\d+\]/.test(text)) {
+        if (text === shared) return '';
+        shared = text;
+        head = `<section class="sh">${blockHtml(rec, clean(text, rec, lang, L), lang)}</section>`;
+        return '';
+      }
+      return blockHtml(rec, clean(text, rec, lang, L), lang);
+    });
+    if (!/^\s*\[\d+\s*[-–~]\s*\d+\]/.test(blockText(rec, p, 0, lang))) shared = null;
+    return `${head}<section class="pr"><div class="n">${esc(String(p.n))}.</div><div class="b">${parts.join('\n')}</div></section>`;
+  }).join('\n');
+  const hasPanels = rec.problems.some(p => p.blocks.some((b, i) => /\((가|나|다|라)\)|\\text\{(가|나|다|라)\}/.test(blockText(rec, p, i, lang) || '')));
+  return `<!doctype html><html lang="${lang}" dir="${L.dir || 'ltr'}"><head><meta charset="utf-8">
+<link rel="stylesheet" href="${url(KATEX + '/katex.min.css')}">
+<style>
+@font-face{font-family:"HL Sans";src:url("${url(FONTS + '/NotoSans-Regular.ttf')}");font-weight:400}
+@font-face{font-family:"HL Sans";src:url("${url(FONTS + '/NotoSans-Bold.ttf')}");font-weight:700}
+@font-face{font-family:"HL KR";src:url("${url(FONTS + '/NotoSansKR-Regular.ttf')}");font-weight:400}
+@font-face{font-family:"HL KR";src:url("${url(FONTS + '/NotoSansKR-Bold.ttf')}");font-weight:700}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:10.2pt;line-height:1.5;color:#111}
+.cover{border-bottom:0.5mm solid #111;padding-bottom:3mm;margin-bottom:4mm}
+.cover .c{font-size:9pt;color:#444;letter-spacing:.02em}
+.cover h1{font-size:17pt;margin:1mm 0 0.5mm}
+.cover .l{font-size:11pt;font-weight:700}
+.cover .note{font-size:8.3pt;color:#444;margin-top:2.5mm;line-height:1.45}
+.pr{display:grid;grid-template-columns:9mm 1fr;margin:0 0 5mm;break-inside:avoid-page}
+.pr .n{font-weight:700;font-size:11pt}
+.sh{border:0.3mm solid #888;border-radius:1.5mm;padding:2.5mm 3.5mm 1mm;margin:0 0 4mm;break-inside:avoid-page}
+.sh p{margin:0 0 2mm}
+.pr p{margin:0 0 2mm}
+figure{margin:2mm 0 3mm;text-align:center}
+figure img{max-width:100%;max-height:105mm;object-fit:contain}
+.ch{display:grid;gap:1.2mm 6mm;margin:2mm 0 1mm}
+.tb{border-collapse:collapse;margin:2mm auto 3mm;font-size:9.4pt}
+.tb th,.tb td{border:0.25mm solid #555;padding:1mm 2.5mm;text-align:center}
+.dm{margin:1mm 0 2mm;text-align:center}
+.katex{font-size:1.04em}
+</style>
+<script src="${url(KATEX + '/katex.min.js')}"></script><script src="${url(KATEX + '/contrib/auto-render.min.js')}"></script>
+</head><body>
+<div class="cover"><div class="c">${esc(T.comp)} · ${T.year}</div><h1>${esc(T.line || T.comp)}</h1><div class="l">${esc(L.name)} · ${esc(L.unofficial)}</div>
+<div class="note">${esc(L.note)}${hasPanels ? ' ' + esc(L.panels) : ''}</div></div>
+${probs}
+<script>renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#c00'});</script>
+</body></html>`;
+}
+
+async function main() {
+  const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+  const langs = (opt('--lang', 'en')).split(','), ids = args.filter((a, i) => args[i - 1] === '--id'), check = args.includes('--check');
+  const recs = records().filter(r => !ids.length || ids.includes(r.id));
+  for (const lang of langs) if (!LANGS[lang]) throw new Error('no strings for ' + lang);
+  if (check) { for (const lang of langs) console.log(lang, recs.filter(r => complete(r, lang)).length + '/' + recs.length); return; }
+  const browser = await chromium.launch();
+  const built = [];
+  try {
+    for (const lang of langs) for (const rec of recs) {
+      if (!complete(rec, lang)) { console.log('skip (text missing)', rec.id, lang); continue; }
+      const L = LANGS[lang], T = title(rec, L);
+      const ctx = await browser.newContext(), p = await ctx.newPage(), errors = [];
+      p.on('pageerror', e => errors.push(String(e)));
+      const tmp = path.join(require('os').tmpdir(), 'kphe-tr-' + process.pid + '.html');
+      fs.writeFileSync(tmp, paperHtml(rec, lang));
+      await p.goto(url(tmp), { waitUntil: 'load' });
+      await p.evaluate(() => document.fonts.ready);
+      const bad = await p.$$eval('.katex-error', xs => xs.map(x => x.title || x.textContent).slice(0, 5));
+      for (const img of await p.$$eval('img', xs => xs.filter(x => !x.complete || !x.naturalWidth).map(x => x.src))) errors.push('image not loaded: ' + img);
+      if (errors.length) throw new Error(rec.id + ' ' + lang + ': ' + errors.join('; '));
+      if (bad.length) console.log('  math errors', rec.id, lang, bad);
+      const out = path.join(ROOT, 'pdfx/kphe', outName(rec, lang));
+      const foot = `${T.comp} ${T.year}${T.line ? ' · ' + T.line : ''} · ${L.name} (${L.unofficial})`;
+      await p.pdf({ path: out, format: 'A4', printBackground: true, displayHeaderFooter: true,
+        headerTemplate: '<div></div>',
+        footerTemplate: `<div style="width:100%;font-family:'Noto Sans','DejaVu Sans',sans-serif;font-size:7pt;color:#666;padding:0 16mm;display:flex;justify-content:space-between"><span>${esc(foot)}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+        margin: { top: '15mm', bottom: '17mm', left: '16mm', right: '16mm' } });
+      await ctx.close();
+      built.push({ id: rec.id, lang, file: path.relative(ROOT, out), bytes: fs.statSync(out).size });
+      console.log('built', path.relative(ROOT, out));
+    }
+  } finally { await browser.close(); }
+  return built;
+}
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+module.exports = { records, complete, outName, paperHtml, clean };

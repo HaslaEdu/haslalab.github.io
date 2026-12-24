@@ -94,6 +94,10 @@ def load(practical=None):
                 # one paper per part: English first, then whatever was published
                 if kind == 'paper' and 'paper' in slot and not (g.group(4) == 'EN' and not slot['paper'].endswith('_EN.pdf')):
                     continue
+                # HaslaLab's own translation of a paper published in one language only (tools/kphe-translate) is
+                # offered beside the original, never in its place
+                if kind == 'paper' and 'paper' in slot and f.get('beside_original') is True:
+                    continue
                 # direct: linked where it is published, never copied (the organiser does not allow redistribution)
                 slot[kind] = value
                 if kind == 'key' and f.get('standalone_key') is True:
@@ -371,7 +375,8 @@ def main():
     pdf_versions = {}
     for year in data.get('kphe', {}).values():
         for files in year['f'].values():
-            for filename in files.values():
+            for value in files.values():
+              for filename in (value.values() if isinstance(value, dict) else [value]):
                 if isinstance(filename, str) and filename.startswith('pdfx/kphe/'):
                     with open(os.path.join(ROOT, filename), 'rb') as pdf:
                         pdf_versions[filename] = hashlib.sha256(pdf.read()).hexdigest()[:12]
