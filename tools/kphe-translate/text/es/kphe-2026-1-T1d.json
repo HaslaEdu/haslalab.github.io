@@ -1,0 +1,66 @@
+{
+ "1": [
+  "[1-2] Un aro circular delgado de radio $R$ está en un plano vertical y, como se muestra en la figura, gira con velocidad angular constante $\\Omega$ alrededor de un diámetro paralelo a la dirección de la gravedad. Una pequeña cuenta de masa $m$, que puede tratarse como una masa puntual, se mueve sin rozamiento a lo largo de la circunferencia del aro. Supóngase que el movimiento de la cuenta no afecta a la rotación del aro.\n{{fig:fig1}}",
+  "En el sistema de referencia que gira con el aro, la posición de la cuenta se describe mediante el ángulo $\\theta$ indicado en la figura, donde $\\theta=0$ es el punto más bajo del aro (igual que $\\theta=2\\pi$). El movimiento de la cuenta se describe entonces mediante el siguiente lagrangiano (la aceleración de la gravedad $g$ es constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "¿Cuáles de las afirmaciones de <Opciones> son correctas? Elija todas. (Aquí, un punto de equilibrio es una posición en la que, si se coloca la cuenta allí en el sistema giratorio con $\\dot\\theta=0$, ese estado se mantiene. Un punto de equilibrio estable es un punto de equilibrio al que la cuenta tiende a volver cuando se la empuja muy ligeramente.)",
+  "**<Opciones>**\nㄱ. Si el valor $H$ del hamiltoniano correspondiente al lagrangiano dado es mayor que $mgR$, es posible un movimiento en el que la cuenta pase por el punto más alto del aro.\nㄴ. Para $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ es un punto de equilibrio estable.\nㄷ. Cuando $\\Omega>\\sqrt{2g/R}$, existe un punto de equilibrio estable distinto de $\\theta=0$, y su posición $\\theta_0$ cumple $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Un aro circular delgado de radio $R$ está en un plano vertical y, como se muestra en la figura, gira con velocidad angular constante $\\Omega$ alrededor de un diámetro paralelo a la dirección de la gravedad. Una pequeña cuenta de masa $m$, que puede tratarse como una masa puntual, se mueve sin rozamiento a lo largo de la circunferencia del aro. Supóngase que el movimiento de la cuenta no afecta a la rotación del aro.\n{{fig:fig2}}",
+  "En el sistema de referencia que gira con el aro, la posición de la cuenta se describe mediante el ángulo $\\theta$ indicado en la figura, donde $\\theta=0$ es el punto más bajo del aro (igual que $\\theta=2\\pi$). El movimiento de la cuenta se describe entonces mediante el siguiente lagrangiano (la aceleración de la gravedad $g$ es constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Cuando la velocidad angular del aro cumple $\\Omega^2R=3g$, para los movimientos en los que la cuenta nunca puede llegar a $\\theta=0$, el intervalo del valor $H$ del hamiltoniano puede escribirse como\n\n$$a\\le H<b$$\n\nHalle el valor de $(b-a)/(mgR)$.",
+  "① $1/4$\n② $1/6$\n③ $2/9$\n④ $2/3$\n⑤ $1/9$"
+ ],
+ "3": [
+  "[3-4] Una estrella esférica de masa $M$ y radio $R$ está en reposo. Fuera de la estrella, una pequeña nave espacial de tamaño despreciable (masa $m$) se mueve solo bajo la gravedad de la estrella. Se desprecian el rozamiento y los efectos relativistas en el movimiento de la nave, y como $m\\ll M$ también se desprecia el movimiento de la estrella. Suficientemente lejos de la estrella el potencial gravitatorio puede tomarse como $0$, y allí la trayectoria de la nave es casi una recta recorrida con rapidez constante. Considere una nave que se acerca a la estrella con rapidez $v_\\infty$ a gran distancia. Esta rapidez viene dada por\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\ndonde $G$ es la constante de gravitación. La distancia más corta entre la trayectoria rectilínea a gran distancia y el centro de la estrella se denomina parámetro de impacto $b$.",
+  "El parámetro de impacto máximo para el que esta nave llega a la superficie de la estrella es\n\n$$b_{\\mathrm{max}}=\\alpha R$$\n\nHalle el valor de la constante $\\alpha^2$.",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "4": [
+  "[3-4] Una estrella esférica de masa $M$ y radio $R$ está en reposo. Fuera de la estrella, una pequeña nave espacial de tamaño despreciable (masa $m$) se mueve solo bajo la gravedad de la estrella. Se desprecian el rozamiento y los efectos relativistas en el movimiento de la nave, y como $m\\ll M$ también se desprecia el movimiento de la estrella. Suficientemente lejos de la estrella el potencial gravitatorio puede tomarse como $0$, y allí la trayectoria de la nave es casi una recta recorrida con rapidez constante. Considere una nave que se acerca a la estrella con rapidez $v_\\infty$ a gran distancia. Esta rapidez viene dada por\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\ndonde $G$ es la constante de gravitación. La distancia más corta entre la trayectoria rectilínea a gran distancia y el centro de la estrella se denomina parámetro de impacto $b$.",
+  "En el momento en que una nave con parámetro de impacto $b=2\\sqrt{2}R$ está más cerca de la estrella, se aplica un empuje en sentido opuesto a su movimiento, de modo que su rapidez pasa inmediatamente a ser\n\n$$v'=\\frac{\\sqrt{3}}{2}v_\\infty$$\n\nComo el empuje actúa instantáneamente, supóngase que la posición de la nave no cambia en ese momento y que solo cambia la rapidez, manteniéndose la dirección de la velocidad. Justo después, la nave vuelve a orbitar alrededor de la estrella bajo la acción de la gravedad, con periodo orbital\n\n$$T=4\\pi\\beta\\sqrt{\\frac{R^3}{GM}}$$\n\n¿Cuál es el valor de la constante $\\beta$?",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "5": [
+  "[5-6] Una corteza esférica aislante y delgada de radio $R$ tiene una carga $Q$ distribuida uniformemente. La esfera gira alrededor del eje $+\\hat z$ con velocidad angular constante $\\omega$.",
+  "Fuera de la corteza ($r>R$), sea $\\vec B_{out}$ el campo magnético creado por esta corteza. En $r=X$, ¿cuál es el valor de $\\frac{12\\pi X^3}{\\mu_0QR^2w}B_{out}$?\n(Aquí $B_{out}=|\\vec B_{out}|$, $\\mu_0$ es la permeabilidad del vacío, $r$ es la distancia al centro de la esfera, y $X\\gg R$.)",
+  "① 0\n② 1\n③ 2\n④ 3\n⑤ 4"
+ ],
+ "6": [
+  "[5-6] Una corteza esférica aislante y delgada de radio $R$ tiene una carga $Q$ distribuida uniformemente. La esfera gira alrededor del eje $+\\hat z$ con velocidad angular constante $\\omega$.",
+  "Cuando esta corteza se coloca en un campo magnético externo uniforme $\\vec B_{ext}=B_0\\hat x$, sea $\\tau$ el módulo del momento de fuerza sobre la corteza. ¿Cuánto vale $\\frac{30\\tau}{QR\\omega B_0}$?\n(Supóngase que la velocidad angular no cambia al colocar la corteza en el campo magnético externo.)",
+  "① $6R$\n② $10R$\n③ 6\n④ 10\n⑤ 15"
+ ],
+ "7": [
+  "[7-8] Sobre el plano $xy$ hay una lámina aislante de espesor $a$ y área infinita. La densidad de carga dentro de la lámina está distribuida a lo largo del eje $z$ como $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, y fuera de la lámina ($z<0,\\ z>a$) hay vacío.",
+  "En una posición arbitraria $(x,y,z)$ del espacio, sea $\\vec E(x,y,z)$ el campo eléctrico.\nCon $\\vec E_s=\\vec E(2a,2a,2a)+\\vec E(0,0,\\frac{a}{2})+\\vec E(2a,2a,-2a)$, ¿cuánto vale $\\frac{4\\epsilon_0}{\\rho_0a}\\vec E_s\\cdot\\hat z$?\n(Aquí $\\epsilon_0$ es la permitividad del vacío.)",
+  "① $-1$\n② $-1/2$\n③ 0\n④ $1/2$\n⑤ 1"
+ ],
+ "8": [
+  "[7-8] Sobre el plano $xy$ hay una lámina aislante de espesor $a$ y área infinita. La densidad de carga dentro de la lámina está distribuida a lo largo del eje $z$ como $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, y fuera de la lámina ($z<0,\\ z>a$) hay vacío.",
+  "Dentro de la lámina ($0\\le z\\le a$), en una posición arbitraria $(x,y,z)$, sea $u_e(x,y,z)$ la densidad de energía electrostática. Tomando el potencial en $z=0$ como $V(0)=0$, sea $V(z)$ la función potencial dentro de la lámina. ¿Cuáles de las afirmaciones de <Opciones> son correctas? Elija todas.\n(Aquí $\\epsilon_0$ es la permitividad del vacío.)",
+  "**<Opciones>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "9": [
+  "[9-10] Una partícula de masa $m$ está confinada en un pozo de potencial infinito esférico tridimensional, en el que el potencial es 0 dentro de una región esférica de radio $a$ e infinito fuera, como se indica a continuación.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Sea $E_1=\\alpha\\frac{\\hbar^2\\pi^2}{ma^2}$ la energía del estado fundamental. ¿Cuánto vale $|\\alpha|$?",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "10": [
+  "[9-10] Una partícula de masa $m$ está confinada en un pozo de potencial infinito esférico tridimensional, en el que el potencial es 0 dentro de una región esférica de radio $a$ e infinito fuera, como se indica a continuación.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "En la parte central de este pozo hay además el siguiente potencial perturbador.\n\n$$V_1(r)=\\begin{cases}V_0 & (0<r<a/2)\\\\ 0 & (a/2<r<a)\\end{cases}$$\n\nCuando $|V_0|\\ll E_1$, la energía del estado fundamental aproximada a primer orden en $V_0$ es $E_1+\\beta V_0$. ¿Cuánto vale $|\\beta|$?\n(Aquí $E_1$ es la energía del estado fundamental sin el potencial perturbador.)",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "11": [
+  "[11-12] Supóngase que 1 mol de un gas cumple la siguiente ecuación de estado.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nAquí $R$ es la constante de los gases, $a$ es una constante y $V$ es el volumen de 1 mol del gas. Todos los procesos se consideran solo en estados con $T>0$ y $P>0$. El trabajo sobre este gas se realiza solo mediante cambios de volumen (compresión y expansión simples), y el trabajo realizado por el gas en un cambio infinitesimal de volumen $dV$ es $\\delta W=P\\,dV$. Para la energía interna $U=U(V,T)$ del gas, la capacidad calorífica molar a volumen constante es constante:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Si\n\n$$\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\alpha\\frac{a}{V^2}+\\beta\\frac{RT}{V}$$\n\n¿cuál es el valor correcto de las constantes $(\\alpha,\\beta)$?",
+  "① $(1,0)$\n② $(0,1)$\n③ $(1,1)$\n④ $(-1,1)$\n⑤ $(2,1)$"
+ ],
+ "12": [
+  "[11-12] Supóngase que 1 mol de un gas cumple la siguiente ecuación de estado.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nAquí $R$ es la constante de los gases, $a$ es una constante y $V$ es el volumen de 1 mol del gas. Todos los procesos se consideran solo en estados con $T>0$ y $P>0$. El trabajo sobre este gas se realiza solo mediante cambios de volumen (compresión y expansión simples), y el trabajo realizado por el gas en un cambio infinitesimal de volumen $dV$ es $\\delta W=P\\,dV$. Para la energía interna $U=U(V,T)$ del gas, la capacidad calorífica molar a volumen constante es constante:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "El estado inicial es $(V_1,T_1)$, y la presión inicial correspondiente es $P_1=P(V_1,T_1)$. El gas se expande mediante un proceso isobárico reversible, manteniendo la presión en $P_1$, hasta que su volumen aumenta a $V_2=2V_1$. Sea $Q$ el calor transferido al gas en este proceso. Escribiendo\n\n$$Q=\\alpha RT_1+\\beta\\frac{a}{V_1}$$\n\n¿cuál es el valor correcto de las constantes $(\\alpha,\\beta)$?",
+  "① $(5/2,-11/4)$\n② $(5/2,-3/2)$\n③ $(2,11/4)$\n④ $(3/2,-9/4)$\n⑤ $(5/2,-1/4)$"
+ ]
+}

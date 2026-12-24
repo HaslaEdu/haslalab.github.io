@@ -1,0 +1,65 @@
+{
+ "1": [
+  "[1-2] Em um dado referencial inercial, três corpos A, B, C, que podem ser tratados como massas puntiformes, estão dispostos em fila como mostra a figura e se movem apenas na direção $\\pm x$. As massas dos três corpos são todas $m$. Os corpos A e B, e os corpos B e C, estão ligados, cada par, por uma mola sem massa de constante elástica $k$, e nenhuma extremidade do sistema está fixa. Despreza-se a resistência do ar, e todas as molas obedecem à lei de Hooke no intervalo de movimento considerado. Escolha um estado em que ambas as molas tenham seus comprimentos naturais, e sejam $x_A$, $x_B$, $x_C$, respectivamente, os deslocamentos dos corpos medidos a partir de suas posições nesse estado.\n{{fig:fig1}}",
+  "No instante $t=0$, os deslocamentos e as velocidades dos três corpos são os seguintes.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nOs três corpos são soltos simultaneamente a partir desse estado. Escolha todas as afirmações corretas em <Opções>. (Suponha $d>0$.)",
+  "**<Opções>**\nㄱ. Para todo $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. O deslocamento do corpo B é $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. No instante em que $x_B(t)$ atinge seu máximo pela primeira vez, $x_A(t)=x_C(t)$.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Em um dado referencial inercial, três corpos A, B, C, que podem ser tratados como massas puntiformes, estão dispostos em fila como mostra a figura e se movem apenas na direção $\\pm x$. As massas dos três corpos são todas $m$. Os corpos A e B, e os corpos B e C, estão ligados, cada par, por uma mola sem massa de constante elástica $k$. Além disso, o corpo A está ligado a uma parede fixa à esquerda por uma mola sem massa de constante elástica $k_A$, com $0<k_A\\ll k$. Despreza-se a resistência do ar, e todas as molas obedecem à lei de Hooke no intervalo de movimento considerado. Tome como estado de referência um estado em que as três molas tenham seus comprimentos naturais, e considere pequenas oscilações em torno desse estado.\n{{fig:fig2}}",
+  "Seja $\\Omega$ a menor frequência angular natural desse sistema; $\\Omega^2$ pode ser expandida como segue.\n\n$$\\Omega^2=q\\frac{k_A}{m}\\left(1+O\\left(\\frac{k_A}{k}\\right)\\right)$$\n\nQual é o valor do coeficiente $q$?",
+  "① $3$\n② $1$\n③ $1/2$\n④ $1/3$\n⑤ $1/6$"
+ ],
+ "3": [
+  "[3-4] Em um dado referencial inercial, uma placa rígida retangular, fina e homogênea, de massa $M$, com largura e altura $2a$ e $2b$, respectivamente, está em repouso. Nesse estado inicial, a posição do centro $O$ da placa é tomada como origem, a direção horizontal da placa como eixo $x$ e a direção vertical como eixo $y$. A placa está no plano $xy$ e o eixo $+z$ é perpendicular à placa. As posições iniciais dos quatro vértices $A$, $B$, $C$, $D$ da placa são as mostradas na figura.\n{{fig:fig3}}",
+  "O ponto $B$ sofre a ação de uma força no sentido $+z$ durante um tempo muito curto, de modo que o momento linear da placa varia de $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Desprezam-se qualquer variação da posição e da orientação da placa e qualquer movimento do ponto de aplicação enquanto o impulso atua. Imediatamente após o impulso, descrevendo os pontos da placa por suas coordenadas $(x,y)$ nesse instante, os pontos cuja velocidade instantânea na direção $z$ é $0$ formam uma reta de equação\n\n$$1+u\\frac{x}{a}+w\\frac{y}{b}=0$$\n\nQuais são os valores das constantes $u$, $w$? (Os momentos de inércia da placa em relação aos eixos $x$ e $y$ que passam por seu centro de massa, imediatamente após o impulso, são $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$, respectivamente.)",
+  "① $u=1$, $w=1$\n② $u=2$, $w=2$\n③ $u=3$, $w=3$\n④ $u=-2$, $w=-2$\n⑤ $u=3$, $w=-3$"
+ ],
+ "4": [
+  "[3-4] Em um dado referencial inercial, uma placa rígida retangular, fina e homogênea, de massa $M$, com largura e altura $2a$ e $2b$, respectivamente, está em repouso. Nesse estado inicial, a posição do centro $O$ da placa é tomada como origem, a direção horizontal da placa como eixo $x$ e a direção vertical como eixo $y$. A placa está no plano $xy$ e o eixo $+z$ é perpendicular à placa. As posições iniciais dos quatro vértices $A$, $B$, $C$, $D$ da placa são as mostradas na figura.\n{{fig:fig4}}",
+  "Na borda superior da placa, o ponto cujas coordenadas $(x,y)$ são $(-a/3,\\,b)$ é chamado $S$. Uma força no sentido $+z$ atua sobre ele durante um tempo muito curto, de modo que o momento linear da placa varia de $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Desprezam-se qualquer variação da posição e da orientação da placa e qualquer movimento do ponto de aplicação enquanto o impulso atua. Imediatamente após o impulso, a energia cinética de rotação da placa em torno de seu centro de massa é $\\gamma\\frac{p^2}{M}$. Qual é o valor da constante $\\gamma$? (Os momentos de inércia da placa em relação aos eixos $x$ e $y$ que passam por seu centro de massa, imediatamente após o impulso, são $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$, respectivamente.)",
+  "① $5/3$\n② $2$\n③ $8/3$\n④ $3$\n⑤ $10/3$"
+ ],
+ "5": [
+  "[5-6] No plano $xy$ ($z=0$) há um plano condutor aterrado infinitamente extenso, do qual se projeta um hemisfério condutor maciço aterrado de raio $R$. O centro do hemisfério saliente coincide com a origem. Uma carga puntiforme $q$ é colocada sobre o eixo $z$ no ponto $(0,0,d)$. A permissividade do vácuo é $\\epsilon_0$, e $q>0$, $d>R$.\n{{fig:fig5}}",
+  "No ponto mais alto $(0,0,R)$ do hemisfério condutor, o módulo da densidade superficial de carga induzida $\\sigma$ pode ser escrito como $\\frac{\\alpha q}{4\\pi}\\frac{\\beta d^2+R^2}{(d^2-R^2)^2}$. Quanto vale $\\alpha\\beta$?",
+  "① $1$\n② $2$\n③ $4$\n④ $6$\n⑤ $8$"
+ ],
+ "6": [
+  "[5-6] No plano $xy$ ($z=0$) há um plano condutor aterrado infinitamente extenso, do qual se projeta um hemisfério condutor maciço aterrado de raio $R$. O centro do hemisfério saliente coincide com a origem. Uma carga puntiforme $q$ é colocada sobre o eixo $z$ no ponto $(0,0,d)$. A permissividade do vácuo é $\\epsilon_0$, e $q>0$, $d>R$.\n{{fig:fig6}}",
+  "Para a carga puntiforme $q$, o módulo $F$ da força elétrica total exercida sobre ela pelo condutor (plano e hemisfério) é escrito como $F=\\frac{\\alpha q^2}{4\\pi\\epsilon_0 R^2}$. Qual é o valor da constante $\\alpha$? (Suponha $d=2R$.)",
+  "① $59/144$\n② $193/1200$\n③ $329/1568$\n④ $477/2500$\n⑤ $737/3600$"
+ ],
+ "7": [
+  "[7-8] Dois trilhos condutores paralelos, infinitamente longos no sentido $+x$, estão a uma distância $L$ um do outro no plano $xy$ ($z=0$), e uma extremidade ($x=0$) está ligada por um resistor de resistência $R$. Um campo magnético $\\vec{B}=B_0e^{-kx}\\hat{z}$ existe em toda a região. Uma barra condutora de massa $M$ pode se mover sem atrito ao longo dos trilhos na direção $x$. ($B_0$, $k$ são constantes positivas.)\n{{fig:fig7}}",
+  "Quando a barra está na posição $x(\\ge 0)$, o fluxo magnético através do circuito fechado formado pelos trilhos condutores, pelo resistor e pela barra é $\\Phi=\\frac{\\alpha B_0L}{k}(1-e^{-kx})$. Se a barra fosse puxada de modo a continuar se movendo no sentido $+x$ com velocidade constante $v$, o módulo da corrente $I$ induzida no circuito seria $I=\\frac{\\beta B_0Lv}{R}e^{-kx}$. Qual é o valor de $\\alpha\\beta$?",
+  "① $1/4$\n② $1/2$\n③ $1$\n④ $2$\n⑤ $4$"
+ ],
+ "8": [
+  "[7-8] Dois trilhos condutores paralelos, infinitamente longos no sentido $+x$, estão a uma distância $L$ um do outro no plano $xy$ ($z=0$), e uma extremidade ($x=0$) está ligada por um resistor de resistência $R$. Um campo magnético $\\vec{B}=B_0e^{-kx}\\hat{z}$ existe em toda a região. Uma barra condutora de massa $M$ pode se mover sem atrito ao longo dos trilhos na direção $x$. ($B_0$, $k$ são constantes positivas.)\n{{fig:fig8}}",
+  "Em $t=0$ a barra tem as condições iniciais $x=0,\\ v=v_0$ e, depois de um tempo suficientemente longo, ela para. Sua coordenada $x$ nesse momento é $x_f=\\frac{\\alpha}{k}\\ln\\left(\\frac{B_0^2L^2-\\beta kRMv_0}{B_0^2L^2}\\right)$. Qual é o valor de $\\alpha\\beta$? ($B_0^2L^2$ é suficientemente maior que $kRMv_0$.)",
+  "① $-2$\n② $-1$\n③ $-1/2$\n④ $1$\n⑤ $2$"
+ ],
+ "9": [
+  "[9-10] Uma partícula de massa $m$ em um espaço unidimensional está sujeita a um potencial delta atrativo da forma $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ é a constante de Planck, e $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Quais das afirmações em <Opções> sobre o estado ligado desse sistema estão corretas? Escolha todas.",
+  "**<Opções>**\nㄱ. Esse sistema tem um único estado ligado, cujo autovalor de energia é $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. A função de onda do estado ligado $\\psi(x)$ e sua derivada primeira são contínuas em todo $x$.\nㄷ. Se o potencial fosse repulsivo ($\\alpha<0$), não haveria função de onda de estado ligado normalizável.",
+  "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "10": [
+  "[9-10] Uma partícula de massa $m$ em um espaço unidimensional está sujeita a um potencial delta atrativo da forma $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ é a constante de Planck, e $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Considere uma situação de espalhamento em que a partícula incide pela esquerda ($x<0$). Quando a energia da partícula incidente é $E=\\frac{m\\alpha^2}{2\\hbar^2}$, qual é a probabilidade de a partícula ser transmitida através da região do potencial?",
+  "① $0$\n② $1/4$\n③ $1/3$\n④ $1/2$\n⑤ $1$"
+ ],
+ "11": [
+  "[11-12] Há dois corpos A e B. Cada corpo está internamente em equilíbrio térmico em todos os estados considerados, e a capacidade térmica de cada corpo depende da temperatura absoluta $T$ como $C(T)=\\gamma T$ $(\\gamma>0)$. Não ocorre transição de fase no intervalo de temperatura considerado, e o volume e a composição de cada corpo permanecem constantes. Quando a temperatura varia infinitesimalmente ao longo de estados de equilíbrio, as variações da energia interna e da entropia de cada corpo são\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nrespectivamente. As temperaturas iniciais dos dois corpos são\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig11}}\nOs dois corpos são postos em contato térmico direto, como mostra a figura. O sistema combinado dos dois corpos não troca calor com a vizinhança, e despreza-se a capacidade térmica do contato. Depois de um tempo suficientemente longo, os dois corpos atingem a mesma temperatura, chamada $T_f$. Seja $\\Delta S_{tot}$ a variação total de entropia dos dois corpos. Qual opção dá corretamente $T_f/T_0$ e $\\Delta S_{tot}/(\\gamma T_0)$, nessa ordem?",
+  "① $4$, $0$\n② $4$, $2$\n③ $5$, $0$\n④ $5$, $2$\n⑤ $5$, $4$"
+ ],
+ "12": [
+  "[11-12] Há dois corpos A e B. Cada corpo está internamente em equilíbrio térmico em todos os estados considerados, e a capacidade térmica de cada corpo depende da temperatura absoluta $T$ como $C(T)=\\gamma T$ $(\\gamma>0)$. Não ocorre transição de fase no intervalo de temperatura considerado, e o volume e a composição de cada corpo permanecem constantes. Quando a temperatura varia infinitesimalmente ao longo de estados de equilíbrio, as variações da energia interna e da entropia de cada corpo são\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nrespectivamente. As temperaturas iniciais dos dois corpos são\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig12}}\nUma máquina térmica que opera ciclicamente é ligada entre os dois corpos. A máquina troca calor com os dois corpos e volta ao seu estado inicial quando todo o processo termina. O sistema combinado dos dois corpos e da máquina não troca calor com a vizinhança, e não se supõe de antemão que o processo seja reversível. A máquina é operada até que as temperaturas dos dois corpos se igualem; então todo o processo termina e a máquina voltou ao seu estado inicial. Seja $T_*$ a temperatura nesse momento e $W$ ($W\\ge 0$) o trabalho realizado pela máquina sobre o exterior. Quais das afirmações em <Opções> estão corretas? Escolha todas.",
+  "**<Opções>**\nㄱ. Para todo processo possível, $T_*\\ge 4T_0$.\nㄴ. O trabalho realizado pela máquina sobre o exterior satisfaz $W\\le 9\\gamma T_0^2$.\nㄷ. Quando $W=9\\gamma T_0^2$, não há geração de entropia em todo o processo.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ]
+}

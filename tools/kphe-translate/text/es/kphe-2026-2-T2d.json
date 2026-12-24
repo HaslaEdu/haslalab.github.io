@@ -1,0 +1,65 @@
+{
+ "1": [
+  "[1-2] En un sistema de referencia inercial dado, tres cuerpos A, B, C que pueden tratarse como masas puntuales están colocados en fila como se muestra en la figura y se mueven solo en la dirección $\\pm x$. Las masas de los tres cuerpos son todas $m$. Los cuerpos A y B, y los cuerpos B y C, están unidos cada par por un resorte sin masa de constante elástica $k$, y ninguno de los extremos del sistema está fijo. Se desprecia la resistencia del aire, y todos los resortes cumplen la ley de Hooke en el intervalo de movimiento considerado. Elíjase un estado en el que ambos resortes tienen su longitud natural, y sean $x_A$, $x_B$, $x_C$, respectivamente, los desplazamientos de los cuerpos medidos desde sus posiciones en ese estado.\n{{fig:fig1}}",
+  "En el instante $t=0$, los desplazamientos y las velocidades de los tres cuerpos son los siguientes.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nLos tres cuerpos se sueltan simultáneamente desde este estado. Elija todas las afirmaciones correctas de <Opciones>. (Supóngase $d>0$.)",
+  "**<Opciones>**\nㄱ. Para todo $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. El desplazamiento del cuerpo B es $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. En el instante en que $x_B(t)$ alcanza por primera vez su máximo, $x_A(t)=x_C(t)$.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] En un sistema de referencia inercial dado, tres cuerpos A, B, C que pueden tratarse como masas puntuales están colocados en fila como se muestra en la figura y se mueven solo en la dirección $\\pm x$. Las masas de los tres cuerpos son todas $m$. Los cuerpos A y B, y los cuerpos B y C, están unidos cada par por un resorte sin masa de constante elástica $k$. Además, el cuerpo A está unido a una pared fija situada a la izquierda mediante un resorte sin masa de constante elástica $k_A$, con $0<k_A\\ll k$. Se desprecia la resistencia del aire, y todos los resortes cumplen la ley de Hooke en el intervalo de movimiento considerado. Tómese como estado de referencia un estado en el que los tres resortes tienen su longitud natural, y considérense pequeñas oscilaciones en torno a este estado.\n{{fig:fig2}}",
+  "Sea $\\Omega$ la menor frecuencia angular natural de este sistema; $\\Omega^2$ puede desarrollarse como sigue.\n\n$$\\Omega^2=q\\frac{k_A}{m}\\left(1+O\\left(\\frac{k_A}{k}\\right)\\right)$$\n\n¿Cuál es el valor del coeficiente $q$?",
+  "① $3$\n② $1$\n③ $1/2$\n④ $1/3$\n⑤ $1/6$"
+ ],
+ "3": [
+  "[3-4] En un sistema de referencia inercial dado, una placa rígida rectangular, delgada y uniforme de masa $M$, de anchura $2a$ y altura $2b$, está en reposo. En este estado inicial, la posición del centro $O$ de la placa se toma como origen, la dirección horizontal de la placa como eje $x$ y la dirección vertical como eje $y$. La placa está en el plano $xy$ y el eje $+z$ es perpendicular a la placa. Las posiciones iniciales de las cuatro esquinas $A$, $B$, $C$, $D$ de la placa son las que se muestran en la figura.\n{{fig:fig3}}",
+  "Sobre el punto $B$ actúa una fuerza en la dirección $+z$ durante un tiempo muy corto, de modo que la cantidad de movimiento lineal de la placa cambia en $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Se desprecian cualquier cambio de posición y orientación de la placa y cualquier movimiento del punto de aplicación mientras actúa el impulso. Justo después del impulso, describiendo los puntos de la placa por sus coordenadas $(x,y)$ en ese instante, los puntos cuya velocidad instantánea en la dirección $z$ es $0$ forman una recta de ecuación\n\n$$1+u\\frac{x}{a}+w\\frac{y}{b}=0$$\n\n¿Cuáles son los valores de las constantes $u$, $w$? (Los momentos de inercia de la placa respecto a los ejes $x$ e $y$ que pasan por su centro de masas justo después del impulso son $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$, respectivamente.)",
+  "① $u=1$, $w=1$\n② $u=2$, $w=2$\n③ $u=3$, $w=3$\n④ $u=-2$, $w=-2$\n⑤ $u=3$, $w=-3$"
+ ],
+ "4": [
+  "[3-4] En un sistema de referencia inercial dado, una placa rígida rectangular, delgada y uniforme de masa $M$, de anchura $2a$ y altura $2b$, está en reposo. En este estado inicial, la posición del centro $O$ de la placa se toma como origen, la dirección horizontal de la placa como eje $x$ y la dirección vertical como eje $y$. La placa está en el plano $xy$ y el eje $+z$ es perpendicular a la placa. Las posiciones iniciales de las cuatro esquinas $A$, $B$, $C$, $D$ de la placa son las que se muestran en la figura.\n{{fig:fig4}}",
+  "En el borde superior de la placa, el punto cuyas coordenadas $(x,y)$ son $(-a/3,\\,b)$ se denomina $S$. Sobre él actúa una fuerza en la dirección $+z$ durante un tiempo muy corto, de modo que la cantidad de movimiento lineal de la placa cambia en $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Se desprecian cualquier cambio de posición y orientación de la placa y cualquier movimiento del punto de aplicación mientras actúa el impulso. Justo después del impulso, la energía cinética de rotación de la placa respecto a su centro de masas es $\\gamma\\frac{p^2}{M}$. ¿Cuál es el valor de la constante $\\gamma$? (Los momentos de inercia de la placa respecto a los ejes $x$ e $y$ que pasan por su centro de masas justo después del impulso son $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$, respectivamente.)",
+  "① $5/3$\n② $2$\n③ $8/3$\n④ $3$\n⑤ $10/3$"
+ ],
+ "5": [
+  "[5-6] En el plano $xy$ ($z=0$) hay un plano conductor conectado a tierra de extensión infinita, del que sobresale una semiesfera conductora maciza de radio $R$, también conectada a tierra. El centro de la semiesfera que sobresale coincide con el origen. Se coloca una carga puntual $q$ sobre el eje $z$, en el punto $(0,0,d)$. La permitividad del vacío es $\\epsilon_0$, y $q>0$, $d>R$.\n{{fig:fig5}}",
+  "En el punto más alto $(0,0,R)$ de la semiesfera conductora, el módulo de la densidad superficial de carga inducida $\\sigma$ puede escribirse como $\\frac{\\alpha q}{4\\pi}\\frac{\\beta d^2+R^2}{(d^2-R^2)^2}$. ¿Cuánto vale $\\alpha\\beta$?",
+  "① $1$\n② $2$\n③ $4$\n④ $6$\n⑤ $8$"
+ ],
+ "6": [
+  "[5-6] En el plano $xy$ ($z=0$) hay un plano conductor conectado a tierra de extensión infinita, del que sobresale una semiesfera conductora maciza de radio $R$, también conectada a tierra. El centro de la semiesfera que sobresale coincide con el origen. Se coloca una carga puntual $q$ sobre el eje $z$, en el punto $(0,0,d)$. La permitividad del vacío es $\\epsilon_0$, y $q>0$, $d>R$.\n{{fig:fig6}}",
+  "Para la carga puntual $q$, el módulo $F$ de la fuerza eléctrica total que ejerce sobre ella el conductor (plano y semiesfera) se escribe como $F=\\frac{\\alpha q^2}{4\\pi\\epsilon_0 R^2}$. ¿Cuál es el valor de la constante $\\alpha$? (Supóngase $d=2R$.)",
+  "① $59/144$\n② $193/1200$\n③ $329/1568$\n④ $477/2500$\n⑤ $737/3600$"
+ ],
+ "7": [
+  "[7-8] Dos raíles conductores paralelos, infinitamente largos en la dirección $+x$, están separados una distancia $L$ en el plano $xy$ ($z=0$), y un extremo ($x=0$) está conectado mediante una resistencia de valor $R$. En toda la región existe un campo magnético $\\vec{B}=B_0e^{-kx}\\hat{z}$. Una varilla conductora de masa $M$ puede moverse sin rozamiento a lo largo de los raíles en la dirección $x$. ($B_0$, $k$ son constantes positivas.)\n{{fig:fig7}}",
+  "Cuando la varilla está en la posición $x(\\ge 0)$, el flujo magnético a través del circuito cerrado formado por los raíles conductores, la resistencia y la varilla es $\\Phi=\\frac{\\alpha B_0L}{k}(1-e^{-kx})$. Si se tirara de la varilla de modo que siguiera moviéndose en la dirección $+x$ con rapidez constante $v$, el módulo de la corriente $I$ inducida en el circuito sería $I=\\frac{\\beta B_0Lv}{R}e^{-kx}$. ¿Cuál es el valor de $\\alpha\\beta$?",
+  "① $1/4$\n② $1/2$\n③ $1$\n④ $2$\n⑤ $4$"
+ ],
+ "8": [
+  "[7-8] Dos raíles conductores paralelos, infinitamente largos en la dirección $+x$, están separados una distancia $L$ en el plano $xy$ ($z=0$), y un extremo ($x=0$) está conectado mediante una resistencia de valor $R$. En toda la región existe un campo magnético $\\vec{B}=B_0e^{-kx}\\hat{z}$. Una varilla conductora de masa $M$ puede moverse sin rozamiento a lo largo de los raíles en la dirección $x$. ($B_0$, $k$ son constantes positivas.)\n{{fig:fig8}}",
+  "En $t=0$ la varilla tiene las condiciones iniciales $x=0,\\ v=v_0$, y al cabo de un tiempo suficientemente largo queda en reposo. Su coordenada $x$ es entonces $x_f=\\frac{\\alpha}{k}\\ln\\left(\\frac{B_0^2L^2-\\beta kRMv_0}{B_0^2L^2}\\right)$. ¿Cuál es el valor de $\\alpha\\beta$? ($B_0^2L^2$ es suficientemente mayor que $kRMv_0$.)",
+  "① $-2$\n② $-1$\n③ $-1/2$\n④ $1$\n⑤ $2$"
+ ],
+ "9": [
+  "[9-10] Una partícula de masa $m$ en un espacio unidimensional está sometida a un potencial delta atractivo de la forma $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ es la constante de Planck, y $\\hbar=\\frac{h}{2\\pi}$.)",
+  "¿Cuáles de las afirmaciones de <Opciones> sobre el estado ligado de este sistema son correctas? Elija todas.",
+  "**<Opciones>**\nㄱ. Este sistema tiene un único estado ligado, cuyo valor propio de la energía es $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. La función de onda del estado ligado $\\psi(x)$ y su primera derivada son continuas en todo $x$.\nㄷ. Si el potencial fuera repulsivo ($\\alpha<0$), no existiría ninguna función de onda de estado ligado normalizable.",
+  "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "10": [
+  "[9-10] Una partícula de masa $m$ en un espacio unidimensional está sometida a un potencial delta atractivo de la forma $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ es la constante de Planck, y $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Considere una situación de dispersión en la que la partícula incide desde la izquierda ($x<0$). Cuando la energía de la partícula incidente es $E=\\frac{m\\alpha^2}{2\\hbar^2}$, ¿cuál es la probabilidad de que la partícula se transmita a través de la región del potencial?",
+  "① $0$\n② $1/4$\n③ $1/3$\n④ $1/2$\n⑤ $1$"
+ ],
+ "11": [
+  "[11-12] Hay dos cuerpos A y B. Cada cuerpo está internamente en equilibrio térmico en todos los estados considerados, y la capacidad calorífica de cada cuerpo depende de la temperatura absoluta $T$ como $C(T)=\\gamma T$ $(\\gamma>0)$. En el intervalo de temperaturas considerado no se produce ninguna transición de fase, y el volumen y la composición de cada cuerpo permanecen constantes. Cuando la temperatura varía infinitesimalmente a lo largo de estados de equilibrio, las variaciones de energía interna y de entropía de cada cuerpo son\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nrespectivamente. Las temperaturas iniciales de los dos cuerpos son\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig11}}\nLos dos cuerpos se ponen en contacto térmico directo como se muestra en la figura. El sistema conjunto de los dos cuerpos no intercambia calor con el entorno, y se desprecia la capacidad calorífica del contacto. Al cabo de un tiempo suficientemente largo los dos cuerpos alcanzan la misma temperatura, que se denomina $T_f$. Sea $\\Delta S_{tot}$ la variación total de entropía de los dos cuerpos. ¿Qué opción da correctamente $T_f/T_0$ y $\\Delta S_{tot}/(\\gamma T_0)$, en este orden?",
+  "① $4$, $0$\n② $4$, $2$\n③ $5$, $0$\n④ $5$, $2$\n⑤ $5$, $4$"
+ ],
+ "12": [
+  "[11-12] Hay dos cuerpos A y B. Cada cuerpo está internamente en equilibrio térmico en todos los estados considerados, y la capacidad calorífica de cada cuerpo depende de la temperatura absoluta $T$ como $C(T)=\\gamma T$ $(\\gamma>0)$. En el intervalo de temperaturas considerado no se produce ninguna transición de fase, y el volumen y la composición de cada cuerpo permanecen constantes. Cuando la temperatura varía infinitesimalmente a lo largo de estados de equilibrio, las variaciones de energía interna y de entropía de cada cuerpo son\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nrespectivamente. Las temperaturas iniciales de los dos cuerpos son\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig12}}\nEntre los dos cuerpos se conecta un motor térmico que funciona cíclicamente. El motor intercambia calor con los dos cuerpos y vuelve a su estado inicial cuando termina todo el proceso. El sistema conjunto de los dos cuerpos y el motor no intercambia calor con el entorno, y no se supone de antemano que el proceso sea reversible. El motor funciona hasta que las temperaturas de los dos cuerpos se igualan; entonces termina todo el proceso y el motor ha vuelto a su estado inicial. Sea $T_*$ la temperatura en ese momento y $W$ ($W\\ge 0$) el trabajo realizado por el motor sobre el exterior. ¿Cuáles de las afirmaciones de <Opciones> son correctas? Elija todas.",
+  "**<Opciones>**\nㄱ. Para todo proceso posible, $T_*\\ge 4T_0$.\nㄴ. El trabajo realizado por el motor sobre el exterior cumple $W\\le 9\\gamma T_0^2$.\nㄷ. Cuando $W=9\\gamma T_0^2$, no se genera entropía en todo el proceso.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ]
+}

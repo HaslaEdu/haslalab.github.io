@@ -1,0 +1,66 @@
+{
+ "1": [
+  "[1-2] Um aro circular fino de raio $R$ está em um plano vertical e, como mostra a figura, gira com velocidade angular constante $\\Omega$ em torno de um diâmetro paralelo à direção da gravidade. Uma pequena conta de massa $m$, que pode ser tratada como uma massa puntiforme, move-se sem atrito ao longo da circunferência do aro. Suponha que o movimento da conta não afete a rotação do aro.\n{{fig:fig1}}",
+  "No referencial que gira com o aro, a posição da conta é descrita pelo ângulo $\\theta$ indicado na figura, em que $\\theta=0$ é o ponto mais baixo do aro (o mesmo que $\\theta=2\\pi$). O movimento da conta é então descrito pela seguinte lagrangiana (a aceleração da gravidade $g$ é uma constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Quais das afirmações em <Opções> estão corretas? Escolha todas. (Aqui, um ponto de equilíbrio é uma posição em que, se a conta for colocada ali no referencial em rotação com $\\dot\\theta=0$, esse estado se mantém. Um ponto de equilíbrio estável é um ponto de equilíbrio ao qual a conta tende a voltar quando é empurrada muito levemente.)",
+  "**<Opções>**\nㄱ. Se o valor $H$ da hamiltoniana para a lagrangiana dada for maior que $mgR$, é possível um movimento em que a conta passe pelo ponto mais alto do aro.\nㄴ. Para $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ é um ponto de equilíbrio estável.\nㄷ. Quando $\\Omega>\\sqrt{2g/R}$, existe um ponto de equilíbrio estável diferente de $\\theta=0$, e sua posição $\\theta_0$ satisfaz $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Um aro circular fino de raio $R$ está em um plano vertical e, como mostra a figura, gira com velocidade angular constante $\\Omega$ em torno de um diâmetro paralelo à direção da gravidade. Uma pequena conta de massa $m$, que pode ser tratada como uma massa puntiforme, move-se sem atrito ao longo da circunferência do aro. Suponha que o movimento da conta não afete a rotação do aro.\n{{fig:fig2}}",
+  "No referencial que gira com o aro, a posição da conta é descrita pelo ângulo $\\theta$ indicado na figura, em que $\\theta=0$ é o ponto mais baixo do aro (o mesmo que $\\theta=2\\pi$). O movimento da conta é então descrito pela seguinte lagrangiana (a aceleração da gravidade $g$ é uma constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Quando a velocidade angular do aro satisfaz $\\Omega^2R=3g$, para os movimentos em que a conta nunca pode chegar a $\\theta=0$, o intervalo do valor $H$ da hamiltoniana pode ser escrito como\n\n$$a\\le H<b$$\n\nDetermine o valor de $(b-a)/(mgR)$.",
+  "① $1/4$\n② $1/6$\n③ $2/9$\n④ $2/3$\n⑤ $1/9$"
+ ],
+ "3": [
+  "[3-4] Uma estrela esférica de massa $M$ e raio $R$ está em repouso. Fora da estrela, uma pequena nave espacial de tamanho desprezível (massa $m$) move-se apenas sob a ação da gravidade da estrela. Desprezam-se o atrito e os efeitos relativísticos sobre o movimento da nave e, como $m\\ll M$, despreza-se também o movimento da estrela. Suficientemente longe da estrela, o potencial gravitacional pode ser tomado como $0$, e ali a trajetória da nave é praticamente uma reta percorrida com velocidade constante. Considere uma nave que se aproxima da estrela com velocidade $v_\\infty$ a grande distância. Essa velocidade é dada por\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\nem que $G$ é a constante gravitacional. A menor distância entre a trajetória retilínea a grande distância e o centro da estrela é chamada parâmetro de impacto $b$.",
+  "O parâmetro de impacto máximo para o qual essa nave atinge a superfície da estrela é\n\n$$b_{\\mathrm{max}}=\\alpha R$$\n\nDetermine o valor da constante $\\alpha^2$.",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "4": [
+  "[3-4] Uma estrela esférica de massa $M$ e raio $R$ está em repouso. Fora da estrela, uma pequena nave espacial de tamanho desprezível (massa $m$) move-se apenas sob a ação da gravidade da estrela. Desprezam-se o atrito e os efeitos relativísticos sobre o movimento da nave e, como $m\\ll M$, despreza-se também o movimento da estrela. Suficientemente longe da estrela, o potencial gravitacional pode ser tomado como $0$, e ali a trajetória da nave é praticamente uma reta percorrida com velocidade constante. Considere uma nave que se aproxima da estrela com velocidade $v_\\infty$ a grande distância. Essa velocidade é dada por\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\nem que $G$ é a constante gravitacional. A menor distância entre a trajetória retilínea a grande distância e o centro da estrela é chamada parâmetro de impacto $b$.",
+  "No momento em que uma nave com parâmetro de impacto $b=2\\sqrt{2}R$ está mais próxima da estrela, aplica-se um empuxo oposto à sua direção de movimento, de modo que sua velocidade passa imediatamente a ser\n\n$$v'=\\frac{\\sqrt{3}}{2}v_\\infty$$\n\nComo o empuxo atua instantaneamente, suponha que a posição da nave não mude nesse momento e que apenas o módulo da velocidade mude, mantendo-se a direção da velocidade. Logo depois, a nave volta a orbitar a estrela sob a ação da gravidade, com período orbital\n\n$$T=4\\pi\\beta\\sqrt{\\frac{R^3}{GM}}$$\n\nQual é o valor da constante $\\beta$?",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "5": [
+  "[5-6] Uma casca esférica isolante fina de raio $R$ tem uma carga $Q$ distribuída uniformemente. A esfera gira em torno do eixo $+\\hat z$ com velocidade angular constante $\\omega$.",
+  "Fora da casca ($r>R$), seja $\\vec B_{out}$ o campo magnético produzido por essa casca. Em $r=X$, qual é o valor de $\\frac{12\\pi X^3}{\\mu_0QR^2w}B_{out}$?\n(Aqui $B_{out}=|\\vec B_{out}|$, $\\mu_0$ é a permeabilidade do vácuo, $r$ é a distância ao centro da esfera, e $X\\gg R$.)",
+  "① 0\n② 1\n③ 2\n④ 3\n⑤ 4"
+ ],
+ "6": [
+  "[5-6] Uma casca esférica isolante fina de raio $R$ tem uma carga $Q$ distribuída uniformemente. A esfera gira em torno do eixo $+\\hat z$ com velocidade angular constante $\\omega$.",
+  "Quando essa casca é colocada em um campo magnético externo uniforme $\\vec B_{ext}=B_0\\hat x$, seja $\\tau$ o módulo do torque sobre a casca. Quanto vale $\\frac{30\\tau}{QR\\omega B_0}$?\n(Suponha que a velocidade angular não mude quando a casca é colocada no campo magnético externo.)",
+  "① $6R$\n② $10R$\n③ 6\n④ 10\n⑤ 15"
+ ],
+ "7": [
+  "[7-8] Sobre o plano $xy$ há uma placa isolante de espessura $a$ e área infinita. A densidade de carga dentro da placa está distribuída ao longo do eixo $z$ como $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, e fora da placa ($z<0,\\ z>a$) há vácuo.",
+  "Em uma posição arbitrária $(x,y,z)$ do espaço, seja $\\vec E(x,y,z)$ o campo elétrico.\nCom $\\vec E_s=\\vec E(2a,2a,2a)+\\vec E(0,0,\\frac{a}{2})+\\vec E(2a,2a,-2a)$, quanto vale $\\frac{4\\epsilon_0}{\\rho_0a}\\vec E_s\\cdot\\hat z$?\n(Aqui $\\epsilon_0$ é a permissividade do vácuo.)",
+  "① $-1$\n② $-1/2$\n③ 0\n④ $1/2$\n⑤ 1"
+ ],
+ "8": [
+  "[7-8] Sobre o plano $xy$ há uma placa isolante de espessura $a$ e área infinita. A densidade de carga dentro da placa está distribuída ao longo do eixo $z$ como $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, e fora da placa ($z<0,\\ z>a$) há vácuo.",
+  "Dentro da placa ($0\\le z\\le a$), em uma posição arbitrária $(x,y,z)$, seja $u_e(x,y,z)$ a densidade de energia eletrostática. Tomando o potencial em $z=0$ como $V(0)=0$, seja $V(z)$ a função potencial dentro da placa. Quais das afirmações em <Opções> estão corretas? Escolha todas.\n(Aqui $\\epsilon_0$ é a permissividade do vácuo.)",
+  "**<Opções>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "9": [
+  "[9-10] Uma partícula de massa $m$ está confinada em um poço de potencial infinito esférico tridimensional, no qual o potencial é 0 dentro de uma região esférica de raio $a$ e infinito fora dela, como abaixo.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Seja $E_1=\\alpha\\frac{\\hbar^2\\pi^2}{ma^2}$ a energia do estado fundamental. Quanto vale $|\\alpha|$?",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "10": [
+  "[9-10] Uma partícula de massa $m$ está confinada em um poço de potencial infinito esférico tridimensional, no qual o potencial é 0 dentro de uma região esférica de raio $a$ e infinito fora dela, como abaixo.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Na parte central desse poço há, além disso, o seguinte potencial perturbador.\n\n$$V_1(r)=\\begin{cases}V_0 & (0<r<a/2)\\\\ 0 & (a/2<r<a)\\end{cases}$$\n\nQuando $|V_0|\\ll E_1$, a energia do estado fundamental aproximada em primeira ordem em $V_0$ é $E_1+\\beta V_0$. Quanto vale $|\\beta|$?\n(Aqui $E_1$ é a energia do estado fundamental sem o potencial perturbador.)",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "11": [
+  "[11-12] Suponha que 1 mol de um gás satisfaça a seguinte equação de estado.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nAqui $R$ é a constante dos gases, $a$ é uma constante e $V$ é o volume de 1 mol do gás. Todos os processos são considerados apenas em estados com $T>0$ e $P>0$. O trabalho sobre esse gás é realizado apenas por variação de volume (simples compressão e expansão), e o trabalho realizado pelo gás em uma variação infinitesimal de volume $dV$ é tomado como $\\delta W=P\\,dV$. Para a energia interna $U=U(V,T)$ do gás, a capacidade térmica molar a volume constante é constante:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Se\n\n$$\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\alpha\\frac{a}{V^2}+\\beta\\frac{RT}{V}$$\n\nqual é o valor correto das constantes $(\\alpha,\\beta)$?",
+  "① $(1,0)$\n② $(0,1)$\n③ $(1,1)$\n④ $(-1,1)$\n⑤ $(2,1)$"
+ ],
+ "12": [
+  "[11-12] Suponha que 1 mol de um gás satisfaça a seguinte equação de estado.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nAqui $R$ é a constante dos gases, $a$ é uma constante e $V$ é o volume de 1 mol do gás. Todos os processos são considerados apenas em estados com $T>0$ e $P>0$. O trabalho sobre esse gás é realizado apenas por variação de volume (simples compressão e expansão), e o trabalho realizado pelo gás em uma variação infinitesimal de volume $dV$ é tomado como $\\delta W=P\\,dV$. Para a energia interna $U=U(V,T)$ do gás, a capacidade térmica molar a volume constante é constante:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "O estado inicial é $(V_1,T_1)$, e a pressão inicial correspondente é $P_1=P(V_1,T_1)$. O gás é expandido em um processo isobárico reversível, mantendo a pressão em $P_1$, até que seu volume aumente para $V_2=2V_1$. Seja $Q$ o calor transferido ao gás nesse processo. Escrevendo\n\n$$Q=\\alpha RT_1+\\beta\\frac{a}{V_1}$$\n\nqual é o valor correto das constantes $(\\alpha,\\beta)$?",
+  "① $(5/2,-11/4)$\n② $(5/2,-3/2)$\n③ $(2,11/4)$\n④ $(3/2,-9/4)$\n⑤ $(5/2,-1/4)$"
+ ]
+}

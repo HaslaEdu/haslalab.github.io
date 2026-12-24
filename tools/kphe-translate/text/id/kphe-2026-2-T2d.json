@@ -1,0 +1,65 @@
+{
+ "1": [
+  "[1-2] Dalam suatu kerangka inersia, tiga benda A, B, C yang dapat dianggap sebagai massa titik disusun berjajar seperti pada gambar dan hanya bergerak ke arah $\\pm x$. Massa ketiga benda semuanya $m$. Benda A dan B, serta benda B dan C, masing-masing dihubungkan oleh pegas tak bermassa dengan konstanta pegas $k$, dan kedua ujung sistem tidak dipasang tetap. Hambatan udara diabaikan, dan semua pegas memenuhi hukum Hooke dalam rentang gerak yang ditinjau. Pilih keadaan ketika kedua pegas memiliki panjang alaminya, dan misalkan simpangan benda-benda yang diukur dari posisinya dalam keadaan ini berturut-turut adalah $x_A$, $x_B$, $x_C$.\n{{fig:fig1}}",
+  "Pada saat $t=0$, simpangan dan kecepatan ketiga benda adalah sebagai berikut.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nKetiga benda dilepaskan bersamaan dari keadaan ini. Pilih semua pernyataan yang benar dari <Pilihan>. (Anggaplah $d>0$.)",
+  "**<Pilihan>**\nㄱ. Untuk semua $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. Simpangan benda B adalah $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. Pada saat $x_B(t)$ pertama kali mencapai maksimumnya, $x_A(t)=x_C(t)$.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Dalam suatu kerangka inersia, tiga benda A, B, C yang dapat dianggap sebagai massa titik disusun berjajar seperti pada gambar dan hanya bergerak ke arah $\\pm x$. Massa ketiga benda semuanya $m$. Benda A dan B, serta benda B dan C, masing-masing dihubungkan oleh pegas tak bermassa dengan konstanta pegas $k$. Selain itu, benda A dihubungkan ke dinding tetap di sebelah kiri oleh pegas tak bermassa dengan konstanta pegas $k_A$, dengan $0<k_A\\ll k$. Hambatan udara diabaikan, dan semua pegas memenuhi hukum Hooke dalam rentang gerak yang ditinjau. Ambil keadaan ketika ketiga pegas memiliki panjang alaminya sebagai keadaan acuan, dan tinjau osilasi kecil di sekitar keadaan ini.\n{{fig:fig2}}",
+  "Misalkan $\\Omega$ adalah frekuensi sudut alami terkecil sistem ini; $\\Omega^2$ dapat diekspansikan sebagai berikut.\n\n$$\\Omega^2=q\\frac{k_A}{m}\\left(1+O\\left(\\frac{k_A}{k}\\right)\\right)$$\n\nBerapakah nilai koefisien $q$?",
+  "① $3$\n② $1$\n③ $1/2$\n④ $1/3$\n⑤ $1/6$"
+ ],
+ "3": [
+  "[3-4] Dalam suatu kerangka inersia, sebuah pelat tegar tipis persegi panjang homogen bermassa $M$ dengan lebar dan tinggi berturut-turut $2a$ dan $2b$ dalam keadaan diam. Dalam keadaan awal ini, posisi pusat $O$ pelat diambil sebagai titik asal, arah horizontal pelat sebagai sumbu-$x$, dan arah vertikal sebagai sumbu-$y$. Pelat terletak pada bidang-$xy$ dan sumbu-$+z$ tegak lurus pelat. Posisi awal keempat sudut pelat $A$, $B$, $C$, $D$ seperti pada gambar.\n{{fig:fig3}}",
+  "Titik $B$ dikenai gaya ke arah $+z$ dalam waktu yang sangat singkat, sehingga momentum linear pelat berubah sebesar $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Abaikan perubahan posisi dan orientasi pelat serta gerak titik tangkap selama impuls bekerja. Sesaat setelah impuls, nyatakan titik-titik pada pelat dengan koordinatnya $(x,y)$ pada saat itu; titik-titik yang kecepatan sesaatnya ke arah $z$ bernilai $0$ membentuk garis lurus dengan persamaan\n\n$$1+u\\frac{x}{a}+w\\frac{y}{b}=0$$\n\nBerapakah nilai konstanta $u$, $w$? (Momen inersia pelat terhadap sumbu-$x$ dan sumbu-$y$ yang melalui pusat massanya sesaat setelah impuls berturut-turut adalah $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$.)",
+  "① $u=1$, $w=1$\n② $u=2$, $w=2$\n③ $u=3$, $w=3$\n④ $u=-2$, $w=-2$\n⑤ $u=3$, $w=-3$"
+ ],
+ "4": [
+  "[3-4] Dalam suatu kerangka inersia, sebuah pelat tegar tipis persegi panjang homogen bermassa $M$ dengan lebar dan tinggi berturut-turut $2a$ dan $2b$ dalam keadaan diam. Dalam keadaan awal ini, posisi pusat $O$ pelat diambil sebagai titik asal, arah horizontal pelat sebagai sumbu-$x$, dan arah vertikal sebagai sumbu-$y$. Pelat terletak pada bidang-$xy$ dan sumbu-$+z$ tegak lurus pelat. Posisi awal keempat sudut pelat $A$, $B$, $C$, $D$ seperti pada gambar.\n{{fig:fig4}}",
+  "Pada tepi atas pelat, titik yang koordinatnya $(x,y)$ adalah $(-a/3,\\,b)$ disebut $S$. Gaya ke arah $+z$ bekerja padanya dalam waktu yang sangat singkat, sehingga momentum linear pelat berubah sebesar $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Abaikan perubahan posisi dan orientasi pelat serta gerak titik tangkap selama impuls bekerja. Sesaat setelah impuls, energi kinetik rotasi pelat terhadap pusat massanya adalah $\\gamma\\frac{p^2}{M}$. Berapakah nilai konstanta $\\gamma$? (Momen inersia pelat terhadap sumbu-$x$ dan sumbu-$y$ yang melalui pusat massanya sesaat setelah impuls berturut-turut adalah $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$.)",
+  "① $5/3$\n② $2$\n③ $8/3$\n④ $3$\n⑤ $10/3$"
+ ],
+ "5": [
+  "[5-6] Pada bidang-$xy$ ($z=0$) terdapat bidang konduktor yang dibumikan dan luasnya tak berhingga, dari bidang itu menonjol sebuah setengah bola konduktor pejal yang dibumikan dengan jari-jari $R$. Pusat setengah bola yang menonjol berimpit dengan titik asal. Sebuah muatan titik $q$ diletakkan pada sumbu-$z$ di titik $(0,0,d)$. Permitivitas ruang hampa adalah $\\epsilon_0$, dan $q>0$, $d>R$.\n{{fig:fig5}}",
+  "Di titik puncak $(0,0,R)$ setengah bola konduktor, besar rapat muatan permukaan induksi $\\sigma$ dapat ditulis sebagai $\\frac{\\alpha q}{4\\pi}\\frac{\\beta d^2+R^2}{(d^2-R^2)^2}$. Berapakah $\\alpha\\beta$?",
+  "① $1$\n② $2$\n③ $4$\n④ $6$\n⑤ $8$"
+ ],
+ "6": [
+  "[5-6] Pada bidang-$xy$ ($z=0$) terdapat bidang konduktor yang dibumikan dan luasnya tak berhingga, dari bidang itu menonjol sebuah setengah bola konduktor pejal yang dibumikan dengan jari-jari $R$. Pusat setengah bola yang menonjol berimpit dengan titik asal. Sebuah muatan titik $q$ diletakkan pada sumbu-$z$ di titik $(0,0,d)$. Permitivitas ruang hampa adalah $\\epsilon_0$, dan $q>0$, $d>R$.\n{{fig:fig6}}",
+  "Untuk muatan titik $q$, besar $F$ gaya listrik total yang dikerjakan padanya oleh konduktor (bidang dan setengah bola) ditulis sebagai $F=\\frac{\\alpha q^2}{4\\pi\\epsilon_0 R^2}$. Berapakah nilai konstanta $\\alpha$? (Anggaplah $d=2R$.)",
+  "① $59/144$\n② $193/1200$\n③ $329/1568$\n④ $477/2500$\n⑤ $737/3600$"
+ ],
+ "7": [
+  "[7-8] Dua rel konduktor sejajar yang panjangnya tak berhingga ke arah $+x$ terletak terpisah sejauh $L$ pada bidang-$xy$ ($z=0$), dan salah satu ujungnya ($x=0$) dihubungkan oleh resistor berhambatan $R$. Medan magnet $\\vec{B}=B_0e^{-kx}\\hat{z}$ terdapat di seluruh daerah. Sebuah batang konduktor bermassa $M$ dapat bergerak tanpa gesekan sepanjang rel ke arah $x$. ($B_0$, $k$ adalah konstanta positif.)\n{{fig:fig7}}",
+  "Ketika batang berada di posisi $x(\\ge 0)$, fluks magnetik yang melalui rangkaian tertutup yang dibentuk oleh rel konduktor, resistor, dan batang adalah $\\Phi=\\frac{\\alpha B_0L}{k}(1-e^{-kx})$. Jika batang ditarik sehingga terus bergerak ke arah $+x$ dengan kelajuan tetap $v$, besar arus $I$ yang diinduksi pada rangkaian adalah $I=\\frac{\\beta B_0Lv}{R}e^{-kx}$. Berapakah nilai $\\alpha\\beta$?",
+  "① $1/4$\n② $1/2$\n③ $1$\n④ $2$\n⑤ $4$"
+ ],
+ "8": [
+  "[7-8] Dua rel konduktor sejajar yang panjangnya tak berhingga ke arah $+x$ terletak terpisah sejauh $L$ pada bidang-$xy$ ($z=0$), dan salah satu ujungnya ($x=0$) dihubungkan oleh resistor berhambatan $R$. Medan magnet $\\vec{B}=B_0e^{-kx}\\hat{z}$ terdapat di seluruh daerah. Sebuah batang konduktor bermassa $M$ dapat bergerak tanpa gesekan sepanjang rel ke arah $x$. ($B_0$, $k$ adalah konstanta positif.)\n{{fig:fig8}}",
+  "Pada $t=0$ batang memiliki kondisi awal $x=0,\\ v=v_0$, dan setelah waktu yang cukup lama batang berhenti. Koordinat $x$-nya saat itu adalah $x_f=\\frac{\\alpha}{k}\\ln\\left(\\frac{B_0^2L^2-\\beta kRMv_0}{B_0^2L^2}\\right)$. Berapakah nilai $\\alpha\\beta$? ($B_0^2L^2$ cukup lebih besar daripada $kRMv_0$.)",
+  "① $-2$\n② $-1$\n③ $-1/2$\n④ $1$\n⑤ $2$"
+ ],
+ "9": [
+  "[9-10] Sebuah partikel bermassa $m$ dalam ruang satu dimensi dikenai potensial fungsi delta yang bersifat menarik dengan bentuk $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ adalah konstanta Planck, dan $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Pernyataan manakah dalam <Pilihan> tentang keadaan terikat sistem ini yang benar? Pilih semua.",
+  "**<Pilihan>**\nㄱ. Sistem ini memiliki satu-satunya keadaan terikat, yang nilai eigen energinya adalah $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. Fungsi gelombang keadaan terikat $\\psi(x)$ dan turunan pertamanya kontinu di setiap $x$.\nㄷ. Jika potensialnya bersifat menolak ($\\alpha<0$), tidak akan ada fungsi gelombang keadaan terikat yang dapat dinormalisasi.",
+  "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "10": [
+  "[9-10] Sebuah partikel bermassa $m$ dalam ruang satu dimensi dikenai potensial fungsi delta yang bersifat menarik dengan bentuk $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ adalah konstanta Planck, dan $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Tinjau situasi hamburan ketika partikel datang dari kiri ($x<0$). Ketika energi partikel datang adalah $E=\\frac{m\\alpha^2}{2\\hbar^2}$, berapakah probabilitas partikel diteruskan melewati daerah potensial?",
+  "① $0$\n② $1/4$\n③ $1/3$\n④ $1/2$\n⑤ $1$"
+ ],
+ "11": [
+  "[11-12] Terdapat dua benda A dan B. Setiap benda berada dalam kesetimbangan termal internal di setiap keadaan yang ditinjau, dan kapasitas kalor setiap benda bergantung pada suhu mutlak $T$ sebagai $C(T)=\\gamma T$ $(\\gamma>0)$. Tidak terjadi transisi fase dalam rentang suhu yang ditinjau, dan volume serta komposisi setiap benda tetap. Ketika suhu berubah secara infinitesimal melalui keadaan-keadaan setimbang, perubahan energi dalam dan entropi setiap benda berturut-turut adalah\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nSuhu awal kedua benda adalah\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig11}}\nKedua benda disentuhkan secara langsung secara termal seperti pada gambar. Sistem gabungan kedua benda tidak bertukar kalor dengan lingkungan, dan kapasitas kalor bidang kontak diabaikan. Setelah waktu yang cukup lama kedua benda mencapai suhu yang sama, yang disebut $T_f$. Misalkan $\\Delta S_{tot}$ adalah perubahan entropi total kedua benda. Pilihan manakah yang memberikan $T_f/T_0$ dan $\\Delta S_{tot}/(\\gamma T_0)$ dengan benar, secara berurutan?",
+  "① $4$, $0$\n② $4$, $2$\n③ $5$, $0$\n④ $5$, $2$\n⑤ $5$, $4$"
+ ],
+ "12": [
+  "[11-12] Terdapat dua benda A dan B. Setiap benda berada dalam kesetimbangan termal internal di setiap keadaan yang ditinjau, dan kapasitas kalor setiap benda bergantung pada suhu mutlak $T$ sebagai $C(T)=\\gamma T$ $(\\gamma>0)$. Tidak terjadi transisi fase dalam rentang suhu yang ditinjau, dan volume serta komposisi setiap benda tetap. Ketika suhu berubah secara infinitesimal melalui keadaan-keadaan setimbang, perubahan energi dalam dan entropi setiap benda berturut-turut adalah\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nSuhu awal kedua benda adalah\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig12}}\nSebuah mesin kalor yang bekerja secara siklis dihubungkan di antara kedua benda. Mesin bertukar kalor dengan kedua benda dan kembali ke keadaan awalnya ketika seluruh proses selesai. Sistem gabungan kedua benda dan mesin tidak bertukar kalor dengan lingkungan, dan proses tidak diandaikan reversibel sejak awal. Mesin dijalankan hingga suhu kedua benda menjadi sama; kemudian seluruh proses berakhir dan mesin telah kembali ke keadaan awalnya. Misalkan suhu pada saat itu adalah $T_*$ dan usaha yang dilakukan mesin pada lingkungan luar adalah $W$ ($W\\ge 0$). Pernyataan manakah dalam <Pilihan> yang benar? Pilih semua.",
+  "**<Pilihan>**\nㄱ. Untuk setiap proses yang mungkin, $T_*\\ge 4T_0$.\nㄴ. Usaha yang dilakukan mesin pada lingkungan luar memenuhi $W\\le 9\\gamma T_0^2$.\nㄷ. Ketika $W=9\\gamma T_0^2$, tidak ada entropi yang dihasilkan dalam seluruh proses.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ]
+}

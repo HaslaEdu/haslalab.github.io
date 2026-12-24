@@ -1,0 +1,66 @@
+{
+ "1": [
+  "[1-2] Sebuah cincin lingkaran tipis berjari-jari $R$ terletak pada bidang vertikal dan, seperti pada gambar, berotasi dengan kecepatan sudut tetap $\\Omega$ terhadap diameter yang sejajar dengan arah gravitasi. Sebuah manik kecil bermassa $m$, yang dapat dianggap sebagai massa titik, bergerak tanpa gesekan sepanjang keliling cincin. Anggaplah gerak manik tidak memengaruhi rotasi cincin.\n{{fig:fig1}}",
+  "Dalam kerangka acuan yang berotasi bersama cincin, posisi manik dinyatakan dengan sudut $\\theta$ yang ditandai pada gambar, dengan $\\theta=0$ adalah titik terendah cincin (sama dengan $\\theta=2\\pi$). Gerak manik kemudian dinyatakan oleh Lagrangian berikut (percepatan gravitasi $g$ adalah konstanta).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Pernyataan manakah dalam <Pilihan> yang benar? Pilih semua. (Di sini titik setimbang adalah posisi yang, jika manik diletakkan di sana dalam kerangka berotasi dengan $\\dot\\theta=0$, keadaan itu tetap bertahan. Titik setimbang stabil adalah titik setimbang yang cenderung didatangi kembali oleh manik ketika manik didorong sangat sedikit.)",
+  "**<Pilihan>**\nㄱ. Jika nilai $H$ Hamiltonian untuk Lagrangian yang diberikan lebih besar daripada $mgR$, gerak manik yang melewati titik tertinggi cincin dimungkinkan.\nㄴ. Pada $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ adalah titik setimbang stabil.\nㄷ. Ketika $\\Omega>\\sqrt{2g/R}$, terdapat titik setimbang stabil selain $\\theta=0$, dan posisinya $\\theta_0$ memenuhi $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Sebuah cincin lingkaran tipis berjari-jari $R$ terletak pada bidang vertikal dan, seperti pada gambar, berotasi dengan kecepatan sudut tetap $\\Omega$ terhadap diameter yang sejajar dengan arah gravitasi. Sebuah manik kecil bermassa $m$, yang dapat dianggap sebagai massa titik, bergerak tanpa gesekan sepanjang keliling cincin. Anggaplah gerak manik tidak memengaruhi rotasi cincin.\n{{fig:fig2}}",
+  "Dalam kerangka acuan yang berotasi bersama cincin, posisi manik dinyatakan dengan sudut $\\theta$ yang ditandai pada gambar, dengan $\\theta=0$ adalah titik terendah cincin (sama dengan $\\theta=2\\pi$). Gerak manik kemudian dinyatakan oleh Lagrangian berikut (percepatan gravitasi $g$ adalah konstanta).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Ketika kecepatan sudut cincin memenuhi $\\Omega^2R=3g$, untuk gerak-gerak yang manik tidak pernah dapat mencapai $\\theta=0$, rentang nilai $H$ Hamiltonian dapat ditulis sebagai\n\n$$a\\le H<b$$\n\nTentukan nilai $(b-a)/(mgR)$.",
+  "① $1/4$\n② $1/6$\n③ $2/9$\n④ $2/3$\n⑤ $1/9$"
+ ],
+ "3": [
+  "[3-4] Sebuah bintang berbentuk bola bermassa $M$ dan berjari-jari $R$ dalam keadaan diam. Di luar bintang, sebuah pesawat antariksa kecil yang ukurannya dapat diabaikan (massa $m$) bergerak hanya di bawah pengaruh gravitasi bintang. Gesekan dan efek relativistik pada gerak pesawat antariksa diabaikan, dan karena $m\\ll M$ gerak bintang juga diabaikan. Cukup jauh dari bintang potensial gravitasi dapat diambil sebagai $0$, dan di sana lintasan pesawat antariksa hampir berupa garis lurus dengan kelajuan tetap. Tinjau pesawat antariksa yang mendekati bintang dengan kelajuan $v_\\infty$ pada jarak jauh. Kelajuan ini diberikan oleh\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\ndengan $G$ adalah konstanta gravitasi. Jarak terpendek antara lintasan lurus pada jarak jauh dan pusat bintang disebut parameter tumbukan $b$.",
+  "Parameter tumbukan maksimum agar pesawat antariksa ini mencapai permukaan bintang adalah\n\n$$b_{\\mathrm{max}}=\\alpha R$$\n\nTentukan nilai konstanta $\\alpha^2$.",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "4": [
+  "[3-4] Sebuah bintang berbentuk bola bermassa $M$ dan berjari-jari $R$ dalam keadaan diam. Di luar bintang, sebuah pesawat antariksa kecil yang ukurannya dapat diabaikan (massa $m$) bergerak hanya di bawah pengaruh gravitasi bintang. Gesekan dan efek relativistik pada gerak pesawat antariksa diabaikan, dan karena $m\\ll M$ gerak bintang juga diabaikan. Cukup jauh dari bintang potensial gravitasi dapat diambil sebagai $0$, dan di sana lintasan pesawat antariksa hampir berupa garis lurus dengan kelajuan tetap. Tinjau pesawat antariksa yang mendekati bintang dengan kelajuan $v_\\infty$ pada jarak jauh. Kelajuan ini diberikan oleh\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\ndengan $G$ adalah konstanta gravitasi. Jarak terpendek antara lintasan lurus pada jarak jauh dan pusat bintang disebut parameter tumbukan $b$.",
+  "Pada saat pesawat antariksa dengan parameter tumbukan $b=2\\sqrt{2}R$ berada paling dekat dengan bintang, sebuah gaya dorong diberikan berlawanan dengan arah geraknya, sehingga kelajuannya seketika menjadi\n\n$$v'=\\frac{\\sqrt{3}}{2}v_\\infty$$\n\nKarena gaya dorong bekerja seketika, anggaplah posisi pesawat antariksa tidak berubah pada saat itu dan hanya kelajuannya yang berubah sementara arah kecepatannya dipertahankan. Sesaat setelahnya, pesawat antariksa kembali mengorbit bintang di bawah pengaruh gravitasi, dengan periode orbit\n\n$$T=4\\pi\\beta\\sqrt{\\frac{R^3}{GM}}$$\n\nBerapakah nilai konstanta $\\beta$?",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "5": [
+  "[5-6] Sebuah kulit bola isolator tipis berjari-jari $R$ membawa muatan $Q$ yang terdistribusi merata. Bola berotasi terhadap sumbu $+\\hat z$ dengan kecepatan sudut tetap $\\omega$.",
+  "Di luar kulit bola ($r>R$), misalkan $\\vec B_{out}$ adalah medan magnet yang dihasilkan oleh kulit bola ini. Pada $r=X$, berapakah nilai $\\frac{12\\pi X^3}{\\mu_0QR^2w}B_{out}$?\n(Di sini $B_{out}=|\\vec B_{out}|$, $\\mu_0$ adalah permeabilitas ruang hampa, $r$ adalah jarak dari pusat bola, dan $X\\gg R$.)",
+  "① 0\n② 1\n③ 2\n④ 3\n⑤ 4"
+ ],
+ "6": [
+  "[5-6] Sebuah kulit bola isolator tipis berjari-jari $R$ membawa muatan $Q$ yang terdistribusi merata. Bola berotasi terhadap sumbu $+\\hat z$ dengan kecepatan sudut tetap $\\omega$.",
+  "Ketika kulit bola ini diletakkan dalam medan magnet luar homogen $\\vec B_{ext}=B_0\\hat x$, misalkan $\\tau$ adalah besar torsi pada kulit bola. Berapakah $\\frac{30\\tau}{QR\\omega B_0}$?\n(Anggaplah kecepatan sudut tidak berubah ketika kulit bola diletakkan dalam medan magnet luar.)",
+  "① $6R$\n② $10R$\n③ 6\n④ 10\n⑤ 15"
+ ],
+ "7": [
+  "[7-8] Pada bidang $xy$ terletak sebuah lempeng isolator setebal $a$ dengan luas tak berhingga. Rapat muatan di dalam lempeng terdistribusi sepanjang sumbu $z$ sebagai $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, dan di luar lempeng ($z<0,\\ z>a$) adalah ruang hampa.",
+  "Pada posisi sembarang $(x,y,z)$ dalam ruang, misalkan medan listriknya adalah $\\vec E(x,y,z)$.\nDengan $\\vec E_s=\\vec E(2a,2a,2a)+\\vec E(0,0,\\frac{a}{2})+\\vec E(2a,2a,-2a)$, berapakah $\\frac{4\\epsilon_0}{\\rho_0a}\\vec E_s\\cdot\\hat z$?\n(Di sini $\\epsilon_0$ adalah permitivitas ruang hampa.)",
+  "① $-1$\n② $-1/2$\n③ 0\n④ $1/2$\n⑤ 1"
+ ],
+ "8": [
+  "[7-8] Pada bidang $xy$ terletak sebuah lempeng isolator setebal $a$ dengan luas tak berhingga. Rapat muatan di dalam lempeng terdistribusi sepanjang sumbu $z$ sebagai $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, dan di luar lempeng ($z<0,\\ z>a$) adalah ruang hampa.",
+  "Di dalam lempeng ($0\\le z\\le a$), pada posisi sembarang $(x,y,z)$, misalkan rapat energi elektrostatiknya adalah $u_e(x,y,z)$. Dengan mengambil potensial di $z=0$ sebagai $V(0)=0$, misalkan $V(z)$ adalah fungsi potensial di dalam lempeng. Pernyataan manakah dalam <Pilihan> yang benar? Pilih semua.\n(Di sini $\\epsilon_0$ adalah permitivitas ruang hampa.)",
+  "**<Pilihan>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "9": [
+  "[9-10] Sebuah partikel bermassa $m$ terkurung dalam sumur potensial tak berhingga berbentuk bola tiga dimensi, dengan potensial bernilai 0 di dalam daerah bola berjari-jari $a$ dan tak berhingga di luarnya, seperti berikut.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Misalkan energi keadaan dasarnya adalah $E_1=\\alpha\\frac{\\hbar^2\\pi^2}{ma^2}$. Berapakah $|\\alpha|$?",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "10": [
+  "[9-10] Sebuah partikel bermassa $m$ terkurung dalam sumur potensial tak berhingga berbentuk bola tiga dimensi, dengan potensial bernilai 0 di dalam daerah bola berjari-jari $a$ dan tak berhingga di luarnya, seperti berikut.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Di bagian tengah sumur ini terdapat pula potensial gangguan berikut.\n\n$$V_1(r)=\\begin{cases}V_0 & (0<r<a/2)\\\\ 0 & (a/2<r<a)\\end{cases}$$\n\nKetika $|V_0|\\ll E_1$, energi keadaan dasar yang dihampiri hingga orde pertama dalam $V_0$ adalah $E_1+\\beta V_0$. Berapakah $|\\beta|$?\n(Di sini $E_1$ adalah energi keadaan dasar tanpa potensial gangguan.)",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "11": [
+  "[11-12] Misalkan 1 mol suatu gas memenuhi persamaan keadaan berikut.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nDi sini $R$ adalah konstanta gas, $a$ adalah konstanta, dan $V$ adalah volume 1 mol gas. Semua proses hanya ditinjau pada keadaan dengan $T>0$ dan $P>0$. Usaha pada gas ini hanya dilakukan melalui perubahan volume (pemampatan dan pemuaian sederhana), dan usaha yang dilakukan gas untuk perubahan volume infinitesimal $dV$ diambil sebagai $\\delta W=P\\,dV$. Untuk energi dalam $U=U(V,T)$ gas, kapasitas kalor molar pada volume tetap bernilai konstan:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Jika\n\n$$\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\alpha\\frac{a}{V^2}+\\beta\\frac{RT}{V}$$\n\nmanakah nilai konstanta $(\\alpha,\\beta)$ yang benar?",
+  "① $(1,0)$\n② $(0,1)$\n③ $(1,1)$\n④ $(-1,1)$\n⑤ $(2,1)$"
+ ],
+ "12": [
+  "[11-12] Misalkan 1 mol suatu gas memenuhi persamaan keadaan berikut.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nDi sini $R$ adalah konstanta gas, $a$ adalah konstanta, dan $V$ adalah volume 1 mol gas. Semua proses hanya ditinjau pada keadaan dengan $T>0$ dan $P>0$. Usaha pada gas ini hanya dilakukan melalui perubahan volume (pemampatan dan pemuaian sederhana), dan usaha yang dilakukan gas untuk perubahan volume infinitesimal $dV$ diambil sebagai $\\delta W=P\\,dV$. Untuk energi dalam $U=U(V,T)$ gas, kapasitas kalor molar pada volume tetap bernilai konstan:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Keadaan awalnya adalah $(V_1,T_1)$, dan tekanan awal yang bersesuaian adalah $P_1=P(V_1,T_1)$. Gas dimuaikan melalui proses isobarik reversibel, dengan tekanan dijaga $P_1$, hingga volumenya bertambah menjadi $V_2=2V_1$. Misalkan $Q$ adalah kalor yang dipindahkan ke gas dalam proses ini. Dengan menuliskan\n\n$$Q=\\alpha RT_1+\\beta\\frac{a}{V_1}$$\n\nmanakah nilai konstanta $(\\alpha,\\beta)$ yang benar?",
+  "① $(5/2,-11/4)$\n② $(5/2,-3/2)$\n③ $(2,11/4)$\n④ $(3/2,-9/4)$\n⑤ $(5/2,-1/4)$"
+ ]
+}

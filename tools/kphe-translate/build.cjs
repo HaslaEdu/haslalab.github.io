@@ -77,7 +77,12 @@ const WORDS = { 렌즈: 'lens', 공기: 'air', 물: 'water', 수은: 'mercury', 
 function clean(text, rec, lang, L) {
   let t = text;
   // statement letters
+  // (not where the letter names a shape: "an ㄴ-shaped hole", "en forma de ㄷ", "berbentuk ㄷ")
+  const SHAPE = /((?:shaped like an? (?:reversed )?|forma de |berbentuk )[ㄱ-ㅊ]|[ㄱ-ㅊ](?=-shaped))/g;
+  const kept = [];
+  t = t.replace(SHAPE, m => { kept.push(m); return '\uE000' + (kept.length - 1) + '\uE001'; });
   t = t.replace(/[ㄱ-ㅊ]/g, c => JAMO.includes(c) ? LATIN[JAMO.indexOf(c)] : c);
+  t = t.replace(/\uE000(\d+)\uE001/g, (m, i) => kept[+i]);
   // <보기>
   t = t.replace(/<보기>/g, '<' + L.options + '>');
   // Korean words inside \text{…}
@@ -85,7 +90,7 @@ function clean(text, rec, lang, L) {
   // the glosses that explained them: "(처음 = initial, 나중 = final)", "(물 = water.)"
   t = t.replace(/\s*\((?:[가-힣]+ = [^,()]+?(?:, |; )?)+\.?\)/g, '');
   // a figure gloss, when the figure is relettered in the language
-  t = t.replace(/\n?[ \t]*\[(?:Figure|Fig\.)[^\]]*[가-힣][^\]]*\]/g, m => {
+  t = t.replace(/\n?[ \t]*\[[^\]\n]*[가-힣][^\]\n]*=[^\]\n]*\]/g, m => {
     const prev = t.slice(0, t.indexOf(m));
     const fig = [...prev.matchAll(/\{\{fig:([\w-]+)\}\}/g)].pop();
     return fig && fs.existsSync(path.join(FIGS, rec.id, fig[1] + '_' + lang + '.png')) ? '' : m;
@@ -154,16 +159,16 @@ function paperHtml(rec, lang) {
   const probs = rec.problems.map(p => {
     let head = '';
     const parts = p.blocks.map((b, i) => {
-      const text = blockText(rec, p, i, lang);
-      if (i === 0 && /^\s*\[\d+\s*[-–~]\s*\d+\]/.test(text)) {
-        if (text === shared) return '';
-        shared = text;
+      const text = blockText(rec, p, i, lang), key = b.text.en;   // the stems compared as transcribed
+      if (i === 0 && /^\s*\[\d+\s*[-–~]\s*\d+\]/.test(key)) {
+        if (key === shared) return '';
+        shared = key;
         head = `<section class="sh">${blockHtml(rec, clean(text, rec, lang, L), lang)}</section>`;
         return '';
       }
       return blockHtml(rec, clean(text, rec, lang, L), lang);
     });
-    if (!/^\s*\[\d+\s*[-–~]\s*\d+\]/.test(blockText(rec, p, 0, lang))) shared = null;
+    if (!/^\s*\[\d+\s*[-–~]\s*\d+\]/.test(p.blocks[0].text.en)) shared = null;
     return `${head}<section class="pr"><div class="n">${esc(String(p.n))}.</div><div class="b">${parts.join('\n')}</div></section>`;
   }).join('\n');
   const hasPanels = rec.problems.some(p => p.blocks.some((b, i) => /\((가|나|다|라)\)|\\text\{(가|나|다|라)\}/.test(blockText(rec, p, i, lang) || '')));
@@ -237,6 +242,11 @@ async function main() {
       console.log('built', path.relative(ROOT, out));
     }
   } finally { await browser.close(); }
+  // the figure crops go in as lossless PNG: recompress them (tools/kphe-translate/compress.py)
+  if (built.length) {
+    const r = require('child_process').spawnSync('python3', ['-W', 'ignore', path.join(__dirname, 'compress.py'), ...built.map(b => path.join(ROOT, b.file))], { stdio: ['ignore', 'ignore', 'inherit'] });
+    if (r.status) throw new Error('compress.py failed');
+  }
   return built;
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
