@@ -1,0 +1,66 @@
+{
+ "1": [
+  "[1-2] Ein dünner kreisförmiger Reifen mit dem Radius $R$ liegt in einer senkrechten Ebene und dreht sich, wie in der Abbildung gezeigt, mit der konstanten Winkelgeschwindigkeit $\\Omega$ um einen Durchmesser, der parallel zur Richtung der Schwerkraft ist. Eine kleine Perle der Masse $m$, die als Massenpunkt betrachtet werden kann, bewegt sich reibungsfrei entlang des Umfangs des Reifens. Es wird angenommen, dass die Bewegung der Perle die Drehung des Reifens nicht beeinflusst.\n{{fig:fig1}}",
+  "Im mit dem Reifen rotierenden Bezugssystem wird die Lage der Perle durch den in der Abbildung eingezeichneten Winkel $\\theta$ beschrieben, wobei $\\theta=0$ der tiefste Punkt des Reifens ist (dasselbe wie $\\theta=2\\pi$). Die Bewegung der Perle wird dann durch die folgende Lagrange-Funktion beschrieben (die Fallbeschleunigung $g$ ist eine Konstante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Welche der <보기> sind richtig? Wähle alle aus. (Eine Gleichgewichtslage ist eine Position, an der der Zustand erhalten bleibt, wenn die Perle im rotierenden Bezugssystem dort mit $\\dot\\theta=0$ hingesetzt wird. Eine stabile Gleichgewichtslage ist eine Gleichgewichtslage, zu der die Perle zurückzukehren sucht, wenn sie ganz leicht angestoßen wird.)",
+  "**<보기>**\nㄱ. Ist der Wert $H$ der Hamilton-Funktion zur gegebenen Lagrange-Funktion größer als $mgR$, so ist eine Bewegung möglich, bei der die Perle den höchsten Punkt des Reifens durchläuft.\nㄴ. Bei $\\Omega=\\sqrt{2g/R}$ ist $\\theta=0$ eine stabile Gleichgewichtslage.\nㄷ. Für $\\Omega>\\sqrt{2g/R}$ gibt es eine von $\\theta=0$ verschiedene stabile Gleichgewichtslage, und ihre Position $\\theta_0$ erfüllt $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Ein dünner kreisförmiger Reifen mit dem Radius $R$ liegt in einer senkrechten Ebene und dreht sich, wie in der Abbildung gezeigt, mit der konstanten Winkelgeschwindigkeit $\\Omega$ um einen Durchmesser, der parallel zur Richtung der Schwerkraft ist. Eine kleine Perle der Masse $m$, die als Massenpunkt betrachtet werden kann, bewegt sich reibungsfrei entlang des Umfangs des Reifens. Es wird angenommen, dass die Bewegung der Perle die Drehung des Reifens nicht beeinflusst.\n{{fig:fig2}}",
+  "Im mit dem Reifen rotierenden Bezugssystem wird die Lage der Perle durch den in der Abbildung eingezeichneten Winkel $\\theta$ beschrieben, wobei $\\theta=0$ der tiefste Punkt des Reifens ist (dasselbe wie $\\theta=2\\pi$). Die Bewegung der Perle wird dann durch die folgende Lagrange-Funktion beschrieben (die Fallbeschleunigung $g$ ist eine Konstante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Wenn die Winkelgeschwindigkeit des Reifens $\\Omega^2R=3g$ erfüllt, lässt sich der Bereich des Wertes $H$ der Hamilton-Funktion für Bewegungen, bei denen die Perle $\\theta=0$ niemals erreichen kann, schreiben als\n\n$$a\\le H<b$$\n\nBestimme den Wert von $(b-a)/(mgR)$.",
+  "① $1/4$\n② $1/6$\n③ $2/9$\n④ $2/3$\n⑤ $1/9$"
+ ],
+ "3": [
+  "[3-4] Ein kugelförmiger Stern der Masse $M$ und mit dem Radius $R$ ruht. Außerhalb des Sterns bewegt sich ein kleines Raumschiff vernachlässigbarer Größe (Masse $m$) nur unter dem Einfluss der Gravitation des Sterns. Reibung und relativistische Effekte bei der Bewegung des Raumschiffs werden vernachlässigt, und wegen $m\\ll M$ wird auch die Bewegung des Sterns vernachlässigt. Hinreichend weit vom Stern entfernt kann das Gravitationspotential gleich $0$ gesetzt werden, und dort ist die Bahn des Raumschiffs nahezu geradlinig mit konstanter Geschwindigkeit. Betrachtet wird ein Raumschiff, das sich dem Stern aus großer Entfernung mit der Geschwindigkeit $v_\\infty$ nähert. Diese Geschwindigkeit ist gegeben durch\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\nwobei $G$ die Gravitationskonstante ist. Der kürzeste Abstand zwischen der geradlinigen Bahn in großer Entfernung und dem Mittelpunkt des Sterns heißt Stoßparameter $b$.",
+  "Der größte Stoßparameter, bei dem dieses Raumschiff die Oberfläche des Sterns erreicht, sei\n\n$$b_{\\mathrm{max}}=\\alpha R$$\n\nBestimme den Wert der Konstante $\\alpha^2$.",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "4": [
+  "[3-4] Ein kugelförmiger Stern der Masse $M$ und mit dem Radius $R$ ruht. Außerhalb des Sterns bewegt sich ein kleines Raumschiff vernachlässigbarer Größe (Masse $m$) nur unter dem Einfluss der Gravitation des Sterns. Reibung und relativistische Effekte bei der Bewegung des Raumschiffs werden vernachlässigt, und wegen $m\\ll M$ wird auch die Bewegung des Sterns vernachlässigt. Hinreichend weit vom Stern entfernt kann das Gravitationspotential gleich $0$ gesetzt werden, und dort ist die Bahn des Raumschiffs nahezu geradlinig mit konstanter Geschwindigkeit. Betrachtet wird ein Raumschiff, das sich dem Stern aus großer Entfernung mit der Geschwindigkeit $v_\\infty$ nähert. Diese Geschwindigkeit ist gegeben durch\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\nwobei $G$ die Gravitationskonstante ist. Der kürzeste Abstand zwischen der geradlinigen Bahn in großer Entfernung und dem Mittelpunkt des Sterns heißt Stoßparameter $b$.",
+  "In dem Augenblick, in dem ein Raumschiff mit dem Stoßparameter $b=2\\sqrt{2}R$ dem Stern am nächsten ist, wird ein Schub entgegen seiner Bewegungsrichtung ausgeübt, sodass seine Geschwindigkeit sofort\n\n$$v'=\\frac{\\sqrt{3}}{2}v_\\infty$$\n\nbeträgt. Da der Schub nur einen Augenblick wirkt, wird angenommen, dass sich die Position des Raumschiffs in diesem Augenblick nicht ändert und dass sich nur der Geschwindigkeitsbetrag ändert, während die Richtung der Geschwindigkeit erhalten bleibt. Unmittelbar danach umläuft das Raumschiff den Stern wieder unter dem Einfluss der Gravitation, mit der Umlaufdauer\n\n$$T=4\\pi\\beta\\sqrt{\\frac{R^3}{GM}}$$\n\nWie groß ist die Konstante $\\beta$?",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "5": [
+  "[5-6] Eine dünne isolierende Kugelschale mit dem Radius $R$ trägt eine gleichmäßig verteilte Ladung $Q$. Die Kugel dreht sich mit der konstanten Winkelgeschwindigkeit $\\omega$ um die $+\\hat z$-Achse.",
+  "Außerhalb der Kugelschale ($r>R$) sei $\\vec B_{out}$ das von dieser Kugelschale erzeugte Magnetfeld. Welchen Wert hat $\\frac{12\\pi X^3}{\\mu_0QR^2w}B_{out}$ bei $r=X$?\n(Dabei ist $B_{out}=|\\vec B_{out}|$, $\\mu_0$ die magnetische Feldkonstante, $r$ der Abstand vom Kugelmittelpunkt und $X\\gg R$.)",
+  "① 0\n② 1\n③ 2\n④ 3\n⑤ 4"
+ ],
+ "6": [
+  "[5-6] Eine dünne isolierende Kugelschale mit dem Radius $R$ trägt eine gleichmäßig verteilte Ladung $Q$. Die Kugel dreht sich mit der konstanten Winkelgeschwindigkeit $\\omega$ um die $+\\hat z$-Achse.",
+  "Wird diese Kugelschale in ein homogenes äußeres Magnetfeld $\\vec B_{ext}=B_0\\hat x$ gebracht, so sei $\\tau$ der Betrag des Drehmoments auf die Kugelschale. Wie groß ist $\\frac{30\\tau}{QR\\omega B_0}$?\n(Es wird angenommen, dass sich die Winkelgeschwindigkeit nicht ändert, wenn die Kugelschale in das äußere Magnetfeld gebracht wird.)",
+  "① $6R$\n② $10R$\n③ 6\n④ 10\n⑤ 15"
+ ],
+ "7": [
+  "[7-8] In der $xy$-Ebene liegt eine isolierende Platte der Dicke $a$ mit unendlich großer Fläche. Die Ladungsdichte im Inneren der Platte ist entlang der $z$-Achse gemäß $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$ verteilt, und außerhalb der Platte ($z<0,\\ z>a$) ist Vakuum.",
+  "An einer beliebigen Position $(x,y,z)$ im Raum sei das elektrische Feld $\\vec E(x,y,z)$.\nMit $\\vec E_s=\\vec E(2a,2a,2a)+\\vec E(0,0,\\frac{a}{2})+\\vec E(2a,2a,-2a)$: Wie groß ist $\\frac{4\\epsilon_0}{\\rho_0a}\\vec E_s\\cdot\\hat z$?\n(Dabei ist $\\epsilon_0$ die elektrische Feldkonstante.)",
+  "① $-1$\n② $-1/2$\n③ 0\n④ $1/2$\n⑤ 1"
+ ],
+ "8": [
+  "[7-8] In der $xy$-Ebene liegt eine isolierende Platte der Dicke $a$ mit unendlich großer Fläche. Die Ladungsdichte im Inneren der Platte ist entlang der $z$-Achse gemäß $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$ verteilt, und außerhalb der Platte ($z<0,\\ z>a$) ist Vakuum.",
+  "Im Inneren der Platte ($0\\le z\\le a$) sei an einer beliebigen Position $(x,y,z)$ die elektrostatische Energiedichte $u_e(x,y,z)$. Wird das Potential bei $z=0$ als $V(0)=0$ festgelegt, so sei $V(z)$ die Potentialfunktion im Inneren der Platte. Welche der <보기> sind richtig? Wähle alle aus.\n(Dabei ist $\\epsilon_0$ die elektrische Feldkonstante.)",
+  "**<보기>**\nㄱ. Es gilt $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. Es gilt $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. Es gilt $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "9": [
+  "[9-10] Ein Teilchen der Masse $m$ ist in einem dreidimensionalen kugelförmigen unendlich tiefen Potentialtopf eingeschlossen, in dem das Potential innerhalb eines kugelförmigen Bereichs mit dem Radius $a$ gleich 0 und außerhalb unendlich ist, wie unten angegeben.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Die Grundzustandsenergie sei $E_1=\\alpha\\frac{\\hbar^2\\pi^2}{ma^2}$. Wie groß ist $|\\alpha|$?",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "10": [
+  "[9-10] Ein Teilchen der Masse $m$ ist in einem dreidimensionalen kugelförmigen unendlich tiefen Potentialtopf eingeschlossen, in dem das Potential innerhalb eines kugelförmigen Bereichs mit dem Radius $a$ gleich 0 und außerhalb unendlich ist, wie unten angegeben.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Im zentralen Teil dieses Topfes gibt es zusätzlich das folgende Störpotential.\n\n$$V_1(r)=\\begin{cases}V_0 & (0<r<a/2)\\\\ 0 & (a/2<r<a)\\end{cases}$$\n\nFür $|V_0|\\ll E_1$ ist die bis zur ersten Ordnung in $V_0$ genäherte Grundzustandsenergie gleich $E_1+\\beta V_0$. Wie groß ist $|\\beta|$?\n(Dabei ist $E_1$ die Grundzustandsenergie ohne Störpotential.)",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "11": [
+  "[11-12] 1 mol eines Gases erfülle die folgende Zustandsgleichung.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nDabei ist $R$ die Gaskonstante, $a$ eine Konstante und $V$ das Volumen von 1 mol des Gases. Alle Prozesse werden nur in Zuständen mit $T>0$ und $P>0$ betrachtet. Arbeit an diesem Gas wird nur durch Volumenänderung (einfache Kompression und Expansion) verrichtet, und die vom Gas bei einer infinitesimalen Volumenänderung $dV$ verrichtete Arbeit wird angesetzt als $\\delta W=P\\,dV$. Für die innere Energie $U=U(V,T)$ des Gases ist die molare Wärmekapazität bei konstantem Volumen konstant:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Wenn gilt\n\n$$\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\alpha\\frac{a}{V^2}+\\beta\\frac{RT}{V}$$\n\nwelcher Wert der Konstanten $(\\alpha,\\beta)$ ist dann richtig?",
+  "① $(1,0)$\n② $(0,1)$\n③ $(1,1)$\n④ $(-1,1)$\n⑤ $(2,1)$"
+ ],
+ "12": [
+  "[11-12] 1 mol eines Gases erfülle die folgende Zustandsgleichung.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nDabei ist $R$ die Gaskonstante, $a$ eine Konstante und $V$ das Volumen von 1 mol des Gases. Alle Prozesse werden nur in Zuständen mit $T>0$ und $P>0$ betrachtet. Arbeit an diesem Gas wird nur durch Volumenänderung (einfache Kompression und Expansion) verrichtet, und die vom Gas bei einer infinitesimalen Volumenänderung $dV$ verrichtete Arbeit ist $\\delta W=P\\,dV$. Für die innere Energie $U=U(V,T)$ des Gases ist die molare Wärmekapazität bei konstantem Volumen konstant:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Der Anfangszustand ist $(V_1,T_1)$, und der zugehörige Anfangsdruck ist $P_1=P(V_1,T_1)$. Das Gas wird in einem reversiblen isobaren Prozess bei konstantem Druck $P_1$ expandiert, bis sein Volumen auf $V_2=2V_1$ zugenommen hat. Die in diesem Prozess dem Gas zugeführte Wärme sei $Q$. Schreibt man\n\n$$Q=\\alpha RT_1+\\beta\\frac{a}{V_1}$$\n\nwelcher Wert der Konstanten $(\\alpha,\\beta)$ ist dann richtig?",
+  "① $(5/2,-11/4)$\n② $(5/2,-3/2)$\n③ $(2,11/4)$\n④ $(3/2,-9/4)$\n⑤ $(5/2,-1/4)$"
+ ]
+}

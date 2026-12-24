@@ -2,8 +2,8 @@
  "1": [
   "[1-2] Un aro circular delgado de radio $R$ está en un plano vertical y, como se muestra en la figura, gira con velocidad angular constante $\\Omega$ alrededor de un diámetro paralelo a la dirección de la gravedad. Una pequeña cuenta de masa $m$, que puede tratarse como una masa puntual, se mueve sin rozamiento a lo largo de la circunferencia del aro. Supóngase que el movimiento de la cuenta no afecta a la rotación del aro.\n{{fig:fig1}}",
   "En el sistema de referencia que gira con el aro, la posición de la cuenta se describe mediante el ángulo $\\theta$ indicado en la figura, donde $\\theta=0$ es el punto más bajo del aro (igual que $\\theta=2\\pi$). El movimiento de la cuenta se describe entonces mediante el siguiente lagrangiano (la aceleración de la gravedad $g$ es constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
-  "¿Cuáles de las afirmaciones de <Opciones> son correctas? Elija todas. (Aquí, un punto de equilibrio es una posición en la que, si se coloca la cuenta allí en el sistema giratorio con $\\dot\\theta=0$, ese estado se mantiene. Un punto de equilibrio estable es un punto de equilibrio al que la cuenta tiende a volver cuando se la empuja muy ligeramente.)",
-  "**<Opciones>**\nㄱ. Si el valor $H$ del hamiltoniano correspondiente al lagrangiano dado es mayor que $mgR$, es posible un movimiento en el que la cuenta pase por el punto más alto del aro.\nㄴ. Para $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ es un punto de equilibrio estable.\nㄷ. Cuando $\\Omega>\\sqrt{2g/R}$, existe un punto de equilibrio estable distinto de $\\theta=0$, y su posición $\\theta_0$ cumple $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "¿Cuáles de las afirmaciones de <보기> son correctas? Elija todas. (Aquí, un punto de equilibrio es una posición en la que, si se coloca la cuenta allí en el sistema giratorio con $\\dot\\theta=0$, ese estado se mantiene. Un punto de equilibrio estable es un punto de equilibrio al que la cuenta tiende a volver cuando se la empuja muy ligeramente.)",
+  "**<보기>**\nㄱ. Si el valor $H$ del hamiltoniano correspondiente al lagrangiano dado es mayor que $mgR$, es posible un movimiento en el que la cuenta pase por el punto más alto del aro.\nㄴ. Para $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ es un punto de equilibrio estable.\nㄷ. Cuando $\\Omega>\\sqrt{2g/R}$, existe un punto de equilibrio estable distinto de $\\theta=0$, y su posición $\\theta_0$ cumple $\\cos\\theta_0=g/(R\\Omega^2)$.",
   "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
  ],
  "2": [
@@ -39,8 +39,8 @@
  ],
  "8": [
   "[7-8] Sobre el plano $xy$ hay una lámina aislante de espesor $a$ y área infinita. La densidad de carga dentro de la lámina está distribuida a lo largo del eje $z$ como $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, y fuera de la lámina ($z<0,\\ z>a$) hay vacío.",
-  "Dentro de la lámina ($0\\le z\\le a$), en una posición arbitraria $(x,y,z)$, sea $u_e(x,y,z)$ la densidad de energía electrostática. Tomando el potencial en $z=0$ como $V(0)=0$, sea $V(z)$ la función potencial dentro de la lámina. ¿Cuáles de las afirmaciones de <Opciones> son correctas? Elija todas.\n(Aquí $\\epsilon_0$ es la permitividad del vacío.)",
-  "**<Opciones>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "Dentro de la lámina ($0\\le z\\le a$), en una posición arbitraria $(x,y,z)$, sea $u_e(x,y,z)$ la densidad de energía electrostática. Tomando el potencial en $z=0$ como $V(0)=0$, sea $V(z)$ la función potencial dentro de la lámina. ¿Cuáles de las afirmaciones de <보기> son correctas? Elija todas.\n(Aquí $\\epsilon_0$ es la permitividad del vacío.)",
+  "**<보기>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
   "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ],
  "9": [

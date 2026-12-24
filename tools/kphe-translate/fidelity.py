@@ -29,6 +29,8 @@ CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩'
 STOP = {'en': ['the', 'of', 'and', 'is'], 'es': ['el', 'la', 'de', 'que'], 'pt': ['o', 'a', 'de', 'que'],
         'id': ['yang', 'dan', 'adalah', 'pada'], 'fr': ['le', 'la', 'de', 'est'], 'de': ['der', 'die', 'und', 'ist'],
         'vi': ['của', 'là', 'và', 'có'], 'ru': ['и', 'в', 'на', 'что']}
+SCRIPT = {'ja': r'[\u3040-\u30ff\u4e00-\u9fff]', 'zh': r'[\u4e00-\u9fff]', 'hi': r'[\u0900-\u097f]',
+          'bn': r'[\u0980-\u09ff]', 'ar': r'[\u0600-\u06ff]'}
 
 
 def records():
@@ -143,8 +145,15 @@ def check_translation(rec, lang):
     text = '\n'.join(p.get_text() for p in doc)
     issues = []
     pos = 0
+    if lang == 'ar':   # RTL text extracts out of order: read the bold problem-number spans top to bottom instead
+        nums = []
+        for pg in doc:
+            spans = [(sp['bbox'][1], sp['text'].strip('. ')) for b in pg.get_text('dict')['blocks'] for l in b.get('lines', [])
+                     for sp in l['spans'] if sp['flags'] & 16 and re.fullmatch(r'\.?\d+\.?', sp['text'].strip())]
+            nums += [t for _, t in sorted(spans)]
+        text_nums = '\n'.join(n + '.' for n in nums)
     for p in rec['problems']:
-        m = re.compile(r'(?m)^%s\.\s*$' % re.escape(str(p['n']))).search(text, pos)
+        m = re.compile(r'(?m)^%s\.\s*$' % re.escape(str(p['n']))).search(text_nums if lang == 'ar' else text, pos)
         if not m:
             issues.append('problem %s not found in order' % p['n'])
         else:
@@ -157,6 +166,7 @@ def check_translation(rec, lang):
     if got != want_choices:
         issues.append('choice markers differ (%d vs %d)' % (len(got), len(want_choices)))
     body = text.split('\n', 8)[-1]   # past the first-page note, which names the Korean letters
+    body = re.sub(r'[가-힣]+\s*=\s*', ' ', body)   # glosses of Korean figure labels, e.g. (렌즈 = lens)
     left = sorted(set(re.findall(r'[가-힣]{2,}', body)))
     if left:
         issues.append('Korean left: ' + ' '.join(left[:8]))
@@ -165,6 +175,12 @@ def check_translation(rec, lang):
         share = sum(words.count(w) for w in STOP[lang]) / len(words)
         if share < 0.03:
             issues.append('little %s text (stop-word share %.3f)' % (lang, share))
+    # languages without spaces or in their own script: the share of letters in that script
+    if lang in SCRIPT and words:
+        letters = ''.join(words)
+        share = len(re.findall(SCRIPT[lang], letters)) / len(letters)
+        if share < 0.4:
+            issues.append('little %s text (script share %.3f)' % (lang, share))
     return issues
 
 

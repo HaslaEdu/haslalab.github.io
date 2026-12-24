@@ -1,8 +1,8 @@
 {
  "1": [
   "[1-2] En un sistema de referencia inercial dado, tres cuerpos A, B, C que pueden tratarse como masas puntuales están colocados en fila como se muestra en la figura y se mueven solo en la dirección $\\pm x$. Las masas de los tres cuerpos son todas $m$. Los cuerpos A y B, y los cuerpos B y C, están unidos cada par por un resorte sin masa de constante elástica $k$, y ninguno de los extremos del sistema está fijo. Se desprecia la resistencia del aire, y todos los resortes cumplen la ley de Hooke en el intervalo de movimiento considerado. Elíjase un estado en el que ambos resortes tienen su longitud natural, y sean $x_A$, $x_B$, $x_C$, respectivamente, los desplazamientos de los cuerpos medidos desde sus posiciones en ese estado.\n{{fig:fig1}}",
-  "En el instante $t=0$, los desplazamientos y las velocidades de los tres cuerpos son los siguientes.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nLos tres cuerpos se sueltan simultáneamente desde este estado. Elija todas las afirmaciones correctas de <Opciones>. (Supóngase $d>0$.)",
-  "**<Opciones>**\nㄱ. Para todo $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. El desplazamiento del cuerpo B es $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. En el instante en que $x_B(t)$ alcanza por primera vez su máximo, $x_A(t)=x_C(t)$.",
+  "En el instante $t=0$, los desplazamientos y las velocidades de los tres cuerpos son los siguientes.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nLos tres cuerpos se sueltan simultáneamente desde este estado. Elija todas las afirmaciones correctas de <보기>. (Supóngase $d>0$.)",
+  "**<보기>**\nㄱ. Para todo $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. El desplazamiento del cuerpo B es $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. En el instante en que $x_B(t)$ alcanza por primera vez su máximo, $x_A(t)=x_C(t)$.",
   "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ],
  "2": [
@@ -42,8 +42,8 @@
  ],
  "9": [
   "[9-10] Una partícula de masa $m$ en un espacio unidimensional está sometida a un potencial delta atractivo de la forma $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ es la constante de Planck, y $\\hbar=\\frac{h}{2\\pi}$.)",
-  "¿Cuáles de las afirmaciones de <Opciones> sobre el estado ligado de este sistema son correctas? Elija todas.",
-  "**<Opciones>**\nㄱ. Este sistema tiene un único estado ligado, cuyo valor propio de la energía es $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. La función de onda del estado ligado $\\psi(x)$ y su primera derivada son continuas en todo $x$.\nㄷ. Si el potencial fuera repulsivo ($\\alpha<0$), no existiría ninguna función de onda de estado ligado normalizable.",
+  "¿Cuáles de las afirmaciones de <보기> sobre el estado ligado de este sistema son correctas? Elija todas.",
+  "**<보기>**\nㄱ. Este sistema tiene un único estado ligado, cuyo valor propio de la energía es $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. La función de onda del estado ligado $\\psi(x)$ y su primera derivada son continuas en todo $x$.\nㄷ. Si el potencial fuera repulsivo ($\\alpha<0$), no existiría ninguna función de onda de estado ligado normalizable.",
   "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ],
  "10": [
@@ -58,8 +58,8 @@
  ],
  "12": [
   "[11-12] Hay dos cuerpos A y B. Cada cuerpo está internamente en equilibrio térmico en todos los estados considerados, y la capacidad calorífica de cada cuerpo depende de la temperatura absoluta $T$ como $C(T)=\\gamma T$ $(\\gamma>0)$. En el intervalo de temperaturas considerado no se produce ninguna transición de fase, y el volumen y la composición de cada cuerpo permanecen constantes. Cuando la temperatura varía infinitesimalmente a lo largo de estados de equilibrio, las variaciones de energía interna y de entropía de cada cuerpo son\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nrespectivamente. Las temperaturas iniciales de los dos cuerpos son\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
-  "{{fig:fig12}}\nEntre los dos cuerpos se conecta un motor térmico que funciona cíclicamente. El motor intercambia calor con los dos cuerpos y vuelve a su estado inicial cuando termina todo el proceso. El sistema conjunto de los dos cuerpos y el motor no intercambia calor con el entorno, y no se supone de antemano que el proceso sea reversible. El motor funciona hasta que las temperaturas de los dos cuerpos se igualan; entonces termina todo el proceso y el motor ha vuelto a su estado inicial. Sea $T_*$ la temperatura en ese momento y $W$ ($W\\ge 0$) el trabajo realizado por el motor sobre el exterior. ¿Cuáles de las afirmaciones de <Opciones> son correctas? Elija todas.",
-  "**<Opciones>**\nㄱ. Para todo proceso posible, $T_*\\ge 4T_0$.\nㄴ. El trabajo realizado por el motor sobre el exterior cumple $W\\le 9\\gamma T_0^2$.\nㄷ. Cuando $W=9\\gamma T_0^2$, no se genera entropía en todo el proceso.",
+  "{{fig:fig12}}\nEntre los dos cuerpos se conecta un motor térmico que funciona cíclicamente. El motor intercambia calor con los dos cuerpos y vuelve a su estado inicial cuando termina todo el proceso. El sistema conjunto de los dos cuerpos y el motor no intercambia calor con el entorno, y no se supone de antemano que el proceso sea reversible. El motor funciona hasta que las temperaturas de los dos cuerpos se igualan; entonces termina todo el proceso y el motor ha vuelto a su estado inicial. Sea $T_*$ la temperatura en ese momento y $W$ ($W\\ge 0$) el trabajo realizado por el motor sobre el exterior. ¿Cuáles de las afirmaciones de <보기> son correctas? Elija todas.",
+  "**<보기>**\nㄱ. Para todo proceso posible, $T_*\\ge 4T_0$.\nㄴ. El trabajo realizado por el motor sobre el exterior cumple $W\\le 9\\gamma T_0^2$.\nㄷ. Cuando $W=9\\gamma T_0^2$, no se genera entropía en todo el proceso.",
   "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ]
 }

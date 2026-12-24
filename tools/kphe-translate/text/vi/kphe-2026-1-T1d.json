@@ -1,0 +1,66 @@
+{
+ "1": [
+  "[1-2] Một vòng tròn mảnh bán kính $R$ nằm trong một mặt phẳng thẳng đứng và, như hình vẽ, quay với tốc độ góc không đổi $\\Omega$ quanh một đường kính song song với phương của trọng lực. Một hạt cườm nhỏ khối lượng $m$, có thể coi là chất điểm, chuyển động không ma sát dọc theo chu vi của vòng. Giả sử chuyển động của hạt cườm không ảnh hưởng đến chuyển động quay của vòng.\n{{fig:fig1}}",
+  "Trong hệ quy chiếu quay cùng với vòng, vị trí của hạt cườm được mô tả bằng góc $\\theta$ đánh dấu trên hình, trong đó $\\theta=0$ là điểm thấp nhất của vòng (trùng với $\\theta=2\\pi$). Khi đó chuyển động của hạt cườm được mô tả bằng hàm Lagrange sau (gia tốc trọng trường $g$ là hằng số).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Những phát biểu nào trong <보기> là đúng? Hãy chọn tất cả. (Ở đây, điểm cân bằng là vị trí mà nếu đặt hạt cườm tại đó trong hệ quy chiếu quay với $\\dot\\theta=0$ thì trạng thái đó được duy trì. Điểm cân bằng bền là điểm cân bằng mà hạt cườm có xu hướng quay trở lại khi bị đẩy rất nhẹ.)",
+  "**<보기>**\nㄱ. Nếu giá trị $H$ của hàm Hamilton ứng với hàm Lagrange đã cho lớn hơn $mgR$ thì có thể xảy ra chuyển động trong đó hạt cườm đi qua điểm cao nhất của vòng.\nㄴ. Tại $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ là một điểm cân bằng bền.\nㄷ. Khi $\\Omega>\\sqrt{2g/R}$, tồn tại một điểm cân bằng bền khác $\\theta=0$, và vị trí $\\theta_0$ của nó thỏa mãn $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Một vòng tròn mảnh bán kính $R$ nằm trong một mặt phẳng thẳng đứng và, như hình vẽ, quay với tốc độ góc không đổi $\\Omega$ quanh một đường kính song song với phương của trọng lực. Một hạt cườm nhỏ khối lượng $m$, có thể coi là chất điểm, chuyển động không ma sát dọc theo chu vi của vòng. Giả sử chuyển động của hạt cườm không ảnh hưởng đến chuyển động quay của vòng.\n{{fig:fig2}}",
+  "Trong hệ quy chiếu quay cùng với vòng, vị trí của hạt cườm được mô tả bằng góc $\\theta$ đánh dấu trên hình, trong đó $\\theta=0$ là điểm thấp nhất của vòng (trùng với $\\theta=2\\pi$). Khi đó chuyển động của hạt cườm được mô tả bằng hàm Lagrange sau (gia tốc trọng trường $g$ là hằng số).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Khi tốc độ góc của vòng thỏa mãn $\\Omega^2R=3g$, đối với các chuyển động mà hạt cườm không bao giờ tới được $\\theta=0$, khoảng giá trị của $H$ của hàm Hamilton có thể viết dưới dạng\n\n$$a\\le H<b$$\n\nHãy tìm giá trị của $(b-a)/(mgR)$.",
+  "① $1/4$\n② $1/6$\n③ $2/9$\n④ $2/3$\n⑤ $1/9$"
+ ],
+ "3": [
+  "[3-4] Một ngôi sao hình cầu khối lượng $M$, bán kính $R$ đứng yên. Bên ngoài ngôi sao, một tàu vũ trụ nhỏ có kích thước không đáng kể (khối lượng $m$) chuyển động chỉ dưới tác dụng của lực hấp dẫn của ngôi sao. Bỏ qua ma sát và các hiệu ứng tương đối tính đối với chuyển động của tàu, và vì $m\\ll M$ nên cũng bỏ qua chuyển động của ngôi sao. Ở đủ xa ngôi sao, có thể lấy thế hấp dẫn bằng $0$, và ở đó quỹ đạo của tàu gần như là đường thẳng với tốc độ không đổi. Xét một tàu vũ trụ tiến lại gần ngôi sao với tốc độ $v_\\infty$ ở khoảng cách lớn. Tốc độ này được cho bởi\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\ntrong đó $G$ là hằng số hấp dẫn. Khoảng cách ngắn nhất giữa quỹ đạo thẳng ở khoảng cách lớn và tâm ngôi sao được gọi là tham số va chạm $b$.",
+  "Tham số va chạm lớn nhất để tàu vũ trụ này chạm tới bề mặt ngôi sao là\n\n$$b_{\\mathrm{max}}=\\alpha R$$\n\nHãy tìm giá trị của hằng số $\\alpha^2$.",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "4": [
+  "[3-4] Một ngôi sao hình cầu khối lượng $M$, bán kính $R$ đứng yên. Bên ngoài ngôi sao, một tàu vũ trụ nhỏ có kích thước không đáng kể (khối lượng $m$) chuyển động chỉ dưới tác dụng của lực hấp dẫn của ngôi sao. Bỏ qua ma sát và các hiệu ứng tương đối tính đối với chuyển động của tàu, và vì $m\\ll M$ nên cũng bỏ qua chuyển động của ngôi sao. Ở đủ xa ngôi sao, có thể lấy thế hấp dẫn bằng $0$, và ở đó quỹ đạo của tàu gần như là đường thẳng với tốc độ không đổi. Xét một tàu vũ trụ tiến lại gần ngôi sao với tốc độ $v_\\infty$ ở khoảng cách lớn. Tốc độ này được cho bởi\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\ntrong đó $G$ là hằng số hấp dẫn. Khoảng cách ngắn nhất giữa quỹ đạo thẳng ở khoảng cách lớn và tâm ngôi sao được gọi là tham số va chạm $b$.",
+  "Tại thời điểm một tàu vũ trụ có tham số va chạm $b=2\\sqrt{2}R$ ở gần ngôi sao nhất, người ta tác dụng một lực đẩy ngược chiều chuyển động của nó, làm tốc độ của nó lập tức trở thành\n\n$$v'=\\frac{\\sqrt{3}}{2}v_\\infty$$\n\nVì lực đẩy tác dụng tức thời, giả sử vị trí của tàu không thay đổi tại thời điểm đó và chỉ có tốc độ thay đổi trong khi hướng vận tốc được giữ nguyên. Ngay sau đó, tàu lại chuyển động quanh ngôi sao dưới tác dụng của lực hấp dẫn với chu kì quay\n\n$$T=4\\pi\\beta\\sqrt{\\frac{R^3}{GM}}$$\n\nGiá trị của hằng số $\\beta$ là bao nhiêu?",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "5": [
+  "[5-6] Một vỏ cầu mỏng cách điện bán kính $R$ mang điện tích $Q$ phân bố đều. Quả cầu quay quanh trục $+\\hat z$ với tốc độ góc không đổi $\\omega$.",
+  "Ở bên ngoài vỏ cầu ($r>R$), gọi $\\vec B_{out}$ là từ trường do vỏ cầu này tạo ra. Tại $r=X$, giá trị của $\\frac{12\\pi X^3}{\\mu_0QR^2w}B_{out}$ là bao nhiêu?\n(Ở đây $B_{out}=|\\vec B_{out}|$, $\\mu_0$ là độ từ thẩm của chân không, $r$ là khoảng cách từ tâm quả cầu, và $X\\gg R$.)",
+  "① 0\n② 1\n③ 2\n④ 3\n⑤ 4"
+ ],
+ "6": [
+  "[5-6] Một vỏ cầu mỏng cách điện bán kính $R$ mang điện tích $Q$ phân bố đều. Quả cầu quay quanh trục $+\\hat z$ với tốc độ góc không đổi $\\omega$.",
+  "Khi đặt vỏ cầu này trong một từ trường đều bên ngoài $\\vec B_{ext}=B_0\\hat x$, gọi $\\tau$ là độ lớn mômen lực tác dụng lên vỏ cầu. $\\frac{30\\tau}{QR\\omega B_0}$ bằng bao nhiêu?\n(Giả sử tốc độ góc không thay đổi khi đặt vỏ cầu trong từ trường bên ngoài.)",
+  "① $6R$\n② $10R$\n③ 6\n④ 10\n⑤ 15"
+ ],
+ "7": [
+  "[7-8] Trên mặt phẳng $xy$ có một tấm cách điện bề dày $a$ và diện tích vô hạn. Mật độ điện tích bên trong tấm phân bố dọc theo trục $z$ theo $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, và bên ngoài tấm ($z<0,\\ z>a$) là chân không.",
+  "Tại một vị trí bất kì $(x,y,z)$ trong không gian, gọi điện trường là $\\vec E(x,y,z)$.\nVới $\\vec E_s=\\vec E(2a,2a,2a)+\\vec E(0,0,\\frac{a}{2})+\\vec E(2a,2a,-2a)$, $\\frac{4\\epsilon_0}{\\rho_0a}\\vec E_s\\cdot\\hat z$ bằng bao nhiêu?\n(Ở đây $\\epsilon_0$ là độ điện thẩm của chân không.)",
+  "① $-1$\n② $-1/2$\n③ 0\n④ $1/2$\n⑤ 1"
+ ],
+ "8": [
+  "[7-8] Trên mặt phẳng $xy$ có một tấm cách điện bề dày $a$ và diện tích vô hạn. Mật độ điện tích bên trong tấm phân bố dọc theo trục $z$ theo $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, và bên ngoài tấm ($z<0,\\ z>a$) là chân không.",
+  "Bên trong tấm ($0\\le z\\le a$), tại một vị trí bất kì $(x,y,z)$, gọi mật độ năng lượng tĩnh điện là $u_e(x,y,z)$. Lấy điện thế tại $z=0$ là $V(0)=0$, gọi $V(z)$ là hàm điện thế bên trong tấm. Những phát biểu nào trong <보기> là đúng? Hãy chọn tất cả.\n(Ở đây $\\epsilon_0$ là độ điện thẩm của chân không.)",
+  "**<보기>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "9": [
+  "[9-10] Một hạt khối lượng $m$ bị giam trong một giếng thế vô hạn hình cầu ba chiều, trong đó thế năng bằng 0 bên trong một miền hình cầu bán kính $a$ và bằng vô cùng ở bên ngoài, như dưới đây.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Gọi năng lượng trạng thái cơ bản là $E_1=\\alpha\\frac{\\hbar^2\\pi^2}{ma^2}$. $|\\alpha|$ bằng bao nhiêu?",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "10": [
+  "[9-10] Một hạt khối lượng $m$ bị giam trong một giếng thế vô hạn hình cầu ba chiều, trong đó thế năng bằng 0 bên trong một miền hình cầu bán kính $a$ và bằng vô cùng ở bên ngoài, như dưới đây.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Ở phần trung tâm của giếng này còn có thêm thế nhiễu loạn sau.\n\n$$V_1(r)=\\begin{cases}V_0 & (0<r<a/2)\\\\ 0 & (a/2<r<a)\\end{cases}$$\n\nKhi $|V_0|\\ll E_1$, năng lượng trạng thái cơ bản tính gần đúng đến bậc nhất theo $V_0$ là $E_1+\\beta V_0$. $|\\beta|$ bằng bao nhiêu?\n(Ở đây $E_1$ là năng lượng trạng thái cơ bản khi không có thế nhiễu loạn.)",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "11": [
+  "[11-12] Giả sử 1 mol một chất khí thỏa mãn phương trình trạng thái sau.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nTrong đó $R$ là hằng số khí, $a$ là một hằng số, và $V$ là thể tích của 1 mol khí. Mọi quá trình chỉ được xét ở các trạng thái có $T>0$ và $P>0$. Công đối với khí này chỉ được thực hiện thông qua sự thay đổi thể tích (nén và giãn đơn thuần), và công do khí thực hiện ứng với một biến thiên thể tích vô cùng nhỏ $dV$ được lấy bằng $\\delta W=P\\,dV$. Đối với nội năng $U=U(V,T)$ của khí, nhiệt dung mol đẳng tích không đổi:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Nếu\n\n$$\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\alpha\\frac{a}{V^2}+\\beta\\frac{RT}{V}$$\n\nthì giá trị đúng của các hằng số $(\\alpha,\\beta)$ là gì?",
+  "① $(1,0)$\n② $(0,1)$\n③ $(1,1)$\n④ $(-1,1)$\n⑤ $(2,1)$"
+ ],
+ "12": [
+  "[11-12] Giả sử 1 mol một chất khí thỏa mãn phương trình trạng thái sau.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nTrong đó $R$ là hằng số khí, $a$ là một hằng số, và $V$ là thể tích của 1 mol khí. Mọi quá trình chỉ được xét ở các trạng thái có $T>0$ và $P>0$. Công đối với khí này chỉ được thực hiện thông qua sự thay đổi thể tích (nén và giãn đơn thuần), và công do khí thực hiện ứng với một biến thiên thể tích vô cùng nhỏ $dV$ là $\\delta W=P\\,dV$. Đối với nội năng $U=U(V,T)$ của khí, nhiệt dung mol đẳng tích không đổi:\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Trạng thái ban đầu là $(V_1,T_1)$, và áp suất ban đầu tương ứng là $P_1=P(V_1,T_1)$. Cho khí giãn nở trong một quá trình đẳng áp thuận nghịch, giữ áp suất bằng $P_1$, cho đến khi thể tích tăng lên $V_2=2V_1$. Gọi $Q$ là nhiệt lượng truyền cho khí trong quá trình này. Khi viết\n\n$$Q=\\alpha RT_1+\\beta\\frac{a}{V_1}$$\n\nthì giá trị đúng của các hằng số $(\\alpha,\\beta)$ là gì?",
+  "① $(5/2,-11/4)$\n② $(5/2,-3/2)$\n③ $(2,11/4)$\n④ $(3/2,-9/4)$\n⑤ $(5/2,-1/4)$"
+ ]
+}

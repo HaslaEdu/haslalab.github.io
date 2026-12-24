@@ -1,0 +1,66 @@
+{
+ "1": [
+  "[1-2] Un cerceau circulaire mince de rayon $R$ est situé dans un plan vertical et, comme le montre la figure, tourne à la vitesse angulaire constante $\\Omega$ autour d'un diamètre parallèle à la direction de la pesanteur. Une petite perle de masse $m$, assimilable à un point matériel, se déplace sans frottement le long de la circonférence du cerceau. On suppose que le mouvement de la perle n'influe pas sur la rotation du cerceau.\n{{fig:fig1}}",
+  "Dans le référentiel tournant avec le cerceau, la position de la perle est repérée par l'angle $\\theta$ indiqué sur la figure, $\\theta=0$ correspondant au point le plus bas du cerceau (identique à $\\theta=2\\pi$). Le mouvement de la perle est alors décrit par le lagrangien suivant (l'intensité de la pesanteur $g$ est une constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Parmi les affirmations de <보기>, lesquelles sont correctes ? Les choisir toutes. (On appelle point d'équilibre une position telle que, si l'on y place la perle dans le référentiel tournant avec $\\dot\\theta=0$, cet état se maintient. Un point d'équilibre stable est un point d'équilibre vers lequel la perle tend à revenir lorsqu'on l'écarte très légèrement.)",
+  "**<보기>**\nㄱ. Si la valeur $H$ du hamiltonien associé au lagrangien donné est supérieure à $mgR$, un mouvement dans lequel la perle passe par le point le plus haut du cerceau est possible.\nㄴ. Pour $\\Omega=\\sqrt{2g/R}$, $\\theta=0$ est un point d'équilibre stable.\nㄷ. Lorsque $\\Omega>\\sqrt{2g/R}$, il existe un point d'équilibre stable autre que $\\theta=0$, et sa position $\\theta_0$ vérifie $\\cos\\theta_0=g/(R\\Omega^2)$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄱ, ㄷ\n⑤ ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Un cerceau circulaire mince de rayon $R$ est situé dans un plan vertical et, comme le montre la figure, tourne à la vitesse angulaire constante $\\Omega$ autour d'un diamètre parallèle à la direction de la pesanteur. Une petite perle de masse $m$, assimilable à un point matériel, se déplace sans frottement le long de la circonférence du cerceau. On suppose que le mouvement de la perle n'influe pas sur la rotation du cerceau.\n{{fig:fig2}}",
+  "Dans le référentiel tournant avec le cerceau, la position de la perle est repérée par l'angle $\\theta$ indiqué sur la figure, $\\theta=0$ correspondant au point le plus bas du cerceau (identique à $\\theta=2\\pi$). Le mouvement de la perle est alors décrit par le lagrangien suivant (l'intensité de la pesanteur $g$ est une constante).\n\n$$L(\\theta,\\dot\\theta)=\\frac{1}{2}mR^2\\dot\\theta^2+\\frac{1}{2}mR^2\\Omega^2\\sin^2\\theta+mgR\\cos\\theta$$",
+  "Lorsque la vitesse angulaire du cerceau vérifie $\\Omega^2R=3g$, pour les mouvements dans lesquels la perle ne peut jamais atteindre $\\theta=0$, l'intervalle des valeurs $H$ du hamiltonien peut s'écrire\n\n$$a\\le H<b$$\n\nDéterminer la valeur de $(b-a)/(mgR)$.",
+  "① $1/4$\n② $1/6$\n③ $2/9$\n④ $2/3$\n⑤ $1/9$"
+ ],
+ "3": [
+  "[3-4] Une étoile sphérique de masse $M$ et de rayon $R$ est au repos. À l'extérieur de l'étoile, un petit vaisseau spatial de taille négligeable (masse $m$) se déplace sous l'effet de la seule gravitation de l'étoile. On néglige les frottements et les effets relativistes sur le mouvement du vaisseau et, comme $m\\ll M$, on néglige aussi le mouvement de l'étoile. Suffisamment loin de l'étoile, on peut prendre le potentiel gravitationnel égal à $0$, et la trajectoire du vaisseau y est quasiment rectiligne, à vitesse constante. On considère un vaisseau qui s'approche de l'étoile avec la vitesse $v_\\infty$ à grande distance. Cette vitesse est donnée par\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\noù $G$ est la constante de gravitation. On appelle paramètre d'impact $b$ la plus courte distance entre la trajectoire rectiligne à grande distance et le centre de l'étoile.",
+  "La valeur maximale du paramètre d'impact pour laquelle ce vaisseau atteint la surface de l'étoile est\n\n$$b_{\\mathrm{max}}=\\alpha R$$\n\nDéterminer la valeur de la constante $\\alpha^2$.",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "4": [
+  "[3-4] Une étoile sphérique de masse $M$ et de rayon $R$ est au repos. À l'extérieur de l'étoile, un petit vaisseau spatial de taille négligeable (masse $m$) se déplace sous l'effet de la seule gravitation de l'étoile. On néglige les frottements et les effets relativistes sur le mouvement du vaisseau et, comme $m\\ll M$, on néglige aussi le mouvement de l'étoile. Suffisamment loin de l'étoile, on peut prendre le potentiel gravitationnel égal à $0$, et la trajectoire du vaisseau y est quasiment rectiligne, à vitesse constante. On considère un vaisseau qui s'approche de l'étoile avec la vitesse $v_\\infty$ à grande distance. Cette vitesse est donnée par\n\n$$v_\\infty=\\sqrt{\\frac{GM}{R}}$$\n\noù $G$ est la constante de gravitation. On appelle paramètre d'impact $b$ la plus courte distance entre la trajectoire rectiligne à grande distance et le centre de l'étoile.",
+  "À l'instant où un vaisseau de paramètre d'impact $b=2\\sqrt{2}R$ est au plus près de l'étoile, on applique une poussée de sens opposé à son mouvement, de sorte que sa vitesse devient immédiatement\n\n$$v'=\\frac{\\sqrt{3}}{2}v_\\infty$$\n\nLa poussée agissant instantanément, on suppose que la position du vaisseau ne change pas à cet instant et que seule la norme de la vitesse change, sa direction étant conservée. Juste après, le vaisseau tourne de nouveau autour de l'étoile sous l'effet de la gravitation, avec une période de révolution\n\n$$T=4\\pi\\beta\\sqrt{\\frac{R^3}{GM}}$$\n\nQuelle est la valeur de la constante $\\beta$ ?",
+  "① 1\n② 2\n③ 3\n④ 4\n⑤ 5"
+ ],
+ "5": [
+  "[5-6] Une coquille sphérique isolante mince de rayon $R$ porte une charge $Q$ répartie uniformément. Cette sphère tourne autour de l'axe $+\\hat z$ à la vitesse angulaire constante $\\omega$.",
+  "À l'extérieur de la coquille ($r>R$), soit $\\vec B_{out}$ le champ magnétique créé par cette coquille. En $r=X$, quelle est la valeur de $\\frac{12\\pi X^3}{\\mu_0QR^2w}B_{out}$ ?\n($B_{out}=|\\vec B_{out}|$, $\\mu_0$ est la perméabilité du vide, $r$ est la distance au centre de la sphère, et $X\\gg R$.)",
+  "① 0\n② 1\n③ 2\n④ 3\n⑤ 4"
+ ],
+ "6": [
+  "[5-6] Une coquille sphérique isolante mince de rayon $R$ porte une charge $Q$ répartie uniformément. Cette sphère tourne autour de l'axe $+\\hat z$ à la vitesse angulaire constante $\\omega$.",
+  "Lorsqu'on place cette coquille dans un champ magnétique extérieur uniforme $\\vec B_{ext}=B_0\\hat x$, on note $\\tau$ la norme du moment du couple qu'elle subit. Que vaut $\\frac{30\\tau}{QR\\omega B_0}$ ?\n(On suppose que la vitesse angulaire ne change pas lorsqu'on place la coquille dans le champ magnétique extérieur.)",
+  "① $6R$\n② $10R$\n③ 6\n④ 10\n⑤ 15"
+ ],
+ "7": [
+  "[7-8] Dans le plan $xy$ se trouve une plaque isolante d'épaisseur $a$ et d'étendue infinie. La densité de charge à l'intérieur de la plaque est répartie selon l'axe $z$ comme $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, et l'extérieur de la plaque ($z<0,\\ z>a$) est le vide.",
+  "En une position quelconque $(x,y,z)$ de l'espace, on note $\\vec E(x,y,z)$ le champ électrique.\nAvec $\\vec E_s=\\vec E(2a,2a,2a)+\\vec E(0,0,\\frac{a}{2})+\\vec E(2a,2a,-2a)$, que vaut $\\frac{4\\epsilon_0}{\\rho_0a}\\vec E_s\\cdot\\hat z$ ?\n($\\epsilon_0$ est la permittivité du vide.)",
+  "① $-1$\n② $-1/2$\n③ 0\n④ $1/2$\n⑤ 1"
+ ],
+ "8": [
+  "[7-8] Dans le plan $xy$ se trouve une plaque isolante d'épaisseur $a$ et d'étendue infinie. La densité de charge à l'intérieur de la plaque est répartie selon l'axe $z$ comme $\\rho(z)=\\rho_0\\frac{z}{a}\\ (0\\le z\\le a)$, et l'extérieur de la plaque ($z<0,\\ z>a$) est le vide.",
+  "À l'intérieur de la plaque ($0\\le z\\le a$), en une position quelconque $(x,y,z)$, on note $u_e(x,y,z)$ la densité d'énergie électrostatique. En prenant le potentiel en $z=0$ égal à $V(0)=0$, on note $V(z)$ la fonction potentiel à l'intérieur de la plaque. Parmi les affirmations de <보기>, lesquelles sont correctes ? Les choisir toutes.\n($\\epsilon_0$ est la permittivité du vide.)",
+  "**<보기>**\nㄱ. $u_e(a,a,0)=u_e(a,a,a)$.\nㄴ. $u_e(0,0,\\frac{a}{2})=0$.\nㄷ. $V(a)=\\frac{\\rho_0a^2}{4\\epsilon_0}$.",
+  "① ㄱ\n② ㄴ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "9": [
+  "[9-10] Une particule de masse $m$ est confinée dans un puits de potentiel infini sphérique à trois dimensions, dans lequel le potentiel est 0 à l'intérieur d'une région sphérique de rayon $a$ et infini à l'extérieur, comme ci-dessous.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "On note l'énergie de l'état fondamental $E_1=\\alpha\\frac{\\hbar^2\\pi^2}{ma^2}$. Que vaut $|\\alpha|$ ?",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "10": [
+  "[9-10] Une particule de masse $m$ est confinée dans un puits de potentiel infini sphérique à trois dimensions, dans lequel le potentiel est 0 à l'intérieur d'une région sphérique de rayon $a$ et infini à l'extérieur, comme ci-dessous.\n\n$$V(r)=\\begin{cases}0 & (r<a)\\\\ \\infty & (r>a)\\end{cases}$$",
+  "Au centre de ce puits existe en outre le potentiel de perturbation suivant.\n\n$$V_1(r)=\\begin{cases}V_0 & (0<r<a/2)\\\\ 0 & (a/2<r<a)\\end{cases}$$\n\nLorsque $|V_0|\\ll E_1$, l'énergie de l'état fondamental approchée au premier ordre en $V_0$ est $E_1+\\beta V_0$. Que vaut $|\\beta|$ ?\n($E_1$ est l'énergie de l'état fondamental en l'absence du potentiel de perturbation.)",
+  "① $1/4$\n② $1/2$\n③ 1\n④ 2\n⑤ 4"
+ ],
+ "11": [
+  "[11-12] On suppose que 1 mol d'un gaz vérifie l'équation d'état suivante.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nIci $R$ est la constante des gaz parfaits, $a$ une constante, et $V$ le volume de 1 mol de gaz. Toutes les transformations sont considérées uniquement dans des états où $T>0$ et $P>0$. Le travail échangé par ce gaz se fait uniquement par variation de volume (simple compression ou détente), et le travail fourni par le gaz pour une variation infinitésimale de volume $dV$ est pris égal à $\\delta W=P\\,dV$. Pour l'énergie interne $U=U(V,T)$ du gaz, la capacité thermique molaire à volume constant est constante :\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "Si\n\n$$\\left(\\frac{\\partial U}{\\partial V}\\right)_T=\\alpha\\frac{a}{V^2}+\\beta\\frac{RT}{V}$$\n\nquelle est la valeur correcte des constantes $(\\alpha,\\beta)$ ?",
+  "① $(1,0)$\n② $(0,1)$\n③ $(1,1)$\n④ $(-1,1)$\n⑤ $(2,1)$"
+ ],
+ "12": [
+  "[11-12] On suppose que 1 mol d'un gaz vérifie l'équation d'état suivante.\n\n$$P(V,T)=\\frac{RT}{V}-\\frac{a}{V^2}\\qquad(a>0)$$\n\nIci $R$ est la constante des gaz parfaits, $a$ une constante, et $V$ le volume de 1 mol de gaz. Toutes les transformations sont considérées uniquement dans des états où $T>0$ et $P>0$. Le travail échangé par ce gaz se fait uniquement par variation de volume (simple compression ou détente), et le travail fourni par le gaz pour une variation infinitésimale de volume $dV$ est $\\delta W=P\\,dV$. Pour l'énergie interne $U=U(V,T)$ du gaz, la capacité thermique molaire à volume constant est constante :\n\n$$C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V=\\frac{3}{2}R$$",
+  "L'état initial est $(V_1,T_1)$, et la pression initiale correspondante est $P_1=P(V_1,T_1)$. On détend le gaz par une transformation isobare réversible, en maintenant la pression à $P_1$, jusqu'à ce que son volume atteigne $V_2=2V_1$. On note $Q$ la chaleur reçue par le gaz au cours de cette transformation. En écrivant\n\n$$Q=\\alpha RT_1+\\beta\\frac{a}{V_1}$$\n\nquelle est la valeur correcte des constantes $(\\alpha,\\beta)$ ?",
+  "① $(5/2,-11/4)$\n② $(5/2,-3/2)$\n③ $(2,11/4)$\n④ $(3/2,-9/4)$\n⑤ $(5/2,-1/4)$"
+ ]
+}

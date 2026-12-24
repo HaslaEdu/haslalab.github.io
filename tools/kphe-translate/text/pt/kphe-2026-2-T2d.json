@@ -1,8 +1,8 @@
 {
  "1": [
   "[1-2] Em um dado referencial inercial, três corpos A, B, C, que podem ser tratados como massas puntiformes, estão dispostos em fila como mostra a figura e se movem apenas na direção $\\pm x$. As massas dos três corpos são todas $m$. Os corpos A e B, e os corpos B e C, estão ligados, cada par, por uma mola sem massa de constante elástica $k$, e nenhuma extremidade do sistema está fixa. Despreza-se a resistência do ar, e todas as molas obedecem à lei de Hooke no intervalo de movimento considerado. Escolha um estado em que ambas as molas tenham seus comprimentos naturais, e sejam $x_A$, $x_B$, $x_C$, respectivamente, os deslocamentos dos corpos medidos a partir de suas posições nesse estado.\n{{fig:fig1}}",
-  "No instante $t=0$, os deslocamentos e as velocidades dos três corpos são os seguintes.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nOs três corpos são soltos simultaneamente a partir desse estado. Escolha todas as afirmações corretas em <Opções>. (Suponha $d>0$.)",
-  "**<Opções>**\nㄱ. Para todo $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. O deslocamento do corpo B é $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. No instante em que $x_B(t)$ atinge seu máximo pela primeira vez, $x_A(t)=x_C(t)$.",
+  "No instante $t=0$, os deslocamentos e as velocidades dos três corpos são os seguintes.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nOs três corpos são soltos simultaneamente a partir desse estado. Escolha todas as afirmações corretas em <보기>. (Suponha $d>0$.)",
+  "**<보기>**\nㄱ. Para todo $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. O deslocamento do corpo B é $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. No instante em que $x_B(t)$ atinge seu máximo pela primeira vez, $x_A(t)=x_C(t)$.",
   "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ],
  "2": [
@@ -42,8 +42,8 @@
  ],
  "9": [
   "[9-10] Uma partícula de massa $m$ em um espaço unidimensional está sujeita a um potencial delta atrativo da forma $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ é a constante de Planck, e $\\hbar=\\frac{h}{2\\pi}$.)",
-  "Quais das afirmações em <Opções> sobre o estado ligado desse sistema estão corretas? Escolha todas.",
-  "**<Opções>**\nㄱ. Esse sistema tem um único estado ligado, cujo autovalor de energia é $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. A função de onda do estado ligado $\\psi(x)$ e sua derivada primeira são contínuas em todo $x$.\nㄷ. Se o potencial fosse repulsivo ($\\alpha<0$), não haveria função de onda de estado ligado normalizável.",
+  "Quais das afirmações em <보기> sobre o estado ligado desse sistema estão corretas? Escolha todas.",
+  "**<보기>**\nㄱ. Esse sistema tem um único estado ligado, cujo autovalor de energia é $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. A função de onda do estado ligado $\\psi(x)$ e sua derivada primeira são contínuas em todo $x$.\nㄷ. Se o potencial fosse repulsivo ($\\alpha<0$), não haveria função de onda de estado ligado normalizável.",
   "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ],
  "10": [
@@ -58,8 +58,8 @@
  ],
  "12": [
   "[11-12] Há dois corpos A e B. Cada corpo está internamente em equilíbrio térmico em todos os estados considerados, e a capacidade térmica de cada corpo depende da temperatura absoluta $T$ como $C(T)=\\gamma T$ $(\\gamma>0)$. Não ocorre transição de fase no intervalo de temperatura considerado, e o volume e a composição de cada corpo permanecem constantes. Quando a temperatura varia infinitesimalmente ao longo de estados de equilíbrio, as variações da energia interna e da entropia de cada corpo são\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nrespectivamente. As temperaturas iniciais dos dois corpos são\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
-  "{{fig:fig12}}\nUma máquina térmica que opera ciclicamente é ligada entre os dois corpos. A máquina troca calor com os dois corpos e volta ao seu estado inicial quando todo o processo termina. O sistema combinado dos dois corpos e da máquina não troca calor com a vizinhança, e não se supõe de antemão que o processo seja reversível. A máquina é operada até que as temperaturas dos dois corpos se igualem; então todo o processo termina e a máquina voltou ao seu estado inicial. Seja $T_*$ a temperatura nesse momento e $W$ ($W\\ge 0$) o trabalho realizado pela máquina sobre o exterior. Quais das afirmações em <Opções> estão corretas? Escolha todas.",
-  "**<Opções>**\nㄱ. Para todo processo possível, $T_*\\ge 4T_0$.\nㄴ. O trabalho realizado pela máquina sobre o exterior satisfaz $W\\le 9\\gamma T_0^2$.\nㄷ. Quando $W=9\\gamma T_0^2$, não há geração de entropia no processo como um todo.",
+  "{{fig:fig12}}\nUma máquina térmica que opera ciclicamente é ligada entre os dois corpos. A máquina troca calor com os dois corpos e volta ao seu estado inicial quando todo o processo termina. O sistema combinado dos dois corpos e da máquina não troca calor com a vizinhança, e não se supõe de antemão que o processo seja reversível. A máquina é operada até que as temperaturas dos dois corpos se igualem; então todo o processo termina e a máquina voltou ao seu estado inicial. Seja $T_*$ a temperatura nesse momento e $W$ ($W\\ge 0$) o trabalho realizado pela máquina sobre o exterior. Quais das afirmações em <보기> estão corretas? Escolha todas.",
+  "**<보기>**\nㄱ. Para todo processo possível, $T_*\\ge 4T_0$.\nㄴ. O trabalho realizado pela máquina sobre o exterior satisfaz $W\\le 9\\gamma T_0^2$.\nㄷ. Quando $W=9\\gamma T_0^2$, não há geração de entropia no processo como um todo.",
   "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
  ]
 }

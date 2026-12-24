@@ -78,7 +78,10 @@ function clean(text, rec, lang, L) {
   let t = text;
   // statement letters
   // (not where the letter names a shape: "an ㄴ-shaped hole", "en forma de ㄷ", "berbentuk ㄷ")
-  const SHAPE = /((?:shaped like an? (?:reversed )?|forma de |berbentuk )[ㄱ-ㅊ]|[ㄱ-ㅊ](?=-shaped))/g;
+  /* a letter used as a shape (an ㄴ-shaped hole, forma de ㄷ, ㄴ字形, chữ ㄷ, буквы ㄷ, ㄷ-образный, ㄴ-förmig, ㄴ-आकार,
+     حرف ㄷ) stays Korean; a statement letter (ㄱ. ㄴ. ㄷ.) becomes A B C */
+  const SHAPE = new RegExp('((?:shaped like an? (?:reversed )?|forma de |berbentuk |forme de |umgekehrten |буквы |chữ |उलटे |উল্টানো |حرف |الحرف )[ㄱ-ㅊ]'
+    + '|[ㄱ-ㅊ](?=-shaped|-förmig|-образн|-आकार|-আকৃতি| আকৃতি| ?字| ?形| ?の字))', 'g');
   const kept = [];
   t = t.replace(SHAPE, m => { kept.push(m); return '\uE000' + (kept.length - 1) + '\uE001'; });
   t = t.replace(/[ㄱ-ㅊ]/g, c => JAMO.includes(c) ? LATIN[JAMO.indexOf(c)] : c);

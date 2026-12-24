@@ -1,0 +1,65 @@
+{
+ "1": [
+  "[1-2] Trong một hệ quy chiếu quán tính cho trước, ba vật A, B, C có thể coi là chất điểm được đặt thành một hàng như hình vẽ và chỉ chuyển động theo phương $\\pm x$. Khối lượng của ba vật đều bằng $m$. Vật A với vật B, và vật B với vật C, được nối với nhau bởi các lò xo có khối lượng không đáng kể, độ cứng $k$, và cả hai đầu của hệ đều không bị giữ cố định. Bỏ qua lực cản không khí, và mọi lò xo đều tuân theo định luật Hooke trong phạm vi chuyển động được xét. Chọn một trạng thái trong đó cả hai lò xo đều có chiều dài tự nhiên, và gọi độ dời của các vật đo từ vị trí của chúng ở trạng thái này lần lượt là $x_A$, $x_B$, $x_C$.\n{{fig:fig1}}",
+  "Tại thời điểm $t=0$, độ dời và vận tốc của ba vật như sau.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nThả đồng thời ba vật từ trạng thái này. Chọn tất cả các phát biểu đúng trong <보기>. (Giả sử $d>0$.)",
+  "**<보기>**\nㄱ. Với mọi $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. Độ dời của vật B là $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. Tại thời điểm $x_B(t)$ lần đầu tiên đạt giá trị cực đại, $x_A(t)=x_C(t)$.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Trong một hệ quy chiếu quán tính cho trước, ba vật A, B, C có thể coi là chất điểm được đặt thành một hàng như hình vẽ và chỉ chuyển động theo phương $\\pm x$. Khối lượng của ba vật đều bằng $m$. Vật A với vật B, và vật B với vật C, được nối với nhau bởi các lò xo có khối lượng không đáng kể, độ cứng $k$. Ngoài ra, vật A được nối với một bức tường cố định ở bên trái bằng một lò xo có khối lượng không đáng kể, độ cứng $k_A$, với $0<k_A\\ll k$. Bỏ qua lực cản không khí, và mọi lò xo đều tuân theo định luật Hooke trong phạm vi chuyển động được xét. Chọn trạng thái trong đó cả ba lò xo đều có chiều dài tự nhiên làm trạng thái gốc, và xét các dao động nhỏ quanh trạng thái này.\n{{fig:fig2}}",
+  "Gọi $\\Omega$ là tần số góc riêng nhỏ nhất của hệ này; có thể khai triển $\\Omega^2$ như sau.\n\n$$\\Omega^2=q\\frac{k_A}{m}\\left(1+O\\left(\\frac{k_A}{k}\\right)\\right)$$\n\nGiá trị của hệ số $q$ là bao nhiêu?",
+  "① $3$\n② $1$\n③ $1/2$\n④ $1/3$\n⑤ $1/6$"
+ ],
+ "3": [
+  "[3-4] Trong một hệ quy chiếu quán tính cho trước, một tấm vật rắn mỏng, đồng chất, hình chữ nhật, khối lượng $M$, có chiều ngang và chiều dọc lần lượt là $2a$ và $2b$, đang đứng yên. Ở trạng thái ban đầu này, chọn vị trí tâm $O$ của tấm làm gốc tọa độ, phương ngang của tấm làm trục $x$ và phương dọc làm trục $y$. Tấm nằm trong mặt phẳng $xy$ và trục $+z$ vuông góc với tấm. Vị trí ban đầu của bốn đỉnh $A$, $B$, $C$, $D$ của tấm như hình vẽ.\n{{fig:fig3}}",
+  "Một lực theo hướng $+z$ tác dụng vào điểm $B$ trong một thời gian rất ngắn, làm động lượng của tấm biến thiên một lượng $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Bỏ qua mọi thay đổi về vị trí và định hướng của tấm cũng như mọi dịch chuyển của điểm đặt lực trong khi xung lực tác dụng. Ngay sau xung lực, biểu diễn các điểm của tấm bằng tọa độ $(x,y)$ của chúng tại thời điểm đó; các điểm có vận tốc tức thời theo phương $z$ bằng $0$ tạo thành một đường thẳng có phương trình\n\n$$1+u\\frac{x}{a}+w\\frac{y}{b}=0$$\n\nGiá trị của các hằng số $u$, $w$ là bao nhiêu? (Momen quán tính của tấm đối với trục $x$ và trục $y$ đi qua khối tâm của nó ngay sau xung lực lần lượt là $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$.)",
+  "① $u=1$, $w=1$\n② $u=2$, $w=2$\n③ $u=3$, $w=3$\n④ $u=-2$, $w=-2$\n⑤ $u=3$, $w=-3$"
+ ],
+ "4": [
+  "[3-4] Trong một hệ quy chiếu quán tính cho trước, một tấm vật rắn mỏng, đồng chất, hình chữ nhật, khối lượng $M$, có chiều ngang và chiều dọc lần lượt là $2a$ và $2b$, đang đứng yên. Ở trạng thái ban đầu này, chọn vị trí tâm $O$ của tấm làm gốc tọa độ, phương ngang của tấm làm trục $x$ và phương dọc làm trục $y$. Tấm nằm trong mặt phẳng $xy$ và trục $+z$ vuông góc với tấm. Vị trí ban đầu của bốn đỉnh $A$, $B$, $C$, $D$ của tấm như hình vẽ.\n{{fig:fig4}}",
+  "Trên cạnh trên của tấm, điểm có tọa độ $(x,y)$ là $(-a/3,\\,b)$ được gọi là $S$. Một lực theo hướng $+z$ tác dụng vào điểm này trong một thời gian rất ngắn, làm động lượng của tấm biến thiên một lượng $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. Bỏ qua mọi thay đổi về vị trí và định hướng của tấm cũng như mọi dịch chuyển của điểm đặt lực trong khi xung lực tác dụng. Ngay sau xung lực, động năng quay của tấm quanh khối tâm của nó là $\\gamma\\frac{p^2}{M}$. Giá trị của hằng số $\\gamma$ là bao nhiêu? (Momen quán tính của tấm đối với trục $x$ và trục $y$ đi qua khối tâm của nó ngay sau xung lực lần lượt là $I_x=\\frac{Mb^2}{3}$, $I_y=\\frac{Ma^2}{3}$.)",
+  "① $5/3$\n② $2$\n③ $8/3$\n④ $3$\n⑤ $10/3$"
+ ],
+ "5": [
+  "[5-6] Trong mặt phẳng $xy$ ($z=0$) có một mặt phẳng dẫn điện rộng vô hạn được nối đất, từ đó nhô lên một bán cầu dẫn điện đặc, bán kính $R$, được nối đất. Tâm của bán cầu nhô lên trùng với gốc tọa độ. Một điện tích điểm $q$ được đặt trên trục $z$ tại điểm $(0,0,d)$. Độ điện thẩm của chân không là $\\epsilon_0$, và $q>0$, $d>R$.\n{{fig:fig5}}",
+  "Tại đỉnh cao nhất $(0,0,R)$ của bán cầu dẫn điện, độ lớn mật độ điện tích mặt cảm ứng $\\sigma$ có thể viết là $\\frac{\\alpha q}{4\\pi}\\frac{\\beta d^2+R^2}{(d^2-R^2)^2}$. $\\alpha\\beta$ bằng bao nhiêu?",
+  "① $1$\n② $2$\n③ $4$\n④ $6$\n⑤ $8$"
+ ],
+ "6": [
+  "[5-6] Trong mặt phẳng $xy$ ($z=0$) có một mặt phẳng dẫn điện rộng vô hạn được nối đất, từ đó nhô lên một bán cầu dẫn điện đặc, bán kính $R$, được nối đất. Tâm của bán cầu nhô lên trùng với gốc tọa độ. Một điện tích điểm $q$ được đặt trên trục $z$ tại điểm $(0,0,d)$. Độ điện thẩm của chân không là $\\epsilon_0$, và $q>0$, $d>R$.\n{{fig:fig6}}",
+  "Đối với điện tích điểm $q$, độ lớn $F$ của tổng lực điện do vật dẫn (mặt phẳng và bán cầu) tác dụng lên nó được viết là $F=\\frac{\\alpha q^2}{4\\pi\\epsilon_0 R^2}$. Giá trị của hằng số $\\alpha$ là bao nhiêu? (Giả sử $d=2R$.)",
+  "① $59/144$\n② $193/1200$\n③ $329/1568$\n④ $477/2500$\n⑤ $737/3600$"
+ ],
+ "7": [
+  "[7-8] Hai thanh ray dẫn điện song song, dài vô hạn theo hướng $+x$, nằm cách nhau một khoảng $L$ trong mặt phẳng $xy$ ($z=0$), và một đầu ($x=0$) được nối với một điện trở có giá trị $R$. Trong toàn bộ vùng không gian có từ trường $\\vec{B}=B_0e^{-kx}\\hat{z}$. Một thanh dẫn khối lượng $M$ có thể chuyển động không ma sát trên các thanh ray theo phương $x$. ($B_0$, $k$ là các hằng số dương.)\n{{fig:fig7}}",
+  "Khi thanh ở vị trí $x(\\ge 0)$, từ thông qua mạch kín tạo bởi các thanh ray dẫn điện, điện trở và thanh dẫn là $\\Phi=\\frac{\\alpha B_0L}{k}(1-e^{-kx})$. Nếu kéo thanh sao cho nó tiếp tục chuyển động theo hướng $+x$ với tốc độ không đổi $v$ thì độ lớn cường độ dòng điện cảm ứng $I$ trong mạch là $I=\\frac{\\beta B_0Lv}{R}e^{-kx}$. Giá trị của $\\alpha\\beta$ là bao nhiêu?",
+  "① $1/4$\n② $1/2$\n③ $1$\n④ $2$\n⑤ $4$"
+ ],
+ "8": [
+  "[7-8] Hai thanh ray dẫn điện song song, dài vô hạn theo hướng $+x$, nằm cách nhau một khoảng $L$ trong mặt phẳng $xy$ ($z=0$), và một đầu ($x=0$) được nối với một điện trở có giá trị $R$. Trong toàn bộ vùng không gian có từ trường $\\vec{B}=B_0e^{-kx}\\hat{z}$. Một thanh dẫn khối lượng $M$ có thể chuyển động không ma sát trên các thanh ray theo phương $x$. ($B_0$, $k$ là các hằng số dương.)\n{{fig:fig8}}",
+  "Tại $t=0$, thanh có điều kiện ban đầu $x=0,\\ v=v_0$, và sau một thời gian đủ dài thì nó dừng lại. Khi đó tọa độ $x$ của nó là $x_f=\\frac{\\alpha}{k}\\ln\\left(\\frac{B_0^2L^2-\\beta kRMv_0}{B_0^2L^2}\\right)$. Giá trị của $\\alpha\\beta$ là bao nhiêu? ($B_0^2L^2$ lớn hơn nhiều so với $kRMv_0$.)",
+  "① $-2$\n② $-1$\n③ $-1/2$\n④ $1$\n⑤ $2$"
+ ],
+ "9": [
+  "[9-10] Một hạt khối lượng $m$ trong không gian một chiều chịu tác dụng của thế năng hàm delta hút có dạng $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ là hằng số Planck, và $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Chọn tất cả các phát biểu đúng trong <보기> về trạng thái liên kết (bound state) của hệ này.",
+  "**<보기>**\nㄱ. Hệ này có duy nhất một trạng thái liên kết, với trị riêng năng lượng là $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. Hàm sóng trạng thái liên kết $\\psi(x)$ và đạo hàm bậc nhất của nó liên tục tại mọi $x$.\nㄷ. Nếu thế năng là đẩy ($\\alpha<0$) thì không tồn tại hàm sóng trạng thái liên kết chuẩn hóa được.",
+  "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "10": [
+  "[9-10] Một hạt khối lượng $m$ trong không gian một chiều chịu tác dụng của thế năng hàm delta hút có dạng $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ là hằng số Planck, và $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Xét tình huống tán xạ (scattering) trong đó hạt đi tới từ bên trái ($x<0$). Khi năng lượng của hạt tới là $E=\\frac{m\\alpha^2}{2\\hbar^2}$, xác suất để hạt truyền qua vùng thế năng là bao nhiêu?",
+  "① $0$\n② $1/4$\n③ $1/3$\n④ $1/2$\n⑤ $1$"
+ ],
+ "11": [
+  "[11-12] Có hai vật A và B. Mỗi vật đều ở trạng thái cân bằng nhiệt bên trong ở mọi trạng thái được xét, và nhiệt dung của mỗi vật phụ thuộc vào nhiệt độ tuyệt đối $T$ theo $C(T)=\\gamma T$ $(\\gamma>0)$. Trong khoảng nhiệt độ được xét không xảy ra chuyển pha, và thể tích cũng như thành phần của mỗi vật được giữ không đổi. Khi nhiệt độ thay đổi một lượng vô cùng nhỏ dọc theo các trạng thái cân bằng, độ biến thiên nội năng và entropy của mỗi vật lần lượt là\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nNhiệt độ ban đầu của hai vật là\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig11}}\nCho hai vật tiếp xúc nhiệt trực tiếp với nhau như hình vẽ. Hệ gồm hai vật không trao đổi nhiệt với bên ngoài, và bỏ qua nhiệt dung của chỗ tiếp xúc. Sau một thời gian đủ dài, hai vật có cùng nhiệt độ, gọi là $T_f$. Gọi $\\Delta S_{tot}$ là tổng độ biến thiên entropy của hai vật. Lựa chọn nào cho đúng $T_f/T_0$ và $\\Delta S_{tot}/(\\gamma T_0)$ theo thứ tự đó?",
+  "① $4$, $0$\n② $4$, $2$\n③ $5$, $0$\n④ $5$, $2$\n⑤ $5$, $4$"
+ ],
+ "12": [
+  "[11-12] Có hai vật A và B. Mỗi vật đều ở trạng thái cân bằng nhiệt bên trong ở mọi trạng thái được xét, và nhiệt dung của mỗi vật phụ thuộc vào nhiệt độ tuyệt đối $T$ theo $C(T)=\\gamma T$ $(\\gamma>0)$. Trong khoảng nhiệt độ được xét không xảy ra chuyển pha, và thể tích cũng như thành phần của mỗi vật được giữ không đổi. Khi nhiệt độ thay đổi một lượng vô cùng nhỏ dọc theo các trạng thái cân bằng, độ biến thiên nội năng và entropy của mỗi vật lần lượt là\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nNhiệt độ ban đầu của hai vật là\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig12}}\nNối một động cơ nhiệt hoạt động theo chu trình giữa hai vật. Động cơ trao đổi nhiệt với hai vật và trở về trạng thái ban đầu khi toàn bộ quá trình kết thúc. Hệ gồm hai vật và động cơ không trao đổi nhiệt với bên ngoài, và không giả định trước rằng quá trình là thuận nghịch. Cho động cơ hoạt động đến khi nhiệt độ của hai vật bằng nhau; khi đó toàn bộ quá trình kết thúc và động cơ đã trở về trạng thái ban đầu. Gọi nhiệt độ lúc đó là $T_*$ và công mà động cơ thực hiện lên bên ngoài là $W$ ($W\\ge 0$). Chọn tất cả các phát biểu đúng trong <보기>.",
+  "**<보기>**\nㄱ. Với mọi quá trình có thể xảy ra, $T_*\\ge 4T_0$.\nㄴ. Công mà động cơ thực hiện lên bên ngoài thỏa mãn $W\\le 9\\gamma T_0^2$.\nㄷ. Khi $W=9\\gamma T_0^2$, không có entropy nào được sinh ra trong toàn bộ quá trình.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ]
+}

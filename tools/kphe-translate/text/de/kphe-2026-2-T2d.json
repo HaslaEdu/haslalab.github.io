@@ -1,0 +1,65 @@
+{
+ "1": [
+  "[1-2] In einem gegebenen Inertialsystem liegen drei Körper A, B, C, die als Massenpunkte betrachtet werden können, wie in der Abbildung gezeigt in einer Reihe und bewegen sich nur in $\\pm x$-Richtung. Die drei Körper haben alle die Masse $m$. Die Körper A und B sowie die Körper B und C sind jeweils durch eine masselose Feder mit der Federkonstante $k$ verbunden, und keines der beiden Enden des Systems ist befestigt. Der Luftwiderstand wird vernachlässigt, und alle Federn gehorchen im betrachteten Bewegungsbereich dem Hookeschen Gesetz. Man wähle einen Zustand, in dem beide Federn ihre natürliche Länge haben, und bezeichne die von den Lagen der Körper in diesem Zustand aus gemessenen Auslenkungen mit $x_A$, $x_B$ bzw. $x_C$.\n{{fig:fig1}}",
+  "Zum Zeitpunkt $t=0$ sind die Auslenkungen und Geschwindigkeiten der drei Körper wie folgt.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nDie drei Körper werden aus diesem Zustand gleichzeitig losgelassen. Wählen Sie alle richtigen Aussagen aus <보기> aus. (Es sei $d>0$.)",
+  "**<보기>**\nㄱ. Für alle $t\\ge 0$ gilt $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. Die Auslenkung des Körpers B ist $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. In dem Augenblick, in dem $x_B(t)$ zum ersten Mal sein Maximum erreicht, gilt $x_A(t)=x_C(t)$.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] In einem gegebenen Inertialsystem liegen drei Körper A, B, C, die als Massenpunkte betrachtet werden können, wie in der Abbildung gezeigt in einer Reihe und bewegen sich nur in $\\pm x$-Richtung. Die drei Körper haben alle die Masse $m$. Die Körper A und B sowie die Körper B und C sind jeweils durch eine masselose Feder mit der Federkonstante $k$ verbunden. Außerdem ist der Körper A durch eine masselose Feder mit der Federkonstante $k_A$ mit einer festen Wand auf der linken Seite verbunden, wobei $0<k_A\\ll k$ ist. Der Luftwiderstand wird vernachlässigt, und alle Federn gehorchen im betrachteten Bewegungsbereich dem Hookeschen Gesetz. Man wähle einen Zustand, in dem alle drei Federn ihre natürliche Länge haben, als Bezugszustand und betrachte kleine Schwingungen um diesen Zustand.\n{{fig:fig2}}",
+  "Sei $\\Omega$ die kleinste Eigenkreisfrequenz dieses Systems; $\\Omega^2$ lässt sich wie folgt entwickeln.\n\n$$\\Omega^2=q\\frac{k_A}{m}\\left(1+O\\left(\\frac{k_A}{k}\\right)\\right)$$\n\nWelcher Wert des Koeffizienten $q$ ist richtig?",
+  "① $3$\n② $1$\n③ $1/2$\n④ $1/3$\n⑤ $1/6$"
+ ],
+ "3": [
+  "[3-4] In einem gegebenen Inertialsystem ruht eine homogene dünne rechteckige starre Platte der Masse $M$ mit der Breite $2a$ und der Höhe $2b$. In diesem Anfangszustand wird die Lage des Mittelpunkts $O$ der Platte als Ursprung gewählt, die waagerechte Richtung der Platte als $x$-Achse und die senkrechte Richtung als $y$-Achse. Die Platte liegt in der $xy$-Ebene, und die $+z$-Achse steht senkrecht auf der Platte. Die Anfangslagen der vier Ecken $A$, $B$, $C$, $D$ der Platte sind in der Abbildung dargestellt.\n{{fig:fig3}}",
+  "Auf den Punkt $B$ wirkt sehr kurze Zeit eine Kraft in $+z$-Richtung, sodass sich der Impuls der Platte um $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$ ändert. Änderungen von Lage und Orientierung der Platte sowie eine Bewegung des Angriffspunkts während des Kraftstoßes werden vernachlässigt. Unmittelbar nach dem Kraftstoß werden die Punkte der Platte durch ihre Koordinaten $(x,y)$ in diesem Augenblick beschrieben; die Punkte, deren Momentangeschwindigkeit in $z$-Richtung $0$ ist, bilden eine Gerade mit der Gleichung\n\n$$1+u\\frac{x}{a}+w\\frac{y}{b}=0$$\n\nWelche Werte der Konstanten $u$, $w$ sind richtig? (Die Trägheitsmomente der Platte bezüglich der $x$-Achse und der $y$-Achse durch ihren Schwerpunkt unmittelbar nach dem Kraftstoß betragen $I_x=\\frac{Mb^2}{3}$ bzw. $I_y=\\frac{Ma^2}{3}$.)",
+  "① $u=1$, $w=1$\n② $u=2$, $w=2$\n③ $u=3$, $w=3$\n④ $u=-2$, $w=-2$\n⑤ $u=3$, $w=-3$"
+ ],
+ "4": [
+  "[3-4] In einem gegebenen Inertialsystem ruht eine homogene dünne rechteckige starre Platte der Masse $M$ mit der Breite $2a$ und der Höhe $2b$. In diesem Anfangszustand wird die Lage des Mittelpunkts $O$ der Platte als Ursprung gewählt, die waagerechte Richtung der Platte als $x$-Achse und die senkrechte Richtung als $y$-Achse. Die Platte liegt in der $xy$-Ebene, und die $+z$-Achse steht senkrecht auf der Platte. Die Anfangslagen der vier Ecken $A$, $B$, $C$, $D$ der Platte sind in der Abbildung dargestellt.\n{{fig:fig4}}",
+  "Auf der oberen Kante der Platte heiße der Punkt, dessen Koordinaten $(x,y)$ gleich $(-a/3,\\,b)$ sind, $S$. Auf ihn wirkt sehr kurze Zeit eine Kraft in $+z$-Richtung, sodass sich der Impuls der Platte um $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$ ändert. Änderungen von Lage und Orientierung der Platte sowie eine Bewegung des Angriffspunkts während des Kraftstoßes werden vernachlässigt. Unmittelbar nach dem Kraftstoß sei die Rotationsenergie der Platte bezüglich ihres Schwerpunkts $\\gamma\\frac{p^2}{M}$. Wie groß ist die Konstante $\\gamma$? (Die Trägheitsmomente der Platte bezüglich der $x$-Achse und der $y$-Achse durch ihren Schwerpunkt unmittelbar nach dem Kraftstoß betragen $I_x=\\frac{Mb^2}{3}$ bzw. $I_y=\\frac{Ma^2}{3}$.)",
+  "① $5/3$\n② $2$\n③ $8/3$\n④ $3$\n⑤ $10/3$"
+ ],
+ "5": [
+  "[5-6] In der $xy$-Ebene ($z=0$) befindet sich eine unendlich ausgedehnte geerdete leitende Ebene, aus der eine geerdete massive leitende Halbkugel mit dem Radius $R$ herausragt. Der Mittelpunkt der herausragenden Halbkugel fällt mit dem Ursprung zusammen. Eine Punktladung $q$ befindet sich auf der $z$-Achse im Punkt $(0,0,d)$. Die elektrische Feldkonstante ist $\\epsilon_0$, und es gilt $q>0$, $d>R$.\n{{fig:fig5}}",
+  "Im höchsten Punkt $(0,0,R)$ der leitenden Halbkugel lässt sich der Betrag der influenzierten Flächenladungsdichte $\\sigma$ als $\\frac{\\alpha q}{4\\pi}\\frac{\\beta d^2+R^2}{(d^2-R^2)^2}$ schreiben. Wie groß ist $\\alpha\\beta$?",
+  "① $1$\n② $2$\n③ $4$\n④ $6$\n⑤ $8$"
+ ],
+ "6": [
+  "[5-6] In der $xy$-Ebene ($z=0$) befindet sich eine unendlich ausgedehnte geerdete leitende Ebene, aus der eine geerdete massive leitende Halbkugel mit dem Radius $R$ herausragt. Der Mittelpunkt der herausragenden Halbkugel fällt mit dem Ursprung zusammen. Eine Punktladung $q$ befindet sich auf der $z$-Achse im Punkt $(0,0,d)$. Die elektrische Feldkonstante ist $\\epsilon_0$, und es gilt $q>0$, $d>R$.\n{{fig:fig6}}",
+  "Der Betrag $F$ der gesamten elektrischen Kraft, die der Leiter (Ebene und Halbkugel) auf die Punktladung $q$ ausübt, werde als $F=\\frac{\\alpha q^2}{4\\pi\\epsilon_0 R^2}$ geschrieben. Wie groß ist die Konstante $\\alpha$? (Es sei $d=2R$.)",
+  "① $59/144$\n② $193/1200$\n③ $329/1568$\n④ $477/2500$\n⑤ $737/3600$"
+ ],
+ "7": [
+  "[7-8] Zwei parallele leitende Schienen, die sich in $+x$-Richtung unendlich weit erstrecken, liegen im Abstand $L$ in der $xy$-Ebene ($z=0$), und ein Ende ($x=0$) ist über einen Widerstand $R$ verbunden. Im gesamten Bereich herrscht ein Magnetfeld $\\vec{B}=B_0e^{-kx}\\hat{z}$. Ein leitender Stab der Masse $M$ kann sich reibungsfrei auf den Schienen in $x$-Richtung bewegen. ($B_0$, $k$ sind positive Konstanten.)\n{{fig:fig7}}",
+  "Befindet sich der Stab an der Stelle $x(\\ge 0)$, so beträgt der magnetische Fluss durch den aus den leitenden Schienen, dem Widerstand und dem Stab gebildeten geschlossenen Stromkreis $\\Phi=\\frac{\\alpha B_0L}{k}(1-e^{-kx})$. Würde der Stab so gezogen, dass er sich ständig mit der konstanten Geschwindigkeit $v$ in $+x$-Richtung bewegt, so betrüge der Betrag der im Stromkreis induzierten Stromstärke $I$ gerade $I=\\frac{\\beta B_0Lv}{R}e^{-kx}$. Wie groß ist $\\alpha\\beta$?",
+  "① $1/4$\n② $1/2$\n③ $1$\n④ $2$\n⑤ $4$"
+ ],
+ "8": [
+  "[7-8] Zwei parallele leitende Schienen, die sich in $+x$-Richtung unendlich weit erstrecken, liegen im Abstand $L$ in der $xy$-Ebene ($z=0$), und ein Ende ($x=0$) ist über einen Widerstand $R$ verbunden. Im gesamten Bereich herrscht ein Magnetfeld $\\vec{B}=B_0e^{-kx}\\hat{z}$. Ein leitender Stab der Masse $M$ kann sich reibungsfrei auf den Schienen in $x$-Richtung bewegen. ($B_0$, $k$ sind positive Konstanten.)\n{{fig:fig8}}",
+  "Zum Zeitpunkt $t=0$ hat der Stab die Anfangsbedingungen $x=0,\\ v=v_0$, und nach hinreichend langer Zeit kommt er zur Ruhe. Seine $x$-Koordinate ist dann $x_f=\\frac{\\alpha}{k}\\ln\\left(\\frac{B_0^2L^2-\\beta kRMv_0}{B_0^2L^2}\\right)$. Wie groß ist $\\alpha\\beta$? ($B_0^2L^2$ ist hinreichend größer als $kRMv_0$.)",
+  "① $-2$\n② $-1$\n③ $-1/2$\n④ $1$\n⑤ $2$"
+ ],
+ "9": [
+  "[9-10] Ein Teilchen der Masse $m$ im eindimensionalen Raum unterliegt einem anziehenden Delta-Potential der Form $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ ist das Plancksche Wirkungsquantum, und $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Welche Aussagen in <보기> über den gebundenen Zustand (bound state) dieses Systems sind richtig? Wählen Sie alle zutreffenden aus.",
+  "**<보기>**\nㄱ. Dieses System hat genau einen gebundenen Zustand, dessen Energieeigenwert $E=-\\frac{m\\alpha^2}{2\\hbar^2}$ ist.\nㄴ. Die Wellenfunktion $\\psi(x)$ des gebundenen Zustands und ihre erste Ableitung sind an jeder Stelle $x$ stetig.\nㄷ. Wäre das Potential abstoßend ($\\alpha<0$), so gäbe es keine normierbare Wellenfunktion eines gebundenen Zustands.",
+  "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "10": [
+  "[9-10] Ein Teilchen der Masse $m$ im eindimensionalen Raum unterliegt einem anziehenden Delta-Potential der Form $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ ist das Plancksche Wirkungsquantum, und $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Betrachten Sie eine Streusituation (scattering), in der das Teilchen von links ($x<0$) einfällt. Wie groß ist die Wahrscheinlichkeit, dass das Teilchen den Potentialbereich durchdringt (transmittiert wird), wenn die Energie des einfallenden Teilchens $E=\\frac{m\\alpha^2}{2\\hbar^2}$ beträgt?",
+  "① $0$\n② $1/4$\n③ $1/3$\n④ $1/2$\n⑤ $1$"
+ ],
+ "11": [
+  "[11-12] Es gibt zwei Körper A und B. Jeder Körper befindet sich in allen betrachteten Zuständen im inneren thermischen Gleichgewicht, und die Wärmekapazität jedes Körpers hängt von der absoluten Temperatur $T$ gemäß $C(T)=\\gamma T$ $(\\gamma>0)$ ab. Im betrachteten Temperaturbereich tritt kein Phasenübergang auf, und Volumen und Zusammensetzung jedes Körpers bleiben konstant. Ändert sich die Temperatur entlang von Gleichgewichtszuständen infinitesimal, so sind die Änderungen der inneren Energie und der Entropie jedes Körpers\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nDie Anfangstemperaturen der beiden Körper sind\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig11}}\nDie beiden Körper werden wie in der Abbildung gezeigt direkt in thermischen Kontakt gebracht. Das aus den beiden Körpern bestehende Gesamtsystem tauscht keine Wärme mit der Umgebung aus, und die Wärmekapazität der Kontaktstelle wird vernachlässigt. Nach hinreichend langer Zeit erreichen die beiden Körper dieselbe Temperatur, die mit $T_f$ bezeichnet wird. Sei $\\Delta S_{tot}$ die gesamte Entropieänderung der beiden Körper. Welche Antwort gibt $T_f/T_0$ und $\\Delta S_{tot}/(\\gamma T_0)$ in dieser Reihenfolge richtig an?",
+  "① $4$, $0$\n② $4$, $2$\n③ $5$, $0$\n④ $5$, $2$\n⑤ $5$, $4$"
+ ],
+ "12": [
+  "[11-12] Es gibt zwei Körper A und B. Jeder Körper befindet sich in allen betrachteten Zuständen im inneren thermischen Gleichgewicht, und die Wärmekapazität jedes Körpers hängt von der absoluten Temperatur $T$ gemäß $C(T)=\\gamma T$ $(\\gamma>0)$ ab. Im betrachteten Temperaturbereich tritt kein Phasenübergang auf, und Volumen und Zusammensetzung jedes Körpers bleiben konstant. Ändert sich die Temperatur entlang von Gleichgewichtszuständen infinitesimal, so sind die Änderungen der inneren Energie und der Entropie jedes Körpers\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nDie Anfangstemperaturen der beiden Körper sind\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig12}}\nZwischen den beiden Körpern wird eine periodisch arbeitende Wärmekraftmaschine angeschlossen. Die Maschine tauscht mit den beiden Körpern Wärme aus und kehrt am Ende des gesamten Vorgangs in ihren Anfangszustand zurück. Das aus den beiden Körpern und der Maschine bestehende Gesamtsystem tauscht keine Wärme mit der Umgebung aus, und es wird nicht von vornherein angenommen, dass der Vorgang reversibel ist. Die Maschine wird betrieben, bis die Temperaturen der beiden Körper gleich sind; dann endet der gesamte Vorgang, und die Maschine ist in ihren Anfangszustand zurückgekehrt. Die Temperatur zu diesem Zeitpunkt sei $T_*$ und die von der Maschine nach außen verrichtete Arbeit $W$ ($W\\ge 0$). Welche Aussagen in <보기> sind richtig? Wählen Sie alle zutreffenden aus.",
+  "**<보기>**\nㄱ. Für jeden möglichen Vorgang gilt $T_*\\ge 4T_0$.\nㄴ. Die von der Maschine nach außen verrichtete Arbeit erfüllt $W\\le 9\\gamma T_0^2$.\nㄷ. Für $W=9\\gamma T_0^2$ wird im gesamten Vorgang keine Entropie erzeugt.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ]
+}

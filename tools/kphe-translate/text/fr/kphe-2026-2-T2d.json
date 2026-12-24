@@ -1,0 +1,65 @@
+{
+ "1": [
+  "[1-2] Dans un référentiel galiléen donné, trois corps A, B, C assimilables à des points matériels sont placés en ligne comme le montre la figure et ne se déplacent que selon $\\pm x$. Les trois corps ont tous la même masse $m$. Les corps A et B, ainsi que les corps B et C, sont reliés chacun par un ressort de masse négligeable et de raideur $k$, et aucune extrémité du système n'est fixée. On néglige la résistance de l'air, et tous les ressorts suivent la loi de Hooke dans le domaine de mouvement considéré. On choisit un état dans lequel les deux ressorts ont leur longueur à vide, et on note $x_A$, $x_B$, $x_C$ les déplacements des corps mesurés à partir de leurs positions dans cet état.\n{{fig:fig1}}",
+  "À l'instant $t=0$, les déplacements et les vitesses des trois corps sont les suivants.\n\n$$x_A(0)=d,\\quad x_B(0)=x_C(0)=0,\\quad \\dot{x}_A(0)=\\dot{x}_B(0)=\\dot{x}_C(0)=0.$$\n\nOn lâche simultanément les trois corps à partir de cet état. Choisir parmi les affirmations de <보기> toutes celles qui sont exactes. (On suppose $d>0$.)",
+  "**<보기>**\nㄱ. Pour tout $t\\ge 0$, $x_A(t)+x_B(t)+x_C(t)=d$.\nㄴ. Le déplacement du corps B est $x_B(t)=\\frac{d}{3}\\left[1-\\cos\\left(\\sqrt{\\frac{3k}{m}}\\,t\\right)\\right]$.\nㄷ. À l'instant où $x_B(t)$ atteint son maximum pour la première fois, $x_A(t)=x_C(t)$.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "2": [
+  "[1-2] Dans un référentiel galiléen donné, trois corps A, B, C assimilables à des points matériels sont placés en ligne comme le montre la figure et ne se déplacent que selon $\\pm x$. Les trois corps ont tous la même masse $m$. Les corps A et B, ainsi que les corps B et C, sont reliés chacun par un ressort de masse négligeable et de raideur $k$. De plus, le corps A est relié à un mur fixe situé à gauche par un ressort de masse négligeable et de raideur $k_A$, avec $0<k_A\\ll k$. On néglige la résistance de l'air, et tous les ressorts suivent la loi de Hooke dans le domaine de mouvement considéré. On prend comme état de référence un état dans lequel les trois ressorts ont leur longueur à vide, et on considère les petites oscillations autour de cet état.\n{{fig:fig2}}",
+  "Soit $\\Omega$ la plus petite pulsation propre de ce système ; $\\Omega^2$ peut se développer ainsi :\n\n$$\\Omega^2=q\\frac{k_A}{m}\\left(1+O\\left(\\frac{k_A}{k}\\right)\\right)$$\n\nQuelle est la valeur du coefficient $q$ ?",
+  "① $3$\n② $1$\n③ $1/2$\n④ $1/3$\n⑤ $1/6$"
+ ],
+ "3": [
+  "[3-4] Dans un référentiel galiléen donné, une plaque rigide rectangulaire, mince et homogène, de masse $M$, de largeur $2a$ et de hauteur $2b$, est immobile. Dans cet état initial, on prend la position du centre $O$ de la plaque comme origine, la direction horizontale de la plaque comme axe $x$ et la direction verticale comme axe $y$. La plaque se trouve dans le plan $xy$, et l'axe $+z$ est perpendiculaire à la plaque. Les positions initiales des quatre sommets $A$, $B$, $C$, $D$ de la plaque sont indiquées sur la figure.\n{{fig:fig3}}",
+  "Une force dirigée selon $+z$ s'exerce sur le point $B$ pendant une durée très courte, de sorte que la quantité de mouvement de la plaque varie de $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. On néglige toute variation de la position et de l'orientation de la plaque, ainsi que tout déplacement du point d'application, pendant la percussion. Juste après la percussion, on repère les points de la plaque par leurs coordonnées $(x,y)$ à cet instant ; les points dont la vitesse instantanée selon $z$ est $0$ forment une droite d'équation\n\n$$1+u\\frac{x}{a}+w\\frac{y}{b}=0$$\n\nQuelles sont les valeurs des constantes $u$ et $w$ ? (Les moments d'inertie de la plaque par rapport à l'axe $x$ et à l'axe $y$ passant par son centre de masse juste après la percussion sont respectivement $I_x=\\frac{Mb^2}{3}$ et $I_y=\\frac{Ma^2}{3}$.)",
+  "① $u=1$, $w=1$\n② $u=2$, $w=2$\n③ $u=3$, $w=3$\n④ $u=-2$, $w=-2$\n⑤ $u=3$, $w=-3$"
+ ],
+ "4": [
+  "[3-4] Dans un référentiel galiléen donné, une plaque rigide rectangulaire, mince et homogène, de masse $M$, de largeur $2a$ et de hauteur $2b$, est immobile. Dans cet état initial, on prend la position du centre $O$ de la plaque comme origine, la direction horizontale de la plaque comme axe $x$ et la direction verticale comme axe $y$. La plaque se trouve dans le plan $xy$, et l'axe $+z$ est perpendiculaire à la plaque. Les positions initiales des quatre sommets $A$, $B$, $C$, $D$ de la plaque sont indiquées sur la figure.\n{{fig:fig4}}",
+  "Sur le bord supérieur de la plaque, on appelle $S$ le point de coordonnées $(x,y)$ égales à $(-a/3,\\,b)$. Une force dirigée selon $+z$ s'exerce sur ce point pendant une durée très courte, de sorte que la quantité de mouvement de la plaque varie de $\\Delta\\mathbf{p}=p\\hat{z}$ $(p>0)$. On néglige toute variation de la position et de l'orientation de la plaque, ainsi que tout déplacement du point d'application, pendant la percussion. Juste après la percussion, l'énergie cinétique de rotation de la plaque autour de son centre de masse est $\\gamma\\frac{p^2}{M}$. Quelle est la valeur de la constante $\\gamma$ ? (Les moments d'inertie de la plaque par rapport à l'axe $x$ et à l'axe $y$ passant par son centre de masse juste après la percussion sont respectivement $I_x=\\frac{Mb^2}{3}$ et $I_y=\\frac{Ma^2}{3}$.)",
+  "① $5/3$\n② $2$\n③ $8/3$\n④ $3$\n⑤ $10/3$"
+ ],
+ "5": [
+  "[5-6] Dans le plan $xy$ ($z=0$) se trouve un plan conducteur infiniment étendu relié à la terre, dont émerge une demi-sphère conductrice pleine de rayon $R$, reliée à la terre. Le centre de la demi-sphère émergente coïncide avec l'origine. Une charge ponctuelle $q$ est placée sur l'axe $z$, au point $(0,0,d)$. La permittivité du vide est $\\epsilon_0$, et $q>0$, $d>R$.\n{{fig:fig5}}",
+  "Au sommet $(0,0,R)$ de la demi-sphère conductrice, la valeur absolue de la densité surfacique de charge induite $\\sigma$ peut s'écrire $\\frac{\\alpha q}{4\\pi}\\frac{\\beta d^2+R^2}{(d^2-R^2)^2}$. Que vaut $\\alpha\\beta$ ?",
+  "① $1$\n② $2$\n③ $4$\n④ $6$\n⑤ $8$"
+ ],
+ "6": [
+  "[5-6] Dans le plan $xy$ ($z=0$) se trouve un plan conducteur infiniment étendu relié à la terre, dont émerge une demi-sphère conductrice pleine de rayon $R$, reliée à la terre. Le centre de la demi-sphère émergente coïncide avec l'origine. Une charge ponctuelle $q$ est placée sur l'axe $z$, au point $(0,0,d)$. La permittivité du vide est $\\epsilon_0$, et $q>0$, $d>R$.\n{{fig:fig6}}",
+  "On écrit l'intensité $F$ de la force électrique totale exercée par le conducteur (plan et demi-sphère) sur la charge ponctuelle $q$ sous la forme $F=\\frac{\\alpha q^2}{4\\pi\\epsilon_0 R^2}$. Quelle est la valeur de la constante $\\alpha$ ? (On suppose $d=2R$.)",
+  "① $59/144$\n② $193/1200$\n③ $329/1568$\n④ $477/2500$\n⑤ $737/3600$"
+ ],
+ "7": [
+  "[7-8] Deux rails conducteurs parallèles, infiniment longs dans le sens $+x$, sont placés à la distance $L$ l'un de l'autre dans le plan $xy$ ($z=0$), et une extrémité ($x=0$) est reliée par un résistor de résistance $R$. Un champ magnétique $\\vec{B}=B_0e^{-kx}\\hat{z}$ règne dans toute la région. Une tige conductrice de masse $M$ peut se déplacer sans frottement sur les rails selon la direction $x$. ($B_0$ et $k$ sont des constantes positives.)\n{{fig:fig7}}",
+  "Lorsque la tige est à la position $x(\\ge 0)$, le flux magnétique à travers le circuit fermé formé par les rails conducteurs, le résistor et la tige est $\\Phi=\\frac{\\alpha B_0L}{k}(1-e^{-kx})$. Si l'on tirait la tige pour qu'elle continue à se déplacer dans le sens $+x$ à la vitesse constante $v$, l'intensité du courant $I$ induit dans le circuit serait $I=\\frac{\\beta B_0Lv}{R}e^{-kx}$. Quelle est la valeur de $\\alpha\\beta$ ?",
+  "① $1/4$\n② $1/2$\n③ $1$\n④ $2$\n⑤ $4$"
+ ],
+ "8": [
+  "[7-8] Deux rails conducteurs parallèles, infiniment longs dans le sens $+x$, sont placés à la distance $L$ l'un de l'autre dans le plan $xy$ ($z=0$), et une extrémité ($x=0$) est reliée par un résistor de résistance $R$. Un champ magnétique $\\vec{B}=B_0e^{-kx}\\hat{z}$ règne dans toute la région. Une tige conductrice de masse $M$ peut se déplacer sans frottement sur les rails selon la direction $x$. ($B_0$ et $k$ sont des constantes positives.)\n{{fig:fig8}}",
+  "À $t=0$, la tige a pour conditions initiales $x=0,\\ v=v_0$ et, au bout d'un temps suffisamment long, elle s'arrête. Son abscisse $x$ est alors $x_f=\\frac{\\alpha}{k}\\ln\\left(\\frac{B_0^2L^2-\\beta kRMv_0}{B_0^2L^2}\\right)$. Quelle est la valeur de $\\alpha\\beta$ ? ($B_0^2L^2$ est suffisamment plus grand que $kRMv_0$.)",
+  "① $-2$\n② $-1$\n③ $-1/2$\n④ $1$\n⑤ $2$"
+ ],
+ "9": [
+  "[9-10] Une particule de masse $m$, dans un espace unidimensionnel, est soumise à un potentiel attractif en fonction delta de la forme $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ est la constante de Planck, et $\\hbar=\\frac{h}{2\\pi}$.)",
+  "Choisir parmi les affirmations de <보기> sur l'état lié (bound state) de ce système toutes celles qui sont exactes.",
+  "**<보기>**\nㄱ. Ce système possède un unique état lié, dont la valeur propre de l'énergie est $E=-\\frac{m\\alpha^2}{2\\hbar^2}$.\nㄴ. La fonction d'onde de l'état lié $\\psi(x)$ et sa dérivée première sont continues en tout $x$.\nㄷ. Si le potentiel était répulsif ($\\alpha<0$), il n'existerait aucune fonction d'onde d'état lié normalisable.",
+  "① ㄱ\n② ㄴ\n③ ㄷ\n④ ㄱ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ],
+ "10": [
+  "[9-10] Une particule de masse $m$, dans un espace unidimensionnel, est soumise à un potentiel attractif en fonction delta de la forme $V(x)=-\\alpha\\delta(x)$ $(\\alpha>0)$. ($h$ est la constante de Planck, et $\\hbar=\\frac{h}{2\\pi}$.)",
+  "On considère une situation de diffusion (scattering) dans laquelle la particule arrive depuis la gauche ($x<0$). Lorsque l'énergie de la particule incidente est $E=\\frac{m\\alpha^2}{2\\hbar^2}$, quelle est la probabilité que la particule soit transmise à travers la région du potentiel ?",
+  "① $0$\n② $1/4$\n③ $1/3$\n④ $1/2$\n⑤ $1$"
+ ],
+ "11": [
+  "[11-12] On considère deux corps A et B. Chaque corps est, dans tous les états considérés, en équilibre thermique interne, et la capacité thermique de chacun dépend de la température absolue $T$ selon $C(T)=\\gamma T$ $(\\gamma>0)$. Aucune transition de phase ne se produit dans le domaine de température considéré, et le volume et la composition de chaque corps restent constants. Lorsque la température varie de façon infinitésimale en passant par des états d'équilibre, les variations de l'énergie interne et de l'entropie de chaque corps sont respectivement\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nLes températures initiales des deux corps sont\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig11}}\nOn met les deux corps directement en contact thermique, comme le montre la figure. Le système formé par les deux corps n'échange pas de chaleur avec l'extérieur, et on néglige la capacité thermique du contact. Au bout d'un temps suffisamment long, les deux corps atteignent la même température, notée $T_f$. Soit $\\Delta S_{tot}$ la variation d'entropie totale des deux corps. Quelle proposition donne correctement $T_f/T_0$ et $\\Delta S_{tot}/(\\gamma T_0)$, dans cet ordre ?",
+  "① $4$, $0$\n② $4$, $2$\n③ $5$, $0$\n④ $5$, $2$\n⑤ $5$, $4$"
+ ],
+ "12": [
+  "[11-12] On considère deux corps A et B. Chaque corps est, dans tous les états considérés, en équilibre thermique interne, et la capacité thermique de chacun dépend de la température absolue $T$ selon $C(T)=\\gamma T$ $(\\gamma>0)$. Aucune transition de phase ne se produit dans le domaine de température considéré, et le volume et la composition de chaque corps restent constants. Lorsque la température varie de façon infinitésimale en passant par des états d'équilibre, les variations de l'énergie interne et de l'entropie de chaque corps sont respectivement\n\n$$dU=C(T)\\,dT,\\quad dS=\\frac{C(T)}{T}dT$$\n\nLes températures initiales des deux corps sont\n\n$$T_A=7T_0,\\quad T_B=T_0\\quad (T_0>0)$$",
+  "{{fig:fig12}}\nOn relie entre les deux corps un moteur thermique fonctionnant de manière cyclique. Le moteur échange de la chaleur avec les deux corps et revient à son état initial à la fin de l'ensemble du processus. Le système formé par les deux corps et le moteur n'échange pas de chaleur avec l'extérieur, et on ne suppose pas a priori que le processus est réversible. On fait fonctionner le moteur jusqu'à ce que les températures des deux corps deviennent égales ; l'ensemble du processus se termine alors et le moteur est revenu à son état initial. Soit $T_*$ la température à ce moment et $W$ le travail fourni par le moteur à l'extérieur ($W\\ge 0$). Choisir parmi les affirmations de <보기> toutes celles qui sont exactes.",
+  "**<보기>**\nㄱ. Pour tout processus possible, $T_*\\ge 4T_0$.\nㄴ. Le travail fourni par le moteur à l'extérieur vérifie $W\\le 9\\gamma T_0^2$.\nㄷ. Lorsque $W=9\\gamma T_0^2$, aucune entropie n'est créée au cours de l'ensemble du processus.",
+  "① ㄱ\n② ㄷ\n③ ㄱ, ㄴ\n④ ㄴ, ㄷ\n⑤ ㄱ, ㄴ, ㄷ"
+ ]
+}
