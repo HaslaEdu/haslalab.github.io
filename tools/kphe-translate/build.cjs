@@ -198,7 +198,9 @@ function paperHtml(rec, lang) {
       return blockHtml(p._rec || rec, clean(text, p._rec || rec, lang, L), lang);
     });
     if (!/^\s*\[\d+\s*[-–~]\s*\d+\]/.test(p.blocks[0].text.en)) shared = null;
-    return `${head}<section class="pr"><div class="n">${esc(String(p.n))}.</div><div class="b">${parts.join('\n')}</div></section>`;
+    // A problem longer than about half a page may break across pages; otherwise a long first problem leaves page 1 empty.
+    const long = parts.join('').replace(/<[^>]+>/g, '').length > 1200 || /<figure/.test(parts.join(''));
+    return `${head}<section class="pr${long ? ' long' : ''}"><div class="n">${esc(String(p.n))}.</div><div class="b">${parts.join('\n')}</div></section>`;
   }).join('\n');
   const hasPanels = rec.problems.some(p => p.blocks.some((b, i) => /\((가|나|다|라)\)|\\text\{(가|나|다|라)\}/.test(blockText(rec, p, i, lang) || '')));
   return `<!doctype html><html lang="${L.htmlLang || lang}" dir="${L.dir || 'ltr'}"><head><meta charset="utf-8">
@@ -220,6 +222,7 @@ body{margin:0;font-family:${L.font || "'HL Sans'"},'HL KR',sans-serif;font-size:
 .cover .note{font-size:8.3pt;color:#444;margin-top:2.5mm;line-height:1.45}
 .pr{display:grid;grid-template-columns:9mm 1fr;margin:0 0 5mm;break-inside:avoid-page}
 .pr .n{font-weight:700;font-size:11pt}
+.pr.long{break-inside:auto}
 .sh{border:0.3mm solid #888;border-radius:1.5mm;padding:2.5mm 3.5mm 1mm;margin:0 0 4mm;break-inside:avoid-page}
 .sh p{margin:0 0 2mm}
 .pr p{margin:0 0 2mm}
