@@ -102,6 +102,7 @@ def main():
         sys.exit('GH_TOKEN is not set')
     todo = sorted(files())
     up = same = repl = 0
+    failed = []
     for i, rel in enumerate(todo, 1):
         tag, name = asset_name(rel)
         r, assets = release(tag)
@@ -121,14 +122,22 @@ def main():
         if old:
             call('DELETE', '%s/releases/assets/%d' % (API, old['id']))
             repl += 1
-        a = call('POST', r['upload_url'].split('{')[0] + '?name=' + urllib.parse.quote(name), data,
-                 ctype='application/pdf')
+        try:
+            a = call('POST', r['upload_url'].split('{')[0] + '?name=' + urllib.parse.quote(name), data,
+                     ctype='application/pdf')
+        except (RuntimeError, urllib.error.HTTPError) as e:
+            # one stubborn upload should not stop the other thousands; the run still fails at the end and can be rerun
+            failed.append(rel)
+            print('failed %s: %s' % (rel, e), flush=True)
+            continue
         assert a['name'] == name, (name, a['name'])
         assets[name] = a
         up += 1
         if up % 25 == 0:
             print('%d/%d' % (i, len(todo)), flush=True)
     print('uploaded %d (replaced %d), unchanged %d, total %d' % (up, repl, same, len(todo)))
+    if failed:
+        sys.exit('%d uploads failed; run again' % len(failed))
 
 
 if __name__ == '__main__':
