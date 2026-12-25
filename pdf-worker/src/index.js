@@ -16,6 +16,14 @@ const NAME = /^\/pdf\/(([A-Za-z]+)_[A-Za-z0-9._-]+\.pdf)$/;
  * for pdfx/ itself), so the address and the saved file carry the real name, not the storage one. */
 const LOCAL = /^\/pdf\/l\/(?:([a-z]+)\/)?([A-Za-z0-9][A-Za-z0-9._-]*\.pdf)$/;
 const STORE = /^X[a-z]+_(?=[A-Za-z0-9])/;
+/* GitHub keeps at most 1000 assets in one release, so the translations of the big folders sit in one release per
+ * language, pdf-x<folder>-<lang> (tools/pdfx_release.py SHARDED); the originals stay in pdf-x<folder>. */
+const SHARDED = new Set(["ipho", "apho"]);
+const SHARD_LANG = /_(ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN)\.pdf$/;
+function releaseTag(prefix, name) {
+  const folder = prefix.slice(1).toLowerCase(), lang = SHARD_LANG.exec(name);
+  return prefix[0] === "X" && SHARDED.has(folder) && lang ? `pdf-x${folder}-${lang[1].toLowerCase()}` : `pdf-${prefix.toLowerCase()}`;
+}
 const DAY = 86400;
 /* Replacing assets in place keeps their download URLs, so cached copies would
  * outlive the swap.  Bump this after re-uploading files to drop every cached copy. */
@@ -46,7 +54,7 @@ export default {
     const lookup = range ? new Request(key, { headers: { Range: range } }) : key;
     let res = await cache.match(lookup);
     if (!res) {
-      const up = await fetch(`https://github.com/${REPO}/releases/download/pdf-${prefix.toLowerCase()}/${name}?v=${version}`,
+      const up = await fetch(`https://github.com/${REPO}/releases/download/${releaseTag(prefix, name)}/${name}?v=${version}`,
                              { redirect: "follow", headers: range ? { Range: range } : {}, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": DAY, "404": 30, "500-599": 0 } } });
       if (range && up.status === 416) {
         const headers = { "Accept-Ranges": "bytes", "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "Content-Length, Content-Range, Accept-Ranges" };

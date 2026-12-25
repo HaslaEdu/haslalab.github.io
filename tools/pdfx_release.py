@@ -70,11 +70,21 @@ def release(tag, cache={}):
     return cache[tag]
 
 
+# GitHub keeps at most 1000 assets in one release: the translations in these folders go to one release per
+# language, pdf-x<folder>-<lang> (the PDF Worker's releaseTag() follows the same rule).
+SHARDED = {'ipho', 'apho'}
+SHARD_LANGS = {'ES', 'PT', 'FR', 'DE', 'RU', 'ID', 'VI', 'ZH', 'JA', 'AR', 'HI', 'BN'}
+
+
 def asset_name(rel):
     """pdfx-relative path -> (release tag, asset name)."""
     parts = rel.split('/')
     sub = parts[0] if len(parts) == 2 else 'root'
-    return 'pdf-x' + sub.lower(), 'X%s_%s' % (sub, parts[-1])
+    tag = 'pdf-x' + sub.lower()
+    lang = parts[-1][-6:-4] if parts[-1][-7:-6] == '_' else ''
+    if sub.lower() in SHARDED and lang in SHARD_LANGS:
+        tag += '-' + lang.lower()
+    return tag, 'X%s_%s' % (sub, parts[-1])
 
 
 def files():
@@ -98,6 +108,12 @@ def main():
         path = os.path.join(ROOT, 'pdfx', rel)
         data = open(path, 'rb').read()
         digest = 'sha256:' + hashlib.sha256(data).hexdigest()
+        base = 'pdf-x' + rel.split('/')[0].lower() if rel.count('/') else None
+        if base and tag != base:
+            _, base_assets = release(base)
+            stray = base_assets.pop(name, None)
+            if stray:
+                call('DELETE', '%s/releases/assets/%d' % (API, stray['id']))
         old = assets.get(name)
         if old and old['state'] == 'uploaded' and old['size'] == len(data) and old.get('digest') == digest:
             same += 1
