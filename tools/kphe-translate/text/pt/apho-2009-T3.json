@@ -1,0 +1,12 @@
+{
+ "3": [
+  "O objetivo é estimar o tempo de vida de uma gota (hemisférica) de um líquido apoiada sobre uma camada muito fina de vapor, que isola termicamente a gota da placa muito quente abaixo dela.\n{{fig:fig1}}\n\nSupõe-se aqui que o escoamento do vapor sob a gota seja laminar e que o vapor se comporte como um fluido newtoniano com coeficiente de viscosidade $\\eta$ e condutividade térmica $K$. O calor latente específico de vaporização do líquido é $\\ell$. Para um fluido newtoniano, temos a tensão de cisalhamento $\\frac{F}{A} = \\eta\\times$ a taxa de cisalhamento $\\frac{dv}{dz}$, onde $v$ é a velocidade do escoamento e $z$ é a distância perpendicular à direção do escoamento, e a direção de $F$ é tangente à superfície de área $A$.\n{{fig:fig2}}\n\n$v$ é a velocidade do vapor na direção radial à altura $z$ acima do plano médio. A pressão $P$ dentro do vapor deve ser maior em direção ao centro O. Isso resultará no escoamento do vapor para fora e em uma força que sustenta a gota contra a atração da gravidade. A espessura da camada de vapor em equilíbrio térmico e mecânico é $b$.\n\nPara um escoamento newtoniano do vapor, podemos aproximar\n\n$$\\frac{d}{dz}v = \\frac{z}{\\eta}\\frac{d}{dr}P$$",
+  "Mostre que\n\n$$v(z) = \\frac{z^2}{2\\eta}\\frac{d}{dr}P + C$$\n\nonde $C$ é uma constante de integração arbitrária.",
+  "Com base na figura 2, encontre o valor de $C$ em termos de $\\eta, \\frac{d}{dr}P$ e $b$, usando a condição de contorno $v = 0$ para $z = \\pm\\frac{b}{2}$.",
+  "Calcule a vazão volumétrica do vapor através da superfície cilíndrica definida por $r$. (Dica: o cilindro tem raio $r$ e altura $b$, sob a gota.)",
+  "Supondo que a taxa de produção de vapor de densidade $\\rho_V$ se deva ao fluxo de calor da superfície quente para a gota, encontre a expressão da pressão $P(r)$. Use $P_a$ para representar a pressão atmosférica e $\\Delta T$ para a diferença entre as temperaturas da superfície quente e da gota. Suponha que o sistema tenha atingido o estado estacionário.",
+  "Calcule o valor de $b$ igualando o peso da gota à força resultante devida à diferença de pressão entre a parte de baixo e a parte de cima da gota. A densidade da gota é $\\rho_0$.",
+  "Agora, qual é a taxa total de vaporização?",
+  "Supondo que a gota mantenha uma forma hemisférica, qual é o tempo de vida da gota?"
+ ]
+}

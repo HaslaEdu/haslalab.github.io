@@ -1,0 +1,20 @@
+{
+ "3": [
+  "Um corpo pode se mover mais rápido que a velocidade da luz? A resposta é \"Não\" se o objeto estiver se movendo no vácuo. Mas a resposta pode ser \"Sim\" se tratarmos da velocidade de fase da luz em um meio opticamente denso com índice de refração $n$ ($n = c/u$, onde $u$ é a velocidade da luz no meio e $c$ é a velocidade da luz no vácuo).\n\nDizemos que um corpo é superluminal se $u < v < c$, onde $v$ é a velocidade do corpo. Um dos exemplos bem conhecidos de corpo superluminal é uma partícula carregada que gera radiação Cherenkov.\n\nAo longo de todo o problema, trataremos de um corpo superluminal com velocidade constante $v$ em um meio óptico sem dispersão. $u$ é a velocidade da luz no meio.\n\nPara simplificar, introduzimos a notação $\\gamma = \\frac{1}{\\sqrt{1-(v/c)^2}}$ e um ângulo $\\theta$ dado por $\\cos\\theta = u/v$ e $\\tan\\theta = \\sqrt{\\frac{v^2}{u^2}-1}$.\n\n**1. Partícula superluminal que irradia**\n\nComo mostrado na Fig.1, uma partícula que irradia move-se ao longo do eixo $x$ com velocidade constante $v$ ($v > u$).\n\nUm observador $M$ está localizado a uma distância $d$ do eixo $x$.\n\nEscolhemos o ponto mais próximo do observador como o ponto $O$, a origem no eixo $x$. O instante em que a partícula realmente passa pelo ponto $x = 0$ é tomado como $t = 0$.\n{{fig:fig1}}",
+  "Suponha que a luz emitida em um dado instante $t'$ seja observada no instante $t$. Expresse $t$ em termos de $d, t', u$ e $v$.",
+  "No instante $t = t_0$, o observador vê a partícula pela primeira vez, na posição $x_0'$. Encontre a posição aparente $x_0'$ e o instante de observação $t_0$ dessa primeira aparição em termos de $d, v$ e $\\theta$.",
+  "Encontre a(s) posição(ões) aparente(s) $x'$ da partícula para um instante $t$ qualquer. Escreva sua resposta em termos de $v, \\theta, t$ e $t_0$.",
+  "Encontre a(s) velocidade(s) aparente(s) $v'(t)$ da partícula para um instante $t$ qualquer. Escreva sua resposta em termos de $v, \\theta, t$ e $t_0$.",
+  "Encontre a(s) velocidade(s) aparente(s) $v'$ na primeira aparição da partícula.",
+  "Encontre a(s) velocidade(s) aparente(s) $v'$ da partícula a distâncias infinitas da origem $O$. Escreva sua resposta em termos de $v$ e $u$.",
+  "Esboce o gráfico da velocidade aparente $v'$ em função do tempo $t$, indicando claramente os valores assintóticos da velocidade aparente.",
+  "Uma velocidade aparente pode exceder a velocidade da luz no vácuo, isto é, $v' > c$?",
+  "**2. Objeto linear que irradia**\n\nConsidere um objeto linear que irradia luz e se move ao longo do eixo $x$. O comprimento do objeto linear é $L$ no referencial de repouso do objeto.\n\n**A. Movimento paralelo**\n\nNesta seção, supomos que o objeto linear que irradia se mova longitudinalmente ao longo do eixo $x$, como mostrado na Fig.2.\n{{fig:fig2}}",
+  "Determine o intervalo de tempo desde a primeira aparição de seu ponto da frente até a aparição completa de todo o objeto linear. Escreva sua resposta em termos de $L, \\gamma$ e $v$.",
+  "Determine o(s) comprimento(s) aparente(s) do objeto no momento de sua aparição completa. Escreva sua resposta em termos de $d, L, \\theta$ e $\\gamma$.",
+  "**B. Movimento perpendicular**\n\nNesta seção, supomos que o objeto linear que irradia se mova perpendicularmente, ao longo do eixo $x$, como mostrado na Fig.3. Seja o observador localizado na origem do eixo $x$ ($d = 0$). O objeto é simétrico em relação ao eixo $x$.\n{{fig:fig3}}",
+  "Mostre que, para um dado instante $t$, a forma aparente desse objeto é uma elipse ou parte(s) de uma elipse.\n\nEncontre as seguintes grandezas e expresse-as em termos de $v, \\theta$ e $t$.",
+  "Encontre a posição $x_c$ do centro de simetria da elipse para um dado instante $t$ em termos de $v, \\theta$ e $t$.",
+  "Determine os comprimentos dos semieixos maior e menor da elipse para um dado instante $t$ em termos de $v, \\theta$ e $t$."
+ ]
+}

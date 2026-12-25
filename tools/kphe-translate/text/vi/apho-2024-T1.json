@@ -1,0 +1,15 @@
+{
+ "1": [
+  "**Giới thiệu**\n\nVòi phun nước được bắt gặp ở nhiều nơi như các trang trại nông nghiệp, công viên cây xanh hay khu đô thị, phục vụ mục đích sử dụng hoặc làm công trình nghệ thuật trang trí. Xét một vòi phun đài phun nước có dạng bán cầu bán kính $r$ ở độ cao $h$ so với mặt đất như trên sơ đồ mặt cắt ở Hình 1. Coi bán kính của bán cầu là nhỏ so với tầm xa $R$, do đó có thể coi nó như một nguồn điểm. Tuy nhiên, có $\\rho(\\theta)$ lỗ trên một đơn vị diện tích ở góc $\\theta$. Nước phun ra theo mọi hướng với cùng vận tốc ban đầu $v_o$.\n{{fig:fig1}}",
+  "**Phần A: Các lỗ phân bố đều trên bề mặt bán cầu (6.0 điểm)**\n\nTrước hết, coi sự phân bố các lỗ trên bề mặt bán cầu là đều (tức là $\\rho(\\theta)$ là hằng số).",
+  "Biểu diễn vị trí tức thời $x(t)$ và $y(t)$ của một phần tử nước (có thể coi như một dòng hạt) được phóng ra với vận tốc $v_o$ dưới góc $\\theta$.",
+  "Tìm phương trình quỹ đạo của nước $y = y(x, \\theta)$ và biểu diễn nó theo cùng một loại hàm lượng giác (ví dụ CHỈ theo sin, cosin hoặc tang). Lưu ý rằng $\\theta > 0$.",
+  "Đường bao là biên nhỏ nhất bao quanh mọi quỹ đạo của nước (tức là không có nước ở bên ngoài biên này). Tìm phương trình đường bao của hệ này. Biểu diễn đáp án dưới dạng $y(x)$. Phác họa đường bao bên ngoài các quỹ đạo.",
+  "Tính tầm xa $R = R(\\theta)$ như một hàm của góc $\\theta$.",
+  "Cho $h \\to 0$ trong biểu thức tầm xa tìm được ở câu A.4, chứng minh rằng $R = \\frac{v_o^2}{g}\\sin 2\\theta$.",
+  "**Phần B: Các lỗ phân bố không đều trên bề mặt bán cầu (4.0 điểm)**\n\nBây giờ, coi diện tích lỗ trên một đơn vị diện tích $\\rho(\\theta)$ phân bố không đều và phụ thuộc vào góc $\\theta$.",
+  "Dùng các kết quả của câu A.4 ở trên, tính diện tích nguyên tố $dA_W$ của một hình vành khăn (vòng) bán kính $R$ và bề rộng $dR$ mà nước rơi xuống mặt đất. Biểu diễn đáp án theo $R$, $R'$ và $d\\theta$. [gợi ý: xét $R' = \\frac{dR}{d\\theta}$]",
+  "Xác định hệ thức cho $\\rho(\\theta)$ để có được kiểu phủ nước phun đều trên mặt đất, bằng cách coi diện tích nguyên tố trên bán cầu tỉ lệ với diện tích nguyên tố của vùng nước phun trên mặt đất. Biểu diễn đáp án theo $R$ và đạo hàm của nó. [gợi ý: xét điều kiện $R'(\\theta) > 0$].",
+  "Cho $h = 0$, tính tường minh hệ thức cho $\\rho(\\theta)$ để có kiểu phủ nước phun đều khi $\\theta < 45^\\circ$."
+ ]
+}

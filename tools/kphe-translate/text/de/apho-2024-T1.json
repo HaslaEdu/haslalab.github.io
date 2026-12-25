@@ -1,0 +1,15 @@
+{
+ "1": [
+  "**Einleitung**\n\nWassersprüher findet man an verschiedenen Orten, etwa in landwirtschaftlichen Betrieben, in Grünanlagen oder in Stadtgebieten, zu praktischen Zwecken oder als ästhetische Kunstinstallation. Betrachten Sie einen halbkugelförmigen Springbrunnen-Sprühkopf mit dem Radius $r$ in der Höhe $h$ über dem Boden, wie im Querschnitt in Abb. 1 gezeigt. Der Radius der Halbkugel sei klein gegenüber der Reichweite $R$, sodass der Sprühkopf als punktförmige Quelle behandelt werden kann. Es gibt jedoch $\\rho(\\theta)$ Löcher pro Flächeneinheit beim Winkel $\\theta$. Das Wasser spritzt in alle Richtungen mit derselben Anfangsgeschwindigkeit $v_o$ heraus.\n{{fig:fig1}}",
+  "**Teil A: Gleichmäßig verteilte Löcher auf der Oberfläche der Halbkugel (6.0 Punkte)**\n\nBetrachten Sie zunächst eine gleichmäßige Verteilung der Löcher auf der Oberfläche der Halbkugel (d. h. $\\rho(\\theta)$ ist konstant).",
+  "Geben Sie die momentane Position $x(t)$ und $y(t)$ eines Wasserelements (das als Strom von Teilchen behandelt werden kann) an, das mit der Geschwindigkeit $v_o$ unter dem Winkel $\\theta$ abgeschossen wird.",
+  "Leiten Sie die Gleichung $y = y(x, \\theta)$ der Wasserbahn her und drücken Sie sie durch eine einzige Art von trigonometrischer Funktion aus (z. B. NUR durch Sinus, Kosinus oder Tangens). Beachten Sie, dass $\\theta > 0$.",
+  "Die Einhüllende (Hüllkurve) ist die kleinste Begrenzung, die alle Wasserbahnen einschließt (d. h. jenseits dieser Begrenzung ist kein Wasser zu finden). Leiten Sie die Gleichung der Einhüllenden für dieses System her. Geben Sie Ihre Antwort als $y(x)$ an. Skizzieren Sie die Einhüllende zusammen mit den Bahnen.",
+  "Berechnen Sie die Reichweite $R = R(\\theta)$ als Funktion des Winkels $\\theta$.",
+  "Zeigen Sie, dass für $h \\to 0$ aus der in A.4 erhaltenen Reichweite $R = \\frac{v_o^2}{g}\\sin 2\\theta$ folgt.",
+  "**Teil B: Ungleichmäßig verteilte Löcher auf der Oberfläche der Halbkugel (4.0 Punkte)**\n\nBetrachten Sie nun die Lochfläche pro Flächeneinheit $\\rho(\\theta)$ als ungleichmäßig verteilt und vom Winkel $\\theta$ abhängig.",
+  "Berechnen Sie mithilfe der Ergebnisse aus Teil A.4 das Flächenelement $dA_W$ eines Kreisrings mit dem Radius $R$ und der Breite $dR$ des auf den Boden treffenden Wassers. Drücken Sie Ihre Antwort durch $R$, $R'$ und $d\\theta$ aus. [Hinweis: Betrachten Sie $R' = \\frac{dR}{d\\theta}$]",
+  "Bestimmen Sie die Beziehung für $\\rho(\\theta)$, die ein gleichmäßiges Sprühbild auf dem Boden ergibt, indem Sie das Flächenelement auf der Halbkugel als proportional zum Flächenelement des Sprühwassers auf dem Boden ansetzen. Drücken Sie Ihre Antwort durch $R$ und seine Ableitung aus. [Hinweis: Betrachten Sie den Fall $R'(\\theta) > 0$].",
+  "Berechnen Sie für $h = 0$ explizit die Beziehung für $\\rho(\\theta)$, die für $\\theta < 45^\\circ$ ein gleichmäßiges Sprühbild ergibt."
+ ]
+}

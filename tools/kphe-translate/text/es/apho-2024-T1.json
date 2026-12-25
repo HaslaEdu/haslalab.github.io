@@ -1,0 +1,15 @@
+{
+ "1": [
+  "**Introducción**\n\nLos aspersores de agua se encuentran en diversos lugares, como explotaciones agrícolas, parques o zonas urbanas, con fines funcionales o como instalaciones artísticas decorativas. Considera un aspersor de fuente de forma semiesférica de radio $r$, situado a una altura $h$ sobre el suelo, como se muestra en el diagrama en sección de la Fig. 1. Supón que el radio de la semiesfera es pequeño comparado con el alcance $R$, por lo que puede tratarse como una fuente puntual. Sin embargo, hay $\\rho(\\theta)$ agujeros por unidad de área en el ángulo $\\theta$. El agua sale disparada en todas las direcciones con la misma velocidad inicial $v_o$.\n{{fig:fig1}}",
+  "**Parte A: Agujeros distribuidos uniformemente sobre la superficie de la semiesfera (6.0 puntos)**\n\nConsidera primero que la distribución de agujeros sobre la superficie de la semiesfera es uniforme (es decir, $\\rho(\\theta)$ es constante).",
+  "Expresa la posición instantánea $x(t)$ e $y(t)$ de un elemento de agua (puede tratarse como un chorro de partículas) lanzado con velocidad $v_o$ con un ángulo $\\theta$.",
+  "Deduce la relación de la trayectoria del agua $y = y(x, \\theta)$ y exprésala con un mismo tipo de función trigonométrica (por ejemplo, SOLO en función del seno, del coseno o de la tangente). Observa que $\\theta > 0$.",
+  "La envolvente es la frontera mínima que encierra todas las trayectorias del agua (es decir, no habrá agua más allá de esta frontera). Deduce la ecuación de la envolvente para este sistema. Expresa tu respuesta como $y(x)$. Esboza la envolvente sobre las trayectorias.",
+  "Calcula el alcance $R = R(\\theta)$ en función del ángulo $\\theta$.",
+  "Haciendo $h \\to 0$ en el alcance obtenido en A.4, demuestra que $R = \\frac{v_o^2}{g}\\sin 2\\theta$.",
+  "**Parte B: Agujeros distribuidos de forma no uniforme sobre la superficie de la semiesfera (4.0 puntos)**\n\nConsidera ahora que el área de agujeros por unidad de área $\\rho(\\theta)$ está distribuida de forma no uniforme y depende del ángulo $\\theta$.",
+  "Usando los resultados del apartado A.4 anterior, calcula el elemento de área $dA_W$ de una corona circular (anillo) de radio $R$ y anchura $dR$ del agua que llega al suelo. Expresa tu respuesta en función de $R$, $R'$ y $d\\theta$. [pista: considera $R' = \\frac{dR}{d\\theta}$]",
+  "Determina la relación para $\\rho(\\theta)$ que da un patrón de cobertura uniforme de la pulverización sobre el suelo, considerando que el elemento de área de la semiesfera es proporcional al elemento de área de la pulverización de agua sobre el suelo. Expresa tu respuesta en función de $R$ y su derivada. [pista: considera la condición en la que $R'(\\theta) > 0$].",
+  "Haciendo $h = 0$, calcula explícitamente la relación para $\\rho(\\theta)$ que da un patrón de cobertura uniforme de la pulverización para $\\theta < 45^\\circ$."
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "3": [
+  "Diese Aufgabe besteht aus vier voneinander unabhängigen Teilen.",
+  "**A. [2.5 Punkte]** Der Marianengraben im Pazifischen Ozean hat eine Tiefe von $H = 10920\\ \\mathrm{m}$. Die Dichte des Salzwassers an der Meeresoberfläche ist $\\rho_0 = 1025\\ \\mathrm{kg/m^3}$, der Kompressionsmodul ist $K = 2.1\\cdot 10^{9}\\ \\mathrm{Pa}$, die Fallbeschleunigung ist $g = 9.81\\ \\mathrm{m/s^2}$. Vernachlässigen Sie die Änderung der Temperatur und der Fallbeschleunigung mit der Tiefe sowie den Luftdruck.",
+  "Bestimmen Sie den Zusammenhang zwischen der Dichte $\\rho(x)$ und dem Druck $P(x)$ in der Tiefe $x$.",
+  "Bestimmen Sie den Zahlenwert des Drucks $P(H)$ am Grund des Marianengrabens. Sie können für diesen Teil iterative Verfahren verwenden.\n\nHinweis: Flüssigkeiten sind nur sehr wenig kompressibel. Die Kompressibilität ist definiert als\n\n$$\\kappa = -\\frac{1}{V}\\left(\\frac{dV}{dP}\\right)_{T=\\mathrm{const}}$$\n\nDer Kompressionsmodul $K$ ist der Kehrwert von $\\kappa$: $K = 1/\\kappa$.",
+  "**B. [2.5 Punkte]** Ein leichter beweglicher Kolben teilt ein Gefäß in zwei Teile. Das Gefäß ist von der Umgebung isoliert. Ein Teil des Gefäßes enthält $m_1 = 3\\ \\mathrm{g}$ Wasserstoff bei der Temperatur $T_{10} = 300\\ \\mathrm{K}$, der andere Teil $m_2 = 16\\ \\mathrm{g}$ Sauerstoff bei der Temperatur $T_{20} = 400\\ \\mathrm{K}$. Die molaren Massen von Wasserstoff und Sauerstoff sind $\\mu_1 = 2\\ \\mathrm{g/mole}$ bzw. $\\mu_2 = 32\\ \\mathrm{g/mole}$, und $R = 8.31\\ \\mathrm{J/(K\\cdot mole)}$. Der Kolben leitet Wärme schwach zwischen Sauerstoff und Wasserstoff, sodass sich die Temperatur im System schließlich ausgleicht. Alle Prozesse sind quasistatisch.",
+  "Wie groß ist die Endtemperatur $T$ des Systems?",
+  "Wie groß ist das Verhältnis von Enddruck $P_f$ zu Anfangsdruck $P_i$?",
+  "Wie groß ist die gesamte Wärmemenge $Q$, die vom Sauerstoff auf den Wasserstoff übertragen wird?",
+  "**C. [2.5 Punkte]** Zwei gleiche leitende Platten $\\alpha$ und $\\beta$ mit den Ladungen $-Q$ bzw. $+q$ ($Q > q > 0$) befinden sich parallel zueinander in kleinem Abstand. Eine weitere gleiche Platte $\\gamma$ mit der Masse $m$ und der Ladung $+Q$ befindet sich parallel zu den ursprünglichen Platten im Abstand $d$ von der Platte $\\beta$ (siehe Abb. 1). Die Fläche der Platten ist $S$. Die Platte $\\gamma$ wird losgelassen und kann sich frei bewegen, während die Platten $\\alpha$ und $\\beta$ festgehalten werden. Nehmen Sie an, dass der Stoß zwischen den Platten $\\beta$ und $\\gamma$ elastisch ist, und vernachlässigen Sie die Gravitationskraft und Randeffekte. Nehmen Sie an, dass sich die Ladung während des Stoßes zwischen den Platten $\\beta$ und $\\gamma$ vollständig umverteilen kann.",
+  "Wie groß ist das elektrische Feld $E_1$, das vor dem Stoß mit der Platte $\\beta$ auf die Platte $\\gamma$ wirkt?",
+  "Welche Ladungen haben die Platten $Q_\\beta$ und $Q_\\gamma$ nach dem Stoß?",
+  "Wie groß ist die Geschwindigkeit $\\upsilon$ der Platte $\\gamma$ nach dem Stoß im Abstand $d$ von der Platte $\\beta$?\n{{fig:fig1}}",
+  "**D. [2.5 Punkte]** Zwei dünne Linsen mit den Brechkräften $D_1$ und $D_2$ befinden sich im Abstand $L = 25\\ \\mathrm{cm}$ voneinander, und ihre optischen Achsen fallen zusammen. Dieses System erzeugt von einem Gegenstand, der sich auf der optischen Achse näher an der Linse $D_1$ befindet, ein aufrechtes reelles Bild mit dem Abbildungsmaßstab $\\Gamma' = 1$. Vertauscht man die Positionen der beiden Linsen, so erzeugt das System wieder ein aufrechtes reelles Bild, mit dem Abbildungsmaßstab $\\Gamma'' = 4$.",
+  "Um welche Linsenarten handelt es sich? Kennzeichnen Sie auf dem Antwortbogen die Sammellinse mit «+» und die Zerstreuungslinse mit «-».",
+  "Wie groß ist die Differenz der Brechkräfte $\\Delta D = D_1 - D_2$?"
+ ]
+}

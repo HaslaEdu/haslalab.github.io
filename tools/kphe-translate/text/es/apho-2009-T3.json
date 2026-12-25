@@ -1,0 +1,12 @@
+{
+ "3": [
+  "El objetivo es estimar el tiempo de vida de una gota (semiesférica) de líquido que descansa sobre una capa muy delgada de vapor, que aísla térmicamente la gota de la placa muy caliente situada debajo.\n{{fig:fig1}}\n\nSe supondrá aquí que el flujo de vapor bajo la gota es laminar y se comporta como un fluido newtoniano de coeficiente de viscosidad $\\eta$ y de conductividad térmica $K$. El calor latente específico de vaporización del líquido es $\\ell$. Para un fluido newtoniano, el esfuerzo cortante es $\\frac{F}{A} = \\eta\\times$ la velocidad de cizalla $\\frac{dv}{dz}$, donde $v$ es la velocidad del flujo y $z$ es la distancia perpendicular a la dirección del flujo, y la dirección de $F$ es tangente al área de la superficie $A$.\n{{fig:fig2}}\n\n$v$ es la velocidad del vapor en la dirección radial a la altura $z$ sobre el plano medio. La presión $P$ dentro del vapor debe ser mayor hacia el centro O. Esto dará lugar al flujo de vapor hacia afuera y a una fuerza que sostiene la gota frente a la atracción de la gravedad. El espesor de la capa de vapor en equilibrio térmico y mecánico es $b$.\n\nPara un flujo newtoniano de vapor podemos aproximar que\n\n$$\\frac{d}{dz}v = \\frac{z}{\\eta}\\frac{d}{dr}P$$",
+  "Demuestre que\n\n$$v(z) = \\frac{z^2}{2\\eta}\\frac{d}{dr}P + C$$\n\ndonde $C$ es una constante de integración arbitraria.",
+  "Remitiéndose a la figura 2, halle el valor de $C$ en función de $\\eta, \\frac{d}{dr}P$ y $b$, usando la condición de contorno $v = 0$ para $z = \\pm\\frac{b}{2}$.",
+  "Calcule el caudal volumétrico de vapor a través de la superficie cilíndrica definida por $r$. (Sugerencia: el cilindro tiene radio $r$ y altura $b$ bajo la gota).",
+  "Suponiendo que la tasa de producción de vapor de densidad $\\rho_V$ se debe al flujo de calor desde la superficie caliente hacia la gota, halle la expresión de la presión $P(r)$. Use $P_a$ para representar la presión atmosférica y $\\Delta T$ para la diferencia entre la temperatura de la superficie caliente y la de la gota. Suponga que el sistema ha alcanzado el estado estacionario.",
+  "Calcule el valor de $b$ igualando el peso de la gota a la fuerza neta debida a la diferencia de presión entre la parte inferior y la parte superior de la gota. La densidad de la gota es $\\rho_0$.",
+  "Ahora bien, ¿cuál es la tasa total de vaporización?",
+  "Suponiendo que la gota mantiene una forma semiesférica, ¿cuál es el tiempo de vida de la gota?"
+ ]
+}

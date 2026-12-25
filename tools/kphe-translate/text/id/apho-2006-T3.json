@@ -1,0 +1,19 @@
+{
+ "3": [
+  "Soal ini terdiri atas empat bagian yang tidak saling berkaitan.",
+  "**A. [2.5 poin]** Palung Mariana di Samudra Pasifik memiliki kedalaman $H = 10920\\ \\mathrm{m}$. Massa jenis air asin di permukaan laut adalah $\\rho_0 = 1025\\ \\mathrm{kg/m^3}$, modulus curah (bulk modulus) adalah $K = 2.1\\cdot 10^{9}\\ \\mathrm{Pa}$, dan percepatan gravitasi adalah $g = 9.81\\ \\mathrm{m/s^2}$. Abaikan perubahan suhu dan percepatan gravitasi terhadap kedalaman, dan abaikan pula tekanan atmosfer.",
+  "Tentukan hubungan antara massa jenis $\\rho(x)$ dan tekanan $P(x)$ pada kedalaman $x$.",
+  "Tentukan nilai numerik tekanan $P(H)$ di dasar Palung Mariana. Anda boleh menggunakan metode iteratif untuk menyelesaikan bagian ini.\n\nCatatan: Fluida memiliki kompresibilitas yang sangat kecil. Koefisien kompresibilitas didefinisikan sebagai\n\n$$\\kappa = -\\frac{1}{V}\\left(\\frac{dV}{dP}\\right)_{T=\\mathrm{const}}$$\n\nModulus curah $K$ adalah kebalikan dari $\\kappa$: $K = 1/\\kappa$.",
+  "**B. [2.5 poin]** Sebuah piston ringan yang dapat bergerak membagi bejana menjadi dua bagian. Bejana terisolasi dari lingkungan. Satu bagian bejana berisi $m_1 = 3\\ \\mathrm{g}$ hidrogen pada suhu $T_{10} = 300\\ \\mathrm{K}$, dan bagian lainnya berisi $m_2 = 16\\ \\mathrm{g}$ oksigen pada suhu $T_{20} = 400\\ \\mathrm{K}$. Massa molar hidrogen dan oksigen masing-masing adalah $\\mu_1 = 2\\ \\mathrm{g/mole}$ dan $\\mu_2 = 32\\ \\mathrm{g/mole}$, dan $R = 8.31\\ \\mathrm{J/(K\\cdot mole)}$. Piston menghantarkan kalor secara lemah antara oksigen dan hidrogen, dan akhirnya suhu dalam sistem menjadi setimbang. Semua proses bersifat kuasistasioner.",
+  "Berapakah suhu akhir sistem $T$?",
+  "Berapakah perbandingan antara tekanan akhir $P_f$ dan tekanan awal $P_i$?",
+  "Berapakah jumlah total kalor $Q$ yang dipindahkan dari oksigen ke hidrogen?",
+  "**C. [2.5 poin]** Dua pelat konduktor identik $\\alpha$ dan $\\beta$ masing-masing bermuatan $-Q$ dan $+q$ ($Q > q > 0$) diletakkan sejajar satu sama lain pada jarak yang kecil. Pelat identik lainnya, $\\gamma$, bermassa $m$ dan bermuatan $+Q$ diletakkan sejajar dengan pelat-pelat semula pada jarak $d$ dari pelat $\\beta$ (lihat gambar 1). Luas permukaan pelat adalah $S$. Pelat $\\gamma$ dilepaskan dan dapat bergerak bebas, sedangkan pelat $\\alpha$ dan $\\beta$ dijaga tetap. Anggaplah tumbukan antara pelat $\\beta$ dan $\\gamma$ bersifat elastis, dan abaikan gaya gravitasi dan efek tepi. Anggaplah muatan memiliki cukup waktu untuk terdistribusi ulang antara pelat $\\beta$ dan $\\gamma$ selama tumbukan.",
+  "Berapakah medan listrik $E_1$ yang bekerja pada pelat $\\gamma$ sebelum bertumbukan dengan pelat $\\beta$?",
+  "Berapakah muatan pelat-pelat $Q_\\beta$ dan $Q_\\gamma$ setelah tumbukan?",
+  "Berapakah kecepatan $\\upsilon$ pelat $\\gamma$ setelah tumbukan pada jarak $d$ dari pelat $\\beta$?\n{{fig:fig1}}",
+  "**D. [2.5 poin]** Dua lensa tipis dengan kekuatan lensa $D_1$ dan $D_2$ terletak pada jarak $L = 25\\ \\mathrm{cm}$ satu sama lain, dan sumbu optik utamanya berimpit. Sistem ini membentuk bayangan nyata tegak dari benda yang terletak pada sumbu optik utama lebih dekat ke lensa $D_1$, dengan perbesaran $\\Gamma' = 1$. Jika posisi kedua lensa ditukar, sistem kembali menghasilkan bayangan nyata tegak, dengan perbesaran $\\Gamma'' = 4$.",
+  "Apakah jenis lensa-lensa tersebut? Pada lembar jawaban Anda harus menandai lensa konvergen (pengumpul) dengan «+», dan lensa divergen (penyebar) dengan «-».",
+  "Berapakah selisih kekuatan lensa $\\Delta D = D_1 - D_2$?"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "1": [
+  "**Introduction**\n\nOn trouve des arroseurs d'eau en de nombreux endroits, comme les exploitations agricoles, les parcs ou les zones urbaines, à des fins utilitaires ou dans des installations artistiques. On considère un arroseur de fontaine de forme hémisphérique, de rayon $r$, situé à la hauteur $h$ au-dessus du sol, comme le montre la coupe de la Fig. 1. On suppose le rayon de l'hémisphère petit devant la portée $R$, de sorte qu'il peut être traité comme une source ponctuelle. Il y a cependant $\\rho(\\theta)$ trous par unité d'aire à l'angle $\\theta$. L'eau jaillit dans toutes les directions avec la même vitesse initiale $v_o$.\n{{fig:fig1}}",
+  "**Partie A : Trous uniformément répartis sur la surface de l'hémisphère (6.0 points)**\n\nOn considère d'abord que la répartition des trous sur la surface de l'hémisphère est uniforme (c'est-à-dire que $\\rho(\\theta)$ est constant).",
+  "Exprimer la position instantanée $x(t)$ et $y(t)$ d'un élément d'eau (qui peut être traité comme un jet de particules) lancé avec la vitesse $v_o$ sous l'angle $\\theta$.",
+  "Établir la relation de la trajectoire de l'eau $y = y(x, \\theta)$ et l'exprimer à l'aide d'un seul type de fonction trigonométrique (par exemple UNIQUEMENT en sinus, en cosinus ou en tangente). Noter que $\\theta > 0$.",
+  "L'enveloppe est la frontière minimale qui contient toutes les trajectoires de l'eau (c'est-à-dire qu'on ne trouve pas d'eau au-delà de cette frontière). Établir l'équation de l'enveloppe pour ce système. Donner la réponse sous la forme $y(x)$. Esquisser l'enveloppe par-dessus les trajectoires.",
+  "Calculer la portée $R = R(\\theta)$ en fonction de l'angle $\\theta$.",
+  "En faisant tendre $h \\to 0$ dans la portée obtenue en A.4, montrer que $R = \\frac{v_o^2}{g}\\sin 2\\theta$.",
+  "**Partie B : Trous non uniformément répartis sur la surface de l'hémisphère (4.0 points)**\n\nOn considère maintenant que l'aire des trous par unité d'aire $\\rho(\\theta)$ est répartie de façon non uniforme et dépend de l'angle $\\theta$.",
+  "À l'aide des résultats de la partie A.4 ci-dessus, calculer l'aire élémentaire $dA_W$ d'une couronne (anneau) de rayon $R$ et de largeur $dR$ où l'eau atteint le sol. Exprimer la réponse en fonction de $R$, $R'$ et $d\\theta$. [indication : considérer $R' = \\frac{dR}{d\\theta}$]",
+  "Déterminer la relation donnant $\\rho(\\theta)$ qui produit une couverture d'arrosage uniforme au sol, en considérant que l'aire élémentaire sur l'hémisphère est proportionnelle à l'aire élémentaire arrosée au sol. Exprimer la réponse en fonction de $R$ et de sa dérivée. [indication : considérer le cas où $R'(\\theta) > 0$].",
+  "En prenant $h = 0$, calculer explicitement la relation donnant $\\rho(\\theta)$ qui produit une couverture d'arrosage uniforme pour $\\theta < 45^\\circ$."
+ ]
+}

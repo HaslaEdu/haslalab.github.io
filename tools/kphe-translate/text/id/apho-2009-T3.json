@@ -1,0 +1,12 @@
+{
+ "3": [
+  "Tujuan soal ini adalah memperkirakan umur sebuah tetes cairan (berbentuk setengah bola) yang berada di atas lapisan uap yang sangat tipis, yang mengisolasi tetes tersebut secara termal dari pelat yang sangat panas di bawahnya.\n{{fig:fig1}}\n\nDi sini dianggap bahwa aliran uap di bawah tetes bersifat garis arus (streamline) dan berperilaku sebagai fluida Newtonian dengan koefisien viskositas $\\eta$ dan konduktivitas termal $K$. Kalor laten penguapan jenis cairan adalah $\\ell$. Untuk fluida Newtonian berlaku tegangan geser $\\frac{F}{A} = \\eta\\times$ laju geser $\\frac{dv}{dz}$, dengan $v$ adalah kecepatan aliran dan $z$ adalah jarak tegak lurus terhadap arah aliran, dan arah $F$ menyinggung luas permukaan $A$.\n{{fig:fig2}}\n\n$v$ adalah kecepatan uap pada arah radial pada ketinggian $z$ di atas bidang tengah. Tekanan $P$ di dalam uap pasti lebih tinggi ke arah pusat O. Hal ini akan mengakibatkan uap mengalir keluar dan menimbulkan gaya yang menahan tetes melawan tarikan gravitasi. Ketebalan lapisan uap dalam kesetimbangan termal dan mekanis adalah $b$.\n\nUntuk aliran uap Newtonian kita dapat menggunakan pendekatan\n\n$$\\frac{d}{dz}v = \\frac{z}{\\eta}\\frac{d}{dr}P$$",
+  "Tunjukkan bahwa\n\n$$v(z) = \\frac{z^2}{2\\eta}\\frac{d}{dr}P + C$$\n\ndengan $C$ adalah konstanta integrasi sembarang.",
+  "Dengan mengacu pada gambar 2, tentukan nilai $C$ dinyatakan dalam $\\eta, \\frac{d}{dr}P$, dan $b$ menggunakan syarat batas $v = 0$ untuk $z = \\pm\\frac{b}{2}$.",
+  "Hitunglah laju aliran volume uap melalui permukaan silinder yang ditentukan oleh $r$. (Petunjuk: silinder tersebut berjari-jari $r$ dan bertinggi $b$ di bawah tetes).",
+  "Dengan menganggap bahwa laju produksi uap bermassa jenis $\\rho_V$ disebabkan oleh aliran kalor dari permukaan panas ke tetes, tentukan persamaan tekanan $P(r)$. Gunakan $P_a$ untuk menyatakan tekanan atmosfer, dan gunakan $\\Delta T$ untuk selisih suhu antara permukaan panas dan tetes. Anggaplah sistem telah mencapai keadaan tunak.",
+  "Hitunglah nilai $b$ dengan menyamakan berat tetes dengan gaya total akibat perbedaan tekanan antara bagian bawah dan bagian atas tetes. Massa jenis tetes adalah $\\rho_0$.",
+  "Sekarang, berapakah laju penguapan total?",
+  "Dengan menganggap tetes mempertahankan bentuk setengah bola, berapakah umur tetes tersebut?"
+ ]
+}

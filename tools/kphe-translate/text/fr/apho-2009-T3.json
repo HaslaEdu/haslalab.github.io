@@ -1,0 +1,12 @@
+{
+ "3": [
+  "Le but est d'estimer la durée de vie d'une goutte (hémisphérique) de liquide posée sur une très fine couche de vapeur qui isole thermiquement la goutte de la plaque très chaude située en dessous.\n{{fig:fig1}}\n\nOn supposera ici que l'écoulement de la vapeur sous la goutte est laminaire et que la vapeur se comporte comme un fluide newtonien de coefficient de viscosité $\\eta$ et de conductivité thermique $K$. La chaleur latente massique de vaporisation du liquide est $\\ell$. Pour un fluide newtonien, la contrainte de cisaillement vaut $\\frac{F}{A} = \\eta\\times$ le taux de cisaillement $\\frac{dv}{dz}$, où $v$ est la vitesse d'écoulement et $z$ la distance perpendiculaire à la direction de l'écoulement, la force $F$ étant tangente à la surface d'aire $A$.\n{{fig:fig2}}\n\n$v$ est la vitesse de la vapeur dans la direction radiale à la hauteur $z$ au-dessus du plan médian. La pression $P$ dans la vapeur doit être plus élevée vers le centre O. Il en résulte un écoulement de la vapeur vers l'extérieur et une force qui maintient la goutte contre l'attraction de la pesanteur. L'épaisseur de la couche de vapeur à l'équilibre thermique et mécanique est $b$.\n\nPour un écoulement newtonien de la vapeur, on peut faire l'approximation\n\n$$\\frac{d}{dz}v = \\frac{z}{\\eta}\\frac{d}{dr}P$$",
+  "Montrer que\n\n$$v(z) = \\frac{z^2}{2\\eta}\\frac{d}{dr}P + C$$\n\noù $C$ est une constante d'intégration arbitraire.",
+  "En vous référant à la figure 2, trouver la valeur de $C$ en fonction de $\\eta, \\frac{d}{dr}P$ et $b$, à l'aide de la condition aux limites $v = 0$ pour $z = \\pm\\frac{b}{2}$.",
+  "Calculer le débit volumique de vapeur à travers la surface cylindrique définie par $r$. (Indication : le cylindre a pour rayon $r$ et pour hauteur $b$, sous la goutte.)",
+  "En supposant que la production de vapeur de masse volumique $\\rho_V$ est due au flux thermique allant de la surface chaude vers la goutte, trouver l'expression de la pression $P(r)$. Utiliser $P_a$ pour la pression atmosphérique et $\\Delta T$ pour la différence entre la température de la surface chaude et celle de la goutte. On suppose que le système a atteint le régime permanent.",
+  "Calculer la valeur de $b$ en égalant le poids de la goutte à la force résultante due à la différence de pression entre le bas et le haut de la goutte. La masse volumique de la goutte est $\\rho_0$.",
+  "Quel est alors le taux total de vaporisation ?",
+  "En supposant que la goutte garde une forme hémisphérique, quelle est la durée de vie de la goutte ?"
+ ]
+}

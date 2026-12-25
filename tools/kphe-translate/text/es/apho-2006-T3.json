@@ -1,0 +1,19 @@
+{
+ "3": [
+  "Este problema consta de cuatro partes no relacionadas.",
+  "**A. [2.5 puntos]** La fosa de las Marianas, en el océano Pacífico, tiene una profundidad de $H = 10920\\ \\mathrm{m}$. La densidad del agua salada en la superficie del océano es $\\rho_0 = 1025\\ \\mathrm{kg/m^3}$, el módulo de compresibilidad es $K = 2.1\\cdot 10^{9}\\ \\mathrm{Pa}$ y la aceleración de la gravedad es $g = 9.81\\ \\mathrm{m/s^2}$. Desprecie la variación de la temperatura y de la aceleración de la gravedad con la profundidad, y desprecie también la presión atmosférica.",
+  "Halle la relación entre la densidad $\\rho(x)$ y la presión $P(x)$ a la profundidad $x$.",
+  "Halle el valor numérico de la presión $P(H)$ en el fondo de la fosa de las Marianas. Puede usar métodos iterativos para resolver este apartado.\n\nNota: Los fluidos tienen una compresibilidad muy pequeña. El coeficiente de compresibilidad se define como\n\n$$\\kappa = -\\frac{1}{V}\\left(\\frac{dV}{dP}\\right)_{T=\\mathrm{const}}$$\n\nEl módulo de compresibilidad $K$ es el inverso de $\\kappa$: $K = 1/\\kappa$.",
+  "**B. [2.5 puntos]** Un pistón ligero y móvil divide un recipiente en dos partes. El recipiente está aislado del entorno. Una parte del recipiente contiene $m_1 = 3\\ \\mathrm{g}$ de hidrógeno a la temperatura $T_{10} = 300\\ \\mathrm{K}$, y la otra parte contiene $m_2 = 16\\ \\mathrm{g}$ de oxígeno a la temperatura $T_{20} = 400\\ \\mathrm{K}$. Las masas molares del hidrógeno y del oxígeno son $\\mu_1 = 2\\ \\mathrm{g/mole}$ y $\\mu_2 = 32\\ \\mathrm{g/mole}$ respectivamente, y $R = 8.31\\ \\mathrm{J/(K\\cdot mole)}$. El pistón conduce débilmente el calor entre el oxígeno y el hidrógeno, y finalmente la temperatura del sistema se equilibra. Todos los procesos son cuasiestáticos.",
+  "¿Cuál es la temperatura final del sistema $T$?",
+  "¿Cuál es el cociente entre la presión final $P_f$ y la presión inicial $P_i$?",
+  "¿Cuál es la cantidad total de calor $Q$ transferida del oxígeno al hidrógeno?",
+  "**C. [2.5 puntos]** Dos placas conductoras idénticas $\\alpha$ y $\\beta$, con cargas $-Q$ y $+q$ respectivamente ($Q > q > 0$), están situadas paralelas entre sí a una pequeña distancia. Otra placa idéntica $\\gamma$, de masa $m$ y carga $+Q$, está situada paralela a las placas originales a una distancia $d$ de la placa $\\beta$ (véase la fig 1). El área de la superficie de las placas es $S$. Se suelta la placa $\\gamma$, que puede moverse libremente, mientras que las placas $\\alpha$ y $\\beta$ se mantienen fijas. Suponga que el choque entre las placas $\\beta$ y $\\gamma$ es elástico, y desprecie la fuerza gravitatoria y los efectos de borde. Suponga que la carga tiene tiempo suficiente para redistribuirse entre las placas $\\beta$ y $\\gamma$ durante el choque.",
+  "¿Cuál es el campo eléctrico $E_1$ que actúa sobre la placa $\\gamma$ antes del choque con la placa $\\beta$?",
+  "¿Cuáles son las cargas de las placas $Q_\\beta$ y $Q_\\gamma$ después del choque?",
+  "¿Cuál es la velocidad $\\upsilon$ de la placa $\\gamma$ después del choque, a la distancia $d$ de la placa $\\beta$?\n{{fig:fig1}}",
+  "**D. [2.5 puntos]** Dos lentes delgadas de potencias $D_1$ y $D_2$ están situadas a una distancia $L = 25\\ \\mathrm{cm}$ una de otra, y sus ejes ópticos principales coinciden. Este sistema forma una imagen real y derecha del objeto, situado sobre el eje óptico principal más cerca de la lente $D_1$, con aumento $\\Gamma' = 1$. Si se intercambian las posiciones de las dos lentes, el sistema vuelve a producir una imagen real y derecha, con aumento $\\Gamma'' = 4$.",
+  "¿De qué tipo son las lentes? En la hoja de respuestas debe marcar la lente convergente como «+» y la lente divergente como «-».",
+  "¿Cuál es la diferencia entre las potencias de las lentes $\\Delta D = D_1 - D_2$?"
+ ]
+}

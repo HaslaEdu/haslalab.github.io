@@ -1,0 +1,12 @@
+{
+ "3": [
+  "Mục đích là ước lượng thời gian tồn tại của một giọt chất lỏng (hình bán cầu) nằm trên một lớp hơi rất mỏng, lớp hơi này cách nhiệt giọt chất lỏng với tấm rất nóng bên dưới.\n{{fig:fig1}}\n\nỞ đây giả sử dòng hơi bên dưới giọt là dòng chảy tầng và hoạt động như một chất lưu Newton có hệ số nhớt $\\eta$ và hệ số dẫn nhiệt $K$. Nhiệt hóa hơi riêng của chất lỏng là $\\ell$. Và đối với chất lưu Newton, ta có ứng suất tiếp $\\frac{F}{A} = \\eta\\times$ tốc độ biến dạng trượt $\\frac{dv}{dz}$, trong đó $v$ là vận tốc dòng chảy và $z$ là khoảng cách theo phương vuông góc với hướng dòng chảy, và hướng của $F$ tiếp tuyến với diện tích bề mặt $A$.\n{{fig:fig2}}\n\n$v$ là vận tốc của hơi theo phương bán kính ở độ cao $z$ phía trên mặt phẳng giữa. Áp suất $P$ bên trong lớp hơi phải cao hơn khi càng gần tâm O. Điều này dẫn đến dòng hơi chảy ra ngoài và tạo ra lực giữ giọt chống lại lực hút của trọng lực. Bề dày của lớp hơi ở trạng thái cân bằng nhiệt và cân bằng cơ học là $b$.\n\nĐối với dòng hơi kiểu Newton, ta có thể lấy gần đúng\n\n$$\\frac{d}{dz}v = \\frac{z}{\\eta}\\frac{d}{dr}P$$",
+  "Hãy chứng minh rằng\n\n$$v(z) = \\frac{z^2}{2\\eta}\\frac{d}{dr}P + C$$\n\ntrong đó $C$ là một hằng số tích phân tùy ý.",
+  "Dựa vào hình 2, hãy tìm giá trị của $C$ theo $\\eta, \\frac{d}{dr}P$, và $b$ bằng cách dùng điều kiện biên $v = 0$ tại $z = \\pm\\frac{b}{2}$.",
+  "Hãy tính lưu lượng thể tích của hơi qua mặt trụ xác định bởi $r$. (Gợi ý: hình trụ có bán kính $r$ và chiều cao $b$ nằm bên dưới giọt).",
+  "Giả sử tốc độ tạo thành hơi có khối lượng riêng $\\rho_V$ là do dòng nhiệt từ bề mặt nóng truyền sang giọt, hãy tìm biểu thức của áp suất $P(r)$. Dùng $P_a$ để biểu diễn áp suất khí quyển, và dùng $\\Delta T$ cho hiệu nhiệt độ giữa bề mặt nóng và giọt. Giả sử hệ đã đạt tới trạng thái dừng.",
+  "Hãy tính giá trị của $b$ bằng cách cho trọng lượng của giọt bằng lực tổng hợp do chênh lệch áp suất giữa đáy và đỉnh của giọt. Khối lượng riêng của giọt là $\\rho_0$.",
+  "Khi đó, tổng tốc độ hóa hơi là bao nhiêu?",
+  "Giả sử giọt luôn giữ dạng bán cầu, thời gian tồn tại của giọt là bao nhiêu?"
+ ]
+}

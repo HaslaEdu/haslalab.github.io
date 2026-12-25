@@ -1,0 +1,11 @@
+{
+ "1": [
+  "{{fig:fig1}}\n\n一列波长为$\\lambda$、频率为$f$的单色平面光波垂直入射到两条相距$d$的相同狭缝上，如图1.1所示。从每条狭缝射出的光波，在方向$\\theta$上距离$x$处、时刻$t$的表达式为\n\n$$y = a\\cos[2\\pi(ft - x/\\lambda)]$$\n\n其中两列波的振幅$a$相同。（假设$x$远大于$d$。）",
+  "证明：在与狭缝法线成$\\theta$角处观察到的两列波，其合振幅$A$可以通过将两个矢量相加得到，每个矢量的大小为$a$，方向由光波的相位确定。\n\n由矢量图从几何上验证\n\n$$A = 2a\\cos\\theta$$\n\n其中\n\n$$\\beta = \\frac{\\pi}{\\lambda} d\\sin\\theta$$",
+  "将双缝换成有$N$条等间距狭缝的衍射光栅，相邻狭缝的间距为$d$。用振幅矢量相加的方法证明，各个大小为$a$的振幅矢量构成一个正多边形的一部分，其顶点位于半径为$R$的圆上，该半径由下式给出\n\n$$R = \\frac{a}{2\\sin\\beta},$$\n\n由此推出合振幅为\n\n$$\\frac{a\\sin N\\beta}{\\sin\\beta}$$\n\n并求出合成波相对于光栅边缘狭缝发出的光的相位差。",
+  "在同一张图中画出$\\sin N\\beta$和$(1/\\sin\\beta)$随$\\beta$变化的曲线。在另一张图中表示合成波的强度如何随$\\beta$变化。",
+  "求主极大的强度。",
+  "证明主极大的数目不能超过\n\n$$\\left(\\frac{2d}{\\lambda} + 1\\right)$$",
+  "证明：两个波长$\\lambda$和$\\lambda + \\delta\\lambda$（其中$\\delta\\lambda \\ll \\lambda$）所产生的主极大的角间距为\n\n$$\\Delta\\theta = \\frac{n\\Delta\\lambda}{d\\cos\\theta}$$\n\n其中$n = 0, \\pm 1, \\pm 2, \\ldots$等。\n\n对于钠D线，计算这一角间距，已知\n\n$$\\lambda = 589.0\\ \\mathrm{nm},\\quad \\lambda + \\Delta\\lambda = 589.6\\ \\mathrm{nm},\\quad n = 2,\\quad d = 1.2\\times 10^{-6}\\ \\mathrm{m}.$$\n\n[提示：$\\cos A + \\cos B = 2\\cos\\left(\\frac{A+B}{2}\\right)\\cos\\left(\\frac{A-B}{2}\\right)$]"
+ ]
+}

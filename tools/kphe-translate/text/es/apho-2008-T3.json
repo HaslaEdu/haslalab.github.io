@@ -1,0 +1,20 @@
+{
+ "3": [
+  "¿Puede un cuerpo moverse más rápido que la luz? La respuesta es «No» si el objeto se mueve en el vacío. Pero la respuesta puede ser «Sí» si se trata de la velocidad de fase de la luz en un medio ópticamente denso con índice de refracción $n$ ($n = c/u$, donde $u$ es la rapidez de la luz en el medio y $c$ es la rapidez de la luz en el vacío).\n\nDecimos que un cuerpo es superlumínico si $u < v < c$, donde $v$ es la velocidad del cuerpo. Uno de los ejemplos bien conocidos de cuerpo superlumínico es una partícula cargada que genera radiación de Cherenkov.\n\nA lo largo del problema trataremos con un cuerpo superlumínico de velocidad constante $v$ en un medio óptico sin dispersión. $u$ es la velocidad de la luz en el medio.\n\nPor simplicidad, introducimos la notación $\\gamma = \\frac{1}{\\sqrt{1-(v/c)^2}}$ y un ángulo $\\theta$ dado por $\\cos\\theta = u/v$ y $\\tan\\theta = \\sqrt{\\frac{v^2}{u^2}-1}$.\n\n**1. Partícula superlumínica que radia**\n\nComo se muestra en la Fig.1, una partícula que radia se mueve a lo largo del eje $x$ con velocidad constante $v$ ($v > u$).\n\nUn observador $M$ está situado a una distancia $d$ del eje $x$.\n\nElegimos el punto más cercano al observador como el punto $O$, el origen sobre el eje $x$. El instante en que la partícula pasa realmente por el punto $x = 0$ se toma como $t = 0$.\n{{fig:fig1}}",
+  "Suponga que la luz emitida en un instante dado $t'$ se observa en el instante $t$. Exprese $t$ en función de $d, t', u$ y $v$.",
+  "En el instante $t = t_0$, el observador ve por primera vez la partícula en la posición $x_0'$. Halle la posición aparente $x_0'$ y el instante de observación $t_0$ de esta primera aparición en función de $d, v$ y $\\theta$.",
+  "Halle la posición o posiciones aparentes $x'$ de la partícula para un instante cualquiera $t$. Escriba su respuesta en función de $v, \\theta, t$ y $t_0$.",
+  "Halle la velocidad o velocidades aparentes $v'(t)$ de la partícula para un instante cualquiera $t$. Escriba su respuesta en función de $v, \\theta, t$ y $t_0$.",
+  "Halle la velocidad o velocidades aparentes $v'$ de la partícula en su primera aparición.",
+  "Halle la velocidad o velocidades aparentes $v'$ de la partícula a distancias infinitas del origen $O$. Escriba su respuesta en función de $v$ y $u$.",
+  "Dibuje la gráfica de la velocidad aparente $v'$ en función del tiempo $t$, indicando claramente los valores asintóticos de la velocidad aparente.",
+  "¿Puede una velocidad aparente superar la rapidez de la luz en el vacío, es decir, $v' > c$?",
+  "**2. Objeto lineal que radia**\n\nConsidere un objeto lineal que emite luz y se mueve a lo largo del eje $x$. La longitud del objeto lineal es $L$ en el sistema en reposo del objeto.\n\n**A. Movimiento paralelo**\n\nEn esta sección suponemos que el objeto lineal que radia se mueve longitudinalmente a lo largo del eje $x$, como se muestra en la Fig.2.\n{{fig:fig2}}",
+  "Determine el intervalo de tiempo desde la primera aparición de su punto delantero hasta la aparición completa de todo el objeto lineal. Escriba su respuesta en función de $L, \\gamma$ y $v$.",
+  "Determine la longitud o longitudes aparentes del objeto en el momento de su aparición completa. Escriba su respuesta en función de $d, L, \\theta$ y $\\gamma$.",
+  "**B. Movimiento perpendicular**\n\nEn esta sección suponemos que el objeto lineal que radia se mueve a lo largo del eje $x$ en posición perpendicular a él, como se muestra en la Fig.3. Sea el observador situado en el origen del eje $x$ ($d = 0$). El objeto es simétrico respecto del eje $x$.\n{{fig:fig3}}",
+  "Demuestre que, para un instante dado $t$, la forma aparente de este objeto es una elipse o una o varias partes de una elipse.\n\nHalle las siguientes magnitudes y expréselas en función de $v, \\theta$ y $t$.",
+  "Halle la posición $x_c$ del centro de simetría de la elipse para un instante dado $t$ en función de $v, \\theta$ y $t$.",
+  "Determine las longitudes de los semiejes mayor y menor de la elipse para un instante dado $t$ en función de $v, \\theta$ y $t$."
+ ]
+}

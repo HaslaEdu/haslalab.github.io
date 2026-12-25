@@ -1,0 +1,20 @@
+{
+ "3": [
+  "Liệu một vật có thể chuyển động nhanh hơn tốc độ ánh sáng không? Câu trả lời là \"Không\" nếu vật chuyển động trong chân không. Nhưng câu trả lời có thể là \"Có\" nếu ta xét tốc độ pha của ánh sáng trong một môi trường chiết quang có chiết suất $n$ ($n = c/u$, trong đó $u$ là tốc độ ánh sáng trong môi trường, và $c$ là tốc độ ánh sáng trong chân không).\n\nTa nói một vật là siêu sáng nếu $u < v < c$, trong đó $v$ là vận tốc của vật. Một trong những ví dụ nổi tiếng về vật siêu sáng là một hạt mang điện phát ra bức xạ Cherenkov.\n\nTrong toàn bộ bài toán, ta sẽ xét một vật siêu sáng có vận tốc không đổi $v$ trong một môi trường quang học không tán sắc. $u$ là vận tốc ánh sáng trong môi trường.\n\nĐể đơn giản, ta đưa vào kí hiệu $\\gamma = \\frac{1}{\\sqrt{1-(v/c)^2}}$ và một góc $\\theta$ cho bởi $\\cos\\theta = u/v$ và $\\tan\\theta = \\sqrt{\\frac{v^2}{u^2}-1}$.\n\n**1. Hạt siêu sáng phát xạ**\n\nNhư trên Hình 1, một hạt phát xạ chuyển động dọc theo trục $x$ với vận tốc không đổi $v$ ($v > u$).\n\nMột người quan sát $M$ đứng cách trục $x$ một khoảng $d$.\n\nTa chọn điểm gần người quan sát nhất làm điểm $O$, gốc tọa độ trên trục $x$. Thời điểm hạt thực sự đi qua điểm $x = 0$ được lấy là $t = 0$.\n{{fig:fig1}}",
+  "Giả sử ánh sáng phát ra tại thời điểm $t'$ cho trước được quan sát thấy tại thời điểm $t$. Hãy biểu diễn $t$ theo $d, t', u$ và $v$.",
+  "Tại thời điểm $t = t_0$, người quan sát lần đầu tiên nhìn thấy hạt ở vị trí $x_0'$. Hãy tìm vị trí biểu kiến $x_0'$ và thời điểm quan sát $t_0$ của lần xuất hiện đầu tiên này theo $d, v$ và $\\theta$.",
+  "Hãy tìm (các) vị trí biểu kiến $x'$ của hạt tại thời điểm $t$ bất kì. Viết đáp số theo $v, \\theta, t$ và $t_0$.",
+  "Hãy tìm (các) vận tốc biểu kiến $v'(t)$ của hạt tại thời điểm $t$ bất kì. Viết đáp số theo $v, \\theta, t$, và $t_0$.",
+  "Hãy tìm (các) vận tốc biểu kiến $v'$ của hạt tại lần xuất hiện đầu tiên.",
+  "Hãy tìm (các) vận tốc biểu kiến $v'$ của hạt ở khoảng cách vô cùng xa gốc $O$. Viết đáp số theo $v$ và $u$.",
+  "Vẽ phác đồ thị của vận tốc biểu kiến $v'$ theo thời gian $t$, chỉ rõ các giá trị tiệm cận của vận tốc biểu kiến.",
+  "Vận tốc biểu kiến có thể vượt quá tốc độ ánh sáng trong chân không, tức là $v' > c$, hay không?",
+  "**2. Vật thẳng phát xạ**\n\nXét một vật thẳng phát sáng và chuyển động dọc theo trục $x$. Chiều dài của vật thẳng là $L$ trong hệ quy chiếu nghỉ của vật.\n\n**A. Chuyển động song song**\n\nTrong phần này, ta giả sử vật thẳng phát xạ chuyển động dọc theo chiều dài của nó trên trục $x$ như trên Hình 2.\n{{fig:fig2}}",
+  "Hãy xác định khoảng thời gian từ lần xuất hiện đầu tiên của điểm đầu đến khi toàn bộ vật thẳng xuất hiện hoàn toàn. Viết đáp số theo $L, \\gamma$ và $v$.",
+  "Hãy xác định (các) chiều dài biểu kiến của vật tại thời điểm nó xuất hiện hoàn toàn. Viết đáp số theo $d, L, \\theta$ và $\\gamma$.",
+  "**B. Chuyển động vuông góc**\n\nTrong phần này, ta giả sử vật thẳng phát xạ chuyển động vuông góc với chiều dài của nó, dọc theo trục $x$ như trên Hình 3. Cho người quan sát đứng tại gốc của trục $x$ ($d = 0$). Vật đối xứng qua trục $x$.\n{{fig:fig3}}",
+  "Hãy chứng minh rằng tại một thời điểm $t$ cho trước, hình dạng biểu kiến của vật này là một elip hoặc (các) phần của một elip.\n\nHãy tìm các đại lượng sau và biểu diễn chúng theo $v, \\theta$, và $t$.",
+  "Hãy tìm vị trí $x_c$ của tâm đối xứng của elip tại thời điểm $t$ cho trước theo $v, \\theta$ và $t$.",
+  "Hãy xác định độ dài của bán trục lớn và bán trục nhỏ của elip tại thời điểm $t$ cho trước theo $v, \\theta$ và $t$."
+ ]
+}

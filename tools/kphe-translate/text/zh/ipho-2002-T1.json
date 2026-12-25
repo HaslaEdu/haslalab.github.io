@@ -1,0 +1,9 @@
+{
+ "I": [
+  "探地雷达（GPR）通过向地下发射电磁波并接收从地下物体反射回来的电磁波，来探测和定位近地表的地下物体。天线和探测器直接放在地面上，且位于同一点。\n\n一个角频率为$\\omega$、沿$z$方向传播的线偏振电磁平面波，其场可表示为：\n$$E = E_0\\,\\mathrm{e}^{-\\alpha z}\\cos(\\omega t - \\beta z), \\qquad (1)$$\n其中$E_0$为常量，$\\alpha$为衰减系数，$\\beta$为波数，它们分别表示为\n$$\\alpha = \\omega\\left\\{\\frac{\\mu\\varepsilon}{2}\\left[\\left(1 + \\frac{\\sigma^2}{\\varepsilon^2\\omega^2}\\right)^{1/2} - 1\\right]\\right\\}^{1/2}, \\quad \\beta = \\omega\\left\\{\\frac{\\mu\\varepsilon}{2}\\left[\\left(1 + \\frac{\\sigma^2}{\\varepsilon^2\\omega^2}\\right)^{1/2} + 1\\right]\\right\\}^{1/2} \\qquad (2)$$\n其中$\\mu$、$\\varepsilon$和$\\sigma$分别表示磁导率、电容率（介电常数）和电导率。\n\n当到达物体处的雷达信号振幅降到其初始值的$1/\\mathrm{e}$（$\\approx 37\\%$）以下时，信号就探测不到了。通常使用频率可变（$10\\ \\mathrm{MHz}$ – $1000\\ \\mathrm{MHz}$）的电磁波，以便调节探测范围和分辨率。\n\nGPR的性能取决于其分辨率。分辨率由能被探测到的两个相邻反射体之间的最小间距给出。该最小间距应使两列反射波在探测器处产生$180^\\circ$的最小相位差。\n\n**问题：**\n（已知：$\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{H/m}$和$\\varepsilon_0 = 8.85\\times 10^{-12}\\ \\mathrm{F/m}$）",
+  "假设地面是非磁性的（$\\mu = \\mu_0$），且满足条件$\\left(\\frac{\\sigma}{\\omega\\varepsilon}\\right)^2 \\ll 1$。利用式(1)和式(2)，推导用$\\mu$和$\\varepsilon$表示的传播速度$v$的表达式。",
+  "对于电导率为$1.0\\ \\mathrm{mS/m}$、电容率为$9\\varepsilon_0$且满足条件$\\left(\\frac{\\sigma}{\\omega\\varepsilon}\\right)^2 \\ll 1$的地面，求在其中探测物体的最大深度（$\\mathrm{S} = \\mathrm{ohm^{-1}}$；使用$\\mu = \\mu_0$）。",
+  "考虑两根水平埋在地下的平行导体棒。两棒埋深4米。已知地面的电导率为$1.0\\ \\mathrm{mS/m}$，电容率为$9\\varepsilon_0$。假设GPR测量是在大致位于其中一根棒正上方的位置进行的。假设使用点探测器。求要得到$50\\ \\mathrm{cm}$的横向分辨率所需的最低频率。",
+  "为了确定同一地面中一根埋藏棒的深度$d$，考虑沿垂直于该棒的直线进行的测量。结果如下图所示：\n{{fig:fig1}}\n传播时间$t$随探测器位置$x$变化的图线，$t_{\\mathrm{min}} = 100\\ \\mathrm{ns}$。\n\n推导$t$作为$x$的函数，并求出$d$。"
+ ]
+}

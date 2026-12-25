@@ -1,0 +1,21 @@
+{
+ "5": [
+  "Colchões de ar são frequentemente usados para mover cargas pesadas. Neste problema, estudamos como um deles funciona; o princípio é mostrado esquematicamente abaixo. Sob a plataforma há um espaço cilíndrico de diâmetro $D = 40\\ \\mathrm{cm}$ e altura $h = 10\\ \\mathrm{cm}$, para o qual se bombeia ar. A temperatura ambiente é $T_0 = 300\\ \\mathrm{K}$ e a pressão atmosférica é $P_{atm} = 1.01\\cdot 10^{5}\\ \\mathrm{Pa}$. O peso da plataforma com sua carga é $W = 78.48\\ \\mathrm{kN}$. Quando a força de pressão do ar o supera, a plataforma se ergue e deixa uma folga de largura $\\varepsilon$ acima do solo. O compressor mantém uma vazão de ar constante.\n\nO ar pode ser tratado como um gás ideal; o escoamento é adiabático e quase estático. Interessam-nos principalmente os regimes estacionários. Para os valores numéricos, use a massa molar do ar $\\mu = 29.0\\ \\mathrm{g/mol}$ e $\\gamma = c_P/c_V = 1.4$. Para os calores específicos, $c_P - c_V = r$, em que $r = 287\\ \\mathrm{J/(kg\\cdot K)}$, e a equação de estado é $P = \\rho r T$.\n{{fig:fig1}}\n[Figura: os rótulos em russo na figura significam \"fluxo de entrada\" (em cima) e \"saída\" (à esquerda e à direita, na folga).]",
+  "**Parte A. Equilíbrio da plataforma (1 ponto)**",
+  "Expresse $c_V$ e $c_P$ em função de $r$ e $\\gamma$. Determine seus valores.",
+  "Como a razão entre a pressão na cavidade cilíndrica e a pressão atmosférica, $P_0/P_{atm}$, depende do peso da plataforma e das dimensões do sistema?",
+  "**Parte B. Como funciona um colchão de ar (5,5 pontos)**\n\nA vazão mássica do gás que escapa pela folga junto ao solo é $\\mathrm{d}m/\\mathrm{d}t = \\rho v A$, em que $v$ e $\\rho$ são a velocidade e a densidade do gás que escapa.\n\nConsidere um salto de densidade e de pressão que se propaga com velocidade $c$ num tubo de seção transversal unitária. O gás perturbado move-se com velocidade $v$, e o gás não perturbado está em repouso. A pressão e a densidade são $P$, $\\rho$ na região perturbada e $P_0$, $\\rho_0$ na região não perturbada, cuja temperatura é $T$. Parte do raciocínio fica mais fácil no referencial em que a frente de onda (a fronteira da região não perturbada) está em repouso.",
+  "Expresse a velocidade $v$ do gás perturbado em função de $c$, $\\rho$ e $\\rho_0$.",
+  "Expresse a diferença de pressão $P - P_0$ em função de $\\rho$, $\\rho_0$ e $c$.",
+  "Expresse $c$ em função de $\\gamma$, $r$, $T$.",
+  "Calcule a velocidade do som no ar à temperatura ambiente $T_0$.",
+  "Quando o gás escapa de baixo da plataforma, ele se expande adiabaticamente e sua temperatura $T$ difere de $T_0$. Introduza o número de Mach $M = v/c$, em que $c$ é a velocidade do som no gás que escapa, de modo que $\\mathrm{d}m/\\mathrm{d}t = \\rho A M c$. Expresse $\\mathrm{d}m/\\mathrm{d}t$ em função de $M$, $\\gamma$, $T/T_0$ e $P_0 A\\gamma/c_0$, em que $c_0$ é a velocidade do som a $T_0$.",
+  "Expresse a velocidade do gás $v$ em função de $M$, $T$, $r$ e $\\gamma$.",
+  "Usando a equação de Bernoulli para um gás compressível, $\\frac{v^2}{2} + c_P T = \\mathrm{const}$, determine a razão $T/T_0$ em função de $M$ e $\\gamma$.",
+  "**Parte C. Escoamento crítico (2,0 pontos)**\n\nPode-se mostrar que, quando um gás escoa de uma passagem estreita para uma larga, sua velocidade não pode exceder a velocidade local do som ($M \\le 1$). À medida que a vazão bombeada varia, a velocidade de saída $v$ também varia; para vazões suficientemente grandes, ela pode atingir seu valor máximo $c$.",
+  "Expresse $\\mathrm{d}m/\\mathrm{d}t$ em função de $M$, $\\gamma$ e $P_0 A\\gamma/c_0$ e esboce-a em função de $M \\in [0;1]$. Determine o valor de $M$ para o qual a vazão é máxima (o regime crítico).",
+  "Suponha que o compressor forneça $5.0\\ \\mathrm{m^3/min}$ (de ar atmosférico). Calcule $\\varepsilon$, $T$, $P$, $v$ e $\\rho$ do escoamento de saída no regime crítico.",
+  "**Parte D. Solo irregular (1,5 ponto)**\n\nNa prática, a rugosidade do solo não permite que a folga $\\varepsilon$ ultrapasse $0.5\\ \\mathrm{mm}$, de modo que o regime crítico não pode ser atingido.",
+  "Calcule $M$, $T$, $P$, $v$ e $\\rho$ do gás que escapa para $\\varepsilon = 0.5\\ \\mathrm{mm}$ e $\\mathrm{d}m/\\mathrm{d}t = 0.1\\ \\mathrm{kg/s}$."
+ ]
+}

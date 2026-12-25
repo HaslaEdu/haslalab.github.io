@@ -1,0 +1,21 @@
+{
+ "5": [
+  "Bantalan udara (air cushion) sering digunakan untuk memindahkan beban berat. Dalam soal ini kita mempelajari cara kerjanya; prinsipnya ditunjukkan secara skematis di bawah ini. Di bawah platform terdapat ruang berbentuk silinder dengan diameter $D = 40\\ \\mathrm{cm}$ dan tinggi $h = 10\\ \\mathrm{cm}$ yang ke dalamnya dipompakan udara. Suhu lingkungan adalah $T_0 = 300\\ \\mathrm{K}$ dan tekanan atmosfer $P_{atm} = 1.01\\cdot 10^{5}\\ \\mathrm{Pa}$. Berat platform beserta bebannya adalah $W = 78.48\\ \\mathrm{kN}$. Ketika gaya tekan udara melebihi berat tersebut, platform terangkat dan meninggalkan celah selebar $\\varepsilon$ di atas tanah. Kompresor menjaga aliran udara tetap konstan.\n\nUdara dapat diperlakukan sebagai gas ideal; alirannya adiabatik dan kuasistatik. Kita terutama tertarik pada keadaan tunak. Untuk perhitungan numerik gunakan massa molar udara $\\mu = 29.0\\ \\mathrm{g/mol}$ dan $\\gamma = c_P/c_V = 1.4$. Untuk kalor jenis berlaku $c_P - c_V = r$, dengan $r = 287\\ \\mathrm{J/(kg\\cdot K)}$, dan persamaan keadaannya adalah $P = \\rho r T$.\n{{fig:fig1}}\n[Gambar: label berbahasa Rusia pada gambar berarti \"aliran masuk\" (atas) dan \"aliran keluar\" (kiri dan kanan, di celah).]",
+  "**Bagian A. Kesetimbangan platform (1 poin)**",
+  "Nyatakan $c_V$ dan $c_P$ dalam $r$ dan $\\gamma$. Tentukan nilai-nilainya.",
+  "Bagaimana perbandingan tekanan di dalam rongga silinder terhadap tekanan atmosfer, $P_0/P_{atm}$, bergantung pada berat platform dan ukuran sistem?",
+  "**Bagian B. Cara kerja bantalan udara (5.5 poin)**\n\nLaju aliran massa gas yang keluar melalui celah di tanah adalah $\\mathrm{d}m/\\mathrm{d}t = \\rho v A$, dengan $v$ dan $\\rho$ adalah kecepatan dan kerapatan gas yang keluar.\n\nTinjau sebuah lompatan kerapatan dan tekanan yang merambat dengan kelajuan $c$ dalam sebuah tabung berpenampang satuan. Gas yang terganggu bergerak dengan kelajuan $v$, sedangkan gas yang tidak terganggu diam. Tekanan dan kerapatannya adalah $P$, $\\rho$ di daerah terganggu dan $P_0$, $\\rho_0$ di daerah tidak terganggu, yang suhunya $T$. Sebagian penalaran lebih mudah dilakukan dalam kerangka acuan tempat muka gelombang (batas daerah tidak terganggu) diam.",
+  "Nyatakan kecepatan $v$ gas yang terganggu dalam $c$, $\\rho$ dan $\\rho_0$.",
+  "Nyatakan beda tekanan $P - P_0$ dalam $\\rho$, $\\rho_0$ dan $c$.",
+  "Nyatakan $c$ dalam $\\gamma$, $r$, $T$.",
+  "Hitunglah kelajuan bunyi di udara pada suhu lingkungan $T_0$.",
+  "Ketika gas keluar dari bawah platform, gas tersebut mengembang secara adiabatik dan suhunya $T$ berbeda dari $T_0$. Perkenalkan bilangan Mach $M = v/c$, dengan $c$ adalah kelajuan bunyi dalam gas yang keluar, sehingga $\\mathrm{d}m/\\mathrm{d}t = \\rho A M c$. Nyatakan $\\mathrm{d}m/\\mathrm{d}t$ dalam $M$, $\\gamma$, $T/T_0$ dan $P_0 A\\gamma/c_0$, dengan $c_0$ adalah kelajuan bunyi pada $T_0$.",
+  "Nyatakan kecepatan gas $v$ dalam $M$, $T$, $r$ dan $\\gamma$.",
+  "Dengan menggunakan persamaan Bernoulli untuk gas yang dapat dimampatkan, $\\frac{v^2}{2} + c_P T = \\mathrm{const}$, tentukan perbandingan $T/T_0$ dalam $M$ dan $\\gamma$.",
+  "**Bagian C. Aliran kritis (2.0 poin)**\n\nDapat ditunjukkan bahwa ketika gas mengalir dari saluran sempit ke saluran lebar, kecepatannya tidak dapat melebihi kelajuan bunyi setempat ($M \\le 1$). Ketika aliran yang dipompakan berubah, kecepatan keluar $v$ juga berubah; untuk aliran yang cukup besar, kecepatan ini dapat mencapai nilai maksimumnya $c$.",
+  "Nyatakan $\\mathrm{d}m/\\mathrm{d}t$ dalam $M$, $\\gamma$ dan $P_0 A\\gamma/c_0$ dan sketsakan sebagai fungsi $M \\in [0;1]$. Tentukan nilai $M$ saat aliran maksimum (rezim kritis).",
+  "Misalkan kompresor mengalirkan $5.0\\ \\mathrm{m^3/min}$ (udara atmosfer). Hitunglah $\\varepsilon$, $T$, $P$, $v$ dan $\\rho$ aliran yang keluar dalam rezim kritis.",
+  "**Bagian D. Permukaan tanah yang tidak rata (1.5 poin)**\n\nDalam praktik, kekasaran permukaan tanah tidak memungkinkan celah $\\varepsilon$ melebihi $0.5\\ \\mathrm{mm}$, sehingga rezim kritis tidak dapat dicapai.",
+  "Hitunglah $M$, $T$, $P$, $v$ dan $\\rho$ gas yang keluar untuk $\\varepsilon = 0.5\\ \\mathrm{mm}$ dan $\\mathrm{d}m/\\mathrm{d}t = 0.1\\ \\mathrm{kg/s}$."
+ ]
+}

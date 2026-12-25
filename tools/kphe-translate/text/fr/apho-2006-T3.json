@@ -1,0 +1,19 @@
+{
+ "3": [
+  "Ce problème comporte quatre parties indépendantes.",
+  "**A. [2.5 points]** La fosse des Mariannes, dans l'océan Pacifique, a une profondeur $H = 10920\\ \\mathrm{m}$. La masse volumique de l'eau salée à la surface de l'océan est $\\rho_0 = 1025\\ \\mathrm{kg/m^3}$, le module d'incompressibilité est $K = 2.1\\cdot 10^{9}\\ \\mathrm{Pa}$ et l'accélération de la pesanteur est $g = 9.81\\ \\mathrm{m/s^2}$. On néglige la variation de la température et de l'accélération de la pesanteur avec la profondeur, et on néglige aussi la pression atmosphérique.",
+  "Trouver la relation entre la masse volumique $\\rho(x)$ et la pression $P(x)$ à la profondeur $x$.",
+  "Trouver la valeur numérique de la pression $P(H)$ au fond de la fosse des Mariannes. Vous pouvez utiliser des méthodes itératives pour cette partie.\n\nRemarque : les fluides ont une très faible compressibilité. Le coefficient de compressibilité est défini par\n\n$$\\kappa = -\\frac{1}{V}\\left(\\frac{dV}{dP}\\right)_{T=\\mathrm{const}}$$\n\nLe module d'incompressibilité $K$ est l'inverse de $\\kappa$ : $K = 1/\\kappa$.",
+  "**B. [2.5 points]** Un piston mobile léger sépare un récipient en deux parties. Le récipient est isolé de l'extérieur. L'une des parties du récipient contient $m_1 = 3\\ \\mathrm{g}$ de dihydrogène à la température $T_{10} = 300\\ \\mathrm{K}$, et l'autre contient $m_2 = 16\\ \\mathrm{g}$ de dioxygène à la température $T_{20} = 400\\ \\mathrm{K}$. Les masses molaires du dihydrogène et du dioxygène sont respectivement $\\mu_1 = 2\\ \\mathrm{g/mole}$ et $\\mu_2 = 32\\ \\mathrm{g/mole}$, et $R = 8.31\\ \\mathrm{J/(K\\cdot mole)}$. Le piston conduit faiblement la chaleur entre le dioxygène et le dihydrogène, et la température du système finit par s'équilibrer. Toutes les transformations sont quasi statiques.",
+  "Quelle est la température finale $T$ du système ?",
+  "Quel est le rapport entre la pression finale $P_f$ et la pression initiale $P_i$ ?",
+  "Quelle est la quantité totale de chaleur $Q$ transférée du dioxygène au dihydrogène ?",
+  "**C. [2.5 points]** Deux plaques conductrices identiques $\\alpha$ et $\\beta$, portant respectivement les charges $-Q$ et $+q$ ($Q > q > 0$), sont placées parallèlement l'une à l'autre à faible distance. Une autre plaque identique $\\gamma$, de masse $m$ et de charge $+Q$, est placée parallèlement aux plaques précédentes à la distance $d$ de la plaque $\\beta$ (voir fig 1). L'aire des plaques est $S$. On lâche la plaque $\\gamma$, qui peut se déplacer librement, tandis que les plaques $\\alpha$ et $\\beta$ sont maintenues fixes. On suppose que le choc entre les plaques $\\beta$ et $\\gamma$ est élastique, et on néglige la force de gravitation et les effets de bord. On suppose que la charge a le temps de se redistribuer entre les plaques $\\beta$ et $\\gamma$ pendant le choc.",
+  "Quel est le champ électrique $E_1$ agissant sur la plaque $\\gamma$ avant le choc avec la plaque $\\beta$ ?",
+  "Quelles sont les charges $Q_\\beta$ et $Q_\\gamma$ des plaques après le choc ?",
+  "Quelle est la vitesse $\\upsilon$ de la plaque $\\gamma$ après le choc, à la distance $d$ de la plaque $\\beta$ ?\n{{fig:fig1}}",
+  "**D. [2.5 points]** Deux lentilles minces de vergences $D_1$ et $D_2$ sont situées à la distance $L = 25\\ \\mathrm{cm}$ l'une de l'autre, et leurs axes optiques principaux coïncident. Ce système donne une image réelle droite d'un objet situé sur l'axe optique principal, plus près de la lentille $D_1$, avec un grandissement $\\Gamma' = 1$. Si l'on échange les positions des deux lentilles, le système donne de nouveau une image réelle droite, avec un grandissement $\\Gamma'' = 4$.",
+  "Quels sont les types des lentilles ? Sur la feuille de réponses, vous noterez la lentille convergente «+» et la lentille divergente «-».",
+  "Quelle est la différence des vergences $\\Delta D = D_1 - D_2$ ?"
+ ]
+}

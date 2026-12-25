@@ -1,0 +1,21 @@
+{
+ "5": [
+  "Đệm khí thường được dùng để di chuyển các vật nặng. Trong bài này ta nghiên cứu cách hoạt động của đệm khí; nguyên lý được biểu diễn trên sơ đồ dưới đây. Dưới bệ có một khoang hình trụ đường kính $D = 40\\ \\mathrm{cm}$ và chiều cao $h = 10\\ \\mathrm{cm}$, vào đó không khí được bơm vào. Nhiệt độ môi trường là $T_0 = 300\\ \\mathrm{K}$ và áp suất khí quyển là $P_{atm} = 1.01\\cdot 10^{5}\\ \\mathrm{Pa}$. Trọng lượng của bệ và vật nặng là $W = 78.48\\ \\mathrm{kN}$. Khi lực áp suất của không khí vượt quá trọng lượng này, bệ được nâng lên và để lại một khe hở có bề rộng $\\varepsilon$ phía trên mặt đất. Máy nén duy trì một lưu lượng không khí không đổi.\n\nKhông khí có thể được coi là khí lý tưởng; dòng chảy là đoạn nhiệt và chuẩn tĩnh. Ta chủ yếu quan tâm đến các trạng thái dừng. Để tính toán số, dùng khối lượng mol của không khí $\\mu = 29.0\\ \\mathrm{g/mol}$ và $\\gamma = c_P/c_V = 1.4$. Với các nhiệt dung riêng, $c_P - c_V = r$, trong đó $r = 287\\ \\mathrm{J/(kg\\cdot K)}$, và phương trình trạng thái là $P = \\rho r T$.\n{{fig:fig1}}\n[Hình: các nhãn tiếng Nga trên hình có nghĩa là \"dòng vào\" (phía trên) và \"dòng ra\" (bên trái và bên phải, tại khe hở).]",
+  "**Phần A. Cân bằng của bệ (1 điểm)**",
+  "Biểu diễn $c_V$ và $c_P$ theo $r$ và $\\gamma$. Tìm giá trị của chúng.",
+  "Tỉ số giữa áp suất trong khoang hình trụ và áp suất khí quyển, $P_0/P_{atm}$, phụ thuộc như thế nào vào trọng lượng của bệ và kích thước của hệ?",
+  "**Phần B. Cách hoạt động của đệm khí (5.5 điểm)**\n\nLưu lượng khối lượng của khí thoát ra qua khe hở ở mặt đất là $\\mathrm{d}m/\\mathrm{d}t = \\rho v A$, trong đó $v$ và $\\rho$ là vận tốc và khối lượng riêng của khí thoát ra.\n\nXét một bước nhảy khối lượng riêng và áp suất lan truyền với tốc độ $c$ trong một ống có tiết diện đơn vị. Khí bị nhiễu loạn chuyển động với tốc độ $v$, khí chưa bị nhiễu loạn đứng yên. Áp suất và khối lượng riêng là $P$, $\\rho$ trong vùng bị nhiễu loạn và $P_0$, $\\rho_0$ trong vùng chưa bị nhiễu loạn, có nhiệt độ $T$. Một số lập luận sẽ dễ hơn trong hệ quy chiếu mà mặt sóng (biên của vùng chưa bị nhiễu loạn) đứng yên.",
+  "Biểu diễn vận tốc $v$ của khí bị nhiễu loạn theo $c$, $\\rho$ và $\\rho_0$.",
+  "Biểu diễn hiệu áp suất $P - P_0$ theo $\\rho$, $\\rho_0$ và $c$.",
+  "Biểu diễn $c$ theo $\\gamma$, $r$, $T$.",
+  "Tính tốc độ âm thanh trong không khí ở nhiệt độ môi trường $T_0$.",
+  "Khi khí thoát ra từ dưới bệ, nó giãn nở đoạn nhiệt và nhiệt độ $T$ của nó khác $T_0$. Đưa vào số Mach $M = v/c$, trong đó $c$ là tốc độ âm thanh trong khí thoát ra, sao cho $\\mathrm{d}m/\\mathrm{d}t = \\rho A M c$. Biểu diễn $\\mathrm{d}m/\\mathrm{d}t$ theo $M$, $\\gamma$, $T/T_0$ và $P_0 A\\gamma/c_0$, trong đó $c_0$ là tốc độ âm thanh tại $T_0$.",
+  "Biểu diễn vận tốc khí $v$ theo $M$, $T$, $r$ và $\\gamma$.",
+  "Dùng phương trình Bernoulli cho khí nén được, $\\frac{v^2}{2} + c_P T = \\mathrm{const}$, hãy tìm tỉ số $T/T_0$ theo $M$ và $\\gamma$.",
+  "**Phần C. Dòng chảy tới hạn (2.0 điểm)**\n\nCó thể chứng minh rằng khi khí chảy từ một lối đi hẹp vào một lối đi rộng, vận tốc của nó không thể vượt quá tốc độ âm thanh tại chỗ ($M \\le 1$). Khi lưu lượng bơm vào thay đổi, vận tốc thoát ra $v$ cũng thay đổi theo; với lưu lượng đủ lớn, nó có thể đạt giá trị cực đại $c$.",
+  "Biểu diễn $\\mathrm{d}m/\\mathrm{d}t$ theo $M$, $\\gamma$ và $P_0 A\\gamma/c_0$ và phác họa nó như hàm của $M \\in [0;1]$. Tìm giá trị của $M$ tại đó lưu lượng là cực đại (chế độ tới hạn).",
+  "Cho máy nén cung cấp $5.0\\ \\mathrm{m^3/min}$ (không khí ở điều kiện khí quyển). Tính $\\varepsilon$, $T$, $P$, $v$ và $\\rho$ của dòng thoát ra ở chế độ tới hạn.",
+  "**Phần D. Mặt đất không bằng phẳng (1.5 điểm)**\n\nTrong thực tế, độ gồ ghề của mặt đất không cho phép khe hở $\\varepsilon$ vượt quá $0.5\\ \\mathrm{mm}$, vì vậy không thể đạt được chế độ tới hạn.",
+  "Tính $M$, $T$, $P$, $v$ và $\\rho$ của khí thoát ra với $\\varepsilon = 0.5\\ \\mathrm{mm}$ và $\\mathrm{d}m/\\mathrm{d}t = 0.1\\ \\mathrm{kg/s}$."
+ ]
+}

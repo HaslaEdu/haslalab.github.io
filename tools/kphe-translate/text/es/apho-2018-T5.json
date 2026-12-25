@@ -1,0 +1,21 @@
+{
+ "5": [
+  "Los colchones de aire se usan a menudo para mover cargas pesadas. En este problema estudiamos cómo funciona uno; el principio se muestra esquemáticamente abajo. Bajo la plataforma hay un espacio cilíndrico de diámetro $D = 40\\ \\mathrm{cm}$ y altura $h = 10\\ \\mathrm{cm}$ al que se bombea aire. La temperatura ambiente es $T_0 = 300\\ \\mathrm{K}$ y la presión atmosférica es $P_{atm} = 1.01\\cdot 10^{5}\\ \\mathrm{Pa}$. El peso de la plataforma con su carga es $W = 78.48\\ \\mathrm{kN}$. Cuando la fuerza de presión del aire lo supera, la plataforma se eleva y deja una rendija de anchura $\\varepsilon$ sobre el suelo. El compresor mantiene un flujo de aire constante.\n\nEl aire puede tratarse como un gas ideal; el flujo es adiabático y cuasiestático. Nos interesan principalmente los estados estacionarios. Para los cálculos numéricos use la masa molar del aire $\\mu = 29.0\\ \\mathrm{g/mol}$ y $\\gamma = c_P/c_V = 1.4$. Para los calores específicos se cumple $c_P - c_V = r$, donde $r = 287\\ \\mathrm{J/(kg\\cdot K)}$, y la ecuación de estado es $P = \\rho r T$.\n{{fig:fig1}}\n[Figura: las etiquetas en ruso de la figura significan \"flujo entrante\" (arriba) y \"saliente\" (izquierda y derecha, en la rendija).]",
+  "**Parte A. Equilibrio de la plataforma (1 punto)**",
+  "Exprese $c_V$ y $c_P$ en función de $r$ y $\\gamma$. Halle sus valores.",
+  "¿Cómo depende el cociente entre la presión en la cavidad cilíndrica y la presión atmosférica, $P_0/P_{atm}$, del peso de la plataforma y de las dimensiones del sistema?",
+  "**Parte B. Cómo funciona un colchón de aire (5.5 puntos)**\n\nEl caudal másico del gas que escapa por la rendija junto al suelo es $\\mathrm{d}m/\\mathrm{d}t = \\rho v A$, donde $v$ y $\\rho$ son la velocidad y la densidad del gas que escapa.\n\nConsidere un salto de densidad y presión que se propaga con rapidez $c$ en un tubo de sección unidad. El gas perturbado se mueve con rapidez $v$; el gas no perturbado está en reposo. La presión y la densidad son $P$, $\\rho$ en la región perturbada y $P_0$, $\\rho_0$ en la no perturbada, cuya temperatura es $T$. Parte del razonamiento resulta más sencillo en el sistema de referencia en el que el frente de onda (la frontera de la región no perturbada) está en reposo.",
+  "Exprese la velocidad $v$ del gas perturbado en función de $c$, $\\rho$ y $\\rho_0$.",
+  "Exprese la diferencia de presión $P - P_0$ en función de $\\rho$, $\\rho_0$ y $c$.",
+  "Exprese $c$ en función de $\\gamma$, $r$, $T$.",
+  "Calcule la velocidad del sonido en el aire a la temperatura ambiente $T_0$.",
+  "Cuando el gas escapa de debajo de la plataforma, se expande adiabáticamente y su temperatura $T$ difiere de $T_0$. Introduzca el número de Mach $M = v/c$, donde $c$ es la velocidad del sonido en el gas que escapa, de modo que $\\mathrm{d}m/\\mathrm{d}t = \\rho A M c$. Exprese $\\mathrm{d}m/\\mathrm{d}t$ en función de $M$, $\\gamma$, $T/T_0$ y $P_0 A\\gamma/c_0$, donde $c_0$ es la velocidad del sonido a $T_0$.",
+  "Exprese la velocidad del gas $v$ en función de $M$, $T$, $r$ y $\\gamma$.",
+  "Usando la ecuación de Bernoulli para un gas compresible, $\\frac{v^2}{2} + c_P T = \\mathrm{const}$, halle el cociente $T/T_0$ en función de $M$ y $\\gamma$.",
+  "**Parte C. Flujo crítico (2.0 puntos)**\n\nPuede demostrarse que, cuando un gas fluye de un paso estrecho a uno ancho, su velocidad no puede superar la velocidad local del sonido ($M \\le 1$). Al cambiar el flujo bombeado, cambia también la velocidad de salida $v$; para flujos suficientemente grandes puede alcanzar su valor máximo $c$.",
+  "Exprese $\\mathrm{d}m/\\mathrm{d}t$ en función de $M$, $\\gamma$ y $P_0 A\\gamma/c_0$ y esbócelo en función de $M \\in [0;1]$. Halle el valor de $M$ para el que el flujo es máximo (el régimen crítico).",
+  "Suponga que el compresor suministra $5.0\\ \\mathrm{m^3/min}$ (de aire atmosférico). Calcule $\\varepsilon$, $T$, $P$, $v$ y $\\rho$ del flujo que escapa en el régimen crítico.",
+  "**Parte D. Suelo irregular (1.5 puntos)**\n\nEn la práctica, la rugosidad del suelo no permite que la rendija $\\varepsilon$ supere $0.5\\ \\mathrm{mm}$, por lo que no puede alcanzarse el régimen crítico.",
+  "Calcule $M$, $T$, $P$, $v$ y $\\rho$ del gas que escapa para $\\varepsilon = 0.5\\ \\mathrm{mm}$ y $\\mathrm{d}m/\\mathrm{d}t = 0.1\\ \\mathrm{kg/s}$."
+ ]
+}

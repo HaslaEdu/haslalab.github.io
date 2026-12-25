@@ -1,0 +1,11 @@
+{
+ "1": [
+  "{{fig:fig1}}\n\nMột sóng ánh sáng phẳng đơn sắc, có bước sóng $\\lambda$ và tần số $f$, chiếu vuông góc tới hai khe hẹp giống nhau, cách nhau một khoảng $d$, như trên Hình 1.1. Sóng ánh sáng đi ra từ mỗi khe, tại khoảng cách $x$ theo hướng $\\theta$ ở thời điểm $t$, được cho bởi\n\n$$y = a\\cos[2\\pi(ft - x/\\lambda)]$$\n\ntrong đó biên độ $a$ như nhau đối với cả hai sóng. (Giả sử $x$ lớn hơn rất nhiều so với $d$).",
+  "Chứng minh rằng hai sóng quan sát được dưới góc $\\theta$ so với pháp tuyến của mặt phẳng chứa các khe có biên độ tổng hợp $A$ có thể thu được bằng cách cộng hai vectơ, mỗi vectơ có độ lớn $a$ và có hướng xác định bởi pha của sóng ánh sáng.\n\nTừ giản đồ vectơ, hãy kiểm chứng bằng hình học rằng\n\n$$A = 2a\\cos\\theta$$\n\ntrong đó\n\n$$\\beta = \\frac{\\pi}{\\lambda} d\\sin\\theta$$",
+  "Thay hệ hai khe bằng một cách tử nhiễu xạ có $N$ khe cách đều nhau, hai khe kề nhau cách nhau một khoảng $d$. Sử dụng phương pháp cộng biên độ bằng vectơ, hãy chứng minh rằng các vectơ biên độ, mỗi vectơ có độ lớn $a$, tạo thành một phần của một đa giác đều có các đỉnh nằm trên đường tròn bán kính $R$ cho bởi\n\n$$R = \\frac{a}{2\\sin\\beta},$$\n\nTừ đó suy ra biên độ tổng hợp là\n\n$$\\frac{a\\sin N\\beta}{\\sin\\beta}$$\n\nvà tìm độ lệch pha của sóng tổng hợp so với pha của ánh sáng từ khe ở mép cách tử.",
+  "Trên cùng một đồ thị, vẽ phác $\\sin N\\beta$ và $(1/\\sin\\beta)$ theo $\\beta$. Trên một đồ thị riêng, hãy biểu diễn sự biến thiên của cường độ sóng tổng hợp theo $\\beta$.",
+  "Xác định cường độ của các cực đại chính.",
+  "Chứng minh rằng số cực đại chính không thể vượt quá\n\n$$\\left(\\frac{2d}{\\lambda} + 1\\right)$$",
+  "Chứng minh rằng hai bước sóng $\\lambda$ và $\\lambda + \\delta\\lambda$, với $\\delta\\lambda \\ll \\lambda$, cho các cực đại chính cách nhau một góc\n\n$$\\Delta\\theta = \\frac{n\\Delta\\lambda}{d\\cos\\theta}$$\n\ntrong đó $n = 0, \\pm 1, \\pm 2, \\ldots$ v.v.\n\nTính khoảng cách góc này đối với các vạch D của natri, với\n\n$$\\lambda = 589.0\\ \\mathrm{nm},\\quad \\lambda + \\Delta\\lambda = 589.6\\ \\mathrm{nm},\\quad n = 2,\\quad d = 1.2\\times 10^{-6}\\ \\mathrm{m}.$$\n\n[nhắc lại: $\\cos A + \\cos B = 2\\cos\\left(\\frac{A+B}{2}\\right)\\cos\\left(\\frac{A-B}{2}\\right)$]"
+ ]
+}

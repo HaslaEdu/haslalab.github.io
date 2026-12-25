@@ -1,0 +1,12 @@
+{
+ "3": [
+  "Ziel ist es, die Lebensdauer eines (halbkugelförmigen) Flüssigkeitstropfens abzuschätzen, der auf einer sehr dünnen Dampfschicht liegt, die den Tropfen thermisch von der sehr heißen Platte darunter isoliert.\n{{fig:fig1}}\n\nEs wird hier angenommen, dass die Dampfströmung unter dem Tropfen laminar ist und sich wie ein Newtonsches Fluid mit der Viskosität $\\eta$ und der Wärmeleitfähigkeit $K$ verhält. Die spezifische Verdampfungswärme der Flüssigkeit ist $\\ell$. Für ein Newtonsches Fluid gilt für die Schubspannung $\\frac{F}{A} = \\eta\\times$ die Schergeschwindigkeit $\\frac{dv}{dz}$, wobei $v$ die Strömungsgeschwindigkeit und $z$ der Abstand senkrecht zur Strömungsrichtung ist; die Richtung von $F$ ist tangential zur Fläche $A$.\n{{fig:fig2}}\n\n$v$ ist die Geschwindigkeit des Dampfes in radialer Richtung in der Höhe $z$ über der Mittelebene. Der Druck $P$ im Dampf muss zum Mittelpunkt O hin größer sein. Dies führt zum Ausströmen des Dampfes und zu einer Kraft, die den Tropfen gegen die Schwerkraft trägt. Die Dicke der Dampfschicht im thermischen und mechanischen Gleichgewicht ist $b$.\n\nFür eine Newtonsche Dampfströmung können wir näherungsweise annehmen, dass\n\n$$\\frac{d}{dz}v = \\frac{z}{\\eta}\\frac{d}{dr}P$$",
+  "Zeigen Sie, dass\n\n$$v(z) = \\frac{z^2}{2\\eta}\\frac{d}{dr}P + C$$\n\nwobei $C$ eine beliebige Integrationskonstante ist.",
+  "Bestimmen Sie mit Bezug auf Abbildung 2 den Wert von $C$ in Abhängigkeit von $\\eta, \\frac{d}{dr}P$ und $b$ mithilfe der Randbedingung $v = 0$ für $z = \\pm\\frac{b}{2}$.",
+  "Berechnen Sie den Volumenstrom des Dampfes durch die durch $r$ festgelegte Zylinderfläche. (Hinweis: Der Zylinder hat den Radius $r$ und die Höhe $b$ unter dem Tropfen.)",
+  "Nehmen Sie an, dass die Erzeugungsrate des Dampfes der Dichte $\\rho_V$ durch den Wärmestrom von der heißen Fläche zum Tropfen bestimmt ist, und bestimmen Sie den Ausdruck für den Druck $P(r)$. Verwenden Sie $P_a$ für den Luftdruck und $\\Delta T$ für die Temperaturdifferenz zwischen der heißen Fläche und dem Tropfen. Nehmen Sie an, dass das System den stationären Zustand erreicht hat.",
+  "Berechnen Sie den Wert von $b$, indem Sie die Gewichtskraft des Tropfens gleich der resultierenden Kraft aufgrund der Druckdifferenz zwischen Unter- und Oberseite des Tropfens setzen. Die Dichte des Tropfens ist $\\rho_0$.",
+  "Wie groß ist nun die gesamte Verdampfungsrate?",
+  "Wie groß ist die Lebensdauer des Tropfens, wenn er seine Halbkugelform beibehält?"
+ ]
+}

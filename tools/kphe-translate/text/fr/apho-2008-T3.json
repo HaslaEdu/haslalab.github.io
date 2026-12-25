@@ -1,0 +1,20 @@
+{
+ "3": [
+  "Un corps peut-il se déplacer plus vite que la lumière ? La réponse est « Non » si l'objet se déplace dans le vide. Mais la réponse peut être « Oui » s'il s'agit de la vitesse de phase de la lumière dans un milieu optiquement dense d'indice de réfraction $n$ ($n = c/u$, où $u$ est la vitesse de la lumière dans le milieu et $c$ la vitesse de la lumière dans le vide).\n\nOn dit qu'un corps est supraluminique si $u < v < c$, où $v$ est la vitesse du corps. L'un des exemples bien connus de corps supraluminique est une particule chargée produisant un rayonnement Tcherenkov.\n\nDans tout le problème, on considère un corps supraluminique de vitesse constante $v$ dans un milieu optique sans dispersion. $u$ est la vitesse de la lumière dans le milieu.\n\nPour simplifier, on introduit la notation $\\gamma = \\frac{1}{\\sqrt{1-(v/c)^2}}$ et un angle $\\theta$ défini par $\\cos\\theta = u/v$ et $\\tan\\theta = \\sqrt{\\frac{v^2}{u^2}-1}$.\n\n**1. Particule supraluminique rayonnante**\n\nComme le montre la Fig.1, une particule rayonnante se déplace le long de l'axe $x$ à vitesse constante $v$ ($v > u$).\n\nUn observateur $M$ est situé à la distance $d$ de l'axe $x$.\n\nOn choisit le point le plus proche de l'observateur comme point $O$, origine de l'axe $x$. L'instant où la particule passe réellement au point $x = 0$ est pris égal à $t = 0$.\n{{fig:fig1}}",
+  "On suppose que la lumière émise à un instant donné $t'$ est observée à l'instant $t$. Exprimer $t$ en fonction de $d, t', u$ et $v$.",
+  "À l'instant $t = t_0$, l'observateur voit la particule pour la première fois à la position $x_0'$. Trouver la position apparente $x_0'$ et l'instant d'observation $t_0$ de cette première apparition en fonction de $d, v$ et $\\theta$.",
+  "Trouver la ou les positions apparentes $x'$ de la particule à un instant $t$ quelconque. Écrire la réponse en fonction de $v, \\theta, t$ et $t_0$.",
+  "Trouver la ou les vitesses apparentes $v'(t)$ de la particule à un instant $t$ quelconque. Écrire la réponse en fonction de $v, \\theta, t$ et $t_0$.",
+  "Trouver la ou les vitesses apparentes $v'$ de la particule lors de sa première apparition.",
+  "Trouver la ou les vitesses apparentes $v'$ de la particule à des distances infinies de l'origine $O$. Écrire la réponse en fonction de $v$ et $u$.",
+  "Esquisser le graphe de la vitesse apparente $v'$ en fonction du temps $t$, en indiquant clairement les valeurs asymptotiques de la vitesse apparente.",
+  "Une vitesse apparente peut-elle dépasser la vitesse de la lumière dans le vide, c'est-à-dire $v' > c$ ?",
+  "**2. Objet linéaire rayonnant**\n\nOn considère un objet linéaire qui émet de la lumière et se déplace le long de l'axe $x$. La longueur de l'objet linéaire est $L$ dans son référentiel propre.\n\n**A. Mouvement parallèle**\n\nDans cette section, on suppose que l'objet linéaire rayonnant se déplace longitudinalement le long de l'axe $x$, comme le montre la Fig.2.\n{{fig:fig2}}",
+  "Déterminer l'intervalle de temps entre la première apparition de son extrémité avant et l'apparition complète de l'objet linéaire tout entier. Écrire la réponse en fonction de $L, \\gamma$ et $v$.",
+  "Déterminer la ou les longueurs apparentes de l'objet au moment de son apparition complète. Écrire la réponse en fonction de $d, L, \\theta$ et $\\gamma$.",
+  "**B. Mouvement perpendiculaire**\n\nDans cette section, on suppose que l'objet linéaire rayonnant se déplace le long de l'axe $x$ en lui restant perpendiculaire, comme le montre la Fig.3. L'observateur est situé à l'origine de l'axe $x$ ($d = 0$). L'objet est symétrique par rapport à l'axe $x$.\n{{fig:fig3}}",
+  "Montrer que, pour un instant $t$ donné, la forme apparente de cet objet est une ellipse ou une ou plusieurs parties d'ellipse.\n\nTrouver les grandeurs suivantes et les exprimer en fonction de $v, \\theta$ et $t$.",
+  "Trouver la position $x_c$ du centre de symétrie de l'ellipse à un instant $t$ donné en fonction de $v, \\theta$ et $t$.",
+  "Déterminer les longueurs du demi-grand axe et du demi-petit axe de l'ellipse à un instant $t$ donné en fonction de $v, \\theta$ et $t$."
+ ]
+}
