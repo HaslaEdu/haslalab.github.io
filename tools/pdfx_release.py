@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
 
 
-def call(method, url, data=None, ctype='application/json', tries=5):
+def call(method, url, data=None, ctype='application/json', tries=9):
     body = json.dumps(data).encode() if isinstance(data, dict) else data
     for i in range(tries):
         req = urllib.request.Request(url, data=body, method=method, headers={
@@ -40,11 +40,11 @@ def call(method, url, data=None, ctype='application/json', tries=5):
                 return json.loads(raw) if raw else None
         except urllib.error.HTTPError as e:
             if e.code in (502, 503, 504) or (e.code == 403 and 'rate' in e.read().decode('utf-8', 'replace').lower()):
-                time.sleep(20 * (i + 1))
+                time.sleep(min(60 * (i + 1), 300))
                 continue
             raise
         except (urllib.error.URLError, TimeoutError):
-            time.sleep(20 * (i + 1))
+            time.sleep(min(60 * (i + 1), 300))
     raise RuntimeError('gave up: %s %s' % (method, url))
 
 
