@@ -1,0 +1,43 @@
+{
+ "1": [
+  "**Système de trois masses avec contraintes de fil et de contact**\n\nUn chariot de masse $M$ se déplace vers la gauche sur un rail horizontal lisse, poussé par une force extérieure constante $F > 0$, comme sur la figure ci-dessous. Une très petite poulie idéale est montée sur le chariot et ne fait que tourner. Le bloc $m_1$ est posé sur le chariot, sur une surface lisse, tandis que le bloc $m_2$ se trouve à gauche de la paroi verticale du chariot, elle aussi lisse, et reste toujours plaqué contre la paroi du chariot. Les deux blocs sont reliés par un fil léger et rigide qui ne se détend jamais lorsque la poulie tourne.\n{{fig:fig1}}\nOn oriente l'axe $x$ positivement vers la droite. Pour $m_2$, on utilise la coordonnée $y$, positive vers le bas. Tant que $m_2$ est encore en contact avec la paroi, on définit :\n- $A =$ l'accélération du chariot selon la direction $x$ par rapport au sol ;\n- $a_1 =$ l'accélération horizontale de $m_1$ par rapport au sol ;\n- $a_2 =$ la composante verticale de l'accélération de $m_2$, positive vers le bas, par rapport au sol.",
+  "Dessinez le diagramme des forces pour chaque corps.",
+  "Établissez la contrainte du fil sur les accélérations. Déterminez ensuite $A$, $a_1$, $a_2$, la tension $T$ et la force normale de la paroi $N$ en fonction de $F$ et de toutes les masses.",
+  "Déterminez la condition sur $F$ pour que le bloc $m_2$ reste toujours plaqué contre la paroi.",
+  "Déterminez l'unique valeur $F = F_{diam}$ pour laquelle les trois corps se déplacent ensemble par rapport au sol. Si $m_1$ et $m_2$ sont initialement au repos par rapport à $M$, cet état est alors conservé. Donnez aussi $T$ et $N$ dans cet état particulier.",
+  "Expliquez physiquement ce qui se passe à la limite inférieure de l'intervalle de contact, c'est-à-dire lorsque le bloc $m_2$ ne reste plus plaqué contre la paroi du chariot."
+ ],
+ "2": [
+  "**Anneau et particule reliés par un fil**\n\nUn anneau de masse $m_1$ peut se déplacer librement le long d'une tige horizontale lisse. L'anneau est attaché à une extrémité d'un fil, et à l'autre extrémité du fil se trouve une particule de masse $m_2$. On suppose que le fil est tendu, sans masse, inextensible et ne peut pas se courber. Dans la position initiale, la particule $m_2$ touche la tige ; elle est ensuite lâchée vers le bas et se déplace sous l'effet de la pesanteur $g$. Après le lâcher, lorsque l'anneau s'est déplacé d'une distance $x$, l'angle entre le fil et la tige horizontale est $\\theta$.\n{{fig:fig2}}",
+  "Faites deux illustrations : la Figure 1 montrant le système tige-anneau-fil-particule dans son état initial, et la Figure 2 montrant le système lorsque l'angle entre le fil et la tige horizontale est $\\theta$. On prend $0 < \\theta < \\pi/2$. La Figure 2 est placée juste en dessous de la Figure 1. Ensuite, sur la Figure 2, dessinez le diagramme des forces complet avec leurs intensités et leurs directions, ainsi que les autres grandeurs vectorielles.",
+  "À partir de la Figure 2 ci-dessus, écrivez les équations complètes des forces selon les directions horizontale et verticale par rapport à la tige, pour $m_1$ comme pour $m_2$.",
+  "À l'aide des équations de la question (b), exprimez $x$ en fonction de l'angle $\\theta$.",
+  "Développez les équations de la question (b) pour obtenir une équation du mouvement en $\\theta$ qui ne contienne pas la variable $x$.",
+  "Déterminez la valeur de la vitesse angulaire du fil lorsque $\\cos\\theta = 3/5$."
+ ],
+ "3": [
+  "**Choc d'un cylindre avec un système masse-ressort**\n\nUn cylindre plein homogène de masse $M$ et de rayon $R$ est suspendu à un fil sans masse enroulé autour de lui. L'extrémité supérieure du fil est attachée au plafond. Juste en dessous du cylindre se trouve une planche horizontale rugueuse de masse $m$, soutenue par un ressort vertical idéal de raideur $k$. La planche ne peut se déplacer que verticalement. Initialement, le cylindre est maintenu au repos et la planche est en équilibre. Le cylindre est ensuite lâché, de sorte qu'il tombe en tournant le long du fil sans glisser, comme un yo-yo, sur une hauteur $H$, jusqu'à heurter la planche. On suppose que le choc entre le cylindre et la planche est parfaitement inélastique (ils se déplacent verticalement ensemble), mais que le cylindre est libre de se déplacer horizontalement sur la planche, et que le fil se détend immédiatement lorsque le cylindre heurte la planche. Comme le cylindre tourne au moment où il heurte la planche, dont la surface rugueuse a un coefficient de frottement cinétique $\\mu_k$, le cylindre commence à subir une force de frottement qui le fait glisser vers l'avant horizontalement sur la planche, tandis que la planche et le cylindre continuent à descendre en comprimant le ressort. On suppose que la planche est assez grande pour que le cylindre n'en tombe pas. Déterminez :",
+  "la vitesse linéaire $v_0$ et la vitesse angulaire $\\omega_0$ du cylindre juste avant qu'il heurte la planche.",
+  "la vitesse verticale du système cylindre-planche, $v_y$, juste après le choc.",
+  "la force normale $N$ exercée par la planche sur le cylindre lorsque le système cylindre-planche descend, après avoir comprimé le ressort d'une distance $y$ depuis le point de choc.",
+  "la valeur de la vitesse horizontale du cylindre sur la planche et la vitesse de rotation du cylindre juste après le choc.",
+  "Le cylindre finit par rouler sans glisser sur la planche avant que la planche n'atteigne son déplacement maximal. Calculez la vitesse horizontale finale du cylindre, $v_x$, lorsque le roulement sans glissement est atteint."
+ ],
+ "4": [
+  "**Planète sphérique**\n\nOn considère une planète très massive, parfaitement sphérique, de rayon $R$ et de masse totale $M$. La planète a une masse volumique $\\rho$ uniforme dans tout son volume. La planète est en équilibre hydrostatique : la force de gravitation interne est compensée par le gradient de pression de la matière qui la compose. La constante universelle de gravitation est $G$. Déterminez :",
+  "Le diagramme des forces d'un petit élément de masse $dm$ en forme de disque mince d'épaisseur $dr$ et d'aire de section $A$, situé à une distance $r$ du centre de la planète, $r < R$. Écrivez aussi son équation d'équilibre des forces.",
+  "L'intensité du champ de gravitation $g(r)$ à l'intérieur de la planète ($r < R$) en fonction de $G$, $M$, $R$ et $r$.",
+  "La pression $p(r)$ à l'intérieur de la planète. Exprimez-la en fonction de $G$, $M$, $R$ et $r$. On prend la pression à la surface de la planète égale à $p = 0$.",
+  "L'énergie potentielle gravitationnelle totale, en tant que travail nécessaire pour assembler la planète à partir de matière initialement dispersée à l'infini.",
+  "Le rapport entre la pression au centre de la planète, $p_c$, et la pression moyenne produite par la colonne de masse située au-dessus. Donnez-le sous forme numérique."
+ ],
+ "5": [
+  "**Tube cylindrique en rotation rempli de fluide**\n\nUn tube cylindrique lisse $AB$ de longueur $L$ est posé horizontalement sur une table sans frottement. Le tube est mis en rotation à vitesse angulaire constante $\\omega$ autour de l'axe vertical fixe $OO'$, qui passe par l'extrémité ouverte $A$ (voir la figure). Le tube est entièrement rempli d'un fluide parfait (non visqueux et incompressible) de masse volumique $\\rho$. L'extrémité $B$ du tube est fermée mais comporte un petit trou de section $s$, tandis que la section du tube est $S$, avec $s \\ll S$.\n{{fig:fig5}}\nSoit $r$ la distance d'une position du fluide à l'axe de rotation en $A$. À un certain instant, la surface libre du fluide dans le tube se trouve à la distance $r = h$ de l'axe de rotation (la longueur de la colonne de fluide est donc $L - h$). Déterminez :",
+  "Le diagramme des forces d'un élément de fluide d'épaisseur $dr$ situé à une distance $r$ de l'axe de rotation.",
+  "Le gradient de pression par rapport à la distance $r$, en fonction de $r$, $\\omega$ et $\\rho$.",
+  "La pression statique $p$ dans le fluide en fonction de la distance $r$ à l'axe de rotation, en supposant que la pression à la surface libre $r = h$ est la pression atmosphérique $p_0$.",
+  "La vitesse $v$ du jet de fluide sortant du trou à l'extrémité $B$, par rapport au tube, en fonction de la position $h$ de la surface.",
+  "L'intensité de la force de réaction horizontale résultante exercée sur le tube par le fluide qui s'écoule, juste après l'ouverture du trou (alors que la surface est encore en $h$).",
+  "Le temps $\\tau$ nécessaire pour que le tube se vide complètement s'il est initialement plein."
+ ]
+}

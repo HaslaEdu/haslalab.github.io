@@ -1,0 +1,19 @@
+{
+ "3": [
+  "Siêu vật liệu là các vật liệu composite mà tính chất của chúng không phải do tính chất của các thành phần cấu tạo nên mà chủ yếu do các cấu trúc tuần hoàn được tạo ra một cách nhân tạo. Siêu vật liệu được tổng hợp trong các phòng thí nghiệm nano hiện đại bằng cách cấy các cấu trúc tuần hoàn khác nhau với nhiều hình dạng hình học khác nhau vào vật liệu tự nhiên ban đầu, làm thay đổi đáng kể các tính chất vật lí của nó. Trong một phép gần đúng rất thô, những phần cấy này có thể được coi là những nguyên tử nhân tạo có kích thước cực lớn nhúng trong vật liệu ban đầu. Khi tổng hợp siêu vật liệu, nhà chế tạo có khả năng thay đổi nhiều tham số tự do khác nhau (kích thước các cấu trúc và chu kì không đổi hoặc thay đổi giữa chúng, v.v.).\n{{fig:fig3}}\n\nTrong một phòng thí nghiệm nano, người ta đã chế tạo siêu vật liệu ở dạng một sợi dây có chiều dài $L = 5.00\\ \\mathrm{cm}$ và bán kính $R = 1.00\\ \\mathrm{mm}$, có độ dẫn điện phụ thuộc vào khoảng cách đến trục của nó theo quy luật $\\sigma_0 = \\beta r$. Các tính chất vật lí của sợi dây đã được đo bằng thực nghiệm và được cho trong bảng sau:\n\n| TÍNH CHẤT VẬT LÍ | GIÁ TRỊ SỐ |\n|---|---|\n| Độ dẫn điện $\\sigma_0 = \\beta r$ | $\\beta = 1.00\\times 10^9\\ \\mathrm{S/m^2}$ |\n| Hệ số truyền nhiệt | $\\alpha = 20\\ \\mathrm{W/(m^2\\cdot K)}$ |\n| Hệ số dẫn nhiệt | $\\kappa = 0.01\\ \\mathrm{W/(m\\cdot K)}$ |\n| Suất Young | $E = 1.00\\times 10^7\\ \\mathrm{Pa}$ |\n| Hệ số nở dài | $\\gamma = 1.00\\times 10^{-6}\\ \\mathrm{K^{-1}}$ |",
+  "Tìm công thức giải tích của điện trở toàn phần $R_0$ của sợi dây và tính giá trị số của nó.",
+  "Cho dòng điện $I = 1\\ \\mathrm{A}$ chạy qua sợi dây. Biết rằng sự trao đổi nhiệt với môi trường tuân theo định luật Newton – Richman,\n$$P_{ext} = \\alpha(T_s - T_0),$$\ntrong đó $P_{ext}$ là công suất mất mát trên một đơn vị diện tích bề mặt của sợi dây có nhiệt độ bề mặt $T_s$, $T_0 = 293\\ \\mathrm{K}$ là nhiệt độ môi trường và $\\alpha$ là một hằng số gọi là hệ số truyền nhiệt.",
+  "Tìm công thức giải tích của nhiệt độ bề mặt $T_s$ của sợi dây và tính giá trị số của nó.",
+  "Nhiệt độ của sợi dây thay đổi theo độ sâu do hiện tượng dẫn nhiệt, được mô tả bởi định luật Fourier\n$$P = -\\kappa S\\frac{\\Delta T}{\\Delta x},$$\ntrong đó $P$ là công suất của dòng nhiệt giữa hai mặt đối diện của một hình hộp có diện tích mặt $S$, $\\Delta T$ là hiệu nhiệt độ giữa hai mặt của hình hộp cách nhau một khoảng $\\Delta x$, và $\\kappa$ được gọi là hệ số dẫn nhiệt.",
+  "Tìm công thức giải tích của nhiệt độ $T_{\\max}$ tại tâm sợi dây và tính giá trị số của nó.",
+  "Tìm công thức giải tích của độ biến thiên $\\delta R_T$ của bán kính sợi dây do sự nở vì nhiệt và tính giá trị số của nó.",
+  "**Chú ý!** Trong tất cả các tính toán tiếp theo, coi sợi dây dài vô hạn.",
+  "Tìm công thức giải tích của cảm ứng từ bên trong sợi dây như một hàm của khoảng cách $r$ đến trục của nó.",
+  "Tìm công thức giải tích của năng lượng từ trường bên trong sợi dây và tính giá trị số của nó.",
+  "Dòng điện làm xuất hiện ứng suất cơ học trong sợi dây. Tìm công thức giải tích của áp suất $p(r)$ bên trong sợi dây như một hàm của khoảng cách $r$ đến trục của nó.",
+  "Tìm công thức giải tích của năng lượng ứng suất cơ học $W_\\sigma$ của sợi dây và tính giá trị số của nó.",
+  "Tìm công thức giải tích của độ biến thiên $\\delta R_\\sigma$ của bán kính sợi dây do ứng suất cơ học và tính giá trị số của nó.",
+  "Tìm giá trị của hệ số nở vì nhiệt $\\gamma$ sao cho tổng độ biến thiên bán kính của sợi dây bằng không khi có dòng điện chạy qua nó.",
+  "**Trợ giúp!** Giá trị của hằng số từ là $\\mu_0 = 4\\pi\\cdot 10^{-7}\\ \\mathrm{H/m}$."
+ ]
+}

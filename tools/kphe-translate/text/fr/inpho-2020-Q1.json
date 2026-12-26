@@ -1,0 +1,9 @@
+{
+ "1": [
+  "Un certain gaz obéit à l'équation d'état $U(S, V, N) = aS^7/V^4 N^2$, où $a$ est une constante dimensionnée. Ici $U$ représente l'énergie interne du gaz, $S$ l'entropie, $V$ le volume et $N$ le nombre fixé de particules du système.",
+  "Un tel gaz remplit une boîte de volume $V$ et l'énergie interne du système vaut $U$. On place une cloison qui divise la boîte en deux parties égales, chacune de volume $V/2$. Pour chaque partie, l'énergie interne vaut maintenant $\\alpha U$ et la constante dimensionnée vaut $\\beta a$. Obtenir $\\alpha$ et $\\beta$.",
+  "La température $T$ peut s'exprimer à l'aide de la dérivée de l'énergie interne :\n$$T = \\left(\\frac{dU}{dS}\\right)_{V,N}$$\noù les indices indiquent que la dérivation est effectuée à $V$ et $N$ constants. De la même manière, exprimer la pression $P$ à l'aide d'une dérivée de l'énergie interne.",
+  "Trouver l'équation d'état du système considéré reliant $P$, $T$ et $V$.",
+  "Une mole de ce gaz décrit un cycle de Carnot ABCDA entre des thermostats aux températures $T_1$ et $T_2$ ($T_1 > T_2$). Obtenir la chaleur échangée au cours de la transformation AB ($Q_{\\mathrm{AB}}$) et le travail effectué par le système au cours des transformations AB et BC ($W_{\\mathrm{AB}}, W_{\\mathrm{BC}}$) du cycle. Exprimer les réponses uniquement en fonction des températures $T_1, T_2$, des volumes $V_A, V_B$ et des autres constantes.\n{{fig:fig1}}"
+ ]
+}

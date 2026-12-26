@@ -1,0 +1,36 @@
+{
+ "1": [
+  "Com uma tecnologia especial de processamento de materiais poliméricos, é possível tornar anisotrópicas as propriedades de sua superfície. Por exemplo, o movimento de uma tira de polietileno sobre a superfície horizontal de uma mesa no sentido $AB$ (para a direita na Figura 1) é caracterizado pelo coeficiente de atrito $\\mu_1$, e o movimento no sentido $BA$ pelo coeficiente de atrito $\\mu_2 < \\mu_1$. Se uma tira de comprimento $l$ deitada sobre a mesa for submetida a aquecimento e resfriamento cíclicos, pode-se notar que a tira se desloca sobre a superfície da mesa.\n{{fig:fig1}}",
+  "Em que sentido ($AB$ ou $BA$) a tira se deslocará após um grande número de ciclos?",
+  "Que distância a tira percorrerá em $N$ ciclos de aquecimento–resfriamento, se a diferença entre as temperaturas máxima e mínima em um ciclo é $\\Delta T$? Escreva a resposta como uma fórmula.",
+  "Calcule que distância uma tira de comprimento $l = 20\\ \\mathrm{cm}$ percorrerá em $N = 100$ ciclos de aquecimento–resfriamento quando sua temperatura varia de $\\Delta T = 80\\ ^\\circ\\mathrm{C}$. Os coeficientes de atrito são $\\mu_1 = 0.15$, $\\mu_2 = 0.05$.",
+  "Considere que, quando a temperatura do polietileno varia de $\\Delta T$, seu comprimento varia de $\\Delta l = \\alpha l\\Delta T$, onde $l$ é o comprimento da tira à temperatura ambiente e $\\alpha = 2\\cdot 10^{-4}\\ ^\\circ\\mathrm{C}^{-1}$ é o coeficiente de dilatação térmica do polietileno. A tira tem espessura constante, não se curva e é pressionada contra a mesa uniformemente em toda a sua superfície. O aquecimento e o resfriamento são lentos."
+ ],
+ "2": [
+  "Na entrada de um tubo reto e liso de seção transversal constante $S$, cujo eixo é horizontal, entra um gás ideal poliatômico que se move com velocidade $v_1$. A pressão do gás na entrada do tubo é $P_1$, e a densidade é $\\rho_1$. A pressão do gás na saída do tubo é $P_2 = P_1 + \\Delta P$. Determine:",
+  "a densidade $\\rho_2$ e a velocidade $v_2$ do gás na saída do tubo;",
+  "a razão $T_2/T_1$ entre as temperaturas do gás na saída e na entrada do tubo, respectivamente;",
+  "a potência térmica $N$ cedida pelo tubo ao ambiente.",
+  "Considere que em qualquer seção transversal do tubo a densidade e a pressão do gás são constantes e não dependem do tempo. O atrito viscoso pode ser desprezado."
+ ],
+ "3": [
+  "De acordo com um dos modelos de ohmímetro, ele consiste em uma fonte ideal de tensão contínua $\\mathscr{E}$ (com resistência interna nula) e, ligados em série com ela, um resistor de resistência $r$ e um amperímetro ideal (Figura 2). Quando o resistor em teste é ligado aos terminais $A$ e $B$, o amperímetro embutido indica uma corrente, que é então convertida no valor da resistência medida e exibida no indicador do ohmímetro. Se um diodo cuja característica corrente–tensão é mostrada na Figura 3 for ligado aos terminais de tal ohmímetro, ele indicará a resistência $R_D = 6\\ \\mathrm{k\\Omega}$.\n{{fig:fig3a}}\n{{fig:fig3b}}\n\nSe a esse diodo for acrescentado em série um resistor de resistência $R = 20\\ \\mathrm{k\\Omega}$ e a resistência do par resultante for medida com o ohmímetro, ele indicará $R_1 = 30\\ \\mathrm{k\\Omega}$. Se, em vez do resistor e do diodo, for ligada ao ohmímetro uma bateria ideal de tensão $U_{\\text{Б}} = 3\\ \\mathrm{V}$ (a polaridade da ligação é desconhecida!), ele indicará uma resistência negativa $R_{\\text{Б}} = -7.5\\ \\mathrm{k\\Omega}$ ($R_{\\text{Б}} < 0$). A partir desses dados, determine:",
+  "a tensão $\\mathscr{E}$ da fonte interna do ohmímetro;",
+  "a resistência interna $r$ do ohmímetro;",
+  "a tensão $U_0$ a partir da qual o diodo passa a conduzir;",
+  "a leitura $R_{\\text{Б1}}$ do ohmímetro quando a mesma bateria é ligada a ele com a polaridade invertida.",
+  "Observação: o amperímetro embutido no ohmímetro mede a corrente levando em conta seu sentido. Se a corrente passa pelo amperímetro no sentido inverso, seu valor é considerado negativo. O ohmímetro realiza todos os cálculos levando em conta os sinais."
+ ],
+ "4": [
+  "Um cilindro dielétrico infinito de paredes finas, de raio $R$, é dividido ao longo de seu eixo de rotação em \"quartos\" iguais. Dois quartos opostos são carregados uniformemente com densidade superficial de carga $\\sigma > 0$, e os outros dois são deixados descarregados.\n{{fig:fig4}}",
+  "Encontre os vetores campo elétrico do cilindro em pontos próximos ao seu centro com coordenadas $(x;\\ 0)$ e $(0;\\ y)$. Considere $x, y \\ll R$.",
+  "Os eixos coordenados $OX$ e $OY$ estão dirigidos ao longo das bissetrizes dos ângulos retos (Figura 4)."
+ ],
+ "5": [
+  "Duas sondas de pesquisa autônomas movem-se uma em direção à outra com os motores desligados no espaço profundo, longe de outros corpos, em rotas que se cruzam em ângulo reto. A massa da primeira sonda é $m_1 = m$ e sua velocidade é $v_1 = v$. A massa da segunda sonda é $m_2 = 4m$ e sua velocidade é $v_2 = v/3$. No instante em que a distância entre as sondas se torna $L$ e a distância da primeira sonda ao ponto de cruzamento das trajetórias é $x$, os motores de ambas as sondas são ligados com uma força de empuxo $F$ de módulo constante, estando o vetor da força de empuxo, a cada instante, dirigido no sentido oposto ao da direção para a outra sonda. A figura mostra o instante em que os motores são ligados. Os motores são desligados quando a distância entre as sondas se torna $2L$. As dimensões das sondas são pequenas em comparação com $L$, e sua interação gravitacional pode ser desprezada.\n{{fig:fig5}}",
+  "Para que valor $x = x_{\\text{кр}}$ as sondas colidiriam se seus motores não fossem ligados?",
+  "Encontre o valor mínimo da força de empuxo $F_{\\text{мин}}$ para o qual as sondas não colidem se $x = x_{\\text{кр}}$.",
+  "Sejam as forças de empuxo dos motores $F = F_{\\text{мин}} + dF$ ($dF \\ll F_{\\text{мин}}$), e $x = x_{\\text{кр}}$. Encontre o vetor velocidade final da primeira sonda na forma $\\alpha\\vec{v_1} + \\beta\\vec{v_2}$.",
+  "Seja a força de empuxo dos motores $F$, e $x = x_1$ ($x_1 > x_{\\text{кр}}$). Encontre o módulo da velocidade final da primeira sonda em relação à segunda."
+ ]
+}

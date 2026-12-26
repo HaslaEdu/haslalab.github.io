@@ -1,0 +1,13 @@
+{
+ "1": [
+  "Áp suất hơi bão hòa trên bề mặt hỗn hợp của hai chất lỏng hòa trộn lí tưởng $(A)$ và $(B)$ tuân theo định luật Raoult:\n$$P_A = p_Ax_A$$\n$$P_B = p_Bx_B,$$\ntrong đó $p_A, p_B$ là áp suất hơi bão hòa của các chất lỏng nguyên chất $A$ và $B$, còn $x_A$ và $x_B$ là phần mol của các thành phần chất lỏng trong hỗn hợp ($x_A + x_B = 1$).\n{{fig:fig1}}",
+  "Cho biết $p_A$, $p_B$, $x_A$, $x_B$. Hãy tìm phần mol của các thành phần hỗn hợp trong pha khí ($y_A$ và $y_B$).\n\nÁp suất hơi bão hòa trên bề mặt một chất lỏng nguyên chất phụ thuộc vào nhiệt độ. Có thể tìm lại sự phụ thuộc này bằng cách xét một chu trình Carnot mà tác nhân là hệ hai pha \"lỏng – hơi\".",
+  "Giả sử đối với một chất lỏng đã biết nhiệt hóa hơi mol $\\lambda$ và nhiệt độ sôi $t$ của chất lỏng ở áp suất khí quyển $P_0$. Hãy tìm sự phụ thuộc của áp suất hơi bão hòa của chất lỏng nguyên chất vào nhiệt độ, $P(T)$.",
+  "Hãy biểu diễn $p_A/p_B$ ở nhiệt độ $T$ theo nhiệt độ sôi của các chất lỏng nguyên chất $t_A$ và $t_B$ (ở áp suất khí quyển) và nhiệt hóa hơi mol của chúng $\\lambda_A$ và $\\lambda_B$.",
+  "Coi $\\lambda_A = \\lambda_B = \\lambda$, hãy tìm nhiệt độ sôi của hỗn hợp hai thành phần: $T(\\lambda, t_A, t_B, x_B)$.",
+  "Coi nhiệt độ $T$ của hệ hai thành phần không đổi, hãy vẽ trên các đồ thị các sự phụ thuộc $P(x_B)$, $P(y_B)$ và $y_B(x_B)$.\n{{fig:fig2}}\n\nTrong một hệ hai thành phần gồm hai chất lỏng với $p_B = 2p_A$, ban đầu $x_B = 0.01$. Hơi phía trên chất lỏng được thu lại và ngưng tụ đẳng nhiệt.",
+  "Sau lần ngưng tụ thứ nhất ($N = 1$) sẽ đạt được $x_B$ bằng bao nhiêu?\n\nSau lần ngưng tụ thứ nhất, thể tích bình được tăng đẳng nhiệt một chút để trong một thể tích nhỏ lại xuất hiện hơi bão hòa; hơi này được thu lại, và quy trình được lặp lại $N$ lần.\n{{fig:fig3}}",
+  "Sau khi quy trình được lặp lại $N = 10$ lần và $N = 10^6$ lần thì sẽ đạt được $x_B$ bằng bao nhiêu?\n\nTrong một hệ hai thành phần gồm hai chất lỏng với $p_B = 2p_A$, ban đầu $x_B = 0.5$. Ban đầu thể tích bình chỉ lớn hơn thể tích chất lỏng một chút; sau đó hơi phía trên bề mặt chất lỏng được hút ra từ từ, đồng thời thể tích bình được giảm sao cho thể tích hơi luôn nhỏ hơn nhiều so với thể tích chất lỏng. Trong suốt quá trình, nhiệt độ $T$ không đổi. Coi mật độ mol của các chất lỏng được trộn là bằng nhau. Sau một thời gian dài, phần mol của chất lỏng $B$ trong hỗn hợp đạt $x_B = 1/3$.",
+  "Hãy tìm xem đến thời điểm này tổng lượng chất lỏng đã giảm đi bao nhiêu lần.\n{{fig:fig4}}"
+ ]
+}

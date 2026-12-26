@@ -1,0 +1,20 @@
+{
+ "1": [
+  "En este problema se investigará, sobre una superficie plana, el movimiento de una barra (varilla) uniforme de longitud $L$ que termina en ruedas giratorias (ruedas locas) en ambos extremos. Las ruedas de cada extremo de la barra pueden girar libre e independientemente (véase la Figura 1) y tienen una masa despreciable comparada con la de la barra. El rozamiento entre la barra y las ruedas es despreciable. El diámetro de las ruedas es un poco mayor que el diámetro de la barra, pero ambos diámetros son mucho menores que la longitud de la barra. La aceleración de la gravedad es $g$.\\n{{fig:fig1}}",
+  "La barra se coloca sobre una superficie plana horizontal y se empuja de modo que cada extremo de la barra recibe una velocidad inicial horizontal diferente ($v_1$ y $v_2$, en el mismo sentido), perpendicular al eje de la barra. Las ruedas ruedan sin deslizar sobre la superficie.",
+  "¡Calcule la velocidad inicial $v_0$ del centro de la barra y la velocidad angular inicial $\\omega_0$ de la barra usando $v_1$, $v_2$ y $L$!",
+  "¡Describa el movimiento del centro de masa de la barra! ¡Determine el (los) parámetro(s) de su trayectoria!",
+  "¿Cuál debe ser el valor mínimo del coeficiente de rozamiento estático $\\mu$ para que las ruedas no deslicen sobre la superficie?",
+  "En los apartados siguientes se considerará el caso de una superficie inclinada. El ángulo entre la superficie inclinada y el plano horizontal es $\\alpha$.",
+  "Si $\\alpha$ es infinitesimalmente pequeño, el movimiento de la barra cambia ligeramente: el movimiento del centro de masa es aproximadamente el mismo que en el apartado anterior, pero a la solución se le añade una velocidad de deriva constante $v_{\\mathrm{drift}}$. Use un sistema de coordenadas como el de la Figura 2.",
+  "¡Calcule el módulo y la dirección de $v_{\\mathrm{drift}}$ en función del pequeño $\\alpha$, de las velocidades iniciales de los dos extremos de la barra ($v_1$ y $v_2$, en el mismo sentido) y de la aceleración de la gravedad $g$!",
+  "¡Esboce la trayectoria del centro de masa de la barra!",
+  "Si $\\alpha$ es finito, los detalles del movimiento de la barra cambian. Coloque la barra sobre el plano inclinado a lo largo de la línea de máxima pendiente de la superficie (de modo que la barra sea paralela a los bordes inclinados del plano). Considere que la velocidad inicial $v_0$ del centro de masa de la barra es perpendicular al eje de la barra y que la velocidad angular inicial $\\omega_0$ es perpendicular a la superficie, como se muestra en la Figura 2.",
+  "Calcule la evolución temporal de la velocidad $\\mathbf{v}(t) = (v_x(t), v_y(t))$ del centro de masa de la barra en el sistema de coordenadas cartesianas mostrado en la Figura 2.\\n{{fig:fig2}}",
+  "Según los módulos de $v_0$ y $\\omega_0$, puede ocurrir que el centro de la barra se detenga momentáneamente durante su movimiento. ¡Exprese la(s) condición(es) para tal comportamiento usando los parámetros $v_0$, $\\omega_0$, $g$, $\\alpha$ y $L$!",
+  "¡Determine el desplazamiento máximo del centro de la barra en la dirección de la línea de máxima pendiente (dirección $y$) en función de $v_0$ y $\\omega_0$!",
+  "Investigue otra situación en la que la barra se coloca horizontalmente sobre la superficie inclinada. Considere que la velocidad angular inicial $\\omega_0$ de la barra es perpendicular a la superficie, pero la velocidad inicial del centro de la barra es cero (véase la Figura 3).\\n{{fig:fig3}}",
+  "¡Describa el movimiento del centro de masa de la barra! ¡Determine el (los) parámetro(s) de su trayectoria!",
+  "¿Cuál debe ser, en este caso, el valor mínimo del coeficiente de rozamiento estático $\\mu$ para que las ruedas no deslicen sobre la superficie?"
+ ]
+}

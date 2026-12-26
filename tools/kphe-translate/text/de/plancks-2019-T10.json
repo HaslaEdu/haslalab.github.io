@@ -1,0 +1,12 @@
+{
+ "10": [
+  "In dieser Aufgabe betrachten wir das Zufrieren des Wassers in einem See. Wenn die Temperatur weit genug sinkt, beginnt das Wasser zu gefrieren, und wir möchten die Eisdicke in Abhängigkeit von der Zeit untersuchen.\nDie Eisdicke wird durch die Rate bestimmt, mit der der Wärmestrom durch das Eis die beim Gefrieren freigesetzte latente Wärme abführt. Nehmen Sie als erstes Modell an, dass der See unendlich ausgedehnt ist und den Bereich $0 \\le x < \\infty$ einnimmt, mit der Oberfläche bei $x = 0$. Außerdem hat das Wasser im See die Gefriertemperatur $T_m$, und die Temperaturverteilung im Eis ist linear. Die Temperatur an der Oberfläche ist konstant, $T_0$. Zur Zeit $t$ befindet sich die Gefrierfront im Abstand $X(t)$.",
+  "Leiten Sie einen Ausdruck für die Rate her, mit der beim Übergang flüssig–fest latente Wärme freigesetzt wird.",
+  "Leiten Sie mithilfe des Wärmeleitungsgesetzes einen Ausdruck für die Rate des Wärmestroms durch das Eis her.",
+  "Zeigen Sie damit, dass die Lage der Gefrierfront gegeben ist durch\n$$X(t) = \\sqrt{2Kt} \\tag{18}$$\nund bestimmen Sie eine Formel für die Konstante $K$.",
+  "Für dieses Modell existiert eine analytische Lösung\n$$X(t) = 2\\lambda\\sqrt{\\alpha t}$$\nwobei $\\alpha = \\frac{k}{\\rho c}$ und $\\lambda$ die Lösung der transzendenten Gleichung\n$$\\lambda e^{\\lambda^2}\\mathrm{erf}(\\lambda) = \\frac{c(T_m - T_0)}{L\\sqrt\\pi}$$\nist, mit\n$$\\mathrm{erf}(x) = \\frac{2}{\\sqrt\\pi}\\int_0^x e^{-u^2}du$$",
+  "Bestimmen Sie mit einer Näherung erster Ordnung einen Ausdruck für $\\lambda^2$ und zeigen Sie, dass auch dieser auf die Näherung (18) führt.",
+  "Diese Aufgabe ist für das Gefrieren von Wasser formuliert. Wie geeignet wäre sie als erstes Modell für die Erstarrung von geschmolzenem Stahl?",
+  "**Parameter**\n$k$ Wärmeleitfähigkeit, $\\mathrm{W\\,m^{-1}K^{-1}}$\n$L$ Spezifische Schmelzwärme, $\\mathrm{J\\,kg^{-1}}$\n$\\rho$ Dichte, $\\mathrm{kg\\,m^{-3}}$\n$c$ Spezifische Wärmekapazität, $\\mathrm{J\\,kg^{-1}K^{-1}}$\n\n| Werte (in SI-Einheiten) | Eis | Stahl |\n| --- | --- | --- |\n| $T_m$ | $273$ | $1650$ |\n| $\\rho$ | $900$ | $7900$ |\n| $L$ | $3.3\\cdot 10^5$ | $2.7\\cdot 10^5$ |\n| $c$ | $2100$ | $450$ |\n| $k$ | $2.2$ | $40$ |"
+ ]
+}

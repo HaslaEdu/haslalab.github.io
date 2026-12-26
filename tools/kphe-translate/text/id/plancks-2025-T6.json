@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Tinjau penarikan salah satu ujung sebuah rantai yang sangat panjang, yang semula bertumpuk di atas meja, dengan gaya konstan $F$, seperti diilustrasikan pada gambar. Pada awalnya, sebuah segmen yang sangat pendek dengan panjang $x_0$ ditahan vertikal dalam keadaan diam. Rantai mengalami tarikan gravitasi Bumi, dengan percepatan konstan $g$.\n\nRantai terdiri atas mata-mata rantai yang panjang dan massanya sangat kecil (infinitesimal), sehingga rantai dapat diperlakukan sebagai sistem kontinu dengan rapat massa linear seragam $\\lambda$. Abaikan tinggi dan sebaran horizontal tumpukan rantai di atas meja.\n\n{{fig:fig6}}",
+  "Turunkan persamaan diferensial biasa untuk kecepatan $v$ segmen rantai yang naik sebagai fungsi ketinggiannya $x$ ($1$ poin), dan selesaikan persamaan itu untuk memperoleh ungkapan ($2$ poin)\n\n$$v = \\sqrt{\\frac{F}{\\lambda}\\left(1 - \\frac{x_0^2}{x^2}\\right) - \\frac{2}{3}gx_0\\left(\\frac{x}{x_0} - \\frac{x_0^2}{x^2}\\right)}$$\n\nPetunjuk: Anda mungkin memerlukan faktor integrasi $\\mu(x)$ untuk menyelesaikan persamaan tersebut.",
+  "Tentukan ketinggian maksimum $x_{\\max}$ rantai yang dapat dicapai dengan gaya yang diberikan.",
+  "Jelaskan mengapa $x_{\\max}$ melebihi ketinggian kesetimbangan $x_{\\mathrm{eq}} = F/(\\lambda g)$, yaitu ketinggian saat gaya $F$ mengimbangi berat rantai.",
+  "Pada bagian-bagian selanjutnya, anggap ketinggian awal $x_0$, tempat penarikan dimulai, jauh lebih kecil daripada ketinggian kesetimbangan, yaitu $x_0 \\ll x_{\\mathrm{eq}}$.",
+  "Tentukan $x(t)$ untuk skala waktu yang jauh lebih besar daripada $x_0\\sqrt{\\lambda/F}$ hingga saat ujung rantai mencapai ketinggian maksimumnya.",
+  "Carilah kecepatan segmen rantai yang turun sebagai fungsi $x$ setelah rantai mencapai ketinggian maksimumnya $x_{\\max}$.",
+  "Hitunglah ketinggian minimum, $x_{\\min}$, yang akan dicapai segmen vertikal rantai selama turun.\n\nPetunjuk: Persamaan\n\n$$\\frac{3}{2} - \\xi + \\log\\left(\\frac{2\\xi}{3}\\right) = 0$$\n\nmemiliki dua solusi, $\\xi_0 = 3/2$ dan $\\xi_1 \\approx 0.625$.",
+  "Sketsakan grafik perkiraan $x(t)$ untuk selang waktu yang mencakup beberapa siklus seperti dijelaskan pada pertanyaan-pertanyaan sebelumnya."
+ ]
+}

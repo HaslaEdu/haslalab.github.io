@@ -1,0 +1,29 @@
+{
+ "1": [
+  "{{fig:fig11}}\nUne chaîne homogène de longueur $L$ est fixée par une extrémité au sommet d’une surface sphérique lisse de rayon $R$, avec $L < \\pi R/2$ (Fig. 11). On libère l’extrémité supérieure de la chaîne.",
+  "Avec quelle accélération $a$ (en norme) chaque élément de la chaîne se déplacera-t-il juste après la libération ?",
+  "En quel endroit de la chaîne la tension $T$ sera-t-elle maximale juste après la libération ?",
+  "Considérer le cas où la longueur de la chaîne $L$ est égale à $2\\pi R/6$."
+ ],
+ "2": [
+  "{{fig:fig12}}\nUne longue planche de masse $m_1$ repose sur la surface horizontale lisse d’une table ; un bloc de masse $m_2$ est placé sur son bord droit. Le bloc est relié au mur par un ressort léger non tendu de raideur $k$. Une charge de masse $M$ est attachée à la planche par un fil léger inextensible passant sur une poulie (Fig. 12). Initialement, le système est au repos. Il y a un frottement sec entre la planche et le bloc. Le coefficient de frottement entre la planche et le bloc vaut $\\mu$.\n\nQuelle distance $L$ le bloc aura-t-il parcourue au moment où le glissement entre lui et la planche commence ? Étudier comment le résultat dépend de $\\mu$. Trouver la durée $t$ du mouvement du bloc pendant laquelle il parcourt la distance $L$."
+ ],
+ "3": [
+  "Dans un moteur thermique fonctionnant selon le cycle de Carnot, la température de la source chaude est $T_1 = 800\\ \\mathrm{K}$, et la température $T$ de la source froide dépend de la puissance utile $P$ du moteur. La source froide est un corps massif, isolé thermiquement du milieu extérieur, qui transmet par conduction thermique à un réservoir froid de température $T_2 = 300\\ \\mathrm{K}$ toute la chaleur $Q_2$ reçue pendant la durée $\\Delta t$ de fonctionnement du moteur (Fig. 13). La conduction thermique suit la loi $Q_2 = \\alpha(T - T_2)\\Delta t$, où $\\alpha = 1.0\\ \\mathrm{kW/K}$.\n{{fig:fig13}}",
+  "Exprimer la puissance $P$ du moteur thermique en fonction des températures $T_1$, $T$ et $T_2$.",
+  "Calculer la température $T_m$ de la source froide pour laquelle la puissance du moteur est maximale.",
+  "Déterminer cette puissance maximale $P_{\\max}$.",
+  "Trouver le rendement $\\eta$ du moteur thermique lorsqu’il fonctionne à puissance maximale."
+ ],
+ "4": [
+  "Dans l’espace libre, sur un cercle de rayon $R_0$, aux sommets d’un carré inscrit, se trouvent 4 masses ponctuelles $m$. Deux d’entre elles portent la charge $+q$ et les deux autres $-q$ (Fig. 14). À l’instant initial, on communique à ces points matériels des vitesses de même norme, dirigées selon la tangente au cercle dans le sens des aiguilles d’une montre.\n{{fig:fig14}}\nOn sait que la distance minimale, atteinte au cours du mouvement, entre l’une quelconque des masses ponctuelles et le centre $O$ du cercle initial vaut $R_1$ ($R_1 < R_0$). On considère qu’à tout instant les charges se trouvent aux sommets d’un carré de centre $O$. L’action des forces de gravitation peut être négligée.",
+  "Effectuer les calculs nécessaires et déterminer les trajectoires des points matériels.",
+  "Déterminer le temps caractéristique du mouvement des points matériels."
+ ],
+ "5": [
+  "Un *inducteur unipolaire* est un aimant permanent en forme de disque tournant rapidement. Le disque est fait d’un alliage magnétique capable de créer un champ magnétique intense et il est recouvert d’une mince couche conductrice de nickel.\n{{fig:fig15}}\n{{fig:fig16}}\nLorsque le disque tourne, une différence de potentiel apparaît entre l’axe de rotation et la surface latérale ; on peut la mesurer avec un voltmètre immobile (Fig. 15). Si, en revanche, on relie une pile à l’axe de rotation et à la surface latérale, l’aimant se met à tourner rapidement et devient un moteur électrique. De la même façon, si l’on fait tourner rapidement l’arbre d’un moteur électrique ordinaire, il devient un générateur, et inversement, si l’on applique une tension à un générateur électrique, il devient un moteur électrique.\n\nLa figure 16 représente le schéma d’un tel *moteur électrique unipolaire* réellement fonctionnel, dont le rotor est un aimant permanent puissant en forme de disque de rayon $r_0 = 2\\ \\mathrm{cm}$ monté sur un axe. Lorsqu’on branche, à l’aide de contacts glissants, une pile de f.é.m. $\\mathscr{E} = 1.5\\ \\mathrm{V}$, le disque se met à tourner rapidement.",
+  "Qu’indiquera le voltmètre immobile de la figure 15 pour une fréquence de rotation du disque $\\nu = 3000\\ \\mathrm{rpm}$ ? Quelle est la polarité de cette différence de potentiel ? Indiquer la polarité sur la figure 15.",
+  "En négligeant les frottements, estimer la fréquence de rotation limite (tr/min) du disque aimanté (le rotor du moteur unipolaire de la figure 16). Indiquer le sens de rotation du rotor pour la polarité de la pile et la direction du vecteur $\\vec{B}$ données sur la figure 16. La norme du vecteur $\\vec{B}$ est constante et égale à $B = 1\\ \\mathrm{T}$.",
+  "*Remarque.* Pour simplifier les calculs, on considère que, dans la couche conductrice de nickel, le vecteur induction magnétique $\\vec{B}$ est perpendiculaire à la surface du disque (Fig. 15). Pour simplifier également, on considère que le courant dans la couche conductrice circule selon le rayon."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "7": [
+  "Wir betrachten einen Carnot-Kreisprozess (adiabatisch-isothermer thermodynamischer Kreisprozess) mit einem Van-der-Waals-Gas (vdW-Gas) als Arbeitsmedium.\nIm Anfangspunkt (1) hat das Gas die reduzierte Temperatur $T_1^r = 1.5$, sein reduziertes (spezifisches) Volumen ist $v_1^r = 1$. Im ersten Schritt wird das Gas (isotherm) auf das Doppelte seines Anfangsvolumens expandiert, wobei der Endpunkt des anschließenden adiabatischen Schritts auf der kritischen Isotherme liegt. Die spezifische Wärmekapazität (bei konstantem Volumen) ist durch $\\frac{C_V}{n} = 3R$ gegeben, also $c_V = 3$.\n\n*Hinweis:*\nDie vdW-Zustandsgleichung lautet $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, wobei $a$ die mittlere Anziehung zwischen den Teilchen angibt und $b$ das Volumen eines Mols Teilchen ist. Sie ist durch den kritischen Punkt mit den Koordinaten $(p_k, v_k, T_k)$ gekennzeichnet, wobei $T_k = \\frac{8a}{27Rb}$, $p_k = \\frac{a}{27b^2}$ und $v_k = 3b$. Die reduzierten Größen sind gegeben durch $T^r = \\frac{T}{T_k}$, $p^r = \\frac{p}{p_k}$ und $v^r = \\frac{v}{v_k}$.",
+  "Für einen adiabatischen Prozess mit einem vdW-Gas gilt die folgende Beziehung zwischen der Temperatur $T$ und dem spezifischen Volumen $v$:\n$$T^{c_v}(v - b) = \\mathrm{const} \\tag{1}$$\nDrücke diese Gleichung *und* die vdW-Gleichung nur durch die reduzierten Größen aus.",
+  "Berechne explizit die reduzierten Größen in jedem Punkt des Kreisprozesses.",
+  "Skizziere den Prozess *qualitativ* im untenstehenden $pv$-Diagramm. Der kritische Punkt $k$ auf der kritischen Isotherme $T_k$ ist zusammen mit weiteren Isothermen bereits eingezeichnet.\n\n{{fig:fig7}}",
+  "Rechne in den folgenden Punkten mit den *nicht reduzierten* Größen:",
+  "Leite die Formeln für die bei jedem Schritt ausgetauschten spezifischen Wärmemengen her.\n*Hinweis:* Das Differential der (spezifischen) inneren Energie des vdW-Gases ist gegeben durch: $du = c_V RT + \\frac{a}{v^2}dv$. Verwende den ersten Hauptsatz der Thermodynamik.",
+  "Gib eine Formel für den Wirkungsgrad des Kreisprozesses nur als Funktion der spezifischen Volumina $v_i$ und der Temperaturen $T_i$ der Eckpunkte an.\nZeige, dass dieser Wirkungsgrad gleich dem Wirkungsgrad eines Carnot-Prozesses ist, der mit einem *idealen Gas* zwischen denselben Temperaturen arbeitet."
+ ]
+}

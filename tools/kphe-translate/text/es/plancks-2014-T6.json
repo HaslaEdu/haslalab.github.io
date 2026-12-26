@@ -1,0 +1,12 @@
+{
+ "6": [
+  "Es posible clonar ovejas, pero ¿se puede clonar un estado cuántico desconocido?\n\nImagine que una amiga le da una partícula en el estado $|\\psi\\rangle$ sin decirle qué estado le está dando. Usted quiere hacer una copia fiel de este estado, es decir, quiere tener otra partícula exactamente en el mismo estado. La otra partícula está inicialmente en un estado $|s\\rangle$ que es independiente de $|\\psi\\rangle$.\n\nSuponga primero que dispone de una máquina de copia cuántica descrita por una evolución temporal unitaria $U$, que actúa de la siguiente manera sobre las dos partículas:\n\n$$U(|\\psi\\rangle_1|s\\rangle_2) = |\\psi\\rangle_1|\\psi\\rangle_2 \\tag{7}$$\n\ndonde los subíndices se refieren a la partícula 1 y 2, respectivamente. Análogamente, si su amiga le diera el estado $|\\phi\\rangle$, la acción de la máquina de copia sería\n\n$$U(|\\phi\\rangle_1|s\\rangle_2) = |\\phi\\rangle_1|\\phi\\rangle_2 \\tag{8}$$\n\nNota: puede responder a las preguntas 5 y 6 sin conocer la respuesta a las preguntas 1-4.",
+  "¿Cuál es el producto escalar de $|\\psi\\rangle_1|\\psi\\rangle_2$ y $|\\phi\\rangle_1|\\phi\\rangle_2$?",
+  "¿Cuál es el producto escalar de $U(|\\psi\\rangle_1|s\\rangle_2)$ y $U(|\\phi\\rangle_1|s\\rangle_2)$?",
+  "De las igualdades anteriores se deduce claramente que los productos escalares de las preguntas 1 y 2 deben ser iguales.",
+  "¿Qué restricciones impone esto sobre $|\\psi\\rangle$ y $|\\phi\\rangle$?",
+  "¿Qué implicaciones tiene esto para la clonación de estados cuánticos desconocidos?",
+  "También podemos intentar clonar estados usando procesos no unitarios, incluidas las medidas. La primera idea que viene a la mente es medir el estado de la partícula que queremos clonar y después preparar otras muchas partículas en ese mismo estado. Considerando partículas de espín 1/2, demuestre que esto funciona o argumente por qué no funciona.",
+  "Demuestre que, si la clonación cuántica fuera posible, sería posible comunicarse más rápido que la luz.\nSugerencia: considere un llamado par de Bell, con dos partículas de espín 1/2 en el estado $(|{\\uparrow}\\rangle|{\\downarrow}\\rangle - |{\\downarrow}\\rangle|{\\uparrow}\\rangle)/\\sqrt{2}$. Alice (en la Tierra) posee una de las partículas, y Bob (en un planeta a años luz de distancia) la otra."
+ ]
+}

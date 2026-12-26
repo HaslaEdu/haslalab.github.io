@@ -1,0 +1,47 @@
+{
+ "1": [
+  "Um cilindro maciço de massa $M$ e raio $R$ está em um canto, tocando tanto a parede quanto o chão, como mostra a figura ao lado. Um fio muito longo, de massa desprezível, está enrolado no cilindro, passa horizontalmente por uma polia lisa e está ligado a um corpo de massa $m$. O coeficiente de atrito cinético $\\mu$ vale para as superfícies da parede e do chão. Enquanto o corpo $m$ desce, o cilindro $M$ permanece em contato com a parede e com o chão. Determine:\n{{fig:fig1}}",
+  "as forças normais exercidas pela parede e pelo chão (em termos de $\\mu$, $m$, $M$ e $g$);",
+  "a aceleração do corpo $m$ e também seu valor numérico para os seguintes dados:\n$\\mu = 0.5$, $m = 11\\ \\mathrm{kg}$, $M = 8\\ \\mathrm{kg}$, $R = 0.4\\ \\mathrm{m}$ e $g = 10\\ \\mathrm{m/s^2}$;",
+  "o valor mínimo de $m/M$ para que o cilindro consiga girar."
+ ],
+ "2": [
+  "Observe a figura abaixo. Uma bola de bilhar de raio $R$ é colocada na posição $(a, b)$ em relação ao canto superior esquerdo da mesa (caçapa A). O comprimento e a largura internos da mesa são $P$ e $L$, respectivamente. Um estudante quer encaçapar a bola na caçapa C golpeando-a com uma força impulsiva $F$ a um ângulo $\\alpha$ com o lado AB. O tempo de contato do taco com a bola é $\\Delta t_0$; suponha que todo o impulso dado pelo taco é convertido em momento linear da bola. O estudante planeja fazer a bola ricochetear duas vezes, no lado AB e no lado BD, antes de finalmente entrar na caçapa. As caçapas são feitas de modo que o centro de cada caçapa fica exatamente nos cantos internos da mesa e, quando a bola entra em uma caçapa, considera-se que seu centro de massa está no centro da caçapa.\n{{fig:fig2}}\n\nDetermine:",
+  "$\\tan\\alpha$ para que a bola entre exatamente na caçapa C (em termos de $b$, $P$, $R$ e $a$);",
+  "$S_1$, a distância percorrida pela bola antes de atingir a tabela AB;",
+  "$S_2$, a distância percorrida pela bola depois de atingir a tabela AB e antes de atingir a tabela BD;",
+  "$S_3$, a distância percorrida pela bola depois de atingir a tabela BD e antes de entrar na caçapa;",
+  "Se as colisões entre a bola e as tabelas são parcialmente elásticas, com coeficiente de restituição $e$, determine a velocidade da bola imediatamente antes de entrar na caçapa (em termos de $F$, $\\Delta t_0$, $e$, $m$, $k$, $R$, $S_1$, $S_2$ e $S_3$).\n(Suponha que a energia perdida devido à rotação é $kmRd$, em que $k$ é uma constante de amortecimento rotacional, $m$ é a massa da bola, $R$ é o raio da bola e $d$ é a distância percorrida pela bola.)"
+ ],
+ "3": [
+  "Duas partículas A e B podem se mover sem atrito ao longo do eixo $y$, e a partícula C pode se mover sem atrito ao longo do eixo $x$. As partículas B e C estão ligadas por uma haste rígida de massa desprezível e comprimento $L$, enquanto as partículas A e C estão ligadas por uma haste rígida de massa desprezível e comprimento $L\\sqrt{3}$. Uma articulação lisa une as extremidades das duas hastes em C (veja a figura). As massas das três partículas são $m_A = m_B = m_C = m$ e, inicialmente, $\\theta_1(0) = \\pi/6\\ \\mathrm{rad}$, $\\omega_1(0) = \\omega_2(0) = 0\\ \\mathrm{rad/s}$, em que $\\omega_1 = d\\theta_1/dt$ e $\\omega_2 = d\\theta_2/dt$.\n{{fig:fig3}}\n\nDetermine:",
+  "a posição de cada partícula (em termos dos ângulos $\\theta_1$ e $\\theta_2$) e a relação entre os ângulos $\\theta_1$ e $\\theta_2$;",
+  "a energia total do sistema em termos de $\\theta_2$ e $\\omega_2$;",
+  "a velocidade e a aceleração de cada partícula quando a partícula B atinge o ponto O pela primeira vez."
+ ],
+ "4": [
+  "Um capacitor de placas paralelas tem placas de área $A$, separação $d$ e altura $a$. O espaço entre as placas contém ar, cuja permissividade é considerada igual à do vácuo, $\\varepsilon_0$. O capacitor é então ligado a uma bateria de tensão $V_0$. Em seguida, a bateria é desligada, a carga no capacitor sendo mantida em $Q_0$, e então uma placa dielétrica sólida de mesma área $A$, espessura $l$ (com $l < d$) e constante dielétrica $K_1$ é inserida exatamente no meio do capacitor. Calcule:",
+  "a carga induzida no dielétrico;",
+  "o campo elétrico no espaço entre o dielétrico e as placas;",
+  "o campo elétrico no dielétrico;",
+  "a diferença de potencial do capacitor depois de inserido o dielétrico;",
+  "Determine a capacitância do capacitor depois de inserido o dielétrico.",
+  "O dielétrico sólido é então retirado, e o capacitor é novamente ligado à bateria original, de tensão $V_0$. Em seguida, o capacitor é mergulhado em um líquido dielétrico de constante dielétrica $K_2$ e densidade $\\rho$.",
+  "Determine a altura até a qual o líquido sobe entre as placas paralelas.",
+  "O capacitor é retirado do líquido, a bateria é então desligada e as placas paralelas recebem uma carga $Q_0$.",
+  "Calcule novamente a altura até a qual o líquido sobe entre as placas paralelas nesta última situação.\n\n**Condições**:\nTodas as respostas finais devem ser dadas em termos de $V_0$ ou $Q_0$ e das dimensões geométricas e constantes dielétricas apropriadas."
+ ],
+ "5": [
+  "Uma pista tem 2 loops circulares de raio $R$ separados por uma certa distância (como na figura abaixo). O loop semicircular da esquerda tem superfície lisa, enquanto o restante da pista, isto é, o trecho reto e o loop de um oitavo de circunferência da direita, é áspero, com coeficientes de atrito estático e cinético iguais a $\\mu$. Dois experimentos são realizados nessa pista.\n{{fig:fig5}}\n\nNo primeiro experimento, um corpo X de massa $m$ e raio $r$, com momento de inércia $\\beta mr^2$, é solto a partir do repouso no topo da pista, à direita.",
+  "Determine a condição sobre $\\mu$ (o coeficiente de atrito) da pista para que o corpo tenha energia cinética máxima ao passar pelo ponto A.\n\nDe agora em diante (até o segundo experimento), use para a pista áspera o coeficiente de atrito mínimo encontrado em (a).",
+  "O corpo X rola até passar pelo ponto B. Calcule a velocidade do corpo X no ponto B.",
+  "O corpo X sobe o loop da esquerda até seu ponto mais alto. Qual é $s$, o comprimento do percurso (medido a partir de B para a esquerda, ao longo da forma da pista) percorrido pelo corpo?",
+  "Em seguida, o corpo volta ao ponto B e rola ao longo do trecho BA. Determine o valor de $L$ (ao longo do trecho BA) para o qual o corpo X chega ao ponto A já rolando sem deslizar.\n\nDe agora em diante (até o segundo experimento), suponha que o corpo X é um cilindro oco, de modo que $\\beta$ tem um valor numérico, e use esse valor numérico nas questões abaixo.",
+  "Descreva qualitativamente o movimento do corpo X se:\n1) o comprimento BA $< L$\n2) o comprimento BA $> L$\n\nRealiza-se o segundo experimento. Aqui é introduzido um corpo pontual Y, também de massa $m$, mas sem momento de inércia.\nA pista ainda tem a aspereza encontrada em (a).\nLEMBRE-SE de inserir o valor numérico de $\\beta$!\n\nNo segundo experimento, faz-se o mesmo que no primeiro. Porém, quando o corpo X está no ponto B (movendo-se para a direita), o corpo Y é lançado do ponto A (movendo-se para a esquerda) com velocidade $v$ (seu módulo é o resultado de (b)).",
+  "Determine $d$, a posição da colisão dos corpos X e Y (medida a partir do ponto A para a direita).",
+  "Determine também $\\tau$, o instante da colisão entre eles (medido a partir do momento em que o corpo X está em B e o corpo Y está em A).",
+  "A colisão é central e elástica. Determine as velocidades dos corpos imediatamente após a colisão.",
+  "Analise o movimento dos dois corpos após a colisão e responda a cada uma das perguntas a seguir com evidências quantitativas:\n1) O corpo X consegue atingir o estado sem deslizamento antes de chegar ao ponto B?\n2) O corpo Y para de se mover antes de subir o loop da direita?\n3) Os dois corpos colidirão uma segunda vez? Em caso afirmativo, determine a velocidade de cada corpo imediatamente após a segunda colisão.",
+  "Descreva a configuração final (velocidades e posições) dos corpos X e Y.\n\n**Observação: as respostas às questões acima só podem ser expressas em termos de $R$, $m$, $r$ e $g$.**\n\n**Somente para (a)-(d), as respostas também podem ser expressas em termos de $\\beta$.**"
+ ]
+}

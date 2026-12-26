@@ -1,0 +1,6 @@
+{
+ "3": [
+  "Un gaz d'électrons à 2 dimensions (2DEG) peut exister à l'interface entre semi-conducteurs. Un exemple où cela se produit naturellement est l'interface AlGaAs-GaAs. En raison de la courbure des bandes d'énergie, le profil d'énergie potentielle a la forme représentée en pointillés sur la figure 3. En première approximation, la région où se forme le 2DEG peut être modélisée par un puits de potentiel triangulaire : $V(x < 0) = \\infty$ et $V(x > 0) = Fx$, où $F$ est une constante de proportionnalité ayant la dimension d'une force. Elle est de l'ordre de $10\\ \\frac{\\mathrm{meV}}{\\mathrm{nm}}$, soit $1\\ \\mathrm{pN}$. Dans ce cas, le problème peut être résolu analytiquement.\n\n{{fig:fig3}}\n\nPour la fonction d'onde, utilisez l'ansatz suivant, où $k$ est le vecteur d'onde.\n\n$$\\begin{cases} \\psi_k(x) = xe^{-kx/2} & (x \\ge 0) \\\\ \\psi_k(x) = 0 & (x < 0) \\end{cases} \\tag{3}$$",
+  "Montrez que la valeur moyenne de l'énergie de l'état fondamental obtenue avec cet ansatz est donnée par :\n\n$$E_g = 2.48\\left(\\frac{\\hbar^2}{2m^*}\\right)^{1/3} F^{2/3} \\tag{4}$$\n\noù $m^*$ est la masse effective.\nL'intégrale suivante peut vous être utile.\n\n$$\\int_0^\\infty x^n e^{kx}\\,dx = (-1)^n \\frac{d^n}{dk^n}\\int_0^\\infty e^{-kx}\\,dx = \\frac{n!}{k^{n+1}} \\tag{5}$$"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "1": [
+  "O grafeno é uma camada monoatômica de átomos de carbono, dispostos em uma rede em forma de favo de mel. Os elétrons de condução se movem no plano $(x, y)$ da camada, com velocidade $v = 10^6\\ \\mathrm{m/s}$, que é independente de sua energia $E$.",
+  "Explique por que os elétrons de condução no grafeno são chamados de “partículas sem massa”.",
+  "Como a rede em favo de mel tem dois átomos na célula unitária, a função de onda dos elétrons de condução tem duas componentes, $\\Psi_1(x, y)$ e $\\Psi_2(x, y)$. As duas componentes satisfazem um par de equações de onda quânticas acopladas,\n\n$$\\begin{cases} U(x,y)\\Psi_1(x,y) + (vp_x - ivp_y)\\Psi_2(x,y) = E\\Psi_1(x,y), \\\\ U(x,y)\\Psi_2(x,y) + (vp_x + ivp_y)\\Psi_1(x,y) = E\\Psi_2(x,y). \\end{cases} \\tag{1}$$\n\nA energia potencial elétrica é indicada por $U(x, y)$, e $p_x = -i\\hbar\\partial/\\partial x$, $p_y = -i\\hbar\\partial/\\partial y$ são as duas componentes do operador momento. Para um potencial uniforme $U(x, y) \\equiv U_0$, as soluções são proporcionais à onda plana $\\exp(ik_x x + ik_y y)$.",
+  "Deduza, para esse caso de potencial uniforme $U_0$, a relação entre a energia $E$ e as componentes do vetor de onda $k_x, k_y$. Faça um gráfico de $E$ em função de $k \\equiv \\sqrt{k_x^2 + k_y^2}$. A singularidade em $k = 0$ é chamada de “ponto cônico” ou “ponto de Dirac” e é uma característica única do grafeno.",
+  "Introduzimos uma barreira de potencial $U(x)$ (veja a figura 1). Um elétron se move com energia $E$ ao longo do eixo $x$ em direção à barreira e é refletido por ela com alguma probabilidade $R$.\n\n{{fig:fig1}}",
+  "Verifique esta solução (independente de $y$) da equação de onda:\n\n$$\\begin{cases} \\Psi_1(x) = C\\exp\\left(\\frac{is}{\\hbar v}\\int_0^x [E - U(x')]\\,dx'\\right) \\\\ \\Psi_2(x) = s\\Psi_1(x) \\end{cases} \\tag{2}$$\n\ncom $C$ uma constante arbitrária e $s$ igual a $+1$ ou $-1$.",
+  "Mostre que a probabilidade de reflexão é $R = 0$ para qualquer energia, por mais alta que seja a barreira de potencial.\nEsse resultado surpreendente é conhecido como paradoxo de Klein."
+ ]
+}

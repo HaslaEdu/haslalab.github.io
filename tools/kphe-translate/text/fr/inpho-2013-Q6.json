@@ -1,0 +1,14 @@
+{
+ "6": [
+  "Une planète de masse $m$ est en orbite autour d'une étoile de masse $M$ ($M \\gg m$) sous l'effet d'une force centrale. Une force centrale ($F(r)\\hat{r}$) est une force dirigée de la particule vers un point fixe de l'espace, le centre (ou en sens inverse), et dont la norme ne dépend que de la distance de la planète au centre. Ainsi, la force gravitationnelle est une force centrale, et l'on sait que l'orbite d'un corps soumis à la force gravitationnelle est une conique. La position de la planète en un point $P$ peut être repérée en coordonnées polaires $(r, \\theta)$ comme le montre la figure ci-dessous :\n{{fig:fig6}}\n\nLa position ($\\vec{r}$), la vitesse ($\\vec{v}$) et l'accélération ($\\vec{a}$) de la planète peuvent s'écrire\n\n$$\\vec{r} = r\\hat{r}, \\quad \\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}, \\quad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (2\\dot{r}\\dot{\\theta} + r\\ddot{\\theta})\\hat{\\theta}$$\n\nPour les parties (c-h), on considère que la force centrale est la force gravitationnelle.",
+  "On peut écrire la deuxième loi de Newton sous forme scalaire\n\n$$\\frac{d^2r}{dt^2} = g(r, \\theta, \\dot{r}, \\dot{\\theta})$$\n\nObtenir $g(r, \\theta, \\dot{r}, \\dot{\\theta})$.",
+  "Montrer que la norme du moment cinétique ($L$) de la planète est constante.",
+  "Obtenir l'énergie totale ($E$) de la planète à la distance $r$ du centre de force. On prend l'énergie potentielle nulle pour $r$ grand.",
+  "Donner la partie de l'énergie $V(r) = E - m\\dot{r}^2/2$ en fonction de $L$ et d'autres grandeurs.",
+  "Tracer l'allure de $V(r)$.",
+  "Commenter les régions accessibles et la forme de l'orbite si l'énergie de la planète est $E > 0$, et $E < 0$.",
+  "Obtenir le rayon ($r_0$) de l'orbite circulaire en fonction de $L$, $m$ et des grandeurs associées.",
+  "Désormais, on considère que l'orbite est circulaire de rayon $r_0$ et que la planète est légèrement écartée de sa position, de sorte que sa position est $r = r_0 + \\delta$ avec $\\delta/r_0 \\ll 1$. Montrer que la planète oscille harmoniquement autour de la position moyenne $r_0$. Obtenir la période ($T_r$) de ces oscillations radiales.",
+  "Pour cette partie, on suppose que la planète se déplace sous l'effet d'une force s'exprimant comme une puissance de $r$, $F = -cr^n$, où $c$ ($c > 0$) est une constante. Pour quelles valeurs de $n$ une orbite stable est-elle possible ?"
+ ]
+}

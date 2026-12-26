@@ -1,0 +1,36 @@
+{
+ "1": [
+  "Grâce à une technologie spéciale de traitement des matériaux polymères, on peut rendre leurs propriétés de surface anisotropes. Par exemple, le mouvement d'une bande de polyéthylène sur la surface horizontale d'une table dans le sens $AB$ (vers la droite sur la figure 1) est caractérisé par le coefficient de frottement $\\mu_1$, et le mouvement dans le sens $BA$ par le coefficient de frottement $\\mu_2 < \\mu_1$. Si l'on soumet une bande de longueur $l$ posée sur la table à des cycles de chauffage et de refroidissement, on peut remarquer que la bande se déplace sur la surface de la table.\n{{fig:fig1}}",
+  "Dans quel sens ($AB$ ou $BA$) la bande se déplacera-t-elle après un grand nombre de cycles ?",
+  "De quelle distance la bande se déplacera-t-elle en $N$ cycles de chauffage–refroidissement si la différence entre les températures maximale et minimale au cours d'un cycle est $\\Delta T$ ? Écrivez la réponse sous forme de formule.",
+  "Calculez de quelle distance une bande de longueur $l = 20\\ \\mathrm{cm}$ se déplacera en $N = 100$ cycles de chauffage–refroidissement lorsque sa température varie de $\\Delta T = 80\\ ^\\circ\\mathrm{C}$. Les coefficients de frottement valent $\\mu_1 = 0.15$, $\\mu_2 = 0.05$.",
+  "Considérez que lorsque la température du polyéthylène varie de $\\Delta T$, sa longueur varie de $\\Delta l = \\alpha l\\Delta T$, où $l$ est la longueur de la bande à température ambiante et $\\alpha = 2\\cdot 10^{-4}\\ ^\\circ\\mathrm{C}^{-1}$ est le coefficient de dilatation thermique du polyéthylène. La bande a une épaisseur constante, ne se courbe pas et est pressée uniformément contre la table sur toute sa surface. Le chauffage et le refroidissement sont lents."
+ ],
+ "2": [
+  "Dans l'entrée d'un tube rectiligne lisse de section constante $S$, dont l'axe est horizontal, pénètre un gaz parfait polyatomique se déplaçant à la vitesse $v_1$. La pression du gaz à l'entrée du tube est $P_1$, la masse volumique est $\\rho_1$. La pression du gaz à la sortie du tube est $P_2 = P_1 + \\Delta P$. Déterminez :",
+  "la masse volumique $\\rho_2$ et la vitesse $v_2$ du gaz à la sortie du tube ;",
+  "le rapport $T_2/T_1$ des températures du gaz respectivement à la sortie et à l'entrée du tube ;",
+  "la puissance thermique $N$ cédée par le tube au milieu extérieur.",
+  "Considérez que dans toute section du tube, la masse volumique et la pression du gaz sont constantes et ne dépendent pas du temps. Le frottement visqueux peut être négligé."
+ ],
+ "3": [
+  "Selon un modèle d'ohmmètre, celui-ci est constitué d'une source idéale de tension continue $\\mathscr{E}$ (de résistance interne nulle) et, montés en série avec elle, d'une résistance de valeur $r$ et d'un ampèremètre idéal (figure 2). Lorsque la résistance à mesurer est branchée aux bornes $A$ et $B$, l'ampèremètre intégré indique un courant, qui est ensuite converti en la valeur de la résistance mesurée et affiché sur l'indicateur de l'ohmmètre. Si l'on branche aux bornes d'un tel ohmmètre une diode dont la caractéristique courant–tension est représentée sur la figure 3, il indique la résistance $R_D = 6\\ \\mathrm{k\\Omega}$.\n{{fig:fig3a}}\n{{fig:fig3b}}\n\nSi l'on ajoute en série à cette diode une résistance de valeur $R = 20\\ \\mathrm{k\\Omega}$ et que l'on mesure à l'ohmmètre la résistance de l'ensemble ainsi obtenu, il indique $R_1 = 30\\ \\mathrm{k\\Omega}$. Si, au lieu de la résistance et de la diode, on branche à l'ohmmètre une pile idéale de tension $U_{\\text{Б}} = 3\\ \\mathrm{V}$ (la polarité du branchement est inconnue !), il indique une résistance négative $R_{\\text{Б}} = -7.5\\ \\mathrm{k\\Omega}$ ($R_{\\text{Б}} < 0$). À partir de ces données, déterminez :",
+  "la tension $\\mathscr{E}$ de la source interne de l'ohmmètre ;",
+  "la résistance interne $r$ de l'ohmmètre ;",
+  "la tension $U_0$ à laquelle la diode devient passante ;",
+  "l'indication $R_{\\text{Б1}}$ de l'ohmmètre lorsqu'on lui branche la même pile avec la polarité inversée.",
+  "Remarque : l'ampèremètre intégré à l'ohmmètre mesure l'intensité du courant en tenant compte de son sens. Si le courant traverse l'ampèremètre en sens inverse, sa valeur est considérée comme négative. L'ohmmètre effectue tous les calculs en tenant compte des signes."
+ ],
+ "4": [
+  "Un cylindre diélectrique infini à paroi mince de rayon $R$ est découpé le long de son axe de révolution en « quarts » égaux. Deux quarts opposés sont chargés uniformément avec une densité surfacique de charge $\\sigma > 0$, et les deux autres sont laissés non chargés.\n{{fig:fig4}}",
+  "Trouvez les vecteurs champ électrique du cylindre en des points proches de son centre, de coordonnées $(x;\\ 0)$ et $(0;\\ y)$. Considérez $x, y \\ll R$.",
+  "Les axes de coordonnées $OX$ et $OY$ sont dirigés selon les bissectrices des angles droits (figure 4)."
+ ],
+ "5": [
+  "Deux sondes de recherche autonomes se déplacent l'une vers l'autre, moteurs coupés, dans l'espace lointain, loin de tout autre corps, sur des trajectoires qui se croisent à angle droit. La masse de la première sonde est $m_1 = m$ et sa vitesse est $v_1 = v$. La masse de la seconde sonde est $m_2 = 4m$ et sa vitesse est $v_2 = v/3$. À l'instant où la distance entre les sondes devient égale à $L$ et où la distance entre la première sonde et le point de croisement des trajectoires est $x$, les moteurs des deux sondes sont mis en marche avec une poussée $F$ de norme constante, le vecteur poussée étant à chaque instant dirigé à l'opposé de l'autre sonde. La figure représente l'instant de la mise en marche des moteurs. Les moteurs sont coupés lorsque la distance entre les sondes devient égale à $2L$. Les dimensions des sondes sont faibles devant $L$, et leur interaction gravitationnelle peut être négligée.\n{{fig:fig5}}",
+  "Pour quelle valeur $x = x_{\\text{кр}}$ les sondes entreraient-elles en collision si leurs moteurs n'étaient pas mis en marche ?",
+  "Trouvez la valeur minimale de la poussée $F_{\\text{мин}}$ pour laquelle les sondes n'entrent pas en collision si $x = x_{\\text{кр}}$.",
+  "Supposons que les poussées des moteurs soient $F = F_{\\text{мин}} + dF$ ($dF \\ll F_{\\text{мин}}$), et que $x = x_{\\text{кр}}$. Trouvez le vecteur vitesse finale de la première sonde sous la forme $\\alpha\\vec{v_1} + \\beta\\vec{v_2}$.",
+  "Supposons que la poussée des moteurs soit $F$, et que $x = x_1$ ($x_1 > x_{\\text{кр}}$). Trouvez la norme de la vitesse finale de la première sonde par rapport à la seconde."
+ ]
+}

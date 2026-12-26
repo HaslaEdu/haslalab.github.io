@@ -1,0 +1,15 @@
+{
+ "5": [
+  "Sebuah bola bersimetri bola, dengan jari-jari luar $r$ dan massa $m$, memiliki momen inersia terhadap pusat massanya (CM) sebesar $I^* = \\beta\\, m r^2$. Bola menggelinding tanpa selip (“menggelinding murni”) di dalam sebuah rongga bola berjari-jari $R$. Semuanya berada dalam medan gravitasi $g$ di permukaan Bumi. Gesekan gelinding dapat diabaikan. Titik kontak bola pada permukaan bola tergeser dari titik terendah sebesar sudut $\\theta$, yang diukur dari pusat rongga bola.\n\n{{fig:fig5}}\n\nMula-mula, bola berada di titik terendah rongga dan bergerak dengan kelajuan CM $v_0$.\n\nSecara umum, gerak menggelinding murni pada permukaan bola memiliki 2 derajat kebebasan (DoF), yang dapat diparameterkan dengan sudut polar $\\theta$ dan sudut azimut $\\phi$.",
+  "Tuliskan Lagrangian bola yang menggelinding sebagai fungsi $\\theta$, $\\dot\\theta$, $\\phi$, $\\dot\\phi$ dan buktikan bahwa dalam soal khusus ini hanya $\\theta$ yang berperan, yaitu soal ini hanya memiliki 1 DoF.",
+  "(Jika Anda gagal membuktikan poin sebelumnya, anggap saja benar dan lanjutkan…)\n\nTuliskan, sebagai fungsi $\\theta$ dan parameter-parameter lain dalam soal, rumus-rumus berikut:",
+  "kelajuan CM: $v(\\theta) = \\ldots$",
+  "percepatan tangensial CM: $a_t(\\theta) = \\ldots$",
+  "gaya reaksi kendala yang dihasilkan oleh permukaan: $F_{constr}(\\theta) = \\ldots$",
+  "gaya gesek statis yang dihasilkan oleh permukaan: $F_{frict}(\\theta) = \\ldots$",
+  "Dengan mengingat simetri bola benda yang menggelinding:",
+  "berapakah nilai $\\beta$ maksimum yang mungkin ($\\beta_{\\mathrm{max}}$)?",
+  "Sekarang, anggap $\\beta = \\beta_{\\mathrm{max}},\\ r = 1\\ \\mathrm{cm},\\ R = 0.5\\ \\mathrm{m},\\ \\mu_s = 0.9$:",
+  "berapakah nilai minimum $v_0^{\\mathrm{min}}$ dari kelajuan awal $v_0$ agar bola tetap memenuhi syarat “menggelinding murni” selama seluruh geraknya? [berikan rumus dan nilai numeriknya]"
+ ]
+}

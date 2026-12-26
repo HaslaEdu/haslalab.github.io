@@ -1,0 +1,10 @@
+{
+ "7": [
+  "Beberapa soal dua dimensi dalam fisika statistik, seperti sistem polimer, serta model Ising, XY, dan Heisenberg, dapat dirumuskan dalam bentuk jumlah atas semua konfigurasi simpal-simpal (loop) yang tidak saling berpotongan pada suatu bidang. Dalam kajian model-model simpal ini, muncul soal berikut.\n\n{{fig:fig7}}\n\nTinjau sebuah lingkaran, dengan $2n$ titik pada kelilingnya. Titik-titik ini dihubungkan oleh $n$ garis yang tidak saling berpotongan *di dalam* lingkaran. Setiap titik dihubungkan dengan tepat satu titik lain. Lihat contoh pada gambar 5.\n\nPersoalannya sekarang adalah menurunkan banyaknya cara $2n$ titik ini dapat dihubungkan berpasangan. Jelas, untuk $n = 1$ kita memiliki 2 titik, yang hanya dapat dihubungkan satu sama lain, sehingga $c_1 = 1$. Untuk $n = 2$ terdapat 4 titik, dan $c_2 = 2$. Yaitu, titik 1 dapat dihubungkan ke titik 2 atau ke titik 4. Menghubungkan titik 1 ke titik 3 tidak diperbolehkan, karena garisnya memotong garis antara titik 2 dan 4. Titik-titik dinomori searah jarum jam. Kita gunakan notasi $c_0 = 1$.",
+  "Misalkan terdapat garis yang menghubungkan titik 1 ke titik $2m$. Titik-titik sisanya terbagi menjadi dua kelompok oleh garis ini. Berdasarkan hal ini, tuliskan rumus rekursi untuk $c_n$ untuk $n$ umum.",
+  "Gunakan definisi apa yang disebut fungsi pembangkit\n\n$$P(x) = \\sum_{k=0}^{\\infty} c_k x^k \\tag{9}$$\n\ndan rekursi yang diperoleh pada bagian [1] untuk menurunkan persamaan yang harus dipenuhi $P(x)$. Selesaikan persamaan ini, yang menghasilkan $P(x)$ sebagai fungsi eksplisit $x$.",
+  "Dengan menggunakan solusi ini, peroleh beberapa suku pertama dalam ekspansi Taylor dari $xP(x) = \\sum_k a_k x^k$. Turunkan perbandingan $a_k/a_{k-1}$ untuk $k$ umum. Tuliskan perbandingan serupa $c_n/c_{n-1}$ sebagai fungsi $n$.",
+  "Berikan $c_n$ sebagai fungsi eksplisit $n$.",
+  "Kontribusi yang bersesuaian $\\Delta S$ terhadap entropi suatu sistem adalah $\\Delta S = k_B\\ln(c_n)$ dengan $k_B$ konstanta Boltzmann. Bagaimana $\\Delta S$, dalam orde utama, bergantung pada $n$ dalam limit $n$ besar?"
+ ]
+}

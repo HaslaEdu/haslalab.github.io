@@ -1,0 +1,10 @@
+{
+ "4": [
+  "Es ist wohlbekannt, dass die Temperatur eines geschlossenen Raumes steigt, wenn darin ein Kühlschrank eingeschaltet wird. Ein auf die Temperatur $T_C$ eingestelltes Kühlfach wird in einer Hütte in Leh (Ladakh) eingeschaltet. Die Atmosphäre (außerhalb der Hütte) kann als riesiges Wärmereservoir mit der konstanten Temperatur $T_O$ betrachtet werden. Die Wände der Hütte und des Kühlfachs sind wärmeleitend. Die Temperatur des Kühlfachs wird mithilfe eines Kompressors auf $T_C$ gehalten. Wir erläutern die Funktionsweise der Kühlmaschine und den Wärmefluss anhand der zugehörigen Abbildung.\n{{fig:fig4}}\n\nDas größere Quadrat ist das Kühlfach, in das pro Zeiteinheit die Wärme $Q_C$ aus dem Raum eindringt. Dieselbe Wärme pro Zeiteinheit $Q_C$ wird von der Maschine (auch Kompressor genannt und durch das kleinere, dick umrandete Quadrat dargestellt) herausgepumpt. Der Kompressor verrichtet die Arbeit $W$ und gibt pro Zeiteinheit die Wärme $Q_H$ an die Hütte ab. Die Wärmeleitwerte (in Watt pro Kelvin) der Wände des Kühlfachs bzw. der Hütte sind $K_C$ und $K_H$. Nach langer Zeit stellt man fest, dass die Temperatur der Hütte $T_H$ beträgt. Der Kompressor arbeitet als umgekehrte Carnot-Maschine und nimmt nicht am Wärmeleitungsprozess teil.",
+  "Formuliere das Wärmeleitungsgesetz für die Wände der Hütte und des Kühlfachs.",
+  "Wir definieren die dimensionslosen Größen $k = K_H/K_C$, $h = T_H/T_O$ und $c = T_C/T_O$. Drücke $h$ durch $c$ und $k$ aus.",
+  "Berechne die stationäre Temperatur $T_H$ für $T_O = 280.0\\ \\mathrm{K}$, $T_C = 252.0\\ \\mathrm{K}$ und $k = 0.90$.",
+  "Nun wird ein weiterer, identischer Kühlschrank in die Hütte gestellt. $T_C$ und $T_O$ ändern sich nicht, aber die Hüttentemperatur $T_H$ ändert sich auf $T_H'$. Formuliere die Wärmeleitungsgesetze für die Hütte und eines der beiden identischen Kühlfächer.",
+  "Nimm an, dass sich die dimensionslosen Größen $k$ und $c$ nicht ändern. Es sei $h' = T_H'/T_O$. Bestimme einen Ausdruck für $h'$."
+ ]
+}

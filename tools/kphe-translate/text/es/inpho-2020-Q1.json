@@ -1,0 +1,9 @@
+{
+ "1": [
+  "Un cierto gas obedece la ecuación de estado $U(S, V, N) = aS^7/V^4 N^2$, donde $a$ es una constante con dimensiones. Aquí $U$ representa la energía interna del gas, $S$ la entropía, $V$ el volumen y $N$ el número fijo de partículas del sistema.",
+  "Supongamos que este gas llena una caja de volumen $V$ y que la energía interna del sistema es $U$. Se coloca un tabique que divide la caja en dos partes iguales, cada una de volumen $V/2$. Para cada parte, la energía interna es ahora $\\alpha U$ y la constante con dimensiones es $\\beta a$. Obtenga $\\alpha$ y $\\beta$.",
+  "La temperatura $T$ puede expresarse en términos de la derivada de la energía interna como\n$$T = \\left(\\frac{dU}{dS}\\right)_{V,N}$$\ndonde los subíndices indican que la derivación se ha realizado manteniendo constantes $V$ y $N$. De manera análoga, exprese la presión $P$ en términos de una derivada de la energía interna.",
+  "Halle la ecuación de estado del sistema dado que relaciona $P$, $T$, y $V$.",
+  "Un mol de este gas describe un ciclo de Carnot ABCDA entre focos a las temperaturas $T_1$ y $T_2$ ($T_1 > T_2$). Obtenga el calor intercambiado en el proceso AB ($Q_{\\mathrm{AB}}$) y el trabajo realizado por el sistema en los procesos AB y BC ($W_{\\mathrm{AB}}, W_{\\mathrm{BC}}$) del ciclo. Exprese sus respuestas únicamente en función de las temperaturas $T_1, T_2$, los volúmenes $V_A, V_B$, y las demás constantes.\n{{fig:fig1}}"
+ ]
+}

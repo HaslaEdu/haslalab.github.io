@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Induktionsmotoren (Asynchronmotoren) sind die einfachsten und zuverlässigsten Elektromotoren. Sie werden mit Wechselstrom betrieben und enthalten weder Kommutatoren noch Schleifringe oder Bürsten. Sie bestehen aus einem Stator und einem Rotor (siehe Abb. 1). Der Stator ist eine feststehende Anordnung von Spulen, die in der Ebene senkrecht zur Motorachse ein rotierendes Magnetfeld erzeugt. Der Rotor ist einfach ein Käfig, d. h. eine Anordnung geschlossener metallischer Leiterschleifen, die an der Motorachse befestigt sind. Das vom Stator erzeugte rotierende Magnetfeld induziert in den Schleifen des Käfigs elektrischen Strom; diese verhalten sich wie magnetische Dipole und wechselwirken mit dem äußeren Feld des Stators. Dadurch wird auf den Rotor ein Drehmoment ausgeübt, und er beginnt sich zu drehen.\n{{fig:fig1}}\n\nIn einem vereinfachten Modell (siehe Abb. 2) nehmen wir an, dass der vom Stator erzeugte Vektor der magnetischen Flussdichte $\\mathbf{B}$ in der $x$ – $y$-Ebene mit konstanter Winkelgeschwindigkeit $\\boldsymbol{\\Omega}$ rotiert und einen konstanten Betrag $\\mathbf{B}$ hat. Die Achse des Rotors zeigt in $z$-Richtung. Der Rotor wird als flache Spule mit der Fläche $A$, der Windungszahl $N$, dem ohmschen Widerstand $R$ und der Induktivität $L$ angenommen. Der zu dieser Spule senkrechte Vektor $\\mathbf{n}$ rotiert ebenfalls in der $x$ – $y$-Ebene.\n{{fig:fig2}}",
+  "**Stationärer Betrieb**\n\nZunächst untersuchen wir den stationären Betrieb des Motors, bei dem seine Winkelgeschwindigkeit $\\omega$ und sein Drehmoment $T$ konstant sind. Wie wir sehen werden, wird die Winkelgeschwindigkeit $\\omega$ bei belastetem Motor kleiner als $\\Omega$. Es ist zweckmäßig, diese Abweichung durch den Schlupf\n$$s = \\frac{\\Omega - \\omega}{\\Omega},$$\nzu charakterisieren, eine dimensionslose Zahl zwischen $0$ und $1$.\n\n**Stationärer Betrieb bei kleiner Last**",
+  "Nimm an, dass die Last klein ist, sodass der Schlupf $s \\ll 1$ ist. Bestimme den zeitlichen Mittelwert des vom Motor ausgeübten Drehmoments $T$ als Funktion des Schlupfes $s$. (Verwende sinnvolle Vernachlässigungen.)",
+  "**Stationärer Betrieb bei beliebiger Last**",
+  "Bestimme das mittlere Drehmoment $T$ als Funktion eines beliebigen Schlupfwertes $s$ zwischen $0$ und $1$.",
+  "Nimm an, dass $\\frac{L\\Omega}{R} = 10$ ist. Skizziere den Graphen der Funktion $T(s)$.",
+  "Bestimme das maximale stationäre Drehmoment $T_{\\max}$ und den zugehörigen Schlupf $s_0$.",
+  "**Wirkungsgrad**",
+  "Bestimme den Wirkungsgrad $\\eta$ des Motors als Funktion des Schlupfes $s$. (Nimm an, dass keine Energieverluste durch Reibung oder Strahlung auftreten.)",
+  "**Stabilität**",
+  "Nimm an, dass der Motor mit einem Gerät (Last) verbunden ist, das eine lineare Kennlinie $T_l(\\omega)$ hat: Für eine stationäre Winkelgeschwindigkeit $\\omega$ ist ein Drehmoment $T_l(\\omega) = K\\omega$ erforderlich, wobei $K$ eine positive Konstante ist. Bestimme grafisch die stabilen und instabilen Arbeitspunkte auf dem in Frage c) erhaltenen Graphen $T(s)$ für verschiedene Werte von $K$.",
+  "**Negativer Schlupf**",
+  "Haben negative Schlupfwerte eine physikalische Bedeutung? Wenn ja, welche? Wenn nein, warum nicht?"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "3": [
+  "Dalam soal ini, jangan memperhitungkan keterbatasan kecepatan rambat interaksi elektromagnetik.",
+  "**Bagian 1: Magnet**\n\n**1.1 Pengantar teoretis**\n\nMedan magnet yang dihasilkan oleh silinder feromagnetik yang termagnetisasi secara merata (magnet permanen), pada jarak yang sangat jauh, setara dengan medan yang dihasilkan oleh kumparan melingkar berarus listrik konstan.\n{{fig:fig3a}}\n\nMagnet silinder, seperti halnya kumparan berarus, dicirikan oleh momen magnetik $p_m$, yang untuk loop arus didefinisikan sebagai hasil kali arus dan luas loop,\n$$p_m = IS.$$\nSumber medan magnet seperti ini juga disebut dipol magnetik. Gambar menunjukkan garis-garis medan magnet dipol tersebut.\n{{fig:fig3b}}",
+  "Tunjukkan bahwa medan magnet $B_z$ pada sumbu dipol, pada jarak jauh, ditentukan oleh rumus\n$$B_z = b\\frac{p_m}{z^{\\beta}},$$\ndengan $z$ adalah koordinat yang diukur sepanjang sumbu dipol dari pusatnya. Tentukan nilai parameter $b$ dan $\\beta$ dalam rumus di atas.\n{{fig:fig3c}}",
+  "Misalkan kumparan berarus (yaitu dipol magnetik) dengan momen magnetik $p_m$ dipengaruhi oleh medan simetris aksial yang tidak homogen, yang induksinya sepanjang sumbu $z$ bergantung pada $z$ sebagai fungsi $B_z(z)$. Sumbu dipol berimpit dengan sumbu simetri medan. Tunjukkan bahwa gaya yang bekerja pada dipol oleh medan magnet diberikan oleh\n$$F_z = -p_m\\frac{dB_z}{dz}.$$\n{{fig:fig3d}}",
+  "**1.2 Osilasi magnet**\n\nSebuah magnet silinder bermassa $m$ dan bermomen magnetik $p_m$ diikatkan pada pegas dengan konstanta $k$ sehingga dapat berosilasi sepanjang sumbu horizontal yang searah dengan momen magnetik.",
+  "Tentukan frekuensi $\\omega_0$ osilasi bebas magnet tanpa adanya medan luar.",
+  "Pada jarak tertentu $z$ dari posisi setimbang magnet, sebuah cakram logam kecil ditempatkan sedemikian sehingga sumbunya berimpit dengan sumbu magnet. Cakram berjari-jari $R$ dan tebal $h$ ($h \\ll R \\ll z$), resistivitas listrik bahan cakram adalah $\\rho$, dan permeabilitas magnetiknya dianggap $\\mu = 1$. Magnet digeser dari posisi setimbangnya dan mulai melakukan osilasi kecil yang dinyatakan oleh fungsi $x(t)$, dengan $x \\ll z$.\n{{fig:fig3e}}",
+  "Tentukan gaya $F(x, v)$ yang dikerjakan cakram pada magnet sebagai fungsi koordinat $x$ dan kecepatan $v$ magnet. Tuliskan persamaan gerak magnet.",
+  "Tentukan perubahan relatif $\\Delta\\omega/\\omega_0$ frekuensi osilasi magnet yang disebabkan oleh pengaruh cakram.",
+  "Dengan menganggap redamannya cukup lemah, tentukan waktu redaman karakteristik osilasi magnet.",
+  "Tunjukkan bahwa kehilangan energi mekanik magnet sama dengan jumlah kalor yang dilepaskan di dalam cakram dalam selang waktu yang sama.",
+  "**Petunjuk matematis**\n\nPersamaan osilasi teredam\n$$d^2x/dt^2 + 2\\beta dx/dt + \\omega_0^2 x = 0$$\nmemiliki solusi\n$$x(t) = A\\exp\\left(-\\frac{t}{\\tau}\\right)\\cos(\\omega t + \\varphi),$$\ndengan $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$ adalah frekuensi osilasi teredam, $\\tau = 1/\\beta$ adalah waktu redaman karakteristik, dan parameter $A, \\varphi$ ditentukan oleh syarat awal.\n\nDiketahui bahwa jika $x \\ll 1$ berlaku persamaan pendekatan berikut $(1 + x)^{\\alpha} \\approx 1 + \\alpha x$.",
+  "**Bagian 2: Listrik**\n\n**2.1 Pengantar teoretis**\n\nSistem dua muatan yang besarnya sama dan tandanya berlawanan $(-q, +q)$, yang terletak pada jarak tetap tertentu $l$ satu sama lain disebut dipol listrik dan dicirikan oleh momen dipol\n$$p_e = ql.$$\n{{fig:fig3f}}",
+  "Medan listrik yang dihasilkan dipol pada sumbunya pada jarak $z \\gg l$ ditentukan oleh rumus\n$$E = a\\frac{p_e}{z^{\\alpha}}.$$\nTentukan parameter $a, \\alpha$ dalam rumus ini.",
+  "**2.2 Osilasi bola bermuatan**\n\nSebuah bola kecil bermassa $m$ yang bermuatan listrik $q$ diikatkan pada pegas nonkonduktor dengan konstanta $k$ dan dapat berosilasi sepanjang sumbu horizontal $x$. Pada jarak tertentu $z$ dari posisi setimbang bola, sebuah cakram logam kecil yang merupakan konduktor sempurna dipasang tetap sedemikian sehingga sumbunya berimpit dengan sumbu $x$. Cakram berjari-jari $R$ dan tebal $h$ ($h \\ll R \\ll z$).\n{{fig:fig3g}}",
+  "Tentukan pergeseran posisi setimbang bola yang disebabkan oleh pengaruh cakram.",
+  "Tentukan perubahan relatif frekuensi osilasi bola, $\\Delta\\omega/\\omega_0$, yang disebabkan oleh pengaruh cakram.",
+  "Sekarang anggaplah resistivitas listrik bahan cakram adalah $\\rho$ (tidak nol).",
+  "Turunkan persamaan yang menggambarkan perubahan terhadap waktu momen dipol induksi cakram (yaitu persamaan yang menghubungkan momen dipol cakram $p$ dan laju perubahannya terhadap waktu $dp/dt$).",
+  "Dengan menganggap cakram sebagai kapasitor yang keping-kepingnya dihubungkan satu sama lain melalui sebuah resistor, tentukan waktu karakteristik rangkaian $RC$ ekuivalennya. Nyatakan jawaban Anda dalam resistivitas $\\rho$ bahan cakram.",
+  "Selanjutnya anggaplah waktu karakteristik yang diperoleh pada 2.2.4 jauh lebih kecil daripada periode osilasi bola.",
+  "Tuliskan hubungan antara $\\omega$ dan $\\rho$ yang menyatakan asumsi di atas.",
+  "Dalam kasus cakram berkonduktivitas ideal, osilasi bola tidak teredam. Pada resistivitas bahan cakram yang rendah, redaman osilasi juga seharusnya kecil, dan osilasi tersebut secara pendekatan dapat dianggap harmonik.",
+  "Dengan menggunakan pendekatan ini dan persamaan yang diturunkan pada 2.2.3, tentukan ungkapan momen dipol $p$ cakram dalam koordinat $x$ dan kecepatan $v$ bola.",
+  "Tentukan ungkapan gaya yang dikerjakan cakram pada bola. Tuliskan persamaan gerak bola.",
+  "Tentukan waktu redaman karakteristik osilasi bola.",
+  "Tunjukkan bahwa kehilangan energi mekanik bola sama dengan kalor yang dihasilkan di dalam cakram dalam selang waktu yang sama."
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "3": [
+  "**拉比振荡**——一个运动的二能级原子在一个无损耗微波腔内与一个经典单模振荡场相互作用。原子跃迁与腔场之间的失谐为 $\\Delta\\omega$，在相互作用绘景中描述原子–腔场系统的哈密顿量为：\n\n$$H_{\\mathrm{int}} = \\hbar\\frac{\\Delta\\omega}{2}\\sigma_3 - \\hbar\\frac{\\Omega_0}{2}\\sigma_1\\,, \\tag{41}$$\n\n其中 $\\sigma_3 = |e\\rangle\\langle e| - |g\\rangle\\langle g|$ 和 $\\sigma_1 = |e\\rangle\\langle g| + |g\\rangle\\langle e|$ 是泡利算符，$|e\\rangle$ 和 $|g\\rangle$ 分别表示原子的激发态和基态，$\\Omega_0$ 是拉比频率。\n\n假设原子初始处于基态，即 $|\\psi_0\\rangle = |g\\rangle$：",
+  "求演化后的态：\n\n$$|\\psi_t\\rangle = \\exp\\left(-i\\frac{H_{\\mathrm{int}}\\,t}{\\hbar}\\right)|\\psi_0\\rangle. \\tag{42}$$",
+  "然后，写出发现原子处于激发态的概率 $P_e(t) = |\\langle e|\\psi_t\\rangle|^2$ 的解析表达式，并在以下情形中对结果加以讨论：",
+  "当 $\\Delta\\omega = 0$ 时（共振）；",
+  "当 $\\Delta\\omega \\gg \\Omega_0$ 时（大失谐）。",
+  "若相互作用时间取为 $t = \\pi/\\Omega_0$（对应于一个 $\\pi$ 脉冲）且 $\\Delta\\omega \\neq 0$：",
+  "将 $P_e(t = \\pi/\\Omega_0)$ 写成量 $x = \\Delta\\omega/\\Omega_0$ 的函数，并求出第一个极小值出现处的值 $x > 0$。",
+  "**拉姆齐条纹**——现在考虑一个包含两个腔的装置，如图所示。\n\n{{fig:fig3}}\n\n原子与每个腔内的场之间的相互作用仍由哈密顿量 (41) 描述，而在两个腔之间自由演化期间，哈密顿量为（在相互作用绘景中）：\n\n$$H_{\\mathrm{free}} = \\hbar\\frac{\\Delta\\omega}{2}\\sigma_3. \\tag{43}$$\n\n我们还假设两个腔场具有相同的相位，并令其为零。原子在两个腔内的相互作用时间都取为 $\\tau = \\pi/(2\\,\\Omega_0)$，对应于一个 $\\frac{\\pi}{2}$ 脉冲，自由演化持续时间为 $T = \\xi\\tau$，其中 $\\xi \\in \\mathbb{N}$。\n\n若原子的初态仍为 $|\\psi_0\\rangle = |g\\rangle$，经过整个演化（腔 1 — 自由演化 — 腔 2）后的态为 $|\\psi_{\\mathrm{out}}\\rangle$：",
+  "证明发现原子处于激发态的概率 $\\tilde P_e = |\\langle e|\\psi_{\\mathrm{out}}\\rangle|^2$ 作为 $x = \\Delta\\omega/\\Omega_0$ 的函数可以写成：\n\n$$\\tilde P_e(x;\\xi) = g(x)\\,f_\\xi(x), \\tag{44}$$\n\n其中：\n\n$$g(x) = \\frac{4}{1+x^2}\\sin^2\\left(\\frac{\\pi}{4}\\sqrt{1+x^2}\\right),$$\n\n以及\n\n$$f_\\xi(x) = \\left[\\cos\\left(\\frac{\\pi}{4}\\xi x\\right)\\cos\\left(\\frac{\\pi}{4}\\sqrt{1+x^2}\\right) - \\frac{x}{\\sqrt{1+x^2}}\\sin\\left(\\frac{\\pi}{4}\\xi x\\right)\\sin\\left(\\frac{\\pi}{4}\\sqrt{1+x^2}\\right)\\right]^2,$$",
+  "证明在 $\\xi \\gg 1$ 的极限下，使 $\\tilde P_e(x_{\\mathrm{m}};\\xi) = 0$ 的最小值 $x_{\\mathrm{m}} > 0$ 按 $1/\\xi$ 标度。"
+ ]
+}

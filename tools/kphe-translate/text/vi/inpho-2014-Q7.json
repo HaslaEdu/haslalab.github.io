@@ -1,0 +1,15 @@
+{
+ "7": [
+  "**Giới hạn phân hạch Bohr-Wheeler:** Sử dụng mẫu giọt chất lỏng cho hạt nhân, năm 1939 Bohr và Wheeler đã thiết lập một giới hạn tự nhiên cho $Z^2/A$, vượt quá giới hạn đó các hạt nhân không bền đối với sự phân hạch tự phát, trong đó $Z$ và $A$ lần lượt là số nguyên tử (nguyên tử số) và số nuclôn. Trong bài toán sau, ta sẽ ước lượng giới hạn này.\n\nXét mẫu giọt chất lỏng của hạt nhân, trong đó tổng năng lượng của hạt nhân được coi là tổng của năng lượng bề mặt $U_A$ và năng lượng tĩnh điện $U_E$. $U_A$ có thể biểu diễn là $U_A = a_S R^2$, trong đó $a_S$ là một hằng số tỉ lệ có thứ nguyên và $R$ là bán kính của hạt nhân. Trong phần tiếp theo, ta coi hạt nhân có dạng cầu với bán kính $R = r_0 A^{1/3}$, trong đó $r_0 = 1.2\\ \\mathrm{fm}$ ($1\\ \\mathrm{fm} = 10^{-15}\\ \\mathrm{m}$). Xét trường hợp một hạt nhân có bán kính $R_0$, số khối $A$ và nguyên tử số $Z$ trải qua phản ứng phân hạch và vỡ thành hai hạt nhân con có bán kính $R_1$ và $R_2$ như trong hình dưới đây. Ta định nghĩa tỉ số khối lượng của sản phẩm phân hạch 1 và 2 là $f$. Giả sử khối lượng riêng và mật độ điện tích của hạt nhân mẹ và các hạt nhân con là như nhau.\n{{fig:fig7}}",
+  "Ước lượng khối lượng riêng của hạt nhân ($\\rho_n$), giả sử $m_p = m_n$.",
+  "Tổng năng lượng bề mặt của các hạt nhân con sau phân hạch có thể viết là $U_A^{\\mathrm{d}} = a_S R_0^2 \\alpha$. Tìm $\\alpha$ theo $f$.",
+  "Tìm tổng năng lượng tĩnh điện $U_E^{\\mathrm{p}}$ của hạt nhân mẹ theo các tham số đã cho và các hằng số phổ biến liên quan.",
+  "Tính $U_E^{\\mathrm{p}}$ (theo MeV) chỉ theo $Z$ và $A$.",
+  "Tìm tổng năng lượng tĩnh điện $U_E^{\\mathrm{d}}$ của các hạt nhân con ngay sau phân hạch, tức là tại thời điểm cho trong Hình (b).",
+  "$U_E^{\\mathrm{d}}$ có thể được rút gọn và viết theo $U_E^{\\mathrm{p}}$, tức là theo năng lượng tĩnh điện của hạt nhân mẹ, dưới dạng $U_E^{\\mathrm{d}} = \\beta U_E^{\\mathrm{p}}$, trong đó $\\beta$ chỉ phụ thuộc vào $f$. Tìm $\\beta$.",
+  "**Tính năng lượng bề mặt**\n\nNăng lượng $Q$ tỏa ra trong phân hạch được mô tả là hiệu năng lượng giữa các thời điểm cho trong Hình (a) và Hình (c), tức là hạt nhân mẹ và các hạt nhân sản phẩm cách nhau một khoảng rất lớn. Tìm biểu thức của $a_S$ theo {$Q$ (theo MeV), $Z$, $A$, $\\alpha$, $\\gamma$}, trong đó $A$ và $Z$ là của hạt nhân mẹ. Ở đây $\\gamma$ chỉ phụ thuộc vào $f$.",
+  "Giả sử biểu thức trên nghiệm đúng, hãy tính $a_S$ (theo đơn vị $\\mathrm{MeV/fm^2}$) cho phản ứng sau có giá trị $Q$ bằng $173.2\\ \\mathrm{MeV}$:\n$${}^{1}_{0}n + {}^{235}_{92}\\mathrm{U} \\to {}^{141}_{56}\\mathrm{Ba} + {}^{92}_{36}\\mathrm{Kr} + 3\\left({}^{1}_{0}n\\right)$$",
+  "**Giới hạn $Z^2/A$ tổng quát**\n\nĐiều kiện để xảy ra phân hạch có thể biểu diễn là $\\dfrac{Z^2}{A} > C$, trong đó $C$ phụ thuộc vào $a_S$ và $f$. Tìm $C$.",
+  "Giả sử $a_S$ là một hàm hằng của $f$, sử dụng giá trị của $a_S$ thu được ở phần f(ii), hãy tính giá trị nhỏ nhất của $C$."
+ ]
+}

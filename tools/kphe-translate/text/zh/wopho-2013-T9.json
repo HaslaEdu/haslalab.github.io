@@ -1,0 +1,5 @@
+{
+ "9": [
+  "**引言。** 与普通灯泡相比，发光二极管（LED）的发光效率非常高。原因是普通灯的光谱能量分布接近黑体辐射，在这种情况下可以说光子与黑体处于热平衡。于是，黑体在单位面积、单位时间、单位频率间隔内辐射的总能量由普朗克定律给出：\n$$I = \\frac{2\\pi h}{c^2}\\frac{\\nu^3}{e^{h\\nu/kT} - 1},$$\n其中 $\\nu$ 为频率，$h = 6.626\\times 10^{-34}\\ \\mathrm{J\\cdot s}$ 为普朗克常量，$c = 2.997\\times 10^{8}\\ \\mathrm{m/s}$ 为光速，$k = 1.38\\times 10^{-23}\\ \\mathrm{J\\cdot K^{-1}}$ 为玻尔兹曼常量，$T$ 为温度；注意\n$$\\int_0^\\infty I\\,d\\nu = \\sigma T^4,$$\n其中 $\\sigma = 5.678\\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$ 是斯特藩-玻尔兹曼常量。对于黑体辐射，大量能量因辐射不可见光而被浪费。而 LED 可以制造得几乎只辐射可见光。\n\n在最近的实验 $^{1}$ 中，有报道称已经制造出效率高于 $100\\%$ 的 LED。这里效率定义为辐射的光能与消耗的电能之比。\n\n**问题。** 基于合理的近似，求 LED 理论上可能达到的最高效率，假设：\n(a) LED 带有散热器，散热器保持在室温 $T_0 = 293\\ \\mathrm{K}$（通过与周围介质足够快的热交换）；\n(b) LED 发出的光的波长小于 $\\lambda_0 = 700\\ \\mathrm{nm}$\n(b) LED 发光部分的表面积为 $S = 1\\ \\mathrm{mm^2}$；\n(c) LED 的发光功率为 $P = 1\\ \\mu\\mathrm{W}$。\n\n$^{1}$ P. Santhanam et al, *Thermoelectrically Pumped Light-Emitting Diodes Operating above Unity Efficiency*, Phys. Rev. Lett. **108**, 097403 (2012)"
+ ]
+}

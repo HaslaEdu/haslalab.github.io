@@ -1,0 +1,40 @@
+{
+ "1": [
+  "Vom Punkt $A$ an einem Ufer eines Flusses der Breite $l$ setzt ein kleines Motorboot zum gegenüberliegenden Ufer über. Die Ufer des Flusses sind zueinander parallel. Die Strömungsgeschwindigkeit des Flusses ist überall gleich und beträgt $u$. Am gegenüberliegenden Ufer befindet sich auf derselben Senkrechten zu den Ufern wie der Punkt $A$ der Punkt $B$. Die Geschwindigkeit des Bootes relativ zum Wasser ist betragsmäßig konstant und beträgt $2u$, und ihr Vektor steht während der gesamten Überfahrt senkrecht auf der Geraden $BC$, wobei $C$ der Mittelpunkt des Bootes ist. Zu einem gewissen Zeitpunkt $t_1$ ist die Geschwindigkeit des Bootes relativ zum Ufer senkrecht zur Uferlinie.\n{{fig:fig1}}",
+  "In welche Richtung startete das Boot vom Punkt $A$: stromabwärts oder stromaufwärts? Begründen Sie Ihre Antwort.",
+  "Bestimmen Sie den Winkel $\\angle ABC$ zum Zeitpunkt $t_1$.",
+  "In welchem Abstand vom Punkt $B$ befindet sich das Boot, wenn es das gegenüberliegende Ufer erreicht?",
+  "In welchem Abstand vom Punkt $B$ befindet sich das Boot zum Zeitpunkt $t_1$?",
+  "Bestimmen Sie den Krümmungsradius der Bahn des Bootes im Bezugssystem des Ufers für zwei Fälle: a) im Moment der Abfahrt vom Punkt $A$; b) zum Zeitpunkt $t_1$."
+ ],
+ "2": [
+  "Auf der rauen horizontalen Oberfläche eines Tisches befindet sich ein System aus einem Prisma der Masse $m$, das mit einer leichten Rolle versehen ist, und einem Klotz der Masse $M = 2m$ (siehe Abbildung). Die Seitenfläche des Prismas ist glatt, und der Winkel zwischen der Fläche, auf der der Klotz liegt, und der Tischoberfläche beträgt $\\alpha$ ($\\sin\\alpha = 3/5$). An den Klotz ist ein leichter undehnbarer Faden gebunden, der über die Rolle geführt ist; an seinem anderen Ende greift eine horizontale Kraft $F$ an. Es ist bekannt, dass die Beschleunigung des Prismas nicht vom Betrag dieser Kraft abhängt.\n{{fig:fig2}}",
+  "Bestimmen Sie die möglichen Werte des Reibungskoeffizienten $\\mu$ zwischen dem Prisma und der Tischoberfläche.",
+  "Bestimmen Sie für jeden der in Teil 1 erhaltenen Werte von $\\mu$ die Beschleunigung $a$ des Prismas.",
+  "Die Fallbeschleunigung beträgt $g$. Das geneigte Fadenstück ist parallel zur linken Seitenfläche des Prismas. In der Achse der Rolle gibt es keine Reibung."
+ ],
+ "3": [
+  "In einem zylindrischen Gefäß, das senkrecht im Schwerefeld steht, befindet sich unter einem massiven horizontalen Kolben der Masse $m = 100\\ \\mathrm{kg}$ ein einatomiges ideales Gas. Über dem Kolben herrscht Vakuum. Der Kolben befindet sich im Gleichgewicht und kann sich praktisch reibungsfrei entlang der Gefäßwände bewegen. Der Kolben wird in dieser Gleichgewichtslage festgehalten, danach wird ein Gewichtsstück der Masse $M$ auf ihn gelegt. Dann wird der Kolben freigegeben. Bei der weiteren Bewegung des Kolbens mit dem Gewichtsstück ist sein minimaler Abstand $h_{\\min}$ vom Gefäßboden halb so groß wie der Anfangsabstand $h_0 = 1.0\\ \\mathrm{m}$. Bestimmen Sie:",
+  "die Masse $M$ des Gewichtsstücks;",
+  "den Betrag der maximalen Beschleunigung $a_{\\max}$ des Kolbens mit dem Gewichtsstück während der Bewegung;",
+  "den Betrag der maximalen Geschwindigkeit $v_{\\max}$ des Kolbens mit dem Gewichtsstück während der Bewegung.",
+  "Nach langer Zeit kam der Kolben zur Ruhe. Bestimmen Sie den Abstand $h$ vom Gefäßboden, in dem sich der Kolben im neuen thermodynamischen Gleichgewichtszustand befindet.",
+  "Die Wärmekapazität von Gefäß und Kolben ist vernachlässigbar klein, und es gibt keine Wärmeabgabe an die Umgebung. Während der Bewegung des Kolbens von der Ausgangslage bis zu seinem ersten Halt können die Prozesse im Gas als quasistatisch angesehen werden. Die Masse des Gases ist viel kleiner als die Masse des Kolbens. Die Fallbeschleunigung ist gleich $g = 10\\ \\mathrm{m/s^2}$ zu setzen."
+ ],
+ "4": [
+  "Aus einer dünnen ebenen nichtleitenden Platte wurden fünf Figuren unterschiedlicher Form und Größe ausgeschnitten. Jede von ihnen wurde mit einer konstanten, positiven und für alle Figuren gleichen Flächenladungsdichte geladen.\n\nDie erste Figur ist ein Quadrat mit der Seitenlänge $2a$, von dem an einer Ecke ein Quadrat mit der Seitenlänge $a$ abgeschnitten wurde (siehe Abb. 1). Der Betrag der elektrischen Feldstärke, die die Ladungen auf der Oberfläche dieser Figur im Punkt $O$ erzeugen, beträgt $E_0$.\n{{fig:fig4a}}",
+  "Wie groß ist das Verhältnis $E'/E_0$, wobei $E'$ der Betrag der elektrischen Feldstärke ist, die im Punkt $O'$ von der zweiten geladenen Figur erzeugt wird, die die Form eines Quadrats mit der Seitenlänge $2\\lambda a$ hat, von dem an einer Ecke ein Quadrat mit der Seitenlänge $\\lambda a$ abgeschnitten wurde (Abb. 2)? $\\lambda$ ist eine positive Zahl.\n{{fig:fig4b}}",
+  "Bestimmen Sie Betrag und Richtung des Feldstärkevektors $\\vec E_A$ des elektrischen Feldes, das im Punkt $A$ von der dritten geladenen Figur erzeugt wird, einem Quadrat mit der Seitenlänge $8a$, von dem an einer Ecke ein Quadrat mit der Seitenlänge $a$ abgeschnitten wurde (Abb. 3). Drücken Sie den Betrag des Vektors $\\vec E_A$ durch $E_0$ aus.\n{{fig:fig4c}}",
+  "Bestimmen Sie Betrag und Richtung des Feldstärkevektors $\\vec E_B$ des elektrischen Feldes, das im Punkt $B$ von der vierten geladenen Figur erzeugt wird, die die Form eines Viertelrings (Abb. 4) mit dem Innenradius $a$ und dem Außenradius $2a$ hat. Drücken Sie den Betrag des Vektors $\\vec E_B$ durch $E_0$ aus.\n{{fig:fig4d}}",
+  "Bestimmen Sie Betrag und Richtung des Feldstärkevektors $\\vec E_C$ des elektrischen Feldes, das im Punkt $C$ von der fünften geladenen Figur erzeugt wird, die die Form eines Trapezes (Abb. 5) mit einer Grundseite $a$ und der anderen $2a$ hat. Drücken Sie den Betrag des Vektors $\\vec E_C$ durch $E_0$ aus. Die Winkel an der längeren Grundseite des Trapezes sind in der Abbildung angegeben.\n{{fig:fig4e}}",
+  "Die Punkte $O$, $O'$, $A$, $B$ und $C$ liegen in derselben Ebene wie die jeweilige Figur."
+ ],
+ "5": [
+  "In einem unendlichen Stromkreis, von dessen Schaltbild ein Ausschnitt in der Abbildung gezeigt ist, enthält jede dreieckige Masche drei Quellen mit gleichem Innenwiderstand $r$, aber verschiedenen EMK ($\\mathscr{E}$, $2\\mathscr{E}$ und $3\\mathscr{E}$), wobei die Polung der Quellen mit derselben EMK periodisch wechselt (siehe Abbildung).\n{{fig:fig5}}",
+  "Wie groß sind die Potentialdifferenzen $(\\varphi_+ - \\varphi_-)$ zwischen Plus- und Minuspol jeder Quelle in diesem Stromkreis?",
+  "Bestimmen Sie die Stromstärken durch alle Quellen in diesem Stromkreis.",
+  "Welchen Widerstand $R_1$ zeigt ein Ohmmeter an, wenn es an Plus- und Minuspol einer Quelle mit der EMK $\\mathscr{E}$ in diesem Stromkreis angeschlossen wird? Welche Widerstände $R_2$ und $R_3$ zeigt das Gerät an, wenn man dasselbe mit den Quellen $2\\mathscr{E}$ bzw. $3\\mathscr{E}$ macht? Hängen die Anzeigen des Ohmmeters von der Polung seines Anschlusses ab?",
+  "Eine der Quellen mit der EMK $2\\mathscr{E}$ wird durch eine andere Quelle mit der EMK $\\mathscr{E}$ und dem Innenwiderstand $r/2$ ersetzt. Wie groß ist in diesem Fall die Stromstärke $I$ durch die ersetzte Quelle?",
+  "Die Größen $\\mathscr{E}$ und $r$ sind als bekannt anzusehen. Der Widerstand der Verbindungsleitungen kann vernachlässigt werden."
+ ]
+}

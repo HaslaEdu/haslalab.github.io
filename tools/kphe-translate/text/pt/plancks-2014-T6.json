@@ -1,0 +1,12 @@
+{
+ "6": [
+  "É possível clonar ovelhas, mas é possível clonar um estado quântico desconhecido?\n\nImagine que uma amiga lhe dá uma partícula no estado $|\\psi\\rangle$ sem dizer que estado ela está lhe dando. Você quer fazer uma cópia fiel desse estado, isto é, quer ter outra partícula exatamente no mesmo estado. A outra partícula está inicialmente em um estado $|s\\rangle$ que é independente de $|\\psi\\rangle$.\n\nPrimeiro, suponha que você tem uma máquina de cópia quântica descrita por uma evolução temporal unitária $U$, que atua da seguinte maneira sobre as duas partículas:\n\n$$U(|\\psi\\rangle_1|s\\rangle_2) = |\\psi\\rangle_1|\\psi\\rangle_2 \\tag{7}$$\n\nonde os índices se referem às partículas 1 e 2, respectivamente. Analogamente, se sua amiga lhe desse o estado $|\\phi\\rangle$, a ação da máquina de cópia seria\n\n$$U(|\\phi\\rangle_1|s\\rangle_2) = |\\phi\\rangle_1|\\phi\\rangle_2 \\tag{8}$$\n\nNota: você pode responder às questões 5 e 6 sem saber a resposta das questões 1-4.",
+  "Qual é o produto interno de $|\\psi\\rangle_1|\\psi\\rangle_2$ e $|\\phi\\rangle_1|\\phi\\rangle_2$?",
+  "Qual é o produto interno de $U(|\\psi\\rangle_1|s\\rangle_2)$ e $U(|\\phi\\rangle_1|s\\rangle_2)$?",
+  "Das igualdades acima, fica claro que os produtos internos das questões 1 e 2 devem ser iguais.",
+  "Que restrições isso impõe a $|\\psi\\rangle$ e $|\\phi\\rangle$?",
+  "Quais são as implicações para a clonagem de estados quânticos desconhecidos?",
+  "Podemos também tentar clonar estados usando processos não unitários, incluindo medições. A primeira ideia que vem à mente é medir o estado da partícula que queremos clonar e depois preparar várias outras partículas nesse mesmo estado. Considerando partículas de spin-1/2, mostre que isso funciona ou argumente por que não funciona.",
+  "Mostre que, se a clonagem quântica fosse possível, seria possível comunicar-se mais rápido que a luz.\nDica: considere um chamado par de Bell, com duas partículas de spin-1/2 no estado $(|{\\uparrow}\\rangle|{\\downarrow}\\rangle - |{\\downarrow}\\rangle|{\\uparrow}\\rangle)/\\sqrt{2}$. Alice (na Terra) possui uma das partículas, e Bob (em um planeta a anos-luz de distância), a outra."
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Un cilindro aislado térmicamente, cerrado herméticamente por ambos extremos, está en posición horizontal. Dentro del cilindro hay un émbolo vertical ligero y aislante térmico, de área $S$, que divide el cilindro en dos compartimentos. El émbolo puede moverse dentro del cilindro sin rozamiento. Los compartimentos están llenos de un gas ideal monoatómico a la presión $p_0$. En el primer compartimento se coloca un calentador a través del cual se puede suministrar calor, y en el segundo un intercambiador de calor que extrae calor del compartimento. Los módulos de las potencias de suministro y de extracción de calor son $q_1$ y $q_2$, respectivamente. El calentador y el intercambiador de calor se ponen en marcha simultáneamente.\n\nEn los apartados 1 y 2, suponga que los volúmenes iniciales de los compartimentos son iguales.",
+  "Determine la velocidad del émbolo en el instante inicial, inmediatamente después de poner en marcha el calentador y el intercambiador de calor.",
+  "Determine la velocidad del émbolo en el instante en que el émbolo divide el volumen del cilindro en la razón $2 : 1$, si los módulos de las potencias $q_1$ y $q_2$ son iguales y valen $q$.",
+  "Supongamos que inicialmente el émbolo divide el volumen del cilindro en la razón $3 : 1$, y que en el segundo compartimento (el menor) se instala, en lugar del intercambiador de calor, un calentador de potencia $q_2$. Determine la razón $q_2/q_1$ para la cual el émbolo permanece en reposo.",
+  "Todos los procesos deben considerarse cuasiestáticos (de equilibrio)."
+ ],
+ "2": [
+  "En un campo hay un hoyo del que sale volando una pequeña bola. Inmediatamente antes de salir, la velocidad de la bola es $\\vec v_0$ y está dirigida verticalmente hacia arriba. En el momento de salir, la bola choca de forma perfectamente elástica con una segunda bola idéntica que antes del choque estaba en reposo al nivel de la superficie del campo. Después del choque las bolas se mueven solo bajo la acción de la gravedad y caen en algún lugar del campo. El choque de las bolas con el campo es perfectamente inelástico.\n{{fig:fig2}}",
+  "Halle la distancia máxima posible $l_{\\max}$ entre los puntos de caída de las bolas.",
+  "Halle la distancia máxima posible $S_{\\max}$ desde el hoyo hasta el punto de caída de una de las bolas.",
+  "Considere horizontal la superficie del campo. Los tamaños del hoyo y de las bolas son pequeños comparados con $l_{\\max}$ y $S_{\\max}$."
+ ],
+ "3": [
+  "En una placa opaca grande de espesor $h$ se ha taladrado un orificio. Su superficie lateral tiene forma de tronco de cono con diámetros de las bases $d$ y $D = 4d$. El eje del orificio cónico es perpendicular a la placa, y la superficie lateral está plateada y refleja perfectamente la luz que incide sobre ella. Una pantalla plana está colocada paralela a la placa a una distancia $L$ de ella (véase la figura).\n{{fig:fig3}}\n\nEl sistema se ilumina con un haz de luz paralelo dirigido a lo largo del eje del cono.\n\nLos parámetros geométricos $h$, $D$ y $L$ están relacionados por $D \\ll h \\ll L$.",
+  "Dibuje la imagen observada en la pantalla. Señale en el dibujo todas las dimensiones geométricas características.\n\nSuponga que la luz llega a la pantalla solo a través del orificio de la placa.",
+  "Entre la placa y la pantalla se coloca una lente convergente ideal. La distancia focal de la lente es $F = L/2$. El eje óptico principal de la lente coincide con el eje del cono. La pantalla está en el plano focal de la lente. Suponga que todos los rayos que salen del orificio de la placa inciden sobre la lente.\n\nDibuje la imagen observada en la pantalla en este caso. Señale en el dibujo todas las dimensiones geométricas características.",
+  "Nota: No olvide dar las construcciones y los cálculos necesarios para determinar las dimensiones geométricas características, así como una justificación de la forma de la imagen observada en la pantalla."
+ ],
+ "4": [
+  "Dos semiesferas metálicas de radios $R$ y $R + d$ ($d \\ll R$), cuyos planos de base son horizontales y cuyos centros coinciden, están conectadas a una fuente cuya tensión $U$ puede variarse. La carga total de las semiesferas es nula. En el centro de las semiesferas, sobre un pequeño soporte dieléctrico, se coloca una carga puntual $q > 0$ de masa $m$; puede moverse sin rozamiento a lo largo de una varilla vertical en el sentido «hacia arriba». Inicialmente la tensión de la fuente es nula, y se aumenta lentamente. Se pueden despreciar los efectos de borde, y las cargas de las semiesferas pueden considerarse distribuidas uniformemente sobre sus superficies. La aceleración de caída libre es $g$.\n{{fig:fig4}}",
+  "Consideremos un problema auxiliar. Una semiesfera de radio $r$ está cargada uniformemente con densidad superficial de carga $\\sigma$. Una carga puntual $q$ se encuentra en el centro de la semiesfera. Halle la fuerza de interacción entre la carga y la semiesfera.",
+  "Volvamos al condensador semiesférico.",
+  "Halle la carga $Q$ de la semiesfera menor cuando la tensión de la fuente es $U$. Suponga que la carga puntual $q$ permanece en el centro de las semiesferas.",
+  "La tensión de la fuente se aumenta lentamente. Halle para qué carga de la semiesfera menor $Q_{\\max}$ empieza a moverse la carga $q$. ¿Cuál será en ese momento la tensión de la fuente $U_{\\max}$?",
+  "Halle la variación de la energía electrostática del sistema $\\Delta W_{\\text{эл}}$ cuando la tensión de la fuente se aumenta lentamente de $U_0 = 0\\ \\mathrm{V}$ a $U_{\\max}$.",
+  "Nota: Utilice la aproximación\n$$(1 + x)^n \\approx 1 + nx$$\npara $nx \\ll 1$."
+ ],
+ "5": [
+  "Sobre una superficie horizontal lisa, no lejos de una pared vertical, hay una estructura formada por dos discos y una varilla. Los discos están apoyados de plano sobre la superficie. La figura muestra una vista desde arriba.\n\nLa varilla está unida rígidamente al centro del disco 2 y no puede girar respecto a él. La varilla está unida al disco 1 mediante un ajuste apretado sobre una articulación lisa cuyo eje tiene un radio mucho menor que el radio de la varilla, por lo que el disco 1 puede girar libremente respecto a la varilla.\n{{fig:fig5}}\n\nLa varilla forma un ángulo $\\alpha = 30^\\circ$ con la normal a la pared. La varilla es rígida y sin peso. La longitud de la varilla es $L = 0.8\\ \\mathrm{m}$. Los radios de los discos son mucho menores que la longitud de la varilla. El radio de la varilla es mucho menor que los radios de los discos. Los discos son idénticos y homogéneos.\n\nA la estructura se le comunica una velocidad $v_0 = 2.5\\ \\mathrm{m/s}$ dirigida a lo largo de la varilla hacia la pared, y al cabo de cierto tiempo el disco 2 choca con la pared.",
+  "Demuestre que durante el choque las fuerzas ejercidas por la varilla sobre los discos pueden considerarse dirigidas a lo largo de la varilla.\n\nUtilice este hecho al responder a las preguntas siguientes, aunque no haya podido justificarlo.",
+  "Determine la velocidad angular de la varilla inmediatamente después de un choque perfectamente elástico del disco 2 con la pared (la pared es lisa).",
+  "Determine la velocidad angular de la varilla inmediatamente después de un choque perfectamente inelástico del disco 2 con la pared. El coeficiente de rozamiento entre el disco y la pared es $\\mu$. Considere dos valores del coeficiente de rozamiento: $\\mu_1 = 0.2$ y $\\mu_2 = 0.6$.",
+  "Nota: En un choque perfectamente inelástico la componente de la velocidad del disco 2 perpendicular a la pared se anula."
+ ]
+}

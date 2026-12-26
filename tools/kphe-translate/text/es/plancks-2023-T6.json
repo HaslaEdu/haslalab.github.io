@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Un cable coaxial (Figura 4a) consta de un conductor óhmico central de radio $a$, longitud $h$ y resistencia $R$, rodeado por un cilindro coaxial conductor perfecto de radio $b$; la región entre el conductor central y el cilindro exterior es espacio vacío.\n\n{{fig:fig6}}\n\nEl cable está conectado por un lado a una batería circular de espesor despreciable (Figura 4b); la región $r < a$ está al potencial $V$, y el potencial dentro de la batería disminuye radialmente hasta cero según\n\n$$\\phi(r) = \\frac{V}{\\ln\\frac{a}{b}}\\ln\\frac{r}{b}$$\n\nPor el otro lado, el cable está conectado a una resistencia de carga circular $R_L$, construida con un conductor óhmico, de espesor despreciable y de radios interior y exterior $a$ y $b$, respectivamente (Figura 4c). Considera las cuatro regiones\n\n| región 1 | región 2 | región 3 | región 4 |\n|---|---|---|---|\n| $0<r<a$, $0<z<h$ | $a<r<b$, $z=0$ | $a<r<b$, $z=h$ | $a<r<b$, $0<z<h$ |",
+  "Determina el campo eléctrico en cada una de las cuatro regiones y las densidades superficiales de carga en las fronteras que separan las cuatro regiones. Pista: resuelve la ecuación de Laplace en coordenadas cilíndricas (véase también la primera pista del problema 1) usando el método de separación de variables con constante de separación igual a $0$.",
+  "Determina el vector de Poynting en las regiones anteriores y discute los flujos de energía entre las distintas regiones.",
+  "Por último, supón $R = 0$, determina el momento lineal electromagnético del sistema y compáralo con los movimientos de las partes del sistema, si los hay."
+ ]
+}

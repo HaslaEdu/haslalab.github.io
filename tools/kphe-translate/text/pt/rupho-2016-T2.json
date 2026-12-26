@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Acima de uma superfície horizontal eleva-se uma colina esférica cujo perfil é um quarto de circunferência de raio $R$. Um pequeno disco de massa $m$ é colocado no topo da colina e recebe uma velocidade inicial horizontal $v_0$ (Figura 6). O coeficiente de atrito entre a colina e o disco depende do ângulo $\\alpha$ segundo a lei $\\mu = \\operatorname{tg}\\alpha$.\n{{fig:fig6}}",
+  "Após quanto tempo $\\tau$ o corpo atingirá a superfície horizontal, se ele desliza para baixo sem se separar da colina?",
+  "Qual é o trabalho $A_{\\text{тр}}$ realizado pela força de atrito até esse instante?",
+  "Para quais valores de $v_0$ o disco não se separará da superfície da colina?"
+ ],
+ "2": [
+  "Em um tubo de seção transversal $S$ escoa uma suspensão: um líquido que arrasta consigo pequenos grânulos compressíveis (Figura 7). No trecho em que a pressão é $p$, o volume de um grânulo é $V$, e no trecho com pressão reduzida $p - \\Delta p$, o volume de um grânulo é $V + \\Delta V$. O número de grânulos que atravessam qualquer seção transversal do tubo por unidade de tempo é $\\nu$. Encontre a massa de suspensão $\\mu$ que atravessa o tubo por unidade de tempo em escoamento estacionário, se não há atrito com as paredes do tubo e a velocidade do líquido e dos grânulos é a mesma em toda a seção transversal. Despreze a variação da densidade do líquido.\n{{fig:fig7}}"
+ ],
+ "3": [
+  "Como se sabe, à pressão atmosférica a água começa a congelar, e o gelo a derreter, à temperatura $t_0 = 0\\ ^\\circ\\mathrm{C}$. A pressões maiores que a atmosférica, a água pode permanecer na fase líquida também a temperaturas mais baixas. Um aumento de pressão de $133\\ \\mathrm{atm}$ reduz a temperatura de fusão do gelo em $1\\ ^\\circ\\mathrm{C}$. No estado inicial, água de massa $m_0 = 1\\ \\mathrm{kg}$ e uma quantidade muito pequena de gelo estão em equilíbrio em um invólucro adiabático sob a pressão $p_1 = 200\\ \\mathrm{atm}$. Em um processo adiabático, a pressão é reduzida lentamente até a atmosférica, $p_0 = 1\\ \\mathrm{atm}$.",
+  "Encontre a variação da massa de gelo $\\Delta m_{\\text{л}}$.",
+  "Encontre a variação do volume do sistema água + gelo.",
+  "Que trabalho o sistema realiza contra a pressão externa enquanto esta diminui de $p_1$ até $p_0$?",
+  "O calor específico da água é $c_{\\text{в}} = 4.2\\ \\mathrm{J/g}$, o do gelo é $c_{\\text{л}} = 2.1\\ \\mathrm{J/g}$. O calor latente específico de fusão do gelo é $q = 336\\ \\mathrm{J/g}$. As densidades da água e do gelo à pressão atmosférica: $\\rho_{\\text{в}} = 1\\ \\mathrm{g/cm^3}$, $\\rho_{\\text{л}} = 0.9\\ \\mathrm{g/cm^3}$.\n\nA compressibilidade da água é $G = -\\frac{1}{V}\\frac{\\Delta V}{\\Delta P} = 5\\cdot 10^{-10}\\ \\mathrm{Pa^{-1}}$; a compressibilidade do gelo é menor que a da água."
+ ],
+ "4": [
+  "Um circuito elétrico (Figura 8) é formado por 2016 elos compostos de diodos e resistores idênticos. A característica corrente–tensão de um diodo é mostrada na Figura 9; a tensão é $U_d = 1\\ \\mathrm{V}$. A resistência de cada resistor é $R = 1\\ \\Omega$. Uma tensão constante $U_0$ é aplicada à entrada do circuito.\n{{fig:fig8}}\n{{fig:fig9}}",
+  "Determine as correntes através dos diodos e através dos resistores para a tensão de entrada $U_0 = 4.4\\ \\mathrm{V}$.",
+  "Construa a característica corrente–tensão do circuito (a dependência da corrente $I_0$ em relação a $U_0$) no intervalo de $0\\ \\mathrm{V}$ a $3\\ \\mathrm{V}$.",
+  "Determine a tensão de entrada $U_0$ para a qual a corrente através do circuito é $I_0 = 14\\ \\mathrm{A}$."
+ ],
+ "5": [
+  "No circuito elétrico (Figura 10) todos os elementos podem ser considerados ideais. Inicialmente o capacitor de capacitância $C$ está descarregado. A chave $K$ é fechada e, depois, quando a taxa de variação da energia no capacitor atinge seu máximo, ela é aberta.\n{{fig:fig10}}",
+  "Encontre a potência $N$ desenvolvida pela fonte de tensão contínua no instante em que a chave é aberta.",
+  "Sejam as resistências dos resistores $R_1 = R_2 = R$. Nesse caso, a taxa de variação da energia no capacitor atinge seu máximo após o tempo $t_0 = CR\\ln\\sqrt{2}$ (esse tempo pode ser encontrado resolvendo a equação diferencial correspondente, que você não precisa resolver). Determine a quantidade de calor $Q$ liberada no circuito enquanto a chave $K$ está fechada."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Một ô tô chuyển động xuống một con đường dốc (nghiêng góc $\\theta$ so với phương ngang) với gia tốc $a$. Trong ô tô có một con lắc với dây dài $l$ và khối lượng $m$. Hãy tính chu kỳ dao động của con lắc trong ô tô này. Biểu diễn theo $l, a, g$ và $\\theta$.",
+  "Một xe tải ban đầu đứng yên được tăng tốc sang phải đến tốc độ $v_0$ trong thời gian $t$. Cơ năng có được từ sự biến đổi năng lượng hóa học của nhiên liệu; điều này thấy rõ qua lượng nhiên liệu trong xe giảm đi. Bây giờ xét sự kiện này trong một hệ quy chiếu chuyển động sang phải với tốc độ $\\frac{1}{2}v_0$. Theo người quan sát này, ban đầu xe chuyển động sang trái với vận tốc $-\\frac{1}{2}v_0$, và sau khoảng thời gian $t$ vận tốc của nó trở thành $\\frac{1}{2}v_0$ hướng sang phải. Đối với người quan sát này, cơ năng của xe không đổi, nhưng lượng xăng vẫn giảm. Theo người quan sát chuyển động này, năng lượng của xăng đã đi đâu?",
+  "Ở thùng sau của một xe tải có một thanh khối lượng $m$ và chiều dài $l$ tựa vào thành sau của xe. Góc giữa thanh và sàn xe là $\\theta$. Nếu sàn và thành xe đều nhẵn, xe tải cần có gia tốc bằng bao nhiêu để thanh không bị trượt? Biểu diễn theo $g$ và $\\theta$.",
+  "Một toa tàu chuyển động với vận tốc không đổi $v_0$. Bên trong toa có một con lắc như hình vẽ. Chiều dài con lắc là $R$, khối lượng $m$, và ban đầu con lắc đứng yên tại điểm A so với toa tàu. Xét 3 trường hợp:\n{{fig:fig1d}}",
+  "Nếu tại $t = 0$ tàu bắt đầu giảm tốc với gia tốc không đổi $a$, vật $m$ có thể đi lên tới điểm cao nhất C theo đường nét đứt trong hình không? Nếu có thể thì điều kiện là gì? (Hãy nhớ rằng $a$ không phải là tức thời mà tác dụng trong suốt thời gian.)",
+  "Nếu tại $t = 0$ tàu bắt đầu giảm tốc với gia tốc không đổi $a$, **chỉ** cho đến khi quả cầu tới được điểm B, thì giá trị nhỏ nhất của $a$ là bao nhiêu để quả cầu tới được điểm C? Biểu diễn theo $g$.",
+  "Nếu tại $t = 0$ tàu phanh gấp khiến vận tốc của nó lập tức bằng không, thì giá trị nhỏ nhất của $v_0$ là bao nhiêu để quả cầu tới được điểm cao nhất C? Biểu diễn theo $g$ và $R$."
+ ],
+ "2": [
+  "Hai hạt cườm, mỗi hạt khối lượng $m$, được đặt ở đỉnh của một vòng tròn nhẵn (không ma sát) khối lượng $M$ và bán kính $R$; vòng đặt thẳng đứng trên sàn. Các hạt cườm được tác động một nhiễu loạn rất nhỏ khiến chúng trượt xuống, một hạt sang trái và hạt kia sang phải (xem hình). Hãy xác định giá trị nhỏ nhất của $\\frac{m}{M}$ để vòng bị nhấc lên / không còn chạm sàn trong quá trình chuyển động.\n{{fig:fig2a}}",
+  "Hãy quan sát hình dưới đây.\n{{fig:fig2b}}\n\nMột khối vật khối lượng $m$ và một hình trụ khối lượng $M$ được nối với nhau bằng một lò xo có độ cứng $k$. Giữa khối vật (trong đề in là 'khối $M$') và sàn không có ma sát, nhưng giữa hình trụ và sàn có ma sát lớn, nên hình trụ lăn **không trượt**. Chiều dài ban đầu của lò xo là $L$. Ban đầu hình trụ được kéo ra xa $m$ sao cho chiều dài lò xo tăng thêm $A$. Ban đầu toàn bộ hệ đứng yên; sau đó hình trụ được thả ra. Hãy tính gia tốc khối tâm của hệ. Biểu diễn theo $k, A, m$ và $M$."
+ ],
+ "3": [
+  "Sáu thanh giống hệt nhau (mỗi thanh khối lượng $m$, chiều dài $l$, momen quán tính $= ml^2/12$) được nối với nhau tạo thành một hình lục giác. Hình lục giác nằm trên một mặt nhẵn. Các khớp nối (A, B, C, D, E và F) chuyển động tự do. Tại $t = 0$, thanh FA chịu một xung lực $I$ khiến FA chuyển động với vận tốc $v_1$. Vì xung lực được tác dụng đúng vào trung điểm thanh FA nên toàn bộ hệ chuyển động đối xứng (FA và CD luôn song song với trục $x$).\n{{fig:fig3}}\n\nCốt lõi của bài này là tính phản ứng tức thời của hệ tại $t = 0$ (góc $\\theta = 60^\\circ$). Bạn được yêu cầu tính giá trị của $v_2$ biểu diễn theo $v_1$. Việc tính vận tốc này sẽ dễ dàng hơn nếu làm theo các bước dưới đây.",
+  "Giả sử: vận tốc của thanh FA $= v_1$\nvận tốc của thanh CD $= v_2$.\n\nHãy tính vận tốc của điểm B ($v_{Bx}$ và $v_{By}$) theo $v_1$ và $v_2$. (3 điểm)\n\nTừ kết quả này, hãy tính thêm vận tốc khối tâm của các thanh AB và BC: $v_{AB,x}$; $v_{AB,y}$; $v_{BC,x}$; và $v_{BC,y}$, cũng theo $v_1$ và $v_2$. (4 điểm)\n\nHãy tính thêm hệ thức giữa $\\omega = \\frac{d\\theta}{dt}$ và $v_1, v_2$ và $l$. (2 điểm)",
+  "Tại mỗi khớp nối A, B, C, D, E và F xuất hiện một xung lực để đáp lại xung lực $I$. Xung lực tại điểm A được viết theo các phương $x$ và $y$: $I_{A,x}$ và $I_{A,y}$. Tương tự cho các điểm B, C, D, E và F. Do tính đối xứng, bạn chỉ cần xét các điểm A, B và C. Hãy vẽ hướng của các xung lực trên các thanh FA, AB, BC và CD.",
+  "Hãy viết phương trình chuyển động của thanh FA (chỉ chuyển động theo phương $y$).",
+  "Hãy viết các phương trình chuyển động của thanh AB (theo các phương $x$ và $y$ và cả chuyển động quay).",
+  "Hãy viết các phương trình chuyển động của thanh BC (theo các phương $x$ và $y$ và cả chuyển động quay).",
+  "Hãy viết phương trình chuyển động của thanh CD (chỉ chuyển động theo phương $y$)."
+ ],
+ "4": [
+  "Trên một mặt phẳng nghiêng góc $\\beta$ so với phương ngang, người ta lắp rất nhiều bánh xe hình trụ khối lượng $m$ và bán kính $r$. Bề mặt các bánh xe được phủ cao su, và khoảng cách giữa các bánh xe là $d$. Một khối vật khối lượng $M$ được thả từ đỉnh mặt phẳng nghiêng và trượt xuống trên đó. Giả sử kích thước của khối vật lớn hơn nhiều so với $d$. Do lớp phủ cao su nên có ma sát giữa khối vật và các bánh xe. Sau một thời gian khối vật $M$ đạt tới vận tốc giới hạn (khi đạt vận tốc giới hạn, khối vật $M$ trượt xuống với vận tốc không đổi).\n{{fig:fig4}}\n\nHãy tính vận tốc giới hạn của vật $M$. Biểu diễn theo $d, M, m, g$ và $\\beta$.\n\nGợi ý: dùng phương trình năng lượng."
+ ],
+ "5": [
+  "Hãy quan sát hình dưới đây.\n{{fig:fig5}}\n\nHai quả tạ đôi chuyển động lại gần nhau, mỗi quả có tốc độ $v$. Mỗi quả tạ đôi gồm 2 vật khối lượng $m$ cách nhau một khoảng $2l$, nối bởi một thanh không khối lượng. Ban đầu không quả nào quay cả. Tại $t = 0$ chúng va chạm hoàn toàn đàn hồi.",
+  "Hãy mô tả sự tiến triển của hệ sau va chạm này.",
+  "Giả sử va chạm xảy ra tại điểm có tọa độ $(0,0)$. Hãy vẽ phác đồ thị vị trí $y(x)$ của từng vật (cả bốn vật)."
+ ]
+}

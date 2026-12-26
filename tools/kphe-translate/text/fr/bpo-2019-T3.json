@@ -1,0 +1,13 @@
+{
+ "3": [
+  "Un homme se trouve en un point $A$ dans un champ, à une distance $l_1 = 600\\ \\mathrm{m}$ de la route $BC$. Dans le champ sa vitesse est $v_1 = 1\\ \\mathrm{m/s}$, tandis que sur la route $BC$ elle est $v_2 = 2\\ \\mathrm{m/s}$. Il peut marcher dans le champ le long de $AD$ et sur la route le long de $DC$ afin d'atteindre la destination finale $C$. La distance entre $B$ et $C$ est $l_2 = 800\\ \\mathrm{m}$. Votre tâche finale est de trouver son itinéraire, de sorte qu'il atteigne la destination en un temps le plus court possible, et de déterminer la durée écoulée. Pour cela, il faut trouver la coordonnée du point $D$, c'est-à-dire la distance $x = BD$. Nous allons vous guider à travers plusieurs étapes pour mener à bien cette tâche.\n{{fig:fig3}}",
+  "Trouver l'expression de la durée $t_1$ du mouvement dans le champ (trajet $AD$) en fonction de $x$.",
+  "Trouver l'expression de la durée $t_2$ du mouvement sur la route (trajet $DC$) en fonction de $x$.",
+  "Trouver l'expression de la durée totale $t$ en fonction de $x$.",
+  "Soient $t = t_0$ et $x = x_0$ vos solutions pour la durée totale $t$ et la position $x$. Remplacez-les dans votre expression principale de la durée totale. Par des manipulations algébriques élémentaires (élévation au carré, etc.), vous devez éliminer toutes les racines carrées et toutes les fractions de votre expression.",
+  "Maintenant, si la solution pour $x$ diffère un tout petit peu de la vraie solution $x_0$ (autrement dit, si l'on place le point $D$ un peu plus près de $B$ ou de $C$), alors la solution pour $t$ diffère aussi un tout petit peu de la vraie solution $t_0$. Il faut donc « secouer » les solutions pour voir si ce sont vraiment les bonnes. Pour cela, nous vous proposons d'ajouter de petits déplacements temporel et spatial (perturbations) $\\Delta t$ et $\\Delta x$, c'est-à-dire de mettre $t_0 + \\Delta t$ et $x_0 + \\Delta x$ à la place de $t_0$ et $x_0$ dans l'expression principale obtenue à l'étape précédente.",
+  "Réécrire l'expression de l'étape précédente en négligeant tous les termes contenant des produits très petits, tels que $\\Delta t\\cdot\\Delta t$, $\\Delta t\\cdot\\Delta x$ et $\\Delta x\\cdot\\Delta x$.",
+  "À l'aide du résultat de l'étape précédente, exprimer le rapport entre les petits déplacements temporel et spatial $\\Delta t$ et $\\Delta x$, c'est-à-dire exprimer la grandeur $\\Delta t/\\Delta x$.",
+  "Votre dernière tâche dans ce problème est de calculer l'itinéraire et la durée totale. Pour cela, posez $\\Delta t/\\Delta x$ égal à zéro ; à l'aide de certaines étapes précédentes, vous serez alors en mesure d'obtenir $x_0$ et $t_0$."
+ ]
+}

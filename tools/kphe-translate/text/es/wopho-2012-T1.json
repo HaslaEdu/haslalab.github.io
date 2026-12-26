@@ -1,0 +1,25 @@
+{
+ "1": [
+  "En esta pregunta investigaremos varios aspectos de una hipotética máquina voladora aerostática a la que llamaremos globo electrostático. La idea consiste en tomar una lámina metálica conductora de la electricidad y darle forma de esfera de radio $R$ (considere que la lámina carece prácticamente de peso y posee suficiente resistencia estructural). A continuación se hace el vacío completo en su interior y, para equilibrar la presión atmosférica, se carga el globo con una carga electrostática adecuada $Q$. La fuerza de empuje surgirá del principio de Arquímedes, igual que ocurre con un globo aerostático convencional de aire caliente, y la máquina podrá transportar una carga útil de masa $M$.\\n\\n**Problemas**\\n\\nPara obtener la puntuación completa, dé un razonamiento conciso de sus respuestas.",
+  "Para un globo de radio $R$ y carga total $Q$, encuentre",
+  "la densidad superficial de carga $\\sigma$,",
+  "el campo eléctrico $\\mathbf{E}(\\mathbf{r})$ en todo el espacio,",
+  "el potencial $V$ respecto al infinito,",
+  "la energía $W$ necesaria para cargar la esfera.",
+  "Tome la permitividad del aire circundante igual a la unidad.",
+  "Encuentre qué densidad superficial de carga $\\sigma$ compensará exactamente la presión atmosférica $P$. Puede proceder de la siguiente manera:",
+  "Considere un pequeño elemento de una superficie conductora cargada cualquiera. Demuestre que el campo eléctrico efectivo que actúa sobre el elemento es\\n\\n$$\\mathbf{E}_{\\mathrm{effective}} = \\frac{1}{2}(\\mathbf{E}_+ + \\mathbf{E}_-)$$\\n\\ndonde $\\mathbf{E}_+$ y $\\mathbf{E}_-$ son los campos eléctricos inmediatamente por encima y por debajo de la superficie conductora, respectivamente. (Sugerencia: trate por separado el campo eléctrico producido por el pequeño elemento y el producido por todas las demás cargas.)",
+  "Encuentre qué $\\sigma$ se necesita para que la fuerza electrostática expansiva equilibre la presión atmosférica compresiva.",
+  "Ahora tendremos en cuenta que el aire tiene una conductividad pequeña pero no nula $s$ (la inversa de la resistividad $\\rho = 1/s$), lo que hace que el globo se descargue con el tiempo.",
+  "Si el globo se carga inicialmente con $Q_0$ y se deja sin atender, encuentre cómo evolucionará su carga con el tiempo $Q = Q(t)$.",
+  "Suponga que instalamos un cargador que compensa la descarga debida al aire y mantiene la carga constante en $Q_0$. ¿Cuánta potencia $\\Pi$ consumirá? Exprésela como función únicamente del radio del globo $R$.",
+  "Todo el propósito del globo es transportar una carga útil de masa $M$ (en este problema desprecie la masa del propio globo). Encuentre cómo dependen de $M$ las siguientes magnitudes:",
+  "la carga total $Q$,",
+  "la energía $W$ [véase el Problema 1.(d)],",
+  "la potencia $\\Pi$ [Problema 3.(b)].",
+  "Considere un globo aerostático convencional de aire caliente. Suponga que es esférico. Un quemador de gas calienta el aire, de modo que su densidad disminuye dentro del globo y la fuerza de Arquímedes proporciona la flotación. Utilice razonamientos físicos y consideraciones prácticas para estimar cómo depende la potencia necesaria del quemador de la carga útil de masa $M$. Suponga que el volumen de la masa $M$ no contribuye a la fuerza de empuje. Comente qué tipo de tecnología es más adecuada para volar. Se dará crédito a cualquier respuesta bien razonada.",
+  "En la práctica cabe esperar que el globo electrostático no sea perfectamente hermético. En consecuencia, el vacío del interior se irá llenando lentamente con aire de la atmósfera. Podemos modelar la situación imaginando que en el globo hay pequeños agujeros con un área total $S \\ll R^2$. Suponga que el volumen de la masa $M$ no contribuye a la fuerza de empuje.",
+  "Sea $P_1$ la presión atmosférica y $P_2 \\ll P_1$ la presión dentro del globo. Encuentre la velocidad del gas $v_2$ cuando entra en el globo a través de algún pequeño agujero de la superficie. La temperatura de la atmósfera es $T_1$, el índice adiabático $\\gamma$ y la masa molar $\\mu$. [Sugerencias: utilice la ecuación de Bernoulli (conservación de la energía para un elemento de fluido). Suponga que el gas fluye lo bastante rápido como para no tener tiempo de intercambiar calor con el entorno.]",
+  "Instalamos una bomba que mantiene la presión del globo en $P_2 \\ll P_1$. Encuentre la potencia consumida por dicha bomba y exprésela como función de la carga útil $M$. Suponga que el tamaño del agujero de la bomba es igual a $S$, y que $P_2 = 0$."
+ ]
+}

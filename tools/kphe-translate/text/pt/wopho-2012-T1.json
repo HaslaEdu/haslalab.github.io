@@ -1,0 +1,25 @@
+{
+ "1": [
+  "Nesta questão investigaremos vários aspectos de uma máquina voadora aerostática hipotética, que chamaremos de balão eletrostático. A ideia é pegar uma folha metálica condutora de eletricidade e moldá-la em uma esfera de raio $R$ (considere a folha essencialmente sem peso e com resistência estrutural suficiente). Em seguida, faz-se vácuo completo em seu interior e, para equilibrar a pressão atmosférica, carrega-se o balão com uma carga eletrostática adequada $Q$. A força de empuxo surgirá do princípio de Arquimedes, tal como acontece com um balão de ar quente convencional, e a máquina será capaz de transportar uma carga útil de massa $M$.\\n\\n**Problemas**\\n\\nPara obter a pontuação máxima, apresente um raciocínio sucinto para suas respostas.",
+  "Para um balão de raio $R$ e carga total $Q$, determine",
+  "a densidade superficial de carga $\\sigma$,",
+  "o campo elétrico $\\mathbf{E}(\\mathbf{r})$ em todo o espaço,",
+  "o potencial $V$ em relação ao infinito,",
+  "a energia $W$ necessária para carregar a esfera.",
+  "Considere igual a um a permissividade do ar circundante.",
+  "Determine qual densidade superficial de carga $\\sigma$ contrabalança exatamente a pressão atmosférica $P$. Você pode proceder da seguinte maneira:",
+  "Considere uma pequena porção de uma superfície condutora carregada qualquer. Mostre que o campo elétrico efetivo que atua sobre essa porção é\\n\\n$$\\mathbf{E}_{\\mathrm{effective}} = \\frac{1}{2}(\\mathbf{E}_+ + \\mathbf{E}_-)$$\\n\\nem que $\\mathbf{E}_+$ e $\\mathbf{E}_-$ são os campos elétricos imediatamente acima e abaixo da superfície condutora, respectivamente. (Dica: trate separadamente o campo elétrico produzido pela pequena porção e aquele produzido por todas as demais cargas.)",
+  "Determine qual $\\sigma$ é necessário para que a força eletrostática que tende a expandir o balão equilibre a pressão atmosférica que tende a comprimi-lo.",
+  "Levaremos agora em conta que o ar tem uma condutividade $s$ pequena, mas não nula (o inverso da resistividade $\\rho = 1/s$), o que faz o balão se descarregar com o tempo.",
+  "Se o balão for inicialmente carregado com $Q_0$ e deixado sem intervenção, determine como sua carga evoluirá com o tempo, $Q = Q(t)$.",
+  "Suponha que instalemos um carregador que compensa a descarga através do ar e mantém a carga constante e igual a $Q_0$. Quanta potência $\\Pi$ ele consumirá? Expresse-a como função apenas do raio $R$ do balão.",
+  "A finalidade do balão é transportar uma carga útil de massa $M$ (neste problema, despreze a massa do próprio balão). Determine como as seguintes grandezas dependem de $M$:",
+  "a carga total $Q$,",
+  "a energia $W$ [veja o Problema 1.(d)],",
+  "a potência $\\Pi$ [Problema 3.(b)].",
+  "Considere um balão de ar quente convencional. Suponha que ele seja esférico. Um queimador a gás aquece o ar, de modo que sua densidade diminui no interior do balão e a força de Arquimedes fornece o empuxo. Use raciocínio físico e considerações práticas para estimar como a potência necessária do queimador depende da carga útil de massa $M$. Suponha que o volume da massa $M$ não contribui para a força de empuxo. Comente qual tipo de tecnologia é mais adequado para voar. Qualquer resposta bem fundamentada receberá pontuação.",
+  "Na prática, pode-se esperar que o balão eletrostático não seja perfeitamente hermético. Consequentemente, o vácuo em seu interior será lentamente preenchido com ar da atmosfera. Podemos modelar a situação imaginando que no balão há furos minúsculos com área total $S \\ll R^2$. Suponha que o volume da massa $M$ não contribui para a força de empuxo.",
+  "Seja $P_1$ a pressão atmosférica e $P_2 \\ll P_1$ a pressão no interior do balão. Determine a velocidade $v_2$ do gás quando ele entra no balão através de algum furo minúsculo na superfície. A temperatura da atmosfera é $T_1$, o índice adiabático é $\\gamma$ e a massa molar é $\\mu$. [Dicas: use a equação de Bernoulli (conservação da energia para um elemento de fluido). Suponha que o gás escoa rápido o suficiente para não ter tempo de trocar calor com o meio.]",
+  "Instalamos uma bomba que mantém a pressão no balão em $P_2 \\ll P_1$. Determine a potência consumida por essa bomba e expresse-a como função da carga útil $M$. Suponha que a área de abertura da bomba seja igual a $S$ e que $P_2 = 0$."
+ ]
+}

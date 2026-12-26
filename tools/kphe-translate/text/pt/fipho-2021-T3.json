@@ -1,0 +1,24 @@
+{
+ "3": [
+  "Uma carga puntiforme $Q$ está fixa dentro de uma esfera oca não condutora de raio $R$, em seu ponto mais baixo. Uma pequena bola (cujo raio é muito menor que o raio da esfera) de massa $m$ e carga $q$, sobre a qual também atua a gravidade, pode se mover ao longo da superfície interna da esfera sem atrito. Os sinais das cargas são iguais. A posição da bola na superfície interna da esfera é determinada pelo ângulo $\\theta$ medido a partir da vertical.\n{{fig:fig3}}\n\nOs efeitos de polarização e o atrito podem ser desprezados.\n\nPara reduzir os cálculos algébricos e simplificar as fórmulas, introduzimos um parâmetro adimensional:\n\n$$f = \\frac{Qq}{16\\pi\\varepsilon_0 R^2}\\frac{1}{mg}, \\tag{1}$$\n\nque é a razão entre a força eletrostática entre as cargas (quando a bola está no ponto mais alto) e o peso da bola.",
+  "**Parte 1. Características gerais**",
+  "Escreva a expressão da energia potencial total $U(\\theta)$ da bola à medida que ela se move a partir do ponto mais alto, em função do ângulo $\\theta$. Suponhamos que a energia potencial total da bola no ponto mais alto seja zero. Expresse sua resposta em termos de $m, g, R, f$.",
+  "Escreva a expressão dos valores absolutos dos torques devidos à gravidade $M_g(\\theta)$ e à força eletrostática $M_e(\\theta)$ em relação ao centro da esfera, em função do ângulo $\\theta$. Expresse sua resposta em termos de $m, g, R, f$.",
+  "Na folha de resposta, trace os gráficos esquemáticos dos valores absolutos dos torques $M_g(\\theta)$ e $M_e(\\theta)$ que atuam sobre a bola em função do ângulo de desvio $\\theta$ para $f = 1.0$, $f = 2.0$, $f = 3.0$.",
+  "Na folha de resposta, trace os gráficos esquemáticos da energia potencial total $U(\\theta)$ da bola em função do ângulo de desvio $\\theta$ para $f = 1.0$, $f = 2.0$, $f = 3.0$.",
+  "Observação. Ao construir os gráficos esquemáticos, não é necessário fazer cálculos numéricos: indique os intervalos de crescimento e decrescimento e a presença de extremos.",
+  "Calcule para que valores do parâmetro $f$ a bola não se desprenderá da superfície interna da esfera durante o movimento.",
+  "Calcule para que valores do parâmetro $f$ a bola pode estar em uma posição de equilíbrio estável no ponto mais alto da esfera.",
+  "**Parte 2. O movimento da bola para $f = 1$**\n\nDeu-se à bola móvel uma carga elétrica tal que o parâmetro adimensional passou a ser $f = 2$. Inicialmente, a bola repousa no ponto mais alto da esfera e então começa a deslizar ao longo de sua superfície interna.",
+  "Determine o ângulo de desvio máximo $\\theta_{\\max}$ da bola durante o movimento.",
+  "Determine em que ângulo $\\bar\\theta$ a bola pode estar em uma posição de equilíbrio estável.",
+  "Em que ângulos $\\theta$ a bola pode se mover ao longo da circunferência horizontal dentro da esfera?",
+  "**Parte 3. O movimento da bola para $f = 2$**\n\nDeu-se à bola móvel uma carga elétrica tal que o parâmetro adimensional passou a ser $f = 2$. Inicialmente, a bola repousa em um certo ponto dentro da esfera, desviado de um pequeno ângulo $\\theta_0$. A bola é solta sem velocidade inicial e começa a oscilar no plano vertical.",
+  "Determine como o período de oscilação da bola depende do ângulo de desvio inicial $\\theta_0$.",
+  "Observação. Você deve obter uma fórmula que pode conter um coeficiente de proporcionalidade adimensional desconhecido.",
+  "**Parte 4. O movimento da bola para $f = 3$**\n\nDeu-se à bola móvel uma carga elétrica tal que o parâmetro adimensional passou a ser $f = 3$. Inicialmente, a bola repousa no ponto mais alto da esfera, e então recebeu uma pequena velocidade inicial $v_0$ dirigida ao longo da superfície da esfera.",
+  "Determine o período das pequenas oscilações da bola.",
+  "Quando a bola estava em seu ponto mais baixo, onde sua velocidade era zero, recebeu, por um empurrão instantâneo, uma certa velocidade horizontal $v_1$ ao longo da superfície interna da esfera.",
+  "Para que valor de $v_1$ a bola se moverá ao longo da circunferência horizontal?"
+ ]
+}

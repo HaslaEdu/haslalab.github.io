@@ -1,0 +1,38 @@
+{
+ "1": [
+  "Eine Kreisscheibe (Masse $M$, Radius $a$) hängt an einem reibungsfreien waagerechten Gelenk / einer Symmetrieachse durch den Mittelpunkt $O$ der Scheibe (siehe Abbildung). Ein Käfer $K$ der Masse $m$ krabbelt mit konstanter Geschwindigkeit $u$ am Rand der Scheibe entlang. Die Scheibe wird zunächst in Ruhe gehalten und in dem Moment losgelassen, in dem sich der Käfer am tiefsten Punkt des Randes befindet. Bestimmen Sie die minimale Geschwindigkeit $u$, die nötig ist, damit der Käfer schließlich den höchsten Punkt des Randes erreicht.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Eine Ecke besteht aus einer Wand und einem Boden, die den Winkel $\\theta$ bilden, wie in der Abbildung unten gezeigt. Eine Hantel besteht aus zwei gleichen Kugeln der Masse $m$, die durch einen masselosen Stab der Länge $d$ verbunden sind. Die Hantel ist wie in der Abbildung platziert und befindet sich im Gleichgewicht. Die Fallbeschleunigung ist $g$; behandeln Sie die Kugeln als Massenpunkte. Vernachlässigen Sie alle Reibungskräfte.\n{{fig:fig2}}\n\nBestimmen Sie:",
+  "$\\sin\\theta$ in Abhängigkeit von $\\delta = r_c/d$;",
+  "$\\sin\\theta$ für den Fall $\\delta = r_c/d$;",
+  "den Betrag jeder der Kräfte, die die Hantel auf die Wand und auf den Boden ausübt (ausgedrückt durch $\\delta, m$ und $g$);",
+  "die Art des Gleichgewichts des Hantelsystems."
+ ],
+ "3": [
+  "Betrachten Sie ein massives Rad der Masse $M$, mit dem Radius $a$ und dem Trägheitsmoment $I$ bezüglich der Radachse durch seinen Schwerpunkt (siehe Abbildung). Das Rad dreht sich mit konstanter Winkelgeschwindigkeit $\\omega_0$ um seine Achse und wird dann aufrecht auf einem waagerechten Boden losgelassen, sodass es während der Zeit $\\tau$ rutscht und danach ohne zu rutschen zu rollen beginnt. Der Reibungskoeffizient zwischen Rad und Boden ist $\\mu$.\n{{fig:fig3}}",
+  "Bestimmen Sie $\\tau$ und die Geschwindigkeit $v$ des Schwerpunkts des Rades, wenn es rollt. Skizzieren Sie die Graphen der wirkenden Kraft $F$, der Geschwindigkeit $v$ und der Winkelgeschwindigkeit $\\omega$ in Abhängigkeit von der Zeit $t$.",
+  "Angenommen, das Rad aus Teil (a) hat außer der Winkelgeschwindigkeit $\\omega_0$ eine Anfangsgeschwindigkeit $v_0$ des Schwerpunkts, sodass es genau bei $t = \\tau$ zu rollen beginnt, ohne zu rutschen. Bestimmen Sie dieses $\\tau$ und die Schwerpunktsgeschwindigkeit $v(\\tau)$. Berechnen Sie die kinetische Energie, die zur Überwindung der Reibung verloren geht, bis kein Rutschen mehr auftritt.",
+  "Betrachten Sie nun das Rad aus Teil (a) mit der Anfangsgeschwindigkeit $v_0$ des Schwerpunkts und der Winkelgeschwindigkeit $-\\omega_0$. In diesem Fall rutscht das Rad zunächst während der Zeit $\\tau$ und rollt dann ohne zu rutschen. Bestimmen Sie dieses $\\tau$ und die Schwerpunktsgeschwindigkeit $v(\\tau)$."
+ ],
+ "4": [
+  "Ein Planet der Masse $m$ umkreist die Sonne der Masse $M$. Eine Staubwolke der Dichte $\\rho$ ist gleichmäßig im Raum verteilt, auch zwischen dem Planeten und der Sonne. Die Gravitationskonstante ist $G$; die Wirkungen von Reibung und von Stößen zwischen Staubteilchen und dem Planeten können vernachlässigt werden.\n{{fig:fig4a}}",
+  "Zeigen Sie, dass die Staubwolke zur Gravitationskraft des Planeten in Richtung Sonne eine Kraft hinzufügt, die proportional zum Abstand $r$ zwischen Planet und Sonne ist, in der Form $F' = kmr$. Bestimmen Sie die Konstante $k$.",
+  "Betrachten Sie den Fall, dass sich der Planet mit konstantem Drehimpuls $L$ bewegt. $L$ ist auch der Drehimpuls, wenn sich der Planet auf einem Kreis mit dem Radius $r_0$ bewegt. Bestimmen Sie die radiale Bewegungsgleichung des Planeten, die $r_0, L, G, M, m$ und $k$ miteinander verknüpft.",
+  "Bestimmen Sie die Umlaufdauer des Planeten um die Sonne unter der Annahme einer Kreisbahn. Drücken Sie das Ergebnis durch $L, m$ und $r_0$ aus.",
+  "Zu einem bestimmten Zeitpunkt erfährt der Planet eine kleine radiale Auslenkung, sodass seine Bahn gestört wird. Zeigen Sie, dass der Planet in radialer Richtung eine harmonische Schwingung ausführt.",
+  "Nehmen Sie an, dass $F'$ klein gegenüber der Anziehung durch die Sonne ist. Zeigen Sie, dass die Bahn des Planeten eine „präzedierende Ellipse“ ist.\nHinweis: Eine präzedierende Ellipse ist eine Bewegung, deren Grundform eine Ellipse ist, deren Achse sich aber zusätzlich dreht (siehe Abbildung unten). Sie müssen die Ellipsengleichung zur Lösung dieser Aufgabe nicht verwenden.\n{{fig:fig4e}}",
+  "Bestimmen Sie die Zeit, die der Planet braucht, um zum ersten Mal zu seinem Ausgangspunkt (dem Punkt vor der Auslenkung) zurückzukehren. Drücken Sie das Ergebnis durch $L, m, k$ und $r_0, g$ aus.",
+  "Dreht sich die Achse der Ellipse bei der präzedierenden Ellipsenbewegung in dieselbe Richtung wie die Winkelgeschwindigkeit des Planeten oder in die entgegengesetzte Richtung? Begründen Sie."
+ ],
+ "5": [
+  "Eine Vollkugel mit dem Radius $R$ trägt eine Gesamtladung $Q$ mit homogener Ladungsdichte. Ein Elektron mit der Ladung $-e$ und der Masse $m$ bewegt sich frei innerhalb und außerhalb der Kugel. Das Elektron bewegt sich auf einer Kreisbahn im Abstand $r$ vom Mittelpunkt der Kugel. Bei seiner Bewegung wird das Elektron durch die Zentripetalkraft beschleunigt, daher wird eine Strahlung $P$ ausgesandt, die sich schreiben lässt als\n$$P = C\\xi a^n$$\nwobei $C$ eine dimensionslose Konstante mit dem Wert $C = 1/6\\pi$ ist, $\\xi$ eine physikalische Konstante, die eine Funktion der Ladung $Q$, der Lichtgeschwindigkeit $c$ und der elektrischen Feldkonstante $\\varepsilon_o$ ist, $a$ die Beschleunigung der Ladung und $n$ eine dimensionslose Konstante. Diese Gleichung ist als Larmor-Formel bekannt.\n{{fig:fig5}}\n\nVernachlässigen Sie in den folgenden Fragen zunächst die Strahlung.",
+  "Es sei $r < R$; bestimmen Sie die Periode $T$ der Bahnbewegung des Elektrons (ausgedrückt durch $r, R, Q, e, m$ und $\\varepsilon_o$).",
+  "Es sei $r > R$; bestimmen Sie die Periode $T$ der Bahnbewegung des Elektrons (ausgedrückt durch $r, R, Q, e, m$ und $\\varepsilon_o$).",
+  "Nehmen Sie an, dass das Elektron bei $r = 2R$ in Ruhe ist; bestimmen Sie die Geschwindigkeit des Elektrons, wenn es den Mittelpunkt der geladenen Kugel durchläuft (ausgedrückt durch $R, Q, e, m$ und $\\varepsilon_o$).\n\nNun wird die Strahlung nicht vernachlässigt.",
+  "Bestimmen Sie den Ausdruck $\\xi(q, c, \\varepsilon_0)$ und $n$ und damit die obige Larmor-Formel $P$ (ausgedrückt durch $R, Q, e, m$ und $\\varepsilon_o$).\n\nNehmen Sie an, dass die Bahn nach der Abstrahlung kreisförmig bleibt und sich ihr Radius um $|\\Delta r| \\ll r$ ändert.",
+  "Es sei [r] $< R$; bestimmen Sie die Änderung $\\Delta r$ des Bahnradius während eines Umlaufs (ausgedrückt durch $r, R, Q, e, m, \\varepsilon_o$ und $c$).",
+  "Es sei [r] $> R$; bestimmen Sie die Änderung $\\Delta r$ des Bahnradius während eines Umlaufs (ausgedrückt durch $r, R, Q, e, m, \\varepsilon_o$ und $c$).",
+  "Bestimmen Sie die Zeit, die das Elektron braucht, um von der Bahn $r = R$ auf die Bahn $r = R/2$ zu fallen."
+ ]
+}

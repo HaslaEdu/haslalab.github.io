@@ -1,0 +1,24 @@
+{
+ "1": [
+  "**Jupiter**\n\nEn 1995, une sonde appelée *Galileo Atmospheric Probe* a été construite pour étudier la planète Jupiter. À ce jour, c'est la seule sonde qui soit jamais entrée dans l'atmosphère de Jupiter, avant d'être finalement détruite par la pression extrême à une profondeur $d$ sous la surface de Jupiter. Sa mission était d'étudier directement l'atmosphère de Jupiter, entre autres pour déterminer la masse volumique du gaz de Jupiter. Pour simplifier les calculs de ce problème, on considère Jupiter comme une boule de gaz homogène de rayon $R$. La masse de la sonde est $m$.",
+  "En fonction de la masse volumique de Jupiter ($\\rho$), déterminer l'énergie potentielle de la sonde lorsqu'elle se trouve à l'intérieur de Jupiter à une distance $r$ du centre de Jupiter.",
+  "La sonde a d'abord été larguée par le vaisseau mère Galileo en orbite autour de Jupiter et a été réglée pour pénétrer la surface de Jupiter avec une vitesse $v_p$ sous un angle de $30^\\circ$ par rapport à la direction radiale. Pendant sa pénétration dans Jupiter, la sonde a envoyé en continu des données de télémesure donnant l'angle entre son vecteur vitesse et la direction radiale vers le centre de Jupiter. Juste avant sa destruction, l'angle reçu par les scientifiques était $\\alpha = 45^\\circ$.",
+  "Déterminer la masse volumique de Jupiter.",
+  "Des recherches complémentaires sur la structure de Jupiter ont été menées en 2016 en envoyant une autre sonde appelée Juno. L'un de ses objectifs était d'étudier la répartition de la masse de Jupiter. Ses résultats ont montré que Jupiter est constituée d'un noyau solide de rayon $R_s$, à l'extérieur duquel se trouve du gaz jusqu'à la surface de Jupiter. La répartition de la masse volumique est la suivante.\n$$\\rho(r) = \\begin{cases} \\rho_s & 0 < r < R_s \\\\ \\rho_g\\left(1 - \\dfrac{r}{R}\\right) & R_s < r < R \\end{cases}$$\nRemarquons que la masse volumique du gaz de Jupiter n'est maintenant plus uniforme mais diminue quand on s'éloigne du centre de Jupiter.",
+  "Déterminer la masse totale de Jupiter.",
+  "Pour simplifier le calcul, on prend dans cette partie $R_s = R/2$. Déterminer le champ gravitationnel à la distance $r$. Considérer toutes les régions."
+ ],
+ "2": [
+  "**Tige et balle**\n\nUne tige mince homogène $AB$ de masse $m_1$ et de longueur $L$ est suspendue librement par son extrémité $A$ à un pivot lisse au point $O$. La tige peut tourner dans un plan vertical. Initialement, la tige pend vers le bas. Une balle de masse $m_2$ se déplaçant avec une vitesse horizontale $v$ frappe la tige de sorte qu'après le choc la balle reste logée dans la tige et que la force horizontale exercée par le pivot $O$ sur la tige juste après le choc est nulle. L'angle $\\theta$ est l'angle entre la verticale descendante (la position initiale de la tige) et le système (tige et balle) après le choc. Lorsque le point $B$ est à son point le plus haut, le système se détache du pivot. L'accélération de la pesanteur $g$ est dirigée vers le bas.\n{{fig:fig2}}",
+  "Déterminer les forces horizontale et verticale exercées par le pivot sur le système (tige et balle) en fonction de $\\theta$, en fonction de toutes les grandeurs mentionnées ci-dessus.",
+  "Au moment où le point $B$ est à sa position la plus haute, avant que le système ne quitte le pivot $O$, la vitesse angulaire du système est $\\omega_1$. Exprimer $\\omega_1$ en fonction des grandeurs ci-dessus.",
+  "Le système quitte ensuite le pivot à l'instant $t = 0$. Déterminer les coordonnées du point $B$ $(x_B(t), y_B(t))$ en fonction du temps $t$."
+ ],
+ "3": [
+  "**Réservoir d'eau**\n\nUn réservoir d'eau (une grande citerne de château d'eau) contient de l'eau de volume total $V$, et $\\rho_w$ est la masse volumique de l'eau. Dans le réservoir se trouve un petit corps de volume $v$ et de masse volumique $\\rho_m$ (voir la figure). Le réservoir avec son contenu repose sur la surface d'une table stable. On considère l'accélération de la pesanteur comme constante, $g$, et la masse du réservoir assez petite pour être négligée.\n{{fig:fig3}}",
+  "Du fait de $\\rho_m$, le petit corps a une accélération vers le haut causée par la poussée d'Archimède. Déterminer la poussée d'Archimède sur le petit corps et calculer la norme de son accélération. On néglige la viscosité. Exprimer les résultats en fonction de $\\rho_m$, $\\rho_w$ et des autres grandeurs nécessaires.",
+  "Le mouvement ascendant du petit corps déplace une partie de l'eau vers le bas, de sorte que le centre de masse de l'eau et le centre de masse de l'ensemble du système se déplacent aussi. Calculer la norme et la direction de l'accélération du centre de masse de l'ensemble du système.",
+  "Déterminer la norme et la direction de la force gravitationnelle totale agissant sur l'ensemble du système.",
+  "Déterminer la force normale exercée par la surface de la table sur le réservoir."
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "3": [
+  "**ラビ振動** — 進行する2準位原子が、損失のないマイクロ波空洞の内部で古典的な単一モードの振動場と相互作用する。原子の遷移と空洞場との離調は $\\Delta\\omega$ であり、相互作用表示において原子–空洞場系を記述するハミルトニアンは次で与えられる：\n\n$$H_{\\mathrm{int}} = \\hbar\\frac{\\Delta\\omega}{2}\\sigma_3 - \\hbar\\frac{\\Omega_0}{2}\\sigma_1\\,, \\tag{41}$$\n\nここで $\\sigma_3 = |e\\rangle\\langle e| - |g\\rangle\\langle g|$ と $\\sigma_1 = |e\\rangle\\langle g| + |g\\rangle\\langle e|$ はパウリ演算子、$|e\\rangle$ と $|g\\rangle$ はそれぞれ原子の励起状態と基底状態、$\\Omega_0$ はラビ周波数である。\n\n原子がはじめ基底状態、すなわち $|\\psi_0\\rangle = |g\\rangle$ にあると仮定して：",
+  "時間発展した状態\n\n$$|\\psi_t\\rangle = \\exp\\left(-i\\frac{H_{\\mathrm{int}}\\,t}{\\hbar}\\right)|\\psi_0\\rangle. \\tag{42}$$\n\nを求めよ。",
+  "次に、原子を励起状態に見いだす確率 $P_e(t) = |\\langle e|\\psi_t\\rangle|^2$ の解析的な表式を書き、次の場合について結果を考察せよ：",
+  "$\\Delta\\omega = 0$（共鳴）のとき；",
+  "$\\Delta\\omega \\gg \\Omega_0$（大きな離調）のとき。",
+  "相互作用時間を $t = \\pi/\\Omega_0$（$\\pi$ パルスに相当）とし、$\\Delta\\omega \\neq 0$ とするとき：",
+  "$P_e(t = \\pi/\\Omega_0)$ を量 $x = \\Delta\\omega/\\Omega_0$ の関数として書き、最初の極小が生じる値 $x > 0$ を求めよ。",
+  "**ラムゼー縞** — 次に、図に示すような2つの空洞を含む装置を考える。\n\n{{fig:fig3}}\n\n各空洞の内部での原子と場の相互作用は依然としてハミルトニアン (41) で記述されるが、2つの空洞の間の自由発展の間は、ハミルトニアンは（相互作用表示で）\n\n$$H_{\\mathrm{free}} = \\hbar\\frac{\\Delta\\omega}{2}\\sigma_3. \\tag{43}$$\n\nとなる。\n\nまた、2つの空洞場は同じ位相をもち、それをゼロとおくと仮定する。両方の空洞の内部での相互作用時間を $\\tau = \\pi/(2\\,\\Omega_0)$ とし（$\\frac{\\pi}{2}$ パルスに相当）、自由発展は時間 $T = \\xi\\tau$（$\\xi \\in \\mathbb{N}$）だけ続くとする。\n\n原子の初期状態が依然として $|\\psi_0\\rangle = |g\\rangle$ であり、全発展（空洞1 — 自由発展 — 空洞2）の後の状態が $|\\psi_{\\mathrm{out}}\\rangle$ であるとき：",
+  "原子を励起状態に見いだす確率 $\\tilde P_e = |\\langle e|\\psi_{\\mathrm{out}}\\rangle|^2$ を $x = \\Delta\\omega/\\Omega_0$ の関数として\n\n$$\\tilde P_e(x;\\xi) = g(x)\\,f_\\xi(x), \\tag{44}$$\n\nと書けることを証明せよ。ここで\n\n$$g(x) = \\frac{4}{1+x^2}\\sin^2\\left(\\frac{\\pi}{4}\\sqrt{1+x^2}\\right),$$\n\nおよび\n\n$$f_\\xi(x) = \\left[\\cos\\left(\\frac{\\pi}{4}\\xi x\\right)\\cos\\left(\\frac{\\pi}{4}\\sqrt{1+x^2}\\right) - \\frac{x}{\\sqrt{1+x^2}}\\sin\\left(\\frac{\\pi}{4}\\xi x\\right)\\sin\\left(\\frac{\\pi}{4}\\sqrt{1+x^2}\\right)\\right]^2,$$\n\nである。",
+  "$\\tilde P_e(x_{\\mathrm{m}};\\xi) = 0$ となる最小の値 $x_{\\mathrm{m}} > 0$ が、極限 $\\xi \\gg 1$ で $1/\\xi$ に比例することを示せ。"
+ ]
+}

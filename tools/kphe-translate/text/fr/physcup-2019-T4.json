@@ -1,0 +1,5 @@
+{
+ "4": [
+  "On considère un réseau carré infini de résistances. Introduisons des coordonnées $x$ et $y$ telles que tous les nœuds aient des coordonnées entières $(n, m)$, avec $n, m \\in \\mathbb{Z}$. Dans ce réseau, toutes les résistances horizontales, c'est-à-dire les résistances entre les paires de nœuds $[(n, m), (n+1, m)]$, ont la même valeur $R$ ; toutes les résistances verticales, c'est-à-dire les résistances entre les paires de nœuds $[(n, m), (n, m+1)]$, ont la même valeur $r$. Il se trouve que pour un tel réseau, la résistance équivalente $R_{nn}$ entre les nœuds $(0, 0)$ et $(n, n)$ vaut\n\n$$R_{nn} = \\frac{2\\sqrt{Rr}}{\\pi}\\sum_{k=1}^{n}\\frac{1}{2k-1};$$\n\ncette formule peut être utilisée dans votre solution. De combien varie la résistance équivalente entre les nœuds $(0, 0)$ et $(1, 1)$ lorsque les nœuds $(n, n)$ et $(n+1, n+1)$ sont reliés par un morceau de fil de résistance négligeable ? Autrement dit, déterminez $R'_{11} - R_{11}$, où $R'_{11}$ est la nouvelle résistance équivalente entre les nœuds $(0, 0)$ et $(1, 1)$ après la mise en court-circuit des nœuds $(n, n)$ et $(n+1, n+1)$. On suppose que $n > 1$."
+ ]
+}

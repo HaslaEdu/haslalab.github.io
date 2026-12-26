@@ -1,0 +1,47 @@
+{
+ "1": [
+  "Un cilindro macizo de masa $M$ y radio $R$ está en un rincón, tocando tanto la pared como el suelo, como se muestra en la figura de al lado. Alrededor del cilindro se enrolla un hilo sin masa muy largo, que se pasa horizontalmente por una polea lisa y se une a un cuerpo de masa $m$. El coeficiente de rozamiento cinético $\\mu$ se aplica a las superficies de la pared y del suelo. Mientras el cuerpo $m$ baja, el cilindro $M$ permanece en contacto con la pared y el suelo. Determina:\n{{fig:fig1}}",
+  "las fuerzas normales de la pared y del suelo (en función de $\\mu$, $m$, $M$ y $g$);",
+  "la aceleración del cuerpo $m$, y también su valor numérico para los siguientes datos:\n$\\mu = 0.5$, $m = 11\\ \\mathrm{kg}$, $M = 8\\ \\mathrm{kg}$, $R = 0.4\\ \\mathrm{m}$ y $g = 10\\ \\mathrm{m/s^2}$;",
+  "el valor mínimo de $m/M$ para que el cilindro pueda girar."
+ ],
+ "2": [
+  "Observa la figura de abajo. Una bola de billar de radio $R$ se coloca en la posición $(a, b)$ respecto a la esquina superior izquierda de la mesa (tronera A). La longitud y la anchura interiores de la mesa son $P$ y $L$, respectivamente. Un estudiante quiere meter la bola en la tronera C golpeándola con una fuerza impulsiva $F$ que forma un ángulo $\\alpha$ con el lado AB. El tiempo de contacto del taco con la bola es $\\Delta t_0$; supón que todo el impulso dado por el taco se convierte en momento lineal de la bola. El estudiante planea hacer rebotar la bola dos veces, en el lado AB y en el lado BD, antes de que entre finalmente en la tronera. Las troneras están hechas de modo que el centro de cada tronera está exactamente en las esquinas interiores de la mesa, y cuando la bola entra en una tronera se considera que su centro de masas está en el centro de la tronera.\n{{fig:fig2}}\n\nDetermina:",
+  "$\\tan\\alpha$ para que la bola entre exactamente en la tronera C (en función de $b$, $P$, $R$ y $a$);",
+  "$S_1$, la distancia recorrida por la bola antes de chocar con la banda AB;",
+  "$S_2$, la distancia recorrida por la bola después de chocar con la banda AB y antes de chocar con la banda BD;",
+  "$S_3$, la distancia recorrida por la bola después de chocar con la banda BD y antes de entrar en la tronera;",
+  "Si los choques entre la bola y las bandas son parcialmente elásticos con coeficiente de restitución $e$, determina la velocidad de la bola justo antes de entrar en la tronera (en función de $F$, $\\Delta t_0$, $e$, $m$, $k$, $R$, $S_1$, $S_2$ y $S_3$).\n(Supón que la energía perdida debido a la rotación es $kmRd$, donde $k$ es una constante de amortiguamiento rotacional, $m$ es la masa de la bola, $R$ es el radio de la bola y $d$ es la distancia recorrida por la bola.)"
+ ],
+ "3": [
+  "Dos partículas A y B pueden moverse sin rozamiento a lo largo del eje $y$, y la partícula C puede moverse sin rozamiento a lo largo del eje $x$. Las partículas B y C están unidas por una varilla rígida sin masa de longitud $L$, mientras que las partículas A y C están unidas por una varilla rígida sin masa de longitud $L\\sqrt{3}$. Una articulación lisa une los extremos de las dos varillas en C (véase la figura). Las masas de las tres partículas son $m_A = m_B = m_C = m$, e inicialmente $\\theta_1(0) = \\pi/6\\ \\mathrm{rad}$, $\\omega_1(0) = \\omega_2(0) = 0\\ \\mathrm{rad/s}$, donde $\\omega_1 = d\\theta_1/dt$ y $\\omega_2 = d\\theta_2/dt$.\n{{fig:fig3}}\n\nDetermina:",
+  "la posición de cada partícula (en función de los ángulos $\\theta_1$ y $\\theta_2$), y la relación entre los ángulos $\\theta_1$ y $\\theta_2$;",
+  "la energía total del sistema en función de $\\theta_2$ y $\\omega_2$;",
+  "la velocidad y la aceleración de cada partícula cuando la partícula B llega al punto O por primera vez."
+ ],
+ "4": [
+  "Un condensador de placas paralelas tiene placas de área $A$, separación $d$ y altura $a$. El espacio entre las placas contiene aire, cuya permitividad se toma igual a la del vacío, $\\varepsilon_0$. A continuación el condensador se conecta a una batería de tensión $V_0$. Después se desconecta la batería, manteniéndose la carga del condensador en $Q_0$, y a continuación se introduce, exactamente en el centro del condensador, una lámina dieléctrica sólida de la misma área $A$, espesor $l$ (con $l < d$) y constante dieléctrica $K_1$. Calcula:",
+  "la carga inducida en el dieléctrico;",
+  "el campo eléctrico en el espacio entre el dieléctrico y las placas;",
+  "el campo eléctrico en el dieléctrico;",
+  "la diferencia de potencial del condensador después de introducir el dieléctrico;",
+  "Determina la capacidad del condensador después de introducir el dieléctrico.",
+  "A continuación se retira el dieléctrico sólido y el condensador se vuelve a conectar a la batería original de tensión $V_0$. Después el condensador se sumerge en un líquido dieléctrico de constante dieléctrica $K_2$ y densidad $\\rho$.",
+  "Determina la altura que sube el líquido entre las placas paralelas.",
+  "Se saca el condensador del líquido, después se desconecta la batería y a las placas paralelas se les da una carga $Q_0$.",
+  "Calcula de nuevo la altura que sube el líquido entre las placas paralelas en esta última situación.\n\n**Condiciones**:\nTodas las respuestas finales deben expresarse en función de $V_0$ o $Q_0$ y de las dimensiones geométricas y constantes dieléctricas correspondientes."
+ ],
+ "5": [
+  "Una pista tiene 2 bucles circulares de radio $R$ separados cierta distancia (como en la figura de abajo). El bucle semicircular de la izquierda tiene la superficie lisa, mientras que el resto de la pista, es decir, el tramo recto y el bucle de un octavo de circunferencia de la derecha, es rugoso, con coeficientes de rozamiento estático y cinético iguales a $\\mu$. Sobre esta pista se realizan dos experimentos.\n{{fig:fig5}}\n\nEn el primer experimento, un cuerpo X de masa $m$ y radio $r$, con momento de inercia $\\beta mr^2$, se suelta desde el reposo en lo alto de la pista, a la derecha.",
+  "Determina la condición sobre $\\mu$ (el coeficiente de rozamiento) de la pista para que el cuerpo tenga energía cinética máxima cuando pasa por el punto A.\n\nA partir de ahora (hasta el segundo experimento), usa para la pista rugosa el coeficiente de rozamiento mínimo hallado en (a).",
+  "El cuerpo X rueda hasta pasar el punto B. Calcula la velocidad del cuerpo X en el punto B.",
+  "El cuerpo X sube por el bucle de la izquierda hasta su punto más alto. ¿Cuál es $s$, la longitud del camino (medida desde B hacia la izquierda siguiendo la forma de la pista) recorrida por el cuerpo?",
+  "A continuación el cuerpo vuelve al punto B y rueda a lo largo del tramo BA. Determina el valor de $L$ (a lo largo del tramo BA) para el cual el cuerpo X llega al punto A rodando ya sin deslizar.\n\nA partir de ahora (hasta el segundo experimento), supón que el cuerpo X es un cilindro hueco, de modo que $\\beta$ tiene un valor numérico, y usa este valor numérico en las preguntas siguientes.",
+  "Describe cualitativamente el movimiento del cuerpo X si:\n1) la longitud BA $< L$\n2) la longitud BA $> L$\n\nSe realiza el segundo experimento. Aquí se introduce un cuerpo puntual Y, también de masa $m$ pero sin momento de inercia.\nLa pista sigue teniendo la rugosidad hallada en (a).\n¡RECUERDA sustituir el valor numérico de $\\beta$!\n\nEn el segundo experimento se hace lo mismo que en el primero. Sin embargo, cuando el cuerpo X está en el punto B (moviéndose hacia la derecha), el cuerpo Y se lanza desde el punto A (moviéndose hacia la izquierda) con velocidad $v$ (su módulo es el resultado de (b)).",
+  "Determina $d$, la posición del choque de los cuerpos X e Y (medida desde el punto A hacia la derecha).",
+  "Determina también $\\tau$, el instante de su choque (medido desde el momento en que el cuerpo X está en B y el cuerpo Y está en A).",
+  "El choque es central y elástico. Determina las velocidades de los cuerpos justo después del choque.",
+  "Analiza el movimiento de los dos cuerpos después del choque y responde a cada una de las siguientes preguntas con pruebas cuantitativas:\n1) ¿Puede el cuerpo X alcanzar el estado de rodadura sin deslizamiento antes de llegar al punto B?\n2) ¿Se detiene el cuerpo Y antes de subir por el bucle de la derecha?\n3) ¿Chocarán los dos cuerpos por segunda vez? Si es así, determina la velocidad de cada cuerpo justo después del segundo choque.",
+  "Describe la configuración final (velocidades y posiciones) de los cuerpos X e Y.\n\n**Nota: las respuestas a las preguntas anteriores solo pueden expresarse en función de $R$, $m$, $r$ y $g$.**\n\n**Solo para (a)-(d), las respuestas pueden expresarse también en función de $\\beta$.**"
+ ]
+}

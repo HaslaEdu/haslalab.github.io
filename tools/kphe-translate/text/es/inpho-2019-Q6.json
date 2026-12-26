@@ -1,0 +1,9 @@
+{
+ "6": [
+  "Considere $n$ moles de un gas monoatómico no ideal (real). Su ecuación de estado puede describirse mediante la ecuación de van der Waals\n$$\\left(P + \\frac{an^2}{V^2}\\right)\\left(\\frac{V}{n} - b\\right) = RT$$\ndonde $a$ y $b$ son constantes positivas y los demás símbolos tienen su significado habitual. La variación de energía interna de un gas real puede expresarse como\n$$dU = C_V\\,dT + \\left\\{T\\left(\\frac{dP}{dT}\\right)_V - P\\right\\}dV$$\nComo se indica en la expresión anterior, la derivada de la presión se toma a volumen constante.\n\nLlevamos un mol del gas ($n = 1$) a través de un ciclo Diesel (ABCDA), como se muestra en el siguiente diagrama $P$-$V$ (el diagrama no está a escala). Suponga que durante todo el ciclo la capacidad calorífica molar a volumen constante ($C_V$) se mantiene constante e igual a $3R/2$. Los tramos AB y CD son adiabáticas reversibles.\n{{fig:fig6}}",
+  "Obtenga la temperatura en B ($T_{\\mathrm{B}}$) en función únicamente de la temperatura en A ($T_{\\mathrm{A}}$), $V_{\\mathrm{A}}, V_{\\mathrm{B}}$ y constantes.",
+  "Sea la temperatura en A $T_{\\mathrm{A}} = 100.00\\ \\mathrm{K}$, y sean $V_{\\mathrm{A}} = 8.00\\ \\mathrm{l}$, $V_{\\mathrm{B}} = 1.00\\ \\mathrm{l}$, $V_{\\mathrm{C}} = 2.00\\ \\mathrm{l}$, $a = 1.355\\ \\mathrm{l^2\\cdot atm/mol^2}$, y $b = 0.0313\\ \\mathrm{l/mol}$. Calcule la temperatura más alta alcanzada durante todo el ciclo.",
+  "Calcule el rendimiento $\\eta$ del ciclo.",
+  "Dibuje los diagramas $T$-$S$ (entropía) y $V$-$T$ correspondientes al ciclo Diesel. Siempre que sea posible, indique en los diagramas los valores numéricos de $T, V,$ y $S$."
+ ]
+}

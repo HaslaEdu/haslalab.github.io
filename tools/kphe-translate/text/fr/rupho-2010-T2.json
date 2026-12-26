@@ -1,0 +1,30 @@
+{
+ "1": [
+  "Sur une longue table horizontale lisse repose une planche de masse $m_2$ et de longueur $L$ ; à son extrémité gauche se trouve une charge de masse $m_1$. Le coefficient de frottement entre la charge et la planche vaut $\\mu$. Il n’y a pas de frottement entre la planche et la table. La charge $m_1$ est reliée à une charge $M$ par un long fil sans masse passant sur une poulie sans masse (Fig. 5). Le système se met en mouvement à partir du repos.\n{{fig:fig5}}",
+  "Pour quelles valeurs du coefficient de frottement $\\mu$ la charge $m_1$ et la planche $m_2$ se déplaceront-elles comme un tout (sans glissement) ?",
+  "Trouver la valeur minimale du coefficient de frottement $\\mu_{\\min}$ pour laquelle un mouvement sans glissement est possible.",
+  "Soit $\\mu = \\mu_{\\min}/2$. Dans ce cas, la charge $m_1$ et la planche $m_2$ se déplaceront avec des accélérations différentes. Au bout de quelle durée $t$ après le début du mouvement la charge glissera-t-elle hors de la planche ?",
+  "On prendra $m_1 = M = 1\\ \\mathrm{kg}$, $m_2 = 2\\ \\mathrm{kg}$. On prendra la longueur de la planche $L$ égale à $1\\ \\mathrm{m}$. On sait que la longueur de la charge est très petite devant $L$. On prendra l’accélération de la pesanteur $g = 10\\ \\mathrm{m/s^2}$."
+ ],
+ "2": [
+  "Dans les conditions normales, le dioxygène est constitué de molécules diatomiques $\\mathrm{O_2}$. Lorsque la température augmente, une partie des molécules peut se dissocier, chaque molécule $\\mathrm{O_2}$ donnant alors deux atomes $\\mathrm{O}$. La figure 6 représente deux cycles identiques 1 et 2 dans les coordonnées $(\\rho, p)$, où $\\rho$ est la masse volumique du gaz et $p$ la pression. Les axes portent les grandeurs sans dimension $p/p_0$ et $\\rho/\\rho_0$, où $p_0$ et $\\rho_0$ sont des facteurs d’échelle. Dans la première expérience, la substance de travail était l’oxygène moléculaire $\\mathrm{O_2}$ (basses températures). La seconde expérience a été réalisée à des températures beaucoup plus élevées. Une partie de l’oxygène était alors à l’état moléculaire ($\\mathrm{O_2}$) et une partie à l’état atomique ($\\mathrm{O}$), et le degré de dissociation n’a pas varié au cours de l’expérience. La masse du gaz était la même dans les deux expériences. On sait que le rapport des températures maximales dans ces expériences vaut $k_{\\max} = T_{2,\\max}/T_{1,\\max} = 5.0$.\n{{fig:fig6}}",
+  "Déterminer le degré de dissociation $\\alpha$ (la fraction de molécules dissociées) des molécules d’oxygène dans la seconde expérience.",
+  "Déterminer le rapport $k_{\\min}$ des températures minimales dans ces expériences."
+ ],
+ "3": [
+  "{{fig:fig7}}\nOn a lancé un petit palet vers le haut le long d’un plan incliné d’angle d’inclinaison $\\alpha$, avec une vitesse initiale $v_0$ (Fig. 7).",
+  "Au bout de quelle durée $t_0$ le palet reviendra-t-il au point de départ en l’absence de frottement ?",
+  "Pour quelles valeurs du coefficient de frottement $\\mu$ le palet redescendra-t-il ?",
+  "Déterminer la durée $t_\\mu$ de retour du palet au point de départ en présence de frottement.",
+  "Pour quelle valeur du coefficient $\\mu$ la durée $t_\\mu$ sera-t-elle égale à $t_0$, la durée de retour du palet en l’absence de frottement ?"
+ ],
+ "4": [
+  "{{fig:fig8}}\nDans certains cas, pour protéger les appareils électriques contre de fortes variations de la tension d’entrée, on utilise des éléments semi-conducteurs non linéaires, les varistances, branchées en parallèle avec l’appareil, dont le rôle est joué sur la figure 8 par la résistance de charge $R_{\\text{н}}$. Ici, $R_{\\text{н}} = 10\\ \\Omega$, $R = 10\\ \\Omega$ est la résistance ballast, $\\text{В}$ est la varistance, dont la caractéristique courant–tension est représentée sur la figure 9, $I$ est l’indication de l’ampèremètre $\\mathrm{A}$ et $\\mathscr{E}$ est la tension d’entrée. En régime nominal, l’ampèremètre indique un courant $I = I_0 = 1.0\\ \\mathrm{A}$.\n{{fig:fig9}}",
+  "Déterminer la tension d’entrée $\\mathscr{E}_1$ en régime nominal, ainsi que la tension $U_{\\text{в}1}$ aux bornes de la varistance et l’intensité $I_{\\text{в}1}$ du courant qui la traverse.",
+  "La tension d’entrée est multipliée par $2$ et devient $\\mathscr{E}_2 = 2\\mathscr{E}_1$. Déterminer de combien la tension aux bornes de la charge a augmenté et de combien l’intensité du courant traversant la varistance a varié."
+ ],
+ "5": [
+  "Dans un circuit électrique constitué d’une batterie de f.é.m. $\\mathscr{E}$, de deux condensateurs de capacités $2C$ et $C$ et d’un résistor de résistance quelconque (Fig. 10), on ferme l’interrupteur $\\mathrm{K}_1$. Sous quelles tensions les condensateurs se chargeront-ils ? Négliger la résistance interne de la batterie.\n{{fig:fig10}}",
+  "Une fois les condensateurs complètement chargés, on ferme l’interrupteur $\\mathrm{K}_2$, et on l’ouvre lorsque l’intensité du courant dans la batterie a été divisée par $2$ par rapport à l’intensité qui la traversait juste après la fermeture de l’interrupteur $\\mathrm{K}_2$. Trouver la quantité de chaleur $Q$ dégagée dans le circuit entre l’instant de fermeture de l’interrupteur $\\mathrm{K}_2$ et l’instant de son ouverture."
+ ]
+}

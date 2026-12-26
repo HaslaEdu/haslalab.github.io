@@ -1,0 +1,9 @@
+{
+ "3": [
+  "Considere una escalera infinita de resistencias. La corriente de entrada $I_0$ se indica en la figura.\n\n{{fig:fig3}}\n\n[Figura: las resistencias horizontales son $r$ y las verticales son $R$; $I_n$ es la corriente a través de la $n$-ésima resistencia horizontal e $I'_n$ la corriente que baja por la resistencia vertical que la sigue.]",
+  "Halle la resistencia equivalente de la escalera.",
+  "Halle la relación de recurrencia que cumplen las corrientes a través de las resistencias horizontales $r$. Obtendrá una relación en la que $I_n$ estará relacionada con (posiblemente varias) $I_i$, $i < n$, $n > 0$.",
+  "Resuélvala para el caso particular $R = r$ y obtenga $I_n$ e $I'_n$ como funciones explícitas de $n$. Puede que tenga que hacer una hipótesis razonable sobre el comportamiento de $I_n$ cuando $n$ se hace grande.",
+  "Si la escalera se corta después del nodo $N$-ésimo (de modo que $I_{N+1} = 0$), ¿cuál será la forma de $\\dfrac{I_n}{I_N}$ para $n \\le N$?"
+ ]
+}

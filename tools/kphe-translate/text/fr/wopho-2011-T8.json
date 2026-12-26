@@ -1,0 +1,14 @@
+{
+ "T8": [
+  "Un dipôle magnétique de moment magnétique $m_1$ est placé à l'origine des coordonnées, parallèlement à l'axe $x$.",
+  "Déterminer le champ magnétique qui en résulte dans tout l'espace.",
+  "Un autre dipôle est placé à une distance $r$ de l'origine, sous un angle $\\theta$ par rapport à l'axe $x$. Le moment magnétique du second dipôle, $m_2$, forme un angle $\\alpha$ avec l'axe $x$. L'ensemble du dispositif est représenté sur la Fig. 1. Déterminer le moment du couple exercé sur le second dipôle.\\n{{fig:fig1}}",
+  "Déterminer l'énergie d'interaction entre les deux dipôles.",
+  "Déterminer la force exercée sur le second dipôle.",
+  "Le second dipôle est relié au premier par un fil de masse négligeable, de sorte que la distance entre les deux est fixée à $R$. L'orientation du premier dipôle, à l'origine des coordonnées, est fixe, tandis que l'orientation du second dipôle peut varier. Celui-ci peut aussi se déplacer librement dans le plan $xy$ autour du premier dipôle. Écrire l'équation du mouvement du second dipôle. La masse et le moment d'inertie du second dipôle sont notés respectivement $m$ et $I$.",
+  "Initialement, le second dipôle est au repos sur l'axe $x$, son moment magnétique formant un angle $\\alpha_0$ avec l'axe $x$ ($\\alpha_0 << 1$). À $t = 0$, le second dipôle est lâché et peut se déplacer librement. Écrire l'équation du mouvement du second dipôle en supposant $\\theta$ et $\\alpha$ petits.",
+  "Le système effectue des oscillations harmoniques simples. On demande de déterminer les fréquences des modes propres d'oscillation. Le système est dans un mode propre lorsque les variables oscillantes sont en phase et peuvent s'écrire : $\\theta = \\theta_0\\cos(\\omega t + \\phi)$ et $\\alpha = \\alpha_0\\cos(\\omega t + \\phi)$. Il existe deux valeurs possibles de $\\omega$ (notées $\\omega_1$ et $\\omega_2$). Déterminer $\\omega_1$ et $\\omega_2$.",
+  "Pour chaque mode propre, déterminer le rapport de l'amplitude de $\\alpha$ à celle de $\\theta$, $c_1 = \\alpha_1/\\theta_1$ et $c_2 = \\alpha_2/\\theta_2$.",
+  "Les équations du mouvement du système peuvent s'écrire :\\n\\n$$\\begin{aligned}\\theta &= \\theta_1\\cos(\\omega_1 t + \\phi_1) + \\theta_2\\cos(\\omega_2 t + \\phi_2), \\\\ \\alpha &= c_1\\theta_1\\cos(\\omega_1 t + \\phi_1) + c_2\\theta_2\\cos(\\omega_2 t + \\phi_2).\\end{aligned}$$\\n\\nÀ l'aide des conditions initiales, déterminer les valeurs de $\\theta_1$, $\\phi_1$, $\\theta_2$ et $\\phi_2$."
+ ]
+}

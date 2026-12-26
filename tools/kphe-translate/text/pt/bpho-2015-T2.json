@@ -1,0 +1,33 @@
+{
+ "2": [
+  "Elétrons são acelerados por um potencial $V_1$, produzindo um feixe horizontal ao longo do eixo $x$. O feixe entra em um campo elétrico perfeitamente uniforme, paralelo ao eixo $y$, produzido por um capacitor de placas paralelas com diferença de potencial $V_2$ entre as placas, que estão separadas por $d$ e têm comprimento $s$, como mostra a Figura 2.1.\n{{fig:fig2}}",
+  "Determine uma expressão para:\n\n(i) a velocidade inicial, $v_0$, dos elétrons que entram no campo elétrico.\n(ii) o ângulo de deflexão, $\\alpha$, do feixe que emerge do campo elétrico, em termos de $V_1$ e $V_2$.\n(iii) o deslocamento em P, $y_e$, do feixe emergente em relação ao eixo $x$, em termos de $V_2$",
+  "Calcule o tempo de trânsito, $T$, de um elétron através do campo elétrico, sabendo que $V_1 = 2{,}000\\ \\mathrm{V}$, $V_2 = 50.0\\ \\mathrm{V}$, $s = 4.00\\ \\mathrm{cm}$ e $d = 1.50\\ \\mathrm{cm}$.",
+  "Ao sair das placas paralelas, o feixe entra em um campo eletrostático idêntico, perpendicular ao campo inicial, perpendicular ao eixo $x$ e ao eixo $y$, ao longo do eixo $z$. Determine uma expressão algébrica para a velocidade final de um elétron que sai do segundo campo e para os ângulos que ela forma com os eixos de coordenadas cartesianas."
+ ],
+ "3": [
+  "Uma força, $F$, que resiste ao movimento de um ciclista que se desloca ao longo de uma estrada reta e horizontal com velocidade $v$, na ausência de vento, é dada por\n\n$$F = Av^2 + B$$\n\nonde $A$ e $B$ são constantes.\n\nA Tabela 3 lista dados da potência, $P$, desenvolvida pelo ciclista em função de $v$.\n\n| $v/\\mathrm{m\\,s^{-1}}$ | 1,40 | 3,20 | 4,70 | 6,50 | 8,50 | 9,80 | 11,2 | 12,1 |\n|---|---|---|---|---|---|---|---|---|\n| $P/\\mathrm{W}$ | 6,00 | 19,0 | 37,0 | 82,0 | 149 | 224 | 298 | 373 |\n\n**Tabela 3**",
+  "Trace um gráfico de $F$ em função de $v^2$. Determine as constantes $A$ e $B$ com uma estimativa de sua exatidão.",
+  "Sugira o significado físico dos termos $Av^2$ e $B$.",
+  "O ciclista consegue sustentar uma potência de $60\\ \\mathrm{W}$ por longos períodos. Deduza a equação para a velocidade máxima, $v_C$, que ele consegue manter por longos períodos em uma estrada horizontal.",
+  "Sobrepondo um gráfico na folha usada em (a), determine $v_C$."
+ ],
+ "4": [
+  "Um pulso de tensão positivo de onda quadrada, com valor de pico $5.0\\ \\mathrm{V}$ e duração $0.020\\ \\mathrm{s}$, é aplicado a uma associação em série de um resistor de $2.0\\ \\mathrm{k\\Omega}$ e um capacitor de $5.0\\ \\mu\\mathrm{F}$.\n\nEsboce, no mesmo gráfico, a tensão no resistor, $V_R$, com uma curva cheia, e a tensão no capacitor, $V_C$, com uma curva tracejada. Some as duas tensões com uma curva pontilhada. Não é necessário nenhum cálculo numérico.",
+  "A corrente, $I$, através de uma barra está relacionada à tensão $V$ entre seus extremos por\n\n$$I = 0.20\\,V^3.$$\n\nA barra é ligada em série com um resistor, de resistência $R$, e uma bateria de $6.0\\ \\mathrm{V}$.\n\nQual é o valor de $R$ se:\n\n(i) a corrente no circuito for $0.40\\ \\mathrm{A}$?\n(ii) a potência dissipada na barra for o dobro da dissipada no resistor?",
+  "No circuito da Figura 4.c(i), mostre que o circuito pode ser reduzido ao da Figura 4.c(ii). Determine os valores de $R_1$, $R_2$, $C_1$ e $C_2$. Cada vez que for feita uma simplificação nos elementos do circuito, desenhe o circuito modificado.\n{{fig:fig4ci}}\n{{fig:fig4cii}}"
+ ],
+ "5": [
+  "Um tubo de vidro vertical, de altura $2x_0$, é fechado na extremidade inferior e aberto para a atmosfera na extremidade superior. Ele contém $n$ mols de ar na metade inferior (isto é, $x_0$), de volume $V_0$, e mercúrio de densidade $\\rho$ na metade superior. À medida que o ar se expande, o mercúrio é expelido.\n\nA pressão atmosférica, $P_0$, corresponde a um comprimento $x_0$ de mercúrio em um barômetro.",
+  "O ar se expande, ocupando um comprimento adicional $x$ do tubo, com volume total $V$ e pressão $P$. Usando o volume reduzido, $V_R = V/V_0$, e a pressão reduzida, $P_R = P/P_0$, do ar, expresse essas grandezas em termos do valor reduzido de $x$, $x_R = x/x_0$. Deduza:\n\n(i) a relação entre $P_R$ e $V_R$ que é independente da temperatura.\n(ii) a lei geral dos gases ideais, para o ar no tubo à temperatura $T$, apenas em termos das variáveis reduzidas $P_R$, $V_R$ e $T_R$, onde $T_R = T/T_0$ e $T_0 = P_0V_0/nr$.",
+  "Esboce, em um gráfico $P_R - V_R$ para o sistema:\n\n(i) o comportamento do ar na região fisicamente admissível.\n(ii) as isotermas do ar, indicando quais estão às temperaturas mais altas, rotulando-as com $T_{R1} > T_{R2} > T_{R3} >$ etc.\n\nComente a simetria das curvas em (i) e (ii).\n\nDeduza a temperatura mais alta atingida pelo ar no tubo.",
+  "Quando ocorre uma pequena variação da temperatura reduzida, $\\Delta T_R$, e do volume reduzido, $\\Delta V_R$,\n\n$$5\\Delta T_R/2 = s_R\\Delta T_R - P_R\\Delta V_R$$\n\nonde $s_R$ é o calor específico por mol do ar no tubo.\n\nDeduza que\n\n$$s_R = (21 - 12V_R)/(6 - 4V_R)$$",
+  "Esboce um gráfico de $s_R$ em função de $V_R$ na região fisicamente admissível."
+ ],
+ "6": [
+  "Duas estrelas esféricas homogêneas idênticas, A e B, cada uma de massa $M$ e raio $r$, têm seus centros separados por $6r$. O movimento das estrelas deve ser ignorado.",
+  "Explique:\n\n(i) Por que a superfície de B é, ou não é, uma superfície equipotencial gravitacional.\n(ii) Com o auxílio de um diagrama, onde, fora da superfície das estrelas, o potencial gravitacional é mínimo e máximo.\n(iii) Em que ponto da superfície das estrelas o potencial é máximo?\n(iv) Qual é o potencial no ponto médio entre as estrelas?",
+  "Esboce, no mesmo diagrama, as equipotenciais que têm os valores:\n\n(i) $V_1 = -10GM/3r$,\n(ii) $V_2 = -2GM/3r$ e\n(iii) $V_3 = -GM/3r$.",
+  "Se um corpo de massa $m$ for ejetado de B, determine, com a explicação adequada, a velocidade mínima de lançamento, $v_m$, necessária para que ele alcance A."
+ ]
+}

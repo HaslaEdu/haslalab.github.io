@@ -1,0 +1,16 @@
+{
+ "9": [
+  "**Petunjuk:** Soal ini sebaiknya tidak diselesaikan dengan cara \"paksa\" (brute force). Akan sangat berguna untuk memperhitungkan **invariansi rotasi spin**.\nKhususnya, ketika menggabungkan dua sistem yang dideskripsikan oleh momentum sudut $\\vec J_1$ dan $\\vec J_2$, kita dapat memilih basis berupa vektor-vektor eigen dari $\\vec J^2$ dan $J^z$, dengan $\\vec J = \\vec J_1 + \\vec J_2$ adalah operator momentum sudut total. Pikirkan juga bagaimana $\\vec J^2$ berhubungan dengan perkalian skalar $\\vec J_1\\cdot\\vec J_2$.\n\n{{fig:fig9}}\n\nTinjau sebuah susunan qubit yang terdiri atas empat partikel spin-$\\frac{1}{2}$ dalam susunan persegi (lihat Gbr. 1). Kita bekerja dalam satuan dengan $\\hbar = 1$.\nHamiltonian sistem tersebut adalah:\n$$H = \\frac{1}{2}\\sum_{i\\neq j} J_{ij}\\,\\vec S_i\\cdot\\vec S_j \\tag{1}$$\ndengan\n$$\\vec S_j = \\left(S_j^x, S_j^y, S_j^z\\right) \\tag{2}$$\nmenyatakan tiga komponen operator spin mekanika kuantum¹ dari partikel $j$ ($j = 1,2,3,4$), dan titik \"$\\cdot$\" menyatakan perkalian skalar atas komponen-komponen ini. Konstanta kopling $J_{ij}$ dapat bernilai $J_A$ atau $J_B$ sesuai dengan gambar.\n\n**Tinjau terlebih dahulu kasus $J_A < 0, J_B < 0$:**",
+  "Tentukan energi dan degenerasi keadaan dasar Hamiltonian (1).",
+  "Sistem disiapkan pada $t = 0$ dalam keadaan dengan semua spin berorientasi dalam arah $x$. Pada saat yang sama, medan magnet yang dideskripsikan oleh Hamiltonian\n$$H_B = -B\\sum_{i=1}^4 S_i^z. \\tag{3}$$\ndiberikan dalam arah $z$.",
+  "Berapa lama waktu yang diperlukan sistem untuk kembali ke keadaan dengan semua spin berorientasi dalam arah $x$?",
+  "Tentukan kebergantungan terhadap waktu magnetisasi $M^x$ dalam arah $x$, dengan\n$$M^\\alpha \\equiv \\left\\langle S_{tot}^\\alpha\\right\\rangle \\qquad S_{tot}^\\alpha \\equiv \\sum_{i=1}^4 S_i^\\alpha \\qquad \\alpha = x,y,z. \\tag{4}$$\ndan nilai harap $\\langle\\cdots\\rangle$ diambil terhadap keadaan bergantung waktu yang disebutkan di atas.",
+  "**Sekarang kita kembali ke Hamiltonian (1) (tanpa medan magnet (pers. (3)))**",
+  "Untuk kasus $J_A = J_B$, tentukan semua nilai eigen $H$ beserta degenerasinya",
+  "Tinjau sekarang kasus $\\Delta J \\equiv J_B - J_A \\neq 0$, tetapi $\\Delta J$ cukup kecil².\nTentukan lagi semua nilai eigen pers. (1) beserta degenerasinya.",
+  "**Mulai sekarang kita tinjau kasus $J_A > 0, J_B > 0$ dan $\\Delta J \\neq 0$**",
+  "Tinjau lagi pengaruh medan magnet (3). Tentukan suseptibilitas magnetik\n$$\\chi \\equiv \\left.\\frac{dM^z}{dB}\\right|_{B=0} \\tag{5}$$\ndengan nilai harap pada pers. (4) dihitung terhadap keadaan dasar $H + H_B$.",
+  "Tinjau sekarang $\\Delta J > 0$ dan medan magnet yang hanya diberikan pada spin pertama, yang dideskripsikan oleh Hamiltonian\n$$H_{\\mathrm{loc}} = -b\\,S_1^z. \\tag{6}$$\ntentukan suseptibilitas lokal\n$$\\chi_{\\mathrm{loc}} \\equiv \\left.\\frac{dm^z}{db}\\right|_{b=0} \\tag{7}$$\ndengan\n$$m^z \\equiv \\left\\langle S_1^z\\right\\rangle \\tag{8}$$\ndan nilai harap dihitung terhadap keadaan dasar $H + H_{\\mathrm{loc}}$ (tanpa $H_B$!).",
+  "¹ Kami tidak menuliskan tanda ˆ untuk menandai operator.\n\n² Kami selalu meninjau $\\Delta J$ yang cukup kecil sehingga tidak terjadi persilangan tingkat energi maupun degenerasi kebetulan."
+ ]
+}

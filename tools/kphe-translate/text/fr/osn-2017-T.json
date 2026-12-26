@@ -1,0 +1,38 @@
+{
+ "1": [
+  "Un disque circulaire (masse $M$, rayon $a$) est suspendu à une charnière horizontale sans frottement / axe de symétrie passant par le centre $O$ du disque (voir la figure). Un scarabée $K$ de masse $m$ se déplace le long du bord du disque à vitesse constante $u$. Le disque est d'abord maintenu immobile, puis lâché à l'instant où le scarabée se trouve au point le plus bas du bord. Déterminer la vitesse minimale $u$ nécessaire pour que le scarabée atteigne finalement le point le plus haut du bord.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Un coin est formé d'un mur et d'un sol faisant un angle $\\theta$, comme le montre la figure ci-dessous. Un haltère est constitué de deux boules identiques de masse $m$ reliées par une tige sans masse de longueur $d$. L'haltère est placé comme sur la figure et est en équilibre. L'accélération de la pesanteur est $g$ ; les boules sont assimilées à des points matériels. On néglige toutes les forces de frottement.\n{{fig:fig2}}\n\nDéterminer :",
+  "$\\sin\\theta$ en fonction de $\\delta = r_c/d$ ;",
+  "$\\sin\\theta$ dans le cas $\\delta = r_c/d$ ;",
+  "l'intensité de chacune des forces exercées par l'haltère sur le mur et sur le sol (en fonction de $\\delta, m$ et $g$) ;",
+  "la nature de l'équilibre du système haltère."
+ ],
+ "3": [
+  "On considère une roue pleine de masse $M$, de rayon $a$ et de moment d'inertie $I$ par rapport à l'axe de la roue passant par son centre de masse (voir la figure). La roue tourne autour de son axe à vitesse angulaire constante $\\omega_0$, puis elle est lâchée, verticale, sur un sol horizontal, de sorte qu'elle glisse pendant une durée $\\tau$ puis se met à rouler sans glisser. Le coefficient de frottement entre la roue et le sol est $\\mu$.\n{{fig:fig3}}",
+  "Déterminer $\\tau$ et la vitesse $v$ du centre de masse de la roue lorsqu'elle roule. Tracer l'allure des graphes de la force $F$ qui agit, de la vitesse $v$ et de la vitesse angulaire $\\omega$ en fonction du temps $t$.",
+  "On suppose que la roue de la partie (a) a, en plus de la vitesse angulaire $\\omega_0$, une vitesse initiale du centre de masse $v_0$, de sorte qu'elle commence à rouler sans glisser exactement à $t = \\tau$. Déterminer ce $\\tau$ et la vitesse du centre de masse $v(\\tau)$. Calculer l'énergie cinétique perdue pour vaincre le frottement jusqu'à ce qu'il n'y ait plus de glissement.",
+  "On considère maintenant la roue de la partie (a) avec une vitesse initiale du centre de masse $v_0$ et une vitesse angulaire $-\\omega_0$. Dans ce cas, la roue glisse d'abord pendant une durée $\\tau$ puis roule sans glisser. Déterminer ce $\\tau$ et la vitesse du centre de masse $v(\\tau)$."
+ ],
+ "4": [
+  "Une planète de masse $m$ est en orbite autour du Soleil de masse $M$. Un nuage de poussière de masse volumique $\\rho$ est réparti uniformément dans l'espace, y compris entre la planète et le Soleil. La constante de gravitation universelle est $G$, et les effets du frottement et des collisions entre les particules de poussière et la planète peuvent être négligés.\n{{fig:fig4a}}",
+  "Montrer que le nuage de poussière ajoute à la force gravitationnelle exercée sur la planète vers le Soleil une force proportionnelle à la distance planète–Soleil $r$, de la forme $F' = kmr$. Déterminer la constante $k$.",
+  "On considère le cas où la planète se déplace avec un moment cinétique constant $L$. $L$ est aussi le moment cinétique lorsque la planète décrit un cercle de rayon $r_0$. Déterminer l'équation du mouvement radial de la planète reliant $r_0, L, G, M, m$ et $k$.",
+  "Déterminer la période de révolution de la planète autour du Soleil, en supposant l'orbite circulaire. Exprimer la réponse en fonction de $L, m$ et $r_0$.",
+  "À un certain instant, la planète subit un petit déplacement radial, de sorte que son orbite est perturbée. Montrer que la planète effectue des oscillations harmoniques simples dans la direction radiale.",
+  "On suppose que $F'$ est petite devant l'attraction du Soleil. Montrer que l'orbite de la planète est une « ellipse en précession ».\nIndication : une ellipse en précession est un mouvement dont la forme de base est une ellipse, mais dont l'axe tourne aussi (voir la figure ci-dessous). Il n'est pas nécessaire d'utiliser l'équation d'une ellipse pour résoudre cette question.\n{{fig:fig4e}}",
+  "Trouver le temps nécessaire pour que la planète revienne pour la première fois à son point initial (le point avant le déplacement). Exprimer la réponse en fonction de $L, m, k$ et $r_0, g$.",
+  "L'axe de l'ellipse, dans le mouvement d'ellipse en précession, tourne-t-il dans le même sens que la vitesse angulaire de la planète ou en sens contraire ? Expliquer."
+ ],
+ "5": [
+  "Une sphère pleine de rayon $R$ porte une charge totale $Q$ répartie avec une densité de charge uniforme. Un électron de charge $-e$ et de masse $m$ se déplace librement à l'intérieur et à l'extérieur de la sphère. L'électron décrit une orbite circulaire à une distance $r$ du centre de la sphère. Dans son mouvement, l'électron est accéléré par la force centripète, et il émet donc un rayonnement $P$, qui peut s'écrire\n$$P = C\\xi a^n$$\noù $C$ est une constante sans dimension de valeur $C = 1/6\\pi$, $\\xi$ est une constante physique fonction de la charge $Q$, de la vitesse de la lumière $c$ et de la permittivité du vide $\\varepsilon_o$, $a$ est l'accélération de la charge et $n$ est une constante sans dimension. Cette équation est connue sous le nom de formule de Larmor.\n{{fig:fig5}}\n\nD'abord, on néglige le rayonnement dans les questions suivantes.",
+  "On prend $r < R$ ; déterminer la période $T$ du mouvement orbital de l'électron (en fonction de $r, R, Q, e, m$ et $\\varepsilon_o$).",
+  "On prend $r > R$ ; déterminer la période $T$ du mouvement orbital de l'électron (en fonction de $r, R, Q, e, m$ et $\\varepsilon_o$).",
+  "On suppose que l'électron est au repos en $r = 2R$ ; déterminer la vitesse de l'électron lorsqu'il passe par le centre de la sphère chargée (en fonction de $R, Q, e, m$ et $\\varepsilon_o$).\n\nOn ne néglige plus maintenant le rayonnement.",
+  "Déterminer l'expression $\\xi(q, c, \\varepsilon_0)$ et $n$, puis la formule de Larmor $P$ ci-dessus (en fonction de $R, Q, e, m$ et $\\varepsilon_o$).\n\nOn suppose qu'après avoir rayonné, l'orbite reste circulaire et que son rayon varie de $|\\Delta r| \\ll r$.",
+  "On prend [r] $< R$ ; déterminer la variation du rayon de l'orbite $\\Delta r$ en une révolution (en fonction de $r, R, Q, e, m, \\varepsilon_o$ et $c$).",
+  "On prend [r] $> R$ ; déterminer la variation du rayon de l'orbite $\\Delta r$ en une révolution (en fonction de $r, R, Q, e, m, \\varepsilon_o$ et $c$).",
+  "Déterminer le temps nécessaire pour que l'électron tombe de l'orbite $r = R$ à l'orbite $r = R/2$."
+ ]
+}

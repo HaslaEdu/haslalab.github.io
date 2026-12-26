@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Arus listrik dicirikan oleh kuat arus dan frekuensinya. Dalam praktik, ketika suatu tegangan periodik tertentu diberikan pada masukan, kadang-kadang kita ingin menyaring beberapa frekuensi. Rangkaian yang dapat mencapai hal ini disebut filter. Dalam soal ini, tinjau filter lolos-rendah yang paling sederhana: rangkaian $RC$ (lihat gambar).\n{{fig:fig1}}",
+  "**Bagian A. Sinyal harmonik (0,8 poin)**",
+  "Sebuah sinyal dengan amplitudo tegangan $V_{in}$ dan frekuensi sudut $\\omega$ diberikan pada masukan.\nTentukan amplitudo tegangan $V_C$ sinyal keluaran. Nyatakan jawaban dalam $V_{in}$, $\\omega$, $R$, $C$.",
+  "Gambarlah grafik respons amplitudo-frekuensi sinyal keluaran.",
+  "Misalkan pada masukan diberikan sinyal berbentuk $\\sum_i V_{in} \\sin \\omega_i t$ (untuk setiap $i$ berlaku syarat $\\omega_i < \\omega_{i+1}$). Maka sinyal keluaran berbentuk $\\sum_i V_i \\sin(\\omega_i t + \\phi_i)$. Besaran manakah yang lebih besar: $V_i$ atau $V_{i+1}$?",
+  "**Bagian B. Pulsa persegi tunggal (1,0 poin)**\n\nNamun, sinyal masukan tidak selalu berbentuk sinusoidal (atau berbentuk jumlah berhingga dari sinus). Pada bagian soal berikutnya, tinjau sebuah pulsa persegi tunggal (lihat Gbr. 2) dengan amplitudo $U$ dan durasi $\\tau$ yang diberikan pada rangkaian $RC$.\n{{fig:fig2}}",
+  "Tinjau pulsa \"balistik\" yang singkat ($\\tau \\ll RC$).\nBerapakah tegangan keluaran maksimum $U_{CM}$ dalam proses tersebut? Nyatakan jawaban dalam $U$, $\\tau$, $R$, $C$.",
+  "Bagaimana tegangan keluaran maksimum $U_{CM}$ berubah jika amplitudo pulsa dijadikan dua kali lipat dan durasinya dijadikan setengahnya? Artinya, tentukan rasio $U_{CM2}/U_{CM1}$.",
+  "**Bagian C. Pulsa persegi periodik (6,2 poin)**\n\nTinjau sinyal masukan periodik yang terdiri atas pulsa-pulsa persegi pendek berurutan yang arahnya berlawanan. Periode sinyal adalah $T$, amplitudo sinyal $U$, dan durasi pulsa $\\tau$. Faktor kerja (*duty factor*) adalah besaran $S = 2\\tau/T$. Kita juga memperkenalkan besaran tak berdimensi $A = T/RC$.\n{{fig:fig3}}",
+  "Gambarlah secara kualitatif grafik sinyal keluaran terhadap waktu dalam keadaan tunak.",
+  "Tentukan rasio amplitudo sinyal keluaran terhadap amplitudo sinyal masukan, $U_M/U$. Nyatakan jawaban dalam $A$ dan $S$.",
+  "Dengan menganggap $S \\ll 1$ dan $A \\gg 1$, tentukan dalam pendekatan pertama nilai $A$ yang membuat $U_M/U = 1/2$. Nyatakan jawaban dalam $S$.",
+  "Dengan metode iterasi berturut-turut, tentukan $A$ yang membuat $U_M/U = 1/2$, hingga empat angka penting, untuk $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Gambarlah secara kualitatif grafik $U_M/U$ terhadap $A$, dengan skala logaritmik untuk $A$, untuk $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Gambarlah secara kualitatif grafik ketergantungan ternormalisasi $U_M/(US)$ terhadap $A$, dengan skala logaritmik pada kedua sumbu, untuk $S_3 = 0.1$; $S_4 = 0.01$.",
+  "**Bagian D. Pulsa persegi pada rangkaian LC (2,0 poin)**\n\nSekarang tinjau rangkaian $LC$ ideal.\n{{fig:fig4}}",
+  "Pada saat $t = 0$, sebuah rangkaian dengan frekuensi alami $f = 100\\ \\mathrm{Hz}$ dieksitasi oleh deretan periodik pulsa persegi berdurasi $\\tau = 0.02\\ \\mathrm{s}$ (Gbr. 4). Amplitudo pulsa adalah $U_0 = 5\\ \\mathrm{V}$. Tentukan periode pengulangan pulsa $T$ yang membuat tegangan rata-rata pada kapasitor sebesar $U_{\\text{ср}} = 2\\ \\mathrm{V}$. Gambarlah grafik $U_C(t)$. Tunjukkan semua nilai karakteristik pada grafik."
+ ]
+}

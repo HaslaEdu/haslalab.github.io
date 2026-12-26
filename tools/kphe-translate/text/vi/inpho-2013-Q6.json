@@ -1,0 +1,14 @@
+{
+ "6": [
+  "Một hành tinh khối lượng $m$ chuyển động trên quỹ đạo quanh một ngôi sao khối lượng $M$ ($M \\gg m$) dưới tác dụng của một lực xuyên tâm. Lực xuyên tâm ($F(r)\\hat{r}$) là lực hướng từ hạt về phía (hoặc ra xa) một điểm cố định trong không gian, gọi là tâm, và có độ lớn chỉ phụ thuộc vào khoảng cách từ hành tinh đến tâm. Như vậy lực hấp dẫn là lực xuyên tâm, và như đã biết, quỹ đạo của một vật chịu tác dụng của lực hấp dẫn là một đường conic. Vị trí của hành tinh tại một điểm $P$ nào đó có thể biểu diễn trong tọa độ cực $(r, \\theta)$ như trong hình dưới đây:\n{{fig:fig6}}\n\nVị trí ($\\vec{r}$), vận tốc ($\\vec{v}$) và gia tốc ($\\vec{a}$) của hành tinh có thể viết là\n\n$$\\vec{r} = r\\hat{r}, \\quad \\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}, \\quad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (2\\dot{r}\\dot{\\theta} + r\\ddot{\\theta})\\hat{\\theta}$$\n\nCoi lực xuyên tâm là lực hấp dẫn trong các phần (c-h).",
+  "Có thể viết định luật II Newton dưới dạng vô hướng là\n\n$$\\frac{d^2r}{dt^2} = g(r, \\theta, \\dot{r}, \\dot{\\theta})$$\n\nTìm $g(r, \\theta, \\dot{r}, \\dot{\\theta})$.",
+  "Chứng minh rằng độ lớn mômen động lượng ($L$) của hành tinh là không đổi.",
+  "Tìm tổng năng lượng ($E$) của hành tinh ở khoảng cách $r$ tính từ tâm lực. Chọn thế năng bằng không khi $r$ rất lớn.",
+  "Viết phần năng lượng $V(r) = E - m\\dot{r}^2/2$ theo $L$ và các đại lượng khác.",
+  "Vẽ phác $V(r)$.",
+  "Nhận xét về các vùng được phép và hình dạng quỹ đạo nếu năng lượng của hành tinh $E > 0$, và $E < 0$.",
+  "Tìm bán kính ($r_0$) của quỹ đạo tròn theo $L$, $m$ và các đại lượng liên quan.",
+  "Từ đây trở đi ta coi quỹ đạo là tròn bán kính $r_0$ và hành tinh bị nhiễu loạn nhẹ khỏi vị trí của nó sao cho vị trí của nó là $r = r_0 + \\delta$ trong đó $\\delta/r_0 \\ll 1$. Chứng minh rằng hành tinh sẽ dao động điều hòa quanh vị trí trung bình $r_0$. Tìm chu kì ($T_r$) của các dao động xuyên tâm này.",
+  "Trong phần này, ta giả sử hành tinh chuyển động dưới tác dụng của lực biểu diễn được dưới dạng lũy thừa của $r$ là $F = -cr^n$, trong đó $c$ ($c > 0$) là một hằng số. Với những giá trị nào của $n$ thì có thể có quỹ đạo bền?"
+ ]
+}

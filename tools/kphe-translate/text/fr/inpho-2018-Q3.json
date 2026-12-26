@@ -1,0 +1,9 @@
+{
+ "3": [
+  "On considère une échelle infinie de résistances. Le courant d'entrée $I_0$ est indiqué sur la figure.\n\n{{fig:fig3}}\n\n[Figure : les résistances horizontales valent $r$ et les résistances verticales valent $R$ ; $I_n$ est le courant qui traverse la $n$-ième résistance horizontale et $I'_n$ le courant qui descend dans la résistance verticale qui la suit.]",
+  "Trouver la résistance équivalente de l'échelle.",
+  "Trouver la relation de récurrence vérifiée par les courants qui traversent les résistances horizontales $r$. On obtiendra une relation dans laquelle $I_n$ est relié à (éventuellement plusieurs) $I_i$, $i < n$, $n > 0$.",
+  "Résoudre cette relation dans le cas particulier $R = r$ pour obtenir $I_n$ et $I'_n$ comme fonctions explicites de $n$. Il peut être nécessaire de faire une hypothèse raisonnable sur le comportement de $I_n$ lorsque $n$ devient grand.",
+  "Si l'échelle est coupée après le $N$-ième nœud (de sorte que $I_{N+1} = 0$), quelle sera la forme de $\\dfrac{I_n}{I_N}$ pour $n \\le N$ ?"
+ ]
+}

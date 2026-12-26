@@ -1,0 +1,20 @@
+{
+ "4": [
+  "**A.** Để đo điện trở, một học sinh mắc mạch điện như trên Hình 1. Khóa k có thể chuyển sang các vị trí được đánh dấu lần lượt là $1$ và $2$ trên sơ đồ. $R$ là giá trị điện trở chưa biết, V là vôn kế và A là ampe kế. Điện trở trong của vôn kế là $R_V$ và của ampe kế là $R_A$.\n{{fig:fig1}}",
+  "Với mỗi vị trí của khóa (lần lượt $1$ và $2$), hãy thiết lập giá trị đo được của điện trở ($R_m$) theo $R$, $R_V$ và $R_A$.",
+  "Vì ampe kế và vôn kế không lí tưởng nên các giá trị đo được $R_m$ của điện trở khác với giá trị thực $R$ của điện trở.",
+  "Thiết lập biểu thức của độ biến thiên tương đối $\\alpha_R = \\frac{R_m - R}{R}$ (làm thước đo độ chính xác) cho mỗi vị trí của khóa.",
+  "Tùy thuộc vào giá trị của điện trở $R$, một vị trí nhất định của khóa được ưu tiên hơn vị trí kia.",
+  "Dựa trên các kết quả thu được ở trên, hãy tìm khoảng giá trị của điện trở $R$ mà mỗi vị trí của khóa được ưu tiên. Biểu diễn kết quả theo $R_A$ và $R_V$. Sử dụng mối quan hệ quen thuộc giữa $R_A$ và $R_V$, chứng minh rằng biểu thức toán học gần đúng (thực tế) cho giới hạn giữa hai khoảng điện trở là $\\beta\\sqrt{R_A R_V}$ và tìm giá trị bằng số của hệ số $\\beta$.",
+  "**B.** Sử dụng một số phần tử mạch trên Hình 1, học sinh tự lắp một ôm kế. Mục đích là đo điện trở chưa biết $R_x$ của một điện trở. Kết quả được thể hiện trên Hình 2. Suất điện động của nguồn là $E = 9.00\\ \\mathrm{V}$ (bỏ qua điện trở trong của nguồn) và điện trở trong của ampe kế là $R_A = 10.0\\ \\Omega$. Ampe kế là loại kim (tương tự), có thang đo $I_{max} = 50\\ \\mathrm{mA}$ và có $N = 100$ vạch chia (Hình 3). Cường độ dòng điện được chỉ bởi một kim.\n{{fig:fig2}}\n{{fig:fig3}}\n\nHọc sinh chọn điện trở có giá trị $R$ sao cho khi ôm kế bị nối tắt thì kim chỉ giá trị lớn nhất trên thang đo.",
+  "Thiết lập công thức toán học cho $R$ và tính giá trị bằng số của nó.",
+  "Khi điện trở chưa biết được nối vào ôm kế, kim lệch $n$ vạch chia.",
+  "Biểu diễn $R_x$ theo $n$, $N$, $E$ và $I_{max}$.",
+  "Học sinh đo điện trở của một số điện trở và tự hỏi với điện trở nào thì độ chính xác là tốt nhất có thể.",
+  "Thiết lập công thức toán học cho sai số tương đối khi xác định $R_x$. Dựa trên kết quả này, hãy tìm giá trị của $n$ để sai số tương đối này nhỏ nhất.\n\nLưu ý: coi rằng $\\left(\\frac{\\Delta n}{n}\\right)^2 \\ll 1$, trong đó $\\Delta n$ là độ chính xác mà học sinh đọc được số vạch chia $n$ trên thang đo của ampe kế.",
+  "Tìm biểu thức của $R_x$ và của sai số tuyệt đối $\\Delta R_x$, sử dụng giá trị $n$ tìm được ở câu f), và tính giá trị bằng số của chúng.",
+  "Trong các thí nghiệm, học sinh không đặt ampe kế ngay trước mặt mà đặt ở bên phải, sao cho góc giữa hướng đọc và đường vuông góc với thang đo là $\\theta$. Chiều dài thang đo của ampe kế là $L$ và khoảng cách giữa kim và mặt phẳng thang đo là $h$.",
+  "Tìm biểu thức của sai số hệ thống gây ra bởi việc đọc sai cường độ dòng điện.",
+  "Tính giá trị lớn nhất của góc $\\theta$ sao cho sai số đọc nhỏ hơn một vạch chia trên thang đo của ampe kế. Chiều dài thang đo của ampe kế là $L = 10\\ \\mathrm{cm}$ và khoảng cách giữa kim và mặt phẳng thang đo là $h = 2.0\\ \\mathrm{mm}$."
+ ]
+}

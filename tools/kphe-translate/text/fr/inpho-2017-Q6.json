@@ -1,0 +1,11 @@
+{
+ "6": [
+  "De la lumière blanche arrive sous un angle d'incidence $i$ sur un prisme d'angle $A$ placé dans l'air, comme représenté. Soit $D$ la déviation angulaire (pas nécessairement minimale) subie par un rayon émergent d'une longueur d'onde donnée.\n{{fig:fig6}}",
+  "Obtenir une expression de $\\sin(D + A - i)$ en fonction de l'indice de réfraction $n$ et de fonctions trigonométriques de $i$ et $A$ uniquement.",
+  "Soient $A = 60.00^\\circ$ et $i = 45.62^\\circ$. Obtenir l'indice de réfraction ($n_\\lambda$) pour un rayon de longueur d'onde $\\lambda$ ayant subi une déviation $D = 49.58^\\circ$.",
+  "Une théorie microscopique détaillée fournit la relation suivante entre l'indice de réfraction $n$ du matériau du prisme et la pulsation $\\omega = 2\\pi c/\\lambda$ de la lumière incidente :\n$$\\frac{n^2-1}{n^2+2} = \\frac{Ne^2}{3\\epsilon_0 m_e}\\left(\\frac{1}{\\omega_0^2-\\omega^2}\\right)$$\nIci $N$ est la densité électronique et $\\omega_0 = 2\\pi c/\\lambda_0$ la pulsation propre d'oscillation des électrons du matériau. Les autres symboles ont leur signification habituelle. Le tableau ci-dessous donne les indices de réfraction pour six longueurs d'onde.\n\n| $\\lambda\\ (\\mathrm{nm})$ | $706.54$ | $667.82$ | $501.57$ | $492.19$ | $447.15$ | $438.79$ |\n| --- | --- | --- | --- | --- | --- | --- |\n| $n$ | $1.6087$ | $1.6108$ | $1.6263$ | $1.6277$ | $1.6358$ | $1.6376$ |\n\nRéécrire l'équation ci-dessus pour obtenir une relation linéaire entre $\\beta = (n^2+2)/(n^2-1)$ et une puissance appropriée de $\\lambda$. Dresser un tableau et tracer un graphe permettant d'obtenir $N$ et $\\omega_0$. (Deux feuilles de papier millimétré sont fournies avec ce livret au cas où vous feriez une erreur.)",
+  "Calculer les valeurs de $N$ et $\\omega_0$ à partir du graphe tracé. À quel domaine du spectre électromagnétique appartient $\\lambda_0$ ?",
+  "Un rayon X d'énergie $1.000\\ \\mathrm{keV}$ arrive sur le prisme. Si l'on écrit $n = 1 + \\delta$, obtenir la valeur numérique de $\\delta$ pour ce rayon.",
+  "Pour le rayon X de la partie précédente, soit $i_c$ l'angle critique et $\\theta_c = 90 - i_c$ l'angle rasant correspondant. Obtenir $\\theta_c$."
+ ]
+}

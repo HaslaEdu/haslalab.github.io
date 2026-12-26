@@ -1,0 +1,21 @@
+{
+ "1": [
+  "**Parte A. Flujo de gas por un tubo de sección variable (5 puntos)**\n\nEn esta parte del problema, un gas de masa molar $\\mu$ fluye de forma estacionaria por un tubo recto horizontal sin rozamiento con sus paredes. Considere dados los parámetros del gas a la entrada $v_0$, $T_0$, $S_0$, $\\rho_0$, así como $C_p$. Considere también que toda sección es simétrica, y desprecie las componentes de la velocidad perpendiculares al eje de simetría.\n{{fig:fig1}}",
+  "Sea el tubo aislado adiabáticamente. Obtenga la dependencia de la velocidad del gas respecto de su temperatura.",
+  "Demuestre que para el flujo del gas se cumple la siguiente relación:\n$$v\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -\\frac{1}{\\rho}\\frac{\\mathrm{d}P}{\\mathrm{d}x}.$$",
+  "Ahora a cualquier tramo del tubo de longitud $L$ se le suministra una potencia calorífica $N = kL$. Obtenga una expresión para la velocidad del gas en función de $x$ y $T$.",
+  "Ahora la temperatura del gas también depende linealmente de $x$ según $T = T_0 + \\alpha x$. Demuestre que el gas se mueve por el tubo con aceleración constante y halle esta aceleración $a$.",
+  "Obtenga la ecuación de un proceso politrópico con capacidad calorífica molar constante $C$ en las coordenadas $(P, \\rho)$.",
+  "Demuestre que en las condiciones del apartado A4 el gas se mueve como si experimentara un proceso politrópico.",
+  "Obtenga una expresión para la densidad del gas en función de $x$.",
+  "**Parte B. Un tubo cerrado (5 puntos)**\n\nConsideremos un cuadrilátero $abcd$ a lo largo del cual se mueve de forma estacionaria cierta masa de gas. Introduzcamos la notación $ab = L_1$, $bc = L_2$, $cd = L_3$, $da = L_4$. En el tramo $ab$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\alpha;$$\nen el tramo $bc$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\beta;$$\nconsidere dados $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$ y $A$. Para el tramo $cd$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\alpha$$\ny para $da$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\beta.$$\n{{fig:fig2}}\n\nPara cada tubo, el eje $x$ está dirigido desde el primer punto del tramo hacia el segundo (por ejemplo, para $ab$ de $a$ a $b$).",
+  "Halle el caudal másico del gas $\\dot m$.",
+  "Halle los calores $\\delta Q_{ab}$, $\\delta Q_{bc}$, $\\delta Q_{cd}$, $\\delta Q_{da}$ recibidos por una porción de gas de masa $\\mathrm{d}m$ en estos tramos del cuadrilátero. Las respuestas pueden expresarse en términos de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$ y $\\mathrm{d}m$.",
+  "Obtenga $\\beta$ y $B$ en términos de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Demuestre que, para que tal sistema sea estacionario, la capacidad calorífica molar del gas debe ser constante a lo largo de todo el ciclo.",
+  "Halle las aceleraciones $a_{ab}$ y $a_{bc}$ en términos de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Halle las velocidades $v_b$, $v_c$ y $v_d$ en términos de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Halle el tiempo mínimo $t$ al cabo del cual el gas vuelve a su posición inicial. Exprese la respuesta en términos de las velocidades en las uniones de los tubos y de las aceleraciones en los tubos (este apartado no se califica si no se han hecho B5 y B6).",
+  "Halle la masa de gas en el tubo. Exprese la respuesta en términos de $\\dot m$ y $t$ (este apartado no se califica si no se han hecho B5 y B6)."
+ ]
+}

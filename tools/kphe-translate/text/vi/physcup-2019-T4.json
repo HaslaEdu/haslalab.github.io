@@ -1,0 +1,5 @@
+{
+ "4": [
+  "Xét một mạng điện trở ô vuông vô hạn. Ta đưa vào các tọa độ $x$ và $y$ sao cho tất cả các nút có tọa độ nguyên $(n, m)$, với $n, m \\in \\mathbb{Z}$. Trong mạng điện trở này, tất cả các điện trở nằm ngang, tức là các điện trở giữa các cặp nút $[(n, m), (n+1, m)]$, có cùng điện trở $R$; tất cả các điện trở thẳng đứng, tức là các điện trở giữa các cặp nút $[(n, m), (n, m+1)]$ có cùng điện trở $r$. Người ta thấy rằng đối với mạng như vậy, điện trở tương đương $R_{nn}$ giữa các nút $(0, 0)$ và $(n, n)$ bằng\n\n$$R_{nn} = \\frac{2\\sqrt{Rr}}{\\pi}\\sum_{k=1}^{n}\\frac{1}{2k-1};$$\n\ncó thể dùng công thức này trong lời giải của bạn. Điện trở tương đương giữa các nút $(0, 0)$ và $(1, 1)$ sẽ thay đổi một lượng bao nhiêu khi các nút $(n, n)$ và $(n+1, n+1)$ được nối với nhau bằng một đoạn dây có điện trở nhỏ không đáng kể? Nói cách khác, hãy xác định $R'_{11} - R_{11}$, trong đó $R'_{11}$ là điện trở tương đương mới giữa các nút $(0, 0)$ và $(1, 1)$ sau khi nối tắt các nút $(n, n)$ và $(n+1, n+1)$. Giả thiết rằng $n > 1$."
+ ]
+}

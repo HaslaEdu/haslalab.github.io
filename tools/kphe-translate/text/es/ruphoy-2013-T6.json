@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Un solitón es una onda solitaria estructuralmente estable que se propaga en un medio no lineal. En este problema obtendremos algunas propiedades características de estos objetos.\n\n**Parte A. Péndulo simple**\n\nLa solución de la ecuación de un péndulo simple (un cuerpo en una varilla sin peso en un campo uniforme) no puede expresarse, en general, mediante funciones elementales. Por ello se suelen considerar pequeñas oscilaciones cerca de la posición de equilibrio. Sin embargo, existe un caso particular, a saber, cuando en el punto más bajo el cuerpo tiene velocidad $v = \\sqrt{4gL}$ con longitud de la varilla $L$. En este caso la solución puede escribirse como\n$$\\varphi(t) = a\\arctan e^{bt},$$\ndonde $\\varphi$ es el ángulo entre el eje vertical y la varilla (en el punto más bajo $\\varphi = \\pi$, y el instante $t = 0$ corresponde al paso por el punto más bajo).",
+  "Exprese las constantes $a$ y $b$ en función de $g$ y $l$.",
+  "**Parte B. Dinámica de un solitón**\n\nConsidere una cuerda horizontal larga y rígida a la que se han soldado, a intervalos iguales $b$, radios idénticos colocados verticalmente. La masa de un radio es $m$, la distancia del centro de masas de un radio a la cuerda es $d$, y el momento de inercia respecto al eje que pasa por la cuerda es $I$. Cuando un radio gira respecto a su vecino un ángulo $\\Delta\\varphi$, la cuerda crea un momento de torsión $K\\Delta\\varphi$. Si los radios de una mitad de la cuerda se giran una vuelta completa, en la frontera se forma un solitón (fig. 1). Puede considerarse que el tamaño característico del solitón es $\\lambda \\gg b$. Así pues, suponga que la coordenada angular en el punto $x$ viene dada por una función continua $\\varphi(x, t)$ (los radios alejados de una mitad de la cuerda tienen coordenada $\\varphi(-\\infty, t) = 2\\pi$, y los de la otra $\\varphi(+\\infty, t) = 0$).\n{{fig:fig1}}",
+  "Escriba la ecuación de movimiento para $\\varphi(x, t)$.",
+  "Un solitón puede propagarse con velocidad constante $v$. En este caso $\\varphi(x, t) = f(x \\pm vt)$ según el sentido de propagación.",
+  "Dibuje una gráfica cualitativa de $\\varphi(x)$ para un solitón en reposo.",
+  "Halle la velocidad máxima $v_{cr}$ con la que puede propagarse dicho solitón.",
+  "De aquí en adelante puede usar $v_{cr}$ en sus respuestas.",
+  "Sea $\\lambda_0$ el tamaño característico del solitón a velocidad nula. Halle el tamaño $\\lambda$ de un solitón que se mueve con velocidad $v$.",
+  "Sea $E_0$ la energía de un solitón en reposo. Halle la energía de un solitón que se mueve con velocidad $v$.\n\n*Nota:* Tome como cero de la energía potencial gravitatoria el nivel de la recta que pasa por los centros de masas de los radios situados suficientemente lejos del solitón.",
+  "**Parte C. Interacción de solitones**\n\nLos resultados obtenidos en la parte anterior muestran que un solitón se parece mucho a una partícula. Además, podemos considerar un antisolitón, cuyos radios están retorcidos en el otro sentido. Diremos que tal solitón tiene carga opuesta.",
+  "Indique si los solitones en reposo con cargas opuestas se atraen o se repelen.",
+  "Considere solitones inmóviles con cargas opuestas a una distancia $R \\gg \\lambda$ uno del otro. Estime el carácter de la fuerza de interacción entre los solitones."
+ ]
+}

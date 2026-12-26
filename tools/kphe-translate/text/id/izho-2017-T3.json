@@ -1,0 +1,28 @@
+{
+ "3": [
+  "**1. Pengantar matematis (3,0 poin)**\n\nMenurut definisi, suku-suku suatu barisan bilangan dikatakan memenuhi relasi rekurensi jika setiap suku berikutnya dinyatakan melalui suku-suku sebelumnya. Sebagai contoh, untuk barisan geometri yang sudah dikenal, kita memiliki\n$$x_k = \\lambda x_{k-1}, \\qquad (1)$$\ndengan $k = 1, 2, 3, \\ldots$, $\\lambda$ menyatakan suatu bilangan tetap dan suku ke-nol barisan bilangan memiliki nilai tertentu $A$, yaitu $x_0 = A$.",
+  "Turunkan rumus eksplisit untuk suku sembarang barisan $x_k$, yaitu nyatakan dalam nomor urut $k$, nilai awal $A$ dan $\\lambda$.",
+  "Tinjau bilangan $\\lambda = 2 + \\sqrt{3}$. Jika dipangkatkan dengan bilangan asli $k$, hasilnya dapat dinyatakan dalam bentuk berikut\n$$\\lambda^k = p_k + q_k\\sqrt{3}, \\qquad (2)$$\ndengan $p_k, q_k$ menyatakan bilangan-bilangan bulat tertentu.",
+  "Tentukan relasi rekurensi yang menyatakan nilai $p_k, q_k$ melalui nilai-nilai sebelumnya $p_{k-1}, q_{k-1}$. Tentukan juga relasi kebalikannya, yang menyatakan $p_{k-1}, q_{k-1}$ melalui $p_k, q_k$.",
+  "Hitung nilai numerik koefisien $p_k, q_k$ untuk $k = 1, 2, 3, 4, 5$.",
+  "Nyatakan bilangan $\\lambda^{-k} = \\left(2 + \\sqrt{3}\\right)^{-k}$ dalam $p_k, q_k$.",
+  "Misalkan suku-suku suatu barisan bilangan memenuhi relasi rekurensi\n$$x_{k+1} = 4x_k - x_{k-1}, \\quad k = 1, \\ldots, N - 1, \\qquad (3)$$\ndengan diketahui bahwa $N$ adalah suatu bilangan bulat, $x_0 = A$ dan $x_N = B$, dengan $A, B$ menyatakan nilai-nilai tertentu.",
+  "Turunkan rumus eksplisit untuk suku sembarang $x_k$ barisan (3), yaitu nyatakan dalam nomor $k$ dan nilai $A, B, N$.",
+  "Turunkan rumus eksplisit untuk suku sembarang $x_k$ barisan (3) melalui $p_k, q_k$ yang diperoleh pada 1.2-1.3.",
+  "**Petunjuk.** Solusi relasi rekurensi (3) harus dicari dalam bentuk $x_k = C\\lambda^k$, dengan $C$ adalah konstanta. Tentukan untuk nilai $\\lambda$ berapa hal ini mungkin dan susunlah solusi eksak yang memenuhi semua syarat yang disebutkan di atas.",
+  "**2. Rangka kawat berbentuk prisma (7,0 poin)**\n\nSudah dikenal luas soal-soal yang meminta Anda menentukan hambatan listrik sebuah rangka kawat sederhana. Contoh rangka semacam itu yang berbentuk kubus ditunjukkan di bawah. Misalkan hambatan listrik setiap rusuk sama dengan $R_0$.",
+  "Tentukan hambatan total kubus ketika sumber dihubungkan ke dua titik sudut kubus yang bersebelahan seperti ditunjukkan di sebelah kanan.\n{{fig:fig3a}}",
+  "Sekarang tinjau kasus yang lebih umum, yaitu rangka kawat berbentuk prisma beraturan dengan jumlah sisi tegak sembarang $N$, dan tentukan hambatan listriknya ketika sumber dihubungkan ke titik-titik sudut yang bersebelahan pada satu rusuk tegak, seperti ditunjukkan pada gambar di bawah. Hambatan setiap rusuk rangka sama dengan $R_0$.\n\nUntuk memudahkan, titik-titik sudut prisma dan potensial listriknya pada sisi atas dan bawah diberi nomor secara berurutan dan dinotasikan seperti ditunjukkan pada gambar di bawah. Sumber tegangan DC dipasang pada titik-titik sudut ke-nol sedemikian sehingga sumber menetapkan potensial titik-titik sudut tersebut masing-masing sama dengan $x_0 = +\\varphi_0$ dan $y_0 = -\\varphi_0$.\n{{fig:fig3b}}\n{{fig:fig3c}}",
+  "Tentukan hubungan antara potensial $x_k$ dan $y_k$. Tentukan hubungan antara potensial $x_k$ dan $x_{N-k}$",
+  "Tinjau sembarang rusuk tegak, kecuali rusuk ke-nol ($k = 0$) dan rusuk terakhir ($k = N - 1$). Diagram rangkaian yang bersesuaian ditunjukkan di bawah.\n{{fig:fig3d}}",
+  "Tentukan relasi rekurensi untuk potensial $x_k$ yang dinyatakan dalam potensial titik-titik sudut tetangganya untuk $k = 1, 2 \\ldots N - 2$.",
+  "Tentukan syarat batas pada $k = 0$ dan $k = N - 1$ yang diperlukan untuk menentukan potensial $x_k$ secara tunggal.",
+  "Tentukan ungkapan eksplisit potensial $x_k$ dan $y_k$ untuk semua nomor yang mungkin $k = 0, 1, 2 \\ldots N - 1$.",
+  "Nyatakan arus sumber dalam $\\varphi_0, R_0, N$. Gunakan bilangan-bilangan $p_k, q_k$ yang sesuai yang diperoleh pada Pengantar matematis soal ini.",
+  "Turunkan rumus eksplisit hambatan $R_N$ rangka kawat, yang dinyatakan dalam $R_0, p_N, q_N$.",
+  "Tentukan dan tabelkan nilai eksak hambatan rangka untuk $N = 1, 2, 3, 4, 5$.",
+  "Gambarkan rangkaian ekuivalen untuk prisma-prisma eksotis dengan $N = 1$ dan $N = 2$.",
+  "Tentukan hambatan $R_\\infty$ rangka kawat pada $N \\to \\infty$.",
+  "Tentukan nilai minimum $N$ agar simpangan hambatan prisma dari $R_\\infty$ tidak melebihi $2\\%$."
+ ]
+}

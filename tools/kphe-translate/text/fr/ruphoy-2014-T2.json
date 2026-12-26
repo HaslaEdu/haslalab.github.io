@@ -1,0 +1,23 @@
+{
+ "1": [
+  "**Partie A. Polytrope d’un gaz parfait**\n\nUne mole de gaz parfait se trouve dans un récipient hermétique. On peut modifier le volume du récipient, ainsi que chauffer ou refroidir le gaz. On peut ainsi faire subir au gaz n’importe quel processus fixé à l’avance. Tous les processus sont réalisés très lentement, de sorte qu’on peut considérer le gaz à l’équilibre à chaque instant. La capacité thermique molaire du gaz à volume constant vaut $C_V$.",
+  "On modifie l’état du gaz de sorte que son volume et sa température varient de petites quantités $\\Delta V$ et $\\Delta T$. Quelle quantité de chaleur a-t-il fallu fournir au gaz ?",
+  "On fait subir au gaz un processus dont la dépendance $V(T)$ est donnée. Trouvez la capacité thermique du gaz dans ce processus au point $(T_0, V(T_0))$.",
+  "Une petite variation de volume et une petite quantité de chaleur ont entraîné une petite variation de la pression et de la température du gaz. Trouvez la relation entre les variations relatives de $p$, $V$ et $T$, en les supposant petites.",
+  "Trouvez la relation entre les petites variations relatives de la pression et du volume pour un processus dans lequel $pV^n = \\mathrm{const}$ ($n$ est une constante connue).",
+  "Trouvez la relation entre les petites variations relatives du volume et de la température dans ce processus.",
+  "Trouvez la capacité thermique du gaz dans ce processus.",
+  "Est-il vrai qu’en choisissant une valeur convenable de $n$ on peut obtenir n’importe quelle capacité thermique ? (On admettra que la valeur $n = \\infty$ correspond formellement au processus $V = \\mathrm{const}$.)",
+  "Un processus dans lequel la capacité thermique $C$ du gaz reste constante est appelé polytropique (ou, plus brièvement, une polytrope). Trouvez l’équation d’un tel processus dans les variables $p$, $V$.",
+  "**Partie B. Un processus non polytropique**\n\nOn fait subir au gaz un processus dont le graphe en coordonnées $pV$ est une droite passant par les points $A(2p_0, V_0)$ et $B(p_0, 2V_0)$. Ici et dans la suite, on admettra que $C_V = \\frac{3}{2}R$.",
+  "Trouvez la capacité thermique du gaz au point $A$.",
+  "Trouvez la capacité thermique du gaz au point $B$.",
+  "En quel point du processus la capacité thermique du gaz est-elle maximale ?",
+  "Quelle est la valeur maximale de la capacité thermique ?",
+  "Quelle quantité de chaleur le gaz reçoit-il lorsque son volume varie légèrement de $V$ à $V + \\Delta V$ ?",
+  "Quelle quantité de chaleur totale le gaz a-t-il reçue sur les portions du processus $AB$ où de la chaleur lui était fournie ?",
+  "**Partie C. Cycles**",
+  "On fait subir à un gaz parfait monoatomique un processus cyclique constitué de trois polytropes reliant successivement les points $A(4p_0, V_0)$, $B(p_0, 2V_0)$, $C(p_0, V_0)$. Trouvez le rendement de ce cycle.",
+  "Le graphe d’un processus cyclique en coordonnées $pV$ est un triangle de sommets $A(2p_0, V_0)$, $B(p_0, 2V_0)$, $C(p_0, V_0)$. Trouvez le rendement de ce cycle s’il est réalisé avec un gaz parfait monoatomique."
+ ]
+}

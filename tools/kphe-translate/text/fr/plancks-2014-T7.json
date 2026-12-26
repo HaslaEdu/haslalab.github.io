@@ -1,0 +1,10 @@
+{
+ "7": [
+  "Certains problèmes bidimensionnels de physique statistique, comme un système de polymères ou les modèles d'Ising, XY et de Heisenberg, peuvent être formulés comme une somme sur toutes les configurations de boucles non sécantes dans un plan. Dans l'étude de ces modèles de boucles, le problème suivant apparaît.\n\n{{fig:fig7}}\n\nOn considère un cercle portant $2n$ points sur sa circonférence. Ces points sont reliés par $n$ lignes qui ne se coupent pas, tracées *à l'intérieur* du cercle. Chaque point est relié à exactement un autre point. Voir un exemple sur la figure 5.\n\nLe problème consiste maintenant à établir le nombre de façons de relier ces $2n$ points deux à deux. Évidemment, pour $n = 1$ on a 2 points, qui ne peuvent être reliés que l'un à l'autre, donc $c_1 = 1$. Pour $n = 2$ on a 4 points, et $c_2 = 2$ : en effet, le point 1 peut être relié au point 2 ou au point 4. Relier le point 1 au point 3 n'est pas permis, car cette ligne couperait la ligne entre les points 2 et 4. Les points sont numérotés dans le sens horaire. On pose $c_0 = 1$.",
+  "Supposons qu'une ligne relie le point 1 au point $2m$. Les points restants sont divisés en deux groupes par cette ligne. Sur cette base, écrivez une formule de récurrence pour $c_n$, pour $n$ quelconque.",
+  "Utilisez la définition de la fonction dite génératrice\n\n$$P(x) = \\sum_{k=0}^{\\infty} c_k x^k \\tag{9}$$\n\net la récurrence trouvée dans la partie [1] pour établir une équation que $P(x)$ doit satisfaire. Résolvez cette équation, ce qui donne $P(x)$ comme fonction explicite de $x$.",
+  "À l'aide de cette solution, obtenez les premiers termes du développement de Taylor de $xP(x) = \\sum_k a_k x^k$. Établissez le rapport $a_k/a_{k-1}$ pour $k$ quelconque. Écrivez le rapport analogue $c_n/c_{n-1}$ en fonction de $n$.",
+  "Donnez $c_n$ comme fonction explicite de $n$.",
+  "La contribution correspondante $\\Delta S$ à l'entropie d'un système est $\\Delta S = k_B\\ln(c_n)$, où $k_B$ est la constante de Boltzmann. Comment $\\Delta S$ dépend-il de $n$, à l'ordre dominant, dans la limite des grands $n$ ?"
+ ]
+}

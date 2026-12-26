@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Soliton adalah gelombang tunggal yang stabil secara struktural dan merambat dalam medium nonlinear. Dalam soal ini kita akan memperoleh beberapa sifat khas objek-objek tersebut.\n\n**Bagian A. Bandul sederhana**\n\nPenyelesaian persamaan bandul sederhana (beban pada batang tak bermassa dalam medan homogen) pada umumnya tidak dapat dinyatakan dalam fungsi-fungsi elementer. Karena itu biasanya ditinjau osilasi kecil di sekitar posisi setimbang. Namun, ada satu kasus khusus, yaitu ketika di titik terendah beban memiliki kelajuan $v = \\sqrt{4gL}$ dengan panjang batang $L$. Dalam kasus ini penyelesaiannya dapat dituliskan sebagai\n$$\\varphi(t) = a\\arctan e^{bt},$$\ndengan $\\varphi$ adalah sudut antara sumbu vertikal dan batang (di titik terendah $\\varphi = \\pi$, dan saat $t = 0$ bersesuaian dengan saat melewati titik terendah).",
+  "Nyatakan tetapan $a$ dan $b$ dalam $g$ dan $l$.",
+  "**Bagian B. Dinamika soliton**\n\nTinjau seutas dawai horizontal panjang yang kaku, tempat jari-jari identik yang berposisi vertikal dipatri dengan selang yang sama $b$. Massa satu jari-jari adalah $m$, jarak dari pusat massa jari-jari ke dawai adalah $d$, dan momen inersianya terhadap sumbu yang melalui dawai adalah $I$. Jika satu jari-jari diputar relatif terhadap jari-jari tetangganya sebesar sudut $\\Delta\\varphi$, dawai menghasilkan momen gaya $K\\Delta\\varphi$. Jika jari-jari pada separuh dawai diputar satu putaran penuh, pada batasnya terbentuk soliton (Gambar 1). Ukuran khas soliton dapat dianggap $\\lambda \\gg b$. Jadi anggaplah koordinat sudut di titik $x$ dinyatakan oleh fungsi kontinu $\\varphi(x, t)$ (jari-jari yang jauh pada satu separuh dawai memiliki koordinat $\\varphi(-\\infty, t) = 2\\pi$, dan pada separuh lainnya $\\varphi(+\\infty, t) = 0$).\n{{fig:fig1}}",
+  "Tuliskan persamaan gerak untuk $\\varphi(x, t)$.",
+  "Soliton dapat merambat dengan kecepatan tetap $v$. Dalam kasus ini $\\varphi(x, t) = f(x \\pm vt)$ bergantung pada arah perambatan.",
+  "Sketsalah grafik kualitatif $\\varphi(x)$ untuk soliton yang diam.",
+  "Tentukan kelajuan maksimum $v_{cr}$ yang dapat dimiliki soliton seperti itu saat merambat.",
+  "Mulai sekarang Anda boleh menggunakan $v_{cr}$ dalam jawaban Anda.",
+  "Misalkan ukuran khas soliton pada kecepatan nol adalah $\\lambda_0$. Tentukan ukuran $\\lambda$ soliton yang bergerak dengan kecepatan $v$.",
+  "Misalkan energi soliton yang diam adalah $E_0$. Tentukan energi soliton yang bergerak dengan kecepatan $v$.\n\n*Catatan:* Ambil sebagai titik nol energi potensial gravitasi tingkat garis yang melalui pusat-pusat massa jari-jari yang terletak cukup jauh dari soliton.",
+  "**Bagian C. Interaksi soliton**\n\nHasil yang diperoleh pada bagian sebelumnya menunjukkan bahwa soliton sangat mirip dengan partikel. Lebih dari itu, kita dapat meninjau antisoliton, yang jari-jarinya terpuntir ke arah sebaliknya. Kita akan mengatakan bahwa soliton seperti itu memiliki muatan yang berlawanan.",
+  "Nyatakan apakah soliton-soliton diam yang muatannya berlawanan saling tarik-menarik atau tolak-menolak.",
+  "Tinjau soliton-soliton diam dengan muatan berlawanan yang berjarak $R \\gg \\lambda$ satu sama lain. Perkirakan karakter gaya interaksi antara soliton-soliton tersebut."
+ ]
+}

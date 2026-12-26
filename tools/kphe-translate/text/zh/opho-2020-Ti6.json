@@ -1,0 +1,10 @@
+{
+ "6": [
+  "在本题中，我们将研究地球的“真实”引力模型，而不是大多数教科书中所说的那种。与普遍看法相反，地球是一个半径为 $R$ 的扁平圆盘，具有均匀的面质量密度 $\\sigma$。地球以角速度 $\\omega$ 转动。",
+  "一个长为 $\\ell$、只能在一个平面内运动的单摆放置在地球中心处的地面上。该单摆有不止一个小振动角频率。用 $\\sigma$、$\\omega$、$\\ell$ 和物理常量求出每个小振动角频率 $\\Omega(0), \\Omega_1(0), \\ldots$ 的值，以及该频率所对应的平衡角 $\\theta, \\theta_1, \\ldots$。在所有小问中都假设 $\\ell \\ll R$。\n\n平衡角是指平衡位置相对于竖直方向的角度。",
+  "研究地球角速度变化时各平衡位置的稳定性。",
+  "将整个单摆沿水平方向移到离地球中心距离为 $r \\ll R$ 处，并使其只能在径向平面内运动。假设 $\\omega^2 r$ 远小于当地的重力加速度，用已知参量求出它在最低平衡点附近小振动的新角频率 $\\Omega(r)$。",
+  "测量了角频率 $\\Omega(0)$ 和 $\\Omega(r)$，发现两者之差为 $\\Delta\\Omega$。假设 $\\Delta\\Omega \\ll \\Omega(0)$ 且 $\\omega^2 \\ll \\frac{g}{\\ell}$，用 $\\omega$、$r$、$\\Omega(0)$、$\\Delta\\Omega$ 和物理常量确定 $\\sigma$。",
+  "**常量表**\n\n- 质子质量，$m_p = 1.67\\cdot 10^{-27}\\ \\mathrm{kg}$\n- 中子质量，$m_n = 1.67\\cdot 10^{-27}\\ \\mathrm{kg}$\n- 电子质量，$m_e = 9.11\\cdot 10^{-31}\\ \\mathrm{kg}$\n- 阿伏伽德罗常量，$N_0 = 6.02\\cdot 10^{23}\\ \\mathrm{mol^{-1}}$\n- 普适气体常量，$R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$\n- 玻尔兹曼常量，$k_B = 1.38\\cdot 10^{-23}\\ \\mathrm{J/K}$\n- 电子电荷量的大小，$e = 1.60\\cdot 10^{-19}$\n- 1 电子伏特，$1\\ \\mathrm{eV} = 1.60\\cdot 10^{-19}\\ \\mathrm{J}$\n- 光速，$c = 3.00\\cdot 10^{8}\\ \\mathrm{m/s}$\n- 万有引力常量，$G = 6.67\\cdot 10^{-11}\\ \\mathrm{(N\\cdot m^2)/kg^2}$\n- 重力加速度，$g = 9.81\\ \\mathrm{m/s^2}$\n- 1 原子质量单位，$1\\ \\mathrm{u} = 1.66\\cdot 10^{-27}\\ \\mathrm{kg} = 931\\ \\mathrm{MeV}/c^2$\n- 普朗克常量，$h = 6.63\\cdot 10^{-34}\\ \\mathrm{J\\cdot s} = 4.41\\cdot 10^{-15}\\ \\mathrm{eV\\cdot s}$\n- 真空介电常量，$\\epsilon_0 = 8.85\\cdot 10^{-12}\\ \\mathrm{C^2/(N\\cdot m^2)}$\n- 库仑定律常量，$k = \\frac{1}{4\\pi\\epsilon_0} = 8.99\\cdot 10^{9}\\ \\mathrm{(N\\cdot m^2)/C^2}$\n- 真空磁导率，$\\mu_0 = 4\\pi\\cdot 10^{-7}\\ \\mathrm{T\\cdot m/A}$\n- 磁常量，$\\frac{\\mu_0}{4\\pi} = 1\\cdot 10^{-7}\\ \\mathrm{(T\\cdot m)/A}$\n- 1 个标准大气压，$1\\ \\mathrm{atm} = 1.01\\cdot 10^{5}\\ \\mathrm{N/m^2} = 1.01\\cdot 10^{5}\\ \\mathrm{Pa}$\n- 维恩位移常量，$b = 2.9\\cdot 10^{-3}\\ \\mathrm{m\\cdot K}$\n- 斯特藩-玻尔兹曼常量，$\\sigma = 5.67\\cdot 10^{-8}\\ \\mathrm{W/m^2/K^4}$"
+ ]
+}

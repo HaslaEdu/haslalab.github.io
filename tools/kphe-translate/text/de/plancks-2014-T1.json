@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Graphen ist eine einatomige Schicht aus Kohlenstoffatomen, die in einem Bienenwabengitter angeordnet sind. Die Leitungselektronen bewegen sich in der $(x, y)$-Ebene der Schicht mit der Geschwindigkeit $v = 10^6\\ \\mathrm{m/s}$, die von ihrer Energie $E$ unabhängig ist.",
+  "Erkläre, warum die Leitungselektronen in Graphen „masselose Teilchen“ genannt werden.",
+  "Da das Bienenwabengitter zwei Atome in der Einheitszelle hat, besteht die Wellenfunktion der Leitungselektronen aus zwei Komponenten $\\Psi_1(x, y)$ und $\\Psi_2(x, y)$. Die beiden Komponenten erfüllen ein Paar gekoppelter quantenmechanischer Wellengleichungen,\n\n$$\\begin{cases} U(x,y)\\Psi_1(x,y) + (vp_x - ivp_y)\\Psi_2(x,y) = E\\Psi_1(x,y), \\\\ U(x,y)\\Psi_2(x,y) + (vp_x + ivp_y)\\Psi_1(x,y) = E\\Psi_2(x,y). \\end{cases} \\tag{1}$$\n\nDie elektrische potentielle Energie wird mit $U(x, y)$ bezeichnet, und $p_x = -i\\hbar\\partial/\\partial x$, $p_y = -i\\hbar\\partial/\\partial y$ sind die beiden Komponenten des Impulsoperators. Für ein homogenes Potential $U(x, y) \\equiv U_0$ sind die Lösungen proportional zur ebenen Welle $\\exp(ik_x x + ik_y y)$.",
+  "Leite für diesen Fall des homogenen Potentials $U_0$ die Beziehung zwischen der Energie $E$ und den Komponenten $k_x, k_y$ des Wellenvektors her. Zeichne $E$ als Funktion von $k \\equiv \\sqrt{k_x^2 + k_y^2}$. Die Singularität bei $k = 0$ heißt „konischer Punkt“ oder „Dirac-Punkt“ und ist eine einzigartige Eigenschaft von Graphen.",
+  "Wir führen eine Potentialbarriere $U(x)$ ein (siehe Abbildung 1). Ein Elektron bewegt sich mit der Energie $E$ entlang der $x$-Achse auf die Barriere zu und wird von ihr mit einer gewissen Wahrscheinlichkeit $R$ reflektiert.\n\n{{fig:fig1}}",
+  "Überprüfe diese (von $y$ unabhängige) Lösung der Wellengleichung:\n\n$$\\begin{cases} \\Psi_1(x) = C\\exp\\left(\\frac{is}{\\hbar v}\\int_0^x [E - U(x')]\\,dx'\\right) \\\\ \\Psi_2(x) = s\\Psi_1(x) \\end{cases} \\tag{2}$$\n\nmit einer beliebigen Konstanten $C$ und $s$ gleich $+1$ oder $-1$.",
+  "Zeige, dass die Reflexionswahrscheinlichkeit $R = 0$ bei jeder Energie gilt, egal wie hoch die Potentialbarriere ist.\nDieses überraschende Ergebnis ist als Klein-Paradoxon bekannt."
+ ]
+}

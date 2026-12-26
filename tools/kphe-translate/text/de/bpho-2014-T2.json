@@ -1,0 +1,51 @@
+{
+ "2": [
+  "Die Stromkreise in dieser Aufgabe haben Zweige mit dem Widerstand $R$ und Ströme $I$, $i_1$, $i_2$ und $i_3$ in den in den Abbildungen angegebenen Zweigen. Eine äußere Potentialdifferenz $V$ erzeugt den Strom $I$. Das Schaltzeichen für den Widerstand wurde in den Abbildungen weggelassen.\n\nNutzen Sie die Symmetrie des Stromkreises und verwenden Sie das Ergebnis, dass die Umkehrung von $V$ die Richtungen aller Ströme umkehrt, während ihre Beträge unverändert bleiben.\n\nMöglicherweise wird die erste Kirchhoffsche Regel benötigt. Sie besagt, dass an jedem Knoten die Summe der zufließenden Ströme gleich der Summe der abfließenden Ströme ist.\n{{fig:fig2a}}\n{{fig:fig2b}}\n{{fig:fig2c}}",
+  "(i) Bestimmen Sie den Strom in EF, $i_{EF}$, im Stromkreis in Abbildung 2.(a).\n(ii) Bestimmen Sie den Widerstand zwischen A und B, $R_{AB}$, in Abhängigkeit von $R$.",
+  "Bestimmen Sie den Widerstand zwischen A und C, $R_{AC}$, in Abhängigkeit von $R$ in Abbildung 2.(b).",
+  "Bestimmen Sie den Widerstand zwischen A und D, $R_{AD}$, in Abhängigkeit von $R$ in Abbildung 2.(c).\n\nHierfür kann die Anwendung der zweiten Kirchhoffschen Regel erforderlich sein. Sie besagt, für die Anwendung hier, dass die im Uhrzeigersinn genommene Summe der Ströme in jeder geschlossenen Masche null ist."
+ ],
+ "3": [
+  "Teilchen der Masse $m$ und der Ladung $q$ werden mit der Geschwindigkeit $v$, wobei $v$ sehr viel kleiner als $c$ ist, unter einem Winkel $\\theta$ zum Feld in ein homogenes Magnetfeld der Flussdichte $\\boldsymbol{B}$ geschossen.",
+  "Zeigen Sie durch Betrachtung der Bewegung parallel und senkrecht zum Magnetfeld, dass die Teilchen eine schraubenförmige Bahn beschreiben, deren Achsen in Richtung des Magnetfelds liegen.",
+  "Bestimmen Sie die Ganghöhe der Schraubenlinie $x_{10}$.",
+  "Zeigen Sie, dass bei kleinem $\\theta$ die Bahnen für verschiedene $\\theta$, aber konstantes $v$, alle durch einen Punkt P auf der Achse der Schraubenlinie verlaufen, nachdem sie eine Strecke $L$ entlang des Magnetfelds zurückgelegt haben. Bestimmen Sie $L$ und berechnen Sie seinen Wert, wenn die Teilchen Elektronen sind und $v = 10^{7}\\ \\mathrm{m\\,s^{-1}}$ sowie $B = 10^{-4}\\ \\mathrm{T}$ gilt.",
+  "Wie müsste die Analyse abgeändert werden, wenn $v$ eine relativistische Geschwindigkeit wäre?"
+ ],
+ "4": [
+  "{{fig:fig4a}}\n\nEin glatter Stab ist zu einem rechten Winkel gebogen und in einer vertikalen Ebene auf einer horizontalen Grundplatte befestigt, Abbildung 4.(a). Perlen der Massen $m_1 = 100\\ \\mathrm{g}$ und $m_2 = 300\\ \\mathrm{g}$ gleiten reibungsfrei auf dem Stab und sind durch eine Schnur vernachlässigbaren Gewichts mit der Spannkraft $T$ verbunden. Der Winkel zwischen der horizontalen Grundplatte und dem Stabteil mit der Masse $m_1$ beträgt $30^\\circ$. Bestimmen Sie, wenn sich das System im statischen Gleichgewicht befindet:\n\n(i) den Winkel $\\alpha$ zwischen der Schnur mit der Spannkraft $T$ und der $30^\\circ$-Schräge, Abbildung 4.(a)\n(ii) die Spannkraft $T$",
+  "Ein glatter Strohhalm der Länge $L$ und der Masse $m$ liegt im Gleichgewicht auf dem Rand eines glatten zylindrischen Gefäßes mit dem Durchmesser $d$, das auf einem horizontalen Tisch steht, Abbildung 4.(b), und zwar unter einem Winkel $\\alpha$ zur Horizontalen, wie in der Abbildung angegeben. Bestimmen Sie den Winkel $\\alpha$.\n{{fig:fig4b}}"
+ ],
+ "5": [
+  "{{fig:fig5}}\n\nBei einem Interferenzversuch mit Newtonschen Ringen liegt eine plankonvexe Linse auf einer Glasplatte, und Licht der Wellenlänge $\\lambda$ fällt senkrecht auf die Linse, Abbildung 5.(1).",
+  "Leiten Sie die Bedingungen für konstruktive und destruktive Interferenz her, die von einem Bereich herrühren, in dem der Luftspalt die Dicke $t$ hat.",
+  "Ein Ring konstruktiver Interferenz, der von Licht herrührt, das den Luftspalt der Dicke $t$ durchläuft, hat den Radius $r$. Zeigen Sie, dass der Krümmungsradius der Linse, $a$, durch die folgende Gleichung gegeben ist.\n\n$$r^2 = 2at - t^2$$",
+  "Leiten Sie unter Vernachlässigung von $t^2$ in der obigen Formel eine von $t$ unabhängige Formel für $a$ in Abhängigkeit von $r$ und der Interferenzordnung $n$ her, und zwar für den Fall, dass der destruktive Interferenzring $n$-ter Ordnung den Radius $r$ hat.",
+  "Wenn bei Verwendung von Natriumlicht der Wellenlänge $\\lambda = 598\\ \\mathrm{nm}$ der Durchmesser des konstruktiven Interferenzrings $n$-ter Ordnung $0.582\\ \\mathrm{cm}$ beträgt und der des Rings $(n + 20)^{\\mathrm{th}}$ Ordnung den Durchmesser $1.36\\ \\mathrm{cm}$ hat, berechnen Sie den Krümmungsradius der Linse.",
+  "Wenn der Luftspalt zwischen Linse und Platte innerhalb von $5.0\\ \\mathrm{s}$ mit Methylalkohol der Brechzahl $\\mu = 1.33$ gefüllt wird, mit welchen mittleren Geschwindigkeiten nehmen die Radien der konstruktiven Interferenzringe aus (d) in diesem Zeitintervall zu?"
+ ],
+ "6": [
+  "{{fig:fig6}}\n\nDie Diode im obigen Stromkreis, Abbildung 6.(1), dient zum Gleichrichten einer Wechselspannungsquelle. Die Wechselspannung zur Zeit $t$ hat die Form\n\n$$V(t) = V_0 \\cos(2\\pi f t)$$\n\nDabei gilt $f = 50\\ \\mathrm{Hz}$ und $V_0 = 20\\ \\mathrm{V}$. Der Kondensator hat die Kapazität $C = 50\\ \\mu\\mathrm{F}$, und der Widerstand $R$ kann die Werte $10\\ \\mathrm{k\\Omega}$, $1\\ \\mathrm{k\\Omega}$ und $100\\ \\Omega$ annehmen.\n\nBestimmen Sie die Zeitkonstanten für die Entladung des Kondensators für alle drei Widerstandswerte.",
+  "Skizzieren Sie den Verlauf der Spannung am Widerstand für die drei Werte von $R$ und zeichnen Sie in jede Skizze die ursprüngliche Wechselspannung der Quelle ein.",
+  "Leiten Sie für den Fall $R = 10\\ \\mathrm{k\\Omega}$ eine Beziehung zur Bestimmung der Zeit $T_D$ her, während der die Diode leitet, in Abhängigkeit von $f$ und $T_1$, wobei $T_1$ die Zeit ist, während der sich der Kondensator pro Periode entlädt. Zeigen Sie, dass sie die Lösung der Gleichung\n\n$$\\exp(-T_1/RC) = \\cos(2\\pi f T_1),$$\n\nist, und bestätigen Sie, dass $T_1 = 0.019125\\ \\mathrm{s}$ gilt.\n\nBestimmen Sie den prozentualen Anteil der Zeit, in der die Diode leitet.",
+  "Berechnen Sie die Schwankung der Spannung vom Maximum bis zum Minimum für $R = 10\\ \\mathrm{k\\Omega}$."
+ ],
+ "7": [
+  "Erklären Sie den Unterschied zwischen *zufälligen* und *systematischen* Messabweichungen. Geben Sie für beide je ein Beispiel an, entweder mit einer Uhr zur Zeitmessung oder mit einem Amperemeter zur Strommessung.\n\nGeben Sie ein Zahlenbeispiel an für:\n\n(i) eine richtige Messung von $g$ mit geringer Präzision\n(ii) den quadratischen Mittelwert der beiden Längenmessungen $65.0\\ \\mathrm{m}$ und $72.0\\ \\mathrm{m}$",
+  "Wenn der maximale relative Fehler bei der Messung der Periodendauer eines Fadenpendels $0.20\\%$ und der bei der Messung der Länge $0.60\\%$ beträgt, wie groß ist der maximale prozentuale Fehler bei der Berechnung der Fallbeschleunigung $g$?",
+  "Verwenden Sie die Messwerte in Tabelle 7.(c), um ein geeignetes Geradendiagramm zu zeichnen, mit dem bestätigt wird, dass die Zahlenwerte der Spannung $V$ und der Stromstärke $I$ der Beziehung\n\n$$10^{V} = A I^{\\alpha},$$\n\nfolgen, wobei $A$ und $\\alpha$ Konstanten sind.\n\n| | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| $V/\\mathrm{V}$ | 3,0 | 3,6 | 4,6 | 5,0 | 6,2 | 6,6 |\n| $I/\\mathrm{A}$ | 3,2 | 9,9 | 20,4 | 31,6 | 97 | 193 |\n\nTabelle 7.(c)\n\nBestimmen Sie $\\alpha$ und $A$ mit einer Abschätzung ihrer Genauigkeit.",
+  "Bestimmen Sie mit den drei Messwertpaaren (1,4), (2,5) und (3,6) in Tabelle 7.(c) die drei zugehörigen Werte von $\\alpha$ und ihren Mittelwert $\\alpha_M$ sowie die *Beträge* ihrer Abweichungen von $\\alpha_M$. Vergleichen und kommentieren Sie die Genauigkeit von $\\alpha_M$ mit der des in (c) bestimmten $\\alpha$."
+ ],
+ "8": [
+  "{{fig:fig8}}\n\nEin Teilchen der Masse $m_1$ trifft mit der Geschwindigkeit $u$ auf ein ruhendes Teilchen der Masse $m_2 = 4m_1$. Das einfallende Teilchen wird um einen Winkel $\\theta_1$ mit der Geschwindigkeit $v_1$ gestreut, und das andere Teilchen wird mit der Geschwindigkeit $v_2$ in eine Richtung gestreut, die mit der Richtung von $u$ einen Winkel $\\theta_2$ bildet, Abbildung 8.(1).",
+  "Bestimmen Sie die Geschwindigkeitsverhältnisse $(v_1/v_2)$ und $(v_1/u)$, wobei nur die Impulserhaltung vorausgesetzt wird.",
+  "Vergleichen Sie die anfängliche kinetische Energie $T_I$ mit der kinetischen Endenergie $T_F$ in den folgenden Fällen:\n\n(i) $\\theta_1 = \\theta_2 = 60.0^\\circ$\n(ii) $\\theta_1 = \\theta_2 = 56.0^\\circ$\n(iii) $v_1 = v_2$, $\\theta_1 = 90^\\circ$\n\nEntscheiden Sie in jedem Fall, ob die Energie erhalten bleibt.",
+  "Bestätigen Sie, dass bei kleinen $\\theta_1$ und $\\theta_2$ die Energie erhalten bleibt, wenn $3\\theta_1 = -8\\theta_2$ gilt.\n\n(Für kleine $\\theta$ gilt $\\sin\\theta \\approx \\theta$)"
+ ],
+ "9": [
+  "Die Energieniveaus $E_n$ des Wasserstoffatoms sind gegeben durch\n\n$$E_n = -13.6/n^2\\ \\mathrm{eV},$$\n\nwobei $n = 1, 2, 3, \\ldots$\n\nWelche Wellenlänge hat das Photon, das bei einem Übergang vom zweiten angeregten Zustand in den Grundzustand entsteht?",
+  "Ein $0.50\\ \\mathrm{mW}$-Laser der Wellenlänge $590\\ \\mathrm{nm}$, der einen Strahl mit einem Divergenzwinkel von $1.5\\times 10^{-3}$ Radiant erzeugt, ist auf den Mond gerichtet. Wie groß ist die maximale Anzahl der Photonen, die pro Sekunde und pro Quadratmeter auf dem Mond ankommen?\n\nDie Entfernung Erde – Mond beträgt $R_{EM} = 3.84\\times 10^{8}\\ \\mathrm{m}$.",
+  "Ein Photon der Frequenz $f_1$ und der Wellenlänge $\\lambda_1$ mit dem Impuls $h/\\lambda_1$ wird an einem ruhenden Elektron gestreut. Es entsteht ein Photon der Frequenz $f_2$ und der Wellenlänge $\\lambda_2$. Es bewegt sich in die entgegengesetzte Richtung wie das ursprüngliche Photon, und das Elektron gewinnt die Energie $5.00\\ \\mathrm{keV}$ und bewegt sich mit der Geschwindigkeit $v$ in dieselbe Richtung wie das einfallende Photon. Bestimmen Sie den Zahlenwert von $\\lambda_1$.",
+  "Monochromatisches Licht der Wellenlänge $380\\ \\mathrm{nm}$ fällt auf eine Metalloberfläche. Eine Spannung von $1.32\\ \\mathrm{V}$ ist erforderlich, um den Fluss der Photoelektronen zu unterbinden.\n\nWie groß ist die Austrittsarbeit des Metalls?"
+ ]
+}

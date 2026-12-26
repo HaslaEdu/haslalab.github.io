@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Um aparato é formado por um tubo vertical pequeno e um tubo horizontal grande unidos, como mostra a figura. O aparato é mergulhado em um líquido de densidade $\\rho_c$. A densidade e a pressão do ar ao redor são, respectivamente, $\\rho_u$ e $P_u$. A extremidade do tubo horizontal grande é fechada. O aparato é então posto a girar de modo uniforme com velocidade angular constante $\\omega$. O ar dentro e fora do tubo pode ser tratado como um gás ideal a temperatura constante, e a variação da densidade do ar com a altura pode ser desprezada. Despreze também a capilaridade e o atrito com as superfícies. A massa molecular relativa do ar é $M$, a constante universal dos gases é $R$, e a temperatura do sistema e do ambiente é $T$.\n{{fig:fig1}}\n\nDetermine:",
+  "A variação da densidade do ar ao longo da coluna de ar no tubo horizontal grande, $\\rho(x)$.",
+  "A altura atingida pelo líquido no tubo vertical, em termos de $\\omega, L, \\rho_u, \\rho_c$ e $g$.\n\nSuponha que $\\omega$ seja suficientemente pequeno e, se necessário, use a seguinte aproximação. Se $B$ for suficientemente pequeno, então\n$$e^{Bx^2} \\approx 1 + Bx^2$$"
+ ],
+ "2": [
+  "Considere um grande solenoide usado em física experimental, feito de uma única camada de espiras de um condutor. O condutor tem seção transversal de $4\\ \\mathrm{cm}\\times 2\\ \\mathrm{cm}$, com um canal interno para água de resfriamento de seção transversal $2\\ \\mathrm{cm}\\times 1\\ \\mathrm{cm}$. A bobina grande tem $100$ espiras, diâmetro de $3\\ \\mathrm{m}$ e comprimento de $4\\ \\mathrm{m}$ (a espessura do isolamento do cabo é desprezada). Nas duas extremidades da bobina há placas de aço que a envolvem, tornando o campo uniforme e devolvendo para dentro da bobina o fluxo magnético que passa pela estrutura externa de aço (veja a figura). O campo magnético produzido é de $0.25$ tesla. O condutor é feito de alumínio.\n{{fig:fig2}}\n\nDetermine:",
+  "a tensão e a potência elétrica que devem ser fornecidas para produzir esse campo magnético;",
+  "a vazão de água necessária para manter o aumento de temperatura da água em $40\\ \\mathrm{K}$ (suponha que o calor seja perdido pela bobina apenas através da água);",
+  "a pressão para fora sobre a bobina causada pela força magnética;",
+  "se a bobina for energizada ligando-a à fonte de tensão do item (a), o tempo necessário para a corrente no circuito subir de $0$ a $99\\%$. Despreze a indutância e a resistência da fonte de alimentação.\n\nA resistividade do alumínio é $3\\times 10^{-8}\\ \\Omega\\,\\mathrm{m}$ e o calor específico da água é $4.19\\ \\mathrm{kJ/(kg\\,K)}$. Suponha que o aço ainda esteja muito abaixo da saturação."
+ ],
+ "3": [
+  "Quatro esferas lisas idênticas, cada uma de massa $m$ e raio $R$, são dispostas formando uma pirâmide sobre uma superfície horizontal lisa, como mostra a figura. O sistema é então liberado do repouso; a esfera de cima desce e as esferas de baixo se movem radialmente para fora sem girar. Por simetria, o ângulo $\\theta$ que as três esferas de baixo formam com a esfera de cima é o mesmo.\n{{fig:fig3}}\n\nDetermine:",
+  "Enquanto a esfera de cima ainda está em contato com as três esferas de baixo, determine $\\alpha = d^2\\theta/dt^2$ em termos de $\\omega = d\\theta/dt$ e do ângulo $\\theta$.",
+  "Determine a energia do sistema em função de $\\omega$ e $\\theta$. Determine também a energia do sistema no instante em que ele é liberado.",
+  "Determine $\\omega$ em função de $R, g$ e $\\theta$.",
+  "Se $\\theta = \\theta_c$ é o ângulo em que a esfera de cima perde o contato com as três esferas de baixo, determine as velocidades da esfera de cima e das três esferas de baixo quando $\\theta = \\theta_c$. Expresse-as em termos de $R, g$ e $\\theta_c$."
+ ],
+ "4": [
+  "Um avião em pouso tem velocidade $V_0$ logo após todas as suas rodas tocarem a pista. Suponha que essa velocidade inicial seja grande o suficiente para que seja necessário frear, de modo que a velocidade passe a ser $0.05V_0$ quando o avião sai da pista em direção à área do aeroporto. Suponha que a frenagem seja feita apenas pelo sistema de reversão de empuxo, por meio dos dois motores sob as asas esquerda e direita (despreze todas as forças de atrito). A frenagem por reversão de empuxo funciona invertendo o escoamento do fluido que entra nos motores.\n\nPara simplificar o cálculo, o motor pode ser modelado como um sistema bidimensional, como na figura abaixo.\n{{fig:fig4}}\n\nA figura mostra que o fluido (de densidade [símbolo ausente na impressão]) entra no motor por uma seção transversal $A$ com velocidade $V$ (igual à velocidade do avião). Dentro do motor, a energia cinética do fluido é aumentada de modo que o fluido sai do motor com velocidade $3V$ (a densidade do fluido não muda), como na figura acima (as saídas superior e inferior são consideradas idênticas). O fluido sai do motor formando um ângulo $\\theta$ com a horizontal, ejetado para a frente. Devido à transferência de momento linear entre o fluido e o avião, surge um empuxo para trás que reduz a velocidade do avião.",
+  "Determine a força sobre o avião em função de sua velocidade. Expresse-a em termos de $\\rho, A, V$ e $\\theta$.",
+  "A massa do avião é $M$. Determine a distância e o tempo necessários para que o avião atinja a velocidade $0.05V_0$.",
+  "Determine o trabalho realizado pelos motores enquanto a velocidade diminui de $V_0$ para $0.05V_0$.",
+  "Suponha que a densidade do ar seja uma função da velocidade do avião, $\\rho = k/v$, onde $k$ é uma constante. Determine a velocidade do avião em função do tempo. Tome $t = 0$ como o instante em que a velocidade do avião é $V_0$."
+ ],
+ "5": [
+  "Um pedaço de madeira homogêneo de comprimento $L$, área de seção transversal $A$ e massa $M$ flutua na água (densidade da água $\\rho$) e está ligado por uma mola (constante elástica $k$) a uma haste articulada em seu centro de massa, como mostra a figura abaixo. A haste tem a mesma massa que a madeira e o dobro do seu comprimento. A madeira é mantida movendo-se apenas na vertical. A mola não está esticada nem comprimida quando a haste está na horizontal (figura da esquerda). A aceleração da gravidade é $g$. O sistema oscila harmonicamente, com deslocamento vertical $x$ da madeira e deslocamento angular $\\theta$ da haste, supostos muito pequenos.\n{{fig:fig5}}\n\nDetermine:",
+  "a equação que expressa o equilíbrio do sistema, em termos de $M, L, A, H, \\rho$ e $x_0$, onde $H$ é a altura da haste acima da superfície da água e $x_0$ é o comprimento inicial da mola;",
+  "a energia potencial do sistema, em termos das variáveis $A, g, k, x, \\rho$ e $\\theta$;",
+  "a energia cinética do sistema, em termos de $M, \\dot{x}, L$ e $\\dot{\\theta}$, onde $\\dot{x}$ é a velocidade vertical da madeira e $\\dot{\\theta}$ é a velocidade angular da haste;",
+  "a frequência de oscilação do sistema, em termos de $k, A, M, \\rho$ e $g$;",
+  "a frequência no limite $k \\to 0$, em termos de $k, A, M, \\rho$ e $g$. Explique o significado físico dessa situação;",
+  "a frequência no limite $k \\to \\infty$, em termos de $k, A, M, \\rho$ e $g$. Explique o significado físico dessa situação."
+ ]
+}

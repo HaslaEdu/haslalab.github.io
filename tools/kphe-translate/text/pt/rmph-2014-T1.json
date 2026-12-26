@@ -1,0 +1,23 @@
+{
+ "1": [
+  "Este problema tem duas partes.\n\n**A. Determinação do raio de curvatura de uma curva plana por meio da Mecânica**\n\nCada elemento infinitesimal de comprimento de uma curva pode ser considerado como pertencente a uma circunferência de certo raio (veja a Figura 1). Esse raio é chamado raio de curvatura. Para determinar o raio de curvatura em algum ponto de uma curva plana, pode-se considerar que a curva é a trajetória de um objeto pontual e que o ponto dado é o próprio objeto.\n{{fig:fig1}}\nSeja $y = f(x)$ a equação da curva, onde $x$ e $y$ são as coordenadas do objeto.",
+  "Expresse as componentes $v_x$ e $v_y$ da velocidade do objeto em termos de $x$ e de suas derivadas temporais, e de $f(x)$ e de suas derivadas.",
+  "Seja $a_t$ a componente do vetor aceleração paralela à velocidade. Expresse o vetor $\\vec{a}_t$ em termos de $v_x$, $v_y$, das componentes $a_x$ e $a_y$ da aceleração e dos vetores unitários $\\vec{i}$ e $\\vec{j}$ dos eixos $Ox$ e $Oy$.",
+  "Expresse o módulo (isto é, o valor absoluto) da componente $\\vec{a}_n$ da aceleração perpendicular à velocidade, em termos de $v_x$, $v_y$, $a_x$ e $a_y$.",
+  "Expresse o raio de curvatura em termos de $f(x)$ e de suas derivadas.",
+  "Encontre o raio de curvatura da parábola $y = Ax^2$ ($A > 0$) em um ponto de coordenada $x = x_0$.",
+  "Encontre o período das pequenas oscilações realizadas por uma conta no fundo de uma superfície lisa de equação $y = \\sin 2x\\ [\\mathrm{m}]$. Você pode usar $g \\approx \\pi^2\\ [\\mathrm{m/s^2}]$, onde $g$ é a aceleração da gravidade.",
+  "**B. Molas em uma circunferência**\n\nNeste problema investigaremos o movimento de um objeto pontual de massa $m$ ligado a $N + 1$ molas de constante elástica $k$. As molas estão presas a uma circunferência de raio $R$ (veja a Figura 2) e têm comprimento natural desprezível. Os pontos em que as molas estão presas estão distribuídos uniformemente na circunferência, de modo que, quando o objeto está no centro da circunferência, o ângulo entre duas molas adjacentes é igual a $2\\pi/(N+1)$. Numeramos as molas de $0$ a $N$.\n{{fig:fig2}}\nSejam o ângulo $\\alpha$ e a coordenada radial $r$ do objeto definidos como na Figura 3. O objeto pode se mover no plano da circunferência, e ignoramos os efeitos da gravidade ao longo de todo o problema.\n{{fig:fig3}}",
+  "Calcule o comprimento $l_n$ da $n$-ésima mola para $r$ e $\\alpha$ arbitrários.",
+  "Escreva a energia cinética $E_{\\mathrm{kin}}$ e a energia potencial $E_{\\mathrm{pot}}$ do objeto em termos de $r$, $\\alpha$ e de suas derivadas temporais. (Não calcule ainda a soma na energia potencial.)",
+  "Calcule as somas\n$$\\sum_{n=0}^{N}\\cos\\left(\\frac{2n\\pi}{N+1}\\right)$$\ne\n$$\\sum_{n=0}^{N}\\sin\\left(\\frac{2n\\pi}{N+1}\\right)$$\ne use os resultados para calcular $E_{\\mathrm{pot}}$ para $N$ arbitrário.",
+  "Mostre que o momento angular $L$ se conserva.",
+  "Escreva a equação implícita para $r$ em termos de $\\mathcal{L} \\equiv L/m$ e $\\omega^2 \\equiv (N+1)k/m$.",
+  "Faça a substituição\n$$r(t) = \\sqrt{z^2(t)+K},$$\ncom $K$ um parâmetro não especificado, e obtenha a equação “de movimento” para $z(t)$.\n\nTalvez surpreendentemente, essa equação admite soluções oscilatórias $z(t) = A\\cos(\\omega t+\\phi_0)$.",
+  "Mostre isso e determine $A$ em termos de $\\mathcal{L}$, $K$ e $\\omega$.\n\n$K$ e $\\phi_0$ podem ser considerados constantes de integração a serem especificadas pelas condições iniciais. Como a equação de movimento é de segunda ordem e temos duas constantes de integração, esta é a função mais geral que descreve a distância $r(t)$. Por outro lado, pode-se notar que a equação para $r(t)$ permanece inalterada ao substituir $r$ por $-r$. Fisicamente, isso é o mesmo que substituir $\\alpha$ por $\\alpha+\\pi$, o que significa que a distância do centro da circunferência ao objeto é a mesma em quaisquer duas direções opostas.",
+  "Escreva $r(t)$ em termos de $\\mathcal{L}$, $\\omega$, $K$ e $\\phi_0$. $r(t)$ é periódica? O movimento é periódico? Ambos têm o mesmo período?",
+  "Descreva o movimento do objeto quando $L = 0$.",
+  "Encontre o valor possível de $r$ para o qual o objeto poderia realizar um movimento circular uniforme.\n\nSuponha agora que removemos as molas numeradas $0, d, 2d, \\dots$, onde $d$ divide $N + 1$.",
+  "Argumente que a $r(t)$ obtida no item n. continua válida, mas para um valor diferente de $\\omega$. Qual é esse novo valor $\\omega'$ em termos de $\\omega$, $N$ e $d$?"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "4": [
+  "On considère une tige mince verticale, fixe et infinie (représentée en rouge sur la figure ci-dessous), de densité linéique de charge $\\lambda$, placée le long de l'axe $z$ passant par l'origine (voir la figure ci-dessous). Un anneau uniformément chargé, de charge totale $Q$, de masse $M$ et de rayon $a$, est placé avec son centre à l'origine dans le plan $x$-$y$. Le point P est un point quelconque de l'anneau. La projection du point P sur le plan $x$-$y$ fait un angle $\\theta$ avec l'axe $x$, mesuré dans le sens antihoraire vu de dessus.\n\nOn communique maintenant à l'anneau une vitesse angulaire initiale $\\omega_0$ autour de l'axe $x$. On définit l'angle $\\alpha$ que fait le plan de l'anneau avec le plan $x$-$y$. Celui-ci est illustré par le segment AB tracé dans le plan de l'anneau. Initialement $\\alpha = 0$. On néglige la pesanteur.\n{{fig:fig4}}\n\nLa dérivée suivante pourra vous être utile :\n\n$$D = \\frac{d}{d\\theta}\\left[\\tan^{-1}(q\\tan\\theta)\\right] = \\frac{1}{1+(q\\tan\\theta)^2}\\left[q(\\sec^2\\theta)\\right] \\tag{4.1}$$",
+  "Donner une expression du champ électrique ($\\vec{E}_0$) créé par la tige infinie en un point de l'anneau lorsque $\\alpha=0$, en fonction de $x, y$ et $\\theta$, et des grandeurs associées.",
+  "À un certain instant, l'anneau fait un angle $\\alpha$. Établir une expression du champ électrique $\\vec{E}$ créé par la tige infinie en un point de l'anneau en fonction de $\\theta$ et $\\alpha$.",
+  "Trouver la force résultante $\\vec{F}$ qui s'exerce sur l'anneau.",
+  "Trouver le moment résultant $\\vec{\\tau}$ qui s'exerce sur l'anneau en fonction de $\\alpha$ et des constantes uniquement. Tracer qualitativement le moment en fonction de $\\alpha$.",
+  "L'anneau est en équilibre en $\\alpha = 0$. Établir une expression de la période $T$ des petites oscillations de l'anneau en fonction de $\\lambda$ et $Q$. On prend $\\lambda = 0.1\\ \\mu\\mathrm{C/m}$, $Q = 2.0\\ \\mu\\mathrm{C}$, $M = 50.0\\ \\mathrm{g}$, rayon $a = 5.0\\ \\mathrm{cm}$ et $\\omega_0 = 1.0\\ \\mathrm{rad/s}$. Calculer $T$.",
+  "Trouver une expression de l'énergie potentielle $U$ de l'anneau en fonction de $\\alpha$. Tracer qualitativement $U$ en fonction de $\\alpha$. On prend l'origine de l'énergie potentielle en $\\alpha = 0$.",
+  "Obtenir l'expression de la valeur maximale de $\\alpha$ ($\\alpha_{\\max}$) en fonction de $\\omega_0$. Calculer $\\alpha_{\\max}$."
+ ]
+}

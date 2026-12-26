@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Sebuah kabel koaksial (Gambar 4a) terdiri atas konduktor ohmik pusat berjari-jari $a$, panjang $h$, dan hambatan $R$ yang dikelilingi silinder konduktor sempurna sesumbu berjari-jari $b$; daerah di antara konduktor pusat dan silinder luar adalah ruang hampa.\n\n{{fig:fig6}}\n\nPada satu sisi, kabel dihubungkan ke baterai melingkar yang ketebalannya dapat diabaikan (Gambar 4b); daerah $r < a$ berada pada potensial $V$, dan potensial di dalam baterai berkurang secara radial hingga nol menurut\n\n$$\\phi(r) = \\frac{V}{\\ln\\frac{a}{b}}\\ln\\frac{r}{b}$$\n\nPada sisi lain, kabel dihubungkan ke resistor beban melingkar $R_L$, yang dibuat dari konduktor ohmik dengan ketebalan yang dapat diabaikan, berjari-jari dalam dan luar berturut-turut $a$ dan $b$ (Gambar 4c). Tinjau keempat daerah berikut\n\n| daerah 1 | daerah 2 | daerah 3 | daerah 4 |\n|---|---|---|---|\n| $0<r<a$, $0<z<h$ | $a<r<b$, $z=0$ | $a<r<b$, $z=h$ | $a<r<b$, $0<z<h$ |",
+  "Tentukan medan listrik di setiap daerah dari keempat daerah tersebut dan rapat muatan permukaan pada batas-batas yang memisahkan keempat daerah. Petunjuk: selesaikan persamaan Laplace dalam koordinat silinder (lihat juga petunjuk pertama soal 1) dengan metode pemisahan variabel dengan konstanta pemisahan sama dengan $0$.",
+  "Tentukan vektor Poynting di daerah-daerah di atas dan bahas fluks energi di antara berbagai daerah tersebut.",
+  "Terakhir, anggap $R = 0$ dan tentukan momentum elektromagnetik sistem, lalu bandingkan dengan gerak bagian-bagian sistem, jika ada."
+ ]
+}

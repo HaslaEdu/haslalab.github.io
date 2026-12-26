@@ -1,0 +1,21 @@
+{
+ "4": [
+  "Ketika dibuat atau digunakan, benda padat berpori dapat terpapar kelembapan yang meresap ke dalam pori-porinya dalam bentuk air yang sulit dihilangkan. Dalam soal ini, Anda diminta menyelidiki pengaruh kadar air terhadap sifat termal benda padat berpori.\\n\\nBenda padat berpori yang ditinjau dalam soal ini hanya memiliki pori-pori tertutup yang berisi sedikit air (Gbr. 1). Volume air cair dapat diabaikan dibandingkan volume pori. Air berada dalam kesetimbangan dengan fase uapnya. Untuk penyederhanaan, pori-pori dianggap tidak berisi gas lain. Pemuaian termal pori juga dapat diabaikan.\\n\\n{{fig:fig1}}",
+  "**Bagian 1. Isi pori**\\n\\nUntuk memulai, tinjau proses-proses yang melibatkan cairan dan uap dalam sebuah pori tunggal. Misalkan sejumlah air cair bermassa $m_{W0}$ berada dalam pori bervolume $V$. Tekanan uap jenuh adalah $p_0$, suhu $T_0$. Massa molar air adalah $M$, kalor jenisnya $c_W$, kalor uap (kalor penguapan jenis) $L$. Kapasitas kalor molar uap pada volume tetap adalah $3R$. Anggap kalor jenis, kalor penguapan jenis, dan kapasitas kalor molar uap tidak bergantung pada suhu dan tekanan.",
+  "Tentukan massa uap $m_{S0}$ di dalam pori.",
+  "Ketika dipanaskan, sebagian air menguap dan kandungan uap di dalam pori bertambah. Tekanan uap jenuh bergantung pada suhu sebagai berikut:\\n\\n$$p = p_0 e^{\\frac{ML}{R}\\left(\\frac{1}{T_0} - \\frac{1}{T}\\right)}, \\qquad (1)$$\\n\\ndengan $p_0$ adalah tekanan pada suhu $T_0$.\\n\\nPerubahan tekanan uap jenuh di dekat permukaan air yang melengkung dapat diabaikan.",
+  "Bagaimana massa uap dan massa air cair bergantung pada suhu ($m_W(T)$ dan $m_S(T)$)?",
+  "Misalkan massa uap sama dengan $m_S$ pada suhu tertentu $T$. Suhu isi pori naik dari $T$ menjadi $T + \\Delta T$.",
+  "Dengan menganggap perubahan suhu kecil ($\\Delta T/T \\ll 1$), tuliskan ungkapan untuk perubahan massa uap ($\\Delta m_S(T)$).\\n\\nPetunjuk. gunakan pendekatan berikut yang berlaku untuk $x \\ll 1$:\\n\\n$$e^x \\approx 1 + x, \\qquad (1 + x)^\\alpha \\approx 1 + \\alpha x. \\qquad (2)$$",
+  "Bagaimana kapasitas kalor $C_P(T)$ isi pori bergantung pada suhu? Anggap air tidak menguap seluruhnya.",
+  "Pada suhu $T_0 = 3.0\\times 10^{2}\\ \\mathrm{K}$, tekanan uap jenuh adalah $P_0 = 3.5\\ \\mathrm{kPa}$ dan air cair menempati $\\delta = 0.3\\ \\%$ volume pori. Massa molar air adalah $M = 18\\times 10^{-3}\\ \\mathrm{kg/mole}$, massa jenisnya $\\rho_w = 9.5\\times 10^{2}\\ \\mathrm{kg/m^3}$, kalor jenisnya $c_w = 4.2\\times 10^{3}\\ \\mathrm{J/K.mole}$ dan kalor penguapan jenisnya $L = 2.3\\times 10^{6}\\ \\mathrm{J/kg}$. Tetapan gas umum adalah $R = 8.3\\ \\mathrm{J/K.mole}$. Anggap massa jenis tidak bergantung pada suhu dan tekanan.",
+  "Pada suhu $T_1$ berapakah air akan menguap seluruhnya? Anda boleh menghitung nilai suhu tersebut secara numerik.",
+  "Perkirakan nilai semua suku dalam ungkapan kapasitas kalor isi pori $C_P(T)$. Tuliskan ungkapan $C_P(T)$ dengan hanya mempertahankan dua suku yang paling signifikan. Apakah makna fisis suku-suku tersebut?",
+  "Definisikan kalor jenis isi pori sebagai perbandingan kapasitas kalor isi pori terhadap massa isi pori:\\n\\n$$c_p = \\frac{C_p}{m_W + m_S} \\qquad (3)$$",
+  "Hitung nilai kalor jenis isi pori pada $T = T_0$, $T \\to T_1$, dan $T > T_1$.",
+  "**Bagian 2. Benda padat berpori**\\n\\nPada bagian ini, Anda harus menyelesaikan soal dengan memperhitungkan sifat-sifat benda berpori.\\n\\nMisalkan porositas (perbandingan volume pori terhadap volume total benda) adalah $\\xi = 2/3$. Massa jenis bagian kerangka (padatan) benda adalah $\\rho_S = 6.0\\times 10^{2}\\ \\mathrm{kg/m^3}$ dan kalor jenisnya $C_S = 4.0\\times 10^{2}\\ \\mathrm{J/kg.K}$. Kondisi awal isi pori sama seperti pada bagian 1: $\\delta = 0.30\\ \\%$, $T_0 = 3.0\\times 10^{2}\\ \\mathrm{K}$, dan $p_0 = 3.5\\ \\mathrm{kPa}$.",
+  "Tuliskan ungkapan untuk kalor jenis $c(T)$ benda padat berpori yang lembap.",
+  "Tentukan nilai numerik kalor jenis benda padat berpori pada $T = T_0$, $T \\to T_1$ dan $T > T_1$.",
+  "Gambarkan grafik kalor jenis terhadap suhu untuk $T \\in (T_0; T > T_1)$."
+ ]
+}

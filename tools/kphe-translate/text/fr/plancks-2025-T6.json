@@ -1,0 +1,13 @@
+{
+ "6": [
+  "On considère que l'on tire, avec une force constante $F$, une extrémité d'une très longue chaîne initialement entassée sur une table, comme illustré sur la figure. Au départ, un très court segment de longueur $x_0$ est maintenu verticalement au repos. La chaîne est soumise à l'attraction gravitationnelle de la Terre, avec une accélération constante $g$.\n\nLa chaîne est constituée de maillons infiniment petits en longueur et en masse, ce qui permet de la traiter comme un système continu de masse linéique uniforme $\\lambda$. Négliger la hauteur et l'étalement horizontal du tas sur la table.\n\n{{fig:fig6}}",
+  "Établir l'équation différentielle ordinaire vérifiée par la vitesse $v$ du segment montant de la chaîne en fonction de sa hauteur $x$ ($1$ point), et la résoudre pour obtenir l'expression ($2$ points)\n\n$$v = \\sqrt{\\frac{F}{\\lambda}\\left(1 - \\frac{x_0^2}{x^2}\\right) - \\frac{2}{3}gx_0\\left(\\frac{x}{x_0} - \\frac{x_0^2}{x^2}\\right)}$$\n\nIndication : vous aurez peut-être besoin d'un facteur intégrant $\\mu(x)$ pour résoudre l'équation.",
+  "Déterminer la hauteur maximale $x_{\\max}$ de la chaîne qui peut être atteinte avec la force appliquée.",
+  "Expliquer pourquoi $x_{\\max}$ dépasse la hauteur d'équilibre $x_{\\mathrm{eq}} = F/(\\lambda g)$, pour laquelle la force $F$ compense le poids de la chaîne.",
+  "Dans les parties suivantes, on suppose que la hauteur initiale $x_0$, à laquelle on commence à tirer, est très petite devant la hauteur d'équilibre, c'est-à-dire $x_0 \\ll x_{\\mathrm{eq}}$.",
+  "Déterminer $x(t)$ pour des échelles de temps très grandes devant $x_0\\sqrt{\\lambda/F}$ et jusqu'à l'instant où l'extrémité de la chaîne atteint sa hauteur maximale.",
+  "Obtenir la vitesse du segment descendant de la chaîne en fonction de $x$ après que la chaîne a atteint sa hauteur maximale $x_{\\max}$.",
+  "Calculer la hauteur minimale, $x_{\\min}$, que le segment vertical de la chaîne atteindra au cours de sa descente.\n\nIndication : l'équation\n\n$$\\frac{3}{2} - \\xi + \\log\\left(\\frac{2\\xi}{3}\\right) = 0$$\n\na deux solutions, $\\xi_0 = 3/2$ et $\\xi_1 \\approx 0.625$.",
+  "Esquisser l'allure du graphe de $x(t)$ sur un intervalle de temps comprenant plusieurs cycles tels que décrits dans les questions précédentes."
+ ]
+}

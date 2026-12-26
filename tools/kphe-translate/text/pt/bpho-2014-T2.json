@@ -1,0 +1,51 @@
+{
+ "2": [
+  "Os circuitos desta questão têm ramos com resistência $R$ e correntes $I$, $i_1$, $i_2$ e $i_3$ nos ramos indicados nas Figuras. Uma diferença de potencial externa, $V$, produz a corrente $I$. O símbolo de resistência foi omitido nas Figuras.\n\nUse a simetria do circuito e aplique o resultado de que inverter $V$ inverte os sentidos de todas as correntes, permanecendo inalterados os seus módulos.\n\nA primeira lei de Kirchhoff pode ser necessária. Ela afirma que, em qualquer vértice, a soma das correntes que entram é igual à soma das correntes que saem.\n{{fig:fig2a}}\n{{fig:fig2b}}\n{{fig:fig2c}}",
+  "(i) Obtenha a corrente em EF, $i_{EF}$, no circuito da Figura 2.(a).\n(ii) Determine a resistência entre A e B, $R_{AB}$, em termos de $R$.",
+  "Determine a resistência entre A e C, $R_{AC}$, em termos de $R$ na Figura 2.(b).",
+  "Determine a resistência entre A e D, $R_{AD}$, em termos de $R$ na Figura 2.(c).\n\nIsso pode exigir a aplicação da segunda lei de Kirchhoff. Ela afirma, para a aplicação aqui, que a soma, no sentido horário, das correntes em qualquer malha fechada é zero."
+ ],
+ "3": [
+  "Partículas de massa $m$ e carga $q$ são lançadas com velocidade $v$, sendo $v$ muito menor que $c$, em um campo magnético uniforme de densidade de fluxo $\\boldsymbol{B}$, formando um ângulo $\\theta$ com o campo.",
+  "Mostre, considerando o movimento paralelo e perpendicular ao campo magnético, que as partículas têm uma trajetória helicoidal, com seus eixos ao longo da direção do campo magnético.",
+  "Determine o passo da hélice $x_{10}$.",
+  "Mostre que, se $\\theta$ for pequeno, as trajetórias para diferentes $\\theta$, mas com $v$ constante, passarão todas por um ponto P sobre o eixo da hélice, após percorrerem uma distância $L$ ao longo do campo magnético. Determine $L$ e calcule seu valor se as partículas forem elétrons e $v = 10^{7}\\ \\mathrm{m\\,s^{-1}}$ e $B = 10^{-4}\\ \\mathrm{T}$.",
+  "Como a análise seria modificada se $v$ fosse uma velocidade relativística?"
+ ],
+ "4": [
+  "{{fig:fig4a}}\n\nUma haste lisa é dobrada em ângulo reto e montada em um plano vertical sobre uma base horizontal, Figura 4.(a). Contas de massas $m_1 = 100\\ \\mathrm{g}$ e $m_2 = 300\\ \\mathrm{g}$ deslizam sem atrito na haste e estão ligadas por um fio de peso desprezível com tensão $T$. O ângulo entre a base horizontal e a haste com a massa $m_1$ é $30^\\circ$. Quando o sistema está em equilíbrio estático, determine:\n\n(i) o ângulo $\\alpha$ entre o fio com tensão $T$ e a rampa de $30^\\circ$, Figura 4.(a)\n(ii) a tensão $T$",
+  "Um canudo liso de comprimento $L$ e massa $m$ está equilibrado na borda de um recipiente cilíndrico liso de diâmetro $d$, que repousa sobre uma mesa horizontal, Figura 4.(b), formando um ângulo $\\alpha$ com a horizontal, como indicado na Figura. Determine o ângulo $\\alpha$.\n{{fig:fig4b}}"
+ ],
+ "5": [
+  "{{fig:fig5}}\n\nUm experimento de interferência dos anéis de Newton usa uma lente plano-convexa apoiada sobre uma placa de vidro, com luz de comprimento de onda $\\lambda$ incidindo normalmente sobre a lente, Figura 5.(1).",
+  "Deduza as condições para interferência construtiva e destrutiva resultantes de uma região onde a camada de ar tem espessura $t$.",
+  "Um anel de interferência construtiva, resultante da luz que atravessa a camada de ar de espessura $t$, tem raio $r$. Mostre que o raio de curvatura da lente, $a$, é dado pela equação.\n\n$$r^2 = 2at - t^2$$",
+  "Desprezando $t^2$ na fórmula acima, deduza uma fórmula para $a$ em termos de $r$ e da ordem de interferência, $n$, que seja independente de $t$, para o caso em que o anel de interferência destrutiva de ordem $n$ tem raio $r$.",
+  "Se, usando luz de sódio de comprimento de onda $\\lambda = 598\\ \\mathrm{nm}$, o diâmetro do anel de interferência construtiva de ordem $n$ é $0.582\\ \\mathrm{cm}$ e o de ordem $(n + 20)^{\\mathrm{th}}$ tem diâmetro $1.36\\ \\mathrm{cm}$, calcule o raio de curvatura da lente.",
+  "Se, em $5.0\\ \\mathrm{s}$, a camada de ar entre a lente e a placa for preenchida com álcool metílico de índice de refração $\\mu = 1.33$, quais são as velocidades médias com que os raios dos anéis de interferência construtiva do item (d) aumentam nesse intervalo de tempo?"
+ ],
+ "6": [
+  "{{fig:fig6}}\n\nO diodo no circuito acima, Figura 6.(1), é usado para retificar uma fonte de tensão alternada. A tensão da fonte CA no instante $t$ tem a forma\n\n$$V(t) = V_0 \\cos(2\\pi f t)$$\n\nEla tem $f = 50\\ \\mathrm{Hz}$ e $V_0 = 20\\ \\mathrm{V}$. O capacitor tem capacitância $C = 50\\ \\mu\\mathrm{F}$ e a resistência, $R$, pode assumir os valores $10\\ \\mathrm{k\\Omega}$, $1\\ \\mathrm{k\\Omega}$ e $100\\ \\Omega$.\n\nDetermine as constantes de tempo da descarga do capacitor para os três valores da resistência.",
+  "Esboce um gráfico das formas da tensão no resistor para os três valores de $R$, sobrepondo a fonte CA original em cada esboço.",
+  "Para o caso $R = 10\\ \\mathrm{k\\Omega}$, deduza uma relação para determinar o tempo durante o qual o diodo conduz, $T_D$, em termos de $f$ e $T_1$, onde $T_1$ é o tempo de descarga do capacitor por ciclo. Mostre que ele é a solução da equação\n\n$$\\exp(-T_1/RC) = \\cos(2\\pi f T_1),$$\n\ne verifique que $T_1 = 0.019125\\ \\mathrm{s}$.\n\nDetermine a porcentagem do tempo em que o diodo está conduzindo.",
+  "Calcule a variação da tensão, do máximo ao mínimo, para $R = 10\\ \\mathrm{k\\Omega}$."
+ ],
+ "7": [
+  "Explique a diferença entre erros *aleatórios* e erros *sistemáticos*. Dê um exemplo de cada, usando um relógio para medir o tempo ou um amperímetro para medir a corrente.\n\nDê um exemplo numérico de:\n\n(i) uma medida correta de $g$ com baixa precisão\n(ii) a média quadrática das duas medidas de comprimento, $65.0\\ \\mathrm{m}$ e $72.0\\ \\mathrm{m}$",
+  "Se o erro relativo máximo na medida do período de um pêndulo simples é $0.20\\%$ e o na medida do comprimento é $0.60\\%$, qual é o erro percentual máximo no cálculo do valor da aceleração da gravidade em queda livre, $g$?",
+  "Use as medidas da Tabela 7.(c) para traçar um gráfico retilíneo adequado que verifique que os valores numéricos da ddp, $V$, e da corrente, $I$, variam segundo\n\n$$10^{V} = A I^{\\alpha},$$\n\nonde $A$ e $\\alpha$ são constantes.\n\n| | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| $V/\\mathrm{V}$ | 3,0 | 3,6 | 4,6 | 5,0 | 6,2 | 6,6 |\n| $I/\\mathrm{A}$ | 3,2 | 9,9 | 20,4 | 31,6 | 97 | 193 |\n\nTabela 7.(c)\n\nDetermine $\\alpha$ e $A$, com uma estimativa de sua exatidão.",
+  "Usando os três pares de medidas (1,4), (2,5) e (3,6) da Tabela 7.(c), determine os três valores associados de $\\alpha$ e seu valor médio, $\\alpha_M$, juntamente com os *módulos* de seus desvios em relação a $\\alpha_M$. Compare e comente a exatidão de $\\alpha_M$ com a de $\\alpha$ determinado em (c)."
+ ],
+ "8": [
+  "{{fig:fig8}}\n\nUma partícula de massa $m_1$ incide com velocidade $u$ sobre uma partícula em repouso de massa $m_2 = 4m_1$. A partícula incidente é espalhada de um ângulo $\\theta_1$, com velocidade $v_1$, e a outra partícula é espalhada em uma direção que forma um ângulo $\\theta_2$ com a direção de $u$, com velocidade $v_2$, Figura 8.(1).",
+  "Determine as razões de velocidades $(v_1/v_2)$ e $(v_1/u)$ supondo apenas a conservação do momento linear.",
+  "Compare a energia cinética inicial, $T_I$, com a energia cinética final, $T_F$, nas seguintes situações:\n\n(i) $\\theta_1 = \\theta_2 = 60.0^\\circ$\n(ii) $\\theta_1 = \\theta_2 = 56.0^\\circ$\n(iii) $v_1 = v_2$, $\\theta_1 = 90^\\circ$\n\nEm cada caso, determine se a energia é conservada.",
+  "Se $\\theta_1$ e $\\theta_2$ forem pequenos, verifique que a energia é conservada se $3\\theta_1 = -8\\theta_2$.\n\n(Para $\\theta$ pequeno, $\\sin\\theta \\approx \\theta$)"
+ ],
+ "9": [
+  "Os níveis de energia, $E_n$, do átomo de hidrogênio são dados por\n\n$$E_n = -13.6/n^2\\ \\mathrm{eV},$$\n\nonde $n = 1, 2, 3, \\ldots$\n\nQual é o comprimento de onda do fóton resultante de uma transição do segundo estado excitado para o estado fundamental?",
+  "Um laser de $0.50\\ \\mathrm{mW}$, de comprimento de onda $590\\ \\mathrm{nm}$, que produz um feixe com ângulo de divergência de $1.5\\times 10^{-3}$ radianos, está apontado para a Lua. Qual é o número máximo de fótons que chegam por segundo por metro quadrado na Lua?\n\nA distância Terra – Lua é $R_{EM} = 3.84\\times 10^{8}\\ \\mathrm{m}$.",
+  "Um fóton de frequência $f_1$ e comprimento de onda $\\lambda_1$, com momento $h/\\lambda_1$, é espalhado por um elétron em repouso. Resulta um fóton de frequência $f_2$ e comprimento de onda $\\lambda_2$. Ele se propaga no sentido oposto ao do fóton inicial, e o elétron ganha uma energia de $5.00\\ \\mathrm{keV}$, com velocidade $v$ no mesmo sentido do fóton incidente. Determine numericamente o valor de $\\lambda_1$.",
+  "Luz monocromática de comprimento de onda $380\\ \\mathrm{nm}$ incide sobre uma superfície metálica. É necessário um potencial de $1.32\\ \\mathrm{V}$ para interromper o fluxo de fotoelétrons.\n\nQual é a função trabalho do metal?"
+ ]
+}

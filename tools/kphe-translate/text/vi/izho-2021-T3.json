@@ -1,0 +1,31 @@
+{
+ "3": [
+  "Hiện nay, nhiều loại ống dẫn sóng khác nhau được sử dụng rộng rãi để truyền năng lượng và thông tin. Sự truyền sóng điện từ trong ống dẫn sóng khác đáng kể so với sự truyền sóng trong không gian tự do, và trong bài này bạn cần mô tả sự truyền sóng điện từ trong ống dẫn sóng phẳng đơn giản nhất.\n\n**Mô tả sóng**\n\nMột sóng điện từ phẳng đơn sắc truyền dọc theo trục $Ox$ được mô tả bởi công thức\n$$\\vec E(t,x) = \\vec E_0 \\cos(\\omega t - kx + \\varphi). \\qquad (1)$$\nỞ đây $\\vec E, \\vec E_0$ lần lượt là cường độ điện trường của sóng và biên độ của nó, đại lượng $k$ được gọi là số sóng, $\\omega$ là tần số góc của sóng, $\\varphi$ là pha ban đầu, còn biểu thức trong hàm côsin được gọi là pha của sóng.",
+  "Biểu diễn số sóng $k$ theo bước sóng $\\lambda$ và chu kì dao động $T$ theo tần số góc $\\omega$.",
+  "Biểu diễn tốc độ truyền sóng $c$ theo $k$ và $\\omega$.",
+  "Trong trường hợp tổng quát hơn, một sóng phẳng đơn sắc được mô tả bởi hàm\n$$\\vec E(t,\\vec r) = \\vec E_0 \\cos(\\omega t - \\vec k\\cdot\\vec r + \\varphi). \\qquad (2)$$\nTrong biểu thức này, $\\vec r$ là vectơ bán kính của một điểm bất kì trong không gian, $\\vec k$ là vectơ sóng có độ lớn bằng số sóng và hướng theo hướng truyền sóng.\n\nGiả sử vectơ sóng $\\vec k$ nằm trong mặt phẳng $Oxy$ và hợp với trục $\\theta$ một góc $Ox$, như trên hình bên phải.\n{{fig:fig3-1}}",
+  "Vẽ sơ lược một họ các mặt sóng cách đều nhau, tức là các mặt có cùng pha sóng, đối với sóng phẳng được mô tả bởi hàm (2).",
+  "Viết tường minh biểu thức cường độ điện trường của sóng (2) như một hàm của tọa độ $\\vec E(t,x,y)$.",
+  "Một sóng đơn sắc lí tưởng là vô hạn trong thời gian và không gian, do đó nó không thể mang thông tin. Để truyền thông tin, cần sử dụng hoặc các xung riêng biệt (giới hạn trong thời gian) hoặc làm biến đổi biên độ sóng (điều biến sóng). Trong những trường hợp này, sóng không còn là đơn sắc nữa và có thể được biểu diễn dưới dạng tổng (chồng chất) của các sóng đơn sắc.\n\nXét một sóng là tổng của hai sóng truyền dọc theo trục $Ox$: sóng thứ nhất có tần số góc $\\omega_0$ và số sóng $k_0$; sóng thứ hai có tần số $\\omega_0 + \\Delta\\omega$, $\\Delta\\omega \\ll \\omega_0$, với số sóng $k_0 + \\Delta k$, $\\Delta k \\ll k_0$. Lưu ý rằng, trong trường hợp tổng quát, số sóng là một hàm nào đó của tần số $k(\\omega)$.\n{{fig:fig3-2}}",
+  "Chứng minh rằng tổng của hai sóng đơn sắc này là một sóng bị điều biến gồm các bó sóng riêng biệt. Viết công thức mô tả sự biến thiên chậm của biên độ $A_0(x,t)$ của sóng tổng hợp theo không gian và thời gian (gọi là đường bao).",
+  "Xác định khoảng thời gian kéo dài $\\tau$ của một bó sóng riêng lẻ. Viết hệ thức liên hệ giữa khoảng thời gian $\\tau$ và hiệu tần số $\\Delta\\nu = \\Delta\\omega/2\\pi$.",
+  "Xác định chiều dài trong không gian $L$ của bó sóng.",
+  "Hóa ra tốc độ của mặt sóng có pha không đổi $v_p$, gọi là vận tốc pha, khác với tốc độ của bó sóng $v_g$, gọi là vận tốc nhóm. Tốc độ của cực đại đường bao có thể được coi là vận tốc nhóm.",
+  "Tìm vận tốc pha $v_p$ của sóng bị điều biến đang xét và biểu diễn nó theo $\\omega, k, \\Delta\\omega, \\Delta k$.",
+  "Tìm vận tốc nhóm $v_g$ của sóng bị điều biến đang xét và biểu diễn nó theo $\\omega, k, \\Delta\\omega, \\Delta k$.",
+  "Tìm mối liên hệ giữa vận tốc pha $v_p$ và vận tốc nhóm $v_g$ đối với sóng điện từ trong chân không.",
+  "**Ống dẫn sóng phẳng**\n\nTrong phần này, xét sự truyền sóng điện từ trong một ống dẫn sóng phẳng. Ống dẫn sóng được tạo bởi hai bản dẫn điện song song vô hạn đặt cách nhau một khoảng $a$. Coi giữa hai bản là chân không.\n\nTa khảo sát các sóng điện từ có vectơ cường độ điện trường hướng song song với các bản (gọi là sóng TE). Ta đưa vào một hệ tọa độ có trục $Ox$ nằm trên một trong hai bản, còn trục $Oy$ hướng vuông góc với các bản.\n{{fig:fig3-3}}\n\nMột sóng truyền dọc theo trục $Ox$ giữa hai bản được mô tả bởi hàm\n$$E(t,x,y) = E_0 \\cos(\\omega t - k_x x)\\sin(k_y y), \\qquad (3)$$\ntrong đó $\\omega$ là tần số góc đã biết của sóng. Để sóng này truyền trong ống dẫn sóng mà không bị mất mát năng lượng, cường độ điện trường trên các bản phải bằng không.",
+  "Tìm các giá trị $k_y$ mà tại đó sóng có thể truyền trong ống dẫn sóng mà không bị mất mát năng lượng.",
+  "Tập hợp các giá trị có thể có của $k_y$ là rời rạc và được đặc trưng bởi một số nguyên $m$ nào đó. Các sóng ứng với các giá trị khác nhau của số này được gọi là các mode (các loại sóng có thể có).",
+  "Chứng minh rằng sóng được mô tả bởi hàm (3) có thể được biểu diễn như sự chồng chất của hai sóng phẳng $E_1(t,x,y)$ và $E_2(t,x,y)$ có số sóng $k_0$, truyền đối xứng theo các góc $\\pm\\theta$ so với các bản, xem hình dưới đây.\n{{fig:fig3-4}}",
+  "Biểu diễn các giá trị $k_x, k_y$ theo số sóng $k_0$ và góc $\\theta$.",
+  "Xác định các góc có thể có $\\theta_m$ mà tại đó sóng có thể truyền trong ống dẫn sóng mà không bị mất mát năng lượng. Biểu diễn giá trị của các góc này theo khoảng cách $a$ giữa hai bản và bước sóng $\\lambda$ trong chân không.",
+  "Xác định vận tốc pha $v_p$ của sóng ở mỗi mode. Biểu diễn các vận tốc này theo tần số sóng $\\omega$ và tốc độ ánh sáng $c$ trong chân không.",
+  "Các xung ngắn có tần số sóng mang $\\omega_0$ được đưa vào lối vào của ống dẫn sóng. Vì các xung này có thời gian kéo dài hữu hạn $\\tau$, chúng không thể được coi là một sóng đơn sắc mà chứa một tập hợp các thành phần đơn sắc trong một khoảng tần số nhất định $\\Delta\\omega \\ll \\omega_0$. Các xung đầu vào này tạo thành một tập hợp các xung trong mỗi mode có thể có của ống dẫn sóng.",
+  "Xác định tốc độ truyền của xung trong mode thứ $m$.",
+  "Ở khoảng cách nhỏ nhất $X$ bằng bao nhiêu tính từ lối vào của ống dẫn sóng thì số xung tăng gấp đôi, nếu $a/\\lambda = 1.2$? Biểu diễn kết quả theo tốc độ ánh sáng $c$ và thời gian kéo dài của xung $\\tau$.",
+  "Để tránh xuất hiện các xung \"thừa\" trong quá trình truyền thông tin, ống dẫn sóng được dùng ở chế độ đơn mode, trong đó chỉ một mode có thể truyền.",
+  "Tìm các tỉ số $a/\\lambda$ mà tại đó chỉ một mode có thể truyền trong ống dẫn sóng.",
+  "**Gợi ý toán học cho các bài thi lí thuyết**\n\nCác công thức sau có thể hữu ích:\n$$\\int x^n dx = \\frac{x^{n+1}}{n+1},$$\ntrong đó $n$ là một số nguyên;\n$$(1+x)^{\\gamma} \\approx 1 + \\gamma x + \\frac{\\gamma(\\gamma-1)}{2}x^2,$$\nvới $x \\ll 1$ và $\\gamma$ bất kì."
+ ]
+}

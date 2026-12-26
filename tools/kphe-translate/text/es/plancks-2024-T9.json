@@ -1,0 +1,9 @@
+{
+ "9": [
+  "En la década de 1960, Charles Kittel propuso un modelo de juguete para ilustrar la física de la separación de las hebras del ADN. El modelo consta de dos moléculas largas acopladas por $N$ enlaces, con las siguientes reglas:\n- Cada enlace puede estar cerrado o abierto y, si está abierto, puede estar en una de $G$ orientaciones, donde $G > 0$ es un parámetro entero del modelo. Solo hay una manera de que el enlace esté cerrado.\n- Si los enlaces $1$ a $n$ están abiertos, entonces el enlace $n + 1$ también puede abrirse con un coste energético $\\epsilon > 0$. Esta es la idea básica del modelo de cremallera: un enlace solo puede estar abierto si todos los anteriores también lo están.\n- El último enlace $n = N$ no puede abrirse.\n\nLa última regla significa que el modelo es una «cremallera de un solo extremo», lo que es una ligera simplificación de modelos anteriores que podían «abrirse» por ambos extremos.",
+  "Calcula la energía libre del modelo con $N$ enlaces a una temperatura $T$.",
+  "A partir de ello, demuestra que el modelo tiene una transición de fase a temperatura finita si $G > 1$ y halla una expresión para la temperatura de transición.",
+  "Calcula el número esperado de enlaces abiertos en función de la temperatura y demuestra que puede usarse como parámetro de orden de la transición de fase.",
+  "Propón una explicación física de por qué se necesita esta degeneración adicional $G > 1$ para que haya una transición de fase en el modelo."
+ ]
+}

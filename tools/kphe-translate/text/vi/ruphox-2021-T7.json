@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Đệm không khí thường được dùng để di chuyển các vật nặng. Trong bài toán này, ta nghiên cứu nguyên lý hoạt động của nó, được biểu diễn sơ đồ trên hình dưới đây.\n\nXét cấu hình sau của hệ. Bên dưới bệ có một khoang hình trụ đường kính $D = 40\\ \\mathrm{cm}$ và chiều cao $h = 10\\ \\mathrm{cm}$, không khí được bơm vào khoang này. Nhiệt độ của không khí xung quanh là $T_0 = 300\\ \\mathrm{K}$, áp suất khí quyển là $P_{atm} = 1.01\\cdot 10^5\\ \\mathrm{Pa}$. Trọng lượng của bệ và các kết cấu xung quanh là $W = 78.48\\ \\mathrm{kN}$. Khi lực áp suất của không khí vượt quá giá trị này, bệ được nâng lên, tạo thành một khe hở có bề rộng $\\varepsilon$ với bề mặt. Coi máy nén duy trì một dòng không khí không đổi.\n\nTrong bài toán, có thể coi không khí là khí lí tưởng. Coi dòng khí là đoạn nhiệt và chuẩn tĩnh. Ta chủ yếu quan tâm đến các chế độ hoạt động dừng.\n\nĐể tính toán số trong bài toán, hãy dùng khối lượng mol của không khí $\\mu = 29.0\\ \\mathrm{g/mol}$ và $\\gamma = c_P/c_V = 1.4$. Ngoài ra, đối với nhiệt dung riêng đẳng áp và đẳng tích có hệ thức $c_P - c_V = r$, trong đó $r = 287\\ \\mathrm{J/(kg\\cdot K)}$, và phương trình trạng thái có thể viết dưới dạng $P = \\rho rT$.\n{{fig:fig1}}\n\n**Phần A. Cân bằng của bệ (1 điểm)**",
+  "Biểu diễn $c_V$ và $c_P$ theo $r$ và $\\gamma$. Tìm giá trị của chúng",
+  "Tỉ số giữa áp suất trong khoang hình trụ và áp suất khí quyển, $P_0/P_{atm}$, phụ thuộc như thế nào vào trọng lượng của bệ và các thông số hình học của hệ?",
+  "**Phần B. Cơ sở hoạt động của đệm không khí (5,5 điểm)**\n\nLưu lượng khối lượng của khí thoát ra qua khe hở ở bề mặt được cho bởi $dm/dt = \\rho vA$, trong đó $v$ và $\\rho$ là vận tốc và khối lượng riêng của khí thoát ra.\n\nXét một bước nhảy của khối lượng riêng và áp suất khí lan truyền với tốc độ $c$ trong một ống có tiết diện đơn vị. Vùng khí bị nhiễu loạn chuyển động với tốc độ $v$, còn vùng không bị nhiễu loạn đứng yên. Giả sử áp suất và khối lượng riêng trong vùng bị nhiễu loạn lần lượt là $P$ và $\\rho$, còn trong vùng không bị nhiễu loạn lần lượt là $P_0$ và $\\rho_0$. Nhiệt độ trong vùng khí không bị nhiễu loạn là $T$.\nMột số lập luận tiếp theo được thực hiện thuận tiện trong hệ quy chiếu mà ở đó mặt sóng (ranh giới của vùng không bị nhiễu loạn) đứng yên.",
+  "Biểu diễn tốc độ của vùng khí bị nhiễu loạn $v$ theo $c$, $\\rho$ và $\\rho_0$.",
+  "Biểu diễn hiệu áp suất $P - P_0$ theo $\\rho$, $\\rho_0$ và $c$.",
+  "Biểu diễn $c$ theo $\\gamma, r, T$.",
+  "Tính tốc độ âm trong không khí ở nhiệt độ môi trường đã cho $T_0$.",
+  "Khi khí thoát ra từ dưới bệ, nó giãn nở đoạn nhiệt, và nhiệt độ $T$ của nó sẽ khác $T_0$.\nĐể thuận tiện, có thể đưa vào số Mach $M = v/c$, trong đó $c$ là tốc độ âm trong khí thoát ra; như vậy lưu lượng khối lượng có thể viết lại dưới dạng $dm/dt = \\rho AMc$.",
+  "Biểu diễn lưu lượng khối lượng $dm/dt$ theo $M, \\gamma, T/T_0$ và tổ hợp $P_0 A\\gamma/c_0$, trong đó $c_0$ là tốc độ âm ở nhiệt độ $T_0$.",
+  "Biểu diễn vận tốc của khí $v$ theo $M, T, r$ và $\\gamma$.",
+  "Sử dụng phương trình Bernoulli cho khí nén được dưới dạng $\\frac{v^2}{2} + c_P T = \\mathrm{const}$, hãy tìm tỉ số nhiệt độ $T/T_0$ theo $M$ và $\\gamma$.",
+  "**Phần C. Chế độ tới hạn của dòng khí (2,0 điểm)**\n\nCó thể chứng minh rằng khi khí chảy từ chỗ hẹp sang chỗ rộng, tốc độ dòng $v$ không thể vượt quá tốc độ âm trong môi trường này (tức là $M \\le 1$). Khi dòng không khí được bơm vào thay đổi, tốc độ thoát ra của khí $v$ cũng thay đổi. Với các dòng đủ lớn, tốc độ $v$ có thể đạt giá trị cực đại $c$.",
+  "Biểu diễn $dm/dt$ theo $M, \\gamma$ và $P_0 A\\gamma/c_0$, và vẽ phác sự phụ thuộc này vào $M$ với $M \\in [0; 1]$. Tìm giá trị của $M$ mà tại đó lưu lượng đạt giá trị cực đại (chế độ này được gọi là chế độ tới hạn).",
+  "Giả sử máy nén cung cấp một lưu lượng $5.0\\ \\mathrm{m^3/min}$. Tính các giá trị $\\varepsilon, T, P, v$ và $\\rho$ của dòng khí đi ra trong chế độ tới hạn.",
+  "**Phần D. Độ nhám của bề mặt (1,5 điểm)**\n\nTrong thực tế, độ nhám của bề mặt không cho phép khe hở $\\varepsilon$ vượt quá $0.5\\ \\mathrm{mm}$, do đó không thể đạt được chế độ tới hạn.",
+  "Tính các giá trị $M, T, P, v$ và $\\rho$ của khí thoát ra với $\\varepsilon = 0.5\\ \\mathrm{mm}$ và $dm/dt = 0.1\\ \\mathrm{kg/s}$."
+ ]
+}

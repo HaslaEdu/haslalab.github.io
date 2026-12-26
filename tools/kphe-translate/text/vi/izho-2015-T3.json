@@ -1,0 +1,31 @@
+{
+ "3": [
+  "Trong bài này, không tính đến tính hữu hạn của tốc độ lan truyền tương tác điện từ.",
+  "**Phần 1: Nam châm**\n\n**1.1 Giới thiệu lí thuyết**\n\nTừ trường do một hình trụ sắt từ bị từ hóa đều (nam châm vĩnh cửu) tạo ra, ở những khoảng cách rất lớn, tương đương với từ trường của một cuộn dây tròn có dòng điện không đổi.\n{{fig:fig3a}}\n\nNam châm hình trụ, cũng như cuộn dây có dòng điện, được đặc trưng bởi mômen từ $p_m$, đối với vòng dây có dòng điện được định nghĩa là tích của cường độ dòng điện và diện tích vòng dây,\n$$p_m = IS.$$\nMột nguồn từ trường như vậy còn được gọi là lưỡng cực từ. Hình vẽ biểu diễn các đường sức từ của một lưỡng cực như vậy.\n{{fig:fig3b}}",
+  "Chứng minh rằng ở những khoảng cách lớn, từ trường $B_z$ trên trục của lưỡng cực được xác định bởi công thức\n$$B_z = b\\frac{p_m}{z^{\\beta}},$$\ntrong đó $z$ là tọa độ đo dọc theo trục của lưỡng cực tính từ tâm của nó. Tìm giá trị của các tham số $b$ và $\\beta$ trong công thức trên.\n{{fig:fig3c}}",
+  "Giả sử cuộn dây có dòng điện (tức là lưỡng cực từ) với mômen từ $p_m$ chịu tác dụng của một từ trường không đều, đối xứng trục, có cảm ứng từ dọc theo trục $z$ phụ thuộc vào $z$ theo hàm $B_z(z)$. Trục của lưỡng cực trùng với trục đối xứng của từ trường. Chứng minh rằng lực do từ trường tác dụng lên lưỡng cực được cho bởi\n$$F_z = -p_m\\frac{dB_z}{dz}.$$\n{{fig:fig3d}}",
+  "**1.2 Dao động của nam châm**\n\nMột nam châm hình trụ có khối lượng $m$ và mômen từ $p_m$ được gắn vào một lò xo có độ cứng $k$ sao cho nó có thể dao động dọc theo một trục nằm ngang hướng theo mômen từ.",
+  "Tìm tần số $\\omega_0$ của dao động tự do của nam châm khi không có trường ngoài.",
+  "Ở một khoảng cách $z$ nào đó tính từ vị trí cân bằng của nam châm, người ta đặt một đĩa kim loại nhỏ sao cho trục của nó trùng với trục của nam châm. Đĩa có bán kính $R$ và độ dày $h$ ($h \\ll R \\ll z$), điện trở suất của vật liệu làm đĩa là $\\rho$, còn độ từ thẩm được coi bằng $\\mu = 1$. Nam châm được kéo lệch khỏi vị trí cân bằng và bắt đầu dao động nhỏ được mô tả bởi hàm $x(t)$, trong đó $x \\ll z$.\n{{fig:fig3e}}",
+  "Tìm lực $F(x, v)$ do đĩa tác dụng lên nam châm như một hàm của tọa độ $x$ và vận tốc $v$ của nó. Viết phương trình chuyển động của nam châm.",
+  "Tìm độ biến thiên tỉ đối $\\Delta\\omega/\\omega_0$ của tần số dao động của nam châm do ảnh hưởng của đĩa.",
+  "Coi sự tắt dần là khá yếu, hãy tìm thời gian tắt dần đặc trưng của dao động của nam châm.",
+  "Chứng minh rằng độ hao hụt cơ năng của nam châm bằng nhiệt lượng tỏa ra trong đĩa trong cùng khoảng thời gian.",
+  "**Gợi ý toán học**\n\nPhương trình dao động tắt dần\n$$d^2x/dt^2 + 2\\beta dx/dt + \\omega_0^2 x = 0$$\ncó nghiệm\n$$x(t) = A\\exp\\left(-\\frac{t}{\\tau}\\right)\\cos(\\omega t + \\varphi),$$\ntrong đó $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$ là tần số dao động tắt dần, $\\tau = 1/\\beta$ là thời gian tắt dần đặc trưng, còn các tham số $A, \\varphi$ được xác định bởi các điều kiện ban đầu.\n\nBiết rằng nếu $x \\ll 1$ thì đẳng thức gần đúng sau được thỏa mãn $(1 + x)^{\\alpha} \\approx 1 + \\alpha x$.",
+  "**Phần 2: Điện**\n\n**2.1 Giới thiệu lí thuyết**\n\nHệ gồm hai điện tích có độ lớn bằng nhau và trái dấu $(-q, +q)$, đặt cách nhau một khoảng cố định $l$ nào đó, được gọi là lưỡng cực điện và được đặc trưng bởi mômen lưỡng cực\n$$p_e = ql.$$\n{{fig:fig3f}}",
+  "Điện trường do lưỡng cực tạo ra trên trục của nó ở khoảng cách $z \\gg l$ được xác định bởi công thức\n$$E = a\\frac{p_e}{z^{\\alpha}}.$$\nTìm các tham số $a, \\alpha$ trong công thức này.",
+  "**2.2 Dao động của quả cầu tích điện**\n\nMột quả cầu nhỏ khối lượng $m$ mang điện tích $q$ được gắn vào một lò xo không dẫn điện có độ cứng $k$ và có thể dao động dọc theo trục nằm ngang $x$. Ở một khoảng cách $z$ nào đó tính từ vị trí cân bằng của quả cầu, người ta gắn cố định một đĩa kim loại nhỏ dẫn điện lí tưởng sao cho trục của nó trùng với trục $x$. Đĩa có bán kính $R$ và độ dày $h$ ($h \\ll R \\ll z$).\n{{fig:fig3g}}",
+  "Tìm độ dịch chuyển của vị trí cân bằng của quả cầu do ảnh hưởng của đĩa.",
+  "Tìm độ biến thiên tỉ đối của tần số dao động của quả cầu, $\\Delta\\omega/\\omega_0$, do ảnh hưởng của đĩa.",
+  "Bây giờ giả sử điện trở suất của vật liệu làm đĩa là $\\rho$ (khác không).",
+  "Tìm phương trình mô tả sự biến thiên theo thời gian của mômen lưỡng cực cảm ứng của đĩa (tức là phương trình liên hệ giữa mômen lưỡng cực $p$ của đĩa và tốc độ biến thiên theo thời gian $dp/dt$ của nó).",
+  "Coi đĩa là một tụ điện có hai bản được nối với nhau qua một điện trở, hãy tìm thời gian đặc trưng của mạch $RC$ tương đương. Biểu diễn kết quả theo điện trở suất $\\rho$ của vật liệu làm đĩa.",
+  "Trong phần tiếp theo, coi thời gian đặc trưng tìm được ở 2.2.4 nhỏ hơn rất nhiều so với chu kì dao động của quả cầu.",
+  "Viết hệ thức giữa $\\omega$ và $\\rho$ biểu diễn giả thiết nêu trên.",
+  "Trong trường hợp đĩa dẫn điện lí tưởng, dao động của quả cầu không tắt dần. Khi điện trở suất của vật liệu làm đĩa nhỏ, sự tắt dần của dao động cũng phải nhỏ, và có thể coi gần đúng các dao động đó là điều hòa.",
+  "Sử dụng phép gần đúng này và phương trình thu được ở 2.2.3, hãy biểu diễn mômen lưỡng cực $p$ của đĩa theo tọa độ $x$ và vận tốc $v$ của quả cầu.",
+  "Tìm biểu thức của lực do đĩa tác dụng lên quả cầu. Viết phương trình chuyển động của quả cầu.",
+  "Tìm thời gian tắt dần đặc trưng của dao động của quả cầu.",
+  "Chứng minh rằng độ hao hụt cơ năng của quả cầu bằng nhiệt lượng tỏa ra trong đĩa trong cùng khoảng thời gian."
+ ]
+}

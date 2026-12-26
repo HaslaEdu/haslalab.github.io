@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Neste problema, consideramos o congelamento da água de um lago. Quando a temperatura cai o suficiente, a água começa a congelar, e queremos investigar a espessura do gelo em função do tempo.\nA espessura do gelo é controlada pela taxa com que o fluxo de calor através do gelo remove o calor latente liberado durante o congelamento. Como primeiro modelo, suponha que o lago tem extensão infinita e ocupa a região $0 \\le x < \\infty$, com a superfície em $x = 0$. Além disso, a água do lago está à temperatura de congelamento, $T_m$, e a distribuição de temperatura no gelo é linear. A temperatura na superfície é constante, $T_0$. No instante $t$, a frente de congelamento está a uma distância $X(t)$.",
+  "Obtenha uma expressão para a taxa de liberação de calor latente na transição líquido-sólido.",
+  "Use a lei da condução de calor para obter uma expressão para a taxa de fluxo de calor através do gelo.",
+  "A partir disso, mostre que a posição da frente de congelamento é dada por\n$$X(t) = \\sqrt{2Kt} \\tag{18}$$\ne encontre uma fórmula para a constante $K$.",
+  "Existe uma solução analítica para esse modelo\n$$X(t) = 2\\lambda\\sqrt{\\alpha t}$$\nonde $\\alpha = \\frac{k}{\\rho c}$ e $\\lambda$ é a solução da equação transcendental\n$$\\lambda e^{\\lambda^2}\\mathrm{erf}(\\lambda) = \\frac{c(T_m - T_0)}{L\\sqrt\\pi}$$\ncom\n$$\\mathrm{erf}(x) = \\frac{2}{\\sqrt\\pi}\\int_0^x e^{-u^2}du$$",
+  "Use uma aproximação de primeira ordem para encontrar uma expressão para $\\lambda^2$ e mostre que isso também leva à aproximação (18).",
+  "Este problema foi formulado em termos do congelamento da água; quão adequado ele seria como primeiro modelo para a solidificação de aço fundido?",
+  "**Parâmetros**\n$k$ Condutividade térmica, $\\mathrm{W\\,m^{-1}K^{-1}}$\n$L$ Calor latente específico de fusão, $\\mathrm{J\\,kg^{-1}}$\n$\\rho$ Densidade, $\\mathrm{kg\\,m^{-3}}$\n$c$ Capacidade térmica específica, $\\mathrm{J\\,kg^{-1}K^{-1}}$\n\n| Valores (em unidades do SI | gelo | aço |\n| --- | --- | --- |\n| $T_m$ | $273$ | $1650$ |\n| $\\rho$ | $900$ | $7900$ |\n| $L$ | $3.3\\cdot 10^5$ | $2.7\\cdot 10^5$ |\n| $c$ | $2100$ | $450$ |\n| $k$ | $2.2$ | $40$ |"
+ ]
+}

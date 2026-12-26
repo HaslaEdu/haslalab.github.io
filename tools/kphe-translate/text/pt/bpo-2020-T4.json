@@ -1,0 +1,20 @@
+{
+ "4": [
+  "**A.** Para medir resistências, um estudante monta o circuito elétrico ilustrado na Fig. 1. A chave k pode ser comutada para as posições indicadas por $1$ e $2$, respectivamente, no diagrama. $R$ é o valor desconhecido da resistência, V é o voltímetro e A é o amperímetro. A resistência interna do voltímetro é $R_V$ e a do amperímetro é $R_A$.\n{{fig:fig1}}",
+  "Deduza, para cada posição da chave ($1$ e $2$, respectivamente), o valor medido da resistência ($R_m$) em função de $R$, $R_V$ e $R_A$.",
+  "Como o amperímetro e o voltímetro não são ideais, os valores medidos $R_m$ da resistência são diferentes do valor verdadeiro $R$ da resistência.",
+  "Deduza a expressão da variação relativa $\\alpha_R = \\frac{R_m - R}{R}$ (como medida da exatidão) para cada posição da chave.",
+  "Dependendo do valor da resistência $R$, uma determinada posição da chave é preferível à outra.",
+  "Com base nos resultados obtidos acima, deduza o intervalo de valores da resistência $R$ para o qual cada posição da chave é preferível. Expresse os resultados em termos de $R_A$ e $R_V$. Usando a conhecida relação entre $R_A$ e $R_V$, prove que a expressão matemática aproximada (prática) do limite entre os dois intervalos de resistência é $\\beta\\sqrt{R_A R_V}$ e deduza o valor numérico do coeficiente $\\beta$.",
+  "**B.** Usando alguns dos elementos de circuito ilustrados na Fig. 1, o estudante monta seu próprio ohmímetro. O objetivo é medir a resistência desconhecida $R_x$ de um resistor. O resultado é mostrado na Fig. 2. A f.e.m. do gerador é $E = 9.00\\ \\mathrm{V}$ (sua resistência interna é desprezada) e a resistência interna do amperímetro é $R_A = 10.0\\ \\Omega$. O amperímetro é analógico, com fundo de escala $I_{max} = 50\\ \\mathrm{mA}$ e com $N = 100$ divisões (Fig. 3). A corrente é indicada por um ponteiro.\n{{fig:fig2}}\n{{fig:fig3}}\n\nO estudante escolhe o resistor de resistência $R$ de modo que, quando seu ohmímetro está em curto-circuito, o ponteiro indica o valor máximo da escala.",
+  "Deduza a fórmula matemática de $R$ e calcule seu valor numérico.",
+  "Quando o resistor de resistência desconhecida é ligado ao ohmímetro, a deflexão do ponteiro é de $n$ divisões.",
+  "Expresse $R_x$ em função de $n$, $N$, $E$ e $I_{max}$.",
+  "O estudante mede as resistências de vários resistores e se pergunta para qual deles a precisão é a melhor possível.",
+  "Deduza a fórmula matemática do erro relativo na determinação de $R_x$. Com base nesse resultado, deduza o valor de $n$ para o qual esse erro relativo é mínimo.\n\nObservação: considere que $\\left(\\frac{\\Delta n}{n}\\right)^2 \\ll 1$, em que $\\Delta n$ é a precisão com que o estudante lê o número $n$ de divisões na escala do amperímetro.",
+  "Obtenha as expressões de $R_x$ e do erro absoluto $\\Delta R_x$, usando o $n$ deduzido na questão f), e calcule seus valores numéricos.",
+  "Durante os experimentos, o estudante não colocou o amperímetro à sua frente, mas à sua direita, de modo que o ângulo entre a direção de leitura e a perpendicular à escala é $\\theta$. O comprimento da escala do amperímetro é $L$ e a distância entre o ponteiro e o plano da escala é $h$.",
+  "Obtenha a expressão do erro sistemático causado pela leitura incorreta da corrente.",
+  "Calcule o valor máximo do ângulo $\\theta$ para que o erro de leitura seja menor que uma divisão da escala do amperímetro. O comprimento da escala do amperímetro é $L = 10\\ \\mathrm{cm}$ e a distância entre o ponteiro e o plano da escala é $h = 2.0\\ \\mathrm{mm}$."
+ ]
+}

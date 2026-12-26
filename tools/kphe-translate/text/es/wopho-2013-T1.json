@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Los motores de inducción (o asíncronos) son los motores eléctricos más sencillos y fiables. Se alimentan con corriente alterna y no tienen conmutadores, anillos rozantes ni escobillas. Constan de un estátor y un rotor (véase la fig. 1). El estátor es un conjunto fijo de bobinas que produce un campo magnético giratorio en el plano perpendicular al eje del motor. El rotor es simplemente una jaula, es decir, un conjunto de espiras metálicas cerradas unidas al eje del motor. El campo magnético giratorio producido por el estátor induce corriente eléctrica en las espiras de la jaula, que se comportan como dipolos magnéticos e interactúan con el campo externo del estátor. Como resultado, se ejerce un momento de fuerza sobre el rotor, que empieza a girar.\n{{fig:fig1}}\n\nEn un modelo simplificado (véase la fig. 2) suponemos que el vector de inducción magnética $\\mathbf{B}$ producido por el estátor gira en el plano $x$ – $y$ con velocidad angular constante $\\boldsymbol{\\Omega}$ y tiene módulo constante $\\mathbf{B}$. El eje del rotor está en la dirección $z$. Se supone que el rotor es una bobina plana de área $A$, número de espiras $N$, resistencia óhmica $R$ y autoinductancia $L$. El vector $\\mathbf{n}$ perpendicular a esta bobina también gira en el plano $x$ – $y$.\n{{fig:fig2}}",
+  "**Funcionamiento estacionario**\n\nPrimero estudiamos el funcionamiento estacionario del motor, cuando su velocidad angular $\\omega$ y su momento de fuerza $T$ son constantes. Como veremos, cuando el motor tiene carga, su velocidad angular $\\omega$ se hace menor que $\\Omega$. Conviene caracterizar esta diferencia mediante el deslizamiento\n$$s = \\frac{\\Omega - \\omega}{\\Omega},$$\nque es un número adimensional entre $0$ y $1$.\n\n**Funcionamiento estacionario con carga pequeña**",
+  "Suponga que la carga es pequeña, de modo que el deslizamiento $s \\ll 1$. Determine el promedio temporal del momento de fuerza $T$ ejercido por el motor en función del deslizamiento $s$. (Haga aproximaciones razonables).",
+  "**Funcionamiento estacionario con carga arbitraria**",
+  "Determine el momento de fuerza medio $T$ en función de un valor arbitrario del deslizamiento $s$ entre $0$ y $1$.",
+  "Suponga que $\\frac{L\\Omega}{R} = 10$. Dibuje la gráfica de la función $T(s)$.",
+  "Encuentre el momento de fuerza estacionario máximo $T_{\\max}$ y el deslizamiento correspondiente $s_0$.",
+  "**Rendimiento**",
+  "Determine el rendimiento $\\eta$ del motor en función del deslizamiento $s$. (Suponga que no hay pérdidas de energía por rozamiento ni por radiación).",
+  "**Estabilidad**",
+  "Suponga que el motor está conectado a un equipo (carga) con una característica $T_l(\\omega)$ lineal, de modo que para una velocidad angular estacionaria $\\omega$ se necesita un momento de fuerza $T_l(\\omega) = K\\omega$, donde $K$ es una constante positiva. Determine gráficamente los puntos de funcionamiento estables e inestables sobre la gráfica $T(s)$ obtenida en la pregunta c) para distintos valores de $K$.",
+  "**Deslizamiento negativo**",
+  "¿Tienen los valores negativos del deslizamiento algún significado físico? Si es así, ¿cuál? Si no, ¿por qué?"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "2": [
+  "{{fig:fig2}}\n\nSự hấp phụ khí trên bề mặt chất rắn có ảnh hưởng đáng kể đến việc thiết kế các vật liệu tiên tiến cho nhiều ứng dụng. Chẳng hạn, các vật liệu như MOF (khung hữu cơ-kim loại) đang được nghiên cứu tích cực để thu giữ $\\mathrm{CO_2}$ hoặc hiđrô, rất được quan tâm trong khoa học môi trường và lưu trữ năng lượng. Trong bài này, chúng ta sẽ khảo sát một mô hình đơn giản về sự hấp phụ khí trên một bề mặt.\n\nXét một chất khí bị giam trong một bình chứa và nghiên cứu sự hấp phụ các hạt lên thành bình. Chúng ta sẽ nghiên cứu quá trình này bằng cách bỏ qua động năng của các hạt và dùng một mô hình rời rạc cho vị trí của các hạt trong khối và trên bề mặt (xem hình). Gọi $N_B$ là số ô không gian mà các hạt có thể chiếm trong khối và $N_S$ là số ô không gian trên bề mặt. Chất khí gồm $N$ hạt và $N_B \\geq N \\geq N_S$. Gọi $n$ là số hạt thực sự nằm trên bề mặt: $0 < n \\leq N_S$. Một hạt có năng lượng $-\\epsilon$ (năng lượng liên kết) khi ở trên bề mặt và $0$ khi ở trong khối. $N_B$, $N_S$ và $N$ đều là hằng số và rất lớn; $n$ là một biến số và cũng lớn. Thể tích của một ô khí là $V_0$.",
+  "Sử dụng tập hợp vi chính tắc, hãy tìm entropy như một hàm của $n$. Sử dụng gần đúng Stirling.",
+  "Hãy rút ra biểu thức liên hệ $n$ với nhiệt độ của hệ. Tìm giới hạn của $n/N$ khi $T \\to \\infty$ và khi $T = 0$, giải thích các kết quả của bạn.",
+  "Hãy rút ra biểu thức của $n = n(T)$ nhưng bây giờ sử dụng tập hợp chính tắc. So sánh kết quả của bạn với kết quả thu được ở câu (2) và giải thích các kết quả của bạn.",
+  "Giả sử $N_B \\gg N \\gg N_S$. Hãy tìm hệ thức tường minh $n = n(T)$. Ở giá trị nhiệt độ nào thì một ô bề mặt có xác suất bị chiếm và không bị chiếm bằng nhau?",
+  "Trong giới hạn $N_B \\gg N \\gg N_S$, hãy tìm tỉ lệ các hạt bị hấp phụ $\\theta \\equiv n/N_S$ theo áp suất khí và vẽ đồ thị $\\theta$ theo $p$ ở một nhiệt độ cố định (đây được gọi là đường đẳng nhiệt Langmuir). Tìm áp suất tại đó một nửa số hạt bị hấp phụ. Hãy đưa ra cách giải thích vật lý về sự phụ thuộc của $\\theta$ vào $p$."
+ ]
+}

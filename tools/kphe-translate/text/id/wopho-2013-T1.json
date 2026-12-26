@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Motor induksi (atau motor asinkron) adalah motor listrik yang paling sederhana dan paling andal. Motor ini dicatu oleh arus bolak-balik dan tidak memiliki komutator, cincin geser, maupun sikat. Motor ini terdiri atas stator dan rotor (lihat gbr. 1). Stator adalah susunan kumparan yang diam, yang menghasilkan medan magnet berputar pada bidang yang tegak lurus sumbu motor. Rotor hanyalah sebuah sangkar, yaitu sekumpulan simpal logam tertutup yang terpasang pada sumbu motor. Medan magnet berputar yang dihasilkan stator menginduksi arus listrik pada simpal-simpal sangkar, yang berperilaku sebagai dipol magnetik dan berinteraksi dengan medan luar dari stator. Akibatnya, sebuah torsi bekerja pada rotor dan rotor mulai berputar.\n{{fig:fig1}}\n\nDalam model yang disederhanakan (lihat gbr. 2) kita anggap vektor induksi magnetik $\\mathbf{B}$ yang dihasilkan stator berputar pada bidang $x$ – $y$ dengan kecepatan sudut konstan $\\boldsymbol{\\Omega}$, dan besarnya konstan $\\mathbf{B}$. Sumbu rotor berada pada arah $z$. Rotor dianggap sebagai kumparan datar dengan luas $A$, jumlah lilitan $N$, hambatan Ohm $R$, dan induktansi diri $L$. Vektor $\\mathbf{n}$ yang tegak lurus kumparan ini juga berputar pada bidang $x$ – $y$.\n{{fig:fig2}}",
+  "**Operasi stasioner**\n\nPertama kita pelajari operasi stasioner motor, yaitu ketika kecepatan sudutnya $\\omega$ dan torsinya $T$ konstan. Seperti akan kita lihat, ketika motor dibebani, kecepatan sudutnya $\\omega$ menjadi lebih kecil daripada $\\Omega$. Pergeseran ini mudah dicirikan dengan slip\n$$s = \\frac{\\Omega - \\omega}{\\Omega},$$\nyang merupakan bilangan tak berdimensi antara $0$ dan $1$.\n\n**Operasi stasioner pada beban kecil**",
+  "Anggap bebannya kecil, sehingga slip $s \\ll 1$. Tentukan rata-rata waktu torsi $T$ yang dikerahkan motor sebagai fungsi slip $s$. (Gunakan pengabaian yang wajar.)",
+  "**Operasi stasioner pada beban sembarang**",
+  "Tentukan torsi rata-rata $T$ sebagai fungsi nilai slip sembarang $s$ antara $0$ dan $1$.",
+  "Anggap $\\frac{L\\Omega}{R} = 10$. Gambarkan sketsa grafik fungsi $T(s)$.",
+  "Tentukan torsi stasioner maksimum $T_{\\max}$ dan slip yang bersesuaian $s_0$.",
+  "**Efisiensi**",
+  "Tentukan efisiensi $\\eta$ motor sebagai fungsi slip $s$. (Anggap tidak ada kehilangan energi akibat gesekan maupun radiasi.)",
+  "**Kestabilan**",
+  "Anggap motor dihubungkan dengan suatu peralatan (beban) yang memiliki karakteristik linear $T_l(\\omega)$, sehingga untuk kecepatan sudut stasioner $\\omega$ diperlukan torsi $T_l(\\omega) = K\\omega$, dengan $K$ adalah konstanta positif. Tentukan secara grafis titik-titik operasi stabil dan tak stabil pada grafik $T(s)$ yang diperoleh pada pertanyaan c) untuk berbagai nilai $K$.",
+  "**Slip negatif**",
+  "Apakah nilai slip negatif memiliki makna fisis? Jika ya, apa? Jika tidak, mengapa?"
+ ]
+}

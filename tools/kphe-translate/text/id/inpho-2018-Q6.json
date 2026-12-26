@@ -1,0 +1,21 @@
+{
+ "6": [
+  "Tinjau $n$ mol gas tak ideal (nyata). Persamaan keadaannya dapat dinyatakan oleh persamaan Van der Waals\n\n$$\\left(P + \\frac{an^2}{V^2}\\right)\\left(\\frac{V}{n} - b\\right) = RT$$\n\ndengan $a$ dan $b$ konstanta positif. Kita ambil satu mol gas ($n = 1$). Anda harus ingat bahwa sering kali diperlukan pendekatan yang bijaksana untuk memahami sistem nyata.",
+  "Hanya untuk bagian ini ambillah $a = 0$. Tentukan ungkapan dalam $V$, $T$, dan konstanta-konstanta untuk",
+  "koefisien muai volume ($\\beta$);",
+  "kompresibilitas isotermal ($\\kappa$).",
+  "**Titik kritis:**\n\nGas Van der Waals menunjukkan transisi fase. Sebuah isoterm tipikal pada suhu rendah ditunjukkan pada gambar. Di sini $L$ ($G$) menyatakan fase cair (gas) dan pada $P_{LG}$ terdapat tiga kemungkinan penyelesaian untuk volume ($V_L, V_{LG}, V_G$). Ketika suhu dinaikkan, pada suatu suhu tertentu $T_c$, ketiga nilai volume menyatu menjadi satu nilai, $V_c$ (dengan tekanan yang bersesuaian $P_c$). Titik ini disebut titik kritis. Ketika suhu dinaikkan lebih lanjut, hanya ada satu penyelesaian real untuk volume dan isotermnya menyerupai isoterm gas ideal.\n\n{{fig:fig6a}}\n\n{{fig:fig6b}}",
+  "Tentukan konstanta-konstanta kritis $P_c$, $V_c$, dan $T_c$ dalam $a$, $b$, dan $R$.",
+  "Tentukan nilai $a$ dan $b$ untuk $\\mathrm{CO_2}$ jika diketahui $T_c = 3.04\\times10^{2}\\ \\mathrm{K}$ dan $P_c = 7.30\\times10^{6}\\ \\mathrm{N\\cdot m^{-2}}$.",
+  "Konstanta $b$ menyatakan volume molekul-molekul gas dalam sistem. Perkirakan ukuran $d$ sebuah molekul $\\mathrm{CO_2}$.",
+  "**Fase gas:**\n\nUntuk fase gas, volume $V_G \\gg b$. Misalkan tekanan $P_{LG} = P_0$, yaitu tekanan uap jenuh.",
+  "Tentukan ungkapan untuk $V_G$ dalam $R$, $T$, $P_0$, dan $a$.",
+  "Tuliskan ungkapan yang bersesuaian untuk $V_I$ bagi gas ideal.",
+  "Tentukan $(V_G - V_I)/V_I$ untuk air jika diketahui $T = 1.00\\times10^{2}\\ {}^{\\circ}\\mathrm{C}$, $P_0 = 1.00\\times10^{5}\\ \\mathrm{Pa}$, $b = 3.10\\times10^{-5}\\ \\mathrm{m^{3}\\cdot mol^{-1}}$, dan $a = 0.56\\ \\mathrm{m^{6}\\cdot Pa\\cdot mol^{-2}}$. Berikan komentar tentang hasil Anda.",
+  "**Fase cair:**\n\nUntuk fase cair $P \\ll a/V_L^2$.",
+  "Tentukan ungkapan untuk $V_L$.",
+  "Tentukan massa jenis air ($\\rho_w$). Anda dapat mengambil massa molarnya $1.80\\times10^{-2}\\ \\mathrm{kg\\cdot mole^{-1}}$.",
+  "Kalor penguapan adalah energi yang diperlukan untuk mengatasi gaya tarik antarmolekul ketika sistem dibawa dari fase cair ($V_L$) ke fase gas ($V_G$). Suku $a/V^2$ menyatakan hal ini. Tentukan ungkapan untuk kalor penguapan jenis per satuan massa ($L$) dan tentukan nilainya untuk air.",
+  "**Tabel Konstanta** (dari halaman sampul naskah soal)\n\nKelajuan cahaya dalam vakum: $c = 3.00\\times10^{8}\\ \\mathrm{m\\cdot s^{-1}}$\nKonstanta Planck: $h = 6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$, $\\hbar = h/2\\pi$\nKonstanta gravitasi umum: $G = 6.67\\times10^{-11}\\ \\mathrm{N\\cdot m^{2}\\cdot kg^{-2}}$\nBesar muatan elektron: $e = 1.60\\times10^{-19}\\ \\mathrm{C}$\nMassa diam elektron: $m_e = 9.11\\times10^{-31}\\ \\mathrm{kg}$\nMassa diam proton: $m_p = 1.67\\times10^{-27}\\ \\mathrm{kg}$\nNilai $1/4\\pi\\epsilon_0$: $9.00\\times10^{9}\\ \\mathrm{N\\cdot m^{2}\\cdot C^{-2}}$\nBilangan Avogadro: $N_A = 6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$\nPercepatan gravitasi: $g = 9.81\\ \\mathrm{m\\cdot s^{-2}}$\nKonstanta gas umum: $R = 8.31\\ \\mathrm{J\\cdot K^{-1}\\cdot mol^{-1}}$\nMassa molar air: $18.02\\ \\mathrm{g\\cdot mol^{-1}}$\nPermeabilitas: $\\mu_0 = 4\\pi\\times10^{-7}\\ \\mathrm{H\\cdot m^{-1}}$"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "1": [
+  "**Seil als Kettenlinie**\n\nEin homogenes Seil der Masse $m$ mit der Masse pro Längeneinheit $\\lambda$ ist mit seinem unteren Ende an einer Wand festgebunden, während sein anderes Ende an einem kleinen Ring befestigt ist, der auf eine waagerechte Schiene aufgefädelt ist (linke Abbildung). Das obere Ende wird langsam nach rechts bewegt, bis zu einem bestimmten Zeitpunkt das untere Ende des Seils genau waagerecht verläuft; in diesem Moment bildet das obere Ende des Seils mit der Schiene den Winkel $\\alpha$ (rechte Abbildung). Die Fallbeschleunigung ist $g$.\n{{fig:fig1}}",
+  "Zeichnen Sie das Diagramm der auf das Seil wirkenden Kräfte und bestimmen Sie die Seilkraft am unteren Ende des Seils in dieser Situation.",
+  "Bestimmen Sie, wie weit das obere Ende des Seils bewegt wurde.",
+  "Bestimmen Sie die Gleichung der vom Seil gebildeten Kurve. Legen Sie den Koordinatenursprung in das untere Ende des Seils.",
+  "Nun gibt es eine Perle, die sich reibungsfrei entlang des Seils bewegen kann. Nehmen Sie an, dass die Masse der Perle viel kleiner als die Masse des Seils ist. Anfangs befindet sich die Perle am unteren Ende des Seils und erhält eine bestimmte Anfangsgeschwindigkeit.",
+  "Bestimmen Sie die minimale Anfangsgeschwindigkeit der Perle, damit sie das obere Ende des Seils erreicht.",
+  "Das obere Ende des Seils wird erneut langsam nach rechts bewegt, bis das Seil zu einem bestimmten Zeitpunkt reißt, wenn seine Seilkraft sehr groß wird.",
+  "Bestimmen Sie die Koordinaten des Schwerpunkts des Seils."
+ ],
+ "2": [
+  "**Sandlaster**\n\nEin Sandlaster mit der anfänglichen Gesamtmasse $M$ ist liegen geblieben und wird von einem Abschleppwagen mit einer konstanten Zugkraft $F$ abgeschleppt. Während des Abschleppens fällt Sand langsam mit einer konstanten Massenrate $r$ vom Laster. Die Masse des Lasters ohne Sand ist $M_0 = M/2$. Vernachlässigen Sie die Reibung mit der Straße und nehmen Sie die Höhe, aus der der Sand fällt, als sehr klein an, sodass die senkrechte Geschwindigkeit des Sandes vernachlässigt werden kann. Setzen Sie $t = 0$ für den Beginn des Abschleppens.\n{{fig:fig2}}\nBestimmen Sie:",
+  "die Geschwindigkeit des Lasters als Funktion der Masse des Lasters, $v(m)$, solange noch Sand vorhanden ist,",
+  "die vom Laster zurückgelegte Strecke als Funktion der Zeit, $x(t)$, solange noch Sand vorhanden ist,",
+  "die gesamte kinetische Energie des gesamten auf die Straße gefallenen Sandes,",
+  "die vom Laster zurückgelegte Strecke als Funktion der Zeit, $x(t)$, nachdem der Sand aufgebraucht ist."
+ ],
+ "3": [
+  "**Feder-Masse-System in einem zylindrischen Rohr**\n\nEin dünnes zylindrisches Hohlrohr der Masse $M$ und der Gesamtlänge $2L$ liegt auf einem glatten waagerechten Boden. Im Rohr befinden sich zwei gleiche Körper $m$, die durch eine Feder mit der Federkonstante $k$ und der entspannten Länge $2r_0$ verbunden sind, wobei $r_0 < L$. Die Körper können sich im Rohr reibungsfrei bewegen. Anfangs befinden sich die beiden Körper symmetrisch im Abstand $r_0$ vom Mittelpunkt $O$ des Rohres. Das Rohr erhält dann eine anfängliche Winkelgeschwindigkeit $\\omega_0$ um die senkrechte Achse durch den Punkt $O$. Danach werden die beiden Körper gleichzeitig losgelassen, in Ruhe relativ zum Rohr. Nehmen Sie an, dass das System während der Bewegung stets symmetrisch bezüglich des Punktes $O$ bleibt.\n{{fig:fig3}}",
+  "Wenn sich die beiden Körper radial nach außen bewegen, ändert sich die Winkelgeschwindigkeit des Systems. Bestimmen Sie die Winkelgeschwindigkeit $\\omega$ des Systems als Funktion des Abstands $r$ der Körper vom Punkt $O$.",
+  "Bestimmen Sie die maximale anfängliche Winkelgeschwindigkeit $\\omega_{0,maks}$, bei der die beiden Körper das Rohr nicht verlassen.",
+  "Ist $\\omega_0 < \\omega_{0,maks}$, so schwingen die Körper schließlich um einen Gleichgewichtsradius $r_s$. Bestimmen Sie die Gleichung, die $r_s$ erfüllen muss.",
+  "Bestimmen Sie die Kreisfrequenz $\\Omega$ des Körpers $m$, wenn er kleine radiale Schwingungen um den Gleichgewichtsradius $r_s$ ausführt. Drücken Sie Ihr Ergebnis durch $r_s$ und die übrigen oben bekannten Größen aus."
+ ],
+ "4": [
+  "**Zwei durch einen Stab verbundene Teilchen auf einer Viertelkreisbahn**\n\nEin System besteht aus zwei Teilchen der Massen $m_A = m$ und $m_B = \\beta m$, die durch einen starren Stab der Masse $M = \\gamma m$ und der Länge $L$ verbunden sind. Das System wird aus der in der Abbildung gezeigten Lage losgelassen und kann entlang einer glatten Kreisbahn mit dem Radius $R$ gleiten. Die Fallbeschleunigung ist $g$, und es gilt $\\lambda = L/R$ sowie $\\sigma = 1 + \\beta + \\gamma$.\n{{fig:fig4}}",
+  "Zeichnen Sie das Freikörperbild des Systems, wenn das Teilchen $B$ die Bahn gerade verlassen will. Beschriften Sie jede Kraft im Diagramm.",
+  "Bestimmen Sie das Trägheitsmoment $I_{PM}$ des Systems bezüglich seines Schwerpunkts und das Trägheitsmoment $I_O$ des Systems bezüglich des Punktes $O$. Drücken Sie Ihre Ergebnisse durch $m$, $L$, $\\beta$, $\\gamma$ und $\\lambda$ aus.",
+  "Bestimmen Sie die Winkelgeschwindigkeit $\\omega_1$ des Systems, wenn das Teilchen $B$ die Bahn gerade verlassen will. Drücken Sie Ihr Ergebnis durch $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ und $R$ aus.",
+  "Nehmen Sie $L \\ll R$ an. Bestimmen Sie die Winkelgeschwindigkeit $\\omega_1$ aus Teil (c) in erster Ordnung in $L/R$.",
+  "Nachdem das Teilchen $B$ die Bahn verlassen hat, bewegt sich das Teilchen $A$ noch auf der glatten Kreisbahn, bevor es sie schließlich ebenfalls verlässt.",
+  "Bestimmen Sie in erster Ordnung in $L/R$ die Winkelgeschwindigkeit $\\omega_2$ des Systems, wenn das Teilchen $A$ die Bahn gerade verlassen will. Drücken Sie Ihr Ergebnis durch $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ und $R$ aus."
+ ],
+ "5": [
+  "**Aufbau und Gravitation eines Protoplaneten**\n\nBetrachten Sie einen neu entstandenen Protoplaneten der Gesamtmasse $M$ mit dem Radius $R$ und der homogenen Dichte $\\rho$. Um die thermische Entwicklung und die mechanische Stabilität des Planeten zu verstehen, analysieren Sie seine Energie, seinen Druck und Anomalien seines inneren Aufbaus anhand der folgenden Fragen eingehend:",
+  "Bestimmen Sie aus einer Auswertung der gesamten potentiellen Gravitationsenergie, die bei der Akkretion des Planeten frei wird, die Energie, die nötig ist, um den Planeten zu bilden, und zwar als:\n(i) dünne Kugelschale (mit der Masse $M$, und dem Radius $R$,\n(ii) homogene Vollkugel (mit der Masse $M$), und dem Radius $R$).",
+  "Bestimmen Sie mithilfe des Prinzips des hydrostatischen Gleichgewichts den Druck $p$ im Inneren des als Vollkugel angenommenen Planeten ($r < R$) als Funktion des Abstands $r$ von seinem Mittelpunkt.",
+  "Schätzen Sie mit dem Modell der homogenen Kugel aus Antwort (b) den Druck im Erdmittelpunkt ab (mit $M \\approx 5.97\\times 10^{24}\\ \\mathrm{kg}$ und $R \\approx 6370\\ \\mathrm{km}$). Erklären Sie, warum dieser Wert vom tatsächlichen Druck im Erdmittelpunkt abweicht, der $\\approx 3.6\\ \\mathrm{Mbar}$ beträgt.",
+  "Angenommen, beim Abkühlen des Planeten bildet sich in seinem Inneren ein kugelförmiger Hohlraum. Der Mittelpunkt des Hohlraums liegt im Abstand $\\ell$ vom Mittelpunkt des Planeten. Wird die Dichte des Gesteins des Planeten als homogen $\\rho$ angenommen, so bestimmen Sie Wert und Eigenschaften des Gravitationsfeldes $\\vec g$ im Inneren des Hohlraums."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "10": [
+  "En este problema consideramos la congelación del agua de un lago. Cuando la temperatura desciende lo suficiente, el agua empieza a congelarse y queremos estudiar el espesor del hielo en función del tiempo.\nEl espesor del hielo está controlado por el ritmo al que el flujo de calor a través del hielo elimina el calor latente liberado durante la congelación. Como primer modelo, supón que el lago tiene extensión infinita y ocupa la región $0 \\le x < \\infty$, con la superficie en $x = 0$. Además, el agua del lago está a la temperatura de congelación, $T_m$, y la distribución de temperatura en el hielo es lineal. La temperatura en la superficie es constante, $T_0$. En el instante $t$ el frente de congelación está a una distancia $X(t)$.",
+  "Obtén una expresión para el ritmo de liberación de calor latente de la transición líquido-sólido.",
+  "Usa la ley de conducción del calor para obtener una expresión para el ritmo de flujo de calor a través del hielo.",
+  "A partir de ello, demuestra que la posición del frente de congelación viene dada por\n$$X(t) = \\sqrt{2Kt} \\tag{18}$$\ny halla una fórmula para la constante $K$.",
+  "Existe una solución analítica para este modelo\n$$X(t) = 2\\lambda\\sqrt{\\alpha t}$$\ndonde $\\alpha = \\frac{k}{\\rho c}$ y $\\lambda$ es la solución de la ecuación trascendente\n$$\\lambda e^{\\lambda^2}\\mathrm{erf}(\\lambda) = \\frac{c(T_m - T_0)}{L\\sqrt\\pi}$$\ncon\n$$\\mathrm{erf}(x) = \\frac{2}{\\sqrt\\pi}\\int_0^x e^{-u^2}du$$",
+  "Usa una aproximación de primer orden para hallar una expresión para $\\lambda^2$ y demuestra que esto también conduce a la aproximación (18).",
+  "Este problema está planteado en términos de la congelación del agua; ¿hasta qué punto sería adecuado como primer modelo para la solidificación del acero fundido?",
+  "**Parámetros**\n$k$ Conductividad térmica, $\\mathrm{W\\,m^{-1}K^{-1}}$\n$L$ Calor latente específico de fusión, $\\mathrm{J\\,kg^{-1}}$\n$\\rho$ Densidad, $\\mathrm{kg\\,m^{-3}}$\n$c$ Capacidad calorífica específica, $\\mathrm{J\\,kg^{-1}K^{-1}}$\n\n| Valores (en unidades SI) | hielo | acero |\n| --- | --- | --- |\n| $T_m$ | $273$ | $1650$ |\n| $\\rho$ | $900$ | $7900$ |\n| $L$ | $3.3\\cdot 10^5$ | $2.7\\cdot 10^5$ |\n| $c$ | $2100$ | $450$ |\n| $k$ | $2.2$ | $40$ |"
+ ]
+}

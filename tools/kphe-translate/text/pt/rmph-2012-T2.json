@@ -1,0 +1,23 @@
+{
+ "2": [
+  "Neste problema, os efeitos gravitacionais devem ser desprezados. Salvo indicação em contrário, as substâncias devem ser consideradas homogêneas e isotrópicas em todos os instantes.\n\n**A.** Considere uma barra elástica muito fina, impedida de se curvar. A barra tem comprimento $L$, densidade $\\rho$ e módulo de elasticidade de Young $E$. A seção transversal da barra deve ser considerada constante. A barra é ligeiramente esticada pelas duas extremidades e depois deixada oscilar livremente.",
+  "Escreva a energia cinética da barra em um dado instante em termos de sua massa $m$, de seu comprimento $L$ e da taxa de variação da deformação de tração $\\varepsilon$.",
+  "Escreva a energia potencial elástica da barra em um dado instante em termos de $m$, $\\rho$, $E$ e $\\varepsilon$.",
+  "Mostre que a conservação da energia mecânica da barra leva à equação diferencial característica de uma oscilação harmônica não amortecida. Recorrendo à analogia com uma massa pontual $m$ sob a ação da força $\\sigma S$ (sendo $\\sigma$ a tensão de tração e $S$ a seção transversal), especifique a grandeza que desempenha aqui o papel de coordenada.",
+  "Escreva a expressão do período das pequenas oscilações longitudinais da barra em termos de $L$, $\\rho$ e $E$.",
+  "**B.** Considere uma esfera elástica de raio $R$, feita do mesmo material da barra anterior. Seja $\\varepsilon$ a deformação de tração $\\Delta R/R$. A esfera é ligeiramente comprimida de modo uniforme e depois deixada oscilar livremente.",
+  "Escreva a energia mecânica da esfera em um dado instante em termos de $m$, $R$, $\\rho$, $E$, $\\varepsilon$ e da taxa de variação de $\\varepsilon$.",
+  "Escreva a expressão do período das pequenas oscilações radiais da esfera em termos de $R$, $\\rho$ e $E$.",
+  "**C.** Considere uma placa elástica retangular muito fina, impedida de se curvar. A placa tem dimensões lineares $L$ e $l$, respectivamente. A espessura da placa deve ser considerada constante.\nOs efeitos das tensões de tração $\\sigma_x$ e $\\sigma_y$ que atuam na placa NÃO são independentes, no sentido de que um estiramento em uma das direções leva a uma contração na outra direção. Nos limites da Lei de Hooke, isso pode ser escrito como:\n$$\\varepsilon_x = -\\mu\\frac{\\sigma_y}{E},\\qquad \\varepsilon_y = -\\mu\\frac{\\sigma_x}{E}$$\nonde o fator adimensional $\\mu$ (coeficiente de Poisson) está em torno de $0.3$.",
+  "Expresse $\\sigma_x$ e $\\sigma_y$ em termos de $\\varepsilon_x$, $\\varepsilon_y$, $E$ e $\\mu$.",
+  "Escreva o sistema de equações diferenciais para o movimento de uma massa pontual $m$ em duas direções ortogonais, usando como coordenadas o equivalente encontrado no item c.",
+  "Encontre os valores possíveis de $\\omega$ para os quais as soluções do sistema acima são oscilações harmônicas simples não amortecidas (modos):\n$$\\varepsilon_x = A\\sin\\omega t,\\qquad \\varepsilon_y = B\\sin\\omega t.$$\nExpresse os resultados em termos de $L$, $l$, $\\rho$, $E$ e $\\mu$.",
+  "Em geral, a solução do sistema de equações acima é uma superposição dos dois modos encontrados. Para uma placa quadrada ($L = l$) e um coeficiente de Poisson pequeno ($\\mu^2 \\ll 1$), expresse o período dos batimentos em termos de $\\mu$ e do período $T_{\\mathrm{long}}$ das oscilações longitudinais de uma barra de mesmo comprimento.",
+  "**D.** Agora, em vez de ser comprimida, a placa é ligeiramente inclinada ao longo de uma das dimensões, pela ação de uma tensão de cisalhamento $\\tau$, como no diagrama ao lado. A deformação de cisalhamento é definida como $\\tan\\gamma \\approx \\gamma$, e a Lei de Hooke toma a forma:\n$$\\gamma = \\frac{1}{G}\\tau\\ ;\\ [\\tau]_{\\mathrm{SI}} = [G]_{\\mathrm{SI}} = \\mathrm{N/m^2},$$\nonde $G$ é o chamado módulo de cisalhamento.\n{{fig:fig2}}",
+  "Expresse $G$ em termos de $E$ e $\\mu$.",
+  "Encontre o período das pequenas oscilações de inclinação (cisalhamento) da placa em termos de $L$, $\\rho$ e $G$. Expresse o mesmo período em termos de $\\mu$ e do período de uma barra de mesmo comprimento que executa oscilações longitudinais, $T_{\\mathrm{long}}$.",
+  "**E.** Um cilindro de raio $R$ e comprimento $L$, feito do mesmo material de antes, é ligeiramente torcido e deixado oscilar livremente. A deformação de torção é definida como o ângulo $\\theta$ com que o cilindro é torcido sob a ação de um torque. A Lei de Hooke toma agora a forma:\n$$\\theta = \\frac{1}{C}M\\ ;\\ [C]_{\\mathrm{SI}} = [M]_{\\mathrm{SI}} = \\mathrm{N\\,m},$$\nonde $C$ é a chamada constante elástica de torção.",
+  "Encontre o período das pequenas oscilações de torção do cilindro em termos de $L$, $\\rho$ e $G$.",
+  "Expresse a constante elástica de torção em termos de $R$, $L$, $E$ e $\\mu$."
+ ]
+}

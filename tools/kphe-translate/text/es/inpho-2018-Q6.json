@@ -1,0 +1,21 @@
+{
+ "6": [
+  "Considere $n$ moles de un gas no ideal (real). Su ecuación de estado puede describirse mediante la ecuación de Van der Waals\n\n$$\\left(P + \\frac{an^2}{V^2}\\right)\\left(\\frac{V}{n} - b\\right) = RT$$\n\ndonde $a$ y $b$ son constantes positivas. Tomamos un mol del gas ($n = 1$). Debe tener presente que a menudo es necesario hacer aproximaciones juiciosas para entender los sistemas reales.",
+  "Solo en este apartado tome $a = 0$. Obtenga expresiones, en función de $V$, $T$ y constantes, para",
+  "el coeficiente de dilatación volumétrica ($\\beta$);",
+  "la compresibilidad isotérmica ($\\kappa$).",
+  "**Punto crítico:**\n\nEl gas de Van der Waals presenta una transición de fase. En la figura se muestra una isoterma típica a baja temperatura. Aquí $L$ ($G$) representa la fase líquida (gaseosa), y para $P_{LG}$ hay tres soluciones posibles para el volumen ($V_L, V_{LG}, V_G$). Al elevar la temperatura, a cierta temperatura $T_c$ los tres valores del volumen se funden en un único valor, $V_c$ (siendo $P_c$ la presión correspondiente). Esto se llama punto crítico. Al elevar más la temperatura solo existe una solución real para el volumen y la isoterma se parece a la de un gas ideal.\n\n{{fig:fig6a}}\n\n{{fig:fig6b}}",
+  "Obtenga las constantes críticas $P_c$, $V_c$ y $T_c$ en función de $a$, $b$ y $R$.",
+  "Obtenga los valores de $a$ y $b$ para el $\\mathrm{CO_2}$, sabiendo que $T_c = 3.04\\times10^{2}\\ \\mathrm{K}$ y $P_c = 7.30\\times10^{6}\\ \\mathrm{N\\cdot m^{-2}}$.",
+  "La constante $b$ representa el volumen de las moléculas del gas del sistema. Estime el tamaño $d$ de una molécula de $\\mathrm{CO_2}$.",
+  "**La fase gaseosa:**\n\nPara la fase gaseosa el volumen $V_G \\gg b$. Sea $P_{LG} = P_0$, la presión de vapor saturado.",
+  "Obtenga la expresión de $V_G$ en función de $R$, $T$, $P_0$ y $a$.",
+  "Escriba la expresión correspondiente de $V_I$ para un gas ideal.",
+  "Obtenga $(V_G - V_I)/V_I$ para el agua, sabiendo que $T = 1.00\\times10^{2}\\ {}^{\\circ}\\mathrm{C}$, $P_0 = 1.00\\times10^{5}\\ \\mathrm{Pa}$, $b = 3.10\\times10^{-5}\\ \\mathrm{m^{3}\\cdot mol^{-1}}$ y $a = 0.56\\ \\mathrm{m^{6}\\cdot Pa\\cdot mol^{-2}}$. Comente su resultado.",
+  "**La fase líquida:**\n\nPara la fase líquida $P \\ll a/V_L^2$.",
+  "Obtenga la expresión de $V_L$.",
+  "Obtenga la densidad del agua ($\\rho_w$). Puede tomar la masa molar como $1.80\\times10^{-2}\\ \\mathrm{kg\\cdot mole^{-1}}$.",
+  "El calor de vaporización es la energía necesaria para vencer la fuerza intermolecular atractiva cuando el sistema pasa de la fase líquida ($V_L$) a la fase gaseosa ($V_G$). El término $a/V^2$ representa esto. Obtenga la expresión del calor específico de vaporización por unidad de masa ($L$) y obtenga su valor para el agua.",
+  "**Tabla de constantes** (de la portada de la prueba)\n\nVelocidad de la luz en el vacío: $c = 3.00\\times10^{8}\\ \\mathrm{m\\cdot s^{-1}}$\nConstante de Planck: $h = 6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$, $\\hbar = h/2\\pi$\nConstante de gravitación universal: $G = 6.67\\times10^{-11}\\ \\mathrm{N\\cdot m^{2}\\cdot kg^{-2}}$\nMagnitud de la carga del electrón: $e = 1.60\\times10^{-19}\\ \\mathrm{C}$\nMasa en reposo del electrón: $m_e = 9.11\\times10^{-31}\\ \\mathrm{kg}$\nMasa en reposo del protón: $m_p = 1.67\\times10^{-27}\\ \\mathrm{kg}$\nValor de $1/4\\pi\\epsilon_0$: $9.00\\times10^{9}\\ \\mathrm{N\\cdot m^{2}\\cdot C^{-2}}$\nNúmero de Avogadro: $N_A = 6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$\nAceleración de la gravedad: $g = 9.81\\ \\mathrm{m\\cdot s^{-2}}$\nConstante universal de los gases: $R = 8.31\\ \\mathrm{J\\cdot K^{-1}\\cdot mol^{-1}}$\nMasa molar del agua: $18.02\\ \\mathrm{g\\cdot mol^{-1}}$\nPermeabilidad del vacío: $\\mu_0 = 4\\pi\\times10^{-7}\\ \\mathrm{H\\cdot m^{-1}}$"
+ ]
+}

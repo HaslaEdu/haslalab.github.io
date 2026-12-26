@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Xét việc kéo một đầu của một sợi xích rất dài, ban đầu được chất thành đống trên bàn, bằng một lực không đổi $F$, như minh họa trên hình. Lúc đầu, một đoạn rất ngắn có chiều dài $x_0$ được giữ thẳng đứng và đứng yên. Sợi xích chịu lực hút hấp dẫn của Trái Đất, với gia tốc không đổi $g$.\n\nSợi xích gồm các mắt xích vô cùng nhỏ cả về chiều dài lẫn khối lượng, cho phép coi nó là một hệ liên tục với mật độ khối lượng dài đều $\\lambda$. Bỏ qua chiều cao và độ trải rộng theo phương ngang của đống xích trên bàn.\n\n{{fig:fig6}}",
+  "Hãy rút ra phương trình vi phân thường cho vận tốc $v$ của đoạn xích đang đi lên như một hàm của độ cao $x$ của nó ($1$ point), và giải phương trình đó để thu được biểu thức ($2$ points)\n\n$$v = \\sqrt{\\frac{F}{\\lambda}\\left(1 - \\frac{x_0^2}{x^2}\\right) - \\frac{2}{3}gx_0\\left(\\frac{x}{x_0} - \\frac{x_0^2}{x^2}\\right)}$$\n\nGợi ý: Bạn có thể cần một thừa số tích phân $\\mu(x)$ để giải phương trình.",
+  "Hãy xác định độ cao cực đại $x_{\\max}$ của sợi xích có thể đạt được với lực tác dụng đó.",
+  "Hãy giải thích tại sao $x_{\\max}$ lớn hơn độ cao cân bằng $x_{\\mathrm{eq}} = F/(\\lambda g)$, tại đó lực $F$ cân bằng với trọng lượng của sợi xích.",
+  "Trong các phần còn lại, giả sử độ cao ban đầu $x_0$, nơi bắt đầu kéo, nhỏ hơn nhiều so với độ cao cân bằng, tức là $x_0 \\ll x_{\\mathrm{eq}}$.",
+  "Hãy xác định $x(t)$ với các thang thời gian lớn hơn nhiều so với $x_0\\sqrt{\\lambda/F}$ và cho đến thời điểm đầu sợi xích đạt độ cao cực đại.",
+  "Hãy tìm vận tốc của đoạn xích đang đi xuống như một hàm của $x$ sau khi sợi xích đã đạt độ cao cực đại $x_{\\max}$.",
+  "Hãy tính độ cao cực tiểu $x_{\\min}$ mà đoạn xích thẳng đứng sẽ đạt tới trong quá trình đi xuống.\n\nGợi ý: Phương trình\n\n$$\\frac{3}{2} - \\xi + \\log\\left(\\frac{2\\xi}{3}\\right) = 0$$\n\ncó hai nghiệm, $\\xi_0 = 3/2$ và $\\xi_1 \\approx 0.625$.",
+  "Hãy phác họa gần đúng đồ thị $x(t)$ trong một khoảng thời gian bao gồm vài chu kỳ như mô tả ở các câu trước."
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "T1": [
+  "Dans ce problème, nous étudions un modèle simplifié de propulseurs d'appoint à poudre (SRB, Solid Rocket Boosters). Les SRB complètent les fusées à ergols liquides et fournissent une poussée énorme au décollage, au prix d'une impulsion spécifique plus faible. Leur conception est assez simple : un tube contenant un propergol solide, avec une cavité centrale qui fait office de chambre de combustion. Lorsque le combustible solide brûle (déflagre), les gaz sont expulsés de la chambre de combustion par une tuyère, ce qui produit la poussée. Il est souhaitable de choisir une forme de chambre de combustion qui produise une poussée constante (pour réduire les contraintes structurelles sur l'engin spatial) et qui ait aussi une pression et une température internes constantes (pour réduire les contraintes sur le SRB). Ci-dessous, un schéma ainsi qu'une forme typique de chambre de combustion.\n{{fig:fig1}}\n\n**Données :**\nVitesse de vaporisation de la surface du combustible : $v = 9\\times 10^{-3}\\ \\mathrm{m/s}$\nLongueur de la chambre de combustion : $l = 45\\ \\mathrm{m}$\nRayon de la chambre de combustion : $r_0 = 0.6\\ \\mathrm{m}$\nMasse volumique du propergol : $\\rho = 1500\\ \\mathrm{kg/m^3}$\nMasse molaire des gaz d'échappement : $M = 0.040\\ \\mathrm{kg/mol}$\nTempérature dans la chambre : $T = 4000\\ \\mathrm{K}$\nConstante des gaz parfaits : $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$",
+  "Déterminez le débit de combustion du combustible (en fonction de $\\mathrm{kg/s}$) en fonction du temps pour les formes de chambre de combustion suivantes. On suppose que la chambre de combustion n'atteint jamais les parois du SRB.\n{{fig:fig1b}}",
+  "Répondez aux questions suivantes pour la forme i.",
+  "Calculez la poussée en fonction du temps. On suppose que la température et la pression dans la chambre restent constantes, et que la masse volumique du gaz est $\\rho_g$.",
+  "L'hypothèse de conditions internes constantes est-elle valable pour cette forme ?",
+  "On suppose maintenant que la température est constante, mais que la pression varie. Estimez, à un facteur 2 près, la pression dans la chambre en fonction du temps."
+ ]
+}

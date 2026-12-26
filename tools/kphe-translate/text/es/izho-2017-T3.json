@@ -1,0 +1,28 @@
+{
+ "3": [
+  "**1. Introducción matemática (3,0 puntos)**\n\nPor definición, se dice que los términos de una sucesión numérica obedecen una relación de recurrencia si cada término sucesivo se expresa a través de los anteriores. Por ejemplo, para la conocida progresión geométrica tenemos\n$$x_k = \\lambda x_{k-1}, \\qquad (1)$$\ndonde $k = 1, 2, 3, \\ldots$, $\\lambda$ es un número fijo y el término cero de la sucesión numérica tiene cierto valor $A$, es decir, $x_0 = A$.",
+  "Obtén una fórmula explícita para un término arbitrario de la sucesión $x_k$, es decir, exprésalo en función de su número de orden $k$, el valor inicial $A$ y $\\lambda$.",
+  "Consideremos el número $\\lambda = 2 + \\sqrt{3}$. Elevándolo a una potencia natural $k$, el resultado puede presentarse en la forma\n$$\\lambda^k = p_k + q_k\\sqrt{3}, \\qquad (2)$$\ndonde $p_k, q_k$ son ciertos números enteros.",
+  "Halla las relaciones de recurrencia que expresan los valores de $p_k, q_k$ a través de los valores anteriores $p_{k-1}, q_{k-1}$. Halla también las relaciones inversas, que expresan $p_{k-1}, q_{k-1}$ a través de $p_k, q_k$.",
+  "Calcula los valores numéricos de los coeficientes $p_k, q_k$ para $k = 1, 2, 3, 4, 5$.",
+  "Expresa el número $\\lambda^{-k} = \\left(2 + \\sqrt{3}\\right)^{-k}$ en función de $p_k, q_k$.",
+  "Sean los términos de cierta sucesión numérica que obedecen la relación de recurrencia\n$$x_{k+1} = 4x_k - x_{k-1}, \\quad k = 1, \\ldots, N - 1, \\qquad (3)$$\ndonde se sabe que $N$ es cierto número entero, $x_0 = A$ y $x_N = B$, siendo $A, B$ ciertos valores.",
+  "Obtén una fórmula explícita para un término arbitrario $x_k$ de la sucesión (3), es decir, exprésalo en función del número $k$ y de los valores $A, B, N$.",
+  "Obtén una fórmula explícita para un término arbitrario $x_k$ de la sucesión (3) a través de $p_k, q_k$, hallados en 1.2-1.3.",
+  "**Indicación.** La solución de la relación de recurrencia (3) debe buscarse en la forma $x_k = C\\lambda^k$, donde $C$ es una constante. Determina para qué valores de $\\lambda$ es posible y construye una solución exacta que cumpla todas las condiciones enunciadas.",
+  "**2. Armazón de alambre en forma de prisma (7,0 puntos)**\n\nSon muy conocidos los problemas en los que se pide hallar la resistencia eléctrica de un armazón de alambre sencillo. Abajo se muestra un ejemplo de tal armazón en forma de cubo. Sea la resistencia eléctrica de cada arista igual a $R_0$.",
+  "Halla la resistencia total del cubo cuando la fuente se conecta a dos vértices contiguos del cubo, como se muestra a la derecha.\n{{fig:fig3a}}",
+  "Consideremos ahora un caso más general: un armazón de alambre en forma de prisma regular con un número arbitrario $N$ de caras laterales, y determinemos su resistencia eléctrica cuando la fuente se conecta a los vértices contiguos de una arista lateral, como se muestra en la figura de abajo. La resistencia de cada arista del armazón es igual a $R_0$.\n\nPor comodidad, los vértices del prisma y sus potenciales eléctricos en las bases superior e inferior se numeran consecutivamente y se designan como se muestra en la figura de abajo. Una fuente de tensión continua se aplica a los vértices de número cero, de modo que la fuente fija los potenciales de estos vértices en $x_0 = +\\varphi_0$ y $y_0 = -\\varphi_0$, respectivamente.\n{{fig:fig3b}}\n{{fig:fig3c}}",
+  "Halla la relación entre los potenciales $x_k$ e $y_k$. Halla la relación entre los potenciales $x_k$ y $x_{N-k}$",
+  "Considera una arista lateral arbitraria, excepto la de número cero ($k = 0$) y la última ($k = N - 1$). El esquema del circuito correspondiente se muestra abajo.\n{{fig:fig3d}}",
+  "Halla una relación de recurrencia para el potencial $x_k$ expresado en función de los potenciales de los vértices vecinos para $k = 1, 2 \\ldots N - 2$.",
+  "Halla las condiciones de contorno en $k = 0$ y $k = N - 1$ necesarias para determinar unívocamente el potencial $x_k$.",
+  "Halla expresiones explícitas de los potenciales $x_k$ e $y_k$ para todos los números posibles $k = 0, 1, 2 \\ldots N - 1$.",
+  "Expresa la corriente de la fuente en función de $\\varphi_0, R_0, N$. Usa los números $p_k, q_k$ correspondientes obtenidos en la introducción matemática de este problema.",
+  "Deduce una fórmula explícita para la resistencia $R_N$ del armazón de alambre, expresada en función de $R_0, p_N, q_N$.",
+  "Halla y tabula los valores exactos de las resistencias del armazón para $N = 1, 2, 3, 4, 5$.",
+  "Dibuja los circuitos equivalentes de los prismas exóticos con $N = 1$ y $N = 2$.",
+  "Halla la resistencia $R_\\infty$ del armazón de alambre para $N \\to \\infty$.",
+  "Halla el valor mínimo de $N$ para el cual la desviación de la resistencia del prisma respecto a $R_\\infty$ no supera el $2\\%$."
+ ]
+}

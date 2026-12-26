@@ -1,0 +1,10 @@
+{
+ "T1": [
+  "En este problema exploramos un modelo simplificado de los cohetes aceleradores de combustible sólido (SRB). Los SRB complementan a los cohetes de combustible líquido y proporcionan un empuje enorme en el despegue a costa de un impulso específico menor. Tienen un diseño bastante sencillo: un tubo que contiene propelente sólido con una cavidad central que actúa como cámara de combustión. A medida que el combustible sólido arde (deflagra), los gases son expulsados de la cámara de combustión a través de una tobera, produciendo empuje. Es deseable elegir un diseño de cámara de combustión que produzca un empuje constante (para reducir la carga estructural sobre la nave) y que además tenga presión y temperatura internas constantes (para reducir las tensiones sobre el SRB). A continuación se muestra un diagrama, junto con una forma típica de la cámara de combustión.\n{{fig:fig1}}\n\n**Datos:**\nVelocidad de vaporización de la superficie del combustible: $v = 9\\times 10^{-3}\\ \\mathrm{m/s}$\nLongitud de la cámara de combustión: $l = 45\\ \\mathrm{m}$\nRadio de la cámara de combustión: $r_0 = 0.6\\ \\mathrm{m}$\nDensidad del propelente: $\\rho = 1500\\ \\mathrm{kg/m^3}$\nMasa molar de los gases de escape: $M = 0.040\\ \\mathrm{kg/mol}$\nTemperatura dentro de la cámara: $T = 4000\\ \\mathrm{K}$\nConstante de los gases ideales: $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$",
+  "Halla el ritmo de combustión del combustible (en $\\mathrm{kg/s}$) en función del tiempo para los siguientes diseños de la cámara de combustión. Supón que la cámara de combustión nunca llega a las paredes del SRB.\n{{fig:fig1b}}",
+  "Responde a lo siguiente para el diseño i.",
+  "Calcula el empuje en función del tiempo. Supón que la temperatura y la presión de la cámara se mantienen constantes, y que la densidad del gas es $\\rho_g$.",
+  "¿Es válida para este diseño la hipótesis de condiciones internas constantes?",
+  "Supón ahora que la temperatura es constante, pero que la presión cambia. Estima, dentro de un factor 2, la presión dentro de la cámara en función del tiempo."
+ ]
+}

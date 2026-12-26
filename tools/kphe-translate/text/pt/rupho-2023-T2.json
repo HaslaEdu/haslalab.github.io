@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Um cilindro termicamente isolado, hermeticamente fechado em ambas as extremidades, está na horizontal. Dentro do cilindro há um êmbolo vertical leve, isolante térmico, de área $S$, que divide o cilindro em dois compartimentos. O êmbolo pode se mover dentro do cilindro sem atrito. Os compartimentos estão cheios de um gás ideal monoatômico à pressão $p_0$. No primeiro compartimento há um aquecedor através do qual se pode fornecer calor, e no segundo há um trocador de calor que retira calor do compartimento. Os módulos das potências de fornecimento e de retirada de calor são $q_1$ e $q_2$, respectivamente. O aquecedor e o trocador de calor são ligados simultaneamente.\n\nNos itens 1 e 2, considere que os volumes iniciais dos compartimentos são iguais.",
+  "Determine a velocidade do êmbolo no instante inicial, imediatamente após o aquecedor e o trocador de calor serem ligados.",
+  "Determine a velocidade do êmbolo no instante em que o êmbolo divide o volume do cilindro na razão $2 : 1$, se os módulos das potências $q_1$ e $q_2$ são iguais e iguais a $q$.",
+  "Suponha que inicialmente o êmbolo divida o volume do cilindro na razão $3 : 1$ e que no segundo compartimento (o menor) esteja instalado, em vez do trocador de calor, um aquecedor de potência $q_2$. Determine a razão $q_2/q_1$ para a qual o êmbolo permanece em repouso.",
+  "Todos os processos devem ser considerados quase-estáticos (de equilíbrio)."
+ ],
+ "2": [
+  "Em um campo há um buraco do qual sai voando uma pequena bola. Imediatamente antes de sair, a velocidade da bola é $\\vec v_0$ e está dirigida verticalmente para cima. No instante em que sai, a bola colide de forma perfeitamente elástica com uma segunda bola idêntica que estava em repouso ao nível da superfície do campo antes do choque. Após o choque, as bolas movem-se apenas sob a ação da gravidade e caem em algum lugar do campo. O choque das bolas com o campo é perfeitamente inelástico.\n{{fig:fig2}}",
+  "Encontre a distância máxima possível $l_{\\max}$ entre os pontos de queda das bolas.",
+  "Encontre a distância máxima possível $S_{\\max}$ do buraco até o ponto de queda de uma das bolas.",
+  "Considere a superfície do campo horizontal. As dimensões do buraco e das bolas são pequenas em comparação com $l_{\\max}$ e $S_{\\max}$."
+ ],
+ "3": [
+  "Em uma grande placa opaca de espessura $h$ foi feito um furo. Sua superfície lateral tem a forma de um tronco de cone com diâmetros das bases $d$ e $D = 4d$. O eixo do furo cônico é perpendicular à placa, e a superfície lateral é espelhada e reflete perfeitamente a luz que incide sobre ela. Uma tela plana está colocada paralelamente à placa a uma distância $L$ dela (veja a figura).\n{{fig:fig3}}\n\nO sistema é iluminado por um feixe paralelo de luz dirigido ao longo do eixo do cone.\n\nOs parâmetros geométricos $h$, $D$ e $L$ estão relacionados por $D \\ll h \\ll L$.",
+  "Desenhe a figura observada na tela. Indique no desenho todas as dimensões geométricas características.\n\nConsidere que a luz chega à tela apenas através do furo na placa.",
+  "Uma lente convergente ideal é colocada entre a placa e a tela. A distância focal da lente é $F = L/2$. O eixo óptico principal da lente coincide com o eixo do cone. A tela está no plano focal da lente. Considere que todos os raios que saem do furo na placa incidem na lente.\n\nDesenhe a figura observada na tela neste caso. Indique no desenho todas as dimensões geométricas características.",
+  "Observação: Não se esqueça de apresentar as construções e os cálculos necessários para determinar as dimensões geométricas características, bem como uma justificativa da forma da figura observada na tela."
+ ],
+ "4": [
+  "Duas semiesferas metálicas de raios $R$ e $R + d$ ($d \\ll R$), cujos planos das bases são horizontais e cujos centros coincidem, estão ligadas a uma fonte cuja tensão $U$ pode ser variada. A carga total das semiesferas é nula. No centro das semiesferas, sobre um pequeno suporte dielétrico, coloca-se uma carga puntiforme $q > 0$ de massa $m$, que pode se mover sem atrito ao longo de uma vareta vertical no sentido \"para cima\". Inicialmente a tensão da fonte é nula, e ela é aumentada lentamente. Os efeitos de borda podem ser desprezados, e as cargas das semiesferas podem ser consideradas uniformemente distribuídas sobre suas superfícies. A aceleração da gravidade é $g$.\n{{fig:fig4}}",
+  "Considere um problema auxiliar. Uma semiesfera de raio $r$ está carregada uniformemente com densidade superficial de carga $\\sigma$. Uma carga puntiforme $q$ está no centro da semiesfera. Encontre a força de interação entre a carga e a semiesfera.",
+  "Voltemos ao capacitor semiesférico.",
+  "Encontre a carga $Q$ da semiesfera menor quando a tensão da fonte é $U$. Considere que a carga puntiforme $q$ permanece no centro das semiesferas.",
+  "A tensão da fonte é aumentada lentamente. Encontre para que carga da semiesfera menor $Q_{\\max}$ a carga $q$ começa a se mover. Qual será a tensão da fonte $U_{\\max}$ nesse instante?",
+  "Encontre a variação da energia eletrostática do sistema $\\Delta W_{\\text{эл}}$ quando a tensão da fonte é aumentada lentamente de $U_0 = 0\\ \\mathrm{V}$ até $U_{\\max}$.",
+  "Observação: Use a aproximação\n$$(1 + x)^n \\approx 1 + nx$$\npara $nx \\ll 1$."
+ ],
+ "5": [
+  "Sobre uma superfície horizontal lisa, não longe de uma parede vertical, há uma estrutura formada por dois discos e uma haste. Os discos estão deitados sobre o plano. A figura mostra uma vista de cima.\n\nA haste está rigidamente presa ao centro do disco 2 e não pode girar em relação a ele. A haste está ligada ao disco 1 por um encaixe justo em uma articulação lisa cujo raio do eixo é muito menor que o raio da haste, de modo que o disco 1 pode girar livremente em relação à haste.\n{{fig:fig5}}\n\nA haste forma um ângulo $\\alpha = 30^\\circ$ com a normal à parede. A haste é rígida e sem peso. O comprimento da haste é $L = 0.8\\ \\mathrm{m}$. Os raios dos discos são muito menores que o comprimento da haste. O raio da haste é muito menor que os raios dos discos. Os discos são idênticos e homogêneos.\n\nÀ estrutura é comunicada uma velocidade $v_0 = 2.5\\ \\mathrm{m/s}$ dirigida ao longo da haste em direção à parede e, após algum tempo, o disco 2 colide com a parede.",
+  "Mostre que, durante o choque, as forças exercidas pela haste sobre os discos podem ser consideradas dirigidas ao longo da haste.\n\nUse esse fato ao responder às perguntas seguintes, mesmo que não tenha conseguido justificá-lo.",
+  "Determine a velocidade angular da haste imediatamente após uma colisão perfeitamente elástica do disco 2 com a parede (a parede é lisa).",
+  "Determine a velocidade angular da haste imediatamente após uma colisão perfeitamente inelástica do disco 2 com a parede. O coeficiente de atrito entre o disco e a parede é $\\mu$. Considere dois valores do coeficiente de atrito: $\\mu_1 = 0.2$ e $\\mu_2 = 0.6$.",
+  "Observação: Em uma colisão perfeitamente inelástica, a componente da velocidade do disco 2 perpendicular à parede se anula."
+ ]
+}

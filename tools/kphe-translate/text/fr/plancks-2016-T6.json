@@ -1,0 +1,8 @@
+{
+ "6": [
+  "On considère le mouvement d'une particule de masse $m$ dans un champ central déterminé par le hamiltonien :\n\n$$H = \\frac{\\vec P^2}{2m} - \\frac{\\alpha}{Q_r}$$\n\noù $\\vec P$ est l'opérateur impulsion et $Q_r = \\sqrt{\\vec Q^2}$. Pour ce potentiel, en dynamique classique, une grandeur conservée supplémentaire est le vecteur de Runge-Lenz. Justifier pourquoi, en mécanique quantique, la définition appropriée de l'opérateur de Runge-Lenz est $\\vec M = \\frac{1}{2m}(\\vec P\\times\\vec L - \\vec L\\times\\vec P) - \\alpha\\frac{\\vec Q}{Q_r}$, et non $\\vec M = \\frac{1}{m}\\vec P\\times\\vec L - \\alpha\\frac{\\vec Q}{Q_r}$ comme dans l'expression classique.",
+  "Démontrer que $\\vec M$ est aussi une constante du mouvement dans le cas quantique.",
+  "Montrer que $\\vec M$ se comporte comme un opérateur vectoriel sous les rotations et que $\\vec M\\cdot\\vec L = 0$.",
+  "Outre la symétrie de rotation $SO(3)$, due au fait que le potentiel coulombien est radial, la conservation de $\\vec M$ élargit le groupe de symétrie de l'atome d'hydrogène à $SO(4)$. Cependant, cette symétrie supplémentaire n'a pas de correspondance géométrique comme dans le cas des rotations ; on la qualifie donc de « dynamique »."
+ ]
+}

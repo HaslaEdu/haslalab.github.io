@@ -1,0 +1,19 @@
+{
+ "20": [
+  "Một khí lý tưởng gồm $2N$ hạt cổ điển khối lượng $m$ bị giam trong một thế điều hòa đẳng hướng.\n$$V(r) = kr^2/2$$\nHệ được giữ ở nhiệt độ không đổi $T$ nhờ một bình điều nhiệt. Một màng hình cầu không khối lượng, hoàn toàn mềm và dẫn nhiệt hoàn hảo được đặt đồng tâm với gốc tọa độ. Gọi bán kính của màng là $R$. Trong mọi phần, giả sử $N \\gg 1$. Khi có thể, hãy biểu diễn đáp số theo $\\lambda = \\sqrt{k_B T/k}$.\n\nBan đầu, màng hoàn toàn không cho các hạt khí đi qua, và đóng vai trò như một pit-tông hình cầu di động. Nó chia khí thành hai hệ con: khí \"bên trong\" gồm $N$ hạt với $r < R$ và khí \"bên ngoài\" gồm $N$ hạt trong miền $r > R$. Màng có thể tự do giãn nở hoặc co lại. Trong giới hạn nhiệt động lực học ($N \\to \\infty$), màng ổn định tại bán kính cân bằng $R_0$.",
+  "Cho $R_0 = \\alpha\\lambda$, hãy tìm giá trị của $\\alpha$.",
+  "Vì $N$ hữu hạn, bán kính màng $R$ thực ra có những thăng giáng rất nhỏ quanh $R_0$.",
+  "Hãy rút ra biểu thức cho thăng giáng bình phương trung bình $\\langle (R - R_0)^2 \\rangle$ theo $N$, $\\lambda$ và $\\alpha$.",
+  "Khi bỏ qua các thăng giáng của màng, hệ có nhiệt dung $C_0$. Tuy nhiên, khi màng được tự do thăng giáng thì hệ có một nhiệt dung khác $C_1$.",
+  "Hãy tính hiệu $\\Delta C = C_1 - C_0$.",
+  "Giả sử bây giờ màng là bán thấm, chỉ cho các hạt khí đi qua nếu vận tốc xuyên tâm thỏa mãn $mv_r^2/2 > \\epsilon_0$, trong đó $\\epsilon_0$ là một ngưỡng năng lượng cố định.",
+  "Hãy tìm tất cả các vị trí cân bằng vĩ mô $R_1$ của màng.",
+  "Bây giờ, xét việc giữ cố định màng tại $R_0$. Gọi $N_i$ là số hạt có $r < R_0$.",
+  "Hãy tìm thăng giáng bình phương trung bình $\\langle (N_i - N)^2 \\rangle$.",
+  "Bây giờ ta lại xét màng không thấm. Giả sử ban đầu hệ ở trạng thái cân bằng nhiệt động và cân bằng cơ học. Tại thời điểm $t = 0$, độ cứng của bẫy điều hòa đột ngột tăng gấp đôi từ $k \\to 2k$.",
+  "Hãy tìm hợp lực tác dụng lên màng tại $t = 0$.",
+  "Giả sử bây giờ màng có sức căng bề mặt không đổi $\\sigma > 0$, với $\\sigma\\lambda^2 \\ll Nk_B T$. Độ cứng của bẫy được khôi phục về giá trị ban đầu, và hệ được để đạt tới cân bằng.",
+  "Hãy ước lượng độ biến thiên của bán kính cân bằng $\\Delta R$ đến bậc nhất.",
+  "**Bảng hằng số**\n\n- Khối lượng proton, $m_p = 1.67 \\cdot 10^{-27}\\ \\mathrm{kg}$\n- Khối lượng neutron, $m_n = 1.67 \\cdot 10^{-27}\\ \\mathrm{kg}$\n- Khối lượng electron, $m_e = 9.11 \\cdot 10^{-31}\\ \\mathrm{kg}$\n- Hằng số Avogadro, $N_0 = 6.02 \\cdot 10^{23}\\ \\mathrm{mol^{-1}}$\n- Hằng số khí lí tưởng, $R = 8.31\\ \\mathrm{J/(mol \\cdot K)}$\n- Hằng số Boltzmann, $k_B = 1.38 \\cdot 10^{-23}\\ \\mathrm{J/K}$\n- Độ lớn điện tích electron, $e = 1.60 \\cdot 10^{-19}\\ \\mathrm{C}$\n- 1 electron-volt, $1\\ \\mathrm{eV} = 1.60 \\cdot 10^{-19}\\ \\mathrm{J}$\n- Tốc độ ánh sáng, $c = 3.00 \\cdot 10^{8}\\ \\mathrm{m/s}$\n- Hằng số hấp dẫn, $G = 6.67 \\cdot 10^{-11}\\ \\mathrm{(N \\cdot m^2)/kg^2}$\n- Khối lượng Mặt Trời, $M_\\odot = 1.988 \\cdot 10^{30}\\ \\mathrm{kg}$\n- Gia tốc trọng trường, $g = 9.8\\ \\mathrm{m/s^2}$\n- 1 đơn vị khối lượng nguyên tử, $1\\ \\mathrm{u} = 1.66 \\cdot 10^{-27}\\ \\mathrm{kg} = 931\\ \\mathrm{MeV}/c^2$\n- Hằng số Planck, $h = 6.63 \\cdot 10^{-34}\\ \\mathrm{J \\cdot s} = 4.41 \\cdot 10^{-15}\\ \\mathrm{eV \\cdot s}$\n- Hằng số điện môi của chân không, $\\epsilon_0 = 8.85 \\cdot 10^{-12}\\ \\mathrm{C^2/(N \\cdot m^2)}$\n- Hằng số định luật Coulomb, $k = \\frac{1}{4\\pi\\epsilon_0} = 8.99 \\cdot 10^{9}\\ \\mathrm{(N \\cdot m^2)/C^2}$\n- Độ từ thẩm của chân không, $\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$\n- Hằng số từ, $\\frac{\\mu_0}{4\\pi} = 1 \\cdot 10^{-7}\\ \\mathrm{(T \\cdot m)/A}$\n- Áp suất khí quyển 1 atm, $1\\ \\mathrm{atm} = 1.01 \\cdot 10^{5}\\ \\mathrm{N/m^2} = 1.01 \\cdot 10^{5}\\ \\mathrm{Pa}$\n- Hằng số dịch chuyển Wien, $b = 2.9 \\cdot 10^{-3}\\ \\mathrm{m \\cdot K}$\n- Hằng số Stefan-Boltzmann, $\\sigma = 5.67 \\cdot 10^{-8}\\ \\mathrm{W/m^2/K^4}$"
+ ]
+}

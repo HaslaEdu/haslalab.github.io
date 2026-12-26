@@ -1,0 +1,43 @@
+{
+ "1": [
+  "**System aus drei Massen mit Seil- und Kontaktbedingungen**\n\nEin Wagen der Masse $M$ bewegt sich auf einer glatten waagerechten Schiene nach links, angetrieben von einer konstanten äußeren Kraft $F > 0$, wie in der Abbildung unten. Auf dem Wagen ist eine sehr kleine ideale Rolle angebracht, die sich nur drehen kann. Klotz $m_1$ liegt oben auf dem Wagen auf einer glatten Fläche, während sich Klotz $m_2$ links von der ebenfalls glatten senkrechten Wand des Wagens befindet und stets an der Wand des Wagens anliegt. Die beiden Klötze sind durch ein leichtes, starres Seil verbunden, das beim Drehen der Rolle niemals durchhängt.\n{{fig:fig1}}\nDie positive $x$-Achse zeige nach rechts. Verwende für $m_2$ die Koordinate $y$, positiv nach unten. Solange $m_2$ noch die Wand berührt, sei definiert:\n- $A =$ die Beschleunigung des Wagens in $x$-Richtung relativ zum Boden;\n- $a_1 =$ die waagerechte Beschleunigung von $m_1$ relativ zum Boden;\n- $a_2 =$ die senkrechte Komponente der Beschleunigung von $m_2$, positiv nach unten, relativ zum Boden.",
+  "Zeichne das Kräftediagramm für jeden Körper.",
+  "Leite die Beschleunigungsbedingung des Seils her. Bestimme dann $A$, $a_1$, $a_2$, die Seilkraft $T$ und die Normalkraft der Wand $N$ als Funktionen von $F$ und allen Massen.",
+  "Bestimme die Bedingung für $F$, unter der Klotz $m_2$ stets an der Wand anliegt.",
+  "Bestimme den einzigen Wert $F = F_{diam}$, bei dem sich die drei Körper gemeinsam relativ zum Boden bewegen. Ruhen $m_1$ und $m_2$ anfangs relativ zu $M$, so bleibt dieser Zustand dann erhalten. Gib in diesem besonderen Zustand auch $T$ und $N$ an.",
+  "Erkläre physikalisch, was an der unteren Grenze des Kontaktintervalls geschieht, d. h. wenn Klotz $m_2$ nicht mehr an der Wand des Wagens anliegt."
+ ],
+ "2": [
+  "**Ring und Teilchen, durch ein Seil verbunden**\n\nEin Ring der Masse $m_1$ kann sich frei entlang einer glatten waagerechten Stange bewegen. Der Ring ist an einem Ende eines Seils befestigt, und am anderen Ende des Seils befindet sich ein Teilchen der Masse $m_2$. Nimm an, dass das Seil gespannt, masselos und undehnbar ist und sich nicht biegen kann. In der Anfangslage berührt das Teilchen $m_2$ die Stange; dann wird es nach unten losgelassen und bewegt sich unter dem Einfluss der Schwerkraft $g$. Wenn sich der Ring nach dem Loslassen um die Strecke $x$ verschoben hat, beträgt der Winkel zwischen dem Seil und der waagerechten Stange $\\theta$.\n{{fig:fig2}}",
+  "Fertige zwei Darstellungen an: Bild 1 zeigt das System Stange-Ring-Seil-Teilchen im Anfangszustand, Bild 2 zeigt das System, wenn der Winkel zwischen dem Seil und der waagerechten Stange $\\theta$ beträgt. Nimm $0 < \\theta < \\pi/2$ an. Bild 2 wird direkt unter Bild 1 angeordnet. Zeichne dann in Bild 2 das vollständige Kräftediagramm mit Beträgen und Richtungen sowie die übrigen vektoriellen Größen ein.",
+  "Schreibe auf Grundlage von Bild 2 oben die vollständigen Kraftgleichungen in waagerechter und senkrechter Richtung bezogen auf die Stange auf, sowohl für $m_1$ als auch für $m_2$.",
+  "Drücke mithilfe der Gleichungen aus Frage (b) $x$ durch den Winkel $\\theta$ aus.",
+  "Forme die Gleichungen aus Frage (b) so um, dass du eine Bewegungsgleichung in $\\theta$ erhältst, die die Variable $x$ nicht enthält.",
+  "Bestimme den Betrag der Winkelgeschwindigkeit des Seils, wenn $\\cos\\theta = 3/5$ ist."
+ ],
+ "3": [
+  "**Stoß eines Zylinders mit einem Masse-Feder-System**\n\nEin homogener Vollzylinder der Masse $M$ mit dem Radius $R$ hängt an einem um ihn gewickelten masselosen Seil. Das obere Ende des Seils ist an der Decke befestigt. Direkt unter dem Zylinder befindet sich ein raues waagerechtes Brett der Masse $m$, das von einer idealen senkrechten Feder mit der Federkonstanten $k$ getragen wird. Das Brett kann sich nur senkrecht bewegen. Anfangs wird der Zylinder in Ruhe gehalten, und das Brett befindet sich im Gleichgewicht. Dann wird der Zylinder losgelassen, so dass er sich am Seil ohne Schlupf drehend wie ein Jo-Jo um die Strecke $H$ nach unten bewegt, bis er auf das Brett trifft. Nimm an, dass der Stoß zwischen Zylinder und Brett vollkommen unelastisch ist (beide bewegen sich senkrecht gemeinsam weiter), der Zylinder sich aber auf dem Brett frei waagerecht bewegen kann und das Seil sofort durchhängt, wenn der Zylinder auf das Brett trifft. Da sich der Zylinder beim Auftreffen auf das Brett dreht, dessen raue Oberfläche den Gleitreibungskoeffizienten $\\mu_k$ hat, wirkt auf den Zylinder eine Reibungskraft, die ihn waagerecht auf dem Brett vorwärts rutschen lässt, während sich Brett und Zylinder weiter nach unten bewegen und die Feder zusammendrücken. Nimm an, dass das Brett groß genug ist, so dass der Zylinder nicht herunterfällt. Bestimme:",
+  "die lineare Geschwindigkeit $v_0$ und die Winkelgeschwindigkeit $\\omega_0$ des Zylinders unmittelbar vor dem Auftreffen auf das Brett.",
+  "die senkrechte Geschwindigkeit $v_y$ des Systems aus Zylinder und Brett unmittelbar nach dem Stoß.",
+  "die Normalkraft $N$, die das Brett auf den Zylinder ausübt, wenn sich das System aus Zylinder und Brett nach unten bewegt und die Feder vom Stoßpunkt aus um die Strecke $y$ zusammengedrückt hat.",
+  "den Betrag der waagerechten Geschwindigkeit des Zylinders auf dem Brett und die Drehgeschwindigkeit des Zylinders unmittelbar nach dem Stoß.",
+  "Der Zylinder rollt schließlich ohne Schlupf auf dem Brett, bevor das Brett seine maximale Auslenkung erreicht. Berechne die waagerechte Endgeschwindigkeit $v_x$ des Zylinders, wenn das Rollen ohne Schlupf erreicht ist."
+ ],
+ "4": [
+  "**Kugelförmiger Planet**\n\nBetrachte einen sehr massereichen, vollkommen kugelförmigen Planeten mit dem Radius $R$ und der Gesamtmasse $M$. Der Planet hat eine in seinem ganzen Volumen gleichmäßige Dichte $\\rho$. Der Planet befindet sich im hydrostatischen Gleichgewicht, in dem die innere Gravitationskraft durch den Druckgradienten der Materie in seinem Inneren ausgeglichen wird. Die universelle Gravitationskonstante ist $G$. Bestimme:",
+  "Das Freikörperbild eines kleinen Massenelements $dm$ in Form einer dünnen Scheibe der Dicke $dr$ mit der Querschnittsfläche $A$ im Abstand $r$ vom Mittelpunkt des Planeten, $r < R$. Schreibe auch seine Kräftegleichgewichtsgleichung auf.",
+  "Die Gravitationsfeldstärke $g(r)$ im Inneren des Planeten ($r < R$), ausgedrückt durch $G$, $M$, $R$ und $r$.",
+  "Den Druck $p(r)$ im Inneren des Planeten. Drücke ihn durch $G$, $M$, $R$ und $r$ aus. Der Druck an der Oberfläche des Planeten sei $p = 0$.",
+  "Die gesamte potentielle Gravitationsenergie als die Arbeit, die nötig ist, um den Planeten aus Materie zusammenzusetzen, die anfangs im Unendlichen verteilt ist.",
+  "Das Verhältnis des Drucks $p_c$ im Mittelpunkt des Planeten zum mittleren Druck, den die darüberliegende Massensäule erzeugt. Gib es als Zahlenwert an."
+ ],
+ "5": [
+  "**Rotierendes, mit Fluid gefülltes zylindrisches Rohr**\n\nEin glattes zylindrisches Rohr $AB$ der Länge $L$ liegt waagerecht auf einem reibungsfreien Tisch. Das Rohr wird mit der konstanten Winkelgeschwindigkeit $\\omega$ um die feste senkrechte Achse $OO'$ gedreht, die durch das offene Ende $A$ verläuft (siehe Abbildung). Das Rohr ist vollständig mit einem idealen Fluid (reibungsfrei und inkompressibel) der Dichte $\\rho$ gefüllt. Das Ende $B$ des Rohres ist verschlossen, hat aber ein kleines Loch mit der Querschnittsfläche $s$, während die Querschnittsfläche des Rohres $S$ beträgt, wobei $s \\ll S$ ist.\n{{fig:fig5}}\nSei $r$ der Abstand einer Stelle im Fluid von der Drehachse bei $A$. Zu einem bestimmten Zeitpunkt befindet sich die freie Oberfläche des Fluids im Rohr im Abstand $r = h$ von der Drehachse (die Länge der Fluidsäule ist also $L - h$). Bestimme:",
+  "Das Kräftediagramm eines Fluidelements der Dicke $dr$ im Abstand $r$ von der Drehachse.",
+  "Den Druckgradienten bezüglich des Abstands $r$, ausgedrückt durch $r$, $\\omega$ und $\\rho$.",
+  "Den statischen Druck $p$ im Fluid als Funktion des Abstands $r$ von der Drehachse, unter der Annahme, dass der Druck an der freien Oberfläche $r = h$ gleich dem Atmosphärendruck $p_0$ ist.",
+  "Die Geschwindigkeit $v$ des aus dem Loch am Ende $B$ austretenden Fluidstrahls relativ zum Rohr als Funktion der Lage $h$ der Oberfläche.",
+  "Den Betrag der resultierenden waagerechten Reaktionskraft, die das ausströmende Fluid unmittelbar nach dem Öffnen des Lochs (solange sich die Oberfläche noch bei $h$ befindet) auf das Rohr ausübt.",
+  "Die Zeit $\\tau$, die vergeht, bis sich das anfangs volle Rohr vollständig geleert hat."
+ ]
+}

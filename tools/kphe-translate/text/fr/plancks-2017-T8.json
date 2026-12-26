@@ -1,0 +1,13 @@
+{
+ "8": [
+  "**8.1 Partie A - Pavage du Caire**\n\nDans le pavage du Caire, un plan bidimensionnel est entièrement rempli par des pentagones. La géométrie d'un pentagone est formée de quatre côtés de longueur identique (en bleu) et d'un côté de longueur différente (en rouge), avec des angles de $90^\\circ$ et $120^\\circ$ (voir fig. 1).\n\n{{fig:fig8a}}",
+  "Déterminer le réseau de Bravais 2D du pavage du Caire.",
+  "Dessiner les vecteurs de la maille élémentaire $\\mathbf{a}$ et $\\mathbf{b}$ et l'angle $\\gamma$ qu'ils forment.",
+  "Donner une démonstration (ou un argument) pour l'angle $\\gamma$ obtenu.",
+  "Combien de pavés y a-t-il dans une maille élémentaire ?",
+  "Déterminer le groupe de papier peint à 2 dimensions du pavage du Caire. Tous les groupes de papier peint possibles sont donnés sur la fig. 2\n\n{{fig:fig8b}}",
+  "Un réseau de Bravais est un ensemble infini de points discrets engendrés par un ensemble de vecteurs de translation discrets, multiples des vecteurs de la maille élémentaire $\\mathbf{a}$ et $\\mathbf{b}$. Le pavage doit être reproduit en associant un ensemble de pavés à chaque nœud du réseau de Bravais.\n\n**Les cinq réseaux de Bravais 2D existants :**\n- carré : $a = b$, $\\gamma = 90^\\circ$\n- hexagonal : $a = b$, $\\gamma = 120^\\circ$\n- rectangulaire : $a \\neq b$, $\\gamma = 90^\\circ$\n- rectangulaire centré : $a \\neq b$, $\\gamma = 90^\\circ$ et deux nœuds par maille élémentaire\n- oblique : $a \\neq b$, $\\gamma \\neq 90^\\circ$\n\n**Règles de priorité pour déterminer les réseaux de Bravais 2D :**\ni. Symétrie la plus élevée (carré > hexagonal > rectangulaire > oblique)\nii. Plus petite aire de maille élémentaire\niii. Plus petits paramètres de maille $a$ et $b$\niv. $a < b$, $\\gamma \\geq 90^\\circ$",
+  "**8.2 Partie B - Pavage Trihex**\n\nDans le pavage triangle/hexagone (TriHex), un plan bidimensionnel est entièrement rempli par deux types de pavés différents : l'un est un triangle régulier et l'autre un hexagone. Deux longueurs de côté différentes interviennent : bleue et rouge, dans le rapport de longueurs $3:2$ respectivement. La disposition des pavés est donnée sur la fig. 3.",
+  "Comme dans la partie A, traiter les points (a)-(e) pour le pavage Trihex\n\n{{fig:fig8c}}"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "5": [
+  "La caracterización del movimiento de un objeto puntual cuando se aplican fuerzas tanto radiales como tangenciales suele ser bastante complicada y requiere herramientas matemáticas avanzadas. Sin embargo, algunos sistemas, como el movimiento de una carga puntual cerca de un dipolo eléctrico, que tiene un campo electrostático muy particular, proporcionan resultados interesantes, incluso en el caso en que el momento angular no se conserva.\n\nSuponga que pueden despreciarse los efectos relativistas y los de la radiación electromagnética, salvo que se indique lo contrario.\n\n**1 Movimiento del dipolo**\n\nEmpiece con un caso en el que un pequeño objeto puntual con carga $+Q$ está fijado a la mesa. El centro del dipolo está fijo a la distancia $L$ del objeto cargado (véase la Figura 1). El dipolo consta de dos pequeñas bolas idénticas sujetas a una varilla rígida y muy fina de longitud $d$, $d \\ll L$, de modo que su momento de inercia puede ignorarse. Cada una de las bolas tiene masa $m$, y sus cargas son $+q$ y $-q$. El dipolo puede girar alrededor de su centro en un plano paralelo a la superficie de la mesa lisa.\n{{fig:fig1}}",
+  "Calcule el período de las pequeñas oscilaciones $T$ del dipolo alrededor de su eje de equilibrio estable en el campo electrostático del objeto cargado.",
+  "Ahora el dipolo se mueve libremente alrededor del objeto cargado, que sigue fijado a la mesa. El dipolo se lanza con una velocidad inicial $\\mathbf{u}$, como se muestra en la Figura 2. Los parámetros del sistema se eligen de modo que el período de oscilación del dipolo en el campo electrostático del objeto fijo sea lo bastante grande como para suponer que el dipolo está siempre orientado a lo largo de la recta que une el dipolo y el objeto cargado.\n{{fig:fig2}}",
+  "Determine el módulo de las componentes tangencial $v_{t1}$ y normal $v_{n1}$ de la velocidad del dipolo en función de $Q$, $q$, $m$, $d$, $u$, $L$ y $r$. ($r$ es la distancia del centro del dipolo al objeto cargado).",
+  "Para que el dipolo se acerque al objeto cargado, su velocidad inicial debe ser menor que cierto valor crítico: $u < v_{cr}$.",
+  "Encuentre esta velocidad inicial crítica $v_{cr}$.",
+  "Dibuje la trayectoria del centro de masas del dipolo en el caso en que el dipolo se lanza con la velocidad inicial crítica $v_{cr}$, considerando un tiempo muy largo (se producen efectos de radiación).",
+  "Suponga que se cumple la condición $u < v_{cr}$ y que los efectos de radiación son muy pequeños.",
+  "¿Qué tiempo $t_1$ se necesita para que la distancia entre el dipolo y el cuerpo cargado se reduzca a la mitad de la distancia inicial?",
+  "**2 Movimiento alrededor del dipolo fijo**\n\nEn esta parte, analice una situación en la que el momento angular no se conserva. El sistema es el mismo que en la parte anterior, con la única diferencia de que el dipolo está fijo y el pequeño objeto cargado, de masa $2m$, se mueve alrededor del dipolo. El campo electrostático del dipolo es más fácil de describir en el sistema de coordenadas polares, definido por la distancia $r$ al centro del dipolo y el ángulo $\\theta$ medido en sentido antihorario, como se muestra en la Figura 3.\n{{fig:fig3}}",
+  "Determine el potencial electrostático $\\varphi$ a una distancia $r \\gg d$ del dipolo, en función de $\\theta$.",
+  "Encuentre las componentes del campo eléctrico $E_n$ y $E_\\tau$ en función de $r$, $\\theta$, $q$ y $d$.",
+  "¿Qué momento de fuerza, respecto al centro del dipolo, actúa sobre el objeto en movimiento cuando este se encuentra a la distancia $r$ y en el ángulo $\\theta$ respecto al dipolo?",
+  "Determine la componente tangencial de la velocidad $v_{\\tau 2}$ del objeto cargado en función de las coordenadas $r$ y $\\theta$. Sugerencia: $\\frac{d\\theta}{dt} = \\omega$ es la velocidad angular",
+  "Calcule la componente normal de la velocidad $v_{n2}$ del objeto en movimiento.",
+  "Ahora es momento de comparar los resultados con la primera parte.",
+  "Encuentre el tiempo $t_2$ necesario para que la distancia entre el dipolo y el cuerpo cargado se reduzca a $L/2$.",
+  "**3 Movimiento circular**\n\nEn esta parte se analiza la peculiaridad del movimiento circular alrededor del dipolo. Inicialmente, el sistema es el mismo que en la Parte 2, con la excepción de que el objeto cargado está unido al centro del dipolo mediante una varilla aislante, ligera y rígida, de longitud $L$. Esta varilla gira fácilmente alrededor del eje perpendicular a la superficie de la mesa. Así, el objeto cargado se mueve alrededor del dipolo a lo largo de una trayectoria circular de radio $L$.",
+  "¿Cuáles son las velocidades máxima y mínima del objeto cargado, $v_{max}$ y $v_{min}$, durante el movimiento circular alrededor del dipolo?",
+  "Deduzca una expresión de la fuerza $N$ que ejerce el objeto en movimiento sobre la varilla en función de $m$, $L$, $Q$, $q$, $d$ y $u$.",
+  "¿Con qué velocidad inicial $u_c$ debe lanzarse el objeto cargado para que se mueva alrededor del dipolo a lo largo de una trayectoria circular, incluso sin la varilla rígida?",
+  "Dibuje la órbita del objeto cargado en la situación descrita en 3 al cabo de mucho tiempo (los efectos de radiación influyen en el movimiento).\n\n**Matemáticas útiles:** $\\int \\frac{x\\,dx}{\\sqrt{A - x^2}} = -\\sqrt{A - x^2} + C$, donde $A$ y $C$ son constantes"
+ ]
+}

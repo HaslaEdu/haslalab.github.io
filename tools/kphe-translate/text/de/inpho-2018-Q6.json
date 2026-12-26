@@ -1,0 +1,21 @@
+{
+ "6": [
+  "Betrachte $n$ Mol eines nichtidealen (realen) Gases. Seine Zustandsgleichung kann durch die Van-der-Waals-Gleichung beschrieben werden:\n\n$$\\left(P + \\frac{an^2}{V^2}\\right)\\left(\\frac{V}{n} - b\\right) = RT$$\n\nwobei $a$ und $b$ positive Konstanten sind. Wir betrachten ein Mol des Gases ($n = 1$). Du solltest bedenken, dass man oft sinnvolle Näherungen machen muss, um reale Systeme zu verstehen.",
+  "Setze nur für diesen Teil $a = 0$. Bestimme Ausdrücke in Abhängigkeit von $V$, $T$ und Konstanten für",
+  "den Volumenausdehnungskoeffizienten ($\\beta$);",
+  "die isotherme Kompressibilität ($\\kappa$).",
+  "**Kritischer Punkt:**\n\nDas Van-der-Waals-Gas zeigt einen Phasenübergang. Eine typische Isotherme bei niedriger Temperatur ist in der Abbildung gezeigt. Dabei steht $L$ ($G$) für die flüssige (gasförmige) Phase, und bei $P_{LG}$ gibt es drei mögliche Lösungen für das Volumen ($V_L, V_{LG}, V_G$). Wenn die Temperatur erhöht wird, verschmelzen bei einer bestimmten Temperatur $T_c$ die drei Volumenwerte zu einem einzigen Wert $V_c$ (der zugehörige Druck ist $P_c$). Dies nennt man den kritischen Punkt. Wird die Temperatur weiter erhöht, gibt es nur noch eine reelle Lösung für das Volumen, und die Isotherme ähnelt der eines idealen Gases.\n\n{{fig:fig6a}}\n\n{{fig:fig6b}}",
+  "Bestimme die kritischen Größen $P_c$, $V_c$ und $T_c$ ausgedrückt durch $a$, $b$ und $R$.",
+  "Bestimme die Werte von $a$ und $b$ für $\\mathrm{CO_2}$, wobei $T_c = 3.04\\times10^{2}\\ \\mathrm{K}$ und $P_c = 7.30\\times10^{6}\\ \\mathrm{N\\cdot m^{-2}}$ gegeben sind.",
+  "Die Konstante $b$ steht für das Volumen der Gasmoleküle des Systems. Schätze die Größe $d$ eines $\\mathrm{CO_2}$-Moleküls ab.",
+  "**Die Gasphase:**\n\nFür die Gasphase gilt für das Volumen $V_G \\gg b$. Der Druck $P_{LG} = P_0$ sei der Sättigungsdampfdruck.",
+  "Bestimme den Ausdruck für $V_G$ in Abhängigkeit von $R$, $T$, $P_0$ und $a$.",
+  "Gib den entsprechenden Ausdruck für $V_I$ für ein ideales Gas an.",
+  "Bestimme $(V_G - V_I)/V_I$ für Wasser, wobei $T = 1.00\\times10^{2}\\ {}^{\\circ}\\mathrm{C}$, $P_0 = 1.00\\times10^{5}\\ \\mathrm{Pa}$, $b = 3.10\\times10^{-5}\\ \\mathrm{m^{3}\\cdot mol^{-1}}$ und $a = 0.56\\ \\mathrm{m^{6}\\cdot Pa\\cdot mol^{-2}}$ gegeben sind. Kommentiere dein Ergebnis.",
+  "**Die flüssige Phase:**\n\nFür die flüssige Phase gilt $P \\ll a/V_L^2$.",
+  "Bestimme den Ausdruck für $V_L$.",
+  "Bestimme die Dichte von Wasser ($\\rho_w$). Du kannst die molare Masse als $1.80\\times10^{-2}\\ \\mathrm{kg\\cdot mole^{-1}}$ annehmen.",
+  "Die Verdampfungswärme ist die Energie, die nötig ist, um die anziehenden zwischenmolekularen Kräfte zu überwinden, wenn das System von der flüssigen Phase ($V_L$) in die Gasphase ($V_G$) überführt wird. Der Term $a/V^2$ beschreibt dies. Bestimme den Ausdruck für die spezifische Verdampfungswärme pro Masseneinheit ($L$) und bestimme ihren Wert für Wasser.",
+  "**Tabelle der Konstanten** (vom Deckblatt der Klausur)\n\nLichtgeschwindigkeit im Vakuum: $c = 3.00\\times10^{8}\\ \\mathrm{m\\cdot s^{-1}}$\nPlancksches Wirkungsquantum: $h = 6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$, $\\hbar = h/2\\pi$\nGravitationskonstante: $G = 6.67\\times10^{-11}\\ \\mathrm{N\\cdot m^{2}\\cdot kg^{-2}}$\nBetrag der Elektronenladung: $e = 1.60\\times10^{-19}\\ \\mathrm{C}$\nRuhemasse des Elektrons: $m_e = 9.11\\times10^{-31}\\ \\mathrm{kg}$\nRuhemasse des Protons: $m_p = 1.67\\times10^{-27}\\ \\mathrm{kg}$\nWert von $1/4\\pi\\epsilon_0$: $9.00\\times10^{9}\\ \\mathrm{N\\cdot m^{2}\\cdot C^{-2}}$\nAvogadro-Konstante: $N_A = 6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$\nFallbeschleunigung: $g = 9.81\\ \\mathrm{m\\cdot s^{-2}}$\nUniverselle Gaskonstante: $R = 8.31\\ \\mathrm{J\\cdot K^{-1}\\cdot mol^{-1}}$\nMolare Masse von Wasser: $18.02\\ \\mathrm{g\\cdot mol^{-1}}$\nMagnetische Feldkonstante: $\\mu_0 = 4\\pi\\times10^{-7}\\ \\mathrm{H\\cdot m^{-1}}$"
+ ]
+}

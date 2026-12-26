@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Über eine horizontale Fläche ragt ein kugelförmiger Hügel, dessen Profil ein Viertelkreis mit dem Radius $R$ ist. Auf den höchsten Punkt des Hügels wird ein kleiner Puck der Masse $m$ gelegt und ihm eine horizontale Anfangsgeschwindigkeit $v_0$ erteilt (Abb. 6). Der Reibungskoeffizient zwischen Hügel und Puck hängt vom Winkel $\\alpha$ nach dem Gesetz $\\mu = \\operatorname{tg}\\alpha$ ab.\n{{fig:fig6}}",
+  "Nach welcher Zeit $\\tau$ erreicht der Körper die horizontale Fläche, wenn er hinabgleitet, ohne sich vom Hügel zu lösen?",
+  "Wie groß ist die Arbeit $A_{\\text{тр}}$ der Reibungskraft bis zu diesem Zeitpunkt?",
+  "Bei welchen Werten von $v_0$ löst sich der Puck nicht von der Oberfläche des Hügels?"
+ ],
+ "2": [
+  "In einem Rohr mit dem Querschnitt $S$ fließt eine Suspension, also eine Flüssigkeit, die kleine kompressible Körnchen mit sich führt (Abb. 7). In dem Abschnitt mit dem Druck $p$ beträgt das Volumen eines einzelnen Körnchens $V$, im Abschnitt mit dem verringerten Druck $p - \\Delta p$ beträgt das Volumen eines Körnchens $V + \\Delta V$. Die Anzahl der Körnchen, die pro Zeiteinheit durch einen beliebigen Querschnitt des Rohres treten, beträgt $\\nu$. Bestimmen Sie die Masse $\\mu$ der Suspension, die bei stationärer Strömung pro Zeiteinheit durch das Rohr fließt, wenn keine Reibung an den Rohrwänden auftritt und die Geschwindigkeit von Flüssigkeit und Körnchen über den ganzen Querschnitt gleich ist. Die Änderung der Dichte der Flüssigkeit ist zu vernachlässigen.\n{{fig:fig7}}"
+ ],
+ "3": [
+  "Bekanntlich beginnt bei Atmosphärendruck Wasser bei der Temperatur $t_0 = 0\\ ^\\circ\\mathrm{C}$ zu gefrieren und Eis zu schmelzen. Bei Drücken, die größer als der Atmosphärendruck sind, kann Wasser auch bei niedrigeren Temperaturen in der flüssigen Phase vorliegen. Eine Druckerhöhung um $133\\ \\mathrm{atm}$ senkt die Schmelztemperatur des Eises um $1\\ ^\\circ\\mathrm{C}$. Im Anfangszustand befinden sich Wasser der Masse $m_0 = 1\\ \\mathrm{kg}$ und eine sehr kleine Menge Eis in einer adiabatischen Hülle unter dem Druck $p_1 = 200\\ \\mathrm{atm}$ im Gleichgewicht. In einem adiabatischen Prozess wird der Druck langsam bis auf Atmosphärendruck $p_0 = 1\\ \\mathrm{atm}$ verringert.",
+  "Bestimmen Sie die Änderung der Eismasse $\\Delta m_{\\text{л}}$.",
+  "Bestimmen Sie die Volumenänderung des Systems Wasser + Eis.",
+  "Welche Arbeit verrichtet das System gegen den äußeren Druck, während dieser von $p_1$ auf $p_0$ abnimmt?",
+  "Die spezifische Wärmekapazität von Wasser beträgt $c_{\\text{в}} = 4.2\\ \\mathrm{J/g}$, die von Eis $c_{\\text{л}} = 2.1\\ \\mathrm{J/g}$. Die spezifische Schmelzwärme von Eis beträgt $q = 336\\ \\mathrm{J/g}$. Die Dichten von Wasser und Eis bei Atmosphärendruck: $\\rho_{\\text{в}} = 1\\ \\mathrm{g/cm^3}$, $\\rho_{\\text{л}} = 0.9\\ \\mathrm{g/cm^3}$.\n\nDie Kompressibilität von Wasser beträgt $G = -\\frac{1}{V}\\frac{\\Delta V}{\\Delta P} = 5\\cdot 10^{-10}\\ \\mathrm{Pa^{-1}}$; die Kompressibilität von Eis ist kleiner als die von Wasser."
+ ],
+ "4": [
+  "Ein elektrischer Stromkreis (Abb. 8) besteht aus 2016 Gliedern aus gleichen Dioden und Widerständen. Die Strom-Spannungs-Kennlinie einer Diode ist in Abb. 9 dargestellt; die Spannung beträgt $U_d = 1\\ \\mathrm{V}$. Der Widerstand jedes Widerstands beträgt $R = 1\\ \\Omega$. An den Eingang der Schaltung wird eine Gleichspannung $U_0$ angelegt.\n{{fig:fig8}}\n{{fig:fig9}}",
+  "Bestimmen Sie die Stromstärken durch die Dioden und durch die Widerstände bei der Eingangsspannung $U_0 = 4.4\\ \\mathrm{V}$.",
+  "Zeichnen Sie die Strom-Spannungs-Kennlinie der Schaltung (die Abhängigkeit des Stromes $I_0$ von $U_0$) im Bereich von $0\\ \\mathrm{V}$ bis $3\\ \\mathrm{V}$.",
+  "Bestimmen Sie die Eingangsspannung $U_0$, bei der der Strom durch den Stromkreis $I_0 = 14\\ \\mathrm{A}$ beträgt."
+ ],
+ "5": [
+  "Im elektrischen Stromkreis (Abb. 10) können alle Elemente als ideal angesehen werden. Anfangs ist der Kondensator mit der Kapazität $C$ ungeladen. Der Schalter $K$ wird geschlossen und dann, wenn die Änderungsrate der Energie im Kondensator ihr Maximum erreicht, wieder geöffnet.\n{{fig:fig10}}",
+  "Bestimmen Sie die Leistung $N$, die die Gleichspannungsquelle im Moment des Öffnens des Schalters abgibt.",
+  "Die Widerstände seien $R_1 = R_2 = R$. In diesem Fall erreicht die Änderungsrate der Energie im Kondensator ihr Maximum nach der Zeit $t_0 = CR\\ln\\sqrt{2}$ (diese Zeit kann durch Lösen der entsprechenden Differentialgleichung gefunden werden, die Sie nicht lösen müssen). Bestimmen Sie die Wärmemenge $Q$, die im Stromkreis freigesetzt wird, während der Schalter $K$ geschlossen ist."
+ ]
+}

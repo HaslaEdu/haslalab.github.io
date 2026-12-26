@@ -1,0 +1,12 @@
+{
+ "4": [
+  "Xét một thanh mảnh, thẳng đứng, dài vô hạn, cố định (vẽ màu đỏ trên hình dưới), có mật độ điện tích dài $\\lambda$, nằm dọc theo trục $z$ đi qua gốc tọa độ (xem hình dưới). Một vòng tròn tích điện đều với tổng điện tích $Q$, khối lượng $M$ và bán kính $a$ được đặt với tâm tại gốc tọa độ, nằm trong mặt phẳng $x$-$y$. Điểm P là một điểm bất kì trên vòng. Hình chiếu của điểm P lên mặt phẳng $x$-$y$ hợp với trục $x$ một góc $\\theta$ theo chiều ngược chiều kim đồng hồ khi nhìn từ trên xuống.\n\nBây giờ vòng được truyền một vận tốc góc ban đầu $\\omega_0$ quanh trục $x$. Ta định nghĩa góc $\\alpha$ là góc hợp bởi mặt phẳng của vòng với mặt phẳng $x$-$y$. Điều này được minh họa bằng đoạn thẳng AB vẽ trong mặt phẳng của vòng. Ban đầu $\\alpha = 0$. Bỏ qua trọng lực.\n{{fig:fig4}}\n\nPhép lấy đạo hàm sau đây có thể hữu ích\n\n$$D = \\frac{d}{d\\theta}\\left[\\tan^{-1}(q\\tan\\theta)\\right] = \\frac{1}{1+(q\\tan\\theta)^2}\\left[q(\\sec^2\\theta)\\right] \\tag{4.1}$$",
+  "Hãy viết biểu thức của điện trường ($\\vec{E}_0$) do thanh dài vô hạn gây ra tại một điểm trên vòng khi $\\alpha=0$ theo $x, y$ và $\\theta$, và các đại lượng liên quan.",
+  "Tại một thời điểm nào đó vòng hợp một góc $\\alpha$. Hãy rút ra biểu thức của điện trường $\\vec{E}$ do thanh dài vô hạn gây ra tại một điểm trên vòng theo $\\theta$ và $\\alpha$.",
+  "Hãy tìm hợp lực $\\vec{F}$ tác dụng lên vòng.",
+  "Hãy tìm mômen lực tổng hợp $\\vec{\\tau}$ tác dụng lên vòng chỉ theo $\\alpha$ và các hằng số. Hãy vẽ định tính đồ thị mômen lực theo $\\alpha$.",
+  "Cho vòng ở trạng thái cân bằng ứng với $\\alpha = 0$. Hãy rút ra biểu thức của chu kì $T$ của các dao động nhỏ của vòng theo $\\lambda$ và $Q$. Lấy $\\lambda = 0.1\\ \\mu\\mathrm{C/m}$, $Q = 2.0\\ \\mu\\mathrm{C}$, $M = 50.0\\ \\mathrm{g}$, bán kính $a = 5.0\\ \\mathrm{cm}$, và $\\omega_0 = 1.0\\ \\mathrm{rad/s}$. Tính $T$.",
+  "Hãy tìm biểu thức của thế năng $U$ của vòng theo $\\alpha$. Vẽ định tính đồ thị $U$ theo $\\alpha$. Chọn mốc thế năng tại $\\alpha = 0$.",
+  "Hãy tìm biểu thức của giá trị cực đại của $\\alpha$ ($\\alpha_{\\max}$) theo $\\omega_0$. Tính $\\alpha_{\\max}$."
+ ]
+}

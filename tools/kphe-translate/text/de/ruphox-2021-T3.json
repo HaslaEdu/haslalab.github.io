@@ -1,0 +1,19 @@
+{
+ "1": [
+  "**Teil A. Bewegung in einem inhomogenen Feld konstanter Richtung (3,9 Punkte)**\n\nEin Teilchen der Ladung $q$ und der Masse $m$ bewegt sich allein unter der Wirkung eines zur $y$-Achse parallelen elektrischen Felds $E(y)$ auf der Bahn $y = b\\sqrt{1 - \\frac{x^2}{a^2}}$ (die Größen $a$ und $b$ sind bekannt, und $a, b > 0$). Im Anfangsmoment beträgt die Geschwindigkeit des Teilchens $v_0$ und ist senkrecht zum elektrischen Feld gerichtet.",
+  "Bestimme die Abhängigkeit der Komponente $E_y(y)$ des elektrischen Felds von der Koordinate $y$, wobei $y \\in (0, b]$. Drücke die Antwort durch $v_0, a, b, q, m$ aus.",
+  "Vom selben Anfangspunkt aus wird im selben elektrischen Feld ein gleiches Teilchen ohne Anfangsgeschwindigkeit losgelassen. Bestimme die Geschwindigkeit $v_1$, wenn das Teilchen die Strecke $s = b/41$ zurückgelegt hat. Drücke die Antwort durch $v_0, a, b$ aus.",
+  "Bestimme die Bewegungsdauer $\\tau$ für den vorigen Teil. Drücke die Antwort durch die in A1 gegebenen Größen aus.",
+  "**Teil B. Ladungsverteilung (2,1 Punkte)**",
+  "Der Bequemlichkeit halber verwenden wir von nun an folgende Bezeichnung. Es sei $E_y(b) = E_0$. Gib an, wie sich $E_y(y)$ aus A1 durch $E_0, b, y$ ausdrücken lässt.",
+  "Nun sei das elektrische Feld folgendermaßen beschaffen:\n$E = 0$ für $y > 2b$; $y < \\frac{b}{100}$\nFür $y \\in (b/100, 2b)$ gilt die in Teil A1 gefundene funktionale Abhängigkeit.\nWir erinnern daran, dass das elektrische Feld überall parallel zur $Oy$-Achse gerichtet ist.\nDieses elektrische Feld wird von folgendem Ladungssystem erzeugt:\nEine geladene Ebene $y = y_1 = b/100$ mit der Flächenladungsdichte $\\sigma_1$;\nEine geladene Ebene $y = y_2 = 2b$ mit der Flächenladungsdichte $\\sigma_2$;\nEine Raumladung mit der Dichte $\\rho(y)$, die zwischen den oben genannten Ebenen verteilt ist.",
+  "Bestimme $\\sigma_1$, $\\sigma_2$, $\\rho(y)$. Drücke die Antwort durch $E_0$, $b$, $y$ und Naturkonstanten aus.",
+  "**Teil C. Äquipotentialflächen einer geladenen Strecke (4 Punkte)**\n\nEin Stab der Länge $2L$ ist entlang seiner Länge gleichmäßig mit der Linienladungsdichte $\\rho$ geladen. Wir führen ein Koordinatensystem $YOX$ mit dem Ursprung im Mittelpunkt des Stabs ein; die $OX$-Achse ist entlang des Stabs gerichtet und die $OY$-Achse senkrecht zu ihm.",
+  "Bestimme die auf den Geraden $x = 0$ und $y = 0$ liegenden Punkte, in denen das Potential gleich $\\varphi_0$ ist.",
+  "Beweise, dass die Kurve $y(x)$, in deren sämtlichen Punkten das Potential gleich $\\varphi_0$ ist, eine Ellipse ist. Bestimme die Gleichung dieser Ellipse in den Koordinaten $y(x)$ sowie ihre große und kleine Halbachse $a$ bzw. $b$.",
+  "Entlang eines glatten Drahtes, der die Form der in Teil C2 gefundenen Ellipse hat, wird vom Punkt $x = 0$ aus mit der Geschwindigkeit $v_0$ ein geladenes Teilchen der Masse $m$ und der Ladung $q$ gestartet. Das Potential des Drahtes beträgt $\\varphi_0$.",
+  "Bestimme den Krümmungsradius $R$ dieser Ellipse im Punkt mit der Koordinate $x$. Drücke die Antwort durch $x$, $a$ und $b$ aus.\nHinweis: Ist eine Funktion $y = f(x)$ gegeben, so kann man ihren Krümmungsradius in einem gegebenen Punkt nach folgender Formel berechnen:\n$$R = \\frac{\\left(1 + y'^2\\right)^{\\frac{3}{2}}}{|y''|}.$$",
+  "Bestimme die Wechselwirkungskraft zwischen dem Teilchen und dem Draht in den Punkten, in denen der Draht die Gerade $x = 0$ schneidet. Drücke die Antwort durch $m, q, v_0, L, \\rho, \\varphi$ und physikalische Konstanten aus.",
+  "Bestimme die Wechselwirkungskraft zwischen dem Teilchen und dem Draht in den Punkten, in denen der Draht die Gerade $y = 0$ schneidet. Drücke die Antwort durch $m, q, v_0, L, \\rho, \\varphi$ und physikalische Konstanten aus."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "7": [
+  "On étudie un cycle de Carnot (cycle thermodynamique adiabatique-isotherme) ayant pour fluide de travail un gaz de van der Waals (vdW).\nAu point de départ (1), le gaz a une température réduite $T_1^r = 1.5$, et son volume (massique) réduit est $v_1^r = 1$. Lors de la première étape, le gaz subit une détente (isotherme) jusqu'au double de son volume initial, le point final de l'étape adiabatique suivante se trouvant sur l'isotherme critique. La capacité thermique (à volume constant) est donnée par $\\frac{C_V}{n} = 3R$, donc $c_V = 3$.\n\n*Indication :*\nL'équation d'état du gaz de vdW est $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, où $a$ traduit l'attraction moyenne entre les particules et $b$ est le volume d'une mole de particules. Ce gaz est caractérisé par le point critique de coordonnées $(p_k, v_k, T_k)$, où $T_k = \\frac{8a}{27Rb}$, $p_k = \\frac{a}{27b^2}$ et $v_k = 3b$. Les grandeurs réduites sont données par $T^r = \\frac{T}{T_k}$, $p^r = \\frac{p}{p_k}$ et $v^r = \\frac{v}{v_k}$.",
+  "Pour une transformation adiabatique d'un gaz de vdW, la relation suivante entre la température $T$ et le volume massique $v$ est vérifiée :\n$$T^{c_v}(v - b) = \\mathrm{const} \\tag{1}$$\nExprimer cette équation *et* l'équation de vdW uniquement en fonction des grandeurs réduites.",
+  "Calculer explicitement les grandeurs réduites en chaque point du cycle.",
+  "Tracer *qualitativement* le cycle dans le diagramme $pv$ ci-dessous. Le point critique $k$ sur l'isotherme critique $T_k$, ainsi que d'autres isothermes, sont déjà tracés.\n\n{{fig:fig7}}",
+  "Dans les points suivants, calculer avec les grandeurs *non réduites* :",
+  "Établir les formules des chaleurs massiques échangées lors de chaque étape.\n*Indication :* La différentielle de l'énergie interne (massique) du gaz de vdW est donnée par : $du = c_V RT + \\frac{a}{v^2}dv$. Utiliser le premier principe de la thermodynamique.",
+  "Donner une formule du rendement du cycle thermodynamique uniquement en fonction des volumes massiques $v_i$ et des températures $T_i$ des sommets du cycle.\nMontrer que ce rendement est le même que celui d'un cycle de Carnot fonctionnant avec un *gaz parfait* entre les mêmes températures."
+ ]
+}

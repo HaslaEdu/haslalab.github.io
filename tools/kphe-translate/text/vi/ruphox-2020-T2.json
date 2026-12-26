@@ -1,0 +1,21 @@
+{
+ "1": [
+  "**Phần A. Dòng khí chảy trong ống có tiết diện thay đổi (5 điểm)**\n\nTrong phần này của bài toán, một chất khí có khối lượng mol $\\mu$ chảy dừng dọc theo một ống thẳng nằm ngang, không có ma sát với thành ống. Coi các thông số của khí ở đầu vào $v_0$, $T_0$, $S_0$, $\\rho_0$, và cả $C_p$, là đã cho. Cũng coi mọi tiết diện là đối xứng, và bỏ qua các thành phần vận tốc vuông góc với trục đối xứng.\n{{fig:fig1}}",
+  "Giả sử ống được cách nhiệt đoạn nhiệt. Tìm sự phụ thuộc của tốc độ khí vào nhiệt độ của nó.",
+  "Chứng minh rằng hệ thức sau nghiệm đúng đối với dòng khí:\n$$v\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -\\frac{1}{\\rho}\\frac{\\mathrm{d}P}{\\mathrm{d}x}.$$",
+  "Bây giờ mọi đoạn ống có chiều dài $L$ đều được cung cấp một công suất nhiệt $N = kL$. Tìm biểu thức của tốc độ khí như một hàm của $x$ và $T$.",
+  "Bây giờ nhiệt độ khí cũng phụ thuộc tuyến tính vào $x$ theo $T = T_0 + \\alpha x$. Chứng minh rằng khí chuyển động dọc theo ống với gia tốc không đổi và tìm gia tốc $a$ này.",
+  "Tìm phương trình của quá trình đa biến với nhiệt dung mol không đổi $C$ trong hệ tọa độ $(P, \\rho)$.",
+  "Chứng minh rằng trong các điều kiện của phần A4, khí chuyển động như thể nó đang trải qua một quá trình đa biến.",
+  "Tìm biểu thức của khối lượng riêng của khí như một hàm của $x$.",
+  "**Phần B. Ống kín (5 điểm)**\n\nXét một tứ giác $abcd$ mà dọc theo nó một khối lượng khí nào đó chuyển động dừng. Đưa vào các kí hiệu $ab = L_1$, $bc = L_2$, $cd = L_3$, $da = L_4$. Trên đoạn $ab$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\alpha;$$\ntrên đoạn $bc$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\beta;$$\ncoi $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$ và $A$ là đã cho. Đối với đoạn $cd$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\alpha$$\nvà đối với $da$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\beta.$$\n{{fig:fig2}}\n\nVới mỗi ống, trục $x$ hướng từ điểm thứ nhất của đoạn đến điểm thứ hai (ví dụ, với $ab$ là từ $a$ đến $b$).",
+  "Tìm lưu lượng khối lượng của khí $\\dot m$.",
+  "Tìm các nhiệt lượng $\\delta Q_{ab}$, $\\delta Q_{bc}$, $\\delta Q_{cd}$, $\\delta Q_{da}$ mà một lượng khí có khối lượng $\\mathrm{d}m$ nhận được trên các đoạn này của tứ giác. Có thể biểu diễn đáp số qua $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$ và $\\mathrm{d}m$.",
+  "Tìm $\\beta$ và $B$ qua $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Chứng minh rằng để hệ như vậy là dừng, nhiệt dung mol của khí phải không đổi trong toàn bộ chu trình.",
+  "Tìm các gia tốc $a_{ab}$ và $a_{bc}$ qua $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Tìm các tốc độ $v_b$, $v_c$ và $v_d$ qua $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Tìm thời gian nhỏ nhất $t$ sau đó khí trở về vị trí ban đầu. Biểu diễn đáp số qua các tốc độ tại các chỗ nối của các ống và các gia tốc trong các ống (phần này không được chấm điểm nếu chưa làm B5 và B6).",
+  "Tìm khối lượng khí trong ống. Biểu diễn đáp số qua $\\dot m$ và $t$ (phần này không được chấm điểm nếu chưa làm B5 và B6)."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Considere que se puxa, com uma força constante $F$, uma extremidade de uma corrente muito longa inicialmente amontoada sobre uma mesa, como ilustrado na figura. No início, um segmento muito curto de comprimento $x_0$ é mantido na vertical, em repouso. A corrente está sujeita à atração gravitacional da Terra, com aceleração constante $g$.\n\nA corrente é formada por elos infinitesimalmente pequenos tanto em comprimento quanto em massa, o que permite tratá-la como um sistema contínuo com densidade linear de massa uniforme $\\lambda$. Despreze a altura e o espalhamento horizontal do monte sobre a mesa.\n\n{{fig:fig6}}",
+  "Deduza a equação diferencial ordinária para a velocidade $v$ do segmento ascendente da corrente como função de sua altura $x$ ($1$ ponto) e resolva-a para obter a expressão ($2$ pontos)\n\n$$v = \\sqrt{\\frac{F}{\\lambda}\\left(1 - \\frac{x_0^2}{x^2}\\right) - \\frac{2}{3}gx_0\\left(\\frac{x}{x_0} - \\frac{x_0^2}{x^2}\\right)}$$\n\nDica: você pode precisar de um fator integrante $\\mu(x)$ para resolver a equação.",
+  "Determine a altura máxima $x_{\\max}$ da corrente que pode ser alcançada com a força aplicada.",
+  "Explique por que $x_{\\max}$ excede a altura de equilíbrio $x_{\\mathrm{eq}} = F/(\\lambda g)$, na qual a força $F$ equilibra o peso da corrente.",
+  "Nas seções restantes, suponha que a altura inicial $x_0$, onde o puxão começa, é muito menor que a altura de equilíbrio, isto é, $x_0 \\ll x_{\\mathrm{eq}}$.",
+  "Determine $x(t)$ para escalas de tempo muito maiores que $x_0\\sqrt{\\lambda/F}$ e até o momento em que a extremidade da corrente atinge sua altura máxima.",
+  "Obtenha a velocidade do segmento descendente da corrente como função de $x$ depois que a corrente atingiu sua altura máxima $x_{\\max}$.",
+  "Calcule a altura mínima, $x_{\\min}$, que o segmento vertical da corrente atingirá durante sua descida.\n\nDica: a equação\n\n$$\\frac{3}{2} - \\xi + \\log\\left(\\frac{2\\xi}{3}\\right) = 0$$\n\ntem duas soluções, $\\xi_0 = 3/2$ e $\\xi_1 \\approx 0.625$.",
+  "Esboce um gráfico aproximado de $x(t)$ para um intervalo de tempo que inclua vários ciclos, como descrito nas questões anteriores."
+ ]
+}

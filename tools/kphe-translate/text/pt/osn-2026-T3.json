@@ -1,0 +1,43 @@
+{
+ "1": [
+  "**Sistema de três massas com vínculos de fio e de contato**\n\nUm carrinho de massa $M$ move-se para a esquerda sobre um trilho horizontal liso, empurrado por uma força externa constante $F > 0$, como na figura abaixo. Uma polia ideal muito pequena está montada no carrinho, e a polia apenas gira. O bloco $m_1$ está em cima do carrinho, sobre uma superfície lisa, enquanto o bloco $m_2$ está à esquerda da parede vertical do carrinho, também lisa, e permanece sempre encostado na parede do carrinho. Os dois blocos estão ligados por um fio leve e rígido, que nunca fica frouxo enquanto a polia gira.\n{{fig:fig1}}\nTome o eixo $x$ positivo para a direita. Para $m_2$, use a coordenada $y$, positiva para baixo. Enquanto $m_2$ ainda estiver em contato com a parede, define-se:\n- $A =$ a aceleração do carrinho na direção $x$ em relação ao chão;\n- $a_1 =$ a aceleração horizontal de $m_1$ em relação ao chão;\n- $a_2 =$ a componente vertical da aceleração de $m_2$, positiva para baixo, em relação ao chão.",
+  "Desenhe o diagrama de forças de cada corpo.",
+  "Deduza o vínculo de aceleração do fio. Em seguida, determine $A$, $a_1$, $a_2$, a tração $T$ e a força normal da parede $N$ em função de $F$ e de todas as massas.",
+  "Determine a condição sobre $F$ para que o bloco $m_2$ permaneça sempre encostado na parede.",
+  "Determine o único valor $F = F_{diam}$ para o qual os três corpos se movem juntos em relação ao chão. Se $m_1$ e $m_2$ estiverem inicialmente em repouso em relação a $M$, esse estado é então mantido. Dê também $T$ e $N$ nesse estado especial.",
+  "Explique fisicamente o que acontece no limite inferior do intervalo de contato, isto é, quando o bloco $m_2$ deixa de ficar encostado na parede do carrinho."
+ ],
+ "2": [
+  "**Anel e partícula ligados por um fio**\n\nUm anel de massa $m_1$ pode deslizar livremente ao longo de uma barra horizontal lisa. O anel está amarrado a uma extremidade de um fio, e na outra extremidade do fio há uma partícula de massa $m_2$. Suponha que o fio está esticado, tem massa desprezível, é inextensível e não pode se dobrar. Na posição inicial, a partícula $m_2$ toca a barra; em seguida, ela é solta para baixo e se move sob a ação da gravidade $g$. Depois de solta, quando o anel tiver se deslocado uma distância $x$, o ângulo entre o fio e a barra horizontal é $\\theta$.\n{{fig:fig2}}",
+  "Faça duas ilustrações: a Figura 1, mostrando o sistema barra-anel-fio-partícula no estado inicial, e a Figura 2, mostrando o sistema quando o ângulo entre o fio e a barra horizontal é $\\theta$. Considere $0 < \\theta < \\pi/2$. A Figura 2 fica logo abaixo da Figura 1. Em seguida, na Figura 2, desenhe o diagrama de forças completo, com módulos e sentidos, assim como as demais grandezas vetoriais.",
+  "Com base na Figura 2 acima, escreva as equações de força completas nas direções horizontal e vertical em relação à barra, tanto para $m_1$ quanto para $m_2$.",
+  "Usando as equações da questão (b), expresse $x$ em termos do ângulo $\\theta$.",
+  "Desenvolva as equações da questão (b) para obter uma equação de movimento em $\\theta$ que não contenha a variável $x$.",
+  "Determine o módulo da velocidade angular do fio quando $\\cos\\theta = 3/5$."
+ ],
+ "3": [
+  "**Colisão de um cilindro com um sistema massa-mola**\n\nUm cilindro maciço homogêneo de massa $M$ e raio $R$ está pendurado por um fio de massa desprezível enrolado nele. A extremidade superior do fio está amarrada ao teto. Logo abaixo do cilindro há uma tábua horizontal áspera de massa $m$, apoiada sobre uma mola ideal vertical de constante $k$. A tábua só pode se mover verticalmente. Inicialmente, o cilindro é mantido em repouso e a tábua está em equilíbrio. O cilindro é então solto, de modo que cai girando no fio sem deslizar, como um ioiô, percorrendo uma distância $H$ até atingir a tábua. Suponha que a colisão entre o cilindro e a tábua é completamente inelástica (eles passam a se mover verticalmente juntos), mas o cilindro está livre para se mover horizontalmente sobre a tábua, e o fio fica frouxo imediatamente quando o cilindro atinge a tábua. Como o cilindro está girando quando atinge a tábua, cuja superfície áspera tem coeficiente de atrito cinético $\\mu_k$, o cilindro começa a sofrer uma força de atrito que o faz deslizar para a frente horizontalmente sobre a tábua, enquanto a tábua e o cilindro continuam descendo, comprimindo a mola. Suponha que a tábua é grande o suficiente para que o cilindro não caia dela. Determine:",
+  "a velocidade linear $v_0$ e a velocidade angular $\\omega_0$ do cilindro imediatamente antes de atingir a tábua.",
+  "a velocidade vertical do sistema cilindro-tábua, $v_y$, imediatamente após a colisão.",
+  "a força normal $N$ exercida pela tábua sobre o cilindro quando o sistema cilindro-tábua está descendo, tendo comprimido a mola de uma distância $y$ a partir do ponto de colisão.",
+  "o módulo da velocidade horizontal do cilindro sobre a tábua e a velocidade de rotação do cilindro imediatamente após a colisão.",
+  "O cilindro acaba atingindo o rolamento sem deslizamento sobre a tábua antes que a tábua atinja seu deslocamento máximo. Calcule a velocidade horizontal final do cilindro, $v_x$, quando o rolamento sem deslizamento é atingido."
+ ],
+ "4": [
+  "**Planeta esférico**\n\nConsidere um planeta muito massivo, perfeitamente esférico, de raio $R$ e massa total $M$. O planeta tem densidade $\\rho$ uniforme em todo o seu volume. O planeta está em equilíbrio hidrostático, no qual a força gravitacional interna é equilibrada pelo gradiente de pressão da matéria em seu interior. A constante da gravitação universal é $G$. Determine:",
+  "O diagrama de corpo livre de um pequeno elemento de massa $dm$ em forma de disco fino de espessura $dr$ e área de seção transversal $A$, a uma distância $r$ do centro do planeta, $r < R$. Escreva também sua equação de equilíbrio de forças.",
+  "A intensidade do campo gravitacional $g(r)$ no interior do planeta ($r < R$) em termos de $G$, $M$, $R$ e $r$.",
+  "A pressão $p(r)$ no interior do planeta. Expresse-a em termos de $G$, $M$, $R$ e $r$. Considere que a pressão na superfície do planeta é $p = 0$.",
+  "A energia potencial gravitacional total, como o trabalho necessário para montar o planeta a partir de matéria inicialmente dispersa no infinito.",
+  "A razão entre a pressão no centro do planeta, $p_c$, e a pressão média produzida pela coluna de massa acima dele. Dê-a como um número."
+ ],
+ "5": [
+  "**Tubo cilíndrico em rotação cheio de fluido**\n\nUm tubo cilíndrico liso $AB$ de comprimento $L$ está deitado horizontalmente sobre uma mesa sem atrito. O tubo gira com velocidade angular constante $\\omega$ em torno do eixo vertical fixo $OO'$, que passa pela extremidade aberta $A$ (veja a figura). O tubo está completamente cheio de um fluido ideal (não viscoso e incompressível) de densidade $\\rho$. A extremidade $B$ do tubo está fechada, mas tem um pequeno furo de área de seção transversal $s$, enquanto a área da seção transversal do tubo é $S$, com $s \\ll S$.\n{{fig:fig5}}\nSeja $r$ a distância de uma posição do fluido ao eixo de rotação em $A$. Em certo momento, a superfície livre do fluido no tubo está à distância $r = h$ do eixo de rotação (de modo que o comprimento da coluna de fluido é $L - h$). Determine:",
+  "O diagrama de forças de um elemento de fluido de espessura $dr$ a uma distância $r$ do eixo de rotação.",
+  "O gradiente de pressão em relação à distância $r$, em termos de $r$, $\\omega$ e $\\rho$.",
+  "A pressão estática $p$ no fluido em função da distância $r$ ao eixo de rotação, supondo que a pressão na superfície livre $r = h$ é a pressão atmosférica $p_0$.",
+  "A velocidade $v$ do jato de fluido que sai do furo na extremidade $B$, em relação ao tubo, em função da posição da superfície $h$.",
+  "O módulo da força de reação horizontal resultante sobre o tubo devida ao fluido que escoa para fora, imediatamente após o furo ser aberto (enquanto a superfície ainda está em $h$).",
+  "O tempo $\\tau$ necessário para que o tubo se esvazie completamente, se inicialmente estiver cheio."
+ ]
+}

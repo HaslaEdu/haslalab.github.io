@@ -1,0 +1,13 @@
+{
+ "3": [
+  "Ein Mann steht an einem Punkt $A$ auf einem Feld, im Abstand $l_1 = 600\\ \\mathrm{m}$ von der Straße $BC$. Auf dem Feld beträgt seine Geschwindigkeit $v_1 = 1\\ \\mathrm{m/s}$, auf der Straße $BC$ dagegen $v_2 = 2\\ \\mathrm{m/s}$. Er kann auf dem Feld entlang $AD$ und auf der Straße entlang $DC$ gehen, um das Ziel $C$ zu erreichen. Der Abstand zwischen $B$ und $C$ beträgt $l_2 = 800\\ \\mathrm{m}$. Deine eigentliche Aufgabe ist es, seinen Weg so zu finden, dass er das Ziel in der kürzestmöglichen Zeit erreicht, und die dafür benötigte Zeit zu bestimmen. Dazu musst du die Koordinate des Punktes $D$ finden, d. h. den Abstand $x = BD$. Wir führen dich in mehreren Schritten zur Lösung dieser Aufgabe.\n{{fig:fig3}}",
+  "Stelle den Ausdruck für die Zeit $t_1$ der Bewegung auf dem Feld (Weg $AD$) als Funktion von $x$ auf.",
+  "Stelle den Ausdruck für die Zeit $t_2$ der Bewegung auf der Straße (Weg $DC$) als Funktion von $x$ auf.",
+  "Stelle den Ausdruck für die Gesamtzeit $t$ als Funktion von $x$ auf.",
+  "Deine Lösungen für die Gesamtzeit $t$ und die Position $x$ seien $t = t_0$ und $x = x_0$. Setze diese Lösungen in deinen Hauptausdruck für die Gesamtzeit ein. Mit elementaren algebraischen Umformungen (Quadrieren usw.) solltest du alle Wurzeln und Brüche aus deinem Ausdruck beseitigen.",
+  "Wenn nun die Lösung für $x$ ein wenig von der wirklichen Lösung $x_0$ abweicht (mit anderen Worten, wenn wir den Punkt $D$ ein wenig näher an $B$ oder an $C$ legen), dann weicht auch die Lösung für $t$ ein wenig von der wirklichen Lösung $t_0$ ab. Wir müssen also versuchen, die Lösungen zu „rütteln“, um zu sehen, ob sie wirklich die richtigen Lösungen sind. Dazu schlagen wir vor, kleine zeitliche und räumliche Verschiebungen (Störungen) $\\Delta t$ und $\\Delta x$ hinzuzufügen, d. h. statt $t_0$ und $x_0$ setze $t_0 + \\Delta t$ und $x_0 + \\Delta x$ in deinen im vorigen Schritt erhaltenen Hauptausdruck ein.",
+  "Schreibe den Ausdruck aus dem vorigen Schritt neu, wobei du alle Terme vernachlässigst, die sehr kleine Produkte wie $\\Delta t\\cdot\\Delta t$, $\\Delta t\\cdot\\Delta x$ und $\\Delta x\\cdot\\Delta x$ enthalten.",
+  "Drücke mithilfe des Ergebnisses aus dem vorigen Schritt das Verhältnis der kleinen zeitlichen und räumlichen Verschiebungen $\\Delta t$ und $\\Delta x$ aus, d. h. gib die Größe $\\Delta t/\\Delta x$ an.",
+  "Deine letzte Aufgabe ist es, den Weg und die Gesamtzeit zu berechnen. Setze dazu $\\Delta t/\\Delta x$ gleich null; mithilfe einiger vorheriger Schritte kannst du dann $x_0$ und $t_0$ bestimmen."
+ ]
+}

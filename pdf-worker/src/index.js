@@ -18,7 +18,7 @@ const LOCAL = /^\/pdf\/l\/(?:([a-z]+)\/)?([A-Za-z0-9][A-Za-z0-9._-]*\.pdf)$/;
 const STORE = /^X[a-z]+_(?=[A-Za-z0-9])/;
 /* GitHub keeps at most 1000 assets in one release, so the translations of the big folders sit in one release per
  * language, pdf-x<folder>-<lang> (tools/pdfx_release.py SHARDED); the originals stay in pdf-x<folder>. */
-const SHARDED = new Set(["ipho", "apho"]);
+const SHARDED = new Set(["ipho", "apho", "rupho", "ruphox", "ruphoy", "physcup"]);
 const SHARD_LANG = /_(ES|PT|FR|DE|RU|ID|VI|ZH|JA|AR|HI|BN)\.pdf$/;
 function releaseTag(prefix, name) {
   const folder = prefix.slice(1).toLowerCase(), lang = SHARD_LANG.exec(name);

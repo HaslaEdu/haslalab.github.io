@@ -1,0 +1,28 @@
+{
+ "3": [
+  "**1. Mathematische Einführung (3,0 Punkte)**\n\nDefinitionsgemäß sagt man, dass die Glieder einer Zahlenfolge einer Rekursionsbeziehung genügen, wenn jedes folgende Glied durch die vorhergehenden ausgedrückt wird. Zum Beispiel gilt für die bekannte geometrische Folge\n$$x_k = \\lambda x_{k-1}, \\qquad (1)$$\nwobei $k = 1, 2, 3, \\ldots$, $\\lambda$ eine feste Zahl bezeichnet und das nullte Glied der Zahlenfolge einen gewissen Wert $A$ hat, d. h. $x_0 = A$.",
+  "Bestimme eine explizite Formel für ein beliebiges Glied $x_k$ der Folge, d. h. drücke es durch die laufende Nummer $k$, den Anfangswert $A$ und $\\lambda$ aus.",
+  "Betrachten wir die Zahl $\\lambda = 2 + \\sqrt{3}$. Erhebt man sie in die natürliche Potenz $k$, so lässt sich das Ergebnis in der folgenden Form darstellen\n$$\\lambda^k = p_k + q_k\\sqrt{3}, \\qquad (2)$$\nwobei $p_k, q_k$ gewisse ganze Zahlen bezeichnen.",
+  "Bestimme die Rekursionsbeziehungen, die die Werte $p_k, q_k$ durch die vorhergehenden Werte $p_{k-1}, q_{k-1}$ ausdrücken. Bestimme auch die umgekehrten Beziehungen, die $p_{k-1}, q_{k-1}$ durch $p_k, q_k$ ausdrücken.",
+  "Berechne die Zahlenwerte der Koeffizienten $p_k, q_k$ für $k = 1, 2, 3, 4, 5$.",
+  "Drücke die Zahl $\\lambda^{-k} = \\left(2 + \\sqrt{3}\\right)^{-k}$ durch $p_k, q_k$ aus.",
+  "Die Glieder einer gewissen Zahlenfolge mögen der Rekursionsbeziehung\n$$x_{k+1} = 4x_k - x_{k-1}, \\quad k = 1, \\ldots, N - 1, \\qquad (3)$$\ngenügen, wobei bekannt ist, dass $N$ eine ganze Zahl ist, $x_0 = A$ und $x_N = B$ gilt und $A, B$ gewisse Werte bezeichnen.",
+  "Bestimme eine explizite Formel für ein beliebiges Glied $x_k$ der Folge (3), d. h. drücke es durch die Nummer $k$ und die Werte $A, B, N$ aus.",
+  "Bestimme eine explizite Formel für ein beliebiges Glied $x_k$ der Folge (3) mithilfe der in 1.2-1.3 gefundenen $p_k, q_k$.",
+  "**Hinweis.** Die Lösung der Rekursionsbeziehung (3) ist in der Form $x_k = C\\lambda^k$ zu suchen, wobei $C$ eine Konstante ist. Bestimme, für welche Werte von $\\lambda$ dies möglich ist, und konstruiere eine exakte Lösung, die alle oben genannten Bedingungen erfüllt.",
+  "**2. Drahtgestell in Form eines Prismas (7,0 Punkte)**\n\nAllgemein bekannt sind Aufgaben, in denen der elektrische Widerstand eines einfachen Drahtgestells zu bestimmen ist. Ein Beispiel eines solchen Gestells in Form eines Würfels ist unten dargestellt. Der elektrische Widerstand jeder Kante sei gleich $R_0$.",
+  "Bestimme den Gesamtwiderstand des Würfels, wenn die Quelle an zwei benachbarte Ecken des Würfels angeschlossen ist, wie rechts gezeigt.\n{{fig:fig3a}}",
+  "Betrachten wir nun den allgemeineren Fall eines Drahtgestells in Form eines regelmäßigen Prismas mit einer beliebigen Anzahl $N$ von Seitenflächen und bestimmen seinen elektrischen Widerstand, wenn die Quelle an die benachbarten Ecken einer Seitenkante angeschlossen ist, wie in der Abbildung unten gezeigt. Der Widerstand jeder Kante des Gestells ist gleich $R_0$.\n\nDer Bequemlichkeit halber werden die Ecken des Prismas und ihre elektrischen Potentiale auf der oberen und der unteren Seite fortlaufend nummeriert und bezeichnet, wie in der Abbildung unten gezeigt. Eine Gleichspannungsquelle ist an die nullten Ecken angeschlossen, sodass die Quelle die Potentiale dieser Ecken auf $x_0 = +\\varphi_0$ bzw. $y_0 = -\\varphi_0$ festlegt.\n{{fig:fig3b}}\n{{fig:fig3c}}",
+  "Bestimme den Zusammenhang zwischen den Potentialen $x_k$ und $y_k$. Bestimme den Zusammenhang zwischen den Potentialen $x_k$ und $x_{N-k}$",
+  "Betrachte eine beliebige Seitenkante außer der nullten ($k = 0$) und der letzten ($k = N - 1$). Das zugehörige Schaltbild ist unten dargestellt.\n{{fig:fig3d}}",
+  "Bestimme eine Rekursionsbeziehung, die das Potential $x_k$ durch die Potentiale der Nachbarecken ausdrückt, für $k = 1, 2 \\ldots N - 2$.",
+  "Bestimme die Randbedingungen bei $k = 0$ und $k = N - 1$, die zur eindeutigen Bestimmung des Potentials $x_k$ notwendig sind.",
+  "Bestimme explizite Ausdrücke für die Potentiale $x_k$ und $y_k$ für alle möglichen Nummern $k = 0, 1, 2 \\ldots N - 1$.",
+  "Drücke die Stromstärke durch die Quelle durch $\\varphi_0, R_0, N$ aus. Verwende die passenden Zahlen $p_k, q_k$, die in der mathematischen Einführung zu dieser Aufgabe erhalten wurden.",
+  "Leite eine explizite Formel für den Widerstand $R_N$ des Drahtgestells her, ausgedrückt durch $R_0, p_N, q_N$.",
+  "Bestimme die exakten Werte der Widerstände des Gestells für $N = 1, 2, 3, 4, 5$ und stelle sie in einer Tabelle zusammen.",
+  "Zeichne die Ersatzschaltbilder für die exotischen Prismen mit $N = 1$ und $N = 2$.",
+  "Bestimme den Widerstand $R_\\infty$ des Drahtgestells für $N \\to \\infty$.",
+  "Bestimme den minimalen Wert von $N$, bei dem die Abweichung des Widerstands des Prismas von $R_\\infty$ höchstens $2\\%$ beträgt."
+ ]
+}

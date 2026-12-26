@@ -1,0 +1,16 @@
+{
+ "9": [
+  "**Dica:** Este problema não deve ser atacado pela força bruta. É muito útil levar em conta a **invariância sob rotações de spin**.\nEm particular, ao combinar dois sistemas descritos pelos momentos angulares $\\vec J_1$ e $\\vec J_2$, pode-se escolher uma base de autovetores de $\\vec J^2$ e $J^z$, onde $\\vec J = \\vec J_1 + \\vec J_2$ é o operador momento angular total. Pense também em como $\\vec J^2$ se relaciona com o produto escalar $\\vec J_1\\cdot\\vec J_2$.\n\n{{fig:fig9}}\n\nConsidere um arranjo de qubits formado por quatro partículas de spin $\\frac{1}{2}$ dispostas em um quadrado (veja a Fig. 1). Trabalhamos em unidades com $\\hbar = 1$.\nO hamiltoniano do sistema é:\n$$H = \\frac{1}{2}\\sum_{i\\neq j} J_{ij}\\,\\vec S_i\\cdot\\vec S_j \\tag{1}$$\nonde\n$$\\vec S_j = \\left(S_j^x, S_j^y, S_j^z\\right) \\tag{2}$$\ndenota as três componentes do operador de spin quântico¹ da partícula $j$ ($j = 1,2,3,4$), e o ponto \"$\\cdot$\" denota o produto escalar sobre essas componentes. As constantes de acoplamento $J_{ij}$ podem ter os valores $J_A$ ou $J_B$, de acordo com a figura.\n\n**Considere primeiro o caso $J_A < 0, J_B < 0$:**",
+  "Determine a energia e a degenerescência do estado fundamental do hamiltoniano (1).",
+  "O sistema é preparado em $t = 0$ num estado em que todos os spins estão orientados na direção $x$. No mesmo instante, um campo magnético, descrito pelo hamiltoniano\n$$H_B = -B\\sum_{i=1}^4 S_i^z. \\tag{3}$$\né aplicado na direção $z$.",
+  "Quanto tempo o sistema leva para voltar ao estado com todos os spins orientados na direção $x$?",
+  "Determine a dependência temporal da magnetização $M^x$ na direção $x$, onde\n$$M^\\alpha \\equiv \\left\\langle S_{tot}^\\alpha\\right\\rangle \\qquad S_{tot}^\\alpha \\equiv \\sum_{i=1}^4 S_i^\\alpha \\qquad \\alpha = x,y,z. \\tag{4}$$\ne o valor esperado $\\langle\\cdots\\rangle$ é tomado em relação ao estado dependente do tempo mencionado acima.",
+  "**Voltamos agora ao hamiltoniano (1) (sem campo magnético (eq. (3)))**",
+  "Para o caso $J_A = J_B$, determine todos os autovalores de $H$, bem como suas degenerescências",
+  "Considere agora o caso $\\Delta J \\equiv J_B - J_A \\neq 0$, mas com $\\Delta J$ suficientemente pequeno².\nDetermine novamente todos os autovalores da eq. (1), bem como suas degenerescências.",
+  "**De agora em diante consideramos o caso $J_A > 0, J_B > 0$ e $\\Delta J \\neq 0$**",
+  "Considere novamente a ação de um campo magnético, (3). Determine a suscetibilidade magnética\n$$\\chi \\equiv \\left.\\frac{dM^z}{dB}\\right|_{B=0} \\tag{5}$$\nonde o valor esperado na eq. (4) é calculado em relação ao estado fundamental de $H + H_B$.",
+  "Considere agora $\\Delta J > 0$ e um campo magnético aplicado somente ao primeiro spin, descrito pelo hamiltoniano\n$$H_{\\mathrm{loc}} = -b\\,S_1^z. \\tag{6}$$\ndetermine a suscetibilidade local\n$$\\chi_{\\mathrm{loc}} \\equiv \\left.\\frac{dm^z}{db}\\right|_{b=0} \\tag{7}$$\nonde\n$$m^z \\equiv \\left\\langle S_1^z\\right\\rangle \\tag{8}$$\ne o valor esperado é calculado em relação ao estado fundamental de $H + H_{\\mathrm{loc}}$ (sem $H_B$!).",
+  "¹ Omitimos o ˆ que indica operadores.\n\n² Consideramos sempre $\\Delta J$ suficientemente pequeno para que não haja cruzamentos de níveis nem degenerescências acidentais."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "1": [
+  "Trên một mặt phẳng nằm ngang trơn nhẵn có một \"quả tạ kép\": một hệ gồm hai thanh nhẹ có chiều dài $L$ được nối với nhau bằng một bản lề có khối lượng $2m$. Các quả nặng khối lượng $m$ được gắn ở các đầu tự do của các thanh. Trong bài này, ta nghiên cứu chuyển động của hệ này trong những điều kiện khác nhau.\n\n**Phần A. Chuyển động trên mặt phẳng (2 điểm)**\n\nTại thời điểm ban đầu, các quả nặng và bản lề nằm trên một đường thẳng. Tại một thời điểm nào đó, một trong hai thanh được làm cho quay với tốc độ góc không đổi $\\omega$, và quả nặng ở đầu của nó luôn đứng yên. Trong phần này của bài toán, bạn cần tìm tốc độ góc quay của thanh thứ hai tại những thời điểm khác nhau của chuyển động. Coi như đã biết rằng vận tốc góc là một đại lượng vectơ hướng vuông góc với mặt phẳng chuyển động (đối với thanh thứ nhất, nó cùng hướng với trục $OZ$ và bằng $\\vec\\omega$). Cũng coi như đã biết định luật cộng vận tốc góc\n$$\\vec\\omega = \\vec\\omega_{\\mathrm{отн}} + \\vec\\omega_{\\mathrm{пер}}$$\ntrong đó $\\vec\\omega_{\\mathrm{пер}}$ là vận tốc góc của hệ quy chiếu quay và $\\vec\\omega_{\\mathrm{отн}}$ là vận tốc góc của chuyển động đối với hệ quy chiếu quay.",
+  "Tìm vectơ vận tốc góc của thanh thứ hai tại thời điểm ban đầu. Biểu diễn đáp số qua $\\vec\\omega$.",
+  "Ta hãy chuyển sang hệ quy chiếu quay gắn với thanh thứ nhất. Trong hệ quy chiếu quay, ngoài lực căng của thanh, quả nặng của thanh thứ hai còn chịu tác dụng của lực li tâm và lực Coriolis trong mặt phẳng chuyển động. Trong bài này không cần tính đến ảnh hưởng của lực Coriolis, vì nó vuông góc với vận tốc của quả nặng và không làm thay đổi động năng của nó. Nhắc lại biểu thức của lực li tâm\n$$\\vec F_{\\mathrm{цб}} = m\\omega^2\\vec r$$\ntrong đó $\\vec r$ là vectơ vị trí của quả nặng trong hệ quy chiếu quay, kẻ từ gốc tọa độ.",
+  "Tại thời điểm ban đầu, hãy tìm vectơ vận tốc góc $\\vec\\omega_{\\mathrm{отн}_0}$ của thanh thứ hai trong hệ quy chiếu gắn với thanh thứ nhất. Biểu diễn đáp số qua $\\vec\\omega$",
+  "Tìm thế năng của quả nặng trong trường lực li tâm ở khoảng cách $r$ tính từ trục quay, sai khác một hằng số tùy ý. Biểu diễn đáp số qua $m, \\omega, r$.",
+  "Giả sử thanh thứ hai đã quay một góc $\\varphi$ so với thanh thứ nhất. Tìm vận tốc góc $\\vec\\omega_{\\mathrm{отн}}$ của nó ở vị trí này. Biểu diễn đáp số qua $\\vec\\omega$ và $\\varphi$.",
+  "Bây giờ bạn cần tìm vận tốc của quả nặng trong hệ quy chiếu đứng yên. Hãy sử dụng định luật cộng vận tốc đối với các hệ quy chiếu quay.",
+  "Tìm vận tốc của quả nặng trong hệ quy chiếu đứng yên. Biểu diễn đáp số qua $\\omega, L, \\varphi$.",
+  "**Phần B. Chuyển động trong mặt phẳng thẳng đứng (4,2 điểm)**\n{{fig:fig1}}\n\nTrong phần này của bài toán, tại thời điểm ban đầu các quả nặng và bản lề nằm trên một đường thẳng, và bản lề được truyền một vận tốc $v_0$ hướng thẳng đứng lên trên. Bạn được yêu cầu nghiên cứu chuyển động tiếp theo của hệ. Giả sử tại một thời điểm nào đó các thanh hợp với phương ngang một góc $\\varphi$. Trục $OX$ nằm ngang và trục $OY$ hướng thẳng đứng lên trên.",
+  "Kí hiệu lực căng của các thanh là $T$.\n\nTìm gia tốc của các quả nặng $a_{1\\mathrm{л}}$, $a_{1\\mathrm{п}}$ chiếu lên trục $OX$ và gia tốc của bản lề $a_2$ chiếu lên trục $OY$. Biểu diễn đáp số qua $m$, $g$, $T$ và $\\varphi$.",
+  "Ở vị trí này, hãy tìm tốc độ của các quả nặng $v_1$ và tốc độ của bản lề $v_2$.",
+  "Viết phương trình chuyển động của bản lề đối với một trong hai quả nặng, liên hệ $v_1$, $v_2$, $a_1$, $a_2$, $L$ và $\\varphi$.",
+  "Tìm lực căng $T$ từ phương trình thu được ở phần **B3**. Biểu diễn đáp số qua $m$, $v_0$, $g$, $L$, $\\varphi$.",
+  "Giả sử tại một thời điểm nào đó các quả nặng rời khỏi mặt phẳng.\n\nTìm giá trị của góc $\\varphi_{\\mathrm{отр}}$ tại thời điểm này.",
+  "Tìm giá trị nhỏ nhất của $v_0$ để các quả nặng rời khỏi mặt phẳng, và giá trị của góc $\\varphi'$ tại thời điểm rời khỏi mặt phẳng.",
+  "**Phần C. Các quả nặng trong những lớp vỏ đàn hồi nhẹ (3,8 điểm)**\n\nPhần này của bài toán thực chất là phần tiếp theo của phần trước. Điểm khác biệt là bây giờ các quả nặng nằm ở tâm của những lớp vỏ đàn hồi nhẹ có bán kính $R < L$. Giả thiết rằng tốc độ $v_0$ của bản lề đủ để các quả nặng rời khỏi mặt phẳng trong phần $B$. Kí hiệu $\\varphi_0$ là góc giữa các thanh và phương ngang tại thời điểm các lớp vỏ chạm nhau.\n{{fig:fig2}}",
+  "Với những giá trị nào của $R$ thì va chạm giữa các lớp vỏ xảy ra trước khi chúng bị các thanh nhấc lên khỏi mặt phẳng? Biểu diễn đáp số qua $L$, $\\varphi_{\\mathrm{отр}}$.",
+  "Từ đây trở đi, coi rằng điều kiện đối với $R$ thu được ở phần trước được thỏa mãn.",
+  "Giả sử hình chiếu vận tốc của một quả nặng lên các trục $OX$ và $OY$ ngay sau va chạm lần lượt là $v_{1x}$ và $v_{1y}$.\n\nBiểu diễn hình chiếu vận tốc của bản lề lên trục thẳng đứng $v_{2y}$ qua $v_{1x}$, $v_{1y}$ và $\\varphi_0$.",
+  "Tìm tốc độ của bản lề $v_2$ ngay sau va chạm. Biểu diễn đáp số qua $v_0$, $g$, $L$, $R$.",
+  "Tìm độ lớn vận tốc của các quả nặng $v_1$ ngay sau va chạm. Biểu diễn đáp số qua $v_0$, $g$, $L$, $R$."
+ ]
+}

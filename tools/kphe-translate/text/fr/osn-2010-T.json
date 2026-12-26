@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Une boule de masse $m$, de rayon $a$ et de moment d'inertie $\\frac{2}{5}ma^2$ roule à partir de sa position initiale au sommet d'un cylindre de rayon $b$. La boule $m$ est initialement au repos au sommet du cylindre. Le cylindre est fixe et ne peut pas bouger (voir la figure ci-dessous). Le coefficient de frottement entre les surfaces de la boule et du cylindre est $\\mu$.",
+  "Déterminez l'angle $\\theta_{max}$ pour lequel la boule commence à quitter le cylindre.",
+  "Quelle est la vitesse du centre de masse de la boule au moment où elle quitte le cylindre ?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Une boule de masse $M$ se déplace à la vitesse $V_0$ sur un plan horizontal lisse, puis heurte pour la première fois un système de deux boules identiques. Chacune des boules identiques a une masse $m = 2\\ \\mathrm{kg}$, et elles sont reliées par un ressort de masse nulle de raideur $k = 1\\ \\mathrm{N/m}$ (voir la figure ci-dessous). Notez que le choc est central et élastique et ne dure qu'un instant.\n{{fig:fig2}}",
+  "Déterminez la valeur minimale de $M$ pour que la boule $M$ puisse heurter le système de deux boules une deuxième fois.",
+  "Quelle est la durée de l'intervalle entre les deux chocs ?"
+ ],
+ "3": [
+  "On considère un système de deux corps homogènes composé d'un bloc de masse $m$ et d'un plan incliné de masse $M$, comme sur la figure ci-dessous.\n{{fig:fig3}}\n\nLe bloc, de hauteur $t$ et de largeur $l$, est posé sur le plan incliné rugueux d'inclinaison $\\theta$, avec des coefficients de frottement $\\mu_s$ et $\\mu_k$. On pousse ensuite le plan incliné avec une force horizontale $F$. Si le sol est lisse, déterminez la condition sur $F$ (en fonction de $m, M, \\theta$ et $\\mu$) pour que le bloc **se déplace avec** le plan incliné et **ne roule pas** (ne bascule pas).\n\n(Indication : prenez le cas où la force d'inertie s'applique uniquement au centre de masse du bloc et où le bloc a une accélération $a$ par rapport au sol.)"
+ ],
+ "4": [
+  "Un boomerang est constitué de quatre ailes disposées comme un signe plus « + » (voir la figure ci-dessous). On joue en le lançant de façon qu'il revienne à son point de lancement. En vol, le boomerang tourne autour de son centre dans un plan vertical et décrit une révolution autour d'un point dans un plan horizontal.\n{{fig:fig4}}\n\nChaque aile a une longueur $b$ et une masse $M/4$ (la longueur des tiges des ailes est négligée). La section d'une aile de boomerang est semblable à celle d'une aile d'avion, de sorte qu'elle peut produire une force (appelons-la force de portance) perpendiculaire au plan de l'aile (voir la figure). Soit $F$ la force de portance sur une aile. On suppose que la norme de la force de portance par unité de longueur agissant en un point situé à une distance $r$ du centre du boomerang (voir la figure), à l'instant $t$, est donnée par\n$$\\frac{F}{b} \\equiv f(r,t) = c\\,v_t(r,t)$$\noù $v_t(r,t)$ est la vitesse tangentielle de ce point et $c$ la constante aérodynamique de l'aile. Le boomerang est lancé avec une vitesse horizontale $V$ et tourne autour de son centre avec $\\omega$. (Remarque : négligez la pesanteur et les frottements ; le moment d'inertie d'une tige par rapport à son extrémité est $I = mL^2/3$, où $m$ et $L$ sont la masse et la longueur de la tige. Si vous utilisez un système de coordonnées, choisissez l'axe $z$ comme axe vertical.) Calculez :",
+  "La valeur de $v_t(r,t)$ en un point de l'une des ailes.",
+  "La norme de la force de portance totale qui s'exerce sur le boomerang.",
+  "La norme du moment total des forces par rapport au centre du boomerang.",
+  "La norme du moment cinétique du boomerang par rapport à son centre.",
+  "La vitesse angulaire de révolution du boomerang.",
+  "Le rayon de révolution du boomerang.",
+  "La vitesse $V$ en fonction de $\\omega$ et $b$."
+ ],
+ "5": [
+  "Un condensateur cylindrique est relié à une source de tension continue $V$, puis on plonge l'une de ses extrémités à la surface de l'eau. L'eau monte alors dans le cylindre jusqu'à une hauteur $h$ (voir la coupe ci-contre). Les effets de capillarité peuvent être négligés ici.\n{{fig:fig5}}\n\nLa distance $d$ entre les électrodes du condensateur est très petite devant le rayon moyen du cylindre ($R$). La longueur du condensateur cylindrique est $\\ell$. La permittivité et la masse volumique de l'eau sont notées respectivement $\\varepsilon$ et $\\rho$.",
+  "En utilisant l'approximation où $d$ est petit devant $R$, trouvez la capacité du condensateur avant que l'eau ne monte.",
+  "Lorsque le condensateur est relié à la même tension et avant que l'eau ne monte, calculez l'énergie stockée dans le condensateur en fonction de la tension, de la longueur du cylindre, du rayon moyen du cylindre et de la distance entre les deux électrodes.",
+  "En fonction de la hauteur d'eau $h$ et des autres grandeurs connues, trouvez la capacité du condensateur après la montée de l'eau.",
+  "En utilisant la méthode de l'énergie minimale, en tenant compte de la pesanteur, trouvez la hauteur $h$."
+ ]
+}

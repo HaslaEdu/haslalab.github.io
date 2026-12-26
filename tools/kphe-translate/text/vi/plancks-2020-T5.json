@@ -1,0 +1,8 @@
+{
+ "5": [
+  "Xét một tinh thể đơn nguyên tử hai chiều có mạng vuông. Trong bài này ta chọn hai nút lân cận A và B, ở xa biên của vật liệu, và tính điện trở giữa chúng.",
+  "Trong vật liệu này, các điện tích $q$ nhảy giữa các nút lân cận để giảm năng lượng, đồng thời phát ra phonon (lượng tử boson của dao động mạng). Ở đây, ta tập trung vào hệ chỉ gồm hai nút lân cận A và B, liên kết với bể phonon. Động lực học được mô hình hóa bởi Hamiltonian sau:\n$$H = \\frac{qU}{2}\\left(|A\\rangle\\langle A| - |B\\rangle\\langle B|\\right) + \\hbar v \\sum_{\\underline{k}} |\\vec{k}| n_{\\underline{k}} + g \\sum_{\\underline{k}} c^{\\dagger}_{\\underline{k}} |B\\rangle\\langle A| + c_{\\underline{k}} |A\\rangle\\langle B| \\qquad (5)$$\nTrong đó $U$ là hiệu điện thế giữa hai nút A và B, $v$ là vận tốc nhóm của phonon, $g$ là cường độ liên kết phonon - bước nhảy, $c^{\\dagger}_{\\underline{k}}$ là toán tử sinh một phonon có vectơ sóng $\\underline{k}$, và $n_{\\underline{k}}$ là toán tử số phonon tương ứng.\n\nGiả sử ban đầu điện tích $q$ ở nút A, và bể phonon trống, hãy ước tính điện trở $R$ giữa hai nút. Diện tích của vật liệu là $S$.",
+  "Tất nhiên, điện tích có thể nhảy tới mỗi nút lân cận. Ở đây ta áp dụng một phép gần đúng bán cổ điển để tính đến hiệu ứng này. Coi mọi cạnh giữa các nút mạng là các điện trở có điện trở $R$. Hãy tính điện trở hiệu dụng giữa hai nút lân cận A và B, giả sử diện tích của vật liệu lớn hơn rất nhiều diện tích một ô cơ sở, và dòng điện triệt tiêu tại biên của vật liệu.",
+  "Kết quả này sẽ thay đổi như thế nào nếu các nút được phân bố trên mạng tổ ong, nhưng các tính chất của phonon vẫn không đổi?\n\nTrong hai ý cuối của câu hỏi, bạn có thể lấy $R$ như đã cho hoặc dùng đáp số của bạn ở ý a.\n{{fig:fig5}}"
+ ]
+}

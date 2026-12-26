@@ -1,0 +1,13 @@
+{
+ "3": [
+  "Seorang laki-laki berdiri di titik $A$ di sebuah lapangan, pada jarak $l_1 = 600\\ \\mathrm{m}$ dari jalan $BC$. Di lapangan kecepatannya $v_1 = 1\\ \\mathrm{m/s}$, sedangkan di jalan $BC$ kecepatannya $v_2 = 2\\ \\mathrm{m/s}$. Ia dapat berjalan di lapangan sepanjang $AD$ dan di jalan sepanjang $DC$ untuk mencapai tujuan akhir $C$. Jarak antara $B$ dan $C$ adalah $l_2 = 800\\ \\mathrm{m}$. Tugas akhir Anda adalah menemukan rutenya sehingga ia dapat mencapai tujuan dalam waktu sesingkat mungkin, dan menentukan waktu yang diperlukan. Untuk itu, Anda perlu menemukan koordinat titik $D$, yaitu jarak $x = BD$. Kami akan menuntun Anda melalui beberapa langkah untuk menyelesaikan tugas ini.\n{{fig:fig3}}",
+  "Tentukan ungkapan untuk waktu $t_1$ gerak di lapangan (rute $AD$) sebagai fungsi $x$.",
+  "Tentukan ungkapan untuk waktu $t_2$ gerak di jalan (rute $DC$) sebagai fungsi $x$.",
+  "Tentukan ungkapan untuk waktu total $t$ sebagai fungsi $x$.",
+  "Misalkan solusi Anda untuk waktu total $t$ dan posisi $x$ adalah $t = t_0$ dan $x = x_0$. Masukkan solusi-solusi ini ke dalam ungkapan utama Anda untuk waktu total. Dengan manipulasi aljabar sederhana (mengkuadratkan, dsb.) Anda harus menghilangkan semua akar dan pecahan dalam ungkapan Anda.",
+  "Sekarang, jika solusi untuk $x$ sedikit berbeda dari solusi sebenarnya $x_0$ (dengan kata lain, jika kita meletakkan titik $D$ sedikit lebih dekat ke $B$ atau ke $C$), maka solusi untuk $t$ juga akan sedikit berbeda dari solusi sebenarnya $t_0$. Jadi, kita perlu mencoba \"mengguncang\" solusi-solusi itu untuk melihat apakah keduanya benar-benar solusi yang tepat. Untuk itu, kami sarankan Anda menambahkan perpindahan (gangguan) waktu dan ruang yang kecil $\\Delta t$ dan $\\Delta x$, yaitu alih-alih $t_0$ dan $x_0$, masukkan $t_0 + \\Delta t$ dan $x_0 + \\Delta x$ ke dalam ungkapan utama yang diperoleh pada langkah sebelumnya.",
+  "Tuliskan kembali ungkapan dari langkah sebelumnya dengan mengabaikan semua suku yang mengandung hasil kali yang sangat kecil, seperti $\\Delta t\\cdot\\Delta t$, $\\Delta t\\cdot\\Delta x$ dan $\\Delta x\\cdot\\Delta x$.",
+  "Dengan menggunakan hasil dari langkah sebelumnya, nyatakan perbandingan antara perpindahan waktu dan ruang yang kecil $\\Delta t$ dan $\\Delta x$, yaitu nyatakan besaran $\\Delta t/\\Delta x$.",
+  "Tugas terakhir Anda dalam soal ini adalah menghitung rute dan waktu total. Untuk itu, samakan $\\Delta t/\\Delta x$ dengan nol, dan dengan bantuan beberapa langkah sebelumnya Anda akan dapat melanjutkan untuk memperoleh $x_0$ dan $t_0$."
+ ]
+}

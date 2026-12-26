@@ -1,0 +1,8 @@
+{
+ "2": [
+  "Un hilo largo y delgado está hecho de un material que experimenta una transición de fase, de modo que su resistividad toma uno de dos valores: $\\rho_1$ si su temperatura es menor que $T_c$, y $\\rho_2 = 2\\rho_1$ si la temperatura es mayor que $T_c$.",
+  "Suponga lo siguiente:\\n(a) el flujo de calor por unidad de longitud del hilo hacia el medio ambiente es $W = \\alpha(T - T_0)$, donde $\\alpha$ es una constante, $T$ es la temperatura del hilo y $T_0$ es la temperatura ambiente ($T_0 < T_c$);\\n(b) el hilo es tan delgado que el flujo térmico a lo largo del hilo puede despreciarse casi en todas partes, y el tiempo característico de termalización es mucho menor que el tiempo durante el cual cambia la tensión;\\n(c) aunque el coeficiente $\\alpha$ y el área de la sección transversal $A$ son casi constantes a lo largo del hilo, debido a imperfecciones hay pequeñas variaciones;\\n(d) la longitud del hilo es $L \\gg \\sqrt{A}$.",
+  "La tensión $V$ aplicada a los extremos del hilo se aumenta muy lentamente, a ritmo constante (es decir, linealmente con el tiempo), desde cero hasta que todo el hilo ha experimentado la transición de fase, y después se reduce de nuevo hasta cero al mismo ritmo constante. Dibuje cómo depende del tiempo $t$ la potencia total $P$ disipada en el hilo.",
+  "Su gráfica debe mostrar los valores de la potencia y de la tensión en todo punto en el que $P$ o su derivada temporal sean discontinuas, expresados en función de $P_0 = \\alpha L(T_c - T_0)$ y $V_0 = L\\sqrt{\\alpha\\rho_1(T_c - T_0)/A}$. La solución se considera correcta solo si todos estos puntos tienen valores correctos y todos los tramos de la gráfica son cualitativamente correctos (p. ej., una curva convexa no debe dibujarse como una recta)."
+ ]
+}

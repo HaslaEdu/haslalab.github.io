@@ -1,0 +1,31 @@
+{
+ "1": [
+  "Considere o sistema mecânico mostrado na figura. Duas pequenas esferas $A$ e $B$ de massa $m$ estão fixadas nas extremidades de uma barra homogênea de comprimento $2l$ e massa $4m$, presa pelo seu ponto médio, perpendicularmente, a um eixo horizontal. Acima da posição inicial da esfera $A$, na qual a barra está horizontal e em repouso, há um túnel vertical do qual, em instantes escolhidos especialmente, sai uma bolinha de massa $m$, que colide com as esferas e faz o sistema girar em torno do eixo. A velocidade da bolinha imediatamente antes da colisão é $v$. Como resultado da primeira colisão, o sistema adquire uma certa velocidade angular $\\omega_1$. Quando a esfera $B$ chega à posição ocupada inicialmente pela esfera $A$, $B$ colide com uma nova bolinha, e o sistema adquire uma certa velocidade angular $\\omega_2$, e assim por diante. Em todas as partes do problema, considere todas as colisões elásticas. Despreze os tamanhos das bolinhas e das esferas.\n{{fig:fig1}}\n\n**Parte A. Colisões centrais sem dissipação (2,0 pontos)**\n\nNesta parte do problema, todas as colisões são centrais. Não há dissipação no sistema.",
+  "Determine o momento de inércia do sistema formado pela barra e pelas esferas em relação ao eixo de rotação. Expresse a resposta em termos de $m$ e $l$.",
+  "Expresse a velocidade angular $\\omega_{i+1}$ do sistema após a colisão com a $i + 1$-ésima bolinha em termos de $\\omega_i$, $v$ e $l$.",
+  "Qual é o valor de $\\omega_1$? Expresse a resposta em termos de $v$ e $l$.",
+  "Como seria de esperar, a velocidade angular desse sistema em rotação tende, quando $i \\to \\infty$, a um valor constante $\\omega^*$.",
+  "Expresse $\\omega^*$ em termos de $v$ e $l$.",
+  "Resolvendo a equação de recorrência obtida no item **A1**, obtenha uma expressão explícita para $\\omega_i$. Expresse a resposta em termos de $i$, $v$ e $l$. Dica: use a variável $\\omega_i' = \\omega_i - v/l$.",
+  "Suponha agora que, em vez de um par de esferas, haja dois pares, colocados em barras perpendiculares entre si e ao eixo.",
+  "Qual será o valor limite $\\omega^*$ para esse sistema?",
+  "**Parte B. Colisões não centrais sem dissipação (3,0 pontos)**\n\nVoltemos ao sistema com um par de esferas. Nesta parte do problema estudam-se as colisões não centrais das bolinhas com as esferas $A$ e $B$. Não há dissipação no sistema (inclusive não há atrito entre a bolinha e as esferas).\nCaracterizemos uma colisão não central pelo parâmetro $k = b/r$, onde $b < r$ é o parâmetro de impacto com que a bolinha atinge a esfera, e $r \\ll l$ é a distância entre os centros da bolinha e da esfera quando elas se tocam (veja a figura).\n{{fig:fig2}}",
+  "Para que valor do parâmetro $k_0$ a velocidade da primeira bolinha imediatamente após a colisão com a esfera estará dirigida horizontalmente?",
+  "Daqui em diante, considera-se um valor arbitrário do parâmetro $k$.",
+  "Expresse a velocidade angular $\\omega_{i+1}$ do sistema após a colisão com a $i + 1$-ésima bolinha em termos de $\\omega_i$, $v$, $l$ e $k$.",
+  "Qual é o valor de $\\omega_1$? Expresse a resposta em termos de $v_0$, $l$ e $k$.",
+  "Resolvendo a equação de recorrência obtida no item **B2**, obtenha uma expressão explícita para $\\omega_i$. Expresse a resposta em termos de $i$, $v$ e $l$.",
+  "**Parte C. Inspirado em Kotkin–Serbo (4,0 pontos)**\n\nNesta parte do problema estuda-se o movimento do sistema sob a ação do *atrito*. Sob a ação do atrito, atua sobre o sistema um torque $M$, que é uma certa função da velocidade angular $\\omega$. Dependendo da geometria do sistema, a contribuição principal vem de:\n1. Atrito seco – torque $M = \\alpha I = \\mathrm{const}$;\n2. Atrito viscoso linear – torque $M = \\beta I\\omega$, $\\beta = \\mathrm{const}$;\n3. Atrito viscoso quadrático – torque $M = \\gamma I\\omega^2$, $\\gamma = \\mathrm{const}$.\n\nAqui $I$ é o momento de inércia do sistema. Em vez do momento de inércia do sistema e da velocidade da bolinha, introduza os parâmetros $\\varepsilon = \\frac{ml^2}{I}$ e $\\omega_0 = \\frac{v}{l}$. Em todos os itens da parte **C** as colisões são centrais e elásticas. Expresse todas as respostas dos itens **C1–C3** em termos de $\\varepsilon$ e $\\omega_0$.",
+  "Encontre para quais valores do parâmetro $\\alpha$ o sistema, no regime de atrito seco, continuará se movendo indefinidamente após a primeira colisão com uma bolinha.",
+  "Encontre para quais valores do parâmetro $\\beta$ o sistema, no regime de atrito viscoso linear, continuará se movendo indefinidamente após a primeira colisão com uma bolinha.",
+  "Encontre para quais valores do parâmetro $\\gamma$ o sistema, no regime de atrito viscoso quadrático, continuará se movendo indefinidamente após a primeira colisão com uma bolinha.",
+  "Passemos agora diretamente ao cálculo exato das velocidades angulares médias estacionárias em cada um dos três regimes. Para isso, juntamente com a equação da colisão com uma bolinha, é preciso resolver a equação do movimento livre do sistema e encontrar os pontos estacionários.",
+  "Encontre a velocidade angular estacionária do sistema, média ao longo de um período, $\\overline{\\omega}_1$ no regime de atrito seco. Expresse a resposta em termos de $\\varepsilon$, $\\alpha$ e $\\omega_0$.",
+  "Expresse as respostas dos itens **C5** e **C6** em termos de $\\varepsilon$, $\\beta$ e $\\omega_0$.",
+  "Encontre o valor estacionário da velocidade angular $\\omega_2^\\uparrow$ do sistema imediatamente após cada colisão sucessiva com uma bolinha no regime de atrito viscoso linear.",
+  "Encontre a velocidade angular estacionária do sistema, média ao longo de um período, $\\overline{\\omega}_2$ no regime de atrito viscoso linear.",
+  "Expresse as respostas dos itens **C7** e **C8** em termos de $\\varepsilon$, $\\gamma$ e $\\omega_0$.",
+  "Encontre o valor estacionário da velocidade angular $\\omega_3^\\uparrow$ do sistema imediatamente após cada colisão sucessiva com uma bolinha no regime de atrito viscoso quadrático.",
+  "Encontre a velocidade angular estacionária do sistema, média ao longo de um período, $\\overline{\\omega}_3$ no regime de atrito viscoso quadrático."
+ ]
+}

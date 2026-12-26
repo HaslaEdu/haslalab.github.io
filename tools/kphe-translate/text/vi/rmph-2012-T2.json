@@ -1,0 +1,23 @@
+{
+ "2": [
+  "Trong bài này bỏ qua các hiệu ứng hấp dẫn. Trừ khi có nói khác, các chất luôn được coi là đồng nhất và đẳng hướng.\n\n**A.** Xét một thanh đàn hồi rất mảnh, bị ngăn không cho uốn cong. Thanh có chiều dài $L$, khối lượng riêng $\\rho$ và suất đàn hồi Young $E$. Tiết diện của thanh được coi là không đổi. Thanh được kéo giãn nhẹ từ cả hai đầu rồi để dao động tự do.",
+  "Hãy viết động năng của thanh tại một thời điểm nào đó theo khối lượng $m$, chiều dài $L$ của nó và tốc độ biến thiên của biến dạng kéo $\\varepsilon$.",
+  "Hãy viết thế năng đàn hồi của thanh tại một thời điểm nào đó theo $m$, $\\rho$, $E$ và $\\varepsilon$.",
+  "Chứng minh rằng định luật bảo toàn cơ năng đối với thanh dẫn đến phương trình vi phân đặc trưng của dao động điều hòa không tắt dần. Dựa vào sự tương tự với một chất điểm khối lượng $m$ chịu tác dụng của lực $\\sigma S$ ($\\sigma$ là ứng suất kéo và $S$ là tiết diện), hãy chỉ rõ đại lượng đóng vai trò tọa độ ở đây.",
+  "Hãy viết biểu thức chu kỳ dao động dọc nhỏ của thanh theo $L$, $\\rho$ và $E$.",
+  "**B.** Xét một quả cầu đàn hồi bán kính $R$, làm bằng cùng vật liệu với thanh ở trên. Gọi $\\varepsilon$ là biến dạng kéo $\\Delta R/R$. Quả cầu được nén nhẹ một cách đều rồi để dao động tự do.",
+  "Hãy viết cơ năng của quả cầu tại một thời điểm nào đó theo $m$, $R$, $\\rho$, $E$, $\\varepsilon$ và tốc độ biến thiên của $\\varepsilon$.",
+  "Hãy viết biểu thức chu kỳ dao động xuyên tâm nhỏ của quả cầu theo $R$, $\\rho$ và $E$.",
+  "**C.** Xét một tấm đàn hồi hình chữ nhật rất mỏng, bị ngăn không cho uốn cong. Tấm có các kích thước dài lần lượt là $L$ và $l$. Bề dày của tấm được coi là không đổi.\nTác dụng của các ứng suất kéo $\\sigma_x$ và $\\sigma_y$ lên tấm KHÔNG độc lập với nhau, theo nghĩa là sự kéo giãn theo một phương dẫn đến sự co lại theo phương kia. Trong giới hạn của định luật Hooke, điều này có thể được viết là:\n$$\\varepsilon_x = -\\mu\\frac{\\sigma_y}{E},\\qquad \\varepsilon_y = -\\mu\\frac{\\sigma_x}{E}$$\ntrong đó thừa số không thứ nguyên $\\mu$ (hệ số Poisson) có giá trị vào khoảng $0.3$.",
+  "Hãy biểu diễn $\\sigma_x$ và $\\sigma_y$ theo $\\varepsilon_x$, $\\varepsilon_y$, $E$ và $\\mu$.",
+  "Hãy viết hệ phương trình vi phân cho chuyển động của một chất điểm khối lượng $m$ theo hai phương vuông góc, sử dụng làm tọa độ các đại lượng tương đương đã tìm ở ý c.",
+  "Hãy tìm các giá trị khả dĩ của $\\omega$ để nghiệm của hệ trên là các dao động điều hòa đơn giản không tắt dần (các mode):\n$$\\varepsilon_x = A\\sin\\omega t,\\qquad \\varepsilon_y = B\\sin\\omega t.$$\nBiểu diễn kết quả theo $L$, $l$, $\\rho$, $E$ và $\\mu$.",
+  "Nói chung, nghiệm của hệ phương trình trên là sự chồng chất của hai mode đã tìm được. Với một tấm hình vuông ($L = l$) và hệ số Poisson nhỏ ($\\mu^2 \\ll 1$), hãy biểu diễn chu kỳ phách theo $\\mu$ và chu kỳ $T_{\\mathrm{long}}$ của dao động dọc của một thanh có cùng chiều dài.",
+  "**D.** Bây giờ, thay vì bị nén, tấm bị xô lệch nhẹ dọc theo một trong các kích thước, do tác dụng của ứng suất trượt $\\tau$, như trên hình vẽ bên cạnh. Biến dạng trượt được định nghĩa là $\\tan\\gamma \\approx \\gamma$, và định luật Hooke có dạng:\n$$\\gamma = \\frac{1}{G}\\tau\\ ;\\ [\\tau]_{\\mathrm{SI}} = [G]_{\\mathrm{SI}} = \\mathrm{N/m^2},$$\ntrong đó $G$ là cái gọi là suất trượt.\n{{fig:fig2}}",
+  "Hãy biểu diễn $G$ theo $E$ và $\\mu$.",
+  "Hãy tìm chu kỳ các dao động xô lệch nhỏ của tấm theo $L$, $\\rho$ và $G$. Biểu diễn chu kỳ đó theo $\\mu$ và chu kỳ $T_{\\mathrm{long}}$ của một thanh có cùng chiều dài dao động dọc.",
+  "**E.** Một hình trụ bán kính $R$ và chiều dài $L$, làm bằng cùng vật liệu như trên, được xoắn nhẹ rồi để dao động tự do. Biến dạng xoắn được định nghĩa là góc $\\theta$ mà hình trụ bị xoắn đi dưới tác dụng của một mômen lực. Định luật Hooke bây giờ có dạng:\n$$\\theta = \\frac{1}{C}M\\ ;\\ [C]_{\\mathrm{SI}} = [M]_{\\mathrm{SI}} = \\mathrm{N\\,m},$$\ntrong đó $C$ là cái gọi là hằng số xoắn đàn hồi.",
+  "Hãy tìm chu kỳ các dao động xoắn nhỏ của hình trụ theo $L$, $\\rho$ và $G$.",
+  "Hãy biểu diễn hằng số xoắn đàn hồi theo $R$, $L$, $E$ và $\\mu$."
+ ]
+}

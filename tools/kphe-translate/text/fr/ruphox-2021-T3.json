@@ -1,0 +1,19 @@
+{
+ "1": [
+  "**Partie A. Mouvement dans un champ non uniforme de direction constante (3,9 points)**\n\nUne particule de charge $q$ et de masse $m$ se déplace sous la seule action d'un champ électrique $E(y)$ parallèle à l'axe $y$ le long de la trajectoire $y = b\\sqrt{1 - \\frac{x^2}{a^2}}$ (les grandeurs $a$ et $b$ sont connues et $a, b > 0$). À l'instant initial, la vitesse de la particule est $v_0$ et elle est dirigée perpendiculairement au champ électrique.",
+  "Trouver la dépendance de la projection du champ électrique $E_y(y)$ en fonction de la coordonnée $y$, où $y \\in (0, b]$. Exprimer la réponse en fonction de $v_0, a, b, q, m$.",
+  "Depuis le même point initial, dans le même champ électrique, on lâche une particule identique sans vitesse initiale. Déterminer la vitesse $v_1$ lorsque la particule a parcouru une distance $s = b/41$. Exprimer la réponse en fonction de $v_0, a, b$.",
+  "Trouver la durée du mouvement $\\tau$ pour la partie précédente. Exprimer la réponse en fonction des grandeurs données en A1.",
+  "**Partie B. Répartition des charges (2,1 points)**",
+  "Par commodité, nous utiliserons désormais la notation suivante. Soit $E_y(b) = E_0$. Écrire comment $E_y(y)$ de A1 s'exprime en fonction de $E_0, b, y$.",
+  "Le champ électrique est maintenant organisé comme suit :\n$E = 0$ pour $y > 2b$ ; $y < \\frac{b}{100}$\nPour $y \\in (b/100, 2b)$, la dépendance fonctionnelle trouvée dans la partie A1 est vérifiée.\nRappelons que le champ électrique est partout parallèle à l'axe $Oy$.\nCe champ électrique est créé par le système de charges suivant :\nUn plan chargé $y = y_1 = b/100$ de densité surfacique de charge $\\sigma_1$ ;\nUn plan chargé $y = y_2 = 2b$ de densité surfacique de charge $\\sigma_2$ ;\nUne charge volumique de densité $\\rho(y)$ répartie entre les plans mentionnés ci-dessus.",
+  "Trouver $\\sigma_1$, $\\sigma_2$, $\\rho(y)$. Exprimer la réponse en fonction de $E_0$, $b$, $y$ et des constantes fondamentales.",
+  "**Partie C. Surfaces équipotentielles d'un segment chargé (4 points)**\n\nUne tige de longueur $2L$ est chargée uniformément sur sa longueur avec une densité linéique de charge $\\rho$. On introduit un repère $YOX$ d'origine au centre de la tige, l'axe $OX$ étant dirigé le long de la tige et l'axe $OY$ perpendiculairement à celle-ci.",
+  "Trouver les points situés sur les droites $x = 0$ et $y = 0$ où le potentiel est égal à $\\varphi_0$.",
+  "Démontrer que la courbe $y(x)$ telle que le potentiel en chacun de ses points est égal à $\\varphi_0$ est une ellipse. Trouver l'équation de cette ellipse en coordonnées $y(x)$, ainsi que son demi-grand axe $a$ et son demi-petit axe $b$.",
+  "Le long d'un fil lisse ayant la forme de l'ellipse trouvée dans la partie C2, on lance depuis le point $x = 0$, avec la vitesse $v_0$, une particule chargée de masse $m$ et de charge $q$. Le potentiel du fil est $\\varphi_0$.",
+  "Trouver le rayon de courbure $R$ de cette ellipse au point d'abscisse $x$. Exprimer la réponse en fonction de $x$, $a$ et $b$.\nRemarque : si une fonction $y = f(x)$ est donnée, son rayon de courbure en un point donné peut être calculé par la formule\n$$R = \\frac{\\left(1 + y'^2\\right)^{\\frac{3}{2}}}{|y''|}.$$",
+  "Trouver la force d'interaction entre la particule et le fil aux points où le fil coupe la droite $x = 0$. Exprimer la réponse en fonction de $m, q, v_0, L, \\rho, \\varphi$ et des constantes physiques.",
+  "Trouver la force d'interaction entre la particule et le fil aux points où le fil coupe la droite $y = 0$. Exprimer la réponse en fonction de $m, q, v_0, L, \\rho, \\varphi$ et des constantes physiques."
+ ]
+}

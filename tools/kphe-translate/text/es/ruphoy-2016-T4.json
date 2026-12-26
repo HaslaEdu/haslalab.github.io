@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Una corriente eléctrica se caracteriza por su intensidad y su frecuencia. En la práctica, cuando se aplica a una entrada cierta tensión periódica, a veces se desea eliminar algunas frecuencias. Los circuitos que permiten lograrlo se llaman filtros. En este problema, considere el filtro paso bajo más sencillo: un circuito $RC$ (vea la figura).\n{{fig:fig1}}",
+  "**Parte A. Señal armónica (0,8 puntos)**",
+  "A la entrada se aplica una señal con amplitud de tensión $V_{in}$ y frecuencia angular $\\omega$.\nDetermine la amplitud de tensión $V_C$ de la señal de salida. Exprese la respuesta en función de $V_{in}$, $\\omega$, $R$, $C$.",
+  "Represente gráficamente la respuesta amplitud-frecuencia de la señal de salida.",
+  "Suponga que a la entrada se aplica una señal de la forma $\\sum_i V_{in} \\sin \\omega_i t$ (para todo $i$ se cumple la condición $\\omega_i < \\omega_{i+1}$). Entonces la señal de salida tiene la forma $\\sum_i V_i \\sin(\\omega_i t + \\phi_i)$. ¿Qué magnitud es mayor: $V_i$ o $V_{i+1}$?",
+  "**Parte B. Pulso rectangular único (1,0 puntos)**\n\nSin embargo, la señal de entrada no siempre es sinusoidal (o una suma finita de senos). En la siguiente parte del problema, considere un único pulso rectangular (vea la Fig. 2) de amplitud $U$ y duración $\\tau$ aplicado al circuito $RC$.\n{{fig:fig2}}",
+  "Considere un pulso corto «balístico» ($\\tau \\ll RC$).\n¿Cuál es la tensión de salida máxima $U_{CM}$ en este proceso? Exprese la respuesta en función de $U$, $\\tau$, $R$, $C$.",
+  "¿Cómo cambia la tensión de salida máxima $U_{CM}$ si la amplitud del pulso se duplica y su duración se reduce a la mitad? Es decir, halle la razón $U_{CM2}/U_{CM1}$.",
+  "**Parte C. Pulsos rectangulares periódicos (6,2 puntos)**\n\nConsidere una señal de entrada periódica formada por pulsos rectangulares cortos sucesivos dirigidos en sentidos opuestos. El período de la señal es $T$, la amplitud de la señal $U$ y la duración del pulso $\\tau$. Se llama factor de trabajo a la magnitud $S = 2\\tau/T$. Introducimos también la magnitud adimensional $A = T/RC$.\n{{fig:fig3}}",
+  "Trace cualitativamente la gráfica de la señal de salida en función del tiempo en régimen estacionario.",
+  "Determine la razón entre la amplitud de la señal de salida y la amplitud de la señal de entrada, $U_M/U$. Exprese la respuesta en función de $A$ y $S$.",
+  "Suponiendo $S \\ll 1$ y $A \\gg 1$, halle en primera aproximación el valor de $A$ para el cual $U_M/U = 1/2$. Exprese la respuesta en función de $S$.",
+  "Mediante iteraciones sucesivas, halle $A$ para el cual $U_M/U = 1/2$, con cuatro cifras significativas, para $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Trace cualitativamente las gráficas de $U_M/U$ en función de $A$, con escala logarítmica en $A$, para $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Trace cualitativamente las gráficas de la dependencia normalizada $U_M/(US)$ en función de $A$, con escala logarítmica en ambos ejes, para $S_3 = 0.1$; $S_4 = 0.01$.",
+  "**Parte D. Pulsos rectangulares en un circuito LC (2,0 puntos)**\n\nConsidere ahora un circuito $LC$ ideal.\n{{fig:fig4}}",
+  "En el instante $t = 0$, un circuito con frecuencia propia $f = 100\\ \\mathrm{Hz}$ se excita mediante una secuencia periódica de pulsos rectangulares de duración $\\tau = 0.02\\ \\mathrm{s}$ (Fig. 4). La amplitud de los pulsos es $U_0 = 5\\ \\mathrm{V}$. Halle el período de repetición de los pulsos $T$ para el cual el valor medio de la tensión en el condensador es $U_{\\text{ср}} = 2\\ \\mathrm{V}$. Trace la gráfica de $U_C(t)$. Indique en la gráfica todos los valores característicos."
+ ]
+}

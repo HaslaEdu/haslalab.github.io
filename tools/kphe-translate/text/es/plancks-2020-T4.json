@@ -1,0 +1,11 @@
+{
+ "4": [
+  "{{fig:fig4a}}\n\nEl tiempo de vuelo transitorio (ToF) es una herramienta muy utilizada para medir la movilidad, $\\mu$. El principio es que, midiendo fotocorrientes transitorias, se puede hallar el tiempo que tarda un paquete de portadores de carga en atravesar el volumen del material de prueba cuando es impulsado por una tensión de polarización aplicada. Los pares electrón-hueco se generan por excitación, normalmente con un único láser pulsado. Se generan cerca del electrodo de incidencia y viajan juntos a través de la muestra que se mide, como un paquete de carga, en la dirección correspondiente a la tensión de polarización. Una vez en el electrodo opuesto, los portadores de carga pueden extraerse y medirse el tiempo de tránsito, $t_{tr}$. Este proceso se representa en la figura 1.\n{{fig:fig4b}}\n{{fig:fig4c}}",
+  "La figura 2 muestra una gráfica log-log típica de la fotocorriente frente al tiempo. Deduce a partir de esta gráfica dónde estará el tiempo de tránsito y explica por qué has elegido esa posición. No es necesario que des un valor concreto del tiempo de tránsito.\n\nPara hallar la movilidad se usa la relación:\n$$\\mu = \\frac{d^2}{V t_{tr}}$$\ndonde $V$ es la tensión y $d$ denota el espesor del dispositivo, normalmente $1.33 \\pm 0.07\\ \\mu\\mathrm{m}$. Se puede representar esta relación lineal entre el inverso del tiempo de tránsito y la tensión de polarización aplicada, como se muestra en la figura 3.",
+  "A partir de la figura 3, calcula la movilidad de los portadores de carga de esta muestra. Incluye un error adecuado en tu resultado.",
+  "Todavía no hemos comentado qué tipo de portadores de carga estamos midiendo. Con la información ya proporcionada, ¿de qué partícula cargada hemos medido la movilidad? ¿Qué ocurre con la carga opuesta?",
+  "Los portadores de carga pueden quedar atrapados mientras se mueven por el volumen de la muestra en su camino hacia el electrodo. Da un ejemplo de un tipo de trampa así.",
+  "¿Cómo afectará al paquete de carga el atrapamiento de partículas cargadas y cómo cambiará la figura 2?",
+  "¿Qué aspecto tendrá la figura 2 si no aplicamos una tensión de polarización? Explica por qué."
+ ]
+}

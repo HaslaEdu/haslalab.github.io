@@ -1,0 +1,36 @@
+{
+ "1": [
+  "Mit einer speziellen Technologie zur Bearbeitung von Polymerwerkstoffen lässt sich erreichen, dass ihre Oberflächeneigenschaften anisotrop sind. So wird zum Beispiel die Bewegung eines Polyethylenstreifens über die horizontale Tischoberfläche in Richtung $AB$ (in Abb. 1 nach rechts) durch den Reibungskoeffizienten $\\mu_1$ beschrieben, die Bewegung in Richtung $BA$ durch den Reibungskoeffizienten $\\mu_2 < \\mu_1$. Unterzieht man einen auf dem Tisch liegenden Streifen der Länge $l$ einer zyklischen Erwärmung und Abkühlung, so kann man beobachten, dass sich der Streifen über die Tischoberfläche bewegt.\n{{fig:fig1}}",
+  "In welche Richtung ($AB$ oder $BA$) verschiebt sich der Streifen nach einer großen Anzahl von Zyklen?",
+  "Um welche Strecke verschiebt sich der Streifen in $N$ Erwärmungs-Abkühlungs-Zyklen, wenn die Differenz zwischen der maximalen und der minimalen Temperatur im Zyklus $\\Delta T$ beträgt? Geben Sie die Antwort als Formel an.",
+  "Berechnen Sie, um welche Strecke sich ein Streifen der Länge $l = 20\\ \\mathrm{cm}$ in $N = 100$ Erwärmungs-Abkühlungs-Zyklen verschiebt, wenn sich seine Temperatur um $\\Delta T = 80\\ ^\\circ\\mathrm{C}$ ändert. Die Reibungskoeffizienten betragen $\\mu_1 = 0.15$, $\\mu_2 = 0.05$.",
+  "Nehmen Sie an, dass sich bei einer Temperaturänderung des Polyethylens um $\\Delta T$ seine Länge um $\\Delta l = \\alpha l\\Delta T$ ändert, wobei $l$ die Länge des Streifens bei Zimmertemperatur und $\\alpha = 2\\cdot 10^{-4}\\ ^\\circ\\mathrm{C}^{-1}$ der Wärmeausdehnungskoeffizient von Polyethylen ist. Der Streifen hat eine konstante Dicke, verbiegt sich nicht und wird mit seiner ganzen Fläche gleichmäßig an den Tisch gedrückt. Erwärmung und Abkühlung erfolgen langsam."
+ ],
+ "2": [
+  "In den Einlass eines glatten geraden Rohres mit konstantem Querschnitt $S$, dessen Achse horizontal ist, strömt ein ideales mehratomiges Gas mit der Geschwindigkeit $v_1$. Der Druck des Gases am Einlass des Rohres beträgt $P_1$, die Dichte $\\rho_1$. Der Druck des Gases am Auslass des Rohres beträgt $P_2 = P_1 + \\Delta P$. Bestimmen Sie:",
+  "die Dichte $\\rho_2$ und die Geschwindigkeit $v_2$ des Gases am Auslass des Rohres;",
+  "das Verhältnis $T_2/T_1$ der Gastemperaturen am Auslass bzw. am Einlass des Rohres;",
+  "die Wärmeleistung $N$, die das Rohr an die Umgebung abgibt.",
+  "Nehmen Sie an, dass in jedem Querschnitt des Rohres Dichte und Druck des Gases konstant sind und nicht von der Zeit abhängen. Viskose Reibung kann vernachlässigt werden."
+ ],
+ "3": [
+  "Nach einem Modell des Ohmmeters besteht es aus einer idealen Gleichspannungsquelle $\\mathscr{E}$ (mit dem Innenwiderstand null) und einem mit ihr in Reihe geschalteten Widerstand mit dem Widerstandswert $r$ und einem idealen Amperemeter (Abb. 2). Wird der zu untersuchende Widerstand an die Klemmen $A$ und $B$ angeschlossen, so zeigt das eingebaute Amperemeter eine Stromstärke an, die dann in den Wert des gemessenen Widerstands umgerechnet und auf der Anzeige des Ohmmeters dargestellt wird. Schließt man an die Anschlüsse eines solchen Ohmmeters eine Diode an, deren Strom-Spannungs-Kennlinie in Abb. 3 dargestellt ist, so zeigt es den Widerstand $R_D = 6\\ \\mathrm{k\\Omega}$ an.\n{{fig:fig3a}}\n{{fig:fig3b}}\n\nSchaltet man zu dieser Diode einen Widerstand mit dem Widerstandswert $R = 20\\ \\mathrm{k\\Omega}$ in Reihe und misst den Widerstand des entstandenen Paares mit dem Ohmmeter, so zeigt es $R_1 = 30\\ \\mathrm{k\\Omega}$ an. Schließt man statt des Widerstands und der Diode eine ideale Batterie mit der Spannung $U_{\\text{Б}} = 3\\ \\mathrm{V}$ an das Ohmmeter an (die Polung des Anschlusses ist unbekannt!), so zeigt es einen negativen Widerstand $R_{\\text{Б}} = -7.5\\ \\mathrm{k\\Omega}$ ($R_{\\text{Б}} < 0$) an. Bestimmen Sie aus diesen Daten:",
+  "die Spannung $\\mathscr{E}$ der inneren Quelle des Ohmmeters;",
+  "den Innenwiderstand $r$ des Ohmmeters;",
+  "die Spannung $U_0$, bei der die Diode öffnet;",
+  "die Anzeige $R_{\\text{Б1}}$ des Ohmmeters, wenn dieselbe Batterie mit umgekehrter Polung an das Ohmmeter angeschlossen wird.",
+  "Anmerkung: Das im Ohmmeter eingebaute Amperemeter misst die Stromstärke unter Berücksichtigung ihrer Richtung. Fließt der Strom in umgekehrter Richtung durch das Amperemeter, so wird sein Wert als negativ gewertet. Das Ohmmeter führt alle Berechnungen vorzeichenrichtig aus."
+ ],
+ "4": [
+  "Ein unendlich langer dünnwandiger dielektrischer Zylinder mit dem Radius $R$ wurde entlang seiner Rotationsachse in gleiche „Viertel“ zerteilt. Zwei gegenüberliegende Viertel wurden gleichmäßig mit der Flächenladungsdichte $\\sigma > 0$ geladen, die anderen beiden blieben ungeladen.\n{{fig:fig4}}",
+  "Bestimmen Sie die Vektoren der elektrischen Feldstärke des Zylinders in Punkten nahe seinem Mittelpunkt mit den Koordinaten $(x;\\ 0)$ und $(0;\\ y)$. Nehmen Sie $x, y \\ll R$ an.",
+  "Die Koordinatenachsen $OX$ und $OY$ sind entlang der Winkelhalbierenden der rechten Winkel gerichtet (Abb. 4)."
+ ],
+ "5": [
+  "Zwei autonome Forschungssonden bewegen sich mit abgeschalteten Triebwerken im tiefen Weltraum, fern von anderen Körpern, auf Kursen, die sich unter einem rechten Winkel kreuzen, aufeinander zu. Die Masse der ersten Sonde beträgt $m_1 = m$, ihre Geschwindigkeit $v_1 = v$. Die Masse der zweiten Sonde beträgt $m_2 = 4m$, ihre Geschwindigkeit $v_2 = v/3$. In dem Moment, in dem der Abstand zwischen den Sonden $L$ wird und der Abstand der ersten Sonde vom Kreuzungspunkt der Bahnen $x$ beträgt, werden auf beiden Sonden die Triebwerke mit einer Schubkraft $F$ von konstantem Betrag eingeschaltet, wobei der Schubkraftvektor in jedem Moment von der anderen Sonde weg gerichtet ist. Die Abbildung zeigt den Moment des Einschaltens der Triebwerke. Die Triebwerke werden abgeschaltet, wenn der Abstand zwischen den Sonden $2L$ wird. Die Abmessungen der Sonden sind klein gegenüber $L$, und ihre gravitative Wechselwirkung kann vernachlässigt werden.\n{{fig:fig5}}",
+  "Bei welchem Wert $x = x_{\\text{кр}}$ würden die Sonden zusammenstoßen, wenn ihre Triebwerke nicht eingeschaltet würden?",
+  "Bestimmen Sie den minimalen Wert der Schubkraft $F_{\\text{мин}}$, bei dem die Sonden nicht zusammenstoßen, wenn $x = x_{\\text{кр}}$ ist.",
+  "Die Schubkräfte der Triebwerke seien $F = F_{\\text{мин}} + dF$ ($dF \\ll F_{\\text{мин}}$), und es sei $x = x_{\\text{кр}}$. Bestimmen Sie den Vektor der Endgeschwindigkeit der ersten Sonde in der Form $\\alpha\\vec{v_1} + \\beta\\vec{v_2}$.",
+  "Die Schubkraft der Triebwerke sei $F$, und es sei $x = x_1$ ($x_1 > x_{\\text{кр}}$). Bestimmen Sie den Betrag der Endgeschwindigkeit der ersten Sonde relativ zur zweiten."
+ ]
+}

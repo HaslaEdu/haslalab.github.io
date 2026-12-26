@@ -1,0 +1,21 @@
+{
+ "1": [
+  "**Teil A. Gasströmung in einem Rohr mit veränderlichem Querschnitt (5 Punkte)**\n\nIn diesem Teil der Aufgabe strömt ein Gas der molaren Masse $\\mu$ stationär durch ein gerades horizontales Rohr, ohne Reibung an dessen Wänden. Betrachte die Eingangsparameter des Gases $v_0$, $T_0$, $S_0$, $\\rho_0$ sowie $C_p$ als gegeben. Betrachte außerdem jeden Querschnitt als symmetrisch und vernachlässige die zur Symmetrieachse senkrechten Geschwindigkeitskomponenten.\n{{fig:fig1}}",
+  "Das Rohr sei adiabatisch isoliert. Leite die Abhängigkeit der Geschwindigkeit des Gases von seiner Temperatur her.",
+  "Zeige, dass für die Gasströmung die folgende Beziehung gilt:\n$$v\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -\\frac{1}{\\rho}\\frac{\\mathrm{d}P}{\\mathrm{d}x}.$$",
+  "Nun wird jedem Rohrabschnitt der Länge $L$ eine Heizleistung $N = kL$ zugeführt. Leite einen Ausdruck für die Geschwindigkeit des Gases als Funktion von $x$ und $T$ her.",
+  "Nun hängt auch die Temperatur des Gases linear von $x$ ab, gemäß $T = T_0 + \\alpha x$. Zeige, dass sich das Gas gleichmäßig beschleunigt durch das Rohr bewegt, und bestimme diese Beschleunigung $a$.",
+  "Leite die Gleichung eines polytropen Prozesses mit konstanter molarer Wärmekapazität $C$ in den Koordinaten $(P, \\rho)$ her.",
+  "Zeige, dass sich das Gas unter den Bedingungen von Teil A4 so bewegt, als durchliefe es einen polytropen Prozess.",
+  "Leite einen Ausdruck für die Dichte des Gases als Funktion von $x$ her.",
+  "**Teil B. Ein geschlossenes Rohr (5 Punkte)**\n\nBetrachte ein Viereck $abcd$, entlang dessen sich eine bestimmte Gasmasse stationär bewegt. Wir führen die Bezeichnungen $ab = L_1$, $bc = L_2$, $cd = L_3$, $da = L_4$ ein. Auf dem Abschnitt $ab$ gilt:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\alpha;$$\nauf dem Abschnitt $bc$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\beta;$$\nbetrachte $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$ und $A$ als gegeben. Für den Abschnitt $cd$ gilt:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\alpha$$\nund für $da$:\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\beta.$$\n{{fig:fig2}}\n\nFür jedes Rohr ist die $x$-Achse vom ersten Punkt des Abschnitts zum zweiten gerichtet (zum Beispiel für $ab$ von $a$ nach $b$).",
+  "Bestimme den Massenstrom $\\dot m$ des Gases.",
+  "Bestimme die Wärmemengen $\\delta Q_{ab}$, $\\delta Q_{bc}$, $\\delta Q_{cd}$, $\\delta Q_{da}$, die eine Gasportion der Masse $\\mathrm{d}m$ auf diesen Abschnitten des Vierecks aufnimmt. Die Antworten dürfen durch $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$ und $\\mathrm{d}m$ ausgedrückt werden.",
+  "Drücke $\\beta$ und $B$ durch $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$ aus.",
+  "Beweise, dass für die Stationarität eines solchen Systems die molare Wärmekapazität des Gases während des gesamten Zyklus konstant sein muss.",
+  "Bestimme die Beschleunigungen $a_{ab}$ und $a_{bc}$ durch $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Bestimme die Geschwindigkeiten $v_b$, $v_c$ und $v_d$ durch $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Bestimme die kleinste Zeit $t$, nach der das Gas in seine Anfangslage zurückkehrt. Drücke die Antwort durch die Geschwindigkeiten an den Verbindungsstellen der Rohre und die Beschleunigungen in den Rohren aus (dieser Teil wird nicht bewertet, wenn B5 und B6 nicht gelöst sind).",
+  "Bestimme die Masse des Gases im Rohr. Drücke die Antwort durch $\\dot m$ und $t$ aus (dieser Teil wird nicht bewertet, wenn B5 und B6 nicht gelöst sind)."
+ ]
+}

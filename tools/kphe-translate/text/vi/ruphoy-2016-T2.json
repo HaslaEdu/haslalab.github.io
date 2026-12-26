@@ -1,0 +1,27 @@
+{
+ "1": [
+  "Chất lỏng có thể chuyển sang trạng thái rắn và trạng thái khí; đó là các chuyển pha loại một (tức là các chuyển pha gắn với sự hấp thụ hoặc tỏa nhiệt). Các chuyển pha này diễn ra ở nhiệt độ không đổi. Trong các bảng số liệu, những nhiệt độ này thường được cho ở điều kiện tiêu chuẩn. Nhưng giá trị của chúng phụ thuộc vào nhiều yếu tố. Trong bài toán này, bạn được đề nghị xét một số yếu tố đó (chỉ xét các chuyển pha loại một).\n\nĐường chuyển pha của một chất từ trạng thái $1$ sang trạng thái $2$ được mô tả bởi phương trình Clapeyron–Clausius\n$$\\frac{dp}{dT} = \\frac{q_{12}}{T(v_2 - v_1)}$$\ntrong đó $p$ là áp suất, $T$ là nhiệt độ, $q_{12}$ là nhiệt chuyển pha riêng $1 \\to 2$, $v_1, v_2$ là các thể tích riêng.",
+  "Ở Thụy Sĩ, trên đỉnh Dufourspitze ở độ cao $4634\\ \\mathrm{m}$, nước sôi ở nhiệt độ bao nhiêu, nếu áp suất ở đó là $430\\ \\mathrm{mmHg}$? Áp suất tiêu chuẩn là $760\\ \\mathrm{mmHg}$. Ở điều kiện tiêu chuẩn nước sôi ở $100^\\circ\\mathrm{C}$.",
+  "Hóa ra sức căng bề mặt $\\sigma$ của chất lỏng có thể ảnh hưởng đến áp suất hơi bão hòa của chất phía trên một mặt cong ($K$ là độ cong của mặt, đại lượng nghịch đảo của bán kính cong).",
+  "Tìm áp suất Laplace, tức là hiệu áp suất ở hai phía của mặt chất lỏng cong, đối với mặt hình trụ. Biểu diễn đáp số theo $\\sigma$, $K$, $p_a$ (áp suất khí quyển) và các hằng số vật lí.",
+  "Tìm áp suất Laplace đối với mặt cầu. Biểu diễn đáp số theo $\\sigma$, $K$, $p_a$ (áp suất khí quyển) và các hằng số vật lí.",
+  "Xét một bọt khí trong chất lỏng. Áp suất ở đâu lớn hơn: bên trong (IN) bọt khí hay bên ngoài (OUT)?",
+  "Trong phần tiếp theo của bài toán, hãy xét độ cong của mặt chất lỏng ảnh hưởng thế nào đến áp suất hơi bão hòa. Để giải, hãy xét các bình thông nhau hình trụ đặt trong một bộ ổn nhiệt giữ nhiệt độ $T$ (Hình 1 vẽ trường hợp chất lỏng làm dính ướt thành bình), sao cho độ rộng của một trong hai bình cho phép quan sát được hiện tượng mao dẫn. Áp suất hơi phía trên mặt phẳng $AB$ là $p_1$, phía trên $CD$ là $p_2$; $K$ là độ cong của mặt $CD$. Thể tích riêng của chất lỏng là $v_L$, của hơi là $v_G$ (coi khối lượng riêng của hơi thay đổi không đáng kể khi độ cao thay đổi một lượng $h$).\n{{fig:fig1}}",
+  "Biểu diễn $h$ theo $\\sigma$, $K$, $v_L$, $v_G$, $T$, $\\mu$ và các hằng số vật lí ($\\mu$ là khối lượng mol).",
+  "Giả sử chất lỏng làm dính ướt thành bình. Biểu diễn hiệu áp suất $p_2 - p_1$ theo $\\sigma$, $K$, $v_L$, $v_G$, $T$, $\\mu$ và các hằng số vật lí.",
+  "Đáp số sẽ như thế nào nếu chất lỏng không làm dính ướt thành bình? Biểu diễn đáp số theo $\\sigma$, $K$, $v_L$, $v_G$, $T$, $\\mu$ và các hằng số vật lí.",
+  "Khi độ cong của mặt lớn, $\\sigma K \\gg |p_2 - p_1|$, không thể coi khối lượng riêng của hơi là không đổi nữa. Khi đó hiệu áp suất $p_2 - p_1$ bằng bao nhiêu? Biểu diễn đáp số theo $\\sigma$, $K$, $v_L$, $v_G$, $T$, $\\mu$ và các hằng số vật lí.",
+  "Trong phần tiếp theo của bài toán, bạn được đề nghị xét các điều kiện chuyển pha thay đổi thế nào nếu hòa tan một chất nào đó vào chất lỏng. Điều đầu tiên cần xét là sự thẩm thấu, quá trình khuếch tán một chiều qua một màng bán thấm. Màng này chỉ cho các phân tử dung môi đi qua. Các phân tử dung môi khuếch tán về phía có nồng độ chất tan lớn hơn. Mật độ phân tử dung môi là $n$, của chất tan là $n_s$. Do hiện tượng này xuất hiện áp suất thẩm thấu $p_{os}$: áp suất dư trong dung dịch mà tại đó sự khuếch tán của các phân tử dung môi dừng lại. Hình 2 vẽ một thẩm thấu kế, dụng cụ đo áp suất thẩm thấu.\n{{fig:fig2}}",
+  "Biểu diễn áp suất thẩm thấu $p_{os}$ đối với dung dịch loãng (dung dịch có nồng độ chất tan nhỏ). Biểu diễn đáp số theo $p_a$, $n$, $n_s$, $T$ và các hằng số vật lí.",
+  "Hãy xét áp suất hơi bão hòa thay đổi thế nào nếu hòa tan một lượng nhỏ chất nào đó vào chất lỏng. Trên Hình 3, dung dịch và nước được ngăn cách bởi một màng bán thấm; $p_0$ là áp suất hơi bão hòa phía trên nước, $p$ là áp suất hơi bão hòa phía trên dung dịch.\n{{fig:fig3}}",
+  "Biểu diễn hiệu $p - p_0$ theo $v_L$, $v_G$, $p_{os}$ và các hằng số vật lí.",
+  "Biểu diễn hiệu $p - p_0$ theo $p_0$, $n$, $n_s$ và các hằng số vật lí.",
+  "Trong phần tiếp theo của bài toán, hãy xét ba pha của một chất ($1$ là chất lỏng, $2$ là hơi, $3$ là chất rắn; $q_{21}$, $q_{23}$, $q_{13}$ lần lượt là nhiệt riêng tỏa ra trong các chuyển pha $2 \\to 1$, $2 \\to 3$ và $1 \\to 3$, $q_{21} > 0$, $q_{23} > 0$, $q_{13} > 0$). Hãy xét điểm cân bằng ba pha (điểm ba).",
+  "Coi hiệu giữa $p$ và $p_0$ là nhỏ, hãy tìm độ biến thiên nhiệt độ sôi của chất lỏng khi hòa tan một chất nào đó vào nó. Biểu diễn đáp số theo $\\mu$, $T$, $q_{12}$, $n_s$, $n$ và các hằng số vật lí.",
+  "Độ biến thiên nhiệt độ sôi của chất lỏng khi hòa tan một chất gì đó vào nó có dấu như thế nào?",
+  "Biểu diễn $q_{23}$ theo $q_{13}$ và $q_{21}$ tại điểm ba.",
+  "Trong hệ tọa độ $(p,T)$, vẽ định tính các đường cân bằng giữa cả ba pha ở gần điểm ba. Coi $v_G \\gg v_L$ và $v_G \\gg v_s$ (thể tích riêng của chất rắn).",
+  "Tìm độ biến thiên nhiệt độ đông đặc của chất lỏng khi hòa tan một chất nào đó vào nó. Biểu diễn đáp số theo $\\mu$, $T$, $q_{13}$, $n_s$, $n$ và các hằng số vật lí.",
+  "Độ biến thiên nhiệt độ đông đặc của chất lỏng khi hòa tan một chất gì đó vào nó có dấu như thế nào?"
+ ]
+}

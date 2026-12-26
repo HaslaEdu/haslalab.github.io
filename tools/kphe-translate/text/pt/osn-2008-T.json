@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Observe o sistema ao lado.\n{{fig:fig1}}\n\nUm cilindro de raio $R$ e massa $m$ (momento de inércia $I = \\frac{1}{2}mR^2$) é colocado sobre um plano inclinado de inclinação $\\theta$. O piso é muito áspero, de modo que o cilindro não pode deslizar. Um fio está enrolado na superfície do cilindro, de modo que, quando o cilindro sobe, o fio fica mais comprido e, inversamente, quando o cilindro desce, o fio fica mais curto.\n\nNa outra extremidade, o fio está ligado a uma tira de borracha de constante elástica $k$ (a linha vertical grossa na figura ao lado). Suponha que a polia é lisa.",
+  "Inicialmente, o cilindro é segurado de modo que a tira de borracha ainda está frouxa. O comprimento inicial da tira de borracha é $L_o$. Qual é o alongamento da tira de borracha ($\\Delta L$) se o cilindro é solto lentamente e deixado em equilíbrio estático (o cilindro $m$ não se move)?",
+  "Qual é o coeficiente de atrito mínimo $\\mu$ para que o cilindro não escorregue para baixo?",
+  "Em seguida, o cilindro na situação (a) é puxado ligeiramente para baixo e solto, de modo que passa a oscilar. Supondo que o cilindro não desliza e que o fio está sempre tenso, calcule o período de oscilação do sistema.",
+  "Qual é o deslocamento máximo do centro de massa do cilindro para que o fio permaneça tenso o tempo todo?"
+ ],
+ "2": [
+  "Observe o sistema ao lado.\n{{fig:fig2}}\n\nUma barra muito fina de comprimento $L$ e massa $M$ é colocada sobre um cilindro de massa $m$ e raio $R$ (momento de inércia $I = \\frac{1}{2}mR^2$). Inicialmente, a extremidade direita da barra está sobre o cilindro, exatamente acima do seu centro de massa, e todo o sistema está em repouso. Em seguida, duas forças são aplicadas na extremidade esquerda da barra: uma força horizontal $F_h$ de módulo constante e uma força vertical $F_v$ cujo módulo é ajustado de modo que a barra permaneça sempre horizontal. Entre o chão e o cilindro, e entre a barra e o cilindro, há grande atrito, de modo que não há nenhum deslizamento entre eles.",
+  "Determine a aceleração da barra em relação ao referencial fixo.",
+  "Determine o tempo necessário ($T$) para que o meio da barra fique exatamente acima do cilindro.",
+  "Calcule o módulo da força vertical necessária em função do tempo, $F_v(t)$, para que a barra permaneça horizontal. Esboce o gráfico da função $\\frac{F_v(t)}{Mg}$ vs $\\tau = \\frac{t}{T}$ de $t = 0$ até $t = T$.",
+  "Calcule o trabalho realizado pela força $F_h$ de $t = 0$ até $t = T$. Calcule a energia cinética final ($t = T$) da barra. Calcule também a energia cinética final do cilindro. O trabalho realizado pelas forças horizontal e vertical é igual à variação da energia cinética do sistema? Se houver diferença, explique a origem dessa diferença de energia."
+ ],
+ "3": [
+  "Observe o sistema ao lado:\n{{fig:fig3}}\n\nAs massas $M$ e $m$ estão ligadas por um fio inextensível. Ambas estão inicialmente em repouso, e a massa $M$ é maior que a massa $m$. Suponha que as polias são lisas. Depois que a massa $m$ sobe uma distância $h$, a massa $m$ colide com uma massa $m_o$ inicialmente em repouso. A colisão é perfeitamente elástica. Durante a colisão, todas as massas podem ser tratadas como massas pontuais. As duas massas $m_o$ também estão ligadas por um fio inextensível. Suponha que não ocorre uma segunda colisão entre as massas $m$ e $m_o$.",
+  "Calcule a velocidade de $m$ imediatamente antes de colidir com $m_o$.",
+  "Calcule as velocidades de $m$ e $m_o$ imediatamente após a colisão.",
+  "Calcule o tempo necessário para que o fio da polia 2 fique tenso novamente."
+ ],
+ "4": [
+  "Uma massa $m_a$ (trate-a como massa pontual) se move em direção a uma cunha $m_b$ com velocidade inicial $v_0$. A cunha tem a forma de um triângulo isósceles com ângulo $\\alpha$ e lado de comprimento $l$. Suponha que tudo é liso. Suponha também que a passagem da massa $m_a$ para a cunha $m_b$ no ponto A é suave (sem perda de energia), e o mesmo nos pontos B e C. Suponha ainda que a velocidade de $m_a$ é sempre suficientemente pequena para que, se a massa $m_a$ conseguir passar pelo ponto B, a massa $m_a$ não se solte da pista.\n{{fig:fig4}}",
+  "Calcule a velocidade da massa $m_a$ em relação à cunha $m_b$ quando a massa $m_a$ começa a subir o lado AB (quando $m_a$ está no ponto A). Expresse sua resposta em termos de $v_0, m_a, m_b$ e $\\alpha$.",
+  "Quando a massa $m_a$ está no lado AB, a massa $m_a$ é acelerada, e a cunha também. Use a seguinte convenção: a aceleração da massa $m_a$ em relação à cunha $m_b$ é $a_1$, positiva se dirigida para cima (em direção a B), e a aceleração da cunha $m_b$ em relação ao solo é $a_2$, positiva se dirigida para a direita. Calcule as acelerações $a_1$ e $a_2$ (em termos de $g, m_a, m_b$ e $\\alpha$).",
+  "Calcule o valor mínimo de $v_0$ para que a massa $m_a$ consiga alcançar o ponto B.",
+  "Se a velocidade inicial da massa $m_a$ for exatamente igual à velocidade mínima do item (c), calcule o tempo necessário ($t_{\\mathrm{naik}}$) para que a massa $m_a$ alcance o ponto B, contado a partir do instante em que a massa passa pelo ponto A.",
+  "Se a velocidade inicial da massa $m_a$ for menor que a velocidade mínima do item c, calcule as velocidades finais de $m_a$ e $m_b$ (quando $m_a$ já tiver deixado a cunha $m_b$).",
+  "Se a velocidade inicial da massa $m_a$ for apenas ligeiramente maior que a velocidade mínima do item (c), de modo que a velocidade da massa $m_a$ no ponto B (em relação à cunha) seja quase nula, mas suficiente para que a massa $m_a$ comece a descer o lado BC, calcule o tempo necessário ($t_{\\mathrm{turun}}$) para que a massa $m_a$ alcance o ponto C. O tempo é contado a partir do instante em que a massa deixa o ponto B.",
+  "Se a velocidade da massa $m_a$ for maior que a velocidade mínima do item (c), calcule as velocidades finais de $m_a$ e $m_b$ (quando $m_a$ já tiver deixado a cunha $m_b$)."
+ ]
+}

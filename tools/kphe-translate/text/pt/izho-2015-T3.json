@@ -1,0 +1,31 @@
+{
+ "3": [
+  "Neste problema, não leve em conta a finitude da velocidade de propagação da interação eletromagnética.",
+  "**Parte 1: Ímã**\n\n**1.1 Introdução teórica**\n\nO campo magnético gerado por um cilindro ferromagnético uniformemente magnetizado (ímã permanente) é equivalente, a distâncias muito grandes, ao campo produzido por uma espira circular percorrida por uma corrente elétrica constante.\n{{fig:fig3a}}\n\nO ímã cilíndrico, assim como a espira com corrente, é caracterizado pelo momento magnético $p_m$, que para a espira de corrente é definido como o produto da corrente pela área da espira,\n$$p_m = IS.$$\nTal fonte de campo magnético também é chamada de dipolo magnético. A figura mostra as linhas de campo magnético de tal dipolo.\n{{fig:fig3b}}",
+  "Mostre que o campo magnético $B_z$ no eixo do dipolo é determinado, a grandes distâncias, pela fórmula\n$$B_z = b\\frac{p_m}{z^{\\beta}},$$\nonde $z$ é a coordenada medida ao longo do eixo do dipolo a partir de seu centro. Encontre os valores dos parâmetros $b$ e $\\beta$ na fórmula acima.\n{{fig:fig3c}}",
+  "Suponha que a espira com corrente (isto é, o dipolo magnético) de momento magnético $p_m$ esteja sob a influência de um campo não homogêneo com simetria axial, cuja indução ao longo do eixo $z$ depende de $z$ segundo a função $B_z(z)$. O eixo do dipolo coincide com o eixo de simetria do campo. Mostre que a força exercida pelo campo magnético sobre o dipolo é dada por\n$$F_z = -p_m\\frac{dB_z}{dz}.$$\n{{fig:fig3d}}",
+  "**1.2 Oscilações do ímã**\n\nUm ímã cilíndrico de massa $m$ e momento magnético $p_m$ está preso a uma mola de constante elástica $k$, de modo que pode oscilar ao longo do eixo horizontal, que está dirigido ao longo do momento magnético.",
+  "Encontre a frequência $\\omega_0$ das oscilações livres do ímã na ausência de campos externos.",
+  "A uma certa distância $z$ da posição de equilíbrio do ímã, coloca-se um pequeno disco metálico de modo que seu eixo coincida com o eixo do ímã. O disco tem raio $R$ e espessura $h$ ($h \\ll R \\ll z$), a resistividade elétrica do material do disco é $\\rho$ e a permeabilidade magnética é tomada igual a $\\mu = 1$. O ímã é deslocado da posição de equilíbrio e começa a realizar pequenas oscilações descritas pela função $x(t)$, onde $x \\ll z$.\n{{fig:fig3e}}",
+  "Encontre a força $F(x, v)$ exercida pelo disco sobre o ímã em função de sua coordenada $x$ e de sua velocidade $v$. Escreva a equação de movimento do ímã.",
+  "Encontre a variação relativa $\\Delta\\omega/\\omega_0$ da frequência de oscilação do ímã causada pela influência do disco.",
+  "Supondo que o amortecimento seja bastante fraco, obtenha o tempo característico de amortecimento das oscilações do ímã.",
+  "Mostre que a perda de energia mecânica do ímã é igual à quantidade de calor liberada no disco no mesmo intervalo de tempo.",
+  "**Dica matemática**\n\nA equação das oscilações amortecidas\n$$d^2x/dt^2 + 2\\beta dx/dt + \\omega_0^2 x = 0$$\ntem a solução\n$$x(t) = A\\exp\\left(-\\frac{t}{\\tau}\\right)\\cos(\\omega t + \\varphi),$$\nonde $\\omega = \\sqrt{\\omega_0^2 - \\beta^2}$ é a frequência das oscilações amortecidas, $\\tau = 1/\\beta$ é o tempo característico de amortecimento, e os parâmetros $A, \\varphi$ são determinados pelas condições iniciais.\n\nSabe-se que, se $x \\ll 1$, vale a seguinte igualdade aproximada: $(1 + x)^{\\alpha} \\approx 1 + \\alpha x$.",
+  "**Parte 2: Elétrico**\n\n**2.1 Introdução teórica**\n\nO sistema de duas cargas iguais em módulo e de sinais opostos $(-q, +q)$, situadas a uma certa distância fixa $l$ uma da outra, é chamado de dipolo elétrico e é caracterizado pelo momento de dipolo\n$$p_e = ql.$$\n{{fig:fig3f}}",
+  "O campo elétrico gerado pelo dipolo em seu eixo, a uma distância $z \\gg l$, é dado pela fórmula\n$$E = a\\frac{p_e}{z^{\\alpha}}.$$\nObtenha os parâmetros $a, \\alpha$ nessa fórmula.",
+  "**2.2 Oscilações de uma bola carregada**\n\nUma pequena bola de massa $m$, com carga elétrica $q$, está presa a uma mola não condutora de constante elástica $k$ e pode oscilar ao longo do eixo horizontal $x$. A uma certa distância $z$ da posição de equilíbrio da bola, fixa-se um pequeno disco metálico perfeitamente condutor, de modo que seu eixo coincida com o eixo $x$. O disco tem raio $R$ e espessura $h$ ($h \\ll R \\ll z$).\n{{fig:fig3g}}",
+  "Encontre o deslocamento da posição de equilíbrio da bola causado pela influência do disco.",
+  "Encontre a variação relativa da frequência de oscilação da bola, $\\Delta\\omega/\\omega_0$, causada pela influência do disco.",
+  "Suponha agora que a resistividade elétrica do material do disco seja $\\rho$ (não nula).",
+  "Obtenha uma equação que descreva a variação no tempo do momento de dipolo induzido do disco (isto é, a equação que relaciona o momento de dipolo do disco $p$ e sua taxa de variação no tempo $dp/dt$).",
+  "Supondo que o disco seja um capacitor cujas placas estão ligadas entre si por um resistor, obtenha o tempo característico do circuito $RC$ equivalente. Expresse sua resposta em termos da resistividade $\\rho$ do material do disco.",
+  "Suponha a seguir que o tempo característico obtido em 2.2.4 seja muito menor que o período de oscilação da bola.",
+  "Escreva a relação entre $\\omega$ e $\\rho$ que expressa a hipótese enunciada acima.",
+  "No caso de condutividade ideal do disco, as oscilações da bola não são amortecidas. Com baixa resistividade do material do disco, o amortecimento das oscilações também deve ser pequeno, e tais oscilações podem ser consideradas aproximadamente harmônicas.",
+  "Usando essa aproximação e a equação deduzida em 2.2.3, obtenha a expressão do momento de dipolo $p$ do disco em termos da coordenada $x$ e da velocidade $v$ da bola.",
+  "Encontre a expressão da força exercida pelo disco sobre a bola. Escreva a equação de movimento da bola.",
+  "Encontre o tempo característico de amortecimento das oscilações da bola.",
+  "Mostre que a perda de energia mecânica da bola é igual ao calor gerado no disco no mesmo intervalo de tempo."
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "9": [
+  "Vào những năm 1960, Charles Kittel đã đề xuất một mô hình đơn giản để minh họa vật lý của sự tách các mạch DNA. Mô hình gồm hai phân tử dài được nối với nhau bởi $N$ liên kết, với các quy tắc sau:\n- Mỗi liên kết có thể đóng hoặc mở – và nếu mở, nó có thể ở một trong $G$ định hướng, trong đó $G > 0$ là một tham số nguyên của mô hình. Chỉ có một cách duy nhất để liên kết ở trạng thái đóng.\n- Nếu các liên kết từ $1$ đến $n$ đều mở thì liên kết $n + 1$ cũng có thể mở với chi phí năng lượng $\\epsilon > 0$. Đây là ý tưởng cơ bản của mô hình khóa kéo – một liên kết chỉ có thể mở nếu tất cả các liên kết trước nó cũng đều mở.\n- Liên kết cuối cùng $n = N$ không thể mở.\n\nQuy tắc cuối cùng có nghĩa là mô hình là một 'khóa kéo một đầu' – đây là một sự đơn giản hóa nhẹ so với các mô hình trước đó có thể được 'mở khóa' từ cả hai đầu.",
+  "Hãy tính năng lượng tự do của mô hình với $N$ liên kết ở nhiệt độ $T$.",
+  "Từ đó, chứng minh rằng mô hình có một chuyển pha ở nhiệt độ hữu hạn nếu $G > 1$, và tìm biểu thức của nhiệt độ chuyển pha.",
+  "Hãy tính số liên kết mở kỳ vọng như một hàm của nhiệt độ, và chứng minh rằng đại lượng này có thể được dùng làm tham số trật tự cho chuyển pha.",
+  "Hãy đưa ra một giải thích vật lý cho việc tại sao cần có độ suy biến bổ sung $G > 1$ này để mô hình có chuyển pha."
+ ]
+}

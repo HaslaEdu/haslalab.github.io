@@ -1,0 +1,10 @@
+{
+ "1": [
+  "أوجد مستويات الطاقة لجسيم يعيش في تجويف بين أسطوانتين متحدتي المحور ارتفاعهما $h$ ونصفا قطريهما $a$، $A$ ($a < A$)، كما هو مبيّن في الشكل 1. اعتبر الحالات الآتية:\n\n{{fig:fig1a}}",
+  "$h \\gg A$ (تمتد الأسطوانتان إلى ما لا نهاية على امتداد محورهما)؛",
+  "التجويف مغلق بغطاءين عند الطرفين العلوي والسفلي؛",
+  "يوجد مجال مغناطيسي منتظم $\\vec B$، متجه على امتداد محور الأسطوانة، داخل الأسطوانة الأصغر فقط، وينعدم في أي مكان آخر (بما في ذلك التجويف).",
+  "بالنسبة إلى الجزء القطري، يكفي الحصول على المعادلة (المعادلات) التي تعطي حلولها مستويات الطاقة.",
+  "**تلميحات:**\n\ni) التدرج والدوران واللابلاسيان في الإحداثيات الأسطوانية هي\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) دوال بسل هي حلول المعادلة التفاضلية\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nدوال بسل من النوع الأول، $y = J_\\alpha(x)$، منتظمة عند $x \\to 0$، بينما تتباعد دوال النوع الثاني، $y = Y_\\alpha(x)$، في النهاية نفسها. في الشكل 2 رُسمت بعض دوال بسل.\n\n{{fig:fig1b}}"
+ ]
+}

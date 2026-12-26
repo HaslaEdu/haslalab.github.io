@@ -1,0 +1,11 @@
+{
+ "4": [
+  "{{fig:fig4a}}\n\nDie transiente Flugzeitmethode (Time of Flight, ToF) ist ein weit verbreitetes Werkzeug zur Messung der Beweglichkeit $\\mu$. Das Prinzip besteht darin, durch Messung transienter Photoströme die Zeit zu bestimmen, die ein Paket von Ladungsträgern braucht, um – angetrieben durch eine angelegte Vorspannung – das Volumen des untersuchten Materials zu durchqueren. Die Elektron-Loch-Paare werden durch Anregung erzeugt, typischerweise mit einem einzelnen gepulsten Laser. Sie entstehen nahe der beleuchteten Elektrode und wandern gemeinsam als Ladungspaket in Richtung der entsprechenden Vorspannung durch die zu messende Probe. An der gegenüberliegenden Elektrode angekommen, können die Ladungsträger abgezogen und die Transitzeit $t_{tr}$ gemessen werden. Dieser Vorgang ist in Abbildung 1 dargestellt.\n{{fig:fig4b}}\n{{fig:fig4c}}",
+  "Abbildung 2 zeigt eine typische doppelt-logarithmische Auftragung des Photostroms gegen die Zeit. Leiten Sie aus diesem Diagramm ab, wo die Transitzeit liegt, und erklären Sie, warum Sie diese Stelle gewählt haben. Sie müssen keinen konkreten Wert der Transitzeit angeben.\n\nUm die Beweglichkeit zu bestimmen, verwendet man die Beziehung:\n$$\\mu = \\frac{d^2}{V t_{tr}}$$\nwobei $V$ die Spannung ist und $d$ die Dicke des Bauelements bezeichnet, typischerweise $1.33 \\pm 0.07\\ \\mu\\mathrm{m}$. Diesen linearen Zusammenhang kann man als inverse Transitzeit gegen die angelegte Vorspannung auftragen, wie in Abbildung 3 gezeigt.",
+  "Berechnen Sie aus Abbildung 3 die Ladungsträgerbeweglichkeit dieser Probe. Geben Sie in Ihrem Ergebnis einen angemessenen Fehler an.",
+  "Wir haben noch nicht besprochen, welche Art von Ladungsträgern wir messen. Für welches geladene Teilchen haben wir anhand der bereits gegebenen Informationen die Beweglichkeit gemessen? Was geschieht mit der entgegengesetzten Ladung?",
+  "Die Ladungsträger können auf ihrem Weg durch das Volumen der Probe zur Elektrode eingefangen werden. Nennen Sie ein Beispiel für eine solche Art von Falle.",
+  "Wie wirkt sich das Einfangen der geladenen Teilchen auf das Ladungspaket aus, und wie ändert sich Abbildung 2?",
+  "Wie sähe Abbildung 2 aus, wenn wir keine Vorspannung anlegen würden? Erklären Sie, warum."
+ ]
+}

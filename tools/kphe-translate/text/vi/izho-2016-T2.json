@@ -1,0 +1,20 @@
+{
+ "2": [
+  "Một trong những nguyên lí được biết đến rộng rãi của vật lí đại cương là mọi hệ đều có xu hướng giảm thế năng của mình, và vị trí cân bằng bền ứng với trạng thái có thế năng cực tiểu.\n\nTrong bài này, ta nghiên cứu sự tương tác của chất lỏng với bề mặt chất rắn. Để mô tả tương tác này, ta đưa vào các tham số sau:\n$\\sigma_0$ là hệ số căng bề mặt tại mặt phân cách giữa chất lỏng và không khí;\n$\\sigma_1$ là hệ số căng bề mặt tại mặt phân cách giữa chất lỏng và chất rắn;\n$\\sigma_2$ là hệ số căng bề mặt tại mặt phân cách giữa chất rắn và không khí;\n$\\theta$ là góc tiếp xúc (góc dính ướt).\n{{fig:fig2a}}\n\nCác đại lượng $\\sigma_0$, $\\sigma_1$, $\\sigma_2$ là năng lượng bề mặt trên một đơn vị diện tích tiếp xúc giữa các môi trường.\n\nTrong tất cả các phần của bài toán, sử dụng các giá trị số sau đối với nước:\nhệ số căng bề mặt $\\sigma_0 = 0.072\\ \\mathrm{\\frac{N}{m}}$;\ngóc tiếp xúc $\\theta = 20^\\circ$;\nkhối lượng riêng $\\rho = 1.0\\cdot 10^3\\ \\mathrm{\\frac{kg}{m^3}}$;\ngia tốc trọng trường $g = 9.8\\ \\mathrm{\\frac{m}{s^2}}$.",
+  "**1. Mở đầu (1,0 điểm)**",
+  "Chứng minh rằng độ biến thiên năng lượng bề mặt tại mặt phân cách lỏng – rắn được tính bởi\n$$\\Delta U_s = -\\sigma_0\\cos\\theta\\,\\Delta S, \\qquad (1)$$\ntrong đó $\\Delta S$ là độ biến thiên diện tích tiếp xúc giữa chất lỏng và chất rắn.",
+  "**2. Nước trong ống trụ thẳng đứng (2,0 điểm)**\n\nMột ống hở có bán kính trong $R = 1.0\\ \\mathrm{mm}$ được hạ thẳng đứng sao cho đầu dưới của nó chạm vào mặt nước.\n\nGiả sử mực nước trong ống ở một độ cao $h$ nào đó, không nhất thiết ứng với giá trị cân bằng.\n{{fig:fig2b}}",
+  "Tìm công thức tính độ biến thiên năng lượng bề mặt $\\Delta U_S$ của hệ ứng với việc mực nước trong ống dâng thêm một đoạn nhỏ $\\Delta h$.",
+  "Tìm công thức tính độ biến thiên thế năng $\\Delta U_G$ của chất lỏng trong trường hấp dẫn ứng với việc mực nước trong ống dâng thêm một đoạn nhỏ $\\Delta h$.",
+  "Sử dụng nguyên lí thế năng cực tiểu, tìm công thức tính độ cao $h_0$ của nước trong ống ở vị trí cân bằng. Tính giá trị số của nó từ các đại lượng đã cho ở trên.",
+  "**3. Nước trong ống nón thẳng đứng (4,0 điểm)**\n\nMột ống hình nón dài được hạ thẳng đứng vào nước sao cho đầu dưới của nó chạm vào mặt nước. Bán kính trong của ống ở đáy dưới bằng $R = 1.0\\ \\mathrm{mm}$, còn bán kính trong ở đáy trên gần bằng không. Thành ống hợp với phương thẳng đứng một góc $\\alpha$.\n\n**Lưu ý:** trong phần tiếp theo, bỏ qua mọi sự thay đổi năng lượng bề mặt tại mặt phân cách giữa chất lỏng và không khí.\n\nGiả sử mực nước trong ống ở một độ cao $h$ nào đó, không nhất thiết ứng với giá trị cân bằng.\n{{fig:fig2c}}",
+  "Tìm công thức tính độ biến thiên năng lượng bề mặt $\\Delta U_S$ của hệ ứng với việc mực nước trong ống dâng thêm một đoạn nhỏ $\\Delta h$.",
+  "Tìm công thức tính độ biến thiên thế năng $\\Delta U_G$ của chất lỏng trong trường hấp dẫn ứng với việc mực nước trong ống dâng thêm một đoạn nhỏ $\\Delta h$.",
+  "Tìm phương trình xác định độ cao của nước trong ống ở vị trí cân bằng và viết lại nó theo $\\sigma_0, \\theta, \\alpha$ và giá trị $h_0$ tìm được ở 2.3.",
+  "Cho góc $\\alpha = 1.0\\times 10^{-2}\\ \\mathrm{rad}$. Ống được đổ nước một phần đến một mực $H$ nào đó. Tìm sự phụ thuộc của độ cao cuối cùng của mực nước trong ống như một hàm của $H$.",
+  "Chỉ ra khoảng giá trị của góc $\\alpha$ (cho giá trị số) mà tại đó nước lấp đầy hoàn toàn ống.",
+  "**4. Nước chảy ra (3,0 điểm)**\n\nMột chai được đổ đầy nước, đậy kín bằng nút và lật ngược lại. Trên nút có khoan hai lỗ tròn giống nhau bán kính $R$.",
+  "Với giá trị nhỏ nhất bằng bao nhiêu của bán kính lỗ thì nước sẽ chảy ra khỏi chai?",
+  "**Gợi ý toán học**\n\nMột mặt lồi dạng cầu khá nhỏ có thể được mô tả gần đúng bằng hàm\n$$z = h\\left(1 - \\frac{r^2}{R^2}\\right),$$\ntrong đó $R$ là bán kính của chỗ phồng, còn $h$ là chiều cao của nó, sao cho $h \\ll R$.\n{{fig:fig2d}}\n\nKhi đó, bỏ qua các bậc cao hơn, diện tích phần mặt cầu của chỗ phồng được tính bởi\n$$S = \\pi\\left(R^2 + h^2\\right),$$\nvà thế năng của nó trong trường hấp dẫn bằng\n$$U = \\frac{\\pi R^2 h^2}{6}\\rho g.$$"
+ ]
+}

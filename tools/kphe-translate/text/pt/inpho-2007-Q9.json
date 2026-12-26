@@ -1,0 +1,11 @@
+{
+ "9": [
+  "Consideramos um modelo simples de detector de metais com uma bobina (bobina de campo) de raio $R_f$ e uma bobina menor concêntrica e coplanar (chamada bobina de captação) de raio $R_p$. Os números de espiras das bobinas de campo e de captação são $N_f$ e $N_p$, respectivamente. Uma corrente senoidal $I(t)$ passa pela bobina de campo.",
+  "Escreva o campo magnético $B$ no centro do arranjo devido a $I(t)$.",
+  "Aproximamos o campo magnético em todo o interior da bobina menor pelo campo magnético calculado no item (9a). Obtenha uma expressão para a fem induzida na bobina de captação.\n\n[Observe que essa aproximação subestima o fluxo em cerca de $10\\%$.]",
+  "Dados os seguintes valores:\n$f = 5000\\ \\mathrm{Hz}$\ncorrente máxima $I_0 = 0.5\\ \\mathrm{A}$\nfem induzida máxima $E_0 = 0.25\\ \\mathrm{V}$\n$R_p = 0.025\\ \\mathrm{m}$\n$R_f = 0.05\\ \\mathrm{m}$.\n\nCalcule o produto $N_pN_f$.",
+  "Qual é a indutância mútua na bobina de campo devida à bobina de captação?",
+  "O problema de otimização consiste em usar a menor quantidade de fio mantendo fixas as grandezas dadas no item (9c). Sob essas restrições, determine os intervalos permitidos de $N_p$ e $N_f$ individualmente.",
+  "Descreva qualitativamente o que acontece com a fem induzida quando você coloca pequenos discos dos seguintes materiais no centro da bobina de captação:\ni. Ferro\nii. Madeira\niii. Cobre"
+ ]
+}

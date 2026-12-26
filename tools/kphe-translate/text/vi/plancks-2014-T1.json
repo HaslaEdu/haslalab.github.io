@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Graphene là một lớp đơn nguyên tử gồm các nguyên tử cacbon, sắp xếp thành mạng tổ ong. Các electron dẫn chuyển động trong mặt phẳng $(x, y)$ của lớp, với vận tốc $v = 10^6\\ \\mathrm{m/s}$ không phụ thuộc vào năng lượng $E$ của chúng.",
+  "Giải thích tại sao các electron dẫn trong graphene được gọi là “hạt không có khối lượng”.",
+  "Vì mạng tổ ong có hai nguyên tử trong một ô cơ sở, hàm sóng của các electron dẫn có hai thành phần $\\Psi_1(x, y)$ và $\\Psi_2(x, y)$. Hai thành phần này thỏa mãn một cặp phương trình sóng cơ lượng tử liên kết,\n\n$$\\begin{cases} U(x,y)\\Psi_1(x,y) + (vp_x - ivp_y)\\Psi_2(x,y) = E\\Psi_1(x,y), \\\\ U(x,y)\\Psi_2(x,y) + (vp_x + ivp_y)\\Psi_1(x,y) = E\\Psi_2(x,y). \\end{cases} \\tag{1}$$\n\nThế năng điện được kí hiệu là $U(x, y)$ và $p_x = -i\\hbar\\partial/\\partial x$, $p_y = -i\\hbar\\partial/\\partial y$ là hai thành phần của toán tử động lượng. Với thế đều $U(x, y) \\equiv U_0$ các nghiệm tỉ lệ với sóng phẳng $\\exp(ik_x x + ik_y y)$.",
+  "Trong trường hợp thế đều $U_0$ này, hãy rút ra hệ thức giữa năng lượng $E$ và các thành phần của vectơ sóng $k_x, k_y$. Vẽ đồ thị của $E$ như một hàm của $k \\equiv \\sqrt{k_x^2 + k_y^2}$. Điểm kì dị tại $k = 0$ được gọi là “điểm nón” hay “điểm Dirac”, và là một đặc điểm độc nhất của graphene.",
+  "Ta đưa vào một hàng rào thế $U(x)$ (xem hình 1). Một electron có năng lượng $E$ chuyển động dọc theo trục $x$ về phía hàng rào và bị nó phản xạ với một xác suất $R$ nào đó.\n\n{{fig:fig1}}",
+  "Hãy kiểm chứng nghiệm (không phụ thuộc vào $y$) này của phương trình sóng:\n\n$$\\begin{cases} \\Psi_1(x) = C\\exp\\left(\\frac{is}{\\hbar v}\\int_0^x [E - U(x')]\\,dx'\\right) \\\\ \\Psi_2(x) = s\\Psi_1(x) \\end{cases} \\tag{2}$$\n\nvới $C$ là một hằng số tùy ý và $s$ bằng $+1$ hoặc $-1$.",
+  "Chứng minh rằng xác suất phản xạ $R = 0$ ở mọi năng lượng, dù hàng rào thế cao đến đâu.\nKết quả đáng ngạc nhiên này được gọi là nghịch lí Klein."
+ ]
+}

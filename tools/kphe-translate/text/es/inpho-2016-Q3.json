@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Este problema pretende ilustrar la ventaja que puede obtenerse al usar cohetes de varias etapas en lugar de cohetes de una sola etapa como vehículos de lanzamiento. Supongamos que la carga útil (p. ej., una cápsula espacial) tiene masa $m$ y está montada sobre un cohete de dos etapas (véase la figura). La masa total (ambos cohetes con todo el combustible, más la carga útil) es $Nm$.\n{{fig:fig3}}\n\nLa masa del cohete de la segunda etapa más la carga útil, tras el agotamiento y la separación de la primera etapa, es $nm$. En cada etapa el cociente entre la masa del contenedor y la masa inicial (contenedor más combustible) es $r$, y la velocidad de expulsión es $V$, constante respecto del motor. Tenga en cuenta que al final de cada etapa, cuando el combustible se ha agotado por completo, el contenedor se desprende inmediatamente sin afectar a la velocidad del cohete. Desprecie la gravedad.",
+  "Obtenga la velocidad $v$ que gana el cohete en la combustión de la primera etapa, partiendo del reposo, en función de $\\{V, N, n, r\\}$.",
+  "Obtenga la expresión correspondiente para la velocidad adicional $u$ ganada en la combustión de la segunda etapa.",
+  "Sumando $v$ y $u$ se obtiene la velocidad de la carga útil $w$ en función de $N$, $n$, y $r$. Tomando $N$ y $r$ como constantes, halle el valor de $n$ para el cual $w$ es máxima. Para esta condición de máximo obtenga $u/v$.",
+  "Halle una expresión para la velocidad de la carga útil $w_s$ de un cohete de una sola etapa con los mismos valores de $N$, $r$, y $V$.",
+  "Supongamos que se desea obtener una velocidad de la carga útil de $10\\ \\mathrm{km/s}$, usando cohetes para los cuales $V = 2.5\\ \\mathrm{km/s}$ y $r = 0.1$. Usando la condición de máximo del apartado (c), obtenga el valor de $N$ si el objetivo se ha de lograr con un cohete de dos etapas."
+ ]
+}

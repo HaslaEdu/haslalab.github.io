@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Ánh sáng trắng chiếu tới dưới góc tới $i$ lên một lăng kính có góc chiết quang $A$ đặt trong không khí như hình vẽ. Gọi $D$ là góc lệch (không nhất thiết là cực tiểu) của một tia ló có bước sóng xác định.\n{{fig:fig6}}",
+  "Tìm biểu thức của $\\sin(D + A - i)$ chỉ theo chiết suất $n$ và các hàm lượng giác của $i$ và $A$.",
+  "Cho $A = 60.00^\\circ$ và $i = 45.62^\\circ$. Tìm chiết suất ($n_\\lambda$) đối với tia có bước sóng $\\lambda$ bị lệch một góc $D = 49.58^\\circ$.",
+  "Một lí thuyết vi mô chi tiết cho hệ thức giữa chiết suất $n$ của chất làm lăng kính và tần số góc $\\omega = 2\\pi c/\\lambda$ của ánh sáng tới là\n$$\\frac{n^2-1}{n^2+2} = \\frac{Ne^2}{3\\epsilon_0 m_e}\\left(\\frac{1}{\\omega_0^2-\\omega^2}\\right)$$\nỞ đây $N$ là mật độ electron và $\\omega_0 = 2\\pi c/\\lambda_0$ là tần số dao động riêng của electron trong vật liệu. Các kí hiệu khác có ý nghĩa thông thường. Bảng dưới đây liệt kê chiết suất ứng với sáu bước sóng.\n\n| $\\lambda\\ (\\mathrm{nm})$ | $706.54$ | $667.82$ | $501.57$ | $492.19$ | $447.15$ | $438.79$ |\n| --- | --- | --- | --- | --- | --- | --- |\n| $n$ | $1.6087$ | $1.6108$ | $1.6263$ | $1.6277$ | $1.6358$ | $1.6376$ |\n\nBiến đổi phương trình trên để có một hệ thức tuyến tính theo $\\beta = (n^2+2)/(n^2-1)$ và một lũy thừa thích hợp của $\\lambda$. Lập bảng và vẽ đồ thị để từ đó tìm được $N$ và $\\omega_0$. (Hai tờ giấy kẻ ô được cung cấp kèm theo tập đề này phòng khi bạn vẽ sai.)",
+  "Tính giá trị của $N$, $\\omega_0$ từ đồ thị bạn đã vẽ. $\\lambda_0$ thuộc vùng nào của phổ điện từ?",
+  "Một tia X có năng lượng $1.000\\ \\mathrm{keV}$ chiếu tới lăng kính. Nếu ta viết $n = 1 + \\delta$ thì hãy tìm giá trị số của $\\delta$ đối với tia này.",
+  "Đối với tia X ở phần trước, gọi $i_c$ là góc tới hạn và $\\theta_c = 90 - i_c$ là góc sượt tương ứng. Tìm $\\theta_c$."
+ ]
+}

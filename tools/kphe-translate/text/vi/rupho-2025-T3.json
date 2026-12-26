@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Từ đỉnh một tòa tháp có độ cao $h$, người ta đồng thời ném hai hòn đá với cùng tốc độ $v$, vận tốc của chúng vuông góc với nhau và hợp với phương ngang những góc khác nhau, sao cho chúng chuyển động trong cùng một mặt phẳng thẳng đứng. Sau khi ném một thời gian, ngay trước khi một trong hai hòn đá chạm đất, người ta thấy các vectơ vận tốc của hai hòn đá hợp với phương ngang những góc bằng nhau.\n\nXác định góc $\\varphi$ này và khoảng cách $l$ giữa hai hòn đá tại thời điểm đó.\n\nBiết rằng tại thời điểm ban đầu cả hai hòn đá đều chuyển động ra xa mặt đất, và ngay trước khi một hòn đá chạm đất thì hòn đá kia cũng đang tiến lại gần mặt đất. Tòa tháp đứng trên một mặt phẳng nằm ngang. Gia tốc rơi tự do là $g$. Bỏ qua sức cản của không khí."
+ ],
+ "2": [
+  "Trong kho lưu trữ của Huân tước Kelvin, người ta tìm thấy những ghi chép về một chu trình gồm bốn quá trình chuẩn tĩnh $1-2$, $2-3$, $3-4$ và $4-1$ được thực hiện liên tiếp bởi một khí lí tưởng đa nguyên tử cổ điển. Đồ thị của chu trình đã bị thất lạc, nhưng người ta biết rằng trong các quá trình $1-2$ và $3-4$, trên mọi đoạn nhỏ, độ biến thiên nội năng đúng bằng công do khí thực hiện, còn trong các quá trình $2-3$ và $4-1$, trên mọi đoạn nhỏ, độ biến thiên nội năng đúng bằng công do ngoại lực thực hiện lên khí.\n\nNhiệt độ tại ba điểm của chu trình đã được cho: $T_1 = T_3 = 2T_0$, $T_4 = T_0$. Tại điểm 4, áp suất và thể tích lần lượt là $p_4 = p_0$, $V_4 = V_0$.",
+  "Nhiệt độ $T_2$ của khí tại điểm 2 bằng bao nhiêu?",
+  "Hãy dựng lại đồ thị của chu trình trong hệ tọa độ $\\log_2\\frac{p}{p_0}$ theo $\\log_2\\frac{V}{V_0}$.",
+  "Xác định hiệu suất của chu trình."
+ ],
+ "3": [
+  "Một hình trụ điện môi đặc, đồng chất, bán vô hạn, đặt thẳng đứng, bán kính $R$, được tích điện với mật độ điện tích khối $\\rho$ không đổi trong toàn bộ thể tích. Người ta cắt từ hình trụ ra một đĩa mỏng có bề dày $d$ ($d \\ll R$), sau đó đặt nó áp sát trở lại vào hình trụ rồi thả ra (xem Hình 1). Đĩa vẫn đứng yên, và hóa ra lực tương tác duy nhất giữa đĩa và hình trụ là lực đẩy tĩnh điện có độ lớn\n$$F_0 = \\frac{4}{3}\\frac{\\rho^2R^3d}{\\varepsilon_0}.$$\n{{fig:fig3}}",
+  "Tìm khối lượng riêng $D$ của vật liệu làm hình trụ.",
+  "Người ta truyền cho đĩa một vận tốc $v_0$ hướng thẳng đứng lên trên sao cho đĩa thực hiện dao động nhỏ, chuyển động tịnh tiến. Xác định chu kì của các dao động này.",
+  "Tiếp theo, người ta cắt ra một vành nhỏ từ đĩa và bỏ nó đi. Tâm của đĩa vẫn nằm trên trục của hình trụ, và bán kính mới là $R' = R - \\Delta R$, trong đó $\\Delta R \\ll R$.",
+  "Xác định vị trí cân bằng của đĩa bán kính $R'$. Trong câu trả lời, hãy cho biết độ rộng $z_0$ của khe hở giữa đĩa và hình trụ ở vị trí cân bằng.",
+  "Cho đĩa bán kính $R'$ đang ở vị trí cân bằng. Xác định chu kì dao động nhỏ của đĩa khi nó chuyển động tịnh tiến dọc theo trục của hình trụ sau khi được truyền cùng vận tốc $v_0$ hướng thẳng đứng lên trên. Nếu bạn chưa làm được câu 3, hãy coi $z_0 > 0$ là một đại lượng đã biết.",
+  "Chú ý. Gia tốc rơi tự do là $g$. Coi rằng đĩa chỉ có thể chuyển động tịnh tiến dọc theo trục đối xứng của hệ, và các mặt đáy của đĩa luôn nằm ngang. Không có lực ma sát. Mọi va chạm có thể xảy ra đều là hoàn toàn đàn hồi. Không tính đến tương tác hấp dẫn giữa đĩa và hình trụ, từ tính và bức xạ điện từ. Coi điện môi là không bị phân cực."
+ ],
+ "4": [
+  "Ngay từ đầu sự nghiệp làm nhà thực nghiệm, Glitch đã say mê chế tạo các thiết bị mới. Một trong số đó là một tụ điện có cấu tạo khá khác thường. Một lớp phủ kim loại (M) đóng vai trò các bản tụ được phủ lên hai mặt của một tấm thủy tinh hình chữ nhật có bề dày $h = 0.5\\ \\mathrm{mm}$. Một mặt của tấm được phủ kim loại hoàn toàn, mặt kia chỉ được phủ một phần (Hình 2). Một giọt nhỏ chất lỏng dẫn điện (D) hoàn toàn không làm dính ướt thủy tinh được đặt lên vùng không được phủ. Dây dẫn nối với bản tụ có chất lỏng được tách làm hai, sao cho một nhánh được nối với vùng có lớp phủ, còn đầu kia được nhúng vào giọt chất lỏng.\n{{fig:fig4a}}\n\nTrong một thí nghiệm, tụ điện của Glitch được mắc nối tiếp với một tụ điện khác có điện dung không đổi (tụ chuẩn) vào một nguồn điện áp điều chỉnh được. Điện áp của nguồn được tăng dần đều từ không, và người ta khảo sát sự phụ thuộc của điện áp $U_C$ trên tụ chuẩn vào điện áp nguồn $U$. Đồ thị gồm hai đoạn thẳng (Hình 3), và điện áp trên tụ chuẩn tại điểm gãy bằng một phần ba điện áp nguồn $U_1$ ứng với điểm đó.\n{{fig:fig4b}}",
+  "Điện áp trên tụ chuẩn bằng bao nhiêu khi điện áp nguồn là $U = 2U_1$?",
+  "Xác định hệ số căng bề mặt của chất lỏng mà Glitch đã dùng, nếu $U_1 = 5.9\\ \\mathrm{kV}$.",
+  "Hằng số điện là $\\varepsilon_0 = 8.85\\cdot 10^{-12}\\ \\mathrm{F/m}$. Hằng số điện môi của thủy tinh là $\\varepsilon = 7$. Bề dày tấm thủy tinh nhỏ so với các kích thước của nó. Hệ số căng bề mặt của chất lỏng ở mặt phân cách với không khí và với thủy tinh là như nhau. Có thể bỏ qua ảnh hưởng của trọng lực."
+ ],
+ "5": [
+  "Trên trục chính (POA trên hình) của một thấu kính hội tụ mỏng có tiêu cự $F$ có một nguồn sáng điểm đơn sắc $S$ có bước sóng $\\lambda$. Biết rằng đường kính của thấu kính là $D$, với $\\sqrt{\\lambda F} \\ll D \\ll F$. Thấu kính được cắt thành hai nửa giống hệt nhau (hai nửa thấu kính), rồi chúng được dịch chuyển song song với vị trí ban đầu (xem Hình 4) dọc theo trục chính. Một nửa (nửa trên) nằm cách nguồn một khoảng $d_1 = 4F/3$, còn nửa kia (nửa dưới) cách nguồn một khoảng $d_2 = 2F$.\n{{fig:fig5}}",
+  "Tìm các khoảng cách $l_1$ và $l_2$ từ nguồn đến các ảnh của nó qua nửa trên và nửa dưới của thấu kính.",
+  "Đặt một màn vuông góc với trục chính ở khoảng cách $L$ nào đó tính từ nguồn.",
+  "Mô tả hình ảnh quan sát được trên màn (vẽ sơ đồ và xác định giá trị các đặc trưng chủ yếu của nó) khi $L_1 = 3F$ và $L_2 = 6F$.",
+  "Ở khoảng cách $L_3 > 2F$ bằng bao nhiêu thì trên màn quan sát được một ảnh có dạng hình tròn?",
+  "Màn được cố định ở khoảng cách $L_4 = 40F/9$ tính từ nguồn.",
+  "Mô tả định tính và giải thích hình ảnh quan sát được trên màn, chỉ ra tất cả các chi tiết đặc trưng của nó.",
+  "Ta đi từ điểm trục chính cắt màn lên phía trên, đến mép của hình ảnh quan sát được. Xác định xem trên đường đi này có bao nhiêu khoảng mà trên đó độ rọi của màn tăng lên. Để tính toán, hãy dùng các giá trị $F = 4\\ \\mathrm{m}$, $\\lambda = 650\\ \\mathrm{nm}$, $D = 5\\ \\mathrm{cm}$.",
+  "Coi rằng thấu kính ban đầu là lí tưởng: nó có tính đẳng thời (các tia từ cùng một nguồn đi qua những điểm khác nhau của thấu kính đến điểm giao nhau mới trong cùng một khoảng thời gian), và khi đi qua tiêu điểm của nó, pha của sóng ánh sáng thay đổi đột ngột một lượng $\\pi$.\n\nTất cả các tia không đến trực tiếp từ nguồn tới các nửa thấu kính đều bị chắn bởi các màn chắn sáng."
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "1": [
+  "Xét một hạt lượng tử có khối lượng $m$ và điện tích $q$ bị giam trong thế dao động tử điều hòa hai chiều ($2D$):\n$$V(x,y) = \\frac{1}{2}m\\omega^2\\left(x^2 + y^2\\right).$$\nMột ống dây (solenoid) dài vô hạn xuyên qua mặt phẳng $xy$ tại $x = y = 0$. Ống dây mảnh vô hạn; từ trường của nó là $\\mathbf{B} = \\Phi\\delta(x)\\delta(y)\\hat z$.",
+  "Viết phương trình Schrödinger cho hạt nếu thế vectơ (trong tọa độ cực $(r,\\phi)$) được chọn là $\\mathbf{A}(\\mathbf{r}) = \\frac{\\Phi}{2r\\pi}\\hat\\phi$.\nXét một phép biến đổi chuẩn được sinh bởi hàm $\\Lambda(\\mathbf{r})$: $\\mathbf{A}'(\\mathbf{r}) = \\mathbf{A} + \\nabla\\Lambda$. Hệ thức giữa các hàm sóng $\\psi$ và $\\psi'$, lần lượt là nghiệm của phương trình Schrödinger trong chuẩn $\\mathbf{A}$ và $\\mathbf{A}'$, là gì?",
+  "Xét một phép biến đổi chuẩn kì dị cho bởi $\\Lambda = -\\frac{\\Phi}{2\\pi}\\phi$. Viết phương trình Schrödinger cho hạt trong chuẩn này. Tìm điều kiện biên cho hàm sóng của hạt khi $\\phi \\to \\phi + 2\\pi$. Chứng minh rằng $z^\\alpha f(|z|)$, trong đó $z = x + iy$, thỏa mãn điều kiện biên này với một giá trị thích hợp của $\\alpha$. Sử dụng điều này, hãy xây dựng một trạng thái riêng của hệ trong chuẩn này. Bạn có thể lập luận rằng trạng thái riêng này là trạng thái cơ bản khi từ thông $\\Phi$ đủ nhỏ không?",
+  "Viết hàm sóng ở câu trước trong chuẩn $\\mathbf{A}(\\mathbf{r}) = \\frac{\\Phi}{2r\\pi}\\hat\\phi$, và tính giá trị kì vọng của mômen động lượng chính tắc và mômen động lượng vật lí $\\langle\\hat L_z\\rangle$.",
+  "Nếu dòng điện trong ống dây đột ngột bị ngắt về không tại $t = 0$, thì hàm sóng thích hợp để mô tả hệ tại $t = 0^+$ là gì? Tính giá trị kì vọng của mômen động lượng chính tắc và mômen động lượng vật lí ($\\langle\\hat L_z\\rangle$) tại $t = 0^+$ và giải thích kết quả. Trạng thái cuối cùng của hệ sẽ là gì nếu từ thông được giảm đoạn nhiệt (tức là rất chậm) về không?"
+ ]
+}

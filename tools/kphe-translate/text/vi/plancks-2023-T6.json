@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Một cáp đồng trục (Hình 4a) gồm một dây dẫn trung tâm thuần trở có bán kính $a$, chiều dài $h$, điện trở $R$, được bao quanh bởi một hình trụ đồng trục dẫn điện lý tưởng có bán kính $b$; vùng giữa dây dẫn trung tâm và hình trụ ngoài là chân không.\n\n{{fig:fig6}}\n\nỞ một đầu, cáp được nối với một nguồn điện hình tròn có bề dày không đáng kể (Hình 4b); vùng $r < a$ có điện thế $V$, điện thế bên trong nguồn giảm theo bán kính về không theo quy luật\n\n$$\\phi(r) = \\frac{V}{\\ln\\frac{a}{b}}\\ln\\frac{r}{b}$$\n\nỞ đầu kia, cáp được nối với một điện trở tải hình tròn $R_L$, làm bằng vật dẫn thuần trở, có bề dày không đáng kể, với bán kính trong và bán kính ngoài lần lượt là $a$ và $b$ (Hình 4c). Xét bốn vùng\n\n| vùng 1 | vùng 2 | vùng 3 | vùng 4 |\n|---|---|---|---|\n| $0<r<a$, $0<z<h$ | $a<r<b$, $z=0$ | $a<r<b$, $z=h$ | $a<r<b$, $0<z<h$ |",
+  "Hãy xác định điện trường trong mỗi vùng trong bốn vùng và mật độ điện tích mặt trên các biên ngăn cách bốn vùng đó. Gợi ý: giải phương trình Laplace trong tọa độ trụ (xem thêm gợi ý thứ nhất của bài 1) bằng phương pháp tách biến với hằng số tách biến bằng $0$.",
+  "Hãy xác định vectơ Poynting trong các vùng nói trên và thảo luận về các dòng năng lượng giữa các vùng khác nhau.",
+  "Cuối cùng, giả sử $R = 0$, hãy xác định động lượng điện từ của hệ và so sánh nó với chuyển động của các bộ phận của hệ, nếu có."
+ ]
+}

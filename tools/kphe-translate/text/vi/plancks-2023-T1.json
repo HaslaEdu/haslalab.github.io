@@ -1,0 +1,10 @@
+{
+ "1": [
+  "Hãy tìm các mức năng lượng của một hạt ở trong khoang giữa hai hình trụ đồng trục có chiều cao $h$ và bán kính $a$, $A$ ($a < A$), như được biểu diễn trên Hình 1. Xét các trường hợp sau:\n\n{{fig:fig1a}}",
+  "$h \\gg A$ (cả hai hình trụ kéo dài vô hạn dọc theo trục của chúng);",
+  "Khoang được đậy kín bởi hai nắp ở đầu trên và đầu dưới;",
+  "Một từ trường đều $\\vec B$, hướng dọc theo trục hình trụ, chỉ tồn tại bên trong hình trụ nhỏ hơn, còn ở mọi nơi khác (kể cả trong khoang) thì bằng không.",
+  "Đối với phần xuyên tâm, chỉ cần thu được (các) phương trình mà nghiệm của chúng cho các mức năng lượng.",
+  "**Gợi ý:**\n\ni) Gradient, rôta và toán tử Laplace trong tọa độ trụ là\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) Các hàm Bessel là nghiệm của phương trình vi phân\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nCác hàm Bessel loại một, $y = J_\\alpha(x)$, hữu hạn (chính quy) khi $x \\to 0$, trong khi các hàm Bessel loại hai, $y = Y_\\alpha(x)$, phân kỳ trong cùng giới hạn đó. Trên Hình 2 có vẽ đồ thị của một số hàm Bessel.\n\n{{fig:fig1b}}"
+ ]
+}

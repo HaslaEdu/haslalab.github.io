@@ -1,0 +1,24 @@
+{
+ "1": [
+  "**Júpiter**\n\nEn 1995 se construyó una sonda llamada *Galileo Atmospheric Probe* para estudiar el planeta Júpiter. Hasta hoy es la única sonda que ha entrado en la atmósfera de Júpiter, antes de ser finalmente destruida por la presión extrema a una profundidad $d$ bajo la superficie de Júpiter. Su misión era estudiar directamente la atmósfera de Júpiter, entre otras cosas para determinar la densidad del gas en Júpiter. Para simplificar los cálculos de este problema, considere Júpiter como una esfera homogénea de gas de radio $R$. La masa de la sonda es $m$.",
+  "En función de la densidad de Júpiter ($\\rho$), determine la energía potencial de la sonda cuando está dentro de Júpiter a una distancia $r$ del centro de Júpiter.",
+  "La sonda se soltó inicialmente desde la nave nodriza Galileo, que orbitaba Júpiter, y se ajustó para entrar en la superficie de Júpiter con rapidez $v_p$ formando un ángulo de $30^\\circ$ con la dirección radial. Mientras entraba en Júpiter, la sonda enviaba continuamente datos de telemetría con el ángulo entre su vector velocidad y la dirección radial hacia el centro de Júpiter. Justo antes de ser destruida, el ángulo recibido por los científicos fue $\\alpha = 45^\\circ$.",
+  "Determine la densidad de Júpiter.",
+  "En 2016 se realizó una investigación adicional sobre la estructura de Júpiter enviando otra sonda llamada Juno. Uno de sus objetivos era estudiar la distribución de masa de Júpiter. Sus resultados mostraron que Júpiter está formado por un núcleo sólido de radio $R_s$, fuera del cual hay gas hasta la superficie de Júpiter. La distribución de densidad es la siguiente.\n$$\\rho(r) = \\begin{cases} \\rho_s & 0 < r < R_s \\\\ \\rho_g\\left(1 - \\dfrac{r}{R}\\right) & R_s < r < R \\end{cases}$$\nObserve que ahora la densidad del gas de Júpiter no es uniforme, sino que disminuye al alejarse del centro de Júpiter.",
+  "Determine la masa total de Júpiter.",
+  "Para simplificar el cálculo, en este apartado tome $R_s = R/2$. Determine el campo gravitatorio a la distancia $r$. Considere todas las regiones."
+ ],
+ "2": [
+  "**Barra y bala**\n\nUna barra delgada uniforme $AB$ de masa $m_1$ y longitud $L$ cuelga libremente con su extremo $A$ en un pivote liso en el punto $O$. La barra puede girar en un plano vertical. Inicialmente la barra cuelga hacia abajo. Una bala de masa $m_2$ que se mueve con velocidad horizontal $v$ golpea la barra de tal manera que después del choque la bala queda incrustada en la barra y la fuerza horizontal del pivote $O$ sobre la barra justo después del choque es cero. El ángulo $\\theta$ es el ángulo entre la vertical hacia abajo (la posición inicial de la barra) y el sistema (barra y bala) después del choque. Cuando el punto $B$ está en su punto más alto, el sistema se separa del pivote. La aceleración de la gravedad $g$ apunta hacia abajo.\n{{fig:fig2}}",
+  "Determine las fuerzas horizontal y vertical que ejerce el pivote sobre el sistema (barra y bala) en función de $\\theta$, en términos de todas las magnitudes mencionadas antes.",
+  "En el instante en que el punto $B$ está en su posición más alta, antes de que el sistema se separe del pivote $O$, la velocidad angular del sistema es $\\omega_1$. Escriba el valor de $\\omega_1$ en función de las magnitudes anteriores.",
+  "Luego el sistema se separa del pivote en el instante $t = 0$. Determine las coordenadas del punto $B$ $(x_B(t), y_B(t))$ en función del tiempo $t$."
+ ],
+ "3": [
+  "**Tanque de agua**\n\nUn tanque de agua (un gran tanque elevado) contiene agua de volumen total $V$, y $\\rho_w$ es la densidad del agua. Dentro del tanque hay un cuerpo pequeño de volumen $v$ y densidad $\\rho_m$ (vea la figura). El tanque con su contenido está sobre la superficie de una mesa estable. Considere constante la aceleración de la gravedad, $g$, y la masa del tanque lo bastante pequeña como para despreciarla.\n{{fig:fig3}}",
+  "Debido a $\\rho_m$, el cuerpo pequeño tiene una aceleración hacia arriba causada por la fuerza de empuje. Determine la fuerza de empuje sobre el cuerpo pequeño y calcule el módulo de su aceleración. Desprecie la viscosidad. Exprese los resultados en función de $\\rho_m$, $\\rho_w$ y otras magnitudes necesarias.",
+  "El movimiento hacia arriba del cuerpo pequeño desplaza parte del agua hacia abajo, de modo que tanto el centro de masa del agua como el centro de masa de todo el sistema también se mueven. Calcule el módulo y el sentido de la aceleración del centro de masa de todo el sistema.",
+  "Determine el módulo y el sentido de la fuerza gravitatoria total que actúa sobre todo el sistema.",
+  "Determine la fuerza normal que ejerce la superficie de la mesa sobre el tanque."
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "1": [
+  "**Phần A. Vận tốc pha và vận tốc nhóm**\n\nDao động và sóng là một trong những lĩnh vực thú vị và phổ biến nhất của vật lí.\nCác quá trình sóng xuất hiện trong mọi lĩnh vực: trong cơ học, trong nhiệt động lực học và trong điện động lực học, còn quang học hoàn toàn là khoa học về sóng. Trong bài toán này, chúng ta xét các sóng tàu thủy quen thuộc với mọi người, có một số đặc điểm rất thú vị và không hiển nhiên.\nTuy nhiên, trước hết hãy xét các tính chất chung của sóng. Loại sóng đơn giản nhất truyền trong môi trường tuyến tính là sóng phẳng đơn sắc, tức là sóng có tần số và bước sóng xác định. Sự phụ thuộc của biên độ của chúng vào thời gian và tọa độ (tạm thời ta xét trường hợp một chiều) là\n$$A(t,x) = A_0\\cos\\theta = A_0\\cos(kx - \\omega t + \\varphi_0)$$",
+  "Tìm tốc độ truyền của một pha không đổi của sóng đơn sắc (vận tốc pha).",
+  "Tuy nhiên, trong thực tế sóng đơn sắc thuần túy không bao giờ tồn tại. Thực ra sóng truyền đi dưới dạng các bó sóng, là sự chồng chất của nhiều sóng có tần số gần nhau. Khác với sóng đơn sắc, bó sóng định xứ trong một vùng không gian nào đó và truyền đi không phải với vận tốc pha mà với cái gọi là vận tốc nhóm. Vận tốc nhóm thường được hiểu là tốc độ dịch chuyển của cực đại của đường bao biên độ của một bó sóng chuẩn đơn sắc. Để làm ví dụ, xét một bó sóng gồm hai sóng đơn sắc có tần số và vectơ sóng gần nhau:\n$$A(t,x) = A_0\\cos(k_1x - \\omega_1t - \\varphi_1) + A_0\\cos(k_2x - \\omega_2t - \\varphi_2)$$",
+  "Giả sử tồn tại một sự phụ thuộc hàm số $\\omega(k)$ nào đó, hãy tìm vận tốc nhóm theo hàm này tại điểm $k \\approx k_1 \\approx k_2$.",
+  "Hàm $\\omega(k)$ nói ở trên được gọi là hệ thức tán sắc đối với sóng loại đã cho, và nó xác định hoàn toàn hành vi của chúng. Chính vì vậy việc nghiên cứu bất kì sóng tuyến tính nào cũng bắt đầu bằng việc tìm sự phụ thuộc này.\n\n**Phần B. Hệ thức tán sắc đối với sóng trên mặt nước**\n\nSự truyền sóng trên mặt nước được xác định bởi hai hiệu ứng vật lí: sức căng bề mặt và trường hấp dẫn của Trái Đất. Hiệu ứng thứ nhất gây ra cái gọi là sóng mao dẫn với bước sóng nhỏ, mà ta sẽ không xét. Trọng lực dẫn tới sự tồn tại của cái gọi là sóng trọng lực.\nVậy, xét một sóng truyền như trên hình vẽ. Coi rằng ở vùng không bị nhiễu loạn nước đứng yên, còn ở vùng bị nhiễu loạn toàn bộ nước chuyển động với một tốc độ nào đó.\n{{fig:fig1}}",
+  "Tìm tốc độ truyền $v_{ph}$ của sóng nếu độ sâu của nước là $h$.",
+  "Nếu độ sâu của nước lớn hơn nhiều so với bước sóng $\\lambda$, thì về hiệu dụng nước chỉ chuyển động trong một lớp có độ dày $\\lambda/2\\pi$.",
+  "Tìm tốc độ truyền của sóng trên nước sâu. Tốc độ tìm được là vận tốc pha của sóng.",
+  "Bây giờ, khi đã biết vận tốc pha của sóng như một hàm của bước sóng, ta có thể dễ dàng tìm hệ thức tán sắc $\\omega(k)$, và từ đó, sử dụng kết quả của câu B2, tìm cả vận tốc nhóm của sóng.",
+  "Tìm hệ thức tán sắc và vận tốc nhóm $v_g(k)$ của sóng trên nước nông.",
+  "Tìm hệ thức tán sắc và vận tốc nhóm $v_g(k)$ của sóng trên nước sâu.",
+  "**Phần C. Góc mở của sóng tàu thủy**\n\nDễ thấy rằng đối với sóng trên nước sâu, hệ thức đáng chú ý $v_g = v_{ph}/2$ đúng với sóng có bước sóng bất kì. Điều này dẫn đến những hiệu ứng thú vị. Xét các sóng tàu thủy thông thường mà ai cũng từng thấy. Biết rằng chúng tạo thành một hình nón mà dọc theo các cạnh của nó có sóng chạy. Đối với các nguồn phát chuyển động nhanh hơn tốc độ sóng trong môi trường có tán sắc tuyến tính, sự hình thành nón Mach với nửa góc mở $\\arcsin(c/v)$ là một hiệu ứng nổi tiếng.\n\nTuy nhiên, với định luật tán sắc phi tuyến, việc tìm góc trở nên phức tạp hơn; giá trị của nó được xác định bởi sự giao thoa tăng cường của các sóng đơn sắc.\nVậy, xét một sóng phẳng đơn sắc truyền theo phương hợp một góc $\\psi$ với vận tốc của nguồn. Nước đứng yên.\n{{fig:fig2}}",
+  "Tìm hệ thức giữa vận tốc pha và tốc độ của nguồn nếu nguồn phải luôn ở tại một điểm có pha không đổi của sóng.",
+  "Hãy tưởng tượng rằng tại một thời điểm nào đó nguồn phát ra một phổ sóng rộng. Xét một đoàn sóng có phổ hẹp sao cho vận tốc pha của nó ứng với sự truyền theo góc $\\psi$.",
+  "Tìm điểm mà đoàn sóng sẽ ở đó sau thời gian $dt$.",
+  "Tìm quỹ tích các điểm đối với các đoàn sóng phát ra theo mọi góc có thể.",
+  "Bây giờ hãy tưởng tượng rằng những “sóng sơ cấp” như vậy từ câu C3 được phát ra tại mọi thời điểm.",
+  "Tìm nửa góc mở của hình nón bao quanh tất cả các sóng đang truyền."
+ ]
+}

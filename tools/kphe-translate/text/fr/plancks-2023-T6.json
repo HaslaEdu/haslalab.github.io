@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Un câble coaxial (figure 4a) est constitué d'un conducteur ohmique central de rayon $a$, de longueur $h$ et de résistance $R$, entouré d'un cylindre coaxial parfaitement conducteur de rayon $b$ ; la région comprise entre le conducteur central et le cylindre extérieur est le vide.\n\n{{fig:fig6}}\n\nD'un côté, le câble est relié à une pile circulaire d'épaisseur négligeable (figure 4b) ; la région $r < a$ est au potentiel $V$, le potentiel à l'intérieur de la pile décroissant radialement jusqu'à zéro selon\n\n$$\\phi(r) = \\frac{V}{\\ln\\frac{a}{b}}\\ln\\frac{r}{b}$$\n\nDe l'autre côté, le câble est relié à une résistance de charge circulaire $R_L$, réalisée en conducteur ohmique, d'épaisseur négligeable, de rayons intérieur et extérieur $a$ et $b$ respectivement (figure 4c). Considérez les quatre régions\n\n| région 1 | région 2 | région 3 | région 4 |\n|---|---|---|---|\n| $0<r<a$, $0<z<h$ | $a<r<b$, $z=0$ | $a<r<b$, $z=h$ | $a<r<b$, $0<z<h$ |",
+  "Déterminez le champ électrique dans chacune des quatre régions et les densités surfaciques de charge sur les frontières qui séparent les quatre régions. Indication : résolvez l'équation de Laplace en coordonnées cylindriques (voir aussi la première indication du problème 1) par la méthode de séparation des variables avec une constante de séparation égale à $0$.",
+  "Déterminez le vecteur de Poynting dans les régions ci-dessus et discutez les flux d'énergie entre les différentes régions.",
+  "Enfin, supposez $R = 0$, déterminez la quantité de mouvement électromagnétique du système et comparez-la aux mouvements des parties du système, s'il y en a."
+ ]
+}

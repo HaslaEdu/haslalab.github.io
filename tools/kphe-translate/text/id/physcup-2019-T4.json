@@ -1,0 +1,5 @@
+{
+ "4": [
+  "Tinjau jaringan resistor persegi tak hingga. Kita perkenalkan koordinat $x$ dan $y$ sehingga semua simpul berada pada koordinat bilangan bulat $(n, m)$, dengan $n, m \\in \\mathbb{Z}$. Pada jaringan resistor ini, semua resistor horizontal, yaitu resistor di antara pasangan simpul $[(n, m), (n+1, m)]$, memiliki hambatan yang sama $R$; semua resistor vertikal, yaitu resistor di antara pasangan simpul $[(n, m), (n, m+1)]$, memiliki hambatan yang sama $r$. Ternyata untuk jaringan seperti ini, hambatan efektif $R_{nn}$ antara simpul $(0, 0)$ dan $(n, n)$ sama dengan\n\n$$R_{nn} = \\frac{2\\sqrt{Rr}}{\\pi}\\sum_{k=1}^{n}\\frac{1}{2k-1};$$\n\nrumus ini boleh digunakan dalam penyelesaian Anda. Berapa besar perubahan hambatan efektif antara simpul $(0, 0)$ dan $(1, 1)$ ketika simpul $(n, n)$ dan $(n+1, n+1)$ dihubungkan dengan sepotong kawat yang hambatannya sangat kecil sehingga dapat diabaikan? Dengan kata lain, tentukan $R'_{11} - R_{11}$, dengan $R'_{11}$ adalah hambatan efektif baru antara simpul $(0, 0)$ dan $(1, 1)$ setelah simpul $(n, n)$ dan $(n+1, n+1)$ dihubung-singkatkan. Anggap $n > 1$."
+ ]
+}

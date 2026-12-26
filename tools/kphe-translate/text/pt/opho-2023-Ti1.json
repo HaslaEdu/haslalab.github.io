@@ -1,0 +1,10 @@
+{
+ "T1": [
+  "Neste problema, exploramos um modelo simplificado de propulsores de foguete sólido (SRBs). Os SRBs são complementos de foguetes a propelente líquido e fornecem um empuxo enorme na decolagem, à custa de um impulso específico menor. Eles têm um projeto bem simples: um tubo contendo propelente sólido com uma cavidade central que atua como câmara de combustão. À medida que o combustível sólido queima (deflagra), os gases são forçados para fora da câmara de combustão através de um bocal, produzindo empuxo. É desejável escolher um projeto de câmara de combustão que produza empuxo constante (para reduzir a carga estrutural sobre a espaçonave) e que também tenha pressão e temperatura internas constantes (para reduzir as tensões sobre o SRB). Abaixo, um diagrama, junto com uma forma típica da câmara de combustão.\n{{fig:fig1}}\n\n**Dados:**\nTaxa de vaporização da superfície do combustível: $v = 9\\times 10^{-3}\\ \\mathrm{m/s}$\nComprimento da câmara de combustão: $l = 45\\ \\mathrm{m}$\nRaio da câmara de combustão: $r_0 = 0.6\\ \\mathrm{m}$\nDensidade do propelente: $\\rho = 1500\\ \\mathrm{kg/m^3}$\nMassa molar do gás de exaustão: $M = 0.040\\ \\mathrm{kg/mol}$\nTemperatura dentro da câmara: $T = 4000\\ \\mathrm{K}$\nConstante dos gases ideais: $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$",
+  "Encontre a taxa de queima do combustível (em $\\mathrm{kg/s}$) em função do tempo para os seguintes projetos da câmara de combustão. Suponha que a câmara de combustão nunca alcance as paredes do SRB.\n{{fig:fig1b}}",
+  "Responda ao seguinte para o projeto i.",
+  "Calcule o empuxo em função do tempo. Suponha que a temperatura e a pressão da câmara permaneçam constantes e que a densidade do gás seja $\\rho_g$.",
+  "A hipótese de condições internas constantes é válida para esse projeto?",
+  "Agora suponha que a temperatura seja constante, mas que a pressão varie. Estime, a menos de um fator 2, a pressão dentro da câmara em função do tempo."
+ ]
+}

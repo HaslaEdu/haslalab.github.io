@@ -1,0 +1,14 @@
+{
+ "9": [
+  "L'état quantique de la lumière est décrit en quantifiant l'oscillation harmonique des champs $E$ et $B$, ce qui conduit à un ensemble d'opérateurs de création (montée) et d'annihilation (descente) $a^\\dagger$ et $a$, où chaque excitation correspond à un photon.\nDans cet exercice, nous étudierons l'effet d'une lame séparatrice (par ex. un morceau de verre partiellement réfléchissant) sur un tel état de la lumière. On considère le cas le plus simple, avec deux faces d'entrée et deux faces de sortie. Une telle lame séparatrice est représentée ci-dessous.\n\n{{fig:fig9}}\n\nOn note $\\Psi = |n_1, n_2\\rangle$ l'état à l'entrée de la lame séparatrice, où les indices se rapportent aux deux faces d'entrée de la lame. L'action de la lame séparatrice est décrite par une transformation des opérateurs\n\n$$a_1^\\dagger \\to \\cos\\theta a_1'^\\dagger + i\\sin\\theta a_2'^\\dagger, \\qquad a_2^\\dagger \\to i\\sin\\theta a_1'^\\dagger + \\cos\\theta a_2'^\\dagger$$\n\noù les opérateurs primés agissent sur les modes de *sortie* de la lame séparatrice, définis sur la figure 1.",
+  "Vérifier que cette transformation des opérateurs est unitaire. À quelle exigence physique cela correspond-il ?",
+  "Pourquoi est-il nécessaire que le nombre de voies d'entrée soit égal au nombre de voies de sortie ? Quelle grandeur physique $\\theta$ représente-t-il ?",
+  "On considère maintenant l'état d'entrée $|1, 0\\rangle$.",
+  "À l'aide des relations données ci-dessus, calculer l'état après la lame séparatrice. Quelle est la probabilité de trouver le photon sur chacune des faces de sortie ?",
+  "On considère maintenant l'état d'entrée $|1, 1\\rangle$.",
+  "À l'aide des relations données ci-dessus, calculer l'état après la lame séparatrice.",
+  "Que se passe-t-il lorsque $\\theta = \\pi/4$ ? À la lumière de ce résultat, êtes-vous d'accord avec l'affirmation de Paul Dirac de 1923 selon laquelle les photons ne peuvent interférer qu'avec eux-mêmes ? Justifier votre réponse.",
+  "Nous avons, sans vous le dire, considéré le cas assez particulier de photons *identiques*. Dans les expériences, cependant, les photons peuvent différer les uns des autres de bien des façons : longueur d'onde, profil temporel, profil spatial, etc.",
+  "Comment le résultat de l'expérience décrite en 4 changerait-il si les photons n'étaient *pas* identiques ? Considérer le cas de deux photons de longueurs d'onde différentes, appelés rouge et bleu pour simplifier.\nIndication : dans ce cas, les opérateurs de création doivent être indexés par la propriété du photon."
+ ]
+}

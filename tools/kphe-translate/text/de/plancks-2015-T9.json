@@ -1,0 +1,14 @@
+{
+ "9": [
+  "Der Quantenzustand des Lichts wird durch Quantisierung der harmonischen Schwingung der $E$- und $B$-Felder beschrieben; daraus ergibt sich ein Satz von Erzeugungs- (Aufsteige-) und Vernichtungsoperatoren (Absteigeoperatoren) $a^\\dagger$ und $a$, wobei jede Anregung einem Photon entspricht.\nIn dieser Aufgabe betrachten wir die Wirkung eines Strahlteilers (z. B. eines teilweise reflektierenden Glasstücks) auf einen solchen Lichtzustand. Wir betrachten den einfachsten Fall mit zwei Eingangs- und zwei Ausgangsflächen. Unten ist ein Bild eines solchen Strahlteilers gezeigt.\n\n{{fig:fig9}}\n\nWir bezeichnen den Zustand am Eingang des Strahlteilers mit $\\Psi = |n_1, n_2\\rangle$, wobei sich die Indizes auf die beiden Eingangsflächen des Strahlteilers beziehen. Die Wirkung des Strahlteilers wird durch eine Transformation der Operatoren beschrieben:\n\n$$a_1^\\dagger \\to \\cos\\theta a_1'^\\dagger + i\\sin\\theta a_2'^\\dagger, \\qquad a_2^\\dagger \\to i\\sin\\theta a_1'^\\dagger + \\cos\\theta a_2'^\\dagger$$\n\nwobei die gestrichenen Operatoren auf die *Ausgangs*moden des Strahlteilers wirken, wie in Abbildung 1 definiert.",
+  "Überprüfe, dass diese Operatortransformation unitär ist. Welcher physikalischen Forderung entspricht dies?",
+  "Warum muss die Anzahl der Eingänge gleich der Anzahl der Ausgänge sein? Welche physikalische Größe stellt $\\theta$ dar?",
+  "Wir betrachten nun den Eingangszustand $|1, 0\\rangle$.",
+  "Berechne mithilfe der oben angegebenen Beziehungen den Zustand nach dem Strahlteiler. Wie groß ist die Wahrscheinlichkeit, das Photon an der einen bzw. der anderen Ausgangsfläche zu finden?",
+  "Wir betrachten nun den Eingangszustand $|1, 1\\rangle$.",
+  "Berechne mithilfe der oben angegebenen Beziehungen den Zustand nach dem Strahlteiler.",
+  "Was geschieht für $\\theta = \\pi/4$? Stimmst du angesichts dieses Ergebnisses der Aussage von Paul Dirac aus dem Jahr 1923 zu, dass Photonen nur mit sich selbst interferieren können? Begründe deine Antwort.",
+  "Wir haben – ohne es dir zu sagen – den recht speziellen Fall *identischer* Photonen betrachtet. In Experimenten können sich Photonen jedoch auf viele Arten voneinander unterscheiden: Wellenlänge, zeitliches Profil, räumliches Profil usw.",
+  "Wie würde sich das Ergebnis des in 4 beschriebenen Experiments ändern, wenn die Photonen *nicht* identisch wären? Betrachte den Fall zweier Photonen, die sich in ihrer Wellenlänge unterscheiden und der Einfachheit halber rot und blau genannt werden.\nHinweis: In diesem Fall sollten die Erzeugungsoperatoren mit der Eigenschaft des Photons indiziert werden."
+ ]
+}

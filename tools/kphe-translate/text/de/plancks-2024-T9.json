@@ -1,0 +1,9 @@
+{
+ "9": [
+  "In den 1960er-Jahren schlug Charles Kittel ein Spielzeugmodell vor, um die Physik der Trennung von DNA-Strängen zu veranschaulichen. Das Modell besteht aus zwei langen Molekülen, die durch $N$ Bindungen gekoppelt sind, mit den folgenden Regeln:\n- Jede Bindung kann geschlossen oder offen sein – und wenn sie offen ist, kann sie sich in einer von $G$ Orientierungen befinden, wobei $G > 0$ ein ganzzahliger Parameter des Modells ist. Es gibt nur eine Möglichkeit, wie die Bindung geschlossen sein kann.\n- Wenn die Bindungen $1$ bis $n$ offen sind, kann sich auch die Bindung $n + 1$ öffnen, mit dem Energieaufwand $\\epsilon > 0$. Das ist die Grundidee des Reißverschlussmodells – eine Bindung kann nur offen sein, wenn alle vorherigen ebenfalls offen sind.\n- Die letzte Bindung $n = N$ kann nicht geöffnet werden.\n\nDie letzte Regel bedeutet, dass das Modell ein „einseitiger Reißverschluss“ ist – eine leichte Vereinfachung früherer Modelle, die sich von beiden Enden her „aufziehen“ ließen.",
+  "Berechne die freie Energie des Modells mit $N$ Bindungen bei der Temperatur $T$.",
+  "Zeige damit, dass das Modell für $G > 1$ einen Phasenübergang bei endlicher Temperatur hat, und bestimme einen Ausdruck für die Übergangstemperatur.",
+  "Berechne die erwartete Anzahl offener Bindungen als Funktion der Temperatur und zeige, dass diese als Ordnungsparameter für den Phasenübergang verwendet werden kann.",
+  "Finde eine physikalische Erklärung dafür, warum man diese zusätzliche Entartung $G > 1$ benötigt, damit das Modell einen Phasenübergang hat."
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "3": [
+  "Tinjau sebuah rangkaian tangga resistor yang tak berhingga. Arus masukan $I_0$ ditunjukkan pada gambar.\n\n{{fig:fig3}}\n\n[Gambar: resistor-resistor horizontal adalah $r$ dan resistor-resistor vertikal adalah $R$; $I_n$ adalah arus yang melalui resistor horizontal ke-$n$ dan $I'_n$ adalah arus ke bawah melalui resistor vertikal sesudahnya.]",
+  "Tentukan hambatan ekuivalen tangga tersebut.",
+  "Tentukan relasi rekursi yang dipenuhi oleh arus-arus yang melalui resistor-resistor horizontal $r$. Anda akan memperoleh hubungan yang mengaitkan $I_n$ dengan (mungkin beberapa) $I_i$, $i < n$, $n > 0$.",
+  "Selesaikan relasi ini untuk kasus khusus $R = r$ guna memperoleh $I_n$ dan $I'_n$ sebagai fungsi eksplisit dari $n$. Anda mungkin perlu membuat anggapan yang masuk akal tentang perilaku $I_n$ ketika $n$ menjadi besar.",
+  "Jika tangga dipotong setelah simpul ke-$N$ (sehingga $I_{N+1} = 0$), bagaimana bentuk $\\dfrac{I_n}{I_N}$ untuk $n \\le N$?"
+ ]
+}

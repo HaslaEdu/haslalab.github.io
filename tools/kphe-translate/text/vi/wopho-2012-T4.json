@@ -1,0 +1,21 @@
+{
+ "4": [
+  "Khi được chế tạo hoặc trong quá trình sử dụng, các vật rắn xốp có thể bị hơi ẩm thấm vào các lỗ xốp dưới dạng nước khó loại bỏ. Trong bài này, bạn được yêu cầu khảo sát ảnh hưởng của độ ẩm đến các tính chất nhiệt của vật rắn xốp.\\n\\nVật rắn xốp được xét trong bài chỉ chứa các lỗ xốp kín với một lượng nhỏ nước bên trong (Hình 1). Thể tích nước lỏng không đáng kể so với thể tích lỗ xốp. Nước ở trạng thái cân bằng với pha hơi. Để đơn giản, coi các lỗ xốp không chứa bất kì chất khí nào khác. Sự giãn nở vì nhiệt của lỗ xốp cũng có thể bỏ qua.\\n\\n{{fig:fig1}}",
+  "**Phần 1. Chất chứa trong lỗ xốp**\\n\\nTrước hết, xét các quá trình liên quan đến chất lỏng và hơi trong một lỗ xốp. Giả sử có một lượng nước lỏng khối lượng $m_{W0}$ trong lỗ xốp có thể tích $V$. Áp suất hơi bão hòa là $p_0$, nhiệt độ là $T_0$. Khối lượng mol của nước là $M$, nhiệt dung riêng là $c_W$, nhiệt hóa hơi riêng là $L$. Nhiệt dung mol đẳng tích của hơi là $3R$. Giả sử nhiệt dung riêng, nhiệt hóa hơi riêng và nhiệt dung mol của hơi không phụ thuộc vào nhiệt độ và áp suất.",
+  "Tìm khối lượng hơi $m_{S0}$ trong lỗ xốp.",
+  "Khi đun nóng, một phần nước bay hơi và lượng hơi trong lỗ xốp tăng lên. Áp suất hơi bão hòa phụ thuộc vào nhiệt độ như sau:\\n\\n$$p = p_0 e^{\\frac{ML}{R}\\left(\\frac{1}{T_0} - \\frac{1}{T}\\right)}, \\qquad (1)$$\\n\\ntrong đó $p_0$ là áp suất ở nhiệt độ $T_0$.\\n\\nCó thể bỏ qua sự thay đổi áp suất hơi bão hòa ở gần mặt nước bị cong.",
+  "Khối lượng hơi và khối lượng nước lỏng phụ thuộc vào nhiệt độ như thế nào ($m_W(T)$ và $m_S(T)$)?",
+  "Giả sử ở một nhiệt độ $T$ nào đó khối lượng hơi bằng $m_S$. Nhiệt độ của chất chứa trong lỗ xốp tăng từ $T$ lên $T + \\Delta T$.",
+  "Coi độ biến thiên nhiệt độ là nhỏ ($\\Delta T/T \\ll 1$), hãy viết biểu thức độ biến thiên khối lượng hơi ($\\Delta m_S(T)$).\\n\\nGợi ý. Sử dụng các phép gần đúng sau, đúng với $x \\ll 1$:\\n\\n$$e^x \\approx 1 + x, \\qquad (1 + x)^\\alpha \\approx 1 + \\alpha x. \\qquad (2)$$",
+  "Nhiệt dung $C_P(T)$ của chất chứa trong lỗ xốp phụ thuộc vào nhiệt độ như thế nào? Giả sử nước không bay hơi hoàn toàn.",
+  "Ở nhiệt độ $T_0 = 3.0\\times 10^{2}\\ \\mathrm{K}$, áp suất hơi bão hòa là $P_0 = 3.5\\ \\mathrm{kPa}$ và nước lỏng chiếm $\\delta = 0.3\\ \\%$ thể tích lỗ xốp. Khối lượng mol của nước là $M = 18\\times 10^{-3}\\ \\mathrm{kg/mole}$, khối lượng riêng là $\\rho_w = 9.5\\times 10^{2}\\ \\mathrm{kg/m^3}$, nhiệt dung riêng là $c_w = 4.2\\times 10^{3}\\ \\mathrm{J/K.mole}$ và nhiệt hóa hơi riêng là $L = 2.3\\times 10^{6}\\ \\mathrm{J/kg}$. Hằng số khí phổ biến là $R = 8.3\\ \\mathrm{J/K.mole}$. Giả sử khối lượng riêng không phụ thuộc vào nhiệt độ và áp suất.",
+  "Ở nhiệt độ $T_1$ nào thì nước bay hơi hoàn toàn? Bạn có thể tính giá trị nhiệt độ này bằng phương pháp số.",
+  "Ước lượng giá trị của tất cả các số hạng trong biểu thức nhiệt dung của chất chứa trong lỗ xốp $C_P(T)$. Viết biểu thức của $C_P(T)$ chỉ giữ lại hai số hạng đáng kể nhất. Ý nghĩa vật lí của các số hạng này là gì?",
+  "Định nghĩa nhiệt dung riêng của chất chứa trong lỗ xốp là tỉ số giữa nhiệt dung của chất chứa trong lỗ xốp và khối lượng của chất chứa trong lỗ xốp:\\n\\n$$c_p = \\frac{C_p}{m_W + m_S} \\qquad (3)$$",
+  "Tính các giá trị nhiệt dung riêng của chất chứa trong lỗ xốp tại $T = T_0$, $T \\to T_1$, và $T > T_1$.",
+  "**Phần 2. Vật rắn xốp**\\n\\nTrong phần này, bạn cần giải bài toán có tính đến các tính chất của vật xốp.\\n\\nCho độ xốp (tỉ số giữa thể tích các lỗ xốp và thể tích toàn bộ vật) là $\\xi = 2/3$. Khối lượng riêng của phần khung rắn của vật là $\\rho_S = 6.0\\times 10^{2}\\ \\mathrm{kg/m^3}$ và nhiệt dung riêng của nó là $C_S = 4.0\\times 10^{2}\\ \\mathrm{J/kg.K}$. Điều kiện ban đầu của chất chứa trong lỗ xốp giống như ở phần 1: $\\delta = 0.30\\ \\%$, $T_0 = 3.0\\times 10^{2}\\ \\mathrm{K}$, và $p_0 = 3.5\\ \\mathrm{kPa}$.",
+  "Viết biểu thức nhiệt dung riêng $c(T)$ của vật rắn xốp ẩm.",
+  "Tìm giá trị số của nhiệt dung riêng của vật rắn xốp tại $T = T_0$, $T \\to T_1$ và $T > T_1$.",
+  "Vẽ đồ thị nhiệt dung riêng theo nhiệt độ với $T \\in (T_0; T > T_1)$."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Im Jahr 1935 schlug der japanische Physiker Hideki Yukawa vor, dass ein starkes anziehendes Zentralpotential Proton und Neutron bindet, mit der zugehörigen potentiellen Energie $U(r)$, wobei\n\n$$U(r) = -g^2\\frac{e^{-r/\\lambda}}{r}$$\n\nmit $\\lambda = \\hbar/m_\\pi c$, wobei $m_\\pi$ die Pionmasse $= 138.00\\ \\mathrm{MeV/c^2}$ und $r$ der Abstand zwischen den Nukleonen ist. Dabei ist $g^2$ die Kernkraftkonstante. Unsere Aufgabe ist es, den Zahlenwert der Kernkraftkonstante $g^2$ zu bestimmen. Der Einfachheit halber nehmen wir an, dass Proton und Neutron im Deuteron gleiche Massen haben, $m_{\\mathrm{p}} = m_{\\mathrm{n}} = m = 938.00\\ \\mathrm{MeV/c^2}$. Dabei beziehen sich die Indizes n, p auf das Neutron bzw. das Proton (siehe Abbildung unten). Sie bewegen sich unter dem Einfluss von $U(r)$ auf Kreisbahnen um ihren gemeinsamen Schwerpunkt (CM), und ihre Bindungsenergie im Grundzustand ($E_b$) beträgt $2.22\\ \\mathrm{MeV}$.\n\nDieses Zweikörperproblem lässt sich auf das eines einzelnen Körpers, nämlich der effektiven (reduzierten) Masse $\\mu = m_{\\mathrm{p}}/2$ im Schwerpunktsystem (CM) mit der Geschwindigkeit $\\bar{v} = \\bar{v}_{\\mathrm{n}} - \\bar{v}_{\\mathrm{p}}$ zurückführen, wobei $|\\bar{v}_{\\mathrm{n}}| = |\\bar{v}_{\\mathrm{p}}|$ gilt. Der **gesamte** Drehimpuls des n-p-Paares ist gemäß der Bohrschen Quantisierungsbedingung quantisiert.\n{{fig:fig6}}\n\nGib im Folgenden Zahlenwerte der Energie in MeV ($1\\ \\mathrm{MeV} = 1.6\\times 10^{-13}\\ \\mathrm{J}$), Längen in fm ($1\\ \\mathrm{fm} = 10^{-15}\\ \\mathrm{m}$), Massen in $\\mathrm{MeV/c^2}$ und verwandte Größen in diesen Einheiten an.",
+  "Berechne $\\lambda$.",
+  "Gib die Gesamtenergie $E$ des Deuterons ausgedrückt durch $\\{\\mu, r\\}$ und relevante Größen an.",
+  "Stelle die Beziehung zwischen der Zentripetalkraft auf $\\mu$ und $U(r)$ her.",
+  "Gib den Betrag des gesamten Drehimpulses $L$ bezüglich des Schwerpunkts (CM) an.",
+  "Bestimme den Ausdruck für das $n$-te Energieniveau ($E_n$) des Deuterons in Abhängigkeit von $g^2$ und $r_n$, wobei $r_n$ der Radius der zugehörigen Kreisbahn ist.",
+  "Betrachte den Grundzustand des Deuterons ($n = 1$). Definiere $x_1 = r_1/\\lambda$. Dabei ist $r_1$ der Radius der ersten Bahn des Deuterons. Stelle eine Polynomgleichung für $x_1$ auf, die nur Fundamentalkonstanten und $E_b$ enthält.",
+  "Schätze $x_1$ numerisch ab. Berechne außerdem den Radius der ersten Bahn, d. h. $r_1$.",
+  "Bestimme die Kernkraftkonstante $g^2$ numerisch in Einheiten von $\\mathrm{MeV\\cdot fm}$."
+ ]
+}

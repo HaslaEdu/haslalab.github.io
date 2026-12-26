@@ -1,0 +1,9 @@
+{
+ "3": [
+  "Betrachte eine unendliche Widerstandsleiter. Der Eingangsstrom $I_0$ ist in der Abbildung angegeben.\n\n{{fig:fig3}}\n\n[Abbildung: die waagerechten Widerstände sind $r$ und die senkrechten Widerstände sind $R$; $I_n$ ist der Strom durch den $n$-ten waagerechten Widerstand und $I'_n$ der Strom abwärts durch den darauf folgenden senkrechten Widerstand.]",
+  "Bestimme den Ersatzwiderstand der Leiter.",
+  "Bestimme die Rekursionsbeziehung, der die Ströme durch die waagerechten Widerstände $r$ gehorchen. Du erhältst eine Beziehung, in der $I_n$ mit (möglicherweise mehreren) $I_i$, $i < n$, $n > 0$, verknüpft ist.",
+  "Löse sie für den Spezialfall $R = r$, um $I_n$ und $I'_n$ als explizite Funktionen von $n$ zu erhalten. Möglicherweise musst du eine sinnvolle Annahme über das Verhalten von $I_n$ für große $n$ treffen.",
+  "Wenn die Leiter nach dem $N$-ten Knoten abgeschnitten wird (sodass $I_{N+1} = 0$ gilt), welche Form hat dann $\\dfrac{I_n}{I_N}$ für $n \\le N$?"
+ ]
+}

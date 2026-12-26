@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Um sóliton é uma onda solitária estruturalmente estável que se propaga em um meio não linear. Neste problema obteremos algumas propriedades características desses objetos.\n\n**Parte A. Pêndulo simples**\n\nA solução da equação de um pêndulo simples (uma carga presa a uma haste sem peso em um campo uniforme) em geral não pode ser expressa por funções elementares. Por isso, costuma-se considerar pequenas oscilações em torno da posição de equilíbrio. No entanto, existe um caso particular, a saber, quando no ponto mais baixo a carga tem velocidade $v = \\sqrt{4gL}$, sendo $L$ o comprimento da haste. Nesse caso, a solução pode ser escrita como\n$$\\varphi(t) = a\\arctan e^{bt},$$\nonde $\\varphi$ é o ângulo entre o eixo vertical e a haste (no ponto mais baixo $\\varphi = \\pi$, e o instante $t = 0$ corresponde à passagem pelo ponto mais baixo).",
+  "Expresse as constantes $a$ e $b$ em termos de $g$ e $l$.",
+  "**Parte B. Dinâmica de um sóliton**\n\nConsidere uma longa corda horizontal rígida à qual estão soldados, a intervalos iguais $b$, raios idênticos posicionados verticalmente. A massa de um raio é $m$, a distância do centro de massa de um raio até a corda é $d$, e o momento de inércia em relação ao eixo que passa pela corda é $I$. Quando um raio é girado em relação ao vizinho por um ângulo $\\Delta\\varphi$, a corda cria um torque $K\\Delta\\varphi$. Se os raios de uma metade da corda forem girados de uma volta completa, forma-se um sóliton na fronteira (Fig. 1). O tamanho característico do sóliton pode ser considerado $\\lambda \\gg b$. Assim, suponha que a coordenada angular no ponto $x$ seja dada por uma função contínua $\\varphi(x, t)$ (os raios distantes de uma metade da corda têm coordenada $\\varphi(-\\infty, t) = 2\\pi$, e os da outra, $\\varphi(+\\infty, t) = 0$).\n{{fig:fig1}}",
+  "Escreva a equação de movimento para $\\varphi(x, t)$.",
+  "Um sóliton pode se propagar com velocidade constante $v$. Nesse caso, $\\varphi(x, t) = f(x \\pm vt)$, dependendo do sentido de propagação.",
+  "Esboce um gráfico qualitativo de $\\varphi(x)$ para um sóliton em repouso.",
+  "Encontre a velocidade máxima $v_{cr}$ com a qual tal sóliton pode se propagar.",
+  "A partir de agora você pode usar $v_{cr}$ em suas respostas.",
+  "Seja $\\lambda_0$ o tamanho característico do sóliton com velocidade nula. Encontre o tamanho $\\lambda$ de um sóliton que se move com velocidade $v$.",
+  "Seja $E_0$ a energia de um sóliton em repouso. Encontre a energia de um sóliton que se move com velocidade $v$.\n\n*Observação:* Tome como zero da energia potencial gravitacional o nível da reta que passa pelos centros de massa dos raios situados suficientemente longe do sóliton.",
+  "**Parte C. Interação de sólitons**\n\nOs resultados obtidos na parte anterior mostram que um sóliton é muito semelhante a uma partícula. Além disso, podemos considerar um antissóliton, cujos raios estão torcidos no outro sentido. Diremos que tal sóliton tem carga oposta.",
+  "Diga se sólitons em repouso com cargas opostas se atraem ou se repelem.",
+  "Considere sólitons em repouso com cargas opostas a uma distância $R \\gg \\lambda$ um do outro. Estime o caráter da força de interação entre os sólitons."
+ ]
+}

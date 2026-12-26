@@ -1,0 +1,19 @@
+{
+ "1": [
+  "**Parte A. Movimento em um campo não uniforme de direção constante (3,9 pontos)**\n\nUma partícula de carga $q$ e massa $m$ move-se apenas sob a ação de um campo elétrico $E(y)$ paralelo ao eixo $y$, ao longo da trajetória $y = b\\sqrt{1 - \\frac{x^2}{a^2}}$ (as grandezas $a$ e $b$ são conhecidas e $a, b > 0$). No instante inicial, a velocidade da partícula é $v_0$ e está dirigida perpendicularmente ao campo elétrico.",
+  "Encontre a dependência da projeção do campo elétrico $E_y(y)$ em função da coordenada $y$, onde $y \\in (0, b]$. Expresse a resposta em termos de $v_0, a, b, q, m$.",
+  "Do mesmo ponto inicial, no mesmo campo elétrico, uma partícula idêntica é solta com velocidade inicial nula. Determine a velocidade $v_1$ quando a partícula tiver percorrido uma distância $s = b/41$. Expresse a resposta em termos de $v_0, a, b$.",
+  "Encontre o tempo de movimento $\\tau$ para a parte anterior. Expresse a resposta em termos das grandezas dadas em A1.",
+  "**Parte B. Distribuição de cargas (2,1 pontos)**",
+  "Por conveniência, usaremos a partir de agora a seguinte notação. Seja $E_y(b) = E_0$. Escreva como $E_y(y)$ de A1 se expressa em termos de $E_0, b, y$.",
+  "Suponha agora que o campo elétrico seja configurado da seguinte forma:\n$E = 0$ para $y > 2b$; $y < \\frac{b}{100}$\nPara $y \\in (b/100, 2b)$ vale a dependência funcional encontrada na parte A1.\nLembre-se de que o campo elétrico é em toda parte paralelo ao eixo $Oy$.\nEsse campo elétrico é produzido pelo seguinte sistema de cargas:\nUm plano carregado $y = y_1 = b/100$ com densidade superficial de carga $\\sigma_1$;\nUm plano carregado $y = y_2 = 2b$ com densidade superficial de carga $\\sigma_2$;\nUma carga volumétrica com densidade $\\rho(y)$ distribuída entre os planos mencionados acima.",
+  "Encontre $\\sigma_1$, $\\sigma_2$, $\\rho(y)$. Expresse a resposta em termos de $E_0$, $b$, $y$ e constantes fundamentais.",
+  "**Parte C. Superfícies equipotenciais de um segmento carregado (4 pontos)**\n\nUma barra de comprimento $2L$ está carregada uniformemente ao longo do seu comprimento com densidade linear de carga $\\rho$. Introduza um sistema de coordenadas $YOX$ com origem no centro da barra, o eixo $OX$ dirigido ao longo da barra e o eixo $OY$ perpendicular a ela.",
+  "Encontre os pontos situados nas retas $x = 0$ e $y = 0$ nos quais o potencial é igual a $\\varphi_0$.",
+  "Prove que a curva $y(x)$ tal que o potencial em qualquer um dos seus pontos é igual a $\\varphi_0$ é uma elipse. Encontre a equação dessa elipse nas coordenadas $y(x)$, bem como seus semieixos maior e menor, $a$ e $b$ respectivamente.",
+  "Ao longo de um fio liso com a forma da elipse encontrada na parte C2, a partir do ponto $x = 0$ e com velocidade $v_0$, lança-se uma partícula carregada de massa $m$ e carga $q$. O potencial do fio é $\\varphi_0$.",
+  "Encontre o raio de curvatura $R$ dessa elipse no ponto de coordenada $x$. Expresse a resposta em termos de $x$, $a$ e $b$.\nObservação: se for dada uma função $y = f(x)$, seu raio de curvatura em um dado ponto pode ser calculado pela fórmula\n$$R = \\frac{\\left(1 + y'^2\\right)^{\\frac{3}{2}}}{|y''|}.$$",
+  "Encontre a força de interação entre a partícula e o fio nos pontos em que o fio cruza a reta $x = 0$. Expresse a resposta em termos de $m, q, v_0, L, \\rho, \\varphi$ e constantes físicas.",
+  "Encontre a força de interação entre a partícula e o fio nos pontos em que o fio cruza a reta $y = 0$. Expresse a resposta em termos de $m, q, v_0, L, \\rho, \\varphi$ e constantes físicas."
+ ]
+}

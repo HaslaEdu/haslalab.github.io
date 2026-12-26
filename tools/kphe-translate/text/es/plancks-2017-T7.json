@@ -1,0 +1,11 @@
+{
+ "7": [
+  "Estudiamos un ciclo de Carnot (ciclo termodinámico adiabático-isotermo) con un gas de van der Waals (vdW) como sustancia de trabajo.\nEn el punto inicial (1), el gas tiene una temperatura reducida $T_1^r = 1.5$ y su volumen (específico) reducido es $v_1^r = 1$. En el primer paso, el gas se expande (isotérmicamente) hasta el doble de su volumen inicial, y el punto final del paso adiabático siguiente se encuentra sobre la isoterma crítica. La capacidad calorífica específica (a volumen constante) viene dada por $\\frac{C_V}{n} = 3R$, de modo que $c_V = 3$.\n\n*Pista:*\nLa ecuación del gas de vdW viene dada por $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, donde $a$ da la atracción media entre las partículas y $b$ es el volumen de un mol de partículas. Se caracteriza por el punto crítico de coordenadas $(p_k, v_k, T_k)$, donde $T_k = \\frac{8a}{27Rb}$, $p_k = \\frac{a}{27b^2}$ y $v_k = 3b$. Las magnitudes reducidas vienen dadas por $T^r = \\frac{T}{T_k}$, $p^r = \\frac{p}{p_k}$ y $v^r = \\frac{v}{v_k}$.",
+  "Para un proceso adiabático con un gas de vdW se cumple la siguiente relación entre la temperatura $T$ y el volumen específico $v$:\n$$T^{c_v}(v - b) = \\mathrm{const} \\tag{1}$$\nExpresa esta ecuación *y* la ecuación de vdW solo en función de las magnitudes reducidas.",
+  "Calcula explícitamente las magnitudes reducidas en cada punto del ciclo.",
+  "Dibuja el proceso *cualitativamente* en el diagrama $pv$ de abajo. El punto crítico $k$ sobre la isoterma crítica $T_k$, junto con otras isotermas, ya están representados.\n\n{{fig:fig7}}",
+  "En los apartados siguientes, calcula con las magnitudes *no reducidas*:",
+  "Deduce las fórmulas de los calores específicos intercambiados en cada paso.\n*Pista:* La diferencial de la energía interna (específica) del gas de vdW viene dada por: $du = c_V RT + \\frac{a}{v^2}dv$. Usa el primer principio de la termodinámica.",
+  "Da una fórmula para el rendimiento del ciclo termodinámico solo en función de los volúmenes específicos $v_i$ y las temperaturas $T_i$ de los vértices.\nDemuestra que este rendimiento es el mismo que el de un ciclo de Carnot que funciona con el *gas ideal* entre la misma diferencia de temperaturas."
+ ]
+}

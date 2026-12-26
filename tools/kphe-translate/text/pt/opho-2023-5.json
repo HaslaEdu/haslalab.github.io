@@ -1,0 +1,5 @@
+{
+ "5": [
+  "Em um sistema ecológico com recursos limitados, uma população de organismos não pode crescer para sempre (como bactérias de laboratório crescendo em um tubo de cultura). A taxa de crescimento efetiva $g$ (incluindo as contribuições de nascimentos e mortes) depende da abundância instantânea de recursos $R(t)$; neste problema, consideraremos o caso simples de dependência linear:\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}N = g(R)N = \\alpha R N\\ ,$$\nem que $N(t)$ é o tamanho da população no instante $t$. Os recursos são consumidos a uma taxa constante $\\beta$ por cada organismo:\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}R = -\\beta N\\ .$$\nInicialmente, a quantidade total de recursos é $R_0$ e o tamanho da população é $N_0$. Dado que $\\alpha = 10^{-9}$ unidade-de-recurso$^{-1}$ $\\mathrm{s}^{-1}$, $\\beta = 1$ unidade-de-recurso/s, $R_0 = 10^6$ unidades de recurso e $N_0 = 1$ célula, encontre o tempo total desde o início até que todos os recursos se esgotem (em horas)."
+ ]
+}

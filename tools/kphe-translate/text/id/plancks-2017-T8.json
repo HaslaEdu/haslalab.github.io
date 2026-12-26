@@ -1,0 +1,13 @@
+{
+ "8": [
+  "**8.1 Bagian A - Ubin Kairo (Cairo Tiling)**\n\nPada ubin Kairo, sebuah bidang dua dimensi terisi penuh oleh segi lima. Geometri sebuah segi lima dibentuk oleh empat sisi yang sama panjang (warna biru) dan satu sisi dengan panjang berbeda (warna merah) serta sudut-sudut $90^\\circ$ dan $120^\\circ$ (lihat Gbr. 1).\n\n{{fig:fig8a}}",
+  "Tentukan kisi Bravais 2D dari ubin Kairo.",
+  "Gambarlah vektor-vektor sel satuan $\\mathbf{a}$ dan $\\mathbf{b}$ serta sudut $\\gamma$ yang diapitnya.",
+  "Berikan penurunan (atau argumen) untuk sudut $\\gamma$ tersebut.",
+  "Berapa banyak ubin yang terdapat dalam satu sel satuan?",
+  "Tentukan grup wallpaper 2 dimensi dari ubin Kairo. Semua grup wallpaper yang mungkin diberikan pada Gbr. 2\n\n{{fig:fig8b}}",
+  "Kisi Bravais adalah susunan tak berhingga titik-titik diskret yang dibangkitkan oleh sekumpulan vektor translasi diskret yang merupakan kelipatan vektor-vektor sel satuan $\\mathbf{a}$ dan $\\mathbf{b}$. Pola ubin harus dapat dibentuk kembali dengan menempatkan sekumpulan ubin pada setiap titik kisi Bravais.\n\n**Lima kisi Bravais 2D yang ada:**\n- kubik: $a = b$, $\\gamma = 90^\\circ$\n- heksagonal: $a = b$, $\\gamma = 120^\\circ$\n- persegi panjang: $a \\neq b$, $\\gamma = 90^\\circ$\n- persegi panjang terpusat: $a \\neq b$, $\\gamma = 90^\\circ$ dan dua titik kisi per sel satuan\n- miring (oblique): $a \\neq b$, $\\gamma \\neq 90^\\circ$\n\n**Aturan prioritas untuk menentukan kisi Bravais 2D:**\ni. Simetri tertinggi (kubik > heksagonal > persegi panjang > miring)\nii. Luas sel satuan terkecil\niii. Konstanta kisi $a$ dan $b$ terkecil\niv. $a < b$, $\\gamma \\geq 90^\\circ$",
+  "**8.2 Bagian B - Ubin Trihex**\n\nPada ubin segitiga/segi enam (TriHex), sebuah bidang dua dimensi terisi penuh oleh dua jenis ubin yang berbeda: jenis ubin pertama adalah segitiga sama sisi dan jenis ubin kedua adalah segi enam. Terdapat dua panjang sisi yang berbeda: biru dan merah, dengan perbandingan panjang masing-masing $3:2$. Susunan ubin-ubin tersebut diberikan pada Gbr. 3.",
+  "Seperti pada Bagian A, tentukan poin-poin (a)-(e) untuk ubin Trihex\n\n{{fig:fig8c}}"
+ ]
+}

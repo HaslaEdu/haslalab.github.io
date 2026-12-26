@@ -1,0 +1,9 @@
+{
+ "9": [
+  "Dans les années 1960, Charles Kittel a proposé un modèle jouet pour illustrer la physique de la séparation des brins d'ADN. Le modèle est constitué de deux longues molécules reliées par $N$ liaisons, selon les règles suivantes :\n- Chaque liaison peut être fermée ou ouverte – et, si elle est ouverte, elle peut se trouver dans l'une de $G$ orientations, où $G > 0$ est un paramètre entier du modèle. Il n'y a qu'une seule façon pour la liaison d'être fermée.\n- Si les liaisons $1$ à $n$ sont ouvertes, alors la liaison $n + 1$ peut aussi s'ouvrir, avec un coût énergétique $\\epsilon > 0$. C'est l'idée de base du modèle de la fermeture éclair : une liaison ne peut être ouverte que si toutes celles qui la précèdent sont aussi ouvertes.\n- La dernière liaison $n = N$ ne peut pas être ouverte.\n\nLa dernière règle signifie que le modèle est une « fermeture éclair à une seule extrémité » – ce qui simplifie légèrement des modèles antérieurs qui pouvaient être « ouverts » par les deux extrémités.",
+  "Calculez l'énergie libre du modèle à $N$ liaisons à la température $T$.",
+  "Déduisez-en que le modèle présente une transition de phase à température finie si $G > 1$, et trouvez une expression de la température de transition.",
+  "Calculez le nombre moyen de liaisons ouvertes en fonction de la température, et montrez qu'il peut servir de paramètre d'ordre pour la transition de phase.",
+  "Proposez une explication physique de la nécessité de cette dégénérescence supplémentaire $G > 1$ pour qu'il y ait une transition de phase dans le modèle."
+ ]
+}

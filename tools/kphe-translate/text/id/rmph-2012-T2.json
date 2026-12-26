@@ -1,0 +1,23 @@
+{
+ "2": [
+  "Dalam soal ini efek gravitasi diabaikan. Kecuali dinyatakan lain, zat-zat selalu dianggap homogen dan isotropik.\n\n**A.** Tinjau sebuah batang elastis yang sangat tipis dan dicegah agar tidak melengkung. Batang memiliki panjang $L$, massa jenis $\\rho$, dan modulus elastisitas Young $E$. Penampang batang dianggap konstan. Batang diregangkan sedikit dari kedua ujungnya lalu dibiarkan berosilasi bebas.",
+  "Tuliskan energi kinetik batang pada suatu saat dinyatakan dalam massanya $m$, panjangnya $L$, dan laju perubahan regangan tarik $\\varepsilon$.",
+  "Tuliskan energi potensial elastis batang pada suatu saat dinyatakan dalam $m$, $\\rho$, $E$, dan $\\varepsilon$.",
+  "Tunjukkan bahwa kekekalan energi mekanik batang menghasilkan persamaan diferensial khas osilasi harmonik tak teredam. Dengan menggunakan analogi dengan massa titik $m$ yang dikenai gaya $\\sigma S$ ($\\sigma$ tegangan tarik dan $S$ luas penampang), tentukan besaran yang di sini berperan sebagai koordinat.",
+  "Tuliskan ungkapan periode osilasi longitudinal kecil batang dinyatakan dalam $L$, $\\rho$, dan $E$.",
+  "**B.** Tinjau sebuah bola elastis berjari-jari $R$ yang terbuat dari bahan yang sama dengan batang sebelumnya. Misalkan $\\varepsilon$ adalah regangan tarik $\\Delta R/R$. Bola ditekan sedikit secara merata lalu dibiarkan berosilasi bebas.",
+  "Tuliskan energi mekanik bola pada suatu saat dinyatakan dalam $m$, $R$, $\\rho$, $E$, $\\varepsilon$, dan laju perubahan $\\varepsilon$.",
+  "Tuliskan ungkapan periode osilasi radial kecil bola dinyatakan dalam $R$, $\\rho$, dan $E$.",
+  "**C.** Tinjau sebuah pelat elastis persegi panjang yang sangat tipis dan dicegah agar tidak melengkung. Ukuran linear pelat berturut-turut adalah $L$ dan $l$. Tebal pelat dianggap konstan.\nEfek tegangan tarik $\\sigma_x$ dan $\\sigma_y$ yang bekerja pada pelat TIDAK saling bebas, dalam arti bahwa peregangan pada salah satu arah menyebabkan penyusutan pada arah lainnya. Dalam batas-batas Hukum Hooke, hal ini dapat dituliskan sebagai:\n$$\\varepsilon_x = -\\mu\\frac{\\sigma_y}{E},\\qquad \\varepsilon_y = -\\mu\\frac{\\sigma_x}{E}$$\ndengan faktor tak berdimensi $\\mu$ (rasio Poisson) bernilai sekitar $0.3$.",
+  "Nyatakan $\\sigma_x$ dan $\\sigma_y$ dalam $\\varepsilon_x$, $\\varepsilon_y$, $E$, dan $\\mu$.",
+  "Tuliskan sistem persamaan diferensial untuk gerak massa titik $m$ pada dua arah yang saling tegak lurus, dengan menggunakan sebagai koordinat padanan yang ditemukan pada butir c.",
+  "Carilah nilai-nilai $\\omega$ yang mungkin, yang membuat solusi sistem di atas berupa osilasi harmonik sederhana tak teredam (mode):\n$$\\varepsilon_x = A\\sin\\omega t,\\qquad \\varepsilon_y = B\\sin\\omega t.$$\nNyatakan hasilnya dalam $L$, $l$, $\\rho$, $E$, dan $\\mu$.",
+  "Secara umum, solusi sistem persamaan di atas merupakan superposisi kedua mode yang ditemukan. Untuk pelat persegi ($L = l$) dan rasio Poisson yang kecil ($\\mu^2 \\ll 1$), nyatakan periode layangan dalam $\\mu$ dan periode $T_{\\mathrm{long}}$ osilasi longitudinal sebuah batang dengan panjang yang sama.",
+  "**D.** Sekarang, alih-alih ditekan, pelat dimiringkan sedikit sepanjang salah satu ukurannya oleh tegangan geser $\\tau$, seperti pada diagram di samping. Regangan geser didefinisikan sebagai $\\tan\\gamma \\approx \\gamma$, dan Hukum Hooke berbentuk:\n$$\\gamma = \\frac{1}{G}\\tau\\ ;\\ [\\tau]_{\\mathrm{SI}} = [G]_{\\mathrm{SI}} = \\mathrm{N/m^2},$$\ndengan $G$ yang disebut modulus geser.\n{{fig:fig2}}",
+  "Nyatakan $G$ dalam $E$ dan $\\mu$.",
+  "Carilah periode osilasi miring (geser) kecil pelat dinyatakan dalam $L$, $\\rho$, dan $G$. Nyatakan periode yang sama dalam $\\mu$ dan periode osilasi longitudinal sebuah batang dengan panjang yang sama, $T_{\\mathrm{long}}$.",
+  "**E.** Sebuah silinder berjari-jari $R$ dan panjang $L$, yang terbuat dari bahan yang sama seperti sebelumnya, dipuntir sedikit lalu dibiarkan berosilasi bebas. Regangan puntir didefinisikan sebagai sudut $\\theta$ yang menyatakan besarnya silinder terpuntir di bawah tegangan akibat suatu momen gaya (torsi). Hukum Hooke sekarang berbentuk:\n$$\\theta = \\frac{1}{C}M\\ ;\\ [C]_{\\mathrm{SI}} = [M]_{\\mathrm{SI}} = \\mathrm{N\\,m},$$\ndengan $C$ yang disebut konstanta torsi elastis.",
+  "Carilah periode osilasi puntir kecil silinder dinyatakan dalam $L$, $\\rho$, dan $G$.",
+  "Nyatakan konstanta torsi elastis dalam $R$, $L$, $E$, dan $\\mu$."
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "3": [
+  "Khí electron 2 chiều (2DEG) có thể tồn tại ở mặt tiếp giáp giữa các chất bán dẫn. Một ví dụ mà điều này xảy ra một cách tự nhiên là ở mặt tiếp giáp AlGaAs-GaAs. Do sự uốn cong của các vùng năng lượng, dạng thế năng có hình dạng như đường nét đứt trên hình 3. Trong gần đúng bậc nhất, vùng hình thành 2DEG có thể được xấp xỉ bằng một giếng thế hình tam giác: $V(x < 0) = \\infty$ và $V(x > 0) = Fx$, trong đó $F$ là một hằng số tỉ lệ có thứ nguyên của lực. Nó có độ lớn cỡ $10\\ \\frac{\\mathrm{meV}}{\\mathrm{nm}}$, hay $1\\ \\mathrm{pN}$. Trong trường hợp này, bài toán có thể được giải bằng giải tích.\n\n{{fig:fig3}}\n\nĐối với hàm sóng, hãy dùng hàm thử sau, trong đó $k$ là vectơ sóng.\n\n$$\\begin{cases} \\psi_k(x) = xe^{-kx/2} & (x \\ge 0) \\\\ \\psi_k(x) = 0 & (x < 0) \\end{cases} \\tag{3}$$",
+  "Chứng minh rằng giá trị kì vọng của năng lượng trạng thái cơ bản khi dùng hàm thử này được cho bởi:\n\n$$E_g = 2.48\\left(\\frac{\\hbar^2}{2m^*}\\right)^{1/3} F^{2/3} \\tag{4}$$\n\nvới $m^*$ là khối lượng hiệu dụng.\nTích phân sau có thể hữu ích cho bạn.\n\n$$\\int_0^\\infty x^n e^{kx}\\,dx = (-1)^n \\frac{d^n}{dk^n}\\int_0^\\infty e^{-kx}\\,dx = \\frac{n!}{k^{n+1}} \\tag{5}$$"
+ ]
+}

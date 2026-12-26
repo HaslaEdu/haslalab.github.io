@@ -1,0 +1,42 @@
+{
+ "1": [
+  "**Cuerda catenaria**\n\nUna cuerda uniforme de masa $m$ y masa por unidad de longitud $\\lambda$ tiene su extremo inferior atado a una pared, mientras que su otro extremo está unido a un anillo pequeño ensartado en un riel horizontal (figura de la izquierda). El extremo superior se desplaza lentamente hacia la derecha hasta que en cierto momento el extremo inferior de la cuerda queda exactamente horizontal; en ese momento el ángulo entre el extremo superior de la cuerda y el riel es $\\alpha$ (figura de la derecha). La aceleración de la gravedad es $g$.\n{{fig:fig1}}",
+  "Dibuje el diagrama de las fuerzas que actúan sobre la cuerda y determine la tensión en el extremo inferior de la cuerda en esta situación.",
+  "Determine cuánto se ha desplazado el extremo superior de la cuerda.",
+  "Determine la ecuación de la curva que forma la cuerda. Tome el origen de coordenadas en el extremo inferior de la cuerda.",
+  "Ahora hay una cuenta que puede moverse sin rozamiento a lo largo de la cuerda. Suponga que la masa de la cuenta es mucho menor que la masa de la cuerda. Inicialmente la cuenta está en el extremo inferior de la cuerda y se le da cierta rapidez inicial.",
+  "Determine la rapidez inicial mínima de la cuenta para que llegue al extremo superior de la cuerda.",
+  "El extremo superior de la cuerda se vuelve a desplazar lentamente hacia la derecha hasta que en cierto momento la cuerda se rompe cuando su tensión se hace muy grande.",
+  "Determine las coordenadas del centro de masa de la cuerda."
+ ],
+ "2": [
+  "**Camión de arena**\n\nUn camión de arena con masa total inicial $M$ se ha averiado y es remolcado por una grúa con una fuerza de tracción constante $F$. Durante el remolque, la arena cae lentamente del camión a un ritmo de masa constante $r$. La masa del camión sin arena es $M_0 = M/2$. Desprecie el rozamiento con la carretera y considere muy pequeña la altura desde la que cae la arena, de modo que puede despreciarse la velocidad vertical de la arena. Tome $t = 0$ como el instante en que empieza el remolque.\n{{fig:fig2}}\nDetermine:",
+  "la velocidad del camión en función de la masa del camión, $v(m)$, mientras queda arena,",
+  "la distancia recorrida por el camión en función del tiempo, $x(t)$, mientras queda arena,",
+  "la energía cinética total de toda la arena que ha caído a la carretera,",
+  "la distancia recorrida por el camión en función del tiempo, $x(t)$, después de que se ha acabado la arena."
+ ],
+ "3": [
+  "**Sistema masa–resorte dentro de un tubo cilíndrico**\n\nUn tubo cilíndrico hueco y delgado de masa $M$ y longitud total $2L$ está sobre un suelo horizontal liso. Dentro del tubo hay dos cuerpos idénticos $m$ unidos por un resorte de constante $k$ y longitud natural $2r_0$, donde $r_0 < L$. Los cuerpos pueden moverse dentro del tubo sin rozamiento. Inicialmente los dos cuerpos se colocan simétricamente a una distancia $r_0$ del punto medio $O$ del tubo. Luego se da al tubo una velocidad angular inicial $\\omega_0$ alrededor del eje vertical que pasa por el punto $O$. Después los dos cuerpos se sueltan simultáneamente, en reposo respecto al tubo. Suponga que el sistema permanece siempre simétrico respecto al punto $O$ durante el movimiento.\n{{fig:fig3}}",
+  "Cuando los dos cuerpos se mueven radialmente hacia afuera, la velocidad angular del sistema cambia. Determine la velocidad angular $\\omega$ del sistema en función de la distancia $r$ de los cuerpos al punto $O$.",
+  "Determine la velocidad angular inicial máxima $\\omega_{0,maks}$ para la cual los dos cuerpos no salen del tubo.",
+  "Si $\\omega_0 < \\omega_{0,maks}$, los cuerpos acaban oscilando alrededor de un radio de equilibrio $r_s$. Determine la ecuación que debe cumplir $r_s$.",
+  "Determine la frecuencia angular $\\Omega$ del cuerpo $m$ si realiza pequeñas oscilaciones radiales alrededor del radio de equilibrio $r_s$. Exprese su respuesta en función de $r_s$ y de las demás magnitudes conocidas anteriores."
+ ],
+ "4": [
+  "**Dos partículas unidas por una barra sobre una pista de un cuarto de circunferencia**\n\nUn sistema está formado por dos partículas de masas $m_A = m$ y $m_B = \\beta m$, unidas por una barra rígida de masa $M = \\gamma m$ y longitud $L$. El sistema se suelta desde la posición mostrada en la figura y puede deslizar a lo largo de una pista circular lisa de radio $R$. La aceleración de la gravedad es $g$, y $\\lambda = L/R$ y $\\sigma = 1 + \\beta + \\gamma$.\n{{fig:fig4}}",
+  "Dibuje el diagrama de cuerpo libre del sistema cuando la partícula $B$ está a punto de separarse de la pista. Indique cada fuerza en el diagrama.",
+  "Determine el momento de inercia del sistema respecto a su centro de masa, $I_{PM}$, y el momento de inercia del sistema respecto al punto $O$, $I_O$. Exprese sus respuestas en función de $m$, $L$, $\\beta$, $\\gamma$ y $\\lambda$.",
+  "Determine la velocidad angular del sistema, $\\omega_1$, cuando la partícula $B$ está a punto de separarse de la pista. Exprese su respuesta en función de $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ y $R$.",
+  "Suponga $L \\ll R$. Determine la velocidad angular del apartado (c), $\\omega_1$, a primer orden en $L/R$.",
+  "Después de que la partícula $B$ se separa de la pista, la partícula $A$ sigue moviéndose sobre la pista circular lisa antes de separarse finalmente también de la pista.",
+  "A primer orden en $L/R$, determine la velocidad angular del sistema cuando la partícula $A$ está a punto de separarse de la pista, $\\omega_2$. Exprese su respuesta en función de $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ y $R$."
+ ],
+ "5": [
+  "**Estructura y gravedad de un protoplaneta**\n\nConsidere un protoplaneta recién formado de masa total $M$, radio $R$ y densidad uniforme $\\rho$. Para entender la evolución térmica y la estabilidad mecánica del planeta, realice un análisis detallado de su energía, su presión y sus anomalías estructurales internas mediante las siguientes preguntas:",
+  "A partir de una evaluación de la energía potencial gravitatoria total liberada durante la acreción del planeta, determine la energía necesaria para formar el planeta en forma de:\n(i) una capa esférica delgada (tome masa $M$, y radio $R$,\n(ii) una esfera maciza uniforme/homogénea (tome masa $M$), y radio $R$).",
+  "Usando el principio del equilibrio hidrostático, determine la presión $p$ dentro del planeta esférico macizo ($r < R$) en función de la distancia $r$ a su centro.",
+  "Usando el modelo de esfera uniforme de la respuesta (b), estime la presión en el centro de la Tierra (con $M \\approx 5.97\\times 10^{24}\\ \\mathrm{kg}$ y $R \\approx 6370\\ \\mathrm{km}$). Explique por qué este valor difiere de la presión real en el centro de la Tierra, que es $\\approx 3.6\\ \\mathrm{Mbar}$.",
+  "Suponga que mientras el planeta se enfría se forma una cavidad esférica en su interior. El centro de la cavidad está a una distancia $\\ell$ del centro del planeta. Si la densidad de la roca del planeta se considera uniforme (homogénea), $\\rho$, determine el valor y la naturaleza del campo gravitatorio $\\vec g$ dentro de la cavidad."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Une petite bille de masse $m$ est posée sur une surface horizontale lisse. On y attache un fil léger inextensible passant sur une poulie légère de rayon négligeable ; une charge de masse $M$ est suspendue à l'autre extrémité du fil (voir la figure). On lâche le système depuis le repos (l'état initial est représenté sur la figure en pointillés). À un certain instant, lorsque le fil est incliné d'un angle $\\alpha$ par rapport à l'horizontale, la bille quitte la surface, et l'accélération de la charge à cet instant est nulle. Il n'y a pas de frottement dans l'axe de la poulie.\n{{fig:fig1}}",
+  "Trouvez le rapport $m/M$.",
+  "Trouvez $\\sin\\beta$ de l'angle du fil par rapport à l'horizontale à l'instant initial."
+ ],
+ "2": [
+  "Une paroi latérale d'un aquarium cubique à parois minces ($a \\times a \\times a$) s'est cassée. On a décidé de plaquer une nouvelle paroi ($a \\times a$) à l'aide de fixations à ressort. Le premier ressort, de raideur $2k$, a été fixé au milieu de l'arête supérieure de la nouvelle paroi, et le second ressort, de raideur $k$, au milieu de l'arête inférieure. Ensuite, on a poussé l'aquarium contre un mur vertical (voir la figure).\n{{fig:fig2}}\n\nToutes les surfaces de contact entre la nouvelle paroi et l'aquarium sont planes et lisses. La nouvelle paroi est rigide, recouvre entièrement les parois latérales adjacentes et le fond, et est parallèle au plan du mur. La force de frottement au contact de la paroi avec la table est négligeable. Les longueurs à vide des ressorts sont égales.",
+  "Quelle doit être la compression minimale des ressorts pour que l'aquarium puisse être rempli à ras bord d'eau de masse volumique $\\rho$ ?",
+  "Pendant le remplissage, considérez l'aquarium comme immobile ; l'eau ne s'infiltre pas aux endroits de contact entre la paroi et l'aquarium.",
+  "Quelle sera la compression minimale des ressorts si on les intervertit ?",
+  "L'accélération de la pesanteur $g$ est à considérer comme connue."
+ ],
+ "3": [
+  "Dans un récipient cylindrique à paroi mince de rayon intérieur $R$ se trouve, sous un piston, une colonne d'eau de hauteur $h_1$ à la température $t_0 = 0\\ ^\\circ\\mathrm{C}$. Le piston et le fond du cylindre sont calorifugés. La puissance des pertes thermiques à travers les parois latérales est proportionnelle à la surface de contact et à la différence de température entre le contenu du récipient et le milieu extérieur, $N = \\alpha\\cdot S\\Delta t$, où $\\alpha$ est une constante connue. On place le cylindre verticalement dans un réfrigérateur dont la température initiale est $t_1 < 0\\ ^\\circ\\mathrm{C}$. Ensuite, on fait varier la température du réfrigérateur de sorte que le piston du cylindre se déplace à vitesse constante. La glace qui se forme dans le cylindre ne gêne pas le libre mouvement du piston. De plus, la glace ne remonte pas au-dessus de la surface de l'eau mais s'appuie contre le piston en restant entièrement immergée dans l'eau, se détachant de temps en temps des parois du récipient. La chaleur latente massique de fusion de la glace est $\\lambda$, la masse volumique de l'eau est $\\rho_{\\text{в}}$, et la masse volumique de la glace est $\\rho_{\\text{л}}$.",
+  "Déterminez dans quel sens et à quelle vitesse $v$ le piston se déplace.",
+  "Trouvez pendant quel intervalle de temps $\\tau_{\\max}$ un tel mouvement se poursuit.",
+  "Établissez la dépendance de la température $t$ du réfrigérateur en fonction du temps $\\tau$ sur l'intervalle $[0, \\tau_{\\max}]$. Exprimez-la en fonction de $h_1$, $t_0$, $t_1$, $v$, $\\tau$.",
+  "Trouvez la température à l'instant $\\tau_{\\max}$. Exprimez-la en fonction de $t_0$, $t_1$, $\\rho_{\\text{в}}$, $\\rho_{\\text{л}}$."
+ ],
+ "4": [
+  "Dans un modèle simplifié, une source de courant constant est constituée d'une source idéale de tension continue $U_0$ et d'une résistance de valeur $r$ montées en série (voir la figure 1). Lorsque la source de courant constant est branchée dans un circuit contenant des résistances de valeur $R \\ll r$, on peut considérer que le courant vaut $I_0 \\approx U_0/r$.\n\nUn circuit électrique est un réseau de fils constitué de maillons de même résistance $R$. Trois maillons sont remplacés par des sources de courant constant identiques $I_0$ (voir la figure 2).\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nTrouvez par quels maillons du circuit circule le courant minimal, et quelle est l'intensité $I_{\\min}$ de ce courant. Exprimez la réponse uniquement en fonction de $I_0$."
+ ],
+ "5": [
+  "Le chat Léopold se tient sur la surface horizontale du sol à une certaine distance $L$ d'une falaise verticale. Depuis le bord de la falaise, les souris lancent une pierre de sorte que le vecteur vitesse initiale de la pierre $\\vec v_0$, de norme $v_0 = 10\\ \\mathrm{m/s}$, soit perpendiculaire à la ligne de visée de Léopold.\n{{fig:fig5}}\n\nL'angle entre l'horizontale et la ligne de visée de Léopold dirigée vers la pierre valait $\\alpha_0 = 25^\\circ$ au moment du lancer, et au bout d'un certain temps $t_1$ après le lancer il a atteint sa valeur maximale $\\alpha_1 = 38^\\circ$.\n\nLéopold et la trajectoire de la pierre sont dans un même plan vertical ; l'accélération de la pesanteur est $g = 10\\ \\mathrm{m/s^2}$.",
+  "Que vaut la durée $t_1$ ?",
+  "À quelle distance $L$ de la falaise se trouvait Léopold ?"
+ ]
+}

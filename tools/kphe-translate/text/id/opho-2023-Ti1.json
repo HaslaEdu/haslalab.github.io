@@ -1,0 +1,10 @@
+{
+ "T1": [
+  "Dalam soal ini, kita menjelajahi model sederhana Pendorong Roket Padat (Solid Rocket Booster, SRB). SRB adalah pelengkap roket cair dan memberikan gaya dorong yang sangat besar saat lepas landas dengan konsekuensi impuls spesifik yang lebih rendah. Desainnya cukup sederhana – sebuah tabung berisi propelan padat dengan rongga tengah yang berfungsi sebagai ruang bakar. Ketika bahan bakar padat terbakar (berdeflagrasi), gas-gas didorong keluar dari ruang bakar melalui nosel, sehingga menghasilkan gaya dorong. Diinginkan untuk memilih desain ruang bakar yang menghasilkan gaya dorong konstan (untuk mengurangi beban struktural pada wahana antariksa) serta memiliki tekanan dan suhu internal yang konstan (untuk mengurangi tegangan pada SRB). Di bawah ini terdapat diagram, beserta bentuk umum ruang bakar.\n{{fig:fig1}}\n\n**Data:**\nLaju penguapan permukaan bahan bakar: $v = 9\\times 10^{-3}\\ \\mathrm{m/s}$\nPanjang ruang bakar: $l = 45\\ \\mathrm{m}$\nJari-jari ruang bakar: $r_0 = 0.6\\ \\mathrm{m}$\nMassa jenis propelan: $\\rho = 1500\\ \\mathrm{kg/m^3}$\nMassa molar gas buang: $M = 0.040\\ \\mathrm{kg/mol}$\nSuhu di dalam ruang: $T = 4000\\ \\mathrm{K}$\nKonstanta gas ideal: $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$",
+  "Tentukan laju pembakaran bahan bakar (dalam $\\mathrm{kg/s}$) sebagai fungsi waktu untuk desain-desain ruang bakar berikut. Anggap ruang bakar tidak pernah mencapai dinding SRB.\n{{fig:fig1b}}",
+  "Jawablah pertanyaan berikut untuk desain i.",
+  "Hitung gaya dorong sebagai fungsi waktu. Anggap suhu dan tekanan ruang tetap konstan, dan massa jenis gas adalah $\\rho_g$.",
+  "Apakah asumsi kondisi internal yang konstan untuk desain ini sahih?",
+  "Sekarang anggap suhunya konstan, tetapi tekanannya berubah. Perkirakan, dengan ketelitian hingga faktor 2, tekanan di dalam ruang sebagai fungsi waktu."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Considere uma pequena perturbação do espaço-tempo de Minkowski produzida por ondas gravitacionais, $g_{\\mu\\nu} = \\eta_{\\mu\\nu} + h_{\\mu\\nu}$.",
+  "Mostre que, se $n^\\mu$ é um vetor nulo em Minkowski, então o vetor $s^\\mu = n^\\mu - \\frac{1}{2}\\eta^{\\mu\\rho}h_{\\rho\\lambda}n^\\lambda$ é nulo na métrica perturbada (trabalhe sempre até $\\mathcal{O}(h)$).",
+  "Imaginemos que $s^\\mu$ é a trajetória de um fóton emitido com frequência inicial $\\nu_0$ por uma fonte localizada na direção $\\hat n$ a partir da Terra. Calcule, usando a equação da geodésica no calibre $TT$, a variação da frequência do fóton, $(\\nu(t) - \\nu_0)/\\nu_0$, produzida por uma onda gravitacional monocromática que se propaga ao longo da direção $z$, $h_{\\mu\\nu} = h_{\\mu\\nu}(t - z)$.",
+  "Generalize o resultado para uma direção arbitrária de propagação da onda gravitacional $\\hat\\Omega$.",
+  "O que acontece para $\\hat\\Omega\\cdot\\hat n = 1$ (dica: responda a esta questão supondo $\\hat\\Omega = \\hat z$)?",
+  "O resultado é linear, isto é, aditivo, para $N$ ondas gravitacionais que se propagam todas em direções diferentes?",
+  "Suponha agora que as ondas gravitacionais tenham uma relação de dispersão modificada $\\omega(k) = c_s k$ ($c_s = 1$ na Relatividade Geral). Como esse novo efeito se manifestaria no desvio para o vermelho gravitacional deduzido acima?",
+  "Numa observação real, as ondas gravitacionais não são perfeitamente monocromáticas. Por exemplo, num sistema binário de dois objetos com a mesma massa $m$, a frequência $f$ das ondas gravitacionais evolui com o tempo como\n\n$$\\frac{df}{dt} \\sim 300\\left(\\frac{Gm}{c^3}\\right)f^{\\frac{11}{3}} \\tag{90}$$\n\ndurante a fase de espiralamento. Para $m = 10^{11}\\,\\mathrm{M}_\\odot$ e $f \\sim 1\\ \\mathrm{nHz}$, estime quão perto da Terra a fonte deve estar para que se possa ignorar a evolução da frequência da onda gravitacional."
+ ]
+}

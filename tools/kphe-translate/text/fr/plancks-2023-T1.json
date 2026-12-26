@@ -1,0 +1,10 @@
+{
+ "1": [
+  "Déterminez les niveaux d'énergie d'une particule confinée dans une cavité comprise entre deux cylindres coaxiaux de hauteur $h$ et de rayons $a$, $A$ ($a < A$), comme représenté sur la fig. 1. Considérez les cas suivants :\n\n{{fig:fig1a}}",
+  "$h \\gg A$ (les deux cylindres s'étendent indéfiniment le long de leur axe) ;",
+  "La cavité est fermée par deux couvercles aux extrémités supérieure et inférieure ;",
+  "Un champ magnétique uniforme $\\vec B$, dirigé selon l'axe des cylindres, est présent uniquement à l'intérieur du plus petit cylindre et est nul partout ailleurs (y compris dans la cavité).",
+  "Pour la partie radiale, il suffit d'obtenir la ou les équations dont les solutions donnent les niveaux d'énergie.",
+  "**Indications :**\n\ni) Le gradient, le rotationnel et le laplacien en coordonnées cylindriques sont\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) Les fonctions de Bessel sont les solutions de l'équation différentielle\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nLes fonctions de Bessel de première espèce, $y = J_\\alpha(x)$, sont régulières en $x \\to 0$, tandis que celles de seconde espèce, $y = Y_\\alpha(x)$, divergent dans la même limite. La fig. 2 représente quelques fonctions de Bessel.\n\n{{fig:fig1b}}"
+ ]
+}

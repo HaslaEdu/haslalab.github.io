@@ -1,0 +1,10 @@
+{
+ "1": [
+  "求一个粒子的能级，该粒子处于两个高为 $h$、半径分别为 $a$ 和 $A$（$a < A$）的同轴圆柱之间的空腔中，如图 1 所示。考虑以下几种情形：\n\n{{fig:fig1a}}",
+  "$h \\gg A$（两个圆柱都沿其轴无限延伸）；",
+  "空腔的顶端和底端由两个盖子封闭；",
+  "一个沿圆柱轴方向的匀强磁场 $\\vec B$ 只存在于较小的圆柱内部，而在其他任何地方（包括空腔中）都为零。",
+  "对于径向部分，只需得到其解给出能级的方程（组）即可。",
+  "**提示：**\n\ni) 柱坐标中的梯度、旋度和拉普拉斯算符为\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) 贝塞尔函数是下列微分方程的解\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\n第一类贝塞尔函数 $y = J_\\alpha(x)$ 在 $x \\to 0$ 时是正则的，而第二类贝塞尔函数 $y = Y_\\alpha(x)$ 在同一极限下发散。图 2 画出了一些贝塞尔函数。\n\n{{fig:fig1b}}"
+ ]
+}

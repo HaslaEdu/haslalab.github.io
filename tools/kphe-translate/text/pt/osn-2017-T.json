@@ -1,0 +1,38 @@
+{
+ "1": [
+  "Um disco circular (massa $M$, raio $a$) está pendurado em uma articulação horizontal sem atrito / eixo de simetria que passa pelo centro $O$ do disco (veja a figura). Um besouro $K$ de massa $m$ anda ao longo da borda do disco com velocidade constante $u$. O disco é inicialmente mantido em repouso e então liberado no instante em que o besouro está no ponto mais baixo da borda. Determine a velocidade $u$ mínima necessária para que o besouro consiga finalmente chegar ao ponto mais alto da borda.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Um canto é formado por uma parede e um piso que fazem um ângulo $\\theta$, como mostra a figura abaixo. Um haltere é formado por duas esferas idênticas de massa $m$ ligadas por uma haste de massa desprezível e comprimento $d$. O haltere é colocado como na figura e está em equilíbrio. A aceleração da gravidade é $g$; trate as esferas como partículas pontuais. Despreze todas as forças de atrito.\n{{fig:fig2}}\n\nDetermine:",
+  "$\\sin\\theta$ em termos de $\\delta = r_c/d$;",
+  "$\\sin\\theta$ para o caso $\\delta = r_c/d$;",
+  "o módulo de cada força exercida pelo haltere sobre a parede e sobre o piso (em termos de $\\delta, m$ e $g$);",
+  "o tipo de equilíbrio do sistema do haltere."
+ ],
+ "3": [
+  "Considere uma roda maciça de massa $M$, raio $a$ e momento de inércia $I$ em relação ao eixo da roda que passa pelo seu centro de massa (veja a figura). A roda gira em torno de seu eixo com velocidade angular constante $\\omega_0$ e é então solta, em pé, sobre um piso horizontal, de modo que desliza durante um tempo $\\tau$ e depois começa a rolar sem deslizar. O coeficiente de atrito entre a roda e o piso é $\\mu$.\n{{fig:fig3}}",
+  "Determine $\\tau$ e a velocidade $v$ do centro de massa da roda quando ela rola. Esboce os gráficos da força atuante $F$, da velocidade $v$ e da velocidade angular $\\omega$ em função do tempo $t$.",
+  "Suponha que a roda do item (a) tenha, além da velocidade angular $\\omega_0$, uma velocidade inicial do centro de massa $v_0$, de modo que comece a rolar sem deslizar exatamente em $t = \\tau$. Determine esse $\\tau$ e a velocidade do centro de massa $v(\\tau)$. Calcule a energia cinética perdida para vencer o atrito até que não haja mais deslizamento.",
+  "Agora considere a roda do item (a) com velocidade inicial do centro de massa $v_0$ e velocidade angular $-\\omega_0$. Nesse caso, a roda primeiro desliza durante um tempo $\\tau$ e depois rola sem deslizar. Determine esse $\\tau$ e a velocidade do centro de massa $v(\\tau)$."
+ ],
+ "4": [
+  "Um planeta de massa $m$ orbita o Sol, de massa $M$. Uma nuvem de poeira de densidade $\\rho$ está distribuída uniformemente pelo espaço, inclusive entre o planeta e o Sol. A constante da gravitação universal é $G$, e os efeitos do atrito e das colisões entre as partículas de poeira e o planeta podem ser desprezados.\n{{fig:fig4a}}",
+  "Mostre que a nuvem de poeira acrescenta à força gravitacional do planeta em direção ao Sol uma força proporcional à distância planeta–Sol $r$, da forma $F' = kmr$. Determine a constante $k$.",
+  "Considere o caso em que o planeta se move com momento angular constante $L$. $L$ é também o momento angular quando o planeta se move em um círculo de raio $r_0$. Determine a equação de movimento radial do planeta relacionando $r_0, L, G, M, m$ e $k$.",
+  "Determine o período de revolução do planeta em torno do Sol, supondo uma órbita circular. Expresse a resposta em termos de $L, m$ e $r_0$.",
+  "Em certo instante, o planeta sofre um pequeno deslocamento radial, de modo que sua órbita é perturbada. Mostre que o planeta executa uma oscilação harmônica simples na direção radial.",
+  "Suponha que $F'$ seja pequena em comparação com a atração do Sol. Mostre que a órbita do planeta é uma \"elipse em precessão\".\nDica: uma elipse em precessão é um movimento cuja forma básica é uma elipse, mas cujo eixo também gira (veja a figura abaixo). Você não precisa usar a equação da elipse para resolver esta questão.\n{{fig:fig4e}}",
+  "Encontre o tempo necessário para o planeta voltar ao seu ponto original (o ponto anterior ao deslocamento) pela primeira vez. Expresse a resposta em termos de $L, m, k$ e $r_0, g$.",
+  "O eixo da elipse no movimento de elipse em precessão gira no mesmo sentido da velocidade angular do planeta ou no sentido oposto? Explique."
+ ],
+ "5": [
+  "Uma esfera maciça de raio $R$ tem carga total $Q$ com densidade de carga uniforme. Um elétron de carga $-e$ e massa $m$ move-se livremente dentro e fora da esfera. O elétron descreve uma órbita circular a uma distância $r$ do centro da esfera. Em seu movimento, o elétron é acelerado pela força centrípeta, de modo que emite uma radiação $P$, que pode ser escrita como\n$$P = C\\xi a^n$$\nonde $C$ é uma constante adimensional de valor $C = 1/6\\pi$, $\\xi$ é uma constante física que é função da carga $Q$, da velocidade da luz $c$ e da permissividade do vácuo $\\varepsilon_o$, $a$ é a aceleração da carga e $n$ é uma constante adimensional. Essa equação é conhecida como fórmula de Larmor.\n{{fig:fig5}}\n\nPrimeiro, despreze a radiação nas questões a seguir.",
+  "Tome $r < R$; determine o período $T$ do movimento orbital do elétron (em termos de $r, R, Q, e, m$ e $\\varepsilon_o$).",
+  "Tome $r > R$; determine o período $T$ do movimento orbital do elétron (em termos de $r, R, Q, e, m$ e $\\varepsilon_o$).",
+  "Suponha que o elétron esteja em repouso em $r = 2R$; determine a velocidade do elétron ao passar pelo centro da esfera carregada (em termos de $R, Q, e, m$ e $\\varepsilon_o$).\n\nAgora a radiação não é desprezada.",
+  "Determine a expressão $\\xi(q, c, \\varepsilon_0)$ e $n$ e, em seguida, a fórmula de Larmor $P$ acima (em termos de $R, Q, e, m$ e $\\varepsilon_o$).\n\nSuponha que, após irradiar, a órbita continue circular e seu raio varie de $|\\Delta r| \\ll r$.",
+  "Tome [r] $< R$; determine a variação do raio orbital $\\Delta r$ em uma órbita (em termos de $r, R, Q, e, m, \\varepsilon_o$ e $c$).",
+  "Tome [r] $> R$; determine a variação do raio orbital $\\Delta r$ em uma órbita (em termos de $r, R, Q, e, m, \\varepsilon_o$ e $c$).",
+  "Determine o tempo necessário para o elétron cair da órbita $r = R$ para a órbita $r = R/2$."
+ ]
+}

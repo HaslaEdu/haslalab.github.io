@@ -1,0 +1,12 @@
+{
+ "5": [
+  "考虑金属中的电子在电场 $(\\vec E)$ 和磁场 $(\\vec B)$ 作用下的运动。由于碰撞，电子受到一个\"阻滞\"力，用 $m\\vec v/\\tau$ 来描述，其中 $m$ 是电子质量，$\\vec v$ 是其速度，$\\tau$ 是典型的碰撞时间。取电子电荷量的大小为 $e$（注意 $e$ 为正）。忽略重力。",
+  "写出电子的运动方程。",
+  "考虑 $\\vec E = 0$ 且 $\\tau \\to \\infty$ 的情形。求回旋角频率 $\\omega_c$ 的表达式，并求 $B = 5.70\\ \\mathrm{T}$ 时它的数值。",
+  "考虑 $\\vec B = 0$ 且 $\\vec E = E\\hat i$ 的情形。若 $n$ 为单位体积内的自由（价）电子数，求样品电导率 $\\sigma_0$ 的表达式。已知 $n = 8.45\\times 10^{28}\\ \\mathrm{m^{-3}}$，$\\tau = 2.48\\times 10^{-14}\\ \\mathrm{s}$，再求铜的电导率的数值。假设处于稳态，即加速度消失，达到终极速度。",
+  "考虑 $\\vec E = E_y\\hat j + E_z\\hat k$ $(E_x = 0)$ 且 $\\vec B = B\\hat k$ 的情形。假设处于稳态，把 $\\{j_x, j_y, j_z\\}$ 与 $\\{E_x E_y, E_z\\}$ 联系起来。这里各 $j$ 是电流密度（单位面积的电流）。\n$$\\begin{aligned} j_x &= \\sigma_{xy}E_y + \\sigma_{xz}E_z \\\\ j_y &= \\sigma_{yy}E_y + \\sigma_{yz}E_z \\\\ j_z &= \\sigma_{zy}E_y + \\sigma_{zz}E_z \\end{aligned}$$\n其中各 $\\sigma_{ij}$ 需用 $\\sigma_0$、$\\omega_c$ 和 $\\tau$ 表示。",
+  "画出 $j_x$（$y$ 轴）随 $B$（$x$ 轴）变化的草图。",
+  "以铜为例，磁场为何值时 $j_x$ 取最大值？",
+  "**常量表**\n\n真空中的光速：$c = 3.00\\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$\n普朗克常量：$h = 6.63\\times 10^{-34}\\ \\mathrm{J\\cdot s}$\n万有引力常量：$G = 6.67\\times 10^{-11}\\ \\mathrm{N\\cdot m^2\\cdot kg^{-2}}$\n电子电荷量的大小：$e = 1.60\\times 10^{-19}\\ \\mathrm{C}$\n电子质量：$m_e = 9.11\\times 10^{-31}\\ \\mathrm{kg}$\n斯特藩-玻尔兹曼常量：$\\sigma = 5.67\\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$\n真空介电常量：$\\epsilon_0 = 8.85\\times 10^{-12}\\ \\mathrm{F\\cdot m^{-1}}$\n真空磁导率：$\\mu_0 = 4\\pi\\times 10^{-7}\\ \\mathrm{H\\cdot m^{-1}}$\n重力加速度：$g = 9.81\\ \\mathrm{m\\cdot s^{-2}}$\n普适气体常量：$R = 8.31\\ \\mathrm{J\\cdot K^{-1}\\cdot mole^{-1}}$"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "1": [
+  "Anda diharapkan menuliskan penjelasan fisika yang jelas, mengusulkan sebuah model, dan mengusulkan gagasan-gagasan untuk efek-efek ini pada S1. Mungkin akan membantu jika Anda menuliskan jawaban dalam bentuk butir-butir.",
+  "Pada tahun 1998 McLaren F1 menjadi mobil produksi tercepat di dunia, dengan kelajuan tertinggi $240$ mil per jam. Jika daya berguna maksimum yang dihasilkan mesin adalah $461\\ \\mathrm{kW}$, perkirakan koefisien hambat McLaren F1. Gaya hambat sebanding dengan $v^2$, luas penampang mobil, dan massa jenis udara. Koefisien hambat adalah konstanta kesebandingannya.\n{{fig:fig1}}",
+  "Sebuah hambatan $R$ dipasang seri dengan sumber tegangan bolak-balik, yang hambatan dalamnya dapat diabaikan, dengan amplitudo $V_0$ dan frekuensi $f$. Tentukan ungkapan untuk daya rata-rata yang didisipasikan oleh resistor. Jika sumber dapat menyediakan energi total $E$, hitunglah berapa lama sumber bertahan sebelum habis.",
+  "Sekantong isian kering sage dan bawang dikeluarkan dari kotaknya. Isian ini terdiri atas partikel-partikel organik kering dengan berbagai ukuran. Setelah diamati, terlihat bahwa partikel-partikel yang lebih besar dalam campuran berada di atas. Berdasarkan pengetahuan fisika Anda, jelaskan mengapa hal ini dapat terjadi.\n{{fig:fig2}}",
+  "Sebuah mobil dibiarkan di luar semalaman dalam cuaca dingin saat terjadi embun beku (di bawah nol). Jelaskan mengapa pada kaca depan mobil dapat terbentuk lapisan es yang lebih tebal dibandingkan pada jendela samping mobil."
+ ],
+ "2": [
+  "Soal ini membahas fusi nuklir dan struktur bagian dalam bintang.\n{{fig:fig3}}",
+  "Seperti ditunjukkan pada Gambar 3, dua proton yang terpisah sejauh $7\\ \\mathrm{fm}$ mengalami gaya tolak elektrostatis timbal balik sekitar $5\\ \\mathrm{N}$. Buktikan fakta ini dengan perhitungan.",
+  "Buatlah salinan kasar grafik pada Gambar 3 dan tambahkan sketsa Anda sendiri untuk menunjukkan gaya resultan antara dua proton sebagai fungsi jarak pisahnya. Jelaskan mengapa suhu yang sangat tinggi diperlukan agar fusi terjadi. Dengan demikian, perkirakan suhu minimum agar fusi proton-proton terjadi.",
+  "Jelaskan mengapa jawaban Anda pada bagian (b) kemungkinan besar merupakan perkiraan yang terlalu besar.",
+  "Kuat medan gravitasi di dalam sebuah bintang diberikan oleh $g(r) = -Gm(r)/r^2$, dengan $m(r) = \\int_0^r 4\\pi r'^2 \\rho(r')\\,dr'$ massa yang terlingkupi pada jari-jari $r$ dan $\\rho(r)$ massa jenis gas, yaitu gaya tarik pada jari-jari $r$ hanya disebabkan oleh massa bola yang terletak di dalam jari-jari $r$. Dengan meninjau gaya-gaya pada elemen fluida yang ditunjukkan pada panel kanan Gambar 3, tunjukkan bahwa gradien tekanan di dalam bintang yang berada dalam kesetimbangan hidrostatis diberikan oleh\n\n$$\\frac{dp}{dr} = \\rho(r)g(r) \\qquad (1)$$\n\ndan dengan demikian berikan argumen bahwa tekanan berkurang dengan bertambahnya jari-jari di seluruh bagian bintang.",
+  "Matahari memiliki massa $M = 2\\times 10^{30}\\ \\mathrm{kg}$ dan jari-jari $R = 7\\times 10^{5}\\ \\mathrm{km}$. Dengan mengambil rata-rata kasar (untuk seluruh bintang) bagi setiap besaran dalam Pers. 1, perkirakan tekanan dan suhu inti Matahari. Apakah masuk akal bahwa Matahari ditenagai oleh fusi nuklir? Apakah proton-proton bergerak secara relativistik di inti Matahari?",
+  "Dengan memodelkan Matahari menggunakan profil massa jenis berikut, tentukan perkiraan yang lebih cermat untuk tekanan dan suhu di inti Matahari:\n\n$$\\rho(r) = \\rho_0\\left(1 - \\frac{r^2}{R^2}\\right) \\qquad (2)$$\n\ndengan $\\rho_0$ massa jenis di inti Matahari.",
+  "Hampir semua bintang yang kita amati memiliki massa $M$ dalam rentang $0.1M_\\odot < M < 100M_\\odot$, dengan $M_\\odot$ massa Matahari kita. Usulkan penjelasan untuk hal ini."
+ ],
+ "3": [
+  "Fungsi laju (pace function) seorang pelari menyatakan berapa lama waktu yang ia perlukan untuk berlari menempuh jarak horizontal tertentu, bergantung pada kemiringan tanah yang dilaluinya.\n\nSeorang pelari tertentu memiliki fungsi laju berikut:\n\n$$p(m) = 3.500 + 0.210m + 0.035m^2 \\qquad (3)$$\n\ndengan $p$ diukur dalam $\\mathrm{min\\ km^{-1}}$, dan $m$ gradien kemiringan yang dinyatakan dalam persen. Contohnya: jika $m = +1.5$, tanah naik $1.5\\ \\mathrm{m}$ secara vertikal untuk setiap $100\\ \\mathrm{m}$ jarak horizontal yang ditempuh; jika $m = -4$, tanah turun $4\\ \\mathrm{m}$ secara vertikal untuk setiap $100\\ \\mathrm{m}$ jarak horizontal yang ditempuh.\n{{fig:fig4}}",
+  "Jelaskan mengapa $p$ bertambah dengan bertambahnya $m$ untuk semua $m > 0$.",
+  "Tentukan kelajuan pelari di tanah datar dalam $\\mathrm{m\\,s^{-1}}$.",
+  "Tentukan gradien tempat ia berlari paling cepat, dan laju yang bersesuaian dalam $\\mathrm{min\\ km^{-1}}$.",
+  "Sketsalah fungsi laju untuk $-15 \\le m \\le 15$, termasuk rincian numeriknya. Apakah Anda memperkirakan fungsi laju ini berlaku untuk semua $m$?",
+  "Gambar 4 menunjukkan profil ketinggian suatu rute tertentu, yang menunjukkan ketinggian di atas permukaan laut setiap titik di sepanjang rute. Tentukan waktu yang diperlukan pelari untuk menempuh rute itu dan laju rata-ratanya dalam $\\mathrm{min\\ km^{-1}}$.",
+  "Tentukan gradien yang memungkinkan pelari menambah ketinggian vertikal secepat mungkin. Tandai gradien kritis ini dan laju yang bersesuaian pada sketsa Anda di bagian (d).",
+  "Pelari lain memiliki fungsi laju yang linear, bukan kuadratik, dalam $m$. Untuk rute yang dimulai dan diakhiri di tempat yang sama, jelaskan pengaruh profil ketinggian rute dalam menentukan waktu lari totalnya. Apakah gradien kritis ada dalam kasus ini?"
+ ],
+ "4": [
+  "Soal ini membahas pembentukan awan di atmosfer bawah.",
+  "Tinjaulah sebuah labu tertutup rapat yang dihubungkan dengan pengukur tekanan, berisi udara kering (tanpa uap air) pada tekanan atmosfer. Sejumlah kecil air cair disuntikkan ke dalam labu.",
+  "Dengan merujuk pada penguapan dan pengembunan, jelaskan mengapa tekanan di dalam labu teramati bertambah seiring waktu, lalu akhirnya menjadi tetap.",
+  "Labu kini didinginkan dari luar. Dengan bantuan sketsa grafik, jelaskan secara kualitatif penunjukan pengukur tekanan selanjutnya.\n{{fig:fig5}}",
+  "Gambar 5 menunjukkan apa yang disebut diagram fase air.",
+  "Sketsalah diagram fase pada lembar jawaban Anda dan tandai daerah-daerah yang menunjukkan ketiga fase yang mungkin – padat, cair, dan uap – berturut-turut dengan huruf $S$, $L$, dan $V$. Sekarang tambahkan panah untuk menunjukkan nama berbagai transisi fase yang mungkin, misalnya mencair dari $S$ ke $L$.",
+  "Kurva koeksistensi $A - C$ menunjukkan kombinasi tekanan $p$ dan suhu $T$ yang mungkin, yang untuknya air berada dalam kesetimbangan sebagai campuran fase cair dan fase uap.\n\nPersamaan Clausius-Clapeyron menggambarkan gradien kurva koeksistensi ini:\n\n$$\\frac{dp}{dT} = \\frac{LMp}{RT^2} \\qquad (4)$$\n\ndengan $L = 2.50\\times 10^{6}\\ \\mathrm{J\\,kg^{-1}}$ kalor laten jenis penguapan air, $M$ massa molar air, dan $R$ tetapan gas molar. Pada suhu $T$ berapa pun, tekanan kesetimbangan yang dikerjakan oleh air dalam fase uapnya disebut tekanan jenuh, $p_{\\mathrm{sat}}(T)$.",
+  "Dengan menggunakan titik tripel $A$, yang ditunjukkan pada Gambar 5, sebagai kondisi awal yang relevan, tunjukkan bahwa:\n\n$$\\ln\\left(\\frac{p_{\\mathrm{sat}}}{p_0}\\right) = \\frac{LM}{R}\\left(\\frac{1}{T_0} - \\frac{1}{T}\\right) \\qquad (5)$$\n\ndengan $p_0$ dan $T_0$ berturut-turut tekanan dan suhu mutlak pada titik tripel.",
+  "Hitunglah tekanan jenuh air pada $20^\\circ\\mathrm{C}$.",
+  "Atmosfer kita dapat dimodelkan secara efektif sebagai campuran gas ideal udara/uap air. Sumbangan uap air terhadap tekanan atmosfer total disebut tekanan parsial air, dilambangkan $p_{\\mathrm{w}}$.\n\nKelembapan relatif $\\phi$ suatu gumpalan udara didefinisikan sebagai perbandingan tekanan parsial uap terhadap tekanan jenuh, dengan semua besaran dihitung pada suhu gumpalan udara tersebut:\n\n$$\\phi(T) = \\frac{p_{\\mathrm{w}}(T)}{p_{\\mathrm{sat}}(T)} \\qquad (6)$$",
+  "Dengan merujuk pada Pers. 6, jelaskan apa yang terjadi pada kelembapan relatif gumpalan udara yang naik dari permukaan Bumi, dan dengan demikian jelaskan bagaimana awan konvektif terbentuk di atmosfer bawah.",
+  "**Untuk sisa soal ini, anggaplah udara di permukaan laut bersuhu $20^\\circ\\mathrm{C}$ dengan kelembapan relatif $35\\%$.**",
+  "Hitunglah tekanan parsial uap air di udara pada permukaan laut. Dengan demikian, tentukan jumlah molekul air dalam $1\\ \\mathrm{m^3}$ udara pada kondisi ini.",
+  "Tentukan fraksi massa air di udara, dengan membuat asumsi tentang komposisi kimia atmosfer.",
+  "Gunakan data atmosfer berikut untuk memperkirakan ketinggian tempat pembentukan awan akan terjadi.\n\n| Ketinggian / m | Tekanan atmosfer / atm | Suhu / $^\\circ\\mathrm{C}$ |\n|---|---|---|\n| $0$ | $1.00$ | $20$ |\n| $750$ | $0.92$ | $15$ |\n| $1500$ | $0.84$ | $6$ |",
+  "Dengan menggunakan pemahaman yang Anda kembangkan pada bagian-bagian soal sebelumnya, dan tanpa perhitungan, usulkan kondisi atmosfer yang mungkin terjadi di Britania ketika udara datang dari masing-masing ketiga arah, A, B, dan C, yang ditunjukkan pada Gambar 6.\n{{fig:fig6}}"
+ ]
+}

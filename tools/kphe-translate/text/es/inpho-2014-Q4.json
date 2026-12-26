@@ -1,0 +1,10 @@
+{
+ "4": [
+  "Es bien sabido que la temperatura de una habitación cerrada sube si se enciende un frigorífico dentro de ella. Un compartimento de frigorífico ajustado a la temperatura $T_C$ se enciende dentro de una cabaña en Leh (Ladakh). La atmósfera (fuera de la cabaña) puede considerarse un vasto foco a temperatura constante $T_O$. Las paredes de la cabaña y del compartimento del frigorífico son conductoras. La temperatura del compartimento del frigorífico se mantiene en $T_C$ con ayuda de un motor compresor. Explicamos el funcionamiento del motor del frigorífico y el flujo de calor con ayuda de la figura adjunta.\n{{fig:fig4}}\n\nEl cuadrado mayor es el compartimento del frigorífico, al que entra desde la habitación un calor de fuga por unidad de tiempo $Q_C$. El mismo calor por unidad de tiempo $Q_C$ es extraído de él por el motor (también llamado compresor e indicado por el cuadrado más pequeño de trazo grueso). El compresor realiza un trabajo $W$ y cede un calor por unidad de tiempo $Q_H$ a la cabaña. Las conductancias térmicas (en vatios por kelvin) de las paredes del compartimento y de la cabaña son, respectivamente, $K_C$ y $K_H$. Al cabo de mucho tiempo se observa que la temperatura de la cabaña es $T_H$. El compresor funciona como una máquina de Carnot inversa y no participa en el proceso de conducción del calor.",
+  "Escriba la ley de conducción del calor para las paredes de la cabaña y del compartimento del frigorífico.",
+  "Definimos las magnitudes adimensionales $k = K_H/K_C$, $h = T_H/T_O$ y $c = T_C/T_O$. Exprese $h$ en función de $c$ y $k$.",
+  "Calcule la temperatura estable $T_H$ sabiendo que $T_O = 280.0\\ \\mathrm{K}$, $T_C = 252.0\\ \\mathrm{K}$ y $k = 0.90$.",
+  "Ahora se coloca otro frigorífico idéntico dentro de la cabaña. $T_C$ y $T_O$ no cambian, pero $T_H$, la temperatura de la cabaña, cambiará a $T_H'$. Escriba las leyes de conducción del calor para la cabaña y para uno de los dos compartimentos de frigorífico idénticos.",
+  "Suponga que las magnitudes adimensionales $k$ y $c$ no cambian. Sea $h' = T_H'/T_O$. Obtenga una expresión para $h'$."
+ ]
+}

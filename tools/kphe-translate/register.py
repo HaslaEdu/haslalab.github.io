@@ -18,7 +18,7 @@ NAMES = {'EN': 'English', 'ES': 'Spanish', 'PT': 'Portuguese', 'ID': 'Indonesian
          'DE': 'German', 'RU': 'Russian', 'JA': 'Japanese', 'ZH': 'Chinese', 'HI': 'Hindi', 'BN': 'Bengali', 'AR': 'Arabic'}
 
 
-SOURCE = {'KO': 'Korean', 'EN': 'English', 'RU': 'Russian'}
+SOURCE = {'KO': 'Korean', 'EN': 'English', 'RU': 'Russian', 'ZH': 'Chinese', 'ID': 'Indonesian', 'HU': 'Hungarian', 'JA': 'Japanese'}
 
 # translations the organisers published themselves: linked where they are, and HaslaLab's own is not listed for them
 # (eupho.ee/eupho2020_translations/, eupho.ee/eupho-2025-translations/; the 2020 Chinese is Traditional Chinese)

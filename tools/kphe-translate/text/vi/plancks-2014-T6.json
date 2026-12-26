@@ -1,0 +1,12 @@
+{
+ "6": [
+  "Có thể nhân bản cừu, nhưng liệu bạn có thể nhân bản một trạng thái lượng tử chưa biết không?\n\nHãy tưởng tượng một người bạn đưa cho bạn một hạt ở trạng thái $|\\psi\\rangle$ mà không nói cho bạn biết đó là trạng thái nào. Bạn muốn tạo ra một bản sao trung thực của trạng thái này, tức là bạn muốn có một hạt khác ở đúng trạng thái đó. Hạt kia ban đầu ở trạng thái $|s\\rangle$ không phụ thuộc vào $|\\psi\\rangle$.\n\nTrước hết giả sử bạn có một máy sao chép lượng tử được mô tả bởi một phép tiến triển theo thời gian unita $U$, tác dụng lên hai hạt theo cách sau:\n\n$$U(|\\psi\\rangle_1|s\\rangle_2) = |\\psi\\rangle_1|\\psi\\rangle_2 \\tag{7}$$\n\ntrong đó các chỉ số dưới lần lượt chỉ hạt 1 và 2. Tương tự, nếu bạn của bạn đưa cho bạn trạng thái $|\\phi\\rangle$, tác dụng của máy sao chép sẽ là\n\n$$U(|\\phi\\rangle_1|s\\rangle_2) = |\\phi\\rangle_1|\\phi\\rangle_2 \\tag{8}$$\n\nLưu ý: bạn có thể trả lời các câu hỏi 5 và 6 mà không cần biết đáp án của các câu hỏi 1-4.",
+  "Tích vô hướng của $|\\psi\\rangle_1|\\psi\\rangle_2$ và $|\\phi\\rangle_1|\\phi\\rangle_2$ là gì?",
+  "Tích vô hướng của $U(|\\psi\\rangle_1|s\\rangle_2)$ và $U(|\\phi\\rangle_1|s\\rangle_2)$ là gì?",
+  "Từ các đẳng thức trên, rõ ràng là các tích vô hướng trong câu hỏi 1 và 2 phải bằng nhau.",
+  "Điều này áp đặt những ràng buộc gì lên $|\\psi\\rangle$ và $|\\phi\\rangle$?",
+  "Điều đó có hệ quả gì đối với việc nhân bản các trạng thái lượng tử chưa biết?",
+  "Ta cũng có thể thử nhân bản trạng thái bằng các quá trình không unita, kể cả các phép đo. Ý tưởng đầu tiên nảy ra là đo trạng thái của hạt mà ta muốn nhân bản, rồi chuẩn bị nhiều hạt khác ở cùng trạng thái đó. Xét các hạt spin-1/2, hãy chứng minh rằng cách này hiệu quả, hoặc lập luận tại sao nó không hiệu quả.",
+  "Chứng minh rằng nếu nhân bản lượng tử là khả thi, thì có thể truyền thông tin nhanh hơn ánh sáng.\nGợi ý: xét một cặp Bell, gồm hai hạt spin-1/2 ở trạng thái $(|{\\uparrow}\\rangle|{\\downarrow}\\rangle - |{\\downarrow}\\rangle|{\\uparrow}\\rangle)/\\sqrt{2}$. Alice (trên Trái Đất) giữ một trong hai hạt, và Bob (trên một hành tinh cách xa nhiều năm ánh sáng) giữ hạt kia."
+ ]
+}

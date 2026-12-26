@@ -1,0 +1,33 @@
+{
+ "1": [
+  "Auf einer horizontalen Fläche liegen dicht nebeneinander zwei kleine Kugeln 1 und 2. Ihnen werden gleichzeitig Geschwindigkeiten in zueinander senkrechten Richtungen erteilt, sodass sich die Kugeln in derselben vertikalen Ebene zu bewegen beginnen, ohne zusammenzustoßen. Zu einem Zeitpunkt kurz vor der Landung der Kugel 1 wurde ein Foto aufgenommen, das die Lagen beider Kugeln festhält (siehe Abbildung). In diesem Moment hatte noch keine von ihnen die horizontale Fläche berührt. Der Luftwiderstand ist zu vernachlässigen; die Fallbeschleunigung beträgt $g = 9.8\\ \\mathrm{m/s^2}$.\n{{fig:fig1}}\n\nDas Foto mit den Lagen der Kugeln ist maßstabsgetreu auf einem gesonderten Blatt abgebildet. Führe alle nötigen Konstruktionen direkt darauf aus.",
+  "Bestimme die Flugzeit $t$ der Kugel 1, wenn bekannt ist, dass sie die größtmögliche ist.",
+  "Welche Geschwindigkeiten $v_1$ und $v_2$ wurden den Kugeln 1 bzw. 2 erteilt?"
+ ],
+ "2": [
+  "Ein Draht ist in einer vertikalen Ebene befestigt und besteht aus einem geraden Stück und einem Halbkreis mit dem Radius $R$, die sich im obersten Punkt berühren (siehe Abbildung 1). Auf dem geraden Teil befindet sich ein Körper der Masse $m$, auf dem Halbkreis ein Körper der Masse $2m$. Die Körper sind durch einen masselosen, undehnbaren Faden verbunden; Reibung gibt es nicht. Auf dem Zusatzblatt sind die Lagen der Körper im Gleichgewicht des Systems, die Richtung der Fallbeschleunigung und ein Maßstabsgitter eingezeichnet.\n{{fig:fig2a}}",
+  "Rekonstruiere aus dem abgebildeten System der Körper die Lage des Drahtes und bestimme den Radius $R$ des Halbkreises.",
+  "Ohne die Form des Drahtes zu ändern, wurde der Körper der Masse $2m$ durch einen masselosen Ring ersetzt, der mit dem Körper $m$ durch einen Faden der Länge $R$ verbunden ist (siehe Abbildung 2). Der Reibungskoeffizient zwischen Draht und Ring beträgt $\\mu$.\n{{fig:fig2b}}",
+  "Für welche Abstände $h$ zwischen dem Knick des Drahtes und dem Körper $m$ kann sich das System im Gleichgewicht befinden?"
+ ],
+ "3": [
+  "Aus glattem, in einer vertikalen Ebene befestigtem Draht ist ein Hügel der Höhe $H$ gebaut; er besteht aus zwei Viertelkreisen, die horizontale Abschnitte verbinden (siehe Abbildung 1). Im Anfangspunkt des Hügels ruht eine kleine, auf den Draht aufgefädelte Perle der Masse $m$. An ihr greift eine nach Betrag und Richtung konstante Kraft $\\vec F$ an.\n{{fig:fig3a}}",
+  "Bestimme den kleinsten Betrag der Kraft $F_{\\min 1}$, bei dem die Perle den Hügel überwinden kann, wenn die Kraft horizontal gerichtet ist.",
+  "Bestimme den kleinsten Betrag der Kraft $F_{\\min 2}$, bei dem die Perle den Hügel überwinden kann. Unter welchem Winkel $\\alpha_{opt}$ zur Horizontalen muss die Kraft in diesem Fall gerichtet sein?",
+  "Nun sei der Betrag der Kraft konstant, während sich ihre Richtung während der Bewegung ändern kann. Die Perle befindet sich im Abstand $s$ vom Anfang des Hügels (siehe Abbildung 2).\n{{fig:fig3b}}",
+  "Bestimme für $F = |\\vec F| = mg/2$ den kleinsten Wert von $s$, bei dem die Perle den Hügel überwinden kann. Beschreibe, wie sich die Richtung der Kraft $\\vec F$ ändern muss, damit dies möglich ist."
+ ],
+ "4": [
+  "Ein Wärmeübertrager besteht aus zwei koaxialen Rohren der Länge $L = 5\\ \\mathrm{m}$. Durch das innere Rohr strömt in positiver Richtung der $x$-Achse ein Gemisch aus Wasser und Eis mit dem Massenstrom $\\mu_{\\text{х}} = 0.70\\ \\mathrm{kg/s}$. Durch das äußere Rohr strömt in Gegenrichtung heißes Wasser mit $\\mu_{\\text{г}} = 0.50\\ \\mathrm{kg/s}$; seine Temperatur $T_{\\text{г}}$ bei $x = L$ beträgt $60\\ ^\\circ\\mathrm{C}$. Der Wärmeübertrager ist so gebaut, dass die Abhängigkeit des Massenanteils des Eises $\\alpha(x)$ von der Koordinate $x$ die im Graphen gezeigte Form hat. Die Querschnittsfläche des inneren Rohres ist konstant und beträgt $S = 100\\ \\mathrm{cm^2}$.\n{{fig:fig4}}\n\nDie spezifische Schmelzwärme von Eis beträgt $\\lambda = 3.35\\cdot 10^5\\ \\mathrm{J/kg}$, die spezifische Wärmekapazität von Wasser $c = 4.2\\cdot 10^3\\ \\mathrm{J/(kg\\cdot K)}$, und die Dichten von Wasser und Eis betragen $\\rho_{\\text{в}} = 1000\\ \\mathrm{kg/m^3}$ bzw. $\\rho_{\\text{л}} = 900\\ \\mathrm{kg/m^3}$. Wärmeverluste an die Umgebung und die Wärmekapazität der Wände sind zu vernachlässigen.",
+  "Bestimme die Temperatur des heißen Wassers $T_{\\text{г}}$ im Querschnitt mit der Koordinate $x = 0$.",
+  "Zeichne den Graphen der Temperatur $T_{\\text{г}}(x)$ des heißen Wassers in Abhängigkeit von der Koordinate.",
+  "Bestimme die Abhängigkeit der Geschwindigkeit $v(x)$ des Wasser-Eis-Gemisches von der Koordinate. Nimm an, dass die Strömungsgeschwindigkeit des Gemisches über den ganzen Querschnitt gleich ist."
+ ],
+ "5": [
+  "Der in der Abbildung dargestellte Stromkreis besteht aus Widerständen $R_1$, $R_2$, $r$ ($R_1 \\neq R_2$) und einer idealen Gleichspannungsquelle $U_0$. An die Klemmen $A$ und $B$ wird eine zweite ideale Gleichspannungsquelle angeschlossen. Bei einer ihrer Polungen wird in den Widerständen $R_1$ und $R_2$ keine Leistung umgesetzt, bei der anderen Polung werden in ihnen gleiche, von null verschiedene Leistungen umgesetzt.\n{{fig:fig5}}\n\nBestimme, wobei die Widerstände $R_1$, $R_2$ und die Spannung $U_0$ als gegeben gelten:",
+  "die Spannung der an $A$ und $B$ angeschlossenen Quelle;",
+  "den Widerstand $r$;",
+  "die Anzeige $R$ eines an die Klemmen $A$ und $B$ angeschlossenen Ohmmeters, wenn Urspannung und Innenwiderstand des Ohmmeters $\\mathscr{E}_0$ und $r_0$ betragen.",
+  "Das Ohmmeter zeigt das Verhältnis der Spannung an seinen Klemmen zur Stromstärke des durch es fließenden Stroms an."
+ ]
+}

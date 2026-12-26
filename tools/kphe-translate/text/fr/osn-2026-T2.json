@@ -1,0 +1,42 @@
+{
+ "1": [
+  "**Corde en chaînette**\n\nUne corde homogène de masse $m$ et de masse linéique $\\lambda$ a son extrémité inférieure attachée à un mur, tandis que son autre extrémité est fixée à un petit anneau enfilé sur un rail horizontal (figure de gauche). On déplace lentement l'extrémité supérieure vers la droite jusqu'à ce qu'à un certain instant l'extrémité inférieure de la corde soit exactement horizontale ; à cet instant, l'angle entre l'extrémité supérieure de la corde et le rail est $\\alpha$ (figure de droite). L'accélération de la pesanteur est $g$.\n{{fig:fig1}}",
+  "Dessiner le diagramme des forces agissant sur la corde et déterminer la tension à l'extrémité inférieure de la corde dans cette situation.",
+  "Déterminer de quelle distance l'extrémité supérieure de la corde a été déplacée.",
+  "Déterminer l'équation de la courbe formée par la corde. On prend l'origine des coordonnées à l'extrémité inférieure de la corde.",
+  "On dispose maintenant d'une perle qui peut se déplacer sans frottement le long de la corde. On suppose que la masse de la perle est beaucoup plus petite que la masse de la corde. Initialement, la perle est à l'extrémité inférieure de la corde et reçoit une certaine vitesse initiale.",
+  "Déterminer la vitesse initiale minimale de la perle pour qu'elle atteigne l'extrémité supérieure de la corde.",
+  "On déplace de nouveau lentement l'extrémité supérieure de la corde vers la droite jusqu'à ce qu'à un certain instant la corde se rompe lorsque sa tension devient très grande.",
+  "Déterminer les coordonnées du centre de masse de la corde."
+ ],
+ "2": [
+  "**Camion de sable**\n\nUn camion de sable de masse totale initiale $M$ est tombé en panne et est remorqué par une dépanneuse avec une force de traction constante $F$. Pendant le remorquage, du sable tombe lentement du camion avec un débit massique constant $r$. La masse du camion sans sable est $M_0 = M/2$. On néglige le frottement avec la route et on considère que la hauteur d'où tombe le sable est très petite, de sorte que la vitesse verticale du sable peut être négligée. On prend $t = 0$ à l'instant où le remorquage commence.\n{{fig:fig2}}\nDéterminer :",
+  "la vitesse du camion en fonction de la masse du camion, $v(m)$, tant qu'il reste du sable,",
+  "la distance parcourue par le camion en fonction du temps, $x(t)$, tant qu'il reste du sable,",
+  "l'énergie cinétique totale de tout le sable tombé sur la route,",
+  "la distance parcourue par le camion en fonction du temps, $x(t)$, après épuisement du sable."
+ ],
+ "3": [
+  "**Système masses-ressort dans un tube cylindrique**\n\nUn tube cylindrique creux et mince de masse $M$ et de longueur totale $2L$ repose sur un sol horizontal lisse. Dans le tube se trouvent deux corps identiques $m$ reliés par un ressort de raideur $k$ et de longueur à vide $2r_0$, avec $r_0 < L$. Les corps peuvent se déplacer dans le tube sans frottement. Initialement, les deux corps sont placés symétriquement à la distance $r_0$ du milieu $O$ du tube. On communique ensuite au tube une vitesse angulaire initiale $\\omega_0$ autour de l'axe vertical passant par le point $O$. Les deux corps sont alors lâchés simultanément, au repos par rapport au tube. On suppose que le système reste toujours symétrique par rapport au point $O$ au cours du mouvement.\n{{fig:fig3}}",
+  "Lorsque les deux corps s'éloignent radialement vers l'extérieur, la vitesse angulaire du système varie. Déterminer la vitesse angulaire $\\omega$ du système en fonction de la distance $r$ des corps au point $O$.",
+  "Déterminer la vitesse angulaire initiale maximale $\\omega_{0,maks}$ pour laquelle les deux corps ne sortent pas du tube.",
+  "Si $\\omega_0 < \\omega_{0,maks}$, les corps finissent par osciller autour d'un rayon d'équilibre $r_s$. Déterminer l'équation que doit vérifier $r_s$.",
+  "Déterminer la pulsation $\\Omega$ du corps $m$ s'il effectue de petites oscillations radiales autour du rayon d'équilibre $r_s$. Exprimer la réponse en fonction de $r_s$ et des autres grandeurs connues ci-dessus."
+ ],
+ "4": [
+  "**Deux particules reliées par une tige sur une piste en quart de cercle**\n\nUn système est constitué de deux particules de masses $m_A = m$ et $m_B = \\beta m$, reliées par une tige rigide de masse $M = \\gamma m$ et de longueur $L$. Le système est lâché depuis la position représentée sur la figure et peut glisser le long d'une piste circulaire lisse de rayon $R$. L'accélération de la pesanteur est $g$, et $\\lambda = L/R$ et $\\sigma = 1 + \\beta + \\gamma$.\n{{fig:fig4}}",
+  "Dessiner le diagramme des forces (système isolé) lorsque la particule $B$ est sur le point de quitter la piste. Nommer chaque force du diagramme.",
+  "Déterminer le moment d'inertie du système par rapport à son centre de masse, $I_{PM}$, et le moment d'inertie du système par rapport au point $O$, $I_O$. Exprimer les réponses en fonction de $m$, $L$, $\\beta$, $\\gamma$ et $\\lambda$.",
+  "Déterminer la vitesse angulaire du système, $\\omega_1$, lorsque la particule $B$ est sur le point de quitter la piste. Exprimer la réponse en fonction de $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ et $R$.",
+  "On suppose $L \\ll R$. Déterminer la vitesse angulaire de la partie (c), $\\omega_1$, au premier ordre en $L/R$.",
+  "Après que la particule $B$ a quitté la piste, la particule $A$ se déplace encore sur la piste circulaire lisse avant de finalement quitter elle aussi la piste.",
+  "Au premier ordre en $L/R$, déterminer la vitesse angulaire du système lorsque la particule $A$ est sur le point de quitter la piste, $\\omega_2$. Exprimer la réponse en fonction de $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ et $R$."
+ ],
+ "5": [
+  "**Structure et gravité d'une protoplanète**\n\nOn considère une protoplanète nouvellement formée de masse totale $M$, de rayon $R$ et de masse volumique uniforme $\\rho$. Pour comprendre l'évolution thermique et la stabilité mécanique de la planète, mener une analyse approfondie de son énergie, de sa pression et des anomalies de sa structure interne à travers les questions suivantes :",
+  "À partir d'une évaluation de l'énergie potentielle gravitationnelle totale libérée pendant l'accrétion de la planète, déterminer l'énergie nécessaire pour former la planète sous la forme :\n(i) d'une coquille sphérique mince (de masse $M$, et de rayon $R$,\n(ii) d'une sphère pleine uniforme/homogène (de masse $M$), et de rayon $R$).",
+  "À l'aide du principe de l'équilibre hydrostatique, déterminer la pression $p$ à l'intérieur de la planète sphère pleine ($r < R$) en fonction de la distance $r$ à son centre.",
+  "À l'aide du modèle de sphère uniforme de la réponse (b), estimer la pression au centre de la Terre (avec $M \\approx 5.97\\times 10^{24}\\ \\mathrm{kg}$ et $R \\approx 6370\\ \\mathrm{km}$). Expliquer pourquoi cette valeur diffère de la pression réelle au centre de la Terre, qui vaut $\\approx 3.6\\ \\mathrm{Mbar}$.",
+  "On suppose que, pendant le refroidissement de la planète, une cavité sphérique se forme à l'intérieur. Le centre de la cavité est à une distance $\\ell$ du centre de la planète. Si la masse volumique des roches de la planète est considérée comme uniforme (homogène), $\\rho$, déterminer la valeur et la nature du champ gravitationnel $\\vec g$ à l'intérieur de la cavité."
+ ]
+}

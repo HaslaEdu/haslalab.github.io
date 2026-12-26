@@ -1,0 +1,12 @@
+{
+ "4": [
+  "Considere una varilla delgada vertical infinita y fija (representada en color rojo en la figura de abajo) con densidad lineal de carga $\\lambda$, situada a lo largo del eje $z$ en el origen (véase la figura). Un anillo uniformemente cargado, de carga total $Q$, masa $M$ y radio $a$, se coloca con su centro en el origen en el plano $x$-$y$. El punto P es un punto arbitrario del anillo. La proyección del punto P sobre el plano $x$-$y$ forma un ángulo $\\theta$ con el eje $x$, medido en sentido antihorario visto desde arriba.\n\nAhora se le comunica al anillo una velocidad angular inicial $\\omega_0$ alrededor del eje $x$. Definimos el ángulo $\\alpha$ que forma el plano del anillo con el plano $x$-$y$. Esto se ilustra dibujando el segmento AB en el plano del anillo. Inicialmente $\\alpha = 0$. Desprecie la gravedad.\n{{fig:fig4}}\n\nPuede resultarle útil la siguiente derivada\n\n$$D = \\frac{d}{d\\theta}\\left[\\tan^{-1}(q\\tan\\theta)\\right] = \\frac{1}{1+(q\\tan\\theta)^2}\\left[q(\\sec^2\\theta)\\right] \\tag{4.1}$$",
+  "Escriba una expresión para el campo eléctrico ($\\vec{E}_0$) creado por la varilla infinita en un punto del anillo cuando $\\alpha=0$, en función de $x, y$ y $\\theta$, y de las magnitudes relacionadas.",
+  "En cierto instante el anillo forma un ángulo $\\alpha$. Deduzca una expresión para el campo eléctrico $\\vec{E}$ creado por la varilla infinita en un punto del anillo en función de $\\theta$ y $\\alpha$.",
+  "Halle la fuerza neta $\\vec{F}$ que actúa sobre el anillo.",
+  "Halle el momento de fuerza (torque) neto $\\vec{\\tau}$ que actúa sobre el anillo en función únicamente de $\\alpha$ y de las constantes. Represente cualitativamente el momento de fuerza en función de $\\alpha$.",
+  "Suponga que el anillo está en equilibrio respecto a $\\alpha = 0$. Deduzca una expresión para el período $T$ de las pequeñas oscilaciones del anillo en función de $\\lambda$ y $Q$. Tome $\\lambda = 0.1\\ \\mu\\mathrm{C/m}$, $Q = 2.0\\ \\mu\\mathrm{C}$, $M = 50.0\\ \\mathrm{g}$, radio $a = 5.0\\ \\mathrm{cm}$ y $\\omega_0 = 1.0\\ \\mathrm{rad/s}$. Calcule $T$.",
+  "Halle una expresión para la energía potencial $U$ del anillo en función de $\\alpha$. Represente cualitativamente $U$ en función de $\\alpha$. Tome el cero de energía potencial en $\\alpha = 0$.",
+  "Obtenga la expresión del valor máximo de $\\alpha$ ($\\alpha_{\\max}$) en función de $\\omega_0$. Calcule $\\alpha_{\\max}$."
+ ]
+}

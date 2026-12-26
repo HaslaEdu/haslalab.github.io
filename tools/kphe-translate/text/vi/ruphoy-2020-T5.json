@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Những tiến bộ gần đây trong công nghệ nano đã cho phép tạo ra các “nguyên tử nhân tạo”, gọi là các chấm lượng tử. Đó là những cấu trúc có kích thước nanômét, nhờ các tính chất quang học và điện tử của mình mà có nhiều ứng dụng khác nhau: từ máy tính lượng tử và pin mặt trời đến việc tạo ảnh các tế bào sống. Trong bài toán này, ta xét một mô hình chuyển động của các electron trong một chấm lượng tử.\n\nXét chuyển động của hai electron (khối lượng $m$ và điện tích $q = -e$) trong mặt phẳng vuông góc với các đường sức của một từ trường đều có cảm ứng từ $\\vec B = B\\vec k$. Có thể coi các electron là các chất điểm, giữa chúng chỉ có tương tác Coulomb. Có thể bỏ qua các hiệu ứng tương đối tính.\n\nGiả sử tại thời điểm ban đầu các electron ở cách nhau một khoảng $d$. Các electron được truyền những vận tốc có độ lớn bằng nhau nhưng ngược hướng, sao cho khoảng cách giữa chúng không thay đổi trong quá trình chuyển động sau đó.\n{{fig:fig1}}",
+  "Khoảng cách nhỏ nhất có thể có $d_{\\mathrm{min}}$ giữa các electron bằng bao nhiêu để chuyển động mô tả ở trên có thể xảy ra?",
+  "Tìm tốc độ $v_{\\mathrm{m}}$ cần truyền cho các electron để trong quá trình chuyển động khoảng cách $d_{\\mathrm{min}}$ tìm được ở câu A1 được duy trì giữa chúng.",
+  "Bây giờ xét trường hợp tại thời điểm ban đầu chỉ một electron được truyền vận tốc $v_0$ sao cho khoảng cách giữa chúng không thay đổi và luôn bằng $d_1 = 2\\sqrt[3]{\\frac{m}{4\\pi\\varepsilon_0 B^2}}$.\n{{fig:fig2}}",
+  "Tìm tốc độ góc $\\omega$ của khối tâm trong quá trình chuyển động của các electron.",
+  "Tìm thời gian sau đó độ lớn vận tốc của hai electron trở nên bằng nhau lần đầu tiên.",
+  "Trở lại mô hình của phần A. Các electron ở cách nhau một khoảng $d$ và được truyền các vận tốc ngược hướng $v_0$.",
+  "Tìm biểu thức của động năng của một electron $K = K(m, v_r, \\omega, r)$, trong đó $v_r = \\frac{\\mathrm{d}r}{\\mathrm{d}t}, \\omega = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$, còn $r$ và $\\theta$ xác định vị trí của electron trong hệ quy chiếu khối tâm.",
+  "Tìm đạo hàm theo thời gian của mômen động lượng $\\frac{\\mathrm{d}L}{\\mathrm{d}t}$ trong quá trình chuyển động của các electron.",
+  "Tìm một tích phân chuyển động cho trường hợp đang xét, tức là tìm một hàm $J$ thỏa mãn $\\frac{\\mathrm{d}J}{\\mathrm{d}t} = 0$.\n\n**Gợi ý:** Hãy nhớ lại các buổi học tháng 6.",
+  "Viết năng lượng toàn phần của electron dưới dạng $E = K(v_r) + U(r)$. Biểu diễn nó theo $J$, $e$, $B$, $r$ và các hằng số vật lí.",
+  "Vẽ phác đồ thị $U(r)$ và chỉ ra các đặc điểm đặc trưng của nó.",
+  "Khai triển hàm $U(r)$ thành chuỗi Taylor đến số hạng không tầm thường đầu tiên ở gần các điểm đặc biệt từ câu C5. Dựa vào khai triển, hãy vẽ phác quỹ đạo của các electron được truyền thêm một thành phần vận tốc xuyên tâm nhỏ $v_{r0}$ ngoài vận tốc chuyển động tròn $v_0$.\n{{fig:fig3}}"
+ ]
+}

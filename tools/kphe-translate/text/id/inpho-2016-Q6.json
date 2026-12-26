@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Pada tahun 1935 fisikawan Jepang Hideki Yukawa mengusulkan bahwa potensial sentral tarik-menarik yang kuat mengikat proton dan neutron dengan energi potensial terkait $U(r)$, dengan\n\n$$U(r) = -g^2\\frac{e^{-r/\\lambda}}{r}$$\n\ndengan $\\lambda = \\hbar/m_\\pi c$, $m_\\pi$ adalah massa pion $= 138.00\\ \\mathrm{MeV/c^2}$, dan $r$ adalah jarak antarnukleon. Di sini $g^2$ adalah konstanta gaya inti. Tugas kita adalah menentukan nilai numerik konstanta gaya inti $g^2$. Untuk menyederhanakan, kita menganggap proton dan neutron dalam deuteron memiliki massa yang sama, $m_{\\mathrm{p}} = m_{\\mathrm{n}} = m = 938.00\\ \\mathrm{MeV/c^2}$. Di sini indeks n,p berturut-turut merujuk pada neutron dan proton (lihat gambar di bawah). Keduanya bergerak melingkar di bawah pengaruh $U(r)$ terhadap pusat massanya (PM) dan energi ikat keadaan dasarnya ($E_b$) adalah $2.22\\ \\mathrm{MeV}$.\n\nMasalah dua massa ini dapat direduksi menjadi masalah satu massa, yaitu massa efektif $\\mu = m_{\\mathrm{p}}/2$ dalam kerangka PM, dengan kecepatan $\\bar{v} = \\bar{v}_{\\mathrm{n}} - \\bar{v}_{\\mathrm{p}}$ dengan $|\\bar{v}_{\\mathrm{n}}| = |\\bar{v}_{\\mathrm{p}}|$. Momentum sudut **total** pasangan n-p terkuantisasi sesuai dengan rumus kuantisasi Bohr.\n{{fig:fig6}}\n\nDalam bagian-bagian berikut, nyatakan nilai numerik energi dalam MeV ($1\\ \\mathrm{MeV} = 1.6\\times 10^{-13}\\ \\mathrm{J}$) dan panjang dalam fm ($1\\ \\mathrm{fm} = 10^{-15}\\ \\mathrm{m}$), massa dalam $\\mathrm{MeV/c^2}$, serta besaran-besaran terkait dalam satuan-satuan ini.",
+  "Hitunglah $\\lambda$.",
+  "Tuliskan energi total $E$ deuteron dalam $\\{\\mu, r\\}$ dan besaran-besaran yang relevan.",
+  "Hubungkan gaya sentripetal pada $\\mu$ dengan $U(r)$.",
+  "Tuliskan besar momentum sudut total $L$ terhadap PM.",
+  "Tentukan ungkapan untuk tingkat energi ke-$n$ ($E_n$) deuteron dalam $g^2$ dan $r_n$, dengan $r_n$ jari-jari orbit lingkaran yang bersesuaian.",
+  "Tinjau keadaan dasar deuteron ($n = 1$). Definisikan $x_1 = r_1/\\lambda$. Di sini $r_1$ adalah jari-jari orbit pertama deuteron. Tentukan persamaan polinomial dalam $x_1$ yang hanya melibatkan konstanta-konstanta fundamental dan $E_b$.",
+  "Perkirakan $x_1$ secara numerik. Hitung pula jari-jari orbit pertama, yaitu $r_1$.",
+  "Tentukan konstanta gaya inti $g^2$ secara numerik dalam satuan $\\mathrm{MeV\\cdot fm}$."
+ ]
+}

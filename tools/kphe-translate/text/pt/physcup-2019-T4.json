@@ -1,0 +1,5 @@
+{
+ "4": [
+  "Considere uma rede quadrada infinita de resistores. Introduzamos coordenadas $x$ e $y$ de modo que todos os nós estejam em coordenadas inteiras $(n, m)$, com $n, m \\in \\mathbb{Z}$. Nessa rede de resistores, todos os resistores horizontais, isto é, os resistores entre pares de nós $[(n, m), (n+1, m)]$, têm a mesma resistência $R$; todos os resistores verticais, isto é, os resistores entre pares de nós $[(n, m), (n, m+1)]$, têm a mesma resistência $r$. Verifica-se que, para essa rede, a resistência efetiva $R_{nn}$ entre os nós $(0, 0)$ e $(n, n)$ é igual a\n\n$$R_{nn} = \\frac{2\\sqrt{Rr}}{\\pi}\\sum_{k=1}^{n}\\frac{1}{2k-1};$$\n\nessa fórmula pode ser usada em sua solução. De quanto variará a resistência efetiva entre os nós $(0, 0)$ e $(1, 1)$ quando os nós $(n, n)$ e $(n+1, n+1)$ forem ligados por um pedaço de fio de resistência desprezível? Em outras palavras, determine $R'_{11} - R_{11}$, onde $R'_{11}$ é a nova resistência efetiva entre os nós $(0, 0)$ e $(1, 1)$ após curto-circuitar os nós $(n, n)$ e $(n+1, n+1)$. Suponha que $n > 1$."
+ ]
+}

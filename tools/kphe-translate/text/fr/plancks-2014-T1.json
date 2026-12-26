@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Le graphène est une couche monoatomique d'atomes de carbone disposés en réseau en nid d'abeilles. Les électrons de conduction se déplacent dans le plan $(x, y)$ de la couche, avec une vitesse $v = 10^6\\ \\mathrm{m/s}$ indépendante de leur énergie $E$.",
+  "Expliquez pourquoi les électrons de conduction du graphène sont appelés « particules sans masse ».",
+  "Comme le réseau en nid d'abeilles comporte deux atomes par maille élémentaire, la fonction d'onde des électrons de conduction a deux composantes $\\Psi_1(x, y)$ et $\\Psi_2(x, y)$. Ces deux composantes satisfont un système de deux équations d'onde quantiques couplées,\n\n$$\\begin{cases} U(x,y)\\Psi_1(x,y) + (vp_x - ivp_y)\\Psi_2(x,y) = E\\Psi_1(x,y), \\\\ U(x,y)\\Psi_2(x,y) + (vp_x + ivp_y)\\Psi_1(x,y) = E\\Psi_2(x,y). \\end{cases} \\tag{1}$$\n\nL'énergie potentielle électrique est notée $U(x, y)$, et $p_x = -i\\hbar\\partial/\\partial x$, $p_y = -i\\hbar\\partial/\\partial y$ sont les deux composantes de l'opérateur impulsion. Pour un potentiel uniforme $U(x, y) \\equiv U_0$, les solutions sont proportionnelles à l'onde plane $\\exp(ik_x x + ik_y y)$.",
+  "Établissez, dans ce cas de potentiel uniforme $U_0$, la relation entre l'énergie $E$ et les composantes du vecteur d'onde $k_x, k_y$. Tracez $E$ en fonction de $k \\equiv \\sqrt{k_x^2 + k_y^2}$. La singularité en $k = 0$ est appelée « point conique » ou « point de Dirac », et constitue une caractéristique propre au graphène.",
+  "On introduit une barrière de potentiel $U(x)$ (voir figure 1). Un électron d'énergie $E$ se déplace le long de l'axe $x$ vers la barrière et est réfléchi par celle-ci avec une certaine probabilité $R$.\n\n{{fig:fig1}}",
+  "Vérifiez cette solution (indépendante de $y$) de l'équation d'onde :\n\n$$\\begin{cases} \\Psi_1(x) = C\\exp\\left(\\frac{is}{\\hbar v}\\int_0^x [E - U(x')]\\,dx'\\right) \\\\ \\Psi_2(x) = s\\Psi_1(x) \\end{cases} \\tag{2}$$\n\noù $C$ est une constante arbitraire et $s$ vaut $+1$ ou $-1$.",
+  "Montrez que la probabilité de réflexion est $R = 0$ quelle que soit l'énergie, aussi haute que soit la barrière de potentiel.\nCe résultat surprenant est connu sous le nom de paradoxe de Klein."
+ ]
+}

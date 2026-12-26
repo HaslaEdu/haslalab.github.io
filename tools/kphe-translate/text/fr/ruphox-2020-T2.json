@@ -1,0 +1,21 @@
+{
+ "1": [
+  "**Partie A. Écoulement d'un gaz dans un tuyau de section variable (5 points)**\n\nDans cette partie du problème, un gaz de masse molaire $\\mu$ s'écoule de façon stationnaire dans un tuyau horizontal rectiligne sans frottement contre ses parois. On considère comme donnés les paramètres d'entrée du gaz $v_0$, $T_0$, $S_0$, $\\rho_0$, ainsi que $C_p$. On considère aussi chaque section comme symétrique, et on néglige les composantes de la vitesse perpendiculaires à l'axe de symétrie.\n{{fig:fig1}}",
+  "Le tuyau est calorifugé. Obtenir la dépendance de la vitesse du gaz en fonction de sa température.",
+  "Montrer que la relation suivante est vérifiée pour l'écoulement du gaz :\n$$v\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -\\frac{1}{\\rho}\\frac{\\mathrm{d}P}{\\mathrm{d}x}.$$",
+  "On fournit maintenant à toute portion du tuyau de longueur $L$ une puissance thermique $N = kL$. Obtenir une expression de la vitesse du gaz en fonction de $x$ et $T$.",
+  "La température du gaz dépend maintenant elle aussi linéairement de $x$ selon $T = T_0 + \\alpha x$. Montrer que le gaz se déplace dans le tuyau avec une accélération uniforme et trouver cette accélération $a$.",
+  "Obtenir l'équation d'une transformation polytropique de capacité thermique molaire constante $C$ en coordonnées $(P, \\rho)$.",
+  "Montrer que, dans les conditions de la partie A4, le gaz se déplace comme s'il subissait une transformation polytropique.",
+  "Obtenir une expression de la masse volumique du gaz en fonction de $x$.",
+  "**Partie B. Un tuyau fermé (5 points)**\n\nConsidérons un quadrilatère $abcd$ le long duquel une certaine masse de gaz se déplace de façon stationnaire. On introduit les notations $ab = L_1$, $bc = L_2$, $cd = L_3$, $da = L_4$. Sur la portion $ab$ :\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\alpha;$$\nsur la portion $bc$ :\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = \\beta;$$\non considère comme donnés $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$ et $A$. Pour la portion $cd$ :\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -A, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\alpha$$\net pour $da$ :\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -B, \\quad \\frac{\\mathrm{d}N}{\\mathrm{d}x} = -\\beta.$$\n{{fig:fig2}}\n\nPour chaque tuyau, l'axe $x$ est orienté du premier point de la portion vers le second (par exemple, pour $ab$, de $a$ vers $b$).",
+  "Trouver le débit massique du gaz $\\dot m$.",
+  "Trouver les quantités de chaleur $\\delta Q_{ab}$, $\\delta Q_{bc}$, $\\delta Q_{cd}$, $\\delta Q_{da}$ reçues par une portion de gaz de masse $\\mathrm{d}m$ sur ces côtés du quadrilatère. Les réponses peuvent être exprimées en fonction de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$ et $\\mathrm{d}m$.",
+  "Obtenir $\\beta$ et $B$ en fonction de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Démontrer que, pour qu'un tel système soit stationnaire, la capacité thermique molaire du gaz doit être constante tout au long du cycle.",
+  "Trouver les accélérations $a_{ab}$ et $a_{bc}$ en fonction de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Trouver les vitesses $v_b$, $v_c$ et $v_d$ en fonction de $v_a$, $S_a$, $T_a$, $\\rho_a$, $\\mu$, $C_P$, $\\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.",
+  "Trouver la durée minimale $t$ au bout de laquelle le gaz revient à sa position initiale. Exprimer la réponse en fonction des vitesses aux jonctions des tuyaux et des accélérations dans les tuyaux (cette partie n'est pas notée si B5 et B6 ne sont pas faites).",
+  "Trouver la masse de gaz dans le tuyau. Exprimer la réponse en fonction de $\\dot m$ et $t$ (cette partie n'est pas notée si B5 et B6 ne sont pas faites)."
+ ]
+}

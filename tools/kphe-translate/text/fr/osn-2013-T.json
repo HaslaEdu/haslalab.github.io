@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Deux perles, chacune de masse $m$ et considérées comme ponctuelles, sont placées au sommet d'un cercle de fil métallique lisse de masse $M$ et de rayon $R$. Le cercle de fil est posé verticalement sur le sol. On donne aux perles une petite perturbation et elles glissent vers le bas le long du fil, l'une vers la droite et l'autre vers la gauche (voir la figure). Pour que le cercle de fil soit soulevé du sol par le mouvement des perles, calculez :\n{{fig:fig1}}",
+  "l'angle $\\theta$ (au moment où le cercle de fil commence à se soulever) ;",
+  "la force maximale exercée par les deux perles sur le fil (en fonction de $m$ et $g$) ;",
+  "la plus petite valeur de $m/M$."
+ ],
+ "2": [
+  "Une particule de masse $m$ glisse le long d'une surface lisse et heurte une tige homogène de masse $M$ et de longueur $L$. La particule $m$ reste ensuite collée à la tige (voir la figure). La tige pivote autour du point O et tourne d'un angle $\\theta$ avant de s'arrêter finalement. Déterminez (en fonction des grandeurs indiquées sur la figure) :\n{{fig:fig2}}",
+  "la vitesse angulaire de rotation de la tige ;",
+  "l'angle $\\theta$ dont tourne la tige."
+ ],
+ "3": [
+  "Un fil est plié en une boucle fermée rectangulaire de hauteur $= T$ et de largeur $= L$, de masse $m$ et de résistance $R$. À $t = 0$, on lâche la boucle d'une hauteur $y = h$, mesurée à partir de la frontière entre la région sans champ magnétique ($y > 0$) et la région où règne un champ magnétique uniforme ($y < 0$), avec une vitesse initiale $v_o = 0\\ \\mathrm{m/s}$. À $t = t_1$, le côté inférieur de la boucle se trouve exactement sur la frontière $y = 0$. Pour $y < 0$, il règne un champ magnétique $B$ perpendiculaire au plan de la figure et dirigé vers l'extérieur. À $t = t_2$, le côté supérieur de la boucle se trouve exactement sur la frontière $y = 0$. Calculez la vitesse de la boucle fermée pour :",
+  "$0 \\le t < t_1$,",
+  "$t_1 \\le t < t_2$ et",
+  "$t \\ge t_2$.\n{{fig:fig3}}"
+ ],
+ "4": [
+  "Un cylindre de masse $m$ et de rayon $r$ est au repos, soutenu par un bloc comme le montre la figure. On tire ensuite le bloc de sorte qu'il s'éloigne du cylindre à vitesse constante $v$. On suppose qu'initialement le bloc est très proche du mur, et on néglige les frottements entre le cylindre et le mur ainsi qu'entre le cylindre et le bloc. Déterminez :\n{{fig:fig4}}",
+  "la forme de la trajectoire du centre de masse du cylindre au cours de son mouvement, par rapport au point A ;",
+  "la condition sur la vitesse $v$ pour que le cylindre reste en contact avec le mur lorsque la distance entre les points A et B vaut $r\\sqrt{2}$ ;",
+  "la force exercée par le mur sur le cylindre lorsque la distance entre les points A et B vaut $r\\sqrt{2}$."
+ ],
+ "5": [
+  "Un corps de masse $m_A$ repose sur un sol lisse et est relié à un ressort de masse nulle (raideur $k$) fixé à un mur. Les distances de $m_A$ au mur lorsque le ressort est au repos et lorsqu'il est étiré vers la droite sont respectivement $x_0$ et $x_0 + x$. Un pendule est constitué d'une tige de masse nulle de longueur $L$ et d'une masse pendulaire $m_B$. Le rayon de $m_B$ est très petit devant $L$. Le pendule est relié à $m_A$ par un pivot lisse. L'angle entre la tige du pendule et la verticale est $\\theta$. L'accélération de la pesanteur $g$ est dirigée vers le bas.\n{{fig:fig5}}",
+  "Écrivez les deux équations du mouvement du système pour les deux variables $x$ et $\\theta$. Faites une substitution pour que les équations du mouvement ne contiennent pas la tension de la tige. Ici, ne supposez pas que l'angle $\\theta$ est petit.",
+  "Désormais, supposez que l'angle $\\theta$ est petit. Écrivez les deux équations du mouvement.",
+  "Déterminez l'expression du carré de la pulsation $\\omega^2$ du système. (À titre d'illustration, donnez la valeur de $\\omega^2$ sous la forme $g/L$ pour $m_A = 2m_B$ et $kL = m_Ag$.)\n\nLes questions (d) à (g) examinent des cas particuliers de l'expression de $\\omega^2$ obtenue en (c). Expliquez la signification physique de la forme de $\\omega^2$ dans chacun des cas particuliers suivants :",
+  "s'il n'y a pas de ressort (limite $k \\to 0$) ;",
+  "si la raideur du ressort est très grande (limite $k \\to \\infty$) ;",
+  "s'il n'y a pas de masse B ($m_B = 0$) ;",
+  "s'il n'y a pas de tige de pendule (limite $L \\to 0$)."
+ ]
+}

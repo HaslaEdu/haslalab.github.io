@@ -1,0 +1,16 @@
+{
+ "9": [
+  "**Gợi ý:** Không nên giải bài này bằng cách tính toán trực tiếp “vét cạn”. Sẽ rất hữu ích nếu tính đến **tính bất biến đối với phép quay spin**.\nĐặc biệt, khi kết hợp hai hệ được mô tả bởi các mômen động lượng $\\vec J_1$ và $\\vec J_2$, ta có thể chọn một cơ sở gồm các vectơ riêng của $\\vec J^2$ và $J^z$, trong đó $\\vec J = \\vec J_1 + \\vec J_2$ là toán tử mômen động lượng toàn phần. Cũng hãy nghĩ xem $\\vec J^2$ liên hệ thế nào với tích vô hướng $\\vec J_1\\cdot\\vec J_2$.\n\n{{fig:fig9}}\n\nXét một hệ qubit gồm bốn hạt spin-$\\frac{1}{2}$ sắp xếp theo hình vuông (xem Hình 1). Ta dùng hệ đơn vị với $\\hbar = 1$.\nHamiltonian của hệ là:\n$$H = \\frac{1}{2}\\sum_{i\\neq j} J_{ij}\\,\\vec S_i\\cdot\\vec S_j \\tag{1}$$\ntrong đó\n$$\\vec S_j = \\left(S_j^x, S_j^y, S_j^z\\right) \\tag{2}$$\nkí hiệu ba thành phần của toán tử spin cơ lượng tử¹ của hạt $j$ ($j = 1,2,3,4$), và dấu chấm \"$\\cdot$\" kí hiệu tích vô hướng theo các thành phần này. Các hằng số tương tác $J_{ij}$ có thể có giá trị $J_A$ hoặc $J_B$ tùy theo hình vẽ.\n\n**Trước hết xét trường hợp $J_A < 0, J_B < 0$:**",
+  "Xác định năng lượng và bậc suy biến của trạng thái cơ bản của Hamiltonian (1).",
+  "Tại $t = 0$ hệ được chuẩn bị ở trạng thái trong đó tất cả các spin đều định hướng theo phương $x$. Cùng lúc đó, một từ trường, được mô tả bởi Hamiltonian\n$$H_B = -B\\sum_{i=1}^4 S_i^z. \\tag{3}$$\nđược đặt theo phương $z$.",
+  "Hệ cần bao lâu để trở lại trạng thái trong đó tất cả các spin đều định hướng theo phương $x$?",
+  "Xác định sự phụ thuộc thời gian của độ từ hóa $M^x$ theo phương $x$, trong đó\n$$M^\\alpha \\equiv \\left\\langle S_{tot}^\\alpha\\right\\rangle \\qquad S_{tot}^\\alpha \\equiv \\sum_{i=1}^4 S_i^\\alpha \\qquad \\alpha = x,y,z. \\tag{4}$$\nvà giá trị kì vọng $\\langle\\cdots\\rangle$ được lấy theo trạng thái phụ thuộc thời gian nói trên.",
+  "**Bây giờ ta trở lại Hamiltonian (1) (không có từ trường (pt. (3)))**",
+  "Đối với trường hợp $J_A = J_B$, hãy xác định tất cả các trị riêng của $H$ cũng như bậc suy biến của chúng",
+  "Bây giờ xét trường hợp $\\Delta J \\equiv J_B - J_A \\neq 0$, nhưng $\\Delta J$ đủ nhỏ².\nHãy xác định lại tất cả các trị riêng của pt. (1) cũng như bậc suy biến của chúng.",
+  "**Từ đây trở đi ta xét trường hợp $J_A > 0, J_B > 0$ và $\\Delta J \\neq 0$**",
+  "Xét lại tác dụng của một từ trường, (3). Hãy xác định độ cảm từ\n$$\\chi \\equiv \\left.\\frac{dM^z}{dB}\\right|_{B=0} \\tag{5}$$\ntrong đó giá trị kì vọng trong pt. (4) được lấy theo trạng thái cơ bản của $H + H_B$.",
+  "Bây giờ xét $\\Delta J > 0$ và một từ trường chỉ tác dụng lên spin thứ nhất, được mô tả bởi Hamiltonian\n$$H_{\\mathrm{loc}} = -b\\,S_1^z. \\tag{6}$$\nhãy xác định độ cảm từ cục bộ\n$$\\chi_{\\mathrm{loc}} \\equiv \\left.\\frac{dm^z}{db}\\right|_{b=0} \\tag{7}$$\ntrong đó\n$$m^z \\equiv \\left\\langle S_1^z\\right\\rangle \\tag{8}$$\nvà giá trị kì vọng được tính theo trạng thái cơ bản của $H + H_{\\mathrm{loc}}$ (không có $H_B$!).",
+  "¹ Chúng tôi bỏ dấu ˆ dùng để chỉ toán tử.\n\n² Ta luôn xét $\\Delta J$ đủ nhỏ để không có sự giao nhau của các mức năng lượng cũng như không có suy biến ngẫu nhiên."
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "7": [
+  "Neste problema, estudamos um projeto de viagem a Marte. Na primeira etapa, a nave espacial liga os motores do foguete e adquire uma velocidade inicial $v_0$. Você pode supor que, durante a primeira etapa, a altura da nave (em relação à superfície da Terra) permanece muito menor que o raio da Terra $R_0 = 6400\\ \\mathrm{km}$. Na segunda etapa, a nave executa um movimento balístico no campo gravitacional da Terra, até atingir uma altura muito maior que o raio da Terra $R_0$, mas muito menor que o raio orbital da Terra, $R_e = 1.5\\cdot 10^8\\ \\mathrm{km}$.",
+  "Encontre a relação entre a velocidade residual $v_1$ (em relação à Terra) no fim da segunda etapa e as grandezas $v_0$, $R_0$ e a aceleração de queda livre na superfície da Terra $g$ (nas questões seguintes, você pode usar o valor numérico $g\\approx 9.8\\ \\mathrm{m/s^2}$).\n\nNa terceira etapa, a nave executa um movimento balístico no campo gravitacional do Sol, até chegar às imediações de Marte. A trajetória é escolhida minimizando a velocidade residual de lançamento $v_1$ (necessária para chegar a Marte).",
+  "Esboce a trajetória.",
+  "Encontre o tempo de voo $T$. Você pode usar os seguintes dados numéricos: velocidade orbital da Terra $v_e = 30\\ \\mathrm{km/s}$, raio orbital de Marte $R_m = 2.3\\cdot 10^8\\ \\mathrm{km}$.",
+  "Encontre a velocidade de lançamento $v_0$ considerada anteriormente e a velocidade final $v_t$ (isto é, no fim da terceira etapa) da nave em relação a Marte.",
+  "A massa de combustível necessária $M$ pode ser encontrada pela fórmula $v = u\\ln[(M + m)/m]$, onde $u$ é a velocidade do gás na saída do motor (em relação à nave) e $m$ é a massa útil da nave (quando todo o combustível tiver sido consumido). Você pode supor $m\\ll M$ e usar o valor numérico $u = 1\\ \\mathrm{km/s}$. Encontre quanto combustível a mais é necessário para a viagem a Marte, em comparação com simplesmente escapar do campo gravitacional da Terra, se a massa útil da nave for a mesma nos dois casos."
+ ]
+}

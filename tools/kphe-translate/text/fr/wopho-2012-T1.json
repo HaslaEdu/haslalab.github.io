@@ -1,0 +1,25 @@
+{
+ "1": [
+  "Dans cette question, nous allons étudier divers aspects d'un engin volant aérostatique hypothétique que nous appellerons ballon électrostatique. L'idée est de prendre une feuille métallique conductrice et de lui donner la forme d'une sphère de rayon $R$ (on considère la feuille comme pratiquement sans masse et possédant une résistance mécanique suffisante). On y fait ensuite complètement le vide et, afin d'équilibrer la pression atmosphérique, on charge le ballon avec une charge électrostatique $Q$ convenable. La poussée proviendra du principe d'Archimède, exactement comme pour une montgolfière classique, et l'engin pourra transporter une charge utile de masse $M$.\\n\\n**Problèmes**\\n\\nPour obtenir la totalité des points, justifiez brièvement vos réponses.",
+  "Pour un ballon de rayon $R$ et de charge totale $Q$, déterminer",
+  "la densité surfacique de charge $\\sigma$,",
+  "le champ électrique $\\mathbf{E}(\\mathbf{r})$ dans tout l'espace,",
+  "le potentiel $V$ par rapport à l'infini,",
+  "l'énergie $W$ nécessaire pour charger la sphère.",
+  "On prendra la permittivité relative de l'air environnant égale à l'unité.",
+  "Déterminer quelle densité surfacique de charge $\\sigma$ compense exactement la pression atmosphérique $P$. Vous pouvez procéder comme suit :",
+  "Considérer un petit élément d'une surface conductrice chargée quelconque. Montrer que le champ électrique effectif qui agit sur cet élément est\\n\\n$$\\mathbf{E}_{\\mathrm{effective}} = \\frac{1}{2}(\\mathbf{E}_+ + \\mathbf{E}_-)$$\\n\\noù $\\mathbf{E}_+$ et $\\mathbf{E}_-$ sont les champs électriques respectivement juste au-dessus et juste au-dessous de la surface conductrice. (Indication : traiter séparément le champ électrique créé par le petit élément et celui créé par toutes les autres charges.)",
+  "Déterminer la valeur de $\\sigma$ nécessaire pour que la force électrostatique, qui tend à dilater le ballon, équilibre la pression atmosphérique, qui tend à le comprimer.",
+  "Nous allons maintenant tenir compte du fait que l'air possède une conductivité $s$ faible mais non nulle (l'inverse de la résistivité $\\rho = 1/s$), ce qui provoque la décharge progressive du ballon au cours du temps.",
+  "Si le ballon est initialement chargé avec $Q_0$ puis laissé à lui-même, déterminer l'évolution de sa charge au cours du temps $Q = Q(t)$.",
+  "Supposons que l'on installe un chargeur qui compense la décharge due à l'air et maintient la charge constante à $Q_0$. Quelle puissance $\\Pi$ consomme-t-il ? L'exprimer en fonction du seul rayon $R$ du ballon.",
+  "Le but du ballon est de transporter une charge utile de masse $M$ (dans ce problème, on néglige la masse du ballon lui-même). Déterminer comment les grandeurs suivantes dépendent de $M$ :",
+  "la charge totale $Q$,",
+  "l'énergie $W$ [voir Problème 1.(d)],",
+  "la puissance $\\Pi$ [Problème 3.(b)].",
+  "Considérons une montgolfière classique, supposée sphérique. Un brûleur à gaz chauffe l'air, de sorte que sa masse volumique diminue à l'intérieur du ballon et que la poussée d'Archimède assure la flottabilité. À l'aide d'un raisonnement physique et de considérations pratiques, estimer comment la puissance nécessaire du brûleur dépend de la charge utile de masse $M$. On suppose que le volume de la masse $M$ ne contribue pas à la poussée d'Archimède. Commenter : quelle technologie est la mieux adaptée au vol ? Toute réponse bien argumentée sera récompensée.",
+  "En pratique, on peut s'attendre à ce que le ballon électrostatique ne soit pas parfaitement hermétique. Par conséquent, le vide intérieur se remplira lentement d'air provenant de l'atmosphère. On peut modéliser la situation en imaginant que le ballon présente de minuscules trous d'aire totale $S \\ll R^2$. On suppose que le volume de la masse $M$ ne contribue pas à la poussée d'Archimède.",
+  "Soit $P_1$ la pression atmosphérique et $P_2 \\ll P_1$ la pression à l'intérieur du ballon. Déterminer la vitesse $v_2$ du gaz lorsqu'il entre dans le ballon par un petit trou de la surface. La température de l'atmosphère est $T_1$, l'indice adiabatique $\\gamma$, la masse molaire $\\mu$. [Indications : utiliser l'équation de Bernoulli (conservation de l'énergie pour un élément de fluide). Supposer que le gaz s'écoule assez vite pour ne pas avoir le temps d'échanger de la chaleur avec le milieu extérieur.]",
+  "On installe une pompe qui maintient la pression du ballon à $P_2 \\ll P_1$. Déterminer la puissance consommée par cette pompe et l'exprimer en fonction de la charge utile $M$. On suppose que la taille de l'orifice de la pompe est égale à $S$, et que $P_2 = 0$."
+ ]
+}

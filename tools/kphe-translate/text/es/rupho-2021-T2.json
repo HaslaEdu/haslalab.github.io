@@ -1,0 +1,36 @@
+{
+ "1": [
+  "Con una tecnología especial de tratamiento de los materiales poliméricos se puede conseguir que las propiedades de su superficie sean anisótropas. Por ejemplo, el movimiento de una tira de polietileno sobre la superficie horizontal de una mesa en la dirección $AB$ (hacia la derecha en la Figura 1) se caracteriza por el coeficiente de rozamiento $\\mu_1$, y el movimiento en la dirección $BA$ por el coeficiente de rozamiento $\\mu_2 < \\mu_1$. Si una tira de longitud $l$ que está sobre la mesa se somete a calentamientos y enfriamientos cíclicos, se puede observar que la tira se desplaza sobre la superficie de la mesa.\n{{fig:fig1}}",
+  "¿En qué dirección ($AB$ o $BA$) se desplazará la tira tras un gran número de ciclos?",
+  "¿Qué distancia se desplazará la tira en $N$ ciclos de calentamiento–enfriamiento si la diferencia entre las temperaturas máxima y mínima en un ciclo es $\\Delta T$? Escriba la respuesta como una fórmula.",
+  "Calcule qué distancia se desplazará una tira de longitud $l = 20\\ \\mathrm{cm}$ en $N = 100$ ciclos de calentamiento–enfriamiento cuando su temperatura varía en $\\Delta T = 80\\ ^\\circ\\mathrm{C}$. Los coeficientes de rozamiento son $\\mu_1 = 0.15$, $\\mu_2 = 0.05$.",
+  "Suponga que cuando la temperatura del polietileno varía en $\\Delta T$, su longitud varía en $\\Delta l = \\alpha l\\Delta T$, donde $l$ es la longitud de la tira a temperatura ambiente y $\\alpha = 2\\cdot 10^{-4}\\ ^\\circ\\mathrm{C}^{-1}$ es el coeficiente de dilatación térmica del polietileno. La tira tiene espesor constante, no se dobla y está presionada contra la mesa de manera uniforme en toda su superficie. El calentamiento y el enfriamiento son lentos."
+ ],
+ "2": [
+  "En la entrada de un tubo recto liso de sección constante $S$, cuyo eje es horizontal, entra un gas ideal poliatómico que se mueve con velocidad $v_1$. La presión del gas a la entrada del tubo es $P_1$ y la densidad es $\\rho_1$. La presión del gas a la salida del tubo es $P_2 = P_1 + \\Delta P$. Determine:",
+  "la densidad $\\rho_2$ y la velocidad $v_2$ del gas a la salida del tubo;",
+  "la razón $T_2/T_1$ de las temperaturas del gas a la salida y a la entrada del tubo, respectivamente;",
+  "la potencia térmica $N$ cedida por el tubo al entorno.",
+  "Suponga que en cualquier sección del tubo la densidad y la presión del gas son constantes y no dependen del tiempo. Se puede despreciar el rozamiento viscoso."
+ ],
+ "3": [
+  "Según uno de los modelos de óhmetro, este consta de una fuente ideal de tensión continua $\\mathscr{E}$ (con resistencia interna nula) y, conectados en serie con ella, una resistencia de valor $r$ y un amperímetro ideal (Figura 2). Cuando se conecta la resistencia a medir a los terminales $A$ y $B$, el amperímetro incorporado indica una corriente, que luego se convierte en el valor de la resistencia medida y se muestra en el indicador del óhmetro. Si se conecta a los terminales de tal óhmetro un diodo cuya característica corriente–tensión se muestra en la Figura 3, este indica la resistencia $R_D = 6\\ \\mathrm{k\\Omega}$.\n{{fig:fig3a}}\n{{fig:fig3b}}\n\nSi a este diodo se le añade en serie una resistencia de valor $R = 20\\ \\mathrm{k\\Omega}$ y se mide con el óhmetro la resistencia del par resultante, este indica $R_1 = 30\\ \\mathrm{k\\Omega}$. Si, en lugar de la resistencia y el diodo, se conecta al óhmetro una pila ideal de tensión $U_{\\text{Б}} = 3\\ \\mathrm{V}$ (¡la polaridad de la conexión es desconocida!), este indica una resistencia negativa $R_{\\text{Б}} = -7.5\\ \\mathrm{k\\Omega}$ ($R_{\\text{Б}} < 0$). A partir de estos datos determine:",
+  "la tensión $\\mathscr{E}$ de la fuente interna del óhmetro;",
+  "la resistencia interna $r$ del óhmetro;",
+  "la tensión $U_0$ a la que se abre el diodo;",
+  "la lectura $R_{\\text{Б1}}$ del óhmetro cuando se conecta a él la misma pila con la polaridad invertida.",
+  "Nota: el amperímetro incorporado en el óhmetro mide la corriente teniendo en cuenta su sentido. Si la corriente circula por el amperímetro en sentido inverso, su valor se toma como negativo. El óhmetro realiza todos los cálculos teniendo en cuenta los signos."
+ ],
+ "4": [
+  "Un cilindro dieléctrico infinito de paredes delgadas y radio $R$ se divide a lo largo de su eje de rotación en «cuartos» iguales. Dos cuartos opuestos se cargan uniformemente con densidad superficial de carga $\\sigma > 0$, y los otros dos se dejan sin carga.\n{{fig:fig4}}",
+  "Halle los vectores del campo eléctrico del cilindro en puntos próximos a su centro con coordenadas $(x;\\ 0)$ y $(0;\\ y)$. Suponga $x, y \\ll R$.",
+  "Los ejes de coordenadas $OX$ y $OY$ están dirigidos a lo largo de las bisectrices de los ángulos rectos (Figura 4)."
+ ],
+ "5": [
+  "Dos sondas de investigación autónomas se mueven una hacia la otra con los motores apagados en el espacio profundo, lejos de otros cuerpos, siguiendo rumbos que se cruzan en ángulo recto. La masa de la primera sonda es $m_1 = m$ y su velocidad es $v_1 = v$. La masa de la segunda sonda es $m_2 = 4m$ y su velocidad es $v_2 = v/3$. En el instante en que la distancia entre las sondas se hace igual a $L$ y la distancia de la primera sonda al punto de cruce de las trayectorias es $x$, se encienden los motores de ambas sondas con un empuje $F$ de módulo constante, estando el vector de empuje en cada instante dirigido en sentido opuesto a la otra sonda. La figura muestra el momento en que se encienden los motores. Los motores se apagan cuando la distancia entre las sondas se hace igual a $2L$. Los tamaños de las sondas son pequeños comparados con $L$, y se puede despreciar su interacción gravitatoria.\n{{fig:fig5}}",
+  "¿Para qué valor $x = x_{\\text{кр}}$ chocarían las sondas si no se encendieran sus motores?",
+  "Halle el valor mínimo del empuje $F_{\\text{мин}}$ para el cual las sondas no chocan si $x = x_{\\text{кр}}$.",
+  "Sean los empujes de los motores $F = F_{\\text{мин}} + dF$ ($dF \\ll F_{\\text{мин}}$), y $x = x_{\\text{кр}}$. Halle el vector velocidad final de la primera sonda en la forma $\\alpha\\vec{v_1} + \\beta\\vec{v_2}$.",
+  "Sea el empuje de los motores $F$, y $x = x_1$ ($x_1 > x_{\\text{кр}}$). Halle el módulo de la velocidad final de la primera sonda respecto de la segunda."
+ ]
+}

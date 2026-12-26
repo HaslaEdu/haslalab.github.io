@@ -1,0 +1,14 @@
+{
+ "6": [
+  "Um planeta de massa $m$ orbita uma estrela de massa $M$ ($M \\gg m$) sob a influência de uma força central. Uma força central ($F(r)\\hat{r}$) é uma força dirigida da partícula para (ou a partir de) um ponto fixo do espaço, o centro, e cujo módulo depende apenas da distância do planeta ao centro. Assim, a força gravitacional é uma força central, e sabe-se em geral que a órbita de um corpo sob a influência da força gravitacional é uma cônica. A posição do planeta em um ponto $P$ pode ser representada em coordenadas polares $(r, \\theta)$, como mostra a figura abaixo:\n{{fig:fig6}}\n\nA posição ($\\vec{r}$), a velocidade ($\\vec{v}$) e a aceleração ($\\vec{a}$) do planeta podem ser escritas como\n\n$$\\vec{r} = r\\hat{r}, \\quad \\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}, \\quad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (2\\dot{r}\\dot{\\theta} + r\\ddot{\\theta})\\hat{\\theta}$$\n\nConsidere que a força central é a força gravitacional nos itens (c-h).",
+  "Pode-se escrever a forma escalar da segunda lei de Newton como\n\n$$\\frac{d^2r}{dt^2} = g(r, \\theta, \\dot{r}, \\dot{\\theta})$$\n\nObtenha $g(r, \\theta, \\dot{r}, \\dot{\\theta})$.",
+  "Mostre que o módulo do momento angular ($L$) do planeta é constante.",
+  "Obtenha a energia total ($E$) do planeta à distância $r$ do centro de força. Considere a energia potencial nula para $r$ grande.",
+  "Escreva a parte da energia $V(r) = E - m\\dot{r}^2/2$ em função de $L$ e de outras grandezas.",
+  "Esboce $V(r)$.",
+  "Comente as regiões permitidas e a forma da órbita se a energia do planeta for $E > 0$ e $E < 0$.",
+  "Obtenha o raio ($r_0$) da órbita circular em função de $L$, $m$ e grandezas relacionadas.",
+  "De agora em diante, consideramos que a órbita é circular de raio $r_0$ e que o planeta é ligeiramente perturbado de sua posição, de modo que sua posição passa a ser $r = r_0 + \\delta$, onde $\\delta/r_0 \\ll 1$. Mostre que o planeta oscilará em movimento harmônico simples em torno da posição média $r_0$. Obtenha o período ($T_r$) dessas oscilações radiais.",
+  "Neste item, supomos que o planeta se move sob uma força expressa como uma potência de $r$, $F = -cr^n$, onde $c$ ($c > 0$) é uma constante. Para que valores de $n$ é possível uma órbita estável?"
+ ]
+}

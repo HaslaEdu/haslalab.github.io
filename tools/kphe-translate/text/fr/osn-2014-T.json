@@ -1,0 +1,47 @@
+{
+ "1": [
+  "Un cylindre plein de masse $M$ et de rayon $R$ se trouve dans un coin, en contact à la fois avec le mur et avec le sol, comme le montre la figure ci-contre. Un fil très long, de masse nulle, est enroulé autour du cylindre, passe horizontalement sur une poulie lisse et est relié à un corps de masse $m$. Le coefficient de frottement cinétique $\\mu$ s'applique aux surfaces du mur et du sol. Pendant que le corps $m$ descend, le cylindre $M$ reste en contact avec le mur et le sol. Déterminez :\n{{fig:fig1}}",
+  "les réactions normales du mur et du sol (en fonction de $\\mu$, $m$, $M$ et $g$) ;",
+  "l'accélération du corps $m$, ainsi que sa valeur numérique pour les données suivantes :\n$\\mu = 0.5$, $m = 11\\ \\mathrm{kg}$, $M = 8\\ \\mathrm{kg}$, $R = 0.4\\ \\mathrm{m}$ et $g = 10\\ \\mathrm{m/s^2}$ ;",
+  "la valeur minimale de $m/M$ pour que le cylindre puisse tourner."
+ ],
+ "2": [
+  "Observez la figure ci-dessous. Une boule de billard de rayon $R$ est placée à la position $(a, b)$ par rapport au coin supérieur gauche de la table (trou A). La longueur et la largeur intérieures de la table sont respectivement $P$ et $L$. Un élève veut empocher la boule dans le trou C en la frappant avec une force impulsive $F$ sous un angle $\\alpha$ par rapport au côté AB. La durée de contact de la queue avec la boule est $\\Delta t_0$ ; on suppose que toute l'impulsion donnée par la queue est convertie en quantité de mouvement de la boule. L'élève prévoit de faire rebondir la boule deux fois, sur le côté AB puis sur le côté BD, avant qu'elle n'entre finalement dans le trou. Les trous sont faits de sorte que le centre de chaque trou se trouve exactement aux coins intérieurs de la table, et lorsque la boule entre dans un trou, on considère que son centre de masse est au centre du trou.\n{{fig:fig2}}\n\nDéterminez :",
+  "$\\tan\\alpha$ pour que la boule entre exactement dans le trou C (en fonction de $b$, $P$, $R$ et $a$) ;",
+  "$S_1$, la distance parcourue par la boule avant de heurter la bande AB ;",
+  "$S_2$, la distance parcourue par la boule après avoir heurté la bande AB et avant de heurter la bande BD ;",
+  "$S_3$, la distance parcourue par la boule après avoir heurté la bande BD et avant d'entrer dans le trou ;",
+  "Si les chocs entre la boule et les bandes sont partiellement élastiques, de coefficient de restitution $e$, déterminez la vitesse de la boule juste avant qu'elle n'entre dans le trou (en fonction de $F$, $\\Delta t_0$, $e$, $m$, $k$, $R$, $S_1$, $S_2$ et $S_3$).\n(On suppose que l'énergie perdue à cause de la rotation vaut $kmRd$, où $k$ est une constante d'amortissement de la rotation, $m$ la masse de la boule, $R$ le rayon de la boule et $d$ la distance parcourue par la boule.)"
+ ],
+ "3": [
+  "Deux particules A et B peuvent se déplacer sans frottement le long de l'axe $y$, et la particule C peut se déplacer sans frottement le long de l'axe $x$. Les particules B et C sont reliées par une tige rigide de masse nulle de longueur $L$, tandis que les particules A et C sont reliées par une tige rigide de masse nulle de longueur $L\\sqrt{3}$. Une articulation lisse relie les extrémités des deux tiges en C (voir la figure). Les masses des trois particules sont $m_A = m_B = m_C = m$, et initialement $\\theta_1(0) = \\pi/6\\ \\mathrm{rad}$, $\\omega_1(0) = \\omega_2(0) = 0\\ \\mathrm{rad/s}$, où $\\omega_1 = d\\theta_1/dt$ et $\\omega_2 = d\\theta_2/dt$.\n{{fig:fig3}}\n\nDéterminez :",
+  "la position de chaque particule (en fonction des angles $\\theta_1$ et $\\theta_2$), ainsi que la relation entre les angles $\\theta_1$ et $\\theta_2$ ;",
+  "l'énergie totale du système en fonction de $\\theta_2$ et $\\omega_2$ ;",
+  "la vitesse et l'accélération de chaque particule lorsque la particule B atteint le point O pour la première fois."
+ ],
+ "4": [
+  "Un condensateur plan a des armatures de surface $A$, séparées d'une distance $d$, et de hauteur $a$. L'espace entre les armatures contient de l'air, dont la permittivité est prise égale à celle du vide, $\\varepsilon_0$. Le condensateur est ensuite relié à une batterie de tension $V_0$. On déconnecte ensuite la batterie, la charge du condensateur restant égale à $Q_0$, puis on insère exactement au milieu du condensateur une plaque diélectrique solide de même surface $A$, d'épaisseur $l$ (avec $l < d$) et de constante diélectrique $K_1$. Calculez :",
+  "la charge induite sur le diélectrique ;",
+  "le champ électrique dans l'espace entre le diélectrique et les armatures ;",
+  "le champ électrique dans le diélectrique ;",
+  "la différence de potentiel aux bornes du condensateur après l'insertion du diélectrique ;",
+  "Déterminez la capacité du condensateur après l'insertion du diélectrique.",
+  "On retire ensuite le diélectrique solide, et on relie de nouveau le condensateur à la batterie d'origine de tension $V_0$. On plonge alors le condensateur dans un liquide diélectrique de constante diélectrique $K_2$ et de masse volumique $\\rho$.",
+  "Déterminez la hauteur à laquelle le liquide monte entre les armatures parallèles.",
+  "On sort le condensateur du liquide, on déconnecte ensuite la batterie, puis on donne aux armatures parallèles une charge $Q_0$.",
+  "Calculez de nouveau la hauteur à laquelle le liquide monte entre les armatures parallèles dans cette dernière situation.\n\n**Consignes** :\nToutes les réponses finales doivent être exprimées en fonction de $V_0$ ou $Q_0$ et des dimensions géométriques et constantes diélectriques appropriées."
+ ],
+ "5": [
+  "Une piste comporte 2 boucles circulaires de rayon $R$ séparées d'une certaine distance (comme sur la figure ci-dessous). La boucle en demi-cercle de gauche a une surface lisse, tandis que le reste de la piste, c'est-à-dire la partie rectiligne et la boucle en huitième de cercle de droite, est rugueux, avec des coefficients de frottement statique et cinétique égaux à $\\mu$. On réalise deux expériences sur cette piste.\n{{fig:fig5}}\n\nDans la première expérience, un corps X de masse $m$ et de rayon $r$, de moment d'inertie $\\beta mr^2$, est lâché sans vitesse initiale du sommet de la piste, à droite.",
+  "Déterminez la condition sur $\\mu$ (le coefficient de frottement) de la piste pour que le corps ait une énergie cinétique maximale lorsqu'il passe au point A.\n\nDésormais (et jusqu'à la deuxième expérience), utilisez pour la piste rugueuse le coefficient de frottement minimal trouvé en (a).",
+  "Le corps X roule jusqu'à dépasser le point B. Calculez la vitesse du corps X au point B.",
+  "Le corps X monte dans la boucle de gauche jusqu'à son point le plus haut. Quelle est la longueur $s$ du chemin (mesurée à partir de B vers la gauche le long de la piste) parcourue par le corps ?",
+  "Le corps revient ensuite au point B et roule le long du trajet BA. Déterminez la valeur de $L$ (le long du trajet BA) pour laquelle le corps X atteint le point A en roulant déjà sans glisser.\n\nDésormais (et jusqu'à la deuxième expérience), supposez que le corps X est un cylindre creux, de sorte que $\\beta$ a une valeur numérique, et utilisez cette valeur numérique dans les questions ci-dessous.",
+  "Décrivez qualitativement le mouvement du corps X si :\n1) la longueur BA $< L$\n2) la longueur BA $> L$\n\nOn réalise la deuxième expérience. On introduit ici un corps ponctuel Y, également de masse $m$ mais sans moment d'inertie.\nLa piste a toujours la rugosité trouvée en (a).\nN'OUBLIEZ PAS d'utiliser la valeur numérique de $\\beta$ !\n\nDans la deuxième expérience, on procède comme dans la première. Cependant, lorsque le corps X est au point B (se déplaçant vers la droite), le corps Y est lancé depuis le point A (se déplaçant vers la gauche) avec une vitesse $v$ (dont la valeur est le résultat de (b)).",
+  "Déterminez $d$, la position du choc entre les corps X et Y (mesurée à partir du point A vers la droite).",
+  "Déterminez aussi $\\tau$, l'instant de leur choc (compté à partir du moment où le corps X est en B et le corps Y en A).",
+  "Le choc est central et élastique. Déterminez les vitesses des corps juste après le choc.",
+  "Analysez le mouvement des deux corps après le choc et répondez à chacune des questions suivantes en vous appuyant sur des arguments quantitatifs :\n1) Le corps X peut-il atteindre le roulement sans glissement avant d'arriver au point B ?\n2) Le corps Y s'arrête-t-il avant de monter dans la boucle de droite ?\n3) Les deux corps vont-ils se heurter une deuxième fois ? Si oui, déterminez la vitesse de chaque corps juste après le deuxième choc.",
+  "Décrivez la configuration finale (vitesses et positions) des corps X et Y.\n\n**Remarque : les réponses aux questions ci-dessus ne peuvent être exprimées qu'en fonction de $R$, $m$, $r$ et $g$.**\n\n**Pour (a)-(d) uniquement, les réponses peuvent aussi être exprimées en fonction de $\\beta$.**"
+ ]
+}

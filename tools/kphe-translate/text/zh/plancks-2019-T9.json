@@ -1,0 +1,13 @@
+{
+ "9": [
+  "某材料的费米面由下式给出\n$$\\varepsilon(\\mathbf{k}) = \\hbar^2\\left(\\frac{k_x^2 + k_y^2}{m^*} + \\frac{k_z^2}{2m^*}\\right)$$\n其中 $m^*$ 和 $2m^*$ 是有效质量，$\\mathbf{k} = (k_x, k_y, k_z)$ 是电子的波矢。\n考虑费米面上位于点 $\\mathbf{k}^0 = (k_x^0, k_y^0, k_z^0)$ 的一个电子",
+  "求该电子的速度矢量 $\\mathbf{v} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})$（$\\nabla_{\\mathbf{k}}$ 是相对于 $\\mathbf{v}$ 的梯度）",
+  "施加电场 $\\mathbf{E} = (E, 0, 0)$。",
+  "求电子加速度的方向和大小",
+  "现在把电场方向改为 $\\mathbf{E} = \\left(\\frac{E}{\\sqrt2}, 0, \\frac{E}{\\sqrt2}\\right)$",
+  "求电子加速度新的方向和大小",
+  "现在电场 $\\mathbf{E} = \\mathbf{0}$，并代之以磁场 $\\mathbf{B} = (B, 0, 0)$",
+  "证明\n$$\\frac{dk_x}{dt} = 0;\\quad \\frac{dk_y}{dt} = -\\omega_1dk_z;\\quad \\frac{dk_z}{dt} = \\omega_2dk_y$$\n并求出 $\\omega_1$ 和 $\\omega_2$",
+  "由 d) 中的结果证明电子在垂直于 $\\mathbf{B}$ 的平面内振荡，并求振荡频率。"
+ ]
+}

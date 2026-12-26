@@ -1,0 +1,13 @@
+{
+ "3": [
+  "Một người đứng tại điểm $A$ trên một cánh đồng, cách con đường $BC$ một khoảng $l_1 = 600\\ \\mathrm{m}$. Trên cánh đồng, vận tốc của người đó là $v_1 = 1\\ \\mathrm{m/s}$, còn trên đường $BC$ là $v_2 = 2\\ \\mathrm{m/s}$. Người đó có thể đi trên cánh đồng theo $AD$ và trên đường theo $DC$ để tới đích cuối cùng $C$. Khoảng cách giữa $B$ và $C$ là $l_2 = 800\\ \\mathrm{m}$. Nhiệm vụ cuối cùng của em là tìm lộ trình của người đó sao cho người đó tới đích trong thời gian ngắn nhất có thể và xác định thời gian đã trôi qua. Để làm điều này, em cần tìm tọa độ của điểm $D$, tức là khoảng cách $x = BD$. Chúng tôi sẽ hướng dẫn em qua vài bước để hoàn thành nhiệm vụ này.\n{{fig:fig3}}",
+  "Tìm biểu thức của thời gian $t_1$ chuyển động trên cánh đồng (lộ trình $AD$) theo $x$.",
+  "Tìm biểu thức của thời gian $t_2$ chuyển động trên đường (lộ trình $DC$) theo $x$.",
+  "Tìm biểu thức của tổng thời gian $t$ theo $x$.",
+  "Gọi nghiệm của em cho tổng thời gian $t$ và vị trí $x$ là $t = t_0$ và $x = x_0$. Thay các nghiệm này vào biểu thức chính của em cho tổng thời gian. Bằng các phép biến đổi đại số sơ cấp (bình phương, v.v.), em cần loại bỏ tất cả các căn bậc hai và phân số trong biểu thức.",
+  "Bây giờ, nếu nghiệm của $x$ hơi khác một chút so với nghiệm thực $x_0$ (nói cách khác, nếu ta đặt điểm $D$ gần $B$ hoặc gần $C$ hơn một chút), thì nghiệm của $t$ cũng sẽ hơi khác một chút so với nghiệm thực $t_0$. Vì vậy, ta cần thử \"lắc\" các nghiệm để xem chúng có thực sự là nghiệm đúng hay không. Để làm điều này, chúng tôi đề nghị em thêm các độ dời nhỏ về thời gian và không gian (nhiễu loạn) $\\Delta t$ và $\\Delta x$, tức là thay vì $t_0$ và $x_0$, hãy thay $t_0 + \\Delta t$ và $x_0 + \\Delta x$ vào biểu thức chính thu được ở bước trước.",
+  "Viết lại biểu thức ở bước trước, bỏ qua tất cả các số hạng chứa các tích rất nhỏ, chẳng hạn $\\Delta t\\cdot\\Delta t$, $\\Delta t\\cdot\\Delta x$ và $\\Delta x\\cdot\\Delta x$.",
+  "Sử dụng kết quả ở bước trước, biểu diễn tỉ số giữa các độ dời nhỏ về thời gian và không gian $\\Delta t$ và $\\Delta x$, tức là biểu diễn đại lượng $\\Delta t/\\Delta x$.",
+  "Công việc cuối cùng của em trong nhiệm vụ này là tính lộ trình và tổng thời gian. Để làm điều này, hãy cho $\\Delta t/\\Delta x$ bằng không, và với sự trợ giúp của một số bước trước, em sẽ có thể tiếp tục để thu được $x_0$ và $t_0$."
+ ]
+}

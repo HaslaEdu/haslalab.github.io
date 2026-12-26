@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Une colline sphérique s'élève au-dessus d'une surface horizontale ; son profil est un quart de cercle de rayon $R$. Un petit palet de masse $m$ est posé au sommet de la colline et reçoit une vitesse initiale horizontale $v_0$ (figure 6). Le coefficient de frottement entre la colline et le palet dépend de l'angle $\\alpha$ selon la loi $\\mu = \\operatorname{tg}\\alpha$.\n{{fig:fig6}}",
+  "Au bout de combien de temps $\\tau$ le corps atteindra-t-il la surface horizontale s'il descend sans quitter la colline ?",
+  "Quel est le travail $A_{\\text{тр}}$ de la force de frottement jusqu'à cet instant ?",
+  "Pour quelles valeurs de $v_0$ le palet ne quittera-t-il pas la surface de la colline ?"
+ ],
+ "2": [
+  "Une suspension s'écoule dans un tube de section $S$ : un liquide entraînant avec lui de petits granules compressibles (figure 7). Dans la section où la pression est $p$, le volume d'un granule est $V$, et dans la section où la pression est réduite à $p - \\Delta p$, le volume d'un granule est $V + \\Delta V$. Le nombre de granules traversant toute section du tube par unité de temps est $\\nu$. Trouvez la masse de suspension $\\mu$ traversant le tube par unité de temps en régime d'écoulement stationnaire, s'il n'y a pas de frottement contre les parois du tube et si la vitesse du liquide et des granules est la même sur toute la section. Négligez la variation de la masse volumique du liquide.\n{{fig:fig7}}"
+ ],
+ "3": [
+  "Comme on le sait, à la pression atmosphérique, l'eau commence à geler, et la glace à fondre, à la température $t_0 = 0\\ ^\\circ\\mathrm{C}$. À des pressions supérieures à la pression atmosphérique, l'eau peut rester en phase liquide même à des températures plus basses. Une augmentation de la pression de $133\\ \\mathrm{atm}$ abaisse la température de fusion de la glace de $1\\ ^\\circ\\mathrm{C}$. Dans l'état initial, une masse d'eau $m_0 = 1\\ \\mathrm{kg}$ et une très petite quantité de glace sont en équilibre dans une enceinte adiabatique sous la pression $p_1 = 200\\ \\mathrm{atm}$. Au cours d'une transformation adiabatique, on diminue lentement la pression jusqu'à la pression atmosphérique, $p_0 = 1\\ \\mathrm{atm}$.",
+  "Trouvez la variation de la masse de glace $\\Delta m_{\\text{л}}$.",
+  "Trouvez la variation du volume du système eau + glace.",
+  "Quel travail le système fournit-il contre la pression extérieure lorsque celle-ci diminue de $p_1$ à $p_0$ ?",
+  "La capacité thermique massique de l'eau est $c_{\\text{в}} = 4.2\\ \\mathrm{J/g}$, celle de la glace $c_{\\text{л}} = 2.1\\ \\mathrm{J/g}$. La chaleur latente massique de fusion de la glace est $q = 336\\ \\mathrm{J/g}$. Masses volumiques de l'eau et de la glace à la pression atmosphérique : $\\rho_{\\text{в}} = 1\\ \\mathrm{g/cm^3}$, $\\rho_{\\text{л}} = 0.9\\ \\mathrm{g/cm^3}$.\n\nLa compressibilité de l'eau est $G = -\\frac{1}{V}\\frac{\\Delta V}{\\Delta P} = 5\\cdot 10^{-10}\\ \\mathrm{Pa^{-1}}$ ; la compressibilité de la glace est inférieure à celle de l'eau."
+ ],
+ "4": [
+  "Un circuit électrique (figure 8) est constitué de 2016 maillons composés de diodes et de résistances identiques. La caractéristique courant–tension d'une diode est représentée sur la figure 9 ; la tension vaut $U_d = 1\\ \\mathrm{V}$. La résistance de chaque résistance est $R = 1\\ \\Omega$. Une tension constante $U_0$ est appliquée à l'entrée du circuit.\n{{fig:fig8}}\n{{fig:fig9}}",
+  "Déterminez les intensités des courants traversant les diodes et les résistances pour la tension d'entrée $U_0 = 4.4\\ \\mathrm{V}$.",
+  "Tracez la caractéristique courant–tension du circuit (la dépendance du courant $I_0$ en fonction de $U_0$) dans l'intervalle de $0\\ \\mathrm{V}$ à $3\\ \\mathrm{V}$.",
+  "Déterminez la tension d'entrée $U_0$ pour laquelle le courant traversant le circuit vaut $I_0 = 14\\ \\mathrm{A}$."
+ ],
+ "5": [
+  "Dans le circuit électrique (figure 10), tous les éléments peuvent être considérés comme idéaux. Initialement, le condensateur de capacité $C$ n'est pas chargé. On ferme l'interrupteur $K$, puis, lorsque la vitesse de variation de l'énergie du condensateur atteint son maximum, on l'ouvre.\n{{fig:fig10}}",
+  "Trouvez la puissance $N$ développée par la source de tension continue à l'instant de l'ouverture de l'interrupteur.",
+  "Soit les résistances des résistors $R_1 = R_2 = R$. Dans ce cas, la vitesse de variation de l'énergie du condensateur atteint son maximum au bout de la durée $t_0 = CR\\ln\\sqrt{2}$ (cette durée peut être trouvée en résolvant l'équation différentielle correspondante, que vous n'avez pas besoin de résoudre). Déterminez la quantité de chaleur $Q$ dégagée dans le circuit pendant que l'interrupteur $K$ est fermé."
+ ]
+}

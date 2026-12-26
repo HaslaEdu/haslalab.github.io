@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Động cơ cảm ứng (hay động cơ không đồng bộ) là những động cơ điện đơn giản và tin cậy nhất. Chúng được cấp điện bằng dòng điện xoay chiều, và không có cổ góp, vành trượt hay chổi than. Chúng gồm một stato và một rôto (xem hình 1). Stato là một hệ cuộn dây cố định, tạo ra một từ trường quay trong mặt phẳng vuông góc với trục của động cơ. Rôto chỉ là một cái lồng, tức là một tập hợp các vòng kim loại kín gắn vào trục của động cơ. Từ trường quay do stato tạo ra gây ra dòng điện cảm ứng trong các vòng dây của lồng, các vòng này hoạt động như các lưỡng cực từ và tương tác với từ trường ngoài của stato. Kết quả là có một mômen lực tác dụng lên rôto, và rôto bắt đầu quay.\n{{fig:fig1}}\n\nTrong một mô hình đơn giản hóa (xem hình 2), ta giả sử vectơ cảm ứng từ $\\mathbf{B}$ do stato tạo ra quay trong mặt phẳng $x$ – $y$ với tốc độ góc không đổi $\\boldsymbol{\\Omega}$, và có độ lớn không đổi $\\mathbf{B}$. Trục của rôto theo phương $z$. Rôto được giả thiết là một cuộn dây phẳng có diện tích $A$, số vòng $N$, điện trở thuần $R$ và độ tự cảm $L$. Vectơ $\\mathbf{n}$ vuông góc với cuộn dây này cũng quay trong mặt phẳng $x$ – $y$.\n{{fig:fig2}}",
+  "**Chế độ hoạt động dừng**\n\nTrước hết ta nghiên cứu chế độ hoạt động dừng của động cơ, khi tốc độ góc $\\omega$ và mômen lực $T$ của nó không đổi. Như ta sẽ thấy, khi động cơ có tải, tốc độ góc $\\omega$ của nó trở nên nhỏ hơn $\\Omega$. Thuận tiện là đặc trưng độ lệch này bằng hệ số trượt\n$$s = \\frac{\\Omega - \\omega}{\\Omega},$$\nlà một số không thứ nguyên nằm giữa $0$ và $1$.\n\n**Chế độ hoạt động dừng với tải nhỏ**",
+  "Giả sử tải nhỏ, nên hệ số trượt $s \\ll 1$. Xác định giá trị trung bình theo thời gian của mômen lực $T$ do động cơ tạo ra như một hàm của hệ số trượt $s$. (Sử dụng các phép bỏ qua hợp lí.)",
+  "**Chế độ hoạt động dừng với tải bất kì**",
+  "Xác định mômen lực trung bình $T$ như một hàm của giá trị hệ số trượt $s$ bất kì nằm giữa $0$ và $1$.",
+  "Giả sử $\\frac{L\\Omega}{R} = 10$. Phác họa đồ thị của hàm $T(s)$.",
+  "Tìm mômen lực dừng cực đại $T_{\\max}$ và hệ số trượt tương ứng $s_0$.",
+  "**Hiệu suất**",
+  "Xác định hiệu suất $\\eta$ của động cơ như một hàm của hệ số trượt $s$. (Giả sử không có mất mát năng lượng do ma sát, bức xạ.)",
+  "**Tính ổn định**",
+  "Giả sử động cơ được nối với một thiết bị (tải) có đặc tuyến $T_l(\\omega)$ tuyến tính, tức là với tốc độ góc dừng $\\omega$ cần một mômen lực $T_l(\\omega) = K\\omega$, trong đó $K$ là một hằng số dương. Hãy xác định bằng đồ thị các điểm làm việc ổn định và không ổn định trên đồ thị $T(s)$ thu được ở câu c) với các giá trị $K$ khác nhau.",
+  "**Hệ số trượt âm**",
+  "Các giá trị hệ số trượt âm có ý nghĩa vật lí nào không? Nếu có, đó là gì? Nếu không, tại sao?"
+ ]
+}

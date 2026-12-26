@@ -72,7 +72,7 @@ def release(tag, cache={}):
 
 # GitHub keeps at most 1000 assets in one release: the translations in these folders go to one release per
 # language, pdf-x<folder>-<lang> (the PDF Worker's releaseTag() follows the same rule).
-SHARDED = {'ipho', 'apho'}
+SHARDED = {'ipho', 'apho', 'rupho', 'ruphox', 'ruphoy', 'physcup'}
 SHARD_LANGS = {'ES', 'PT', 'FR', 'DE', 'RU', 'ID', 'VI', 'ZH', 'JA', 'AR', 'HI', 'BN'}
 
 

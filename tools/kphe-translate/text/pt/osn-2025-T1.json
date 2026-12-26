@@ -1,0 +1,24 @@
+{
+ "1": [
+  "**Júpiter**\n\nEm 1995, uma sonda chamada *Galileo Atmospheric Probe* foi construída para estudar o planeta Júpiter. Até hoje, é a única sonda que já entrou na atmosfera de Júpiter, antes de ser finalmente destruída pela pressão extrema a uma profundidade $d$ abaixo da superfície de Júpiter. Sua missão era estudar diretamente a atmosfera de Júpiter, entre outras coisas para determinar a densidade do gás em Júpiter. Para simplificar os cálculos neste problema, considere Júpiter uma bola de gás homogênea de raio $R$. A massa da sonda é $m$.",
+  "Em função da densidade de Júpiter ($\\rho$), determine a energia potencial da sonda quando ela está dentro de Júpiter a uma distância $r$ do centro de Júpiter.",
+  "A sonda foi inicialmente liberada da nave-mãe Galileo, que orbitava Júpiter, e foi ajustada para entrar na superfície de Júpiter com velocidade $v_p$ formando um ângulo de $30^\\circ$ com a direção radial. Enquanto entrava em Júpiter, a sonda enviava continuamente dados de telemetria com o ângulo entre seu vetor velocidade e a direção radial apontando para o centro de Júpiter. Pouco antes de ser destruída, o ângulo recebido pelos cientistas foi $\\alpha = 45^\\circ$.",
+  "Determine a densidade de Júpiter.",
+  "Uma pesquisa posterior sobre a estrutura de Júpiter foi realizada em 2016, com o envio de outra sonda chamada Juno. Um de seus objetivos era estudar a distribuição de massa de Júpiter. Seus resultados mostraram que Júpiter é formado por um núcleo sólido de raio $R_s$, fora do qual há gás até a superfície de Júpiter. A distribuição de densidade é a seguinte.\n$$\\rho(r) = \\begin{cases} \\rho_s & 0 < r < R_s \\\\ \\rho_g\\left(1 - \\dfrac{r}{R}\\right) & R_s < r < R \\end{cases}$$\nObserve que a densidade do gás de Júpiter agora não é uniforme, mas diminui com a distância ao centro de Júpiter.",
+  "Determine a massa total de Júpiter.",
+  "Para simplificar o cálculo, neste item tome $R_s = R/2$. Determine o campo gravitacional à distância $r$. Considere todas as regiões."
+ ],
+ "2": [
+  "**Haste e projétil**\n\nUma haste fina homogênea $AB$ de massa $m_1$ e comprimento $L$ está pendurada livremente com sua extremidade $A$ em um pivô liso no ponto $O$. A haste pode girar em um plano vertical. Inicialmente, a haste está pendurada para baixo. Um projétil de massa $m_2$, movendo-se com velocidade horizontal $v$, atinge a haste de tal modo que, após a colisão, o projétil fica cravado na haste e a força horizontal do pivô $O$ sobre a haste logo após a colisão é nula. O ângulo $\\theta$ é o ângulo entre a vertical para baixo (a posição inicial da haste) e o sistema (haste e projétil) após a colisão. Quando o ponto $B$ está em seu ponto mais alto, o sistema se solta do pivô. A aceleração da gravidade $g$ aponta para baixo.\n{{fig:fig2}}",
+  "Determine as forças horizontal e vertical exercidas pelo pivô sobre o sistema (haste e projétil) em função de $\\theta$, em termos de todas as grandezas mencionadas acima.",
+  "No instante em que o ponto $B$ está em sua posição mais alta, antes de o sistema sair do pivô $O$, a velocidade angular do sistema é $\\omega_1$. Escreva o valor de $\\omega_1$ em termos das grandezas acima.",
+  "O sistema então se solta do pivô no instante $t = 0$. Determine as coordenadas do ponto $B$ $(x_B(t), y_B(t))$ em função do tempo $t$."
+ ],
+ "3": [
+  "**Caixa-d'água**\n\nUma caixa-d'água (um grande reservatório de torre) contém água de volume total $V$, e $\\rho_w$ é a densidade da água. Dentro da caixa há um pequeno corpo de volume $v$ e densidade $\\rho_m$ (veja a figura). A caixa com seu conteúdo está sobre a superfície de uma mesa estável. Considere a aceleração da gravidade constante, $g$, e a massa da caixa pequena o suficiente para ser desprezada.\n{{fig:fig3}}",
+  "Por causa de $\\rho_m$, o pequeno corpo tem uma aceleração para cima causada pelo empuxo. Determine o empuxo sobre o pequeno corpo e calcule o módulo de sua aceleração. Despreze a viscosidade. Expresse os resultados em termos de $\\rho_m$, $\\rho_w$ e de outras grandezas necessárias.",
+  "O movimento do pequeno corpo para cima desloca parte da água para baixo, de modo que tanto o centro de massa da água quanto o centro de massa de todo o sistema também se movem. Calcule o módulo e o sentido da aceleração do centro de massa de todo o sistema.",
+  "Determine o módulo e o sentido da força gravitacional total que atua sobre todo o sistema.",
+  "Determine a força normal exercida pela superfície da mesa sobre a caixa."
+ ]
+}

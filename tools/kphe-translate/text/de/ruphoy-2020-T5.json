@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Jüngste Fortschritte in der Nanotechnologie haben es ermöglicht, „künstliche Atome“, die sogenannten Quantenpunkte, herzustellen. Das sind Strukturen von Nanometergröße, die dank ihrer optischen und elektronischen Eigenschaften vielfältige Anwendungen haben: von Quantencomputern und Solarzellen bis zur Bildgebung lebender Zellen. In dieser Aufgabe wird ein Modell der Bewegung von Elektronen in einem Quantenpunkt betrachtet.\n\nBetrachten Sie die Bewegung zweier Elektronen (Masse $m$, Ladung $q = -e$) in einer Ebene senkrecht zu den Feldlinien eines homogenen Magnetfeldes mit der Flussdichte $\\vec B = B\\vec k$. Die Elektronen können als Massenpunkte angesehen werden, zwischen denen nur die Coulomb-Wechselwirkung besteht. Relativistische Effekte können vernachlässigt werden.\n\nZum Anfangszeitpunkt mögen sich die Elektronen im Abstand $d$ voneinander befinden. Den Elektronen werden Geschwindigkeiten erteilt, die betragsmäßig gleich, aber entgegengesetzt gerichtet sind, sodass sich der Abstand zwischen ihnen bei der weiteren Bewegung nicht ändert.\n{{fig:fig1}}",
+  "Wie groß ist der kleinstmögliche Abstand $d_{\\mathrm{min}}$ zwischen den Elektronen, bei dem die oben beschriebene Bewegung möglich ist?",
+  "Bestimmen Sie die Geschwindigkeit $v_{\\mathrm{m}}$, die den Elektronen erteilt werden muss, damit bei ihrer Bewegung der in A1 gefundene Abstand $d_{\\mathrm{min}}$ zwischen ihnen erhalten bleibt.",
+  "Betrachten Sie nun den Fall, dass zum Anfangszeitpunkt nur einem Elektron eine Geschwindigkeit $v_0$ erteilt wird, und zwar so, dass sich der Abstand zwischen den Elektronen nicht ändert und gleich $d_1 = 2\\sqrt[3]{\\frac{m}{4\\pi\\varepsilon_0 B^2}}$ bleibt.\n{{fig:fig2}}",
+  "Bestimmen Sie die Winkelgeschwindigkeit $\\omega$ des Schwerpunkts während der Bewegung der Elektronen.",
+  "Bestimmen Sie die Zeit, nach der die Beträge der Geschwindigkeiten der beiden Elektronen zum ersten Mal gleich werden.",
+  "Kehren wir zum Modell aus Teil A zurück. Die Elektronen befinden sich im Abstand $d$ voneinander, und ihnen werden entgegengesetzte Geschwindigkeiten $v_0$ erteilt.",
+  "Leiten Sie einen Ausdruck für die kinetische Energie eines Elektrons $K = K(m, v_r, \\omega, r)$ her, wobei $v_r = \\frac{\\mathrm{d}r}{\\mathrm{d}t}, \\omega = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$, und $r$ und $\\theta$ die Lage des Elektrons im Schwerpunktsystem angeben.",
+  "Bestimmen Sie die zeitliche Ableitung des Drehimpulses $\\frac{\\mathrm{d}L}{\\mathrm{d}t}$ während der Bewegung der Elektronen.",
+  "Bestimmen Sie ein Bewegungsintegral für den betrachteten Fall, d. h. bestimmen Sie eine Funktion $J$, für die $\\frac{\\mathrm{d}J}{\\mathrm{d}t} = 0$ gilt.\n\n**Tipp:** Erinnern Sie sich an die Unterrichtsstunden im Juni.",
+  "Schreiben Sie die Gesamtenergie des Elektrons in der Form $E = K(v_r) + U(r)$. Drücken Sie sie durch $J$, $e$, $B$, $r$ und physikalische Konstanten aus.",
+  "Skizzieren Sie den Graphen von $U(r)$ und geben Sie seine charakteristischen Merkmale an.",
+  "Entwickeln Sie die Funktion $U(r)$ in der Nähe der besonderen Punkte aus Teil C5 in eine Taylorreihe bis zum ersten nichttrivialen Glied. Skizzieren Sie anhand der Entwicklung die Bahn von Elektronen, denen zusätzlich zur Geschwindigkeit der Kreisbewegung $v_0$ eine kleine radiale Geschwindigkeitskomponente $v_{r0}$ erteilt wurde.\n{{fig:fig3}}"
+ ]
+}

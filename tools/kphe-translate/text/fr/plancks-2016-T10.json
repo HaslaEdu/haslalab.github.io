@@ -1,0 +1,14 @@
+{
+ "10": [
+  "On considère un récipient contenant un gaz parfait à la température $T$ et à la pression $P$ ; sur une portion de la surface du récipient se trouvent $N_0$ centres d'adsorption, le nombre de ces centres d'adsorption étant très petit par rapport au nombre total de particules ; les particules adsorbées restent localisées, sans translation, et l'extraction d'une particule d'un centre d'adsorption vers la phase gazeuse nécessite l'énergie $\\varepsilon$. On considère que dans la phase gazeuse les particules se comportent comme des points matériels de masse $M$ (c'est-à-dire qu'elles n'ont que des degrés de liberté de translation), et que dans la phase adsorbée les particules se comportent comme des oscillateurs harmoniques isotropes de fréquence $\\omega$.\nÀ l'équilibre, lorsqu'une petite partie des particules est adsorbée et que le reste se trouve en phase gazeuse, on définit le *taux de recouvrement* par la relation\n\n$$\\theta(T, P) \\equiv \\frac{\\langle N_a\\rangle}{N_0},$$\n\noù $N_0$ est le nombre de centres d'adsorption et $\\langle N_a\\rangle$ le nombre moyen de particules adsorbées.",
+  "Si l'on considère que le système gazeux est un réservoir de particules pour le système adsorbé (c'est-à-dire que le système des particules adsorbées est dans des conditions grand-canoniques), on demande de déterminer :",
+  "le potentiel chimique de la phase gazeuse, considérée dans des conditions canoniques, mais exprimé en fonction de la température et de la pression, $\\mu(T, P)$ ;",
+  "le nombre moyen grand-canonique de particules adsorbées $\\langle N_a\\rangle(T; N_0)$, en fonction du potentiel chimique imposé par la phase gazeuse ;",
+  "le taux de recouvrement $\\theta(T, P)$, obtenu à partir des résultats précédents.",
+  "Si l'on considère le formalisme canonique, où les deux sous-systèmes ont respectivement $N_g$ et $N_a$ particules, on demande d'obtenir le taux de recouvrement en passant par les étapes suivantes :",
+  "l'établissement du potentiel chimique canonique de la phase gazeuse $\\mu_g(T, V, N_g)$ et $\\mu_g(T, P)$ ;",
+  "l'établissement du potentiel chimique canonique du système adsorbé $\\mu_a(T, N_a; N_0)$ ;",
+  "à l'aide de la condition d'équilibre chimique entre les deux sous-systèmes $\\mu_g = \\mu_a$, en déduire le taux de recouvrement $\\theta(T, P)$ ;",
+  "on demande de montrer que les deux méthodes (grand-canonique et canonique) conduisent à des résultats identiques."
+ ]
+}

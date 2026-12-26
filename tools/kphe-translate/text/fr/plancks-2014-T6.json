@@ -1,0 +1,12 @@
+{
+ "6": [
+  "On sait cloner des moutons, mais peut-on cloner un état quantique inconnu ?\n\nImaginez qu'une amie vous donne une particule dans l'état $|\\psi\\rangle$ sans vous dire quel est cet état. Vous voulez faire une copie fidèle de cet état, c'est-à-dire obtenir une autre particule exactement dans le même état. L'autre particule est initialement dans un état $|s\\rangle$ indépendant de $|\\psi\\rangle$.\n\nSupposez d'abord que vous disposez d'une machine à copier quantique décrite par une évolution temporelle unitaire $U$, qui agit de la manière suivante sur les deux particules :\n\n$$U(|\\psi\\rangle_1|s\\rangle_2) = |\\psi\\rangle_1|\\psi\\rangle_2 \\tag{7}$$\n\noù les indices se rapportent respectivement aux particules 1 et 2. De même, si votre amie vous avait donné l'état $|\\phi\\rangle$, l'action de la machine à copier serait\n\n$$U(|\\phi\\rangle_1|s\\rangle_2) = |\\phi\\rangle_1|\\phi\\rangle_2 \\tag{8}$$\n\nRemarque : vous pouvez répondre aux questions 5 et 6 sans connaître la réponse aux questions 1-4.",
+  "Quel est le produit scalaire de $|\\psi\\rangle_1|\\psi\\rangle_2$ et $|\\phi\\rangle_1|\\phi\\rangle_2$ ?",
+  "Quel est le produit scalaire de $U(|\\psi\\rangle_1|s\\rangle_2)$ et $U(|\\phi\\rangle_1|s\\rangle_2)$ ?",
+  "D'après les égalités ci-dessus, il est clair que les produits scalaires des questions 1 et 2 doivent être égaux.",
+  "Quelles contraintes cela impose-t-il à $|\\psi\\rangle$ et $|\\phi\\rangle$ ?",
+  "Quelles en sont les conséquences pour le clonage d'états quantiques inconnus ?",
+  "On peut aussi essayer de cloner des états à l'aide de processus non unitaires, y compris des mesures. La première idée qui vient à l'esprit est de mesurer l'état de la particule que l'on veut cloner, puis de préparer plusieurs autres particules dans ce même état. En considérant des particules de spin 1/2, montrez que cela fonctionne, ou expliquez pourquoi cela ne fonctionne pas.",
+  "Montrez que si le clonage quantique était possible, il serait possible de communiquer plus vite que la lumière.\nIndication : considérez une paire dite de Bell, formée de deux particules de spin 1/2 dans l'état $(|{\\uparrow}\\rangle|{\\downarrow}\\rangle - |{\\downarrow}\\rangle|{\\uparrow}\\rangle)/\\sqrt{2}$. Alice (sur Terre) possède l'une des particules, et Bob (sur une planète située à des années-lumière) l'autre."
+ ]
+}

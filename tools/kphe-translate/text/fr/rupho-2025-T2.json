@@ -1,0 +1,40 @@
+{
+ "1": [
+  "Depuis le point $A$, situé sur une rive d'une rivière de largeur $l$, un petit bateau à moteur traverse vers la rive opposée. Les rives de la rivière sont parallèles entre elles. La vitesse du courant est partout la même et égale à $u$. Sur la rive opposée, sur la même perpendiculaire aux rives que le point $A$, se trouve le point $B$. La vitesse du bateau par rapport à l'eau est de norme constante et égale à $2u$, et son vecteur est perpendiculaire à la droite $BC$ pendant toute la traversée, où $C$ est le centre du bateau. À un certain instant $t_1$, la vitesse du bateau par rapport à la rive est perpendiculaire à la ligne de la rive.\n{{fig:fig1}}",
+  "Dans quel sens le bateau a-t-il commencé à se déplacer depuis le point $A$ : vers l'aval ou vers l'amont ? Justifiez votre réponse.",
+  "Trouvez l'angle $\\angle ABC$ à l'instant $t_1$.",
+  "À quelle distance du point $B$ se trouvera le bateau lorsqu'il atteindra la rive opposée ?",
+  "À quelle distance du point $B$ se trouvera le bateau à l'instant $t_1$ ?",
+  "Trouvez le rayon de courbure de la trajectoire du bateau dans le référentiel de la rive dans deux cas : a) au moment du départ du point $A$ ; b) à l'instant $t_1$."
+ ],
+ "2": [
+  "Sur la surface horizontale rugueuse d'une table se trouve un système constitué d'un prisme de masse $m$ muni d'une poulie légère, et d'un bloc de masse $M = 2m$ (voir la figure). La surface latérale du prisme est lisse, et l'angle entre la face sur laquelle repose le bloc et la surface de la table est $\\alpha$ ($\\sin\\alpha = 3/5$). Un fil léger inextensible est attaché au bloc et passe sur la poulie ; une force horizontale $F$ est appliquée à son autre extrémité. On sait que l'accélération du prisme ne dépend pas de la valeur de cette force.\n{{fig:fig2}}",
+  "Déterminez les valeurs possibles du coefficient de frottement $\\mu$ entre le prisme et la surface de la table.",
+  "Pour chacune des valeurs de $\\mu$ obtenues au point 1, trouvez l'accélération du prisme $a$.",
+  "L'accélération de la pesanteur est $g$. La partie inclinée du fil est parallèle à la face latérale gauche du prisme. Il n'y a pas de frottement dans l'axe de la poulie."
+ ],
+ "3": [
+  "Dans un récipient cylindrique placé verticalement dans le champ de pesanteur, un gaz parfait monoatomique est enfermé sous un piston horizontal massif de masse $m = 100\\ \\mathrm{kg}$. Au-dessus du piston, c'est le vide. Le piston est en équilibre et peut se déplacer le long des parois du récipient pratiquement sans frottement. On bloque le piston dans cette position d'équilibre, puis on pose sur lui une masse marquée de masse $M$. On libère ensuite le piston. Au cours du mouvement ultérieur du piston avec la masse marquée, sa distance minimale $h_{\\min}$ au fond du récipient est deux fois plus petite que la distance initiale $h_0 = 1.0\\ \\mathrm{m}$. Déterminez :",
+  "la masse de la masse marquée $M$ ;",
+  "la norme de l'accélération maximale $a_{\\max}$ du piston avec la masse marquée au cours du mouvement ;",
+  "la norme de la vitesse maximale $v_{\\max}$ du piston avec la masse marquée au cours du mouvement.",
+  "Au bout d'un long moment, le piston s'est arrêté. Trouvez la distance $h$ au fond du récipient à laquelle se trouvera le piston dans le nouvel état d'équilibre thermodynamique.",
+  "La capacité thermique du récipient et du piston est négligeable, et il n'y a pas de transfert thermique vers le milieu extérieur. Pendant que le piston se déplace de sa position initiale jusqu'à son premier arrêt, les transformations du gaz peuvent être considérées comme quasi statiques. La masse du gaz est bien inférieure à la masse du piston. Prenez l'accélération de la pesanteur égale à $g = 10\\ \\mathrm{m/s^2}$."
+ ],
+ "4": [
+  "Dans une plaque plane mince non conductrice, on a découpé cinq figures de formes et de tailles différentes. Chacune d'elles a été chargée avec une densité surfacique de charge constante, positive et la même pour toutes les figures.\n\nLa première figure est un carré de côté $2a$ dont on a découpé, à l'un des coins, un carré de côté $a$ (voir la figure 1). La norme du champ électrique créé au point $O$ par les charges situées à la surface de cette figure est $E_0$.\n{{fig:fig4a}}",
+  "Que vaut le rapport $E'/E_0$, où $E'$ est la norme du champ électrique créé au point $O'$ par la deuxième figure chargée, qui a la forme d'un carré de côté $2\\lambda a$ dont on a découpé, à l'un des coins, un carré de côté $\\lambda a$ (figure 2) ? $\\lambda$ est un certain nombre positif.\n{{fig:fig4b}}",
+  "Déterminez la norme et la direction du vecteur champ électrique $\\vec E_A$ créé au point $A$ par la troisième figure chargée, qui est un carré de côté $8a$ dont on a découpé, à l'un des coins, un carré de côté $a$ (figure 3). Exprimez la norme de $\\vec E_A$ en fonction de $E_0$.\n{{fig:fig4c}}",
+  "Déterminez la norme et la direction du vecteur champ électrique $\\vec E_B$ créé au point $B$ par la quatrième figure chargée, qui a la forme d'un quart d'anneau (figure 4) de rayon intérieur $a$ et de rayon extérieur $2a$. Exprimez la norme de $\\vec E_B$ en fonction de $E_0$.\n{{fig:fig4d}}",
+  "Déterminez la norme et la direction du vecteur champ électrique $\\vec E_C$ créé au point $C$ par la cinquième figure chargée, qui a la forme d'un trapèze (figure 5) dont une base vaut $a$ et l'autre $2a$. Exprimez la norme de $\\vec E_C$ en fonction de $E_0$. Les angles adjacents à la grande base du trapèze sont indiqués sur la figure.\n{{fig:fig4e}}",
+  "Les points $O$, $O'$, $A$, $B$ et $C$ se trouvent dans le même plan que la figure correspondante."
+ ],
+ "5": [
+  "Dans un circuit électrique infini, dont un fragment du schéma est représenté sur la figure, chaque maille triangulaire contient trois sources de même résistance interne $r$ mais de f.é.m. différentes ($\\mathscr{E}$, $2\\mathscr{E}$ et $3\\mathscr{E}$), et la polarité des sources de même f.é.m. alterne périodiquement (voir la figure).\n{{fig:fig5}}",
+  "Quelles sont les différences de potentiel $(\\varphi_+ - \\varphi_-)$ entre les bornes plus et moins de chaque source de ce circuit ?",
+  "Déterminez les intensités des courants traversant toutes les sources de ce circuit.",
+  "Quelle résistance $R_1$ un ohmmètre indiquera-t-il lorsqu'il est branché aux bornes plus et moins d'une source de f.é.m. $\\mathscr{E}$ de ce circuit ? Quelles résistances $R_2$ et $R_3$ l'appareil indiquera-t-il si l'on fait de même avec les sources $2\\mathscr{E}$ et $3\\mathscr{E}$ respectivement ? Les indications de l'ohmmètre dépendront-elles de la polarité de son branchement ?",
+  "On remplace l'une des sources de f.é.m. $2\\mathscr{E}$ par une autre source de f.é.m. $\\mathscr{E}$ et de résistance interne $r/2$. Quelle sera alors l'intensité $I$ du courant traversant la source remplacée ?",
+  "Considérez les grandeurs $\\mathscr{E}$ et $r$ comme connues. La résistance des fils de connexion peut être négligée."
+ ]
+}

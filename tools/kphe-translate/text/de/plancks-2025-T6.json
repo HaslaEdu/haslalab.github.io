@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Wir betrachten, wie an einem Ende einer sehr langen Kette, die anfangs auf einem Tisch aufgehäuft liegt, mit einer konstanten Kraft $F$ gezogen wird, wie in der Abbildung dargestellt. Zu Beginn wird ein sehr kurzes Stück der Länge $x_0$ in Ruhe senkrecht gehalten. Die Kette unterliegt der Erdanziehung mit der konstanten Beschleunigung $g$.\n\nDie Kette besteht aus Gliedern, deren Länge und Masse infinitesimal klein sind, sodass sie als kontinuierliches System mit der homogenen Längendichte $\\lambda$ (Masse pro Länge) behandelt werden kann. Vernachlässige die Höhe und die horizontale Ausdehnung des Haufens auf dem Tisch.\n\n{{fig:fig6}}",
+  "Leite die gewöhnliche Differentialgleichung für die Geschwindigkeit $v$ des aufsteigenden Kettenstücks als Funktion seiner Höhe $x$ her ($1$ Punkt) und löse sie, um den Ausdruck ($2$ Punkte)\n\n$$v = \\sqrt{\\frac{F}{\\lambda}\\left(1 - \\frac{x_0^2}{x^2}\\right) - \\frac{2}{3}gx_0\\left(\\frac{x}{x_0} - \\frac{x_0^2}{x^2}\\right)}$$\n\nzu erhalten.\n\nHinweis: Zum Lösen der Gleichung kann ein integrierender Faktor $\\mu(x)$ nötig sein.",
+  "Bestimme die maximale Höhe $x_{\\max}$ der Kette, die mit der wirkenden Kraft erreicht werden kann.",
+  "Erkläre, warum $x_{\\max}$ größer ist als die Gleichgewichtshöhe $x_{\\mathrm{eq}} = F/(\\lambda g)$, bei der die Kraft $F$ der Gewichtskraft der Kette das Gleichgewicht hält.",
+  "Nimm in den übrigen Abschnitten an, dass die Anfangshöhe $x_0$, bei der das Ziehen beginnt, viel kleiner als die Gleichgewichtshöhe ist, d. h. $x_0 \\ll x_{\\mathrm{eq}}$.",
+  "Bestimme $x(t)$ für Zeitskalen, die viel größer als $x_0\\sqrt{\\lambda/F}$ sind, bis zu dem Zeitpunkt, an dem das Ende der Kette seine maximale Höhe erreicht.",
+  "Bestimme die Geschwindigkeit des absinkenden Kettenstücks als Funktion von $x$, nachdem die Kette ihre maximale Höhe $x_{\\max}$ erreicht hat.",
+  "Berechne die minimale Höhe $x_{\\min}$, die das senkrechte Kettenstück während des Absinkens erreicht.\n\nHinweis: Die Gleichung\n\n$$\\frac{3}{2} - \\xi + \\log\\left(\\frac{2\\xi}{3}\\right) = 0$$\n\nhat zwei Lösungen, $\\xi_0 = 3/2$ und $\\xi_1 \\approx 0.625$.",
+  "Skizziere näherungsweise den Graphen von $x(t)$ für ein Zeitintervall, das mehrere Zyklen wie in den vorigen Fragen beschrieben umfasst."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "7": [
+  "Estamos analisando um ciclo de Carnot (ciclo termodinâmico adiabático-isotérmico) com um gás de van der Waals (vdW) como substância de trabalho.\nNo ponto inicial (1), o gás tem temperatura reduzida $T_1^r = 1.5$ e volume (específico) reduzido $v_1^r = 1$. Na primeira etapa, o gás é expandido (isotermicamente) até o dobro do volume inicial, e o ponto final da etapa adiabática seguinte está sobre a isoterma crítica. A capacidade térmica específica (a volume constante) é dada por $\\frac{C_V}{n} = 3R$, portanto $c_V = 3$.\n\n*Dica:*\nA equação do gás de vdW é dada por $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, onde $a$ dá a atração média entre as partículas e $b$ é o volume de um mol de partículas. Ele é caracterizado pelo ponto crítico de coordenadas $(p_k, v_k, T_k)$, onde $T_k = \\frac{8a}{27Rb}$, $p_k = \\frac{a}{27b^2}$ e $v_k = 3b$. As grandezas reduzidas são dadas por $T^r = \\frac{T}{T_k}$, $p^r = \\frac{p}{p_k}$ e $v^r = \\frac{v}{v_k}$.",
+  "Para um processo adiabático com um gás de vdW, vale a seguinte relação entre a temperatura $T$ e o volume específico $v$:\n$$T^{c_v}(v - b) = \\mathrm{const} \\tag{1}$$\nExpresse essa equação *e* a equação de vdW somente em função das grandezas reduzidas.",
+  "Calcule explicitamente as grandezas reduzidas em cada ponto do ciclo.",
+  "Esboce o processo *qualitativamente* no diagrama $pv$ abaixo. O ponto crítico $k$ sobre a isoterma crítica $T_k$, junto com outras isotermas, já está traçado.\n\n{{fig:fig7}}",
+  "Nos itens a seguir, calcule com as grandezas *não reduzidas*:",
+  "Deduza as fórmulas das quantidades de calor (específicas) trocadas em cada etapa.\n*Dica:* A diferencial da energia interna (específica) do gás de vdW é dada por: $du = c_V RT + \\frac{a}{v^2}dv$. Use a primeira lei da termodinâmica.",
+  "Dê uma fórmula para o rendimento do ciclo termodinâmico somente em função dos volumes específicos $v_i$ e das temperaturas $T_i$ dos vértices.\nMostre que esse rendimento é igual ao rendimento de um ciclo de Carnot que opera com o *gás ideal* entre a mesma diferença de temperatura."
+ ]
+}

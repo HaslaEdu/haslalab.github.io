@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Các sợi làm bằng cao su đàn hồi có thể bị kéo dãn tới độ dài $l$ lớn hơn nhiều so với độ dài $l_0$ ở trạng thái không biến dạng. Đối với các loại cao su như vậy, thể tích toàn phần của sợi được giữ không đổi.",
+  "Biểu diễn diện tích tiết diện $S$ của sợi như vậy ở trạng thái biến dạng qua độ dài $l$ của nó và các kích thước ban đầu $l_0$, $S_0$.",
+  "Với các biến dạng nhỏ của một vật liệu đàn hồi, lực kéo $F$ và độ biến dạng $x$ liên hệ với nhau theo định luật Hooke $F = k_0x$, trong đó độ cứng $k_0 = E_0S_0/l_0$ và $E_0$ là suất Young của cao su. Tuy nhiên, với các biến dạng không nhỏ (có thể lớn, $l \\gg l_0$) của cao su đàn hồi, định luật Hooke được thay bằng một định luật phi tuyến, $F(l) = a + \\frac{b}{l}$ (ở đây không xét sự vi phạm định luật này ở các giá trị rất lớn của $l$). Biểu diễn các hằng số $a$ và $b$ theo $l_0$, $S_0$ và $E_0$.",
+  "Giả sử một sợi như vậy được kéo dãn bởi một lực nào đó tới độ dài $l$. Một thay đổi nhỏ $\\Delta F$ của lực kéo dẫn đến một thay đổi nhỏ của độ dài $\\Delta l \\ll l$. Biểu diễn $\\Delta F$ theo $l$, $l_0$, $S_0$, $E_0$ và $\\Delta l$.",
+  "Giả sử một vật nhỏ được gắn vào một đầu của sợi và hệ được cho quay quanh đầu kia của sợi. Trong trường hợp vật chuyển động tròn, biểu diễn độ dài $l$ của sợi qua $l_0$, $S_0$, $E_0$ và động năng $K$ của vật (có thể bỏ qua động năng của sợi và trọng lực).",
+  "Hãy phân tích chuyển động hơi lệch khỏi chuyển động tròn của vật. Mô tả chuyển động của hệ bằng độ thay đổi độ dài của sợi $r(t) = l(t) - l(0)$, vận tốc xuyên tâm $v_r(t)$ và vận tốc tiếp tuyến $v_t(t)$ của vật (các thành phần lần lượt song song và vuông góc với sợi). Các giá trị ban đầu của các đại lượng này được kí hiệu là $L \\equiv l(0)$, $V_r \\equiv v_r(0)$ và $V_t \\equiv v_t(0)$. Các giá trị $L$ và $V_t$ được chọn sao cho nếu vận tốc xuyên tâm ban đầu bằng không thì chuyển động sẽ là chuyển động tròn. Viết hai phương trình độc lập liên hệ $r(t)$, $v_r(t)$ và $v_t(t)$ với nhau (sử dụng thêm khối lượng $m$ của vật, cùng với các tham số $L$, $V_r$, $V_t$, $l_0$, $S_0$, $E_0$).",
+  "Tìm hệ thức giữa $r(t)$ và $v_r(t)$ (chứa thêm các tham số $m$, $L$, $V_r$, $V_t$, $l_0$, $S_0$, $E_0$) với giả thiết $|r| \\ll L$, và tìm chu kì $T$ của các dao động nhỏ của $r(t)$. Rút gọn biểu thức của $T$ khi $L \\gg l_0$."
+ ]
+}

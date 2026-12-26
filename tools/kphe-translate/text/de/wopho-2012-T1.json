@@ -1,0 +1,25 @@
+{
+ "1": [
+  "In dieser Aufgabe untersuchen wir verschiedene Aspekte einer hypothetischen aerostatischen Flugmaschine, die wir elektrostatischen Ballon nennen wollen. Die Idee ist, eine elektrisch leitende Metallfolie zu einer Kugel mit dem Radius $R$ zu formen (betrachte die Folie als praktisch masselos und hinreichend stabil). Anschließend wird sie vollständig evakuiert, und um den Atmosphärendruck auszugleichen, wird der Ballon mit einer geeigneten elektrostatischen Ladung $Q$ aufgeladen. Der Auftrieb entsteht nach dem archimedischen Prinzip genau wie bei einem gewöhnlichen Heißluftballon, und die Maschine kann eine Nutzlast der Masse $M$ tragen.\\n\\n**Aufgaben**\\n\\nUm die volle Punktzahl zu erhalten, begründe deine Antworten knapp.",
+  "Bestimme für einen Ballon mit dem Radius $R$ und der Gesamtladung $Q$",
+  "die Flächenladungsdichte $\\sigma$,",
+  "das elektrische Feld $\\mathbf{E}(\\mathbf{r})$ im gesamten Raum,",
+  "das Potential $V$ gegenüber dem Unendlichen,",
+  "die Energie $W$, die zum Aufladen der Kugel erforderlich ist.",
+  "Nimm die Permittivität der umgebenden Luft als eins an.",
+  "Bestimme, welche Flächenladungsdichte $\\sigma$ den Atmosphärendruck $P$ genau ausgleicht. Du kannst wie folgt vorgehen:",
+  "Betrachte ein kleines Flächenstück auf einer beliebigen geladenen leitenden Oberfläche. Zeige, dass das effektive elektrische Feld, das auf das Flächenstück wirkt,\\n\\n$$\\mathbf{E}_{\\mathrm{effective}} = \\frac{1}{2}(\\mathbf{E}_+ + \\mathbf{E}_-)$$\\n\\nist, wobei $\\mathbf{E}_+$ und $\\mathbf{E}_-$ die elektrischen Felder unmittelbar oberhalb bzw. unterhalb der leitenden Oberfläche sind. (Hinweis: Behandle das vom kleinen Flächenstück erzeugte elektrische Feld und das von allen übrigen Ladungen erzeugte Feld getrennt.)",
+  "Bestimme, welches $\\sigma$ erforderlich ist, damit die nach außen treibende elektrostatische Kraft den nach innen drückenden Atmosphärendruck ausgleicht.",
+  "Wir berücksichtigen nun, dass Luft eine kleine, aber von null verschiedene Leitfähigkeit $s$ besitzt (der Kehrwert des spezifischen Widerstands $\\rho = 1/s$), wodurch sich der Ballon mit der Zeit entlädt.",
+  "Der Ballon wird anfangs mit $Q_0$ aufgeladen und dann sich selbst überlassen. Bestimme, wie sich seine Ladung mit der Zeit entwickelt, $Q = Q(t)$.",
+  "Angenommen, wir bauen ein Ladegerät ein, das die Entladung durch die Luft ausgleicht und die Ladung konstant auf $Q_0$ hält. Welche Leistung $\\Pi$ nimmt es auf? Drücke sie als Funktion allein des Ballonradius $R$ aus.",
+  "Der ganze Zweck des Ballons ist es, eine Nutzlast der Masse $M$ zu tragen (vernachlässige in dieser Aufgabe die Masse des Ballons selbst). Bestimme, wie die folgenden Größen von $M$ abhängen:",
+  "die Gesamtladung $Q$,",
+  "die Energie $W$ [siehe Aufgabe 1.(d)],",
+  "die Leistung $\\Pi$ [Aufgabe 3.(b)].",
+  "Betrachte einen gewöhnlichen Heißluftballon. Nimm an, er sei kugelförmig. Ein Gasbrenner heizt die Luft auf, sodass ihre Dichte im Inneren des Ballons abnimmt und die archimedische Kraft für Auftrieb sorgt. Schätze mit physikalischen Überlegungen und praktischen Gesichtspunkten ab, wie die erforderliche Brennerleistung von der Nutzlast der Masse $M$ abhängt. Nimm an, dass das Volumen der Masse $M$ nicht zur Auftriebskraft beiträgt. Beurteile, welche Technologie sich besser zum Fliegen eignet. Jede fundierte Antwort wird gewertet.",
+  "In der Praxis ist zu erwarten, dass der elektrostatische Ballon nicht vollkommen dicht ist. Folglich füllt sich das Vakuum im Inneren langsam mit Luft aus der Atmosphäre. Wir können die Situation modellieren, indem wir uns vorstellen, dass der Ballon winzige Löcher mit einer Gesamtfläche $S \\ll R^2$ hat. Nimm an, dass das Volumen der Masse $M$ nicht zur Auftriebskraft beiträgt.",
+  "Der Atmosphärendruck sei $P_1$ und der Druck im Inneren des Ballons $P_2 \\ll P_1$. Bestimme die Geschwindigkeit $v_2$ des Gases, wenn es durch ein winziges Loch in der Oberfläche in den Ballon eintritt. Die Temperatur der Atmosphäre ist $T_1$, der Adiabatenexponent $\\gamma$, die molare Masse $\\mu$. [Hinweise: Verwende die Bernoulli-Gleichung (Energieerhaltung für ein Fluidelement). Nimm an, dass das Gas so schnell strömt, dass es keine Zeit hat, Wärme mit der Umgebung auszutauschen.]",
+  "Wir bauen eine Pumpe ein, die den Druck im Ballon auf $P_2 \\ll P_1$ hält. Bestimme die von dieser Pumpe aufgenommene Leistung und drücke sie als Funktion der Nutzlast $M$ aus. Nimm an, dass die Lochgröße der Pumpe gleich $S$ ist und $P_2 = 0$."
+ ]
+}

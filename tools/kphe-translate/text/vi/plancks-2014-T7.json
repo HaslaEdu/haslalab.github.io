@@ -1,0 +1,10 @@
+{
+ "7": [
+  "Một số bài toán hai chiều trong vật lí thống kê, chẳng hạn như hệ polyme, và các mô hình Ising, XY và Heisenberg, có thể được phát biểu dưới dạng tổng theo mọi cấu hình của các vòng kín không cắt nhau trong một mặt phẳng. Khi nghiên cứu các mô hình vòng này, bài toán sau xuất hiện.\n\n{{fig:fig7}}\n\nXét một đường tròn, có $2n$ điểm trên chu vi. Các điểm này được nối bằng $n$ đoạn thẳng không cắt nhau *bên trong* đường tròn. Mỗi điểm được nối với đúng một điểm khác. Xem một ví dụ trên hình 5.\n\nBài toán bây giờ là rút ra số cách có thể nối từng cặp $2n$ điểm này. Hiển nhiên, với $n = 1$ ta có 2 điểm, chúng chỉ có thể được nối với nhau, nên $c_1 = 1$. Với $n = 2$ ta có 4 điểm, và $c_2 = 2$. Cụ thể là, điểm 1 có thể được nối với điểm 2 hoặc với điểm 4. Không được phép nối điểm 1 với điểm 3, vì đoạn đó cắt đoạn thẳng nối các điểm 2 và 4. Các điểm được đánh số theo chiều kim đồng hồ. Ta dùng kí hiệu $c_0 = 1$.",
+  "Giả sử có một đoạn thẳng nối điểm 1 với điểm $2m$. Các điểm còn lại bị đoạn thẳng này chia thành hai nhóm. Trên cơ sở đó, hãy viết công thức truy hồi cho $c_n$ với $n$ tổng quát.",
+  "Dùng định nghĩa của cái gọi là hàm sinh\n\n$$P(x) = \\sum_{k=0}^{\\infty} c_k x^k \\tag{9}$$\n\nvà công thức truy hồi tìm được ở phần [1] để rút ra một phương trình mà $P(x)$ phải thỏa mãn. Giải phương trình này, từ đó thu được $P(x)$ như một hàm tường minh của $x$.",
+  "Dùng nghiệm này, hãy tìm vài số hạng đầu tiên trong khai triển Taylor của $xP(x) = \\sum_k a_k x^k$. Rút ra tỉ số $a_k/a_{k-1}$ với $k$ tổng quát. Viết tỉ số tương tự $c_n/c_{n-1}$ như một hàm của $n$.",
+  "Cho $c_n$ như một hàm tường minh của $n$.",
+  "Đóng góp tương ứng $\\Delta S$ vào entropy của một hệ là $\\Delta S = k_B\\ln(c_n)$ trong đó $k_B$ là hằng số Boltzmann. Ở bậc chính, $\\Delta S$ phụ thuộc vào $n$ như thế nào trong giới hạn $n$ lớn?"
+ ]
+}

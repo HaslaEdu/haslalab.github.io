@@ -1,0 +1,11 @@
+{
+ "7": [
+  "Kita meninjau siklus Carnot (siklus termodinamika adiabatik-isotermal) dengan gas van der Waals (vdW) sebagai zat kerja.\nPada titik awal (1), gas memiliki suhu tereduksi $T_1^r = 1.5$ dan volume (spesifik) tereduksinya $v_1^r = 1$. Pada langkah pertama, gas diekspansikan (secara isotermal) hingga dua kali volume awalnya, dengan titik akhir langkah adiabatik berikutnya terletak pada garis isotermal kritis. Kapasitas kalor spesifik (pada volume tetap) diberikan oleh $\\frac{C_V}{n} = 3R$, sehingga $c_V = 3$.\n\n*Petunjuk:*\nPersamaan gas vdW diberikan oleh $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, dengan $a$ menyatakan tarikan rata-rata antarpartikel dan $b$ adalah volume satu mol partikel. Gas ini dicirikan oleh titik kritis dengan koordinat $(p_k, v_k, T_k)$, dengan $T_k = \\frac{8a}{27Rb}$, $p_k = \\frac{a}{27b^2}$ dan $v_k = 3b$. Besaran-besaran tereduksi diberikan oleh $T^r = \\frac{T}{T_k}$, $p^r = \\frac{p}{p_k}$ dan $v^r = \\frac{v}{v_k}$.",
+  "Untuk proses adiabatik pada gas vdW, berlaku hubungan berikut antara suhu $T$ dan volume spesifik $v$:\n$$T^{c_v}(v - b) = \\mathrm{const} \\tag{1}$$\nNyatakan persamaan ini *dan* persamaan vdW hanya sebagai fungsi besaran-besaran tereduksi.",
+  "Hitung secara eksplisit besaran-besaran tereduksi di setiap titik siklus.",
+  "Sketsakan proses tersebut secara *kualitatif* pada diagram $pv$ di bawah. Titik kritis $k$ pada garis isotermal kritis $T_k$ beserta garis-garis isotermal lainnya sudah digambarkan.\n\n{{fig:fig7}}",
+  "Pada poin-poin berikut, lakukan perhitungan dengan besaran-besaran yang *tidak tereduksi*:",
+  "Turunkan rumus untuk kalor spesifik yang dipertukarkan pada setiap langkah.\n*Petunjuk:* Diferensial energi dalam (spesifik) untuk gas vdW diberikan oleh: $du = c_V RT + \\frac{a}{v^2}dv$. Gunakan hukum pertama termodinamika.",
+  "Berikan rumus efisiensi siklus termodinamika tersebut hanya sebagai fungsi volume spesifik $v_i$ dan suhu $T_i$ pada titik-titik sudutnya.\nTunjukkan bahwa efisiensi ini sama dengan efisiensi siklus Carnot yang bekerja dengan *gas ideal* di antara selisih suhu yang sama."
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "4": [
+  "Considere una red cuadrada infinita de resistencias. Introduzcamos coordenadas $x$ e $y$ de modo que todos los nodos estén en coordenadas enteras $(n, m)$, con $n, m \\in \\mathbb{Z}$. En esta red de resistencias, todas las resistencias horizontales, es decir, las resistencias entre los pares de nodos $[(n, m), (n+1, m)]$, tienen la misma resistencia $R$; todas las resistencias verticales, es decir, las resistencias entre los pares de nodos $[(n, m), (n, m+1)]$, tienen la misma resistencia $r$. Resulta que, para esta red, la resistencia efectiva $R_{nn}$ entre los nodos $(0, 0)$ y $(n, n)$ es igual a\n\n$$R_{nn} = \\frac{2\\sqrt{Rr}}{\\pi}\\sum_{k=1}^{n}\\frac{1}{2k-1};$$\n\nesta fórmula puede usarse en su solución. ¿En cuánto cambiará la resistencia efectiva entre los nodos $(0, 0)$ y $(1, 1)$ cuando los nodos $(n, n)$ y $(n+1, n+1)$ se conecten con un trozo de hilo de resistencia despreciable? En otras palabras, determine $R'_{11} - R_{11}$, donde $R'_{11}$ es la nueva resistencia efectiva entre los nodos $(0, 0)$ y $(1, 1)$ tras cortocircuitar los nodos $(n, n)$ y $(n+1, n+1)$. Suponga que $n > 1$."
+ ]
+}

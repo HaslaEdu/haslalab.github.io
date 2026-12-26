@@ -1,0 +1,9 @@
+{
+ "9": [
+  "Pada tahun 1960-an, Charles Kittel mengusulkan model mainan untuk menggambarkan fisika pemisahan untai DNA. Model ini terdiri atas dua molekul panjang yang dihubungkan oleh $N$ tautan, dengan aturan berikut:\n- Setiap tautan dapat tertutup atau terbuka – dan jika terbuka, tautan dapat berada pada salah satu dari $G$ orientasi, dengan $G > 0$ parameter model berupa bilangan bulat. Hanya ada satu cara tautan dapat tertutup.\n- Jika tautan $1$ sampai $n$ terbuka, maka tautan $n + 1$ juga dapat terbuka dengan biaya energi $\\epsilon > 0$. Inilah gagasan dasar model ritsleting – suatu tautan hanya dapat terbuka jika semua tautan sebelumnya juga terbuka.\n- Tautan terakhir $n = N$ tidak dapat dibuka.\n\nAturan terakhir berarti model ini adalah ‘ritsleting berujung tunggal’ – penyederhanaan kecil dari model-model sebelumnya yang dapat ‘dibuka ritsletingnya’ dari kedua ujung.",
+  "Hitunglah energi bebas model dengan $N$ tautan pada suhu $T$.",
+  "Dari situ tunjukkan bahwa model ini memiliki transisi fase pada suhu berhingga jika $G > 1$, dan carilah ungkapan untuk suhu transisinya.",
+  "Hitunglah nilai harap jumlah tautan yang terbuka sebagai fungsi suhu, dan tunjukkan bahwa besaran ini dapat digunakan sebagai parameter urutan (order parameter) untuk transisi fase tersebut.",
+  "Berikan penjelasan fisis mengapa degenerasi tambahan $G > 1$ ini diperlukan agar model memiliki transisi fase."
+ ]
+}

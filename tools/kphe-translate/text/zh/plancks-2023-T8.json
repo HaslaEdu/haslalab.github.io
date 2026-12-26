@@ -1,0 +1,11 @@
+{
+ "8": [
+  "恒星由分子云中气体的引力坍缩形成。由于角动量守恒，坍缩还会产生盘，即集中在某一特定平面（通常称为盘的中平面）附近、绕新形成的恒星旋转的致密结构。行星正是在这些盘中形成的，因此它们常被称为原行星盘。考虑到这些系统的几何形状，用柱坐标系来描述它们比较方便。\n\n重要：注意柱坐标半径 $r$ 与球坐标半径 $R$ 之间的区别（见下面的示意图）。\n\n{{fig:fig8}}",
+  "为简单起见，假设盘在竖直方向上是等温的。此时气体压强 $P$ 简单地由 $P = c_s^2\\rho$ 给出，其中 $c_s$ 是气体中的声速，$\\rho$ 是气体密度。再假设气体处于流体静力学平衡，因此在竖直方向上没有运动，推导竖直方向的密度分布 $\\rho(z)$。为此，可以忽略盘的自引力，并假设只有恒星对引力有贡献。",
+  "这些盘通常在几何上是薄的，即其厚度 $H$ 远小于径向坐标 $r$：$H \\ll r$。在这一假设下简化你在上一问中推导出的表达式，并推导中平面处的气体密度 $\\rho_0(r) = \\rho(r, z = 0)$ 与盘的面密度之间的关系，面密度定义为 $\\Sigma = \\int_{-\\infty}^{+\\infty}\\rho(z)\\,\\mathrm{d}z$，即盘密度在竖直方向上的积分。",
+  "只考虑 $z = 0$ 处的盘中平面，推导盘的旋转曲线 $v_\\phi(r)$。与前面一样，可以忽略盘的自引力，并假设只有恒星对引力场有贡献。除引力外，还需要考虑气体压强。为简单起见，可以假设中平面处的气体密度是径向坐标的幂律函数：$\\rho_0 \\propto r^{-p}$。同样，也可以假设声速 $c_s(r) \\propto r^{-q}$ 是幂律。",
+  "原行星盘接近开普勒转动。利用你在上一问中推导出的表达式，定量给出旋转曲线相对于开普勒转动的相对偏差，并证明只要盘是薄的，这一偏差确实很小。",
+  "将你推导出的旋转曲线表达式推广到 $z \\neq 0$ 的情形。与第 2 问一样，使用薄盘近似，并只考虑 $z/r$ 较小的情形。高处的气体比中平面处的气体转得更快还是更慢？",
+  "**提示：**\n\n算符 $(\\mathbf{A}\\cdot\\nabla)\\mathbf{B}$ 在柱坐标中的形式如下：\n\n$$\\begin{aligned}(\\mathbf{A}\\cdot\\nabla)\\mathbf{B} = {}&\\left(A_r\\frac{\\partial B_r}{\\partial r} + \\frac{A_\\phi}{r}\\frac{\\partial B_r}{\\partial \\phi} + A_z\\frac{\\partial B_r}{\\partial z} - \\frac{A_\\phi B_\\phi}{r}\\right)\\hat{\\mathbf{r}} + \\\\ &+\\left(A_r\\frac{\\partial B_\\phi}{\\partial r} + \\frac{A_\\phi}{r}\\frac{\\partial B_\\phi}{\\partial \\phi} + A_z\\frac{\\partial B_\\phi}{\\partial z} + \\frac{A_\\phi B_r}{r}\\right)\\hat\\phi + \\\\ &+\\left(A_r\\frac{\\partial B_z}{\\partial r} + \\frac{A_\\phi}{r}\\frac{\\partial B_z}{\\partial \\phi} + A_z\\frac{\\partial B_z}{\\partial z}\\right)\\hat{\\mathbf{z}}\\end{aligned}$$"
+ ]
+}

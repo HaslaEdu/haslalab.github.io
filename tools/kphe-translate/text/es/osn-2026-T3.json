@@ -1,0 +1,43 @@
+{
+ "1": [
+  "**Sistema de tres masas con ligaduras de cuerda y de contacto**\n\nUn carro de masa $M$ se mueve hacia la izquierda sobre un raíl horizontal liso, empujado por una fuerza externa constante $F > 0$, como en la figura de abajo. Sobre el carro hay montada una polea ideal muy pequeña, que solo gira. El bloque $m_1$ está encima del carro sobre una superficie lisa, mientras que el bloque $m_2$ está a la izquierda de la pared vertical del carro, que también es lisa, y permanece siempre pegado a la pared del carro. Los dos bloques están unidos por una cuerda ligera y rígida que nunca se afloja al girar la polea.\n{{fig:fig1}}\nTome el eje $x$ positivo hacia la derecha. Para $m_2$, use la coordenada $y$, positiva hacia abajo. Mientras $m_2$ siga en contacto con la pared, se definen:\n- $A =$ la aceleración del carro en la dirección $x$ respecto al suelo;\n- $a_1 =$ la aceleración horizontal de $m_1$ respecto al suelo;\n- $a_2 =$ la componente vertical de la aceleración de $m_2$, positiva hacia abajo, respecto al suelo.",
+  "Dibuje el diagrama de fuerzas de cada cuerpo.",
+  "Deduzca la ligadura de aceleraciones de la cuerda. Después determine $A$, $a_1$, $a_2$, la tensión $T$ y la fuerza normal de la pared $N$ en función de $F$ y de todas las masas.",
+  "Determine la condición sobre $F$ para que el bloque $m_2$ permanezca siempre pegado a la pared.",
+  "Determine el único valor $F = F_{diam}$ para el cual los tres cuerpos se mueven juntos respecto al suelo. Si $m_1$ y $m_2$ están inicialmente en reposo respecto a $M$, este estado se mantiene. Dé también $T$ y $N$ en este estado particular.",
+  "Explique físicamente qué ocurre en el límite inferior del intervalo de contacto, es decir, cuando el bloque $m_2$ deja de estar pegado a la pared del carro."
+ ],
+ "2": [
+  "**Anillo y partícula unidos por una cuerda**\n\nUn anillo de masa $m_1$ puede moverse libremente a lo largo de una barra horizontal lisa. El anillo está atado a un extremo de una cuerda, y en el otro extremo de la cuerda hay una partícula de masa $m_2$. Suponga que la cuerda está tensa, no tiene masa, es inextensible y no puede doblarse. En la posición inicial la partícula $m_2$ toca la barra; después se suelta hacia abajo y se mueve bajo la acción de la gravedad $g$. Tras soltarla, cuando el anillo se ha desplazado una distancia $x$, el ángulo entre la cuerda y la barra horizontal es $\\theta$.\n{{fig:fig2}}",
+  "Haga dos ilustraciones: la Figura 1, que muestre el sistema barra-anillo-cuerda-partícula en su estado inicial, y la Figura 2, que muestre el sistema cuando el ángulo entre la cuerda y la barra horizontal es $\\theta$. Tome $0 < \\theta < \\pi/2$. La Figura 2 se coloca justo debajo de la Figura 1. Después, en la Figura 2, dibuje el diagrama de fuerzas completo con módulos y sentidos, así como las demás magnitudes vectoriales.",
+  "Basándose en la Figura 2 anterior, escriba las ecuaciones de fuerzas completas en las direcciones horizontal y vertical respecto a la barra, tanto para $m_1$ como para $m_2$.",
+  "Usando las ecuaciones de la pregunta (b), exprese $x$ en función del ángulo $\\theta$.",
+  "Desarrolle las ecuaciones de la pregunta (b) para obtener una ecuación de movimiento en $\\theta$ que no contenga la variable $x$.",
+  "Determine el módulo de la velocidad angular de la cuerda cuando $\\cos\\theta = 3/5$."
+ ],
+ "3": [
+  "**Choque de un cilindro con un sistema masa-resorte**\n\nUn cilindro macizo homogéneo de masa $M$ y radio $R$ cuelga de una cuerda sin masa enrollada a su alrededor. El extremo superior de la cuerda está atado al techo. Justo debajo del cilindro hay una tabla horizontal rugosa de masa $m$ apoyada sobre un resorte vertical ideal de constante $k$. La tabla solo puede moverse verticalmente. Inicialmente el cilindro se mantiene en reposo y la tabla está en equilibrio. Después se suelta el cilindro, de modo que cae girando sobre la cuerda sin deslizar, como un yoyó, una distancia $H$ hasta chocar con la tabla. Suponga que el choque entre el cilindro y la tabla es completamente inelástico (se mueven juntos verticalmente), pero que el cilindro puede moverse libremente en horizontal sobre la tabla, y que la cuerda se afloja inmediatamente cuando el cilindro choca con la tabla. Como el cilindro está girando cuando choca con la tabla, cuya superficie rugosa tiene un coeficiente de rozamiento cinético $\\mu_k$, el cilindro empieza a experimentar una fuerza de rozamiento que lo hace deslizar hacia delante en horizontal sobre la tabla, mientras la tabla y el cilindro siguen bajando y comprimiendo el resorte. Suponga que la tabla es suficientemente grande para que el cilindro no se caiga. Determine:",
+  "la velocidad lineal $v_0$ y la velocidad angular $\\omega_0$ del cilindro justo antes de chocar con la tabla.",
+  "la velocidad vertical del sistema cilindro-tabla, $v_y$, justo después del choque.",
+  "la fuerza normal $N$ que ejerce la tabla sobre el cilindro cuando el sistema cilindro-tabla está bajando y ha comprimido el resorte una distancia $y$ desde el punto del choque.",
+  "el módulo de la velocidad horizontal del cilindro sobre la tabla y la velocidad de rotación del cilindro justo después del choque.",
+  "Finalmente el cilindro llega a rodar sin deslizar sobre la tabla antes de que la tabla alcance su desplazamiento máximo. Calcule la velocidad horizontal final del cilindro, $v_x$, cuando se alcanza la rodadura sin deslizamiento."
+ ],
+ "4": [
+  "**Planeta esférico**\n\nConsidere un planeta de masa muy grande, perfectamente esférico, de radio $R$ y masa total $M$. El planeta tiene una densidad $\\rho$ uniforme en todo su volumen. El planeta está en equilibrio hidrostático, en el que la fuerza gravitatoria interna está equilibrada por el gradiente de presión de la materia de su interior. La constante de gravitación universal es $G$. Determine:",
+  "El diagrama de cuerpo libre de un pequeño elemento de masa $dm$ con forma de disco delgado de espesor $dr$ y área de sección transversal $A$, situado a una distancia $r$ del centro del planeta, $r < R$. Escriba también su ecuación de equilibrio de fuerzas.",
+  "La intensidad del campo gravitatorio $g(r)$ en el interior del planeta ($r < R$) en función de $G$, $M$, $R$ y $r$.",
+  "La presión $p(r)$ en el interior del planeta. Exprésela en función de $G$, $M$, $R$ y $r$. Tome la presión en la superficie del planeta como $p = 0$.",
+  "La energía potencial gravitatoria total, como el trabajo necesario para formar el planeta a partir de materia inicialmente dispersa en el infinito.",
+  "La razón entre la presión en el centro del planeta, $p_c$, y la presión media producida por la columna de masa situada encima. Dela como un número."
+ ],
+ "5": [
+  "**Tubo cilíndrico giratorio lleno de fluido**\n\nUn tubo cilíndrico liso $AB$ de longitud $L$ está colocado horizontalmente sobre una mesa sin rozamiento. El tubo gira con velocidad angular constante $\\omega$ alrededor del eje vertical fijo $OO'$, que pasa por el extremo abierto $A$ (véase la figura). El tubo está completamente lleno de un fluido ideal (no viscoso e incompresible) de densidad $\\rho$. El extremo $B$ del tubo está cerrado, pero tiene un pequeño orificio de área de sección transversal $s$, mientras que el área de la sección transversal del tubo es $S$, donde $s \\ll S$.\n{{fig:fig5}}\nSea $r$ la distancia de una posición del fluido al eje de rotación en $A$. En cierto instante, la superficie libre del fluido en el tubo está a una distancia $r = h$ del eje de rotación (de modo que la longitud de la columna de fluido es $L - h$). Determine:",
+  "El diagrama de fuerzas de un elemento de fluido de espesor $dr$ situado a una distancia $r$ del eje de rotación.",
+  "El gradiente de presión respecto a la distancia $r$, en función de $r$, $\\omega$ y $\\rho$.",
+  "La presión estática $p$ en el fluido en función de la distancia $r$ al eje de rotación, suponiendo que la presión en la superficie libre $r = h$ es la presión atmosférica $p_0$.",
+  "La rapidez $v$ del chorro de fluido que sale por el orificio del extremo $B$, respecto al tubo, en función de la posición de la superficie $h$.",
+  "El módulo de la fuerza de reacción horizontal resultante sobre el tubo debida al fluido que sale, justo después de abrir el orificio (cuando la superficie aún está en $h$).",
+  "El tiempo $\\tau$ necesario para que el tubo se vacíe por completo si inicialmente está lleno."
+ ]
+}

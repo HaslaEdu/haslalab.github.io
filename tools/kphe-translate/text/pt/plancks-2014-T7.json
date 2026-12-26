@@ -1,0 +1,10 @@
+{
+ "7": [
+  "Alguns problemas bidimensionais da física estatística, como um sistema de polímeros e os modelos de Ising, XY e Heisenberg, podem ser formulados em termos de uma soma sobre todas as configurações de laços que não se cruzam em um plano. No estudo desses modelos de laços, surge o seguinte problema.\n\n{{fig:fig7}}\n\nConsidere um círculo com $2n$ pontos em sua circunferência. Esses pontos são ligados por $n$ linhas que não se cruzam, traçadas *dentro* do círculo. Cada ponto está ligado a exatamente um outro ponto. Veja um exemplo na figura 5.\n\nO problema agora é deduzir o número de maneiras pelas quais esses $2n$ pontos podem ser ligados aos pares. Obviamente, para $n = 1$ temos 2 pontos, que só podem ser ligados um ao outro, de modo que $c_1 = 1$. Para $n = 2$ há 4 pontos, e $c_2 = 2$. De fato, o ponto 1 pode ser ligado ao ponto 2 ou ao ponto 4. A ligação do ponto 1 ao ponto 3 não é permitida, porque cruza a linha entre os pontos 2 e 4. Os pontos são numerados no sentido horário. Usamos a notação $c_0 = 1$.",
+  "Suponha que haja uma linha ligando o ponto 1 ao ponto $2m$. Os pontos restantes são divididos em dois grupos por essa linha. Com base nisso, escreva uma fórmula de recorrência para $c_n$ para $n$ geral.",
+  "Use a definição da chamada função geradora\n\n$$P(x) = \\sum_{k=0}^{\\infty} c_k x^k \\tag{9}$$\n\ne a recorrência encontrada no item [1] para deduzir uma equação que $P(x)$ deve satisfazer. Resolva essa equação, o que fornece $P(x)$ como função explícita de $x$.",
+  "Usando essa solução, obtenha os primeiros termos da expansão de Taylor de $xP(x) = \\sum_k a_k x^k$. Deduza a razão $a_k/a_{k-1}$ para $k$ geral. Escreva a razão análoga $c_n/c_{n-1}$ em função de $n$.",
+  "Dê $c_n$ como função explícita de $n$.",
+  "A contribuição correspondente $\\Delta S$ para a entropia de um sistema é $\\Delta S = k_B\\ln(c_n)$, onde $k_B$ é a constante de Boltzmann. Como $\\Delta S$, em ordem dominante, depende de $n$ no limite de $n$ grande?"
+ ]
+}

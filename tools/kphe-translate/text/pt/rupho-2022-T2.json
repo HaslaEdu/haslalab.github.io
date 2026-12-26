@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Três tigres começam a se mover simultaneamente sobre uma superfície horizontal com velocidades de módulo constante. A velocidade do primeiro tigre está a cada instante dirigida para o segundo, a velocidade do segundo para o terceiro, e a velocidade do terceiro para o primeiro. No instante inicial, os tigres formam um triângulo retângulo com catetos iguais a $L$ (Figura 1). Considere as dimensões dos tigres muito menores que $L$. A velocidade do primeiro tigre é $v_1 = v$, onde $v$ é uma grandeza conhecida, e as velocidades $v_2$ e $v_3$ do segundo e do terceiro tigres são tais que, durante o movimento, os ângulos do triângulo $ABC$ formado pelos tigres permanecem constantes.\n{{fig:fig1}}\n\nIntroduzamos um sistema de coordenadas como mostrado na figura. A origem coincide com a posição do primeiro tigre na partida (ponto $A$).\n\nAo responder às três primeiras perguntas, considere que os tigres não deslizam sobre a superfície e podem exercer qualquer força. Encontre:",
+  "o tempo $t$ após o qual os tigres se encontram;",
+  "as velocidades $v_2$ e $v_3$ do segundo e do terceiro tigres;",
+  "as coordenadas $(x, y)$ do ponto onde os tigres se encontram.",
+  "Na realidade, o movimento dos tigres é limitado pelos coeficientes de atrito de suas patas com a superfície. Ele é o mesmo para cada tigre e igual a $\\mu$. A aceleração da gravidade é $g$.",
+  "Durante quanto tempo $\\tau$ a partir da partida os tigres conseguem manter tal movimento?"
+ ],
+ "2": [
+  "Um cilindro metálico descarregado, infinitamente longo, de raio $R$, é colocado em um campo elétrico uniforme $\\vec E_0$. O eixo do cilindro e o vetor campo são horizontais e mutuamente perpendiculares (Figura 2). O campo aponta para a direita. Na superfície do cilindro estabelece-se uma certa distribuição de cargas induzidas.\n{{fig:fig2a}}\n\nEm seguida, considere um cilindro não condutor de paredes finas, infinitamente longo, de mesmo raio $R$, fora do campo $\\vec E_0$ e longe do primeiro cilindro (condutor). Coloquemos cargas em sua superfície de modo que a dependência da densidade de carga em relação ao ângulo $\\theta$ com a horizontal (Figura 3) seja a mesma para ambos os cilindros. O cilindro não condutor está deitado horizontalmente no campo gravitacional. A aceleração da gravidade é $\\vec g$ (Figura 3).\n\nDentro do cilindro não condutor colocamos uma carga puntiforme positiva lisa $q$ de massa $m$.\n{{fig:fig2b}}",
+  "Determine a variação da energia potencial total da carga puntiforme (sua energia no campo gravitacional e no campo elétrico) quando ela é deslocada da posição mais à esquerda para a posição mais à direita.",
+  "A carga puntiforme é colocada na posição mais baixa e recebe uma velocidade inicial $v_0$ dirigida para a esquerda, perpendicular ao eixo do cilindro. Encontre a velocidade máxima da carga $v_{\\text{макс}}$ durante o movimento subsequente.",
+  "Para quais valores de $v_0$ a carga puntiforme dará uma volta completa?"
+ ],
+ "3": [
+  "Um carrinho elétrico para transporte de cargas consiste em duas rodas cilíndricas e uma carroceria. A distância entre os eixos das rodas é $2l$. O centro de massa do carrinho $O$ está a uma altura $h$ acima do piso e a uma distância $x$ ($x > 0$) à direita do ponto médio entre os eixos. Motores elétricos imprimem às rodas uma rotação rápida em sentidos opostos, como mostrado na Figura 4. O coeficiente de atrito das rodas com o piso é $\\mu$ ($\\mu < l/h$). A massa das rodas pode ser desprezada. A aceleração da gravidade é $g$. Determine:\n{{fig:fig3}}",
+  "a aceleração do carrinho no instante inicial, se suas rodas não se separam do piso;",
+  "para que valor(es) é possível o movimento sem que as rodas se separem do piso."
+ ],
+ "4": [
+  "Em uma atmosfera de pressão $p_0 = 10^5\\ \\mathrm{Pa}$ há um recipiente cilíndrico vertical de seção transversal $S = 0.01\\ \\mathrm{m^2}$ e altura $2H$ ($H = 1\\ \\mathrm{m}$). Um êmbolo hermético pode se mover sem atrito ao longo das paredes do recipiente. As paredes do recipiente e o êmbolo não conduzem calor. Inicialmente o êmbolo repousa sobre pequenos suportes a uma altura $H$ acima do fundo do recipiente. Todo o ar é bombeado para fora de baixo do êmbolo, e ali se coloca certa quantidade de líquido. Após o estabelecimento do equilíbrio termodinâmico, a temperatura do conteúdo do recipiente é $T_0 = 350\\ \\mathrm{K}$. Em seguida, liga-se um aquecedor, e o conteúdo sob o êmbolo é aquecido lentamente através do fundo do recipiente. Durante o aquecimento, medem-se a temperatura e a pressão sob o êmbolo. Quando a parte inferior do êmbolo atinge a marca $2H$, o aquecimento é interrompido. O gráfico da dependência medida, desde o início do aquecimento até o seu fim, é mostrado na Figura 6.\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nO calor específico de vaporização do líquido à temperatura $1.1T_0$ é $L = 2.2\\ \\mathrm{MJ/kg}$. A massa molar do líquido é $\\mu = 18\\ \\mathrm{g/mol}$, a constante universal dos gases é $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$, e a aceleração da gravidade é $g = 9.8\\ \\mathrm{m/s^2}$. O vapor do líquido pode ser considerado um gás ideal poliatômico. O volume do líquido é muito menor que $SH$. Determine:",
+  "a massa $M$ do êmbolo;",
+  "a massa $m_0$ do conteúdo sob o êmbolo (em todos os estados de agregação juntos);",
+  "a quantidade de calor $Q$ fornecida ao recipiente desde o instante em que o êmbolo se separa dos suportes até o fim do aquecimento."
+ ],
+ "5": [
+  "Uma fonte consiste em uma fonte ideal de tensão contínua $\\mathscr{E}$ e um termistor ligados em série; a resistência do termistor depende da temperatura segundo a lei\n$$R = R_0\\left(1 + \\alpha\\left(t - t_0\\right)\\right)$$\nonde $R_0$ é a resistência do resistor à temperatura $t_0 = 0^\\circ\\mathrm{C}$, $t$ é a temperatura estacionária do resistor, e $\\alpha$ é um coeficiente constante.\n{{fig:fig5a}}\n\nO gráfico mostra a curva de carga da fonte, isto é, a dependência da tensão estacionária $U_{AB}$ entre seus terminais em relação à corrente $I$ que passa por ela. Quando passa a corrente $I_1 = 0.55\\ \\mathrm{A}$, o circuito se rompe porque o resistor se funde. A temperatura de fusão é conhecida e igual a $t_{\\text{пл}} = 306^\\circ\\mathrm{C}$. A potência das perdas de calor para o ambiente a partir do resistor aquecido até a temperatura $t$ é $N = \\beta\\left(t - t_{\\text{среды}}\\right)$, onde $\\beta$ é um coeficiente constante desconhecido. Considere que a temperatura ambiente é $t_{\\text{среды}} = t_0$. Determine:",
+  "a tensão $\\mathscr{E}$ da fonte ideal;",
+  "a resistência $R_0$;",
+  "a tensão $U_{AB}$ entre os terminais $A$ e $B$ se a eles for ligado um resistor de resistência $10\\ \\Omega$;",
+  "o valor de $\\alpha$;",
+  "que corrente um resistor análogo, com os mesmos valores dos parâmetros $R_0$ e $\\alpha$ mas com temperatura de fusão muito alta, com certeza não conseguirá conduzir.\n{{fig:fig5b}}"
+ ]
+}

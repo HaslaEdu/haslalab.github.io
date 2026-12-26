@@ -1,0 +1,10 @@
+{
+ "4": [
+  "On sait bien que la température d'une pièce fermée augmente si l'on y met en marche un réfrigérateur. Un compartiment de réfrigérateur réglé à la température $T_C$ est mis en marche dans une cabane à Leh (Ladakh). L'atmosphère (à l'extérieur de la cabane) peut être considérée comme un immense réservoir à température constante $T_O$. Les parois de la cabane et du compartiment du réfrigérateur sont conductrices. La température du compartiment du réfrigérateur est maintenue à $T_C$ grâce à un moteur-compresseur. Nous expliquons le fonctionnement de la machine frigorifique et les flux de chaleur à l'aide de la figure associée.\n{{fig:fig4}}\n\nLe grand carré représente le compartiment du réfrigérateur, dans lequel la chaleur fuit depuis la pièce avec un débit $Q_C$ (chaleur par unité de temps). Le même débit de chaleur $Q_C$ en est extrait par la machine (appelée aussi compresseur et représentée par le petit carré en trait épais). Le compresseur fournit un travail $W$ et rejette dans la cabane un débit de chaleur $Q_H$. Les conductances thermiques (en watts par kelvin) des parois du compartiment et de la cabane valent respectivement $K_C$ et $K_H$. Au bout d'un long moment, on constate que la température de la cabane est $T_H$. Le compresseur fonctionne comme une machine de Carnot inversée et ne participe pas à la conduction thermique.",
+  "Écrire la loi de conduction thermique pour les parois de la cabane et du compartiment du réfrigérateur.",
+  "On définit les grandeurs sans dimension $k = K_H/K_C$, $h = T_H/T_O$ et $c = T_C/T_O$. Exprimer $h$ en fonction de $c$ et $k$.",
+  "Calculer la température stable $T_H$ sachant que $T_O = 280.0\\ \\mathrm{K}$, $T_C = 252.0\\ \\mathrm{K}$ et $k = 0.90$.",
+  "On place maintenant un second réfrigérateur identique dans la cabane. $T_C$ et $T_O$ ne changent pas, mais la température de la cabane $T_H$ devient $T_H'$. Écrire les lois de conduction thermique pour la cabane et pour l'un des deux compartiments de réfrigérateur identiques.",
+  "On suppose que les grandeurs sans dimension $k$ et $c$ ne changent pas. Soit $h' = T_H'/T_O$. Obtenir une expression de $h'$."
+ ]
+}

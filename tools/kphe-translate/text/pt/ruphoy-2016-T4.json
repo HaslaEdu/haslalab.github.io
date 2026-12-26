@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Uma corrente elétrica é caracterizada por sua intensidade e por sua frequência. Na prática, quando uma certa tensão periódica é aplicada a uma entrada, às vezes deseja-se filtrar algumas frequências. Os circuitos que fazem isso são chamados de filtros. Neste problema, considere o filtro passa-baixas mais simples: um circuito $RC$ (veja a figura).\n{{fig:fig1}}",
+  "**Parte A. Sinal harmônico (0,8 pontos)**",
+  "Um sinal com amplitude de tensão $V_{in}$ e frequência angular $\\omega$ é aplicado à entrada.\nDetermine a amplitude de tensão $V_C$ do sinal de saída. Expresse a resposta em termos de $V_{in}$, $\\omega$, $R$, $C$.",
+  "Construa o gráfico da resposta amplitude-frequência do sinal de saída.",
+  "Suponha que um sinal da forma $\\sum_i V_{in} \\sin \\omega_i t$ seja aplicado à entrada (para todo $i$ vale a condição $\\omega_i < \\omega_{i+1}$). Então o sinal de saída tem a forma $\\sum_i V_i \\sin(\\omega_i t + \\phi_i)$. Qual grandeza é maior: $V_i$ ou $V_{i+1}$?",
+  "**Parte B. Pulso retangular único (1,0 pontos)**\n\nNo entanto, o sinal de entrada nem sempre é senoidal (ou uma soma finita de senos). Na próxima parte do problema, considere um único pulso retangular (veja a Fig. 2) de amplitude $U$ e duração $\\tau$ aplicado ao circuito $RC$.\n{{fig:fig2}}",
+  "Considere um pulso curto “balístico” ($\\tau \\ll RC$).\nQual é a tensão máxima de saída $U_{CM}$ nesse processo? Expresse a resposta em termos de $U$, $\\tau$, $R$, $C$.",
+  "Como varia a tensão máxima de saída $U_{CM}$ se a amplitude do pulso for dobrada e sua duração reduzida à metade? Isto é, encontre a razão $U_{CM2}/U_{CM1}$.",
+  "**Parte C. Pulsos retangulares periódicos (6,2 pontos)**\n\nConsidere um sinal de entrada periódico formado por pulsos retangulares curtos sucessivos, orientados em sentidos opostos. O período do sinal é $T$, a amplitude do sinal é $U$ e a duração do pulso é $\\tau$. O fator de trabalho (ciclo de trabalho) é a grandeza $S = 2\\tau/T$. Introduzimos também a grandeza adimensional $A = T/RC$.\n{{fig:fig3}}",
+  "Esboce qualitativamente o gráfico do sinal de saída em função do tempo no regime estacionário.",
+  "Determine a razão entre a amplitude do sinal de saída e a amplitude do sinal de entrada, $U_M/U$. Expresse a resposta em termos de $A$ e $S$.",
+  "Considerando $S \\ll 1$ e $A \\gg 1$, encontre, em primeira aproximação, o valor de $A$ para o qual $U_M/U = 1/2$. Expresse a resposta em termos de $S$.",
+  "Usando iterações sucessivas, encontre $A$ para o qual $U_M/U = 1/2$, com quatro algarismos significativos, para $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Esboce qualitativamente os gráficos de $U_M/U$ em função de $A$, com escala logarítmica em $A$, para $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Esboce qualitativamente os gráficos da dependência normalizada $U_M/(US)$ em função de $A$, com escalas logarítmicas em ambos os eixos, para $S_3 = 0.1$; $S_4 = 0.01$.",
+  "**Parte D. Pulsos retangulares em um circuito LC (2,0 pontos)**\n\nConsidere agora um circuito $LC$ ideal.\n{{fig:fig4}}",
+  "No instante $t = 0$, um circuito com frequência natural $f = 100\\ \\mathrm{Hz}$ é excitado por uma sequência periódica de pulsos retangulares de duração $\\tau = 0.02\\ \\mathrm{s}$ (Fig. 4). A amplitude dos pulsos é $U_0 = 5\\ \\mathrm{V}$. Encontre o período de repetição dos pulsos $T$ para o qual a tensão média no capacitor é $U_{\\text{ср}} = 2\\ \\mathrm{V}$. Construa o gráfico de $U_C(t)$. Indique no gráfico todos os valores característicos."
+ ]
+}

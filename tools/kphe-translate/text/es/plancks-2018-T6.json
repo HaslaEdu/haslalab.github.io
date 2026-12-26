@@ -1,0 +1,7 @@
+{
+ "6": [
+  "Imagina que la propagación de la luz a través de nuestro universo homogéneo e isótropo se describe mediante el intervalo relativista diferencial:\n$$ds^2 = c^2dt^2 - a(t)^2\\left[dr^2 + R_0^2\\sin^2\\left(\\frac{r}{R_0}\\right)\\left(d\\theta^2 + \\sin^2\\theta\\,d\\phi^2\\right)\\right] = 0,$$\ndonde $r$ es la coordenada radial (definida como *comóvil*, lo que significa que la $r$ de un objeto dado no cambia con el tiempo), y $a(t)$ es el factor de escala, que codifica la expansión del universo con el tiempo $t$ como\n$$a(t) = \\frac{c}{R_0}t,$$\nsiendo $c$ la velocidad de la luz y $R_0$ un parámetro de longitud constante. Suponemos que el universo es cerrado y finito, con valor máximo de $r$ igual a $R_0\\pi$.",
+  "En este caso, en principio podríamos ver la imagen completa de nuestra galaxia en algún lugar del cielo nocturno, gracias a que su luz da toda la vuelta al universo. ¿Cuál sería el desplazamiento relativo (desplazamiento al rojo) $z \\equiv \\frac{\\Delta\\lambda}{\\lambda}$ de las longitudes de onda de esta luz?\nPista: $1 + z = a(t_0)/a(t_e)$, donde $t_e$ y $t_0$ denotan los instantes de emisión y de observación de las señales luminosas.",
+  "Otras galaxias podríamos verlas al menos dos veces: una vez mediante la luz que sigue el camino más corto, con desplazamiento al rojo $z_1$, y otra vez mediante la luz que da una vuelta alrededor del universo, con desplazamiento al rojo $z_2$. Demuestra que estos dos desplazamientos al rojo están relacionados con el del apartado (a) mediante $(1 + z_1)(1 + z_2) = (1 + z)$."
+ ]
+}

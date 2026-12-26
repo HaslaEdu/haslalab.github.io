@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Un soliton est une onde solitaire structurellement stable qui se propage dans un milieu non linéaire. Dans ce problème, nous obtenons quelques propriétés caractéristiques de ces objets.\n\n**Partie A. Pendule simple**\n\nLa solution de l'équation du pendule simple (une masse au bout d'une tige sans masse dans un champ uniforme) ne s'exprime pas en général à l'aide de fonctions élémentaires. C'est pourquoi on considère habituellement les petites oscillations au voisinage de la position d'équilibre. Il existe toutefois un cas particulier, à savoir lorsqu'au point le plus bas la masse a la vitesse $v = \\sqrt{4gL}$, la longueur de la tige étant $L$. Dans ce cas, la solution peut s'écrire\n$$\\varphi(t) = a\\arctan e^{bt},$$\noù $\\varphi$ est l'angle entre l'axe vertical et la tige (au point le plus bas $\\varphi = \\pi$, et l'instant $t = 0$ correspond au passage par le point le plus bas).",
+  "Exprimez les constantes $a$ et $b$ en fonction de $g$ et $l$.",
+  "**Partie B. Dynamique d'un soliton**\n\nConsidérons une longue corde horizontale rigide sur laquelle sont soudés, à intervalles égaux $b$, des rayons identiques placés verticalement. La masse d'un rayon est $m$, la distance du centre de masse d'un rayon à la corde est $d$, et son moment d'inertie par rapport à l'axe passant par la corde est $I$. Lorsqu'un rayon est tourné d'un angle $\\Delta\\varphi$ par rapport à son voisin, la corde exerce un moment de torsion $K\\Delta\\varphi$. Si l'on fait faire un tour complet aux rayons d'une moitié de la corde, un soliton se forme à la frontière (fig. 1). On peut considérer que la taille caractéristique du soliton vérifie $\\lambda \\gg b$. On suppose donc que la coordonnée angulaire au point $x$ est donnée par une fonction continue $\\varphi(x, t)$ (les rayons éloignés sur une moitié de la corde ont la coordonnée $\\varphi(-\\infty, t) = 2\\pi$, et sur l'autre $\\varphi(+\\infty, t) = 0$).\n{{fig:fig1}}",
+  "Écrivez l'équation du mouvement pour $\\varphi(x, t)$.",
+  "Un soliton peut se propager à vitesse constante $v$. Dans ce cas, $\\varphi(x, t) = f(x \\pm vt)$ selon le sens de propagation.",
+  "Tracez l'allure du graphique de $\\varphi(x)$ pour un soliton au repos.",
+  "Trouvez la vitesse maximale $v_{cr}$ avec laquelle un tel soliton peut se propager.",
+  "Dans la suite, vous pouvez utiliser $v_{cr}$ dans vos réponses.",
+  "Soit $\\lambda_0$ la taille caractéristique du soliton à vitesse nulle. Trouvez la taille $\\lambda$ d'un soliton se déplaçant à la vitesse $v$.",
+  "Soit $E_0$ l'énergie d'un soliton au repos. Trouvez l'énergie d'un soliton se déplaçant à la vitesse $v$.\n\n*Remarque :* Prenez comme zéro de l'énergie potentielle de pesanteur le niveau de la droite passant par les centres de masse des rayons situés suffisamment loin du soliton.",
+  "**Partie C. Interaction des solitons**\n\nLes résultats obtenus dans la partie précédente montrent qu'un soliton ressemble beaucoup à une particule. De plus, on peut considérer un antisoliton, dont les rayons sont tordus dans l'autre sens. Nous dirons qu'un tel soliton a une charge opposée.",
+  "Indiquez si des solitons au repos de charges opposées s'attirent ou se repoussent.",
+  "Considérons des solitons immobiles de charges opposées situés à une distance $R \\gg \\lambda$ l'un de l'autre. Estimez le caractère de la force d'interaction entre les solitons."
+ ]
+}

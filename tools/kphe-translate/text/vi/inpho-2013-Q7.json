@@ -1,0 +1,11 @@
+{
+ "7": [
+  "Một khí cầu chứa khí trơ heli được dùng để nghiên cứu thời tiết. Nó bay lên và dừng lại ở một độ cao cân bằng trong khí quyển, nơi trọng lượng của nó được cân bằng chính xác bởi lực đẩy Archimedes hướng lên. Ta giả sử định luật khí lí tưởng nghiệm đúng cho mọi quá trình và bỏ qua khối lượng của vỏ khí cầu. Nếu khí cầu bị dịch chuyển theo phương thẳng đứng, người ta thường thấy nó dao động quanh vị trí cân bằng. Tần số của dao động này được gọi là tần số \"Brunt-Vaisälä\". Ta sẽ khảo sát hiện tượng này.",
+  "Giả sử khí cầu bị dịch chuyển lên trên một cách đoạn nhiệt khỏi vị trí cân bằng. Tại vị trí bị dịch chuyển, gọi $T_b$ và $m_b$ là nhiệt độ và khối lượng mol của khí trong khí cầu. Gọi $T_a$ và $m_a$ là nhiệt độ và khối lượng mol của khí quyển bên ngoài ở cùng độ cao. Gọi $dT_b/dz$ và $dT_a/dz$ lần lượt là tốc độ biến thiên nhiệt độ theo độ cao của khí trong khí cầu và của không khí bên ngoài, trong đó trục $z$ dương hướng thẳng đứng lên trên và $z$ là độ cao tính từ mặt đất.\n\nThiết lập và tính gradient giảm nhiệt ($\\Gamma_a = dT_a/dz$) của khí quyển, biết khối lượng mol của không khí là $29\\ \\mathrm{kg\\cdot kmol^{-1}}$ và hằng số khí là $R = 8.31\\ \\mathrm{J\\cdot K\\cdot mol^{-1}}$. Giả sử gia tốc trọng trường ($g$) không đổi và mọi quá trình của không khí là đoạn nhiệt.",
+  "Giả sử áp suất bên trong khí cầu bằng áp suất bên ngoài, hãy thiết lập biểu thức của $\\Gamma_b = dT_b/dz$ theo nhiệt dung mol đẳng áp ($C_b$) của khí trong khí cầu.",
+  "Tìm biểu thức gia tốc theo phương thẳng đứng ($\\ddot{z}$) của khí cầu theo các nhiệt độ và khối lượng mol.",
+  "Tìm độ cao cân bằng ($z_0$) theo các khối lượng mol, $C_b$ và các đại lượng liên quan? Giả sử đối với cả khí cầu và không khí, $T = T_0$ tại $z = 0$.",
+  "Nêu điều kiện để khí cầu dao động điều hòa. Đồng thời tìm tần số dao động ($\\omega$) của khí cầu.",
+  "Tính gần đúng chu kì ($\\tau$) của khí cầu dao động nếu $T_0 = 300\\ \\mathrm{K}$, với khí cầu chứa hỗn hợp Ar-He theo tỉ lệ khối lượng $1:1$ (khối lượng nguyên tử của $\\mathrm{Ar} = 36\\ \\mathrm{amu}$ và $\\mathrm{He} = 4\\ \\mathrm{amu}$)."
+ ]
+}

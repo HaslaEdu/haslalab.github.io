@@ -1,0 +1,20 @@
+{
+ "4": [
+  "**A.** Untuk mengukur hambatan, seorang siswa membuat rangkaian listrik seperti pada Gbr. 1. Sakelar k dapat dipindahkan ke posisi yang diberi label $1$ atau $2$ pada diagram. $R$ adalah nilai hambatan yang tidak diketahui, V adalah voltmeter dan A adalah amperemeter. Hambatan dalam voltmeter adalah $R_V$ dan hambatan dalam amperemeter adalah $R_A$.\n{{fig:fig1}}",
+  "Turunkan, untuk setiap posisi sakelar ($1$ dan $2$), nilai hambatan terukur ($R_m$) sebagai fungsi $R$, $R_V$, dan $R_A$.",
+  "Karena amperemeter dan voltmeter tidak ideal, nilai hambatan terukur $R_m$ berbeda dari nilai sebenarnya $R$.",
+  "Turunkan ungkapan variasi relatif $\\alpha_R = \\frac{R_m - R}{R}$ (sebagai ukuran ketelitian) untuk setiap posisi sakelar.",
+  "Bergantung pada nilai hambatan $R$, posisi sakelar tertentu lebih disukai daripada yang lain.",
+  "Berdasarkan hasil yang diperoleh di atas, turunkan rentang nilai hambatan $R$ yang untuknya masing-masing posisi sakelar lebih disukai. Nyatakan hasilnya dalam $R_A$ dan $R_V$. Dengan menggunakan hubungan yang sudah dikenal antara $R_A$ dan $R_V$, buktikan bahwa ungkapan matematis pendekatan (praktis) untuk batas antara kedua rentang hambatan adalah $\\beta\\sqrt{R_A R_V}$ dan turunkan nilai numerik koefisien $\\beta$.",
+  "**B.** Dengan menggunakan beberapa elemen rangkaian pada Gbr. 1, siswa tersebut merakit ohmmeter sendiri. Tujuannya adalah mengukur hambatan $R_x$ sebuah resistor yang tidak diketahui. Hasilnya ditunjukkan pada Gbr. 2. GGL generator adalah $E = 9.00\\ \\mathrm{V}$ (hambatan dalamnya diabaikan) dan hambatan dalam amperemeter adalah $R_A = 10.0\\ \\Omega$. Amperemeter tersebut analog, dengan batas ukur skala $I_{max} = 50\\ \\mathrm{mA}$ dan dengan $N = 100$ skala bagian (Gbr. 3). Arus ditunjukkan oleh sebuah jarum.\n{{fig:fig2}}\n{{fig:fig3}}\n\nSiswa memilih resistor dengan hambatan $R$ sedemikian sehingga ketika ohmmeternya dihubung-singkat, jarum menunjukkan nilai maksimum pada skala.",
+  "Turunkan rumus matematis untuk $R$ dan hitunglah nilai numeriknya.",
+  "Ketika resistor dengan hambatan yang tidak diketahui dihubungkan ke ohmmeter, simpangan jarum adalah $n$ skala bagian.",
+  "Nyatakan $R_x$ sebagai fungsi $n$, $N$, $E$, dan $I_{max}$.",
+  "Siswa mengukur hambatan beberapa resistor dan ingin tahu untuk resistor mana ketelitiannya paling baik.",
+  "Turunkan rumus matematis untuk kesalahan relatif dalam menentukan $R_x$. Berdasarkan hasil ini, turunkan nilai $n$ yang membuat kesalahan relatif ini minimum.\n\nCatatan: anggaplah $\\left(\\frac{\\Delta n}{n}\\right)^2 \\ll 1$, dengan $\\Delta n$ adalah ketelitian siswa dalam membaca jumlah skala bagian $n$ pada skala amperemeter.",
+  "Peroleh ungkapan untuk $R_x$ dan untuk kesalahan mutlak $\\Delta R_x$ dengan menggunakan $n$ yang diturunkan pada pertanyaan f) dan hitunglah nilai numeriknya.",
+  "Selama eksperimen, siswa tidak meletakkan amperemeter di depannya, tetapi di sebelah kanannya, sehingga sudut antara arah pembacaan dan garis tegak lurus skala adalah $\\theta$. Panjang skala amperemeter adalah $L$ dan jarak antara jarum dan bidang skala adalah $h$.",
+  "Peroleh ungkapan untuk kesalahan sistematis yang disebabkan oleh pembacaan arus yang tidak tepat.",
+  "Hitunglah nilai maksimum sudut $\\theta$ agar kesalahan pembacaan kurang dari satu skala bagian pada skala amperemeter. Panjang skala amperemeter adalah $L = 10\\ \\mathrm{cm}$ dan jarak antara jarum dan bidang skala adalah $h = 2.0\\ \\mathrm{mm}$."
+ ]
+}

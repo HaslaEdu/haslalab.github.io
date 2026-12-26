@@ -1,0 +1,10 @@
+{
+ "T1": [
+  "Trong bài này, chúng ta tìm hiểu một mô hình đơn giản hóa của tên lửa đẩy nhiên liệu rắn (SRB). SRB là phần bổ trợ cho tên lửa nhiên liệu lỏng và cung cấp lực đẩy cực lớn khi cất cánh, đổi lại xung lượng riêng thấp hơn. Chúng có thiết kế khá đơn giản – một ống chứa nhiên liệu đẩy rắn với một khoang rỗng ở giữa đóng vai trò buồng đốt. Khi nhiên liệu rắn cháy (cháy lan), khí bị đẩy ra khỏi buồng đốt qua một ống phụt, tạo ra lực đẩy. Người ta mong muốn chọn một thiết kế buồng đốt tạo ra lực đẩy không đổi (để giảm tải trọng kết cấu lên tàu vũ trụ) và đồng thời có áp suất và nhiệt độ bên trong không đổi (để giảm ứng suất lên SRB). Dưới đây là một sơ đồ, cùng với hình dạng điển hình của buồng đốt.\n{{fig:fig1}}\n\n**Dữ liệu:**\nTốc độ hóa hơi của bề mặt nhiên liệu: $v = 9\\times 10^{-3}\\ \\mathrm{m/s}$\nChiều dài buồng đốt: $l = 45\\ \\mathrm{m}$\nBán kính buồng đốt: $r_0 = 0.6\\ \\mathrm{m}$\nKhối lượng riêng của nhiên liệu đẩy: $\\rho = 1500\\ \\mathrm{kg/m^3}$\nKhối lượng mol của khí thải: $M = 0.040\\ \\mathrm{kg/mol}$\nNhiệt độ bên trong buồng: $T = 4000\\ \\mathrm{K}$\nHằng số khí lí tưởng: $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$",
+  "Tìm tốc độ đốt nhiên liệu (theo $\\mathrm{kg/s}$) như một hàm của thời gian đối với các thiết kế buồng đốt sau. Giả sử buồng đốt không bao giờ lan tới thành của SRB.\n{{fig:fig1b}}",
+  "Trả lời các câu sau cho thiết kế i.",
+  "Tính lực đẩy như một hàm của thời gian. Giả sử nhiệt độ và áp suất trong buồng không đổi, và khối lượng riêng của khí là $\\rho_g$.",
+  "Giả thiết các điều kiện bên trong không đổi có hợp lí đối với thiết kế này không?",
+  "Bây giờ giả sử nhiệt độ không đổi nhưng áp suất thay đổi. Ước lượng, với sai số trong phạm vi một thừa số 2, áp suất bên trong buồng như một hàm của thời gian."
+ ]
+}

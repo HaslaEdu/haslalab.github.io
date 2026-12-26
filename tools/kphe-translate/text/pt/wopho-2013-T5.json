@@ -1,0 +1,26 @@
+{
+ "5": [
+  "A caracterização do movimento de um objeto pontual quando atuam forças radiais e tangenciais é, em geral, bastante complicada e requer ferramentas matemáticas avançadas. No entanto, alguns sistemas, como o movimento de uma carga pontual perto de um dipolo elétrico, que tem um campo eletrostático muito específico, fornecem resultados interessantes, mesmo no caso em que o momento angular não se conserva.\n\nSuponha que os efeitos relativísticos e de radiação eletromagnética possam ser desprezados, salvo indicação em contrário.\n\n**1 Movimento do dipolo**\n\nComece com um caso em que um pequeno objeto pontual carregado, com carga $+Q$, está fixado à mesa. O centro do dipolo está fixo à distância $L$ do objeto carregado (veja a Figura 1). O dipolo consiste em duas pequenas esferas idênticas presas a uma haste fina e rígida de comprimento $d$, $d \\ll L$, de modo que o momento de inércia pode ser ignorado. Cada uma das esferas tem massa $m$, e suas cargas são $+q$ e $-q$. O dipolo pode girar em torno de seu centro em um plano paralelo à superfície da mesa lisa.\n{{fig:fig1}}",
+  "Calcule o período $T$ das pequenas oscilações do dipolo em torno de seu eixo de equilíbrio estável no campo eletrostático do objeto carregado.",
+  "Agora, o dipolo se move livremente em torno do objeto carregado, que continua fixado à mesa. O dipolo é lançado com velocidade inicial $\\mathbf{u}$, como mostrado na Figura 2. Os parâmetros do sistema são escolhidos de tal modo que o período de oscilação do dipolo no campo eletrostático do objeto fixo seja suficientemente grande para supor que o dipolo esteja sempre orientado ao longo da reta entre o dipolo e o objeto carregado.\n{{fig:fig2}}",
+  "Determine os módulos das componentes tangencial $v_{t1}$ e normal $v_{n1}$ da velocidade do dipolo em termos de $Q$, $q$, $m$, $d$, $u$, $L$ e $r$. ($r$ é a distância do centro do dipolo ao objeto carregado.)",
+  "Para que o dipolo se aproxime do objeto carregado, sua velocidade inicial deve ser menor que certo valor crítico, $u < v_{cr}$.",
+  "Determine essa velocidade inicial crítica $v_{cr}$.",
+  "Esboce a trajetória do centro de massa do dipolo para o caso em que o dipolo é lançado com a velocidade inicial crítica $v_{cr}$, considerando um tempo muito longo (os efeitos de radiação se manifestam).",
+  "Suponha que a condição $u < v_{cr}$ seja satisfeita e que os efeitos de radiação sejam muito pequenos.",
+  "Qual é o tempo $t_1$ necessário para que a distância entre o dipolo e o corpo carregado se reduza à metade da distância original?",
+  "**2 Movimento em torno do dipolo fixo**\n\nNesta parte, analise uma situação em que o momento angular não se conserva. O sistema é o mesmo da parte anterior, com a única diferença de que o dipolo está fixo e o pequeno objeto carregado, de massa $2m$, move-se em torno do dipolo. O campo eletrostático do dipolo é mais fácil de descrever no sistema de coordenadas polares, definido pela distância $r$ ao centro do dipolo e pelo ângulo $\\theta$ medido no sentido anti-horário, como mostrado na Figura 3.\n{{fig:fig3}}",
+  "Determine o potencial eletrostático $\\varphi$ a uma distância $r \\gg d$ do dipolo em função de $\\theta$.",
+  "Determine as componentes do campo elétrico $E_n$ e $E_\\tau$ em termos de $r$, $\\theta$, $q$ e $d$.",
+  "Qual é o torque, em relação ao centro do dipolo, aplicado ao objeto em movimento quando ele está à distância $r$ e no ângulo $\\theta$ em relação ao dipolo?",
+  "Determine a componente tangencial da velocidade $v_{\\tau 2}$ do objeto carregado em função das coordenadas $r$ e $\\theta$. Dica: $\\frac{d\\theta}{dt} = \\omega$ é a velocidade angular",
+  "Calcule a componente normal da velocidade $v_{n2}$ do objeto em movimento.",
+  "Agora é hora de comparar os resultados com os da primeira parte.",
+  "Determine o tempo $t_2$ necessário para que a distância entre o dipolo e o corpo carregado se reduza a $L/2$.",
+  "**3 Movimento circular**\n\nNesta parte, analisa-se a peculiaridade do movimento circular em torno do dipolo. Inicialmente, o sistema é o mesmo da Parte 2, exceto que o objeto carregado está ligado ao centro do dipolo por uma haste isolante leve e rígida de comprimento $L$. Essa haste gira facilmente em torno do eixo perpendicular à superfície da mesa. Assim, o objeto carregado se move em torno do dipolo ao longo de uma trajetória circular de raio $L$.",
+  "Quais são as velocidades máxima e mínima do objeto carregado, $v_{max}$ e $v_{min}$, durante o movimento circular em torno do dipolo?",
+  "Deduza uma expressão para a força $N$ exercida pelo objeto em movimento sobre a haste em termos de $m$, $L$, $Q$, $q$, $d$ e $u$.",
+  "Com que velocidade inicial $u_c$ o objeto carregado deve ser lançado para que se mova em torno do dipolo ao longo de uma trajetória circular, mesmo sem a haste rígida?",
+  "Esboce a órbita do objeto carregado na situação descrita em 3 após um longo tempo (os efeitos de radiação influenciam o movimento).\n\n**Matemática útil:** $\\int \\frac{x\\,dx}{\\sqrt{A - x^2}} = -\\sqrt{A - x^2} + C$, em que $A$ e $C$ são constantes"
+ ]
+}

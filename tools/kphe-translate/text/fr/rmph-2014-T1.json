@@ -1,0 +1,23 @@
+{
+ "1": [
+  "Ce problème comporte deux parties.\n\n**A. Détermination du rayon de courbure d'une courbe plane à l'aide de la mécanique**\n\nChaque élément de longueur infinitésimal d'une courbe peut être considéré comme appartenant à un cercle d'un certain rayon (voir figure 1). Ce rayon est appelé rayon de courbure. Pour déterminer le rayon de courbure en un point d'une courbe plane, on peut considérer que la courbe est la trajectoire d'un objet ponctuel, et que le point donné est l'objet lui-même.\n{{fig:fig1}}\nSoit $y = f(x)$ l'équation de la courbe, où $x$ et $y$ sont les coordonnées de l'objet.",
+  "Exprimer les composantes $v_x$ et $v_y$ de la vitesse de l'objet en fonction de $x$ et de ses dérivées par rapport au temps, et de $f(x)$ et de ses dérivées.",
+  "Soit $a_t$ la composante du vecteur accélération parallèle à la vitesse. Exprimer le vecteur $\\vec{a}_t$ en fonction de $v_x$, $v_y$, des composantes $a_x$ et $a_y$ de l'accélération, et des vecteurs unitaires $\\vec{i}$ et $\\vec{j}$ des axes $Ox$ et $Oy$.",
+  "Exprimer la norme (c'est-à-dire la valeur absolue) de la composante $\\vec{a}_n$ de l'accélération perpendiculaire à la vitesse, en fonction de $v_x$, $v_y$, $a_x$ et $a_y$.",
+  "Exprimer le rayon de courbure en fonction de $f(x)$ et de ses dérivées.",
+  "Trouver le rayon de courbure de la parabole $y = Ax^2$ ($A > 0$) en un point d'abscisse $x = x_0$.",
+  "Trouver la période des petites oscillations effectuées par une perle au fond d'une surface lisse d'équation $y = \\sin 2x\\ [\\mathrm{m}]$. Vous pouvez utiliser $g \\approx \\pi^2\\ [\\mathrm{m/s^2}]$, où $g$ est l'accélération de la pesanteur.",
+  "**B. Ressorts sur un cercle**\n\nDans ce problème, nous étudierons le mouvement d'un objet ponctuel de masse $m$ relié à $N + 1$ ressorts de raideur $k$. Les ressorts sont fixés à un cercle de rayon $R$ (voir figure 2) et ont une longueur à vide négligeable. Les points d'attache des ressorts sont répartis uniformément sur le cercle de sorte que, lorsque l'objet est au centre du cercle, l'angle entre deux ressorts adjacents est égal à $2\\pi/(N+1)$. Les ressorts sont numérotés de $0$ à $N$.\n{{fig:fig2}}\nL'angle $\\alpha$ et la coordonnée radiale $r$ de l'objet sont définis comme sur la figure 3. L'objet peut se déplacer dans le plan du cercle et on néglige les effets de la pesanteur dans tout le problème.\n{{fig:fig3}}",
+  "Calculer la longueur $l_n$ du $n$-ième ressort pour $r$ et $\\alpha$ quelconques.",
+  "Écrire l'énergie cinétique $E_{\\mathrm{kin}}$ et l'énergie potentielle $E_{\\mathrm{pot}}$ de l'objet en fonction de $r$, $\\alpha$ et de leurs dérivées par rapport au temps. (Ne pas encore calculer la somme dans l'énergie potentielle.)",
+  "Calculer les sommes\n$$\\sum_{n=0}^{N}\\cos\\left(\\frac{2n\\pi}{N+1}\\right)$$\net\n$$\\sum_{n=0}^{N}\\sin\\left(\\frac{2n\\pi}{N+1}\\right)$$\net utiliser les résultats pour calculer $E_{\\mathrm{pot}}$ pour $N$ quelconque.",
+  "Montrer que le moment cinétique $L$ se conserve.",
+  "Écrire l'équation implicite pour $r$ en fonction de $\\mathcal{L} \\equiv L/m$ et $\\omega^2 \\equiv (N+1)k/m$.",
+  "Effectuer la substitution\n$$r(t) = \\sqrt{z^2(t)+K},$$\noù $K$ est un paramètre non précisé, et obtenir l'équation « du mouvement » pour $z(t)$.\n\nDe façon peut-être surprenante, cette équation admet des solutions oscillantes $z(t) = A\\cos(\\omega t+\\phi_0)$.",
+  "Le montrer, et déterminer $A$ en fonction de $\\mathcal{L}$, $K$ et $\\omega$.\n\n$K$ et $\\phi_0$ peuvent être vus comme des constantes d'intégration à fixer par les conditions initiales. Comme l'équation du mouvement est du second ordre et que nous avons deux constantes d'intégration, il s'agit de la fonction la plus générale décrivant la distance $r(t)$. D'autre part, on peut remarquer que l'équation pour $r(t)$ reste inchangée lorsqu'on remplace $r$ par $-r$. Physiquement, cela revient à remplacer $\\alpha$ par $\\alpha+\\pi$, ce qui signifie que la distance du centre du cercle à l'objet est la même dans deux directions opposées quelconques.",
+  "Écrire $r(t)$ en fonction de $\\mathcal{L}$, $\\omega$, $K$ et $\\phi_0$. $r(t)$ est-elle périodique ? Le mouvement est-il périodique ? Ont-ils tous deux la même période ?",
+  "Décrire le mouvement de l'objet lorsque $L = 0$.",
+  "Trouver la valeur possible de $r$ pour laquelle l'objet pourrait effectuer un mouvement circulaire uniforme.\n\nSupposons maintenant que l'on retire les ressorts numérotés $0, d, 2d, \\dots$, où $d$ divise $N + 1$.",
+  "Justifier que l'expression de $r(t)$ obtenue à la partie n. reste valable, mais pour une valeur différente de $\\omega$. Quelle est cette nouvelle valeur $\\omega'$ en fonction de $\\omega$, $N$ et $d$ ?"
+ ]
+}

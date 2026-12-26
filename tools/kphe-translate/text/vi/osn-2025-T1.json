@@ -1,0 +1,24 @@
+{
+ "1": [
+  "**Sao Mộc**\n\nNăm 1995, một tàu thăm dò mang tên *Galileo Atmospheric Probe* được chế tạo để nghiên cứu Sao Mộc. Cho đến nay, đó là tàu thăm dò duy nhất từng đi vào khí quyển Sao Mộc, trước khi cuối cùng bị phá hủy bởi áp suất cực lớn ở độ sâu $d$ dưới bề mặt Sao Mộc. Nhiệm vụ của nó là nghiên cứu trực tiếp khí quyển Sao Mộc, trong đó có việc xác định khối lượng riêng của chất khí trên Sao Mộc. Để đơn giản hóa tính toán trong bài toán này, coi Sao Mộc là một khối cầu khí đồng chất bán kính $R$. Khối lượng của tàu thăm dò là $m$.",
+  "Dưới dạng hàm của khối lượng riêng của Sao Mộc ($\\rho$), hãy xác định thế năng của tàu thăm dò khi nó ở bên trong Sao Mộc tại khoảng cách $r$ tính từ tâm Sao Mộc.",
+  "Ban đầu tàu thăm dò được thả ra từ tàu mẹ Galileo đang bay quanh Sao Mộc và được điều chỉnh để đi vào bề mặt Sao Mộc với tốc độ $v_p$ theo góc $30^\\circ$ so với phương bán kính. Trong khi đi vào Sao Mộc, tàu thăm dò liên tục gửi dữ liệu đo xa cho biết góc giữa vectơ vận tốc của nó và phương bán kính hướng về tâm Sao Mộc. Ngay trước khi bị phá hủy, góc mà các nhà khoa học nhận được là $\\alpha = 45^\\circ$.",
+  "Xác định khối lượng riêng của Sao Mộc.",
+  "Nghiên cứu sâu hơn về cấu trúc của Sao Mộc được thực hiện vào năm 2016 bằng cách gửi một tàu thăm dò khác mang tên Juno. Một trong những mục tiêu của nó là nghiên cứu sự phân bố khối lượng của Sao Mộc. Kết quả cho thấy Sao Mộc gồm một lõi rắn bán kính $R_s$, bên ngoài lõi là chất khí cho đến bề mặt Sao Mộc. Sự phân bố khối lượng riêng như sau.\n$$\\rho(r) = \\begin{cases} \\rho_s & 0 < r < R_s \\\\ \\rho_g\\left(1 - \\dfrac{r}{R}\\right) & R_s < r < R \\end{cases}$$\nLưu ý rằng bây giờ khối lượng riêng của khí trên Sao Mộc không đồng đều mà giảm dần theo khoảng cách đến tâm Sao Mộc.",
+  "Xác định khối lượng toàn phần của Sao Mộc.",
+  "Để đơn giản hóa tính toán, trong phần này lấy $R_s = R/2$. Xác định cường độ trường hấp dẫn tại khoảng cách $r$. Xét tất cả các vùng."
+ ],
+ "2": [
+  "**Thanh và viên đạn**\n\nMột thanh mảnh đồng chất $AB$ có khối lượng $m_1$ và chiều dài $L$ được treo tự do với đầu $A$ trên một trục quay nhẵn tại điểm $O$. Thanh có thể quay trong mặt phẳng thẳng đứng. Ban đầu thanh treo thẳng xuống dưới. Một viên đạn khối lượng $m_2$ chuyển động với vận tốc theo phương ngang $v$ va vào thanh sao cho sau va chạm viên đạn găm vào thanh và lực theo phương ngang của trục $O$ tác dụng lên thanh ngay sau va chạm bằng không. Góc $\\theta$ là góc giữa phương thẳng đứng hướng xuống (vị trí ban đầu của thanh) và hệ (thanh và viên đạn) sau va chạm. Khi điểm $B$ ở vị trí cao nhất, hệ tuột khỏi trục quay. Gia tốc trọng trường $g$ hướng xuống dưới.\n{{fig:fig2}}",
+  "Xác định lực theo phương ngang và theo phương thẳng đứng mà trục quay tác dụng lên hệ (thanh và viên đạn) dưới dạng hàm của $\\theta$, theo tất cả các đại lượng đã nêu ở trên.",
+  "Tại thời điểm điểm $B$ ở vị trí cao nhất, trước khi hệ rời khỏi trục quay $O$, vận tốc góc của hệ là $\\omega_1$. Viết giá trị của $\\omega_1$ theo các đại lượng trên.",
+  "Sau đó hệ rời khỏi trục quay tại thời điểm $t = 0$. Xác định tọa độ của điểm $B$ $(x_B(t), y_B(t))$ dưới dạng hàm của thời gian $t$."
+ ],
+ "3": [
+  "**Bồn nước**\n\nMột bồn nước (bồn chứa lớn trên tháp nước) chứa nước có tổng thể tích $V$, và $\\rho_w$ là khối lượng riêng của nước. Bên trong bồn có một vật nhỏ có thể tích $v$ và khối lượng riêng $\\rho_m$ (xem hình). Bồn cùng với nước và vật bên trong đặt trên mặt một chiếc bàn vững chắc. Coi gia tốc trọng trường không đổi, bằng $g$, và khối lượng của bồn đủ nhỏ để có thể bỏ qua.\n{{fig:fig3}}",
+  "Do $\\rho_m$, vật nhỏ có gia tốc hướng lên gây ra bởi lực đẩy Archimedes. Xác định lực đẩy Archimedes tác dụng lên vật nhỏ và tính độ lớn gia tốc của nó. Bỏ qua độ nhớt. Biểu diễn kết quả theo $\\rho_m$, $\\rho_w$ và các đại lượng cần thiết khác.",
+  "Chuyển động đi lên của vật nhỏ làm một phần nước dịch chuyển xuống dưới, nên cả khối tâm của nước và khối tâm của toàn hệ đều dịch chuyển. Tính độ lớn và hướng của gia tốc khối tâm của toàn hệ.",
+  "Xác định độ lớn và hướng của tổng trọng lực tác dụng lên toàn hệ.",
+  "Xác định phản lực pháp tuyến mà mặt bàn tác dụng lên bồn."
+ ]
+}

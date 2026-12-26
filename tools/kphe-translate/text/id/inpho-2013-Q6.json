@@ -1,0 +1,14 @@
+{
+ "6": [
+  "Sebuah planet bermassa $m$ mengorbit sebuah bintang bermassa $M$ ($M \\gg m$) di bawah pengaruh gaya sentral. Gaya sentral ($F(r)\\hat{r}$) adalah gaya yang arahnya dari partikel menuju (atau menjauhi) suatu titik tetap di ruang, yaitu pusat, dan besarnya hanya bergantung pada jarak planet ke pusat. Jadi gaya gravitasi adalah gaya sentral, dan secara umum diketahui bahwa orbit benda di bawah pengaruh gaya gravitasi berupa irisan kerucut. Posisi planet di suatu titik $P$ dapat dinyatakan dalam koordinat polar $(r, \\theta)$ seperti ditunjukkan pada gambar di bawah:\n{{fig:fig6}}\n\nPosisi ($\\vec{r}$), kecepatan ($\\vec{v}$), dan percepatan ($\\vec{a}$) planet dapat dituliskan sebagai\n\n$$\\vec{r} = r\\hat{r}, \\quad \\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}, \\quad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (2\\dot{r}\\dot{\\theta} + r\\ddot{\\theta})\\hat{\\theta}$$\n\nAnggaplah gaya sentral adalah gaya gravitasi untuk bagian (c-h).",
+  "Hukum kedua Newton dapat dituliskan dalam bentuk skalar sebagai\n\n$$\\frac{d^2r}{dt^2} = g(r, \\theta, \\dot{r}, \\dot{\\theta})$$\n\nTentukan $g(r, \\theta, \\dot{r}, \\dot{\\theta})$.",
+  "Tunjukkan bahwa besar momentum sudut ($L$) planet konstan.",
+  "Tentukan energi total ($E$) planet pada jarak $r$ dari pusat gaya. Ambillah energi potensial bernilai nol pada $r$ yang besar.",
+  "Tuliskan bagian energi $V(r) = E - m\\dot{r}^2/2$ dalam $L$ dan besaran-besaran lain.",
+  "Sketsalah $V(r)$.",
+  "Berikan komentar tentang daerah yang diperbolehkan dan bentuk orbit jika energi planet $E > 0$, dan $E < 0$.",
+  "Tentukan jari-jari ($r_0$) orbit lingkaran dalam $L$, $m$, dan besaran-besaran terkait.",
+  "Mulai sekarang kita anggap orbitnya berupa lingkaran berjari-jari $r_0$ dan planet sedikit diganggu dari posisinya sehingga posisinya menjadi $r = r_0 + \\delta$ dengan $\\delta/r_0 \\ll 1$. Tunjukkan bahwa planet akan berosilasi harmonik sederhana di sekitar posisi rata-rata $r_0$. Tentukan periode ($T_r$) osilasi radial ini.",
+  "Untuk bagian ini kita anggap planet bergerak di bawah gaya yang dapat dinyatakan sebagai pangkat dari $r$, yaitu $F = -cr^n$ dengan $c$ ($c > 0$) suatu konstanta. Untuk nilai $n$ berapakah orbit yang stabil mungkin terjadi?"
+ ]
+}

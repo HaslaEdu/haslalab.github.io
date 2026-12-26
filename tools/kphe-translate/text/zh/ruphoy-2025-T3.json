@@ -1,0 +1,25 @@
+{
+ "1": [
+  "1844年，恩肖在他的力学教科书中描述了一个有趣的效应：放在旋转水平桌面上的球可以沿圆周运动，而这些圆周的轴不一定与桌面的转轴重合。1940年，爱因斯坦说这一事实不够有趣，不值得为它花费时间。在本题中，我们将尝试让阿尔伯特满意：对桌面更复杂的位置和形状求解这个问题。",
+  "**A部分. 恩肖说得对吗？（2.2分）**\n\n我们来研究半径为 $a$、质量为 $m$ 的球在以角速度 $\\vec\\Omega$ 旋转的水平桌面上的无滑动运动。\n{{fig:fig1}}\n\n用 $\\vec r$ 表示从桌面转轴到球心、平行于桌面的位矢，$\\vec a$ 表示从球心到球与桌面接触点的矢量，$\\vec\\omega$ 表示球的角速度，$\\vec g$ 表示重力加速度，$\\vec F$ 和 $\\vec N$ 分别表示作用在球上的摩擦力和支持力。球的转动惯量为 $I = \\beta m a^2$，其中 $\\beta = 2/5$。",
+  "用 $\\vec F$、$m$、$\\beta$、$\\vec a$ 表示 $\\ddot{\\vec r}$ 和 $\\dot{\\vec\\omega}$。",
+  "写出运动学约束条件。用 $\\dot{\\vec r}$、$\\vec a$、$\\vec r$、$\\vec\\omega$ 和 $\\vec\\Omega$ 表示答案。",
+  "用 $\\beta$、$\\dot{\\vec r}$ 和 $\\vec\\Omega$ 表示 $\\ddot{\\vec r}$。",
+  "设球的初始位置和初速度分别为 $\\vec r_0$ 和 $\\vec v_0$。确定在随后的运动中 $\\dot{\\vec r}$ 如何依赖于 $\\vec r$。定性画出这种情形下球心的运动轨迹，并标出特征尺寸和坐标。",
+  "**B部分. 倾斜的桌面（1.7分）**\n\n现在桌面是倾斜的，重力加速度在桌面上的投影 $\\vec g_\\parallel$ 不为零。其余记号与 **A** 部分相同。\n{{fig:fig2}}",
+  "用 $\\vec g_\\parallel$、$\\beta$、$\\dot{\\vec r}$ 和 $\\vec\\Omega$ 表示 $\\ddot{\\vec r}$。",
+  "记\n$$\\vec u = \\frac{\\left[\\vec\\Omega\\times\\vec g_\\parallel\\right]}{\\Omega^2}.$$\n定性画出在下列初速度下球心的运动轨迹：\n1. $\\vec v_0 = \\vec u$\n2. $\\vec v_0 = 2.5\\vec u$\n3. $\\vec v_0 = 5\\vec u$\n4. $\\vec v_0 = 0$\n\n对于情形4，取 $g_\\parallel = 1.0\\ \\mathrm{m/s^2}$、$\\Omega = 10\\ \\mathrm{rad/s}$，数值计算轨迹的特征尺寸。",
+  "**C部分. 圆锥形桌面（6.1分）**\n\n现在桌面是顶角为 $\\pi - 2\\theta$ 的圆锥面（见图）。我们来研究球在以角速度 $\\vec\\Omega$ 旋转的这种桌面上的无滑动运动。\n{{fig:fig3}}\n\n引入沿位矢方向和沿圆锥角速度方向的单位矢量：$\\vec r = r\\vec e_r$ 和 $\\vec\\Omega = \\Omega\\vec e_z$。此外，用 $\\vec\\zeta = \\dot\\varphi\\vec e_z$ 表示位矢转动的角速度，其中 $\\varphi$ 是球绕圆锥轴转过的角度。",
+  "用 $m$、$\\beta$、$\\vec a$、$\\vec r$、$\\vec N$、$\\vec g$、$\\dot{\\vec\\omega}$ 表示 $\\ddot{\\vec r}$。",
+  "写出运动学约束条件。用 $\\dot{\\vec r}$、$\\vec a$、$\\vec r$、$\\vec\\omega$、$\\vec\\Omega$ 表示答案。",
+  "用 $m$、$\\beta$、$\\vec a$、$\\vec N$、$\\vec g$、$\\dot{\\vec r}$、$\\vec\\Omega$、$\\vec\\zeta$、$\\vec\\omega$ 表示 $\\ddot{\\vec r}$。",
+  "当 $\\theta \\ll 1$ 时，并考虑到其他一些近似（以下均认为这些近似成立），**C3** 小题中的方程化为：\n$$\\ddot{\\vec r} = \\frac{1}{1+\\beta}\\left(\\vec g + \\frac{\\vec N}{m}\\right) + \\frac{\\beta[\\vec\\Omega\\times\\dot{\\vec r}]}{1+\\beta}.$$\n以下请使用这一表达式。",
+  "证明在所考虑的近似下，下列量守恒：\n$$l = r^2\\left(\\zeta - \\frac{\\Omega\\beta}{2(1+\\beta)}\\right).$$\n这里 $\\zeta = |\\vec\\zeta|$。",
+  "用 $r$、$\\zeta$、$\\beta$、$\\Omega$、$\\theta$ 和 $g$ 表示 $\\ddot r$。",
+  "确定在 $r$ 取哪些值时，球可以沿绕圆锥对称轴的圆形轨迹（$r = \\mathrm{const}$）运动，并确定与这种运动相对应的 $\\zeta$ 值。用 $r$、$\\beta$、$\\Omega$、$\\theta$ 和 $g$ 表示答案。",
+  "现在我们来研究沿非圆形轨迹的运动。",
+  "用 $l$、$r$、$g$、$\\beta$、$\\Omega$ 和 $\\theta$ 表示 $\\dot r^2$（可相差一个任意常数）。定性画出相图 $\\dot r(r)$ 的形状。",
+  "考虑半径为 $r_0$ 的圆形轨道的微小扰动。求微小径向振动的角频率 $\\xi$。用 $\\Omega$、$r_0$、$\\theta$、$g$、$\\beta$ 表示答案。",
+  "设球最初以 $\\dot\\varphi = \\zeta_0 = 0.44\\ \\mathrm{rad/s}$、$\\dot r = 0$、$r_0 = 15\\ \\mathrm{cm}$ 在 $\\theta = 1^\\circ$、$\\Omega = 10\\ \\mathrm{rad/s}$ 的圆锥上运动。画出轨迹的形状并标出其特征尺寸。已知 $g = 9.81\\ \\mathrm{m/s^2}$。\n\n注：可以认为已知这种情形下对圆形轨道的偏离很小，因此 $\\ddot r(r)$ 和 $\\dot\\varphi(r)$ 的依赖关系可以在 $r$ 的“平均”值附近用线性函数近似。"
+ ]
+}

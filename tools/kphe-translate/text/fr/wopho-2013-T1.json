@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Les moteurs à induction (ou asynchrones) sont les moteurs électriques les plus simples et les plus fiables. Ils sont alimentés en courant alternatif et ne comportent ni collecteur, ni bagues, ni balais. Ils sont constitués d'un stator et d'un rotor (voir fig. 1). Le stator est un ensemble fixe de bobines qui produit un champ magnétique tournant dans le plan perpendiculaire à l'axe du moteur. Le rotor est simplement une cage, c'est-à-dire un ensemble de boucles métalliques fermées fixées à l'axe du moteur. Le champ magnétique tournant produit par le stator induit un courant électrique dans les boucles de la cage, qui se comportent comme des dipôles magnétiques et interagissent avec le champ extérieur du stator. Il en résulte un couple exercé sur le rotor, qui se met à tourner.\n{{fig:fig1}}\n\nDans un modèle simplifié (voir fig. 2), on suppose que le vecteur induction magnétique $\\mathbf{B}$ produit par le stator tourne dans le plan $x$ – $y$ à une vitesse angulaire constante $\\boldsymbol{\\Omega}$ et qu'il a une norme constante $\\mathbf{B}$. L'axe du rotor est selon la direction $z$. Le rotor est assimilé à une bobine plate d'aire $A$, de nombre de spires $N$, de résistance ohmique $R$ et d'inductance propre $L$. Le vecteur $\\mathbf{n}$ perpendiculaire à cette bobine tourne lui aussi dans le plan $x$ – $y$.\n{{fig:fig2}}",
+  "**Régime permanent**\n\nÉtudions d'abord le régime permanent du moteur, lorsque sa vitesse angulaire $\\omega$ et son couple $T$ sont constants. Comme nous le verrons, lorsque le moteur est chargé, sa vitesse angulaire $\\omega$ devient inférieure à $\\Omega$. Il est commode de caractériser cet écart par le glissement\n$$s = \\frac{\\Omega - \\omega}{\\Omega},$$\nqui est un nombre sans dimension compris entre $0$ et $1$.\n\n**Régime permanent à faible charge**",
+  "On suppose que la charge est faible, de sorte que le glissement vérifie $s \\ll 1$. Déterminer la moyenne temporelle du couple $T$ exercé par le moteur en fonction du glissement $s$. (Faire des approximations raisonnables.)",
+  "**Régime permanent à charge quelconque**",
+  "Déterminer le couple moyen $T$ en fonction d'une valeur quelconque du glissement $s$ comprise entre $0$ et $1$.",
+  "On suppose que $\\frac{L\\Omega}{R} = 10$. Tracer l'allure du graphe de la fonction $T(s)$.",
+  "Déterminer le couple maximal en régime permanent $T_{\\max}$ et le glissement correspondant $s_0$.",
+  "**Rendement**",
+  "Déterminer le rendement $\\eta$ du moteur en fonction du glissement $s$. (On suppose qu'il n'y a aucune perte d'énergie par frottement ou par rayonnement.)",
+  "**Stabilité**",
+  "On suppose que le moteur est relié à un équipement (charge) dont la caractéristique $T_l(\\omega)$ est linéaire : pour une vitesse angulaire stationnaire $\\omega$, il faut un couple $T_l(\\omega) = K\\omega$, où $K$ est une constante positive. Déterminer graphiquement les points de fonctionnement stables et instables sur le graphe $T(s)$ obtenu à la question c) pour différentes valeurs de $K$.",
+  "**Glissement négatif**",
+  "Les valeurs négatives du glissement ont-elles une signification physique ? Si oui, laquelle ? Si non, pourquoi ?"
+ ]
+}

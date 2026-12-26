@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Ein Koaxialkabel (Abbildung 4a) besteht aus einem zentralen ohmschen Leiter mit dem Radius $a$, der Länge $h$ und dem Widerstand $R$, umgeben von einem koaxialen, ideal leitenden Zylinder mit dem Radius $b$; der Bereich zwischen dem Innenleiter und dem äußeren Zylinder ist Vakuum.\n\n{{fig:fig6}}\n\nDas Kabel ist auf der einen Seite mit einer kreisförmigen Batterie vernachlässigbarer Dicke verbunden (Abbildung 4b); der Bereich $r < a$ liegt auf dem Potential $V$, wobei das Potential im Inneren der Batterie radial gemäß\n\n$$\\phi(r) = \\frac{V}{\\ln\\frac{a}{b}}\\ln\\frac{r}{b}$$\n\nauf null abfällt.\n\nAuf der anderen Seite ist das Kabel mit einem kreisförmigen Lastwiderstand $R_L$ verbunden, der aus einem ohmschen Leiter vernachlässigbarer Dicke mit dem Innenradius $a$ und dem Außenradius $b$ besteht (Abbildung 4c). Betrachte die vier Bereiche\n\n| Bereich 1 | Bereich 2 | Bereich 3 | Bereich 4 |\n|---|---|---|---|\n| $0<r<a$, $0<z<h$ | $a<r<b$, $z=0$ | $a<r<b$, $z=h$ | $a<r<b$, $0<z<h$ |",
+  "Bestimme das elektrische Feld in jedem der vier Bereiche sowie die Flächenladungsdichten auf den Grenzflächen zwischen den vier Bereichen. Hinweis: Löse die Laplace-Gleichung in Zylinderkoordinaten (siehe auch den ersten Hinweis von Aufgabe 1) mit der Methode der Separation der Variablen, wobei die Separationskonstante gleich $0$ ist.",
+  "Bestimme den Poynting-Vektor in den obigen Bereichen und diskutiere die Energieflüsse zwischen den verschiedenen Bereichen.",
+  "Nimm schließlich $R = 0$ an, bestimme den elektromagnetischen Impuls des Systems und vergleiche ihn mit etwaigen Bewegungen der Teile des Systems."
+ ]
+}

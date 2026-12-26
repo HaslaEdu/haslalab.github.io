@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Ba con hổ đồng thời bắt đầu chuyển động trên một mặt nằm ngang với tốc độ có độ lớn không đổi. Vận tốc của con hổ thứ nhất tại mọi thời điểm hướng về con thứ hai, vận tốc của con thứ hai hướng về con thứ ba, và vận tốc của con thứ ba hướng về con thứ nhất. Tại thời điểm ban đầu, các con hổ tạo thành một tam giác vuông có các cạnh góc vuông bằng $L$ (Hình 1). Coi kích thước của các con hổ là nhỏ hơn nhiều so với $L$. Tốc độ của con hổ thứ nhất là $v_1 = v$, trong đó $v$ là một đại lượng đã biết, còn tốc độ $v_2$ và $v_3$ của con hổ thứ hai và thứ ba sao cho trong quá trình chuyển động, các góc của tam giác $ABC$ tạo bởi các con hổ không thay đổi.\n{{fig:fig1}}\n\nTa đưa vào một hệ tọa độ như chỉ trên hình vẽ. Gốc tọa độ trùng với vị trí của con hổ thứ nhất lúc xuất phát (điểm $A$).\n\nKhi trả lời ba câu hỏi đầu tiên, giả thiết rằng các con hổ không bị trượt trên mặt phẳng và có thể tạo ra lực bất kì. Hãy tìm:",
+  "thời gian $t$ sau đó các con hổ gặp nhau;",
+  "tốc độ $v_2$ và $v_3$ của con hổ thứ hai và thứ ba;",
+  "tọa độ $(x, y)$ của điểm mà các con hổ gặp nhau.",
+  "Trong thực tế, chuyển động của các con hổ bị giới hạn bởi hệ số ma sát giữa chân của chúng với mặt phẳng. Hệ số này như nhau đối với mỗi con hổ và bằng $\\mu$. Gia tốc rơi tự do là $g$.",
+  "Các con hổ có thể duy trì chuyển động như vậy trong khoảng thời gian $\\tau$ bằng bao nhiêu kể từ lúc xuất phát?"
+ ],
+ "2": [
+  "Một hình trụ kim loại dài vô hạn không tích điện bán kính $R$ được đặt trong một điện trường đều $\\vec E_0$. Trục của hình trụ và vectơ cường độ điện trường nằm ngang và vuông góc với nhau (Hình 2). Điện trường hướng sang phải. Trên bề mặt hình trụ thiết lập một sự phân bố nào đó của các điện tích cảm ứng.\n{{fig:fig2a}}\n\nTiếp theo, xét một hình trụ không dẫn điện thành mỏng dài vô hạn có cùng bán kính $R$, ở ngoài điện trường $\\vec E_0$ và ở xa hình trụ thứ nhất (dẫn điện). Ta đặt lên bề mặt của nó các điện tích sao cho sự phụ thuộc của mật độ điện tích vào góc $\\theta$ so với phương ngang (Hình 3) là như nhau đối với cả hai hình trụ. Hình trụ không dẫn điện nằm ngang trong trường trọng lực. Gia tốc rơi tự do là $\\vec g$ (Hình 3).\n\nBên trong hình trụ không dẫn điện ta đặt một điện tích điểm dương nhẵn $q$ có khối lượng $m$.\n{{fig:fig2b}}",
+  "Xác định độ biến thiên tổng thế năng của điện tích điểm (năng lượng của nó trong trường trọng lực và trong điện trường) khi nó được di chuyển từ vị trí ngoài cùng bên trái đến vị trí ngoài cùng bên phải.",
+  "Điện tích điểm được đặt ở vị trí thấp nhất và được truyền một vận tốc ban đầu $v_0$ hướng sang trái, vuông góc với trục hình trụ. Tìm tốc độ cực đại $v_{\\text{макс}}$ của điện tích trong quá trình chuyển động sau đó.",
+  "Với những giá trị nào của $v_0$ thì điện tích điểm sẽ thực hiện được một vòng quay trọn vẹn?"
+ ],
+ "3": [
+  "Một chiếc xe đẩy điện dùng để di chuyển hàng hóa gồm hai bánh xe hình trụ và một thân xe. Khoảng cách giữa các trục bánh xe là $2l$. Khối tâm $O$ của xe ở độ cao $h$ so với sàn và ở cách điểm chính giữa hai trục một khoảng $x$ ($x > 0$) về bên phải. Các động cơ điện làm cho các bánh xe quay nhanh theo chiều ngược nhau, như chỉ trên Hình 4. Hệ số ma sát giữa bánh xe và sàn là $\\mu$ ($\\mu < l/h$). Có thể bỏ qua khối lượng của các bánh xe. Gia tốc rơi tự do là $g$. Hãy xác định:\n{{fig:fig3}}",
+  "gia tốc của xe tại thời điểm ban đầu, nếu các bánh xe không bị nhấc lên khỏi sàn;",
+  "với (những) giá trị nào thì có thể có chuyển động mà các bánh xe không bị nhấc lên khỏi sàn."
+ ],
+ "4": [
+  "Trong khí quyển có áp suất $p_0 = 10^5\\ \\mathrm{Pa}$ có đặt một bình hình trụ thẳng đứng tiết diện $S = 0.01\\ \\mathrm{m^2}$ và chiều cao $2H$ ($H = 1\\ \\mathrm{m}$). Một pit-tông kín có thể chuyển động không ma sát dọc theo thành bình. Thành bình và pit-tông không dẫn nhiệt. Ban đầu pit-tông nằm yên trên những giá đỡ nhỏ ở độ cao $H$ so với đáy bình. Toàn bộ không khí bên dưới pit-tông được hút ra, và một lượng chất lỏng nào đó được đưa vào đó. Sau khi thiết lập cân bằng nhiệt động, nhiệt độ của các chất trong bình là $T_0 = 350\\ \\mathrm{K}$. Sau đó bật một bộ nung, và các chất bên dưới pit-tông được nung nóng từ từ qua đáy bình. Trong quá trình nung, người ta đo nhiệt độ và áp suất bên dưới pit-tông. Khi mặt dưới của pit-tông đạt đến vạch $2H$ thì ngừng nung. Đồ thị của sự phụ thuộc đo được từ lúc bắt đầu nung đến lúc kết thúc được cho trên Hình 6.\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nNhiệt hóa hơi riêng của chất lỏng ở nhiệt độ $1.1T_0$ là $L = 2.2\\ \\mathrm{MJ/kg}$. Khối lượng mol của chất lỏng là $\\mu = 18\\ \\mathrm{g/mol}$, hằng số khí phổ biến là $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$, và gia tốc rơi tự do là $g = 9.8\\ \\mathrm{m/s^2}$. Hơi của chất lỏng có thể coi là khí lí tưởng đa nguyên tử. Thể tích của chất lỏng nhỏ hơn nhiều so với $SH$. Hãy xác định:",
+  "khối lượng $M$ của pit-tông;",
+  "khối lượng $m_0$ của các chất bên dưới pit-tông (tổng cộng ở mọi trạng thái tập hợp);",
+  "nhiệt lượng $Q$ cung cấp cho bình kể từ thời điểm pit-tông rời khỏi các giá đỡ cho đến khi kết thúc quá trình nung."
+ ],
+ "5": [
+  "Một nguồn điện gồm một nguồn điện áp một chiều lí tưởng $\\mathscr{E}$ và một điện trở nhiệt mắc nối tiếp; điện trở của điện trở nhiệt phụ thuộc vào nhiệt độ theo quy luật\n$$R = R_0\\left(1 + \\alpha\\left(t - t_0\\right)\\right)$$\ntrong đó $R_0$ là điện trở của điện trở ở nhiệt độ $t_0 = 0^\\circ\\mathrm{C}$, $t$ là nhiệt độ ổn định của điện trở, và $\\alpha$ là một hệ số không đổi.\n{{fig:fig5a}}\n\nĐồ thị biểu diễn đường đặc tuyến tải của nguồn, tức là sự phụ thuộc của điện áp ổn định $U_{AB}$ giữa các đầu cực của nó vào cường độ dòng điện $I$ chạy qua nó. Khi có dòng điện $I_1 = 0.55\\ \\mathrm{A}$ chạy qua, mạch bị đứt vì điện trở bị nóng chảy. Nhiệt độ nóng chảy đã biết và bằng $t_{\\text{пл}} = 306^\\circ\\mathrm{C}$. Công suất mất nhiệt ra môi trường xung quanh từ điện trở bị nung nóng đến nhiệt độ $t$ là $N = \\beta\\left(t - t_{\\text{среды}}\\right)$, trong đó $\\beta$ là một hệ số không đổi chưa biết. Giả thiết rằng nhiệt độ môi trường là $t_{\\text{среды}} = t_0$. Hãy xác định:",
+  "điện áp $\\mathscr{E}$ của nguồn lí tưởng;",
+  "điện trở $R_0$;",
+  "điện áp $U_{AB}$ giữa các đầu cực $A$ và $B$ nếu nối vào chúng một điện trở có điện trở $10\\ \\Omega$;",
+  "giá trị của $\\alpha$;",
+  "cường độ dòng điện nào mà một điện trở tương tự, có cùng giá trị các tham số $R_0$ và $\\alpha$ nhưng có nhiệt độ nóng chảy rất cao, chắc chắn không thể cho đi qua.\n{{fig:fig5b}}"
+ ]
+}

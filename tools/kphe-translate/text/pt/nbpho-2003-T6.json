@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Uma partícula de massa $m$ e carga $q$ está em um campo magnético homogêneo de indução $B$ (o vetor é paralelo ao eixo $z$). O tempo característico do sistema é o período ciclotrônico da partícula, $T_B = 2\\pi m/Bq$. O sistema está situado entre dois eletrodos paralelos, que podem ser usados para criar um campo elétrico $E$ homogêneo, paralelo ao eixo $x$.",
+  "A partícula está em repouso. No instante $t = 0$, o campo elétrico $E$ é ligado; após um curto intervalo de tempo $\\tau$ ($\\tau \\ll T_B$), ele é desligado novamente. Qual será a trajetória da partícula?",
+  "Sejam $p_x$ e $p_y$ as componentes $x$ e $y$ do momento linear da partícula. Esboce a trajetória da partícula no plano $(p_x, p_y)$ e represente os vetores momento linear nos instantes $t_n = nT_B/4$ ($n = 1, 2, 3$ e $4$).",
+  "Considere a situação em que o liga-desliga do campo elétrico é feito periodicamente, a partir de $t = 0$, após intervalos de tempo iguais $\\Delta t = T_B/4$. Esboce as trajetórias da partícula nos planos $(p_x, p_y)$ e $(x, y)$.",
+  "Seja o período curto, $\\Delta t \\ll T_B$ (mas ainda muito maior que a duração do pulso, $\\Delta t \\gg \\tau$). Mostre que, após o $n$-ésimo pulso (no instante $t_n = n\\Delta t$), o momento linear da partícula pode ser representado como a soma de $n$ vetores $\\vec p_i$, em que todos os vetores componentes têm o mesmo módulo (o módulo sendo independente de $n$) e vetores vizinhos ($\\vec p_i$ e $\\vec p_{i+1}$, $i = 1, 2, \\ldots$) formam ângulos iguais entre si.",
+  "Considere o caso limite $\\Delta t \\to 0$, de modo que $E\\tau/\\Delta t \\to E_k$ ($E_k$ denota a média temporal do campo elétrico). Esboce a trajetória da partícula no plano $(p_x, p_y)$ e expresse a velocidade média da partícula (vetorialmente; média sobre o período ciclotrônico) por meio das grandezas $E_k$ e $B$.",
+  "Voltemos aos intervalos de tempo não nulos (mas ainda pequenos, $\\Delta t \\ll T_B$). Consideremos o caso em que os pulsos têm polaridade alternada: no $2n$-ésimo pulso, o campo elétrico é $+E$, e no $2n+1$-ésimo pulso, $-E$. Encontre a velocidade média da partícula (vetorialmente), com média sobre o período ciclotrônico."
+ ]
+}

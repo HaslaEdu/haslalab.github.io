@@ -1,0 +1,26 @@
+{
+ "5": [
+  "Penggambaran gerak benda titik ketika bekerja gaya radial dan tangensial sekaligus biasanya cukup rumit dan memerlukan perangkat matematika tingkat lanjut. Namun, beberapa sistem, seperti gerak muatan titik di dekat dipol listrik yang memiliki medan elektrostatik yang sangat khas, memberikan hasil yang menarik, bahkan untuk kasus ketika momentum sudut tidak kekal.\n\nAnggap efek relativistik dan efek radiasi elektromagnetik dapat diabaikan, kecuali dinyatakan lain.\n\n**1 Gerak dipol**\n\nMulailah dengan kasus ketika sebuah benda kecil bermuatan titik dengan muatan $+Q$ dipasang tetap pada meja. Pusat dipol dipasang tetap pada jarak $L$ dari benda bermuatan (lihat Gambar 1). Dipol terdiri atas dua bola kecil identik yang dipasang pada sebuah batang kaku yang sangat ringan dengan panjang $d$, $d \\ll L$, sehingga momen inersia batang dapat diabaikan. Masing-masing bola bermassa $m$ dan bermuatan $+q$ dan $-q$. Dipol dapat berotasi mengelilingi pusatnya pada bidang yang sejajar dengan permukaan meja yang licin.\n{{fig:fig1}}",
+  "Hitung periode osilasi kecil $T$ dipol di sekitar sumbu kesetimbangan stabilnya dalam medan elektrostatik benda bermuatan.",
+  "Sekarang, dipol bergerak bebas mengelilingi benda bermuatan, yang masih terpasang tetap pada meja. Dipol diluncurkan dengan kecepatan awal $\\mathbf{u}$, seperti ditunjukkan pada Gambar 2. Parameter sistem dipilih sedemikian rupa sehingga periode osilasi dipol dalam medan elektrostatik benda yang tetap cukup besar untuk menganggap bahwa dipol selalu berorientasi sepanjang garis antara dipol dan benda bermuatan.\n{{fig:fig2}}",
+  "Tentukan besar komponen tangensial $v_{t1}$ dan komponen normal $v_{n1}$ dari kecepatan dipol dalam $Q$, $q$, $m$, $d$, $u$, $L$, dan $r$. ($r$ adalah jarak dari pusat dipol ke benda bermuatan).",
+  "Agar dipol dapat semakin mendekati benda bermuatan, kecepatan awalnya harus lebih kecil daripada suatu nilai kritis, $u < v_{cr}$.",
+  "Tentukan kecepatan awal kritis $v_{cr}$ ini.",
+  "Gambarkan sketsa lintasan pusat massa dipol untuk kasus ketika dipol diluncurkan dengan kecepatan awal kritis $v_{cr}$, dengan meninjau selang waktu yang sangat lama (efek radiasi berpengaruh).",
+  "Misalkan syarat $u < v_{cr}$ dipenuhi dan efek radiasi sangat kecil.",
+  "Berapakah waktu $t_1$ yang diperlukan agar jarak antara dipol dan benda bermuatan berkurang menjadi setengah jarak semula?",
+  "**2 Gerak mengelilingi dipol yang tetap**\n\nPada bagian ini, analisislah situasi ketika momentum sudut tidak kekal. Sistemnya sama seperti pada bagian sebelumnya, dengan satu-satunya perbedaan bahwa dipol dipasang tetap dan benda kecil bermuatan dengan massa $2m$ bergerak mengelilingi dipol. Medan elektrostatik dipol lebih mudah dijelaskan dalam sistem koordinat polar, yang didefinisikan dengan jarak $r$ dari pusat dipol dan sudut $\\theta$ yang dihitung berlawanan arah jarum jam, seperti ditunjukkan pada Gambar 3.\n{{fig:fig3}}",
+  "Tentukan potensial elektrostatik $\\varphi$ pada jarak $r \\gg d$ dari dipol sebagai fungsi $\\theta$.",
+  "Tentukan komponen-komponen medan listrik $E_n$ dan $E_\\tau$ dalam $r$, $\\theta$, $q$, dan $d$.",
+  "Berapakah torsi yang bekerja pada benda yang bergerak, dihitung terhadap pusat dipol, ketika benda berada pada jarak $r$ dan sudut $\\theta$ dari dipol?",
+  "Tentukan komponen tangensial kecepatan $v_{\\tau 2}$ benda bermuatan sebagai fungsi koordinat $r$ dan $\\theta$. Petunjuk: $\\frac{d\\theta}{dt} = \\omega$ kecepatan sudut",
+  "Hitung komponen normal kecepatan $v_{n2}$ benda yang bergerak.",
+  "Sekarang saatnya membandingkan hasil dengan bagian pertama.",
+  "Tentukan waktu $t_2$ yang diperlukan agar jarak antara dipol dan benda bermuatan berkurang menjadi $L/2$.",
+  "**3 Gerak melingkar**\n\nPada bagian ini dianalisis kekhasan gerak melingkar mengelilingi dipol. Mula-mula, sistemnya sama seperti pada Bagian 2, kecuali bahwa benda bermuatan dihubungkan ke pusat dipol dengan sebuah batang isolator kaku yang ringan dengan panjang $L$. Batang ini dapat berotasi dengan mudah mengelilingi sumbu yang tegak lurus permukaan meja. Dengan demikian, benda bermuatan bergerak mengelilingi dipol pada lintasan lingkaran berjari-jari $L$.",
+  "Berapakah kecepatan maksimum dan minimum benda bermuatan, $v_{max}$ dan $v_{min}$, selama gerak melingkar mengelilingi dipol?",
+  "Turunkan ungkapan untuk gaya $N$ yang dikerjakan oleh benda yang bergerak pada batang dalam $m$, $L$, $Q$, $q$, $d$, dan $u$.",
+  "Dengan kecepatan awal $u_c$ berapakah benda bermuatan harus diluncurkan agar benda tersebut bergerak mengelilingi dipol pada lintasan lingkaran, bahkan tanpa batang kaku?",
+  "Gambarkan sketsa orbit benda bermuatan untuk situasi yang dijelaskan pada 3 setelah waktu yang lama (efek radiasi memengaruhi gerak).\n\n**Matematika yang berguna:** $\\int \\frac{x\\,dx}{\\sqrt{A - x^2}} = -\\sqrt{A - x^2} + C$, dengan $A$ dan $C$ adalah suatu konstanta"
+ ]
+}

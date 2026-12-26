@@ -20,7 +20,7 @@ const NUMWORDS = {
   en: { twice: 2, double: 2, doubles: 2, doubled: 2, doubling: 2, triple: 3, triples: 3, tripled: 3, quadruple: 4, two: 2, three: 3, four: 4,
         // spelled-out numbers, ordinals and months, which a translation may write in digits (一月1日 → 1月1日, "ten times" → 10倍)
         one: 1, once: 1, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, twenty: 20, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, million: 1000000, hundred: 100, thousand: 1000,
-        first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, century: 100,
+        first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, century: 100,
         january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 },
   es: { doble: 2, duplica: 2, duplicar: 2, dos: 2, triple: 3, triplica: 3, tres: 3, cuatro: 4, cuádruple: 4 },
   pt: { dobro: 2, dobra: 2, duplica: 2, dois: 2, duas: 2, triplo: 3, triplica: 3, três: 3, quatro: 4, quádruplo: 4 },
@@ -34,10 +34,20 @@ const numbersMatch = (en, t, lang) => {
   const A = a.concat(words(en, 'en')).sort(), B = b.concat(words(t, lang)).sort();
   // every digit on one side is accounted for on the other, words included
   const covers = (x, y) => { const c = {}; y.forEach(v => c[v] = (c[v] || 0) + 1); return x.every(v => c[v]-- > 0); };
-  return covers(a, B) && covers(b, A);
+  if (covers(a, B) && covers(b, A)) return true;
+  // large numbers in the units each language counts in: "7 billion" and "70億" / "70亿" / "7 mil millones" agree
+  const big = (x, re, unit) => x.replace(re, (m, n, u) => ' ' + String(Math.round(parseFloat(n) * unit[u.toLowerCase()])) + ' ');
+  const en2 = big(en, /(?<![\d.])(\d+(?:\.\d+)?)\s*(billion|million|thousand)\b/gi, { billion: 1e9, million: 1e6, thousand: 1e3 });
+  const t2 = big(t, /(?<![\d.])(\d+(?:\.\d+)?)\s*(億|亿|萬|万)/g, { '億': 1e8, '亿': 1e8, '萬': 1e4, '万': 1e4 });
+  if (en2 === en && t2 === t) return false;
+  const a2 = numbers(en2).split(' ').filter(Boolean), b2 = numbers(t2).split(' ').filter(Boolean);
+  return covers(a2, b2.concat(words(t, lang))) && covers(b2, a2.concat(words(en2, 'en')));
 };
+// a century in Roman numerals (siglo XIX, XVIII века, XIXe siècle) counts as its number
+const ROMAN_CENTURY = { XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20, XXI: 21 };
 const numbers = t => (t.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\{\{fig:[^}]*\}\}|\[\d+\s*[-–~]\s*\d+\]/g, ' ')
-  .replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
+  .replace(/(?<![A-Za-z])(XX?(?:IX|IV|V?I{0,3}))(?=e\b|th\b|[^A-Za-z]|$)/g, m => ROMAN_CENTURY[m] ? ' ' + ROMAN_CENTURY[m] + ' ' : m)
+  .replace(/(?<![\d.,])0,(\d)/g, "0.$1").replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2').match(/\d+(?:\.\d+)?/g) || []).sort().join(' ');
 
 function checkLang(lang) {
   const errs = [];
@@ -53,7 +63,9 @@ function checkLang(lang) {
       const tr = o[p.n];
       if (!Array.isArray(tr) || tr.length !== p.blocks.length) { errs.push(`${rec.id} #${p.n}: ${Array.isArray(tr) ? tr.length : 'no'} blocks, want ${p.blocks.length}`); ok = false; continue; }
       p.blocks.forEach((b, i) => {
-        const en = b.text.en, t = tr[i];
+        // an English ordinal written as maths ($18^{\mathrm{th}}$) may be written the language's own way: it counts as its number
+        const ord = x => x.replace(/\$\s*(\d+)\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, ' $1 ').replace(/\$\s*([a-zA-Z])\s*\^\s*\{?\s*(?:\\(?:mathrm|text|rm)\s*\{\s*)?(?:st|nd|rd|th)\s*\}?\s*\}?\s*\$/g, '$$$1$$');
+        const en = ord(b.text.en), t = typeof tr[i] === 'string' ? ord(tr[i]) : tr[i];
         if (typeof t !== 'string' || !t.trim()) { errs.push(`${rec.id} #${p.n}.${i}: empty`); ok = false; return; }
         for (const [name, fn] of [['figures', figs], ['math', maths], ['choices', marks], ['statement letters', letters], ['panels', panels]]) {
           if (fn(en) !== fn(t)) { errs.push(`${rec.id} #${p.n}.${i}: ${name} differ: en «${fn(en).slice(0, 160)}» vs «${fn(t).slice(0, 160)}»`); ok = false; }

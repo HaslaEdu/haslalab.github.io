@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Los avances recientes en nanotecnología han permitido crear «átomos artificiales», los llamados puntos cuánticos. Se trata de estructuras de tamaño nanométrico que, gracias a sus propiedades ópticas y electrónicas, tienen diversas aplicaciones: desde ordenadores cuánticos y células solares hasta la obtención de imágenes de células vivas. En este problema se considera un modelo del movimiento de los electrones en un punto cuántico.\n\nConsidere el movimiento de dos electrones (de masa $m$ y carga $q = -e$) en un plano perpendicular a las líneas de un campo magnético uniforme de inducción $\\vec B = B\\vec k$. Los electrones pueden considerarse partículas puntuales entre las que solo existe la interacción coulombiana. Los efectos relativistas pueden despreciarse.\n\nSuponga que en el instante inicial los electrones están a una distancia $d$ el uno del otro. A los electrones se les comunican velocidades de igual módulo pero de sentidos opuestos, tales que la distancia entre ellos no cambia durante el movimiento posterior.\n{{fig:fig1}}",
+  "¿Cuál es la distancia mínima posible $d_{\\mathrm{min}}$ entre los electrones para que el movimiento descrito sea posible?",
+  "Halle la rapidez $v_{\\mathrm{m}}$ que debe comunicarse a los electrones para que durante su movimiento se mantenga entre ellos la distancia $d_{\\mathrm{min}}$ hallada en A1.",
+  "Considere ahora el caso en que, en el instante inicial, solo a uno de los electrones se le comunica una velocidad $v_0$ tal que la distancia entre ellos no cambia y sigue siendo igual a $d_1 = 2\\sqrt[3]{\\frac{m}{4\\pi\\varepsilon_0 B^2}}$.\n{{fig:fig2}}",
+  "Halle la velocidad angular $\\omega$ del centro de masas durante el movimiento de los electrones.",
+  "Halle el tiempo al cabo del cual los módulos de las velocidades de los dos electrones se igualan por primera vez.",
+  "Volvamos al modelo de la parte A. Los electrones están a una distancia $d$ el uno del otro y se les comunican velocidades opuestas $v_0$.",
+  "Obtenga una expresión para la energía cinética de un electrón $K = K(m, v_r, \\omega, r)$, donde $v_r = \\frac{\\mathrm{d}r}{\\mathrm{d}t}, \\omega = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$, y $r$ y $\\theta$ dan la posición del electrón en el sistema del centro de masas.",
+  "Halle la derivada temporal del momento angular $\\frac{\\mathrm{d}L}{\\mathrm{d}t}$ durante el movimiento de los electrones.",
+  "Halle una integral de movimiento para el caso considerado, es decir, halle una función $J$ para la cual se cumple $\\frac{\\mathrm{d}J}{\\mathrm{d}t} = 0$.\n\n**Indicación:** Recuerde las clases de junio.",
+  "Escriba la energía total del electrón en la forma $E = K(v_r) + U(r)$. Exprésela en función de $J$, $e$, $B$, $r$ y constantes físicas.",
+  "Trace la gráfica de $U(r)$ e indique sus características principales.",
+  "Desarrolle la función $U(r)$ en serie de Taylor hasta el primer término no trivial cerca de los puntos singulares del apartado C5. Basándose en el desarrollo, trace la trayectoria de los electrones a los que se comunicó una pequeña componente radial de la velocidad $v_{r0}$ además de la velocidad del movimiento circular $v_0$.\n{{fig:fig3}}"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "6": [
+  "Un planeta de masa $m$ orbita alrededor de una estrella de masa $M$ ($M \\gg m$) bajo la influencia de una fuerza central. Una fuerza central ($F(r)\\hat{r}$) es una fuerza dirigida desde la partícula hacia (o en sentido contrario a) un punto fijo del espacio, el centro, y cuya magnitud depende solo de la distancia del planeta al centro. Así, la fuerza gravitatoria es una fuerza central, y es bien sabido que la órbita de un cuerpo bajo la influencia de la fuerza gravitatoria es una sección cónica. La posición del planeta en un punto $P$ puede expresarse en coordenadas polares $(r, \\theta)$, como se muestra en la figura siguiente:\n{{fig:fig6}}\n\nLa posición ($\\vec{r}$), la velocidad ($\\vec{v}$) y la aceleración ($\\vec{a}$) del planeta pueden escribirse como\n\n$$\\vec{r} = r\\hat{r}, \\quad \\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}, \\quad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (2\\dot{r}\\dot{\\theta} + r\\ddot{\\theta})\\hat{\\theta}$$\n\nEn los apartados (c-h) considere que la fuerza central es la fuerza gravitatoria.",
+  "La forma escalar de la segunda ley de Newton puede escribirse como\n\n$$\\frac{d^2r}{dt^2} = g(r, \\theta, \\dot{r}, \\dot{\\theta})$$\n\nObtenga $g(r, \\theta, \\dot{r}, \\dot{\\theta})$.",
+  "Demuestre que la magnitud del momento angular ($L$) del planeta es constante.",
+  "Obtenga la energía total ($E$) del planeta a una distancia $r$ del centro de fuerzas. Tome la energía potencial igual a cero para $r$ grande.",
+  "Escriba la parte de la energía $V(r) = E - m\\dot{r}^2/2$ en función de $L$ y otras magnitudes.",
+  "Esboce $V(r)$.",
+  "Comente las regiones permitidas y la forma de la órbita si la energía del planeta es $E > 0$ y $E < 0$.",
+  "Obtenga el radio ($r_0$) de la órbita circular en función de $L$, $m$ y magnitudes relacionadas.",
+  "De aquí en adelante consideramos que la órbita es circular de radio $r_0$ y que el planeta se perturba ligeramente de su posición, de modo que su posición es $r = r_0 + \\delta$, donde $\\delta/r_0 \\ll 1$. Demuestre que el planeta oscilará con movimiento armónico simple alrededor de la posición media $r_0$. Obtenga el período ($T_r$) de estas oscilaciones radiales.",
+  "En este apartado suponemos que el planeta se mueve bajo una fuerza que puede expresarse como una potencia de $r$, $F = -cr^n$, donde $c$ ($c > 0$) es una constante. ¿Para qué valores de $n$ es posible una órbita estable?"
+ ]
+}

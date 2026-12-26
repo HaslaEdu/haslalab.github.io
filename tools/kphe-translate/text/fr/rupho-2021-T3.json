@@ -1,0 +1,30 @@
+{
+ "1": [
+  "Depuis un bateau descendant le courant d'une rivière, on fait descendre dans l'eau une bille métallique. La bille tombe sur le fond de la rivière à une distance horizontale $l_1$ de l'endroit où elle a été mise à l'eau. Si l'on met la bille à l'eau depuis un bateau remontant le courant, elle tombe sur le fond à une distance $l_2$ en aval. Pour un bateau traversant la rivière selon une trajectoire perpendiculaire au courant, la distance jusqu'au point où la bille touche le fond est $l_3$.",
+  "Quelle est la distance jusqu'au point de chute sur le fond pour un bateau se déplaçant sur un lac de même profondeur que la rivière ?",
+  "Combien de fois la vitesse du bateau est-elle supérieure à la vitesse du courant ?",
+  "La composante verticale de la vitesse de la bille lorsqu'elle entre dans l'eau est nulle ; la loi selon laquelle la force de résistance dépend du mouvement de la bille dans l'eau est inconnue ; toutes les distances sont mesurées horizontalement depuis le point d'entrée de la bille dans l'eau jusqu'au point où elle touche le fond. Le courant et la profondeur de la rivière sont partout les mêmes. Le moteur du bateau développe une force de poussée constante quel que soit le sens du mouvement."
+ ],
+ "2": [
+  "Dans un réacteur, une réaction chimique dans une solution aqueuse d'une certaine substance dégage de la chaleur avec une puissance $N = 5\\ \\mathrm{kW}$. Pour réguler la température, on insuffle de l'air dans le réacteur par des tubes percés de petits trous posés au fond du réacteur. La pression de l'air fourni au réacteur peut être prise égale à la pression atmosphérique, $P_0 = 10^5\\ \\mathrm{Pa}$, et sa température égale à la température de la pièce $T_0 = 22\\ ^\\circ\\mathrm{C}$. Déterminez le débit volumique d'air $q$ nécessaire pour maintenir dans le réacteur la température $T < T_K$, où $T_K = 100\\ ^\\circ\\mathrm{C}$ est la température d'ébullition de la solution aqueuse à la pression atmosphérique. Considérez $T_K - T \\ll T_K$. Déterminez la valeur numérique de $q$ pour $T = 95\\ ^\\circ\\mathrm{C}$.\n{{fig:fig2}}\n\nLa chaleur molaire de vaporisation de l'eau à la température $T$ est connue : $\\lambda = 40\\ \\mathrm{kJ/mol}$. Au voisinage de $T_K$, la pression de vapeur d'eau saturante varie de façon presque linéaire avec le coefficient $\\alpha = 3.5\\ \\mathrm{kPa/^\\circ C}$. La pression de vapeur saturante au-dessus de la solution est exactement égale à la pression de vapeur d'eau saturante. La chaleur servant à chauffer l'air peut être négligée. La chute de pression dans le tube évacuant le gaz du réacteur est négligeable. Lorsque aucun air n'est fourni au réacteur, il n'y a pas d'échange thermique avec le milieu extérieur."
+ ],
+ "3": [
+  "Partie 1. Une fine tige diélectrique est chargée uniformément avec une densité linéique de charge $\\lambda$. Le point $A$ est situé à une distance $h$ de la tige et à égale distance de ses extrémités. La tige est vue depuis le point $A$ sous un angle $2\\varphi$ (figure 1). Déterminez le champ électrique au point $A$.\n{{fig:fig3a}}",
+  "Partie 2. Une fine plaque diélectrique carrée de côté $L$ est chargée uniformément avec une densité surfacique $\\sigma > 0$. Au point $A$, décalé dans le plan de la plaque d'une petite distance $r \\ll L$ par rapport à son centre (point $O$) selon un angle $\\alpha = 60^\\circ$ avec un côté du carré (figure 2), on place un petit palet diélectrique lisse de masse $m$ et de charge $q < 0$. On lâche le palet sans vitesse initiale.\n{{fig:fig3b}}",
+  "Déterminez la norme et la direction de l'accélération du palet immédiatement après qu'on l'a lâché.",
+  "Au bout de combien de temps le palet se trouvera-t-il pour la première fois à sa distance minimale du centre de la plaque ?",
+  "Il n'y a pas de pesanteur ; la plaque est fixe."
+ ],
+ "4": [
+  "L'inductance d'un anneau de rayon $R$ en fil fin est $L$.",
+  "Trouvez l'inductance d'un anneau en fil dont toutes les dimensions géométriques sont 2 fois plus grandes.",
+  "Si l'on place dans le plan de l'anneau de rayon $R$ un anneau supraconducteur de dimensions géométriques deux fois plus petites, de sorte que les plans des anneaux et leurs centres coïncident (figure 3), l'inductance de l'anneau de rayon $R$ devient égale à $L_1$.\n{{fig:fig4}}",
+  "Que deviendra l'inductance $L_2$ de l'anneau de rayon $R$ lorsqu'on le place à l'intérieur d'un anneau supraconducteur de dimensions géométriques deux fois plus grandes ? Dans le second cas, les plans et les centres des anneaux coïncident également."
+ ],
+ "5": [
+  "Une boule de rayon $2R$ faite d'un matériau optiquement transparent comporte une cavité sphérique de rayon $R$. Les centres de la boule et de la cavité coïncident. La cavité contient de l'air. Un rayon lumineux tombe sur la surface de la boule depuis l'air extérieur (figure 4). Pour quelles valeurs de l'angle d'incidence $\\alpha$ du rayon sur la surface de la boule le rayon pénétrera-t-il dans la cavité ? Considérez deux cas :\n{{fig:fig5}}",
+  "L'indice de réfraction du matériau de la boule est constant et égal à $n = 2$.",
+  "L'indice de réfraction du matériau de la boule décroît linéairement lorsque la distance $r$ au centre augmente : $n(r) = 2.5 - 0.5\\frac{r}{R}$, $R \\le r \\le 2R$.",
+  "Prenez l'indice de réfraction de l'air égal à $n_0 = 1$."
+ ]
+}

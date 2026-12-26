@@ -1,0 +1,21 @@
+{
+ "6": [
+  "Xét $n$ mol một chất khí không lí tưởng (khí thực). Phương trình trạng thái của nó có thể được mô tả bởi phương trình Van der Waals\n\n$$\\left(P + \\frac{an^2}{V^2}\\right)\\left(\\frac{V}{n} - b\\right) = RT$$\n\ntrong đó $a$ và $b$ là các hằng số dương. Ta lấy một mol khí ($n = 1$). Bạn cần ghi nhớ rằng để hiểu các hệ thực tế, người ta thường phải thực hiện các phép gần đúng hợp lí.",
+  "Chỉ trong phần này, lấy $a = 0$. Tìm các biểu thức theo $V$, $T$ và các hằng số cho",
+  "hệ số nở khối ($\\beta$);",
+  "hệ số nén đẳng nhiệt ($\\kappa$).",
+  "**Trạng thái tới hạn:**\n\nKhí Van der Waals thể hiện sự chuyển pha. Một đường đẳng nhiệt điển hình ở nhiệt độ thấp được cho trong hình. Ở đây $L$ ($G$) biểu thị pha lỏng (pha khí) và tại $P_{LG}$ có ba nghiệm khả dĩ cho thể tích ($V_L, V_{LG}, V_G$). Khi nhiệt độ tăng lên, tại một nhiệt độ $T_c$ nhất định, ba giá trị của thể tích hợp lại thành một giá trị duy nhất, $V_c$ (áp suất tương ứng là $P_c$). Điểm này được gọi là điểm tới hạn. Khi nhiệt độ tiếp tục tăng, chỉ tồn tại một nghiệm thực cho thể tích và đường đẳng nhiệt giống với đường đẳng nhiệt của khí lí tưởng.\n\n{{fig:fig6a}}\n\n{{fig:fig6b}}",
+  "Tìm các hằng số tới hạn $P_c$, $V_c$ và $T_c$ theo $a$, $b$ và $R$.",
+  "Tìm giá trị của $a$ và $b$ đối với $\\mathrm{CO_2}$, biết $T_c = 3.04\\times10^{2}\\ \\mathrm{K}$ và $P_c = 7.30\\times10^{6}\\ \\mathrm{N\\cdot m^{-2}}$.",
+  "Hằng số $b$ biểu thị thể tích của các phân tử khí trong hệ. Ước lượng kích thước $d$ của một phân tử $\\mathrm{CO_2}$.",
+  "**Pha khí:**\n\nĐối với pha khí, thể tích $V_G \\gg b$. Cho áp suất $P_{LG} = P_0$, là áp suất hơi bão hòa.",
+  "Tìm biểu thức của $V_G$ theo $R$, $T$, $P_0$ và $a$.",
+  "Viết biểu thức tương ứng của $V_I$ đối với khí lí tưởng.",
+  "Tìm $(V_G - V_I)/V_I$ đối với nước, biết $T = 1.00\\times10^{2}\\ {}^{\\circ}\\mathrm{C}$, $P_0 = 1.00\\times10^{5}\\ \\mathrm{Pa}$, $b = 3.10\\times10^{-5}\\ \\mathrm{m^{3}\\cdot mol^{-1}}$ và $a = 0.56\\ \\mathrm{m^{6}\\cdot Pa\\cdot mol^{-2}}$. Nhận xét về kết quả của bạn.",
+  "**Pha lỏng:**\n\nĐối với pha lỏng $P \\ll a/V_L^2$.",
+  "Tìm biểu thức của $V_L$.",
+  "Tìm khối lượng riêng của nước ($\\rho_w$). Bạn có thể lấy khối lượng mol là $1.80\\times10^{-2}\\ \\mathrm{kg\\cdot mole^{-1}}$.",
+  "Nhiệt hóa hơi là năng lượng cần thiết để thắng lực hút giữa các phân tử khi hệ được chuyển từ pha lỏng ($V_L$) sang pha khí ($V_G$). Số hạng $a/V^2$ biểu thị điều này. Tìm biểu thức của nhiệt hóa hơi riêng trên một đơn vị khối lượng ($L$) và tính giá trị của nó đối với nước.",
+  "**Bảng các hằng số** (từ trang bìa của đề thi)\n\nTốc độ ánh sáng trong chân không: $c = 3.00\\times10^{8}\\ \\mathrm{m\\cdot s^{-1}}$\nHằng số Planck: $h = 6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$, $\\hbar = h/2\\pi$\nHằng số hấp dẫn: $G = 6.67\\times10^{-11}\\ \\mathrm{N\\cdot m^{2}\\cdot kg^{-2}}$\nĐộ lớn điện tích electron: $e = 1.60\\times10^{-19}\\ \\mathrm{C}$\nKhối lượng nghỉ của electron: $m_e = 9.11\\times10^{-31}\\ \\mathrm{kg}$\nKhối lượng nghỉ của proton: $m_p = 1.67\\times10^{-27}\\ \\mathrm{kg}$\nGiá trị của $1/4\\pi\\epsilon_0$: $9.00\\times10^{9}\\ \\mathrm{N\\cdot m^{2}\\cdot C^{-2}}$\nSố Avogadro: $N_A = 6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$\nGia tốc trọng trường: $g = 9.81\\ \\mathrm{m\\cdot s^{-2}}$\nHằng số khí: $R = 8.31\\ \\mathrm{J\\cdot K^{-1}\\cdot mol^{-1}}$\nKhối lượng mol của nước: $18.02\\ \\mathrm{g\\cdot mol^{-1}}$\nHằng số từ: $\\mu_0 = 4\\pi\\times10^{-7}\\ \\mathrm{H\\cdot m^{-1}}$"
+ ]
+}

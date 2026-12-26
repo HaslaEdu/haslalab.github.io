@@ -1,0 +1,11 @@
+{
+ "4": [
+  "{{fig:fig4a}}\n\nPhương pháp thời gian bay chuyển tiếp (Transient Time of Flight, ToF) là một công cụ được dùng rộng rãi để đo độ linh động $\\mu$. Nguyên lí là bằng cách đo các dòng quang điện chuyển tiếp, người ta có thể tìm được thời gian để một bó hạt tải điện đi xuyên qua khối vật liệu cần đo khi được điều khiển bởi một hiệu điện thế phân cực đặt vào. Các cặp electron - lỗ trống được tạo ra bằng kích thích, thường dùng một xung laser duy nhất. Chúng được tạo ra gần điện cực nơi ánh sáng chiếu tới và sẽ cùng nhau đi xuyên qua mẫu cần đo dưới dạng một bó điện tích theo hướng của hiệu điện thế phân cực tương ứng. Khi tới điện cực phía bên kia, các hạt tải điện có thể được thu lại và thời gian chuyển tiếp $t_{tr}$ được đo. Quá trình này được mô tả trên hình 1.\n{{fig:fig4b}}\n{{fig:fig4c}}",
+  "Hình 2 biểu diễn một đồ thị log-log điển hình của dòng quang điện theo thời gian. Từ đồ thị này, hãy suy ra thời gian chuyển tiếp nằm ở đâu và giải thích vì sao bạn chọn vị trí đó. Bạn không cần đưa ra giá trị cụ thể của thời gian chuyển tiếp.\n\nĐể tìm độ linh động, người ta dùng hệ thức:\n$$\\mu = \\frac{d^2}{V t_{tr}}$$\nTrong đó $V$ là hiệu điện thế và $d$ là độ dày của linh kiện, thường là $1.33 \\pm 0.07\\ \\mu\\mathrm{m}$. Người ta có thể vẽ đồ thị quan hệ tuyến tính này giữa nghịch đảo thời gian chuyển tiếp và hiệu điện thế phân cực đặt vào, như có thể thấy trên hình 3.",
+  "Từ hình 3, hãy tính độ linh động của hạt tải điện trong mẫu này. Kèm theo sai số thích hợp trong kết quả của bạn.",
+  "Ta chưa thảo luận về loại hạt tải điện mà ta đang đo. Dùng thông tin đã cho, ta đã đo độ linh động của hạt mang điện nào? Điều gì xảy ra với các điện tích trái dấu?",
+  "Các hạt tải điện có thể bị bẫy trong khi chuyển động xuyên qua khối mẫu trên đường tới điện cực. Hãy nêu một ví dụ về một loại bẫy như vậy.",
+  "Việc các hạt mang điện bị bẫy sẽ ảnh hưởng đến bó điện tích như thế nào và hình 2 sẽ thay đổi như thế nào?",
+  "Hình 2 sẽ trông như thế nào nếu ta không đặt hiệu điện thế phân cực? Giải thích vì sao."
+ ]
+}

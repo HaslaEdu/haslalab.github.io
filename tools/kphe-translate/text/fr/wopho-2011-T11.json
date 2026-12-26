@@ -1,0 +1,20 @@
+{
+ "1": [
+  "Dans ce problème, on étudie le mouvement sur une surface plane d'une tige (bâton) homogène de longueur $L$, munie de roulettes à ses deux extrémités. Les roulettes de chaque extrémité de la tige peuvent tourner librement et indépendamment (voir la Figure 1) et ont une masse négligeable devant celle de la tige. Le frottement entre la tige et les roulettes est négligeable. Le diamètre des roulettes est un peu plus grand que celui de la tige, mais les deux diamètres sont bien plus petits que la longueur de la tige. L'accélération de la pesanteur est $g$.\\n{{fig:fig1}}",
+  "La tige est posée sur une surface plane horizontale et poussée de sorte que ses deux extrémités reçoivent des vitesses initiales horizontales différentes ($v_1$ et $v_2$, de même sens), perpendiculaires à l'axe de la tige. Les roulettes roulent sans glisser sur la surface.",
+  "Calculer la vitesse initiale $v_0$ du centre de la tige et la vitesse angulaire initiale $\\omega_0$ de la tige à l'aide de $v_1$, $v_2$ et $L$ !",
+  "Décrire le mouvement du centre de masse de la tige ! Déterminer le ou les paramètres de sa trajectoire !",
+  "Quelle doit être la valeur minimale du coefficient de frottement statique $\\mu$ pour que les roulettes ne glissent pas sur la surface ?",
+  "Dans les parties suivantes, on considère le cas d'une surface inclinée. L'angle entre la surface inclinée et le plan horizontal est $\\alpha$.",
+  "Si $\\alpha$ est infiniment petit, le mouvement de la tige est légèrement modifié : le mouvement du centre de masse est approximativement le même que dans la partie précédente, mais une vitesse de dérive constante $v_{\\mathrm{drift}}$ s'ajoute à la solution. Utiliser un système de coordonnées comme sur la Figure 2.",
+  "Calculer la norme et la direction de $v_{\\mathrm{drift}}$ en fonction du petit angle $\\alpha$, des vitesses initiales des deux extrémités de la tige ($v_1$ et $v_2$, de même sens) et de l'accélération de la pesanteur $g$ !",
+  "Esquisser la trajectoire du centre de masse de la tige !",
+  "Si $\\alpha$ est fini, les détails du mouvement de la tige changent. On place la tige sur le plan incliné selon la ligne de plus grande pente de la surface (de sorte que la tige soit parallèle aux bords inclinés du plan). On considère que la vitesse initiale $v_0$ du centre de masse de la tige est perpendiculaire à l'axe de la tige et que la vitesse angulaire initiale $\\omega_0$ est perpendiculaire à la surface, comme le montre la Figure 2.",
+  "Calculer l'évolution temporelle de la vitesse $\\mathbf{v}(t) = (v_x(t), v_y(t))$ du centre de masse de la tige dans le système de coordonnées cartésiennes représenté sur la Figure 2.\\n{{fig:fig2}}",
+  "Selon les valeurs de $v_0$ et $\\omega_0$, il peut arriver que le centre de la tige s'arrête un instant au cours de son mouvement. Exprimer la ou les conditions d'un tel comportement à l'aide des paramètres $v_0$, $\\omega_0$, $g$, $\\alpha$ et $L$ !",
+  "Déterminer le déplacement maximal du centre de la tige selon la ligne de plus grande pente (direction $y$) en fonction de $v_0$ et $\\omega_0$ !",
+  "On étudie une autre situation, dans laquelle la tige est posée horizontalement sur la surface inclinée. On considère que la vitesse angulaire initiale $\\omega_0$ de la tige est perpendiculaire à la surface, mais que la vitesse initiale du centre de la tige est nulle (voir la Figure 3).\\n{{fig:fig3}}",
+  "Décrire le mouvement du centre de masse de la tige ! Déterminer le ou les paramètres de sa trajectoire !",
+  "Quelle doit être, dans ce cas, la valeur minimale du coefficient de frottement statique $\\mu$ pour que les roulettes ne glissent pas sur la surface ?"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "8": [
+  "**8.1 Teil A - Kairo-Parkettierung**\n\nBei der Kairo-Parkettierung wird eine zweidimensionale Ebene vollständig mit Fünfecken ausgefüllt. Die Geometrie eines einzelnen Fünfecks wird durch vier gleich lange Seiten (blau) und eine Seite anderer Länge (rot) sowie durch Winkel von $90^\\circ$ und $120^\\circ$ bestimmt (siehe Abb. 1).\n\n{{fig:fig8a}}",
+  "Bestimme das 2D-Bravais-Gitter der Kairo-Parkettierung.",
+  "Zeichne die Basisvektoren der Einheitszelle $\\mathbf{a}$ und $\\mathbf{b}$ sowie den eingeschlossenen Winkel $\\gamma$ ein.",
+  "Gib eine Herleitung (oder eine Begründung) für den angegebenen Winkel $\\gamma$ an.",
+  "Wie viele Kacheln liegen in einer Einheitszelle?",
+  "Bestimme die 2-dimensionale Tapetengruppe der Kairo-Parkettierung. Alle möglichen Tapetengruppen sind in Abb. 2 angegeben.\n\n{{fig:fig8b}}",
+  "Ein Bravais-Gitter ist eine unendliche Anordnung diskreter Punkte, die durch eine Menge diskreter Translationsvektoren erzeugt werden, welche Vielfache der Basisvektoren $\\mathbf{a}$ und $\\mathbf{b}$ der Einheitszelle sind. Die Parkettierung muss sich dadurch reproduzieren lassen, dass jedem Gitterpunkt des Bravais-Gitters eine Menge von Kacheln zugeordnet wird.\n\n**Die fünf existierenden 2D-Bravais-Gitter:**\n- kubisch: $a = b$, $\\gamma = 90^\\circ$\n- hexagonal: $a = b$, $\\gamma = 120^\\circ$\n- rechtwinklig: $a \\neq b$, $\\gamma = 90^\\circ$\n- rechtwinklig zentriert: $a \\neq b$, $\\gamma = 90^\\circ$ und zwei Gitterpunkte pro Einheitszelle\n- schiefwinklig: $a \\neq b$, $\\gamma \\neq 90^\\circ$\n\n**Prioritätsregeln zur Bestimmung von 2D-Bravais-Gittern:**\ni. Höchste Symmetrie (kubisch > hexagonal > rechtwinklig > schiefwinklig)\nii. Kleinste Fläche der Einheitszelle\niii. Kleinste Gitterkonstanten $a$ und $b$\niv. $a < b$, $\\gamma \\geq 90^\\circ$",
+  "**8.2 Teil B - Trihex-Parkettierung**\n\nBei der Dreieck-Sechseck-Parkettierung (TriHex) wird eine zweidimensionale Ebene vollständig mit zwei verschiedenen Arten von Kacheln ausgefüllt: Die eine Art ist ein gleichseitiges Dreieck, die andere ein Sechseck. Es kommen zwei verschiedene Seitenlängen vor: blau und rot im Längenverhältnis $3:2$. Die Anordnung der Kacheln ist in Abb. 3 gezeigt.",
+  "Bestimme wie in Teil A die Punkte (a)-(e) für die Trihex-Parkettierung.\n\n{{fig:fig8c}}"
+ ]
+}

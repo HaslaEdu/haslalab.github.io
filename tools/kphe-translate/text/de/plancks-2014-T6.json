@@ -1,0 +1,12 @@
+{
+ "6": [
+  "Schafe kann man klonen – aber kann man auch einen unbekannten Quantenzustand klonen?\n\nStell dir vor, eine Freundin gibt dir ein Teilchen im Zustand $|\\psi\\rangle$, ohne dir zu sagen, welchen Zustand sie dir gibt. Du möchtest eine originalgetreue Kopie dieses Zustands anfertigen, d. h. du möchtest ein weiteres Teilchen in genau demselben Zustand haben. Das andere Teilchen befindet sich anfangs in einem Zustand $|s\\rangle$, der von $|\\psi\\rangle$ unabhängig ist.\n\nNimm zunächst an, dass du eine Quantenkopiermaschine hast, die durch eine unitäre Zeitentwicklung $U$ beschrieben wird und folgendermaßen auf die beiden Teilchen wirkt:\n\n$$U(|\\psi\\rangle_1|s\\rangle_2) = |\\psi\\rangle_1|\\psi\\rangle_2 \\tag{7}$$\n\nwobei sich die Indizes auf Teilchen 1 bzw. 2 beziehen. Hätte dir deine Freundin den Zustand $|\\phi\\rangle$ gegeben, so wäre die Wirkung der Kopiermaschine entsprechend\n\n$$U(|\\phi\\rangle_1|s\\rangle_2) = |\\phi\\rangle_1|\\phi\\rangle_2 \\tag{8}$$\n\nHinweis: Die Fragen 5 und 6 kannst du beantworten, ohne die Antworten auf die Fragen 1-4 zu kennen.",
+  "Wie lautet das Skalarprodukt von $|\\psi\\rangle_1|\\psi\\rangle_2$ und $|\\phi\\rangle_1|\\phi\\rangle_2$?",
+  "Wie lautet das Skalarprodukt von $U(|\\psi\\rangle_1|s\\rangle_2)$ und $U(|\\phi\\rangle_1|s\\rangle_2)$?",
+  "Aus den obigen Gleichungen ist klar, dass die Skalarprodukte aus den Fragen 1 und 2 gleich sein müssen.",
+  "Welche Einschränkungen ergeben sich daraus für $|\\psi\\rangle$ und $|\\phi\\rangle$?",
+  "Was folgt daraus für das Klonen unbekannter Quantenzustände?",
+  "Man kann auch versuchen, Zustände mit nichtunitären Prozessen, einschließlich Messungen, zu klonen. Die erste Idee, die einem in den Sinn kommt, ist, den Zustand des zu klonenden Teilchens zu messen und anschließend mehrere andere Teilchen in genau diesem Zustand zu präparieren. Zeige für Spin-1/2-Teilchen entweder, dass dies funktioniert, oder begründe, warum es nicht funktioniert.",
+  "Zeige: Wäre Quantenklonen möglich, so könnte man schneller als das Licht kommunizieren.\nHinweis: Betrachte ein sogenanntes Bell-Paar aus zwei Spin-1/2-Teilchen im Zustand $(|{\\uparrow}\\rangle|{\\downarrow}\\rangle - |{\\downarrow}\\rangle|{\\uparrow}\\rangle)/\\sqrt{2}$. Alice (auf der Erde) besitzt eines der Teilchen, Bob (auf einem Lichtjahre entfernten Planeten) das andere."
+ ]
+}

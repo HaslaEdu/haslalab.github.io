@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Sobre uma superfície horizontal, no ponto $O$, é mantido um disco de massa $m$, preso a dois elásticos de borracha sem peso que passam por argolas lisas $B$ e $C$ fixadas nessa superfície. As outras extremidades dos elásticos estão fixadas nos pontos $A$ e $D$, com $AB = CD = L$, $BC = 2L$, $BO = CO = L\\sqrt{2}$ (Figura 1). Os comprimentos naturais de ambos os elásticos são $L$, e suas constantes elásticas são $k_{OBA} = k$, $k_{OCD} = 3k$, onde $k$ é uma grandeza conhecida. O coeficiente de atrito do disco com a superfície é $\\mu$, e os elásticos não tocam a superfície. A aceleração da gravidade é $g$. O disco é solto.\n{{fig:fig1}}",
+  "Encontre a velocidade máxima $v_{max}$ do disco durante o movimento subsequente.",
+  "Determine o tempo $\\tau$ desde a partida até o instante em que a velocidade máxima é atingida."
+ ],
+ "2": [
+  "Na parede da extremidade de um cilindro termicamente isolado com êmbolo há uma válvula (Figura 2) que cobre um pequeno orifício; ela se abre e começa a deixar entrar no cilindro o ar de fora quando a diferença de pressão atinge $\\Delta p = p_0/3$ ($p_0$ é a pressão atmosférica). A válvula não deixa o ar sair do cilindro. No instante inicial, o êmbolo está encostado na extremidade do cilindro, e não há ar dentro.\n{{fig:fig2}}\n\nNo primeiro caso, o cilindro é preenchido com ar até o volume $V_0$ deslocando-se lentamente o êmbolo, após o que o êmbolo é parado e depois liberado.",
+  "Determine a temperatura do ar no cilindro $T_1$ no instante em que o êmbolo para no volume $V_0$, e também a temperatura $T_2$ depois que o êmbolo é liberado e deixa de se mover.",
+  "No segundo caso, o êmbolo é deslocado bruscamente até a posição na qual o volume sob o êmbolo é $V_0$, de modo que o ar não tem tempo de entrar no cilindro através da válvula. O êmbolo é fixado nessa posição, espera-se até que o cilindro se encha de ar e, como no primeiro caso, o êmbolo é liberado.",
+  "Também para este caso, determine a temperatura do ar no cilindro $T'_1$ depois que o êmbolo parou e o cilindro se encheu de ar, e a temperatura $T'_2$ depois que o êmbolo é liberado e deixa de se mover. Considere que o enchimento do cilindro com ar é quase-estático e que a válvula se fecha instantaneamente assim que a diferença de pressão se torna menor que o limiar.",
+  "Fora do cilindro há ar à pressão atmosférica e à temperatura $T_0$. O atrito do êmbolo com as paredes, a massa do êmbolo e a troca de calor do ar com o êmbolo e as paredes do cilindro podem ser desprezados. O ar pode ser considerado um gás ideal diatômico. Depois que o êmbolo é liberado, a válvula permanece fechada o tempo todo."
+ ],
+ "3": [
+  "Um tubo dielétrico longo de paredes finas, de raio $R$, carregado uniformemente com densidade superficial de carga $\\sigma$, está fixado horizontalmente em um campo gravitacional $g$. Um fio sem peso, inextensível e não condutor, de comprimento $R$, está preso por uma extremidade ao ponto mais alto do tubo; na outra extremidade do fio há uma pequena esfera carregada de massa $m$. Os sinais das cargas da esfera e do tubo são iguais. A esfera é primeiro mantida de modo que o fio fique frouxo e depois é solta. Após algum tempo, o movimento cessa, e o fio assume a forma de um segmento de reta perpendicular ao eixo do cilindro.\n{{fig:fig3}}",
+  "Quais valores pode assumir a carga da esfera $q$?",
+  "Determine a tração no fio para os valores da carga obtidos no primeiro item e construa o gráfico dessa dependência $T(q)$, indicando os pontos e trechos característicos.",
+  "Seja o módulo da carga da esfera $|q|$, com $|q| > 2\\varepsilon_0 mg/|\\sigma|$. Determine o período das pequenas oscilações harmônicas da esfera no plano da figura."
+ ],
+ "4": [
+  "Um solenoide semi-infinito com espiras de raio $r$ e densidade de enrolamento $n$ (o número de espiras por unidade de comprimento) está colocado coaxialmente a uma espira circular supercondutora de raio $R$, de modo que sua extremidade fica no plano da espira. Sabe-se que $r \\ll R$. Inicialmente não havia corrente na espira. A indutância da espira é $L$. A corrente no solenoide é aumentada lentamente de zero até $I$ e depois mantida constante. Os fios que levam a corrente ao solenoide estão dispostos de modo que seu campo magnético e sua interação com os outros elementos podem ser desprezados. Seja o eixo $x$ dirigido como mostrado na figura.\n{{fig:fig4}}",
+  "Os pontos $A$ e $C$ estão no plano da espira a distâncias $r/3$ e $3r$, respectivamente, do eixo de simetria do sistema. Encontre as projeções $B_{Ax}$ e $B_{Cx}$ da indução do campo magnético criado pelo solenoide nos pontos $A$ e $C$, respectivamente.",
+  "Encontre a corrente $I_{\\text{в}}$ na espira. Indique o seu sentido.",
+  "Encontre o módulo e o sentido da força de interação magnética exercida sobre o solenoide pela espira.",
+  "Observação: para um solenoide infinito, o campo no interior do solenoide é uniforme, o vetor indução magnética é paralelo ao eixo, e seu módulo é dado por $B_0 = \\mu_0 nI$. Fora de um solenoide infinito, $\\vec B = 0$."
+ ],
+ "5": [
+  "Considere um elemento não linear (Figura 5) tal que, quando a corrente passa por ele no sentido de $A$ para $B$, a dependência da tensão $U_{AB}$ em relação à corrente $I$ é descrita pela fórmula\n$$U_{AB} = U_1 + \\frac{A}{I},$$\nonde $U_1 > 0$ e $A > 0$.\n{{fig:fig5a}}\n\nSe a corrente através do elemento é nula, a tensão sobre ele pode assumir qualquer valor. A corrente não pode passar no sentido oposto. A Figura 6 mostra qualitativamente a característica corrente–tensão do elemento não linear. Neste problema são considerados dois circuitos elétricos que contêm esse elemento não linear.\n{{fig:fig5b}}\n\nParte 1. O circuito elétrico cujo diagrama é mostrado na Figura 7 consiste em uma fonte de tensão contínua com resistência interna desprezível, um resistor de resistência $R$ e o elemento não linear com parâmetros conhecidos $U_1$ e $A$.",
+  "Para quais valores da tensão da fonte $U_0$ pode passar uma corrente elétrica estacionária no circuito?\n{{fig:fig5c}}\n{{fig:fig5d}}",
+  "Parte 2. O circuito elétrico cujo diagrama é mostrado na Figura 8 consiste em uma fonte de tensão contínua $U_0$ com resistência interna desprezível, um resistor de resistência $R$, um capacitor de capacitância $C = 10\\ \\mathrm{mF}$ e o elemento não linear, para o qual $U_1 = 2\\ \\mathrm{V}$.\n\nInicialmente o capacitor está descarregado. Em seguida, como resultado de uma ação externa breve, uma corrente elétrica começa a passar no circuito. A Figura 9 abaixo (e, ampliada, em uma folha separada) mostra o gráfico da tensão no capacitor $U_C$ em função da corrente no circuito $I$.\n{{fig:fig5e}}\n\nO ponto 1 corresponde ao instante em que a corrente começa a passar, o ponto 2 ao instante em que a tensão no capacitor atinge seu máximo, e a linha tracejada 23 à cessação da corrente no circuito.",
+  "Encontre $U_0$, $R$ e $A$.",
+  "Encontre a quantidade de calor $Q_R$ liberada no resistor durante todo o tempo em que a corrente passa no circuito.",
+  "Determine o tempo $\\tau$ durante o qual a corrente passou no circuito."
+ ]
+}

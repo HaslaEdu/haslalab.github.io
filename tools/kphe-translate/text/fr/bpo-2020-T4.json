@@ -1,0 +1,20 @@
+{
+ "4": [
+  "**A.** Pour mesurer des résistances, un élève réalise le circuit électrique représenté sur la Fig. 1. L'interrupteur k peut être basculé dans les positions notées respectivement $1$ et $2$ sur le schéma. $R$ est la valeur inconnue de la résistance, V est le voltmètre et A est l'ampèremètre. La résistance interne du voltmètre est $R_V$ et celle de l'ampèremètre est $R_A$.\n{{fig:fig1}}",
+  "Établir, pour chaque position de l'interrupteur (respectivement $1$ et $2$), la valeur mesurée de la résistance ($R_m$) en fonction de $R$, $R_V$ et $R_A$.",
+  "Comme l'ampèremètre et le voltmètre ne sont pas idéaux, les valeurs mesurées $R_m$ de la résistance diffèrent de la vraie valeur $R$ de la résistance.",
+  "Établir l'expression de l'écart relatif $\\alpha_R = \\frac{R_m - R}{R}$ (comme mesure de l'exactitude) pour chaque position de l'interrupteur.",
+  "Selon la valeur de la résistance $R$, une position de l'interrupteur est préférable à l'autre.",
+  "À partir des résultats obtenus ci-dessus, établir le domaine des valeurs de la résistance $R$ pour lequel chaque position de l'interrupteur est préférable. Exprimer les résultats en fonction de $R_A$ et $R_V$. En utilisant la relation bien connue entre $R_A$ et $R_V$, montrer que l'expression mathématique approchée (pratique) de la limite entre les deux domaines de résistance est $\\beta\\sqrt{R_A R_V}$ et établir la valeur numérique du coefficient $\\beta$.",
+  "**B.** À l'aide de certains des éléments de circuit représentés sur la Fig. 1, l'élève assemble son propre ohmmètre. Le but est de mesurer la résistance inconnue $R_x$ d'un résistor. Le résultat est représenté sur la Fig. 2. La f.é.m. du générateur est $E = 9.00\\ \\mathrm{V}$ (sa résistance interne est négligée) et la résistance interne de l'ampèremètre est $R_A = 10.0\\ \\Omega$. L'ampèremètre est analogique, de calibre $I_{max} = 50\\ \\mathrm{mA}$, avec $N = 100$ divisions (Fig. 3). Le courant est indiqué par une aiguille.\n{{fig:fig2}}\n{{fig:fig3}}\n\nL'élève choisit le résistor de résistance $R$ de sorte que, lorsque son ohmmètre est court-circuité, l'aiguille indique la valeur maximale de l'échelle.",
+  "Établir la formule mathématique de $R$ et calculer sa valeur numérique.",
+  "Lorsque le résistor de résistance inconnue est branché à l'ohmmètre, la déviation de l'aiguille est de $n$ divisions.",
+  "Exprimer $R_x$ en fonction de $n$, $N$, $E$ et $I_{max}$.",
+  "L'élève mesure les résistances de plusieurs résistors et se demande pour lesquels la précision est la meilleure possible.",
+  "Établir la formule mathématique de l'erreur relative sur la détermination de $R_x$. À partir de ce résultat, établir la valeur de $n$ pour laquelle cette erreur relative est minimale.\n\nRemarque : on considère que $\\left(\\frac{\\Delta n}{n}\\right)^2 \\ll 1$, où $\\Delta n$ est la précision avec laquelle l'élève lit le nombre $n$ de divisions sur l'échelle de l'ampèremètre.",
+  "Obtenir les expressions de $R_x$ et de l'erreur absolue $\\Delta R_x$, en utilisant la valeur $n$ établie à la question f), et calculer leurs valeurs numériques.",
+  "Pendant les expériences, l'élève n'a pas placé l'ampèremètre en face de lui, mais à sa droite, de sorte que l'angle entre la direction de lecture et la perpendiculaire à l'échelle est $\\theta$. La longueur de l'échelle de l'ampèremètre est $L$ et la distance entre l'aiguille et le plan de l'échelle est $h$.",
+  "Obtenir l'expression de l'erreur systématique due à la lecture incorrecte du courant.",
+  "Calculer la valeur maximale de l'angle $\\theta$ pour que l'erreur de lecture soit inférieure à une division de l'échelle de l'ampèremètre. La longueur de l'échelle de l'ampèremètre est $L = 10\\ \\mathrm{cm}$ et la distance entre l'aiguille et le plan de l'échelle est $h = 2.0\\ \\mathrm{mm}$."
+ ]
+}

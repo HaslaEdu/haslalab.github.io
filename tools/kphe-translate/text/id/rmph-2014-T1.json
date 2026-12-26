@@ -1,0 +1,23 @@
+{
+ "1": [
+  "Soal ini terdiri atas dua bagian.\n\n**A. Menentukan jari-jari kelengkungan kurva bidang dengan menggunakan Mekanika**\n\nSetiap elemen panjang infinitesimal suatu kurva dapat dipandang sebagai bagian dari sebuah lingkaran dengan jari-jari tertentu (lihat Gambar 1). Jari-jari ini disebut jari-jari kelengkungan. Untuk menentukan jari-jari kelengkungan di suatu titik pada kurva bidang, kita dapat menganggap kurva tersebut sebagai lintasan sebuah benda titik, dan titik yang dimaksud adalah benda itu sendiri.\n{{fig:fig1}}\nMisalkan $y = f(x)$ adalah persamaan kurva, dengan $x$ dan $y$ koordinat benda.",
+  "Nyatakan komponen $v_x$ dan $v_y$ kecepatan benda dalam $x$ dan turunan-turunannya terhadap waktu, serta $f(x)$ dan turunan-turunannya.",
+  "Misalkan $a_t$ adalah komponen vektor percepatan yang sejajar kecepatan. Nyatakan vektor $\\vec{a}_t$ dalam $v_x$, $v_y$, komponen-komponen percepatan $a_x$ dan $a_y$, serta vektor satuan $\\vec{i}$ dan $\\vec{j}$ sumbu $Ox$ dan $Oy$.",
+  "Nyatakan besar (yaitu nilai mutlak) komponen $\\vec{a}_n$ percepatan yang tegak lurus kecepatan dalam $v_x$, $v_y$, $a_x$, dan $a_y$.",
+  "Nyatakan jari-jari kelengkungan dalam $f(x)$ dan turunan-turunannya.",
+  "Carilah jari-jari kelengkungan parabola $y = Ax^2$ ($A > 0$) di titik dengan koordinat $x = x_0$.",
+  "Carilah periode osilasi kecil yang dilakukan oleh sebuah manik-manik di dasar permukaan licin dengan persamaan $y = \\sin 2x\\ [\\mathrm{m}]$. Anda boleh menggunakan $g \\approx \\pi^2\\ [\\mathrm{m/s^2}]$, dengan $g$ percepatan gravitasi.",
+  "**B. Pegas-pegas pada lingkaran**\n\nDalam soal ini kita akan menyelidiki gerak sebuah benda titik bermassa $m$ yang dihubungkan dengan $N + 1$ pegas dengan konstanta pegas $k$. Pegas-pegas tersebut terpasang pada sebuah lingkaran berjari-jari $R$ (lihat Gambar 2) dan panjang alaminya dapat diabaikan. Titik-titik tempat pegas terpasang tersusun merata pada lingkaran sehingga, ketika benda berada di pusat lingkaran, sudut antara dua pegas yang bersebelahan sama dengan $2\\pi/(N+1)$. Kita beri label pegas-pegas tersebut $0$ sampai $N$.\n{{fig:fig2}}\nMisalkan sudut $\\alpha$ dan koordinat radial $r$ benda didefinisikan seperti pada Gambar 3. Benda dapat bergerak pada bidang lingkaran dan kita abaikan efek gravitasi di sepanjang soal.\n{{fig:fig3}}",
+  "Hitunglah panjang $l_n$ pegas ke-$n$ untuk $r$ dan $\\alpha$ sembarang.",
+  "Tuliskan energi kinetik $E_{\\mathrm{kin}}$ dan energi potensial $E_{\\mathrm{pot}}$ benda dalam $r$, $\\alpha$, dan turunan-turunannya terhadap waktu. (Jangan menghitung jumlahan dalam energi potensial dulu.)",
+  "Hitunglah jumlahan\n$$\\sum_{n=0}^{N}\\cos\\left(\\frac{2n\\pi}{N+1}\\right)$$\ndan\n$$\\sum_{n=0}^{N}\\sin\\left(\\frac{2n\\pi}{N+1}\\right)$$\nlalu gunakan hasilnya untuk menghitung $E_{\\mathrm{pot}}$ untuk $N$ sembarang.",
+  "Tunjukkan bahwa momentum sudut $L$ kekal.",
+  "Tuliskan persamaan implisit untuk $r$ dinyatakan dalam $\\mathcal{L} \\equiv L/m$ dan $\\omega^2 \\equiv (N+1)k/m$.",
+  "Lakukan substitusi\n$$r(t) = \\sqrt{z^2(t)+K},$$\ndengan $K$ suatu parameter yang tidak ditentukan, dan peroleh persamaan “gerak” untuk $z(t)$.\n\nMungkin mengejutkan, persamaan ini memiliki solusi osilasi $z(t) = A\\cos(\\omega t+\\phi_0)$.",
+  "Tunjukkan hal ini, dan tentukan $A$ dinyatakan dalam $\\mathcal{L}$, $K$, dan $\\omega$.\n\n$K$ dan $\\phi_0$ dapat dipandang sebagai konstanta integrasi yang ditentukan oleh syarat awal. Karena persamaan geraknya berorde dua dan kita memiliki dua konstanta integrasi, berarti fungsi ini adalah fungsi paling umum yang menggambarkan jarak $r(t)$. Di sisi lain, dapat diperhatikan bahwa persamaan untuk $r(t)$ tidak berubah jika $r$ diganti dengan $-r$. Secara fisis hal ini sama dengan mengganti $\\alpha$ dengan $\\alpha+\\pi$, yang berarti bahwa jarak dari pusat lingkaran ke benda sama pada sembarang dua arah yang berlawanan.",
+  "Tuliskan $r(t)$ dinyatakan dalam $\\mathcal{L}$, $\\omega$, $K$, dan $\\phi_0$. Apakah $r(t)$ periodik? Apakah geraknya periodik? Apakah keduanya memiliki periode yang sama?",
+  "Deskripsikan gerak benda ketika $L = 0$.",
+  "Carilah nilai $r$ yang mungkin, yang memungkinkan benda melakukan gerak melingkar beraturan.\n\nSekarang misalkan kita melepas pegas-pegas berlabel $0, d, 2d, \\dots$, dengan $d$ membagi habis $N + 1$.",
+  "Berikan argumen bahwa $r(t)$ yang diturunkan pada bagian n. tetap berlaku, tetapi dengan nilai $\\omega$ yang berbeda. Berapakah nilai baru $\\omega'$ ini dinyatakan dalam $\\omega$, $N$, dan $d$?"
+ ]
+}

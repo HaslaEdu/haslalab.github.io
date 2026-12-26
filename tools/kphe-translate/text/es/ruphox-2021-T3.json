@@ -1,0 +1,19 @@
+{
+ "1": [
+  "**Parte A. Movimiento en un campo no uniforme de dirección constante (3,9 puntos)**\n\nUna partícula de carga $q$ y masa $m$ se mueve únicamente bajo la acción de un campo eléctrico $E(y)$ paralelo al eje $y$ por la trayectoria $y = b\\sqrt{1 - \\frac{x^2}{a^2}}$ (las magnitudes $a$ y $b$ son conocidas y $a, b > 0$). En el instante inicial la velocidad de la partícula es $v_0$ y está dirigida perpendicularmente al campo eléctrico.",
+  "Halle la dependencia de la proyección del campo eléctrico $E_y(y)$ respecto de la coordenada $y$, donde $y \\in (0, b]$. Exprese la respuesta en términos de $v_0, a, b, q, m$.",
+  "Desde el mismo punto inicial, en el mismo campo eléctrico, se suelta una partícula idéntica con velocidad inicial nula. Determine la velocidad $v_1$ cuando la partícula ha recorrido una distancia $s = b/41$. Exprese la respuesta en términos de $v_0, a, b$.",
+  "Halle el tiempo de movimiento $\\tau$ del apartado anterior. Exprese la respuesta en términos de las magnitudes dadas en A1.",
+  "**Parte B. Distribución de cargas (2,1 puntos)**",
+  "Por comodidad, a partir de ahora utilizaremos la siguiente notación. Sea $E_y(b) = E_0$. Escriba cómo se expresa $E_y(y)$ de A1 en términos de $E_0, b, y$.",
+  "Supongamos ahora que el campo eléctrico está dispuesto así:\n$E = 0$ para $y > 2b$; $y < \\frac{b}{100}$\nPara $y \\in (b/100, 2b)$ se cumple la dependencia funcional hallada en el apartado A1.\nRecordemos que el campo eléctrico es en todas partes paralelo al eje $Oy$.\nEste campo eléctrico está producido por el siguiente sistema de cargas:\nUn plano cargado $y = y_1 = b/100$ con densidad superficial de carga $\\sigma_1$;\nUn plano cargado $y = y_2 = 2b$ con densidad superficial de carga $\\sigma_2$;\nUna carga volumétrica de densidad $\\rho(y)$ distribuida entre los planos mencionados.",
+  "Halle $\\sigma_1$, $\\sigma_2$, $\\rho(y)$. Exprese la respuesta en términos de $E_0$, $b$, $y$ y constantes fundamentales.",
+  "**Parte C. Superficies equipotenciales de un segmento cargado (4 puntos)**\n\nUna varilla de longitud $2L$ está cargada uniformemente a lo largo de su longitud con densidad lineal de carga $\\rho$. Introduzcamos un sistema de coordenadas $YOX$ con origen en el centro de la varilla, el eje $OX$ dirigido a lo largo de la varilla y el eje $OY$ perpendicular a ella.",
+  "Halle los puntos situados sobre las rectas $x = 0$ e $y = 0$ en los que el potencial es igual a $\\varphi_0$.",
+  "Demuestre que la curva $y(x)$ tal que el potencial en cualquiera de sus puntos es igual a $\\varphi_0$ es una elipse. Halle la ecuación de esta elipse en las coordenadas $y(x)$, así como sus semiejes mayor y menor $a$ y $b$ respectivamente.",
+  "A lo largo de un alambre liso con la forma de la elipse hallada en el apartado C2, desde el punto $x = 0$ y con velocidad $v_0$, se lanza una partícula cargada de masa $m$ y carga $q$. El potencial del alambre es $\\varphi_0$.",
+  "Halle el radio de curvatura $R$ de esta elipse en el punto de coordenada $x$. Exprese la respuesta en términos de $x$, $a$ y $b$.\nNota: si se da una función $y = f(x)$, su radio de curvatura en un punto dado puede calcularse mediante la fórmula\n$$R = \\frac{\\left(1 + y'^2\\right)^{\\frac{3}{2}}}{|y''|}.$$",
+  "Halle la fuerza de interacción entre la partícula y el alambre en los puntos donde el alambre corta la recta $x = 0$. Exprese la respuesta en términos de $m, q, v_0, L, \\rho, \\varphi$ y constantes físicas.",
+  "Halle la fuerza de interacción entre la partícula y el alambre en los puntos donde el alambre corta la recta $y = 0$. Exprese la respuesta en términos de $m, q, v_0, L, \\rho, \\varphi$ y constantes físicas."
+ ]
+}

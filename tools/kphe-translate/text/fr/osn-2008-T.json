@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Observez le système ci-contre.\n{{fig:fig1}}\n\nUn cylindre de rayon $R$ et de masse $m$ (moment d'inertie $I = \\frac{1}{2}mR^2$) est placé sur un plan incliné d'inclinaison $\\theta$. Le sol est très rugueux, de sorte que le cylindre ne peut pas glisser. Un fil est enroulé sur la surface du cylindre, de sorte que lorsque le cylindre monte, la longueur de fil s'allonge et, inversement, lorsque le cylindre descend, elle raccourcit.\n\nÀ son autre extrémité, le fil est relié à un élastique de raideur $k$ (le trait vertical épais sur la figure ci-contre). On suppose que la poulie est lisse.",
+  "Initialement, on retient le cylindre de sorte que l'élastique soit encore détendu. La longueur initiale de l'élastique est $L_o$. Quel est l'allongement de l'élastique ($\\Delta L$) si l'on lâche lentement le cylindre et qu'on le laisse en équilibre statique (le cylindre $m$ ne bouge pas) ?",
+  "Quel est le coefficient de frottement minimal $\\mu$ pour que le cylindre ne glisse pas vers le bas ?",
+  "Ensuite, le cylindre dans l'état (a) est tiré légèrement vers le bas puis lâché, de sorte qu'il oscille. En supposant que le cylindre ne glisse pas et que le fil reste toujours tendu, calculez la période d'oscillation du système.",
+  "Quel est le déplacement maximal du centre de masse du cylindre pour lequel le fil reste tendu en permanence ?"
+ ],
+ "2": [
+  "Observez le système ci-contre.\n{{fig:fig2}}\n\nUne tige très mince de longueur $L$ et de masse $M$ est posée sur un cylindre de masse $m$ et de rayon $R$ (moment d'inertie $I = \\frac{1}{2}mR^2$). Initialement, l'extrémité droite de la tige repose sur le cylindre exactement au-dessus de son centre de masse, et tout le système est au repos. On applique ensuite deux forces à l'extrémité gauche de la tige : une force horizontale $F_h$ de norme constante, et une force verticale $F_v$ dont la norme est ajustée de sorte que la tige reste toujours horizontale. Entre le sol et le cylindre, ainsi qu'entre la tige et le cylindre, le frottement est important, de sorte qu'il n'y a aucun glissement entre eux.",
+  "Déterminez l'accélération de la tige par rapport au référentiel fixe.",
+  "Déterminez la durée nécessaire ($T$) pour que le milieu de la tige se trouve exactement au-dessus du cylindre.",
+  "Calculez la norme de la force verticale nécessaire en fonction du temps, $F_v(t)$, pour que la tige reste horizontale. Tracez l'allure de la fonction $\\frac{F_v(t)}{Mg}$ en fonction de $\\tau = \\frac{t}{T}$ de $t = 0$ à $t = T$.",
+  "Calculez le travail de la force $F_h$ de $t = 0$ à $t = T$. Calculez l'énergie cinétique finale ($t = T$) de la tige. Calculez aussi l'énergie cinétique finale du cylindre. Le travail des forces horizontale et verticale est-il égal à la variation d'énergie cinétique du système ? S'il y a une différence, expliquez l'origine de cette différence d'énergie."
+ ],
+ "3": [
+  "Observez le système ci-contre :\n{{fig:fig3}}\n\nLes masses $M$ et $m$ sont reliées par une corde inextensible. Les deux sont initialement au repos, et la masse $M$ est plus grande que la masse $m$. On suppose que les poulies sont lisses. Après que la masse $m$ est montée d'une hauteur $h$, la masse $m$ heurte une masse $m_o$ initialement au repos. Le choc est parfaitement élastique. Pendant le choc, toutes les masses peuvent être considérées comme ponctuelles. Les deux masses $m_o$ sont elles aussi reliées par une corde inextensible. On suppose qu'il n'y a pas de second choc entre les masses $m$ et $m_o$.",
+  "Calculez la vitesse de $m$ juste avant qu'elle ne heurte $m_o$.",
+  "Calculez les vitesses de $m$ et de $m_o$ juste après le choc.",
+  "Calculez la durée nécessaire pour que la corde passant sur la poulie 2 soit de nouveau tendue."
+ ],
+ "4": [
+  "Une masse $m_a$ (considérée comme ponctuelle) se dirige vers un coin $m_b$ avec une vitesse initiale $v_0$. Le coin a la forme d'un triangle isocèle d'angle $\\alpha$ et de longueur de côté $l$. On suppose que tout est lisse. On suppose aussi que le passage de la masse $m_a$ sur le coin $m_b$ au point A se fait sans à-coup (aucune perte d'énergie), et de même aux points B et C. On suppose enfin que la vitesse de $m_a$ est toujours assez faible pour que, si la masse $m_a$ franchit le point B, la masse $m_a$ ne quitte pas la piste.\n{{fig:fig4}}",
+  "Calculez la vitesse de la masse $m_a$ par rapport au coin $m_b$ au moment où la masse $m_a$ commence à monter le côté AB (lorsque $m_a$ est au point A). Exprimez votre réponse en fonction de $v_0, m_a, m_b$ et $\\alpha$.",
+  "Une fois que la masse $m_a$ est sur le côté AB, la masse $m_a$ accélère, et le coin aussi. Utilisez la convention suivante : l'accélération de la masse $m_a$ par rapport au coin $m_b$ est $a_1$, positive si elle est dirigée vers le haut (vers B), et l'accélération du coin $m_b$ par rapport au sol est $a_2$, positive si elle est dirigée vers la droite. Calculez les accélérations $a_1$ et $a_2$ (en fonction de $g, m_a, m_b$ et $\\alpha$).",
+  "Calculez la valeur minimale de $v_0$ pour que la masse $m_a$ atteigne le point B.",
+  "Si la vitesse initiale de la masse $m_a$ est exactement égale à la vitesse minimale de la question (c), calculez la durée nécessaire ($t_{\\mathrm{naik}}$) pour que la masse $m_a$ atteigne le point B, comptée à partir du moment où la masse passe le point A.",
+  "Si la vitesse initiale de la masse $m_a$ est inférieure à la vitesse minimale de la question c, calculez les vitesses finales de $m_a$ et de $m_b$ (une fois que $m_a$ a quitté le coin $m_b$).",
+  "Si la vitesse initiale de la masse $m_a$ est à peine supérieure à la vitesse minimale de la question (c), de sorte que la vitesse de la masse $m_a$ au point B (par rapport au coin) soit presque nulle mais suffisante pour que la masse $m_a$ commence à descendre le côté BC, calculez la durée nécessaire ($t_{\\mathrm{turun}}$) pour que la masse $m_a$ atteigne le point C. La durée est comptée à partir du moment où la masse quitte le point B.",
+  "Si la vitesse de la masse $m_a$ est supérieure à la vitesse minimale de la question (c), calculez les vitesses finales de $m_a$ et de $m_b$ (une fois que $m_a$ a quitté le coin $m_b$)."
+ ]
+}

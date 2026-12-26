@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Se lanza una pequeña bola de masa $m$ desde una altura $h$ con velocidad horizontal $\\sqrt{2gh}$. El suelo es plano y no hay resistencia del aire; en cada rebote se conserva la velocidad horizontal y la velocidad vertical disminuye en una proporción fija. A partir del primer rebote, el área total bajo su trayectoria es $\\frac{8}{21}h^2$. Halle el impulso total sobre la bola en todos los choques con el suelo.\n\nPista: cada vuelo parabólico de suelo a suelo encierra, junto con su proyección sobre el suelo, un área igual a la altura máxima por el alcance por $\\frac{2}{3}$."
+ ],
+ "2": [
+  "Las bolas 1 y 2, de masa $m$ cada una, están unidas por una varilla rígida sin masa de longitud $l$: las pequeñas bolas están en posición vertical en el rincón liso entre una pared y el suelo. Se da a la bola 2 una velocidad inicial muy pequeña hacia la derecha. ¿Con qué ángulo respecto a la pared vertical empieza la bola 1 a separarse de la pared?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Una nave propulsada situada sobre el ecuador está a una altura $L=\\alpha R_\\mathrm{e}$, en reposo sobre una estación de abastecimiento en tierra. Aquí $R_\\mathrm{e}$ es el radio de la Tierra; $\\alpha$ es una constante; $\\alpha>\\alpha_\\mathrm{m}$, donde\n\n$$\\alpha_\\mathrm{m}=\\left(\\frac{GM_\\mathrm{e}}{\\omega_\\mathrm{e}^2R_\\mathrm{e}^3}\\right)^{1/3}-1,$$\n\n$M_\\mathrm{e}$ y $\\omega_\\mathrm{e}$ son la masa de la Tierra y su velocidad angular de rotación; $G$ es la constante de gravitación. Un tubo de abastecimiento rígido va desde la base hasta la nave; su pared es uniforme y su masa es $m_\\mathrm{p}$. Su extremo inferior está fijo al suelo y se mantiene perpendicular al suelo. Los suministros se colocan en una bandeja plana en la parte inferior del tubo y se empujan hacia arriba a lo largo de su pared con una velocidad no demasiado grande. No hay rozamiento entre la bandeja y la pared. Tenga en cuenta la rotación de la Tierra, pero no su movimiento orbital. Masa total de la bandeja y los suministros: $m$.",
+  "Halle el trabajo de la gravedad y de la fuerza centrífuga de inercia desde el suelo hasta la nave.",
+  "Halle el trabajo positivo mínimo del empuje externo desde el suelo hasta la nave.",
+  "¿A qué altura de la nave $L_0$ es cero el trabajo de la gravedad más el de la fuerza centrífuga al llevar los suministros a la nave?",
+  "Se controla la propulsión de la nave de modo que su fuerza sobre el tubo es cero cuando no transporta suministros. Sin transporte, con la nave a una altura $L=\\alpha R_\\mathrm{e}$ ($\\alpha>\\alpha_\\mathrm{m}$), halle la fuerza de la base sobre el tubo. Para $L>L_0$, $L=L_0$ y $\\alpha_\\mathrm{m}R_\\mathrm{e}<L<L_0$, dé el módulo y la dirección de la fuerza en estos tres casos."
+ ],
+ "4": [
+  "Una fuente de corriente continua tiene resistencia interna $R_\\mathrm{E}$ y fem $E$; hay además $N$ resistencias de $R$ cada una; también $N+1$ bolas conductoras idénticas de radio $r$ conectadas mediante hilos largos y delgados. Para eliminar los efectos mutuos, cada una está rodeada por una delgada capa conductora concéntrica conectada a tierra, de radio $r_0$ ($>r$); unas aberturas aisladas permiten la entrada de los hilos (véase la figura). Las bolas se numeran de izquierda a derecha, de 1 a $N+1$. Inicialmente son neutras. La carga total estacionaria después de cerrar el interruptor es $Q$. Halle el radio de las bolas. Constante electrostática: $k$.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "Anillo mostrado: radio $r_0$, masa $m$; $L$ es su autoinductancia. El anillo delgado está coaxialmente por encima de un imán cilíndrico vertical. El campo local tiene simetría axial; $B$ tiene una componente vertical $B_z=B_0(1-2\\alpha z)$ y una componente radial $B_r=B_0\\alpha r$ aproximadamente. Aquí $B_0$ y $\\alpha$ son constantes positivas; $z$ y $r$ son las coordenadas vertical y radial. En $t=0$ el centro del anillo está en $z=0$, $r=0$; la corriente es $I_0$. El sentido positivo de la corriente y el eje $z$ siguen la regla de la mano derecha. Se suelta el anillo; cae con su eje vertical. En los superconductores, el flujo magnético a través del anillo permanece constante.\n{{fig:fig5}}",
+  "Halle el movimiento y la coordenada $z$ del centro en función del tiempo.",
+  "Halle la corriente $I$ en el instante $t$."
+ ],
+ "6": [
+  "Un disco delgado de espesor $t$ cuelga en aire a $300.0\\ \\mathrm{K}$. La luz solar directa calienta la cara superior hasta $360.0\\ \\mathrm{K}$; la cara inferior está a $340.0\\ \\mathrm{K}$. La temperatura del aire es fija. La rapidez de pérdida de calor por cada cara del disco metálico es proporcional al exceso de su temperatura sobre la del aire multiplicado por el área. No hay pérdidas por el borde. Se multiplica el espesor por $2$; halle las temperaturas de las caras superior e inferior."
+ ],
+ "7": [
+  "Medida de diámetros submilimétricos: interferómetro de dos haces (a): M$_1$, M$_2$ y M$_3$ son espejos totalmente reflectantes; cámara: CCD (dispositivo de carga acoplada). Un divisor de haz divide la luz de un láser de vanadato de itrio de frecuencia duplicada; un haz incide en M$_1$ y luego en el hilo desde arriba; el otro incide en M$_3$ y M$_2$ y luego en el hilo desde abajo. La fig. b) muestra los caminos de interferencia de los rayos; $\\theta_1$ y $\\theta_2$ son los ángulos de los rayos superior e inferior; $D$ es la distancia del eje del hilo a la pantalla (sensor de la cámara). P es su intersección con la pantalla. Coordenadas cartesianas: origen O sobre el eje del hilo; eje $x$ a lo largo del hilo, entrando en la página (no visible); eje $y$ paralelo a los rayos ($y$ hacia arriba); $z$ hacia la pantalla, perpendicular a ella. Longitud de onda: $\\lambda$; la separación entre franjas es $a$. Como $D$ es mucho mayor que el tamaño del hilo y de la pantalla, solo se proyectan sobre la pantalla rayos estrechos casi paralelos a $z$.\n{{fig:fig7a}}\n{{fig:fig7b}}",
+  "La distancia hilo-pantalla es mucho mayor que el tamaño de la pantalla. Solo llegan rayos estrechos con incidencia cercana a $45^\\circ$, reflejados desde arriba y desde abajo, que forman dos imágenes virtuales. Localice ambas. (Para $x\\approx 0$, $\\sin x\\approx x$, $\\cos x\\approx 1$)",
+  "Halle el diámetro $d$."
+ ],
+ "8": [
+  "Li (en tierra): Zhang se mueve a velocidad relativista $v$ hacia la derecha; Wang, con la misma $v$, hacia la izquierda. Cuando se cruzan, los tres relojes se ponen a cero. Cuando Zhang y Wang están separados una distancia $L$, observada en el sistema de tierra, Zhang da una palmada. La velocidad relativa de Zhang y Wang es\n\n$$v_\\mathrm{r}=\\frac{2\\beta c}{1+\\beta^2},$$\n\nAquí $\\beta=\\frac{v}{c}$, y $c$ es la velocidad de la luz en el vacío.",
+  "Halle la lectura del propio reloj de Zhang cuando da la palmada.",
+  "En el sistema de Wang, Wang da una palmada simultánea con la de Zhang; en el sistema de Zhang, Zhang da una segunda palmada simultánea con la de Wang. En el sistema de Wang, Wang vuelve a dar una palmada simultánea con la segunda palmada de Zhang. Y así sucesivamente. Halle su separación en el sistema de tierra en la $n$-ésima palmada de Zhang.",
+  "En el sistema en reposo de Li, halle los instantes en que Zhang y Wang dan las palmadas, y su orden."
+ ]
+}

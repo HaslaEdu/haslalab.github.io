@@ -1,0 +1,15 @@
+{
+ "5": [
+  "Una bola con simetría esférica, de radio exterior $r$ y masa $m$, tiene un momento de inercia respecto a su centro de masas (CM) igual a $I^* = \\beta\\, m r^2$. La bola rueda sin deslizar («rodadura pura») dentro de una cavidad esférica de radio $R$. Todo se encuentra en el campo gravitatorio $g$ de la superficie terrestre. La resistencia a la rodadura es despreciable. El punto de contacto de la bola con la superficie esférica está desplazado respecto al punto más bajo un ángulo $\\theta$, medido desde el centro de la cavidad esférica.\n\n{{fig:fig5}}\n\nInicialmente, la bola se encuentra en el punto más bajo de la cavidad y se mueve con una rapidez del CM $v_0$.\n\nEn general, un movimiento de rodadura pura sobre una superficie esférica tiene 2 grados de libertad (GdL), que podrían parametrizarse mediante un ángulo polar $\\theta$ y un ángulo azimutal $\\phi$.",
+  "Escribe el lagrangiano de la bola que rueda en función de $\\theta$, $\\dot\\theta$, $\\phi$, $\\dot\\phi$ y demuestra que en este problema concreto solo importa $\\theta$, es decir, que el problema tiene solo 1 GdL.",
+  "(Si no consigues demostrar el punto anterior, simplemente supón que es cierto y continúa…)\n\nEscribe, en función de $\\theta$ y de los demás parámetros del problema, las siguientes fórmulas:",
+  "la rapidez del CM: $v(\\theta) = \\ldots$",
+  "la aceleración tangencial del CM: $a_t(\\theta) = \\ldots$",
+  "la fuerza de reacción de la ligadura, producida por la superficie: $F_{constr}(\\theta) = \\ldots$",
+  "el rozamiento estático, producido por la superficie: $F_{frict}(\\theta) = \\ldots$",
+  "Teniendo en cuenta la simetría esférica del objeto que rueda:",
+  "¿cuál es el máximo valor posible de $\\beta$ ($\\beta_{\\mathrm{max}}$)?",
+  "Supongamos ahora $\\beta = \\beta_{\\mathrm{max}},\\ r = 1\\ \\mathrm{cm},\\ R = 0.5\\ \\mathrm{m},\\ \\mu_s = 0.9$:",
+  "¿cuál es el valor mínimo $v_0^{\\mathrm{min}}$ de la rapidez inicial $v_0$ para que la bola mantenga las condiciones de «rodadura pura» durante todo su movimiento? [da tanto la fórmula como el valor numérico]"
+ ]
+}

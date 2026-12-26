@@ -1,0 +1,15 @@
+{
+ "5": [
+  "Eine kugelsymmetrische Kugel mit dem Außenradius $r$ und der Masse $m$ hat bezüglich ihres Schwerpunkts (CM) das Trägheitsmoment $I^* = \\beta\\, m r^2$. Die Kugel rollt ohne zu gleiten („reines Rollen“) im Inneren eines kugelförmigen Hohlraums mit dem Radius $R$. Das Ganze befindet sich im Schwerefeld $g$ an der Erdoberfläche. Rollreibung ist vernachlässigbar. Der Berührpunkt der Kugel auf der Kugelfläche ist gegenüber dem tiefsten Punkt um einen Winkel $\\theta$ verschoben, gemessen vom Mittelpunkt des kugelförmigen Hohlraums aus.\n\n{{fig:fig5}}\n\nAnfangs befindet sich die Kugel im tiefsten Punkt des Hohlraums und bewegt sich mit der Schwerpunktsgeschwindigkeit $v_0$.\n\nIm Allgemeinen hat eine reine Rollbewegung auf einer Kugelfläche 2 Freiheitsgrade (DoF), die durch einen Polarwinkel $\\theta$ und einen Azimutwinkel $\\phi$ parametrisiert werden könnten.",
+  "Stelle die Lagrange-Funktion der rollenden Kugel als Funktion von $\\theta$, $\\dot\\theta$, $\\phi$, $\\dot\\phi$ auf und beweise, dass in diesem speziellen Problem nur $\\theta$ eine Rolle spielt, d. h. dass das Problem nur 1 DoF hat.",
+  "(Falls dir der Beweis des vorherigen Punkts nicht gelingt, nimm einfach an, dass er zutrifft, und fahre fort …)\n\nGib als Funktionen von $\\theta$ und der übrigen Parameter des Problems die folgenden Formeln an:",
+  "die Geschwindigkeit des CM: $v(\\theta) = \\ldots$",
+  "die Tangentialbeschleunigung des CM: $a_t(\\theta) = \\ldots$",
+  "die von der Oberfläche ausgeübte Zwangskraft: $F_{constr}(\\theta) = \\ldots$",
+  "die von der Oberfläche ausgeübte Haftreibung: $F_{frict}(\\theta) = \\ldots$",
+  "Unter Berücksichtigung der Kugelsymmetrie des rollenden Körpers:",
+  "Was ist der größtmögliche Wert von $\\beta$ ($\\beta_{\\mathrm{max}}$)?",
+  "Nehmen wir nun $\\beta = \\beta_{\\mathrm{max}},\\ r = 1\\ \\mathrm{cm},\\ R = 0.5\\ \\mathrm{m},\\ \\mu_s = 0.9$ an:",
+  "Was ist der Mindestwert $v_0^{\\mathrm{min}}$ der Anfangsgeschwindigkeit $v_0$, bei dem die rollende Kugel während ihrer gesamten Bewegung die Bedingungen des „reinen Rollens“ einhält? [gib sowohl die Formel als auch den Zahlenwert an]"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "3": [
+  "**Anel uniformemente carregado**\n\nUm anel muito fino de massa $m$ e raio $r$ está uniformemente carregado ao longo de seu comprimento com uma carga $q$. No instante inicial, o anel está em repouso na horizontal e é solto sem impulso. O movimento subsequente do anel ocorre no campo gravitacional vertical da Terra, caracterizado pela aceleração da gravidade $g$, e em um campo magnético radial horizontal de indução $B$. Despreze a resistência do ar e suponha que o plano do anel permaneça horizontal o tempo todo.\n{{fig:fig3-1}}",
+  "Encontre a velocidade máxima do centro de massa do anel $v_{max}$ durante todo o tempo de movimento.",
+  "Encontre o intervalo de tempo $\\Delta t$ decorrido desde o início do movimento do anel até o momento em que o centro de massa atinge pela primeira vez a velocidade máxima.",
+  "Encontre a altura máxima $h_{max}$ que o centro de massa do anel desce durante todo o tempo de movimento.",
+  "**Anel condutor**\n\nUm anel muito fino de massa $m$ e raio $r$ é feito de um material condutor de resistividade $\\rho$ e área de seção transversal $s \\ll r^2$. No instante inicial $t = 0$, o anel está em repouso na horizontal e é solto sem impulso. O movimento subsequente do anel ocorre no campo gravitacional vertical da Terra, caracterizado pela aceleração da gravidade $g$, e em um campo magnético radial horizontal de indução $B$. Despreze a resistência do ar e suponha que o plano do anel permaneça horizontal o tempo todo.",
+  "Encontre a velocidade em regime estacionário $v_0$ do centro de massa do anel após decorrido um intervalo de tempo suficientemente longo.",
+  "A dependência da intensidade de corrente $I(t)$ no anel em relação ao tempo t tem a seguinte forma\n$$I(t) = A_1 + B_1 \\exp(\\gamma_1 t).$$\nEncontre as constantes $A_1, B_1$ e $\\gamma_1$.",
+  "**Anel condutor com um corte**\n\nUm anel muito fino de massa $m$ e raio $r$ é feito de um material condutor de resistividade $\\rho$ e área de seção transversal $s$. Foi feito no anel, ao longo do raio, um corte de largura $\\delta \\ll \\sqrt{s} \\ll r$. No instante inicial $t = 0$, o anel está em repouso na horizontal e é solto sem impulso. O movimento subsequente do anel ocorre no campo gravitacional vertical da Terra, caracterizado pela aceleração da gravidade $g$, e em um campo magnético radial horizontal de indução $B$. Despreze a resistência do ar e suponha que o plano do anel permaneça horizontal o tempo todo.\n{{fig:fig3-2}}",
+  "Encontre a aceleração em regime estacionário $a_0$ do centro de massa do anel após decorrido um intervalo de tempo suficientemente longo.",
+  "A dependência da intensidade de corrente $I(t)$ no anel em relação ao tempo t tem a seguinte forma\n$$I(t) = A_2 + B_2 \\exp(\\gamma_2 t).$$\nEncontre as constantes $A_2, B_2$ e $\\gamma_2$.",
+  "**Dicas matemáticas para os problemas teóricos**\n\nAs seguintes integrais podem ser úteis:\n$$\\int \\frac{dx}{ax+b} = \\frac{1}{a}\\ln|ax+b|.$$\n$$\\int x^n dx = \\frac{x^{n+1}}{n+1},$$\nonde $n$ é inteiro\n$$(1+x)^{\\gamma} \\approx 1 + \\gamma x + \\frac{\\gamma(\\gamma-1)}{2}x^2,$$\npara $x \\ll 1$ e qualquer $\\gamma$"
+ ]
+}

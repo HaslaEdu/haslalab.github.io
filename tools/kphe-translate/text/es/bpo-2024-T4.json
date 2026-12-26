@@ -1,0 +1,12 @@
+{
+ "4": [
+  "**1. Descripción del experimento**\n\nUn resorte largo de plástico, el llamado “slinky”, de masa $M = 72.3\\ \\mathrm{g}$, está formado por $N = 108$ espiras circulares idénticas. El slinky se coloca sobre un soporte horizontal de modo que parte de él cuelga libremente, como se representa en la Figura 1. Una vez que las oscilaciones del resorte se amortiguan por completo, se mide la longitud $\\ell$ de la parte suspendida en función del número $n$ de espiras colgantes ($n < N$; véase la figura). Los datos experimentales de $\\ell$ para distintos $n$ están registrados en la Tabla al final del texto.\n{{fig:fig4}}\n\n**2. Tareas**",
+  "Desde un punto de vista teórico, la dependencia de $\\ell$ con $n$ viene dada por una función cuadrática:\n$$\\ell = An + Bn^2 \\qquad (1)$$\ndonde $A$ y $B$ son constantes que caracterizan el resorte. Defina un par de variables $x$ e $y$ que linealicen la ecuación (1), es decir, que la transformen en una dependencia lineal.",
+  "Determine las constantes $A$ y $B$ de la ecuación (1) mediante un análisis gráfico. Todos los datos auxiliares necesarios para trazar la gráfica deben anotarse en las celdas vacías de la Tabla 1. Use el papel milimetrado para dibujar su gráfica. **¡Adjunte a su solución la última página del texto (la que contiene la tabla)!**",
+  "La ecuación (1) puede deducirse suponiendo que cada espira individual del slinky equivale a un resorte de rigidez $k_\\mathrm{s}$ (conocida también como “constante elástica” o “coeficiente de elasticidad”) y de longitud $\\ell_\\mathrm{s}$ en estado no deformado. Realice un análisis teórico y exprese las constantes $A$ y $B$ de la ecuación (1) en función de $k_\\mathrm{s}$ y $\\ell_\\mathrm{s}$. Desprecie la deformación de cada espira debida a su propio peso.",
+  "Calcule $k_\\mathrm{s}$ y $\\ell_\\mathrm{s}$.",
+  "Calcule la longitud $L$ del slinky completo en estado no deformado y su rigidez $K$.",
+  "**Información útil:**\n\n1. La aceleración de la gravedad es $g = 9.81\\ \\mathrm{m/s^2}$.\n2. Según el método de su solución, puede resultar útil la siguiente relación:\n$$1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$$",
+  "**Tabla**\n\n| $n$ | $\\ell/\\mathrm{cm}$ |\n| --- | --- |\n| 5 | 1.5 |\n| 10 | 3.9 |\n| 15 | 7.6 |\n| 20 | 12.9 |\n| 25 | 18.3 |\n| 30 | 25.0 |\n| 35 | 33.4 |\n| 40 | 42.8 |\n| 45 | 53.2 |\n| 50 | 64.6 |"
+ ]
+}

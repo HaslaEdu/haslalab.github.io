@@ -1,0 +1,14 @@
+{
+ "6": [
+  "Ein Planet der Masse $m$ umkreist einen Stern der Masse $M$ ($M \\gg m$) unter dem Einfluss einer Zentralkraft. Eine Zentralkraft ($F(r)\\hat{r}$) ist eine Kraft, die vom Teilchen zu einem festen Punkt im Raum, dem Zentrum, hin (oder von ihm weg) gerichtet ist und deren Betrag nur vom Abstand des Planeten vom Zentrum abhängt. Die Gravitationskraft ist also eine Zentralkraft, und es ist allgemein bekannt, dass die Bahn eines Körpers unter dem Einfluss der Gravitationskraft ein Kegelschnitt ist. Die Position des Planeten in einem Punkt $P$ kann in Polarkoordinaten $(r, \\theta)$ dargestellt werden, wie in der Abbildung unten gezeigt:\n{{fig:fig6}}\n\nOrt ($\\vec{r}$), Geschwindigkeit ($\\vec{v}$) und Beschleunigung ($\\vec{a}$) des Planeten lassen sich schreiben als\n\n$$\\vec{r} = r\\hat{r}, \\quad \\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}, \\quad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (2\\dot{r}\\dot{\\theta} + r\\ddot{\\theta})\\hat{\\theta}$$\n\nBetrachte für die Teile (c-h) die Zentralkraft als Gravitationskraft.",
+  "Man kann das zweite Newtonsche Gesetz in skalarer Form schreiben als\n\n$$\\frac{d^2r}{dt^2} = g(r, \\theta, \\dot{r}, \\dot{\\theta})$$\n\nBestimme $g(r, \\theta, \\dot{r}, \\dot{\\theta})$.",
+  "Zeige, dass der Betrag des Drehimpulses ($L$) des Planeten konstant ist.",
+  "Bestimme die Gesamtenergie ($E$) des Planeten im Abstand $r$ vom Kraftzentrum. Die potentielle Energie sei für große $r$ gleich null.",
+  "Gib den Energieanteil $V(r) = E - m\\dot{r}^2/2$ ausgedrückt durch $L$ und andere Größen an.",
+  "Skizziere $V(r)$.",
+  "Äußere dich zu den erlaubten Bereichen und zur Form der Bahn, wenn die Energie des Planeten $E > 0$ bzw. $E < 0$ ist.",
+  "Bestimme den Radius ($r_0$) der Kreisbahn ausgedrückt durch $L$, $m$ und verwandte Größen.",
+  "Von nun an nehmen wir an, dass die Bahn ein Kreis mit dem Radius $r_0$ ist und der Planet leicht aus seiner Lage gestört wird, sodass seine Position $r = r_0 + \\delta$ mit $\\delta/r_0 \\ll 1$ ist. Zeige, dass der Planet harmonisch um die Mittellage $r_0$ schwingt. Bestimme die Periodendauer ($T_r$) dieser radialen Schwingungen.",
+  "Für diesen Teil nehmen wir an, dass sich der Planet unter einer Kraft bewegt, die sich als Potenz von $r$ in der Form $F = -cr^n$ ausdrücken lässt, wobei $c$ ($c > 0$) eine Konstante ist. Für welche Werte von $n$ ist eine stabile Bahn möglich?"
+ ]
+}

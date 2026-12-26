@@ -1,13 +1,13 @@
 {
  "1": [
   "**Introdução**\n\nAspersores de água são encontrados em vários lugares, como fazendas, parques e áreas urbanas, com fins funcionais ou em instalações artísticas. Considere um aspersor de fonte em forma de hemisfério de raio $r$ à altura $h$ do solo, como mostrado no diagrama em corte da Fig. 1. Suponha que o raio do hemisfério seja pequeno em comparação com o alcance $R$, de modo que ele pode ser tratado como uma fonte pontual. Entretanto, há $\\rho(\\theta)$ furos por unidade de área no ângulo $\\theta$. A água jorra em todas as direções com a mesma velocidade inicial $v_o$.\n{{fig:fig1}}",
-  "**Parte A: Furos distribuídos uniformemente na superfície do hemisfério (6.0 pontos)**\n\nPrimeiro, considere que a distribuição dos furos na superfície do hemisfério é uniforme (isto é, $\\rho(\\theta)$ é constante).",
+  "**Parte A: Furos distribuídos uniformemente na superfície do hemisfério (6,0 pontos)**\n\nPrimeiro, considere que a distribuição dos furos na superfície do hemisfério é uniforme (isto é, $\\rho(\\theta)$ é constante).",
   "Expresse a posição instantânea $x(t)$ e $y(t)$ de um elemento de água (que pode ser tratado como um fluxo de partículas) lançado com velocidade $v_o$ no ângulo $\\theta$.",
   "Deduza a relação da trajetória da água $y = y(x, \\theta)$ e expresse-a com um único tipo de função trigonométrica (por exemplo, APENAS em termos de seno, cosseno ou tangente). Note que $\\theta > 0$.",
   "A envoltória é a fronteira mínima que contém todas as trajetórias da água (isto é, não haverá água além dessa fronteira). Deduza a equação da envoltória para esse sistema. Expresse sua resposta como $y(x)$. Esboce a envoltória sobre as trajetórias.",
   "Calcule o alcance $R = R(\\theta)$ em função do ângulo $\\theta$.",
   "Fazendo $h \\to 0$ no alcance obtido em A.4, mostre que $R = \\frac{v_o^2}{g}\\sin 2\\theta$.",
-  "**Parte B: Furos distribuídos não uniformemente na superfície do hemisfério (4.0 pontos)**\n\nAgora, considere que a área de furos por unidade de área $\\rho(\\theta)$ é distribuída de forma não uniforme e depende do ângulo $\\theta$.",
+  "**Parte B: Furos distribuídos não uniformemente na superfície do hemisfério (4,0 pontos)**\n\nAgora, considere que a área de furos por unidade de área $\\rho(\\theta)$ é distribuída de forma não uniforme e depende do ângulo $\\theta$.",
   "Usando os resultados do item A.4 acima, calcule a área elementar $dA_W$ de uma coroa circular (anel) de raio $R$ e largura $dR$ da água que atinge o solo. Expresse sua resposta em termos de $R$, $R'$ e $d\\theta$. [dica: considere $R' = \\frac{dR}{d\\theta}$]",
   "Determine a relação para $\\rho(\\theta)$ que produz um padrão de cobertura uniforme do jato no solo, considerando a área elementar no hemisfério proporcional à área elementar do jato de água no solo. Expresse sua resposta em termos de $R$ e de sua derivada. [dica: considere a condição em que $R'(\\theta) > 0$].",
   "Fazendo $h = 0$, calcule explicitamente a relação para $\\rho(\\theta)$ que produz um padrão de cobertura uniforme para $\\theta < 45^\\circ$."

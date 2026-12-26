@@ -1,0 +1,10 @@
+{
+ "1": [
+  "考虑一个质量为 $m$、电荷为 $q$ 的带电粒子，处于频率为 $\\omega_0$ 的 3 维各向同性谐振子势中。",
+  "假设粒子处于随时间变化、空间均匀的磁场 $\\boldsymbol{B} = \\boldsymbol{B}_0 \\sin(\\omega t)$ 中。利用一阶微扰理论，指出从基态出发的允许跃迁，计算相应的跃迁概率幅，并说明如何计算跃迁概率（不必完成这最后的计算）。",
+  "现在考虑由 20 个无相互作用的全同粒子组成的系统，粒子质量为 $m$、自旋为 $1/2$，处于这样的谐振子势中。",
+  "求该系统的基态能量。",
+  "假设施加一个恒定磁场 $\\boldsymbol{B}$。证明抗磁磁化率为常量。",
+  "**有用的信息**\n\n记住：\n- 最小耦合方法 $\\boldsymbol{p} \\to \\boldsymbol{p} - q\\boldsymbol{A}$\n- 均匀磁场的矢势可以写为：$\\boldsymbol{A} = \\frac{1}{2}\\boldsymbol{B} \\times \\boldsymbol{R}$\n\n对于 3 维各向同性谐振子势的本征函数，你可以使用下列在 $\\{|n_x, n_y, n_z\\rangle\\}$ 基中的信息：\n\n$$|n_x = 0, n_y = 0, n_z = 0\\rangle = |k = 0, l = 0, m = 0\\rangle$$\n\n$$\\begin{aligned} |n_x = 0, n_y = 0, n_z = 1\\rangle &= |k = 0, l = 1, m = 0\\rangle \\\\ |n_x = 1, n_y = 0, n_z = 0\\rangle &= \\frac{1}{\\sqrt{2}}\\left[|k = 0, l = 1, m = -1\\rangle - |k = 0, l = 1, m = 1\\rangle\\right] \\\\ |n_x = 0, n_y = 1, n_z = 0\\rangle &= \\frac{i}{\\sqrt{2}}\\left[|k = 0, l = 1, m = -1\\rangle + |k = 0, l = 1, m = 1\\rangle\\right] \\end{aligned}$$\n\n$$\\begin{aligned} |n_x = 1, n_y = 1, n_z = 0\\rangle &= \\frac{-i}{\\sqrt{2}}\\left[|k = 0, l = 2, m = 2\\rangle + |k = 0, l = 2, m = -2\\rangle\\right] \\\\ |n_x = 1, n_y = 0, n_z = 1\\rangle &= \\frac{-1}{\\sqrt{2}}\\left[|k = 0, l = 2, m = 1\\rangle - |k = 0, l = 2, m = -1\\rangle\\right] \\\\ |n_x = 0, n_y = 1, n_z = 1\\rangle &= \\frac{i}{\\sqrt{2}}\\left[|k = 0, l = 2, m = 1\\rangle + |k = 0, l = 2, m = -1\\rangle\\right] \\\\ |n_x = 2, n_y = 0, n_z = 0\\rangle &= -\\frac{1}{\\sqrt{3}}|k = 2, l = 0, m = 0\\rangle - \\frac{1}{\\sqrt{6}}|k = 0, l = 2, m = 0\\rangle \\\\ &\\quad + \\frac{1}{2}|k = 0, l = 2, m = 2\\rangle + \\frac{1}{2}|k = 0, l = 2, m = -2\\rangle \\\\ |n_x = 0, n_y = 2, n_z = 0\\rangle &= -\\frac{1}{\\sqrt{3}}|k = 2, l = 0, m = 0\\rangle - \\frac{1}{\\sqrt{6}}|k = 0, l = 2, m = 0\\rangle \\\\ &\\quad - \\frac{1}{2}|k = 0, l = 2, m = 2\\rangle - \\frac{1}{2}|k = 0, l = 2, m = -2\\rangle \\\\ |n_x = 0, n_y = 0, n_z = 2\\rangle &= -\\frac{2}{\\sqrt{3}}|k = 2, l = 0, m = 0\\rangle + \\sqrt{\\frac{2}{3}}|k = 2, l = 2, m = 0\\rangle \\end{aligned}$$"
+ ]
+}

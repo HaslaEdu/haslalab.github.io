@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Un courant électrique est caractérisé par son intensité et sa fréquence. En pratique, lorsqu’on applique à l’entrée une certaine tension périodique, on souhaite parfois éliminer certaines fréquences. Les circuits qui permettent d’obtenir ce résultat s’appellent des filtres. Dans ce problème, considérez le filtre passe-bas le plus simple : un circuit $RC$ (voir la figure).\n{{fig:fig1}}",
+  "**Partie A. Signal harmonique (0,8 points)**",
+  "On applique à l’entrée un signal d’amplitude de tension $V_{in}$ et de pulsation $\\omega$.\nDéterminez l’amplitude de tension $V_C$ du signal de sortie. Exprimez la réponse en fonction de $V_{in}$, $\\omega$, $R$, $C$.",
+  "Représentez graphiquement la réponse amplitude-fréquence du signal de sortie.",
+  "On applique à l’entrée un signal de la forme $\\sum_i V_{in} \\sin \\omega_i t$ (pour tout $i$, la condition $\\omega_i < \\omega_{i+1}$ est vérifiée). Le signal de sortie a alors la forme $\\sum_i V_i \\sin(\\omega_i t + \\phi_i)$. Quelle grandeur est la plus grande : $V_i$ ou $V_{i+1}$ ?",
+  "**Partie B. Impulsion rectangulaire unique (1,0 points)**\n\nCependant, le signal d’entrée n’est pas toujours sinusoïdal (ou une somme finie de sinus). Dans la partie suivante du problème, considérez une impulsion rectangulaire unique (voir Fig. 2) d’amplitude $U$ et de durée $\\tau$ appliquée au circuit $RC$.\n{{fig:fig2}}",
+  "Considérez une impulsion courte « balistique » ($\\tau \\ll RC$).\nQuelle est la tension de sortie maximale $U_{CM}$ dans un tel processus ? Exprimez la réponse en fonction de $U$, $\\tau$, $R$, $C$.",
+  "Comment la tension de sortie maximale $U_{CM}$ change-t-elle si l’on double l’amplitude de l’impulsion et que l’on divise sa durée par deux ? Autrement dit, trouvez le rapport $U_{CM2}/U_{CM1}$.",
+  "**Partie C. Impulsions rectangulaires périodiques (6,2 points)**\n\nConsidérez un signal d’entrée périodique constitué d’impulsions rectangulaires courtes successives de sens opposés. La période du signal est $T$, l’amplitude du signal $U$, la durée d’une impulsion $\\tau$. On appelle rapport cyclique la grandeur $S = 2\\tau/T$. On introduit aussi la grandeur sans dimension $A = T/RC$.\n{{fig:fig3}}",
+  "Représentez qualitativement le graphe du signal de sortie en fonction du temps en régime établi.",
+  "Déterminez le rapport de l’amplitude du signal de sortie à l’amplitude du signal d’entrée, $U_M/U$. Exprimez la réponse en fonction de $A$ et $S$.",
+  "En supposant $S \\ll 1$ et $A \\gg 1$, trouvez en première approximation la valeur de $A$ pour laquelle $U_M/U = 1/2$. Exprimez la réponse en fonction de $S$.",
+  "Par la méthode des itérations successives, trouvez $A$ pour lequel $U_M/U = 1/2$, à quatre chiffres significatifs, pour $S_1 = 1$ ; $S_2 = 0.3$ ; $S_3 = 0.1$ ; $S_4 = 0.01$ ; $S_5 = 0.001$.",
+  "Représentez qualitativement les graphes de $U_M/U$ en fonction de $A$, avec une échelle logarithmique en $A$, pour $S_1 = 1$ ; $S_2 = 0.3$ ; $S_3 = 0.1$ ; $S_4 = 0.01$ ; $S_5 = 0.001$.",
+  "Représentez qualitativement les graphes de la dépendance normalisée $U_M/(US)$ en fonction de $A$, avec des échelles logarithmiques sur les deux axes, pour $S_3 = 0.1$ ; $S_4 = 0.01$.",
+  "**Partie D. Impulsions rectangulaires dans un circuit LC (2,0 points)**\n\nConsidérons maintenant un circuit $LC$ idéal.\n{{fig:fig4}}",
+  "À l’instant $t = 0$, un circuit de fréquence propre $f = 100\\ \\mathrm{Hz}$ est excité par une suite périodique d’impulsions rectangulaires de durée $\\tau = 0.02\\ \\mathrm{s}$ (Fig. 4). L’amplitude des impulsions est $U_0 = 5\\ \\mathrm{V}$. Trouvez la période de répétition $T$ des impulsions pour laquelle la valeur moyenne de la tension aux bornes du condensateur est $U_{\\text{ср}} = 2\\ \\mathrm{V}$. Tracez le graphe de $U_C(t)$. Indiquez sur le graphe toutes les valeurs caractéristiques."
+ ]
+}

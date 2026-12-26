@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Observa el sistema mostrado al lado.\n{{fig:fig1}}\n\nUn cilindro de radio $R$ y masa $m$ (momento de inercia $I = \\frac{1}{2}mR^2$) se coloca sobre un plano inclinado de inclinación $\\theta$. El suelo es muy rugoso, de modo que el cilindro no puede deslizar. Hay un hilo enrollado sobre la superficie del cilindro, de modo que cuando el cilindro sube el hilo se alarga y, a la inversa, cuando el cilindro baja el hilo se acorta.\n\nPor su otro extremo, el hilo está unido a una goma elástica de constante elástica $k$ (la línea vertical gruesa de la figura de al lado). Supón que la polea es lisa.",
+  "Inicialmente se sujeta el cilindro de modo que la goma está todavía floja. La longitud inicial de la goma es $L_o$. ¿Cuál es el alargamiento de la goma ($\\Delta L$) si se suelta el cilindro lentamente y se deja en equilibrio estático (el cilindro $m$ no se mueve)?",
+  "¿Cuál es el coeficiente de rozamiento mínimo $\\mu$ para que el cilindro no deslice hacia abajo?",
+  "A continuación, el cilindro en el estado (a) se desplaza ligeramente hacia abajo y se suelta, de modo que oscila. Suponiendo que el cilindro no desliza y que el hilo está siempre tenso, calcula el período de oscilación del sistema.",
+  "¿Cuál es el desplazamiento máximo del centro de masas del cilindro para el cual el hilo sigue tenso en todo momento?"
+ ],
+ "2": [
+  "Observa el sistema mostrado al lado.\n{{fig:fig2}}\n\nUna varilla muy delgada de longitud $L$ y masa $M$ se coloca sobre un cilindro de masa $m$ y radio $R$ (momento de inercia $I = \\frac{1}{2}mR^2$). Inicialmente el extremo derecho de la varilla descansa sobre el cilindro justo encima de su centro de masas, y todo el sistema está en reposo. A continuación se aplican dos fuerzas en el extremo izquierdo de la varilla: una fuerza horizontal $F_h$ de módulo constante y una fuerza vertical $F_v$ cuyo módulo se ajusta de modo que la varilla permanezca siempre horizontal. Entre el suelo y el cilindro, y entre la varilla y el cilindro, hay un rozamiento grande, de modo que no hay ningún deslizamiento entre ellos.",
+  "Determina la aceleración de la varilla respecto al sistema de referencia en reposo.",
+  "Determina el tiempo necesario ($T$) para que el punto medio de la varilla quede justo encima del cilindro.",
+  "Calcula el módulo de la fuerza vertical necesaria en función del tiempo, $F_v(t)$, para que la varilla permanezca horizontal. Dibuja la función $\\frac{F_v(t)}{Mg}$ frente a $\\tau = \\frac{t}{T}$ desde $t = 0$ hasta $t = T$.",
+  "Calcula el trabajo realizado por la fuerza $F_h$ desde $t = 0$ hasta $t = T$. Calcula la energía cinética final ($t = T$) de la varilla. Calcula también la energía cinética final del cilindro. ¿Es el trabajo realizado por las fuerzas horizontal y vertical igual a la variación de energía cinética del sistema? Si hay alguna diferencia, explica el origen de esta diferencia de energía."
+ ],
+ "3": [
+  "Observa el sistema mostrado al lado:\n{{fig:fig3}}\n\nLas masas $M$ y $m$ están unidas por una cuerda inextensible. Ambas están inicialmente en reposo, y la masa $M$ es mayor que la masa $m$. Supón que las poleas son lisas. Después de que la masa $m$ haya subido una distancia $h$, la masa $m$ choca con una masa $m_o$ inicialmente en reposo. El choque es perfectamente elástico. Durante el choque todas las masas pueden tratarse como masas puntuales. Las dos masas $m_o$ también están unidas por una cuerda inextensible. Supón que no hay un segundo choque entre las masas $m$ y $m_o$.",
+  "Calcula la velocidad de $m$ justo antes de chocar con $m_o$.",
+  "Calcula las velocidades de $m$ y $m_o$ justo después del choque.",
+  "Calcula el tiempo necesario para que la cuerda que pasa por la polea 2 vuelva a tensarse."
+ ],
+ "4": [
+  "Una masa $m_a$ (trátala como masa puntual) se mueve hacia una cuña $m_b$ con velocidad inicial $v_0$. La cuña es un triángulo isósceles con ángulo $\\alpha$ y lado de longitud $l$. Supón que todo es liso. Supón también que la transición de la masa $m_a$ a la cuña $m_b$ en el punto A es suave (no se pierde energía), y lo mismo en los puntos B y C. Supón también que la velocidad de $m_a$ es siempre lo bastante pequeña como para que, si la masa $m_a$ supera el punto B, la masa $m_a$ no se separe de la trayectoria.\n{{fig:fig4}}",
+  "Calcula la velocidad de la masa $m_a$ respecto a la cuña $m_b$ cuando la masa $m_a$ empieza a subir por el lado AB (cuando $m_a$ está en el punto A). Expresa tu respuesta en función de $v_0, m_a, m_b$ y $\\alpha$.",
+  "Una vez que la masa $m_a$ está sobre el lado AB, la masa $m_a$ se acelera, y también la cuña. Usa el siguiente convenio: la aceleración de la masa $m_a$ respecto a la cuña $m_b$ es $a_1$, positiva si está dirigida hacia arriba (hacia B), y la aceleración de la cuña $m_b$ respecto al suelo es $a_2$, positiva si está dirigida hacia la derecha. Calcula las aceleraciones $a_1$ y $a_2$ (en función de $g, m_a, m_b$ y $\\alpha$).",
+  "Calcula el valor mínimo de $v_0$ para que la masa $m_a$ llegue al punto B.",
+  "Si la velocidad inicial de la masa $m_a$ es exactamente igual a la velocidad mínima del apartado (c), calcula el tiempo necesario ($t_{\\mathrm{naik}}$) para que la masa $m_a$ llegue al punto B, medido desde el momento en que la masa pasa por el punto A.",
+  "Si la velocidad inicial de la masa $m_a$ es menor que la velocidad mínima del apartado c, calcula las velocidades finales de $m_a$ y $m_b$ (una vez que $m_a$ ha abandonado la cuña $m_b$).",
+  "Si la velocidad inicial de la masa $m_a$ es solo ligeramente mayor que la velocidad mínima del apartado (c), de modo que la velocidad de la masa $m_a$ en el punto B (respecto a la cuña) es casi nula pero suficiente para que la masa $m_a$ empiece a bajar por el lado BC, calcula el tiempo necesario ($t_{\\mathrm{turun}}$) para que la masa $m_a$ llegue al punto C. El tiempo se mide desde el momento en que la masa abandona el punto B.",
+  "Si la velocidad de la masa $m_a$ es mayor que la velocidad mínima del apartado (c), calcula las velocidades finales de $m_a$ y $m_b$ (una vez que $m_a$ ha abandonado la cuña $m_b$)."
+ ]
+}

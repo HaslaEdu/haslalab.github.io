@@ -1,0 +1,30 @@
+{
+ "1": [
+  "Ein im Punkt $A$ einer horizontalen Fläche aufgestelltes Mikrofon (siehe Abbildung) registrierte das Signal eines Überschallflugzeugs die Zeit $t$, nachdem das Flugzeug diesen Punkt überflogen hatte. Nach einer weiteren Zeit $t$ begann ein im Punkt $B$ befindliches Mikrofon, den Schall zu registrieren.\n\nEs ist bekannt, dass das erste vom Mikrofon $B$ registrierte Signal vom Flugzeug im Punkt $C$ ausgesandt wurde. Das Flugzeug bewegte sich gleichförmig und geradlinig in derselben vertikalen Ebene wie die Mikrofone.\n{{fig:fig1}}",
+  "Rekonstruieren Sie mithilfe geometrischer Konstruktionen die Flugbahn des Flugzeugs und bestimmen Sie seine Positionen in den Momenten, in denen die Schallsignale von den Mikrofonen registriert wurden.\n\nAnmerkung. Die Standardverfahren geometrischer Konstruktionen können als bekannt vorausgesetzt werden."
+ ],
+ "2": [
+  "Auf einer horizontalen Fläche befinden sich zwei Körper: ein langes Brett der Höhe $h$ und ein homogener Zylinder mit dem Radius $R = 2h$, die einander berühren (siehe Abbildung). Die Masse des Zylinders beträgt $M$. Die Reibungskoeffizienten zwischen dem Zylinder und der Fläche sowie zwischen den Körpern selbst sind gleich und betragen $\\mu$.\n{{fig:fig2}}\n\nDas Brett bewegt sich mit einer konstanten horizontalen Beschleunigung $a$, die senkrecht zur Berührungslinie mit dem Zylinder gerichtet ist. Die Fallbeschleunigung beträgt $g$.",
+  "Bei welchen Werten der Beschleunigung $a$ des Brettes dreht sich der Zylinder nicht um eine horizontale Achse, wenn der Reibungskoeffizient $\\mu$ beliebige Werte größer als null annehmen kann?"
+ ],
+ "3": [
+  "In einer weit, weit entfernten Galaxie können Stationen von Außerirdischen Raumschiffe anziehen, die sich in ihrem Wirkungsbereich befinden. Die Anziehungskraft $\\vec F$ ist direkt proportional zum Abstand $\\vec r$ von der Station zum Schiff: $\\vec F = -P\\vec r$, wobei $P$ der Kraftkoeffizient der Station ist.\n\nDrei solche Stationen befinden sich in den Ecken eines rechtwinkligen Dreiecks mit einem Winkel von $30^\\circ$ und einer Hypotenuse der Länge $l$. Die beiden Stationen in den Ecken mit den spitzen Winkeln haben den Kraftkoeffizienten $P$, die Station in der Ecke mit dem rechten Winkel den Kraftkoeffizienten $2P$.\n\nIn den Teilen 1–3 ruhen die Raumstationen.",
+  "Bestimmen Sie die Abstände von jeder Station zu dem Punkt, in dem sich das Schiff im Gleichgewicht befindet.",
+  "Im Anfangszeitpunkt befindet sich ein Raumschiff der Masse $m$ in der Mitte der Hypotenuse des Dreiecks, in dessen Ecken sich die Stationen befinden. Die Geschwindigkeit des Schiffes ist null, und seine Triebwerke sind abgeschaltet.",
+  "Bestimmen Sie die maximale Geschwindigkeit $v_{\\max}$ des Schiffes während der weiteren Bewegung.",
+  "Bis zu welchem minimalen Abstand nähert sich das Schiff während der Bewegung der Station in der Ecke mit dem rechten Winkel?",
+  "Das Raumschiff befindet sich wieder in der Mitte der Hypotenuse mit der Anfangsgeschwindigkeit null. In diesem Moment beginnt jedoch die Station in der Ecke mit dem rechten Winkel, sich mit der konstanten Geschwindigkeit $u = 2v_{\\max}$ entlang einer Geraden zu bewegen, die senkrecht zur anfänglichen Richtung zum Schiff ist (siehe Abbildung). Die Stationen in den Ecken mit den spitzen Winkeln bleiben in Ruhe.\n{{fig:fig3}}",
+  "Nach welcher Zeit und in welchem Abstand von seiner Anfangslage kommt das Schiff zum ersten Mal zum Stillstand?\n\nAnmerkung: Alle Objekte können als punktförmig angesehen werden; auf das Schiff wirken außer den Anziehungskräften der Stationen keine weiteren Kräfte."
+ ],
+ "4": [
+  "Die Abbildung zeigt einen Ausschnitt des Graphen der Abhängigkeit der mittleren Leistung $N_{\\text{ср}}$ von der Zeit $\\tau$; die mittlere Leistung ist definiert als das Verhältnis der gesamten Wärmemenge, die einem Silberbarren der Masse $m = 50\\ \\mathrm{g}$ übertragen wurde, zur Dauer seines Wärmeaustauschs mit äußeren Körpern. Einige Zeit nach Beginn des Wärmeaustauschs stieg die Temperatur des Barrens im Zustand $A$ auf $t_A = 40\\ ^\\circ\\mathrm{C}$, und weitere $2.2\\ \\mathrm{min}$ später (im Zustand $B$) war sie wieder gleich $t_A$. Die spezifische Wärmekapazität von Silber beträgt $c = 240\\ \\mathrm{\\frac{J}{kg\\cdot{}^\\circ C}}$.\n{{fig:fig4}}",
+  "Rekonstruieren Sie die Koordinatenachsen des Graphen und ihren Maßstab, wenn bekannt ist, dass der Ursprung der Achse der Heizzeit mit dem Ursprung der Achse $N_{\\text{ср}}$ zusammenfällt.",
+  "Bestimmen Sie die Anfangstemperatur $t_0$ des Silberbarrens (bei $\\tau = 0$).",
+  "Bestimmen Sie die Temperaturen des Barrens sowie die mittleren und momentanen Leistungen des Wärmeaustauschs mit äußeren Körpern in den Zuständen, die den Punkten $C$ und $D$ entsprechen."
+ ],
+ "5": [
+  "Die Abbildung zeigt das Schaltbild eines Stromkreises mit einer regelbaren Stromquelle. Eine solche Quelle liefert in den äußeren Stromkreis einen Strom vorgegebener Stärke, und die Spannung an ihren Ausgängen passt sich den Parametern des äußeren Stromkreises an.\n{{fig:fig5}}\n\nWerden an die Kontakte $A$ und $B$ eine Diode und eine Lampe in Reihe angeschlossen, so ist die Anzeige des Amperemeters bei zwei von null verschiedenen Werten der Stromstärke durch die Quelle, $I_{01}$ und $I_{02}$, gleich null.\n\nNehmen Sie an, dass die Stromstärke $I_{\\text{л}}$ durch die Lampe und die Spannung an ihr über\n$$I_{\\text{л}} = \\alpha U_{\\text{л}}^{2/3}.$$\nzusammenhängen. Bei der Diode ist die Stromstärke $I_{\\text{д}}$ proportional zum Quadrat der an ihr anliegenden Spannung:\n$$I_{\\text{д}} = \\beta U_{\\text{д}}^2.$$\nDie Widerstandswerte der Widerstände $R_1$, $R_2$ und $R_3$ sowie die Koeffizienten $\\alpha$ und $\\beta$ sind unbekannt.",
+  "Bei welchem von null verschiedenen Wert $I_{03}$ der Quellenstromstärke ist die Anzeige des Amperemeters null, wenn an die Punkte $A$ und $B$ nur die Lampe angeschlossen wird?",
+  "Bei welchem von null verschiedenen Wert $I_{04}$ der Quellenstromstärke ist die Anzeige des Amperemeters null, wenn an die Punkte $A$ und $B$ nur die Diode angeschlossen wird?"
+ ]
+}

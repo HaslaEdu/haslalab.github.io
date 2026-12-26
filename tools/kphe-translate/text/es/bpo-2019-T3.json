@@ -1,0 +1,13 @@
+{
+ "3": [
+  "Un hombre se encuentra en un punto $A$ de un campo, a una distancia $l_1 = 600\\ \\mathrm{m}$ de la carretera $BC$. En el campo su velocidad es $v_1 = 1\\ \\mathrm{m/s}$, mientras que en la carretera $BC$ es $v_2 = 2\\ \\mathrm{m/s}$. Puede caminar por el campo a lo largo de $AD$ y por la carretera a lo largo de $DC$ para llegar al destino final $C$. La distancia entre $B$ y $C$ es $l_2 = 800\\ \\mathrm{m}$. Su tarea final es encontrar la ruta que le permita llegar al destino en el menor tiempo posible y determinar el tiempo transcurrido. Para ello, debe hallar la coordenada del punto $D$, es decir, la distancia $x = BD$. Le guiaremos a través de varios pasos para cumplir esta tarea.\n{{fig:fig3}}",
+  "Halle la expresión del tiempo $t_1$ del movimiento por el campo (ruta $AD$) en función de $x$.",
+  "Halle la expresión del tiempo $t_2$ del movimiento por la carretera (ruta $DC$) en función de $x$.",
+  "Halle la expresión del tiempo total $t$ en función de $x$.",
+  "Sean $t = t_0$ y $x = x_0$ sus soluciones para el tiempo total $t$ y la posición $x$. Sustituya estas soluciones en su expresión principal del tiempo total. Mediante manipulaciones algebraicas elementales (elevar al cuadrado, etc.) debe eliminar todas las raíces cuadradas y fracciones de su expresión.",
+  "Ahora bien, si la solución para $x$ difiere un poco de la solución real $x_0$ (en otras palabras, si colocamos el punto $D$ un poco más cerca de $B$ o de $C$), la solución para $t$ también diferirá un poco de la solución real $t_0$. Por tanto, debemos intentar “sacudir” las soluciones para ver si realmente son las correctas. Para ello, le sugerimos añadir pequeños desplazamientos (perturbaciones) temporales y espaciales $\\Delta t$ y $\\Delta x$, es decir, en lugar de $t_0$ y $x_0$ ponga $t_0 + \\Delta t$ y $x_0 + \\Delta x$ en la expresión principal obtenida en el paso anterior.",
+  "Reescriba la expresión del paso anterior despreciando todos los términos que contienen productos muy pequeños, como $\\Delta t\\cdot\\Delta t$, $\\Delta t\\cdot\\Delta x$ y $\\Delta x\\cdot\\Delta x$.",
+  "Usando el resultado del paso anterior, exprese la razón entre los pequeños desplazamientos temporal y espacial $\\Delta t$ y $\\Delta x$, es decir, exprese la magnitud $\\Delta t/\\Delta x$.",
+  "Su trabajo final en esta tarea es calcular la ruta y el tiempo total. Para ello, iguale $\\Delta t/\\Delta x$ a cero y, con ayuda de algunos pasos anteriores, estará en condiciones de obtener $x_0$ y $t_0$."
+ ]
+}

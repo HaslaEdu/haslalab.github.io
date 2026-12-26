@@ -1,0 +1,13 @@
+{
+ "6": [
+  "Considere que se tira de un extremo de una cadena muy larga, inicialmente amontonada sobre una mesa, con una fuerza constante $F$, como se ilustra en la figura. Al principio, un segmento muy corto de longitud $x_0$ se mantiene vertical y en reposo. La cadena está sometida a la atracción gravitatoria de la Tierra, con una aceleración constante $g$.\n\nLa cadena está formada por eslabones infinitesimalmente pequeños tanto en longitud como en masa, lo que permite tratarla como un sistema continuo con una densidad lineal de masa uniforme $\\lambda$. Desprecie la altura y la extensión horizontal del montón sobre la mesa.\n\n{{fig:fig6}}",
+  "Deduzca la ecuación diferencial ordinaria para la velocidad $v$ del segmento ascendente de la cadena en función de su altura $x$ ($1$ punto), y resuélvala para obtener la expresión ($2$ puntos)\n\n$$v = \\sqrt{\\frac{F}{\\lambda}\\left(1 - \\frac{x_0^2}{x^2}\\right) - \\frac{2}{3}gx_0\\left(\\frac{x}{x_0} - \\frac{x_0^2}{x^2}\\right)}$$\n\nSugerencia: puede necesitar un factor integrante $\\mu(x)$ para resolver la ecuación.",
+  "Determine la altura máxima $x_{\\max}$ de la cadena que puede alcanzarse con la fuerza aplicada.",
+  "Explique por qué $x_{\\max}$ supera la altura de equilibrio $x_{\\mathrm{eq}} = F/(\\lambda g)$, en la que la fuerza $F$ equilibra el peso de la cadena.",
+  "En los apartados restantes, suponga que la altura inicial $x_0$, desde la que se empieza a tirar, es mucho menor que la altura de equilibrio, es decir, $x_0 \\ll x_{\\mathrm{eq}}$.",
+  "Determine $x(t)$ para escalas de tiempo mucho mayores que $x_0\\sqrt{\\lambda/F}$ y hasta el momento en que el extremo de la cadena alcanza su altura máxima.",
+  "Obtenga la velocidad del segmento descendente de la cadena en función de $x$ después de que la cadena haya alcanzado su altura máxima $x_{\\max}$.",
+  "Calcule la altura mínima, $x_{\\min}$, que alcanzará el segmento vertical de la cadena durante su descenso.\n\nSugerencia: la ecuación\n\n$$\\frac{3}{2} - \\xi + \\log\\left(\\frac{2\\xi}{3}\\right) = 0$$\n\ntiene dos soluciones, $\\xi_0 = 3/2$ y $\\xi_1 \\approx 0.625$.",
+  "Esboce una gráfica aproximada de $x(t)$ para un intervalo de tiempo que incluya varios ciclos como los descritos en las preguntas anteriores."
+ ]
+}

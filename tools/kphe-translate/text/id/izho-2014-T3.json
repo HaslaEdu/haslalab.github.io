@@ -1,0 +1,19 @@
+{
+ "3": [
+  "Metamaterial adalah material komposit yang sifat-sifatnya tidak terlalu ditentukan oleh sifat unsur-unsur penyusunnya, melainkan oleh struktur periodik yang dirancang secara buatan. Metamaterial disintesis di laboratorium nano modern dengan menanamkan berbagai struktur periodik dengan beragam bentuk geometris ke dalam material alami asal, yang secara substansial mengubah sifat-sifat fisisnya. Dalam pendekatan yang sangat kasar, implan-implan tersebut dapat dipandang sebagai atom buatan berukuran sangat besar yang terbenam di dalam material asal. Ketika menyintesis metamaterial, pengembang berkesempatan memvariasikan berbagai parameter bebas (ukuran struktur dan periode konstan atau berubah di antaranya, dll.).\n{{fig:fig3}}\n\nDi sebuah laboratorium nano, metamaterial dibuat dalam bentuk kawat dengan panjang $L = 5.00\\ \\mathrm{cm}$ dan jari-jari $R = 1.00\\ \\mathrm{mm}$, yang konduktivitasnya bergantung pada jarak dari sumbunya menurut hukum $\\sigma_0 = \\beta r$. Sifat-sifat fisis kawat telah diukur secara eksperimen dan disajikan dalam tabel berikut:\n\n| SIFAT FISIS | NILAI NUMERIK |\n|---|---|\n| Konduktivitas $\\sigma_0 = \\beta r$ | $\\beta = 1.00\\times 10^9\\ \\mathrm{S/m^2}$ |\n| Koefisien perpindahan kalor | $\\alpha = 20\\ \\mathrm{W/(m^2\\cdot K)}$ |\n| Koefisien konduktivitas termal | $\\kappa = 0.01\\ \\mathrm{W/(m\\cdot K)}$ |\n| Modulus Young | $E = 1.00\\times 10^7\\ \\mathrm{Pa}$ |\n| Koefisien muai panjang | $\\gamma = 1.00\\times 10^{-6}\\ \\mathrm{K^{-1}}$ |",
+  "Tentukan rumus analitik hambatan total $R_0$ kawat, dan hitung nilai numeriknya.",
+  "Arus listrik $I = 1\\ \\mathrm{A}$ dialirkan melalui kawat. Diketahui bahwa pertukaran kalor dengan lingkungan mengikuti hukum Newton-Richman,\n$$P_{ext} = \\alpha(T_s - T_0),$$\ndengan $P_{ext}$ menyatakan daya yang hilang per satuan luas permukaan kawat dengan suhu permukaan $T_s$, $T_0 = 293\\ \\mathrm{K}$ menyatakan suhu lingkungan dan $\\alpha$ adalah konstanta yang disebut koefisien perpindahan kalor.",
+  "Tentukan rumus analitik suhu permukaan $T_s$ kawat dan hitung nilai numeriknya.",
+  "Suhu kawat berubah terhadap kedalaman akibat fenomena yang dikenal sebagai konduksi termal, yang dijelaskan oleh hukum Fourier\n$$P = -\\kappa S\\frac{\\Delta T}{\\Delta x},$$\ndengan $P$ menyatakan daya aliran kalor antara dua sisi berhadapan sebuah balok dengan luas $S$, $\\Delta T$ adalah beda suhu antara sisi-sisi balok yang terletak pada jarak $\\Delta x$ satu sama lain, dan $\\kappa$ disebut koefisien konduktivitas termal.",
+  "Tentukan rumus analitik suhu $T_{\\max}$ di pusat kawat, dan hitung nilai numeriknya.",
+  "Tentukan rumus analitik perubahan $\\delta R_T$ jari-jari kawat akibat pemuaian termalnya dan hitung nilai numeriknya.",
+  "**Perhatian!** Dalam semua perhitungan selanjutnya anggaplah kawat panjangnya tak hingga.",
+  "Tentukan rumus analitik induksi magnetik di dalam kawat sebagai fungsi jarak $r$ dari sumbunya.",
+  "Tentukan rumus analitik energi medan magnet di dalam kawat, dan hitung nilai numeriknya.",
+  "Arus listrik menimbulkan tegangan mekanik di dalam kawat. Tentukan rumus analitik tekanan $p(r)$ di dalam kawat sebagai fungsi jarak $r$ dari sumbunya.",
+  "Tentukan rumus analitik energi tegangan mekanik $W_\\sigma$ kawat, dan hitung nilai numeriknya.",
+  "Tentukan rumus analitik perubahan $\\delta R_\\sigma$ jari-jari kawat akibat tegangan mekaniknya, dan hitung nilai numeriknya.",
+  "Tentukan nilai koefisien muai termal $\\gamma$ sedemikian sehingga perubahan total jari-jari kawat sama dengan nol ketika arus listrik mengalir melaluinya.",
+  "**Bantuan!** Nilai konstanta magnetik adalah $\\mu_0 = 4\\pi\\cdot 10^{-7}\\ \\mathrm{H/m}$."
+ ]
+}

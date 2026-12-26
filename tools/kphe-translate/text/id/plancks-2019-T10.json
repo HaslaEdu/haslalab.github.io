@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Dalam soal ini kita meninjau pembekuan air di sebuah danau. Ketika suhu turun cukup rendah, air mulai membeku dan kita ingin menyelidiki ketebalan es terhadap waktu.\nKetebalan es dikendalikan oleh laju aliran kalor melalui es yang membuang kalor laten yang dilepaskan selama pembekuan. Sebagai model pertama, anggap danau tersebut luasnya tak berhingga dan menempati daerah $0 \\le x < \\infty$ dengan permukaan di $x = 0$. Air di danau juga berada pada suhu beku, $T_m$, dan distribusi suhu di dalam es linear. Suhu di permukaan konstan, $T_0$. Pada waktu $t$, bidang batas pembekuan berada pada jarak $X(t)$.",
+  "Dapatkan ungkapan untuk laju pelepasan kalor laten pada transisi cair-padat.",
+  "Gunakan hukum konduksi kalor untuk mendapatkan ungkapan laju aliran kalor melalui es.",
+  "Dengan demikian tunjukkan bahwa posisi bidang batas pembekuan diberikan oleh\n$$X(t) = \\sqrt{2Kt} \\tag{18}$$\ndan carilah rumus untuk konstanta $K$.",
+  "Untuk model ini terdapat solusi analitik\n$$X(t) = 2\\lambda\\sqrt{\\alpha t}$$\ndengan $\\alpha = \\frac{k}{\\rho c}$ dan $\\lambda$ adalah solusi persamaan transendental\n$$\\lambda e^{\\lambda^2}\\mathrm{erf}(\\lambda) = \\frac{c(T_m - T_0)}{L\\sqrt\\pi}$$\ndengan\n$$\\mathrm{erf}(x) = \\frac{2}{\\sqrt\\pi}\\int_0^x e^{-u^2}du$$",
+  "Gunakan hampiran orde pertama untuk mencari ungkapan $\\lambda^2$ dan tunjukkan bahwa hal ini juga menghasilkan hampiran (18).",
+  "Soal ini disusun dalam kerangka pembekuan air; seberapa tepat soal ini sebagai model pertama untuk pemadatan baja cair?",
+  "**Parameter**\n$k$ Konduktivitas termal, $\\mathrm{W\\,m^{-1}K^{-1}}$\n$L$ Kalor laten lebur jenis, $\\mathrm{J\\,kg^{-1}}$\n$\\rho$ Massa jenis, $\\mathrm{kg\\,m^{-3}}$\n$c$ Kalor jenis, $\\mathrm{J\\,kg^{-1}K^{-1}}$\n\n| Nilai (dalam satuan SI | es | baja |\n| --- | --- | --- |\n| $T_m$ | $273$ | $1650$ |\n| $\\rho$ | $900$ | $7900$ |\n| $L$ | $3.3\\cdot 10^5$ | $2.7\\cdot 10^5$ |\n| $c$ | $2100$ | $450$ |\n| $k$ | $2.2$ | $40$ |"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "6": [
+  "Domba dapat dikloning, tetapi dapatkah Anda mengkloning suatu keadaan kuantum yang tidak diketahui?\n\nBayangkan seorang teman memberi Anda sebuah partikel dalam keadaan $|\\psi\\rangle$ tanpa memberitahukan keadaan apa yang ia berikan. Anda ingin membuat salinan yang sama persis dari keadaan ini, yaitu Anda ingin memiliki partikel lain dengan keadaan yang persis sama. Partikel lain itu mula-mula berada dalam keadaan $|s\\rangle$ yang tidak bergantung pada $|\\psi\\rangle$.\n\nPertama, anggap Anda memiliki mesin fotokopi kuantum yang dinyatakan oleh evolusi waktu uniter $U$, yang bekerja pada kedua partikel dengan cara berikut:\n\n$$U(|\\psi\\rangle_1|s\\rangle_2) = |\\psi\\rangle_1|\\psi\\rangle_2 \\tag{7}$$\n\ndengan subskrip masing-masing merujuk pada partikel 1 dan 2. Demikian pula, jika teman Anda memberi Anda keadaan $|\\phi\\rangle$, kerja mesin fotokopi itu adalah\n\n$$U(|\\phi\\rangle_1|s\\rangle_2) = |\\phi\\rangle_1|\\phi\\rangle_2 \\tag{8}$$\n\nCatatan: Anda dapat menjawab pertanyaan 5 dan 6 tanpa mengetahui jawaban pertanyaan 1-4.",
+  "Berapakah hasil kali dalam (inner product) dari $|\\psi\\rangle_1|\\psi\\rangle_2$ dan $|\\phi\\rangle_1|\\phi\\rangle_2$?",
+  "Berapakah hasil kali dalam dari $U(|\\psi\\rangle_1|s\\rangle_2)$ dan $U(|\\phi\\rangle_1|s\\rangle_2)$?",
+  "Dari kesamaan-kesamaan di atas, jelas bahwa hasil kali dalam pada pertanyaan 1 dan 2 harus sama.",
+  "Batasan apa yang ditimbulkan hal ini pada $|\\psi\\rangle$ dan $|\\phi\\rangle$?",
+  "Apa implikasinya bagi pengkloningan keadaan kuantum yang tidak diketahui?",
+  "Kita juga dapat mencoba mengkloning keadaan menggunakan proses-proses yang tidak uniter, termasuk pengukuran. Gagasan pertama yang terlintas adalah mengukur keadaan partikel yang ingin kita kloning, lalu menyiapkan banyak partikel lain dalam keadaan yang sama. Dengan meninjau partikel spin-1/2, tunjukkan bahwa cara ini berhasil, atau berikan argumen mengapa cara ini tidak berhasil.",
+  "Tunjukkan bahwa jika pengkloningan kuantum mungkin dilakukan, maka komunikasi yang lebih cepat daripada cahaya akan mungkin dilakukan.\nPetunjuk: tinjau apa yang disebut pasangan Bell, dengan dua partikel spin-1/2 dalam keadaan $(|{\\uparrow}\\rangle|{\\downarrow}\\rangle - |{\\downarrow}\\rangle|{\\uparrow}\\rangle)/\\sqrt{2}$. Alice (di bumi) memiliki salah satu partikel, dan Bob (di sebuah planet yang jauhnya bertahun-tahun cahaya) memiliki partikel yang lain."
+ ]
+}

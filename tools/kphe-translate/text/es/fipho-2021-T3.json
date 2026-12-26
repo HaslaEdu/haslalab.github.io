@@ -1,0 +1,24 @@
+{
+ "3": [
+  "Una carga puntual $Q$ está fijada en el interior de una esfera hueca no conductora de radio $R$, en su punto más bajo. Una bolita (cuyo radio es mucho menor que el radio de la esfera) de masa $m$ y carga $q$, sobre la que también actúa la gravedad, puede moverse sin rozamiento por la superficie interior de la esfera. Los signos de las cargas son iguales. La posición de la bolita sobre la superficie interior de la esfera se determina por el ángulo $\\theta$ medido desde la vertical.\n{{fig:fig3}}\n\nLos efectos de polarización y el rozamiento pueden despreciarse.\n\nPara reducir los cálculos algebraicos y simplificar las fórmulas, introducimos un parámetro adimensional:\n\n$$f = \\frac{Qq}{16\\pi\\varepsilon_0 R^2}\\frac{1}{mg}, \\tag{1}$$\n\nque es la razón entre la fuerza electrostática entre las cargas (cuando la bolita está en el punto más alto) y el peso de la bolita.",
+  "**Parte 1. Características generales**",
+  "Escribe la expresión de la energía potencial total $U(\\theta)$ de la bolita, cuando se mueve desde el punto más alto, en función del ángulo $\\theta$. Supongamos que la energía potencial total de la bolita en el punto más alto es cero. Expresa tu respuesta en función de $m, g, R, f$.",
+  "Escribe la expresión de los valores absolutos de los momentos de la fuerza de gravedad $M_g(\\theta)$ y de la fuerza electrostática $M_e(\\theta)$ respecto al centro de la esfera en función del ángulo $\\theta$. Expresa tu respuesta en función de $m, g, R, f$.",
+  "En la hoja de respuestas, representa las gráficas esquemáticas de los valores absolutos de los momentos $M_g(\\theta)$ y $M_e(\\theta)$ que actúan sobre la bolita frente al ángulo de desviación $\\theta$ para $f = 1.0$, $f = 2.0$, $f = 3.0$.",
+  "En la hoja de respuestas, representa las gráficas esquemáticas de la energía potencial total $U(\\theta)$ de la bolita frente al ángulo de desviación $\\theta$ para $f = 1.0$, $f = 2.0$, $f = 3.0$.",
+  "Nota. Al construir las gráficas esquemáticas no es necesario realizar cálculos numéricos: indica los intervalos de crecimiento y decrecimiento y la presencia de extremos.",
+  "Calcula para qué valores del parámetro $f$ la bolita no se despegará de la superficie interior de la esfera durante el movimiento.",
+  "Calcula para qué valores del parámetro $f$ la bolita puede estar en una posición de equilibrio estable en el punto más alto de la esfera.",
+  "**Parte 2. El movimiento de la bolita para $f = 1$**\n\nA la bolita en movimiento se le dio una carga eléctrica tal que el parámetro adimensional pasó a ser $f = 2$. Inicialmente, la bolita está en reposo en el punto más alto de la esfera y luego empieza a deslizar por su superficie interior.",
+  "Determina el ángulo de desviación máximo $\\theta_{\\max}$ de la bolita durante el movimiento.",
+  "Determina para qué ángulo $\\bar\\theta$ la bolita puede estar en una posición de equilibrio estable.",
+  "¿Para qué ángulos $\\theta$ puede la bolita moverse a lo largo de una circunferencia horizontal dentro de la esfera?",
+  "**Parte 3. El movimiento de la bolita para $f = 2$**\n\nA la bolita en movimiento se le dio una carga eléctrica tal que el parámetro adimensional pasó a ser $f = 2$. Inicialmente, la bolita está en reposo en cierto punto del interior de la esfera, desviada un ángulo pequeño $\\theta_0$. La bolita se suelta sin velocidad inicial y empieza a oscilar en el plano vertical.",
+  "Halla cómo depende el periodo de oscilación de la bolita del ángulo de desviación inicial $\\theta_0$.",
+  "Nota. Debes obtener una fórmula que puede contener un coeficiente de proporcionalidad adimensional desconocido.",
+  "**Parte 4. El movimiento de la bolita para $f = 3$**\n\nA la bolita en movimiento se le dio una carga eléctrica tal que el parámetro adimensional pasó a ser $f = 3$. Inicialmente, la bolita está en reposo en el punto más alto de la esfera y luego se le da una pequeña velocidad inicial $v_0$ dirigida a lo largo de la superficie de la esfera.",
+  "Determina el periodo de las pequeñas oscilaciones de la bolita.",
+  "Cuando la bolita estaba en su punto más bajo, donde su rapidez era cero, se le comunicó mediante un empujón instantáneo cierta velocidad horizontal $v_1$ a lo largo de la superficie interior de la esfera.",
+  "¿Para qué valor de $v_1$ se moverá la bolita a lo largo de la circunferencia horizontal?"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "4": [
+  "**1. Mô tả thí nghiệm**\n\nMột lò xo nhựa dài, còn gọi là “slinky”, có khối lượng $M = 72.3\\ \\mathrm{g}$, gồm $N = 108$ vòng tròn giống hệt nhau. Lò xo được đặt trên một giá đỡ nằm ngang sao cho một phần của nó treo tự do, như mô tả trên Hình 1. Sau khi các dao động của lò xo tắt hẳn, người ta đo chiều dài $\\ell$ của phần treo theo số vòng treo $n$ ($n < N$; xem hình). Số liệu thực nghiệm của $\\ell$ ứng với các giá trị $n$ khác nhau được ghi trong Bảng ở cuối đề.\n{{fig:fig4}}\n\n**2. Nhiệm vụ**",
+  "Về mặt lí thuyết, sự phụ thuộc của $\\ell$ vào $n$ được cho bởi một hàm bậc hai:\n$$\\ell = An + Bn^2 \\qquad (1)$$\ntrong đó $A$ và $B$ là các hằng số đặc trưng cho lò xo. Hãy định nghĩa một cặp biến $x$ và $y$ làm tuyến tính hóa phương trình (1), tức là biến nó thành một sự phụ thuộc tuyến tính.",
+  "Xác định các hằng số $A$ và $B$ trong phương trình (1) bằng phương pháp phân tích đồ thị. Mọi số liệu phụ cần thiết để vẽ đồ thị phải được ghi vào các ô trống của Bảng 1. Dùng giấy kẻ ô để vẽ đồ thị. **Hãy nộp kèm trang cuối của đề (có chứa bảng) cùng với bài giải!**",
+  "Phương trình (1) có thể được suy ra với giả thiết rằng mỗi vòng của slinky tương đương với một lò xo có độ cứng $k_\\mathrm{s}$ (còn gọi là “hằng số lò xo” hay “hệ số đàn hồi”) và có chiều dài $\\ell_\\mathrm{s}$ ở trạng thái không biến dạng. Hãy thực hiện phân tích lí thuyết và biểu diễn các hằng số $A$ và $B$ trong phương trình (1) theo $k_\\mathrm{s}$ và $\\ell_\\mathrm{s}$. Bỏ qua sự biến dạng của mỗi vòng do chính trọng lượng của nó.",
+  "Tính $k_\\mathrm{s}$ và $\\ell_\\mathrm{s}$.",
+  "Tính chiều dài $L$ của toàn bộ slinky ở trạng thái không biến dạng, và độ cứng $K$ của nó.",
+  "**Thông tin hữu ích:**\n\n1. Gia tốc trọng trường là $g = 9.81\\ \\mathrm{m/s^2}$.\n2. Tùy theo phương pháp giải, hệ thức sau có thể hữu ích:\n$$1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$$",
+  "**Bảng**\n\n| $n$ | $\\ell/\\mathrm{cm}$ |\n| --- | --- |\n| 5 | 1.5 |\n| 10 | 3.9 |\n| 15 | 7.6 |\n| 20 | 12.9 |\n| 25 | 18.3 |\n| 30 | 25.0 |\n| 35 | 33.4 |\n| 40 | 42.8 |\n| 45 | 53.2 |\n| 50 | 64.6 |"
+ ]
+}

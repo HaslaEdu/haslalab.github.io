@@ -1,0 +1,11 @@
+{
+ "1": [
+  "Grafena adalah lapisan monoatomik atom-atom karbon yang tersusun dalam kisi sarang lebah. Elektron konduksi bergerak pada bidang $(x, y)$ lapisan tersebut, dengan kecepatan $v = 10^6\\ \\mathrm{m/s}$ yang tidak bergantung pada energinya $E$.",
+  "Jelaskan mengapa elektron konduksi dalam grafena disebut “partikel tak bermassa”.",
+  "Karena kisi sarang lebah memiliki dua atom dalam sel satuannya, fungsi gelombang elektron konduksi memiliki dua komponen $\\Psi_1(x, y)$ dan $\\Psi_2(x, y)$. Kedua komponen memenuhi sepasang persamaan gelombang mekanika kuantum yang tergandeng,\n\n$$\\begin{cases} U(x,y)\\Psi_1(x,y) + (vp_x - ivp_y)\\Psi_2(x,y) = E\\Psi_1(x,y), \\\\ U(x,y)\\Psi_2(x,y) + (vp_x + ivp_y)\\Psi_1(x,y) = E\\Psi_2(x,y). \\end{cases} \\tag{1}$$\n\nEnergi potensial listrik dinyatakan dengan $U(x, y)$ dan $p_x = -i\\hbar\\partial/\\partial x$, $p_y = -i\\hbar\\partial/\\partial y$ adalah dua komponen operator momentum. Untuk potensial seragam $U(x, y) \\equiv U_0$ solusinya sebanding dengan gelombang bidang $\\exp(ik_x x + ik_y y)$.",
+  "Turunkan, untuk kasus potensial seragam $U_0$ ini, hubungan antara energi $E$ dan komponen-komponen vektor gelombang $k_x, k_y$. Buatlah grafik $E$ sebagai fungsi $k \\equiv \\sqrt{k_x^2 + k_y^2}$. Singularitas di $k = 0$ disebut “titik kerucut” atau “titik Dirac”, dan merupakan ciri khas grafena.",
+  "Kita perkenalkan sebuah penghalang potensial $U(x)$ (lihat gambar 1). Sebuah elektron bergerak dengan energi $E$ sepanjang sumbu $x$ menuju penghalang dan dipantulkan olehnya dengan suatu peluang $R$.\n\n{{fig:fig1}}",
+  "Verifikasi solusi persamaan gelombang berikut (yang tidak bergantung pada $y$):\n\n$$\\begin{cases} \\Psi_1(x) = C\\exp\\left(\\frac{is}{\\hbar v}\\int_0^x [E - U(x')]\\,dx'\\right) \\\\ \\Psi_2(x) = s\\Psi_1(x) \\end{cases} \\tag{2}$$\n\ndengan $C$ suatu konstanta sembarang dan $s$ sama dengan $+1$ atau $-1$.",
+  "Tunjukkan bahwa peluang pantulan $R = 0$ pada energi berapa pun, setinggi apa pun penghalang potensialnya.\nHasil yang mengejutkan ini dikenal sebagai paradoks Klein."
+ ]
+}

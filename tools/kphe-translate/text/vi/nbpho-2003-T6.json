@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Một hạt khối lượng $m$ và điện tích $q$ ở trong một từ trường đều có cảm ứng từ $B$ (vectơ song song với trục $z$). Thời gian đặc trưng của hệ là chu kì cyclotron của hạt $T_B = 2\\pi m/Bq$. Hệ được đặt giữa hai điện cực song song, có thể dùng để tạo ra một điện trường đều $E$ song song với trục $x$.",
+  "Hạt đang đứng yên. Tại thời điểm $t = 0$, điện trường $E$ được bật lên; sau một khoảng thời gian ngắn $\\tau$ ($\\tau \\ll T_B$), nó lại được tắt đi. Quỹ đạo của hạt sẽ như thế nào?",
+  "Gọi $p_x$ và $p_y$ là các thành phần $x$ và $y$ của động lượng của hạt. Vẽ phác quỹ đạo của hạt trong mặt phẳng $(p_x, p_y)$ và biểu diễn các vectơ động lượng tại các thời điểm $t_n = nT_B/4$ ($n = 1, 2, 3$ và $4$).",
+  "Xét trường hợp việc bật-tắt điện trường được thực hiện một cách tuần hoàn, bắt đầu từ $t = 0$, sau những khoảng thời gian bằng nhau $\\Delta t = T_B/4$. Vẽ phác quỹ đạo của hạt trong các mặt phẳng $(p_x, p_y)$ và $(x, y)$.",
+  "Cho chu kì ngắn, $\\Delta t \\ll T_B$ (nhưng vẫn dài hơn nhiều so với thời gian của xung, $\\Delta t \\gg \\tau$). Chứng minh rằng sau xung thứ $n$ (tại thời điểm $t_n = n\\Delta t$), động lượng của hạt có thể biểu diễn dưới dạng tổng của $n$ vectơ $\\vec p_i$, trong đó tất cả các vectơ thành phần có độ lớn bằng nhau (độ lớn không phụ thuộc vào $n$), và các vectơ kề nhau ($\\vec p_i$ và $\\vec p_{i+1}$, $i = 1, 2, \\ldots$) hợp với nhau những góc bằng nhau.",
+  "Xét trường hợp giới hạn $\\Delta t \\to 0$, sao cho $E\\tau/\\Delta t \\to E_k$ ($E_k$ là giá trị trung bình theo thời gian của điện trường). Vẽ phác quỹ đạo của hạt trong mặt phẳng $(p_x, p_y)$ và biểu diễn vận tốc trung bình của hạt (dưới dạng vectơ; lấy trung bình theo chu kì cyclotron) qua các đại lượng $E_k$ và $B$.",
+  "Trở lại với các khoảng thời gian khác không (nhưng vẫn nhỏ, $\\Delta t \\ll T_B$). Xét trường hợp các xung có cực tính thay đổi: với xung thứ $2n$, điện trường là $+E$, và với xung thứ $2n+1$ là $-E$. Tìm vận tốc trung bình của hạt (dưới dạng vectơ), lấy trung bình theo chu kì cyclotron."
+ ]
+}

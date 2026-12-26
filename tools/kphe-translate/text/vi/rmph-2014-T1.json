@@ -1,0 +1,23 @@
+{
+ "1": [
+  "Bài này gồm hai phần.\n\n**A. Xác định bán kính cong của một đường cong phẳng bằng phương pháp Cơ học**\n\nMỗi phần tử chiều dài vô cùng nhỏ của một đường cong có thể được coi là thuộc một đường tròn có bán kính nào đó (xem Hình 1). Bán kính này được gọi là bán kính cong. Để xác định bán kính cong tại một điểm nào đó của một đường cong phẳng, ta có thể coi đường cong là quỹ đạo của một vật dạng điểm, và điểm đã cho chính là vật đó.\n{{fig:fig1}}\nGọi $y = f(x)$ là phương trình của đường cong, trong đó $x$ và $y$ là tọa độ của vật.",
+  "Hãy biểu diễn các thành phần $v_x$ và $v_y$ của vận tốc của vật theo $x$ và các đạo hàm theo thời gian của nó, và theo $f(x)$ và các đạo hàm của nó.",
+  "Gọi $a_t$ là thành phần của vectơ gia tốc song song với vận tốc. Hãy biểu diễn vectơ $\\vec{a}_t$ theo $v_x$, $v_y$, các thành phần $a_x$ và $a_y$ của gia tốc, và các vectơ đơn vị $\\vec{i}$ và $\\vec{j}$ của các trục $Ox$ và $Oy$.",
+  "Hãy biểu diễn độ lớn (tức là giá trị tuyệt đối) của thành phần $\\vec{a}_n$ của gia tốc vuông góc với vận tốc theo $v_x$, $v_y$, $a_x$ và $a_y$.",
+  "Hãy biểu diễn bán kính cong theo $f(x)$ và các đạo hàm của nó.",
+  "Hãy tìm bán kính cong của parabol $y = Ax^2$ ($A > 0$) tại điểm có tọa độ $x = x_0$.",
+  "Hãy tìm chu kỳ dao động nhỏ của một hạt cườm ở đáy một mặt nhẵn có phương trình $y = \\sin 2x\\ [\\mathrm{m}]$. Bạn có thể dùng $g \\approx \\pi^2\\ [\\mathrm{m/s^2}]$, trong đó $g$ là gia tốc trọng trường.",
+  "**B. Các lò xo trên đường tròn**\n\nTrong bài này, chúng ta sẽ nghiên cứu chuyển động của một vật dạng điểm khối lượng $m$ được nối với $N + 1$ lò xo có độ cứng $k$. Các lò xo được gắn vào một đường tròn bán kính $R$ (xem Hình 2) và có chiều dài tự nhiên không đáng kể. Các điểm gắn lò xo được phân bố đều trên đường tròn sao cho, khi vật ở tâm đường tròn, góc giữa hai lò xo kề nhau bằng $2\\pi/(N+1)$. Ta đánh số các lò xo từ $0$ đến $N$.\n{{fig:fig2}}\nGóc $\\alpha$ và tọa độ xuyên tâm $r$ của vật được định nghĩa như trên Hình 3. Vật có thể chuyển động trong mặt phẳng của đường tròn và trong suốt bài toán ta bỏ qua tác dụng của trọng lực.\n{{fig:fig3}}",
+  "Hãy tính chiều dài $l_n$ của lò xo thứ $n$ với $r$ và $\\alpha$ bất kỳ.",
+  "Hãy viết động năng $E_{\\mathrm{kin}}$ và thế năng $E_{\\mathrm{pot}}$ của vật theo $r$, $\\alpha$ và các đạo hàm theo thời gian của chúng. (Chưa cần tính tổng trong biểu thức thế năng.)",
+  "Hãy tính các tổng\n$$\\sum_{n=0}^{N}\\cos\\left(\\frac{2n\\pi}{N+1}\\right)$$\nvà\n$$\\sum_{n=0}^{N}\\sin\\left(\\frac{2n\\pi}{N+1}\\right)$$\nvà dùng kết quả để tính $E_{\\mathrm{pot}}$ với $N$ bất kỳ.",
+  "Chứng minh rằng mômen động lượng $L$ được bảo toàn.",
+  "Hãy viết phương trình ẩn cho $r$ theo $\\mathcal{L} \\equiv L/m$ và $\\omega^2 \\equiv (N+1)k/m$.",
+  "Thực hiện phép đổi biến\n$$r(t) = \\sqrt{z^2(t)+K},$$\nvới $K$ là một tham số chưa xác định, và thu được phương trình “chuyển động” cho $z(t)$.\n\nCó lẽ đáng ngạc nhiên là phương trình này có các nghiệm dao động $z(t) = A\\cos(\\omega t+\\phi_0)$.",
+  "Hãy chứng minh điều này, và xác định $A$ theo $\\mathcal{L}$, $K$ và $\\omega$.\n\n$K$ và $\\phi_0$ có thể được coi là các hằng số tích phân được xác định bởi các điều kiện ban đầu. Vì phương trình chuyển động là bậc hai và ta có hai hằng số tích phân, điều đó có nghĩa đây là hàm tổng quát nhất mô tả khoảng cách $r(t)$. Mặt khác, có thể nhận thấy rằng phương trình cho $r(t)$ không thay đổi khi thay $r$ bằng $-r$. Về mặt vật lý, điều này cũng giống như thay $\\alpha$ bằng $\\alpha+\\pi$, nghĩa là khoảng cách từ tâm đường tròn đến vật là như nhau theo hai hướng ngược nhau bất kỳ.",
+  "Hãy viết $r(t)$ theo $\\mathcal{L}$, $\\omega$, $K$ và $\\phi_0$. $r(t)$ có tuần hoàn không? Chuyển động có tuần hoàn không? Chúng có cùng chu kỳ không?",
+  "Hãy mô tả chuyển động của vật khi $L = 0$.",
+  "Hãy tìm giá trị khả dĩ của $r$ mà tại đó vật có thể chuyển động tròn đều.\n\nBây giờ giả sử ta bỏ đi các lò xo được đánh số $0, d, 2d, \\dots$, trong đó $d$ là ước của $N + 1$.",
+  "Hãy lập luận rằng $r(t)$ đã rút ra ở ý n. vẫn đúng, nhưng với một giá trị khác của $\\omega$. Giá trị mới $\\omega'$ này bằng bao nhiêu theo $\\omega$, $N$ và $d$?"
+ ]
+}

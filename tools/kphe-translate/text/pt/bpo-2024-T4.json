@@ -1,0 +1,12 @@
+{
+ "4": [
+  "**1. Descrição do experimento**\n\nUma longa mola de plástico, a chamada “mola maluca” (slinky), de massa $M = 72.3\\ \\mathrm{g}$, é composta de $N = 108$ espiras circulares idênticas. A mola é colocada sobre um suporte horizontal, de modo que parte dela fica pendurada livremente, como mostra a Figura 1. Depois que as oscilações da mola se amortecem completamente, mede-se o comprimento $\\ell$ da parte suspensa em função do número $n$ de espiras penduradas ($n < N$; veja a figura). Os dados experimentais de $\\ell$ para diferentes $n$ estão registrados na Tabela no final do texto.\n{{fig:fig4}}\n\n**2. Tarefas**",
+  "Do ponto de vista teórico, a dependência de $\\ell$ em relação a $n$ é dada por uma função quadrática:\n$$\\ell = An + Bn^2 \\qquad (1)$$\nonde $A$ e $B$ são constantes que caracterizam a mola. Defina um par de variáveis $x$ e $y$ que linearizem a equação (1), isto é, que a transformem numa dependência linear.",
+  "Determine as constantes $A$ e $B$ da equação (1) por meio de uma análise gráfica. Quaisquer dados auxiliares necessários para traçar o gráfico devem ser registrados nas células vazias da Tabela 1. Use o papel milimetrado para traçar seu gráfico. **Anexe a última página do texto (que contém a tabela) à sua solução!**",
+  "A equação (1) pode ser deduzida supondo que cada espira da mola equivale a uma mola de rigidez $k_\\mathrm{s}$ (também conhecida como “constante elástica” ou “coeficiente de elasticidade”) e comprimento $\\ell_\\mathrm{s}$ no estado não deformado. Faça uma análise teórica e expresse as constantes $A$ e $B$ da equação (1) em termos de $k_\\mathrm{s}$ e $\\ell_\\mathrm{s}$. Despreze a deformação de cada espira causada pelo seu próprio peso.",
+  "Calcule $k_\\mathrm{s}$ e $\\ell_\\mathrm{s}$.",
+  "Calcule o comprimento $L$ da mola inteira no estado não deformado e sua rigidez $K$.",
+  "**Informações úteis:**\n\n1. A aceleração da gravidade é $g = 9.81\\ \\mathrm{m/s^2}$.\n2. Dependendo do método da sua solução, a seguinte relação pode ser útil:\n$$1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$$",
+  "**Tabela**\n\n| $n$ | $\\ell/\\mathrm{cm}$ |\n| --- | --- |\n| 5 | 1,5 |\n| 10 | 3,9 |\n| 15 | 7,6 |\n| 20 | 12,9 |\n| 25 | 18,3 |\n| 30 | 25,0 |\n| 35 | 33,4 |\n| 40 | 42,8 |\n| 45 | 53,2 |\n| 50 | 64,6 |"
+ ]
+}

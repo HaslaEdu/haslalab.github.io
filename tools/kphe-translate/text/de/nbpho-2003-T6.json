@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Ein Teilchen der Masse $m$ und der Ladung $q$ befindet sich in einem homogenen Magnetfeld der Flussdichte $B$ (der Vektor ist parallel zur $z$-Achse). Die charakteristische Zeit des Systems ist die Zyklotronperiode des Teilchens $T_B = 2\\pi m/Bq$. Das System befindet sich zwischen zwei parallelen Elektroden, mit denen ein homogenes, zur $x$-Achse paralleles elektrisches Feld $E$ erzeugt werden kann.",
+  "Das Teilchen ist in Ruhe. Zum Zeitpunkt $t = 0$ wird das elektrische Feld $E$ eingeschaltet; nach einem kurzen Zeitintervall $\\tau$ ($\\tau \\ll T_B$) wird es wieder ausgeschaltet. Wie sieht die Bahn des Teilchens aus?",
+  "$p_x$ und $p_y$ seien die $x$- und $y$-Komponenten des Impulses des Teilchens. Skizziere die Bahn des Teilchens in der $(p_x, p_y)$-Ebene und zeichne die Impulsvektoren zu den Zeitpunkten $t_n = nT_B/4$ ($n = 1, 2, 3$ und $4$) ein.",
+  "Betrachte den Fall, dass das elektrische Feld ab $t = 0$ periodisch nach gleichen Zeitintervallen $\\Delta t = T_B/4$ ein- und ausgeschaltet wird. Skizziere die Bahnen des Teilchens in der $(p_x, p_y)$- und der $(x, y)$-Ebene.",
+  "Die Periode sei kurz, $\\Delta t \\ll T_B$ (aber immer noch viel länger als die Impulsdauer, $\\Delta t \\gg \\tau$). Zeige, dass sich der Impuls des Teilchens nach dem $n$-ten Puls (zum Zeitpunkt $t_n = n\\Delta t$) als Summe von $n$ Vektoren $\\vec p_i$ darstellen lässt, wobei alle Teilvektoren den gleichen Betrag haben (der Betrag hängt nicht von $n$ ab) und benachbarte Vektoren ($\\vec p_i$ und $\\vec p_{i+1}$, $i = 1, 2, \\ldots$) gleiche Winkel miteinander bilden.",
+  "Betrachte den Grenzfall $\\Delta t \\to 0$, sodass $E\\tau/\\Delta t \\to E_k$ ($E_k$ bezeichnet den zeitlichen Mittelwert des elektrischen Feldes). Skizziere die Bahn des Teilchens in der $(p_x, p_y)$-Ebene und drücke die mittlere Geschwindigkeit des Teilchens (vektoriell; gemittelt über die Zyklotronperiode) durch die Größen $E_k$ und $B$ aus.",
+  "Kehren wir zu nicht verschwindenden (aber immer noch kleinen, $\\Delta t \\ll T_B$) Zeitintervallen zurück. Betrachten wir den Fall, dass die Pulse wechselnde Polarität haben: Beim $2n$-ten Puls ist das elektrische Feld $+E$, beim $2n+1$-ten Puls $-E$. Finde die (vektoriell) über die Zyklotronperiode gemittelte Geschwindigkeit des Teilchens."
+ ]
+}

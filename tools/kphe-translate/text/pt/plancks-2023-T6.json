@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Um cabo coaxial (figura 4a) é formado por um condutor ôhmico central de raio $a$, comprimento $h$ e resistência $R$, envolvido por um cilindro coaxial perfeitamente condutor de raio $b$; a região entre o condutor central e o cilindro externo é vácuo.\n\n{{fig:fig6}}\n\nO cabo está ligado, de um lado, a uma bateria circular de espessura desprezível (figura 4b); a região $r < a$ está no potencial $V$, e o potencial no interior da bateria decresce radialmente até zero como\n\n$$\\phi(r) = \\frac{V}{\\ln\\frac{a}{b}}\\ln\\frac{r}{b}$$\n\nDo outro lado, o cabo está ligado a um resistor de carga circular $R_L$, construído com um condutor ôhmico, de espessura desprezível, com raios interno e externo $a$ e $b$, respectivamente (figura 4c). Considere as quatro regiões\n\n| região 1 | região 2 | região 3 | região 4 |\n|---|---|---|---|\n| $0<r<a$, $0<z<h$ | $a<r<b$, $z=0$ | $a<r<b$, $z=h$ | $a<r<b$, $0<z<h$ |",
+  "Determine o campo elétrico em cada uma das quatro regiões e as densidades superficiais de carga nas fronteiras que separam as quatro regiões. Dica: resolva a equação de Laplace em coordenadas cilíndricas (veja também a primeira dica do problema 1) usando o método de separação de variáveis com constante de separação igual a $0$.",
+  "Determine o vetor de Poynting nas regiões acima e discuta os fluxos de energia entre as várias regiões.",
+  "Por fim, suponha $R = 0$, determine o momento linear eletromagnético do sistema e compare-o com os movimentos das partes do sistema, se houver."
+ ]
+}

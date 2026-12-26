@@ -1,0 +1,12 @@
+{
+ "5": [
+  "Một kĩ thuật quan trọng trong vật lí thực nghiệm hiện đại là làm lạnh và bẫy bằng laser. Trong bài tập này, chúng ta sẽ tìm hiểu cách làm lạnh bằng laser hoạt động.\n\nTa coi nguyên tử là một hệ hai mức, với trạng thái cơ bản $|g\\rangle$ và trạng thái kích thích $|e\\rangle$. Ta viết hiệu năng lượng giữa trạng thái cơ bản và trạng thái kích thích là $E_e - E_g = \\hbar\\omega_{eg}$ với $\\omega_{eg}$ là tần số chuyển dời. Ta lấy thời gian sống của trạng thái kích thích là $1/\\gamma$. Chùm laser có cường độ $I$ và tần số $\\omega$. Ta định nghĩa độ lệch cộng hưởng của laser so với tần số chuyển dời của nguyên tử là $\\delta = \\omega_{eg} - \\omega$. Cường độ thường được viết theo tham số bão hòa $s_0$ và cường độ bão hòa $I_s$, là một đặc tính của nguyên tử, dưới dạng $I = s_0 I_s$. Dùng kí hiệu này, xác suất để nguyên tử ở trạng thái kích thích khi laser cộng hưởng (*tức là* $\\delta = 0$) có thể viết là\n\n$$P_e = \\frac{1}{2}\\frac{s_0}{1 + s_0} \\tag{6}$$\n\nTrong trường hợp laser lệch cộng hưởng, ta thay $s_0$ bằng $s = s_0/(1 + 4(\\delta/\\gamma)^2)$.",
+  "Trong trường hợp laser cộng hưởng, và ở giới hạn $s_0 \\to \\infty$, tốc độ tán xạ photon của nguyên tử là bao nhiêu?",
+  "Trong trường hợp này, lực tác dụng lên nguyên tử, lấy trung bình trên nhiều sự kiện tán xạ photon, là bao nhiêu?",
+  "Lực tác dụng lên nguyên tử bằng bao nhiêu khi $s_0 \\ll 1$ và $\\delta = 0$?",
+  "Bây giờ hãy rút ra lực trong trường hợp $\\delta \\neq 0$. Cho phép nguyên tử có vận tốc $\\mathbf{v}$. Vẽ phác lực như một hàm của $\\mathbf{v}$ cho trường hợp $\\delta < 0$ và trường hợp $\\delta > 0$.",
+  "Bây giờ giả sử có một chùm laser giống hệt truyền ngược chiều với chùm laser ban đầu. Hãy rút ra lực. Có thể bỏ qua các hiệu ứng giao thoa giữa hai chùm.\nMột lần nữa, vẽ phác lực như một hàm của $\\mathbf{v}$ cho trường hợp $\\delta < 0$ và trường hợp $\\delta > 0$.",
+  "Khai triển biểu thức bạn tìm được trong [5] cho $\\mathbf{v}$ nhỏ, sao cho bạn có một lực tuyến tính theo $\\mathbf{v}$. Đây là loại lực gì?",
+  "Bây giờ, ta thay một số giá trị bằng số cho Rubiđi-87. Tần số chuyển dời của Rubiđi là $\\omega = 2\\pi\\cdot 384\\ \\mathrm{THz}$ và độ rộng vạch $\\gamma = 2\\pi\\cdot 6\\ \\mathrm{MHz}$. Tính lực tác dụng lên nguyên tử trong giới hạn của bài tập [2] và xác định gia tốc tương ứng. Biểu diễn gia tốc theo gia tốc trọng trường $g$ của Trái Đất."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Betrachte das nebenstehende System.\n{{fig:fig1}}\n\nEin Zylinder mit dem Radius $R$ und der Masse $m$ (Trägheitsmoment $I = \\frac{1}{2}mR^2$) liegt auf einer schiefen Ebene mit der Neigung $\\theta$. Der Boden ist sehr rau, sodass der Zylinder nicht rutschen kann. Auf die Oberfläche des Zylinders ist ein Faden gewickelt, sodass der Faden länger wird, wenn sich der Zylinder nach oben bewegt, und umgekehrt kürzer wird, wenn sich der Zylinder nach unten bewegt.\n\nAm anderen Ende ist der Faden mit einem Gummiband mit der Federkonstante $k$ verbunden (die dicke senkrechte Linie in der nebenstehenden Abbildung). Nimm an, dass die Rolle glatt ist.",
+  "Anfangs wird der Zylinder so festgehalten, dass das Gummiband noch schlaff ist. Die Anfangslänge des Gummibands ist $L_o$. Um wie viel ($\\Delta L$) wird das Gummiband gedehnt, wenn der Zylinder langsam losgelassen wird und im statischen Gleichgewicht verbleibt (der Zylinder $m$ bewegt sich nicht)?",
+  "Wie groß muss der Reibungskoeffizient $\\mu$ mindestens sein, damit der Zylinder nicht nach unten rutscht?",
+  "Anschließend wird der Zylinder im Zustand (a) ein wenig nach unten gezogen und losgelassen, sodass er schwingt. Berechne die Schwingungsdauer des Systems unter der Annahme, dass der Zylinder nicht rutscht und der Faden stets gespannt ist.",
+  "Wie groß darf die Auslenkung des Schwerpunkts des Zylinders höchstens sein, damit der Faden stets gespannt bleibt?"
+ ],
+ "2": [
+  "Betrachte das nebenstehende System.\n{{fig:fig2}}\n\nEin sehr dünner Stab der Länge $L$ und der Masse $M$ liegt auf einem Zylinder der Masse $m$ mit dem Radius $R$ (Trägheitsmoment $I = \\frac{1}{2}mR^2$). Anfangs liegt das rechte Ende des Stabes genau über dem Schwerpunkt des Zylinders auf dem Zylinder, und das gesamte System ist in Ruhe. Dann greifen am linken Ende des Stabes zwei Kräfte an: eine horizontale Kraft $F_h$ mit konstantem Betrag und eine vertikale Kraft $F_v$, deren Betrag so eingestellt wird, dass der Stab stets horizontal bleibt. Zwischen dem Boden und dem Zylinder sowie zwischen dem Stab und dem Zylinder besteht große Reibung, sodass zwischen ihnen überhaupt kein Rutschen auftritt.",
+  "Bestimme die Beschleunigung des Stabes relativ zum ruhenden Bezugssystem.",
+  "Bestimme die Zeit ($T$), die vergeht, bis sich die Mitte des Stabes genau über dem Zylinder befindet.",
+  "Berechne den Betrag der benötigten vertikalen Kraft als Funktion der Zeit, $F_v(t)$, damit der Stab horizontal bleibt. Skizziere die Funktion $\\frac{F_v(t)}{Mg}$ über $\\tau = \\frac{t}{T}$ von $t = 0$ bis $t = T$.",
+  "Berechne die von der Kraft $F_h$ von $t = 0$ bis $t = T$ verrichtete Arbeit. Berechne die kinetische Endenergie ($t = T$) des Stabes. Berechne auch die kinetische Endenergie des Zylinders. Ist die von der horizontalen und der vertikalen Kraft verrichtete Arbeit gleich der Änderung der kinetischen Energie des Systems? Falls es einen Unterschied gibt, erkläre, woher dieser Energieunterschied stammt."
+ ],
+ "3": [
+  "Betrachte das nebenstehende System:\n{{fig:fig3}}\n\nDie Massen $M$ und $m$ sind durch ein nicht dehnbares Seil verbunden. Beide sind anfangs in Ruhe, und die Masse $M$ ist größer als die Masse $m$. Nimm an, dass die Rollen glatt sind. Nachdem sich die Masse $m$ um die Strecke $h$ nach oben bewegt hat, trifft die Masse $m$ auf eine anfangs ruhende Masse $m_o$. Der Stoß ist vollkommen elastisch. Beim Stoß können alle Massen als Punktmassen betrachtet werden. Die beiden Massen $m_o$ sind ebenfalls durch ein nicht dehnbares Seil verbunden. Nimm an, dass es keinen zweiten Stoß zwischen den Massen $m$ und $m_o$ gibt.",
+  "Berechne die Geschwindigkeit von $m$ unmittelbar bevor sie auf $m_o$ trifft.",
+  "Berechne die Geschwindigkeiten von $m$ und $m_o$ unmittelbar nach dem Stoß.",
+  "Berechne die Zeit, die vergeht, bis das Seil über Rolle 2 wieder gespannt ist."
+ ],
+ "4": [
+  "Eine Masse $m_a$ (als Punktmasse zu betrachten) bewegt sich mit der Anfangsgeschwindigkeit $v_0$ auf einen Keil $m_b$ zu. Der Keil ist ein gleichschenkliges Dreieck mit dem Winkel $\\alpha$ und der Seitenlänge $l$. Nimm an, dass alles glatt ist. Nimm außerdem an, dass der Übergang der Masse $m_a$ auf den Keil $m_b$ im Punkt A glatt erfolgt (kein Energieverlust), ebenso in den Punkten B und C. Nimm außerdem an, dass die Geschwindigkeit von $m_a$ stets so klein ist, dass die Masse $m_a$ die Bahn nicht verlässt, falls die Masse $m_a$ über den Punkt B hinauskommt.\n{{fig:fig4}}",
+  "Berechne die Geschwindigkeit der Masse $m_a$ relativ zum Keil $m_b$, wenn die Masse $m_a$ beginnt, die Seite AB hinaufzusteigen (wenn sich $m_a$ im Punkt A befindet). Drücke deine Antwort durch $v_0, m_a, m_b$ und $\\alpha$ aus.",
+  "Sobald sich die Masse $m_a$ auf der Seite AB befindet, wird die Masse $m_a$ beschleunigt, und ebenso der Keil. Verwende folgende Konvention: Die Beschleunigung der Masse $m_a$ relativ zum Keil $m_b$ ist $a_1$, positiv, wenn sie nach oben (in Richtung B) gerichtet ist, und die Beschleunigung des Keils $m_b$ relativ zum Boden ist $a_2$, positiv, wenn sie nach rechts gerichtet ist. Berechne die Beschleunigungen $a_1$ und $a_2$ (in Abhängigkeit von $g, m_a, m_b$ und $\\alpha$).",
+  "Berechne den Mindestwert von $v_0$, bei dem die Masse $m_a$ den Punkt B erreicht.",
+  "Berechne, wenn die Anfangsgeschwindigkeit der Masse $m_a$ genau gleich der Mindestgeschwindigkeit aus Teil (c) ist, die Zeit ($t_{\\mathrm{naik}}$), die die Masse $m_a$ benötigt, um den Punkt B zu erreichen, gemessen ab dem Zeitpunkt, an dem die Masse den Punkt A passiert.",
+  "Berechne, wenn die Anfangsgeschwindigkeit der Masse $m_a$ kleiner als die Mindestgeschwindigkeit aus Teil c ist, die Endgeschwindigkeiten von $m_a$ und $m_b$ (nachdem $m_a$ den Keil $m_b$ verlassen hat).",
+  "Die Anfangsgeschwindigkeit der Masse $m_a$ sei nur geringfügig größer als die Mindestgeschwindigkeit aus Teil (c), sodass die Geschwindigkeit der Masse $m_a$ im Punkt B (relativ zum Keil) fast null ist, aber ausreicht, damit die Masse $m_a$ beginnt, die Seite BC hinabzugleiten. Berechne die Zeit ($t_{\\mathrm{turun}}$), die die Masse $m_a$ benötigt, um den Punkt C zu erreichen. Die Zeit wird ab dem Zeitpunkt gemessen, an dem die Masse den Punkt B verlässt.",
+  "Berechne, wenn die Geschwindigkeit der Masse $m_a$ größer als die Mindestgeschwindigkeit aus Teil (c) ist, die Endgeschwindigkeiten von $m_a$ und $m_b$ (nachdem $m_a$ den Keil $m_b$ verlassen hat)."
+ ]
+}

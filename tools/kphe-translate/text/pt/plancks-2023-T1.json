@@ -1,0 +1,10 @@
+{
+ "1": [
+  "Encontre os níveis de energia de uma partícula que vive numa cavidade entre dois cilindros coaxiais de altura $h$ e raios $a$, $A$ ($a < A$), como representado na Fig. 1. Considere os seguintes casos:\n\n{{fig:fig1a}}",
+  "$h \\gg A$ (ambos os cilindros se estendem indefinidamente ao longo de seu eixo);",
+  "A cavidade é fechada por duas tampas nas extremidades superior e inferior;",
+  "Um campo magnético uniforme $\\vec B$, dirigido ao longo do eixo dos cilindros, está presente apenas no interior do cilindro menor, sendo nulo em qualquer outro lugar (inclusive na cavidade).",
+  "Para a parte radial, basta obter a(s) equação(ões) cujas soluções fornecem os níveis de energia.",
+  "**Dicas:**\n\ni) O gradiente, o rotacional e o laplaciano em coordenadas cilíndricas são\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) As funções de Bessel são as soluções da equação diferencial\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nAs funções de Bessel de primeira espécie, $y = J_\\alpha(x)$, são regulares em $x \\to 0$, enquanto as de segunda espécie, $y = Y_\\alpha(x)$, divergem no mesmo limite. Na Fig. 2 estão representadas algumas das funções de Bessel.\n\n{{fig:fig1b}}"
+ ]
+}

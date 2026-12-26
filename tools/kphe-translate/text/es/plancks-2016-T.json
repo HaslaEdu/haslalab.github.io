@@ -1,0 +1,62 @@
+{
+ "1": [
+  "Un sistema de tres esferas rígidas idénticas de radio $R$ se colocan en contacto sobre una mesa horizontal, en un campo gravitatorio de intensidad $g$, como se muestra en la figura. En el instante inicial se libera el sistema. Considerando un movimiento sin rozamiento, obtén:\n\n{{fig:fig1}}",
+  "La velocidad de las esferas en el instante de la separación en función de la coordenada $y$ (véase la figura);",
+  "$v_3^2/(gR)$ en función de $y/R$, donde $v_3$ es la rapidez de la esfera 3 (véase la figura); justifica la validez de las soluciones para la rapidez de las esferas;",
+  "La altura máxima posible de la esfera 1 después de chocar elásticamente con la mesa horizontal;\nSe considera conocida la solución real de la ecuación $x^3 + 12x - 8\\sqrt{3} = 0$, a saber, $x_0 \\approx 1.056$."
+ ],
+ "2": [
+  "En un día de invierno en calma (sin viento) los termómetros indican una temperatura media del aire de $-5\\ ^\\circ\\mathrm{C}$. Sin embargo, las personas (cuya temperatura media de la piel es de $37\\ ^\\circ\\mathrm{C}$) perciben aproximadamente $5\\ ^\\circ\\mathrm{C}$ en estas condiciones.\n\nSupón que ese mismo día se produce una fuerte turbulencia, un viento fuerte, sin que cambie la temperatura real del aire. Estima la nueva percepción del cuerpo humano en este entorno modificado. En otras palabras, determina qué valor debería tener la temperatura exterior de una atmósfera en calma para que las personas sintieran el mismo frío que con el aire a $-5\\ ^\\circ\\mathrm{C}$ de ese día de viento."
+ ],
+ "3": [
+  "El matemático y físico neerlandés Christiaan Huygens inventó el reloj de péndulo cicloidal en diciembre de 1656; tenía 27 años. El Rijksmuseum voor de Geschiedenis der Natuurwetenschapen de Leiden conserva el reloj construido por Huygens en 1657, que tiene topes cicloidales y es el reloj de péndulo más antiguo.\n\nEl *péndulo cicloidal* lo describe una partícula que se mueve sin rozamiento sobre una cicloide vertical. Las ecuaciones paramétricas de la cicloide son (véase la figura de abajo):\n\n$x_1 = a(\\alpha + \\sin\\alpha)$;\n\n$x_2 = a(1 - \\cos\\alpha)$,\n\ncon $\\alpha \\in [-\\pi, \\pi]$. Consideramos que la partícula parte del reposo desde su punto más alto de la izquierda, es decir, $x_1(t = 0) = -a\\pi$ y $x_2(t = 0) = 2a$.\n\n{{fig:fig3}}",
+  "Encuentra la expresión de la función de Lagrange.",
+  "Determina la ley del movimiento.",
+  "Encuentra el periodo de oscilación."
+ ],
+ "4": [
+  "Un transductor piezoeléctrico apilado de forma cilíndrica está formado por $N$ espiras superconductoras circulares (de radio $R$) bien aisladas, embebidas en una cerámica piezoeléctrica sin propiedades magnéticas (FIG.1). Sin supercorriente circulando por las espiras, estas están separadas por una pequeña distancia $d$. El material cerámico obedece la ley de Hooke y su rigidez es $k$. Al estirar o comprimir la cerámica en $N\\Delta d$ a lo largo del eje del cilindro, aparece una diferencia de potencial $U = \\gamma N\\Delta d$ entre la parte superior y la inferior de la pila, donde $\\gamma$ es una constante característica del material cerámico. Este efecto se conoce como *efecto piezoeléctrico*. Observa que *un material superconductor presenta una resistencia eléctrica exactamente nula*. La superconductividad fue descubierta por el físico neerlandés H. Kamerlingh Onnes el 8 de abril de 1911 en Leiden. Para resolver el problema solo necesitas conocimientos básicos de mecánica, electricidad y magnetismo.\n\n{{fig:fig4}}",
+  "Demuestra que, cuando circulan supercorrientes $I$ por las espiras, aparece una diferencia de potencial en el transductor apilado.",
+  "Usa consideraciones sencillas para averiguar si el voltaje depende de $I$ de forma par o impar.",
+  "Con cierta supercorriente circulando por las espiras, analiza qué le ocurrirá al flujo magnético al intentar comprimir o estirar el transductor piezoeléctrico apilado.",
+  "Encuentra la dependencia del voltaje piezoeléctrico con la supercorriente."
+ ],
+ "5": [
+  "Considera un sistema cuántico definido por el hamiltoniano $H$, con energías propias $E_n$ y estados propios $|E_n\\rangle$ que forman una base ortonormal completa, $H|E_n\\rangle = E_n|E_n\\rangle$.\n\nLa función de intensidad de excitación asociada a un operador de excitación hermítico $F$ se define como:\n\n$$S(E) = \\sum_{n\\neq 0}|\\langle E_n|F|E_0\\rangle|^2\\,\\delta(E - (E_n - E_0))$$\n\nDemuestra que los momentos de la función de intensidad $m_k = \\int_0^\\infty E^kS(E)dE$ pueden escribirse como el valor esperado en el estado fundamental de una función de operadores que depende de $H$ y $F$.\n\nIndica el significado físico de $m_1$ y demuestra que puede expresarse como $m_1 = \\frac{1}{2}\\langle E_0|[F, [H, F]]|E_0\\rangle$, lo que representa la regla de suma ponderada en energía.\n\nSupón que nuestro sistema consta de $A$ nucleones que interactúan mediante fuerzas independientes del momento. Considera la aplicación sobre el sistema de una perturbación de la forma $F = \\sum_{i=1}^{A} f(\\vec Q_i)$, donde $\\vec Q_i$ es el operador de posición asociado al nucleón $i$. Demuestra que en este caso\n\n$$m_1 = \\frac{\\hbar^2}{2m}\\left\\langle E_0\\left|\\sum_{i=1}^{A}\\left(\\nabla f(\\vec Q_i)\\right)^2\\right|E_0\\right\\rangle.$$\n\nDa una interpretación física del miembro derecho de esta ecuación. Teniendo en cuenta el significado físico de $m_1$ que diste antes, indica qué ley fundamental de la naturaleza está codificada en la regla de suma ponderada en energía.\n\nLa respuesta dipolar de los núcleos atómicos se explorará en la instalación ELI-NP de Măgurele con rayos gamma obtenidos mediante el proceso de retrodispersión Compton. En este caso\n\n$$F = \\frac{NZ}{A}\\left(\\frac{1}{Z}\\sum_{p=1}^{Z}Q_{z,p} - \\frac{1}{N}\\sum_{n=1}^{N}Q_{z,n}\\right)$$\n\ndonde $Q_{z,p}$ es la componente $z$ del operador de posición de los protones, y análogamente $Q_{z,n}$ en el caso de los neutrones. Aquí $A = N + Z$, siendo $N$ el número total de neutrones y $Z$ el número total de protones. Entonces la sección eficaz dipolar para la absorción de un fotón de energía $E$ puede expresarse como:\n\n$$\\sigma(E) = \\frac{4\\pi^2e^2}{\\hbar c}E\\,S(E)$$\n\nSi suponemos, como antes, que los nucleones interactúan mediante fuerzas independientes del momento, determina la sección eficaz total $\\sigma_D = \\int_0^\\infty \\sigma(E)\\,dE$ de este proceso."
+ ],
+ "6": [
+  "Considera el movimiento de una partícula de masa $m$ en un campo central determinado por el hamiltoniano:\n\n$$H = \\frac{\\vec P^2}{2m} - \\frac{\\alpha}{Q_r}$$\n\ndonde $\\vec P$ es el operador momento y $Q_r = \\sqrt{\\vec Q^2}$. Para este potencial, en dinámica clásica, una magnitud conservada adicional es el vector de Runge-Lenz. Justifica por qué en mecánica cuántica la definición adecuada del operador de Runge-Lenz es $\\vec M = \\frac{1}{2m}(\\vec P\\times\\vec L - \\vec L\\times\\vec P) - \\alpha\\frac{\\vec Q}{Q_r}$, y no $\\vec M = \\frac{1}{m}\\vec P\\times\\vec L - \\alpha\\frac{\\vec Q}{Q_r}$ como en la expresión clásica.",
+  "Demuestra que $\\vec M$ es una constante del movimiento también en el caso cuántico.",
+  "Demuestra que $\\vec M$ se comporta como un operador vectorial bajo rotaciones y que $\\vec M\\cdot\\vec L = 0$.",
+  "Además de la simetría de rotación $SO(3)$, debida a que el potencial de Coulomb es radial, la conservación de $\\vec M$ amplía el grupo de simetría del átomo de hidrógeno a $SO(4)$. Sin embargo, la simetría adicional no tiene una correspondencia geométrica como en el caso de las rotaciones, y por eso se denomina ‘dinámica’."
+ ],
+ "7": [
+  "Se da la fórmula semiempírica de la masa:\n\n$$M(A, Z) = ZM_H + NM_n - a_VA + a_SA^{\\frac{2}{3}} + a_C\\frac{Z}{A^{\\frac{1}{3}}} + a_A\\frac{(A - 2Z)^2}{A} \\pm a_P\\frac{1}{A^{\\frac{1}{2}}}$$\n\nSe pide:",
+  "añadir a esa fórmula un término que dé la energía potencial debida a la atracción gravitatoria y establecer la forma de esta energía potencial;",
+  "aplicar esta nueva forma de la fórmula a una estrella de neutrones y hallar el radio mínimo de una estrella de neutrones, bajo las siguientes hipótesis:\n*(i) la densidad nuclear es la misma en todas partes;*\n*(ii) la estrella de neutrones no contiene otros constituyentes.*",
+  "Se dan: $a_V = 15.56\\ \\mathrm{MeV}$; $a_A = 23.29\\ \\mathrm{MeV}$; $a_S = 18.33\\ \\mathrm{MeV}$; $a_C = 0.691\\ \\mathrm{MeV}$; $g = 6.673\\times 10^{-11}\\ \\mathrm{m^3\\,kg^{-1}\\,s^{-2}}$"
+ ],
+ "8": [
+  "La resonancia $\\Delta^{++}$ (su masa es $1232\\ \\mathrm{MeV}/c^2$) tiene una anchura total de $\\Gamma = 120\\ \\mathrm{MeV}$.",
+  "¿Qué distancia recorrería en promedio una partícula así, de energía cinética $200\\ \\mathrm{GeV}$, antes de desintegrarse?",
+  "Esta resonancia se desintegra según el proceso: $\\Delta^{++} \\to X + \\pi^+$. Determina las siguientes propiedades de $X$: i) carga eléctrica; ii) número bariónico, número leptónico, isospín, extrañeza, si es bosón o fermión; iii) límite inferior de su masa en $\\mathrm{MeV}/c^2$; iv) identifica esta partícula.",
+  "Muestra la relación entre la energía del pion en el sistema de referencia del laboratorio ($E_\\pi$) y su ángulo respecto al haz de $\\Delta^{++}$ ($\\theta$), para ángulos pequeños.",
+  "En el marco del modelo de quarks, dibuja el diagrama del proceso de desintegración.",
+  "($\\hbar c = 197\\ \\mathrm{MeV\\cdot fm}$; $c = 3\\cdot 10^8\\ \\mathrm{m/s}$, $m_{\\pi^+} = 140\\ \\mathrm{MeV}/c^2$, $m_p = 940\\ \\mathrm{MeV}/c^2$)"
+ ],
+ "9": [
+  "Se dan un sistema de referencia S y otro sistema de referencia S’. Si el movimiento se realiza a lo largo de un solo eje, con velocidad relativa $\\beta$, demuestra que entre las rapideces en los dos sistemas de referencia existe la siguiente relación: $y' = y - y_\\beta$, donde $y_\\beta = \\frac{1}{2}\\ln\\frac{1 + \\beta}{1 - \\beta}$."
+ ],
+ "10": [
+  "Se considera un recipiente que contiene un gas ideal a la temperatura $T$ y presión $P$; en una parte de la superficie del recipiente hay $N_0$ centros de adsorción, siendo el número de estos centros de adsorción muy pequeño comparado con el número total de partículas; las partículas adsorbidas permanecen localizadas, sin traslaciones, y para extraer una partícula de un centro de adsorción hacia la fase gaseosa se necesita la energía $\\varepsilon$. Consideramos que en la fase gaseosa las partículas se comportan como puntos materiales de masa $M$ (es decir, solo tienen grados de libertad de traslación), y en la fase adsorbida las partículas se comportan como osciladores armónicos isótropos de frecuencia $\\omega$.\nEn condiciones de equilibrio, cuando una pequeña parte de las partículas está adsorbida y el resto está en la fase gaseosa, definimos el *grado de recubrimiento* mediante la relación\n\n$$\\theta(T, P) \\equiv \\frac{\\langle N_a\\rangle}{N_0},$$\n\ndonde $N_0$ es el número de centros de adsorción y $\\langle N_a\\rangle$ es el número medio de partículas adsorbidas.",
+  "Si consideramos que el sistema gaseoso es un reservorio de partículas para el sistema adsorbido (es decir, el sistema de partículas adsorbidas está en condiciones grancanónicas), se pide determinar:",
+  "el potencial químico de la fase gaseosa, considerada en condiciones canónicas, pero expresado en función de la temperatura y la presión $\\mu(T, P)$;",
+  "el número medio grancanónico de partículas adsorbidas $\\langle N_a\\rangle(T; N_0)$, en función del potencial químico impuesto por la fase gaseosa;",
+  "el grado de recubrimiento $\\theta(T, P)$, obtenido a partir de los resultados anteriores.",
+  "Si consideramos el formalismo canónico, en el que los dos subsistemas tienen números de partículas $N_g$ y $N_a$, se pide obtener el grado de recubrimiento pasando por las siguientes etapas:",
+  "la obtención del potencial químico canónico de la fase gaseosa $\\mu_g(T, V, N_g)$ y $\\mu_g(T, P)$;",
+  "la obtención del potencial químico canónico del sistema adsorbido $\\mu_a(T, N_a; N_0)$;",
+  "usando la condición de equilibrio químico entre los dos subsistemas $\\mu_g = \\mu_a$, se obtiene el grado de recubrimiento $\\theta(T, P)$;",
+  "se pide demostrar que los dos métodos (el grancanónico y el canónico) conducen a resultados idénticos."
+ ]
+}

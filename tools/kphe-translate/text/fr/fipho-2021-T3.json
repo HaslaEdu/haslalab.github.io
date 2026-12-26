@@ -1,0 +1,24 @@
+{
+ "3": [
+  "Une charge ponctuelle $Q$ est fixée à l'intérieur d'une sphère creuse non conductrice de rayon $R$, en son point le plus bas. Une petite bille (dont le rayon est bien plus petit que celui de la sphère) de masse $m$ et de charge $q$, également soumise à la pesanteur, peut se déplacer sans frottement sur la surface intérieure de la sphère. Les charges sont de même signe. La position de la bille sur la surface intérieure de la sphère est repérée par l'angle $\\theta$ mesuré à partir de la verticale.\n{{fig:fig3}}\n\nLes effets de polarisation et le frottement peuvent être négligés.\n\nPour alléger les calculs algébriques et simplifier les formules, on introduit un paramètre sans dimension :\n\n$$f = \\frac{Qq}{16\\pi\\varepsilon_0 R^2}\\frac{1}{mg}, \\tag{1}$$\n\nqui est le rapport de la force électrostatique entre les charges (lorsque la bille est au point le plus haut) au poids de la bille.",
+  "**Partie 1. Caractéristiques générales**",
+  "Écrivez l'expression de l'énergie potentielle totale $U(\\theta)$ de la bille lorsqu'elle se déplace à partir du point le plus haut, en fonction de l'angle $\\theta$. On suppose que l'énergie potentielle totale de la bille au point le plus haut est nulle. Exprimez votre réponse en fonction de $m, g, R, f$.",
+  "Écrivez l'expression des valeurs absolues des moments de la pesanteur $M_g(\\theta)$ et de la force électrostatique $M_e(\\theta)$ par rapport au centre de la sphère, en fonction de l'angle $\\theta$. Exprimez votre réponse en fonction de $m, g, R, f$.",
+  "Sur la feuille de réponses, tracez l'allure des graphiques des valeurs absolues des moments $M_g(\\theta)$ et $M_e(\\theta)$ qui s'exercent sur la bille en fonction de l'angle d'écart $\\theta$ pour $f = 1.0$, $f = 2.0$, $f = 3.0$.",
+  "Sur la feuille de réponses, tracez l'allure des graphiques de l'énergie potentielle totale $U(\\theta)$ de la bille en fonction de l'angle d'écart $\\theta$ pour $f = 1.0$, $f = 2.0$, $f = 3.0$.",
+  "Remarque. Pour tracer l'allure des graphiques, il n'est pas nécessaire d'effectuer des calculs numériques : indiquez les intervalles de croissance et de décroissance et la présence d'extremums.",
+  "Calculez pour quelles valeurs du paramètre $f$ la bille ne décollera pas de la surface intérieure de la sphère au cours du mouvement.",
+  "Calculez pour quelles valeurs du paramètre $f$ la bille peut se trouver en position d'équilibre stable au point le plus haut de la sphère.",
+  "**Partie 2. Le mouvement de la bille pour $f = 1$**\n\nOn a donné à la bille mobile une charge électrique telle que le paramètre sans dimension vaut $f = 2$. Initialement, la bille est au repos au point le plus haut de la sphère, puis elle commence à glisser le long de sa surface intérieure.",
+  "Déterminez l'angle d'écart maximal $\\theta_{\\max}$ de la bille au cours du mouvement.",
+  "Déterminez pour quel angle $\\bar\\theta$ la bille peut se trouver en position d'équilibre stable.",
+  "Pour quels angles $\\theta$ la bille peut-elle se déplacer sur un cercle horizontal à l'intérieur de la sphère ?",
+  "**Partie 3. Le mouvement de la bille pour $f = 2$**\n\nOn a donné à la bille mobile une charge électrique telle que le paramètre sans dimension vaut $f = 2$. Initialement, la bille est au repos en un certain point à l'intérieur de la sphère, écartée d'un petit angle $\\theta_0$. La bille est lâchée sans vitesse initiale et elle se met à osciller dans le plan vertical.",
+  "Déterminez comment la période d'oscillation de la bille dépend de l'angle d'écart initial $\\theta_0$.",
+  "Remarque. Vous devez obtenir une formule pouvant contenir un coefficient de proportionnalité sans dimension inconnu.",
+  "**Partie 4. Le mouvement de la bille pour $f = 3$**\n\nOn a donné à la bille mobile une charge électrique telle que le paramètre sans dimension vaut $f = 3$. Initialement, la bille est au repos au point le plus haut de la sphère, puis on lui communique une petite vitesse initiale $v_0$ dirigée le long de la surface de la sphère.",
+  "Déterminez la période des petites oscillations de la bille.",
+  "Lorsque la bille se trouvait à son point le plus bas, où sa vitesse était nulle, on lui a communiqué, par une poussée instantanée, une certaine vitesse horizontale $v_1$ le long de la surface intérieure de la sphère.",
+  "Pour quelle valeur de $v_1$ la bille se déplacera-t-elle sur un cercle horizontal ?"
+ ]
+}

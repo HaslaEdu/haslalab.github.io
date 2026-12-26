@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Les progrès récents des nanotechnologies ont permis de créer des « atomes artificiels », les boîtes quantiques. Ce sont des structures de taille nanométrique qui, grâce à leurs propriétés optiques et électroniques, ont des applications variées : des ordinateurs quantiques et des cellules solaires jusqu’à l’imagerie des cellules vivantes. Dans ce problème, on considère un modèle du mouvement des électrons dans une boîte quantique.\n\nConsidérons le mouvement de deux électrons (de masse $m$ et de charge $q = -e$) dans un plan perpendiculaire aux lignes d’un champ magnétique uniforme d’induction $\\vec B = B\\vec k$. Les électrons peuvent être considérés comme des points matériels entre lesquels n’existe que l’interaction coulombienne. On peut négliger les effets relativistes.\n\nÀ l’instant initial, les électrons se trouvent à la distance $d$ l’un de l’autre. On communique aux électrons des vitesses de même norme mais de sens opposés, telles que la distance entre eux ne varie pas au cours du mouvement ultérieur.\n{{fig:fig1}}",
+  "Quelle est la distance minimale possible $d_{\\mathrm{min}}$ entre les électrons pour que le mouvement décrit ci-dessus soit possible ?",
+  "Trouvez la vitesse $v_{\\mathrm{m}}$ qu’il faut communiquer aux électrons pour que, au cours de leur mouvement, la distance $d_{\\mathrm{min}}$ trouvée en A1 soit maintenue entre eux.",
+  "Considérons maintenant le cas où l’on communique à l’instant initial à un seul électron une vitesse $v_0$ telle que la distance entre eux ne varie pas et reste égale à $d_1 = 2\\sqrt[3]{\\frac{m}{4\\pi\\varepsilon_0 B^2}}$.\n{{fig:fig2}}",
+  "Trouvez la vitesse angulaire $\\omega$ du centre de masse au cours du mouvement des électrons.",
+  "Trouvez la durée au bout de laquelle les normes des vitesses des deux électrons deviennent égales pour la première fois.",
+  "Revenons au modèle de la partie A. Les électrons sont à la distance $d$ l’un de l’autre, et on leur communique des vitesses opposées $v_0$.",
+  "Obtenez l’expression de l’énergie cinétique d’un électron $K = K(m, v_r, \\omega, r)$, où $v_r = \\frac{\\mathrm{d}r}{\\mathrm{d}t}, \\omega = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$, et où $r$ et $\\theta$ donnent la position de l’électron dans le référentiel du centre de masse.",
+  "Trouvez la dérivée par rapport au temps du moment cinétique $\\frac{\\mathrm{d}L}{\\mathrm{d}t}$ au cours du mouvement des électrons.",
+  "Trouvez une intégrale première du mouvement pour le cas considéré, c’est-à-dire une fonction $J$ pour laquelle $\\frac{\\mathrm{d}J}{\\mathrm{d}t} = 0$.\n\n**Indication :** rappelez-vous les séances de juin.",
+  "Écrivez l’énergie totale de l’électron sous la forme $E = K(v_r) + U(r)$. Exprimez-la en fonction de $J$, $e$, $B$, $r$ et de constantes physiques.",
+  "Esquissez le graphe de $U(r)$ et indiquez ses particularités caractéristiques.",
+  "Développez la fonction $U(r)$ en série de Taylor jusqu’au premier terme non trivial au voisinage des points particuliers de la question C5. En vous appuyant sur ce développement, esquissez la trajectoire d’électrons auxquels on a communiqué une petite composante radiale de vitesse $v_{r0}$ en plus de la vitesse du mouvement circulaire $v_0$.\n{{fig:fig3}}"
+ ]
+}

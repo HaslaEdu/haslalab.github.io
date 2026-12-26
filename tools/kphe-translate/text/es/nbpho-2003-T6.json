@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Una partícula de masa $m$ y carga $q$ se encuentra en un campo magnético homogéneo de inducción $B$ (el vector es paralelo al eje $z$). El tiempo característico del sistema es el periodo ciclotrónico de la partícula $T_B = 2\\pi m/Bq$. El sistema está situado entre dos electrodos paralelos, que pueden usarse para crear un campo eléctrico homogéneo $E$ paralelo al eje $x$.",
+  "La partícula está en reposo. En el instante $t = 0$ se enciende el campo eléctrico $E$; tras un breve intervalo de tiempo $\\tau$ ($\\tau \\ll T_B$) se vuelve a apagar. ¿Cuál será la trayectoria de la partícula?",
+  "Sean $p_x$ y $p_y$ las componentes $x$ e $y$ del momento lineal de la partícula. Dibuje esquemáticamente la trayectoria de la partícula en el plano $(p_x, p_y)$ y represente los vectores del momento lineal en los instantes $t_n = nT_B/4$ ($n = 1, 2, 3$ y $4$).",
+  "Considere la situación en que el encendido y apagado del campo eléctrico se realiza periódicamente, comenzando en $t = 0$, a intervalos de tiempo iguales $\\Delta t = T_B/4$. Dibuje esquemáticamente las trayectorias de la partícula en los planos $(p_x, p_y)$ y $(x, y)$.",
+  "Sea el periodo corto, $\\Delta t \\ll T_B$ (pero aún mucho más largo que la duración del pulso, $\\Delta t \\gg \\tau$). Demuestre que después del $n$-ésimo pulso (en el instante $t_n = n\\Delta t$), el momento lineal de la partícula puede representarse como la suma de $n$ vectores $\\vec p_i$, donde todos los vectores componentes tienen el mismo módulo (que no depende de $n$), y los vectores vecinos ($\\vec p_i$ y $\\vec p_{i+1}$, $i = 1, 2, \\ldots$) forman ángulos iguales entre sí.",
+  "Considere el caso límite $\\Delta t \\to 0$, de modo que $E\\tau/\\Delta t \\to E_k$ ($E_k$ denota el promedio temporal del campo eléctrico). Dibuje esquemáticamente la trayectoria de la partícula en el plano $(p_x, p_y)$ y exprese la velocidad media de la partícula (vectorialmente; promediada sobre el periodo ciclotrónico) mediante las magnitudes $E_k$ y $B$.",
+  "Volvamos a intervalos de tiempo no nulos (pero aún pequeños, $\\Delta t \\ll T_B$). Consideremos el caso en que los pulsos tienen polaridad alterna: para el pulso $2n$-ésimo el campo eléctrico es $+E$, y para el pulso $2n+1$-ésimo, $-E$. Halle la velocidad media de la partícula, promediada (vectorialmente) sobre el periodo ciclotrónico."
+ ]
+}

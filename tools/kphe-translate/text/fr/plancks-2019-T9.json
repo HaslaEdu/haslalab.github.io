@@ -1,0 +1,13 @@
+{
+ "9": [
+  "La surface de Fermi d'un matériau est donnée par\n$$\\varepsilon(\\mathbf{k}) = \\hbar^2\\left(\\frac{k_x^2 + k_y^2}{m^*} + \\frac{k_z^2}{2m^*}\\right)$$\noù $m^*$ et $2m^*$ sont des masses effectives et $\\mathbf{k} = (k_x, k_y, k_z)$ est le vecteur d'onde de l'électron.\nOn considère un électron sur la surface de Fermi au point $\\mathbf{k}^0 = (k_x^0, k_y^0, k_z^0)$",
+  "Déterminer le vecteur vitesse de l'électron $\\mathbf{v} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})$ ($\\nabla_{\\mathbf{k}}$ étant le gradient par rapport à $\\mathbf{v}$)",
+  "On applique un champ électrique $\\mathbf{E} = (E, 0, 0)$.",
+  "Déterminer la direction et la norme de l'accélération de l'électron",
+  "La direction du champ électrique est maintenant changée en $\\mathbf{E} = \\left(\\frac{E}{\\sqrt2}, 0, \\frac{E}{\\sqrt2}\\right)$",
+  "Déterminer la nouvelle direction et la nouvelle norme de l'accélération de l'électron",
+  "Le champ électrique est maintenant $\\mathbf{E} = \\mathbf{0}$ et il est remplacé par un champ magnétique $\\mathbf{B} = (B, 0, 0)$",
+  "Montrer que\n$$\\frac{dk_x}{dt} = 0;\\quad \\frac{dk_y}{dt} = -\\omega_1dk_z;\\quad \\frac{dk_z}{dt} = \\omega_2dk_y$$\net déterminer $\\omega_1$ et $\\omega_2$",
+  "Montrer à partir du résultat de d) que l'électron oscille dans un plan perpendiculaire à $\\mathbf{B}$ et déterminer la fréquence de l'oscillation."
+ ]
+}

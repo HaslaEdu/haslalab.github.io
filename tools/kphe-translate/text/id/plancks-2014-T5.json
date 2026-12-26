@@ -1,0 +1,12 @@
+{
+ "5": [
+  "Salah satu teknik penting dalam fisika eksperimental modern adalah pendinginan dan penjebakan dengan laser. Dalam latihan ini, kita akan melihat bagaimana pendinginan laser bekerja.\n\nKita perlakukan atom sebagai sistem dua tingkat, dengan keadaan dasar $|g\\rangle$ dan keadaan tereksitasi $|e\\rangle$. Kita tuliskan selisih energi antara keadaan dasar dan keadaan tereksitasi sebagai $E_e - E_g = \\hbar\\omega_{eg}$ dengan $\\omega_{eg}$ frekuensi transisi. Kita ambil umur hidup keadaan tereksitasi sebesar $1/\\gamma$. Berkas laser memiliki intensitas $I$ dan frekuensi $\\omega$. Kita definisikan detuning (penyimpangan frekuensi) laser terhadap frekuensi transisi atom sebagai $\\delta = \\omega_{eg} - \\omega$. Intensitas sering dituliskan dalam parameter saturasi $s_0$ dan intensitas saturasi $I_s$, yang merupakan sifat atom, sebagai $I = s_0 I_s$. Dengan notasi ini, peluang atom berada dalam keadaan tereksitasi ketika laser beresonansi (*yaitu* $\\delta = 0$) dapat dituliskan sebagai\n\n$$P_e = \\frac{1}{2}\\frac{s_0}{1 + s_0} \\tag{6}$$\n\nDalam kasus laser tidak beresonansi, kita ganti $s_0$ dengan $s = s_0/(1 + 4(\\delta/\\gamma)^2)$.",
+  "Dalam kasus laser beresonansi, dan dalam limit $s_0 \\to \\infty$, berapakah laju atom menghamburkan foton?",
+  "Dalam kasus ini, berapakah gaya yang bekerja pada atom yang dirata-ratakan atas banyak peristiwa hamburan foton?",
+  "Berapakah gaya pada atom ketika $s_0 \\ll 1$ dan $\\delta = 0$?",
+  "Sekarang turunkan gaya untuk kasus $\\delta \\neq 0$. Izinkan atom memiliki kecepatan $\\mathbf{v}$. Buatlah sketsa gaya sebagai fungsi $\\mathbf{v}$ untuk kasus $\\delta < 0$ dan kasus $\\delta > 0$.",
+  "Sekarang anggap terdapat berkas laser identik yang merambat berlawanan arah dengan berkas laser semula. Turunkan gayanya. Anda boleh mengabaikan efek interferensi antara kedua berkas.\nSekali lagi, buatlah sketsa gaya sebagai fungsi $\\mathbf{v}$ untuk kasus $\\delta < 0$ dan kasus $\\delta > 0$.",
+  "Ekspansikan rumus yang Anda peroleh pada [5] untuk $\\mathbf{v}$ kecil, sehingga Anda memperoleh gaya yang linear terhadap $\\mathbf{v}$. Gaya jenis apakah ini?",
+  "Sekarang kita masukkan beberapa angka untuk Rubidium-87. Frekuensi transisi Rubidium adalah $\\omega = 2\\pi\\cdot 384\\ \\mathrm{THz}$ dan lebar garisnya $\\gamma = 2\\pi\\cdot 6\\ \\mathrm{MHz}$. Hitunglah gaya pada atom dalam limit latihan [2] dan tentukan percepatan yang dihasilkan. Nyatakan percepatan tersebut dalam percepatan gravitasi bumi $g$."
+ ]
+}

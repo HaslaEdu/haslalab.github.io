@@ -1,0 +1,35 @@
+{
+ "1": [
+  "Di atas permukaan horizontal, di titik $O$, ditahan sebuah keping bermassa $m$; keping itu diikatkan pada dua karet tak bermassa yang dimasukkan melalui cincin-cincin licin $B$ dan $C$ yang dipasang tetap pada permukaan ini. Ujung-ujung lain karet itu dipasang tetap di titik $A$ dan $D$, dengan $AB = CD = L$, $BC = 2L$, $BO = CO = L\\sqrt{2}$ (Gambar 1). Panjang kedua karet dalam keadaan tidak teregang adalah $L$, dan konstanta kekakuannya $k_{OBA} = k$, $k_{OCD} = 3k$, dengan $k$ besaran yang diketahui. Koefisien gesekan keping dengan permukaan adalah $\\mu$, dan karet-karet tidak menyentuh permukaan. Percepatan jatuh bebas adalah $g$. Keping dilepaskan.\n{{fig:fig1}}",
+  "Tentukan kelajuan maksimum $v_{max}$ keping selama gerak selanjutnya.",
+  "Tentukan waktu $\\tau$ sejak awal gerak sampai saat kelajuan maksimum tercapai."
+ ],
+ "2": [
+  "Pada dinding ujung sebuah silinder berpiston yang terisolasi termal terdapat sebuah katup (Gambar 2) yang menutup lubang kecil; katup itu terbuka dan mulai memasukkan udara dari luar ke dalam silinder ketika beda tekanan mencapai $\\Delta p = p_0/3$ ($p_0$ adalah tekanan atmosfer). Katup tidak membiarkan udara keluar dari silinder. Pada saat awal piston menempel pada ujung silinder, dan di dalamnya tidak ada udara.\n{{fig:fig2}}\n\nPada kasus pertama silinder diisi udara sampai volume $V_0$ dengan menggerakkan piston perlahan-lahan, setelah itu piston dihentikan lalu dilepaskan.",
+  "Tentukan suhu udara di dalam silinder $T_1$ pada saat piston berhenti pada volume $V_0$, dan juga suhu $T_2$ setelah piston dilepaskan dan berhenti bergerak.",
+  "Pada kasus kedua piston digerakkan secara tiba-tiba ke posisi ketika volume di bawah piston adalah $V_0$, sehingga udara tidak sempat masuk ke dalam silinder melalui katup. Piston ditahan tetap pada posisi ini, kemudian ditunggu sampai silinder terisi udara, dan, seperti pada kasus pertama, piston dilepaskan.",
+  "Untuk kasus ini juga, tentukan suhu udara di dalam silinder $T'_1$ setelah piston berhenti dan silinder terisi udara, dan suhu $T'_2$ setelah piston dilepaskan dan berhenti bergerak. Anggap pengisian silinder dengan udara berlangsung kuasistatik, dan katup menutup seketika begitu beda tekanan menjadi lebih kecil daripada nilai ambang.",
+  "Di luar silinder terdapat udara pada tekanan atmosfer dan suhu $T_0$. Gesekan piston dengan dinding, massa piston, dan pertukaran kalor udara dengan piston dan dinding silinder dapat diabaikan. Udara dapat dianggap sebagai gas ideal diatomik. Setelah piston dilepaskan, katup tetap tertutup sepanjang waktu."
+ ],
+ "3": [
+  "Sebuah tabung dielektrik panjang berdinding tipis berjari-jari $R$, bermuatan merata dengan rapat muatan permukaan $\\sigma$, dipasang tetap secara horizontal dalam medan gravitasi $g$. Seutas benang tak bermassa, tidak dapat mulur, dan nonkonduktor sepanjang $R$ diikatkan salah satu ujungnya pada titik teratas tabung; pada ujung lain benang terdapat sebuah bola kecil bermuatan bermassa $m$. Tanda muatan bola dan tabung sama. Bola mula-mula ditahan sehingga benang kendur, lalu dilepaskan. Setelah beberapa waktu gerak berhenti, dan benang berbentuk ruas garis lurus yang tegak lurus terhadap sumbu silinder.\n{{fig:fig3}}",
+  "Nilai-nilai berapa saja yang dapat dimiliki muatan bola $q$?",
+  "Tentukan tegangan benang untuk nilai-nilai muatan yang diperoleh pada bagian pertama, dan gambarkan grafik ketergantungan $T(q)$ ini, dengan menunjukkan titik-titik dan ruas-ruas karakteristiknya.",
+  "Misalkan besar muatan bola adalah $|q|$, dengan $|q| > 2\\varepsilon_0 mg/|\\sigma|$. Tentukan periode osilasi harmonik kecil bola pada bidang gambar."
+ ],
+ "4": [
+  "Sebuah solenoida setengah tak berhingga dengan jari-jari lilitan $r$ dan kerapatan lilitan $n$ (jumlah lilitan per satuan panjang) diletakkan sesumbu dengan sebuah cincin superkonduktor berbentuk lingkaran berjari-jari $R$ sedemikian sehingga ujungnya terletak pada bidang cincin. Diketahui bahwa $r \\ll R$. Mula-mula tidak ada arus dalam cincin. Induktansi cincin adalah $L$. Arus dalam solenoida dinaikkan perlahan-lahan dari nol sampai $I$ lalu dijaga konstan. Kabel-kabel yang mengalirkan arus ke solenoida diatur sedemikian sehingga medan magnetnya dan interaksinya dengan elemen-elemen lain dapat diabaikan. Misalkan sumbu $x$ berarah seperti ditunjukkan pada gambar.\n{{fig:fig4}}",
+  "Titik $A$ dan $C$ terletak pada bidang cincin pada jarak berturut-turut $r/3$ dan $3r$ dari sumbu simetri sistem. Tentukan proyeksi $B_{Ax}$ dan $B_{Cx}$ induksi medan magnet yang dihasilkan solenoida berturut-turut di titik $A$ dan $C$.",
+  "Tentukan arus $I_{\\text{в}}$ dalam cincin. Tunjukkan arahnya.",
+  "Tentukan besar dan arah gaya interaksi magnetik yang dikerjakan cincin pada solenoida.",
+  "Catatan: untuk solenoida tak berhingga medan di dalam solenoida homogen, vektor induksi magnet sejajar dengan sumbu, dan besarnya diberikan oleh $B_0 = \\mu_0 nI$. Di luar solenoida tak berhingga $\\vec B = 0$."
+ ],
+ "5": [
+  "Tinjau sebuah elemen nonlinear (Gambar 5) sedemikian sehingga, ketika arus mengalir melaluinya dalam arah dari $A$ ke $B$, ketergantungan tegangan $U_{AB}$ terhadap arus $I$ dinyatakan oleh rumus\n$$U_{AB} = U_1 + \\frac{A}{I},$$\ndengan $U_1 > 0$ dan $A > 0$.\n{{fig:fig5a}}\n\nJika arus yang melalui elemen nol, tegangan padanya dapat bernilai berapa saja. Arus tidak dapat mengalir dalam arah sebaliknya. Gambar 6 menunjukkan secara kualitatif karakteristik arus–tegangan elemen nonlinear. Dalam soal ini ditinjau dua rangkaian listrik yang mengandung elemen nonlinear ini.\n{{fig:fig5b}}\n\nBagian 1. Rangkaian listrik yang diagramnya ditunjukkan pada Gambar 7 terdiri dari sumber tegangan searah dengan hambatan dalam yang sangat kecil sehingga dapat diabaikan, sebuah resistor berhambatan $R$, dan elemen nonlinear dengan parameter yang diketahui $U_1$ dan $A$.",
+  "Untuk nilai tegangan sumber $U_0$ berapa saja arus listrik tunak dapat mengalir dalam rangkaian?\n{{fig:fig5c}}\n{{fig:fig5d}}",
+  "Bagian 2. Rangkaian listrik yang diagramnya ditunjukkan pada Gambar 8 terdiri dari sumber tegangan searah $U_0$ dengan hambatan dalam yang sangat kecil sehingga dapat diabaikan, sebuah resistor berhambatan $R$, sebuah kapasitor berkapasitas $C = 10\\ \\mathrm{mF}$, dan elemen nonlinear dengan $U_1 = 2\\ \\mathrm{V}$.\n\nMula-mula kapasitor tidak bermuatan. Kemudian, akibat suatu aksi luar yang singkat, arus listrik mulai mengalir dalam rangkaian. Gambar 9 di bawah (dan, dalam skala yang diperbesar, pada lembar terpisah) menunjukkan grafik tegangan pada kapasitor $U_C$ terhadap arus dalam rangkaian $I$.\n{{fig:fig5e}}\n\nTitik 1 bersesuaian dengan saat arus mulai mengalir, titik 2 dengan tercapainya tegangan maksimum pada kapasitor, dan garis putus-putus 23 dengan berhentinya arus dalam rangkaian.",
+  "Tentukan $U_0$, $R$, dan $A$.",
+  "Tentukan jumlah kalor $Q_R$ yang dilepaskan pada resistor selama seluruh waktu arus mengalir dalam rangkaian.",
+  "Tentukan waktu $\\tau$ selama arus mengalir dalam rangkaian."
+ ]
+}

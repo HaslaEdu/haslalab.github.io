@@ -1,0 +1,13 @@
+{
+ "6": [
+  "En 1935 el físico japonés Hideki Yukawa propuso que un potencial central fuertemente atractivo liga el protón y el neutrón, con la energía potencial asociada $U(r)$, donde\n\n$$U(r) = -g^2\\frac{e^{-r/\\lambda}}{r}$$\n\ndonde $\\lambda = \\hbar/m_\\pi c$, siendo $m_\\pi$ la masa del pion $= 138.00\\ \\mathrm{MeV/c^2}$, y $r$ es la distancia entre los nucleones. Aquí $g^2$ es la constante de la fuerza nuclear. Nuestra tarea es determinar el valor numérico de la constante de la fuerza nuclear $g^2$. Por simplicidad suponemos que el protón y el neutrón del deuterón tienen masas iguales, $m_{\\mathrm{p}} = m_{\\mathrm{n}} = m = 938.00\\ \\mathrm{MeV/c^2}$. Aquí los subíndices n, p se refieren al neutrón y al protón respectivamente (véase la figura siguiente). Describen un movimiento circular bajo la influencia de $U(r)$ alrededor de su centro de masas (CM), y su energía de enlace en el estado fundamental ($E_b$) es $2.22\\ \\mathrm{MeV}$.\n\nEste problema de dos masas puede reducirse al de una sola masa, la masa efectiva $\\mu = m_{\\mathrm{p}}/2$, en el sistema CM, con velocidad $\\bar{v} = \\bar{v}_{\\mathrm{n}} - \\bar{v}_{\\mathrm{p}}$, donde $|\\bar{v}_{\\mathrm{n}}| = |\\bar{v}_{\\mathrm{p}}|$. El momento angular **total** del par n-p está cuantizado según la fórmula de cuantización de Bohr.\n{{fig:fig6}}\n\nEn lo que sigue, exprese los valores numéricos de la energía en MeV ($1\\ \\mathrm{MeV} = 1.6\\times 10^{-13}\\ \\mathrm{J}$), las longitudes en fm ($1\\ \\mathrm{fm} = 10^{-15}\\ \\mathrm{m}$), las masas en $\\mathrm{MeV/c^2}$ y las magnitudes relacionadas en función de estas.",
+  "Calcule $\\lambda$.",
+  "Escriba la energía total $E$ del deuterón en función de $\\{\\mu, r\\}$ y las magnitudes pertinentes.",
+  "Relacione la fuerza centrípeta sobre $\\mu$ con $U(r)$.",
+  "Escriba la magnitud del momento angular total $L$ respecto del CM.",
+  "Obtenga la expresión del $n$-ésimo nivel de energía ($E_n$) del deuterón en función de $g^2$ y $r_n$, donde $r_n$ es el radio de la órbita circular correspondiente.",
+  "Considere el estado fundamental del deuterón ($n = 1$). Defina $x_1 = r_1/\\lambda$. Aquí $r_1$ es el radio de la primera órbita del deuterón. Obtenga una ecuación polinómica en $x_1$ que contenga solo constantes fundamentales y $E_b$.",
+  "Estime numéricamente $x_1$. Calcule también el radio de la primera órbita, es decir, $r_1$.",
+  "Obtenga numéricamente la constante de la fuerza nuclear $g^2$ en unidades de $\\mathrm{MeV\\cdot fm}$."
+ ]
+}

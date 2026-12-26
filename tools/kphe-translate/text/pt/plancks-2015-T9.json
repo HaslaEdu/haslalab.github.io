@@ -1,0 +1,14 @@
+{
+ "9": [
+  "O estado quântico da luz é descrito quantizando-se a oscilação harmônica dos campos $E$ e $B$, o que resulta em um conjunto de operadores de criação (levantamento) e de aniquilação (abaixamento) $a^\\dagger$ e $a$, em que cada excitação corresponde a um fóton.\nNeste exercício vamos considerar o efeito de um divisor de feixe (por exemplo, um pedaço de vidro parcialmente refletor) sobre esse estado da luz. Consideramos o caso mais simples, em que há duas faces de entrada e duas faces de saída. Uma imagem de tal divisor de feixe é mostrada abaixo.\n\n{{fig:fig9}}\n\nDenotamos o estado na entrada do divisor de feixe por $\\Psi = |n_1, n_2\\rangle$, em que os índices se referem às duas faces de entrada do divisor de feixe. A ação do divisor de feixe é descrita por uma transformação dos operadores\n\n$$a_1^\\dagger \\to \\cos\\theta a_1'^\\dagger + i\\sin\\theta a_2'^\\dagger, \\qquad a_2^\\dagger \\to i\\sin\\theta a_1'^\\dagger + \\cos\\theta a_2'^\\dagger$$\n\nem que os operadores com linha atuam nos modos de *saída* do divisor de feixe, como definido na figura 1.",
+  "Verifique que essa transformação de operadores é unitária. A que exigência física isso corresponde?",
+  "Por que é necessário que o número de portas de entrada seja igual ao número de portas de saída? Que grandeza física $\\theta$ representa?",
+  "Consideramos agora o estado de entrada $|1, 0\\rangle$.",
+  "Usando as relações dadas acima, calcule o estado após o divisor de feixe. Qual é a probabilidade de encontrar o fóton em cada uma das faces de saída?",
+  "Consideramos agora o estado de entrada $|1, 1\\rangle$.",
+  "Usando as relações dadas acima, calcule o estado após o divisor de feixe.",
+  "O que acontece quando $\\theta = \\pi/4$? À luz desse resultado, você concorda com a afirmação de Paul Dirac, de 1923, de que os fótons só podem interferir consigo mesmos? Justifique sua resposta.",
+  "Estivemos — sem lhe dizer — considerando o caso bastante particular de fótons *idênticos*. Nos experimentos, porém, os fótons podem diferir uns dos outros de muitas maneiras: comprimento de onda, perfil temporal, perfil espacial etc.",
+  "Como mudaria o resultado do experimento descrito em 4 se os fótons *não* fossem idênticos? Considere o caso de dois fótons que diferem no comprimento de onda, chamados de vermelho e azul por simplicidade.\nDica: nesse caso, os operadores de criação devem ser indexados pela propriedade do fóton."
+ ]
+}

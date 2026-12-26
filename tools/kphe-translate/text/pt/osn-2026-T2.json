@@ -1,0 +1,42 @@
+{
+ "1": [
+  "**Corda em catenária**\n\nUma corda homogênea de massa $m$ e massa por unidade de comprimento $\\lambda$ tem sua extremidade inferior amarrada a uma parede, enquanto a outra extremidade está presa a um pequeno anel enfiado em um trilho horizontal (figura da esquerda). A extremidade superior é deslocada lentamente para a direita até que, em certo instante, a extremidade inferior da corda fica exatamente horizontal; nesse instante, o ângulo entre a extremidade superior da corda e o trilho é $\\alpha$ (figura da direita). A aceleração da gravidade é $g$.\n{{fig:fig1}}",
+  "Desenhe o diagrama das forças que atuam sobre a corda e determine a tensão na extremidade inferior da corda nessa situação.",
+  "Determine quanto a extremidade superior da corda foi deslocada.",
+  "Determine a equação da curva formada pela corda. Tome a origem das coordenadas na extremidade inferior da corda.",
+  "Agora há uma conta que pode se mover sem atrito ao longo da corda. Suponha que a massa da conta seja muito menor que a massa da corda. Inicialmente, a conta está na extremidade inferior da corda e recebe certa velocidade inicial.",
+  "Determine a velocidade inicial mínima da conta para que ela chegue à extremidade superior da corda.",
+  "A extremidade superior da corda é novamente deslocada lentamente para a direita até que, em certo instante, a corda se rompe quando sua tensão se torna muito grande.",
+  "Determine as coordenadas do centro de massa da corda."
+ ],
+ "2": [
+  "**Caminhão de areia**\n\nUm caminhão de areia com massa total inicial $M$ quebrou e é rebocado por um guincho com uma força de tração constante $F$. Durante o reboque, a areia cai lentamente do caminhão a uma taxa de massa constante $r$. A massa do caminhão sem areia é $M_0 = M/2$. Despreze o atrito com a estrada e considere muito pequena a altura de onde a areia cai, de modo que a velocidade vertical da areia possa ser desprezada. Tome $t = 0$ como o instante em que o reboque começa.\n{{fig:fig2}}\nDetermine:",
+  "a velocidade do caminhão em função da massa do caminhão, $v(m)$, enquanto ainda resta areia,",
+  "a distância percorrida pelo caminhão em função do tempo, $x(t)$, enquanto ainda resta areia,",
+  "a energia cinética total de toda a areia que caiu na estrada,",
+  "a distância percorrida pelo caminhão em função do tempo, $x(t)$, depois que a areia acabou."
+ ],
+ "3": [
+  "**Sistema massa–mola dentro de um tubo cilíndrico**\n\nUm tubo cilíndrico oco e fino de massa $M$ e comprimento total $2L$ está sobre um piso horizontal liso. Dentro do tubo há dois corpos idênticos $m$ ligados por uma mola de constante $k$ e comprimento natural $2r_0$, onde $r_0 < L$. Os corpos podem se mover dentro do tubo sem atrito. Inicialmente, os dois corpos são colocados simetricamente a uma distância $r_0$ do ponto médio $O$ do tubo. O tubo recebe então uma velocidade angular inicial $\\omega_0$ em torno do eixo vertical que passa pelo ponto $O$. Os dois corpos são então liberados simultaneamente, em repouso em relação ao tubo. Suponha que o sistema permaneça sempre simétrico em relação ao ponto $O$ durante o movimento.\n{{fig:fig3}}",
+  "Quando os dois corpos se movem radialmente para fora, a velocidade angular do sistema muda. Determine a velocidade angular $\\omega$ do sistema em função da distância $r$ dos corpos ao ponto $O$.",
+  "Determine a velocidade angular inicial máxima $\\omega_{0,maks}$ para a qual os dois corpos não saem do tubo.",
+  "Se $\\omega_0 < \\omega_{0,maks}$, os corpos acabam oscilando em torno de um raio de equilíbrio $r_s$. Determine a equação que $r_s$ deve satisfazer.",
+  "Determine a frequência angular $\\Omega$ do corpo $m$ se ele executa pequenas oscilações radiais em torno do raio de equilíbrio $r_s$. Expresse sua resposta em termos de $r_s$ e das demais grandezas conhecidas acima."
+ ],
+ "4": [
+  "**Duas partículas ligadas por uma haste em uma pista de um quarto de círculo**\n\nUm sistema é formado por duas partículas de massas $m_A = m$ e $m_B = \\beta m$, ligadas por uma haste rígida de massa $M = \\gamma m$ e comprimento $L$. O sistema é liberado da posição mostrada na figura e pode deslizar ao longo de uma pista circular lisa de raio $R$. A aceleração da gravidade é $g$, e $\\lambda = L/R$ e $\\sigma = 1 + \\beta + \\gamma$.\n{{fig:fig4}}",
+  "Desenhe o diagrama de corpo livre do sistema quando a partícula $B$ está prestes a deixar a pista. Identifique cada força no diagrama.",
+  "Determine o momento de inércia do sistema em relação ao seu centro de massa, $I_{PM}$, e o momento de inércia do sistema em relação ao ponto $O$, $I_O$. Expresse suas respostas em termos de $m$, $L$, $\\beta$, $\\gamma$ e $\\lambda$.",
+  "Determine a velocidade angular do sistema, $\\omega_1$, quando a partícula $B$ está prestes a deixar a pista. Expresse sua resposta em termos de $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ e $R$.",
+  "Suponha $L \\ll R$. Determine a velocidade angular do item (c), $\\omega_1$, até primeira ordem em $L/R$.",
+  "Depois que a partícula $B$ deixa a pista, a partícula $A$ ainda se move na pista circular lisa antes de finalmente também deixar a pista.",
+  "Até primeira ordem em $L/R$, determine a velocidade angular do sistema quando a partícula $A$ está prestes a deixar a pista, $\\omega_2$. Expresse sua resposta em termos de $m$, $g$, $\\lambda$, $\\beta$, $\\gamma$, $\\sigma$ e $R$."
+ ],
+ "5": [
+  "**Estrutura e gravidade de um protoplaneta**\n\nConsidere um protoplaneta recém-formado de massa total $M$, raio $R$ e densidade uniforme $\\rho$. Para entender a evolução térmica e a estabilidade mecânica do planeta, faça uma análise aprofundada de sua energia, pressão e anomalias estruturais internas por meio das seguintes questões:",
+  "A partir de uma avaliação da energia potencial gravitacional total liberada durante a acreção do planeta, determine a energia necessária para formar o planeta na forma de:\n(i) uma casca esférica fina (tome massa $M$ e raio $R$,\n(ii) uma esfera maciça uniforme/homogênea (tome massa $M$) e raio $R$).",
+  "Usando o princípio do equilíbrio hidrostático, determine a pressão $p$ dentro do planeta de esfera maciça ($r < R$) em função da distância $r$ ao seu centro.",
+  "Usando o modelo de esfera uniforme da resposta (b), estime a pressão no centro da Terra (com $M \\approx 5.97\\times 10^{24}\\ \\mathrm{kg}$ e $R \\approx 6370\\ \\mathrm{km}$). Explique por que esse valor difere da pressão real no centro da Terra, que é $\\approx 3.6\\ \\mathrm{Mbar}$.",
+  "Suponha que, enquanto o planeta esfria, se forme uma cavidade esférica dentro dele. O centro da cavidade está a uma distância $\\ell$ do centro do planeta. Se a densidade da rocha do planeta for considerada uniforme (homogênea), $\\rho$, determine o valor e a natureza do campo gravitacional $\\vec g$ dentro da cavidade."
+ ]
+}

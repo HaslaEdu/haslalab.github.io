@@ -1,0 +1,14 @@
+{
+ "9": [
+  "El estado cuántico de la luz se describe cuantizando la oscilación armónica de los campos $E$ y $B$, lo que da lugar a un conjunto de operadores de creación (subida) y de aniquilación (bajada) $a^\\dagger$ y $a$, donde cada excitación corresponde a un fotón.\nEn este ejercicio consideraremos el efecto de un divisor de haz (p. ej., una pieza de vidrio parcialmente reflectante) sobre un estado de la luz de este tipo. Consideramos el caso más sencillo, en el que hay dos caras de entrada y dos caras de salida. A continuación se muestra una imagen de un divisor de haz de este tipo.\n\n{{fig:fig9}}\n\nDenotamos el estado a la entrada del divisor de haz como $\\Psi = |n_1, n_2\\rangle$, donde los índices se refieren a las dos caras de entrada del divisor de haz. La acción del divisor de haz se describe mediante una transformación de los operadores\n\n$$a_1^\\dagger \\to \\cos\\theta a_1'^\\dagger + i\\sin\\theta a_2'^\\dagger, \\qquad a_2^\\dagger \\to i\\sin\\theta a_1'^\\dagger + \\cos\\theta a_2'^\\dagger$$\n\ndonde los operadores primados actúan sobre los modos de *salida* del divisor de haz, tal como se definen en la figura 1.",
+  "Verifica que esta transformación de operadores es unitaria. ¿A qué requisito físico corresponde esto?",
+  "¿Por qué es necesario que el número de puertos de entrada sea igual al número de puertos de salida? ¿Qué magnitud física representa $\\theta$?",
+  "Consideramos ahora el estado de entrada $|1, 0\\rangle$.",
+  "Usando las relaciones dadas arriba, calcula el estado después del divisor de haz. ¿Cuál es la probabilidad de encontrar el fotón en cada una de las caras de salida?",
+  "Consideramos ahora el estado de entrada $|1, 1\\rangle$.",
+  "Usando las relaciones dadas arriba, calcula el estado después del divisor de haz.",
+  "¿Qué ocurre cuando $\\theta = \\pi/4$? A la luz de este resultado, ¿estás de acuerdo con la afirmación de Paul Dirac de 1923 de que los fotones solo pueden interferir consigo mismos? Justifica tu respuesta.",
+  "Hemos estado considerando, sin decírtelo, el caso bastante particular de fotones *idénticos*. Sin embargo, en los experimentos los fotones pueden diferir entre sí de muchas maneras: longitud de onda, perfil temporal, perfil espacial, etcétera.",
+  "¿Cómo cambiaría el resultado del experimento descrito en 4 si los fotones *no* fueran idénticos? Considera el caso de dos fotones que difieren en su longitud de onda, llamados rojo y azul para simplificar.\nPista: en este caso, los operadores de creación deben llevar como índice la propiedad del fotón."
+ ]
+}

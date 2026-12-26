@@ -1,0 +1,5 @@
+{
+ "5": [
+  "Dans un système écologique aux ressources limitées, une population d'organismes ne peut pas croître indéfiniment (comme des bactéries de laboratoire se développant dans un tube de culture). Le taux de croissance effectif $g$ (qui inclut les contributions des naissances et des décès) dépend de la quantité instantanée de ressources $R(t)$ ; dans ce problème, nous considérerons le cas simple d'une dépendance linéaire :\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}N = g(R)N = \\alpha R N\\ ,$$\noù $N(t)$ est la taille de la population à l'instant $t$. Les ressources sont consommées à un débit constant $\\beta$ par chaque organisme :\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}R = -\\beta N\\ .$$\nInitialement, la quantité totale de ressources est $R_0$ et la taille de la population est $N_0$. Sachant que $\\alpha = 10^{-9}$ unité-de-ressource$^{-1}$ $\\mathrm{s}^{-1}$, $\\beta = 1$ unité-de-ressource/s, $R_0 = 10^6$ unités-de-ressource et $N_0 = 1$ cellule, déterminez le temps total écoulé entre le début et le moment où toutes les ressources sont épuisées (en heures)."
+ ]
+}

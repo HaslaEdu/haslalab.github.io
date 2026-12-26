@@ -1,0 +1,36 @@
+{
+ "1": [
+  "Nhà thực nghiệm Glitch quyết định học chơi trò khúc côn cầu trên bàn hơi (air hockey). Anh mua đầy đủ dụng cụ cần thiết và bắt đầu tập luyện. Tuy nhiên, anh ngạc nhiên nhận ra rằng sau khi đánh quả bóng đĩa, quỹ đạo của nó thường lệch khỏi đường thẳng.\n\nGlitch quyết định tìm hiểu nguyên nhân và phát hiện ra một chỗ biến dạng trên mặt phẳng nằm ngang của sân chơi: ở một phần của sân có một chỗ lõm (ổ gà) hình tròn đối xứng trục, bán kính $R$, có mép trơn nhẵn và đáy nằm ngang (xem hình).\n{{fig:fig1a}}\n\nNhà thực nghiệm quyết định phân tích xem quả bóng đĩa bị dịch chuyển như thế nào khi đi qua ổ gà. Để làm điều đó, anh đánh quả bóng đĩa theo phương vuông góc với trục $OX$ (xem hình) từ những vị trí ban đầu khác nhau có tọa độ $x_0$ và đo tọa độ $x_1$ tại đó quả bóng đĩa ra khỏi ổ gà.\n{{fig:fig1b}}\n\nKết quả là anh thu được các điểm thực nghiệm sau:\n{{fig:fig1c}}\n\nTốc độ ban đầu của tất cả các quả bóng đĩa được đánh đi là $v_1$, gia tốc rơi tự do là $g$. Không có ma sát.",
+  "Xác định độ sâu của ổ gà.",
+  "Xác định xem với độ sâu nào của ổ gà thì Glitch luôn đánh trúng khung thành khi đánh quả bóng đĩa từ những điểm có tọa độ ban đầu $|x_0| \\ll R$.",
+  "Chú ý\n\n- Coi rằng hình chiếu của các phần dốc của ổ gà (\"thành\" của nó) lên mặt phẳng nằm ngang nhỏ hơn nhiều so với bán kính của ổ gà, và quả bóng đĩa không bao giờ rời khỏi mặt sân và có thể coi là chất điểm.\n- Vị trí của khung thành được chỉ ra trên hình. Coi rằng kích thước của nó nhỏ.\n- Để dựng hình và để thu được các giá trị số cần cho lời giải, hãy dùng đồ thị được vẽ trên tờ giấy riêng.\n- Đừng quên nộp tờ giấy này cùng với các tờ khác."
+ ],
+ "2": [
+  "Một khí lí tưởng lưỡng nguyên tử thực hiện một quá trình tuần hoàn gồm bốn giai đoạn liên tiếp: $1-2$, $2-3$, $3-4$ và $4-1$. Gọi $p$, $V$ và $n$ là áp suất, thể tích và mật độ phân tử của khí, còn $p_0$, $V_0$ và $n_0$ là những hằng số nào đó, với $n_0V_0 = N_0$, trong đó $N_0$ là số phân tử khí không đổi.\n\nNếu vẽ chu trình này trên giản đồ trạng thái trong hệ tọa độ $p/p_0$ (tung độ) và $V/V_0$ (hoành độ), thì các giai đoạn $1-2$ và $3-4$ là những đoạn thẳng nằm trên các đường thẳng đi qua gốc tọa độ. Điểm 2 có tung độ lớn nhất trong chu trình, và giai đoạn $4-1$ chứa điểm có tọa độ $(1,1)$. Góc nghiêng của các giai đoạn $1-2$ và $3-4$ so với trục hoành khác nhau một lượng $\\alpha$. Tỉ lệ xích của các trục trên đồ thị là như nhau.\n\nNếu vẽ cùng chu trình đó trên giản đồ trạng thái trong hệ tọa độ $p/p_0$ (tung độ) và $n/n_0$ (hoành độ), thì bây giờ các giai đoạn $2-3$ và $4-1$ là những đoạn thẳng nằm trên các đường thẳng đi qua gốc tọa độ. Tỉ lệ xích của các trục trên đồ thị này cũng như nhau.\n\nBiết rằng hiệu suất của chu trình động cơ nhiệt lí tưởng hoạt động giữa nhiệt độ cực đại và cực tiểu đạt được trong chu trình này là $\\eta_K = 0.5$.",
+  "Tìm góc nghiêng của các đường thẳng chứa các đoạn $2-3$ và $4-1$ trên giản đồ trạng thái trong hệ tọa độ $p/p_0 - n/n_0$.",
+  "Vẽ (định tính) chu trình đang xét trên giản đồ trạng thái trong hệ tọa độ $n/n_0$ (tung độ) và $T/T_0$ (hoành độ), trong đó $T$ là nhiệt độ tuyệt đối và $p_0 = n_0kT_0$. Đánh dấu (các) điểm đã biết và các giá trị trên đồ thị.",
+  "Hiệu suất của chu trình này có thể nhận những giá trị nào?",
+  "Tìm khoảng giá trị có thể của hiệu suất với góc $\\alpha = \\pi/3$.",
+  "Tìm khoảng giá trị có thể của hiệu suất với góc $\\alpha = \\pi/6$."
+ ],
+ "3": [
+  "Trên trục của một hốc hình trụ vô hạn bán kính $R$ có thành dẫn điện có một lưỡng cực điện gồm các điện tích $q$ và $-q$ với cánh tay đòn $l$. Ở khoảng cách $L$ tính từ nó, cũng trên trục, có một điện tích $Q$. Ở đây $l \\ll R, L$. Điện tích $Q$ chịu tác dụng của một lực $F_Q$. Người ta quay lưỡng cực điện trong hệ này một góc $90^\\circ$ sao cho trục của hốc trở thành đường trung trực của cánh tay đòn lưỡng cực, và khoảng cách đến điện tích không đổi. Khi đó lưỡng cực chịu tác dụng của một lực $F_D$.\n{{fig:fig3}}",
+  "Tìm tỉ số $\\dfrac{F_Q}{F_D}$."
+ ],
+ "4": [
+  "Trong một nửa không gian có một từ trường đều thẳng đứng với cảm ứng từ $B$. Một vòng mảnh cứng không dẫn điện, khối lượng $m$, bán kính $R$ nằm trên một mặt phẳng nằm ngang trơn nhẵn, tiếp xúc với biên của vùng có từ trường. Vòng được tích điện đều với mật độ điện tích dài $\\lambda$. Người ta truyền cho vòng một vận tốc ban đầu có vectơ nằm ngang và vuông góc với biên của vùng có từ trường; trước khi đi vào vùng có từ trường, vòng chuyển động tịnh tiến.\n{{fig:fig4}}",
+  "Giả sử vận tốc ban đầu của vòng là sao cho cuối cùng nó nằm hoàn toàn trong từ trường. Xác định tốc độ góc quay của vòng ngay sau thời điểm đó.",
+  "Xác định tốc độ ban đầu nhỏ nhất $v_{\\min}$ để vòng nằm hoàn toàn trong vùng có từ trường.",
+  "Bây giờ cho vòng một vận tốc $v_0 > v_{\\min}$.",
+  "Xác định góc $\\theta$ giữa vectơ vận tốc của tâm vòng và biên của vùng có từ trường ngay sau khi vòng đã vượt qua hoàn toàn biên.",
+  "Xác định khoảng cách lớn nhất $y_{\\max}$ tính từ biên mà tâm vòng sẽ đạt tới.",
+  "Chú ý. Khi giải bài toán, bạn có thể cần tích phân sau:\n$$\\int\\arccos z\\,dz = z\\arccos z - \\sqrt{1 - z^2} + \\mathrm{const}.$$"
+ ],
+ "5": [
+  "Máy đo RLC là một dụng cụ đo trực tiếp điện trở, độ tự cảm và điện dung. Nó chứa một máy phát điện áp hình sin và các vôn kế đo điện áp giữa hai cực của dụng cụ và trên một điện trở nối với một trong hai cực. Như vậy, dụng cụ xác định tỉ số giữa biên độ của dòng điện chạy qua nó và biên độ điện áp ở các đầu ra của nó. Từ các giá trị đo được này và tần số đã biết, giá trị của đại lượng cần đo (độ tự cảm, điện dung hoặc điện trở, tùy theo chế độ) được tính ra.\n{{fig:fig5}}\n\nNhà thực nghiệm Glitch lấy một cuộn cảm có độ tự cảm $L$ và một tụ điện có điện dung $C$. Trong thí nghiệm thứ nhất, anh mắc chúng nối tiếp, nối vào máy đo RLC và đọc số chỉ ở hai chế độ. Ở chế độ đo độ tự cảm, số chỉ là $L_1 = 6.20\\ \\mathrm{mH}$, và ở chế độ đo điện dung là $C_1 = 2.84\\ \\mathrm{\\mu F}$. Trong thí nghiệm thứ hai, các phần tử đó được mắc song song và nối vào cùng dụng cụ đó. Ở chế độ đo độ tự cảm, dụng cụ chỉ $L_2 = 21.3\\ \\mathrm{mH}$. Tần số trong tất cả các phép đo này là như nhau.",
+  "Máy đo RLC sẽ chỉ giá trị $C_2$ bằng bao nhiêu ở chế độ đo điện dung trong thí nghiệm thứ hai? Tìm công thức và giá trị số.",
+  "Độ tự cảm $L$ của cuộn cảm và điện dung $C$ của tụ điện mà Glitch đã dùng bằng bao nhiêu? Tìm công thức và giá trị số.",
+  "Bây giờ giả sử các phép đo được thực hiện với một cuộn cảm không lí tưởng có độ tự cảm $L = 10.0\\ \\mathrm{mH}$ và điện trở $R = 5.0\\ \\Omega$. Với những giá trị nào của tần số đo $f$ thì sai số của độ tự cảm do điện trở gây ra nhỏ hơn $0.1\\%$? Coi rằng một cuộn cảm thực có thể được biểu diễn như một cuộn cảm lí tưởng và một điện trở mắc nối tiếp.",
+  "Glitch mắc nối tiếp với cuộn cảm ở câu trước một tụ điện có điện dung $C = 1.00\\ \\mathrm{\\mu F}$. Nhà thực nghiệm đo độ tự cảm của mạch thu được bằng máy đo RLC trong dải tần số rộng nhất có thể. Vẽ đồ thị định tính của độ tự cảm đo được theo tần số. Chỉ ra các điểm đặc trưng và dáng điệu tiệm cận của độ tự cảm theo tần số trong giới hạn tần số thấp và tần số cao."
+ ]
+}

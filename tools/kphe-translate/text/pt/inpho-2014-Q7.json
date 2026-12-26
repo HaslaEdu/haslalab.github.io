@@ -1,0 +1,15 @@
+{
+ "7": [
+  "**Limite de fissão de Bohr-Wheeler:** Usando o modelo da gota líquida para o núcleo, Bohr e Wheeler estabeleceram em 1939 um limite natural para $Z^2/A$ acima do qual os núcleos são instáveis em relação à fissão espontânea, onde $Z$ e $A$ são, respectivamente, o número atômico e o número de núcleons. No problema a seguir, vamos estimar esse limite.\n\nConsidere o modelo da gota líquida de um núcleo, em que a energia total do núcleo é considerada a soma da energia de superfície $U_A$ e da energia eletrostática $U_E$. $U_A$ pode ser expressa como $U_A = a_S R^2$, onde $a_S$ é uma constante de proporcionalidade dimensional e $R$ é o raio do núcleo. No que segue, consideramos o núcleo esférico, com raio $R = r_0 A^{1/3}$, onde $r_0 = 1.2\\ \\mathrm{fm}$ ($1\\ \\mathrm{fm} = 10^{-15}\\ \\mathrm{m}$). Considere o caso de um núcleo de raio $R_0$, massa atômica $A$ e número atômico $Z$ que sofre uma reação de fissão e se divide em dois núcleos-filhos de raios $R_1$ e $R_2$, como mostra a figura abaixo. Definimos como $f$ a razão entre as massas dos produtos de fissão 1 e 2. Suponha que a densidade de massa e a densidade de carga dos núcleos-pai e filhos sejam iguais.\n{{fig:fig7}}",
+  "Estime a densidade de massa nuclear ($\\rho_n$) supondo $m_p = m_n$.",
+  "A soma das energias de superfície dos núcleos-filhos resultantes da fissão pode ser escrita como $U_A^{\\mathrm{d}} = a_S R_0^2 \\alpha$. Obtenha $\\alpha$ em função de $f$.",
+  "Obtenha a energia eletrostática total $U_E^{\\mathrm{p}}$ do núcleo-pai em função dos parâmetros dados e das constantes universais relevantes.",
+  "Calcule $U_E^{\\mathrm{p}}$ (em MeV) em função apenas de $Z$ e $A$.",
+  "Obtenha a energia eletrostática total $U_E^{\\mathrm{d}}$ dos núcleos-filhos imediatamente após a fissão, isto é, no instante mostrado na Fig. (b).",
+  "$U_E^{\\mathrm{d}}$ pode ser simplificada e escrita em função de $U_E^{\\mathrm{p}}$, isto é, em função da energia eletrostática do núcleo-pai, como $U_E^{\\mathrm{d}} = \\beta U_E^{\\mathrm{p}}$, onde $\\beta$ depende apenas de $f$. Obtenha $\\beta$.",
+  "**Cálculo da energia de superfície**\n\nA energia $Q$ liberada na fissão é descrita como a diferença de energia entre as situações mostradas na Fig. (a) e na Fig. (c), isto é, o núcleo-pai e os núcleos-produto separados por uma distância muito grande. Obtenha a expressão de $a_S$ em função de {$Q$ (em MeV), $Z$, $A$, $\\alpha$, $\\gamma$}, onde $A$ e $Z$ se referem ao núcleo-pai. Aqui, $\\gamma$ depende apenas de $f$.",
+  "Supondo que a expressão acima seja válida, calcule $a_S$ (em unidades de $\\mathrm{MeV/fm^2}$) para a seguinte reação, com valor de $Q$ igual a $173.2\\ \\mathrm{MeV}$:\n$${}^{1}_{0}n + {}^{235}_{92}\\mathrm{U} \\to {}^{141}_{56}\\mathrm{Ba} + {}^{92}_{36}\\mathrm{Kr} + 3\\left({}^{1}_{0}n\\right)$$",
+  "**Limite geral de $Z^2/A$**\n\nA condição para que ocorra a fissão pode ser expressa como $\\dfrac{Z^2}{A} > C$, onde $C$ depende de $a_S$ e $f$. Obtenha $C$.",
+  "Suponha que $a_S$ seja uma função constante de $f$; usando o valor de $a_S$ obtido no item f(ii), calcule o valor mínimo de $C$."
+ ]
+}

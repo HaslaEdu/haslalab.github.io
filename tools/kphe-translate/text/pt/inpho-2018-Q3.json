@@ -1,0 +1,9 @@
+{
+ "3": [
+  "Considere uma escada infinita de resistores. A corrente de entrada $I_0$ está indicada na figura.\n\n{{fig:fig3}}\n\n[Figura: os resistores horizontais são $r$ e os resistores verticais são $R$; $I_n$ é a corrente no $n$-ésimo resistor horizontal e $I'_n$ é a corrente que desce pelo resistor vertical que o segue.]",
+  "Encontre a resistência equivalente da escada.",
+  "Encontre a relação de recorrência obedecida pelas correntes nos resistores horizontais $r$. Você obterá uma relação em que $I_n$ estará relacionada a (possivelmente várias) correntes $I_i$, $i < n$, $n > 0$.",
+  "Resolva-a para o caso particular $R = r$ para obter $I_n$ e $I'_n$ como funções explícitas de $n$. Pode ser necessário fazer uma hipótese razoável sobre o comportamento de $I_n$ quando $n$ se torna grande.",
+  "Se a escada for cortada após o $N$-ésimo nó (de modo que $I_{N+1} = 0$), qual será a forma de $\\dfrac{I_n}{I_N}$ para $n \\le N$?"
+ ]
+}

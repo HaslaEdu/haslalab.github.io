@@ -1,0 +1,30 @@
+{
+ "1": [
+  "Un microphone placé au point $A$ d'une surface horizontale (voir la figure) a enregistré le signal d'un avion supersonique au bout d'une durée $t$ après le passage de l'avion au-dessus de ce point. Au bout d'une nouvelle durée $t$, le son a commencé à être enregistré par un microphone situé au point $B$.\n\nOn sait que le premier signal enregistré par le microphone $B$ a été émis par l'avion depuis le point $C$. L'avion se déplaçait uniformément en ligne droite dans le même plan vertical que les microphones.\n{{fig:fig1}}",
+  "À l'aide de constructions géométriques, reconstituez la trajectoire de vol de l'avion et déterminez ses positions aux instants où les signaux sonores ont été enregistrés par les microphones.\n\nRemarque. Les procédés standard de construction géométrique peuvent être considérés comme connus."
+ ],
+ "2": [
+  "Deux corps se trouvent sur une surface horizontale : une longue planche de hauteur $h$ et un cylindre homogène de rayon $R = 2h$, en contact l'un avec l'autre (voir la figure). La masse du cylindre est $M$. Les coefficients de frottement entre le cylindre et la surface, ainsi qu'entre les corps eux-mêmes, sont égaux à $\\mu$.\n{{fig:fig2}}\n\nLa planche se déplace avec une accélération horizontale constante $a$ dirigée perpendiculairement à la ligne de contact avec le cylindre. L'accélération de la pesanteur est $g$.",
+  "Pour quelles valeurs de l'accélération $a$ de la planche le cylindre ne tournera-t-il pas autour d'un axe horizontal, si le coefficient de frottement $\\mu$ peut prendre n'importe quelle valeur supérieure à zéro ?"
+ ],
+ "3": [
+  "Dans une galaxie lointaine, très lointaine, des stations extraterrestres peuvent attirer les vaisseaux spatiaux situés dans leur zone d'action. La force d'attraction $\\vec F$ est directement proportionnelle à la distance $\\vec r$ de la station au vaisseau : $\\vec F = -P\\vec r$, où $P$ est le coefficient de force de la station.\n\nTrois stations de ce type sont situées aux sommets d'un triangle rectangle ayant un angle de $30^\\circ$ et une hypoténuse de longueur $l$. Les deux stations situées aux sommets des angles aigus ont pour coefficient de force $P$, et la station située au sommet de l'angle droit a pour coefficient de force $2P$.\n\nAux points 1–3, les stations spatiales sont immobiles.",
+  "Déterminez les distances de chaque station au point où le vaisseau sera en équilibre.",
+  "À l'instant initial, un vaisseau spatial de masse $m$ se trouve au milieu de l'hypoténuse du triangle aux sommets duquel se trouvent les stations. La vitesse du vaisseau est nulle et ses moteurs sont coupés.",
+  "Déterminez la vitesse maximale du vaisseau $v_{\\max}$ au cours du mouvement ultérieur.",
+  "Quelle est la distance minimale à laquelle le vaisseau s'approchera, au cours du mouvement, de la station située au sommet de l'angle droit ?",
+  "Le vaisseau spatial se trouve de nouveau au milieu de l'hypoténuse avec une vitesse initiale nulle. Cependant, à cet instant, la station située au sommet de l'angle droit commence à se déplacer à vitesse constante $u = 2v_{\\max}$ le long d'une droite perpendiculaire à la direction initiale du vaisseau (voir la figure). Les stations situées aux sommets des angles aigus restent immobiles.\n{{fig:fig3}}",
+  "Au bout de combien de temps et à quelle distance de sa position initiale le vaisseau s'arrêtera-t-il pour la première fois ?\n\nRemarque : tous les objets peuvent être considérés comme ponctuels ; aucune force autre que les forces d'attraction des stations n'agit sur le vaisseau."
+ ],
+ "4": [
+  "La figure représente un fragment du graphique de la dépendance, en fonction du temps $\\tau$, de la puissance moyenne $N_{\\text{ср}}$, définie comme le rapport de la quantité totale de chaleur transmise à un lingot d'argent de masse $m = 50\\ \\mathrm{g}$ à la durée de son échange thermique avec les corps extérieurs. Quelque temps après le début de l'échange thermique, la température du lingot dans l'état $A$ s'est élevée à $t_A = 40\\ ^\\circ\\mathrm{C}$, et $2.2\\ \\mathrm{min}$ plus tard (dans l'état $B$) elle était de nouveau égale à $t_A$. La capacité thermique massique de l'argent est $c = 240\\ \\mathrm{\\frac{J}{kg\\cdot{}^\\circ C}}$.\n{{fig:fig4}}",
+  "Reconstituez les axes de coordonnées du graphique et leur échelle, sachant que l'origine de l'axe du temps de chauffage coïncide avec l'origine de l'axe $N_{\\text{ср}}$.",
+  "Trouvez la température initiale $t_0$ du lingot d'argent (à $\\tau = 0$).",
+  "Trouvez les températures du lingot ainsi que les puissances moyennes et instantanées de l'échange thermique avec les corps extérieurs dans les états correspondant aux points $C$ et $D$."
+ ],
+ "5": [
+  "La figure représente le schéma d'un circuit électrique comportant une source de courant réglable. Une telle source fournit au circuit extérieur un courant d'intensité réglée, et la tension à ses bornes de sortie s'ajuste aux paramètres du circuit extérieur.\n{{fig:fig5}}\n\nLorsqu'on branche aux contacts $A$ et $B$ une diode et une lampe montées en série, l'indication de l'ampèremètre est nulle pour deux valeurs non nulles de l'intensité du courant traversant la source, $I_{01}$ et $I_{02}$.\n\nConsidérez que l'intensité $I_{\\text{л}}$ du courant traversant la lampe et la tension à ses bornes sont liées par\n$$I_{\\text{л}} = \\alpha U_{\\text{л}}^{2/3}.$$\nPour la diode, l'intensité $I_{\\text{д}}$ est proportionnelle au carré de la tension à ses bornes :\n$$I_{\\text{д}} = \\beta U_{\\text{д}}^2.$$\nLes résistances $R_1$, $R_2$ et $R_3$, ainsi que les coefficients $\\alpha$ et $\\beta$, sont inconnus.",
+  "Pour quelle valeur non nulle de l'intensité du courant de la source $I_{03}$ l'indication de l'ampèremètre sera-t-elle nulle si l'on branche uniquement la lampe aux points $A$ et $B$ ?",
+  "Pour quelle valeur non nulle de l'intensité du courant de la source $I_{04}$ l'indication de l'ampèremètre sera-t-elle nulle si l'on branche uniquement la diode aux points $A$ et $B$ ?"
+ ]
+}

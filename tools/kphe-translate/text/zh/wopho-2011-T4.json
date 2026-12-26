@@ -1,0 +1,21 @@
+{
+ "T4": [
+  "**1 全内反射**\\n\\n偏振单色平面波的电场一般可以表示为 $\\mathbf{E}(\\mathbf{r},t) = \\mathbf{E}\\exp i(\\mathbf{k}.\\mathbf{r} - \\omega t)$，其中 $\\mathbf{E}$ 为波的振幅，$k$ 为波数，$\\omega$ 为频率。设一列频率为 $\\omega$ 的单色平面波在折射率为 $n_1$ 的介质中传播，入射到折射率为 $n_2$ 的另一种介质的分界面上。入射波与分界面法线的夹角为 $\\theta_i$。在本题中，我们只考虑横电（TE）偏振波，即电场垂直于入射面，并且所有介质都是非磁性的。\\n\\n{{fig:fig1}}",
+  "在 $n_1 > n_2$ 的情形下，存在一个临界角 $\\theta_c$，当 $\\theta_i > \\theta_c$ 时入射波将被全部反射（全内反射，TIR）。反射波的相位比入射波落后 $\\delta$。推导 $\\delta$，并用 $n_1$、$n_2$ 和 $\\theta_i$ 表示。",
+  "利用必要的边界条件，推导全内反射情形下的反射率 $R$。证明对所有 $\\theta_i > \\theta_c$，波都被完全反射。",
+  "**2 相长相位匹配**\\n\\n最简单的介质波导是一块厚度为 $d$、折射率为 $n_1$ 的平板，置于折射率为 $n_2$（$n_2 < n_1$）的均匀背景介质中。在全内反射的情形下，若还满足波相长干涉这一附加条件，该平板就可以无损耗地引导波。换言之，波在波导内传播时其波前应保持不变。真空、介质 $n_1$ 和介质 $n_2$ 中的波数分别取为 $k_0$、$k_1$ 和 $k_2$。\\n\\n{{fig:fig2}}",
+  "求相长相位匹配的必要条件。",
+  "只有对某些 $\\theta$ 值，波才能被无损耗地引导。证明在这些情形下，$\\theta$ 必须满足方程：\\n\\n$$k_1 d\\cos\\theta - \\delta = m\\pi; \\qquad m = 0, 1, 2, 3, \\ldots. \\qquad (1)$$\\n\\n验证上述方程也可以写成：\\n\\n$$\\sqrt{u^2 + v^2} = \\frac{k_0 d}{2}\\sqrt{n_1^2 - n_2^2}, \\qquad (2)$$\\n\\n$$u\\tan u = v \\quad \\mathrm{or} \\quad -u\\cot u = v, \\qquad (3)$$\\n\\n其中 $u = \\frac{k_1 d}{2}\\cos\\theta$，$v = \\frac{d}{2}\\sqrt{k_1^2\\sin^2\\theta - k_2^2}$。",
+  "**3 麦克斯韦方程组**\\n\\n在相对介电常数为 $\\varepsilon$ 的介质中，电场的麦克斯韦波动方程为\\n\\n$$\\left(\\frac{\\partial^2}{\\partial x^2} + \\frac{\\partial^2}{\\partial y^2} + \\frac{\\partial^2}{\\partial z^2}\\right)\\mathbf{E}(\\mathbf{r},t) = \\mu_0\\varepsilon\\varepsilon_0\\frac{\\partial^2\\mathbf{E}(\\mathbf{r},t)}{\\partial t^2}. \\qquad (4)$$\\n\\n{{fig:fig3}}\\n\\n对于上图所示的平板波导，当 $0 < z < d$ 时 $\\varepsilon = n_1^2$，当 $z < 0$ 或 $z > d$ 时 $\\varepsilon = n_2^2$。选取坐标系使波在 $xz$ 平面内传播，则电场一般可以写成\\n\\n$$\\mathbf{E}(\\mathbf{r},t) = \\mathbf{E}(x,z,t) = \\mathbf{E}(z)\\exp i(\\beta x - \\omega t), \\qquad (5)$$\\n\\n其中 $\\beta$ 是由于结构在 $x$ 方向上的平移对称性而沿波导方向的有效传播常数。在引导 TE 偏振波（$\\mathbf{E}(z) = E(z)\\hat{\\mathbf{y}}$）的情形下，$\\mathbf{E}(\\mathbf{r},t)$ 在平板内应为简谐形式，在平板外应按指数衰减。",
+  "$\\beta$ 与 $k_1$ 和 $\\theta$ 有什么关系？",
+  "由 $z = 0$ 和 $z = d$ 处的边界条件，从麦克斯韦方程组推导出与第2部分所得结果相同的导波条件。",
+  "在 $(u,v)$ 坐标中画出式(1)–(2)中函数的示意图。确定只存在一个 $\\theta$ 解的必要条件。",
+  "**4 模式解**\\n\\n波导模式解是指在平板内发生导波的 $\\theta$ 解。$m = 0$ 的解（见第2部分）通常称为基模（最低阶模或第一模），$m = 1$ 的模称为第二模，依此类推。",
+  "在 $(u,v)$ 坐标中画出式(2)–(3)中函数的示意图。确定只存在一个模式解的必要条件。",
+  "证明介质平板所能支持的最大模式数为\\n\\n$$M = \\left\\lceil\\frac{k_0 d}{\\pi}\\sqrt{n_1^2 - n_2^2}\\right\\rceil, \\qquad (6)$$\\n\\n其中符号 $\\lceil\\,\\rceil$ 表示向上取整函数，即把括号内的表达式增大到最接近的整数。",
+  "验证频率每增加下列数值，模式解的数目就增加一个：\\n\\n$$\\Delta\\omega = \\frac{\\pi c}{d\\sqrt{n_1^2 - n_2^2}}. \\qquad (7)$$",
+  "由式(1)证明，每个被支持的模式解的群速度（$d\\omega/d\\beta$）为\\n\\n$$v_g = \\frac{d\\tan\\theta + \\frac{\\partial\\delta}{\\partial\\beta}}{\\frac{n_1 d}{c\\cos\\theta} - \\frac{\\partial\\delta}{\\partial\\omega}}. \\qquad (8)$$",
+  "证明在介质平板波导中，不同模式传播距离 $L$ 的最大时间差为\\n\\n$$\\tau = \\frac{L}{c}(n_1 - n_2). \\qquad (9)$$",
+  "取 $n_1 = 1.7$，$n_2 = 1.5$，$\\lambda = 800\\ \\mathrm{nm}$（真空中），$d = 1\\ \\mu\\mathrm{m}$，求 $\\theta$ 的所有模式解（$\\theta > \\theta_c$）。画出这些解对应的电场 $E(z)$。"
+ ]
+}

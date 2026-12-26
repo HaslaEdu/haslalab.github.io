@@ -1,0 +1,38 @@
+{
+ "1": [
+  "Một đĩa tròn (khối lượng $M$, bán kính $a$) được treo trên một bản lề / trục đối xứng nằm ngang không ma sát đi qua tâm $O$ của đĩa (xem hình). Một con bọ cánh cứng $K$ có khối lượng $m$ bò dọc theo vành đĩa với tốc độ không đổi $u$. Ban đầu đĩa được giữ đứng yên, rồi được thả ra đúng lúc con bọ ở điểm thấp nhất của vành đĩa. Xác định tốc độ $u$ tối thiểu cần thiết để cuối cùng con bọ lên được điểm cao nhất của vành đĩa.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Một góc gồm một bức tường và một sàn nhà hợp với nhau một góc $\\theta$, như hình dưới đây. Một quả tạ đôi gồm hai quả cầu giống hệt nhau khối lượng $m$ nối với nhau bằng một thanh không khối lượng dài $d$. Quả tạ đôi được đặt như trong hình và ở trạng thái cân bằng. Gia tốc trọng trường là $g$; coi các quả cầu là chất điểm. Bỏ qua mọi lực ma sát.\n{{fig:fig2}}\n\nHãy xác định:",
+  "$\\sin\\theta$ theo $\\delta = r_c/d$;",
+  "$\\sin\\theta$ trong trường hợp $\\delta = r_c/d$;",
+  "độ lớn của từng lực mà quả tạ đôi tác dụng lên tường và lên sàn (theo $\\delta, m$ và $g$);",
+  "loại cân bằng của hệ quả tạ đôi."
+ ],
+ "3": [
+  "Xét một bánh xe đặc có khối lượng $M$, bán kính $a$ và mômen quán tính $I$ đối với trục bánh xe đi qua khối tâm của nó (xem hình). Bánh xe quay quanh trục của nó với tốc độ góc không đổi $\\omega_0$ rồi được thả, ở tư thế thẳng đứng, lên một sàn nằm ngang, sao cho nó trượt trong khoảng thời gian $\\tau$ rồi bắt đầu lăn không trượt. Hệ số ma sát giữa bánh xe và sàn là $\\mu$.\n{{fig:fig3}}",
+  "Xác định $\\tau$ và vận tốc $v$ của khối tâm bánh xe khi nó lăn. Phác họa đồ thị của lực tác dụng $F$, vận tốc $v$ và vận tốc góc $\\omega$ theo thời gian $t$.",
+  "Giả sử bánh xe ở phần (a) có tốc độ khối tâm ban đầu $v_0$ ngoài tốc độ góc $\\omega_0$, sao cho nó bắt đầu lăn không trượt đúng tại $t = \\tau$. Xác định $\\tau$ này và tốc độ khối tâm $v(\\tau)$. Tính động năng bị mất để thắng ma sát cho đến khi không còn trượt.",
+  "Bây giờ xét bánh xe ở phần (a) với tốc độ khối tâm ban đầu $v_0$ và tốc độ góc $-\\omega_0$. Trong trường hợp này, bánh xe trượt trong khoảng thời gian $\\tau$ trước, rồi lăn không trượt. Xác định $\\tau$ này và tốc độ khối tâm $v(\\tau)$."
+ ],
+ "4": [
+  "Một hành tinh có khối lượng $m$ quay quanh Mặt Trời có khối lượng $M$. Một đám mây bụi có khối lượng riêng $\\rho$ phân bố đều trong không gian, kể cả giữa hành tinh và Mặt Trời. Hằng số hấp dẫn là $G$, và có thể bỏ qua ảnh hưởng của ma sát và va chạm giữa các hạt bụi với hành tinh.\n{{fig:fig4a}}",
+  "Chứng minh rằng đám mây bụi bổ sung vào lực hấp dẫn của hành tinh hướng về Mặt Trời một lực tỉ lệ với khoảng cách hành tinh – Mặt Trời $r$, có dạng $F' = kmr$. Xác định hằng số $k$.",
+  "Xét trường hợp hành tinh chuyển động với mômen động lượng không đổi $L$. $L$ cũng là mômen động lượng khi hành tinh chuyển động trên đường tròn bán kính $r_0$. Xác định phương trình chuyển động theo phương bán kính của hành tinh liên hệ $r_0, L, G, M, m$ và $k$.",
+  "Xác định chu kì chuyển động của hành tinh quanh Mặt Trời, giả sử quỹ đạo là đường tròn. Biểu diễn đáp số theo $L, m$ và $r_0$.",
+  "Tại một thời điểm nào đó, hành tinh chịu một độ dịch chuyển nhỏ theo phương bán kính, khiến quỹ đạo của nó bị nhiễu loạn. Chứng minh rằng hành tinh thực hiện dao động điều hòa đơn giản theo phương bán kính.",
+  "Giả sử $F'$ nhỏ so với lực hút của Mặt Trời. Chứng minh rằng quỹ đạo của hành tinh là một \"elip tiến động\".\nGợi ý: elip tiến động là chuyển động có hình dạng cơ bản là một elip, nhưng trục của elip cũng quay (xem hình dưới đây). Bạn không cần sử dụng phương trình của elip để giải câu này.\n{{fig:fig4e}}",
+  "Tìm thời gian cần thiết để hành tinh trở về điểm ban đầu của nó (điểm trước khi bị dịch chuyển) lần đầu tiên. Biểu diễn đáp số theo $L, m, k$ và $r_0, g$.",
+  "Trục của elip trong chuyển động elip tiến động quay cùng chiều hay ngược chiều với vận tốc góc của hành tinh? Giải thích."
+ ],
+ "5": [
+  "Một quả cầu đặc bán kính $R$ mang điện tích tổng cộng $Q$ với mật độ điện tích đều. Một electron có điện tích $-e$ và khối lượng $m$ chuyển động tự do bên trong và bên ngoài quả cầu. Electron chuyển động trên quỹ đạo tròn ở khoảng cách $r$ tính từ tâm quả cầu. Trong chuyển động của mình, electron được gia tốc bởi lực hướng tâm, do đó phát ra bức xạ $P$, có thể được viết là\n$$P = C\\xi a^n$$\ntrong đó $C$ là một hằng số không thứ nguyên có giá trị $C = 1/6\\pi$, $\\xi$ là một hằng số vật lí phụ thuộc vào điện tích $Q$, tốc độ ánh sáng $c$ và hằng số điện môi chân không $\\varepsilon_o$, $a$ là gia tốc của điện tích và $n$ là một hằng số không thứ nguyên. Phương trình này được gọi là công thức Larmor.\n{{fig:fig5}}\n\nTrước hết, bỏ qua bức xạ trong các câu hỏi sau.",
+  "Lấy $r < R$; xác định chu kì $T$ của chuyển động quỹ đạo của electron (theo $r, R, Q, e, m$ và $\\varepsilon_o$).",
+  "Lấy $r > R$; xác định chu kì $T$ của chuyển động quỹ đạo của electron (theo $r, R, Q, e, m$ và $\\varepsilon_o$).",
+  "Giả sử electron đứng yên tại $r = 2R$; xác định tốc độ của electron khi nó đi qua tâm của quả cầu tích điện (theo $R, Q, e, m$ và $\\varepsilon_o$).\n\nBây giờ không bỏ qua bức xạ.",
+  "Xác định biểu thức $\\xi(q, c, \\varepsilon_0)$ và $n$, rồi suy ra công thức Larmor $P$ ở trên (theo $R, Q, e, m$ và $\\varepsilon_o$).\n\nGiả sử sau khi bức xạ, quỹ đạo vẫn là đường tròn và bán kính của nó thay đổi một lượng $|\\Delta r| \\ll r$.",
+  "Lấy [r] $< R$; xác định độ thay đổi bán kính quỹ đạo $\\Delta r$ trong một vòng quỹ đạo (theo $r, R, Q, e, m, \\varepsilon_o$ và $c$).",
+  "Lấy [r] $> R$; xác định độ thay đổi bán kính quỹ đạo $\\Delta r$ trong một vòng quỹ đạo (theo $r, R, Q, e, m, \\varepsilon_o$ và $c$).",
+  "Xác định thời gian cần thiết để electron rơi từ quỹ đạo $r = R$ xuống quỹ đạo $r = R/2$."
+ ]
+}

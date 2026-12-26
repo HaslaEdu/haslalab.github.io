@@ -1,0 +1,11 @@
+{
+ "2": [
+  "As correntes de Foucault podem ser usadas para frear objetos metálicos em movimento, por exemplo, um disco em rotação. Considere o seguinte modelo simples. Para simplificar, o disco é substituído por uma “ferrovia circular”; veja a figura. Uma “lata” de plástico de raio $r = 15\\ \\mathrm{cm}$, massa $m = 100\\ \\mathrm{g}$ e altura $h = 1\\ \\mathrm{cm}$ é formada por um disco homogêneo (o fundo da “lata”) e por uma parede cilíndrica muito mais fina. Ao longo das bordas do cilindro, há dois anéis de fio (os “trilhos”), ligados por um conjunto de barras de fio paralelas (os “dormentes”). Tanto os “dormentes” quanto os “trilhos” são feitos de fio de cobre de diâmetro $\\delta = 0.2\\ \\mathrm{mm}$; a distância entre os “dormentes” é $L = \\alpha h$, onde $\\alpha = 0.3$. A rotação sem atrito do sistema é freada por um campo magnético homogêneo ($B = 1\\ \\mathrm{T}$) na fenda entre os polos de um ímã permanente; veja a figura. Suponha que o campo homogêneo preencha uma região de seção transversal retangular, igual à área entre três “dormentes” consecutivos (isto é, de dimensões $h\\times 2\\alpha h$). Fora dessa região, o campo é desprezível. A resistividade do cobre é $\\rho = 1.724\\cdot 10^{-8}\\ \\Omega\\mathrm{m}$.\n{{fig:fig2}}\n\nSuponha que o sistema esteja parado.",
+  "Encontre a resistência $R$ de um único “dormente”.",
+  "Suponha que os “trilhos” sejam cortados perto das extremidades $A$ e $B$ de certo “dormente”. Prove que a resistência entre $A$ e $B$ é dada aproximadamente por $R_0 = R[\\sqrt{\\alpha(\\alpha + 2)} - \\alpha]$.\n\nAgora suponha que o sistema gire com velocidade angular $\\omega = 1\\ \\mathrm{rad/s}$ e que os “trilhos” não estejam cortados.",
+  "Esboce um circuito equivalente de corrente contínua, de modo que as correntes nos resistores sejam iguais às correntes nos respectivos elementos da “ferrovia”: os “dormentes” e os segmentos de “trilho” (entre “dormentes” consecutivos).",
+  "Usando os resultados obtidos acima, prove que a potência dissipada (por efeito Joule) é dada pela fórmula $P = kB^2\\omega^2/R$ e expresse a constante $k$.",
+  "Encontre o torque de frenagem $M$.",
+  "Prove que a velocidade angular se anulará segundo $\\omega = \\omega_0 e^{-t/\\tau}$ e determine a constante de tempo $\\tau$."
+ ]
+}

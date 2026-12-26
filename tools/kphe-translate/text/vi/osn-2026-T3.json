@@ -1,0 +1,43 @@
+{
+ "1": [
+  "**Hệ ba vật với ràng buộc dây và tiếp xúc**\n\nMột xe khối lượng $M$ chuyển động sang trái trên một đường ray nằm ngang nhẵn, do bị đẩy bởi một ngoại lực không đổi $F > 0$, như hình dưới đây. Một ròng rọc lí tưởng rất nhỏ được gắn trên xe và ròng rọc chỉ quay. Vật $m_1$ nằm trên mặt xe trên một bề mặt nhẵn, còn vật $m_2$ ở bên trái thành thẳng đứng của xe, thành này cũng nhẵn, và luôn áp sát vào thành xe. Hai vật được nối với nhau bằng một sợi dây nhẹ, không dãn, không bao giờ bị chùng khi ròng rọc quay.\n{{fig:fig1}}\nChọn trục $x$ dương hướng sang phải. Đối với $m_2$, dùng tọa độ $y$, dương hướng xuống dưới. Trong khi $m_2$ vẫn còn tiếp xúc với thành xe, định nghĩa:\n- $A =$ gia tốc của xe theo phương $x$ so với sàn;\n- $a_1 =$ gia tốc theo phương ngang của $m_1$ so với sàn;\n- $a_2 =$ thành phần thẳng đứng của gia tốc của $m_2$, dương hướng xuống dưới, so với sàn.",
+  "Vẽ giản đồ lực cho từng vật.",
+  "Rút ra ràng buộc về gia tốc do dây. Sau đó xác định $A$, $a_1$, $a_2$, lực căng $T$ và phản lực pháp tuyến của thành $N$ như các hàm của $F$ và tất cả các khối lượng.",
+  "Xác định điều kiện đối với $F$ để vật $m_2$ luôn áp sát vào thành xe.",
+  "Xác định giá trị duy nhất $F = F_{diam}$ mà khi đó cả ba vật chuyển động cùng nhau so với sàn. Nếu ban đầu $m_1$ và $m_2$ đứng yên so với $M$, thì trạng thái này sau đó được duy trì. Cho cả $T$ và $N$ ở trạng thái đặc biệt này.",
+  "Giải thích về mặt vật lí điều gì xảy ra tại giới hạn dưới của khoảng tiếp xúc, tức là khi vật $m_2$ không còn áp sát vào thành xe nữa."
+ ],
+ "2": [
+  "**Vòng và hạt nối với nhau bằng một sợi dây**\n\nMột chiếc vòng khối lượng $m_1$ có thể chuyển động tự do dọc theo một thanh nằm ngang nhẵn. Vòng được buộc vào một đầu của một sợi dây, còn ở đầu kia của dây có một hạt khối lượng $m_2$. Giả thiết dây luôn căng, không khối lượng, không dãn và không thể bị uốn cong. Ở vị trí ban đầu, hạt $m_2$ chạm vào thanh; sau đó nó được thả xuống dưới và chuyển động dưới tác dụng của trọng lực $g$. Sau khi thả, khi vòng đã dịch chuyển một đoạn $x$, góc giữa dây và thanh nằm ngang là $\\theta$.\n{{fig:fig2}}",
+  "Hãy vẽ hai hình minh họa: Hình 1 biểu diễn hệ thanh-vòng-dây-hạt ở trạng thái ban đầu, và Hình 2 biểu diễn hệ khi góc giữa dây và thanh nằm ngang là $\\theta$. Lấy $0 < \\theta < \\pi/2$. Hình 2 được đặt ngay bên dưới Hình 1. Sau đó, trên Hình 2, hãy vẽ giản đồ lực đầy đủ với độ lớn và hướng, cũng như các đại lượng vectơ khác.",
+  "Dựa vào Hình 2 ở trên, hãy viết các phương trình lực đầy đủ theo phương ngang và phương thẳng đứng so với thanh, cho cả $m_1$ và $m_2$.",
+  "Dùng các phương trình ở câu (b), hãy biểu diễn $x$ theo góc $\\theta$.",
+  "Biến đổi các phương trình ở câu (b) để thu được một phương trình chuyển động theo $\\theta$ không chứa biến $x$.",
+  "Xác định độ lớn vận tốc góc của dây khi $\\cos\\theta = 3/5$."
+ ],
+ "3": [
+  "**Va chạm của khối trụ với hệ vật–lò xo**\n\nMột khối trụ đặc đồng chất khối lượng $M$ và bán kính $R$ được treo bằng một sợi dây không khối lượng quấn quanh nó. Đầu trên của dây được buộc vào trần. Ngay bên dưới khối trụ có một tấm ván nằm ngang nhám khối lượng $m$ được đỡ bởi một lò xo lí tưởng thẳng đứng có độ cứng $k$. Tấm ván chỉ có thể chuyển động theo phương thẳng đứng. Ban đầu khối trụ được giữ đứng yên và tấm ván ở trạng thái cân bằng. Sau đó khối trụ được thả ra, nên nó vừa rơi vừa quay trên dây không trượt, giống như cái yo-yo, qua một quãng đường $H$ cho đến khi va vào tấm ván. Giả thiết va chạm giữa khối trụ và tấm ván là hoàn toàn mềm (chúng chuyển động cùng nhau theo phương thẳng đứng), nhưng khối trụ tự do chuyển động theo phương ngang trên tấm ván, và dây lập tức bị chùng khi khối trụ va vào tấm ván. Vì khối trụ đang quay khi va vào tấm ván có bề mặt nhám với hệ số ma sát trượt $\\mu_k$, khối trụ bắt đầu chịu một lực ma sát làm nó trượt về phía trước theo phương ngang trên tấm ván, trong khi tấm ván và khối trụ tiếp tục chuyển động xuống dưới, nén lò xo. Giả thiết tấm ván đủ rộng để khối trụ không rơi ra ngoài. Hãy xác định:",
+  "vận tốc dài $v_0$ và vận tốc góc $\\omega_0$ của khối trụ ngay trước khi va vào tấm ván.",
+  "vận tốc theo phương thẳng đứng của hệ khối trụ–tấm ván, $v_y$, ngay sau va chạm.",
+  "phản lực pháp tuyến $N$ do tấm ván tác dụng lên khối trụ khi hệ khối trụ–tấm ván đang chuyển động xuống dưới, đã nén lò xo một đoạn $y$ tính từ điểm va chạm.",
+  "độ lớn vận tốc theo phương ngang của khối trụ trên tấm ván và vận tốc quay của khối trụ ngay sau va chạm.",
+  "Cuối cùng khối trụ đạt tới trạng thái lăn không trượt trên tấm ván trước khi tấm ván đạt độ dời cực đại. Tính vận tốc cuối theo phương ngang $v_x$ của khối trụ khi đạt tới trạng thái lăn không trượt."
+ ],
+ "4": [
+  "**Hành tinh hình cầu**\n\nXét một hành tinh có khối lượng rất lớn, hình cầu hoàn hảo, bán kính $R$ và tổng khối lượng $M$. Hành tinh có khối lượng riêng $\\rho$ đồng đều trong toàn bộ thể tích. Hành tinh ở trạng thái cân bằng thủy tĩnh, trong đó lực hấp dẫn bên trong được cân bằng bởi gradien áp suất của vật chất bên trong nó. Hằng số hấp dẫn là $G$. Hãy xác định:",
+  "Giản đồ lực tác dụng lên một phần tử khối lượng nhỏ $dm$ có dạng một đĩa mỏng bề dày $dr$ và diện tích tiết diện $A$, ở khoảng cách $r$ tính từ tâm hành tinh, $r < R$. Viết cả phương trình cân bằng lực của nó.",
+  "Cường độ trường hấp dẫn $g(r)$ bên trong hành tinh ($r < R$) theo $G$, $M$, $R$ và $r$.",
+  "Áp suất $p(r)$ bên trong hành tinh. Biểu diễn nó theo $G$, $M$, $R$ và $r$. Lấy áp suất tại bề mặt hành tinh là $p = 0$.",
+  "Tổng thế năng hấp dẫn, xem như công cần thiết để tạo nên hành tinh từ vật chất ban đầu phân tán ở vô cùng.",
+  "Tỉ số giữa áp suất tại tâm hành tinh, $p_c$, và áp suất trung bình do cột vật chất phía trên nó gây ra. Cho kết quả dưới dạng một con số."
+ ],
+ "5": [
+  "**Ống hình trụ quay chứa đầy chất lưu**\n\nMột ống hình trụ nhẵn $AB$ chiều dài $L$ nằm ngang trên một mặt bàn không ma sát. Ống được quay với vận tốc góc không đổi $\\omega$ quanh trục thẳng đứng cố định $OO'$ đi qua đầu hở $A$ (xem hình). Ống chứa đầy một chất lưu lí tưởng (không nhớt và không nén được) có khối lượng riêng $\\rho$. Đầu $B$ của ống được bịt kín nhưng có một lỗ nhỏ diện tích tiết diện $s$, còn diện tích tiết diện của ống là $S$, với $s \\ll S$.\n{{fig:fig5}}\nGọi $r$ là khoảng cách từ một vị trí trong chất lưu đến trục quay tại $A$. Tại một thời điểm nào đó, mặt thoáng của chất lưu trong ống ở khoảng cách $r = h$ tính từ trục quay (nên chiều dài cột chất lưu là $L - h$). Hãy xác định:",
+  "Giản đồ lực tác dụng lên một phần tử chất lưu bề dày $dr$ ở khoảng cách $r$ tính từ trục quay.",
+  "Gradien áp suất theo khoảng cách $r$, biểu diễn theo $r$, $\\omega$ và $\\rho$.",
+  "Áp suất tĩnh $p$ trong chất lưu như một hàm của khoảng cách $r$ tính từ trục quay, giả thiết rằng áp suất tại mặt thoáng $r = h$ là áp suất khí quyển $p_0$.",
+  "Tốc độ $v$ của tia chất lưu phun ra khỏi lỗ ở đầu $B$, so với ống, như một hàm của vị trí mặt thoáng $h$.",
+  "Độ lớn của hợp lực phản lực theo phương ngang tác dụng lên ống do chất lưu chảy ra, ngay sau khi lỗ được mở (khi mặt thoáng vẫn còn ở $h$).",
+  "Thời gian $\\tau$ cần thiết để ống trở nên hoàn toàn rỗng nếu ban đầu nó chứa đầy."
+ ]
+}

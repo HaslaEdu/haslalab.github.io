@@ -1,0 +1,10 @@
+{
+ "1": [
+  "図1に示すような、高さ $h$、半径 $a$, $A$ ($a < A$) の2つの同軸円筒の間の空洞にある粒子のエネルギー準位を求めよ。次の場合を考えよ：\n\n{{fig:fig1a}}",
+  "$h \\gg A$（両方の円筒がその軸に沿って無限に延びている）；",
+  "空洞が上端と下端で2枚のふたによって閉じられている；",
+  "円筒の軸に沿った向きの一様な磁場 $\\vec B$ が小さい方の円筒の内部にのみ存在し、それ以外のいたるところ（空洞内を含む）ではゼロである。",
+  "動径部分については、その解がエネルギー準位を与える方程式を得れば十分である。",
+  "**ヒント：**\n\ni) 円柱座標における勾配、回転、ラプラシアンは\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nである。\n\nii) ベッセル関数は微分方程式\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nの解である。第1種ベッセル関数 $y = J_\\alpha(x)$ は $x \\to 0$ で正則であり、第2種ベッセル関数 $y = Y_\\alpha(x)$ は同じ極限で発散する。図2にいくつかのベッセル関数のグラフを示す。\n\n{{fig:fig1b}}"
+ ]
+}

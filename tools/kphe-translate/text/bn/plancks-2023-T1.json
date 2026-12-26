@@ -1,0 +1,10 @@
+{
+ "1": [
+  "উচ্চতা $h$ এবং ব্যাসার্ধ $a$, $A$ ($a < A$)-বিশিষ্ট দুটি সমাক্ষ বেলনের মধ্যবর্তী গহ্বরে অবস্থিত একটি কণার শক্তিস্তরগুলি নির্ণয় করো, যেমন চিত্র 1-এ দেখানো হয়েছে। নিচের ক্ষেত্রগুলি বিবেচনা করো:\n\n{{fig:fig1a}}",
+  "$h \\gg A$ (উভয় বেলন তাদের অক্ষ বরাবর অসীম পর্যন্ত বিস্তৃত);",
+  "গহ্বরটি উপরের ও নিচের প্রান্তে দুটি ঢাকনা দিয়ে বন্ধ;",
+  "বেলনের অক্ষ বরাবর নির্দেশিত একটি সুষম চৌম্বক ক্ষেত্র $\\vec B$ কেবল ছোট বেলনটির ভেতরে আছে, কিন্তু অন্য সব জায়গায় (গহ্বরসহ) শূন্য।",
+  "অরীয় অংশের জন্য, যে সমীকরণ(গুলি)-র সমাধান শক্তিস্তর দেয়, কেবল সেগুলি পাওয়াই যথেষ্ট।",
+  "**ইঙ্গিত:**\n\ni) বেলনাকার স্থানাঙ্কে গ্রেডিয়েন্ট, কার্ল ও ল্যাপ্লাসিয়ান হলো\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) বেসেল অপেক্ষকগুলি নিচের অবকল সমীকরণের সমাধান\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nপ্রথম প্রকারের বেসেল অপেক্ষক $y = J_\\alpha(x)$ $x \\to 0$-তে নিয়মিত (সসীম), অন্যদিকে দ্বিতীয় প্রকারের বেসেল অপেক্ষক $y = Y_\\alpha(x)$ একই সীমায় অপসারী (অসীম হয়)। চিত্র 2-এ কয়েকটি বেসেল অপেক্ষকের লেখচিত্র দেখানো হয়েছে।\n\n{{fig:fig1b}}"
+ ]
+}

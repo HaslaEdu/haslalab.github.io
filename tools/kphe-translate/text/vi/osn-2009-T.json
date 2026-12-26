@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Một quả bóng nhỏ khối lượng $m$ được bắn ra từ đỉnh một bức tường cao $H$ (bán kính quả bóng $R$ nhỏ hơn nhiều so với $H$). Vận tốc ban đầu của quả bóng nằm ngang, bằng $v_0$, và quả bóng không quay. Hai tấm song song $K_1$ và $K_2$, cách nhau một khoảng $h = 0.75H$, được đặt cách chân tường (điểm O) một khoảng $d$. Nếu momen quán tính của quả bóng là $\\frac{2}{5}mR^2$, thì:\n{{fig:fig1}}",
+  "Hãy xác định khoảng cách $d$ để quả bóng chạm đúng điểm A ở đầu bên trái của tấm dưới $K_2$.",
+  "Giả sử va chạm giữa quả bóng và tấm dưới $K_2$ là hoàn toàn đàn hồi và có ma sát rất lớn nhưng **KHÔNG** hề có sự trượt trong suốt quá trình va chạm:\n- i. Cơ năng của hệ có được bảo toàn không?\n- ii. Hãy xác định hướng của lực ma sát trong va chạm này.\n- iii. Hãy viết phương trình xung lượng của lực ma sát theo trục $x$.\n- iv. Hãy viết phương trình xung lượng góc đối với khối tâm quả bóng do lực ma sát gây ra.",
+  "Hãy tính vận tốc của quả bóng theo trục $x$ ngay sau va chạm tại điểm A. Hãy tính thêm vận tốc góc của quả bóng sau va chạm này.",
+  "Va chạm thứ hai xảy ra tại điểm B, cũng hoàn toàn đàn hồi và không trượt như va chạm thứ nhất. Tọa độ của điểm B là $(\\lambda d, h)$, trong đó $\\lambda$ là một hằng số không thứ nguyên. Lấy điểm O làm điểm $(0,0)$. Hãy tính giá trị của $\\lambda$.",
+  "Hãy xác định hướng của lực ma sát tại điểm B trong va chạm thứ hai.",
+  "Hãy tính vận tốc của quả bóng theo trục $x$, và cả vận tốc góc của quả bóng, sau va chạm thứ hai.",
+  "Hãy xác định vị trí (tọa độ) của va chạm thứ ba (điểm C). Lấy điểm O làm điểm $(0,0)$."
+ ],
+ "2": [
+  "Một sợi dây đồng chất (khối lượng $M$, chiều dài $4L$) được buộc vào đầu một lò xo (độ cứng $k = \\frac{Mg}{2L}$) gắn vào tường. Đầu tự do của sợi dây buông thõng qua mép bàn, ban đầu ở vị trí $L$. Khi sợi dây được thả ra, đầu tự do của nó dịch chuyển một đoạn $x$ so với vị trí ban đầu, và sợi dây dao động điều hòa. Giả sử lò xo và sợi dây luôn được giữ tiếp xúc với mặt bàn và hoàn toàn không có ma sát.\n{{fig:fig2}}\n\nHãy tính:",
+  "Vận tốc $v$ của sợi dây khi nó đã dịch chuyển một đoạn $x$ so với vị trí ban đầu.",
+  "Chu kỳ và biên độ dao động của đầu tự do của sợi dây."
+ ],
+ "3": [
+  "Một chiếc vòng khối lượng $M$ và bán kính $R$ (bề dày của vòng nhỏ hơn nhiều so với $R$) được treo trên một cái đinh bán kính $r$ (tâm đinh ở điểm O). Momen quán tính của vòng đối với khối tâm của nó là $MR^2$. Giả sử giữa đinh và vòng có ma sát lớn, nên vòng không thể trượt. Chỉ xét các dao động có biên độ góc nhỏ.",
+  "Nếu bỏ qua kích thước của đinh ($r$ tiến tới không), hãy xác định chu kỳ dao động của hệ.",
+  "Nếu không bỏ qua kích thước của đinh (bán kính của đinh là $r$):",
+  "Hãy tìm hệ thức giữa độ dời góc của khối tâm vòng ($\\theta$) và độ dời góc của vòng ($\\varphi$). (Khi độ dời góc $\\theta = 0$, điểm A trên vòng tiếp xúc với đinh. Khi tâm vòng dịch đi một góc $\\theta$, điểm A dịch chuyển đến vị trí A'. Vòng có độ dời góc $\\varphi$, được cho bởi vị trí góc của điểm A'.) Hãy nhớ rằng mọi góc đều được định nghĩa so với một trục cố định, ví dụ trục thẳng đứng AP như trong hình.",
+  "Hãy tìm chu kỳ dao động của vòng.",
+  "Hãy chứng tỏ rằng trong giới hạn bán kính $r$ tiến tới không, kết quả giống với kết quả thu được ở câu hỏi A.\n{{fig:fig3}}",
+  "Bây giờ cái đinh bán kính $r$ được thay bằng một chiếc vòng khác bán kính $r$ (với $r < R$) và khối lượng $m$ (momen quán tính của vòng nhỏ đối với khối tâm của nó là $mr^2$). Vòng nhỏ có thể quay tự do quanh tâm của nó (điểm O), nhưng tâm này luôn được giữ đứng yên. Giả sử giữa hai vòng có lực ma sát lớn, nên chúng không thể trượt.",
+  "Hãy tìm hệ thức giữa độ dời góc của vòng lớn $\\varphi$, độ dời góc của vòng nhỏ $\\beta$ và độ dời của khối tâm vòng lớn $\\theta$. (Gợi ý: dùng kết quả của câu hỏi B. Bạn chỉ cần thêm một số hạng, là ảnh hưởng của chuyển động quay của vòng nhỏ.)",
+  "Hãy tìm chu kỳ dao động của vòng.",
+  "Hãy chứng tỏ rằng trong giới hạn khối lượng $m$ rất lớn, kết quả trở nên giống với kết quả của câu hỏi B.",
+  "**Gợi ý chung:**\n- Nếu bạn dùng phương pháp năng lượng:\n  - Tìm tổng động năng và thế năng của hệ. Sau đó so sánh chúng với động năng và thế năng của con lắc đơn để tìm chu kỳ của hệ.\n  - Có 2 loại động năng: động năng tịnh tiến và động năng quay. Hãy nhớ rằng động năng quay của vòng lớn được cho bởi $EK_R = \\frac{1}{2}I\\omega_\\varphi^2$, trong đó $\\omega_\\varphi$ là tốc độ biến thiên của góc $\\varphi$.\n- Nếu bạn dùng phương pháp lực:\n  - So sánh phương trình chuyển động thu được với phương trình chuyển động của con lắc đơn.\n- Các phương trình của con lắc đơn (có chiều dài dây $= R$ và khối lượng $M$):\n  - Động năng của con lắc đơn: $EK = \\frac{1}{2}MR^2\\omega_\\theta^2$\n  - Thế năng của con lắc đơn: $EP = -MgR\\cos\\theta$\n  - Phương trình chuyển động của con lắc đơn: $-MgR\\sin\\theta = MR^2\\alpha_\\theta$ hoặc $\\alpha_\\theta + \\frac{g}{R}\\sin\\theta = 0$, trong đó $\\alpha_\\theta$ là gia tốc góc của $\\theta$.\n  - Với biên độ góc nhỏ ($\\sin\\theta \\approx \\theta$), chu kỳ dao động là $T = 2\\pi\\sqrt{\\frac{MR^2}{MgR}} = 2\\pi\\sqrt{\\frac{R}{g}}$"
+ ],
+ "4": [
+  "Trong bài này, ta muốn thiết kế một thiết bị (một cái hộp) để lưu giữ các hạt mang điện. Xét hai điện tích dương giống hệt nhau (điện tích 1 và điện tích 2), mỗi điện tích có khối lượng $m$ và điện tích $q$. Ở giữa hộp, giữa hai điện tích, có một tấm mang dòng điện sao cho các từ trường do nó tạo ra ($\\mathbf{B}_1$ và $\\mathbf{B}_2$) là đều và không đổi. Độ lớn của $\\mathbf{B}_1$ và $\\mathbf{B}_2$ bằng nhau, cùng bằng $B$. Hướng của các từ trường được thiết lập sao cho cả hai điện tích chuyển động trong một mặt phẳng nằm ngang theo các quỹ đạo đối xứng, như trong hình (nhìn từ trên xuống). Giả sử sự có mặt của tấm không ảnh hưởng đến độ lớn và hướng của lực điện giữa hai điện tích. Bỏ qua từ trường do các điện tích chuyển động tạo ra. Bỏ qua cả trọng lực.",
+  "Hãy xác định hướng của các vectơ cảm ứng từ $\\mathbf{B}_1$ và $\\mathbf{B}_2$.",
+  "Hãy xác định các vectơ lực tác dụng lên điện tích 1 và lên điện tích 2 tại một thời điểm $t$ nào đó. Hãy viết phương trình chuyển động tại thời điểm $t$ chỉ cho điện tích 2.",
+  "Cơ năng (động năng + thế năng điện) của hệ có được bảo toàn không?",
+  "Nếu ban đầu cả hai điện tích đứng yên và cách nhau một khoảng $2d$, thì kích thước tối thiểu của hộp ($2L$) để lưu giữ hai điện tích là bao nhiêu? (Biểu diễn theo $k, d, B$ và $m$.) **Gợi ý**: dùng kết quả của B và C để thu được kết quả của D. Bạn chỉ cần một tích phân đơn giản để giải bài này.\n{{fig:fig4}}\n\nChú ý: Lực từ (lực Lorentz) được cho bởi $\\mathbf{F}_B = q\\mathbf{v}\\times\\mathbf{B}$\ntrong đó: $\\mathbf{v}$ là vectơ vận tốc của hạt mang điện tích $q$;\n$\\mathbf{B}$ là cảm ứng từ\n\nLực điện (lực Coulomb) được cho bởi $\\mathbf{F}_{12} = \\frac{kq_1q_2}{r_{12}^2}\\hat{r}_{12}$\ntrong đó: $\\mathbf{F}_{12}$ là lực do điện tích 2 tác dụng lên điện tích 1.\n$q_1$ và $q_2$ là các điện tích tương tác\n$k$ là một hằng số\n$r_{12}$ là khoảng cách giữa hai điện tích\n$\\hat{r}_{12}$ là vectơ đơn vị chỉ vị trí của điện tích 1 so với điện tích 2."
+ ]
+}

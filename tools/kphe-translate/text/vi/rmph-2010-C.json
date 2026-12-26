@@ -1,0 +1,28 @@
+{
+ "C": [
+  "Trong bài này, chúng ta sẽ cố gắng mô tả một cách rất sơ lược hành vi của vũ trụ và số phận cuối cùng của nó, bằng cách sử dụng các khái niệm đơn giản của cơ học Newton. Để làm điều này, trước hết ta phải giả thiết tính đúng đắn của cái gọi là Nguyên lý vũ trụ học, khẳng định tính đồng nhất và đẳng hướng của vũ trụ. Ta cũng sẽ mặc nhiên coi rằng vũ trụ bắt đầu bằng Vụ Nổ Lớn (Big Bang).\n\nCác xét đoán trên dẫn ta đến kết luận rằng, nhìn từ bất kỳ điểm nào trong không gian, sự giãn nở của vũ trụ phải được mô tả bởi một hệ số tỉ lệ duy nhất $R(t)$, không phụ thuộc vào vị trí. Tức là, với một điểm bất kỳ hiện có vectơ vị trí $\\mathbf{r}_0$, ở một thời điểm khác vị trí của nó đã/sẽ được đặc trưng bởi\n$$\\vec{r}(t) = R(t)\\cdot\\vec{r}_0 .$$\n(Thuật ngữ chuyên môn mà các nhà toán học dùng cho một phép biến đổi không gian như vậy là phép vị tự, nhưng điều đó không quan trọng.) Hiển nhiên, tại thời điểm hiện nay $t_0$, $R(t_0) = 1$, và tại thời điểm Vụ Nổ Lớn, $R(0) = 0$.\n\nMục tiêu chính của bài này là đánh giá các kiểu tiến hóa khả dĩ khác nhau của $R(t)$.",
+  "Định luật Hubble phát biểu hệ thức phải tồn tại giữa vectơ vị trí $\\mathbf{r}$ và vận tốc $\\mathbf{v}$ của mọi điểm trong không gian để sự giãn nở của vũ trụ là đồng nhất và đẳng hướng. Cách vận tốc phụ thuộc vào vectơ vị trí được biểu diễn bằng một thừa số nhân có đơn vị thích hợp, gọi là hằng số Hubble $H$. Tuy vậy nó là một hàm của thời gian, giống như $R(t)$, và ta sẽ ký hiệu $H(t_0) = H_0$.",
+  "Hãy suy ra định luật Hubble.",
+  "Chứng minh rằng, trong gần đúng cơ học Newton, định luật Hubble đúng với mọi quan sát viên được coi là “đứng yên” tại bất kỳ điểm nào của vũ trụ.",
+  "Giá trị hiện nay của hằng số Hubble $H_0$ có thể đo được bằng cách xác định bằng thực nghiệm khoảng cách và tốc độ lùi xa của một thiên hà. Như vậy, ta có thể đưa ra một ước lượng đầu tiên và thô về tuổi của vũ trụ $t_0$. Để làm điều này, hãy giả sử (một cách không đúng!) rằng vận tốc hiện nay của các điểm trong không gian không thay đổi từ thời điểm Vụ Nổ Lớn cho đến nay.\n\nHãy biểu diễn $t_0$ theo $H_0$. (Cũng đáng nói rằng giá trị quan sát được của $H_0$ dẫn ta đến ước lượng $t_0$ vào khoảng $1.38\\cdot 10^{10}\\ \\mathrm{yr}$. Trong phần còn lại của bài, ta sẽ gọi số này là thời gian Hubble $t_{\\mathrm{H}}$.)",
+  "Bây giờ ta sẽ nghiên cứu mô hình vũ trụ “bụi không áp suất”. “Bụi” có nghĩa là vũ trụ chỉ chứa vật chất thông thường, không có bức xạ (photon), không có nơtrinô, không có vật chất phi baryon hay bất cứ thứ gì khác. “Không áp suất” được hiểu là mọi điểm trong không gian đều có cùng một khối lượng riêng $\\rho$ phụ thuộc thời gian, và tổng khối lượng của vũ trụ có giá trị cố định. Do đó, khối lượng riêng chỉ thay đổi do sự giãn nở của vũ trụ.",
+  "Hãy tìm hệ thức giữa $\\rho(t)$ và $R(t)$ theo khối lượng riêng hiện nay của vũ trụ $\\rho(t_0) = \\rho_0$.",
+  "Xét một lớp cầu vô cùng mỏng có khối lượng $m$ và bán kính hiện nay $r_0$. Hãy viết biểu thức năng lượng toàn phần của nó tại một thời điểm cho trước theo $m$, $r_0$, $R(t)$, $H(t)$, $\\rho(t)$ và hằng số hấp dẫn $G$.",
+  "Ta định nghĩa cái gọi là khối lượng riêng tới hạn $\\rho_c$ là giá trị mà tại đó năng lượng nói trên bằng không. Sự phân biệt giữa các loại vũ trụ khác nhau được thực hiện nhờ một đại lượng gọi là tham số mật độ $\\Omega(t)$, biểu diễn tỉ số giữa khối lượng riêng thực tế của vũ trụ và khối lượng riêng tới hạn tại một thời điểm cho trước.\n\nHãy chỉ rõ vũ trụ hành xử như thế nào nếu $\\Omega > 1$ (vũ trụ “đóng”), nếu $\\Omega = 1$ (vũ trụ “phẳng”), và nếu $\\Omega < 1$ (vũ trụ “mở”).",
+  "Hãy biểu diễn năng lượng toàn phần $E$ của lớp cầu theo $m$, $r_0$, $R(t)$, $H(t)$ và $\\Omega(t)$, và chứng minh rằng tính chất của vũ trụ không thay đổi theo thời gian.",
+  "Sử dụng định luật Hubble, hãy tìm phương trình ẩn cho sự phụ thuộc thời gian của $R(t)$ theo $H_0$ và $\\Omega_0 = \\Omega(t_0)$. Chứng minh rằng tại thời điểm Vụ Nổ Lớn, về cơ bản vũ trụ hành xử vô cùng gần với một vũ trụ phẳng.",
+  "Bây giờ ta có thể đưa ra một ước lượng chính xác hơn về tuổi của vũ trụ, với giả thiết vũ trụ phẳng ($\\Omega_0 = 1$).",
+  "Hãy giải phương trình tìm được ở ý h để tìm tường minh $R(t)$, và biểu diễn $t_0$ theo $t_{\\mathrm{H}}$.",
+  "Hãy phác họa sơ bộ đồ thị hệ số tỉ lệ theo thời gian tính theo đơn vị $t_{\\mathrm{H}}$.",
+  "Bây giờ ta sẽ xét các trường hợp phức tạp hơn của vũ trụ đóng ($\\Omega_0 > 1$) và vũ trụ mở ($\\Omega_0 < 1$).",
+  "Với $\\Omega_0 > 1$, hãy tìm sự phụ thuộc ngược, tức thời gian như một hàm của hệ số tỉ lệ, theo $H_0$ và $\\Omega_0$.\n\nGợi ý:\n$$\\int\\sqrt{\\frac{x}{1-x}}\\,dx = \\arcsin(\\sqrt{x}) - \\sqrt{x(1-x)} + C .$$",
+  "Để có thể nghiên cứu $R(t)$, ta sẽ cố gắng biểu diễn hàm này dưới dạng tham số. Để làm điều này, ta ký hiệu hàm arcsin trong nghiệm trên là $p/2$. Hãy viết $R(p)$ và $t(p)$.",
+  "Hãy biểu diễn tuổi của vũ trụ $T$ tại thời điểm cuối cùng của Vụ Co Lớn (Big Crunch, ngược với Vụ Nổ Lớn) theo $t_{\\mathrm{H}}$ và $\\Omega_0$.",
+  "Hãy tìm kích thước cực đại (tức là $R$ cực đại) của vũ trụ theo $\\Omega_0$.",
+  "Với $\\Omega_0 = 2$, hãy phác họa sơ bộ đồ thị $R$ theo $t$ tính theo đơn vị $t_{\\mathrm{H}}$.",
+  "Với $\\Omega_0 < 1$, hãy tìm sự phụ thuộc ngược $t(R)$ theo $H_0$ và $\\Omega_0$.\n\nGợi ý:\n$$\\int\\sqrt{\\frac{x}{1+x}}\\,dx = -\\operatorname{arcsinh}(\\sqrt{x}) + \\sqrt{x(1+x)} + C .$$",
+  "Ký hiệu hàm arcsinh ở trên là $p/2$, và viết $R(p)$ và $t(p)$.",
+  "Chứng minh rằng, về lâu dài, sự giãn nở của vũ trụ sẽ tự ổn định vô cùng gần với một tốc độ đều, và tìm tốc độ đó theo $H_0$ và $\\Omega_0$.",
+  "Với $\\Omega_0 = 0.5$, hãy phác họa sơ bộ đồ thị $R(t)$ tính theo đơn vị $t_{\\mathrm{H}}$."
+ ]
+}

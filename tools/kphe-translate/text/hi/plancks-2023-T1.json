@@ -1,0 +1,10 @@
+{
+ "1": [
+  "$h$ ऊँचाई और $a$, $A$ ($a < A$) त्रिज्याओं वाले दो समाक्षीय बेलनों के बीच की गुहा में रहने वाले एक कण के ऊर्जा स्तर ज्ञात कीजिए, जैसा कि चित्र 1 में दर्शाया गया है। निम्नलिखित स्थितियों पर विचार कीजिए:\n\n{{fig:fig1a}}",
+  "$h \\gg A$ (दोनों बेलन अपने अक्ष के अनुदिश अनिश्चित रूप से विस्तृत हैं);",
+  "गुहा ऊपरी और निचले सिरों पर दो ढक्कनों द्वारा बंद है;",
+  "बेलन के अक्ष के अनुदिश निर्देशित एक एकसमान चुंबकीय क्षेत्र $\\vec B$ केवल सबसे छोटे बेलन के भीतर उपस्थित है, परंतु अन्य सभी स्थानों पर (गुहा सहित) शून्य है।",
+  "त्रिज्य भाग के लिए, वह समीकरण (या वे समीकरण) प्राप्त कर लेना पर्याप्त है जिनके हल ऊर्जा स्तर देते हैं।",
+  "**संकेत:**\n\ni) बेलनाकार निर्देशांकों में प्रवणता, कर्ल और लाप्लासियन हैं\n\n$$\\vec\\nabla = \\frac{\\partial}{\\partial z}\\hat z + \\frac{\\partial}{\\partial r}\\hat r + \\frac{1}{r}\\frac{\\partial}{\\partial \\phi}\\hat\\phi\\,, \\tag{1}$$\n\n$$\\vec\\nabla\\times\\vec A = \\frac{1}{r}\\left(\\frac{\\partial (rA_\\phi)}{\\partial r} - \\frac{\\partial A_r}{\\partial \\phi}\\right)\\hat z + \\left(\\frac{1}{r}\\frac{\\partial A_z}{\\partial \\phi} - \\frac{\\partial A_\\phi}{\\partial z}\\right)\\hat r + \\left(\\frac{\\partial A_r}{\\partial z} - \\frac{\\partial A_z}{\\partial r}\\right)\\hat\\phi\\,, \\tag{2}$$\n\n$$\\nabla^2 = \\frac{\\partial^2}{\\partial z^2} + \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2}{\\partial \\phi^2}\\,. \\tag{3}$$\n\nii) बेसेल फलन अवकल समीकरण\n\n$$x^2 y'' + x y' + (x^2 - \\alpha^2) y = 0 \\quad \\alpha > 0\\,. \\tag{4}$$\n\nके हल हैं। प्रथम प्रकार के बेसेल फलन, $y = J_\\alpha(x)$, $x \\to 0$ पर नियमित होते हैं, जबकि द्वितीय प्रकार के बेसेल फलन, $y = Y_\\alpha(x)$, उसी सीमा में अपसरित होते हैं। चित्र 2 में कुछ बेसेल फलन आलेखित किए गए हैं।\n\n{{fig:fig1b}}"
+ ]
+}

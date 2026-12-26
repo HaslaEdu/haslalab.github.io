@@ -1,0 +1,13 @@
+{
+ "9": [
+  "ある物質のフェルミ面が\n$$\\varepsilon(\\mathbf{k}) = \\hbar^2\\left(\\frac{k_x^2 + k_y^2}{m^*} + \\frac{k_z^2}{2m^*}\\right)$$\nで与えられる。ここで $m^*$ と $2m^*$ は有効質量、$\\mathbf{k} = (k_x, k_y, k_z)$ は電子の波数ベクトルである。\nフェルミ面上の点 $\\mathbf{k}^0 = (k_x^0, k_y^0, k_z^0)$ にある電子を考える。",
+  "電子の速度ベクトル $\\mathbf{v} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})$ を求めよ（$\\nabla_{\\mathbf{k}}$ は $\\mathbf{v}$ に関する勾配である）。",
+  "電場 $\\mathbf{E} = (E, 0, 0)$ を加える。",
+  "電子の加速度の向きと大きさを求めよ。",
+  "次に、電場の向きを $\\mathbf{E} = \\left(\\frac{E}{\\sqrt2}, 0, \\frac{E}{\\sqrt2}\\right)$ に変える。",
+  "電子の新しい加速度の向きと大きさを求めよ。",
+  "次に、電場を $\\mathbf{E} = \\mathbf{0}$ とし、代わりに磁場 $\\mathbf{B} = (B, 0, 0)$ を加える。",
+  "\n$$\\frac{dk_x}{dt} = 0;\\quad \\frac{dk_y}{dt} = -\\omega_1dk_z;\\quad \\frac{dk_z}{dt} = \\omega_2dk_y$$\nを示し、$\\omega_1$ と $\\omega_2$ を求めよ。",
+  "d) の結果から、電子が $\\mathbf{B}$ に垂直な平面内で振動することを示し、振動の振動数を求めよ。"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "1": [
+  "Trong bài này, chúng ta sẽ khảo sát nhiều khía cạnh khác nhau của một khí cụ bay tĩnh khí giả định mà ta sẽ gọi là khí cầu tĩnh điện. Ý tưởng là lấy một lá kim loại dẫn điện và tạo hình nó thành một mặt cầu bán kính $R$ (coi lá kim loại về cơ bản là không có trọng lượng và có độ bền cấu trúc đủ lớn). Sau đó hút hết không khí bên trong và, để cân bằng áp suất khí quyển, tích cho khí cầu một điện tích $Q$ thích hợp. Lực đẩy sẽ xuất hiện theo nguyên lí Archimedes giống như ở khí cầu khí nóng thông thường, và khí cụ sẽ có thể mang một tải trọng có khối lượng $M$.\\n\\n**Các câu hỏi**\\n\\nĐể đạt điểm tối đa, hãy đưa ra lập luận ngắn gọn cho các câu trả lời.",
+  "Đối với một khí cầu bán kính $R$ và tổng điện tích $Q$, hãy tìm",
+  "mật độ điện tích mặt $\\sigma$,",
+  "điện trường $\\mathbf{E}(\\mathbf{r})$ trong toàn không gian,",
+  "điện thế $V$ so với vô cực,",
+  "năng lượng $W$ cần thiết để tích điện cho mặt cầu.",
+  "Lấy hằng số điện môi của không khí xung quanh bằng đơn vị.",
+  "Tìm mật độ điện tích mặt $\\sigma$ vừa đúng cân bằng được áp suất khí quyển $P$. Bạn có thể làm như sau:",
+  "Xét một mảnh nhỏ trên một mặt dẫn điện tích điện bất kì. Chứng minh rằng điện trường hiệu dụng tác dụng lên mảnh đó là\\n\\n$$\\mathbf{E}_{\\mathrm{effective}} = \\frac{1}{2}(\\mathbf{E}_+ + \\mathbf{E}_-)$$\\n\\ntrong đó $\\mathbf{E}_+$ và $\\mathbf{E}_-$ lần lượt là điện trường ngay phía trên và ngay phía dưới mặt dẫn. (Gợi ý: xét riêng điện trường do mảnh nhỏ tạo ra và điện trường do tất cả các điện tích khác tạo ra.)",
+  "Tìm giá trị $\\sigma$ cần thiết để lực tĩnh điện làm giãn nở cân bằng với áp suất khí quyển làm co lại.",
+  "Bây giờ ta tính đến việc không khí có độ dẫn điện $s$ nhỏ nhưng khác không (nghịch đảo của điện trở suất $\\rho = 1/s$), khiến khí cầu phóng điện dần theo thời gian.",
+  "Nếu ban đầu khí cầu được tích điện $Q_0$ rồi để tự nhiên, hãy tìm sự biến thiên điện tích của nó theo thời gian $Q = Q(t)$.",
+  "Giả sử ta lắp một bộ nạp điện bù lại sự phóng điện qua không khí và giữ điện tích không đổi bằng $Q_0$. Bộ nạp này tiêu thụ công suất $\\Pi$ bằng bao nhiêu? Biểu diễn nó chỉ theo bán kính khí cầu $R$.",
+  "Mục đích của khí cầu là mang một tải trọng có khối lượng $M$ (trong bài này bỏ qua khối lượng của chính khí cầu.) Hãy tìm sự phụ thuộc vào $M$ của các đại lượng sau:",
+  "tổng điện tích $Q$,",
+  "năng lượng $W$ [xem Câu 1.(d)],",
+  "công suất $\\Pi$ [Câu 3.(b)].",
+  "Xét một khí cầu khí nóng thông thường. Giả sử nó có dạng cầu. Một đầu đốt khí đốt nóng không khí, làm khối lượng riêng của không khí bên trong khí cầu giảm và lực Archimedes tạo ra lực nâng. Hãy dùng lập luận vật lí và các cân nhắc thực tế để ước lượng công suất cần thiết của đầu đốt phụ thuộc như thế nào vào tải trọng có khối lượng $M$. Giả sử thể tích của khối lượng $M$ không đóng góp vào lực đẩy Archimedes. Nhận xét xem loại công nghệ nào phù hợp hơn cho việc bay. Mọi câu trả lời hợp lí đều được tính điểm.",
+  "Trong thực tế, có thể dự đoán rằng khí cầu tĩnh điện không kín hoàn toàn. Do đó, chân không bên trong sẽ dần dần bị không khí từ khí quyển tràn vào. Ta có thể mô hình hóa tình huống bằng cách hình dung trên khí cầu có những lỗ rất nhỏ với tổng diện tích $S \\ll R^2$. Giả sử thể tích của khối lượng $M$ không đóng góp vào lực đẩy Archimedes.",
+  "Cho áp suất khí quyển là $P_1$ và áp suất bên trong khí cầu là $P_2 \\ll P_1$. Tìm vận tốc $v_2$ của chất khí khi nó đi vào khí cầu qua một lỗ nhỏ nào đó trên bề mặt. Nhiệt độ khí quyển là $T_1$, chỉ số đoạn nhiệt $\\gamma$, khối lượng mol $\\mu$. [Gợi ý: Sử dụng phương trình Bernoulli (bảo toàn năng lượng cho một phần tử chất lưu). Giả sử chất khí chảy đủ nhanh để không kịp trao đổi nhiệt với môi trường xung quanh.]",
+  "Ta lắp một máy bơm giữ áp suất trong khí cầu ở mức $P_2 \\ll P_1$. Tìm công suất tiêu thụ của máy bơm này và biểu diễn nó theo tải trọng $M$. Giả sử kích thước lỗ của máy bơm bằng $S$, và $P_2 = 0$."
+ ]
+}

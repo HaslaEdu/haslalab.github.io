@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Weißes Licht fällt unter dem Winkel $i$ auf ein Prisma mit dem brechenden Winkel $A$, das sich in Luft befindet, wie gezeigt. $D$ sei die Ablenkung (nicht notwendigerweise minimal), die ein austretender Strahl einer bestimmten Wellenlänge erfährt.\n{{fig:fig6}}",
+  "Bestimme einen Ausdruck für $\\sin(D + A - i)$, der nur die Brechzahl $n$ und trigonometrische Funktionen von $i$ und $A$ enthält.",
+  "Es sei $A = 60.00^\\circ$ und $i = 45.62^\\circ$. Bestimme die Brechzahl ($n_\\lambda$) für einen Strahl der Wellenlänge $\\lambda$, der die Ablenkung $D = 49.58^\\circ$ erfahren hat.",
+  "Eine ausführliche mikroskopische Theorie liefert die Beziehung zwischen der Brechzahl $n$ des Prismenmaterials und der Kreisfrequenz $\\omega = 2\\pi c/\\lambda$ des einfallenden Lichts:\n$$\\frac{n^2-1}{n^2+2} = \\frac{Ne^2}{3\\epsilon_0 m_e}\\left(\\frac{1}{\\omega_0^2-\\omega^2}\\right)$$\nDabei ist $N$ die Elektronendichte und $\\omega_0 = 2\\pi c/\\lambda_0$ die Eigenfrequenz der Schwingung der Elektronen des Materials. Die übrigen Symbole haben ihre übliche Bedeutung. Die folgende Tabelle enthält die Brechzahlen bei sechs Wellenlängen.\n\n| $\\lambda\\ (\\mathrm{nm})$ | $706.54$ | $667.82$ | $501.57$ | $492.19$ | $447.15$ | $438.79$ |\n| --- | --- | --- | --- | --- | --- | --- |\n| $n$ | $1.6087$ | $1.6108$ | $1.6263$ | $1.6277$ | $1.6358$ | $1.6376$ |\n\nForme die obige Gleichung so um, dass sich eine lineare Beziehung zwischen $\\beta = (n^2+2)/(n^2-1)$ und einer geeigneten Potenz von $\\lambda$ ergibt. Erstelle eine Tabelle und ein Diagramm, aus denen du $N$ und $\\omega_0$ bestimmen kannst. (Diesem Heft liegen zwei Blätter Millimeterpapier bei, falls dir ein Fehler unterläuft.)",
+  "Berechne die Werte von $N$, $\\omega_0$ aus dem von dir gezeichneten Diagramm. Zu welchem Bereich des elektromagnetischen Spektrums gehört $\\lambda_0$?",
+  "Ein Röntgenstrahl der Energie $1.000\\ \\mathrm{keV}$ fällt auf das Prisma. Wenn wir $n = 1 + \\delta$ schreiben, bestimme den Zahlenwert von $\\delta$ für diesen Strahl.",
+  "Für den Röntgenstrahl aus dem vorigen Teil sei $i_c$ der Grenzwinkel der Totalreflexion und $\\theta_c = 90 - i_c$ der zugehörige Streifwinkel. Bestimme $\\theta_c$."
+ ]
+}

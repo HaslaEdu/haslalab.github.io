@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Do alto de uma torre de altura $h$, duas pedras são lançadas simultaneamente com velocidades iguais $v$, perpendiculares entre si e com ângulos diferentes em relação à horizontal, de modo que se movem no mesmo plano vertical. Algum tempo após o lançamento, imediatamente antes de uma das pedras atingir o solo, verificou-se que os vetores velocidade das pedras formavam ângulos iguais com a horizontal.\n\nDetermine esse ângulo $\\varphi$ e a distância $l$ entre as pedras nesse instante.\n\nSabe-se que, no instante inicial, ambas as pedras se afastam do solo e que, imediatamente antes de uma pedra atingir o solo, a outra pedra também está se aproximando do solo. A torre está sobre uma superfície horizontal. A aceleração da gravidade é $g$. Despreze a resistência do ar."
+ ],
+ "2": [
+  "No arquivo de Lord Kelvin foram encontradas anotações sobre um ciclo formado por quatro processos quase estáticos $1-2$, $2-3$, $3-4$ e $4-1$, realizados sucessivamente por um gás ideal clássico poliatômico. O gráfico do ciclo foi perdido, mas soube-se que, nos processos $1-2$ e $3-4$, em qualquer pequeno trecho, a variação da energia interna era exatamente igual ao trabalho realizado pelo gás e, nos processos $2-3$ e $4-1$, em qualquer pequeno trecho, a variação da energia interna era exatamente igual ao trabalho realizado sobre o gás pelas forças externas.\n\nForam dadas as temperaturas de três pontos do ciclo: $T_1 = T_3 = 2T_0$, $T_4 = T_0$. No ponto 4, a pressão e o volume são, respectivamente, $p_4 = p_0$, $V_4 = V_0$.",
+  "Qual era a temperatura do gás $T_2$ no ponto 2?",
+  "Reconstrua o gráfico do ciclo nas coordenadas $\\log_2\\frac{p}{p_0}$ em função de $\\log_2\\frac{V}{V_0}$.",
+  "Determine o rendimento do ciclo."
+ ],
+ "3": [
+  "Um cilindro dielétrico vertical semi-infinito, maciço e homogêneo, de raio $R$, está carregado com uma densidade de carga $\\rho$ constante em todo o seu volume. Um disco fino de espessura $d$ ($d \\ll R$) foi cortado do cilindro, depois encostado de volta nele e solto (veja a Figura 1). O disco permaneceu em repouso, e verificou-se que a única força de interação entre o disco e o cilindro é a força de repulsão eletrostática de módulo\n$$F_0 = \\frac{4}{3}\\frac{\\rho^2R^3d}{\\varepsilon_0}.$$\n{{fig:fig3}}",
+  "Encontre a densidade $D$ do material do cilindro.",
+  "Dá-se ao disco uma velocidade $v_0$ dirigida verticalmente para cima, tal que ele realiza pequenas oscilações, movendo-se em translação. Determine o período dessas oscilações.",
+  "Em seguida, um pequeno anel foi cortado do disco e removido. O centro do disco permaneceu sobre o eixo do cilindro, e o novo raio é $R' = R - \\Delta R$, onde $\\Delta R \\ll R$.",
+  "Determine a posição de equilíbrio do disco de raio $R'$. Na resposta, dê a largura $z_0$ da folga entre o disco e o cilindro na posição de equilíbrio.",
+  "Suponha que o disco de raio $R'$ esteja na posição de equilíbrio. Determine o período das pequenas oscilações do disco ao se mover em translação ao longo do eixo do cilindro, depois de receber a mesma velocidade $v_0$ dirigida verticalmente para cima. Se você não resolveu a parte 3, considere $z_0 > 0$ uma grandeza conhecida.",
+  "Observações. A aceleração da gravidade é $g$. Suponha que o disco só possa se mover em translação ao longo do eixo de simetria do sistema e que as bases do disco sejam horizontais. Não há forças de atrito. Quaisquer colisões possíveis são perfeitamente elásticas. Não leve em conta a interação gravitacional entre o disco e o cilindro, o magnetismo nem a radiação eletromagnética. Considere o dielétrico não polarizável."
+ ],
+ "4": [
+  "No início de sua carreira de experimentador, Glitch dedicava-se ao desenvolvimento de novos dispositivos. Um deles era um capacitor de construção bastante incomum. Sobre as duas superfícies de uma placa de vidro retangular de espessura $h = 0.5\\ \\mathrm{mm}$ foi depositado um revestimento metálico (M), que servia como armaduras do capacitor. Um lado da placa estava completamente coberto de metal; o outro, apenas parcialmente (Figura 2). Uma pequena gota de líquido condutor (D), que não molha o vidro de forma alguma, foi colocada na área não revestida. O condutor ligado à armadura com o líquido se dividia em dois, de modo que uma parte estava ligada à área revestida e a outra extremidade estava imersa na gota de líquido.\n{{fig:fig4a}}\n\nEm um dos experimentos, o capacitor de Glitch foi ligado em série com outro capacitor de capacitância constante (o capacitor de referência) a uma fonte de tensão ajustável. A tensão da fonte foi aumentada suavemente a partir de zero, e estudou-se a dependência da tensão $U_C$ no capacitor de referência em função da tensão da fonte $U$. O gráfico era formado por dois segmentos lineares (Figura 3), e a tensão no capacitor de referência no ponto de quebra era um terço da tensão da fonte $U_1$ correspondente a esse ponto.\n{{fig:fig4b}}",
+  "Qual era a tensão no capacitor de referência para a tensão da fonte $U = 2U_1$?",
+  "Determine o coeficiente de tensão superficial do líquido usado por Glitch, se $U_1 = 5.9\\ \\mathrm{kV}$.",
+  "A constante elétrica é $\\varepsilon_0 = 8.85\\cdot 10^{-12}\\ \\mathrm{F/m}$. A permissividade do vidro é $\\varepsilon = 7$. A espessura da placa de vidro é pequena em comparação com suas dimensões. Os coeficientes de tensão superficial do líquido na fronteira com o ar e com o vidro são iguais. O efeito da gravidade pode ser desprezado."
+ ],
+ "5": [
+  "No eixo óptico principal (EOP na figura) de uma lente convergente delgada de distância focal $F$ há uma fonte de luz pontual monocromática $S$ de comprimento de onda $\\lambda$. Sabe-se que o diâmetro da lente é $D$, com $\\sqrt{\\lambda F} \\ll D \\ll F$. A lente é cortada em duas metades idênticas (semilentes), que são deslocadas paralelamente às suas posições originais (veja a Figura 4) ao longo do eixo óptico principal. Uma metade (a superior) fica a uma distância $d_1 = 4F/3$ da fonte, e a outra (a inferior) a uma distância $d_2 = 2F$.\n{{fig:fig5}}",
+  "Encontre as distâncias $l_1$ e $l_2$ da fonte até suas imagens nas metades superior e inferior da lente.",
+  "Uma tela é colocada perpendicularmente ao eixo óptico principal a uma certa distância $L$ da fonte.",
+  "Descreva o padrão observado na tela (desenhe-o esquematicamente e determine os valores de suas características essenciais) para $L_1 = 3F$ e $L_2 = 6F$.",
+  "A que distância $L_3 > 2F$ se observa na tela uma imagem em forma de círculo?",
+  "A tela é fixada a uma distância $L_4 = 40F/9$ da fonte.",
+  "Descreva qualitativamente e explique o padrão observado na tela, indicando todos os seus detalhes característicos.",
+  "Vamos do ponto em que o eixo óptico principal cruza a tela para cima, até a borda do padrão observado. Determine em quantos intervalos desse caminho a iluminância da tela aumenta. Para o cálculo, use os valores $F = 4\\ \\mathrm{m}$, $\\lambda = 650\\ \\mathrm{nm}$, $D = 5\\ \\mathrm{cm}$.",
+  "Suponha que a lente original fosse ideal: ela tinha a propriedade de tautocronismo (raios de uma mesma fonte que passam por pontos diferentes da lente chegam ao novo ponto de interseção no mesmo tempo), e, ao passar pelo seu foco, a fase da onda luminosa variava bruscamente de $\\pi$.\n\nTodos os raios que não chegam diretamente da fonte às semilentes são bloqueados por diafragmas."
+ ]
+}

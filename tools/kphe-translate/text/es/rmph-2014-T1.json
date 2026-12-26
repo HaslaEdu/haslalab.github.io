@@ -1,0 +1,23 @@
+{
+ "1": [
+  "Este problema tiene dos partes.\n\n**A. Determinación del radio de curvatura de una curva plana mediante la Mecánica**\n\nCada elemento de longitud infinitesimal de una curva puede considerarse perteneciente a una circunferencia de cierto radio (véase la Figura 1). Este radio se denomina radio de curvatura. Para determinar el radio de curvatura en algún punto de una curva plana, se puede considerar que la curva es la trayectoria de un objeto puntual, y que el punto dado es el propio objeto.\n{{fig:fig1}}\nSea $y = f(x)$ la ecuación de la curva, donde $x$ e $y$ son las coordenadas del objeto.",
+  "Exprese las componentes $v_x$ y $v_y$ de la velocidad del objeto en función de $x$ y sus derivadas temporales, y de $f(x)$ y sus derivadas.",
+  "Sea $a_t$ la componente del vector aceleración paralela a la velocidad. Exprese el vector $\\vec{a}_t$ en función de $v_x$, $v_y$, las componentes $a_x$ y $a_y$ de la aceleración, y los vectores unitarios $\\vec{i}$ y $\\vec{j}$ de los ejes $Ox$ y $Oy$.",
+  "Exprese el módulo (es decir, el valor absoluto) de la componente $\\vec{a}_n$ de la aceleración perpendicular a la velocidad, en función de $v_x$, $v_y$, $a_x$ y $a_y$.",
+  "Exprese el radio de curvatura en función de $f(x)$ y sus derivadas.",
+  "Halle el radio de curvatura de la parábola $y = Ax^2$ ($A > 0$) en un punto de coordenada $x = x_0$.",
+  "Halle el periodo de las pequeñas oscilaciones que realiza una cuenta en el fondo de una superficie lisa de ecuación $y = \\sin 2x\\ [\\mathrm{m}]$. Puede usar $g \\approx \\pi^2\\ [\\mathrm{m/s^2}]$, donde $g$ es la aceleración de la gravedad.",
+  "**B. Muelles sobre una circunferencia**\n\nEn este problema investigaremos el movimiento de un objeto puntual de masa $m$ unido a $N + 1$ muelles de constante elástica $k$. Los muelles están sujetos a una circunferencia de radio $R$ (véase la Figura 2) y tienen una longitud natural despreciable. Los puntos en los que están sujetos los muelles están distribuidos uniformemente sobre la circunferencia de modo que, cuando el objeto está en el centro de la circunferencia, el ángulo entre dos muelles adyacentes es igual a $2\\pi/(N+1)$. Numeramos los muelles de $0$ a $N$.\n{{fig:fig2}}\nSean el ángulo $\\alpha$ y la coordenada radial $r$ del objeto los definidos en la Figura 3. El objeto puede moverse en el plano de la circunferencia y despreciamos los efectos de la gravedad en todo el problema.\n{{fig:fig3}}",
+  "Calcule la longitud $l_n$ del $n$-ésimo muelle para $r$ y $\\alpha$ arbitrarios.",
+  "Escriba la energía cinética $E_{\\mathrm{kin}}$ y la energía potencial $E_{\\mathrm{pot}}$ del objeto en función de $r$, $\\alpha$ y sus derivadas temporales. (No evalúe todavía la suma de la energía potencial.)",
+  "Calcule las sumas\n$$\\sum_{n=0}^{N}\\cos\\left(\\frac{2n\\pi}{N+1}\\right)$$\ny\n$$\\sum_{n=0}^{N}\\sin\\left(\\frac{2n\\pi}{N+1}\\right)$$\ny use los resultados para evaluar $E_{\\mathrm{pot}}$ para $N$ arbitrario.",
+  "Demuestre que el momento angular $L$ se conserva.",
+  "Escriba la ecuación implícita para $r$ en función de $\\mathcal{L} \\equiv L/m$ y $\\omega^2 \\equiv (N+1)k/m$.",
+  "Realice la sustitución\n$$r(t) = \\sqrt{z^2(t)+K},$$\ncon $K$ un parámetro no especificado, y obtenga la ecuación «del movimiento» para $z(t)$.\n\nQuizá sorprendentemente, esta ecuación admite soluciones oscilatorias $z(t) = A\\cos(\\omega t+\\phi_0)$.",
+  "Demuestre esto y determine $A$ en función de $\\mathcal{L}$, $K$ y $\\omega$.\n\n$K$ y $\\phi_0$ pueden considerarse constantes de integración que deben especificarse mediante las condiciones iniciales. Como la ecuación del movimiento es de segundo orden y tenemos dos constantes de integración, esta es la función más general que describe la distancia $r(t)$. Por otra parte, se puede observar que la ecuación para $r(t)$ no cambia al sustituir $r$ por $-r$. Físicamente, esto es lo mismo que sustituir $\\alpha$ por $\\alpha+\\pi$, lo que significa que la distancia del centro de la circunferencia al objeto es la misma en dos direcciones opuestas cualesquiera.",
+  "Escriba $r(t)$ en función de $\\mathcal{L}$, $\\omega$, $K$ y $\\phi_0$. ¿Es $r(t)$ periódica? ¿Es periódico el movimiento? ¿Tienen ambos el mismo periodo?",
+  "Describa el movimiento del objeto cuando $L = 0$.",
+  "Halle el posible valor de $r$ para el cual el objeto podría realizar un movimiento circular uniforme.\n\nSuponga ahora que retiramos los muelles numerados $0, d, 2d, \\dots$, donde $d$ divide a $N + 1$.",
+  "Argumente que la $r(t)$ deducida en el apartado n. sigue siendo válida, pero para un valor diferente de $\\omega$. ¿Cuál es este nuevo valor $\\omega'$ en función de $\\omega$, $N$ y $d$?"
+ ]
+}

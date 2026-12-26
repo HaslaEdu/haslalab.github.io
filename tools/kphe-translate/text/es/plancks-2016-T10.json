@@ -1,0 +1,14 @@
+{
+ "10": [
+  "Se considera un recipiente que contiene un gas ideal a la temperatura $T$ y presión $P$; en una parte de la superficie del recipiente hay $N_0$ centros de adsorción, siendo el número de estos centros de adsorción muy pequeño comparado con el número total de partículas; las partículas adsorbidas permanecen localizadas, sin traslaciones, y para extraer una partícula de un centro de adsorción hacia la fase gaseosa se necesita la energía $\\varepsilon$. Consideramos que en la fase gaseosa las partículas se comportan como puntos materiales de masa $M$ (es decir, solo tienen grados de libertad de traslación), y en la fase adsorbida las partículas se comportan como osciladores armónicos isótropos de frecuencia $\\omega$.\nEn condiciones de equilibrio, cuando una pequeña parte de las partículas está adsorbida y el resto está en la fase gaseosa, definimos el *grado de recubrimiento* mediante la relación\n\n$$\\theta(T, P) \\equiv \\frac{\\langle N_a\\rangle}{N_0},$$\n\ndonde $N_0$ es el número de centros de adsorción y $\\langle N_a\\rangle$ es el número medio de partículas adsorbidas.",
+  "Si consideramos que el sistema gaseoso es un reservorio de partículas para el sistema adsorbido (es decir, el sistema de partículas adsorbidas está en condiciones grancanónicas), se pide determinar:",
+  "el potencial químico de la fase gaseosa, considerada en condiciones canónicas, pero expresado en función de la temperatura y la presión $\\mu(T, P)$;",
+  "el número medio grancanónico de partículas adsorbidas $\\langle N_a\\rangle(T; N_0)$, en función del potencial químico impuesto por la fase gaseosa;",
+  "el grado de recubrimiento $\\theta(T, P)$, obtenido a partir de los resultados anteriores.",
+  "Si consideramos el formalismo canónico, en el que los dos subsistemas tienen números de partículas $N_g$ y $N_a$, se pide obtener el grado de recubrimiento pasando por las siguientes etapas:",
+  "la obtención del potencial químico canónico de la fase gaseosa $\\mu_g(T, V, N_g)$ y $\\mu_g(T, P)$;",
+  "la obtención del potencial químico canónico del sistema adsorbido $\\mu_a(T, N_a; N_0)$;",
+  "usando la condición de equilibrio químico entre los dos subsistemas $\\mu_g = \\mu_a$, se obtiene el grado de recubrimiento $\\theta(T, P)$;",
+  "se pide demostrar que los dos métodos (el grancanónico y el canónico) conducen a resultados idénticos."
+ ]
+}

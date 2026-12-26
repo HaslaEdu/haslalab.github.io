@@ -1,0 +1,13 @@
+{
+ "8": [
+  "**8.1 Phần A - Lát gạch Cairo**\n\nVới cách lát gạch Cairo, một mặt phẳng hai chiều được lấp đầy hoàn toàn bởi các hình ngũ giác. Hình học của một hình ngũ giác được tạo bởi bốn cạnh có độ dài bằng nhau (màu xanh lam) và một cạnh có độ dài khác (màu đỏ), với các góc $90^\\circ$ và $120^\\circ$ (xem Hình 1).\n\n{{fig:fig8a}}",
+  "Xác định mạng Bravais 2D của cách lát Cairo.",
+  "Vẽ các vectơ ô cơ sở $\\mathbf{a}$ và $\\mathbf{b}$ và góc $\\gamma$ giữa chúng.",
+  "Đưa ra cách suy luận (hoặc lập luận) cho góc $\\gamma$ đã cho.",
+  "Có bao nhiêu viên gạch trong một ô cơ sở?",
+  "Xác định nhóm đối xứng hình nền 2 chiều của cách lát Cairo. Tất cả các nhóm đối xứng hình nền có thể có được cho trên Hình 2\n\n{{fig:fig8b}}",
+  "Mạng Bravais là một mảng vô hạn các điểm rời rạc được sinh ra bởi một tập các vectơ tịnh tiến rời rạc là bội của các vectơ ô cơ sở $\\mathbf{a}$ và $\\mathbf{b}$. Cách lát phải được tái tạo bằng cách gán một tập các viên gạch cho mỗi nút mạng của mạng Bravais.\n\n**Năm mạng Bravais 2D hiện có:**\n- lập phương: $a = b$, $\\gamma = 90^\\circ$\n- lục giác: $a = b$, $\\gamma = 120^\\circ$\n- chữ nhật: $a \\neq b$, $\\gamma = 90^\\circ$\n- chữ nhật tâm: $a \\neq b$, $\\gamma = 90^\\circ$ và hai nút mạng trên một ô cơ sở\n- xiên: $a \\neq b$, $\\gamma \\neq 90^\\circ$\n\n**Các quy tắc ưu tiên để xác định mạng Bravais 2D:**\ni. Đối xứng cao nhất (lập phương > lục giác > chữ nhật > xiên)\nii. Diện tích ô cơ sở nhỏ nhất\niii. Các hằng số mạng $a$ và $b$ nhỏ nhất\niv. $a < b$, $\\gamma \\geq 90^\\circ$",
+  "**8.2 Phần B - Lát gạch Trihex**\n\nVới cách lát tam giác/lục giác (TriHex), một mặt phẳng hai chiều được lấp đầy hoàn toàn bởi hai loại gạch khác nhau: một loại gạch là tam giác đều và loại gạch thứ hai là lục giác. Có hai độ dài cạnh khác nhau: màu xanh lam và màu đỏ, với tỉ số độ dài tương ứng là $3:2$. Cách sắp xếp các viên gạch được cho trên Hình 3.",
+  "Như ở Phần A, hãy xác định các mục (a)-(e) cho cách lát Trihex\n\n{{fig:fig8c}}"
+ ]
+}

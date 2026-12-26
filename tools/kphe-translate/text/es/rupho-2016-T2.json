@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Sobre una superficie horizontal sobresale una colina esférica cuyo perfil es un cuarto de circunferencia de radio $R$. En la cima de la colina se coloca un pequeño disco de masa $m$ y se le comunica una velocidad inicial horizontal $v_0$ (Figura 6). El coeficiente de rozamiento entre la colina y el disco depende del ángulo $\\alpha$ según la ley $\\mu = \\operatorname{tg}\\alpha$.\n{{fig:fig6}}",
+  "¿Al cabo de qué tiempo $\\tau$ alcanzará el cuerpo la superficie horizontal si desciende sin separarse de la colina?",
+  "¿Cuál es el trabajo $A_{\\text{тр}}$ realizado por la fuerza de rozamiento hasta ese momento?",
+  "¿Para qué valores de $v_0$ el disco no se separará de la superficie de la colina?"
+ ],
+ "2": [
+  "Por un tubo de sección $S$ fluye una suspensión: un líquido que arrastra consigo pequeños gránulos compresibles (Figura 7). En la sección donde la presión es $p$ el volumen de un gránulo es $V$, y en la sección con presión reducida $p - \\Delta p$ el volumen de un gránulo es $V + \\Delta V$. El número de gránulos que atraviesan cualquier sección del tubo por unidad de tiempo es $\\nu$. Halle la masa de suspensión $\\mu$ que pasa por el tubo por unidad de tiempo en régimen estacionario, si no hay rozamiento con las paredes del tubo y la velocidad del líquido y de los gránulos es la misma en toda la sección. Desprecie la variación de la densidad del líquido.\n{{fig:fig7}}"
+ ],
+ "3": [
+  "Como es bien sabido, a presión atmosférica el agua empieza a congelarse, y el hielo a fundirse, a la temperatura $t_0 = 0\\ ^\\circ\\mathrm{C}$. A presiones mayores que la atmosférica, el agua puede permanecer en fase líquida también a temperaturas más bajas. Un aumento de la presión de $133\\ \\mathrm{atm}$ disminuye la temperatura de fusión del hielo en $1\\ ^\\circ\\mathrm{C}$. En el estado inicial, una masa de agua $m_0 = 1\\ \\mathrm{kg}$ y una cantidad muy pequeña de hielo están en equilibrio dentro de una envoltura adiabática a la presión $p_1 = 200\\ \\mathrm{atm}$. En un proceso adiabático la presión se reduce lentamente hasta la atmosférica, $p_0 = 1\\ \\mathrm{atm}$.",
+  "Halle la variación de la masa de hielo $\\Delta m_{\\text{л}}$.",
+  "Halle la variación del volumen del sistema agua + hielo.",
+  "¿Qué trabajo realiza el sistema contra la presión externa mientras esta disminuye de $p_1$ a $p_0$?",
+  "El calor específico del agua es $c_{\\text{в}} = 4.2\\ \\mathrm{J/g}$, el del hielo $c_{\\text{л}} = 2.1\\ \\mathrm{J/g}$. El calor latente específico de fusión del hielo es $q = 336\\ \\mathrm{J/g}$. Densidades del agua y del hielo a presión atmosférica: $\\rho_{\\text{в}} = 1\\ \\mathrm{g/cm^3}$, $\\rho_{\\text{л}} = 0.9\\ \\mathrm{g/cm^3}$.\n\nLa compresibilidad del agua es $G = -\\frac{1}{V}\\frac{\\Delta V}{\\Delta P} = 5\\cdot 10^{-10}\\ \\mathrm{Pa^{-1}}$; la compresibilidad del hielo es menor que la del agua."
+ ],
+ "4": [
+  "Un circuito eléctrico (Figura 8) consta de 2016 eslabones formados por diodos y resistencias idénticos. La característica corriente–tensión de un diodo se muestra en la Figura 9; la tensión es $U_d = 1\\ \\mathrm{V}$. La resistencia de cada resistencia es $R = 1\\ \\Omega$. A la entrada del circuito se aplica una tensión constante $U_0$.\n{{fig:fig8}}\n{{fig:fig9}}",
+  "Determine las corrientes a través de los diodos y a través de las resistencias para la tensión de entrada $U_0 = 4.4\\ \\mathrm{V}$.",
+  "Trace la característica corriente–tensión del circuito (la dependencia de la corriente $I_0$ respecto de $U_0$) en el intervalo de $0\\ \\mathrm{V}$ a $3\\ \\mathrm{V}$.",
+  "Determine la tensión de entrada $U_0$ para la cual la corriente a través del circuito es $I_0 = 14\\ \\mathrm{A}$."
+ ],
+ "5": [
+  "En el circuito eléctrico (Figura 10) todos los elementos pueden considerarse ideales. Inicialmente el condensador de capacidad $C$ está descargado. Se cierra el interruptor $K$ y luego, cuando la rapidez de variación de la energía en el condensador alcanza su máximo, se abre.\n{{fig:fig10}}",
+  "Halle la potencia $N$ desarrollada por la fuente de tensión continua en el momento en que se abre el interruptor.",
+  "Sean las resistencias de los resistores $R_1 = R_2 = R$. En este caso la rapidez de variación de la energía en el condensador alcanza su máximo al cabo del tiempo $t_0 = CR\\ln\\sqrt{2}$ (este tiempo puede hallarse resolviendo la ecuación diferencial correspondiente, que usted no necesita resolver). Determine la cantidad de calor $Q$ desprendida en el circuito mientras el interruptor $K$ está cerrado."
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Dòng điện được đặc trưng bởi cường độ và tần số của nó. Trong thực tế, khi đặt vào lối vào một hiệu điện thế tuần hoàn nào đó, đôi khi người ta muốn lọc bỏ một số tần số. Các mạch cho phép đạt được điều này được gọi là bộ lọc. Trong bài toán này, hãy xét bộ lọc thông thấp đơn giản nhất: mạch $RC$ (xem hình vẽ).\n{{fig:fig1}}",
+  "**Phần A. Tín hiệu điều hòa (0,8 điểm)**",
+  "Đặt vào lối vào một tín hiệu có biên độ hiệu điện thế $V_{in}$ và tần số góc $\\omega$.\nXác định biên độ hiệu điện thế $V_C$ của tín hiệu ra. Biểu diễn đáp số theo $V_{in}$, $\\omega$, $R$, $C$.",
+  "Vẽ đồ thị đặc tuyến biên độ – tần số của tín hiệu ra.",
+  "Giả sử đặt vào lối vào một tín hiệu có dạng $\\sum_i V_{in} \\sin \\omega_i t$ (với mọi $i$ đều thỏa mãn điều kiện $\\omega_i < \\omega_{i+1}$). Khi đó tín hiệu ra có dạng $\\sum_i V_i \\sin(\\omega_i t + \\phi_i)$. Đại lượng nào lớn hơn: $V_i$ hay $V_{i+1}$?",
+  "**Phần B. Xung chữ nhật đơn (1,0 điểm)**\n\nTuy nhiên, tín hiệu vào không phải lúc nào cũng có dạng sin (hoặc dạng tổng hữu hạn các hàm sin). Trong phần tiếp theo của bài toán, hãy xét một xung chữ nhật đơn (xem Hình 2) có biên độ $U$ và độ dài $\\tau$ được đặt vào mạch $RC$.\n{{fig:fig2}}",
+  "Xét một xung ngắn “đạn đạo” ($\\tau \\ll RC$).\nHiệu điện thế ra cực đại $U_{CM}$ trong quá trình như vậy bằng bao nhiêu? Biểu diễn đáp số theo $U$, $\\tau$, $R$, $C$.",
+  "Hiệu điện thế ra cực đại $U_{CM}$ thay đổi thế nào nếu tăng biên độ xung lên gấp đôi và giảm độ dài xung đi một nửa? Tức là, tìm tỉ số $U_{CM2}/U_{CM1}$.",
+  "**Phần C. Các xung chữ nhật tuần hoàn (6,2 điểm)**\n\nXét một tín hiệu vào tuần hoàn gồm các xung chữ nhật ngắn liên tiếp hướng ngược chiều nhau. Chu kì của tín hiệu là $T$, biên độ tín hiệu là $U$, độ dài xung là $\\tau$. Hệ số lấp đầy là đại lượng $S = 2\\tau/T$. Ta cũng đưa vào đại lượng không thứ nguyên $A = T/RC$.\n{{fig:fig3}}",
+  "Vẽ định tính đồ thị của tín hiệu ra theo thời gian ở chế độ ổn định.",
+  "Xác định tỉ số giữa biên độ tín hiệu ra và biên độ tín hiệu vào, $U_M/U$. Biểu diễn đáp số theo $A$ và $S$.",
+  "Coi $S \\ll 1$ và $A \\gg 1$, hãy tìm trong gần đúng bậc nhất giá trị $A$ mà tại đó $U_M/U = 1/2$. Biểu diễn đáp số theo $S$.",
+  "Bằng phương pháp lặp liên tiếp, hãy tìm $A$ mà tại đó $U_M/U = 1/2$, chính xác đến chữ số có nghĩa thứ tư, với $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Vẽ định tính các đồ thị của $U_M/U$ theo $A$, với thang logarit theo $A$, khi $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Vẽ định tính các đồ thị của sự phụ thuộc chuẩn hóa $U_M/(US)$ theo $A$, với thang logarit trên cả hai trục, khi $S_3 = 0.1$; $S_4 = 0.01$.",
+  "**Phần D. Các xung chữ nhật trong mạch LC (2,0 điểm)**\n\nBây giờ xét một mạch $LC$ lí tưởng.\n{{fig:fig4}}",
+  "Tại thời điểm $t = 0$, một mạch có tần số riêng $f = 100\\ \\mathrm{Hz}$ được kích thích bởi một dãy tuần hoàn các xung chữ nhật có độ dài $\\tau = 0.02\\ \\mathrm{s}$ (Hình 4). Biên độ xung là $U_0 = 5\\ \\mathrm{V}$. Tìm chu kì lặp lại của xung $T$ để giá trị trung bình của hiệu điện thế trên tụ điện là $U_{\\text{ср}} = 2\\ \\mathrm{V}$. Vẽ đồ thị $U_C(t)$. Ghi tất cả các giá trị đặc trưng trên đồ thị."
+ ]
+}

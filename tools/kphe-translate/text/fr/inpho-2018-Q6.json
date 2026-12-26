@@ -1,0 +1,21 @@
+{
+ "6": [
+  "On considère $n$ moles d'un gaz non parfait (réel). Son équation d'état peut être décrite par l'équation de Van der Waals\n\n$$\\left(P + \\frac{an^2}{V^2}\\right)\\left(\\frac{V}{n} - b\\right) = RT$$\n\noù $a$ et $b$ sont des constantes positives. On prend une mole de gaz ($n = 1$). Il faut garder à l'esprit qu'on doit souvent faire des approximations judicieuses pour comprendre les systèmes réels.",
+  "Pour cette partie uniquement, on prend $a = 0$. Obtenir, en fonction de $V$, $T$ et de constantes, des expressions pour",
+  "le coefficient de dilatation volumique ($\\beta$) ;",
+  "la compressibilité isotherme ($\\kappa$).",
+  "**Point critique :**\n\nLe gaz de Van der Waals présente une transition de phase. Une isotherme typique à basse température est représentée sur la figure. Ici $L$ ($G$) représente la phase liquide (gazeuse) et, à $P_{LG}$, il existe trois solutions possibles pour le volume ($V_L, V_{LG}, V_G$). Lorsque la température augmente, à une certaine température $T_c$, les trois valeurs du volume se confondent en une seule valeur $V_c$ (la pression correspondante étant $P_c$). C'est ce qu'on appelle le point critique. Lorsque la température augmente encore, il n'existe plus qu'une seule solution réelle pour le volume et l'isotherme ressemble à celle d'un gaz parfait.\n\n{{fig:fig6a}}\n\n{{fig:fig6b}}",
+  "Obtenir les constantes critiques $P_c$, $V_c$ et $T_c$ en fonction de $a$, $b$ et $R$.",
+  "Obtenir les valeurs de $a$ et $b$ pour le $\\mathrm{CO_2}$ sachant que $T_c = 3.04\\times10^{2}\\ \\mathrm{K}$ et $P_c = 7.30\\times10^{6}\\ \\mathrm{N\\cdot m^{-2}}$.",
+  "La constante $b$ représente le volume des molécules de gaz du système. Estimer la taille $d$ d'une molécule de $\\mathrm{CO_2}$.",
+  "**La phase gazeuse :**\n\nPour la phase gazeuse, le volume vérifie $V_G \\gg b$. Soit $P_{LG} = P_0$ la pression de vapeur saturante.",
+  "Obtenir l'expression de $V_G$ en fonction de $R$, $T$, $P_0$ et $a$.",
+  "Donner l'expression correspondante de $V_I$ pour un gaz parfait.",
+  "Obtenir $(V_G - V_I)/V_I$ pour l'eau sachant que $T = 1.00\\times10^{2}\\ {}^{\\circ}\\mathrm{C}$, $P_0 = 1.00\\times10^{5}\\ \\mathrm{Pa}$, $b = 3.10\\times10^{-5}\\ \\mathrm{m^{3}\\cdot mol^{-1}}$ et $a = 0.56\\ \\mathrm{m^{6}\\cdot Pa\\cdot mol^{-2}}$. Commenter le résultat.",
+  "**La phase liquide :**\n\nPour la phase liquide, $P \\ll a/V_L^2$.",
+  "Obtenir l'expression de $V_L$.",
+  "Obtenir la masse volumique de l'eau ($\\rho_w$). On peut prendre la masse molaire égale à $1.80\\times10^{-2}\\ \\mathrm{kg\\cdot mole^{-1}}$.",
+  "La chaleur de vaporisation est l'énergie nécessaire pour vaincre la force intermoléculaire attractive lorsque le système passe de la phase liquide ($V_L$) à la phase gazeuse ($V_G$). C'est le terme $a/V^2$ qui la représente. Obtenir l'expression de la chaleur latente massique de vaporisation ($L$) et obtenir sa valeur pour l'eau.",
+  "**Tableau des constantes** (d'après la page de garde de l'épreuve)\n\nVitesse de la lumière dans le vide : $c = 3.00\\times10^{8}\\ \\mathrm{m\\cdot s^{-1}}$\nConstante de Planck : $h = 6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$, $\\hbar = h/2\\pi$\nConstante universelle de gravitation : $G = 6.67\\times10^{-11}\\ \\mathrm{N\\cdot m^{2}\\cdot kg^{-2}}$\nValeur absolue de la charge de l'électron : $e = 1.60\\times10^{-19}\\ \\mathrm{C}$\nMasse au repos de l'électron : $m_e = 9.11\\times10^{-31}\\ \\mathrm{kg}$\nMasse au repos du proton : $m_p = 1.67\\times10^{-27}\\ \\mathrm{kg}$\nValeur de $1/4\\pi\\epsilon_0$ : $9.00\\times10^{9}\\ \\mathrm{N\\cdot m^{2}\\cdot C^{-2}}$\nNombre d'Avogadro : $N_A = 6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$\nAccélération de la pesanteur : $g = 9.81\\ \\mathrm{m\\cdot s^{-2}}$\nConstante universelle des gaz parfaits : $R = 8.31\\ \\mathrm{J\\cdot K^{-1}\\cdot mol^{-1}}$\nMasse molaire de l'eau : $18.02\\ \\mathrm{g\\cdot mol^{-1}}$\nPerméabilité du vide : $\\mu_0 = 4\\pi\\times10^{-7}\\ \\mathrm{H\\cdot m^{-1}}$"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "8": [
+  "**8.1 Parte A - Teselado de El Cairo**\n\nEn el teselado de El Cairo, un plano bidimensional se llena por completo con pentágonos. La geometría de un solo pentágono está formada por cuatro lados de longitud idéntica (en azul) y un lado de longitud diferente (en rojo), y ángulos de $90^\\circ$ y $120^\\circ$ (véase la Fig. 1).\n\n{{fig:fig8a}}",
+  "Determina la red de Bravais 2D del teselado de El Cairo.",
+  "Dibuja los vectores de la celda unidad $\\mathbf{a}$ y $\\mathbf{b}$ y el ángulo que forman $\\gamma$.",
+  "Da una deducción (o un argumento) del ángulo dado $\\gamma$.",
+  "¿Cuántas teselas hay dentro de una celda unidad?",
+  "Determina el grupo cristalográfico plano (grupo de papel pintado) de 2 dimensiones del teselado de El Cairo. Todos los grupos posibles se dan en la Fig. 2\n\n{{fig:fig8b}}",
+  "Una red de Bravais es una disposición infinita de puntos discretos generados por un conjunto de vectores de traslación discretos que son múltiplos de los vectores de la celda unidad $\\mathbf{a}$ y $\\mathbf{b}$. El teselado debe reproducirse asignando un conjunto de teselas a cada punto de la red de Bravais.\n\n**Las cinco redes de Bravais 2D existentes:**\n- cúbica: $a = b$, $\\gamma = 90^\\circ$\n- hexagonal: $a = b$, $\\gamma = 120^\\circ$\n- rectangular: $a \\neq b$, $\\gamma = 90^\\circ$\n- rectangular centrada: $a \\neq b$, $\\gamma = 90^\\circ$ y dos puntos de red por celda unidad\n- oblicua: $a \\neq b$, $\\gamma \\neq 90^\\circ$\n\n**Reglas de prioridad para determinar las redes de Bravais 2D:**\ni. Máxima simetría (cúbica > hexagonal > rectangular > oblicua)\nii. Menor área de la celda unidad\niii. Menores constantes de red $a$ y $b$\niv. $a < b$, $\\gamma \\geq 90^\\circ$",
+  "**8.2 Parte B - Teselado trihexagonal**\n\nEn el teselado de triángulos y hexágonos (TriHex), un plano bidimensional se llena por completo con dos tipos distintos de teselas: un tipo de tesela es un triángulo regular y el segundo tipo es un hexágono. Intervienen dos longitudes de lado distintas: azul y roja, con una razón de longitudes de $3:2$, respectivamente. La disposición de las teselas se da en la Fig. 3.",
+  "Como en la Parte A, determina los apartados (a)-(e) para el teselado trihexagonal\n\n{{fig:fig8c}}"
+ ]
+}

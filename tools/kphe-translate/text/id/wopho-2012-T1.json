@@ -1,0 +1,25 @@
+{
+ "1": [
+  "Dalam soal ini kita akan menyelidiki berbagai aspek dari sebuah mesin terbang aerostatik hipotetis yang akan kita sebut balon elektrostatik. Idenya adalah mengambil selembar foil logam penghantar listrik dan membentuknya menjadi bola berjari-jari $R$ (anggap foil tersebut praktis tak bermassa dan memiliki kekuatan struktural yang cukup). Kemudian balon dikosongkan sepenuhnya dan, untuk mengimbangi tekanan atmosfer, balon diberi muatan elektrostatik $Q$ yang sesuai. Gaya apung akan timbul berdasarkan prinsip Archimedes, sama seperti pada balon udara panas konvensional, dan mesin ini akan mampu membawa muatan (beban) bermassa $M$.\\n\\n**Soal**\\n\\nUntuk memperoleh nilai penuh, berikan alasan singkat untuk jawaban Anda.",
+  "Untuk balon berjari-jari $R$ dan bermuatan total $Q$, tentukan",
+  "rapat muatan permukaan $\\sigma$,",
+  "medan listrik $\\mathbf{E}(\\mathbf{r})$ di seluruh ruang,",
+  "potensial $V$ relatif terhadap tak hingga,",
+  "energi $W$ yang diperlukan untuk memberi muatan pada bola.",
+  "Anggap permitivitas (relatif) udara di sekitarnya sama dengan satu.",
+  "Tentukan rapat muatan permukaan $\\sigma$ yang tepat mengimbangi tekanan atmosfer $P$. Anda dapat mengikuti langkah-langkah berikut:",
+  "Tinjau sebuah bagian kecil pada suatu permukaan penghantar bermuatan sembarang. Tunjukkan bahwa medan listrik efektif yang bekerja pada bagian kecil tersebut adalah\\n\\n$$\\mathbf{E}_{\\mathrm{effective}} = \\frac{1}{2}(\\mathbf{E}_+ + \\mathbf{E}_-)$$\\n\\ndengan $\\mathbf{E}_+$ dan $\\mathbf{E}_-$ berturut-turut adalah medan listrik tepat di atas dan tepat di bawah permukaan penghantar. (Petunjuk: tinjau secara terpisah medan listrik yang dihasilkan oleh bagian kecil tersebut dan medan yang dihasilkan oleh semua muatan lainnya.)",
+  "Tentukan $\\sigma$ yang diperlukan agar gaya elektrostatik yang mengembangkan balon mengimbangi tekanan atmosfer yang memampatkannya.",
+  "Sekarang kita perhitungkan bahwa udara memiliki konduktivitas $s$ yang kecil tetapi tidak nol (kebalikan dari resistivitas $\\rho = 1/s$), yang menyebabkan muatan balon berkurang seiring waktu.",
+  "Jika balon mula-mula diberi muatan $Q_0$ lalu dibiarkan begitu saja, tentukan bagaimana muatannya berubah terhadap waktu, $Q = Q(t)$.",
+  "Misalkan kita memasang sebuah pengisi muatan yang mengkompensasi kebocoran muatan melalui udara dan menjaga muatan tetap sebesar $Q_0$. Berapakah daya $\\Pi$ yang dikonsumsinya? Nyatakan sebagai fungsi dari jari-jari balon $R$ saja.",
+  "Tujuan utama balon adalah membawa beban bermassa $M$ (dalam soal ini abaikan massa balon itu sendiri.) Tentukan bagaimana besaran-besaran berikut bergantung pada $M$:",
+  "muatan total $Q$,",
+  "energi $W$ [lihat Soal 1.(d)],",
+  "daya $\\Pi$ [Soal 3.(b)].",
+  "Tinjau sebuah balon udara panas konvensional. Anggap balon tersebut berbentuk bola. Sebuah pembakar gas memanaskan udara sehingga massa jenis udara di dalam balon berkurang dan gaya Archimedes memberikan gaya apung. Gunakan penalaran fisis dan pertimbangan praktis untuk memperkirakan bagaimana daya pembakar yang diperlukan bergantung pada massa beban $M$. Anggap volume beban bermassa $M$ tidak berkontribusi pada gaya apung. Berikan komentar mengenai teknologi mana yang lebih cocok untuk terbang. Setiap jawaban yang masuk akal akan diberi nilai.",
+  "Dalam praktiknya, balon elektrostatik dapat diperkirakan tidak kedap udara secara sempurna. Akibatnya, ruang hampa di dalamnya perlahan-lahan akan terisi udara dari atmosfer. Kita dapat memodelkan situasi ini dengan membayangkan bahwa pada balon terdapat lubang-lubang sangat kecil dengan luas permukaan total $S \\ll R^2$. Anggap volume beban bermassa $M$ tidak berkontribusi pada gaya apung.",
+  "Misalkan tekanan atmosfer adalah $P_1$ dan tekanan di dalam balon $P_2 \\ll P_1$. Tentukan kecepatan gas $v_2$ ketika gas memasuki balon melalui salah satu lubang kecil di permukaan. Suhu atmosfer adalah $T_1$, indeks adiabatik $\\gamma$, massa molar $\\mu$. [Petunjuk: Gunakan persamaan Bernoulli (kekekalan energi untuk suatu elemen fluida). Anggap gas mengalir cukup cepat sehingga tidak sempat bertukar kalor dengan lingkungannya.]",
+  "Kita memasang sebuah pompa yang menjaga tekanan balon tetap $P_2 \\ll P_1$. Tentukan daya yang dikonsumsi pompa tersebut dan nyatakan sebagai fungsi massa beban $M$. Anggap ukuran lubang pompa sama dengan $S$, dan $P_2 = 0$."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "7": [
+  "Ta xét một chu trình Carnot (chu trình nhiệt động gồm các quá trình đoạn nhiệt và đẳng nhiệt) với tác nhân là khí van der Waals (vdW).\nTại điểm bắt đầu (1), khí có nhiệt độ rút gọn $T_1^r = 1.5$, thể tích (riêng) rút gọn của nó là $v_1^r = 1$. Ở bước thứ nhất, khí được giãn nở (đẳng nhiệt) đến thể tích gấp đôi thể tích ban đầu, và điểm cuối của bước đoạn nhiệt tiếp theo nằm trên đường đẳng nhiệt tới hạn. Nhiệt dung riêng (đẳng tích) được cho bởi $\\frac{C_V}{n} = 3R$, nên $c_V = 3$.\n\n*Gợi ý:*\nPhương trình khí vdW được cho bởi $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, trong đó $a$ đặc trưng cho lực hút trung bình giữa các hạt và $b$ là thể tích của một mol hạt. Khí được đặc trưng bởi điểm tới hạn có tọa độ $(p_k, v_k, T_k)$, trong đó $T_k = \\frac{8a}{27Rb}$, $p_k = \\frac{a}{27b^2}$ và $v_k = 3b$. Các đại lượng rút gọn được cho bởi $T^r = \\frac{T}{T_k}$, $p^r = \\frac{p}{p_k}$ và $v^r = \\frac{v}{v_k}$.",
+  "Đối với một quá trình đoạn nhiệt của khí vdW, hệ thức sau giữa nhiệt độ $T$ và thể tích riêng $v$ được thỏa mãn:\n$$T^{c_v}(v - b) = \\mathrm{const} \\tag{1}$$\nHãy biểu diễn phương trình này *và* phương trình vdW chỉ theo các đại lượng rút gọn.",
+  "Tính tường minh các đại lượng rút gọn tại mỗi điểm của chu trình.",
+  "Phác họa *định tính* quá trình lên giản đồ $pv$ dưới đây. Điểm tới hạn $k$ trên đường đẳng nhiệt tới hạn $T_k$ cùng với các đường đẳng nhiệt khác đã được vẽ sẵn.\n\n{{fig:fig7}}",
+  "Trong các câu sau, hãy tính với các đại lượng *không rút gọn*:",
+  "Rút ra các công thức cho nhiệt lượng riêng trao đổi trong mỗi bước.\n*Gợi ý:* Vi phân của nội năng (riêng) của khí vdW được cho bởi: $du = c_V RT + \\frac{a}{v^2}dv$. Sử dụng nguyên lí thứ nhất của nhiệt động lực học.",
+  "Hãy cho một công thức tính hiệu suất của chu trình nhiệt động chỉ theo các thể tích riêng $v_i$ và nhiệt độ $T_i$ tại các điểm góc.\nChứng minh rằng hiệu suất này bằng hiệu suất của một chu trình Carnot dùng tác nhân là *khí lí tưởng* hoạt động giữa cùng hiệu nhiệt độ đó."
+ ]
+}

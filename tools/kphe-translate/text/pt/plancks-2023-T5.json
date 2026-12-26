@@ -1,0 +1,15 @@
+{
+ "5": [
+  "Uma bola, com simetria esférica, de raio externo $r$ e massa $m$, tem momento de inércia em relação ao seu centro de massa (CM) igual a $I^* = \\beta\\, m r^2$. A bola rola sem deslizar (“rolamento puro”) no interior de uma cavidade esférica de raio $R$. Tudo está imerso no campo gravitacional $g$ da superfície da Terra. O atrito de rolamento é desprezível. O ponto de contato da bola com a superfície esférica está deslocado em relação ao ponto mais baixo por um ângulo $\\theta$, medido a partir do centro da cavidade esférica.\n\n{{fig:fig5}}\n\nInicialmente, a bola está no ponto mais baixo da cavidade e se move com velocidade do CM $v_0$.\n\nEm geral, um movimento de rolamento puro sobre uma superfície esférica tem 2 graus de liberdade (GL), que podem ser parametrizados por um ângulo polar $\\theta$ e um ângulo azimutal $\\phi$.",
+  "Escreva a lagrangiana da bola que rola em função de $\\theta$, $\\dot\\theta$, $\\phi$, $\\dot\\phi$ e prove que, neste problema específico, apenas $\\theta$ importa, isto é, que o problema tem apenas 1 GL.",
+  "(Caso você não consiga provar o item anterior, simplesmente suponha que ele é verdadeiro e continue…)\n\nEscreva, em função de $\\theta$ e dos demais parâmetros do problema, as seguintes fórmulas:",
+  "a velocidade do CM: $v(\\theta) = \\ldots$",
+  "a aceleração tangencial do CM: $a_t(\\theta) = \\ldots$",
+  "a reação do vínculo, produzida pela superfície: $F_{constr}(\\theta) = \\ldots$",
+  "o atrito estático, produzido pela superfície: $F_{frict}(\\theta) = \\ldots$",
+  "Tendo em mente a simetria esférica do objeto que rola:",
+  "qual é o máximo valor possível de $\\beta$ ($\\beta_{\\mathrm{max}}$)?",
+  "Agora, suponhamos $\\beta = \\beta_{\\mathrm{max}},\\ r = 1\\ \\mathrm{cm},\\ R = 0.5\\ \\mathrm{m},\\ \\mu_s = 0.9$:",
+  "qual é o valor mínimo $v_0^{\\mathrm{min}}$ da velocidade inicial $v_0$ tal que a bola mantenha as condições de “rolamento puro” durante todo o seu movimento? [forneça tanto a fórmula quanto o valor numérico]"
+ ]
+}

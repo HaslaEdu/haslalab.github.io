@@ -1,0 +1,20 @@
+{
+ "T1": [
+  "Một cách làm cơ năng bị mất đi trong va chạm giữa hai vật rắn là thông qua các sóng âm truyền bên trong cả hai vật. Mặc dù tình huống thực tế khá phức tạp, trong bài này nó được mô hình hóa một cách đơn giản. Trước hết, coi mỗi thanh rắn như một lò xo có chiều dài tự nhiên lần lượt là $L_l$ và $L_r$. Tích của độ cứng và chiều dài của lò xo khi đó lần lượt là $K_l$ và $K_r$. Mật độ khối lượng (khối lượng trên một đơn vị chiều dài) của các lò xo là $\\rho_l$ và $\\rho_r$. Các chỉ số $l$ và $r$ chỉ lò xo bên trái và bên phải.\\n\\nLò xo bên trái chuyển động với vận tốc $+v_0/2$, trong khi lò xo bên phải chuyển động theo chiều ngược lại với vận tốc $-v_0/2$. Ban đầu mỗi lò xo đều ở trạng thái không biến dạng. Tại $t = 0$, hai lò xo va chạm nhau tại $x = 0$. Độ dịch chuyển của mỗi điểm trên các lò xo được mô tả bởi hàm $y(x,t)$ sao cho $x + y(x,t)$ biểu diễn vị trí của điểm đó tại thời điểm $t$; điểm này ở tại $x$ khi $t = 0$.",
+  "Thiết lập phương trình sóng trên các lò xo và viết biểu thức tốc độ của sóng.",
+  "Nghiệm tổng quát của phương trình sóng là $y(x,t) = \\psi(ct - x) + \\phi(ct + x)$, trong đó $c$ là tốc độ truyền sóng. Dạng của $\\psi$ và $\\phi$ được xác định từ các điều kiện biên.",
+  "Viết các điều kiện biên tại $x = 0$, $x = -L_l$ và $x = L_r$.",
+  "Viết hàm $y(x,t)$ trước va chạm ($t \\le 0$), tức là $y_{0,l}(x,t)$ và $y_{0,r}(x,t)$.",
+  "Tại $t = 0$, một sóng âm bắt đầu truyền trong cả hai lò xo, ra xa khỏi điểm va chạm $x = 0$. Động lực học của hệ được phân tích bằng giản đồ không - thời gian như trên Hình 1. Trục hoành biểu diễn thời gian, trục tung biểu diễn vị trí của các điểm trên lò xo. Mỗi đường trên giản đồ biểu diễn một mặt sóng âm xuất hiện mỗi khi một mặt sóng tới biên.\\n\\nVí dụ, đường AB biểu diễn một mặt sóng xuất hiện từ va chạm tại điểm A ($x = 0$). Các sóng truyền trong lò xo bên trái và bên phải được cho bởi các hàm $f_l(c_l t + x)$ và $f_r(c_r t - x)$, trong đó $c_l$ và $c_r$ lần lượt là tốc độ truyền sóng trong lò xo bên trái và bên phải. Giản đồ không - thời gian cho thấy trong bài này $L_l/c_l > L_r/c_r$. Khi mặt sóng của $f_r(c_r t - x)$ tới điểm B, một sóng phản xạ mới $g_r(c_r t + x)$ xuất hiện. Hiện tượng tương tự cũng xảy ra trong lò xo bên trái tại điểm C.\\n\\nBây giờ trở lại lò xo bên phải, khi mặt sóng của $g_r(c_r t + x)$ tới đầu lò xo ($x = 0$, tại điểm D trên giản đồ), một sóng phản xạ mới $h_r(c_r t - x)$ và một sóng truyền qua mới $h_l(c_l t + x)$ được tạo ra. Các hiện tượng này luôn xảy ra khi một mặt sóng tới biên; một sóng phản xạ mới, hoặc một sóng phản xạ mới và một sóng truyền qua mới, được tạo ra.",
+  "Viết hàm sóng $y(x,t)$ trong các miền I, II, III, IV, V, VI và VII theo $y_0$, $f_r$, $f_l$, $g_r$, $h_r$ và $h_l$.\\n{{fig:fig1}}",
+  "Sử dụng (các) điều kiện biên, hãy xác định dạng của $f_r(c_r t - x)$ và $f_l(c_l t + x)$ theo các đặc trưng của lò xo và vận tốc ban đầu.",
+  "Xác định vận tốc của điểm tiếp xúc ($x = 0$) ngay sau va chạm.",
+  "Sử dụng (các) điều kiện biên, hãy xác định dạng của $g_r(c_r t + x)$ theo các đặc trưng của lò xo và các vận tốc ban đầu.",
+  "Bây giờ xét trường hợp hai lò xo giống hệt nhau, chỉ khác nhau về chiều dài. Khi đó $\\rho_l = \\rho_r = \\rho$, $K_l = K_r = K$. Lấy $L_r < L_l$.",
+  "Xác định $y(x,t)$ trong miền III và IV. Vẽ đồ thị $y(x)$ tại $t = 0.4\\frac{L}{c}$. Để vẽ đồ thị, có thể dùng $L_r = 0.6L$, $L_l = L$ và $v_0 = 0.5c$.",
+  "Xác định $y(x,t)$ trong miền V. Vẽ đồ thị $y(x)$ tại $t = 0.8\\frac{L}{c}$, dùng cùng các giá trị $L_r$, $L_l$ và $v_0$ như ở câu trước.",
+  "Khi nào hai lò xo tách rời nhau? Vẽ đồ thị $y(x)$, dùng cùng các giá trị $L_r$, $L_l$ và $v_0$ như ở câu trước.",
+  "Tính hệ số phục hồi $e$ giữa hai lò xo.",
+  "Tính tỉ số giữa động năng tịnh tiến của các lò xo sau va chạm và động năng trước va chạm."
+ ]
+}

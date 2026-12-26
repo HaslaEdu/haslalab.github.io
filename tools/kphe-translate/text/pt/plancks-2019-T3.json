@@ -1,0 +1,10 @@
+{
+ "3": [
+  "Considere um \"par radical\" que consiste em dois spins eletrônicos desemparelhados, em que um dos elétrons está acoplado a um núcleo de spin 1/2 por meio de um tensor de interação hiperfina $A$. O par radical está sujeito a um campo magnético externo $\\vec B$. O estado de spin total dos dois spins eletrônicos desemparelhados pode ser singleto (S) ou tripleto (T). O hamiltoniano do sistema é dado por\n$$\\hat H = \\mu_Bg(\\vec B\\cdot\\vec S_1) + \\mu_Bg(\\vec B\\cdot\\vec S_2) + \\mu_B(\\vec S_1\\cdot\\hat A\\cdot\\vec I) \\tag{1}$$\nquando se desprezam as possíveis interações dipolo-dipolo e de troca no sistema de spins. $\\vec I = (I_x, I_y, I_z)_i$ é o operador de spin do núcleo, $\\vec S_{1,2} = (S_x, S_y, S_z)$ são os operadores de spin dos elétrons e $\\hat A$ é o tensor de interação hiperfina.",
+  "Quais são os valores possíveis do spin total?",
+  "Defina todas as funções de onda de base possíveis $\\psi_i$, $i = 1, 2, \\dots, 8$, que sejam autofunções do spin total, para descrever os estados quânticos do par radical.",
+  "Enuncie as condições nas quais é possível uma transição entre um estado singleto e um estado tripleto do par radical.",
+  "Verifique numericamente se essa condição é satisfeita para o tensor hiperfino anisotrópico em que $A_{zz} = 16\\ \\mathrm{G}$ é a única componente não nula. Considere a intensidade do campo magnético externo igual a $0.5\\ \\mathrm{G}$.",
+  "Considere agora o par radical \"preparado\" inicialmente no estado singleto; estime o tempo característico necessário para que ele seja convertido em um dos estados tripleto."
+ ]
+}

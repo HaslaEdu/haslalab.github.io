@@ -1,0 +1,29 @@
+{
+ "1": [
+  "Một quả cầu nhỏ khối lượng $m$ được đặt trên một mặt nằm ngang nhẵn. Một sợi dây nhẹ không dãn được buộc vào quả cầu và vắt qua một ròng rọc nhẹ có bán kính nhỏ không đáng kể; ở đầu kia của sợi dây treo một vật nặng khối lượng $M$ (xem hình vẽ). Hệ được thả ra từ trạng thái nghỉ (trạng thái ban đầu được biểu diễn trên hình bằng nét đứt). Tại một thời điểm nào đó, khi sợi dây nghiêng so với phương ngang một góc $\\alpha$, quả cầu rời khỏi mặt phẳng, và gia tốc của vật nặng tại thời điểm này bằng không. Ở trục ròng rọc không có ma sát.\n{{fig:fig1}}",
+  "Tìm tỉ số $m/M$.",
+  "Tìm $\\sin\\beta$ của góc giữa sợi dây và phương ngang tại thời điểm ban đầu."
+ ],
+ "2": [
+  "Một thành bên của một bể cá hình lập phương thành mỏng ($a \\times a \\times a$) bị vỡ. Người ta quyết định ép một thành mới ($a \\times a$) vào bằng các kẹp lò xo. Lò xo thứ nhất, có độ cứng $2k$, được gắn ở trung điểm của cạnh trên của thành mới, còn lò xo thứ hai, có độ cứng $k$, được gắn ở trung điểm của cạnh dưới. Sau đó bể cá được đẩy sát vào một bức tường thẳng đứng (xem hình vẽ).\n{{fig:fig2}}\n\nMọi bề mặt tại chỗ thành mới tiếp xúc với bể cá đều phẳng và nhẵn. Thành mới là cứng, che kín hoàn toàn các thành bên kề nó và đáy bể, và song song với mặt phẳng của bức tường. Lực ma sát tại chỗ thành mới tiếp xúc với mặt bàn là nhỏ không đáng kể. Chiều dài tự nhiên của các lò xo là như nhau.",
+  "Độ nén tối thiểu của các lò xo phải bằng bao nhiêu để có thể đổ đầy bể cá đến miệng bằng nước có khối lượng riêng $\\rho$?",
+  "Trong khi đổ nước, coi bể cá đứng yên; nước không rỉ ra tại chỗ thành mới tiếp xúc với bể cá.",
+  "Độ nén tối thiểu của các lò xo sẽ bằng bao nhiêu nếu đổi chỗ hai lò xo cho nhau?",
+  "Coi gia tốc rơi tự do $g$ là đã biết."
+ ],
+ "3": [
+  "Trong một bình hình trụ thành mỏng có bán kính trong $R$, bên dưới một pit-tông có một cột nước cao $h_1$ ở nhiệt độ $t_0 = 0\\ ^\\circ\\mathrm{C}$. Pit-tông và đáy xi lanh được cách nhiệt. Công suất mất nhiệt qua các thành bên tỉ lệ với diện tích tiếp xúc và với hiệu nhiệt độ giữa các chất trong bình và môi trường xung quanh, $N = \\alpha\\cdot S\\Delta t$, trong đó $\\alpha$ là một hằng số đã biết. Xi lanh được đặt thẳng đứng trong một tủ lạnh có nhiệt độ ban đầu là $t_1 < 0\\ ^\\circ\\mathrm{C}$. Sau đó nhiệt độ trong tủ lạnh được thay đổi sao cho pit-tông của xi lanh chuyển động với tốc độ không đổi. Nước đá hình thành trong xi lanh không cản trở chuyển động tự do của pit-tông. Hơn nữa, nước đá không nổi lên trên mặt nước mà tì vào pit-tông trong khi vẫn ngập hoàn toàn trong nước, thỉnh thoảng lại tách khỏi thành bình. Nhiệt nóng chảy riêng của nước đá là $\\lambda$, khối lượng riêng của nước là $\\rho_{\\text{в}}$, và khối lượng riêng của nước đá là $\\rho_{\\text{л}}$.",
+  "Xác định pit-tông chuyển động theo chiều nào và với tốc độ $v$ bằng bao nhiêu.",
+  "Tìm khoảng thời gian $\\tau_{\\max}$ mà chuyển động như vậy kéo dài.",
+  "Thiết lập sự phụ thuộc của nhiệt độ $t$ trong tủ lạnh vào thời gian $\\tau$ trong khoảng $[0, \\tau_{\\max}]$. Biểu diễn nó theo $h_1$, $t_0$, $t_1$, $v$, $\\tau$.",
+  "Tìm nhiệt độ tại thời điểm $\\tau_{\\max}$. Biểu diễn nó theo $t_0$, $t_1$, $\\rho_{\\text{в}}$, $\\rho_{\\text{л}}$."
+ ],
+ "4": [
+  "Trong một mô hình đơn giản hóa, một nguồn dòng không đổi gồm một nguồn điện áp một chiều lí tưởng $U_0$ và một điện trở có điện trở $r$ mắc nối tiếp (xem Hình 1). Khi nguồn dòng không đổi được mắc vào một mạch chứa các điện trở có điện trở $R \\ll r$, có thể lấy cường độ dòng điện là $I_0 \\approx U_0/r$.\n\nMột mạch điện là một mạng lưới dây dẫn gồm các đoạn có điện trở bằng nhau $R$. Ba đoạn được thay bằng các nguồn dòng không đổi giống nhau $I_0$ (xem Hình 2).\n{{fig:fig4a}}\n{{fig:fig4b}}\n\nTìm xem dòng điện nhỏ nhất chạy qua những đoạn nào của mạch, và dòng điện $I_{\\min}$ này bằng bao nhiêu. Biểu diễn đáp số chỉ theo $I_0$."
+ ],
+ "5": [
+  "Chú mèo Leopold đứng trên mặt đất nằm ngang ở một khoảng cách $L$ nào đó tính từ một vách đá thẳng đứng. Từ mép vách đá, lũ chuột ném một hòn đá sao cho vectơ vận tốc ban đầu $\\vec v_0$ của hòn đá, có độ lớn $v_0 = 10\\ \\mathrm{m/s}$, vuông góc với đường ngắm của Leopold.\n{{fig:fig5}}\n\nGóc giữa phương ngang và đường ngắm của Leopold hướng vào hòn đá bằng $\\alpha_0 = 25^\\circ$ tại thời điểm ném, và sau thời gian $t_1$ kể từ lúc ném, góc này đạt giá trị cực đại $\\alpha_1 = 38^\\circ$.\n\nLeopold và quỹ đạo của hòn đá nằm trong cùng một mặt phẳng thẳng đứng; gia tốc rơi tự do là $g = 10\\ \\mathrm{m/s^2}$.",
+  "Thời gian $t_1$ bằng bao nhiêu?",
+  "Leopold đã ở cách vách đá một khoảng $L$ bằng bao nhiêu?"
+ ]
+}

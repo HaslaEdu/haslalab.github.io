@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Fred và Barney chế tạo một chiếc xe có \"bánh xe\" là hai lăng trụ vuông giống hệt nhau (hình 1). Các bánh xe hoàn toàn khớp với hình dạng con đường (là sự lặp lại tuần hoàn của các ụ lồi giống hệt nhau), sao cho khối tâm của xe không dịch chuyển theo phương thẳng đứng trong suốt hành trình. Các bánh xe không bao giờ trượt trên đường. Trong khi xe chuyển động, cạnh dài của bánh xe luôn chạm vào một „chỗ trũng” của con đường; các „đỉnh” của con đường được chạm tới bởi đường thẳng đi qua giữa một mặt chữ nhật của \"bánh xe\". Chuyển động của xe bắt đầu tại đỉnh của hai ụ lồi trên đường. Ban đầu, vận tốc tịnh tiến theo phương ngang là $\\vec{v}_0$.\n{{fig:fig1}}\nTổng trọng lượng của xe không kể các „bánh xe” là $M\\cdot\\vec{g}$, phân bố đều lên hai trục bánh xe. Ngoài ra, giả sử chỉ có trọng lực và phản lực pháp tuyến tác dụng lên xe.\n\n**Nhiệm vụ số 1 - Động năng của xe**",
+  "Hãy xác định biểu thức của $J$ - mômen quán tính của bánh xe đối với trục của chính nó nếu khối lượng bánh xe là $m$ và chiều dài cạnh hình vuông là $2a$.",
+  "Hãy xác định biểu thức động năng của xe và biểu thức vận tốc góc của các bánh xe:\ni. khi xe đi qua đỉnh của các ụ lồi;\nii. khi xe đi qua mà mỗi bánh xe ở một „chỗ trũng”.",
+  "**Nhiệm vụ số 2 - Hình dạng con đường**\n\nTrên hình 2 biểu diễn chuyển động của cạnh dưới của tiết diện vuông của bánh xe trên một ụ lồi (đường cong đi qua các điểm $x_s, T, x_d$).\n{{fig:fig2}}\nCon đường là sự lặp lại tuần hoàn của một ụ lồi như vậy.\nTrục $Ox$ của hệ tọa độ đi qua các chỗ trũng của địa hình và trục $Oy$ đi qua đỉnh ụ lồi. $AB$ là cạnh bánh xe, $T$ là điểm tiếp xúc giữa bánh xe và đường và $G$ là vị trí trục bánh xe – ở vị trí ban đầu. $A'B'$, $T'$, $G'$ có cùng ý nghĩa – nhưng ở một vị trí nào đó. Trong mặt cắt, trục bánh xe luôn nằm trên cùng một đường thẳng đứng với điểm tiếp xúc giữa bánh xe và đường.",
+  "Hãy giải thích nhận xét này.",
+  "Hãy xác định dạng giải tích $y = y(x)$ của mặt cắt con đường.\nGợi ý: Đạo hàm $y'(x)$ của hàm $y = y(x)$ là hệ số góc của tiếp tuyến với đồ thị hàm số tại $x$. Coi như đã biết $\\int\\frac{dx}{\\sqrt{x^2-a^2}} = \\ln\\left|x+\\sqrt{x^2-a^2}\\right|+C$. Nên dùng ký hiệu $ch(x) = \\frac{e^x+e^{-x}}{2}$; $sh(x) = \\frac{e^x-e^{-x}}{2}$ với tính chất $ch^2(x)-sh^2(x) = 1$",
+  "Hãy xác định biểu thức chiều dài (theo phương ngang) của một ụ lồi trên đường.",
+  "Hãy xác định biểu thức khoảng cách nhỏ nhất giữa các trục bánh xe của xe của Fred.",
+  "Hãy xác định xem một chiếc xe có bánh xe là lăng trụ lục giác đều được chọn thích hợp có thể chạy trên con đường có hình dạng đã xác định ở 2.b. mà khối tâm của bánh xe không dịch chuyển theo phương thẳng đứng hay không.",
+  "**Nhiệm vụ số 3 - Tai nạn**\n\nGiả sử biểu thức giải tích của các ụ lồi trên đường là $y = k-h\\cdot ch(x/a)$ trong đó $k$ và $h$ là hai hằng số.",
+  "Hãy xác định miền giá trị khả dĩ của vận tốc theo phương ngang của xe, trong các điều kiện đã nêu trong đề bài.",
+  "Hãy xác định nhiệt lượng có thể tỏa ra do va chạm mềm của xe của Fred với một chướng ngại vật phụ thuộc như thế nào vào vị trí của chướng ngại vật trên đường. Ngay sau va chạm xe dừng lại.",
+  "Hãy xác định biểu thức nhiệt lượng tỏa ra do va chạm."
+ ]
+}

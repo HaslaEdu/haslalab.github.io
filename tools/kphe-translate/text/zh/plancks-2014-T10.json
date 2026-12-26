@@ -1,0 +1,12 @@
+{
+ "10": [
+  "{{fig:fig10}}\n\n远低于其临界温度的铁磁材料由磁化方向 $\\mathbf{m}(\\mathbf{x})$（一个单位矢量）来表征，一般来说，它可以是三维位置 $\\mathbf{x}$ 的函数。对于普通的铁磁体，能量为\n\n$$E[\\mathbf{m}] = \\int d\\mathbf{x}\\left[-\\frac{J}{2}\\mathbf{m}(\\mathbf{x})\\cdot\\nabla^2\\mathbf{m}(\\mathbf{x})\\right] \\tag{10}$$\n\n其中 $J > 0$ 是所谓的自旋劲度。",
+  "给出能量最低的 $\\mathbf{m}(\\mathbf{x})$ 构型。",
+  "在某些铁磁体中（更准确地说，在没有反演对称性的铁磁体中），能量中还有附加项，称为 Dzyaloshinskii-Moriya 相互作用。一种可能是形如 $\\mathbf{m}\\cdot\\nabla\\times\\mathbf{m}$ 的项，于是能量变为\n\n$$E[\\mathbf{m}] = \\int d\\mathbf{x}\\left[-\\frac{J}{2}\\mathbf{m}(\\mathbf{x})\\cdot\\nabla^2\\mathbf{m}(\\mathbf{x}) + \\frac{D}{2}\\mathbf{m}(\\mathbf{x})\\cdot(\\nabla\\times\\mathbf{m}(\\mathbf{x}))\\right] \\tag{11}$$\n\n其中 $D > 0$ 为常数。",
+  "通过使这个能量泛函取极小，推导 $\\mathbf{m}(\\mathbf{x})$ 的欧拉–拉格朗日方程，并证明得到\n\n$$J\\nabla^2\\mathbf{m}(\\mathbf{x}) = D\\nabla\\times\\mathbf{m}(\\mathbf{x}) \\tag{12}$$\n\n证明该方程的一个可能解是所谓的自旋螺旋：\n\n$$\\mathbf{m}(\\mathbf{x}) = \\cos(qx)\\hat{y} + \\sin(qx)\\hat{z} \\tag{13}$$\n\n并求出 $q$。",
+  "低能构型的其他例子是所谓的斯格明子（见图 9），其磁化只依赖于 $x-y$ 平面内的坐标，即 $\\mathbf{m}(\\mathbf{x}) = \\mathbf{m}(x, y)$。斯格明子对应于这样的激发：磁化在某一位置（斯格明子的位置）朝上（或朝下），而在远离该位置处朝下（或朝上）。对于斯格明子，所谓的缠绕数 $W$ 等于 $+1$（对于反斯格明子则为 $-1$）。缠绕数定义为\n\n$$W = \\int \\frac{dx\\,dy}{(4\\pi)}\\,\\mathbf{m}\\cdot\\left(\\frac{\\partial\\mathbf{m}}{\\partial x}\\right)\\times\\left(\\frac{\\partial\\mathbf{m}}{\\partial y}\\right) \\tag{14}$$",
+  "证明这个缠绕数是整数。\n（这意味着磁化的光滑演化不会导致缠绕数的变化，因此斯格明子是所谓“拓扑保护”的。）\n\n提示：一种方法是按照 $\\mathbf{m} = (\\sin(\\theta)\\cos(\\varphi), \\sin(\\theta)\\sin(\\varphi), \\cos(\\theta))$，用角 $\\theta(\\rho, \\phi)$ 和 $\\varphi(\\rho, \\phi)$ 把单位矢量 $\\mathbf{m}$ 参数化。这些角依赖于平面内的极坐标 $(\\rho, \\phi)$。用 $\\rho$ 和 $\\phi$ 改写缠绕数。对 $\\rho$ 只依赖于 $\\phi$ 的斯格明子计算缠绕数。",
+  "描述斯格明子的一种可能的试探解是假设\n\n$$\\mathbf{m} = \\sin\\theta(\\rho)\\hat{\\phi} + \\cos\\theta(\\rho)\\hat{z} \\tag{15}$$\n\n其中 $(\\rho, \\phi, z)$ 为柱坐标。",
+  "从包含 $z$ 方向磁场的能量出发，即从\n\n$$E[\\mathbf{m}] = \\int d\\mathbf{x}\\left[-\\frac{J}{2}\\mathbf{m}(\\mathbf{x})\\cdot\\nabla^2\\mathbf{m}(\\mathbf{x}) + \\frac{D}{2}\\mathbf{m}(\\mathbf{x})\\cdot(\\nabla\\times\\mathbf{m}(\\mathbf{x})) - B\\mathbf{m}(\\mathbf{x})\\cdot\\hat{z}\\right] \\tag{16}$$\n\n出发，推导 $\\theta(\\rho)$ 的运动方程，其中 $B$ 是以适当单位表示的磁场大小。\n\n柱坐标下的拉普拉斯算符可能对你有用：\n\n$$\\nabla^2 = \\frac{\\partial^2 f}{\\partial r^2} + \\frac{1}{r}\\frac{\\partial f}{\\partial r} + \\frac{1}{r^2}\\frac{\\partial^2 f}{\\partial\\theta^2} + \\frac{\\partial^2 f}{\\partial z^2} \\tag{17}$$"
+ ]
+}

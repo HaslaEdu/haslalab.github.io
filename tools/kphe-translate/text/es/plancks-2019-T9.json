@@ -1,0 +1,13 @@
+{
+ "9": [
+  "La superficie de Fermi de un material viene dada por\n$$\\varepsilon(\\mathbf{k}) = \\hbar^2\\left(\\frac{k_x^2 + k_y^2}{m^*} + \\frac{k_z^2}{2m^*}\\right)$$\ndonde $m^*$ y $2m^*$ son masas efectivas y $\\mathbf{k} = (k_x, k_y, k_z)$ es el vector de onda del electrón.\nConsideramos un electrón de la superficie de Fermi en el punto $\\mathbf{k}^0 = (k_x^0, k_y^0, k_z^0)$",
+  "Determina el vector velocidad del electrón $\\mathbf{v} = \\frac{1}{\\hbar}\\nabla_{\\mathbf{k}}\\varepsilon(\\mathbf{k})$ (siendo $\\nabla_{\\mathbf{k}}$ el gradiente respecto a $\\mathbf{v}$)",
+  "Se aplica un campo eléctrico $\\mathbf{E} = (E, 0, 0)$.",
+  "Determina la dirección y el módulo de la aceleración del electrón",
+  "Ahora la dirección del campo eléctrico se cambia a $\\mathbf{E} = \\left(\\frac{E}{\\sqrt2}, 0, \\frac{E}{\\sqrt2}\\right)$",
+  "Determina la nueva dirección y el nuevo módulo de la aceleración del electrón",
+  "Ahora el campo eléctrico es $\\mathbf{E} = \\mathbf{0}$ y se sustituye por un campo magnético $\\mathbf{B} = (B, 0, 0)$",
+  "Demuestra que\n$$\\frac{dk_x}{dt} = 0;\\quad \\frac{dk_y}{dt} = -\\omega_1dk_z;\\quad \\frac{dk_z}{dt} = \\omega_2dk_y$$\ny determina $\\omega_1$ y $\\omega_2$",
+  "Demuestra a partir del resultado de d) que el electrón oscila en un plano perpendicular a $\\mathbf{B}$ y determina la frecuencia de la oscilación."
+ ]
+}

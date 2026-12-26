@@ -1,0 +1,28 @@
+{
+ "3": [
+  "**1. Introdução matemática (3,0 pontos)**\n\nPor definição, diz-se que os termos de uma sequência numérica obedecem a uma relação de recorrência se cada termo seguinte é expresso por meio dos anteriores. Por exemplo, para a bem conhecida progressão geométrica temos\n$$x_k = \\lambda x_{k-1}, \\qquad (1)$$\nonde $k = 1, 2, 3, \\ldots$, $\\lambda$ representa um número fixo e o termo de ordem zero da sequência numérica tem um certo valor $A$, isto é, $x_0 = A$.",
+  "Obtenha uma fórmula explícita para um termo arbitrário da sequência $x_k$, isto é, expresse-o por meio do número de ordem $k$, do valor inicial $A$ e de $\\lambda$.",
+  "Consideremos o número $\\lambda = 2 + \\sqrt{3}$. Elevando-o a uma potência natural $k$, o resultado pode ser apresentado na seguinte forma\n$$\\lambda^k = p_k + q_k\\sqrt{3}, \\qquad (2)$$\nonde $p_k, q_k$ denotam certos números inteiros.",
+  "Encontre as relações de recorrência que expressam os valores de $p_k, q_k$ por meio dos valores anteriores $p_{k-1}, q_{k-1}$. Encontre também as relações inversas, que expressam $p_{k-1}, q_{k-1}$ por meio de $p_k, q_k$.",
+  "Calcule os valores numéricos dos coeficientes $p_k, q_k$ para $k = 1, 2, 3, 4, 5$.",
+  "Expresse o número $\\lambda^{-k} = \\left(2 + \\sqrt{3}\\right)^{-k}$ em termos de $p_k, q_k$.",
+  "Suponha que os termos de uma certa sequência numérica obedeçam à relação de recorrência\n$$x_{k+1} = 4x_k - x_{k-1}, \\quad k = 1, \\ldots, N - 1, \\qquad (3)$$\nonde se sabe que $N$ é um certo número inteiro, $x_0 = A$ e $x_N = B$, sendo $A, B$ certos valores.",
+  "Obtenha uma fórmula explícita para um termo arbitrário $x_k$ da sequência (3), isto é, expresse-o em termos do número $k$ e dos valores $A, B, N$.",
+  "Obtenha uma fórmula explícita para um termo arbitrário $x_k$ da sequência (3) por meio de $p_k, q_k$, encontrados em 1.2-1.3.",
+  "**Sugestão.** A solução da relação de recorrência (3) deve ser procurada na forma $x_k = C\\lambda^k$, onde $C$ é uma constante. Determine para quais valores de $\\lambda$ isso é possível e construa uma solução exata que satisfaça todas as condições enunciadas acima.",
+  "**2. Armação de fio em forma de prisma (7,0 pontos)**\n\nSão amplamente conhecidos problemas nos quais se pede para encontrar a resistência elétrica de uma armação de fio simples. Um exemplo de tal armação com a forma de um cubo é mostrado abaixo. Suponha que a resistência elétrica de cada aresta seja igual a $R_0$.",
+  "Encontre a resistência total do cubo quando a fonte é ligada a dois vértices adjacentes do cubo, como mostrado à direita.\n{{fig:fig3a}}",
+  "Consideremos agora o caso mais geral de uma armação de fio na forma de um prisma regular com um número arbitrário $N$ de faces laterais e determinemos sua resistência elétrica quando a fonte é ligada aos vértices adjacentes de uma aresta lateral, como mostrado na figura abaixo. A resistência de cada aresta da armação é igual a $R_0$.\n\nPor conveniência, os vértices do prisma e seus potenciais elétricos nas bases superior e inferior são numerados em sequência e denotados como mostrado na figura abaixo. A fonte de tensão contínua é aplicada aos vértices de número zero, de modo que a fonte fixa os potenciais desses vértices iguais a $x_0 = +\\varphi_0$ e $y_0 = -\\varphi_0$, respectivamente.\n{{fig:fig3b}}\n{{fig:fig3c}}",
+  "Encontre a relação entre os potenciais $x_k$ e $y_k$. Encontre a relação entre os potenciais $x_k$ e $x_{N-k}$",
+  "Considere uma aresta lateral arbitrária, exceto a de número zero ($k = 0$) e a última ($k = N - 1$). O diagrama do circuito correspondente é mostrado abaixo.\n{{fig:fig3d}}",
+  "Encontre uma relação de recorrência para o potencial $x_k$, expresso em termos dos potenciais dos vértices vizinhos, para $k = 1, 2 \\ldots N - 2$.",
+  "Encontre as condições de contorno em $k = 0$ e $k = N - 1$ necessárias para a determinação unívoca do potencial $x_k$.",
+  "Encontre expressões explícitas para os potenciais $x_k$ e $y_k$ para todos os números possíveis $k = 0, 1, 2 \\ldots N - 1$.",
+  "Expresse a corrente da fonte em termos de $\\varphi_0, R_0, N$. Use os números $p_k, q_k$ apropriados obtidos na Introdução matemática deste problema.",
+  "Deduza uma fórmula explícita para a resistência $R_N$ da armação de fio, expressa em termos de $R_0, p_N, q_N$.",
+  "Encontre e organize em uma tabela os valores exatos das resistências da armação para $N = 1, 2, 3, 4, 5$.",
+  "Desenhe os circuitos equivalentes para os prismas exóticos com $N = 1$ e $N = 2$.",
+  "Encontre a resistência $R_\\infty$ da armação de fio quando $N \\to \\infty$.",
+  "Encontre o valor mínimo de $N$ para o qual o desvio da resistência do prisma em relação a $R_\\infty$ não excede $2\\%$."
+ ]
+}

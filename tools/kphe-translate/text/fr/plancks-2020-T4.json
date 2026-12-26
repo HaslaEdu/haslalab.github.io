@@ -1,0 +1,11 @@
+{
+ "4": [
+  "{{fig:fig4a}}\n\nLa méthode du temps de vol transitoire (ToF, Time of Flight) est un outil largement utilisé pour mesurer la mobilité $\\mu$. Le principe est qu'en mesurant des photocourants transitoires, on peut trouver le temps nécessaire à un paquet de porteurs de charge pour traverser le volume du matériau testé sous l'effet d'une tension de polarisation appliquée. Les paires électron-trou sont générées par excitation, généralement à l'aide d'une seule impulsion laser. Elles sont générées près de l'électrode éclairée et traversent ensemble l'échantillon mesuré sous forme d'un paquet de charges, dans le sens imposé par la tension de polarisation. Une fois à l'électrode opposée, les porteurs de charge peuvent être extraits et le temps de transit $t_{tr}$ mesuré. Ce processus est représenté sur la figure 1.\n{{fig:fig4b}}\n{{fig:fig4c}}",
+  "La figure 2 montre un graphe log-log typique du photocourant en fonction du temps. Déduire de ce graphe où se situe le temps de transit et expliquer pourquoi vous avez choisi cette position. Il n'est pas nécessaire de donner une valeur effective du temps de transit.\n\nPour trouver la mobilité, on utilise la relation :\n$$\\mu = \\frac{d^2}{V t_{tr}}$$\noù $V$ est la tension et $d$ désigne l'épaisseur du dispositif, typiquement $1.33 \\pm 0.07\\ \\mu\\mathrm{m}$. On peut tracer cette relation linéaire entre l'inverse du temps de transit et la tension de polarisation appliquée, comme le montre la figure 3.",
+  "À partir de la figure 3, calculer la mobilité des porteurs de charge de cet échantillon. Indiquer une incertitude appropriée sur votre résultat.",
+  "Nous n'avons pas encore précisé quel type de porteurs de charge nous mesurons. À l'aide des informations déjà fournies, pour quelle particule chargée avons-nous mesuré la mobilité ? Qu'arrive-t-il aux charges de signe opposé ?",
+  "Les porteurs de charge peuvent être piégés lors de leur déplacement dans le volume de l'échantillon en direction de l'électrode. Donner un exemple d'un tel type de piège.",
+  "Comment le piégeage des particules chargées affectera-t-il le paquet de charges, et comment la figure 2 sera-t-elle modifiée ?",
+  "À quoi ressemblerait la figure 2 si l'on n'appliquait pas de tension de polarisation ? Expliquer pourquoi."
+ ]
+}

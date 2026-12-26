@@ -1,0 +1,37 @@
+{
+ "1": [
+  "Uma pequena bola de massa $m$ é lançada de uma altura $h$ com velocidade horizontal $\\sqrt{2gh}$. O chão é plano e não há resistência do ar; a cada quique a velocidade horizontal se mantém, e a velocidade vertical diminui numa razão fixa. A partir do primeiro ricochete, a área total sob sua trajetória é $\\frac{8}{21}h^2$. Encontre o impulso total sobre a bola em todas as colisões com o chão.\n\nDica: cada voo parabólico de chão a chão delimita, com sua projeção no chão, uma área igual à altura máxima vezes o alcance vezes $\\frac{2}{3}$."
+ ],
+ "2": [
+  "As bolas 1 e 2, de massa $m$ cada, estão ligadas por uma haste rígida sem massa de comprimento $l$: as pequenas bolas estão na vertical, no canto liso entre a parede e o chão. Dá-se à bola 2 uma pequena velocidade inicial para a direita. Com que ângulo em relação à parede vertical a bola 1 começa a se separar da parede?\n{{fig:fig2}}"
+ ],
+ "3": [
+  "Uma nave motorizada sobre o equador está à altura $L=\\alpha R_\\mathrm{e}$, em repouso acima de uma estação de abastecimento no solo. Aqui $R_\\mathrm{e}$ é o raio da Terra; $\\alpha$ é uma constante; $\\alpha>\\alpha_\\mathrm{m}$, onde\n\n$$\\alpha_\\mathrm{m}=\\left(\\frac{GM_\\mathrm{e}}{\\omega_\\mathrm{e}^2R_\\mathrm{e}^3}\\right)^{1/3}-1,$$\n\n$M_\\mathrm{e}$ e $\\omega_\\mathrm{e}$ são a massa da Terra e a velocidade angular de sua rotação; $G$ é a constante gravitacional. Um tubo rígido de abastecimento vai da base até a nave; sua parede é uniforme; sua massa é $m_\\mathrm{p}$. Sua extremidade inferior está fixa no solo; ele é mantido perpendicular ao solo. Os suprimentos são colocados numa bandeja plana na base do tubo e empurrados para cima ao longo da parede do tubo, com velocidade não muito alta. Não há atrito entre a bandeja e a parede. Considere a rotação da Terra, mas não seu movimento orbital. A massa total da bandeja com os suprimentos é $m$.",
+  "Encontre o trabalho da gravidade e da força centrífuga inercial do solo até a nave.",
+  "Encontre o trabalho positivo mínimo do empurrão externo do solo até a nave.",
+  "A que altura da nave $L_0$ o trabalho da gravidade somado ao da força centrífuga é nulo ao levar os suprimentos até a nave?",
+  "A potência da nave é controlada de modo que sua força sobre o tubo é nula quando não se transportam suprimentos. Sem transporte e com a nave à altura $L=\\alpha R_\\mathrm{e}$ ($\\alpha>\\alpha_\\mathrm{m}$), encontre a força da base sobre o tubo. Para $L>L_0$, $L=L_0$, $\\alpha_\\mathrm{m}R_\\mathrm{e}<L<L_0$, dê o módulo, a direção e o sentido da força nesses três casos."
+ ],
+ "4": [
+  "Uma fonte de corrente contínua tem resistência interna $R_\\mathrm{E}$ e fem $E$; há ainda $N$ resistores de resistência $R$ cada; além disso, $N+1$ esferas condutoras idênticas de raio $r$ estão ligadas por fios longos e finos. Para eliminar os efeitos mútuos, cada esfera é envolvida por uma fina casca condutora concêntrica e aterrada de raio $r_0$ ($>r$); aberturas isoladas permitem a entrada dos fios (como mostrado). Numere as esferas da esquerda para a direita, de 1 a $N+1$. Inicialmente elas estão neutras. A carga total em regime estacionário depois de fechada a chave é $Q$. Encontre o raio das esferas. Constante eletrostática: $k$.\n{{fig:fig4}}"
+ ],
+ "5": [
+  "O anel mostrado tem raio $r_0$, massa $m$; $L$ é sua autoindutância. O anel fino está coaxialmente acima de um ímã cilíndrico vertical. O campo local tem simetria axial; $B$ tem componente vertical $B_z=B_0(1-2\\alpha z)$ e componente radial $B_r=B_0\\alpha r$, aproximadamente. Aqui $B_0$ e $\\alpha$ são constantes positivas; $z$ e $r$ são as coordenadas vertical e radial. Em $t=0$ o centro do anel está em $z=0$, $r=0$; a corrente é $I_0$. O sentido positivo da corrente e o eixo $z$ obedecem à regra da mão direita. O anel é solto; ele cai com o eixo vertical. Em supercondutores, o fluxo magnético através do anel permanece constante.\n{{fig:fig5}}",
+  "Encontre o movimento e a coordenada $z$ do centro em função do tempo.",
+  "No instante $t$, encontre a corrente $I$."
+ ],
+ "6": [
+  "Um disco fino de espessura $t$ está suspenso no ar a $300.0\\ \\mathrm{K}$. A luz direta do Sol aquece a face superior até $360.0\\ \\mathrm{K}$; a face inferior está a $340.0\\ \\mathrm{K}$. A temperatura do ar é fixa. A taxa de perda de calor do disco metálico por face é proporcional ao excesso de temperatura da face em relação ao ar vezes a área. Não há perda pela borda. A espessura é multiplicada por $2$; encontre as temperaturas das faces superior e inferior."
+ ],
+ "7": [
+  "Medida de diâmetros submilimétricos: interferômetro de dois feixes (a): M$_1$, M$_2$, M$_3$ são espelhos totalmente refletores; câmera: CCD (dispositivo de carga acoplada). Um divisor de feixe divide a luz de um laser de vanadato de ítrio com duplicação de frequência; um feixe atinge M$_1$ e depois o fio por cima; o outro atinge M$_3$ e M$_2$ e depois o fio por baixo. A Fig. b) mostra os caminhos de interferência dos raios; $\\theta_1$ e $\\theta_2$ são os ângulos dos raios superior e inferior; $D$ é a distância do eixo do fio à tela (sensor da câmera). P é a interseção deles na tela. Coordenadas cartesianas: origem O no eixo do fio; eixo $x$ ao longo do fio, entrando na página (oculto); eixo $y$ paralelo aos raios ($y$ para cima); $z$ em direção à tela, perpendicular a ela. Comprimento de onda: $\\lambda$; o espaçamento das franjas é $a$. Como $D$ é muito maior que as dimensões do fio e da tela, apenas raios estreitos quase paralelos a $z$ são projetados na tela.\n{{fig:fig7a}}\n{{fig:fig7b}}",
+  "A distância fio–tela é muito maior que o tamanho da tela. Só chegam raios estreitos com incidência próxima de $45^\\circ$, refletidos por cima/por baixo, formando duas imagens virtuais. Localize ambas. (Para $x\\approx 0$, $\\sin x\\approx x$, $\\cos x\\approx 1$)",
+  "Encontre o diâmetro $d$."
+ ],
+ "8": [
+  "Li (no solo): Zhang move-se com velocidade relativística $v$ para a direita; Wang, com a mesma $v$, para a esquerda. Quando eles se encontram, os três relógios são zerados. Quando Zhang e Wang estão separados por $L$, segundo o observado no referencial do solo, Zhang bate palmas. A velocidade relativa de Zhang e Wang é\n\n$$v_\\mathrm{r}=\\frac{2\\beta c}{1+\\beta^2},$$\n\nAqui $\\beta=\\frac{v}{c}$, $c$ é a velocidade da luz no vácuo.",
+  "Encontre a leitura do próprio relógio de Zhang quando ele bate palmas.",
+  "No referencial de Wang, Wang bate palmas simultaneamente com Zhang; no referencial de Zhang, Zhang bate palmas uma segunda vez, simultaneamente com a palma de Wang. No referencial de Wang, Wang bate palmas novamente, simultaneamente com a segunda palma de Zhang. E assim por diante. Encontre a separação entre eles no referencial do solo na $n$-ésima palma de Zhang.",
+  "No referencial de repouso de Li, encontre os instantes em que Zhang e Wang batem palmas e a ordem dessas palmas."
+ ]
+}

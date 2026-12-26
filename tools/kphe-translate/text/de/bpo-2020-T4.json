@@ -1,0 +1,20 @@
+{
+ "4": [
+  "**A.** Zur Messung von Widerständen baut ein Schüler den in Abb. 1 dargestellten Stromkreis auf. Der Schalter k kann in die im Schaltplan mit $1$ bzw. $2$ bezeichneten Stellungen umgeschaltet werden. $R$ ist der unbekannte Widerstandswert, V ist das Voltmeter und A ist das Amperemeter. Der Innenwiderstand des Voltmeters ist $R_V$, der des Amperemeters $R_A$.\n{{fig:fig1}}",
+  "Leite für jede Schalterstellung ($1$ bzw. $2$) den gemessenen Widerstandswert ($R_m$) als Funktion von $R$, $R_V$ und $R_A$ her.",
+  "Da Amperemeter und Voltmeter nicht ideal sind, unterscheiden sich die gemessenen Widerstandswerte $R_m$ vom wahren Widerstandswert $R$.",
+  "Leite für jede Schalterstellung den Ausdruck für die relative Abweichung $\\alpha_R = \\frac{R_m - R}{R}$ (als Maß für die Genauigkeit) her.",
+  "Je nach Wert des Widerstands $R$ ist eine bestimmte Schalterstellung der anderen vorzuziehen.",
+  "Leite auf Grundlage der obigen Ergebnisse den Wertebereich des Widerstands $R$ her, für den jede Schalterstellung vorzuziehen ist. Drücke die Ergebnisse durch $R_A$ und $R_V$ aus. Beweise mithilfe der bekannten Beziehung zwischen $R_A$ und $R_V$, dass der (praktische) Näherungsausdruck für die Grenze zwischen den beiden Widerstandsbereichen $\\beta\\sqrt{R_A R_V}$ ist, und leite den Zahlenwert des Koeffizienten $\\beta$ her.",
+  "**B.** Mit einigen der in Abb. 1 dargestellten Schaltungselemente baut der Schüler ein eigenes Ohmmeter. Damit soll ein unbekannter Widerstand $R_x$ eines Widerstands gemessen werden. Das Ergebnis ist in Abb. 2 dargestellt. Die Urspannung (EMK) der Spannungsquelle beträgt $E = 9.00\\ \\mathrm{V}$ (ihr Innenwiderstand wird vernachlässigt), und der Innenwiderstand des Amperemeters beträgt $R_A = 10.0\\ \\Omega$. Das Amperemeter ist ein analoges Messgerät mit dem Messbereich $I_{max} = 50\\ \\mathrm{mA}$ und $N = 100$ Skalenteilen (Abb. 3). Die Stromstärke wird durch einen Zeiger angezeigt.\n{{fig:fig2}}\n{{fig:fig3}}\n\nDer Schüler wählt den Widerstand mit dem Widerstandswert $R$ so, dass der Zeiger bei kurzgeschlossenem Ohmmeter den Maximalwert der Skala anzeigt.",
+  "Leite die Formel für $R$ her und berechne ihren Zahlenwert.",
+  "Wenn der Widerstand mit dem unbekannten Widerstandswert an das Ohmmeter angeschlossen wird, beträgt der Zeigerausschlag $n$ Skalenteile.",
+  "Drücke $R_x$ als Funktion von $n$, $N$, $E$ und $I_{max}$ aus.",
+  "Der Schüler misst die Widerstände mehrerer Widerstände und fragt sich, bei welchem von ihnen die Genauigkeit am besten ist.",
+  "Leite die Formel für den relativen Fehler bei der Bestimmung von $R_x$ her. Leite auf Grundlage dieses Ergebnisses den Wert von $n$ her, für den dieser relative Fehler minimal ist.\n\nHinweis: Nimm an, dass $\\left(\\frac{\\Delta n}{n}\\right)^2 \\ll 1$ gilt, wobei $\\Delta n$ die Genauigkeit ist, mit der der Schüler die Anzahl $n$ der Skalenteile auf der Skala des Amperemeters abliest.",
+  "Bestimme die Ausdrücke für $R_x$ und für den absoluten Fehler $\\Delta R_x$ mit dem in Frage f) hergeleiteten $n$ und berechne ihre Zahlenwerte.",
+  "Während der Versuche stellte der Schüler das Amperemeter nicht vor sich, sondern rechts neben sich auf, sodass der Winkel zwischen der Ableserichtung und der Senkrechten zur Skala $\\theta$ beträgt. Die Länge der Amperemeterskala ist $L$, und der Abstand zwischen dem Zeiger und der Skalenebene ist $h$.",
+  "Bestimme den Ausdruck für den systematischen Fehler, der durch das falsche Ablesen der Stromstärke verursacht wird.",
+  "Berechne den maximalen Wert des Winkels $\\theta$, bei dem der Ablesefehler kleiner als ein Skalenteil der Amperemeterskala ist. Die Länge der Amperemeterskala beträgt $L = 10\\ \\mathrm{cm}$, und der Abstand zwischen dem Zeiger und der Skalenebene beträgt $h = 2.0\\ \\mathrm{mm}$."
+ ]
+}

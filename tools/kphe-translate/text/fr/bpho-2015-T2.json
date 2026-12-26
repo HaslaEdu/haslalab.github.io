@@ -1,0 +1,33 @@
+{
+ "2": [
+  "Des électrons sont accélérés sous un potentiel $V_1$, produisant un faisceau horizontal selon l'axe $x$. Le faisceau pénètre dans un champ électrique parfaitement uniforme parallèle à l'axe $y$, produit par un condensateur plan avec une différence de potentiel $V_2$ entre les armatures, qui sont séparées de $d$ et ont une longueur $s$, comme le montre la Figure 2.1.\n{{fig:fig2}}",
+  "Déterminez une expression pour :\n\n(i) la vitesse initiale, $v_0$, des électrons entrant dans le champ électrique.\n(ii) l'angle de déviation, $\\alpha$, du faisceau sortant du champ électrique, en fonction de $V_1$ et $V_2$.\n(iii) le déplacement en P, $y_e$, du faisceau émergent par rapport à l'axe $x$, en fonction de $V_2$",
+  "Calculez la durée de traversée, $T$, du champ électrique par un électron, sachant que $V_1 = 2{,}000\\ \\mathrm{V}$, $V_2 = 50.0\\ \\mathrm{V}$, $s = 4.00\\ \\mathrm{cm}$ et $d = 1.50\\ \\mathrm{cm}$.",
+  "En sortant des armatures parallèles, le faisceau pénètre dans un champ électrostatique identique perpendiculaire au champ initial, perpendiculaire à l'axe $x$ et à l'axe $y$, c'est-à-dire selon l'axe $z$. Déterminez une expression algébrique de la vitesse finale d'un électron sortant du second champ et des angles qu'elle fait avec les axes de coordonnées cartésiennes."
+ ],
+ "3": [
+  "Une force, $F$, s'opposant au mouvement d'un cycliste roulant sur une route droite et horizontale à la vitesse $v$, en l'absence de vent, est donnée par\n\n$$F = Av^2 + B$$\n\noù $A$ et $B$ sont des constantes.\n\nLe Tableau 3 donne la puissance, $P$, développée par le cycliste en fonction de $v$.\n\n| $v/\\mathrm{m\\,s^{-1}}$ | 1,40 | 3,20 | 4,70 | 6,50 | 8,50 | 9,80 | 11,2 | 12,1 |\n|---|---|---|---|---|---|---|---|---|\n| $P/\\mathrm{W}$ | 6,00 | 19,0 | 37,0 | 82,0 | 149 | 224 | 298 | 373 |\n\n**Tableau 3**",
+  "Tracez le graphe de $F$ en fonction de $v^2$. Déterminez les constantes $A$ et $B$ avec une estimation de leur précision.",
+  "Proposez une signification physique des termes $Av^2$ et $B$.",
+  "Le cycliste peut maintenir une puissance de $60\\ \\mathrm{W}$ pendant de longues durées. Établissez l'équation donnant la vitesse maximale, $v_C$, qu'il peut maintenir longtemps sur une route horizontale.",
+  "En superposant un graphe sur la feuille utilisée en (a), déterminez $v_C$."
+ ],
+ "4": [
+  "Une impulsion de tension positive en créneau, de valeur crête $5.0\\ \\mathrm{V}$ et de durée $0.020\\ \\mathrm{s}$, est appliquée aux bornes de l'association en série d'un résistor de $2.0\\ \\mathrm{k\\Omega}$ et d'un condensateur de $5.0\\ \\mu\\mathrm{F}$.\n\nEsquissez, sur le même graphe, la tension aux bornes du résistor, $V_R$, en trait plein, et celle aux bornes du condensateur, $V_C$, en tirets. Ajoutez la somme des deux tensions en pointillés. Aucun calcul numérique n'est demandé.",
+  "Le courant, $I$, traversant une tige est lié à la tension $V$ à ses bornes par\n\n$$I = 0.20\\,V^3.$$\n\nLa tige est branchée en série avec un résistor, de résistance $R$, et une batterie de $6.0\\ \\mathrm{V}$.\n\nQuelle est la valeur de $R$ si :\n\n(i) le courant dans le circuit est de $0.40\\ \\mathrm{A}$ ?\n(ii) la puissance dissipée dans la tige est le double de celle dissipée dans le résistor ?",
+  "Pour le circuit de la Figure 4.c(i), montrez que le circuit peut être réduit à celui de la Figure 4.c(ii). Déterminez les valeurs de $R_1$, $R_2$, $C_1$ et $C_2$. À chaque simplification des éléments du circuit, dessinez le circuit modifié.\n{{fig:fig4ci}}\n{{fig:fig4cii}}"
+ ],
+ "5": [
+  "Un tube de verre vertical, de hauteur $2x_0$, est fermé à son extrémité inférieure et ouvert à l'atmosphère à son extrémité supérieure. Il contient $n$ moles d'air dans la moitié inférieure (c'est-à-dire $x_0$), de volume $V_0$, et du mercure de masse volumique $\\rho$ dans la moitié supérieure. Lorsque l'air se dilate, le mercure est expulsé.\n\nLa pression atmosphérique, $P_0$, correspond à une hauteur $x_0$ de mercure dans un baromètre.",
+  "L'air se dilate et occupe une longueur supplémentaire $x$ du tube, avec un volume total $V$ et une pression $P$. En utilisant le volume réduit, $V_R = V/V_0$, et la pression réduite, $P_R = P/P_0$, de l'air, exprimez ces grandeurs en fonction de la valeur réduite de $x$, $x_R = x/x_0$. Déduisez :\n\n(i) la relation entre $P_R$ et $V_R$, indépendante de la température.\n(ii) la loi générale des gaz parfaits, pour l'air du tube à la température $T$, en fonction uniquement des variables réduites $P_R$, $V_R$ et $T_R$, où $T_R = T/T_0$ et $T_0 = P_0V_0/nr$.",
+  "Esquissez sur un graphe $P_R - V_R$ pour le système :\n\n(i) le comportement de l'air dans le domaine physiquement admissible.\n(ii) les isothermes de l'air, en indiquant celles qui correspondent aux températures les plus élevées par les notations $T_{R1} > T_{R2} > T_{R3} >$ etc.\n\nCommentez la symétrie des courbes de (i) et (ii).\n\nDéduisez la température la plus élevée atteinte par l'air dans le tube.",
+  "Lorsqu'il se produit une petite variation de la température réduite, $\\Delta T_R$, et du volume réduit, $\\Delta V_R$,\n\n$$5\\Delta T_R/2 = s_R\\Delta T_R - P_R\\Delta V_R$$\n\noù $s_R$ est la capacité thermique molaire de l'air dans le tube.\n\nDéduisez que\n\n$$s_R = (21 - 12V_R)/(6 - 4V_R)$$",
+  "Esquissez le graphe de $s_R$ en fonction de $V_R$ dans le domaine physiquement admissible."
+ ],
+ "6": [
+  "Deux étoiles sphériques homogènes identiques A et B, chacune de masse $M$ et de rayon $r$, ont leurs centres distants de $6r$. Le mouvement des étoiles est à négliger.",
+  "Expliquez :\n\n(i) Pourquoi la surface de B est, ou n'est pas, une surface équipotentielle gravitationnelle.\n(ii) À l'aide d'un schéma, où, à l'extérieur de la surface des étoiles, le potentiel gravitationnel est le plus petit et le plus grand.\n(iii) En quel endroit de la surface des étoiles le potentiel est-il maximal ?\n(iv) Quel est le potentiel à mi-chemin entre les étoiles ?",
+  "Esquissez, sur le même schéma, les équipotentielles ayant les valeurs :\n\n(i) $V_1 = -10GM/3r$,\n(ii) $V_2 = -2GM/3r$ et\n(iii) $V_3 = -GM/3r$.",
+  "Si un corps de masse $m$ est éjecté de B, déterminez, avec une explication appropriée, la vitesse de lancement minimale, $v_m$, nécessaire pour qu'il atteigne A."
+ ]
+}

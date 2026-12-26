@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Fred e Barney construíram um carro que tem como \"rodas\" dois prismas quadrados idênticos (figura 1). As rodas estão perfeitamente adaptadas à forma da estrada (que é uma repetição periódica de lombadas idênticas), de modo que o centro de massa do carro não se move verticalmente durante a viagem. As rodas nunca deslizam na estrada. Durante o movimento do carro, a aresta longa da roda sempre toca um „vale” da estrada; os „topos” da estrada são alcançados por uma linha que passa pela metade de uma face retangular das \"rodas\". O movimento do veículo começa nos topos de duas lombadas da estrada. Inicialmente, a velocidade de translação horizontal é $\\vec{v}_0$.\n{{fig:fig1}}\nO peso total do veículo, excluindo suas „rodas”, é $M\\cdot\\vec{g}$, distribuído igualmente entre os dois eixos das rodas. Além disso, suponha que as únicas forças que atuam sobre o carro são a gravidade e a força normal.\n\n**Tarefa nº 1 - Energia cinética do carro**",
+  "Determine a expressão de $J$ - o momento de inércia da roda em relação ao seu próprio eixo, se sua massa é $m$ e o lado de seu quadrado mede $2a$.",
+  "Determine a expressão da energia cinética do carro e a expressão da velocidade angular de suas rodas:\ni. quando o carro passa pelos topos das lombadas;\nii. quando o carro passa com cada roda por um „vale”.",
+  "**Tarefa nº 2 - Forma da estrada**\n\nNa figura 2 é mostrado o movimento do lado inferior da seção transversal quadrada da roda sobre uma lombada (a curva que passa pelos pontos $x_s, T, x_d$).\n{{fig:fig2}}\nA estrada é uma repetição periódica dessa lombada.\nO eixo $Ox$ do sistema de coordenadas passa pelos vales do relevo e o eixo $Oy$ passa pelo topo da lombada. $AB$ é o lado da roda, $T$ é o ponto de contato entre a roda e a estrada e $G$ é a posição do eixo da roda – na posição inicial. $A'B'$, $T'$, $G'$ têm o mesmo significado – mas para uma certa posição. Na seção transversal, o eixo da roda está sempre na mesma vertical que o ponto de contato entre a roda e a estrada.",
+  "Dê uma explicação para essa constatação.",
+  "Determine a forma analítica $y = y(x)$ da seção transversal da estrada.\nDica: a derivada $y'(x)$ da função $y = y(x)$ é a inclinação da tangente ao gráfico da função em $x$. Considere conhecido que $\\int\\frac{dx}{\\sqrt{x^2-a^2}} = \\ln\\left|x+\\sqrt{x^2-a^2}\\right|+C$. Recomendamos usar a notação $ch(x) = \\frac{e^x+e^{-x}}{2}$; $sh(x) = \\frac{e^x-e^{-x}}{2}$, com a propriedade $ch^2(x)-sh^2(x) = 1$",
+  "Determine a expressão do comprimento (na horizontal) de uma lombada da estrada.",
+  "Determine a expressão da distância mínima entre os eixos das rodas do carro de Fred.",
+  "Decida se um veículo com rodas em forma de prisma hexagonal regular, convenientemente escolhido, poderia andar na estrada cuja forma foi determinada em 2.b., sem deslocamento vertical do centro de massa da roda.",
+  "**Tarefa nº 3 - Acidente**\n\nSuponha que a expressão analítica das lombadas da estrada seja $y = k-h\\cdot ch(x/a)$, onde $k$ e $h$ são duas constantes.",
+  "Determine o domínio dos valores possíveis da velocidade horizontal do carro, nas condições estabelecidas no enunciado do problema.",
+  "Determine como a quantidade de calor que pode ser liberada na colisão plástica do carro de Fred com um obstáculo depende da posição do obstáculo na estrada. Imediatamente após a colisão, o carro para.",
+  "Determine a expressão do calor liberado na colisão."
+ ]
+}

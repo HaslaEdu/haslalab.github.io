@@ -1,0 +1,10 @@
+{
+ "7": [
+  "Algunos problemas bidimensionales de la física estadística, como un sistema de polímeros y los modelos de Ising, XY y Heisenberg, pueden formularse en términos de una suma sobre todas las configuraciones de lazos que no se cortan en un plano. En el estudio de estos modelos de lazos aparece el siguiente problema.\n\n{{fig:fig7}}\n\nConsidere una circunferencia con $2n$ puntos sobre ella. Estos puntos están unidos por $n$ líneas que no se cortan, trazadas *dentro* del círculo. Cada punto está unido exactamente a otro punto. Véase un ejemplo en la figura 5.\n\nEl problema consiste ahora en deducir el número de maneras en que estos $2n$ puntos pueden unirse por parejas. Evidentemente, para $n = 1$ tenemos 2 puntos, que solo pueden unirse entre sí, de modo que $c_1 = 1$. Para $n = 2$ hay 4 puntos, y $c_2 = 2$. En efecto, el punto 1 puede unirse al punto 2 o al punto 4. No se permite unir el punto 1 con el punto 3, porque esa línea corta la línea entre los puntos 2 y 4. Los puntos están numerados en sentido horario. Usamos la notación $c_0 = 1$.",
+  "Sea una línea que une el punto 1 con el punto $2m$. Los puntos restantes quedan divididos en dos grupos por esta línea. Basándose en esto, escriba una fórmula de recurrencia para $c_n$ para $n$ general.",
+  "Use la definición de la llamada función generatriz\n\n$$P(x) = \\sum_{k=0}^{\\infty} c_k x^k \\tag{9}$$\n\ny la recurrencia hallada en el apartado [1] para deducir una ecuación que debe satisfacer $P(x)$. Resuelva esta ecuación, lo que da $P(x)$ como función explícita de $x$.",
+  "Usando esta solución, obtenga los primeros términos del desarrollo de Taylor de $xP(x) = \\sum_k a_k x^k$. Deduzca la razón $a_k/a_{k-1}$ para $k$ general. Escriba la razón análoga $c_n/c_{n-1}$ en función de $n$.",
+  "Dé $c_n$ como función explícita de $n$.",
+  "La contribución correspondiente $\\Delta S$ a la entropía de un sistema es $\\Delta S = k_B\\ln(c_n)$, donde $k_B$ es la constante de Boltzmann. ¿Cómo depende $\\Delta S$ de $n$, en orden dominante, en el límite de $n$ grande?"
+ ]
+}

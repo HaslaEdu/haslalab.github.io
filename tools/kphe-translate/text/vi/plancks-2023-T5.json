@@ -1,0 +1,15 @@
+{
+ "5": [
+  "Một quả cầu đối xứng cầu, có bán kính ngoài $r$, khối lượng $m$, có mômen quán tính đối với khối tâm (CM) của nó bằng $I^* = \\beta\\, m r^2$. Quả cầu lăn không trượt (\"lăn thuần túy\") bên trong một hốc cầu có bán kính $R$. Toàn bộ hệ nằm trong trường hấp dẫn $g$ ở bề mặt Trái Đất. Ma sát lăn không đáng kể. Điểm tiếp xúc của quả cầu trên mặt cầu lệch so với điểm thấp nhất một góc $\\theta$, được đo từ tâm của hốc cầu.\n\n{{fig:fig5}}\n\nBan đầu, quả cầu nằm ở điểm thấp nhất của hốc và khối tâm của nó chuyển động với tốc độ $v_0$.\n\nNói chung, chuyển động lăn thuần túy trên một mặt cầu có 2 bậc tự do (DoF), có thể được tham số hóa bằng một góc cực $\\theta$ và một góc phương vị $\\phi$.",
+  "Hãy viết hàm Lagrange của quả cầu lăn như một hàm của $\\theta$, $\\dot\\theta$, $\\phi$, $\\dot\\phi$ và chứng minh rằng trong bài toán cụ thể này chỉ có $\\theta$ là quan trọng, tức là bài toán chỉ có 1 DoF.",
+  "(Nếu bạn không chứng minh được ý trước, hãy cứ giả sử nó đúng và tiếp tục…)\n\nHãy viết các công thức sau như hàm của $\\theta$ và các tham số khác của bài toán:",
+  "tốc độ của khối tâm: $v(\\theta) = \\ldots$",
+  "gia tốc tiếp tuyến của khối tâm: $a_t(\\theta) = \\ldots$",
+  "phản lực liên kết do bề mặt tạo ra: $F_{constr}(\\theta) = \\ldots$",
+  "lực ma sát nghỉ do bề mặt tạo ra: $F_{frict}(\\theta) = \\ldots$",
+  "Lưu ý đến tính đối xứng cầu của vật lăn:",
+  "giá trị lớn nhất có thể có của $\\beta$ ($\\beta_{\\mathrm{max}}$) là bao nhiêu?",
+  "Bây giờ, giả sử $\\beta = \\beta_{\\mathrm{max}},\\ r = 1\\ \\mathrm{cm},\\ R = 0.5\\ \\mathrm{m},\\ \\mu_s = 0.9$:",
+  "giá trị nhỏ nhất $v_0^{\\mathrm{min}}$ của tốc độ ban đầu $v_0$ là bao nhiêu để quả cầu lăn duy trì được điều kiện \"lăn thuần túy\" trong suốt quá trình chuyển động? [hãy đưa ra cả công thức và giá trị số]"
+ ]
+}

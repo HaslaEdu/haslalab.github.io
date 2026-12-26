@@ -1,0 +1,14 @@
+{
+ "1": [
+  "Aux armatures d’un condensateur plan de capacité $C_0$ est fixé un ressort non conducteur de raideur $k$. Dans cet état, la distance entre les armatures est $L$ et le ressort n’est pas déformé. On relie les armatures par une résistance et on établit un champ électrique extérieur constant et uniforme d’intensité $E$, de sorte que le vecteur champ soit perpendiculaire aux armatures.",
+  "Trouvez la charge finale $q$ des armatures du condensateur.",
+  "Trouvez la variation $\\Delta x$ de la distance entre elles, en considérant que l’écoulement des charges est quasi statique.",
+  "Quelle quantité de chaleur $Q$ est dégagée dans la résistance au cours de ce processus ?",
+  "On ramène le système à son état initial (sans la résistance ni le champ extérieur). On branche le condensateur sur une source de tension constante $U$.",
+  "En supposant que la variation de la distance entre les armatures vérifie $\\Delta x \\ll L$, trouvez la capacité $C$ du condensateur une fois tous les régimes transitoires terminés.",
+  "La dépendance de la capacité $C$ du condensateur en fonction de la tension $U$ peut s’écrire $C = C_0\\left(1 + \\alpha U^2\\right)$, où $\\alpha$ est une constante indépendante de la tension.",
+  "Que vaut $\\alpha$ ?",
+  "On branche le condensateur sur une source de tension alternative dont la tension varie selon la loi $U = U_0 \\sin\\omega t$. La dépendance temporelle de l’intensité du courant dans le circuit peut s’écrire $I = I_0\\left(A_1 \\cos\\omega t + A_3 \\cos 3\\omega t\\right)$, où $A_1$ et $A_3$ sont des coefficients sans dimension. En raison de la non-linéarité de la capacité, le courant dans le circuit comporte une troisième harmonique $A_3 \\cos 3\\omega t$.",
+  "Trouvez le rapport $A_3/A_1$ des amplitudes de la troisième harmonique et de l’harmonique fondamentale.\nOn admettra que $\\omega$ est très inférieure à la fréquence des oscillations mécaniques propres, c’est-à-dire que le retard dû à l’inertie mécanique peut être négligé.\nLa relation suivante peut être utile : $4\\cos^3 x = 3\\cos x + \\cos 3x$."
+ ]
+}

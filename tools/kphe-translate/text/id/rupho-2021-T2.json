@@ -1,0 +1,36 @@
+{
+ "1": [
+  "Dengan teknologi khusus pengolahan bahan polimer, sifat-sifat permukaannya dapat dibuat anisotropik. Sebagai contoh, gerak sebuah strip polietilena di atas permukaan horizontal meja dalam arah $AB$ (ke kanan pada Gambar 1) dicirikan oleh koefisien gesekan $\\mu_1$, sedangkan gerak dalam arah $BA$ oleh koefisien gesekan $\\mu_2 < \\mu_1$. Jika sebuah strip sepanjang $l$ yang terletak di atas meja dipanaskan dan didinginkan secara siklis, akan terlihat bahwa strip itu bergerak di atas permukaan meja.\n{{fig:fig1}}",
+  "Ke arah mana ($AB$ atau $BA$) strip akan bergeser setelah banyak siklus?",
+  "Seberapa jauh strip akan bergeser dalam $N$ siklus pemanasan–pendinginan jika selisih antara suhu maksimum dan minimum dalam satu siklus adalah $\\Delta T$? Tuliskan jawaban dalam bentuk rumus.",
+  "Hitunglah seberapa jauh strip sepanjang $l = 20\\ \\mathrm{cm}$ akan bergeser dalam $N = 100$ siklus pemanasan–pendinginan ketika suhunya berubah sebesar $\\Delta T = 80\\ ^\\circ\\mathrm{C}$. Koefisien gesekannya $\\mu_1 = 0.15$, $\\mu_2 = 0.05$.",
+  "Anggap bahwa ketika suhu polietilena berubah sebesar $\\Delta T$, panjangnya berubah sebesar $\\Delta l = \\alpha l\\Delta T$, dengan $l$ adalah panjang strip pada suhu kamar dan $\\alpha = 2\\cdot 10^{-4}\\ ^\\circ\\mathrm{C}^{-1}$ adalah koefisien muai panas polietilena. Strip memiliki tebal yang konstan, tidak melengkung, dan tertekan ke meja secara merata di seluruh permukaannya. Pemanasan dan pendinginan berlangsung lambat."
+ ],
+ "2": [
+  "Ke dalam lubang masuk sebuah pipa lurus licin dengan penampang konstan $S$, yang sumbunya horizontal, masuk gas ideal poliatomik yang bergerak dengan kelajuan $v_1$. Tekanan gas di lubang masuk pipa adalah $P_1$, massa jenisnya $\\rho_1$. Tekanan gas di lubang keluar pipa adalah $P_2 = P_1 + \\Delta P$. Tentukan:",
+  "massa jenis $\\rho_2$ dan kelajuan $v_2$ gas di lubang keluar pipa;",
+  "perbandingan $T_2/T_1$ suhu gas di lubang keluar dan di lubang masuk pipa;",
+  "daya kalor $N$ yang dilepaskan pipa ke lingkungan.",
+  "Anggap bahwa pada setiap penampang pipa massa jenis dan tekanan gas konstan dan tidak bergantung pada waktu. Gesekan kental (viskos) dapat diabaikan."
+ ],
+ "3": [
+  "Menurut salah satu model ohmmeter, alat itu terdiri dari sumber tegangan searah ideal $\\mathscr{E}$ (dengan hambatan dalam nol) dan, yang dihubungkan seri dengannya, sebuah resistor berhambatan $r$ serta sebuah amperemeter ideal (Gambar 2). Ketika resistor yang diuji dihubungkan ke terminal $A$ dan $B$, amperemeter bawaan menunjukkan suatu arus, yang kemudian dikonversi menjadi nilai hambatan yang diukur dan ditampilkan pada indikator ohmmeter. Jika sebuah dioda yang karakteristik arus–tegangannya ditunjukkan pada Gambar 3 dihubungkan ke terminal ohmmeter seperti itu, ohmmeter menunjukkan hambatan $R_D = 6\\ \\mathrm{k\\Omega}$.\n{{fig:fig3a}}\n{{fig:fig3b}}\n\nJika sebuah resistor berhambatan $R = 20\\ \\mathrm{k\\Omega}$ ditambahkan secara seri pada dioda ini dan hambatan pasangan yang terbentuk diukur dengan ohmmeter, ohmmeter menunjukkan $R_1 = 30\\ \\mathrm{k\\Omega}$. Jika, sebagai ganti resistor dan dioda, sebuah baterai ideal bertegangan $U_{\\text{Б}} = 3\\ \\mathrm{V}$ dihubungkan ke ohmmeter (polaritas sambungannya tidak diketahui!), ohmmeter menunjukkan hambatan negatif $R_{\\text{Б}} = -7.5\\ \\mathrm{k\\Omega}$ ($R_{\\text{Б}} < 0$). Dari data ini tentukan:",
+  "tegangan $\\mathscr{E}$ sumber internal ohmmeter;",
+  "hambatan dalam $r$ ohmmeter;",
+  "tegangan $U_0$ ketika dioda mulai terbuka (menghantar);",
+  "penunjukan $R_{\\text{Б1}}$ ohmmeter ketika baterai yang sama dihubungkan ke ohmmeter dengan polaritas dibalik.",
+  "Catatan: amperemeter yang terpasang di dalam ohmmeter mengukur arus dengan memperhitungkan arahnya. Jika arus mengalir melalui amperemeter dalam arah sebaliknya, nilainya dianggap negatif. Ohmmeter melakukan semua perhitungan dengan memperhitungkan tanda."
+ ],
+ "4": [
+  "Sebuah silinder dielektrik berdinding tipis tak berhingga berjari-jari $R$ dibelah sepanjang sumbu putarnya menjadi \"perempatan\" yang sama. Dua perempatan yang berseberangan diberi muatan merata dengan rapat muatan permukaan $\\sigma > 0$, dan dua lainnya dibiarkan tidak bermuatan.\n{{fig:fig4}}",
+  "Tentukan vektor medan listrik silinder di titik-titik dekat pusatnya dengan koordinat $(x;\\ 0)$ dan $(0;\\ y)$. Anggap $x, y \\ll R$.",
+  "Sumbu koordinat $OX$ dan $OY$ berarah sepanjang garis bagi sudut-sudut siku-siku (Gambar 4)."
+ ],
+ "5": [
+  "Dua wahana penelitian otonom bergerak saling mendekat dengan mesin mati di ruang angkasa yang dalam, jauh dari benda-benda lain, pada lintasan yang berpotongan tegak lurus. Massa wahana pertama $m_1 = m$ dan kelajuannya $v_1 = v$. Massa wahana kedua $m_2 = 4m$ dan kelajuannya $v_2 = v/3$. Pada saat jarak antara kedua wahana menjadi $L$ dan jarak dari wahana pertama ke titik perpotongan lintasan adalah $x$, mesin pada kedua wahana dinyalakan dengan gaya dorong $F$ yang besarnya konstan, dengan vektor gaya dorong setiap saat berarah menjauhi wahana yang lain. Gambar menunjukkan saat mesin dinyalakan. Mesin dimatikan ketika jarak antara kedua wahana menjadi $2L$. Ukuran wahana kecil dibandingkan dengan $L$, dan interaksi gravitasi di antara keduanya dapat diabaikan.\n{{fig:fig5}}",
+  "Untuk nilai $x = x_{\\text{кр}}$ berapa kedua wahana akan bertabrakan jika mesinnya tidak dinyalakan?",
+  "Tentukan nilai minimum gaya dorong $F_{\\text{мин}}$ agar kedua wahana tidak bertabrakan jika $x = x_{\\text{кр}}$.",
+  "Misalkan gaya dorong mesin $F = F_{\\text{мин}} + dF$ ($dF \\ll F_{\\text{мин}}$), dan $x = x_{\\text{кр}}$. Tentukan vektor kecepatan akhir wahana pertama dalam bentuk $\\alpha\\vec{v_1} + \\beta\\vec{v_2}$.",
+  "Misalkan gaya dorong mesin adalah $F$, dan $x = x_1$ ($x_1 > x_{\\text{кр}}$). Tentukan besar kecepatan akhir wahana pertama relatif terhadap wahana kedua."
+ ]
+}

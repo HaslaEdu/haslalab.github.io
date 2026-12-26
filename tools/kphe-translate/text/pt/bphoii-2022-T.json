@@ -1,0 +1,47 @@
+{
+ "1": [
+  "Espera-se que você escreva com clareza a física envolvida, sugira um modelo e proponha ideias para estes efeitos na Q1. Pode ser útil responder em tópicos.",
+  "Em 1998, o McLaren F1 tornou-se o carro de produção mais rápido do mundo, atingindo uma velocidade máxima de $240$ milhas por hora. Se a potência útil máxima desenvolvida pelo motor é $461\\ \\mathrm{kW}$, estime o coeficiente de arrasto do McLaren F1. A força de arrasto é proporcional a $v^2$, à área da seção transversal do carro e à densidade do ar. O coeficiente de arrasto é, então, a constante de proporcionalidade.\n{{fig:fig1}}",
+  "Uma resistência $R$ é ligada em série com uma fonte de tensão alternada, de resistência interna desprezível, de amplitude $V_0$ e frequência $f$. Determine uma expressão para a potência média dissipada pelo resistor. Se a fonte puder fornecer uma energia total $E$, calcule quanto tempo a fonte dura até se esgotar.",
+  "Um saco de recheio desidratado de sálvia e cebola é retirado de sua caixa. Ele é formado por partículas orgânicas secas de vários tamanhos. Ao examiná-lo, observa-se que as partículas maiores da mistura ficam por cima. Sugira, com base em seus conhecimentos de física, por que isso pode acontecer.\n{{fig:fig2}}",
+  "Um carro é deixado ao ar livre durante uma noite fria em que há geada (abaixo de zero). Explique por que o para-brisa dianteiro de vidro do carro pode formar uma camada de gelo mais espessa do que a formada nas janelas laterais do carro."
+ ],
+ "2": [
+  "Esta questão explora a fusão nuclear e a estrutura interna das estrelas.\n{{fig:fig3}}",
+  "Como mostrado na Figura 3, dois prótons separados por $7\\ \\mathrm{fm}$ sofrem uma repulsão eletrostática mútua de cerca de $5\\ \\mathrm{N}$. Verifique esse fato por meio de cálculo.",
+  "Faça uma cópia aproximada do gráfico da Figura 3 e acrescente a ele seu próprio esboço mostrando a força resultante entre dois prótons em função de sua separação. Explique por que são necessárias temperaturas muito altas para que ocorra a fusão. A partir disso, estime a temperatura mínima para que ocorra a fusão próton-próton.",
+  "Sugira por que sua resposta ao item (b) provavelmente é uma superestimativa.",
+  "A intensidade do campo gravitacional no interior de uma estrela é dada por $g(r) = -Gm(r)/r^2$, em que $m(r) = \\int_0^r 4\\pi r'^2 \\rho(r')\\,dr'$ é a massa contida dentro do raio $r$ e $\\rho(r)$ é a densidade do gás, isto é, a força de atração no raio $r$ deve-se apenas à massa da esfera que está dentro do raio $r$. Considerando as forças sobre o elemento de fluido indicado no painel da direita da Figura 3, mostre que o gradiente de pressão no interior de uma estrela em equilíbrio hidrostático é dado por\n\n$$\\frac{dp}{dr} = \\rho(r)g(r) \\qquad (1)$$\n\ne, com isso, argumente que a pressão diminui com o aumento do raio em toda a estrela.",
+  "O Sol tem massa $M = 2\\times 10^{30}\\ \\mathrm{kg}$ e raio $R = 7\\times 10^{5}\\ \\mathrm{km}$. Tomando médias grosseiras (sobre toda a estrela) para cada uma das grandezas da Eq. 1, estime a pressão e a temperatura do núcleo do Sol. É plausível que o Sol seja alimentado por fusão nuclear? Os prótons se movem com velocidades relativísticas no núcleo do Sol?",
+  "Modelando o Sol com o seguinte perfil de densidade, determine estimativas mais cuidadosas para a pressão e a temperatura no núcleo do Sol:\n\n$$\\rho(r) = \\rho_0\\left(1 - \\frac{r^2}{R^2}\\right) \\qquad (2)$$\n\nem que $\\rho_0$ é a densidade no núcleo do Sol.",
+  "Quase todas as estrelas que observamos têm massa $M$ no intervalo $0.1M_\\odot < M < 100M_\\odot$, em que $M_\\odot$ é a massa do nosso Sol. Sugira uma explicação para isso."
+ ],
+ "3": [
+  "A função de ritmo de uma corredora especifica quanto tempo ela leva para percorrer uma certa distância horizontal, de acordo com a inclinação do terreno em que se desloca.\n\nUma determinada corredora tem a seguinte função de ritmo:\n\n$$p(m) = 3.500 + 0.210m + 0.035m^2 \\qquad (3)$$\n\nem que $p$ é medido em $\\mathrm{min\\ km^{-1}}$ e $m$ é a inclinação da rampa expressa em porcentagem. Por exemplo: se $m = +1.5$, o terreno sobe $1.5\\ \\mathrm{m}$ verticalmente a cada $100\\ \\mathrm{m}$ de distância horizontal percorrida; se $m = -4$, o terreno desce $4\\ \\mathrm{m}$ verticalmente a cada $100\\ \\mathrm{m}$ de distância horizontal percorrida.\n{{fig:fig4}}",
+  "Sugira por que $p$ aumenta com o aumento de $m$ para todo $m > 0$.",
+  "Determine a velocidade da corredora em terreno plano em $\\mathrm{m\\,s^{-1}}$.",
+  "Determine a inclinação em que ela corre mais rápido e o ritmo correspondente em $\\mathrm{min\\ km^{-1}}$.",
+  "Esboce a função de ritmo para $-15 \\le m \\le 15$, incluindo detalhes numéricos. Você esperaria que essa função de ritmo fosse válida para todo $m$?",
+  "A Figura 4 mostra o perfil de elevação de um determinado percurso, que indica a altura acima do nível do mar de qualquer ponto ao longo do percurso. Determine o tempo que a corredora leva para completar o percurso e seu ritmo médio em $\\mathrm{min\\ km^{-1}}$.",
+  "Determine a inclinação que permite à corredora ganhar altura vertical o mais rapidamente possível. Marque essa inclinação crítica e o ritmo correspondente em seu esboço do item (d).",
+  "Outra corredora tem uma função de ritmo linear, e não quadrática, em $m$. Para percursos que começam e terminam no mesmo lugar, explique o impacto que o perfil de elevação do percurso tem na determinação de seu tempo total de corrida. Existe uma inclinação crítica nesse caso?"
+ ],
+ "4": [
+  "Esta questão explora a formação de nuvens na baixa atmosfera.",
+  "Considere um frasco fechado, ligado a um manômetro, contendo ar seco (sem vapor de água) à pressão atmosférica. Um pequeno volume de água líquida é injetado no frasco.",
+  "Com referência à evaporação e à condensação, explique por que se observa que a pressão dentro do frasco aumenta com o tempo e, por fim, se estabiliza.",
+  "O frasco agora é resfriado externamente. Com o auxílio de um esboço de gráfico, explique qualitativamente as leituras subsequentes do manômetro.\n{{fig:fig5}}",
+  "A Figura 5 mostra o chamado diagrama de fases da água.",
+  "Esboce o diagrama de fases em sua folha de respostas e marque as regiões que mostram as três fases possíveis – sólida, líquida e vapor – com as letras $S$, $L$ e $V$, respectivamente. Agora acrescente setas para indicar os nomes das diversas transições de fase possíveis, por exemplo, fusão de $S$ para $L$.",
+  "A curva de coexistência $A - C$ mostra as combinações possíveis de pressão $p$ e temperatura $T$ para as quais a água existe em equilíbrio como uma mistura das fases líquida e vapor.\n\nA equação de Clausius-Clapeyron descreve a inclinação dessa curva de coexistência:\n\n$$\\frac{dp}{dT} = \\frac{LMp}{RT^2} \\qquad (4)$$\n\nem que $L = 2.50\\times 10^{6}\\ \\mathrm{J\\,kg^{-1}}$ é o calor latente específico de vaporização da água, $M$ é a massa molar da água e $R$ é a constante universal dos gases. Em qualquer temperatura $T$, a pressão de equilíbrio exercida pela água em sua fase vapor é chamada pressão de saturação, $p_{\\mathrm{sat}}(T)$.",
+  "Usando o ponto triplo $A$, indicado na Figura 5, para fornecer as condições iniciais relevantes, mostre que:\n\n$$\\ln\\left(\\frac{p_{\\mathrm{sat}}}{p_0}\\right) = \\frac{LM}{R}\\left(\\frac{1}{T_0} - \\frac{1}{T}\\right) \\qquad (5)$$\n\nem que $p_0$ e $T_0$ são, respectivamente, a pressão e a temperatura absoluta no ponto triplo.",
+  "Calcule a pressão de saturação da água a $20^\\circ\\mathrm{C}$.",
+  "Nossa atmosfera pode ser efetivamente modelada como uma mistura de gases ideais ar/vapor de água. A contribuição do vapor de água para a pressão atmosférica total é chamada pressão parcial da água, denotada por $p_{\\mathrm{w}}$.\n\nA umidade relativa $\\phi$ de uma parcela de ar é definida como a razão entre a pressão parcial do vapor e a pressão de saturação, com todas as grandezas avaliadas na temperatura da parcela:\n\n$$\\phi(T) = \\frac{p_{\\mathrm{w}}(T)}{p_{\\mathrm{sat}}(T)} \\qquad (6)$$",
+  "Com referência à Eq. 6, explique o que acontece com a umidade relativa de uma parcela de ar que sobe a partir da superfície da Terra e, a partir disso, explique como se formam as nuvens convectivas na baixa atmosfera.",
+  "**No restante da questão, considere que o ar ao nível do mar está a $20^\\circ\\mathrm{C}$ e com $35\\%$ de umidade relativa.**",
+  "Calcule a pressão parcial do vapor de água no ar ao nível do mar. A partir disso, determine o número de moléculas de água em $1\\ \\mathrm{m^3}$ de ar nessas condições.",
+  "Determine a fração em massa de água no ar, fazendo suposições sobre a composição química da atmosfera.",
+  "Use os seguintes dados atmosféricos para estimar a altitude em que ocorrerá a formação de nuvens.\n\n| Altitude / m | Pressão atmosférica / atm | Temperatura / $^\\circ\\mathrm{C}$ |\n|---|---|---|\n| $0$ | $1.00$ | $20$ |\n| $750$ | $0.92$ | $15$ |\n| $1500$ | $0.84$ | $6$ |",
+  "Usando a compreensão desenvolvida nos itens anteriores da questão, e sem fazer cálculos, sugira as condições atmosféricas prováveis na Grã-Bretanha quando o ar se aproxima de cada uma das três direções, A, B e C, indicadas na Figura 6.\n{{fig:fig6}}"
+ ]
+}

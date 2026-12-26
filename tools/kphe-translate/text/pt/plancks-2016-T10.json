@@ -1,0 +1,14 @@
+{
+ "10": [
+  "Considera-se um recipiente que contém um gás ideal à temperatura $T$ e pressão $P$; em uma parte da superfície do recipiente há $N_0$ centros de adsorção, sendo o número desses centros de adsorção muito pequeno comparado com o número total de partículas; as partículas adsorvidas permanecem localizadas, sem translações, e para extrair uma partícula de um centro de adsorção para a fase gasosa é necessária a energia $\\varepsilon$. Consideramos que, na fase gasosa, as partículas se comportam como pontos materiais de massa $M$ (isto é, têm apenas graus de liberdade de translação) e, na fase adsorvida, as partículas se comportam como osciladores harmônicos isotrópicos de frequência $\\omega$.\nEm condição de equilíbrio, quando uma pequena parte das partículas está adsorvida e o restante está na fase gasosa, definimos a *taxa de cobertura* pela relação\n\n$$\\theta(T, P) \\equiv \\frac{\\langle N_a\\rangle}{N_0},$$\n\nonde $N_0$ é o número de centros de adsorção e $\\langle N_a\\rangle$ é o número médio de partículas adsorvidas.",
+  "Considerando que o sistema gasoso é um reservatório de partículas para o sistema adsorvido (isto é, o sistema das partículas adsorvidas está em condições grã-canônicas), pede-se determinar:",
+  "o potencial químico da fase gasosa, considerada em condições canônicas, mas expresso em função da temperatura e da pressão, $\\mu(T, P)$;",
+  "o número médio grã-canônico de partículas adsorvidas $\\langle N_a\\rangle(T; N_0)$, em função do potencial químico imposto pela fase gasosa;",
+  "a taxa de cobertura $\\theta(T, P)$, obtida a partir dos resultados anteriores.",
+  "Considerando o formalismo canônico, em que os dois subsistemas têm números de partículas $N_g$ e $N_a$, pede-se obter a taxa de cobertura passando pelas seguintes etapas:",
+  "a dedução do potencial químico canônico da fase gasosa $\\mu_g(T, V, N_g)$ e $\\mu_g(T, P)$;",
+  "a dedução do potencial químico canônico do sistema adsorvido $\\mu_a(T, N_a; N_0)$;",
+  "usando a condição de equilíbrio químico entre os dois subsistemas, $\\mu_g = \\mu_a$, obtém-se a taxa de cobertura $\\theta(T, P)$;",
+  "pede-se mostrar que os dois métodos (o grã-canônico e o canônico) levam a resultados idênticos."
+ ]
+}

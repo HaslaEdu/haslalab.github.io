@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Uma bola de massa $m$, raio $a$ e momento de inércia $\\frac{2}{5}ma^2$ rola a partir de sua posição inicial no topo de um cilindro de raio $b$. A bola $m$ está inicialmente em repouso no topo do cilindro. O cilindro está fixo e não pode se mover (veja a figura abaixo). O coeficiente de atrito entre as superfícies da bola e do cilindro é $\\mu$.",
+  "Determine o ângulo $\\theta_{max}$ em que a bola começa a abandonar o cilindro.",
+  "Qual é a velocidade do centro de massa da bola no momento em que ela abandona o cilindro?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Uma bola de massa $M$ se move com velocidade $V_0$ sobre um plano horizontal liso e então colide pela primeira vez com um sistema de duas bolas idênticas. Cada uma das bolas idênticas tem massa $m = 2\\ \\mathrm{kg}$, e elas estão ligadas por uma mola de massa desprezível com constante elástica $k = 1\\ \\mathrm{N/m}$ (veja a figura abaixo). Observe que a colisão é central e elástica e dura apenas um instante.\n{{fig:fig2}}",
+  "Determine o valor mínimo de $M$ para que a bola $M$ possa colidir com o sistema de duas bolas uma segunda vez.",
+  "Qual é o intervalo de tempo entre as duas colisões?"
+ ],
+ "3": [
+  "Considere um sistema de dois corpos homogêneos formado por um bloco de massa $m$ e um plano inclinado de massa $M$, como na figura abaixo.\n{{fig:fig3}}\n\nO bloco, de altura $t$ e largura $l$, é colocado sobre o plano inclinado áspero, de inclinação $\\theta$, com coeficientes de atrito $\\mu_s$ e $\\mu_k$. O plano inclinado é então empurrado com uma força horizontal $F$. Se o chão é liso, determine a condição sobre $F$ (em termos de $m, M, \\theta$ e $\\mu$) para que o bloco **se mova junto** com o plano inclinado e **não role** (isto é, não gire por cima de uma aresta).\n\n(Dica: considere o caso em que a força fictícia atua apenas no centro de massa do bloco e o bloco tem aceleração $a$ em relação ao chão.)"
+ ],
+ "4": [
+  "Um bumerangue é formado por quatro asas dispostas como um sinal de mais \"+\" (veja a figura abaixo). Ele é lançado de tal maneira que retorna ao local de onde foi lançado. Durante o voo, o bumerangue gira em torno do seu centro em um plano vertical e descreve uma revolução em torno de um ponto em um plano horizontal.\n{{fig:fig4}}\n\nCada asa tem comprimento $b$ e massa $M/4$ (o comprimento das hastes das asas é desprezado). A seção transversal de uma asa do bumerangue é como a de uma asa de avião, de modo que ela pode produzir uma força (chamada força de sustentação) perpendicular ao plano da asa (veja a figura). Seja $F$ a força de sustentação em uma asa. Suponha que o módulo da força de sustentação por unidade de comprimento que atua em um ponto a uma distância $r$ do centro do bumerangue (veja a figura), no instante $t$, é dado por\n$$\\frac{F}{b} \\equiv f(r,t) = c\\,v_t(r,t)$$\nem que $v_t(r,t)$ é a velocidade tangencial desse ponto e $c$ é a constante aerodinâmica da asa. O bumerangue é lançado com velocidade horizontal $V$ e gira em torno do seu centro com $\\omega$. (Observação: despreze a gravidade e o atrito; o momento de inércia de uma barra em relação à sua extremidade é $I = mL^2/3$, em que $m$ e $L$ são a massa e o comprimento da barra. Se usar um sistema de coordenadas, escolha o eixo $z$ como eixo vertical.) Calcule:",
+  "O módulo de $v_t(r,t)$ de um ponto em uma das asas.",
+  "O módulo da força de sustentação total que atua sobre o bumerangue.",
+  "O módulo do torque total em relação ao centro do bumerangue.",
+  "O módulo do momento angular do bumerangue em relação ao seu centro.",
+  "O módulo da velocidade angular de revolução do bumerangue.",
+  "O raio de revolução do bumerangue.",
+  "A velocidade $V$ em termos de $\\omega$ e $b$."
+ ],
+ "5": [
+  "Um capacitor cilíndrico é ligado a uma fonte de tensão contínua $V$ e, em seguida, uma de suas extremidades é mergulhada na superfície da água. A água então sobe para dentro do cilindro até uma altura $h$ (veja a seção transversal ao lado). Os efeitos de capilaridade podem ser desprezados aqui.\n{{fig:fig5}}\n\nA separação $d$ entre os eletrodos do capacitor é muito menor que o raio médio do cilindro ($R$). O comprimento do capacitor cilíndrico é $\\ell$. A permissividade e a densidade da água podem ser escritas como $\\varepsilon$ e $\\rho$, respectivamente.",
+  "Usando a aproximação de que $d$ é pequeno em comparação com $R$, determine a capacitância do capacitor antes de a água subir.",
+  "Quando o capacitor está ligado à mesma tensão e antes de a água subir, calcule a energia armazenada no capacitor em função da tensão, do comprimento do cilindro, do raio médio do cilindro e da separação entre os dois eletrodos.",
+  "Em função da altura da água $h$ e das demais variáveis conhecidas, determine a capacitância do capacitor depois que a água subiu.",
+  "Usando a abordagem da energia mínima, incluindo a gravidade, determine a altura $h$."
+ ]
+}

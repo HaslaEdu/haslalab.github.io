@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Sebuah partikel bermassa $m$ dan bermuatan $q$ berada dalam medan magnet homogen dengan induksi $B$ (vektornya sejajar sumbu $z$). Waktu karakteristik sistem adalah periode siklotron partikel $T_B = 2\\pi m/Bq$. Sistem terletak di antara dua elektrode sejajar, yang dapat digunakan untuk menimbulkan medan listrik homogen $E$ yang sejajar sumbu $x$.",
+  "Partikel dalam keadaan diam. Pada saat $t = 0$, medan listrik $E$ dinyalakan; setelah selang waktu singkat $\\tau$ ($\\tau \\ll T_B$), medan dimatikan kembali. Seperti apakah lintasan partikel?",
+  "Misalkan $p_x$ dan $p_y$ menyatakan komponen $x$ dan $y$ momentum partikel. Sketsalah lintasan partikel pada bidang $(p_x, p_y)$ dan gambarkan vektor-vektor momentum untuk saat-saat $t_n = nT_B/4$ ($n = 1, 2, 3$ dan $4$).",
+  "Tinjau situasi ketika penyalaan dan pematian medan listrik dilakukan secara periodik, dimulai dari $t = 0$, dengan selang waktu yang sama $\\Delta t = T_B/4$. Sketsalah lintasan partikel pada bidang $(p_x, p_y)$ dan $(x, y)$.",
+  "Misalkan periodenya pendek, $\\Delta t \\ll T_B$ (tetapi tetap jauh lebih lama daripada durasi pulsa, $\\Delta t \\gg \\tau$). Tunjukkan bahwa setelah pulsa ke-$n$ (pada saat $t_n = n\\Delta t$), momentum partikel dapat dinyatakan sebagai jumlah $n$ vektor $\\vec p_i$, dengan semua vektor komponen sama besar (besarnya tidak bergantung pada $n$), dan vektor-vektor yang bersebelahan ($\\vec p_i$ dan $\\vec p_{i+1}$, $i = 1, 2, \\ldots$) membentuk sudut yang sama satu sama lain.",
+  "Tinjau kasus limit $\\Delta t \\to 0$, sehingga $E\\tau/\\Delta t \\to E_k$ ($E_k$ menyatakan rata-rata waktu medan listrik). Sketsalah lintasan partikel pada bidang $(p_x, p_y)$ dan nyatakan kecepatan rata-rata partikel (secara vektor; dirata-ratakan selama periode siklotron) dalam besaran $E_k$ dan $B$.",
+  "Mari kita kembali ke selang waktu yang tidak nol (tetapi tetap kecil, $\\Delta t \\ll T_B$). Tinjau kasus ketika pulsa-pulsa berpolaritas berganti-ganti: untuk pulsa ke-$2n$, medan listriknya $+E$, dan untuk pulsa ke-$2n+1$ medan listriknya $-E$. Tentukan kecepatan rata-rata partikel, yang dirata-ratakan (secara vektor) selama periode siklotron."
+ ]
+}

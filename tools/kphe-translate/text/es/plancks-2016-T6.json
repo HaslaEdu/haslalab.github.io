@@ -1,0 +1,8 @@
+{
+ "6": [
+  "Considera el movimiento de una partícula de masa $m$ en un campo central determinado por el hamiltoniano:\n\n$$H = \\frac{\\vec P^2}{2m} - \\frac{\\alpha}{Q_r}$$\n\ndonde $\\vec P$ es el operador momento y $Q_r = \\sqrt{\\vec Q^2}$. Para este potencial, en dinámica clásica, una magnitud conservada adicional es el vector de Runge-Lenz. Justifica por qué en mecánica cuántica la definición adecuada del operador de Runge-Lenz es $\\vec M = \\frac{1}{2m}(\\vec P\\times\\vec L - \\vec L\\times\\vec P) - \\alpha\\frac{\\vec Q}{Q_r}$, y no $\\vec M = \\frac{1}{m}\\vec P\\times\\vec L - \\alpha\\frac{\\vec Q}{Q_r}$ como en la expresión clásica.",
+  "Demuestra que $\\vec M$ es una constante del movimiento también en el caso cuántico.",
+  "Demuestra que $\\vec M$ se comporta como un operador vectorial bajo rotaciones y que $\\vec M\\cdot\\vec L = 0$.",
+  "Además de la simetría de rotación $SO(3)$, debida a que el potencial de Coulomb es radial, la conservación de $\\vec M$ amplía el grupo de simetría del átomo de hidrógeno a $SO(4)$. Sin embargo, la simetría adicional no tiene una correspondencia geométrica como en el caso de las rotaciones, y por eso se denomina ‘dinámica’."
+ ]
+}

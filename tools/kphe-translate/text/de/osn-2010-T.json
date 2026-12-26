@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Eine Kugel der Masse $m$ mit dem Radius $a$ und dem Trägheitsmoment $\\frac{2}{5}ma^2$ rollt aus ihrer Anfangsposition oben auf einem Zylinder mit dem Radius $b$ los. Die Kugel $m$ ruht anfangs auf dem höchsten Punkt des Zylinders. Der Zylinder ist fest und kann sich nicht bewegen (siehe Abbildung unten). Der Reibungskoeffizient zwischen den Oberflächen der Kugel und des Zylinders ist $\\mu$.",
+  "Bestimme den Winkel $\\theta_{max}$, bei dem die Kugel beginnt, den Zylinder zu verlassen.",
+  "Wie groß ist die Geschwindigkeit des Schwerpunkts der Kugel in dem Moment, in dem sie den Zylinder verlässt?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Eine Kugel der Masse $M$ bewegt sich mit der Geschwindigkeit $V_0$ auf einer glatten horizontalen Ebene und stößt dann zum ersten Mal mit einem System aus zwei identischen Kugeln zusammen. Jede der identischen Kugeln hat die Masse $m = 2\\ \\mathrm{kg}$, und sie sind durch eine masselose Feder mit der Federkonstante $k = 1\\ \\mathrm{N/m}$ verbunden (siehe Abbildung unten). Beachte, dass der Stoß zentral und elastisch ist und nur einen Augenblick dauert.\n{{fig:fig2}}",
+  "Bestimme den Mindestwert von $M$, bei dem die Kugel $M$ ein zweites Mal mit dem Zwei-Kugel-System zusammenstoßen kann.",
+  "Wie lang ist das Zeitintervall zwischen den beiden Stößen?"
+ ],
+ "3": [
+  "Betrachte ein System aus zwei homogenen Körpern, bestehend aus einem Klotz der Masse $m$ und einem Keil (schiefe Ebene) der Masse $M$, wie in der Abbildung unten.\n{{fig:fig3}}\n\nDer Klotz mit der Höhe $t$ und der Breite $l$ liegt auf der rauen schiefen Ebene mit der Neigung $\\theta$ und den Reibungskoeffizienten $\\mu_s$ und $\\mu_k$. Die schiefe Ebene wird dann mit einer horizontalen Kraft $F$ geschoben. Bestimme bei glattem Boden die Bedingung für $F$ (in Abhängigkeit von $m, M, \\theta$ und $\\mu$), damit sich der Klotz **gemeinsam** mit der schiefen Ebene **bewegt** und **nicht ins Rollen kommt** (d. h. nicht über eine Kante abrollt).\n\n(Hinweis: Betrachte den Fall, dass die Scheinkraft nur im Schwerpunkt des Klotzes angreift und der Klotz relativ zum Boden die Beschleunigung $a$ hat.)"
+ ],
+ "4": [
+  "Ein Bumerang besteht aus vier Flügeln, die wie ein Pluszeichen „+“ angeordnet sind (siehe Abbildung unten). Man spielt damit, indem man ihn so wirft, dass er zum Abwurfort zurückkehrt. Während des Fluges rotiert der Bumerang in einer vertikalen Ebene um seinen Mittelpunkt und umläuft in einer horizontalen Ebene einen Punkt.\n{{fig:fig4}}\n\nJeder Flügel hat die Länge $b$ und die Masse $M/4$ (die Länge der Flügelansätze wird vernachlässigt). Der Querschnitt eines Bumerangflügels gleicht dem einer Flugzeugtragfläche, sodass er eine Kraft (nennen wir sie Auftriebskraft) senkrecht zur Flügelebene erzeugen kann (siehe Abbildung). Die Auftriebskraft an einem Flügel sei $F$. Nimm an, dass der Betrag der Auftriebskraft pro Längeneinheit, die zur Zeit $t$ an einem Punkt im Abstand $r$ vom Mittelpunkt des Bumerangs (siehe Abbildung) angreift, gegeben ist durch\n$$\\frac{F}{b} \\equiv f(r,t) = c\\,v_t(r,t)$$\nwobei $v_t(r,t)$ die Tangentialgeschwindigkeit dieses Punktes und $c$ die aerodynamische Konstante des Flügels ist. Der Bumerang wird mit der horizontalen Geschwindigkeit $V$ geworfen und rotiert mit $\\omega$ um seinen Mittelpunkt. (Anmerkung: Vernachlässige Schwerkraft und Reibung; das Trägheitsmoment eines Stabes bezüglich seines Endes ist $I = mL^2/3$, wobei $m$ und $L$ Masse und Länge des Stabes sind. Wenn du ein Koordinatensystem verwendest, wähle die $z$-Achse als vertikale Achse.) Berechne:",
+  "den Betrag von $v_t(r,t)$ für einen Punkt auf einem der Flügel.",
+  "den Betrag der gesamten auf den Bumerang wirkenden Auftriebskraft.",
+  "den Betrag des gesamten Drehmoments bezüglich des Mittelpunkts des Bumerangs.",
+  "den Betrag des Drehimpulses des Bumerangs bezüglich seines Mittelpunkts.",
+  "den Betrag der Winkelgeschwindigkeit des Umlaufs des Bumerangs.",
+  "den Radius des Umlaufs des Bumerangs.",
+  "die Geschwindigkeit $V$ in Abhängigkeit von $\\omega$ und $b$."
+ ],
+ "5": [
+  "Ein Zylinderkondensator wird an eine Gleichspannungsquelle $V$ angeschlossen und dann mit einem Ende in eine Wasseroberfläche getaucht. Das Wasser steigt daraufhin im Zylinder bis zur Höhe $h$ auf (siehe nebenstehenden Querschnitt). Kapillareffekte können hierbei vernachlässigt werden.\n{{fig:fig5}}\n\nDer Abstand $d$ zwischen den Elektroden des Kondensators ist viel kleiner als der mittlere Radius des Zylinders ($R$). Die Länge des Zylinderkondensators ist $\\ell$. Permittivität und Dichte des Wassers seien $\\varepsilon$ bzw. $\\rho$.",
+  "Bestimme mit der Näherung, dass $d$ klein gegenüber $R$ ist, die Kapazität des Kondensators, bevor das Wasser aufsteigt.",
+  "Berechne für den an dieselbe Spannung angeschlossenen Kondensator vor dem Aufsteigen des Wassers die im Kondensator gespeicherte Energie als Funktion der Spannung, der Länge des Zylinders, des mittleren Radius des Zylinders und des Abstands zwischen den beiden Elektroden.",
+  "Bestimme als Funktion der Wasserhöhe $h$ und der anderen bekannten Größen die Kapazität des Kondensators, nachdem das Wasser aufgestiegen ist.",
+  "Bestimme mit dem Ansatz minimaler Energie unter Berücksichtigung der Schwerkraft die Höhe $h$."
+ ]
+}

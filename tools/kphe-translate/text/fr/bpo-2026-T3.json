@@ -1,0 +1,9 @@
+{
+ "3": [
+  "La traversée intercontinentale du Bosphore à la nage d'Istanbul est une compétition internationale en eau libre au cours de laquelle les nageurs traversent de la rive asiatique d'Istanbul à la rive européenne. Dans ce problème, le courant du Bosphore n'est pas négligé.\n\nLe parcours simplifié est modélisé par une traversée rectiligne de largeur\n$$D = 1450\\ \\mathrm{m}$$\ndu point $A$ sur la rive asiatique au point $B$ sur la rive européenne. Le courant est parallèle aux rives, du nord vers le sud, avec une vitesse constante $u = 0.65\\ \\mathrm{m/s}$. Un nageur nage à la vitesse constante $v = 1.25\\ \\mathrm{m/s}$ par rapport à l'eau.\n{{fig:fig3}}\n\nLe nageur veut atteindre exactement le point $B$, situé juste en face du point $A$. Il doit donc s'orienter vers l'amont, en faisant un angle $\\theta$ avec la droite $AB$.",
+  "Déterminer l'angle $\\theta$ selon lequel le nageur doit s'orienter par rapport à la droite $AB$ pour arriver exactement au point $B$.",
+  "Déterminer la durée nécessaire au nageur pour traverser le Bosphore et atteindre le point $B$.",
+  "Un deuxième nageur ignore le courant et nage directement vers le point $B$. Déterminer la durée nécessaire pour atteindre la rive européenne, ainsi que le déplacement vers l'aval par rapport au point $B$.",
+  "Lors d'un entraînement, trois nageurs effectuent le même parcours. Leurs durées de traversée et leurs déplacements vers l'aval mesurés sont donnés ci-dessous.\n\n| Nageur | Durée de traversée $t$ (s) | Déplacement vers l'aval $x$ (m) |\n| --- | --- | --- |\n| S1 | 1320 | 0 |\n| S2 | 1160 | 270 |\n| S3 | 1450 | -110 |\n\nIci, $x$ positif signifie en aval de $B$, et $x$ négatif signifie en amont de $B$.\n\nPour chaque nageur, déterminer les composantes de la vitesse moyenne par rapport au sol\n$$v'_x = \\frac{x}{t}, \\qquad v'_y = \\frac{D}{t},$$\net dire quel nageur a le mieux corrigé l'effet du courant."
+ ]
+}

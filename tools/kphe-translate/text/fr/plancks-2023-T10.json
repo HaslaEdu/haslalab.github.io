@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Considérons une petite perturbation de l'espace-temps de Minkowski produite par des ondes gravitationnelles, $g_{\\mu\\nu} = \\eta_{\\mu\\nu} + h_{\\mu\\nu}$.",
+  "Montrez que, si $n^\\mu$ est un vecteur nul (de genre lumière) dans l'espace de Minkowski, alors le vecteur $s^\\mu = n^\\mu - \\frac{1}{2}\\eta^{\\mu\\rho}h_{\\rho\\lambda}n^\\lambda$ est nul dans la métrique perturbée (travaillez toujours à l'ordre $\\mathcal{O}(h)$).",
+  "Imaginons que $s^\\mu$ soit la trajectoire d'un photon émis à la fréquence initiale $\\nu_0$ par une source située dans la direction $\\hat n$ vue de la Terre. Calculez, à l'aide de l'équation des géodésiques dans la jauge $TT$, la variation de fréquence du photon, $(\\nu(t) - \\nu_0)/\\nu_0$, produite par une onde gravitationnelle monochromatique se propageant selon la direction $z$, $h_{\\mu\\nu} = h_{\\mu\\nu}(t - z)$.",
+  "Généralisez le résultat à une direction de propagation arbitraire $\\hat\\Omega$ de l'onde gravitationnelle.",
+  "Que se passe-t-il pour $\\hat\\Omega\\cdot\\hat n = 1$ (indication : répondez à cette question en supposant $\\hat\\Omega = \\hat z$) ?",
+  "Le résultat est-il linéaire, c'est-à-dire additif, pour $N$ ondes gravitationnelles se propageant toutes dans des directions différentes ?",
+  "Supposons maintenant que les ondes gravitationnelles obéissent à une relation de dispersion modifiée $\\omega(k) = c_s k$ ($c_s = 1$ en relativité générale). Comment ce nouvel effet se manifesterait-il dans le décalage gravitationnel vers le rouge établi ci-dessus ?",
+  "Dans une observation réelle, les ondes gravitationnelles ne sont pas parfaitement monochromatiques. Par exemple, dans un système binaire de deux objets de même masse $m$, la fréquence $f$ des ondes gravitationnelles évolue au cours du temps selon\n\n$$\\frac{df}{dt} \\sim 300\\left(\\frac{Gm}{c^3}\\right)f^{\\frac{11}{3}} \\tag{90}$$\n\npendant la phase de spiralement. Pour $m = 10^{11}\\,\\mathrm{M}_\\odot$ et $f \\sim 1\\ \\mathrm{nHz}$, estimez à quelle distance maximale de la Terre doit se trouver la source pour que l'on puisse ignorer l'évolution de la fréquence de l'onde gravitationnelle."
+ ]
+}

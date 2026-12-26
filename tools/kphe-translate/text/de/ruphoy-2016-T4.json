@@ -1,0 +1,21 @@
+{
+ "1": [
+  "Ein elektrischer Strom wird durch seine Stärke und seine Frequenz charakterisiert. In der Praxis möchte man manchmal, wenn an einen Eingang eine bestimmte periodische Spannung angelegt wird, einige Frequenzen herausfiltern. Schaltungen, die dies leisten, heißen Filter. Betrachten Sie in dieser Aufgabe den einfachsten Tiefpassfilter: eine $RC$-Schaltung (siehe Abbildung).\n{{fig:fig1}}",
+  "**Teil A. Harmonisches Signal (0,8 Punkte)**",
+  "An den Eingang wird ein Signal mit der Spannungsamplitude $V_{in}$ und der Kreisfrequenz $\\omega$ angelegt.\nBestimmen Sie die Spannungsamplitude $V_C$ des Ausgangssignals. Drücken Sie die Antwort durch $V_{in}$, $\\omega$, $R$, $C$ aus.",
+  "Stellen Sie den Amplitudenfrequenzgang des Ausgangssignals graphisch dar.",
+  "An den Eingang werde ein Signal der Form $\\sum_i V_{in} \\sin \\omega_i t$ angelegt (für jedes $i$ gilt die Bedingung $\\omega_i < \\omega_{i+1}$). Dann hat das Ausgangssignal die Form $\\sum_i V_i \\sin(\\omega_i t + \\phi_i)$. Welche Größe ist größer: $V_i$ oder $V_{i+1}$?",
+  "**Teil B. Einzelner Rechteckimpuls (1,0 Punkte)**\n\nDas Eingangssignal ist jedoch nicht immer sinusförmig (oder eine endliche Summe von Sinusfunktionen). Betrachten Sie im nächsten Teil der Aufgabe einen einzelnen Rechteckimpuls (siehe Abb. 2) der Amplitude $U$ und der Dauer $\\tau$, der an die $RC$-Schaltung angelegt wird.\n{{fig:fig2}}",
+  "Betrachten Sie einen kurzen „ballistischen“ Impuls ($\\tau \\ll RC$).\nWie groß ist die maximale Ausgangsspannung $U_{CM}$ bei einem solchen Vorgang? Drücken Sie die Antwort durch $U$, $\\tau$, $R$, $C$ aus.",
+  "Wie ändert sich die maximale Ausgangsspannung $U_{CM}$, wenn die Amplitude des Impulses verdoppelt und seine Dauer halbiert wird? Bestimmen Sie also das Verhältnis $U_{CM2}/U_{CM1}$.",
+  "**Teil C. Periodische Rechteckimpulse (6,2 Punkte)**\n\nBetrachten Sie ein periodisches Eingangssignal, das aus aufeinanderfolgenden kurzen Rechteckimpulsen besteht, die abwechselnd in entgegengesetzte Richtungen zeigen. Die Periode des Signals ist $T$, die Amplitude des Signals $U$, die Impulsdauer $\\tau$. Als Tastverhältnis bezeichnet man die Größe $S = 2\\tau/T$. Außerdem führen wir die dimensionslose Größe $A = T/RC$ ein.\n{{fig:fig3}}",
+  "Skizzieren Sie qualitativ den Graphen des Ausgangssignals in Abhängigkeit von der Zeit im eingeschwungenen Zustand.",
+  "Bestimmen Sie das Verhältnis der Amplitude des Ausgangssignals zur Amplitude des Eingangssignals, $U_M/U$. Drücken Sie die Antwort durch $A$ und $S$ aus.",
+  "Bestimmen Sie unter der Annahme $S \\ll 1$ und $A \\gg 1$ in erster Näherung denjenigen Wert $A$, bei dem $U_M/U = 1/2$ gilt. Drücken Sie die Antwort durch $S$ aus.",
+  "Bestimmen Sie mittels sukzessiver Iteration denjenigen Wert $A$, bei dem $U_M/U = 1/2$ gilt, auf vier signifikante Stellen genau für $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Skizzieren Sie qualitativ die Graphen von $U_M/U$ in Abhängigkeit von $A$, mit logarithmischer Skala in $A$, für $S_1 = 1$; $S_2 = 0.3$; $S_3 = 0.1$; $S_4 = 0.01$; $S_5 = 0.001$.",
+  "Skizzieren Sie qualitativ die Graphen der normierten Abhängigkeit $U_M/(US)$ von $A$, mit logarithmischer Skala auf beiden Achsen, für $S_3 = 0.1$; $S_4 = 0.01$.",
+  "**Teil D. Rechteckimpulse in einem LC-Schwingkreis (2,0 Punkte)**\n\nBetrachten Sie nun einen idealen $LC$-Schwingkreis.\n{{fig:fig4}}",
+  "Im Moment $t = 0$ wird ein Schwingkreis mit der Eigenfrequenz $f = 100\\ \\mathrm{Hz}$ durch eine periodische Folge von Rechteckimpulsen der Dauer $\\tau = 0.02\\ \\mathrm{s}$ angeregt (Abb. 4). Die Impulsamplitude ist $U_0 = 5\\ \\mathrm{V}$. Bestimmen Sie die Impulsfolgeperiode $T$, bei der der Mittelwert der Spannung am Kondensator $U_{\\text{ср}} = 2\\ \\mathrm{V}$ beträgt. Zeichnen Sie den Graphen von $U_C(t)$. Tragen Sie alle charakteristischen Werte in den Graphen ein."
+ ]
+}

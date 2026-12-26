@@ -1,0 +1,15 @@
+{
+ "5": [
+  "Une boule à symétrie sphérique, de rayon extérieur $r$ et de masse $m$, a un moment d'inertie par rapport à son centre de masse (CM) égal à $I^* = \\beta\\, m r^2$. La boule roule sans glisser (« roulement pur ») à l'intérieur d'une cavité sphérique de rayon $R$. L'ensemble est placé dans le champ de pesanteur $g$ à la surface de la Terre. Les frottements de roulement sont négligeables. Le point de contact de la boule sur la surface sphérique est décalé par rapport au point le plus bas d'un angle $\\theta$, mesuré depuis le centre de la cavité sphérique.\n\n{{fig:fig5}}\n\nInitialement, la boule se trouve au point le plus bas de la cavité et son CM se déplace à la vitesse $v_0$.\n\nEn général, un mouvement de roulement pur sur une surface sphérique possède 2 degrés de liberté (DdL), que l'on peut paramétrer par un angle polaire $\\theta$ et un angle azimutal $\\phi$.",
+  "Écrivez le lagrangien de la boule qui roule en fonction de $\\theta$, $\\dot\\theta$, $\\phi$, $\\dot\\phi$ et démontrez que, dans ce problème précis, seul $\\theta$ intervient, c'est-à-dire que le problème a seulement 1 DdL.",
+  "(Si vous n'arrivez pas à démontrer le point précédent, admettez-le et continuez…)\n\nÉcrivez, en fonction de $\\theta$ et des autres paramètres du problème, les formules suivantes :",
+  "la vitesse du CM : $v(\\theta) = \\ldots$",
+  "l'accélération tangentielle du CM : $a_t(\\theta) = \\ldots$",
+  "la réaction de liaison exercée par la surface : $F_{constr}(\\theta) = \\ldots$",
+  "le frottement statique exercé par la surface : $F_{frict}(\\theta) = \\ldots$",
+  "En gardant à l'esprit la symétrie sphérique de l'objet qui roule :",
+  "quelle est la valeur maximale possible de $\\beta$ ($\\beta_{\\mathrm{max}}$) ?",
+  "Supposons maintenant $\\beta = \\beta_{\\mathrm{max}},\\ r = 1\\ \\mathrm{cm},\\ R = 0.5\\ \\mathrm{m},\\ \\mu_s = 0.9$ :",
+  "quelle est la valeur minimale $v_0^{\\mathrm{min}}$ de la vitesse initiale $v_0$ pour que la boule reste en condition de « roulement pur » pendant tout son mouvement ? [donnez à la fois la formule et la valeur numérique]"
+ ]
+}

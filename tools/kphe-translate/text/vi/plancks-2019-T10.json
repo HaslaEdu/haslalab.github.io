@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Trong bài này ta xét sự đóng băng của nước trong một hồ. Khi nhiệt độ giảm đủ thấp, nước bắt đầu đóng băng và ta muốn khảo sát độ dày lớp băng theo thời gian.\nĐộ dày lớp băng được quyết định bởi tốc độ mà dòng nhiệt truyền qua lớp băng lấy đi nhiệt nóng chảy tỏa ra khi đông đặc. Với mô hình đầu tiên, giả sử hồ rộng vô hạn và chiếm miền $0 \\le x < \\infty$ với mặt hồ tại $x = 0$. Đồng thời nước trong hồ ở nhiệt độ đông đặc $T_m$, và phân bố nhiệt độ trong lớp băng là tuyến tính. Nhiệt độ ở mặt ngoài không đổi, $T_0$. Tại thời điểm $t$, mặt đông đặc ở khoảng cách $X(t)$.",
+  "Hãy tìm biểu thức của tốc độ tỏa nhiệt nóng chảy của chuyển pha lỏng - rắn.",
+  "Dùng định luật dẫn nhiệt để tìm biểu thức của tốc độ dòng nhiệt truyền qua lớp băng.",
+  "Từ đó chứng minh rằng vị trí mặt đông đặc được cho bởi\n$$X(t) = \\sqrt{2Kt} \\tag{18}$$\nvà tìm công thức của hằng số $K$.",
+  "Mô hình này có một nghiệm giải tích\n$$X(t) = 2\\lambda\\sqrt{\\alpha t}$$\ntrong đó $\\alpha = \\frac{k}{\\rho c}$ và $\\lambda$ là nghiệm của phương trình siêu việt\n$$\\lambda e^{\\lambda^2}\\mathrm{erf}(\\lambda) = \\frac{c(T_m - T_0)}{L\\sqrt\\pi}$$\nvới\n$$\\mathrm{erf}(x) = \\frac{2}{\\sqrt\\pi}\\int_0^x e^{-u^2}du$$",
+  "Dùng phép gần đúng bậc nhất để tìm biểu thức của $\\lambda^2$ và chứng minh rằng điều này cũng dẫn đến phép gần đúng (18).",
+  "Bài toán này được đặt ra cho sự đóng băng của nước; nó phù hợp đến mức nào nếu dùng làm mô hình đầu tiên cho sự đông đặc của thép nóng chảy?",
+  "**Các tham số**\n$k$ Độ dẫn nhiệt, $\\mathrm{W\\,m^{-1}K^{-1}}$\n$L$ Nhiệt nóng chảy riêng, $\\mathrm{J\\,kg^{-1}}$\n$\\rho$ Khối lượng riêng, $\\mathrm{kg\\,m^{-3}}$\n$c$ Nhiệt dung riêng, $\\mathrm{J\\,kg^{-1}K^{-1}}$\n\n| Giá trị (theo đơn vị SI | băng | thép |\n| --- | --- | --- |\n| $T_m$ | $273$ | $1650$ |\n| $\\rho$ | $900$ | $7900$ |\n| $L$ | $3.3\\cdot 10^5$ | $2.7\\cdot 10^5$ |\n| $c$ | $2100$ | $450$ |\n| $k$ | $2.2$ | $40$ |"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Considera una pequeña perturbación del espaciotiempo de Minkowski producida por ondas gravitacionales, $g_{\\mu\\nu} = \\eta_{\\mu\\nu} + h_{\\mu\\nu}$.",
+  "Demuestra que, si $n^\\mu$ es un vector nulo en Minkowski, entonces el vector $s^\\mu = n^\\mu - \\frac{1}{2}\\eta^{\\mu\\rho}h_{\\rho\\lambda}n^\\lambda$ es nulo en la métrica perturbada (trabaja siempre hasta $\\mathcal{O}(h)$).",
+  "Imaginemos que $s^\\mu$ es la trayectoria de un fotón emitido con frecuencia inicial $\\nu_0$ por una fuente situada en la dirección $\\hat n$ vista desde la Tierra. Calcula, usando la ecuación de las geodésicas en el gauge $TT$, la variación de la frecuencia del fotón, $(\\nu(t) - \\nu_0)/\\nu_0$, producida por una onda gravitacional monocromática que se propaga a lo largo de la dirección $z$, $h_{\\mu\\nu} = h_{\\mu\\nu}(t - z)$.",
+  "Generaliza el resultado para una dirección arbitraria de propagación de la onda gravitacional $\\hat\\Omega$.",
+  "¿Qué ocurre para $\\hat\\Omega\\cdot\\hat n = 1$ (pista: responde a esta pregunta suponiendo $\\hat\\Omega = \\hat z$)?",
+  "¿Es el resultado lineal, es decir, aditivo, para $N$ ondas gravitacionales que se propagan todas en direcciones distintas?",
+  "Supón ahora que las ondas gravitacionales tienen una relación de dispersión modificada $\\omega(k) = c_s k$ ($c_s = 1$ en relatividad general). ¿Cómo se manifestaría este nuevo efecto en el corrimiento al rojo gravitatorio deducido arriba?",
+  "En una observación real, las ondas gravitacionales no son perfectamente monocromáticas. Por ejemplo, en un sistema binario de dos objetos con la misma masa $m$, la frecuencia $f$ de las ondas gravitacionales evoluciona con el tiempo como\n\n$$\\frac{df}{dt} \\sim 300\\left(\\frac{Gm}{c^3}\\right)f^{\\frac{11}{3}} \\tag{90}$$\n\ndurante la fase de aproximación en espiral. Para $m = 10^{11}\\,\\mathrm{M}_\\odot$ y $f \\sim 1\\ \\mathrm{nHz}$, estima a qué distancia de la Tierra debe estar como mucho la fuente para poder ignorar la evolución de la frecuencia de la onda gravitacional."
+ ]
+}

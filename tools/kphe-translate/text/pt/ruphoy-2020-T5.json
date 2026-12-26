@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Avanços recentes na nanotecnologia tornaram possível criar “átomos artificiais”, os chamados pontos quânticos. São estruturas de tamanho nanométrico que, graças às suas propriedades ópticas e eletrônicas, têm diversas aplicações: de computadores quânticos e células solares à visualização de células vivas. Neste problema, considera-se um modelo do movimento de elétrons em um ponto quântico.\n\nConsidere o movimento de dois elétrons (de massa $m$ e carga $q = -e$) em um plano perpendicular às linhas de campo de um campo magnético uniforme de indução $\\vec B = B\\vec k$. Os elétrons podem ser considerados partículas puntiformes entre as quais existe apenas a interação coulombiana. Os efeitos relativísticos podem ser desprezados.\n\nSuponha que, no instante inicial, os elétrons estejam a uma distância $d$ um do outro. Aos elétrons são fornecidas velocidades de mesmo módulo, mas de sentidos opostos, tais que a distância entre eles não varia durante o movimento subsequente.\n{{fig:fig1}}",
+  "Qual é a distância mínima possível $d_{\\mathrm{min}}$ entre os elétrons para que o movimento descrito acima seja possível?",
+  "Encontre a velocidade $v_{\\mathrm{m}}$ que deve ser fornecida aos elétrons para que, durante o movimento, se mantenha entre eles a distância $d_{\\mathrm{min}}$ encontrada em A1.",
+  "Considere agora o caso em que apenas a um elétron é fornecida, no instante inicial, uma velocidade $v_0$ tal que a distância entre eles não varia e permanece igual a $d_1 = 2\\sqrt[3]{\\frac{m}{4\\pi\\varepsilon_0 B^2}}$.\n{{fig:fig2}}",
+  "Encontre a velocidade angular $\\omega$ do centro de massa durante o movimento dos elétrons.",
+  "Encontre o tempo após o qual os módulos das velocidades dos dois elétrons se tornam iguais pela primeira vez.",
+  "Voltemos ao modelo da parte A. Os elétrons estão a uma distância $d$ um do outro e recebem velocidades opostas $v_0$.",
+  "Obtenha uma expressão para a energia cinética de um elétron $K = K(m, v_r, \\omega, r)$, onde $v_r = \\frac{\\mathrm{d}r}{\\mathrm{d}t}, \\omega = \\frac{\\mathrm{d}\\theta}{\\mathrm{d}t}$, e $r$ e $\\theta$ dão a posição do elétron no referencial do centro de massa.",
+  "Encontre a derivada temporal do momento angular $\\frac{\\mathrm{d}L}{\\mathrm{d}t}$ durante o movimento dos elétrons.",
+  "Encontre uma integral de movimento para o caso considerado, isto é, encontre uma função $J$ para a qual vale $\\frac{\\mathrm{d}J}{\\mathrm{d}t} = 0$.\n\n**Sugestão:** Lembre-se das aulas de junho.",
+  "Escreva a energia total do elétron na forma $E = K(v_r) + U(r)$. Expresse-a em termos de $J$, $e$, $B$, $r$ e de constantes físicas.",
+  "Esboce o gráfico de $U(r)$ e indique suas características principais.",
+  "Desenvolva a função $U(r)$ em série de Taylor até o primeiro termo não trivial nas proximidades dos pontos especiais do item C5. Com base no desenvolvimento, esboce a trajetória dos elétrons aos quais foi fornecida uma pequena componente radial da velocidade $v_{r0}$, além da velocidade do movimento circular $v_0$.\n{{fig:fig3}}"
+ ]
+}

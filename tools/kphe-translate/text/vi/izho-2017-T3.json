@@ -1,0 +1,28 @@
+{
+ "3": [
+  "**1. Mở đầu toán học (3,0 điểm)**\n\nTheo định nghĩa, các số hạng của một dãy số được coi là tuân theo hệ thức truy hồi nếu mỗi số hạng tiếp theo được biểu diễn qua các số hạng trước đó. Ví dụ, đối với cấp số nhân quen thuộc ta có\n$$x_k = \\lambda x_{k-1}, \\qquad (1)$$\ntrong đó $k = 1, 2, 3, \\ldots$, $\\lambda$ là một số cố định và số hạng thứ không của dãy số có giá trị $A$ nào đó, tức là $x_0 = A$.",
+  "Tìm công thức tường minh cho số hạng bất kì $x_k$ của dãy, tức là biểu diễn nó qua số thứ tự $k$, giá trị ban đầu $A$ và $\\lambda$.",
+  "Xét số $\\lambda = 2 + \\sqrt{3}$. Khi nâng nó lên lũy thừa tự nhiên bậc $k$, kết quả có thể được biểu diễn dưới dạng\n$$\\lambda^k = p_k + q_k\\sqrt{3}, \\qquad (2)$$\ntrong đó $p_k, q_k$ là các số nguyên nào đó.",
+  "Tìm các hệ thức truy hồi biểu diễn các giá trị $p_k, q_k$ qua các giá trị trước đó $p_{k-1}, q_{k-1}$. Tìm cả các hệ thức ngược, biểu diễn $p_{k-1}, q_{k-1}$ qua $p_k, q_k$.",
+  "Tính giá trị số của các hệ số $p_k, q_k$ với $k = 1, 2, 3, 4, 5$.",
+  "Biểu diễn số $\\lambda^{-k} = \\left(2 + \\sqrt{3}\\right)^{-k}$ theo $p_k, q_k$.",
+  "Giả sử các số hạng của một dãy số nào đó tuân theo hệ thức truy hồi\n$$x_{k+1} = 4x_k - x_{k-1}, \\quad k = 1, \\ldots, N - 1, \\qquad (3)$$\ntrong đó biết rằng $N$ là một số nguyên nào đó, $x_0 = A$ và $x_N = B$, với $A, B$ là các giá trị nào đó.",
+  "Tìm công thức tường minh cho số hạng bất kì $x_k$ của dãy (3), tức là biểu diễn nó theo số thứ tự $k$ và các giá trị $A, B, N$.",
+  "Tìm công thức tường minh cho số hạng bất kì $x_k$ của dãy (3) qua $p_k, q_k$ đã tìm được ở 1.2-1.3.",
+  "**Gợi ý.** Nghiệm của hệ thức truy hồi (3) cần được tìm dưới dạng $x_k = C\\lambda^k$, trong đó $C$ là một hằng số. Xác định với những giá trị nào của $\\lambda$ thì điều đó có thể xảy ra và xây dựng nghiệm chính xác thỏa mãn tất cả các điều kiện đã nêu ở trên.",
+  "**2. Khung dây hình lăng trụ (7,0 điểm)**\n\nCác bài toán yêu cầu tìm điện trở của một khung dây đơn giản là rất quen thuộc. Một ví dụ về khung dây như vậy có dạng hình lập phương được cho dưới đây. Giả sử điện trở của mỗi cạnh bằng $R_0$.",
+  "Tìm điện trở toàn phần của hình lập phương khi nguồn được nối vào hai đỉnh kề nhau của hình lập phương như trên hình bên phải.\n{{fig:fig3a}}",
+  "Bây giờ ta xét trường hợp tổng quát hơn của khung dây có dạng hình lăng trụ đều với số mặt bên $N$ bất kì và xác định điện trở của nó khi nguồn được nối vào hai đỉnh kề nhau của một cạnh bên, như trên hình dưới đây. Điện trở của mỗi cạnh khung bằng $R_0$.\n\nĐể thuận tiện, các đỉnh của lăng trụ và điện thế của chúng ở mặt trên và mặt dưới được đánh số và kí hiệu lần lượt như trên hình dưới đây. Nguồn điện một chiều được nối vào các đỉnh thứ không sao cho nguồn đặt điện thế của các đỉnh này lần lượt bằng $x_0 = +\\varphi_0$ và $y_0 = -\\varphi_0$.\n{{fig:fig3b}}\n{{fig:fig3c}}",
+  "Tìm mối liên hệ giữa các điện thế $x_k$ và $y_k$. Tìm mối liên hệ giữa các điện thế $x_k$ và $x_{N-k}$",
+  "Xét một cạnh bên bất kì, trừ cạnh thứ không ($k = 0$) và cạnh cuối cùng ($k = N - 1$). Sơ đồ mạch điện tương ứng được cho dưới đây.\n{{fig:fig3d}}",
+  "Tìm hệ thức truy hồi cho điện thế $x_k$ biểu diễn qua điện thế của các đỉnh lân cận với $k = 1, 2 \\ldots N - 2$.",
+  "Tìm các điều kiện biên tại $k = 0$ và $k = N - 1$ cần thiết để xác định đơn trị điện thế $x_k$.",
+  "Tìm biểu thức tường minh cho các điện thế $x_k$ và $y_k$ với mọi số thứ tự có thể $k = 0, 1, 2 \\ldots N - 1$.",
+  "Biểu diễn cường độ dòng điện qua nguồn theo $\\varphi_0, R_0, N$. Sử dụng các số $p_k, q_k$ thích hợp đã thu được trong phần Mở đầu toán học của bài này.",
+  "Tìm công thức tường minh cho điện trở $R_N$ của khung dây, biểu diễn theo $R_0, p_N, q_N$.",
+  "Tìm và lập bảng các giá trị chính xác của điện trở khung với $N = 1, 2, 3, 4, 5$.",
+  "Vẽ các mạch tương đương cho các lăng trụ kì lạ với $N = 1$ và $N = 2$.",
+  "Tìm điện trở $R_\\infty$ của khung dây khi $N \\to \\infty$.",
+  "Tìm giá trị nhỏ nhất của $N$ mà tại đó độ lệch của điện trở lăng trụ so với $R_\\infty$ không vượt quá $2\\%$."
+ ]
+}

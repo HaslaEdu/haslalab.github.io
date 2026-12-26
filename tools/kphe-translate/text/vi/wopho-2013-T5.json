@@ -1,0 +1,26 @@
+{
+ "5": [
+  "Việc mô tả chuyển động của chất điểm khi có cả lực hướng tâm và lực tiếp tuyến tác dụng thường khá phức tạp và đòi hỏi các công cụ toán học nâng cao. Tuy nhiên, một số hệ như chuyển động của một điện tích điểm gần một lưỡng cực điện, có điện trường tĩnh rất đặc biệt, cho những kết quả thú vị, ngay cả trong trường hợp mômen động lượng không được bảo toàn.\n\nGiả sử có thể bỏ qua các hiệu ứng tương đối tính và các hiệu ứng bức xạ điện từ, trừ khi có nói khác.\n\n**1 Chuyển động của lưỡng cực**\n\nBắt đầu với trường hợp một vật nhỏ tích điện điểm có điện tích $+Q$ được gắn cố định vào mặt bàn. Tâm của lưỡng cực được giữ cố định ở khoảng cách $L$ tính từ vật tích điện (xem Hình 1). Lưỡng cực gồm hai quả cầu nhỏ giống hệt nhau gắn vào một thanh cứng rất nhỏ có chiều dài $d$, $d \\ll L$, sao cho có thể bỏ qua mômen quán tính của thanh. Mỗi quả cầu có khối lượng $m$ và có điện tích $+q$ và $-q$. Lưỡng cực có thể quay quanh tâm của nó trong một mặt phẳng song song với mặt bàn nhẵn.\n{{fig:fig1}}",
+  "Tính chu kì dao động nhỏ $T$ của lưỡng cực quanh trục cân bằng bền của nó trong điện trường tĩnh của vật tích điện.",
+  "Bây giờ, lưỡng cực chuyển động tự do quanh vật tích điện, vật này vẫn được gắn cố định vào mặt bàn. Lưỡng cực được phóng đi với vận tốc ban đầu $\\mathbf{u}$, như trên Hình 2. Các thông số của hệ được chọn sao cho chu kì dao động của lưỡng cực trong điện trường tĩnh của vật cố định đủ lớn để có thể giả sử rằng lưỡng cực luôn định hướng dọc theo đường nối lưỡng cực và vật tích điện.\n{{fig:fig2}}",
+  "Xác định độ lớn của các thành phần tiếp tuyến $v_{t1}$ và pháp tuyến $v_{n1}$ của vận tốc lưỡng cực theo $Q$, $q$, $m$, $d$, $u$, $L$ và $r$. ($r$ là khoảng cách từ tâm lưỡng cực tới vật tích điện).",
+  "Để lưỡng cực tiến lại gần vật tích điện hơn, vận tốc ban đầu của nó phải nhỏ hơn một giá trị tới hạn nào đó $u < v_{cr}$.",
+  "Tìm vận tốc ban đầu tới hạn $v_{cr}$ này.",
+  "Phác họa quỹ đạo khối tâm của lưỡng cực trong trường hợp lưỡng cực được phóng đi với vận tốc ban đầu tới hạn $v_{cr}$, xét trong một thời gian rất dài (các hiệu ứng bức xạ có tác động).",
+  "Giả sử điều kiện $u < v_{cr}$ được thỏa mãn và các hiệu ứng bức xạ rất nhỏ.",
+  "Cần thời gian $t_1$ bằng bao nhiêu để khoảng cách giữa lưỡng cực và vật tích điện giảm xuống còn một nửa khoảng cách ban đầu?",
+  "**2 Chuyển động quanh lưỡng cực cố định**\n\nTrong phần này, hãy phân tích một tình huống mà mômen động lượng không được bảo toàn. Hệ giống như ở phần trước, chỉ khác là lưỡng cực được giữ cố định còn vật nhỏ tích điện có khối lượng $2m$ chuyển động quanh lưỡng cực. Điện trường tĩnh của lưỡng cực dễ mô tả hơn trong hệ tọa độ cực, được xác định bởi khoảng cách $r$ tính từ tâm lưỡng cực, và góc $\\theta$ tính ngược chiều kim đồng hồ, như trên Hình 3.\n{{fig:fig3}}",
+  "Xác định điện thế $\\varphi$ tại khoảng cách $r \\gg d$ tính từ lưỡng cực, như một hàm của $\\theta$.",
+  "Tìm các thành phần của điện trường $E_n$ và $E_\\tau$ theo $r$, $\\theta$, $q$ và $d$.",
+  "Mômen lực đối với tâm lưỡng cực tác dụng lên vật chuyển động bằng bao nhiêu khi vật ở khoảng cách $r$ và góc $\\theta$ so với lưỡng cực?",
+  "Xác định thành phần tiếp tuyến của vận tốc $v_{\\tau 2}$ của vật tích điện như một hàm của các tọa độ $r$ và $\\theta$. Gợi ý: $\\frac{d\\theta}{dt} = \\omega$ là tốc độ góc",
+  "Tính thành phần pháp tuyến của vận tốc $v_{n2}$ của vật chuyển động.",
+  "Bây giờ là lúc so sánh kết quả với phần thứ nhất.",
+  "Tìm thời gian $t_2$ để khoảng cách giữa lưỡng cực và vật tích điện giảm xuống còn $L/2$.",
+  "**3 Chuyển động tròn**\n\nTrong phần này, ta phân tích đặc điểm của chuyển động tròn quanh lưỡng cực. Ban đầu, hệ giống như ở Phần 2, ngoại trừ việc vật tích điện được nối với tâm lưỡng cực bằng một thanh cách điện cứng, nhẹ, có chiều dài $L$. Thanh này dễ dàng quay quanh trục vuông góc với mặt bàn. Như vậy, vật tích điện chuyển động quanh lưỡng cực theo quỹ đạo tròn bán kính $L$.",
+  "Vận tốc cực đại và cực tiểu $v_{max}$ và $v_{min}$ của vật tích điện trong chuyển động tròn quanh lưỡng cực bằng bao nhiêu?",
+  "Rút ra biểu thức của lực $N$ do vật chuyển động tác dụng lên thanh theo $m$, $L$, $Q$, $q$, $d$ và $u$.",
+  "Phải phóng vật tích điện với vận tốc ban đầu $u_c$ bằng bao nhiêu để nó chuyển động quanh lưỡng cực theo quỹ đạo tròn, ngay cả khi không có thanh cứng?",
+  "Phác họa quỹ đạo của vật tích điện trong tình huống được mô tả ở phần 3 sau một thời gian dài (các hiệu ứng bức xạ có tác động lên chuyển động).\n\n**Công thức toán hữu ích:** $\\int \\frac{x\\,dx}{\\sqrt{A - x^2}} = -\\sqrt{A - x^2} + C$, trong đó $A$ và $C$ là các hằng số"
+ ]
+}

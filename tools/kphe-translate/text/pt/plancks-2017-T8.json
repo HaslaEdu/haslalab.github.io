@@ -1,0 +1,13 @@
+{
+ "8": [
+  "**8.1 Parte A - Ladrilhamento do Cairo**\n\nNo ladrilhamento do Cairo, um plano bidimensional é totalmente preenchido por pentágonos. A geometria de um único pentágono é formada por quatro lados de comprimentos idênticos (cor azul) e um lado de comprimento diferente (cor vermelha), e por ângulos de $90^\\circ$ e $120^\\circ$ (veja a Fig. 1).\n\n{{fig:fig8a}}",
+  "Determine a rede de Bravais 2D do ladrilhamento do Cairo.",
+  "Desenhe os vetores da célula unitária $\\mathbf{a}$ e $\\mathbf{b}$ e o ângulo $\\gamma$ entre eles.",
+  "Dê uma dedução (ou um argumento) para o ângulo $\\gamma$ obtido.",
+  "Quantos ladrilhos há dentro de uma célula unitária?",
+  "Determine o grupo de papel de parede de 2 dimensões do ladrilhamento do Cairo. Todos os grupos de papel de parede possíveis são dados na Fig. 2\n\n{{fig:fig8b}}",
+  "Uma rede de Bravais é um arranjo infinito de pontos discretos gerados por um conjunto de vetores de translação discretos que são múltiplos dos vetores da célula unitária $\\mathbf{a}$ e $\\mathbf{b}$. O ladrilhamento deve ser reproduzido atribuindo-se um conjunto de ladrilhos a cada ponto da rede de Bravais.\n\n**As cinco redes de Bravais 2D existentes:**\n- cúbica: $a = b$, $\\gamma = 90^\\circ$\n- hexagonal: $a = b$, $\\gamma = 120^\\circ$\n- retangular: $a \\neq b$, $\\gamma = 90^\\circ$\n- retangular centrada: $a \\neq b$, $\\gamma = 90^\\circ$ e dois pontos de rede por célula unitária\n- oblíqua: $a \\neq b$, $\\gamma \\neq 90^\\circ$\n\n**Regras de prioridade para determinar redes de Bravais 2D:**\ni. Maior simetria (cúbica > hexagonal > retangular > oblíqua)\nii. Menor área da célula unitária\niii. Menores constantes de rede $a$ e $b$\niv. $a < b$, $\\gamma \\geq 90^\\circ$",
+  "**8.2 Parte B - Ladrilhamento Trihex**\n\nNo ladrilhamento triângulo/hexágono (TriHex), um plano bidimensional é totalmente preenchido por dois tipos diferentes de ladrilhos: um tipo de ladrilho é um triângulo regular e o segundo tipo é um hexágono. Há dois comprimentos de lado diferentes: azul e vermelho, com razão de comprimentos de $3:2$, respectivamente. A disposição dos ladrilhos é dada pela Fig. 3.",
+  "Como na Parte A, determine os itens (a)-(e) para o ladrilhamento Trihex\n\n{{fig:fig8c}}"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "2": [
+  "Los circuitos de esta pregunta tienen ramas de resistencia $R$, y corrientes $I$, $i_1$, $i_2$ e $i_3$ en las ramas indicadas en las Figuras. Una diferencia de potencial externa, $V$, produce la corriente $I$. En las Figuras se ha omitido el símbolo de la resistencia.\n\nUtiliza la simetría del circuito y aplica el resultado de que invertir $V$ invierte el sentido de todas las corrientes, sin que cambien sus magnitudes.\n\nPuede ser necesaria la primera regla de Kirchhoff. Esta establece que, en cualquier vértice, la suma de las corrientes que entran es igual a la suma de las corrientes que salen.\n{{fig:fig2a}}\n{{fig:fig2b}}\n{{fig:fig2c}}",
+  "(i) Obtén la corriente en EF, $i_{EF}$, en el circuito de la Figura 2.(a).\n(ii) Determina la resistencia entre A y B, $R_{AB}$, en función de $R$.",
+  "Determina la resistencia entre A y C, $R_{AC}$, en función de $R$ en la Figura 2.(b).",
+  "Determina la resistencia entre A y D, $R_{AD}$, en función de $R$ en la Figura 2.(c).\n\nPara ello puede ser necesario aplicar la segunda regla de Kirchhoff. Esta establece, para su aplicación aquí, que la suma en sentido horario de las corrientes en cualquier lazo cerrado es cero."
+ ],
+ "3": [
+  "Se lanzan partículas de masa $m$ y carga $q$ con velocidad $v$, siendo $v$ mucho menor que $c$, dentro de un campo magnético uniforme de densidad de flujo $\\boldsymbol{B}$, formando un ángulo $\\theta$ con el campo.",
+  "Demuestra, considerando el movimiento paralelo y perpendicular al campo magnético, que las partículas describen una trayectoria helicoidal, con su eje a lo largo de la dirección del campo magnético.",
+  "Determina el paso de la hélice $x_{10}$.",
+  "Demuestra que, si $\\theta$ es pequeño, las trayectorias para distintos $\\theta$ pero $v$ constante pasarán todas por un punto P sobre el eje de la hélice, tras recorrer una distancia $L$ a lo largo del campo magnético. Determina $L$ y calcula su valor si las partículas son electrones y $v = 10^{7}\\ \\mathrm{m\\,s^{-1}}$ y $B = 10^{-4}\\ \\mathrm{T}$.",
+  "¿Cómo se modificaría el análisis si $v$ fuera una velocidad relativista?"
+ ],
+ "4": [
+  "{{fig:fig4a}}\n\nUna varilla lisa está doblada en ángulo recto y montada en un plano vertical sobre una base horizontal, Figura 4.(a). Dos cuentas de masas $m_1 = 100\\ \\mathrm{g}$ y $m_2 = 300\\ \\mathrm{g}$ deslizan sin rozamiento por la varilla y están unidas por una cuerda de peso despreciable con tensión $T$. El ángulo entre la base horizontal y el tramo de varilla con la masa $m_1$ es de $30^\\circ$. Cuando el sistema está en equilibrio estático, determina:\n\n(i) el ángulo $\\alpha$ entre la cuerda de tensión $T$ y la pendiente de $30^\\circ$, Figura 4.(a)\n(ii) la tensión $T$",
+  "Una pajita lisa de longitud $L$ y masa $m$ se mantiene en equilibrio sobre el borde de un recipiente cilíndrico liso de diámetro $d$ que descansa sobre una mesa horizontal, Figura 4.(b), formando un ángulo $\\alpha$ con la horizontal, como se indica en la Figura. Determina el ángulo $\\alpha$.\n{{fig:fig4b}}"
+ ],
+ "5": [
+  "{{fig:fig5}}\n\nEn un experimento de interferencia de anillos de Newton se usa una lente plano-convexa apoyada sobre una placa de vidrio, con luz de longitud de onda $\\lambda$ que incide normalmente sobre la lente, Figura 5.(1).",
+  "Deduce las condiciones de interferencia constructiva y destructiva producidas en una región donde la capa de aire tiene espesor $t$.",
+  "Un anillo de interferencia constructiva, producido por la luz que atraviesa la capa de aire de espesor $t$, tiene radio $r$. Demuestra que el radio de curvatura de la lente, $a$, viene dado por la ecuación\n\n$$r^2 = 2at - t^2$$",
+  "Despreciando $t^2$ en la fórmula anterior, deduce una fórmula para $a$ en función de $r$ y del orden de interferencia, $n$, que sea independiente de $t$, para el caso en que el anillo de interferencia destructiva de orden $n$ tiene radio $r$.",
+  "Si, usando luz de sodio de longitud de onda $\\lambda = 598\\ \\mathrm{nm}$, el diámetro del anillo de interferencia constructiva de orden $n$ es $0.582\\ \\mathrm{cm}$ y el del orden $(n + 20)^{\\mathrm{th}}$ tiene un diámetro de $1.36\\ \\mathrm{cm}$, calcula el radio de curvatura de la lente.",
+  "Si, en $5.0\\ \\mathrm{s}$, la capa de aire entre la lente y la placa se llena de alcohol metílico de índice de refracción $\\mu = 1.33$, ¿cuáles son las velocidades medias a las que aumentan los radios de los anillos de interferencia constructiva de (d) en este intervalo de tiempo?"
+ ],
+ "6": [
+  "{{fig:fig6}}\n\nEl diodo del circuito anterior, Figura 6.(1), se usa para rectificar una fuente de tensión alterna. La tensión alterna de la fuente en el instante $t$ tiene la forma\n\n$$V(t) = V_0 \\cos(2\\pi f t)$$\n\nTiene $f = 50\\ \\mathrm{Hz}$ y $V_0 = 20\\ \\mathrm{V}$. El condensador tiene capacidad $C = 50\\ \\mu\\mathrm{F}$ y la resistencia, $R$, puede tomar los valores $10\\ \\mathrm{k\\Omega}$, $1\\ \\mathrm{k\\Omega}$ y $100\\ \\Omega$.\n\nDetermina las constantes de tiempo de la descarga del condensador para los tres valores de la resistencia.",
+  "Dibuja un esquema de la forma de la tensión en la resistencia para los tres valores de $R$, superponiendo en cada esquema la fuente alterna original.",
+  "Para el caso $R = 10\\ \\mathrm{k\\Omega}$, deduce una relación para determinar el tiempo durante el que conduce el diodo, $T_D$, en función de $f$ y $T_1$, donde $T_1$ es el tiempo que se descarga el condensador en cada ciclo. Demuestra que es la solución de la ecuación\n\n$$\\exp(-T_1/RC) = \\cos(2\\pi f T_1),$$\n\ny comprueba que $T_1 = 0.019125\\ \\mathrm{s}$.\n\nDetermina el porcentaje del tiempo durante el que conduce el diodo.",
+  "Calcula la variación de la tensión, de máximo a mínimo, para $R = 10\\ \\mathrm{k\\Omega}$."
+ ],
+ "7": [
+  "Explica la diferencia entre errores *aleatorios* y errores *sistemáticos*. Da un ejemplo de cada uno usando un reloj para medir el tiempo o un amperímetro para medir la corriente.\n\nDa un ejemplo numérico de:\n\n(i) una medida correcta de $g$ con baja precisión\n(ii) la media cuadrática de las dos medidas de longitud, $65.0\\ \\mathrm{m}$ y $72.0\\ \\mathrm{m}$",
+  "Si el error relativo máximo en la medida del periodo de un péndulo simple es $0.20\\%$ y el de la medida de la longitud es $0.60\\%$, ¿cuál es el error porcentual máximo al calcular el valor de la aceleración de la gravedad en caída libre, $g$?",
+  "Usa las medidas de la Tabla 7.(c) para representar una gráfica rectilínea adecuada que permita comprobar que los valores numéricos de la d.d.p., $V$, y de la corriente, $I$, varían según\n\n$$10^{V} = A I^{\\alpha},$$\n\ndonde $A$ y $\\alpha$ son constantes.\n\n| | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| $V/\\mathrm{V}$ | 3.0 | 3.6 | 4.6 | 5.0 | 6.2 | 6.6 |\n| $I/\\mathrm{A}$ | 3.2 | 9.9 | 20.4 | 31.6 | 97 | 193 |\n\nTabla 7.(c)\n\nDetermina $\\alpha$ y $A$, con una estimación de su exactitud.",
+  "Usando los tres pares de medidas (1,4), (2,5) y (3,6) de la Tabla 7.(c), determina los tres valores asociados de $\\alpha$ y su valor medio, $\\alpha_M$, junto con las *magnitudes* de sus desviaciones respecto de $\\alpha_M$. Compara y comenta la exactitud de $\\alpha_M$ frente a la de $\\alpha$ determinada en (c)."
+ ],
+ "8": [
+  "{{fig:fig8}}\n\nUna partícula de masa $m_1$ incide con velocidad $u$ sobre una partícula en reposo de masa $m_2 = 4m_1$. La partícula incidente se dispersa un ángulo $\\theta_1$, con velocidad $v_1$, y la otra partícula sale dispersada en una dirección que forma un ángulo $\\theta_2$ con la dirección de $u$, con velocidad $v_2$, Figura 8.(1).",
+  "Determina las razones de velocidades $(v_1/v_2)$ y $(v_1/u)$ suponiendo únicamente la conservación del momento lineal.",
+  "Compara la energía cinética inicial, $T_I$, con la energía cinética final, $T_F$, en las siguientes situaciones:\n\n(i) $\\theta_1 = \\theta_2 = 60.0^\\circ$\n(ii) $\\theta_1 = \\theta_2 = 56.0^\\circ$\n(iii) $v_1 = v_2$, $\\theta_1 = 90^\\circ$\n\nEn cada caso determina si se conserva la energía.",
+  "Si $\\theta_1$ y $\\theta_2$ son pequeños, comprueba que la energía se conserva si $3\\theta_1 = -8\\theta_2$.\n\n(Para $\\theta$ pequeño, $\\sin\\theta \\approx \\theta$)"
+ ],
+ "9": [
+  "Los niveles de energía, $E_n$, del átomo de hidrógeno vienen dados por\n\n$$E_n = -13.6/n^2\\ \\mathrm{eV},$$\n\ndonde $n = 1, 2, 3, \\ldots$\n\n¿Cuál es la longitud de onda del fotón producido en una transición desde el segundo estado excitado al estado fundamental?",
+  "Un láser de $0.50\\ \\mathrm{mW}$, de longitud de onda $590\\ \\mathrm{nm}$, que produce un haz con un ángulo de divergencia de $1.5\\times 10^{-3}$ radianes, apunta a la Luna. ¿Cuál es el número máximo de fotones que llegan por segundo y por metro cuadrado a la Luna?\n\nLa distancia Tierra – Luna es $R_{EM} = 3.84\\times 10^{8}\\ \\mathrm{m}$.",
+  "Un fotón de frecuencia $f_1$ y longitud de onda $\\lambda_1$, con momento lineal $h/\\lambda_1$, es dispersado por un electrón en reposo. Resulta un fotón de frecuencia $f_2$ y longitud de onda $\\lambda_2$. Este se mueve en sentido opuesto al fotón inicial y el electrón gana una energía de $5.00\\ \\mathrm{keV}$, con velocidad $v$ en el mismo sentido que el fotón incidente. Determina numéricamente el valor de $\\lambda_1$.",
+  "Luz monocromática de longitud de onda $380\\ \\mathrm{nm}$ incide sobre una superficie metálica. Se necesita un potencial de $1.32\\ \\mathrm{V}$ para anular el flujo de fotoelectrones.\n\n¿Cuál es la función de trabajo del metal?"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "4": [
+  "{{fig:fig4a}}\n\nO Tempo de Voo Transiente, ToF, é uma ferramenta muito usada para medir a mobilidade, $\\mu$. O princípio é que, medindo fotocorrentes transientes, pode-se encontrar o tempo que um pacote de portadores de carga leva para atravessar o volume do material em teste quando impulsionado por uma tensão de polarização aplicada. Os pares elétron-lacuna são gerados por excitação, tipicamente usando um único laser pulsado. Eles são gerados perto do eletrodo de incidência e atravessam juntos a amostra medida como um pacote de carga, no sentido determinado pela tensão de polarização. Ao chegar ao eletrodo oposto, os portadores de carga podem ser extraídos e o tempo de trânsito, $t_{tr}$, medido. Esse processo está representado na figura 1.\n{{fig:fig4b}}\n{{fig:fig4c}}",
+  "A figura 2 mostra um gráfico log-log típico da fotocorrente em função do tempo. Deduza deste gráfico onde estará o tempo de trânsito e explique por que você escolheu essa posição. Você não precisa dar um valor numérico para o tempo de trânsito.\n\nPara encontrar a mobilidade, usa-se a relação:\n$$\\mu = \\frac{d^2}{V t_{tr}}$$\nOnde $V$ é a tensão e $d$ denota a espessura do dispositivo, tipicamente $1.33 \\pm 0.07\\ \\mu\\mathrm{m}$. Pode-se representar graficamente essa relação linear entre o inverso do tempo de trânsito e a tensão de polarização aplicada, como mostra a figura 3.",
+  "A partir da figura 3, calcule a mobilidade dos portadores de carga desta amostra. Inclua uma incerteza adequada no seu resultado.",
+  "Ainda não discutimos que tipo de portador de carga estamos medindo. Usando as informações já fornecidas, para qual partícula carregada medimos a mobilidade? O que acontece com a carga oposta?",
+  "Os portadores de carga podem ficar aprisionados enquanto se movem através do volume da amostra a caminho do eletrodo. Dê um exemplo de um desses tipos de armadilha.",
+  "Como o aprisionamento das partículas carregadas afetará o pacote de carga e como a figura 2 mudará?",
+  "Como ficaria a figura 2 se não aplicássemos uma tensão de polarização? Explique por quê."
+ ]
+}

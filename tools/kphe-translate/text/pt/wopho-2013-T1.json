@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Os motores de indução (ou assíncronos) são os motores elétricos mais simples e confiáveis. Eles são alimentados por corrente alternada e não possuem comutadores, anéis coletores nem escovas. São compostos por um estator e um rotor (veja a fig. 1). O estator é um conjunto fixo de bobinas que produz um campo magnético girante no plano perpendicular ao eixo do motor. O rotor é apenas uma gaiola, isto é, um conjunto de espiras metálicas fechadas presas ao eixo do motor. O campo magnético girante produzido pelo estator induz corrente elétrica nas espiras da gaiola, que se comportam como dipolos magnéticos e interagem com o campo externo do estator. Como resultado, um torque é exercido sobre o rotor, que começa a girar.\n{{fig:fig1}}\n\nEm um modelo simplificado (veja a fig. 2), supomos que o vetor indução magnética $\\mathbf{B}$ produzido pelo estator gira no plano $x$ – $y$ com velocidade angular constante $\\boldsymbol{\\Omega}$ e tem módulo constante $\\mathbf{B}$. O eixo do rotor está na direção $z$. O rotor é suposto uma bobina plana de área $A$, número de espiras $N$, resistência ôhmica $R$ e autoindutância $L$. O vetor $\\mathbf{n}$, perpendicular a essa bobina, também gira no plano $x$ – $y$.\n{{fig:fig2}}",
+  "**Funcionamento em regime estacionário**\n\nPrimeiro estudamos o funcionamento do motor em regime estacionário, quando sua velocidade angular $\\omega$ e seu torque $T$ são constantes. Como veremos, quando o motor está sob carga, sua velocidade angular $\\omega$ torna-se menor que $\\Omega$. É conveniente caracterizar essa diferença pelo escorregamento\n$$s = \\frac{\\Omega - \\omega}{\\Omega},$$\nque é um número adimensional entre $0$ e $1$.\n\n**Funcionamento estacionário com carga pequena**",
+  "Suponha que a carga seja pequena, de modo que o escorregamento $s \\ll 1$. Determine a média temporal do torque $T$ exercido pelo motor em função do escorregamento $s$. (Faça aproximações razoáveis.)",
+  "**Funcionamento estacionário com carga arbitrária**",
+  "Determine o torque médio $T$ em função de um valor arbitrário do escorregamento $s$ entre $0$ e $1$.",
+  "Suponha que $\\frac{L\\Omega}{R} = 10$. Esboce o gráfico da função $T(s)$.",
+  "Determine o torque estacionário máximo $T_{\\max}$ e o escorregamento correspondente $s_0$.",
+  "**Rendimento**",
+  "Determine o rendimento $\\eta$ do motor em função do escorregamento $s$. (Suponha que não há perda de energia por atrito nem por radiação.)",
+  "**Estabilidade**",
+  "Suponha que o motor esteja ligado a um equipamento (carga) com característica linear $T_l(\\omega)$, de modo que, para uma velocidade angular estacionária $\\omega$, é necessário um torque $T_l(\\omega) = K\\omega$, em que $K$ é uma constante positiva. Determine graficamente os pontos de funcionamento estáveis e instáveis no gráfico de $T(s)$ obtido na questão c) para diferentes valores de $K$.",
+  "**Escorregamento negativo**",
+  "Os valores negativos do escorregamento têm algum significado físico? Se sim, qual? Se não, por quê?"
+ ]
+}

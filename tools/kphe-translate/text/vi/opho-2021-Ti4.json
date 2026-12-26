@@ -1,0 +1,19 @@
+{
+ "T4": [
+  "**Phần A**",
+  "Xét một mạch điện đơn giản gồm hai tụ điện phẳng có điện dung $C_1$ và $C_2$ nối với nhau bằng các dây dẫn lí tưởng và một khóa. Ban đầu một trong hai tụ được tích điện đến hiệu điện thế $V_0$, còn tụ kia hoàn toàn không tích điện. Trong suốt bài, mạch được giữ ở dạng hình vuông cạnh $\\ell$, còn đường kính của dây dẫn là $D$. Tìm tổng năng lượng ban đầu của mạch khi khóa mở, kí hiệu $E_0$, và sau khi đóng khóa một thời gian đủ dài, kí hiệu $E_\\infty$. Tính năng lượng chênh lệch $E_\\Delta = E_0 - E_\\infty$. $E_\\Delta$ bằng bao nhiêu trong trường hợp $C_2 \\to \\infty$?\n{{fig:fig5}}",
+  "Có vẻ kì lạ khi có sự chênh lệch năng lượng vì mạch là một hệ kín. Ba nhà khoa học trẻ Fermi, Jackson và Feynman đã đưa ra các lí thuyết khác nhau để tìm và kiểm chứng nguồn gốc thật sự của phần năng lượng bị mất này.\n\n**Mất mát nhiệt: Fermi**\n\nĐể tìm nguyên nhân của phần năng lượng bị mất này, Fermi giả sử rằng trong mạch phải có một điện trở thuần $r$ và một độ tự cảm $L$ chịu trách nhiệm cho $E_\\Delta$.",
+  "Tìm cường độ dòng điện trong mạch $I(t)$ như một hàm của thời gian và $E_\\Delta$ đối với mạch.",
+  "Với các giá trị nhỏ của $r$, tìm tần số dao động $\\Omega$ của $I(t)$.",
+  "Với $L = 0$, lập luận của Fermi có thể đúng với giá trị nào đó của $r$ không? Nếu có, giá trị $r$ đó là bao nhiêu?",
+  "**Mất mát do bức xạ lưỡng cực: Jackson**\n\nJackson tin rằng phần năng lượng bị mất bị tiêu tán dưới dạng mất mát bức xạ lưỡng cực do các điện tích chuyển động có gia tốc. Ông giả sử rằng mômen lưỡng cực điện của hệ không đổi trong quá trình, nhưng mômen từ được phép thay đổi. Do đó, ông tìm cách xác định mất mát bức xạ lớn nhất có thể. Để làm điều này, ông dùng công thức Larmor, theo đó với các vận tốc nhỏ so với tốc độ ánh sáng $c$, tổng công suất bức xạ được định nghĩa là:\n$$P_r = \\frac{\\ddot{m}^2}{4\\pi\\epsilon_0 c^3}$$\ntrong đó $m$ là mômen từ của mạch như một hàm của thời gian. Bỏ qua mọi hiệu ứng tương đối tính và sự tích tụ điện tích có thể có trong dây dẫn so với điện tích trên các bản tụ. Hơn nữa, lưu ý rằng trong mô hình của mình ông không giả sử có điện trở hay độ tự cảm nào trong mạch.",
+  "Tìm tổng năng lượng tiêu tán $E_r$ do bức xạ này.",
+  "Với giá trị nào của khoảng thời gian $\\Delta\\tau$ mà các điện tích cần để di chuyển từ tụ này sang tụ kia thì lí thuyết của Jackson có thể được coi là đúng?",
+  "**Động năng: Feynman**\n\nFeynman đưa ra giả thuyết sau:\n\nPhần năng lượng bị mất chuyển thành động năng của các hạt tải điện đi từ $C_1$ sang $C_2$. Giả sử quãng đường tự do trung bình giữa các va chạm của các hạt tải điện là $\\lambda > 2\\ell$.",
+  "Tìm tổng động năng $\\Delta K$ mà các hạt tải điện thu được trong toàn bộ quá trình chuyển điện tích từ $C_1$ sang $C_2$.",
+  "Đây có thể là một giả thuyết hợp lí để giải thích nguyên nhân của phần năng lượng bị mất không? Khi các điện tích đã hoàn toàn nằm trên các bản của $C_2$, động năng này đi đâu?",
+  "**Phần B**\n\nThay vì tích điện cho một tụ bằng tụ kia, ta lấy một tụ điện phẳng lí tưởng sao cho mật độ điện tích mặt $\\pm\\sigma$ trên các bản của nó đồng đều trên cả hai bản, và các điện tích được 'gắn cố định' trên bề mặt khi bản giãn ra. Kích thước của các bản là $a, b$ và khoảng cách giữa hai bản là $d$. Bây giờ bản tụ được kéo giãn chuẩn tĩnh theo một hệ số $\\kappa$ theo một trong hai chiều sao cho kích thước các bản tụ trở thành $\\kappa a, b$ nhưng khoảng cách giữa hai bản vẫn là $d$.",
+  "Tính công $\\mathrm{d}W$ thực hiện trong quá trình kéo giãn các bản của tụ điện này. Viết thêm dạng rút gọn của biểu thức này khi $d \\ll \\kappa a, b$.",
+  "Trong trường hợp này không có điện trở, và vì quá trình giãn bản tụ là chuẩn tĩnh nên các hạt tải điện không thu thêm động năng. Trong trường hợp này năng lượng biến mất đi đâu?"
+ ]
+}

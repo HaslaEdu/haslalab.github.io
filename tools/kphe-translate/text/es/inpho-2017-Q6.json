@@ -1,0 +1,11 @@
+{
+ "6": [
+  "Luz blanca incide con un ángulo $i$ sobre un prisma de ángulo $A$ situado en el aire, como se muestra. Sea $D$ la desviación angular (no necesariamente mínima) que sufre un rayo emergente de una longitud de onda determinada.\n{{fig:fig6}}",
+  "Obtenga una expresión para $\\sin(D + A - i)$ en función únicamente del índice de refracción $n$ y de funciones trigonométricas de $i$ y $A$.",
+  "Sean $A = 60.00^\\circ$ e $i = 45.62^\\circ$. Obtenga el índice de refracción ($n_\\lambda$) para un rayo de longitud de onda $\\lambda$ que ha sufrido una desviación $D = 49.58^\\circ$.",
+  "Una teoría microscópica detallada proporciona la siguiente relación entre el índice de refracción $n$ del material del prisma y la frecuencia angular $\\omega = 2\\pi c/\\lambda$ de la luz incidente:\n$$\\frac{n^2-1}{n^2+2} = \\frac{Ne^2}{3\\epsilon_0 m_e}\\left(\\frac{1}{\\omega_0^2-\\omega^2}\\right)$$\nAquí $N$ es la densidad de electrones y $\\omega_0 = 2\\pi c/\\lambda_0$ la frecuencia natural de oscilación del electrón del material. Los demás símbolos tienen su significado habitual. La tabla siguiente recoge los índices de refracción para seis longitudes de onda.\n\n| $\\lambda\\ (\\mathrm{nm})$ | $706.54$ | $667.82$ | $501.57$ | $492.19$ | $447.15$ | $438.79$ |\n| --- | --- | --- | --- | --- | --- | --- |\n| $n$ | $1.6087$ | $1.6108$ | $1.6263$ | $1.6277$ | $1.6358$ | $1.6376$ |\n\nReescriba la ecuación anterior para obtener una relación lineal en términos de $\\beta = (n^2+2)/(n^2-1)$ y de una potencia adecuada de $\\lambda$. Tabule y represente gráficamente de modo que pueda obtener $N$ y $\\omega_0$. (Con este cuadernillo se proporcionan dos hojas de papel milimetrado por si se equivoca).",
+  "Calcule los valores de $N$, $\\omega_0$ a partir de la gráfica que ha trazado. ¿A qué parte del espectro electromagnético pertenece $\\lambda_0$?",
+  "Un rayo X de energía $1.000\\ \\mathrm{keV}$ incide sobre el prisma. Si escribimos $n = 1 + \\delta$, obtenga el valor numérico de $\\delta$ para este rayo.",
+  "Para el rayo X del apartado anterior, sea $i_c$ el ángulo crítico y $\\theta_c = 90 - i_c$ el ángulo rasante correspondiente. Obtenga $\\theta_c$."
+ ]
+}

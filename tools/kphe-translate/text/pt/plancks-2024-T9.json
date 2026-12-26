@@ -1,0 +1,9 @@
+{
+ "9": [
+  "Na década de 1960, Charles Kittel propôs um modelo simplificado para ilustrar a física da separação das fitas do DNA. O modelo consiste em duas moléculas longas acopladas por $N$ ligações, com as seguintes regras:\n- Cada ligação pode estar fechada ou aberta – e, se aberta, pode estar em uma de $G$ orientações, onde $G > 0$ é um parâmetro inteiro do modelo. Há apenas uma maneira de a ligação estar fechada.\n- Se as ligações de $1$ a $n$ estão abertas, então a ligação $n + 1$ também pode se abrir com custo de energia $\\epsilon > 0$. Essa é a ideia básica do modelo do zíper – uma ligação só pode estar aberta se todas as anteriores a ela também estiverem abertas.\n- A última ligação, $n = N$, não pode ser aberta.\n\nA última regra significa que o modelo é um ‘zíper de extremidade única’ – o que é uma leve simplificação de modelos anteriores, que podiam ser ‘abertos’ pelas duas extremidades.",
+  "Calcule a energia livre do modelo com $N$ ligações a uma temperatura $T$.",
+  "A partir disso, mostre que o modelo tem uma transição de fase a temperatura finita se $G > 1$ e encontre uma expressão para a temperatura de transição.",
+  "Calcule o número esperado de ligações abertas em função da temperatura e mostre que ele pode ser usado como parâmetro de ordem da transição de fase.",
+  "Proponha uma explicação física para o fato de ser necessária essa degenerescência extra $G > 1$ para que haja uma transição de fase no modelo."
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "6": [
+  "En 1935, le physicien japonais Hideki Yukawa a proposé que le potentiel central attractif fort lie le proton et le neutron, l'énergie potentielle associée étant $U(r)$ avec\n\n$$U(r) = -g^2\\frac{e^{-r/\\lambda}}{r}$$\n\noù $\\lambda = \\hbar/m_\\pi c$, $m_\\pi$ étant la masse du pion $= 138.00\\ \\mathrm{MeV/c^2}$, et $r$ la distance entre les nucléons. Ici $g^2$ est la constante de la force nucléaire. Notre tâche est de déterminer la valeur numérique de la constante de la force nucléaire $g^2$. Pour simplifier, on suppose que le proton et le neutron du deutéron ont des masses égales, $m_{\\mathrm{p}} = m_{\\mathrm{n}} = m = 938.00\\ \\mathrm{MeV/c^2}$. Ici les indices n, p désignent respectivement le neutron et le proton (voir figure ci-dessous). Ils sont en mouvement circulaire sous l'effet de $U(r)$ autour de leur centre de masse (CM), et leur énergie de liaison dans l'état fondamental ($E_b$) est de $2.22\\ \\mathrm{MeV}$.\n\nCe problème à deux masses peut se ramener à celui d'une masse unique, à savoir la masse réduite $\\mu = m_{\\mathrm{p}}/2$ dans le référentiel du CM, de vitesse $\\bar{v} = \\bar{v}_{\\mathrm{n}} - \\bar{v}_{\\mathrm{p}}$ avec $|\\bar{v}_{\\mathrm{n}}| = |\\bar{v}_{\\mathrm{p}}|$. Le moment cinétique **total** de la paire n-p est quantifié selon la formule de quantification de Bohr.\n{{fig:fig6}}\n\nDans la suite, exprimer les valeurs numériques des énergies en MeV ($1\\ \\mathrm{MeV} = 1.6\\times 10^{-13}\\ \\mathrm{J}$), des longueurs en fm ($1\\ \\mathrm{fm} = 10^{-15}\\ \\mathrm{m}$), des masses en $\\mathrm{MeV/c^2}$, et les grandeurs associées à l'aide de ces unités.",
+  "Calculer $\\lambda$.",
+  "Donner l'énergie totale $E$ du deutéron en fonction de $\\{\\mu, r\\}$ et des grandeurs pertinentes.",
+  "Relier la force centripète s'exerçant sur $\\mu$ à $U(r)$.",
+  "Donner la norme du moment cinétique total $L$ par rapport au CM.",
+  "Obtenir l'expression du $n$-ième niveau d'énergie ($E_n$) du deutéron en fonction de $g^2$ et $r_n$, où $r_n$ est le rayon de l'orbite circulaire correspondante.",
+  "On considère l'état fondamental du deutéron ($n = 1$). On définit $x_1 = r_1/\\lambda$. Ici $r_1$ est le rayon de la première orbite du deutéron. Obtenir une équation polynomiale en $x_1$ ne faisant intervenir que des constantes fondamentales et $E_b$.",
+  "Estimer numériquement $x_1$. Calculer également le rayon de la première orbite, c.-à-d. $r_1$.",
+  "Obtenir numériquement la constante de la force nucléaire $g^2$ en $\\mathrm{MeV\\cdot fm}$."
+ ]
+}

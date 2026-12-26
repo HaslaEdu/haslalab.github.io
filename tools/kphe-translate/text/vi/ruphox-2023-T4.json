@@ -1,0 +1,31 @@
+{
+ "1": [
+  "Xét hệ cơ học biểu diễn trên hình vẽ. Hai quả cầu nhỏ $A$ và $B$ có khối lượng $m$ được gắn ở hai đầu của một thanh đồng chất có chiều dài $2l$ và khối lượng $4m$, thanh được gắn tại trung điểm của nó vuông góc với một trục nằm ngang. Phía trên vị trí ban đầu của quả cầu $A$, ở vị trí mà thanh nằm ngang và đứng yên, có một đường ống thẳng đứng, từ đó vào những thời điểm được chọn đặc biệt, một viên bi khối lượng $m$ bay ra, va chạm với các quả cầu và làm hệ quay quanh trục. Tốc độ của viên bi ngay trước va chạm là $v$. Sau va chạm đầu tiên, hệ thu được một tốc độ góc $\\omega_1$ nào đó. Khi quả cầu $B$ tới vị trí ban đầu của quả cầu $A$, $B$ va chạm với một viên bi mới, và hệ thu được tốc độ góc $\\omega_2$ nào đó, và cứ thế tiếp tục. Trong mọi phần của bài toán, coi mọi va chạm là đàn hồi. Bỏ qua kích thước của các viên bi và các quả cầu.\n{{fig:fig1}}\n\n**Phần A. Va chạm xuyên tâm không có tiêu tán (2,0 điểm)**\n\nTrong phần này của bài toán, mọi va chạm đều là xuyên tâm. Trong hệ không có tiêu tán năng lượng.",
+  "Xác định mômen quán tính của hệ gồm thanh và các quả cầu đối với trục quay. Biểu diễn kết quả theo $m$ và $l$.",
+  "Biểu diễn tốc độ góc $\\omega_{i+1}$ của hệ sau va chạm với viên bi thứ $i + 1$ theo $\\omega_i$, $v$ và $l$.",
+  "$\\omega_1$ bằng bao nhiêu? Biểu diễn kết quả theo $v$ và $l$.",
+  "Như có thể dự đoán, tốc độ góc của hệ quay như vậy tiến tới một giá trị không đổi $\\omega^*$ khi $i \\to \\infty$.",
+  "Biểu diễn $\\omega^*$ theo $v$ và $l$.",
+  "Bằng cách giải phương trình truy hồi thu được ở ý **A1**, hãy thu được biểu thức tường minh của $\\omega_i$. Biểu diễn kết quả theo $i$, $v$ và $l$. Gợi ý: sử dụng biến $\\omega_i' = \\omega_i - v/l$.",
+  "Bây giờ giả sử thay cho một cặp quả cầu, ta có hai cặp đặt trên các thanh vuông góc với nhau và vuông góc với trục.",
+  "Giá trị giới hạn $\\omega^*$ của hệ như vậy sẽ bằng bao nhiêu?",
+  "**Phần B. Va chạm không xuyên tâm không có tiêu tán (3,0 điểm)**\n\nTa trở lại hệ có một cặp quả cầu. Trong phần này của bài toán, ta nghiên cứu các va chạm không xuyên tâm của các viên bi với các quả cầu $A$ và $B$. Trong hệ không có tiêu tán năng lượng (kể cả không có ma sát giữa viên bi và các quả cầu).\nĐặc trưng cho va chạm không xuyên tâm bằng tham số $k = b/r$, trong đó $b < r$ là tham số va chạm mà viên bi đập vào quả cầu, và $r \\ll l$ là khoảng cách giữa tâm viên bi và tâm quả cầu khi chúng tiếp xúc (xem hình).\n{{fig:fig2}}",
+  "Với giá trị nào của tham số $k_0$ thì vận tốc của viên bi thứ nhất ngay sau va chạm với quả cầu hướng theo phương ngang?",
+  "Từ nay về sau, xét giá trị bất kì của tham số $k$.",
+  "Biểu diễn tốc độ góc $\\omega_{i+1}$ của hệ sau va chạm với viên bi thứ $i + 1$ theo $\\omega_i$, $v$, $l$ và $k$.",
+  "$\\omega_1$ bằng bao nhiêu? Biểu diễn kết quả theo $v_0$, $l$ và $k$.",
+  "Bằng cách giải phương trình truy hồi thu được ở ý **B2**, hãy thu được biểu thức tường minh của $\\omega_i$. Biểu diễn kết quả theo $i$, $v$ và $l$.",
+  "**Phần C. Lấy cảm hứng từ Kotkin–Serbo (4,0 điểm)**\n\nTrong phần này của bài toán, ta nghiên cứu chuyển động của hệ dưới tác dụng của *ma sát*. Dưới tác dụng của ma sát, một mômen lực $M$ tác dụng lên hệ, là một hàm nào đó của tốc độ góc $\\omega$. Tùy thuộc vào hình học của hệ, đóng góp chính đến từ:\n1. Ma sát khô – mômen $M = \\alpha I = \\mathrm{const}$;\n2. Ma sát nhớt tuyến tính – mômen $M = \\beta I\\omega$, $\\beta = \\mathrm{const}$;\n3. Ma sát nhớt bậc hai – mômen $M = \\gamma I\\omega^2$, $\\gamma = \\mathrm{const}$.\n\nỞ đây $I$ là mômen quán tính của hệ. Thay cho mômen quán tính của hệ và tốc độ của viên bi, đưa vào các tham số $\\varepsilon = \\frac{ml^2}{I}$ và $\\omega_0 = \\frac{v}{l}$. Trong mọi ý của phần **C**, các va chạm là xuyên tâm và đàn hồi. Biểu diễn mọi kết quả trong các ý **C1–C3** theo $\\varepsilon$ và $\\omega_0$.",
+  "Tìm các giá trị của tham số $\\alpha$ mà với chúng hệ ở chế độ ma sát khô sẽ tiếp tục chuyển động mãi mãi sau va chạm đầu tiên với một viên bi.",
+  "Tìm các giá trị của tham số $\\beta$ mà với chúng hệ ở chế độ ma sát nhớt tuyến tính sẽ tiếp tục chuyển động mãi mãi sau va chạm đầu tiên với một viên bi.",
+  "Tìm các giá trị của tham số $\\gamma$ mà với chúng hệ ở chế độ ma sát nhớt bậc hai sẽ tiếp tục chuyển động mãi mãi sau va chạm đầu tiên với một viên bi.",
+  "Bây giờ ta chuyển trực tiếp sang tính chính xác các tốc độ góc trung bình ổn định trong mỗi chế độ trong ba chế độ. Để làm điều này, cùng với phương trình va chạm với viên bi, cần giải phương trình chuyển động tự do của hệ và tìm các điểm dừng.",
+  "Tìm tốc độ góc trung bình theo chu kì ở trạng thái ổn định của hệ $\\overline{\\omega}_1$ trong chế độ ma sát khô. Biểu diễn kết quả theo $\\varepsilon$, $\\alpha$ và $\\omega_0$.",
+  "Biểu diễn các kết quả trong các ý **C5** và **C6** theo $\\varepsilon$, $\\beta$ và $\\omega_0$.",
+  "Tìm giá trị dừng của tốc độ góc $\\omega_2^\\uparrow$ của hệ ngay sau mỗi va chạm liên tiếp với viên bi trong chế độ ma sát nhớt tuyến tính.",
+  "Tìm tốc độ góc trung bình theo chu kì ở trạng thái ổn định của hệ $\\overline{\\omega}_2$ trong chế độ ma sát nhớt tuyến tính.",
+  "Biểu diễn các kết quả trong các ý **C7** và **C8** theo $\\varepsilon$, $\\gamma$ và $\\omega_0$.",
+  "Tìm giá trị dừng của tốc độ góc $\\omega_3^\\uparrow$ của hệ ngay sau mỗi va chạm liên tiếp với viên bi trong chế độ ma sát nhớt bậc hai.",
+  "Tìm tốc độ góc trung bình theo chu kì ở trạng thái ổn định của hệ $\\overline{\\omega}_3$ trong chế độ ma sát nhớt bậc hai."
+ ]
+}

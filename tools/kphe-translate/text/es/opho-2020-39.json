@@ -1,0 +1,5 @@
+{
+ "39": [
+  "Considere un cilindro conductor largo y uniforme. Primero, dividimos el cilindro en tercios y quitamos el tercio central. Después, realizamos los mismos pasos con los dos cilindros restantes. De nuevo, realizamos los mismos pasos con los cuatro cilindros restantes, y así sucesivamente hasta que hay 2048 cilindros.\n\nLuego conectamos los terminales del cilindro a una batería y medimos la capacidad efectiva, que resulta ser $C_1$. Si seguimos quitando cilindros, la capacidad alcanzará un valor asintótico $C_0$. ¿Cuánto vale $C_1/C_0$?\n\nPuede suponer que cada disco cilíndrico es lo bastante ancho como para considerarlo una placa infinita, de modo que el radio $R$ de los cilindros es mucho mayor que la distancia $d$ entre dos cilindros consecutivos cualesquiera.\n{{fig:fig39}}\n\nNota: el diagrama no está a escala."
+ ]
+}

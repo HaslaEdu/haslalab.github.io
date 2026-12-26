@@ -1,0 +1,31 @@
+{
+ "1": [
+  "Tinjau sistem mekanik yang ditunjukkan pada gambar. Dua bola $A$ dan $B$ yang berukuran kecil, masing-masing bermassa $m$, dipasang tetap di ujung-ujung batang homogen dengan panjang $2l$ dan massa $4m$, yang bagian tengahnya dipasang tegak lurus pada sebuah poros horizontal. Di atas posisi awal bola $A$, di mana batang horizontal dan diam, terdapat sebuah terowongan vertikal yang dari dalamnya, pada saat-saat yang dipilih secara khusus, keluar sebuah bola kecil bermassa $m$ yang bertumbukan dengan bola-bola pada batang dan membuat sistem berotasi terhadap poros. Kelajuan bola kecil sesaat sebelum tumbukan adalah $v$. Akibat tumbukan pertama, sistem memperoleh suatu kecepatan sudut $\\omega_1$. Ketika bola $B$ mencapai posisi yang semula ditempati bola $A$, $B$ bertumbukan dengan bola kecil yang baru, dan sistem memperoleh suatu kecepatan sudut $\\omega_2$, dan seterusnya. Pada semua bagian soal anggaplah semua tumbukan lenting. Abaikan ukuran bola-bola kecil maupun bola-bola pada batang.\n{{fig:fig1}}\n\n**Bagian A. Tumbukan sentral tanpa disipasi (2,0 poin)**\n\nPada bagian soal ini semua tumbukan bersifat sentral. Tidak ada disipasi dalam sistem.",
+  "Tentukan momen inersia sistem batang dan bola-bola terhadap sumbu rotasi. Nyatakan jawaban dalam $m$ dan $l$.",
+  "Nyatakan kecepatan sudut $\\omega_{i+1}$ sistem setelah tumbukan dengan bola kecil ke-$i + 1$ dalam $\\omega_i$, $v$ dan $l$.",
+  "Berapakah $\\omega_1$? Nyatakan jawaban dalam $v$ dan $l$.",
+  "Seperti yang dapat diduga, kecepatan sudut sistem yang berotasi seperti ini menuju suatu nilai konstan $\\omega^*$ ketika $i \\to \\infty$.",
+  "Nyatakan $\\omega^*$ dalam $v$ dan $l$.",
+  "Dengan menyelesaikan persamaan rekurensi yang diperoleh pada bagian **A1**, peroleh ungkapan eksplisit untuk $\\omega_i$. Nyatakan jawaban dalam $i$, $v$ dan $l$. Petunjuk: gunakan variabel $\\omega_i' = \\omega_i - v/l$.",
+  "Sekarang misalkan, sebagai ganti satu pasang bola, terdapat dua pasang bola yang dipasang pada batang-batang yang saling tegak lurus dan tegak lurus poros.",
+  "Berapakah nilai limit $\\omega^*$ untuk sistem seperti ini?",
+  "**Bagian B. Tumbukan tidak sentral tanpa disipasi (3,0 poin)**\n\nMari kita kembali ke sistem dengan satu pasang bola. Pada bagian soal ini dipelajari tumbukan tidak sentral bola-bola kecil dengan bola $A$ dan $B$. Tidak ada disipasi dalam sistem (termasuk tidak ada gesekan antara bola kecil dan bola-bola pada batang).\nCirikan tumbukan tidak sentral dengan parameter $k = b/r$, dengan $b < r$ adalah parameter tumbukan yang dengannya bola kecil menumbuk bola pada batang, dan $r \\ll l$ adalah jarak antara pusat bola kecil dan bola pada batang ketika keduanya bersentuhan (lihat gambar).\n{{fig:fig2}}",
+  "Untuk nilai parameter $k_0$ berapakah kecepatan bola kecil pertama sesaat setelah tumbukan dengan bola pada batang berarah horizontal?",
+  "Mulai sekarang ditinjau nilai parameter $k$ yang sembarang.",
+  "Nyatakan kecepatan sudut $\\omega_{i+1}$ sistem setelah tumbukan dengan bola kecil ke-$i + 1$ dalam $\\omega_i$, $v$, $l$ dan $k$.",
+  "Berapakah $\\omega_1$? Nyatakan jawaban dalam $v_0$, $l$ dan $k$.",
+  "Dengan menyelesaikan persamaan rekurensi yang diperoleh pada bagian **B2**, peroleh ungkapan eksplisit untuk $\\omega_i$. Nyatakan jawaban dalam $i$, $v$ dan $l$.",
+  "**Bagian C. Terinspirasi oleh Kotkin–Serbo (4,0 poin)**\n\nPada bagian soal ini dipelajari gerak sistem di bawah pengaruh *gesekan*. Akibat gesekan, pada sistem bekerja momen gaya $M$ yang merupakan suatu fungsi kecepatan sudut $\\omega$. Bergantung pada geometri sistem, kontribusi utama berasal dari:\n1. Gesekan kering – momen gaya $M = \\alpha I = \\mathrm{const}$;\n2. Gesekan viskos linear – momen gaya $M = \\beta I\\omega$, $\\beta = \\mathrm{const}$;\n3. Gesekan viskos kuadratik – momen gaya $M = \\gamma I\\omega^2$, $\\gamma = \\mathrm{const}$.\n\nDi sini $I$ adalah momen inersia sistem. Sebagai ganti momen inersia sistem dan kelajuan bola kecil, perkenalkan parameter $\\varepsilon = \\frac{ml^2}{I}$ dan $\\omega_0 = \\frac{v}{l}$. Pada semua butir bagian **C** tumbukan bersifat sentral dan lenting. Nyatakan semua jawaban pada butir **C1–C3** dalam $\\varepsilon$ dan $\\omega_0$.",
+  "Tentukan untuk nilai parameter $\\alpha$ berapa saja sistem dalam keadaan gesekan kering akan terus bergerak tanpa batas waktu setelah tumbukan pertama dengan bola kecil.",
+  "Tentukan untuk nilai parameter $\\beta$ berapa saja sistem dalam keadaan gesekan viskos linear akan terus bergerak tanpa batas waktu setelah tumbukan pertama dengan bola kecil.",
+  "Tentukan untuk nilai parameter $\\gamma$ berapa saja sistem dalam keadaan gesekan viskos kuadratik akan terus bergerak tanpa batas waktu setelah tumbukan pertama dengan bola kecil.",
+  "Sekarang mari kita langsung beralih ke perhitungan eksak kecepatan sudut rata-rata tunak pada masing-masing dari ketiga keadaan. Untuk itu, bersama dengan persamaan tumbukan dengan bola kecil, harus diselesaikan persamaan gerak bebas sistem dan ditentukan titik-titik stasionernya.",
+  "Tentukan kecepatan sudut sistem yang tunak dan dirata-ratakan selama satu periode $\\overline{\\omega}_1$ dalam keadaan gesekan kering. Nyatakan jawaban dalam $\\varepsilon$, $\\alpha$ dan $\\omega_0$.",
+  "Nyatakan jawaban pada butir **C5** dan **C6** dalam $\\varepsilon$, $\\beta$ dan $\\omega_0$.",
+  "Tentukan nilai stasioner kecepatan sudut $\\omega_2^\\uparrow$ sistem sesaat setelah setiap tumbukan berikutnya dengan bola kecil dalam keadaan gesekan viskos linear.",
+  "Tentukan kecepatan sudut sistem yang tunak dan dirata-ratakan selama satu periode $\\overline{\\omega}_2$ dalam keadaan gesekan viskos linear.",
+  "Nyatakan jawaban pada butir **C7** dan **C8** dalam $\\varepsilon$, $\\gamma$ dan $\\omega_0$.",
+  "Tentukan nilai stasioner kecepatan sudut $\\omega_3^\\uparrow$ sistem sesaat setelah setiap tumbukan berikutnya dengan bola kecil dalam keadaan gesekan viskos kuadratik.",
+  "Tentukan kecepatan sudut sistem yang tunak dan dirata-ratakan selama satu periode $\\overline{\\omega}_3$ dalam keadaan gesekan viskos kuadratik."
+ ]
+}

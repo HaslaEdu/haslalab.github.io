@@ -1,0 +1,17 @@
+{
+ "1": [
+  "Soliton là một sóng đơn độc bền vững về cấu trúc, lan truyền trong môi trường phi tuyến. Trong bài toán này, chúng ta sẽ thu được một số tính chất đặc trưng của các đối tượng này.\n\n**Phần A. Con lắc đơn**\n\nNghiệm của phương trình con lắc đơn (một vật nặng gắn trên thanh không trọng lượng trong trường đều) nói chung không biểu diễn được qua các hàm sơ cấp. Vì vậy, người ta thường xét các dao động nhỏ quanh vị trí cân bằng. Tuy nhiên, có một trường hợp đặc biệt, cụ thể là khi tại điểm thấp nhất vật nặng có tốc độ $v = \\sqrt{4gL}$ với chiều dài thanh là $L$. Trong trường hợp này, nghiệm có thể viết dưới dạng\n$$\\varphi(t) = a\\arctan e^{bt},$$\ntrong đó $\\varphi$ là góc giữa trục thẳng đứng và thanh (tại điểm thấp nhất $\\varphi = \\pi$, và thời điểm $t = 0$ ứng với lúc vật đi qua điểm thấp nhất).",
+  "Hãy biểu diễn các hằng số $a$ và $b$ theo $g$ và $l$.",
+  "**Phần B. Động lực học của soliton**\n\nXét một dây căng nằm ngang, dài và cứng, trên đó có hàn các nan giống hệt nhau, đặt thẳng đứng, cách đều nhau những khoảng $b$. Khối lượng của mỗi nan là $m$, khoảng cách từ khối tâm của nan đến dây là $d$, và momen quán tính đối với trục đi qua dây là $I$. Khi một nan bị xoay lệch so với nan bên cạnh một góc $\\Delta\\varphi$, dây tạo ra một momen xoắn $K\\Delta\\varphi$. Nếu các nan trên một nửa dây được xoay trọn một vòng, thì ở ranh giới sẽ hình thành một soliton (Hình 1). Có thể coi kích thước đặc trưng của soliton thỏa mãn $\\lambda \\gg b$. Vì vậy, giả sử tọa độ góc tại điểm $x$ được cho bởi một hàm liên tục $\\varphi(x, t)$ (các nan ở xa trên một nửa dây có tọa độ $\\varphi(-\\infty, t) = 2\\pi$, còn trên nửa kia $\\varphi(+\\infty, t) = 0$).\n{{fig:fig1}}",
+  "Hãy viết phương trình chuyển động cho $\\varphi(x, t)$.",
+  "Soliton có thể lan truyền với vận tốc không đổi $v$. Khi đó $\\varphi(x, t) = f(x \\pm vt)$ tùy theo chiều lan truyền.",
+  "Hãy vẽ phác đồ thị định tính của $\\varphi(x)$ đối với một soliton đứng yên.",
+  "Hãy tìm tốc độ cực đại $v_{cr}$ mà soliton như vậy có thể lan truyền.",
+  "Từ đây trở đi, bạn có thể dùng $v_{cr}$ trong các câu trả lời.",
+  "Giả sử kích thước đặc trưng của soliton khi vận tốc bằng không là $\\lambda_0$. Hãy tìm kích thước $\\lambda$ của soliton chuyển động với vận tốc $v$.",
+  "Giả sử năng lượng của soliton đứng yên là $E_0$. Hãy tìm năng lượng của soliton chuyển động với vận tốc $v$.\n\n*Chú ý:* Chọn mốc thế năng hấp dẫn bằng không tại mức của đường thẳng đi qua khối tâm của các nan nằm đủ xa soliton.",
+  "**Phần C. Tương tác giữa các soliton**\n\nCác kết quả thu được ở phần trước cho thấy soliton rất giống một hạt. Hơn nữa, ta có thể xét một phản soliton, có các nan bị xoắn theo chiều ngược lại. Ta sẽ nói rằng soliton như vậy có điện tích trái dấu.",
+  "Hãy cho biết các soliton đứng yên có điện tích trái dấu hút hay đẩy nhau.",
+  "Xét các soliton đứng yên có điện tích trái dấu, cách nhau một khoảng $R \\gg \\lambda$. Hãy ước lượng đặc điểm của lực tương tác giữa các soliton."
+ ]
+}

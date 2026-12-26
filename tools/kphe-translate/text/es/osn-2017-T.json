@@ -1,0 +1,38 @@
+{
+ "1": [
+  "Un disco circular (masa $M$, radio $a$) cuelga de una bisagra horizontal sin rozamiento / eje de simetría que pasa por el centro $O$ del disco (vea la figura). Un escarabajo $K$ de masa $m$ camina a lo largo del borde del disco con rapidez constante $u$. Primero el disco se mantiene en reposo y luego se suelta en el instante en que el escarabajo está en el punto más bajo del borde. Determine la rapidez mínima $u$ necesaria para que el escarabajo llegue finalmente al punto más alto del borde.\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Una esquina está formada por una pared y un suelo que forman un ángulo $\\theta$, como se muestra en la figura siguiente. Una pesa (mancuerna) está formada por dos esferas idénticas de masa $m$ unidas por una barra sin masa de longitud $d$. La pesa se coloca como en la figura y está en equilibrio. La aceleración de la gravedad es $g$; trate las esferas como partículas puntuales. Desprecie todas las fuerzas de rozamiento.\n{{fig:fig2}}\n\nDetermine:",
+  "$\\sin\\theta$ en función de $\\delta = r_c/d$;",
+  "$\\sin\\theta$ para el caso $\\delta = r_c/d$;",
+  "el módulo de cada fuerza que ejerce la pesa sobre la pared y sobre el suelo (en función de $\\delta, m$ y $g$);",
+  "el tipo de equilibrio del sistema de la pesa."
+ ],
+ "3": [
+  "Considere una rueda maciza de masa $M$, radio $a$ y momento de inercia $I$ respecto al eje de la rueda que pasa por su centro de masa (vea la figura). La rueda gira alrededor de su eje con rapidez angular constante $\\omega_0$ y luego se suelta, en posición vertical, sobre un suelo horizontal, de modo que desliza durante un tiempo $\\tau$ y luego empieza a rodar sin deslizar. El coeficiente de rozamiento entre la rueda y el suelo es $\\mu$.\n{{fig:fig3}}",
+  "Determine $\\tau$ y la velocidad $v$ del centro de masa de la rueda cuando rueda. Esboce las gráficas de la fuerza que actúa $F$, de la velocidad $v$ y de la velocidad angular $\\omega$ en función del tiempo $t$.",
+  "Suponga que la rueda del apartado (a) tiene, además de la rapidez angular $\\omega_0$, una rapidez inicial del centro de masa $v_0$, de modo que empieza a rodar sin deslizar exactamente en $t = \\tau$. Determine este $\\tau$ y la rapidez del centro de masa $v(\\tau)$. Calcule la energía cinética perdida al vencer el rozamiento hasta que deja de deslizar.",
+  "Ahora considere la rueda del apartado (a) con rapidez inicial del centro de masa $v_0$ y rapidez angular $-\\omega_0$. En este caso la rueda primero desliza durante un tiempo $\\tau$ y luego rueda sin deslizar. Determine este $\\tau$ y la rapidez del centro de masa $v(\\tau)$."
+ ],
+ "4": [
+  "Un planeta de masa $m$ orbita alrededor del Sol, de masa $M$. Una nube de polvo de densidad $\\rho$ está distribuida uniformemente por el espacio, incluso entre el planeta y el Sol. La constante de gravitación universal es $G$, y pueden despreciarse los efectos del rozamiento y de los choques entre las partículas de polvo y el planeta.\n{{fig:fig4a}}",
+  "Demuestre que la nube de polvo añade a la fuerza gravitatoria del planeta hacia el Sol una fuerza proporcional a la distancia planeta–Sol $r$, de la forma $F' = kmr$. Determine la constante $k$.",
+  "Considere el caso en que el planeta se mueve con momento angular constante $L$. $L$ es también el momento angular cuando el planeta se mueve en una circunferencia de radio $r_0$. Determine la ecuación radial del movimiento del planeta que relaciona $r_0, L, G, M, m$ y $k$.",
+  "Determine el período de revolución del planeta alrededor del Sol, suponiendo una órbita circular. Exprese la respuesta en función de $L, m$ y $r_0$.",
+  "En cierto momento el planeta sufre un pequeño desplazamiento radial, de modo que su órbita se perturba. Demuestre que el planeta realiza una oscilación armónica simple en la dirección radial.",
+  "Suponga que $F'$ es pequeña comparada con la atracción del Sol. Demuestre que la órbita del planeta es una \"elipse con precesión\".\nSugerencia: una elipse con precesión es un movimiento cuya forma básica es una elipse, pero cuyo eje además gira (vea la figura siguiente). No necesita usar la ecuación de una elipse para resolver esta pregunta.\n{{fig:fig4e}}",
+  "Halle el tiempo necesario para que el planeta vuelva por primera vez a su punto original (el punto anterior al desplazamiento). Exprese la respuesta en función de $L, m, k$ y $r_0, g$.",
+  "¿El eje de la elipse en el movimiento de elipse con precesión gira en el mismo sentido que la velocidad angular del planeta o en sentido contrario? Explique."
+ ],
+ "5": [
+  "Una esfera maciza de radio $R$ tiene una carga total $Q$ con densidad de carga uniforme. Un electrón de carga $-e$ y masa $m$ se mueve libremente dentro y fuera de la esfera. El electrón se mueve en una órbita circular a una distancia $r$ del centro de la esfera. En su movimiento el electrón es acelerado por la fuerza centrípeta, por lo que emite una radiación $P$, que puede escribirse como\n$$P = C\\xi a^n$$\ndonde $C$ es una constante adimensional de valor $C = 1/6\\pi$, $\\xi$ es una constante física que es función de la carga $Q$, de la velocidad de la luz $c$ y de la permitividad del vacío $\\varepsilon_o$, $a$ es la aceleración de la carga y $n$ es una constante adimensional. Esta ecuación se conoce como fórmula de Larmor.\n{{fig:fig5}}\n\nPrimero, desprecie la radiación en las preguntas siguientes.",
+  "Tome $r < R$; determine el período $T$ del movimiento orbital del electrón (en función de $r, R, Q, e, m$ y $\\varepsilon_o$).",
+  "Tome $r > R$; determine el período $T$ del movimiento orbital del electrón (en función de $r, R, Q, e, m$ y $\\varepsilon_o$).",
+  "Suponga que el electrón está en reposo en $r = 2R$; determine la rapidez del electrón cuando pasa por el centro de la esfera cargada (en función de $R, Q, e, m$ y $\\varepsilon_o$).\n\nAhora la radiación no se desprecia.",
+  "Determine la expresión $\\xi(q, c, \\varepsilon_0)$ y $n$, y luego la fórmula de Larmor $P$ anterior (en función de $R, Q, e, m$ y $\\varepsilon_o$).\n\nSuponga que después de radiar la órbita sigue siendo circular y su radio cambia en $|\\Delta r| \\ll r$.",
+  "Tome [r] $< R$; determine el cambio del radio orbital $\\Delta r$ en una órbita (en función de $r, R, Q, e, m, \\varepsilon_o$ y $c$).",
+  "Tome [r] $> R$; determine el cambio del radio orbital $\\Delta r$ en una órbita (en función de $r, R, Q, e, m, \\varepsilon_o$ y $c$).",
+  "Determine el tiempo necesario para que el electrón caiga de la órbita $r = R$ a la órbita $r = R/2$."
+ ]
+}

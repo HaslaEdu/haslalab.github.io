@@ -1,0 +1,10 @@
+{
+ "T1": [
+  "In dieser Aufgabe untersuchen wir ein vereinfachtes Modell von Feststoffraketen-Boostern (SRBs). SRBs ergänzen Flüssigkeitsraketen und liefern beim Start einen enormen Schub auf Kosten eines geringeren spezifischen Impulses. Sie sind recht einfach aufgebaut – ein Rohr mit festem Treibstoff und einem zentralen Hohlraum, der als Brennkammer dient. Während der feste Treibstoff abbrennt (deflagriert), werden Gase durch eine Düse aus der Brennkammer gedrückt, was Schub erzeugt. Wünschenswert ist eine Brennkammerform, die konstanten Schub liefert (um die strukturelle Belastung des Raumfahrzeugs zu verringern) und außerdem konstanten Innendruck und konstante Innentemperatur hat (um die Belastung des SRB zu verringern). Unten ist ein Diagramm zusammen mit einer typischen Form der Brennkammer gezeigt.\n{{fig:fig1}}\n\n**Daten:**\nAbbrandgeschwindigkeit der Treibstoffoberfläche: $v = 9\\times 10^{-3}\\ \\mathrm{m/s}$\nLänge der Brennkammer: $l = 45\\ \\mathrm{m}$\nRadius der Brennkammer: $r_0 = 0.6\\ \\mathrm{m}$\nDichte des Treibstoffs: $\\rho = 1500\\ \\mathrm{kg/m^3}$\nMolare Masse des Abgases: $M = 0.040\\ \\mathrm{kg/mol}$\nTemperatur in der Kammer: $T = 4000\\ \\mathrm{K}$\nUniverselle Gaskonstante: $R = 8.31\\ \\mathrm{J/(mol\\cdot K)}$",
+  "Bestimme die Abbrandrate des Treibstoffs (in $\\mathrm{kg/s}$) als Funktion der Zeit für die folgenden Brennkammerformen. Nimm an, dass die Brennkammer nie die Wände des SRB erreicht.\n{{fig:fig1b}}",
+  "Beantworte die folgenden Fragen für Form i.",
+  "Berechne den Schub als Funktion der Zeit. Nimm an, dass Temperatur und Druck in der Kammer konstant bleiben und die Dichte des Gases $\\rho_g$ ist.",
+  "Ist die Annahme konstanter Innenbedingungen für diese Form gerechtfertigt?",
+  "Nimm nun an, dass die Temperatur konstant ist, sich der Druck aber ändert. Schätze den Druck in der Kammer als Funktion der Zeit bis auf einen Faktor 2 genau ab."
+ ]
+}

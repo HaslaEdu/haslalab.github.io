@@ -1,0 +1,32 @@
+{
+ "1": [
+  "Una bola de masa $m$, radio $a$ y momento de inercia $\\frac{2}{5}ma^2$ rueda desde su posición inicial en lo alto de un cilindro de radio $b$. La bola $m$ está inicialmente en reposo en lo alto del cilindro. El cilindro está fijo y no puede moverse (véase la figura de abajo). El coeficiente de rozamiento entre las superficies de la bola y del cilindro es $\\mu$.",
+  "Determina el ángulo $\\theta_{max}$ en el que la bola empieza a separarse del cilindro.",
+  "¿Cuál es la velocidad del centro de masas de la bola en el momento en que se separa del cilindro?\n{{fig:fig1}}"
+ ],
+ "2": [
+  "Una bola de masa $M$ se mueve con velocidad $V_0$ sobre un plano horizontal liso y choca por primera vez con un sistema de dos bolas idénticas. Cada una de las bolas idénticas tiene masa $m = 2\\ \\mathrm{kg}$, y están unidas por un resorte sin masa de constante elástica $k = 1\\ \\mathrm{N/m}$ (véase la figura de abajo). Ten en cuenta que el choque es central y elástico y dura solo un instante.\n{{fig:fig2}}",
+  "Determina el valor mínimo de $M$ para el cual la bola $M$ puede chocar con el sistema de dos bolas por segunda vez.",
+  "¿Cuánto dura el intervalo de tiempo entre los dos choques?"
+ ],
+ "3": [
+  "Considera un sistema de dos cuerpos homogéneos formado por un bloque de masa $m$ y un plano inclinado de masa $M$, como en la figura de abajo.\n{{fig:fig3}}\n\nEl bloque, de altura $t$ y anchura $l$, se coloca sobre el plano inclinado rugoso de inclinación $\\theta$, con coeficientes de rozamiento $\\mu_s$ y $\\mu_k$. A continuación se empuja el plano inclinado con una fuerza horizontal $F$. Si el suelo es liso, determina la condición sobre $F$ (en función de $m, M, \\theta$ y $\\mu$) para que el bloque **se mueva junto** con el plano inclinado y **no ruede**.\n\n(Pista: toma el caso en el que la fuerza ficticia actúa solo en el centro de masas del bloque y el bloque tiene una aceleración $a$ respecto al suelo.)"
+ ],
+ "4": [
+  "Un bumerán consta de cuatro alas dispuestas como un signo más «+» (véase la figura de abajo). Se juega lanzándolo de manera que vuelva al lugar desde el que se lanzó. Durante el vuelo, el bumerán gira alrededor de su centro en un plano vertical y describe una revolución alrededor de un punto en un plano horizontal.\n{{fig:fig4}}\n\nCada ala tiene longitud $b$ y masa $M/4$ (se desprecia la longitud de los brazos de las alas). La sección transversal de un ala del bumerán es como la de un ala de avión, por lo que puede producir una fuerza (llamémosla fuerza de sustentación) perpendicular al plano del ala (véase la figura). Sea $F$ la fuerza de sustentación sobre un ala. Supón que el módulo de la fuerza de sustentación por unidad de longitud que actúa en un punto situado a una distancia $r$ del centro del bumerán (véase la figura) en el instante $t$ viene dado por\n$$\\frac{F}{b} \\equiv f(r,t) = c\\,v_t(r,t)$$\ndonde $v_t(r,t)$ es la velocidad tangencial de ese punto y $c$ es la constante aerodinámica del ala. El bumerán se lanza con velocidad horizontal $V$ y gira alrededor de su centro con $\\omega$. (Nota: desprecia la gravedad y el rozamiento; el momento de inercia de una varilla respecto a su extremo es $I = mL^2/3$, donde $m$ y $L$ son la masa y la longitud de la varilla. Si usas un sistema de coordenadas, elige el eje $z$ como eje vertical.) Calcula:",
+  "El módulo de $v_t(r,t)$ de un punto de una de las alas.",
+  "El módulo de la fuerza de sustentación total que actúa sobre el bumerán.",
+  "El módulo del momento de fuerza total respecto al centro del bumerán.",
+  "El módulo del momento angular del bumerán respecto a su centro.",
+  "El módulo de la velocidad angular de revolución del bumerán.",
+  "El radio de revolución del bumerán.",
+  "La velocidad $V$ en función de $\\omega$ y $b$."
+ ],
+ "5": [
+  "Un condensador cilíndrico se conecta a una fuente de tensión continua $V$ y después se sumerge por un extremo en la superficie del agua. Entonces el agua sube por el interior del cilindro hasta una altura $h$ (véase la sección transversal al lado). Aquí pueden despreciarse los efectos capilares.\n{{fig:fig5}}\n\nLa separación $d$ entre los electrodos del condensador es mucho menor que el radio medio del cilindro ($R$). La longitud del condensador cilíndrico es $\\ell$. La permitividad y la densidad del agua pueden escribirse como $\\varepsilon$ y $\\rho$, respectivamente.",
+  "Usando la aproximación de que $d$ es pequeña en comparación con $R$, halla la capacidad del condensador antes de que suba el agua.",
+  "Cuando el condensador está conectado a la misma tensión y antes de que suba el agua, calcula la energía almacenada en el condensador en función de la tensión, la longitud del cilindro, el radio medio del cilindro y la separación entre los dos electrodos.",
+  "En función de la altura del agua $h$ y de las demás variables conocidas, halla la capacidad del condensador después de que haya subido el agua.",
+  "Usando el método de la energía mínima e incluyendo la gravedad, halla la altura $h$."
+ ]
+}

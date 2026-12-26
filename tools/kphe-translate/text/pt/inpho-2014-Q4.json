@@ -1,0 +1,10 @@
+{
+ "4": [
+  "É bem sabido que a temperatura de um cômodo fechado aumenta se uma geladeira for ligada dentro dele. Um compartimento de geladeira ajustado para a temperatura $T_C$ é ligado dentro de uma cabana em Leh (Ladakh). A atmosfera (fora da cabana) pode ser considerada um vasto reservatório à temperatura constante $T_O$. As paredes da cabana e do compartimento da geladeira são condutoras. A temperatura do compartimento da geladeira é mantida em $T_C$ com a ajuda de um motor compressor. Explicamos o funcionamento do motor da geladeira e o fluxo de calor com a ajuda da figura correspondente.\n{{fig:fig4}}\n\nO quadrado maior é o compartimento da geladeira, no qual entra, vindo do cômodo, um vazamento de calor por unidade de tempo $Q_C$. O mesmo calor por unidade de tempo $Q_C$ é bombeado para fora dele pelo motor (também chamado compressor e indicado pelo quadrado menor em traço grosso). O compressor realiza trabalho $W$ e rejeita para a cabana um calor por unidade de tempo $Q_H$. As condutâncias térmicas (em watts por kelvin) das paredes do compartimento e da cabana são, respectivamente, $K_C$ e $K_H$. Após um longo tempo, verifica-se que a temperatura da cabana é $T_H$. O compressor funciona como uma máquina de Carnot reversa e não participa do processo de condução de calor.",
+  "Escreva a lei da condução de calor para as paredes da cabana e do compartimento da geladeira.",
+  "Definimos as grandezas adimensionais $k = K_H/K_C$, $h = T_H/T_O$ e $c = T_C/T_O$. Expresse $h$ em função de $c$ e $k$.",
+  "Calcule a temperatura estável $T_H$, dados $T_O = 280.0\\ \\mathrm{K}$, $T_C = 252.0\\ \\mathrm{K}$ e $k = 0.90$.",
+  "Agora, outra geladeira idêntica é colocada dentro da cabana. $T_C$ e $T_O$ não mudam, mas $T_H$, a temperatura da cabana, passa a ser $T_H'$. Escreva as leis da condução de calor para a cabana e para um dos dois compartimentos de geladeira idênticos.",
+  "Suponha que as grandezas adimensionais $k$ e $c$ não mudem. Seja $h' = T_H'/T_O$. Obtenha uma expressão para $h'$."
+ ]
+}

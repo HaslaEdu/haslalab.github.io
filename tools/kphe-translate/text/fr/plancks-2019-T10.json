@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Dans ce problème, on étudie la congélation de l'eau d'un lac. Lorsque la température baisse suffisamment, l'eau commence à geler et nous souhaitons étudier l'épaisseur de la glace au cours du temps.\nL'épaisseur de la glace est contrôlée par la vitesse à laquelle le flux de chaleur à travers la glace évacue la chaleur latente libérée lors de la congélation. Comme premier modèle, on suppose que le lac est d'étendue infinie et occupe la région $0 \\le x < \\infty$, la surface étant en $x = 0$. On suppose aussi que l'eau du lac est à la température de congélation $T_m$ et que la distribution de température dans la glace est linéaire. La température à la surface est constante, égale à $T_0$. À l'instant $t$, le front de congélation se trouve à une distance $X(t)$.",
+  "Obtenir une expression du taux de libération de chaleur latente lors de la transition liquide-solide.",
+  "Utiliser la loi de la conduction thermique pour obtenir une expression du flux de chaleur à travers la glace.",
+  "En déduire que la position du front de congélation est donnée par\n$$X(t) = \\sqrt{2Kt} \\tag{18}$$\net trouver une formule pour la constante $K$.",
+  "Il existe une solution analytique pour ce modèle\n$$X(t) = 2\\lambda\\sqrt{\\alpha t}$$\noù $\\alpha = \\frac{k}{\\rho c}$ et $\\lambda$ est la solution de l'équation transcendante\n$$\\lambda e^{\\lambda^2}\\mathrm{erf}(\\lambda) = \\frac{c(T_m - T_0)}{L\\sqrt\\pi}$$\navec\n$$\\mathrm{erf}(x) = \\frac{2}{\\sqrt\\pi}\\int_0^x e^{-u^2}du$$",
+  "Utiliser une approximation au premier ordre pour trouver une expression de $\\lambda^2$ et montrer que celle-ci conduit également à l'approximation (18).",
+  "Ce problème est posé dans le cadre de la congélation de l'eau ; dans quelle mesure serait-il adapté comme premier modèle de la solidification de l'acier fondu ?",
+  "**Paramètres**\n$k$ Conductivité thermique, $\\mathrm{W\\,m^{-1}K^{-1}}$\n$L$ Chaleur latente massique de fusion, $\\mathrm{J\\,kg^{-1}}$\n$\\rho$ Masse volumique, $\\mathrm{kg\\,m^{-3}}$\n$c$ Capacité thermique massique, $\\mathrm{J\\,kg^{-1}K^{-1}}$\n\n| Valeurs (en unités SI | glace | acier |\n| --- | --- | --- |\n| $T_m$ | $273$ | $1650$ |\n| $\\rho$ | $900$ | $7900$ |\n| $L$ | $3.3\\cdot 10^5$ | $2.7\\cdot 10^5$ |\n| $c$ | $2100$ | $450$ |\n| $k$ | $2.2$ | $40$ |"
+ ]
+}

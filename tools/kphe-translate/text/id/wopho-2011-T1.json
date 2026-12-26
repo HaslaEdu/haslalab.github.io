@@ -1,0 +1,20 @@
+{
+ "T1": [
+  "Salah satu cara energi mekanik hilang selama tumbukan antara dua benda padat adalah melalui gelombang akustik yang merambat di dalam kedua benda. Meskipun situasi sebenarnya cukup rumit, dalam soal ini situasi tersebut dimodelkan secara sederhana. Pertama, anggap setiap batang padat sebagai pegas dengan panjang tak teregang $L_l$ dan $L_r$. Hasil kali konstanta pegas dengan panjang pegas berturut-turut adalah $K_l$ dan $K_r$. Rapat massa (massa per satuan panjang) pegas adalah $\\rho_l$ dan $\\rho_r$. Indeks $l$ dan $r$ menyatakan pegas kiri dan pegas kanan.\\n\\nPegas kiri bergerak dengan kecepatan $+v_0/2$, sedangkan pegas kanan bergerak dalam arah berlawanan dengan kecepatan $-v_0/2$. Mula-mula setiap pegas dalam keadaan rileks. Pada $t = 0$, kedua pegas bertumbukan di $x = 0$. Simpangan setiap titik pada pegas dinyatakan oleh fungsi $y(x,t)$ sehingga $x + y(x,t)$ menyatakan posisi titik tersebut pada saat $t$; titik ini berada di $x$ ketika $t = 0$.",
+  "Turunkan persamaan gelombang pada pegas dan tuliskan cepat rambat gelombangnya.",
+  "Solusi umum persamaan gelombang diberikan oleh $y(x,t) = \\psi(ct - x) + \\phi(ct + x)$, dengan $c$ adalah cepat rambat gelombang. Bentuk $\\psi$ dan $\\phi$ ditentukan dari syarat batas.",
+  "Tuliskan syarat batas di $x = 0$, $x = -L_l$, dan $x = L_r$.",
+  "Tuliskan fungsi $y(x,t)$ sebelum tumbukan ($t \\le 0$), yaitu $y_{0,l}(x,t)$ dan $y_{0,r}(x,t)$.",
+  "Pada $t = 0$, sebuah gelombang akustik mulai merambat di kedua pegas menjauhi titik tumbukan $x = 0$. Dinamika sistem dianalisis menggunakan diagram ruang-waktu seperti ditunjukkan pada Gambar 1. Sumbu horizontal menyatakan waktu, dan sumbu vertikal menyatakan posisi titik-titik pada pegas. Setiap garis pada diagram menyatakan sebuah muka gelombang akustik yang muncul setiap kali suatu muka gelombang tiba di batas.\\n\\nSebagai contoh, garis AB menyatakan muka gelombang yang muncul dari tumbukan di titik A ($x = 0$). Gelombang yang merambat di pegas kiri dan kanan diberikan oleh fungsi $f_l(c_l t + x)$ dan $f_r(c_r t - x)$, dengan $c_l$ dan $c_r$ berturut-turut adalah cepat rambat gelombang di pegas kiri dan kanan. Diagram ruang-waktu menunjukkan bahwa dalam soal ini $L_l/c_l > L_r/c_r$. Ketika muka gelombang $f_r(c_r t - x)$ tiba di titik B, muncul gelombang pantul baru, $g_r(c_r t + x)$. Peristiwa yang sama juga terjadi di pegas kiri pada titik C.\\n\\nKembali ke pegas kanan, ketika muka gelombang $g_r(c_r t + x)$ tiba di ujung pegas ($x = 0$, di titik D pada diagram), dihasilkan gelombang pantul baru $h_r(c_r t - x)$ dan gelombang transmisi baru $h_l(c_l t + x)$. Fenomena ini selalu terjadi ketika suatu muka gelombang tiba di batas; dihasilkan gelombang pantul baru, atau gelombang pantul dan gelombang transmisi baru.",
+  "Tuliskan fungsi gelombang $y(x,t)$ di daerah I, II, III, IV, V, VI, dan VII dalam $y_0$, $f_r$, $f_l$, $g_r$, $h_r$, dan $h_l$.\\n{{fig:fig1}}",
+  "Dengan menggunakan syarat batas, tentukan bentuk $f_r(c_r t - x)$ dan $f_l(c_l t + x)$ dalam besaran-besaran sifat pegas dan kecepatan awal.",
+  "Tentukan kecepatan titik kontak ($x = 0$) sesaat setelah tumbukan.",
+  "Dengan menggunakan syarat batas, tentukan bentuk $g_r(c_r t + x)$ dalam besaran-besaran sifat pegas dan kecepatan awal.",
+  "Sekarang tinjau kasus ketika kedua pegas identik kecuali panjangnya. Dalam kasus ini, $\\rho_l = \\rho_r = \\rho$, $K_l = K_r = K$. Ambil $L_r < L_l$.",
+  "Tentukan $y(x,t)$ di daerah III dan IV. Gambarkan grafik $y(x)$ pada $t = 0.4\\frac{L}{c}$. Untuk menggambar grafik, Anda boleh menggunakan $L_r = 0.6L$, $L_l = L$, dan $v_0 = 0.5c$.",
+  "Tentukan $y(x,t)$ di daerah V. Gambarkan grafik $y(x)$ pada $t = 0.8\\frac{L}{c}$; gunakan $L_r$, $L_l$, dan $v_0$ yang sama seperti pada pertanyaan sebelumnya.",
+  "Kapan kedua pegas akan terpisah? Gambarkan grafik $y(x)$; gunakan $L_r$, $L_l$, dan $v_0$ yang sama seperti pada pertanyaan sebelumnya.",
+  "Hitunglah koefisien restitusi $e$ antara kedua pegas.",
+  "Hitunglah perbandingan energi kinetik translasi pegas setelah tumbukan terhadap energi kinetik sebelum tumbukan."
+ ]
+}

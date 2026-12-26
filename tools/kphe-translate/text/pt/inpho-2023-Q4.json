@@ -1,0 +1,12 @@
+{
+ "4": [
+  "Considere uma haste fina, vertical, infinita e fixa (mostrada em vermelho na figura abaixo), com densidade linear de carga $\\lambda$, ao longo do eixo $z$ passando pela origem (veja a figura abaixo). Um anel uniformemente carregado, de carga total $Q$, massa $M$ e raio $a$, é colocado com o centro na origem, no plano $x$-$y$. O ponto P é um ponto arbitrário do anel. A projeção do ponto P no plano $x$-$y$ forma um ângulo $\\theta$ com o eixo $x$, medido no sentido anti-horário quando visto de cima.\n\nAo anel é dada agora uma velocidade angular inicial $\\omega_0$ em torno do eixo $x$. Definimos o ângulo $\\alpha$ que o plano do anel forma com o plano $x$-$y$. Isso é ilustrado pelo segmento de reta AB traçado no plano do anel. Inicialmente $\\alpha = 0$. Ignore a gravidade.\n{{fig:fig4}}\n\nA seguinte derivada pode ser útil\n\n$$D = \\frac{d}{d\\theta}\\left[\\tan^{-1}(q\\tan\\theta)\\right] = \\frac{1}{1+(q\\tan\\theta)^2}\\left[q(\\sec^2\\theta)\\right] \\tag{4.1}$$",
+  "Escreva uma expressão para o campo elétrico ($\\vec{E}_0$) produzido pela haste infinita em um ponto do anel quando $\\alpha=0$, em termos de $x, y$ e $\\theta$ e de grandezas relacionadas.",
+  "Em certo instante o anel forma um ângulo $\\alpha$. Deduza uma expressão para o campo elétrico $\\vec{E}$ produzido pela haste infinita em um ponto do anel em termos de $\\theta$ e $\\alpha$.",
+  "Encontre a força resultante $\\vec{F}$ que atua sobre o anel.",
+  "Encontre o torque resultante $\\vec{\\tau}$ que atua sobre o anel somente em termos de $\\alpha$ e das constantes. Esboce qualitativamente o gráfico do torque em função de $\\alpha$.",
+  "Suponha que o anel esteja em equilíbrio em torno de $\\alpha = 0$. Deduza uma expressão para o período $T$ das pequenas oscilações do anel em termos de $\\lambda$ e $Q$. Considere $\\lambda = 0.1\\ \\mu\\mathrm{C/m}$, $Q = 2.0\\ \\mu\\mathrm{C}$, $M = 50.0\\ \\mathrm{g}$, raio $a = 5.0\\ \\mathrm{cm}$ e $\\omega_0 = 1.0\\ \\mathrm{rad/s}$. Calcule $T$.",
+  "Encontre uma expressão para a energia potencial $U$ do anel em termos de $\\alpha$. Esboce qualitativamente o gráfico de $U$ em função de $\\alpha$. Considere o zero da energia potencial em $\\alpha = 0$.",
+  "Obtenha a expressão do valor máximo de $\\alpha$ ($\\alpha_{\\max}$) em termos de $\\omega_0$. Calcule $\\alpha_{\\max}$."
+ ]
+}

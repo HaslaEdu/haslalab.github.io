@@ -1,0 +1,10 @@
+{
+ "7": [
+  "En este problema estudiamos un proyecto de viaje a Marte. En la primera etapa, la nave espacial enciende los motores cohete y adquiere una velocidad inicial $v_0$. Puede suponer que durante la primera etapa la altura de la nave (sobre la superficie de la Tierra) sigue siendo mucho menor que el radio de la Tierra $R_0 = 6400\\ \\mathrm{km}$. En la segunda etapa, la nave realiza un movimiento balístico en el campo gravitatorio de la Tierra, hasta alcanzar una altura mucho mayor que el radio de la Tierra $R_0$, pero mucho menor que el radio orbital de la Tierra, $R_e = 1.5\\cdot 10^8\\ \\mathrm{km}$.",
+  "Halle la relación entre la velocidad residual $v_1$ (respecto de la Tierra) al final de la segunda etapa y las magnitudes $v_0$, $R_0$ y la aceleración de caída libre en la superficie de la Tierra $g$ (para las preguntas siguientes puede usar el valor numérico $g\\approx 9.8\\ \\mathrm{m/s^2}$).\n\nEn la tercera etapa, la nave realiza un movimiento balístico en el campo gravitatorio del Sol, hasta llegar a las inmediaciones de Marte. La trayectoria se elige minimizando la velocidad residual de lanzamiento $v_1$ (necesaria para llegar a Marte).",
+  "Dibuje esquemáticamente la trayectoria.",
+  "Halle el tiempo de vuelo $T$. Puede usar los siguientes datos numéricos: la velocidad orbital de la Tierra $v_e = 30\\ \\mathrm{km/s}$ y el radio orbital de Marte $R_m = 2.3\\cdot 10^8\\ \\mathrm{km}$.",
+  "Halle la velocidad de lanzamiento $v_0$ considerada anteriormente y la velocidad final $v_t$ de la nave (es decir, al final de la tercera etapa) respecto de Marte.",
+  "La masa de combustible necesaria $M$ puede hallarse con la fórmula $v = u\\ln[(M + m)/m]$, donde $u$ es la velocidad del gas a la salida del motor (respecto de la nave) y $m$ es la masa útil de la nave (cuando se ha agotado todo el combustible). Puede suponer $m\\ll M$ y usar el valor numérico $u = 1\\ \\mathrm{km/s}$. Halle cuánto más combustible se necesita para el vuelo a Marte en comparación con simplemente escapar del campo gravitatorio de la Tierra, si la masa útil de la nave es la misma en ambos casos."
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "3": [
+  "Un gas de electrones en 2D (2DEG) puede existir en la interfaz entre semiconductores. Un ejemplo en el que esto ocurre de forma natural es la interfaz AlGaAs-GaAs. Debido a la curvatura de las bandas de energía, el perfil de energía potencial tiene la forma que muestra la línea discontinua de la figura 3. En primera aproximación, la zona donde se forma el 2DEG puede aproximarse por un pozo de potencial triangular: $V(x < 0) = \\infty$ y $V(x > 0) = Fx$, donde $F$ es una constante de proporcionalidad con dimensiones de fuerza. Será del orden de $10\\ \\frac{\\mathrm{meV}}{\\mathrm{nm}}$, o $1\\ \\mathrm{pN}$. En este caso el problema puede resolverse analíticamente.\n\n{{fig:fig3}}\n\nPara la función de onda, use el ansatz siguiente, donde $k$ es el vector de onda.\n\n$$\\begin{cases} \\psi_k(x) = xe^{-kx/2} & (x \\ge 0) \\\\ \\psi_k(x) = 0 & (x < 0) \\end{cases} \\tag{3}$$",
+  "Demuestre que el valor esperado de la energía del estado fundamental usando este ansatz viene dado por:\n\n$$E_g = 2.48\\left(\\frac{\\hbar^2}{2m^*}\\right)^{1/3} F^{2/3} \\tag{4}$$\n\ndonde $m^*$ es la masa efectiva.\nPuede resultarle útil la siguiente integral.\n\n$$\\int_0^\\infty x^n e^{kx}\\,dx = (-1)^n \\frac{d^n}{dk^n}\\int_0^\\infty e^{-kx}\\,dx = \\frac{n!}{k^{n+1}} \\tag{5}$$"
+ ]
+}

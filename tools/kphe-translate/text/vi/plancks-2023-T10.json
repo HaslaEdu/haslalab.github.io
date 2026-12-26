@@ -1,0 +1,12 @@
+{
+ "10": [
+  "Xét một nhiễu loạn nhỏ của không-thời gian Minkowski do sóng hấp dẫn tạo ra, $g_{\\mu\\nu} = \\eta_{\\mu\\nu} + h_{\\mu\\nu}$.",
+  "Chứng minh rằng, nếu $n^\\mu$ là một vectơ không (vectơ dạng ánh sáng) trong không-thời gian Minkowski, thì vectơ $s^\\mu = n^\\mu - \\frac{1}{2}\\eta^{\\mu\\rho}h_{\\rho\\lambda}n^\\lambda$ là vectơ không trong metric bị nhiễu loạn (luôn tính tới bậc $\\mathcal{O}(h)$).",
+  "Hãy hình dung $s^\\mu$ là quỹ đạo của một photon được phát ra với tần số ban đầu $\\nu_0$ bởi một nguồn nằm theo hướng $\\hat n$ nhìn từ Trái Đất. Sử dụng phương trình trắc địa trong chuẩn $TT$, hãy tính độ thay đổi tần số của photon, $(\\nu(t) - \\nu_0)/\\nu_0$, do một sóng hấp dẫn đơn sắc truyền dọc theo phương $z$, $h_{\\mu\\nu} = h_{\\mu\\nu}(t - z)$, gây ra.",
+  "Hãy tổng quát hóa kết quả cho một hướng truyền tùy ý $\\hat\\Omega$ của sóng hấp dẫn.",
+  "Điều gì xảy ra khi $\\hat\\Omega\\cdot\\hat n = 1$ (gợi ý: hãy trả lời câu hỏi này với giả thiết $\\hat\\Omega = \\hat z$)?",
+  "Kết quả có tuyến tính, tức là có tính cộng được, đối với $N$ sóng hấp dẫn truyền theo các hướng đều khác nhau không?",
+  "Bây giờ giả sử sóng hấp dẫn có hệ thức tán sắc biến đổi $\\omega(k) = c_s k$ ($c_s = 1$ trong thuyết tương đối rộng). Hiệu ứng mới này sẽ biểu hiện như thế nào trong dịch chuyển đỏ hấp dẫn đã suy ra ở trên?",
+  "Trong quan sát thực tế, sóng hấp dẫn không hoàn toàn đơn sắc. Ví dụ, trong một hệ đôi gồm hai vật có cùng khối lượng $m$, tần số $f$ của sóng hấp dẫn biến đổi theo thời gian theo\n\n$$\\frac{df}{dt} \\sim 300\\left(\\frac{Gm}{c^3}\\right)f^{\\frac{11}{3}} \\tag{90}$$\n\ntrong pha xoắn ốc tiến lại gần nhau. Với $m = 10^{11}\\,\\mathrm{M}_\\odot$ và $f \\sim 1\\ \\mathrm{nHz}$, hãy ước tính nguồn phải ở gần Trái Đất đến mức nào để có thể bỏ qua sự biến đổi tần số của sóng hấp dẫn."
+ ]
+}
