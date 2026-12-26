@@ -44,6 +44,10 @@ def main(contests=None):
         for year in data['years']:
             year['files'] = [f for f in year['files'] if not f.get('beside_original')]
             extra = []
+            # a language the year already has as a paper of its own (an original or an official version) gets no
+            # HaslaLab translation for that part: the paper itself is listed instead
+            own = {(f.get('part'), m.group(1)) for f in year['files'] if f.get('kind') == 'paper'
+                   for m in [re.search(r'_([A-Z]{2})\.pdf$', f['file'])] if m}
             for f in year['files']:
                 m = re.search(r'_([A-Z]{2})\.pdf$', f['file'])
                 if f.get('kind') != 'paper' or not m or (only and m.group(1) != only):
@@ -51,7 +55,7 @@ def main(contests=None):
                 source = m.group(1)
                 official = OFFICIAL.get((manifest[:-5], year['y']), {})
                 for language in NAMES:
-                    if language == source:
+                    if language == source or (f['part'], language) in own:
                         continue
                     name = f['file'][:-len('_XX.pdf')] + '_' + language + '.pdf'
                     if language in official:

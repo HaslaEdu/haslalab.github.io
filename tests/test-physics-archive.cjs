@@ -74,6 +74,13 @@ test('PLANCKS archive contains every international final from 2014 through 2026 
         assert.equal(Boolean(slot.paperContainsSolutions?.ko), false);
         continue;
       }
+      if (file.beside_original && file.source_type === 'unofficial_translation') {
+        // HaslaLab's own translations of the English final, typeset beside it
+        assert.match(file.local, /^pdfx\/plancks\/PLANCKS_\d{4}_T_[A-Z]{2}\.pdf$/);
+        assert.ok(fs.existsSync(path.join(root, file.local)), file.local);
+        assert.equal(catalogue.plancks[year.y].f[file.part].papers[file.lang.toLowerCase()], file.local);
+        continue;
+      }
       assert.match(file.local, /^pdfx\/plancks\/PLANCKS_\d{4}_(?:T_EN|TS)\.pdf$/);
       assert.match(file.url, /^https:\/\//);
       assert.ok(evidence.some(record => record.file === file.file && record.sha256 === file.sha256), `${file.file}: inspected source or extraction receipt`);

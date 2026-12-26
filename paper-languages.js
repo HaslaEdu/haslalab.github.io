@@ -57,7 +57,10 @@
     }
     // A session with mixed source languages still has its published papers.
     if (!(competition === 'oibf' && ui === 'ko') && !Object.keys(papers).length && slots.every(slot => path(slot.paper) && !slot.containsSolutions)) papers.original = slots.map(slot => slot.paper);
-    const language = papers[ui] ? ui : papers.en ? 'en' : Object.keys(papers)[0] || '';
+    // with neither the reader's language nor English, open the original rather than an unofficial translation
+    const own = slots[0] && path(slots[0].paper) ? (/_([A-Z]{2})\.pdf$/.exec(slots[0].paper) || [])[1] : '';
+    const original = code(slots[0] && slots[0].paperLang || own) || 'original';
+    const language = papers[ui] ? ui : papers.en ? 'en' : papers[original] ? original : Object.keys(papers)[0] || '';
     return {papers, language};
   }
   return {label, files, normalize, archiveChoices, supplements, bundle, containsSolutions};

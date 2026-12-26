@@ -21,7 +21,7 @@ function app(){
     context.window.THEORY[key]={};
     context.window.THEORY_META[key]={...m,abbr:m.abbr||m.prefix};
     for(const year of m.years){
-      const f={};for(const file of year.files){
+      const f={};for(const file of year.files.filter(x=>!x.beside_original)){
         const role={paper:'paper',solution:'sol',marking:'mark',answer:'answer',key:'key'}[file.kind];
         if(role)(f[file.part]||=( {} ))[role]=file.file;
       }
@@ -50,7 +50,7 @@ test('RuPhO is one public competition with all four source catalogues intact',()
     for(const y of m.years){
       assert.ok(c.years.some(e=>String(e.y)===String(y.y)),key+' '+y.y);
       const t=a.context.window.THEORY[key][y.y];
-      for(const f of y.files)assert.ok(Object.values(t.f[f.part]).includes(f.file),f.file);
+      for(const f of y.files.filter(x=>!x.beside_original))assert.ok(Object.values(t.f[f.part]).includes(f.file),f.file);
     }
   }
 });
@@ -63,7 +63,7 @@ test('each stage selects its own year and preserves every original theory PDF li
     assert.match(html,new RegExp(`href="#/rupho/${y.y}\\?stage=${stage}"`));
     assert.match(html,new RegExp(`stage=${stage}" aria-current="page"`));
     assert.doesNotMatch(html,/href="#\/rupho[wxy]/);
-    for(const f of y.files.filter(f=>['paper','solution'].includes(f.kind))){
+    for(const f of y.files.filter(f=>['paper','solution'].includes(f.kind)&&!f.beside_original)){
       assert.ok(html.includes(f.file),f.file);checked++;
     }
   }

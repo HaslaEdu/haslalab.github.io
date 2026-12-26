@@ -45,7 +45,7 @@ for (const letter of 'wxy') {
   for (const year of manifest.years) {
     const numbers = year.problems.map(p => p.id);
     assert.equal(new Set(numbers).size, numbers.length);
-    for (const file of year.files) {
+    for (const file of year.files.filter(f => !f.beside_original)) {
       assert.match(file.url, new RegExp(`/rupho-${letter}/${year.y}/`));
       assert.ok(assets[file.file] > 0, `Unpublished PDF: ${file.file}`);
       selectionPdfs++;

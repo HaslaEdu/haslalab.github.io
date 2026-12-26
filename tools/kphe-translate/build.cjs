@@ -253,6 +253,9 @@ async function main() {
   const built = [];
   try {
     for (const lang of langs) for (const rec of recs) {
+      /* the paper's own language is the original, not a translation: never typeset it as one (it would also
+         overwrite an original kept under the same name, e.g. CPhO_2026_T_ZH.pdf) */
+      if ((rec.source_language || '').toLowerCase() === lang) { console.log('skip (original language)', rec.id, lang); continue; }
       if (!complete(rec, lang)) { console.log('skip (text missing)', rec.id, lang); continue; }
       const L = LANGS[lang], T = title(rec, L);
       const ctx = await browser.newContext(), p = await ctx.newPage(), errors = [];

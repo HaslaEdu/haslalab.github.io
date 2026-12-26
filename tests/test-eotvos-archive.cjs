@@ -23,7 +23,7 @@ test('all Eotvos documents are usable local PDFs with preserved source URLs and 
   const files=new Set();
   for(const year of manifest.years)for(const file of year.files){
     assert.match(file.local,/^pdfx\/eotvos\/[A-Za-z0-9_.-]+\.pdf$/);
-    assert.match(file.url,/^https:\/\//);
+    if(!(file.beside_original&&file.source_type==='unofficial_translation'))assert.match(file.url,/^https:\/\//);
     const content=fs.readFileSync(path.join(root,file.local));
     assert.ok(content.subarray(0,1024).includes(Buffer.from('%PDF-')),file.local);
     assert.equal(content.length,file.bytes,file.local);
